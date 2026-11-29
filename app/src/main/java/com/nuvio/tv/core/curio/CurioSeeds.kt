@@ -155,8 +155,14 @@ private const val SERIES_FINISHED = 1.25
 private const val SERIES_WELL_WATCHED = 1.1
 private const val SERIES_STARTED = 0.9
 private const val SERIES_FINISHED_EPISODES = 3
-private const val LOVE_WEIGHT = 1.5
-private const val LIKE_WEIGHT = 1.2
+/**
+ * A deliberate rating counts for far more than an inferred one.
+ *
+ * Someone who taps "love it" has said so on purpose, where finishing a film is only evidence; the
+ * gap between the two is what makes the row follow what they say rather than what they do.
+ */
+private const val LOVE_WEIGHT = 3.0
+private const val LIKE_WEIGHT = 2.0
 
 /**
  * Past this point a title counts as finished for Curio's weighting.

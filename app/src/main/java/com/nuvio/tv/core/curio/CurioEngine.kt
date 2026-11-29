@@ -191,6 +191,8 @@ internal fun pickForTaste(
     rotationSeed: Int = 0,
     nowYear: Int? = null,
     limit: Int = CURIO_ROW_SIZE,
+    /** Genres this profile turned down, from the titles it hid. A lean, never a block. */
+    dislikedGenres: Map<String, Int> = emptyMap(),
 ): List<CurioPick> {
     if (limit <= 0 || candidates.isEmpty()) return emptyList()
 
@@ -228,7 +230,8 @@ internal fun pickForTaste(
                     popularity * 0.15 +
                     reactions.strength(candidate.item.curioKey()) * 0.75 +
                     moodScore(candidate.item, genres, mood, nowYear) +
-                    rotationValue(candidate.item.curioKey(), rotationSeed),
+                    rotationValue(candidate.item.curioKey(), rotationSeed) +
+                    reactions.dislikePenalty(genres, dislikedGenres),
             )
         }
         .sortedWith(compareByDescending<ScoredPick> { it.score }.thenBy { it.candidate.item.name.lowercase() })
@@ -280,6 +283,7 @@ internal fun buildCurioDeck(
     rotationSeed: Int = 0,
     nowYear: Int? = null,
     rowSize: Int = CURIO_ROW_SIZE,
+    dislikedGenres: Map<String, Int> = emptyMap(),
 ): CurioDeck {
     if (candidates.isEmpty() || seeds.isEmpty()) return CurioDeck()
 
@@ -299,6 +303,7 @@ internal fun buildCurioDeck(
                 rotationSeed = rotationSeed,
                 nowYear = nowYear,
                 limit = rowSize,
+                dislikedGenres = dislikedGenres,
             )
             if (picks.size < CURIO_MIN_ROW_SIZE) null
             else CurioRow(taste = taste, kind = kind, picks = picks)

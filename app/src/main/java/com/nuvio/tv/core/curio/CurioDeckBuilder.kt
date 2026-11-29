@@ -70,6 +70,13 @@ internal object CurioDeckBuilder {
             dismissed = dismissed,
             rotationSeed = rotationSeed,
             nowYear = nowYear,
+            dislikedGenres = reactions.dislikedGenres(
+                dismissed.mapNotNull { key ->
+                    // The genres behind a rejected title, looked up in the same catalog the
+                    // candidates came from, so a rejection can lean against its kind.
+                    byKey[key]?.genres
+                }
+            ),
         )
     }
 
