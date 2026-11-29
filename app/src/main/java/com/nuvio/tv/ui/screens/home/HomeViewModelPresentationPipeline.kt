@@ -670,7 +670,7 @@ internal fun HomeViewModel.onItemFocusPipeline(item: MetaPreview) {
             // - tmdbEnabledForCurrentLayout: controls TMDB enrichment
             // - externalMetaPrefetchEnabled: controls external meta addon fetch
             val tmdbDeferred = if (tmdbEnabledForCurrentLayout && item.id !in prefetchedTmdbIds) {
-                val tmdbId = runCatching { tmdbService.ensureTmdbId(item.id, item.apiType) }.getOrNull()
+                val tmdbId = runCatching { tmdbService.ensureTmdbId(item.id, item.apiType, fallbackImdbId = item.imdbId) }.getOrNull()
                 if (tmdbId != null) async {
                     runCatching {
                         tmdbMetadataService.fetchEnrichment(
@@ -791,7 +791,7 @@ internal fun HomeViewModel.preloadAdjacentItemPipeline(item: MetaPreview) {
         try {
             // Launch TMDB and external meta addon fetch in parallel (same as focused pipeline).
             val tmdbDeferred = if (tmdbEnabledForCurrentLayout) {
-                val tmdbId = runCatching { tmdbService.ensureTmdbId(item.id, item.apiType) }.getOrNull()
+                val tmdbId = runCatching { tmdbService.ensureTmdbId(item.id, item.apiType, fallbackImdbId = item.imdbId) }.getOrNull()
                 if (tmdbId != null) async {
                     runCatching {
                         tmdbMetadataService.fetchEnrichment(
