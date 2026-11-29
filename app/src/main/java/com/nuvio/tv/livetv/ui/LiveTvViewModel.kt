@@ -1840,16 +1840,14 @@ internal fun buildUi(
         orderIndex.putIfAbsent(id, i)
         orderIndex.putIfAbsent(id.substringAfter("::"), i)
     }
-    // Playlists in their own order (your own groups first), for keeping each playlist's
-    // groups together when sorting by name.
-    val playlistIndex = HashMap<String, Int>().also { m -> shown.forEach { c -> m.putIfAbsent(c.sourceId, m.size) } }
     val orderedRegular = when (s.groupSort) {
         // As the playlist lists them (your own groups first).
         "playlist" -> regular
-        // A–Z, kept per playlist when playlist headings are on.
+        // A–Z is one list across every playlist shown. It used to sort playlist by playlist, so
+        // All playlists read as "playlist 1 A–Z, then playlist 2 A–Z" instead of A–Z throughout.
         "name" -> regular.sortedWith(
             compareBy<ChannelGroup>(
-                { g -> if (g.sourceId == null) -1 else if (s.groupPlaylistHeadings) playlistIndex[g.sourceId] ?: Int.MAX_VALUE else 0 },
+                { g -> if (g.sourceId == null) -1 else 0 },
                 { g -> g.title.lowercase() }
             )
         )
