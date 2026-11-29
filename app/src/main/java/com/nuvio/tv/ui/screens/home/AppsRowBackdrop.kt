@@ -90,8 +90,8 @@ fun AppsRowBackdrop(coverHero: Boolean = false): Boolean {
             // Blur works on Android 12 and up; older versions just show the enlarged, soft picture.
             modifier = Modifier
                 .fillMaxSize()
-                .then(if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) Modifier.blur(36.dp) else Modifier)
-                .alpha(0.55f)
+                .then(if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) Modifier.blur(5.dp) else Modifier)
+                .alpha(0.85f)
         )
         // Darker toward the bottom, where the rows and their names are.
         Box(
@@ -99,7 +99,7 @@ fun AppsRowBackdrop(coverHero: Boolean = false): Boolean {
                 .fillMaxSize()
                 .background(
                     Brush.verticalGradient(
-                        listOf(Color.Black.copy(alpha = 0.35f), Color.Black.copy(alpha = 0.72f))
+                        listOf(Color.Black.copy(alpha = 0.15f), Color.Black.copy(alpha = 0.6f))
                     )
                 )
         )
