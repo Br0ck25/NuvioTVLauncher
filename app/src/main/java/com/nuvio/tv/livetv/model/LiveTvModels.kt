@@ -649,6 +649,12 @@ data class LiveTvSettings(
     val sideMenuFit: Boolean = true,
     /** Calendar: your shows' next episodes in Home's Upcoming row. */
     val calendarUpcomingRow: Boolean = true,
+    /**
+     * Curio's shelves on Home, separately from its own page: someone may want the section without
+     * two more rows, or the rows without a page. Off by default, because a new row appearing on
+     * Home unasked is intrusive.
+     */
+    val curioHomeRows: Boolean = false,
     /** Calendar: a "new episode" card in Continue Watching for shows you rang the bell on. */
     val calendarNewEpisodeCards: Boolean = true,
     /** Calendar: hide titles and pictures of episodes you haven't reached yet. */

@@ -153,6 +153,7 @@ class LiveTvPreferences @Inject constructor(
         val sideMenuLine = booleanPreferencesKey("side_menu_line")
         val sideMenuFit = booleanPreferencesKey("side_menu_fit")
         val calendarUpcomingRow = booleanPreferencesKey("calendar_upcoming_row")
+        val curioHomeRows = booleanPreferencesKey("curio_home_rows")
         val calendarUpcomingNewRow = booleanPreferencesKey("calendar_upcoming_new_row")
         val calendarNewEpisodeCards = booleanPreferencesKey("calendar_new_episode_cards")
         val pageLiveTvOptions = booleanPreferencesKey("page_live_tv_options")
@@ -724,6 +725,7 @@ class LiveTvPreferences @Inject constructor(
             sideMenuLine = p[Keys.sideMenuLine] ?: d.sideMenuLine,
             sideMenuFit = p[Keys.sideMenuFit] ?: d.sideMenuFit,
             calendarUpcomingRow = p[Keys.calendarUpcomingRow] ?: d.calendarUpcomingRow,
+            curioHomeRows = p[Keys.curioHomeRows] ?: d.curioHomeRows,
             calendarUpcomingNewRow = p[Keys.calendarUpcomingNewRow] ?: d.calendarUpcomingNewRow,
             calendarNewEpisodeCards = p[Keys.calendarNewEpisodeCards] ?: d.calendarNewEpisodeCards,
             pageLiveTvOptions = p[Keys.pageLiveTvOptions] ?: d.pageLiveTvOptions,
@@ -1169,6 +1171,7 @@ class LiveTvPreferences @Inject constructor(
         p[Keys.sideMenuLine] = s.sideMenuLine
         p[Keys.sideMenuFit] = s.sideMenuFit
         p[Keys.calendarUpcomingRow] = s.calendarUpcomingRow
+        p[Keys.curioHomeRows] = s.curioHomeRows
         p[Keys.calendarUpcomingNewRow] = s.calendarUpcomingNewRow
         p[Keys.calendarNewEpisodeCards] = s.calendarNewEpisodeCards
         p[Keys.pageLiveTvOptions] = s.pageLiveTvOptions
