@@ -310,6 +310,8 @@ fun ThemeSettingsContent(
                 )
             }
 
+            AppTileShapeSettingsSection()
+
             IconPackSettingsSection()
 
             AmbientModeSettingsCard()

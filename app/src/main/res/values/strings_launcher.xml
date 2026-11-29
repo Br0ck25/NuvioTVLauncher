@@ -267,6 +267,16 @@
     
     <string name="layout_pill_shows_profile">Floating Pill Shows Profile</string>
     <string name="layout_pill_shows_profile_sub">Show your profile picture and name in the floating pill instead of the page name, on Home only (other pages show no pill, so it never covers a title). It needs more than one profile.</string>
+    <string name="appearance_app_tile_shape_title">App tile shape</string>
+    <string name="appearance_app_tile_shape_subtitle">Choose the shape of the app tiles on your Home screen and Apps page</string>
+    <string name="appearance_app_tile_shape_row_title">Tile shape</string>
+    <string name="appearance_app_tile_shape_row_subtitle">Banner, rounded square, circle or square</string>
+    <string name="appearance_app_tile_shape_dialog_title">Select tile shape</string>
+    <string name="appearance_app_tile_shape_dialog_subtitle">Square shapes show each app\'s icon instead of its banner</string>
+    <string name="appearance_app_tile_shape_banner">Banner</string>
+    <string name="appearance_app_tile_shape_rounded_square">Rounded square</string>
+    <string name="appearance_app_tile_shape_circle">Circle</string>
+    <string name="appearance_app_tile_shape_square">Square</string>
     <string name="appearance_icon_pack_title">Icon pack</string>
     <string name="appearance_icon_pack_subtitle">Choose an icon pack for the apps on your Home screen and Apps page</string>
     <string name="appearance_icon_pack_row_title">Icon pack</string>

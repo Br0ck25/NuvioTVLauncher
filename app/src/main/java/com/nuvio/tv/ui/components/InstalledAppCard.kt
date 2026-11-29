@@ -79,21 +79,30 @@ fun InstalledAppCard(
     focusedBorderWidth: Dp = PosterCardDefaults.Style.focusedBorderWidth,
     focusedScale: Float = PosterCardDefaults.Style.focusedScale
 ) {
-    val image by produceState<Bitmap?>(initialValue = null, app.packageName, app.iconKey) { value = loadImage(app) }
-    Column(modifier = rootModifier.width(width)) {
+    val tileShape = com.nuvio.tv.core.apps.rememberAppTileShape()
+    val image by produceState<Bitmap?>(initialValue = null, app.packageName, app.iconKey, tileShape) { value = loadImage(app) }
+    // Launcher: the tile shape setting. Banners keep the original tile; the other shapes are as tall as the banner.
+    val cardShape: androidx.compose.ui.graphics.Shape = when (tileShape) {
+        com.nuvio.tv.core.apps.AppTileShape.BANNER -> RoundedCornerShape(cornerRadius)
+        com.nuvio.tv.core.apps.AppTileShape.ROUNDED_SQUARE -> RoundedCornerShape(maxOf(cornerRadius, 20.dp))
+        com.nuvio.tv.core.apps.AppTileShape.CIRCLE -> CircleShape
+        com.nuvio.tv.core.apps.AppTileShape.SQUARE -> androidx.compose.ui.graphics.RectangleShape
+    }
+    val bannerArt = app.isTvApp && !tileShape.usesIcon
+    Column(modifier = rootModifier.width(com.nuvio.tv.core.apps.AppTileShapeStore.widthFor(width, tileShape))) {
         Card(
             onClick = onClick,
             onLongClick = onLongClick,
             modifier = modifier
                 .fillMaxSize()
-                .aspectRatio(16f / 9f),
-            shape = CardDefaults.shape(RoundedCornerShape(cornerRadius)),
+                .aspectRatio(if (tileShape.usesIcon) 1f else 16f / 9f),
+            shape = CardDefaults.shape(cardShape),
             colors = CardDefaults.colors(containerColor = NuvioTheme.colors.BackgroundCard),
             border = CardDefaults.border(
-                border = if (moving) Border(BorderStroke(4.dp, NuvioTheme.colors.Secondary), shape = RoundedCornerShape(cornerRadius)) else Border.None,
+                border = if (moving) Border(BorderStroke(4.dp, NuvioTheme.colors.Secondary), shape = cardShape) else Border.None,
                 focusedBorder = if (quietFocus) Border.None else Border(
                     BorderStroke(if (moving) 4.dp else focusedBorderWidth, if (moving) NuvioTheme.colors.Secondary else NuvioTheme.colors.FocusRing),
-                    shape = RoundedCornerShape(cornerRadius)
+                    shape = cardShape
                 )
             ),
             scale = CardDefaults.scale(focusedScale = if (quietFocus) 1f else if (moving) 1.14f else focusedScale)
@@ -104,8 +113,8 @@ fun InstalledAppCard(
                         bitmap = it.asImageBitmap(),
                         contentDescription = app.label,
                         // A banner fills the card; a square icon is shown whole.
-                        contentScale = if (app.isTvApp) ContentScale.Crop else ContentScale.Fit,
-                        modifier = if (app.isTvApp) Modifier.fillMaxSize() else Modifier.padding(10.dp).fillMaxSize()
+                        contentScale = if (bannerArt) ContentScale.Crop else ContentScale.Fit,
+                        modifier = if (bannerArt) Modifier.fillMaxSize() else Modifier.padding(if (tileShape == com.nuvio.tv.core.apps.AppTileShape.CIRCLE) 16.dp else 10.dp).fillMaxSize()
                     )
                 }
                 if (showHiddenBadges && (app.hidden || app.hiddenOnPage)) {

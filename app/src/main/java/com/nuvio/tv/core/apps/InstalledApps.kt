@@ -284,7 +284,8 @@ class InstalledAppsRepository @Inject constructor(
 
     /** The app's banner (TV apps) or icon, from the icon pack if one applies, loaded off the main thread and remembered. */
     suspend fun image(app: InstalledApp): Bitmap? {
-        val cacheKey = app.packageName + "|" + app.iconKey
+        val tileShape = AppTileShapeStore.shape.value
+        val cacheKey = app.packageName + "|" + app.iconKey + "|" + tileShape.key
         images.get(cacheKey)?.let { return it }
         return withContext(Dispatchers.IO) {
             val choice = savedIcons.value[app.packageName]
@@ -313,10 +314,12 @@ class InstalledAppsRepository @Inject constructor(
             }
             runCatching {
                 val info = pm.getApplicationInfo(app.packageName, 0)
-                val drawable = (if (app.isTvApp) info.loadBanner(pm) else null) ?: info.loadIcon(pm)
+                // Launcher: only the banner shape shows a TV app's banner; the square shapes use its icon.
+                val banner = app.isTvApp && !tileShape.usesIcon
+                val drawable = (if (banner) info.loadBanner(pm) else null) ?: info.loadIcon(pm)
                 // Banners are wider than tall; keep their shape, size icons to the card.
-                val w = if (app.isTvApp) 320 else 144
-                val h = if (app.isTvApp) 180 else 144
+                val w = if (banner) 320 else 192
+                val h = if (banner) 180 else 192
                 drawable.toBitmap(w, h)
             }.getOrNull()?.also { images.put(cacheKey, it) }
         }
