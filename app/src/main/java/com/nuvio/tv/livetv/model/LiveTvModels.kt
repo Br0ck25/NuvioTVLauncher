@@ -596,8 +596,6 @@ data class LiveTvSettings(
     val onDemandAutoPlay: Boolean = false,
     /** Play on a title opened from On Demand goes straight to your provider's copy (no source list). */
     val onDemandPlayDirect: Boolean = false,
-    /** Live TV keeps the last picture on screen while the next channel starts (no black screen between channels). */
-    val freezeFrameOnSwitch: Boolean = false,
     /** The order of Nuvio's search results: "live", "ondemand" and "catalog", comma separated. */
     val searchOrder: String = "live,ondemand,catalog",
     /** OK on a channel in search plays it behind the results first (OK again: full screen). */

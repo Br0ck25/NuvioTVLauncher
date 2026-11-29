@@ -1337,12 +1337,6 @@ internal fun LiveTvSettingsContent(
                     open = "picture" in open,
                     onToggle = { toggle("picture") }
                 ) {
-                    SettingsToggleRow(
-                        context.getString(R.string.iptv_settings_freeze_frame_on_switch),
-                        context.getString(R.string.iptv_settings_freeze_frame_on_switch_detail),
-                        s.freezeFrameOnSwitch,
-                        { update { it.copy(freezeFrameOnSwitch = !it.freezeFrameOnSwitch) } }
-                    )
                     SubHeading(context.getString(R.string.iptv_settings_on_screen_clock))
                     SettingsActionRow(
                         title = context.getString(R.string.iptv_settings_show_clock),
