@@ -62,7 +62,10 @@ object VodHomeIds {
 
     /** A card for a provider title: the matched addon details when found (poster, backdrop,
      *  logo, description, rating), otherwise the provider's own name and picture. */
-    fun toMeta(item: VodItem, matched: MetaPreview?, poster: String?, name: String): MetaPreview {
+    fun toMeta(item: VodItem, matched: MetaPreview?, poster: String?, name: String): MetaPreview =
+        VodExtras.decorate(item, build(item, matched, poster, name))
+
+    private fun build(item: VodItem, matched: MetaPreview?, poster: String?, name: String): MetaPreview {
         val type = if (item.kind == VodKind.SERIES) ContentType.SERIES else ContentType.MOVIE
         return matched?.copy(
             id = metaId(item.uid),

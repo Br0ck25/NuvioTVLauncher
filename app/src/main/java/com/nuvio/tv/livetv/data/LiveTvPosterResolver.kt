@@ -71,7 +71,7 @@ class LiveTvPosterResolver @Inject constructor(
     suspend fun matchFor(title: String, series: Boolean, year: Int?, imdbId: String? = null, urgent: Boolean = false): Hit? {
         // If addons keep failing (rate limits, offline), pause lookups for a minute.
         if (System.currentTimeMillis() < pausedUntil) return null
-        val query = LiveTvSearchBridge.cleanTitle(title).ifBlank { title.trim() }
+        val query = com.nuvio.tv.livetv.ondemand.VodTitleMatch.query(title) // words in parentheses kept
         if (query.length < 2) return null
         val key = normalize(query) + "|" + series + "|" + (year ?: "") + "|" + (imdbId ?: "")
         matchCache[key]?.let { return it }
@@ -689,7 +689,7 @@ class LiveTvPosterResolver @Inject constructor(
         }
 
     private fun normalize(s: String): String =
-        s.lowercase().replace("&", "and").filter { it.isLetterOrDigit() }
+        com.nuvio.tv.livetv.ondemand.VodTitleMatch.fold(s) // accents and Arabic letter variants folded
 
     companion object {
         /** Catalogs searched per kind (movies / series) for one title. */

@@ -75,7 +75,8 @@ class OnDemandViewModel @Inject constructor(
     private val metaRepository: com.nuvio.tv.domain.repository.MetaRepository,
     private val trailerService: com.nuvio.tv.data.trailer.TrailerService,
     private val watchProgressRepository: com.nuvio.tv.domain.repository.WatchProgressRepository,
-    private val watchedSeriesStateHolder: com.nuvio.tv.data.local.WatchedSeriesStateHolder
+    private val watchedSeriesStateHolder: com.nuvio.tv.data.local.WatchedSeriesStateHolder,
+    private val vodTmdb: VodTmdbFallback
 ) : ViewModel() {
 
     private val imdbIds = com.nuvio.tv.livetv.data.boundedCache<String, String>(2_000)
@@ -102,7 +103,8 @@ class OnDemandViewModel @Inject constructor(
         val after = AFTER_SEPARATOR.find(clean)?.groupValues?.get(1)?.trim()
         // A series listed by season ("Loki S02", "Dark Season 1"): the show's own name too.
         val show = if (item.kind == VodKind.SERIES) clean.replace(SEASON_TAIL, "").trim().takeIf { it.length >= 2 && it != clean } else null
-        return listOfNotNull(clean, show, after?.takeIf { it.length >= 2 }).distinct()
+        // Words in parentheses are searched with (they are part of the title), then without.
+        return listOfNotNull(clean, VodTitleMatch.withoutParens(clean), show, after?.takeIf { it.length >= 2 }).distinct()
     }
 
     /**
@@ -334,7 +336,7 @@ class OnDemandViewModel @Inject constructor(
         var hit = matchAny(item, urgent = false, imdb = imdb)
         var byId: String? = null
         if (!fixed && (hit == null || wrongTitle(hit, imdb))) {
-            byId = tmdbPosterById(item)
+            byId = tmdbPosterById(item) ?: vodTmdb.find(item, matchTitles(item))?.poster?.takeIf { it.isNotBlank() }
             if (byId != null) hit = null
         }
         repository.cachePoster(item, hit?.meta?.poster ?: byId, hit?.meta?.name)
@@ -904,7 +906,7 @@ class OnDemandViewModel @Inject constructor(
         val found = runCatching { matchAny(item, urgent = urgent, imdb = imdb) }.rethrowCancel().getOrNull()
         if (!fixed && (found == null || wrongTitle(found, imdb))) {
             // Not in your addons (or only another title by that name): TMDB's poster for the id.
-            tmdbPosterById(item)?.let { p ->
+            (tmdbPosterById(item) ?: vodTmdb.find(item, matchTitles(item))?.poster?.takeIf { it.isNotBlank() })?.let { p ->
                 posters[item.uid] = p
                 repository.cachePoster(item, p, null)
                 return
@@ -927,6 +929,9 @@ class OnDemandViewModel @Inject constructor(
         homeTried += uid
         viewModelScope.launch {
             if (!homeMatched.containsKey(uid)) enrichOne(item, urgent = true)
+            // No synopsis from your addons: the provider's own, or TMDB's, for the hero.
+            if (homeMatched[uid]?.description.isNullOrBlank() &&
+                vodTmdb.fillSynopsis(item, matchTitles(item)) { repository.info(it)?.plot }) updateHomeRows()
             if (!homeMatched.containsKey(uid)) return@launch
             updateHomeRows()
             // Then the full details (clear logo…) for the hero.

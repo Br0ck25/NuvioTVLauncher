@@ -708,7 +708,9 @@ class OnDemandRepository @Inject constructor(
                                 ?: OnDemandDatabase.releaseYearInName(name),
                             rating = f["rating"]?.takeIf { it.isNotBlank() && it != "0" },
                             addedSec = (f["added"] ?: f["last_modified"])?.toLongOrNull() ?: 0L,
-                            genre = f["genre"]?.trim()?.takeIf { it.isNotBlank() }
+                            genre = f["genre"]?.trim()?.takeIf { it.isNotBlank() },
+                            // Series lists carry the synopsis; kept short so a big catalog stays small.
+                            providerPlot = f["plot"]?.trim()?.takeIf { it.isNotBlank() }?.take(600)
                         )
                     )
                     onItem()
