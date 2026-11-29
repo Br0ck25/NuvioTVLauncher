@@ -581,7 +581,14 @@ private fun PlaybackNavHost(
                 }
             ) {
             HomeScreen(
-                onOpenMusic = { navController.navigate(Screen.Music.route) { launchSingleTop = true } },
+                onOpenMusic = {
+                    // Same options as the side menu, so the menu's Home (and Back) works from Music.
+                    navController.navigate(Screen.Music.route) {
+                        popUpTo(navController.graph.startDestinationId) { saveState = true }
+                        launchSingleTop = true
+                        restoreState = true
+                    }
+                },
                 onNavigateToSettings = { navController.navigate(Screen.Settings.route) { launchSingleTop = true } },
                 onNavigateToDetail = { itemId, itemType, addonBaseUrl ->
                     val heroBackdrop = HeroBackdropState.consumeAndClear()
