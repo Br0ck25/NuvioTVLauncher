@@ -146,6 +146,7 @@ fun HomeTopBarHeader(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp)
     ) {
+        HomeVpnChip()
         // Downloads Button
         if (onDownloadsClick != null) {
             Surface(
