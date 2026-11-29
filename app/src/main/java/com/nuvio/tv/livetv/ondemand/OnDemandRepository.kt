@@ -744,12 +744,25 @@ class OnDemandRepository @Inject constructor(
             runCatching { db.items(kind, category, hidden, newestFirst, limit, offset, sort, genre, merge, seed) }.getOrDefault(emptyList())
         }
 
+    private fun isCategoryLocked(item: VodItem, settings: com.nuvio.tv.livetv.model.LiveTvSettings, lockedGroups: Set<String>): Boolean {
+        val name = runCatching { db.categoryName(item.playlistId, item.kind, item.categoryId) }.getOrNull().orEmpty()
+        return com.nuvio.tv.livetv.parental.ParentalControls.isLocked(
+            "vod:" + OnDemandVisibility.categoryUid(item), name, settings, lockedGroups
+        )
+    }
+
     /** One version of a title you can pick: where it's from and what it is. */
     data class Version(val item: VodItem, val label: String, val detail: String)
 
     /** Every copy of [item] (other qualities, other categories, other providers). */
     suspend fun versions(item: VodItem): List<Version> = withContext(Dispatchers.IO) {
-        val all = runCatching { db.versions(item) }.getOrDefault(listOf(item)).ifEmpty { listOf(item) }
+        val user = prefs.userState.first()
+        val settings = prefs.settings.first()
+        // Copies in categories (or playlists) you hid or locked are not offered; the opened title always is.
+        val all = OnDemandVisibility.allowed(
+            runCatching { db.versions(item) }.getOrDefault(listOf(item)).ifEmpty { listOf(item) },
+            item, user.vodHiddenCategories, user.hiddenPlaylists
+        ) { v -> isCategoryLocked(v, settings, user.lockedGroups) }
         val playlists = prefs.playlists.first().associateBy { it.id }
         val catNames = HashMap<String, Map<String, String>>()
         all.map { v ->
@@ -1005,12 +1018,9 @@ class OnDemandRepository @Inject constructor(
         // Titles in categories you hid (or that are locked) never show up in Nuvio.
         val user = prefs.userState.first()
         val settings = prefs.settings.first()
-        val allowed = candidates.values.filter { item ->
-            val uid = "${item.kind.key}:${item.playlistId}:${item.categoryId}"
-            if (uid in user.vodHiddenCategories) return@filter false
-            val name = runCatching { db.categoryName(item.playlistId, item.kind, item.categoryId) }.getOrNull().orEmpty()
-            !com.nuvio.tv.livetv.parental.ParentalControls.isLocked("vod:$uid", name, settings, user.lockedGroups)
-        }
+        val allowed = OnDemandVisibility.allowed(
+            candidates.values.toList(), null, user.vodHiddenCategories, user.hiddenPlaylists
+        ) { item -> isCategoryLocked(item, settings, user.lockedGroups) }
         // Best copies first: by the quality in the name here (so a 4K copy isn't cut by the limit),
         // then by what the provider reports about each file below.
         val picked = allowed.sortedByDescending { qualityRank(qualityOf(it.name).orEmpty()) }.take(6)
