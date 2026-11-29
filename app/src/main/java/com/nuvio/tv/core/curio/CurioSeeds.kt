@@ -68,10 +68,10 @@ internal object CurioSeeds {
         val completion = if (isSeries) {
             // A show counts as finished when its latest episode was finished; that is the only
             // signal the history carries, and it is the same rule Continue Watching uses.
-            if (newest.isCompleted()) SERIES_FINISHED else seriesProgressWeight(entries)
+            if (newest.curioCountsAsFinished()) SERIES_FINISHED else seriesProgressWeight(entries)
         } else {
             when {
-                newest.isCompleted() -> MOVIE_FINISHED
+                newest.curioCountsAsFinished() -> MOVIE_FINISHED
                 else -> progressWeight(newest.progressPercentage)
             }
         }
@@ -90,6 +90,21 @@ internal object CurioSeeds {
     }
 
     /**
+     * Whether Curio should treat this as watched to the end, for weighting a taste.
+     *
+     * The app's own completion mark is 90%, and credits usually begin before that, so someone who
+     * leaves the moment the credits roll is recorded as unfinished. They did finish the film; they
+     * simply did not sit through the names. Curio therefore counts anything past
+     * [CURIO_FINISHED_FRACTION] as finished.
+     *
+     * This is Curio's own view only. Nothing is written back: the watch history, the watched
+     * badges, Continue Watching and tracker sync all keep their existing behaviour, so a title
+     * that was left during the credits still shows as unfinished everywhere it did before.
+     */
+    private fun WatchProgress.curioCountsAsFinished(): Boolean =
+        isCompleted() || progressPercentage >= CURIO_FINISHED_FRACTION
+
+    /**
      * How far through a show the profile is, from how many of its episodes were started.
      *
      * This is deliberately gentle: without an episode count there is no way to know how much of
@@ -98,7 +113,7 @@ internal object CurioSeeds {
      */
     private fun seriesProgressWeight(entries: List<WatchProgress>): Double {
         val started = entries.count { it.position > 0L || it.progressPercentage > 0f }
-        val finished = entries.count { it.isCompleted() }
+        val finished = entries.count { it.curioCountsAsFinished() }
         return when {
             finished >= SERIES_FINISHED_EPISODES -> SERIES_WELL_WATCHED
             started >= 2 -> SERIES_STARTED
@@ -142,3 +157,11 @@ private const val SERIES_STARTED = 0.9
 private const val SERIES_FINISHED_EPISODES = 3
 private const val LOVE_WEIGHT = 1.5
 private const val LIKE_WEIGHT = 1.2
+
+/**
+ * Past this point a title counts as finished for Curio's weighting.
+ *
+ * Below the app's own 90% completion mark on purpose: credits start before the end, and leaving
+ * as they roll is finishing the film. This does not change what the app records as watched.
+ */
+private const val CURIO_FINISHED_FRACTION = 0.88f

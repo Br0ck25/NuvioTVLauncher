@@ -130,6 +130,62 @@ class CurioSeedsTest {
     }
 
     @Test
+    fun `a film left during the credits still counts as finished`() {
+        // 88% is below the app's 90% completion mark, but the credits have started and the
+        // viewer has effectively finished the film.
+        val credits = CurioSeeds.build(
+            listOf(progress("a", "Left at credits", position = 8_800L, duration = 10_000L))
+        ).single()
+        val trulyFinished = CurioSeeds.build(
+            listOf(progress("b", "Watched to the end", position = 9_900L, duration = 10_000L))
+        ).single()
+
+        assertEquals(
+            "leaving at the credits should weigh the same as finishing",
+            trulyFinished.weight,
+            credits.weight,
+            0.001,
+        )
+    }
+
+    @Test
+    fun `a film left before the credits does not count as finished`() {
+        val early = CurioSeeds.build(
+            listOf(progress("a", "Left early", position = 7_000L, duration = 10_000L))
+        ).single()
+        val finished = CurioSeeds.build(
+            listOf(progress("b", "Finished", position = 9_900L, duration = 10_000L))
+        ).single()
+
+        assertTrue(
+            "70% is not finished, so it must weigh less than a finished film",
+            early.weight < finished.weight,
+        )
+    }
+
+    @Test
+    fun `an episode left at the credits counts towards the show being watched`() {
+        // Three episodes, the last left at the credits rather than to the very end.
+        val history = listOf(
+            progress("tt1", "Show", "series", season = 1, episode = 1, position = 9_900L, lastWatched = 1L),
+            progress("tt1", "Show", "series", season = 1, episode = 2, position = 9_900L, lastWatched = 2L),
+            progress("tt1", "Show", "series", season = 1, episode = 3, position = 8_900L, lastWatched = 3L),
+        )
+
+        val seed = CurioSeeds.build(history).single()
+
+        assertTrue("a show watched to its credits has been watched", seed.weight > 1.0)
+    }
+
+    @Test
+    fun `watching to the credits does not alter what the app recorded`() {
+        // The guard for the rule above: Curio's opinion is local and must not leak.
+        val left = progress("a", "Left at credits", position = 8_800L, duration = 10_000L)
+
+        assertTrue("the app itself still calls this unfinished", !left.isCompleted())
+    }
+
+    @Test
     fun `a film and a show sharing an id stay separate`() {
         val seeds = CurioSeeds.build(
             listOf(
