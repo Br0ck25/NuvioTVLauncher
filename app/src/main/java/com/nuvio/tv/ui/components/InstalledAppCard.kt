@@ -97,7 +97,8 @@ fun InstalledAppCard(
                 .fillMaxSize()
                 .aspectRatio(if (tileShape.usesIcon) 1f else 16f / 9f),
             shape = CardDefaults.shape(cardShape),
-            colors = CardDefaults.colors(containerColor = NuvioTheme.colors.BackgroundCard),
+            // The square shapes have no card colour behind the icon: it fills the shape itself.
+            colors = CardDefaults.colors(containerColor = if (tileShape.usesIcon) Color.Transparent else NuvioTheme.colors.BackgroundCard),
             border = CardDefaults.border(
                 border = if (moving) Border(BorderStroke(4.dp, NuvioTheme.colors.Secondary), shape = cardShape) else Border.None,
                 focusedBorder = if (quietFocus) Border.None else Border(
@@ -113,8 +114,8 @@ fun InstalledAppCard(
                         bitmap = it.asImageBitmap(),
                         contentDescription = app.label,
                         // A banner fills the card; a square icon is shown whole.
-                        contentScale = if (bannerArt) ContentScale.Crop else ContentScale.Fit,
-                        modifier = if (bannerArt) Modifier.fillMaxSize() else Modifier.padding(if (tileShape == com.nuvio.tv.core.apps.AppTileShape.CIRCLE) 16.dp else 10.dp).fillMaxSize()
+                        contentScale = if (bannerArt || tileShape.usesIcon) ContentScale.Crop else ContentScale.Fit,
+                        modifier = if (bannerArt || tileShape.usesIcon) Modifier.fillMaxSize() else Modifier.padding(10.dp).fillMaxSize()
                     )
                 }
                 if (showHiddenBadges && (app.hidden || app.hiddenOnPage)) {

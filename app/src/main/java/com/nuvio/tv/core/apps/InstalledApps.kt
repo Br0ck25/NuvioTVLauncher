@@ -294,8 +294,9 @@ class InstalledAppsRepository @Inject constructor(
             IconChoice.fileName(choice)?.let { name ->
                 val custom = runCatching { BitmapFactory.decodeFile(File(customIconDir(), name).path) }.getOrNull()
                 if (custom != null) {
-                    images.put(cacheKey, custom)
-                    return@withContext custom
+                    val art = if (tileShape.usesIcon) AppTileArt.prepare(custom) else custom
+                    images.put(cacheKey, art)
+                    return@withContext art
                 }
             }
             val fromPack = runCatching {
@@ -309,18 +310,22 @@ class InstalledAppsRepository @Inject constructor(
                 }?.asAndroidBitmap()
             }.getOrNull()
             if (fromPack != null) {
-                images.put(cacheKey, fromPack)
-                return@withContext fromPack
+                val art = if (tileShape.usesIcon) AppTileArt.prepare(fromPack) else fromPack
+                images.put(cacheKey, art)
+                return@withContext art
             }
             runCatching {
                 val info = pm.getApplicationInfo(app.packageName, 0)
                 // Launcher: only the banner shape shows a TV app's banner; the square shapes use its icon.
                 val banner = app.isTvApp && !tileShape.usesIcon
                 val drawable = (if (banner) info.loadBanner(pm) else null) ?: info.loadIcon(pm)
-                // Banners are wider than tall; keep their shape, size icons to the card.
-                val w = if (banner) 320 else 192
-                val h = if (banner) 180 else 192
-                drawable.toBitmap(w, h)
+                if (tileShape.usesIcon) {
+                    // Filled to the whole shape, like Projectivy (see AppTileArt).
+                    AppTileArt.fullBleed(drawable) ?: AppTileArt.prepare(drawable.toBitmap(192, 192))
+                } else {
+                    // Banners are wider than tall; keep their shape, size icons to the card.
+                    drawable.toBitmap(if (banner) 320 else 144, if (banner) 180 else 144)
+                }
             }.getOrNull()?.also { images.put(cacheKey, it) }
         }
     }
