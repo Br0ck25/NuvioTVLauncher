@@ -303,6 +303,8 @@ fun HomeScreen(
     Box(
         modifier = Modifier.fillMaxSize()
     ) {
+        // Launcher: the focused Apps-row app's artwork as the background (behind the rows).
+        AppsRowBackdrop()
         when {
             !uiState.layoutPreferencesReady -> {
                 Unit

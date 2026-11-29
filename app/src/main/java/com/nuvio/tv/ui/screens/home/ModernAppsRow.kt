@@ -175,7 +175,8 @@ internal fun LazyItemScope.ModernAppsRowTile(
             onLongClick = { apps.contextMenuApp.value = payload.app },
             modifier = Modifier
                 .focusRequester(requester)
-                .onFocusChanged { if (it.isFocused) onFocused() },
+                .onFocusChanged { if (it.isFocused) onFocused() }
+                .reportAppsRowFocus(payload.app, appsVm::image),
             width = rememberHomeTile()?.width ?: 160.dp,
             showLabel = false,
             // The same corner as the poster cards in this row (the setting), so the tiles match.

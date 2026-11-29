@@ -9,6 +9,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import android.widget.Toast
 import androidx.compose.runtime.Composable
+import com.nuvio.tv.ui.screens.home.reportAppsRowFocus
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -96,7 +97,8 @@ fun InstalledAppsHomeRow(
                     loadImage = viewModel::image,
                     onClick = { viewModel.launch(app) },
                     onLongClick = { actionsFor = app },
-                    modifier = Modifier.focusRequester(requesters.getOrPut(app.packageName) { androidx.compose.ui.focus.FocusRequester() }),
+                    modifier = Modifier.focusRequester(requesters.getOrPut(app.packageName) { androidx.compose.ui.focus.FocusRequester() })
+                        .reportAppsRowFocus(app, viewModel::image),
                     width = tile?.width ?: 160.dp,
                     showLabel = false,
                     moving = move.carrying == app.packageName
