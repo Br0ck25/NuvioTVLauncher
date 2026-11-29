@@ -2238,6 +2238,11 @@
     <string name="player_next_episode_prompt_title">Continue watching?</string>
     <string name="player_next_episode_prompt_message">Do you want to play the next episode?</string>
     <string name="player_next_episode_prompt_yes">Yes</string>
+    <string name="curio_rate_question">How was it?</string>
+    <string name="curio_rate_love">Love it</string>
+    <string name="curio_rate_like">Like it</string>
+    <string name="curio_rate_not_for_me">Not for me</string>
+    <string name="curio_rate_dismiss_hint">Press Back to skip</string>
     <string name="player_next_episode_prompt_no">No, return to details</string>
     <string name="player_post_play_because">Because you watched %1$s</string>
     <string name="player_post_play_recommended">Recommended for you</string>
