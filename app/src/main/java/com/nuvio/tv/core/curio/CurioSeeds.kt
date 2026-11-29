@@ -40,7 +40,7 @@ internal object CurioSeeds {
             // Deduplicated on kind and id: a film and a series can share an addon id, and they are
             // different tastes, so keying on the id alone would silently drop one of them.
             .sortedByDescending { it.lastWatched }
-            .distinctBy { "${it.kind}:${it.id}" }
+            .distinctBy { CurioDeckBuilder.keyFor(it.kind, it.id) }
             .take(limit)
             .mapIndexed { index, entry ->
                 CurioSeed(

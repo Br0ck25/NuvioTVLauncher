@@ -17,7 +17,10 @@ import kotlin.math.ln1p
  */
 
 /** Which half of the shelf a title belongs to. */
-enum class CurioKind { Movie, Series }
+enum class CurioKind(val key: String) {
+    Movie("movie"),
+    Series("series"),
+}
 
 /** The quick answer to "what do I feel like", which reorders the shelf. */
 enum class CurioMood(val storageKey: String) {
