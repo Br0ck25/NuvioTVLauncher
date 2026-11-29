@@ -581,7 +581,6 @@ private fun PlaybackNavHost(
                 }
             ) {
             HomeScreen(
-                onOpenMusic = { navController.navigate(Screen.Music.route) { launchSingleTop = true } },
                 onNavigateToSettings = { navController.navigate(Screen.Settings.route) { launchSingleTop = true } },
                 onNavigateToDetail = { itemId, itemType, addonBaseUrl ->
                     val heroBackdrop = HeroBackdropState.consumeAndClear()

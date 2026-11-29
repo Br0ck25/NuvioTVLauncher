@@ -1110,7 +1110,7 @@ private fun MusicTopNavItem(
 }
 
 @Composable
-internal fun NowPlayingChip(
+private fun NowPlayingChip(
     playback: MusicPlayer.State,
     onClick: () -> Unit,
     onLongClick: () -> Unit,
