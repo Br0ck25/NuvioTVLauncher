@@ -32,6 +32,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.focusable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BookmarkBorder
+import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.DropdownMenu
@@ -138,7 +139,8 @@ fun LibraryScreen(
     showBuiltInHeader: Boolean = true,
     onNavigateToDetail: (String, String, String?) -> Unit,
     onNavigateToCatalogSeeAll: (String, String, String) -> Unit = { _, _, _ -> },
-    onCloudPlaybackResolved: (CloudLibraryPlaybackInfo) -> Unit = {}
+    onCloudPlaybackResolved: (CloudLibraryPlaybackInfo) -> Unit = {},
+    onOpenDownloads: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val watchedMovieIds by viewModel.watchedMovieIds.collectAsState()
@@ -347,21 +349,40 @@ fun LibraryScreen(
                     fontWeight = FontWeight.SemiBold,
                     letterSpacing = 0.5.sp
                 )
-                Text(
-                    text = when {
-                        viewMode == LibraryViewMode.Cloud -> stringResource(R.string.library_source_cloud).uppercase()
-                        viewMode == LibraryViewMode.Servers -> stringResource(R.string.library_source_servers).uppercase()
-                        uiState.sourceMode == LibrarySourceMode.TRAKT -> "TRAKT"
-                        uiState.sourceMode == LibrarySourceMode.SIMKL -> "SIMKL"
-                        uiState.sourceMode == LibrarySourceMode.MDBLIST -> "MDBLIST"
-                        uiState.isNuvioAccount -> "NUVIO"
-                        else -> stringResource(R.string.library_source_local)
-                    },
-                    style = MaterialTheme.typography.labelLarge,
-                    color = if (showBuiltInHeader) NuvioTheme.colors.TextTertiary else Color.Transparent,
-                    fontWeight = FontWeight.Medium,
-                    letterSpacing = 2.sp
-                )
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
+                    verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = when {
+                            viewMode == LibraryViewMode.Cloud -> stringResource(R.string.library_source_cloud).uppercase()
+                            viewMode == LibraryViewMode.Servers -> stringResource(R.string.library_source_servers).uppercase()
+                            uiState.sourceMode == LibrarySourceMode.TRAKT -> "TRAKT"
+                            uiState.sourceMode == LibrarySourceMode.SIMKL -> "SIMKL"
+                            uiState.sourceMode == LibrarySourceMode.MDBLIST -> "MDBLIST"
+                            uiState.isNuvioAccount -> "NUVIO"
+                            else -> stringResource(R.string.library_source_local)
+                        },
+                        style = MaterialTheme.typography.labelLarge,
+                        color = if (showBuiltInHeader) NuvioTheme.colors.TextTertiary else Color.Transparent,
+                        fontWeight = FontWeight.Medium,
+                        letterSpacing = 2.sp
+                    )
+                    Button(
+                        onClick = onOpenDownloads,
+                        colors = ButtonDefaults.colors(
+                            containerColor = NuvioTheme.colors.BackgroundCard,
+                            contentColor = NuvioTheme.colors.TextPrimary
+                        )
+                    ) {
+                        Icon(
+                            Icons.Default.Download,
+                            contentDescription = null,
+                            modifier = Modifier.padding(end = NuvioTheme.spacing.sm)
+                        )
+                        Text(stringResource(R.string.vod_downloads_title))
+                    }
+                }
             }
         }
 
