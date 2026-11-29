@@ -155,6 +155,7 @@ private fun sectionKeyForRoute(route: String): String? = when (route) {
     Screen.Recordings.route -> SectionScales.RECORDINGS
     Screen.YouTube.route -> SectionScales.YOUTUBE
     Screen.Music.route -> SectionScales.MUSIC
+    Screen.Curio.route -> SectionScales.HOME
     else -> null
 }
 
@@ -2111,6 +2112,18 @@ private fun PlaybackNavHost(
             // hidden behind Music's own rail, and Left opens Nuvio's menu over it.
             SectionScaleHost(sectionKeyForRoute(Screen.Music.route)) {
                 com.nuvio.tv.music.MusicScreen()
+            }
+        }
+
+        composable(Screen.Curio.route) {
+            // Curio: local discovery, ranked from this profile's own history.
+            SectionScaleHost(sectionKeyForRoute(Screen.Curio.route)) {
+                com.nuvio.tv.ui.screens.curio.CurioScreen(
+                    onOpenDetail = { id, type ->
+                        navController.navigate(Screen.Detail.createRoute(itemId = id, itemType = type))
+                    },
+                    onClose = { navController.popBackStack() },
+                )
             }
         }
 
