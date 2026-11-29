@@ -24,6 +24,7 @@ fun BoxScope.LauncherHomeOverlays(
     onNavigateToSettings: () -> Unit,
     onOpenDownloads: () -> Unit,
     downloadsFocusRequester: FocusRequester,
+    onOpenMusic: () -> Unit = {},
 ) {
     var showSettingsDrawer by rememberSaveable { mutableStateOf(false) }
     var showNotificationsDrawer by rememberSaveable { mutableStateOf(false) }
@@ -46,7 +47,7 @@ fun BoxScope.LauncherHomeOverlays(
             modifier = Modifier.align(Alignment.TopEnd)
         )
     }
-    if (!showHomeLoader) HomeMusicPill()
+    if (!showHomeLoader) HomeMusicPill(onOpenMusic)
     if (showSettingsDrawer) {
         HomeSettingsDrawer(
             onDismiss = { showSettingsDrawer = false },
