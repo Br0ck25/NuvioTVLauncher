@@ -776,4 +776,6 @@
     <string name="iptv_settings_group_tags_count">"%1$d channels · %2$d groups"</string>
     <string name="iptv_settings_group_tags_clear">"Clear all"</string>
     <string name="iptv_settings_group_tags_done">"Done"</string>
+    <string name="iptv_settings_freeze_frame_on_switch">"Freeze the picture when changing channels"</string>
+    <string name="iptv_settings_freeze_frame_on_switch_detail">"Keep the last picture on screen while the next channel starts, instead of a black screen"</string>
 </resources>

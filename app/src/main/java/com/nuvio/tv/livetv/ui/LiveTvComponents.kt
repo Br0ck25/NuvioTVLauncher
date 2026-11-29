@@ -656,6 +656,7 @@ internal fun LivePlayerSurface(
     val currentMode = androidx.compose.runtime.rememberUpdatedState(aspectMode)
     val currentShape = androidx.compose.runtime.rememberUpdatedState(pictureShape)
     val currentZoom = androidx.compose.runtime.rememberUpdatedState(videoZoom)
+    val freezeFrame by com.nuvio.tv.livetv.player.rememberFreezeFrameOnSwitch()
     fun reshape(view: PlayerView) = view.post {
         com.nuvio.tv.livetv.player.LivePictureShape.apply(view, currentShape.value, currentMode.value, currentZoom.value)
     }
@@ -670,6 +671,7 @@ internal fun LivePlayerSurface(
                 if (player != null) onAttached()
             }
             view.resizeMode = if (aspectMode != null) AspectRatioFrameLayout.RESIZE_MODE_FIT else resizeMode
+            view.setKeepContentOnPlayerReset(freezeFrame)
             reshape(view)
         }
     )

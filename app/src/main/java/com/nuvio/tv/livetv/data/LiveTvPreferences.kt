@@ -176,6 +176,7 @@ class LiveTvPreferences @Inject constructor(
         val onDemandStreamsPosition = stringPreferencesKey("on_demand_streams_position")
         val onDemandAutoPlay = booleanPreferencesKey("on_demand_auto_play")
         val onDemandPlayDirect = booleanPreferencesKey("on_demand_play_direct")
+        val freezeFrameOnSwitch = booleanPreferencesKey("freeze_frame_on_switch")
         val searchOrder = stringPreferencesKey("search_order")
         val searchPreview = booleanPreferencesKey("search_preview")
         val onDemandAddonPosters = booleanPreferencesKey("on_demand_addon_posters")
@@ -736,6 +737,7 @@ class LiveTvPreferences @Inject constructor(
             onDemandStreamsPosition = p[Keys.onDemandStreamsPosition] ?: d.onDemandStreamsPosition,
             onDemandAutoPlay = p[Keys.onDemandAutoPlay] ?: d.onDemandAutoPlay,
             onDemandPlayDirect = p[Keys.onDemandPlayDirect] ?: d.onDemandPlayDirect,
+            freezeFrameOnSwitch = p[Keys.freezeFrameOnSwitch] ?: d.freezeFrameOnSwitch,
             searchOrder = p[Keys.searchOrder] ?: d.searchOrder,
             searchPreview = p[Keys.searchPreview] ?: d.searchPreview,
             onDemandAddonPosters = p[Keys.onDemandAddonPosters] ?: d.onDemandAddonPosters,
@@ -1163,6 +1165,7 @@ class LiveTvPreferences @Inject constructor(
         p[Keys.onDemandStreamsPosition] = s.onDemandStreamsPosition
         p[Keys.onDemandAutoPlay] = s.onDemandAutoPlay
         p[Keys.onDemandPlayDirect] = s.onDemandPlayDirect
+        p[Keys.freezeFrameOnSwitch] = s.freezeFrameOnSwitch
         p[Keys.searchOrder] = s.searchOrder
         p[Keys.searchPreview] = s.searchPreview
         p[Keys.onDemandAddonPosters] = s.onDemandAddonPosters
