@@ -29,6 +29,8 @@ internal object CurioDeckBuilder {
         mood: CurioMood = CurioMood.ForYou,
         rotationSeed: Int = 0,
         nowYear: Int? = null,
+        /** Restricts the shelf to one genre; null means every taste. */
+        genre: String? = null,
     ): CurioDeck {
         if (catalogRows.isEmpty() || history.isEmpty()) return CurioDeck()
 
@@ -63,7 +65,7 @@ internal object CurioDeckBuilder {
         if (candidates.isEmpty()) return CurioDeck()
 
         return buildCurioDeck(
-            candidates = candidates,
+            candidates = filterByGenre(candidates, genre),
             seeds = seedsWithGenres,
             mood = mood,
             reactions = reactions,

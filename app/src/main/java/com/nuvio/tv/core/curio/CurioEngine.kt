@@ -268,6 +268,53 @@ internal fun pickForTaste(
 }
 
 /**
+ * The genres a profile actually watches, most-watched first.
+ *
+ * Built from the seeds rather than from a fixed list, so the strip offers "Anime" and "Western"
+ * only to someone who watches them, instead of every genre in a catalogue. A viewer with no
+ * history has no genres, which is honest: there is nothing to filter by yet.
+ */
+internal fun curioGenreStrip(seeds: List<CurioSeed>, limit: Int = CURIO_GENRE_STRIP_SIZE): List<String> {
+    if (seeds.isEmpty()) return emptyList()
+    val counts = HashMap<String, Double>()
+    val seen = HashMap<String, Int>()
+    seeds.forEach { seed ->
+        val share = seed.strength
+        seed.genres.map(::normalize).distinct().forEach { genre ->
+            counts[genre] = (counts[genre] ?: 0.0) + share
+            seen[genre] = (seen[genre] ?: 0) + 1
+        }
+    }
+    // Ordered by weight, then by how many titles carry it: recency alone lets one recent film
+    // outrank a genre watched repeatedly, and a strip should lead with the taste seen most.
+    return counts.entries
+        .sortedWith(
+            compareByDescending<Map.Entry<String, Double>> { it.value }
+                .thenByDescending { seen[it.key] ?: 0 }
+                .thenBy { it.key }
+        )
+        .take(limit)
+        .map { it.key }
+}
+
+/**
+ * A shelf filtered to one genre.
+ *
+ * Unlike the mood strip, which leans, this restricts: choosing "Horror" means wanting horror, so a
+ * title without that genre is not a weaker answer, it is the wrong one.
+ */
+internal fun filterByGenre(
+    candidates: List<CurioCandidate>,
+    genre: String?,
+): List<CurioCandidate> {
+    if (genre.isNullOrBlank()) return candidates
+    val wanted = normalize(genre)
+    return candidates.filter { candidate ->
+        candidate.item.genres.any { normalize(it) == wanted }
+    }
+}
+
+/**
  * Builds both shelves, each from the tastes of its own kind.
  *
  * Films and series are scored separately because their tastes differ: someone's film history says
@@ -446,6 +493,8 @@ private fun MetaPreview.isMovie(): Boolean = type.name.equals("MOVIE", ignoreCas
 
 internal const val CURIO_SEED_LIMIT = 8
 internal const val CURIO_MAX_TASTES = 3
+/** Genres offered as a filter: enough to be useful, few enough to scroll with a remote. */
+internal const val CURIO_GENRE_STRIP_SIZE = 10
 internal const val CURIO_ROW_SIZE = 12
 internal const val CURIO_MIN_ROW_SIZE = 3
 internal const val CURIO_CLUSTER_THRESHOLD = 0.5
