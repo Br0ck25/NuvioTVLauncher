@@ -657,9 +657,6 @@ private fun PlaybackNavHost(
                 },
                 onNavigateToFolderDetail = { collectionId, folderId ->
                     navController.navigate(Screen.FolderDetail.createRoute(collectionId, folderId))
-                },
-                onOpenDownloads = {
-                    navController.navigate(Screen.VodDownloads.route) { launchSingleTop = true }
                 }
             )
             }
@@ -2003,6 +2000,9 @@ private fun PlaybackNavHost(
                             cloudSessionToken = info.sessionToken
                         )
                     )
+                },
+                onOpenDownloads = {
+                    navController.navigate(Screen.VodDownloads.route) { launchSingleTop = true }
                 }
             )
         }

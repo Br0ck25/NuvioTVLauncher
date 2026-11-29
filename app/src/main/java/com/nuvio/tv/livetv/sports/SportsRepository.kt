@@ -1365,6 +1365,12 @@ class SportsRepository @Inject constructor(
                 if (applyTsdbIndex(raw)) {
                     tsdbIndexAt = System.currentTimeMillis()
                     sportsCatching { File(dir, "tsdb_index.json").writeText(raw) }
+                } else {
+                    // The service answered but with nothing usable in it. Waiting the usual 11
+                    // hours would leave every league it carries missing for the rest of the day,
+                    // so this is retried much sooner. The saved index is deliberately not
+                    // overwritten: an empty answer must not throw away the last good copy.
+                    tsdbIndexAt = now - 25 * MINUTE
                 }
             } ?: run { tsdbIndexAt = now - 11 * HOUR }
         }
@@ -1399,7 +1405,15 @@ class SportsRepository @Inject constructor(
             tsdbData.update { it + (id to LeagueData(list, at, null)) }
             sportsCatching { File(dir, "tsdb_$tid.json").writeText(raw) }
         }
-        if (!requiredOnly && tsdbData.value.keys.any { it !in wanted }) tsdbData.update { m -> m.filterKeys { it in wanted } }
+        // Only tidy up when the league list actually loaded. It comes from the shared data
+        // service, and when that answers with an empty or broken list this used to delete every
+        // league it had already fetched — a league missing from a bad index (HNL among them) lost
+        // its games on the device and could not come back, because the next run read the same
+        // empty list. With no list, what is already stored is the best copy there is.
+        val listLoaded = SportsCatalog.extra.isNotEmpty()
+        if (!requiredOnly && listLoaded && tsdbData.value.keys.any { it !in wanted }) {
+            tsdbData.update { m -> m.filterKeys { it in wanted } }
+        }
     }
 
     /** The non-league leagues and their teams, from the list file. False if it couldn't be read. */
@@ -1670,7 +1684,12 @@ class SportsRepository @Inject constructor(
         }
         scheduleData.value = sched
         val ts = HashMap<String, LeagueData>()
-        for (id in (followedLeagueIds(f).filter { it.startsWith("tsdb/") } + tsdbAlias.keys).distinct()) {
+        // Every league whose season is saved, not only the ones followed: the saved files are the
+        // only copy of a league's games when the shared data service is missing it, so reading
+        // them back is what keeps it on the page. Leagues with no saved file are skipped below.
+        val savedTsdb = (followedLeagueIds(f).filter { it.startsWith("tsdb/") } +
+                tsdbAlias.keys + SportsCatalog.all.map { it.id }).distinct().filter { fromTsdb(it) }
+        for (id in savedTsdb) {
             val l = SportsCatalog.league(id) ?: continue
             val file = File(dir, "tsdb_${tsdbFileId(id)}.json")
             if (!file.exists()) continue

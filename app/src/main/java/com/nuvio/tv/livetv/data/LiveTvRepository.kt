@@ -2651,6 +2651,9 @@ class LiveTvRepository @Inject constructor(
      */
     private suspend fun buildProgramsInner(settings: LiveTvSettings, targets: List<EpgTarget>, forceRead: Boolean = false) = withContext(BackgroundWork.cpu()) {
         val all = _channels.value
+        // What the guide is pointed at right now, before this read replaces it. How many of these
+        // channels the new read matches decides whether the new result is worth storing at all.
+        val matchesBefore = _autoMatches.value
         if (all.isEmpty()) {
             _programs.value = emptyMap()
             return@withContext
@@ -3080,6 +3083,38 @@ class LiveTvRepository @Inject constructor(
         val links = HashMap<String, EpgDatabase.GuideLink>(auto.size + overrides.size)
         auto.forEach { (key, a) -> links[key] = EpgDatabase.GuideLink(a.sourceId, a.xmltvId, tvgShifts[key] ?: 0L) }
         overrides.forEach { (key, a) -> if (!a.isNone) links[key] = EpgDatabase.GuideLink(a.sourceId, a.xmltvId, tvgShifts[key] ?: 0L) }
+
+        // A re-read must never leave the guide worse off than it already was.
+        //
+        // A guide file whose listings have not arrived yet — a provider still filling in its
+        // schedule, or a read that only sees part of it — matches almost nothing, where the copy
+        // already stored matched thousands. Storing that result wiped a working guide and left it
+        // empty, and the next update read the same incomplete file and wiped it again, so it never
+        // came back. Keeping the copy we have is always better than replacing it with less.
+        //
+        // Only a collapse is refused, and only for guides still switched on:
+        //  * more than half the coverage lost is a file that is still filling in, never a real
+        //    change — a playlist edit or a guide losing a few channels is stored as before.
+        //  * channels that are gone from the playlist are not counted, so deleting channels or a
+        //    playlist never trips this.
+        //  * removing or disabling a guide leaves its channels out of the count for the same
+        //    reason: taking its listings away is what was asked for.
+        val liveGuideFiles = reads.values.mapTo(HashSet()) { it.target.fileId }
+        val previousLinks = matchesBefore.count { (key, match) ->
+            key in channelKeys && key !in overrides && match.sourceId in liveGuideFiles
+        }
+        val newCoverage = auto.size
+        if (guideReadCollapsed(previousLinks, newCoverage)) {
+            LIVE_REPORT.add(
+                "Guide: kept the guide already stored — this read matched $newCoverage channels " +
+                    "against the ${previousLinks} it had before. The file is probably still " +
+                    "filling in, so nothing was replaced."
+            )
+            // Nothing is stored and nothing on screen is touched: the guide that already works
+            // stays exactly as it is, and the next update tries the file again.
+            return@withContext
+        }
+
         val storeStart = System.currentTimeMillis()
         val stored = runCatching {
             val fp = guideFingerprint(settings, targets)
@@ -4231,6 +4266,21 @@ class LiveTvRepository @Inject constructor(
     companion object {
         private const val TAG = "LiveTvRepository"
         private const val HOUR = 60L * 60L * 1000L
+
+        /**
+         * Whether a guide read has collapsed against what is already stored, so much that the file
+         * is almost certainly still filling in and the stored guide is better kept.
+         *
+         * Only a fall to less than half counts. A playlist edit, a handful of channels losing their
+         * guide, or a guide being removed all move the numbers a little and are stored as before; a
+         * file with its listings missing falls off a cliff (2,303 guide channels with only 29
+         * matched, in the report this was written for). Three matches is the floor, so one or two
+         * channels that happen to point at a guide can never freeze updates; and the guard lifts by
+         * itself as soon as the file starts matching again, so a guide that really is gone is not
+         * held on to for good.
+         */
+        internal fun guideReadCollapsed(previousLinks: Int, newCoverage: Int): Boolean =
+            previousLinks > 2 && newCoverage * 2 < previousLinks
 
         /** Spacing applied after the first refusal from a provider, doubled while it keeps refusing. */
         private const val ARCHIVE_BACKOFF_START_MS = 250L

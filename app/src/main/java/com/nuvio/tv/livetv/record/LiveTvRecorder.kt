@@ -21,6 +21,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import org.json.JSONObject
@@ -322,24 +323,48 @@ class LiveTvRecorder @Inject constructor(
      */
     fun combine(id: String, toShare: Boolean) {
         val rec = _recordings.value.firstOrNull { it.id == id } ?: return
+        startCombine(rec, toShare, announce = true)
+    }
+
+    /**
+     * Joins a recording into one file once it has finished, then drops the segments it was made
+     * from, so a recording is one file named after the show instead of a folder of `.ts` pieces.
+     *
+     * Only ever called on a recording that finished normally. The segments are removed only after
+     * the joined file exists and holds the bytes that were copied into it, so a join that fails
+     * part-way leaves the recording exactly as it was and nothing is lost.
+     */
+    private fun autoCombineOnFinish(rec: LiveTvRecording) {
+        if (rec.smb) return           // the share's own Exports folder is the user's to manage
+        if (rec.durationSec <= 0) return
+        if (!File(rec.dir, "index.m3u8").exists()) return
+        startCombine(rec, toShare = false, announce = false, tidyAfter = true)
+    }
+
+    private fun startCombine(
+        rec: LiveTvRecording,
+        toShare: Boolean,
+        announce: Boolean,
+        tidyAfter: Boolean = false
+    ) {
         if (_combine.value != null) {
-            LiveTvNotice.show(context.getString(R.string.iptv_rec_combine_busy))
+            if (announce) LiveTvNotice.show(context.getString(R.string.iptv_rec_combine_busy))
             return
         }
         if (_move.value != null) {
-            LiveTvNotice.show("Wait for the move to finish")
+            if (announce) LiveTvNotice.show("Wait for the move to finish")
             return
         }
         if (rec.isRecording) {
-            LiveTvNotice.show(context.getString(R.string.iptv_rec_combine_stop_first))
+            if (announce) LiveTvNotice.show(context.getString(R.string.iptv_rec_combine_stop_first))
             return
         }
         if (rec.durationSec <= 0) {
-            LiveTvNotice.show(context.getString(R.string.iptv_rec_combine_no_pieces))
+            if (announce) LiveTvNotice.show(context.getString(R.string.iptv_rec_combine_no_pieces))
             return
         }
         if (toShare && !RecordingStorage.isSmbConfigured(context)) {
-            LiveTvNotice.show(context.getString(R.string.iptv_rec_combine_no_config))
+            if (announce) LiveTvNotice.show(context.getString(R.string.iptv_rec_combine_no_config))
             return
         }
         scope.launch {
@@ -350,20 +375,48 @@ class LiveTvRecorder @Inject constructor(
             _combine.value = null
             result.fold(
                 onSuccess = {
-                    LiveTvNotice.show(context.getString(R.string.iptv_rec_combine_done, it.destination))
+                    if (tidyAfter) tidyJoined(rec, it)
+                    if (announce) LiveTvNotice.show(context.getString(R.string.iptv_rec_combine_done, it.destination))
                 },
                 onFailure = {
                     if (it is kotlinx.coroutines.CancellationException) throw it
-                    LiveTvNotice.show(
+                    // Left exactly as it was: the segments are still the only copy, so a failed
+                    // join must never have touched them.
+                    if (announce) LiveTvNotice.show(
                         context.getString(
                             R.string.iptv_rec_combine_failed,
                             it.message ?: it.javaClass.simpleName
                         )
-                    )
+                    ) else note("Recording \"${rec.title}\": couldn't join into one file (${it.message ?: it.javaClass.simpleName}); the pieces are kept")
                 }
             )
         }
     }
+
+    /**
+     * Removes the segment folder behind a joined recording, once the joined file is confirmed to
+     * hold every byte that went into it. A recording whose joined file is short or missing keeps
+     * its segments and its place in the list.
+     */
+    private fun tidyJoined(rec: LiveTvRecording, result: CombineResult) {
+        if (result.bytes <= 0L) return
+        // The destination the join itself reported, not a name worked out again: a second
+        // recording of the same show on the same day is saved as "... (2).ts".
+        val joined = File(result.destination)
+        if (!joined.exists() || joined.length() != result.bytes) {
+            note("Recording \"${rec.title}\": joined file didn't match the pieces; they are kept")
+            return
+        }
+        runCatching { File(rec.dir).deleteRecursively() }
+            .onSuccess {
+                // The list is rebuilt by scanning the recordings folders, so dropping the folder
+                // is what forgets it; there is no separate index to update.
+                _recordings.value = _recordings.value.filterNot { it.id == rec.id }
+                note("Recording \"${rec.title}\": joined into \"${joined.name}\"; pieces removed")
+            }
+    }
+
+    private fun note(line: String) = com.nuvio.tv.livetv.model.LiveTvLoadReport.add(line)
 
     /** The drive id a recording is on ("" for this device), or null if its drive isn't plugged in. */
     fun storageIdOf(rec: LiveTvRecording): String? =
@@ -647,6 +700,9 @@ class LiveTvRecorder @Inject constructor(
                 stopRequested.remove(rec.id)
                 stopServiceIfIdle()
                 com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Recording \"${done.title}\" finished: ${done.status}" + (done.problem?.let { " ($it)" } ?: ""))
+                // One file named after the show, instead of a folder of pieces left for the user
+                // to join by hand.
+                if (done.status == RecordingStatus.DONE) runCatching { autoCombineOnFinish(done) }
                 // Stopped by hand before anything came in: not a failure to try again later.
                 if (!(byHand && done.status == RecordingStatus.FAILED)) runCatching { onFinished(done) }
             }

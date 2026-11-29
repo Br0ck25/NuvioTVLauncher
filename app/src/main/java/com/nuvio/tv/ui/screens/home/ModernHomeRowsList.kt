@@ -91,7 +91,6 @@ internal fun ModernHomeRowsList(
     verticalRowBringIntoViewSpec: BringIntoViewSpec,
     onRowItemFocusedInternal: (String, Int, Boolean) -> Unit,
     onNavigateToDetail: (String, String, String) -> Unit,
-    onMoveFocusToDownloads: () -> Boolean = { false },
     onNavigateToFolderDetail: (String, String) -> Unit,
     onLoadMoreCatalog: (String, String, String) -> Unit,
     onContinueWatchingClick: (ContinueWatchingItem) -> Unit,
@@ -308,17 +307,16 @@ internal fun ModernHomeRowsList(
                         activeRowKey.value == firstRowKey &&
                         !liveTvAbove
                     ) return@onPreviewKeyEvent true
-                    // Jumping to the Downloads button is the last resort for Up from the top row,
-                    // so it is checked after everything above.
+                    // Up from the top row opens a Live TV row tucked away above it, so it is
+                    // checked after everything above.
                     //
                     // It used to swallow the press whenever there was a Live TV row above, unless
                     // the row had already reported itself "available" — which it does from its own
-                    // composition, later than the first Up. In that window Up went to Downloads
+                    // composition, later than the first Up. In that window Up went elsewhere
                     // instead of opening the tucked-away row.
                     //
-                    // Now the reveal target is asked to take the highlight first: if it does, it
-                    // gets the press and this returns false. Downloads is only used when that fails,
-                    // i.e. when there is genuinely no Live TV row above to open.
+                    // Now the reveal target is asked to take the highlight: if it does, it gets the
+                    // press and this returns false.
                     if (event.type == KeyEventType.KeyDown &&
                         event.key == Key.DirectionUp &&
                         activeRowKey.value == firstRowKey
@@ -326,7 +324,6 @@ internal fun ModernHomeRowsList(
                         if (liveTvRowAbove == true && focusManager.moveFocus(FocusDirection.Up)) {
                             return@onPreviewKeyEvent true
                         }
-                        if (onMoveFocusToDownloads()) return@onPreviewKeyEvent true
                     }
                     if (event.type == KeyEventType.KeyDown &&
                         event.key == Key.DirectionDown &&

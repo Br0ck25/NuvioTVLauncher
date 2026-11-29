@@ -994,8 +994,15 @@ internal fun PlayerRuntimeController.initializePlayer(
             }
             com.nuvio.tv.core.player.dvmkv.DolbyVisionCompatibility.setHdr10BaseLayerModeActive(isHdr10BaseLayerModeActive)
             isMapDv7ToHevcActiveForCurrentPlayback = mapDv7ToHevcEnabled
+            // The decoder rescue below has to follow the mode that is actually active this
+            // playback, not just AUTO's decision. It used to read dv7AutoResult, which is null
+            // whenever a mode is picked by hand, so choosing "Convert to DV8.1" yourself never
+            // armed the fallback: on a box whose DV decoder doesn't advertise Profile 8 the
+            // standard selector found nothing and the HEVC base layer played, i.e. HDR10 on a
+            // display the user had set to Dolby Vision. isExperimentalDv7ToDv81Active... is the
+            // same condition the conversion itself uses, so the two can't disagree.
             val convertToDv81Active = !mapDv7ToHevcEnabled &&
-                    dv7AutoResult?.decision == DolbyVisionBaseLayerPolicy.Decision.CONVERT_TO_DV81
+                    isExperimentalDv7ToDv81ActiveForCurrentPlayback
             val forceSoftwareVideo = forceSoftwareVideoDecoderForStreamUrl == currentStreamUrl
             if (forceSoftwareVideo) {
                 Log.i(PlayerRuntimeController.TAG, "VIDEO_DECODER: retrying this stream with a software decoder")
