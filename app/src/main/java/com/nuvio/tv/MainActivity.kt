@@ -1458,6 +1458,10 @@ open class MainActivity : ComponentActivity() {
                         LauncherProfileSwitchEffect(launcher) {
                             if (profiles.size > 1 || activeProfileHasPin) handleSwitchProfile()
                         }
+                        com.nuvio.tv.ui.screens.profile.ProfileIdleReturn(
+                            enabled = profiles.size > 1 || activeProfileHasPin,
+                            onIdle = handleSwitchProfile
+                        )
                         Box(modifier = Modifier.fillMaxSize()) {
                             CompositionLocalProvider(
                                 LocalNavViewModelStoreOwner provides navViewModelStoreOwner,
@@ -1714,6 +1718,7 @@ open class MainActivity : ComponentActivity() {
     override fun onUserInteraction() {
         super.onUserInteraction()
         ambientIdleController.onInteraction()
+        com.nuvio.tv.ui.screens.profile.ProfileIdle.touch()
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {

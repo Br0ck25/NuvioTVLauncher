@@ -110,6 +110,7 @@ jobs:
           IMDB_RATINGS_API_BASE_URL: ${{ secrets.IMDB_RATINGS_API_BASE_URL }}
           IMDB_TAPFRAME_API_BASE_URL: ${{ secrets.IMDB_TAPFRAME_API_BASE_URL }}
           INTRODB_API_URL: ${{ secrets.INTRODB_API_URL }}
+          DEBUG_REPORT_DISCORD_WEBHOOK: ${{ secrets.DEBUG_REPORT_DISCORD_WEBHOOK }}
         run: |
           : > local.properties
           if [ -n "$LOCAL_PROPERTIES_BASE64" ]; then printf '%s' "$LOCAL_PROPERTIES_BASE64" | base64 --decode > local.properties; fi
@@ -158,6 +159,7 @@ jobs:
           set_prop SPOTIFY_LINK_BASE_URL "${SPOTIFY_LINK_BASE_URL:-https://br0ck25.github.io/NuvioTVLauncher/spotify-link}"
           set_prop IMDB_RATINGS_API_BASE_URL "$IMDB_RATINGS_API_BASE_URL"
           set_prop IMDB_TAPFRAME_API_BASE_URL "$IMDB_TAPFRAME_API_BASE_URL"
+          set_prop DEBUG_REPORT_DISCORD_WEBHOOK "$DEBUG_REPORT_DISCORD_WEBHOOK"
           set_prop INTRODB_API_URL "${INTRODB_API_URL:-https://api.introdb.app/}"
           # Names only, never values.
           echo "Keys set:"; sed -E 's/[[:space:]]*=.*//' local.properties | grep -v '^[[:space:]]*$' | sort -u
@@ -189,6 +191,9 @@ jobs:
 
       - name: Build the release APKs
         timeout-minutes: 80
+        env:
+          # Nuvio One's build refuses a release missing any of its keys; ours does not hold them all.
+          ALLOW_MISSING_RELEASE_KEYS: 'true'
         run: |
           chmod +x gradlew
           ./gradlew --console=plain :app:assembleFullRelease --stacktrace --no-daemon --max-workers=2             -Dorg.gradle.jvmargs="-Xmx5120m -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8"             -Pkotlin.daemon.jvmargs="-Xmx6144m" \

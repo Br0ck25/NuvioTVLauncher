@@ -158,7 +158,9 @@ gradle.taskGraph.whenReady {
     val buildingRelease = allTasks.any { task ->
         task.name.startsWith("assemble") && task.name.contains("Release", ignoreCase = true)
     }
-    if (buildingRelease) {
+    // Fork: our CI does not hold every Nuvio One key (Trakt secret, Premiumize, ...), so it sets
+    // ALLOW_MISSING_RELEASE_KEYS=true and the missing ones are only listed.
+    if (buildingRelease && !truthy(env("ALLOW_MISSING_RELEASE_KEYS"))) {
         val missing = missingReleaseKeys()
         if (missing.isNotEmpty()) {
             throw GradleException(

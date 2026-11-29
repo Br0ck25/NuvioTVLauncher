@@ -879,7 +879,6 @@ private fun MusicTopNavigation(
                 .height(96.dp)
                 .padding(horizontal = 24.dp)
         ) {
-            MusicBrand(Modifier.align(Alignment.CenterStart))
             MusicNavigationPill(
                 selectedTab = selectedTab,
                 onTabSelected = onTabSelected,
@@ -1111,7 +1110,7 @@ private fun MusicTopNavItem(
 }
 
 @Composable
-private fun NowPlayingChip(
+internal fun NowPlayingChip(
     playback: MusicPlayer.State,
     onClick: () -> Unit,
     onLongClick: () -> Unit,

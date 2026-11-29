@@ -100,7 +100,8 @@ fun HomeScreen(
     onNavigateToCatalogSeeAll: (String, String, String) -> Unit = { _, _, _ -> },
     onNavigateToFolderDetail: (String, String) -> Unit = { _, _ -> },
     onNavigateToSettings: () -> Unit = {},
-    onOpenDownloads: () -> Unit = {}
+    onOpenDownloads: () -> Unit = {},
+    onOpenMusic: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val homeVodActions = com.nuvio.tv.livetv.home.LocalHomeVodActions.current
@@ -493,7 +494,7 @@ fun HomeScreen(
         }
 
         // Launcher: top-right buttons (Nuvio One's Downloads button is the first one in that bar).
-        LauncherHomeOverlays(scrollToTopTrigger, showHomeLoader, onNavigateToSettings, onOpenDownloads, downloadsFocusRequester)
+        LauncherHomeOverlays(scrollToTopTrigger, showHomeLoader, onNavigateToSettings, onOpenDownloads, downloadsFocusRequester, onOpenMusic)
     }
 
     val selectedPoster = posterOptionsTarget
