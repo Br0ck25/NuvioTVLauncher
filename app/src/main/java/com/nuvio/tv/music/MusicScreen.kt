@@ -125,7 +125,7 @@ fun MusicScreen(
     val account by accountViewModel.state.collectAsState()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    var showNowPlaying by remember { mutableStateOf(false) }
+    var showNowPlaying by remember { mutableStateOf(MusicLaunchRequest.consumeNowPlaying()) }
     var musicVideo by remember { mutableStateOf<MusicVideoRequest?>(null) }
     var musicVideoMinimized by remember { mutableStateOf(false) }
     var showSettings by remember { mutableStateOf(false) }
