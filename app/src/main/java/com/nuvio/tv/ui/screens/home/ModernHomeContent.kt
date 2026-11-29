@@ -1158,6 +1158,8 @@ fun ModernHomeContent(
                 onTrailerEnded = onTrailerEndedLambda,
                 onFirstFrameRendered = onFirstFrameRenderedLambda
             )
+            // Launcher: a highlighted Apps-row app replaces the hero picture with its own artwork.
+            val appsRowShowing = AppsRowBackdrop(coverHero = true)
 
             val heroMetadataModifier = remember(rowHorizontalPadding, rowsViewportHeight) {
                 Modifier
@@ -1166,7 +1168,7 @@ fun ModernHomeContent(
                     .fillMaxWidth(MODERN_HERO_TEXT_WIDTH_FRACTION)
             }
 
-            HeroTitleBlock(
+            if (!appsRowShowing) HeroTitleBlock(
                 previewProvider = {
                     val state = heroSceneStateLambda()
                     if (isRapidHorizontalNav.value || state.enrichmentActive) null

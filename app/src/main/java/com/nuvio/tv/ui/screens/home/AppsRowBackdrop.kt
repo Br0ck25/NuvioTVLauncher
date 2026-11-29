@@ -64,7 +64,8 @@ fun Modifier.reportAppsRowFocus(app: InstalledApp, loadImage: suspend (Installed
 }
 
 @Composable
-fun AppsRowBackdrop() {
+/** [coverHero]: also paints an opaque black base (Modern Home, where a hero picture sits behind). Returns whether an app is highlighted. */
+fun AppsRowBackdrop(coverHero: Boolean = false): Boolean {
     val focus by AppsRowFocus.current.collectAsState()
     // Keep showing the last app while the picture fades out.
     var shown by remember { mutableStateOf<AppsRowFocus.Focus?>(null) }
@@ -74,13 +75,14 @@ fun AppsRowBackdrop() {
         animationSpec = tween(durationMillis = 450),
         label = "appsRowBackdrop"
     )
-    val current = shown ?: return
-    if (alpha <= 0.01f) return
+    val active = focus != null
+    val current = shown ?: return active
+    if (alpha <= 0.01f) return active
     val bitmap by produceState<Bitmap?>(initialValue = null, current.app.packageName, current.app.iconKey) {
         value = current.loadImage(current.app)
     }
-    val art = bitmap ?: return
-    Box(Modifier.fillMaxSize().alpha(alpha)) {
+    val art = bitmap ?: return active
+    Box(Modifier.fillMaxSize().alpha(alpha).then(if (coverHero) Modifier.background(Color.Black) else Modifier)) {
         Image(
             bitmap = art.asImageBitmap(),
             contentDescription = null,
@@ -102,4 +104,5 @@ fun AppsRowBackdrop() {
                 )
         )
     }
+    return active
 }
