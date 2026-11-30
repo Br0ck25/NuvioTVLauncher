@@ -20,6 +20,15 @@ internal object RecordingMedia {
     const val INFO = "info.json"
 
     /**
+     * What the player has to read a recording's media as. A joined recording is one MPEG-TS file;
+     * anything else is a playlist that keeps growing. Handing the file to the playlist parser is
+     * what made a joined recording fail with "Input does not start with the #EXTM3U header".
+     */
+    fun mimeFor(url: String): String =
+        if (url.substringBefore('?').lowercase().endsWith(".ts")) "video/mp2t"
+        else "application/vnd.apple.mpegurl"
+
+    /**
      * The file [rec] plays from: the single file its pieces were joined into when it finished,
      * otherwise its playlist (still recording, or the join couldn't be done).
      */
