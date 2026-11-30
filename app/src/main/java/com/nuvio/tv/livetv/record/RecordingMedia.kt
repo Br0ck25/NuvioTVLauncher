@@ -1,0 +1,53 @@
+package com.nuvio.tv.livetv.record
+
+import java.io.File
+
+/**
+ * Which file a recording plays from, and what the join leaves behind.
+ *
+ * Kept apart from the recorder so both answers can be checked without a device: getting them
+ * wrong is what made a joined recording vanish from Recordings and refuse to play.
+ */
+internal object RecordingMedia {
+
+    /** The name of the folder a manual export goes to, beside the recordings. */
+    const val EXPORTS = "Exports"
+
+    /** The playlist a recording is written to while it is being made. */
+    const val PLAYLIST = "index.m3u8"
+
+    /** The recording's metadata, which every folder keeps so it reads as a recording. */
+    const val INFO = "info.json"
+
+    /**
+     * The file [rec] plays from: the single file its pieces were joined into when it finished,
+     * otherwise its playlist (still recording, or the join couldn't be done).
+     */
+    fun mediaFile(rec: LiveTvRecording, exists: (File) -> Boolean = { it.isFile }): File {
+        val joined = rec.joinedFile?.let { File(rec.dir, it) }
+        if (joined != null && exists(joined)) return joined
+        return File(rec.dir, PLAYLIST)
+    }
+
+    /**
+     * Whether the join's output may replace the recording's pieces: it has to be the size the
+     * join reported, and it has to be inside the recording's own folder. A file anywhere else
+     * is a copy (a manual export), so the pieces stay.
+     */
+    fun mayReplacePieces(joinedPath: String, reportedBytes: Long, recDir: String): Boolean {
+        val joined = File(joinedPath)
+        if (reportedBytes <= 0L) return false
+        if (!joined.isFile || joined.length() != reportedBytes) return false
+        return joined.parentFile?.absolutePath == File(recDir).absolutePath
+    }
+
+    /**
+     * What the join leaves in the recording's folder: its joined file and `info.json`. Anything
+     * else in there was one of the pieces it was made from.
+     */
+    fun piecesToDelete(recDir: String, joinedName: String): List<File> =
+        File(recDir).listFiles()
+            ?.filter { it.name != joinedName && it.name != INFO }
+            ?.toList()
+            .orEmpty()
+}

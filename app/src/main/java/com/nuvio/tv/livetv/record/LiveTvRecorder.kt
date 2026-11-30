@@ -102,7 +102,13 @@ class LiveTvRecorder @Inject constructor(
     fun activeFor(channelKey: String): LiveTvRecording? =
         _recordings.value.firstOrNull { it.channelKey == channelKey && it.isRecording }
 
-    fun playlistFile(rec: LiveTvRecording): File = File(rec.dir, "index.m3u8")
+    fun playlistFile(rec: LiveTvRecording): File = File(rec.dir, RecordingMedia.PLAYLIST)
+
+    /**
+     * What plays a recording: the one file it was joined into once it finished, or while it is
+     * still being made (or when the join couldn't be done) its playlist.
+     */
+    fun mediaFile(rec: LiveTvRecording): File = RecordingMedia.mediaFile(rec)
 
     /** A link the player can open (recordings are served to the player on this device only). */
     fun playUrl(rec: LiveTvRecording): String =
@@ -110,7 +116,8 @@ class LiveTvRecorder @Inject constructor(
             id = rec.id,
             dir = File(rec.dir),
             smb = if (rec.smb) SmbSettings.load(context) else null,
-            remoteDir = rec.shareDir
+            remoteDir = rec.shareDir,
+            fileName = mediaFile(rec).name
         )
 
     /** Starts mirroring a new recording to the share; no-op unless it is an SMB destination. */
@@ -369,7 +376,9 @@ class LiveTvRecorder @Inject constructor(
         }
         scope.launch {
             _combine.value = CombineProgress(rec.title, 0L, rec.sizeBytes)
-            val result = RecordingCombine.combine(context, rec, toShare) { done, total ->
+            // A manual export is a copy for the user; the automatic one replaces the recording's
+            // pieces with the single file, so it has to live in the recording's own folder.
+            val result = RecordingCombine.combine(context, rec, toShare, inPlace = tidyAfter) { done, total ->
                 _combine.value = CombineProgress(rec.title, done, total)
             }
             _combine.value = null
@@ -394,24 +403,28 @@ class LiveTvRecorder @Inject constructor(
     }
 
     /**
-     * Removes the segment folder behind a joined recording, once the joined file is confirmed to
-     * hold every byte that went into it. A recording whose joined file is short or missing keeps
-     * its segments and its place in the list.
+     * Makes the joined file the recording's media, once it is confirmed to hold every byte that
+     * went into it: the pieces and playlists it was made from are dropped, the joined file and
+     * `info.json` stay. A recording whose joined file is short or missing keeps its pieces.
      */
     private fun tidyJoined(rec: LiveTvRecording, result: CombineResult) {
-        if (result.bytes <= 0L) return
-        // The destination the join itself reported, not a name worked out again: a second
-        // recording of the same show on the same day is saved as "... (2).ts".
-        val joined = File(result.destination)
-        if (!joined.exists() || joined.length() != result.bytes) {
-            note("Recording \"${rec.title}\": joined file didn't match the pieces; they are kept")
+        if (!RecordingMedia.mayReplacePieces(result.destination, result.bytes, rec.dir)) {
+            note(
+                if (result.bytes <= 0L || !File(result.destination).isFile)
+                    "Recording \"${rec.title}\": joined file didn't match the pieces; they are kept"
+                else "Recording \"${rec.title}\": joined file isn't in the recording's folder; the pieces are kept"
+            )
             return
         }
-        runCatching { File(rec.dir).deleteRecursively() }
+        val joined = File(result.destination)
+        runCatching { RecordingMedia.piecesToDelete(rec.dir, joined.name).forEach { it.deleteRecursively() } }
             .onSuccess {
-                // The list is rebuilt by scanning the recordings folders, so dropping the folder
-                // is what forgets it; there is no separate index to update.
-                _recordings.value = _recordings.value.filterNot { it.id == rec.id }
+                // The recording stays in the list: the joined file is what it plays now, and it
+                // is still the one place that recording is. Forgetting it here is what made it
+                // disappear from Recordings and refuse to play.
+                val updated = rec.copy(joinedFile = joined.name, sizeBytes = joined.length())
+                save(updated)
+                update(updated)
                 note("Recording \"${rec.title}\": joined into \"${joined.name}\"; pieces removed")
             }
     }

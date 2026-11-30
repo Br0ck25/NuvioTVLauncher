@@ -597,7 +597,7 @@ class LiveTvViewModel @Inject constructor(
      */
     fun playRecording(recordingId: String, fromStart: Boolean): Boolean {
         val rec = recorder.recordings.value.firstOrNull { it.id == recordingId } ?: return false
-        val file = recorder.playlistFile(rec)
+        val file = recorder.mediaFile(rec)
         if (!file.isFile) return false
         val ctx = recorder.appContext
         val cid = com.nuvio.tv.livetv.record.RecordingResume.contentIdFor(rec.id)
@@ -650,7 +650,7 @@ class LiveTvViewModel @Inject constructor(
             .firstOrNull { sh -> sh.episodes.any { it.id == recordingId } } ?: return null
         val i = show.episodes.indexOfFirst { it.id == recordingId }
         val next = show.episodes.getOrNull(i + 1) ?: return null
-        if (!recorder.playlistFile(next).isFile) return null
+        if (!recorder.mediaFile(next).isFile) return null
         return RecordingUpNext(next.id, next.title, com.nuvio.tv.livetv.record.episodeLabel(recorder.appContext, next))
     }
 
@@ -879,7 +879,8 @@ class LiveTvViewModel @Inject constructor(
         }
         val rec = recorder.activeFor(channel.key) ?: return false
         if (playback.playingChannel?.key != channel.key) preview(channel)
-        playback.playFromRecording(recorder.playlistFile(rec), fromStart = true, url = if (rec.smb) recorder.playUrl(rec) else null)
+        val media = recorder.mediaFile(rec)
+        playback.playFromRecording(media, fromStart = true, url = if (rec.smb) recorder.playUrl(rec) else null)
         return true
     }
 
@@ -1543,7 +1544,7 @@ class LiveTvViewModel @Inject constructor(
             stopAtMs = stopAt,
             startDelayMs = if (watching) 1_500L else 0L
         )
-        if (watching) playback.playFromRecording(recorder.playlistFile(rec), url = if (rec.smb) recorder.playUrl(rec) else null)
+        if (watching) playback.playFromRecording(recorder.mediaFile(rec), url = if (rec.smb) recorder.playUrl(rec) else null)
         val until = if (untilStopped) "you stop it" else formatClock(stopAt, settings.value.use24HourClock)
         return if (recorder.freeBytes() < needed) "Recording \"$title\" until $until. Storage is low, so it may stop early."
         else "Recording \"$title\" until $until"

@@ -35,16 +35,18 @@ object LiveTvRecordingServer {
     /** Recording id -> where its files are. */
     private val sources = java.util.concurrent.ConcurrentHashMap<String, Source>()
 
-    /** The link for a recording's playlist (starts the server if needed). */
+    /** The link for a recording's media (starts the server if needed). */
     fun urlFor(
         id: String,
         dir: File,
         smb: SmbConfig? = null,
-        remoteDir: String = id
+        remoteDir: String = id,
+        /** The file to open, for a recording joined into one: its `.ts`. Default: the playlist. */
+        fileName: String = RecordingMedia.PLAYLIST
     ): String {
         sources[id] = Source(dir, smb, remoteDir.trim('/'))
         val port = ensure()
-        return "http://127.0.0.1:$port/$id/index.m3u8"
+        return "http://127.0.0.1:$port/$id/$fileName"
     }
 
     @Synchronized
