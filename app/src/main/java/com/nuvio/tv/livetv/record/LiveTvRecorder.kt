@@ -121,11 +121,12 @@ class LiveTvRecorder @Inject constructor(
         )
 
     /** Starts mirroring a new recording to the share; no-op unless it is an SMB destination. */
-    private fun startMirror(storage: RecordingStorage.Choice, id: String, dir: File) {
+    private fun startMirror(storage: RecordingStorage.Choice, rec: LiveTvRecording, dir: File) {
         if (!storage.isSmb) return
         val config = SmbSettings.load(context) ?: return
-        val mirror = SmbMirror(config, dir, "$id/")
-        mirrors[id] = mirror
+        // Named after the show, so the folder reads as itself on a TV, a phone or a file manager.
+        val mirror = SmbMirror(config, dir, RecordingMedia.showName(rec) + "/")
+        mirrors[rec.id] = mirror
         mirror.start()
         SmbSpace.refresh(context, config)
     }
@@ -212,7 +213,7 @@ class LiveTvRecorder @Inject constructor(
             seriesId = seriesId,
             fromCatchup = finite,
             expectedSec = expectedSec ?: 0.0,
-            smbDir = if (storage.isSmb) id else null
+            smbDir = if (storage.isSmb) RecordingMedia.showName(title, now) else null
         )
         // Not enough room to start: make room (if allowed) or say so.
         if (!ensureSpace(dir, protect = id)) {
@@ -224,7 +225,7 @@ class LiveTvRecorder @Inject constructor(
         }
         save(rec)
         update(rec)
-        startMirror(storage, id, dir)
+        startMirror(storage, rec, dir)
         LiveTvRecordingService.start(context)
         if (finite) channel.sourceId?.let { catchupSources[id] = it }
         jobs[id] = scope.launch {
@@ -276,16 +277,19 @@ class LiveTvRecorder @Inject constructor(
         val dir = File(latest.dir)
         val hasPieces = playlistFileOf(dir).exists()
         if (hasPieces) runCatching { ensureEnded(playlistFileOf(dir)) }
-        val onShare = finishMirror(id)
+        // Already on the share, before the last upload is counted.
+        val previousOnShare = mirrors[id]?.uploadedBytes ?: 0L
         val done = latest.copy(
             status = if (hasPieces) RecordingStatus.DONE else RecordingStatus.FAILED,
             endedAtMs = System.currentTimeMillis(),
-            sizeBytes = maxOf(dirSize(dir), onShare ?: 0L),
-            smb = onShare != null || latest.smb,
+            sizeBytes = maxOf(dirSize(dir), previousOnShare),
+            smb = previousOnShare > 0L || latest.smb,
             problem = if (hasPieces) null else "Stopped before anything was recorded"
         )
         forced += id
         save(done); update(done)
+        // After the finished metadata is written: the mirror uploads info.json as it stands.
+        finishMirror(id)
         jobs.remove(id)?.cancel()
         catchupSources.remove(id)
         stopRequested.remove(id)
@@ -697,18 +701,24 @@ class LiveTvRecorder @Inject constructor(
                 val hasPieces = playlistFileOf(dir).exists()
                 val incompleteArchive = resolveStream != null && finite && !byHand && expectedSec != null && latest.durationSec < expectedSec - SHORT_SLACK_SEC
                 if (hasPieces) ensureEnded(playlistFileOf(dir))
-                val onShare = finishMirror(rec.id)
+                // How much of it is already on the share, before this last upload is counted.
+                val previousOnShare = mirrors[rec.id]?.uploadedBytes ?: 0L
                 val done = latest.copy(
                     status = if (hasPieces && !incompleteArchive) RecordingStatus.DONE else RecordingStatus.FAILED,
                     endedAtMs = System.currentTimeMillis(),
-                    sizeBytes = maxOf(dirSize(dir), onShare ?: 0L),
-                    smb = onShare != null || latest.smb,
+                    sizeBytes = maxOf(dirSize(dir), previousOnShare),
+                    smb = previousOnShare > 0L || latest.smb,
                     problem = if (incompleteArchive) "The portal archive download ended before the whole programme was saved."
                     else if (hasPieces) problem?.takeIf { latest.durationSec < (latest.stopAtMs - latest.startedAtMs) / 1000.0 * 0.9 }
                     else if (byHand) "Stopped before anything was recorded"
                     else (problem ?: "Nothing could be recorded from this channel")
                 )
                 if (_recordings.value.any { it.id == done.id }) { save(done); update(done) }
+                // After the finished metadata is written, not before: the mirror uploads
+                // info.json as it stands, so finishing it while the recording still said
+                // RECORDING left the share with a recording that never ended, which is what
+                // another device reads.
+                val onShare = finishMirror(rec.id)
                 jobs.remove(rec.id)
                 stopRequested.remove(rec.id)
                 stopServiceIfIdle()
@@ -1003,6 +1013,19 @@ class LiveTvRecorder @Inject constructor(
                 val localDir = File(context.filesDir, "recordings_remote/$id").absolutePath
                 runCatching { LiveTvRecording.fromJson(JSONObject(info), localDir) }.getOrNull()
                     ?.copy(id = id, smb = true, dir = localDir, smbDir = remoteDir)
+                    ?.let { rec ->
+                        // A folder on the share that says RECORDING with no end is finished: the
+                        // metadata was uploaded before the recording was closed off. Nothing here
+                        // is making it (this TV would have it in `jobs`), so it would otherwise
+                        // read as "recording now" forever, on every device.
+                        val fixed = RecordingMedia.settledAfterReRead(rec, isRecordingHere = jobs.containsKey(rec.id))
+                        if (fixed != null) runCatching {
+                            SmbClient.writeText(config, "$remoteDir/info.json", fixed.toJson().toString())
+                        }
+                        // Point it at the folder it was actually found in: the name comes from the
+                        // folder, not an older id, so its metadata and media are read from there.
+                        (fixed ?: rec).copy(smbDir = remoteDir)
+                    }
             }
         }.distinctBy { it.id }
 

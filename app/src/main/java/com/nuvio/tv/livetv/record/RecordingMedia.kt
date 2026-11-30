@@ -1,6 +1,9 @@
 package com.nuvio.tv.livetv.record
 
 import java.io.File
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 /**
  * Which file a recording plays from, and what the join leaves behind.
@@ -27,6 +30,51 @@ internal object RecordingMedia {
     fun mimeFor(url: String): String =
         if (url.substringBefore('?').lowercase().endsWith(".ts")) "video/mp2t"
         else "application/vnd.apple.mpegurl"
+
+    private val invalidName = Regex("""[\\/:*?"<>|\p{Cntrl}]""")
+
+    /**
+     * The name a recording is published under, on the share and for the joined `.ts`: the show
+     * and when it was recorded, so it reads as itself on a TV, a phone or a file manager. The
+     * recordings folder used to be named after the internal id (`rec1796062805069`), which told
+     * nobody what it was.
+     */
+    fun showName(rec: LiveTvRecording): String = showName(rec.title, rec.startedAtMs)
+
+    fun showName(title: String, startedAtMs: Long): String {
+        val clean = title.trim()
+            .replace(invalidName, "_")
+            .trim('_', ' ', '.')
+            .take(80)
+            .ifBlank { "Recording" }
+        val stamp = SimpleDateFormat("yyyy-MM-dd HH-mm", Locale.US).format(Date(startedAtMs))
+        return "$clean $stamp"
+    }
+
+    /** The recording's file: [showName] plus `.ts`. */
+    fun fileName(rec: LiveTvRecording): String = showName(rec) + ".ts"
+
+    /**
+     * What to take a stored recording for, given whether anything here is actually making it.
+     *
+     * It can only be "recording now" if a job is running for it. Anything else was finished
+     * while its metadata still said RECORDING — the share can be written before the recording is
+     * closed off — and would otherwise read as "recording now" forever, on every device.
+     *
+     * Returns the corrected recording, or null when the stored one is already right.
+     */
+    fun settledAfterReRead(
+        rec: LiveTvRecording,
+        isRecordingHere: Boolean,
+        now: Long = System.currentTimeMillis()
+    ): LiveTvRecording? {
+        if (!rec.isRecording || isRecordingHere) return null
+        return rec.copy(
+            status = RecordingStatus.DONE,
+            endedAtMs = rec.endedAtMs ?: now,
+            problem = rec.problem ?: "The app closed before it finished, so it stops early"
+        )
+    }
 
     /**
      * The file [rec] plays from: the single file its pieces were joined into when it finished,

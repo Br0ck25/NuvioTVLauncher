@@ -261,6 +261,14 @@ internal object SmbClient {    private val contexts = ConcurrentHashMap<String, 
         }
     }.getOrNull()
 
+    /** Replaces a small text file on the share (used to close off a recording's metadata). */
+    fun writeText(config: SmbConfig, relative: String, text: String): Boolean = runCatching {
+        val target = file(config, relative)
+        target.parent?.takeIf { it.isNotBlank() }?.let { runCatching { SmbFile(it, context(config)).mkdirs() } }
+        target.openOutputStream().use { it.write(text.toByteArray()) }
+        true
+    }.getOrDefault(false)
+
     /**
      * Copies a file from the share to [output], reporting progress. [cancelled] is checked
      * between chunks so a long combine can be stopped.
