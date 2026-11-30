@@ -303,11 +303,9 @@ fun RecordingsScreen(
     val moving by viewModel.move.collectAsStateWithLifecycle()
     val combining by viewModel.combineProgress.collectAsStateWithLifecycle()
     val playNow: (LiveTvRecording) -> Unit = { rec ->
-        // Nothing saved yet (it's still connecting): say so instead of an error.
-        if (rec.durationSec <= 0) LiveTvNotice.show(
-            "\"${rec.title}\" hasn't recorded anything yet" + (rec.problem?.let { ": $it" } ?: ". Give it a few seconds.")
-        )
-        else onPlay(viewModel.playUrl(rec), rec.title, posters[rec.id], rec.id, false)
+        // Nothing playable yet: the player's own answer explains why (and what to do), rather
+        // than a second message that contradicts it.
+        onPlay(viewModel.playUrl(rec), rec.title, posters[rec.id], rec.id, false)
     }
     // Which item gets the highlight first: the top of the first section that has anything.
     val firstNowId = now.firstOrNull()?.id

@@ -596,9 +596,24 @@ class LiveTvViewModel @Inject constructor(
      * (gone, or nothing saved).
      */
     fun playRecording(recordingId: String, fromStart: Boolean): Boolean {
-        val rec = recorder.recordings.value.firstOrNull { it.id == recordingId } ?: return false
+        val rec = recorder.recordings.value.firstOrNull { it.id == recordingId }
+        if (rec == null) {
+            com.nuvio.tv.livetv.record.LiveTvNotice.show(
+                recorder.appContext.getString(com.nuvio.tv.R.string.iptv_ge_recording_unplayable)
+            )
+            return false
+        }
         val file = recorder.mediaFile(rec)
-        if (!file.isFile) return false
+        if (!file.isFile) {
+            // A recording that has only just started has no playlist until its first piece has
+            // arrived. Say so rather than opening a player that would have nothing to read (or
+            // staying silent, which is what this used to do).
+            com.nuvio.tv.livetv.record.LiveTvNotice.show(
+                if (rec.isRecording) "\"${rec.title}\" is still starting: there's nothing to play yet. Give it a few seconds."
+                else recorder.appContext.getString(com.nuvio.tv.R.string.iptv_ge_recording_unplayable)
+            )
+            return false
+        }
         val ctx = recorder.appContext
         val cid = com.nuvio.tv.livetv.record.RecordingResume.contentIdFor(rec.id)
         val resume = if (fromStart) 0L else com.nuvio.tv.livetv.record.RecordingResume.load(ctx, cid)?.first ?: 0L

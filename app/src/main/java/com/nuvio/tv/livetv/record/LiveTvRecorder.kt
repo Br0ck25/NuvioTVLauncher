@@ -785,12 +785,27 @@ class LiveTvRecorder @Inject constructor(
         var am = audio?.fetch()
         if (vm.encrypted || am?.encrypted == true) return "This channel is encrypted and can't be recorded"
         var masterWritten = false
+        // The master starts as picture only; this remembers whether the sound has been added to it.
+        var masterHasAudio = false
         fun writePlaylists(ended: Boolean) {
             if (audio == null) { video.write(playlist, ended); return }
-            if (video.saved.isEmpty() || audio.saved.isEmpty()) return
-            audio.write(audioFile, ended)
-            video.write(videoFile, ended)
-            if (!masterWritten) { hls.writeMaster(playlist, choice!!, videoFile.name, audioFile.name); masterWritten = true }
+            // Picture and sound are saved as they arrive, and either can come in first (or never:
+            // one broken track used to record hundreds of MB that nothing could open, because no
+            // playlist was written until both had a piece). The picture is playable on its own,
+            // so it appears at once; the sound joins it once it has something.
+            val videoReady = video.saved.isNotEmpty()
+            val audioReady = audio.saved.isNotEmpty()
+            if (!videoReady && !audioReady) return
+            if (audioReady) audio.write(audioFile, ended)
+            if (videoReady) video.write(videoFile, ended)
+            // The master names the picture first: it can't exist before the picture does, however
+            // early the sound arrives.
+            if (!videoReady) return
+            if (!masterWritten) { hls.writeMaster(playlist, choice!!, videoFile.name, audioFile.name.takeIf { audioReady }); masterWritten = true }
+            else if (audioReady && !masterHasAudio) {
+                hls.writeMaster(playlist, choice!!, videoFile.name, audioFile.name)
+                masterHasAudio = true
+            }
         }
         var problem: String? = null
         var lastProgressAt = System.currentTimeMillis()
