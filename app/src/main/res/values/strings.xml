@@ -538,6 +538,11 @@
     <string name="settings_network_subtitle">Latency and download diagnostics</string>
     <string name="settings_advanced">Advanced</string>
     <string name="settings_library">Library</string>
+    <string name="library_downloads_title">Downloads</string>
+    <string name="library_downloads_empty">Titles you download appear here, ready to watch without a connection.</string>
+    <string name="library_downloads_summary">%1$d saved on this device</string>
+    <string name="library_downloads_summary_active">%1$d saved · %2$d saving now</string>
+    <string name="library_downloads_saving">Saving</string>
     <string name="settings_advanced_subtitle">Performance, navigation, cache, and diagnostics</string>
     <string name="experience_mode_essential">Essential</string>
     <string name="experience_mode_advanced">Advanced</string>

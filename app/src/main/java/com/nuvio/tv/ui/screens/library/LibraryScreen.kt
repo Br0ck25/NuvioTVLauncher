@@ -80,6 +80,8 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.tv.material3.Button
 import androidx.tv.material3.ButtonDefaults
+import androidx.tv.material3.IconButton
+import androidx.tv.material3.IconButtonDefaults
 import androidx.tv.material3.Border
 import androidx.tv.material3.Card
 import androidx.tv.material3.CardDefaults
@@ -121,6 +123,8 @@ private const val KEY_REPEAT_THROTTLE_MS = 80L
 
 private enum class LibraryViewMode {
     Saved,
+    /** Titles saved to this device for offline watching. */
+    Downloads,
     Cloud,
     Servers
 }
@@ -140,11 +144,18 @@ fun LibraryScreen(
     onNavigateToDetail: (String, String, String?) -> Unit,
     onNavigateToCatalogSeeAll: (String, String, String) -> Unit = { _, _, _ -> },
     onCloudPlaybackResolved: (CloudLibraryPlaybackInfo) -> Unit = {},
-    onOpenDownloads: () -> Unit = {}
+    onOpenDownloads: () -> Unit = {},
+    /** A downloaded title was pressed: play it from the file on this device. */
+    onPlayDownload: (com.nuvio.tv.core.downloads.VodDownloads.Item) -> Unit = {},
+    /** A downloaded title was held: remove it. */
+    onDeleteDownload: (com.nuvio.tv.core.downloads.VodDownloads.Item) -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val watchedMovieIds by viewModel.watchedMovieIds.collectAsState()
     val watchedSeriesIds by viewModel.watchedSeriesIds.collectAsState()
+    // Finished downloads, newest first: the Downloads view's whole content.
+    val downloads by com.nuvio.tv.core.downloads.VodDownloads.state.collectAsState()
+    val finishedDownloads = downloads.completed.sortedByDescending { it.startedAtMs }
     val activityContext = LocalContext.current
     val scope = rememberCoroutineScope()
     var showDeleteConfirm by remember(uiState.showManageDialog) { mutableStateOf(false) }
@@ -368,19 +379,17 @@ fun LibraryScreen(
                         fontWeight = FontWeight.Medium,
                         letterSpacing = 2.sp
                     )
-                    Button(
+                    IconButton(
                         onClick = onOpenDownloads,
-                        colors = ButtonDefaults.colors(
+                        colors = IconButtonDefaults.colors(
                             containerColor = NuvioTheme.colors.BackgroundCard,
                             contentColor = NuvioTheme.colors.TextPrimary
                         )
                     ) {
                         Icon(
                             Icons.Default.Download,
-                            contentDescription = null,
-                            modifier = Modifier.padding(end = NuvioTheme.spacing.sm)
+                            contentDescription = stringResource(R.string.vod_downloads_title)
                         )
-                        Text(stringResource(R.string.vod_downloads_title))
                     }
                 }
             }
@@ -531,6 +540,43 @@ fun LibraryScreen(
                         lastFocusedPosterKey = focusKey
                         viewModel.posterOptions.show(previewForLongPress, item.addonBaseUrl)
                     }
+                )
+            }
+        } else if (viewMode == LibraryViewMode.Downloads) {
+            // Saving and saved, as posters. A title still downloading shows its progress on the
+            // card, so there is nothing to go and check in another screen.
+            item(span = { GridItemSpan(maxLineSpan) }) {
+                LibraryDownloadsHeader(
+                    count = finishedDownloads.size,
+                    activeCount = downloads.active.size
+                )
+            }
+            if (finishedDownloads.isEmpty() && downloads.active.isEmpty()) {
+                item(span = { GridItemSpan(maxLineSpan) }) {
+                    Box(
+                        modifier = Modifier.fillMaxWidth().padding(vertical = NuvioTheme.spacing.xl),
+                        contentAlignment = androidx.compose.ui.Alignment.Center
+                    ) {
+                        Text(
+                            text = stringResource(R.string.library_downloads_empty),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = NuvioTheme.colors.TextSecondary
+                        )
+                    }
+                }
+            }
+            items(downloads.active, key = { it.id }) { item ->
+                LibraryDownloadCard(
+                    item = item,
+                    onClick = {},
+                    onLongClick = { com.nuvio.tv.core.downloads.VodDownloads.cancel(item.id) }
+                )
+            }
+            items(finishedDownloads, key = { it.id }) { item ->
+                LibraryDownloadCard(
+                    item = item,
+                    onClick = { onPlayDownload(item) },
+                    onLongClick = { onDeleteDownload(item) }
                 )
             }
         } else if (viewMode == LibraryViewMode.Servers) {
@@ -782,6 +828,7 @@ private fun LibraryViewModeRow(
                     Text(
                         text = when (mode) {
                             LibraryViewMode.Saved -> stringResource(R.string.library_source_saved)
+                            LibraryViewMode.Downloads -> stringResource(R.string.vod_downloads_title)
                             LibraryViewMode.Cloud -> stringResource(R.string.library_source_cloud)
                             LibraryViewMode.Servers -> stringResource(R.string.library_source_servers)
                         }

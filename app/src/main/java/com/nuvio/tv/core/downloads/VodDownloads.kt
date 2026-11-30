@@ -292,6 +292,21 @@ object VodDownloads {
             .apply()
     }
 
+    /**
+     * The saved file for a finished download, or null when its storage is not plugged in.
+     *
+     * Only local and USB destinations are answered here: a download on a share is played through
+     * the share, which this does not do, so it stays listed but cannot be opened from the grid.
+     */
+    fun localFileFor(context: Context, item: Item): File? {
+        if (item.status != Status.COMPLETE) return null
+        val destination = RecordingStorage.choices(context)
+            .firstOrNull { it.id == item.destinationId } ?: return null
+        if (destination.isSmb) return null
+        val root = File(destination.dir.parentFile ?: context.filesDir, "downloads")
+        return File(root, item.filename)
+    }
+
     private fun deleteFile(context: Context, item: Item) {
         val destination = RecordingStorage.choices(context).firstOrNull { it.id == item.destinationId }
             ?: error("Reconnect the storage containing this download, then try again.")

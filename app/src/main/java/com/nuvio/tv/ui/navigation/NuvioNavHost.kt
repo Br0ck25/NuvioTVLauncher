@@ -2017,6 +2017,26 @@ private fun PlaybackNavHost(
                 },
                 onOpenDownloads = {
                     navController.navigate(Screen.VodDownloads.route) { launchSingleTop = true }
+                },
+                onPlayDownload = { item ->
+                    // The saved file is played directly: no add-on, no network, no source list.
+                    val file = com.nuvio.tv.core.downloads.VodDownloads.localFileFor(context, item)
+                    if (file != null && file.exists()) {
+                        navController.navigate(
+                            Screen.Player.createRoute(
+                                streamUrl = file.absolutePath,
+                                title = item.title,
+                                streamName = file.name,
+                                contentType = item.contentType ?: "movie",
+                                contentName = item.title,
+                                videoId = item.contentId ?: item.id,
+                                filename = file.name
+                            )
+                        )
+                    }
+                },
+                onDeleteDownload = { item ->
+                    com.nuvio.tv.core.downloads.VodDownloads.remove(context, item.id)
                 }
             )
         }
