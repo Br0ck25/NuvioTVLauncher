@@ -2194,24 +2194,6 @@ internal fun LiveTvSettingsContent(
                         com.nuvio.tv.livetv.record.RecordingStorage.saveSmbConfig(context, config)
                         update { it.copy(recordingStorage = com.nuvio.tv.livetv.record.RecordingStorage.SMB_ID) }
                         close()
-                        pageScope.launch {
-                            val result = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-                                com.nuvio.tv.livetv.record.RecordingStorage.testSmbConfig(config)
-                            }
-                            android.widget.Toast.makeText(
-                                context,
-                                result.fold(
-                                    onSuccess = { context.getString(R.string.iptv_rec_smb_connected, it) },
-                                    onFailure = {
-                                        context.getString(
-                                            R.string.iptv_rec_smb_failed,
-                                            it.message ?: it.javaClass.simpleName
-                                        )
-                                    }
-                                ),
-                                android.widget.Toast.LENGTH_LONG
-                            ).show()
-                        }
                     }
                 }
             )
