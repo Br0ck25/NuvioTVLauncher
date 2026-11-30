@@ -2135,19 +2135,59 @@ internal fun LiveTvSettingsContent(
         )
         LiveDialog.SmbShare -> {
             val existing = remember { com.nuvio.tv.livetv.record.RecordingStorage.smbConfig(context) }
-            SourceFormDialog(
+            // The server box, so "Find on network" can put an address straight into it.
+            val hostValue = remember { mutableStateOf(existing?.host.orEmpty()) }
+            // Everything the phone page sends lands here, so the form shows it.
+            val phoneFields = remember {
+                mutableStateOf(
+                    listOf(
+                        existing?.host.orEmpty(), existing?.share.orEmpty(), existing?.folder.orEmpty(),
+                        existing?.username.orEmpty(), existing?.password.orEmpty(),
+                        existing?.port?.toString() ?: "445", existing?.domain.orEmpty()
+                    )
+                )
+            }
+            var finding by remember { mutableStateOf(false) }
+            var phoning by remember { mutableStateOf(false) }
+            if (phoning) {
+                SmbPhoneDialog(
+                    onDismiss = { phoning = false },
+                    onDetails = { d ->
+                        phoneFields.value = listOf(
+                            d.host, d.share, d.folder, d.username, d.password,
+                            d.port.ifBlank { "445" }, d.domain
+                        )
+                        hostValue.value = d.host
+                        phoning = false
+                    }
+                )
+            }
+            if (finding) {
+                // Shown instead of the form, so it has the dialog to itself; picking fills the
+                // server box and comes back here.
+                com.nuvio.tv.ui.screens.settings.SmbFindDialog(
+                    onDismiss = { finding = false },
+                    onPick = { host -> hostValue.value = host; finding = false }
+                )
+            } else SourceFormDialog(
                 title = context.getString(R.string.iptv_storage_network_share),
+                // The phone's details win when it has sent them, then the server box (Find can
+                // fill only that), then what was saved before.
                 fields = listOf(
-                    FormField(context.getString(R.string.iptv_settings_server), "192.168.1.10", existing?.host.orEmpty()),
-                    FormField(context.getString(R.string.iptv_rec_smb_share), "Recordings", existing?.share.orEmpty()),
-                    FormField(context.getString(R.string.iptv_rec_smb_folder), "Nuvio", existing?.folder.orEmpty()),
-                    FormField(context.getString(R.string.iptv_settings_username), "", existing?.username.orEmpty()),
-                    FormField(context.getString(R.string.iptv_settings_password), "", existing?.password.orEmpty()),
-                    FormField(context.getString(R.string.iptv_rec_smb_port), "445", existing?.port?.toString() ?: "445"),
-                    FormField(context.getString(R.string.iptv_rec_smb_domain), "", existing?.domain.orEmpty())
+                    FormField(context.getString(R.string.iptv_settings_server), "192.168.1.10", hostValue.value),
+                    FormField(context.getString(R.string.iptv_rec_smb_share), "Recordings", phoneFields.value[1]),
+                    FormField(context.getString(R.string.iptv_rec_smb_folder), "Nuvio", phoneFields.value[2]),
+                    FormField(context.getString(R.string.iptv_settings_username), "", phoneFields.value[3]),
+                    FormField(context.getString(R.string.iptv_settings_password), "", phoneFields.value[4]),
+                    FormField(context.getString(R.string.iptv_rec_smb_port), "445", phoneFields.value[5]),
+                    FormField(context.getString(R.string.iptv_rec_smb_domain), "", phoneFields.value[6])
                 ),
                 onDismiss = close,
                 preserveWhitespaceAt = setOf(4),
+                // A computer on the home network, so the address doesn't have to be typed.
+                onFind = { finding = true },
+                // Or the details typed on a phone, for a server that can't be found.
+                onPhone = { phoning = true },
                 // Test against the values as typed, before anything is saved.
                 onTest = { v ->
                     com.nuvio.tv.livetv.record.RecordingStorage.testSmbConfig(
@@ -3133,6 +3173,135 @@ private fun AddFromPhoneDialog(viewModel: LiveTvSettingsViewModel, onDismiss: ()
     }
 }
 
+/**
+ * "Find on network": lists the addresses on the home network that answer file sharing, as they
+ * are found. Picking one fills the server box, and the share list can then be read from it.
+ */
+@Composable
+internal fun SmbFindDialog(onDismiss: () -> Unit, onPick: (String) -> Unit) {
+    val context = LocalContext.current
+    var state by remember { mutableStateOf(com.nuvio.tv.livetv.record.NetworkSearchState()) }
+    val first = remember { androidx.compose.ui.focus.FocusRequester() }
+    LaunchedEffect(Unit) {
+        com.nuvio.tv.livetv.record.NetworkFolderFinder.search(context).collect { state = it }
+    }
+    NuvioDialog(onDismiss = onDismiss, title = context.getString(R.string.iptv_rec_smb_find_title), width = 620.dp) {
+        Text(
+            text = when {
+                state.noNetwork -> context.getString(R.string.iptv_rec_smb_failed, "the TV isn't on a home network")
+                state.vpnInTheWay -> context.getString(R.string.iptv_rec_smb_find_none) + " (a VPN is on)"
+                state.found.isEmpty() -> context.getString(R.string.iptv_rec_smb_find_none)
+                else -> context.getString(R.string.iptv_rec_smb_find_searching)
+            },
+            style = MaterialTheme.typography.bodySmall,
+            color = NuvioTheme.colors.TextSecondary
+        )
+        LazyColumn(
+            modifier = Modifier.fillMaxWidth().heightIn(max = 320.dp),
+            verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)
+        ) {
+            itemsIndexed(state.found, key = { _, it -> it.host }) { i, computer ->
+                SettingsActionRow(
+                    title = computer.host,
+                    subtitle = null,
+                    onClick = { onPick(computer.host) },
+                    modifier = if (i == 0) Modifier.focusRequester(first) else Modifier
+                )
+            }
+        }
+        SettingsDialogActionRow(horizontalAlignment = Alignment.CenterHorizontally) {
+            SettingsDialogActionButton(text = context.getString(R.string.action_cancel), onClick = onDismiss)
+        }
+        // Focus the first result once one turns up, so a remote can reach it without scrolling.
+        LaunchedEffect(state.found.isNotEmpty()) {
+            if (state.found.isNotEmpty()) { androidx.compose.runtime.withFrameNanos { }; runCatching { first.requestFocus() } }
+        }
+        if (state.searching && state.found.isNotEmpty()) {
+            Text(context.getString(R.string.iptv_rec_smb_find_searching), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)
+        }
+    }
+}
+
+/**
+ * The share's details typed on a phone and sent over: for a server "Find on network" can't see,
+ * because it's on another network or keeps quiet. Shows a QR code and the address to open.
+ */
+@Composable
+internal fun SmbPhoneDialog(onDismiss: () -> Unit, onDetails: (com.nuvio.tv.livetv.record.SmbPhoneServer.Details) -> Unit) {
+    val context = LocalContext.current
+    var handle by remember { mutableStateOf<com.nuvio.tv.livetv.record.SmbPhoneServer.Handle?>(null) }
+    var received by remember { mutableStateOf<String?>(null) }
+    var noNetwork by remember { mutableStateOf(false) }
+    val closeFocus = remember { androidx.compose.ui.focus.FocusRequester() }
+    androidx.compose.runtime.DisposableEffect(Unit) {
+        val h = com.nuvio.tv.livetv.record.SmbPhoneServer.start(
+            context.getString(R.string.iptv_storage_network_share)
+        ) { details ->
+            received = details.host
+            onDetails(details)
+        }
+        handle = h
+        noNetwork = h == null
+        onDispose { h?.stop() }
+    }
+    val qrBitmap = remember(handle?.url) {
+        handle?.url?.let { runCatching { com.nuvio.tv.core.qr.QrCodeGenerator.generate(it, 420, margin = 1) }.getOrNull() }
+    }
+    LaunchedEffect(Unit) { runCatching { closeFocus.requestFocus() } }
+    NuvioDialog(onDismiss = onDismiss, title = context.getString(R.string.iptv_rec_smb_phone_title), width = 640.dp) {
+        if (noNetwork) {
+            Text(
+                text = context.getString(R.string.iptv_settings_connect_this_tv_to_your_home_wi_fi),
+                style = MaterialTheme.typography.bodyMedium,
+                color = NuvioTheme.colors.TextSecondary
+            )
+        } else {
+            androidx.compose.foundation.layout.Row(
+                horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                qrBitmap?.let {
+                    androidx.compose.foundation.Image(
+                        bitmap = it.asImageBitmap(),
+                        contentDescription = context.getString(R.string.iptv_settings_qr_code),
+                        modifier = Modifier.size(196.dp),
+                        contentScale = androidx.compose.ui.layout.ContentScale.Fit
+                    )
+                }
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
+                ) {
+                    Text(
+                        text = context.getString(R.string.iptv_rec_smb_phone_hint),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = NuvioTheme.colors.TextSecondary
+                    )
+                    handle?.url?.let {
+                        Text(
+                            text = context.getString(R.string.iptv_settings_phone_address, it.removePrefix("http://")),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = NuvioTheme.colors.TextPrimary
+                        )
+                    }
+                }
+            }
+            Text(
+                text = received?.let { context.getString(R.string.iptv_rec_smb_phone_received, it) }
+                    ?: context.getString(R.string.iptv_settings_waiting_for_your_phone_you_can_add_more),
+                style = MaterialTheme.typography.bodySmall,
+                color = if (received == null) NuvioTheme.colors.TextSecondary else NuvioTheme.colors.Secondary,
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
+        SettingsDialogActionRow(horizontalAlignment = Alignment.CenterHorizontally) {
+            androidx.compose.foundation.layout.Box(Modifier.focusRequester(closeFocus)) {
+                SettingsDialogActionButton(text = context.getString(R.string.action_close), onClick = onDismiss)
+            }
+        }
+    }
+}
+
 /** One switch in a playlist's Guides settings. [key]: null for the playlist's own built-in guide. */
 private data class GuideRow(val key: String?, val title: String, val subtitle: String?, val on: Boolean)
 
@@ -3308,7 +3477,11 @@ private fun SourceFormDialog(
      * Checks the values without saving them (the share's Test button): the dialog stays open and
      * says what the answer was, so a wrong password or folder can be fixed before saving.
      */
-    onTest: (suspend (List<String>) -> Result<String>)? = null
+    onTest: (suspend (List<String>) -> Result<String>)? = null,
+    /** Offers "Find on network", for a dialog whose fields describe a computer on the LAN. */
+    onFind: (() -> Unit)? = null,
+    /** Offers "Set up from phone", for a server that can't be found on the network. */
+    onPhone: (() -> Unit)? = null
 ) {
     val context = LocalContext.current
     val values = remember { fields.map { mutableStateOf(it.initial) } }
@@ -3411,6 +3584,17 @@ private fun SourceFormDialog(
                     fields[i].defaultHttp -> completePlaylistAddress(value.value, httpsValues[i].value)
                     i in preserveWhitespaceAt -> value.value
                     else -> value.value.trim()
+                }
+            }
+        }
+        // Finding the server belongs with the fields it fills, not with Cancel and Save.
+        if (onFind != null || onPhone != null) {
+            SettingsDialogActionRow(horizontalAlignment = Alignment.CenterHorizontally) {
+                onFind?.let { find ->
+                    SettingsDialogActionButton(text = context.getString(R.string.iptv_rec_smb_find), onClick = find)
+                }
+                onPhone?.let { phone ->
+                    SettingsDialogActionButton(text = context.getString(R.string.iptv_rec_smb_phone), onClick = phone)
                 }
             }
         }

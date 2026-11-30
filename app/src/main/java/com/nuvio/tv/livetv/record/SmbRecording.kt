@@ -126,26 +126,28 @@ internal object SmbSettings {
 /** One cached SMB context per destination, so a recording doesn't reconnect for every file. */
 internal object SmbClient {    private val contexts = ConcurrentHashMap<String, CIFSContext>()
 
+    /** How every connection here talks to a server: SMB2/3, plain NTLM, no SMB1 probe. */
+    private fun smbProperties(): Properties = Properties().apply {
+        setProperty("jcifs.smb.client.enableSMB2", "true")
+        setProperty("jcifs.smb.client.disableSMB1", "true")
+        // Skip the SMB1 negotiate probe and the NetBIOS domain lookup: SMB2/3 servers
+        // (NAS boxes, routers) answer the plain SMB2 negotiate, and the probe only
+        // adds a timeout on servers that don't speak SMB1.
+        setProperty("jcifs.smb.client.useSMB2Negotiation", "true")
+        setProperty("jcifs.smb.client.dfs.disabled", "true")
+        // Most NAS shares leave signing optional; servers that require it still get it.
+        // Raw NTLM is what these servers expect (SPNEGO signing can fail on some of them).
+        setProperty("jcifs.smb.client.signingPreferred", "false")
+        setProperty("jcifs.smb.client.signingEnforced", "false")
+        setProperty("jcifs.smb.client.ipcSigningEnforced", "false")
+        setProperty("jcifs.smb.useRawNTLM", "true")
+        setProperty("jcifs.smb.client.responseTimeout", "30000")
+        setProperty("jcifs.smb.client.soTimeout", "35000")
+    }
+
     private fun context(config: SmbConfig): CIFSContext =
         contexts.getOrPut(config.key()) {
-            val props = Properties().apply {
-                setProperty("jcifs.smb.client.enableSMB2", "true")
-                setProperty("jcifs.smb.client.disableSMB1", "true")
-                // Skip the SMB1 negotiate probe and the NetBIOS domain lookup: SMB2/3 servers
-                // (NAS boxes, routers) answer the plain SMB2 negotiate, and the probe only
-                // adds a timeout on servers that don't speak SMB1.
-                setProperty("jcifs.smb.client.useSMB2Negotiation", "true")
-                setProperty("jcifs.smb.client.dfs.disabled", "true")
-                // Most NAS shares leave signing optional; servers that require it still get it.
-                // Raw NTLM is what these servers expect (SPNEGO signing can fail on some of them).
-                setProperty("jcifs.smb.client.signingPreferred", "false")
-                setProperty("jcifs.smb.client.signingEnforced", "false")
-                setProperty("jcifs.smb.client.ipcSigningEnforced", "false")
-                setProperty("jcifs.smb.useRawNTLM", "true")
-                setProperty("jcifs.smb.client.responseTimeout", "30000")
-                setProperty("jcifs.smb.client.soTimeout", "35000")
-            }
-            BaseContext(PropertyConfiguration(props)).withCredentials(
+            BaseContext(PropertyConfiguration(smbProperties())).withCredentials(
                 NtlmPasswordAuthenticator(
                     config.domain.ifBlank { null },
                     config.username.ifBlank { null },
@@ -309,6 +311,24 @@ internal object SmbClient {    private val contexts = ConcurrentHashMap<String, 
         runCatching {
             file(config, relative).listFiles()?.filter { it.isDirectory }.orEmpty()
         }.getOrDefault(emptyList())
+
+    /**
+     * The shared folders [host] offers, so the setup dialog can offer them instead of making
+     * someone remember the exact name. Logged in as [username] (guest when blank), because a
+     * server only lists shares to someone it knows. Hidden ones (C$, IPC$) are left out.
+     */
+    fun listShares(host: String, username: String, password: String, domain: String = ""): List<String> = runCatching {
+        val clean = host.trim().removePrefix("smb://").trimEnd('/')
+        val auth = NtlmPasswordAuthenticator(domain.ifBlank { null }, username.ifBlank { null }, password)
+        val context = BaseContext(PropertyConfiguration(smbProperties())).withCredentials(auth)
+        // Listing a server's shares is what \\host does in Explorer: no share name in the URL.
+        SmbFile("smb://$clean/", context).listFiles()
+            ?.map { it.name.trimEnd('/') }
+            ?.filter { it.isNotBlank() && !it.endsWith("$") }
+            ?.distinctBy { it.lowercase() }
+            ?.sortedBy { it.lowercase() }
+            .orEmpty()
+    }.getOrDefault(emptyList())
 
     fun openInputStream(config: SmbConfig, relative: String): java.io.InputStream? =
         runCatching { file(config, relative).openInputStream() }.getOrNull()
