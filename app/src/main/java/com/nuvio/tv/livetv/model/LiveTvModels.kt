@@ -626,6 +626,16 @@ data class LiveTvSettings(
     /** Recordings start this many minutes before the show and keep going this many after. */
     val recordPreMinutes: Int = 2,
     val recordPostMinutes: Int = 5,
+    /**
+     * Downloads: keep a poster image with each download, so the downloads library still shows
+     * its artwork after Android clears the image cache or the add-on that served it is gone.
+     */
+    val downloadPostersEnabled: Boolean = true,
+    /**
+     * Downloads: where that poster image is put — "DEVICE" (app-private storage, invisible to
+     * the user) or "ALONGSIDE" (next to the video file, so it travels with it on a USB drive).
+     */
+    val downloadPosterLocation: String = "DEVICE",
     // ---- Live TV row on Nuvio's home screen
     /** Show the Live TV row on the home screen at all. */
     val homeRowEnabled: Boolean = true,

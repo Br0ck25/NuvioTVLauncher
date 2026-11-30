@@ -78,6 +78,7 @@
     <string name="iptv_settings_expired">"Expired"</string>
     <string name="iptv_settings_expires_soon">"Expires soon"</string>
     <string name="iptv_settings_on">"On"</string>
+    <string name="iptv_settings_off">"Off"</string>
     <string name="iptv_settings_add_m3u_playlist">"Add M3U Playlist"</string>
     <string name="iptv_settings_a_channel_list_from_the_m3u_link_your">"A channel list from the M3U link your provider gave you"</string>
     <string name="iptv_settings_add_xtream_codes_login">"Add Xtream Codes Login"</string>
@@ -440,6 +441,15 @@
     <string name="iptv_settings_keep_recording_after">"Keep Recording After"</string>
     <string name="iptv_settings_keeps_going_this_long_after_the_show_in">"Keeps going this long after the show, in case it runs over. Shows already set keep their times."</string>
     <string name="iptv_settings_when_storage_runs_low">"When Storage Runs Low"</string>
+    <string name="iptv_settings_download_posters">"Keep Posters With Downloads"</string>
+    <string name="iptv_settings_download_posters_on">"Each download keeps its artwork, so the downloads library still shows a picture after the image cache is cleared or the add-on is gone."</string>
+    <string name="iptv_settings_download_posters_off">"Artwork is fetched again when the downloads library is opened."</string>
+    <string name="iptv_settings_download_poster_location">"Where to Keep Download Posters"</string>
+    <string name="iptv_settings_download_poster_device">"On this device"</string>
+    <string name="iptv_settings_download_poster_device_note">"In the app's own storage. Invisible, and cleared only if the app is uninstalled."</string>
+    <string name="iptv_settings_download_poster_alongside">"Next to the video"</string>
+    <string name="iptv_settings_download_poster_alongside_note">"A .jpg beside the file, so it travels with a copy on a USB drive. Shared drives keep it on this device."</string>
+    <string name="iptv_settings_download_poster_off">"Off"</string>
     <string name="iptv_settings_the_oldest_recordings_on_that_drive_are_deleted">"The oldest recordings on that drive are deleted to make room"</string>
     <string name="iptv_settings_recording_stops_nothing_is_deleted">"Recording stops (nothing is deleted)"</string>
     <string name="iptv_settings_delete_oldest">"Delete Oldest"</string>

@@ -46,7 +46,18 @@ object VodDownloads {
         val bytesPerSecond: Long = 0L,
         val remainingSeconds: Long? = null,
         val startedAtMs: Long = System.currentTimeMillis(),
-        val error: String? = null
+        val error: String? = null,
+        /**
+         * The title's artwork, kept so the downloads library still has a card after the image
+         * cache is cleared or the add-on that served it is gone. The file itself is written by
+         * [savePoster]; this is only where it can be fetched from.
+         */
+        val poster: String? = null,
+        /** Type and id of the title, so a card can be drawn and played without the add-on. */
+        val contentType: String? = null,
+        val contentId: String? = null,
+        /** The saved artwork on this device, when [downloadPostersEnabled] was on. */
+        val posterFile: String? = null
     )
 
     data class State(val items: List<Item> = emptyList(), val initialized: Boolean = false) {
@@ -63,7 +74,18 @@ object VodDownloads {
         val filename: String?,
         val isLive: Boolean,
         val isYoutube: Boolean,
-        val knownDrm: Boolean
+        val knownDrm: Boolean,
+        /** The title's artwork, so the downloads library can draw a card for it later. */
+        val poster: String? = null,
+        val contentType: String? = null,
+        val contentId: String? = null,
+        /**
+         * Whether to keep a copy of [poster] with the download, and where. Passed in rather than
+         * read here: the settings live in a DataStore the caller already has open.
+         */
+        val savePoster: Boolean = true,
+        /** "DEVICE" for app-private storage, "ALONGSIDE" to put it next to the video. */
+        val posterLocation: String = "DEVICE"
     )
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -92,7 +114,11 @@ object VodDownloads {
                     destinationId = item.optString("destinationId"),
                     status = Status.COMPLETE,
                     bytesDownloaded = item.optLong("bytesDownloaded"),
-                    startedAtMs = item.optLong("startedAtMs")
+                    startedAtMs = item.optLong("startedAtMs"),
+                    poster = item.optString("poster").takeIf { it.isNotBlank() },
+                    contentType = item.optString("contentType").takeIf { it.isNotBlank() },
+                    contentId = item.optString("contentId").takeIf { it.isNotBlank() },
+                    posterFile = item.optString("posterFile").takeIf { it.isNotBlank() }
                 ).takeIf { it.id.isNotBlank() && it.filename.isNotBlank() }
             }
         }.getOrDefault(emptyList())
@@ -133,7 +159,10 @@ object VodDownloads {
             title = safeTitle(request.title),
             filename = filename,
             destinationId = destinationId,
-            status = Status.DOWNLOADING
+            status = Status.DOWNLOADING,
+            poster = request.poster,
+            contentType = request.contentType,
+            contentId = request.contentId
         )
         _state.update { it.copy(items = listOf(item) + it.items) }
         val job = scope.launch(start = kotlinx.coroutines.CoroutineStart.LAZY) {
@@ -147,7 +176,11 @@ object VodDownloads {
                     totalBytes = size,
                     remainingSeconds = 0L,
                     bytesPerSecond = 0L,
-                    error = null
+                    error = null,
+                    // Written after the video lands, so a failed download never leaves a poster
+                    // behind: the artwork only matters for something that can actually be watched.
+                    posterFile = runCatching { savePoster(app, request, filename, destinationId) }
+                        .getOrNull()
                 ) ?: item.copy(status = Status.COMPLETE, bytesDownloaded = size, totalBytes = size)
                 _state.update { current ->
                     current.copy(items = current.items.map { if (it.id == id) completed else it })
@@ -247,6 +280,10 @@ object VodDownloads {
                 put("destinationId", item.destinationId)
                 put("bytesDownloaded", item.bytesDownloaded)
                 put("startedAtMs", item.startedAtMs)
+                item.poster?.let { put("poster", it) }
+                item.contentType?.let { put("contentType", it) }
+                item.contentId?.let { put("contentId", it) }
+                item.posterFile?.let { put("posterFile", it) }
             })
         }
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -266,6 +303,60 @@ object VodDownloads {
             val file = File(root, item.filename)
             if (file.exists() && !file.delete()) error("Could not delete the file.")
         }
+    }
+
+    /**
+     * Saves a download's poster image, when the user has asked for that.
+     *
+     * Where it goes is their choice (Settings): in app-private files, where it survives the image
+     * cache being cleared and stays invisible; or next to the video, so a copy carried on a USB
+     * drive keeps its artwork with it. A poster that cannot be fetched is not an error: the card
+     * falls back to the URL, and then to the title, so the download itself is unaffected.
+     */
+    private suspend fun savePoster(
+        context: Context,
+        request: Request,
+        filename: String,
+        destinationId: String
+    ): String? {
+        if (!request.savePoster) return null
+        val url = request.poster?.takeIf { it.isNotBlank() } ?: return null
+
+        val dir = when {
+            request.posterLocation == "ALONGSIDE" -> {
+                val choice = RecordingStorage.choices(context)
+                    .firstOrNull { it.id == destinationId } ?: return null
+                // A share is written through SmbClient, which this does not do: a poster is not
+                // worth a network round trip, so an SMB download keeps its artwork on the device.
+                if (choice.isSmb) File(context.filesDir, "download_posters")
+                else File(choice.dir.parentFile ?: context.filesDir, "downloads")
+            }
+            else -> File(context.filesDir, "download_posters")
+        }
+        if (!dir.exists() && !dir.mkdirs()) return null
+
+        val target = File(dir, filename.substringBeforeLast('.', filename) + ".jpg")
+        val raw = runCatching { readBytes(url) }.getOrNull() ?: return null
+        return runCatching {
+            target.writeBytes(raw)
+            target.absolutePath
+        }.getOrNull()
+    }
+
+    /** The bytes at [url], or null when it can't be read. Small: only used for poster art. */
+    private suspend fun readBytes(url: String): ByteArray? = withContext(Dispatchers.IO) {
+        runCatching {
+            val connection = URL(url).openConnection() as HttpURLConnection
+            connection.connectTimeout = 15000
+            connection.readTimeout = 15000
+            connection.instanceFollowRedirects = true
+            try {
+                if (connection.responseCode !in 200..299) return@runCatching null
+                connection.inputStream.use { it.readBytes() }
+            } finally {
+                connection.disconnect()
+            }
+        }.getOrNull()
     }
 
     private suspend fun save(

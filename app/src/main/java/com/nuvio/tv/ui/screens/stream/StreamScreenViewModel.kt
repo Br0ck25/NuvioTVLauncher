@@ -8,6 +8,7 @@ import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.R
 import com.nuvio.tv.core.debrid.DebridStreamPresentation
 import com.nuvio.tv.core.downloads.VodDownloads
+import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.ui.screens.player.PlayerPlaybackNetworking
 import com.nuvio.tv.core.debrid.DirectDebridResolveResult
 import com.nuvio.tv.core.debrid.DirectDebridResolver
@@ -96,6 +97,7 @@ class StreamScreenViewModel @Inject constructor(
     private val streamBadgePresentation: StreamBadgePresentation,
     streamBadgeSettingsDataStore: StreamBadgeSettingsDataStore,
     private val bingeGroupCacheDataStore: BingeGroupCacheDataStore,
+    private val liveTvPreferences: com.nuvio.tv.livetv.data.LiveTvPreferences,
     private val torrentSettings: TorrentSettings,
     private val watchProgressRepository: WatchProgressRepository,
     private val trackingScrobbleCoordinator: TrackingScrobbleCoordinator,
@@ -1373,25 +1375,40 @@ class StreamScreenViewModel @Inject constructor(
      * the downloads screen reports. HLS and other segmented sources are refused up front, so the
      * Download action is not offered for them at all.
      */
-    fun canDownload(info: StreamPlaybackInfo): Boolean = VodDownloads.canDownload(
-        VodDownloads.Request(
-            url = info.url.orEmpty(),
-            headers = info.headers.orEmpty(),
-            title = info.title,
-            filename = info.filename,
-            isLive = false,
-            isYoutube = false,
-            knownDrm = false
-        )
+    fun canDownload(info: StreamPlaybackInfo, settings: LiveTvSettings?): Boolean = VodDownloads.canDownload(
+        downloadRequest(info, settings)
     )
 
     /** Starts saving a resolved source, to [destinationId]. Returns false when it can't be saved. */
     fun startDownload(
         info: StreamPlaybackInfo,
         destinationId: String,
-        permissionConfirmed: Boolean
+        permissionConfirmed: Boolean,
+        settings: LiveTvSettings?
     ): Boolean = VodDownloads.start(
         context,
+        downloadRequest(info, settings),
+        destinationId,
+        permissionConfirmed
+    ) { url, headers, method, connectTimeout, readTimeout ->
+        PlayerPlaybackNetworking.openConnection(url, headers, method, connectTimeout, readTimeout)
+    }
+
+    /** The download setting pair, read once by the screen: they decide where the poster goes. */
+    val downloadSettings: kotlinx.coroutines.flow.StateFlow<LiveTvSettings?>
+        get() = downloadSettingsFlow
+
+    private val downloadSettingsFlow = kotlinx.coroutines.flow.MutableStateFlow<LiveTvSettings?>(null)
+
+    init {
+        viewModelScope.launch { downloadSettingsFlow.value = liveTvPreferences.currentSettings() }
+    }
+
+    /**
+     * What to save, plus the artwork the downloads library needs later. The poster settings come
+     * from the Live TV settings screen; they are passed in because reading them is suspending.
+     */
+    private fun downloadRequest(info: StreamPlaybackInfo, settings: LiveTvSettings?): VodDownloads.Request =
         VodDownloads.Request(
             url = info.url.orEmpty(),
             headers = info.headers.orEmpty(),
@@ -1399,13 +1416,13 @@ class StreamScreenViewModel @Inject constructor(
             filename = info.filename,
             isLive = false,
             isYoutube = false,
-            knownDrm = false
-        ),
-        destinationId,
-        permissionConfirmed
-    ) { url, headers, method, connectTimeout, readTimeout ->
-        PlayerPlaybackNetworking.openConnection(url, headers, method, connectTimeout, readTimeout)
-    }
+            knownDrm = false,
+            poster = poster ?: info.poster,
+            contentType = contentType.takeIf { it.isNotBlank() } ?: info.contentType,
+            contentId = contentId ?: info.contentId,
+            savePoster = settings?.downloadPostersEnabled ?: true,
+            posterLocation = settings?.downloadPosterLocation ?: "DEVICE"
+        )
 
     /**
      * Resolves [stream] for playback. A debrid result that cannot be played goes to [onDebridFailure]

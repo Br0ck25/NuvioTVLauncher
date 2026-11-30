@@ -589,13 +589,14 @@ fun StreamScreen(
         if (downloadMode && pendingDownloadInfo != null) {
             val destinations = remember(context) { RecordingStorage.choices(context) }
             val smbConfigured = remember(context) { RecordingStorage.isSmbConfigured(context) }
+            val downloadSettings by viewModel.downloadSettings.collectAsStateWithLifecycle()
             VodDownloadDialog(
                 destinations = destinations,
-                supported = viewModel.canDownload(pendingDownloadInfo!!),
+                supported = viewModel.canDownload(pendingDownloadInfo!!, downloadSettings),
                 smbConfigured = smbConfigured,
                 onDownload = { destinationId ->
                     val info = pendingDownloadInfo
-                    if (info != null && viewModel.startDownload(info, destinationId, permissionConfirmed = true)) {
+                    if (info != null && viewModel.startDownload(info, destinationId, permissionConfirmed = true, downloadSettings)) {
                         pendingDownloadInfo = null
                         pendingDownloadStream = null
                         // Saved from the source list: nothing to go back to and play.
