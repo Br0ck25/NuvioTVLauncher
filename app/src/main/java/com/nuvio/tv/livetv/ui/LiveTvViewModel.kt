@@ -604,7 +604,10 @@ class LiveTvViewModel @Inject constructor(
             return false
         }
         val file = recorder.mediaFile(rec)
-        if (!file.isFile) {
+        // A recording on a share keeps nothing here: its media is read from the share, so only a
+        // local recording can be checked for the file. A remote one is left to the player, which
+        // says so if the share can't be read.
+        if (!rec.smb && !file.isFile) {
             // A recording that has only just started has no playlist until its first piece has
             // arrived. Say so rather than opening a player that would have nothing to read (or
             // staying silent, which is what this used to do).
@@ -665,7 +668,8 @@ class LiveTvViewModel @Inject constructor(
             .firstOrNull { sh -> sh.episodes.any { it.id == recordingId } } ?: return null
         val i = show.episodes.indexOfFirst { it.id == recordingId }
         val next = show.episodes.getOrNull(i + 1) ?: return null
-        if (!recorder.mediaFile(next).isFile) return null
+        // Same as playRecording: a share recording's file isn't here to check.
+        if (!next.smb && !recorder.mediaFile(next).isFile) return null
         return RecordingUpNext(next.id, next.title, com.nuvio.tv.livetv.record.episodeLabel(recorder.appContext, next))
     }
 

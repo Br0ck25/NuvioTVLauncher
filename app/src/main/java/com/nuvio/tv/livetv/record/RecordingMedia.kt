@@ -82,6 +82,11 @@ internal object RecordingMedia {
      */
     fun mediaFile(rec: LiveTvRecording, exists: (File) -> Boolean = { it.isFile }): File {
         val joined = rec.joinedFile?.let { File(rec.dir, it) }
+        // A recording on a share has no files where this device can see them: its media is read
+        // from the share through the recording server, so its name has to be believed. Asking
+        // the local filesystem said "not found" for every joined recording on a share, and the
+        // player was told it could not be played.
+        if (rec.smb) return joined ?: File(rec.dir, PLAYLIST)
         if (joined != null && exists(joined)) return joined
         return File(rec.dir, PLAYLIST)
     }
