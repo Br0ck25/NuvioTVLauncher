@@ -1805,28 +1805,6 @@ internal fun LiveTvSettingsContent(
                             ) { update { it.copy(recordingSpaceRule = "DELETE_OLDEST") } }
                         }
                     )
-                    SettingsActionRow(
-                        title = context.getString(R.string.iptv_settings_download_posters),
-                        subtitle = if (s.downloadPostersEnabled) context.getString(R.string.iptv_settings_download_posters_on)
-                        else context.getString(R.string.iptv_settings_download_posters_off),
-                        value = if (s.downloadPostersEnabled) context.getString(R.string.iptv_settings_on)
-                        else context.getString(R.string.iptv_settings_off),
-                        onClick = { update { it.copy(downloadPostersEnabled = !it.downloadPostersEnabled) } }
-                    )
-                    if (s.downloadPostersEnabled) SettingsActionRow(
-                        title = context.getString(R.string.iptv_settings_download_poster_location),
-                        subtitle = if (s.downloadPosterLocation == "ALONGSIDE") context.getString(R.string.iptv_settings_download_poster_alongside_note)
-                        else context.getString(R.string.iptv_settings_download_poster_device_note),
-                        value = if (s.downloadPosterLocation == "ALONGSIDE") context.getString(R.string.iptv_settings_download_poster_alongside)
-                        else context.getString(R.string.iptv_settings_download_poster_device),
-                        onClick = {
-                            update {
-                                it.copy(
-                                    downloadPosterLocation = if (it.downloadPosterLocation == "ALONGSIDE") "DEVICE" else "ALONGSIDE"
-                                )
-                            }
-                        }
-                    )
                     if (pickingDrive) ActionListDialog(
                         title = context.getString(R.string.iptv_settings_save_recordings_to),
                         actions = drives.map { c ->
