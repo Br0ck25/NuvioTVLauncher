@@ -7,6 +7,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.R
 import com.nuvio.tv.core.debrid.DebridStreamPresentation
+import com.nuvio.tv.core.downloads.VodDownloads
+import com.nuvio.tv.ui.screens.player.PlayerPlaybackNetworking
 import com.nuvio.tv.core.debrid.DirectDebridResolveResult
 import com.nuvio.tv.core.debrid.DirectDebridResolver
 import com.nuvio.tv.core.debrid.DirectDebridStreamPreparer
@@ -1362,6 +1364,48 @@ class StreamScreenViewModel @Inject constructor(
         resolveForPlayback(stream, saveLastLink) { failure ->
             showDirectDebridPlaybackError(failure.message, failure.refreshStreams)
         }
+
+    /**
+     * Whether a source can be saved rather than played.
+     *
+     * This is decided from the URL alone, because the source has not been opened: a DRM-protected
+     * or header-gated stream can still pass here and then fail once the download starts, which
+     * the downloads screen reports. HLS and other segmented sources are refused up front, so the
+     * Download action is not offered for them at all.
+     */
+    fun canDownload(info: StreamPlaybackInfo): Boolean = VodDownloads.canDownload(
+        VodDownloads.Request(
+            url = info.url.orEmpty(),
+            headers = info.headers.orEmpty(),
+            title = info.title,
+            filename = info.filename,
+            isLive = false,
+            isYoutube = false,
+            knownDrm = false
+        )
+    )
+
+    /** Starts saving a resolved source, to [destinationId]. Returns false when it can't be saved. */
+    fun startDownload(
+        info: StreamPlaybackInfo,
+        destinationId: String,
+        permissionConfirmed: Boolean
+    ): Boolean = VodDownloads.start(
+        context,
+        VodDownloads.Request(
+            url = info.url.orEmpty(),
+            headers = info.headers.orEmpty(),
+            title = info.title,
+            filename = info.filename,
+            isLive = false,
+            isYoutube = false,
+            knownDrm = false
+        ),
+        destinationId,
+        permissionConfirmed
+    ) { url, headers, method, connectTimeout, readTimeout ->
+        PlayerPlaybackNetworking.openConnection(url, headers, method, connectTimeout, readTimeout)
+    }
 
     /**
      * Resolves [stream] for playback. A debrid result that cannot be played goes to [onDebridFailure]

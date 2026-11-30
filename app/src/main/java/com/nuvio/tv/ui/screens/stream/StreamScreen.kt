@@ -103,6 +103,8 @@ import com.nuvio.tv.ui.screens.player.LoadingOverlay
 import com.nuvio.tv.ui.screens.player.AddonFilterChips
 import com.nuvio.tv.ui.screens.player.focusChip
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.livetv.record.RecordingStorage
+import com.nuvio.tv.ui.screens.player.VodDownloadDialog
 import com.nuvio.tv.ui.navigation.sourceSelectionRestoreTarget
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.rememberCoroutineScope
@@ -126,6 +128,12 @@ import dev.chrisbanes.haze.hazeSource
 fun StreamScreen(
     viewModel: StreamScreenViewModel = hiltViewModel(),
     startFromBeginning: Boolean = false,
+    /**
+     * Opened from a Home poster's Download: picking a source saves it instead of playing it.
+     * Only direct video files can be saved, so a source that would not download is shown as
+     * unselectable rather than left out, which keeps the list looking like the usual one.
+     */
+    downloadMode: Boolean = false,
     restoreSourceSelection: Boolean = false,
     onSourceSelectionRestoreHandled: () -> Unit = {},
     onBackPress: () -> Unit,
@@ -159,6 +167,9 @@ fun StreamScreen(
     var pendingPlaybackInfo by remember { mutableStateOf<StreamPlaybackInfo?>(null) }
     var showP2pConsentDialog by remember { mutableStateOf(false) }
     var pendingTorrentPlaybackInfo by remember { mutableStateOf<StreamPlaybackInfo?>(null) }
+    // Download mode: the source picked to save, while the destination dialog is open.
+    var pendingDownloadInfo by remember { mutableStateOf<StreamPlaybackInfo?>(null) }
+    var pendingDownloadStream by remember { mutableStateOf<Stream?>(null) }
     val p2pEnabled by viewModel.p2pEnabled.collectAsStateWithLifecycle(initialValue = false)
     val streamBadgeSettings by viewModel.streamBadgeSettings.collectAsStateWithLifecycle(
         initialValue = StreamBadgeSettings()
@@ -501,10 +512,17 @@ fun StreamScreen(
                         scope.coroutineLaunch {
                             val playbackInfo = viewModel.resolveStreamForPlayback(stream)
                             if (playbackInfo != null) {
-                                viewModel.persistBingeGroupForStream(stream)
-                                pendingRestoreOnResume = true
-                                routePlayback(playbackInfo)
-                                viewModel.onEvent(StreamScreenEvent.OnAutoPlayConsumed)
+                                if (downloadMode) {
+                                    // Opened from a poster's Download: ask where to save it
+                                    // instead of starting it, so nothing plays first.
+                                    pendingDownloadStream = stream
+                                    pendingDownloadInfo = playbackInfo
+                                } else {
+                                    viewModel.persistBingeGroupForStream(stream)
+                                    pendingRestoreOnResume = true
+                                    routePlayback(playbackInfo)
+                                    viewModel.onEvent(StreamScreenEvent.OnAutoPlayConsumed)
+                                }
                             }
                         }
                     },
@@ -564,6 +582,29 @@ fun StreamScreen(
                     pendingTorrentPlaybackInfo = null
                     // Cancelled P2P consent — fall back to manual stream selection
                     viewModel.onEvent(StreamScreenEvent.OnAutoPlayConsumed)
+                }
+            )
+        }
+
+        if (downloadMode && pendingDownloadInfo != null) {
+            val destinations = remember(context) { RecordingStorage.choices(context) }
+            val smbConfigured = remember(context) { RecordingStorage.isSmbConfigured(context) }
+            VodDownloadDialog(
+                destinations = destinations,
+                supported = viewModel.canDownload(pendingDownloadInfo!!),
+                smbConfigured = smbConfigured,
+                onDownload = { destinationId ->
+                    val info = pendingDownloadInfo
+                    if (info != null && viewModel.startDownload(info, destinationId, permissionConfirmed = true)) {
+                        pendingDownloadInfo = null
+                        pendingDownloadStream = null
+                        // Saved from the source list: nothing to go back to and play.
+                        onBackPress()
+                    }
+                },
+                onDismiss = {
+                    pendingDownloadInfo = null
+                    pendingDownloadStream = null
                 }
             )
         }

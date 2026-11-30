@@ -648,6 +648,20 @@ private fun PlaybackNavHost(
                 },
                 onNavigateToFolderDetail = { collectionId, folderId ->
                     navController.navigate(Screen.FolderDetail.createRoute(collectionId, folderId))
+                },
+                onDownloadTitle = { id, type, title, poster, backdrop ->
+                    navController.navigate(
+                        Screen.Stream.createRoute(
+                            videoId = id,
+                            contentType = type,
+                            title = title,
+                            poster = poster,
+                            backdrop = backdrop,
+                            contentId = id,
+                            contentName = title,
+                            downloadMode = true
+                        )
+                    )
                 }
             )
             }
@@ -984,6 +998,11 @@ private fun PlaybackNavHost(
                     type = NavType.StringType
                     nullable = true
                     defaultValue = null
+                },
+                navArgument("downloadMode") {
+                    type = NavType.StringType
+                    nullable = true
+                    defaultValue = "false"
                 }
             )
         ) { backStackEntry ->
@@ -992,6 +1011,9 @@ private fun PlaybackNavHost(
             val restoreSourceSelection by streamSavedState.getStateFlow(
                 SOURCE_SELECTION_RESTORE_STATE_KEY, false
             ).collectAsState()
+            val downloadMode = streamArgs
+                ?.getString("downloadMode")
+                ?.toBooleanStrictOrNull() == true
             val returnToDetailOnBack = streamArgs
                 ?.getString("returnToDetailOnBack")
                 ?.toBooleanStrictOrNull() == true
@@ -1003,6 +1025,7 @@ private fun PlaybackNavHost(
                 ?.toBooleanStrictOrNull() == true
             StreamScreen(
                 startFromBeginning = startFromBeginning,
+                downloadMode = downloadMode,
                 restoreSourceSelection = restoreSourceSelection,
                 onSourceSelectionRestoreHandled = {
                     streamSavedState[SOURCE_SELECTION_RESTORE_STATE_KEY] = false
