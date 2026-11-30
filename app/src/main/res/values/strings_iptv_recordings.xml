@@ -123,6 +123,7 @@
     <string name="iptv_rec_smb_domain">"Domain (optional)"</string>
     <string name="iptv_rec_smb_port">"Port"</string>
     <string name="iptv_rec_smb_remove">"Remove this share"</string>
+    <string name="iptv_rec_smb_test">"Test"</string>
     <string name="iptv_rec_smb_credentials_note">"The username and password are kept encrypted on this device."</string>
     <string name="iptv_rec_smb_saved">"Saved. New recordings go to this share."</string>
     <string name="iptv_rec_smb_connected">"Connected: %1$s"</string>

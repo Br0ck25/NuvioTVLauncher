@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.screens.settings
 
 import android.content.Context
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
@@ -68,6 +69,7 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.text.input.KeyboardType
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collect
 import androidx.compose.ui.unit.dp
@@ -2146,6 +2148,20 @@ internal fun LiveTvSettingsContent(
                 ),
                 onDismiss = close,
                 preserveWhitespaceAt = setOf(4),
+                // Test against the values as typed, before anything is saved.
+                onTest = { v ->
+                    com.nuvio.tv.livetv.record.RecordingStorage.testSmbConfig(
+                        com.nuvio.tv.livetv.record.SmbConfig(
+                            host = v[0].trim(),
+                            share = v[1].trim(),
+                            folder = v[2].trim(),
+                            username = v[3].trim(),
+                            password = v[4],
+                            port = v[5].toIntOrNull() ?: 445,
+                            domain = v[6].trim()
+                        )
+                    )
+                },
                 validate = { v ->
                     when {
                         v[0].isBlank() -> "Enter the server name or IP address."
@@ -3305,13 +3321,21 @@ private fun SourceFormDialog(
     onSaveAll: ((values: List<String>, guide: Boolean, vod: Boolean, live: Boolean) -> Unit)? = null,
     advancedFrom: Int? = null,
     validate: ((List<String>) -> String?)? = null,
-    preserveWhitespaceAt: Set<Int> = emptySet()
+    preserveWhitespaceAt: Set<Int> = emptySet(),
+    /**
+     * Checks the values without saving them (the share's Test button): the dialog stays open and
+     * says what the answer was, so a wrong password or folder can be fixed before saving.
+     */
+    onTest: (suspend (List<String>) -> Result<String>)? = null
 ) {
     val context = LocalContext.current
     val values = remember { fields.map { mutableStateOf(it.initial) } }
     val httpsValues = remember { fields.map { mutableStateOf(it.useHttps) } }
     var showAdvanced by remember { mutableStateOf(false) }
     var formError by remember { mutableStateOf<String?>(null) }
+    var testing by remember { mutableStateOf(false) }
+    var testResult by remember { mutableStateOf<Result<String>?>(null) }
+    val pageScope = rememberCoroutineScope()
     var toggleValue by remember { mutableStateOf(toggle?.second ?: false) }
     var toggle2Value by remember { mutableStateOf(toggle2?.second ?: true) }
     var toggleLiveValue by remember { mutableStateOf(toggleLive?.second ?: true) }
@@ -3399,18 +3423,42 @@ private fun SourceFormDialog(
         }
         }
         formError?.let { Text(it, color = NuvioTheme.colors.Error, style = MaterialTheme.typography.bodySmall) }
+        val readValues = {
+            values.mapIndexed { i, value ->
+                when {
+                    fields[i].defaultHttp -> completePlaylistAddress(value.value, httpsValues[i].value)
+                    i in preserveWhitespaceAt -> value.value
+                    else -> value.value.trim()
+                }
+            }
+        }
         SettingsDialogActionRow {
             SettingsDialogActionButton(text = context.getString(R.string.action_cancel), onClick = onDismiss)
+            onTest?.let { test ->
+                // A test reads the fields the way Save would, but saves nothing.
+                SettingsDialogActionButton(
+                    text = if (testing) "Testing…" else context.getString(R.string.iptv_rec_smb_test),
+                    onClick = {
+                        if (!testing) {
+                            val v = readValues()
+                            formError = validate?.invoke(v)
+                            if (formError == null) {
+                                testing = true
+                                testResult = null
+                                pageScope.launch {
+                                    val result = withContext(kotlinx.coroutines.Dispatchers.IO) { test(v) }
+                                    testResult = result
+                                    testing = false
+                                }
+                            }
+                        }
+                    }
+                )
+            }
             SettingsDialogActionButton(
                 text = context.getString(R.string.action_save),
                 onClick = {
-                    val v = values.mapIndexed { i, value ->
-                        when {
-                            fields[i].defaultHttp -> completePlaylistAddress(value.value, httpsValues[i].value)
-                            i in preserveWhitespaceAt -> value.value
-                            else -> value.value.trim()
-                        }
-                    }
+                    val v = readValues()
                     formError = validate?.invoke(v)
                     if (formError == null) when {
                         onSaveAll != null -> onSaveAll(v, toggleValue, toggle2Value, toggleLiveValue)
@@ -3421,6 +3469,11 @@ private fun SourceFormDialog(
                 primary = true
             )
         }
+        // Under the buttons, where the eye already is after pressing Test.
+        testResult?.fold(
+            onSuccess = { Text(context.getString(R.string.iptv_rec_smb_connected, it), color = NuvioTheme.colors.Success, style = MaterialTheme.typography.bodySmall) },
+            onFailure = { Text(context.getString(R.string.iptv_rec_smb_failed, it.message ?: it.javaClass.simpleName), color = NuvioTheme.colors.Error, style = MaterialTheme.typography.bodySmall) }
+        )
     }
 }
 

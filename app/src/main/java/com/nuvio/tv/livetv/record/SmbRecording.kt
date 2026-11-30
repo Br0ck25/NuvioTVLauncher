@@ -163,9 +163,18 @@ internal object SmbClient {    private val contexts = ConcurrentHashMap<String, 
     fun recordingDir(config: SmbConfig, id: String): SmbFile =
         SmbFile(config.baseUrl + SmbConfig.encode(id) + "/", context(config))
 
+    /**
+     * Checks the share can be written to, which is what recording needs. The probe file goes in
+     * the recording folder (creating it if needed), so the answer matches what recording does:
+     *
+     *  - the share root often cannot be listed or its free space read on NAS boxes, and failing
+     *    there said "couldn't connect" for a share that records fine;
+     *  - a read-only share passes a connection but fails the write, so the write is the test.
+     *
+     * Free space is reported when the server offers it, and never fails the test.
+     */
     fun test(config: SmbConfig): Result<String> = runCatching {
         val dir = file(config, "")
-        dir.mkdirs()
         val probe = file(config, ".nuvio-write-test-${System.nanoTime()}.tmp")
         try {
             probe.openOutputStream().use { it.write("Nuvio SMB test".toByteArray()) }
