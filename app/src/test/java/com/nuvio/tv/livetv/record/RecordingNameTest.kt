@@ -34,11 +34,14 @@ class RecordingNameTest {
     }
 
     @Test
-    fun `the same name is used for the folder and the joined file`() {
+    fun `the file is named after the show, and the folder after the recording`() {
         val r = rec("Death in Paradise")
 
+        // The file follows the media convention ("Show - 2026-11-30 13.20.ts") so it reads
+        // properly in a library; the folder it sits in is just the show.
+        assertEquals("Death in Paradise - 2026-11-30 13.20.ts", RecordingMedia.fileName(r))
+        assertEquals("Death in Paradise 2026-11-30 13-20", RecordingMedia.showName(r))
         assertEquals(RecordingMedia.showName(r), RecordingMedia.showName(r.title, r.startedAtMs))
-        assertEquals(RecordingMedia.showName(r) + ".ts", RecordingMedia.fileName(r))
     }
 
     @Test

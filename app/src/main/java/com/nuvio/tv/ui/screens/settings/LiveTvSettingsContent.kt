@@ -3499,14 +3499,12 @@ private fun SourceFormDialog(
         delay(80)
         runCatching { firstField.requestFocus() }
     }
-    NuvioDialog(onDismiss = onDismiss, title = title, width = 620.dp) {
-        // The fields scroll inside the dialog, so Save and Cancel always stay on screen
-        // (with a user agent field and the guide switch, they used to fall off the bottom).
+    NuvioDialog(onDismiss = onDismiss, title = title, width = 620.dp, scrollContent = true) {
+        // The dialog scrolls as a whole, so the buttons below stay reachable however many fields
+        // there are. A fixed height here cut them off: with the Find and phone rows, seven
+        // fields, and two switches, the bottom of the dialog fell off the screen.
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(max = 300.dp)
-                .verticalScroll(androidx.compose.foundation.rememberScrollState()),
+            modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
         ) {
         fields.forEachIndexed { i, field ->
@@ -3587,14 +3585,23 @@ private fun SourceFormDialog(
                 }
             }
         }
-        // Finding the server belongs with the fields it fills, not with Cancel and Save.
+        // Finding the server belongs with the fields it fills, on its own row so the finishing
+        // buttons stay together.
         if (onFind != null || onPhone != null) {
-            SettingsDialogActionRow(horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
                 onFind?.let { find ->
-                    SettingsDialogActionButton(text = context.getString(R.string.iptv_rec_smb_find), onClick = find)
+                    SettingsActionRow(
+                        title = context.getString(R.string.iptv_rec_smb_find),
+                        subtitle = context.getString(R.string.iptv_rec_smb_find_desc),
+                        onClick = find
+                    )
                 }
                 onPhone?.let { phone ->
-                    SettingsDialogActionButton(text = context.getString(R.string.iptv_rec_smb_phone), onClick = phone)
+                    SettingsActionRow(
+                        title = context.getString(R.string.iptv_rec_smb_phone),
+                        subtitle = context.getString(R.string.iptv_rec_smb_phone_desc),
+                        onClick = phone
+                    )
                 }
             }
         }

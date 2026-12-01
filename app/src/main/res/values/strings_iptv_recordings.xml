@@ -125,6 +125,8 @@
     <string name="iptv_rec_smb_remove">"Remove this share"</string>
     <string name="iptv_rec_smb_test">"Test"</string>
     <string name="iptv_rec_smb_find">"Find on network"</string>
+    <string name="iptv_rec_smb_find_desc">"Look for computers and NAS boxes on your network, instead of typing the address"</string>
+    <string name="iptv_rec_smb_phone_desc">"Type the details on your phone and send them to this TV, for a server on another network"</string>
     <string name="iptv_rec_smb_find_title">"Computers on your network"</string>
     <string name="iptv_rec_smb_find_searching">"Looking for file sharing on your network…"</string>
     <string name="iptv_rec_smb_find_none">"Nothing found yet. A computer or NAS only appears when it answers; Windows PCs can take a few seconds."</string>

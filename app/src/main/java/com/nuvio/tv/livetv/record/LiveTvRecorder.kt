@@ -225,6 +225,9 @@ class LiveTvRecorder @Inject constructor(
         }
         save(rec)
         update(rec)
+        // One file per show: the index records where each piece went once they're joined. This
+        // applies wherever the recording is kept, a USB drive or a share alike.
+        JoinIndex.start(dir)
         startMirror(storage, rec, dir)
         LiveTvRecordingService.start(context)
         if (finite) channel.sourceId?.let { catchupSources[id] = it }
@@ -288,6 +291,10 @@ class LiveTvRecorder @Inject constructor(
         )
         forced += id
         save(done); update(done)
+        // Joined and named before the mirror's last sync, so the share gets the one file and
+        // loses the pieces it replaced.
+        joinPieces(done, dir)
+        finishJoin(done, dir)
         // After the finished metadata is written: the mirror uploads info.json as it stands.
         finishMirror(id)
         jobs.remove(id)?.cancel()
@@ -338,18 +345,38 @@ class LiveTvRecorder @Inject constructor(
     }
 
     /**
-     * Joins a recording into one file once it has finished, then drops the segments it was made
-     * from, so a recording is one file named after the show instead of a folder of `.ts` pieces.
+     * One file per show while it records: the finished pieces are appended onto the joined file
+     * and removed, so a folder holds one `.ts` from the start rather than a pile of segments.
      *
-     * Only ever called on a recording that finished normally. The segments are removed only after
-     * the joined file exists and holds the bytes that were copied into it, so a join that fails
-     * part-way leaves the recording exactly as it was and nothing is lost.
+     * The first pieces decide whether it can be done at all (plain TS of one stream); separate
+     * picture and sound is kept as pieces. Every outcome is written to the recording report,
+     * including doing nothing, so a folder of segments can be explained rather than guessed at.
      */
-    private fun autoCombineOnFinish(rec: LiveTvRecording) {
-        if (rec.smb) return           // the share's own Exports folder is the user's to manage
-        if (rec.durationSec <= 0) return
-        if (!File(rec.dir, "index.m3u8").exists()) return
-        startCombine(rec, toShare = false, announce = false, tidyAfter = true)
+    private fun joinPieces(rec: LiveTvRecording, dir: File) {
+        val outcome = runCatching<String?> {
+            val idx = JoinIndex.decide(dir, rec) ?: return@runCatching "no index"
+            when (idx.mode) {
+                JoinIndex.Mode.PIECES -> "kept as pieces (separate picture and sound)"
+                JoinIndex.Mode.JOIN -> {
+                    val after = JoinIndex.join(dir, idx)
+                    val added = after.pieces.size - idx.pieces.size
+                    if (added > 0) "joined $added piece(s), ${after.pieces.size} in all" else null
+                }
+                null -> "waiting for the first pieces"
+            }
+        }
+        outcome.onSuccess { line -> if (line != null) note("Recording \"${rec.title}\": $line") }
+            .onFailure { note("Recording \"${rec.title}\": couldn't join its pieces (${it.message ?: it.javaClass.simpleName})") }
+    }
+
+    /** Gives the joined file its final name, and says how it went. */
+    private fun finishJoin(rec: LiveTvRecording, dir: File) {
+        runCatching { JoinIndex.finish(dir, rec) }
+            .onSuccess { idx ->
+                val file = idx?.files?.firstOrNull()?.path
+                note("Recording \"${rec.title}\": one file, ${file ?: "nothing joined"}")
+            }
+            .onFailure { note("Recording \"${rec.title}\": couldn't name its joined file (${it.message ?: it.javaClass.simpleName})") }
     }
 
     private fun startCombine(
@@ -642,6 +669,9 @@ class LiveTvRecorder @Inject constructor(
                                 val now = System.currentTimeMillis()
                                 if (now - lastSave > 5_000) {
                                     lastSave = now
+                                    // One file per show as it records: each finished piece is
+                                    // appended and removed, so the folder never fills with pieces.
+                                    runCatching { joinPieces(rec, dir) }
                                     rec = progress(rec, segmenter.totalSec, dirSize(dir))
                                     if (!ensureSpace(dir, protect = rec.id)) {
                                         problem = "Storage ran out, so it stopped early"
@@ -714,18 +744,26 @@ class LiveTvRecorder @Inject constructor(
                     else (problem ?: "Nothing could be recorded from this channel")
                 )
                 if (_recordings.value.any { it.id == done.id }) { save(done); update(done) }
-                // After the finished metadata is written, not before: the mirror uploads
-                // info.json as it stands, so finishing it while the recording still said
-                // RECORDING left the share with a recording that never ended, which is what
-                // another device reads.
+                // The finished metadata is written first, then this: the mirror uploads info.json
+                // as it stands, so finishing it while the recording still said RECORDING left
+                // the share with a recording that never ended, which is what another device
+                // reads.
+                //
+                // One file named after the show, instead of a folder of pieces left for the user
+                // to join by hand. Pieces are joined as they arrive; this gives the file its
+                // final name and clears up. A recording that stopped early is joined too:
+                // whatever was recorded is worth keeping as one file.
+                //
+                // Before the mirror's last sync, not after: the sync uploads what is here and
+                // deletes from the share what has gone, so the pieces must already be joined and
+                // the finished file already named by then.
+                joinPieces(done, dir)
+                finishJoin(done, dir)
                 val onShare = finishMirror(rec.id)
                 jobs.remove(rec.id)
                 stopRequested.remove(rec.id)
                 stopServiceIfIdle()
                 com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Recording \"${done.title}\" finished: ${done.status}" + (done.problem?.let { " ($it)" } ?: ""))
-                // One file named after the show, instead of a folder of pieces left for the user
-                // to join by hand.
-                if (done.status == RecordingStatus.DONE) runCatching { autoCombineOnFinish(done) }
                 // Stopped by hand before anything came in: not a failure to try again later.
                 if (!(byHand && done.status == RecordingStatus.FAILED)) runCatching { onFinished(done) }
             }
@@ -853,6 +891,7 @@ class LiveTvRecorder @Inject constructor(
             video.saveNew(vm, tries, shown) { m -> if (finite) 0 else hls.startIndex(m.pieces, LIVE_LEAD_MS) }
             if (audio != null && am != null) audio.saveNew(am!!, tries, shown) { a -> if (finite) 0 else hls.matchingStart(a.pieces, video) }
             writePlaylists(ended = false)
+            runCatching { joinPieces(rec, dir) }
             onProgress(video.totalSec, dirSize(dir))
             if (video.totalSec > lastProgressSec) { lastProgressSec = video.totalSec; lastProgressAt = System.currentTimeMillis() }
             else if (resolveStream != null && !finite && System.currentTimeMillis() - lastProgressAt > 20_000L) refreshPortalPlaylist()
@@ -967,11 +1006,16 @@ class LiveTvRecorder @Inject constructor(
                     rec.copy(status = RecordingStatus.DONE, endedAtMs = d.lastModified(), sizeBytes = dirSize(d),
                         problem = "The app closed before it finished, so it stops early")
                 } else rec.copy(status = RecordingStatus.FAILED, problem = "The app closed before anything was recorded")
+                // A join that stopped part way: finish it, so a folder is never left half joined.
+                joinPieces(fixed, d)
+                finishJoin(fixed, d)
                 save(fixed)
                 out += fixed
             } else out += rec
         }
-        val running = _recordings.value.filter { it.isRecording }
+        // A recording that is only running in memory must never be written back over what the
+        // folders say: that is how a stopped show kept reading as RECORDING NOW.
+        val running = _recordings.value.filter { it.isRecording && jobs.containsKey(it.id) }
         _recordings.value = (out.filterNot { o -> running.any { it.id == o.id } } + running).sortedByDescending { it.startedAtMs }
         refreshRemote()
     }

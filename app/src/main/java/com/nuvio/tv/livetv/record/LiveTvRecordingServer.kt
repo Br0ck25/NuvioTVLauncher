@@ -90,7 +90,12 @@ object LiveTvRecordingServer {
         val local = File(base.dir, relative)
         val remote = base.smb?.let { "${base.remoteDir}/$relative" }
         fun remoteExists() = remote != null && SmbClient.exists(base.smb, remote)
-        fun available() = local.isFile || remoteExists()
+        // A recording joined while it recorded: the playlist still names the pieces, so a piece
+        // that isn't a file of its own any more is read out of the joined one.
+        val joined = if (!local.isFile) {
+            runCatching { RecordingPieces.find(base.dir, relative) }.getOrNull()
+        } else null
+        fun available() = joined != null || local.isFile || remoteExists()
         // A recording that has only just started: its playlist appears with the first piece, a
         // few seconds in. The mirror can also be a couple of seconds behind. Wait rather than
         // answering "not found" straight away.
@@ -127,7 +132,7 @@ object LiveTvRecordingServer {
                 return@use
             }
         }
-        val length = if (local.isFile) local.length()
+        val length = joined?.length ?: if (local.isFile) local.length()
         else base.smb?.let { SmbClient.length(it, remote!!) } ?: 0L
         if (length <= 0L) {
             out.write("HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".toByteArray())
@@ -147,7 +152,13 @@ object LiveTvRecordingServer {
         head.append("Connection: close\r\n\r\n")
         out.write(head.toString().toByteArray())
         if (method.equals("HEAD", ignoreCase = true)) return@use
-        if (local.isFile) {
+        if (joined != null) {
+            // The piece's own bytes: seek into the joined file and read just them.
+            RandomAccessFile(joined.file, "r").use { raf ->
+                raf.seek(joined.offset + start)
+                copy(raf::seek, raf::read, joined.offset + start, count, out)
+            }
+        } else if (local.isFile) {
             RandomAccessFile(local, "r").use { raf -> copy(raf::seek, raf::read, start, count, out) }
         } else if (base.smb != null && remote != null) {
             val raf: SmbRandomAccessFile? = SmbClient.randomAccess(base.smb, remote)

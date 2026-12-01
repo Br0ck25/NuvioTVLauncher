@@ -51,8 +51,8 @@ internal object RecordingMedia {
         return "$clean $stamp"
     }
 
-    /** The recording's file: [showName] plus `.ts`. */
-    fun fileName(rec: LiveTvRecording): String = showName(rec) + ".ts"
+    /** The recording's file: the show and its episode (or when it was recorded), then `.ts`. */
+    fun fileName(rec: LiveTvRecording): String = RecordingNames.fileName(RecordingNames.baseName(rec), 1)
 
     /**
      * What to take a stored recording for, given whether anything here is actually making it.

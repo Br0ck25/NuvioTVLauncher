@@ -232,6 +232,14 @@ internal object SmbClient {    private val contexts = ConcurrentHashMap<String, 
         size(file(config, relative))
     }.getOrDefault(0L)
 
+    /** Removes one file from the share (a piece the join has replaced). */
+    fun delete(config: SmbConfig, relative: String): Boolean = runCatching {
+        val target = file(config, relative)
+        if (!target.exists() || target.isDirectory) return@runCatching false
+        target.delete()
+        true
+    }.getOrDefault(false)
+
     fun deleteRecursively(config: SmbConfig, relative: String) {
         val root = runCatching { file(config, relative) }.getOrNull() ?: return
         if (!runCatching { root.exists() }.getOrDefault(false)) return
@@ -390,7 +398,9 @@ internal class SmbMirror(
     private fun sync(final: Boolean): Boolean = synchronized(syncLock) {
         if (!localDir.isDirectory) return@synchronized false
         val files = localDir.walkTopDown().filter { it.isFile }
-            .filter { !it.name.endsWith(".tmp", true) && !it.name.endsWith(".part", true) }
+            // The joined file is written under ".part" until it is finished, so it is uploaded
+            // once, whole, at the end rather than a growing file over and over.
+            .filter { !it.name.endsWith(".tmp", true) }
             .sortedBy { if (it.name == "info.json") 1 else 0 }
             .toList()
         if (files.isEmpty()) return@synchronized true
@@ -415,12 +425,37 @@ internal class SmbMirror(
                 }
             }
         }
+        // Pieces that have been joined into one file are gone here, so they go from the share
+        // too: otherwise the share keeps the segments the join replaced. Metadata is never
+        // removed — the recording still needs its details, playlists and index.
+        if (ok) {
+            val here = files.map { it.relativeTo(localDir).invariantSeparatorsPath }.toSet()
+            for (gone in uploaded.keys.filter { it !in here && isPiece(it) }) {
+                runCatching { SmbClient.delete(config, remoteDir + gone) }
+                uploaded.remove(gone)
+            }
+        }
         if (ok && final) {
             // Metadata and playlists stay local: the server needs them and they are tiny.
             files.filter { !it.name.equals("info.json", true) && !it.name.endsWith(".m3u8", true) }
                 .forEach { runCatching { it.delete() } }
         }
         return@synchronized ok
+    }
+
+    /** A recorded piece (what the join replaces), as opposed to details, a playlist or the index. */
+    internal fun isPiece(relative: String): Boolean = isPieceRule(relative)
+
+    internal companion object {
+        /**
+         * Whether [relative] is a recorded piece. Only pieces follow the join off the share;
+         * details, playlists and the index have to stay or the recording can't be read.
+         */
+        fun isPieceRule(relative: String): Boolean {
+            val name = relative.substringAfterLast('/').lowercase()
+            if (name.startsWith(".") || name.contains("info.json") || name.endsWith(".m3u8") || name.endsWith(".idx")) return false
+            return name.endsWith(".ts") || name.endsWith(".m4s") || name.endsWith(".mp4")
+        }
     }
 }
 
