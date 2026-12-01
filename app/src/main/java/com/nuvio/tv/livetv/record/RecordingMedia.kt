@@ -81,14 +81,15 @@ internal object RecordingMedia {
      * otherwise its playlist (still recording, or the join couldn't be done).
      */
     fun mediaFile(rec: LiveTvRecording, exists: (File) -> Boolean = { it.isFile }): File {
+        // A joined recording plays through its playlist: it names the one file and marks it
+        // finished, which is what gives the player a duration and a seek map. A bare MPEG-TS
+        // plays but cannot be scrubbed. The join rewrites index.m3u8 to point at the joined file.
+        val playlist = File(rec.dir, PLAYLIST)
+        if (rec.joinedFile != null) return playlist
         val joined = rec.joinedFile?.let { File(rec.dir, it) }
-        // A recording on a share has no files where this device can see them: its media is read
-        // from the share through the recording server, so its name has to be believed. Asking
-        // the local filesystem said "not found" for every joined recording on a share, and the
-        // player was told it could not be played.
-        if (rec.smb) return joined ?: File(rec.dir, PLAYLIST)
+        if (rec.smb) return joined ?: playlist
         if (joined != null && exists(joined)) return joined
-        return File(rec.dir, PLAYLIST)
+        return playlist
     }
 
     /**

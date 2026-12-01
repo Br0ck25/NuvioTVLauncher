@@ -10,6 +10,7 @@ import java.net.InetAddress
 import java.net.ServerSocket
 import java.net.Socket
 import java.net.URLDecoder
+import java.net.URLEncoder
 import kotlin.concurrent.thread
 
 /**
@@ -35,6 +36,14 @@ object LiveTvRecordingServer {
     /** Recording id -> where its files are. */
     private val sources = java.util.concurrent.ConcurrentHashMap<String, Source>()
 
+    /**
+     * A file name made safe for the request line. A recording's name carries spaces and dashes
+     * ("24 7 The King of Queens — … 21.55.ts"), and the request line is split on spaces, so an
+     * unencoded name would arrive as its first word only: the server then looked for a file
+     * called "24" and the player waited on "Loading" for ever.
+     */
+    private fun encodePath(name: String): String = URLEncoder.encode(name, "UTF-8").replace("+", "%20")
+
     /** The link for a recording's media (starts the server if needed). */
     fun urlFor(
         id: String,
@@ -46,7 +55,7 @@ object LiveTvRecordingServer {
     ): String {
         sources[id] = Source(dir, smb, remoteDir.trim('/'))
         val port = ensure()
-        return "http://127.0.0.1:$port/$id/$fileName"
+        return "http://127.0.0.1:$port/$id/${encodePath(fileName)}"
     }
 
     @Synchronized
@@ -132,32 +141,46 @@ object LiveTvRecordingServer {
                 return@use
             }
         }
-        val length = joined?.length ?: if (local.isFile) local.length()
-        else base.smb?.let { SmbClient.length(it, remote!!) } ?: 0L
+        // What the player is reading, and how big it is.
+        //  - The joined recording's own .ts: the whole file, asked for directly. Its ranges are
+        //    relative to the file, which is what lets the player seek anywhere in it.
+        //  - A piece named by a playlist: a slice, read out of the joined file at its offset.
+        // Reporting a slice's size as the resource size made every seek clamp to the first piece.
+        // The size this response covers: the whole joined file when the player asked for it
+        // directly, otherwise the piece's own slice.
+        val whole = joined != null && relative.endsWith(".ts", ignoreCase = true)
+        val length = when {
+            whole -> joined!!.file.length()
+            joined != null -> joined.length
+            local.isFile -> local.length()
+            else -> base.smb?.let { SmbClient.length(it, remote!!) } ?: 0L
+        }
         if (length <= 0L) {
             out.write("HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".toByteArray())
             return@use
         }
         val start = if (rangeStart >= 0) rangeStart.coerceAtMost(length) else 0L
-        val end = if (rangeEnd >= 0) rangeEnd.coerceAtMost(length - 1) else length - 1
+        val end = if (rangeEnd >= 0) (rangeEnd + 1).coerceAtMost(length) - 1 else length - 1
         val count = (end - start + 1).coerceAtLeast(0)
         val head = StringBuilder()
         head.append(if (rangeStart >= 0) "HTTP/1.1 206 Partial Content\r\n" else "HTTP/1.1 200 OK\r\n")
         head.append("Content-Type: ").append(type).append("\r\n")
         head.append("Content-Length: ").append(count).append("\r\n")
         head.append("Accept-Ranges: bytes\r\n")
-        if (rangeStart >= 0) head.append("Content-Range: bytes ").append(start).append('-').append(end).append('/').append(length).append("\r\n")
+        if (rangeStart >= 0) {
+            head.append("Content-Range: bytes ").append(start).append('-').append(end)
+                .append('/').append(length).append("\r\n")
+        }
         // The playlist changes while recording: never cached.
         if (type.contains("mpegurl")) head.append("Cache-Control: no-cache\r\n")
         head.append("Connection: close\r\n\r\n")
         out.write(head.toString().toByteArray())
         if (method.equals("HEAD", ignoreCase = true)) return@use
         if (joined != null) {
-            // The piece's own bytes: seek into the joined file and read just them.
-            RandomAccessFile(joined.file, "r").use { raf ->
-                raf.seek(joined.offset + start)
-                copy(raf::seek, raf::read, joined.offset + start, count, out)
-            }
+            // Whole file: the range is already relative to it. A piece: shift by where the piece
+            // sits in it. copy() does the seeking (seeking here too would seek twice).
+            val from = if (whole) start else joined.offset + start
+            RandomAccessFile(joined.file, "r").use { raf -> copy(raf::seek, raf::read, from, count, out) }
         } else if (local.isFile) {
             RandomAccessFile(local, "r").use { raf -> copy(raf::seek, raf::read, start, count, out) }
         } else if (base.smb != null && remote != null) {

@@ -242,8 +242,57 @@ internal class JoinIndex private constructor(
             // Left-overs: an index and the joined file are all this folder needs now.
             val keep = files.map { it.path }.toSet()
             dir.listFiles()?.filter { it.isFile && it.name !in keep && !isMeta(it) }?.forEach { runCatching { it.delete() } }
+            // The joined file plays through a one-entry VOD playlist, not as a bare .ts. A raw
+            // MPEG-TS gives a player no duration and no seek map, so it plays but cannot be
+            // scrubbed; a playlist that says VOD, names the file and marks ENDLIST tells it both.
+            // This is how the desktop app's recordings play and seek.
+            files.firstOrNull()?.let { writeVodPlaylist(dir, it.path, rec.durationSec) }
             markDone(dir)
             return read(dir)
+        }
+
+        /**
+         * The one-entry VOD playlist for a joined recording's file: the text written both on this
+         * device and on a share, so a recording plays and seeks wherever it is kept.
+         */
+        fun vodPlaylistText(mediaName: String, durationSec: Double): String {
+            val seconds = durationSec.coerceAtLeast(0.0)
+            // HLS counts the target duration in whole seconds, rounded up.
+            val target = kotlin.math.ceil(seconds).toInt().coerceAtLeast(1)
+            return buildString {
+                appendLine("#EXTM3U")
+                appendLine("#EXT-X-VERSION:6")
+                appendLine("#EXT-X-TARGETDURATION:$target")
+                appendLine("#EXT-X-PLAYLIST-TYPE:VOD")
+                appendLine("#EXTINF:${String.format(java.util.Locale.US, "%.3f", seconds)},")
+                appendLine(mediaName)
+                appendLine("#EXT-X-ENDLIST")
+            }
+        }
+
+        /**
+         * A one-entry media playlist naming the recording's one file.
+         *
+         * [EXT-X-TARGETDURATION] is the recording's whole length, and `#EXT-X-ENDLIST` marks it
+         * finished so nothing treats it as a live stream still growing. Without these the player
+         * has no length to seek within.
+         */
+        private fun writeVodPlaylist(dir: File, mediaName: String, durationSec: Double) {
+            writeAtomically(File(dir, "index.m3u8"), vodPlaylistText(mediaName, durationSec))
+        }
+
+        /** Writes the VOD playlist for a recording that was joined before this was recorded. */
+        fun rewritePlaylist(dir: File, durationSec: Double): Boolean {
+            val idx = read(dir) ?: return false
+            if (idx.mode != Mode.JOIN) return false
+            val file = idx.files.firstOrNull { it.done }?.path ?: idx.files.firstOrNull()?.path ?: return false
+            if (!File(dir, file).isFile) return false
+            // Only when the playlist still names pieces: one that already points at the file is
+            // left alone, so this can run on every start.
+            val current = runCatching { File(dir, "index.m3u8").readText() }.getOrDefault("")
+            if (current.contains(file) && current.contains("#EXT-X-ENDLIST")) return false
+            writeVodPlaylist(dir, file, durationSec)
+            return true
         }
 
         /** "Name.ts", with " (2)" added when that name is already in the folder. */

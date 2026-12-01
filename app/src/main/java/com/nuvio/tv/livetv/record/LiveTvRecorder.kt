@@ -373,7 +373,15 @@ class LiveTvRecorder @Inject constructor(
     private fun finishJoin(rec: LiveTvRecording, dir: File) {
         runCatching { JoinIndex.finish(dir, rec) }
             .onSuccess { idx ->
-                val file = idx?.files?.firstOrNull()?.path
+                val file = idx?.files?.firstOrNull { it.done }?.path ?: idx?.files?.firstOrNull()?.path
+                // Point the recording at its one file. Without this it would keep offering
+                // index.m3u8, whose pieces the join has removed: the player asks for segments
+                // that aren't there any more and waits on "Loading" for ever.
+                if (file != null && rec.joinedFile != file) {
+                    val updated = rec.copy(joinedFile = file)
+                    save(updated)
+                    update(updated)
+                }
                 note("Recording \"${rec.title}\": one file, ${file ?: "nothing joined"}")
             }
             .onFailure { note("Recording \"${rec.title}\": couldn't name its joined file (${it.message ?: it.javaClass.simpleName})") }
@@ -1011,7 +1019,25 @@ class LiveTvRecorder @Inject constructor(
                 finishJoin(fixed, d)
                 save(fixed)
                 out += fixed
-            } else out += rec
+            } else {
+                // A finished recording whose pieces were joined but that still points at its
+                // playlist: point it at the one file, or the player asks for segments that are
+                // gone and waits on "Loading". Older recordings and ones joined before this was
+                // recorded need it too.
+                val joined = runCatching { JoinIndex.read(d) }.getOrNull()
+                val one = joined?.files?.firstOrNull { it.done }?.path
+                    ?: joined?.files?.firstOrNull()?.path
+                if (one != null && File(d, one).isFile && rec.joinedFile != one) {
+                    val fixed = rec.copy(joinedFile = one)
+                    save(fixed)
+                    out += fixed
+                } else {
+                    // Joined before the VOD playlist existed: its index.m3u8 still lists the
+                    // pieces, so it plays but cannot be seeked. Rewrite it once.
+                    runCatching { JoinIndex.rewritePlaylist(d, rec.durationSec) }
+                    out += rec
+                }
+            }
         }
         // A recording that is only running in memory must never be written back over what the
         // folders say: that is how a stopped show kept reading as RECORDING NOW.
@@ -1035,12 +1061,32 @@ class LiveTvRecorder @Inject constructor(
         remoteScanAt = now
         scope.launch {
             val scanned = runCatching { readRemoteRecordings(config) }.getOrDefault(emptyList())
-            val local = _recordings.value.filter { it.id !in remoteIds }
+            // A recording on the share is the same recording as the one made here, whichever id
+            // it was stored under: match on the share folder as well as the id, so it is listed
+            // once. (Folders used to be named after the id, now after the show.)
+            val shareDirs = scanned.mapNotNull { it.smbDir?.trim('/') }.toSet()
+            val local = _recordings.value.filter { r ->
+                r.id !in remoteIds && r.shareDir !in shareDirs
+            }
             remoteIds.clear()
             remoteIds += scanned.map { it.id }
-            val localIds = local.mapTo(HashSet()) { it.id }
-            _recordings.value = (local + scanned.filter { it.id !in localIds })
+            val taken = local.flatMapTo(HashSet()) { listOf(it.id, it.shareDir) }
+            _recordings.value = (local + scanned.filter { it.id !in taken && it.shareDir !in taken })
                 .sortedByDescending { it.startedAtMs }
+        }
+    }
+
+    /**
+     * Writes a joined recording's one-entry VOD playlist onto the share, for a recording joined
+     * before that playlist existed. Without it the player follows a playlist naming pieces the
+     * join removed: it plays the file but has no length to seek within.
+     */
+    private fun rewriteRemotePlaylist(config: SmbConfig, remoteDir: String, mediaName: String, durationSec: Double) {
+        val current = SmbClient.readText(config, "$remoteDir/index.m3u8").orEmpty()
+        // Already pointing at the file and marked finished: nothing to do.
+        if (current.contains(mediaName) && current.contains("#EXT-X-ENDLIST")) return
+        runCatching {
+            SmbClient.writeText(config, "$remoteDir/index.m3u8", JoinIndex.vodPlaylistText(mediaName, durationSec))
         }
     }
 
@@ -1056,7 +1102,10 @@ class LiveTvRecorder @Inject constructor(
                 // A path with no local files: playback reads the playlist and pieces from the share.
                 val localDir = File(context.filesDir, "recordings_remote/$id").absolutePath
                 runCatching { LiveTvRecording.fromJson(JSONObject(info), localDir) }.getOrNull()
-                    ?.copy(id = id, smb = true, dir = localDir, smbDir = remoteDir)
+                    // The recording's own id from info.json, not the folder name. The folder is
+                    // named after the show, so using it as the id made the same recording look
+                    // like two: the one made here (rec1796…) and this one (named after the show).
+                    ?.copy(smb = true, dir = localDir, smbDir = remoteDir)
                     ?.let { rec ->
                         // A folder on the share that says RECORDING with no end is finished: the
                         // metadata was uploaded before the recording was closed off. Nothing here
@@ -1068,7 +1117,27 @@ class LiveTvRecorder @Inject constructor(
                         }
                         // Point it at the folder it was actually found in: the name comes from the
                         // folder, not an older id, so its metadata and media are read from there.
-                        (fixed ?: rec).copy(smbDir = remoteDir)
+                        val settled = (fixed ?: rec).copy(smbDir = remoteDir)
+                        // A recording joined into one file but still saying it has none: the
+                        // player would ask for the pieces, which the join removed, and sit on
+                        // "Loading". The index on the share says which file is the recording.
+                        if (settled.joinedFile.isNullOrBlank() && !settled.isRecording) {
+                            val index = SmbClient.readText(config, "$remoteDir/${JoinIndex.NAME}")
+                            val one = index?.let { JoinIndex.parse(it.lines()) }
+                                ?.files?.firstOrNull { it.done }?.path
+                                ?: index?.let { JoinIndex.parse(it.lines()) }?.files?.firstOrNull()?.path
+                            if (one != null) {
+                                val pointed = settled.copy(joinedFile = one)
+                                runCatching {
+                                    SmbClient.writeText(config, "$remoteDir/info.json", pointed.toJson().toString())
+                                }
+                                // Joined before the VOD playlist existed: rewrite it on the share
+                                // so the recording seeks. A bare .ts plays but cannot be scrubbed.
+                                rewriteRemotePlaylist(config, remoteDir, one, settled.durationSec)
+                                return@let pointed
+                            }
+                        }
+                        settled
                     }
             }
         }.distinctBy { it.id }

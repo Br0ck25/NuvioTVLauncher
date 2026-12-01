@@ -427,10 +427,12 @@ internal class SmbMirror(
         }
         // Pieces that have been joined into one file are gone here, so they go from the share
         // too: otherwise the share keeps the segments the join replaced. Metadata is never
-        // removed — the recording still needs its details, playlists and index.
+        // removed — the recording still needs its details, playlists and index. A ".part" left
+        // behind by a joined file that has since been renamed goes the same way, or the share
+        // ends up with both the finished file and a half-written twin.
         if (ok) {
             val here = files.map { it.relativeTo(localDir).invariantSeparatorsPath }.toSet()
-            for (gone in uploaded.keys.filter { it !in here && isPiece(it) }) {
+            for (gone in uploaded.keys.filter { it !in here && (isPiece(it) || isStaleInProgress(it)) }) {
                 runCatching { SmbClient.delete(config, remoteDir + gone) }
                 uploaded.remove(gone)
             }
@@ -446,6 +448,9 @@ internal class SmbMirror(
     /** A recorded piece (what the join replaces), as opposed to details, a playlist or the index. */
     internal fun isPiece(relative: String): Boolean = isPieceRule(relative)
 
+    /** A joined file still being written: it loses this suffix when it is finished. */
+    internal fun isStaleInProgress(relative: String): Boolean = isStaleInProgressRule(relative)
+
     internal companion object {
         /**
          * Whether [relative] is a recorded piece. Only pieces follow the join off the share;
@@ -456,6 +461,14 @@ internal class SmbMirror(
             if (name.startsWith(".") || name.contains("info.json") || name.endsWith(".m3u8") || name.endsWith(".idx")) return false
             return name.endsWith(".ts") || name.endsWith(".m4s") || name.endsWith(".mp4")
         }
+
+        /**
+         * Whether [relative] is a joined file's in-progress name. It is uploaded while recording
+         * so the file survives the app closing, and loses ".part" when the recording ends: the
+         * old name has to be removed from the share or both copies stay.
+         */
+        fun isStaleInProgressRule(relative: String): Boolean =
+            relative.substringAfterLast('/').lowercase().endsWith(".part")
     }
 }
 
