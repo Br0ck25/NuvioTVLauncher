@@ -171,6 +171,7 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
             iconChooser = viewModel.iconChooser(app),
             onSetHidden = { viewModel.setHidden(app, it) },
             onSetHiddenOnPage = { viewModel.setHiddenOnPage(app, it); if (it) refocus++ },
+            onSetPinned = { viewModel.setPinned(app, it) },
             onDismiss = { actionsFor = null }
         )
     }

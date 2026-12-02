@@ -40,6 +40,7 @@ class InstalledAppsViewModel @Inject constructor(
     fun moveAmongAll(app: InstalledApp, delta: Int) = repository.move(apps.value, app, delta)
     fun setHidden(app: InstalledApp, hidden: Boolean) = repository.setHidden(app, hidden)
     fun setHiddenOnPage(app: InstalledApp, hidden: Boolean) = repository.setHiddenOnPage(app, hidden)
+    fun setPinned(app: InstalledApp, pinned: Boolean) = repository.setPinned(app, pinned)
     fun openAppInfo(app: InstalledApp) = repository.openAppInfo(app)
     fun rename(app: InstalledApp, name: String?) = repository.rename(app, name)
 
