@@ -88,7 +88,8 @@ fun AppTileShapeSettingsSection() {
             title = stringResource(R.string.appearance_app_tile_shape_dialog_title),
             subtitle = stringResource(R.string.appearance_app_tile_shape_dialog_subtitle),
             width = 520.dp,
-            suppressFirstKeyUp = false
+            suppressFirstKeyUp = false,
+            scrollContent = true
         ) {
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
                 AppTileShape.values().forEach { option ->

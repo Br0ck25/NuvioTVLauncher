@@ -44,8 +44,8 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 @Composable
 private fun idleLabel(minutes: Int): String = when {
     minutes <= 0 -> stringResource(R.string.profile_idle_never)
-    minutes % 60 == 0 -> stringResource(R.string.profile_idle_hours, minutes / 60)
-    else -> stringResource(R.string.profile_idle_minutes, minutes)
+    minutes % 60 == 0 -> androidx.compose.ui.res.pluralStringResource(R.plurals.profile_idle_hours, minutes / 60, minutes / 60)
+    else -> androidx.compose.ui.res.pluralStringResource(R.plurals.profile_idle_minutes, minutes, minutes)
 }
 
 /**
@@ -76,7 +76,8 @@ fun ProfileIdleSettingsSection() {
             title = stringResource(R.string.profile_idle_title),
             subtitle = stringResource(R.string.profile_idle_dialog_subtitle),
             width = 520.dp,
-            suppressFirstKeyUp = false
+            suppressFirstKeyUp = false,
+            scrollContent = true
         ) {
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
                 ProfileIdleStore.OPTIONS_MINUTES.forEach { option ->
