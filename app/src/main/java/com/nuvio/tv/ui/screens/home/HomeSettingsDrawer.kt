@@ -191,6 +191,7 @@ fun HomeSettingsDrawer(
                 iconChooser = appsViewModel.iconChooser(app),
                 onSetHidden = { appsViewModel.setHidden(app, it) },
                 onSetHiddenOnPage = { appsViewModel.setHiddenOnPage(app, it) },
+                onSetPinned = { appsViewModel.setPinned(app, it) },
                 onDismiss = { actionsFor = null },
                 onHome = onDismiss
             )

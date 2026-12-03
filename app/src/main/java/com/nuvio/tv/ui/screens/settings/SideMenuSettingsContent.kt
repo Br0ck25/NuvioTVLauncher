@@ -74,7 +74,8 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
     fun update(t: (LiveTvSettings) -> LiveTvSettings) = scope.launch { prefs.updateSettings(t) }
     var dialog by remember { mutableStateOf<String?>(null) }
 
-    val order = SideMenuPages.order(s.sideMenuOrder)
+    val pinnedPages = com.nuvio.tv.launcher.rememberPinnedPages() // Launcher: pinned apps sit among the pages.
+    val order = com.nuvio.tv.launcher.LauncherMenuOrder.orderWithApps(s.sideMenuOrder, pinnedPages.pinned)
     val hidden = SideMenuPages.hidden(s.sideMenuHidden)
     val startRoute = com.nuvio.tv.livetv.startup.StartPage.routeFor(s, sportsSettings.showInSidebar)
     fun move(id: String, by: Int) {
@@ -92,7 +93,9 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
     }
 
     // What each page's row says and does.
-    fun rowFor(id: String): PageRow = when (id) {
+    fun rowFor(id: String): PageRow = if (com.nuvio.tv.launcher.LauncherMenuOrder.isApp(id)) {
+        PageRow(pinnedPages.name(id), "Pinned app. The pencil renames it in the menu.", true) { pinnedPages.unpin(id) }
+    } else when (id) {
         SideMenuPages.HOME -> {
             val off = id in hidden && startRoute != null
             PageRow("Home", if (startRoute == null) "Continue Watching, new-episode cards and your rows. To take Home off the menu, open the app on another page first (above)."
@@ -199,7 +202,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
                 }
             }
             item(key = "pages") {
-                SettingsGroupCard(title = "Pages", subtitle = "OK turns a page on or off. The arrows move it up or down the menu. Settings stays at the bottom when it's on the menu.") {
+                SettingsGroupCard(title = "Pages", subtitle = "OK turns a page on or off. The arrows move it up or down the menu. Settings stays at the bottom when it's on the menu. Apps you pin (hold OK on an app → Pin to side menu) show up here too.") {
                     order.forEachIndexed { index, id ->
                         val r = rowFor(id)
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -220,6 +223,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
                                     modifier = Modifier.weight(1f)
                                 )
                             }
+                            if (com.nuvio.tv.launcher.LauncherMenuOrder.isApp(id)) com.nuvio.tv.launcher.MenuNameButton(id, pinnedPages) // Launcher
                             ArrowButton(up = true, enabled = index > 0) { move(id, -1) }
                             ArrowButton(up = false, enabled = index < order.lastIndex) { move(id, 1) }
                         }
@@ -232,6 +236,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
                     )
                 }
             }
+            item(key = "now_playing") { com.nuvio.tv.launcher.NowPlayingSettingsGroup() } // Launcher
             item(key = "look") {
                 SettingsGroupCard(title = "How the Menu Looks") {
                     SettingsToggleRow(

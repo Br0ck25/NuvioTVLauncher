@@ -231,9 +231,11 @@ private fun PlaybackNavHost(
     // full-screen video. Both checks are cheap and idempotent.
     val musicRouteEntry by navController.currentBackStackEntryAsState()
     val musicRoute = musicRouteEntry?.destination?.route
+    com.nuvio.tv.launcher.LauncherNavEffects(navController) // Launcher: Now playing and OneTube background audio.
     androidx.compose.runtime.LaunchedEffect(musicRoute) {
         if (musicRoute == Screen.Player.route) {
-            com.nuvio.tv.music.MusicPlayer.pauseForVideo()
+            // Launcher: OneTube audio carried on keeps sounding until the video plays (OneTubeBackgroundPlayerHooks).
+            if (!com.nuvio.tv.youtube.OneTubeBackground.isCarrying) com.nuvio.tv.music.MusicPlayer.pauseForVideo()
         }
     }
     val liveTvFullscreenForMusic by com.nuvio.tv.livetv.ui.LiveTvFullscreen.active.collectAsState()
@@ -1402,6 +1404,8 @@ private fun PlaybackNavHost(
                     ytPlayerVm.stopChat()
                 }
             }
+            // Launcher: OneTube keeps playing as audio when you leave a video (Settings → OneTube).
+            com.nuvio.tv.youtube.OneTubeBackgroundPlayerHooks(backStackEntry.arguments, upNextVideoId, upNextPlayerVm) { ytState.info }
 
             PlayerScreen(
                 previewKeyHook = hook@{ e ->

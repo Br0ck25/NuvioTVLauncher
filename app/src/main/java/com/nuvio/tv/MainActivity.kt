@@ -292,8 +292,21 @@ data class DrawerItem(
     /** A thin line above this item (it starts a new part of the menu). */
     val sectionStart: Boolean = false,
     /** Kept at the bottom of the menu, below the rest (Settings). */
-    val pinnedBottom: Boolean = false
+    val pinnedBottom: Boolean = false,
+    /** Launcher: an app shortcut (pinned, or playing in the background): opens this package instead of a page. */
+    val appPackage: String? = null,
+    /** Launcher: [appPackage]'s logo (MenuIcons). */
+    val appIcon: androidx.compose.ui.graphics.ImageBitmap? = null,
+    /** Launcher: [appIcon] is one colour, tinted like the menu's own icons. */
+    val appIconGlyph: Boolean = false,
+    /** Launcher: playing right now (a small dot on its icon). */
+    val nowPlaying: Boolean = false,
+    /** Launcher: an app in the menu only because it plays: false while there (fades in), true while it fades out. */
+    val appLeaving: Boolean? = null
 )
+
+/** Launcher: side-menu routes that open an app rather than a page. */
+internal const val APP_SHORTCUT_ROUTE_PREFIX = "launcher_app:"
 
 /** Live TV fork: the menu entry that holds Guide, On Demand and Recordings. */
 internal const val LIVE_TV_GROUP_ROUTE = "livetv_menu_group"
@@ -1323,6 +1336,8 @@ open class MainActivity : ComponentActivity() {
                         }
                     }
 
+                    // Launcher: pinned apps and the app playing in the background (launcher/LauncherMenu.kt).
+                    val launcherMenu = com.nuvio.tv.launcher.rememberLauncherMenu()
                     val strNavHome = stringResource(R.string.nav_home)
                     val strNavDiscover = stringResource(R.string.nav_discover)
                     val strNavSearch = stringResource(R.string.nav_search)
@@ -1350,7 +1365,8 @@ open class MainActivity : ComponentActivity() {
                         homeHidden,
                         sideMenuOrder,
                         sideMenuHidden,
-                        sideMenuLine
+                        sideMenuLine,
+                        launcherMenu
                     ) {
                         val pages = com.nuvio.tv.livetv.calendar.SideMenuPages
                         val hiddenPages = pages.hidden(sideMenuHidden)
@@ -1370,19 +1386,21 @@ open class MainActivity : ComponentActivity() {
                             pages.ON_DEMAND -> if (onDemandInSidebar) DrawerItem(route = Screen.OnDemand.route, label = "On Demand", icon = Icons.Default.VideoLibrary) else null
                             // YouTube fork: OneTube and Music are ordinary menu pages now, so
                             // Menu & Features can switch them off and move them like the rest.
-                            pages.YOUTUBE -> if (id !in hiddenPages) DrawerItem(route = Screen.YouTube.route, label = "OneTube", icon = Icons.Default.PlayCircle, sectionStart = true) else null
-                            pages.MUSIC -> if (id !in hiddenPages) DrawerItem(route = Screen.Music.route, label = strNavMusic, icon = Icons.Default.LibraryMusic) else null
+                            pages.YOUTUBE -> if (id !in hiddenPages) DrawerItem(route = Screen.YouTube.route, label = "OneTube", icon = Icons.Default.PlayCircle, sectionStart = true, nowPlaying = launcherMenu.playingPage == id) else null
+                            pages.MUSIC -> if (id !in hiddenPages) DrawerItem(route = Screen.Music.route, label = strNavMusic, icon = Icons.Default.LibraryMusic, nowPlaying = launcherMenu.playingPage == id) else null
                             else -> null
                         }
                         buildList {
                             var lineDone = false
-                            pages.order(sideMenuOrder).forEach { id ->
+                            launcherMenu.order(sideMenuOrder).forEach { id ->
+                                launcherMenu.appItem(id)?.let { add(it); return@forEach } // Launcher: a pinned app
                                 val item = page(id) ?: return@forEach
                                 // The thin line goes above the first of Live TV's pages (not when it's first).
                                 val line = sideMenuLine && !lineDone && id in pages.LIVE_FAMILY && isNotEmpty()
                                 if (id in pages.LIVE_FAMILY) lineDone = true
                                 add(if (line) item.copy(sectionStart = true) else item)
                             }
+                            launcherMenu.unpinnedPlaying?.let { add(it) } // Launcher: the app playing, if not pinned
                             // Settings can be taken off the menu (Settings → Menu & Features); the gear at the top
                             // of Home still opens it.
                             if (pages.SETTINGS !in hiddenPages) add(
@@ -2147,8 +2165,15 @@ private fun LegacySidebarScaffold(
                                     expanded = isExpanded,
                                     badge = item.badge,
                                     trailingIcon = null,
+                                    launcherItem = item,
                                     onClick = {
                                         keyboardController?.hide()
+                                        // Launcher: an app shortcut opens the app; the menu closes behind it.
+                                        item.appPackage?.let {
+                                            drawerState.setValue(DrawerValue.Closed)
+                                            com.nuvio.tv.launcher.LauncherMenuActions.open(it)
+                                            return@LegacySidebarButton
+                                        }
                                         onNavigate(item.route)
                                         navigateToDrawerRoute(
                                             navController = navController,
@@ -2332,6 +2357,8 @@ private fun LegacySidebarButton(
     modifier: Modifier = Modifier,
     badge: Boolean = false,
     trailingIcon: ImageVector? = null,
+    /** Launcher: an app shortcut's logo and playing dot come from it. */
+    launcherItem: DrawerItem? = null,
     onClick: () -> Unit
 ) {
     var isFocused by remember { mutableStateOf(false) }
@@ -2376,6 +2403,7 @@ private fun LegacySidebarButton(
     Card(
         onClick = onClick,
         modifier = modifier
+            .then(com.nuvio.tv.ui.components.sidebarAppFade(launcherItem?.appLeaving)) // Launcher: a playing app fades
             // Live TV fork: slimmer items, so every page fits in the one menu.
             .height(42.dp)
             .graphicsLayer {
@@ -2408,7 +2436,15 @@ private fun LegacySidebarButton(
                     this.selected = selected
                 }
         ) {
-        DrawerItemIcon(
+        if (launcherItem?.appPackage != null) com.nuvio.tv.ui.components.SidebarAppIcon( // Launcher
+            bitmap = launcherItem.appIcon,
+            glyph = launcherItem.appIconGlyph,
+            tint = iconTint,
+            modifier = Modifier
+                .size(NuvioComponents.tokens.sidebar.iconSize)
+                .align(Alignment.CenterStart)
+                .offset(x = 13.dp)
+        ) else DrawerItemIcon(
             iconRes = iconRes,
             icon = icon,
             tint = iconTint,
@@ -2428,6 +2464,16 @@ private fun LegacySidebarButton(
                     .background(Color(0xFFE53935), CircleShape)
             )
         }
+        // Launcher: playing in the background (the dot fades in and out).
+        if (launcherItem != null) {
+            com.nuvio.tv.ui.components.SidebarPlayingDot(
+                visible = !badge && launcherItem.nowPlaying,
+                color = NuvioTheme.colors.Secondary,
+                modifier = Modifier
+                    .align(Alignment.CenterStart)
+                    .offset(x = 13.dp + NuvioComponents.tokens.sidebar.iconSize - 6.dp, y = (-9).dp)
+            )
+        }
         if (expanded) {
             // Live TV fork: every label the same size, small enough for all of them to fit (see
             // SidebarLabel).
@@ -2436,6 +2482,7 @@ private fun LegacySidebarButton(
                 color = contentColor,
                 textAlign = TextAlign.Start,
                 key = label + if (trailingIcon != null) "|arrow" else "",
+                sharesSize = launcherItem?.appPackage == null, // Launcher: app names don't shrink the menu
                 modifier = Modifier
                     .align(Alignment.CenterStart)
                     .padding(start = 54.dp, end = if (trailingIcon != null) 44.dp else 14.dp)
@@ -2954,6 +3001,14 @@ private fun ModernSidebarScaffold(
                         drawerItemFocusRequesters = drawerItemFocusRequesters,
                         onDrawerItemFocused = { focusedDrawerIndex = it },
                         onDrawerItemClick = click@{ targetRoute ->
+                            // Launcher: an app shortcut opens the app; the menu closes behind it.
+                            drawerItems.firstOrNull { it.route == targetRoute }?.appPackage?.let {
+                                pendingSidebarFocusRequest = false
+                                isSidebarExpanded = false
+                                sidebarCollapsePending = false
+                                com.nuvio.tv.launcher.LauncherMenuActions.open(it)
+                                return@click
+                            }
                             // Live TV fork: Live TV opens its list; its "‹ Live TV" row goes back.
                             if (targetRoute == LIVE_TV_GROUP_ROUTE) {
                                 if (drawerItems.none { it.isGroup && it.groupOpen }) pendingLiveTvListFocus = true
@@ -3143,6 +3198,8 @@ private fun navigateToDrawerRoute(
     currentRoute: String?,
     targetRoute: String
 ) {
+    // Launcher: OneTube playing in the background as audio: its page opens on that video again.
+    if (targetRoute == Screen.YouTube.route && com.nuvio.tv.youtube.OneTubeBackground.reopenFromMenu()) return
     // Live TV fork: Search picked from the side menu always shows everything, even when the
     // search screen on top was opened from the guide or On Demand (their limited scope).
     if (targetRoute == Screen.Search.route) {

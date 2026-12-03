@@ -49,6 +49,9 @@ fun BoxScope.HomeMusicPill(onOpenMusic: () -> Unit) {
     }
     val shown = if (playback.song != null) playback else if (releasing) lastShown else null
     if (shown?.song == null) return
+    // Launcher: the Now playing card in the top bar shows Music already; a OneTube video carried on as audio is never Music's.
+    val nowPlayingCard by remember { com.nuvio.tv.launcher.LauncherNowPlayingSettings.cardOnHome(context) }.collectAsStateWithLifecycle()
+    if (nowPlayingCard || com.nuvio.tv.youtube.OneTubeBackground.owns(shown?.song)) return
     Box(
         modifier = Modifier
             .align(Alignment.TopEnd)
