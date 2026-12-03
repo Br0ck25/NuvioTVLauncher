@@ -169,6 +169,12 @@ class LiveTvPreferences @Inject constructor(
         /** Profiles kept matched ("1,3" per group): each group shares one copy of its Live TV choices. */
         val profileMatch = stringSetPreferencesKey("profile_match_groups")
         val calendarChannelPicks = stringPreferencesKey("calendar_channel_picks")
+        val networkFolder = stringPreferencesKey("network_folder")
+        val titleMatchFixes = stringPreferencesKey("title_match_fixes")
+        val vodPlaylist = stringPreferencesKey("vod_playlist")
+        val vodTidy = stringPreferencesKey("vod_tidy")
+        val favoriteGroups = stringSetPreferencesKey("favorite_groups")
+        val vodTidyHidden = stringSetPreferencesKey("vod_tidy_hidden")
         val calendarPlans = stringPreferencesKey("calendar_plans")
         val onDemandInStreams = booleanPreferencesKey("on_demand_in_streams")
         val onDemandStreamsPosition = stringPreferencesKey("on_demand_streams_position")
@@ -286,7 +292,7 @@ class LiveTvPreferences @Inject constructor(
     // The first profile uses the original keys (so nothing moves for it); the others use the same
     // names with "_p<id>" on the end, the same way Nuvio names its own per-profile files.
 
-    private val currentProfile: Int get() = profileManager.activeProfileId.value
+    val currentProfile: Int get() = profileManager.activeProfileId.value
 
     private val personalStringKeys: List<Preferences.Key<String>> = listOf(
         Keys.favorites, Keys.recent, Keys.recentGroups, Keys.lastChannel, Keys.previousChannel, Keys.lastGroup,
@@ -2094,7 +2100,9 @@ class LiveTvPreferences @Inject constructor(
                     linkServer = o.optString("linkServer"),
                     linkUsername = o.optString("linkUsername"),
                     linkPassword = o.optString("linkPassword"),
-                    vodInPlaylist = o.optBoolean("vodInPlaylist", false)
+                    vodInPlaylist = o.optBoolean("vodInPlaylist", false),
+                    catchupFormat = o.optString("catchupFormat"),
+                    dispatcharr = o.optBoolean("dispatcharr", false)
                 )
             }
         }.getOrDefault(emptyList())
@@ -2112,7 +2120,7 @@ class LiveTvPreferences @Inject constructor(
                     .put("xtreamServer", s.xtreamServer).put("xtreamUsername", s.xtreamUsername)
                     .put("xtreamPassword", s.xtreamPassword)
                     .put("linkServer", s.linkServer).put("linkUsername", s.linkUsername)
-                    .put("linkPassword", s.linkPassword).put("vodInPlaylist", s.vodInPlaylist)
+                    .put("linkPassword", s.linkPassword).put("vodInPlaylist", s.vodInPlaylist).put("catchupFormat", s.catchupFormat).put("dispatcharr", s.dispatcharr)
                     .put("lastUpdatedMs", s.lastUpdatedMs).put("lastError", s.lastError ?: "")
                     .put("channelCount", s.channelCount)
                     .put("importVod", s.importVod)
@@ -2287,6 +2295,113 @@ class LiveTvPreferences @Inject constructor(
         }
         return arr.toString()
     }
+    /** The network folder for recordings as JSON: null when never set up here or synced, "" once removed. */
+    val networkFolderJson: Flow<String?> = store.data.map { it[Keys.networkFolder] }.distinctUntilChanged()
+
+    suspend fun setNetworkFolderJson(json: String) {
+        store.edit { it[Keys.networkFolder] = json }
+    }
+
+    /** "Fix match": the title picked by hand for a recorded show or an On Demand title (JSON object). */
+    val titleMatchFixes: Flow<String> = store.data.map { it[Keys.titleMatchFixes] ?: "" }.distinctUntilChanged()
+
+    suspend fun editTitleMatchFixes(transform: (String) -> String) {
+        store.edit { it[Keys.titleMatchFixes] = transform(it[Keys.titleMatchFixes] ?: "") }
+    }
+
+    /** The logo picked for a channel ("Change Logo"); null puts its own back. */
+    /**
+     * The kind of catch-up link each playlist answers (see LiveTvPlayerHooks.catchupForms), kept
+     * on this TV across restarts (not synced: it's about this TV's connection to the provider).
+     * Without it, the first replay after every restart went through every kind of link again.
+     */
+    private val catchupLinkPrefs by lazy { context.getSharedPreferences("livetv_catchup_links", Context.MODE_PRIVATE) }
+
+    fun catchupLinkForms(): Map<String, String> =
+        runCatching { catchupLinkPrefs.all.mapNotNull { (k, v) -> (v as? String)?.let { k to it } }.toMap() }.getOrDefault(emptyMap())
+
+    fun setCatchupLinkForm(playlistId: String, form: String) {
+        runCatching { catchupLinkPrefs.edit().putString(playlistId, form).apply() }
+    }
+
+    /**
+     * Forgets what was learned about HLS catch-up (the "HLS failed here" time and a remembered
+     * plain HLS/TS link kind) for one playlist, or every playlist when [playlistId] is null.
+     * Other link kinds (php, other clock…) are kept: they're about how the provider's links look.
+     */
+    suspend fun forgetLearnedCatchupHls(playlistId: String? = null) {
+        runCatching {
+            val e = catchupLinkPrefs.edit()
+            catchupLinkPrefs.all.forEach { (k, v) ->
+                val form = v as? String ?: return@forEach
+                if ((playlistId == null || k == playlistId) && (form.startsWith("hls") || form.startsWith("ts"))) e.remove(k)
+            }
+            e.apply()
+        }
+        updatePlaylists { l ->
+            l.map { if ((playlistId == null || it.id == playlistId) && it.catchupNoHlsSince != 0L) it.copy(catchupNoHlsSince = 0L) else it }
+        }
+    }
+
+    private val oncePrefs by lazy { context.getSharedPreferences("livetv_once", Context.MODE_PRIVATE) }
+
+    /** [forgetLearnedCatchupHls] for every playlist, once on this TV (after the update that changed how it's learned). */
+    suspend fun forgetLearnedCatchupHlsOnce() {
+        val key = "catchup_hls_relearn_1"
+        if (runCatching { oncePrefs.getBoolean(key, false) }.getOrDefault(true)) return
+        forgetLearnedCatchupHls(null)
+        runCatching { oncePrefs.edit().putBoolean(key, true).apply() }
+    }
+
+    /** On Demand: show only this playlist there (null = every playlist). */
+    suspend fun setVodPlaylist(playlistId: String?) {
+        store.edit { p -> if (playlistId.isNullOrBlank()) p.remove(my(Keys.vodPlaylist)) else p[my(Keys.vodPlaylist)] = playlistId }
+    }
+
+    /** On Demand Tidy View: what this profile has switched off or hidden (see [Keys.vodTidyHidden]). */
+    suspend fun setVodTidyHidden(hidden: Set<String>) {
+        store.edit { p -> if (hidden.isEmpty()) p.remove(my(Keys.vodTidyHidden)) else p[my(Keys.vodTidyHidden)] = hidden }
+    }
+
+    /** On Demand: Tidy View on or off for this profile. */
+    suspend fun setVodTidy(on: Boolean) {
+        store.edit { p -> if (on) p[my(Keys.vodTidy)] = "1" else p.remove(my(Keys.vodTidy)) }
+    }
+
+    /** Which playlists each profile doesn't show (profile id → playlist ids). */
+    val hiddenPlaylistsByProfile: Flow<Map<Int, Set<String>>> =
+        kotlinx.coroutines.flow.combine(store.data, profileManager.profiles) { p, profiles ->
+            profiles.associate { it.id to (profileView(p, it.id)[Keys.hiddenPlaylists] ?: emptySet()) }
+        }.distinctUntilChanged()
+
+    /** Shows or hides playlist [playlistId] on profile [profileId] (profiles kept matched change together). */
+    suspend fun setPlaylistShownOn(playlistId: String, profileId: Int, shown: Boolean) {
+        if (playlistId.isBlank()) return
+        store.edit { p ->
+            val key = my(Keys.hiddenPlaylists, profileId)
+            val cur = profileView(p, profileId)[Keys.hiddenPlaylists] ?: emptySet()
+            p[key] = if (shown) cur - playlistId else cur + playlistId
+        }
+    }
+
+    /** Stars a group (or takes the star off), for this profile. */
+    suspend fun setGroupFavorite(groupId: String, favorite: Boolean) {
+        store.edit { p ->
+            val cur = p[my(Keys.favoriteGroups)] ?: emptySet()
+            p[my(Keys.favoriteGroups)] = if (favorite) cur + groupId else cur - groupId
+        }
+    }
+
+    /** Moves [groupId] within [currentOrder] (the order currently shown) and saves the result. */
+    suspend fun moveGroup(groupId: String, delta: Int, currentOrder: List<String>) {
+        val order = currentOrder.toMutableList()
+        val i = order.indexOf(groupId)
+        if (i < 0) return
+        order.removeAt(i)
+        order.add((i + delta).coerceIn(0, order.size), groupId)
+        store.edit { it[my(Keys.groupOrder)] = encodeStringList(order) }
+    }
+
 }
 
 /** One profile's hidden channels and groups, and the channels it shows elsewhere anyway. */

@@ -3188,4 +3188,6 @@
     <string name="about_update_optimize_install_subtitle">"Более быстрый первый запуск после обновления, но приложение закрывается примерно на минуту во время установки. Выключите, чтобы вместо этого использовать экран установщика Android."</string>
     <string name="update_ready_closes">"Загрузка завершена. Приложение закрывается во время установки обновления, что может занять минуту. После этого откройте его снова."</string>
     <string name="update_ready_closes_and_reopens">"Загрузка завершена. Приложение закрывается во время установки обновления и открывается снова само по себе, что может занять минуту."</string>
+    <string name="settings_home_screen_rows">Ряды главного экрана</string>
+    <string name="settings_home_screen_rows_subtitle">Выберите порядок рядов на главном экране</string>
 </resources>

@@ -1,4 +1,4 @@
-﻿package com.nuvio.tv.livetv.sports
+package com.nuvio.tv.livetv.sports
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -65,7 +65,13 @@ internal fun TopPlayersPanel(
     sides: List<Side>,
     awayColor: Color,
     homeColor: Color,
-    viewModel: SportsViewModel?
+    viewModel: SportsViewModel?,
+    /**
+     * False inside something that already scrolls (the game panel over the video): the leaders
+     * then take the height they need and the panel scrolls them. A list that scrolls itself
+     * inside one that scrolls has no height to work to and closes the app.
+     */
+    scrollsItself: Boolean = true
 ) {
     val perf = x.performers
     if (perf.isEmpty()) return
@@ -85,7 +91,7 @@ internal fun TopPlayersPanel(
     fun colorOf(teamId: String?): Color = if (teamId != null && teamId == ev.home?.team?.id) homeColor else awayColor
     fun teamName(teamId: String?): String = ev.sides.firstOrNull { it.team.id == teamId }?.team?.name.orEmpty()
     fun sameAs(a: Performer, b: Performer) = if (a.athleteId != null && b.athleteId != null) a.athleteId == b.athleteId else a.name == b.name
-    /** A player's numbers in this game (or the feed's own line when it isn't one number). */
+    /** A player's numbers in this game: "21 PTS · 8 AST" (or the feed's own line when it isn't one number). */
     fun gameLine(p: Performer): String = perf.filter { sameAs(it, p) }.joinToString(" · ") { q ->
         if (isNumber(q.line)) "${q.line} ${shortLabel(q.category)}" else "${q.category.lowercase().replaceFirstChar { it.uppercase() }} ${q.line}"
     }
@@ -97,7 +103,7 @@ internal fun TopPlayersPanel(
     val leftId = sides.getOrNull(0)?.team?.id
     val rightId = sides.getOrNull(1)?.team?.id
     val cats = perf.map { it.category }.distinct()
-    // The best player: the top number of the first kind; level, the winning side's.
+    // The best player: the top number of the first kind (points, passing…); level, the winning side's.
     val winnerId = ev.sides.filter { it.score?.toDoubleOrNull() != null }.maxByOrNull { it.score!!.toDouble() }?.team?.id
         ?.takeIf { ev.sides.mapNotNull { s -> s.score?.toDoubleOrNull() }.distinct().size > 1 }
     val hero = perf.filter { it.category == cats.first() }
@@ -105,9 +111,10 @@ internal fun TopPlayersPanel(
     val shownNames = perf.map { it.name }.toSet()
     val standouts = x.standouts.filter { it.name !in shownNames }.take(3)
 
-    BoxWithConstraints(Modifier.fillMaxSize()) {
+    val ownScroll = rememberScrollState()
+    BoxWithConstraints(if (scrollsItself) Modifier.fillMaxSize() else Modifier.fillMaxWidth()) {
         val wide = maxWidth >= 560.dp
-        Row(Modifier.fillMaxSize()) {
+        Row(if (scrollsItself) Modifier.fillMaxSize() else Modifier.fillMaxWidth()) {
             if (wide && hero != null) {
                 HeroCard(
                     hero, perf.filter { sameAs(it, hero) }, ev, colorOf(hero.teamId), teamName(hero.teamId),
@@ -117,7 +124,7 @@ internal fun TopPlayersPanel(
                 Spacer(Modifier.width(12.dp))
             }
             Column(
-                Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()),
+                Modifier.weight(1f).then(if (scrollsItself) Modifier.fillMaxHeight().verticalScroll(ownScroll) else Modifier),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 // Whose side is whose.
@@ -206,7 +213,7 @@ internal fun TopPlayersPanel(
                 LiveText(who.thisGame, color = Color.White, size = 14.sp, weight = FontWeight.ExtraBold, maxLines = 2)
             }
             Spacer(Modifier.height(10.dp))
-            SportsAction("< Back", modifier = Modifier.focusRequester(back), onClick = { picked = null })
+            SportsAction("‹  Back", modifier = Modifier.focusRequester(back), onClick = { picked = null })
         }
     }
 }
@@ -261,7 +268,7 @@ private fun LeaderSide(
 ) {
     if (p == null) {
         Box(modifier.fillMaxHeight(), contentAlignment = if (mirrored) Alignment.CenterEnd else Alignment.CenterStart) {
-            LiveText("-", color = SportsLook.Dim, size = 18.sp, weight = FontWeight.Black, modifier = Modifier.padding(horizontal = 14.dp))
+            LiveText("–", color = SportsLook.Dim, size = 18.sp, weight = FontWeight.Black, modifier = Modifier.padding(horizontal = 14.dp))
         }
         return
     }

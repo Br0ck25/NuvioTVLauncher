@@ -1839,7 +1839,6 @@ internal fun LiveTvSettingsContent(
 
             // ------------------------------------------------------------ Help
             if (show(LiveTvPage.MAIN)) item(key = "help") {
-                val crashContext = androidx.compose.ui.platform.LocalContext.current
                 LiveSection(
                     title = context.getString(R.string.iptv_settings_help),
                     summary = context.getString(R.string.iptv_settings_crash_report_start_up_report),
@@ -1847,11 +1846,6 @@ internal fun LiveTvSettingsContent(
                     open = "help" in open,
                     onToggle = { toggle("help") }
                 ) {
-                    SettingsActionRow(
-                        context.getString(R.string.iptv_settings_crash_report),
-                        context.getString(R.string.iptv_settings_the_last_time_the_app_crashed_froze_or),
-                        onClick = { com.nuvio.tv.livetv.crash.CrashCatcher.openLastReport(crashContext) }
-                    )
                     SettingsActionRow(
                         context.getString(R.string.iptv_settings_start_up_report),
                         context.getString(R.string.iptv_settings_what_live_tv_did_while_loading_this_time),

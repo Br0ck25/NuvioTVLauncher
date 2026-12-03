@@ -944,6 +944,7 @@
     <string name="subtitle_style_defaults">Domyślne</string>
     <string name="subtitle_style_on">Wł.</string>
     <string name="subtitle_style_off">Wył.</string>
+    <string name="subtitle_style_customize_ass">Dostosuj styl ASS/SSA</string>
     <string name="panel_failed_load_streams">Nie udało się załadować strumieni</string>
     <string name="panel_failed_load_episodes">Nie udało się załadować odcinków</string>
 
@@ -3679,4 +3680,6 @@
     <string name="iptv_settings_continue_watching_on_home">"Kontynuuj oglądanie na stronie głównej"</string>
     <string name="iptv_settings_show_on_demand_titles_you_started">"Pokaż tytuły On Demand, które uruchomiłeś z rzędu na ekranie głównym Nuvio."</string>
     <string name="on_demand_continue_unavailable">"Tego tytułu nie ma już w katalogu On Demand Twojego dostawcy."</string>
+    <string name="settings_home_screen_rows">Rzędy ekranu głównego</string>
+    <string name="settings_home_screen_rows_subtitle">Wybierz kolejność rzędów na ekranie głównym</string>
 </resources>

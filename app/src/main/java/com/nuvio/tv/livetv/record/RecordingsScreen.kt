@@ -324,7 +324,7 @@ fun RecordingsScreen(
             .guideBackdrop(look.guideBackdrop)
     ) {
         // The guide's background: the theme's glow behind the top of the screen.
-        com.nuvio.tv.livetv.ui.ThemeGlow(Modifier.fillMaxWidth().height(260.dp))
+        com.nuvio.tv.livetv.ui.ThemeGlow(look.guideBackdrop, Modifier.fillMaxWidth().height(260.dp))
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -692,6 +692,7 @@ fun RecordingsScreen(
             channel = ch,
             use24h = use24h,
             onSchedule = { title, start, stop, days -> manualFor = null; viewModel.scheduleManual(ch, title, start, stop, days) },
+            onKeyword = { keyword -> viewModel.scheduler.addKeyword(ch, keyword) },
             onDismiss = { manualFor = null }
         )
     }
@@ -1180,4 +1181,119 @@ private fun repeatTime(minuteOfDay: Int, use24h: Boolean): String {
         set(java.util.Calendar.HOUR_OF_DAY, minuteOfDay / 60); set(java.util.Calendar.MINUTE, minuteOfDay % 60)
     }
     return java.text.SimpleDateFormat(if (use24h) "HH:mm" else "h:mm a", java.util.Locale.getDefault()).format(c.time)
+}
+
+/**
+ * A show's portrait poster, like the guide's. With no poster found, the channel's logo on the
+ * tile color with the title under it.
+ */
+@Composable
+internal fun PosterThumb(
+    poster: String?,
+    channelLogo: String?,
+    title: String,
+    modifier: Modifier,
+    content: @Composable androidx.compose.foundation.layout.BoxScope.() -> Unit = {}
+) {
+    Box(
+        modifier = modifier
+            .clip(RoundedCornerShape(liveCorner()))
+            .background(com.nuvio.tv.livetv.ui.guideSurfaceVariant())
+    ) {
+        if (poster != null) {
+            AsyncImage(
+                model = poster,
+                contentDescription = title,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
+            // A little darker at the bottom, so the progress bar and labels stand out.
+            Box(
+                Modifier.fillMaxSize().background(
+                    androidx.compose.ui.graphics.Brush.verticalGradient(
+                        0f to Color.Transparent,
+                        0.7f to Color.Transparent,
+                        1f to Color.Black.copy(alpha = 0.6f)
+                    )
+                )
+            )
+        } else {
+            Column(
+                modifier = Modifier.fillMaxSize().padding(10.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                if (channelLogo != null) {
+                    AsyncImage(
+                        model = channelLogo,
+                        contentDescription = null,
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier.fillMaxWidth(0.7f).height(48.dp)
+                    )
+                    Spacer(Modifier.height(10.dp))
+                }
+                LiveText(
+                    title,
+                    size = 14.sp,
+                    weight = FontWeight.SemiBold,
+                    color = NuvioTheme.colors.TextSecondary,
+                    maxLines = 3,
+                    align = androidx.compose.ui.text.style.TextAlign.Center
+                )
+            }
+        }
+        content()
+    }
+}
+
+/** Recorded, Scheduled or Series: the one you're on filled in, the highlight its own ring. Highlighting it opens it. */
+@Composable
+internal fun RecordingsTab(label: String, count: Int, selected: Boolean, modifier: Modifier, onSelect: () -> Unit) {
+    var focused by remember { mutableStateOf(false) }
+    val colors = NuvioTheme.colors
+    val accent = colors.Secondary
+    val shape = RoundedCornerShape(50)
+    Row(
+        modifier = modifier
+            .height(42.dp)
+            .clip(shape)
+            .background(
+                when {
+                    focused -> colors.FocusBackground
+                    selected -> accent.copy(alpha = 0.16f)
+                    else -> Color.Transparent
+                }
+            )
+            .border(
+                2.dp,
+                when {
+                    focused -> colors.FocusRing
+                    selected -> accent.copy(alpha = 0.6f)
+                    else -> Color.Transparent
+                },
+                shape
+            )
+            .onFocusChanged {
+                focused = it.isFocused
+                if (it.isFocused && !selected) onSelect()
+            }
+            .combinedClickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                onClick = onSelect
+            )
+            .padding(horizontal = 20.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        LiveText(
+            label,
+            size = 17.sp,
+            weight = FontWeight.SemiBold,
+            color = if (selected || focused) colors.TextPrimary else colors.TextSecondary
+        )
+        if (count > 0) {
+            Spacer(Modifier.width(8.dp))
+            LiveText("$count", size = 14.sp, color = colors.TextTertiary)
+        }
+    }
 }

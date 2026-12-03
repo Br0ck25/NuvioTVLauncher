@@ -195,9 +195,12 @@
     <string name="episodes_specials">Specials</string>
     <string name="episodes_episode">Episode</string>
     <string name="episodes_cd_watched">Watched</string>
+    <string name="episodes_cd_rewatched">Rewatched</string>
     <string name="episodes_dialog_subtitle">Episode actions</string>
     <string name="episodes_mark_watched">Mark as watched</string>
     <string name="episodes_mark_unwatched">Mark as unwatched</string>
+    <string name="episodes_mark_rewatched">Mark as rewatched</string>
+    <string name="episodes_mark_not_rewatched">Mark as not rewatched</string>
     <string name="episodes_mark_season_watched">Mark season as watched</string>
     <string name="episodes_mark_season_unwatched">Mark season as unwatched</string>
     <string name="episodes_mark_previous_watched">Mark previous in this season as watched</string>
@@ -211,6 +214,10 @@
     <string name="detail_removed_from_library">Removed from library</string>
     <string name="detail_episode_marked_watched">Episode marked as watched</string>
     <string name="detail_episode_marked_unwatched">Episode marked as unwatched</string>
+    <string name="detail_episode_marked_rewatched">Episode marked as rewatched</string>
+    <string name="detail_episode_marked_not_rewatched">Episode marked as not rewatched</string>
+    <string name="detail_rewatch_too_soon">Simkl did not record this rewatch: the episode was watched less than 48 hours ago.</string>
+    <string name="detail_rewatch_not_recorded">Simkl did not record this rewatch.</string>
     <string name="detail_lists_updated">Lists updated</string>
     <string name="detail_movie_marked_watched">Marked as watched</string>
     <string name="detail_movie_marked_unwatched">Marked as unwatched</string>
@@ -314,6 +321,10 @@
     <string name="detail_lists_fallback">Lists</string>
     <string name="detail_lists_subtitle">Select which lists should include this title.</string>
     <string name="action_save">Save</string>
+    <string name="iptv_rec_rename_title">Rename recording</string>
+    <string name="iptv_rec_rename">Rename</string>
+    <string name="iptv_rec_rename_hint">Recording name</string>
+    <string name="iptv_rec_rename_saving">Saving…</string>
     <string name="action_saving">Saving…</string>
 
     <string name="appearance_language">App Language</string>
@@ -499,6 +510,8 @@
     <string name="settings_layout">Layout</string>
     <string name="settings_content_discovery">Content &amp; Discovery</string>
     <string name="settings_content_discovery_subtitle">Add-ons, plugins, catalogs, and discovery sources</string>
+    <string name="settings_home_screen_rows">Home Screen Rows</string>
+    <string name="settings_home_screen_rows_subtitle">Choose the order of rows on your home screen</string>
     <string name="settings_content_discovery_addons_subtitle">Manage add-ons, catalog order, and collections</string>
     <string name="settings_content_discovery_plugins_subtitle">Manage repositories and stream providers</string>
     <string name="settings_plugins">Plugins</string>
@@ -523,6 +536,27 @@
     <string name="tracking_simkl_anime_id_mal">Prefer MyAnimeList</string>
     <string name="tracking_simkl_anime_id_kitsu">Prefer Kitsu</string>
     <string name="tracking_simkl_anime_id_tvdb">Prefer TVDB</string>
+    <string name="settings_tracking_completion_title">Watched threshold</string>
+    <string name="settings_tracking_completion_subtitle">Playback percentage required to mark a title as watched. End-credits markers take priority when available.</string>
+    <string name="settings_tracking_completion_value">%1$s%%</string>
+    <string name="settings_tracking_rewatch_title">Track Rewatches</string>
+    <string name="settings_tracking_rewatch_subtitle">Log repeat viewings of titles finished over 2 days ago as separate Simkl rewatch sessions, and track active runs in Continue Watching.</string>
+    <string name="settings_tracking_rewatch_dialog_title">Track Rewatches</string>
+    <string name="settings_tracking_rewatch_dialog_subtitle">Rewatch sessions require Simkl PRO or VIP and are only created for titles you already finished.</string>
+    <string name="settings_tracking_rewatch_off">Off</string>
+    <string name="settings_tracking_rewatch_off_subtitle">Don\'t log repeat viewings to Simkl or display active rewatch sessions in Continue Watching.</string>
+    <string name="settings_tracking_rewatch_semi">Semi-automatic</string>
+    <string name="settings_tracking_rewatch_semi_subtitle">Ask once before starting a new rewatch session. Once active, remaining episodes in the run log automatically.</string>
+    <string name="settings_tracking_rewatch_automatic">Automatic</string>
+    <string name="settings_tracking_rewatch_automatic_subtitle">Automatically start a rewatch session and log repeat viewings whenever you replay a completed title.</string>
+    <string name="settings_tracking_rewatch_pro_title">Rewatch tracking requires Simkl PRO or VIP.</string>
+    <string name="settings_tracking_rewatch_pro_description">Simkl records rewatches only for Pro or VIP accounts. Sessions already on your Simkl account stay there if your plan changes.</string>
+    <string name="settings_tracking_rewatch_pro_upgrade">Upgrade</string>
+    <string name="settings_tracking_rewatch_pro_not_now">Not now</string>
+    <string name="rewatch_prompt_title">You already finished this title.</string>
+    <string name="rewatch_prompt_subtitle">Start a rewatch session on Simkl?</string>
+    <string name="rewatch_prompt_confirm">Yes</string>
+    <string name="rewatch_prompt_dismiss">No</string>
     <string name="tracking_status_connected">Connected</string>
     <string name="tracking_status_disconnected">Not connected</string>
     <string name="tracking_status_waiting">Waiting for approval</string>
@@ -690,6 +724,7 @@
     <string name="settings_mdblist_subtitle">External ratings providers</string>
     <string name="settings_animeskip_subtitle">Anime intro/outro skip timestamps</string>
     <string name="settings_debrid_subtitle">Experimental cloud account sources</string>
+    <string name="settings_usenet_subtitle">Providers, indexers, playback and diagnostics</string>
 
     <string name="playback_title">Playback Settings</string>
     <string name="playback_subtitle">Configure video playback and subtitle options</string>
@@ -2171,6 +2206,7 @@
     <string name="subtitle_off">Off</string>
     <string name="subtitle_style_title">Subtitle Style</string>
     <string name="subtitle_style_customize">Customize</string>
+    <string name="subtitle_style_customize_ass">Customize ASS/SSA styling</string>
     <string name="subtitle_style_color">Color</string>
     <string name="subtitle_style_reset">Reset</string>
     <string name="subtitle_style_font_size">Font Size</string>
@@ -3471,6 +3507,8 @@
     <string name="playback_net_nuvio_performance_mode_not_supported">This feature is not supported by your device.</string>
     <string name="playback_buffer_custom">Custom Playback Buffers</string>
     <string name="playback_buffer_custom_sub">Override Media3\'s default buffering with the values below. When off, the player uses Media3\'s stock buffer durations and target size.</string>
+    <string name="playback_buffer_adaptive">Adaptive Buffer Limit (Experimental)</string>
+    <string name="playback_buffer_adaptive_sub">Reduce how much ExoPlayer downloads ahead during movies and episodes when memory is low. Applies the next time you open playback.</string>
     <string name="playback_buffer_header">Buffer</string>
     <string name="playback_buffer_warning">These settings affect buffering behavior. Incorrect values may cause playback issues.</string>
     <string name="playback_buffer_min">Min Buffer Duration</string>
@@ -3603,6 +3641,14 @@
     <string name="stream_test_video_bitrate">Average Video Bitrate: %1$s</string>
     <string name="stream_test_error_connection">Connection failed. The last played stream link may have expired or is unreachable. Please play the video again and retry.</string>
 
+    <string name="player_finding_next_stream">Finding the next stream…</string>
+    <string name="player_trying_next_stream">Trying next stream (attempt %1$d)…</string>
+    <string name="player_stream_fallback_exhausted">No more working streams. Choose another source or retry.</string>
+    <string name="usenet_builtin_addon_title">Built-in Usenet</string>
+    <string name="usenet_builtin_addon_desc">Results from your own NNTP providers and Newznab indexers. Move it to choose where they are listed.</string>
+    <string name="usenet_fallback">Automatic Usenet fallback</string>
+    <string name="usenet_fallback_description">If a Usenet stream fails, try following Usenet sources up to your configured attempt limit. Torrent and other streams never switch automatically.</string>
+
     <string name="random_episode_title">Shuffle</string>
     <string name="layout_random_episode_sub">Shuffle episodes from any series. Turning this off pauses shuffle.</string>
     <string name="random_episode_unwatched">Unwatched episodes</string>
@@ -3666,4 +3712,40 @@
     <string name="iptv_transfer_success_desc">The transferred setup is now part of this account\'s primary profile.</string>
     <string name="iptv_transfer_failed_title">Transfer not completed</string>
     <string name="iptv_transfer_failed_desc">Could not complete the Live TV transfer. Try again.</string>
+    <string name="player_disc_titles">Disc titles</string>
+    <string name="player_disc_title_feature">Feature · %1$d min</string>
+    <string name="player_disc_title_extra">Extra · %1$d min</string>
+    <string name="player_disc_title_subtitles">Subtitles %1$s</string>
+    <string name="player_disc_title_failed">This title could not be played</string>
+    <plurals name="player_disc_title_clips">
+        <item quantity="one">%d clip</item>
+        <item quantity="other">%d clips</item>
+    </plurals>
+    <string name="livetv_guide_filters">Channel filters</string>
+    <string name="livetv_guide_filtered">Filtered</string>
+    <string name="livetv_guide_filter_language">Language</string>
+    <string name="livetv_guide_filter_listings">Provider listings</string>
+    <string name="livetv_guide_filter_all">All</string>
+    <string name="livetv_guide_filter_unknown">Unknown language</string>
+    <string name="livetv_guide_filter_include_unknown">Include unknown languages</string>
+    <string name="livetv_guide_filter_on">On</string>
+    <string name="livetv_guide_filter_off">Off</string>
+    <string name="livetv_guide_filter_has_listings">Has listings</string>
+    <string name="livetv_guide_filter_no_listings">No listings</string>
+    <string name="livetv_guide_filter_placeholder">Channel name or placeholder only</string>
+    <string name="livetv_guide_filter_clear">Clear filters</string>
+    <string name="livetv_guide_filter_language_help">Uses playlist language labels. The English guide shows an English event title when available and hides dedicated events with clearly non-English titles. Other unlabeled feeds follow Include unknown languages.</string>
+    <string name="livetv_guide_dedicated_event">Live event</string>
+    <string name="livetv_guide_filter_listings_help">Checks your provider guide for the next 24 hours.</string>
+    <string name="livetv_guide_filter_checking">Checking provider listings…</string>
+    <string name="livetv_guide_filter_unavailable">Provider listings are unavailable</string>
+    <string name="livetv_guide_filter_empty">No channels match these filters</string>
+    <string name="livetv_guide_filter_empty_help">Change or clear Channel filters in the guide\'s ⚙ menu to show more channels.</string>
+    <string name="livetv_guide_channel_name_schedule">From channel name</string>
+    <string name="livetv_guide_channel_name_estimated">From channel name · estimated end</string>
+    <string name="iptv_recording_optimization">Recording optimization</string>
+    <string name="iptv_recording_optimization_off">Off</string>
+    <string name="iptv_recording_optimization_note">Compress new finished recordings on this device or USB to HEVC. This choice stays on this device. Some picture detail may be lost. Runs while the app is open and playback is stopped. The screen stays awake during conversion. Requires a supported hardware encoder and temporary free space. The original is kept if conversion is unsupported or does not save space. Shared-folder recordings stay in their original format.</string>
+    <string name="iptv_recording_optimization_cancel">Cancel HEVC conversion</string>
+    <string name="iptv_recording_optimization_heading">Recording optimization</string>
 </resources>

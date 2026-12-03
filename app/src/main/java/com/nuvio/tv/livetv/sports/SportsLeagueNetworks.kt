@@ -174,10 +174,11 @@ internal fun LeagueNetworksPage(
     now: Long,
     use24h: Boolean,
     videoOn: Boolean,
+    filters: @Composable (Modifier) -> Unit = {},
     videoSlot: @Composable (Modifier) -> Unit,
     playingKey: String?,
     /** The Sports top bar's buttons (the same row every Sports page has). */
-    filters: @Composable (Modifier) -> Unit,
+    header: @Composable () -> Unit,
     onWatchFull: (LiveChannel) -> Unit
 ) {
     val found by viewModel.repo.leagueNetworks.collectAsStateWithLifecycle()
@@ -297,7 +298,7 @@ internal fun LeagueNetworksPage(
     Box(Modifier.fillMaxSize()) {
         if (videoOn) {
             Column(Modifier.fillMaxSize().padding(start = 56.dp, end = 28.dp, top = 20.dp, bottom = SportsSpace.Bottom)) {
-                topBar()
+                header()
                 Spacer(Modifier.height(SportsSpace.RowGap))
                 Row(Modifier.weight(1f).fillMaxWidth()) {
                     Column(Modifier.width(470.dp).fillMaxHeight()) {
@@ -322,7 +323,7 @@ internal fun LeagueNetworksPage(
             }
         } else {
             Column(Modifier.fillMaxSize().padding(start = 56.dp, end = 36.dp, top = 20.dp, bottom = SportsSpace.Bottom)) {
-                topBar()
+                header()
                 Spacer(Modifier.height(SportsSpace.RowGap))
                 LiveText(
                     "Each league's own channel, found in your playlists by name.",

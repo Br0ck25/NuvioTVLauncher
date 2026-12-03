@@ -3436,4 +3436,6 @@
     <string name="about_update_optimize_install_subtitle">"Primo avvio più veloce dopo un aggiornamento, ma l'app si chiude per circa un minuto durante l'installazione. Disattivalo per utilizzare invece la schermata di installazione di Android"</string>
     <string name="update_ready_closes">"Scaricamento completato. L'app si chiude durante l'installazione dell'aggiornamento, operazione che può richiedere un minuto. Aprilo di nuovo in seguito."</string>
     <string name="update_ready_closes_and_reopens">"Scaricamento completato. L'app si chiude durante l'installazione dell'aggiornamento e si riapre da sola, operazione che può richiedere un minuto."</string>
+    <string name="settings_home_screen_rows">Righe della schermata Home</string>
+    <string name="settings_home_screen_rows_subtitle">Scegli l\'ordine delle righe nella schermata Home</string>
 </resources>

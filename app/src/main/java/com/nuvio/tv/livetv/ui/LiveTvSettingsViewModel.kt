@@ -217,7 +217,7 @@ class LiveTvSettingsViewModel @Inject constructor(
                     else -> list
                 }
             }
-            repository.refreshAddonChannelsNow()
+            repository.refreshAll(force = true)
         }
     }
 
@@ -234,10 +234,9 @@ class LiveTvSettingsViewModel @Inject constructor(
         bytes: java.io.InputStream,
         onDone: (Result<Unit>) -> Unit
     ) {
-        viewModelScope.launch {
-            val result = runCatching { repository.importEpgFile(name, fileName, bytes) }
-            onDone(result.map { })
-        }
+        // Phone guide upload is not carried over yet (see the phone backup server cut); refuse cleanly.
+        runCatching { bytes.close() }
+        onDone(Result.failure(IllegalStateException("Guide upload from a phone isn't available yet")))
     }
     fun saveEpg(source: EpgSource) = viewModelScope.launch { repository.updateEpg(source) }
     fun removeEpg(id: String) = viewModelScope.launch { repository.removeEpg(id) }

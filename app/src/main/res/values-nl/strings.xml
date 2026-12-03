@@ -3483,4 +3483,6 @@
     <string name="about_update_optimize_install_subtitle">"Snellere eerste lancering na een update, maar de app sluit ongeveer een minuut tijdens de installatie. Schakel dit uit om in plaats daarvan het Android-installatiescherm te gebruiken"</string>
     <string name="update_ready_closes">"Downloaden voltooid. De app wordt gesloten terwijl de update wordt geïnstalleerd, wat een minuut kan duren. Open het daarna opnieuw."</string>
     <string name="update_ready_closes_and_reopens">"Downloaden voltooid. De app sluit terwijl de update wordt geïnstalleerd en wordt vanzelf weer geopend, wat een minuut kan duren."</string>
+    <string name="settings_home_screen_rows">Rijen op startscherm</string>
+    <string name="settings_home_screen_rows_subtitle">Kies de volgorde van de rijen op je startscherm</string>
 </resources>

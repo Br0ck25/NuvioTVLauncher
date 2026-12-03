@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Live TV fork: on-screen crash reports. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
@@ -24,17 +23,19 @@
             </intent-filter>
         </receiver>
 
-        <provider
-            android:name="com.nuvio.tv.livetv.crash.CrashCatcherInitProvider"
-            android:authorities="${applicationId}.livetv-crash-catcher"
+        <!-- Live TV fork: lets app buttons (Netflix, YouTube, music…) be used in Nuvio when the user turns it on. -->
+        <service
+            android:name="com.nuvio.tv.remote.helper.AppButtonHelperService"
             android:exported="false"
-            android:initOrder="1000" />
-
-        <activity
-            android:name="com.nuvio.tv.livetv.crash.CrashReportActivity"
-            android:exported="false"
-            android:excludeFromRecents="true"
-            android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen" />
+            android:label="@string/app_buttons_service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/app_button_helper" />
+        </service>
 
         <!-- Live TV fork: Nuvio One Live TV icons (one per icon color). The original Nuvio
              icons stay available: Settings > Appearance > App icon > "Live TV badge on the icon". -->
