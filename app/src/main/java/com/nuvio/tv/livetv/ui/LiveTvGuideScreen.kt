@@ -796,8 +796,10 @@ private fun LiveTvGuideScreenBody(
         fullscreenComing = true
         // A recording picked in Recordings or the Calendar.
         com.nuvio.tv.livetv.record.RecordingLaunch.take()?.let { r ->
+            // playRecording says why when it can't: a recording still starting, or one that is
+            // gone. The old answer here was always "That recording can't be played", which is
+            // what a recording under way used to get.
             if (!viewModel.playRecording(r.recordingId, r.fromStart)) {
-                com.nuvio.tv.livetv.record.LiveTvNotice.show(context.getString(R.string.iptv_ge_recording_unplayable))
                 com.nuvio.tv.livetv.record.RecordingLaunch.takeReturn()?.let { onReturnTo(it) }
                 fullscreenComing = false
                 return@LaunchedEffect

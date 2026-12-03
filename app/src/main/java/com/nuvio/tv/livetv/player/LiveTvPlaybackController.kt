@@ -596,6 +596,25 @@ class LiveTvPlaybackController @Inject constructor(
      * end of it, creeping towards live.
      */
     internal fun localRecordingSource(uri: android.net.Uri, offsetMs: Long = 8_000): androidx.media3.exoplayer.source.MediaSource {
+        // A recording that has been joined into one .ts is complete media, not a playlist. Read
+        // it as MPEG-TS: it used to be handed to the HLS parser, which failed with "Input does
+        // not start with the #EXTM3U header".
+        if (uri.path?.lowercase()?.endsWith(".ts") == true) {
+            val item = MediaItem.Builder()
+                .setUri(uri)
+                .setMimeType(MimeTypes.VIDEO_MP2T)
+                .build()
+            val extractors = androidx.media3.extractor.DefaultExtractorsFactory()
+                .setTsExtractorFlags(
+                    androidx.media3.extractor.ts.DefaultTsPayloadReaderFactory.FLAG_ALLOW_NON_IDR_KEYFRAMES or
+                        androidx.media3.extractor.ts.DefaultTsPayloadReaderFactory.FLAG_OVERRIDE_CAPTION_DESCRIPTORS
+                )
+                .setTsSubtitleFormats(LiveCaptions.formats)
+            return androidx.media3.exoplayer.source.DefaultMediaSourceFactory(
+                androidx.media3.datasource.DefaultDataSource.Factory(context),
+                LiveCaptions.Extractors(extractors)
+            ).createMediaSource(item)
+        }
         val item = MediaItem.Builder()
             .setUri(uri)
             .setMimeType(MimeTypes.APPLICATION_M3U8)
