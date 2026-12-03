@@ -52,6 +52,7 @@ internal fun ProfileSettingsContent(
                 )
             }
         }
+        item { ProfileIdleSettingsSection() }
         if (insights.loaded) {
             item {
                 SettingsDetailHeader(

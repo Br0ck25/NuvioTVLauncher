@@ -298,4 +298,19 @@
     <string name="quick_settings_audio_output">Audio output</string>
     <string name="quick_settings_accessibility">Accessibility</string>
     <string name="licenses_attributions_nuvio_one_body">This app is a fork of Nuvio One by zoga2o3 (GPL-3.0): OneTube, Music, the Live TV guide, Sports hub and the sync and sports data services all come from it. Not affiliated with or endorsed by Nuvio One.</string>
+    <string name="apps_row_icon_background_title">Show icon background</string>
+    <string name="apps_row_icon_background_subtitle">Fill Home with the highlighted app\u2019s artwork. Turn off if your icons are low resolution</string>
+    <string name="apps_row_wallpaper_title">Apps row wallpaper</string>
+    <string name="apps_row_wallpaper_subtitle">Show your own picture behind Home while an app is highlighted</string>
+    <string name="apps_row_wallpaper_set">Custom</string>
+    <string name="apps_row_wallpaper_none">None</string>
+    <string name="apps_row_wallpaper_remove">Remove wallpaper</string>
+    <string name="apps_row_wallpaper_failed">That picture could not be used.</string>
+    <string name="profile_idle_title">Return to profile picker after</string>
+    <string name="profile_idle_subtitle">Go back to the profile picker when the remote has not been used for a while</string>
+    <string name="profile_idle_dialog_subtitle">Does not apply while video or music is playing</string>
+    <string name="profile_idle_never">Never</string>
+    <string name="profile_idle_minutes">%1$d minutes</string>
+    <string name="profile_idle_hours">%1$d hours</string>
+    <string name="iptv_overlay_channel_info">Channel info</string>
 </resources>

@@ -103,6 +103,7 @@ fun AppTileShapeSettingsSection() {
                         modifier = if (selected) Modifier.focusRequester(focus) else Modifier
                     )
                 }
+                AppsRowBackdropOptions()
             }
         }
     }
