@@ -9,6 +9,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Accessibility
+import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.FiberManualRecord
 import androidx.compose.material.icons.filled.Home
@@ -44,6 +45,7 @@ import com.nuvio.tv.core.apps.AppNameMode
 import com.nuvio.tv.core.apps.AppNameModeStore
 import com.nuvio.tv.core.apps.AppTileShape
 import com.nuvio.tv.core.apps.AppTileShapeStore
+import com.nuvio.tv.core.apps.AppsRowVisibility
 import com.nuvio.tv.core.apps.AppsRowBackdropStore
 import com.nuvio.tv.core.apps.rememberAppNameMode
 import com.nuvio.tv.core.apps.rememberAppTileShape
@@ -79,6 +81,7 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
     var keepOverride by remember(setupRevision) { mutableStateOf(AccessibilityWatchdog.isOptedIn(context)) }
     var troubleshooting by remember { mutableStateOf(false) }
 
+    var appsRowShown by remember { mutableStateOf(AppsRowVisibility.shown(context)) }
     val tileShape = rememberAppTileShape()
     val nameMode = rememberAppNameMode()
     AppsRowBackdropStore.ensureLoaded(context)
@@ -131,6 +134,16 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
         }
 
         LauncherSectionLabel(stringResource(R.string.launcher_settings_section_apps))
+        // Per profile, unlike hiding the row in Content & Discovery (shared by profiles that use the main add-ons).
+        LauncherToggleRow(
+            label = stringResource(R.string.launcher_settings_apps_row_shown),
+            icon = Icons.Default.Apps,
+            checked = appsRowShown,
+            onToggle = {
+                appsRowShown = !appsRowShown
+                AppsRowVisibility.set(context, appsRowShown)
+            }
+        )
         LauncherChoiceRow(
             label = stringResource(R.string.launcher_settings_tile_style),
             icon = Icons.Default.ViewModule,
