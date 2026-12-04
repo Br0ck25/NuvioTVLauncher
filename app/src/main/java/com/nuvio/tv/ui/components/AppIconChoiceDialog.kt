@@ -2,10 +2,7 @@
 
 package com.nuvio.tv.ui.components
 
-import android.content.ActivityNotFoundException
 import android.widget.Toast
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -52,11 +49,12 @@ import com.nuvio.tv.core.apps.IconChoice
 import com.nuvio.tv.core.apps.IconPackEntry
 import com.nuvio.tv.core.apps.IconPackInfo
 import com.nuvio.tv.core.apps.InstalledApp
+import com.nuvio.tv.ui.screens.settings.PictureBrowserDialog
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.launch
 
 /**
- * "Change icon" for one app: follow the icon pack, use the app's own icon, pick an image from a file manager, or pick any
+ * "Change icon" for one app: follow the icon pack, use the app's own icon, pick an image from the in-app picture browser, or pick any
  * icon from an installed icon pack. From a pack's icons, the whole pack can also be made the pack for every app.
  */
 @Composable
@@ -68,19 +66,8 @@ fun AppIconChoiceDialog(app: InstalledApp, chooser: AppIconChooser, onDismiss: (
     // An image of the user's own, from a file manager.
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
-        if (uri != null) scope.launch {
-            if (chooser.chooseImage(uri)) onDismiss()
-            else Toast.makeText(context, R.string.app_menu_icon_custom_failed, Toast.LENGTH_LONG).show()
-        }
-    }
-    val chooseImage = {
-        try {
-            picker.launch("image/*")
-        } catch (_: ActivityNotFoundException) {
-            Toast.makeText(context, R.string.app_menu_icon_no_file_manager, Toast.LENGTH_LONG).show()
-        }
-    }
+    var showPictures by remember { mutableStateOf(false) }
+    val chooseImage = { showPictures = true }
 
     // The app's own dialog look, like the app's menu this was opened from.
     NuvioDialog(onDismiss = onDismiss, title = app.label, width = 560.dp) {
@@ -105,6 +92,20 @@ fun AppIconChoiceDialog(app: InstalledApp, chooser: AppIconChooser, onDismiss: (
                 )
             }
         }
+    }
+
+    if (showPictures) {
+        PictureBrowserDialog(
+            title = stringResource(R.string.app_menu_icon_custom),
+            onDismiss = { showPictures = false },
+            onPicked = { uri ->
+                showPictures = false
+                scope.launch {
+                    if (chooser.chooseImage(uri)) onDismiss()
+                    else Toast.makeText(context, R.string.app_menu_icon_custom_failed, Toast.LENGTH_LONG).show()
+                }
+            }
+        )
     }
 }
 

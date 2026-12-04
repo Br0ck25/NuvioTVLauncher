@@ -273,8 +273,8 @@
     
     <string name="layout_pill_shows_profile">Floating Pill Shows Profile</string>
     <string name="layout_pill_shows_profile_sub">Show your profile picture and name in the floating pill instead of the page name, on Home only (other pages show no pill, so it never covers a title). It needs more than one profile.</string>
-    <string name="appearance_app_tile_shape_title">App tile shape</string>
-    <string name="appearance_app_tile_shape_subtitle">Choose the shape of the app tiles on your Home screen and Apps page</string>
+    <string name="appearance_app_tile_shape_title">App tiles</string>
+    <string name="appearance_app_tile_shape_subtitle">Shape, icon background and wallpaper for the apps on your Home screen and Apps page</string>
     <string name="appearance_app_tile_shape_row_title">Tile shape</string>
     <string name="appearance_app_tile_shape_row_subtitle">Banner, rounded square, circle or square</string>
     <string name="appearance_app_tile_shape_dialog_title">Select tile shape</string>
@@ -305,6 +305,12 @@
     <string name="apps_row_wallpaper_set">Custom</string>
     <string name="apps_row_wallpaper_none">None</string>
     <string name="apps_row_wallpaper_remove">Remove wallpaper</string>
+    <string name="picture_browser_subtitle">Pictures on this device and any USB drive. Pick one with the remote</string>
+    <string name="picture_browser_asking">Allow Nuvio to read your pictures to choose one…</string>
+    <string name="picture_browser_denied">Nuvio needs permission to read pictures on this device.</string>
+    <string name="picture_browser_allow">Allow access</string>
+    <string name="picture_browser_loading">Looking for pictures…</string>
+    <string name="picture_browser_empty">No pictures found. Copy a picture to the Pictures or Download folder, or plug in a USB drive that has one, then try again.</string>
     <string name="apps_row_wallpaper_failed">That picture could not be used.</string>
     <string name="profile_idle_title">Return to profile picker after</string>
     <string name="profile_idle_subtitle">Go back to the profile picker when the remote has not been used for a while</string>

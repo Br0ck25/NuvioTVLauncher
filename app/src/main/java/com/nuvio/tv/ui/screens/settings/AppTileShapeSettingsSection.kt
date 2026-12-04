@@ -58,7 +58,7 @@ private fun AppTileShape.label(): String = stringResource(
 )
 
 /**
- * Launcher: the "App tile shape" card in Settings -> Appearance (next to the icon pack). Own file, like
+ * Launcher: the "App tiles" card (shape, icon background, wallpaper) in Settings -> Appearance (next to the icon pack). Own file, like
  * [IconPackSettingsSection]; ThemeSettingsScreen makes the one call.
  */
 @Composable
@@ -78,6 +78,7 @@ fun AppTileShapeSettingsSection() {
             value = current.label(),
             onClick = { showDialog = true }
         )
+        AppsRowBackdropOptions()
     }
 
     if (showDialog) {
@@ -104,7 +105,6 @@ fun AppTileShapeSettingsSection() {
                         modifier = if (selected) Modifier.focusRequester(focus) else Modifier
                     )
                 }
-                AppsRowBackdropOptions()
             }
         }
     }

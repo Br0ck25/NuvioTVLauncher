@@ -2,16 +2,16 @@
 
 package com.nuvio.tv.ui.screens.settings
 
-import android.content.ActivityNotFoundException
 import android.widget.Toast
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -23,8 +23,8 @@ import com.nuvio.tv.core.apps.AppsRowBackdropStore
 import kotlinx.coroutines.launch
 
 /**
- * Launcher: the Apps-row background options, shown under the tile shapes in the tile shape dialog:
- * a "Show icon background" switch and a wallpaper of the user's own. Own file; AppTileShapeSettingsSection makes the one call.
+ * Launcher: the Apps-row background options, shown in the App tiles card under the tile shape row:
+ * a "Show icon background" switch and a wallpaper of the user's own, chosen in our own D-pad picture browser (PictureBrowserDialog). Own file; AppTileShapeSettingsSection makes the one call.
  */
 @Composable
 fun AppsRowBackdropOptions() {
@@ -34,13 +34,7 @@ fun AppsRowBackdropOptions() {
     val showIcon by AppsRowBackdropStore.showIcon.collectAsState()
     val wallpaper by AppsRowBackdropStore.wallpaper.collectAsState()
 
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
-        if (uri != null) scope.launch {
-            if (!AppsRowBackdropStore.setWallpaper(context, uri)) {
-                Toast.makeText(context, R.string.apps_row_wallpaper_failed, Toast.LENGTH_LONG).show()
-            }
-        }
-    }
+    var showPicker by remember { mutableStateOf(false) }
 
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         SettingsToggleRow(
@@ -53,13 +47,7 @@ fun AppsRowBackdropOptions() {
             title = stringResource(R.string.apps_row_wallpaper_title),
             subtitle = stringResource(R.string.apps_row_wallpaper_subtitle),
             value = stringResource(if (wallpaper != null) R.string.apps_row_wallpaper_set else R.string.apps_row_wallpaper_none),
-            onClick = {
-                try {
-                    picker.launch("image/*")
-                } catch (_: ActivityNotFoundException) {
-                    Toast.makeText(context, R.string.app_menu_icon_no_file_manager, Toast.LENGTH_LONG).show()
-                }
-            }
+            onClick = { showPicker = true }
         )
         if (wallpaper != null) {
             SettingsActionRow(
@@ -68,5 +56,20 @@ fun AppsRowBackdropOptions() {
                 onClick = { AppsRowBackdropStore.clearWallpaper(context) }
             )
         }
+    }
+
+    if (showPicker) {
+        PictureBrowserDialog(
+            title = stringResource(R.string.apps_row_wallpaper_title),
+            onDismiss = { showPicker = false },
+            onPicked = { uri ->
+                showPicker = false
+                scope.launch {
+                    if (!AppsRowBackdropStore.setWallpaper(context, uri)) {
+                        Toast.makeText(context, R.string.apps_row_wallpaper_failed, Toast.LENGTH_LONG).show()
+                    }
+                }
+            }
+        )
     }
 }
