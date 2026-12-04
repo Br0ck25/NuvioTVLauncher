@@ -468,6 +468,12 @@ android {
             if ((findProperty("livetvTestAbi") as String?) != "x86_64") {
                 excludes += listOf("lib/x86/**", "lib/x86_64/**")
             }
+            // Launcher: the built-in VLC player's native libraries (VLC carries its own FFmpeg inside). Nothing picks
+            // VLC on its own; with these left out the app moves a saved VLC choice to Auto and hides the option
+            // (LauncherVlc). Build with -PincludeVlc=true to put VLC back. Its Java classes stay, so no code changes.
+            if ((findProperty("includeVlc") as String?)?.toBoolean() != true) {
+                excludes += listOf("lib/*/libvlc.so", "lib/*/libvlcjni.so")
+            }
             // Keep one consistent native set across dependencies.
             pickFirsts += listOf(
                 "lib/*/libc++_shared.so",
@@ -635,37 +641,11 @@ sentry {
     }
 }
 
-// Same pinned speech runtime as Reshaped tester. Download only during a build, never at
-// configuration time, and verify the upstream release before adding it to the classpath.
-val sherpaOnnxVersion = "1.13.8"
-val sherpaOnnxSha256 = "633c24321e06b1fe79feafa03ea16cbc0f8a286641e2da3559bac91bdb13bd96"
-val sherpaOnnxAar = layout.buildDirectory.file("audio-sync/sherpa-onnx-$sherpaOnnxVersion.aar")
-val downloadAudioSyncRuntime by tasks.registering {
-    inputs.property("version", sherpaOnnxVersion)
-    inputs.property("sha256", sherpaOnnxSha256)
-    outputs.file(sherpaOnnxAar)
-    doLast {
-        val aar = sherpaOnnxAar.get().asFile
-        aar.parentFile.mkdirs()
-        val partial = File(aar.path + ".part")
-        val url = URI("https://github.com/k2-fsa/sherpa-onnx/releases/download/v$sherpaOnnxVersion/sherpa-onnx-$sherpaOnnxVersion.aar")
-        try {
-            url.toURL().openConnection().apply {
-                connectTimeout = 30_000
-                readTimeout = 60_000
-            }.getInputStream().use { input -> partial.outputStream().use { input.copyTo(it) } }
-            val digest = MessageDigest.getInstance("SHA-256")
-                .digest(partial.readBytes()).joinToString("") { "%02x".format(it) }
-            check(digest == sherpaOnnxSha256) { "Checksum mismatch for $url" }
-            Files.move(partial.toPath(), aar.toPath(), StandardCopyOption.REPLACE_EXISTING)
-        } finally {
-            partial.delete()
-        }
-    }
-}
+// Launcher: audio sync's speech engine (sherpa-onnx 1.13.8 and ONNX Runtime) is no longer bundled: its Kotlin API is
+// in app/src/main/java/com/k2fsa/sherpa/onnx and its native libraries are downloaded with the speech model, straight
+// from sherpa-onnx's release (com.nuvio.tv.launcher.SherpaRuntime).
 
 dependencies {
-    implementation(files(sherpaOnnxAar).builtBy(downloadAudioSyncRuntime))
     implementation("eu.agno3.jcifs:jcifs-ng:2.1.10")
     implementation("org.slf4j:slf4j-android:1.7.30")
     implementation(project(":vpn-core"))

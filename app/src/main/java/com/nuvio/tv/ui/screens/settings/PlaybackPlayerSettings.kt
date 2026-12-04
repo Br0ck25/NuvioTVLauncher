@@ -277,7 +277,8 @@ internal fun InternalPlayerEngineDialog(
     onEngineSelected: (InternalPlayerEngine) -> Unit,
     onDismiss: () -> Unit
 ) {
-    val options = listOf(
+    val vlcBundled = com.nuvio.tv.launcher.LauncherVlc.isBundled(androidx.compose.ui.platform.LocalContext.current) // Launcher
+    val options = listOfNotNull(
         SettingsPickerOption(
             InternalPlayerEngine.EXOPLAYER,
             stringResource(R.string.playback_engine_exoplayer),
@@ -288,11 +289,11 @@ internal fun InternalPlayerEngineDialog(
             stringResource(R.string.playback_engine_mvplayer),
             stringResource(R.string.playback_engine_mvplayer_desc)
         ),
-        SettingsPickerOption(
+        if (vlcBundled) SettingsPickerOption(
             InternalPlayerEngine.VLC_PLAYER,
             stringResource(R.string.playback_engine_vlc),
             stringResource(R.string.playback_engine_vlc_desc)
-        ),
+        ) else null,
         SettingsPickerOption(
             InternalPlayerEngine.AUTO,
             stringResource(R.string.playback_player_auto),
