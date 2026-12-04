@@ -2,7 +2,6 @@
 
 package com.nuvio.tv.ui.screens.home
 
-import androidx.compose.foundation.border
 import android.content.Context
 import android.content.Intent
 import android.media.tv.TvContract
@@ -307,6 +306,7 @@ fun HomeTopBarHeader(
         }
 
         HomeTopBarClock()
+        HomeTopBarWeather()
     }
 }
 
@@ -321,23 +321,23 @@ private fun HomeTopBarClock() {
             delay(60_000L - now % 60_000L + 50L)
         }
     }
-    // On the same dark glass as the buttons beside it, so the time stays readable over bright artwork.
-    Box(
-        modifier = Modifier
-            .height(36.dp)
-            .background(Color.Black.copy(alpha = 0.35f), RoundedCornerShape(50))
-            .border(BorderStroke(1.dp, Color.White.copy(alpha = 0.12f)), RoundedCornerShape(50))
-            .padding(horizontal = 14.dp),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text = time,
-            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Medium),
-            color = Color.White,
-            maxLines = 1
-        )
-    }
+    Text(text = time, style = topBarTextStyle(), color = Color.White, maxLines = 1)
 }
+
+/**
+ * The clock and weather's text: Inter at a light weight (already in the app, like beacon's Manrope), with a soft dark
+ * shadow so it reads on bright artwork without a box behind it.
+ */
+@Composable
+internal fun topBarTextStyle() = MaterialTheme.typography.titleMedium.copy(
+    fontFamily = com.nuvio.tv.ui.theme.InterFamily,
+    fontWeight = FontWeight.Normal,
+    shadow = androidx.compose.ui.graphics.Shadow(
+        color = Color.Black.copy(alpha = 0.6f),
+        offset = androidx.compose.ui.geometry.Offset(0f, 1f),
+        blurRadius = 8f
+    )
+)
 
 private fun formatClock(context: Context): String {
     val pattern = DateFormat.getBestDateTimePattern(
