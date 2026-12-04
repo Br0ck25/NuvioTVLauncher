@@ -269,6 +269,7 @@
     <string name="quick_settings_audio_output">Audio output</string>
     <string name="quick_settings_accessibility">Accessibility</string>
     <string name="quick_settings_library">Library</string>
+    <string name="update_notes_dismiss">Dismiss</string>
     <string name="licenses_attributions_nuvio_one_body">This app is a fork of Nuvio One by zoga2o3 (GPL-3.0): OneTube, Music, the Live TV guide, Sports hub and the sync and sports data services all come from it. Not affiliated with or endorsed by Nuvio One.</string>
     <string name="apps_row_wallpaper_title">Apps row wallpaper</string>
     <string name="picture_browser_subtitle">Pictures on this device and any USB drive. Pick one with the remote</string>
