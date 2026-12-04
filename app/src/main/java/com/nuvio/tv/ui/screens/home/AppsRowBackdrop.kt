@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
+import com.nuvio.tv.core.apps.AppBackgroundStore
 import com.nuvio.tv.core.apps.AppsRowBackdropStore
 import com.nuvio.tv.core.apps.InstalledApp
 import com.nuvio.tv.livetv.ui.drawGuideBackdrop
@@ -95,8 +96,10 @@ fun AppsRowBackdrop(coverHero: Boolean = false): Boolean {
 private fun AppsRowBackdropLayer(coverHero: Boolean) {
     val context = androidx.compose.ui.platform.LocalContext.current
     AppsRowBackdropStore.ensureLoaded(context)
+    AppBackgroundStore.ensureLoaded(context)
     val mode by AppsRowBackdropStore.mode.collectAsState()
     val savedWallpaper by AppsRowBackdropStore.wallpaper.collectAsState()
+    val ownBackgrounds by AppBackgroundStore.files.collectAsState()
     val showIcon = mode == com.nuvio.tv.core.apps.AppsBackdropMode.ARTWORK
     // Custom with no picture chosen yet shows the glow.
     val wallpaperName = savedWallpaper?.takeIf { mode == com.nuvio.tv.core.apps.AppsBackdropMode.CUSTOM }
@@ -107,11 +110,23 @@ private fun AppsRowBackdropLayer(coverHero: Boolean) {
         animationSpec = tween(durationMillis = 450),
         label = "appsRowBackdrop"
     )
-    if (!showIcon && wallpaperName == null) {
-        // Neither the app's artwork nor a wallpaper: a dim version of the Live TV guide's glow in the theme's
-        // colours, instead of leaving the last show's picture behind the apps. Drawn by the GPU straight from its
-        // gradients (no picture painted on the main thread each time the row is reached), dimmed toward Nuvio's black,
-        // and faded per draw so the fade needs no full-screen buffer.
+    val focus by AppsRowFocus.current.collectAsState()
+    // Keep showing the last app while the picture fades out. Switch to another app's picture only once the highlight
+    // has rested on it: scrolling along the row used to load and fade in a picture for every app passed on the way.
+    var shown by remember { mutableStateOf<AppsRowFocus.Focus?>(null) }
+    LaunchedEffect(focus?.app?.packageName) {
+        val next = focus ?: return@LaunchedEffect
+        if (shown != null) kotlinx.coroutines.delay(250)
+        shown = next
+    }
+    val current = shown
+    // A background picked for this app (its long-press menu) wins over everything else.
+    val ownName = current?.app?.packageName?.let { ownBackgrounds[it] }
+    if (ownName == null && !showIcon && wallpaperName == null) {
+        // Neither the app's artwork nor a picture: a dim version of the Live TV guide's glow in the theme's colours,
+        // instead of leaving the last show's picture behind the apps. Drawn by the GPU straight from its gradients (no
+        // picture painted on the main thread each time the row is reached), dimmed toward Nuvio's black, and faded
+        // per draw so the fade needs no full-screen buffer.
         val style = resolveBackdrop("auto")
         Box(
             Modifier
@@ -129,25 +144,15 @@ private fun AppsRowBackdropLayer(coverHero: Boolean) {
         )
         return
     }
-    val wallpaper by produceState<Bitmap?>(initialValue = null, wallpaperName) {
-        value = wallpaperName?.let { AppsRowBackdropStore.loadWallpaper(context, it) }
+    val picture by produceState<Bitmap?>(initialValue = null, ownName, wallpaperName) {
+        value = (ownName ?: wallpaperName)?.let { AppsRowBackdropStore.loadWallpaper(context, it) }
     }
-    val focus by AppsRowFocus.current.collectAsState()
-    // Keep showing the last app while the picture fades out. Switch to another app's artwork only once the highlight
-    // has rested on it: scrolling along the row used to load and fade in a picture for every app passed on the way.
-    var shown by remember { mutableStateOf<AppsRowFocus.Focus?>(null) }
-    LaunchedEffect(focus?.app?.packageName) {
-        val next = focus ?: return@LaunchedEffect
-        if (shown != null) kotlinx.coroutines.delay(250)
-        shown = next
+    val bitmap by produceState<Bitmap?>(initialValue = null, current?.app?.packageName, current?.app?.iconKey, showIcon, ownName) {
+        value = if (current != null && showIcon && ownName == null) current.loadImage(current.app) else null
     }
-    val current = shown
-    val bitmap by produceState<Bitmap?>(initialValue = null, current?.app?.packageName, current?.app?.iconKey, showIcon, wallpaperName) {
-        value = if (current != null && showIcon && wallpaperName == null) current.loadImage(current.app) else null
-    }
-    // A wallpaper of the user's own replaces the app's artwork; it is not blurred.
-    val art = wallpaper ?: bitmap ?: return
-    val isWallpaper = wallpaper != null
+    // A picture (the app's own, or the Apps row's) replaces the app's artwork; it is not blurred.
+    val art = picture ?: bitmap ?: return
+    val isPicture = picture != null
     Box(
         Modifier
             .fillMaxSize()
@@ -161,7 +166,7 @@ private fun AppsRowBackdropLayer(coverHero: Boolean) {
             // Blur works on Android 12 and up; older versions just show the enlarged, soft picture.
             modifier = Modifier
                 .fillMaxSize()
-                .then(if (!isWallpaper && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) Modifier.blur(5.dp) else Modifier)
+                .then(if (!isPicture && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) Modifier.blur(5.dp) else Modifier)
                 .alpha(0.85f)
         )
         // Darker toward the bottom, where the rows and their names are.

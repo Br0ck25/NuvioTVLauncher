@@ -2,6 +2,10 @@
 <!-- Launcher-only strings. Kept in their own file so Nuvio One's strings.xml stays untouched. -->
 <resources>
 <string name="app_action_change_icon">Change icon</string>
+    <string name="app_action_change_background">Change background</string>
+    <string name="app_background_subtitle">The picture behind Home while this app is highlighted</string>
+    <string name="app_background_choose">Choose picture</string>
+    <string name="app_background_default">Use default background</string>
     
 <string name="app_action_hide_from_home">Hide from Home</string>
     
@@ -271,7 +275,7 @@
     <string name="quick_settings_library">Library</string>
     <string name="update_notes_dismiss">Dismiss</string>
     <string name="licenses_attributions_nuvio_one_body">This app is a fork of Nuvio One by zoga2o3 (GPL-3.0): OneTube, Music, the Live TV guide, Sports hub and the sync and sports data services all come from it. Not affiliated with or endorsed by Nuvio One.</string>
-    <string name="apps_row_wallpaper_title">Apps row wallpaper</string>
+    <string name="apps_row_wallpaper_title">Apps row background</string>
     <string name="picture_browser_subtitle">Pictures on this device and any USB drive. Pick one with the remote</string>
     <string name="picture_browser_asking">Allow Nuvio to read your pictures to choose one…</string>
     <string name="picture_browser_denied">Nuvio needs permission to read pictures on this device.</string>

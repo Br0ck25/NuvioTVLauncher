@@ -19,18 +19,28 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.itemsIndexed
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -48,9 +58,11 @@ import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 private const val MAX_PICTURES = 400
+private const val COLUMNS = 4
 
 private fun imagePermission(): String =
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) Manifest.permission.READ_MEDIA_IMAGES
@@ -95,7 +107,9 @@ fun PictureBrowserDialog(
     var granted by remember { mutableStateOf(hasImagePermission(context)) }
     var denied by remember { mutableStateOf(false) }
     var pictures by remember { mutableStateOf<List<Uri>?>(null) }
-    val firstFocus = remember { FocusRequester() }
+    val gridState = rememberLazyGridState()
+    val scope = rememberCoroutineScope()
+    var focusedIndex by remember { mutableIntStateOf(0) }
 
     val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
         granted = ok
@@ -105,7 +119,21 @@ fun PictureBrowserDialog(
     LaunchedEffect(Unit) { if (!granted) permissionLauncher.launch(imagePermission()) }
     LaunchedEffect(granted) { if (granted) pictures = queryPictures(context) }
     val list = pictures
-    LaunchedEffect(list) { if (!list.isNullOrEmpty()) firstFocus.requestFocusAfterFrames() }
+    // One requester per picture, so the grid can move focus itself (see the key handler below).
+    val requesters = remember(list) { List(list?.size ?: 0) { FocusRequester() } }
+    LaunchedEffect(list) { if (!list.isNullOrEmpty()) requesters[0].requestFocusAfterFrames() }
+
+    /** Moves focus to picture [target], first scrolling it into the grid so it exists to take the focus. */
+    fun focusPicture(target: Int) {
+        scope.launch {
+            val shown = gridState.layoutInfo.visibleItemsInfo.any { it.index == target }
+            if (!shown) {
+                gridState.scrollToItem(target)
+                withFrameNanos { }
+            }
+            runCatching { requesters[target].requestFocus() }
+        }
+    }
 
     NuvioDialog(
         onDismiss = onDismiss,
@@ -141,21 +169,43 @@ fun PictureBrowserDialog(
                 color = NuvioTheme.colors.TextSecondary
             )
             else -> LazyVerticalGrid(
-                columns = GridCells.Fixed(4),
+                columns = GridCells.Fixed(COLUMNS),
+                state = gridState,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(420.dp),
+                    .height(420.dp)
+                    // The grid moves the focus itself: the default search loses the focus once the focused picture scrolls
+                    // out of the grid (nothing is then focused and Up/Down do nothing).
+                    .onPreviewKeyEvent { event ->
+                        if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+                        val count = list.size
+                        val from = focusedIndex.coerceIn(0, count - 1)
+                        val lastRowStart = (count - 1) / COLUMNS * COLUMNS
+                        val target = when (event.key) {
+                            Key.DirectionLeft -> if (from % COLUMNS > 0) from - 1 else from
+                            Key.DirectionRight -> if (from % COLUMNS < COLUMNS - 1 && from + 1 < count) from + 1 else from
+                            Key.DirectionUp -> if (from >= COLUMNS) from - COLUMNS else from
+                            Key.DirectionDown -> when {
+                                from + COLUMNS < count -> from + COLUMNS
+                                from < lastRowStart -> count - 1
+                                else -> from
+                            }
+                            else -> return@onPreviewKeyEvent false
+                        }
+                        if (target != from) focusPicture(target)
+                        true
+                    },
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                items(list, key = { it.toString() }) { uri ->
-                    val isFirst = uri == list.first()
+                itemsIndexed(list, key = { _, uri -> uri.toString() }) { index, uri ->
                     Card(
                         onClick = { onPicked(uri) },
                         modifier = Modifier
                             .fillMaxWidth()
                             .aspectRatio(16f / 9f)
-                            .then(if (isFirst) Modifier.focusRequester(firstFocus) else Modifier),
+                            .focusRequester(requesters[index])
+                            .onFocusChanged { if (it.isFocused) focusedIndex = index },
                         shape = CardDefaults.shape(RoundedCornerShape(10.dp)),
                         colors = CardDefaults.colors(containerColor = NuvioTheme.colors.BackgroundCard),
                         scale = CardDefaults.scale(focusedScale = 1.05f)
@@ -168,7 +218,6 @@ fun PictureBrowserDialog(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .aspectRatio(16f / 9f)
-                                    .padding(0.dp)
                             )
                         }
                     }

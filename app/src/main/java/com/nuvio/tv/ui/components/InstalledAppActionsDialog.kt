@@ -13,6 +13,7 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.filled.Restore
 import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.Wallpaper
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -72,16 +73,18 @@ fun InstalledAppActionsDialog(
     val first = remember { FocusRequester() }
     var renaming by remember { mutableStateOf(false) }
     var choosingIcon by remember { mutableStateOf(false) }
+    var choosingBackground by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { runCatching { first.requestFocus() } }
     if (renaming) RenameDialog(app = app, onSave = onRename, onDismiss = { renaming = false })
     if (choosingIcon && iconChooser != null) {
         AppIconChoiceDialog(app = app, chooser = iconChooser, onDismiss = { choosingIcon = false })
     }
+    if (choosingBackground) AppBackgroundDialog(app = app, onDismiss = { choosingBackground = false })
     // The app's own menu look (NuvioDialog, like a poster's options). It also ignores the select key
     // that is still down from the long-press, so letting go doesn't pick the first option.
     NuvioDialog(onDismiss = onDismiss, title = "", width = 420.dp) {
         LauncherPanelHeader(title = app.label, overline = stringResource(R.string.app_menu_overline))
-        // Up to nine buttons: more than fits under the title on a TV, so the list takes what room the dialog has
+        // Up to ten buttons: more than fits under the title on a TV, so the list takes what room the dialog has
         // and scrolls (focus carries it) instead of cutting the last buttons off.
         Column(
             modifier = Modifier
@@ -102,6 +105,7 @@ fun InstalledAppActionsDialog(
             LauncherRow(stringResource(R.string.app_action_rename), icon = Icons.Default.Edit, onClick = { renaming = true })
             if (iconChooser != null) {
                 LauncherRow(stringResource(R.string.app_action_change_icon), icon = Icons.Default.Image, chevron = true, onClick = { choosingIcon = true })
+                LauncherRow(stringResource(R.string.app_action_change_background), icon = Icons.Default.Wallpaper, chevron = true, onClick = { choosingBackground = true })
             }
             if (onSetHidden != null) {
                 LauncherRow(
