@@ -243,6 +243,20 @@ object MusicPlayer {
         playCurrent()
     }
 
+    /**
+     * Launcher: plays [song] alone, from [positionMs]. Used for a OneTube video carried on as audio
+     * (OneTubeBackground); like any new track, it becomes the queue.
+     */
+    fun playFrom(song: Song, positionMs: Long) {
+        if (player == null) appContext?.let { init(it) }
+        if (song.videoId.isBlank()) return
+        originalQueue = listOf(song)
+        _state.update { it.copy(queue = listOf(song), index = 0, error = null) }
+        resumeVideoId = song.videoId
+        resumePositionMs = positionMs.coerceAtLeast(0L)
+        playCurrent()
+    }
+
     fun toggle() {
         if (player == null) appContext?.let { init(it) }
         val p = player ?: return
@@ -275,6 +289,8 @@ object MusicPlayer {
      */
     fun onLeaveMusicScreen() {
         if (MusicSettings.keepPlayingWhileBrowsing.value) return
+        // Launcher: a OneTube video carried on as audio has its own setting (OneTube → background).
+        if (com.nuvio.tv.youtube.OneTubeBackground.owns(_state.value.song)) return
         if (_state.value.isPlaying || _state.value.isBuffering) pause()
     }
 
@@ -286,6 +302,13 @@ object MusicPlayer {
     fun next(auto: Boolean = false) {
         val current = _state.value
         if (current.queue.isEmpty()) return
+        // Launcher: a OneTube video carried on as audio ends like the video would: no repeat, no music radio after it.
+        if (auto && com.nuvio.tv.youtube.OneTubeBackground.owns(current.song)) {
+            player?.pause()
+            _state.update { it.copy(isPlaying = false, positionMs = it.durationMs) }
+            com.nuvio.tv.youtube.OneTubeBackground.onAudioEnded()
+            return
+        }
         // Repeat-one only applies when the track ends on its own; pressing Next still moves on.
         if (auto && current.repeatMode == RepeatMode.ONE) {
             resetListenTracking()
@@ -688,12 +711,12 @@ object MusicPlayer {
                 currentHeaders = MusicWebDav.headersFor(localUri)
                 appContext?.let { MusicPlaybackService.start(it) }
                 p.setMediaItem(song.toMediaItem(localUri))
-                p.prepare()
                 applyResumePosition(p, song)
+                p.prepare()
                 if (paused) p.playWhenReady = false else {
                     p.play()
                     startFadeIn()
-                    MusicLibrary.recordPlayed(song)
+                    if (!com.nuvio.tv.youtube.OneTubeBackground.owns(song)) MusicLibrary.recordPlayed(song)
                 }
                 _state.update {
                     it.copy(isBuffering = false, playbackSource = sourceLabel(song))
@@ -707,12 +730,12 @@ object MusicPlayer {
                 currentHeaders = emptyMap()
                 appContext?.let { MusicPlaybackService.start(it) }
                 p.setMediaItem(downloaded)
-                p.prepare()
                 applyResumePosition(p, song)
+                p.prepare()
                 if (paused) p.playWhenReady = false else {
                     p.play()
                     startFadeIn()
-                    MusicLibrary.recordPlayed(song)
+                    if (!com.nuvio.tv.youtube.OneTubeBackground.owns(song)) MusicLibrary.recordPlayed(song)
                 }
                 _state.update {
                     it.copy(isBuffering = false, playbackSource = "Download")
@@ -726,12 +749,12 @@ object MusicPlayer {
                     currentHeaders = stream.headers
                     appContext?.let { MusicPlaybackService.start(it) }
                     p.setMediaItem(song.toMediaItem(stream.url, stream.mimeType))
-                    p.prepare()
                     applyResumePosition(p, song)
+                    p.prepare()
                     if (paused) p.playWhenReady = false else {
                         p.play()
                         startFadeIn()
-                        MusicLibrary.recordPlayed(song)
+                        if (!com.nuvio.tv.youtube.OneTubeBackground.owns(song)) MusicLibrary.recordPlayed(song)
                     }
                     _state.update {
                         it.copy(isBuffering = false, playbackSource = sourceLabel(song, stream))
@@ -818,7 +841,8 @@ object MusicPlayer {
         fadeJob?.cancel()
         fadeOutStarted = false
         val p = player ?: return
-        val seconds = MusicSettings.fadeSeconds.value
+        // Launcher: a OneTube video carried on as audio picks up mid-sentence: no fade.
+        val seconds = if (com.nuvio.tv.youtube.OneTubeBackground.owns(_state.value.song)) 0 else MusicSettings.fadeSeconds.value
         if (seconds <= 0) {
             p.volume = 1f
             return
@@ -968,6 +992,7 @@ object MusicPlayer {
         resumePositionMs = resumeAt
     }
 
+    // Launcher: called before prepare(), so loading starts at the resume point and nothing from the start plays first.
     private fun applyResumePosition(p: ExoPlayer, song: Song) {
         val id = resumeVideoId ?: return
         if (id != song.videoId) return
@@ -976,6 +1001,9 @@ object MusicPlayer {
         resumePositionMs = 0L
         if (position > 0L) runCatching { p.seekTo(position) }
     }
+
+    /** Launcher: where the track is right now, to the millisecond (the state's position ticks less often). */
+    fun currentPositionMs(): Long = player?.currentPosition ?: _state.value.positionMs
 
     /**
      * Hardware and Bluetooth Next/Previous become player commands. The player holds one item
