@@ -3,21 +3,23 @@
 package com.nuvio.tv.ui.components
 
 import android.widget.Toast
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -37,6 +39,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import androidx.tv.material3.Border
 import androidx.tv.material3.Button
 import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
@@ -70,7 +73,8 @@ fun AppIconChoiceDialog(app: InstalledApp, chooser: AppIconChooser, onDismiss: (
     val chooseImage = { showPictures = true }
 
     // The app's own dialog look, like the app's menu this was opened from.
-    NuvioDialog(onDismiss = onDismiss, title = app.label, width = 560.dp) {
+    // Back from a pack's icons returns to the list of packs; from the list it closes the dialog.
+    NuvioDialog(onDismiss = { if (openPack != null) openPack = null else onDismiss() }, title = app.label, width = 560.dp) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             val pack = openPack
             if (pack == null) {
@@ -87,8 +91,7 @@ fun AppIconChoiceDialog(app: InstalledApp, chooser: AppIconChooser, onDismiss: (
                     pack = pack,
                     chooser = chooser,
                     onPick = { drawable -> chooser.choose(IconChoice.fromPack(pack.packageName, drawable)); onDismiss() },
-                    onUseForAll = { chooser.setGlobalPack(pack.packageName); onDismiss() },
-                    onBack = { openPack = null }
+                    onUseForAll = { chooser.setGlobalPack(pack.packageName); onDismiss() }
                 )
             }
         }
@@ -110,7 +113,7 @@ fun AppIconChoiceDialog(app: InstalledApp, chooser: AppIconChooser, onDismiss: (
 }
 
 @Composable
-private fun PackList(
+private fun ColumnScope.PackList(
     packs: List<IconPackInfo>?,
     onFollowPack: () -> Unit,
     onSystemIcon: () -> Unit,
@@ -142,8 +145,9 @@ private fun PackList(
             style = MaterialTheme.typography.bodyMedium,
             color = NuvioTheme.colors.TextSecondary
         )
+        // Shrinks to the room left, so the Close button below is never cut off.
         else -> LazyColumn(
-            modifier = Modifier.fillMaxWidth().heightIn(max = 220.dp),
+            modifier = Modifier.fillMaxWidth().weight(1f, fill = false),
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             items(packs, key = { it.packageName }) { pack ->
@@ -158,18 +162,33 @@ private fun PackList(
     }
 }
 
+/**
+ * One pack's icons. "Use for all apps" sits at the top right, so it is reachable without scrolling past every icon;
+ * the grid takes the room that is left, so nothing is cut off; Back returns to the list of packs.
+ */
 @Composable
-private fun PackIcons(
+private fun ColumnScope.PackIcons(
     pack: IconPackInfo,
     chooser: AppIconChooser,
     onPick: (String) -> Unit,
-    onUseForAll: () -> Unit,
-    onBack: () -> Unit
+    onUseForAll: () -> Unit
 ) {
     var icons by remember(pack.packageName) { mutableStateOf<List<IconPackEntry>?>(null) }
     LaunchedEffect(pack.packageName) { icons = runCatching { chooser.loadIcons(pack.packageName) }.getOrDefault(emptyList()) }
-    Text(pack.name, style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextSecondary, maxLines = 1)
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(
+            pack.name,
+            style = MaterialTheme.typography.titleMedium,
+            color = NuvioTheme.colors.TextSecondary,
+            maxLines = 1,
+            modifier = Modifier.weight(1f)
+        )
+        Button(colors = appMenuButtonColors(), onClick = onUseForAll) {
+            Text(stringResource(R.string.app_menu_apply_pack_to_all_short), maxLines = 1)
+        }
+    }
     val loaded = icons
+    val firstIcon = remember(pack.packageName) { FocusRequester() }
     when {
         loaded == null -> Box(Modifier.fillMaxWidth().height(160.dp), contentAlignment = Alignment.Center) { LoadingIndicator() }
         loaded.isEmpty() -> Text(
@@ -177,38 +196,43 @@ private fun PackIcons(
             style = MaterialTheme.typography.bodyMedium,
             color = NuvioTheme.colors.TextSecondary
         )
-        else -> LazyVerticalGrid(
-            columns = GridCells.Adaptive(112.dp),
-            modifier = Modifier.fillMaxWidth().height(300.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            items(loaded, key = { it.drawableName }) { entry ->
-                Surface(
-                    onClick = { onPick(entry.drawableName) },
-                    shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(10.dp)),
-                    colors = ClickableSurfaceDefaults.colors(
-                        containerColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.06f),
-                        focusedContainerColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.25f)
-                    ),
-                    modifier = Modifier.fillMaxWidth().height(72.dp)
-                ) {
-                    Box(Modifier.fillMaxWidth().height(72.dp).padding(6.dp), contentAlignment = Alignment.Center) {
-                        Image(
-                            bitmap = entry.icon,
-                            contentDescription = entry.drawableName,
-                            contentScale = ContentScale.Fit,
-                            modifier = Modifier.size(width = 100.dp, height = 60.dp)
-                        )
+        else -> {
+            LaunchedEffect(pack.packageName) { runCatching { firstIcon.requestFocus() } }
+            LazyVerticalGrid(
+                columns = GridCells.Adaptive(112.dp),
+                modifier = Modifier.fillMaxWidth().weight(1f, fill = false),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                // Room for the focus ring at the edges.
+                contentPadding = PaddingValues(4.dp)
+            ) {
+                items(loaded.size, key = { loaded[it].drawableName }) { index ->
+                    val entry = loaded[index]
+                    Surface(
+                        onClick = { onPick(entry.drawableName) },
+                        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(10.dp)),
+                        colors = ClickableSurfaceDefaults.colors(
+                            containerColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.06f),
+                            focusedContainerColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.25f)
+                        ),
+                        scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
+                        border = ClickableSurfaceDefaults.border(
+                            focusedBorder = Border(BorderStroke(3.dp, NuvioTheme.colors.FocusRing), shape = RoundedCornerShape(10.dp))
+                        ),
+                        modifier = Modifier.fillMaxWidth().height(72.dp)
+                            .then(if (index == 0) Modifier.focusRequester(firstIcon) else Modifier)
+                    ) {
+                        Box(Modifier.fillMaxWidth().height(72.dp).padding(6.dp), contentAlignment = Alignment.Center) {
+                            Image(
+                                bitmap = entry.icon,
+                                contentDescription = entry.drawableName,
+                                contentScale = ContentScale.Fit,
+                                modifier = Modifier.size(width = 100.dp, height = 60.dp)
+                            )
+                        }
                     }
                 }
             }
         }
-    }
-    Button(colors = appMenuButtonColors(), onClick = onUseForAll, modifier = Modifier.fillMaxWidth()) {
-        Text(stringResource(R.string.app_menu_apply_pack_to_all))
-    }
-    Button(colors = appMenuButtonColors(), onClick = onBack, modifier = Modifier.fillMaxWidth()) {
-        Text(stringResource(R.string.app_menu_back))
     }
 }

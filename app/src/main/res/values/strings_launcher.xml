@@ -29,9 +29,8 @@
     
 <string name="app_badge_hidden_page">Hidden from the Apps page</string>
     
-<string name="app_menu_apply_pack_to_all">Use this pack for all apps</string>
+<string name="app_menu_apply_pack_to_all_short">Use for all apps</string>
     
-<string name="app_menu_back">Back</string>
     
 <string name="app_menu_icon_default">Default (follows the icon pack)</string>
     
