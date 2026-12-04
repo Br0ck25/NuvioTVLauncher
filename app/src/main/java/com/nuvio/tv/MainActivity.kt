@@ -550,7 +550,7 @@ open class MainActivity : ComponentActivity() {
 
         launcher.onCreate(savedInstanceState, intent)
 
-        com.nuvio.tv.core.launcher.setLauncherContent { // Launcher: no accessibility tree while nothing reads it
+        com.nuvio.tv.core.launcher.setLauncherContent(this) { // Launcher: no accessibility tree while nothing reads it
             var hasSelectedProfileThisSession by rememberSaveable { mutableStateOf(false) }
             var startupSession by remember { mutableIntStateOf(0) }
             // Triggered immediately on profile click (before system confirms selection).

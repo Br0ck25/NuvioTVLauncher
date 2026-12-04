@@ -20,7 +20,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 
 /**
- * Launcher: [setContent] with the accessibility tree switched off while nothing reads it.
+ * Launcher: [ComponentActivity.setContent] with the accessibility tree switched off while nothing reads it.
  *
  * Compose keeps an accessibility tree up to date whenever any accessibility service is running, and the launcher's own
  * Home-button override is one. Nothing reads that tree for the override (it only filters key presses and never
@@ -30,7 +30,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
  * and focus and key handling don't use this tree. As soon as TalkBack or any other app's service is on, the full tree
  * is back, with all its labels.
  */
-fun ComponentActivity.setLauncherContent(content: @Composable () -> Unit) = setContent {
+fun setLauncherContent(activity: ComponentActivity, content: @Composable () -> Unit) = activity.setContent {
     val hide = rememberOnlyOwnAccessibilityServices()
     // propagateMinConstraints: the content is measured exactly as it was at the root of the window.
     Box(if (hide) Modifier.clearAndSetSemantics {} else Modifier, propagateMinConstraints = true) {
