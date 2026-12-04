@@ -475,16 +475,14 @@ android {
                 excludes += listOf("lib/*/libvlc.so", "lib/*/libvlcjni.so")
             }
             // Keep one consistent native set across dependencies.
-            pickFirsts += listOf(
-                "lib/*/libc++_shared.so",
-                "lib/*/libavcodec.so",
-                "lib/*/libavdevice.so",
-                "lib/*/libavfilter.so",
-                "lib/*/libavformat.so",
-                "lib/*/libavutil.so",
-                "lib/*/libswscale.so",
-                "lib/*/libswresample.so"
-            )
+            // Named per ABI: a pick-first rule wins over an exclude, so "lib/*/" kept the x86 copies of these.
+            val packagedAbis = if ((findProperty("livetvTestAbi") as String?) == "x86_64") listOf("*") else listOf("armeabi-v7a", "arm64-v8a")
+            pickFirsts += packagedAbis.flatMap { abi ->
+                listOf(
+                    "libc++_shared.so", "libavcodec.so", "libavdevice.so", "libavfilter.so",
+                    "libavformat.so", "libavutil.so", "libswscale.so", "libswresample.so"
+                ).map { "lib/$abi/$it" }
+            }
         }
     }
 
