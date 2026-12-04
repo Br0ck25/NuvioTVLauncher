@@ -27,6 +27,7 @@ import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -35,6 +36,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -52,11 +58,16 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.media.NowPlaying
 import com.nuvio.tv.core.media.NowPlayingInfo
 import com.nuvio.tv.ui.theme.NuvioTheme
+import kotlinx.coroutines.delay
 
 /**
  * Launcher: the stock Android TV home's "Now playing" card, in Home's top bar beside Notifications: what is playing in
  * the background (another app such as Spotify, Nuvio's own Music, or a OneTube video carried on as audio). One card:
  * the song (OK opens the app on its player; Music: its page; OneTube: the video again), play/pause, and next.
+ * Holding OK on the song stops the audio and closes the card.
+ *
+ * On a hold, the card stays on screen until OK is let go: if it vanished while OK was still down, the highlight would
+ * jump to the next top bar button and the release would press it (as with the Home Music pill).
  */
 @Composable
 fun HomeNowPlayingCard(modifier: Modifier = Modifier) {
@@ -64,24 +75,40 @@ fun HomeNowPlayingCard(modifier: Modifier = Modifier) {
     // Can be switched off in Settings → Menu & Features → Now Playing.
     val cardOn by remember { com.nuvio.tv.launcher.LauncherNowPlayingSettings.cardOnHome(context) }.collectAsStateWithLifecycle()
     val info by NowPlaying.card.collectAsStateWithLifecycle()
-    val visible = info != null && cardOn
+    var releasing by remember { mutableStateOf(false) }
+    LaunchedEffect(releasing) {
+        if (releasing) {
+            delay(8_000) // safety: never keep the card for good
+            releasing = false
+        }
+    }
+    val visible = (info != null && cardOn) || releasing
     // The last thing shown stays on the card while it fades out.
     var last by remember { mutableStateOf<NowPlayingInfo?>(null) }
-    if (visible) last = info
+    if (info != null && cardOn) last = info
     AnimatedVisibility(
         visible = visible,
-        modifier = modifier,
+        modifier = modifier.onPreviewKeyEvent { event ->
+            val ok = event.key == Key.DirectionCenter || event.key == Key.Enter || event.key == Key.NumPadEnter
+            if (releasing && ok && event.type == KeyEventType.KeyUp) releasing = false
+            false
+        },
         enter = fadeIn(tween(FADE_MS)),
         exit = fadeOut(tween(FADE_MS))
     ) {
-        last?.let { NowPlayingCardBody(it) }
+        last?.let {
+            NowPlayingCardBody(it, onStop = {
+                releasing = true
+                NowPlaying.stopPlaying(context)
+            })
+        }
     }
 }
 
 private const val FADE_MS = 450
 
 @Composable
-private fun NowPlayingCardBody(now: NowPlayingInfo) {
+private fun NowPlayingCardBody(now: NowPlayingInfo, onStop: () -> Unit) {
     val context = LocalContext.current
     // A glass card holding three buttons: the song (opens the app), play/pause and next. Focus outlines only the
     // button it is on, like the top bar's other buttons, so it is always clear which one OK will press.
@@ -95,7 +122,7 @@ private fun NowPlayingCardBody(now: NowPlayingInfo) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(3.dp)
     ) {
-        CardButton(onClick = { openPlayingApp(context, now) }, modifier = Modifier.fillMaxHeight()) {
+        CardButton(onClick = { openPlayingApp(context, now) }, onLongClick = onStop, modifier = Modifier.fillMaxHeight()) {
             Row(
                 modifier = Modifier.fillMaxHeight().padding(start = 1.dp, end = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -153,9 +180,16 @@ private fun NowPlayingCardBody(now: NowPlayingInfo) {
 
 /** One button in the card, with the top bar buttons' focus: the focus colour and ring around just this button. */
 @Composable
-private fun CardButton(onClick: () -> Unit, modifier: Modifier, filled: Boolean = false, content: @Composable () -> Unit) {
+private fun CardButton(
+    onClick: () -> Unit,
+    modifier: Modifier,
+    onLongClick: (() -> Unit)? = null,
+    filled: Boolean = false,
+    content: @Composable () -> Unit
+) {
     Surface(
         onClick = onClick,
+        onLongClick = onLongClick,
         modifier = modifier,
         shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(7.dp)),
         colors = ClickableSurfaceDefaults.colors(

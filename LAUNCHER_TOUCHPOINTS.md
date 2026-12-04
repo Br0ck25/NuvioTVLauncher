@@ -36,6 +36,7 @@ To check whether a bug is ours or Nuvio One's, build that tag. If the bug is the
 | File | What the hook does |
 |---|---|
 | `MainActivity.kt` | One `LauncherHost` property and about 10 one-line calls into it (`onCreate`, `onResume`, `onPause`, `onDestroy`, `onNewIntent`, `onWindowFocusChanged`, `onDispatchKeyEvent`, `onMappedKeyEvent`, `suppressAppExit`), plus `LauncherSetupGate`, `LauncherNavigationEffects`, `LauncherProfileSwitchEffect`, `attachListChannelsToProfile`, the Apps and Settings menu entries, sidebar `launcherMode`, the floating-pill profile and `hideSidebarRail` (two lines, `Fork:`: only Music hides the side menu rail / floating pill; Nuvio One 1.2.0-beta.4 hides them in every section, which left "Collapse sidebar", "Hide floating pill" and "Floating Pill Shows Profile" with nothing to control). The logic is in `core/launcher/LauncherHost.kt` and `ui/screens/setup/LauncherHostCompose.kt` |
+| `music/MusicSettings.kt` | "Keep music playing" defaults to on (one token), so Music carries on in the background behind the Now playing card |
 | `NuvioApplication.kt` | Heavy services made lazy and started off the main thread so the accessibility service can bind early |
 | `AndroidManifest.xml` | `MainActivity` launch mode `singleTask`, and the app-icon aliases (Nuvio One's icon activities became `activity-alias`). Everything else of ours is in `app/src/launcher/AndroidManifest.xml` |
 | `full/AndroidManifest.xml` | `WRITE_SECURE_SETTINGS` permission (full flavor only) |
