@@ -128,7 +128,11 @@
 <string name="self_setup_close">Close</string>
     
     
-<string name="self_setup_dialog_steps">Follow the steps on your phone. It tells you what to switch on, and the rest happens by itself.</string>
+<string name="self_setup_overline">Home button</string>
+<string name="self_setup_tip_scan">Scan the code with your phone</string>
+<string name="self_setup_tip_follow">Switch on what your phone asks for</string>
+<string name="self_setup_tip_rest">The rest happens by itself</string>
+<string name="self_setup_waiting">Waiting for your phone</string>
 <string name="self_setup_step_connect">Connecting to the TV…</string>
 <string name="self_setup_step_allow">On the TV, tick Always allow, then choose Allow.</string>
 <string name="self_setup_step_home">Setting up the Home button…</string>
@@ -138,7 +142,7 @@
 <string name="self_setup_done">Done. Press Home to try it.</string>
 <string name="self_setup_run_again">Run setup again</string>
     
-<string name="self_setup_dialog_title">Set up Home button</string>
+<string name="self_setup_dialog_title">Set up with your phone</string>
     
 <string name="self_setup_failed">Setup failed: %1$s</string>
     
@@ -146,7 +150,6 @@
     
     
     
-<string name="self_setup_phone_hint">Phone address: %1$s</string>
     
     
 <string name="self_setup_scan_phone">Scan with your phone</string>
@@ -185,7 +188,7 @@
     
 <string name="setup_flow_title">Make Nuvio your Home screen</string>
     
-<string name="setup_flow_welcome_body">A few quick steps make the Home button open Nuvio and show your TV\'s notifications. Each one takes a moment, and you can do any of it later in Settings → Default launcher.</string>
+<string name="setup_flow_welcome_body">A few quick steps make the Home button open Nuvio and show your TV\'s notifications. Each one takes a moment, and you can do any of it later in Settings → Launcher.</string>
     
 <string name="setup_flow_welcome_heading">Let\'s set it up</string>
     
@@ -213,7 +216,7 @@
     
 <string name="setup_override_title">Make the Home button open Nuvio</string>
     
-<string name="setup_partial_body">You can finish the skipped steps later in Settings → Default launcher. Home may still open the TV\'s own launcher until then.</string>
+<string name="setup_partial_body">You can finish the skipped steps later in Settings → Launcher. Home may still open the TV\'s own launcher until then.</string>
     
 <string name="setup_partial_title">Almost there</string>
     
@@ -227,7 +230,7 @@
     
 <string name="wizard_continue">Continue to sign in</string>
     
-<string name="wizard_later">You can do any of this later in Settings → Default launcher.</string>
+<string name="wizard_later">You can do any of this later in Settings → Launcher.</string>
     
 <string name="wizard_make_home">Make this the Home app</string>
     

@@ -1,5 +1,13 @@
 package com.nuvio.tv.ui.screens.settings
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import com.nuvio.tv.ui.components.LauncherPanelHeader
+import com.nuvio.tv.ui.components.LauncherRow
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -22,9 +30,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
-import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.launcher.LauncherSelfSetup
@@ -87,62 +92,85 @@ internal fun LocalAdbSetupDialog(
 
     NuvioDialog(
         onDismiss = { if (!running) onDismiss() },
-        title = stringResource(R.string.self_setup_dialog_title),
+        title = "",
         width = 640.dp,
-        contentPadding = 20.dp,
-        contentSpacing = 14.dp
+        contentPadding = 28.dp,
+        contentSpacing = 20.dp
     ) {
+        LauncherPanelHeader(
+            title = stringResource(R.string.self_setup_dialog_title),
+            overline = stringResource(R.string.self_setup_overline)
+        )
         session.phoneUrl?.let { url ->
             val qr = remember(url) { runCatching { com.nuvio.tv.core.qr.QrCodeGenerator.generate(url, 360) }.getOrNull() }
-            Row(horizontalArrangement = Arrangement.spacedBy(18.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(horizontalArrangement = Arrangement.spacedBy(24.dp), verticalAlignment = Alignment.CenterVertically) {
                 qr?.let {
                     Image(
                         bitmap = it.asImageBitmap(),
                         contentDescription = stringResource(R.string.self_setup_scan_phone),
-                        modifier = Modifier.size(132.dp).background(Color.White).padding(4.dp)
+                        modifier = Modifier
+                            .size(150.dp)
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(Color.White)
+                            .padding(10.dp)
                     )
                 }
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                    SetupTip(1, stringResource(R.string.self_setup_tip_scan))
+                    SetupTip(2, stringResource(R.string.self_setup_tip_follow))
+                    SetupTip(3, stringResource(R.string.self_setup_tip_rest))
                     Text(
-                        text = stringResource(R.string.self_setup_scan_phone),
-                        style = MaterialTheme.typography.titleMedium,
-                        color = NuvioTheme.colors.TextPrimary
-                    )
-                    Text(
-                        text = stringResource(R.string.self_setup_dialog_steps),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = NuvioTheme.colors.TextSecondary
-                    )
-                    Text(
-                        text = stringResource(R.string.self_setup_phone_hint, url),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = NuvioTheme.colors.TextSecondary
+                        text = url.removePrefix("http://"),
+                        color = Color.White.copy(alpha = 0.45f),
+                        fontSize = 13.sp
                     )
                 }
             }
         }
-        progress?.let {
+        // What the phone is doing, as one status line.
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(Color.White.copy(alpha = 0.05f), RoundedCornerShape(14.dp))
+                .padding(horizontal = 16.dp, vertical = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            val failed = sessionState is PhonePairingSession.State.Failed
+            Box(
+                Modifier.size(10.dp).background(
+                    when {
+                        failed -> Color(0xFFF44336)
+                        sessionState is PhonePairingSession.State.Done -> Color(0xFF7DDC8F)
+                        else -> NuvioTheme.colors.FocusRing
+                    },
+                    RoundedCornerShape(50)
+                )
+            )
             Text(
-                text = it,
-                style = MaterialTheme.typography.bodyLarge,
-                color = if (sessionState is PhonePairingSession.State.Failed) Color(0xFFF44336) else NuvioTheme.colors.TextPrimary
+                text = progress ?: stringResource(R.string.self_setup_waiting),
+                color = if (failed) Color(0xFFFF8A80) else Color.White,
+                fontSize = 15.sp
             )
         }
         // Already paired (or network debugging, allowed before): no phone needed to run it again.
         if (setUpBefore && !running) {
-            Button(
-                onClick = { session.submit(null) },
-                colors = ButtonDefaults.colors(
-                    containerColor = NuvioTheme.colors.Secondary,
-                    focusedContainerColor = NuvioTheme.colors.SecondaryVariant,
-                    contentColor = NuvioTheme.colors.OnSecondary,
-                    focusedContentColor = NuvioTheme.colors.OnSecondaryVariant
-                ),
-                shape = ButtonDefaults.shape(RoundedCornerShape(50)),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(stringResource(R.string.self_setup_run_again), modifier = Modifier.padding(vertical = NuvioTheme.spacing.xs))
-            }
+            LauncherRow(
+                label = stringResource(R.string.self_setup_run_again),
+                icon = Icons.Default.Refresh,
+                onClick = { session.submit(null) }
+            )
         }
+    }
+}
+
+@Composable
+private fun SetupTip(number: Int, text: String) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Box(
+            Modifier.size(26.dp).background(Color.White.copy(alpha = 0.10f), RoundedCornerShape(50)),
+            contentAlignment = Alignment.Center
+        ) { Text(number.toString(), color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
+        Text(text, color = Color.White.copy(alpha = 0.85f), fontSize = 16.sp)
     }
 }
