@@ -24,6 +24,12 @@ internal object DebuggingStatus {
         else -> TvFamily.ANDROID_TV
     }
 
+    /**
+     * The TV keeps sending Home to its own launcher whoever holds Android's Home role (Shield, Google TV), so asking for
+     * the role only bounces the user out to that launcher. Setup goes straight to the Home button override there.
+     */
+    fun homeRoleIgnored(context: Context): Boolean = family(context).let { it == TvFamily.SHIELD || it == TvFamily.GOOGLE_TV }
+
     /** Wireless debugging (pairing code) exists from Android 11; the Shield and Fire TV only offer network debugging. */
     fun usesWirelessDebugging(context: Context): Boolean =
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && family(context).let { it != TvFamily.SHIELD && it != TvFamily.FIRE_TV }

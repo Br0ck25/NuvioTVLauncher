@@ -105,7 +105,9 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
     val playingDots by remember { LauncherNowPlayingSettings.playingDots(context) }.collectAsState()
     val playingInMenu by remember { LauncherNowPlayingSettings.playingAppInMenu(context) }.collectAsState()
 
-    val homeWorks = setup.isDefaultHome || setup.isAccessibilityActive
+    val homeWorks = com.nuvio.tv.core.launcher.LauncherSetup.isDefaultHome(context) || setup.isAccessibilityActive
+    // Shield and Google TV ignore the Home role: asking for it only bounces the user out to the TV's own launcher.
+    val roleIgnored = remember { com.nuvio.tv.core.launcher.DebuggingStatus.homeRoleIgnored(context) }
 
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 24.dp),
@@ -121,7 +123,13 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
             label = stringResource(R.string.launcher_settings_home_button),
             icon = Icons.Default.Home,
             value = stringResource(if (homeWorks) R.string.launcher_settings_home_works else R.string.launcher_settings_home_not_set),
-            onClick = { if (selfSetup != null) showSelfSetup = true else setup.requestDefaultHome() },
+            onClick = {
+                when {
+                    selfSetup != null -> showSelfSetup = true
+                    roleIgnored -> setup.openAccessibilitySettings()
+                    else -> setup.requestDefaultHome()
+                }
+            },
             modifier = if (initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier
         )
         if (selfSetup != null) {
@@ -230,7 +238,7 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
             onClick = { troubleshooting = !troubleshooting }
         )
         if (troubleshooting) {
-            LauncherRow(
+            if (!roleIgnored) LauncherRow(
                 label = stringResource(R.string.launcher_settings_home_choice),
                 icon = Icons.Default.Home,
                 value = stringResource(if (setup.isDefaultHome) R.string.launcher_settings_nuvio else R.string.launcher_settings_other),
