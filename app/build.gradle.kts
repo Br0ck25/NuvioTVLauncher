@@ -139,7 +139,11 @@ val requiredReleaseKeys = listOf(
     "LASTFM_SECRET",
     "DEBUG_REPORT_DISCORD_WEBHOOK",
     "NUVIO_SUPABASE_URL",
-    "NUVIO_SUPABASE_ANON_KEY"
+    "NUVIO_SUPABASE_ANON_KEY",
+    // Drive sync is what broke between .4.2 and .4.5: the keys were missing from the build and
+    // nothing refused to publish. They are required now.
+    "GOOGLE_DRIVE_CLIENT_ID",
+    "GOOGLE_DRIVE_CLIENT_SECRET"
 )
 
 fun missingReleaseKeys(): List<String> = requiredReleaseKeys.filter { name ->

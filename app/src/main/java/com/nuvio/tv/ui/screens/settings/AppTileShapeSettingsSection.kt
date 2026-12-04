@@ -58,7 +58,7 @@ private fun AppTileShape.label(): String = stringResource(
 )
 
 /**
- * Launcher: the "App tile shape" card in Settings -> Appearance (next to the icon pack). Own file, like
+ * Launcher: the "App tiles" card (shape, icon background, wallpaper) in Settings -> Appearance (next to the icon pack). Own file, like
  * [IconPackSettingsSection]; ThemeSettingsScreen makes the one call.
  */
 @Composable
@@ -78,6 +78,7 @@ fun AppTileShapeSettingsSection() {
             value = current.label(),
             onClick = { showDialog = true }
         )
+        AppsRowBackdropOptions()
     }
 
     if (showDialog) {
@@ -88,7 +89,8 @@ fun AppTileShapeSettingsSection() {
             title = stringResource(R.string.appearance_app_tile_shape_dialog_title),
             subtitle = stringResource(R.string.appearance_app_tile_shape_dialog_subtitle),
             width = 520.dp,
-            suppressFirstKeyUp = false
+            suppressFirstKeyUp = false,
+            scrollContent = true
         ) {
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
                 AppTileShape.values().forEach { option ->

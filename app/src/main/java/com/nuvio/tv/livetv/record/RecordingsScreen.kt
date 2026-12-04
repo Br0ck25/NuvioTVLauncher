@@ -303,11 +303,9 @@ fun RecordingsScreen(
     val moving by viewModel.move.collectAsStateWithLifecycle()
     val combining by viewModel.combineProgress.collectAsStateWithLifecycle()
     val playNow: (LiveTvRecording) -> Unit = { rec ->
-        // Nothing saved yet (it's still connecting): say so instead of an error.
-        if (rec.durationSec <= 0) LiveTvNotice.show(
-            "\"${rec.title}\" hasn't recorded anything yet" + (rec.problem?.let { ": $it" } ?: ". Give it a few seconds.")
-        )
-        else onPlay(viewModel.playUrl(rec), rec.title, posters[rec.id], rec.id, false)
+        // Nothing playable yet: the player's own answer explains why (and what to do), rather
+        // than a second message that contradicts it.
+        onPlay(viewModel.playUrl(rec), rec.title, posters[rec.id], rec.id, false)
     }
     // Which item gets the highlight first: the top of the first section that has anything.
     val firstNowId = now.firstOrNull()?.id
@@ -630,7 +628,8 @@ fun RecordingsScreen(
             if (!rec.isRecording && rec.status != RecordingStatus.FAILED) {
                 if (viewModel.isWatched(rec)) add(stringResource(R.string.iptv_rec_mark_unwatched) to { menuFor = null; viewModel.markUnwatched(listOf(rec)); resumeTick++ })
                 else add(stringResource(R.string.iptv_rec_mark_watched) to { menuFor = null; viewModel.markWatched(listOf(rec)); resumeTick++ })
-                add(stringResource(R.string.iptv_rec_combine) to { menuFor = null; combineFor = rec })
+                // A recording that finished is already joined into its one file.
+                if (rec.joinedFile == null) add(stringResource(R.string.iptv_rec_combine) to { menuFor = null; combineFor = rec })
                 if (RecordingStorage.choices(recContext).size > 1) add(stringResource(R.string.iptv_rec_move_to) to { menuFor = null; movePick = listOf(rec) })
             }
             add(stringResource(R.string.iptv_rec_information) to { menuFor = null; infoFor = rec })

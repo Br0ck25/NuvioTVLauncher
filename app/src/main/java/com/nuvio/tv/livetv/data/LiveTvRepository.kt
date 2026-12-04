@@ -200,8 +200,11 @@ class LiveTvRepository @Inject constructor(
             // Checking for playlist / guide updates uses the network and a lot of processing,
             // so when this starts with the app it waits a little, out of Nuvio's way.
             if (updateCheckDelayMs > 0) delay(updateCheckDelayMs)
-            refreshStale()
+            // A failed first check must not stop the checks below (the app can run for weeks as Home).
+            runCatching { refreshStale() }.onFailure { Log.w(TAG, "Start-up update check failed", it) }
             firstCheckDone = true
+            // The box waking from standby: check straight away (the timer doesn't run while it sleeps).
+            registerWakeCheck()
             // Then keep checking while the app stays open. TV boxes keep the app running for
             // days (Home only sends it to the background), and the check used to happen only
             // when the app started: the guide ran out after a day or two and never refreshed
@@ -211,6 +214,26 @@ class LiveTvRepository @Inject constructor(
                 runCatching { refreshStale() }.onFailure { Log.w(TAG, "Update check failed", it) }
             }
         }
+    }
+
+    private var wakeReceiver: android.content.BroadcastReceiver? = null
+
+    /** Screen on (the box woke from standby): the same check as opening Live TV. */
+    private fun registerWakeCheck() {
+        if (wakeReceiver != null) return
+        val receiver = object : android.content.BroadcastReceiver() {
+            override fun onReceive(c: Context?, intent: android.content.Intent?) {
+                refreshIfStale()
+            }
+        }
+        runCatching {
+            androidx.core.content.ContextCompat.registerReceiver(
+                context, receiver,
+                android.content.IntentFilter(android.content.Intent.ACTION_SCREEN_ON),
+                androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED
+            )
+            wakeReceiver = receiver
+        }.onFailure { Log.w(TAG, "Couldn't watch for the screen waking", it) }
     }
 
     /** Opening Live TV: update anything past its update time (the playlist or guide interval). */

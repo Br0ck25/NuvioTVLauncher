@@ -159,6 +159,8 @@ private fun OverlayModeContent(
     var futurePrompt by remember { mutableStateOf<Pair<LiveChannel, EpgProgram>?>(null) }
     // Holding OK on a channel or a show: Record / Record series, as in the guide.
     var recordMenu by remember { mutableStateOf<Pair<LiveChannel, EpgProgram>?>(null) }
+    // Launcher: "Channel info" from that menu (OverlayChannelInfo.kt).
+    var infoMenu by remember { mutableStateOf<Pair<LiveChannel, EpgProgram>?>(null) }
     val recordingsList by viewModel.recordings.collectAsStateWithLifecycle()
     val schedulesList by viewModel.schedules.collectAsStateWithLifecycle()
     val seriesList by viewModel.seriesRules.collectAsStateWithLifecycle()
@@ -197,7 +199,7 @@ private fun OverlayModeContent(
     // Closes itself after a while without a key press.
     LaunchedEffect(activity) {
         delay(15_000)
-        if (futurePrompt == null && recordMenu == null) onClose()
+        if (futurePrompt == null && recordMenu == null && infoMenu == null) onClose()
     }
 
     val focusedChannel = channels.getOrNull(chIndex)
@@ -464,7 +466,7 @@ private fun OverlayModeContent(
                     LiveText(it, size = osp(13f), color = Color.White.copy(alpha = 0.75f))
                 }
                 Spacer(Modifier.height(8.dp))
-                ScrollingDescription(about.description.orEmpty(), size = osp(13f), color = Color.White.copy(alpha = 0.85f), maxLines = 6)
+                ExpandingDescription(about.description.orEmpty(), size = osp(13f), color = Color.White.copy(alpha = 0.85f), minLines = 3, maxLines = 14)
             }
         }
         rememberShowDetails(cardChannelKey, card)?.takeIf { cardFits }?.let { p ->
@@ -493,7 +495,7 @@ private fun OverlayModeContent(
                 }
                 p.description?.let {
                     Spacer(Modifier.height(8.dp))
-                    ScrollingDescription(it, color = NuvioTheme.colors.TextSecondary, size = osp(14f), maxLines = 4)
+                    ExpandingDescription(it, color = NuvioTheme.colors.TextSecondary, size = osp(14f), minLines = 4, maxLines = 14)
                 }
             }
         }
@@ -562,13 +564,18 @@ private fun OverlayModeContent(
             )
             Spacer(Modifier.height(14.dp))
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                if (recordLabel != null) MenuItem(recordLabel, Modifier.focusRequester(first)) {
+                MenuItem(stringResource(R.string.iptv_overlay_channel_info), Modifier.focusRequester(first)) {
+                    infoMenu = recordMenu
+                    recordMenu = null
+                    activity++
+                }
+                if (recordLabel != null) MenuItem(recordLabel) {
                     val msg = if (onNow && recordingNow) viewModel.toggleRecording(ch) else viewModel.toggleScheduled(ch, p)
                     com.nuvio.tv.livetv.record.LiveTvNotice.show(msg)
                     recordMenu = null
                     activity++
                 }
-                if (seriesLabel != null) MenuItem(seriesLabel, if (recordLabel == null) Modifier.focusRequester(first) else Modifier) {
+                if (seriesLabel != null) MenuItem(seriesLabel) {
                     com.nuvio.tv.livetv.record.LiveTvNotice.show(viewModel.toggleSeries(ch, p))
                     recordMenu = null
                     activity++
@@ -578,7 +585,7 @@ private fun OverlayModeContent(
                     recordMenu = null
                     activity++
                 }
-                MenuItem(stringResource(R.string.action_close), if (recordLabel == null && seriesLabel == null) Modifier.focusRequester(first) else Modifier) {
+                MenuItem(stringResource(R.string.action_close)) {
                     recordMenu = null
                     activity++
                 }
@@ -586,8 +593,11 @@ private fun OverlayModeContent(
         }
         LaunchedEffect(Unit) { delay(60); runCatching { first.requestFocus() } }
     }
-    LaunchedEffect(recordMenu) {
-        if (recordMenu == null) { delay(60); runCatching { focus.requestFocus() } }
+    LaunchedEffect(recordMenu, infoMenu) {
+        if (recordMenu == null && infoMenu == null) { delay(60); runCatching { focus.requestFocus() } }
+    }
+    infoMenu?.let { (ch, p) ->
+        OverlayChannelInfoDialog(ch, p, now, use24h) { infoMenu = null; activity++ }
     }
 }
 
