@@ -13,7 +13,7 @@ import java.io.File
 
 /**
  * Launcher: settings for what fills the background of Home while an app on the Apps row has the highlight.
- *  - "Show icon background": the app's own artwork, blurred (on by default). Low-resolution icons can look poor this way.
+ *  - "Show icon background": the app's own artwork, blurred (off by default: app artwork is small, and looks poor stretched to the screen).
  *  - A wallpaper of the user's own, picked from a file manager, shown instead of the artwork for every app.
  * Fork file; AppsRowBackdrop reads it and the tile shape dialog edits it.
  */
@@ -23,7 +23,7 @@ object AppsRowBackdropStore {
     private const val KEY_WALLPAPER = "wallpaper_file"
     private const val WALLPAPER_MAX_PX = 1920
 
-    private val _showIcon = MutableStateFlow(true)
+    private val _showIcon = MutableStateFlow(false)
     val showIcon: StateFlow<Boolean> = _showIcon.asStateFlow()
 
     /** Name of the wallpaper file in the app's files dir, or null for none. */
@@ -38,7 +38,7 @@ object AppsRowBackdropStore {
         synchronized(this) {
             if (loaded) return
             val prefs = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            _showIcon.value = prefs.getBoolean(KEY_SHOW_ICON, true)
+            _showIcon.value = prefs.getBoolean(KEY_SHOW_ICON, false)
             _wallpaper.value = prefs.getString(KEY_WALLPAPER, null)?.takeIf { File(context.applicationContext.filesDir, it).exists() }
             loaded = true
         }

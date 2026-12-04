@@ -1,18 +1,9 @@
 package com.nuvio.tv.ui.screens.settings
 
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
-import com.nuvio.tv.R
 import com.nuvio.tv.core.apps.IconPackInfo
 import com.nuvio.tv.core.apps.IconPackManager
 import com.nuvio.tv.core.apps.InstalledAppsRepository
@@ -63,46 +54,5 @@ class IconPackSettingsViewModel @Inject constructor(
             val packs = runCatching { iconPackManager.getInstalledIconPacks() }.getOrDefault(emptyList())
             _uiState.update { it.copy(installedIconPacks = packs, isLoadingIconPacks = false) }
         }
-    }
-}
-
-/** The "Icon pack" card and its picker dialog. */
-@Composable
-fun IconPackSettingsSection(viewModel: IconPackSettingsViewModel = hiltViewModel()) {
-    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    var showIconPackDialog by remember { mutableStateOf(false) }
-
-    SettingsGroupCard(
-        modifier = Modifier.fillMaxWidth(),
-        title = stringResource(R.string.appearance_icon_pack_title),
-        subtitle = stringResource(R.string.appearance_icon_pack_subtitle)
-    ) {
-        val currentPackName = remember(uiState.selectedIconPackPackage, uiState.installedIconPacks) {
-            uiState.selectedIconPackPackage?.let { selected ->
-                uiState.installedIconPacks.firstOrNull { it.packageName == selected }?.name ?: selected
-            }
-        }
-        SettingsActionRow(
-            title = stringResource(R.string.appearance_icon_pack_row_title),
-            subtitle = stringResource(R.string.appearance_icon_pack_row_subtitle),
-            value = currentPackName ?: stringResource(R.string.appearance_icon_pack_system_default),
-            onClick = {
-                viewModel.refresh()
-                showIconPackDialog = true
-            }
-        )
-    }
-
-    if (showIconPackDialog) {
-        IconPackPickerDialog(
-            installedPacks = uiState.installedIconPacks,
-            selectedPackage = uiState.selectedIconPackPackage,
-            isLoading = uiState.isLoadingIconPacks,
-            onSelect = { pkg ->
-                viewModel.select(pkg)
-                showIconPackDialog = false
-            },
-            onDismiss = { showIconPackDialog = false }
-        )
     }
 }

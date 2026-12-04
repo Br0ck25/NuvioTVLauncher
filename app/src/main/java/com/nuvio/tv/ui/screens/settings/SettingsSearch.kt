@@ -315,7 +315,7 @@ private fun categoryKeywords(category: SettingsCategory): String = when (categor
     SettingsCategory.PLAYBACK -> "playback player video audio subtitles buffer network"
     SettingsCategory.LIVE_TV -> "live tv playlists m3u xtream guide epg recordings"
     SettingsCategory.ON_DEMAND -> "on demand vod movies series"
-    SettingsCategory.DEFAULT_LAUNCHER -> "default launcher home screen home button override accessibility setup phone adb"
+    SettingsCategory.DEFAULT_LAUNCHER -> "launcher default launcher home screen home button override accessibility setup phone adb apps row app tiles tile style pill circle app names app background wallpaper icon pack now playing"
     SettingsCategory.REMOTE_BUTTONS -> "remote buttons button mapper keys shortcuts"
     SettingsCategory.SPORTS -> "sports teams leagues games"
     SettingsCategory.YOUTUBE -> "onetube youtube account playback history"

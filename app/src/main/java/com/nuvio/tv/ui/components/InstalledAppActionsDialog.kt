@@ -2,6 +2,18 @@
 
 package com.nuvio.tv.ui.components
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Apps
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Image
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.OpenWith
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.PushPin
+import androidx.compose.material.icons.filled.Restore
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -25,11 +37,9 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Button
 import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
-import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.apps.InstalledApp
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -69,7 +79,8 @@ fun InstalledAppActionsDialog(
     }
     // The app's own menu look (NuvioDialog, like a poster's options). It also ignores the select key
     // that is still down from the long-press, so letting go doesn't pick the first option.
-    NuvioDialog(onDismiss = onDismiss, title = app.label, width = 420.dp) {
+    NuvioDialog(onDismiss = onDismiss, title = "", width = 420.dp) {
+        LauncherPanelHeader(title = app.label, overline = stringResource(R.string.app_menu_overline))
         // Up to nine buttons: more than fits under the title on a TV, so the list takes what room the dialog has
         // and scrolls (focus carries it) instead of cutting the last buttons off.
         Column(
@@ -86,51 +97,35 @@ fun InstalledAppActionsDialog(
             },
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
         ) {
-            AppMenuButton(stringResource(R.string.app_action_open), onClick = { onDismiss(); onOpen() }, modifier = Modifier.focusRequester(first))
-            AppMenuButton(stringResource(R.string.app_action_move), enabled = canMove, onClick = { onDismiss(); onMove() })
-            AppMenuButton(stringResource(R.string.app_action_rename), onClick = { renaming = true })
+            LauncherRow(stringResource(R.string.app_action_open), icon = Icons.Default.PlayArrow, onClick = { onDismiss(); onOpen() }, modifier = Modifier.focusRequester(first))
+            LauncherRow(stringResource(R.string.app_action_move), icon = Icons.Default.OpenWith, enabled = canMove, onClick = { onDismiss(); onMove() })
+            LauncherRow(stringResource(R.string.app_action_rename), icon = Icons.Default.Edit, onClick = { renaming = true })
             if (iconChooser != null) {
-                AppMenuButton(stringResource(R.string.app_action_change_icon), onClick = { choosingIcon = true })
+                LauncherRow(stringResource(R.string.app_action_change_icon), icon = Icons.Default.Image, chevron = true, onClick = { choosingIcon = true })
             }
             if (onSetHidden != null) {
-                AppMenuButton(
+                LauncherRow(
                     stringResource(if (app.hidden) R.string.app_action_show_on_home else R.string.app_action_hide_from_home),
+                    icon = if (app.hidden) Icons.Default.Visibility else Icons.Default.VisibilityOff,
                     onClick = { onDismiss(); onSetHidden(!app.hidden) }
                 )
             }
             if (onSetHiddenOnPage != null) {
-                AppMenuButton(
+                LauncherRow(
                     stringResource(if (app.hiddenOnPage) R.string.app_action_show_on_page else R.string.app_action_hide_from_page),
+                    icon = Icons.Default.Apps,
                     onClick = { onDismiss(); onSetHiddenOnPage(!app.hiddenOnPage) }
                 )
             }
             if (onSetPinned != null) {
-                AppMenuButton(
+                LauncherRow(
                     stringResource(if (app.pinned) R.string.app_action_unpin_from_menu else R.string.app_action_pin_to_menu),
+                    icon = Icons.Default.PushPin,
                     onClick = { onDismiss(); onSetPinned(!app.pinned) }
                 )
             }
-            AppMenuButton(stringResource(R.string.app_action_info), onClick = { onDismiss(); onAppInfo() })
-            AppMenuButton(stringResource(R.string.self_setup_close), onClick = onDismiss)
+            LauncherRow(stringResource(R.string.app_action_info), icon = Icons.Default.Info, onClick = { onDismiss(); onAppInfo() })
         }
-    }
-}
-
-/** A button as the app's other option menus draw them (a poster's options, for one). */
-@Composable
-private fun AppMenuButton(
-    text: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    enabled: Boolean = true
-) {
-    Button(
-        onClick = onClick,
-        enabled = enabled,
-        modifier = modifier.fillMaxWidth(),
-        colors = appMenuButtonColors()
-    ) {
-        Text(text)
     }
 }
 
@@ -163,8 +158,7 @@ private fun RenameDialog(app: InstalledApp, onSave: (String?) -> Unit, onDismiss
                 .background(NuvioTheme.colors.BackgroundCard)
                 .padding(14.dp)
         )
-        AppMenuButton(stringResource(R.string.app_rename_save), onClick = { onSave(text); onDismiss() })
-        AppMenuButton(stringResource(R.string.app_rename_reset), onClick = { onSave(null); onDismiss() })
-        AppMenuButton(stringResource(R.string.self_setup_close), onClick = onDismiss)
+        LauncherRow(stringResource(R.string.app_rename_save), icon = Icons.Default.Check, onClick = { onSave(text); onDismiss() })
+        LauncherRow(stringResource(R.string.app_rename_reset), icon = Icons.Default.Restore, onClick = { onSave(null); onDismiss() })
     }
 }

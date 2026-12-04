@@ -236,7 +236,6 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
                     )
                 }
             }
-            item(key = "now_playing") { com.nuvio.tv.launcher.NowPlayingSettingsGroup() } // Launcher
             item(key = "look") {
                 SettingsGroupCard(title = "How the Menu Looks") {
                     SettingsToggleRow(

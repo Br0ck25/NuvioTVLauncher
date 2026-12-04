@@ -25,8 +25,6 @@ import com.nuvio.tv.core.media.NowPlaying
 import com.nuvio.tv.core.media.NowPlayingSource
 import com.nuvio.tv.livetv.calendar.SideMenuPages
 import com.nuvio.tv.ui.components.SidebarFade
-import com.nuvio.tv.ui.screens.settings.SettingsGroupCard
-import com.nuvio.tv.ui.screens.settings.SettingsToggleRow
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
@@ -250,31 +248,3 @@ fun rememberPinnedPages(): PinnedPages {
     return remember(pinned, names) { PinnedPages(pinned, names, repo, context.applicationContext) }
 }
 
-/** Menu & Features → Now Playing. */
-@Composable
-fun NowPlayingSettingsGroup() {
-    val context = LocalContext.current
-    val inMenu by remember { LauncherNowPlayingSettings.playingAppInMenu(context) }.collectAsState()
-    val card by remember { LauncherNowPlayingSettings.cardOnHome(context) }.collectAsState()
-    val dots by remember { LauncherNowPlayingSettings.playingDots(context) }.collectAsState()
-    SettingsGroupCard(title = "Now Playing") {
-        SettingsToggleRow(
-            title = "Now Playing on Home",
-            subtitle = "What's playing, with play/pause and next, in Home's top bar beside Notifications.",
-            checked = card,
-            onToggle = { LauncherNowPlayingSettings.setCardOnHome(context, !card) }
-        )
-        SettingsToggleRow(
-            title = "Playing Dots",
-            subtitle = "A small dot in the side menu on whatever is playing: an app, Music or OneTube.",
-            checked = dots,
-            onToggle = { LauncherNowPlayingSettings.setPlayingDots(context, !dots) }
-        )
-        SettingsToggleRow(
-            title = "Playing App Shows in the Menu",
-            subtitle = "If an app is playing audio in the background, it appears in the side menu and disappears when it isn't active.",
-            checked = inMenu,
-            onToggle = { LauncherNowPlayingSettings.setPlayingAppInMenu(context, !inMenu) }
-        )
-    }
-}

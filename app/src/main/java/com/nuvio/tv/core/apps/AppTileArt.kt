@@ -14,22 +14,42 @@ import android.os.Build
  * the icon fills the whole shape, with no card colour showing around it.
  *  - An adaptive icon is drawn full-bleed (its background layer and foreground, without the system's own mask),
  *    so the tile shape is the only mask.
- *  - Any other icon whose corners are solid already fills the shape and is used as it is.
- *  - An icon with transparent corners (a logo or glyph) is centred on a dark backdrop taken from its own colours.
+ *  - Any other square icon whose corners are solid already fills the shape and is used as it is.
+ *  - Anything else (a logo with transparent corners, a wide banner from an icon pack) is fitted whole on a dark
+ *    backdrop taken from its own colours: inside the circle for round tiles, so nothing is cut off.
  * Fork file; InstalledAppsRepository.image() calls it, and only for the square shapes.
  */
 object AppTileArt {
     private const val SIZE = 192
 
-    /** [source] as tile art. Always a square bitmap. */
-    fun prepare(source: Bitmap): Bitmap {
-        val square = centreSquare(source)
-        if (cornersSolid(square)) return Bitmap.createScaledBitmap(square, SIZE, SIZE, true)
+    /**
+     * [source] as tile art: a square bitmap. A square icon whose corners are solid already fills the shape and is used as
+     * it is. Anything else (a logo with transparent corners, or a wide picture such as an icon pack's banner) is shown
+     * WHOLE on a dark backdrop from its own colours: fitted inside the circle for [round] tiles (circle, pill), inside
+     * an inset square for the others. Never cropped, so a wide logo keeps its sides.
+     */
+    fun prepare(source: Bitmap, round: Boolean = false): Bitmap {
+        val w = source.width.toFloat()
+        val h = source.height.toFloat()
+        if (kotlin.math.abs(w - h) <= maxOf(w, h) * 0.04f && cornersSolid(source)) {
+            return Bitmap.createScaledBitmap(source, SIZE, SIZE, true)
+        }
         val out = Bitmap.createBitmap(SIZE, SIZE, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(out)
-        canvas.drawColor(backdropFor(square))
-        val inset = SIZE * 0.17f
-        canvas.drawBitmap(square, null, RectF(inset, inset, SIZE - inset, SIZE - inset), Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG))
+        canvas.drawColor(backdropFor(source))
+        val aspect = w / h
+        val (fitW, fitH) = if (round) {
+            // The largest rectangle of this aspect inside a circle a little smaller than the tile.
+            val diameter = SIZE * 0.90f
+            val width = diameter * aspect / kotlin.math.sqrt(1f + aspect * aspect)
+            width to width / aspect
+        } else {
+            val box = SIZE * 0.66f
+            if (aspect >= 1f) box to box / aspect else box * aspect to box
+        }
+        val left = (SIZE - fitW) / 2f
+        val top = (SIZE - fitH) / 2f
+        canvas.drawBitmap(source, null, RectF(left, top, left + fitW, top + fitH), Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG))
         return out
     }
 
@@ -45,12 +65,6 @@ object AppTileArt {
             layer.draw(canvas)
         }
         return out
-    }
-
-    private fun centreSquare(b: Bitmap): Bitmap {
-        if (b.width == b.height) return b
-        val side = minOf(b.width, b.height)
-        return Bitmap.createBitmap(b, (b.width - side) / 2, (b.height - side) / 2, side, side)
     }
 
     /** True when the four corners are (almost) opaque, so the icon already fills its square. */

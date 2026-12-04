@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableStateOf
@@ -27,13 +28,15 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.core.apps.AppsRowBackdropStore
 import com.nuvio.tv.core.apps.InstalledApp
+import com.nuvio.tv.livetv.ui.guideBackdrop
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /**
- * Launcher: while an app on the Home Apps row has the highlight, its artwork fills the background of Home,
- * softly blurred and dimmed, and fades away again when the highlight leaves the row.
+ * Launcher: while an app on the Home Apps row has the highlight, Home's background changes: a soft glow in the theme's
+ * colours (the default), the app's own artwork blurred and dimmed, or the user's wallpaper. It fades away again
+ * when the highlight leaves the row.
  * Fork file. The two Apps-row tiles call [reportAppsRowFocus]; HomeScreen makes one call to [AppsRowBackdrop],
  * placed behind the rows.
  */
@@ -74,18 +77,27 @@ fun AppsRowBackdrop(coverHero: Boolean = false): Boolean {
     val wallpaper by produceState<Bitmap?>(initialValue = null, wallpaperName) {
         value = wallpaperName?.let { AppsRowBackdropStore.loadWallpaper(context, it) }
     }
-    // Nothing to show (icon background off and no wallpaper): leave Home as it is.
-    if (!showIcon && wallpaperName == null) return false
     val focus by AppsRowFocus.current.collectAsState()
-    // Keep showing the last app while the picture fades out.
+    // Keep showing the last app while the picture fades out. Switch to another app's artwork only once the highlight
+    // has rested on it: scrolling along the row used to load and fade in a picture for every app passed on the way.
     var shown by remember { mutableStateOf<AppsRowFocus.Focus?>(null) }
-    if (focus != null && focus?.app?.packageName != shown?.app?.packageName) shown = focus
+    LaunchedEffect(focus?.app?.packageName) {
+        val next = focus ?: return@LaunchedEffect
+        if (shown != null) kotlinx.coroutines.delay(250)
+        shown = next
+    }
     val alpha by animateFloatAsState(
         targetValue = if (focus != null) 1f else 0f,
         animationSpec = tween(durationMillis = 450),
         label = "appsRowBackdrop"
     )
     val active = focus != null
+    if (!showIcon && wallpaperName == null) {
+        // Neither the app's artwork nor a wallpaper: the Live TV guide's soft glow in the theme's colours, instead of
+        // leaving the last show's picture behind the apps. Drawn once at half size and copied, so it costs nothing to fade.
+        if (alpha > 0.01f) Box(Modifier.fillMaxSize().alpha(alpha).guideBackdrop("auto"))
+        return active
+    }
     val current = shown ?: return active
     if (alpha <= 0.01f) return active
     val bitmap by produceState<Bitmap?>(initialValue = null, current.app.packageName, current.app.iconKey) {

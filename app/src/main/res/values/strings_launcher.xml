@@ -39,7 +39,6 @@
 <string name="app_menu_icon_system">System icon (ignore the icon pack)</string>
 <string name="app_menu_icon_custom">Choose an image from a file manager</string>
 <string name="app_menu_icon_custom_failed">That file could not be used as an icon. Pick a PNG, JPG or WebP image.</string>
-<string name="app_menu_icon_no_file_manager">No file manager was found on this TV. Install one, or use an icon pack.</string>
     
 <string name="app_menu_no_icon_packs">No icon packs installed on this device.</string>
     
@@ -61,7 +60,6 @@
     
 <string name="appearance_icon_pack_system_default_subtitle">Use each app\'s own TV banner or icon</string>
     
-<string name="apps_default_launcher_active">Default Launcher Active</string>
     
 <string name="apps_empty">No other apps found on this device.</string>
     
@@ -70,11 +68,8 @@
         <item quantity="other">%1$d apps are hidden here. Find them under the gear on Home → Apps.</item>
     </plurals>
     
-<string name="apps_home_override">Home Button Override (Accessibility)</string>
     
-<string name="apps_home_override_active">Home Button Override Active (Accessibility)</string>
     
-<string name="apps_home_override_pending">Home override authorized — inactive</string>
     
 <string name="apps_title">Apps</string>
     
@@ -110,11 +105,9 @@
     
 <string name="button_mapper_title">Button Mapper</string>
     
-<string name="home_drawer_android_settings">Android settings</string>
     
 <string name="home_drawer_nuvio_settings">Launcher settings</string>
     
-<string name="home_drawer_title">Settings</string>
     
 <string name="notification_access_prompt">Notification access is required in order to:\n• Display the notifications panel\n• Display the apps notifications counter</string>
     
@@ -161,41 +154,28 @@
     
 <string name="self_setup_unavailable_build">Phone setup isn\'t part of this version of the app. Use the buttons above, or run the commands from a computer with ADB.</string>
     
-<string name="self_setup_unavailable_old">Phone setup needs Wireless debugging, which arrived with Android 11. This TV runs Android %1$s, so it can\'t do this. Use the buttons above (Make this the Home app, Home button override), or run the commands from a computer with ADB.</string>
     
     
     
-<string name="settings_default_launcher">Default launcher</string>
+<string name="settings_default_launcher">Launcher</string>
     
-<string name="settings_default_launcher_subtitle">Use Nuvio as your TV\'s Home screen, so the Home button opens it.</string>
     
-<string name="settings_home_override_subtitle">Optional fallback for TVs that block default Home apps. This is separate from the default Home role and is not needed when native Home selection works.</string>
     
-<string name="settings_home_role_not_selected">Nuvio is not the selected Home app. If the dialog was dismissed, suppressed, or unsupported, try System Home settings below. Some TVs do not allow changing the Home app.</string>
     
-<string name="settings_home_settings_unavailable">This TV could not open Home settings. The accessibility override below is an optional workaround.</string>
     
-<string name="settings_keep_override_subtitle">Nuvio re-enables its accessibility service if the TV turns it off, after boot and after updates.</string>
     
-<string name="settings_keep_override_title">Keep Home button override on</string>
     
-<string name="settings_make_home_app">Make Nuvio the Home app</string>
     
-<string name="settings_make_home_app_subtitle">Show Android’s Home-app selection dialog. Select Nuvio and confirm the default using your remote.</string>
     
 <string name="settings_open_home_settings">System Home settings</string>
     
-<string name="settings_open_home_settings_subtitle">Alternative setup if the Home-app dialog does not appear or the request was denied.</string>
     
 <string name="settings_remote_buttons">Remote &amp; Buttons</string>
     
 <string name="settings_remote_buttons_subtitle">Customize remote buttons, Home actions, and app shortcuts in Nuvio and globally.</string>
     
-<string name="settings_self_setup_done_subtitle">Setup complete. Tap to run it again.</string>
     
-<string name="settings_self_setup_subtitle">Set up with your phone in about two minutes: Home opens Nuvio, and it starts faster.</string>
     
-<string name="settings_self_setup_title">Set up without a computer</string>
     
 <string name="setup_done_body">Press Home any time to open Nuvio.</string>
     
@@ -271,20 +251,11 @@
     
     <string name="layout_pill_shows_profile">Floating Pill Shows Profile</string>
     <string name="layout_pill_shows_profile_sub">Show your profile picture and name in the floating pill instead of the page name, on Home only (other pages show no pill, so it never covers a title). It needs more than one profile.</string>
-    <string name="appearance_app_tile_shape_title">App tiles</string>
-    <string name="appearance_app_tile_shape_subtitle">Shape, icon background and wallpaper for the apps on your Home screen and Apps page</string>
-    <string name="appearance_app_tile_shape_row_title">Tile shape</string>
-    <string name="appearance_app_tile_shape_row_subtitle">Banner, rounded square, circle or square</string>
-    <string name="appearance_app_tile_shape_dialog_title">Select tile shape</string>
-    <string name="appearance_app_tile_shape_dialog_subtitle">Square shapes show each app\'s icon instead of its banner</string>
     <string name="appearance_app_tile_shape_banner">Banner</string>
     <string name="appearance_app_tile_shape_rounded_square">Rounded square</string>
     <string name="appearance_app_tile_shape_circle">Circle</string>
     <string name="appearance_app_tile_shape_square">Square</string>
-    <string name="appearance_icon_pack_title">Icon pack</string>
-    <string name="appearance_icon_pack_subtitle">Choose an icon pack for the apps on your Home screen and Apps page</string>
     <string name="appearance_icon_pack_row_title">Icon pack</string>
-    <string name="appearance_icon_pack_row_subtitle">Use an Android TV or Projectivy icon pack for your apps</string>
     <string name="launcher_accessibility_service_description">Allows Nuvio to detect the Home button and act as your default launcher.</string>
     <string name="licenses_attributions_nuvio_one_title">Nuvio One</string>
     <string name="iptv_gear_manual_zoom">Manual zoom</string>
@@ -296,13 +267,7 @@
     <string name="quick_settings_audio_output">Audio output</string>
     <string name="quick_settings_accessibility">Accessibility</string>
     <string name="licenses_attributions_nuvio_one_body">This app is a fork of Nuvio One by zoga2o3 (GPL-3.0): OneTube, Music, the Live TV guide, Sports hub and the sync and sports data services all come from it. Not affiliated with or endorsed by Nuvio One.</string>
-    <string name="apps_row_icon_background_title">Show icon background</string>
-    <string name="apps_row_icon_background_subtitle">Fill Home with the highlighted app\u2019s artwork. Turn off if your icons are low resolution</string>
     <string name="apps_row_wallpaper_title">Apps row wallpaper</string>
-    <string name="apps_row_wallpaper_subtitle">Show your own picture behind Home while an app is highlighted</string>
-    <string name="apps_row_wallpaper_set">Custom</string>
-    <string name="apps_row_wallpaper_none">None</string>
-    <string name="apps_row_wallpaper_remove">Remove wallpaper</string>
     <string name="picture_browser_subtitle">Pictures on this device and any USB drive. Pick one with the remote</string>
     <string name="picture_browser_asking">Allow Nuvio to read your pictures to choose one…</string>
     <string name="picture_browser_denied">Nuvio needs permission to read pictures on this device.</string>
@@ -323,4 +288,40 @@
         <item quantity="one">%1$d hour</item>
         <item quantity="other">%1$d hours</item>
     </plurals>
+
+<string name="launcher_settings_overline">Home screen</string>
+<string name="launcher_settings_section_home">Home button</string>
+<string name="launcher_settings_home_button">Home button</string>
+<string name="launcher_settings_home_works">Opens Nuvio</string>
+<string name="launcher_settings_home_not_set">Not set up</string>
+<string name="launcher_settings_phone_setup">Set up with your phone</string>
+<string name="launcher_settings_section_apps">Apps row</string>
+<string name="launcher_settings_tile_style">Tile style</string>
+<string name="launcher_settings_tile_pill">Pill</string>
+<string name="launcher_settings_app_names">App names</string>
+<string name="launcher_settings_names_focused">When focused</string>
+<string name="launcher_settings_names_always">Always</string>
+<string name="launcher_settings_app_background">App background</string>
+<string name="launcher_settings_background_glow">Glow</string>
+<string name="launcher_settings_background_artwork">App artwork</string>
+<string name="launcher_settings_wallpaper">Wallpaper</string>
+<string name="launcher_settings_change">Change</string>
+<string name="launcher_settings_none">None</string>
+<string name="launcher_settings_section_now_playing">Now playing</string>
+<string name="launcher_settings_now_playing_card">Now Playing on Home</string>
+<string name="launcher_settings_playing_dots">Playing dots</string>
+<string name="launcher_settings_playing_in_menu">Playing app in side menu</string>
+<string name="launcher_settings_section_troubleshooting">Troubleshooting</string>
+<string name="launcher_settings_troubleshooting">Home button tools</string>
+<string name="launcher_settings_show">Show</string>
+<string name="launcher_settings_hide">Hide</string>
+<string name="launcher_settings_home_choice">Android\'s Home app</string>
+<string name="launcher_settings_nuvio">Nuvio</string>
+<string name="launcher_settings_other">Other</string>
+<string name="launcher_settings_override">Home button override</string>
+<string name="launcher_settings_keep_override">Keep override on</string>
+<string name="launcher_settings_on">On</string>
+<string name="launcher_settings_off">Off</string>
+<string name="launcher_settings_starting">Starting</string>
+<string name="app_menu_overline">App</string>
 </resources>

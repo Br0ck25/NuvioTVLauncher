@@ -21,7 +21,7 @@ To check whether a bug is ours or Nuvio One's, build that tag. If the bug is the
 | Launcher strings | `res/values/strings_launcher.xml` (Nuvio One's `strings.xml` is untouched) |
 | Activity hooks (Home/Apps keys, Button Mapper, navigation requests) | `core/launcher/LauncherHost.kt`, `ui/screens/setup/LauncherHostCompose.kt` |
 | Apps row in Modern Home, Home top-right panels, side-menu profile picture | `ui/screens/home/ModernAppsRow.kt`, `ui/screens/home/LauncherHomeOverlays.kt`, `ui/components/LauncherSidebarProfile.kt` |
-| Icon pack picker (Settings → Appearance) | `ui/screens/settings/IconPackSettingsSection.kt`, `IconPackPickerDialog.kt` |
+| Settings → Launcher (Home button, Apps row look, icon pack, Now Playing, troubleshooting) in the panel look | `ui/screens/settings/DefaultLauncherSettingsContent.kt`, `ui/components/LauncherPanel.kt`, `IconPackSettingsSection.kt` (its ViewModel), `IconPackPickerDialog.kt` |
 | Apps row catalog pipeline | `ui/screens/home/HomeViewModelInstalledApps.kt` |
 | Live TV manual zoom (per channel; reuses the movie player's zoom dialog) | `livetv/player/LiveVideoZoomViewModel.kt`; hooks in `LivePictureShape`, `LivePlayerSurface`, the Live TV player screen, the guide and the gear panel |
 | Media-server items in an external player (follow the Player setting; report where it stopped) | `data/mediaserver/ServerExternalPlayback.kt`; hooks: two lines in `StreamScreen` (`routePlayback`, `routeAutoPlay`), one in `StreamScreenViewModel.launchExternalPlayer`, one in `MainActivity` (the external-player result) |
@@ -48,7 +48,6 @@ To check whether a bug is ours or Nuvio One's, build that tag. If the bug is the
 | `HomeViewModel`, `HomeViewModelCatalogPipeline`, `HomeViewModelCatalogUtils`, `HomeUiState`, `CatalogOrderViewModel` | The Apps row is a catalog entry, so it can be reordered and turned off in Reorder Home Catalogs |
 | `NuvioNavHost.kt`, `Screen.kt` | Apps route, settings navigation |
 | `SettingsScreen`, `SettingsCatalog`, `SettingsSearch`, `SideMenuSettingsContent`, `CalendarModels` (`SideMenuPages`) | Default Launcher and Remote Buttons settings, Apps and Settings menu toggles |
-| `ThemeSettingsScreen` | One `IconPackSettingsSection()` call (the card, picker and ViewModel are in `IconPackSettingsSection.kt`) |
 | `LayoutPreferenceDataStore`, `LayoutSettingsViewModel`, `LayoutCardSettings`, `LayoutHomeSettings` | Tile size and "pill shows profile" settings |
 
 ## Our sign-in code (kept as on `dev`)
