@@ -462,6 +462,12 @@ android {
             useLegacyPackaging = true
             // Audio Sync uses the JNI API; these unused native APIs duplicate runtime code.
             excludes += listOf("lib/*/libsherpa-onnx-c-api.so", "lib/*/libsherpa-onnx-cxx-api.so")
+            // TV boxes are all ARM: no x86 copies in any APK, including the all-in-one APK and test builds (the
+            // split list above only names which per-ABI APKs to make; the all-in-one APK still took every ABI).
+            // Kept only when an x86_64 test APK is asked for explicitly (an emulator).
+            if ((findProperty("livetvTestAbi") as String?) != "x86_64") {
+                excludes += listOf("lib/x86/**", "lib/x86_64/**")
+            }
             // Keep one consistent native set across dependencies.
             pickFirsts += listOf(
                 "lib/*/libc++_shared.so",
