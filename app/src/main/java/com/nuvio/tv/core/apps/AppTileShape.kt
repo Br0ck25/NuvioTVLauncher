@@ -89,7 +89,7 @@ object AppTileShapeStore {
 
 /** How big the Home Apps row's tiles are, against the size of the poster rows. */
 enum class AppsRowSize(val key: String, val scale: Float) {
-    SMALL("small", 0.5f),
+    SMALL("small", 0.4f), // half of Medium
     MEDIUM("medium", 0.8f),
     /** The size before there was a setting (the poster rows' size). */
     LARGE("large", 1f);
