@@ -278,7 +278,7 @@
     <string name="layout_pill_shows_profile">Floating Pill Shows Profile</string>
     <string name="layout_pill_shows_profile_sub">Show your profile picture and name in the floating pill instead of the page name, on Home only (other pages show no pill, so it never covers a title). It needs more than one profile.</string>
     <string name="appearance_app_tile_shape_title">App tiles</string>
-    <string name="appearance_app_tile_shape_subtitle">Shape, icon background and wallpaper for the apps on your Home screen and Apps page</string>
+    <string name="appearance_app_tile_shape_subtitle">Shape, icon background and background picture for the apps on your Home screen and Apps page</string>
     <string name="appearance_app_tile_shape_row_title">Tile shape</string>
     <string name="appearance_app_tile_shape_row_subtitle">Banner, rounded square, circle or square</string>
     <string name="appearance_app_tile_shape_dialog_title">Select tile shape</string>
@@ -304,11 +304,11 @@
     <string name="licenses_attributions_nuvio_one_body">This app is a fork of Nuvio One by zoga2o3 (GPL-3.0): OneTube, Music, the Live TV guide, Sports hub and the sync and sports data services all come from it. Not affiliated with or endorsed by Nuvio One.</string>
     <string name="apps_row_icon_background_title">Show icon background</string>
     <string name="apps_row_icon_background_subtitle">Fill Home with the highlighted app\u2019s artwork. Turn off if your icons are low resolution</string>
-    <string name="apps_row_wallpaper_title">Apps row wallpaper</string>
+    <string name="apps_row_wallpaper_title">Apps row background</string>
     <string name="apps_row_wallpaper_subtitle">Show your own picture behind Home while an app is highlighted</string>
     <string name="apps_row_wallpaper_set">Custom</string>
     <string name="apps_row_wallpaper_none">None</string>
-    <string name="apps_row_wallpaper_remove">Remove wallpaper</string>
+    <string name="apps_row_wallpaper_remove">Remove background</string>
     <string name="picture_browser_subtitle">Pictures on this device and any USB drive. Pick one with the remote</string>
     <string name="picture_browser_asking">Allow Nuvio to read your pictures to choose one…</string>
     <string name="picture_browser_denied">Nuvio needs permission to read pictures on this device.</string>
