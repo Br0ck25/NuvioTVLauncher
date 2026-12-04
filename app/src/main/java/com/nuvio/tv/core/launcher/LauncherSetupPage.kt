@@ -1,43 +1,43 @@
 package com.nuvio.tv.core.launcher
 
 /**
- * The page the TV serves to a phone on the same Wi-Fi: a short wizard. It polls the TV's status, so each step moves on
- * by itself as the user flips the switch on the TV; once debugging is on, the whole setup runs at once (Home app,
- * Home button, notifications, background) and the speed-up compile follows quietly. A phone can't run ADB, so the TV
- * runs the commands on itself (see [LocalAdbSetup]). Extra tools and the same commands for a computer sit under
- * "More options".
+ * The page the TV serves to a phone on the same Wi-Fi: a short wizard in the look of the TV's first-run screen. It
+ * polls the TV's status, so each step moves on by itself as the user flips the switch on the TV; once debugging is on,
+ * the whole setup runs at once (Home button, notifications; the background settings and the speed-up compile follow
+ * quietly). A phone can't run ADB, so the TV runs the commands on itself (see [LocalAdbSetup]). "More options" keeps
+ * only what setup doesn't already do, each with a line saying when you'd want it, plus the commands for a computer.
  */
 internal object LauncherSetupPage {
 
-    private data class Tool(val action: DeviceAction, val label: String, val note: String? = null, val confirm: String? = null)
+    private data class Tool(val action: DeviceAction, val label: String, val note: String, val confirm: String? = null)
 
+    /** Something not right, or stopping: useful on any TV. */
     private val tools = listOf(
-        Tool(DeviceAction.CHECK_HOME, "Which launcher is Home now?"),
-        Tool(DeviceAction.ENABLE_OVERRIDE, "Turn on Home button override", "Only if Home still opens the TV's own launcher."),
-        Tool(DeviceAction.ENABLE_NOTIFICATIONS, "Turn on notifications"),
-        Tool(DeviceAction.KEEP_RUNNING, "Keep running in the background", "Run again if recordings stop after a restart."),
-        Tool(DeviceAction.RESTORE_ORIGINAL, "Switch back to the original launcher"),
+        Tool(DeviceAction.CHECK_HOME, "Check the Home button", "Shows which launcher opens when you press Home."),
+        Tool(DeviceAction.RESTORE_ORIGINAL, "Go back to the TV's own launcher", "Home opens the launcher your TV came with again. Do this before uninstalling Nuvio.")
+    )
+
+    /** Only on Google TV, which can keep taking Home back. These switch Google TV's launcher itself off and on. */
+    private val googleTvTools = listOf(
         Tool(
-            DeviceAction.DISABLE_STOCK, "Turn off the TV's own launcher",
-            "Only if the TV keeps going back to Google TV. If the override is ever lost, Home shows a black screen.",
-            confirm = "Turn off the TV's own launcher? If the Home button override stops working, Home shows a black screen until you turn it back on here."
+            DeviceAction.DISABLE_STOCK, "Turn off Google TV's launcher",
+            "Only if Home keeps going back to Google TV. If Nuvio's Home button override is ever lost, Home shows a black screen until you turn it back on here.",
+            confirm = "Turn off Google TV's launcher? If Nuvio's Home button override stops working, Home shows a black screen until you turn it back on from this page."
         ),
         Tool(
-            DeviceAction.UNINSTALL_STOCK, "Remove the TV's own launcher",
-            "Like turning it off, but survives a restart. Riskier.",
-            confirm = "Remove the TV's own launcher for this user? If the Home button override stops working, Home shows a black screen until you turn it back on here."
+            DeviceAction.UNINSTALL_STOCK, "Remove Google TV's launcher",
+            "Like turning it off, but it stays off after a restart (some TVs turn it back on). Riskier for the same reason.",
+            confirm = "Remove Google TV's launcher for this user? If Nuvio's Home button override stops working, Home shows a black screen until you turn it back on from this page."
         ),
-        Tool(DeviceAction.ENABLE_STOCK, "Turn the TV's own launcher back on", "Use this if Home shows a black screen.")
+        Tool(DeviceAction.ENABLE_STOCK, "Turn Google TV's launcher back on", "Undoes both of the above. Use this if Home shows a black screen.")
     )
 
     fun html(appName: String, sections: List<SetupSection>): String {
-        val toolButtons = buildString {
-            tools.forEach { t ->
-                append("<div class=\"tool\"><button class=\"run\" data-action=\"").append(t.action.id).append("\"")
+        fun toolHtml(list: List<Tool>) = buildString {
+            list.forEach { t ->
+                append("<button class=\"tool run\" data-action=\"").append(t.action.id).append("\"")
                 t.confirm?.let { append(" data-confirm=\"").append(esc(it)).append("\"") }
-                append(">").append(esc(t.label)).append("</button>")
-                t.note?.let { append("<span>").append(esc(it)).append("</span>") }
-                append("</div>")
+                append("><b>").append(esc(t.label)).append("</b><span>").append(esc(t.note)).append("</span></button>")
             }
         }
         val reference = buildString {
@@ -53,7 +53,8 @@ internal object LauncherSetupPage {
         }
         return TEMPLATE
             .replace("%%TITLE%%", esc(appName))
-            .replace("%%TOOLS%%", toolButtons)
+            .replace("%%TOOLS%%", toolHtml(tools))
+            .replace("%%GTV_TOOLS%%", toolHtml(googleTvTools))
             .replace("%%REFERENCE%%", reference)
     }
 
@@ -62,97 +63,135 @@ internal object LauncherSetupPage {
     private const val TEMPLATE = """<!doctype html><html><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>%%TITLE%% setup</title>
 <style>
-body{font-family:-apple-system,Roboto,sans-serif;max-width:440px;margin:0 auto;padding:24px 20px 60px;background:#111;color:#eee}
-.small{font-size:13px;color:#888;margin:0 0 4px}h1{font-size:24px;margin:0 0 10px;font-weight:600}
-p{color:#bbb;font-size:16px;line-height:1.45;margin:0 0 14px}.warn{color:#f0b35a;font-size:13px}
-button{width:100%;box-sizing:border-box;font-size:17px;padding:14px;margin:8px 0;border-radius:10px;border:0;background:#2563eb;color:#fff;font-weight:600}
-button.ghost{background:#26262b;color:#ddd;font-weight:500}button:disabled{opacity:.5}
-.wait{display:flex;gap:10px;align-items:center;background:#1c1c21;border-radius:10px;padding:12px 14px;color:#aaa;font-size:15px;margin:12px 0}
-.spin{width:16px;height:16px;border:2px solid #555;border-top-color:#9db7ff;border-radius:50%;animation:s 1s linear infinite;flex:none}@keyframes s{to{transform:rotate(360deg)}}
-.list div{display:flex;gap:10px;align-items:center;padding:9px 0;font-size:16px;color:#777}.list .ok{color:#7ddc8f}.list .now{color:#eee}
-.dot{width:16px;text-align:center;flex:none}
-#code{font-size:28px;letter-spacing:10px;text-align:center;width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #444;background:#1c1c21;color:#fff}
-.err{color:#ff8a80;font-size:14px;min-height:1.2em;margin:6px 0}
-.ask{background:#2a2410;border:1px solid #5a4a1a;border-radius:10px;padding:12px 14px;color:#f3d48a;font-size:15px;margin:10px 0}
-details{margin-top:30px;border-top:1px solid #2a2a30;padding-top:14px}summary{font-size:15px;color:#9db7ff;cursor:pointer}
-.tool{margin:6px 0}.tool button{background:#26262b;color:#ddd;font-size:15px;padding:11px;margin:4px 0;font-weight:500}.tool span{display:block;color:#888;font-size:12.5px;margin-bottom:6px}
-#toolmsg{white-space:pre-wrap;font-size:14px;color:#ccc;background:#1c1c21;border-radius:8px;padding:10px;margin:8px 0;display:none}
-h4{font-size:14px;margin:18px 0 6px}.cmd{background:#1b1b1f;border-radius:10px;padding:10px;margin:8px 0}.cmd b{font-size:13px}
-pre{background:#0b0b0d;border-radius:8px;padding:8px;margin:6px 0;font-size:12px;white-space:pre-wrap;word-break:break-all}button.copy{width:auto;font-size:13px;padding:6px 14px;background:#fff;color:#111;margin:0}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:-apple-system,Roboto,Inter,sans-serif;color:#f2eefa;background:radial-gradient(130% 70% at 0% 0%,#2b1350 0%,#150c25 45%,#09080d 100%) fixed}
+.wrap{max-width:440px;margin:0 auto;padding:28px 22px 60px}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:34px}
+.brand .w{font-weight:800;letter-spacing:.06em;font-size:19px;line-height:1}.brand .w small{display:block;font-size:10px;letter-spacing:.35em;color:#3fd1e8;margin-top:4px;font-weight:700}
+.small{font-size:13px;color:#a99fc0;margin:0 0 6px;letter-spacing:.02em}
+h1{font-size:30px;line-height:1.15;margin:0 0 12px;font-weight:700}
+p{color:#c4bcd6;font-size:16px;line-height:1.5;margin:0 0 18px}
+.warn{color:#f3c579;font-size:13px}
+button{font:inherit;border:0;cursor:pointer}
+.primary{width:100%;padding:16px;border-radius:16px;font-size:17px;font-weight:700;color:#fff;background:linear-gradient(100deg,#7a3ff0,#3a7cf7);margin:10px 0}
+.wait{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px 16px;color:#c4bcd6;font-size:15px;margin:16px 0}
+.spin{width:18px;height:18px;border:2px solid rgba(255,255,255,.2);border-top-color:#9b7bff;border-radius:50%;animation:s 1s linear infinite;flex:none}@keyframes s{to{transform:rotate(360deg)}}
+.steps{display:flex;flex-direction:column;gap:12px;margin:18px 0}
+.step{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);opacity:.55}
+.step .ic{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.25);flex:none;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.step b{display:block;font-size:16px;font-weight:600}.step span{display:block;font-size:13.5px;color:#a99fc0;margin-top:3px;line-height:1.4}
+.step.now{opacity:1;border-color:rgba(155,123,255,.5);background:rgba(155,123,255,.10)}.step.now .ic{border-color:transparent;border-top-color:#9b7bff;border-right-color:#9b7bff;animation:s 1s linear infinite}
+.step.ok{opacity:1}.step.ok .ic{border:0;background:linear-gradient(135deg,#7a3ff0,#3fd1e8)}
+.step.ok .ic:after{content:'';width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.ask{background:rgba(243,197,121,.10);border:1px solid rgba(243,197,121,.35);border-radius:14px;padding:14px 16px;color:#f3d79c;font-size:15px;line-height:1.45;margin:4px 0 6px}
+#code{font-size:30px;letter-spacing:12px;text-align:center;width:100%;padding:14px;border-radius:16px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#fff;font-family:inherit}
+.err{color:#ff9a90;font-size:14px;min-height:1.3em;margin:8px 0}
+.big{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#7a3ff0,#3fd1e8);display:flex;align-items:center;justify-content:center;margin:6px 0 20px}
+.big:after{content:'';width:22px;height:11px;border-left:4px solid #fff;border-bottom:4px solid #fff;transform:rotate(-45deg) translate(2px,-3px)}
+details{margin-top:34px;border-top:1px solid rgba(255,255,255,.08);padding-top:16px}summary{font-size:15px;color:#b7a2ff;cursor:pointer;font-weight:600}
+h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#a99fc0;margin:22px 0 8px;font-weight:700}
+.tool{display:block;width:100%;text-align:left;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:#f2eefa;margin:8px 0}
+.tool b{display:block;font-size:15px}.tool span{display:block;font-size:13px;color:#a99fc0;margin-top:4px;line-height:1.4;font-weight:400}
+#toolmsg{white-space:pre-wrap;font-size:14px;color:#e6defa;background:rgba(155,123,255,.10);border:1px solid rgba(155,123,255,.3);border-radius:12px;padding:12px;margin:12px 0;display:none}
+.cmd{background:rgba(0,0,0,.3);border-radius:12px;padding:12px;margin:8px 0}.cmd b{font-size:13px}
+pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-size:12px;white-space:pre-wrap;word-break:break-all;color:#d7d0e8}
+.copy{font-size:13px;padding:6px 14px;border-radius:8px;background:#fff;color:#111}
 .hide{display:none}
-</style></head><body>
-<div id="welcome">
-<p class="small">%%TITLE%%</p><h1>Set up your TV</h1>
-<p>Takes about two minutes. Afterwards Home opens Nuvio, and it starts faster.</p>
-<button id="start">Start</button>
+</style></head><body><div class="wrap">
+<div class="brand">
+<svg width="44" height="34" viewBox="0 0 44 34" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fd1e8"/><stop offset="1" stop-color="#a03ff0"/></linearGradient></defs><rect x="2" y="2" width="40" height="26" rx="3" fill="none" stroke="url(#g)" stroke-width="2.5"/><path d="M18 9l10 6-10 6z" fill="url(#g)"/><rect x="16" y="31" width="12" height="2" rx="1" fill="#7a3ff0"/></svg>
+<div class="w">NUVIO TV<small>LAUNCHER</small></div>
 </div>
+
+<div id="welcome">
+<h1>Make Nuvio your Home screen</h1>
+<p>About two minutes. Your phone tells you what to switch on at the TV; everything else happens by itself.</p>
+<button class="primary" id="start">Start</button>
+</div>
+
 <div id="dev" class="hide">
 <p class="small">Step 1 of 3</p><h1>Turn on Developer options</h1>
 <p id="devPath"></p>
 <div class="wait"><div class="spin"></div>Waiting for the TV</div>
 </div>
+
 <div id="debug" class="hide">
 <p class="small">Step 2 of 3</p><h1 id="debugTitle"></h1>
 <p id="debugPath"></p>
 <div class="wait"><div class="spin"></div>Waiting for the TV</div>
 </div>
+
 <div id="pair" class="hide">
 <p class="small">Step 3 of 3</p><h1>Enter the pairing code</h1>
-<p id="pairHint">On the TV, under Wireless debugging, choose <b>Pair device with pairing code</b>.</p>
+<p id="pairHint"></p>
 <input id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000">
 <div class="err" id="codeErr"></div>
-<button id="pairBtn">Pair</button>
+<button class="primary" id="pairBtn">Pair</button>
 </div>
+
 <div id="work" class="hide">
 <p class="small">Setting up</p><h1>Almost done</h1>
-<div class="ask hide" id="allow">On your TV, tick <b>Always allow</b>, then choose <b>Allow</b>.</div>
-<div class="list">
-<div data-s="connect"><span class="dot"></span>Connected to the TV</div>
-<div data-s="home"><span class="dot"></span>Home button</div>
-<div data-s="notifications"><span class="dot"></span>Notifications</div>
-<div data-s="background"><span class="dot"></span>Runs in the background</div>
+<div class="ask hide" id="allow">Your TV is asking <b>Allow debugging?</b> Tick <b>Always allow</b>, then choose <b>Allow</b> with your remote.</div>
+<div class="steps">
+<div class="step" data-s="connect"><div class="ic"></div><div><b>Connecting to your TV</b><span>Through the debugging switch you just turned on.</span></div></div>
+<div class="step" data-s="home"><div class="ic"></div><div><b>Taking over the Home button</b><span>So pressing Home on your remote opens Nuvio.</span></div></div>
+<div class="step" data-s="notifications"><div class="ic"></div><div><b>Allowing notifications</b><span>So the bell on Nuvio's Home shows your TV's notifications.</span></div></div>
 </div>
 </div>
+
 <div id="done" class="hide">
-<p class="small">Done</p><h1>All set</h1>
+<div class="big"></div>
+<h1>You're all set</h1>
 <p id="doneMsg"></p>
+<p class="small">You can switch debugging off again on the TV if you like. Leaving it on lets Nuvio stay fast after updates.</p>
 </div>
+
 <div id="fail" class="hide">
 <p class="small">Something went wrong</p><h1>Setup didn't finish</h1>
 <p id="failMsg"></p>
-<button id="retry">Try again</button>
+<button class="primary" id="retry">Try again</button>
 </div>
+
 <details id="more"><summary>More options</summary>
 <div id="toolmsg"></div>
+<h4>Something not right?</h4>
+<button class="tool" id="rerun"><b>Run setup again</b><span>Repeats every step. Safe to do any time, for example after an update or if Home stops opening Nuvio.</span></button>
 %%TOOLS%%
+<div id="gtv" class="hide">
+<h4>If Google TV keeps taking over Home</h4>
+%%GTV_TOOLS%%
+</div>
 <details><summary>Use a computer instead</summary>%%REFERENCE%%</details>
 </details>
+</div>
 <script>
-var started=false,asked=false,toolRun=false,setupDone=false,steps=['connect','home','notifications','background'];
+var started=false,asked=false,toolRun=false,setupDone=false,steps=['connect','home','notifications'];
 function el(i){return document.getElementById(i)}
 function show(id){['welcome','dev','debug','pair','work','done','fail'].forEach(function(s){el(s).classList.toggle('hide',s!==id)})}
 function post(url,body){return fetch(url,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body||''}).then(function(r){return r.json()})}
-function runSetup(code){asked=true;post('/api/setup',code?('code='+code):'').then(function(d){if(d.state==='failed'&&code){el('codeErr').textContent=d.message;asked=false}})}
+function runSetup(code){asked=true;setupDone=false;post('/api/setup',code?('code='+code):'').then(function(d){if(d.state==='failed'&&code){el('codeErr').textContent=d.message;asked=false}})}
 function ticks(step){var i=steps.indexOf(step==='allow'?'connect':step);
- document.querySelectorAll('.list div').forEach(function(row,n){row.className=n<i?'ok':(n===i?'now':'');
-  row.querySelector('.dot').textContent=n<i?'✓':(n===i?'•':'')});
+ document.querySelectorAll('.step').forEach(function(row,n){row.className='step'+(n<i?' ok':(n===i?' now':''))});
  el('allow').classList.toggle('hide',step!=='allow')}
 function render(d){
- if(toolRun){if(d.state==='working')return;toolRun=false;el('toolmsg').style.display='block';
-  el('toolmsg').textContent=d.message||'Done.';return}
+ el('gtv').classList.toggle('hide',!d.googleTv);
+ if(toolRun){if(d.state==='working')return;toolRun=false;el('toolmsg').style.display='block';el('toolmsg').textContent=d.message||'Done.';return}
  if(d.tool){if(setupDone)return;d.state='idle'}
  if(!started){el('start').textContent=d.setUpBefore?'Run setup again':'Start';return}
  if(d.state==='working'){show('work');ticks(d.step||'connect');return}
- if(d.state==='needs_code'){show('pair');el('pairHint').innerHTML=d.pairingOpen?'Enter the code shown on the TV.':'On the TV, under Wireless debugging, choose <b>Pair device with pairing code</b>.';asked=false;return}
+ if(d.state==='needs_code'){show('pair');el('pairHint').innerHTML=d.pairingOpen?'Enter the code shown on the TV.':'On the TV, under Wireless debugging, choose <b>Pair device with pairing code</b>. A code appears; type it here.';asked=false;return}
  if(d.state==='done'){setupDone=true;show('done');el('doneMsg').textContent=d.message||'';return}
  if(d.state==='failed'){show('fail');el('failMsg').textContent=d.message||'';return}
  if(!d.devOptions){show('dev');el('devPath').textContent=d.devPath;return}
  if(!d.debugging){show('debug');el('debugTitle').textContent='Turn on '+d.debugName;el('debugPath').textContent=d.debugPath;return}
  if(!asked){show('work');ticks('connect');runSetup()}}
-function poll(){fetch('/api/status').then(function(r){return r.json()}).then(render).catch(function(){})
+function poll(){fetch('/api/status').then(function(r){return r.json()}).then(render).catch(function(){
+ if(setupDone||!started)return;
+ if(document.querySelector('.step.now')){show('done');el('doneMsg').textContent='The TV has finished. Press Home on your remote to open Nuvio.';setupDone=true}})
  .then(function(){setTimeout(poll,1000)})}
 el('start').onclick=function(){started=true;el('welcome').classList.add('hide')};
 el('retry').onclick=function(){asked=false;show('work');ticks('connect');runSetup()};
+el('rerun').onclick=function(){started=true;asked=false;el('more').open=false;show('work');ticks('connect');runSetup();window.scrollTo(0,0)};
 el('code').oninput=function(){this.value=this.value.replace(/\D/g,'').slice(0,6);el('codeErr').textContent=''};
 el('pairBtn').onclick=function(){var c=el('code').value;if(c.length!==6){el('codeErr').textContent='Enter the 6-digit code.';return}
  show('work');ticks('connect');runSetup(c)};

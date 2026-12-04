@@ -11,6 +11,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -146,13 +147,29 @@ internal class PhonePairingSession(
             Result.failure(e)
         }
 
+    /**
+     * The TV's dialog went away. The phone may still be mid-setup or about to read the result, so the server keeps
+     * answering until the run finishes, then a few seconds more: closing at once used to cancel the last steps and
+     * leave the phone on "working" while the TV already said "You're all set".
+     */
     fun stop() {
-        runCatching { server?.stop() }
-        server = null
-        phoneUrl = null
-        watcher.stop()
-        scope.cancel()
+        if (stopping) return
+        stopping = true
+        shutdownScope.launch {
+            val started = System.currentTimeMillis()
+            while (mutableState.value is State.Working && System.currentTimeMillis() - started < RUN_TIMEOUT_MS) delay(250)
+            delay(RESULT_GRACE_MS)
+            runCatching { server?.stop() }
+            server = null
+            phoneUrl = null
+            watcher.stop()
+            scope.cancel()
+        }
     }
+
+    @Volatile private var stopping = false
+    /** Outlives the dialog, for the delayed shutdown above. */
+    private val shutdownScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     /** Everything the phone wizard shows, read fresh on each poll. Network checks run on NanoHTTPD's own thread. */
     private fun statusBody(): Map<String, Any?> {
@@ -170,7 +187,8 @@ internal class PhonePairingSession(
             "setUpBefore" to LauncherSelfSetup.wasSetUpFromPhone(appContext),
             "devPath" to DebuggingStatus.developerOptionsPath(appContext),
             "debugName" to DebuggingStatus.debuggingName(appContext),
-            "debugPath" to DebuggingStatus.debuggingPath(appContext)
+            "debugPath" to DebuggingStatus.debuggingPath(appContext),
+            "googleTv" to (DebuggingStatus.family(appContext) == TvFamily.GOOGLE_TV)
         )
         val state = when (val s = mutableState.value) {
             State.Idle -> mapOf("state" to "idle")
@@ -220,6 +238,8 @@ internal class PhonePairingSession(
         /** Long enough for network debugging's "Allow debugging?" prompt to be answered on the remote. */
         const val RUN_TIMEOUT_MS = 120_000L
         const val STALE_MS = 150_000L
+        /** How long the phone can still read the result after the TV's dialog has closed. */
+        const val RESULT_GRACE_MS = 8_000L
         val CODE = Regex("\\d{6}")
     }
 }

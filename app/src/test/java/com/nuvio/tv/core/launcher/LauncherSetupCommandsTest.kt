@@ -126,8 +126,12 @@ class LauncherSetupCommandsTest {
     fun pageHasARunButtonPerActionAndEscapesHtml() {
         val sections = listOf(SetupSection("T <x>", "i", listOf(SetupCommand("a", "n", "echo \"<b>\" & ok"))))
         val html = LauncherSetupPage.html("App", sections)
-        // Making this the Home app and the speed-up compile are part of the setup itself, not buttons.
-        val automatic = setOf(DeviceAction.MAKE_HOME, DeviceAction.OPTIMIZE_SPEED)
+        // What the setup itself does (Home app and override, notifications, background, speed-up) is not a button:
+        // "Run setup again" repeats it all.
+        val automatic = setOf(
+            DeviceAction.MAKE_HOME, DeviceAction.OPTIMIZE_SPEED, DeviceAction.ENABLE_OVERRIDE,
+            DeviceAction.ENABLE_NOTIFICATIONS, DeviceAction.KEEP_RUNNING
+        )
         DeviceAction.entries.filter { it !in automatic }.forEach { assertTrue(it.id, "data-action=\"${it.id}\"" in html) }
         assertTrue("T &lt;x&gt;" in html)
         assertTrue("echo &quot;&lt;b&gt;&quot; &amp; ok" in html)

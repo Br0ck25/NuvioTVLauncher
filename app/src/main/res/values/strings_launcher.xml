@@ -128,16 +128,15 @@
 <string name="self_setup_close">Close</string>
     
     
-<string name="self_setup_overline">Home button</string>
+<string name="self_setup_no_camera">Can\'t scan? Type this into a browser on any phone or computer on the same Wi-Fi:</string>
 <string name="self_setup_tip_scan">Scan the code with your phone</string>
 <string name="self_setup_tip_follow">Switch on what your phone asks for</string>
 <string name="self_setup_tip_rest">The rest happens by itself</string>
 <string name="self_setup_waiting">Waiting for your phone</string>
 <string name="self_setup_step_connect">Connecting to the TV…</string>
 <string name="self_setup_step_allow">On the TV, tick Always allow, then choose Allow.</string>
-<string name="self_setup_step_home">Setting up the Home button…</string>
-<string name="self_setup_step_notifications">Turning on notifications…</string>
-<string name="self_setup_step_background">Keeping Nuvio running in the background…</string>
+<string name="self_setup_step_home">Taking over the Home button…</string>
+<string name="self_setup_step_notifications">Allowing notifications…</string>
 <string name="self_setup_needs_code">Enter the pairing code on your phone.</string>
 <string name="self_setup_done">Done. Press Home to try it.</string>
 <string name="self_setup_run_again">Run setup again</string>

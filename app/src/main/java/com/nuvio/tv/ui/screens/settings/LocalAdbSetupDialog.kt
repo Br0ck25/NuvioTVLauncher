@@ -80,7 +80,6 @@ internal fun LocalAdbSetupDialog(
                 SetupStep.ALLOW_ON_TV -> R.string.self_setup_step_allow
                 SetupStep.HOME -> R.string.self_setup_step_home
                 SetupStep.NOTIFICATIONS -> R.string.self_setup_step_notifications
-                SetupStep.BACKGROUND -> R.string.self_setup_step_background
                 SetupStep.CONNECT, null -> R.string.self_setup_step_connect
             }
         )
@@ -97,10 +96,7 @@ internal fun LocalAdbSetupDialog(
         contentPadding = 28.dp,
         contentSpacing = 20.dp
     ) {
-        LauncherPanelHeader(
-            title = stringResource(R.string.self_setup_dialog_title),
-            overline = stringResource(R.string.self_setup_overline)
-        )
+        LauncherPanelHeader(title = stringResource(R.string.self_setup_dialog_title))
         session.phoneUrl?.let { url ->
             val qr = remember(url) { runCatching { com.nuvio.tv.core.qr.QrCodeGenerator.generate(url, 360) }.getOrNull() }
             Row(horizontalArrangement = Arrangement.spacedBy(24.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -119,11 +115,20 @@ internal fun LocalAdbSetupDialog(
                     SetupTip(1, stringResource(R.string.self_setup_tip_scan))
                     SetupTip(2, stringResource(R.string.self_setup_tip_follow))
                     SetupTip(3, stringResource(R.string.self_setup_tip_rest))
-                    Text(
-                        text = url.removePrefix("http://"),
-                        color = Color.White.copy(alpha = 0.45f),
-                        fontSize = 13.sp
-                    )
+                    // No camera to scan with: the same page opens from any browser on the Wi-Fi.
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(
+                            text = stringResource(R.string.self_setup_no_camera),
+                            color = Color.White.copy(alpha = 0.55f),
+                            fontSize = 13.sp
+                        )
+                        Text(
+                            text = url.removePrefix("http://"),
+                            color = Color.White,
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
                 }
             }
         }

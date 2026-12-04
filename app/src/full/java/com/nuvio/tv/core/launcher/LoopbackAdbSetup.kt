@@ -143,7 +143,7 @@ internal class LoopbackAdbSetup(private val context: Context) : LocalAdbSetup {
         }
         onStep(SetupStep.NOTIFICATIONS)
         allowNotifications(manager)
-        onStep(SetupStep.BACKGROUND)
+        // Not a step anyone needs to watch: keeps recordings, guide updates and sync on time while the TV is idle.
         keepRunning(manager)
     }
 
