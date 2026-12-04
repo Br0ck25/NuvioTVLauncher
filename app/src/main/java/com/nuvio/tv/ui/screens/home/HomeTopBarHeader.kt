@@ -305,8 +305,11 @@ fun HomeTopBarHeader(
             }
         }
 
-        HomeTopBarClock()
-        HomeTopBarWeather()
+        // The weather sits small under the clock, so the bar stays one slim row.
+        androidx.compose.foundation.layout.Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            HomeTopBarClock()
+            HomeTopBarWeather()
+        }
     }
 }
 

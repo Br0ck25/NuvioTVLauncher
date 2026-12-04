@@ -53,8 +53,8 @@ fun InstalledAppActionsDialog(
     app: InstalledApp,
     canMove: Boolean,
     onOpen: () -> Unit,
-    /** Picks the app up: the D-pad then carries it, OK drops it (see AppMoveMode). */
-    onMove: () -> Unit,
+    /** Picks the app up: the D-pad then carries it, OK drops it (see AppMoveMode). Null: no Move button (side menu). */
+    onMove: (() -> Unit)?,
     onAppInfo: () -> Unit,
     onRename: (String?) -> Unit,
     /** When given, a "Change icon" button opens the icon picker for this app. */
@@ -98,7 +98,7 @@ fun InstalledAppActionsDialog(
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
         ) {
             LauncherRow(stringResource(R.string.app_action_open), icon = Icons.Default.PlayArrow, onClick = { onDismiss(); onOpen() }, modifier = Modifier.focusRequester(first))
-            LauncherRow(stringResource(R.string.app_action_move), icon = Icons.Default.OpenWith, enabled = canMove, onClick = { onDismiss(); onMove() })
+            if (onMove != null) LauncherRow(stringResource(R.string.app_action_move), icon = Icons.Default.OpenWith, enabled = canMove, onClick = { onDismiss(); onMove() })
             LauncherRow(stringResource(R.string.app_action_rename), icon = Icons.Default.Edit, onClick = { renaming = true })
             if (iconChooser != null) {
                 LauncherRow(stringResource(R.string.app_action_change_icon), icon = Icons.Default.Image, chevron = true, onClick = { choosingIcon = true })

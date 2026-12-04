@@ -21,6 +21,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import kotlinx.coroutines.Dispatchers
@@ -35,10 +36,10 @@ import java.net.URL
 import java.util.Locale
 
 /**
- * Launcher: the temperature beside the clock, as beacon shows it. Android has no weather for apps to read, so this
+ * Launcher: the temperature under the clock, as beacon shows it. Android has no weather for apps to read, so this
  * asks two free services with no account or key, using only Android's own networking and JSON: the TV's rough
  * location from its IP address once (ipapi.co, ipwho.is as a fallback; kept), then the current temperature every
- * 30 minutes (Open-Meteo). °C or °F follows the TV's region. Nothing shows until it has an answer, and nothing at
+ * 30 minutes (Open-Meteo). °C or °F follows the country that lookup finds (TVs are often left on English (US) anywhere). Nothing shows until it has an answer, and nothing at
  * all without the internet.
  */
 internal object HomeWeather {
@@ -59,13 +60,16 @@ internal object HomeWeather {
                 val prefs = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
                 var lat = prefs.getString("lat", null)?.toDoubleOrNull()
                 var lon = prefs.getString("lon", null)?.toDoubleOrNull()
-                if (lat == null || lon == null) {
+                var country = prefs.getString("country", null)
+                if (lat == null || lon == null || country == null) {
                     val loc = runCatching { JSONObject(get("https://ipapi.co/json/")) }.getOrElse { JSONObject(get("https://ipwho.is/")) }
                     lat = loc.getDouble("latitude")
                     lon = loc.getDouble("longitude")
-                    prefs.edit().putString("lat", lat.toString()).putString("lon", lon.toString()).apply()
+                    country = loc.optString("country_code")
+                    prefs.edit().putString("lat", lat.toString()).putString("lon", lon.toString()).putString("country", country).apply()
                 }
-                val unit = if (Locale.getDefault().country in FAHRENHEIT_COUNTRIES) "fahrenheit" else "celsius"
+                // Where the TV actually is decides °C/°F: TVs are often left on English (US) everywhere.
+                val unit = if ((country ?: "").ifBlank { Locale.getDefault().country }.uppercase() in FAHRENHEIT_COUNTRIES) "fahrenheit" else "celsius"
                 val current = JSONObject(
                     get("https://api.open-meteo.com/v1/forecast?latitude=$lat&longitude=$lon&current=temperature_2m,weather_code,is_day&temperature_unit=$unit")
                 ).getJSONObject("current")
@@ -99,7 +103,7 @@ internal object HomeWeather {
     private val FAHRENHEIT_COUNTRIES = setOf("US", "LR", "MM", "BS", "BZ", "KY", "PW", "FM", "MH")
 }
 
-/** The weather beside the clock: an icon and the temperature, shadowed like the clock so it reads on bright art. */
+/** The weather under the clock, small: an icon and the temperature, shadowed like the clock so it reads on bright art. */
 @Composable
 internal fun HomeTopBarWeather() {
     val context = LocalContext.current
@@ -111,12 +115,28 @@ internal fun HomeTopBarWeather() {
     }
     val now by HomeWeather.now.collectAsState()
     val weather = now ?: return
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         Box {
             // A soft dark copy just behind the icon, the icon's version of the text shadow.
-            Icon(weather.icon, contentDescription = null, tint = Color.Black.copy(alpha = 0.45f), modifier = Modifier.size(20.dp).offset(1.dp, 1.dp))
-            Icon(weather.icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
+            Icon(weather.icon, contentDescription = null, tint = Color.Black.copy(alpha = 0.45f), modifier = Modifier.size(12.dp).offset(1.dp, 1.dp))
+            Icon(weather.icon, contentDescription = null, tint = Color.White.copy(alpha = 0.85f), modifier = Modifier.size(12.dp))
         }
-        Text(text = "${weather.degrees}°", style = topBarTextStyle(), color = Color.White, maxLines = 1)
+        Text(
+            text = "${weather.degrees}°",
+            style = topBarTextStyle().copy(fontSize = 12.sp, lineHeight = 14.sp),
+            color = Color.White.copy(alpha = 0.85f),
+            maxLines = 1
+        )
+    }
+}
+
+/** The same reading in the gear panel, beside the date and in its style. Shows nothing until Home has fetched it. */
+@Composable
+internal fun HomeWeatherInline() {
+    val weather = HomeWeather.now.collectAsState().value ?: return
+    val color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextSecondary
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        Icon(weather.icon, contentDescription = null, tint = color, modifier = Modifier.size(16.dp))
+        Text("${weather.degrees}°", style = androidx.tv.material3.MaterialTheme.typography.titleMedium, color = color, maxLines = 1)
     }
 }

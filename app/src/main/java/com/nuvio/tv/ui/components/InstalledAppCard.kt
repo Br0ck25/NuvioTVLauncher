@@ -64,7 +64,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 @Composable
 fun InstalledAppCard(
     app: InstalledApp,
-    loadImage: suspend (InstalledApp) -> Bitmap?,
+    loadImage: suspend (InstalledApp, com.nuvio.tv.core.apps.AppTileShape) -> Bitmap?,
     onClick: () -> Unit,
     onLongClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -85,11 +85,13 @@ fun InstalledAppCard(
     /** The same corner, focus ring and focus zoom as the poster cards, so an app tile is not bigger than its neighbours. */
     cornerRadius: Dp = PosterCardDefaults.Style.cornerRadius,
     focusedBorderWidth: Dp = PosterCardDefaults.Style.focusedBorderWidth,
-    focusedScale: Float = PosterCardDefaults.Style.focusedScale
+    focusedScale: Float = PosterCardDefaults.Style.focusedScale,
+    /** The Apps page and gear panel: their own tile shape (Settings → Launcher), not the Home row's. */
+    menu: Boolean = false
 ) {
-    val tileShape = com.nuvio.tv.core.apps.rememberAppTileShape()
+    val tileShape = com.nuvio.tv.core.apps.rememberAppTileShape(menu)
     val nameMode = com.nuvio.tv.core.apps.rememberAppNameMode()
-    val image by produceState<Bitmap?>(initialValue = null, app.packageName, app.iconKey, tileShape) { value = loadImage(app) }
+    val image by produceState<Bitmap?>(initialValue = null, app.packageName, app.iconKey, tileShape) { value = loadImage(app, tileShape) }
     var focused by remember { mutableStateOf(false) }
     val isPill = tileShape == com.nuvio.tv.core.apps.AppTileShape.PILL
     // Launcher: the tile shape setting. Banners keep the original tile; pills are a capsule as wide as a banner; the

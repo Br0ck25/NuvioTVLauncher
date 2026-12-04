@@ -96,7 +96,8 @@ fun HomeScreen(
     onNavigateToCatalogSeeAll: (String, String, String) -> Unit = { _, _, _ -> },
     onNavigateToFolderDetail: (String, String) -> Unit = { _, _ -> },
     onNavigateToSettings: () -> Unit = {},
-    onOpenMusic: () -> Unit = {}
+    onOpenMusic: () -> Unit = {},
+    onOpenLibrary: () -> Unit = {} // Launcher: the gear panel's Library button
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val homeVodActions = com.nuvio.tv.livetv.home.LocalHomeVodActions.current
@@ -487,7 +488,7 @@ fun HomeScreen(
         }
 
         // Launcher: top-right buttons (Downloads now lives in Library, as in Nuvio One).
-        LauncherHomeOverlays(scrollToTopTrigger, showHomeLoader, onNavigateToSettings, onOpenMusic)
+        LauncherHomeOverlays(scrollToTopTrigger, showHomeLoader, onNavigateToSettings, onOpenMusic, onOpenLibrary)
     }
 
     val selectedPoster = posterOptionsTarget

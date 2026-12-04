@@ -317,9 +317,8 @@ class InstalledAppsRepository @Inject constructor(
             .sortedBy { it.label.lowercase() }
     }
 
-    /** The app's banner (TV apps) or icon, from the icon pack if one applies, loaded off the main thread and remembered. */
-    suspend fun image(app: InstalledApp): Bitmap? {
-        val tileShape = AppTileShapeStore.shape.value
+    /** The app's banner (TV apps) or icon for [tileShape], from the icon pack if one applies, loaded off the main thread and remembered. */
+    suspend fun image(app: InstalledApp, tileShape: AppTileShape = AppTileShapeStore.shape.value): Bitmap? {
         val cacheKey = app.packageName + "|" + app.iconKey + "|" + tileShape.key
         images.get(cacheKey)?.let { return it }
         return withContext(Dispatchers.IO) {

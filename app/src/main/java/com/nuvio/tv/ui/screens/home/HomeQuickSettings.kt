@@ -27,6 +27,7 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.SettingsEthernet
 import androidx.compose.material.icons.filled.Tv
+import androidx.compose.material.icons.filled.VideoLibrary
 import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material.icons.filled.Wallpaper
 import androidx.compose.runtime.Composable
@@ -68,6 +69,7 @@ internal fun HomeQuickSettingsPanel(
     firstFocus: FocusRequester,
     onOpenApps: () -> Unit,
     onOpenNuvioSettings: () -> Unit,
+    onOpenLibrary: () -> Unit,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -106,7 +108,11 @@ internal fun HomeQuickSettingsPanel(
     Column(modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(dateText, style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextSecondary)
+                // Launcher: the weather to the right of the date (the same reading as under Home's clock).
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(dateText, style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextSecondary)
+                    HomeWeatherInline()
+                }
                 Text(timeText, style = MaterialTheme.typography.headlineMedium, color = NuvioTheme.colors.TextPrimary)
             }
             QuickSettingsAllButton(onClick = { openSystem(Settings.ACTION_SETTINGS) })
@@ -117,6 +123,9 @@ internal fun HomeQuickSettingsPanel(
             QuickTile(Icons.Default.Apps, stringResource(R.string.apps_title), null, onOpenApps),
             QuickTile(Icons.Default.Home, stringResource(R.string.home_drawer_nuvio_settings), null) {
                 onDismiss(); onOpenNuvioSettings()
+            },
+            QuickTile(Icons.Default.VideoLibrary, stringResource(R.string.quick_settings_library), null) {
+                onDismiss(); onOpenLibrary()
             },
             QuickTile(Icons.Default.Wallpaper, stringResource(R.string.quick_settings_screensaver), null) { openSystem(Settings.ACTION_DREAM_SETTINGS) },
             QuickTile(Icons.Default.SettingsEthernet, stringResource(R.string.quick_settings_network), null) { openSystem(Settings.ACTION_WIFI_SETTINGS) },

@@ -10,7 +10,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -42,8 +42,8 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 /*
  * Launcher: the panel look for the launcher's own menus and settings (the Launcher settings page, the app menu,
  * Change icon). One rounded row per option: an icon, a short label and, at the right, its value in small capitals.
- * Choices change in place with ‹ › (Left/Right), switches read ON or OFF. No paragraphs under the rows: a label
- * that needs explaining is the wrong label.
+ * Choices change in place with ‹ › (Left/Right), switches read ON or OFF. A row may carry one short line under its
+ * label saying what it does.
  */
 
 private val RowShape = RoundedCornerShape(14.dp)
@@ -90,13 +90,15 @@ fun LauncherRow(
     chevron: Boolean = false,
     onLongClick: (() -> Unit)? = null,
     enabled: Boolean = true,
+    /** One short line under the label: what the option does. */
+    description: String? = null,
     valueContent: (@Composable () -> Unit)? = null
 ) {
     Surface(
         onClick = onClick,
         onLongClick = onLongClick,
         enabled = enabled,
-        modifier = modifier.fillMaxWidth().height(52.dp),
+        modifier = modifier.fillMaxWidth().heightIn(min = 52.dp),
         shape = ClickableSurfaceDefaults.shape(RowShape),
         colors = ClickableSurfaceDefaults.colors(
             containerColor = RowFill,
@@ -112,7 +114,7 @@ fun LauncherRow(
         scale = ClickableSurfaceDefaults.scale(focusedScale = 1f)
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth().height(52.dp).padding(horizontal = 12.dp),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(horizontal = 12.dp, vertical = if (description != null) 9.dp else 0.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(14.dp)
         ) {
@@ -124,14 +126,18 @@ fun LauncherRow(
             } else {
                 Spacer(Modifier.width(4.dp))
             }
-            Text(
-                label,
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Medium,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f)
-            )
+            Column(Modifier.weight(1f)) {
+                Text(
+                    label,
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Medium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                if (description != null) {
+                    Text(description, color = ValueColor, fontSize = 12.5.sp, lineHeight = 16.sp, modifier = Modifier.padding(top = 2.dp))
+                }
+            }
             when {
                 valueContent != null -> valueContent()
                 value != null -> ValueText(value)
@@ -153,7 +159,8 @@ fun <T> LauncherChoiceRow(
     optionLabel: @Composable (T) -> String,
     onSelect: (T) -> Unit,
     modifier: Modifier = Modifier,
-    icon: ImageVector? = null
+    icon: ImageVector? = null,
+    description: String? = null
 ) {
     val index = options.indexOf(selected).coerceAtLeast(0)
     fun step(by: Int) {
@@ -163,6 +170,7 @@ fun <T> LauncherChoiceRow(
     LauncherRow(
         label = label,
         icon = icon,
+        description = description,
         onClick = { step(1) },
         modifier = modifier.onPreviewKeyEvent { event ->
             if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
@@ -190,12 +198,14 @@ fun LauncherToggleRow(
     onToggle: () -> Unit,
     modifier: Modifier = Modifier,
     icon: ImageVector? = null,
+    description: String? = null,
     onText: String = "On",
     offText: String = "Off"
 ) {
     LauncherRow(
         label = label,
         icon = icon,
+        description = description,
         onClick = onToggle,
         modifier = modifier,
         valueContent = {

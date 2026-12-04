@@ -78,6 +78,7 @@ fun HomeSettingsDrawer(
     onDismiss: () -> Unit,
     onOpenNuvioSettings: () -> Unit,
     modifier: Modifier = Modifier,
+    onOpenLibrary: () -> Unit = {},
     appsViewModel: InstalledAppsViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
@@ -134,6 +135,7 @@ fun HomeSettingsDrawer(
                         firstFocus = first,
                         onOpenApps = { mode = DrawerMode.APPS },
                         onOpenNuvioSettings = onOpenNuvioSettings,
+                        onOpenLibrary = onOpenLibrary,
                         onDismiss = onDismiss
                     )
                     DrawerMode.APPS -> Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -167,6 +169,7 @@ fun HomeSettingsDrawer(
                                         modifier = if (app == apps.first()) Modifier.focusRequester(first) else Modifier,
                                         moving = move.carrying == app.packageName,
                                         width = 158.dp,
+                                        menu = true,
                                         showHiddenBadges = true
                                     )
                                 }

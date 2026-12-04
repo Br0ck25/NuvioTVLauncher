@@ -28,7 +28,11 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.core.apps.AppsRowBackdropStore
 import com.nuvio.tv.core.apps.InstalledApp
-import com.nuvio.tv.livetv.ui.guideBackdrop
+import com.nuvio.tv.livetv.ui.drawGuideBackdrop
+import com.nuvio.tv.livetv.ui.resolveBackdrop
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -46,13 +50,21 @@ object AppsRowFocus {
     private val _current = MutableStateFlow<Focus?>(null)
     val current: StateFlow<Focus?> = _current.asStateFlow()
 
+    /** Just whether any app has the highlight: changes only on entering or leaving the row, not on every app. */
+    private val _active = MutableStateFlow(false)
+    val active: StateFlow<Boolean> = _active.asStateFlow()
+
     fun set(focus: Focus) {
         _current.value = focus
+        _active.value = true
     }
 
     /** Clears the focus, but only if it is still [packageName]'s (the next tile may already have taken it). */
     fun clearIf(packageName: String) {
-        if (_current.value?.app?.packageName == packageName) _current.value = null
+        if (_current.value?.app?.packageName == packageName) {
+            _current.value = null
+            _active.value = false
+        }
     }
 }
 
@@ -67,13 +79,56 @@ fun Modifier.reportAppsRowFocus(app: InstalledApp, loadImage: suspend (Installed
     }
 }
 
+/**
+ * [coverHero]: also paints an opaque black base (Modern Home, where a hero picture sits behind). Returns whether an
+ * app is highlighted. The picture itself is drawn in its own composable: a composable that returns a value has no
+ * scope of its own, so every state read in here would recompose the whole Home screen around it (once per frame
+ * of the fade, and once per app passed on the row: the lag on reaching the Apps row).
+ */
 @Composable
-/** [coverHero]: also paints an opaque black base (Modern Home, where a hero picture sits behind). Returns whether an app is highlighted. */
 fun AppsRowBackdrop(coverHero: Boolean = false): Boolean {
+    AppsRowBackdropLayer(coverHero)
+    return AppsRowFocus.active.collectAsState().value
+}
+
+@Composable
+private fun AppsRowBackdropLayer(coverHero: Boolean) {
     val context = androidx.compose.ui.platform.LocalContext.current
     AppsRowBackdropStore.ensureLoaded(context)
-    val showIcon by AppsRowBackdropStore.showIcon.collectAsState()
-    val wallpaperName by AppsRowBackdropStore.wallpaper.collectAsState()
+    val mode by AppsRowBackdropStore.mode.collectAsState()
+    val savedWallpaper by AppsRowBackdropStore.wallpaper.collectAsState()
+    val showIcon = mode == com.nuvio.tv.core.apps.AppsBackdropMode.ARTWORK
+    // Custom with no picture chosen yet shows the glow.
+    val wallpaperName = savedWallpaper?.takeIf { mode == com.nuvio.tv.core.apps.AppsBackdropMode.CUSTOM }
+    val active by AppsRowFocus.active.collectAsState()
+    // The fade is read only while drawing (graphicsLayer), so it doesn't recompose anything.
+    val alpha = animateFloatAsState(
+        targetValue = if (active) 1f else 0f,
+        animationSpec = tween(durationMillis = 450),
+        label = "appsRowBackdrop"
+    )
+    if (!showIcon && wallpaperName == null) {
+        // Neither the app's artwork nor a wallpaper: a dim version of the Live TV guide's glow in the theme's
+        // colours, instead of leaving the last show's picture behind the apps. Drawn by the GPU straight from its
+        // gradients (no picture painted on the main thread each time the row is reached), dimmed toward Nuvio's black,
+        // and faded per draw so the fade needs no full-screen buffer.
+        val style = resolveBackdrop("auto")
+        Box(
+            Modifier
+                .fillMaxSize()
+                .graphicsLayer {
+                    this.alpha = alpha.value
+                    compositingStrategy = CompositingStrategy.ModulateAlpha
+                }
+                .drawWithCache {
+                    onDrawBehind {
+                        drawGuideBackdrop(style, size.width, size.height)
+                        drawRect(Color.Black.copy(alpha = GLOW_DIM))
+                    }
+                }
+        )
+        return
+    }
     val wallpaper by produceState<Bitmap?>(initialValue = null, wallpaperName) {
         value = wallpaperName?.let { AppsRowBackdropStore.loadWallpaper(context, it) }
     }
@@ -86,27 +141,19 @@ fun AppsRowBackdrop(coverHero: Boolean = false): Boolean {
         if (shown != null) kotlinx.coroutines.delay(250)
         shown = next
     }
-    val alpha by animateFloatAsState(
-        targetValue = if (focus != null) 1f else 0f,
-        animationSpec = tween(durationMillis = 450),
-        label = "appsRowBackdrop"
-    )
-    val active = focus != null
-    if (!showIcon && wallpaperName == null) {
-        // Neither the app's artwork nor a wallpaper: the Live TV guide's soft glow in the theme's colours, instead of
-        // leaving the last show's picture behind the apps. Drawn once at half size and copied, so it costs nothing to fade.
-        if (alpha > 0.01f) Box(Modifier.fillMaxSize().alpha(alpha).guideBackdrop("auto"))
-        return active
-    }
-    val current = shown ?: return active
-    if (alpha <= 0.01f) return active
-    val bitmap by produceState<Bitmap?>(initialValue = null, current.app.packageName, current.app.iconKey) {
-        value = current.loadImage(current.app)
+    val current = shown
+    val bitmap by produceState<Bitmap?>(initialValue = null, current?.app?.packageName, current?.app?.iconKey, showIcon, wallpaperName) {
+        value = if (current != null && showIcon && wallpaperName == null) current.loadImage(current.app) else null
     }
     // A wallpaper of the user's own replaces the app's artwork; it is not blurred.
-    val art = wallpaper ?: (if (wallpaperName == null && showIcon) bitmap else null) ?: return active
+    val art = wallpaper ?: bitmap ?: return
     val isWallpaper = wallpaper != null
-    Box(Modifier.fillMaxSize().alpha(alpha).then(if (coverHero) Modifier.background(Color.Black) else Modifier)) {
+    Box(
+        Modifier
+            .fillMaxSize()
+            .graphicsLayer { this.alpha = alpha.value }
+            .then(if (coverHero) Modifier.background(Color.Black) else Modifier)
+    ) {
         Image(
             bitmap = art.asImageBitmap(),
             contentDescription = null,
@@ -128,5 +175,7 @@ fun AppsRowBackdrop(coverHero: Boolean = false): Boolean {
                 )
         )
     }
-    return active
 }
+
+/** How much the glow is darkened toward black: the guide's own glow is brighter than Nuvio's black pages. */
+private const val GLOW_DIM = 0.5f

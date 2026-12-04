@@ -13,11 +13,12 @@ import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.FiberManualRecord
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Image
+import androidx.compose.material.icons.filled.PhotoSizeSelectLarge
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Palette
-import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Title
 import androidx.compose.material.icons.filled.ViewModule
@@ -46,7 +47,10 @@ import com.nuvio.tv.core.apps.AppNameModeStore
 import com.nuvio.tv.core.apps.AppTileShape
 import com.nuvio.tv.core.apps.AppTileShapeStore
 import com.nuvio.tv.core.apps.AppsRowVisibility
+import com.nuvio.tv.core.apps.AppsBackdropMode
 import com.nuvio.tv.core.apps.AppsRowBackdropStore
+import com.nuvio.tv.core.apps.AppsRowSize
+import com.nuvio.tv.core.apps.rememberAppsRowSize
 import com.nuvio.tv.core.apps.rememberAppNameMode
 import com.nuvio.tv.core.apps.rememberAppTileShape
 import com.nuvio.tv.core.launcher.AccessibilityWatchdog
@@ -60,12 +64,10 @@ import com.nuvio.tv.ui.components.LauncherToggleRow
 import com.nuvio.tv.ui.components.rememberLauncherSetupState
 import kotlinx.coroutines.launch
 
-/** What fills Home's background while an app on the Apps row has the highlight. */
-private enum class AppBackground { GLOW, ARTWORK, WALLPAPER }
-
 /**
- * Launcher: Settings → Launcher. Everything the launcher adds, in one place and in the panel look: whether the Home
- * button opens Nuvio (and the phone setup that makes it), the Apps row's look, Now Playing, and, folded away,
+ * Launcher: Settings → Launcher. Everything the launcher adds, in one place and in the panel look, each row with a
+ * line saying what it does: whether the Home button opens Nuvio (selecting it runs the phone setup that makes it),
+ * the app tiles' look, Now Playing, and, folded away,
  * the Home-button troubleshooting tools. Settings → Appearance and Menu & Features no longer carry launcher cards.
  */
 @Composable
@@ -83,16 +85,15 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
 
     var appsRowShown by remember { mutableStateOf(AppsRowVisibility.shown(context)) }
     val tileShape = rememberAppTileShape()
+    val menuShape = rememberAppTileShape(menu = true)
     val nameMode = rememberAppNameMode()
+    val rowSize = rememberAppsRowSize()
+    // Which tile style is being picked: false the Home row, true the Apps page and panel; null none.
+    var pickingStyleFor by remember { mutableStateOf<Boolean?>(null) }
     AppsRowBackdropStore.ensureLoaded(context)
-    val showArtwork by AppsRowBackdropStore.showIcon.collectAsState()
+    val background by AppsRowBackdropStore.mode.collectAsState()
     val wallpaper by AppsRowBackdropStore.wallpaper.collectAsState()
     var showWallpaperPicker by remember { mutableStateOf(false) }
-    val background = when {
-        wallpaper != null -> AppBackground.WALLPAPER
-        showArtwork -> AppBackground.ARTWORK
-        else -> AppBackground.GLOW
-    }
 
     val iconPacks: IconPackSettingsViewModel = hiltViewModel()
     val iconPackState by iconPacks.uiState.collectAsStateWithLifecycle()
@@ -119,10 +120,19 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
         )
 
         LauncherSectionLabel(stringResource(R.string.launcher_settings_section_home))
+        // One row: what Home does now, and selecting it (re)runs the setup that makes Home open Nuvio.
         LauncherRow(
             label = stringResource(R.string.launcher_settings_home_button),
             icon = Icons.Default.Home,
             value = stringResource(if (homeWorks) R.string.launcher_settings_home_works else R.string.launcher_settings_home_not_set),
+            description = stringResource(
+                when {
+                    selfSetup == null -> R.string.launcher_settings_home_desc_plain
+                    homeWorks -> R.string.launcher_settings_home_desc_works
+                    else -> R.string.launcher_settings_home_desc_setup
+                }
+            ),
+            chevron = true,
             onClick = {
                 when {
                     selfSetup != null -> showSelfSetup = true
@@ -132,38 +142,40 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
             },
             modifier = if (initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier
         )
-        if (selfSetup != null) {
-            LauncherRow(
-                label = stringResource(R.string.launcher_settings_phone_setup),
-                icon = Icons.Default.PhoneAndroid,
-                chevron = true,
-                onClick = { showSelfSetup = true }
-            )
-        }
 
         LauncherSectionLabel(stringResource(R.string.launcher_settings_section_apps))
         // Per profile, unlike hiding the row in Content & Discovery (shared by profiles that use the main add-ons).
         LauncherToggleRow(
             label = stringResource(R.string.launcher_settings_apps_row_shown),
             icon = Icons.Default.Apps,
+            description = stringResource(R.string.launcher_settings_apps_row_shown_desc),
             checked = appsRowShown,
             onToggle = {
                 appsRowShown = !appsRowShown
                 AppsRowVisibility.set(context, appsRowShown)
             }
         )
-        LauncherChoiceRow(
+        LauncherRow(
             label = stringResource(R.string.launcher_settings_tile_style),
             icon = Icons.Default.ViewModule,
-            options = TILE_STYLES,
-            selected = tileShape,
-            optionLabel = { it.label() },
-            onSelect = { AppTileShapeStore.set(context, it) }
+            description = stringResource(R.string.launcher_settings_tile_style_desc),
+            value = tileShape.label(),
+            chevron = true,
+            onClick = { pickingStyleFor = false }
+        )
+        LauncherRow(
+            label = stringResource(R.string.launcher_settings_menu_tile_style),
+            icon = Icons.Default.Apps,
+            description = stringResource(R.string.launcher_settings_menu_tile_style_desc),
+            value = menuShape.label(),
+            chevron = true,
+            onClick = { pickingStyleFor = true }
         )
         if (tileShape.usesIcon && tileShape != AppTileShape.PILL) {
             LauncherChoiceRow(
                 label = stringResource(R.string.launcher_settings_app_names),
                 icon = Icons.Default.Title,
+                description = stringResource(R.string.launcher_settings_app_names_desc),
                 options = AppNameMode.values().toList(),
                 selected = nameMode,
                 optionLabel = { it.label() },
@@ -171,30 +183,36 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
             )
         }
         LauncherChoiceRow(
+            label = stringResource(R.string.launcher_settings_row_size),
+            icon = Icons.Default.PhotoSizeSelectLarge,
+            description = stringResource(R.string.launcher_settings_row_size_desc),
+            options = AppsRowSize.values().toList(),
+            selected = rowSize,
+            optionLabel = { it.label() },
+            onSelect = { AppsRowSize.set(context, it) }
+        )
+        LauncherChoiceRow(
             label = stringResource(R.string.launcher_settings_app_background),
             icon = Icons.Default.Wallpaper,
-            options = AppBackground.values().toList(),
+            description = stringResource(
+                when (background) {
+                    AppsBackdropMode.GLOW -> R.string.launcher_settings_background_glow_desc
+                    AppsBackdropMode.ARTWORK -> R.string.launcher_settings_background_artwork_desc
+                    AppsBackdropMode.CUSTOM -> R.string.launcher_settings_background_custom_desc
+                }
+            ),
+            options = AppsBackdropMode.values().toList(),
             selected = background,
             optionLabel = { it.label() },
-            onSelect = { choice ->
-                when (choice) {
-                    AppBackground.GLOW -> {
-                        AppsRowBackdropStore.setShowIcon(context, false)
-                        AppsRowBackdropStore.clearWallpaper(context)
-                    }
-                    AppBackground.ARTWORK -> {
-                        AppsRowBackdropStore.setShowIcon(context, true)
-                        AppsRowBackdropStore.clearWallpaper(context)
-                    }
-                    AppBackground.WALLPAPER -> showWallpaperPicker = true
-                }
-            }
+            // Only the choice changes here; the picture is picked from its own row below, when asked.
+            onSelect = { AppsRowBackdropStore.setMode(context, it) }
         )
-        if (wallpaper != null) {
+        if (background == AppsBackdropMode.CUSTOM) {
             LauncherRow(
                 label = stringResource(R.string.launcher_settings_wallpaper),
-                icon = Icons.Default.Wallpaper,
-                value = stringResource(R.string.launcher_settings_change),
+                icon = Icons.Default.Image,
+                description = stringResource(R.string.launcher_settings_wallpaper_desc),
+                value = stringResource(if (wallpaper != null) R.string.launcher_settings_change else R.string.launcher_settings_choose),
                 chevron = true,
                 onClick = { showWallpaperPicker = true }
             )
@@ -202,6 +220,7 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
         LauncherRow(
             label = stringResource(R.string.appearance_icon_pack_row_title),
             icon = Icons.Default.Palette,
+            description = stringResource(R.string.launcher_settings_icon_pack_desc),
             value = packName ?: stringResource(R.string.launcher_settings_none),
             chevron = true,
             onClick = {
@@ -214,18 +233,21 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
         LauncherToggleRow(
             label = stringResource(R.string.launcher_settings_now_playing_card),
             icon = Icons.Default.MusicNote,
+            description = stringResource(R.string.launcher_settings_now_playing_card_desc),
             checked = nowPlayingCard,
             onToggle = { LauncherNowPlayingSettings.setCardOnHome(context, !nowPlayingCard) }
         )
         LauncherToggleRow(
             label = stringResource(R.string.launcher_settings_playing_dots),
             icon = Icons.Default.FiberManualRecord,
+            description = stringResource(R.string.launcher_settings_playing_dots_desc),
             checked = playingDots,
             onToggle = { LauncherNowPlayingSettings.setPlayingDots(context, !playingDots) }
         )
         LauncherToggleRow(
             label = stringResource(R.string.launcher_settings_playing_in_menu),
             icon = Icons.Default.Menu,
+            description = stringResource(R.string.launcher_settings_playing_in_menu_desc),
             checked = playingInMenu,
             onToggle = { LauncherNowPlayingSettings.setPlayingAppInMenu(context, !playingInMenu) }
         )
@@ -234,6 +256,7 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
         LauncherRow(
             label = stringResource(R.string.launcher_settings_troubleshooting),
             icon = Icons.Default.Build,
+            description = stringResource(R.string.launcher_settings_troubleshooting_desc),
             value = stringResource(if (troubleshooting) R.string.launcher_settings_hide else R.string.launcher_settings_show),
             onClick = { troubleshooting = !troubleshooting }
         )
@@ -241,6 +264,7 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
             if (!roleIgnored) LauncherRow(
                 label = stringResource(R.string.launcher_settings_home_choice),
                 icon = Icons.Default.Home,
+                description = stringResource(R.string.launcher_settings_home_choice_desc),
                 value = stringResource(if (setup.isDefaultHome) R.string.launcher_settings_nuvio else R.string.launcher_settings_other),
                 chevron = true,
                 onClick = setup.requestDefaultHome
@@ -248,6 +272,7 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
             LauncherRow(
                 label = stringResource(R.string.settings_open_home_settings),
                 icon = Icons.Default.Settings,
+                description = stringResource(R.string.launcher_settings_open_home_settings_desc),
                 chevron = true,
                 enabled = !setup.settingsUnavailable,
                 onClick = setup.openHomeSettings
@@ -255,6 +280,7 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
             LauncherRow(
                 label = stringResource(R.string.launcher_settings_override),
                 icon = Icons.Default.Accessibility,
+                description = stringResource(R.string.launcher_settings_override_desc),
                 value = stringResource(
                     when {
                         setup.isAccessibilityActive -> R.string.launcher_settings_on
@@ -269,6 +295,7 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
                 LauncherToggleRow(
                     label = stringResource(R.string.launcher_settings_keep_override),
                     icon = Icons.Default.Lock,
+                    description = stringResource(R.string.launcher_settings_keep_override_desc),
                     checked = keepOverride,
                     onToggle = {
                         keepOverride = !keepOverride
@@ -306,6 +333,16 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
                     }
                 }
             }
+        )
+    }
+    pickingStyleFor?.let { menu ->
+        AppTileStyleDialog(
+            title = stringResource(if (menu) R.string.launcher_settings_menu_tile_style else R.string.launcher_settings_tile_style),
+            options = TILE_STYLES,
+            selected = if (menu) menuShape else tileShape,
+            label = { it.label() },
+            onSelect = { AppTileShapeStore.set(context, it, menu); pickingStyleFor = null },
+            onDismiss = { pickingStyleFor = null }
         )
     }
     if (showIconPackDialog) {
@@ -352,10 +389,19 @@ private fun AppNameMode.label(): String = stringResource(
 )
 
 @Composable
-private fun AppBackground.label(): String = stringResource(
+private fun AppsBackdropMode.label(): String = stringResource(
     when (this) {
-        AppBackground.GLOW -> R.string.launcher_settings_background_glow
-        AppBackground.ARTWORK -> R.string.launcher_settings_background_artwork
-        AppBackground.WALLPAPER -> R.string.launcher_settings_wallpaper
+        AppsBackdropMode.GLOW -> R.string.launcher_settings_background_glow
+        AppsBackdropMode.ARTWORK -> R.string.launcher_settings_background_artwork
+        AppsBackdropMode.CUSTOM -> R.string.launcher_settings_background_custom
+    }
+)
+
+@Composable
+private fun AppsRowSize.label(): String = stringResource(
+    when (this) {
+        AppsRowSize.SMALL -> R.string.launcher_settings_size_small
+        AppsRowSize.MEDIUM -> R.string.launcher_settings_size_medium
+        AppsRowSize.LARGE -> R.string.launcher_settings_size_large
     }
 )

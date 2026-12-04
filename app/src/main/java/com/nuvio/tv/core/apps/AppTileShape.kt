@@ -36,31 +36,48 @@ enum class AppTileShape(val key: String) {
     }
 }
 
+/**
+ * Two tile shapes: [shape] for the Home Apps row, [menuShape] for the Apps page and the gear panel's Apps (pills
+ * suit a list, circles a row). The menu follows the Home row until it is given its own.
+ */
 object AppTileShapeStore {
     private const val PREFS = "launcher_app_tile_shape"
     private const val KEY = "shape"
+    private const val KEY_MENU = "menu_shape"
 
     private val _shape = MutableStateFlow(AppTileShape.BANNER)
     val shape: StateFlow<AppTileShape> = _shape.asStateFlow()
 
+    private val _menuShape = MutableStateFlow(AppTileShape.BANNER)
+    val menuShape: StateFlow<AppTileShape> = _menuShape.asStateFlow()
+
     @Volatile
     private var loaded = false
 
-    /** Reads the saved shape once. Cheap to call again. */
+    /** Reads the saved shapes once. Cheap to call again. */
     fun ensureLoaded(context: Context) {
         if (loaded) return
         synchronized(this) {
             if (loaded) return
-            val saved = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null)
-            _shape.value = AppTileShape.fromKey(saved)
+            val prefs = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            _shape.value = AppTileShape.fromKey(prefs.getString(KEY, null))
+            _menuShape.value = prefs.getString(KEY_MENU, null)?.let { AppTileShape.fromKey(it) } ?: _shape.value
             loaded = true
         }
     }
 
-    fun set(context: Context, value: AppTileShape) {
+    fun set(context: Context, value: AppTileShape, menu: Boolean = false) {
         ensureLoaded(context)
-        context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, value.key).apply()
-        _shape.value = value
+        val prefs = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        if (menu) {
+            prefs.edit().putString(KEY_MENU, value.key).apply()
+            _menuShape.value = value
+        } else {
+            // The menu keeps following the Home row until it has a shape of its own.
+            if (!prefs.contains(KEY_MENU)) _menuShape.value = value
+            prefs.edit().putString(KEY, value.key).apply()
+            _shape.value = value
+        }
     }
 
     /** A tile's width for [shape]: banners and pills keep [bannerWidth]; icon shapes are as tall as the banner would be. */
@@ -68,6 +85,42 @@ object AppTileShapeStore {
         AppTileShape.BANNER, AppTileShape.PILL -> bannerWidth
         else -> bannerWidth * (9f / 16f)
     }
+}
+
+/** How big the Home Apps row's tiles are, against the size of the poster rows. */
+enum class AppsRowSize(val key: String, val scale: Float) {
+    SMALL("small", 0.8f),
+    MEDIUM("medium", 1f),
+    LARGE("large", 1.2f);
+
+    companion object {
+        private const val PREFS = "launcher_app_tile_shape"
+        private const val KEY = "row_size"
+        private val _size = MutableStateFlow(MEDIUM)
+        val size: StateFlow<AppsRowSize> = _size.asStateFlow()
+        @Volatile private var loaded = false
+
+        fun ensureLoaded(context: Context) {
+            if (loaded) return
+            _size.value = values().firstOrNull {
+                it.key == context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null)
+            } ?: MEDIUM
+            loaded = true
+        }
+
+        fun set(context: Context, value: AppsRowSize) {
+            ensureLoaded(context)
+            context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, value.key).apply()
+            _size.value = value
+        }
+    }
+}
+
+@Composable
+fun rememberAppsRowSize(): AppsRowSize {
+    val context = LocalContext.current
+    remember(context) { AppsRowSize.ensureLoaded(context) }
+    return AppsRowSize.size.collectAsState().value
 }
 
 /** Names under the icon tiles (circle, rounded, square) on Home. Banners carry their own name; pills show it inside. */
@@ -116,10 +169,11 @@ fun rememberAppNameMode(): AppNameMode {
     return AppNameModeStore.mode.collectAsState().value
 }
 
+/** The Home row's tile shape, or with [menu] the Apps page's and gear panel's. */
 @Composable
-fun rememberAppTileShape(): AppTileShape {
+fun rememberAppTileShape(menu: Boolean = false): AppTileShape {
     val context = LocalContext.current
     remember(context) { AppTileShapeStore.ensureLoaded(context) }
-    val state: State<AppTileShape> = AppTileShapeStore.shape.collectAsState()
+    val state: State<AppTileShape> = (if (menu) AppTileShapeStore.menuShape else AppTileShapeStore.shape).collectAsState()
     return state.value
 }

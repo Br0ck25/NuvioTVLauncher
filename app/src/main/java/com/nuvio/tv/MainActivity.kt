@@ -1068,6 +1068,7 @@ open class MainActivity : ComponentActivity() {
                     }
 
                     LauncherNavigationEffects(launcher, navController, layoutChosen, actualRoute)
+                    com.nuvio.tv.launcher.LauncherSidebarAppMenu() // Launcher: hold OK on a side-menu app for its menu
 
                     // The player and home are routes inside this activity, so leaving the
                     // player or returning home never reaches onResume. Ask for the same
