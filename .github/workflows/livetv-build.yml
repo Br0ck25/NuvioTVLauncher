@@ -118,6 +118,10 @@ jobs:
           grep -h "app_name" app/src/full/res/values/livetv_app_name.xml
 
       - name: Build APK
+        env:
+          # Test builds from a fork without every Nuvio One key (Trakt, Supabase, Drive...): list the missing ones
+          # instead of refusing, as release.yml does. Real releases still refuse.
+          ALLOW_MISSING_RELEASE_KEYS: ${{ inputs.test_build == true && 'true' || 'false' }}
         run: |
           chmod +x gradlew
           ./gradlew :app:assembleFullRelease --stacktrace -PlivetvTestBuild=${{ inputs.test_build == true }}
