@@ -335,10 +335,11 @@ private fun HomeTopBarClock() {
 internal fun topBarTextStyle() = MaterialTheme.typography.titleMedium.copy(
     fontFamily = com.nuvio.tv.ui.theme.InterFamily,
     fontWeight = FontWeight.Normal,
+    // Dark and tight enough to read on white artwork.
     shadow = androidx.compose.ui.graphics.Shadow(
-        color = Color.Black.copy(alpha = 0.6f),
-        offset = androidx.compose.ui.geometry.Offset(0f, 1f),
-        blurRadius = 8f
+        color = Color.Black.copy(alpha = 0.9f),
+        offset = androidx.compose.ui.geometry.Offset(0f, 2f),
+        blurRadius = 6f
     )
 )
 

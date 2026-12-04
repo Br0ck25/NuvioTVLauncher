@@ -89,14 +89,15 @@ object AppTileShapeStore {
 
 /** How big the Home Apps row's tiles are, against the size of the poster rows. */
 enum class AppsRowSize(val key: String, val scale: Float) {
-    SMALL("small", 0.8f),
-    MEDIUM("medium", 1f),
-    LARGE("large", 1.2f);
+    SMALL("small", 0.5f),
+    MEDIUM("medium", 0.8f),
+    /** The size before there was a setting (the poster rows' size). */
+    LARGE("large", 1f);
 
     companion object {
         private const val PREFS = "launcher_app_tile_shape"
-        private const val KEY = "row_size"
-        private val _size = MutableStateFlow(MEDIUM)
+        private const val KEY = "row_size_v2" // sizes changed: earlier choices start again from Large
+        private val _size = MutableStateFlow(LARGE)
         val size: StateFlow<AppsRowSize> = _size.asStateFlow()
         @Volatile private var loaded = false
 
@@ -104,7 +105,7 @@ enum class AppsRowSize(val key: String, val scale: Float) {
             if (loaded) return
             _size.value = values().firstOrNull {
                 it.key == context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null)
-            } ?: MEDIUM
+            } ?: LARGE
             loaded = true
         }
 

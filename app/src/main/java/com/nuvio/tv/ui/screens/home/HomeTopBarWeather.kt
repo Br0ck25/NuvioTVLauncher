@@ -118,7 +118,7 @@ internal fun HomeTopBarWeather() {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         Box {
             // A soft dark copy just behind the icon, the icon's version of the text shadow.
-            Icon(weather.icon, contentDescription = null, tint = Color.Black.copy(alpha = 0.45f), modifier = Modifier.size(12.dp).offset(1.dp, 1.dp))
+            Icon(weather.icon, contentDescription = null, tint = Color.Black.copy(alpha = 0.85f), modifier = Modifier.size(12.dp).offset(0.dp, 1.dp))
             Icon(weather.icon, contentDescription = null, tint = Color.White.copy(alpha = 0.85f), modifier = Modifier.size(12.dp))
         }
         Text(

@@ -2403,6 +2403,8 @@ private fun LegacySidebarButton(
 
     Card(
         onClick = onClick,
+        // Launcher: hold OK on an app in the side menu for its menu (unpin, rename, icon).
+        onLongClick = launcherItem?.appPackage?.let { pkg -> { com.nuvio.tv.launcher.LauncherSidebarAppMenuRequest.show(pkg) } },
         modifier = modifier
             .then(com.nuvio.tv.ui.components.sidebarAppFade(launcherItem?.appLeaving)) // Launcher: a playing app fades
             // Live TV fork: slimmer items, so every page fits in the one menu.
