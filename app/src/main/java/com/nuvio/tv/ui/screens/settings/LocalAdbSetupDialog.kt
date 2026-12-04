@@ -120,7 +120,8 @@ internal fun LocalAdbSetupDialog(
                         Text(
                             text = stringResource(R.string.self_setup_no_camera),
                             color = Color.White.copy(alpha = 0.55f),
-                            fontSize = 13.sp
+                            fontSize = 13.sp,
+                            lineHeight = 17.sp // the theme's line height is set for larger text
                         )
                         Text(
                             text = url.removePrefix("http://"),

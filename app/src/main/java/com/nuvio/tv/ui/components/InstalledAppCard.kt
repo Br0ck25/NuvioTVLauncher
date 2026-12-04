@@ -30,6 +30,8 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -190,14 +192,20 @@ fun InstalledAppCard(
                 }
             }
         }
+        // Launcher: on Home, a name shown only for the highlighted icon tile may be wider than the tile (only one shows
+        // at a time), so it isn't cut down to a few letters; names always shown stay within their tile, on two lines.
+        val nameOverflows = !showLabel && tileShape.usesIcon && nameMode != com.nuvio.tv.core.apps.AppNameMode.ALWAYS
         if (nameUnder) Text(
             text = app.label,
             style = MaterialTheme.typography.labelMedium,
             color = if (focused) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary,
-            maxLines = 1,
+            maxLines = if (nameOverflows) 1 else if (!showLabel && tileShape.usesIcon) 2 else 1,
             overflow = TextOverflow.Ellipsis,
             textAlign = if (tileShape.usesIcon) TextAlign.Center else TextAlign.Start,
-            modifier = Modifier.padding(top = 8.dp, start = 2.dp, end = 2.dp).alpha(if (nameShown) 1f else 0f)
+            modifier = Modifier
+                .then(if (nameOverflows) Modifier.wrapContentWidth(unbounded = true).widthIn(max = 260.dp) else Modifier)
+                .padding(top = 8.dp, start = 2.dp, end = 2.dp)
+                .alpha(if (nameShown) 1f else 0f)
         )
     }
 }
