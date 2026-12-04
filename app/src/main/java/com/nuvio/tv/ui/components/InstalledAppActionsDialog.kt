@@ -62,15 +62,17 @@ fun InstalledAppActionsDialog(
     val first = remember { FocusRequester() }
     var renaming by remember { mutableStateOf(false) }
     var choosingIcon by remember { mutableStateOf(false) }
+    var choosingBackground by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { runCatching { first.requestFocus() } }
     if (renaming) RenameDialog(app = app, onSave = onRename, onDismiss = { renaming = false })
     if (choosingIcon && iconChooser != null) {
         AppIconChoiceDialog(app = app, chooser = iconChooser, onDismiss = { choosingIcon = false })
     }
+    if (choosingBackground) AppBackgroundDialog(app = app, onDismiss = { choosingBackground = false })
     // The app's own menu look (NuvioDialog, like a poster's options). It also ignores the select key
     // that is still down from the long-press, so letting go doesn't pick the first option.
     NuvioDialog(onDismiss = onDismiss, title = app.label, width = 420.dp) {
-        // Up to nine buttons: more than fits under the title on a TV, so the list takes what room the dialog has
+        // Up to ten buttons: more than fits under the title on a TV, so the list takes what room the dialog has
         // and scrolls (focus carries it) instead of cutting the last buttons off.
         Column(
             modifier = Modifier
@@ -91,6 +93,7 @@ fun InstalledAppActionsDialog(
             AppMenuButton(stringResource(R.string.app_action_rename), onClick = { renaming = true })
             if (iconChooser != null) {
                 AppMenuButton(stringResource(R.string.app_action_change_icon), onClick = { choosingIcon = true })
+                AppMenuButton(stringResource(R.string.app_action_change_background), onClick = { choosingBackground = true })
             }
             if (onSetHidden != null) {
                 AppMenuButton(

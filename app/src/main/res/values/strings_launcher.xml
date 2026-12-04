@@ -2,6 +2,10 @@
 <!-- Launcher-only strings. Kept in their own file so Nuvio One's strings.xml stays untouched. -->
 <resources>
 <string name="app_action_change_icon">Change icon</string>
+    <string name="app_action_change_background">Change background</string>
+    <string name="app_background_subtitle">The picture behind Home while this app is highlighted</string>
+    <string name="app_background_choose">Choose picture</string>
+    <string name="app_background_default">Use default background</string>
     
 <string name="app_action_hide_from_home">Hide from Home</string>
     

@@ -51,9 +51,19 @@ object AppsRowBackdropStore {
     }
 
     /** Copies the picked image (scaled down to at most 1920 px) in as the wallpaper. False if it could not be read. */
-    suspend fun setWallpaper(context: Context, uri: Uri): Boolean = withContext(Dispatchers.IO) {
+    suspend fun setWallpaper(context: Context, uri: Uri): Boolean {
+        val app = context.applicationContext
+        val name = "apps_row_wallpaper_${System.currentTimeMillis()}.jpg"
+        if (!importPicture(app, uri, name)) return false
+        clearWallpaperFile(app)
+        app.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY_WALLPAPER, name).apply()
+        _wallpaper.value = name
+        return true
+    }
+
+    /** Reads the picture at [uri], scales it to at most 1920 px and saves it as [fileName] in the app's files dir. */
+    internal suspend fun importPicture(app: Context, uri: Uri, fileName: String): Boolean = withContext(Dispatchers.IO) {
         runCatching {
-            val app = context.applicationContext
             val resolver = app.contentResolver
             val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
             resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
@@ -68,11 +78,7 @@ object AppsRowBackdropStore {
                 val scale = WALLPAPER_MAX_PX.toFloat() / longest
                 Bitmap.createScaledBitmap(decoded, (decoded.width * scale).toInt().coerceAtLeast(1), (decoded.height * scale).toInt().coerceAtLeast(1), true)
             } else decoded
-            val name = "apps_row_wallpaper_${System.currentTimeMillis()}.jpg"
-            File(app.filesDir, name).outputStream().use { bitmap.compress(Bitmap.CompressFormat.JPEG, 90, it) }
-            clearWallpaperFile(app)
-            app.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY_WALLPAPER, name).apply()
-            _wallpaper.value = name
+            File(app.filesDir, fileName).outputStream().use { bitmap.compress(Bitmap.CompressFormat.JPEG, 90, it) }
             true
         }.getOrDefault(false)
     }

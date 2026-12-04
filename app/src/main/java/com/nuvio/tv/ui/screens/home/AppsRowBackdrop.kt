@@ -25,6 +25,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
+import com.nuvio.tv.core.apps.AppBackgroundStore
 import com.nuvio.tv.core.apps.AppsRowBackdropStore
 import com.nuvio.tv.core.apps.InstalledApp
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -74,8 +75,10 @@ fun AppsRowBackdrop(coverHero: Boolean = false): Boolean {
     val wallpaper by produceState<Bitmap?>(initialValue = null, wallpaperName) {
         value = wallpaperName?.let { AppsRowBackdropStore.loadWallpaper(context, it) }
     }
-    // Nothing to show (icon background off and no wallpaper): leave Home as it is.
-    if (!showIcon && wallpaperName == null) return false
+    AppBackgroundStore.ensureLoaded(context)
+    val ownBackgrounds by AppBackgroundStore.files.collectAsState()
+    // Nothing to show (icon background off, no wallpaper, no app with a background of its own): leave Home as it is.
+    if (!showIcon && wallpaperName == null && ownBackgrounds.isEmpty()) return false
     val focus by AppsRowFocus.current.collectAsState()
     // Keep showing the last app while the picture fades out.
     var shown by remember { mutableStateOf<AppsRowFocus.Focus?>(null) }
@@ -91,9 +94,13 @@ fun AppsRowBackdrop(coverHero: Boolean = false): Boolean {
     val bitmap by produceState<Bitmap?>(initialValue = null, current.app.packageName, current.app.iconKey) {
         value = current.loadImage(current.app)
     }
-    // A wallpaper of the user's own replaces the app's artwork; it is not blurred.
-    val art = wallpaper ?: (if (wallpaperName == null && showIcon) bitmap else null) ?: return active
-    val isWallpaper = wallpaper != null
+    // A background picked for this app wins, then the Apps row wallpaper; both replace the app's artwork and are not blurred.
+    val ownName = ownBackgrounds[current.app.packageName]
+    val own by produceState<Bitmap?>(initialValue = null, ownName) {
+        value = ownName?.let { AppsRowBackdropStore.loadWallpaper(context, it) }
+    }
+    val art = own ?: wallpaper ?: (if (wallpaperName == null && showIcon) bitmap else null) ?: return active
+    val isWallpaper = own != null || wallpaper != null
     Box(Modifier.fillMaxSize().alpha(alpha).then(if (coverHero) Modifier.background(Color.Black) else Modifier)) {
         Image(
             bitmap = art.asImageBitmap(),
