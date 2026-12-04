@@ -122,7 +122,8 @@ class LauncherBootReceiver : BroadcastReceiver() {
      * Wireless debugging switched off, or a TV that refuses.
      */
     private fun reapplyBackgroundSetup(context: Context, compile: Boolean) {
-        if (!AccessibilityWatchdog.isOptedIn(context)) return
+        // Not tied to the Home button override: a TV whose Home app is set natively doesn't use it.
+        if (!LauncherSelfSetup.wasSetUpFromPhone(context)) return
         val setup = runCatching { LocalAdbSetupFactory.create(context) }.getOrNull() ?: return
         CoroutineScope(Dispatchers.Default).launch {
             val kept = withTimeoutOrNull(40_000L) { setup.run(DeviceAction.KEEP_RUNNING, null) }

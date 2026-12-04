@@ -235,7 +235,8 @@ private fun SetupFlowScreen(onDone: () -> Unit) {
     LaunchedEffect(Unit) { while (true) { delay(1_000); revision++ } }
 
     val homeOn = setup.isDefaultHome
-    val overrideOn = setup.isAccessibilityActive
+    // With this app as the Home app, Android sends Home here by itself: the override isn't needed (and costs frame time).
+    val overrideOn = setup.isAccessibilityActive || homeOn
     // Once the phone setup has granted the permission, notification access needs no step at all.
     val notificationsOn = remember(revision) {
         LauncherNotificationListenerService.isAccessGranted(context) || LauncherNotificationListenerService.enableDirectly(context)

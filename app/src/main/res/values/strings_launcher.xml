@@ -135,37 +135,36 @@
     
 <string name="self_setup_close">Close</string>
     
-<string name="self_setup_connect_port">Connection port (optional)</string>
     
-<string name="self_setup_dialog_steps">1. Settings → System → About: press OS Build 7 times.\n2. Settings → System → Developer options → Wireless debugging: switch it on, open it, then choose \"Pair device with pairing code\" and leave that popup open (its port and code only last while it is showing).\n3. On a phone on the same Wi-Fi, scan the code below or open its address, and enter the port and 6-digit code there. Already paired once? Leave them empty.</string>
+<string name="self_setup_dialog_steps">Follow the steps on your phone. It tells you what to switch on, and the rest happens by itself.</string>
+<string name="self_setup_step_connect">Connecting to the TV…</string>
+<string name="self_setup_step_allow">On the TV, tick Always allow, then choose Allow.</string>
+<string name="self_setup_step_home">Setting up the Home button…</string>
+<string name="self_setup_step_notifications">Turning on notifications…</string>
+<string name="self_setup_step_background">Keeping Nuvio running in the background…</string>
+<string name="self_setup_needs_code">Enter the pairing code on your phone.</string>
+<string name="self_setup_done">Done. Press Home to try it.</string>
+<string name="self_setup_run_again">Run setup again</string>
     
 <string name="self_setup_dialog_title">Set up Home button</string>
     
 <string name="self_setup_failed">Setup failed: %1$s</string>
     
-<string name="self_setup_no">No</string>
     
-<string name="self_setup_not_found_hint">Can\'t find Wireless debugging under Developer options? Then this TV doesn\'t offer it (many Fire TVs and some budget boxes don\'t). Use the other buttons instead, or run the commands from a computer with ADB (the phone page lists them, with this TV\'s address filled in).</string>
     
-<string name="self_setup_pairing_code">6-digit pairing code</string>
     
-<string name="self_setup_pairing_port">Pairing port</string>
     
 <string name="self_setup_phone_hint">Phone address: %1$s</string>
     
-<string name="self_setup_result">Setup complete.\nHome app: %1$s\nHome button override: %2$s</string>
     
 <string name="self_setup_scan_phone">Scan with your phone</string>
     
-<string name="self_setup_start">Pair and set up</string>
     
 <string name="self_setup_unavailable_build">Phone setup isn\'t part of this version of the app. Use the buttons above, or run the commands from a computer with ADB.</string>
     
 <string name="self_setup_unavailable_old">Phone setup needs Wireless debugging, which arrived with Android 11. This TV runs Android %1$s, so it can\'t do this. Use the buttons above (Make this the Home app, Home button override), or run the commands from a computer with ADB.</string>
     
-<string name="self_setup_working">Working…</string>
     
-<string name="self_setup_yes">Yes</string>
     
 <string name="settings_default_launcher">Default launcher</string>
     
@@ -195,7 +194,7 @@
     
 <string name="settings_self_setup_done_subtitle">Setup complete. Tap to run it again.</string>
     
-<string name="settings_self_setup_subtitle">Use this TV\'s Wireless debugging once to make Nuvio the Home app and keep the Home button override on.</string>
+<string name="settings_self_setup_subtitle">Set up with your phone in about two minutes: Home opens Nuvio, and it starts faster.</string>
     
 <string name="settings_self_setup_title">Set up without a computer</string>
     

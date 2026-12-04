@@ -108,6 +108,16 @@ object DeviceCommands {
     }
 
     /**
+     * `enabled_accessibility_services` without [service] (and its short form), other services kept; null when nothing
+     * would be left, which is written as an empty value.
+     */
+    fun withoutAccessibilityService(current: String?, service: String, shortForm: String): String? {
+        val parts = current?.trim().orEmpty().takeUnless { it == "null" }.orEmpty()
+            .split(':').filter { it.isNotBlank() && it != service && it != shortForm }
+        return parts.joinToString(":").ifEmpty { null }
+    }
+
+    /**
      * The first Home activity in `cmd package query-activities` output that does not belong to
      * [ownPackage], as `package/activity`; null when this app is the only launcher.
      */
