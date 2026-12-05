@@ -344,6 +344,8 @@
 <string name="launcher_settings_open_home_settings_desc">Android\'s own page for choosing the Home app.</string>
 <string name="launcher_settings_override_desc">Catches Home on TVs that ignore the Home app choice (Shield, Google TV).</string>
 <string name="launcher_settings_keep_override_desc">Turns the override back on if Android switches it off.</string>
+<string name="launcher_settings_smooth_volume">Smooth volume buttons</string>
+<string name="launcher_settings_smooth_volume_desc">Holding volume changes it smoothly while the override is on. Turn off if volume misbehaves with your soundbar or TV.</string>
 <string name="launcher_settings_section_now_playing">Now playing</string>
 <string name="launcher_settings_now_playing_card">Now Playing on Home</string>
 <string name="launcher_settings_playing_dots">Playing dots</string>

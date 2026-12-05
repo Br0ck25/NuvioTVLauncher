@@ -22,6 +22,7 @@ import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Title
 import androidx.compose.material.icons.filled.ViewModule
+import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material.icons.filled.Wallpaper
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -81,6 +82,7 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
     var setupRevision by remember { mutableIntStateOf(0) }
     val secureGranted = remember(setupRevision) { AccessibilityWatchdog.canWriteSecureSettings(context) }
     var keepOverride by remember(setupRevision) { mutableStateOf(AccessibilityWatchdog.isOptedIn(context)) }
+    var smoothVolume by remember { mutableStateOf(com.nuvio.tv.core.launcher.LauncherVolumeKeys.isEnabled(context)) }
     var troubleshooting by remember { mutableStateOf(false) }
 
     var appsRowShown by remember { mutableStateOf(AppsRowVisibility.shown(context)) }
@@ -291,6 +293,18 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
                 chevron = true,
                 onClick = setup.openAccessibilitySettings
             )
+            if (setup.isAccessibilityEnabled) {
+                LauncherToggleRow(
+                    label = stringResource(R.string.launcher_settings_smooth_volume),
+                    icon = Icons.Default.VolumeUp,
+                    description = stringResource(R.string.launcher_settings_smooth_volume_desc),
+                    checked = smoothVolume,
+                    onToggle = {
+                        smoothVolume = !smoothVolume
+                        com.nuvio.tv.core.launcher.LauncherVolumeKeys.setEnabled(context, smoothVolume)
+                    }
+                )
+            }
             if (secureGranted) {
                 LauncherToggleRow(
                     label = stringResource(R.string.launcher_settings_keep_override),
