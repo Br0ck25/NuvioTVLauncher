@@ -6,12 +6,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
@@ -28,8 +26,6 @@ fun UpdateBannerHost(
     onDismissUnknownSources: () -> Unit,
     onOpenUnknownSources: () -> Unit,
     onFeedbackShown: () -> Unit,
-    /** Launcher: false over the player and similar full-screen views, where no banner should appear. */
-    overlaysAllowed: Boolean = true,
     content: @Composable () -> Unit
 ) {
     val context = LocalContext.current
@@ -56,29 +52,23 @@ fun UpdateBannerHost(
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
-    // Launcher: banners across the top, as in base Nuvio. A newer release first; otherwise "updated to …" once after
-    // an update (its release notes, WhatsNewViewModel), or the release that was just installed automatically.
-    val whatsNew: com.nuvio.tv.updater.WhatsNewViewModel = androidx.hilt.navigation.compose.hiltViewModel()
-    val installedNotes by whatsNew.notes.collectAsState()
-    val newer = state.update?.takeIf { state.showBanner }
-    val installed = installedNotes ?: state.installedUpdate?.takeIf { state.showBanner }
-    val update = newer ?: installed
+    // A newer release takes the card; otherwise it can report the release that was just installed automatically.
+    val update = state.update ?: state.installedUpdate
 
     Box(modifier = Modifier.fillMaxSize()) {
         content()
-        if (overlaysAllowed && update != null) {
-            LauncherUpdateBanner(
-                state = state,
-                update = update,
-                justInstalled = newer == null,
-                onDownload = onDownload,
-                onInstall = onInstall,
-                onShowReleaseNotes = { showReleaseNotes = true },
-                onDismiss = { if (newer == null && installedNotes != null) whatsNew.dismiss() else onDismissBanner() },
-                modifier = Modifier.align(Alignment.TopCenter),
-                paused = showReleaseNotes
-            )
-        }
+    }
+
+    if (state.showBanner && update != null) {
+        UpdateBanner(
+            state = state,
+            update = update,
+            isInstalledUpdate = state.update == null,
+            onDownload = onDownload,
+            onInstall = onInstall,
+            onShowReleaseNotes = { showReleaseNotes = true },
+            onDismiss = onDismissBanner
+        )
     }
 
     if (showReleaseNotes && update != null) {

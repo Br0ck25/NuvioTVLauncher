@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -27,6 +28,7 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CloudDownload
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -202,4 +204,77 @@ private fun BannerButton(text: String, onClick: () -> Unit, primary: Boolean = f
     ) {
         Text(text, fontWeight = if (primary) FontWeight.SemiBold else FontWeight.Normal, maxLines = 1)
     }
+}
+
+/**
+ * Launcher: Nuvio One's [UpdateBannerHost], unchanged, with the banner above in place of its popup card. The host
+ * still handles everything else (unknown-sources prompt, messages); it's only told there is no card to show. Kept
+ * as a wrapper so Nuvio One's own update files merge in without conflicts. MainActivity calls this instead.
+ */
+@Composable
+fun LauncherUpdateBannerHost(
+    state: UpdateUiState,
+    onDismissBanner: () -> Unit,
+    onDownload: () -> Unit,
+    onInstall: () -> Unit,
+    onDismissUnknownSources: () -> Unit,
+    onOpenUnknownSources: () -> Unit,
+    onFeedbackShown: () -> Unit,
+    /** False over the player, Multiview and the first-run setup. */
+    overlaysAllowed: Boolean,
+    content: @Composable () -> Unit
+) {
+    var showReleaseNotes by remember { mutableStateOf(false) }
+    // A newer release first; otherwise "updated to …" once after an update (WhatsNewViewModel), or the release that
+    // was just installed automatically.
+    val whatsNew: com.nuvio.tv.updater.WhatsNewViewModel = androidx.hilt.navigation.compose.hiltViewModel()
+    val installedNotes by whatsNew.notes.collectAsState()
+    val newer = state.update?.takeIf { state.showBanner }
+    val update = newer ?: installedNotes ?: state.installedUpdate?.takeIf { state.showBanner }
+
+    UpdateBannerHost(
+        state = state.copy(showBanner = false),
+        onDismissBanner = onDismissBanner,
+        onDownload = onDownload,
+        onInstall = onInstall,
+        onDismissUnknownSources = onDismissUnknownSources,
+        onOpenUnknownSources = onOpenUnknownSources,
+        onFeedbackShown = onFeedbackShown
+    ) {
+        Box(Modifier.fillMaxSize()) {
+            content()
+            if (overlaysAllowed && update != null) {
+                LauncherUpdateBanner(
+                    state = state,
+                    update = update,
+                    justInstalled = newer == null,
+                    onDownload = onDownload,
+                    onInstall = onInstall,
+                    onShowReleaseNotes = { showReleaseNotes = true },
+                    onDismiss = { if (newer == null && installedNotes != null) whatsNew.dismiss() else onDismissBanner() },
+                    modifier = Modifier.align(Alignment.TopCenter),
+                    paused = showReleaseNotes
+                )
+            }
+        }
+    }
+    if (showReleaseNotes && update != null) {
+        UpdateReleaseNotesDialog(update = update, onDismiss = { showReleaseNotes = false })
+    }
+}
+
+/**
+ * Release notes as GitHub shows them: GitHub keeps each line break, but Markdown joins lines into one paragraph,
+ * so notes written line by line came out as one block of text. Each line ends in a hard break (two spaces) except
+ * blank lines and code blocks. GitHub's "Full Changelog" link line is dropped.
+ */
+internal fun readableNotes(raw: String): String {
+    var inCode = false
+    return raw.replace("\r\n", "\n").lines()
+        .filterNot { it.contains("Full Changelog", ignoreCase = true) }
+        .joinToString("\n") { line ->
+            if (line.trimStart().startsWith("```")) inCode = !inCode
+            if (inCode || line.isBlank() || line.endsWith("  ")) line else "$line  "
+        }
+        .trim()
 }
