@@ -37,18 +37,18 @@ enum class AppTileShape(val key: String) {
 }
 
 /**
- * Two tile shapes: [shape] for the Home Apps row, [menuShape] for the Apps page and the gear panel's Apps (pills
- * suit a list, circles a row). The menu follows the Home row until it is given its own.
+ * Two tile shapes: [shape] for the Home Apps row (circles by default), [menuShape] for the Apps page and the gear
+ * panel's Apps (pills by default: they suit a list).
  */
 object AppTileShapeStore {
     private const val PREFS = "launcher_app_tile_shape"
     private const val KEY = "shape"
     private const val KEY_MENU = "menu_shape"
 
-    private val _shape = MutableStateFlow(AppTileShape.BANNER)
+    private val _shape = MutableStateFlow(AppTileShape.CIRCLE)
     val shape: StateFlow<AppTileShape> = _shape.asStateFlow()
 
-    private val _menuShape = MutableStateFlow(AppTileShape.BANNER)
+    private val _menuShape = MutableStateFlow(AppTileShape.PILL)
     val menuShape: StateFlow<AppTileShape> = _menuShape.asStateFlow()
 
     @Volatile
@@ -60,8 +60,8 @@ object AppTileShapeStore {
         synchronized(this) {
             if (loaded) return
             val prefs = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            _shape.value = AppTileShape.fromKey(prefs.getString(KEY, null))
-            _menuShape.value = prefs.getString(KEY_MENU, null)?.let { AppTileShape.fromKey(it) } ?: _shape.value
+            _shape.value = prefs.getString(KEY, null)?.let { AppTileShape.fromKey(it) } ?: AppTileShape.CIRCLE
+            _menuShape.value = prefs.getString(KEY_MENU, null)?.let { AppTileShape.fromKey(it) } ?: AppTileShape.PILL
             loaded = true
         }
     }
@@ -73,8 +73,6 @@ object AppTileShapeStore {
             prefs.edit().putString(KEY_MENU, value.key).apply()
             _menuShape.value = value
         } else {
-            // The menu keeps following the Home row until it has a shape of its own.
-            if (!prefs.contains(KEY_MENU)) _menuShape.value = value
             prefs.edit().putString(KEY, value.key).apply()
             _shape.value = value
         }
@@ -96,8 +94,8 @@ enum class AppsRowSize(val key: String, val scale: Float) {
 
     companion object {
         private const val PREFS = "launcher_app_tile_shape"
-        private const val KEY = "row_size_v2" // sizes changed: earlier choices start again from Large
-        private val _size = MutableStateFlow(LARGE)
+        private const val KEY = "row_size_v2" // sizes changed: earlier choices start again from the default
+        private val _size = MutableStateFlow(MEDIUM)
         val size: StateFlow<AppsRowSize> = _size.asStateFlow()
         @Volatile private var loaded = false
 
@@ -105,7 +103,7 @@ enum class AppsRowSize(val key: String, val scale: Float) {
             if (loaded) return
             _size.value = values().firstOrNull {
                 it.key == context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null)
-            } ?: LARGE
+            } ?: MEDIUM
             loaded = true
         }
 

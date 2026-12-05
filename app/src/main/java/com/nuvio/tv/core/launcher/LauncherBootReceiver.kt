@@ -128,10 +128,8 @@ class LauncherBootReceiver : BroadcastReceiver() {
         CoroutineScope(Dispatchers.Default).launch {
             val kept = withTimeoutOrNull(40_000L) { setup.run(DeviceAction.KEEP_RUNNING, null) }
             Log.i(TAG, "Background setup: ${kept?.fold({ it }, { "failed: ${it.message}" }) ?: "timed out"}")
-            if (compile) {
-                val done = withTimeoutOrNull(300_000L) { setup.run(DeviceAction.OPTIMIZE_SPEED, null) }
-                Log.i(TAG, "Compile after update: ${done?.fold({ it }, { "failed: ${it.message}" }) ?: "timed out"}")
-            }
+            // The compile itself waits for standby, so it doesn't slow the first minutes after the update.
+            if (compile) LauncherIdleCompile.request(context)
         }
     }
 

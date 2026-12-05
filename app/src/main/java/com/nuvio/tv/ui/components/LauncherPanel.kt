@@ -42,7 +42,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 /*
  * Launcher: the panel look for the launcher's own menus and settings (the Launcher settings page, the app menu,
  * Change icon). One rounded row per option: an icon, a short label and, at the right, its value in small capitals.
- * Choices change in place with ‹ › (Left/Right), switches read ON or OFF. A row may carry one short line under its
+ * Choices change in place with ‹ › (Left/Right), switches use Nuvio's own switch. A row may carry one short line under its
  * label saying what it does.
  */
 
@@ -198,9 +198,7 @@ fun LauncherToggleRow(
     onToggle: () -> Unit,
     modifier: Modifier = Modifier,
     icon: ImageVector? = null,
-    description: String? = null,
-    onText: String = "On",
-    offText: String = "Off"
+    description: String? = null
 ) {
     LauncherRow(
         label = label,
@@ -208,21 +206,8 @@ fun LauncherToggleRow(
         description = description,
         onClick = onToggle,
         modifier = modifier,
-        valueContent = {
-            Box(
-                Modifier
-                    .background(if (checked) NuvioTheme.colors.FocusRing.copy(alpha = 0.22f) else Color.White.copy(alpha = 0.06f), RoundedCornerShape(50))
-                    .padding(horizontal = 10.dp, vertical = 4.dp)
-            ) {
-                Text(
-                    (if (checked) onText else offText).uppercase(),
-                    color = if (checked) Color.White else ValueColor,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    letterSpacing = 1.sp
-                )
-            }
-        }
+        // The same switch as Nuvio's own settings.
+        valueContent = { com.nuvio.tv.ui.screens.settings.SettingsTogglePill(checked = checked, enabled = true) }
     )
 }
 

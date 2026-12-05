@@ -148,11 +148,10 @@ internal class LoopbackAdbSetup(private val context: Context) : LocalAdbSetup {
     }
 
     /** The ahead-of-time compile (about 40% faster start), quietly after setup: it takes a minute or two. */
+    /** Waits for the TV's next standby (LauncherIdleCompile): run now, it made the first minutes after setup laggy. */
+    @Suppress("UNUSED_PARAMETER")
     private fun compileInBackground(connectPort: Int?) {
-        background.launch {
-            val result = run(DeviceAction.OPTIMIZE_SPEED, connectPort)
-            Log.i(TAG, "Compile after setup: ${result.fold({ it }, { "failed: ${it.message}" })}")
-        }
+        LauncherIdleCompile.request(context)
     }
 
     private fun perform(manager: AbsAdbConnectionManager, action: DeviceAction): String = when (action) {
