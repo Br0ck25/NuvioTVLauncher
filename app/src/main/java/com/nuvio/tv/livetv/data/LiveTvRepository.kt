@@ -146,6 +146,11 @@ class LiveTvRepository @Inject constructor(
             withContext(Dispatchers.IO) { runCatching { File(baseDir, "epg_channel_lists.bin").delete() } }
             // Saved channels and guide first: reading them only uses the device's storage.
             loadFromCache()
+            // The same add-on catalog saved twice (an old random id and the shared one): keep one.
+            runCatching {
+                val n = prefs.collapseAddonDuplicates()
+                if (n > 0) LIVE_REPORT.add("Took out $n duplicate add-on list(s)")
+            }.onFailure { Log.w(TAG, "Duplicate add-on list clean-up failed", it) }
             // Settings left behind by playlists deleted before this was done on delete (or deleted
             // on another TV and synced here). Not with no playlists at all: a fresh install or a
             // restore still on its way.
@@ -165,6 +170,9 @@ class LiveTvRepository @Inject constructor(
             }
             // Groups hidden or shown since the guide was stored (and from now on).
             watchHidden()
+            // Add-on lists are playlists only now. The old per-catalog rows are read by nothing, so they are
+            // cleared at start-up; otherwise they keep syncing to the other devices.
+            prefs.currentAddonChannelSources().takeIf { it.isNotEmpty() }?.let { prefs.updateAddonChannelSources { emptyList() } }
             // Space left empty in the guide database by earlier versions or updates.
             scheduleCompact()
             // Checking for playlist / guide updates uses the network and a lot of processing,
@@ -211,6 +219,18 @@ class LiveTvRepository @Inject constructor(
     fun refreshEpgOnly() {
         scope.launch { refreshInternal(forcePlaylists = false, forceEpg = true) }
     }
+
+    /** The countries this TV fills its guide in from (kept on this device, not synced). */
+    internal fun fallbackCountries(): Set<String> = CountryGuides.selected(context)
+
+    /** Saves this TV's fill-in countries, then reads the guides again. */
+    internal fun setFallbackCountries(codes: Set<String>) {
+        CountryGuides.setSelected(context, codes)
+        refreshEpgOnly()
+    }
+
+    /** The countries the fill-in database holds, for the settings list. Throws when it can't be reached. */
+    internal suspend fun fallbackIndex(): List<CountryGuides.Country> = CountryGuides.index(http)
 
     // Automatic updates run at low priority, so the screen and video stay smooth meanwhile.
     private suspend fun refreshStale() = withContext(BackgroundWork.quietUpdate) { refreshInternal(forcePlaylists = false, forceEpg = false) }
@@ -280,13 +300,18 @@ class LiveTvRepository @Inject constructor(
      * same list added again is left as it is. Returns the playlist's id.
      */
     suspend fun addAddonList(name: String, addonUrl: String, type: String, catalogId: String): String {
-        prefs.currentPlaylists().firstOrNull { it.isAddon && it.url == addonUrl && it.addonType == type && it.addonCatalog == catalogId }
-            ?.let { return it.id }
-        val id = UUID.randomUUID().toString()
+        val base = addonListBase(addonUrl)
+        val liveType = liveCatalogType(type)
+        prefs.currentPlaylists().firstOrNull {
+            it.isAddon && addonListBase(it.url) == base && liveCatalogType(it.addonType) == liveType && it.addonCatalog == catalogId
+        }?.let { return it.id }
+        // The same id on every device for the same add-on catalog (see addonListId), so two devices that
+        // add it merge into one list. It is also a safe file name.
+        val id = addonListId(base, catalogId, liveType)
         prefs.updatePlaylists {
             it + PlaylistSource(
-                id = id, name = name.ifBlank { "Add-on channels" }, url = addonUrl,
-                sourceType = PlaylistSource.ADDON_TYPE, addonType = type, addonCatalog = catalogId,
+                id = id, name = name.ifBlank { "Add-on channels" }, url = base,
+                sourceType = PlaylistSource.ADDON_TYPE, addonType = liveType, addonCatalog = catalogId,
                 importVod = false, vodSwitchSet = true
             )
         }
@@ -406,7 +431,7 @@ class LiveTvRepository @Inject constructor(
     suspend fun removePlaylist(id: String) {
         prefs.updatePlaylists { list -> list.filterNot { it.id == id } }
         stalker.invalidate(id)
-        File(playlistDir, "$id.m3u").delete()
+        playlistFile(id).delete()
         groupOrderFile(id).delete()
         addonGuideFile(id).delete()
         embeddedEpgUrls.remove(id)
@@ -433,7 +458,9 @@ class LiveTvRepository @Inject constructor(
     }
 
     suspend fun setPlaylistEnabled(id: String, enabled: Boolean) {
-        prefs.updatePlaylists { list -> list.map { if (it.id == id) it.copy(enabled = enabled) else it } }
+        // When it changed travels with it: the most recent on/off change wins across devices.
+        val now = System.currentTimeMillis()
+        prefs.updatePlaylists { list -> list.map { if (it.id == id) it.copy(enabled = enabled, enabledAt = now) else it } }
         if (!enabled) dropPlaylistNow(id)
         // Rebuild from the cached files first (turning a playlist on or off downloads nothing,
         // so the refresh alone wouldn't rebuild the channel list), then fetch anything missing.
@@ -477,7 +504,7 @@ class LiveTvRepository @Inject constructor(
 
     suspend fun removeEpg(id: String) {
         prefs.updateEpgSources { list -> list.filterNot { it.id == id } }
-        File(epgDir, "$id.xml").delete()
+        epgFile(id).delete()
         scope.launch { rebuild() }
     }
 
@@ -723,9 +750,10 @@ class LiveTvRepository @Inject constructor(
     private suspend fun sweepLeftoverFiles() {
         val now = System.currentTimeMillis()
         val oldEnough = now - 14L * 24 * HOUR
-        val guideIds = collectEpgTargets().mapTo(HashSet()) { it.fileId }
-        prefs.currentEpgSources().forEach { guideIds += it.id }
-        val playlistIds = prefs.currentPlaylists().mapTo(HashSet()) { it.id }
+        // Files are named by the id made file-safe (see fileNameForId), so the names kept are those.
+        val guideIds = collectEpgTargets().mapTo(HashSet()) { fileNameForId(it.fileId) }
+        prefs.currentEpgSources().forEach { guideIds += fileNameForId(it.id) }
+        val playlistIds = prefs.currentPlaylists().mapTo(HashSet()) { fileNameForId(it.id) }
         var freed = 0L
         var count = 0
         fun sweep(dir: File, idOf: (String) -> String, keep: Set<String>) {
@@ -737,7 +765,11 @@ class LiveTvRepository @Inject constructor(
             }
         }
         sweep(epgDir, { it.substringBefore(".xml").substringBefore(".tmp") }, guideIds)
-        sweep(playlistDir, { it.substringBefore(".m3u").substringBefore(".tmp") }, playlistIds)
+        // A playlist's ".m3u", and its ".groups" (Xtream group order) and ".addonguide" (add-on list) beside it.
+        sweep(playlistDir, { name ->
+            val n = name.removeSuffix(".tmp")
+            listOf(".m3u", ".groups", ".addonguide").firstOrNull { n.contains(it) }?.let { n.substringBefore(it) } ?: n
+        }, playlistIds)
         if (count > 0) LIVE_REPORT.add("Cleanup: deleted $count saved guide/playlist files no source uses (${freed / (1024 * 1024)} MB freed)")
     }
 
@@ -854,7 +886,9 @@ class LiveTvRepository @Inject constructor(
                 now - file.lastModified() > settings.epgRefreshHours.coerceAtLeast(1) * HOUR
             // A playlist saved again (its login, user agent…): its own guide is downloaded again too.
             val forcedHere = target.sourceId in forceIds || target.playlistId in forceIds
-            if (forceEpg || stale || forcedHere || guideHoles || (target.sourceId == null && changed && !file.exists())) {
+            // A fill-in country guide checks the database's index on every refresh (a small file); its
+            // data is only downloaded when the index shows it changed.
+            if (forceEpg || stale || forcedHere || guideHoles || target.fallbackCountry != null || (target.sourceId == null && changed && !file.exists())) {
                 setStatus(loading = true, message = statusText(R.string.iptv_repository_status_downloading_guide, target.name))
                 LIVE_REPORT.add("Downloading guide \"${target.name}\" (user agent: ${target.userAgent.ifBlank { "app default" }})")
                 val result = runCatching {
@@ -2358,7 +2392,9 @@ class LiveTvRepository @Inject constructor(
         /** How far this guide's listings are moved (its own time shift), in ms. */
         val shiftMs: Long = 0L,
         /** No user agent typed in for it (or its playlist): turned away, it's asked again as a media player. */
-        val autoAgent: Boolean = false
+        val autoAgent: Boolean = false,
+        /** A country guide from the fill-in database: only for channels of this country, and only where no other guide has them. */
+        val fallbackCountry: String? = null
     )
 
     /** Each guide file's time shift (ms), and each playlist's built-in guide shift, as last collected. */
@@ -2437,6 +2473,14 @@ class LiveTvRepository @Inject constructor(
                     )
                 }
             }
+        }
+        // The fill-in country guides this TV has chosen (see CountryGuides). Each is used by every
+        // playlist; it only fills channels no other guide covers.
+        for (code in CountryGuides.selected(context).sorted()) {
+            targets += EpgTarget(
+                "country_$code", null, "${code.uppercase(java.util.Locale.ROOT)} fill-in guide", CountryGuides.PREFIX + code, "",
+                autoAgent = false, fallbackCountry = code
+            )
         }
         // Which playlists each guide is for (each playlist's Guides switches). A playlist's own
         // built-in guide is always on for it (its "Load built-in guide" switch decides that).
@@ -2734,6 +2778,9 @@ class LiveTvRepository @Inject constructor(
      */
     private suspend fun buildProgramsInner(settings: LiveTvSettings, targets: List<EpgTarget>, forceRead: Boolean = false) = withContext(BackgroundWork.cpu()) {
         val all = _channels.value
+        // What the guide is pointed at right now, before this read replaces it. How many of these
+        // channels the new read matches decides whether the new result is worth storing at all.
+        val matchesBefore = _autoMatches.value
         if (all.isEmpty()) {
             rangeMutex.withLock {
                 guideShowing.incrementAndGet()
@@ -3107,10 +3154,13 @@ class LiveTvRepository @Inject constructor(
         //   2. a tvg-id match beats a name match
         //   3. then the one that goes further ahead, then the earlier guide in the list
         // so a guide full of placeholders can't hide real listings from another guide.
-        data class Candidate(val score: Long, val sourceId: String, val xmltvId: String)
+        // A fill-in country guide (CountryGuides) only offers channels of its own country, and a
+        // channel any other guide covers keeps that guide's pick.
+        data class Candidate(val score: Long, val sourceId: String, val xmltvId: String, val fallback: Boolean = false)
         fun choose(): HashMap<String, Candidate> {
             val best = HashMap<String, Candidate>()
             for (read in reads.values) {
+                val fallbackCountry = read.target.fallbackCountry
                 fun offer(xmlId: String, chans: Set<LiveChannel>, idMatch: Boolean) {
                     val m = read.meta[xmlId] ?: return
                     if (m.count <= 0) return
@@ -3119,8 +3169,12 @@ class LiveTvRepository @Inject constructor(
                     val score = guideRank(real, idMatch, m.lastStop, read.order)
                     chans.forEach { c ->
                         if (!guideFor(read.target.fileId, c.sourceId)) return@forEach // switched off for its playlist
+                        if (fallbackCountry != null && CountryGuides.countryOf(c.name, c.tvgId) != fallbackCountry) return@forEach
                         val cur = best[c.key]
-                        if (cur == null || score > cur.score) best[c.key] = Candidate(score, read.target.fileId, xmlId)
+                        val fallback = fallbackCountry != null
+                        // A fill-in only takes a channel no ordinary guide has; otherwise the best score wins.
+                        val wins = cur == null || (!fallback && cur.fallback) || (fallback == cur.fallback && score > cur.score)
+                        if (wins) best[c.key] = Candidate(score, read.target.fileId, xmlId, fallback)
                     }
                 }
                 read.idHits.forEach { (xmlId, chans) -> offer(xmlId, chans, idMatch = true) }
@@ -3183,6 +3237,37 @@ class LiveTvRepository @Inject constructor(
         val links = HashMap<String, EpgDatabase.GuideLink>(auto.size + overrides.size)
         auto.forEach { (key, a) -> links[key] = EpgDatabase.GuideLink(a.sourceId, a.xmltvId, tvgShifts[key] ?: 0L) }
         overrides.forEach { (key, a) -> if (!a.isNone) links[key] = EpgDatabase.GuideLink(a.sourceId, a.xmltvId, tvgShifts[key] ?: 0L) }
+        // A re-read must never leave the guide worse off than it already was.
+        //
+        // A guide file whose listings have not arrived yet — a provider still filling in its
+        // schedule, or a read that only sees part of it — matches almost nothing, where the copy
+        // already stored matched thousands. Storing that result wiped a working guide and left it
+        // empty, and the next update read the same incomplete file and wiped it again, so it never
+        // came back. Keeping the copy we have is always better than replacing it with less.
+        //
+        // Only a collapse is refused, and only for guides still switched on:
+        //  * more than half the coverage lost is a file that is still filling in, never a real
+        //    change — a playlist edit or a guide losing a few channels is stored as before.
+        //  * channels that are gone from the playlist are not counted, so deleting channels or a
+        //    playlist never trips this.
+        //  * removing or disabling a guide leaves its channels out of the count for the same
+        //    reason: taking its listings away is what was asked for.
+        val liveGuideFiles = reads.values.mapTo(HashSet()) { it.target.fileId }
+        val previousLinks = matchesBefore.count { (key, match) ->
+            key in channelKeys && key !in overrides && match.sourceId in liveGuideFiles
+        }
+        val newCoverage = auto.size
+        if (guideReadCollapsed(previousLinks, newCoverage)) {
+            LIVE_REPORT.add(
+                "Guide: kept the guide already stored — this read matched $newCoverage channels " +
+                    "against the ${previousLinks} it had before. The file is probably still " +
+                    "filling in, so nothing was replaced."
+            )
+            // Nothing is stored and nothing on screen is touched: the guide that already works
+            // stays exactly as it is, and the next update tries the file again.
+            return@withContext
+        }
+
         val storeStart = System.currentTimeMillis()
         val stored = runCatching {
             val fp = guideFingerprint(settings, targets)
@@ -3494,11 +3579,12 @@ class LiveTvRepository @Inject constructor(
 
     // ---------------------------------------------------------------- IO helpers
 
-    private fun playlistFile(id: String) = File(playlistDir, "$id.m3u")
+    // Named by the playlist's id, made file-safe (see fileNameForId).
+    private fun playlistFile(id: String) = File(playlistDir, "${fileNameForId(id)}.m3u")
     /** An Xtream login's group names in the provider's order (see [PlaylistGroupOrder]). */
-    private fun groupOrderFile(id: String) = File(playlistDir, "$id.groups")
+    private fun groupOrderFile(id: String) = File(playlistDir, "${fileNameForId(id)}.groups")
     /** Present for an add-on list that brings its own guide (found when the list is read). */
-    private fun addonGuideFile(id: String) = File(playlistDir, "$id.addonguide")
+    private fun addonGuideFile(id: String) = File(playlistDir, "${fileNameForId(id)}.addonguide")
 
     /** The providers' own group order, for the guide's group list. */
     private suspend fun loadGroupOrder() {
@@ -3516,7 +3602,8 @@ class LiveTvRepository @Inject constructor(
             ranks
         }.getOrDefault(emptyMap())
     }
-    private fun epgFile(id: String) = File(epgDir, "$id.xml")
+    // An add-on list's built-in guide is "auto_addon_<playlist id>", so the id is made file-safe here too.
+    private fun epgFile(id: String) = File(epgDir, "${fileNameForId(id)}.xml")
 
     /**
      * Downloads [url] to [target]. Returns false when nothing changed: the server said "not
@@ -3652,6 +3739,13 @@ class LiveTvRepository @Inject constructor(
      * IPTV apps. The one that worked is remembered for that guide on this TV.
      */
     private suspend fun downloadGuide(target: EpgTarget, file: File, full: Boolean): Boolean {
+        // A country guide from the fill-in database: kept up to date by its sha256, not by the
+        // guide's own address.
+        target.fallbackCountry?.let { code ->
+            val changed = CountryGuides.refresh(http, code, file)
+            if (changed) { markChanged(file); LIVE_REPORT.add("Fill-in guide ${code.uppercase(java.util.Locale.ROOT)}: updated") }
+            return changed
+        }
         // A guide file sent from a phone: the new file (when one came) becomes this guide's copy.
         if (GuideUploads.isUpload(target.url)) {
             GuideUploads.init(context.filesDir)
@@ -4317,6 +4411,12 @@ class LiveTvRepository @Inject constructor(
         if (pl.hasCatalog) return@withContext
         val file = playlistFile(pl.id)
         val scan = if (file.exists()) scanPlaylistLinks(file) else null
+        // Once per playlist and app start: what kinds of link the playlist holds, so a report
+        // can say why movies or series are missing from On Demand (links the app does not
+        // recognise as movies or episodes are treated as channels).
+        if (file.exists() && linkLoginChecked.add("shape|" + pl.id)) {
+            linkShapeSummary(file)?.let { LIVE_REPORT.add("Playlist \"${pl.name}\": links: $it") }
+        }
         val hasVodEntries = scan?.second ?: pl.vodInPlaylist
         val login = pl.loginInLink() ?: scan?.first
         // The login kept for the channel links: the accepted one, the last accepted one when the
@@ -4373,6 +4473,48 @@ class LiveTvRepository @Inject constructor(
             "Playlist \"${pl.name}\": " + if (hasVodEntries) "lists movies or episodes, added to On Demand" else "no longer lists movies or episodes"
         )
     }
+
+    /**
+     * A one-line count of a playlist's links by kind, for the debug report, with the shape of
+     * the ones that are neither marked live, movie or series nor end like a video file. Logins
+     * and ids never appear: path parts are reduced to "x" and numbers to "#".
+     */
+    private fun linkShapeSummary(file: File): String? = runCatching {
+        var live = 0; var movie = 0; var series = 0; var byEnding = 0; var other = 0
+        val shapes = LinkedHashMap<String, Int>()
+        val known = setOf("live", "movie", "movies", "series", "vod", "play", "stream", "hls", "m3u8", "ts")
+        openMaybeGzip(file).reader(Charsets.UTF_8).buffered(64 * 1024).useLines { lines ->
+            for (raw in lines) {
+                val line = raw.trim()
+                if (line.isEmpty() || line[0] == '#') continue
+                val link = line.substringBefore('|')
+                when {
+                    Regex("""/live/""", RegexOption.IGNORE_CASE).containsMatchIn(link) -> live++
+                    Regex("""/(movie|movies)/""", RegexOption.IGNORE_CASE).containsMatchIn(link) -> movie++
+                    Regex("""/series/""", RegexOption.IGNORE_CASE).containsMatchIn(link) -> series++
+                    Regex("""\.(mp4|mkv|avi|mov|wmv|m4v|webm|flv)(\?|$)""", RegexOption.IGNORE_CASE).containsMatchIn(link) -> byEnding++
+                    else -> {
+                        other++
+                        val path = link.substringAfter("://", link).substringBefore('?')
+                        val parts = path.split('/')
+                        val shape = parts.drop(1).joinToString("/") { part ->
+                            when {
+                                part.isEmpty() -> ""
+                                part.all { it.isDigit() } -> "#"
+                                part.lowercase() in known -> part.lowercase()
+                                part.substringAfterLast('.', "").let { it.length in 2..4 && part.substringBeforeLast('.').all { c -> c.isDigit() } } ->
+                                    "#." + part.substringAfterLast('.').lowercase()
+                                else -> "x"
+                            }
+                        }
+                        if (shapes.size < 6 || shape in shapes) shapes[shape] = (shapes[shape] ?: 0) + 1
+                    }
+                }
+            }
+        }
+        "$live live, $movie movie, $series series, $byEnding by file ending only, $other other" +
+            if (shapes.isEmpty()) "" else " (other looks like: " + shapes.entries.joinToString("; ") { "${it.key} x${it.value}" } + ")"
+    }.getOrNull()
 
     /**
      * Reads a playlist's links for two things: the Xtream login in its channel links (the first

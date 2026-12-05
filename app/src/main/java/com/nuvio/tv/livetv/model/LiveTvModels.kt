@@ -116,7 +116,12 @@ data class PlaylistSource(
      * Add-on channel lists: their channels get listings from your guides by channel name (they
      * have no guide ids of their own). Switched off when the matches are wrong.
      */
-    val guideNameMatch: Boolean = true
+    val guideNameMatch: Boolean = true,
+    /**
+     * When [enabled] last changed (epoch ms; 0 = never, or saved before this existed). Synced: for
+     * add-on lists the most recent on/off change wins across devices (see TvAddonEnabled).
+     */
+    val enabledAt: Long = 0L
 ) {
     /** The user agent requests for this playlist go out with ("" = the app default). */
     val effectiveUserAgent: String get() = userAgent.ifBlank { fallbackUserAgent }

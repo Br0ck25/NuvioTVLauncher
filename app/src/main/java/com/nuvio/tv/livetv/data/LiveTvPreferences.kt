@@ -970,16 +970,47 @@ class LiveTvPreferences @Inject constructor(
         deviceStore.edit { it[Keys.removedSources] = (it[Keys.removedSources] ?: emptySet()) + scoped }
     }
 
-    suspend fun removedSourceIds(): Set<String> = deviceStore.data.first()[Keys.removedSources] ?: emptySet()
+    /**
+     * The removal notes for the main sync (profiles with their own Drive excluded), or, with a
+     * [profileId], only that profile's. A note without a profile belongs to profile 1.
+     */
+    suspend fun removedSourceIds(profileId: Int? = null): Set<String> {
+        val all = deviceStore.data.first()[Keys.removedSources] ?: emptySet()
+        if (profileId == null && profilesWithOwnDriveSync.isEmpty()) return all
+        return all.filterTo(HashSet()) { value ->
+            val owner = value.substringBefore('|', "").toIntOrNull() ?: 1
+            if (profileId == null) owner !in profilesWithOwnDriveSync else owner == profileId
+        }
+    }
 
     suspend fun forgetRemovedSources(ids: Set<String>) {
         if (ids.isEmpty()) return
         deviceStore.edit { it[Keys.removedSources] = (it[Keys.removedSources] ?: emptySet()) - ids }
     }
 
+    /** Notes duplicate playlists a sync took out of profile [profileId], so the removal reaches the other devices. */
+    suspend fun noteRemovedPlaylists(profileId: Int, ids: Set<String>) {
+        val scoped = ids.filter { it.isNotBlank() }.mapTo(HashSet()) { "$profileId|$it" }
+        if (scoped.isEmpty()) return
+        deviceStore.edit { it[Keys.removedSources] = (it[Keys.removedSources] ?: emptySet()) + scoped }
+    }
+
+    /**
+     * Takes duplicate add-on lists (same add-on, type and catalog) out of the active profile's
+     * playlists, noting them as removed so sync passes that on. Returns how many were taken out.
+     */
+    suspend fun collapseAddonDuplicates(): Int {
+        val before = currentPlaylists()
+        if (AddonListDuplicates.collapse(before).size == before.size) return 0
+        var removed = 0
+        updatePlaylists { list -> AddonListDuplicates.collapse(list).also { removed = list.size - it.size } }
+        return removed
+    }
+
     /** Clears this profile's Live TV setup when the profile is deleted. */
     suspend fun removeProfileData(profileId: Int) = sourceMutations.withLock {
         if (profileId <= 1) return@withLock
+        onProfileDataRemoved?.invoke(profileId)
         val before = store.data.first()
         val removedIds = decodePlaylists(before[own(Keys.playlists, profileId)]).map { it.id } +
             decodeEpgs(before[own(Keys.epgs, profileId)]).map { it.id }
@@ -1927,16 +1958,39 @@ class LiveTvPreferences @Inject constructor(
     val changes: Flow<Unit> = store.data.map { }
 
     /**
+     * Profiles that keep their own Google Drive backup. The main sync (Drive and account) leaves
+     * their keys and removal notes alone, so it can't overwrite what their own account holds.
+     */
+    @Volatile var profilesWithOwnDriveSync: Set<Int> = context.applicationContext
+        .getSharedPreferences("livetv_drive_profiles", Context.MODE_PRIVATE)
+        .getStringSet("profiles_with_drive", emptySet()).orEmpty()
+        .mapNotNullTo(HashSet()) { it.toIntOrNull() }
+
+    /** Called with the profile id when a profile's Live TV data is deleted. */
+    @Volatile var onProfileDataRemoved: ((Int) -> Unit)? = null
+
+    /**
+     * Whether the stored key [name] belongs to the sync being run: with no [profileId] the main
+     * sync (everything except profiles with their own Drive), otherwise that profile's keys only.
+     */
+    private fun inSyncScope(name: String, profileId: Int?): Boolean {
+        val owner = PROFILE_SUFFIX.find(name)?.value?.removePrefix("_p")?.toIntOrNull()
+        return if (profileId == null) owner == null || owner !in profilesWithOwnDriveSync else owner == profileId
+    }
+
+    /**
      * Everything worth carrying to another TV, as JSON: sources, settings, favorites, hidden
      * channels, groups, renames and EPG assignments. Left out: what this TV last watched, and
      * download status (last updated, errors, counts), which differs per TV and changes constantly.
      */
-    suspend fun exportForSync(): JSONObject {
+    suspend fun exportForSync(profileId: Int? = null): JSONObject {
         val p = store.data.first()
         val out = JSONObject()
         p.asMap().forEach { (key, value) ->
             val name = key.name
             if (name in SYNC_EXCLUDED || name == com.nuvio.vpn.android.VpnBackup.KEY) return@forEach
+            if (TvAddonEnabled.isKey(name)) return@forEach
+            if (!inSyncScope(name, profileId)) return@forEach
             val entry = when (value) {
                 is Boolean -> JSONObject().put("t", "b").put("v", value)
                 is Int -> JSONObject().put("t", "i").put("v", value)
@@ -1965,6 +2019,13 @@ class LiveTvPreferences @Inject constructor(
             } ?: return@forEach
             out.put(name, entry)
         }
+        // Every save carries the add-on lists' on/off map (list id to on/off and when it last changed)
+        // for exactly this TV's add-on lists, per profile. The most recent change wins on every device.
+        out.keys().asSequence().toList().filter { it.replace(PROFILE_SUFFIX, "") == Keys.playlists.name }.forEach { k ->
+            out.put(TvAddonEnabled.keyFor(k), TvAddonEnabled.entry(TvAddonEnabled.fromPlaylists(out.optJSONObject(k)?.optString("v"))))
+        }
+        // A single profile's own backup carries that profile's keys only, never the device's VPN setup.
+        if (profileId != null) return out
         val vpnKey = stringPreferencesKey(com.nuvio.vpn.android.VpnBackup.KEY)
         val vpn = com.nuvio.vpn.android.VpnBackup.prepareExport(context, p[vpnKey])
         if (p[vpnKey] != null) store.edit { it.remove(vpnKey) }
@@ -1991,21 +2052,26 @@ class LiveTvPreferences @Inject constructor(
     }
 
     /** Replaces this TV's Live TV setup with [data] from [exportForSync], keeping per-TV state. */
-    suspend fun importFromSync(data: JSONObject): Set<String> = sourceMutations.withLock {
-        data.optJSONObject(com.nuvio.vpn.android.VpnBackup.KEY)?.optString("v")?.let {
-            com.nuvio.vpn.android.VpnBackup.restoreSetup(context, it)
+    suspend fun importFromSync(data: JSONObject, profileId: Int? = null): Set<String> = sourceMutations.withLock {
+        if (profileId == null) {
+            data.optJSONObject(com.nuvio.vpn.android.VpnBackup.KEY)?.optString("v")?.let {
+                com.nuvio.vpn.android.VpnBackup.restoreSetup(context, it)
+            }
         }
         // Playlists whose address or login changed: they need downloading again.
         val changed = HashSet<String>()
         store.edit { p ->
             val localAddons = decodeAddonChannels(p[Keys.addonChannels]).associateBy { it.id }
             // Remove synced keys the other TV doesn't have, then write everything it does.
-            p.asMap().keys.filter { it.name !in SYNC_EXCLUDED && !data.has(it.name) }.forEach {
+            p.asMap().keys.filter { it.name !in SYNC_EXCLUDED && !data.has(it.name) && inSyncScope(it.name, profileId) }.forEach {
                 @Suppress("UNCHECKED_CAST")
                 p.remove(it as Preferences.Key<Any>)
             }
             data.keys().forEach { name ->
                 if (name in SYNC_EXCLUDED || name == com.nuvio.vpn.android.VpnBackup.KEY) return@forEach
+                // The add-on on/off map is written from this TV's own lists on every save, never stored.
+                if (TvAddonEnabled.isKey(name)) return@forEach
+                if (!inSyncScope(name, profileId)) return@forEach
                 val e = data.optJSONObject(name) ?: return@forEach
                 when (e.optString("t")) {
                     "b" -> p[booleanPreferencesKey(name)] = e.optBoolean("v")
@@ -2073,6 +2139,7 @@ class LiveTvPreferences @Inject constructor(
                     name = o.optString("name"),
                     url = o.optString("url"),
                     enabled = o.optBoolean("enabled", true),
+                    enabledAt = o.optLong("enabledAt", 0L),
                     userAgent = o.optString("userAgent"),
                     fallbackUserAgent = o.optString("fallbackUserAgent"),
                     useEmbeddedEpg = o.optBoolean("useEmbeddedEpg", true),
@@ -2102,7 +2169,10 @@ class LiveTvPreferences @Inject constructor(
                     linkPassword = o.optString("linkPassword"),
                     vodInPlaylist = o.optBoolean("vodInPlaylist", false),
                     catchupFormat = o.optString("catchupFormat"),
-                    dispatcharr = o.optBoolean("dispatcharr", false)
+                    dispatcharr = o.optBoolean("dispatcharr", false),
+                    // Add-on lists: without these the saved list can't find its catalog again.
+                    addonType = o.optString("addonType"),
+                    addonCatalog = o.optString("addonCatalog")
                 )
             }
         }.getOrDefault(emptyList())
@@ -2114,7 +2184,7 @@ class LiveTvPreferences @Inject constructor(
             arr.put(
                 JSONObject()
                     .put("id", s.id).put("name", s.name).put("url", s.url)
-                    .put("enabled", s.enabled).put("userAgent", s.userAgent)
+                    .put("enabled", s.enabled).put("enabledAt", s.enabledAt).put("userAgent", s.userAgent)
                     .put("fallbackUserAgent", s.fallbackUserAgent)
                     .put("useEmbeddedEpg", s.useEmbeddedEpg)
                     .put("xtreamServer", s.xtreamServer).put("xtreamUsername", s.xtreamUsername)
@@ -2136,6 +2206,8 @@ class LiveTvPreferences @Inject constructor(
                         if (s.guidesOff.isNotEmpty()) put("guidesOff", JSONArray(s.guidesOff.sorted()))
                         val type = if (s.isStalker) "stalker" else s.sourceType
                         if (type.isNotBlank()) put("sourceType", type)
+                        if (s.addonType.isNotBlank()) put("addonType", s.addonType)
+                        if (s.addonCatalog.isNotBlank()) put("addonCatalog", s.addonCatalog)
                         s.stalkerConfig?.let { put("stalkerConfig", JSONObject(it.toJson().toString())) }
                     }
             )
