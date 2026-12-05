@@ -16,6 +16,7 @@ import androidx.compose.material3.Divider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -247,10 +248,20 @@ fun PosterOptionsHost(
     calendarBell: Boolean = false
 ) {
     val target = state.target
+    // Lives as long as the host, not the dialog: the bell dismisses the dialog on tap, and a scope made
+    // inside the dialog would be cancelled before the save finished.
+    val hostScope = rememberCoroutineScope()
     if (target != null) {
         val isSeries = isSeriesLikeType(target.apiType)
         val bell = if (calendarBell && isSeries) {
-            com.nuvio.tv.livetv.calendar.rememberShowBell(target.id, null, target.name, target.poster, target.background)
+            com.nuvio.tv.livetv.calendar.rememberShowBell(
+                id = target.id,
+                imdbId = null,
+                name = target.name,
+                poster = target.poster,
+                background = target.background,
+                scope = hostScope,
+            )
         } else null
         PosterOptionsDialog(
             title = target.name,
