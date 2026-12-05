@@ -2,6 +2,7 @@ package com.nuvio.tv.core.curio
 
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.WatchProgress
+import kotlin.math.ln1p
 
 /**
  * Turns watch history into the taste anchors Curio ranks against.
@@ -29,13 +30,15 @@ internal object CurioSeeds {
         reactions: CurioReactions = CurioReactions(),
         dismissed: Set<String> = emptySet(),
         limit: Int = CURIO_SEED_LIMIT,
+        /** Episodes this profile has watched, per show, keyed by the lowercased content id. */
+        episodesWatched: Map<String, Int> = emptyMap(),
     ): List<CurioSeed> =
         history
             .asSequence()
             .filter { it.contentId.isNotBlank() && it.name.isNotBlank() }
             .filterNot { it.curioSeedKey() in dismissed }
             .groupBy { it.curioSeedKey() }
-            .mapNotNull { (key, entries) -> seedFor(key, entries, reactions) }
+            .mapNotNull { (key, entries) -> seedFor(key, entries, reactions, episodesWatched) }
             // The most recent taste leads, and the eight seeds come from the eight latest shows.
             // Deduplicated on kind and id: a film and a series can share an addon id, and they are
             // different tastes, so keying on the id alone would silently drop one of them.
@@ -61,6 +64,7 @@ internal object CurioSeeds {
         key: String,
         entries: List<WatchProgress>,
         reactions: CurioReactions,
+        episodesWatched: Map<String, Int>,
     ): SeedEntry? {
         val newest = entries.maxByOrNull { it.lastWatched } ?: return null
         val isSeries = entries.any { it.season != null && it.episode != null } ||
@@ -68,7 +72,15 @@ internal object CurioSeeds {
         val completion = if (isSeries) {
             // A show counts as finished when its latest episode was finished; that is the only
             // signal the history carries, and it is the same rule Continue Watching uses.
-            if (newest.curioCountsAsFinished()) SERIES_FINISHED else seriesProgressWeight(entries)
+            val base = if (newest.curioCountsAsFinished()) SERIES_FINISHED else seriesProgressWeight(entries)
+            // How many episodes were watched says how much the profile stayed with the show. The
+            // show is still one seed; this only sets how hard that one seed pulls.
+            val contentId = key.substringAfter(':')
+            val watchedEpisodes = maxOf(
+                episodesWatched[contentId] ?: 0,
+                entries.mapNotNullTo(HashSet<Pair<Int, Int>>()) { e -> e.season?.let { s -> e.episode?.let { s to it } } }.size,
+            )
+            base * episodeDepthWeight(watchedEpisodes)
         } else {
             when {
                 newest.curioCountsAsFinished() -> MOVIE_FINISHED
@@ -121,6 +133,16 @@ internal object CurioSeeds {
         }
     }
 
+    /**
+     * A multiplier from 0.85 (one episode) up to 1.25 (a long run), rising with the log of the count
+     * so the first few episodes say the most and a binge does not swamp every other taste.
+     */
+    internal fun episodeDepthWeight(episodes: Int): Double {
+        if (episodes <= 0) return 1.0
+        val depth = ln1p(episodes.toDouble()) / ln1p(CURIO_EPISODE_SATURATION.toDouble())
+        return EPISODE_DEPTH_FLOOR + (EPISODE_DEPTH_CEILING - EPISODE_DEPTH_FLOOR) * depth.coerceAtMost(1.0)
+    }
+
     private fun progressWeight(fraction: Float): Double = when {
         fraction >= 0.5f -> 1.0
         fraction >= 0.1f -> 0.7
@@ -155,6 +177,10 @@ private const val SERIES_FINISHED = 1.25
 private const val SERIES_WELL_WATCHED = 1.1
 private const val SERIES_STARTED = 0.9
 private const val SERIES_FINISHED_EPISODES = 3
+/** Episode count at which a show's depth weight stops rising. */
+internal const val CURIO_EPISODE_SATURATION = 12
+private const val EPISODE_DEPTH_FLOOR = 0.85
+private const val EPISODE_DEPTH_CEILING = 1.25
 /**
  * A deliberate rating counts for far more than an inferred one.
  *

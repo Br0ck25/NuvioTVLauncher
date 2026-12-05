@@ -231,16 +231,76 @@ class CurioEngineTest {
     }
 
     @Test
-    fun `the newer mood prefers a recent release`() {
-        val taste = tasteOf(seed("Arrival", setOf("drama")))
+    fun `the funny mood prefers comedy within a shared taste`() {
+        val taste = tasteOf(seed("Arrival", setOf("drama", "comedy")))
         val candidates = listOf(
-            CurioCandidate(item("old", "Old", genres = listOf("drama"), rating = 8f, released = "1994"), CurioKind.Movie),
-            CurioCandidate(item("new", "New", genres = listOf("drama"), rating = 8f, released = "2025"), CurioKind.Movie),
+            CurioCandidate(item("drama", "Drama", genres = listOf("drama"), rating = 8f, released = "2010"), CurioKind.Movie),
+            CurioCandidate(item("dramedy", "Dramedy", genres = listOf("drama", "comedy"), rating = 8f, released = "2010"), CurioKind.Movie),
         )
 
-        val picks = pickForTaste(candidates, taste, mood = CurioMood.Newer, nowYear = 2025)
+        val picks = pickForTaste(candidates, taste, mood = CurioMood.Funny, nowYear = 2025)
 
-        assertEquals("new", picks.first().item.id)
+        assertEquals("dramedy", picks.first().item.id)
+    }
+
+    @Test
+    fun `animation alone does not make a title feel-good`() {
+        val taste = tasteOf(seed("Arrival", setOf("animation", "action & adventure", "drama")))
+        val candidates = listOf(
+            CurioCandidate(item("aot", "Attack on Titan", genres = listOf("animation", "action & adventure", "drama"), rating = 8.5f), CurioKind.Movie),
+        )
+
+        assertTrue(pickForTaste(candidates, taste, mood = CurioMood.FeelGood).isEmpty())
+    }
+
+    @Test
+    fun `a sitcom with a supernatural tag is not feel-good`() {
+        val taste = tasteOf(seed("Arrival", setOf("comedy", "sci-fi & fantasy")))
+        val candidates = listOf(
+            CurioCandidate(item("ghosts", "Ghosts", genres = listOf("comedy", "sci-fi & fantasy"), rating = 8f), CurioKind.Movie),
+        )
+
+        assertTrue(pickForTaste(candidates, taste, mood = CurioMood.FeelGood).isEmpty())
+    }
+
+    @Test
+    fun `a comedy with family tags still counts as feel-good`() {
+        val taste = tasteOf(seed("Arrival", setOf("comedy", "family")))
+        val candidates = listOf(
+            CurioCandidate(item("fam", "Family Comedy", genres = listOf("comedy", "family"), rating = 7.5f), CurioKind.Movie),
+        )
+
+        assertEquals(listOf("fam"), pickForTaste(candidates, taste, mood = CurioMood.FeelGood).map { it.item.id })
+    }
+
+    @Test
+    fun `a fantasy war epic is not strange`() {
+        val taste = tasteOf(seed("Arrival", setOf("sci-fi & fantasy", "action & adventure", "drama")))
+        val candidates = listOf(
+            CurioCandidate(item("got", "Game of Thrones", genres = listOf("sci-fi & fantasy", "action & adventure", "drama"), rating = 9f), CurioKind.Movie),
+        )
+
+        assertTrue(pickForTaste(candidates, taste, mood = CurioMood.Strange).isEmpty())
+    }
+
+    @Test
+    fun `a sci-fi mystery drama stays strange`() {
+        val taste = tasteOf(seed("Arrival", setOf("sci-fi & fantasy", "mystery", "drama")))
+        val candidates = listOf(
+            CurioCandidate(item("st", "Stranger Things", genres = listOf("sci-fi & fantasy", "mystery", "drama"), rating = 8.7f), CurioKind.Movie),
+        )
+
+        assertEquals(listOf("st"), pickForTaste(candidates, taste, mood = CurioMood.Strange).map { it.item.id })
+    }
+
+    @Test
+    fun `a romance is not strange`() {
+        val taste = tasteOf(seed("Arrival", setOf("romance", "drama")))
+        val candidates = listOf(
+            CurioCandidate(item("romance", "Take My Heart", genres = listOf("romance", "drama"), rating = 8f), CurioKind.Movie),
+        )
+
+        assertTrue(pickForTaste(candidates, taste, mood = CurioMood.Strange).isEmpty())
     }
 
     // ---------------------------------------------------------------- hidden gems

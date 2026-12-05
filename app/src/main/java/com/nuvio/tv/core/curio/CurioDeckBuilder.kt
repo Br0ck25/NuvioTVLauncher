@@ -31,10 +31,18 @@ internal object CurioDeckBuilder {
         nowYear: Int? = null,
         /** Restricts the shelf to one genre; null means every taste. */
         genre: String? = null,
+        /** Restricts the shelf to a documentary or anime filter; null means no filter. */
+        filter: CurioFilter? = null,
+        /** Episodes watched per show (lowercased content id), so a show weighs by how much was watched. */
+        episodesWatched: Map<String, Int> = emptyMap(),
+        /** TMDB's recommendations keyed by the watched title they came from; each keeps that title as its reason. */
+        recommendations: Map<String, List<MetaPreview>> = emptyMap(),
+        /** Each mood's own list of titles (see CurioMoodLists). A mood without one ranks the shared pool. */
+        moodPools: Map<CurioMood, List<MetaPreview>> = emptyMap(),
     ): CurioDeck {
         if (catalogRows.isEmpty() || history.isEmpty()) return CurioDeck()
 
-        val seeds = CurioSeeds.build(history, reactions, dismissed)
+        val seeds = CurioSeeds.build(history, reactions, dismissed, episodesWatched = episodesWatched)
         if (seeds.isEmpty()) return CurioDeck()
 
         // Genres live in the catalog, not the history, so a seed learns them from the same
@@ -53,7 +61,16 @@ internal object CurioDeckBuilder {
         }.filter { it.genres.isNotEmpty() }
         if (seedsWithGenres.isEmpty()) return CurioDeck()
 
-        val candidates = catalogRows
+        // Recommendations come first, so a title both recommended and in a catalogue keeps the watched title as its reason.
+        val recommended = recommendations.flatMap { (seedName, items) ->
+            items.mapNotNull { item ->
+                val kind = curioKindOf(item.type) ?: return@mapNotNull null
+                val key = keyFor(kind, item.id)
+                if (key in watchedKeys || key in inProgressKeys) return@mapNotNull null
+                CurioCandidate(item = item, kind = kind, relatedTo = setOf(seedName))
+            }
+        }
+        val fromCatalogs = catalogRows
             .flatMap { row -> row.items }
             .mapNotNull { item ->
                 val kind = curioKindOf(item.type) ?: return@mapNotNull null
@@ -61,13 +78,27 @@ internal object CurioDeckBuilder {
                 if (key in watchedKeys || key in inProgressKeys) return@mapNotNull null
                 CurioCandidate(item = item, kind = kind)
             }
+        val candidates = (recommended + fromCatalogs)
             .distinctBy { keyFor(it.kind, it.item.id) }
         if (candidates.isEmpty()) return CurioDeck()
 
-        return buildCurioDeck(
-            candidates = filterByGenre(candidates, genre),
+        // Each mood's own titles, minus what the viewer has already watched, filtered the same way as the pool.
+        val pools = moodPools.mapValues { (_, items) ->
+            val asCandidates = items.mapNotNull { item ->
+                val kind = curioKindOf(item.type) ?: return@mapNotNull null
+                val key = keyFor(kind, item.id)
+                if (key in watchedKeys || key in inProgressKeys) return@mapNotNull null
+                CurioCandidate(item = item, kind = kind)
+            }
+            filterByCurioFilter(filterByGenre(asCandidates, genre), filter)
+        }
+
+        // Every mood's shelf is worked out together, so the shelf shown for this mood never repeats a
+        // title that another mood holds.
+        val shelves = buildCurioMoodDecks(
+            candidates = filterByCurioFilter(filterByGenre(candidates, genre), filter),
+            moodPools = pools,
             seeds = seedsWithGenres,
-            mood = mood,
             reactions = reactions,
             dismissed = dismissed,
             rotationSeed = rotationSeed,
@@ -80,6 +111,9 @@ internal object CurioDeckBuilder {
                 }
             ),
         )
+        val deck = shelves[mood] ?: CurioDeck()
+        // Anime has no moods: its shelf is one flat list of suggestions.
+        return if (filter == CurioFilter.Anime) deck.flatAnimeShelf() else deck.capTotal()
     }
 
     /** The key a title is remembered under, matching [CurioSeeds] and the reaction store. */

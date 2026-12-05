@@ -117,6 +117,9 @@ fun HeroContentSection(
     onToggleMovieWatched: () -> Unit,
     ratingState: TrackingRatingState = TrackingRatingState(),
     onRateClick: () -> Unit = {},
+    /** Curio rating: the Rate control, for films and series Curio ranks. */
+    showRate: Boolean = false,
+    onRate: (com.nuvio.tv.core.curio.CurioReaction) -> Unit = {},
     trailerAvailable: Boolean = false,
     onTrailerClick: () -> Unit = {},
     showRandomEpisodeButton: Boolean = false,
@@ -344,6 +347,11 @@ fun HeroContentSection(
                             )
                         }
 
+                        // Rate sits to the right of the trailer button, and its ratings open to its right.
+                        if (showRate) {
+                            com.nuvio.tv.ui.screens.curio.CurioRateChoices(onRate = onRate)
+                        }
+
                         if (showRandomEpisodeButton) {
                             ActionIconButton(
                                 icon = if (episodeShuffle.enabled) Icons.Default.Stop else Icons.Default.Shuffle,
@@ -486,19 +494,20 @@ internal fun PlayButton(
                     Modifier
                 }
             ),
+        // Frosted glass, the same as the Curio buttons: a faint white fill, brighter when focused.
         colors = ButtonDefaults.colors(
-            containerColor = androidx.compose.ui.graphics.Color.White,
-            focusedContainerColor = androidx.compose.ui.graphics.Color.White,
-            contentColor = androidx.compose.ui.graphics.Color.Black,
-            focusedContentColor = androidx.compose.ui.graphics.Color.Black
+            containerColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.08f),
+            focusedContainerColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.32f),
+            contentColor = androidx.compose.ui.graphics.Color.White,
+            focusedContentColor = androidx.compose.ui.graphics.Color.White
         ),
         shape = ButtonDefaults.shape(
-            shape = RoundedCornerShape(NuvioTheme.spacing.xxl)
+            shape = RoundedCornerShape(8.dp)
         ),
         border = ButtonDefaults.border(
             focusedBorder = Border(
                 border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                shape = RoundedCornerShape(NuvioTheme.spacing.xxl)
+                shape = RoundedCornerShape(8.dp)
             )
         ),
         contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.xl, vertical = 14.dp)
@@ -550,20 +559,21 @@ private fun ActionIconButtonPainter(
                 if (state.isFocused) onFocused()
             }
             .focusProperties { up = FocusRequester.Cancel },
+        // Frosted glass, the same as the Curio buttons.
         colors = IconButtonDefaults.colors(
-            containerColor = NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.Secondary,
-            contentColor = NuvioTheme.colors.TextPrimary,
-            focusedContentColor = NuvioTheme.colors.OnSecondary
+            containerColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.08f),
+            focusedContainerColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.32f),
+            contentColor = androidx.compose.ui.graphics.Color.White,
+            focusedContentColor = androidx.compose.ui.graphics.Color.White
         ),
         border = IconButtonDefaults.border(
             focusedBorder = Border(
                 border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                shape = CircleShape
+                shape = RoundedCornerShape(8.dp)
             )
         ),
         shape = IconButtonDefaults.shape(
-            shape = CircleShape
+            shape = RoundedCornerShape(8.dp)
         )
     ) {
         Icon(
@@ -649,20 +659,21 @@ private fun ActionIconButton(
                     toggleableState = if (selected) ToggleableState.On else ToggleableState.Off
                 }
             },
+        // Frosted glass, the same as the Curio buttons. A selected button keeps its own colour.
         colors = IconButtonDefaults.colors(
-            containerColor = if (selected) selectedContainerColor else NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.Secondary,
-            contentColor = if (selected) selectedContentColor else NuvioTheme.colors.TextPrimary,
-            focusedContentColor = NuvioTheme.colors.OnSecondary
+            containerColor = if (selected) selectedContainerColor else androidx.compose.ui.graphics.Color.White.copy(alpha = 0.08f),
+            focusedContainerColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.32f),
+            contentColor = if (selected) selectedContentColor else androidx.compose.ui.graphics.Color.White,
+            focusedContentColor = androidx.compose.ui.graphics.Color.White
         ),
         border = IconButtonDefaults.border(
             focusedBorder = Border(
                 border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                shape = CircleShape
+                shape = RoundedCornerShape(8.dp)
             )
         ),
         shape = IconButtonDefaults.shape(
-            shape = CircleShape
+            shape = RoundedCornerShape(8.dp)
         )
     ) {
         when {

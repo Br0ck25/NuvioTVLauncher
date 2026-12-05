@@ -95,6 +95,8 @@ class HomeViewModel @Inject constructor(
     internal val homeLiveRows: com.nuvio.tv.livetv.home.HomeLiveRows,
     internal val trailerPlayerPool: com.nuvio.tv.core.player.TrailerPlayerPool,
     internal val backgroundTrailerController: com.nuvio.tv.core.player.BackgroundTrailerController,
+    // Curio ranks the catalogs Home has already loaded; Home publishes them here.
+    internal val curioCatalogFeed: com.nuvio.tv.core.curio.CurioCatalogFeed = com.nuvio.tv.core.curio.CurioCatalogFeed(),
     internal val metaPreviewEnricher: MetaPreviewEnricher = MetaPreviewEnricher(
         tmdbService,
         tmdbMetadataService,

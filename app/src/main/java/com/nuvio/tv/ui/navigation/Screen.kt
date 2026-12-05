@@ -167,6 +167,8 @@ sealed class Screen(val route: String) {
     data object Music : Screen("music")
     /** Curio: local discovery, ranked from this profile's own watch history. */
     data object Curio : Screen("curio")
+    /** Curio: watch time, Taste DNA and the viewing level, opened from Curio's header. */
+    data object WatchStats : Screen("watch_stats")
     data object Tracking : Screen("trakt")
     data object WatchParty : Screen("watch_party?code={code}") {
         fun createRoute(code: String = ""): String = "watch_party?code=$code"

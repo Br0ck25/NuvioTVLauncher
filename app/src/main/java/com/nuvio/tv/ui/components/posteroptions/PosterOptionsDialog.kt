@@ -13,10 +13,21 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Divider
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -47,6 +58,12 @@ import com.nuvio.tv.domain.model.isSeriesLikeType
 import com.nuvio.tv.domain.model.localizedMembershipTitle
 import com.nuvio.tv.domain.model.LibrarySourceMode
 import com.nuvio.tv.ui.components.NuvioDialog
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.platform.LocalContext
+import dagger.hilt.android.EntryPointAccessors
+import kotlinx.coroutines.launch
+import com.nuvio.tv.core.curio.CurioStoreEntryPoint
+import com.nuvio.tv.core.curio.curioRatingKey
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
@@ -63,7 +80,10 @@ fun PosterOptionsDialog(
     onToggleWatched: () -> Unit,
     /** Live TV fork: the Calendar's bell for a show ("Ring the bell…"), when offered. */
     bellLabel: String? = null,
-    onBell: () -> Unit = {}
+    onBell: () -> Unit = {},
+    /** Curio ratings: Rate, opening Not for me, Like it and Love it. Offered for films and series. */
+    showRate: Boolean = false,
+    onRate: (com.nuvio.tv.core.curio.CurioReaction) -> Unit = {},
 ) {
     val primaryFocusRequester = remember { FocusRequester() }
 
@@ -140,6 +160,61 @@ fun PosterOptionsDialog(
                     stringResource(R.string.hero_mark_watched)
                 }
             )
+        }
+
+        if (showRate) {
+            PosterRateChoices(onRate = onRate)
+        }
+    }
+}
+
+/**
+ * Rate, for the Home and Search poster menus. Focus on Rate opens Not for me, Like it and Love it below it,
+ * with a short slide and fade.
+ */
+@OptIn(ExperimentalTvMaterial3Api::class)
+@Composable
+private fun PosterRateChoices(onRate: (com.nuvio.tv.core.curio.CurioReaction) -> Unit) {
+    var expanded by remember { mutableStateOf(false) }
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .onFocusChanged { expanded = it.hasFocus },
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Button(
+            onClick = { expanded = true },
+            modifier = Modifier.fillMaxWidth(),
+            colors = ButtonDefaults.colors(
+                containerColor = NuvioTheme.colors.BackgroundCard,
+                contentColor = NuvioTheme.colors.TextPrimary
+            )
+        ) {
+            Text(stringResource(R.string.curio_action_rate))
+        }
+        AnimatedVisibility(
+            visible = expanded,
+            enter = expandVertically(animationSpec = tween(durationMillis = 260)) + fadeIn(tween(260)),
+            exit = shrinkVertically(animationSpec = tween(durationMillis = 200)) + fadeOut(tween(200)),
+        ) {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                listOf(
+                    R.string.curio_rate_not_for_me to com.nuvio.tv.core.curio.CurioReaction.Hidden,
+                    R.string.curio_rate_like to com.nuvio.tv.core.curio.CurioReaction.Liked,
+                    R.string.curio_rate_love to com.nuvio.tv.core.curio.CurioReaction.Loved,
+                ).forEach { (label, reaction) ->
+                    Button(
+                        onClick = { onRate(reaction) },
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = ButtonDefaults.colors(
+                            containerColor = NuvioTheme.colors.BackgroundCard,
+                            contentColor = NuvioTheme.colors.TextPrimary
+                        )
+                    ) {
+                        Text(stringResource(label))
+                    }
+                }
+            }
         }
     }
 }
@@ -249,9 +324,18 @@ fun PosterOptionsHost(
 ) {
     val target = state.target
     // Lives as long as the host, not the dialog: the bell dismisses the dialog on tap, and a scope made
-    // inside the dialog would be cancelled before the save finished.
+    // inside the dialog would be cancelled before the save finished. Curio's ratings from the poster menu
+    // run here too, for the same reason.
     val hostScope = rememberCoroutineScope()
+    // Curio ratings from the poster menu. The store is reached through its entry point, so callers need no change.
+    val context = LocalContext.current
+    val curioStore = remember(context) {
+        runCatching {
+            EntryPointAccessors.fromApplication(context.applicationContext, CurioStoreEntryPoint::class.java).curioStore()
+        }.getOrNull()
+    }
     if (target != null) {
+        val rateKey = curioRatingKey(target.apiType, state.originalItemId ?: target.id)
         val isSeries = isSeriesLikeType(target.apiType)
         val bell = if (calendarBell && isSeries) {
             com.nuvio.tv.livetv.calendar.rememberShowBell(
@@ -295,7 +379,15 @@ fun PosterOptionsHost(
             onBell = {
                 bell?.toggle?.invoke()
                 controller.dismiss()
-            }
+            },
+            showRate = rateKey != null && curioStore != null,
+            onRate = { reaction ->
+                val store = curioStore
+                if (store != null && rateKey != null) {
+                    hostScope.launch { runCatching { store.react(rateKey, reaction) } }
+                }
+                controller.dismiss()
+            },
         )
     }
 

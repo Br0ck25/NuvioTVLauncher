@@ -101,6 +101,7 @@ class MetaDetailsViewModel @Inject constructor(
     private val mdbListRepository: MDBListRepository,
     private val mdbListSettingsDataStore: MDBListSettingsDataStore,
     private val libraryRepository: LibraryRepository,
+    private val curioStore: com.nuvio.tv.core.curio.CurioStore,
     private val watchProgressRepository: WatchProgressRepository,
     private val watchedItemsPreferences: WatchedItemsPreferences,
     private val trailerService: TrailerService,
@@ -2478,6 +2479,19 @@ class MetaDetailsViewModel @Inject constructor(
             )
         }
         showMessage(localizedContext.getString(R.string.detail_lists_updated))
+    }
+
+    /** Whether this title is one Curio ranks, so the details page offers the Rate control. */
+    fun canRateInCurio(): Boolean {
+        val meta = _uiState.value.meta ?: return false
+        return com.nuvio.tv.core.curio.curioRatingKey(meta.apiType, meta.id) != null
+    }
+
+    /** Rates this title for Curio, the same as the Rate control on the Curio page. */
+    fun rateTitle(reaction: com.nuvio.tv.core.curio.CurioReaction) {
+        val meta = _uiState.value.meta ?: return
+        val key = com.nuvio.tv.core.curio.curioRatingKey(meta.apiType, meta.id) ?: return
+        viewModelScope.launch { runCatching { curioStore.react(key, reaction) } }
     }
 
     private fun toggleMovieWatched() {

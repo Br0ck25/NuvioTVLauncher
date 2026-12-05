@@ -1296,6 +1296,8 @@ open class MainActivity : ComponentActivity() {
                             add(Screen.Search.route)
                             add(Screen.Library.route)
                             add(Screen.Settings.route)
+                            // Curio opens the side menu on Back, like the other sections, and its next Back exits.
+                            add(Screen.Curio.route)
                             if (discoverLocation == DiscoverLocation.IN_SIDEBAR) {
                                 add(Screen.Discover.route)
                             }
@@ -1851,7 +1853,7 @@ private fun LegacySidebarScaffold(
 
     // Live TV fork: Back with the menu open returns Home; once Home is showing it is the exit prompt.
     val backFromMenu: () -> Unit = {
-        if (currentRoute == Screen.Home.route) onExitApp()
+        if (currentRoute == Screen.Home.route || currentRoute == Screen.Curio.route) onExitApp()
         else navigateToDrawerRoute(navController, currentRoute, Screen.Home.route)
     }
 
@@ -2476,7 +2478,7 @@ private fun ModernSidebarScaffold(
 
     // Live TV fork: Back with the menu open returns Home; once Home is showing it is the exit prompt.
     val backFromMenu: () -> Unit = {
-        if (currentRoute == Screen.Home.route) onExitApp()
+        if (currentRoute == Screen.Home.route || currentRoute == Screen.Curio.route) onExitApp()
         else navigateToDrawerRoute(navController, currentRoute, Screen.Home.route)
     }
 
@@ -2496,6 +2498,7 @@ private fun ModernSidebarScaffold(
         if (currentRoute == Screen.Home.route) {
             onExitApp()
         } else {
+            // Curio is a page like the others here: Back opens its menu first.
             isSidebarExpanded = true
             sidebarCollapsePending = false
             pendingSidebarFocusRequest = true

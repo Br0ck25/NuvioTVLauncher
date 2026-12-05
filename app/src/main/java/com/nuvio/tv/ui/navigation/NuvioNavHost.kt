@@ -24,6 +24,8 @@ import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -102,6 +104,17 @@ private fun youtubePlayerRoute(v: com.nuvio.tv.youtube.YtPlayable): String =
         addonName = "OneTube",
         youtubeLive = v.isLive
     )
+
+/** How long the Curio to title page move takes. Short, so it stays cheap on a Fire Stick. */
+private const val CURIO_DETAIL_MS = 320
+
+/** Curio opening a title: the page fades and settles in from a slight zoom. */
+private fun isCurioToDetail(from: String, to: String): Boolean =
+    from == Screen.Curio.route && to.startsWith("detail/")
+
+/** Going back from a title to Curio: the reverse of the same move. */
+private fun isDetailToCurio(from: String, to: String): Boolean =
+    from.startsWith("detail/") && to == Screen.Curio.route
 
 @Composable
 fun NuvioNavHost(
@@ -282,6 +295,9 @@ private fun PlaybackNavHost(
                 ?.toBooleanStrictOrNull() == true
             if (isStreamToPlayer(from, to) && isAutoPlayNav) {
                 EnterTransition.None
+            } else if (isCurioToDetail(from, to)) {
+                fadeIn(animationSpec = tween(CURIO_DETAIL_MS)) +
+                    scaleIn(animationSpec = tween(CURIO_DETAIL_MS), initialScale = 0.96f)
             } else {
                 fadeIn(animationSpec = tween(NuvioMotion.tokens.durations.medium))
             }
@@ -294,6 +310,9 @@ private fun PlaybackNavHost(
                 ?.toBooleanStrictOrNull() == true
             if (isStreamToPlayer(from, to) && isAutoPlayNav) {
                 ExitTransition.None
+            } else if (isCurioToDetail(from, to)) {
+                fadeOut(animationSpec = tween(CURIO_DETAIL_MS)) +
+                    scaleOut(animationSpec = tween(CURIO_DETAIL_MS), targetScale = 1.04f)
             } else {
                 fadeOut(animationSpec = tween(NuvioMotion.tokens.durations.medium))
             }
@@ -306,6 +325,9 @@ private fun PlaybackNavHost(
                 ?.toBooleanStrictOrNull() == true
             if (isPlayerToStream(from, to) && isAutoPlayNav) {
                 EnterTransition.None
+            } else if (isDetailToCurio(from, to)) {
+                fadeIn(animationSpec = tween(CURIO_DETAIL_MS)) +
+                    scaleIn(animationSpec = tween(CURIO_DETAIL_MS), initialScale = 1.04f)
             } else {
                 fadeIn(animationSpec = tween(NuvioMotion.tokens.durations.medium))
             }
@@ -318,6 +340,9 @@ private fun PlaybackNavHost(
                 ?.toBooleanStrictOrNull() == true
             if (isPlayerToStream(from, to) && isAutoPlayNav) {
                 ExitTransition.None
+            } else if (isDetailToCurio(from, to)) {
+                fadeOut(animationSpec = tween(CURIO_DETAIL_MS)) +
+                    scaleOut(animationSpec = tween(CURIO_DETAIL_MS), targetScale = 0.96f)
             } else {
                 fadeOut(animationSpec = tween(NuvioMotion.tokens.durations.medium))
             }
@@ -2122,6 +2147,36 @@ private fun PlaybackNavHost(
                     onOpenDetail = { id, type ->
                         navController.navigate(Screen.Detail.createRoute(itemId = id, itemType = type))
                     },
+                    onClose = { navController.popBackStack() },
+                    onOpenStats = { navController.navigate(Screen.WatchStats.route) },
+                    onPlaySources = { item ->
+                        // Play opens the source picker, not the best stream, as the details page's manual play does.
+                        navController.navigateToDetailStream(
+                            videoId = item.id,
+                            contentType = item.apiType,
+                            contentId = item.id,
+                            title = item.name,
+                            poster = item.poster,
+                            backdrop = item.backdropUrl,
+                            logo = item.logo,
+                            season = null,
+                            episode = null,
+                            episodeName = null,
+                            genres = item.genres.takeIf { it.isNotEmpty() }?.joinToString(" • "),
+                            year = item.releaseInfo?.take(4),
+                            runtime = null,
+                            contentLanguage = null,
+                            manualSelection = true,
+                        )
+                    },
+                )
+            }
+        }
+
+        composable(Screen.WatchStats.route) {
+            // Curio's watch stats: watch time, Taste DNA and the viewing level. Back returns to Curio.
+            SectionScaleHost(sectionKeyForRoute(Screen.Curio.route)) {
+                com.nuvio.tv.ui.screens.curio.WatchStatsScreen(
                     onClose = { navController.popBackStack() },
                 )
             }

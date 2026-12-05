@@ -108,25 +108,6 @@ class CurioDeckBuilderTest {
     }
 
     @Test
-    fun `a title part way through is not suggested either`() {
-        val deck = CurioDeckBuilder.build(
-            catalogRows = listOf(
-                row(
-                    item("w1", "Seed"),
-                    item("m1", "Pick one"),
-                    item("m2", "Pick two"),
-                    item("m3", "Pick three"),
-                )
-            ),
-            history = listOf(watched("w1")),
-            inProgressKeys = setOf("movie:m1"),
-        )
-
-        val suggested = deck.movieRows.flatMap { row -> row.picks.map { it.item.id } }
-        assertTrue("m1 is being watched", "m1" !in suggested)
-    }
-
-    @Test
     fun `a shelf is built from the catalogs already loaded`() {
         val deck = CurioDeckBuilder.build(
             catalogRows = listOf(

@@ -769,6 +769,7 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
     _fullCatalogRows.update { rows ->
         if (rows == fullRowsFiltered) rows else fullRowsFiltered
     }
+    curioCatalogFeed.publish(fullRowsFiltered)
 
     heroItemOrder = baseHeroItems.map { it.id }
 

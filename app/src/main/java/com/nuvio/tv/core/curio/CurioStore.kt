@@ -11,6 +11,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -42,7 +43,12 @@ class CurioStore @Inject constructor(
             } ?: CurioState()
         }
 
-    val state: StateFlow<CurioState> = flowFor(profileManager.activeProfileId.value)
+    /**
+     * Follows the active profile, so switching profiles switches reactions and mood with it. Pinning
+     * this to the profile that was active at launch would show one person's opinions to the next.
+     */
+    val state: StateFlow<CurioState> = profileManager.activeProfileId
+        .flatMapLatest { flowFor(it) }
         .stateIn(scope, SharingStarted.Eagerly, CurioState())
 
     /** The reactions in the form the engine wants. */
