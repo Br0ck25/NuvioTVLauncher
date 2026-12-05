@@ -550,7 +550,7 @@ open class MainActivity : ComponentActivity() {
 
         launcher.onCreate(savedInstanceState, intent)
 
-        setContent {
+        com.nuvio.tv.core.launcher.setLauncherContent(this) { // Launcher: no accessibility tree while nothing reads it
             var hasSelectedProfileThisSession by rememberSaveable { mutableStateOf(false) }
             var startupSession by remember { mutableIntStateOf(0) }
             // Triggered immediately on profile click (before system confirms selection).
@@ -1068,6 +1068,7 @@ open class MainActivity : ComponentActivity() {
                     }
 
                     LauncherNavigationEffects(launcher, navController, layoutChosen, actualRoute)
+                    com.nuvio.tv.launcher.LauncherSidebarAppMenu() // Launcher: hold OK on a side-menu app for its menu
 
                     // The player and home are routes inside this activity, so leaving the
                     // player or returning home never reaches onResume. Ask for the same
@@ -2402,6 +2403,8 @@ private fun LegacySidebarButton(
 
     Card(
         onClick = onClick,
+        // Launcher: hold OK on an app in the side menu for its menu (unpin, rename, icon).
+        onLongClick = launcherItem?.appPackage?.let { pkg -> { com.nuvio.tv.launcher.LauncherSidebarAppMenuRequest.show(pkg) } },
         modifier = modifier
             .then(com.nuvio.tv.ui.components.sidebarAppFade(launcherItem?.appLeaving)) // Launcher: a playing app fades
             // Live TV fork: slimmer items, so every page fits in the one menu.

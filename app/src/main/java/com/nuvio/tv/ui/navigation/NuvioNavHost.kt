@@ -592,6 +592,14 @@ private fun PlaybackNavHost(
                     }
                 },
                 onNavigateToSettings = { navController.navigate(Screen.Settings.route) { launchSingleTop = true } },
+                // Launcher: the gear panel's Library button, opened like the side menu opens it.
+                onOpenLibrary = {
+                    navController.navigate(Screen.Library.route) {
+                        popUpTo(navController.graph.startDestinationId) { saveState = true }
+                        launchSingleTop = true
+                        restoreState = true
+                    }
+                },
                 onNavigateToDetail = { itemId, itemType, addonBaseUrl ->
                     val heroBackdrop = HeroBackdropState.consumeAndClear()
                     navController.navigate(

@@ -58,6 +58,8 @@ class LauncherAccessibilityService : AccessibilityService() {
             operational.value = true
             LauncherSetup.noteOverrideWasOn(this)
             openAfterBoot()
+            // With this launcher as the Home app (and no mapped button needing it) this service only costs frame time.
+            HomeOverridePolicy.switchOffIfUnneeded(this)
             // The user was sent to Settings to turn this on: bring the setup back in front of them.
             if (LauncherSetup.consumeAwaitingSettings(this)) LauncherSetup.bringToFront(this)
         } catch (e: Exception) {

@@ -114,6 +114,8 @@ object NowPlaying {
     private var pausedExpiry: Job? = null
     private var appOnScreen = true
     private var ownPlayer = false
+    /** Closed by a long press ([stopPlaying]): kept off the card until it has stopped and plays again. */
+    private var dismissed: String? = null
 
     /** Nuvio came on screen or went off it (MainActivity's lifecycle). */
     fun onAppVisible(visible: Boolean) {
@@ -139,8 +141,10 @@ object NowPlaying {
     private fun updateCard() {
         val now = current.value
         val key = now?.key()
+        if (dismissed != null && (key != dismissed || now?.isPlaying != true)) dismissed = null
         when {
             now == null -> follow(null)
+            key == dismissed -> follow(null)
             now.isPlaying -> {
                 // Background audio: Nuvio's own, or another app's while Nuvio is on screen. Anything else playing
                 // (a video in another app) ends the card it had.
@@ -260,6 +264,25 @@ object NowPlaying {
         if (inAppShown) { com.nuvio.tv.music.MusicPlayer.toggle(); return }
         val c = shown ?: return
         if (c.playbackState?.state.isPlayingState()) c.transportControls.pause() else c.transportControls.play()
+    }
+
+    /**
+     * Holding OK on the card's song: stops what is playing and closes the card. Nuvio's own Music (or a OneTube video
+     * carried on as audio) is stopped and cleared, like holding the Music pill; another app is told to stop (pause if
+     * it can't). The card stays closed until that audio plays again.
+     */
+    fun stopPlaying(context: Context) {
+        val now = _card.value ?: return
+        dismissed = now.key()
+        if (now.source == NowPlayingSource.EXTERNAL) {
+            val c = shown?.takeIf { it.packageName == now.packageName }
+            val actions = c?.playbackState?.actions ?: 0L
+            if (actions and PlaybackState.ACTION_STOP != 0L) c?.transportControls?.stop() else c?.transportControls?.pause()
+        } else {
+            com.nuvio.tv.youtube.OneTubeBackground.stop()
+            com.nuvio.tv.music.MusicPlaybackService.stopAndClear(context)
+        }
+        updateCard()
     }
 
     fun skipNext() {

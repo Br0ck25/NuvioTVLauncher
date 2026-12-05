@@ -12,7 +12,14 @@ import kotlinx.coroutines.launch
 internal fun HomeViewModel.observeInstalledAppsRowPipeline() {
     val repository = installedAppsRepository ?: return
     viewModelScope.launch {
-        repository.homeApps
+        // This profile's "Show on Home" switch: hidden, the row gets no apps, and an empty Apps row isn't added.
+        kotlinx.coroutines.flow.combine(
+            repository.homeApps,
+            profileManager.activeProfileId,
+            com.nuvio.tv.core.apps.AppsRowVisibility.changes
+        ) { apps, profileId, _ ->
+            if (com.nuvio.tv.core.apps.AppsRowVisibility.shown(appContext, profileId)) apps else emptyList()
+        }
             .distinctUntilChanged()
             .collectLatest { apps ->
                 installedAppsCache = apps

@@ -234,8 +234,13 @@ private fun SetupFlowScreen(onDone: () -> Unit) {
     }
     LaunchedEffect(Unit) { while (true) { delay(1_000); revision++ } }
 
-    val homeOn = setup.isDefaultHome
-    val overrideOn = setup.isAccessibilityActive
+    // On Shield and Google TV, asking for the Home role sent the user out to the TV's own launcher (which still gets
+    // Home) and left them there: Android blocks an app in the background from coming back to the front. Skip that step.
+    val roleIgnored = remember { com.nuvio.tv.core.launcher.DebuggingStatus.homeRoleIgnored(context) }
+    val homeOn = setup.isDefaultHome || roleIgnored
+    // Android really sends Home here (not just "holds the role"): then the override isn't needed (and costs frame time).
+    val nativeHome = remember(revision) { com.nuvio.tv.core.launcher.LauncherSetup.isDefaultHome(context) }
+    val overrideOn = setup.isAccessibilityActive || nativeHome
     // Once the phone setup has granted the permission, notification access needs no step at all.
     val notificationsOn = remember(revision) {
         LauncherNotificationListenerService.isAccessGranted(context) || LauncherNotificationListenerService.enableDirectly(context)

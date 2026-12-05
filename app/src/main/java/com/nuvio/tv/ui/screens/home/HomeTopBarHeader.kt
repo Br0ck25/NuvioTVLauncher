@@ -305,7 +305,11 @@ fun HomeTopBarHeader(
             }
         }
 
-        HomeTopBarClock()
+        // The weather sits small under the clock, so the bar stays one slim row.
+        androidx.compose.foundation.layout.Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            HomeTopBarClock()
+            HomeTopBarWeather()
+        }
     }
 }
 
@@ -320,13 +324,24 @@ private fun HomeTopBarClock() {
             delay(60_000L - now % 60_000L + 50L)
         }
     }
-    Text(
-        text = time,
-        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Medium),
-        color = Color.White.copy(alpha = 0.9f),
-        maxLines = 1
-    )
+    Text(text = time, style = topBarTextStyle(), color = Color.White, maxLines = 1)
 }
+
+/**
+ * The clock and weather's text: Inter at a light weight (already in the app, like beacon's Manrope), with a soft dark
+ * shadow so it reads on bright artwork without a box behind it.
+ */
+@Composable
+internal fun topBarTextStyle() = MaterialTheme.typography.titleMedium.copy(
+    fontFamily = com.nuvio.tv.ui.theme.InterFamily,
+    fontWeight = FontWeight.Normal,
+    // Dark and tight enough to read on white artwork.
+    shadow = androidx.compose.ui.graphics.Shadow(
+        color = Color.Black.copy(alpha = 0.9f),
+        offset = androidx.compose.ui.geometry.Offset(0f, 2f),
+        blurRadius = 6f
+    )
+)
 
 private fun formatClock(context: Context): String {
     val pattern = DateFormat.getBestDateTimePattern(

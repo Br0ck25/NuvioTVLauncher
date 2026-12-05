@@ -317,9 +317,8 @@ class InstalledAppsRepository @Inject constructor(
             .sortedBy { it.label.lowercase() }
     }
 
-    /** The app's banner (TV apps) or icon, from the icon pack if one applies, loaded off the main thread and remembered. */
-    suspend fun image(app: InstalledApp): Bitmap? {
-        val tileShape = AppTileShapeStore.shape.value
+    /** The app's banner (TV apps) or icon for [tileShape], from the icon pack if one applies, loaded off the main thread and remembered. */
+    suspend fun image(app: InstalledApp, tileShape: AppTileShape = AppTileShapeStore.shape.value): Bitmap? {
         val cacheKey = app.packageName + "|" + app.iconKey + "|" + tileShape.key
         images.get(cacheKey)?.let { return it }
         return withContext(Dispatchers.IO) {
@@ -329,7 +328,7 @@ class InstalledAppsRepository @Inject constructor(
             IconChoice.fileName(choice)?.let { name ->
                 val custom = runCatching { BitmapFactory.decodeFile(File(customIconDir(), name).path) }.getOrNull()
                 if (custom != null) {
-                    val art = if (tileShape.usesIcon) AppTileArt.prepare(custom) else custom
+                    val art = if (tileShape.usesIcon) AppTileArt.prepare(custom, tileShape.round) else custom
                     images.put(cacheKey, art)
                     return@withContext art
                 }
@@ -345,7 +344,7 @@ class InstalledAppsRepository @Inject constructor(
                 }?.asAndroidBitmap()
             }.getOrNull()
             if (fromPack != null) {
-                val art = if (tileShape.usesIcon) AppTileArt.prepare(fromPack) else fromPack
+                val art = if (tileShape.usesIcon) AppTileArt.prepare(fromPack, tileShape.round) else fromPack
                 images.put(cacheKey, art)
                 return@withContext art
             }
@@ -356,7 +355,7 @@ class InstalledAppsRepository @Inject constructor(
                 val drawable = (if (banner) info.loadBanner(pm) else null) ?: info.loadIcon(pm)
                 if (tileShape.usesIcon) {
                     // Filled to the whole shape, like Projectivy (see AppTileArt).
-                    AppTileArt.fullBleed(drawable) ?: AppTileArt.prepare(drawable.toBitmap(192, 192))
+                    AppTileArt.fullBleed(drawable) ?: AppTileArt.prepare(drawable.toBitmap(192, 192), tileShape.round)
                 } else {
                     // Banners are wider than tall; keep their shape, size icons to the card.
                     drawable.toBitmap(if (banner) 320 else 144, if (banner) 180 else 144)

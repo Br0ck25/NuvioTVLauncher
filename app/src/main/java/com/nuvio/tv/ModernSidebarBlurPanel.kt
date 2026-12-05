@@ -236,6 +236,8 @@ internal fun ModernSidebarBlurPanel(
                             }
                         },
                         onClick = { onDrawerItemClick(item.route) },
+                        // Launcher: hold OK on an app for its menu (unpin, rename, icon).
+                        onLongClick = item.appPackage?.let { pkg -> { com.nuvio.tv.launcher.LauncherSidebarAppMenuRequest.show(pkg) } },
                         // Live TV fork: recording dot.
                         badge = item.badge,
                         modifier = Modifier
@@ -299,6 +301,7 @@ private fun SidebarNavigationItem(
     modifier: Modifier = Modifier,
     badge: Boolean = false,
     trailingIcon: ImageVector? = null,
+    onLongClick: (() -> Unit)? = null,
     onClick: () -> Unit
 ) {
     var isFocused by remember { mutableStateOf(false) }
@@ -351,6 +354,7 @@ private fun SidebarNavigationItem(
 
     Card(
         onClick = onClick,
+        onLongClick = onLongClick,
         modifier = modifier
             .graphicsLayer {
                 scaleX = itemScale

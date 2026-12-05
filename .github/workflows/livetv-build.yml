@@ -118,6 +118,10 @@ jobs:
           grep -h "app_name" app/src/full/res/values/livetv_app_name.xml
 
       - name: Build APK
+        env:
+          # Test builds from a fork without every Nuvio One key (Trakt, Supabase, Drive...): list the missing ones
+          # instead of refusing, as release.yml does. Real releases still refuse.
+          ALLOW_MISSING_RELEASE_KEYS: ${{ inputs.test_build == true && 'true' || 'false' }}
         run: |
           chmod +x gradlew
           ./gradlew :app:assembleFullRelease --stacktrace -PlivetvTestBuild=${{ inputs.test_build == true }}
@@ -131,6 +135,16 @@ jobs:
           find app/build/outputs/apk/full/release -name "*.apk" -exec cp {} out/ \;
           cp vpn-android/build/openvpn2-corresponding-source.tar.gz out/
           ls -la out
+
+      # What takes the room: native libraries by size (uncompressed and as stored), then per chip type, and the
+      # code and resources. Read-only; shows in the build log.
+      - name: APK size breakdown
+        run: |
+          apk=$(ls -S out/*.apk | head -n 1)
+          echo "== Native libraries (bytes, stored bytes, path)"
+          unzip -lv "$apk" | awk '$NF ~ /\.so$/ {print $1, $3, $NF}' | sort -n -r | head -60
+          echo "== Stored bytes per folder"
+          unzip -lv "$apk" | awk 'NF>=8 && $3 ~ /^[0-9]+$/ {split($NF,p,"/"); k=(p[1]=="lib")?p[1]"/"p[2]:p[1]; s[k]+=$3} END {for (k in s) print s[k], k}' | sort -n -r | head -20
 
       # Test build: the single APK as it is (no zip to open), named so it's easy to spot.
       - name: Name the test APK

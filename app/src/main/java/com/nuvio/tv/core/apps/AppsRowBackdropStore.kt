@@ -11,20 +11,30 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.withContext
 import java.io.File
 
+/** What fills Home's background while an app on the Apps row has the highlight. */
+enum class AppsBackdropMode(val key: String) {
+    /** A dim glow in the theme's colours (the default). */
+    GLOW("glow"),
+    /** The app's own artwork, blurred. */
+    ARTWORK("artwork"),
+    /** A picture of the user's own ([AppsRowBackdropStore.wallpaper]); the glow until one is chosen. */
+    CUSTOM("custom")
+}
+
 /**
- * Launcher: settings for what fills the background of Home while an app on the Apps row has the highlight.
- *  - "Show icon background": the app's own artwork, blurred (on by default). Low-resolution icons can look poor this way.
- *  - A wallpaper of the user's own, picked from a file manager, shown instead of the artwork for every app.
- * Fork file; AppsRowBackdrop reads it and the tile shape dialog edits it.
+ * Launcher: settings for what fills the background of Home while an app on the Apps row has the highlight
+ * ([AppsBackdropMode]). The custom picture is kept while another mode is chosen, so switching back finds it again.
+ * Fork file; AppsRowBackdrop reads it and Settings → Launcher edits it.
  */
 object AppsRowBackdropStore {
     private const val PREFS = "launcher_apps_row_backdrop"
-    private const val KEY_SHOW_ICON = "show_icon_background"
+    private const val KEY_MODE = "mode"
+    private const val KEY_SHOW_ICON = "show_icon_background" // before modes: read once to carry the old choice over
     private const val KEY_WALLPAPER = "wallpaper_file"
     private const val WALLPAPER_MAX_PX = 1920
 
-    private val _showIcon = MutableStateFlow(true)
-    val showIcon: StateFlow<Boolean> = _showIcon.asStateFlow()
+    private val _mode = MutableStateFlow(AppsBackdropMode.GLOW)
+    val mode: StateFlow<AppsBackdropMode> = _mode.asStateFlow()
 
     /** Name of the wallpaper file in the app's files dir, or null for none. */
     private val _wallpaper = MutableStateFlow<String?>(null)
@@ -38,16 +48,20 @@ object AppsRowBackdropStore {
         synchronized(this) {
             if (loaded) return
             val prefs = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            _showIcon.value = prefs.getBoolean(KEY_SHOW_ICON, true)
             _wallpaper.value = prefs.getString(KEY_WALLPAPER, null)?.takeIf { File(context.applicationContext.filesDir, it).exists() }
+            _mode.value = AppsBackdropMode.values().firstOrNull { it.key == prefs.getString(KEY_MODE, null) } ?: when {
+                _wallpaper.value != null -> AppsBackdropMode.CUSTOM
+                prefs.getBoolean(KEY_SHOW_ICON, false) -> AppsBackdropMode.ARTWORK
+                else -> AppsBackdropMode.GLOW
+            }
             loaded = true
         }
     }
 
-    fun setShowIcon(context: Context, show: Boolean) {
+    fun setMode(context: Context, mode: AppsBackdropMode) {
         ensureLoaded(context)
-        context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_SHOW_ICON, show).apply()
-        _showIcon.value = show
+        context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY_MODE, mode.key).apply()
+        _mode.value = mode
     }
 
     /** Copies the picked image (scaled down to at most 1920 px) in as the wallpaper. False if it could not be read. */
@@ -56,8 +70,9 @@ object AppsRowBackdropStore {
         val name = "apps_row_wallpaper_${System.currentTimeMillis()}.jpg"
         if (!importPicture(app, uri, name)) return false
         clearWallpaperFile(app)
-        app.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY_WALLPAPER, name).apply()
+        app.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY_WALLPAPER, name).putString(KEY_MODE, AppsBackdropMode.CUSTOM.key).apply()
         _wallpaper.value = name
+        _mode.value = AppsBackdropMode.CUSTOM
         return true
     }
 
@@ -81,13 +96,6 @@ object AppsRowBackdropStore {
             File(app.filesDir, fileName).outputStream().use { bitmap.compress(Bitmap.CompressFormat.JPEG, 90, it) }
             true
         }.getOrDefault(false)
-    }
-
-    fun clearWallpaper(context: Context) {
-        val app = context.applicationContext
-        clearWallpaperFile(app)
-        app.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().remove(KEY_WALLPAPER).apply()
-        _wallpaper.value = null
     }
 
     private fun clearWallpaperFile(app: Context) {

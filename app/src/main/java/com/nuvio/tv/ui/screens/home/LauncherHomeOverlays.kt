@@ -22,6 +22,7 @@ fun BoxScope.LauncherHomeOverlays(
     showHomeLoader: Boolean,
     onNavigateToSettings: () -> Unit,
     onOpenMusic: () -> Unit = {},
+    onOpenLibrary: () -> Unit = {},
 ) {
     var showSettingsDrawer by rememberSaveable { mutableStateOf(false) }
     var showNotificationsDrawer by rememberSaveable { mutableStateOf(false) }
@@ -46,7 +47,8 @@ fun BoxScope.LauncherHomeOverlays(
     if (showSettingsDrawer) {
         HomeSettingsDrawer(
             onDismiss = { showSettingsDrawer = false },
-            onOpenNuvioSettings = onNavigateToSettings
+            onOpenNuvioSettings = onNavigateToSettings,
+            onOpenLibrary = onOpenLibrary
         )
     }
     if (showNotificationsDrawer) {

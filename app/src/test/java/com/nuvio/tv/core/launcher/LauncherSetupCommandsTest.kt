@@ -112,10 +112,27 @@ class LauncherSetupCommandsTest {
     }
 
     @Test
+    fun removesOnlyThisAppsAccessibilityService() {
+        val me = "com.nuvio.tv.launcher/com.nuvio.tv.core.launcher.LauncherAccessibilityService"
+        val short = "com.nuvio.tv.launcher/.core.launcher.LauncherAccessibilityService"
+        assertEquals("a/.A:b/.B", DeviceCommands.withoutAccessibilityService("a/.A:$me:b/.B", me, short))
+        assertEquals("a/.A", DeviceCommands.withoutAccessibilityService("$short:a/.A", me, short))
+        assertNull(DeviceCommands.withoutAccessibilityService(me, me, short))
+        assertNull(DeviceCommands.withoutAccessibilityService("null", me, short))
+        assertNull(DeviceCommands.withoutAccessibilityService(null, me, short))
+    }
+
+    @Test
     fun pageHasARunButtonPerActionAndEscapesHtml() {
         val sections = listOf(SetupSection("T <x>", "i", listOf(SetupCommand("a", "n", "echo \"<b>\" & ok"))))
         val html = LauncherSetupPage.html("App", sections)
-        DeviceAction.entries.forEach { assertTrue(it.id, "data-action=\"${it.id}\"" in html) }
+        // What the setup itself does (Home app and override, notifications, background, speed-up) is not a button:
+        // "Run setup again" repeats it all.
+        val automatic = setOf(
+            DeviceAction.MAKE_HOME, DeviceAction.OPTIMIZE_SPEED, DeviceAction.ENABLE_OVERRIDE,
+            DeviceAction.ENABLE_NOTIFICATIONS, DeviceAction.KEEP_RUNNING
+        )
+        DeviceAction.entries.filter { it !in automatic }.forEach { assertTrue(it.id, "data-action=\"${it.id}\"" in html) }
         assertTrue("T &lt;x&gt;" in html)
         assertTrue("echo &quot;&lt;b&gt;&quot; &amp; ok" in html)
         assertFalse("<b>\"" in html)
