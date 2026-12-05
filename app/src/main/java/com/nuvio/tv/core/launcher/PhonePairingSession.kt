@@ -236,8 +236,8 @@ internal class PhonePairingSession(
         const val START_PORT = 8091
         const val MAX_ATTEMPTS = 10
         /** Long enough for network debugging's "Allow debugging?" prompt to be answered on the remote. */
-        const val RUN_TIMEOUT_MS = 120_000L
-        const val STALE_MS = 150_000L
+        const val RUN_TIMEOUT_MS = 300_000L // the setup ends with a compile of a minute or two
+        const val STALE_MS = 330_000L
         /** How long the phone can still read the result after the TV's dialog has closed. */
         const val RESULT_GRACE_MS = 8_000L
         val CODE = Regex("\\d{6}")

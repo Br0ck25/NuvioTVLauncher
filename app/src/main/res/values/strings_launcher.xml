@@ -141,6 +141,7 @@
 <string name="self_setup_step_allow">On the TV, tick Always allow, then choose Allow.</string>
 <string name="self_setup_step_home">Taking over the Home button…</string>
 <string name="self_setup_step_notifications">Allowing notifications…</string>
+    <string name="self_setup_step_compile">Optimising for speed, about a minute…</string>
 <string name="self_setup_needs_code">Enter the pairing code on your phone.</string>
 <string name="self_setup_done">Done. Press Home to try it.</string>
 <string name="self_setup_run_again">Run setup again</string>

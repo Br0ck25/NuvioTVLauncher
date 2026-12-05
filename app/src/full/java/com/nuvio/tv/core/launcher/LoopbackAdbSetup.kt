@@ -66,9 +66,15 @@ internal class LoopbackAdbSetup(private val context: Context) : LocalAdbSetup {
                     }
                     check(connect(it, connectPort, onStep)) { "Could not connect to the TV's debugging." }
                     applyGrants(it, onStep)
+                    LauncherSelfSetup.markSetUpFromPhone(context)
+                    // Last step, on the same connection: compile now, before the launcher is used, so the first
+                    // minutes aren't slowed by it. If it doesn't take, it waits for the next standby instead.
+                    onStep(SetupStep.COMPILE)
+                    val compiled = runCatching { shell(it, DeviceCommands.optimizeSpeed(context.packageName)) }
+                        .getOrDefault("").contains("Success", ignoreCase = true)
+                    Log.i(TAG, "Compile during setup: ${if (compiled) "done" else "deferred to standby"}")
+                    if (!compiled) LauncherIdleCompile.request(context)
                 }
-                LauncherSelfSetup.markSetUpFromPhone(context)
-                compileInBackground(connectPort)
             }.onFailure { Log.w(TAG, "Loopback ADB setup failed", it) }
         }
 
@@ -148,11 +154,6 @@ internal class LoopbackAdbSetup(private val context: Context) : LocalAdbSetup {
     }
 
     /** The ahead-of-time compile (about 40% faster start), quietly after setup: it takes a minute or two. */
-    /** Waits for the TV's next standby (LauncherIdleCompile): run now, it made the first minutes after setup laggy. */
-    @Suppress("UNUSED_PARAMETER")
-    private fun compileInBackground(connectPort: Int?) {
-        LauncherIdleCompile.request(context)
-    }
 
     private fun perform(manager: AbsAdbConnectionManager, action: DeviceAction): String = when (action) {
         DeviceAction.MAKE_HOME -> {
