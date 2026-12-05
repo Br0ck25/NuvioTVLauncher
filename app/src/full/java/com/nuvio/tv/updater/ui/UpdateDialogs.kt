@@ -64,9 +64,7 @@ internal fun UpdateReleaseNotesDialog(
     val coroutineScope = rememberCoroutineScope()
     val shape = RoundedCornerShape(NuvioTheme.radii.md)
     val thumbColor = NuvioTheme.colors.FocusRing
-    val notes = remember(update.notes) {
-        update.notes.lines().filterNot { it.contains("Full Changelog", ignoreCase = true) }.joinToString("\n").trim()
-    }
+    val notes = remember(update.notes) { readableNotes(update.notes) }
 
     LaunchedEffect(update.tag) {
         dismissFocusRequester.requestFocusAfterFrames()
@@ -196,4 +194,20 @@ internal fun UpdateUnknownSourcesDialog(
             }
         }
     }
+}
+
+/**
+ * Release notes as GitHub shows them: GitHub keeps each line break, but Markdown joins lines into one paragraph,
+ * so notes written line by line came out as one block of text. Each line ends in a hard break (two spaces) except
+ * blank lines and code blocks. GitHub's "Full Changelog" link line is dropped.
+ */
+internal fun readableNotes(raw: String): String {
+    var inCode = false
+    return raw.replace("\r\n", "\n").lines()
+        .filterNot { it.contains("Full Changelog", ignoreCase = true) }
+        .joinToString("\n") { line ->
+            if (line.trimStart().startsWith("```")) inCode = !inCode
+            if (inCode || line.isBlank() || line.endsWith("  ")) line else "$line  "
+        }
+        .trim()
 }

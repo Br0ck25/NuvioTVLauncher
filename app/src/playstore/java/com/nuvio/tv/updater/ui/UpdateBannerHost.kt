@@ -12,6 +12,7 @@ fun UpdateBannerHost(
     onDismissUnknownSources: () -> Unit,
     onOpenUnknownSources: () -> Unit,
     onFeedbackShown: () -> Unit,
+    @Suppress("UNUSED_PARAMETER") overlaysAllowed: Boolean = true,
     content: @Composable () -> Unit
 ) {
     content()
