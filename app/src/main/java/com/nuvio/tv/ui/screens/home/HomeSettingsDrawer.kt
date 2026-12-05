@@ -79,11 +79,13 @@ fun HomeSettingsDrawer(
     onOpenNuvioSettings: () -> Unit,
     modifier: Modifier = Modifier,
     onOpenLibrary: () -> Unit = {},
+    /** Open straight on the apps list (a remote button mapped to "Open Apps"). */
+    startInApps: Boolean = false,
     appsViewModel: InstalledAppsViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
     val apps by appsViewModel.apps.collectAsStateWithLifecycle()
-    var mode by remember { mutableStateOf(DrawerMode.MENU) }
+    var mode by remember(startInApps) { mutableStateOf(if (startInApps) DrawerMode.APPS else DrawerMode.MENU) }
     var actionsFor by remember { mutableStateOf<InstalledApp?>(null) }
     val move = rememberAppMoveState()
     val first = remember { FocusRequester() }

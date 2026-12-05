@@ -240,7 +240,12 @@ class LauncherHost(
             ButtonAction.OpenSearch -> { openMappedRoute(Screen.Search.route); true }
             ButtonAction.OpenLibrary -> { openMappedRoute(Screen.Library.route); true }
             ButtonAction.OpenSettings -> { openMappedRoute(Screen.Settings.route); true }
-            ButtonAction.OpenApps,
+            // "Open Apps": the installed apps in the gear panel, over Home. "Open App Drawer": the Apps page.
+            ButtonAction.OpenApps -> {
+                openMappedRoute(Screen.Home.route)
+                GearPanelRequest.openApps()
+                true
+            }
             ButtonAction.OpenAppDrawer -> {
                 pendingOpenAppsNonce.value += 1
                 true
