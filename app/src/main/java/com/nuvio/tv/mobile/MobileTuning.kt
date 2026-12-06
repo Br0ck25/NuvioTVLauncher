@@ -5,6 +5,7 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -91,5 +92,38 @@ fun Modifier.mobileSeek(
             }
             commit()
         }
+    }
+}
+
+/** Line height for big titles that wrap on a narrow screen; unspecified (the default) everywhere else. */
+@Composable
+fun mobileTitleLineHeight(size: androidx.compose.ui.unit.TextUnit): androidx.compose.ui.unit.TextUnit =
+    if (rememberIsMobileView()) size * 1.15f else androidx.compose.ui.unit.TextUnit.Unspecified
+
+/**
+ * A row of items that wraps onto more lines in the mobile view (two per line, centered) instead of running off the
+ * screen; a plain [androidx.compose.foundation.layout.Row] everywhere else. Used by the "Who's watching?" tiles.
+ */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+fun MobileWrapRow(
+    horizontalArrangement: androidx.compose.foundation.layout.Arrangement.Horizontal,
+    verticalAlignment: androidx.compose.ui.Alignment.Vertical,
+    content: @Composable () -> Unit,
+) {
+    if (rememberIsMobileView()) {
+        androidx.compose.foundation.layout.FlowRow(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(
+                16.dp, androidx.compose.ui.Alignment.CenterHorizontally
+            ),
+            verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp),
+            maxItemsInEachRow = 2,
+        ) { content() }
+    } else {
+        androidx.compose.foundation.layout.Row(
+            horizontalArrangement = horizontalArrangement,
+            verticalAlignment = verticalAlignment,
+        ) { content() }
     }
 }

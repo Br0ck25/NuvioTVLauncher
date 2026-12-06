@@ -28,6 +28,8 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `ui/screens/ExperienceModeSelectionScreen.kt` | `mobileTap` on the two cards, `mobileHomeRowPadding` for the side margin |
 | `ui/screens/player/PlayerScreen.kt` | `mobileTap` on the player root (tap toggles the controls); `mobileSeek` + `mobileSeekHeight` on the progress bar (tap or drag to seek) |
 | `ui/screens/settings/SettingsDesignSystem.kt`, `SettingsValueRows.kt` | `mobileTap` on the shared settings cards (rail items, tabs, toggle, action, option, multi-select and value rows), so most settings pages take taps |
+| `ui/screens/settings/SettingsScrollIndicators.kt` | The horizontal scroll arrows over the tab rail are not drawn in the mobile view |
+| `ui/screens/profile/ProfileSelectionScreen.kt` | `mobileTitleLineHeight` on the "Who's watching?" title so it does not overlap when it wraps; `MobileWrapRow` in place of the tiles' `Row` so all profiles and the + tile show (two per line) |
 | `ui/screens/settings/SettingsScreen.kt` | `isHorizonStyle` is also true on a phone: tab rail on top, content below |
 
 ## Checking the hooks

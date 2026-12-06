@@ -973,6 +973,7 @@ private fun ProfileSelectionMainContent(
             text = screenTitle,
             color = NuvioTheme.colors.TextPrimary,
             fontSize = 44.sp,
+            lineHeight = com.nuvio.tv.mobile.mobileTitleLineHeight(44.sp), // Fork: wrapped title lines do not overlap in the mobile view
             fontWeight = FontWeight.Bold,
             letterSpacing = (-0.5).sp
         )
@@ -1077,7 +1078,7 @@ internal fun ProfileGrid(
                 ProfileSelectionSpacing.GridItemGap
             }
 
-            Row(
+            com.nuvio.tv.mobile.MobileWrapRow( // Fork: wraps onto more lines in the mobile view
                 horizontalArrangement = Arrangement.spacedBy(gridItemGap),
                 verticalAlignment = Alignment.Top
             ) {

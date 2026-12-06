@@ -13,8 +13,13 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
@@ -29,12 +34,12 @@ import com.nuvio.tv.ui.components.GlobalStatsOverlay
 import com.nuvio.tv.ui.navigation.NuvioNavHost
 import com.nuvio.tv.ui.theme.NuvioTheme
 
-/** Pages that fit in the bar: Settings (pinned) always stays, the rest are the first ones in menu order. */
-private fun barItems(all: List<DrawerItem>): List<DrawerItem> {
-    val pages = all.filter { !it.isGroup && !it.isChild && it.appPackage == null && it.route != com.nuvio.tv.ui.navigation.Screen.Apps.route }
-    val pinned = pages.filter { it.pinnedBottom }
-    return pages.filter { !it.pinnedBottom }.take(5 - pinned.size) + pinned
-}
+/** Every page the menu shows, as the mobile view can list them (no groups, children, apps, or the Apps page). */
+private fun pageItems(all: List<DrawerItem>): List<DrawerItem> =
+    all.filter { !it.isGroup && !it.isChild && it.appPackage == null && it.route != com.nuvio.tv.ui.navigation.Screen.Apps.route }
+
+/** Five or fewer pages all fit in the bar. More than that: the first four, and a More button for the full list. */
+private fun barItems(pages: List<DrawerItem>): List<DrawerItem> = if (pages.size <= 5) pages else pages.take(4)
 
 /** The phone's replacement for the side menu: the same pages in a bottom bar, with the NavHost above it. */
 @Composable
@@ -57,6 +62,24 @@ fun MobileScaffold(
             com.nuvio.tv.core.apps.AppsRowVisibility.refresh()
         }
     }
+    // The phone has no gear on Home, so Settings stays reachable even if it was taken off the menu.
+    val settingsLabel = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.nav_settings)
+    val items = if (drawerItems.any { it.route == com.nuvio.tv.ui.navigation.Screen.Settings.route }) drawerItems else
+        drawerItems + DrawerItem(
+            route = com.nuvio.tv.ui.navigation.Screen.Settings.route,
+            label = settingsLabel,
+            iconRes = com.nuvio.tv.R.raw.sidebar_settings,
+            pinnedBottom = true,
+        )
+    var showMore by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    if (showMore) {
+        MobileMoreSheet(
+            pages = pageItems(items),
+            selectedRoute = selectedDrawerRoute,
+            onSelect = { showMore = false; onSelect(it) },
+            onDismiss = { showMore = false },
+        )
+    }
     Column(Modifier.fillMaxSize()) {
         // Search draws its field at the very top; keep it below the status bar (Home draws behind it on purpose).
         val insets = if (currentRoute == com.nuvio.tv.ui.navigation.Screen.Search.route) Modifier.statusBarsPadding() else Modifier
@@ -77,8 +100,16 @@ fun MobileScaffold(
                     .navigationBarsPadding(),
                 horizontalArrangement = Arrangement.SpaceEvenly,
             ) {
-                barItems(drawerItems).forEach { item ->
+                val pages = pageItems(items)
+                val inBar = barItems(pages)
+                inBar.forEach { item ->
                     MobileBarButton(item, selected = selectedDrawerRoute == item.route, onClick = { onSelect(item) })
+                }
+                if (inBar.size < pages.size) {
+                    MobileMoreButton(
+                        selected = pages.any { it.route == selectedDrawerRoute && it !in inBar },
+                        onClick = { showMore = true },
+                    )
                 }
             }
         }
@@ -102,3 +133,54 @@ private fun RowScope.MobileBarButton(item: DrawerItem, selected: Boolean, onClic
         Text(item.label, color = tint, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
+
+@Composable
+private fun RowScope.MobileMoreButton(selected: Boolean, onClick: () -> Unit) {
+    val tint = if (selected) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary
+    Column(
+        Modifier
+            .weight(1f)
+            .heightIn(min = 56.dp)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(vertical = 6.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        Icon(Icons.Default.Menu, contentDescription = null, tint = tint, modifier = Modifier.padding(bottom = 2.dp))
+        Text("More", color = tint, fontSize = 11.sp, maxLines = 1)
+    }
+}
+
+/** The full list of pages, opened from the More button. */
+@Composable
+private fun MobileMoreSheet(pages: List<DrawerItem>, selectedRoute: String?, onSelect: (DrawerItem) -> Unit, onDismiss: () -> Unit) {
+    androidx.compose.ui.window.Dialog(onDismissRequest = onDismiss) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .background(NuvioTheme.colors.BackgroundElevated, androidx.compose.foundation.shape.RoundedCornerShape(20.dp))
+                .padding(vertical = 8.dp)
+                .androidx_verticalScroll(),
+        ) {
+            pages.forEach { item ->
+                val selected = item.route == selectedRoute
+                val tint = if (selected) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .clickable(role = Role.Button) { onSelect(item) }
+                        .padding(horizontal = 24.dp, vertical = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    val painter = item.icon?.let { rememberVectorPainter(it) } ?: item.iconRes?.let { com.nuvio.tv.ui.util.rememberRawSvgPainter(it) }
+                    if (painter != null) Icon(painter, contentDescription = null, tint = tint, modifier = Modifier.padding(end = 16.dp))
+                    Text(item.label, color = tint, fontSize = 17.sp)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Modifier.androidx_verticalScroll(): Modifier =
+    this.verticalScroll(androidx.compose.foundation.rememberScrollState())
