@@ -1954,6 +1954,7 @@ private fun LegacySidebarScaffold(
         if (longPressBackHeld.value) return@BackHandler
         if (launcherMode()) {
             // As the Home app, Back must never leave: just close the sidebar.
+            if (currentRoute != Screen.Home.route) navigateToDrawerRoute(navController, currentRoute, Screen.Home.route) // Fork: other pages go Home
             pendingContentFocusTransfer = true
             drawerState.setValue(DrawerValue.Closed)
         } else {
@@ -2616,7 +2617,7 @@ private fun ModernSidebarScaffold(
         }
         // Home: Back is the app-exit prompt. Every other section: Back opens the side menu
         // first; with the menu open, the next Back is the exit prompt.
-        if (currentRoute == Screen.Home.route) {
+        if (currentRoute == Screen.Home.route && !launcherMode()) { // Fork: as the Home app, Home's Back opens the menu
             onExitApp()
         } else {
             isSidebarExpanded = true
@@ -2629,6 +2630,7 @@ private fun ModernSidebarScaffold(
         if (longPressBackHeld.value) return@BackHandler
         if (launcherMode()) {
             // As the Home app, Back must never leave: just collapse the sidebar.
+            if (currentRoute != Screen.Home.route) navigateToDrawerRoute(navController, currentRoute, Screen.Home.route) // Fork: other pages go Home
             sidebarCollapsePending = true
         } else {
             backFromMenu()

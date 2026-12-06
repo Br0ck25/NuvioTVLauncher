@@ -186,6 +186,7 @@ private fun NavGraphBuilder.rootComposable(
     composable(route) { backStackEntry ->
         val inset = if (withInset) LocalRootContentInset.current else 0.dp
         Box(modifier = Modifier.padding(start = inset)) {
+            if (withInset) com.nuvio.tv.launcher.LauncherSectionBack(route) // Fork: Back opens the side menu
             SectionScaleHost(sectionKeyForRoute(route)) {
                 content(backStackEntry)
             }
