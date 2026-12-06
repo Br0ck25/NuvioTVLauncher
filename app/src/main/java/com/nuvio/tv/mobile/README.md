@@ -59,3 +59,4 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `ui/screens/home/ModernHomeRowsList.kt` | No blank scroll past the last row on a phone (`contentPadding` bottom) |
 | `ui/screens/home/ModernHomeHero.kt` | Phone hero: centred logo and meta, bigger logo, no description |
 | `ui/screens/home/ModernHomeContent.kt` | Phone hero is static: first catalog row's first title; full-width centred text; asks for its artwork once |
+| `ui/screens/collection/FolderDetailScreen.kt` | Back arrow over the collection page on a phone (Modern layout) |

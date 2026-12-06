@@ -1031,7 +1031,7 @@ private fun FollowLayoutContent(
                 )
             }
         }
-        HomeLayout.MODERN -> ModernHomeContent(
+        HomeLayout.MODERN -> Box { val backDispatcher = androidx.activity.compose.LocalOnBackPressedDispatcherOwner.current; ModernHomeContent( // Fork: back arrow on a phone
             uiState = homeState,
             modernPresentation = homeState.modernHomePresentation,
             focusState = focusState,
@@ -1054,6 +1054,6 @@ private fun FollowLayoutContent(
             onFocusedRowKeyChanged = onFocusedRowKeyChanged,
             scrollToTopTrigger = scrollToTopTrigger,
             blockLeftOnFirstExpandedItem = true
-        )
+        ); com.nuvio.tv.mobile.MobileBackArrow({ backDispatcher?.onBackPressedDispatcher?.onBackPressed() }, Modifier.align(Alignment.TopStart)) }
     }
 }
