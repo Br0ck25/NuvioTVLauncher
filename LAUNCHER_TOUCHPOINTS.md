@@ -54,6 +54,8 @@ To check whether a bug is ours or Nuvio One's, build that tag. If the bug is the
 | `NuvioNavHost.kt`, `Screen.kt` | Apps route, settings navigation, `onOpenLibrary` for Home |
 | `SettingsScreen`, `SettingsCatalog`, `SettingsSearch`, `SideMenuSettingsContent`, `CalendarModels` (`SideMenuPages`) | Default Launcher and Remote Buttons settings, Apps and Settings menu toggles |
 | `LayoutPreferenceDataStore`, `LayoutSettingsViewModel`, `LayoutCardSettings`, `LayoutHomeSettings` | Tile size and "pill shows profile" settings |
+| `livetv/data/BackgroundWork.kt` | `awaitIdle()` first waits for `LauncherInFront.await()`: Live TV's keep-up-to-date work (Home rows' 30 s refresh, guide clean-up, On Demand imports) also waits while another app is in front, not just Nuvio's own player (`Fork:`) |
+| `AndroidTvChannelSyncService.kt`, `livetv/home/LiveTvLauncherRows.kt` | Early return on `LauncherHomeChannels.publish()` (false) in `start()`, `onForegroundChanged()` and `doRefresh()`: no rows for the TV's own Home screen. Their receivers, job and provider are removed in `app/src/launcher/AndroidManifest.xml` (`Fork:`) |
 
 ## Our sign-in code (kept as on `dev`)
 

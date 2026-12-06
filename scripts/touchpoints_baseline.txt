@@ -14,6 +14,7 @@
 1 app/src/main/java/com/nuvio/tv/core/diagnostics/DebugReportUploader.kt
 11 app/src/main/java/com/nuvio/tv/core/profile/ProfileManager.kt
 12 app/src/main/java/com/nuvio/tv/core/sync/HomeCatalogSyncSupport.kt
+2 app/src/main/java/com/nuvio/tv/core/sync/androidtv/AndroidTvChannelSyncService.kt
 1 app/src/main/java/com/nuvio/tv/core/tmdb/MetaPreviewEnricher.kt
 4 app/src/main/java/com/nuvio/tv/core/tmdb/TmdbService.kt
 14 app/src/main/java/com/nuvio/tv/data/local/LayoutPreferenceDataStore.kt
@@ -29,11 +30,13 @@
 6 app/src/main/java/com/nuvio/tv/livetv/calendar/CalendarModels.kt
 4 app/src/main/java/com/nuvio/tv/livetv/crash/CrashCatcher.kt
 8 app/src/main/java/com/nuvio/tv/livetv/data/AddonChannelRepository.kt
+1 app/src/main/java/com/nuvio/tv/livetv/data/BackgroundWork.kt
 2 app/src/main/java/com/nuvio/tv/livetv/data/LiveTvPosterResolver.kt
 21 app/src/main/java/com/nuvio/tv/livetv/data/LiveTvPreferences.kt
 40 app/src/main/java/com/nuvio/tv/livetv/data/LiveTvRepository.kt
 145 app/src/main/java/com/nuvio/tv/livetv/home/LiveTvHomeRow.kt
 1 app/src/main/java/com/nuvio/tv/livetv/home/LiveTvHomeRowViewModel.kt
+1 app/src/main/java/com/nuvio/tv/livetv/home/LiveTvLauncherRows.kt
 5 app/src/main/java/com/nuvio/tv/livetv/model/LiveTvModels.kt
 7 app/src/main/java/com/nuvio/tv/livetv/ondemand/OnDemandDatabase.kt
 4 app/src/main/java/com/nuvio/tv/livetv/ondemand/OnDemandHome.kt

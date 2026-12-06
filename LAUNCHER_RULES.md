@@ -35,6 +35,8 @@ Every edit to a Nuvio One file is merge work forever. In order of preference:
 | Manifest entries | `app/src/launcher/AndroidManifest.xml` where possible (see section 4), never scattered through the main manifest |
 | Gradle values | `launcher.gradle` (Groovy: a Kotlin script applied with `apply(from)` cannot see the Android plugin; see section 4), not new blocks in `app/build.gradle.kts` |
 | Tests | New test files next to ours (`core/launcher/*Test`), not additions to Nuvio One's tests |
+| A file on the way to Home or used while it's open | Add its class pattern to `app/src/main/baselineProfiles/launcher-baseline-prof.txt`, so it's compiled at install |
+| A timer or refresh loop | Wait on `LauncherInFront.await()` each round, so it stops while another app is in front |
 
 ## 2. What a hook in a Nuvio One file may look like
 

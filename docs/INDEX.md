@@ -28,6 +28,8 @@ Read these before grepping; grep only inside the package they point to.
 | A setting's stored value | `data/local/*DataStore.kt` (search the key name there) |
 | Strings | ours `res/values/strings_launcher.xml`; Nuvio One `strings.xml` |
 | Build / APK size / CI | `app/launcher.gradle`, `scripts/check-apk-size.sh`, `.github/workflows/livetv-build.yml` |
+| Startup speed of our code (install-time compile list) | `app/src/main/baselineProfiles/launcher-baseline-prof.txt` (Nuvio One's generated profiles leave the launcher out) |
+| Work paused while another app is in front | `core/launcher/LauncherInFront.kt` (hooked into Live TV's `BackgroundWork.awaitIdle`) |
 
 ## Packages
 

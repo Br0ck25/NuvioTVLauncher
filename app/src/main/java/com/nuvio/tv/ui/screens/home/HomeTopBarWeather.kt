@@ -110,6 +110,7 @@ internal fun HomeTopBarWeather() {
     val context = LocalContext.current
     LaunchedEffect(Unit) {
         while (true) {
+            com.nuvio.tv.core.launcher.LauncherInFront.await()
             HomeWeather.refresh(context)
             delay(5 * 60_000L)
         }
