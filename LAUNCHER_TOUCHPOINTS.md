@@ -76,3 +76,11 @@ Branding: the app icons (all colour variants), logo, wordmark, TV banner and the
 - Live TV list channels (made from Home rows, collection folders and library lists; no mylistsaddon.com sync).
 - Per-profile YouTube, Music and Spotify sign-ins, and the Google Drive sign-in changes and logging (Nuvio One's versions kept).
 - Docs, and `sync-upstream.yml` (still follows Nuvio One's `main`; to be repointed at release tags).
+
+## Mobile (branch `mobile`, all new files)
+
+| What | Where |
+|---|---|
+| Phone UI: portrait, touch, bottom navigation | `com/nuvio/tv/mobile/*`, `res/values/strings_mobile.xml` |
+| Manifest entry (`MobileActivity`, second launcher icon for now) | `app/src/launcher/AndroidManifest.xml` |
+| Rules for this work | `CLAUDE.md` (force-added: `.gitignore` lists it) |

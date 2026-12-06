@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Phone UI strings (com.nuvio.tv.mobile). Own file so Nuvio One's strings.xml stays untouched. -->
+<resources>
+    <string name="mobile_app_name">Nuvio Mobile (preview)</string>
+    <string name="mobile_tab_home">Home</string>
+    <string name="mobile_tab_search">Search</string>
+    <string name="mobile_tab_library">Library</string>
+    <string name="mobile_tab_settings">Settings</string>
+</resources>

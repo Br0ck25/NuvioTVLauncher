@@ -79,6 +79,19 @@
 
     <application>
 
+        <!-- Mobile: the phone UI (portrait, touch). A second launcher entry for now; see CLAUDE.md, "Mobile plan". -->
+        <activity
+            android:name=".mobile.MobileActivity"
+            android:exported="true"
+            android:label="@string/mobile_app_name"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.MyApplication">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
         <!-- Launcher: brings the app up on the Home button when Android won't deliver it as the Home app,
              and re-enables itself after a reboot or update. Authorised by the user (or the phone setup). -->
         <receiver
