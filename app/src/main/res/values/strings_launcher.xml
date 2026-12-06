@@ -350,7 +350,7 @@
 <string name="launcher_settings_section_now_playing">Now playing</string>
 <string name="launcher_settings_now_playing_card">Now Playing on Home</string>
 <string name="launcher_settings_sports_scores">Sports scores on Home</string>
-<string name="launcher_settings_sports_scores_desc">Your followed teams\' live score, yesterday\'s or today\'s result, or a game later today, in Now Playing\'s spot. With music on, press Up on Now Playing to see it. OK opens the game; hold OK to hide it.</string>
+<string name="launcher_settings_sports_scores_desc">Your followed teams\' live score, yesterday\'s or today\'s result, or a game later today, in Now Playing\'s spot. A live game shows over Now Playing until music starts; Up and Down switch between them. OK opens the game; hold OK to hide it.</string>
 <string name="launcher_home_sports_live">Live</string>
 <string name="launcher_home_sports_final">Final</string>
 <string name="launcher_settings_playing_dots">Playing dots</string>

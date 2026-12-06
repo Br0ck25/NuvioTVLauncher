@@ -40,13 +40,14 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Icon
 import com.nuvio.tv.core.media.NowPlaying
+import com.nuvio.tv.livetv.sports.GameState
 import com.nuvio.tv.livetv.sports.SportsEvent
 import kotlinx.coroutines.delay
 
 /**
  * Launcher: the top bar's first spot holds Now Playing and the followed teams' score (HomeSportsCard) like a small
- * vertical carousel. With only one of them it simply shows. With both, Now Playing shows with a small up arrow; Up
- * pushes it up out of the spot and rolls the score in from below (with a down arrow), Down rolls them back. A live score
+ * vertical carousel. With only one of them it simply shows. With both, the one that started last shows (a game going
+ * live, or music starting), the other behind a small arrow. Up on Now Playing pushes it up out of the spot and rolls the score in from below (with a down arrow), Down rolls them back. A live score
  * change brings the score in for a few seconds, unless the remote is on this spot. Several live games cross-fade; a
  * game hidden with a held OK shrinks and fades away.
  */
@@ -89,6 +90,16 @@ fun HomeTopBarPlayingSlot() {
     }
     val game = if (releasing) lastGame else sports.game
     LaunchedEffect(game == null) { if (game == null) upShown = false }
+    // Whatever started last takes the spot: a game going live (or already live) shows over Now Playing, and music
+    // starting during a live game brings Now Playing back. Up/Down still switch.
+    val live = sports.game?.state == GameState.LIVE
+    LaunchedEffect(live) { upShown = live }
+    val musicOn = playing != null
+    var musicWasOn by remember { mutableStateOf(musicOn) }
+    LaunchedEffect(musicOn) {
+        if (musicOn && !musicWasOn) upShown = false
+        musicWasOn = musicOn
+    }
     val showSports = game != null && (!nowShown || upShown || flashing)
 
     val sportsFocus = remember { FocusRequester() }
