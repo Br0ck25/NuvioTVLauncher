@@ -113,6 +113,7 @@
 19 app/src/main/java/com/nuvio/tv/ui/screens/settings/SettingsScreen.kt
 2 app/src/main/java/com/nuvio/tv/ui/screens/settings/SettingsSearch.kt
 14 app/src/main/java/com/nuvio/tv/ui/screens/settings/SideMenuSettingsContent.kt
+1 app/src/main/java/com/nuvio/tv/ui/screens/settings/SportsSettingsContent.kt
 1 app/src/main/java/com/nuvio/tv/ui/screens/settings/YouTubeSettingsContent.kt
 2 app/src/main/java/com/nuvio/tv/ui/screens/stream/StreamScreen.kt
 1 app/src/main/java/com/nuvio/tv/ui/screens/stream/StreamScreenViewModel.kt

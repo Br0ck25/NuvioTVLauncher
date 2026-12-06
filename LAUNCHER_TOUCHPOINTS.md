@@ -62,6 +62,7 @@ To check whether a bug is ours or Nuvio One's, build that tag. If the bug is the
 | `youtube/YouTubeScreen.kt` | `OneTubeAutoSignIn(...)`: signed out, where a tab would show the "sign in" message, sign-in starts once per visit so the code/QR card shows straight away (`Fork:`) |
 | `livetv/data/BackgroundWork.kt` | `awaitIdle()` first waits for `LauncherInFront.await()`: Live TV's keep-up-to-date work (Home rows' 30 s refresh, guide clean-up, On Demand imports) also waits while another app is in front, not just Nuvio's own player (`Fork:`) |
 | `AndroidTvChannelSyncService.kt`, `livetv/home/LiveTvLauncherRows.kt` | Early return on `LauncherHomeChannels.publish()` (false) in `start()`, `onForegroundChanged()` and `doRefresh()`: no rows for the TV's own Home screen. Their receivers, job and provider are removed in `app/src/launcher/AndroidManifest.xml` (`Fork:`) |
+| `ui/screens/settings/SportsSettingsContent.kt` | One `WatchedGameAlertsSetting()` call under Score Delay (Watching): the "No Score Alerts for the Game You're Watching" switch. The switch and the alert logic are in `core/launcher/LauncherWatchedGameAlerts.kt` (`Fork:`) |
 
 ## Our sign-in code (kept as on `dev`)
 
