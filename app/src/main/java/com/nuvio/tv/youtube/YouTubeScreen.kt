@@ -245,6 +245,10 @@ fun YouTubeScreen(
             viewModel.selectTab(state.tab)
         }
     }
+    com.nuvio.tv.launcher.OneTubeAutoSignIn( // Fork: signed out, the sign-in card shows straight away
+        needed = account.checked && !account.signedIn && !state.signedIn && !state.loading && state.subTitle == null &&
+            account.code == null && (state.tab.needsSignIn || (state.tab == YtTab.HOME && state.isEmpty))
+    ) { signInStarted = true; accountViewModel.startSignIn() }
     // The page can open before the account is known; once it turns out you're signed in, load your feed.
     LaunchedEffect(account.checked, account.signedIn) {
         if (account.checked && account.signedIn && !state.signedIn) viewModel.selectTab(state.tab)
