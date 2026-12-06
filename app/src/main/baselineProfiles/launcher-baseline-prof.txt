@@ -26,6 +26,8 @@ Lcom/nuvio/tv/core/launcher/StartupTiming*;
 HSPLcom/nuvio/tv/core/launcher/StartupTiming*;->**(**)**
 Lcom/nuvio/tv/core/launcher/LauncherInFront*;
 HSPLcom/nuvio/tv/core/launcher/LauncherInFront*;->**(**)**
+Lcom/nuvio/tv/core/launcher/LauncherWatchedGameAlerts*;
+HSPLcom/nuvio/tv/core/launcher/LauncherWatchedGameAlerts*;->**(**)**
 Lcom/nuvio/tv/core/launcher/LauncherSetup;
 HSPLcom/nuvio/tv/core/launcher/LauncherSetup;->**(**)**
 Lcom/nuvio/tv/core/launcher/LauncherSetup$*;

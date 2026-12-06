@@ -19,6 +19,7 @@ import androidx.compose.material.icons.filled.PhotoSizeSelectLarge
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.NotificationsOff
 import androidx.compose.material.icons.filled.SportsScore
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Settings
@@ -110,6 +111,7 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
 
     val nowPlayingCard by remember { LauncherNowPlayingSettings.cardOnHome(context) }.collectAsState()
     val sportsScores by remember { com.nuvio.tv.ui.screens.home.HomeSportsScores.enabled(context) }.collectAsState()
+    val quietWatched by remember { com.nuvio.tv.ui.screens.home.HomeSportsScores.quietWatched(context) }.collectAsState()
     val playingDots by remember { LauncherNowPlayingSettings.playingDots(context) }.collectAsState()
     val playingInMenu by remember { LauncherNowPlayingSettings.playingAppInMenu(context) }.collectAsState()
 
@@ -256,6 +258,13 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
             description = stringResource(R.string.launcher_settings_sports_scores_desc),
             checked = sportsScores,
             onToggle = { com.nuvio.tv.ui.screens.home.HomeSportsScores.setEnabled(context, !sportsScores) }
+        )
+        PageToggle(
+            label = stringResource(R.string.launcher_settings_quiet_watched),
+            icon = Icons.Default.NotificationsOff,
+            description = stringResource(R.string.launcher_settings_quiet_watched_desc),
+            checked = quietWatched,
+            onToggle = { com.nuvio.tv.ui.screens.home.HomeSportsScores.setQuietWatched(context, !quietWatched) }
         )
         PageToggle(
             label = stringResource(R.string.launcher_settings_playing_dots),

@@ -85,6 +85,7 @@ class LauncherHost(
     /** A first launch from the Home button counts as the first press (a restore does not); the Home role is re-read. */
     fun onCreate(savedInstanceState: Bundle?, intent: Intent?) {
         LauncherInFront.observe(activity)
+        LauncherWatchedGameAlerts.start(activity)
         if (savedInstanceState == null) {
             captureHomeRequestIntent(intent, fromNewIntent = false)
             captureAppsRequest(intent)
