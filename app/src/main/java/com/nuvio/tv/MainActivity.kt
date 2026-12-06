@@ -233,7 +233,6 @@ import com.nuvio.tv.ui.util.rememberDrawerItemFocusRequesters
 import com.nuvio.tv.ui.util.rememberRawSvgPainter
 import com.nuvio.tv.updater.UpdateViewModel
 import com.nuvio.tv.updater.ui.UpdateBannerHost
-import com.nuvio.tv.updater.ui.WhatsNewPopupHost
 import dagger.hilt.android.AndroidEntryPoint
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.HazeInputScale
@@ -1452,16 +1451,18 @@ open class MainActivity : ComponentActivity() {
                             updateBannerState.showBanner && updateBannerState.update != null
                     }
 
-                    WhatsNewPopupHost(suppress = currentRoute?.startsWith("player/") == true)
-
-                    UpdateBannerHost(
+                    com.nuvio.tv.updater.ui.LauncherUpdateBannerHost( // Launcher: banners instead of the update card
                         state = updateBannerState,
                         onDismissBanner = updateViewModel::dismissBanner,
                         onDownload = updateViewModel::downloadUpdate,
                         onInstall = updateViewModel::installUpdateOrRequestPermission,
                         onDismissUnknownSources = updateViewModel::dismissUnknownSourcesDialog,
                         onOpenUnknownSources = updateViewModel::openUnknownSourcesSettings,
-                        onFeedbackShown = updateViewModel::consumeFeedbackMessage
+                        onFeedbackShown = updateViewModel::consumeFeedbackMessage,
+                        // Launcher: no update banners over the player, Multiview or the first-run setup.
+                        overlaysAllowed = currentRoute?.startsWith("player/") != true &&
+                            currentRoute != Screen.LiveTvMultiview.route && currentRoute != Screen.SportsMultiview.route &&
+                            LauncherSetupWizardPrefs.isDone(this@MainActivity)
                     ) {
                         val handleSwitchProfile = {
                             startupSession++
@@ -1522,7 +1523,7 @@ open class MainActivity : ComponentActivity() {
                                         onSwitchProfile = handleSwitchProfile,
                                         onNavigate = { optimisticRoute = it },
                                         onExitApp = handleExitApp,
-                                        launcherMode = { launcher.handlesHomeKey },
+                                        launcherMode = { launcher.suppressAppExit() }, // Fork: Back never exits, so it works as the launcher even before Home is confirmed
                                         onToggleLiveTvGroup = { liveTvGroupOpen = !liveTvGroupOpen },
                                         onSidebarExpandedChange = { expanded ->
                                             sidebarOpenNow = expanded
@@ -1549,7 +1550,7 @@ open class MainActivity : ComponentActivity() {
                                         onSwitchProfile = handleSwitchProfile,
                                         onNavigate = { optimisticRoute = it },
                                         onExitApp = handleExitApp,
-                                        launcherMode = { launcher.handlesHomeKey },
+                                        launcherMode = { launcher.suppressAppExit() }, // Fork: Back never exits, so it works as the launcher even before Home is confirmed
                                         onToggleLiveTvGroup = { liveTvGroupOpen = !liveTvGroupOpen },
                                         onSidebarExpandedChange = { expanded ->
                                             sidebarOpenNow = expanded
@@ -1786,7 +1787,7 @@ open class MainActivity : ComponentActivity() {
             // is already showing). Handling it here keeps the drawer's own Back handler from
             // closing the sidebar first. Launcher: as the Home app Back never opens the exit prompt, the
             // BackHandler below just closes the sidebar.
-            if (sidebarOpenForBack && !launcher.handlesHomeKey) {
+            if (sidebarOpenForBack && !launcher.suppressAppExit()) { // Fork: never as the launcher (see launcherMode)
                 if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
                     val backToHome = sidebarBackToHome
                     if (backToHome != null) backToHome() else handleAppExit()
@@ -1965,6 +1966,7 @@ private fun LegacySidebarScaffold(
         if (longPressBackHeld.value) return@BackHandler
         if (launcherMode()) {
             // As the Home app, Back must never leave: just close the sidebar.
+            if (currentRoute != Screen.Home.route) navigateToDrawerRoute(navController, currentRoute, Screen.Home.route) // Fork: other pages go Home
             pendingContentFocusTransfer = true
             drawerState.setValue(DrawerValue.Closed)
         } else {
@@ -2627,7 +2629,7 @@ private fun ModernSidebarScaffold(
         }
         // Home: Back is the app-exit prompt. Every other section: Back opens the side menu
         // first; with the menu open, the next Back is the exit prompt.
-        if (currentRoute == Screen.Home.route) {
+        if (currentRoute == Screen.Home.route && !launcherMode()) { // Fork: as the Home app, Home's Back opens the menu
             onExitApp()
         } else {
             isSidebarExpanded = true
@@ -2640,6 +2642,7 @@ private fun ModernSidebarScaffold(
         if (longPressBackHeld.value) return@BackHandler
         if (launcherMode()) {
             // As the Home app, Back must never leave: just collapse the sidebar.
+            if (currentRoute != Screen.Home.route) navigateToDrawerRoute(navController, currentRoute, Screen.Home.route) // Fork: other pages go Home
             sidebarCollapsePending = true
         } else {
             backFromMenu()

@@ -83,7 +83,7 @@ fun InstalledAppActionsDialog(
     // The app's own menu look (NuvioDialog, like a poster's options). It also ignores the select key
     // that is still down from the long-press, so letting go doesn't pick the first option.
     NuvioDialog(onDismiss = onDismiss, title = "", width = 420.dp) {
-        LauncherPanelHeader(title = app.label, overline = stringResource(R.string.app_menu_overline))
+        LauncherPanelHeader(title = app.label)
         // Up to ten buttons: more than fits under the title on a TV, so the list takes what room the dialog has
         // and scrolls (focus carries it) instead of cutting the last buttons off.
         Column(

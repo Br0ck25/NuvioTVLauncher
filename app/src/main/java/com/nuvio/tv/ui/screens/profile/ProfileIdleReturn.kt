@@ -5,6 +5,8 @@ import android.media.AudioManager
 import android.os.SystemClock
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.platform.LocalContext
@@ -61,11 +63,20 @@ object ProfileIdleStore {
     }
 }
 
-/** [enabled] is true when there is a picker to go back to (several profiles, or a PIN). */
+/**
+ * [enabled] is true when there is a picker to go back to (several profiles, or a PIN). Never with "Remember last
+ * profile" on: that setting means the user doesn't want the picker, and the screensaver plays no sound, so its
+ * posters used to count as idle and drop them on the picker.
+ */
 @Composable
 fun ProfileIdleReturn(enabled: Boolean, onIdle: () -> Unit) {
-    if (!enabled) return
     val context = LocalContext.current
+    val rememberLastProfile by remember {
+        dagger.hilt.android.EntryPointAccessors.fromApplication(
+            context.applicationContext, com.nuvio.tv.livetv.startup.LiveTvStartupEntryPoint::class.java
+        ).profileManager().rememberLastProfileEnabled
+    }.collectAsState()
+    if (!enabled || rememberLastProfile) return
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val onIdleNow by rememberUpdatedState(onIdle)
     LaunchedEffect(lifecycle) {

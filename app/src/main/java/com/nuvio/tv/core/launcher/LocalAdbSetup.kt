@@ -7,9 +7,7 @@ internal enum class SetupStep(val id: String) {
     /** Network debugging: the TV is showing "Allow debugging?" and waits for the remote. */
     ALLOW_ON_TV("allow"),
     HOME("home"),
-    NOTIFICATIONS("notifications"),
-    /** The one-time speed-up compile, before the user starts using the launcher (a minute or so). */
-    COMPILE("compile")
+    NOTIFICATIONS("notifications")
 }
 
 /** The TV uses Wireless debugging and hasn't been paired with this app yet: the phone asks for the code. */

@@ -19,6 +19,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
 import java.net.URLEncoder
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -121,7 +122,7 @@ class CatalogRepositoryImpl @Inject constructor(
             }
             NetworkResult.Loading -> { /* Already emitted */ }
         }
-    }
+    }.flowOn(kotlinx.coroutines.Dispatchers.Default) // Fork: map rows off the main thread, which is drawing Home
 
     private fun buildCatalogUrl(
         baseUrl: String,

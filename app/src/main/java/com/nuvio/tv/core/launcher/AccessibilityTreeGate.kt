@@ -26,7 +26,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
  * Home-button override is one. Nothing reads that tree for the override (it only filters key presses and never
  * retrieves window content), yet keeping it current took about 38% of main-thread time while scrolling Home
  * (PERFORMANCE_PLAN.md). So while this app's own services are the only ones running and touch exploration is off, the
- * whole screen is marked as having nothing for accessibility, and Compose skips that work. Nothing on screen changes,
+ * whole screen is marked as having nothing for accessibility, and Compose skips that work (Projectivy's key-only service counts as harmless too). Nothing on screen changes,
  * and focus and key handling don't use this tree. As soon as TalkBack or any other app's service is on, the full tree
  * is back, with all its labels.
  */
@@ -74,5 +74,11 @@ private fun rememberOnlyOwnAccessibilityServices(): Boolean {
 private fun onlyOwnServices(manager: AccessibilityManager?, pkg: String): Boolean = runCatching {
     if (manager == null || !manager.isEnabled || manager.isTouchExplorationEnabled) return@runCatching false
     val services = manager.getEnabledAccessibilityServiceList(AccessibilityServiceInfo.FEEDBACK_ALL_MASK)
-    services.isNotEmpty() && services.all { it.resolveInfo?.serviceInfo?.packageName == pkg }
+    services.isNotEmpty() && services.all { it.resolveInfo?.serviceInfo?.packageName.let { p -> p != null && (p == pkg || p in KEY_ONLY_SERVICES) } }
 }.getOrDefault(false)
+
+/**
+ * Other launchers' services that only handle keys and never read this app's screen, often left on by people who
+ * switched from them. Add a package only once it is known what its service reads.
+ */
+private val KEY_ONLY_SERVICES = setOf("com.spocky.projengmenu") // Projectivy Launcher
