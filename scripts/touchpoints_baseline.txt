@@ -116,6 +116,7 @@
 1 app/src/main/java/com/nuvio/tv/ui/screens/settings/YouTubeSettingsContent.kt
 2 app/src/main/java/com/nuvio/tv/ui/screens/stream/StreamScreen.kt
 1 app/src/main/java/com/nuvio/tv/ui/screens/stream/StreamScreenViewModel.kt
+4 app/src/main/java/com/nuvio/tv/youtube/YouTubeScreen.kt
 1 app/src/main/res/layout/live_tv_surface_player_view.xml
 1 app/src/main/res/layout/live_tv_texture_player_view.xml
 1 app/src/main/res/values-ar/strings.xml
