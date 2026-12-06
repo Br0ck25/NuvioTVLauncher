@@ -23,6 +23,7 @@ permissions:
 
 jobs:
   check:
+    if: github.repository != 'Br0ck25/NuvioTVLauncher'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:

@@ -1,40 +1,45 @@
 #!/usr/bin/env bash
-# Opens (or refreshes) the pull request of a prepared branch on Brock's version branch, with his template filled
-# in and an issue to link. Usage: launcher_send_pr.sh <beta|release> <branch> <target> <nuvio-tag-or-empty> <build-url>
-# Needs GH_TOKEN (LAUNCHER_PR_TOKEN) and the prepared branch checked out with Brock's branch at brock/<target>.
+# Opens (or refreshes) the pull request of a prepared branch in Brock's repo into dev, with his template filled in,
+# an issue to link, and the release steps for him. Usage: launcher_send_pr.sh <branch> <target> <nuvio-tag-or-empty>
+# Needs GH_TOKEN (LAUNCHER_PR_TOKEN), the branch pushed to Brock's repo and checked out, Brock's dev at brock/dev.
 set -euo pipefail
-kind=$1 branch=$2 target=$3 nuvio=${4:-} build=${5:-}
+branch=$1 target=$2 nuvio=${3:-}
 brock=Br0ck25/NuvioTVLauncher
-owner=${GITHUB_REPOSITORY_OWNER:?}
 
-if ! git merge-base --is-ancestor "brock/$target" HEAD; then
-  echo "::error::$brock@$target moved since $branch was prepared. Run step 1 again, then send."
-  exit 1
+title="Launcher $target${nuvio:+ (Nuvio One $nuvio)}"
+changes=$(git log --no-merges --format='- %s' brock/dev..HEAD | head -80)
+last=$(gh release list -R "$brock" -L 200 --json tagName --jq '.[].tagName' \
+  | grep -E "^${target//./\\.}-beta\.[0-9]+$" | sed 's/.*beta\.//' | sort -n | tail -1 || true)
+beta="$target-beta.$(( ${last:-0} + 1 ))"
+if gh release view "$target" -R "$brock" >/dev/null 2>&1; then
+  echo "::warning::$target is already released; the stable steps below will be refused until the version branch moves on."
 fi
 
-label=$([ "$kind" = beta ] && echo "beta" || echo "stable release")
-title="Launcher $label for $target${nuvio:+ (Nuvio One $nuvio)}"
-changes=$(git log --no-merges --format='- %s' "brock/$target..HEAD" | head -80)
-tested=$([ "$kind" = beta ] \
-  && echo "Each change was tested on device during development; this branch passed the quick check (code map, touchpoints, Kotlin compile) and the full test build: $build" \
-  || echo "Passed the quick check (code map, touchpoints, Kotlin compile) and the full test build ($build), and the test APK was sanity-tested on device before sending.")
-
-existing=$(gh pr list -R "$brock" --head "$branch" --base "$target" --state open --json number,url --jq '.[0].url // empty')
+existing=$(gh pr list -R "$brock" --head "$branch" --base dev --state open --json number,body \
+  --jq '.[0] | select(. != null) | "\(.number) \(.body)"' || true)
 if [ -n "$existing" ]; then
-  echo "Already open, updated by the push: $existing" | tee -a "${GITHUB_STEP_SUMMARY:-/dev/null}"
-  exit 0
-fi
+  pr=${existing%% *}
+  issue=$(grep -oE 'Tracking issue: #[0-9]+' <<<"$existing" | grep -oE '[0-9]+$' | head -1)
+else
+  pr=""
+  issue=$(gh issue create -R "$brock" --title "$title" --body "Tracking issue for the pull request of \`$branch\` into \`dev\`.
+${nuvio:+
+Includes the merge of Nuvio One $nuvio.}
 
-issue=$(gh issue create -R "$brock" --title "$title" --body "Tracking issue for the $label pull request of \`$branch\` into \`$target\`.
-
-${nuvio:+Includes the merge of Nuvio One $nuvio.
-}
 Changes:
 $changes" | grep -oE '[0-9]+$')
+fi
 
-body="## Summary
+body="## How to release
 
-The launcher's $label for \`$target\`${nuvio:+, with Nuvio One $nuvio merged in}. Prepared and checked by the \"Launcher: ship\" workflow.
+The test APK is posted on this PR by **PR Full Debug Build** (installs as a separate \`.debug\` app next to your real one).
+
+- **Beta:** Actions → **Release** → branch \`$branch\` → version \`$beta\` → tick **Pre-release** → Run.
+- **Full release:** merge this PR, then Actions → **Release** → branch \`dev\` → version \`$target\` → leave Pre-release unticked → Run.
+
+## Summary
+
+The launcher's \`$target\`${nuvio:+, with Nuvio One $nuvio merged in}. Prepared and checked by the \"Launcher: ship\" workflow.
 
 $changes
 
@@ -50,7 +55,7 @@ $changes
 
 ## Why
 
-The next $label of the launcher, as agreed for collaborator version pull requests.
+The next launcher version, as agreed for collaborator version pull requests.
 
 ## Issue or approval
 
@@ -85,11 +90,11 @@ Only the changes listed above${nuvio:+ and the Nuvio One $nuvio merge}. Nuvio On
 
 ## Testing
 
-$tested
+Each change was tested on device during development. This branch passed the quick check (code map, touchpoints, Kotlin compile); the full debug build and its APK are on this PR.
 
 ## Screenshots / Video
 
-Shown on each change's own pull request or issue; the test APK is linked under Testing.
+Shown on each change's own pull request or issue.
 
 ## Breaking changes
 
@@ -99,5 +104,11 @@ None.
 
 #$issue"
 
-url=$(gh pr create -R "$brock" --head "$owner:$branch" --base "$target" --title "$title" --body "$body")
-echo "Sent to Brock: $url" | tee -a "${GITHUB_STEP_SUMMARY:-/dev/null}"
+if [ -n "$pr" ]; then
+  gh pr edit "$pr" -R "$brock" --title "$title" --body "$body" >/dev/null
+  url="https://github.com/$brock/pull/$pr"
+  echo "Updated (the push restarts his debug build): $url" | tee -a "${GITHUB_STEP_SUMMARY:-/dev/null}"
+else
+  url=$(gh pr create -R "$brock" --head "$branch" --base dev --title "$title" --body "$body")
+  echo "Sent to Brock: $url" | tee -a "${GITHUB_STEP_SUMMARY:-/dev/null}"
+fi
