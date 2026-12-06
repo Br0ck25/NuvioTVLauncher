@@ -123,7 +123,7 @@ private const val HERO_REQUEST_HEIGHT_PX = 720
  * backdrop mask has to cover, so starting it higher lets the mask sit over it instead. It now starts
  * behind the mood picker, which is drawn over it.
  */
-private val TRAILER_LIFT = 68.dp
+private val TRAILER_LIFT = 63.dp
 
 /** How long a drawer waits after focus leaves it before it closes, so moving between its choices never shuts it. */
 private const val CLOSE_PAUSE_MS = 150L
