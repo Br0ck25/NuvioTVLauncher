@@ -1222,6 +1222,7 @@ fun MetaDetailsScreen(
                     .fillMaxSize()
                     .focusRequester(trailerControllerFocusRequester)
                     .focusable()
+                    .mobileTap(onClick = { restorePlayFocusAfterTrailerBackToken += 1; isTrailerPaused = false; viewModel.onEvent(MetaDetailsEvent.OnTrailerBackPress) }) // Fork: tap closes the trailer in the mobile view
                     .semantics { contentDescription = trailerControlsDescription }
             )
         }
