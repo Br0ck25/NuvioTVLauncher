@@ -148,7 +148,7 @@ fun HomeTopBarHeader(
         horizontalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         // Launcher: what Spotify (or any other app) is playing, like the stock home's Now playing card.
-        HomeNowPlayingCard()
+        HomeTopBarPlayingSlot() // Now Playing, and your teams' score (HomeSportsCard)
         HomeVpnChip()
         // Downloads Button
         if (onDownloadsClick != null) {
