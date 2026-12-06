@@ -7,7 +7,7 @@ and on a TV, every hook below does nothing. All mobile code lives in this packag
 | File here | What it holds |
 |---|---|
 | `MobileMode.kt` | `MobileMode.isMobileView / isPortrait`, `rememberIsMobileView()` |
-| `MobileScaffold.kt` | The bottom bar that replaces the side menu (Apps page left out), Search below the status bar |
+| `MobileScaffold.kt` | The bottom bar that replaces the side menu: up to five pages, or four plus a More button that lists every page (Settings is always in the list, even if hidden from the menu). Apps page left out; Search below the status bar |
 | `MobileTuning.kt` | `mobileTap` (finger tap and long press), `mobileScrollX`, `mobileHomeRowPadding`, `mobileHomeRowsFraction` |
 
 New phone code goes here. A file outside this package gets one line that calls in.
