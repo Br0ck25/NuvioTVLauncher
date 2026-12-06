@@ -96,6 +96,12 @@ if (launcherTestAbi != "x86_64") {
         ["armeabi-v7a", "arm64-v8a"].each { abi -> jniLibs.pickFirsts.add("lib/${abi}/${name}".toString()) }
     }
 }
+// The HTTP VPN library (Nuvio One's vpn-android) is compiled from Go for four ABIs, but the x86 copies are left out
+// above: skip compiling those two (half the Go work). Only preBuild depends on them; an x86_64 test APK keeps them.
+if (launcherTestAbi != "x86_64") {
+    rootProject.findProject(":vpn-android")?.tasks?.matching { it.name in ["compileHttpTunnelAmd64", "compileHttpTunnel386"] }
+        ?.configureEach { enabled = false }
+}
 // The built-in VLC player's native libraries (VLC carries its own FFmpeg). With them left out the app moves a
 // saved VLC choice to Auto and hides the option (LauncherVlc). -PincludeVlc=true puts VLC back.
 if ((project.findProperty("includeVlc") as String)?.toBoolean() != true) {
