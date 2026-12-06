@@ -154,7 +154,7 @@ fun ModernHomeContent(
     val lifecycleOwner = LocalLifecycleOwner.current
     val useLandscapePosters = uiState.modernLandscapePostersEnabled
     val alwaysShowLandscapeClearlogo = uiState.alwaysShowLandscapeClearlogo
-    val fullScreenBackdrop = uiState.modernHeroFullScreenBackdropEnabled
+    val fullScreenBackdrop = uiState.modernHeroFullScreenBackdropEnabled || com.nuvio.tv.mobile.rememberIsMobileView() // Fork: the hero picture fills the phone's width
     val trailerPlaybackTarget = uiState.focusedPosterBackdropTrailerPlaybackTarget
     val effectiveAutoplayEnabled =
         uiState.focusedPosterBackdropTrailerEnabled &&
@@ -1069,7 +1069,7 @@ fun ModernHomeContent(
             }
 
             val localDensity = LocalDensity.current
-            val rowsViewportHeightFraction = com.nuvio.tv.mobile.mobileHomeRowsFraction(if (useLandscapePosters) 0.49f else 0.52f) // Fork: phone gives the rows more room
+            val rowsViewportHeightFraction = com.nuvio.tv.mobile.mobileHomeRowsFraction(if (useLandscapePosters) 0.49f else 0.52f) // Fork: phone pushes the rows down to show the hero
             val rowsViewportHeight = remember(screenHeight, rowsViewportHeightFraction) { screenHeight * rowsViewportHeightFraction }
             val rowTitleLineHeight = MaterialTheme.typography.titleMedium.lineHeight
             val rowTitleHeight = remember(rowTitleLineHeight, localDensity) {

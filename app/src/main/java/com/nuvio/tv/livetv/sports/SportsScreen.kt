@@ -658,7 +658,7 @@ private fun SportsHub(
         // Top corner: a spinner while your channels are being searched for games; gone when done.
         if (matching) {
             Row(
-                Modifier.align(Alignment.TopEnd).padding(end = 32.dp, top = 6.dp),
+                Modifier.align(Alignment.TopEnd).padding(end = com.nuvio.tv.mobile.mobileDp(32.dp, 12.dp), top = 6.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 com.nuvio.tv.livetv.ui.LoadingSpinner()
@@ -667,7 +667,7 @@ private fun SportsHub(
             }
         }
         status?.let {
-            LiveText(it, color = NuvioTheme.colors.Error, size = 10.sp, modifier = Modifier.align(Alignment.BottomEnd).padding(end = 32.dp, bottom = 8.dp))
+            LiveText(it, color = NuvioTheme.colors.Error, size = 10.sp, modifier = Modifier.align(Alignment.BottomEnd).padding(end = com.nuvio.tv.mobile.mobileDp(32.dp, 12.dp), bottom = 8.dp))
         }
     }
     // The days (or the league's name): under the top bar on All Events and league pages.
@@ -863,7 +863,7 @@ private fun SportsHub(
             LiveText(
                 if (videoOn) "OK: game info  ·  Hold OK: watch it in the window  ·  ◀ ▶ through a row" else "OK: game info  ·  Hold OK: watch it  ·  ◀ ▶ through a row",
                 color = NuvioTheme.colors.TextTertiary, size = 10.sp,
-                modifier = Modifier.align(Alignment.BottomStart).padding(start = 60.dp, bottom = 8.dp)
+                modifier = Modifier.align(Alignment.BottomStart).padding(start = com.nuvio.tv.mobile.mobileDp(60.dp, 12.dp), bottom = 8.dp)
             )
             statusLine()
         }
@@ -874,7 +874,7 @@ private fun SportsHub(
     if (videoOn) {
         // The same top bar as every Sports page, then the list with the video window beside it.
         // Stops above the hint line at the bottom, so no game sits behind it.
-        Column(Modifier.fillMaxSize().padding(start = 56.dp, end = 28.dp, top = 20.dp, bottom = 26.dp)) {
+        Column(Modifier.fillMaxSize().padding(start = com.nuvio.tv.mobile.mobileDp(56.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(28.dp, 12.dp), top = 20.dp, bottom = 26.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 LiveText(stringResource(R.string.iptv_sports_title), size = 26.sp, weight = FontWeight.Black)
                 Spacer(Modifier.width(14.dp))
@@ -895,7 +895,7 @@ private fun SportsHub(
             }
         }
     } else {
-        Column(Modifier.fillMaxSize().padding(start = 56.dp, end = 36.dp, top = 20.dp, bottom = 26.dp)) {
+        Column(Modifier.fillMaxSize().padding(start = com.nuvio.tv.mobile.mobileDp(56.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(36.dp, 12.dp), top = 20.dp, bottom = 26.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 LiveText(stringResource(R.string.iptv_sports_title), size = 26.sp, weight = FontWeight.Black)
                 Spacer(Modifier.width(14.dp))
@@ -910,7 +910,7 @@ private fun SportsHub(
     LiveText(
         if (videoOn) "OK: game info  ·  Hold OK: watch it in the window" else "OK: game info  ·  Hold OK: watch it",
         color = NuvioTheme.colors.TextTertiary, size = 10.sp,
-        modifier = Modifier.align(Alignment.BottomStart).padding(start = 60.dp, bottom = 8.dp)
+        modifier = Modifier.align(Alignment.BottomStart).padding(start = com.nuvio.tv.mobile.mobileDp(60.dp, 12.dp), bottom = 8.dp)
     )
     statusLine()
     if (leaguesOpen) {
@@ -1713,7 +1713,7 @@ private fun GamePage(
     val panels = gameExtrasPanels(ev, extras, settings, onTable = onTable, viewModel = viewModel)
     if (videoOn) {
         // Two under the channels, the third under the video and the score.
-        Row(Modifier.fillMaxSize().padding(start = 56.dp, end = 28.dp, top = 20.dp)) {
+        Row(Modifier.fillMaxSize().padding(start = com.nuvio.tv.mobile.mobileDp(56.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(28.dp, 12.dp), top = 20.dp)) {
             Column(Modifier.width(LIST_WIDTH).fillMaxHeight()) {
                 top()
                 Spacer(Modifier.height(4.dp))
@@ -1729,7 +1729,7 @@ private fun GamePage(
             }
         }
     } else {
-        Column(Modifier.fillMaxSize().padding(start = 56.dp, end = 36.dp, top = 20.dp)) {
+        Column(Modifier.fillMaxSize().padding(start = com.nuvio.tv.mobile.mobileDp(56.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(36.dp, 12.dp), top = 20.dp)) {
             top()
             Spacer(Modifier.height(4.dp))
             Row(Modifier.fillMaxWidth()) {

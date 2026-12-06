@@ -1312,7 +1312,7 @@ private fun LiveTvGuideScreenBody(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
-                    .padding(start = 56.dp)
+                    .padding(start = com.nuvio.tv.mobile.mobileDp(56.dp, 12.dp))
             ) {
                 // The playlist column sits to the left of the groups. It is as wide as the
                 // longest playlist name needs, up to the same full width as the groups.
@@ -2081,7 +2081,7 @@ private fun LiveTvGuideScreenBody(
             status.message?.let {
                 LiveText(
                     it,
-                    modifier = Modifier.align(Alignment.TopEnd).padding(top = 2.dp, end = 32.dp),
+                    modifier = Modifier.align(Alignment.TopEnd).padding(top = 2.dp, end = com.nuvio.tv.mobile.mobileDp(32.dp, 12.dp)),
                     color = NuvioTheme.colors.TextSecondary,
                     size = 12.sp
                 )
@@ -2092,7 +2092,7 @@ private fun LiveTvGuideScreenBody(
             Column(
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
-                    .padding(end = 36.dp, bottom = 24.dp)
+                    .padding(end = com.nuvio.tv.mobile.mobileDp(36.dp, 12.dp), bottom = 24.dp)
                     .glass(guideInfoGlass(settings.guideInfoBackground), RoundedCornerShape(10.dp))
                     .padding(horizontal = 16.dp, vertical = 12.dp)
             ) {
@@ -2135,7 +2135,7 @@ private fun LiveTvGuideScreenBody(
             Column(
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
-                    .padding(end = 36.dp, bottom = 24.dp)
+                    .padding(end = com.nuvio.tv.mobile.mobileDp(36.dp, 12.dp), bottom = 24.dp)
                     .glass(guideInfoGlass(settings.guideInfoBackground), RoundedCornerShape(10.dp))
                     .padding(horizontal = 16.dp, vertical = 12.dp)
             ) {
@@ -2167,7 +2167,7 @@ private fun LiveTvGuideScreenBody(
             Column(
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
-                    .padding(end = 36.dp, bottom = 24.dp)
+                    .padding(end = com.nuvio.tv.mobile.mobileDp(36.dp, 12.dp), bottom = 24.dp)
                     .glass(guideInfoGlass(settings.guideInfoBackground), RoundedCornerShape(10.dp))
                     .padding(horizontal = 16.dp, vertical = 12.dp)
             ) {
@@ -2188,7 +2188,7 @@ private fun LiveTvGuideScreenBody(
             Column(
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
-                    .padding(end = 36.dp, bottom = 24.dp)
+                    .padding(end = com.nuvio.tv.mobile.mobileDp(36.dp, 12.dp), bottom = 24.dp)
                     .glass(guideInfoGlass(settings.guideInfoBackground), RoundedCornerShape(10.dp))
                     .padding(horizontal = 16.dp, vertical = 12.dp)
             ) {
@@ -2205,7 +2205,7 @@ private fun LiveTvGuideScreenBody(
             Column(
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
-                    .padding(end = 36.dp, bottom = 24.dp)
+                    .padding(end = com.nuvio.tv.mobile.mobileDp(36.dp, 12.dp), bottom = 24.dp)
                     .glass(guideInfoGlass(settings.guideInfoBackground), RoundedCornerShape(10.dp))
                     .padding(horizontal = 16.dp, vertical = 12.dp)
             ) {
@@ -2640,7 +2640,7 @@ private fun LiveTvGuideScreenBody(
             Box(
                 modifier = Modifier
                     .align(Alignment.TopEnd)
-                    .padding(top = 24.dp, end = 32.dp)
+                    .padding(top = 24.dp, end = com.nuvio.tv.mobile.mobileDp(32.dp, 12.dp))
                     .clip(RoundedCornerShape(10.dp))
                     .background(NuvioTheme.colors.BackgroundElevated)
                     .padding(horizontal = 22.dp, vertical = 10.dp)
@@ -2728,7 +2728,7 @@ private fun GuideHeader(
     if (!settings.showProgramDetails && !showPreview) {
         Row(
             // Info panel and preview both off: just a slim bar with the clock.
-            modifier = Modifier.fillMaxWidth().padding(start = 56.dp, end = 24.dp, top = 8.dp, bottom = 2.dp),
+            modifier = Modifier.fillMaxWidth().padding(start = com.nuvio.tv.mobile.mobileDp(56.dp, 12.dp), end = 24.dp, top = 8.dp, bottom = 2.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             LiveText(stringResource(R.string.iptv_settings_live_tv), size = 16.sp, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
@@ -2756,7 +2756,7 @@ private fun GuideHeader(
         modifier = Modifier
             .fillMaxWidth()
             .height(if (small) 116.dp else 176.dp)
-            .padding(start = 56.dp, end = 24.dp, top = if (small) 12.dp else 20.dp, bottom = if (small) 4.dp else 6.dp)
+            .padding(start = com.nuvio.tv.mobile.mobileDp(56.dp, 12.dp), end = 24.dp, top = if (small) 12.dp else 20.dp, bottom = if (small) 4.dp else 6.dp)
             .onGloballyPositioned { onGlassBounds(it.boundsInRoot()) }
             .glass(guideInfoGlass(settings.guideInfoBackground), RoundedCornerShape(if (small) 16.dp else 20.dp))
             .padding(horizontal = 18.dp, vertical = if (small) 8.dp else 14.dp),

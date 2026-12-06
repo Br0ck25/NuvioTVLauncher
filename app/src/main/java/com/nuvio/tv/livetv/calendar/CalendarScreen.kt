@@ -400,7 +400,7 @@ fun CalendarScreen(
                 )
             } else {
                 Spacer(Modifier.height(24.dp))
-                Row(Modifier.padding(start = 64.dp, end = 40.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.padding(start = com.nuvio.tv.mobile.mobileDp(64.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(40.dp, 12.dp)), verticalAlignment = Alignment.CenterVertically) {
                     LiveText(
                         when (tab) { CalTab.FOLLOWING -> stringResource(R.string.iptv_cal_tab_following); CalTab.HIDDEN -> stringResource(R.string.iptv_cal_tab_hidden); else -> stringResource(R.string.iptv_cal_tab_calendar) },
                         size = 28.sp, weight = FontWeight.ExtraBold
@@ -420,7 +420,7 @@ fun CalendarScreen(
             }
             // ---------------------------------------------------------------- where you are: tabs, view, refresh
             Row(
-                Modifier.padding(start = 56.dp, end = 32.dp, bottom = 2.dp),
+                Modifier.padding(start = com.nuvio.tv.mobile.mobileDp(56.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(32.dp, 12.dp), bottom = 2.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
@@ -459,7 +459,7 @@ fun CalendarScreen(
             // ---------------------------------------------------------------- what you see: filters (quieter)
             if (tab == CalTab.UPCOMING || tab == CalTab.RECENT || tab == CalTab.AIRING) {
                 Row(
-                    Modifier.padding(start = 64.dp, end = 32.dp, bottom = 8.dp),
+                    Modifier.padding(start = com.nuvio.tv.mobile.mobileDp(64.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(32.dp, 12.dp), bottom = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
@@ -588,7 +588,7 @@ fun CalendarScreen(
                     CalTab.HIDDEN -> {
                         if (hidden.isEmpty()) EmptyNote("No hidden shows.")
                         else LazyColumn(
-                            Modifier.padding(start = 64.dp, end = 40.dp),
+                            Modifier.padding(start = com.nuvio.tv.mobile.mobileDp(64.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(40.dp, 12.dp)),
                             verticalArrangement = Arrangement.spacedBy(6.dp),
                             contentPadding = PaddingValues(bottom = 30.dp)
                         ) {
@@ -820,7 +820,7 @@ private fun Hero(
     loading: Boolean
 ) {
     Column(
-        Modifier.fillMaxWidth().height(HERO_H.dp).padding(start = 64.dp, top = 26.dp, end = 40.dp),
+        Modifier.fillMaxWidth().height(HERO_H.dp).padding(start = com.nuvio.tv.mobile.mobileDp(64.dp, 12.dp), top = 26.dp, end = com.nuvio.tv.mobile.mobileDp(40.dp, 12.dp)),
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         if (e == null) {
@@ -954,7 +954,7 @@ private fun DayRows(
     ) {
         itemsIndexed(rows, key = { _, r -> r.day.toString() + if (r.games) "g" else "s" }) { rowIndex, r ->
             Column {
-                Row(Modifier.padding(start = 64.dp, bottom = 6.dp), verticalAlignment = Alignment.Bottom) {
+                Row(Modifier.padding(start = com.nuvio.tv.mobile.mobileDp(64.dp, 12.dp), bottom = 6.dp), verticalAlignment = Alignment.Bottom) {
                     if (r.firstOfDay) {
                         LiveText(dayWord(r.day, today), size = 17.sp, weight = FontWeight.Bold)
                         Spacer(Modifier.width(8.dp))
@@ -973,7 +973,7 @@ private fun DayRows(
                     state = rowStates.getOrPut(rowKey) {
                         LazyListState(restoreAt?.takeIf { it.second == rowKey }?.let { (it.third - 1).coerceAtLeast(0) } ?: 0)
                     },
-                    contentPadding = PaddingValues(start = 64.dp, end = 40.dp, top = 6.dp, bottom = 6.dp),
+                    contentPadding = PaddingValues(start = com.nuvio.tv.mobile.mobileDp(64.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(40.dp, 12.dp), top = 6.dp, bottom = 6.dp),
                     horizontalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
                     itemsIndexed(r.list, key = { _, e -> e.key }) { i, e ->
@@ -1321,7 +1321,7 @@ private fun WeekView(
         runCatching { firstFocus.requestFocus() }
     }
     var focusedEntry by remember { mutableStateOf(restored) }
-    Column(Modifier.fillMaxSize().padding(start = 64.dp, end = 32.dp)) {
+    Column(Modifier.fillMaxSize().padding(start = com.nuvio.tv.mobile.mobileDp(64.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(32.dp, 12.dp))) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             LiveText(
                 start.format(DateTimeFormatter.ofPattern("MMM d")) + " – " + start.plusDays(6).format(DateTimeFormatter.ofPattern("MMM d")),
@@ -1542,13 +1542,13 @@ private fun MonthView(
     }
     val stripFocus = remember { FocusRequester() }
     val list = byDay[selected].orEmpty()
-    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize().padding(end = 32.dp)) {
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize().padding(end = com.nuvio.tv.mobile.mobileDp(32.dp, 12.dp))) {
     // Five cards always fit across the screen (the fifth used to run off the edge).
     val stripGap = 10.dp
     val stripW = (maxWidth - 64.dp - 6.dp - stripGap * 4) / 5
     Column(Modifier.fillMaxSize()) {
         // The highlighted day, big: its releases as cards.
-        Row(Modifier.padding(start = 64.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.padding(start = com.nuvio.tv.mobile.mobileDp(64.dp, 12.dp)), verticalAlignment = Alignment.CenterVertically) {
             LiveText(selected.format(DateTimeFormatter.ofPattern("EEEE, MMM d")), size = 22.sp, weight = FontWeight.ExtraBold)
             Spacer(Modifier.width(10.dp))
             LiveText(
@@ -1563,7 +1563,7 @@ private fun MonthView(
         Spacer(Modifier.height(6.dp))
         Box(Modifier.height(stripW / 2f + 34.dp)) {
             if (list.isEmpty()) {
-                LiveText(stringResource(R.string.iptv_cal_highlight_day), size = 14.sp, color = NuvioTheme.colors.TextSecondary, modifier = Modifier.padding(start = 64.dp, top = 30.dp))
+                LiveText(stringResource(R.string.iptv_cal_highlight_day), size = 14.sp, color = NuvioTheme.colors.TextSecondary, modifier = Modifier.padding(start = com.nuvio.tv.mobile.mobileDp(64.dp, 12.dp), top = 30.dp))
             } else {
                 // Coming back to a card in the strip: scrolled across to it.
                 val stripState = remember(selected) {
@@ -1573,7 +1573,7 @@ private fun MonthView(
                     // Right at the end of the strip stays there (it used to jump up to the month arrows).
                     modifier = Modifier.keepFocusIn(right = true),
                     state = stripState,
-                    contentPadding = PaddingValues(start = 64.dp, end = 6.dp, top = 4.dp), horizontalArrangement = Arrangement.spacedBy(stripGap)
+                    contentPadding = PaddingValues(start = com.nuvio.tv.mobile.mobileDp(64.dp, 12.dp), end = 6.dp, top = 4.dp), horizontalArrangement = Arrangement.spacedBy(stripGap)
                 ) {
                     itemsIndexed(list, key = { _, e -> e.key }) { i, e ->
                         WideCard(
@@ -1586,7 +1586,7 @@ private fun MonthView(
             }
         }
         Spacer(Modifier.height(6.dp))
-        Row(Modifier.fillMaxWidth().padding(start = 64.dp)) {
+        Row(Modifier.fillMaxWidth().padding(start = com.nuvio.tv.mobile.mobileDp(64.dp, 12.dp))) {
             listOf("SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT").forEach {
                 LiveText(it, size = 10.sp, weight = FontWeight.Bold, color = NuvioTheme.colors.TextSecondary, modifier = Modifier.weight(1f).padding(start = 4.dp))
             }
@@ -1595,7 +1595,7 @@ private fun MonthView(
         val firstDay = shown.atDay(1)
         val start = firstDay.minusDays((firstDay.dayOfWeek.value % 7).toLong())
         val weeks = ((ChronoUnit.DAYS.between(start, shown.atEndOfMonth()) / 7) + 1).toInt()
-        Column(Modifier.weight(1f).padding(start = 64.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column(Modifier.weight(1f).padding(start = com.nuvio.tv.mobile.mobileDp(64.dp, 12.dp), bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             for (w in 0 until weeks) {
                 Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     for (d in 0 until 7) {
@@ -1759,7 +1759,7 @@ private fun PosterGrid(
     LazyVerticalGrid(
         state = gridState,
         columns = GridCells.Fixed(7),
-        contentPadding = PaddingValues(start = 64.dp, end = 40.dp, top = 6.dp, bottom = 60.dp),
+        contentPadding = PaddingValues(start = com.nuvio.tv.mobile.mobileDp(64.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(40.dp, 12.dp), top = 6.dp, bottom = 60.dp),
         horizontalArrangement = Arrangement.spacedBy(14.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
@@ -1805,7 +1805,7 @@ private fun FollowingGrid(
     LazyVerticalGrid(
         state = gridState,
         columns = GridCells.Fixed(7),
-        contentPadding = PaddingValues(start = 64.dp, end = 40.dp, top = 6.dp, bottom = 60.dp),
+        contentPadding = PaddingValues(start = com.nuvio.tv.mobile.mobileDp(64.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(40.dp, 12.dp), top = 6.dp, bottom = 60.dp),
         horizontalArrangement = Arrangement.spacedBy(14.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
@@ -1983,7 +1983,7 @@ private fun TagChip(tag: CalendarTag) {
 @Composable
 private fun EmptyNote(text: String, headline: String? = null, action: String? = null, actionFocus: FocusRequester? = null, onAction: () -> Unit = {}) {
     val theme = NuvioTheme.colors
-    Box(Modifier.fillMaxSize().padding(top = 24.dp, start = 64.dp, end = 40.dp), contentAlignment = Alignment.TopStart) {
+    Box(Modifier.fillMaxSize().padding(top = 24.dp, start = com.nuvio.tv.mobile.mobileDp(64.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(40.dp, 12.dp)), contentAlignment = Alignment.TopStart) {
         Column(
             Modifier.clip(RoundedCornerShape(12.dp)).background(theme.BackgroundElevated).padding(horizontal = 20.dp, vertical = 16.dp).width(620.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp)

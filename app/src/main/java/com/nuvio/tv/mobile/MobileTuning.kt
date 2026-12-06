@@ -18,9 +18,9 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun mobileHomeRowPadding(tv: Dp): Dp = if (rememberIsMobileView()) 16.dp else tv
 
-/** Home on a phone: the share of the screen height the rows get (the hero above shrinks to match). */
+/** Home on a phone: the share of the screen height the rows get (small: the hero picture above gets most of the screen). */
 @Composable
-fun mobileHomeRowsFraction(tv: Float): Float = if (rememberIsMobileView()) 0.7f else tv
+fun mobileHomeRowsFraction(tv: Float): Float = if (rememberIsMobileView()) 0.36f else tv
 
 /**
  * A finger tap on a TV card. The TV cards act on D-pad select and accessibility clicks only, so on a phone a tap did

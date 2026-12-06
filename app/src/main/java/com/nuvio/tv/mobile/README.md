@@ -43,7 +43,8 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `MainActivity.kt` (second hook) | passes the active profile to `MobileScaffold` for the bar avatar |
 | `ui/screens/settings/SettingsDesignSystem.kt` (`SettingsWorkspaceSurface`) | no rounded frame on the phone; `SettingsScreen` outer padding is zero there |
 | `ui/screens/search/SearchScreen.kt`, `SearchDiscoverSection.kt` | on the phone Discover shows under the search field (`MobileDiscoverInline.kt`), the compass button is hidden, the grid is 3 across, and the filter dropdowns take taps |
-| `ui/screens/settings/SettingsScreen.kt` | Horizon (top-tab) style on the phone, plus: the phone shows a grouped section list first (`MobileSettingsList.kt`), the opened section gets a back header (`MobileSettingsHeader`), the tab rail is zero height, and a search hit opens its section |
+| `livetv/calendar/CalendarScreen.kt`, `livetv/sports/SportsScreen.kt`, `livetv/sports/SportsMyTeams.kt`, `livetv/ui/LiveTvGuideScreen.kt` | the TV side margins (`start = 56..64.dp` etc.) use `mobileDp` (12dp on the phone) |
+| `ui/screens/settings/SettingsScreen.kt` | Horizon (top-tab) style on the phone, plus: the phone shows a grouped section list first (`MobileSettingsList.kt`), the opened section gets a back header (`MobileSettingsHeader`), the tab rail is zero height, a search hit opens its section, and the Default launcher and Remote buttons sections are hidden |
 
 ## Checking the hooks
 
