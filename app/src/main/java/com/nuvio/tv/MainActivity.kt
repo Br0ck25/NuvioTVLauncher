@@ -1511,7 +1511,7 @@ open class MainActivity : ComponentActivity() {
                                         onSwitchProfile = handleSwitchProfile,
                                         onNavigate = { optimisticRoute = it },
                                         onExitApp = handleExitApp,
-                                        launcherMode = { launcher.handlesHomeKey },
+                                        launcherMode = { launcher.suppressAppExit() }, // Fork: Back never exits, so it works as the launcher even before Home is confirmed
                                         onToggleLiveTvGroup = { liveTvGroupOpen = !liveTvGroupOpen },
                                         onSidebarExpandedChange = { expanded ->
                                             sidebarOpenNow = expanded
@@ -1538,7 +1538,7 @@ open class MainActivity : ComponentActivity() {
                                         onSwitchProfile = handleSwitchProfile,
                                         onNavigate = { optimisticRoute = it },
                                         onExitApp = handleExitApp,
-                                        launcherMode = { launcher.handlesHomeKey },
+                                        launcherMode = { launcher.suppressAppExit() }, // Fork: Back never exits, so it works as the launcher even before Home is confirmed
                                         onToggleLiveTvGroup = { liveTvGroupOpen = !liveTvGroupOpen },
                                         onSidebarExpandedChange = { expanded ->
                                             sidebarOpenNow = expanded
@@ -1775,7 +1775,7 @@ open class MainActivity : ComponentActivity() {
             // is already showing). Handling it here keeps the drawer's own Back handler from
             // closing the sidebar first. Launcher: as the Home app Back never opens the exit prompt, the
             // BackHandler below just closes the sidebar.
-            if (sidebarOpenForBack && !launcher.handlesHomeKey) {
+            if (sidebarOpenForBack && !launcher.suppressAppExit()) { // Fork: never as the launcher (see launcherMode)
                 if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
                     val backToHome = sidebarBackToHome
                     if (backToHome != null) backToHome() else handleAppExit()
