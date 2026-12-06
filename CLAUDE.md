@@ -6,8 +6,10 @@ Android TV launcher layer on top of Nuvio One (fork of NuvioTV). Kotlin, Compose
 Read `docs/INDEX.md` (task → files, packages) and `docs/MAP.md` (our files and declarations) before searching. Grep only inside the package they point to. Never sweep the whole repo.
 
 ## Hard rules
-- Follow `LAUNCHER_RULES.md`. New code goes in our own files. A Nuvio One file gets only a one-line hook, recorded in `LAUNCHER_TOUCHPOINTS.md`.
-- Bugs or cleanup that belong to Nuvio One or base Nuvio get reported upstream, not patched here.
+- Don't edit Nuvio One's code (`LAUNCHER_RULES.md` section 0), in this order:
+  1. Launcher code in our own files, or changes from outside their files: `app/launcher.gradle` (build, packaging, R8 rules), launcher resource and manifest overrides.
+  2. Nuvio One bugs or slop: report them upstream, don't fix them here.
+  3. When an edit is unavoidable, make it a small hook recorded in `LAUNCHER_TOUCHPOINTS.md`. `scripts/check_touchpoints.py` fails CI on a new edited file or one past `max(baseline, 30)` added lines.
 - Changes must work from a plain APK install (no ADB) and need nothing hosted in this repo.
 - APK size trims live in `app/launcher.gradle`, and CI fails if they regress (`LAUNCHER_RULES.md` section 6).
 - After adding or removing a file of ours, run `scripts/gen_map.py`. CI fails if `docs/MAP.md` is stale.

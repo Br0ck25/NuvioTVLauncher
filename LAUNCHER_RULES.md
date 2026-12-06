@@ -4,6 +4,25 @@ Goal: when Nuvio One releases, `git merge` should touch as few of our lines as p
 add inside a Nuvio One file is a possible conflict, so **our code lives in our own files** and Nuvio One's
 files only get small hooks.
 
+## 0. Don't edit Nuvio One's code
+
+Every edit to a Nuvio One file is merge work forever. In order of preference:
+
+1. **Change it from outside their files.** Launcher features go in our own files (sections 1 to 4). Efficiency and
+   cleanup work that reaches into Nuvio One goes through:
+   - `app/launcher.gradle`: build settings, packaging and dependency excludes, and R8 rules (e.g. a
+     `launcher-rules.pro` with `-assumenosideeffects` to strip logging) added with `proguardFile`.
+   - Resource overrides: a same-named resource in a higher-priority source set replaces theirs. The first time
+     you need one, add `src/launcher/res` to the build-type source sets in `launcher.gradle`, next to the manifest line.
+   - Manifest overrides in `app/src/launcher/AndroidManifest.xml`: `tools:node="remove"` drops their
+     services, receivers or permissions we don't use; `tools:replace` changes an attribute.
+2. **Report upstream.** Bugs or slop in Nuvio One or base Nuvio get reported (or PR'd) there, not fixed here.
+   Their fix arrives with the next merge and costs us nothing to carry.
+3. **If an edit is unavoidable**, make it a hook (section 2), record it in `LAUNCHER_TOUCHPOINTS.md`, and run
+   `scripts/check_touchpoints.py --update`. CI runs the guard on every test build. It fails when a Nuvio One file
+   not in `scripts/touchpoints_baseline.txt` is edited, or an edit grows past `max(baseline, 30)` added lines.
+   When an edit shrinks or goes away, run `--update` to lock that in.
+
 ## 1. Where new code goes
 
 | Kind of change | Put it in |
@@ -34,7 +53,7 @@ files only get small hooks.
 1. Ask: can this be a new file plus a one-line call? If yes, do that.
 2. If the hook is new, add it to the table in `LAUNCHER_TOUCHPOINTS.md` (file and what the hook does).
 3. If you are changing a hook, keep it as small as before.
-4. Check how big our diff in that file is: `git diff --numstat <nuvio-one-ref> -- <file>`. If a file
+4. `scripts/check_touchpoints.py` checks the size of our diff in each file (section 0). If a file
    grows past about 30 added lines, move code out.
 
 Bug fixes in Nuvio One code that are not launcher features (Live TV, player zoom, ...) are also edits to
