@@ -86,3 +86,11 @@ One UI for TV and phone; see CLAUDE.md, "Phone approach and plan".
 | Phone check, bottom-bar scaffold | `launcher/LauncherPhone.kt` (new) |
 | Hook: on a phone `MainActivity` shows `LauncherPhoneScaffold` instead of the side menu (one `if` branch, `Fork:`) | `MainActivity.kt` |
 | Rules for this work | `CLAUDE.md` (force-added: `.gitignore` lists it) |
+
+## Phone (`mobile` branch)
+
+| File | Hook |
+|---|---|
+| `AppsRowVisibility.kt` | `shown` is false on a phone: no Apps row (the phone bar also leaves out the Apps page) |
+| `ModernHomeContent.kt` | Two one-line calls: `phoneHomeRowPadding` (side margin) and `phoneHomeRowsFraction` (rows' share of the height) |
+| `HomeTopBarHeader.kt`, `ModernHomeRows.kt`, `ModernHomeRowsList.kt` | `phoneHomeRowPadding` for the header end margin, row titles, row start and the Live TV row start |

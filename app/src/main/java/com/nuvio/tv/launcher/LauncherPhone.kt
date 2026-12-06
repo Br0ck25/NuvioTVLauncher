@@ -18,9 +18,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
@@ -51,9 +51,17 @@ object LauncherPhone {
 @Composable
 fun rememberIsPhone(): Boolean = LauncherPhone.isPhone(LocalContext.current)
 
+/** Home on a phone: the side margin (the TV's is wide for the overscan and the side menu). */
+@Composable
+fun phoneHomeRowPadding(tv: Dp): Dp = if (rememberIsPhone()) 16.dp else tv
+
+/** Home on a phone: the share of the screen height the rows get (the hero above shrinks to match). */
+@Composable
+fun phoneHomeRowsFraction(tv: Float): Float = if (rememberIsPhone()) 0.7f else tv
+
 /** Pages that fit in the bar: Settings (pinned) always stays, the rest are the first ones in menu order. */
 private fun barItems(all: List<DrawerItem>): List<DrawerItem> {
-    val pages = all.filter { !it.isGroup && !it.isChild && it.appPackage == null }
+    val pages = all.filter { !it.isGroup && !it.isChild && it.appPackage == null && it.route != com.nuvio.tv.ui.navigation.Screen.Apps.route }
     val pinned = pages.filter { it.pinnedBottom }
     return pages.filter { !it.pinnedBottom }.take(5 - pinned.size) + pinned
 }
@@ -108,7 +116,7 @@ private fun RowScope.PhoneBarButton(item: DrawerItem, selected: Boolean, onClick
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        val painter = item.icon?.let { rememberVectorPainter(it) } ?: item.iconRes?.let { painterResource(it) }
+        val painter = item.icon?.let { rememberVectorPainter(it) } ?: item.iconRes?.let { com.nuvio.tv.ui.util.rememberRawSvgPainter(it) }
         if (painter != null) Icon(painter, contentDescription = null, tint = tint, modifier = Modifier.padding(bottom = 2.dp))
         Text(item.label, color = tint, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
