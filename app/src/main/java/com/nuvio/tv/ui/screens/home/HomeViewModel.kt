@@ -135,6 +135,8 @@ class HomeViewModel @Inject constructor(
     }
 
     internal val _uiState = MutableStateFlow(HomeUiState())
+    /** Whether Home draws the Upcoming row. Off, unaired next-up episodes stay in Continue Watching (issue 65). */
+    @Volatile internal var upcomingRowShown: Boolean = true
     internal val shuffleHomeRefresh = MutableStateFlow(HomeShuffleRefresh())
     val uiState: StateFlow<HomeUiState> by lazy { createShuffleHomeState() }
 
@@ -885,7 +887,7 @@ class HomeViewModel @Inject constructor(
                 mode = sortMode
             )
             if (items.isNotEmpty()) {
-                val (mainItems, upcomingOnly) = splitUpcomingItems(items, sortMode)
+                val (mainItems, upcomingOnly) = splitUpcomingItems(items, sortMode, upcomingRowShown)
                 _uiState.update { it.copy(continueWatchingItems = mainItems, upcomingItems = upcomingOnly) }
                 _initialCwResolved.value = true
             }

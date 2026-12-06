@@ -634,7 +634,7 @@ internal fun HomeViewModel.loadContinueWatchingPipeline() {
                             mode = continueWatchingSortMode
                         )
                     )
-                    val (mainItems, upcomingOnly) = splitUpcomingItems(initialItems, continueWatchingSortMode)
+                    val (mainItems, upcomingOnly) = splitUpcomingItems(initialItems, continueWatchingSortMode, upcomingRowShown)
 
                     _uiState.update { state ->
                         if (mainItems.isEmpty() && upcomingOnly.isEmpty() && state.continueWatchingItems.isNotEmpty()) {
@@ -730,7 +730,7 @@ internal fun HomeViewModel.loadContinueWatchingPipeline() {
                                         mode = continueWatchingSortMode
                                     )
                                 )
-                                val (partialMain, partialUpcoming) = splitUpcomingItems(partialItems, continueWatchingSortMode)
+                                val (partialMain, partialUpcoming) = splitUpcomingItems(partialItems, continueWatchingSortMode, upcomingRowShown)
                                 _uiState.update { state ->
                                     if (state.continueWatchingItems == partialMain && state.upcomingItems == partialUpcoming) {
                                         state
@@ -1164,7 +1164,7 @@ internal fun HomeViewModel.loadContinueWatchingPipeline() {
                         mode = continueWatchingSortMode
                     )
                 )
-                val (normalMain, normalUpcoming) = splitUpcomingItems(normalItems, continueWatchingSortMode)
+                val (normalMain, normalUpcoming) = splitUpcomingItems(normalItems, continueWatchingSortMode, upcomingRowShown)
 
                 _uiState.update { state ->
                     // Don't overwrite cached CW with empty data while sources are still loading.
@@ -1899,7 +1899,8 @@ private suspend fun HomeViewModel.enrichVisibleContinueWatchingItems(
         )
         val (enrichedMain, enrichedUpcoming) = splitUpcomingItems(
             sortedMergedItems,
-            continueWatchingSortMode
+            continueWatchingSortMode,
+            upcomingRowShown
         )
         if (state.continueWatchingItems == enrichedMain && state.upcomingItems == enrichedUpcoming) {
             state
@@ -2001,9 +2002,11 @@ internal fun mergeContinueWatchingItems(
  */
 internal fun splitUpcomingItems(
     items: List<ContinueWatchingItem>,
-    mode: ContinueWatchingSortMode
+    mode: ContinueWatchingSortMode,
+    upcomingRowShown: Boolean = true,
 ): Pair<List<ContinueWatchingItem>, List<ContinueWatchingItem>> {
-    if (mode != ContinueWatchingSortMode.SPLIT_UPCOMING) {
+    // With the Upcoming row off, nothing is split out: unaired episodes stay in Continue Watching.
+    if (mode != ContinueWatchingSortMode.SPLIT_UPCOMING || !upcomingRowShown) {
         // Live TV fork: the Calendar's cards (new episodes of shows whose bell is rung, and the
         // Upcoming row) go in here, where every update of Continue Watching passes.
         return com.nuvio.tv.livetv.calendar.CalendarHomeFeed.apply(items, emptyList())
