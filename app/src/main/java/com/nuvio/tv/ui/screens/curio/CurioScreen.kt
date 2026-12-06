@@ -292,11 +292,16 @@ fun CurioScreen(
                         blendMode = BlendMode.DstIn,
                     )
                     // A soft fade over the trailer's bottom edge, so it melts into the page instead of cutting off.
-                    val bottomFade = (BOTTOM_FADE_DP.dp.toPx() / size.height).coerceAtMost(0.5f)
+                    // The fade ends at the top of the posters (the hero runs TRAILER_POSTER_OVERLAP behind them), so the
+                    // trailer is fully transparent where the posters start and there is no hard line.
+                    val boxH = size.height.coerceAtLeast(1f)
+                    val posterTop = (boxH - TRAILER_POSTER_OVERLAP.toPx()).coerceAtLeast(0f)
+                    val fadeTop = (posterTop - BOTTOM_FADE_DP.dp.toPx()).coerceAtLeast(0f)
                     drawRect(
                         brush = Brush.verticalGradient(
                             0f to Color.Black,
-                            (1f - bottomFade) to Color.Black,
+                            (fadeTop / boxH) to Color.Black,
+                            (posterTop / boxH).coerceAtMost(1f) to Color.Transparent,
                             1f to Color.Transparent,
                         ),
                         blendMode = BlendMode.DstIn,
@@ -1044,6 +1049,11 @@ private fun isSelectKey(keyCode: Int): Boolean =
  * fades out softly past the card's edge. No blur filter is used, which keeps it cheap on a Fire Stick.
  */
 internal fun DrawScope.drawFocusHalo() {
+    drawFocusHaloAround(0f, 0f, size.width, size.height)
+}
+
+/** The same glow around a rectangle inside this drawing area (left/top/width/height in pixels). */
+internal fun DrawScope.drawFocusHaloAround(left: Float, top: Float, width: Float, height: Float) {
     // Many thin layers, so each step is too small to see as a ring; the falloff is squared for a soft edge.
     val steps = 16
     val stepPx = 1.dp.toPx()
@@ -1054,8 +1064,8 @@ internal fun DrawScope.drawFocusHalo() {
         val alpha = 0.10f * t * t
         drawRoundRect(
             color = Color(169f / 255f, 200f / 255f, 1f, alpha),
-            topLeft = Offset(-grow, -grow),
-            size = Size(size.width + grow * 2, size.height + grow * 2),
+            topLeft = Offset(left - grow, top - grow),
+            size = Size(width + grow * 2, height + grow * 2),
             cornerRadius = CornerRadius(baseRadius + grow),
         )
     }

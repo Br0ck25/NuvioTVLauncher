@@ -85,6 +85,19 @@ fun MoodCarousel(
             .height(RowHeight)
             .focusable()
             .onFocusChanged { rowFocused = it.hasFocus }
+            // The glow is drawn by the row itself, behind the centre label, the same way the posters draw theirs.
+            .drawBehind {
+                if (rowFocused) {
+                    val w = LabelWidth.toPx()
+                    val h = RowHeight.toPx()
+                    drawFocusHaloAround(
+                        left = (size.width - w) / 2f,
+                        top = (size.height - h) / 2f,
+                        width = w,
+                        height = h,
+                    )
+                }
+            }
             .onKeyEvent { event ->
                 if (event.type != KeyEventType.KeyDown) return@onKeyEvent false
                 when (event.key) {
@@ -113,7 +126,6 @@ fun MoodCarousel(
                 MoodLabel(
                     label = labels[mood].orEmpty(),
                     distance = offset,
-                    showFocus = rowFocused,
                 )
             }
         }
@@ -135,7 +147,6 @@ private fun wrappedOffset(index: Int, highlight: Int, count: Int): Int {
 private fun BoxScope.MoodLabel(
     label: String,
     distance: Int,
-    showFocus: Boolean,
 ) {
     val position by animateFloatAsState(
         targetValue = distance.toFloat(),
@@ -157,8 +168,6 @@ private fun BoxScope.MoodLabel(
             }
             .height(RowHeight)
             .width(LabelWidth)
-            // The focused mood carries the same glow as the focused poster, drawn outside the box.
-            .drawBehind { if (showFocus && focus > 0.5f) drawFocusHalo() }
             .clip(FocusShape)
             // Only the selected mood carries the glass rectangle. The others are plain text, with no box at rest.
             .background(Color.White.copy(alpha = 0.15f * focus), FocusShape)
