@@ -144,8 +144,7 @@ private fun BoxScope.MoodLabel(
     )
     val side = abs(position)
     // How much of the focus rectangle is showing: full at the centre, gone once a label has moved off it.
-    // Nothing is drawn until focus is on the row.
-    val focus = if (showFocus) (1f - side).coerceIn(0f, 1f) else 0f
+    val focus = (1f - side).coerceIn(0f, 1f)
 
     Box(
         Modifier
