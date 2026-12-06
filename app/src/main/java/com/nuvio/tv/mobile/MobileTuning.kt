@@ -76,6 +76,7 @@ fun Modifier.mobileSeek(
         fun target(x: Float) = (x / size.width.coerceAtLeast(1)).coerceIn(0f, 1f) * total
         awaitEachGesture {
             val down = awaitFirstDown()
+            down.consume() // the player's own tap (show/hide controls) must not also fire
             var last = position.toFloat()
             fun moveTo(x: Float) {
                 val t = target(x)
@@ -86,9 +87,9 @@ fun Modifier.mobileSeek(
             while (true) {
                 val event = awaitPointerEvent()
                 val change = event.changes.firstOrNull() ?: break
+                change.consume()
                 if (!change.pressed) break
                 moveTo(change.position.x)
-                change.consume()
             }
             commit()
         }

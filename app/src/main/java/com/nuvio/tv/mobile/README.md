@@ -21,16 +21,17 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `ui/screens/home/ModernHomeContent.kt` | `mobileHomeRowPadding` (side margin), `mobileHomeRowsFraction` (rows' share of the height) |
 | `ui/screens/home/HomeTopBarHeader.kt`, `ModernHomeRows.kt`, `ModernHomeRowsList.kt` | `mobileHomeRowPadding` for the header end margin, row titles, row start, Live TV row start |
 | `ui/components/LightweightCard.kt`, `ContentCard.kt`, `GridContentCard.kt` | One `.mobileTap(...)` each: TV cards only took D-pad select |
-| `ui/screens/detail/MetaDetailsScreen.kt` | `mobileScrollX()` on the details tab row, `mobileTap` on each tab, and on the trailer controls surface (a tap closes the trailer) |
+| `ui/screens/detail/MetaDetailsScreen.kt` | `mobileScrollX()` on the details tab row, `mobileTap` on each tab, and a tap-to-close surface over the trailer (both the controls surface and the hero trailer without controls) |
 | `ui/screens/setup/LauncherHostCompose.kt` | `LauncherSetupGate` returns early in the mobile view (and marks the setup done): no launcher setup |
 | `ui/screens/home/LauncherHomeOverlays.kt` | The Home top bar (bell, settings gear, clock) is not drawn in the mobile view |
 | `ui/screens/account/AuthQrSignInScreen.kt` | `mobileOpenLink` on the "go to nuvio.tv/link" line (a phone cannot scan its own QR), and `mobileTap` on its three buttons (Refresh QR / Sign out, Continue without account, email sign-in) |
 | `ui/screens/ExperienceModeSelectionScreen.kt` | `mobileTap` on the two cards, `mobileHomeRowPadding` for the side margin |
-| `ui/screens/player/PlayerScreen.kt` | `mobileTap` on the player root (tap toggles the controls); `mobileSeek` + `mobileSeekHeight` on the progress bar (tap or drag to seek) |
+| `ui/screens/player/PlayerScreen.kt` | `mobileTap` on the player root (tap toggles the controls); `mobileTap` on the shared control, overlay and dialog buttons and the option cards; `SkipIntroButton.kt` has one too; `mobileSeek` + `mobileSeekHeight` on the progress bar (tap or drag to seek) |
 | `ui/screens/settings/SettingsDesignSystem.kt`, `SettingsValueRows.kt` | `mobileTap` on the shared settings cards (rail items, tabs, toggle, action, option, multi-select and value rows), so most settings pages take taps |
 | `ui/screens/settings/SettingsScrollIndicators.kt` | The horizontal scroll arrows over the tab rail are not drawn in the mobile view |
 | `ui/screens/profile/ProfileSelectionScreen.kt` | `mobileTitleLineHeight` on the "Who's watching?" title so it does not overlap when it wraps; `MobileWrapRow` in place of the tiles' `Row` so all profiles and the + tile show (two per line) |
 | `ui/screens/account/AccountSettingsContent.kt` | `mobileDp` narrows the name columns of the sync overview so the stat labels fit; labels never wrap |
+| `ui/screens/detail/HeroSection.kt` | `mobileTap` on the Play button and the action icon buttons (library, notify, watched, trailer, shuffle); `RatingActionButton.kt` the same for the rate button |
 | `ui/screens/settings/SettingsScreen.kt` | `isHorizonStyle` is also true on a phone: tab rail on top, content below |
 
 ## Checking the hooks

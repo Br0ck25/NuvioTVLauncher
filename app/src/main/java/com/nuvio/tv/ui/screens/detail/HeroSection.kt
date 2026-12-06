@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioMotion
 
 import android.view.KeyEvent as AndroidKeyEvent
@@ -440,6 +441,7 @@ internal fun PlayButton(
             }
         },
         modifier = modifier
+            .mobileTap(onClick = { if (enabled) onClick() }, onLongPress = onLongPress) // Fork: a finger tap in the mobile view
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .onFocusChanged {
                 if (it.isFocused) {
@@ -546,6 +548,7 @@ private fun ActionIconButtonPainter(
         enabled = enabled,
         modifier = Modifier
             .size(NuvioTheme.spacing.xxxl)
+            .mobileTap(onClick = { if (enabled) onClick() }) // Fork: a finger tap in the mobile view
             .onFocusChanged { state ->
                 if (state.isFocused) onFocused()
             }
@@ -607,6 +610,7 @@ private fun ActionIconButton(
         modifier = Modifier
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .size(NuvioTheme.spacing.xxxl)
+            .mobileTap(onClick = { if (enabled) onClick() }, onLongPress = onLongPress) // Fork: a finger tap in the mobile view
             .onFocusChanged { state ->
                 if (state.isFocused) onFocused()
             }

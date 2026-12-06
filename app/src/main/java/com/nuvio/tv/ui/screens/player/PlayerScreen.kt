@@ -4108,6 +4108,7 @@ private fun ControlButton(
         enabled = enabled,
         modifier = Modifier
             .size(NuvioTheme.spacing.xxxl)
+            .mobileTap(onClick = { if (enabled) onClick() }, onLongPress = onLongClick) // Fork: a finger tap in the mobile view
             .then(
                 if (focusRequester != null) Modifier.focusRequester(focusRequester)
                 else Modifier
@@ -4845,6 +4846,7 @@ private fun SubtitleDelayOverlay(
             Card(
                 onClick = onResetDelay,
                 modifier = Modifier
+                    .mobileTap(onClick = onResetDelay) // Fork: a finger tap in the mobile view
                     .weight(1f)
                     .focusRequester(resetFocusRequester)
                     .onFocusChanged { focusState ->
@@ -4881,6 +4883,7 @@ private fun SubtitleDelayOverlay(
             Card(
                 onClick = onOpenSyncByLine,
                 modifier = Modifier
+                    .mobileTap(onClick = onOpenSyncByLine) // Fork: a finger tap in the mobile view
                     .weight(1f)
                     .focusRequester(syncLineFocusRequester)
                     .onFocusChanged { focusState ->
@@ -5144,7 +5147,7 @@ internal fun PlayerOverlayButton(
     Button(
         onClick = onClick,
         enabled = enabled,
-        modifier = modifier,
+        modifier = modifier.mobileTap(onClick = { if (enabled) onClick() }), // Fork: a finger tap in the mobile view
         colors = ButtonDefaults.colors(
             containerColor = if (primary) Color.White else NuvioTheme.colors.BackgroundCard,
             focusedContainerColor = if (primary) Color.White else NuvioTheme.colors.Secondary,
@@ -5284,6 +5287,7 @@ private fun MoreActionItem(
     Card(
         onClick = onClick,
         modifier = Modifier
+            .mobileTap(onClick = onClick) // Fork: a finger tap in the mobile view
             .fillMaxWidth()
             .onFocusChanged { isFocused = it.isFocused },
         colors = CardDefaults.colors(
@@ -5313,6 +5317,7 @@ private fun SpeedItem(
     Card(
         onClick = onClick,
         modifier = modifier
+            .mobileTap(onClick = onClick) // Fork: a finger tap in the mobile view
             .fillMaxWidth()
             .onFocusChanged { isFocused = it.isFocused },
         colors = CardDefaults.colors(
@@ -5357,7 +5362,7 @@ internal fun DialogButton(
     Button(
         onClick = onClick,
         enabled = enabled,
-        modifier = modifier,
+        modifier = modifier.mobileTap(onClick = { if (enabled) onClick() }), // Fork: a finger tap in the mobile view
         colors = ButtonDefaults.colors(
             containerColor = if (isPrimary) NuvioTheme.colors.Secondary else NuvioTheme.colors.BackgroundCard,
             contentColor = if (isPrimary) NuvioTheme.colors.OnSecondary else NuvioTheme.colors.TextSecondary,

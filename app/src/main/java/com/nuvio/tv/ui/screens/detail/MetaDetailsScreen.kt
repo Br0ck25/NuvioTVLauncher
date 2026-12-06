@@ -1227,6 +1227,15 @@ fun MetaDetailsScreen(
             )
         }
 
+        // Fork: the hero trailer has no controls surface; in the mobile view a tap anywhere closes it.
+        if (uiState.isTrailerPlaying && !uiState.showTrailerControls && com.nuvio.tv.mobile.rememberIsMobileView()) {
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .mobileTap(onClick = { restorePlayFocusAfterTrailerBackToken += 1; isTrailerPaused = false; viewModel.onEvent(MetaDetailsEvent.OnTrailerBackPress) })
+            )
+        }
+
         TrailerSeekOverlayHost(
             visible = uiState.isTrailerPlaying && uiState.showTrailerControls && trailerSeekOverlayVisible,
             overlayState = trailerSeekOverlayState,
