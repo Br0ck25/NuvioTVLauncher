@@ -23,6 +23,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.collectAsState
+import kotlinx.coroutines.flow.MutableStateFlow
+import com.nuvio.tv.core.curio.CurioReactions
+import com.nuvio.tv.core.curio.curioRatingOf
+import com.nuvio.tv.ui.screens.curio.MenuRateButton
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
@@ -84,6 +89,7 @@ fun PosterOptionsDialog(
     /** Curio ratings: Rate, opening Not for me, Like it and Love it. Offered for films and series. */
     showRate: Boolean = false,
     onRate: (com.nuvio.tv.core.curio.CurioReaction) -> Unit = {},
+    currentRating: com.nuvio.tv.core.curio.CurioReaction? = null,
 ) {
     val primaryFocusRequester = remember { FocusRequester() }
 
@@ -163,58 +169,7 @@ fun PosterOptionsDialog(
         }
 
         if (showRate) {
-            PosterRateChoices(onRate = onRate)
-        }
-    }
-}
-
-/**
- * Rate, for the Home and Search poster menus. Focus on Rate opens Not for me, Like it and Love it below it,
- * with a short slide and fade.
- */
-@OptIn(ExperimentalTvMaterial3Api::class)
-@Composable
-private fun PosterRateChoices(onRate: (com.nuvio.tv.core.curio.CurioReaction) -> Unit) {
-    var expanded by remember { mutableStateOf(false) }
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .onFocusChanged { expanded = it.hasFocus },
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-        Button(
-            onClick = { expanded = true },
-            modifier = Modifier.fillMaxWidth(),
-            colors = ButtonDefaults.colors(
-                containerColor = NuvioTheme.colors.BackgroundCard,
-                contentColor = NuvioTheme.colors.TextPrimary
-            )
-        ) {
-            Text(stringResource(R.string.curio_action_rate))
-        }
-        AnimatedVisibility(
-            visible = expanded,
-            enter = expandVertically(animationSpec = tween(durationMillis = 260)) + fadeIn(tween(260)),
-            exit = shrinkVertically(animationSpec = tween(durationMillis = 200)) + fadeOut(tween(200)),
-        ) {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                listOf(
-                    R.string.curio_rate_not_for_me to com.nuvio.tv.core.curio.CurioReaction.Hidden,
-                    R.string.curio_rate_like to com.nuvio.tv.core.curio.CurioReaction.Liked,
-                    R.string.curio_rate_love to com.nuvio.tv.core.curio.CurioReaction.Loved,
-                ).forEach { (label, reaction) ->
-                    Button(
-                        onClick = { onRate(reaction) },
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = ButtonDefaults.colors(
-                            containerColor = NuvioTheme.colors.BackgroundCard,
-                            contentColor = NuvioTheme.colors.TextPrimary
-                        )
-                    ) {
-                        Text(stringResource(label))
-                    }
-                }
-            }
+            MenuRateButton(currentRating = currentRating, onRate = onRate)
         }
     }
 }
@@ -334,6 +289,8 @@ fun PosterOptionsHost(
             EntryPointAccessors.fromApplication(context.applicationContext, CurioStoreEntryPoint::class.java).curioStore()
         }.getOrNull()
     }
+    val curioReactions = remember(curioStore) { curioStore?.reactions ?: MutableStateFlow(CurioReactions()) }
+    val reactionsNow by curioReactions.collectAsState()
     if (target != null) {
         val rateKey = curioRatingKey(target.apiType, state.originalItemId ?: target.id)
         val isSeries = isSeriesLikeType(target.apiType)
@@ -381,12 +338,13 @@ fun PosterOptionsHost(
                 controller.dismiss()
             },
             showRate = rateKey != null && curioStore != null,
+            // Rating keeps the menu open, so Rate shows the rating that was chosen, as on the Curio page.
+            currentRating = rateKey?.let { curioRatingOf(reactionsNow, it) },
             onRate = { reaction ->
                 val store = curioStore
                 if (store != null && rateKey != null) {
                     hostScope.launch { runCatching { store.react(rateKey, reaction) } }
                 }
-                controller.dismiss()
             },
         )
     }

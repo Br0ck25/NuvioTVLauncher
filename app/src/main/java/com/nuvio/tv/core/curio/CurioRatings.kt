@@ -12,6 +12,14 @@ import dagger.hilt.components.SingletonComponent
 internal fun curioRatingKey(apiType: String, id: String): String? =
     curioKindOf(ContentType.fromString(apiType))?.let { CurioDeckBuilder.keyFor(it, id) }
 
+/** The rating a title already has in the saved reactions, or null when it has none. */
+internal fun curioRatingOf(reactions: CurioReactions, key: String): CurioReaction? = when (key) {
+    in reactions.loved -> CurioReaction.Loved
+    in reactions.liked -> CurioReaction.Liked
+    in reactions.hidden -> CurioReaction.Hidden
+    else -> null
+}
+
 /**
  * Lets composables that are not Hilt-injected reach the Curio store, so the poster menus on Home and Search
  * can rate a title the same way the Curio page does.

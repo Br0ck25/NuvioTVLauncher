@@ -64,6 +64,17 @@ import com.nuvio.tv.core.tracking.supportsMembershipFor
 import com.nuvio.tv.data.local.StartupAuthNotice
 import com.nuvio.tv.ui.components.posteroptions.TrackingRemovalConfirmationDialog
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.platform.LocalContext
+import dagger.hilt.android.EntryPointAccessors
+import com.nuvio.tv.core.curio.CurioStoreEntryPoint
+import com.nuvio.tv.core.curio.curioRatingKey
+import com.nuvio.tv.ui.screens.curio.MenuRateButton
+import com.nuvio.tv.core.curio.CurioReactions
+import com.nuvio.tv.core.curio.curioRatingOf
+import androidx.compose.runtime.collectAsState
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlin.math.roundToInt
 
 private data class HomePosterOptionsTarget(
@@ -138,6 +149,16 @@ fun HomeScreen(
     // Track that catalog loading has started at least once (isLoading went true→false).
     var catalogLoadingStarted by rememberSaveable { mutableStateOf(false) }
     var posterOptionsTarget by remember { mutableStateOf<HomePosterOptionsTarget?>(null) }
+    // Curio ratings from the Home poster menu, reached through the same entry point the other menus use.
+    val hostScope = rememberCoroutineScope()
+    val context = LocalContext.current
+    val curioStore = remember(context) {
+        runCatching {
+            EntryPointAccessors.fromApplication(context.applicationContext, CurioStoreEntryPoint::class.java).curioStore()
+        }.getOrNull()
+    }
+    val curioReactions = remember(curioStore) { curioStore?.reactions ?: MutableStateFlow(CurioReactions()) }
+    val reactionsNow by curioReactions.collectAsState()
 
     LaunchedEffect(uiState.homeLayout) {
         if (uiState.homeLayout != HomeLayout.MODERN) {
@@ -491,6 +512,7 @@ fun HomeScreen(
         val item = selectedPoster.item
         val statusKey = homeItemStatusKey(item.id, item.apiType)
         val isSeries = isSeriesLikeType(item.apiType)
+        val rateKey = curioRatingKey(item.apiType, item.id)
         HomePosterOptionsDialog(
             title = item.name,
             isInLibrary = uiState.posterLibraryMembership[statusKey] == true,
@@ -522,6 +544,15 @@ fun HomeScreen(
                     viewModel.togglePosterMovieWatched(item)
                 }
                 posterOptionsTarget = null
+            },
+            showRate = rateKey != null && curioStore != null,
+            // Rating keeps the menu open, so Rate shows the rating that was chosen, as on the Curio page.
+            currentRating = rateKey?.let { curioRatingOf(reactionsNow, it) },
+            onRate = { reaction ->
+                val store = curioStore
+                if (store != null && rateKey != null) {
+                    hostScope.launch { runCatching { store.react(rateKey, reaction) } }
+                }
             }
         )
     }
@@ -790,7 +821,10 @@ private fun HomePosterOptionsDialog(
     onDetails: () -> Unit,
     onDownload: (() -> Unit)? = null,
     onToggleLibrary: () -> Unit,
-    onToggleWatched: () -> Unit
+    onToggleWatched: () -> Unit,
+    showRate: Boolean = false,
+    onRate: (com.nuvio.tv.core.curio.CurioReaction) -> Unit = {},
+    currentRating: com.nuvio.tv.core.curio.CurioReaction? = null
 ) {
     val primaryFocusRequester = remember { FocusRequester() }
 
@@ -868,6 +902,10 @@ private fun HomePosterOptionsDialog(
                     stringResource(R.string.hero_mark_watched)
                 }
             )
+        }
+
+        if (showRate) {
+            MenuRateButton(currentRating = currentRating, onRate = onRate)
         }
     }
 }

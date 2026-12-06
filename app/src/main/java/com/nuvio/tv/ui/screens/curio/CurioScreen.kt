@@ -923,7 +923,7 @@ private fun CurioPosterMenu(
  */
 @OptIn(androidx.tv.material3.ExperimentalTvMaterial3Api::class)
 @Composable
-private fun MenuRateButton(currentRating: CurioReaction?, onRate: (CurioReaction) -> Unit) {
+internal fun MenuRateButton(currentRating: CurioReaction?, onRate: (CurioReaction) -> Unit) {
     var cardOpen by remember { mutableStateOf(false) }
     var returnFocus by remember { mutableStateOf(false) }
     val rateFocus = remember { FocusRequester() }
