@@ -120,6 +120,8 @@ fun HeroContentSection(
     /** Curio rating: the Rate control, for films and series Curio ranks. */
     showRate: Boolean = false,
     onRate: (com.nuvio.tv.core.curio.CurioReaction) -> Unit = {},
+    /** The rating the title already has, shown on the Rate button in place of "Rate". */
+    curioRating: com.nuvio.tv.core.curio.CurioReaction? = null,
     trailerAvailable: Boolean = false,
     onTrailerClick: () -> Unit = {},
     showRandomEpisodeButton: Boolean = false,
@@ -349,7 +351,7 @@ fun HeroContentSection(
 
                         // Rate sits to the right of the trailer button, and its ratings open to its right.
                         if (showRate) {
-                            com.nuvio.tv.ui.screens.curio.CurioRateChoices(onRate = onRate)
+                            com.nuvio.tv.ui.screens.curio.CurioRateChoices(onRate = onRate, currentRating = curioRating)
                         }
 
                         if (showRandomEpisodeButton) {

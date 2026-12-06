@@ -2547,6 +2547,12 @@ class MetaDetailsViewModel @Inject constructor(
         showMessage(localizedContext.getString(R.string.detail_lists_updated))
     }
 
+    /** The Curio rating this title already has (Love it, Like it or Not for me), shown on the Rate control. */
+    val curioRating: StateFlow<com.nuvio.tv.core.curio.CurioReaction?> = combine(_uiState, curioStore.reactions) { state, reactions ->
+        state.meta?.let { meta -> com.nuvio.tv.core.curio.curioRatingKey(meta.apiType, meta.id) }
+            ?.let { key -> com.nuvio.tv.core.curio.curioRatingOf(reactions, key) }
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
     /** Whether this title is one Curio ranks, so the details page offers the Rate control. */
     fun canRateInCurio(): Boolean {
         val meta = _uiState.value.meta ?: return false

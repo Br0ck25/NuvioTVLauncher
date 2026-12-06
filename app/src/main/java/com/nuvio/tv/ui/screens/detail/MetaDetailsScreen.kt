@@ -469,6 +469,7 @@ fun MetaDetailsScreen(
     val playbackAvailability = LocalPlaybackAvailability.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val posterCardCornerRadiusDp by viewModel.posterCardCornerRadiusDp.collectAsStateWithLifecycle()
+    val curioRating by viewModel.curioRating.collectAsStateWithLifecycle()
     val effectiveAutoplayEnabled by viewModel.effectiveAutoplayEnabled.collectAsStateWithLifecycle(
         initialValue = false
     )
@@ -1021,6 +1022,7 @@ fun MetaDetailsScreen(
                     onToggleMovieWatched = { viewModel.onEvent(MetaDetailsEvent.OnToggleMovieWatched) },
                     showRate = viewModel.canRateInCurio(),
                     onRate = { reaction -> viewModel.rateTitle(reaction) },
+                    curioRating = curioRating,
                     onToggleEpisodeWatched = { video ->
                         viewModel.onEvent(MetaDetailsEvent.OnToggleEpisodeWatched(video))
                     },
@@ -1325,6 +1327,7 @@ private fun MetaDetailsContent(
     onToggleMovieWatched: () -> Unit,
     showRate: Boolean = false,
     onRate: (com.nuvio.tv.core.curio.CurioReaction) -> Unit = {},
+    curioRating: com.nuvio.tv.core.curio.CurioReaction? = null,
     onToggleEpisodeWatched: (Video) -> Unit,
     onMarkSeasonWatched: (Int) -> Unit,
     onMarkSeasonUnwatched: (Int) -> Unit,
@@ -2594,6 +2597,7 @@ private fun MetaDetailsContent(
                         onToggleMovieWatched = onToggleMovieWatched,
                         showRate = showRate,
                         onRate = onRate,
+                        curioRating = curioRating,
                         ratingState = titleRatingState,
                         onRateClick = { showRatingDialog = true },
                         mdbListRatings = visibleMdbListRatings,
