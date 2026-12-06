@@ -55,6 +55,8 @@ To check whether a bug is ours or Nuvio One's, build that tag. If the bug is the
 | `SettingsScreen`, `SettingsCatalog`, `SettingsSearch`, `SideMenuSettingsContent`, `CalendarModels` (`SideMenuPages`) | Default Launcher and Remote Buttons settings, Apps and Settings menu toggles |
 | `LayoutPreferenceDataStore`, `LayoutSettingsViewModel`, `LayoutCardSettings`, `LayoutHomeSettings` | Tile size and "pill shows profile" settings |
 | `data/repository/CatalogRepositoryImpl.kt` | `getCatalog`'s flow ends `.flowOn(Dispatchers.Default)` (plus its import): rows are mapped off the main thread while Home draws (`Fork:`). Worth reporting upstream |
+| `ModernHomeRows.kt` (row scroll), `InstalledAppsHomeRow` | `rememberRowEndEase(...)` around the row's `BringIntoViewSpec`: near a row's end the scroll asks for no more than is left, so it eases into the end instead of stopping hard (`Fork:`) |
+| `ModernHomeRows.kt` (`ModernCarouselCard`), `CollectionRowSection.kt` | `rememberSettledFocus(isFocused)` decides when a collection card's focus GIF starts: only after focus rests about half a second (`Fork:`) |
 | `livetv/data/BackgroundWork.kt` | `awaitIdle()` first waits for `LauncherInFront.await()`: Live TV's keep-up-to-date work (Home rows' 30 s refresh, guide clean-up, On Demand imports) also waits while another app is in front, not just Nuvio's own player (`Fork:`) |
 | `AndroidTvChannelSyncService.kt`, `livetv/home/LiveTvLauncherRows.kt` | Early return on `LauncherHomeChannels.publish()` (false) in `start()`, `onForegroundChanged()` and `doRefresh()`: no rows for the TV's own Home screen. Their receivers, job and provider are removed in `app/src/launcher/AndroidManifest.xml` (`Fork:`) |
 

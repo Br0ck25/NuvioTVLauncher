@@ -59,6 +59,7 @@
 35 app/src/main/java/com/nuvio/tv/music/MusicPlayer.kt
 2 app/src/main/java/com/nuvio/tv/music/MusicScreen.kt
 1 app/src/main/java/com/nuvio/tv/music/MusicSettings.kt
+2 app/src/main/java/com/nuvio/tv/ui/components/CollectionRowSection.kt
 27 app/src/main/java/com/nuvio/tv/ui/navigation/NuvioNavHost.kt
 2 app/src/main/java/com/nuvio/tv/ui/navigation/Screen.kt
 15 app/src/main/java/com/nuvio/tv/ui/screens/addon/CatalogOrderViewModel.kt
@@ -75,7 +76,7 @@
 26 app/src/main/java/com/nuvio/tv/ui/screens/home/ModernHomeContent.kt
 3 app/src/main/java/com/nuvio/tv/ui/screens/home/ModernHomeModels.kt
 26 app/src/main/java/com/nuvio/tv/ui/screens/home/ModernHomePresentation.kt
-16 app/src/main/java/com/nuvio/tv/ui/screens/home/ModernHomeRows.kt
+19 app/src/main/java/com/nuvio/tv/ui/screens/home/ModernHomeRows.kt
 10 app/src/main/java/com/nuvio/tv/ui/screens/home/ModernHomeRowsList.kt
 1 app/src/main/java/com/nuvio/tv/ui/screens/player/CustomDefaultTrackNameProvider.kt
 114 app/src/main/java/com/nuvio/tv/ui/screens/player/NuvioMpvSurfaceView.kt
