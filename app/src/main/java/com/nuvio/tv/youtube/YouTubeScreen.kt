@@ -754,6 +754,29 @@ fun YouTubeScreen(
     }
 }
 
+/**
+ * Keys for the feed's rows and cards.
+ *
+ * Cards use [YtItem.uniqueKey], the same identity the feed de-duplicates by, so a key travels
+ * with its card when a batch of rows re-sorts the feed instead of staying with the position.
+ *
+ * A row has no such id: YouTube's group carries only a title and params, and a title can repeat
+ * between feeds. Two rows that end up with the same key are made unique by their order, which is
+ * why the page is compared by title first: only the rare duplicate falls back to position.
+ */
+private fun itemKey(item: YtItem): String = item.uniqueKey()
+
+/** The keys for a feed's rows, made unique where two rows share a title. */
+private fun rowKeys(rows: List<YtRow>): List<String> {
+    val seen = HashMap<String, Int>()
+    return rows.map { row ->
+        val base = row.group?.params?.takeIf { it.isNotBlank() } ?: row.title
+        val n = (seen[base] ?: 0) + 1
+        seen[base] = n
+        if (n == 1) base else "$base#$n"
+    }
+}
+
 @Composable
 private fun Content(
     state: YtUiState,
@@ -882,13 +905,14 @@ private fun Content(
                   rowsState.firstVisibleItemIndex to rowsState.firstVisibleItemScrollOffset
               }.collect { (index, offset) -> onScrollPosition(index, offset) }
           }
+          val feedRowKeys = remember(state.rows) { rowKeys(state.rows) }
           LazyColumn(
               Modifier.fillMaxSize(),
               state = rowsState,
               contentPadding = PaddingValues(bottom = 36.dp),
               verticalArrangement = Arrangement.spacedBy(26.dp)
           ) {
-            itemsIndexed(state.rows) { rowIndex, row ->
+            itemsIndexed(state.rows, key = { i, _ -> feedRowKeys[i] }) { rowIndex, row ->
                 val rowState = rememberLazyListState()
                 LaunchedEffect(needsInitialFocus, targetRow, targetRowVideo) {
                     if (needsInitialFocus && rowIndex == targetRow && targetRowVideo >= 0) rowState.scrollToItem(targetRowVideo)
@@ -907,7 +931,7 @@ private fun Content(
                             state = rowState,
                             horizontalArrangement = Arrangement.spacedBy(16.dp)
                         ) {
-                            itemsIndexed(row.items) { i, v ->
+                            itemsIndexed(row.items, key = { _, v -> itemKey(v) }) { i, v ->
                                 ItemCard(v, viewModel, Modifier.width(rowCardWidth), requestInitialFocus = canRequestInitialFocus && rowIndex == targetRow && i == targetRowVideo, upFocusRequester = if (rowIndex == 0) tabsFocus else null, externalFocusRequester = if (rowIndex == firstRowIndex && i == firstRowCardIndex) firstCardFocus else null, onInitialFocus = { needsInitialFocus = false }, onFocused = {
                                     viewModel.prefetch(v)
                                     // Bring the row the user just entered to the top once, not on

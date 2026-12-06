@@ -137,6 +137,34 @@ data class YtPlayable(
 }
 
 /**
+ * A card's identity: what the feed de-duplicates by, and what the feed's list uses as its
+ * Compose key. Playlists go by title because the engine's two copies can differ in id.
+ *
+ * It must not depend on position. The Home rows are re-sorted as batches arrive, and a key that
+ * moved with the position would hand a card's scroll position and focus to whatever replaced it.
+ */
+internal fun YtItem.uniqueKey(): String = cardKey(
+    kind = kind,
+    videoId = videoId,
+    channelId = channelId,
+    reloadPageKey = source.reloadPageKey,
+    title = title
+)
+
+/** [YtItem.uniqueKey] without needing a whole engine item to work it out. */
+internal fun cardKey(
+    kind: YtKind,
+    videoId: String?,
+    channelId: String?,
+    reloadPageKey: String?,
+    title: String
+): String = when (kind) {
+    YtKind.PLAYLIST -> "p:" + title.trim().lowercase()
+    YtKind.CHANNEL -> "c:" + (channelId ?: reloadPageKey ?: title)
+    YtKind.VIDEO -> "v:" + (videoId ?: title)
+}
+
+/**
  * The YouTube section's data. Everything here is shown only inside the YouTube page; nothing is
  * handed to Home, Continue Watching or the library.
  */
@@ -1006,13 +1034,6 @@ class YouTubeViewModel @Inject constructor(
         // The engine can list a playlist twice (for example, once from the account and once from a
         // local group); keep the first card for each id.
         .distinctBy { it.uniqueKey() }
-
-    /** A card's identity for de-duplication. Playlists go by title: the engine's two copies can differ in id. */
-    private fun YtItem.uniqueKey(): String = when (kind) {
-        YtKind.PLAYLIST -> "p:" + title.trim().lowercase()
-        YtKind.CHANNEL -> "c:" + (channelId ?: source.reloadPageKey ?: title)
-        YtKind.VIDEO -> "v:" + (videoId ?: title)
-    }
 
     /** Whether your filters in Settings let [i] through. Channels and playlists always do. */
     private fun allowed(i: MediaItem): Boolean {

@@ -2378,11 +2378,11 @@ private fun MetaDetailsContent(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .drawBehind {
-                val ownTrailerRendering = (isTrailerPlaying || isBackgroundTrailerPlaying) &&
-                    contentBackgroundTrailerController?.isRendering(trailerUrl) == true
-                if (!ownTrailerRendering) drawRect(backgroundColor)
-            }
+            // No background is drawn here: this always sits inside MetaDetailsScreen's root Box,
+            // which already fills the screen with the same colour. Painting it a second time
+            // cost a full-screen layer on every details frame for no visible difference. The
+            // root's own draw already tests the same "a trailer is rendering" condition, and
+            // contentBackgroundTrailerController is read from the same CompositionLocal parent.
             .onPreviewKeyEvent { randomEpisodePlaybackPending }
     ) {
         // Sticky background — backdrop or trailer

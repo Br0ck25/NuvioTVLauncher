@@ -140,10 +140,28 @@ val requiredReleaseKeys = listOf(
     "DEBUG_REPORT_DISCORD_WEBHOOK",
     "NUVIO_SUPABASE_URL",
     "NUVIO_SUPABASE_ANON_KEY",
-    // Drive sync is what broke between .4.2 and .4.5: the keys were missing from the build and
-    // nothing refused to publish. They are required now.
+    "NUVIO_SUPABASE_FALLBACK_URL",
+    // Google Drive sync and Music uploads are switched off, with no message, when these are
+    // empty: DriveSyncState.available is just pinged false and the sign-in is never offered.
+    // That is how a build went out without them and Drive sync stayed silently broken.
     "GOOGLE_DRIVE_CLIENT_ID",
-    "GOOGLE_DRIVE_CLIENT_SECRET"
+    "GOOGLE_DRIVE_CLIENT_SECRET",
+    // The base addresses of the extra services. Each one defaults to "", and an empty base
+    // URL turns its feature off without saying so: no episode ratings, no trailers, no
+    // playback reports, no IntroDB skip data, no support/avatar links.
+    "PLAYBACK_REPORTS_BASE_URL",
+    "TRAILER_API_URL",
+    "IMDB_RATINGS_API_BASE_URL",
+    "IMDB_TAPFRAME_API_BASE_URL",
+    "INTRODB_API_URL",
+    "AVATAR_PUBLIC_BASE_URL",
+    "SUPPORTERS_API_BASE_URL",
+    "SUPPORT_URL",
+    // The Dolby Vision Profile 7 -> 8.1 bridge is native code. The flag is read from
+    // properties (not an environment variable), so a release built without it ships the stub
+    // bridge, and DV7 conversion then falls back to HDR10 with nothing to show why.
+    "DOVI_NATIVE_ENABLED",
+    "DOVI_EXTRACTOR_HOOK_READY"
 )
 
 fun missingReleaseKeys(): List<String> = requiredReleaseKeys.filter { name ->
