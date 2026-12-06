@@ -122,7 +122,7 @@ fun HomeTopBarPlayingSlot() {
                     onDismiss = {
                         releasing = true
                         upShown = false
-                        HomeSportsScores.dismiss(context, shown.id)
+                        HomeSportsScores.dismiss(context, homeDismissKey(shown))
                     }
                 )
             } else {
