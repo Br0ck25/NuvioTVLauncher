@@ -134,7 +134,7 @@ internal fun HomeTopBarWeather() {
 @Composable
 internal fun HomeWeatherInline() {
     val weather = HomeWeather.now.collectAsState().value ?: return
-    val color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextSecondary
+    val color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary // white like the time, apart from the grey date
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         Icon(weather.icon, contentDescription = null, tint = color, modifier = Modifier.size(16.dp))
         Text("${weather.degrees}°", style = androidx.tv.material3.MaterialTheme.typography.titleMedium, color = color, maxLines = 1)

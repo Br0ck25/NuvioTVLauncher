@@ -51,6 +51,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Border
 import androidx.tv.material3.ClickableSurfaceDefaults
@@ -324,7 +325,29 @@ private fun HomeTopBarClock() {
             delay(60_000L - now % 60_000L + 50L)
         }
     }
-    Text(text = time, style = topBarTextStyle(), color = Color.White, maxLines = 1)
+    Text(text = withSmallAmPm(time), style = topBarTextStyle(), color = Color.White, maxLines = 1)
+}
+
+/**
+ * The AM/PM marker smaller, and raised so it sits centred on the digits rather than on their baseline. Works
+ * wherever the locale puts it (before or after the time) and does nothing on a 24-hour clock.
+ */
+private fun withSmallAmPm(time: String): androidx.compose.ui.text.AnnotatedString {
+    val markers = java.text.DateFormatSymbols.getInstance(Locale.getDefault()).amPmStrings
+    val marker = markers.firstOrNull { it.isNotBlank() && time.contains(it) }
+        ?: return androidx.compose.ui.text.AnnotatedString(time)
+    val start = time.indexOf(marker)
+    return androidx.compose.ui.text.buildAnnotatedString {
+        append(time)
+        addStyle(
+            androidx.compose.ui.text.SpanStyle(
+                fontSize = 0.62.em,
+                baselineShift = androidx.compose.ui.text.style.BaselineShift(0.28f)
+            ),
+            start,
+            start + marker.length
+        )
+    }
 }
 
 /**
