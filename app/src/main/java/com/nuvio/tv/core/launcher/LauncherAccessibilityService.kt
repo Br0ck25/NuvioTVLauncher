@@ -86,6 +86,8 @@ class LauncherAccessibilityService : AccessibilityService() {
      * lands on the launcher's home page and a quick second press reaches the profile switcher.
      */
     override fun onKeyEvent(event: KeyEvent): Boolean {
+        // Held volume buttons lose their repeats when keys pass through this service: change the volume here.
+        if (LauncherVolumeKeys.handle(this, event)) return true
         if (mappedKeyHandled(event)) return true
         if (AppsKeyStore.matches(this, event.keyCode)) return onAppsKey(event)
         if (event.keyCode != KeyEvent.KEYCODE_HOME) return super.onKeyEvent(event)

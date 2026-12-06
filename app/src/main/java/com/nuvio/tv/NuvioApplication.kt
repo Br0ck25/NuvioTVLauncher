@@ -221,6 +221,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
                     .maxSizeBytes(200L * 1024 * 1024)
                     .build()
             }
+            .let { com.nuvio.tv.core.launcher.LauncherImageLimits.capToScreen(it, this) } // Launcher: no decode larger than the screen
             .crossfade(false)
             .precision(coil3.size.Precision.INEXACT)
             .allowHardware(false)

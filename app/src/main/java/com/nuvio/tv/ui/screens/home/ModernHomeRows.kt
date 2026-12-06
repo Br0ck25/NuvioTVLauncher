@@ -932,7 +932,7 @@ internal fun ModernRowSection(
                 }
         }
 
-        CompositionLocalProvider(LocalBringIntoViewSpec provides horizontalBringIntoViewSpec) {
+        CompositionLocalProvider(LocalBringIntoViewSpec provides rememberRowEndEase(horizontalBringIntoViewSpec, rowListState)) { // Fork: ease into a row's end
             val usesPlaceholderShimmer = row.showsPlaceholderShimmer()
             val placeholderShimmerOffsetState = if (usesPlaceholderShimmer) {
                 sharedPlaceholderShimmerOffsetState
@@ -1240,10 +1240,11 @@ private fun ModernCarouselCard(
         else -> baseImageUrl
     }
     // GIF overlay: shown on top of the base image only when focused and loaded
+    val gifFocus = rememberSettledFocus(isFocused) // Fork: GIF only on the card focus stops on
     val focusGifUrl = when {
         payload == null -> null
         !payload.focusGifEnabled -> null
-        isFocused -> payload.focusGifUrl
+        gifFocus -> payload.focusGifUrl
         else -> null
     }
     val imageContentScale = when (item.payload) {

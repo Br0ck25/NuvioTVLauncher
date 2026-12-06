@@ -321,7 +321,11 @@ internal fun ModernHomeRowsList(
                         event.key == Key.DirectionUp &&
                         activeRowKey.value == firstRowKey
                     ) {
-                        if (liveTvRowAbove == true && focusManager.moveFocus(FocusDirection.Up)) {
+                        // Launcher: open the Live TV row directly first; a plain "move Up" can reach the
+                        // launcher's top-right buttons instead when the row's reveal spot is out of reach.
+                        if (liveTvRowAbove == true &&
+                            (com.nuvio.tv.livetv.home.LiveTvHomeReveal.revealFromBelow() || focusManager.moveFocus(FocusDirection.Up))
+                        ) {
                             return@onPreviewKeyEvent true
                         }
                     }

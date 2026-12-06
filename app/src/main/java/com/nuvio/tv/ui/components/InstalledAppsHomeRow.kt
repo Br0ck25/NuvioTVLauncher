@@ -81,28 +81,34 @@ fun InstalledAppsHomeRow(
             color = NuvioTheme.colors.TextPrimary,
             modifier = Modifier.padding(start = startPadding, bottom = 10.dp)
         )
-        LazyRow(
-            state = listState,
-            contentPadding = PaddingValues(horizontal = startPadding, vertical = 6.dp),
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
-            modifier = Modifier.appMoveKeys(move) { delta ->
-                val carried = apps.firstOrNull { it.packageName == move.carrying } ?: return@appMoveKeys
-                val step = clampedStep(apps.indexOf(carried), delta, apps.lastIndex)
-                if (step != 0) viewModel.move(carried, step)
-            }
+        // The row eases into its end instead of stopping hard (rememberRowEndEase).
+        androidx.compose.runtime.CompositionLocalProvider(
+            androidx.compose.foundation.gestures.LocalBringIntoViewSpec provides
+                com.nuvio.tv.ui.screens.home.rememberRowEndEase(androidx.compose.foundation.gestures.LocalBringIntoViewSpec.current, listState)
         ) {
-            items(apps, key = { it.packageName }) { app ->
-                InstalledAppCard(
-                    app = app,
-                    loadImage = viewModel::image,
-                    onClick = { viewModel.launch(app) },
-                    onLongClick = { actionsFor = app },
-                    modifier = Modifier.focusRequester(requesters.getOrPut(app.packageName) { androidx.compose.ui.focus.FocusRequester() })
-                        .reportAppsRowFocus(app) { viewModel.image(it) },
-                    width = (tile?.width ?: 160.dp) * com.nuvio.tv.core.apps.rememberAppsRowSize().scale,
-                    showLabel = false,
-                    moving = move.carrying == app.packageName
-                )
+            LazyRow(
+                state = listState,
+                contentPadding = PaddingValues(horizontal = startPadding, vertical = 6.dp),
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+                modifier = Modifier.appMoveKeys(move) { delta ->
+                    val carried = apps.firstOrNull { it.packageName == move.carrying } ?: return@appMoveKeys
+                    val step = clampedStep(apps.indexOf(carried), delta, apps.lastIndex)
+                    if (step != 0) viewModel.move(carried, step)
+                }
+            ) {
+                items(apps, key = { it.packageName }) { app ->
+                    InstalledAppCard(
+                        app = app,
+                        loadImage = viewModel::image,
+                        onClick = { viewModel.launch(app) },
+                        onLongClick = { actionsFor = app },
+                        modifier = Modifier.focusRequester(requesters.getOrPut(app.packageName) { androidx.compose.ui.focus.FocusRequester() })
+                            .reportAppsRowFocus(app) { viewModel.image(it) },
+                        width = (tile?.width ?: 160.dp) * com.nuvio.tv.core.apps.rememberAppsRowSize().scale,
+                        showLabel = false,
+                        moving = move.carrying == app.packageName
+                    )
+                }
             }
         }
     }

@@ -84,6 +84,7 @@ class LauncherHost(
 
     /** A first launch from the Home button counts as the first press (a restore does not); the Home role is re-read. */
     fun onCreate(savedInstanceState: Bundle?, intent: Intent?) {
+        LauncherInFront.observe(activity)
         if (savedInstanceState == null) {
             captureHomeRequestIntent(intent, fromNewIntent = false)
             captureAppsRequest(intent)
@@ -240,7 +241,12 @@ class LauncherHost(
             ButtonAction.OpenSearch -> { openMappedRoute(Screen.Search.route); true }
             ButtonAction.OpenLibrary -> { openMappedRoute(Screen.Library.route); true }
             ButtonAction.OpenSettings -> { openMappedRoute(Screen.Settings.route); true }
-            ButtonAction.OpenApps,
+            // "Open Apps": the installed apps in the gear panel, over Home. "Open App Drawer": the Apps page.
+            ButtonAction.OpenApps -> {
+                openMappedRoute(Screen.Home.route)
+                GearPanelRequest.openApps()
+                true
+            }
             ButtonAction.OpenAppDrawer -> {
                 pendingOpenAppsNonce.value += 1
                 true

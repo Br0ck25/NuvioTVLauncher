@@ -119,6 +119,21 @@ fun rememberLiveTvHomeRowPosition(): Boolean? {
 object LiveTvHomeReveal {
     val open = kotlinx.coroutines.flow.MutableStateFlow(false)
     val available = kotlinx.coroutines.flow.MutableStateFlow(false)
+
+    /** Launcher: the one-pixel reveal spot above the top row, while it is on screen. */
+    @Volatile internal var catcher: androidx.compose.ui.focus.FocusRequester? = null
+
+    /**
+     * Launcher: opens the tucked-away row by giving its reveal spot the highlight directly. A plain "move Up" from
+     * the top row could land on the launcher's top-right buttons instead whenever the spot was out of reach (just
+     * after the row was put back on screen), which skipped the Live TV row. True when the row was opened.
+     */
+    fun revealFromBelow(): Boolean {
+        if (open.value || !available.value) return false
+        val spot = catcher ?: return false
+        // The spot opens the row as soon as it has the highlight (its onFocusChanged).
+        return runCatching { spot.requestFocus() }.isSuccess
+    }
     /** Nuvio's update banner is showing above the page (set by MainActivity). */
     val updateBannerShown = kotlinx.coroutines.flow.MutableStateFlow(false)
 }
@@ -277,12 +292,18 @@ private fun LiveTvHomeRowContent(
     // and Up simply leaves it, so the catcher is disabled.
     var catcherFocused by remember { mutableStateOf(false) }
     var rowHasFocus by remember { mutableStateOf(false) }
+    val catcherRequester = remember { androidx.compose.ui.focus.FocusRequester() }
+    androidx.compose.runtime.DisposableEffect(catcherRequester) {
+        LiveTvHomeReveal.catcher = catcherRequester
+        onDispose { if (LiveTvHomeReveal.catcher === catcherRequester) LiveTvHomeReveal.catcher = null }
+    }
     // With an update banner above the page, Up from the Live TV row goes on to the banner.
     val bannerShown by LiveTvHomeReveal.updateBannerShown.collectAsStateWithLifecycle()
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .height(1.dp)
+            .focusRequester(catcherRequester)
             .focusProperties { canFocus = !open && !(bannerShown && rowHasFocus) }
             .onFocusChanged {
                 catcherFocused = it.isFocused

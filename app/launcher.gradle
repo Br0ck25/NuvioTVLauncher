@@ -80,3 +80,29 @@ configurations.matching { it.name.startsWith("full") }.configureEach {
 android.buildTypes.configureEach { buildType ->
     android.sourceSets.maybeCreate(buildType.name).manifest.srcFile("src/launcher/AndroidManifest.xml")
 }
+
+// ---- APK size (see "APK size" in LAUNCHER_RULES.md). CI fails the build if any of these come back. ----
+def launcherTestAbi = (project.findProperty("livetvTestAbi") as String)?.trim()
+def jniLibs = android.packaging.jniLibs
+// TV boxes are ARM: no x86 copies, even in the all-in-one APK. Kept only for an x86_64 (emulator) test APK.
+if (launcherTestAbi != "x86_64") {
+    jniLibs.excludes.addAll(["lib/x86/**", "lib/x86_64/**"])
+    // A pick-first rule beats an exclude, so Nuvio One's "lib/*/x.so" pick-firsts would keep the x86 copies:
+    // rewrite each one per ARM ABI (also covers pick-firsts Nuvio One adds later).
+    def wildcard = jniLibs.pickFirsts.findAll { it.startsWith("lib/*/") }
+    jniLibs.pickFirsts.removeAll(wildcard)
+    wildcard.each { rule ->
+        def name = rule.substring("lib/*/".length())
+        ["armeabi-v7a", "arm64-v8a"].each { abi -> jniLibs.pickFirsts.add("lib/${abi}/${name}".toString()) }
+    }
+}
+// The built-in VLC player's native libraries (VLC carries its own FFmpeg). With them left out the app moves a
+// saved VLC choice to Auto and hides the option (LauncherVlc). -PincludeVlc=true puts VLC back.
+if ((project.findProperty("includeVlc") as String)?.toBoolean() != true) {
+    jniLibs.excludes.addAll(["lib/*/libvlc.so", "lib/*/libvlcjni.so"])
+}
+// Audio sync's speech engine (sherpa-onnx + ONNX Runtime) is downloaded with the speech model instead of bundled
+// (SherpaRuntime; its Kotlin API is vendored in com/k2fsa/sherpa/onnx). Drop Nuvio One's AAR and its download task.
+def isSherpaAar = { dep -> dep instanceof FileCollectionDependency && dep.files.files.any { it.name.startsWith("sherpa-onnx") } }
+configurations.named("implementation").configure { conf -> conf.dependencies.removeAll(conf.dependencies.findAll(isSherpaAar)) }
+tasks.matching { it.name == "downloadAudioSyncRuntime" }.configureEach { enabled = false }
