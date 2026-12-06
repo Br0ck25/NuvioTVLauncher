@@ -1086,6 +1086,7 @@ fun ModernHomeContent(
                 object : BringIntoViewSpec {
                     override val scrollAnimationSpec: AnimationSpec<Float> = defaultBringIntoViewSpec.scrollAnimationSpec
                     override fun calculateScrollDistance(offset: Float, size: Float, containerSize: Float): Float {
+                        if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) return 0f // Fork: touch scrolling only; a focus request must not move the phone's list
                         val currentLeadingEdge = offset
                         if (abs(currentLeadingEdge - topInsetPx) < 1f) return 0f
                         val distance = currentLeadingEdge - topInsetPx
@@ -1149,6 +1150,7 @@ fun ModernHomeContent(
                 }
             }
 
+            Box(Modifier.fillMaxSize().graphicsLayer { if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) translationY = (verticalRowListState.layoutInfo.visibleItemsInfo.firstOrNull { it.index == 0 }?.offset?.toFloat() ?: -100000f) }) { // Fork: the phone's hero scrolls up and away with the rows
             ModernHeroSection(
                 heroSceneState = heroSceneStateLambda,
                 isFullScreen = isFullScreenLambda,
@@ -1189,20 +1191,7 @@ fun ModernHomeContent(
                 modifier = heroMetadataModifier
             )
 
-            if (com.nuvio.tv.mobile.rememberIsMobileView() && !appsRowShowing) { // Fork: View Details and the page dots, phone only
-                val heroRow = carouselRows.list.firstOrNull { r -> r.items.list.firstOrNull()?.payload is ModernPayload.Catalog } ?: carouselRows.list.firstOrNull { it.key == activeRowKey.value }
-                val heroItem = heroRow?.items?.list?.getOrNull(0)
-                val catalogPayload = heroItem?.payload as? ModernPayload.Catalog
-                val cwPayload = heroItem?.payload as? ModernPayload.ContinueWatching
-                LaunchedEffect(heroItem?.metaPreview?.id) { heroItem?.metaPreview?.let { onItemFocus(it) } } // Fork: nothing is focused by touch, so ask for the hero's artwork and logo
-                com.nuvio.tv.mobile.MobileHomeHeroActions(
-                    canOpen = catalogPayload != null || cwPayload != null,
-                    onOpen = { catalogPayload?.let { onNavigateToDetail(it.itemId, it.itemType, it.addonBaseUrl) } ?: cwPayload?.let { onNavigateToDetail(it.item.contentId(), it.item.contentType(), "") } },
-                    count = heroRow?.items?.list?.size ?: 0,
-                    index = 0,
-                    modifier = Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(bottom = rowsViewportHeight + NuvioTheme.spacing.lg)
-                )
-            }
+            } // Fork: end of the hero Box
 
             val latestOnFocusedRowKeyChanged by rememberUpdatedState(onFocusedRowKeyChanged)
             val onActiveRowKeyChangeLambda = remember {
@@ -1261,6 +1250,7 @@ fun ModernHomeContent(
                 onFastScrollingChanged = onFastScrollingChangedLambda,
                 contentFocusRequester = contentFocusRequester,
                 rowsViewportHeight = rowsViewportHeight,
+                mobileHeroSpace = com.nuvio.tv.mobile.mobileDp(0.dp, screenHeight - rowsViewportHeight), // Fork
                 catalogBottomPadding = NuvioTheme.spacing.none,
                 verticalRowBringIntoViewSpec = verticalRowBringIntoViewSpec,
                 onRowItemFocusedInternal = onRowItemFocusedInternalLambda,
@@ -1322,6 +1312,21 @@ fun ModernHomeContent(
                     .align(Alignment.BottomStart)
                     .onFocusChanged { contentHasFocus.value = it.hasFocus }
             )
+
+            if (com.nuvio.tv.mobile.rememberIsMobileView() ) { // Fork: View Details and the page dots, phone only
+                val heroRow = carouselRows.list.firstOrNull { r -> r.items.list.firstOrNull()?.payload is ModernPayload.Catalog } ?: carouselRows.list.firstOrNull { it.key == activeRowKey.value }
+                val heroItem = heroRow?.items?.list?.getOrNull(0)
+                val catalogPayload = heroItem?.payload as? ModernPayload.Catalog
+                val cwPayload = heroItem?.payload as? ModernPayload.ContinueWatching
+                LaunchedEffect(heroItem?.metaPreview?.id) { heroItem?.metaPreview?.let { onItemFocus(it) } } // Fork: nothing is focused by touch, so ask for the hero's artwork and logo
+                com.nuvio.tv.mobile.MobileHomeHeroActions(
+                    canOpen = catalogPayload != null || cwPayload != null,
+                    onOpen = { catalogPayload?.let { onNavigateToDetail(it.itemId, it.itemType, it.addonBaseUrl) } ?: cwPayload?.let { onNavigateToDetail(it.item.contentId(), it.item.contentType(), "") } },
+                    count = heroRow?.items?.list?.size ?: 0,
+                    index = 0,
+                    modifier = Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(bottom = rowsViewportHeight + NuvioTheme.spacing.lg).graphicsLayer { translationY = (verticalRowListState.layoutInfo.visibleItemsInfo.firstOrNull { it.index == 0 }?.offset?.toFloat() ?: -100000f) }
+                )
+            }
     }
 
     val selectedOptionsItem = optionsItem.value
