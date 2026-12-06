@@ -5,6 +5,7 @@
 
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -112,7 +113,7 @@ internal fun StreamItem(
 
     Card(
         onClick = onClick,
-        modifier = Modifier
+        modifier = Modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
             .fillMaxWidth()
             .then(if (focusRequester != null && requestInitialFocus) Modifier.focusRequester(focusRequester) else Modifier)
             .onFocusChanged {

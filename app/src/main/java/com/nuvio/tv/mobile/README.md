@@ -32,6 +32,7 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `ui/screens/profile/ProfileSelectionScreen.kt` | `mobileTitleLineHeight` on the "Who's watching?" title so it does not overlap when it wraps; `MobileWrapRow` in place of the tiles' `Row` so all profiles and the + tile show (two per line) |
 | `ui/screens/account/AccountSettingsContent.kt` | `mobileDp` narrows the name columns of the sync overview so the stat labels fit; labels never wrap |
 | `ui/screens/detail/HeroSection.kt` | `mobileTap` on the Play button and the action icon buttons (library, notify, watched, trailer, shuffle); `RatingActionButton.kt` the same for the rate button |
+| `ui/screens/player/` (`AudioSelectionOverlay`, `SubtitleSelectionOverlay`, `SubtitleStyle*`, `SubtitleTimingDialog`, `VideoZoomDialog`, `ChaptersSidePanel`, `EpisodesSidePanel`, `StreamComponents`, `StreamInfoOverlay`, `PostPlayRecommendationOverlay`, `VodDownloadDialog`) | `mobileTap` on their cards and buttons; the audio and subtitle panels get narrower rails (`mobileDp`) and scroll sideways (`mobileScrollX`) |
 | `ui/screens/settings/SettingsScreen.kt` | `isHorizonStyle` is also true on a phone: tab rail on top, content below |
 
 ## Checking the hooks

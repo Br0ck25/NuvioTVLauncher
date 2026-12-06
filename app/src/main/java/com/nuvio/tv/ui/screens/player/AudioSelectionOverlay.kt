@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.mobile.mobileScrollX
+import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.foundation.BorderStroke
@@ -176,7 +178,7 @@ internal fun AudioSelectionOverlay(
     ) {
         Column(
             modifier = Modifier
-                .width(724.dp)
+                .width(com.nuvio.tv.mobile.mobileDp(724.dp, 330.dp)) // Fork: narrower in the mobile view
                 .align(Alignment.BottomStart)
                 .fillMaxHeight(),
             verticalArrangement = Arrangement.Bottom
@@ -191,7 +193,7 @@ internal fun AudioSelectionOverlay(
             Row(
                 horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
                 verticalAlignment = Alignment.Top,
-                modifier = Modifier.padding(bottom = NuvioTheme.spacing.sm)
+                modifier = Modifier.padding(bottom = NuvioTheme.spacing.sm).mobileScrollX() // Fork: scrolls sideways in the mobile view
             ) {
                 Column(modifier = Modifier.width(444.dp)) {
                     AudioTracksContent(
@@ -310,7 +312,7 @@ private fun AudioTrackCard(
 
     Card(
         onClick = onClick,
-        modifier = Modifier
+        modifier = Modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
             .fillMaxWidth()
             .semantics {
                 role = Role.RadioButton
@@ -665,7 +667,7 @@ private fun AudioControlsContent(
 
             Card(
                 onClick = { onPersistAmplificationChange(!persistAmplification) },
-                modifier = Modifier
+                modifier = Modifier.mobileTap(onClick = { onPersistAmplificationChange(!persistAmplification) }) // Fork: a finger tap in the mobile view
                     .fillMaxWidth()
                     .focusRequester(persistFocusRequester)
                     .semantics {
