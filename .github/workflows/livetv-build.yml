@@ -146,6 +146,10 @@ jobs:
           echo "== Stored bytes per folder"
           unzip -lv "$apk" | awk 'NF>=8 && $3 ~ /^[0-9]+$/ {split($NF,p,"/"); k=(p[1]=="lib")?p[1]"/"p[2]:p[1]; s[k]+=$3} END {for (k in s) print s[k], k}' | sort -n -r | head -20
 
+      # Fails if x86, VLC or the bundled speech engine came back (e.g. after a Nuvio One merge).
+      - name: APK size guard
+        run: scripts/check-apk-size.sh out/*.apk
+
       # Test build: the single APK as it is (no zip to open), named so it's easy to spot.
       - name: Name the test APK
         if: ${{ inputs.test_build }}
