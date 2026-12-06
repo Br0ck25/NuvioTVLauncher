@@ -44,7 +44,11 @@ Every edit to a Nuvio One file is merge work forever. In order of preference:
   upstream code, prefer an early-return guard (`if (launcher.suppressAppExit()) return`) over deleting or
   reindenting the body.
 - **Never reformat, reorder or rename** Nuvio One code, and don't add blank lines or imports in unrelated places.
-- A new parameter on a Nuvio One composable gets a **default value**, and goes last, so call sites keep compiling.
+- A new parameter on a Nuvio One function gets a **default value** and goes **just before the last parameter**
+  (or before a trailing `content` lambda). Adding after the last one rewrites their last line (it needs a comma),
+  which is what conflicted in `HomeScreen` on 1.2.0-beta.4.6. Callers pass it by name.
+- Prefer a function's **first statement** to its last. Nuvio One mostly appends, so a hook at the end of a block
+  sits where their next addition goes (the `MainActivity.onCreate` conflict on 1.2.0-beta.4.5).
 - State and flows we need in an activity go in our class (`LauncherHost`), not as new fields in `MainActivity`.
   Reach DI objects through a Hilt `@EntryPoint` in our file instead of a new `@Inject` field.
 
@@ -84,8 +88,11 @@ Settings that other code needs a hook for: put the screen in our own file and gi
 
 ## 5. Merging Nuvio One
 
+Usually: run the **Merge Nuvio One release** workflow with the tag. It does steps 1, 4 and 5 on a new branch
+`merge/nuvio-one-<tag>` and starts a test build, or stops and lists the conflicts. By hand:
+
 0. Once per clone: `scripts/setup-merge-drivers.sh`.
-1. `git fetch` Nuvio One's release tag and merge it into the working branch.
+1. `git fetch https://github.com/zoga2o3-ops/Nuvio-One.git tag <tag>` and merge the tag into the working branch.
 2. Conflicts should be only in the files listed in `LAUNCHER_TOUCHPOINTS.md`. Keep Nuvio One's version,
    then re-apply our hook lines.
 3. A conflict in a file that is **not** on that list means we edited a file without recording it: fix the
