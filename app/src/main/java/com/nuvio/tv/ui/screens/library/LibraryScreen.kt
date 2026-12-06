@@ -1,5 +1,8 @@
 package com.nuvio.tv.ui.screens.library
 
+import androidx.compose.foundation.layout.statusBarsPadding
+import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.mobile.rememberIsMobileView
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -307,10 +310,11 @@ fun LibraryScreen(
 
     LazyVerticalGrid(
         columns = GridCells.Adaptive(
-            minSize = if (globalLandscape) posterCardStyle.height else posterCardStyle.width
+            minSize = if (rememberIsMobileView()) 140.dp else if (globalLandscape) posterCardStyle.height else posterCardStyle.width // Fork: 2-3 posters across in the mobile view
         ),
         state = gridState,
         modifier = Modifier
+            .then(if (rememberIsMobileView()) Modifier.statusBarsPadding() else Modifier) // Fork: clear of the status bar in the mobile view
             .fillMaxSize()
             .background(NuvioTheme.colors.Background)
             .focusRestorer {
@@ -769,6 +773,7 @@ private fun LibraryViewModeRow(
                 Button(
                     onClick = { onSelected(mode) },
                     modifier = Modifier
+                        .mobileTap(onClick = { onSelected(mode) }) // Fork: a finger tap in the mobile view
                         .then(if (selected) Modifier.focusRequester(primaryFocusRequester) else Modifier)
                         .semantics {
                             role = Role.Tab
@@ -1385,6 +1390,7 @@ private fun LibraryDropdownPicker(
         Card(
             onClick = { onExpandedChange(!expanded) },
             modifier = Modifier
+                .mobileTap(onClick = { onExpandedChange(!expanded) }) // Fork: a finger tap in the mobile view
                 .fillMaxWidth()
                 .then(
                     if (upFocusRequester != null) {
