@@ -8,7 +8,7 @@
 21 app/src/main/AndroidManifest.xml
 178 app/src/main/java/com/nuvio/tv/MainActivity.kt
 23 app/src/main/java/com/nuvio/tv/ModernSidebarBlurPanel.kt
-33 app/src/main/java/com/nuvio/tv/NuvioApplication.kt
+34 app/src/main/java/com/nuvio/tv/NuvioApplication.kt
 5 app/src/main/java/com/nuvio/tv/SidebarLabels.kt
 1 app/src/main/java/com/nuvio/tv/core/diagnostics/DebugReport.kt
 1 app/src/main/java/com/nuvio/tv/core/diagnostics/DebugReportUploader.kt
@@ -22,6 +22,7 @@
 32 app/src/main/java/com/nuvio/tv/data/local/TrackPreferenceDataStore.kt
 4 app/src/main/java/com/nuvio/tv/data/remote/dto/TorboxDto.kt
 8 app/src/main/java/com/nuvio/tv/data/remote/dto/trakt/TraktAuthDtos.kt
+2 app/src/main/java/com/nuvio/tv/data/repository/CatalogRepositoryImpl.kt
 32 app/src/main/java/com/nuvio/tv/data/repository/TraktAuthService.kt
 4 app/src/main/java/com/nuvio/tv/launcher/AppIconManager.kt
 3 app/src/main/java/com/nuvio/tv/livetv/branding/LiveTvBranding.kt
