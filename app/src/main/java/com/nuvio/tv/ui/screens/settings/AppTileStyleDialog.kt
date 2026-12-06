@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.mobileTap
 import android.graphics.Bitmap
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -88,7 +89,7 @@ internal fun AppTileStyleDialog(
                 val cardShape = RoundedCornerShape(14.dp)
                 Card(
                     onClick = { onSelect(shape) },
-                    modifier = Modifier.fillMaxWidth().then(if (isSelected) Modifier.focusRequester(first) else Modifier),
+                    modifier = Modifier.mobileTap(onClick = { onSelect(shape) }).fillMaxWidth().then(if (isSelected) Modifier.focusRequester(first) else Modifier),
                     shape = CardDefaults.shape(cardShape),
                     colors = CardDefaults.colors(
                         containerColor = Color.White.copy(alpha = if (isSelected) 0.09f else 0.05f),

@@ -35,6 +35,7 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `ui/screens/player/` (`AudioSelectionOverlay`, `SubtitleSelectionOverlay`, `SubtitleStyle*`, `SubtitleTimingDialog`, `VideoZoomDialog`, `ChaptersSidePanel`, `EpisodesSidePanel`, `StreamComponents`, `StreamInfoOverlay`, `PostPlayRecommendationOverlay`, `VodDownloadDialog`) | `mobileTap` on their cards and buttons; the audio and subtitle panels get narrower rails (`mobileDp`) and scroll sideways (`mobileScrollX`) |
 | `ui/screens/library/LibraryScreen.kt` | `mobileTap` on the filter dropdowns and Saved/Cloud tabs; 140dp adaptive grid and status-bar padding in mobile |
 | `ui/screens/detail/EpisodesSection.kt` | `mobileTap` on the season tabs |
+| `ui/screens/settings/*` and `ui/screens/account/*` (31 files with their own cards, buttons and dialogs) | `mobileTap` next to each `onClick` on Card/Button/Surface |
 | `ui/screens/settings/SettingsScreen.kt` | `isHorizonStyle` is also true on a phone: tab rail on top, content below |
 
 ## Checking the hooks

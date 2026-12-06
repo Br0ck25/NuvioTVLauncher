@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import android.app.Activity
@@ -441,7 +442,7 @@ private fun ThemeSwatchChip(
 
     Card(
         onClick = onClick,
-        modifier = modifier
+        modifier = modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
             .width(96.dp)
             .onFocusChanged { state ->
                 val nowFocused = state.isFocused
@@ -515,7 +516,7 @@ private fun SettingsStyleOptionCard(
 
     Card(
         onClick = onClick,
-        modifier = modifier
+        modifier = modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
             .onFocusChanged { state ->
                 val nowFocused = state.isFocused
                 if (isFocused != nowFocused) {

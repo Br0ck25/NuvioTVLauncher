@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -192,7 +193,7 @@ internal fun CustomThemeEditor(
 
                 Card(
                     onClick = { restoreHexFocus = true; showHexEditor = true },
-                    modifier = Modifier.fillMaxWidth().focusRequester(hexFocusRequester),
+                    modifier = Modifier.mobileTap(onClick = { restoreHexFocus = true; showHexEditor = true }).fillMaxWidth().focusRequester(hexFocusRequester),
                     colors = CardDefaults.colors(
                         containerColor = NuvioTheme.colors.Background,
                         focusedContainerColor = NuvioTheme.colors.Background
@@ -238,7 +239,7 @@ internal fun CustomThemeEditor(
             )
             Button(
                 onClick = onDismiss,
-                modifier = Modifier
+                modifier = Modifier.mobileTap(onClick = { onDismiss() }) // Fork: a finger tap in the mobile view
                     .height(36.dp)
                     .focusRequester(cancelFocusRequester)
                     .focusProperties { up = hexFocusRequester }
@@ -247,7 +248,7 @@ internal fun CustomThemeEditor(
             }
             Button(
                 onClick = { onSave(colors) },
-                modifier = Modifier.height(36.dp).focusProperties { up = hexFocusRequester },
+                modifier = Modifier.mobileTap(onClick = { onSave(colors) }).height(36.dp).focusProperties { up = hexFocusRequester },
                 colors = ButtonDefaults.colors(
                     containerColor = Color.White,
                     contentColor = Color.Black,
@@ -282,7 +283,7 @@ private fun ThemeColorSlot(
     val label = stringResource(R.string.custom_theme_color_number, index + 1)
     Card(
         onClick = onClick,
-        modifier = modifier.semantics {
+        modifier = modifier.mobileTap(onClick = { onClick() }).semantics {
             role = Role.RadioButton
             this.selected = selected
             contentDescription = "$label, ${formatHexColor(color)}"

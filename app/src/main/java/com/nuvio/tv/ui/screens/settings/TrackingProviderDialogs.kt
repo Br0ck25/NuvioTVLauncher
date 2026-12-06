@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.mobileTap
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.animation.Crossfade
@@ -688,7 +689,7 @@ private fun TrackingBrandPrimaryButton(
     Button(
         onClick = onClick,
         enabled = enabled,
-        modifier = Modifier
+        modifier = Modifier.mobileTap(onClick = { if (enabled) onClick() }) // Fork: a finger tap in the mobile view
             .fillMaxWidth()
             .height(48.dp),
         colors = ButtonDefaults.colors(
@@ -741,7 +742,7 @@ private fun TrackingBrandFooterButton(
     Button(
         onClick = onClick,
         enabled = enabled,
-        modifier = modifier,
+        modifier = modifier.mobileTap(onClick = { if (enabled) onClick() }),
         colors = ButtonDefaults.colors(
             containerColor = Color.Transparent,
             focusedContainerColor = Color.White.copy(alpha = 0.18f),

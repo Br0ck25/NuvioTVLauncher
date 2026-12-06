@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.account
 
+import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.contentTextDirection
@@ -381,7 +382,7 @@ private fun SettingsActionButton(
 
     Card(
         onClick = onClick,
-        modifier = modifier
+        modifier = modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
             .fillMaxWidth()
             .onFocusChanged { isFocused = it.isFocused },
         colors = CardDefaults.colors(
@@ -467,7 +468,7 @@ private fun SignOutSettingsButton(
 ) {
     Card(
         onClick = onClick,
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier.mobileTap(onClick = { onClick() }).fillMaxWidth(),
         colors = CardDefaults.colors(
             containerColor = NuvioPrimitives.red600.copy(alpha = 0.12f),
             focusedContainerColor = NuvioPrimitives.red600.copy(alpha = 0.25f)

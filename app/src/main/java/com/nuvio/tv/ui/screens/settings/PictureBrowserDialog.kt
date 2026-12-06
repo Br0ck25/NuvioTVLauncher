@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.mobileTap
 import android.Manifest
 import android.content.ContentUris
 import android.content.Context
@@ -201,7 +202,7 @@ fun PictureBrowserDialog(
                 itemsIndexed(list, key = { _, uri -> uri.toString() }) { index, uri ->
                     Card(
                         onClick = { onPicked(uri) },
-                        modifier = Modifier
+                        modifier = Modifier.mobileTap(onClick = { onPicked(uri) }) // Fork: a finger tap in the mobile view
                             .fillMaxWidth()
                             .aspectRatio(16f / 9f)
                             .focusRequester(requesters[index])
