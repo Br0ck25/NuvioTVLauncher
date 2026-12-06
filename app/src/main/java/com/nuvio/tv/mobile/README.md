@@ -40,7 +40,8 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `ui/screens/account/InputField.kt` | focus sets editing so the cursor shows after a finger tap |
 | `ui/screens/addon/AddonManagerScreen.kt`, `ui/screens/plugin/PluginScreen.kt` | "Manage from phone" QR card renders nothing in mobile |
 | `MainActivity.kt` (second hook) | passes the active profile to `MobileScaffold` for the bar avatar |
-| `ui/screens/settings/SettingsScreen.kt` | `isHorizonStyle` is also true on a phone: tab rail on top, content below |
+| `ui/screens/settings/SettingsDesignSystem.kt` (`SettingsWorkspaceSurface`) | no rounded frame on the phone; `SettingsScreen` outer padding is zero there |
+| `ui/screens/settings/SettingsScreen.kt` | Horizon (top-tab) style on the phone, plus: the phone shows a grouped section list first (`MobileSettingsList.kt`), the opened section gets a back header (`MobileSettingsHeader`), the tab rail is zero height, and a search hit opens its section |
 
 ## Checking the hooks
 
