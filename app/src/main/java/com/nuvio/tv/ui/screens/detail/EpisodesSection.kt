@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.mobile.mobileTap
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.BorderStroke
@@ -350,6 +351,7 @@ private fun SeasonTab(
                 }
             },
             modifier = Modifier
+                .mobileTap(onClick = { onClick(season) }, onLongPress = { onLongPress(season) }) // Fork: a finger tap in the mobile view
                 .focusRequester(focusRequester)
                 .focusProperties {
                     canFocus = isFocusEnabled
