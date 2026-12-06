@@ -57,6 +57,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /**
@@ -175,8 +176,11 @@ internal fun rememberHomeSportsState(): HomeSportsState {
             day = java.util.Calendar.getInstance().get(java.util.Calendar.DAY_OF_YEAR)
         }
     }
-    val games = remember(on, events, follows, dismissed, day) {
-        if (!on || follows.teams.isEmpty()) emptyList() else pickHomeGames(events, follows, dismissed)
+    // Sports' Hide Scores (watching later) leaves only games still to come. Score Delay is already in repo.events.
+    val hideScores by remember { repo.settings.map { it.hideScores } }.collectAsStateWithLifecycle(false)
+    val games = remember(on, events, follows, dismissed, day, hideScores) {
+        if (!on || follows.teams.isEmpty()) emptyList()
+        else pickHomeGames(if (hideScores) events.filter { it.state == GameState.PRE } else events, follows, dismissed)
     }
 
     // Several live games take turns.
