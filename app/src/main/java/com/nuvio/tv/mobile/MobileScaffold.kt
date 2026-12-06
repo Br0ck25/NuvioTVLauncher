@@ -48,6 +48,15 @@ fun MobileScaffold(
     hideBuiltInHeaders: Boolean,
     onSelect: (DrawerItem) -> Unit,
 ) {
+    // The mobile view hides the Apps row; tell Home to re-read it when this view comes and goes (rotation).
+    androidx.compose.runtime.DisposableEffect(Unit) {
+        MobileMode.scaffoldShown = true
+        com.nuvio.tv.core.apps.AppsRowVisibility.refresh()
+        onDispose {
+            MobileMode.scaffoldShown = false
+            com.nuvio.tv.core.apps.AppsRowVisibility.refresh()
+        }
+    }
     Column(Modifier.fillMaxSize()) {
         // Search draws its field at the very top; keep it below the status bar (Home draws behind it on purpose).
         val insets = if (currentRoute == com.nuvio.tv.ui.navigation.Screen.Search.route) Modifier.statusBarsPadding() else Modifier

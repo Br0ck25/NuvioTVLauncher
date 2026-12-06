@@ -48,7 +48,7 @@ fun BoxScope.LauncherHomeOverlays(
         }
     }
 
-    if (!showHomeLoader) {
+    if (!showHomeLoader && !com.nuvio.tv.mobile.rememberIsMobileView()) { // Fork: no top bar in the mobile view
         HomeTopBarHeader(
             onNotificationsClick = { showNotificationsDrawer = true },
             onSettingsClick = { settingsDrawerInApps = false; showSettingsDrawer = true },

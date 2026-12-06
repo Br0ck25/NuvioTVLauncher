@@ -1,6 +1,8 @@
 package com.nuvio.tv.mobile
 
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
@@ -28,3 +30,8 @@ fun Modifier.mobileTap(onClick: () -> Unit, onLongPress: (() -> Unit)? = null): 
         detectTapGestures(onTap = { latest.value() }, onLongPress = { latestLong.value?.invoke() })
     }
 }
+
+/** A row that does not fit the narrow screen scrolls sideways (the TV row just runs off the edge). */
+@Composable
+fun Modifier.mobileScrollX(): Modifier =
+    if (rememberIsMobileView()) horizontalScroll(rememberScrollState()) else this

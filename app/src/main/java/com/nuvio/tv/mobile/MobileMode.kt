@@ -12,6 +12,10 @@ import androidx.compose.ui.platform.LocalConfiguration
  * Hooks into other files are listed in README.md.
  */
 object MobileMode {
+    /** True while the mobile scaffold is on screen. Code outside Compose asks this (a context can lag a rotation). */
+    @Volatile
+    var scaffoldShown: Boolean = false
+
     /** The screen is taller than it is wide: show the mobile view. */
     fun isMobileView(c: Context): Boolean = c.resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT
 }

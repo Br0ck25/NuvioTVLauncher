@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.account
 
+import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import android.content.Intent
@@ -380,7 +381,8 @@ private fun AuthQrLoginPane(
                 Button(
                     onClick = onRefreshOrSignOut,
                     enabled = !uiState.isLoading,
-                    modifier = if (focusMainAction) Modifier.focusRequester(initialFocusRequester) else Modifier,
+                    modifier = (if (focusMainAction) Modifier.focusRequester(initialFocusRequester) else Modifier)
+                        .mobileTap(onClick = { if (!uiState.isLoading) onRefreshOrSignOut() }), // Fork: a finger tap in the mobile view
                     colors = ButtonDefaults.colors(
                         containerColor = AuthSecondaryButtonBackground,
                         focusedContainerColor = Color.White,
@@ -406,11 +408,11 @@ private fun AuthQrLoginPane(
             }
             Button(
                 onClick = onBackOrContinue,
-                modifier = if (!focusEmail && !focusMainAction) {
+                modifier = (if (!focusEmail && !focusMainAction) {
                     Modifier.focusRequester(initialFocusRequester)
                 } else {
                     Modifier
-                },
+                }).mobileTap(onBackOrContinue), // Fork: a finger tap in the mobile view
                 colors = ButtonDefaults.colors(
                     containerColor = AuthSecondaryButtonBackground,
                     focusedContainerColor = Color.White,
@@ -475,7 +477,7 @@ private fun AuthEmailLoginForm(
         Button(
             onClick = submit,
             enabled = canSignIn,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().mobileTap(onClick = { if (canSignIn) submit() }), // Fork: a finger tap in the mobile view
             colors = ButtonDefaults.colors(
                 containerColor = Color.White,
                 focusedContainerColor = Color.White,

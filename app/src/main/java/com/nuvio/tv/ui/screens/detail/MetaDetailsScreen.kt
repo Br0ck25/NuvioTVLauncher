@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.mobile.mobileScrollX
+import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.components.LocalPlaybackAvailability
 import com.nuvio.tv.ui.navigation.LocalDetailChildClosedEpoch
 import com.nuvio.tv.ui.navigation.LocalDetailChildOverlayVisible
@@ -3557,6 +3559,7 @@ private fun PeopleSectionTabs(
         }
 
         Row(
+            modifier = Modifier.mobileScrollX(), // Fork: scrolls sideways in the mobile view
             verticalAlignment = Alignment.CenterVertically,
         ) {
             renderTabs(tabs)
@@ -3587,6 +3590,7 @@ private fun PeopleSectionTabButton(
     Card(
         onClick = onFocused,
         modifier = Modifier
+            .mobileTap(onFocused) // Fork: a finger tap on a tab
             .focusRequester(focusRequester)
             .focusProperties {
                 this.canFocus = canFocus
