@@ -1,13 +1,13 @@
 # CLAUDE.md
 
-**Nuvio TV Launcher**: a fork of Nuvio One (Android TV, Compose) with a launcher layer on top. The `mobile` branch adds a **vertical, touch-first phone UI** that shares the fork's data layer. The owner is not a coder: run every command, test and commit yourself, and explain plainly.
+**Nuvio TV Launcher**: a fork of Nuvio One (Android TV, Compose) with a launcher layer on top. The `mobile` branch makes the same app work well on a **phone: upright, by touch**. There is one UI, not a second app (see "Phone approach"). The owner is not a coder: run every command, test and commit yourself, and explain plainly.
 
 ## Hard rules
 1. **Merge-friendly first.** Read `LAUNCHER_RULES.md` before touching any file. Our code goes in new files; Nuvio One files get one-line hooks, each listed in `LAUNCHER_TOUCHPOINTS.md`. A hook that grows past about 30 added lines moves out into our own file.
-2. **Mobile code lives in `com.nuvio.tv.mobile` (`app/src/main/java/com/nuvio/tv/mobile/`).** The TV UI is not edited for mobile. Share logic by calling the existing repositories, ViewModels and `domain/` models, never by copying them.
-3. **Reuse before writing.** Before a new class, search `domain/repository`, `data/`, `core/` and the existing ViewModels. If a TV ViewModel is tied to focus or D-pad state, write a small mobile ViewModel over the same repositories rather than adding fields to the TV one.
-4. **Touch and vertical.** Portrait is the default. Touch targets are at least 48dp. No D-pad or focus-ring assumptions. Plain Material 3 (`androidx.compose.material3`) in the mobile package; the TV Material library (`androidx.tv`) is for TV screens only. Use `NuvioTheme` so colours and fonts match the TV app.
-5. **Resources.** Mobile strings go in `res/values/strings_mobile.xml` (never `strings.xml`). Other resources use a `mobile_` prefix. Manifest entries go in `app/src/launcher/AndroidManifest.xml`, Gradle values in `app/launcher.gradle`.
+2. **One UI, adapted at the edges.** This is how MyListsTV does it: no `MobileActivity`, no parallel screens. `launcher/LauncherPhone.kt` has `LauncherPhone.isPhone(ctx)`, `isPortrait(ctx)` and `rememberIsPhone()`; a screen asks them and changes one thing (bottom bar instead of side menu, fewer grid columns, smaller margins, no hero, touch gestures). TV behaviour must stay exactly as it is when `isPhone` is false.
+3. **Reuse before writing.** The phone-specific code goes in our own files; a Nuvio One file gets a one-line hook (or a short `if (isPhone)` branch) that calls into it, listed in `LAUNCHER_TOUCHPOINTS.md`. If a hook would pass about 30 lines, move the code out.
+4. **Touch and vertical.** Touch targets are at least 48dp (the bottom bar's are 56dp). Screens must work upright and sideways. Clicks must work by touch; check long-press and focus-only interactions on a phone and give each a touch way in.
+5. **Resources.** Phone strings go in `res/values/strings_launcher.xml`; other resources use the `launcher_` prefix. Manifest entries go in `app/src/launcher/AndroidManifest.xml`, Gradle values in `app/launcher.gradle`.
 6. **Keep the APK lean.** No new library when the platform or an existing dependency does the job. No analytics or tracking; no network call that Nuvio One does not already make.
 7. **Never commit** secrets, keystores or `local.properties`.
 8. **Ask only about product decisions** (what a screen shows, what to cut). Decide technical choices yourself and say what you chose.
@@ -18,17 +18,19 @@
 3. **Surgical changes.** Every changed line traces back to the request. Don't reformat, reorder or "improve" nearby code. Mention unrelated dead code instead of deleting it. Remove only what your own change made unused.
 4. **Goal-driven.** Turn each task into a check you can run (a unit test, a build, a screenshot). Never skip or loosen a test to get green. If a check could not be run (for example no Android SDK in the session), say so instead of implying it passed.
 
-## Mobile plan (small steps, one commit each)
-1. Shell: `MobileActivity`, portrait lock, bottom navigation (Home, Search, Library, Settings). **Done as a scaffold; screens are placeholders.**
-2. Home: vertical list of catalog rows (poster cards, swipe sideways) from `CatalogRepository`.
-3. Details and stream picker, tap to play.
-4. Player: portrait/landscape, tap controls, pinch/double-tap seek, rotate-to-fullscreen.
-5. Search, Library, Continue Watching.
-6. Settings: addons, account sign-in (QR/phone sign-in is not needed on a phone), playback.
-7. Decide how phones get the build: separate product flavor or same APK. Today the mobile entry is a second launcher icon in the same APK, labelled "Nuvio Mobile (preview)".
+## Phone approach and plan (small steps, one commit each)
+Same app, same activities. On a phone (not a TV, no Leanback), a screen adapts at the edges:
+1. **Navigation:** the side menu becomes a bottom bar (`LauncherPhoneScaffold`, hooked in `MainActivity`). **Done, not yet run on a phone.**
+2. **Home:** smaller hero and margins, rows sized for a narrow screen, edge-to-edge insets.
+3. **Grids and lists** (Library, Search, Discover, details): column counts and card sizes by width.
+4. **Details and stream picker:** taller hero, text sized for a phone, no D-pad-only controls.
+5. **Player:** tap to show controls, double-tap to seek, swipe for brightness and volume, landscape on play (MyListsTV's `PlayerTouch.kt` is the model).
+6. **Settings:** pages and dialogs usable by touch; no TV-only setup steps.
+7. **Dialogs and menus:** touch-sized, reachable without a remote (long-press menus get a tap way in).
+Later, if the APK size matters on phones: a separate product flavor.
 
-## Not for mobile (cut unless the owner asks)
-Launcher features: Home button takeover, accessibility service, ADB setup, Button Mapper, Apps row, side-menu app menu. They stay TV-only.
+## Not for phones (skip when `isPhone`, unless the owner asks)
+Launcher features: Home button takeover, accessibility service, ADB setup, Button Mapper, Apps row, side-menu app menu, the first-run launcher setup. They stay TV-only.
 
 ## Build
 - Needs the Android SDK and JDK 17: `./gradlew :app:assembleFullDebug` (check `app/build.gradle.kts` for the exact variant names).

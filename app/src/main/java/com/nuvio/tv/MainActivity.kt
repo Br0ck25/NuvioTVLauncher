@@ -1489,7 +1489,19 @@ open class MainActivity : ComponentActivity() {
                                 val floatingPillShowsProfile by remember(activeProfileId) {
                                     layoutPreferenceDataStore.floatingPillShowsProfile
                                 }.collectAsState(initial = false)
-                                if (modernSidebarEnabled) {
+                                if (com.nuvio.tv.launcher.rememberIsPhone()) {
+                                    // Fork: phone: the pages go in a bottom bar (launcher/LauncherPhone.kt).
+                                    com.nuvio.tv.launcher.LauncherPhoneScaffold(
+                                        navController = navController,
+                                        startDestination = startDestination,
+                                        currentRoute = currentRoute,
+                                        rootRoutes = rootRoutes,
+                                        drawerItems = drawerItems,
+                                        selectedDrawerRoute = selectedDrawerRoute,
+                                        hideBuiltInHeaders = hideBuiltInHeadersForFloatingPill,
+                                        onSelect = { optimisticRoute = it.route; navigateToDrawerRoute(navController, currentRoute, it.route) }
+                                    )
+                                } else if (modernSidebarEnabled) {
                                     ModernSidebarScaffold(
                                         floatingPillShowsProfile = floatingPillShowsProfile,
                                         longPressBackHeld = longPressBackHeld,

@@ -77,10 +77,12 @@ Branding: the app icons (all colour variants), logo, wordmark, TV banner and the
 - Per-profile YouTube, Music and Spotify sign-ins, and the Google Drive sign-in changes and logging (Nuvio One's versions kept).
 - Docs, and `sync-upstream.yml` (still follows Nuvio One's `main`; to be repointed at release tags).
 
-## Mobile (branch `mobile`, all new files)
+## Phone support (branch `mobile`)
+
+One UI for TV and phone; see CLAUDE.md, "Phone approach and plan".
 
 | What | Where |
 |---|---|
-| Phone UI: portrait, touch, bottom navigation | `com/nuvio/tv/mobile/*`, `res/values/strings_mobile.xml` |
-| Manifest entry (`MobileActivity`, second launcher icon for now) | `app/src/launcher/AndroidManifest.xml` |
+| Phone check, bottom-bar scaffold | `launcher/LauncherPhone.kt` (new) |
+| Hook: on a phone `MainActivity` shows `LauncherPhoneScaffold` instead of the side menu (one `if` branch, `Fork:`) | `MainActivity.kt` |
 | Rules for this work | `CLAUDE.md` (force-added: `.gitignore` lists it) |
