@@ -34,6 +34,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
@@ -231,6 +232,7 @@ private fun DrawerOption(
                 focused = it.isFocused
                 onFocusChange(it.isFocused)
             }
+            .drawBehind { if (focused) drawFocusHalo() }
             .clip(RoundedCornerShape(6.dp))
             .background(
                 if (focused) Color.White.copy(alpha = 0.32f) else Color.Transparent,

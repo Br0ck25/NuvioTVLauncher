@@ -1187,6 +1187,8 @@ internal fun GlassChip(
                 onFocusChange?.invoke(it.isFocused)
             }
             .height(GlassChipHeight)
+            // The same glow as the posters and the mood row, drawn outside the chip.
+            .drawBehind { if (focused) drawFocusHalo() }
             .clip(GlassShape)
             .background(Color.White.copy(alpha = fill), GlassShape)
             .border(edgeWidth, Color.White.copy(alpha = edgeAlpha), GlassShape)
@@ -1320,6 +1322,7 @@ private fun TypeOption(
                 focused = it.isFocused
                 onFocusChange(it.isFocused)
             }
+            .drawBehind { if (focused) drawFocusHalo() }
             .clip(RoundedCornerShape(6.dp))
             .background(
                 if (focused) Color.White.copy(alpha = 0.3f) else Color.Transparent,
