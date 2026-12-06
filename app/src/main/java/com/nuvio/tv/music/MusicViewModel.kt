@@ -156,6 +156,7 @@ data class MusicAccountLibraryState(
     val loading: Boolean = false,
     val liked: List<Song> = emptyList(),
     val playlists: List<MusicAccountPlaylist> = emptyList(),
+    val artists: List<MusicAccountArtist> = emptyList(),
     val error: String? = null
 )
 
@@ -466,7 +467,8 @@ class MusicViewModel @Inject constructor(
                                 signedIn = true,
                                 loading = false,
                                 liked = library.liked,
-                                playlists = library.playlists
+                                playlists = library.playlists,
+                                artists = library.artists
                             )
                         )
                     }

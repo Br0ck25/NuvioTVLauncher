@@ -67,6 +67,8 @@ class LiveTvSession @Inject constructor(repository: LiveTvRepository, prefs: Liv
     /** Overlay mode off: Left in full screen returns to the guide with the groups open. */
     var openGroupsOnReturn = false
     val collapsedPlaylists = MutableStateFlow<Set<String>>(emptySet())
+    /** The playlist picked in the playlist column; null = All playlists. */
+    val selectedPlaylistId = MutableStateFlow<String?>(null)
     /** The saved folded playlists have been loaded into [collapsedPlaylists]. */
     var collapsedLoaded = false
     /** Sleep timer: when playback stops (null = off). Kept while the app is open. */
@@ -702,8 +704,10 @@ class LiveTvViewModel @Inject constructor(
      */
     fun playRecording(recordingId: String, fromStart: Boolean, poster: String? = null): Boolean {
         val rec = recorder.recordings.value.firstOrNull { it.id == recordingId } ?: return false
-        val file = recorder.playlistFile(rec)
-        if (!file.isFile) return false
+        val file = recorder.mediaFile(rec)
+        // A recording on a share keeps nothing here: its media is read from the share, so only a
+        // local recording can be checked for the file.
+        if (!rec.smb && !file.isFile) return false
         val ctx = recorder.appContext
         val cid = com.nuvio.tv.livetv.record.RecordingResume.contentIdFor(rec.id)
         val resume = if (fromStart) 0L else com.nuvio.tv.livetv.record.RecordingResume.load(ctx, cid)?.first ?: 0L
@@ -724,7 +728,7 @@ class LiveTvViewModel @Inject constructor(
         _catchup.value = CatchupSession(channel, program, 0L, recordingId = rec.id, recordingPoster = poster)
         _recordingEnded.value = null
         recordingSavedAt = 0L
-        playback.playSavedRecording(channel, file, rec.title, rec.id, resume)
+        playback.playSavedRecording(channel, file, rec.title, rec.id, resume, if (rec.smb) recorder.playUrl(rec) else null)
         return true
     }
 
@@ -1009,7 +1013,7 @@ class LiveTvViewModel @Inject constructor(
         }
         val rec = recorder.activeFor(channel.key) ?: return false
         if (playback.playingChannel?.key != channel.key) preview(channel)
-        playback.playFromRecording(recorder.playlistFile(rec), fromStart = true)
+        playback.playFromRecording(recorder.mediaFile(rec), fromStart = true, url = if (rec.smb) recorder.playUrl(rec) else null)
         return true
     }
 
@@ -1590,6 +1594,14 @@ class LiveTvViewModel @Inject constructor(
 
     /** Playlists folded away in the group list (saved, so they stay folded next time). */
     val collapsedPlaylists = session.collapsedPlaylists
+
+    /** The playlist picked in the guide's playlist column; null = All playlists. */
+    val selectedPlaylistId = session.selectedPlaylistId
+
+    /** Show only [id]'s groups in the guide; null shows every playlist. */
+    fun selectPlaylist(id: String?) {
+        session.selectedPlaylistId.value = id
+    }
 
     fun togglePlaylistCollapsed(id: String) {
         val cur = session.collapsedPlaylists.value

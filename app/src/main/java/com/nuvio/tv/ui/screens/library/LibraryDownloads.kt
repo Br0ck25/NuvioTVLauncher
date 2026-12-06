@@ -5,6 +5,7 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import android.view.KeyEvent as AndroidKeyEvent
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -15,14 +16,18 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -30,6 +35,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.tv.material3.Card
+import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
@@ -38,6 +45,7 @@ import coil3.request.crossfade
 import com.nuvio.tv.R
 import com.nuvio.tv.core.downloads.VodDownloads
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.rememberLongPressKeyTracker
 import java.io.File
 
 /**
@@ -79,16 +87,57 @@ internal fun LibraryDownloadsHeader(count: Int, activeCount: Int = 0) {
  */
 @Composable
 internal fun LibraryDownloadCard(
-    item: VodDownloads.Item,
+    card: VodDownloads.State.Card,
     onClick: () -> Unit,
     onLongClick: (() -> Unit)? = null,
     focusModifier: Modifier = Modifier
 ) {
-    val posterModel = downloadPosterModel(item)
-    val saving = item.status == VodDownloads.Status.DOWNLOADING
+    val posterModel = downloadPosterModel(card)
+    val saving = card.downloading.firstOrNull()
+    var longPressTriggered by remember { mutableStateOf(false) }
+    val longPressKeyTracker = rememberLongPressKeyTracker()
+    // Focus rings and scales the poster alone, so the title and episode line under it stay still —
+    // they are the caption, not the thing being selected.
     Column(
         modifier = focusModifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)
+    ) {
+    Card(
+        onClick = {
+            // A long press already ran its own action; do not also fire the plain click.
+            if (longPressTriggered) longPressTriggered = false else onClick()
+        },
+        modifier = Modifier.fillMaxWidth().onPreviewKeyEvent { event ->
+            val native = event.nativeKeyEvent
+            if (onLongClick == null) return@onPreviewKeyEvent false
+            if (native.action == AndroidKeyEvent.ACTION_DOWN &&
+                native.keyCode == AndroidKeyEvent.KEYCODE_MENU
+            ) {
+                longPressTriggered = true
+                onLongClick()
+                return@onPreviewKeyEvent true
+            }
+            if (longPressKeyTracker.handle(native, ::downloadIsSelectKey) {
+                    longPressTriggered = true
+                    onLongClick()
+                }
+            ) {
+                if (native.action == AndroidKeyEvent.ACTION_UP) longPressTriggered = false
+                return@onPreviewKeyEvent true
+            }
+            if (native.action == AndroidKeyEvent.ACTION_UP && longPressTriggered &&
+                (downloadIsSelectKey(native.keyCode) || native.keyCode == AndroidKeyEvent.KEYCODE_MENU)
+            ) {
+                longPressTriggered = false
+                return@onPreviewKeyEvent true
+            }
+            false
+        },
+        colors = CardDefaults.colors(
+            containerColor = Color.Transparent,
+            focusedContainerColor = Color.Transparent
+        ),
+        scale = CardDefaults.scale(focusedScale = 1.04f, pressedScale = 0.98f)
     ) {
         Box(
             modifier = Modifier
@@ -110,7 +159,7 @@ internal fun LibraryDownloadCard(
                 // No artwork: the title on its own, rather than an empty tile.
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Text(
-                        text = item.title,
+                        text = card.title,
                         style = MaterialTheme.typography.bodyMedium,
                         color = NuvioTheme.colors.TextSecondary,
                         textAlign = TextAlign.Center,
@@ -120,17 +169,74 @@ internal fun LibraryDownloadCard(
                     )
                 }
             }
-            if (saving) {
-                SavingOverlay(item)
+            if (saving != null) {
+                SavingOverlay(item = saving, showCount = card.isSeries)
+            } else if (card.isSeries && card.episodeCount > 1) {
+                EpisodeCountBadge(count = card.episodeCount)
             }
         }
+    }
         Text(
-            text = item.title,
+            text = card.title,
             style = MaterialTheme.typography.bodyMedium,
             color = NuvioTheme.colors.TextPrimary,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
+        // The sub-line says what the poster stands for: "3 episodes", or the episode's own name
+        // for a show with only one saved. A film has nothing to add here.
+        if (card.isSeries) {
+            Text(
+                text = if (card.episodeCount > 1) {
+                    stringResource(R.string.library_downloads_episode_count, card.episodeCount)
+                } else {
+                    card.items.first().episodeLabel()
+                },
+                style = MaterialTheme.typography.bodySmall,
+                color = NuvioTheme.colors.TextSecondary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+    }
+}
+
+/** The remote's "OK" keys, for the long-press tracker. */
+private fun downloadIsSelectKey(keyCode: Int): Boolean =
+    keyCode == AndroidKeyEvent.KEYCODE_DPAD_CENTER ||
+        keyCode == AndroidKeyEvent.KEYCODE_ENTER ||
+        keyCode == AndroidKeyEvent.KEYCODE_NUMPAD_ENTER
+
+/** "S1 E2", or the episode's own name when it has one, else nothing. */
+private fun VodDownloads.Item.episodeLabel(): String {
+    val number = episode ?: return episodeTitle.orEmpty()
+    val seasonPart = season?.let { "S$it " }.orEmpty()
+    return episodeTitle?.takeIf { it.isNotBlank() }?.let { "$seasonPart" + "E$number · $it" }
+        ?: "$seasonPart" + "E$number"
+}
+
+/** A corner mark telling how many episodes a show's poster is holding. */
+@Composable
+private fun EpisodeCountBadge(count: Int) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(NuvioTheme.spacing.sm),
+        contentAlignment = Alignment.TopEnd
+    ) {
+        Box(
+            modifier = Modifier
+                .clip(RoundedCornerShape(6.dp))
+                .background(Color.Black.copy(alpha = 0.72f))
+                .padding(horizontal = 8.dp, vertical = 3.dp)
+        ) {
+            Text(
+                text = stringResource(R.string.library_downloads_episode_count, count),
+                style = MaterialTheme.typography.labelSmall,
+                fontWeight = FontWeight.SemiBold,
+                color = Color.White
+            )
+        }
     }
 }
 
@@ -142,7 +248,7 @@ internal fun LibraryDownloadCard(
  * percentage and only the ring moves.
  */
 @Composable
-private fun SavingOverlay(item: VodDownloads.Item) {
+private fun SavingOverlay(item: VodDownloads.Item, showCount: Boolean) {
     val total = item.totalBytes?.takeIf { it > 0L }
     val fraction = total?.let { (item.bytesDownloaded.toFloat() / it.toFloat()).coerceIn(0f, 1f) }
     Box(
@@ -163,6 +269,16 @@ private fun SavingOverlay(item: VodDownloads.Item) {
                 fontWeight = FontWeight.SemiBold,
                 color = Color.White
             )
+            // For a show, say which episode is the one saving: the poster stands for all of them.
+            if (showCount) {
+                Text(
+                    text = item.episodeLabel(),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = Color.White.copy(alpha = 0.85f),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
         }
     }
 }
@@ -224,6 +340,6 @@ private fun DownloadProgressRing(fraction: Float?, modifier: Modifier = Modifier
 }
 
 /** The saved artwork if it is still there, else its URL, else nothing. */
-internal fun downloadPosterModel(item: VodDownloads.Item): Any? =
-    item.posterFile?.takeIf { runCatching { File(it).exists() }.getOrDefault(false) }
-        ?: item.poster?.takeIf { it.isNotBlank() }
+internal fun downloadPosterModel(card: VodDownloads.State.Card): Any? =
+    card.posterFile?.takeIf { runCatching { File(it).exists() }.getOrDefault(false) }
+        ?: card.poster?.takeIf { it.isNotBlank() }

@@ -418,6 +418,10 @@ private fun LiveTvGuideScreenBody(
     // The group list slides in from the left when you press Left, and slides away again when
     // you pick a group or go back to the channels, giving the guide the full width.
     var groupsOpen by remember { mutableStateOf(false) }
+    // The playlist column sits left of the groups. Left from a group opens it and moves the
+    // highlight into it; Right (or Back) folds it back to the groups.
+    var playlistsOpen by remember { mutableStateOf(false) }
+    var playlistFocusTick by remember { mutableIntStateOf(0) }
     var leftTapPending by remember { mutableStateOf(false) }
     // Up on the first channel: a tap wraps to the last, holding it goes to the ⚙ in the top bar.
     var upTopPending by remember { mutableStateOf(false) }
@@ -463,6 +467,7 @@ private fun LiveTvGuideScreenBody(
     val playlistNames by viewModel.playlistNames.collectAsStateWithLifecycle()
     val addonPlaylists by viewModel.addonPlaylists.collectAsStateWithLifecycle()
     val collapsedPlaylists by viewModel.collapsedPlaylists.collectAsStateWithLifecycle()
+    val selectedPlaylistId by viewModel.selectedPlaylistId.collectAsStateWithLifecycle()
     var savedMovedKey by remember { mutableStateOf<String?>(null) }
     var visibilityChannels by remember { mutableStateOf<List<LiveChannel>>(emptyList()) }
     var pendingHidden by remember { mutableStateOf<Set<String>>(emptySet()) }
@@ -478,6 +483,7 @@ private fun LiveTvGuideScreenBody(
     // A channel to move the cursor to once it's in the list (after a group switch, etc).
     var highlightKey by remember { mutableStateOf<String?>(null) }
     val groupsListState = rememberLazyListState()
+    val playlistListState = rememberLazyListState()
     var menuTarget by remember { mutableStateOf<MenuTarget?>(null) }
     var guideGearOpen by remember { mutableStateOf(false) }
     var guideFiltersOpen by remember { mutableStateOf(false) }
@@ -518,6 +524,33 @@ private fun LiveTvGuideScreenBody(
 
     // "Unassigned channels" (from the Assign EPG panel): only channels with no guide data.
     var epgUnassignedOnly by remember { mutableStateOf(false) }
+    // The playlists the column offers: those with a group of their own, named.
+    val playlistChoices = remember(ui.groups, playlistNames) {
+        ui.groups.mapNotNull { it.sourceId }.distinct()
+            .map { id -> id to (playlistNames[id] ?: id) }
+            .filter { it.second.isNotBlank() }
+            .sortedBy { it.second.lowercase() }
+    }
+    // A picked playlist narrows the groups to its own (Favorites and Recently watched stay global).
+    val guideGroups = remember(ui.groups, selectedPlaylistId, ui.allVisibleChannels) {
+        if (selectedPlaylistId == null) ui.groups
+        else {
+            val scopedCount = ui.allVisibleChannels.count { c -> c.sourceId == selectedPlaylistId }
+            ui.groups
+                .filter { g -> g.sourceId == null || g.sourceId == selectedPlaylistId }
+                .map { g -> if (g.id == ChannelGroup.ALL) g.copy(count = scopedCount) else g }
+        }
+    }
+    // A playlist can be removed while it is the one picked: fall back to All playlists.
+    LaunchedEffect(playlistChoices, selectedPlaylistId) {
+        if (selectedPlaylistId != null && playlistChoices.none { it.first == selectedPlaylistId }) {
+            viewModel.selectPlaylist(null)
+        }
+    }
+    // The playlist column lives beside the groups: no groups on screen, no playlist column.
+    LaunchedEffect(groupsOpen) {
+        if (!groupsOpen) playlistsOpen = false
+    }
     val channels = when {
         visibilityMode -> visibilityChannels
         favoritesMode -> favoritesChannels
@@ -526,6 +559,16 @@ private fun LiveTvGuideScreenBody(
         savedOrder != null -> savedOrder!!
         epgUnassignedOnly -> ui.channels.filter { programs[it.key].isNullOrEmpty() }
         else -> ui.channels
+    }.let { list ->
+        // A picked playlist scopes All channels and Search. Favorites and Recently watched
+        // deliberately keep pulling from every playlist.
+        if (selectedPlaylistId != null && !visibilityMode && !favoritesMode && !reorderActive &&
+            !copyPickMode && savedOrder == null && ui.selectedGroupId in setOf(ChannelGroup.ALL, ChannelGroup.SEARCH)
+        ) {
+            list.filter { it.sourceId == selectedPlaylistId }
+        } else {
+            list
+        }
     }
     fun finishChannelVisibility() {
         val all = visibilityChannels
@@ -672,7 +715,7 @@ private fun LiveTvGuideScreenBody(
             // somewhere else: on a second playlist the group was never scrolled into view, and
             // Left from the channels (or from full screen) couldn't reach the groups at all.
             val idx = groupListIndex(
-                ui.groups, ui.selectedGroupId, settings.groupPlaylistHeadings, viewModel.collapsedPlaylists.value
+                ui.groups, ui.selectedGroupId, false, viewModel.collapsedPlaylists.value
             ).coerceAtLeast(0)
             // Only a tile that is wholly on screen is left where it is: one that is partly cut off
             // would be scrolled into view by a fraction of a row, out of line with the channels.
@@ -689,6 +732,20 @@ private fun LiveTvGuideScreenBody(
                 runCatching { groupsListState.scrollToItem((idx - 3).coerceAtLeast(0)) }
             }
         }
+    }
+
+    /** Left from the groups: open the playlist column beside them and move the highlight into it. */
+    fun focusPlaylists() {
+        groupsOpen = true
+        playlistsOpen = true
+        playlistFocusTick++
+    }
+
+    /** Right/Back from the playlist column: fold it and put the highlight back on the groups. */
+    fun closePlaylists() {
+        if (!playlistsOpen) return
+        playlistsOpen = false
+        focusGroups()
     }
 
     // The group tiles line up with the channel rows because both lists only ever move a whole
@@ -852,6 +909,8 @@ private fun LiveTvGuideScreenBody(
     }
     BackHandler(enabled = !sidebarExpanded) {
         when {
+            // The playlist column is open: Back folds it and returns to the groups.
+            playlistsOpen -> closePlaylists()
             column == GuideColumn.PROGRAM -> {
                 column = GuideColumn.CHANNEL
                 windowStart = floorSlot(now)
@@ -1283,6 +1342,57 @@ private fun LiveTvGuideScreenBody(
                     animationSpec = androidx.compose.animation.core.tween(220),
                     label = "groupsWidth"
                 )
+                // The playlist column sits left of the groups: as wide as its longest name needs,
+                // up to the same full width as the groups.
+                val allPlaylistsLabel = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_guide_all_playlists)
+                val playlistsFullWidth = 190.dp * guideScale(settings).coerceAtLeast(1f)
+                val playlistsTextMeasurer = androidx.compose.ui.text.rememberTextMeasurer()
+                val playlistsDensity = androidx.compose.ui.platform.LocalDensity.current
+                val playlistsFitWidth = remember(playlistChoices, playlistsFullWidth, allPlaylistsLabel) {
+                    val fontSize = (14f * guideScale(settings)).sp
+                    val longest = (playlistChoices.map { it.second } + allPlaylistsLabel)
+                        .maxOfOrNull { t ->
+                            playlistsTextMeasurer.measure(
+                                text = t,
+                                style = androidx.compose.ui.text.TextStyle(fontSize = fontSize, fontWeight = FontWeight.SemiBold),
+                                maxLines = 1
+                            ).size.width
+                        } ?: 0
+                    // Left gap 12 + right gap 10 + a check mark (about 20) and a little slack.
+                    val extra = 12.dp + 10.dp + 20.dp + 8.dp
+                    with(playlistsDensity) { longest.toDp() } + extra
+                }.coerceIn(minOf(140.dp, playlistsFullWidth), playlistsFullWidth)
+                val playlistsWidth by androidx.compose.animation.core.animateDpAsState(
+                    targetValue = if (playlistsOpen) playlistsFitWidth else 0.dp,
+                    animationSpec = androidx.compose.animation.core.tween(220),
+                    label = "playlistsWidth"
+                )
+                if (playlistsWidth > 1.dp) androidx.compose.runtime.CompositionLocalProvider(LocalGuideScale provides guideScale(settings)) { PlaylistColumn(
+                    width = playlistsWidth,
+                    tileHeight = guideRowHeight(settings) - 4.dp,
+                    playlists = playlistChoices,
+                    selectedPlaylistId = selectedPlaylistId,
+                    listState = playlistListState,
+                    focusTick = playlistFocusTick,
+                    onSelect = { id ->
+                        viewModel.selectPlaylist(id)
+                        column = GuideColumn.CHANNEL
+                        // The group on screen may belong to another playlist: land on All channels
+                        // (or the first group) of the playlist just picked.
+                        val next = if (id == null) ui.groups
+                        else ui.groups.filter { g -> g.sourceId == null || g.sourceId == id }
+                        val target = next.firstOrNull { it.id == ui.selectedGroupId }
+                            ?: next.firstOrNull { g -> id != null && g.sourceId == id && !g.locked }
+                            ?: next.firstOrNull { it.id == ChannelGroup.ALL }
+                            ?: next.firstOrNull { it.id != ChannelGroup.SEARCH && !it.locked }
+                        if (target != null && target.id != ui.selectedGroupId) {
+                            viewModel.selectGroup(target.id)
+                            row = 0
+                            resetToNow()
+                        }
+                    },
+                    onClose = { closePlaylists() }
+                ) }
                 if (groupsWidth > 1.dp) androidx.compose.runtime.CompositionLocalProvider(LocalGuideScale provides guideScale(settings)) { GroupColumn(
                     width = groupsWidth,
                     // A channel row's height minus its 2dp above and below.
@@ -1292,7 +1402,7 @@ private fun LiveTvGuideScreenBody(
                         groupReorderMode -> ui.groups.filter { it.special } + groupWorking.map { g ->
                             if (g.id in groupTicked) g.copy(title = "✓  " + g.title) else g
                         }
-                        else -> ui.groups
+                        else -> guideGroups
                     },
                     hiddenPending = if (groupVisibilityList != null) groupHiddenPending else null,
                     onToggleGroupVisible = { id ->
@@ -1302,7 +1412,10 @@ private fun LiveTvGuideScreenBody(
                     onShowAllGroups = { groupHiddenPending = emptySet() },
                     onVisibilityDone = ::finishGroupVisibility,
                     playlistNames = playlistNames,
-                    showPlaylistHeadings = settings.groupPlaylistHeadings,
+                    // The playlist column replaces the playlist headings in the group list.
+                    showPlaylistHeadings = false,
+                    playlistsAvailable = playlistChoices.size > 1,
+                    onLeft = { focusPlaylists() },
                     collapsed = collapsedPlaylists,
                     onToggleCollapse = { viewModel.togglePlaylistCollapsed(it) },
                     menuPlaylists = playlistNames.keys,
@@ -3484,6 +3597,9 @@ private fun GroupColumn(
     onSelect: (ChannelGroup) -> Unit,
     onGroupMenu: (ChannelGroup) -> Unit,
     onRight: () -> Unit,
+    /** Left at the top of the list opens the playlist column (when there is more than one playlist). */
+    playlistsAvailable: Boolean = false,
+    onLeft: () -> Unit = {},
     /** Lets the info bar's buttons send Down to the Search button. */
     searchFocusRequester: FocusRequester? = null,
     playlistNames: Map<String, String> = emptyMap(),
@@ -3627,7 +3743,14 @@ private fun GroupColumn(
                     return@onPreviewKeyEvent e.key == Key.Back || e.key == Key.DirectionLeft || e.key == Key.DirectionRight ||
                         (reorderingId != null && (e.key == Key.DirectionUp || e.key == Key.DirectionDown))
                 }
-                if (e.type == KeyEventType.KeyDown && e.key == Key.DirectionRight) {
+                // Left at the top of the list (Search, or the first group) opens the playlist column.
+                // Lower down, Left is left to the list's own jump back up to the top.
+                if (e.type == KeyEventType.KeyDown && e.key == Key.DirectionLeft && playlistsAvailable &&
+                    (searchFocused || (!hasSearch && focusedKey == rowKeys.firstOrNull()))
+                ) {
+                    if (e.nativeKeyEvent.repeatCount == 0) onLeft()
+                    true
+                } else if (e.type == KeyEventType.KeyDown && e.key == Key.DirectionRight) {
                     onRight(); true
                 } else if (e.type == KeyEventType.KeyDown && (e.key == Key.DirectionUp || e.key == Key.DirectionDown)) {
                     stepGroup(e)
@@ -5001,6 +5124,150 @@ private fun guideScale(s: LiveTvSettings): Float = when (s.effectiveGuideSize) {
     "LARGE" -> 1.2f
     "XLARGE" -> 1.4f
     else -> 1f
+}
+
+/**
+ * The playlist column, left of the groups: "All playlists" then one tile per playlist.
+ * Picking a row narrows the groups beside it; Favorites and Recently watched stay global.
+ */
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
+@Composable
+private fun PlaylistColumn(
+    width: Dp,
+    tileHeight: Dp,
+    playlists: List<Pair<String, String>>,
+    selectedPlaylistId: String?,
+    listState: androidx.compose.foundation.lazy.LazyListState,
+    focusTick: Int,
+    onSelect: (String?) -> Unit,
+    onClose: () -> Unit
+) {
+    val requesters = remember { HashMap<String, FocusRequester>() }
+    fun requesterFor(key: String): FocusRequester = requesters.getOrPut(key) { FocusRequester() }
+    val keys = remember(playlists) { listOf("all") + playlists.map { it.first } }
+    // A playlist that has gone selects nothing; All playlists is the fallback.
+    val selectedKey = selectedPlaylistId?.takeIf { id -> playlists.any { it.first == id } } ?: "all"
+    // Left from the groups brings the highlight here: scroll the picked row in, then focus it.
+    // Keyed on the open/focus request only, so picking another playlist does not yank the list
+    // back to the top while the highlight is already there.
+    LaunchedEffect(focusTick) {
+        if (focusTick <= 0) return@LaunchedEffect
+        runCatching { listState.scrollToItem(keys.indexOf(selectedKey).coerceAtLeast(0)) }
+        for (attempt in 0 until 6) {
+            if (runCatching { requesterFor(selectedKey).requestFocus() }.isSuccess) break
+            delay(30)
+        }
+    }
+    Column(
+        modifier = Modifier
+            .fillMaxHeight()
+            .width(width)
+            .padding(end = 8.dp, bottom = 12.dp)
+            .onPreviewKeyEvent { e ->
+                when {
+                    // Right returns to the groups. Left is left alone, so at the column's edge the
+                    // hidden host menu opens. Back folds the column.
+                    e.type == KeyEventType.KeyDown && e.key == Key.DirectionRight -> { onClose(); true }
+                    e.type == KeyEventType.KeyDown && e.key == Key.Back -> { onClose(); true }
+                    else -> false
+                }
+            }
+    ) {
+        LiveText(
+            androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_guide_playlists_section),
+            color = NuvioTheme.colors.TextTertiary,
+            size = gsp(11f),
+            weight = FontWeight.Bold,
+            modifier = Modifier.padding(start = 12.dp, top = 2.dp, bottom = 6.dp)
+        )
+        // Normal focus movement, with the list's own bring-into-view: every row can simply scroll
+        // into view.
+        LazyColumn(
+            state = listState,
+            modifier = Modifier.weight(1f).fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+            contentPadding = PaddingValues(top = 2.dp, bottom = 2.dp + tileHeight + 4.dp)
+        ) {
+            item(key = "all") {
+                PlaylistItem(
+                    name = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_guide_all_playlists),
+                    selected = selectedPlaylistId == null,
+                    tileHeight = tileHeight,
+                    modifier = Modifier.focusRequester(requesterFor("all")),
+                    onClick = { onSelect(null) }
+                )
+            }
+            items(playlists, key = { it.first }) { playlist ->
+                PlaylistItem(
+                    name = playlist.second,
+                    selected = selectedPlaylistId == playlist.first,
+                    tileHeight = tileHeight,
+                    modifier = Modifier.focusRequester(requesterFor(playlist.first)),
+                    onClick = { onSelect(playlist.first) }
+                )
+            }
+        }
+    }
+}
+
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
+@Composable
+private fun PlaylistItem(
+    name: String,
+    selected: Boolean,
+    tileHeight: Dp,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit
+) {
+    var focused by remember { mutableStateOf(false) }
+    val shape = RoundedCornerShape(liveCorner())
+    val colors = liveCellColors(
+        focused = focused,
+        idle = if (selected) NuvioTheme.colors.FocusBackground else guideSurface(),
+        idleText = if (selected) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary
+    )
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(tileHeight)
+            .clip(shape)
+            .background(colors.background)
+            .border(
+                if (focused) 2.dp else 1.dp,
+                when {
+                    focused -> colors.border
+                    selected -> NuvioTheme.colors.Secondary.copy(alpha = 0.8f)
+                    else -> GuideGlassEdge
+                },
+                shape
+            )
+            .onFocusChanged { focused = it.isFocused }
+            .combinedClickable(
+                interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
+                indication = null,
+                onClick = onClick
+            )
+            .padding(end = 10.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Spacer(Modifier.width(12.dp))
+        LiveText(
+            name,
+            modifier = Modifier.weight(1f),
+            color = colors.text,
+            size = gsp(14f),
+            weight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+            marquee = focused
+        )
+        if (selected) {
+            Icon(
+                Icons.Default.Check,
+                contentDescription = null,
+                tint = if (focused) colors.text else NuvioTheme.colors.Secondary,
+                modifier = Modifier.size(gdp(14f))
+            )
+        }
+    }
 }
 
 /** The size scale for the guide parts below it (rows, groups); 1 = Standard. */

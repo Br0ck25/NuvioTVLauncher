@@ -58,6 +58,7 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.CircularProgressIndicator
@@ -164,6 +165,10 @@ fun YouTubeScreen(
     }
     // Coming back to OneTube from another tab should refresh it too, if it has gone stale.
     LaunchedEffect(Unit) { viewModel.refreshIfStale() }
+    // Once a feed has loaded, warm its first video so the first click doesn't wait for a cold start.
+    LaunchedEffect(state.tab, state.loading) {
+        if (!state.loading) viewModel.prefetchFirstFeedVideo()
+    }
 
     var query by remember { mutableStateOf("") }
     // OneTube sits slightly smaller than the rest of the app; the section scaling above the
@@ -370,6 +375,10 @@ fun YouTubeScreen(
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         if (!searchExpanded) {
+                            // Reloads this page now, with the newest uploads from the subscriptions.
+                            IconChip(Icons.Default.Refresh, stringResource(R.string.onetube_refresh)) {
+                                viewModel.refreshNow()
+                            }
                             IconChip(
                                 Icons.Default.Search,
                                 stringResource(R.string.onetube_search),
@@ -745,7 +754,8 @@ fun YouTubeScreen(
             onTogglePinned = { viewModel.menuTogglePinned() },
             onDeletePlaylist = { viewModel.menuDeletePlaylist() },
             onNotInterested = { viewModel.menuNotInterested() },
-            onBlockChannel = { viewModel.menuBlockChannel() }
+            onBlockChannel = { viewModel.menuBlockChannel() },
+            onRemoveFromPlaylist = { viewModel.menuRemoveFromThisPlaylist() }
         )
     }
 
@@ -1445,7 +1455,8 @@ private fun YouTubeItemMenuDialog(
     onTogglePinned: () -> Unit,
     onDeletePlaylist: () -> Unit,
     onNotInterested: () -> Unit,
-    onBlockChannel: () -> Unit
+    onBlockChannel: () -> Unit,
+    onRemoveFromPlaylist: () -> Unit
 ) {
     val menuKey = menu.item.videoId ?: menu.item.channelId ?: menu.item.title
     var showPlaylists by remember(menuKey) { mutableStateOf(false) }
@@ -1591,6 +1602,9 @@ private fun YouTubeItemMenuDialog(
                 }
                 if ((isVideo || isChannel) && hasChannel) {
                     MenuRow(stringResource(R.string.onetube_block_channel), enabled = !menu.busy, onClick = onBlockChannel)
+                }
+                if (isVideo && menu.playlistId != null && menu.signedIn) {
+                    MenuRow(stringResource(R.string.onetube_remove_from_this_playlist), enabled = !menu.busy, onClick = onRemoveFromPlaylist)
                 }
                 if (isVideo) {
                     MenuRow(stringResource(R.string.onetube_not_interested), enabled = !menu.busy, onClick = onNotInterested)
@@ -1885,7 +1899,7 @@ private fun ItemCard(item: YtItem, viewModel: YouTubeViewModel, modifier: Modifi
                     maxLines = if (focused) 1 else 2,
                     softWrap = !focused,
                     overflow = if (focused) TextOverflow.Clip else TextOverflow.Ellipsis,
-                    modifier = if (focused) Modifier.basicMarquee() else Modifier
+                    modifier = if (focused) Modifier.basicMarquee(velocity = 60.dp) else Modifier
                 )
             }
             // Two info lines: the channel, then views and post time. Some feeds put the whole

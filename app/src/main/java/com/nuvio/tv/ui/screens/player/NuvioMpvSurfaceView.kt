@@ -36,6 +36,8 @@ class NuvioMpvSurfaceView @JvmOverloads constructor(
     private var requestedMediaUrl: String? = null
     private var pathAtMediaRequest: String? = null
     private var hardwareDecodeMode: MpvHardwareDecodeMode = MpvHardwareDecodeMode.AUTO_SAFE
+    private var animeUpscalerEnabled = false
+    private var animeLineSharpenEnabled = false
     private var hi10pGnextSoftwareFallbackActive = false
     private var appliedHi10pGnextSoftwareFallback: Boolean? = null
     private var cachedTrackList: MpvTrackListCache? = null
@@ -378,6 +380,26 @@ class NuvioMpvSurfaceView @JvmOverloads constructor(
             Log.w(TAG, "Failed to apply mpv hardware decode mode ($mode): ${it.message}")
         }
     }
+
+    /**
+     * Turns the Anime4K upscaler on or off for this mpv view. Only this view runs it; the
+     * other engines (ExoPlayer, VLC) never call this, so they never load the shader.
+     */
+    fun applyAnimeShaders(upscale: Boolean, lineSharpen: Boolean) {
+        animeUpscalerEnabled = upscale
+        animeLineSharpenEnabled = lineSharpen
+        if (!initialized) return
+        runCatching {
+            mpv.setPropertyString("glsl-shaders", animeShaderValue())
+        }.onFailure {
+            Log.w(TAG, "Failed to apply Anime4K shaders (upscale=$upscale, sharpen=$lineSharpen): ${it.message}")
+        }
+    }
+
+    /** The mpv `glsl-shaders` value for the chosen Anime4K options, or empty to clear shaders. */
+    // Off for now: libmpv crashes on the Fire TV test box (Android 7.1.2), so no Anime4K shaders are loaded here.
+    // AnimeShaderFiles stays in place for when libmpv works on the device.
+    private fun animeShaderValue(): String = ""
 
     fun applyHi10pGnextSoftwareFallback(active: Boolean) {
         hi10pGnextSoftwareFallbackActive = active
@@ -889,6 +911,9 @@ class NuvioMpvSurfaceView @JvmOverloads constructor(
             if (hi10pGnextSoftwareFallbackActive) MPV_HWDEC_DISABLED else hardwareDecodeMode.toMpvHwdecValue()
         )
         appliedHi10pGnextSoftwareFallback = hi10pGnextSoftwareFallbackActive
+        if (animeUpscalerEnabled || animeLineSharpenEnabled) {
+            mpv.setOptionString("glsl-shaders", animeShaderValue())
+        }
         mpv.setOptionString("hwdec-codecs", "h264,hevc,mpeg4,mpeg2video,vp8,vp9,av1")
         mpv.setOptionString("ao", "audiotrack,opensles")
         mpv.setOptionString("audio-set-media-role", "yes")

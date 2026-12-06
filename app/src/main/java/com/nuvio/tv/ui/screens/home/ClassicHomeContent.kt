@@ -759,17 +759,25 @@ fun ClassicHomeContent(
         // YouTube fork: videos started on the YouTube page, in their own row.
         if (uiState.continueWatchingEnabled && uiState.youtubeContinueWatchingItems.isNotEmpty()) {
             item(key = "youtube_continue_watching", contentType = "youtube_continue_watching") {
+                val youtubeRowContext = androidx.compose.ui.platform.LocalContext.current
                 ContinueWatchingSection(
                     items = uiState.youtubeContinueWatchingItems,
                     title = stringResource(R.string.youtube_continue_watching),
                     showLiveTvHint = false,
-                    showOptionsMenu = false,
+                    // Hold OK: start from the beginning, or take the video off this row.
+                    showOptionsMenu = true,
+                    showDetailsOption = false,
                     onItemClick = { item -> onContinueWatchingClick(item) },
                     onStartFromBeginning = onContinueWatchingStartFromBeginning,
                     showManualPlayOption = false,
                     onPlayManually = {},
                     onDetailsClick = {},
-                    onRemoveItem = {},
+                    onRemoveItem = { item ->
+                        com.nuvio.tv.youtube.YouTubeProgress.hideFromContinueWatching(
+                            youtubeRowContext,
+                            (item as? ContinueWatchingItem.InProgress)?.progress?.contentId
+                        )
+                    },
                     focusedItemIndex = if (
                         shouldRequestInitialFocus &&
                         !heroVisible &&

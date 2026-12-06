@@ -652,6 +652,10 @@ fun LiveTvPlayerScreen(
     val backups = remember(backupBase?.key, panelFull, playback.catchupTitle, backupsTick) {
         backupBase?.takeIf { playback.catchupTitle == null }?.let { viewModel.backupsFor(it) }.orEmpty()
     }
+    // Other playlists carrying the copy held for the Hold OK menu (its "Other sources" rows).
+    val menuSources = remember(backupMenuFor?.key, backupsTick) {
+        backupMenuFor?.let { held -> viewModel.backupsFor(held).filter { it.key != held.key } }.orEmpty()
+    }
     // A live game on this channel: the other channels showing it, under this channel's own
     // copies in both backup lists (worked out again each time a list opens).
     val sportsRepo = remember {
@@ -1922,7 +1926,17 @@ fun LiveTvPlayerScreen(
             },
             onRestarted = { closeAll(); showBanner() },
             // Back to the list it came from (names or numbers may have changed).
-            onDismiss = { backupMenuFor = null; backupsTick++ }
+            onDismiss = { backupMenuFor = null; backupsTick++ },
+            otherSources = menuSources,
+            onSwitchTo = { target ->
+                val fromBar = dialog == PlayerDialog.BACKUPS
+                closeAll()
+                if (target.key != playback.channelKey) {
+                    if (fromBar) closeFull()
+                    viewModel.preview(target)
+                    showBanner()
+                }
+            }
         )
     }
     }

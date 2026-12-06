@@ -422,9 +422,13 @@ open class MainActivity : ComponentActivity() {
     /** True until the first onResume after onCreate completes. */
     private var isFirstResumeAfterCreate = false
 
+    /** The language this activity was created with; recreate when the active profile's language differs. */
+    private var appliedLocaleTag: String = ""
+
     @OptIn(ExperimentalTvMaterial3Api::class, ExperimentalFoundationApi::class)
     override fun attachBaseContext(newBase: Context) {
         val tag = LocaleCache.localeTag.takeIf { it != LocaleCache.UNSET }
+        appliedLocaleTag = tag.orEmpty()
 
         if (!tag.isNullOrEmpty()) {
             val locale = Locale.forLanguageTag(tag)
@@ -449,6 +453,13 @@ open class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) com.nuvio.tv.livetv.ui.LiveTvAppOpens.count++
         // Live TV fork: start reading the saved channel list and guide as the app opens (before
         // any screen, even the profile picker), so Live TV is ready when you get to it.
+        // Switching profile can change the language; recreate so the UI picks it up.
+        lifecycleScope.launch {
+            com.nuvio.tv.core.profile.ProfileLocale.changes.collect {
+                val current = LocaleCache.localeTag.takeIf { it != LocaleCache.UNSET }.orEmpty()
+                if (current != appliedLocaleTag) recreate()
+            }
+        }
         lifecycleScope.launch { runCatching { com.nuvio.tv.livetv.startup.LiveTvPreload.start(this@MainActivity) } }
         // Navigation sounds: load the chosen sound once, then keep the player's enabled/volume in
         // step with settings. The key handler only ever reads those two fields.
@@ -1511,6 +1522,9 @@ open class MainActivity : ComponentActivity() {
                             // Watching counts as activity: the idle wait starts over when it stops.
                             LaunchedEffect(liveTvPlaying) { ambientIdleController.onInteraction() }
                             val isTrailerPlaying by trailerPlayerPool.isTrailerPlaying.collectAsState()
+                            // Music playing in the background keeps the screensaver off, like a video does.
+                            val musicState by com.nuvio.tv.music.MusicPlayer.state.collectAsState()
+                            val musicActive = musicState.isPlaying || musicState.isBuffering
                             LaunchedEffect(isTrailerPlaying) {
                                 if (!isTrailerPlaying) ambientIdleController.onInteraction()
                             }
@@ -1522,6 +1536,7 @@ open class MainActivity : ComponentActivity() {
                                     autoNextOverlay == null &&
                                     !isTrailerPlaying &&
                                     liveTvPlaying == null,
+                                musicActive = musicActive,
                                 onShown = { trailerPlayerPool.stop() }
                             )
                         }
@@ -3077,12 +3092,17 @@ private fun navigateToDrawerRoute(
         return
     }
     try {
-        navController.navigate(targetRoute) {
-            popUpTo(navController.graph.startDestinationId) {
-                saveState = true
+        if (targetRoute == Screen.Settings.route) {
+            // Settings opens on top of the section it came from, so Back returns to that section.
+            navController.navigate(targetRoute) { launchSingleTop = true }
+        } else {
+            navController.navigate(targetRoute) {
+                popUpTo(navController.graph.startDestinationId) {
+                    saveState = true
+                }
+                launchSingleTop = true
+                restoreState = true
             }
-            launchSingleTop = true
-            restoreState = true
         }
     } catch (e: IllegalArgumentException) {
         Log.w("NuvioNavigation", "Route not found in nav graph: $targetRoute", e)

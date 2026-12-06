@@ -51,6 +51,8 @@ data class YouTubeHistoryItem(
 object YouTubeProgress {
     private const val TAG = "YouTubeProgress"
     private const val PREFS = "youtube_progress"
+    /** Videos taken off Home's Continue Watching row by hand. Nothing else reads this list. */
+    private const val HIDDEN_PREFS = "youtube_progress_hidden"
     const val ID_PREFIX = "youtube:"
 
     /** Each report to YouTube is a few requests; once every this often is plenty. */
@@ -94,6 +96,8 @@ object YouTubeProgress {
         val videoId = contentId?.removePrefix(ID_PREFIX)?.takeIf { it.isNotBlank() } ?: return
         if (positionMs < 1000) return
         val app = context.applicationContext
+        // Watching a video again puts it back on the row it was taken off.
+        unhideFromContinueWatching(app, videoId)
         store(app, videoId, positionMs, durationMs, title, channel, poster)
 
         val now = android.os.SystemClock.elapsedRealtime()
@@ -141,6 +145,33 @@ object YouTubeProgress {
             _changes.value = _changes.value + 1
         }.onFailure { Log.w(TAG, "couldn't save $videoId locally", it) }
     }
+
+    /**
+     * Takes one video off Home's Continue Watching row (hold OK on its card).
+     *
+     * Only the row changes: the saved place, the YouTube account's history and the OneTube
+     * History tab are left alone. Watching the video again brings it back.
+     */
+    fun hideFromContinueWatching(context: Context, contentIdOrVideoId: String?) {
+        val videoId = contentIdOrVideoId?.removePrefix(ID_PREFIX)?.takeIf { it.isNotBlank() } ?: return
+        runCatching {
+            context.applicationContext.getSharedPreferences(HIDDEN_PREFS, Context.MODE_PRIVATE)
+                .edit().putLong(videoId, System.currentTimeMillis()).apply()
+            _changes.value = _changes.value + 1
+        }.onFailure { Log.w(TAG, "couldn't hide $videoId", it) }
+    }
+
+    private fun unhideFromContinueWatching(context: Context, videoId: String) {
+        runCatching {
+            val hidden = context.getSharedPreferences(HIDDEN_PREFS, Context.MODE_PRIVATE)
+            if (hidden.contains(videoId)) hidden.edit().remove(videoId).apply()
+        }
+    }
+
+    private fun hiddenFromContinueWatching(context: Context): Set<String> =
+        runCatching {
+            context.applicationContext.getSharedPreferences(HIDDEN_PREFS, Context.MODE_PRIVATE).all.keys.toSet()
+        }.getOrDefault(emptySet())
 
     /** How much of the video you've watched, 0 to 100, from this device. */
     fun localPercent(context: Context, videoId: String?): Int {
@@ -231,7 +262,10 @@ object YouTubeProgress {
         } else {
             local
         }
-        val started = merged.filter { it.durationMs > 0L && it.positionMs >= 5_000L }
+        val hidden = hiddenFromContinueWatching(context)
+        val started = merged.filter {
+            it.durationMs > 0L && it.positionMs >= 5_000L && it.videoId !in hidden
+        }
         val unfinished = started.filter { !it.isFinished }
         if (!fillFromHistory) return unfinished.take(limit)
         // Keep the order the entries arrived in. Sorting by lastWatched was wrong once the two

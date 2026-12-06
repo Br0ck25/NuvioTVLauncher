@@ -217,6 +217,12 @@ class RecordingsViewModel @Inject constructor(
         recorder.delete(rec.id)
         runCatching { artPrefs.edit().remove(rec.id).apply() }
     }
+    /** Saves a new label (off the main thread). Returns why it couldn't be saved, or null when it was. */
+    suspend fun rename(rec: LiveTvRecording, title: String): String? =
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            runCatching { recorder.rename(rec, title) }.exceptionOrNull()?.let { it.message ?: "The name could not be saved" }
+        }
+
     fun freeBytes(): Long = recorder.freeBytes()
     fun isWatched(rec: LiveTvRecording): Boolean = RecordingResume.isWatched(recorder.appContext, rec.id)
     fun markWatched(recs: List<LiveTvRecording>) = recs.forEach { RecordingResume.markWatched(recorder.appContext, it.id) }
@@ -271,6 +277,7 @@ fun RecordingsScreen(
     var menuFor by remember { mutableStateOf<LiveTvRecording?>(null) }
     var confirmDelete by remember { mutableStateOf<LiveTvRecording?>(null) }
     var infoFor by remember { mutableStateOf<LiveTvRecording?>(null) }
+    var renameFor by remember { mutableStateOf<LiveTvRecording?>(null) }
     // New Recording: picking the channel, then the time.
     var pickingChannel by remember { mutableStateOf(false) }
     var manualFor by remember { mutableStateOf<com.nuvio.tv.livetv.model.LiveChannel?>(null) }
@@ -632,6 +639,7 @@ fun RecordingsScreen(
                 if (rec.joinedFile == null) add(stringResource(R.string.iptv_rec_combine) to { menuFor = null; combineFor = rec })
                 if (RecordingStorage.choices(recContext).size > 1) add(stringResource(R.string.iptv_rec_move_to) to { menuFor = null; movePick = listOf(rec) })
             }
+            if (!rec.isRecording) add(stringResource(R.string.iptv_rec_rename) to { menuFor = null; renameFor = rec })
             add(stringResource(R.string.iptv_rec_information) to { menuFor = null; infoFor = rec })
             add(stringResource(R.string.action_delete) to { menuFor = null; confirmDelete = rec })
         }
@@ -701,6 +709,14 @@ fun RecordingsScreen(
         val rec = recordings.firstOrNull { it.id == picked.id } ?: picked
         val context = androidx.compose.ui.platform.LocalContext.current
         RecordingInfoDialog(rec, savedOnLabel(context, rec.dir), playlistOf(rec.channelKey.substringBefore('|')), onDismiss = { infoFor = null })
+    }
+    renameFor?.let { picked ->
+        val rec = recordings.firstOrNull { it.id == picked.id } ?: picked
+        RecordingRenameDialog(
+            recording = rec,
+            onDismiss = { renameFor = null },
+            onSave = { title -> viewModel.rename(rec, title) }
+        )
     }
     confirmDelete?.let { rec ->
         RecordingActionDialog(

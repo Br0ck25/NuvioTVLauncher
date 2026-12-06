@@ -39,6 +39,8 @@ class ProfileManager @Inject constructor(
     val activeProfileId: StateFlow<Int> = profileDataStore.activeProfileId
         .onEach {
             VpnPlaybackProtection.setActiveUserProfile(it)
+            // The app language belongs to the profile, so it follows the active one.
+            ProfileLocale.switchTo(context, it)
             YouTubeAccountScopes.setProfile(it)
             ParentalControls.setProfile(it)
         }
@@ -149,6 +151,7 @@ class ProfileManager @Inject constructor(
         credentialStores.forEach { store -> store.removeProfile(id) }
         YouTubeAccountScopes.removeProfile(context, id)
         ParentalControls.removeProfile(id)
+        ProfileLocale.remove(context, id)
         deleteProfileDataAsync(id)
     }
 

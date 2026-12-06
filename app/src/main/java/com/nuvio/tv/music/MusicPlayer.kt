@@ -217,15 +217,40 @@ object MusicPlayer {
         ensureTicker()
     }
 
+    /** True for a song the Hide explicit songs setting keeps out of the queue. */
+    private fun Song.isHiddenAsExplicit(): Boolean =
+        MusicSettings.hideExplicit.value && isExplicit == true
+
+    /**
+     * Turns Hide explicit songs on or off. Turning it on also clears explicit songs out of what
+     * is still to come in the queue; the song playing now is left alone.
+     */
+    fun setHideExplicit(enabled: Boolean) {
+        MusicSettings.setHideExplicit(enabled)
+        if (!enabled) return
+        val current = _state.value
+        val playing = current.queue.getOrNull(current.index)
+        val kept = current.queue.filterIndexed { i, s -> i == current.index || !s.isHiddenAsExplicit() }
+        if (kept.size == current.queue.size) return
+        val newIndex = if (playing == null) 0 else kept.indexOfFirst { it === playing }.coerceAtLeast(0)
+        _state.update { it.copy(queue = kept, index = newIndex) }
+        originalQueue = originalQueue.filterNot { it.isHiddenAsExplicit() && it.videoId != playing?.videoId }
+        persistQueue()
+    }
+
     /** Plays [songs] from [startIndex]. The list becomes the up-next queue. */
     fun playQueue(songs: List<Song>, startIndex: Int = 0) {
         if (player == null) appContext?.let { init(it) }
-        val playable = songs.filter { it.videoId.isNotBlank() }
+        val startSong = songs.getOrNull(startIndex)
+        // Explicit songs are left out when the setting is on, so a playlist, a shuffle and a
+        // radio all come out clean. If the song picked is one of them, play from the top.
+        val playable = songs.filter { it.videoId.isNotBlank() && !it.isHiddenAsExplicit() }
         if (playable.isEmpty()) return
         resumeVideoId = null
         resumePositionMs = 0L
         originalQueue = playable
-        val safeStart = startIndex.coerceIn(0, playable.lastIndex)
+        val pickedAt = startSong?.let { s -> playable.indexOfFirst { it.videoId == s.videoId } } ?: -1
+        val safeStart = if (pickedAt >= 0) pickedAt else if (startSong?.isHiddenAsExplicit() == true) 0 else startIndex.coerceIn(0, playable.lastIndex)
         val shuffled = _state.value.shuffle
         val queue = if (shuffled) {
             val picked = playable[safeStart]
@@ -388,7 +413,7 @@ object MusicPlayer {
      * Used by Party Mode, where additions arrive from phones rather than the TV screen.
      */
     fun enqueue(song: Song): QueueAddResult {
-        if (song.videoId.isBlank()) return QueueAddResult.INVALID
+        if (song.videoId.isBlank() || song.isHiddenAsExplicit()) return QueueAddResult.INVALID
         if (player == null) appContext?.let { init(it) }
         val current = _state.value
         if (current.queue.any { it.videoId == song.videoId }) {

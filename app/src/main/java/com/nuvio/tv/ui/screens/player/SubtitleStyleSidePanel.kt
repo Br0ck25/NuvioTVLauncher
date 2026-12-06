@@ -6,6 +6,11 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.keepLtr
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.heightIn
+import com.nuvio.tv.ui.components.GlassFill
+import com.nuvio.tv.ui.components.GlassRimColor
 import androidx.compose.ui.draw.alpha
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -63,8 +68,8 @@ import com.nuvio.tv.data.local.SubtitleStyleSettings
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 
-private val StyleCardWidth = 220.dp
-private val StyleCardHeight = 102.dp
+private val StyleCardWidth = 180.dp
+private val StyleCardHeight = 92.dp
 private val StyleCardGap = NuvioTheme.spacing.md
 private val StyleGridWidth = (StyleCardWidth * 3) + (StyleCardGap * 2)
 
@@ -94,21 +99,23 @@ internal fun SubtitleStyleSidePanel(
         }
     }
 
+    // A portrait liquid-glass card on the right: the same sections, stacked, and scrolls when taller than the screen.
     Column(
         modifier = modifier
-            .width(760.dp)
-            .height(330.dp)
-            .clip(RoundedCornerShape(bottomStart = 20.dp, bottomEnd = 20.dp))
-            .background(Color(0xFF101010))
+            .width(340.dp)
+            .heightIn(max = 420.dp)
+            .clip(RoundedCornerShape(22.dp))
+            .background(GlassFill, RoundedCornerShape(22.dp))
+            .border(NuvioTheme.spacing.hairline, GlassRimColor, RoundedCornerShape(22.dp))
             .then(if (isStyleDisabledByLibass) Modifier.focusProperties { canFocus = false } else Modifier)
-            .padding(start = NuvioTheme.spacing.lg, end = NuvioTheme.spacing.lg, top = 22.dp, bottom = 10.dp)
+            .padding(start = NuvioTheme.spacing.md, end = NuvioTheme.spacing.md, top = 16.dp, bottom = 12.dp)
     ) {
         Box(
             modifier = Modifier.fillMaxWidth(),
             contentAlignment = Alignment.TopCenter
         ) {
             Row(
-                modifier = Modifier.width(StyleGridWidth),
+                modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.Start,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -122,18 +129,18 @@ internal fun SubtitleStyleSidePanel(
 
         Spacer(modifier = Modifier.height(6.dp))
 
-        Row(
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
                 .then(contentModifier),
-            horizontalArrangement = Arrangement.spacedBy(StyleCardGap, Alignment.CenterHorizontally),
-            verticalAlignment = Alignment.Top
+            verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
                 SubtitleStyleSection(
                     title = stringResource(R.string.subtitle_style_font_size),
                     modifier = Modifier
-                        .width(StyleCardWidth)
+                        .fillMaxWidth()
                         .height(StyleCardHeight)
                 ) {
                     SubtitleStyleSettingRow {
@@ -154,7 +161,7 @@ internal fun SubtitleStyleSidePanel(
                 SubtitleStyleSection(
                     title = stringResource(R.string.subtitle_style_bold),
                     modifier = Modifier
-                        .width(StyleCardWidth)
+                        .fillMaxWidth()
                         .height(StyleCardHeight)
                 ) {
                     SubtitleStyleSettingRow(label = stringResource(R.string.subtitle_style_weight)) {
@@ -175,7 +182,7 @@ internal fun SubtitleStyleSidePanel(
                     },
                     centerContent = false,
                     modifier = Modifier
-                        .width(StyleCardWidth)
+                        .fillMaxWidth()
                         .height(140.dp)
                 ) {
                     val currentAlphaPercent = (Color(subtitleStyle.textColor).alpha * 100f).roundToInt().coerceIn(0, 100)
@@ -223,7 +230,7 @@ internal fun SubtitleStyleSidePanel(
                     SubtitleStyleSection(
                         title = stringResource(R.string.subtitle_style_brightness_hdr),
                         modifier = Modifier
-                            .width(StyleCardWidth)
+                            .fillMaxWidth()
                             .height(StyleCardHeight)
                     ) {
                         SubtitleStyleSettingRow {
@@ -247,7 +254,7 @@ internal fun SubtitleStyleSidePanel(
                     title = stringResource(R.string.subtitle_style_outline),
                     centerContent = false,
                     modifier = Modifier
-                        .width(StyleCardWidth)
+                        .fillMaxWidth()
                         .height(StyleCardHeight)
                 ) {
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -287,7 +294,7 @@ internal fun SubtitleStyleSidePanel(
                 SubtitleStyleSection(
                     title = stringResource(R.string.subtitle_style_bottom_offset),
                     modifier = Modifier
-                        .width(StyleCardWidth)
+                        .fillMaxWidth()
                         .height(StyleCardHeight)
                 ) {
                     SubtitleStyleSettingRow {
@@ -307,7 +314,7 @@ internal fun SubtitleStyleSidePanel(
                 SubtitleStyleSection(
                     title = stringResource(R.string.subtitle_style_defaults),
                     modifier = Modifier
-                        .width(StyleCardWidth)
+                        .fillMaxWidth()
                         .height(StyleCardHeight)
                 ) {
                     Card(

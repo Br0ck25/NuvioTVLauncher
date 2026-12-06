@@ -37,6 +37,8 @@ object MusicSettings {
     private const val KEY_WIFI_ONLY_DOWNLOADS = "wifi_only_downloads"
     private const val KEY_PREFER_ADDON_SOURCES = "prefer_addon_sources"
     private const val KEY_KEEP_PLAYING_WHILE_BROWSING = "keep_playing_while_browsing"
+    private const val KEY_HIDE_EXPLICIT = "hide_explicit"
+    private const val KEY_DOWNLOAD_FOLDER = "download_folder_uri"
 
     private var prefs: SharedPreferences? = null
 
@@ -76,6 +78,21 @@ object MusicSettings {
     private val _keepPlayingWhileBrowsing = MutableStateFlow(false)
     val keepPlayingWhileBrowsing: StateFlow<Boolean> = _keepPlayingWhileBrowsing.asStateFlow()
 
+    /**
+     * Leave out songs the catalogue marks explicit: they are not queued, shuffled in, radioed
+     * or added to the queue. Off by default. A song whose source says nothing about it is not
+     * treated as explicit, because there is nothing to go on.
+     */
+    private val _hideExplicit = MutableStateFlow(false)
+    val hideExplicit: StateFlow<Boolean> = _hideExplicit.asStateFlow()
+
+    /**
+     * A folder (SAF tree URI) that finished downloads are also copied into, so the files can be
+     * reached from outside the app. Null = off. The app keeps its own copy for offline playback.
+     */
+    private val _downloadFolderUri = MutableStateFlow<String?>(null)
+    val downloadFolderUri: StateFlow<String?> = _downloadFolderUri.asStateFlow()
+
     @Synchronized
     fun init(context: Context) {
         if (prefs != null) return
@@ -103,6 +120,18 @@ object MusicSettings {
         _wifiOnlyDownloads.value = store.getBoolean(KEY_WIFI_ONLY_DOWNLOADS, true)
         _preferAddonSources.value = store.getBoolean(KEY_PREFER_ADDON_SOURCES, true)
         _keepPlayingWhileBrowsing.value = store.getBoolean(KEY_KEEP_PLAYING_WHILE_BROWSING, false)
+        _hideExplicit.value = store.getBoolean(KEY_HIDE_EXPLICIT, false)
+        _downloadFolderUri.value = store.getString(KEY_DOWNLOAD_FOLDER, null)
+    }
+
+    fun setDownloadFolderUri(value: String?) {
+        _downloadFolderUri.value = value
+        edit { if (value == null) remove(KEY_DOWNLOAD_FOLDER) else putString(KEY_DOWNLOAD_FOLDER, value) }
+    }
+
+    fun setHideExplicit(value: Boolean) {
+        _hideExplicit.value = value
+        edit { putBoolean(KEY_HIDE_EXPLICIT, value) }
     }
 
     fun setAudioQuality(value: MusicAudioQuality) {

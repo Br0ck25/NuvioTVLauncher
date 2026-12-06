@@ -70,6 +70,10 @@ class HomeViewModel @Inject constructor(
     internal val watchProgressRepository: WatchProgressRepository,
     internal val libraryRepository: LibraryRepository,
     internal val metaRepository: MetaRepository,
+    /** Sources for a poster's Download, listed in its own dialog rather than another screen. */
+    internal val streamRepository: com.nuvio.tv.domain.repository.StreamRepository,
+    /** Resolves a picked source into a downloadable URL, for the save dialog on Home. */
+    internal val directDebridResolver: com.nuvio.tv.core.debrid.DirectDebridResolver,
     internal val episodeShuffleStore: com.nuvio.tv.data.local.EpisodeShuffleStore,
     internal val episodeShuffle: com.nuvio.tv.domain.model.EpisodeShuffle,
     internal val collectionsDataStore: CollectionsDataStore,
@@ -340,6 +344,12 @@ class HomeViewModel @Inject constructor(
     internal var seriesWatchedObserverJob: Job? = null
     internal var libraryTabsObserverJob: Job? = null
     internal var activePosterListPickerInput: LibraryEntryInput? = null
+    /** The episode picker a series poster's Download opens; null when it is closed. */
+    internal val episodePickerState = kotlinx.coroutines.flow.MutableStateFlow<EpisodePickerState?>(null)
+    /** The source picker a poster's Download opens last; null when it is closed. */
+    internal val sourcePickerState = kotlinx.coroutines.flow.MutableStateFlow<SourcePickerState?>(null)
+    /** A source resolved and waiting for a destination, from the same poster. */
+    internal val pendingDownloadFlow = kotlinx.coroutines.flow.MutableStateFlow<PendingDownload?>(null)
     internal var pendingPosterListPickerChanges: ListMembershipChanges? = null
     @Volatile
     internal var externalMetaPrefetchEnabled: Boolean = false

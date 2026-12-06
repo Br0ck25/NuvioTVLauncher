@@ -255,7 +255,15 @@ class PlayerViewModel @Inject constructor(
             (0 until group.length).any { index ->
                 group.getTrackFormat(index).cryptoType != androidx.media3.common.C.CRYPTO_TYPE_NONE
             }
-        } == true
+        } == true,
+        // Without these a download started while watching lands ungrouped, with no artwork and
+        // nothing tying it back to its show.
+        poster = controller.poster,
+        contentType = controller.contentType?.takeIf { it.isNotBlank() },
+        contentId = controller.contentId,
+        season = controller.currentSeason,
+        episode = controller.currentEpisode,
+        episodeTitle = controller.currentEpisodeTitle
     )
 
     fun getCurrentFileSizeBytes(): Long? = controller.currentVideoSize

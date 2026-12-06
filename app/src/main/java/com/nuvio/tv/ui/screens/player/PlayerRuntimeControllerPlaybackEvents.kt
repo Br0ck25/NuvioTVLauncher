@@ -1956,17 +1956,19 @@ fun PlayerRuntimeController.onEvent(
                 scheduleHideControls()
             }
         }
-        PlayerEvent.OnShowYouTubePanel,
         PlayerEvent.OnShowYouTubeRecommendations,
-        PlayerEvent.OnShowYouTubeComments -> {
+        PlayerEvent.OnShowYouTubeComments,
+        PlayerEvent.OnShowYouTubePlaylists -> {
             val recommendations = YouTubePageScrollUi.ENABLED &&
                 event is PlayerEvent.OnShowYouTubeRecommendations
             val comments = event is PlayerEvent.OnShowYouTubeComments
+            val playlists = event is PlayerEvent.OnShowYouTubePlaylists
             _uiState.update {
                 it.copy(
                     showYouTubePanel = true,
                     youTubePanelStartWithRecommendations = recommendations,
                     youTubePanelStartWithComments = comments,
+                    youTubePanelStartWithPlaylists = playlists,
                     youTubeScrollFraction = if (recommendations) 1f else 0f,
                     showQualityOverlay = false,
                     showAudioOverlay = false,
@@ -2180,6 +2182,35 @@ fun PlayerRuntimeController.onEvent(
         is PlayerEvent.OnSourceAddonFilterSelected -> {
             filterSourceStreamsByAddon(event.addonName)
         }
+        is PlayerEvent.OnSourceStreamMarkedNotWorking -> {
+            com.nuvio.tv.data.local.BadStreamLinks.mark(event.stream)
+            _uiState.update { s ->
+                s.copy(
+                    sourceAllStreams = s.sourceAllStreams.filterNot { com.nuvio.tv.data.local.BadStreamLinks.isBad(it) },
+                    sourceFilteredStreams = s.sourceFilteredStreams.filterNot { com.nuvio.tv.data.local.BadStreamLinks.isBad(it) }
+                )
+            }
+        }
+        PlayerEvent.OnCurrentLinkMarkedNotWorking -> {
+            // The key of the link the list or panel started; a link played some other way falls back to its address.
+            // Every identity of the link that started, plus the address it plays from now.
+            val playingUrlKey = currentStreamUrl.takeIf { it.isNotBlank() }?.let {
+                com.nuvio.tv.data.local.BadStreamLinks.keyForUrl(currentAddonName, it)
+            }
+            val keys = (com.nuvio.tv.core.player.PlaybackLinkCheck.lastArmedKeys() + listOfNotNull(playingUrlKey)).distinct()
+            if (keys.isNotEmpty()) {
+                android.util.Log.i("BadStreamLinks", "marked by hand keys=${keys.size}")
+                com.nuvio.tv.data.local.BadStreamLinks.markKeys(keys)
+                _uiState.update { s ->
+                    s.copy(
+                        sourceAllStreams = s.sourceAllStreams.filterNot { com.nuvio.tv.data.local.BadStreamLinks.isBad(it) },
+                        sourceFilteredStreams = s.sourceFilteredStreams.filterNot { com.nuvio.tv.data.local.BadStreamLinks.isBad(it) }
+                    )
+                }
+            }
+        }
+        PlayerEvent.OnDeadLinkPlayNextBest -> playNextBestMatchAfterDeadLink()
+        PlayerEvent.OnDeadLinkKeepWatching -> dismissDeadLinkCard()
         is PlayerEvent.OnSourceStreamSelected -> {
             switchToSourceStream(event.stream)
         }

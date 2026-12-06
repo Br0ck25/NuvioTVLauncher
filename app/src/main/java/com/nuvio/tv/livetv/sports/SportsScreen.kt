@@ -430,7 +430,7 @@ fun SportsScreen(
             else -> { SportsLaunch.pickGame(ev.id, m.channel.key); viewModel.playHere(m) }
         }
     }
-    /** Hold OK on a game: its best channel, straight away. */
+    /** Quickly watch a game's best channel. */
     fun quickWatch(ev: SportsEvent) {
         val m = matches[ev.id]?.firstOrNull()
         if (m == null && ev.state == GameState.POST) {
@@ -442,6 +442,16 @@ fun SportsScreen(
             videoOn && ev.state != GameState.POST -> { SportsLaunch.pickGame(ev.id, m.channel.key); viewModel.playHere(m) }
             else -> watch(ev, m)
         }
+    }
+    /**
+     * OK on a game: its first channel, straight away. A game with no channel found yet (or one
+     * not on for a while) opens its page instead, which is where a channel is chosen. Hold OK
+     * is the reverse: the page, with every channel listed.
+     */
+    fun playOrOpen(ev: SportsEvent) {
+        if (matches[ev.id].isNullOrEmpty()) {
+            fromRoute = null; fromLabel = null; openId = ev.id
+        } else quickWatch(ev)
     }
 
     // Back up to the top bar: the button of the page you're on (My Sports if that fails), so one
@@ -642,6 +652,7 @@ fun SportsScreen(
                 // Opened here: Back comes back here.
                 onOpen = { ev -> fromRoute = null; fromLabel = null; openId = ev.id },
                 onQuickWatch = ::quickWatch,
+                onPlay = ::playOrOpen,
                 onPick = { picker = true },
                 onOpenMultiview = { onOpenMultiview(viewModel.prepareMultiview()) },
                 onWatchChannel = { ch -> SportsLaunch.openedFromSports(); viewModel.watchChannel(ch); onOpenLive() }
@@ -806,6 +817,8 @@ private fun SportsHub(
     viewModel: SportsViewModel,
     onOpen: (SportsEvent) -> Unit,
     onQuickWatch: (SportsEvent) -> Unit,
+    /** OK on a game card: play its first channel (or open the page when it has none). */
+    onPlay: (SportsEvent) -> Unit,
     onPick: () -> Unit,
     onOpenMultiview: () -> Unit,
     onWatchChannel: (LiveChannel) -> Unit
@@ -893,6 +906,31 @@ private fun SportsHub(
         DaySections(emptyList(), emptyList(), emptyList(), emptyList(), 0)
     }
     val columns = if (videoOn) 1 else 2
+
+    // A league's page also lists that league's own channels (NFL Network and NFL RedZone on the
+    // NFL page), so they are one OK away instead of only under League Networks.
+    val networksFound by viewModel.repo.leagueNetworks.collectAsStateWithLifecycle()
+    // The league whose channels show: a league page, or the league picked on All Events.
+    val networkLeague = leagueView ?: if (effectiveChip == CHIP_ALL) leaguePick else null
+    val networkTiles = remember(networksFound, settings, networkLeague) {
+        if (networkLeague == null) emptyList()
+        else {
+            val picked = settings.leagueNetworkChannels.values.toSet()
+            val byKey = if (picked.isEmpty()) emptyMap() else viewModel.repo.channelsForPicker().filter { it.key in picked }.associateBy { it.key }
+            LeagueNetworks.tiles(networksFound, settings, byKey).filter { networkLeague in it.network.leagueIds }
+        }
+    }
+    // Hold OK on one: its other copies and the choice of a different channel, as on League Networks.
+    var networkMenu by remember { mutableStateOf<NetworkTile?>(null) }
+    networkMenu?.let { t -> NetworkMenu(t, viewModel, onWatchFull = onWatchChannel, onDismiss = { networkMenu = null }) }
+    fun playNetwork(t: NetworkTile) {
+        val lead = t.lead
+        when {
+            lead == null -> LiveTvNotice.show("No channel found for ${t.network.name}. Choose one under League Networks.")
+            !videoOn || playingKey == lead.key -> onWatchChannel(lead)
+            else -> viewModel.playChannelHere(lead)
+        }
+    }
 
     // All Events: a bar above the games says how many leagues show (and how many you've hidden);
     // OK on it opens the list to turn leagues on and off.
@@ -1121,9 +1159,13 @@ private fun SportsHub(
             onPick = onPick,
             onOpen = onOpen,
             onQuickWatch = onQuickWatch,
+            onPlay = onPlay,
             leaguesLine = if (effectiveChip == CHIP_ALL && leagueView == null) leaguesLine else null,
             leaguesBarReq = leaguesBarReq,
-            onChooseLeagues = { leaguesOpen = true }
+            onChooseLeagues = { leaguesOpen = true },
+            networkTiles = networkTiles,
+            onPlayNetwork = ::playNetwork,
+            onNetworkOptions = { t -> if (t.lead != null) networkMenu = t else playNetwork(t) }
         )
     }
 
@@ -1202,6 +1244,7 @@ private fun SportsHub(
                 jumpToHero = contentJump,
                 onOpen = onOpen,
                 onQuickWatch = onQuickWatch,
+                onPlay = onPlay,
                 onPick = onPick
             )
             LiveText(
@@ -1343,10 +1386,16 @@ private fun GameList(
     onPick: () -> Unit,
     onOpen: (SportsEvent) -> Unit,
     onQuickWatch: (SportsEvent) -> Unit,
-    /** All Events only: the "Edit League List" bar above the games (null: no bar). */
+    /** OK on a game card: play its first channel (or open the page when it has none). */
+    onPlay: (SportsEvent) -> Unit,
+    /** All Events only: the "Choose Leagues" bar above the games (null: no bar). */
     leaguesLine: String? = null,
     leaguesBarReq: FocusRequester? = null,
-    onChooseLeagues: () -> Unit = {}
+    onChooseLeagues: () -> Unit = {},
+    /** A league page: that league's own channels, shown above its games. */
+    networkTiles: List<NetworkTile> = emptyList(),
+    onPlayNetwork: (NetworkTile) -> Unit = {},
+    onNetworkOptions: (NetworkTile) -> Unit = {}
 ) {
     val playingId = playingEventId(playingKey, sections.live + sections.upcoming + sections.weekLong + sections.finished, matches, now)
     fun playing(ev: SportsEvent) = ev.id == playingId
@@ -1361,6 +1410,30 @@ private fun GameList(
     ) {
         if (leaguesLine != null) item(key = "leagues_bar") {
             LeaguesBar(leaguesLine, if (leaguesBarReq != null) Modifier.focusRequester(leaguesBarReq) else Modifier, onClick = onChooseLeagues)
+        }
+        if (networkTiles.isNotEmpty()) {
+            item(key = "networks_label") { SectionHeader("CHANNELS", count = networkTiles.size) }
+            // Compact cards, side by side (up to 4 per row) so the channels take less height.
+            networkTiles.chunked(4).forEach { row ->
+                item(key = "net_" + row.first().network.id) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        row.forEach { t ->
+                            NetworkCard(
+                                name = t.network.name, mark = t.network.mark, color = t.network.color,
+                                logo = t.lead?.logo, others = t.others.size,
+                                line = t.lead?.name ?: "Not found. Choose one under League Networks",
+                                live = false, found = t.lead != null,
+                                playing = playingKey != null && (t.lead?.key == playingKey || t.others.any { it.key == playingKey }),
+                                modifier = Modifier.weight(1f),
+                                compact = true,
+                                onClick = { onPlayNetwork(t) },
+                                onLongClick = { onNetworkOptions(t) }
+                            )
+                        }
+                        repeat(4 - row.size) { Spacer(Modifier.weight(1f)) }
+                    }
+                }
+            }
         }
         if (!hasChannels) item(key = "nochannels") {
             LiveText(
@@ -1390,8 +1463,8 @@ private fun GameList(
                                 hideScores = settings.hideScores,
                                 playing = playing(ev),
                                 modifier = Modifier.weight(1f).then(if (i == 0) rowFirst else Modifier).focusRequester(requesterFor(ev.id)),
-                                onClick = { onOpen(ev) },
-                                onLongClick = { onQuickWatch(ev) }
+                                onClick = { onPlay(ev) },
+                                onLongClick = { onOpen(ev) }
                             )
                         }
                         repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
@@ -1424,8 +1497,8 @@ private fun GameList(
                                 use24h = use24h,
                                 playing = playing(ev),
                                 modifier = Modifier.weight(1f).then(if (i == 0) rowFirst else Modifier).focusRequester(requesterFor(ev.id)),
-                                onClick = { onOpen(ev) },
-                                onLongClick = { onQuickWatch(ev) }
+                                onClick = { onPlay(ev) },
+                                onLongClick = { onOpen(ev) }
                             )
                         }
                         repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }

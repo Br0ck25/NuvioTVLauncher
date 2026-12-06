@@ -240,6 +240,7 @@ internal fun ModernHeroMediaLayer(
                     modifier = Modifier
                         .fillMaxSize()
                         .graphicsLayer {
+                            compositingStrategy = CompositingStrategy.ModulateAlpha
                             alpha = transitionProgressState.value
                         }
                 )

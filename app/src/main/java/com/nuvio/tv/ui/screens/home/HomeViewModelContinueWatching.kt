@@ -3489,6 +3489,11 @@ internal fun HomeViewModel.removeContinueWatchingPipeline(
     episode: Int? = null,
     isNextUp: Boolean = false
 ) {
+    // A YouTube video comes off its own row only; its history and saved place are left alone.
+    if (com.nuvio.tv.youtube.YouTubeProgress.isYouTubeId(contentId)) {
+        com.nuvio.tv.youtube.YouTubeProgress.hideFromContinueWatching(appContext, contentId)
+        return
+    }
     if (isNextUp) {
         val dismissKey = nextUpDismissKey(contentId, season, episode)
         _uiState.update { state ->

@@ -32,6 +32,14 @@ class LibrarySettingsViewModel @Inject constructor(
 
     fun setDownloadPosterLocation(location: String) = save { it.copy(downloadPosterLocation = location) }
 
+    /**
+     * The share was removed here. If Live TV recordings were set to use it, they go back to the
+     * device, since a recording destination that no longer exists would only fail.
+     */
+    fun onShareRemoved() = save {
+        if (it.recordingStorage == com.nuvio.tv.livetv.record.RecordingStorage.SMB_ID) it.copy(recordingStorage = "") else it
+    }
+
     private fun save(transform: (LiveTvSettings) -> LiveTvSettings) {
         val next = transform(_settings.value)
         _settings.value = next

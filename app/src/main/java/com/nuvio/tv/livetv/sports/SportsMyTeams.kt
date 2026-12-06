@@ -144,6 +144,8 @@ internal fun MyTeamsRows(
     jumpToHero: Int = 0,
     onOpen: (SportsEvent) -> Unit,
     onQuickWatch: (SportsEvent) -> Unit,
+    /** OK on a game card: play its first channel (or open the page when it has none). */
+    onPlay: (SportsEvent) -> Unit,
     onPick: () -> Unit
 ) {
     val playingId = playingKey?.let { key ->
@@ -280,8 +282,8 @@ internal fun MyTeamsRows(
                         .onFocusChanged { heroFocused = it.isFocused; if (it.isFocused) { previewId = null; onFocusKey("hero") } },
                     // Round and round: past the last game back to the first (and left from the first to the last).
                     onStep = { d -> heroIndex = Math.floorMod(heroAt + d, heroes.size) },
-                    onClick = { onOpen(hero) },
-                    onLongClick = { onQuickWatch(hero) }
+                    onClick = { onPlay(hero) },
+                    onLongClick = { onOpen(hero) }
                 )
                 viewModel?.let { vm ->
                     Spacer(Modifier.width(16.dp))
@@ -373,8 +375,8 @@ internal fun MyTeamsRows(
                                                     GameFocus.changed(focusOwner, ev, it.isFocused)
                                                 }
                                                 .steadyRowKeys(state, i, row.events.size) { j -> requesterFor(keyAt(j)) },
-                                            onClick = { onOpen(ev) },
-                                            onLongClick = { onQuickWatch(ev) }
+                                            onClick = { onPlay(ev) },
+                                            onLongClick = { onOpen(ev) }
                                         )
                                     }
                                 }

@@ -10,6 +10,7 @@ import android.util.JsonToken
 import android.util.Log
 import com.nuvio.tv.livetv.data.LiveTvPreferences
 import com.nuvio.tv.livetv.data.LiveTvRepository
+import com.nuvio.tv.livetv.data.fileNameForId
 import com.nuvio.tv.livetv.model.PlaylistSource
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -432,7 +433,7 @@ class OnDemandRepository @Inject constructor(
     private class M3uVodEntry(val name: String, val logo: String?, val group: String, val url: String)
 
     /** The playlist as saved by Live TV (zipped or not). */
-    private fun playlistFile(pl: PlaylistSource) = java.io.File(java.io.File(context.filesDir, "livetv/playlists"), "${pl.id}.m3u")
+    private fun playlistFile(pl: PlaylistSource) = java.io.File(java.io.File(context.filesDir, "livetv/playlists"), "${fileNameForId(pl.id)}.m3u")
 
     /** The playlist's movie and episode entries, read one at a time (never all in memory). */
     private fun m3uVodEntries(file: java.io.File): Sequence<M3uVodEntry> = sequence {

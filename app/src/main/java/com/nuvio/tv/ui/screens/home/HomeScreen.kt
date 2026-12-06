@@ -36,6 +36,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.nuvio.tv.livetv.record.RecordingStorage
+import com.nuvio.tv.ui.screens.player.VodDownloadDialog
 import androidx.tv.material3.Button
 import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
@@ -105,12 +107,7 @@ fun HomeScreen(
     onContinueWatchingStartFromBeginning: (ContinueWatchingItem) -> Unit = onContinueWatchingClick,
     onContinueWatchingPlayManually: (ContinueWatchingItem) -> Unit = onContinueWatchingClick,
     onNavigateToCatalogSeeAll: (String, String, String) -> Unit = { _, _, _ -> },
-    onNavigateToFolderDetail: (String, String) -> Unit = { _, _ -> },
-    /**
-     * A title's Download, from its poster's menu: opens the source list to pick what to save,
-     * without starting playback. Movies and series only; Live TV and YouTube never reach it.
-     */
-    onDownloadTitle: (id: String, type: String, title: String, poster: String?, backdrop: String?) -> Unit = { _, _, _, _, _ -> }
+    onNavigateToFolderDetail: (String, String) -> Unit = { _, _ -> }
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val homeVodActions = com.nuvio.tv.livetv.home.LocalHomeVodActions.current
@@ -526,7 +523,26 @@ fun HomeScreen(
                 posterOptionsTarget = null
             },
             onDownload = {
-                onDownloadTitle(item.id, item.apiType, item.name, item.poster, item.background)
+                // A show has no single episode to save, so its episodes are listed first; a film
+                // has one stream set, so its sources are listed straight away. Either way the
+                // sources open in a dialog on the poster, not on another screen.
+                if (isSeriesLikeType(item.apiType)) {
+                    viewModel.openEpisodePicker(
+                        id = item.id,
+                        type = item.apiType,
+                        title = item.name,
+                        poster = item.poster
+                    )
+                } else {
+                    viewModel.openSourcePicker(
+                        videoId = item.id,
+                        type = item.apiType,
+                        title = item.name,
+                        poster = item.poster,
+                        backdrop = item.background,
+                        contentId = item.id
+                    )
+                }
                 posterOptionsTarget = null
             },
             onToggleLibrary = {
@@ -554,6 +570,80 @@ fun HomeScreen(
                     hostScope.launch { runCatching { store.react(rateKey, reaction) } }
                 }
             }
+        )
+    }
+
+    // Which episode of a show to save. Only a show reaches here: a film's Download goes straight
+    // to its sources.
+    val picker = viewModel.episodePicker.collectAsStateWithLifecycle().value
+    if (picker != null) {
+        val backdrop = posterOptionsTarget?.item?.background
+        EpisodePickerDialog(
+            state = picker,
+            onDismiss = { viewModel.closeEpisodePicker() },
+            onSelectSeason = { viewModel.selectPickerSeason(it) },
+            onPickEpisode = { episode ->
+                viewModel.closeEpisodePicker()
+                // The chosen episode's sources, in the same dialog rather than another screen.
+                viewModel.openSourcePicker(
+                    videoId = episode.id,
+                    type = picker.showType,
+                    title = picker.title,
+                    season = episode.season,
+                    episode = episode.episode,
+                    poster = picker.poster,
+                    backdrop = backdrop,
+                    episodeName = episode.title,
+                    contentId = picker.showId
+                )
+            }
+        )
+    }
+
+    // The sources for a title, in its own dialog. A pick goes to the stream screen only to
+    // resolve that one source — where the debrid and header handling already lives — and lands
+    // straight on the save dialog.
+    val sources = viewModel.sourcePicker.collectAsStateWithLifecycle().value
+    if (sources != null) {
+        SourcePickerDialog(
+            state = sources,
+            onDismiss = { viewModel.closeSourcePicker() },
+            onSelectAddon = { viewModel.selectSourceAddon(it) },
+            onPick = { stream ->
+                val picked = sources
+                // Resolved here and saved from here: the source screen is never opened, so the
+                // list is not shown twice and there is nothing to navigate back from.
+                viewModel.resolveAndSaveSource(
+                    stream = stream,
+                    videoId = picked.videoId,
+                    type = picked.contentType.orEmpty(),
+                    title = picked.title,
+                    poster = picked.poster,
+                    season = picked.season,
+                    episode = picked.episode,
+                    episodeTitle = picked.episodeName,
+                    contentId = picked.contentId
+                )
+                viewModel.closeSourcePicker()
+            }
+        )
+    }
+
+    // Where to put the file, asked on the poster too. This is the same dialog the source screen
+    // used to show, just reached without leaving Home.
+    val pending = viewModel.pendingDownload.collectAsStateWithLifecycle().value
+    if (pending != null) {
+        val storageContext = androidx.compose.ui.platform.LocalContext.current
+        val destinations = remember(storageContext) { RecordingStorage.choices(storageContext) }
+        val smbConfigured = remember(storageContext) { RecordingStorage.isSmbConfigured(storageContext) }
+        VodDownloadDialog(
+            destinations = destinations,
+            supported = true,
+            smbConfigured = smbConfigured,
+            onDownload = { destinationId ->
+                viewModel.startPendingDownload(destinationId, null)
+            },
+            onDismiss = { viewModel.clearPendingDownload() }
         )
     }
 

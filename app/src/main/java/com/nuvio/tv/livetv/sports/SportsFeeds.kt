@@ -120,7 +120,7 @@ internal class SportsFeeds {
     fun tvListingsRaw(): String = get(DATA_URL + "sportsdb/tv.json")
 
     /** Team colours from TheSportsDB for every team-sport league in nuvio-data (re-read weekly by its job). */
-    fun teamColorsRaw(): String = get(DATA_URL + "sportsdb/colors.json")
+    fun teamColorsRaw(): String = get(DATA_URL + "colors.json")
 
     /** TheSportsDB's rugby games on now, with the match minute (the nuvio-data scores job, every few minutes). */
     fun rugbyLiveRaw(): String = get(DATA_URL + "sportsdb/rugby-live.json")

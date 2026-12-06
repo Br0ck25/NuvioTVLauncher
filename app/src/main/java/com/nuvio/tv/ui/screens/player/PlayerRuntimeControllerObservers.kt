@@ -359,6 +359,7 @@ internal fun PlayerRuntimeController.observeSubtitleSettings() {
                     showPlayerLoadingStatus = settings.showPlayerLoadingStatus,
                     showPlaybackInfo = settings.showPlaybackInfo,
                     hiddenPlayerControls = settings.hiddenPlayerControls,
+                    playerControlOrder = settings.playerControlOrder,
                     seekPreviewEnabled = settings.seekPreviewEnabled,
                     playbackIssueReportsEnabled = settings.playbackIssueReportsEnabled,
                     showLoadingOverlay = shouldShowOverlay,
@@ -456,6 +457,17 @@ internal fun PlayerRuntimeController.observeSubtitleSettings() {
             mpvHardwareDecodeModeSetting = settings.mpvHardwareDecodeMode
             if (isUsingMpvEngine() && previousMpvHardwareDecodeMode != mpvHardwareDecodeModeSetting) {
                 mpvView?.applyHardwareDecodeMode(mpvHardwareDecodeModeSetting)
+            }
+
+            val previousMpvAnimeUpscaler = mpvAnimeUpscalerEnabledSetting
+            val previousMpvAnimeLineSharpen = mpvAnimeLineSharpenEnabledSetting
+            mpvAnimeUpscalerEnabledSetting = settings.mpvAnimeUpscalerEnabled
+            mpvAnimeLineSharpenEnabledSetting = settings.mpvAnimeLineSharpenEnabled
+            if (isUsingMpvEngine() &&
+                (previousMpvAnimeUpscaler != mpvAnimeUpscalerEnabledSetting ||
+                    previousMpvAnimeLineSharpen != mpvAnimeLineSharpenEnabledSetting)
+            ) {
+                mpvView?.applyAnimeShaders(mpvAnimeUpscalerEnabledSetting, mpvAnimeLineSharpenEnabledSetting)
             }
 
             val resolvedAudioLanguages = resolvePreferredAudioLanguages(

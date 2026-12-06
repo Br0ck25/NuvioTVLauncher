@@ -425,6 +425,9 @@ object LiveTvSearchBridge {
     val pending = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
 
     fun request(programTitle: String) {
+        // Only Live TV asks for a search this way (the player and the guide), so it is searched
+        // the way the guide's search is: Live TV channels only, not the whole library.
+        origin.value = GUIDE
         pending.value = cleanTitle(programTitle).ifBlank { programTitle.trim() }
     }
 

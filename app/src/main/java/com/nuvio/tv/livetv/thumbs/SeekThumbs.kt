@@ -619,7 +619,11 @@ object SeekThumbs {
                 }
             }
             val r = retriever ?: try {
-                MediaMetadataRetriever().also { it.setDataSource(s.url, s.headers) }.also { retriever = it }
+                MediaMetadataRetriever().also {
+                    // A saved download is a file on this device; the headers form only takes a URL.
+                    if (s.url.startsWith("file://", true)) it.setDataSource(android.net.Uri.parse(s.url).path)
+                    else it.setDataSource(s.url, s.headers)
+                }.also { retriever = it }
             } catch (e: Exception) {
                 fail("This video couldn't be opened for thumbnails")
                 return null

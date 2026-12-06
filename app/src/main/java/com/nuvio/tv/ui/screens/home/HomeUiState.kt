@@ -259,7 +259,8 @@ sealed class HomeEvent {
 
 /** Upcoming episodes stay in Next Up but cannot be marked until they air. */
 internal fun ContinueWatchingItem.canMarkWatched(): Boolean = when (this) {
-    is ContinueWatchingItem.InProgress -> true
+    // A YouTube video has no watched flag to set; its card offers Remove instead.
+    is ContinueWatchingItem.InProgress -> progress.contentType != "youtube"
     is ContinueWatchingItem.NextUp -> info.hasAired
 }
 

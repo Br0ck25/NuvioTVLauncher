@@ -335,6 +335,44 @@ class LiveTvRecorder @Inject constructor(
         stopServiceIfIdle()
     }
 
+    /**
+     * Gives a finished recording a new label. Only its info.json changes: the media, the playlists
+     * and any series rule stay where they are. A recording on the share has its copy there written
+     * too. Throws with the reason when the name can't be saved.
+     */
+    fun rename(expected: LiveTvRecording, title: String): LiveTvRecording {
+        val current = _recordings.value.firstOrNull { it.id == expected.id } ?: error("This recording is no longer available")
+        val newTitle = RecordingTitles.normalized(title)
+        val dir = File(current.dir)
+        val local = File(dir, "info.json")
+        val share = if (current.smb) SmbSettings.load(context) else null
+        if (current.smb && share == null) error("The network folder isn't set up on this device")
+        val remote = "${current.shareDir}/info.json"
+        RecordingTitles.rename(
+            expected = current,
+            value = newTitle,
+            read = {
+                if (local.isFile) local.readText()
+                else share?.let { SmbClient.readText(it, remote) } ?: error("This recording is no longer available")
+            },
+            replace = { text, beforeCommit ->
+                if (local.isFile) {
+                    RecordingTitles.replaceLocal(dir, text) {
+                        beforeCommit()
+                        if (share != null && !SmbClient.writeText(share, remote, text)) error("The name could not be saved on the network folder")
+                    }
+                } else {
+                    beforeCommit()
+                    if (share == null || !SmbClient.writeText(share, remote, text)) error("The name could not be saved on the network folder")
+                }
+            },
+            stillCurrent = { _recordings.value.any { it.id == current.id && it.title == current.title } }
+        )
+        val renamed = current.copy(title = newTitle)
+        update(renamed)
+        return renamed
+    }
+
     /** How far a move between drives has got (null when nothing is being moved). */
     data class MoveProgress(val title: String, val doneBytes: Long, val totalBytes: Long, val index: Int, val count: Int)
 

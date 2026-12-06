@@ -32,6 +32,7 @@ import com.nuvio.tv.core.tracking.toggleTrackingMembershipSelection
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.MetaTrailer
 import com.nuvio.tv.domain.model.NextToWatch
+import com.nuvio.tv.domain.model.PosterShape
 import com.nuvio.tv.domain.model.TmdbSettings
 import com.nuvio.tv.domain.model.TraktCommentReview
 import com.nuvio.tv.domain.model.Video
@@ -57,6 +58,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -155,6 +157,8 @@ class MetaDetailsViewModel @Inject constructor(
 
     val lastFocusedEpisodeIdBySeason = androidx.compose.runtime.mutableStateMapOf<Int, String>()
     private var episodeRatingsJob: Job? = null
+    private var earlyMdbListRatingsJob: Job? = null
+    private val earlyRatingsImdbIdPattern = Regex("tt\\d+")
     private var nextToWatchJob: Job? = null
     private var commentsJob: Job? = null
     private var commentsLoadMoreJob: Job? = null
@@ -811,6 +815,7 @@ class MetaDetailsViewModel @Inject constructor(
                     selectedSharedTrailer = null
                 )
             }
+            startEarlyMdbListRatings(isMdbListActive)
 
             val metaLookupId = resolveMetaLookupId(itemId = itemId, itemType = itemType)
             // Update effective content ID as early as possible so watch-progress
@@ -1470,6 +1475,9 @@ class MetaDetailsViewModel @Inject constructor(
             )
         }.getOrNull()
 
+        // The meta-based result always wins over the early cached lookup.
+        earlyMdbListRatingsJob?.cancel()
+        earlyMdbListRatingsJob = null
         _uiState.update { state ->
             state.copy(
                 mdbListRatings = ratingsResult?.ratings,
@@ -1478,6 +1486,64 @@ class MetaDetailsViewModel @Inject constructor(
             )
         }
     }
+
+    /**
+     * Looks up MDBList ratings by the navigation IMDb id while the meta request is still running,
+     * so ratings already in the loader's memory or disk cache are in the state when the meta
+     * arrives and show with the first detail frame. It uses the same repository call (and so the
+     * same filtering) as [loadMDBListRatings], which still runs after the meta loads and replaces
+     * this result; this job is cancelled before that happens.
+     */
+    private fun startEarlyMdbListRatings(isMdbListActive: Boolean) {
+        earlyMdbListRatingsJob?.cancel()
+        earlyMdbListRatingsJob = null
+        if (!isMdbListActive || isServerItem) return
+        // Only for IMDb ids: the meta-based lookup resolves IMDb first, so this hits the same
+        // cache entry (and shares the same in-flight request) instead of making a second one.
+        val imdbId = earlyRatingsImdbIdPattern.find(itemId)?.value ?: return
+        earlyMdbListRatingsJob = viewModelScope.launch {
+            val settings = mdbListSettingsDataStore.settings.first()
+            val result = runCatching {
+                mdbListRepository.getRatingsForMeta(
+                    meta = earlyRatingsLookupMeta(imdbId),
+                    fallbackItemId = itemId,
+                    fallbackItemType = itemType
+                )
+            }.getOrNull() ?: return@launch
+            // Main-thread confined: once loadMDBListRatings has cancelled this job, never apply.
+            ensureActive()
+            _uiState.update { state ->
+                state.copy(
+                    mdbListRatings = result.ratings,
+                    mdbListRatingOrder = settings.enabledRatingOrder()
+                )
+            }
+        }
+    }
+
+    private fun earlyRatingsLookupMeta(imdbId: String) = Meta(
+        id = imdbId,
+        type = ContentType.fromString(itemType),
+        rawType = itemType,
+        name = imdbId,
+        poster = null,
+        posterShape = PosterShape.POSTER,
+        background = null,
+        logo = null,
+        description = null,
+        releaseInfo = null,
+        imdbRating = null,
+        genres = emptyList(),
+        runtime = null,
+        director = emptyList(),
+        cast = emptyList(),
+        videos = emptyList(),
+        country = null,
+        awards = null,
+        language = null,
+        links = emptyList(),
+        imdbId = imdbId
+    )
 
     private fun loadEpisodeRatingsAsync(meta: Meta) {
         episodeRatingsJob?.cancel()
