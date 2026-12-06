@@ -1,0 +1,40 @@
+# One click: Brock's newest version branch + the latest Nuvio One release + this branch, checked, built, and sent
+# to Brock as a pull request when the build passes. Run it from your work branch ("Use workflow from").
+# Secrets: LAUNCHER_PR_TOKEN (classic token: repo + workflow), CLAUDE_CODE_OAUTH_TOKEN (`claude setup-token`).
+name: "Launcher: ship beta"
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: launcher-ship
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  prepare:
+    if: github.repository != 'Br0ck25/NuvioTVLauncher'
+    uses: ./.github/workflows/launcher-prepare.yml
+    with:
+      kind: beta
+    secrets: inherit
+
+  send:
+    needs: prepare
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.branch }}
+          fetch-depth: 0
+      - name: Open the pull request on Brock's repo
+        env:
+          GH_TOKEN: ${{ secrets.LAUNCHER_PR_TOKEN }}
+          TARGET: ${{ needs.prepare.outputs.target }}
+        run: |
+          git fetch --no-tags https://github.com/Br0ck25/NuvioTVLauncher.git "+refs/heads/$TARGET:refs/remotes/brock/$TARGET"
+          bash scripts/launcher_send_pr.sh beta "${{ needs.prepare.outputs.branch }}" "$TARGET" \
+            "${{ needs.prepare.outputs.nuvio }}" "${{ needs.prepare.outputs.build_url }}"
