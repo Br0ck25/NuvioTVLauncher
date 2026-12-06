@@ -245,7 +245,7 @@ fun SettingsScreen(
     val visibleSections = visibleCategories.map { category -> settingsSectionSpec(category) }
 
     val isRtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
-    val isHorizonStyle = NuvioTheme.settingsUiStyle == SettingsUiStyle.HORIZON
+    val isHorizonStyle = NuvioTheme.settingsUiStyle == SettingsUiStyle.HORIZON || com.nuvio.tv.launcher.rememberIsPhone() // Fork: phone uses the top tab rail
     var selectedCategory by rememberSaveable {
         mutableStateOf(
             SettingsLaunch.pendingCategory

@@ -13,10 +13,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
@@ -59,6 +62,20 @@ fun phoneHomeRowPadding(tv: Dp): Dp = if (rememberIsPhone()) 16.dp else tv
 @Composable
 fun phoneHomeRowsFraction(tv: Float): Float = if (rememberIsPhone()) 0.7f else tv
 
+/**
+ * A finger tap on a TV card. The TV cards act on D-pad select and accessibility clicks only, so on a phone a tap did
+ * nothing; this adds the tap. On a TV it adds nothing.
+ */
+@Composable
+fun Modifier.phoneTap(onClick: () -> Unit, onLongPress: (() -> Unit)? = null): Modifier {
+    if (!rememberIsPhone()) return this
+    val latest = androidx.compose.runtime.rememberUpdatedState(onClick)
+    val latestLong = androidx.compose.runtime.rememberUpdatedState(onLongPress)
+    return pointerInput(Unit) {
+        detectTapGestures(onTap = { latest.value() }, onLongPress = { latestLong.value?.invoke() })
+    }
+}
+
 /** Pages that fit in the bar: Settings (pinned) always stays, the rest are the first ones in menu order. */
 private fun barItems(all: List<DrawerItem>): List<DrawerItem> {
     val pages = all.filter { !it.isGroup && !it.isChild && it.appPackage == null && it.route != com.nuvio.tv.ui.navigation.Screen.Apps.route }
@@ -79,7 +96,9 @@ fun LauncherPhoneScaffold(
     onSelect: (DrawerItem) -> Unit,
 ) {
     Column(Modifier.fillMaxSize()) {
-        Box(Modifier.weight(1f).fillMaxWidth()) {
+        // Search draws its field at the very top; keep it below the status bar (Home draws behind it on purpose).
+        val insets = if (currentRoute == com.nuvio.tv.ui.navigation.Screen.Search.route) Modifier.statusBarsPadding() else Modifier
+        Box(Modifier.weight(1f).fillMaxWidth().then(insets)) {
             NuvioNavHost(
                 navController = navController,
                 startDestination = startDestination,

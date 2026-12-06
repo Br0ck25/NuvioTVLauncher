@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.components
 
+import com.nuvio.tv.launcher.phoneTap
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
@@ -321,6 +322,7 @@ fun ContentCard(
             },
             modifier = Modifier
                 .fillMaxWidth()
+                .phoneTap(onClick, onLongPress) // Fork: a finger tap and long press on a phone
                 .onFocusChanged { state ->
                     val focusedNow = state.isFocused
                     if (needsFocusState) {
