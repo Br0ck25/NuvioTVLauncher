@@ -71,13 +71,10 @@ internal fun SectionScalingSettingsCard(
         }
         // Controls on the left, sample on the right: the preview stays in view while the
         // sliders are being adjusted, instead of sitting below them off screen.
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
-            verticalAlignment = Alignment.Top
-        ) {
+        // Fork: stacked instead of side by side in the mobile view
+        val controlsPane: @Composable (Modifier) -> Unit = { paneModifier ->
             Column(
-                modifier = Modifier.weight(1f),
+                modifier = paneModifier,
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 SettingsActionRow(
@@ -105,11 +102,28 @@ internal fun SectionScalingSettingsCard(
                     onClick = { viewModel.resetAll() }
                 )
             }
+        }
+        val samplePane: @Composable (Modifier) -> Unit = { paneModifier ->
             Column(
-                modifier = Modifier.weight(1f),
+                modifier = paneModifier,
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 SectionScalingPreview(selectedSection, scale)
+            }
+        }
+        if (com.nuvio.tv.mobile.rememberIsMobileView()) {
+            Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                controlsPane(Modifier.fillMaxWidth())
+                samplePane(Modifier.fillMaxWidth())
+            }
+        } else {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                verticalAlignment = Alignment.Top
+            ) {
+                controlsPane(Modifier.weight(1f))
+                samplePane(Modifier.weight(1f))
             }
         }
     }
