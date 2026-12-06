@@ -3,8 +3,8 @@ package com.nuvio.tv.core.launcher
 /**
  * The page the TV serves to a phone on the same Wi-Fi: a short wizard in the look of the TV's first-run screen. It
  * polls the TV's status, so each step moves on by itself as the user flips the switch on the TV; once debugging is on,
- * the whole setup runs at once (Home button, notifications, then the one-time speed-up compile; the background settings
- * apply quietly). A phone can't run ADB, so the TV runs the commands on itself (see [LocalAdbSetup]). "More options" keeps
+ * the whole setup runs at once (Home button, notifications; the background settings and the speed-up compile follow
+ * quietly). A phone can't run ADB, so the TV runs the commands on itself (see [LocalAdbSetup]). "More options" keeps
  * only what setup doesn't already do, each with a line saying when you'd want it, plus the commands for a computer.
  */
 internal object LauncherSetupPage {
@@ -136,7 +136,6 @@ pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-si
 <div class="step" data-s="connect"><div class="ic"></div><div><b>Connecting to your TV</b><span>Through the debugging switch you just turned on.</span></div></div>
 <div class="step" data-s="home"><div class="ic"></div><div><b>Taking over the Home button</b><span>So pressing Home on your remote opens Nuvio.</span></div></div>
 <div class="step" data-s="notifications"><div class="ic"></div><div><b>Allowing notifications</b><span>So the bell on Nuvio's Home shows your TV's notifications.</span></div></div>
-<div class="step" data-s="compile"><div class="ic"></div><div><b>Optimising for speed</b><span>A one-time step so Nuvio runs smoothly from the start. About a minute; keep the TV on.</span></div></div>
 </div>
 </div>
 
@@ -166,7 +165,7 @@ pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-si
 </details>
 </div>
 <script>
-var started=false,asked=false,toolRun=false,setupDone=false,steps=['connect','home','notifications','compile'];
+var started=false,asked=false,toolRun=false,setupDone=false,steps=['connect','home','notifications'];
 function el(i){return document.getElementById(i)}
 function show(id){['welcome','dev','debug','pair','work','done','fail'].forEach(function(s){el(s).classList.toggle('hide',s!==id)})}
 function post(url,body){return fetch(url,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body||''}).then(function(r){return r.json()})}
