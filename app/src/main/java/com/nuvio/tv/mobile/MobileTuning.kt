@@ -1,5 +1,6 @@
 package com.nuvio.tv.mobile
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -35,3 +36,14 @@ fun Modifier.mobileTap(onClick: () -> Unit, onLongPress: (() -> Unit)? = null): 
 @Composable
 fun Modifier.mobileScrollX(): Modifier =
     if (rememberIsMobileView()) horizontalScroll(rememberScrollState()) else this
+
+/** In the mobile view, a tap opens [url] in the browser (the phone cannot scan its own QR code). No-op elsewhere. */
+@androidx.compose.runtime.Composable
+fun Modifier.mobileOpenLink(url: String): Modifier {
+    if (!rememberIsMobileView()) return this
+    val context = androidx.compose.ui.platform.LocalContext.current
+    return this.clickable {
+        val target = if (url.startsWith("http")) url else "https://$url"
+        runCatching { context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(target))) }
+    }
+}

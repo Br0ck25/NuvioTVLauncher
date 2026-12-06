@@ -24,7 +24,7 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `ui/screens/detail/MetaDetailsScreen.kt` | `mobileScrollX()` on the details tab row, `mobileTap` on each tab |
 | `ui/screens/setup/LauncherHostCompose.kt` | `LauncherSetupGate` returns early in the mobile view (and marks the setup done): no launcher setup |
 | `ui/screens/home/LauncherHomeOverlays.kt` | The Home top bar (bell, settings gear, clock) is not drawn in the mobile view |
-| `ui/screens/account/AuthQrSignInScreen.kt` | `mobileTap` on its three buttons (Refresh QR / Sign out, Continue without account, email sign-in) |
+| `ui/screens/account/AuthQrSignInScreen.kt` | `mobileOpenLink` on the "go to nuvio.tv/link" line (a phone cannot scan its own QR), and `mobileTap` on its three buttons (Refresh QR / Sign out, Continue without account, email sign-in) |
 | `ui/screens/ExperienceModeSelectionScreen.kt` | `mobileTap` on the two cards, `mobileHomeRowPadding` for the side margin |
 | `ui/screens/settings/SettingsScreen.kt` | `isHorizonStyle` is also true on a phone: tab rail on top, content below |
 

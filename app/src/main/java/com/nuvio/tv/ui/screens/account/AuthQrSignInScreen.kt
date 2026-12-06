@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.account
 
+import com.nuvio.tv.mobile.mobileOpenLink
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -596,6 +597,7 @@ private fun AuthQrManualCodeDetails(
             Spacer(modifier = Modifier.height(18.dp))
             Text(
                 text = stringResource(R.string.auth_qr_manual_instruction, displayVerificationUri(displayUri)),
+                modifier = Modifier.mobileOpenLink(displayUri), // Fork: tap opens the link in the mobile view
                 style = MaterialTheme.typography.bodyMedium,
                 color = AuthTextSecondary,
                 textAlign = TextAlign.Center
