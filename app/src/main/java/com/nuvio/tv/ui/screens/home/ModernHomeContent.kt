@@ -1160,10 +1160,11 @@ fun ModernHomeContent(
             // Launcher: a highlighted Apps-row app replaces the hero picture with its own artwork.
             val appsRowShowing = AppsRowBackdrop(coverHero = true)
 
-            val heroMetadataModifier = remember(rowHorizontalPadding, rowsViewportHeight) {
+            val mobileHeroExtra = com.nuvio.tv.mobile.mobileDp(0.dp, 92.dp) // Fork
+            val heroMetadataModifier = remember(rowHorizontalPadding, rowsViewportHeight, mobileHeroExtra) {
                 Modifier
                     .align(Alignment.BottomStart)
-                    .padding(start = rowHorizontalPadding, end = NuvioTheme.spacing.xxxl, bottom = NuvioTheme.spacing.none + rowsViewportHeight + NuvioTheme.spacing.lg)
+                    .padding(start = rowHorizontalPadding, end = NuvioTheme.spacing.xxxl, bottom = NuvioTheme.spacing.none + rowsViewportHeight + NuvioTheme.spacing.lg + mobileHeroExtra) // Fork: room for View Details on a phone
                     .fillMaxWidth(MODERN_HERO_TEXT_WIDTH_FRACTION)
             }
 
@@ -1184,6 +1185,20 @@ fun ModernHomeContent(
                 descriptionAutoScrollEnabled = uiState.heroDescriptionAutoScrollEnabled,
                 modifier = heroMetadataModifier
             )
+
+            if (com.nuvio.tv.mobile.rememberIsMobileView() && !appsRowShowing) { // Fork: View Details and the page dots, phone only
+                val heroRow = carouselRows.list.firstOrNull { it.key == activeRowKey.value }
+                val heroItem = heroRow?.items?.list?.getOrNull(activeItemIndex.intValue)
+                val catalogPayload = heroItem?.payload as? ModernPayload.Catalog
+                val cwPayload = heroItem?.payload as? ModernPayload.ContinueWatching
+                com.nuvio.tv.mobile.MobileHomeHeroActions(
+                    canOpen = catalogPayload != null || cwPayload != null,
+                    onOpen = { catalogPayload?.let { onNavigateToDetail(it.itemId, it.itemType, it.addonBaseUrl) } ?: cwPayload?.let { onNavigateToDetail(it.item.contentId(), it.item.contentType(), "") } },
+                    count = heroRow?.items?.list?.size ?: 0,
+                    index = activeItemIndex.intValue,
+                    modifier = Modifier.align(Alignment.BottomStart).padding(bottom = rowsViewportHeight + NuvioTheme.spacing.lg)
+                )
+            }
 
             val latestOnFocusedRowKeyChanged by rememberUpdatedState(onFocusedRowKeyChanged)
             val onActiveRowKeyChangeLambda = remember {
