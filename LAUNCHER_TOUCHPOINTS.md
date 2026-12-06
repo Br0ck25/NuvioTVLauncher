@@ -2,7 +2,7 @@
 
 How to add code without growing this list: see `LAUNCHER_RULES.md`.
 
-This branch is Nuvio One `1.2.0-beta.4.2.1` (commit `8ec6830`, the last build Nuvio One published)
+This branch is the Nuvio One release in `NUVIO_ONE_BASE` (now `1.2.0-beta.4.7`, commit `c80b09ee5`)
 plus the launcher layer. The edits listed below are the only changes to Nuvio One's files.
 
 To check whether a bug is ours or Nuvio One's, build that tag. If the bug is there, it is theirs.

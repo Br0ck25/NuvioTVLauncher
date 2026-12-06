@@ -71,7 +71,9 @@ Settings that other code needs a hook for: put the screen in our own file and gi
    then re-apply our hook lines.
 3. A conflict in a file that is **not** on that list means we edited a file without recording it: fix the
    list and consider moving the code out.
-4. Build, run `core/launcher` and `core/apps` tests. The build's APK size guard must pass (section 6).
+4. Put the merged release's commit and tag in `NUVIO_ONE_BASE`, then run `scripts/gen_map.py` (it lists our
+   files as those added since that commit).
+5. Build, run `core/launcher` and `core/apps` tests. The build's APK size guard must pass (section 6).
 
 ## 6. APK size
 

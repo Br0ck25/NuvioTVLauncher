@@ -24,6 +24,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # docs/MAP.md must match our files (scripts/gen_map.py). Only the Nuvio One base commit is fetched.
+      - name: Code map is current
+        run: |
+          git fetch --depth=1 origin "$(cut -d' ' -f1 NUVIO_ONE_BASE)"
+          python3 scripts/gen_map.py --check
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
