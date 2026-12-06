@@ -392,7 +392,7 @@ internal fun ModernHomeRowsList(
                         }
                     },
                 ),
-            contentPadding = PaddingValues(bottom = rowsViewportHeight),
+            contentPadding = PaddingValues(bottom = com.nuvio.tv.mobile.mobileDp(rowsViewportHeight, 0.dp)), // Fork: no blank scroll past the last row on a phone
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xl)
         ) {
             itemsIndexed(

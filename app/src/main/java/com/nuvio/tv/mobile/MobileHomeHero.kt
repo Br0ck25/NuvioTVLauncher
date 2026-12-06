@@ -25,18 +25,18 @@ import androidx.tv.material3.Text
 @Composable
 fun MobileHomeHeroActions(canOpen: Boolean, onOpen: () -> Unit, count: Int, index: Int, modifier: Modifier = Modifier) {
     if (!rememberIsMobileView()) return
-    Column(modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         if (canOpen) {
             Box(
                 Modifier
                     .height(44.dp)
                     .clip(RoundedCornerShape(22.dp))
-                    .background(Color.White.copy(alpha = 0.18f))
+                    .background(Color(0xFFF5F6F8))
                     .mobileTap(onClick = onOpen)
                     .padding(horizontal = 28.dp),
                 contentAlignment = Alignment.Center
             ) {
-                Text("View Details", color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                Text("View Details", color = Color(0xFF111111), fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
             }
         }
         if (count > 1) {

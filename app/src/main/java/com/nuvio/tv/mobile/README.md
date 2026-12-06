@@ -56,3 +56,6 @@ New phone code goes here. A file outside this package gets one line that calls i
 ## Checking the hooks
 
 `grep -rn "tv.mobile" app/src --include=*.kt` lists every place outside this package that calls in.
+| `ui/screens/home/ModernHomeRowsList.kt` | No blank scroll past the last row on a phone (`contentPadding` bottom) |
+| `ui/screens/home/ModernHomeHero.kt` | Phone hero: centred logo and meta, bigger logo, no description |
+| `ui/screens/home/ModernHomeContent.kt` | Phone hero is static: first catalog row's first title; full-width centred text; asks for its artwork once |

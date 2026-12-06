@@ -524,7 +524,7 @@ fun ModernHomeContent(
         val resolvedActive = when {
             existingActive != null -> existingActive
             hadActiveRow -> null // Wait for data to reappear
-            else -> firstRow     // Initial state
+            else -> firstRow.let { first -> if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) carouselRows.list.firstOrNull { r -> r.items.list.firstOrNull()?.payload is ModernPayload.Catalog } ?: first else first } // Fork: the phone's hero is the first catalog title, not Continue Watching
         }
 
         if (resolvedActive != null) {
@@ -763,10 +763,11 @@ fun ModernHomeContent(
             val activeCarouselItemState = remember(carouselRows, rowByKey) {
                 derivedStateOf {
                     val activeKey = activeRowKey.value
-                    val row = if (activeKey == null) null
+                    val phoneHeroRow = if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) carouselRows.list.firstOrNull { r -> r.items.list.firstOrNull()?.payload is ModernPayload.Catalog } else null // Fork: the phone's hero is static: the first catalog row
+                    val row = if (phoneHeroRow != null) phoneHeroRow else if (activeKey == null) null
                     else rowByKey[activeKey]
                     
-                    val index = activeItemIndex.intValue
+                    val index = if (phoneHeroRow != null) 0 else activeItemIndex.intValue
                     val clampedIdx = row?.let {
                         index.coerceIn(0, (it.items.size - 1).coerceAtLeast(0))
                     } ?: 0
@@ -1161,11 +1162,13 @@ fun ModernHomeContent(
             val appsRowShowing = AppsRowBackdrop(coverHero = true)
 
             val mobileHeroExtra = com.nuvio.tv.mobile.mobileDp(0.dp, 92.dp) // Fork
-            val heroMetadataModifier = remember(rowHorizontalPadding, rowsViewportHeight, mobileHeroExtra) {
+            val mobileHeroEnd = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, rowHorizontalPadding) // Fork
+            val mobileHeroWidth = com.nuvio.tv.mobile.mobileDp(MODERN_HERO_TEXT_WIDTH_FRACTION.dp, 1.dp).value // Fork
+            val heroMetadataModifier = remember(rowHorizontalPadding, rowsViewportHeight, mobileHeroExtra, mobileHeroEnd, mobileHeroWidth) {
                 Modifier
                     .align(Alignment.BottomStart)
-                    .padding(start = rowHorizontalPadding, end = NuvioTheme.spacing.xxxl, bottom = NuvioTheme.spacing.none + rowsViewportHeight + NuvioTheme.spacing.lg + mobileHeroExtra) // Fork: room for View Details on a phone
-                    .fillMaxWidth(MODERN_HERO_TEXT_WIDTH_FRACTION)
+                    .padding(start = rowHorizontalPadding, end = mobileHeroEnd, bottom = NuvioTheme.spacing.none + rowsViewportHeight + NuvioTheme.spacing.lg + mobileHeroExtra) // Fork: room for View Details on a phone
+                    .fillMaxWidth(mobileHeroWidth) // Fork: full width, centred, on a phone
             }
 
             if (!appsRowShowing) HeroTitleBlock(
@@ -1187,16 +1190,17 @@ fun ModernHomeContent(
             )
 
             if (com.nuvio.tv.mobile.rememberIsMobileView() && !appsRowShowing) { // Fork: View Details and the page dots, phone only
-                val heroRow = carouselRows.list.firstOrNull { it.key == activeRowKey.value }
-                val heroItem = heroRow?.items?.list?.getOrNull(activeItemIndex.intValue)
+                val heroRow = carouselRows.list.firstOrNull { r -> r.items.list.firstOrNull()?.payload is ModernPayload.Catalog } ?: carouselRows.list.firstOrNull { it.key == activeRowKey.value }
+                val heroItem = heroRow?.items?.list?.getOrNull(0)
                 val catalogPayload = heroItem?.payload as? ModernPayload.Catalog
                 val cwPayload = heroItem?.payload as? ModernPayload.ContinueWatching
+                LaunchedEffect(heroItem?.metaPreview?.id) { heroItem?.metaPreview?.let { onItemFocus(it) } } // Fork: nothing is focused by touch, so ask for the hero's artwork and logo
                 com.nuvio.tv.mobile.MobileHomeHeroActions(
                     canOpen = catalogPayload != null || cwPayload != null,
                     onOpen = { catalogPayload?.let { onNavigateToDetail(it.itemId, it.itemType, it.addonBaseUrl) } ?: cwPayload?.let { onNavigateToDetail(it.item.contentId(), it.item.contentType(), "") } },
                     count = heroRow?.items?.list?.size ?: 0,
-                    index = activeItemIndex.intValue,
-                    modifier = Modifier.align(Alignment.BottomStart).padding(bottom = rowsViewportHeight + NuvioTheme.spacing.lg)
+                    index = 0,
+                    modifier = Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(bottom = rowsViewportHeight + NuvioTheme.spacing.lg)
                 )
             }
 
