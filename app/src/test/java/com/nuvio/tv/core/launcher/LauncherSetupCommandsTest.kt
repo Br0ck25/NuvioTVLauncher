@@ -25,7 +25,15 @@ class LauncherSetupCommandsTest {
     @Test
     fun disablingTheStockLauncherIsOptionalAndOnlyTouchesTheLauncher() {
         // Turning off the setup service took a TV's Wi-Fi down, so only the launcher is disabled.
-        assertEquals(listOf("pm disable-user --user 0 com.google.android.apps.tv.launcherx"), DeviceCommands.disableStock)
+        assertEquals(
+            listOf(
+                "pm disable-user --user 0 com.google.android.apps.tv.launcherx",
+                "pm disable-user --user 0 com.google.android.tvlauncher", // Android TV Home (Shield)
+                "pm disable-user --user 0 com.google.android.leanbacklauncher"
+            ),
+            DeviceCommands.disableStock
+        )
+        assertTrue(all.any { "pm enable com.google.android.tvlauncher" in it })
         assertTrue(all.none { "pm disable" in it && "setupwraith" in it })
         assertTrue(all.any { "pm enable com.google.android.apps.tv.launcherx" in it })
         assertTrue(all.any { "pm enable com.google.android.tungsten.setupwraith" in it })
@@ -33,10 +41,12 @@ class LauncherSetupCommandsTest {
 
     @Test
     fun uninstallingTheStockLauncherIsPerUserAndUndoneByTheReEnableCommands() {
-        assertEquals(listOf("pm uninstall --user 0 com.google.android.apps.tv.launcherx"), DeviceCommands.uninstallStock)
+        assertTrue("pm uninstall --user 0 com.google.android.apps.tv.launcherx" in DeviceCommands.uninstallStock)
+        assertTrue("pm uninstall --user 0 com.google.android.tvlauncher" in DeviceCommands.uninstallStock)
         assertTrue(all.any { "pm uninstall --user 0 com.google.android.apps.tv.launcherx" in it })
         // The re-enable commands bring an uninstalled launcher back, not only a disabled one.
         assertTrue(DeviceCommands.enableStock.any { it == "cmd package install-existing --user 0 com.google.android.apps.tv.launcherx" })
+        assertTrue(DeviceCommands.enableStock.any { it == "cmd package install-existing --user 0 com.google.android.tvlauncher" })
         assertTrue(all.any { "install-existing --user 0 com.google.android.apps.tv.launcherx" in it })
     }
 

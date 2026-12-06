@@ -188,7 +188,7 @@ internal class PhonePairingSession(
             "devPath" to DebuggingStatus.developerOptionsPath(appContext),
             "debugName" to DebuggingStatus.debuggingName(appContext),
             "debugPath" to DebuggingStatus.debuggingPath(appContext),
-            "googleTv" to (DebuggingStatus.family(appContext) == TvFamily.GOOGLE_TV)
+            "stockTools" to (DebuggingStatus.family(appContext).let { it == TvFamily.GOOGLE_TV || it == TvFamily.SHIELD })
         )
         val state = when (val s = mutableState.value) {
             State.Idle -> mapOf("state" to "idle")

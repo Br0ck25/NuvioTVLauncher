@@ -17,19 +17,19 @@ internal object LauncherSetupPage {
         Tool(DeviceAction.RESTORE_ORIGINAL, "Go back to the TV's own launcher", "Home opens the launcher your TV came with again. Do this before uninstalling Nuvio.")
     )
 
-    /** Only on Google TV, which can keep taking Home back. These switch Google TV's launcher itself off and on. */
-    private val googleTvTools = listOf(
+    /** Only on Google TV and the Shield, which keep taking Home back. These switch the TV's own launcher off and on. */
+    private val stockTools = listOf(
         Tool(
-            DeviceAction.DISABLE_STOCK, "Turn off Google TV's launcher",
-            "Only if Home keeps going back to Google TV. If Nuvio's Home button override is ever lost, Home shows a black screen until you turn it back on here.",
-            confirm = "Turn off Google TV's launcher? If Nuvio's Home button override stops working, Home shows a black screen until you turn it back on from this page."
+            DeviceAction.DISABLE_STOCK, "Turn off the TV's own launcher",
+            "Home then has only Nuvio to open, with no override needed on the Shield. If Home ever shows a black screen, turn it back on here.",
+            confirm = "Turn off the TV's own launcher? If Home ever shows a black screen, turn it back on from this page."
         ),
         Tool(
-            DeviceAction.UNINSTALL_STOCK, "Remove Google TV's launcher",
-            "Like turning it off, but it stays off after a restart (some TVs turn it back on). Riskier for the same reason.",
-            confirm = "Remove Google TV's launcher for this user? If Nuvio's Home button override stops working, Home shows a black screen until you turn it back on from this page."
+            DeviceAction.UNINSTALL_STOCK, "Remove the TV's own launcher",
+            "Like turning it off, but it stays off after a restart (a Chromecast turns it back on). Riskier for the same reason.",
+            confirm = "Remove the TV's own launcher for this user? If Home ever shows a black screen, turn it back on from this page."
         ),
-        Tool(DeviceAction.ENABLE_STOCK, "Turn Google TV's launcher back on", "Undoes both of the above. Use this if Home shows a black screen.")
+        Tool(DeviceAction.ENABLE_STOCK, "Turn the TV's own launcher back on", "Undoes both of the above. Use this if Home shows a black screen.")
     )
 
     fun html(appName: String, sections: List<SetupSection>): String {
@@ -54,7 +54,7 @@ internal object LauncherSetupPage {
         return TEMPLATE
             .replace("%%TITLE%%", esc(appName))
             .replace("%%TOOLS%%", toolHtml(tools))
-            .replace("%%GTV_TOOLS%%", toolHtml(googleTvTools))
+            .replace("%%GTV_TOOLS%%", toolHtml(stockTools))
             .replace("%%REFERENCE%%", reference)
     }
 
@@ -159,7 +159,7 @@ pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-si
 <button class="tool" id="rerun"><b>Run setup again</b><span>Repeats every step. Safe to do any time, for example after an update or if Home stops opening Nuvio.</span></button>
 %%TOOLS%%
 <div id="gtv" class="hide">
-<h4>If Google TV keeps taking over Home</h4>
+<h4>If the TV keeps taking Home back</h4>
 %%GTV_TOOLS%%
 </div>
 <details><summary>Use a computer instead</summary>%%REFERENCE%%</details>
@@ -175,7 +175,7 @@ function ticks(step){var i=steps.indexOf(step==='allow'?'connect':step);
  document.querySelectorAll('.step').forEach(function(row,n){row.className='step'+(n<i?' ok':(n===i?' now':''))});
  el('allow').classList.toggle('hide',step!=='allow')}
 function render(d){
- el('gtv').classList.toggle('hide',!d.googleTv);
+ el('gtv').classList.toggle('hide',!d.stockTools);
  if(toolRun){if(d.state==='working')return;toolRun=false;el('toolmsg').style.display='block';el('toolmsg').textContent=d.message||'Done.';return}
  if(d.tool){if(setupDone)return;d.state='idle'}
  if(!started){el('start').textContent=d.setUpBefore?'Run setup again':'Start';return}
