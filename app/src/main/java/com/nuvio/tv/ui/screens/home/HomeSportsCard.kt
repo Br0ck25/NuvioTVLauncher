@@ -48,7 +48,8 @@ import kotlinx.coroutines.flow.asStateFlow
 
 /**
  * Launcher: your followed teams' score in Home's top bar, in Now Playing's spot (HomeTopBarPlayingSlot). A live game
- * (several rotate), otherwise the last final or the next game. OK opens the game in Sports; holding OK hides it.
+ * (several rotate), otherwise yesterday's or today's final, or a game later today. OK opens the game in Sports;
+ * holding OK hides it.
  */
 
 @EntryPoint
@@ -103,20 +104,39 @@ object HomeSportsScores {
 internal fun homeDismissKey(ev: SportsEvent) = "${ev.id}:${ev.state.name}"
 
 /**
- * Live games of a followed team (newest first). Otherwise one game: the last final, or (once that's hidden) the next
- * game. Sports keeps about a week either side of today. Team games only: two sides.
+ * Live games of a followed team (newest first). Otherwise one game: a final from yesterday or today, or (once that's
+ * hidden) a game later today. Nothing further back or ahead, so the spot stays clear most of the time.
+ * Team games only: two sides.
  */
-internal fun pickHomeGames(events: List<SportsEvent>, follows: SportsFollows, dismissed: Collection<String>): List<SportsEvent> {
+internal fun pickHomeGames(
+    events: List<SportsEvent>,
+    follows: SportsFollows,
+    dismissed: Collection<String>,
+    now: Long = System.currentTimeMillis()
+): List<SportsEvent> {
     val mine = events.filter { ev ->
         ev.away != null && ev.home != null && homeDismissKey(ev) !in dismissed &&
             ev.sides.any { follows.followsTeam(ev.leagueId, it.team.id) }
     }
     val live = mine.filter { it.state == GameState.LIVE }.sortedByDescending { it.startMs }
     if (live.isNotEmpty()) return live
-    val lastFinal = mine.filter { it.state == GameState.POST && it.hasScore }.maxByOrNull { it.startMs }
-    val next = mine.filter { it.state == GameState.PRE }.minByOrNull { it.startMs }
-    return listOfNotNull(lastFinal ?: next)
+    val today = dayStart(now, 0)
+    val lastFinal = mine.filter { it.state == GameState.POST && it.hasScore && it.startMs >= dayStart(now, -1) && it.startMs < dayStart(now, 1) }
+        .maxByOrNull { it.startMs }
+    val laterToday = mine.filter { it.state == GameState.PRE && it.startMs >= today && it.startMs < dayStart(now, 1) }
+        .minByOrNull { it.startMs }
+    return listOfNotNull(lastFinal ?: laterToday)
 }
+
+/** Midnight (local time) [days] from the day of [now]. */
+private fun dayStart(now: Long, days: Int): Long = java.util.Calendar.getInstance().apply {
+    timeInMillis = now
+    set(java.util.Calendar.HOUR_OF_DAY, 0)
+    set(java.util.Calendar.MINUTE, 0)
+    set(java.util.Calendar.SECOND, 0)
+    set(java.util.Calendar.MILLISECOND, 0)
+    add(java.util.Calendar.DAY_OF_YEAR, days)
+}.timeInMillis
 
 /** What the card shows now, and a count that goes up when a live game's score changes (that game then shows). */
 internal class HomeSportsState(val game: SportsEvent?, val scoreChanges: Int)
@@ -131,7 +151,15 @@ internal fun rememberHomeSportsState(): HomeSportsState {
     val dismissed by remember { HomeSportsScores.dismissed(context) }.collectAsStateWithLifecycle()
     val events by repo.events.collectAsStateWithLifecycle()
     val follows by repo.follows.collectAsStateWithLifecycle()
-    val games = remember(on, events, follows, dismissed) {
+    // Which day it is, so yesterday's final drops off after midnight even with no new scores.
+    var day by remember { mutableIntStateOf(java.util.Calendar.getInstance().get(java.util.Calendar.DAY_OF_YEAR)) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            delay(60_000)
+            day = java.util.Calendar.getInstance().get(java.util.Calendar.DAY_OF_YEAR)
+        }
+    }
+    val games = remember(on, events, follows, dismissed, day) {
         if (!on || follows.teams.isEmpty()) emptyList() else pickHomeGames(events, follows, dismissed)
     }
 
@@ -229,20 +257,9 @@ internal fun HomeSportsCardBody(
     }
 }
 
-/** "7:00 PM" today, "Tomorrow 7:00 PM", otherwise "Sat 7:00 PM" (the date alone when the time isn't set yet). */
-private fun startText(context: Context, ev: SportsEvent): String {
-    val start = java.util.Calendar.getInstance().apply { timeInMillis = ev.startMs }
-    val today = java.util.Calendar.getInstance()
-    val days = (start.get(java.util.Calendar.YEAR) - today.get(java.util.Calendar.YEAR)) * 366 +
-        start.get(java.util.Calendar.DAY_OF_YEAR) - today.get(java.util.Calendar.DAY_OF_YEAR)
-    val time = android.text.format.DateFormat.getTimeFormat(context).format(java.util.Date(ev.startMs))
-    val day = when (days) {
-        0 -> null
-        1 -> context.getString(R.string.launcher_home_sports_tomorrow)
-        else -> java.text.SimpleDateFormat("EEE", java.util.Locale.getDefault()).format(java.util.Date(ev.startMs))
-    }
-    return if (!ev.hasTime) day ?: "" else listOfNotNull(day, time).joinToString(" ")
-}
+/** The start time ("7:00 PM"): upcoming games on the card are always today. */
+private fun startText(context: Context, ev: SportsEvent): String =
+    if (!ev.hasTime) "" else android.text.format.DateFormat.getTimeFormat(context).format(java.util.Date(ev.startMs))
 
 @Composable
 private fun ScoreText(text: String, winner: Boolean) {
