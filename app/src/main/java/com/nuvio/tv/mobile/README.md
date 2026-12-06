@@ -26,6 +26,7 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `ui/screens/home/LauncherHomeOverlays.kt` | The Home top bar (bell, settings gear, clock) is not drawn in the mobile view |
 | `ui/screens/account/AuthQrSignInScreen.kt` | `mobileOpenLink` on the "go to nuvio.tv/link" line (a phone cannot scan its own QR), and `mobileTap` on its three buttons (Refresh QR / Sign out, Continue without account, email sign-in) |
 | `ui/screens/ExperienceModeSelectionScreen.kt` | `mobileTap` on the two cards, `mobileHomeRowPadding` for the side margin |
+| `ui/screens/player/PlayerScreen.kt` | `mobileTap` on the player root (tap toggles the controls); `mobileSeek` + `mobileSeekHeight` on the progress bar (tap or drag to seek) |
 | `ui/screens/settings/SettingsScreen.kt` | `isHorizonStyle` is also true on a phone: tab rail on top, content below |
 
 ## Checking the hooks

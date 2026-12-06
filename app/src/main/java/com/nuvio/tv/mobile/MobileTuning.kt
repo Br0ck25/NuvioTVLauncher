@@ -1,10 +1,13 @@
 package com.nuvio.tv.mobile
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.Dp
@@ -45,5 +48,48 @@ fun Modifier.mobileOpenLink(url: String): Modifier {
     return this.clickable {
         val target = if (url.startsWith("http")) url else "https://$url"
         runCatching { context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(target))) }
+    }
+}
+
+/** Height of the player's seek bar touch area: taller in the mobile view so a finger can hit it. */
+fun mobileSeekHeight(tv: Dp): Dp = if (MobileMode.scaffoldShown) 36.dp else tv
+
+/**
+ * Touch seeking for the player's progress bar (mobile view only): a tap jumps to that point, a drag scrubs.
+ * The bar speaks in "move by this many ms" (preview) and "apply" (commit), so a touch is turned into deltas
+ * from where the last preview left off.
+ */
+@Composable
+fun Modifier.mobileSeek(
+    currentPosition: Long,
+    duration: Long,
+    onSeekPreview: (Long) -> Unit,
+    onSeekCommit: () -> Unit,
+): Modifier {
+    if (!rememberIsMobileView() || duration <= 0) return this
+    val position by androidx.compose.runtime.rememberUpdatedState(currentPosition)
+    val total by androidx.compose.runtime.rememberUpdatedState(duration)
+    val preview by androidx.compose.runtime.rememberUpdatedState(onSeekPreview)
+    val commit by androidx.compose.runtime.rememberUpdatedState(onSeekCommit)
+    return this.pointerInput(Unit) {
+        fun target(x: Float) = (x / size.width.coerceAtLeast(1)).coerceIn(0f, 1f) * total
+        awaitEachGesture {
+            val down = awaitFirstDown()
+            var last = position.toFloat()
+            fun moveTo(x: Float) {
+                val t = target(x)
+                preview((t - last).toLong())
+                last = t
+            }
+            moveTo(down.position.x)
+            while (true) {
+                val event = awaitPointerEvent()
+                val change = event.changes.firstOrNull() ?: break
+                if (!change.pressed) break
+                moveTo(change.position.x)
+                change.consume()
+            }
+            commit()
+        }
     }
 }

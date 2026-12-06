@@ -5,6 +5,8 @@
 
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.mobile.mobileSeek
+import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.ui.layout.boundsInWindow
 import android.graphics.RectF
@@ -812,6 +814,7 @@ fun PlayerScreen(
             .then(if (transparentLetterbox) Modifier else Modifier.background(Color.Black))
             .focusRequester(containerFocusRequester)
             .focusable(enabled = uiState.error == null)
+            .mobileTap(onClick = { viewModel.onEvent(PlayerEvent.OnToggleControls) }) // Fork: tap shows or hides the controls in the mobile view
             .onPreviewKeyEvent { keyEvent ->
                 if (previewKeyHook?.invoke(keyEvent) == true) return@onPreviewKeyEvent true
                 // Consume the confirm KEY_UP that opened the subtitle timing dialog before
@@ -4266,7 +4269,8 @@ private fun ProgressBar(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(NuvioTheme.spacing.md)
+            .height(com.nuvio.tv.mobile.mobileSeekHeight(NuvioTheme.spacing.md)) // Fork: taller touch area in the mobile view
+            .mobileSeek(currentPosition, duration, onSeekPreview, onSeekCommit) // Fork: tap or drag to seek in the mobile view
             .then(
                 if (focusRequester != null) Modifier.focusRequester(focusRequester)
                 else Modifier
