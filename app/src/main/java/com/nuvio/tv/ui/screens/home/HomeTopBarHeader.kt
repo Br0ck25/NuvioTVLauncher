@@ -384,7 +384,9 @@ private fun withSmallAmPm(time: String): androidx.compose.ui.text.AnnotatedStrin
             androidx.compose.ui.text.SpanStyle(
                 fontSize = 0.5.em,
                 letterSpacing = 0.02.em,
-                baselineShift = androidx.compose.ui.text.style.BaselineShift(0.42f)
+                // Android scales this by the clock's full-size ascent (Inter ~0.97 em), not the half-size marker's:
+                // 0.19 raises it ~0.18 em, which centres its capitals (0.36 em at half size) on the digits (0.73 em).
+                baselineShift = androidx.compose.ui.text.style.BaselineShift(0.19f)
             ),
             start,
             start + marker.length
