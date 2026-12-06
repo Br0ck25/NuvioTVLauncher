@@ -33,6 +33,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
  * The Apps row on Home (Classic and Grid layouts; the Modern layout draws its own tiles): the installed apps,
  * like a TV launcher's app row. Where it sits, and whether it shows, is set in Reorder Home Catalogs.
  */
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 fun InstalledAppsHomeRow(
     startPadding: Dp,
