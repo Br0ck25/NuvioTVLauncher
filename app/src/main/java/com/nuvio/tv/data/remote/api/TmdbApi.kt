@@ -657,7 +657,7 @@ data class TmdbDiscoverResult(
     @Json(name = "vote_count") val voteCount: Int? = null,
     @Json(name = "popularity") val popularity: Double? = null,
     @Json(name = "genre_ids") val genreIds: List<Int>? = null,
-    @Json(name = "adult") val adult: Boolean? = null
+    @Json(name = "adult") val adult: Boolean? = null,
     @Json(name = "original_language") val originalLanguage: String? = null
 )
 
