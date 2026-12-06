@@ -23,6 +23,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -75,12 +76,15 @@ fun MoodCarousel(
     LaunchedEffect(selected) {
         highlight = moods.indexOf(selected).coerceAtLeast(0)
     }
+    // The glow and glass box show only while focus is on this row, so the row shows where focus is.
+    var rowFocused by remember { mutableStateOf(false) }
 
     Box(
         modifier
             .fillMaxWidth()
             .height(RowHeight)
             .focusable()
+            .onFocusChanged { rowFocused = it.hasFocus }
             .onKeyEvent { event ->
                 if (event.type != KeyEventType.KeyDown) return@onKeyEvent false
                 when (event.key) {
@@ -109,6 +113,7 @@ fun MoodCarousel(
                 MoodLabel(
                     label = labels[mood].orEmpty(),
                     distance = offset,
+                    showFocus = rowFocused,
                 )
             }
         }
@@ -130,6 +135,7 @@ private fun wrappedOffset(index: Int, highlight: Int, count: Int): Int {
 private fun BoxScope.MoodLabel(
     label: String,
     distance: Int,
+    showFocus: Boolean,
 ) {
     val position by animateFloatAsState(
         targetValue = distance.toFloat(),
@@ -138,7 +144,8 @@ private fun BoxScope.MoodLabel(
     )
     val side = abs(position)
     // How much of the focus rectangle is showing: full at the centre, gone once a label has moved off it.
-    val focus = (1f - side).coerceIn(0f, 1f)
+    // Nothing is drawn until focus is on the row.
+    val focus = if (showFocus) (1f - side).coerceIn(0f, 1f) else 0f
 
     Box(
         Modifier
@@ -152,7 +159,7 @@ private fun BoxScope.MoodLabel(
             .height(RowHeight)
             .width(LabelWidth)
             // The focused mood carries the same glow as the focused poster, drawn outside the box.
-            .drawBehind { if (focus > 0.5f) drawFocusHalo() }
+            .drawBehind { if (showFocus && focus > 0.5f) drawFocusHalo() }
             .clip(FocusShape)
             // Only the selected mood carries the glass rectangle. The others are plain text, with no box at rest.
             .background(Color.White.copy(alpha = 0.15f * focus), FocusShape)
