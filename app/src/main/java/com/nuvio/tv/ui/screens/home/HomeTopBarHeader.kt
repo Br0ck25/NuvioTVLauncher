@@ -325,11 +325,27 @@ private fun HomeTopBarClock() {
             delay(60_000L - now % 60_000L + 50L)
         }
     }
-    Text(text = withSmallAmPm(time), style = topBarTextStyle(), color = Color.White, maxLines = 1)
+    Text(
+        text = withSmallAmPm(time),
+        style = topBarTextStyle().copy(
+            fontFamily = ClockFamily,
+            fontWeight = FontWeight.Light,
+            fontSize = 20.sp,
+            lineHeight = 20.sp,
+            letterSpacing = (-0.02).em
+        ),
+        color = Color.White,
+        maxLines = 1
+    )
 }
 
+/** Inter's variable font at a light weight for the clock (the app's InterFamily stops at Normal). */
+private val ClockFamily = androidx.compose.ui.text.font.FontFamily(
+    androidx.compose.ui.text.font.Font(R.font.inter_variable, FontWeight.Light)
+)
+
 /**
- * The AM/PM marker smaller, and raised so it sits centred on the digits rather than on their baseline. Works
+ * The AM/PM marker at half size, and raised so it sits centred on the digits rather than on their baseline. Works
  * wherever the locale puts it (before or after the time) and does nothing on a 24-hour clock.
  */
 private fun withSmallAmPm(time: String): androidx.compose.ui.text.AnnotatedString {
@@ -341,8 +357,9 @@ private fun withSmallAmPm(time: String): androidx.compose.ui.text.AnnotatedStrin
         append(time)
         addStyle(
             androidx.compose.ui.text.SpanStyle(
-                fontSize = 0.62.em,
-                baselineShift = androidx.compose.ui.text.style.BaselineShift(0.28f)
+                fontSize = 0.5.em,
+                letterSpacing = 0.02.em,
+                baselineShift = androidx.compose.ui.text.style.BaselineShift(0.42f)
             ),
             start,
             start + marker.length

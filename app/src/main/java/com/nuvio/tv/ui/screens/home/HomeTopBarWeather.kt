@@ -21,6 +21,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
@@ -103,7 +104,7 @@ internal object HomeWeather {
     private val FAHRENHEIT_COUNTRIES = setOf("US", "LR", "MM", "BS", "BZ", "KY", "PW", "FM", "MH")
 }
 
-/** The weather under the clock, small: an icon and the temperature, shadowed like the clock so it reads on bright art. */
+/** The weather under the clock: an icon and the temperature in medium weight, shadowed like the clock so it reads on bright art. */
 @Composable
 internal fun HomeTopBarWeather() {
     val context = LocalContext.current
@@ -118,13 +119,13 @@ internal fun HomeTopBarWeather() {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         Box {
             // A soft dark copy just behind the icon, the icon's version of the text shadow.
-            Icon(weather.icon, contentDescription = null, tint = Color.Black.copy(alpha = 0.85f), modifier = Modifier.size(12.dp).offset(0.dp, 1.dp))
-            Icon(weather.icon, contentDescription = null, tint = Color.White.copy(alpha = 0.85f), modifier = Modifier.size(12.dp))
+            Icon(weather.icon, contentDescription = null, tint = Color.Black.copy(alpha = 0.85f), modifier = Modifier.size(16.dp).offset(0.dp, 1.dp))
+            Icon(weather.icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
         }
         Text(
             text = "${weather.degrees}°",
-            style = topBarTextStyle().copy(fontSize = 12.sp, lineHeight = 14.sp),
-            color = Color.White.copy(alpha = 0.85f),
+            style = topBarTextStyle().copy(fontSize = 14.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium),
+            color = Color.White,
             maxLines = 1
         )
     }
