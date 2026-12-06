@@ -26,13 +26,34 @@ internal object SmbLoopbackServer {
     private var config: SmbConfig? = null
     private val workers = Executors.newCachedThreadPool()
 
+    /**
+     * Random for each app run. Any other app on the device can reach 127.0.0.1, so a request must carry this
+     * token or it gets a 404. Only the URL handed to the player knows it.
+     */
+    private val token: String by lazy {
+        val bytes = ByteArray(16)
+        java.security.SecureRandom().nextBytes(bytes)
+        bytes.joinToString("") { "%02x".format(it) }
+    }
+
     /** An `http://127.0.0.1` URL that serves [relative] from the share, starting the server if needed. */
     fun urlFor(config: SmbConfig, relative: String): String {
         val port = synchronized(lock) {
             this.config = config
             ensureStarted()
         }
-        return "http://127.0.0.1:$port/f/${Uri.encode(relative, "/")}"
+        return "http://127.0.0.1:$port/f/$token/${Uri.encode(relative, "/")}"
+    }
+
+    /** The share-relative path from a request target, or null if the token is missing or the path is unsafe. */
+    private fun pathFromTarget(target: String): String? {
+        val prefix = "/f/$token/"
+        val raw = target.substringBefore('?')
+        if (!raw.startsWith(prefix)) return null
+        val path = Uri.decode(raw.removePrefix(prefix))
+        if (path.isBlank() || path.startsWith("/") || path.contains('\\')) return null
+        if (path.split('/').any { it == ".." || it == "." }) return null
+        return path
     }
 
     private fun ensureStarted(): Int {
@@ -66,9 +87,7 @@ internal object SmbLoopbackServer {
                 if (line.startsWith("Range:", ignoreCase = true)) rangeHeader = line.substringAfter(':').trim()
             }
             val out = socket.getOutputStream()
-            val prefix = "/f/"
-            val path = parts[1].substringBefore('?').takeIf { it.startsWith(prefix) }
-                ?.removePrefix(prefix)?.let { Uri.decode(it) }
+            val path = pathFromTarget(parts[1])
             val cfg = synchronized(lock) { config }
             if (path.isNullOrBlank() || cfg == null) {
                 out.write("HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".toByteArray())
@@ -103,7 +122,7 @@ internal object SmbLoopbackServer {
                     }
                     partial = true
                 }
-                if (start >= total) {
+                if (start >= total || end < start) {
                     out.write(
                         ("HTTP/1.1 416 Range Not Satisfiable\r\nContent-Range: bytes */$total\r\n" +
                             "Content-Length: 0\r\nConnection: close\r\n\r\n").toByteArray()
