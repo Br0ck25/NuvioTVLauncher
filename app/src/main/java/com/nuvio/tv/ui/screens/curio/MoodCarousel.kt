@@ -83,8 +83,9 @@ fun MoodCarousel(
         modifier
             .fillMaxWidth()
             .height(RowHeight)
-            .focusable()
+            // onFocusChanged has to sit before focusable(), so it watches the row's own focus (as the poster cards do).
             .onFocusChanged { rowFocused = it.hasFocus }
+            .focusable()
             // The glow is drawn by the row itself, behind the centre label, the same way the posters draw theirs.
             .drawBehind {
                 if (rowFocused) {
