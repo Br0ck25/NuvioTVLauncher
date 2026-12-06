@@ -254,8 +254,10 @@ fun CurioScreen(
     var posterTopPx by remember { mutableFloatStateOf(0f) }
     // The trailer runs from its top (level with the mood picker) down to just behind the top of the posters.
     val heroTopPx = (moodBottomPx - with(density) { TRAILER_LIFT.toPx() }).coerceAtLeast(0f)
+    // The hero box starts at the top of the page and its top padding moves the trailer down to heroTopPx,
+    // so its height has to reach the poster row in page coordinates, not measured from heroTopPx.
     val heroHeight = with(density) {
-        (posterTopPx + TRAILER_POSTER_OVERLAP.toPx() - heroTopPx).coerceAtLeast(0f).toDp()
+        (posterTopPx + TRAILER_POSTER_OVERLAP.toPx()).coerceAtLeast(0f).toDp()
     }
 
     Box(Modifier.fillMaxSize()) {
