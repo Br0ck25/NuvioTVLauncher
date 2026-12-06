@@ -127,3 +127,7 @@ fun MobileWrapRow(
         ) { content() }
     }
 }
+
+/** [tv] on a TV (and in landscape), [mobile] in the mobile view. For widths that are too generous for a phone. */
+@Composable
+fun mobileDp(tv: Dp, mobile: Dp): Dp = if (rememberIsMobileView()) mobile else tv
