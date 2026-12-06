@@ -1500,6 +1500,7 @@ open class MainActivity : ComponentActivity() {
                                         drawerItems = drawerItems,
                                         selectedDrawerRoute = selectedDrawerRoute,
                                         hideBuiltInHeaders = hideBuiltInHeadersForFloatingPill,
+                                        activeProfile = profiles.firstOrNull { it.id == activeProfileId },
                                         onSelect = { optimisticRoute = it.route; navigateToDrawerRoute(navController, currentRoute, it.route) }
                                     )
                                 } else if (modernSidebarEnabled) {

@@ -38,8 +38,20 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 private fun pageItems(all: List<DrawerItem>): List<DrawerItem> =
     all.filter { !it.isGroup && !it.isChild && it.appPackage == null && it.route != com.nuvio.tv.ui.navigation.Screen.Apps.route }
 
-/** Five or fewer pages all fit in the bar. More than that: the first four, and a More button for the full list. */
-private fun barItems(pages: List<DrawerItem>): List<DrawerItem> = if (pages.size <= 5) pages else pages.take(4)
+/** The bar shows the three main pages (the official mobile layout); everything else goes in the More list. */
+private val mainRoutes = listOf(
+    com.nuvio.tv.ui.navigation.Screen.Home.route,
+    com.nuvio.tv.ui.navigation.Screen.Search.route,
+    com.nuvio.tv.ui.navigation.Screen.Library.route,
+)
+
+private fun barItems(pages: List<DrawerItem>): List<DrawerItem> =
+    mainRoutes.mapNotNull { r -> pages.firstOrNull { it.route == r } }
+
+private fun morePages(pages: List<DrawerItem>): List<DrawerItem> {
+    val bar = barItems(pages)
+    return pages.filter { it !in bar && it.route != com.nuvio.tv.ui.navigation.Screen.Settings.route }
+}
 
 /** The phone's replacement for the side menu: the same pages in a bottom bar, with the NavHost above it. */
 @Composable
@@ -52,6 +64,7 @@ fun MobileScaffold(
     selectedDrawerRoute: String?,
     hideBuiltInHeaders: Boolean,
     onSelect: (DrawerItem) -> Unit,
+    activeProfile: com.nuvio.tv.domain.model.UserProfile? = null,
 ) {
     // The mobile view hides the Apps row; tell Home to re-read it when this view comes and goes (rotation).
     androidx.compose.runtime.DisposableEffect(Unit) {
@@ -74,7 +87,7 @@ fun MobileScaffold(
     var showMore by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
     if (showMore) {
         MobileMoreSheet(
-            pages = pageItems(items),
+            pages = morePages(pageItems(items)),
             selectedRoute = selectedDrawerRoute,
             onSelect = { showMore = false; onSelect(it) },
             onDismiss = { showMore = false },
@@ -102,13 +115,23 @@ fun MobileScaffold(
             ) {
                 val pages = pageItems(items)
                 val inBar = barItems(pages)
+                val more = morePages(pages)
                 inBar.forEach { item ->
                     MobileBarButton(item, selected = selectedDrawerRoute == item.route, onClick = { onSelect(item) })
                 }
-                if (inBar.size < pages.size) {
+                if (more.isNotEmpty()) {
                     MobileMoreButton(
-                        selected = pages.any { it.route == selectedDrawerRoute && it !in inBar },
+                        selected = more.any { it.route == selectedDrawerRoute },
                         onClick = { showMore = true },
+                    )
+                }
+                // The profile picture opens Settings, like the official mobile app.
+                val settingsItem = items.firstOrNull { it.route == com.nuvio.tv.ui.navigation.Screen.Settings.route }
+                if (settingsItem != null) {
+                    MobileProfileButton(
+                        profile = activeProfile,
+                        selected = selectedDrawerRoute == settingsItem.route,
+                        onClick = { onSelect(settingsItem) },
                     )
                 }
             }
@@ -118,7 +141,7 @@ fun MobileScaffold(
 
 @Composable
 private fun RowScope.MobileBarButton(item: DrawerItem, selected: Boolean, onClick: () -> Unit) {
-    val tint = if (selected) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary
+    val tint = if (selected) NuvioTheme.colors.Secondary else NuvioTheme.colors.TextSecondary
     Column(
         Modifier
             .weight(1f)
@@ -129,8 +152,28 @@ private fun RowScope.MobileBarButton(item: DrawerItem, selected: Boolean, onClic
         verticalArrangement = Arrangement.Center,
     ) {
         val painter = item.icon?.let { rememberVectorPainter(it) } ?: item.iconRes?.let { com.nuvio.tv.ui.util.rememberRawSvgPainter(it) }
-        if (painter != null) Icon(painter, contentDescription = null, tint = tint, modifier = Modifier.padding(bottom = 2.dp))
-        Text(item.label, color = tint, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        if (painter != null) Icon(painter, contentDescription = item.label, tint = tint)
+    }
+}
+
+@Composable
+private fun RowScope.MobileProfileButton(profile: com.nuvio.tv.domain.model.UserProfile?, selected: Boolean, onClick: () -> Unit) {
+    Column(
+        Modifier
+            .weight(1f)
+            .heightIn(min = 56.dp)
+            .clickable(role = Role.Tab, onClick = onClick)
+            .padding(vertical = 6.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        com.nuvio.tv.ui.components.ProfileAvatarCircle(
+            name = profile?.name ?: "?",
+            colorHex = profile?.avatarColorHex ?: "#1E88E5",
+            size = 36.dp,
+            isSelected = selected,
+            avatarImageUrl = profile?.avatarUrl,
+        )
     }
 }
 
@@ -146,8 +189,7 @@ private fun RowScope.MobileMoreButton(selected: Boolean, onClick: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Icon(Icons.Default.Menu, contentDescription = null, tint = tint, modifier = Modifier.padding(bottom = 2.dp))
-        Text("More", color = tint, fontSize = 11.sp, maxLines = 1)
+        Icon(Icons.Default.Menu, contentDescription = "More", tint = tint)
     }
 }
 
