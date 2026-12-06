@@ -6,6 +6,11 @@ import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -129,6 +134,49 @@ fun MobileWrapRow(
     }
 }
 
+/** The detail page's buttons: a Row on a TV; on a phone they wrap, so Play can take a whole line and the rest sit below. */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+fun MobileActionRow(
+    horizontalArrangement: androidx.compose.foundation.layout.Arrangement.Horizontal,
+    verticalAlignment: androidx.compose.ui.Alignment.Vertical,
+    content: @Composable () -> Unit,
+) {
+    if (rememberIsMobileView()) {
+        androidx.compose.foundation.layout.FlowRow(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp),
+            verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp),
+        ) { content() }
+    } else {
+        androidx.compose.foundation.layout.Row(
+            horizontalArrangement = horizontalArrangement,
+            verticalAlignment = verticalAlignment,
+        ) { content() }
+    }
+}
+
 /** [tv] on a TV (and in landscape), [mobile] in the mobile view. For widths that are too generous for a phone. */
 @Composable
 fun mobileDp(tv: Dp, mobile: Dp): Dp = if (rememberIsMobileView()) mobile else tv
+
+/** A back arrow at the top-left of a page, in the mobile view only (a TV has the Back key). */
+@Composable
+fun MobileBackArrow(onBack: () -> Unit, modifier: Modifier = Modifier) {
+    if (!rememberIsMobileView()) return
+    androidx.compose.foundation.layout.Box(
+        modifier
+            .statusBarsPadding()
+            .padding(8.dp)
+            .size(44.dp)
+            .clip(androidx.compose.foundation.shape.CircleShape)
+            .mobileTap(onClick = onBack),
+        contentAlignment = androidx.compose.ui.Alignment.Center
+    ) {
+        androidx.compose.material3.Icon(
+            androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowBack,
+            contentDescription = "Back",
+            tint = androidx.compose.ui.graphics.Color.White
+        )
+    }
+}

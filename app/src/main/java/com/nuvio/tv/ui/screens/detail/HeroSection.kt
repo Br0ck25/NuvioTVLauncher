@@ -192,8 +192,9 @@ fun HeroContentSection(
     // During a trailer the hero fills the screen so the logo sits at the bottom
     // on screens taller than the hero (lower-density TV boxes).
     val screenHeight = LocalConfiguration.current.screenHeightDp.dp
+    val mobileHero = com.nuvio.tv.mobile.rememberIsMobileView() // Fork
     val heroHeight by animateDpAsState(
-        targetValue = if (isTrailerPlaying) maxOf(540.dp, screenHeight) else 540.dp,
+        targetValue = if (isTrailerPlaying) maxOf(540.dp, screenHeight) else if (mobileHero) screenHeight * 0.92f else 540.dp, // Fork: the phone's picture fills the top of the page
         animationSpec = tween(600),
         label = "heroHeight"
     )
@@ -209,8 +210,9 @@ fun HeroContentSection(
                 .animateContentSize(
                     animationSpec = tween(600)
                 )
-                .padding(start = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xxxl, bottom = NuvioTheme.spacing.lg),
-            verticalArrangement = Arrangement.Bottom
+                .padding(start = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp), end = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp), bottom = NuvioTheme.spacing.lg),
+            verticalArrangement = Arrangement.Bottom,
+            horizontalAlignment = if (mobileHero) Alignment.CenterHorizontally else Alignment.Start // Fork: logo and genres centred on a phone
         ) {
             // Logo/Title — always visible during trailer, animates size
             if (shouldShowLogo) {
@@ -220,10 +222,10 @@ fun HeroContentSection(
                     onError = { logoLoadFailed = true },
                     modifier = Modifier
                         .height(logoHeight)
-                        .fillMaxWidth(logoMaxWidth)
+                        .fillMaxWidth(if (mobileHero) 0.7f else logoMaxWidth)
                         .padding(bottom = logoBottomPadding),
                     contentScale = ContentScale.Fit,
-                    alignment = Alignment.CenterStart
+                    alignment = if (mobileHero) Alignment.Center else Alignment.CenterStart
                 )
             } else {
                 // Text title hides entirely during trailer
@@ -236,6 +238,7 @@ fun HeroContentSection(
                         text = meta.name,
                         style = MaterialTheme.typography.displayMedium,
                         color = NuvioTheme.colors.TextPrimary,
+                        textAlign = if (mobileHero) androidx.compose.ui.text.style.TextAlign.Center else null,
                         modifier = Modifier.padding(bottom = NuvioTheme.spacing.sm)
                     )
                 }
@@ -262,11 +265,21 @@ fun HeroContentSection(
                 exit = fadeOut(tween(NuvioMotion.tokens.durations.overlay))
             ) {
                 Column {
-                    Row(
+                    if (mobileHero && meta.genres.isNotEmpty()) { // Fork: genres sit centred under the logo
+                        Text(
+                            text = meta.genres.take(MAX_VISIBLE_HERO_GENRES).joinToString(" • ") { localizedGenreLabel(context, it) },
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = NuvioTheme.extendedColors.textSecondary,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth().padding(bottom = NuvioTheme.spacing.md)
+                        )
+                    }
+                    com.nuvio.tv.mobile.MobileActionRow( // Fork: Play takes a whole line on a phone
                         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         PlayButton(
+                            modifier = if (mobileHero) Modifier.fillMaxWidth() else Modifier,
                             text = if (isPlayEnabled) nextToWatch?.displayText else stringResource(R.string.playback_unavailable),
                             enabled = isPlayEnabled,
                             onClick = onPlayClick,
@@ -360,6 +373,11 @@ fun HeroContentSection(
 
                     Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
 
+                    if (mobileHero) { // Fork: year, runtime and rating come right after the buttons, like the official app
+                        MetaInfoRow(meta = meta, hideImdbRating = hideMetaInfoImdb, showFullReleaseDate = showFullReleaseDate, tmdbRating = tmdbRating, hideGenres = true)
+                        Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
+                    }
+
                     // Live TV fork: when the next episode airs (and Record, when it's in your guide).
                     com.nuvio.tv.livetv.calendar.CalendarNextLine(meta = meta, onFocused = onHeroActionFocused)
 
@@ -373,7 +391,7 @@ fun HeroContentSection(
                             color = NuvioTheme.extendedColors.textSecondary,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.fillMaxWidth(0.6f)
+                            modifier = Modifier.fillMaxWidth(if (mobileHero) 1f else 0.6f)
                         )
                         Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
                     }
@@ -391,12 +409,12 @@ fun HeroContentSection(
                             onFocused = onHeroActionFocused,
                             onTruncationChanged = onTruncationChanged,
                             modifier = Modifier
-                                .fillMaxWidth(0.6f)
+                                .fillMaxWidth(if (mobileHero) 1f else 0.6f)
                                 .padding(bottom = NuvioTheme.spacing.md)
                         )
                     }
 
-                    MetaInfoRow(
+                    if (!mobileHero) MetaInfoRow(
                         meta = meta,
                         hideImdbRating = hideMetaInfoImdb,
                         showFullReleaseDate = showFullReleaseDate,
@@ -690,7 +708,8 @@ private fun MetaInfoRow(
     meta: Meta,
     hideImdbRating: Boolean,
     showFullReleaseDate: Boolean = true,
-    tmdbRating: Float? = null
+    tmdbRating: Float? = null,
+    hideGenres: Boolean = false // Fork: the phone shows the genres under the logo instead
 ) {
     val context = LocalContext.current
     val genresText = remember(meta.genres) {
@@ -761,7 +780,7 @@ private fun MetaInfoRow(
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            if (meta.genres.isNotEmpty()) {
+            if (meta.genres.isNotEmpty() && !hideGenres) {
                 Text(
                     text = genresText,
                     modifier = Modifier.weight(1f, fill = false),

@@ -1236,6 +1236,8 @@ fun MetaDetailsScreen(
             )
         }
 
+        com.nuvio.tv.mobile.MobileBackArrow(onBackPress, Modifier.align(Alignment.TopStart)) // Fork: back arrow on the phone
+
         TrailerSeekOverlayHost(
             visible = uiState.isTrailerPlaying && uiState.showTrailerControls && trailerSeekOverlayVisible,
             overlayState = trailerSeekOverlayState,
