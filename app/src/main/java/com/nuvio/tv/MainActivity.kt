@@ -1490,9 +1490,9 @@ open class MainActivity : ComponentActivity() {
                                 val floatingPillShowsProfile by remember(activeProfileId) {
                                     layoutPreferenceDataStore.floatingPillShowsProfile
                                 }.collectAsState(initial = false)
-                                if (com.nuvio.tv.launcher.rememberIsPhone()) {
-                                    // Fork: phone: the pages go in a bottom bar (launcher/LauncherPhone.kt).
-                                    com.nuvio.tv.launcher.LauncherPhoneScaffold(
+                                if (com.nuvio.tv.mobile.rememberIsMobileView()) {
+                                    // Fork: phone: the pages go in a bottom bar (mobile/MobileScaffold.kt).
+                                    com.nuvio.tv.mobile.MobileScaffold(
                                         navController = navController,
                                         startDestination = startDestination,
                                         currentRoute = currentRoute,

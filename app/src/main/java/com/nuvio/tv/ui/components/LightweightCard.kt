@@ -39,7 +39,7 @@ import androidx.compose.ui.node.DrawModifierNode
 import androidx.compose.ui.node.ModifierNodeElement
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.onClick
-import com.nuvio.tv.launcher.phoneTap
+import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Density
@@ -120,7 +120,7 @@ fun LightweightCard(
                     true
                 }
                 .focusable(interactionSource = interactionSource)
-                .phoneTap(onClick) // Fork: a finger tap on a phone
+                .mobileTap(onClick) // Fork: a finger tap on a phone
                 .semantics(mergeDescendants = true) {
                     onClick {
                         onClick()

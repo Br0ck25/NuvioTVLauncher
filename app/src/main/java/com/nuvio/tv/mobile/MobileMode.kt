@@ -1,0 +1,21 @@
+package com.nuvio.tv.mobile
+
+import android.content.Context
+import android.content.res.Configuration
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalConfiguration
+
+/**
+ * The mobile version is the same app shown in a portrait view. The TV screens are the one UI; in portrait a few
+ * screens change at the edges by asking [MobileMode.isMobileView] (the idea MyListsTV uses). Turn the device to
+ * landscape and the normal layout is back. A TV never rotates, so it never gets the mobile view.
+ * Hooks into other files are listed in README.md.
+ */
+object MobileMode {
+    /** The screen is taller than it is wide: show the mobile view. */
+    fun isMobileView(c: Context): Boolean = c.resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT
+}
+
+/** [MobileMode.isMobileView] for the current composition; follows a rotation (the Activity handles the change itself). */
+@Composable
+fun rememberIsMobileView(): Boolean = LocalConfiguration.current.orientation == Configuration.ORIENTATION_PORTRAIT

@@ -20,7 +20,7 @@ object AppsRowVisibility {
     val changes: StateFlow<Int> = _changes.asStateFlow()
 
     fun shown(context: Context, profileId: Int = ActiveProfile.id): Boolean =
-        !com.nuvio.tv.launcher.LauncherPhone.isPhone(context) && // Fork: no Apps row on a phone
+        !com.nuvio.tv.mobile.MobileMode.isMobileView(context) && // Fork: no Apps row on a phone
             ActiveProfile.prefsFor(context, PREFS, profileId).getBoolean(KEY, true)
 
     fun set(context: Context, shown: Boolean, profileId: Int = ActiveProfile.id) {

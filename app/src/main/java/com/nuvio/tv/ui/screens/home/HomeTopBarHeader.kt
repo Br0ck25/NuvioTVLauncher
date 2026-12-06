@@ -143,7 +143,7 @@ fun HomeTopBarHeader(
 
     Row(
         modifier = modifier
-            .padding(end = com.nuvio.tv.launcher.phoneHomeRowPadding(48.dp), top = 28.dp), // Fork: phone edge
+            .padding(end = com.nuvio.tv.mobile.mobileHomeRowPadding(48.dp), top = 28.dp), // Fork: phone edge
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp)
     ) {

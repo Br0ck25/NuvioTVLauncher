@@ -87,22 +87,7 @@ Branding: the app icons (all colour variants), logo, wordmark, TV banner and the
 - Per-profile YouTube, Music and Spotify sign-ins, and the Google Drive sign-in changes and logging (Nuvio One's versions kept).
 - Docs, and `sync-upstream.yml` (still follows Nuvio One's `main`; to be repointed at release tags).
 
-## Phone support (branch `mobile`)
+## Mobile view (branch `mobile`)
 
-One UI for TV and phone; see CLAUDE.md, "Phone approach and plan".
-
-| What | Where |
-|---|---|
-| Phone check, bottom-bar scaffold | `launcher/LauncherPhone.kt` (new) |
-| Hook: on a phone `MainActivity` shows `LauncherPhoneScaffold` instead of the side menu (one `if` branch, `Fork:`) | `MainActivity.kt` |
-| Rules for this work | `CLAUDE.md` (force-added: `.gitignore` lists it) |
-
-## Phone (`mobile` branch)
-
-| File | Hook |
-|---|---|
-| `AppsRowVisibility.kt` | `shown` is false on a phone: no Apps row (the phone bar also leaves out the Apps page) |
-| `ModernHomeContent.kt` | Two one-line calls: `phoneHomeRowPadding` (side margin) and `phoneHomeRowsFraction` (rows' share of the height) |
-| `HomeTopBarHeader.kt`, `ModernHomeRows.kt`, `ModernHomeRowsList.kt` | `phoneHomeRowPadding` for the header end margin, row titles, row start and the Live TV row start |
-| `LightweightCard.kt`, `ContentCard.kt`, `GridContentCard.kt` | One `.phoneTap(...)` modifier each: a finger tap (and long press) on a card; TV cards only took D-pad select |
-| `SettingsScreen.kt` | `isHorizonStyle` is also true on a phone: tab rail on top, content below, not a side list |
+One app: the mobile view is the same UI in portrait. All of its code is in `app/src/main/java/com/nuvio/tv/mobile/`;
+the hooks it needs in other files are listed in `mobile/README.md`.

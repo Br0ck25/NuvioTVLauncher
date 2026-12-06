@@ -1,6 +1,6 @@
 package com.nuvio.tv.ui.components
 
-import com.nuvio.tv.launcher.phoneTap
+import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import android.view.KeyEvent as AndroidKeyEvent
@@ -126,7 +126,7 @@ fun GridContentCard(
                 }
             },
             modifier = Modifier
-                .phoneTap(onClick, onLongPress) // Fork: a finger tap and long press on a phone
+                .mobileTap(onClick, onLongPress) // Fork: a finger tap and long press on a phone
                 .then(
                     if (globalLandscape) Modifier.fillMaxWidth().aspectRatio(PosterShape.LANDSCAPE.aspectRatio())
                     else Modifier.width(posterCardStyle.width).height(cardHeight)
