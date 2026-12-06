@@ -55,3 +55,16 @@ fun MobileHomeHeroActions(canOpen: Boolean, onOpen: () -> Unit, count: Int, inde
         }
     }
 }
+
+/** Home on a phone: a row's "See all" action, set by HomeScreen and used by the ">" next to each row title. */
+val LocalMobileSeeAll = androidx.compose.runtime.staticCompositionLocalOf<(String, String, String) -> Unit> { { _, _, _ -> } }
+
+/** The ">" after a row's title: opens the whole list as a grid (the same screen the other layouts' "See all" opens). */
+@Composable
+fun MobileRowArrow(catalogId: String?, addonId: String?, type: String?) {
+    if (!rememberIsMobileView() || catalogId == null || addonId == null || type == null) return
+    val open = LocalMobileSeeAll.current
+    Box(Modifier.size(36.dp).mobileTap(onClick = { open(catalogId, addonId, type) }), contentAlignment = Alignment.Center) {
+        Text("›", color = Color.White, fontSize = 28.sp, fontWeight = FontWeight.Bold)
+    }
+}

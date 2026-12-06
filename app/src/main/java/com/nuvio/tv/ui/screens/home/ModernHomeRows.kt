@@ -572,6 +572,7 @@ internal fun ModernRowSection(
                 style = rowTitleStyle.copy(textDirection = rowTitle.contentTextDirection()),
                 color = textColor
             )
+            com.nuvio.tv.mobile.MobileRowArrow(row.catalogId, row.addonId, row.apiType) // Fork: ">" opens the list as a grid on a phone
             // Live TV fork: "Live TV ▲" hint when this is the top row.
             com.nuvio.tv.livetv.home.LiveTvHomeHint()
         }
