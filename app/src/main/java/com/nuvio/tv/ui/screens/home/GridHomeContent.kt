@@ -357,6 +357,12 @@ fun GridHomeContent(
             }
         }
     }
+    // "Go to Apps Row" button action: bring the Apps row to the top; the row itself takes the focus.
+    val appsJumpNonce by AppsRowJump.nonce.collectAsState()
+    LaunchedEffect(appsJumpNonce, gridItems) {
+        if (gridItems.none { it is GridItem.InstalledAppsRow }) return@LaunchedEffect
+        if (AppsRowJump.takeScroll()) gridState.scrollToKeyedItem("installed_apps_row")
+    }
     // Home: land on the first item, so Down goes to the second row and focus shows at once.
     LaunchedEffect(scrollToTopTrigger) {
         if (scrollToTopTrigger > 0) focusTopOfGrid()

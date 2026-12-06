@@ -241,10 +241,10 @@ class LauncherHost(
             ButtonAction.OpenSearch -> { openMappedRoute(Screen.Search.route); true }
             ButtonAction.OpenLibrary -> { openMappedRoute(Screen.Library.route); true }
             ButtonAction.OpenSettings -> { openMappedRoute(Screen.Settings.route); true }
-            // "Open Apps": the installed apps in the gear panel, over Home. "Open App Drawer": the Apps page.
             ButtonAction.OpenApps -> {
+                // "Go to Apps Row": Home, scrolled to its Apps row with the first app focused.
+                com.nuvio.tv.ui.screens.home.AppsRowJump.request()
                 openMappedRoute(Screen.Home.route)
-                GearPanelRequest.openApps()
                 true
             }
             ButtonAction.OpenAppDrawer -> {

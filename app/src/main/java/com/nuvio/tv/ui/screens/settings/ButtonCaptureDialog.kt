@@ -651,8 +651,8 @@ internal fun ButtonActionPickerDialog(
             }
             item(key = "act_open_apps") {
                 DialogOptionCard(
-                    title = "Open Apps",
-                    subtitle = "Open the gear panel straight to your installed apps",
+                    title = "Go to Apps Row",
+                    subtitle = "Go to the Apps row on the Home page",
                     selected = currentAction == ButtonAction.OpenApps,
                     onClick = { onSelectAction(ButtonAction.OpenApps) }
                 )
