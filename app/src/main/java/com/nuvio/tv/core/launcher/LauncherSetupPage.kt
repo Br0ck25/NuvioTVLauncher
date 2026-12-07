@@ -71,6 +71,7 @@ body{margin:0;min-height:100vh;font-family:-apple-system,Roboto,Inter,sans-serif
 .small{font-size:13px;color:#a99fc0;margin:0 0 6px;letter-spacing:.02em}
 h1{font-size:30px;line-height:1.15;margin:0 0 12px;font-weight:700}
 p{color:#c4bcd6;font-size:16px;line-height:1.5;margin:0 0 18px}
+#doneMsg{white-space:pre-line}
 .warn{color:#f3c579;font-size:13px}
 button{font:inherit;border:0;cursor:pointer}
 .primary{width:100%;padding:16px;border-radius:16px;font-size:17px;font-weight:700;color:#fff;background:linear-gradient(100deg,#7a3ff0,#3a7cf7);margin:10px 0}
@@ -136,6 +137,7 @@ pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-si
 <div class="step" data-s="connect"><div class="ic"></div><div><b>Connecting to your TV</b><span>Through the debugging switch you just turned on.</span></div></div>
 <div class="step" data-s="home"><div class="ic"></div><div><b>Taking over the Home button</b><span>So pressing Home on your remote opens Nuvio.</span></div></div>
 <div class="step" data-s="notifications"><div class="ic"></div><div><b>Allowing notifications</b><span>So the bell on Nuvio's Home shows your TV's notifications.</span></div></div>
+<div class="step" data-s="checks"><div class="ic"></div><div><b>Checking your TV</b><span>What it can play and your internet speed, so Nuvio picks streams that play smoothly. About 10 seconds.</span></div></div>
 </div>
 </div>
 
@@ -152,11 +154,6 @@ pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-si
 <div class="big"></div>
 <h1>You're all set</h1>
 <p id="doneMsg"></p>
-<h4>Get the best out of it (optional)</h4>
-<button class="tool run" data-action="capability-check" data-out="extramsg"><b>Check what this TV can play</b><span>Takes a moment: screen, HDR, video and audio formats.</span></button>
-<button class="tool run" data-action="speed-test" data-out="extramsg"><b>Test your internet speed</b><span>About 10 seconds. Nuvio then picks streams your connection can play smoothly, without asking later.</span></button>
-<button class="tool run" data-action="optimize-speed" data-out="extramsg"><b>Speed Nuvio up now</b><span>Makes it open faster, mostly on slower boxes. Takes a few minutes, and Nuvio closes on the TV when it's done (press Home to open it). Otherwise it happens by itself the next time the TV sleeps.</span></button>
-<div id="extramsg" class="out"></div>
 <p class="small">You can switch debugging off again on the TV if you like. Leaving it on lets Nuvio stay fast after updates.</p>
 </div>
 
@@ -179,7 +176,7 @@ pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-si
 </details>
 </div>
 <script>
-var started=false,asked=false,toolRun=false,toolAction='',toolOut='toolmsg',setupDone=false,doneMsg='',signinDone=false,signSince=0,steps=['connect','home','notifications'];
+var started=false,asked=false,toolRun=false,toolOut='toolmsg',setupDone=false,doneMsg='',signinDone=false,signSince=0,steps=['connect','home','notifications','checks'];
 function el(i){return document.getElementById(i)}
 function show(id){['welcome','dev','debug','pair','work','signin','done','fail'].forEach(function(s){el(s).classList.toggle('hide',s!==id)})}
 function post(url,body){return fetch(url,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body||''}).then(function(r){return r.json()})}
@@ -207,9 +204,8 @@ function afterDone(d){
    el('signWait').classList.toggle('hide',!!u||Date.now()-signSince>25000);el('signNone').classList.toggle('hide',!!u||Date.now()-signSince<=25000);
    el('signBtn').classList.toggle('hide',!u);if(u)el('signBtn').href=u;return}}
  show('done');el('doneMsg').textContent=doneMsg}
-function lost(){if(!toolRun)return false;toolRun=false;el(toolOut).textContent=toolAction==='optimize-speed'?
- 'Done. Nuvio closed on the TV to switch to the faster version: press Home on the remote to open it.':
- 'Lost the connection to the TV. Make sure Nuvio is open on the TV, then try again.';return true}
+// The TV stopped answering while a tool ran: say so instead of "Working…" for good.
+function lost(){if(!toolRun)return false;toolRun=false;el(toolOut).textContent='Lost the connection to the TV. Make sure Nuvio is open on the TV, then try again.';return true}
 function poll(){fetch('/api/status').then(function(r){return r.json()}).then(render).catch(function(){
  if(lost()||setupDone||!started)return;
  if(document.querySelector('.step.now')){show('done');el('doneMsg').textContent='The TV has finished. Press Home on your remote to open Nuvio.';setupDone=true}})
@@ -222,7 +218,7 @@ el('code').oninput=function(){this.value=this.value.replace(/\D/g,'').slice(0,6)
 el('pairBtn').onclick=function(){var c=el('code').value;if(c.length!==6){el('codeErr').textContent='Enter the 6-digit code.';return}
  show('work');ticks('connect');runSetup(c)};
 document.querySelectorAll('button.run').forEach(function(b){b.onclick=function(){var c=b.getAttribute('data-confirm');if(c&&!confirm(c))return;
- toolOut=b.getAttribute('data-out')||'toolmsg';toolAction=b.getAttribute('data-action');toolRun=true;el(toolOut).style.display='block';el(toolOut).textContent='Working…';
+ toolOut=b.getAttribute('data-out')||'toolmsg';toolRun=true;el(toolOut).style.display='block';el(toolOut).textContent='Working…';
  post('/api/run','action='+encodeURIComponent(b.getAttribute('data-action'))).then(function(d){if(d.state==='failed'){toolRun=false;el(toolOut).textContent=d.message}},lost)}});
 function copyCmd(btn){var t=btn.parentNode.querySelector('pre').innerText;
 var done=function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},1500)};

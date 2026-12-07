@@ -95,8 +95,13 @@ internal class PhonePairingSession(
             val result = guarded {
                 setup.setUp(watcher.pairingPort, pairingCode, null) { step -> mutableState.value = State.Working(step) }
             }
+            // After Home and notifications: what the TV plays and the line speed, about 10 seconds, never failing the setup.
+            val checks = if (result.isSuccess) {
+                mutableState.value = State.Working(SetupStep.CHECKS)
+                PhoneSetupChecks.afterSetup(appContext)
+            } else ""
             mutableState.value = result.fold(
-                onSuccess = { State.Done(completionMessage()) },
+                onSuccess = { State.Done(listOf(completionMessage(), checks).filter { it.isNotEmpty() }.joinToString("\n\n")) },
                 onFailure = { if (it is PairingCodeNeededException) State.NeedsCode else State.Failed(friendlyError(it)) }
             )
         }
@@ -107,8 +112,7 @@ internal class PhonePairingSession(
     fun runAction(action: DeviceAction): Boolean {
         if (!begin()) return false
         scope.launch {
-            // Compiling takes minutes on a slow box, longer than the debugging prompt's limit.
-            val result = guarded(if (action == DeviceAction.OPTIMIZE_SPEED) COMPILE_TIMEOUT_MS else RUN_TIMEOUT_MS) { setup.run(action, null) }
+            val result = guarded { setup.run(action, null) }
             mutableState.value = result.fold(
                 onSuccess = { State.Done(it, tool = true) },
                 onFailure = { State.Failed(friendlyError(it), tool = true) }
@@ -129,19 +133,6 @@ internal class PhonePairingSession(
         return if (left.isEmpty()) "Press Home on your remote to try it." else left.joinToString(" ")
     }
 
-    /** Runs one of the "You're all set" extras on this TV ([PhoneSetupChecks]); its result shows like a tool's. */
-    private fun runCheck(block: suspend () -> String): Boolean {
-        if (!begin()) return false
-        scope.launch {
-            val result = guarded { runCatching { block() } }
-            mutableState.value = result.fold(
-                onSuccess = { State.Done(it, tool = true) },
-                onFailure = { State.Failed(friendlyError(it), tool = true) }
-            )
-        }
-        return true
-    }
-
     @Volatile private var lastRequestMs = System.currentTimeMillis()
     /** How long since the phone last asked anything (its page asks every second while open). */
     fun idleForMs(): Long = System.currentTimeMillis() - lastRequestMs
@@ -156,9 +147,9 @@ internal class PhonePairingSession(
     }
 
     /** Never leaves the session stuck: a hung connection becomes a failure after a timeout. */
-    private suspend fun <T> guarded(timeoutMs: Long = RUN_TIMEOUT_MS, block: suspend () -> Result<T>): Result<T> =
+    private suspend fun <T> guarded(block: suspend () -> Result<T>): Result<T> =
         try {
-            withTimeout(timeoutMs) { block() }
+            withTimeout(RUN_TIMEOUT_MS) { block() }
         } catch (e: kotlinx.coroutines.TimeoutCancellationException) {
             Result.failure(IllegalStateException("The TV didn't answer in time. Check that debugging is still on, then try again.", e))
         } catch (e: kotlinx.coroutines.CancellationException) {
@@ -253,15 +244,6 @@ internal class PhonePairingSession(
         private fun handleRun(session: IHTTPSession): Response {
             runCatching { session.parseBody(HashMap()) }
             val id = session.parms["action"]?.trim()
-            val check: (suspend () -> String)? = when (id) {
-                "capability-check" -> suspend { PhoneSetupChecks.capabilities(appContext) }
-                "speed-test" -> suspend { PhoneSetupChecks.speedTest(appContext) }
-                else -> null
-            }
-            if (check != null) {
-                return if (runCheck(check)) json(Response.Status.OK, statusBody())
-                else json(Response.Status.CONFLICT, mapOf("state" to "failed", "message" to "Something is already running. Wait a moment."))
-            }
             val action = DeviceAction.fromId(id)
                 ?: return json(Response.Status.BAD_REQUEST, mapOf("state" to "failed", "message" to "Unknown action."))
             return if (runAction(action)) json(Response.Status.OK, statusBody())
@@ -277,8 +259,6 @@ internal class PhonePairingSession(
         const val MAX_ATTEMPTS = 10
         /** Long enough for network debugging's "Allow debugging?" prompt to be answered on the remote. */
         const val RUN_TIMEOUT_MS = 120_000L
-        /** As long as the compile at standby gets (LauncherIdleCompile). */
-        const val COMPILE_TIMEOUT_MS = 5 * 60_000L
         const val STALE_MS = 150_000L
         /** How long the phone can still read the result after the TV's dialog has closed. */
         const val RESULT_GRACE_MS = 8_000L

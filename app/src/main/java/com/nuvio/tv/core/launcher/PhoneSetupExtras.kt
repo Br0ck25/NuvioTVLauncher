@@ -40,6 +40,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * First run, set up from the phone: the TV's first screen is the phone's QR code, and the phone carries on after the
@@ -147,31 +148,26 @@ internal object PhoneSignInBridge {
     }
 }
 
-/** The optional extras on the phone's "You're all set" screen that run on the TV itself. */
+/** Run by the setup right after Home and notifications ([SetupStep.CHECKS]): quick, so nobody has to ask for them. */
 internal object PhoneSetupChecks {
 
-    /** What this TV can play, in short lines for a phone screen (Nuvio One's Playback capability check). */
-    fun capabilities(context: Context): String {
-        val r = com.nuvio.tv.core.player.DeviceCapabilities.detect(context, null)
-        val hw = r.videoCodecs.filter { it.supported && it.hardware }.map { it.label }
-        return buildList {
-            add("Screen: ${r.displaySize}" + r.displayRefreshRate.takeIf { it != "Unknown" }?.let { ", $it" }.orEmpty())
-            add("HDR: " + r.hdrTypes.ifEmpty { listOf("none") }.joinToString(", "))
-            add("Video: " + r.supportedVideoLabels.joinToString(", ") + if (hw.isNotEmpty()) " (hardware: ${hw.joinToString(", ")})" else "")
-            add("Audio: " + r.supportedAudioLabels.joinToString(", "))
-            if (r.passthroughLabels.isNotEmpty()) add("Passes to your speakers: " + r.passthroughLabels.joinToString(", "))
-            // Display modes need the TV's screen (an activity), which this check runs without.
-            if (r.displayModesKnown) add("Frame rate matching: " + if (r.frameRateSwitching) "supported" else "not supported")
-            add("")
-            add("The full report and suggested settings are on the TV under Settings → Playback → Device Capabilities.")
-        }.joinToString("\n")
-    }
-
-    /** About 10 seconds. Saved the way Play best saves it, so Play best won't ask again. */
-    suspend fun speedTest(context: Context): String {
-        val mbps = com.nuvio.tv.core.network.LineSpeedTest.measureDownloadMbps(context)
-        if (mbps <= 0.0) return "The test couldn't reach the speed server. Check the TV's internet and try again."
-        com.nuvio.tv.core.player.StreamThroughputStore.saveBaseline(mbps)
-        return "Your TV downloads at about ${"%.0f".format(mbps)} Mbps. Nuvio uses this to pick streams your connection can play smoothly."
+    /**
+     * What this TV plays (Nuvio One's capability check, instant) and the internet speed (about 10 seconds, saved the
+     * way Play best saves it, so Play best won't ask). Short lines for the phone's "You're all set"; never throws.
+     */
+    suspend fun afterSetup(context: Context): String {
+        val plays = runCatching {
+            val r = com.nuvio.tv.core.player.DeviceCapabilities.detect(context, null)
+            "This TV plays " + r.supportedVideoLabels.joinToString(", ") +
+                (if (r.hdrTypes.isNotEmpty()) ", with " + r.hdrTypes.joinToString(", ") else "") +
+                ". The full report is on the TV under Settings → Playback → Device Capabilities."
+        }.getOrNull()
+        val speed = withTimeoutOrNull(30_000) {
+            runCatching { com.nuvio.tv.core.network.LineSpeedTest.measureDownloadMbps(context) }.getOrNull()
+        }?.takeIf { it > 0.0 }?.let { mbps ->
+            com.nuvio.tv.core.player.StreamThroughputStore.saveBaseline(mbps)
+            "Your internet runs at about ${"%.0f".format(mbps)} Mbps, so Nuvio picks streams it can play smoothly."
+        }
+        return listOfNotNull(plays, speed).joinToString("\n")
     }
 }
