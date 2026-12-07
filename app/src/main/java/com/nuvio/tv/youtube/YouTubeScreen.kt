@@ -342,13 +342,13 @@ fun YouTubeScreen(
             Column {
                 Box(Modifier.fillMaxWidth().height(64.dp)) {
                     // Clock on the far left, when it's on in Settings.
-                    if (YouTubeSettings.showClock(appContext)) {
+                    if (YouTubeSettings.showClock(appContext) && !com.nuvio.tv.mobile.rememberIsMobileView()) { // Fork: no clock on a phone
                         HeaderClock(Modifier.align(Alignment.CenterStart))
                     }
                     // The OneTube tile and page name sit dead centre, whatever is either side.
                     Row(
                         Modifier
-                            .align(Alignment.Center)
+                            .align(if (com.nuvio.tv.mobile.rememberIsMobileView()) Alignment.CenterStart else Alignment.Center) // Fork: the mark at the start on a phone
                             .widthIn(max = if (searchExpanded) 220.dp else 320.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -358,7 +358,7 @@ fun YouTubeScreen(
                             contentDescription = null,
                             modifier = Modifier.size(36.dp)
                         )
-                        Text(
+                        if (!com.nuvio.tv.mobile.rememberIsMobileView() || state.subTitle != null) Text( // Fork: just the mark on a phone
                             state.subTitle ?: "OneTube",
                             color = Color.White,
                             fontSize = 26.sp,
@@ -551,7 +551,7 @@ fun YouTubeScreen(
                             collapseSearch()
                             onOpenSettings()
                         }
-                        IconChip(
+                        if (!com.nuvio.tv.mobile.rememberIsMobileView()) IconChip( // Fork: no bug button on a phone
                             Icons.Default.BugReport,
                             stringResource(R.string.onetube_send_debug_report),
                             downFocusRequester = headerDownFocus
@@ -612,10 +612,10 @@ fun YouTubeScreen(
                         }
                         // With every tab switched on the strip can be wider than the TV; the
                         // chevrons say there are more tabs that way instead of leaving them hidden.
-                        if (tabScrollState.value > 0) {
+                        if (tabScrollState.value > 0 && !com.nuvio.tv.mobile.rememberIsMobileView()) { // Fork: no arrows on a phone
                             RowScrollCue(Alignment.CenterStart, Icons.AutoMirrored.Filled.KeyboardArrowLeft)
                         }
-                        if (tabScrollState.value < tabScrollState.maxValue) {
+                        if (tabScrollState.value < tabScrollState.maxValue && !com.nuvio.tv.mobile.rememberIsMobileView()) {
                             RowScrollCue(Alignment.CenterEnd, Icons.AutoMirrored.Filled.KeyboardArrowRight)
                         }
                     }
@@ -1665,6 +1665,7 @@ private fun looksLikeYouTubeTime(value: String): Boolean =
 /** Small edge chevrons, so a row with more cards off-screen says so without a stringResource(R.string.onetube_see_all) button. */
 @Composable
 private fun BoxScope.RowScrollCues(state: LazyListState) {
+    if (com.nuvio.tv.mobile.rememberIsMobileView()) return // Fork: swipe instead of arrows on a phone
     if (state.canScrollBackward) RowScrollCue(Alignment.CenterStart, Icons.AutoMirrored.Filled.KeyboardArrowLeft)
     if (state.canScrollForward) RowScrollCue(Alignment.CenterEnd, Icons.AutoMirrored.Filled.KeyboardArrowRight)
 }

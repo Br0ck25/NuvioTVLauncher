@@ -180,3 +180,7 @@ fun MobileBackArrow(onBack: () -> Unit, modifier: Modifier = Modifier) {
         )
     }
 }
+
+/** A text size: [tv] on a TV, [mobile] on a phone. */
+@Composable
+fun mobileSp(tv: androidx.compose.ui.unit.TextUnit, mobile: androidx.compose.ui.unit.TextUnit): androidx.compose.ui.unit.TextUnit = if (rememberIsMobileView()) mobile else tv

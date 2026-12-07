@@ -9,6 +9,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
@@ -420,7 +422,7 @@ fun CalendarScreen(
             }
             // ---------------------------------------------------------------- where you are: tabs, view, refresh
             Row(
-                Modifier.padding(start = com.nuvio.tv.mobile.mobileDp(56.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(32.dp, 12.dp), bottom = 2.dp),
+                Modifier.then(if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.horizontalScroll(rememberScrollState()) else Modifier).padding(start = com.nuvio.tv.mobile.mobileDp(56.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(32.dp, 12.dp), bottom = 2.dp), // Fork: the phone's tab row scrolls sideways
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
@@ -435,7 +437,7 @@ fun CalendarScreen(
                 TabPill(stringResource(R.string.iptv_cal_tab_today), tab == CalTab.AIRING, tabMod(tab == CalTab.AIRING)) { tab = CalTab.AIRING; heroKey = null }
                 TabPill("Following", tab == CalTab.FOLLOWING, tabMod(tab == CalTab.FOLLOWING)) { tab = CalTab.FOLLOWING }
                 if (hidden.isNotEmpty() || tab == CalTab.HIDDEN) TabPill("Hidden", tab == CalTab.HIDDEN, tabMod(tab == CalTab.HIDDEN)) { tab = CalTab.HIDDEN }
-                Spacer(Modifier.weight(1f))
+                if (!com.nuvio.tv.mobile.rememberIsMobileView()) Spacer(Modifier.weight(1f)) else Spacer(Modifier.width(12.dp)) // Fork
                 val hasFilters = tab == CalTab.UPCOMING || tab == CalTab.RECENT || tab == CalTab.AIRING
                 // Down from the buttons on the right: the end of the filter row under them (not
                 // straight into the cards, past the filters).
@@ -459,7 +461,7 @@ fun CalendarScreen(
             // ---------------------------------------------------------------- what you see: filters (quieter)
             if (tab == CalTab.UPCOMING || tab == CalTab.RECENT || tab == CalTab.AIRING) {
                 Row(
-                    Modifier.padding(start = com.nuvio.tv.mobile.mobileDp(64.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(32.dp, 12.dp), bottom = 8.dp),
+                    Modifier.then(if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.horizontalScroll(rememberScrollState()) else Modifier).padding(start = com.nuvio.tv.mobile.mobileDp(64.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(32.dp, 12.dp), bottom = 8.dp), // Fork: the phone's filter row scrolls sideways
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
@@ -819,9 +821,14 @@ private fun Hero(
     use24h: Boolean,
     loading: Boolean
 ) {
+    val ph = com.nuvio.tv.mobile.rememberIsMobileView() // Fork: centred hero on a phone
+    val phCenter = if (ph) Alignment.CenterHorizontally else Alignment.Start
+    val phText = if (ph) androidx.compose.ui.text.style.TextAlign.Center else null
+    val phWide = if (ph) Modifier.fillMaxWidth() else Modifier.width(560.dp)
     Column(
         Modifier.fillMaxWidth().height(HERO_H.dp).padding(start = com.nuvio.tv.mobile.mobileDp(64.dp, 12.dp), top = 26.dp, end = com.nuvio.tv.mobile.mobileDp(40.dp, 12.dp)),
-        verticalArrangement = Arrangement.spacedBy(6.dp)
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalAlignment = phCenter
     ) {
         if (e == null) {
             LiveText(stringResource(R.string.iptv_cal_tab_calendar), size = 30.sp, weight = FontWeight.ExtraBold)
@@ -833,14 +840,14 @@ private fun Hero(
         val onNow = e.live || (airMs != null && now in airMs until airMs + (e.runtimeMin ?: 30) * 60_000L)
         // A followed show with nothing announced: its name and a line about it (no date, no tags).
         val plain = e.key.startsWith("follow|")
-        if (!plain) Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+        if (!plain) Row(horizontalArrangement = if (ph) Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally) else Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically, modifier = if (ph) Modifier.fillMaxWidth() else Modifier) {
             if (onNow) LiveTag(stringResource(R.string.iptv_cal_on_now), LIVE_RED, Color.White)
             e.tags.take(2).forEach { TagChip(it) }
             LiveTag(soonText(e, now, today).uppercase(), Color.White.copy(alpha = 0.16f), Color.White)
             if (e.watched) LiveTag("✓ WATCHED", Color.White.copy(alpha = 0.16f), Color.White)
             LiveBadges(st)
         }
-        LiveText(e.title.uppercase(), size = 28.sp, weight = FontWeight.ExtraBold, shadow = true, modifier = Modifier.width(560.dp))
+        LiveText(e.title.uppercase(), size = com.nuvio.tv.mobile.mobileSp(28.sp, 24.sp).let { it }, weight = FontWeight.ExtraBold, shadow = true, modifier = phWide, align = phText, maxLines = if (ph) 2 else 1)
         val line = if (plain) e.note.orEmpty() else when (e.kind) {
             CalendarKind.GAME -> listOfNotNull(e.league, e.note, e.score).joinToString(" ? ")
             CalendarKind.MOVIE -> e.note ?: if (CalendarTag.AT_HOME in e.tags) stringResource(R.string.iptv_cal_out_home) else ""
@@ -850,7 +857,7 @@ private fun Hero(
                 if (e.spoiler) stringResource(R.string.iptv_cal_title_hidden) else e.episodeTitle
             ).joinToString(" · ")
         }
-        if (line.isNotBlank()) LiveText(line, size = 16.sp, weight = FontWeight.SemiBold, shadow = true, modifier = Modifier.width(560.dp))
+        if (line.isNotBlank()) LiveText(line, size = 16.sp, weight = FontWeight.SemiBold, shadow = true, modifier = phWide, align = phText)
         val whenText = dayWord(e.day, today) + when {
             airMs != null && !e.streaming -> " " + formatClock(airMs, use24h)
             e.streaming && e.kind == CalendarKind.EPISODE -> " · streaming"
@@ -858,10 +865,10 @@ private fun Hero(
         }
         if (!plain) LiveText(
             listOfNotNull(whenText, e.guide?.channelName ?: e.network, e.runtimeMin?.let { "$it min" }).joinToString(" · "),
-            size = 13.sp, color = NuvioTheme.colors.TextSecondary, shadow = true
+            size = 13.sp, color = NuvioTheme.colors.TextSecondary, shadow = true, modifier = phWide, align = phText
         )
         val about = e.description?.takeIf { !e.spoiler && it.isNotBlank() }
-        if (about != null) LiveText(about, size = 13.sp, color = NuvioTheme.colors.TextSecondary, maxLines = 1, modifier = Modifier.width(560.dp))
+        if (about != null) LiveText(about, size = 13.sp, color = NuvioTheme.colors.TextSecondary, maxLines = 1, modifier = phWide, align = phText)
         Spacer(Modifier.weight(1f))
         Spacer(Modifier.height(4.dp))
     }
@@ -1758,7 +1765,7 @@ private fun PosterGrid(
     }
     LazyVerticalGrid(
         state = gridState,
-        columns = GridCells.Fixed(7),
+        columns = GridCells.Fixed(if (com.nuvio.tv.mobile.rememberIsMobileView()) 3 else 7), // Fork: 3 posters across on a phone
         contentPadding = PaddingValues(start = com.nuvio.tv.mobile.mobileDp(64.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(40.dp, 12.dp), top = 6.dp, bottom = 60.dp),
         horizontalArrangement = Arrangement.spacedBy(14.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
@@ -1804,7 +1811,7 @@ private fun FollowingGrid(
     }
     LazyVerticalGrid(
         state = gridState,
-        columns = GridCells.Fixed(7),
+        columns = GridCells.Fixed(if (com.nuvio.tv.mobile.rememberIsMobileView()) 3 else 7), // Fork: 3 posters across on a phone
         contentPadding = PaddingValues(start = com.nuvio.tv.mobile.mobileDp(64.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(40.dp, 12.dp), top = 6.dp, bottom = 60.dp),
         horizontalArrangement = Arrangement.spacedBy(14.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
