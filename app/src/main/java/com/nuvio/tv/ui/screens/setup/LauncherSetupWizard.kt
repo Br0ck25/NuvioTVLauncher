@@ -118,7 +118,21 @@ fun LauncherSetupWizard(onFinished: () -> Unit) {
             .background(Color.Black)
             .brandGradientBackground()
     ) {
-        if (!started) {
+        // Where the phone setup works, the first screen is its QR code: the phone does the rest, and the TV moves on
+        // by itself when it's done (PhoneSetupWelcome).
+        val phone = remember { if (started) null else com.nuvio.tv.core.launcher.PhoneSetupHost.start(context) }
+        if (!started && phone != null) {
+            PhoneSetupWelcome(
+                session = phone,
+                onTvInstead = {
+                    com.nuvio.tv.core.launcher.PhoneSetupHost.stop()
+                    LauncherSetupWizardPrefs.markStarted(context)
+                    started = true
+                },
+                onSkip = { com.nuvio.tv.core.launcher.PhoneSetupHost.stop(); onFinished() },
+                onDone = onFinished
+            )
+        } else if (!started) {
             WelcomeScreen(
                 onStart = { LauncherSetupWizardPrefs.markStarted(context); started = true },
                 onSkip = onFinished
@@ -131,7 +145,7 @@ fun LauncherSetupWizard(onFinished: () -> Unit) {
 
 /** Logo and headline on the left, the current screen's content in a panel on the right (like the sign-in screen). */
 @Composable
-private fun TwoPaneLayout(
+internal fun TwoPaneLayout(
     left: @Composable () -> Unit,
     right: @Composable () -> Unit
 ) {

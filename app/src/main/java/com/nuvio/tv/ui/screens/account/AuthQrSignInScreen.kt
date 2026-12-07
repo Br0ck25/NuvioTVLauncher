@@ -128,6 +128,8 @@ fun AuthQrSignInScreen(
     BackHandler {
         leaveAuthScreen()
     }
+    // Fork: the first-run phone setup offers this sign-in (its link) and Skip on the phone (PhoneSignInBridge).
+    com.nuvio.tv.core.launcher.PhoneSignInBridge.Hook(uiState.qrLoginUrl, isSignedIn, isOnboardingMode) { continueFromAuthScreen() }
 
     DisposableEffect(Unit) {
         onDispose {

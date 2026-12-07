@@ -27,7 +27,9 @@ import kotlinx.coroutines.launch
  */
 internal class PhonePairingSession(
     context: Context,
-    private val setup: LocalAdbSetup
+    private val setup: LocalAdbSetup,
+    /** First run (PhoneSetupHost): after setup the phone offers Nuvio sign-in, then the extras. */
+    private val firstRun: Boolean = false
 ) {
     sealed interface State {
         data object Idle : State
@@ -126,6 +128,23 @@ internal class PhonePairingSession(
         return if (left.isEmpty()) "Press Home on your remote to try it." else left.joinToString(" ")
     }
 
+    /** Runs one of the "You're all set" extras on this TV ([PhoneSetupChecks]); its result shows like a tool's. */
+    private fun runCheck(block: suspend () -> String): Boolean {
+        if (!begin()) return false
+        scope.launch {
+            val result = guarded { runCatching { block() } }
+            mutableState.value = result.fold(
+                onSuccess = { State.Done(it, tool = true) },
+                onFailure = { State.Failed(friendlyError(it), tool = true) }
+            )
+        }
+        return true
+    }
+
+    @Volatile private var lastRequestMs = System.currentTimeMillis()
+    /** How long since the phone last asked anything (its page asks every second while open). */
+    fun idleForMs(): Long = System.currentTimeMillis() - lastRequestMs
+
     /** Marks the session busy. A run that has been "working" for over two minutes is treated as lost. */
     private fun begin(): Boolean = synchronized(this) {
         val now = System.currentTimeMillis()
@@ -188,7 +207,10 @@ internal class PhonePairingSession(
             "devPath" to DebuggingStatus.developerOptionsPath(appContext),
             "debugName" to DebuggingStatus.debuggingName(appContext),
             "debugPath" to DebuggingStatus.debuggingPath(appContext),
-            "stockTools" to (DebuggingStatus.family(appContext).let { it == TvFamily.GOOGLE_TV || it == TvFamily.SHIELD })
+            "stockTools" to (DebuggingStatus.family(appContext).let { it == TvFamily.GOOGLE_TV || it == TvFamily.SHIELD }),
+            "firstRun" to firstRun,
+            "signInUrl" to PhoneSignInBridge.url.value,
+            "signedIn" to PhoneSignInBridge.signedIn.value
         )
         val state = when (val s = mutableState.value) {
             State.Idle -> mapOf("state" to "idle")
@@ -201,12 +223,19 @@ internal class PhonePairingSession(
     }
 
     private inner class Server(port: Int) : NanoHTTPD(port) {
-        override fun serve(session: IHTTPSession): Response = when {
+        override fun serve(session: IHTTPSession): Response {
+            lastRequestMs = System.currentTimeMillis()
+            return route(session)
+        }
+
+        private fun route(session: IHTTPSession): Response = when {
             session.method == Method.GET && session.uri == "/" ->
                 newFixedLengthResponse(Response.Status.OK, "text/html", pageHtml)
             session.method == Method.GET && session.uri == "/api/status" -> json(Response.Status.OK, statusBody())
             session.method == Method.POST && session.uri == "/api/setup" -> handleSetup(session)
             session.method == Method.POST && session.uri == "/api/run" -> handleRun(session)
+            session.method == Method.POST && session.uri == "/api/skip-signin" ->
+                json(Response.Status.OK, mapOf("ok" to PhoneSignInBridge.skip()))
             else -> newFixedLengthResponse(Response.Status.NOT_FOUND, MIME_PLAINTEXT, "Not found")
         }
 
@@ -222,7 +251,17 @@ internal class PhonePairingSession(
 
         private fun handleRun(session: IHTTPSession): Response {
             runCatching { session.parseBody(HashMap()) }
-            val action = DeviceAction.fromId(session.parms["action"]?.trim())
+            val id = session.parms["action"]?.trim()
+            val check: (suspend () -> String)? = when (id) {
+                "capability-check" -> suspend { PhoneSetupChecks.capabilities(appContext) }
+                "speed-test" -> suspend { PhoneSetupChecks.speedTest(appContext) }
+                else -> null
+            }
+            if (check != null) {
+                return if (runCheck(check)) json(Response.Status.OK, statusBody())
+                else json(Response.Status.CONFLICT, mapOf("state" to "failed", "message" to "Something is already running. Wait a moment."))
+            }
+            val action = DeviceAction.fromId(id)
                 ?: return json(Response.Status.BAD_REQUEST, mapOf("state" to "failed", "message" to "Unknown action."))
             return if (runAction(action)) json(Response.Status.OK, statusBody())
             else json(Response.Status.CONFLICT, mapOf("state" to "failed", "message" to "Something is already running. Wait a moment."))

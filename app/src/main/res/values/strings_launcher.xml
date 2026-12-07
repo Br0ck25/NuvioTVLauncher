@@ -192,6 +192,9 @@
 <string name="setup_flow_title">Make Nuvio your Home screen</string>
     
 <string name="setup_flow_welcome_body">A few quick steps make the Home button open Nuvio and show your TV\'s notifications. Each one takes a moment, and you can do any of it later in Settings → Launcher.</string>
+<string name="setup_phone_first_heading">Set up with your phone</string>
+<string name="setup_phone_first_body">Scan the code. Your phone walks you through it, the TV does the rest, and you can sign in to Nuvio right there too.</string>
+<string name="setup_phone_first_tv_instead">Set up on this TV instead</string>
     
 <string name="setup_flow_welcome_heading">Let\'s set it up</string>
     
