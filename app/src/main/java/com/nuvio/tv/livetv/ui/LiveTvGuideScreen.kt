@@ -9,6 +9,8 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.scrollBy
@@ -1061,6 +1063,7 @@ private fun LiveTvGuideScreenBody(
         if (!settings.showPreview || settings.openFullscreenOnSelect || alreadyPreviewing) goFullscreen()
     }
 
+    var tapNonce by remember { mutableIntStateOf(0) } // Fork: a touch on the guide
     fun activate() {
         if (!ui.hasSources) { onOpenSettings(); return }
         val ch = focusedChannel ?: return
@@ -1075,6 +1078,8 @@ private fun LiveTvGuideScreenBody(
             else -> infoTarget = MenuTarget(ch, block)
         }
     }
+
+    LaunchedEffect(tapNonce) { if (tapNonce > 0) activate() } // Fork
 
     fun moveRow(delta: Int) {
         if (channels.isEmpty()) return
@@ -1556,7 +1561,7 @@ private fun LiveTvGuideScreenBody(
                                 )
                             }
                             // The current time at the right end (past the last time label).
-                            LiveText(
+                            if (!com.nuvio.tv.mobile.MobileMode.scaffoldShown) LiveText( // Fork: no chip over the labels on a phone
                                 formatClock(now, settings.use24HourClock),
                                 modifier = Modifier
                                     .align(Alignment.CenterEnd)
@@ -1890,12 +1895,27 @@ private fun LiveTvGuideScreenBody(
                                 }
                                 LazyColumn(
                                     state = listState,
-                                    modifier = Modifier.fillMaxSize().onSizeChanged {
+                                    modifier = Modifier.fillMaxSize()
+                                    // Fork: tap a channel to play it, tap a show to play it (or open its info)
+                                    .then(if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) Modifier.pointerInput(channels, windowStart, channelColWidth, programAreaWidth) {
+                                        detectTapGestures { pos ->
+                                            val hit = listState.layoutInfo.visibleItemsInfo.firstOrNull { pos.y >= it.offset && pos.y < it.offset + it.size } ?: return@detectTapGestures
+                                            val colPx = channelColWidth.toPx()
+                                            row = hit.index
+                                            if (pos.x < colPx || programAreaWidth == null) {
+                                                column = GuideColumn.CHANNEL
+                                            } else {
+                                                column = GuideColumn.PROGRAM
+                                                cursorMs = windowStart + ((pos.x - colPx) / programAreaWidth.toPx() * guideWindowMs(settings)).toLong()
+                                            }
+                                            tapNonce++
+                                        }
+                                    } else Modifier).onSizeChanged {
                                         if (it.width != gridWidthPx) gridWidthPx = it.width
                                         if (it.height != gridHeightPx) gridHeightPx = it.height
                                     },
                                     contentPadding = PaddingValues(bottom = endPadding),
-                                    userScrollEnabled = false
+                                    userScrollEnabled = com.nuvio.tv.mobile.MobileMode.scaffoldShown // Fork: swipe the list on a phone
                                 ) {
                                     itemsIndexed(channels, key = { _, c -> c.key }) { index, ch ->
                                         androidx.compose.runtime.CompositionLocalProvider(LocalGuideScale provides guideScale(settings)) { GuideRow(

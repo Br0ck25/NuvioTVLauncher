@@ -18,6 +18,9 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -131,6 +134,7 @@ object SportsLaunch {
         if (System.currentTimeMillis() - returnSetAt > 5_000) returnTo = null
     }
     fun takeFocusEvent(): String? = focusEvent.also { focusEvent = null }
+    fun peekFocusEvent(): String? = focusEvent
 
     @Volatile private var catchup: Catchup? = null
     fun catchup(c: Catchup) { catchup = c }
@@ -242,6 +246,8 @@ fun SportsScreen(
     var root by remember { mutableStateOf<Rect?>(null) }
     val videoSlot: @Composable (Modifier) -> Unit = { m -> VideoSlot(m) { slot = it } }
 
+    // Fork: a phone's Sports page starts with nothing playing (not what Live TV had on)
+    LaunchedEffect(Unit) { if (com.nuvio.tv.mobile.MobileMode.scaffoldShown && !rowsReturning && SportsLaunch.peekFocusEvent() == null) viewModel.stopPlayback() }
     DisposableEffect(Unit) {
         viewModel.repo.setViewing(true)
         onDispose { viewModel.repo.setViewing(false) }
@@ -767,7 +773,8 @@ private fun SportsHub(
             anyToday = dayEvents.isNotEmpty(),
             onShowAll = { onChip(CHIP_ALL) },
             onPick = onPick,
-            onOpen = onOpen,
+            // Fork: a tap on a phone plays the game in the window
+            onOpen = if (com.nuvio.tv.mobile.MobileMode.scaffoldShown && videoOn) onQuickWatch else onOpen,
             onQuickWatch = onQuickWatch,
             leaguesLine = if (effectiveChip == CHIP_ALL && leagueView == null) leaguesLine else null,
             leaguesBarReq = leaguesBarReq,
@@ -1715,7 +1722,17 @@ private fun GamePage(
     }
 
     val panels = gameExtrasPanels(ev, extras, settings, onTable = onTable, viewModel = viewModel)
-    if (videoOn) {
+    if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) { // Fork: one scrolling column on a phone
+        Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 32.dp)) {
+            top()
+            Spacer(Modifier.height(8.dp))
+            if (videoOn) { videoSlot(Modifier.fillMaxWidth().aspectRatio(16f / 9f)); Spacer(Modifier.height(8.dp)) }
+            channels()
+            Spacer(Modifier.height(8.dp))
+            details()
+            ExtrasRow(panels, Modifier.fillMaxWidth().height(260.dp).padding(top = 10.dp))
+        }
+    } else if (videoOn) {
         // Two under the channels, the third under the video and the score.
         Row(Modifier.fillMaxSize().padding(start = com.nuvio.tv.mobile.mobileDp(56.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(28.dp, 12.dp), top = 20.dp)) {
             Column(Modifier.width(LIST_WIDTH).fillMaxHeight()) {

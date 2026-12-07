@@ -1356,7 +1356,7 @@ private fun ModernCarouselCard(
         )
         else -> Glow.None
     }
-    val effectiveFocusGlow = if (isFastScrolling) Glow.None else cardFocusGlow
+    val effectiveFocusGlow = if (isFastScrolling || com.nuvio.tv.mobile.rememberIsMobileView()) Glow.None else cardFocusGlow // Fork: no glow on a phone
     val titleStyle = remember(titleMedium) {
         titleMedium.copy(fontWeight = FontWeight.Medium)
     }

@@ -223,7 +223,7 @@ internal fun LeagueNetworksPage(
         )
     }
 
-    val columns = if (videoOn) 2 else 3
+    val columns = if (videoOn || com.nuvio.tv.mobile.MobileMode.scaffoldShown) 2 else 3
     val playingTile = tiles.firstOrNull { t -> playingKey != null && (t.lead?.key == playingKey || t.others.any { it.key == playingKey }) }
 
     fun playTile(t: NetworkTile) {
@@ -295,7 +295,7 @@ internal fun LeagueNetworksPage(
 
     // The top bar across the page (like My Sports), then the list with the video window beside it.
     Box(Modifier.fillMaxSize()) {
-        if (videoOn) {
+        if (videoOn && !com.nuvio.tv.mobile.MobileMode.scaffoldShown) { // Fork: no side-by-side player on a phone
             Column(Modifier.fillMaxSize().padding(start = 56.dp, end = 28.dp, top = 20.dp, bottom = SportsSpace.Bottom)) {
                 topBar()
                 Spacer(Modifier.height(SportsSpace.RowGap))
@@ -321,7 +321,7 @@ internal fun LeagueNetworksPage(
                 }
             }
         } else {
-            Column(Modifier.fillMaxSize().padding(start = 56.dp, end = 36.dp, top = 20.dp, bottom = SportsSpace.Bottom)) {
+            Column(Modifier.fillMaxSize().padding(start = com.nuvio.tv.mobile.mobileDp(56.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(36.dp, 12.dp), top = 20.dp, bottom = SportsSpace.Bottom)) {
                 topBar()
                 Spacer(Modifier.height(SportsSpace.RowGap))
                 LiveText(

@@ -67,7 +67,7 @@ val LocalMobileSeeAll = androidx.compose.runtime.staticCompositionLocalOf<(Strin
 fun MobileRowArrow(catalogId: String?, addonId: String?, type: String?) {
     if (!rememberIsMobileView() || catalogId == null || addonId == null || type == null) return
     val open = LocalMobileSeeAll.current
-    Box(Modifier.size(36.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.10f)).mobileTap(onClick = { open(catalogId, addonId, type) }), contentAlignment = Alignment.Center) {
+    Box(Modifier.padding(start = 14.dp).size(36.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.10f)).mobileTap(onClick = { open(catalogId, addonId, type) }), contentAlignment = Alignment.Center) {
         Text("›", color = Color.White, fontSize = 28.sp, fontWeight = FontWeight.Bold)
     }
 }

@@ -521,12 +521,13 @@ internal fun PlayButton(
                 shape = RoundedCornerShape(NuvioTheme.spacing.xxl)
             )
         ),
+        scale = ButtonDefaults.scale(focusedScale = if (com.nuvio.tv.mobile.rememberIsMobileView()) 1f else 1.1f), // Fork: no grow past the screen on a phone
         contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.xl, vertical = 14.dp)
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
-            modifier = Modifier.animateContentSize(
+            horizontalArrangement = if (com.nuvio.tv.mobile.rememberIsMobileView()) Arrangement.spacedBy(NuvioTheme.spacing.sm, Alignment.CenterHorizontally) else Arrangement.spacedBy(NuvioTheme.spacing.sm),
+            modifier = (if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.fillMaxWidth() else Modifier).animateContentSize(
                 animationSpec = tween(
                     durationMillis = NuvioMotion.tokens.durations.fast,
                     easing = NuvioMotion.tokens.easings.standard

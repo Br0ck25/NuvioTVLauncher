@@ -225,7 +225,7 @@ internal fun TablesPage(
     // The Sports top bar across the top (like My Sports), then the table, with the video window
     // beside it.
     Box(Modifier.fillMaxSize()) {
-        if (videoOn) {
+        if (videoOn && !com.nuvio.tv.mobile.MobileMode.scaffoldShown) { // Fork: no side-by-side player on a phone
             Column(Modifier.fillMaxSize().padding(start = 56.dp, end = 28.dp, top = 20.dp, bottom = SportsSpace.Bottom)) {
                 header()
                 Spacer(Modifier.height(SportsSpace.RowGap))
@@ -246,12 +246,12 @@ internal fun TablesPage(
                 }
             }
         } else {
-            Column(Modifier.fillMaxSize().padding(start = 56.dp, end = 36.dp, top = 20.dp, bottom = SportsSpace.Bottom)) {
+            Column(Modifier.fillMaxSize().padding(start = com.nuvio.tv.mobile.mobileDp(56.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(36.dp, 12.dp), top = 20.dp, bottom = SportsSpace.Bottom)) {
                 header()
                 Spacer(Modifier.height(SportsSpace.RowGap))
                 Row(Modifier.weight(1f).fillMaxWidth()) {
                     content(Modifier.weight(1f).fillMaxHeight())
-                    if (table != null && !settings.hideScores) {
+                    if (table != null && !settings.hideScores && !com.nuvio.tv.mobile.MobileMode.scaffoldShown) {
                         Spacer(Modifier.width(18.dp))
                         Column(Modifier.width(300.dp).padding(top = 46.dp)) { TableKey(table, view) }
                     }
@@ -261,7 +261,7 @@ internal fun TablesPage(
         LiveText(
             "OK on a team: its card  ·  ◀ ▶ on the leagues: another table",
             color = NuvioTheme.colors.TextTertiary, size = 10.sp,
-            modifier = Modifier.align(Alignment.BottomStart).padding(start = 60.dp, bottom = 8.dp)
+            modifier = Modifier.align(Alignment.BottomStart).padding(start = com.nuvio.tv.mobile.mobileDp(60.dp, 12.dp), bottom = 8.dp)
         )
     }
 }

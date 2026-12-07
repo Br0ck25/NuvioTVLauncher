@@ -774,17 +774,18 @@ private fun HeroBackdrop(e: CalendarEntry?) {
         e.spoiler -> e.background
         else -> e.background ?: e.episodeImage
     }
-    Box(Modifier.fillMaxWidth().height((HERO_H + 120).dp)) {
+    val phone = com.nuvio.tv.mobile.rememberIsMobileView() // Fork: full-width, dimmed picture that fades out before the tabs
+    Box(Modifier.fillMaxWidth().height(if (phone) (HERO_H + 20).dp else (HERO_H + 120).dp)) {
         Box(
             Modifier
                 .align(Alignment.TopEnd)
-                .fillMaxWidth(0.74f)
+                .fillMaxWidth(if (phone) 1f else 0.74f)
                 .fillMaxHeight()
                 .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
                 .drawWithContent {
                     drawContent()
                     // Left edge: clear to solid across the first 60%. Bottom: solid to clear over the last 45%.
-                    drawRect(
+                    if (!phone) drawRect(
                         Brush.horizontalGradient(
                             0f to Color.Transparent, 0.18f to Color.Black.copy(alpha = 0.25f),
                             0.42f to Color.Black.copy(alpha = 0.75f), 0.62f to Color.Black
@@ -792,7 +793,8 @@ private fun HeroBackdrop(e: CalendarEntry?) {
                         blendMode = BlendMode.DstIn
                     )
                     drawRect(
-                        Brush.verticalGradient(0f to Color.Black, 0.55f to Color.Black, 0.8f to Color.Black.copy(alpha = 0.45f), 1f to Color.Transparent),
+                        if (phone) Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.5f), 0.45f to Color.Black.copy(alpha = 0.4f), 0.85f to Color.Black.copy(alpha = 0.1f), 1f to Color.Transparent)
+                        else Brush.verticalGradient(0f to Color.Black, 0.55f to Color.Black, 0.8f to Color.Black.copy(alpha = 0.45f), 1f to Color.Transparent),
                         blendMode = BlendMode.DstIn
                     )
                 }

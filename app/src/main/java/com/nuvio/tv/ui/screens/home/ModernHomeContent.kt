@@ -12,6 +12,9 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.BringIntoViewSpec
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -750,9 +753,30 @@ fun ModernHomeContent(
 
     val backgroundTrailerController = LocalBackgroundTrailerController.current
     val rootBackgroundColor = NuvioTheme.colors.Background
+    var phoneHeroIdx by remember { mutableIntStateOf(0) } // Fork: which title the phone's hero shows (swipe to change)
+    var phoneHeroCount by remember { mutableIntStateOf(0) }
+    val phoneHeroSwipe = com.nuvio.tv.mobile.rememberIsMobileView() && !com.nuvio.tv.mobile.LocalMobileNoHero.current
+    val heroTouchHeightPx = with(androidx.compose.ui.platform.LocalDensity.current) { (screenHeight * (1f - 0.36f)).toPx() }
     Box(
         modifier = Modifier
             .fillMaxSize()
+            .then(if (phoneHeroSwipe) Modifier.pointerInput(heroTouchHeightPx) {
+                // Watches the touches without taking them, so the list still scrolls
+                awaitEachGesture {
+                    val down = awaitFirstDown(requireUnconsumed = false, pass = androidx.compose.ui.input.pointer.PointerEventPass.Initial)
+                    var dx = 0f; var dy = 0f
+                    if (down.position.y < heroTouchHeightPx) {
+                        do {
+                            val ev = awaitPointerEvent(androidx.compose.ui.input.pointer.PointerEventPass.Initial)
+                            val c = ev.changes.firstOrNull() ?: break
+                            dx = c.position.x - down.position.x; dy = c.position.y - down.position.y
+                        } while (ev.changes.any { it.pressed })
+                        if (phoneHeroCount > 1 && kotlin.math.abs(dx) > 90f && kotlin.math.abs(dx) > 2f * kotlin.math.abs(dy)) {
+                            phoneHeroIdx = Math.floorMod(phoneHeroIdx + if (dx < 0) 1 else -1, phoneHeroCount)
+                        }
+                    }
+                }
+            } else Modifier)
             .drawBehind {
                 if (backgroundTrailerController?.isRenderingFor(HOME_HERO_TRAILER_OWNER) != true) drawRect(rootBackgroundColor)
             }
@@ -767,7 +791,7 @@ fun ModernHomeContent(
                     val row = if (phoneHeroRow != null) phoneHeroRow else if (activeKey == null) null
                     else rowByKey[activeKey]
                     
-                    val index = if (phoneHeroRow != null) 0 else activeItemIndex.intValue
+                    val index = if (phoneHeroRow != null) phoneHeroIdx else activeItemIndex.intValue
                     val clampedIdx = row?.let {
                         index.coerceIn(0, (it.items.size - 1).coerceAtLeast(0))
                     } ?: 0
@@ -1316,15 +1340,16 @@ fun ModernHomeContent(
 
             if (com.nuvio.tv.mobile.rememberIsMobileView() && !phoneNoHero) { // Fork: View Details and the page dots, phone only
                 val heroRow = carouselRows.list.firstOrNull { r -> r.items.list.firstOrNull()?.payload is ModernPayload.Catalog } ?: carouselRows.list.firstOrNull { it.key == activeRowKey.value }
-                val heroItem = heroRow?.items?.list?.getOrNull(0)
+                val heroItem = heroRow?.items?.list?.getOrNull(phoneHeroIdx)
+                phoneHeroCount = minOf(heroRow?.items?.list?.size ?: 0, 6)
                 val catalogPayload = heroItem?.payload as? ModernPayload.Catalog
                 val cwPayload = heroItem?.payload as? ModernPayload.ContinueWatching
                 LaunchedEffect(heroItem?.metaPreview?.id) { heroItem?.metaPreview?.let { onItemFocus(it) } } // Fork: nothing is focused by touch, so ask for the hero's artwork and logo
                 com.nuvio.tv.mobile.MobileHomeHeroActions(
                     canOpen = catalogPayload != null || cwPayload != null,
                     onOpen = { catalogPayload?.let { onNavigateToDetail(it.itemId, it.itemType, it.addonBaseUrl) } ?: cwPayload?.let { onNavigateToDetail(it.item.contentId(), it.item.contentType(), "") } },
-                    count = heroRow?.items?.list?.size ?: 0,
-                    index = 0,
+                    count = phoneHeroCount,
+                    index = phoneHeroIdx,
                     modifier = Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(bottom = rowsViewportHeight + NuvioTheme.spacing.lg).graphicsLayer { translationY = (verticalRowListState.layoutInfo.visibleItemsInfo.firstOrNull { it.index == 0 }?.offset?.toFloat() ?: -100000f) }
                 )
             }
