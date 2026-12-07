@@ -27,6 +27,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
@@ -321,6 +322,24 @@ fun ModernHomeContent(
                 listState?.scrollToItem(0, 0)
             }
         }
+    }
+
+    // "Go to Apps Row" button action: the Apps row to the top, focus on its first app.
+    val appsJumpNonce by AppsRowJump.nonce.collectAsState()
+    LaunchedEffect(appsJumpNonce, carouselRows) {
+        val appsKey = com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY
+        val rowIndex = carouselRows.list.indexOfFirst { it.key == appsKey && it.items.list.isNotEmpty() }
+        if (rowIndex < 0 || !AppsRowJump.takeScroll()) return@LaunchedEffect
+        verticalRowListState.scrollToItem(rowIndex, 0)
+        rowListStates[appsKey]?.scrollToItem(0, 0)
+        focusedItemByRow[appsKey] = 0
+        activeRowKey.value = appsKey
+        activeItemIndex.intValue = 0
+        focusHolder.activeRowKey = appsKey
+        focusHolder.activeItemIndex = 0
+        pendingRowFocusKey.value = appsKey
+        pendingRowFocusIndex.value = 0
+        pendingRowFocusNonce.intValue++
     }
 
     LaunchedEffect(scrollToTopTrigger) {
