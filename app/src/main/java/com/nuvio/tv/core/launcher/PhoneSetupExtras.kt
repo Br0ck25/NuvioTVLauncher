@@ -100,5 +100,28 @@ internal object PhoneSignInBridge {
             com.nuvio.tv.ui.screens.setup.PhoneSignInWaiting(onTvInstead = { onTv = true }, onSkip = { skip() })
         }
     }
+}
 
+/** Run by the setup right after Home and notifications ([SetupStep.CHECKS]): quick, so nobody has to ask for them. */
+internal object PhoneSetupChecks {
+
+    /**
+     * What this TV plays (Nuvio One's capability check, instant) and the internet speed (about 10 seconds, saved the
+     * way Play best saves it, so Play best won't ask). Short lines for the phone's "You're all set"; never throws.
+     */
+    suspend fun afterSetup(context: Context): String {
+        val plays = runCatching {
+            val r = com.nuvio.tv.core.player.DeviceCapabilities.detect(context, null)
+            "This TV plays " + r.supportedVideoLabels.joinToString(", ") +
+                (if (r.hdrTypes.isNotEmpty()) ", with " + r.hdrTypes.joinToString(", ") else "") +
+                ". The full report is on the TV under Settings → Playback → Device Capabilities."
+        }.getOrNull()
+        val speed = withTimeoutOrNull(30_000) {
+            runCatching { com.nuvio.tv.core.network.LineSpeedTest.measureDownloadMbps(context) }.getOrNull()
+        }?.takeIf { it > 0.0 }?.let { mbps ->
+            com.nuvio.tv.core.player.StreamThroughputStore.saveBaseline(mbps)
+            "Your internet runs at about ${"%.0f".format(mbps)} Mbps, so Nuvio picks streams it can play smoothly."
+        }
+        return listOfNotNull(plays, speed).joinToString("\n")
+    }
 }
