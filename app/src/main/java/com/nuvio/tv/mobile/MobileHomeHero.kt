@@ -8,6 +8,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Box
@@ -64,7 +67,30 @@ val LocalMobileSeeAll = androidx.compose.runtime.staticCompositionLocalOf<(Strin
 fun MobileRowArrow(catalogId: String?, addonId: String?, type: String?) {
     if (!rememberIsMobileView() || catalogId == null || addonId == null || type == null) return
     val open = LocalMobileSeeAll.current
-    Box(Modifier.size(36.dp).mobileTap(onClick = { open(catalogId, addonId, type) }), contentAlignment = Alignment.Center) {
+    Box(Modifier.size(36.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.10f)).mobileTap(onClick = { open(catalogId, addonId, type) }), contentAlignment = Alignment.Center) {
         Text("›", color = Color.White, fontSize = 28.sp, fontWeight = FontWeight.Bold)
+    }
+}
+
+/** Set while a collection's page is showing: the phone shows a banner and a title there instead of the hero. */
+val LocalMobileNoHero = androidx.compose.runtime.compositionLocalOf { false }
+
+/** A collection page's top on a phone: the folder's picture on black, then the back arrow and the title. */
+@Composable
+fun MobileFolderHeader(title: String, imageUrl: String?, onBack: () -> Unit) {
+    if (!rememberIsMobileView()) return
+    Column(Modifier.fillMaxWidth()) {
+        Box(Modifier.fillMaxWidth().height(170.dp).background(Color.Black), contentAlignment = Alignment.Center) {
+            if (!imageUrl.isNullOrBlank()) {
+                coil3.compose.AsyncImage(model = imageUrl, contentDescription = title, contentScale = androidx.compose.ui.layout.ContentScale.Fit, modifier = Modifier.fillMaxSize().padding(24.dp))
+            }
+        }
+        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(44.dp).clip(CircleShape).mobileTap(onClick = onBack), contentAlignment = Alignment.Center) {
+                androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, tint = Color.White)
+            }
+            androidx.compose.foundation.layout.Spacer(Modifier.width(12.dp))
+            Text(title, color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+        }
     }
 }

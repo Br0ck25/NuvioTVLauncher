@@ -1031,7 +1031,7 @@ private fun FollowLayoutContent(
                 )
             }
         }
-        HomeLayout.MODERN -> Box { val backDispatcher = androidx.activity.compose.LocalOnBackPressedDispatcherOwner.current; ModernHomeContent( // Fork: back arrow on a phone
+        HomeLayout.MODERN -> Column(Modifier.fillMaxSize()) { val backDispatcher = androidx.activity.compose.LocalOnBackPressedDispatcherOwner.current; com.nuvio.tv.mobile.MobileFolderHeader(uiState.folder?.title.orEmpty(), uiState.folder?.titleLogoUrl ?: uiState.folder?.coverImageUrl ?: uiState.folder?.heroBackdropUrl) { backDispatcher?.onBackPressedDispatcher?.onBackPressed() }; Box(Modifier.weight(1f)) { androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.mobile.LocalMobileNoHero provides com.nuvio.tv.mobile.MobileMode.scaffoldShown) { ModernHomeContent( // Fork: phone banner and title, no hero
             uiState = homeState,
             modernPresentation = homeState.modernHomePresentation,
             focusState = focusState,
@@ -1054,6 +1054,6 @@ private fun FollowLayoutContent(
             onFocusedRowKeyChanged = onFocusedRowKeyChanged,
             scrollToTopTrigger = scrollToTopTrigger,
             blockLeftOnFirstExpandedItem = true
-        ); com.nuvio.tv.mobile.MobileBackArrow({ backDispatcher?.onBackPressedDispatcher?.onBackPressed() }, Modifier.align(Alignment.TopStart)) }
+        ) } } }
     }
 }

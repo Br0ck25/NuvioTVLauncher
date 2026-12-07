@@ -1150,7 +1150,8 @@ fun ModernHomeContent(
                 }
             }
 
-            Box(Modifier.fillMaxSize().graphicsLayer { if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) translationY = (verticalRowListState.layoutInfo.visibleItemsInfo.firstOrNull { it.index == 0 }?.offset?.toFloat() ?: -100000f) }) { // Fork: the phone's hero scrolls up and away with the rows
+            val phoneNoHero = com.nuvio.tv.mobile.LocalMobileNoHero.current // Fork
+            if (!phoneNoHero) Box(Modifier.fillMaxSize().graphicsLayer { if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) translationY = (verticalRowListState.layoutInfo.visibleItemsInfo.firstOrNull { it.index == 0 }?.offset?.toFloat() ?: -100000f) }) { // Fork: the phone's hero scrolls up and away with the rows
             ModernHeroSection(
                 heroSceneState = heroSceneStateLambda,
                 isFullScreen = isFullScreenLambda,
@@ -1250,7 +1251,7 @@ fun ModernHomeContent(
                 onFastScrollingChanged = onFastScrollingChangedLambda,
                 contentFocusRequester = contentFocusRequester,
                 rowsViewportHeight = rowsViewportHeight,
-                mobileHeroSpace = com.nuvio.tv.mobile.mobileDp(0.dp, screenHeight - rowsViewportHeight), // Fork
+                mobileHeroSpace = if (phoneNoHero) 0.dp else com.nuvio.tv.mobile.mobileDp(0.dp, screenHeight - rowsViewportHeight), // Fork
                 catalogBottomPadding = NuvioTheme.spacing.none,
                 verticalRowBringIntoViewSpec = verticalRowBringIntoViewSpec,
                 onRowItemFocusedInternal = onRowItemFocusedInternalLambda,
@@ -1313,7 +1314,7 @@ fun ModernHomeContent(
                     .onFocusChanged { contentHasFocus.value = it.hasFocus }
             )
 
-            if (com.nuvio.tv.mobile.rememberIsMobileView() ) { // Fork: View Details and the page dots, phone only
+            if (com.nuvio.tv.mobile.rememberIsMobileView() && !phoneNoHero) { // Fork: View Details and the page dots, phone only
                 val heroRow = carouselRows.list.firstOrNull { r -> r.items.list.firstOrNull()?.payload is ModernPayload.Catalog } ?: carouselRows.list.firstOrNull { it.key == activeRowKey.value }
                 val heroItem = heroRow?.items?.list?.getOrNull(0)
                 val catalogPayload = heroItem?.payload as? ModernPayload.Catalog
