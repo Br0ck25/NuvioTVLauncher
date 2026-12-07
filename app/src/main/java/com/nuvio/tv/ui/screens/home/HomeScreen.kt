@@ -406,6 +406,7 @@ fun HomeScreen(
                                 )
                         }
                     ) {
+                        androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.mobile.LocalMobileSeeAll provides onNavigateToCatalogSeeAllStable) { // Fork: the phone's ">" on a row
                         when (uiState.homeLayout) {
                             HomeLayout.CLASSIC -> ClassicHomeRoute(
                                 viewModel = viewModel,
@@ -449,6 +450,7 @@ fun HomeScreen(
                                 isCatalogItemWatched = isCatalogItemWatched,
                                 onCatalogItemLongPress = onCatalogItemLongPress
                             )
+                        }
                         }
                     }
                 }

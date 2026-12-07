@@ -233,7 +233,6 @@ import com.nuvio.tv.ui.util.rememberDrawerItemFocusRequesters
 import com.nuvio.tv.ui.util.rememberRawSvgPainter
 import com.nuvio.tv.updater.UpdateViewModel
 import com.nuvio.tv.updater.ui.UpdateBannerHost
-import com.nuvio.tv.updater.ui.WhatsNewPopupHost
 import dagger.hilt.android.AndroidEntryPoint
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.HazeInputScale
@@ -865,7 +864,7 @@ open class MainActivity : ComponentActivity() {
                     LocalFastHorizontalNavigationEnabled provides mainUiPrefs.fastHorizontalNavigationEnabled,
                     LocalRecompositionHighlighterEnabled provides highlighterEnabled,
                     LocalCardDepthStyle provides mainUiPrefs.cardDepthStyle,
-                    LocalLandscapePosterMode provides mainUiPrefs.landscapePosterMode,
+                    LocalLandscapePosterMode provides (mainUiPrefs.landscapePosterMode && !com.nuvio.tv.mobile.rememberIsMobileView()), // Fork: posters are always vertical on the phone,
                     LocalAlwaysBackdropWithLogo provides mainUiPrefs.alwaysBackdropWithLogo,
                     LocalMemberAccess provides mainUiPrefs.memberAccess,
                     LocalAmbientIdleController provides ambientIdleController,
@@ -1452,16 +1451,18 @@ open class MainActivity : ComponentActivity() {
                             updateBannerState.showBanner && updateBannerState.update != null
                     }
 
-                    WhatsNewPopupHost(suppress = currentRoute?.startsWith("player/") == true)
-
-                    UpdateBannerHost(
+                    com.nuvio.tv.updater.ui.LauncherUpdateBannerHost( // Launcher: banners instead of the update card
                         state = updateBannerState,
                         onDismissBanner = updateViewModel::dismissBanner,
                         onDownload = updateViewModel::downloadUpdate,
                         onInstall = updateViewModel::installUpdateOrRequestPermission,
                         onDismissUnknownSources = updateViewModel::dismissUnknownSourcesDialog,
                         onOpenUnknownSources = updateViewModel::openUnknownSourcesSettings,
-                        onFeedbackShown = updateViewModel::consumeFeedbackMessage
+                        onFeedbackShown = updateViewModel::consumeFeedbackMessage,
+                        // Launcher: no update banners over the player, Multiview or the first-run setup.
+                        overlaysAllowed = currentRoute?.startsWith("player/") != true &&
+                            currentRoute != Screen.LiveTvMultiview.route && currentRoute != Screen.SportsMultiview.route &&
+                            LauncherSetupWizardPrefs.isDone(this@MainActivity)
                     ) {
                         val handleSwitchProfile = {
                             startupSession++
@@ -1477,8 +1478,9 @@ open class MainActivity : ComponentActivity() {
                         LauncherProfileSwitchEffect(launcher) {
                             if (profiles.size > 1 || activeProfileHasPin) handleSwitchProfile()
                         }
+                        androidx.compose.runtime.SideEffect { com.nuvio.tv.mobile.MobileMode.switchProfile = if (profiles.size > 1 || activeProfileHasPin) handleSwitchProfile else null } // Fork: Settings "Switch profile" on a phone
                         com.nuvio.tv.ui.screens.profile.ProfileIdleReturn(
-                            enabled = profiles.size > 1 || activeProfileHasPin,
+                            enabled = (profiles.size > 1 || activeProfileHasPin) && !com.nuvio.tv.mobile.rememberIsMobileView(), // Fork: no idle return on a phone
                             onIdle = handleSwitchProfile
                         )
                         Box(modifier = Modifier.fillMaxSize()) {
@@ -1489,7 +1491,20 @@ open class MainActivity : ComponentActivity() {
                                 val floatingPillShowsProfile by remember(activeProfileId) {
                                     layoutPreferenceDataStore.floatingPillShowsProfile
                                 }.collectAsState(initial = false)
-                                if (modernSidebarEnabled) {
+                                if (com.nuvio.tv.mobile.rememberIsMobileView()) {
+                                    // Fork: phone: the pages go in a bottom bar (mobile/MobileScaffold.kt).
+                                    com.nuvio.tv.mobile.MobileScaffold(
+                                        navController = navController,
+                                        startDestination = startDestination,
+                                        currentRoute = currentRoute,
+                                        rootRoutes = rootRoutes,
+                                        drawerItems = drawerItems,
+                                        selectedDrawerRoute = selectedDrawerRoute,
+                                        hideBuiltInHeaders = hideBuiltInHeadersForFloatingPill,
+                                        activeProfile = profiles.firstOrNull { it.id == activeProfileId },
+                                        onSelect = { optimisticRoute = it.route; navigateToDrawerRoute(navController, currentRoute, it.route) }
+                                    )
+                                } else if (modernSidebarEnabled) {
                                     ModernSidebarScaffold(
                                         floatingPillShowsProfile = floatingPillShowsProfile,
                                         longPressBackHeld = longPressBackHeld,
@@ -1510,7 +1525,7 @@ open class MainActivity : ComponentActivity() {
                                         onSwitchProfile = handleSwitchProfile,
                                         onNavigate = { optimisticRoute = it },
                                         onExitApp = handleExitApp,
-                                        launcherMode = { launcher.handlesHomeKey },
+                                        launcherMode = { launcher.suppressAppExit() }, // Fork: Back never exits, so it works as the launcher even before Home is confirmed
                                         onToggleLiveTvGroup = { liveTvGroupOpen = !liveTvGroupOpen },
                                         onSidebarExpandedChange = { expanded ->
                                             sidebarOpenNow = expanded
@@ -1537,7 +1552,7 @@ open class MainActivity : ComponentActivity() {
                                         onSwitchProfile = handleSwitchProfile,
                                         onNavigate = { optimisticRoute = it },
                                         onExitApp = handleExitApp,
-                                        launcherMode = { launcher.handlesHomeKey },
+                                        launcherMode = { launcher.suppressAppExit() }, // Fork: Back never exits, so it works as the launcher even before Home is confirmed
                                         onToggleLiveTvGroup = { liveTvGroupOpen = !liveTvGroupOpen },
                                         onSidebarExpandedChange = { expanded ->
                                             sidebarOpenNow = expanded
@@ -1686,6 +1701,18 @@ open class MainActivity : ComponentActivity() {
         pendingLaunchIntent.value = intent
     }
 
+    // Fork: home button while the phone's player is playing shrinks it to a picture-in-picture window
+    override fun onUserLeaveHint() {
+        super.onUserLeaveHint()
+        if (com.nuvio.tv.mobile.MobileMode.pipReady && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+            runCatching {
+                enterPictureInPictureMode(
+                    android.app.PictureInPictureParams.Builder().setAspectRatio(android.util.Rational(16, 9)).build()
+                )
+            }
+        }
+    }
+
     override fun onPause() {
         launcher.onPause()
         super.onPause()
@@ -1774,7 +1801,7 @@ open class MainActivity : ComponentActivity() {
             // is already showing). Handling it here keeps the drawer's own Back handler from
             // closing the sidebar first. Launcher: as the Home app Back never opens the exit prompt, the
             // BackHandler below just closes the sidebar.
-            if (sidebarOpenForBack && !launcher.handlesHomeKey) {
+            if (sidebarOpenForBack && !launcher.suppressAppExit()) { // Fork: never as the launcher (see launcherMode)
                 if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
                     val backToHome = sidebarBackToHome
                     if (backToHome != null) backToHome() else handleAppExit()
@@ -1953,6 +1980,7 @@ private fun LegacySidebarScaffold(
         if (longPressBackHeld.value) return@BackHandler
         if (launcherMode()) {
             // As the Home app, Back must never leave: just close the sidebar.
+            if (currentRoute != Screen.Home.route) navigateToDrawerRoute(navController, currentRoute, Screen.Home.route) // Fork: other pages go Home
             pendingContentFocusTransfer = true
             drawerState.setValue(DrawerValue.Closed)
         } else {
@@ -2615,7 +2643,7 @@ private fun ModernSidebarScaffold(
         }
         // Home: Back is the app-exit prompt. Every other section: Back opens the side menu
         // first; with the menu open, the next Back is the exit prompt.
-        if (currentRoute == Screen.Home.route) {
+        if (currentRoute == Screen.Home.route && !launcherMode()) { // Fork: as the Home app, Home's Back opens the menu
             onExitApp()
         } else {
             isSidebarExpanded = true
@@ -2628,6 +2656,7 @@ private fun ModernSidebarScaffold(
         if (longPressBackHeld.value) return@BackHandler
         if (launcherMode()) {
             // As the Home app, Back must never leave: just collapse the sidebar.
+            if (currentRoute != Screen.Home.route) navigateToDrawerRoute(navController, currentRoute, Screen.Home.route) // Fork: other pages go Home
             sidebarCollapsePending = true
         } else {
             backFromMenu()

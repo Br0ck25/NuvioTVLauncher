@@ -7,6 +7,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -888,7 +890,7 @@ private fun MusicTopNavigation(
                 onOpenNuvioMenu = onOpenNuvioMenu,
                 initialFocus = initialFocus,
                 // Nudge left so the right-hand controls and Now Playing pill fit without overlap.
-                modifier = Modifier.align(Alignment.Center).offset(x = (-12).dp)
+                modifier = if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.align(Alignment.CenterStart).padding(end = 104.dp) else Modifier.align(Alignment.Center).offset(x = (-12).dp) // Fork: the tabs scroll beside the buttons on a phone
             )
             Column(
                 modifier = Modifier.align(Alignment.CenterEnd),
@@ -936,6 +938,7 @@ private fun MusicNavigationPill(
             .clip(shape)
             .background(MusicPalette.surface.copy(alpha = 0.96f))
             .border(1.dp, Color.White.copy(alpha = 0.08f), shape)
+            .then(if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.horizontalScroll(rememberScrollState()) else Modifier) // Fork
             .padding(4.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(2.dp)

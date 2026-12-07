@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -56,7 +57,7 @@ internal fun VodDownloadDialog(
                 Button(
                     onClick = { selectedId = choice.id },
                     enabled = enabled,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.mobileTap(onClick = { if (enabled) selectedId = choice.id }).fillMaxWidth()
                 ) {
                     Text(
                         text = buildString {
@@ -73,7 +74,7 @@ internal fun VodDownloadDialog(
             }
             Button(
                 onClick = { permissionConfirmed = !permissionConfirmed },
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.mobileTap(onClick = { permissionConfirmed = !permissionConfirmed }).fillMaxWidth()
             ) {
                 Text(
                     stringResource(

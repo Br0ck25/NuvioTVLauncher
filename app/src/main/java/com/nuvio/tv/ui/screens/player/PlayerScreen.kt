@@ -5,6 +5,9 @@
 
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.mobile.mobileSeek
+import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.mobile.mobilePlayerTap
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.ui.layout.boundsInWindow
 import android.graphics.RectF
@@ -33,6 +36,9 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.foundation.border
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -612,7 +618,8 @@ fun PlayerScreen(
         val observer = LifecycleEventObserver { _, event ->
             when (event) {
                 Lifecycle.Event.ON_PAUSE -> {
-                    viewModel.pauseForLifecycle()
+                    // Fork: going to the phone's home screen keeps playing in a picture-in-picture window
+                    if (!com.nuvio.tv.mobile.MobileMode.pipReady) viewModel.pauseForLifecycle()
                 }
                 Lifecycle.Event.ON_STOP -> {
                     // This back stack entry also stops when the player is navigated away from or
@@ -680,6 +687,35 @@ fun PlayerScreen(
             viewModel.attachHostActivity(null)
         }
     }
+    // Fork: a phone plays in landscape, and goes back to however it was held when the player closes
+    val phoneDevice = com.nuvio.tv.mobile.rememberIsPhoneDevice()
+    // Fork: full screen on a phone (no status or navigation bar), and a picture-in-picture window when the app is left
+    com.nuvio.tv.mobile.MobileFullscreenLandscape()
+    val pipPlaying = phoneDevice && uiState.isPlaying
+    DisposableEffect(pipPlaying) {
+        com.nuvio.tv.mobile.MobileMode.pipReady = pipPlaying
+        if (activity != null && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
+            runCatching {
+                activity.setPictureInPictureParams(
+                    android.app.PictureInPictureParams.Builder().setAspectRatio(android.util.Rational(16, 9)).setAutoEnterEnabled(pipPlaying).build()
+                )
+            }
+        }
+        onDispose {
+            com.nuvio.tv.mobile.MobileMode.pipReady = false
+            if (activity != null && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
+                runCatching { activity.setPictureInPictureParams(android.app.PictureInPictureParams.Builder().setAutoEnterEnabled(false).build()) }
+            }
+        }
+    }
+    var inPip by remember { mutableStateOf(false) }
+    DisposableEffect(activity) {
+        val host = activity as? androidx.activity.ComponentActivity
+        val listener = androidx.core.util.Consumer<androidx.core.app.PictureInPictureModeChangedInfo> { inPip = it.isInPictureInPictureMode }
+        host?.addOnPictureInPictureModeChangedListener(listener)
+        onDispose { host?.removeOnPictureInPictureModeChangedListener(listener) }
+    }
+    LaunchedEffect(inPip) { if (inPip && uiState.showControls) viewModel.onEvent(PlayerEvent.OnToggleControls) }
     LaunchedEffect(uiState.frameRateMatchingMode) {
         if (activity != null &&
             uiState.frameRateMatchingMode == com.nuvio.tv.data.local.FrameRateMatchingMode.OFF
@@ -812,6 +848,7 @@ fun PlayerScreen(
             .then(if (transparentLetterbox) Modifier else Modifier.background(Color.Black))
             .focusRequester(containerFocusRequester)
             .focusable(enabled = uiState.error == null)
+            .mobilePlayerTap(onTap = { viewModel.onEvent(PlayerEvent.OnToggleControls) }, onSkip = { fwd -> viewModel.onEvent(PlayerEvent.OnSeekBy(if (fwd) 10_000L else -10_000L)) }) // Fork: tap shows or hides the controls, double-tap skips 10s on a phone
             .onPreviewKeyEvent { keyEvent ->
                 if (previewKeyHook?.invoke(keyEvent) == true) return@onPreviewKeyEvent true
                 // Consume the confirm KEY_UP that opened the subtitle timing dialog before
@@ -1675,6 +1712,27 @@ fun PlayerScreen(
                 .then(playerControlsDim)
         )
 
+        if (com.nuvio.tv.mobile.rememberIsPhoneDevice() && uiState.showControls && !inPip) { // Fork: a back button to leave the player on a phone
+            androidx.compose.foundation.layout.Box(
+                Modifier
+                    .align(Alignment.TopStart)
+                    .zIndex(2.8f)
+                    .statusBarsPadding()
+                    .padding(start = 8.dp, top = 4.dp)
+                    .size(48.dp)
+                    .clip(androidx.compose.foundation.shape.CircleShape)
+                    .background(androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.45f))
+                    .clickable { exitPlayer() },
+                contentAlignment = Alignment.Center
+            ) {
+                androidx.compose.material3.Icon(
+                    androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowBack,
+                    contentDescription = "Back",
+                    tint = androidx.compose.ui.graphics.Color.White
+                )
+            }
+        }
+
         if (uiState.playerStatsHudEnabled && uiState.playerStatsHudButtonAvailable && uiState.error == null) {
             PlayerDebugStatsOverlay(
                 viewModel = viewModel,
@@ -1741,7 +1799,7 @@ fun PlayerScreen(
         }
 
         val skipButtonBottomPadding by animateDpAsState(
-            targetValue = if (uiState.showControls) 122.dp else 30.dp,
+            targetValue = if (uiState.showControls) com.nuvio.tv.mobile.mobileDp(122.dp, 200.dp) else 30.dp, // Fork: clear the taller phone control bar
             animationSpec = tween(durationMillis = NuvioMotion.tokens.durations.fast),
             label = "skipButtonBottomPadding"
         )
@@ -4105,6 +4163,7 @@ private fun ControlButton(
         enabled = enabled,
         modifier = Modifier
             .size(NuvioTheme.spacing.xxxl)
+            .mobileTap(onClick = { if (enabled) onClick() }, onLongPress = onLongClick) // Fork: a finger tap in the mobile view
             .then(
                 if (focusRequester != null) Modifier.focusRequester(focusRequester)
                 else Modifier
@@ -4266,7 +4325,8 @@ private fun ProgressBar(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(NuvioTheme.spacing.md)
+            .height(if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) 36.dp else NuvioTheme.spacing.md) // Fork: taller touch area in the mobile view
+            .mobileSeek(currentPosition, duration, onSeekPreview, onSeekCommit) // Fork: tap or drag to seek in the mobile view
             .then(
                 if (focusRequester != null) Modifier.focusRequester(focusRequester)
                 else Modifier
@@ -4841,6 +4901,7 @@ private fun SubtitleDelayOverlay(
             Card(
                 onClick = onResetDelay,
                 modifier = Modifier
+                    .mobileTap(onClick = onResetDelay) // Fork: a finger tap in the mobile view
                     .weight(1f)
                     .focusRequester(resetFocusRequester)
                     .onFocusChanged { focusState ->
@@ -4877,6 +4938,7 @@ private fun SubtitleDelayOverlay(
             Card(
                 onClick = onOpenSyncByLine,
                 modifier = Modifier
+                    .mobileTap(onClick = onOpenSyncByLine) // Fork: a finger tap in the mobile view
                     .weight(1f)
                     .focusRequester(syncLineFocusRequester)
                     .onFocusChanged { focusState ->
@@ -5140,7 +5202,7 @@ internal fun PlayerOverlayButton(
     Button(
         onClick = onClick,
         enabled = enabled,
-        modifier = modifier,
+        modifier = modifier.mobileTap(onClick = { if (enabled) onClick() }), // Fork: a finger tap in the mobile view
         colors = ButtonDefaults.colors(
             containerColor = if (primary) Color.White else NuvioTheme.colors.BackgroundCard,
             focusedContainerColor = if (primary) Color.White else NuvioTheme.colors.Secondary,
@@ -5280,6 +5342,7 @@ private fun MoreActionItem(
     Card(
         onClick = onClick,
         modifier = Modifier
+            .mobileTap(onClick = onClick) // Fork: a finger tap in the mobile view
             .fillMaxWidth()
             .onFocusChanged { isFocused = it.isFocused },
         colors = CardDefaults.colors(
@@ -5309,6 +5372,7 @@ private fun SpeedItem(
     Card(
         onClick = onClick,
         modifier = modifier
+            .mobileTap(onClick = onClick) // Fork: a finger tap in the mobile view
             .fillMaxWidth()
             .onFocusChanged { isFocused = it.isFocused },
         colors = CardDefaults.colors(
@@ -5353,7 +5417,7 @@ internal fun DialogButton(
     Button(
         onClick = onClick,
         enabled = enabled,
-        modifier = modifier,
+        modifier = modifier.mobileTap(onClick = { if (enabled) onClick() }), // Fork: a finger tap in the mobile view
         colors = ButtonDefaults.colors(
             containerColor = if (isPrimary) NuvioTheme.colors.Secondary else NuvioTheme.colors.BackgroundCard,
             contentColor = if (isPrimary) NuvioTheme.colors.OnSecondary else NuvioTheme.colors.TextSecondary,

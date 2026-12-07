@@ -122,6 +122,7 @@ object BackgroundWork {
 
     /** Waits while Nuvio's player is open, or while the start-in-full-screen hold is on. */
     suspend fun awaitIdle() {
+        com.nuvio.tv.core.launcher.LauncherInFront.await() // Fork: also waits while another app is in front
         if (nuvioPlaying.value || liveHold.value) {
             kotlinx.coroutines.flow.combine(nuvioPlaying, liveHold) { a, b -> !a && !b }.first { it }
         }

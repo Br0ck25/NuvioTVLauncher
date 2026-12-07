@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.keepLtr
 
@@ -297,7 +298,7 @@ private fun SliderStepButton(
 
     Card(
         onClick = { if (enabled) onClick() },
-        modifier = Modifier.onFocusChanged { state ->
+        modifier = Modifier.mobileTap(onClick = { if (enabled) onClick() }).onFocusChanged { state ->
             val nowFocused = state.isFocused
             if (isFocused != nowFocused) {
                 isFocused = nowFocused
@@ -350,7 +351,7 @@ internal fun ColorSettingsItem(
 
     Card(
         onClick = { if (enabled) onClick() },
-        modifier = Modifier
+        modifier = Modifier.mobileTap(onClick = { if (enabled) onClick() })
             .fillMaxWidth()
             .onFocusChanged { state ->
                 val nowFocused = state.isFocused

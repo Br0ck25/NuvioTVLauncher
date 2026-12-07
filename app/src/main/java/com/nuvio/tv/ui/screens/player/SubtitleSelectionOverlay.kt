@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.mobile.mobileScrollX
+import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import android.util.Log
@@ -486,7 +488,7 @@ internal fun SubtitleSelectionOverlay(
                 modifier = Modifier.padding(bottom = NuvioTheme.spacing.md)
             )
 
-            Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            Row(modifier = Modifier.mobileScrollX(), horizontalArrangement = Arrangement.spacedBy(14.dp)) { // Fork: scrolls sideways in the mobile view
                 SubtitleLanguageRail(
                     items = languageItems,
                     selectedLanguageKey = selectedLanguageKey,
@@ -685,7 +687,7 @@ private fun SubtitleLanguageRail(
         onFocusRequestConsumed()
     }
 
-    RailColumn(width = 200.dp, title = stringResource(R.string.subtitle_tab_languages)) {
+    RailColumn(width = com.nuvio.tv.mobile.mobileDp(200.dp, 120.dp), title = stringResource(R.string.subtitle_tab_languages)) { // Fork: narrower in the mobile view
         LazyColumn(
             state = listState,
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs),
@@ -765,7 +767,7 @@ private fun SubtitleOptionsRail(
         onFocusRequestConsumed()
     }
 
-    RailColumn(width = 300.dp, title = stringResource(R.string.subtitle_dialog_title)) {
+    RailColumn(width = com.nuvio.tv.mobile.mobileDp(300.dp, 190.dp), title = stringResource(R.string.subtitle_dialog_title)) { // Fork: narrower in the mobile view
         when {
             selectedLanguageKey == SubtitleOffLanguageKey -> {
                 OverlayEmptyCard(text = stringResource(R.string.subtitle_none))
@@ -865,7 +867,7 @@ private fun SubtitleStyleRail(
                     onClick = { onEvent(PlayerEvent.OnShowSubtitleDelayOverlay) },
                     colors = overlayCardColors(selected = false),
                     shape = CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
-                    modifier = Modifier
+                    modifier = Modifier.mobileTap(onClick = { onEvent(PlayerEvent.OnShowSubtitleDelayOverlay) }) // Fork: a finger tap in the mobile view
                         .fillMaxWidth()
                         .focusRequester(requireNotNull(focusRequesters[StyleFocusKey.DelaySet]))
                         .onPreviewKeyEvent { event ->
@@ -1118,7 +1120,7 @@ private fun SubtitleStyleRail(
                     onClick = { dispatchStyleEvent(PlayerEvent.OnResetSubtitleDefaults) },
                     colors = overlayCardColors(selected = false),
                     shape = CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
-                    modifier = Modifier
+                    modifier = Modifier.mobileTap(onClick = { dispatchStyleEvent(PlayerEvent.OnResetSubtitleDefaults) }) // Fork: a finger tap in the mobile view
                         .then(styleCardModifier)
                         .focusRequester(requireNotNull(focusRequesters[StyleFocusKey.Reset]))
                         .onPreviewKeyEvent { event ->
@@ -1188,7 +1190,7 @@ private fun SubtitleLanguageCard(
 
     Card(
         onClick = onClick,
-        modifier = Modifier
+        modifier = Modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
             .fillMaxWidth()
             .semantics {
                 role = Role.RadioButton
@@ -1273,7 +1275,7 @@ private fun SubtitleOptionCard(
     Card(
         onClick = onClick,
         onLongClick = onLongClick,
-        modifier = Modifier
+        modifier = Modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
             .fillMaxWidth()
             .semantics {
                 role = Role.RadioButton
@@ -1600,7 +1602,7 @@ private fun StepperButton(
 
     IconButton(
         onClick = onClick,
-        modifier = Modifier
+        modifier = Modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
             .size(40.dp)
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .onPreviewKeyEvent { event ->
@@ -1781,7 +1783,7 @@ private fun ColorChip(
             containerColor = color,
             focusedContainerColor = color
         ),
-        modifier = Modifier
+        modifier = Modifier.mobileTap(onClick = { if (enabled) onClick() }) // Fork: a finger tap in the mobile view
             .size(NuvioTheme.spacing.xxl)
             .clearAndSetSemantics {
                 contentDescription = swatchLabel

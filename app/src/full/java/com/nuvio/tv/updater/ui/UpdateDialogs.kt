@@ -64,9 +64,7 @@ internal fun UpdateReleaseNotesDialog(
     val coroutineScope = rememberCoroutineScope()
     val shape = RoundedCornerShape(NuvioTheme.radii.md)
     val thumbColor = NuvioTheme.colors.FocusRing
-    val notes = remember(update.notes) {
-        update.notes.lines().filterNot { it.contains("Full Changelog", ignoreCase = true) }.joinToString("\n").trim()
-    }
+    val notes = remember(update.notes) { readableNotes(update.notes) }
 
     LaunchedEffect(update.tag) {
         dismissFocusRequester.requestFocusAfterFrames()
@@ -197,3 +195,4 @@ internal fun UpdateUnknownSourcesDialog(
         }
     }
 }
+

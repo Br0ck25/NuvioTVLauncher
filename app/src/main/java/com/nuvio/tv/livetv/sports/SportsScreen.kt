@@ -18,9 +18,13 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import com.nuvio.tv.mobile.mobileTapBack
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -131,6 +135,7 @@ object SportsLaunch {
         if (System.currentTimeMillis() - returnSetAt > 5_000) returnTo = null
     }
     fun takeFocusEvent(): String? = focusEvent.also { focusEvent = null }
+    fun peekFocusEvent(): String? = focusEvent
 
     @Volatile private var catchup: Catchup? = null
     fun catchup(c: Catchup) { catchup = c }
@@ -242,6 +247,8 @@ fun SportsScreen(
     var root by remember { mutableStateOf<Rect?>(null) }
     val videoSlot: @Composable (Modifier) -> Unit = { m -> VideoSlot(m) { slot = it } }
 
+    // Fork: a phone's Sports page starts with nothing playing (not what Live TV had on)
+    LaunchedEffect(Unit) { if (com.nuvio.tv.mobile.MobileMode.scaffoldShown && !rowsReturning && SportsLaunch.peekFocusEvent() == null) viewModel.stopPlayback() }
     DisposableEffect(Unit) {
         viewModel.repo.setViewing(true)
         onDispose { viewModel.repo.setViewing(false) }
@@ -658,7 +665,7 @@ private fun SportsHub(
         // Top corner: a spinner while your channels are being searched for games; gone when done.
         if (matching) {
             Row(
-                Modifier.align(Alignment.TopEnd).padding(end = 32.dp, top = 6.dp),
+                Modifier.align(Alignment.TopEnd).padding(end = com.nuvio.tv.mobile.mobileDp(32.dp, 12.dp), top = 6.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 com.nuvio.tv.livetv.ui.LoadingSpinner()
@@ -667,7 +674,7 @@ private fun SportsHub(
             }
         }
         status?.let {
-            LiveText(it, color = NuvioTheme.colors.Error, size = 10.sp, modifier = Modifier.align(Alignment.BottomEnd).padding(end = 32.dp, bottom = 8.dp))
+            LiveText(it, color = NuvioTheme.colors.Error, size = 10.sp, modifier = Modifier.align(Alignment.BottomEnd).padding(end = com.nuvio.tv.mobile.mobileDp(32.dp, 12.dp), bottom = 8.dp))
         }
     }
     // The days (or the league's name): under the top bar on All Events and league pages.
@@ -734,12 +741,15 @@ private fun SportsHub(
             item(key = CHIP_TABLES) { FilterIcon("🏆", "Tables", effectiveChip == CHIP_TABLES, upTo, withLabel = true) { pickChip(CHIP_TABLES) } }
             // Each league's own channel (NFL Network, NBA TV…).
             item(key = CHIP_NETWORKS) { FilterIcon("📡", stringResource(R.string.iptv_sports_league_networks), effectiveChip == CHIP_NETWORKS, upTo, withLabel = true) { pickChip(CHIP_NETWORKS) } }
-            item(key = "multiview") { FilterIcon("▦", "Multiview", false, upTo, withLabel = true, onClick = onOpenMultiview) }
+            if (!com.nuvio.tv.mobile.MobileMode.scaffoldShown) item(key = "multiview") { // Fork: no multiview on a phone
+ FilterIcon("▦", "Multiview", false, upTo, withLabel = true, onClick = onOpenMultiview) }
             // Sports you follow: My Teams for that sport only.
             if (followedSports.size > 1) {
                 item(key = "sep1") { ChipGap() }
                 items(followedSports, key = { CHIP_SPORT + it.name }) { s -> FilterIcon(s.icon, s.label, effectiveChip == CHIP_SPORT + s.name, upTo) { pickChip(CHIP_SPORT + s.name) } }
             }
+            // Fork: on a phone Follow Teams & Leagues lives in this scrolling bar
+            if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) item(key = "follow_phone") { FilterIcon("✎", stringResource(R.string.iptv_sports_follow_teams), selected = false, withLabel = true) { onPick() } }
         }
     }
     val list: @Composable (Modifier) -> Unit = { m ->
@@ -764,6 +774,7 @@ private fun SportsHub(
             anyToday = dayEvents.isNotEmpty(),
             onShowAll = { onChip(CHIP_ALL) },
             onPick = onPick,
+            // Fork: a tap on a phone plays the game in the window
             onOpen = onOpen,
             onQuickWatch = onQuickWatch,
             leaguesLine = if (effectiveChip == CHIP_ALL && leagueView == null) leaguesLine else null,
@@ -844,7 +855,7 @@ private fun SportsHub(
                         LiveText(stringResource(R.string.iptv_sports_title), size = 26.sp, weight = FontWeight.Black)
                         Spacer(Modifier.width(14.dp))
                         filters(Modifier.weight(1f))
-                        FilterIcon("✎", stringResource(R.string.iptv_sports_follow_teams), selected = false, withLabel = true) { onPick() }
+                        if (!com.nuvio.tv.mobile.MobileMode.scaffoldShown) FilterIcon("✎", stringResource(R.string.iptv_sports_follow_teams), selected = false, withLabel = true) { onPick() } // Fork
                     }
                 },
                 columnState = rowsState,
@@ -863,7 +874,7 @@ private fun SportsHub(
             LiveText(
                 if (videoOn) "OK: game info  ·  Hold OK: watch it in the window  ·  ◀ ▶ through a row" else "OK: game info  ·  Hold OK: watch it  ·  ◀ ▶ through a row",
                 color = NuvioTheme.colors.TextTertiary, size = 10.sp,
-                modifier = Modifier.align(Alignment.BottomStart).padding(start = 60.dp, bottom = 8.dp)
+                modifier = Modifier.align(Alignment.BottomStart).padding(start = com.nuvio.tv.mobile.mobileDp(60.dp, 12.dp), bottom = 8.dp)
             )
             statusLine()
         }
@@ -871,10 +882,10 @@ private fun SportsHub(
     }
 
     Box(Modifier.fillMaxSize()) {
-    if (videoOn) {
+    if (videoOn && !com.nuvio.tv.mobile.MobileMode.scaffoldShown) { // Fork: a phone stacks the player instead
         // The same top bar as every Sports page, then the list with the video window beside it.
         // Stops above the hint line at the bottom, so no game sits behind it.
-        Column(Modifier.fillMaxSize().padding(start = 56.dp, end = 28.dp, top = 20.dp, bottom = 26.dp)) {
+        Column(Modifier.fillMaxSize().padding(start = com.nuvio.tv.mobile.mobileDp(56.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(28.dp, 12.dp), top = 20.dp, bottom = 26.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 LiveText(stringResource(R.string.iptv_sports_title), size = 26.sp, weight = FontWeight.Black)
                 Spacer(Modifier.width(14.dp))
@@ -895,7 +906,7 @@ private fun SportsHub(
             }
         }
     } else {
-        Column(Modifier.fillMaxSize().padding(start = 56.dp, end = 36.dp, top = 20.dp, bottom = 26.dp)) {
+        Column(Modifier.fillMaxSize().padding(start = com.nuvio.tv.mobile.mobileDp(56.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(36.dp, 12.dp), top = 20.dp, bottom = 26.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 LiveText(stringResource(R.string.iptv_sports_title), size = 26.sp, weight = FontWeight.Black)
                 Spacer(Modifier.width(14.dp))
@@ -904,13 +915,14 @@ private fun SportsHub(
             dayBar(Modifier.fillMaxWidth())
             sportBar()
             Spacer(Modifier.height(4.dp))
+            if (videoOn) { videoSlot(Modifier.fillMaxWidth().aspectRatio(16f / 9f)); Spacer(Modifier.height(8.dp)) } // Fork: phone player under the bars
             list(Modifier.weight(1f))
         }
     }
     LiveText(
         if (videoOn) "OK: game info  ·  Hold OK: watch it in the window" else "OK: game info  ·  Hold OK: watch it",
         color = NuvioTheme.colors.TextTertiary, size = 10.sp,
-        modifier = Modifier.align(Alignment.BottomStart).padding(start = 60.dp, bottom = 8.dp)
+        modifier = Modifier.align(Alignment.BottomStart).padding(start = com.nuvio.tv.mobile.mobileDp(60.dp, 12.dp), bottom = 8.dp)
     )
     statusLine()
     if (leaguesOpen) {
@@ -1422,7 +1434,7 @@ private fun GamePage(
     val regionFocus = remember(ev.id) { FocusRequester() }
     val top: @Composable () -> Unit = {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(bottom = 8.dp)) {
-            LiveText("‹  $backLabel", color = SportsLook.Dim, size = 12.sp, weight = FontWeight.Bold)
+            LiveText("‹  $backLabel", color = SportsLook.Dim, size = 12.sp, weight = FontWeight.Bold, modifier = Modifier.mobileTapBack(onClose))
             Spacer(Modifier.width(10.dp))
             LiveText(listOfNotNull(league?.name, ev.subtitle?.takeIf { sides.size == 2 }).joinToString(" · "), color = SportsLook.Dim, size = 12.sp)
         }
@@ -1711,9 +1723,19 @@ private fun GamePage(
     }
 
     val panels = gameExtrasPanels(ev, extras, settings, onTable = onTable, viewModel = viewModel)
-    if (videoOn) {
+    if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) { // Fork: one scrolling column on a phone
+        Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 32.dp)) {
+            top()
+            Spacer(Modifier.height(8.dp))
+            if (videoOn) { videoSlot(Modifier.fillMaxWidth().aspectRatio(16f / 9f)); Spacer(Modifier.height(8.dp)) }
+            channels()
+            Spacer(Modifier.height(8.dp))
+            details()
+            ExtrasRow(panels, Modifier.fillMaxWidth().height(260.dp).padding(top = 10.dp))
+        }
+    } else if (videoOn) {
         // Two under the channels, the third under the video and the score.
-        Row(Modifier.fillMaxSize().padding(start = 56.dp, end = 28.dp, top = 20.dp)) {
+        Row(Modifier.fillMaxSize().padding(start = com.nuvio.tv.mobile.mobileDp(56.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(28.dp, 12.dp), top = 20.dp)) {
             Column(Modifier.width(LIST_WIDTH).fillMaxHeight()) {
                 top()
                 Spacer(Modifier.height(4.dp))
@@ -1729,7 +1751,7 @@ private fun GamePage(
             }
         }
     } else {
-        Column(Modifier.fillMaxSize().padding(start = 56.dp, end = 36.dp, top = 20.dp)) {
+        Column(Modifier.fillMaxSize().padding(start = com.nuvio.tv.mobile.mobileDp(56.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(36.dp, 12.dp), top = 20.dp)) {
             top()
             Spacer(Modifier.height(4.dp))
             Row(Modifier.fillMaxWidth()) {

@@ -199,6 +199,9 @@ internal object LauncherSetup {
         preferences(context).edit().putBoolean(NATIVE_HOME_OBSERVED, false).apply()
     }
 
+    /** Fork: a phone (narrow screen) is never asked to become the launcher. */
+    private fun isPhone(context: Context) = context.resources.configuration.smallestScreenWidthDp < 600
+
     internal const val AUTO_REQUEST_ATTEMPTED = "auto_home_request_attempted"
     internal const val REQUEST_FAILED = "native_home_request_failed"
 
@@ -207,6 +210,7 @@ internal object LauncherSetup {
 
     /** At most one automatic native dialog per installation. Manual retries remain available. */
     fun takeAutomaticRoleRequest(context: Context): Intent? {
+        if (isPhone(context)) return null // Fork: a phone is not offered the launcher role
         val capabilities = LauncherCapabilities.detect(context)
         val prefs = preferences(context)
         if (capabilities.isDefaultHome || capabilities.accessibilityEnabled || capabilities.homeRoleHeld) {
@@ -237,6 +241,7 @@ internal object LauncherSetup {
      * time Nuvio is in front. Capped so a user who declines is not nagged on every update.
      */
     fun markRoleOfferAfterUpdate(context: Context) {
+        if (isPhone(context)) return // Fork
         val prefs = preferences(context)
         if (prefs.getInt(ROLE_OFFER_COUNT, 0) >= MAX_ROLE_OFFERS) return
         if (!accessibilityFallbackAllowed(context) || isDefaultHome(context)) return
@@ -245,6 +250,7 @@ internal object LauncherSetup {
 
     /** Returns the role request to launch (once per pending offer), or null. */
     fun takePendingRoleOffer(context: Context): Intent? {
+        if (isPhone(context)) return null // Fork
         val prefs = preferences(context)
         if (!prefs.getBoolean(ROLE_OFFER_PENDING, false)) return null
         val count = prefs.getInt(ROLE_OFFER_COUNT, 0)
