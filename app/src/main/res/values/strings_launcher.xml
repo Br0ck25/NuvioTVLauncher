@@ -355,6 +355,7 @@
 <string name="launcher_settings_quiet_watched_desc">Scoring alerts for the game on the channel you\'re watching stay hidden, so a stream running behind isn\'t spoiled. Alerts for other games still show</string>
 <string name="launcher_home_sports_live">Live</string>
 <string name="launcher_home_sports_final">Final</string>
+<string name="launcher_home_sports_team_scores">%1$s SCORE!</string>
 <string name="launcher_settings_playing_dots">Playing dots</string>
 <string name="launcher_settings_playing_in_menu">Playing app in side menu</string>
 <string name="launcher_settings_section_troubleshooting">Troubleshooting</string>

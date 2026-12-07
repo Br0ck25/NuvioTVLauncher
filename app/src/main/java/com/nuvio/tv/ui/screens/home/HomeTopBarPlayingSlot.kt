@@ -39,6 +39,7 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Icon
 import com.nuvio.tv.core.media.NowPlaying
@@ -104,6 +105,11 @@ fun HomeTopBarPlayingSlot() {
         musicWasOn = musicOn
     }
     val showSports = game != null && (!nowShown || upShown || flashing)
+    // While the card is on Home, Sports' own scoring alerts stay hidden there: the card shows the goal itself.
+    LifecycleStartEffect(game != null) {
+        HomeSportsTicker.showing.value = game != null
+        onStopOrDispose { HomeSportsTicker.showing.value = false }
+    }
 
     val sportsFocus = remember { FocusRequester() }
     val playingFocus = remember { FocusRequester() }

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -164,8 +165,13 @@ private fun dayStart(now: Long, days: Int): Long = java.util.Calendar.getInstanc
     add(java.util.Calendar.DAY_OF_YEAR, days)
 }.timeInMillis
 
+/** Whether Home's sports card is on screen: Sports' own scoring alerts then stay hidden (LauncherWatchedGameAlerts). */
+internal object HomeSportsTicker {
+    val showing = kotlinx.coroutines.flow.MutableStateFlow(false)
+}
+
 /** A goal on a live card: which game, whether the away side scored, its score before, and when (ms). */
-internal class HomeGoal(val gameId: String, val away: Boolean, val from: String, val atMs: Long)
+internal class HomeGoal(val gameId: String, val away: Boolean, val from: String, val atMs: Long, val followedScorer: String? = null)
 
 /** What the card shows now, a count that goes up when a live game's score changes (that game then shows), and that goal. */
 internal class HomeSportsState(val game: SportsEvent?, val scoreChanges: Int, val goal: HomeGoal?)
@@ -218,7 +224,9 @@ internal fun rememberHomeSportsState(): HomeSportsState {
                 index = i
                 changes++
                 val away = before.first != now.first
-                goal = HomeGoal(g.id, away, (if (away) before.first else before.second).orEmpty(), System.currentTimeMillis())
+                val scorer = (if (away) g.away else g.home)?.team
+                val followed = scorer?.takeIf { follows.followsTeam(g.leagueId, it.id) }?.name
+                goal = HomeGoal(g.id, away, (if (away) before.first else before.second).orEmpty(), System.currentTimeMillis(), followed)
             }
         }
     }
@@ -254,82 +262,109 @@ internal fun HomeSportsCardBody(
     val glow = remember(fresh) { Animatable(0f) }
     val pop = remember(fresh) { Animatable(0f) }
     val roll = remember(fresh) { Animatable(if (fresh == null) 1f else 0f) }
+    val banner = remember(fresh) { Animatable(0f) }
     LaunchedEffect(fresh) {
         if (fresh == null) return@LaunchedEffect
         delay(GOAL_DELAY_MS) // let the card land first
-        launch {
-            glow.animateTo(1f, tween(350))
-            delay(1_250)
-            glow.animateTo(0f, tween(800))
+        launch { glow.animateTo(1f, tween(350)) }
+        // Your team: "SABRES SCORE!" slides down over the card and back up, then the score rolls.
+        if (fresh.followedScorer != null) {
+            banner.animateTo(1f, tween(250))
+            delay(1_300)
+            banner.animateTo(0f, tween(250))
         }
         pop.animateTo(1f, tween(300))
         roll.animateTo(1f, tween(400))
         delay(150)
         pop.animateTo(0f, tween(400))
+        delay(400)
+        glow.animateTo(0f, tween(800))
     }
     val shape = RoundedCornerShape(10.dp)
-    Row(
-        modifier = Modifier
-            .height(36.dp)
-            .drawBehind {
-                val g = glow.value
-                if (g <= 0f) return@drawBehind
-                // A soft glow: a few widening, fading outlines round the card.
-                for ((i, a) in GLOW_ALPHAS.withIndex()) {
-                    val o = (2 + i * 3).dp.toPx()
-                    drawRoundRect(
-                        color = GoalYellow.copy(alpha = a * g),
-                        topLeft = Offset(-o, -o),
-                        size = Size(size.width + 2 * o, size.height + 2 * o),
-                        cornerRadius = CornerRadius(10.dp.toPx() + o),
-                        style = Stroke(width = 3.dp.toPx())
+    Box(contentAlignment = Alignment.Center) {
+        Row(
+            modifier = Modifier
+                .height(36.dp)
+                .drawBehind {
+                    val g = glow.value
+                    if (g <= 0f) return@drawBehind
+                    // A soft glow: a few widening, fading outlines round the card.
+                    for ((i, a) in GLOW_ALPHAS.withIndex()) {
+                        val o = (2 + i * 3).dp.toPx()
+                        drawRoundRect(
+                            color = GoalYellow.copy(alpha = a * g),
+                            topLeft = Offset(-o, -o),
+                            size = Size(size.width + 2 * o, size.height + 2 * o),
+                            cornerRadius = CornerRadius(10.dp.toPx() + o),
+                            style = Stroke(width = 3.dp.toPx())
+                        )
+                    }
+                }
+                .clip(shape)
+                .background(Color.Black.copy(alpha = 0.35f))
+                .border(BorderStroke(1.dp, lerp(Color.White.copy(alpha = 0.12f), GoalYellow.copy(alpha = 0.75f), glow.value)), shape)
+                .padding(3.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            NowPlayingCardButton(
+                onClick = onOpen,
+                onLongClick = onDismiss,
+                modifier = Modifier.fillMaxHeight().focusRequester(focusRequester)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxHeight().padding(horizontal = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    val upcoming = ev.state == GameState.PRE
+                    val ended = ev.state == GameState.POST
+                    TeamLogo(away.team, 20.dp)
+                    TeamScore(
+                        abbr = away.team.abbr, score = away.score.takeUnless { upcoming }, scoreFirst = false,
+                        lose = ended && home.winner && !away.winner,
+                        rollFrom = fresh?.takeIf { it.away }?.from, pop = pop.value, roll = roll.value, glow = glow.value
+                    )
+                    Text(if (upcoming) "@" else "–", color = Color.White.copy(alpha = 0.5f), fontSize = 13.sp)
+                    TeamScore(
+                        abbr = home.team.abbr, score = home.score.takeUnless { upcoming }, scoreFirst = true,
+                        lose = ended && away.winner && !home.winner,
+                        rollFrom = fresh?.takeUnless { it.away }?.from, pop = pop.value, roll = roll.value, glow = glow.value
+                    )
+                    TeamLogo(home.team, 20.dp)
+                    Text(
+                        text = if (upcoming) {
+                            startText(LocalContext.current, ev)
+                        } else if (live) {
+                            listOfNotNull(stringResource(R.string.launcher_home_sports_live), ev.status?.takeIf { it.isNotBlank() })
+                                .joinToString(" · ")
+                        } else {
+                            ev.status?.takeIf { it.isNotBlank() } ?: stringResource(R.string.launcher_home_sports_final)
+                        },
+                        color = if (live) Color(0xFFFF5A5A) else Color.White.copy(alpha = 0.7f),
+                        fontSize = 11.sp,
+                        maxLines = 1,
+                        modifier = Modifier.padding(start = 2.dp)
                     )
                 }
             }
-            .clip(shape)
-            .background(Color.Black.copy(alpha = 0.35f))
-            .border(BorderStroke(1.dp, lerp(Color.White.copy(alpha = 0.12f), GoalYellow.copy(alpha = 0.75f), glow.value)), shape)
-            .padding(3.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        NowPlayingCardButton(
-            onClick = onOpen,
-            onLongClick = onDismiss,
-            modifier = Modifier.fillMaxHeight().focusRequester(focusRequester)
-        ) {
-            Row(
-                modifier = Modifier.fillMaxHeight().padding(horizontal = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
+        }
+        val scorer = fresh?.followedScorer
+        if (scorer != null && banner.value > 0f) {
+            Box(
+                modifier = Modifier
+                    .height(18.dp)
+                    .graphicsLayer { alpha = banner.value; translationY = -(1f - banner.value) * size.height }
+                    .background(GoalYellow, RoundedCornerShape(9.dp))
+                    .padding(horizontal = 10.dp),
+                contentAlignment = Alignment.Center
             ) {
-                val upcoming = ev.state == GameState.PRE
-                val ended = ev.state == GameState.POST
-                TeamLogo(away.team, 20.dp)
-                TeamScore(
-                    abbr = away.team.abbr, score = away.score.takeUnless { upcoming }, scoreFirst = false,
-                    lose = ended && home.winner && !away.winner,
-                    rollFrom = fresh?.takeIf { it.away }?.from, pop = pop.value, roll = roll.value, glow = glow.value
-                )
-                Text(if (upcoming) "@" else "–", color = Color.White.copy(alpha = 0.5f), fontSize = 13.sp)
-                TeamScore(
-                    abbr = home.team.abbr, score = home.score.takeUnless { upcoming }, scoreFirst = true,
-                    lose = ended && away.winner && !home.winner,
-                    rollFrom = fresh?.takeUnless { it.away }?.from, pop = pop.value, roll = roll.value, glow = glow.value
-                )
-                TeamLogo(home.team, 20.dp)
                 Text(
-                    text = if (upcoming) {
-                        startText(LocalContext.current, ev)
-                    } else if (live) {
-                        listOfNotNull(stringResource(R.string.launcher_home_sports_live), ev.status?.takeIf { it.isNotBlank() })
-                            .joinToString(" · ")
-                    } else {
-                        ev.status?.takeIf { it.isNotBlank() } ?: stringResource(R.string.launcher_home_sports_final)
-                    },
-                    color = if (live) Color(0xFFFF5A5A) else Color.White.copy(alpha = 0.7f),
-                    fontSize = 11.sp,
-                    maxLines = 1,
-                    modifier = Modifier.padding(start = 2.dp)
+                    stringResource(R.string.launcher_home_sports_team_scores, scorer.uppercase()),
+                    color = Color(0xFF0B0C10),
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.Black,
+                    letterSpacing = 0.04.em,
+                    maxLines = 1
                 )
             }
         }
@@ -350,7 +385,8 @@ private fun startText(context: Context, ev: SportsEvent): String =
 private fun TeamScore(abbr: String, score: String?, scoreFirst: Boolean, lose: Boolean, rollFrom: String?, pop: Float, roll: Float, glow: Float) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         val name = @Composable {
-            Text(abbr, color = Color.White.copy(alpha = 0.6f), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.04.em, maxLines = 1)
+            // Nudged down so its capitals sit centred on the larger figures beside it.
+            Text(abbr, color = Color.White.copy(alpha = 0.6f), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.04.em, maxLines = 1, modifier = Modifier.offset(y = 1.dp))
         }
         if (!scoreFirst) name()
         if (score != null) {

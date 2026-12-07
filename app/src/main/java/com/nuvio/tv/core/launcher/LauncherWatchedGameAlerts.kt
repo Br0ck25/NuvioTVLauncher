@@ -11,6 +11,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.livetv.player.LiveTvPlaybackController
 import com.nuvio.tv.livetv.sports.SportsLive
 import com.nuvio.tv.ui.screens.home.HomeSportsScores
+import com.nuvio.tv.ui.screens.home.HomeSportsTicker
 import com.nuvio.tv.ui.screens.settings.SettingsToggleRow
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
@@ -30,7 +31,8 @@ internal interface WatchedGameAlertsEntryPoint {
 }
 
 /**
- * Launcher: no scoring alert for the game you're watching on Live TV. Its feed runs behind, so the alert would tell
+ * Launcher: no scoring alert for the game you're watching on Live TV, and none on Home while its sports card shows
+ * (the card shows the goal itself, HomeSportsTicker). Its feed runs behind, so the alert would tell
  * the score before you see it. Sports' alerts go through SportsLive.alerts; one for the game on the channel playing
  * (SportsLive.cardByChannel) is cleared before it shows. Alerts for other games still show. Switch: Sports settings →
  * Watching ([WatchedGameAlertsSetting], one call in SportsSettingsContent; HomeSportsScores.quietWatched, on by
@@ -47,9 +49,9 @@ internal object LauncherWatchedGameAlerts {
         }.getOrNull() ?: return
         val quiet = HomeSportsScores.quietWatched(app)
         CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate).launch {
-            combine(SportsLive.alerts, playback.state, SportsLive.cardByChannel, quiet) { alert, state, cards, on ->
+            combine(SportsLive.alerts, playback.state, SportsLive.cardByChannel, quiet, HomeSportsTicker.showing) { alert, state, cards, on, ticker ->
                 val watching = state.isPlaying || state.isBuffering || state.userPaused
-                alert?.takeIf { on && watching && state.channelKey?.let { key -> cards[key]?.id } == it.event.id }
+                alert?.takeIf { ticker || (on && watching && state.channelKey?.let { key -> cards[key]?.id } == it.event.id) }
             }.collect { it?.let(SportsLive::done) }
         }
     }
