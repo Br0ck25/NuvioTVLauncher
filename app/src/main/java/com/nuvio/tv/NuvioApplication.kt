@@ -100,6 +100,11 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         super.onCreate()
         // Live TV fork: why the last app process ended, and memory pressure, for the debug report.
         com.nuvio.tv.livetv.record.LiveTvProcessReport.start(this)
+        com.nuvio.tv.core.diagnostics.CrashCapture.install(this)
+        // OneTube's engine connections leave from this device's address, not the VPN tunnel (see VpnBypassSockets).
+        com.liskovsoft.sharedutils.okhttp.OkHttpManager.setSocketFactory(
+            com.nuvio.vpn.android.VpnBypassSockets.factory(javax.net.SocketFactory.getDefault())
+        )
         SentryInitializer.start(this, sentrySettingsDataStore)
         PluginRuntimeHooks.onApplicationCreate(this)
         // Live TV fork: VPN progress lines go into the start-up report.
@@ -109,6 +114,8 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         com.nuvio.tv.livetv.data.VpnReportLines.start()
         // The DNS setting (Live TV settings), before any Live TV or player request.
         com.nuvio.tv.livetv.data.ForkDns.init(this)
+        // Sports scores' name lookups, over the device's own network (not the VPN's).
+        com.nuvio.tv.core.network.VpnBypassDns.init(this)
         androidTvChannelSyncService.start()
         serverUserStateProjection.start()
         // Load locale synchronously so it's available before Activity.attachBaseContext.

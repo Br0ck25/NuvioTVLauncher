@@ -12,6 +12,7 @@ import com.nuvio.tv.core.curio.CurioKind
 import com.nuvio.tv.core.curio.CurioMood
 import com.nuvio.tv.core.curio.CurioReaction
 import com.nuvio.tv.core.curio.CurioStore
+import com.nuvio.tv.core.curio.curioRatedHistory
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.data.repository.parseContentIds
 import com.nuvio.tv.domain.model.CatalogRow
@@ -575,7 +576,8 @@ class CurioViewModel @Inject constructor(
             return
         }
         val rows = filterRows + catalogRows
-        val history = history
+        // Rated titles count as taste too, so a rating alone can fill the shelf before anything is watched.
+        val history = history + curioRatedHistory(catalogRows, store.state.value.reactions(), history)
         if (rows.isEmpty() || history.isEmpty()) {
             _uiState.value = _uiState.value.copy(
                 loading = false,

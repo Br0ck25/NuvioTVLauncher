@@ -667,11 +667,21 @@ class YouTubeViewModel @Inject constructor(
                 Log.e(TAG, "couldn't load $label", e)
                 _state.update {
                     if (e is NoSuchElementException) it.copy(loading = false)
-                    else it.copy(loading = false, error = e.message ?: text(R.string.onetube_load_failed))
+                    else it.copy(loading = false, error = friendlyLoadError(e))
                 }
             }
             _state.update { it.copy(loading = false) }
             fetchDeArrow()
+        }
+    }
+
+    /** The message for a feed that failed. The engine's "fromNullable" wording means it got nothing back, not a fault the viewer can act on. */
+    private fun friendlyLoadError(e: Throwable): String {
+        val message = e.message
+        return if (message != null && message.contains("fromNullable")) {
+            text(R.string.onetube_error_unavailable)
+        } else {
+            message ?: text(R.string.onetube_load_failed)
         }
     }
 
@@ -736,7 +746,7 @@ class YouTubeViewModel @Inject constructor(
                     _state.update {
                         // "Nothing came back" is an empty page, not a broken connection.
                         if (e is NoSuchElementException) it.copy(loading = false)
-                        else it.copy(loading = false, error = e.message ?: text(R.string.onetube_load_failed))
+                        else it.copy(loading = false, error = friendlyLoadError(e))
                     }
                 }
             )
@@ -1137,6 +1147,8 @@ class YouTubeViewModel @Inject constructor(
             else -> YtKind.VIDEO
         }
         if (kind == YtKind.VIDEO && i.videoId == null) return null
+        // Auto-generated mixes ("RD…" ids) can't be loaded by the engine, so they aren't shown at all.
+        if (kind == YtKind.PLAYLIST && i.playlistId?.startsWith("RD") == true) return null
         val base = YtItem(
             kind = kind,
             videoId = i.videoId,
@@ -1524,6 +1536,7 @@ class YouTubeViewModel @Inject constructor(
             return
         }
         val id = item.videoId ?: return
+        val pressedAt = android.os.SystemClock.elapsedRealtime()
         Log.i(TAG, "activate video=$id title=${item.title}")
         // A second press while this video is already being looked up is the same request, not a new one.
         // Checking the marker rather than the cache also covers the gap before the lookup is launched.
@@ -1538,13 +1551,17 @@ class YouTubeViewModel @Inject constructor(
         _resolving.value = id
         viewModelScope.launch {
             try {
+                val cachedBefore = resolved[id]?.isFresh == true
                 val result = lookup(item).await()
+                Log.i(TAG, "timing lookup video=$id ms=${android.os.SystemClock.elapsedRealtime() - pressedAt} " +
+                    "cached=$cachedBefore ok=${result.isSuccess}")
                 // Another card was picked while this one was still looking up, so this one is stale.
                 if (_resolving.value != id) return@launch
                 result.fold(
                     onSuccess = {
                         lastPlayedVideoId = item.videoId
                         rememberPlayed(item)
+                        Log.i(TAG, "timing ready video=$id totalMs=${android.os.SystemClock.elapsedRealtime() - pressedAt}")
                         onReady(it)
                     },
                     onFailure = { _error.value = it.message ?: text(R.string.onetube_play_failed) }

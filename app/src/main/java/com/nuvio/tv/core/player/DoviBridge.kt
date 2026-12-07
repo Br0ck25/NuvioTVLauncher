@@ -37,6 +37,13 @@ object DoviBridge {
     val isLibraryLoaded: Boolean
         get() = nativeLoaded
 
+    /**
+     * True only when the library loaded AND the conversion really works (the startup self-test passed).
+     * A loaded library alone is not enough: on devices where conversion returns nothing, AUTO picked
+     * DV8.1 and played a black picture with audio.
+     */
+    fun isConversionUsable(): Boolean = isLibraryLoaded && runStartupSelfTest("").passed
+
     fun isAvailable(): Boolean = isNativeEnabledInBuild && nativeLoaded
 
     fun getBridgeVersionOrNull(): String? {

@@ -70,6 +70,47 @@ internal fun PlayerRuntimeController.selectVideoQuality(height: Int) {
     player.trackSelectionParameters = params.build()
 }
 
+/** The key that makes two text tracks the same one for the track list. */
+internal fun subtitleDuplicateKey(name: String, language: String?, forced: Boolean): String = buildString {
+    append(name.lowercase(Locale.US))
+    append('\u0000')
+    append((language ?: "").lowercase(Locale.US))
+    append('\u0000')
+    append(forced)
+}
+
+/** A text track the list shows, with the ExoPlayer group and track position it selects. */
+internal class ExoSubtitleTrackRef(val mediaTrackGroup: androidx.media3.common.TrackGroup, val trackIndex: Int)
+
+/**
+ * The text tracks the list shows, in list order, built with the same rules as
+ * [updateAvailableTracks]. Selecting a list entry must go through this list: a track the list
+ * drops as a duplicate would otherwise shift every track after it, so picking Arabic could play
+ * the track before it instead.
+ */
+internal fun exoSubtitleTrackRefs(tracks: Tracks, fallbackName: (Int) -> String): List<ExoSubtitleTrackRef> {
+    val refs = ArrayList<ExoSubtitleTrackRef>()
+    val seenKeys = HashSet<String>()
+    for (group in tracks.groups) {
+        if (group.type != C.TRACK_TYPE_TEXT) continue
+        for (i in 0 until group.length) {
+            val format = group.getTrackFormat(i)
+            if (format.id?.contains(PlayerRuntimeController.ADDON_SUBTITLE_TRACK_ID_PREFIX) == true) continue
+            val hasForcedFlag = (format.selectionFlags and C.SELECTION_FLAG_FORCED) != 0
+            val trackTexts = listOfNotNull(format.label, format.language, format.id)
+            val nameHintForced = trackTexts.any { it.contains("forced", ignoreCase = true) }
+            val isSongsAndSigns = trackTexts.any {
+                it.contains("songs", ignoreCase = true) && it.contains("sign", ignoreCase = true)
+            }
+            val name = format.label ?: format.language ?: fallbackName(refs.size + 1)
+            val forced = hasForcedFlag || nameHintForced || isSongsAndSigns
+            if (!seenKeys.add(subtitleDuplicateKey(name, format.language, forced))) continue
+            refs.add(ExoSubtitleTrackRef(group.mediaTrackGroup, i))
+        }
+    }
+    return refs
+}
+
 internal fun PlayerRuntimeController.updateAvailableTracks(tracks: Tracks) {
     logSwitchTrace(
         stage = "exo-tracks-update-start",
@@ -197,13 +238,7 @@ internal fun PlayerRuntimeController.updateAvailableTracks(tracks: Tracks) {
                     val forced = hasForcedFlag || nameHintForced || isSongsAndSigns
                     // YouTube can expose the same language twice (written and automatic captions).
                     // Keep the first, and let it carry the selection if the later one was selected.
-                    val duplicateKey = buildString {
-                        append(name.lowercase(Locale.US))
-                        append('\u0000')
-                        append((format.language ?: "").lowercase(Locale.US))
-                        append('\u0000')
-                        append(forced)
-                    }
+                    val duplicateKey = subtitleDuplicateKey(name, format.language, forced)
                     val duplicate = subtitleTrackIndexes[duplicateKey] ?: -1
                     if (duplicate >= 0) {
                         if (isSelected) {

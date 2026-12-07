@@ -522,6 +522,16 @@ fun HomeScreen(
                 onNavigateToDetail(item.id, item.apiType, selectedPoster.addonBaseUrl)
                 posterOptionsTarget = null
             },
+            // On Demand cards: remove from Home (or from Continue Watching, on a Continue Watching card).
+            onRemoveFromHome = if (com.nuvio.tv.livetv.ondemand.VodHomeIds.uidOf(item.id) == null) null else ({
+                homeVodActions.removeFromHome(item.id)
+                posterOptionsTarget = null
+            }),
+            removeLabel = if (com.nuvio.tv.livetv.ondemand.VodHomeIds.isContinue(item.id)) {
+                R.string.home_remove_from_continue
+            } else {
+                R.string.home_remove_from_home
+            },
             onDownload = {
                 // A show has no single episode to save, so its episodes are listed first; a film
                 // has one stream set, so its sources are listed straight away. Either way the
@@ -914,7 +924,9 @@ private fun HomePosterOptionsDialog(
     onToggleWatched: () -> Unit,
     showRate: Boolean = false,
     onRate: (com.nuvio.tv.core.curio.CurioReaction) -> Unit = {},
-    currentRating: com.nuvio.tv.core.curio.CurioReaction? = null
+    currentRating: com.nuvio.tv.core.curio.CurioReaction? = null,
+    onRemoveFromHome: (() -> Unit)? = null,
+    removeLabel: Int = R.string.home_remove_from_home
 ) {
     val primaryFocusRequester = remember { FocusRequester() }
 
@@ -938,6 +950,19 @@ private fun HomePosterOptionsDialog(
             )
         ) {
             Text(stringResource(R.string.cw_action_go_to_details))
+        }
+
+        if (onRemoveFromHome != null) {
+            Button(
+                onClick = onRemoveFromHome,
+                modifier = Modifier.fillMaxWidth(),
+                colors = ButtonDefaults.colors(
+                    containerColor = NuvioTheme.colors.BackgroundCard,
+                    contentColor = NuvioTheme.colors.TextPrimary
+                )
+            ) {
+                Text(stringResource(removeLabel))
+            }
         }
 
         // Saving a title without playing it: the source list opens to pick what to save.

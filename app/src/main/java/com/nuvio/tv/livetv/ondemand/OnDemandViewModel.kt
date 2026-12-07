@@ -463,7 +463,7 @@ class OnDemandViewModel @Inject constructor(
             for (spec in specs) {
                 val requested = if (spec.limit == 0) HOME_PAGE else spec.limit.coerceIn(1, 500)
                 val (kind, raw) = readHomeScreenRow(spec, 0, requested, user, settings, categories, excluded, merge)
-                val page = dedupe(emptyList(), raw)
+                val page = dedupe(emptyList(), hideRemovedFromHome(raw, user, spec))
                 primePosters(page)
                 homeItems[homeScreenRowKey(spec.rowId)] = page
                 homeRowRead[spec.rowId] = raw.size
@@ -539,6 +539,30 @@ class OnDemandViewModel @Inject constructor(
         repository.categories(item.kind).firstOrNull { it.uid == "${item.kind.key}:${item.playlistId}:${item.categoryId}" }?.name
     }.getOrNull().orEmpty()
 
+    /** Titles removed from Home stay off Home's On Demand rows; Continue Watching keeps its own list. */
+    private fun hideRemovedFromHome(items: List<VodItem>, user: LiveUserState, spec: HomeScreenRowSpec): List<VodItem> =
+        if (spec.source == com.nuvio.tv.livetv.home.HomeLiveRow.VOD_CONTINUE || user.vodHiddenHome.isEmpty()) items
+        else items.filterNot { it.uid in user.vodHiddenHome }
+
+    /**
+     * Home's remove on an On Demand card. On a Continue Watching card it removes the saved progress, so it
+     * leaves Continue Watching; on any other card the title stops showing on Home (it stays in On Demand).
+     */
+    fun removeFromHome(metaId: String) {
+        val uid = VodHomeIds.uidOf(metaId) ?: return
+        viewModelScope.launch {
+            if (VodHomeIds.isContinue(metaId)) {
+                watchProgressRepository.removeProgress(VodHomeIds.metaId(uid))
+            } else {
+                prefs.hideVodOnHome(uid)
+                homeItems.keys.filter { it.startsWith("homerow:") }.forEach { key ->
+                    homeItems[key] = homeItems[key].orEmpty().filterNot { it.uid == uid }
+                }
+                publishHomeScreenRows()
+            }
+        }
+    }
+
     fun continueTarget(metaId: String): Pair<VodItem, com.nuvio.tv.domain.model.WatchProgress>? {
         if (!VodHomeIds.isContinue(metaId)) return null
         val item = homeItem(metaId) ?: return null
@@ -564,7 +588,7 @@ class OnDemandViewModel @Inject constructor(
                 offset += raw.size
                 homeRowRead[id] = offset
                 if (raw.size < HOME_PAGE) homeRowEnded += id
-                val more = dedupe(have, raw)
+                val more = dedupe(have, hideRemovedFromHome(raw, user, spec))
                 primePosters(more)
                 homeItems[key] = have + more
                 publishHomeScreenRows()

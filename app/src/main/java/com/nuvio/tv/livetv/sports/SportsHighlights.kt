@@ -70,6 +70,9 @@ data class SportsHighlightPlayback(
  * YouTube uses the app's own engine (the same one OneTube and Music use), so no API key or
  * extra data service is needed.
  */
+/** One video from OneTube's search: its id, title and length in seconds (when known). */
+data class OneTubeHit(val id: String, val title: String, val seconds: Int?)
+
 internal object SportsHighlights {
     const val SOURCE_ID = "sports:video"
     private const val TAG = "SportsHighlights"
@@ -422,6 +425,28 @@ internal object SportsHighlights {
                 )
             }
         }.onFailure { Log.w(TAG, "YouTube highlights failed for ${ev.id}", it) }.getOrDefault(emptyList())
+    }
+
+    /** OneTube's search for [query]: the first few ordinary videos (no live or upcoming ones, 1½ to 30 minutes). */
+    fun oneTubeSearch(context: Context, query: String): List<OneTubeHit> {
+        val app = context.applicationContext
+        GlobalPreferences.instance(app)
+        runCatching { com.nuvio.tv.youtube.YouTubeContentRegion.apply(app) }
+        val content = YouTubeAccountScopes.engine(app, AccountScope.ONETUBE).contentService
+        val groups = content.getSearchObserve(query)
+            .timeout(20, TimeUnit.SECONDS)
+            .blockingFirst()
+        return groups.flatMap { it.mediaItems.orEmpty() }
+            .filter { it.type == MediaItem.TYPE_VIDEO && it.videoId != null && !it.isLive && !it.isUpcoming }
+            .filter { item -> item.durationMs <= 0 || item.durationMs in 90_000L..1_800_000L }
+            .take(6)
+            .map { item ->
+                OneTubeHit(
+                    id = item.videoId!!,
+                    title = item.title.orEmpty(),
+                    seconds = (item.durationMs / 1000L).toInt().takeIf { it > 0 },
+                )
+            }
     }
 
     private fun titleFits(ev: SportsEvent, raw: String): Boolean {

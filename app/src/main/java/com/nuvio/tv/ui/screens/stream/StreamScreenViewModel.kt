@@ -36,6 +36,7 @@ import com.nuvio.tv.data.local.PlayerSettings
 import com.nuvio.tv.data.local.PlayerSettingsDataStore
 import com.nuvio.tv.data.local.StreamAutoPlayMode
 import com.nuvio.tv.data.local.StreamBadgeSettingsDataStore
+import com.nuvio.tv.data.local.CachedStreamLink
 import com.nuvio.tv.data.local.StreamLinkCacheDataStore
 import com.nuvio.tv.data.local.BingeGroupCacheDataStore
 import com.nuvio.tv.data.mediaserver.ServerPlayback
@@ -166,7 +167,8 @@ class StreamScreenViewModel @Inject constructor(
         val addonOrder: List<String>,
         val order: com.nuvio.tv.core.player.StreamListOrder?,
         val filters: com.nuvio.tv.core.player.StreamListFilters,
-        val result: List<Stream>
+        val result: List<Stream>,
+        val lastUsed: CachedStreamLink?
     )
     @Volatile private var viewMemo: ViewMemo? = null
 
@@ -1614,8 +1616,9 @@ class StreamScreenViewModel @Inject constructor(
         // Not yet ranked for these links: rank them off the main thread (no-op once the order covers them all).
         if (bestFirst && (order == null || !order.covers(all))) scheduleListOrder(all)
         // The same links kept, in the same order, under the same sort inputs: the finished list is unchanged.
+        val lastUsedNow = _lastPlayedLink.value
         val last = viewMemo
-        if (last != null && last.sort == sort && last.skipSort == skipSort && last.order === order && last.filters == filters &&
+        if (last != null && last.lastUsed === lastUsedNow && last.sort == sort && last.skipSort == skipSort && last.order === order && last.filters == filters &&
             last.addonOrder == addonOrder && last.chosen.size == chosen.size
         ) {
             var same = true
@@ -1654,8 +1657,13 @@ class StreamScreenViewModel @Inject constructor(
         // Play best on, All view: the Best match link goes first; the rest keep their order.
         val best = if (addonName == null && skipSort && result.isNotEmpty()) bestMatchIn(chosen, s) else null
         val shown = if (best == null) result else listOf(best) + result.filter { it !== best }
-        viewMemo = ViewMemo(chosen, sort, skipSort, addonOrder, order, filters, shown)
-        return shown
+        // The source played last for this title goes right under Best match (only when there is a Best match).
+        val placed = if (best == null || lastUsedNow == null) shown else {
+            val pick = shown.firstOrNull { it !== best && it.isLastPlayed(lastUsedNow) }
+            if (pick == null) shown else listOf(best, pick) + shown.filter { it !== best && it !== pick }
+        }
+        viewMemo = ViewMemo(chosen, sort, skipSort, addonOrder, order, filters, placed, lastUsedNow)
+        return placed
     }
 
     /**
@@ -2272,6 +2280,18 @@ class StreamScreenViewModel @Inject constructor(
 
     suspend fun awaitStreamLinkCacheSave() {
         pendingCacheSaveJob?.join()
+    }
+
+    /** The source last played for this title or episode (what Reuse Last Link keeps), for the LAST USED badge. */
+    private val _lastPlayedLink = MutableStateFlow<CachedStreamLink?>(null)
+    val lastPlayedLink: StateFlow<CachedStreamLink?> = _lastPlayedLink.asStateFlow()
+
+    fun loadLastPlayedLink() {
+        viewModelScope.launch {
+            _lastPlayedLink.value = runCatching {
+                streamLinkCacheDataStore.getValid(contentKey = streamCacheKey, maxAgeMs = Long.MAX_VALUE)
+            }.getOrNull()
+        }
     }
 
     private suspend fun persistBingeGroupForPlayback(playbackInfo: StreamPlaybackInfo) {

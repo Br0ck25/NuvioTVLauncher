@@ -54,7 +54,20 @@ public final class VpnHttpClient implements Call.Factory {
         return factory;
     }
 
+    /** OneTube's YouTube traffic: same client, but its sockets are exempt from the tunnel. */
+    private OkHttpClient youTubeBypassClient;
+
+    private synchronized OkHttpClient youTubeBypass() {
+        if (youTubeBypassClient == null) {
+            youTubeBypassClient = baseline.newBuilder()
+                    .socketFactory(VpnBypassSockets.factory(baseline.socketFactory()))
+                    .build();
+        }
+        return youTubeBypassClient;
+    }
+
     @Override public Call newCall(Request request) {
+        if (VpnBypassSockets.isYouTubeHost(request.url().host())) return youTubeBypass().newCall(request);
         try { return client(VpnPlaybackProtection.settingsForCall()).newCall(request); }
         catch (IOException unavailable) {
             OkHttpClient.Builder blocked = baseline.newBuilder();

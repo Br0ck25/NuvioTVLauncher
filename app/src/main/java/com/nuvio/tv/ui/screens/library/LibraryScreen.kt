@@ -174,6 +174,7 @@ fun LibraryScreen(
     var cancelTarget by remember { mutableStateOf<com.nuvio.tv.core.downloads.VodDownloads.State.Card?>(null) }
     var deleteTarget by remember { mutableStateOf<com.nuvio.tv.core.downloads.VodDownloads.State.Card?>(null) }
     var episodeListCard by remember { mutableStateOf<com.nuvio.tv.core.downloads.VodDownloads.State.Card?>(null) }
+    var episodeDeleteTarget by remember { mutableStateOf<com.nuvio.tv.core.downloads.VodDownloads.Item?>(null) }
     val activityContext = LocalContext.current
     val scope = rememberCoroutineScope()
     var showDeleteConfirm by remember(uiState.showManageDialog) { mutableStateOf(false) }
@@ -594,8 +595,8 @@ fun LibraryScreen(
                     onLongClick = {
                         when {
                             card.anyDownloading -> cancelTarget = card
-                            card.isSeries -> deleteTarget = card
-                            else -> card.items.firstOrNull()?.let(onDeleteDownload)
+                            // A film or a show asks before anything is deleted.
+                            else -> deleteTarget = card
                         }
                     }
                 )
@@ -750,10 +751,21 @@ fun LibraryScreen(
     deleteTarget?.let { target ->
         DownloadDeleteShowDialog(
             card = target,
+            subtitle = if (target.isSeries) null else stringResource(R.string.library_downloads_delete_movie),
             onDismiss = { deleteTarget = null },
             onConfirm = {
                 target.items.forEach { onDeleteDownload(it) }
                 deleteTarget = null
+            }
+        )
+    }
+    episodeDeleteTarget?.let { item ->
+        DownloadDeleteEpisodeDialog(
+            item = item,
+            onDismiss = { episodeDeleteTarget = null },
+            onConfirm = {
+                onDeleteDownload(item)
+                episodeDeleteTarget = null
             }
         )
     }
@@ -765,7 +777,7 @@ fun LibraryScreen(
                 episodeListCard = null
                 onPlayDownload(item)
             },
-            onDelete = { item -> onDeleteDownload(item) },
+            onDelete = { item -> episodeDeleteTarget = item },
             onCancel = { item ->
                 episodeListCard = null
                 com.nuvio.tv.core.downloads.VodDownloads.cancel(item.id)

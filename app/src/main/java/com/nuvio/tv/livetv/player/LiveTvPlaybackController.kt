@@ -1489,6 +1489,13 @@ class LiveTvPlaybackController @Inject constructor(
         var cause: Throwable? = error
         while (cause != null) {
             if (cause is androidx.media3.datasource.HttpDataSource.InvalidResponseCodeException) {
+                // For analysis: which host answered, where a redirect pointed (host only, no link), and the DNS setting.
+                val location = cause.headerFields.entries.firstOrNull { it.key.equals("Location", true) }?.value?.firstOrNull()
+                val locationHost = location?.let { runCatching { android.net.Uri.parse(it).host }.getOrNull() ?: "relative" }
+                com.nuvio.tv.livetv.model.LiveTvLoadReport.add(
+                    "Stream answered HTTP ${cause.responseCode} from ${cause.dataSpec.uri.host ?: "unknown host"}" +
+                        ", redirect to ${locationHost ?: "none"}, DNS setting ${com.nuvio.tv.livetv.data.ForkDns.choice}"
+                )
                 return when (cause.responseCode) {
                     401, 403 -> "Provider refused the stream (HTTP ${cause.responseCode}): account limit, expired, or blocked"
                     404 -> "Stream not found (HTTP 404). Try another stream format in the playlist's settings"

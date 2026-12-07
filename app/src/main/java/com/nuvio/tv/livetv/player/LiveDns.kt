@@ -88,6 +88,9 @@ internal object LiveDns {
             } catch (failure: HttpDataSource.HttpDataSourceException) {
                 if (!notFound(failure)) throw failure
                 runCatching { normal.close() }
+                com.nuvio.tv.livetv.model.LiveTvLoadReport.add(
+                    "Stream host ${dataSpec.uri.host ?: "unknown"} not found by the normal lookup; retrying with the app's lookup"
+                )
                 active = own
                 own.open(dataSpec)
             }

@@ -217,32 +217,21 @@ internal fun PlayerRuntimeController.selectSubtitleTrack(trackIndex: Int) {
     _exoPlayer?.let { player ->
         Log.d(PlayerRuntimeController.TAG, "Selecting INTERNAL subtitle trackIndex=$trackIndex")
         stopSidecarAddonSubtitle(clearView = true)
-        val tracks = player.currentTracks
-        var currentSubIndex = 0
-        
-        tracks.groups.forEach { trackGroup ->
-            if (trackGroup.type == C.TRACK_TYPE_TEXT) {
-                for (i in 0 until trackGroup.length) {
-                    val format = trackGroup.getTrackFormat(i)
-                    if (format.id?.contains(PlayerRuntimeController.ADDON_SUBTITLE_TRACK_ID_PREFIX) == true) continue
-                    if (currentSubIndex == trackIndex) {
-                        val override = TrackSelectionOverride(trackGroup.mediaTrackGroup, i)
-                        player.trackSelectionParameters = player.trackSelectionParameters
-                            .buildUpon()
-                            .setOverrideForType(override)
-                            .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, false)
-                            .build()
-                        _uiState.update {
-                            it.copy(
-                                selectedSubtitleTrackIndex = trackIndex,
-                                selectedAddonSubtitle = null
-                            )
-                        }
-                        return
-                    }
-                    currentSubIndex++
-                }
-            }
+        // Same list as the track list, so the position picks the track the list shows.
+        val ref = exoSubtitleTrackRefs(player.currentTracks) { position ->
+            context.getString(com.nuvio.tv.R.string.player_track_subtitle_fallback, position)
+        }.getOrNull(trackIndex) ?: return
+        val override = TrackSelectionOverride(ref.mediaTrackGroup, ref.trackIndex)
+        player.trackSelectionParameters = player.trackSelectionParameters
+            .buildUpon()
+            .setOverrideForType(override)
+            .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, false)
+            .build()
+        _uiState.update {
+            it.copy(
+                selectedSubtitleTrackIndex = trackIndex,
+                selectedAddonSubtitle = null
+            )
         }
     }
 }

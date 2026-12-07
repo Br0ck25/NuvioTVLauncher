@@ -457,7 +457,7 @@ internal fun PlayerRuntimeController.initializePlayer(
                 Dv7HandlingMode.AUTO -> {
                     val result = DolbyVisionBaseLayerPolicy.resolve(
                         context = context,
-                        bridgeReady = DoviBridge.isLibraryLoaded
+                        bridgeReady = DoviBridge.isConversionUsable()
                     )
                     dv7AutoResult = result
                     effectiveDv7Mode = when (result.decision) {
@@ -588,7 +588,7 @@ internal fun PlayerRuntimeController.initializePlayer(
                 displayHdr10Plus = dv7AutoResult?.displayHdr10Plus ?: false,
                 codecDv7Supported = dv7AutoResult?.codecSupportsDvheDtb ?: false,
                 dv81DecoderName = null,
-                bridgeReady = DoviBridge.isLibraryLoaded,
+                bridgeReady = DoviBridge.isConversionUsable(),
                 bridgeVersion = dv7ToDv81Probe.bridgeVersion,
                 bridgeReason = dv7ToDv81Probe.reason,
                 dv7ModeRequested = playerSettings.dv7HandlingMode.name,

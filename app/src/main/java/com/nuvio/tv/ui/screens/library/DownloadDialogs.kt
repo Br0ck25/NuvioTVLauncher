@@ -186,7 +186,9 @@ internal fun DownloadCancelDialog(
 internal fun DownloadDeleteShowDialog(
     card: VodDownloads.State.Card,
     onDismiss: () -> Unit,
-    onConfirm: () -> Unit
+    onConfirm: () -> Unit,
+    /** The line under the title; null for a show ("Delete every episode"). */
+    subtitle: String? = null
 ) {
     val confirmFocus = remember { FocusRequester() }
     LaunchedEffect(card.key) {
@@ -195,7 +197,38 @@ internal fun DownloadDeleteShowDialog(
     NuvioDialog(
         onDismiss = onDismiss,
         title = card.title,
-        subtitle = stringResource(R.string.library_downloads_delete_show)
+        subtitle = subtitle ?: stringResource(R.string.library_downloads_delete_show)
+    ) {
+        Button(
+            onClick = onConfirm,
+            modifier = Modifier
+                .fillMaxWidth()
+                .focusRequester(confirmFocus),
+            colors = ButtonDefaults.colors(
+                containerColor = NuvioTheme.colors.FocusBackground,
+                contentColor = NuvioTheme.colors.TextPrimary
+            )
+        ) {
+            Text(stringResource(R.string.action_delete))
+        }
+    }
+}
+
+/** Asking before deleting one episode, or a film's download: its name, and the Delete button. */
+@Composable
+internal fun DownloadDeleteEpisodeDialog(
+    item: VodDownloads.Item,
+    onDismiss: () -> Unit,
+    onConfirm: () -> Unit
+) {
+    val confirmFocus = remember { FocusRequester() }
+    LaunchedEffect(item.id) {
+        confirmFocus.requestFocus()
+    }
+    NuvioDialog(
+        onDismiss = onDismiss,
+        title = item.episodeNumberLabel(),
+        subtitle = stringResource(R.string.library_downloads_delete_episode)
     ) {
         Button(
             onClick = onConfirm,

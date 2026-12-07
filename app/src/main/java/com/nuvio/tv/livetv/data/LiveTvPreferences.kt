@@ -251,6 +251,8 @@ class LiveTvPreferences @Inject constructor(
         val channelAudio = stringPreferencesKey("channel_audio")
         val channelCaptions = stringPreferencesKey("channel_captions")
         val vodHiddenCategories = stringSetPreferencesKey("vod_hidden_categories")
+        /** On Demand titles removed from Home (their uids). */
+        val vodHiddenHome = stringSetPreferencesKey("vod_hidden_home")
         val vodGroupOrder = stringPreferencesKey("vod_group_order")
         val vodGroupNames = stringPreferencesKey("vod_group_names")
         val onDemandImports = stringPreferencesKey("on_demand_imports")
@@ -302,7 +304,7 @@ class LiveTvPreferences @Inject constructor(
     )
     private val personalSetKeys: List<Preferences.Key<Set<String>>> = listOf(
         Keys.hiddenChannels, Keys.hiddenGroups, Keys.hiddenPlaylists, Keys.groupTagFilters,
-        Keys.vodHiddenCategories
+        Keys.vodHiddenCategories, Keys.vodHiddenHome
     )
 
     /**
@@ -869,6 +871,7 @@ class LiveTvPreferences @Inject constructor(
             channelAudio = decodeStringMap(p[Keys.channelAudio]),
             channelCaptions = decodeStringMap(p[Keys.channelCaptions]),
             vodHiddenCategories = p[Keys.vodHiddenCategories] ?: emptySet(),
+            vodHiddenHome = p[Keys.vodHiddenHome] ?: emptySet(),
             vodGroupOrder = decodeStringList(p[Keys.vodGroupOrder]),
             vodGroupNames = decodeStringMap(p[Keys.vodGroupNames]),
             vodSorts = decodeStringMap(p[Keys.vodSorts])
@@ -1493,6 +1496,13 @@ class LiveTvPreferences @Inject constructor(
             p[my(Keys.vodHiddenCategories)] = hidden
             p[my(Keys.vodGroupOrder)] = encodeStringList(order)
             p[Keys.vodGroupNames] = encodeStringMap(names.filterValues { it.isNotBlank() })
+        }
+    }
+
+    /** Home's "Remove from Home" on an On Demand title: it stops showing on Home (it stays in On Demand). */
+    suspend fun hideVodOnHome(uid: String) {
+        store.edit { p ->
+            p[my(Keys.vodHiddenHome)] = (p[my(Keys.vodHiddenHome)] ?: emptySet()) + uid
         }
     }
 

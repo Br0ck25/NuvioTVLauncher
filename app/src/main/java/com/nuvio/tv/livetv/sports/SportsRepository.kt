@@ -74,7 +74,7 @@ class SportsRepository @Inject constructor(
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val feeds = SportsFeeds()
     // Official highlights and condensed games (ESPN, NHL, MLB, YouTube via TheSportsDB).
-    private val videos = SportsVideos({ feeds.dataRaw(it) }, youTube)
+    private val videos = SportsVideos({ feeds.dataRaw(it) }, youTube) { query -> SportsHighlights.oneTubeSearch(context, query) }
     // In the app's cache (see SportsDiskCache); made again if "Clear cache" emptied it meanwhile.
     private val sportsDir = SportsDiskCache.directory(context.filesDir, context.cacheDir)
     private val dir: File get() = sportsDir.apply { mkdirs() }

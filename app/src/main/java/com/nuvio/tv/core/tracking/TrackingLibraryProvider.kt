@@ -17,6 +17,11 @@ interface TrackingLibraryProvider {
     val isRefreshing: Flow<Boolean>
     val items: Flow<List<LibraryEntry>>
     val tabs: Flow<List<LibraryListTab>>
+    /**
+     * True when the library button only changes the watchlist (MDBList, Trakt). Then the button's
+     * checkmark follows the watchlist alone; other lists the title is on don't count.
+     */
+    val defaultToggleIsWatchlist: Boolean get() = false
 
     fun recognizesListKey(key: String): Boolean
     fun observeMembership(itemId: String, itemType: String): Flow<Set<String>>

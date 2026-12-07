@@ -23,6 +23,8 @@ internal class SportsFeeds {
     private val http: OkHttpClient = ForkHttp.builder()
         // Scores come from the device's own address, not the VPN's, which the score sites refuse.
         .socketFactory(com.nuvio.tv.core.network.VpnBypassSocketFactory())
+        // Names are looked up over the device's own network too, so the VPN isn't used for scores at all.
+        .dns(com.nuvio.tv.core.network.VpnBypassDns)
         .connectTimeout(12, TimeUnit.SECONDS)
         .readTimeout(20, TimeUnit.SECONDS)
         .callTimeout(40, TimeUnit.SECONDS)

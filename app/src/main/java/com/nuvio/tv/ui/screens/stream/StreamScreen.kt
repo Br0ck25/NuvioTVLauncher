@@ -94,6 +94,7 @@ import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
 import com.nuvio.tv.core.streams.StreamBadgePlacement
 import com.nuvio.tv.core.streams.StreamBadgeSettings
+import com.nuvio.tv.data.local.CachedStreamLink
 import com.nuvio.tv.data.local.PlayerPreference
 import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.ui.components.SourceChipItem
@@ -152,6 +153,8 @@ fun StreamScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val watchProgress by viewModel.watchProgress.collectAsStateWithLifecycle()
+    val lastPlayedLink by viewModel.lastPlayedLink.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) { viewModel.loadLastPlayedLink() }
     val resumeProgress = streamResumeProgress(watchProgress, startFromBeginning)
     val resumePositionMs = resumeProgress?.position?.takeIf { it > 0L }
     val resumePercent = resumeProgress?.progressPercentage?.takeIf { it > 0f }
@@ -570,6 +573,7 @@ fun StreamScreen(
                 RightStreamSection(
                     isLoading = uiState.isLoading,
                     resumeText = resumeText,
+                    lastPlayed = lastPlayedLink,
                     error = uiState.error,
                     streams = uiState.filteredStreams,
                     availableAddons = uiState.availableAddons,
@@ -914,6 +918,7 @@ private fun RightStreamSection(
     onRefresh: () -> Unit,
     listSort: com.nuvio.tv.data.local.StreamListSort,
     playBestEnabled: Boolean,
+    lastPlayed: CachedStreamLink?,
     instantOnly: Boolean,
     listFilters: com.nuvio.tv.core.player.StreamListFilters,
     rememberListChoices: Boolean,
@@ -1187,6 +1192,7 @@ private fun RightStreamSection(
                                 // the first row is the best only when the list is sorted best quality first.
                                 bestMatchFirst = (playBestEnabled && selectedAddonFilter == null) ||
                                     (!playBestEnabled && listSort == com.nuvio.tv.data.local.StreamListSort.BEST_QUALITY_FIRST),
+                                lastPlayed = lastPlayed,
                                 focusedStreamIndex = focusedStreamIndex,
                                 shouldRestoreFocusedStream = shouldRestoreFocusedStream,
                                 onRestoreFocusedStreamHandled = onRestoreFocusedStreamHandled,
@@ -1312,6 +1318,7 @@ private fun StreamsList(
     onStreamSelected: (Stream) -> Unit,
     onMarkNotWorking: (Stream) -> Unit = {},
     bestMatchFirst: Boolean = false,
+    lastPlayed: CachedStreamLink? = null,
     focusedStreamIndex: Int = 0,
     shouldRestoreFocusedStream: Boolean = false,
     onRestoreFocusedStreamHandled: () -> Unit = {},
@@ -1535,6 +1542,7 @@ private fun StreamsList(
                     reserveBadgeSpace = hasBadgeRules && stream.badges.isEmpty(),
                     label = partySourceLabel.takeIf { isPartySource },
                     bestMatch = bestMatchFirst && index == 0,
+                    lastUsed = stream.isLastPlayed(lastPlayed),
                     onClick = { onStreamSelected(stream) },
                     onLongPress = { onMarkNotWorking(stream) },
                     focusRequester = when {
@@ -1575,6 +1583,17 @@ private fun StreamProviderHeader(sourceName: String?) {
     }
 }
 
+/**
+ * True for the one source the link cache kept as last played: matched by its URL, or by torrent
+ * hash and file index for torrent sources (their URL is worked out again on each play).
+ */
+internal fun Stream.isLastPlayed(saved: CachedStreamLink?): Boolean {
+    saved ?: return false
+    if (!saved.url.isNullOrBlank() && url == saved.url) return true
+    val savedHash = saved.infoHash ?: return false
+    return infoHash.equals(savedHash, ignoreCase = true) && fileIdx == saved.fileIdx
+}
+
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
 private fun StreamCard(
@@ -1590,6 +1609,8 @@ private fun StreamCard(
     outlined: Boolean = false,
     label: String? = null,
     bestMatch: Boolean = false,
+    /** The source played last for this title: shows the yellow LAST USED pill. */
+    lastUsed: Boolean = false,
     /** Long-press OK on a link: it's marked as not working and leaves the list. */
     onLongPress: (() -> Unit)? = null
 ) {
@@ -1733,6 +1754,21 @@ private fun StreamCard(
                                 text = stringResource(R.string.stream_list_sort_best),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = Color.White,
+                                maxLines = 1
+                            )
+                        }
+                    }
+                    if (lastUsed) {
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(4.dp))
+                                .background(Color(0xFFF2C230))
+                                .padding(horizontal = 10.dp, vertical = 3.dp)
+                        ) {
+                            Text(
+                                text = stringResource(R.string.stream_last_used),
+                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                color = Color.Black,
                                 maxLines = 1
                             )
                         }

@@ -101,9 +101,9 @@ class WeTrakrApiClient(
         val root = response.json() as? JsonObject ?: throw WeTrakrAuthException(WeTrakrAuthError.REQUEST_FAILED)
         val deviceCode = root.weTrakrString("device_code") ?: throw WeTrakrAuthException(WeTrakrAuthError.REQUEST_FAILED)
         val userCode = root.weTrakrString("user_code") ?: throw WeTrakrAuthException(WeTrakrAuthError.REQUEST_FAILED)
-        val verificationUrl = root.weTrakrString("verification_url")
-            ?: root.weTrakrString("verification_uri")
-            ?: WeTrakrConfig.DEFAULT_VERIFICATION_URL
+        // The activate page reads the code from its ?code= parameter and fills it in, so the QR and the
+        // link must carry it. The server's link didn't, so the page asked for a code nobody was shown (issue #75).
+        val verificationUrl = "${WeTrakrConfig.WEBSITE_URL}/activate/?code=${enc(userCode)}"
         val interval = (root.weTrakrLong("interval") ?: 5L).coerceIn(1L, 60L)
         val expiresIn = (root.weTrakrLong("expires_in") ?: 600L).coerceIn(60L, 3_600L)
         return WeTrakrDeviceAuthorization(

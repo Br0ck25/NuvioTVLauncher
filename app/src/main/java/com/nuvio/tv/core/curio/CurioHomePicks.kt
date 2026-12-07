@@ -2,6 +2,7 @@ package com.nuvio.tv.core.curio
 
 import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.ContentType
+import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.WatchProgress
 import com.nuvio.tv.domain.repository.WatchProgressRepository
 import com.nuvio.tv.core.profile.ProfileManager
@@ -163,10 +164,16 @@ class CurioHomePicks @Inject constructor(
         reactions: CurioReactions,
         keys: List<String>,
     ): List<CatalogRow> {
-        if (keys.isEmpty()) return emptyList()
+        if (keys.isEmpty()) {
+            report("no rows switched on in Curio settings, so no Home rows")
+            return emptyList()
+        }
         // Curio's own row is never a source for Curio.
         val catalogs = rows.filterNot { it.addonId == CURIO_HOME_ADDON_ID }
-        if (catalogs.isEmpty()) return emptyList()
+        if (catalogs.isEmpty()) {
+            report("no catalog rows loaded yet (${rows.size} in total), so nothing to rank")
+            return emptyList()
+        }
 
         val watchedMovies = runCatching { watchProgressRepository.observeWatchedMovieIds().first() }
             .getOrDefault(emptySet())
@@ -178,10 +185,17 @@ class CurioHomePicks @Inject constructor(
             .getOrDefault(emptyList())
         val enough = allProgress.filter { it.progressPercentage >= CURIO_HOME_TASTE_THRESHOLD }
 
-        val history = seeds + enough.filter { p ->
+        val watched = seeds + enough.filter { p ->
             seeds.none { s -> s.contentId == p.contentId && s.season == p.season }
         }
-        if (history.isEmpty()) return emptyList()
+        // A rating is a taste too: a title rated Love it or Like counts as history before it is watched.
+        val rated = curioRatedHistory(catalogs, reactions, watched)
+        val history = watched + rated
+        if (history.isEmpty()) {
+            val ratings = reactions.loved.size + reactions.liked.size
+            report("no watch history or ratings yet to tell tastes from (next-up seeds ${seeds.size}, watched past ${(CURIO_HOME_TASTE_THRESHOLD * 100).toInt()}% ${enough.size}, rated $ratings with ${rated.size} in the loaded catalogs), so the rows stay empty")
+            return emptyList()
+        }
 
         val watchedKeys = watchedMovies.mapTo(HashSet()) { "movie:${it.trim().lowercase()}" } +
             episodes.keys.mapTo(HashSet()) { "series:${it.trim().lowercase()}" } +
@@ -194,7 +208,8 @@ class CurioHomePicks @Inject constructor(
             tmdbRecommendations.forHistory(history)
         } catch (cancelled: CancellationException) {
             throw cancelled
-        } catch (_: Exception) {
+        } catch (error: Exception) {
+            report("TMDB recommendations failed (${error.javaClass.simpleName}); rows use the catalogs only")
             emptyMap()
         }
         val pools = withContext(Dispatchers.IO) { moodLists.pools() }
@@ -234,7 +249,8 @@ class CurioHomePicks @Inject constructor(
             emptyMap()
         }
 
-        return keys.mapNotNull { key ->
+        val emptyRows = mutableListOf<String>()
+        val built = keys.mapNotNull { key ->
             val (section, mood) = curioRowPairs[key] ?: return@mapNotNull null
             val deck = when (section) {
                 CurioHomeType.Movie, CurioHomeType.Series -> general[mood]
@@ -255,7 +271,10 @@ class CurioHomePicks @Inject constructor(
                 .distinctBy { it.id }
                 .take(CURIO_HOME_PICK_LIMIT)
                 .toList()
-            if (items.isEmpty()) return@mapNotNull null
+            if (items.isEmpty()) {
+                emptyRows += key
+                return@mapNotNull null
+            }
             val name = curioHomeRowName(key) ?: return@mapNotNull null
 
             CatalogRow(
@@ -269,6 +288,21 @@ class CurioHomePicks @Inject constructor(
                 hasMore = false,
             )
         }
+        report(
+            "rows ${built.size} of ${keys.size} filled" +
+                (if (emptyRows.isEmpty()) "" else "; empty: ${emptyRows.joinToString()}") +
+                " (catalogs ${catalogs.size}, history ${history.size}, TMDB picks ${recommended.size}, mood pools ${pools.size})"
+        )
+        return built
+    }
+
+    /** Says what Curio's Home rows are waiting on. Only logged when it changes, so it doesn't repeat. */
+    private var lastReport: String? = null
+
+    private fun report(line: String) {
+        if (line == lastReport) return
+        lastReport = line
+        com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Curio Home: $line")
     }
 
     private fun progressKey(p: WatchProgress): String {
@@ -279,3 +313,49 @@ class CurioHomePicks @Inject constructor(
 
 /** The Home key of a Curio row: its catalog id is that key. */
 internal fun CatalogRow.curioHomeKey(): String = catalogId
+
+/**
+ * Loved and liked titles as history entries, for those [history] does not already hold, so a rating
+ * counts as taste before anything is watched. A rating has no watch record, so each one takes its name
+ * and id from the loaded [catalogs] and a time of now (the rating's own time is not kept). A rated title
+ * in no loaded catalog is skipped, since it has no genres to rank on.
+ */
+internal fun curioRatedHistory(
+    catalogs: List<CatalogRow>,
+    reactions: CurioReactions,
+    history: List<WatchProgress>,
+): List<WatchProgress> {
+    val held = history.mapTo(HashSet()) { p ->
+        val kind = if (p.season != null) "series" else "movie"
+        "$kind:${p.contentId.trim().lowercase()}"
+    }
+    val wanted = (reactions.loved + reactions.liked).filter { it !in held }
+    if (wanted.isEmpty()) return emptyList()
+    val byKey = HashMap<String, MetaPreview>()
+    catalogs.forEach { row ->
+        row.items.forEach { item ->
+            val kind = curioKindOf(item.type) ?: return@forEach
+            byKey.putIfAbsent(CurioDeckBuilder.keyFor(kind, item.id), item)
+        }
+    }
+    val now = System.currentTimeMillis()
+    return wanted.mapNotNull { key ->
+        val item = byKey[key] ?: return@mapNotNull null
+        val isSeries = curioKindOf(item.type) == CurioKind.Series
+        WatchProgress(
+            contentId = item.id,
+            contentType = if (isSeries) "series" else "movie",
+            name = item.name,
+            poster = item.poster,
+            backdrop = item.background,
+            logo = item.logo,
+            videoId = item.id,
+            season = null,
+            episode = null,
+            episodeTitle = null,
+            position = 0L,
+            duration = 0L,
+            lastWatched = now,
+        )
+    }
+}

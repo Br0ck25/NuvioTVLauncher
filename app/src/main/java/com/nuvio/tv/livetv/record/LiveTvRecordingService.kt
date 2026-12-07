@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.record
 
+import android.app.ActivityManager
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -60,6 +61,35 @@ class LiveTvRecordingService : Service() {
     private var wakeLock: PowerManager.WakeLock? = null
     private var wifiLock: WifiManager.WifiLock? = null
 
+    /**
+     * The app's screens leaving and coming back while a recording runs, with how Android ranks the
+     * process at that moment. This service only exists during a recording, so these lines are the
+     * leave-the-app trail for it.
+     */
+    private val activityLog = object : android.app.Application.ActivityLifecycleCallbacks {
+        override fun onActivityStopped(activity: android.app.Activity) =
+            report("App left the screen while recording (${activity.javaClass.simpleName}); process ${processImportance()}")
+        override fun onActivityStarted(activity: android.app.Activity) =
+            report("App back on screen while recording (${activity.javaClass.simpleName}); process ${processImportance()}")
+        override fun onActivityDestroyed(activity: android.app.Activity) =
+            report("Screen destroyed while recording (${activity.javaClass.simpleName})")
+        override fun onActivityCreated(activity: android.app.Activity, savedInstanceState: android.os.Bundle?) = Unit
+        override fun onActivityResumed(activity: android.app.Activity) = Unit
+        override fun onActivityPaused(activity: android.app.Activity) = Unit
+        override fun onActivitySaveInstanceState(activity: android.app.Activity, outState: android.os.Bundle) = Unit
+    }
+
+    private fun processImportance(): String = runCatching {
+        val info = ActivityManager.RunningAppProcessInfo()
+        ActivityManager.getMyMemoryState(info)
+        "importance ${info.importance}"
+    }.getOrDefault("importance unknown")
+
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        report("App swiped away from recents while recording; process ${processImportance()}")
+        super.onTaskRemoved(rootIntent)
+    }
+
     /** Screen and power changes while the service runs, so a stopped recording can be lined up with them. */
     private val stateReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -76,6 +106,7 @@ class LiveTvRecordingService : Service() {
 
     override fun onCreate() {
         super.onCreate()
+        runCatching { application.registerActivityLifecycleCallbacks(activityLog) }
         report("Recording service created; app process up ${processUpSeconds()} s")
         val power = getSystemService(PowerManager::class.java)
         report(
@@ -148,6 +179,7 @@ class LiveTvRecordingService : Service() {
 
     override fun onDestroy() {
         report("Recording service stopped")
+        runCatching { application.unregisterActivityLifecycleCallbacks(activityLog) }
         running = false
         runCatching { unregisterReceiver(stateReceiver) }
         runCatching { wakeLock?.takeIf { it.isHeld }?.release() }

@@ -119,9 +119,11 @@ object LiveTvLauncherRows {
         // copy kept from last time (an update while the app isn't open).
         val channels = entry.channelStore().displayChannels.value
         val user = prefs.userState.first()
+        // Same kept set as the guide: favorites, custom groups and copies stay even when a tag filter is on.
+        val tagKept = user.keptChannelKeys
         fun visible(ch: LiveChannel) = ch.sourceId !in user.hiddenPlaylists &&
             ch.key !in user.hiddenChannels &&
-            ch.groupId !in user.hiddenGroups && !user.hidesByGroupTag(ch)
+            ch.groupId !in user.hiddenGroups && !user.hidesByGroupTag(ch, tagKept)
         val kept = readKept(store)
         val sources: Map<String, Src> = if (channels.isNotEmpty()) {
             val byKey = channels.associateBy { it.key }

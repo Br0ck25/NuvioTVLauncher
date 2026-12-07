@@ -11,6 +11,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.ui.draw.alpha
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -23,6 +24,8 @@ import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.runtime.withFrameNanos
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.text.font.FontWeight
@@ -193,6 +196,11 @@ internal fun SubtitleQuickMenu(
         }
     }
     val firstFocus = remember { FocusRequester() }
+    val scope = rememberCoroutineScope()
+    // One requester per row, looked up by the row's stable key, so focus can go back to a row after a pick.
+    val rowRequesters = remember { mutableMapOf<String, FocusRequester>() }
+    fun rowRequester(key: String): FocusRequester = rowRequesters.getOrPut(key) { FocusRequester() }
+    val manualSyncFocus = remember { FocusRequester() }
     LaunchedEffect(visible) {
         if (visible) {
             withFrameNanos { }
@@ -219,7 +227,21 @@ internal fun SubtitleQuickMenu(
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(start = 18.dp, top = 6.dp, bottom = 6.dp)
                 )
-                LazyColumn(modifier = Modifier.heightIn(max = 240.dp)) {
+                LazyColumn(
+                    modifier = Modifier
+                        .heightIn(max = 240.dp)
+                        // D-pad right jumps from the list to Manual Sync (the rows below it).
+                        .onPreviewKeyEvent { event ->
+                            if (event.nativeKeyEvent.keyCode == android.view.KeyEvent.KEYCODE_DPAD_RIGHT &&
+                                event.nativeKeyEvent.action == android.view.KeyEvent.ACTION_DOWN
+                            ) {
+                                runCatching { manualSyncFocus.requestFocus() }
+                                true
+                            } else {
+                                false
+                            }
+                        }
+                ) {
                     item(key = "off") {
                         SubtitleQuickRow(
                             label = offLabel,
@@ -229,10 +251,11 @@ internal fun SubtitleQuickMenu(
                             trailingIcon = if (selectedKey == SubtitleOffLanguageKey) Icons.Filled.Check else null
                         )
                     }
-                    items(rows) { row ->
+                    items(rows, key = { row -> row.rowKey }) { row ->
                         when (row) {
                             is QuickSubtitleRow.Heading -> SubtitleQuickRow(
                                 label = "${row.label} · ${row.count}",
+                                modifier = Modifier.focusRequester(rowRequester(row.rowKey)),
                                 selected = false,
                                 onClick = {
                                     toggledKeys = if (row.key in toggledKeys) toggledKeys - row.key else toggledKeys + row.key
@@ -241,6 +264,7 @@ internal fun SubtitleQuickMenu(
                             )
                             is QuickSubtitleRow.More -> SubtitleQuickRow(
                                 label = stringResource(R.string.subtitle_quick_more_languages, row.count),
+                                modifier = Modifier.focusRequester(rowRequester(row.rowKey)),
                                 selected = false,
                                 onClick = { showAllLanguages = !showAllLanguages },
                                 trailingIcon = if (row.showing) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown
@@ -251,11 +275,14 @@ internal fun SubtitleQuickMenu(
                                     label = option.title,
                                     selected = option.isSelected,
                                     subtitle = option.sourceLabel,
+                                    modifier = Modifier.focusRequester(rowRequester(row.rowKey)),
                                     onClick = {
                                         when (option.kind) {
                                             SubtitleOptionKind.INTERNAL -> option.internalTrackIndex?.let(onInternalTrackSelected)
                                             SubtitleOptionKind.ADDON -> option.addonSubtitle?.let(onAddonSubtitleSelected)
                                         }
+                                        // Picking a track regroups the list; put focus back on this row afterwards.
+                                        scope.launch { rowRequester(row.rowKey).requestFocusAfterFrames() }
                                     },
                                     trailingIcon = if (option.isSelected) Icons.Filled.Check else null
                                 )
@@ -272,6 +299,7 @@ internal fun SubtitleQuickMenu(
                 )
                 SubtitleQuickRow(
                     label = stringResource(R.string.subtitle_quick_manual_sync),
+                    modifier = Modifier.focusRequester(manualSyncFocus),
                     selected = false,
                     onClick = onManualSync,
                     subtitle = stringResource(R.string.subtitle_quick_manual_sync_hint),
@@ -297,9 +325,20 @@ private data class SubtitleLanguageGroup(
 )
 
 private sealed interface QuickSubtitleRow {
-    data class Heading(val key: String, val label: String, val count: Int, val expanded: Boolean) : QuickSubtitleRow
-    data class Track(val option: SubtitleOptionRailItem) : QuickSubtitleRow
-    data class More(val count: Int, val showing: Boolean) : QuickSubtitleRow
+    /** Stable across regrouping, so the focused row stays the same row when the list is rebuilt. */
+    val rowKey: String
+
+    data class Heading(val key: String, val label: String, val count: Int, val expanded: Boolean) : QuickSubtitleRow {
+        override val rowKey: String get() = "heading:$key"
+    }
+
+    data class Track(val option: SubtitleOptionRailItem) : QuickSubtitleRow {
+        override val rowKey: String get() = "track:${option.id}"
+    }
+
+    data class More(val count: Int, val showing: Boolean) : QuickSubtitleRow {
+        override val rowKey: String get() = "more"
+    }
 }
 
 /** One row of the quick menu: a light glass pill when focused, with white text. */
@@ -1185,8 +1224,8 @@ private fun SubtitleStyleRail(
                 ) {
                     StepperRow(
                         value = "${subtitleStyle.size}%",
-                        onDecrease = { dispatchStyleEvent(PlayerEvent.OnSetSubtitleSize(subtitleStyle.size - 10)) },
-                        onIncrease = { dispatchStyleEvent(PlayerEvent.OnSetSubtitleSize(subtitleStyle.size + 10)) },
+                        onDecrease = { dispatchStyleEvent(PlayerEvent.OnSetSubtitleSize(subtitleStyle.size - 5)) },
+                        onIncrease = { dispatchStyleEvent(PlayerEvent.OnSetSubtitleSize(subtitleStyle.size + 5)) },
                         onMoveLeft = onMoveLeft,
                         decrementFocusRequester = focusRequesters[StyleFocusKey.FontSizeDecrease],
                         incrementFocusRequester = focusRequesters[StyleFocusKey.FontSizeIncrease],
@@ -1513,6 +1552,8 @@ private fun SubtitleOptionCard(
     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val moveLeftKey = if (isRtl) android.view.KeyEvent.KEYCODE_DPAD_RIGHT else android.view.KeyEvent.KEYCODE_DPAD_LEFT
     val moveRightKey = if (isRtl) android.view.KeyEvent.KEYCODE_DPAD_LEFT else android.view.KeyEvent.KEYCODE_DPAD_RIGHT
+    // Full name wraps when idle; while focused the title scrolls so long subtitle names can be read.
+    var isFocused by remember { mutableStateOf(false) }
 
     Card(
         onClick = onClick,
@@ -1554,6 +1595,7 @@ private fun SubtitleOptionCard(
                 }
             }
             .onFocusChanged {
+                isFocused = it.isFocused
                 if (it.isFocused) {
                     Log.d(
                         SubtitleFocusTag,
@@ -1592,13 +1634,19 @@ private fun SubtitleOptionCard(
                 Text(
                     text = item.title,
                     style = MaterialTheme.typography.bodyLarge,
-                    color = titleColor
+                    color = titleColor,
+                    maxLines = if (isFocused) 1 else Int.MAX_VALUE,
+                    softWrap = !isFocused,
+                    modifier = if (isFocused) Modifier.basicMarquee(iterations = 3) else Modifier
                 )
                 if (!item.meta.isNullOrBlank()) {
                     Text(
                         text = item.meta,
                         style = MaterialTheme.typography.bodySmall,
-                        color = metaColor
+                        color = metaColor,
+                        maxLines = if (isFocused) 1 else Int.MAX_VALUE,
+                        softWrap = !isFocused,
+                        modifier = if (isFocused) Modifier.basicMarquee(iterations = 3) else Modifier
                     )
                 }
             }

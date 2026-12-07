@@ -262,15 +262,16 @@ internal fun WeTrakrAccountDialog(
             )
             if (!auth.isAuthenticated && auth.awaitingApproval && auth.userCode != null) {
                 TrackerText(stringResource(R.string.wetrakr_awaiting_instruction), secondary = true)
-                (auth.verificationUrl)?.let { url ->
-                    TrackerQr(url)
-                    TrackerText(url, secondary = true)
-                }
+                // The code comes first, where it can't be pushed off the dialog by the QR code below it.
                 Text(
                     text = auth.userCode,
                     style = MaterialTheme.typography.headlineMedium,
                     color = NuvioTheme.colors.TextPrimary
                 )
+                (auth.verificationUrl)?.let { url ->
+                    TrackerQr(url)
+                    TrackerText(url, secondary = true)
+                }
             }
             weTrakrErrorText(auth.error)?.let { TrackerText(it, error = true) }
         }

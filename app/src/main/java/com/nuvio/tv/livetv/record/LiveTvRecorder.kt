@@ -66,6 +66,8 @@ class LiveTvRecorder @Inject constructor(
     private val stopRequested = ConcurrentHashMap.newKeySet<String>()
     /** Ended here because the job didn't stop in time: when the job does end, it just goes quietly. */
     private val forced = ConcurrentHashMap.newKeySet<String>()
+    /** Deleted by hand: their folder must not be written again when their job ends (save() would recreate it). */
+    private val deletedIds = ConcurrentHashMap.newKeySet<String>()
     /** Catch-up downloads going on: recording id -> the provider (playlist) it's from. */
     private val catchupSources = ConcurrentHashMap<String, String>()
     /** SMB recordings being mirrored while they record. */
@@ -252,7 +254,8 @@ class LiveTvRecorder @Inject constructor(
                 catchupSources.remove(id)
             }
         }
-        com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Recording \"$title\" on ${channel.name} until ${java.util.Date(stopAtMs)}")
+        val providerHost = runCatching { java.net.URL(url).host }.getOrNull() ?: "?"
+        com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Recording \"$title\" on ${channel.name} until ${java.util.Date(stopAtMs)} (provider host $providerHost, job ${if (finite) "catch-up" else "live"})")
         return rec
     }
 
@@ -276,6 +279,12 @@ class LiveTvRecorder @Inject constructor(
         }
         stopRequested += id
         val job = jobs[id]
+        // Who asked for the stop: the first app frames behind this call (a screen, a key, a lifecycle callback).
+        val askedFrom = Throwable().stackTrace.drop(1).take(5)
+            .joinToString(" < ") { "${it.className.substringAfterLast('.')}.${it.methodName}:${it.lineNumber}" }
+        com.nuvio.tv.livetv.model.LiveTvLoadReport.add(
+            "Recording \"${remote?.title ?: id}\": stop asked (job running=${job != null}, listed=${remote != null}, pieces on disk=${remote?.let { playlistFileOf(File(it.dir)).exists() } ?: false}) from $askedFrom"
+        )
         job?.cancel()
         // A recording stuck waiting on a dead connection (or one whose job was lost) can ignore
         // the stop: if it is still "recording" a few seconds later, end it here.
@@ -288,6 +297,9 @@ class LiveTvRecorder @Inject constructor(
 
     private fun forceFinish(id: String) {
         val latest = _recordings.value.firstOrNull { it.id == id } ?: return
+        com.nuvio.tv.livetv.model.LiveTvLoadReport.add(
+            "Recording \"${latest.title}\": still recording 4 s after stop; ending it here (job running=${jobs.containsKey(id)})"
+        )
         val dir = File(latest.dir)
         val hasPieces = playlistFileOf(dir).exists()
         if (hasPieces) runCatching { ensureEnded(playlistFileOf(dir)) }
@@ -318,6 +330,7 @@ class LiveTvRecorder @Inject constructor(
 
     /** Deletes a recording (stopping it first if it's still going). */
     fun delete(id: String) {
+        deletedIds += id
         val before = _recordings.value.firstOrNull { it.id == id }
         if (before != null && before.smb && before.isRecording && !jobs.containsKey(id)) {
             LiveTvNotice.show("This recording is being made on another device; stop it there first")
@@ -709,6 +722,9 @@ class LiveTvRecorder @Inject constructor(
                             url = stream.url; headers = stream.headers; policy = stream.policy
                         }
                         val c = com.nuvio.tv.livetv.player.LiveHttp.open(url, headers, 30_000, policy)
+                        com.nuvio.tv.livetv.model.LiveTvLoadReport.add(
+                            "Recording \"${rec.title}\": stream opened, HTTP ${c.responseCode}, ${segmenter.totalSec.toInt()} s so far"
+                        )
                         if (c.responseCode !in 200..299) {
                             problem = dropped("The provider answered HTTP ${c.responseCode}")
                             rec = noteProblem(rec, problem)
@@ -766,6 +782,9 @@ class LiveTvRecorder @Inject constructor(
                         problem = dropped(if (resolveStream != null) "The Stalker stream connection dropped" else "The connection dropped (${e.message ?: e.javaClass.simpleName})") + "; it reconnected where it could"
                         rec = noteProblem(rec, problem)
                         Log.w(TAG, "Recording ${rec.id}: ${if (resolveStream != null) "Stalker connection failed" else e.message}")
+                        com.nuvio.tv.livetv.model.LiveTvLoadReport.add(
+                            "Recording \"${rec.title}\": connection error ${e.javaClass.simpleName}: ${(e.message ?: "").replace(Regex("https?://\\S+"), "[link]").take(160)}"
+                        )
                     }
                 }
                 segmenter.finish(ended = true)
@@ -801,7 +820,22 @@ class LiveTvRecorder @Inject constructor(
                     else if (byHand) "Stopped before anything was recorded"
                     else (problem ?: "Nothing could be recorded from this channel")
                 )
-                if (_recordings.value.any { it.id == done.id }) { save(done); update(done) }
+                val listed = _recordings.value.any { it.id == done.id }
+                com.nuvio.tv.livetv.model.LiveTvLoadReport.add(
+                    "Recording \"${done.title}\" ending: by hand=$byHand, pieces on disk=$hasPieces, listed=$listed, problem=${problem ?: "none"}"
+                )
+                // Always write the final state while the folder exists, even if the list had lost this
+                // recording mid-run. Before, that skipped the write, so info.json kept saying RECORDING
+                // and the next startup check ended it as an app crash. A deleted recording is never
+                // written back.
+                val keepFolder = done.id !in deletedIds && File(done.dir).isDirectory
+                if (keepFolder) save(done)
+                if (listed || keepFolder) update(done)
+                if (!listed && keepFolder) {
+                    com.nuvio.tv.livetv.model.LiveTvLoadReport.add(
+                        "Recording \"${done.title}\" had dropped out of the list while it recorded; its final state is saved and it is listed again"
+                    )
+                }
                 // The finished metadata is written first, then this: the mirror uploads info.json
                 // as it stands, so finishing it while the recording still said RECORDING left
                 // the share with a recording that never ended, which is what another device
@@ -1000,6 +1034,11 @@ class LiveTvRecorder @Inject constructor(
             tmp.writeText(rec.toJson().toString())
             val f = File(dir, "info.json")
             if (!tmp.renameTo(f)) { tmp.copyTo(f, overwrite = true); tmp.delete() }
+        }.onFailure {
+            // Silent before: a failed write left info.json saying RECORDING with nothing to say why.
+            com.nuvio.tv.livetv.model.LiveTvLoadReport.add(
+                "Recording \"${rec.title}\": its info couldn't be saved (${it.javaClass.simpleName}: ${(it.message ?: "").take(120)})"
+            )
         }
     }
 
@@ -1066,7 +1105,7 @@ class LiveTvRecorder @Inject constructor(
                 }.getOrDefault(-1L)
                 val clock = java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.US)
                 com.nuvio.tv.livetv.model.LiveTvLoadReport.add(
-                    "Recording \"${rec.title}\" was still marked recording at startup: app process began ${if (processStart > 0) clock.format(java.util.Date(processStart)) else "?"}, recording began ${clock.format(java.util.Date(rec.startedAtMs))}, jobs here: ${jobs.size}"
+                    "Recording \"${rec.title}\" was still marked recording at startup: app process began ${if (processStart > 0) clock.format(java.util.Date(processStart)) else "?"}, recording began ${clock.format(java.util.Date(rec.startedAtMs))}, jobs here: ${jobs.size}, this one has a job=${jobs.containsKey(rec.id)}, listed in memory=${_recordings.value.any { it.id == rec.id }}, stop was asked=${rec.id in stopRequested}"
                 )
                 Log.w("LiveTvRecorder", "Recording ${rec.id} still marked recording at startup (process began ${processStart})")
                 val playlist = playlistFileOf(d)

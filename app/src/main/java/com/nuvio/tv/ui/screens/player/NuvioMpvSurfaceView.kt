@@ -760,11 +760,26 @@ class NuvioMpvSurfaceView @JvmOverloads constructor(
             disableSubtitles()
             return
         }
+        // Built-in tracks are often tagged with the 3-letter code ("ara") while settings store the
+        // 2-letter one ("ar"). Ask for both, so mpv finds the track either way.
+        val slang = languages.flatMap { language ->
+            listOfNotNull(language, threeLetterLanguageCode(language))
+        }.distinct()
         runCatching {
-            mpv.setPropertyString("slang", languages.joinToString(","))
+            mpv.setPropertyString("slang", slang.joinToString(","))
         }.onFailure {
             Log.w(TAG, "Failed to set subtitle language preference: ${it.message}")
         }
+    }
+
+    /**
+     * The ISO 639-2 code for a plain language code ("ar" -> "ara"). Regional codes such as "pt-br"
+     * return null, so they never widen to every track of the base language.
+     */
+    private fun threeLetterLanguageCode(language: String): String? {
+        if (language.isBlank() || language.contains('-') || language.contains('_')) return null
+        return runCatching { java.util.Locale(language).isO3Language }.getOrNull()
+            ?.takeIf { it.isNotBlank() && !it.equals(language, ignoreCase = true) }
     }
 
     /**

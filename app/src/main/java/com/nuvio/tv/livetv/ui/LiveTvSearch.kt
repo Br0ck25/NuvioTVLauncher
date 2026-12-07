@@ -591,7 +591,8 @@ fun rememberSearchScope(): SearchScope {
     val origin by LiveTvSearchBridge.origin.collectAsStateWithLifecycle()
     val s = settings ?: com.nuvio.tv.livetv.model.LiveTvSettings()
     return when (origin) {
-        LiveTvSearchBridge.GUIDE -> SearchScope(s.guideSearchLive, s.guideSearchCatalog, s.guideSearchOnDemand)
+        // Search from the Live TV guide searches Live TV only, as in 4.7.
+        LiveTvSearchBridge.GUIDE -> SearchScope(live = true, catalog = false, onDemand = false)
         LiveTvSearchBridge.ON_DEMAND -> SearchScope(s.onDemandSearchLive, s.onDemandSearchCatalog, s.onDemandSearchOnDemand)
         else -> SearchScope(live = true, catalog = true, onDemand = true)
     }.let { if (!it.live && !it.catalog && !it.onDemand) SearchScope(true, true, true) else it }
