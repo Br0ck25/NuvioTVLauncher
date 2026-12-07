@@ -184,3 +184,17 @@ fun MobileBackArrow(onBack: () -> Unit, modifier: Modifier = Modifier) {
 /** A text size: [tv] on a TV, [mobile] on a phone. */
 @Composable
 fun mobileSp(tv: androidx.compose.ui.unit.TextUnit, mobile: androidx.compose.ui.unit.TextUnit): androidx.compose.ui.unit.TextUnit = if (rememberIsMobileView()) mobile else tv
+
+/** The small "‹ Back" label on a detail page: bigger touch target, finger tap on a phone. */
+@Composable
+fun Modifier.mobileTapBack(onBack: () -> Unit): Modifier =
+    if (rememberIsMobileView()) this.mobileTap(onClick = onBack).padding(end = 16.dp, top = 10.dp, bottom = 10.dp) else this
+
+/** Tap and long-press by finger for a card that has no TV button of its own. Nothing when [enabled] is false. */
+@Composable
+fun Modifier.mobileTapLong(enabled: Boolean, onClick: () -> Unit, onLongPress: () -> Unit): Modifier {
+    if (!enabled) return this
+    val tap = androidx.compose.runtime.rememberUpdatedState(onClick)
+    val long = androidx.compose.runtime.rememberUpdatedState(onLongPress)
+    return pointerInput(Unit) { detectTapGestures(onTap = { tap.value() }, onLongPress = { long.value() }) }
+}

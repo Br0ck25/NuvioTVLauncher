@@ -109,6 +109,9 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.compose.foundation.verticalScroll
+import com.nuvio.tv.mobile.mobileTapLong
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.tv.material3.Button
 import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.Text
@@ -659,7 +662,7 @@ fun ProfileSelectionScreen(
                 width = 360.dp,
                 suppressFirstKeyUp = suppressOptionsDialogFirstKeyUp
             ) {
-                Button(
+                com.nuvio.tv.mobile.MobileButton(
                     onClick = {
                         longPressedProfile = null
                         profileToEdit = profile
@@ -676,7 +679,7 @@ fun ProfileSelectionScreen(
                 }
 
                 if (profiles.size > 1) {
-                    Button(
+                    com.nuvio.tv.mobile.MobileButton(
                         onClick = {
                             longPressedProfile = null
                             settingsCopyError = null
@@ -705,7 +708,7 @@ fun ProfileSelectionScreen(
                         color = NuvioTheme.colors.TextSecondary,
                         style = MaterialTheme.typography.bodySmall
                     )
-                    Button(
+                    com.nuvio.tv.mobile.MobileButton(
                         onClick = {
                             longPressedProfile = null
                             viewModel.stopMatching(profile.id)
@@ -724,7 +727,7 @@ fun ProfileSelectionScreen(
                     }
                 }
 
-                Button(
+                com.nuvio.tv.mobile.MobileButton(
                     onClick = {
                         longPressedProfile = null
                         pinOverlayError = null
@@ -750,7 +753,7 @@ fun ProfileSelectionScreen(
                 }
 
                 if (profilePinEnabled[profile.id] == true) {
-                    Button(
+                    com.nuvio.tv.mobile.MobileButton(
                         onClick = {
                             longPressedProfile = null
                             pinOverlayError = null
@@ -767,7 +770,7 @@ fun ProfileSelectionScreen(
                 }
 
                 if (!profile.isPrimary) {
-                    Button(
+                    com.nuvio.tv.mobile.MobileButton(
                         onClick = {
                             longPressedProfile = null
                             if (profilePinEnabled[profile.id] == true) {
@@ -838,7 +841,7 @@ fun ProfileSelectionScreen(
                 width = 420.dp,
                 suppressFirstKeyUp = false
             ) {
-                Button(
+                com.nuvio.tv.mobile.MobileButton(
                     onClick = {
                         viewModel.deleteProfile(profile.id)
                         profileToDelete = null
@@ -1215,11 +1218,17 @@ private fun ProfileCard(
                 }
                 false
             }
-            .clickable(
-                interactionSource = interactionSource,
-                indication = null,
-                enabled = enabled,
-                onClick = onClick
+            .then(
+                if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Fork: a finger long-press manages the profile
+                    Modifier.mobileTapLong(enabled, onClick, onLongPress)
+                } else {
+                    Modifier.clickable(
+                        interactionSource = interactionSource,
+                        indication = null,
+                        enabled = enabled,
+                        onClick = onClick
+                    )
+                }
             )
             .semantics { role = Role.Button }
             .padding(
@@ -1851,7 +1860,9 @@ internal fun EditProfileOverlay(
     val avatarFocusRequester = remember { FocusRequester() }
     var leftPanelFocusRequester by remember { mutableStateOf(nameFocusRequester) }
 
+    val phoneEditor = com.nuvio.tv.mobile.rememberIsMobileView() // Fork: no auto-opened keyboard on a phone
     LaunchedEffect(Unit) {
+        if (phoneEditor) return@LaunchedEffect
         repeat(2) { withFrameNanos { } }
         runCatching { nameFocusRequester.requestFocus() }
     }
@@ -1888,14 +1899,15 @@ internal fun EditProfileOverlay(
                 .background(NuvioTheme.colors.BackgroundElevated)
                 .border(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border, RoundedCornerShape(20.dp))
                 .pointerInput(Unit) { detectTapGestures { } }
-                .padding(NuvioTheme.spacing.xxl),
+                .then(if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.statusBarsPadding().padding(vertical = 16.dp).verticalScroll(androidx.compose.foundation.rememberScrollState()) else Modifier) // Fork: scrolls on a phone
+                .padding(com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxl, 16.dp)),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             // Header row: title left, save button right
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(start = NuvioTheme.spacing.xl),
+                    .padding(start = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xl, 4.dp)),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -1938,19 +1950,7 @@ internal fun EditProfileOverlay(
 
             Spacer(modifier = Modifier.height(NuvioTheme.spacing.xl))
 
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 360.dp),
-                verticalAlignment = Alignment.Top
-            ) {
-                Column(
-                    modifier = Modifier
-                        .width(ProfileSelectionSpacing.EditorPreviewWidth)
-                        .padding(start = NuvioTheme.spacing.xl, top = NuvioTheme.spacing.xl + ProfileSelectionSpacing.EditorPreviewTopOffset, end = NuvioTheme.spacing.xl, bottom = NuvioTheme.spacing.xl),
-                    verticalArrangement = Arrangement.spacedBy(18.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
+            val editorLeft: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit = {
                     ProfileAvatarCircle(
                         name = profileName.ifEmpty { "?" },
                         colorHex = selectedColorHex,
@@ -1997,16 +1997,8 @@ internal fun EditProfileOverlay(
                             },
                         onClick = onDismiss
                     )
-                }
-
-                Spacer(modifier = Modifier.width(ProfileSelectionSpacing.EditorDividerSpacing))
-                EditorSectionDivider()
-                Spacer(modifier = Modifier.width(ProfileSelectionSpacing.EditorDividerSpacing))
-
-                Column(
-                    modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
-                ) {
+            }
+            val editorRight: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit = {
                     ProfileEditorTabs(
                         selectedTab = selectedEditorTab,
                         showBackgroundTab = hasProfileBackgroundAccess,
@@ -2142,7 +2134,51 @@ internal fun EditProfileOverlay(
                             )
                         }
                     }
+            }
+            if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Fork: stacked and scrollable on a phone
+                Column(
+                    modifier = Modifier.fillMaxWidth().padding(top = NuvioTheme.spacing.md),
+                    verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(18.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        content = editorLeft
+                    )
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
+                        content = editorRight
+                    )
                 }
+            } else {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 360.dp),
+                verticalAlignment = Alignment.Top
+            ) {
+                Column(
+                    modifier = Modifier
+                        .width(ProfileSelectionSpacing.EditorPreviewWidth)
+                        .padding(start = NuvioTheme.spacing.xl, top = NuvioTheme.spacing.xl + ProfileSelectionSpacing.EditorPreviewTopOffset, end = NuvioTheme.spacing.xl, bottom = NuvioTheme.spacing.xl),
+                    verticalArrangement = Arrangement.spacedBy(18.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    content = editorLeft
+                )
+
+                Spacer(modifier = Modifier.width(ProfileSelectionSpacing.EditorDividerSpacing))
+                EditorSectionDivider()
+                Spacer(modifier = Modifier.width(ProfileSelectionSpacing.EditorDividerSpacing))
+
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
+                    content = editorRight
+                )
+            }
             }
 
             Spacer(modifier = Modifier.height(NuvioTheme.spacing.xl))

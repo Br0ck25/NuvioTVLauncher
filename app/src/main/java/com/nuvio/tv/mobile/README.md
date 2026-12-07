@@ -73,3 +73,7 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `ui/screens/detail/*Section.kt`, `HeroSection.kt` | Phone: 16dp side margins; Play button doesn't grow past the screen |
 | `livetv/ui/LiveTvGuideScreen.kt` | Phone: tap a channel or show to play; swipe the list; no "now" chip |
 | `livetv/sports/*` | Phone: tap opens details, hold plays in the window on All Events; Sports starts with nothing playing; hero swipe; Tables, League Networks and game page stack |
+| `ui/screens/profile/ProfileSelectionScreen.kt` | Phone: touch buttons (`MobileButton`), finger long-press manages a profile, Edit Profile stacks and scrolls |
+| `ui/screens/settings/ProfileSettingsContent.kt`, `MainActivity.kt` | Phone: no "Return to profile picker after" row and no idle return; `MobileMode.switchProfile` feeds the Settings "Switch profile" row |
+| `ui/screens/player/PlayerScreen.kt` | Phone: back button top-left exits the player; Skip button lifted clear of the control bar |
+| `ui/screens/settings/SettingsDesignSystem.kt`, `ui/components/GridContentCard.kt` | Phone: no focus ring; long Settings row titles wrap |

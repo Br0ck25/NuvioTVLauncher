@@ -16,6 +16,10 @@ object MobileMode {
     @Volatile
     var scaffoldShown: Boolean = false
 
+    /** Goes back to the profile picker; set by MainActivity so Settings can offer "Switch profile". */
+    @Volatile
+    var switchProfile: (() -> Unit)? = null
+
     /** The screen is taller than it is wide: show the mobile view. */
     fun isMobileView(c: Context): Boolean = c.resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT
 }
