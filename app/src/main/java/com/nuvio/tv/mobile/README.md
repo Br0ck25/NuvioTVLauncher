@@ -86,3 +86,6 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `mobile/MobileScaffold.kt` | Phone: floating back button on menu pages with none of their own; Live TV is the sixth bar icon |
 | `mobile/MobileScaffold.kt` | Phone: menu pages (Live TV, Music, OneTube, Sports, About, ...) sit below the status bar |
 | `ui/screens/player/PlayerScreen.kt` | Phone: player locks to landscape and restores the orientation on exit; touch (tap, seek, back) works in landscape too (`rememberIsPhoneDevice`) |
+| `AndroidManifest.xml`, `MainActivity.kt`, `ui/screens/player/PlayerScreen.kt` | Phone: player is full screen, double-tap skips 10s, home button shrinks it to picture-in-picture (`MobileMode.pipReady`) |
+| `livetv/ui/LiveTvGuideScreen.kt`, `livetv/ui/LiveTvPlayerScreen.kt` | Phone: Live TV and Sports full screen plays in landscape; swipe up or down changes channel (`mobileSwipeVertical`) |
+| `ModernSidebarBlurPanel.kt` | Phone: finger tap on the side menu's items (landscape) |

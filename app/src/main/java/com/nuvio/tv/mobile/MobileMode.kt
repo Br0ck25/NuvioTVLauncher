@@ -17,6 +17,10 @@ object MobileMode {
     var scaffoldShown: Boolean = false
 
     /** Goes back to the profile picker; set by MainActivity so Settings can offer "Switch profile". */
+    /** The player is up and playing on a phone: leaving the app (home button) shrinks it to a picture-in-picture window instead of pausing. */
+    @Volatile
+    var pipReady: Boolean = false
+
     @Volatile
     var switchProfile: (() -> Unit)? = null
 

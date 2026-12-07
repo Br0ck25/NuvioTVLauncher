@@ -1701,6 +1701,18 @@ open class MainActivity : ComponentActivity() {
         pendingLaunchIntent.value = intent
     }
 
+    // Fork: home button while the phone's player is playing shrinks it to a picture-in-picture window
+    override fun onUserLeaveHint() {
+        super.onUserLeaveHint()
+        if (com.nuvio.tv.mobile.MobileMode.pipReady && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+            runCatching {
+                enterPictureInPictureMode(
+                    android.app.PictureInPictureParams.Builder().setAspectRatio(android.util.Rational(16, 9)).build()
+                )
+            }
+        }
+    }
+
     override fun onPause() {
         launcher.onPause()
         super.onPause()

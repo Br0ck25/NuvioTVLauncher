@@ -198,3 +198,17 @@ fun Modifier.mobileTapLong(enabled: Boolean, onClick: () -> Unit, onLongPress: (
     val long = androidx.compose.runtime.rememberUpdatedState(onLongPress)
     return pointerInput(Unit) { detectTapGestures(onTap = { tap.value() }, onLongPress = { long.value() }) }
 }
+
+/** The player's surface on a phone: tap shows or hides the controls, double-tap the left or right half skips back or forward. */
+@Composable
+fun Modifier.mobilePlayerTap(onTap: () -> Unit, onSkip: (forward: Boolean) -> Unit): Modifier {
+    if (!rememberIsPhoneDevice()) return this
+    val tap = androidx.compose.runtime.rememberUpdatedState(onTap)
+    val skip = androidx.compose.runtime.rememberUpdatedState(onSkip)
+    return pointerInput(Unit) {
+        detectTapGestures(
+            onTap = { tap.value() },
+            onDoubleTap = { offset -> skip.value(offset.x > size.width / 2f) },
+        )
+    }
+}

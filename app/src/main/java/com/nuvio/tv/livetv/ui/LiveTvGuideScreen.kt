@@ -786,6 +786,7 @@ private fun LiveTvGuideScreenBody(
         delay(80)
         runCatching { gridFocus.requestFocus() }
     }
+    com.nuvio.tv.mobile.MobileFullscreenLandscape(fullscreen) // Fork: full screen plays in landscape on a phone
     LaunchedEffect(fullscreen) { LiveTvFullscreen.active.value = fullscreen }
     androidx.compose.runtime.DisposableEffect(Unit) {
         onDispose {

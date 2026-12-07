@@ -7,6 +7,7 @@ package com.nuvio.tv.ui.screens.player
 
 import com.nuvio.tv.mobile.mobileSeek
 import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.mobile.mobilePlayerTap
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.ui.layout.boundsInWindow
 import android.graphics.RectF
@@ -617,7 +618,8 @@ fun PlayerScreen(
         val observer = LifecycleEventObserver { _, event ->
             when (event) {
                 Lifecycle.Event.ON_PAUSE -> {
-                    viewModel.pauseForLifecycle()
+                    // Fork: going to the phone's home screen keeps playing in a picture-in-picture window
+                    if (!com.nuvio.tv.mobile.MobileMode.pipReady) viewModel.pauseForLifecycle()
                 }
                 Lifecycle.Event.ON_STOP -> {
                     // This back stack entry also stops when the player is navigated away from or
@@ -687,6 +689,38 @@ fun PlayerScreen(
     }
     // Fork: a phone plays in landscape, and goes back to however it was held when the player closes
     val phoneDevice = com.nuvio.tv.mobile.rememberIsPhoneDevice()
+    // Fork: full screen on a phone (no status or navigation bar), and a picture-in-picture window when the app is left
+    DisposableEffect(activity, phoneDevice) {
+        val controller = if (activity != null && phoneDevice) androidx.core.view.WindowCompat.getInsetsController(activity.window, activity.window.decorView) else null
+        controller?.systemBarsBehavior = androidx.core.view.WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        controller?.hide(androidx.core.view.WindowInsetsCompat.Type.systemBars())
+        onDispose { controller?.show(androidx.core.view.WindowInsetsCompat.Type.systemBars()) }
+    }
+    val pipPlaying = phoneDevice && uiState.isPlaying
+    DisposableEffect(pipPlaying) {
+        com.nuvio.tv.mobile.MobileMode.pipReady = pipPlaying
+        if (activity != null && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
+            runCatching {
+                activity.setPictureInPictureParams(
+                    android.app.PictureInPictureParams.Builder().setAspectRatio(android.util.Rational(16, 9)).setAutoEnterEnabled(pipPlaying).build()
+                )
+            }
+        }
+        onDispose {
+            com.nuvio.tv.mobile.MobileMode.pipReady = false
+            if (activity != null && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
+                runCatching { activity.setPictureInPictureParams(android.app.PictureInPictureParams.Builder().setAutoEnterEnabled(false).build()) }
+            }
+        }
+    }
+    var inPip by remember { mutableStateOf(false) }
+    DisposableEffect(activity) {
+        val host = activity as? androidx.activity.ComponentActivity
+        val listener = androidx.core.util.Consumer<androidx.core.app.PictureInPictureModeChangedInfo> { inPip = it.isInPictureInPictureMode }
+        host?.addOnPictureInPictureModeChangedListener(listener)
+        onDispose { host?.removeOnPictureInPictureModeChangedListener(listener) }
+    }
+    LaunchedEffect(inPip) { if (inPip && uiState.showControls) viewModel.onEvent(PlayerEvent.OnToggleControls) }
     DisposableEffect(activity, phoneDevice) {
         val previous = activity?.requestedOrientation
         if (activity != null && phoneDevice) activity.requestedOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
@@ -826,7 +860,7 @@ fun PlayerScreen(
             .then(if (transparentLetterbox) Modifier else Modifier.background(Color.Black))
             .focusRequester(containerFocusRequester)
             .focusable(enabled = uiState.error == null)
-            .mobileTap(onClick = { viewModel.onEvent(PlayerEvent.OnToggleControls) }) // Fork: tap shows or hides the controls in the mobile view
+            .mobilePlayerTap(onTap = { viewModel.onEvent(PlayerEvent.OnToggleControls) }, onSkip = { fwd -> viewModel.onEvent(PlayerEvent.OnSeekBy(if (fwd) 10_000L else -10_000L)) }) // Fork: tap shows or hides the controls, double-tap skips 10s on a phone
             .onPreviewKeyEvent { keyEvent ->
                 if (previewKeyHook?.invoke(keyEvent) == true) return@onPreviewKeyEvent true
                 // Consume the confirm KEY_UP that opened the subtitle timing dialog before
@@ -1690,7 +1724,7 @@ fun PlayerScreen(
                 .then(playerControlsDim)
         )
 
-        if (com.nuvio.tv.mobile.rememberIsPhoneDevice() && uiState.showControls) { // Fork: a back button to leave the player on a phone
+        if (com.nuvio.tv.mobile.rememberIsPhoneDevice() && uiState.showControls && !inPip) { // Fork: a back button to leave the player on a phone
             androidx.compose.foundation.layout.Box(
                 Modifier
                     .align(Alignment.TopStart)
