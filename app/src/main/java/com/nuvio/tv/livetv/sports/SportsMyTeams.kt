@@ -239,10 +239,15 @@ internal fun MyTeamsRows(
                     SportsAction("✎  Follow Teams & Leagues", modifier = Modifier.focusRequester(heroReq), onClick = onPick)
                 }
             }
-            if (videoOn) {
+            if (videoOn && !com.nuvio.tv.mobile.MobileMode.scaffoldShown) {
                 Spacer(Modifier.width(16.dp))
                 videoSlot(Modifier.fillMaxHeight().aspectRatio(16f / 9f))
             }
+        }
+        // Fork: on a phone the player sits under the hero card, full width
+        if (videoOn && com.nuvio.tv.mobile.MobileMode.scaffoldShown) {
+            Spacer(Modifier.height(8.dp))
+            videoSlot(Modifier.fillMaxWidth().aspectRatio(16f / 9f))
         }
         Spacer(Modifier.height(6.dp))
         androidx.compose.runtime.CompositionLocalProvider(androidx.compose.foundation.gestures.LocalBringIntoViewSpec provides verticalSpec) {

@@ -734,12 +734,15 @@ private fun SportsHub(
             item(key = CHIP_TABLES) { FilterIcon("🏆", "Tables", effectiveChip == CHIP_TABLES, upTo, withLabel = true) { pickChip(CHIP_TABLES) } }
             // Each league's own channel (NFL Network, NBA TV…).
             item(key = CHIP_NETWORKS) { FilterIcon("📡", stringResource(R.string.iptv_sports_league_networks), effectiveChip == CHIP_NETWORKS, upTo, withLabel = true) { pickChip(CHIP_NETWORKS) } }
-            item(key = "multiview") { FilterIcon("▦", "Multiview", false, upTo, withLabel = true, onClick = onOpenMultiview) }
+            if (!com.nuvio.tv.mobile.MobileMode.scaffoldShown) item(key = "multiview") { // Fork: no multiview on a phone
+ FilterIcon("▦", "Multiview", false, upTo, withLabel = true, onClick = onOpenMultiview) }
             // Sports you follow: My Teams for that sport only.
             if (followedSports.size > 1) {
                 item(key = "sep1") { ChipGap() }
                 items(followedSports, key = { CHIP_SPORT + it.name }) { s -> FilterIcon(s.icon, s.label, effectiveChip == CHIP_SPORT + s.name, upTo) { pickChip(CHIP_SPORT + s.name) } }
             }
+            // Fork: on a phone Follow Teams & Leagues lives in this scrolling bar
+            if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) item(key = "follow_phone") { FilterIcon("✎", stringResource(R.string.iptv_sports_follow_teams), selected = false, withLabel = true) { onPick() } }
         }
     }
     val list: @Composable (Modifier) -> Unit = { m ->
@@ -844,7 +847,7 @@ private fun SportsHub(
                         LiveText(stringResource(R.string.iptv_sports_title), size = 26.sp, weight = FontWeight.Black)
                         Spacer(Modifier.width(14.dp))
                         filters(Modifier.weight(1f))
-                        FilterIcon("✎", stringResource(R.string.iptv_sports_follow_teams), selected = false, withLabel = true) { onPick() }
+                        if (!com.nuvio.tv.mobile.MobileMode.scaffoldShown) FilterIcon("✎", stringResource(R.string.iptv_sports_follow_teams), selected = false, withLabel = true) { onPick() } // Fork
                     }
                 },
                 columnState = rowsState,
@@ -871,7 +874,7 @@ private fun SportsHub(
     }
 
     Box(Modifier.fillMaxSize()) {
-    if (videoOn) {
+    if (videoOn && !com.nuvio.tv.mobile.MobileMode.scaffoldShown) { // Fork: a phone stacks the player instead
         // The same top bar as every Sports page, then the list with the video window beside it.
         // Stops above the hint line at the bottom, so no game sits behind it.
         Column(Modifier.fillMaxSize().padding(start = com.nuvio.tv.mobile.mobileDp(56.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(28.dp, 12.dp), top = 20.dp, bottom = 26.dp)) {
@@ -904,6 +907,7 @@ private fun SportsHub(
             dayBar(Modifier.fillMaxWidth())
             sportBar()
             Spacer(Modifier.height(4.dp))
+            if (videoOn) { videoSlot(Modifier.fillMaxWidth().aspectRatio(16f / 9f)); Spacer(Modifier.height(8.dp)) } // Fork: phone player under the bars
             list(Modifier.weight(1f))
         }
     }

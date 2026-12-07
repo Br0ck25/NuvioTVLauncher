@@ -60,3 +60,11 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `ui/screens/home/ModernHomeHero.kt` | Phone hero: centred logo and meta, bigger logo, no description |
 | `ui/screens/home/ModernHomeContent.kt` | Phone hero is static: first catalog row's first title; full-width centred text; asks for its artwork once |
 | `ui/screens/collection/FolderDetailScreen.kt` | Back arrow over the collection page on a phone (Modern layout) |
+| `livetv/calendar/CalendarScreen.kt` | Phone: centred hero, scrolling tab and filter rows, 3-wide poster grids |
+| `livetv/sports/SportsScreen.kt` | Phone: Follow Teams in the scrolling chip bar, player stacked under the bars, no Multiview chip |
+| `livetv/sports/SportsMyTeams.kt` | Phone: player sits under the hero card at full width |
+| `livetv/sports/SportsPicker.kt` | Phone: stacked header, sports as a chip row, 2-wide team grid, status-bar padding |
+| `livetv/ui/LiveTvGuideScreen.kt` | Phone: logos-only channel column, small header, no preview, 90-minute window |
+| `youtube/YouTubeScreen.kt` | Phone: header is mark + search/settings/account; no clock, bug button or scroll arrows |
+| `music/MusicScreen.kt`, `music/MusicHomeScreen.kt` | Phone: tab pill scrolls beside the buttons; smaller hero record; hero buttons wrap |
+| `mobile/MobileTuning.kt` | New `mobileSp(tv, mobile)` text-size helper |

@@ -265,7 +265,11 @@ private fun LiveTvGuideScreenBody(
         fullscreen = true
     }
     val ui by viewModel.uiState.collectAsStateWithLifecycle()
-    val settings by viewModel.settings.collectAsStateWithLifecycle()
+    val rawSettings by viewModel.settings.collectAsStateWithLifecycle()
+    // Fork: on a phone the guide shows logos only, a small header and no preview, so the shows get the width
+    val settings = if (com.nuvio.tv.mobile.MobileMode.scaffoldShown)
+        rawSettings.copy(showChannelNumbers = false, showChannelNames = false, showChannelLogos = true, showPreview = false, smallHeader = true)
+    else rawSettings
     val user by viewModel.userState.collectAsStateWithLifecycle()
     // Channels being recorded, and until when (for the REC dot on their shows).
     val recordingsList by viewModel.recordings.collectAsStateWithLifecycle()
@@ -5178,7 +5182,7 @@ private fun gdp(v: Float): Dp = (v * LocalGuideScale.current.coerceAtLeast(1f)).
 
 /** How much time the guide shows across: Extra Large shows 1½ hours so short shows' text fits. */
 private fun guideWindowMs(s: LiveTvSettings): Long =
-    if (s.effectiveGuideSize == "XLARGE") 90L * 60L * 1000L else WINDOW_MS
+    if (s.effectiveGuideSize == "XLARGE" || com.nuvio.tv.mobile.MobileMode.scaffoldShown) 90L * 60L * 1000L else WINDOW_MS
 
 /** Minutes the guide can be left alone with a channel playing before it goes full screen. */
 private const val GUIDE_IDLE_FULL_SCREEN_MINUTES = 2
