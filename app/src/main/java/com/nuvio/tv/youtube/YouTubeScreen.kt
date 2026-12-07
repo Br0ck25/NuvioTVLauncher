@@ -247,7 +247,8 @@ fun YouTubeScreen(
     }
     com.nuvio.tv.launcher.OneTubeAutoSignIn( // Fork: signed out, the sign-in card shows straight away
         needed = account.checked && !account.signedIn && !state.signedIn && !state.loading && state.subTitle == null &&
-            account.code == null && (state.tab.needsSignIn || (state.tab == YtTab.HOME && state.isEmpty))
+            account.code == null && (state.tab.needsSignIn || (state.tab == YtTab.HOME && state.isEmpty)),
+        code = account.code, failed = account.error != null
     ) { signInStarted = true; accountViewModel.startSignIn() }
     // The page can open before the account is known; once it turns out you're signed in, load your feed.
     LaunchedEffect(account.checked, account.signedIn) {
@@ -822,7 +823,8 @@ private fun Content(
 
         showAccounts -> AccountsPanel(account, onSelectAccount, onAddAccount, onSignOut)
 
-        state.loading -> Box(Modifier.fillMaxSize(), Alignment.Center) { CircularProgressIndicator(color = YtRed) }
+        state.loading || com.nuvio.tv.launcher.OneTubeAutoSignInState.covering -> // Fork: spinner until the sign-in card
+            Box(Modifier.fillMaxSize(), Alignment.Center) { CircularProgressIndicator(color = YtRed) }
 
         !account.checked && !state.signedIn && state.subTitle == null && (state.tab.needsSignIn || state.tab == YtTab.HOME) ->
             Box(Modifier.fillMaxSize(), Alignment.Center) { CircularProgressIndicator(color = YtRed) }
