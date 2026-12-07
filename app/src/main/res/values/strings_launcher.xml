@@ -197,7 +197,11 @@
 <string name="setup_phone_first_body">Scan the code. Your phone walks you through it, the TV does the rest, and you can sign in to Nuvio right there too.</string>
 <string name="setup_phone_first_tv_instead">Set up on this TV instead</string>
 <string name="setup_phone_signin_heading">Finish on your phone</string>
-<string name="setup_phone_signin_body">Sign in to Nuvio on your phone, or skip it there. This TV goes to Home when you\'re done.</string>
+<string name="setup_phone_signin_body">Your phone has the sign-in open. This TV goes to Home by itself when you\'re done there.</string>
+<string name="setup_phone_signin_title">Almost done</string>
+<string name="setup_phone_signin_points">Sign in to Nuvio to bring your add-ons, library and watch progress with you.\n\nIt\'s optional: skip it now and sign in any time later from Settings.</string>
+<string name="setup_phone_signin_waiting">Waiting for your phone…</string>
+<string name="setup_phone_signin_skip">Skip sign-in</string>
 <string name="setup_phone_signin_tv_instead">Sign in on this TV instead</string>
     
 <string name="setup_flow_welcome_heading">Let\'s set it up</string>
