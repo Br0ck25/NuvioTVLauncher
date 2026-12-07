@@ -2396,7 +2396,6 @@ fun PlayerScreen(
                         if (allowed) viewModel.onEvent(event)
                     },
                     isStyleDisabledByLibass = isAssStyleRestricted,
-                    supportsAssStyleCustomization = supportsAssStyleCustomization,
                     modifier = Modifier
                         // Bottom-right corner, close to the right edge, with a buffer above the bottom edge.
                         .align(Alignment.BottomEnd)
