@@ -342,6 +342,7 @@ internal fun HomeSportsCardBody(
                         },
                         color = if (live) Color(0xFFFF5A5A) else Color.White.copy(alpha = 0.7f),
                         fontSize = 11.sp,
+                        style = androidx.tv.material3.LocalTextStyle.current.copy(shadow = topBarTextStyle().shadow), // reads on bright art, like the clock
                         maxLines = 1,
                         modifier = Modifier.padding(start = 2.dp)
                     )
