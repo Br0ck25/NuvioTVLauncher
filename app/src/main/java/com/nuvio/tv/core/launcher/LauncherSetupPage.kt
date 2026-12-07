@@ -153,9 +153,9 @@ pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-si
 <h1>You're all set</h1>
 <p id="doneMsg"></p>
 <h4>Get the best out of it (optional)</h4>
-<button class="tool run" data-action="optimize-speed" data-out="extramsg"><b>Speed Nuvio up now</b><span>Makes it open faster, mostly on slower boxes. Takes a few minutes; otherwise it happens by itself the next time the TV sleeps.</span></button>
 <button class="tool run" data-action="capability-check" data-out="extramsg"><b>Check what this TV can play</b><span>Takes a moment: screen, HDR, video and audio formats.</span></button>
 <button class="tool run" data-action="speed-test" data-out="extramsg"><b>Test your internet speed</b><span>About 10 seconds. Nuvio then picks streams your connection can play smoothly, without asking later.</span></button>
+<button class="tool run" data-action="optimize-speed" data-out="extramsg"><b>Speed Nuvio up now</b><span>Makes it open faster, mostly on slower boxes. Takes a few minutes, and Nuvio closes on the TV when it's done (press Home to open it). Otherwise it happens by itself the next time the TV sleeps.</span></button>
 <div id="extramsg" class="out"></div>
 <p class="small">You can switch debugging off again on the TV if you like. Leaving it on lets Nuvio stay fast after updates.</p>
 </div>
@@ -179,7 +179,7 @@ pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-si
 </details>
 </div>
 <script>
-var started=false,asked=false,toolRun=false,toolOut='toolmsg',setupDone=false,doneMsg='',signinDone=false,signSince=0,steps=['connect','home','notifications'];
+var started=false,asked=false,toolRun=false,toolAction='',toolOut='toolmsg',setupDone=false,doneMsg='',signinDone=false,signSince=0,steps=['connect','home','notifications'];
 function el(i){return document.getElementById(i)}
 function show(id){['welcome','dev','debug','pair','work','signin','done','fail'].forEach(function(s){el(s).classList.toggle('hide',s!==id)})}
 function post(url,body){return fetch(url,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body||''}).then(function(r){return r.json()})}
@@ -207,8 +207,11 @@ function afterDone(d){
    el('signWait').classList.toggle('hide',!!u||Date.now()-signSince>25000);el('signNone').classList.toggle('hide',!!u||Date.now()-signSince<=25000);
    el('signBtn').classList.toggle('hide',!u);if(u)el('signBtn').href=u;return}}
  show('done');el('doneMsg').textContent=doneMsg}
+function lost(){if(!toolRun)return false;toolRun=false;el(toolOut).textContent=toolAction==='optimize-speed'?
+ 'Done. Nuvio closed on the TV to switch to the faster version: press Home on the remote to open it.':
+ 'Lost the connection to the TV. Make sure Nuvio is open on the TV, then try again.';return true}
 function poll(){fetch('/api/status').then(function(r){return r.json()}).then(render).catch(function(){
- if(setupDone||!started)return;
+ if(lost()||setupDone||!started)return;
  if(document.querySelector('.step.now')){show('done');el('doneMsg').textContent='The TV has finished. Press Home on your remote to open Nuvio.';setupDone=true}})
  .then(function(){setTimeout(poll,1000)})}
 el('signSkip').onclick=function(){signinDone=true;post('/api/skip-signin');show('done');el('doneMsg').textContent=doneMsg};
@@ -219,8 +222,8 @@ el('code').oninput=function(){this.value=this.value.replace(/\D/g,'').slice(0,6)
 el('pairBtn').onclick=function(){var c=el('code').value;if(c.length!==6){el('codeErr').textContent='Enter the 6-digit code.';return}
  show('work');ticks('connect');runSetup(c)};
 document.querySelectorAll('button.run').forEach(function(b){b.onclick=function(){var c=b.getAttribute('data-confirm');if(c&&!confirm(c))return;
- toolOut=b.getAttribute('data-out')||'toolmsg';toolRun=true;el(toolOut).style.display='block';el(toolOut).textContent='Working…';
- post('/api/run','action='+encodeURIComponent(b.getAttribute('data-action'))).then(function(d){if(d.state==='failed'){toolRun=false;el(toolOut).textContent=d.message}})}});
+ toolOut=b.getAttribute('data-out')||'toolmsg';toolAction=b.getAttribute('data-action');toolRun=true;el(toolOut).style.display='block';el(toolOut).textContent='Working…';
+ post('/api/run','action='+encodeURIComponent(b.getAttribute('data-action'))).then(function(d){if(d.state==='failed'){toolRun=false;el(toolOut).textContent=d.message}},lost)}});
 function copyCmd(btn){var t=btn.parentNode.querySelector('pre').innerText;
 var done=function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},1500)};
 if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,function(){fb(t,done)})}else{fb(t,done)}}

@@ -107,7 +107,8 @@ internal class PhonePairingSession(
     fun runAction(action: DeviceAction): Boolean {
         if (!begin()) return false
         scope.launch {
-            val result = guarded { setup.run(action, null) }
+            // Compiling takes minutes on a slow box, longer than the debugging prompt's limit.
+            val result = guarded(if (action == DeviceAction.OPTIMIZE_SPEED) COMPILE_TIMEOUT_MS else RUN_TIMEOUT_MS) { setup.run(action, null) }
             mutableState.value = result.fold(
                 onSuccess = { State.Done(it, tool = true) },
                 onFailure = { State.Failed(friendlyError(it), tool = true) }
@@ -155,9 +156,9 @@ internal class PhonePairingSession(
     }
 
     /** Never leaves the session stuck: a hung connection becomes a failure after a timeout. */
-    private suspend fun <T> guarded(block: suspend () -> Result<T>): Result<T> =
+    private suspend fun <T> guarded(timeoutMs: Long = RUN_TIMEOUT_MS, block: suspend () -> Result<T>): Result<T> =
         try {
-            withTimeout(RUN_TIMEOUT_MS) { block() }
+            withTimeout(timeoutMs) { block() }
         } catch (e: kotlinx.coroutines.TimeoutCancellationException) {
             Result.failure(IllegalStateException("The TV didn't answer in time. Check that debugging is still on, then try again.", e))
         } catch (e: kotlinx.coroutines.CancellationException) {
@@ -276,6 +277,8 @@ internal class PhonePairingSession(
         const val MAX_ATTEMPTS = 10
         /** Long enough for network debugging's "Allow debugging?" prompt to be answered on the remote. */
         const val RUN_TIMEOUT_MS = 120_000L
+        /** As long as the compile at standby gets (LauncherIdleCompile). */
+        const val COMPILE_TIMEOUT_MS = 5 * 60_000L
         const val STALE_MS = 150_000L
         /** How long the phone can still read the result after the TV's dialog has closed. */
         const val RESULT_GRACE_MS = 8_000L

@@ -155,12 +155,13 @@ internal object PhoneSetupChecks {
         val r = com.nuvio.tv.core.player.DeviceCapabilities.detect(context, null)
         val hw = r.videoCodecs.filter { it.supported && it.hardware }.map { it.label }
         return buildList {
-            add("Screen: ${r.displaySize}, ${r.displayRefreshRate}")
+            add("Screen: ${r.displaySize}" + r.displayRefreshRate.takeIf { it != "Unknown" }?.let { ", $it" }.orEmpty())
             add("HDR: " + r.hdrTypes.ifEmpty { listOf("none") }.joinToString(", "))
             add("Video: " + r.supportedVideoLabels.joinToString(", ") + if (hw.isNotEmpty()) " (hardware: ${hw.joinToString(", ")})" else "")
             add("Audio: " + r.supportedAudioLabels.joinToString(", "))
             if (r.passthroughLabels.isNotEmpty()) add("Passes to your speakers: " + r.passthroughLabels.joinToString(", "))
-            add("Frame rate matching: " + if (r.frameRateSwitching) "supported" else "not supported")
+            // Display modes need the TV's screen (an activity), which this check runs without.
+            if (r.displayModesKnown) add("Frame rate matching: " + if (r.frameRateSwitching) "supported" else "not supported")
             add("")
             add("The full report and suggested settings are on the TV under Settings → Playback → Device Capabilities.")
         }.joinToString("\n")
