@@ -100,7 +100,9 @@ fun MobileScaffold(
     }
     Column(Modifier.fillMaxSize()) {
         // Search draws its field at the very top; keep it below the status bar (Home draws behind it on purpose).
-        val insets = if (currentRoute == com.nuvio.tv.ui.navigation.Screen.Search.route) Modifier.statusBarsPadding() else Modifier
+        val baseRoute = currentRoute?.substringBefore('?')
+        val padTop = currentRoute == com.nuvio.tv.ui.navigation.Screen.Search.route || (baseRoute != null && (baseRoute in routesNeedingBack || baseRoute in routesBelowStatusBar))
+        val insets = if (padTop) Modifier.statusBarsPadding() else Modifier
         Box(Modifier.weight(1f).fillMaxWidth().then(insets)) {
             NuvioNavHost(
                 navController = navController,
@@ -111,7 +113,7 @@ fun MobileScaffold(
             GlobalStatsOverlay()
             if (currentRoute != null && currentRoute.substringBefore('?') in routesNeedingBack) {
                 Box(
-                    Modifier.align(Alignment.TopStart).statusBarsPadding().padding(8.dp).size(44.dp).clip(androidx.compose.foundation.shape.CircleShape)
+                    Modifier.align(Alignment.TopStart).then(if (padTop) Modifier else Modifier.statusBarsPadding()).padding(8.dp).size(44.dp).clip(androidx.compose.foundation.shape.CircleShape)
                         .background(Color.Black.copy(alpha = 0.55f))
                         .clickable(role = Role.Button) { navController.popBackStack() },
                     contentAlignment = Alignment.Center,
@@ -247,3 +249,6 @@ private val routesNeedingBack = setOf(
     "layout_settings", "account", "manage_profiles", "auth_sign_in", "auth_qr_sign_in", "sync_code_generate",
     "sync_code_claim", "collections", "collection_editor", "trakt", "watch_party", "on_demand",
 )
+
+/** Pages whose TV layout starts at the very top of the screen; the phone keeps them below the status bar. */
+private val routesBelowStatusBar = setOf("live_tv", "music", "youtube", "sports", "live_tv_settings")

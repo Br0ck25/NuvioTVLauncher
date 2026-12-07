@@ -84,3 +84,4 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `ui/screens/collection/FolderDetailScreen.kt` | Phone: a folder row's ">" opens that row's items as a grid (`MobileFolderSeeAll`) |
 | `ui/screens/account/AuthQrSignInScreen.kt` | Phone: email and password form, stacked and scrollable, instead of the QR code |
 | `mobile/MobileScaffold.kt` | Phone: floating back button on menu pages with none of their own; Live TV is the sixth bar icon |
+| `mobile/MobileScaffold.kt` | Phone: menu pages (Live TV, Music, OneTube, Sports, About, ...) sit below the status bar |
