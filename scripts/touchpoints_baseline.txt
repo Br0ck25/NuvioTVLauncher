@@ -62,8 +62,8 @@
 2 app/src/main/java/com/nuvio/tv/ui/navigation/Screen.kt
 15 app/src/main/java/com/nuvio/tv/ui/screens/addon/CatalogOrderViewModel.kt
 2 app/src/main/java/com/nuvio/tv/ui/screens/collection/FolderDetailViewModel.kt
-44 app/src/main/java/com/nuvio/tv/ui/screens/home/ClassicHomeContent.kt
-40 app/src/main/java/com/nuvio/tv/ui/screens/home/GridHomeContent.kt
+53 app/src/main/java/com/nuvio/tv/ui/screens/home/ClassicHomeContent.kt
+46 app/src/main/java/com/nuvio/tv/ui/screens/home/GridHomeContent.kt
 5 app/src/main/java/com/nuvio/tv/ui/screens/home/HeroBackdropState.kt
 20 app/src/main/java/com/nuvio/tv/ui/screens/home/HomeScreen.kt
 7 app/src/main/java/com/nuvio/tv/ui/screens/home/HomeUiState.kt
@@ -71,7 +71,7 @@
 5 app/src/main/java/com/nuvio/tv/ui/screens/home/HomeViewModelCatalogPipeline.kt
 8 app/src/main/java/com/nuvio/tv/ui/screens/home/HomeViewModelCatalogUtils.kt
 2 app/src/main/java/com/nuvio/tv/ui/screens/home/HomeViewModelPresentationPipeline.kt
-26 app/src/main/java/com/nuvio/tv/ui/screens/home/ModernHomeContent.kt
+45 app/src/main/java/com/nuvio/tv/ui/screens/home/ModernHomeContent.kt
 3 app/src/main/java/com/nuvio/tv/ui/screens/home/ModernHomeModels.kt
 26 app/src/main/java/com/nuvio/tv/ui/screens/home/ModernHomePresentation.kt
 19 app/src/main/java/com/nuvio/tv/ui/screens/home/ModernHomeRows.kt
