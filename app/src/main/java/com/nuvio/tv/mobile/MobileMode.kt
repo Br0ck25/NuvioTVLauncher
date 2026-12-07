@@ -27,3 +27,7 @@ object MobileMode {
 /** [MobileMode.isMobileView] for the current composition; follows a rotation (the Activity handles the change itself). */
 @Composable
 fun rememberIsMobileView(): Boolean = LocalConfiguration.current.orientation == Configuration.ORIENTATION_PORTRAIT
+
+/** The device is a phone (small screen), whichever way it is held; the player runs in landscape on one and still needs touch. */
+@Composable
+fun rememberIsPhoneDevice(): Boolean = LocalConfiguration.current.smallestScreenWidthDp < 600

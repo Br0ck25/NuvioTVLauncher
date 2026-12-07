@@ -685,6 +685,15 @@ fun PlayerScreen(
             viewModel.attachHostActivity(null)
         }
     }
+    // Fork: a phone plays in landscape, and goes back to however it was held when the player closes
+    val phoneDevice = com.nuvio.tv.mobile.rememberIsPhoneDevice()
+    DisposableEffect(activity, phoneDevice) {
+        val previous = activity?.requestedOrientation
+        if (activity != null && phoneDevice) activity.requestedOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+        onDispose {
+            if (activity != null && phoneDevice && previous != null) activity.requestedOrientation = previous
+        }
+    }
     LaunchedEffect(uiState.frameRateMatchingMode) {
         if (activity != null &&
             uiState.frameRateMatchingMode == com.nuvio.tv.data.local.FrameRateMatchingMode.OFF
@@ -1681,7 +1690,7 @@ fun PlayerScreen(
                 .then(playerControlsDim)
         )
 
-        if (com.nuvio.tv.mobile.rememberIsMobileView() && uiState.showControls) { // Fork: a back button to leave the player on a phone
+        if (com.nuvio.tv.mobile.rememberIsPhoneDevice() && uiState.showControls) { // Fork: a back button to leave the player on a phone
             androidx.compose.foundation.layout.Box(
                 Modifier
                     .align(Alignment.TopStart)
@@ -4294,7 +4303,7 @@ private fun ProgressBar(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(com.nuvio.tv.mobile.mobileSeekHeight(NuvioTheme.spacing.md)) // Fork: taller touch area in the mobile view
+            .height(if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) 36.dp else NuvioTheme.spacing.md) // Fork: taller touch area in the mobile view
             .mobileSeek(currentPosition, duration, onSeekPreview, onSeekCommit) // Fork: tap or drag to seek in the mobile view
             .then(
                 if (focusRequester != null) Modifier.focusRequester(focusRequester)

@@ -33,7 +33,7 @@ fun mobileHomeRowsFraction(tv: Float): Float = if (rememberIsMobileView()) 0.36f
  */
 @Composable
 fun Modifier.mobileTap(onClick: () -> Unit, onLongPress: (() -> Unit)? = null): Modifier {
-    if (!rememberIsMobileView()) return this
+    if (!rememberIsPhoneDevice()) return this
     val latest = androidx.compose.runtime.rememberUpdatedState(onClick)
     val latestLong = androidx.compose.runtime.rememberUpdatedState(onLongPress)
     return pointerInput(Unit) {
@@ -72,7 +72,7 @@ fun Modifier.mobileSeek(
     onSeekPreview: (Long) -> Unit,
     onSeekCommit: () -> Unit,
 ): Modifier {
-    if (!rememberIsMobileView() || duration <= 0) return this
+    if (!rememberIsPhoneDevice() || duration <= 0) return this
     val position by androidx.compose.runtime.rememberUpdatedState(currentPosition)
     val total by androidx.compose.runtime.rememberUpdatedState(duration)
     val preview by androidx.compose.runtime.rememberUpdatedState(onSeekPreview)
