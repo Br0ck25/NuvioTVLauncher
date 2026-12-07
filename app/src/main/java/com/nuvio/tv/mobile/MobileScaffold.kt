@@ -252,11 +252,11 @@ private fun Modifier.androidx_verticalScroll(): Modifier =
 
 /** Pages pushed from a menu that have no back button of their own; the phone floats one over their top-left corner. */
 private val routesNeedingBack = setOf(
-    "live_tv_settings", "recordings", "calendar", "tmdb_settings", "theme_settings", "playback_settings", "about",
+    "live_tv_settings", "recordings", "tmdb_settings", "theme_settings", "playback_settings", "about",
     "supporters_contributors", "licenses_attributions", "addon_manager", "catalog_order", "plugins", "layout_selection",
     "layout_settings", "account", "manage_profiles", "auth_sign_in", "auth_qr_sign_in", "sync_code_generate",
     "sync_code_claim", "collections", "collection_editor", "trakt", "watch_party", "on_demand",
 )
 
 /** Pages whose TV layout starts at the very top of the screen; the phone keeps them below the status bar. */
-private val routesBelowStatusBar = setOf("live_tv", "music", "youtube", "sports", "live_tv_settings")
+private val routesBelowStatusBar = setOf("live_tv", "music", "youtube", "sports", "live_tv_settings", "calendar")
