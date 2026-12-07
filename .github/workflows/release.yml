@@ -238,6 +238,15 @@ jobs:
       - name: APK size guard
         run: bash scripts/check-apk-size.sh out/*.apk
 
+      # Kept for a week, so a failed publish does not throw away a 40 minute build (the APKs can be attached by hand).
+      - name: Keep the APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-apks-${{ inputs.version }}
+          path: out/*.apk
+          retention-days: 7
+          if-no-files-found: error
+
       - name: Publish the release
         uses: softprops/action-gh-release@v2
         with:
