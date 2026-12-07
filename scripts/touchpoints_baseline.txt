@@ -60,6 +60,7 @@
 2 app/src/main/java/com/nuvio/tv/ui/components/CollectionRowSection.kt
 28 app/src/main/java/com/nuvio/tv/ui/navigation/NuvioNavHost.kt
 2 app/src/main/java/com/nuvio/tv/ui/navigation/Screen.kt
+2 app/src/main/java/com/nuvio/tv/ui/screens/account/AuthQrSignInScreen.kt
 15 app/src/main/java/com/nuvio/tv/ui/screens/addon/CatalogOrderViewModel.kt
 2 app/src/main/java/com/nuvio/tv/ui/screens/collection/FolderDetailViewModel.kt
 53 app/src/main/java/com/nuvio/tv/ui/screens/home/ClassicHomeContent.kt
