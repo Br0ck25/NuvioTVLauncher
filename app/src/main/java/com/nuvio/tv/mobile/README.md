@@ -89,3 +89,4 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `AndroidManifest.xml`, `MainActivity.kt`, `ui/screens/player/PlayerScreen.kt` | Phone: player is full screen, double-tap skips 10s, home button shrinks it to picture-in-picture (`MobileMode.pipReady`) |
 | `livetv/ui/LiveTvGuideScreen.kt`, `livetv/ui/LiveTvPlayerScreen.kt` | Phone: Live TV and Sports full screen plays in landscape; swipe up or down changes channel (`mobileSwipeVertical`) |
 | `ModernSidebarBlurPanel.kt` | Phone: finger tap on the side menu's items (landscape) |
+| `livetv/ui/LiveTvPlayerScreen.kt` | Phone: back button (sends a Back key) and tap the picture to show or hide the bar |

@@ -3,6 +3,8 @@ package com.nuvio.tv.mobile
 import android.content.Context
 import android.content.res.Configuration
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalConfiguration
 
 /**
@@ -12,6 +14,9 @@ import androidx.compose.ui.platform.LocalConfiguration
  * Hooks into other files are listed in README.md.
  */
 object MobileMode {
+    /** Set while a phone plays full screen in landscape: the phone layout stays (turning the screen must not swap the whole layout and lose the player). */
+    var hold by androidx.compose.runtime.mutableStateOf(false)
+
     /** True while the mobile scaffold is on screen. Code outside Compose asks this (a context can lag a rotation). */
     @Volatile
     var scaffoldShown: Boolean = false
@@ -25,12 +30,12 @@ object MobileMode {
     var switchProfile: (() -> Unit)? = null
 
     /** The screen is taller than it is wide: show the mobile view. */
-    fun isMobileView(c: Context): Boolean = c.resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT
+    fun isMobileView(c: Context): Boolean = hold || c.resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT
 }
 
 /** [MobileMode.isMobileView] for the current composition; follows a rotation (the Activity handles the change itself). */
 @Composable
-fun rememberIsMobileView(): Boolean = LocalConfiguration.current.orientation == Configuration.ORIENTATION_PORTRAIT
+fun rememberIsMobileView(): Boolean = MobileMode.hold || LocalConfiguration.current.orientation == Configuration.ORIENTATION_PORTRAIT
 
 /** The device is a phone (small screen), whichever way it is held; the player runs in landscape on one and still needs touch. */
 @Composable

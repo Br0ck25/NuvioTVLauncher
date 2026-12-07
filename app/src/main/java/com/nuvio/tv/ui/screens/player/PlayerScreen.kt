@@ -690,12 +690,7 @@ fun PlayerScreen(
     // Fork: a phone plays in landscape, and goes back to however it was held when the player closes
     val phoneDevice = com.nuvio.tv.mobile.rememberIsPhoneDevice()
     // Fork: full screen on a phone (no status or navigation bar), and a picture-in-picture window when the app is left
-    DisposableEffect(activity, phoneDevice) {
-        val controller = if (activity != null && phoneDevice) androidx.core.view.WindowCompat.getInsetsController(activity.window, activity.window.decorView) else null
-        controller?.systemBarsBehavior = androidx.core.view.WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
-        controller?.hide(androidx.core.view.WindowInsetsCompat.Type.systemBars())
-        onDispose { controller?.show(androidx.core.view.WindowInsetsCompat.Type.systemBars()) }
-    }
+    com.nuvio.tv.mobile.MobileFullscreenLandscape()
     val pipPlaying = phoneDevice && uiState.isPlaying
     DisposableEffect(pipPlaying) {
         com.nuvio.tv.mobile.MobileMode.pipReady = pipPlaying
@@ -721,13 +716,6 @@ fun PlayerScreen(
         onDispose { host?.removeOnPictureInPictureModeChangedListener(listener) }
     }
     LaunchedEffect(inPip) { if (inPip && uiState.showControls) viewModel.onEvent(PlayerEvent.OnToggleControls) }
-    DisposableEffect(activity, phoneDevice) {
-        val previous = activity?.requestedOrientation
-        if (activity != null && phoneDevice) activity.requestedOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
-        onDispose {
-            if (activity != null && phoneDevice && previous != null) activity.requestedOrientation = previous
-        }
-    }
     LaunchedEffect(uiState.frameRateMatchingMode) {
         if (activity != null &&
             uiState.frameRateMatchingMode == com.nuvio.tv.data.local.FrameRateMatchingMode.OFF

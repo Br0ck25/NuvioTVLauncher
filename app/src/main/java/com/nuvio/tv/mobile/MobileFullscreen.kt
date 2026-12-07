@@ -19,12 +19,14 @@ fun MobileFullscreenLandscape(active: Boolean = true) {
     DisposableEffect(activity, phone, active) {
         if (activity == null || !phone || !active) return@DisposableEffect onDispose {}
         val previous = activity.requestedOrientation
+        MobileMode.hold = true
         activity.requestedOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
         val controller = WindowCompat.getInsetsController(activity.window, activity.window.decorView)
         controller.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
         controller.hide(WindowInsetsCompat.Type.systemBars())
         onDispose {
             controller.show(WindowInsetsCompat.Type.systemBars())
+            MobileMode.hold = false
             activity.requestedOrientation = previous
         }
     }

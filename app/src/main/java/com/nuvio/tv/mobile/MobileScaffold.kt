@@ -23,6 +23,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -101,7 +102,8 @@ fun MobileScaffold(
     Column(Modifier.fillMaxSize()) {
         // Search draws its field at the very top; keep it below the status bar (Home draws behind it on purpose).
         val baseRoute = currentRoute?.substringBefore('?')
-        val padTop = currentRoute == com.nuvio.tv.ui.navigation.Screen.Search.route || (baseRoute != null && (baseRoute in routesNeedingBack || baseRoute in routesBelowStatusBar))
+        val liveFullNow by com.nuvio.tv.livetv.ui.LiveTvFullscreen.active.collectAsState()
+        val padTop = !liveFullNow && (currentRoute == com.nuvio.tv.ui.navigation.Screen.Search.route || (baseRoute != null && (baseRoute in routesNeedingBack || baseRoute in routesBelowStatusBar)))
         val insets = if (padTop) Modifier.statusBarsPadding() else Modifier
         Box(Modifier.weight(1f).fillMaxWidth().then(insets)) {
             NuvioNavHost(
@@ -120,7 +122,8 @@ fun MobileScaffold(
                 ) { Icon(androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color.White) }
             }
         }
-        if (currentRoute in rootRoutes) {
+        val liveFull by com.nuvio.tv.livetv.ui.LiveTvFullscreen.active.collectAsState()
+        if (currentRoute in rootRoutes && !liveFull) {
             Row(
                 Modifier
                     .fillMaxWidth()
