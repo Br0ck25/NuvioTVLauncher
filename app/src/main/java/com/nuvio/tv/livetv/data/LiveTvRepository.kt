@@ -4528,10 +4528,10 @@ class LiveTvRepository @Inject constructor(
                 if (line.isEmpty() || line[0] == '#') continue
                 val link = line.substringBefore('|')
                 when {
-                    Regex("""/live/""", RegexOption.IGNORE_CASE).containsMatchIn(link) -> live++
-                    Regex("""/(movie|movies)/""", RegexOption.IGNORE_CASE).containsMatchIn(link) -> movie++
-                    Regex("""/series/""", RegexOption.IGNORE_CASE).containsMatchIn(link) -> series++
-                    Regex("""\.(mp4|mkv|avi|mov|wmv|m4v|webm|flv)(\?|$)""", RegexOption.IGNORE_CASE).containsMatchIn(link) -> byEnding++
+                    com.nuvio.tv.launcher.LinkShapes.LIVE.containsMatchIn(link) -> live++ // Launcher: regexes built once, not per line
+                    com.nuvio.tv.launcher.LinkShapes.MOVIE.containsMatchIn(link) -> movie++
+                    com.nuvio.tv.launcher.LinkShapes.SERIES.containsMatchIn(link) -> series++
+                    com.nuvio.tv.launcher.LinkShapes.VIDEO_FILE.containsMatchIn(link) -> byEnding++
                     else -> {
                         other++
                         val path = link.substringAfter("://", link).substringBefore('?')

@@ -2,7 +2,7 @@
 
 How to add code without growing this list: see `LAUNCHER_RULES.md`.
 
-This branch is the Nuvio One release in `NUVIO_ONE_BASE` (now `1.2.0-beta.4.7`, commit `c80b09ee5`)
+This branch is the Nuvio One release in `NUVIO_ONE_BASE` (now `1.2.0-beta.5`, commit `9804bf57a`)
 plus the launcher layer. The edits listed below are the only changes to Nuvio One's files.
 
 To check whether a bug is ours or Nuvio One's, build that tag. If the bug is there, it is theirs.
@@ -63,6 +63,8 @@ To check whether a bug is ours or Nuvio One's, build that tag. If the bug is the
 | `livetv/data/BackgroundWork.kt` | `awaitIdle()` first waits for `LauncherInFront.await()`: Live TV's keep-up-to-date work (Home rows' 30 s refresh, guide clean-up, On Demand imports) also waits while another app is in front, not just Nuvio's own player (`Fork:`) |
 | `AndroidTvChannelSyncService.kt`, `livetv/home/LiveTvLauncherRows.kt` | Early return on `LauncherHomeChannels.publish()` (false) in `start()`, `onForegroundChanged()` and `doRefresh()`: no rows for the TV's own Home screen. Their receivers, job and provider are removed in `app/src/launcher/AndroidManifest.xml` (`Fork:`) |
 | `ui/screens/settings/SportsSettingsContent.kt` | One `WatchedGameAlertsSetting()` call under Score Delay (Watching): the "No Score Alerts for the Game You're Watching" switch. The switch and the alert logic are in `core/launcher/LauncherWatchedGameAlerts.kt` (`Fork:`) |
+| `MainActivity.kt` (screensaver wiring), `HomeScreen.kt`, `PosterOptionsDialog.kt`, `MetaDetailsScreen.kt` (Rate) | Nuvio One fixes until upstream has them, in `launcher/LauncherNuvioFixes.kt`: `rememberMusicActive()` instead of reading Music's whole state, which ticks with the play position and redrew the app's frame several times a second; `&& rememberCurioOn()` on the three Curio Rate buttons, which showed with Curio switched off (`Launcher:`) |
+| `data/local/BadStreamLinks.kt`, `livetv/data/LiveTvRepository.kt` (`linkShapeSummary`), `core/network/LineSpeedTest.kt`, `core/player/PlaybackLinkCheck.kt` | Speed fixes until upstream has them: bad-link keys hexed with `lowerHex` (same text, no `String.format` per byte, on every stream of every sort); the playlist link counts use `LinkShapes`' regexes built once, not four per line at every start; the speed test opens 20 downloads at once, not 60; no stack trace taken on every playback start (`Launcher:`) |
 
 ## Our sign-in code (kept as on `dev`)
 

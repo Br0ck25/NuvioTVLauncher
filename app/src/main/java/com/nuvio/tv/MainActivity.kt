@@ -1586,8 +1586,7 @@ open class MainActivity : ComponentActivity() {
                             LaunchedEffect(liveTvPlaying) { ambientIdleController.onInteraction() }
                             val isTrailerPlaying by trailerPlayerPool.isTrailerPlaying.collectAsState()
                             // Music playing in the background keeps the screensaver off, like a video does.
-                            val musicState by com.nuvio.tv.music.MusicPlayer.state.collectAsState()
-                            val musicActive = musicState.isPlaying || musicState.isBuffering
+                            val musicActive = com.nuvio.tv.launcher.rememberMusicActive() // Launcher: not the whole state, which ticks with the play position
                             LaunchedEffect(isTrailerPlaying) {
                                 if (!isTrailerPlaying) ambientIdleController.onInteraction()
                             }

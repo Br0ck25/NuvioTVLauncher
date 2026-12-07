@@ -571,7 +571,7 @@ fun HomeScreen(
                 }
                 posterOptionsTarget = null
             },
-            showRate = rateKey != null && curioStore != null,
+            showRate = rateKey != null && curioStore != null && com.nuvio.tv.launcher.rememberCurioOn(), // Launcher: not with Curio off
             // Rating keeps the menu open, so Rate shows the rating that was chosen, as on the Curio page.
             currentRating = rateKey?.let { curioRatingOf(reactionsNow, it) },
             onRate = { reaction ->
