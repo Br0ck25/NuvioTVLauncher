@@ -113,5 +113,7 @@ These are left out of every APK on purpose. The trims are in `app/launcher.gradl
 | x86 / x86_64 native libraries | `launcher.gradle` excludes them and rewrites Nuvio One's `lib/*/` pick-firsts per ARM ABI (a pick-first beats an exclude) | A new library with its own `lib/*/` rule: add it to the per-ABI rewrite |
 | VLC (`libvlc.so`, `libvlcjni.so`) | Excluded in `launcher.gradle`; `LauncherVlc` hides the option. `-PincludeVlc=true` restores it | Check Nuvio One didn't rename the libraries |
 | Audio sync speech engine (sherpa-onnx, ONNX Runtime) | Nuvio One's AAR is dropped in `launcher.gradle`; `SherpaRuntime` downloads the libraries with the speech model | **If Nuvio One bumps `sherpaOnnxVersion`:** update `SherpaRuntime` (version, offsets, sizes, SHA-256) and the vendored API in `com/k2fsa/sherpa/onnx` to match |
+| Usenet engine (`libnuvio_usenet.so`, about 9 MB) | Excluded in `launcher.gradle`, and its download/build tasks skipped, while `app/src/main/java/com/nuvio/tv/core/usenet` doesn't exist: Nuvio One 1.2.0-beta.5 packages it with nothing in the app starting it | Turns itself off when Nuvio One adds the package: check the feature works, then remove the exclude |
+| Library translations for languages the app has none of | `launcher.gradle` keeps `resourceConfigurations` to the app's own `values-xx` folders and English (worked out from the folders, so a new Nuvio One language is kept) | Nothing to do |
 
 Add new size trims to `launcher.gradle` and to the guard's pattern, not to `build.gradle.kts`.

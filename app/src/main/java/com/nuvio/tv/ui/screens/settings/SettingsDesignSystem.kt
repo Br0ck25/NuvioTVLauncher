@@ -840,7 +840,9 @@ internal fun SettingsActionRow(
     leadingIcon: ImageVector? = null,
     @RawRes leadingRawIconRes: Int? = null,
     leadingArtworkSize: Dp = NuvioTheme.spacing.xl,
-    valueColor: Color = NuvioTheme.colors.TextSecondary
+    valueColor: Color = NuvioTheme.colors.TextSecondary,
+    /** A logo kept as a normal drawable (a PNG or vector), for artwork that is not an SVG. */
+    @androidx.annotation.DrawableRes leadingDrawableRes: Int? = null
 ) {
     val contentAlpha = if (enabled) 1f else 0.4f
     var isFocused by remember { mutableStateOf(false) }
@@ -874,7 +876,17 @@ internal fun SettingsActionRow(
                 .padding(horizontal = 18.dp, vertical = NuvioTheme.spacing.md),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            if (leadingRawIconRes != null) {
+            if (leadingDrawableRes != null) {
+                Image(
+                    painter = androidx.compose.ui.res.painterResource(leadingDrawableRes),
+                    contentDescription = null,
+                    modifier = Modifier
+                        .size(leadingArtworkSize)
+                        .alpha(contentAlpha),
+                    contentScale = ContentScale.Fit
+                )
+                Spacer(modifier = Modifier.width(NuvioTheme.spacing.lg))
+            } else if (leadingRawIconRes != null) {
                 Image(
                     painter = rememberRawSvgPainter(leadingRawIconRes, leadingArtworkSize),
                     contentDescription = null,

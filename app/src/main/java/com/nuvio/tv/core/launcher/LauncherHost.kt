@@ -85,6 +85,7 @@ class LauncherHost(
     /** A first launch from the Home button counts as the first press (a restore does not); the Home role is re-read. */
     fun onCreate(savedInstanceState: Bundle?, intent: Intent?) {
         LauncherInFront.observe(activity)
+        LauncherWatchedGameAlerts.start(activity)
         if (savedInstanceState == null) {
             captureHomeRequestIntent(intent, fromNewIntent = false)
             captureAppsRequest(intent)
@@ -241,10 +242,10 @@ class LauncherHost(
             ButtonAction.OpenSearch -> { openMappedRoute(Screen.Search.route); true }
             ButtonAction.OpenLibrary -> { openMappedRoute(Screen.Library.route); true }
             ButtonAction.OpenSettings -> { openMappedRoute(Screen.Settings.route); true }
-            // "Open Apps": the installed apps in the gear panel, over Home. "Open App Drawer": the Apps page.
             ButtonAction.OpenApps -> {
+                // "Go to Apps Row": Home, scrolled to its Apps row with the first app focused.
+                com.nuvio.tv.ui.screens.home.AppsRowJump.request()
                 openMappedRoute(Screen.Home.route)
-                GearPanelRequest.openApps()
                 true
             }
             ButtonAction.OpenAppDrawer -> {

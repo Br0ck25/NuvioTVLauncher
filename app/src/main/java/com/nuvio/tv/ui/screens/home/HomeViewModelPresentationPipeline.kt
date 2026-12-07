@@ -212,6 +212,15 @@ internal fun HomeViewModel.observeLayoutPreferencesPipeline() {
                     prefs.posterLabelsEnabled
                 }
                 val previousState = _uiState.value
+                upcomingRowShown = prefs.upcomingRowEnabled
+                // Turning the Upcoming row on or off moves its items to the right list straight away (issue 65).
+                val resplit = if (previousState.upcomingRowEnabled != prefs.upcomingRowEnabled) {
+                    val mode = layoutPreferenceDataStore.continueWatchingSortMode.first()
+                    val all = previousState.continueWatchingItems + previousState.upcomingItems
+                    splitUpcomingItems(sortContinueWatchingItems(all, mode), mode, prefs.upcomingRowEnabled)
+                } else {
+                    null
+                }
                 val heroKeysChanged = currentHeroCatalogKeys != prefs.heroCatalogKeys
                 val shouldRefreshCatalogPresentation =
                     heroKeysChanged ||
@@ -258,7 +267,9 @@ internal fun HomeViewModel.observeLayoutPreferencesPipeline() {
                         posterCardWidthDp = prefs.posterCardWidthDp,
                         posterCardHeightDp = prefs.posterCardHeightDp,
                         posterCardCornerRadiusDp = prefs.posterCardCornerRadiusDp,
-                        upcomingRowEnabled = prefs.upcomingRowEnabled
+                        upcomingRowEnabled = prefs.upcomingRowEnabled,
+                        continueWatchingItems = resplit?.first ?: it.continueWatchingItems,
+                        upcomingItems = resplit?.second ?: it.upcomingItems,
                     )
                 }
                 if (shouldRefreshCatalogPresentation) {

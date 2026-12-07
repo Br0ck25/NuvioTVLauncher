@@ -95,6 +95,8 @@ data class PlayerUiState(
     val showPlaybackInfo: Boolean = false,
     /** Control-row buttons turned off in Playback settings. */
     val hiddenPlayerControls: Set<PlayerControlButton> = PlayerControlButton.defaultHidden,
+    /** Order of the movable control-row buttons, set in Playback > Player Interface. */
+    val playerControlOrder: List<PlayerControlButton> = PlayerControlButton.defaultOrder,
     /** Experimental seek-bar thumbnails, off unless the viewer turns them on. */
     val seekPreviewEnabled: Boolean = false,
     val playbackIssueReportsEnabled: Boolean = false,
@@ -140,6 +142,8 @@ data class PlayerUiState(
     val youTubePanelStartWithRecommendations: Boolean = false,
     /** The panel was opened by the player's Comments button. */
     val youTubePanelStartWithComments: Boolean = false,
+    /** The panel was opened by the player's Save to playlist button. */
+    val youTubePanelStartWithPlaylists: Boolean = false,
     /** 0 = video full screen, 1 = recommendations fill the screen and the video is scrolled away. */
     val youTubeScrollFraction: Float = 0f,
     /** The chosen video height; 0 is automatic. */
@@ -204,6 +208,8 @@ data class PlayerUiState(
     val partyBehind: Boolean = false,
     val partyBehindMs: Long? = null,
     // Stream sources side panel (for switching streams during playback)
+    /** The link that is playing stopped like a placeholder: the card offers the next best source. */
+    val deadLinkCardVisible: Boolean = false,
     val showSourcesPanel: Boolean = false,
     val isLoadingSourceStreams: Boolean = false,
     val sourceStreamsError: String? = null,
@@ -216,6 +222,8 @@ data class PlayerUiState(
     val showAddonLogo: Boolean = true,
     val streamBadgePlacement: StreamBadgePlacement = StreamBadgePlacement.BOTTOM,
     val playerBadgeFilters: List<CompiledStreamBadgeFilter> = emptyList(),
+    /** "Show in player" is on: built-in badges show, and the user's pack replaces them when it matches. */
+    val showPlayerBadges: Boolean = false,
     val error: String? = null,
     val showSwitchToMpvErrorAction: Boolean = false,
     val playbackIssueReportStatus: PlaybackIssueReportStatus = PlaybackIssueReportStatus.Idle,
@@ -407,9 +415,9 @@ sealed class PlayerEvent {
     data object OnToggleControls : PlayerEvent()
     data object OnShowAudioOverlay : PlayerEvent()
     data object OnShowQualityOverlay : PlayerEvent()
-    data object OnShowYouTubePanel : PlayerEvent()
     data object OnShowYouTubeRecommendations : PlayerEvent()
     data object OnShowYouTubeComments : PlayerEvent()
+    data object OnShowYouTubePlaylists : PlayerEvent()
     data class OnSetYouTubeScrollFraction(val fraction: Float) : PlayerEvent()
     data class OnSelectVideoQuality(val height: Int) : PlayerEvent()
     data object OnShowSubtitleOverlay : PlayerEvent()
@@ -442,6 +450,13 @@ sealed class PlayerEvent {
     data object OnReloadSourceStreams : PlayerEvent()
     data class OnSourceAddonFilterSelected(val addonName: String?) : PlayerEvent()
     data class OnSourceStreamSelected(val stream: Stream) : PlayerEvent()
+    data class OnSourceStreamMarkedNotWorking(val stream: Stream) : PlayerEvent()
+    /** Mark the link that is playing now as not working (the player's Mark link button). */
+    object OnCurrentLinkMarkedNotWorking : PlayerEvent()
+    /** Dead-link card: play the next best source instead of the link that stopped. */
+    data object OnDeadLinkPlayNextBest : PlayerEvent()
+    /** Dead-link card: keep the current link playing (it stays marked). */
+    data object OnDeadLinkKeepWatching : PlayerEvent()
     data object OnDismissTransientOverlay : PlayerEvent()
     data object OnRetry : PlayerEvent()
     data object OnReportPlaybackIssue : PlayerEvent()

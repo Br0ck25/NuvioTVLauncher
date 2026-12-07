@@ -73,6 +73,20 @@ fun InstalledAppsHomeRow(
             kotlinx.coroutines.delay(40)
         }
     }
+    // "Go to Apps Row" button action: the first app takes the focus once the row is on screen.
+    val jumpNonce by com.nuvio.tv.ui.screens.home.AppsRowJump.nonce.collectAsStateWithLifecycle()
+    val firstPackage = apps.firstOrNull()?.packageName
+    androidx.compose.runtime.LaunchedEffect(jumpNonce, firstPackage) {
+        val pkg = firstPackage ?: return@LaunchedEffect
+        if (!com.nuvio.tv.ui.screens.home.AppsRowJump.takeFocus()) return@LaunchedEffect
+        listState.scrollToItem(0)
+        repeat(30) {
+            androidx.compose.runtime.withFrameNanos { }
+            if (runCatching { requesters.getOrPut(pkg) { androidx.compose.ui.focus.FocusRequester() }.requestFocus() }.isSuccess) {
+                return@LaunchedEffect
+            }
+        }
+    }
     if (apps.isEmpty()) return
 
     Column(Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 12.dp)) {

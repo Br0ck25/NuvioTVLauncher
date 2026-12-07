@@ -357,6 +357,12 @@ fun GridHomeContent(
             }
         }
     }
+    // "Go to Apps Row" button action: bring the Apps row to the top; the row itself takes the focus.
+    val appsJumpNonce by AppsRowJump.nonce.collectAsState()
+    LaunchedEffect(appsJumpNonce, gridItems) {
+        if (gridItems.none { it is GridItem.InstalledAppsRow }) return@LaunchedEffect
+        if (AppsRowJump.takeScroll()) gridState.scrollToKeyedItem("installed_apps_row")
+    }
     // Home: land on the first item, so Down goes to the second row and focus shows at once.
     LaunchedEffect(scrollToTopTrigger) {
         if (scrollToTopTrigger > 0) focusTopOfGrid()
@@ -663,13 +669,16 @@ fun GridHomeContent(
                     span = { GridItemSpan(maxLineSpan) },
                     contentType = "youtube_continue_watching"
                 ) {
+                    val youtubeRowContext = androidx.compose.ui.platform.LocalContext.current
                     GridContinueWatchingSection(
                         modifier = Modifier.fillMaxWidth(),
                         fullWidth = gridWidth,
                         items = uiState.youtubeContinueWatchingItems,
                         title = stringResource(R.string.youtube_continue_watching),
                         showLiveTvHint = false,
-                        showOptionsMenu = false,
+                        // Hold OK: start from the beginning, or take the video off this row.
+                        showOptionsMenu = true,
+                        showDetailsOption = false,
                         focusedItemIndex = if (
                             shouldRequestInitialFocus && !hasHero && continueWatchingItems.isEmpty()
                         ) 0 else -1,
@@ -678,7 +687,12 @@ fun GridHomeContent(
                         showManualPlayOption = false,
                         onPlayManually = {},
                         onDetailsClick = {},
-                        onRemoveItem = {},
+                        onRemoveItem = { item ->
+                            com.nuvio.tv.youtube.YouTubeProgress.hideFromContinueWatching(
+                                youtubeRowContext,
+                                (item as? ContinueWatchingItem.InProgress)?.progress?.contentId
+                            )
+                        },
                         blurUnwatchedEpisodes = uiState.blurUnwatchedEpisodes,
                         useEpisodeThumbnails = uiState.useEpisodeThumbnailsInCw,
                         cardStyle = uiState.continueWatchingCardStyle,

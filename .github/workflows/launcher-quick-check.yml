@@ -1,0 +1,43 @@
+# On every push to a work branch: code map, touchpoints and the Kotlin compile, in minutes, so a broken build
+# shows up before a 30-minute test build. No Claude.
+name: "Launcher: quick check"
+
+on:
+  push:
+    branches-ignore:
+      - "prep/**"
+    paths:
+      - "app/**"
+      - "scripts/**"
+      - "docs/MAP.md"
+      - "LAUNCHER_TOUCHPOINTS.md"
+      - "NUVIO_ONE_BASE"
+  workflow_dispatch:
+
+concurrency:
+  group: launcher-quick-check-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.repository != 'Br0ck25/NuvioTVLauncher'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+      # Nuvio One's native parts (DVR, Usenet) build with this NDK and CMake 3.22.1, which the runner image lacks.
+      - name: Set up Android NDK and CMake
+        run: |
+          SDKMANAGER="${ANDROID_HOME:-$ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "ndk;29.0.14206865" "cmake;3.22.1" > /dev/null
+
+      - run: bash scripts/launcher_quick_check.sh

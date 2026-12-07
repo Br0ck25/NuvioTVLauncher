@@ -71,6 +71,7 @@ body{margin:0;min-height:100vh;font-family:-apple-system,Roboto,Inter,sans-serif
 .small{font-size:13px;color:#a99fc0;margin:0 0 6px;letter-spacing:.02em}
 h1{font-size:30px;line-height:1.15;margin:0 0 12px;font-weight:700}
 p{color:#c4bcd6;font-size:16px;line-height:1.5;margin:0 0 18px}
+#doneMsg{white-space:pre-line}
 .warn{color:#f3c579;font-size:13px}
 button{font:inherit;border:0;cursor:pointer}
 .primary{width:100%;padding:16px;border-radius:16px;font-size:17px;font-weight:700;color:#fff;background:linear-gradient(100deg,#7a3ff0,#3a7cf7);margin:10px 0}
@@ -92,7 +93,7 @@ details{margin-top:34px;border-top:1px solid rgba(255,255,255,.08);padding-top:1
 h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#a99fc0;margin:22px 0 8px;font-weight:700}
 .tool{display:block;width:100%;text-align:left;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:#f2eefa;margin:8px 0}
 .tool b{display:block;font-size:15px}.tool span{display:block;font-size:13px;color:#a99fc0;margin-top:4px;line-height:1.4;font-weight:400}
-#toolmsg{white-space:pre-wrap;font-size:14px;color:#e6defa;background:rgba(155,123,255,.10);border:1px solid rgba(155,123,255,.3);border-radius:12px;padding:12px;margin:12px 0;display:none}
+#toolmsg,.out{white-space:pre-wrap;font-size:14px;color:#e6defa;background:rgba(155,123,255,.10);border:1px solid rgba(155,123,255,.3);border-radius:12px;padding:12px;margin:12px 0;display:none}
 .cmd{background:rgba(0,0,0,.3);border-radius:12px;padding:12px;margin:8px 0}.cmd b{font-size:13px}
 pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-size:12px;white-space:pre-wrap;word-break:break-all;color:#d7d0e8}
 .copy{font-size:13px;padding:6px 14px;border-radius:8px;background:#fff;color:#111}
@@ -136,7 +137,17 @@ pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-si
 <div class="step" data-s="connect"><div class="ic"></div><div><b>Connecting to your TV</b><span>Through the debugging switch you just turned on.</span></div></div>
 <div class="step" data-s="home"><div class="ic"></div><div><b>Taking over the Home button</b><span>So pressing Home on your remote opens Nuvio.</span></div></div>
 <div class="step" data-s="notifications"><div class="ic"></div><div><b>Allowing notifications</b><span>So the bell on Nuvio's Home shows your TV's notifications.</span></div></div>
+<div class="step" data-s="checks"><div class="ic"></div><div><b>Checking your TV</b><span>What it can play and your internet speed, so Nuvio picks streams that play smoothly. About 10 seconds.</span></div></div>
 </div>
+</div>
+
+<div id="signin" class="hide">
+<p class="small">Last step, optional</p><h1>Sign in to Nuvio</h1>
+<p>Brings your add-ons, library and watch progress to this TV. You can also do it later in the TV's Settings.</p>
+<div class="wait" id="signWait"><div class="spin"></div>Getting sign-in ready on the TV</div>
+<p class="warn hide" id="signNone">Sign-in isn't ready on the TV. You can sign in later from the TV's Settings.</p>
+<a class="primary hide" id="signBtn" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Sign in</a>
+<button class="tool" id="signSkip" style="text-align:center"><b>Skip for now</b></button>
 </div>
 
 <div id="done" class="hide">
@@ -165,9 +176,9 @@ pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-si
 </details>
 </div>
 <script>
-var started=false,asked=false,toolRun=false,setupDone=false,steps=['connect','home','notifications'];
+var started=false,asked=false,toolRun=false,toolOut='toolmsg',setupDone=false,doneMsg='',signinDone=false,signSince=0,steps=['connect','home','notifications','checks'];
 function el(i){return document.getElementById(i)}
-function show(id){['welcome','dev','debug','pair','work','done','fail'].forEach(function(s){el(s).classList.toggle('hide',s!==id)})}
+function show(id){['welcome','dev','debug','pair','work','signin','done','fail'].forEach(function(s){el(s).classList.toggle('hide',s!==id)})}
 function post(url,body){return fetch(url,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body||''}).then(function(r){return r.json()})}
 function runSetup(code){asked=true;setupDone=false;post('/api/setup',code?('code='+code):'').then(function(d){if(d.state==='failed'&&code){el('codeErr').textContent=d.message;asked=false}})}
 function ticks(step){var i=steps.indexOf(step==='allow'?'connect':step);
@@ -175,20 +186,31 @@ function ticks(step){var i=steps.indexOf(step==='allow'?'connect':step);
  el('allow').classList.toggle('hide',step!=='allow')}
 function render(d){
  el('gtv').classList.toggle('hide',!d.stockTools);
- if(toolRun){if(d.state==='working')return;toolRun=false;el('toolmsg').style.display='block';el('toolmsg').textContent=d.message||'Done.';return}
- if(d.tool){if(setupDone)return;d.state='idle'}
+ if(toolRun){if(d.state==='working')return;toolRun=false;el(toolOut).style.display='block';el(toolOut).textContent=d.message||'Done.';return}
+ if(d.tool){if(setupDone){afterDone(d);return}d.state='idle'}
  if(!started){el('start').textContent=d.setUpBefore?'Run setup again':'Start';return}
  if(d.state==='working'){show('work');ticks(d.step||'connect');return}
  if(d.state==='needs_code'){show('pair');el('pairHint').innerHTML=d.pairingOpen?'Enter the code shown on the TV.':'On the TV, under Wireless debugging, choose <b>Pair device with pairing code</b>. A code appears; type it here.';asked=false;return}
- if(d.state==='done'){setupDone=true;show('done');el('doneMsg').textContent=d.message||'';return}
+ if(d.state==='done'){if(!setupDone){setupDone=true;doneMsg=d.message||''}afterDone(d);return}
  if(d.state==='failed'){show('fail');el('failMsg').textContent=d.message||'';return}
  if(!d.devOptions){show('dev');el('devPath').textContent=d.devPath;return}
  if(!d.debugging){show('debug');el('debugTitle').textContent='Turn on '+d.debugName;el('debugPath').textContent=d.debugPath;return}
  if(!asked){show('work');ticks('connect');runSetup()}}
+// First run: Nuvio sign-in on the phone (or Skip), then "You're all set" with the extras.
+function afterDone(d){
+ if(d.firstRun&&!signinDone){
+  if(d.signedIn){signinDone=true}else{
+   if(!signSince)signSince=Date.now();show('signin');var u=d.signInUrl;
+   el('signWait').classList.toggle('hide',!!u||Date.now()-signSince>25000);el('signNone').classList.toggle('hide',!!u||Date.now()-signSince<=25000);
+   el('signBtn').classList.toggle('hide',!u);if(u)el('signBtn').href=u;return}}
+ show('done');el('doneMsg').textContent=doneMsg}
+// The TV stopped answering while a tool ran: say so instead of "Working…" for good.
+function lost(){if(!toolRun)return false;toolRun=false;el(toolOut).textContent='Lost the connection to the TV. Make sure Nuvio is open on the TV, then try again.';return true}
 function poll(){fetch('/api/status').then(function(r){return r.json()}).then(render).catch(function(){
- if(setupDone||!started)return;
+ if(lost()||setupDone||!started)return;
  if(document.querySelector('.step.now')){show('done');el('doneMsg').textContent='The TV has finished. Press Home on your remote to open Nuvio.';setupDone=true}})
  .then(function(){setTimeout(poll,1000)})}
+el('signSkip').onclick=function(){signinDone=true;post('/api/skip-signin');show('done');el('doneMsg').textContent=doneMsg};
 el('start').onclick=function(){started=true;el('welcome').classList.add('hide')};
 el('retry').onclick=function(){asked=false;show('work');ticks('connect');runSetup()};
 el('rerun').onclick=function(){started=true;asked=false;el('more').open=false;show('work');ticks('connect');runSetup();window.scrollTo(0,0)};
@@ -196,8 +218,8 @@ el('code').oninput=function(){this.value=this.value.replace(/\D/g,'').slice(0,6)
 el('pairBtn').onclick=function(){var c=el('code').value;if(c.length!==6){el('codeErr').textContent='Enter the 6-digit code.';return}
  show('work');ticks('connect');runSetup(c)};
 document.querySelectorAll('button.run').forEach(function(b){b.onclick=function(){var c=b.getAttribute('data-confirm');if(c&&!confirm(c))return;
- toolRun=true;el('toolmsg').style.display='block';el('toolmsg').textContent='Working…';
- post('/api/run','action='+encodeURIComponent(b.getAttribute('data-action'))).then(function(d){if(d.state==='failed'){toolRun=false;el('toolmsg').textContent=d.message}})}});
+ toolOut=b.getAttribute('data-out')||'toolmsg';toolRun=true;el(toolOut).style.display='block';el(toolOut).textContent='Working…';
+ post('/api/run','action='+encodeURIComponent(b.getAttribute('data-action'))).then(function(d){if(d.state==='failed'){toolRun=false;el(toolOut).textContent=d.message}},lost)}});
 function copyCmd(btn){var t=btn.parentNode.querySelector('pre').innerText;
 var done=function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},1500)};
 if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,function(){fb(t,done)})}else{fb(t,done)}}

@@ -39,6 +39,13 @@ jobs:
           java-version: "17"
           cache: gradle
 
+      # Nuvio One's native parts (DVR, Usenet) build with this NDK and CMake 3.22.1, which the runner image lacks.
+      - name: Set up Android NDK and CMake
+        run: |
+          SDKMANAGER="${ANDROID_HOME:-$ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "ndk;29.0.14206865" "cmake;3.22.1" > /dev/null
+
       - name: Write app keys
         env:
           NUVIO_BACKEND_URL: ${{ secrets.NUVIO_BACKEND_URL }}

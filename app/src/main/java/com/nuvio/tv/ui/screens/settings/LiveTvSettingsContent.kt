@@ -79,7 +79,6 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.domain.model.CatalogDescriptor
-import com.nuvio.tv.livetv.model.AddonChannelSource
 import com.nuvio.tv.livetv.model.ChannelSort
 import com.nuvio.tv.livetv.model.EpgSource
 import com.nuvio.tv.livetv.model.LiveTvSettings
@@ -89,6 +88,7 @@ import com.nuvio.tv.livetv.model.playlistAddressPrefix
 import com.nuvio.tv.livetv.model.stripPlaylistAddressScheme
 import com.nuvio.tv.livetv.model.ZapMode
 import com.nuvio.tv.livetv.ui.LiveTvSettingsViewModel
+import com.nuvio.tv.livetv.ui.addonCatalogList
 import com.nuvio.tv.livetv.ui.TextInputDialog
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.livetv.model.effectiveGuideSize
@@ -244,6 +244,7 @@ private sealed interface LiveDialog {
     data object Dns : LiveDialog
     data object FutureDays : LiveDialog
     data object PastHours : LiveDialog
+    data object FallbackGuide : LiveDialog
     data object SortChoice : LiveDialog
     data object GroupSortChoice : LiveDialog
     data object GroupHoldChoice : LiveDialog
@@ -385,7 +386,6 @@ internal fun LiveTvSettingsContent(
     fun firstFocus(p: LiveTvPage): FocusRequester? = firstRequester.takeIf { page == p }
     val playlists by viewModel.playlists.collectAsStateWithLifecycle()
     val epgs by viewModel.epgSources.collectAsStateWithLifecycle()
-    val addonChannels by viewModel.addonChannelSources.collectAsStateWithLifecycle()
     val installedAddons by viewModel.installedAddons.collectAsStateWithLifecycle()
     val s by viewModel.settings.collectAsStateWithLifecycle()
     val user by viewModel.userState.collectAsStateWithLifecycle()
@@ -398,7 +398,7 @@ internal fun LiveTvSettingsContent(
     var dialog by remember { mutableStateOf<LiveDialog?>(null) }
     var recoverState by remember { mutableStateOf<PlaylistRecoveryState?>(null) }
     var dnsChoice by remember { mutableStateOf(com.nuvio.tv.livetv.data.ForkDns.choice) }
-    val drive by viewModel.driveSync.state.collectAsStateWithLifecycle()
+    val drive by viewModel.driveState.collectAsStateWithLifecycle()
     val cloud by viewModel.cloudSync.state.collectAsStateWithLifecycle()
     val syncParts by viewModel.cloudSync.enabledParts.collectAsStateWithLifecycle()
     val developerToolsOn by com.nuvio.tv.livetv.model.DeveloperTools.enabled.collectAsStateWithLifecycle()
@@ -517,20 +517,20 @@ internal fun LiveTvSettingsContent(
             }
 
             // ------------------------------------------------------------ Backup & Sync
-            if (show(LiveTvPage.MAIN) && isPrimaryProfileActive) item(key = "drive") {
+            if (show(LiveTvPage.MAIN)) item(key = "drive") {
                 DriveSyncCard(
                     modifier = if (firstRequester != null && !cloud.available) Modifier.focusRequester(firstRequester) else Modifier,
                     state = drive,
                     expanded = "drive" in open,
                     onToggleExpanded = { toggle("drive") },
-                    onConnect = { viewModel.driveSync.beginSignIn() },
-                    onAutoSync = { viewModel.driveSync.setAutoSync(it) },
+                    onConnect = { viewModel.drive.beginSignIn() },
+                    onAutoSync = { viewModel.drive.setAutoSync(it) },
                     onBackUp = {
                         confirm(
                             context.getString(R.string.iptv_settings_back_up_now),
                             context.getString(R.string.iptv_settings_the_copy_in_your_google_drive_is_replaced),
                             context.getString(R.string.iptv_settings_back_up)
-                        ) { viewModel.driveSync.backUpNow() }
+                        ) { viewModel.drive.backUpNow() }
                     },
                     onRestore = { dialog = LiveDialog.ConfirmRestore },
                     onRestorePhone = { text -> viewModel.restoreFromBackupText(text) },
@@ -539,7 +539,7 @@ internal fun LiveTvSettingsContent(
                             context.getString(R.string.iptv_settings_disconnect_google_drive),
                             context.getString(R.string.iptv_settings_this_tv_stops_syncing_your_backup_stays_in),
                             context.getString(R.string.iptv_settings_disconnect)
-                        ) { viewModel.driveSync.disconnect() }
+                        ) { viewModel.drive.disconnect() }
                     }
                 )
             }
@@ -636,18 +636,16 @@ internal fun LiveTvSettingsContent(
                         onClick = { dialog = LiveDialog.AddXtream }
                     )
                     SubHeading("Add-on Channels")
-                    addonChannels.filter { it.enabled }.forEach { src ->
-                        SettingsActionRow(
-                            title = "${src.addonName} · ${src.catalogName}",
-                            subtitle = sourceStatus(
-                                context, src.enabled, src.lastUpdatedMs, src.lastError,
-                                "${src.channelCount} channels"
-                            ),
-                            value = "On",
-                            leadingIcon = Icons.Default.LiveTv,
-                            onClick = { dialog = LiveDialog.AddonChannels }
-                        )
-                    }
+                    // A count only (not clickable): the lists are seen and changed in the row below.
+                    val addonListsOn = playlists.count { it.isAddon && it.enabled }
+                    SettingsActionRow(
+                        title = "Add-on channel lists",
+                        subtitle = "Lists currently in the guide. Change them with Add Live TV from Add-ons.",
+                        value = addonListsOn.toString(),
+                        leadingIcon = Icons.Default.LiveTv,
+                        enabled = false,
+                        onClick = {}
+                    )
                     SettingsActionRow(
                         title = "Add Live TV from Add-ons",
                         subtitle = "Use the Live TV catalogs your installed addons provide. A channel's stream is looked up when you open it.",
@@ -1481,6 +1479,13 @@ internal fun LiveTvSettingsContent(
                         context.getString(R.string.iptv_settings_past_shows_kept), context.getString(R.string.iptv_settings_how_far_back_the_guide_keeps_shows_for),
                         hoursLabel(context, s.epgPastHours), onClick = { dialog = LiveDialog.PastHours }
                     )
+                    val fallbackSelected by viewModel.fallbackSelected.collectAsStateWithLifecycle()
+                    SettingsActionRow(
+                        context.getString(R.string.iptv_fill_in_guide_title), context.getString(R.string.iptv_fill_in_guide_summary),
+                        if (fallbackSelected.isEmpty()) context.getString(R.string.iptv_fill_in_guide_off)
+                        else context.getString(R.string.iptv_fill_in_guide_count, fallbackSelected.size),
+                        onClick = { viewModel.loadFallbackIndex(); dialog = LiveDialog.FallbackGuide }
+                    )
                     SettingsNote(context.getString(R.string.iptv_settings_guide_time_shift_is_set_for_each_guide))
                     val clearContext = androidx.compose.ui.platform.LocalContext.current
                     SettingsActionRow(
@@ -1847,7 +1852,6 @@ internal fun LiveTvSettingsContent(
 
             // ------------------------------------------------------------ Help
             if (show(LiveTvPage.MAIN)) item(key = "help") {
-                val crashContext = androidx.compose.ui.platform.LocalContext.current
                 LiveSection(
                     title = context.getString(R.string.iptv_settings_help),
                     summary = context.getString(R.string.iptv_settings_crash_report_start_up_report),
@@ -1855,11 +1859,6 @@ internal fun LiveTvSettingsContent(
                     open = "help" in open,
                     onToggle = { toggle("help") }
                 ) {
-                    SettingsActionRow(
-                        context.getString(R.string.iptv_settings_crash_report),
-                        context.getString(R.string.iptv_settings_the_last_time_the_app_crashed_froze_or),
-                        onClick = { com.nuvio.tv.livetv.crash.CrashCatcher.openLastReport(crashContext) }
-                    )
                     SettingsActionRow(
                         context.getString(R.string.iptv_settings_start_up_report),
                         context.getString(R.string.iptv_settings_what_live_tv_did_while_loading_this_time),
@@ -1888,7 +1887,7 @@ internal fun LiveTvSettingsContent(
     }
 
     drive.signIn?.let { prompt ->
-        DriveSignInDialog(prompt = prompt, onCancel = { viewModel.driveSync.cancelSignIn() })
+        DriveSignInDialog(prompt = prompt, onCancel = { viewModel.drive.cancelSignIn() })
     }
 
     // ---------------------------------------------------------------- dialogs
@@ -1953,7 +1952,7 @@ internal fun LiveTvSettingsContent(
         )
         LiveDialog.AddonChannels -> AddonChannelsDialog(
             addons = installedAddons,
-            selected = addonChannels,
+            playlists = playlists,
             onToggle = { addon, catalog, enabled ->
                 viewModel.setAddonCatalogEnabled(addon, catalog, enabled)
             },
@@ -2141,111 +2140,11 @@ internal fun LiveTvSettingsContent(
             onDismiss = close,
             onConfirm = { t -> update { it.copy(homeRowTitle = t.trim()) }; close() }
         )
-        LiveDialog.SmbShare -> {
-            val existing = remember { com.nuvio.tv.livetv.record.RecordingStorage.smbConfig(context) }
-            // The server box, so "Find on network" can put an address straight into it.
-            val hostValue = remember { mutableStateOf(existing?.host.orEmpty()) }
-            // Everything the phone page sends lands here, so the form shows it.
-            val phoneFields = remember {
-                mutableStateOf(
-                    listOf(
-                        existing?.host.orEmpty(), existing?.share.orEmpty(), existing?.folder.orEmpty(),
-                        existing?.username.orEmpty(), existing?.password.orEmpty(),
-                        existing?.port?.toString() ?: "445", existing?.domain.orEmpty()
-                    )
-                )
-            }
-            var finding by remember { mutableStateOf(false) }
-            var phoning by remember { mutableStateOf(false) }
-            if (phoning) {
-                SmbPhoneDialog(
-                    onDismiss = { phoning = false },
-                    onDetails = { d ->
-                        phoneFields.value = listOf(
-                            d.host, d.share, d.folder, d.username, d.password,
-                            d.port.ifBlank { "445" }, d.domain
-                        )
-                        hostValue.value = d.host
-                        phoning = false
-                    }
-                )
-            }
-            if (finding) {
-                // Shown instead of the form, so it has the dialog to itself; picking fills the
-                // server box and comes back here.
-                com.nuvio.tv.ui.screens.settings.SmbFindDialog(
-                    onDismiss = { finding = false },
-                    onPick = { host -> hostValue.value = host; finding = false }
-                )
-            } else SourceFormDialog(
-                title = context.getString(R.string.iptv_storage_network_share),
-                // The phone's details win when it has sent them, then the server box (Find can
-                // fill only that), then what was saved before.
-                fields = listOf(
-                    FormField(context.getString(R.string.iptv_settings_server), "192.168.1.10", hostValue.value),
-                    FormField(context.getString(R.string.iptv_rec_smb_share), "Recordings", phoneFields.value[1]),
-                    FormField(context.getString(R.string.iptv_rec_smb_folder), "Nuvio", phoneFields.value[2]),
-                    FormField(context.getString(R.string.iptv_settings_username), "", phoneFields.value[3]),
-                    FormField(context.getString(R.string.iptv_settings_password), "", phoneFields.value[4]),
-                    FormField(context.getString(R.string.iptv_rec_smb_port), "445", phoneFields.value[5]),
-                    FormField(context.getString(R.string.iptv_rec_smb_domain), "", phoneFields.value[6])
-                ),
-                onDismiss = close,
-                preserveWhitespaceAt = setOf(4),
-                // A computer on the home network, so the address doesn't have to be typed.
-                onFind = { finding = true },
-                // Or the details typed on a phone, for a server that can't be found.
-                onPhone = { phoning = true },
-                // Test against the values as typed, before anything is saved.
-                onTest = { v ->
-                    com.nuvio.tv.livetv.record.RecordingStorage.testSmbConfig(
-                        com.nuvio.tv.livetv.record.SmbConfig(
-                            host = v[0].trim(),
-                            share = v[1].trim(),
-                            folder = v[2].trim(),
-                            username = v[3].trim(),
-                            password = v[4],
-                            port = v[5].toIntOrNull() ?: 445,
-                            domain = v[6].trim()
-                        )
-                    )
-                },
-                validate = { v ->
-                    when {
-                        v[0].isBlank() -> "Enter the server name or IP address."
-                        v[1].isBlank() -> "Enter the share name."
-                        (v[5].toIntOrNull() ?: 0) !in 1..65535 -> "The port must be a number from 1 to 65535."
-                        else -> null
-                    }
-                },
-                toggle = if (existing != null) context.getString(R.string.iptv_rec_smb_remove) to false else null,
-                onSave = { v, remove ->
-                    if (remove) {
-                        com.nuvio.tv.livetv.record.RecordingStorage.clearSmbConfig(context)
-                        update { it.copy(recordingStorage = "") }
-                        android.widget.Toast.makeText(
-                            context,
-                            context.getString(R.string.iptv_rec_smb_removed),
-                            android.widget.Toast.LENGTH_SHORT
-                        ).show()
-                        close()
-                    } else {
-                        val config = com.nuvio.tv.livetv.record.SmbConfig(
-                            host = v[0].trim(),
-                            share = v[1].trim(),
-                            folder = v[2].trim(),
-                            username = v[3].trim(),
-                            password = v[4],
-                            port = v[5].toIntOrNull() ?: 445,
-                            domain = v[6].trim()
-                        )
-                        com.nuvio.tv.livetv.record.RecordingStorage.saveSmbConfig(context, config)
-                        update { it.copy(recordingStorage = com.nuvio.tv.livetv.record.RecordingStorage.SMB_ID) }
-                        close()
-                    }
-                }
-            )
-        }
+        LiveDialog.SmbShare -> SmbShareDialog(
+            onDismiss = close,
+            onSaved = { update { it.copy(recordingStorage = com.nuvio.tv.livetv.record.RecordingStorage.SMB_ID) } },
+            onRemoved = { update { it.copy(recordingStorage = "") } }
+        )
         LiveDialog.RedeemProfileTransfer -> TextInputDialog(
             title = context.getString(R.string.iptv_transfer_redeem_title),
             initial = "",
@@ -2343,14 +2242,14 @@ internal fun LiveTvSettingsContent(
             var loaded by remember { mutableStateOf(false) }
             var info by remember { mutableStateOf<com.nuvio.tv.livetv.sync.LiveTvDriveSync.BackupInfo?>(null) }
             LaunchedEffect(Unit) {
-                info = runCatching { viewModel.driveSync.backupInfo() }.getOrNull()
+                info = runCatching { viewModel.drive.backupInfo() }.getOrNull()
                 loaded = true
             }
             ConfirmDeleteDialog(
                 title = context.getString(R.string.iptv_settings_restore_from_google_drive),
-                message = restoreMessage(context, loaded, info, viewModel.driveSync.localChangedAt()),
+                message = restoreMessage(context, loaded, info, viewModel.drive.localChangedAt()),
                 onDismiss = close,
-                onConfirm = { viewModel.driveSync.restoreNow(); close() },
+                onConfirm = { viewModel.drive.restoreNow(); close() },
                 confirmLabel = context.getString(R.string.iptv_settings_restore)
             )
         }
@@ -2598,6 +2497,18 @@ internal fun LiveTvSettingsContent(
             onOptionSelected = { v -> viewModel.updateAndReloadEpg { it.copy(epgPastHours = v) }; close() },
             onDismiss = close
         )
+        LiveDialog.FallbackGuide -> {
+            val fallbackIndex by viewModel.fallbackIndex.collectAsStateWithLifecycle()
+            val fallbackSelected by viewModel.fallbackSelected.collectAsStateWithLifecycle()
+            SettingsMultiChoiceDialog(
+                title = context.getString(R.string.iptv_fill_in_guide_title),
+                subtitle = context.getString(R.string.iptv_fill_in_guide_subtitle),
+                options = fallbackIndex.map { SettingsPickerOption(it.code, it.name) },
+                selectedValues = fallbackSelected.toList(),
+                onValuesSelected = { codes -> viewModel.setFallbackCountries(codes.toSet()); close() },
+                onDismiss = close
+            )
+        }
     }
 
     when (val recovery = recoverState) {
@@ -3453,7 +3364,7 @@ private fun StalkerSourceDialog(
     )
 }
 
-private data class FormField(
+internal data class FormField(
     val label: String,
     val hint: String,
     val initial: String = "",
@@ -3467,7 +3378,7 @@ private data class FormField(
 )
 
 @Composable
-private fun SourceFormDialog(
+internal fun SourceFormDialog(
     title: String,
     fields: List<FormField>,
     onDismiss: () -> Unit,
@@ -3662,14 +3573,14 @@ private fun SourceFormDialog(
 @Composable
 private fun AddonChannelsDialog(
     addons: List<Addon>,
-    selected: List<AddonChannelSource>,
+    playlists: List<PlaylistSource>,
     onToggle: (Addon, CatalogDescriptor, Boolean) -> Unit,
     onDismiss: () -> Unit
 ) {
     val first = remember { FocusRequester() }
     val options = addons.flatMap { addon ->
         addon.catalogs
-            .filter { it.rawType.equals("tv", ignoreCase = true) }
+            .filter { com.nuvio.tv.livetv.data.isLiveCatalogType(it.rawType) }
             .map { addon to it }
     }
     LaunchedEffect(Unit) {
@@ -3679,7 +3590,7 @@ private fun AddonChannelsDialog(
     NuvioDialog(
         onDismiss = onDismiss,
         title = "Add-on channels",
-        subtitle = "Pick the Live TV catalogs to show in the guide. A channel's stream is looked up when you open it.",
+        subtitle = "Pick the Live TV and sports catalogs to show in the guide. A channel's stream is looked up when you open it.",
         width = 620.dp
     ) {
         if (options.isEmpty()) {
@@ -3693,19 +3604,19 @@ private fun AddonChannelsDialog(
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)
             ) {
                 itemsIndexed(options) { i, (addon, catalog) ->
-                    val sourceId = "${addon.baseUrl}|${catalog.id}"
-                    val source = selected.firstOrNull { it.id == sourceId }
-                    val error = source?.lastError?.takeIf { it.isNotBlank() }
+                    // The list's playlist is the switch: on when it exists and is enabled.
+                    val list = addonCatalogList(playlists, addon, catalog)
+                    val error = list?.lastError?.takeIf { it.isNotBlank() }
                     SettingsToggleRow(
                         title = catalog.name,
                         subtitle = buildString {
                             append(addon.displayName)
-                            val count = source?.channelCount ?: 0
+                            val count = list?.channelCount ?: 0
                             if (count > 0) append(" · ").append(count).append(" channels")
                             if (error != null) append(" · ").append(error)
                         },
-                        checked = source?.enabled == true,
-                        onToggle = { onToggle(addon, catalog, source?.enabled != true) },
+                        checked = list?.enabled == true,
+                        onToggle = { onToggle(addon, catalog, list?.enabled != true) },
                         modifier = if (i == 0) Modifier.focusRequester(first) else Modifier
                     )
                 }

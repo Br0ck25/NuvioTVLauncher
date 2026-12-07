@@ -2,7 +2,7 @@
 
 How to add code without growing this list: see `LAUNCHER_RULES.md`.
 
-This branch is the Nuvio One release in `NUVIO_ONE_BASE` (now `1.2.0-beta.4.7`, commit `c80b09ee5`)
+This branch is the Nuvio One release in `NUVIO_ONE_BASE` (now `1.2.0-beta.5`, commit `9804bf57a`)
 plus the launcher layer. The edits listed below are the only changes to Nuvio One's files.
 
 To check whether a bug is ours or Nuvio One's, build that tag. If the bug is there, it is theirs.
@@ -51,17 +51,20 @@ To check whether a bug is ours or Nuvio One's, build that tag. If the bug is the
 | `ClassicHomeContent`, `GridHomeContent`, `ModernHomeContent`, `ModernHomeRowsList`, `ModernHomeModels`, `ModernHomePresentation` | The Apps row as a row type (`when` branches, `InstalledAppsHomeRow` call) and "Home key / second Back goes to the top" (`focusTopOfHome`, still inline: it uses these files' local state) |
 | `ModernHomeRowsList.kt`, `livetv/home/LiveTvHomeRow.kt` | Up from the top row opens a Live TV row tucked above it directly (`LiveTvHomeReveal.revealFromBelow()`, the reveal spot's `FocusRequester`) before a plain move Up, which could reach the launcher's top-right buttons |
 | `HomeViewModel`, `HomeViewModelCatalogPipeline`, `HomeViewModelCatalogUtils`, `HomeUiState`, `CatalogOrderViewModel` | The Apps row is a catalog entry, so it can be reordered and turned off in Reorder Home Catalogs |
-| `NuvioNavHost.kt`, `Screen.kt` | Apps route, settings navigation, `onOpenLibrary` for Home |
-| `SettingsScreen`, `SettingsCatalog`, `SettingsSearch`, `SideMenuSettingsContent`, `CalendarModels` (`SideMenuPages`) | Default Launcher and Remote Buttons settings, Apps and Settings menu toggles |
+| `NuvioNavHost.kt`, `Screen.kt` | Apps route, settings navigation, `onOpenLibrary` for Home, side-menu room on Curio |
+| `SettingsScreen`, `SettingsCatalog`, `SettingsSearch`, `SideMenuSettingsContent`, `CalendarModels` (`SideMenuPages`) | Default Launcher and Remote Buttons settings, Apps, Curio and Settings menu toggles |
 | `LayoutPreferenceDataStore`, `LayoutSettingsViewModel`, `LayoutCardSettings`, `LayoutHomeSettings` | Tile size and "pill shows profile" settings |
-| `data/repository/CatalogRepositoryImpl.kt` | `getCatalog`'s flow ends `.flowOn(Dispatchers.Default)` (plus its import): rows are mapped off the main thread while Home draws (`Fork:`). Worth reporting upstream |
 | `ModernHomeRows.kt` (row scroll), `InstalledAppsHomeRow` | `rememberRowEndEase(...)` around the row's `BringIntoViewSpec`: near a row's end the scroll asks for no more than is left, so it eases into the end instead of stopping hard (`Fork:`) |
 | `ModernHomeRows.kt` (`ModernCarouselCard`), `CollectionRowSection.kt` | `rememberSettledFocus(isFocused)` decides when a collection card's focus GIF starts: only after focus rests about half a second (`Fork:`) |
 | `ui/navigation/NuvioNavHost.kt` (`rootComposable`) | `LauncherSectionBack(route)` for menu pages: Back on Search, Library, Discover and Apps opens the side menu, like the Live TV pages (`Fork:`) |
 | `MainActivity.kt` (side menu Back) | `launcherMode` and the menu's Back in `dispatchKeyEvent` follow `suppressAppExit()` (the launcher never exits), not whether Home is confirmed. As the Home app: Home's last Back opens the Modern menu too (the classic drawer already did); with either menu open, Back from another page goes Home, on Home it just closes the menu (`Fork:`) |
-| `youtube/YouTubeScreen.kt` | `OneTubeAutoSignIn(...)`: signed out, where a tab would show the "sign in" message, sign-in starts once per visit so the code/QR card shows straight away (`Fork:`) |
+| `ui/screens/account/AuthQrSignInScreen.kt` | `PhoneSignInBridge.Hook(...)`: hands the sign-in link and the first-run Skip to the phone setup page (`core/launcher/PhoneSetupExtras.kt`) (`Fork:`) |
+| `youtube/YouTubeScreen.kt` | `OneTubeAutoSignIn(...)`: signed out, where a tab would show the "sign in" message, sign-in starts once per visit so the code/QR card shows straight away; the page's spinner branch also covers the wait for the code (`OneTubeAutoSignInState.covering`) (`Fork:`) |
 | `livetv/data/BackgroundWork.kt` | `awaitIdle()` first waits for `LauncherInFront.await()`: Live TV's keep-up-to-date work (Home rows' 30 s refresh, guide clean-up, On Demand imports) also waits while another app is in front, not just Nuvio's own player (`Fork:`) |
 | `AndroidTvChannelSyncService.kt`, `livetv/home/LiveTvLauncherRows.kt` | Early return on `LauncherHomeChannels.publish()` (false) in `start()`, `onForegroundChanged()` and `doRefresh()`: no rows for the TV's own Home screen. Their receivers, job and provider are removed in `app/src/launcher/AndroidManifest.xml` (`Fork:`) |
+| `ui/screens/settings/SportsSettingsContent.kt` | One `WatchedGameAlertsSetting()` call under Score Delay (Watching): the "No Score Alerts for the Game You're Watching" switch. The switch and the alert logic are in `core/launcher/LauncherWatchedGameAlerts.kt` (`Fork:`) |
+| `MainActivity.kt` (screensaver wiring), `HomeScreen.kt`, `PosterOptionsDialog.kt`, `MetaDetailsScreen.kt` (Rate) | Nuvio One fixes until upstream has them, in `launcher/LauncherNuvioFixes.kt`: `rememberMusicActive()` instead of reading Music's whole state, which ticks with the play position and redrew the app's frame several times a second; `&& rememberCurioOn()` on the three Curio Rate buttons, which showed with Curio switched off (`Launcher:`) |
+| `data/local/BadStreamLinks.kt`, `livetv/data/LiveTvRepository.kt` (`linkShapeSummary`), `core/network/LineSpeedTest.kt`, `core/player/PlaybackLinkCheck.kt` | Speed fixes until upstream has them: bad-link keys hexed with `lowerHex` (same text, no `String.format` per byte, on every stream of every sort); the playlist link counts use `LinkShapes`' regexes built once, not four per line at every start; the speed test opens 20 downloads at once, not 60; no stack trace taken on every playback start (`Launcher:`) |
 
 ## Our sign-in code (kept as on `dev`)
 

@@ -291,6 +291,8 @@ internal fun PlayerRuntimeController.initializePlayer(
             mpvHi10pGnextSoftwareFallbackEnabledSetting =
                 playerSettings.mpvHi10pGnextSoftwareFallbackEnabled
             mpvHardwareDecodeModeSetting = playerSettings.mpvHardwareDecodeMode
+            mpvAnimeUpscalerEnabledSetting = playerSettings.mpvAnimeUpscalerEnabled
+            mpvAnimeLineSharpenEnabledSetting = playerSettings.mpvAnimeLineSharpenEnabled
             var effectiveInternalPlayerEngine = overrideInternalPlayerEngine ?: playerSettings.internalPlayerEngine
             // YouTube VODs need ExoPlayer: VLC can't consume the generated DASH manifest, and
             // its direct-video fallback starts slowly. YouTube live stays on the chosen engine.
@@ -300,6 +302,30 @@ internal fun PlayerRuntimeController.initializePlayer(
             }
             if (effectiveInternalPlayerEngine == InternalPlayerEngine.AUTO) {
                 effectiveInternalPlayerEngine = if (isStalker) InternalPlayerEngine.EXOPLAYER else resolveAutoInternalPlayerEngine()
+            }
+            // Narrow on purpose: only a saved download, and only one this screen's own route
+            // marked as a download. Recordings play through the Live TV player, and ordinary
+            // streaming is never a file:// URL, so neither is affected by this.
+            if (navigationArgs.localDownload && currentStreamUrl.startsWith("file://", ignoreCase = true)) {
+                localFileNeedsMpv(currentStreamUrl, currentFilename)?.let { needsMpv ->
+                    if (needsMpv) effectiveInternalPlayerEngine = InternalPlayerEngine.MVP_PLAYER
+                }
+            }
+            // A download on the share in a container ExoPlayer misreads (this AVI parsed as half a
+            // second long and then ended): mpv plays it, through a loopback server that serves the
+            // file off the share, because mpv cannot open smb:// itself.
+            if (navigationArgs.localDownload && currentStreamUrl.startsWith("smb://", ignoreCase = true) &&
+                localFileNeedsMpv(currentStreamUrl, currentFilename) == true
+            ) {
+                val smbPath = com.nuvio.tv.core.downloads.SmbDownloadDataSource.pathOf(Uri.parse(currentStreamUrl))
+                val smbConfig = com.nuvio.tv.livetv.record.SmbSettings.load(context)
+                if (smbPath != null && smbConfig != null) {
+                    currentStreamUrl = com.nuvio.tv.core.downloads.SmbLoopbackServer.urlFor(smbConfig, smbPath)
+                    effectiveInternalPlayerEngine = InternalPlayerEngine.MVP_PLAYER
+                    // Old AVIs (DivX/Xvid with B-frames) go out of sync after a seek through the
+                    // device's hardware MPEG-4 decoder. At 640x480 software is cheap and exact.
+                    mpvHardwareDecodeModeSetting = com.nuvio.tv.data.local.MpvHardwareDecodeMode.DISABLED
+                }
             }
             require(!isStalker || effectiveInternalPlayerEngine == InternalPlayerEngine.EXOPLAYER) {
                 "Stalker playback requires the internal ExoPlayer. Select ExoPlayer in player settings."
@@ -601,6 +627,7 @@ internal fun PlayerRuntimeController.initializePlayer(
                     .setInitialBitrateEstimate(ADAPTIVE_INITIAL_BITRATE_ESTIMATE_BPS)
                     .build()
             }
+            throughputMeter = rawBandwidthMeter
             val bandwidthMeter = SafeBandwidthMeter(rawBandwidthMeter, isHls)
 
             val resolvedStreamMime = currentStreamMimeType ?: PlayerMediaSourceFactory.inferMimeType(
@@ -1160,9 +1187,16 @@ internal fun PlayerRuntimeController.initializePlayer(
                     extractorsFactory = effectiveExtractorsFactory,
                     subtitleParserFactory = null
                 )
-                val playerDataSourceFactory = prepared?.policy?.let {
-                    androidx.media3.datasource.DefaultDataSource.Factory(context, it.httpFactory())
-                } ?: PlayerPlaybackNetworking.createDataSourceFactory(context, headers)
+                val playerDataSourceFactory = com.nuvio.tv.core.downloads.DownloadAwareDataSourceFactory(
+                    httpFactory = {
+                        prepared?.policy?.let {
+                            androidx.media3.datasource.DefaultDataSource.Factory(context, it.httpFactory())
+                        } ?: PlayerPlaybackNetworking.createDataSourceFactory(context, headers)
+                    },
+                    context = context,
+                    // Read when the file is opened, not now: the share's settings are a file read.
+                    configProvider = { com.nuvio.tv.livetv.record.SmbSettings.load(context) }
+                )
                 ExoPlayer.Builder(context)
                     .setBandwidthMeter(bandwidthMeter)
                     .setTrackSelector(trackSelector!!)
@@ -1191,9 +1225,16 @@ internal fun PlayerRuntimeController.initializePlayer(
                 com.nuvio.tv.libass.media.AssHandler.setRenderScale(
                     playerSettings.libassRenderScale.scale
                 )
-                val playerDataSourceFactory = prepared?.policy?.let {
-                    androidx.media3.datasource.DefaultDataSource.Factory(context, it.httpFactory())
-                } ?: PlayerPlaybackNetworking.createDataSourceFactory(context, headers)
+                val playerDataSourceFactory = com.nuvio.tv.core.downloads.DownloadAwareDataSourceFactory(
+                    httpFactory = {
+                        prepared?.policy?.let {
+                            androidx.media3.datasource.DefaultDataSource.Factory(context, it.httpFactory())
+                        } ?: PlayerPlaybackNetworking.createDataSourceFactory(context, headers)
+                    },
+                    context = context,
+                    // Read when the file is opened, not now: the share's settings are a file read.
+                    configProvider = { com.nuvio.tv.livetv.record.SmbSettings.load(context) }
+                )
                 ExoPlayer.Builder(context)
                     .setBandwidthMeter(bandwidthMeter)
                     .setLoadControl(loadControl)
@@ -1215,6 +1256,15 @@ internal fun PlayerRuntimeController.initializePlayer(
             activePlayerUsesLibass = useLibass
             libassPipelineSwitchInFlight = false
 
+            // Anime4K on ExoPlayer (ported from NuvioMobile-Enhanced). Empty unless one of the two options is on.
+            // The single video-effect slot is shared with libass, so the anime passes go first when both are on.
+            val animeEffects = AnimeShaderFiles.exoVideoEffects(
+                context,
+                mpvAnimeUpscalerEnabledSetting,
+                mpvAnimeLineSharpenEnabledSetting
+            )
+            var animeEffectsSetWithLibass = false
+
             if (useLibass) {
                 _exoPlayer?.getAssHandlerCompat()?.let { handler ->
                     handler.applyAssFontScaleCompat(
@@ -1230,7 +1280,8 @@ internal fun PlayerRuntimeController.initializePlayer(
                     if (shouldApplyEffects) {
                         val effect = com.nuvio.tv.libass.media.effect.AssVideoEffectAsync(handler)
                         activeAssVideoEffect = effect
-                        _exoPlayer?.setVideoEffects(listOf(effect))
+                        animeEffectsSetWithLibass = true
+                        _exoPlayer?.setVideoEffects(animeEffects + effect)
                     } else {
                         activeAssVideoEffect = null
                     }
@@ -1238,6 +1289,11 @@ internal fun PlayerRuntimeController.initializePlayer(
                     handler.subtitleDelayUs = subtitleDelayUs.get() + streamSubtitleDelayUs.get()
                     handler.audioDelayUs = audioDelayUs.get()
                 }
+            }
+
+            // Anime4K alone (no libass effect on this stream): it takes the video-effect slot.
+            if (animeEffects.isNotEmpty() && !animeEffectsSetWithLibass) {
+                _exoPlayer?.setVideoEffects(animeEffects)
             }
 
             _exoPlayer?.apply {
@@ -2140,6 +2196,32 @@ internal fun PlayerRuntimeController.initializePlayer(
                 )
             }
         }
+    }
+}
+
+/**
+ * Whether a local file has to be played by libmpv rather than ExoPlayer.
+ *
+ * ExoPlayer opens MP4, Matroska, WebM, TS, MPEG and MOV, and decodes what Android's MediaCodec
+ * offers for them. It has no AVI extractor at all, which is the case that matters here: a
+ * downloaded AVI simply never starts. libmpv carries ffmpeg, so it reads AVI and the older codecs
+ * inside it (DivX, XviD, MS-MPEG4) in software.
+ *
+ * Null means "nothing known about this one" — the caller then keeps whatever engine was chosen,
+ * rather than guessing at a file it cannot see the inside of.
+ */
+internal fun localFileNeedsMpv(url: String, filename: String?): Boolean? {
+    val name = (filename?.takeIf { it.isNotBlank() } ?: url).lowercase(java.util.Locale.US)
+    val path = name.substringBefore('?').substringBefore('#')
+    val extension = path.substringAfterLast('.', missingDelimiterValue = "")
+    return when (extension) {
+        // Containers Media3 opens less reliably, and whose codecs (DivX/Xvid, old WMV, RealVideo)
+        // Android's decoders often lack. Note Media3 *does* ship an AviExtractor, so AVI is not a
+        // container ExoPlayer cannot read — this is a codec-coverage judgement, not a hard fact.
+        "avi", "divx", "flv", "wmv", "asf", "rmvb", "rm", "vob", "ogm", "3gp", "3g2" -> true
+        // Media3 has a real extractor and Android decodes the usual codecs inside.
+        "mp4", "m4v", "mkv", "webm", "ts", "mts", "m2ts", "mov", "mpeg", "mpg", "m2v" -> false
+        else -> null
     }
 }
 
