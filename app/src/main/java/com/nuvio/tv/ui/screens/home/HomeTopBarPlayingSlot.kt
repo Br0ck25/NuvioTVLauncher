@@ -2,12 +2,12 @@ package com.nuvio.tv.ui.screens.home
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.updateTransition
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
@@ -26,10 +26,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -49,7 +51,7 @@ import kotlinx.coroutines.delay
  * vertical carousel. With only one of them it simply shows. With both, the one that started last shows (a game going
  * live, or music starting), the other behind a small arrow. Up on Now Playing pushes it up out of the spot and rolls the score in from below (with a down arrow), Down rolls them back. A live score
  * change brings the score in for a few seconds, unless the remote is on this spot. Several live games cross-fade; a
- * game hidden with a held OK shrinks and fades away.
+ * final or game to come hidden with a held OK shrinks and fades away at once; live games can't be hidden.
  */
 @Composable
 fun HomeTopBarPlayingSlot() {
@@ -63,7 +65,8 @@ fun HomeTopBarPlayingSlot() {
     var upShown by remember { mutableStateOf(false) }
     var flashing by remember { mutableStateOf(false) }
     var slotFocused by remember { mutableStateOf(false) }
-    // After a held OK dismisses the game, the card stays until OK is let go (or the release would press what's next).
+    // After a held OK hides a game, it stays (invisible, holding the remote) until OK is let go, and that release is
+    // swallowed: otherwise it would press what's next, like Now Playing's song button.
     var releasing by remember { mutableStateOf(false) }
     // Just let go after hiding a game: what goes shrinks and fades instead of rolling.
     var justHid by remember { mutableStateOf(false) }
@@ -125,6 +128,7 @@ fun HomeTopBarPlayingSlot() {
                 if (releasing && ok && event.type == KeyEventType.KeyUp) {
                     releasing = false
                     justHid = true
+                    return@onPreviewKeyEvent true // the release of the hold presses nothing
                 }
                 if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
                 when {
@@ -136,8 +140,15 @@ fun HomeTopBarPlayingSlot() {
     ) {
         val transition = updateTransition(showSports, label = "topBarPlayingSlot")
         transition.AnimatedContent(
-            // Clipped to the spot only while it rolls, so the goal glow can spill out at rest.
-            modifier = if (transition.isRunning) Modifier.clipToBounds() else Modifier,
+            // Clipped top and bottom only while it rolls, from its first frame (isRunning turns on a frame late, which
+            // showed the incoming card outside the spot for a frame), so the goal glow can spill out at rest.
+            modifier = Modifier.drawWithContent {
+                if (transition.currentState == transition.targetState && !transition.isRunning) {
+                    drawContent()
+                } else {
+                    clipRect(left = -size.width, right = size.width * 2, top = 0f, bottom = size.height) { this@drawWithContent.drawContent() }
+                }
+            },
             transitionSpec = {
                 // Carousel: the score rolls in from below as Now Playing is pushed up, and back again.
                 val dir = if (targetState) 1 else -1
@@ -163,17 +174,24 @@ fun HomeTopBarPlayingSlot() {
                     contentAlignment = Alignment.CenterEnd,
                     label = "topBarSportsGame"
                 ) { ev ->
-                    HomeSportsCardBody(
-                        ev = ev,
-                        focusRequester = sportsFocus,
-                        goal = sports.goal,
-                        onOpen = { openGame(ev.id) },
-                        onDismiss = {
-                            releasing = true
-                            upShown = false
-                            HomeSportsScores.dismiss(context, homeDismissKey(ev))
-                        }
-                    )
+                    // A hidden game shrinks and fades at once; it stays (invisible, keeping the remote) until OK is let go.
+                    val gone by animateFloatAsState(if (releasing && ev.id == lastGame?.id) 0f else 1f, tween(320), label = "homeSportsHide")
+                    Box(Modifier.graphicsLayer { alpha = gone; scaleX = 0.86f + 0.14f * gone; scaleY = scaleX }) {
+                        HomeSportsCardBody(
+                            ev = ev,
+                            focusRequester = sportsFocus,
+                            goal = sports.goal,
+                            onOpen = { openGame(ev.id) },
+                            // Live games stay, like music: only finals and games to come can be hidden.
+                            onDismiss = {
+                                if (ev.state != GameState.LIVE) {
+                                    releasing = true
+                                    upShown = false
+                                    HomeSportsScores.dismiss(context, homeDismissKey(ev))
+                                }
+                            }
+                        )
+                    }
                 }
             } else {
                 HomeNowPlayingCard(focusRequester = playingFocus)
@@ -197,7 +215,6 @@ fun HomeTopBarPlayingSlot() {
 private const val FLASH_MS = 6_000L
 private const val ROLL_MS = 340
 
-/** A hidden game shrinks and fades away; what's next fades in just after. */
+/** After a hidden game (already shrunk and faded while OK was held): what's next fades in. */
 private fun hideTransform() =
-    (fadeIn(tween(300, delayMillis = 220)) + scaleIn(tween(300, delayMillis = 220), initialScale = 0.96f))
-        .togetherWith(fadeOut(tween(320)) + scaleOut(tween(320), targetScale = 0.86f))
+    (fadeIn(tween(300)) + scaleIn(tween(300), initialScale = 0.96f)).togetherWith(fadeOut(tween(1)))

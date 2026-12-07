@@ -141,7 +141,7 @@ internal fun pickHomeGames(
     now: Long = System.currentTimeMillis()
 ): List<SportsEvent> {
     val mine = events.filter { ev ->
-        ev.away != null && ev.home != null && homeDismissKey(ev) !in dismissed &&
+        ev.away != null && ev.home != null && (ev.state == GameState.LIVE || homeDismissKey(ev) !in dismissed) &&
             ev.sides.any { follows.followsTeam(ev.leagueId, it.team.id) }
     }
     val live = mine.filter { it.state == GameState.LIVE }.sortedByDescending { it.startMs }
