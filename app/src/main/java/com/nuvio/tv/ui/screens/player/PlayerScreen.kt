@@ -1744,7 +1744,7 @@ fun PlayerScreen(
         }
 
         val skipButtonBottomPadding by animateDpAsState(
-            targetValue = if (uiState.showControls) 122.dp else 30.dp,
+            targetValue = if (uiState.showControls) com.nuvio.tv.mobile.mobileDp(122.dp, 200.dp) else 30.dp, // Fork: clear the taller phone control bar
             animationSpec = tween(durationMillis = NuvioMotion.tokens.durations.fast),
             label = "skipButtonBottomPadding"
         )

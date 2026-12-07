@@ -178,7 +178,7 @@ internal fun settingsRowColors(): CardColors = if (isFlatSettingsStyle()) {
 internal fun settingsRowBorder(
     contentAlpha: Float = 1f,
     shape: RoundedCornerShape = settingsRowShape()
-): CardBorder = if (isFlatSettingsStyle()) {
+): CardBorder = if (isFlatSettingsStyle() || com.nuvio.tv.mobile.rememberIsMobileView()) { // Fork: no focus ring on a phone
     CardDefaults.border(border = Border.None, focusedBorder = Border.None)
 } else {
     CardDefaults.border(
@@ -791,7 +791,7 @@ internal fun SettingsToggleRow(
                         text = title,
                         style = MaterialTheme.typography.bodyLarge,
                         color = NuvioTheme.colors.TextPrimary.copy(alpha = contentAlpha),
-                        maxLines = 1,
+                        maxLines = if (com.nuvio.tv.mobile.rememberIsMobileView()) 2 else 1, // Fork: long titles wrap on a phone
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false)
                     )
@@ -894,7 +894,7 @@ internal fun SettingsActionRow(
                         text = title,
                         style = MaterialTheme.typography.bodyLarge,
                         color = NuvioTheme.colors.TextPrimary.copy(alpha = contentAlpha),
-                        maxLines = 1,
+                        maxLines = if (com.nuvio.tv.mobile.rememberIsMobileView()) 2 else 1, // Fork: long titles wrap on a phone
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false)
                     )

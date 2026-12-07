@@ -72,4 +72,4 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `ui/screens/home/ModernHomeContent.kt` | Swipe the phone hero to change title (watches touches in the hero area without consuming them) |
 | `ui/screens/detail/*Section.kt`, `HeroSection.kt` | Phone: 16dp side margins; Play button doesn't grow past the screen |
 | `livetv/ui/LiveTvGuideScreen.kt` | Phone: tap a channel or show to play; swipe the list; no "now" chip |
-| `livetv/sports/*` | Phone: tap plays in the window on All Events; Sports starts with nothing playing; hero swipe; Tables, League Networks and game page stack |
+| `livetv/sports/*` | Phone: tap opens details, hold plays in the window on All Events; Sports starts with nothing playing; hero swipe; Tables, League Networks and game page stack |

@@ -774,7 +774,7 @@ private fun SportsHub(
             onShowAll = { onChip(CHIP_ALL) },
             onPick = onPick,
             // Fork: a tap on a phone plays the game in the window
-            onOpen = if (com.nuvio.tv.mobile.MobileMode.scaffoldShown && videoOn) onQuickWatch else onOpen,
+            onOpen = onOpen,
             onQuickWatch = onQuickWatch,
             leaguesLine = if (effectiveChip == CHIP_ALL && leagueView == null) leaguesLine else null,
             leaguesBarReq = leaguesBarReq,
