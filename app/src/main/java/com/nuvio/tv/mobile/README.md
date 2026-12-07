@@ -77,3 +77,7 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `ui/screens/settings/ProfileSettingsContent.kt`, `MainActivity.kt` | Phone: no "Return to profile picker after" row and no idle return; `MobileMode.switchProfile` feeds the Settings "Switch profile" row |
 | `ui/screens/player/PlayerScreen.kt` | Phone: back button top-left exits the player; Skip button lifted clear of the control bar |
 | `ui/screens/settings/SettingsDesignSystem.kt`, `ui/components/GridContentCard.kt` | Phone: no focus ring; long Settings row titles wrap |
+| `ui/theme/Theme.kt`, `ui/components/NuvioDialog.kt` | Phone touch bridge (`mobileSemanticTap`): a tap nothing else handled triggers the TV widget's click action under the finger |
+| `ui/navigation/NuvioNavHost.kt` (FolderDetail) | Phone: provides `LocalMobileSeeAll` so a folder's row ">" opens the list |
+| `youtube/YouTubeScreen.kt`, `music/MusicAccountScreen.kt` | Phone: sign-in shows code boxes and a tappable link (`MobileSignIn`) instead of a QR code |
+| `youtube/YouTubeSettings.kt` | Phone: OneTube grids and rows are two posters wide |

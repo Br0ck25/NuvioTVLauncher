@@ -1152,6 +1152,12 @@ private fun SignInPanel(account: YouTubeAccountState, onCancel: () -> Unit) {
             runCatching { QrCodeGenerator.generate(link, 480, margin = 1).asImageBitmap() }.getOrNull()
         }
     }
+    if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Fork: code boxes and a tappable link on a phone, no QR
+        Box(Modifier.fillMaxSize(), Alignment.Center) {
+            com.nuvio.tv.mobile.MobileSignIn(stringResource(R.string.onetube_sign_in_title), stringResource(R.string.onetube_phone_code_hint, account.url), account.url, account.activateLink, account.code.orEmpty(), stringResource(R.string.onetube_waiting_approval), stringResource(R.string.action_cancel), onCancel)
+        }
+        return
+    }
     Box(Modifier.fillMaxSize(), Alignment.Center) {
         Row(horizontalArrangement = Arrangement.spacedBy(48.dp), verticalAlignment = Alignment.CenterVertically) {
             qr?.let {

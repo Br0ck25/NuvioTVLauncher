@@ -2401,7 +2401,7 @@ private fun ProfilePinOverlay(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = ProfileSelectionSpacing.ScreenPaddingHorizontal),
+                .padding(horizontal = com.nuvio.tv.mobile.mobileDp(ProfileSelectionSpacing.ScreenPaddingHorizontal, 16.dp)),
             verticalArrangement = if (shouldUseCompactLayout) Arrangement.Top else Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -2465,12 +2465,21 @@ private fun ProfilePinOverlay(
 
             Spacer(modifier = Modifier.height(backHintGap))
 
+            if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Fork: a Cancel button instead of "press back" on a phone
+                OverlayButton(
+                    text = stringResource(R.string.profile_cancel),
+                    isPrimary = false,
+                    modifier = Modifier.widthIn(min = 200.dp),
+                    onClick = onDismiss
+                )
+            } else {
             Text(
                 text = stringResource(R.string.profile_pin_overlay_back_hint),
                 color = NuvioTheme.colors.TextTertiary,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Medium
             )
+            }
 
             Spacer(modifier = Modifier.height(contentBottomPadding))
         }
@@ -2517,12 +2526,12 @@ private fun ProfilePinBoxes(
     modifier: Modifier = Modifier
 ) {
     val boxSize by animateDpAsState(
-        targetValue = if (compactMode) 90.dp else ProfileSelectionSpacing.PinBoxSize,
+        targetValue = com.nuvio.tv.mobile.mobileDp(if (compactMode) 90.dp else ProfileSelectionSpacing.PinBoxSize, 64.dp), // Fork: four boxes fit a phone
         animationSpec = tween(NuvioMotion.tokens.durations.fast),
         label = "pinBoxSize"
     )
     val boxGap by animateDpAsState(
-        targetValue = if (compactMode) 10.dp else ProfileSelectionSpacing.PinBoxGap,
+        targetValue = com.nuvio.tv.mobile.mobileDp(if (compactMode) 10.dp else ProfileSelectionSpacing.PinBoxGap, 10.dp),
         animationSpec = tween(NuvioMotion.tokens.durations.fast),
         label = "pinBoxGap"
     )
