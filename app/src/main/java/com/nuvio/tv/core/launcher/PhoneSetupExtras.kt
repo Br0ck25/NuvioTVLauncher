@@ -1,6 +1,32 @@
 package com.nuvio.tv.core.launcher
 
 import android.content.Context
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import androidx.tv.material3.MaterialTheme
+import androidx.tv.material3.OutlinedButton
+import androidx.tv.material3.Text
+import com.nuvio.tv.R
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -23,6 +49,8 @@ import kotlinx.coroutines.launch
  */
 internal object PhoneSetupHost {
     private var session: PhonePairingSession? = null
+    /** The phone's page is open, so the phone carries on with sign-in and the TV waits ([PhoneSignInBridge]). */
+    val active = MutableStateFlow(false)
     private var watchdog: Job? = null
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
@@ -32,6 +60,7 @@ internal object PhoneSetupHost {
         val setup = LocalAdbSetupFactory.create(context) ?: return null
         val s = PhonePairingSession(context, setup, firstRun = true).also { it.startPhoneServer() }
         session = s
+        active.value = true
         // The page can run tools on this TV, so it doesn't stay open on the network for good: it closes once nobody
         // has used it for a while after the TV's part is done.
         watchdog = scope.launch {
@@ -50,6 +79,7 @@ internal object PhoneSetupHost {
         watchdog?.cancel()
         session?.stop()
         session = null
+        active.value = false
     }
 
     private const val IDLE_CLOSE_MS = 15 * 60_000L
@@ -83,6 +113,37 @@ internal object PhoneSignInBridge {
             }
         }
         LaunchedEffect(Unit) { skips.collect { skip() } }
+        // First run set up from the phone: the phone is where the sign-in is, so the TV says so instead of showing its
+        // own QR code (still there underneath, for "Sign in on this TV instead" or Back).
+        val phoneActive by PhoneSetupHost.active.collectAsState()
+        var onTv by rememberSaveable { mutableStateOf(false) }
+        if (firstRun && phoneActive && !onTv && !isSignedIn) PhoneSignInCover { onTv = true }
+    }
+
+    @Composable
+    private fun PhoneSignInCover(onTvInstead: () -> Unit) {
+        Dialog(onDismissRequest = onTvInstead, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+            val focus = remember { FocusRequester() }
+            LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
+            Column(
+                Modifier.fillMaxSize().background(Color.Black).padding(horizontal = 120.dp),
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(stringResource(R.string.setup_phone_signin_heading), style = MaterialTheme.typography.displaySmall, color = Color.White)
+                Spacer(Modifier.height(16.dp))
+                Text(
+                    stringResource(R.string.setup_phone_signin_body),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = Color.White.copy(alpha = 0.7f),
+                    textAlign = TextAlign.Center
+                )
+                Spacer(Modifier.height(32.dp))
+                OutlinedButton(onClick = onTvInstead, modifier = Modifier.focusRequester(focus)) {
+                    Text(stringResource(R.string.setup_phone_signin_tv_instead))
+                }
+            }
+        }
     }
 }
 
@@ -101,7 +162,7 @@ internal object PhoneSetupChecks {
             if (r.passthroughLabels.isNotEmpty()) add("Passes to your speakers: " + r.passthroughLabels.joinToString(", "))
             add("Frame rate matching: " + if (r.frameRateSwitching) "supported" else "not supported")
             add("")
-            add("Suggested settings for this TV are under Settings → Playback on the TV.")
+            add("The full report and suggested settings are on the TV under Settings → Playback → Device Capabilities.")
         }.joinToString("\n")
     }
 

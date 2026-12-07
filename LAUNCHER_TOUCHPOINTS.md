@@ -51,8 +51,8 @@ To check whether a bug is ours or Nuvio One's, build that tag. If the bug is the
 | `ClassicHomeContent`, `GridHomeContent`, `ModernHomeContent`, `ModernHomeRowsList`, `ModernHomeModels`, `ModernHomePresentation` | The Apps row as a row type (`when` branches, `InstalledAppsHomeRow` call) and "Home key / second Back goes to the top" (`focusTopOfHome`, still inline: it uses these files' local state) |
 | `ModernHomeRowsList.kt`, `livetv/home/LiveTvHomeRow.kt` | Up from the top row opens a Live TV row tucked above it directly (`LiveTvHomeReveal.revealFromBelow()`, the reveal spot's `FocusRequester`) before a plain move Up, which could reach the launcher's top-right buttons |
 | `HomeViewModel`, `HomeViewModelCatalogPipeline`, `HomeViewModelCatalogUtils`, `HomeUiState`, `CatalogOrderViewModel` | The Apps row is a catalog entry, so it can be reordered and turned off in Reorder Home Catalogs |
-| `NuvioNavHost.kt`, `Screen.kt` | Apps route, settings navigation, `onOpenLibrary` for Home |
-| `SettingsScreen`, `SettingsCatalog`, `SettingsSearch`, `SideMenuSettingsContent`, `CalendarModels` (`SideMenuPages`) | Default Launcher and Remote Buttons settings, Apps and Settings menu toggles |
+| `NuvioNavHost.kt`, `Screen.kt` | Apps route, settings navigation, `onOpenLibrary` for Home, side-menu room on Curio |
+| `SettingsScreen`, `SettingsCatalog`, `SettingsSearch`, `SideMenuSettingsContent`, `CalendarModels` (`SideMenuPages`) | Default Launcher and Remote Buttons settings, Apps, Curio and Settings menu toggles |
 | `LayoutPreferenceDataStore`, `LayoutSettingsViewModel`, `LayoutCardSettings`, `LayoutHomeSettings` | Tile size and "pill shows profile" settings |
 | `ModernHomeRows.kt` (row scroll), `InstalledAppsHomeRow` | `rememberRowEndEase(...)` around the row's `BringIntoViewSpec`: near a row's end the scroll asks for no more than is left, so it eases into the end instead of stopping hard (`Fork:`) |
 | `ModernHomeRows.kt` (`ModernCarouselCard`), `CollectionRowSection.kt` | `rememberSettledFocus(isFocused)` decides when a collection card's focus GIF starts: only after focus rests about half a second (`Fork:`) |

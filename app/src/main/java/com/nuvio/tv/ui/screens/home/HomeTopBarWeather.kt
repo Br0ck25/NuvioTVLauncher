@@ -132,7 +132,8 @@ internal fun HomeTopBarWeather() {
     }
 }
 
-private val WeatherGrey = Color.White.copy(alpha = 0.78f)
+// A solid grey, clearly a step down from the white clock (a see-through white still read as white).
+private val WeatherGrey = Color(0xFF9A9DA3)
 
 /** The same reading in the gear panel, beside the date and in its style. Shows nothing until Home has fetched it. */
 @Composable

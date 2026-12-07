@@ -492,6 +492,8 @@ private fun <T> PageChoice(
         value = "‹  ${optionLabel(selected)}  ›",
         onClick = { step(1) },
         leadingIcon = icon,
+        // The ‹ › around the value are the arrows; the row's own › would be a third.
+        trailingIcon = NoArrow,
         modifier = Modifier.onPreviewKeyEvent { event ->
             if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
             when (event.key) {
@@ -502,3 +504,6 @@ private fun <T> PageChoice(
         }
     )
 }
+
+/** Draws nothing: takes the place of the settings row's trailing arrow. */
+private val NoArrow = ImageVector.Builder("NoArrow", 1.dp, 1.dp, 1f, 1f).build()

@@ -112,13 +112,13 @@ internal fun PhoneSetupWelcome(
             )
             Spacer(Modifier.height(22.dp))
             session.phoneUrl?.let { url ->
-                val qr = remember(url) { runCatching { com.nuvio.tv.core.qr.QrCodeGenerator.generate(url, 360) }.getOrNull() }
+                val qr = remember(url) { runCatching { com.nuvio.tv.core.qr.QrCodeGenerator.generate(url, 480, margin = 1) }.getOrNull() }
                 Row(horizontalArrangement = Arrangement.spacedBy(20.dp), verticalAlignment = Alignment.CenterVertically) {
                     qr?.let {
                         Image(
                             bitmap = it.asImageBitmap(),
                             contentDescription = stringResource(R.string.self_setup_scan_phone),
-                            modifier = Modifier.size(170.dp).clip(RoundedCornerShape(16.dp)).background(Color.White).padding(10.dp)
+                            modifier = Modifier.size(230.dp).clip(RoundedCornerShape(16.dp)).background(Color.White).padding(10.dp)
                         )
                     }
                     // No camera to scan with: the same page opens from any browser on the Wi-Fi.
@@ -150,12 +150,14 @@ internal fun PhoneSetupWelcome(
                 Text(progress ?: stringResource(R.string.self_setup_waiting), color = if (failed) Color(0xFFFF8A80) else Color.White, fontSize = 15.sp)
             }
             Spacer(Modifier.height(22.dp))
-            OutlinedButton(onClick = onTvInstead, modifier = Modifier.fillMaxWidth().focusRequester(first)) {
-                Text(stringResource(R.string.setup_phone_first_tv_instead))
-            }
-            Spacer(Modifier.height(10.dp))
-            OutlinedButton(onClick = onSkip, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.wizard_skip))
+            // Side by side, leaving the height to the QR code.
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                OutlinedButton(onClick = onTvInstead, modifier = Modifier.weight(1f).focusRequester(first)) {
+                    Text(stringResource(R.string.setup_phone_first_tv_instead))
+                }
+                OutlinedButton(onClick = onSkip, modifier = Modifier.weight(1f)) {
+                    Text(stringResource(R.string.wizard_skip))
+                }
             }
         }
     )
