@@ -37,6 +37,13 @@ object MobileMode {
 @Composable
 fun rememberIsMobileView(): Boolean = MobileMode.hold || LocalConfiguration.current.orientation == Configuration.ORIENTATION_PORTRAIT
 
-/** The device is a phone (small screen), whichever way it is held; the player runs in landscape on one and still needs touch. */
+/**
+ * The device is a phone (small screen), whichever way it is held; the player runs in landscape on one and still needs touch.
+ * Never a TV: most 1080p TV boxes report a 540dp short side, under the 600dp phone line.
+ */
 @Composable
-fun rememberIsPhoneDevice(): Boolean = LocalConfiguration.current.smallestScreenWidthDp < 600
+fun rememberIsPhoneDevice(): Boolean {
+    val c = LocalConfiguration.current
+    return (c.uiMode and Configuration.UI_MODE_TYPE_MASK) != Configuration.UI_MODE_TYPE_TELEVISION &&
+        c.smallestScreenWidthDp < 600
+}
