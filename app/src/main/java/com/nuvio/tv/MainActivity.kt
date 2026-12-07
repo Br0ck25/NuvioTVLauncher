@@ -3276,12 +3276,15 @@ private fun navigateToDrawerRoute(
             // Settings opens on top of the section it came from, so Back returns to that section.
             navController.navigate(targetRoute) { launchSingleTop = true }
         } else {
+            // Fork: with Settings (or one of its pages) on the stack, don't save or restore tab state:
+            // a saved copy of Settings came back on top of the tab that was tapped.
+            val keepTabState = navController.currentBackStack.value.none { it.destination.route == Screen.Settings.route }
             navController.navigate(targetRoute) {
                 popUpTo(navController.graph.startDestinationId) {
-                    saveState = true
+                    saveState = keepTabState
                 }
                 launchSingleTop = true
-                restoreState = true
+                restoreState = keepTabState
             }
         }
     } catch (e: IllegalArgumentException) {
