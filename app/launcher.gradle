@@ -102,6 +102,17 @@ if (launcherTestAbi != "x86_64") {
     rootProject.findProject(":vpn-android")?.tasks?.matching { it.name in ["compileHttpTunnelAmd64", "compileHttpTunnel386"] }
         ?.configureEach { enabled = false }
 }
+// The same for the recording tool's commercial finder (Comskip), compiled for four ABIs by native/dvr.
+if (launcherTestAbi != "x86_64") {
+    tasks.matching { it.name in ["buildRecordingComskipx86", "buildRecordingComskipx86_64"] }.configureEach { enabled = false }
+}
+// Nuvio One 1.2.0-beta.5 packages its Usenet engine (libnuvio_usenet.so, a Go program, about 9 MB for the two ARM ABIs)
+// but nothing in the app starts it yet: its Kotlin side (core/usenet, UsenetSidecar) is only in a test. Leave the
+// engine out, and skip fetching it, until that package exists in src/main; then this turns itself off.
+if (!file("src/main/java/com/nuvio/tv/core/usenet").exists()) {
+    jniLibs.excludes.add("lib/*/libnuvio_usenet.so")
+    tasks.matching { it.name.startsWith("buildUsenet") }.configureEach { enabled = false }
+}
 // The built-in VLC player's native libraries (VLC carries its own FFmpeg). With them left out the app moves a
 // saved VLC choice to Auto and hides the option (LauncherVlc). -PincludeVlc=true puts VLC back.
 if ((project.findProperty("includeVlc") as String)?.toBoolean() != true) {
