@@ -93,7 +93,7 @@
 3 app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerRuntimeControllerStreams.kt
 1 app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerRuntimeControllerSubtitleTiming.kt
 2 app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerRuntimeControllerTracks.kt
-89 app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerScreen.kt
+88 app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerScreen.kt
 24 app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerUiState.kt
 8 app/src/main/java/com/nuvio/tv/ui/screens/player/audiosync/asr/AsrModel.kt
 146 app/src/main/java/com/nuvio/tv/ui/screens/profile/ProfileSettingsCopyDialogs.kt
