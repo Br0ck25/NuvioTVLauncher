@@ -12,11 +12,15 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.Icon
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -43,6 +47,7 @@ private val mainRoutes = listOf(
     com.nuvio.tv.ui.navigation.Screen.Home.route,
     com.nuvio.tv.ui.navigation.Screen.Search.route,
     com.nuvio.tv.ui.navigation.Screen.Library.route,
+    com.nuvio.tv.ui.navigation.Screen.LiveTv.route, // the sixth icon, after Library
 )
 
 private fun barItems(pages: List<DrawerItem>): List<DrawerItem> =
@@ -104,6 +109,14 @@ fun MobileScaffold(
                 discoverIsRoot = com.nuvio.tv.ui.navigation.Screen.Discover.route in rootRoutes,
             )
             GlobalStatsOverlay()
+            if (currentRoute != null && currentRoute.substringBefore('?') in routesNeedingBack) {
+                Box(
+                    Modifier.align(Alignment.TopStart).statusBarsPadding().padding(8.dp).size(44.dp).clip(androidx.compose.foundation.shape.CircleShape)
+                        .background(Color.Black.copy(alpha = 0.55f))
+                        .clickable(role = Role.Button) { navController.popBackStack() },
+                    contentAlignment = Alignment.Center,
+                ) { Icon(androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color.White) }
+            }
         }
         if (currentRoute in rootRoutes) {
             Row(
@@ -226,3 +239,11 @@ private fun MobileMoreSheet(pages: List<DrawerItem>, selectedRoute: String?, onS
 @Composable
 private fun Modifier.androidx_verticalScroll(): Modifier =
     this.verticalScroll(androidx.compose.foundation.rememberScrollState())
+
+/** Pages pushed from a menu that have no back button of their own; the phone floats one over their top-left corner. */
+private val routesNeedingBack = setOf(
+    "live_tv_settings", "recordings", "calendar", "tmdb_settings", "theme_settings", "playback_settings", "about",
+    "supporters_contributors", "licenses_attributions", "addon_manager", "catalog_order", "plugins", "layout_selection",
+    "layout_settings", "account", "manage_profiles", "auth_sign_in", "auth_qr_sign_in", "sync_code_generate",
+    "sync_code_claim", "collections", "collection_editor", "trakt", "watch_party", "on_demand",
+)

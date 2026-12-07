@@ -28,6 +28,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.width
@@ -98,7 +101,8 @@ fun AuthQrSignInScreen(
     val fullAccount = uiState.authState as? AuthState.FullAccount
     val isSignedIn = fullAccount != null
     val isOnboardingMode = onContinue != null
-    val useEmailLogin = viewModel.usesEmailPasswordLogin
+    val phoneView = com.nuvio.tv.mobile.rememberIsMobileView() // Fork: email and password on a phone, no QR
+    val useEmailLogin = viewModel.usesEmailPasswordLogin || phoneView
     val useQrLogin = !useEmailLogin
     val isApproved = remember(uiState.qrLoginStatus) {
         uiState.qrLoginStatus?.contains("approved", ignoreCase = true) == true
@@ -179,13 +183,13 @@ fun AuthQrSignInScreen(
             .background(Color.Black)
             .authGradientBackground()
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxSize(),
-        ) {
+        val stackModifier = if (phoneView) Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()) else Modifier.fillMaxSize()
+        val authLayout: @Composable (@Composable (Modifier) -> Unit) -> Unit = { content ->
+            if (phoneView) Column(stackModifier, horizontalAlignment = Alignment.CenterHorizontally) { content(Modifier) } else Row(stackModifier) { content(Modifier.weight(1f)) }
+        }
+        authLayout { weightMod ->
             AuthQrBrandPanel(
-                modifier = Modifier
-                    .weight(1f)
+                modifier = if (phoneView) Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 32.dp) else weightMod
                     .fillMaxHeight()
                     .padding(start = 56.dp, end = 56.dp),
                 isSignedIn = isSignedIn,
@@ -194,9 +198,9 @@ fun AuthQrSignInScreen(
             )
 
             AuthQrLoginPane(
-                modifier = Modifier
+                modifier = (if (phoneView) Modifier.fillMaxWidth().padding(bottom = 32.dp) else Modifier
                     .width(460.dp)
-                    .fillMaxHeight()
+                    .fillMaxHeight())
                     .background(AuthPaneBackground)
                     .drawBehind {
                         drawLine(
@@ -685,6 +689,7 @@ private fun AuthTermsAcknowledgement() {
     ) {
         Text(
             text = stringResource(R.string.auth_qr_terms_prefix),
+            modifier = Modifier.weight(1f, fill = false),
             style = MaterialTheme.typography.bodyMedium.copy(
                 color = AuthTextSecondary,
                 fontSize = 13.sp,

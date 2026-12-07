@@ -81,3 +81,6 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `ui/navigation/NuvioNavHost.kt` (FolderDetail) | Phone: provides `LocalMobileSeeAll` so a folder's row ">" opens the list |
 | `youtube/YouTubeScreen.kt`, `music/MusicAccountScreen.kt` | Phone: sign-in shows code boxes and a tappable link (`MobileSignIn`) instead of a QR code |
 | `youtube/YouTubeSettings.kt` | Phone: OneTube grids and rows are two posters wide |
+| `ui/screens/collection/FolderDetailScreen.kt` | Phone: a folder row's ">" opens that row's items as a grid (`MobileFolderSeeAll`) |
+| `ui/screens/account/AuthQrSignInScreen.kt` | Phone: email and password form, stacked and scrollable, instead of the QR code |
+| `mobile/MobileScaffold.kt` | Phone: floating back button on menu pages with none of their own; Live TV is the sixth bar icon |

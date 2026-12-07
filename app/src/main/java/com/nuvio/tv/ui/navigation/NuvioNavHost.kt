@@ -2471,9 +2471,6 @@ private fun PlaybackNavHost(
                 navArgument("folderId") { type = NavType.StringType }
             )
         ) {
-            androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.mobile.LocalMobileSeeAll provides { catalogId, addonId, type -> // Fork: the phone's ">" on a folder's rows
-                navController.navigate(Screen.CatalogSeeAll.createRoute(catalogId, addonId, type))
-            }) {
             com.nuvio.tv.ui.screens.collection.FolderDetailScreen(
                 onNavigateToDetail = { itemId, itemType, addonBaseUrl ->
                     val heroBackdrop = HeroBackdropState.consumeAndClear()
@@ -2481,7 +2478,6 @@ private fun PlaybackNavHost(
                 },
                 onBack = { navController.popBackStack() }
             )
-            }
         }
 
         if (AppFeaturePolicy.pluginsEnabled) {
