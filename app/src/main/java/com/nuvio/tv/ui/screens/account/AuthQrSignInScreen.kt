@@ -13,6 +13,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
@@ -104,6 +105,7 @@ fun AuthQrSignInScreen(
     val phoneView = com.nuvio.tv.mobile.rememberIsMobileView() // Fork: email and password on a phone, no QR
     val useEmailLogin = viewModel.usesEmailPasswordLogin || phoneView
     val useQrLogin = !useEmailLogin
+    var linkRequested by remember { mutableStateOf(false) } // Fork: phone "Sign In with Link"
     val isApproved = remember(uiState.qrLoginStatus) {
         uiState.qrLoginStatus?.contains("approved", ignoreCase = true) == true
     }
@@ -156,13 +158,13 @@ fun AuthQrSignInScreen(
     }
 
     LaunchedEffect(isSignedIn) {
-        if (useQrLogin && isSignedIn && !uiState.qrLoginCode.isNullOrBlank()) {
+        if ((useQrLogin || linkRequested) && isSignedIn && !uiState.qrLoginCode.isNullOrBlank()) {
             viewModel.clearQrLoginSession()
         }
     }
 
     LaunchedEffect(isApproved, uiState.isLoading) {
-        if (useQrLogin && isApproved && !uiState.isLoading) {
+        if ((useQrLogin || linkRequested) && isApproved && !uiState.isLoading) {
             viewModel.exchangeQrLogin()
         }
     }
@@ -215,6 +217,9 @@ fun AuthQrSignInScreen(
                 isOnboardingMode = isOnboardingMode,
                 useEmailLogin = useEmailLogin,
                 onSignIn = viewModel::signIn,
+                linkRequested = linkRequested,
+                onStartLink = { linkRequested = true; viewModel.startQrLogin() },
+                onCancelLink = { linkRequested = false; viewModel.clearQrLoginSession() },
                 onRefreshOrSignOut = {
                     if (isSignedIn) {
                         showSignOutConfirmation = true
@@ -328,6 +333,9 @@ private fun AuthQrLoginPane(
     isOnboardingMode: Boolean,
     useEmailLogin: Boolean,
     onSignIn: (String, String) -> Unit,
+    linkRequested: Boolean = false,
+    onStartLink: () -> Unit = {},
+    onCancelLink: () -> Unit = {},
     onRefreshOrSignOut: () -> Unit,
     onBackOrContinue: () -> Unit,
     initialFocusRequester: FocusRequester
@@ -373,6 +381,10 @@ private fun AuthQrLoginPane(
                 onSignIn = onSignIn,
                 initialFocusRequester = initialFocusRequester
             )
+            if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Fork: sign in with a link, like Nuvio
+                Spacer(modifier = Modifier.height(20.dp))
+                MobileLinkSignIn(uiState, linkRequested, onStartLink, onCancelLink)
+            }
         } else {
             AuthQrCodeBlock(uiState = uiState)
         }
@@ -439,6 +451,41 @@ private fun AuthQrLoginPane(
                     }
                 )
             }
+        }
+    }
+}
+
+@Composable
+private fun MobileLinkSignIn(uiState: AccountUiState, requested: Boolean, onStart: () -> Unit, onCancel: () -> Unit) {
+    val context = LocalContext.current
+    val outline = RoundedCornerShape(16.dp)
+    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Box(Modifier.weight(1f).height(1.dp).background(AuthSecondaryButtonBorder))
+            Text("or", color = AuthTextSecondary, fontSize = 14.sp)
+            Box(Modifier.weight(1f).height(1.dp).background(AuthSecondaryButtonBorder))
+        }
+        val code = uiState.qrLoginUserCode
+        if (!requested) {
+            Box(
+                Modifier.fillMaxWidth().height(56.dp).clip(outline).border(1.dp, AuthSecondaryButtonBorder, outline)
+                    .clickable { onStart() },
+                contentAlignment = Alignment.Center
+            ) { Text("Sign In with Link", color = AuthTextPrimary, fontSize = 17.sp) }
+        } else {
+            Box(Modifier.fillMaxWidth().height(64.dp).clip(outline).border(1.dp, AuthSecondaryButtonBorder, outline), contentAlignment = Alignment.Center) {
+                Text(code ?: "…", color = AuthTextPrimary, fontSize = 28.sp, fontWeight = FontWeight.Bold, letterSpacing = 4.sp)
+            }
+            val url = uiState.qrLoginUrl ?: uiState.qrLoginVerificationUri
+            Box(
+                Modifier.fillMaxWidth().height(52.dp).clip(outline).background(Color.White)
+                    .clickable(enabled = url != null) {
+                        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+                    },
+                contentAlignment = Alignment.Center
+            ) { Text("Open nuvio.tv/link", color = Color.Black, fontSize = 17.sp, fontWeight = FontWeight.SemiBold) }
+            Text(if (uiState.isLoading) "Signing in…" else "Waiting for approval…", color = AuthTextSecondary, fontSize = 14.sp)
+            Text("Cancel", color = AuthTextPrimary, fontSize = 15.sp, modifier = Modifier.clickable { onCancel() }.padding(8.dp))
         }
     }
 }

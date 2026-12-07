@@ -263,6 +263,7 @@ fun ThemeSettingsContent(
                 }
             }
 
+            if (!com.nuvio.tv.mobile.rememberIsMobileView()) // Fork: a phone has one settings look
             SettingsGroupCard(
                 modifier = Modifier.fillMaxWidth(),
                 title = stringResource(R.string.appearance_settings_style),

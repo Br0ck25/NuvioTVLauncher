@@ -90,3 +90,4 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `livetv/ui/LiveTvGuideScreen.kt`, `livetv/ui/LiveTvPlayerScreen.kt` | Phone: Live TV and Sports full screen plays in landscape; swipe up or down changes channel (`mobileSwipeVertical`) |
 | `ModernSidebarBlurPanel.kt` | Phone: finger tap on the side menu's items (landscape) |
 | `livetv/ui/LiveTvPlayerScreen.kt` | Phone: back button (sends a Back key) and tap the picture to show or hide the bar |
+| `core/launcher/LauncherSetup.kt` | the automatic and after-update launcher-role offers return null on a phone (smallest width under 600dp) |

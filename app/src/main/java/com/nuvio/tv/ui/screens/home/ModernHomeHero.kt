@@ -516,10 +516,11 @@ private fun HeroTitleContent(
         val hasImdbRatingForLayout = !preview.imdbText.isNullOrBlank()
         val hasMdbListRatings = mdbListShowOnHero && preview.mdbListRatings != null && !preview.mdbListRatings.isEmpty()
         // When MDBList ratings are shown, don't reserve space for standalone IMDb badge.
-        val reserveImdbInPrimary = !hasMdbListRatings && !preview.isSeries && !hasSecondaryBadge && hasImdbRatingForLayout
+        val phoneImdbLine = com.nuvio.tv.mobile.rememberIsMobileView() // Fork: on a phone the rating sits on its own line, like Nuvio
+        val reserveImdbInPrimary = !phoneImdbLine && !hasMdbListRatings && !preview.isSeries && !hasSecondaryBadge && hasImdbRatingForLayout
         val reserveImdbInPrimaryWithHighlight = reserveImdbInPrimary && secondaryHighlightText == null
         val reserveImdbInSecondary = !hasMdbListRatings && hasImdbRatingForLayout &&
-            (preview.isSeries || hasSecondaryBadge || secondaryHighlightText != null)
+            (phoneImdbLine || preview.isSeries || hasSecondaryBadge || secondaryHighlightText != null)
         val showImdbInPrimaryWithHighlight = showImdbRatings && reserveImdbInPrimaryWithHighlight
         val showImdbInSecondary = showImdbRatings && reserveImdbInSecondary
 

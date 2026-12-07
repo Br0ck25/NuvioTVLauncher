@@ -955,12 +955,14 @@ private fun ProfileSelectionMainContent(
     onProfileLongPress: (UserProfile) -> Unit,
     onAddProfileClick: () -> Unit
 ) {
+    val phoneLook = com.nuvio.tv.mobile.rememberIsMobileView() // Fork: Nuvio's phone look: logo, one centred title, the profiles
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .then(if (phoneLook) Modifier.statusBarsPadding() else Modifier)
             .padding(
-                horizontal = ProfileSelectionSpacing.ScreenPaddingHorizontal,
-                vertical = ProfileSelectionSpacing.ScreenPaddingVertical
+                horizontal = if (phoneLook) 16.dp else ProfileSelectionSpacing.ScreenPaddingHorizontal,
+                vertical = if (phoneLook) 40.dp else ProfileSelectionSpacing.ScreenPaddingVertical
             ),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -975,20 +977,25 @@ private fun ProfileSelectionMainContent(
         Text(
             text = screenTitle,
             color = NuvioTheme.colors.TextPrimary,
-            fontSize = 44.sp,
-            lineHeight = com.nuvio.tv.mobile.mobileTitleLineHeight(44.sp), // Fork: wrapped title lines do not overlap in the mobile view
+            fontSize = if (phoneLook) 32.sp else 44.sp,
+            lineHeight = com.nuvio.tv.mobile.mobileTitleLineHeight(if (phoneLook) 32.sp else 44.sp), // Fork: wrapped title lines do not overlap in the mobile view
             fontWeight = FontWeight.Bold,
-            letterSpacing = (-0.5).sp
+            letterSpacing = (-0.5).sp,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            modifier = Modifier.fillMaxWidth()
         )
 
-        Spacer(modifier = Modifier.height(ProfileSelectionSpacing.HeadingToSubheading))
+        if (!phoneLook || isManagementMode) {
+            Spacer(modifier = Modifier.height(ProfileSelectionSpacing.HeadingToSubheading))
 
-        Text(
-            text = screenSubtitle,
-            color = NuvioTheme.colors.TextSecondary,
-            fontSize = 18.sp,
-            fontWeight = FontWeight.Medium
-        )
+            Text(
+                text = screenSubtitle,
+                color = NuvioTheme.colors.TextSecondary,
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Medium,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center
+            )
+        }
 
         Spacer(modifier = Modifier.weight(1f, fill = true))
 
@@ -1009,7 +1016,7 @@ private fun ProfileSelectionMainContent(
 
         Spacer(modifier = Modifier.weight(1f, fill = true))
 
-        Text(
+        if (!phoneLook || isManagementMode) Text(
             text = screenHint,
             color = NuvioTheme.colors.TextTertiary.copy(alpha = 0.9f),
             fontSize = 14.sp,

@@ -1188,7 +1188,7 @@ fun ModernHomeContent(
             // Launcher: a highlighted Apps-row app replaces the hero picture with its own artwork.
             val appsRowShowing = AppsRowBackdrop(coverHero = true)
 
-            val mobileHeroExtra = com.nuvio.tv.mobile.mobileDp(0.dp, 92.dp) // Fork
+            val mobileHeroExtra = com.nuvio.tv.mobile.mobileDp(0.dp, 44.dp) // Fork
             val mobileHeroEnd = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, rowHorizontalPadding) // Fork
             val mobileHeroWidth = com.nuvio.tv.mobile.mobileDp(MODERN_HERO_TEXT_WIDTH_FRACTION.dp, 1.dp).value // Fork
             val heroMetadataModifier = remember(rowHorizontalPadding, rowsViewportHeight, mobileHeroExtra, mobileHeroEnd, mobileHeroWidth) {
@@ -1342,6 +1342,12 @@ fun ModernHomeContent(
                 val heroRow = carouselRows.list.firstOrNull { r -> r.items.list.firstOrNull()?.payload is ModernPayload.Catalog } ?: carouselRows.list.firstOrNull { it.key == activeRowKey.value }
                 val heroItem = heroRow?.items?.list?.getOrNull(phoneHeroIdx)
                 phoneHeroCount = minOf(heroRow?.items?.list?.size ?: 0, 6)
+                LaunchedEffect(phoneHeroIdx, phoneHeroCount) { // Fork: the phone's hero moves on by itself, like Nuvio's (a swipe restarts the wait)
+                    if (phoneHeroCount > 1) {
+                        kotlinx.coroutines.delay(5_000L)
+                        phoneHeroIdx = (phoneHeroIdx + 1) % phoneHeroCount
+                    }
+                }
                 val catalogPayload = heroItem?.payload as? ModernPayload.Catalog
                 val cwPayload = heroItem?.payload as? ModernPayload.ContinueWatching
                 LaunchedEffect(heroItem?.metaPreview?.id) { heroItem?.metaPreview?.let { onItemFocus(it) } } // Fork: nothing is focused by touch, so ask for the hero's artwork and logo
@@ -1350,7 +1356,7 @@ fun ModernHomeContent(
                     onOpen = { catalogPayload?.let { onNavigateToDetail(it.itemId, it.itemType, it.addonBaseUrl) } ?: cwPayload?.let { onNavigateToDetail(it.item.contentId(), it.item.contentType(), "") } },
                     count = phoneHeroCount,
                     index = phoneHeroIdx,
-                    modifier = Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(bottom = rowsViewportHeight + NuvioTheme.spacing.lg).graphicsLayer { translationY = (verticalRowListState.layoutInfo.visibleItemsInfo.firstOrNull { it.index == 0 }?.offset?.toFloat() ?: -100000f) }
+                    modifier = Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(bottom = rowsViewportHeight + NuvioTheme.spacing.lg - 48.dp).graphicsLayer { translationY = (verticalRowListState.layoutInfo.visibleItemsInfo.firstOrNull { it.index == 0 }?.offset?.toFloat() ?: -100000f) }
                 )
             }
     }

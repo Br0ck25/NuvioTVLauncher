@@ -329,7 +329,24 @@ internal fun TrackingDeviceAuthContent(
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth()
             )
-            if (qrBitmap != null) {
+            val phoneLink = com.nuvio.tv.mobile.rememberIsPhoneDevice() // Fork: on a phone, a link to tap instead of a QR code to scan
+            val linkContext = androidx.compose.ui.platform.LocalContext.current
+            if (phoneLink) {
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    SettingsDialogActionButton(
+                        text = "Open ${displayUrl?.takeIf { it.isNotBlank() } ?: providerName}",
+                        onClick = {
+                            runCatching {
+                                linkContext.startActivity(
+                                    android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(qrUrl))
+                                        .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                                )
+                            }
+                        },
+                        primary = true
+                    )
+                }
+            } else if (qrBitmap != null) {
                 Box(
                     modifier = Modifier.fillMaxWidth(),
                     contentAlignment = Alignment.Center
