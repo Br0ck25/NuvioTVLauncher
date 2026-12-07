@@ -32,7 +32,7 @@
 1 app/src/main/java/com/nuvio/tv/livetv/data/BackgroundWork.kt
 2 app/src/main/java/com/nuvio/tv/livetv/data/LiveTvPosterResolver.kt
 21 app/src/main/java/com/nuvio/tv/livetv/data/LiveTvPreferences.kt
-38 app/src/main/java/com/nuvio/tv/livetv/data/LiveTvRepository.kt
+61 app/src/main/java/com/nuvio/tv/livetv/data/LiveTvRepository.kt
 145 app/src/main/java/com/nuvio/tv/livetv/home/LiveTvHomeRow.kt
 1 app/src/main/java/com/nuvio/tv/livetv/home/LiveTvHomeRowViewModel.kt
 1 app/src/main/java/com/nuvio/tv/livetv/home/LiveTvLauncherRows.kt
@@ -95,8 +95,6 @@
 2 app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerRuntimeControllerTracks.kt
 89 app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerScreen.kt
 24 app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerUiState.kt
-164 app/src/main/java/com/nuvio/tv/ui/screens/player/SubtitleSelectionOverlay.kt
-54 app/src/main/java/com/nuvio/tv/ui/screens/player/SubtitleStyleSidePanel.kt
 8 app/src/main/java/com/nuvio/tv/ui/screens/player/audiosync/asr/AsrModel.kt
 146 app/src/main/java/com/nuvio/tv/ui/screens/profile/ProfileSettingsCopyDialogs.kt
 20 app/src/main/java/com/nuvio/tv/ui/screens/settings/LayoutHomeSettings.kt
