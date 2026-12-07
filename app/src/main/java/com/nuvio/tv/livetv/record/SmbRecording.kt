@@ -136,8 +136,10 @@ internal object SmbClient {    private val contexts = ConcurrentHashMap<String, 
         setProperty("jcifs.smb.client.useSMB2Negotiation", "true")
         setProperty("jcifs.smb.client.dfs.disabled", "true")
         // Most NAS shares leave signing optional; servers that require it still get it.
-        // Raw NTLM is what these servers expect (SPNEGO signing can fail on some of them).
-        setProperty("jcifs.smb.client.signingPreferred", "false")
+        // Windows 11 ships with RequireSecuritySignature on, and a client that will not
+        // sign is rejected during session setup, so signing is preferred rather than
+        // refused. Raw NTLM is what these servers expect (SPNEGO signing can fail).
+        setProperty("jcifs.smb.client.signingPreferred", "true")
         setProperty("jcifs.smb.client.signingEnforced", "false")
         setProperty("jcifs.smb.client.ipcSigningEnforced", "false")
         setProperty("jcifs.smb.useRawNTLM", "true")

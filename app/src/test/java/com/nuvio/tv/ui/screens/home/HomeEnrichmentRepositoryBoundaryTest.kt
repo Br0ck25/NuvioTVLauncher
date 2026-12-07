@@ -208,7 +208,9 @@ class HomeEnrichmentRepositoryBoundaryTest {
             liveTvPreferences = mockk(relaxed = true),
             homeLiveRows = mockHomeLiveRows(),
             trailerPlayerPool = mockk(relaxed = true),
-            backgroundTrailerController = mockk(relaxed = true)
+            backgroundTrailerController = mockk(relaxed = true),
+            streamRepository = mockk(relaxed = true),
+            directDebridResolver = mockk(relaxed = true)
         )
         viewModel.startupGracePeriodActive = false
         viewModel.externalMetaPrefetchEnabled = true

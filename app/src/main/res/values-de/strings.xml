@@ -2345,4 +2345,6 @@
     <string name="update_ready_closes">"Download abgeschlossen. Die App wird während der Installation des Updates geschlossen, was eine Minute dauern kann. Öffnen Sie es anschließend erneut."</string>
     <string name="update_ready_closes_and_reopens">"Download abgeschlossen. Die App wird während der Installation des Updates geschlossen und erneut geöffnet, was eine Minute dauern kann."</string>
     <string name="settings_vpn">VPN</string>
+    <string name="settings_home_screen_rows">Startbildschirm-Reihen</string>
+    <string name="settings_home_screen_rows_subtitle">Lege die Reihenfolge der Reihen auf deinem Startbildschirm fest</string>
 </resources>

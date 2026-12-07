@@ -3680,4 +3680,6 @@
     <string name="iptv_settings_continue_watching_on_home">"Kontynuuj oglądanie na stronie głównej"</string>
     <string name="iptv_settings_show_on_demand_titles_you_started">"Pokaż tytuły On Demand, które uruchomiłeś z rzędu na ekranie głównym Nuvio."</string>
     <string name="on_demand_continue_unavailable">"Tego tytułu nie ma już w katalogu On Demand Twojego dostawcy."</string>
+    <string name="settings_home_screen_rows">Rzędy ekranu głównego</string>
+    <string name="settings_home_screen_rows_subtitle">Wybierz kolejność rzędów na ekranie głównym</string>
 </resources>

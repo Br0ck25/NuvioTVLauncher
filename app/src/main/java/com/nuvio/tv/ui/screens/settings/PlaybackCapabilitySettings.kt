@@ -13,6 +13,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.nuvio.tv.core.player.AnimeShaderSupport
 import com.nuvio.tv.core.player.DeviceCapabilities
 import com.nuvio.tv.core.player.LastPlaybackDiagnostics
 import com.nuvio.tv.ui.screens.player.AudioOutputRouteDetector
@@ -37,6 +38,7 @@ internal fun PlaybackCapabilitySection(
     var generation by remember { mutableIntStateOf(0) }
     var report by remember { mutableStateOf<DeviceCapabilities.Report?>(null) }
     var checking by remember { mutableStateOf(true) }
+    var animeShader by remember { mutableStateOf<AnimeShaderSupport.Report?>(null) }
     val lastPlayback by viewModel.lastPlaybackDiagnostics.collectAsState(initial = LastPlaybackDiagnostics.EMPTY)
 
     LaunchedEffect(activity, generation) {
@@ -44,6 +46,7 @@ internal fun PlaybackCapabilitySection(
         report = withContext(Dispatchers.IO) {
             runCatching { DeviceCapabilities.detect(context, activity) }.getOrNull()
         }
+        animeShader = withContext(Dispatchers.IO) { AnimeShaderSupport.probe() }
         checking = false
         report?.logSummary()
     }
@@ -105,6 +108,21 @@ internal fun PlaybackCapabilitySection(
             subtitle = codecDetail(current.supportedVideoLabels, current.missingVideoLabels),
             value = current.supportedVideoLabels.takeIf { it.isNotEmpty() }?.joinToString(", ") ?: "None reported",
             onClick = { generation++ }
+        )
+        val anime = animeShader
+        SettingsActionRow(
+            title = "Anime 4K shaders",
+            subtitle = animeShaderDetail(anime),
+            value = when (anime?.level) {
+                AnimeShaderSupport.Level.SUPPORTED -> "Supported"
+                AnimeShaderSupport.Level.MAY_BE_SLOW -> "May be slow"
+                AnimeShaderSupport.Level.UNSUPPORTED -> "Not supported"
+                null -> null
+            },
+            onClick = {
+                AnimeShaderSupport.reset()
+                generation++
+            }
         )
         SettingsActionRow(
             title = "Audio decoding",
@@ -184,6 +202,21 @@ internal fun PlaybackCapabilitySection(
 }
 
 private fun yesNo(value: Boolean): String = if (value) "yes" else "no"
+
+private fun animeShaderDetail(report: AnimeShaderSupport.Report?): String {
+    if (report == null) return "Checking the GPU…"
+    val gpu = listOfNotNull(
+        report.renderer?.let { "GPU: $it" },
+        report.glVersion?.let { Regex("OpenGL ES [\\d.]+").find(it)?.value },
+    ).joinToString(" · ")
+    val verdict = when (report.level) {
+        AnimeShaderSupport.Level.SUPPORTED -> "The GPU can run the Anime 4K shaders."
+        AnimeShaderSupport.Level.MAY_BE_SLOW ->
+            "The GPU can run the Anime 4K shaders, but they may be slow. Turn them on only if playback stays smooth."
+        AnimeShaderSupport.Level.UNSUPPORTED -> "This GPU can't run the Anime 4K shaders, so they stay off."
+    }
+    return if (gpu.isEmpty()) verdict else "$gpu. $verdict"
+}
 
 private fun codecDetail(supported: List<String>, missing: List<String>): String = when {
     missing.isEmpty() -> "Every format checked has a decoder on this device."

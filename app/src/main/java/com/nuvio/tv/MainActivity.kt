@@ -56,6 +56,7 @@ import androidx.compose.material.icons.filled.LiveTv
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.PlayCircle
 import androidx.compose.material.icons.filled.LibraryMusic
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.VideoLibrary
 import androidx.compose.material.icons.filled.FiberManualRecord
 import androidx.compose.material.icons.filled.GridView
@@ -233,7 +234,6 @@ import com.nuvio.tv.ui.util.rememberDrawerItemFocusRequesters
 import com.nuvio.tv.ui.util.rememberRawSvgPainter
 import com.nuvio.tv.updater.UpdateViewModel
 import com.nuvio.tv.updater.ui.UpdateBannerHost
-import com.nuvio.tv.updater.ui.WhatsNewPopupHost
 import dagger.hilt.android.AndroidEntryPoint
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.HazeInputScale
@@ -447,9 +447,13 @@ open class MainActivity : ComponentActivity() {
     /** True until the first onResume after onCreate completes. */
     private var isFirstResumeAfterCreate = false
 
+    /** The language this activity was created with; recreate when the active profile's language differs. */
+    private var appliedLocaleTag: String = ""
+
     @OptIn(ExperimentalTvMaterial3Api::class, ExperimentalFoundationApi::class)
     override fun attachBaseContext(newBase: Context) {
         val tag = LocaleCache.localeTag.takeIf { it != LocaleCache.UNSET }
+        appliedLocaleTag = tag.orEmpty()
 
         if (!tag.isNullOrEmpty()) {
             val locale = Locale.forLanguageTag(tag)
@@ -474,6 +478,13 @@ open class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) com.nuvio.tv.livetv.ui.LiveTvAppOpens.count++
         // Live TV fork: start reading the saved channel list and guide as the app opens (before
         // any screen, even the profile picker), so Live TV is ready when you get to it.
+        // Switching profile can change the language; recreate so the UI picks it up.
+        lifecycleScope.launch {
+            com.nuvio.tv.core.profile.ProfileLocale.changes.collect {
+                val current = LocaleCache.localeTag.takeIf { it != LocaleCache.UNSET }.orEmpty()
+                if (current != appliedLocaleTag) recreate()
+            }
+        }
         lifecycleScope.launch { runCatching { com.nuvio.tv.livetv.startup.LiveTvPreload.start(this@MainActivity) } }
         attachListChannelsToProfile(profileManager)
         // Navigation sounds: load the chosen sound once, then keep the player's enabled/volume in
@@ -1331,6 +1342,8 @@ open class MainActivity : ComponentActivity() {
                             add(Screen.Library.route)
                             add(Screen.Apps.route)
                             add(Screen.Settings.route)
+                            // Curio opens the side menu on Back, like the other sections, and its next Back exits.
+                            add(Screen.Curio.route)
                             if (discoverLocation == DiscoverLocation.IN_SIDEBAR) {
                                 add(Screen.Discover.route)
                             }
@@ -1389,6 +1402,8 @@ open class MainActivity : ComponentActivity() {
                             // Menu & Features can switch them off and move them like the rest.
                             pages.YOUTUBE -> if (id !in hiddenPages) DrawerItem(route = Screen.YouTube.route, label = "OneTube", icon = Icons.Default.PlayCircle, sectionStart = true, nowPlaying = launcherMenu.playingPage == id) else null
                             pages.MUSIC -> if (id !in hiddenPages) DrawerItem(route = Screen.Music.route, label = strNavMusic, icon = Icons.Default.LibraryMusic, nowPlaying = launcherMenu.playingPage == id) else null
+                            // Curio: its own section, and Home rows can be shown independently.
+                            pages.CURIO -> if (id !in hiddenPages) DrawerItem(route = Screen.Curio.route, label = "Curio", icon = Icons.Default.AutoAwesome, sectionStart = true) else null
                             else -> null
                         }
                         buildList {
@@ -1452,16 +1467,18 @@ open class MainActivity : ComponentActivity() {
                             updateBannerState.showBanner && updateBannerState.update != null
                     }
 
-                    WhatsNewPopupHost(suppress = currentRoute?.startsWith("player/") == true)
-
-                    UpdateBannerHost(
+                    com.nuvio.tv.updater.ui.LauncherUpdateBannerHost( // Launcher: banners instead of the update card
                         state = updateBannerState,
                         onDismissBanner = updateViewModel::dismissBanner,
                         onDownload = updateViewModel::downloadUpdate,
                         onInstall = updateViewModel::installUpdateOrRequestPermission,
                         onDismissUnknownSources = updateViewModel::dismissUnknownSourcesDialog,
                         onOpenUnknownSources = updateViewModel::openUnknownSourcesSettings,
-                        onFeedbackShown = updateViewModel::consumeFeedbackMessage
+                        onFeedbackShown = updateViewModel::consumeFeedbackMessage,
+                        // Launcher: no update banners over the player, Multiview or the first-run setup.
+                        overlaysAllowed = currentRoute?.startsWith("player/") != true &&
+                            currentRoute != Screen.LiveTvMultiview.route && currentRoute != Screen.SportsMultiview.route &&
+                            LauncherSetupWizardPrefs.isDone(this@MainActivity)
                     ) {
                         val handleSwitchProfile = {
                             startupSession++
@@ -1510,7 +1527,7 @@ open class MainActivity : ComponentActivity() {
                                         onSwitchProfile = handleSwitchProfile,
                                         onNavigate = { optimisticRoute = it },
                                         onExitApp = handleExitApp,
-                                        launcherMode = { launcher.handlesHomeKey },
+                                        launcherMode = { launcher.suppressAppExit() }, // Fork: Back never exits, so it works as the launcher even before Home is confirmed
                                         onToggleLiveTvGroup = { liveTvGroupOpen = !liveTvGroupOpen },
                                         onSidebarExpandedChange = { expanded ->
                                             sidebarOpenNow = expanded
@@ -1537,7 +1554,7 @@ open class MainActivity : ComponentActivity() {
                                         onSwitchProfile = handleSwitchProfile,
                                         onNavigate = { optimisticRoute = it },
                                         onExitApp = handleExitApp,
-                                        launcherMode = { launcher.handlesHomeKey },
+                                        launcherMode = { launcher.suppressAppExit() }, // Fork: Back never exits, so it works as the launcher even before Home is confirmed
                                         onToggleLiveTvGroup = { liveTvGroupOpen = !liveTvGroupOpen },
                                         onSidebarExpandedChange = { expanded ->
                                             sidebarOpenNow = expanded
@@ -1568,6 +1585,8 @@ open class MainActivity : ComponentActivity() {
                             // Watching counts as activity: the idle wait starts over when it stops.
                             LaunchedEffect(liveTvPlaying) { ambientIdleController.onInteraction() }
                             val isTrailerPlaying by trailerPlayerPool.isTrailerPlaying.collectAsState()
+                            // Music playing in the background keeps the screensaver off, like a video does.
+                            val musicActive = com.nuvio.tv.launcher.rememberMusicActive() // Launcher: not the whole state, which ticks with the play position
                             LaunchedEffect(isTrailerPlaying) {
                                 if (!isTrailerPlaying) ambientIdleController.onInteraction()
                             }
@@ -1579,6 +1598,7 @@ open class MainActivity : ComponentActivity() {
                                     autoNextOverlay == null &&
                                     !isTrailerPlaying &&
                                     liveTvPlaying == null,
+                                musicActive = musicActive,
                                 onShown = { trailerPlayerPool.stop() }
                             )
                         }
@@ -1774,7 +1794,7 @@ open class MainActivity : ComponentActivity() {
             // is already showing). Handling it here keeps the drawer's own Back handler from
             // closing the sidebar first. Launcher: as the Home app Back never opens the exit prompt, the
             // BackHandler below just closes the sidebar.
-            if (sidebarOpenForBack && !launcher.handlesHomeKey) {
+            if (sidebarOpenForBack && !launcher.suppressAppExit()) { // Fork: never as the launcher (see launcherMode)
                 if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
                     val backToHome = sidebarBackToHome
                     if (backToHome != null) backToHome() else handleAppExit()
@@ -1925,7 +1945,7 @@ private fun LegacySidebarScaffold(
 
     // Live TV fork: Back with the menu open returns Home; once Home is showing it is the exit prompt.
     val backFromMenu: () -> Unit = {
-        if (currentRoute == Screen.Home.route) onExitApp()
+        if (currentRoute == Screen.Home.route || currentRoute == Screen.Curio.route) onExitApp()
         else navigateToDrawerRoute(navController, currentRoute, Screen.Home.route)
     }
 
@@ -1953,6 +1973,7 @@ private fun LegacySidebarScaffold(
         if (longPressBackHeld.value) return@BackHandler
         if (launcherMode()) {
             // As the Home app, Back must never leave: just close the sidebar.
+            if (currentRoute != Screen.Home.route) navigateToDrawerRoute(navController, currentRoute, Screen.Home.route) // Fork: other pages go Home
             pendingContentFocusTransfer = true
             drawerState.setValue(DrawerValue.Closed)
         } else {
@@ -2598,7 +2619,7 @@ private fun ModernSidebarScaffold(
 
     // Live TV fork: Back with the menu open returns Home; once Home is showing it is the exit prompt.
     val backFromMenu: () -> Unit = {
-        if (currentRoute == Screen.Home.route) onExitApp()
+        if (currentRoute == Screen.Home.route || currentRoute == Screen.Curio.route) onExitApp()
         else navigateToDrawerRoute(navController, currentRoute, Screen.Home.route)
     }
 
@@ -2615,9 +2636,10 @@ private fun ModernSidebarScaffold(
         }
         // Home: Back is the app-exit prompt. Every other section: Back opens the side menu
         // first; with the menu open, the next Back is the exit prompt.
-        if (currentRoute == Screen.Home.route) {
+        if (currentRoute == Screen.Home.route && !launcherMode()) { // Fork: as the Home app, Home's Back opens the menu
             onExitApp()
         } else {
+            // Curio is a page like the others here: Back opens its menu first.
             isSidebarExpanded = true
             sidebarCollapsePending = false
             pendingSidebarFocusRequest = true
@@ -2628,6 +2650,7 @@ private fun ModernSidebarScaffold(
         if (longPressBackHeld.value) return@BackHandler
         if (launcherMode()) {
             // As the Home app, Back must never leave: just collapse the sidebar.
+            if (currentRoute != Screen.Home.route) navigateToDrawerRoute(navController, currentRoute, Screen.Home.route) // Fork: other pages go Home
             sidebarCollapsePending = true
         } else {
             backFromMenu()
@@ -3223,12 +3246,17 @@ private fun navigateToDrawerRoute(
         return
     }
     try {
-        navController.navigate(targetRoute) {
-            popUpTo(navController.graph.startDestinationId) {
-                saveState = true
+        if (targetRoute == Screen.Settings.route) {
+            // Settings opens on top of the section it came from, so Back returns to that section.
+            navController.navigate(targetRoute) { launchSingleTop = true }
+        } else {
+            navController.navigate(targetRoute) {
+                popUpTo(navController.graph.startDestinationId) {
+                    saveState = true
+                }
+                launchSingleTop = true
+                restoreState = true
             }
-            launchSingleTop = true
-            restoreState = true
         }
     } catch (e: IllegalArgumentException) {
         Log.w("NuvioNavigation", "Route not found in nav graph: $targetRoute", e)

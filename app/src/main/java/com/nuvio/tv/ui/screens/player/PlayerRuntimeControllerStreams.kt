@@ -907,12 +907,21 @@ private fun PlayerRuntimeController.openExternalStreamInBrowser(
 
 @androidx.annotation.OptIn(UnstableApi::class)
 internal fun PlayerRuntimeController.switchToSourceStream(
-    stream: Stream
+    stream: Stream,
+    // The key the stream list uses for this link, before any debrid resolve. Keeps Mark link and
+    // Play best on the same key; the resolved address changes, so it can't be used.
+    listedKey: String? = null
 ) {
     sourceStreamsScope?.cancel()
     sourceStreamsScope = null
     sourceStreamsJob = null
     streamRepository.setLocalPluginSearchPaused(true)
+    // Arm the placeholder check for whichever link actually plays (covers the sources panel, fallback and refresh).
+    val key = listedKey ?: com.nuvio.tv.data.local.BadStreamLinks.keyOf(stream)
+    val keys = (listOf(key) + com.nuvio.tv.data.local.BadStreamLinks.identityKeys(stream)).distinct()
+    com.nuvio.tv.core.player.PlaybackLinkCheck.armKeys(keys, null)
+    // A new link replaces the one the dead-link card was about.
+    dismissDeadLinkCard()
     if (openExternalStreamInBrowser(stream = stream, fromEpisodePanel = false)) {
         return
     }
@@ -924,7 +933,7 @@ internal fun PlayerRuntimeController.switchToSourceStream(
             val prepared = prepareServerStream(stream)
             debridResolveJob = null
             if (prepared != null) {
-                switchToSourceStream(prepared)
+                switchToSourceStream(prepared, listedKey = key)
             } else {
                 _uiState.update { it.copy(isLoadingSourceStreams = false) }
             }
@@ -939,7 +948,7 @@ internal fun PlayerRuntimeController.switchToSourceStream(
             val resolved = resolveYouTubeStream(stream)
             debridResolveJob = null
             if (resolved != null) {
-                switchToSourceStream(resolved)
+                switchToSourceStream(resolved, listedKey = key)
             } else {
                 _uiState.update {
                     it.copy(
@@ -959,7 +968,7 @@ internal fun PlayerRuntimeController.switchToSourceStream(
             val resolved = resolveDirectDebridStreamIfNeeded(stream, currentSeason, currentEpisode)
             debridResolveJob = null
             if (resolved != null && !resolved.getStreamUrl().isNullOrBlank()) {
-                switchToSourceStream(resolved)
+                switchToSourceStream(resolved, listedKey = key)
             } else if (resolved != null) {
                 switchToTorrentSourceStream(resolved)
             } else {
@@ -983,7 +992,7 @@ internal fun PlayerRuntimeController.switchToSourceStream(
                 val resolved = resolveDirectDebridStreamIfNeeded(stream, currentSeason, currentEpisode)
                 if (resolved != null && !resolved.getStreamUrl().isNullOrBlank()) {
                     debridResolveJob = null
-                    switchToSourceStream(resolved)
+                    switchToSourceStream(resolved, listedKey = key)
                 } else {
                     debridResolveJob = null
                     _uiState.update {
@@ -1614,6 +1623,9 @@ private fun PlayerRuntimeController.replacePreparedFlatStreams(
 }
 
 private fun List<Stream>.filterByAddon(addonName: String?): List<Stream> =
+    filterByAddonRaw(addonName).filterNot { com.nuvio.tv.data.local.BadStreamLinks.isBad(it) }
+
+private fun List<Stream>.filterByAddonRaw(addonName: String?): List<Stream> =
     if (addonName == null) {
         this
     } else {

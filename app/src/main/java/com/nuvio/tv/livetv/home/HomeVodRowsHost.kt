@@ -150,7 +150,7 @@ fun HomeVodRowsHost(
             item = item,
             viewModel = vod,
             onDismiss = { providerItem = null },
-            onPlay = { url, title, poster, season, episode, episodeName ->
+            onPlay = { url, title, poster, season, episode, episodeName, _ ->
                 providerItem = null
                 // Played with the title's id, so Nuvio tracks progress (resume, Continue watching).
                 onPlay(

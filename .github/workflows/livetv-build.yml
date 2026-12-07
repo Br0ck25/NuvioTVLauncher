@@ -24,12 +24,27 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # docs/MAP.md must match our files, and edits to Nuvio One files mustn't spread or grow
+      # (LAUNCHER_RULES.md section 0). Only the Nuvio One base commit is fetched.
+      - name: Code map and touchpoint guard
+        run: |
+          git fetch --depth=1 origin "$(cut -d' ' -f1 NUVIO_ONE_BASE)"
+          python3 scripts/gen_map.py --check
+          python3 scripts/check_touchpoints.py
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "17"
           cache: gradle
+
+      # Nuvio One's native parts (DVR, Usenet) build with this NDK and CMake 3.22.1, which the runner image lacks.
+      - name: Set up Android NDK and CMake
+        run: |
+          SDKMANAGER="${ANDROID_HOME:-$ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "ndk;29.0.14206865" "cmake;3.22.1" > /dev/null
 
       - name: Write app keys
         env:
@@ -145,6 +160,10 @@ jobs:
           unzip -lv "$apk" | awk '$NF ~ /\.so$/ {print $1, $3, $NF}' | sort -n -r | head -60
           echo "== Stored bytes per folder"
           unzip -lv "$apk" | awk 'NF>=8 && $3 ~ /^[0-9]+$/ {split($NF,p,"/"); k=(p[1]=="lib")?p[1]"/"p[2]:p[1]; s[k]+=$3} END {for (k in s) print s[k], k}' | sort -n -r | head -20
+
+      # Fails if x86, VLC or the bundled speech engine came back (e.g. after a Nuvio One merge).
+      - name: APK size guard
+        run: scripts/check-apk-size.sh out/*.apk
 
       # Test build: the single APK as it is (no zip to open), named so it's easy to spot.
       - name: Name the test APK

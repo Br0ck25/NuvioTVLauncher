@@ -8,8 +8,8 @@ internal enum class SetupStep(val id: String) {
     ALLOW_ON_TV("allow"),
     HOME("home"),
     NOTIFICATIONS("notifications"),
-    /** The one-time speed-up compile, before the user starts using the launcher (a minute or so). */
-    COMPILE("compile")
+    /** What the TV can play and the internet speed (PhoneSetupChecks), about 10 seconds. */
+    CHECKS("checks")
 }
 
 /** The TV uses Wireless debugging and hasn't been paired with this app yet: the phone asks for the code. */

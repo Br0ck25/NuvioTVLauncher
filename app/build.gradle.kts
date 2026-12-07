@@ -140,10 +140,28 @@ val requiredReleaseKeys = listOf(
     "DEBUG_REPORT_DISCORD_WEBHOOK",
     "NUVIO_SUPABASE_URL",
     "NUVIO_SUPABASE_ANON_KEY",
-    // Drive sync is what broke between .4.2 and .4.5: the keys were missing from the build and
-    // nothing refused to publish. They are required now.
+    "NUVIO_SUPABASE_FALLBACK_URL",
+    // Google Drive sync and Music uploads are switched off, with no message, when these are
+    // empty: DriveSyncState.available is just pinged false and the sign-in is never offered.
+    // That is how a build went out without them and Drive sync stayed silently broken.
     "GOOGLE_DRIVE_CLIENT_ID",
-    "GOOGLE_DRIVE_CLIENT_SECRET"
+    "GOOGLE_DRIVE_CLIENT_SECRET",
+    // The base addresses of the extra services. Each one defaults to "", and an empty base
+    // URL turns its feature off without saying so: no episode ratings, no trailers, no
+    // playback reports, no IntroDB skip data, no support/avatar links.
+    "PLAYBACK_REPORTS_BASE_URL",
+    "TRAILER_API_URL",
+    "IMDB_RATINGS_API_BASE_URL",
+    "IMDB_TAPFRAME_API_BASE_URL",
+    "INTRODB_API_URL",
+    "AVATAR_PUBLIC_BASE_URL",
+    "SUPPORTERS_API_BASE_URL",
+    "SUPPORT_URL",
+    // The Dolby Vision Profile 7 -> 8.1 bridge is native code. The flag is read from
+    // properties (not an environment variable), so a release built without it ships the stub
+    // bridge, and DV7 conversion then falls back to HDR10 with nothing to show why.
+    "DOVI_NATIVE_ENABLED",
+    "DOVI_EXTRACTOR_HOOK_READY"
 )
 
 fun missingReleaseKeys(): List<String> = requiredReleaseKeys.filter { name ->
@@ -213,6 +231,8 @@ val releaseKeyPasswordValue = env("NUVIO_RELEASE_KEY_PASSWORD")
 val releaseStorePasswordValue = env("NUVIO_RELEASE_STORE_PASSWORD")
     ?: localProperties.getProperty("NUVIO_RELEASE_STORE_PASSWORD", "815787")
 
+val dvrMpvVersion = "0.2.1"
+
 android {
     namespace = "com.nuvio.tv"
     compileSdk = 36
@@ -220,11 +240,17 @@ android {
 
     defaultConfig {
         applicationId = "com.nuvio.tv"
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        testInstrumentationRunner = providers.gradleProperty("nuvioTestInstrumentationRunner")
+            .orElse("androidx.test.runner.AndroidJUnitRunner")
+            .get()
         minSdk = 24
         targetSdk = 36
         versionCode = 1081
         versionName = "1.2.0-beta.4"
+        // Faster Rewind Anytime start (picture first, rewind history saved alongside): on in every
+        // build; -PfastTsRewind=false turns it off.
+        buildConfigField("boolean", "FAST_TS_REWIND",
+            (providers.gradleProperty("fastTsRewind").orNull?.toBoolean() ?: true).toString())
 
         buildConfigField("String", "PARENTAL_GUIDE_API_URL", "\"${localProperties.getProperty("PARENTAL_GUIDE_API_URL", "")}\"")
         buildConfigField("String", "INTRODB_API_URL", "\"${localProperties.getProperty("INTRODB_API_URL", "")}\"")
@@ -238,6 +264,9 @@ android {
         buildConfigField("String", "SIMKL_CLIENT_ID", buildConfigString(resolveProperty(devProperties, localProperties, "SIMKL_CLIENT_ID")))
         buildConfigField("String", "SIMKL_APP_NAME", buildConfigString(resolveProperty(devProperties, localProperties, "SIMKL_APP_NAME", "nuvio")))
         buildConfigField("String", "MDBLIST_CLIENT_ID", buildConfigString(resolveProperty(devProperties, localProperties, "MDBLIST_CLIENT_ID")))
+        // AniList: the same registered client the Nuvio mobile app uses (a client id is public, not a
+        // secret). A value in local.properties still overrides it.
+        buildConfigField("String", "ANILIST_CLIENT_ID", buildConfigString(resolveProperty(devProperties, localProperties, "ANILIST_CLIENT_ID", "53329")))
         // Music: Spotify Authorization Code + PKCE. The client ID is public; no secret on the TV.
         buildConfigField("String", "SPOTIFY_CLIENT_ID", buildConfigString(resolveProperty(devProperties, localProperties, "SPOTIFY_CLIENT_ID")))
         // Static HTTPS page used as the Spotify redirect (e.g. https://user.github.io/repo/spotify-link).
@@ -247,6 +276,12 @@ android {
         buildConfigField("String", "DEVICE_LOGIN_WEB_BASE_URL", "\"${localProperties.getProperty("DEVICE_LOGIN_WEB_BASE_URL", "https://nuvio.tv/link")}\"")
         buildConfigField("boolean", "DOVI_NATIVE_ENABLED", enableDoviNative.toString())
         buildConfigField("boolean", "DOVI_EXTRACTOR_HOOK_READY", doviExtractorHookReady.toString())
+        // libnuvioseekthumb (seek thumbnails) is always built; dovi_bridge only when enabled.
+        externalNativeBuild {
+            cmake {
+                arguments("-DNUVIO_BUILD_DOVI=${if (enableDoviNative) "ON" else "OFF"}")
+            }
+        }
         if (enableDoviNative) {
             externalNativeBuild {
                 cmake {
@@ -305,11 +340,9 @@ android {
         }
     }
 
-    if (enableDoviNative) {
-        externalNativeBuild {
-            cmake {
-                path = file("src/main/cpp/CMakeLists.txt")
-            }
+    externalNativeBuild {
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
         }
     }
 
@@ -324,6 +357,8 @@ android {
 
     buildTypes {
         debug {
+            buildConfigField("boolean", "FAST_TS_REWIND",
+                (providers.gradleProperty("fastTsRewind").orNull?.toBoolean() ?: true).toString())
             signingConfig = signingConfigs.getByName("release")
             isDebuggable = parseBooleanProperty(providers.gradleProperty("debuggable").orNull)
             isMinifyEnabled = false
@@ -454,35 +489,30 @@ android {
     sourceSets {
         getByName("main") {
             jniLibs.srcDirs("src/main/jniLibs")
+            jniLibs.srcDir(layout.buildDirectory.dir("generated/usenet/jniLibs"))
+            jniLibs.srcDir(layout.buildDirectory.dir("generated/dvr/jniLibs"))
+            assets.srcDir(rootProject.file("native/dvr/licenses"))
+            assets.srcDir(rootProject.file("native/usenet/licenses"))
         }
     }
 
     packaging {
         jniLibs {
             useLegacyPackaging = true
+            keepDebugSymbols += "**/libnuvio_usenet.so"
             // Audio Sync uses the JNI API; these unused native APIs duplicate runtime code.
             excludes += listOf("lib/*/libsherpa-onnx-c-api.so", "lib/*/libsherpa-onnx-cxx-api.so")
-            // TV boxes are all ARM: no x86 copies in any APK, including the all-in-one APK and test builds (the
-            // split list above only names which per-ABI APKs to make; the all-in-one APK still took every ABI).
-            // Kept only when an x86_64 test APK is asked for explicitly (an emulator).
-            if ((findProperty("livetvTestAbi") as String?) != "x86_64") {
-                excludes += listOf("lib/x86/**", "lib/x86_64/**")
-            }
-            // Launcher: the built-in VLC player's native libraries (VLC carries its own FFmpeg inside). Nothing picks
-            // VLC on its own; with these left out the app moves a saved VLC choice to Auto and hides the option
-            // (LauncherVlc). Build with -PincludeVlc=true to put VLC back. Its Java classes stay, so no code changes.
-            if ((findProperty("includeVlc") as String?)?.toBoolean() != true) {
-                excludes += listOf("lib/*/libvlc.so", "lib/*/libvlcjni.so")
-            }
             // Keep one consistent native set across dependencies.
-            // Named per ABI: a pick-first rule wins over an exclude, so "lib/*/" kept the x86 copies of these.
-            val packagedAbis = if ((findProperty("livetvTestAbi") as String?) == "x86_64") listOf("*") else listOf("armeabi-v7a", "arm64-v8a")
-            pickFirsts += packagedAbis.flatMap { abi ->
-                listOf(
-                    "libc++_shared.so", "libavcodec.so", "libavdevice.so", "libavfilter.so",
-                    "libavformat.so", "libavutil.so", "libswscale.so", "libswresample.so"
-                ).map { "lib/$abi/$it" }
-            }
+            pickFirsts += listOf(
+                "lib/*/libc++_shared.so",
+                "lib/*/libavcodec.so",
+                "lib/*/libavdevice.so",
+                "lib/*/libavfilter.so",
+                "lib/*/libavformat.so",
+                "lib/*/libavutil.so",
+                "lib/*/libswscale.so",
+                "lib/*/libswresample.so"
+            )
         }
     }
 
@@ -607,6 +637,12 @@ configurations.all {
     exclude(group = "androidx.media3", module = "media3-extractor")
 }
 
+// Host tests need Robolectric's OpenJDK Conscrypt provider. The full app's Android
+// provider has the same class names but requires an Android-only JNI library.
+configurations.matching { it.name.contains("UnitTest") }.configureEach {
+    exclude(group = "org.conscrypt", module = "conscrypt-android")
+}
+
 baselineProfile {
     automaticGenerationDuringBuild = false
     saveInSrc = true
@@ -639,11 +675,37 @@ sentry {
     }
 }
 
-// Launcher: audio sync's speech engine (sherpa-onnx 1.13.8 and ONNX Runtime) is no longer bundled: its Kotlin API is
-// in app/src/main/java/com/k2fsa/sherpa/onnx and its native libraries are downloaded with the speech model, straight
-// from sherpa-onnx's release (com.nuvio.tv.launcher.SherpaRuntime).
+// Same pinned speech runtime as Reshaped tester. Download only during a build, never at
+// configuration time, and verify the upstream release before adding it to the classpath.
+val sherpaOnnxVersion = "1.13.8"
+val sherpaOnnxSha256 = "633c24321e06b1fe79feafa03ea16cbc0f8a286641e2da3559bac91bdb13bd96"
+val sherpaOnnxAar = layout.buildDirectory.file("audio-sync/sherpa-onnx-$sherpaOnnxVersion.aar")
+val downloadAudioSyncRuntime by tasks.registering {
+    inputs.property("version", sherpaOnnxVersion)
+    inputs.property("sha256", sherpaOnnxSha256)
+    outputs.file(sherpaOnnxAar)
+    doLast {
+        val aar = sherpaOnnxAar.get().asFile
+        aar.parentFile.mkdirs()
+        val partial = File(aar.path + ".part")
+        val url = URI("https://github.com/k2-fsa/sherpa-onnx/releases/download/v$sherpaOnnxVersion/sherpa-onnx-$sherpaOnnxVersion.aar")
+        try {
+            url.toURL().openConnection().apply {
+                connectTimeout = 30_000
+                readTimeout = 60_000
+            }.getInputStream().use { input -> partial.outputStream().use { input.copyTo(it) } }
+            val digest = MessageDigest.getInstance("SHA-256")
+                .digest(partial.readBytes()).joinToString("") { "%02x".format(it) }
+            check(digest == sherpaOnnxSha256) { "Checksum mismatch for $url" }
+            Files.move(partial.toPath(), aar.toPath(), StandardCopyOption.REPLACE_EXISTING)
+        } finally {
+            partial.delete()
+        }
+    }
+}
 
 dependencies {
+    implementation(files(sherpaOnnxAar).builtBy(downloadAudioSyncRuntime))
     implementation("eu.agno3.jcifs:jcifs-ng:2.1.10")
     implementation("org.slf4j:slf4j-android:1.7.30")
     implementation(project(":vpn-core"))
@@ -688,7 +750,17 @@ dependencies {
     implementation(libs.retrofit)
     implementation(libs.retrofit.moshi)
     implementation(libs.okhttp)
+    // Bounded-time matching for native stream profile rules.
+    implementation(libs.re2j)
     implementation(libs.okhttp.logging)
+    // Live TV: recording to a network folder (NAS / shared folder on a computer)
+    implementation(libs.smbj)
+    constraints {
+        // smbj pulls in BouncyCastle 1.85, whose Java 25 classes break the release build's Compose mapping step
+        implementation(libs.bouncycastle.bcprov) {
+            version { strictly(libs.versions.bouncycastle.get()) }
+        }
+    }
     implementation(libs.moshi)
     ksp(libs.moshi.codegen)
 
@@ -721,6 +793,7 @@ dependencies {
     implementation(libs.media3.session)
     implementation(libs.media3.container)
     implementation("androidx.media3:media3-effect:1.8.0")
+    implementation("androidx.media3:media3-transformer:1.8.0")
 
     // Transitive dependencies required by forked local AARs (not bundled in AARs):
     // - Guava: needed by lib-common (ImmutableList/ImmutableSet in Tracks, Player API)
@@ -814,6 +887,7 @@ dependencies {
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.test.ext.junit)
     androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.test.espresso.core)
     testImplementation("junit:junit:4.13.2")
     testImplementation(kotlin("test"))
     testImplementation("org.json:json:20240303")
@@ -826,5 +900,13 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 }
 
+extra["usenetSdkDirectory"] = android.sdkDirectory.absolutePath
+extra["usenetNdkVersion"] = android.ndkVersion
+apply(from = rootProject.file("native/usenet/android.gradle.kts"))
+
+extra["dvrSdk"] = android.sdkDirectory.absolutePath
+extra["dvrNdk"] = android.ndkVersion
+extra["dvrMpvVersion"] = dvrMpvVersion
+apply(from = rootProject.file("native/dvr/android.gradle.kts"))
 // Launcher layer: app id, update repo, default account server and extra dependencies (see LAUNCHER_RULES.md).
 apply(from = "launcher.gradle")

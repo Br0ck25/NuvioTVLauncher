@@ -35,14 +35,15 @@ class RecordingMediaTest {
     )
 
     @Test
-    fun `a joined recording plays its single file`() {
+    fun `a joined recording plays through its playlist, which names its single file`() {
         val dir = tmp.newFolder("rec")
         File(dir, "info.json").writeText("{}")
         File(dir, "Death in Paradise.ts").writeText("media")
 
         val file = RecordingMedia.mediaFile(rec(dir, "Death in Paradise.ts"))
 
-        assertEquals("Death in Paradise.ts", file.name)
+        // The playlist gives the player a duration and a seek map; a bare .ts cannot be scrubbed.
+        assertEquals(RecordingMedia.PLAYLIST, file.name)
         assertEquals(dir.absolutePath, file.parentFile?.absolutePath)
     }
 

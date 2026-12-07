@@ -57,7 +57,7 @@ import com.nuvio.tv.ui.screens.settings.SettingsToggleRow
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 
-private enum class PickerOption { PLAYLIST_GROUP, MY_GROUP, SPORTS_ONE, VOD_GROUP, VOD_RECENT }
+private enum class PickerOption { PLAYLIST_GROUP, MY_GROUP, SPORTS_ONE, SPORTS_MANY, VOD_GROUP, VOD_RECENT }
 
 @Composable
 private fun Heading(text: String) {
@@ -95,9 +95,14 @@ fun AddHomeRowDialog(
     fun requester(key: String) = focus.getOrPut(key) { FocusRequester() }
     // The row picked, waiting for its card shape (the last step).
     var pending by remember { mutableStateOf<HomeLiveRow?>(null) }
+    // The leagues ticked for a several-leagues row (league ids), while that list is open.
+    var pickedLeagues by remember { mutableStateOf(setOf<String>()) }
     fun add(row: HomeLiveRow) { position = 1; pending = row }
     fun finish(shape: String) { pending?.let { viewModel.add(it.copy(shape = shape)) }; onDismiss() }
-    fun openList(option: PickerOption, from: String) { returnTo = from; position = 1; step = option }
+    fun openList(option: PickerOption, from: String) {
+        returnTo = from; position = 1; step = option
+        if (option == PickerOption.SPORTS_MANY) pickedLeagues = emptySet()
+    }
 
     NuvioDialog(
         onDismiss = { if (pending != null) pending = null else if (step != null) step = null else onDismiss() },
@@ -106,6 +111,7 @@ fun AddHomeRowDialog(
             PickerOption.PLAYLIST_GROUP -> stringResource(R.string.home_rows_pick_playlist_group_title)
             PickerOption.MY_GROUP -> stringResource(R.string.home_rows_pick_my_group_title)
             PickerOption.SPORTS_ONE -> stringResource(R.string.home_rows_pick_sports_one_title)
+            PickerOption.SPORTS_MANY -> stringResource(R.string.home_rows_pick_sports_many_title)
             PickerOption.VOD_GROUP -> stringResource(R.string.home_rows_pick_vod_group_title)
             PickerOption.VOD_RECENT -> stringResource(R.string.home_rows_pick_vod_recent)
         },
@@ -157,6 +163,14 @@ fun AddHomeRowDialog(
                         first = requester("first"),
                         onFocused = { pos, count -> position = pos; total = count },
                         onPick = { add(HomeLiveRow.sports(it.source)) }
+                    )
+                    PickerOption.SPORTS_MANY -> leagueMultiItems(
+                        choices = sportsChoices,
+                        picked = pickedLeagues,
+                        first = requester("first"),
+                        onFocused = { pos, count -> position = pos; total = count },
+                        onToggle = { id -> pickedLeagues = if (id in pickedLeagues) pickedLeagues - id else pickedLeagues + id },
+                        onAdd = { if (pickedLeagues.isNotEmpty()) add(HomeLiveRow.sports(HomeSportsSource.leagues(pickedLeagues))) }
                     )
                     PickerOption.VOD_GROUP -> vodGroupChoices(
                         groups = vodGroups,
@@ -286,8 +300,8 @@ private fun Choice(
 /** Where each first-list choice sits in the list (headings included). */
 private val MAIN_INDEX = mapOf(
     "fav" to 1, "recent" to 2, "group" to 3, "mine" to 4,
-    "sports_all" to 6, "sports_one" to 7,
-    "vod_group" to 9, "vod_recent" to 10, "vod_continue" to 11
+    "sports_all" to 6, "sports_one" to 7, "sports_many" to 8,
+    "vod_group" to 10, "vod_recent" to 11, "vod_continue" to 12
 )
 
 private fun LazyListScope.mainChoices(
@@ -297,7 +311,7 @@ private fun LazyListScope.mainChoices(
     onAdd: (HomeLiveRow) -> Unit,
     onOpen: (PickerOption, String) -> Unit
 ) {
-    val count = 9
+    val count = 10
     item(key = "h_live") { Heading(stringResource(R.string.home_rows_section_live)) }
     item(key = "fav") {
         Choice(
@@ -364,6 +378,17 @@ private fun LazyListScope.mainChoices(
             onClick = { onOpen(PickerOption.SPORTS_ONE, "sports_one") }
         )
     }
+    item(key = "sports_many") {
+        Choice(
+            icon = Icons.Default.EmojiEvents,
+            title = stringResource(R.string.home_rows_pick_sports_many),
+            subtitle = stringResource(R.string.home_rows_pick_sports_many_hint),
+            opensList = true,
+            modifier = Modifier.focusRequester(requester("sports_many")),
+            onFocused = { onFocused(8, count) },
+            onClick = { onOpen(PickerOption.SPORTS_MANY, "sports_many") }
+        )
+    }
     item(key = "h_vod") { Heading(stringResource(R.string.home_rows_section_vod)) }
     item(key = "vod_group") {
         Choice(
@@ -372,7 +397,7 @@ private fun LazyListScope.mainChoices(
             subtitle = stringResource(R.string.home_rows_pick_vod_group_hint),
             opensList = true,
             modifier = Modifier.focusRequester(requester("vod_group")),
-            onFocused = { onFocused(7, count) },
+            onFocused = { onFocused(9, count) },
             onClick = { onOpen(PickerOption.VOD_GROUP, "vod_group") }
         )
     }
@@ -383,7 +408,7 @@ private fun LazyListScope.mainChoices(
             subtitle = stringResource(R.string.home_rows_pick_vod_recent_hint),
             opensList = true,
             modifier = Modifier.focusRequester(requester("vod_recent")),
-            onFocused = { onFocused(8, count) },
+            onFocused = { onFocused(10, count) },
             onClick = { onOpen(PickerOption.VOD_RECENT, "vod_recent") }
         )
     }
@@ -393,7 +418,7 @@ private fun LazyListScope.mainChoices(
             title = stringResource(R.string.home_rows_vod_continue_title),
             subtitle = stringResource(R.string.home_rows_pick_vod_continue_hint),
             modifier = Modifier.focusRequester(requester("vod_continue")),
-            onFocused = { onFocused(9, count) },
+            onFocused = { onFocused(11, count) },
             onClick = { onAdd(HomeLiveRow.vod(HomeLiveRow.VOD_CONTINUE)) }
         )
     }
@@ -522,6 +547,84 @@ private fun LazyListScope.sportsChoiceItems(
     }
 }
 
+/** The row-options choice that turns a sports row into a several-leagues row (not a real source). */
+private const val SPORTS_SEVERAL = "sports:several"
+
+/**
+ * The leagues to tick for a several-leagues row: one toggle per league (a tick marks the ones
+ * picked), then a row that adds the row. [picked] holds league ids; [onAdd] only does anything
+ * once at least one league is ticked.
+ */
+private fun LazyListScope.leagueMultiItems(
+    choices: List<SportsRowChoice>,
+    picked: Set<String>,
+    first: FocusRequester,
+    onFocused: (Int, Int) -> Unit,
+    onToggle: (String) -> Unit,
+    onAdd: () -> Unit
+) {
+    val leagues = choices.filter { it.isLeague }
+    item(key = "lg_head") { Heading(stringResource(R.string.home_rows_leagues_heading)) }
+    leagues.forEachIndexed { i, c ->
+        val id = c.source.removePrefix("league:")
+        item(key = "lg:$id") {
+            Choice(
+                icon = null,
+                title = "${c.icon}  ${c.name}",
+                subtitle = null,
+                value = if (id in picked) "✓" else null,
+                modifier = if (i == 0) Modifier.focusRequester(first) else Modifier,
+                onFocused = { onFocused(i + 1, leagues.size + 1) },
+                onClick = { onToggle(id) }
+            )
+        }
+    }
+    item(key = "lg_add") {
+        Choice(
+            icon = Icons.Default.Add,
+            title = stringResource(R.string.home_rows_pick_sports_many_add, picked.size),
+            subtitle = stringResource(R.string.home_rows_pick_sports_many_subtitle),
+            onFocused = { onFocused(leagues.size + 1, leagues.size + 1) },
+            onClick = onAdd
+        )
+    }
+}
+
+/** Row options › Source › Several leagues: the same tick list, as a dialog over the row's options. */
+@Composable
+private fun SportsLeaguesDialog(
+    title: String,
+    choices: List<SportsRowChoice>,
+    initial: Set<String>,
+    onConfirm: (Set<String>) -> Unit,
+    onDismiss: () -> Unit
+) {
+    var picked by remember { mutableStateOf(initial) }
+    val first = remember { FocusRequester() }
+    LaunchedEffect(Unit) { delay(80); runCatching { first.requestFocus() } }
+    NuvioDialog(
+        onDismiss = onDismiss,
+        title = title,
+        subtitle = stringResource(R.string.home_rows_pick_sports_many_subtitle),
+        width = 680.dp,
+        usePlatformDefaultWidth = false,
+        contentSpacing = NuvioTheme.spacing.md
+    ) {
+        Box(Modifier.fillMaxWidth().height(430.dp)) {
+            LazyColumn(modifier = Modifier.fillMaxSize()) {
+                leagueMultiItems(
+                    choices = choices,
+                    picked = picked,
+                    first = first,
+                    onFocused = { _, _ -> },
+                    onToggle = { id -> picked = if (id in picked) picked - id else picked + id },
+                    onAdd = { if (picked.isNotEmpty()) onConfirm(picked) }
+                )
+            }
+        }
+    }
+}
+
 /** One choice out of a few (sort, card shape…), as a list to pick from. */
 @Composable
 private fun ChoiceDialog(title: String, choices: List<Pair<String, String>>, current: String, onPick: (String) -> Unit, onDismiss: () -> Unit) {
@@ -597,7 +700,10 @@ fun HomeRowOptionsDialog(
                     g.source to listOfNotNull(g.name, stringResource(if (g.series) R.string.home_rows_vod_series else R.string.home_rows_vod_movies), g.playlist).joinToString(" · ")
                 }
             } else if (sports) {
-                listOf("" to stringResource(R.string.home_rows_pick_sports_all)) + sportsChoices.map { it.source to "${it.icon}  ${it.name}" }
+                listOf(
+                    "" to stringResource(R.string.home_rows_pick_sports_all),
+                    SPORTS_SEVERAL to stringResource(R.string.home_rows_sports_several)
+                ) + sportsChoices.map { it.source to "${it.icon}  ${it.name}" }
             } else {
                 listOf(
                     ChannelGroup.FAVORITES to stringResource(R.string.home_rows_pick_favorites),
@@ -608,9 +714,24 @@ fun HomeRowOptionsDialog(
                 title = stringResource(if (vod) R.string.home_rows_option_vod else if (sports) R.string.home_rows_option_sports else R.string.home_rows_option_channels),
                 choices = choices, current = row.source,
                 onPick = { picked ->
+                    // Several leagues opens its own list (it saves from there, not here).
+                    if (picked == SPORTS_SEVERAL) choosing = "leagues"
                     // A group's own name goes with it (shown until you rename the row).
-                    save(row.copy(source = picked, label = vodGroups.firstOrNull { it.source == picked }?.name.orEmpty()))
-                }, onDismiss = { choosing = null }
+                    else save(row.copy(source = picked, label = vodGroups.firstOrNull { it.source == picked }?.name.orEmpty()))
+                }, onDismiss = { if (choosing == "source") choosing = null }
+            )
+            return
+        }
+        "leagues" -> {
+            SportsLeaguesDialog(
+                title = stringResource(R.string.home_rows_pick_sports_many_title),
+                choices = sportsChoices,
+                initial = HomeSportsSource.leagueIds(row.source),
+                onConfirm = { ids ->
+                    save(row.copy(source = HomeSportsSource.leagues(ids), label = ""))
+                    choosing = null
+                },
+                onDismiss = { choosing = null }
             )
             return
         }
@@ -651,7 +772,10 @@ fun HomeRowOptionsDialog(
         }
     } else if (sports) {
         if (row.source.isBlank()) stringResource(R.string.home_rows_pick_sports_all)
-        else sportsChoices.firstOrNull { it.source == row.source }?.name ?: row.source.substringAfter(':')
+        else if (HomeSportsSource.isLeagues(row.source)) {
+            HomeSportsSource.leagueIds(row.source).mapNotNull { id -> sportsChoices.firstOrNull { it.source == "league:$id" }?.name }
+                .joinToString(" · ").ifBlank { stringResource(R.string.home_rows_pick_sports_many) }
+        } else sportsChoices.firstOrNull { it.source == row.source }?.name ?: row.source.substringAfter(':')
     } else when (row.source) {
         ChannelGroup.FAVORITES -> stringResource(R.string.home_rows_pick_favorites)
         ChannelGroup.RECENT -> stringResource(R.string.home_rows_pick_recent)

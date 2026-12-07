@@ -1,6 +1,9 @@
 package com.nuvio.tv.music
 
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -67,11 +70,25 @@ internal fun MusicSettingsScreen(onClose: () -> Unit) {
     val skipSilence by MusicSettings.skipSilence.collectAsState()
     val playbackSpeed by MusicSettings.playbackSpeed.collectAsState()
     val keepPlayingWhileBrowsing by MusicSettings.keepPlayingWhileBrowsing.collectAsState()
+    val hideExplicit by MusicSettings.hideExplicit.collectAsState()
     val fadeSeconds by MusicSettings.fadeSeconds.collectAsState()
     val equalizerProfile by MusicSettings.equalizerProfile.collectAsState()
     val equalizerAvailable by MusicEqualizer.available.collectAsState()
     val downloadQuality by MusicSettings.downloadQuality.collectAsState()
     val wifiOnlyDownloads by MusicSettings.wifiOnlyDownloads.collectAsState()
+    val downloadFolderUri by MusicSettings.downloadFolderUri.collectAsState()
+    val folderPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
+        if (uri != null) {
+            // Keep access across restarts; the picker only grants it for this one pick.
+            runCatching {
+                context.contentResolver.takePersistableUriPermission(
+                    uri,
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                )
+            }
+            MusicSettings.setDownloadFolderUri(uri.toString())
+        }
+    }
     val homeRows by MusicHomeRows.config.collectAsState()
     val playback by MusicPlayer.state.collectAsState()
     val firstFocus = remember { FocusRequester() }
@@ -166,6 +183,14 @@ internal fun MusicSettingsScreen(onClose: () -> Unit) {
                         onToggle = MusicSettings::setKeepPlayingWhileBrowsing
                     )
                 }
+                item(key = "hide-explicit") {
+                    SettingsToggle(
+                        title = stringResource(R.string.music_settings_hide_explicit),
+                        detail = stringResource(R.string.music_settings_detail_hide_explicit),
+                        checked = hideExplicit,
+                        onToggle = MusicPlayer::setHideExplicit
+                    )
+                }
                 item(key = "track-transition") {
                     SettingsSelector(
                         title = stringResource(R.string.music_settings_track_transition),
@@ -254,6 +279,23 @@ internal fun MusicSettingsScreen(onClose: () -> Unit) {
                         selectedIndex = if (wifiOnlyDownloads) 1 else 0,
                         onSelect = { MusicSettings.setWifiOnlyDownloads(it == 1) }
                     )
+                }
+                item(key = "download-folder") {
+                    SettingsActionRow(
+                        title = "Save copies to a folder",
+                        detail = downloadFolderUri?.let { "On · new downloads are also copied here" }
+                            ?: "Off · choose a folder to reach downloads from outside the app",
+                        onClick = { folderPicker.launch(null) }
+                    )
+                }
+                if (downloadFolderUri != null) {
+                    item(key = "download-folder-off") {
+                        SettingsActionRow(
+                            title = "Stop saving copies to the folder",
+                            detail = "Downloads stay in the app. Files already copied are kept.",
+                            onClick = { MusicSettings.setDownloadFolderUri(null) }
+                        )
+                    }
                 }
 
                 item(key = "home-label") { SettingsSection("Home") }

@@ -40,10 +40,9 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /*
- * Launcher: the panel look for the launcher's own menus and settings (the Launcher settings page, the app menu,
- * Change icon). One rounded row per option: an icon, a short label and, at the right, its value in small capitals.
- * Choices change in place with ‹ › (Left/Right), switches use Nuvio's own switch. A row may carry one short line under its
- * label saying what it does.
+ * Launcher: the panel look for the launcher's own popups (the app menu, Change icon, the phone setup). One rounded row
+ * per option: an icon, a short label and, at the right, its value in small capitals; optionally one short line under
+ * the label. Settings → Launcher uses Nuvio's own settings rows instead, to match the other settings pages.
  */
 
 private val RowShape = RoundedCornerShape(14.dp)
@@ -145,70 +144,6 @@ fun LauncherRow(
             if (chevron) Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = ValueColor, modifier = Modifier.size(20.dp))
         }
     }
-}
-
-/**
- * A choice among a few [options], changed in place: Left and Right step through them (wrapping round), OK steps
- * forward. Shown as ‹ VALUE ›.
- */
-@Composable
-fun <T> LauncherChoiceRow(
-    label: String,
-    options: List<T>,
-    selected: T,
-    optionLabel: @Composable (T) -> String,
-    onSelect: (T) -> Unit,
-    modifier: Modifier = Modifier,
-    icon: ImageVector? = null,
-    description: String? = null
-) {
-    val index = options.indexOf(selected).coerceAtLeast(0)
-    fun step(by: Int) {
-        if (options.isEmpty()) return
-        onSelect(options[(index + by + options.size) % options.size])
-    }
-    LauncherRow(
-        label = label,
-        icon = icon,
-        description = description,
-        onClick = { step(1) },
-        modifier = modifier.onPreviewKeyEvent { event ->
-            if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
-            when (event.key) {
-                Key.DirectionLeft -> { step(-1); true }
-                Key.DirectionRight -> { step(1); true }
-                else -> false
-            }
-        },
-        valueContent = {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                ValueText("‹")
-                ValueText(options.getOrNull(index)?.let { optionLabel(it) } ?: "")
-                ValueText("›")
-            }
-        }
-    )
-}
-
-/** A switch, shown as ON or OFF. */
-@Composable
-fun LauncherToggleRow(
-    label: String,
-    checked: Boolean,
-    onToggle: () -> Unit,
-    modifier: Modifier = Modifier,
-    icon: ImageVector? = null,
-    description: String? = null
-) {
-    LauncherRow(
-        label = label,
-        icon = icon,
-        description = description,
-        onClick = onToggle,
-        modifier = modifier,
-        // The same switch as Nuvio's own settings.
-        valueContent = { com.nuvio.tv.ui.screens.settings.SettingsTogglePill(checked = checked, enabled = true) }
-    )
 }
 
 @Composable

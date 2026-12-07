@@ -80,7 +80,7 @@ internal fun LocalAdbSetupDialog(
                 SetupStep.ALLOW_ON_TV -> R.string.self_setup_step_allow
                 SetupStep.HOME -> R.string.self_setup_step_home
                 SetupStep.NOTIFICATIONS -> R.string.self_setup_step_notifications
-                SetupStep.COMPILE -> R.string.self_setup_step_compile
+                SetupStep.CHECKS -> R.string.self_setup_step_checks
                 SetupStep.CONNECT, null -> R.string.self_setup_step_connect
             }
         )
@@ -99,14 +99,14 @@ internal fun LocalAdbSetupDialog(
     ) {
         LauncherPanelHeader(title = stringResource(R.string.self_setup_dialog_title))
         session.phoneUrl?.let { url ->
-            val qr = remember(url) { runCatching { com.nuvio.tv.core.qr.QrCodeGenerator.generate(url, 360) }.getOrNull() }
+            val qr = remember(url) { runCatching { com.nuvio.tv.core.qr.QrCodeGenerator.generate(url, 480, margin = 1) }.getOrNull() }
             Row(horizontalArrangement = Arrangement.spacedBy(24.dp), verticalAlignment = Alignment.CenterVertically) {
                 qr?.let {
                     Image(
                         bitmap = it.asImageBitmap(),
                         contentDescription = stringResource(R.string.self_setup_scan_phone),
                         modifier = Modifier
-                            .size(150.dp)
+                            .size(210.dp)
                             .clip(RoundedCornerShape(16.dp))
                             .background(Color.White)
                             .padding(10.dp)

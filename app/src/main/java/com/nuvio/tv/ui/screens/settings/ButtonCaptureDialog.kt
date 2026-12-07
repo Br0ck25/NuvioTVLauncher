@@ -651,8 +651,8 @@ internal fun ButtonActionPickerDialog(
             }
             item(key = "act_open_apps") {
                 DialogOptionCard(
-                    title = "Open Apps",
-                    subtitle = "Open the Nuvio installed applications screen",
+                    title = "Go to Apps Row",
+                    subtitle = "Go to the Apps row on the Home page",
                     selected = currentAction == ButtonAction.OpenApps,
                     onClick = { onSelectAction(ButtonAction.OpenApps) }
                 )
@@ -660,7 +660,7 @@ internal fun ButtonActionPickerDialog(
             item(key = "act_open_app_drawer") {
                 DialogOptionCard(
                     title = "Open App Drawer",
-                    subtitle = "Open the Nuvio full application drawer",
+                    subtitle = "Open the Apps page from the side menu",
                     selected = currentAction == ButtonAction.OpenAppDrawer,
                     onClick = { onSelectAction(ButtonAction.OpenAppDrawer) }
                 )

@@ -27,6 +27,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
@@ -321,6 +322,24 @@ fun ModernHomeContent(
                 listState?.scrollToItem(0, 0)
             }
         }
+    }
+
+    // "Go to Apps Row" button action: the Apps row to the top, focus on its first app.
+    val appsJumpNonce by AppsRowJump.nonce.collectAsState()
+    LaunchedEffect(appsJumpNonce, carouselRows) {
+        val appsKey = com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY
+        val rowIndex = carouselRows.list.indexOfFirst { it.key == appsKey && it.items.list.isNotEmpty() }
+        if (rowIndex < 0 || !AppsRowJump.takeScroll()) return@LaunchedEffect
+        verticalRowListState.scrollToItem(rowIndex, 0)
+        rowListStates[appsKey]?.scrollToItem(0, 0)
+        focusedItemByRow[appsKey] = 0
+        activeRowKey.value = appsKey
+        activeItemIndex.intValue = 0
+        focusHolder.activeRowKey = appsKey
+        focusHolder.activeItemIndex = 0
+        pendingRowFocusKey.value = appsKey
+        pendingRowFocusIndex.value = 0
+        pendingRowFocusNonce.intValue++
     }
 
     LaunchedEffect(scrollToTopTrigger) {
@@ -1311,9 +1330,14 @@ fun ModernHomeContent(
             item = selectedOptionsItem,
             onDismiss = { optionsItem.value = null },
             onRemove = {
-                val targetIndex = if (uiState.continueWatchingItems.size <= 1) null
-                else (lastFocusedContinueWatchingIndex.intValue).coerceAtMost(uiState.continueWatchingItems.size - 2).coerceAtLeast(0)
-                pendingRowFocusKey.value = if (targetIndex != null) "continue_watching" else null
+                // A YouTube video sits in its own row: the focus stays there, not in Continue Watching.
+                val fromYoutubeRow = com.nuvio.tv.youtube.YouTubeProgress.isYouTubeId(selectedOptionsItem.contentId())
+                val rowItems = if (fromYoutubeRow) uiState.youtubeContinueWatchingItems else uiState.continueWatchingItems
+                val targetIndex = if (rowItems.size <= 1) null
+                else (lastFocusedContinueWatchingIndex.intValue).coerceAtMost(rowItems.size - 2).coerceAtLeast(0)
+                pendingRowFocusKey.value = if (targetIndex != null) {
+                    if (fromYoutubeRow) MODERN_YOUTUBE_ROW_KEY else "continue_watching"
+                } else null
                 pendingRowFocusIndex.value = targetIndex
                 pendingRowFocusNonce.intValue++
                 onRemoveContinueWatching(
@@ -1345,7 +1369,9 @@ fun ModernHomeContent(
                 pendingRowFocusNonce.intValue++
                 onMarkContinueWatchingWatched(selectedOptionsItem)
                 optionsItem.value = null
-            }
+            },
+            // A YouTube video has no details page.
+            showDetails = !com.nuvio.tv.youtube.YouTubeProgress.isYouTubeId(selectedOptionsItem.contentId())
         )
     }
 }
