@@ -341,6 +341,22 @@ private fun PlayerRuntimeController.applyRecomputedNextEpisode(
     }
 }
 
+private const val THROUGHPUT_SAMPLE_INTERVAL_MS = 10_000L
+private var lastThroughputSampleMs = 0L
+
+/** Records how fast this source is delivering data, while the picture is playing and not waiting on the network. */
+private fun PlayerRuntimeController.sampleThroughput() {
+    val meter = throughputMeter ?: return
+    val state = _uiState.value
+    if (!state.isPlaying || state.isBuffering) return
+    val now = android.os.SystemClock.elapsedRealtime()
+    if (now - lastThroughputSampleMs < THROUGHPUT_SAMPLE_INTERVAL_MS) return
+    lastThroughputSampleMs = now
+    val bps = meter.bitrateEstimate
+    if (bps <= 0L) return
+    com.nuvio.tv.core.player.StreamThroughputStore.record(currentAddonName, bps / 1_000_000.0)
+}
+
 internal fun PlayerRuntimeController.resetPostPlayOverlayState(clearEpisode: Boolean = false) {
     nextEpisodeAutoPlayJob?.cancel()
     nextEpisodeAutoPlayJob = null
@@ -360,6 +376,10 @@ internal fun PlayerRuntimeController.resetPostPlayOverlayState(clearEpisode: Boo
 
 internal fun PlayerRuntimeController.evaluatePostPlayOverlayVisibility(positionMs: Long, durationMs: Long) {
     if (_playbackTimeline.value.isLive) return
+    // A link far shorter than its title is a placeholder: mark it so Play best skips it next time.
+    // The card offers the next best source; the link stays marked, so Play best skips it too.
+    if (com.nuvio.tv.core.player.PlaybackLinkCheck.onDuration(durationMs)) showDeadLinkCard()
+    sampleThroughput()
     if (!hasRenderedFirstFrame) return
     // Short debrid/error clips must never arm next-episode auto-play (see #2819).
     // Prefer the largest known duration; the per-poll value can drop transiently.

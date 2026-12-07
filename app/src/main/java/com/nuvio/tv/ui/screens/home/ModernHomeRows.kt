@@ -980,9 +980,10 @@ internal fun ModernRowSection(
                 ) { index, item ->
                     val requester = itemFocusRequesters.getOrPut(index) { FocusRequester() }
                     val isContinueWatchingRow = row.key == MODERN_CONTINUE_WATCHING_ROW_KEY || row.key == MODERN_UPCOMING_ROW_KEY || row.key == MODERN_ON_DEMAND_ROW_KEY || row.key == MODERN_YOUTUBE_ROW_KEY
-                    // On Demand and YouTube cards have no Nuvio details page behind them, so no options menu.
+                    // On Demand cards have no Nuvio details page behind them, so no options menu. A
+                    // YouTube card gets one too (Start from beginning, Remove), without the details button.
                     val onShowOptionsForRow = remember(row.key, onContinueWatchingOptions) {
-                        if (row.key == MODERN_ON_DEMAND_ROW_KEY || row.key == MODERN_YOUTUBE_ROW_KEY) {
+                        if (row.key == MODERN_ON_DEMAND_ROW_KEY) {
                             { _: ContinueWatchingItem -> }
                         } else {
                             onContinueWatchingOptions

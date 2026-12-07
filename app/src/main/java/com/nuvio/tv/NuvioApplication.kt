@@ -95,7 +95,11 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         // Before super.onCreate(): Hilt creates injected services there, and the budget is read once.
         com.nuvio.tv.core.launcher.StartupTiming.mark(this, "Application.onCreate start")
         MemoryBudget.init(this)
+        com.nuvio.tv.data.local.BadStreamLinks.init(this)
+        com.nuvio.tv.core.player.StreamThroughputStore.init(this)
         com.nuvio.tv.core.player.PlaybackDeviceSupport.init(this)
+        // The decoder and screen checks query the system once; do that now, off the main thread, so the first sort isn't slow.
+        Thread { com.nuvio.tv.core.player.PlaybackDeviceSupport.warm() }.start()
         super.onCreate()
         com.nuvio.tv.core.launcher.StartupTiming.mark(this, "dependency graph ready (super.onCreate)")
         PluginRuntimeHooks.onApplicationCreate(this)

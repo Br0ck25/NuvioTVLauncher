@@ -592,6 +592,7 @@ fun MusicScreen(
                         accountName = account.accountName,
                         accountLiked = state.accountLibrary.liked,
                         accountPlaylists = state.accountLibrary.playlists,
+                        accountArtists = state.accountLibrary.artists,
                         accountLoading = state.accountLibrary.loading,
                         onRefreshAccount = viewModel::refreshAccountLibrary,
                         onSignIn = {
@@ -609,6 +610,15 @@ fun MusicScreen(
                                 subtitle = context.getString(R.string.music_screen_youtube_account),
                                 thumbnailUrl = playlist.thumbnailUrl,
                                 type = BrowseType.PLAYLIST
+                            )
+                        },
+                        onOpenAccountArtist = { artist ->
+                            viewModel.openDetail(
+                                browseId = artist.browseId,
+                                title = artist.name,
+                                subtitle = context.getString(R.string.music_p2_artist),
+                                thumbnailUrl = artist.thumbnailUrl,
+                                type = BrowseType.ARTIST
                             )
                         },
                         onCreatePlaylist = {

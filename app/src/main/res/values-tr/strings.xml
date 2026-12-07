@@ -3597,4 +3597,6 @@
     <string name="iptv_settings_continue_watching_on_home">"Ana Sayfada izlemeye devam edin"</string>
     <string name="iptv_settings_show_on_demand_titles_you_started">"Başlattığınız İsteğe Bağlı başlıkları Nuvio'nun Ana ekranında art arda gösterin."</string>
     <string name="on_demand_continue_unavailable">"Bu başlık artık sağlayıcınızın İsteğe Bağlı kataloğunda yer almıyor."</string>
+    <string name="settings_home_screen_rows">Ana Ekran Satırları</string>
+    <string name="settings_home_screen_rows_subtitle">Ana ekranınızdaki satırların sırasını seçin</string>
 </resources>

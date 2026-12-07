@@ -469,6 +469,7 @@ fun MetaDetailsScreen(
     val playbackAvailability = LocalPlaybackAvailability.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val posterCardCornerRadiusDp by viewModel.posterCardCornerRadiusDp.collectAsStateWithLifecycle()
+    val curioRating by viewModel.curioRating.collectAsStateWithLifecycle()
     val effectiveAutoplayEnabled by viewModel.effectiveAutoplayEnabled.collectAsStateWithLifecycle(
         initialValue = false
     )
@@ -1019,6 +1020,9 @@ fun MetaDetailsScreen(
                     onToggleLibrary = { viewModel.onEvent(MetaDetailsEvent.OnToggleLibrary) },
                     onLibraryLongPress = { viewModel.onEvent(MetaDetailsEvent.OnLibraryLongPress) },
                     onToggleMovieWatched = { viewModel.onEvent(MetaDetailsEvent.OnToggleMovieWatched) },
+                    showRate = viewModel.canRateInCurio(),
+                    onRate = { reaction -> viewModel.rateTitle(reaction) },
+                    curioRating = curioRating,
                     onToggleEpisodeWatched = { video ->
                         viewModel.onEvent(MetaDetailsEvent.OnToggleEpisodeWatched(video))
                     },
@@ -1321,6 +1325,9 @@ private fun MetaDetailsContent(
     onToggleLibrary: () -> Unit,
     onLibraryLongPress: () -> Unit,
     onToggleMovieWatched: () -> Unit,
+    showRate: Boolean = false,
+    onRate: (com.nuvio.tv.core.curio.CurioReaction) -> Unit = {},
+    curioRating: com.nuvio.tv.core.curio.CurioReaction? = null,
     onToggleEpisodeWatched: (Video) -> Unit,
     onMarkSeasonWatched: (Int) -> Unit,
     onMarkSeasonUnwatched: (Int) -> Unit,
@@ -2378,11 +2385,11 @@ private fun MetaDetailsContent(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .drawBehind {
-                val ownTrailerRendering = (isTrailerPlaying || isBackgroundTrailerPlaying) &&
-                    contentBackgroundTrailerController?.isRendering(trailerUrl) == true
-                if (!ownTrailerRendering) drawRect(backgroundColor)
-            }
+            // No background is drawn here: this always sits inside MetaDetailsScreen's root Box,
+            // which already fills the screen with the same colour. Painting it a second time
+            // cost a full-screen layer on every details frame for no visible difference. The
+            // root's own draw already tests the same "a trailer is rendering" condition, and
+            // contentBackgroundTrailerController is read from the same CompositionLocal parent.
             .onPreviewKeyEvent { randomEpisodePlaybackPending }
     ) {
         // Sticky background — backdrop or trailer
@@ -2588,6 +2595,9 @@ private fun MetaDetailsContent(
                         isMovieWatched = isMovieWatched,
                         isMovieWatchedPending = isMovieWatchedPending,
                         onToggleMovieWatched = onToggleMovieWatched,
+                        showRate = showRate,
+                        onRate = onRate,
+                        curioRating = curioRating,
                         ratingState = titleRatingState,
                         onRateClick = { showRatingDialog = true },
                         mdbListRatings = visibleMdbListRatings,
@@ -3427,8 +3437,9 @@ private fun BackdropLayer(
             AsyncImage(
                 model = heroBackdropRequest,
                 contentDescription = null,
-                modifier = Modifier.fillMaxSize(),
-                alpha = backdropAlphaState.value,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .graphicsLayer { alpha = backdropAlphaState.value },
                 contentScale = ContentScale.Crop,
                 alignment = Alignment.TopEnd
             )
@@ -3436,8 +3447,9 @@ private fun BackdropLayer(
         AsyncImage(
             model = backdropRequest,
             contentDescription = null,
-            modifier = Modifier.fillMaxSize(),
-            alpha = backdropAlphaState.value,
+            modifier = Modifier
+                .fillMaxSize()
+                .graphicsLayer { alpha = backdropAlphaState.value },
             onSuccess = { showHeroBackdropUnderlay = false },
             contentScale = ContentScale.Crop,
             alignment = Alignment.TopEnd

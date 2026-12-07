@@ -16,7 +16,8 @@ data class M3uEntry(
     val catchup: CatchupInfo?,
     val drm: com.nuvio.tv.livetv.model.DrmInfo? = null,
     /** "tvg-shift" (hours in the playlist), in minutes. */
-    val tvgShiftMinutes: Int = 0
+    val tvgShiftMinutes: Int = 0,
+    val guideLanguage: String? = null
 )
 
 data class M3uPlaylist(
@@ -26,7 +27,7 @@ data class M3uPlaylist(
 
 /**
  * Streaming M3U / M3U8 (extended) parser. Handles the attributes IPTV providers
- * actually use: tvg-id, tvg-name, tvg-logo, group-title, tvg-chno, catchup*,
+ * actually use: tvg-id, tvg-name, tvg-logo, group-title, tvg-chno, tvg-language, catchup*,
  * #EXTGRP, #EXTVLCOPT user agent / referrer and Kodi style "url|User-Agent=..".
  */
 object M3uParser {
@@ -44,7 +45,7 @@ object M3uParser {
         return M3uPlaylist(epgUrls, entries)
     }
 
-    /** Emits each parsed entry immediately so channel builders needn't retain a second playlist list. */
+    /** Delivers each entry immediately; callers that build channels need not retain a second list. */
     fun read(reader: BufferedReader, skip: ((String) -> Boolean)? = null, onEntry: (M3uEntry) -> Unit): List<String> {
         val epgUrls = mutableListOf<String>()
 
@@ -228,7 +229,9 @@ object M3uParser {
             drm = drm,
             // Hours ("+2", "-1.5"); set on the #EXTM3U line, it's every channel's unless a channel has its own.
             tvgShiftMinutes = attrs["tvg-shift"]?.trim()?.removePrefix("+")?.replace(',', '.')?.toDoubleOrNull()
-                ?.takeIf { it.isFinite() && kotlin.math.abs(it) <= 24 }?.let { Math.round(it * 60).toInt() } ?: 0
+                ?.takeIf { it.isFinite() && kotlin.math.abs(it) <= 24 }?.let { Math.round(it * 60).toInt() } ?: 0,
+            guideLanguage = sequenceOf("audio-language", "tvg-language", "language")
+                .mapNotNull(attrs::get).firstOrNull { it.isNotBlank() }?.trim()?.take(256)
         )
     }
 

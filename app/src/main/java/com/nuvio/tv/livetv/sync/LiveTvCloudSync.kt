@@ -9,6 +9,7 @@ import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.core.auth.AuthManager
 import com.nuvio.tv.domain.model.AuthState
 import com.nuvio.tv.domain.model.ServerConfiguration
+import com.nuvio.tv.livetv.data.AddonMergeReport
 import com.nuvio.tv.livetv.data.LiveTvPreferences
 import com.nuvio.tv.livetv.model.PlaylistSource
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -594,11 +595,15 @@ class LiveTvCloudSync @Inject constructor(
                 remote is Remote.Failed -> return failText(remote.code)
                 remote is Remote.Found && usable(remote.data) -> {
                     val remoteView = parts.strip(remote.data)
+                    // Add-on lists' on/off: the most recent change wins on every device, and the merge
+                    // writes the on/off map back. Duplicate add-on lists are taken out and noted as removed.
+                    val report = AddonMergeReport()
                     // First sync with no base: keep this TV's personal choices (favorites,
                     // hidden channels, group order) exactly like the Google Drive sync does.
-                    val merged = drive.merge(readBase(uid), parts.freshen(local, remoteView), remoteView, true, removedHere)
+                    val merged = drive.merge(readBase(uid), parts.freshen(local, remoteView), remoteView, true, removedHere, report)
                     val changedHere = merged.toString() != local.toString()
                     if (changedHere) apply(parts.keep(merged, localFull))
+                    keepReport(report)
                     val news = if (changedHere) updatedText else null
                     val mergedFull = parts.keep(merged, remote.data)
                     if (merged.toString() == remoteView.toString() || !usable(mergedFull)) {
@@ -624,6 +629,13 @@ class LiveTvCloudSync @Inject constructor(
             }
         }
         return text(R.string.iptv_status_sync_incomplete)
+    }
+
+    /** Keeps what a merge found: duplicate add-on lists noted as removed. */
+    private suspend fun keepReport(report: AddonMergeReport) {
+        runCatching {
+            report.removed.forEach { (profileId, ids) -> prefs.noteRemovedPlaylists(profileId, ids) }
+        }
     }
 
     /** This TV's setup without the parts Setup Sync is switched off for. */
@@ -702,7 +714,8 @@ class LiveTvCloudSync @Inject constructor(
         val reply = call("GET", "/v1/setup")
         val data = reply.json?.optJSONObject("data")
         return when {
-            reply.code == 200 && data != null -> Remote.Found(reply.json?.optInt("revision") ?: 0, data)
+            reply.code == 200 && data != null ->
+                Remote.Found(reply.json?.optInt("revision") ?: 0, data)
             reply.code == 404 -> Remote.None
             else -> Remote.Failed(reply.code)
         }
@@ -714,10 +727,14 @@ class LiveTvCloudSync @Inject constructor(
         return if (reply.code == 200) reply.json?.optJSONObject("data") else null
     }
 
+    /** This device's name, sent with each save. */
+    private val deviceName: String
+        get() = Build.MODEL?.takeIf { it.isNotBlank() } ?: "TV"
+
     private suspend fun put(baseRevision: Int, data: JSONObject): Put {
         val body = JSONObject()
             .put("baseRevision", baseRevision)
-            .put("device", Build.MODEL ?: "TV")
+            .put("device", deviceName)
             .put("deviceId", deviceId)
             .put("data", data)
         val reply = call("PUT", "/v1/setup", body)

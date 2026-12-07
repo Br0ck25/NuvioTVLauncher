@@ -58,6 +58,7 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.CircularProgressIndicator
@@ -164,6 +165,10 @@ fun YouTubeScreen(
     }
     // Coming back to OneTube from another tab should refresh it too, if it has gone stale.
     LaunchedEffect(Unit) { viewModel.refreshIfStale() }
+    // Once a feed has loaded, warm its first video so the first click doesn't wait for a cold start.
+    LaunchedEffect(state.tab, state.loading) {
+        if (!state.loading) viewModel.prefetchFirstFeedVideo()
+    }
 
     var query by remember { mutableStateOf("") }
     // OneTube sits slightly smaller than the rest of the app; the section scaling above the
@@ -375,6 +380,10 @@ fun YouTubeScreen(
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         if (!searchExpanded) {
+                            // Reloads this page now, with the newest uploads from the subscriptions.
+                            IconChip(Icons.Default.Refresh, stringResource(R.string.onetube_refresh)) {
+                                viewModel.refreshNow()
+                            }
                             IconChip(
                                 Icons.Default.Search,
                                 stringResource(R.string.onetube_search),
@@ -750,12 +759,36 @@ fun YouTubeScreen(
             onTogglePinned = { viewModel.menuTogglePinned() },
             onDeletePlaylist = { viewModel.menuDeletePlaylist() },
             onNotInterested = { viewModel.menuNotInterested() },
-            onBlockChannel = { viewModel.menuBlockChannel() }
+            onBlockChannel = { viewModel.menuBlockChannel() },
+            onRemoveFromPlaylist = { viewModel.menuRemoveFromThisPlaylist() }
         )
     }
 
     if (showDebugReport) {
         DebugReportDialog(onDismiss = { showDebugReport = false })
+    }
+}
+
+/**
+ * Keys for the feed's rows and cards.
+ *
+ * Cards use [YtItem.uniqueKey], the same identity the feed de-duplicates by, so a key travels
+ * with its card when a batch of rows re-sorts the feed instead of staying with the position.
+ *
+ * A row has no such id: YouTube's group carries only a title and params, and a title can repeat
+ * between feeds. Two rows that end up with the same key are made unique by their order, which is
+ * why the page is compared by title first: only the rare duplicate falls back to position.
+ */
+private fun itemKey(item: YtItem): String = item.uniqueKey()
+
+/** The keys for a feed's rows, made unique where two rows share a title. */
+private fun rowKeys(rows: List<YtRow>): List<String> {
+    val seen = HashMap<String, Int>()
+    return rows.map { row ->
+        val base = row.group?.params?.takeIf { it.isNotBlank() } ?: row.title
+        val n = (seen[base] ?: 0) + 1
+        seen[base] = n
+        if (n == 1) base else "$base#$n"
     }
 }
 
@@ -888,13 +921,14 @@ private fun Content(
                   rowsState.firstVisibleItemIndex to rowsState.firstVisibleItemScrollOffset
               }.collect { (index, offset) -> onScrollPosition(index, offset) }
           }
+          val feedRowKeys = remember(state.rows) { rowKeys(state.rows) }
           LazyColumn(
               Modifier.fillMaxSize(),
               state = rowsState,
               contentPadding = PaddingValues(bottom = 36.dp),
               verticalArrangement = Arrangement.spacedBy(26.dp)
           ) {
-            itemsIndexed(state.rows) { rowIndex, row ->
+            itemsIndexed(state.rows, key = { i, _ -> feedRowKeys[i] }) { rowIndex, row ->
                 val rowState = rememberLazyListState()
                 LaunchedEffect(needsInitialFocus, targetRow, targetRowVideo) {
                     if (needsInitialFocus && rowIndex == targetRow && targetRowVideo >= 0) rowState.scrollToItem(targetRowVideo)
@@ -913,7 +947,7 @@ private fun Content(
                             state = rowState,
                             horizontalArrangement = Arrangement.spacedBy(16.dp)
                         ) {
-                            itemsIndexed(row.items) { i, v ->
+                            itemsIndexed(row.items, key = { _, v -> itemKey(v) }) { i, v ->
                                 ItemCard(v, viewModel, Modifier.width(rowCardWidth), requestInitialFocus = canRequestInitialFocus && rowIndex == targetRow && i == targetRowVideo, upFocusRequester = if (rowIndex == 0) tabsFocus else null, externalFocusRequester = if (rowIndex == firstRowIndex && i == firstRowCardIndex) firstCardFocus else null, onInitialFocus = { needsInitialFocus = false }, onFocused = {
                                     viewModel.prefetch(v)
                                     // Bring the row the user just entered to the top once, not on
@@ -1427,7 +1461,8 @@ private fun YouTubeItemMenuDialog(
     onTogglePinned: () -> Unit,
     onDeletePlaylist: () -> Unit,
     onNotInterested: () -> Unit,
-    onBlockChannel: () -> Unit
+    onBlockChannel: () -> Unit,
+    onRemoveFromPlaylist: () -> Unit
 ) {
     val menuKey = menu.item.videoId ?: menu.item.channelId ?: menu.item.title
     var showPlaylists by remember(menuKey) { mutableStateOf(false) }
@@ -1573,6 +1608,9 @@ private fun YouTubeItemMenuDialog(
                 }
                 if ((isVideo || isChannel) && hasChannel) {
                     MenuRow(stringResource(R.string.onetube_block_channel), enabled = !menu.busy, onClick = onBlockChannel)
+                }
+                if (isVideo && menu.playlistId != null && menu.signedIn) {
+                    MenuRow(stringResource(R.string.onetube_remove_from_this_playlist), enabled = !menu.busy, onClick = onRemoveFromPlaylist)
                 }
                 if (isVideo) {
                     MenuRow(stringResource(R.string.onetube_not_interested), enabled = !menu.busy, onClick = onNotInterested)
@@ -1867,7 +1905,7 @@ private fun ItemCard(item: YtItem, viewModel: YouTubeViewModel, modifier: Modifi
                     maxLines = if (focused) 1 else 2,
                     softWrap = !focused,
                     overflow = if (focused) TextOverflow.Clip else TextOverflow.Ellipsis,
-                    modifier = if (focused) Modifier.basicMarquee() else Modifier
+                    modifier = if (focused) Modifier.basicMarquee(velocity = 60.dp) else Modifier
                 )
             }
             // Two info lines: the channel, then views and post time. Some feeds put the whole

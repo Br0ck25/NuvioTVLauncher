@@ -54,7 +54,6 @@ To check whether a bug is ours or Nuvio One's, build that tag. If the bug is the
 | `NuvioNavHost.kt`, `Screen.kt` | Apps route, settings navigation, `onOpenLibrary` for Home |
 | `SettingsScreen`, `SettingsCatalog`, `SettingsSearch`, `SideMenuSettingsContent`, `CalendarModels` (`SideMenuPages`) | Default Launcher and Remote Buttons settings, Apps and Settings menu toggles |
 | `LayoutPreferenceDataStore`, `LayoutSettingsViewModel`, `LayoutCardSettings`, `LayoutHomeSettings` | Tile size and "pill shows profile" settings |
-| `data/repository/CatalogRepositoryImpl.kt` | `getCatalog`'s flow ends `.flowOn(Dispatchers.Default)` (plus its import): rows are mapped off the main thread while Home draws (`Fork:`). Worth reporting upstream |
 | `ModernHomeRows.kt` (row scroll), `InstalledAppsHomeRow` | `rememberRowEndEase(...)` around the row's `BringIntoViewSpec`: near a row's end the scroll asks for no more than is left, so it eases into the end instead of stopping hard (`Fork:`) |
 | `ModernHomeRows.kt` (`ModernCarouselCard`), `CollectionRowSection.kt` | `rememberSettledFocus(isFocused)` decides when a collection card's focus GIF starts: only after focus rests about half a second (`Fork:`) |
 | `ui/navigation/NuvioNavHost.kt` (`rootComposable`) | `LauncherSectionBack(route)` for menu pages: Back on Search, Library, Discover and Apps opens the side menu, like the Live TV pages (`Fork:`) |

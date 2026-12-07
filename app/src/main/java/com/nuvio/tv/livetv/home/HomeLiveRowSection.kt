@@ -613,6 +613,7 @@ internal fun homeRowGames(all: List<SportsWatchGame>, row: HomeLiveRow): List<Sp
         .filter { it.channels.isNotEmpty() }
         .filter { g ->
             when {
+                HomeSportsSource.isLeagues(source) -> g.event.leagueId in HomeSportsSource.leagueIds(source)
                 source.startsWith("league:") -> g.event.leagueId == source.removePrefix("league:")
                 source.startsWith("sport:") -> SportsCatalog.league(g.event.leagueId)?.sport?.name == source.removePrefix("sport:")
                 else -> true
@@ -641,6 +642,7 @@ internal fun homeRowFallbackEvents(
         .filter { it.leagueId !in settings.hiddenLeagues }
         .filter { ev ->
             when {
+                HomeSportsSource.isLeagues(source) -> ev.leagueId in HomeSportsSource.leagueIds(source)
                 source.startsWith("league:") -> ev.leagueId == source.removePrefix("league:")
                 source.startsWith("sport:") -> SportsCatalog.league(ev.leagueId)?.sport?.name == source.removePrefix("sport:")
                 else -> true
@@ -738,6 +740,7 @@ private fun TallGameCard(
             val tied = showScore && sides[0].score == sides[1].score
             sides.forEach { side ->
                 TeamBand(
+                    eventId = ev.id,
                     side = side,
                     showScore = showScore,
                     dim = showScore && !tied && side != lead,

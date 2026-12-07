@@ -72,7 +72,9 @@ fun GridContinueWatchingSection(
     cornerRadius: Dp = NuvioTheme.radii.md,
     posterCardWidth: Dp? = null,
     posterCardHeight: Dp? = null,
-    isUpcomingSection: Boolean = false
+    isUpcomingSection: Boolean = false,
+    /** False for a row whose cards have no details page (YouTube videos). */
+    showDetailsOption: Boolean = true
 ) {
     if (items.isEmpty()) return
     val upcomingWidthScale = rememberUpcomingHomeRowScale()
@@ -223,7 +225,8 @@ fun GridContinueWatchingSection(
                 pendingFocusIndex = if (items.size <= 1) null else minOf(lastFocusedIndex.intValue, items.lastIndex)
                 onMarkWatched(menuItem)
                 optionsItem = null
-            }
+            },
+            showDetails = showDetailsOption
         )
     }
 

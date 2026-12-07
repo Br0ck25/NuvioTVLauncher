@@ -74,6 +74,9 @@ class PersonalRatingsService @Inject constructor(
             TrackingProviderId.TRAKT -> traktPersonalRatings.submit(media, rating)
             TrackingProviderId.SIMKL -> sendSimkl(media, rating)
             TrackingProviderId.MDBLIST -> sendMdbList(media, rating)
+            // WeTrakr and AniList rate through their own TrackingRatingProvider.
+            TrackingProviderId.WETRAKR, TrackingProviderId.ANILIST ->
+                throw IllegalStateException("Rated through the provider")
         }
 
     private suspend fun sendSimkl(media: TrackingMediaReference, rating: Int?) {
