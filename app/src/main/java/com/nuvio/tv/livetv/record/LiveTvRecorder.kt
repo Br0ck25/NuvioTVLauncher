@@ -1059,6 +1059,16 @@ class LiveTvRecorder @Inject constructor(
             val info = File(d, "info.json")
             val rec = runCatching { LiveTvRecording.fromJson(JSONObject(info.readText()), d.absolutePath) }.getOrNull() ?: return@forEach
             if (rec.isRecording && !jobs.containsKey(rec.id)) {
+                // Diagnostics: a recording still marked as recording with no job here. If the app process began
+                // after the recording did, the process was restarted during it; otherwise the job was lost.
+                val processStart = runCatching {
+                    System.currentTimeMillis() - (android.os.SystemClock.elapsedRealtime() - android.os.Process.getStartElapsedRealtime())
+                }.getOrDefault(-1L)
+                val clock = java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.US)
+                com.nuvio.tv.livetv.model.LiveTvLoadReport.add(
+                    "Recording \"${rec.title}\" was still marked recording at startup: app process began ${if (processStart > 0) clock.format(java.util.Date(processStart)) else "?"}, recording began ${clock.format(java.util.Date(rec.startedAtMs))}, jobs here: ${jobs.size}"
+                )
+                Log.w("LiveTvRecorder", "Recording ${rec.id} still marked recording at startup (process began ${processStart})")
                 val playlist = playlistFileOf(d)
                 val fixed = if (playlist.exists()) {
                     ensureEnded(playlist)

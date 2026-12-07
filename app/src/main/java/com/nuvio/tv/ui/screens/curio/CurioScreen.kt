@@ -203,6 +203,7 @@ fun CurioScreen(
         runCatching { requesterFor(id).requestFocus() }
     }
     val trailer by viewModel.trailer.collectAsStateWithLifecycle()
+    val trailersMuted by viewModel.trailersMuted.collectAsStateWithLifecycle()
     // Set when the current title's trailer finishes, so the hero goes back to its still image. It is one state
     // object for the whole page, read by the hero through a lambda it keeps for good. A per-trailer
     // `remember(key)` made a new state object each time, and the hero kept reading the old one, so it never
@@ -320,8 +321,8 @@ fun CurioScreen(
                     heroTrailerUrl = { trailer?.videoUrl },
                     heroTrailerAudioUrl = { trailer?.audioUrl },
                     heroTrailerPlaybackKey = { trailer?.videoUrl },
-                    // Trailers play with sound on this page. Home's own mute setting is not read here yet.
-                    muted = { false },
+                    // Curio's own setting: trailers play muted or with sound.
+                    muted = { trailersMuted },
                     isFullScreen = { false },
                     // Once the trailer has played through, the hero goes back to its still image.
                     onTrailerEnded = { trailerEnded.value = true },

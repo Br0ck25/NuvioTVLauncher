@@ -319,6 +319,7 @@ private fun categoryKeywords(category: SettingsCategory): String = when (categor
     SettingsCategory.SPORTS -> "sports teams leagues games"
     SettingsCategory.YOUTUBE -> "onetube youtube account playback history"
     SettingsCategory.CALENDAR -> "calendar schedule"
+    SettingsCategory.CURIO -> "curio moods picks home rows mood"
     SettingsCategory.INTEGRATION -> "integration debrid tmdb mdblist anime skip"
     SettingsCategory.TRACKING -> "tracking trakt simkl mdblist scrobble"
     SettingsCategory.VPN -> "vpn wireguard nordvpn profile tunnel"

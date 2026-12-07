@@ -61,6 +61,33 @@ class CurioStore @Inject constructor(
         .map { CurioMood.fromStorageKey(it.mood) }
         .stateIn(scope, SharingStarted.Eagerly, CurioMood.ForYou)
 
+    /** Every Curio row switched on, as Home keys, in the order Curio settings lists them. */
+    val homeRowKeys: StateFlow<List<String>> = state
+        .map { it.homeRowKeys() }
+        .stateIn(scope, SharingStarted.Eagerly, CurioState().homeRowKeys())
+
+    /** Whether Curio plays trailers on its page. Null in storage means on. */
+    val trailersOn: StateFlow<Boolean> = state
+        .map { it.trailers ?: true }
+        .stateIn(scope, SharingStarted.Eagerly, true)
+
+    /** Whether Curio's trailers play muted. Null in storage means with sound. */
+    val trailersMuted: StateFlow<Boolean> = state
+        .map { it.trailersMuted ?: false }
+        .stateIn(scope, SharingStarted.Eagerly, false)
+
+    suspend fun setTrailersOn(on: Boolean) = update { it.copy(trailers = on) }
+
+    suspend fun setTrailersMuted(muted: Boolean) = update { it.copy(trailersMuted = muted) }
+
+    /** Switches one Curio row on or off: [section] is the kind of row and [mood] the mood it is for. */
+    suspend fun setHomeRow(section: CurioHomeType, mood: CurioMood, shown: Boolean) = update { current ->
+        val key = curioRowHomeKey(section, mood)
+        val chosen = current.homeRowKeys().toMutableSet()
+        if (shown) chosen.add(key) else chosen.remove(key)
+        current.copy(homeRows = chosen.toList())
+    }
+
     suspend fun setMood(mood: CurioMood) = update { it.copy(mood = mood.storageKey) }
 
     suspend fun react(key: String, reaction: CurioReaction, promptKey: String? = null) =
@@ -106,7 +133,22 @@ class CurioStore @Inject constructor(
         val dismissed: List<String> = emptyList(),
         val prompted: List<String> = emptyList(),
         val mood: String? = null,
+        /**
+         * The Curio rows shown on Home, by key (see [curioRowHomeKey]). Null means nothing has been chosen
+         * yet: Movies for you only.
+         */
+        val homeRows: List<String>? = null,
+        /** Whether trailers play on the Curio page. Null means on. */
+        val trailers: Boolean? = null,
+        /** Whether Curio's trailers play muted. Null means with sound. */
+        val trailersMuted: Boolean? = null,
     ) {
+        /** The Home keys of every switched-on row, in the order Curio settings lists them. */
+        fun homeRowKeys(): List<String> {
+            val chosen = homeRows?.toSet() ?: setOf(curioRowHomeKey(CurioHomeType.Movie, CurioMood.ForYou))
+            return curioAllRowKeys().filter { it in chosen }
+        }
+
         fun reactions(): CurioReactions = CurioReactions(
             loved = loved.toSet(),
             liked = liked.toSet(),

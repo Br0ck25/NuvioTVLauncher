@@ -19,14 +19,13 @@ internal object CurioDeckBuilder {
      * @param watchedKeys titles already watched, keyed `type:id`
      * @param inProgressKeys titles part way through, which are not suggestions either
      */
-    fun build(
+    fun buildShelves(
         catalogRows: List<CatalogRow>,
         history: List<WatchProgress>,
         watchedKeys: Set<String> = emptySet(),
         inProgressKeys: Set<String> = emptySet(),
         reactions: CurioReactions = CurioReactions(),
         dismissed: Set<String> = emptySet(),
-        mood: CurioMood = CurioMood.ForYou,
         rotationSeed: Int = 0,
         nowYear: Int? = null,
         /** Restricts the shelf to one genre; null means every taste. */
@@ -39,11 +38,13 @@ internal object CurioDeckBuilder {
         recommendations: Map<String, List<MetaPreview>> = emptyMap(),
         /** Each mood's own list of titles (see CurioMoodLists). A mood without one ranks the shared pool. */
         moodPools: Map<CurioMood, List<MetaPreview>> = emptyMap(),
-    ): CurioDeck {
-        if (catalogRows.isEmpty() || history.isEmpty()) return CurioDeck()
+        /** Caps each shelf the way the Curio page does; Home's rows pass false to show every title they have. */
+        capped: Boolean = true,
+    ): Map<CurioMood, CurioDeck> {
+        if (catalogRows.isEmpty() || history.isEmpty()) return emptyMap()
 
         val seeds = CurioSeeds.build(history, reactions, dismissed, episodesWatched = episodesWatched)
-        if (seeds.isEmpty()) return CurioDeck()
+        if (seeds.isEmpty()) return emptyMap()
 
         // Genres live in the catalog, not the history, so a seed learns them from the same
         // candidates it will be ranked against.
@@ -59,7 +60,7 @@ internal object CurioDeckBuilder {
             if (match == null) seed
             else seed.copy(genres = match.genres.mapTo(linkedSetOf(), ::normalize))
         }.filter { it.genres.isNotEmpty() }
-        if (seedsWithGenres.isEmpty()) return CurioDeck()
+        if (seedsWithGenres.isEmpty()) return emptyMap()
 
         // Recommendations come first, so a title both recommended and in a catalogue keeps the watched title as its reason.
         val recommended = recommendations.flatMap { (seedName, items) ->
@@ -80,23 +81,25 @@ internal object CurioDeckBuilder {
             }
         val candidates = (recommended + fromCatalogs)
             .distinctBy { keyFor(it.kind, it.item.id) }
-        if (candidates.isEmpty()) return CurioDeck()
+        if (candidates.isEmpty()) return emptyMap()
 
         // Each mood's own titles, minus what the viewer has already watched, filtered the same way as the pool.
-        val pools = moodPools.mapValues { (_, items) ->
+        val pools = moodPools.mapValues { (mood, items) ->
             val asCandidates = items.mapNotNull { item ->
                 val kind = curioKindOf(item.type) ?: return@mapNotNull null
                 val key = keyFor(kind, item.id)
                 if (key in watchedKeys || key in inProgressKeys) return@mapNotNull null
                 CurioCandidate(item = item, kind = kind)
             }
-            filterByCurioFilter(filterByGenre(asCandidates, genre), filter)
+            val filtered = filterByCurioFilter(filterByGenre(asCandidates, genre), filter)
+            // Kids titles only reach the Family mood; the other moods are for adults.
+            if (mood == CurioMood.Family) filtered else filtered.filterNot { it.isKidsTitle() }
         }
 
         // Every mood's shelf is worked out together, so the shelf shown for this mood never repeats a
         // title that another mood holds.
         val shelves = buildCurioMoodDecks(
-            candidates = filterByCurioFilter(filterByGenre(candidates, genre), filter),
+            candidates = filterByCurioFilter(filterByGenre(candidates, genre), filter).filterNot { it.isKidsTitle() },
             moodPools = pools,
             seeds = seedsWithGenres,
             reactions = reactions,
@@ -111,10 +114,50 @@ internal object CurioDeckBuilder {
                 }
             ),
         )
-        val deck = shelves[mood] ?: CurioDeck()
         // Anime has no moods: its shelf is one flat list of suggestions.
-        return if (filter == CurioFilter.Anime) deck.flatAnimeShelf() else deck.capTotal()
+        return shelves.mapValues { (_, deck) ->
+            when {
+                filter == CurioFilter.Anime -> deck.flatAnimeShelf()
+                capped -> deck.capTotal()
+                else -> deck
+            }
+        }
     }
+
+    /** A kids title: one the catalogue tags as kids. Adult profiles don't see these outside the Family mood. */
+    private fun CurioCandidate.isKidsTitle(): Boolean = item.genres.any { normalize(it) == "kids" }
+
+    /** One mood's deck, as the Curio page asks for it. */
+    fun build(
+        catalogRows: List<CatalogRow>,
+        history: List<WatchProgress>,
+        watchedKeys: Set<String> = emptySet(),
+        inProgressKeys: Set<String> = emptySet(),
+        reactions: CurioReactions = CurioReactions(),
+        dismissed: Set<String> = emptySet(),
+        mood: CurioMood = CurioMood.ForYou,
+        rotationSeed: Int = 0,
+        nowYear: Int? = null,
+        genre: String? = null,
+        filter: CurioFilter? = null,
+        episodesWatched: Map<String, Int> = emptyMap(),
+        recommendations: Map<String, List<MetaPreview>> = emptyMap(),
+        moodPools: Map<CurioMood, List<MetaPreview>> = emptyMap(),
+    ): CurioDeck = buildShelves(
+        catalogRows = catalogRows,
+        history = history,
+        watchedKeys = watchedKeys,
+        inProgressKeys = inProgressKeys,
+        reactions = reactions,
+        dismissed = dismissed,
+        rotationSeed = rotationSeed,
+        nowYear = nowYear,
+        genre = genre,
+        filter = filter,
+        episodesWatched = episodesWatched,
+        recommendations = recommendations,
+        moodPools = moodPools,
+    )[mood] ?: CurioDeck()
 
     /** The key a title is remembered under, matching [CurioSeeds] and the reaction store. */
     fun keyOf(item: MetaPreview): String? =

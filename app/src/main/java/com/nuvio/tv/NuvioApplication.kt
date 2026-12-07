@@ -98,6 +98,8 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         // The decoder and screen checks query the system once; do that now, off the main thread, so the first sort isn't slow.
         Thread { com.nuvio.tv.core.player.PlaybackDeviceSupport.warm() }.start()
         super.onCreate()
+        // Live TV fork: why the last app process ended, and memory pressure, for the debug report.
+        com.nuvio.tv.livetv.record.LiveTvProcessReport.start(this)
         SentryInitializer.start(this, sentrySettingsDataStore)
         PluginRuntimeHooks.onApplicationCreate(this)
         // Live TV fork: VPN progress lines go into the start-up report.

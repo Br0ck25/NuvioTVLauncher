@@ -225,7 +225,10 @@ internal fun HomeViewModel.removeTruncatedRowCacheEntry(key: String) {
 internal fun HomeViewModel.rebuildCatalogOrder(addons: List<Addon>) {
     val defaultOrder = buildDefaultCatalogOrder(addons)
     val collectionKeys = collectionsCache.map { "collection_${it.id}" } + liveRowsCache.map { it.first }
-    val allAvailable = (defaultOrder + collectionKeys).toSet()
+    // Curio's mood rows for the moods switched on in Curio settings. They start at the top of the
+    // catalogs, under Continue watching, and Reorder Home Catalogs can move them.
+    val curioKeys = curioHomePicks?.homeRowKeys?.value.orEmpty()
+    val allAvailable = (defaultOrder + collectionKeys + curioKeys).toSet()
 
     if (followAddonsOrderEnabled) {
         // In follow addons order mode, addon catalogs always stay in manifest order.
@@ -274,6 +277,9 @@ internal fun HomeViewModel.rebuildCatalogOrder(addons: List<Addon>) {
                 }
             }
 
+            // Curio rows not placed yet go to the top, under Continue watching.
+            result.addAll(0, curioKeys.filterNot { it in result })
+
             // Normalize: push collections that ended up mid-addon-block to the block boundary
             val addonKeyToOwner = buildAddonKeyOwnerMap(addons)
             val normalized = normalizeCollectionBoundaries(result, addonKeyToOwner)
@@ -286,7 +292,7 @@ internal fun HomeViewModel.rebuildCatalogOrder(addons: List<Addon>) {
             // No saved order - manifest order + collections at end
             synchronized(catalogStateLock) {
                 catalogOrder.clear()
-                catalogOrder.addAll(defaultOrder + collectionKeys)
+                catalogOrder.addAll(curioKeys + defaultOrder + collectionKeys)
             }
         }
     } else {
@@ -299,7 +305,8 @@ internal fun HomeViewModel.rebuildCatalogOrder(addons: List<Addon>) {
         val savedSet = savedValid.toSet()
         val unsavedCatalogs = defaultOrder.filterNot { it in savedSet }
         val unsavedCollections = collectionKeys.filterNot { it in savedSet }
-        val mergedOrder = savedValid + unsavedCatalogs + unsavedCollections
+        val unsavedCurio = curioKeys.filterNot { it in savedSet }
+        val mergedOrder = unsavedCurio + savedValid + unsavedCatalogs + unsavedCollections
 
         synchronized(catalogStateLock) {
             catalogOrder.clear()

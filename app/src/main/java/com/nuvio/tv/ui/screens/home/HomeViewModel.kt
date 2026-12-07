@@ -101,6 +101,8 @@ class HomeViewModel @Inject constructor(
     internal val backgroundTrailerController: com.nuvio.tv.core.player.BackgroundTrailerController,
     // Curio ranks the catalogs Home has already loaded; Home publishes them here.
     internal val curioCatalogFeed: com.nuvio.tv.core.curio.CurioCatalogFeed = com.nuvio.tv.core.curio.CurioCatalogFeed(),
+    // Curio's mood rows for Home, one per mood switched on in Curio settings.
+    internal val curioHomePicks: com.nuvio.tv.core.curio.CurioHomePicks? = null,
     internal val metaPreviewEnricher: MetaPreviewEnricher = MetaPreviewEnricher(
         tmdbService,
         tmdbMetadataService,
@@ -251,6 +253,7 @@ class HomeViewModel @Inject constructor(
     internal var vodRowKeys: Set<String> = emptySet()
     internal var emptyLiveRowKeys: Set<String> = emptySet()
     internal var homeCatalogOrderKeys: List<String> = emptyList()
+    internal var curioHomeRowsCache: List<CatalogRow> = emptyList()
     internal var disabledHomeCatalogKeys: Set<String> = emptySet()
     internal var followAddonsOrderEnabled: Boolean = false
     internal var customCatalogTitles: Map<String, String> = emptyMap()
@@ -442,6 +445,7 @@ class HomeViewModel @Inject constructor(
             observeProgressSourceChanges()
             observeCollections()
             observeInstalledAddons()
+            observeCurioHomePipeline()
             observeManualAddonRefresh()
 
             // Clear CW state when profile changes so items don't leak between profiles.

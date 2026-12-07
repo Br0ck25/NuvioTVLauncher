@@ -369,7 +369,7 @@ private fun CatalogOrderCard(
                         else -> item.typeLabel.toDisplayTypeLabel()
                     }
                     Text(
-                        text = "${item.catalogName} - $typeName",
+                        text = if (typeName.isBlank()) item.catalogName else "${item.catalogName} - $typeName",
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                         color = if (item.isDisabled) NuvioTheme.colors.TextSecondary else NuvioTheme.colors.TextPrimary
                     )

@@ -111,6 +111,8 @@ class CurioViewModel @Inject constructor(
     private val _trailer = MutableStateFlow<com.nuvio.tv.data.trailer.TrailerPlaybackSource?>(null)
     /** The focused title's trailer, or null while it is loading or there is none. */
     val trailer: StateFlow<com.nuvio.tv.data.trailer.TrailerPlaybackSource?> = _trailer.asStateFlow()
+    /** Whether Curio's trailers play muted, from Curio settings. */
+    val trailersMuted: StateFlow<Boolean> = store.trailersMuted
     private var trailerJob: Job? = null
     private var libraryJob: Job? = null
     private var logoJob: Job? = null
@@ -259,6 +261,8 @@ class CurioViewModel @Inject constructor(
             }
         }
         Log.d(TRAILER_LOG, "focus ${item.id} ${item.name} (${item.apiType}) imdb=${item.imdbId}")
+        // Trailers switched off in Curio settings: the title still shows, but no trailer is looked up.
+        if (!store.trailersOn.value) return
         trailerJob = viewModelScope.launch {
             delay(TRAILER_FOCUS_DELAY_MS)
             // The trailer lookup needs a TMDB id; without one the TMDB path returns nothing at all.

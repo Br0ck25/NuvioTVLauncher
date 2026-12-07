@@ -516,11 +516,19 @@ internal fun filterByCurioFilter(
 
 private fun isAnimeCandidate(candidate: CurioCandidate): Boolean {
     val genres = candidate.item.genres.map(::normalize)
-    return "anime" in genres ||
-        ("animation" in genres && normalize(candidate.item.language.orEmpty()) in CurioJapaneseLanguages)
+    val language = normalize(candidate.item.language.orEmpty())
+    val country = normalize(candidate.item.country.orEmpty())
+    val japanese = language in CurioJapaneseLanguages || country in CurioJapaneseCountries
+    // Many catalogue titles carry no language or country at all. An animated series with no origin is
+    // treated as anime, so it stays off the Series row. Animated films with no origin stay in Movies: they
+    // are films like any other, and the catalogue gives no way to tell them apart from Japanese films.
+    val originUnknown = language.isEmpty() && country.isEmpty()
+    val unknownAnimatedSeries = originUnknown && candidate.kind == CurioKind.Series
+    return genres.any { it.contains("anime") } || ("animation" in genres && (japanese || unknownAnimatedSeries))
 }
 
 private val CurioJapaneseLanguages = setOf("ja", "jpn", "japanese")
+private val CurioJapaneseCountries = setOf("jp", "jpn", "japan")
 
 /** How many suggestions a mood shows in total, films and series together. */
 internal const val CURIO_MOOD_SHELF_TOTAL = 12
