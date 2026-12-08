@@ -739,7 +739,12 @@ class AddonManagerViewModel @Inject constructor(
                     val newCollections = parseCollectionsFromJson(pending.proposedCollectionsJson)
                     collectionsDataStore.setCollections(newCollections)
                     collectionSyncService.triggerPush()
-                } catch (_: Exception) { }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    // The add-ons are applied; say the collections weren't, rather than dropping them unseen.
+                    _uiState.update { it.copy(error = e.message ?: context.getString(R.string.error_generic)) }
+                }
             }
             // Apply disabled collection key changes
             if (pending.proposedDisabledCollectionKeys.isNotEmpty() || disabledHomeCatalogKeys.any { it.startsWith("collection_") }) {

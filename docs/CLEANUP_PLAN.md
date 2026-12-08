@@ -345,7 +345,12 @@ Fix what the profiler and StrictMode show first. Then make the structure easier 
       which ran in a scope of its own and could start the player after you had left Library: it now ends with the
       Library page. `Eagerly` in a view model ends with it; the one fed by a timer, Home's Sports rows (rebuilt every
       minute), now waits while another app is in front.
-- [ ] Errors swallowed silently (`runCatching { }` with the failure dropped, empty `catch`)
+- [x] Errors swallowed silently (`runCatching { }` with the failure dropped, empty `catch`). Reviewed the 91 empty
+      or one-value `catch` blocks and the 186 dropped `runCatching` results that write or send something: nearly all
+      are deliberate best effort (a cache, a close, focus, a parse with a fallback, a token revoke). One hid a loss: a
+      collection change sent with add-ons from the phone page was dropped unseen if it failed to save; Add-ons now
+      shows the error. The other 742 dropped `runCatching` results (focus, release, delete and similar) weren't
+      reviewed one by one.
 - [ ] Duplicate helpers across `livetv`, `music`, `ui` and `core` (HTTP clients, image loading, time formatting, title matching)
 
 **Files over 1,500 lines** (split by responsibility to under about 800 each; one file per commit):
@@ -617,7 +622,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 5 | Scopes: download playback tied to Library, Home Sports clock waits | this commit |
+| 2026-12-08 | 5 | Swallowed errors: add-ons page shows a failed collection save | this commit |
+| 2026-12-08 | 5 | Scopes: download playback tied to Library, Home Sports clock waits | 5a14cbf |
 | 2026-12-08 | 5 | Background work waits while another app is in front; MAP stays launcher-only | d49648a |
 | 2026-12-08 | 4 | `LAUNCHER_TOUCHPOINTS.md` deleted | 590f211 |
 | 2026-12-08 | 4 | Resources pass | 0db409b |
