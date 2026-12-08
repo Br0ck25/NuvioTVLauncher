@@ -24,13 +24,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # docs/MAP.md must match our files, and edits to Nuvio One files mustn't spread or grow
-      # (LAUNCHER_RULES.md section 0). Only the Nuvio One base commit is fetched.
-      - name: Code map and touchpoint guard
+      # docs/MAP.md must match our files. Only the Nuvio One base commit is fetched.
+      - name: Code map
         run: |
           git fetch --depth=1 origin "$(cut -d' ' -f1 NUVIO_ONE_BASE)"
           python3 scripts/gen_map.py --check
-          python3 scripts/check_touchpoints.py
 
       - name: Set up Java
         uses: actions/setup-java@v4

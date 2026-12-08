@@ -1,11 +1,11 @@
-# Launcher touchpoints
+# Launcher touchpoints (historical map)
 
-How to add code without growing this list: see `LAUNCHER_RULES.md`.
+Before the hard fork (`LAUNCHER_RULES.md` section 0) this list recorded every edit the launcher made to
+Nuvio One's files, and CI enforced it. It is no longer enforced or kept up to date for new changes. It stays
+as a map of where launcher code hooks into the rest of the app while the clean-up (`docs/CLEANUP_PLAN.md`)
+goes through those files, and is removed when that is done.
 
-This branch is the Nuvio One release in `NUVIO_ONE_BASE` (now `1.2.0-beta.5`, commit `9804bf57a`)
-plus the launcher layer. The edits listed below are the only changes to Nuvio One's files.
-
-To check whether a bug is ours or Nuvio One's, build that tag. If the bug is there, it is theirs.
+The fork point is the Nuvio One release in `NUVIO_ONE_BASE` (`1.2.0-beta.5.2`, commit `4880b6586`).
 
 ## New files (ours, no conflicts with Nuvio One)
 
@@ -31,7 +31,7 @@ To check whether a bug is ours or Nuvio One's, build that tag. If the bug is the
 | Manifest entries (HOME/ALL_APPS filters, services, boot receiver, queries) and Gradle settings | `app/src/launcher/AndroidManifest.xml`, `app/launcher.gradle` |
 | Tests | `core/apps/*Test`, `core/launcher/*Test`, `core/sync/LauncherHomeCatalogSyncTest` |
 
-## Nuvio One files we edit (keep each edit small; re-check on every Nuvio One update)
+## Nuvio One files we edited
 
 | File | What the hook does |
 |---|---|

@@ -1,7 +1,7 @@
 # Index: start here to find code
 
-`tv/` = `app/src/main/java/com/nuvio/tv/`. **(L)** = launcher layer (ours); the rest is Nuvio One.
-Every file of ours with its declarations: `docs/MAP.md` (generated). Our hooks in Nuvio One files: `LAUNCHER_TOUCHPOINTS.md`.
+`tv/` = `app/src/main/java/com/nuvio/tv/`. **(L)** = launcher layer; the rest came from Nuvio One (hard fork since 1.2.5: all of it is ours now).
+Every launcher file with its declarations: `docs/MAP.md` (generated). Where the launcher hooks into the rest: `LAUNCHER_TOUCHPOINTS.md` (historical). Clean-up in progress: `docs/CLEANUP_PLAN.md`.
 Read these before grepping; grep only inside the package they point to.
 
 ## Common tasks
@@ -29,8 +29,8 @@ Read these before grepping; grep only inside the package they point to.
 | A setting's stored value | `data/local/*DataStore.kt` (search the key name there) |
 | Strings | ours `res/values/strings_launcher.xml`; Nuvio One `strings.xml` |
 | Build / APK size / CI | `app/launcher.gradle`, `scripts/check-apk-size.sh`, `.github/workflows/livetv-build.yml` |
-| Ship a beta or release to Brock (merge latest Nuvio One + Brock's newest version branch, Claude only on conflict/failure, build, PR) | `.github/workflows/launcher-ship-beta.yml`, `launcher-ship-release.yml`, shared `launcher-prepare.yml`; `scripts/launcher_send_pr.sh`; quick check `scripts/launcher_quick_check.sh`, `launcher-quick-check.yml` |
-| Startup speed of our code (install-time compile list) | `app/src/main/baselineProfiles/launcher-baseline-prof.txt` (Nuvio One's generated profiles leave the launcher out) |
+| Ship to Brock (Brock's newest version branch + his dev + your work branch, Claude only on conflict/failure, quick check, PR) | `.github/workflows/launcher-ship.yml`; `scripts/launcher_send_pr.sh`; quick check `scripts/launcher_quick_check.sh`, `launcher-quick-check.yml` |
+| Startup speed of our code (install-time compile list) | `app/src/main/baselineProfiles/launcher-baseline-prof.txt` (the generated profiles leave the launcher out) |
 | Work paused while another app is in front | `core/launcher/LauncherInFront.kt` (hooked into Live TV's `BackgroundWork.awaitIdle`) |
 
 ## Packages
@@ -44,7 +44,7 @@ Read these before grepping; grep only inside the package they point to.
 | `vpn-core`, `vpn-android` | Playback VPN (OpenVPN native) |
 | `ffmpeg-decoder-downmix` | FFmpeg audio decoder with downmix |
 | `baselineprofile` | Baseline profile generator |
-| Not modules | `DV7/` (libdovi), `ci/` (benchmarks, checks), `scripts/`, `site/` (privacy page), `.github/workflows/` (`livetv-build.yml` test builds, `release.yml`) |
+| Not modules | `DV7/` (libdovi), `ci/` (benchmarks, checks), `scripts/`, `site/` (privacy page), `.github/workflows/` (`livetv-build.yml` test builds, `release.yml`, `launcher-ship.yml`) |
 
 ## `tv/` packages
 

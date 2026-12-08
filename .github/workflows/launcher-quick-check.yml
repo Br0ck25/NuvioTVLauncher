@@ -10,7 +10,6 @@ on:
       - "app/**"
       - "scripts/**"
       - "docs/MAP.md"
-      - "LAUNCHER_TOUCHPOINTS.md"
       - "NUVIO_ONE_BASE"
   workflow_dispatch:
 
