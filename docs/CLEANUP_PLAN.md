@@ -256,7 +256,7 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
 ## Step 8: Build speed
 
 A Kotlin compile of the app takes about 9.5 minutes on a 4-core machine: the whole app is one Gradle module, and
-several native libraries build from source. The first five items can start any time after Step 3; the module
+several native libraries build from source. The first six items can start any time after Step 3; the module
 split comes after Step 5, whose file splits show where the module boundaries are.
 
 - [ ] Measure: `--profile` or a build scan of `assembleFullDebug`, so the slowest tasks are known before changing anything.
