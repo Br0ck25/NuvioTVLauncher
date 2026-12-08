@@ -594,10 +594,6 @@ class LibraryViewModel @Inject constructor(
 
     fun onMoveSelectedListDown() = reorderSelectedList(moveUp = false)
 
-    fun onClearTransientMessage() {
-        _uiState.update { it.copy(transientMessage = null) }
-    }
-
     private fun isListManagementCurrent(expected: ListManagementContext? = listManagementContext): Boolean =
         expected != null && expected == listManagementContext && expected.profileId == profileManager.activeProfileId.value &&
             expected.source == _uiState.value.sourceMode && _uiState.value.showManageDialog &&

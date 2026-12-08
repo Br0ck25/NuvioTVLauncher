@@ -249,7 +249,12 @@ that made unused, build, test, tick.
 - [x] `core/sync`, `core/auth`, `core/profile` (8k, 38): 3 injected services the settings sync never reads
       (TMDB settings, metadata, the Continue Watching cache). No redundant null checks. Left: realtime sync
       pulls (see below).
-- [ ] `ui/screens/stream`, `ui/screens/search`, `ui/screens/library` (14k, 22)
+- [x] `ui/screens/stream`, `ui/screens/search`, `ui/screens/library` (14k, 22): 4 functions nothing calls,
+      none at the merge either (external-player progress saving in the stream and player view models, which
+      `ExternalPlaybackTracker` does now, with the scrobble helper only it used; a message clear the timer does),
+      2 parameters never read, 3 injected or local values never read (a scrobble coordinator, a debrid
+      presenter, a search focus requester the section order replaced), 1 unused saved state, 8 imports, 3
+      redundant null checks or conditions. Left: holding OK on a downloaded episode (see below).
 - [ ] `ui/screens/addon`, `ui/screens/plugin`, `core/plugin` (7k, 15)
 - [ ] `ui/screens/account`, `ui/screens/profile`, `ui/screens/party`, `core/party` (11k, 32)
 - [ ] `ui/screens/curio`, `core/curio`, `core/recommendations` (7k, 23)
@@ -478,6 +483,10 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       it (nor at the merge), so changes arrive only at the usual startup and periodic syncs. Wire it to a
       realtime subscription, or remove it and what only it reaches (such as `pullRealtimeAddons`).
 
+- [ ] Downloads, hold OK on an episode: the downloads dialog passes `onLongClick = { onDelete(episode) }` to
+      `DownloadEpisodeRow`, which never uses it, so holding OK on an episode does not delete it. Hook it to the
+      row's long press, or drop it.
+
 - [ ] Folder scroll-to-top: `FolderDetailScreen` scrolls to the top when `FolderDetailViewModel.scrollToTopTrigger`
       changes, but nothing calls `scrollToTop()` (nor at the merge). Wire it (for example to Back), or remove both.
 
@@ -519,7 +528,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | `core/sync`, `core/auth`, `core/profile` pass | this commit |
+| 2026-12-08 | 4 | `ui/screens/stream`, `search`, `library` pass | this commit |
+| 2026-12-08 | 4 | `core/sync`, `core/auth`, `core/profile` pass | f603f26 |
 | 2026-12-08 | 4 | data services pass | 11cc4c1 |
 | 2026-12-08 | 4 | `core/server` pass | 6851b57 |
 | 2026-12-08 | 4 | `livetv/calendar`, `livetv/home` pass | d8569d5 |

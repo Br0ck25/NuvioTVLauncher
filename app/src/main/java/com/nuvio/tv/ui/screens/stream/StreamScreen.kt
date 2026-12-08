@@ -1102,7 +1102,7 @@ private fun RightStreamSection(
                                 onRememberChanged = onRememberChanged,
                                 onClearFilters = onClearFilters,
                                 // "Looking for sources…" sits just left of the Sort and Filters buttons while sources arrive.
-                                showLoadingLabel = sharedStream == null && sourceChips.any { it.status == SourceChipStatus.LOADING }
+                                showLoadingLabel = sourceChips.any { it.status == SourceChipStatus.LOADING }
                             )
                         }
                     }
@@ -1188,7 +1188,6 @@ private fun RightStreamSection(
                                 shouldRestoreFocusedStream = shouldRestoreFocusedStream,
                                 onRestoreFocusedStreamHandled = onRestoreFocusedStreamHandled,
                                 firstStreamFocusRequestId = firstStreamFocusRequestId,
-                                availableAddons = availableAddons,
                                 selectedAddonFilter = selectedAddonFilter,
                                 showFileSizeBadges = showFileSizeBadges,
                                 showAddonLogo = showAddonLogo,
@@ -1314,7 +1313,6 @@ private fun StreamsList(
     shouldRestoreFocusedStream: Boolean = false,
     onRestoreFocusedStreamHandled: () -> Unit = {},
     firstStreamFocusRequestId: Int = 0,
-    availableAddons: List<String> = emptyList(),
     selectedAddonFilter: String? = null,
     showFileSizeBadges: Boolean = true,
     showAddonLogo: Boolean = true,
