@@ -246,7 +246,9 @@ that made unused, build, test, tick.
 - [x] `data/simkl`, `data/mdblist`, `data/wetrakr`, `data/anilist`, `data/trailer`, `data/tracking` (18k, 101): 1
       unused coroutine scope, 1 parameter (Simkl related `fallbackItemType`, ignored), 1 redundant conversion,
       2 redundant null checks. Left: `WeTrakrWrites.currentStatus` (added to the WeTrakr item below).
-- [ ] `core/sync`, `core/auth`, `core/profile` (8k, 38)
+- [x] `core/sync`, `core/auth`, `core/profile` (8k, 38): 3 injected services the settings sync never reads
+      (TMDB settings, metadata, the Continue Watching cache). No redundant null checks. Left: realtime sync
+      pulls (see below).
 - [ ] `ui/screens/stream`, `ui/screens/search`, `ui/screens/library` (14k, 22)
 - [ ] `ui/screens/addon`, `ui/screens/plugin`, `core/plugin` (7k, 15)
 - [ ] `ui/screens/account`, `ui/screens/profile`, `ui/screens/party`, `core/party` (11k, 32)
@@ -471,6 +473,11 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       option is drawn with `h.channelName`, so two channels with the same name look alike. Use `label(h)`
       there (a one-word fix), or drop the parameter.
 
+- [ ] Realtime sync pulls: `StartupSyncService.requestRealtimeSurfacePull` pulls one surface (addons, plugins,
+      library, watch progress, watched items, profiles) when told another device changed it, and nothing calls
+      it (nor at the merge), so changes arrive only at the usual startup and periodic syncs. Wire it to a
+      realtime subscription, or remove it and what only it reaches (such as `pullRealtimeAddons`).
+
 - [ ] Folder scroll-to-top: `FolderDetailScreen` scrolls to the top when `FolderDetailViewModel.scrollToTopTrigger`
       changes, but nothing calls `scrollToTop()` (nor at the merge). Wire it (for example to Back), or remove both.
 
@@ -512,7 +519,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | data services pass | this commit |
+| 2026-12-08 | 4 | `core/sync`, `core/auth`, `core/profile` pass | this commit |
+| 2026-12-08 | 4 | data services pass | 11cc4c1 |
 | 2026-12-08 | 4 | `core/server` pass | 6851b57 |
 | 2026-12-08 | 4 | `livetv/calendar`, `livetv/home` pass | d8569d5 |
 | 2026-12-08 | 4 | `data/mediaserver` pass | 3337e77 |
