@@ -9,6 +9,7 @@ import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -87,6 +88,7 @@ internal fun ModernHomeRowsList(
     onFastScrollingChanged: (Boolean) -> Unit,
     contentFocusRequester: FocusRequester,
     rowsViewportHeight: Dp,
+    mobileHeroSpace: Dp = 0.dp, // Fork: on a phone the hero scrolls away with the rows
     catalogBottomPadding: Dp,
     verticalRowBringIntoViewSpec: BringIntoViewSpec,
     onRowItemFocusedInternal: (String, Int, Boolean) -> Unit,
@@ -286,7 +288,7 @@ internal fun ModernHomeRowsList(
             modifier = modifier
                 .fillMaxWidth()
                 .recompositionHighlighter()
-                .height(rowsViewportHeight)
+                .then(if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.fillMaxHeight() else Modifier.height(rowsViewportHeight)) // Fork
                 .padding(bottom = catalogBottomPadding)
                 .clipToBounds()
                 .focusRequester(contentFocusRequester)
@@ -295,7 +297,8 @@ internal fun ModernHomeRowsList(
                     val firstRowKey = carouselRows.list.firstOrNull()?.key
                     val lastRowKey = carouselRows.list.lastOrNull()?.key
                     // The Live TV Favorites row is tucked above the first carousel row.
-                    val liveTvAbove = liveTvRowAbove == true &&
+                    val liveTvOnTop = com.nuvio.tv.launcher.liveTvOnTopRow(liveTvRowAbove, carouselRows.list.map { it.key }) // Launcher
+                    val liveTvAbove = liveTvOnTop &&
                         com.nuvio.tv.livetv.home.LiveTvHomeReveal.available.value
                     // Live TV fork: not when the Live TV row is waiting above the top row (with no
                     // Continue watching, the top row is a catalog whose card expands, and this
@@ -323,7 +326,7 @@ internal fun ModernHomeRowsList(
                     ) {
                         // Launcher: open the Live TV row directly first; a plain "move Up" can reach the
                         // launcher's top-right buttons instead when the row's reveal spot is out of reach.
-                        if (liveTvRowAbove == true &&
+                        if (liveTvOnTop &&
                             (com.nuvio.tv.livetv.home.LiveTvHomeReveal.revealFromBelow() || focusManager.moveFocus(FocusDirection.Up))
                         ) {
                             return@onPreviewKeyEvent true
@@ -392,7 +395,7 @@ internal fun ModernHomeRowsList(
                         }
                     },
                 ),
-            contentPadding = PaddingValues(bottom = rowsViewportHeight),
+            contentPadding = PaddingValues(top = mobileHeroSpace, bottom = com.nuvio.tv.mobile.mobileDp(rowsViewportHeight, 40.dp)), // Fork: no blank scroll past the last row on a phone
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xl)
         ) {
             itemsIndexed(
@@ -468,7 +471,7 @@ internal fun ModernHomeRowsList(
                 }
                 androidx.compose.foundation.layout.Column {
                 if (liveTvHere && (liveTvRowAbove == true || !hasContinueWatching)) {
-                    com.nuvio.tv.livetv.home.LiveTvHomeRow(hideUnlessFocused = true, above = liveTvRowAbove == true, startPadding = 52.dp, titleStyle = androidx.tv.material3.MaterialTheme.typography.titleMedium.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold))
+                    com.nuvio.tv.livetv.home.LiveTvHomeRow(hideUnlessFocused = true, above = liveTvRowAbove == true, startPadding = com.nuvio.tv.mobile.mobileHomeRowPadding(52.dp), titleStyle = androidx.tv.material3.MaterialTheme.typography.titleMedium.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold))
                 }
                 if (com.nuvio.tv.livetv.home.isLiveHomeRowKey(row.key)) {
                     val sharedTile = com.nuvio.tv.ui.components.rememberHomeTile()
@@ -482,7 +485,7 @@ internal fun ModernHomeRowsList(
                             portraitHeight = tileHeight,
                             landscapeWidth = tileWidth,
                             landscapeHeight = tileHeight,
-                            startPadding = 52.dp,
+                            startPadding = com.nuvio.tv.mobile.mobileHomeRowPadding(52.dp),
                             cornerRadius = posterCardCornerRadius,
                             titleStyle = androidx.tv.material3.MaterialTheme.typography.titleMedium.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
                         )
@@ -548,7 +551,7 @@ internal fun ModernHomeRowsList(
                 }
                 }
                 if (liveTvHere && liveTvRowAbove == false && hasContinueWatching) {
-                    com.nuvio.tv.livetv.home.LiveTvHomeRow(hideUnlessFocused = true, above = false, startPadding = 52.dp, titleStyle = androidx.tv.material3.MaterialTheme.typography.titleMedium.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold))
+                    com.nuvio.tv.livetv.home.LiveTvHomeRow(hideUnlessFocused = true, above = false, startPadding = com.nuvio.tv.mobile.mobileHomeRowPadding(52.dp), titleStyle = androidx.tv.material3.MaterialTheme.typography.titleMedium.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold))
                 }
                 }
             }

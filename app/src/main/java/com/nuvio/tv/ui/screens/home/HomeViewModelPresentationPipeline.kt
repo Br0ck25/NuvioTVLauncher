@@ -354,7 +354,7 @@ internal fun HomeViewModel.observeModernHomePresentationPipeline() {
                     onDemandItems = overlay.onDemandItems,
                     youtubeItems = overlay.youtubeItems,
                     upcomingItems = if (state.upcomingRowEnabled) overlay.upcomingItems else emptyList(),
-                    useLandscapePosters = state.modernLandscapePostersEnabled,
+                    useLandscapePosters = state.modernLandscapePostersEnabled && !com.nuvio.tv.mobile.MobileMode.scaffoldShown, // Fork: posters are always vertical on a phone
                     showCatalogTypeSuffix = state.catalogTypeSuffixEnabled,
                     showFullReleaseDate = state.showFullReleaseDate,
                     showImdbRatings = state.homeImdbRatingsVisibility.showRatings,

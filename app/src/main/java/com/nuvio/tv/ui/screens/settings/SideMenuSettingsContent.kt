@@ -113,6 +113,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
         ) { setHidden(id, id !in hidden) }
         SideMenuPages.SEARCH -> PageRow("Search", "Search movies, shows, channels and On Demand", id !in hidden) { setHidden(id, id !in hidden) }
         SideMenuPages.APPS -> PageRow("Apps", "Every app on this device. The Apps row on Home is placed in Reorder Home Catalogs", id !in hidden) { setHidden(id, id !in hidden) }
+        SideMenuPages.CURIO -> PageRow("Curio", "Picks for you from what you've watched, by mood and genre", id !in hidden) { setHidden(id, id !in hidden) } // Launcher: Nuvio One has no row for it
         SideMenuPages.LIBRARY -> PageRow("Library", "Your saved movies and shows", id !in hidden) { setHidden(id, id !in hidden) }
         SideMenuPages.DISCOVER -> PageRow(
             "Discover", "Browse by genre, network and more", discover != DiscoverLocation.OFF,

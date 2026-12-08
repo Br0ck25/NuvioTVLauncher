@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -143,12 +144,12 @@ fun HomeTopBarHeader(
 
     Row(
         modifier = modifier
-            .padding(end = 48.dp, top = 28.dp),
+            .padding(end = com.nuvio.tv.mobile.mobileHomeRowPadding(48.dp), top = 28.dp), // Fork: phone edge
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         // Launcher: what Spotify (or any other app) is playing, like the stock home's Now playing card.
-        HomeNowPlayingCard()
+        HomeTopBarPlayingSlot() // Now Playing, and your teams' score (HomeSportsCard)
         HomeVpnChip()
         // Downloads Button
         if (onDownloadsClick != null) {
@@ -308,18 +309,21 @@ fun HomeTopBarHeader(
 
         // The time keeps its place as the row's last item; the weather hangs off its right into the bar's end padding
         // (up to WEATHER_OVERHANG), so it doesn't push the row left. Only a reading wider than that moves the row,
-        // and only by the extra.
-        ClockWithWeather()
+        // and only by the extra. Both sit a little tighter to Settings (drawn shifted, so nothing else moves), which
+        // also keeps the weather further from the screen's edge.
+        ClockWithWeather(Modifier.offset(x = -CLOCK_PULL))
     }
 }
 
 private val WEATHER_GAP = 8.dp
+private val CLOCK_PULL = 6.dp
 /** How far the weather may reach into the bar's 48 dp end padding, keeping 8 dp from the screen's edge. */
 private val WEATHER_OVERHANG = 40.dp
 
 @Composable
-private fun ClockWithWeather() {
+private fun ClockWithWeather(modifier: Modifier = Modifier) {
     androidx.compose.ui.layout.Layout(
+        modifier = modifier,
         content = {
             HomeTopBarClock()
             HomeTopBarWeather()

@@ -238,8 +238,8 @@ class LiveTvViewModel @Inject constructor(
     }
 
     private val hasSources: StateFlow<Boolean> =
-        combine(prefs.playlists, com.nuvio.tv.livetv.lists.ListChannels.liveChannelsFlow) { playlists, lists ->
-            playlists.isNotEmpty() || lists.isNotEmpty()
+        combine(prefs.playlists, prefs.addonChannelSources, com.nuvio.tv.livetv.lists.ListChannels.liveChannelsFlow) { playlists, addons, lists ->
+            playlists.isNotEmpty() || addons.any { it.enabled } || lists.isNotEmpty()
         }.stateIn(viewModelScope, SharingStarted.Eagerly, true)
 
     /**

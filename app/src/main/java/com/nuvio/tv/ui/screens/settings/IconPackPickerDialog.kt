@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -146,7 +147,7 @@ private fun IconPackOptionRow(
 ) {
     Card(
         onClick = onClick,
-        modifier = modifier
+        modifier = modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
             .fillMaxWidth()
             .semantics {
                 role = Role.RadioButton

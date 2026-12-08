@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.keepLtr
 
@@ -410,7 +411,7 @@ private fun SubtitleStyleStepperButton(
 ) {
     IconButton(
         onClick = onClick,
-        modifier = modifier.size(NuvioTheme.spacing.xxl),
+        modifier = modifier.mobileTap(onClick = { onClick() }).size(NuvioTheme.spacing.xxl),
         colors = IconButtonDefaults.colors(
             containerColor = Color.White.copy(alpha = 0.16f),
             focusedContainerColor = Color.White.copy(alpha = 0.28f),
@@ -461,7 +462,7 @@ private fun SubtitleStyleColorChip(
 
     IconButton(
         onClick = onClick,
-        modifier = Modifier
+        modifier = Modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
             .size(30.dp)
             .then(borderModifier)
             .clearAndSetSemantics {
@@ -491,7 +492,7 @@ private fun SubtitleStyleToggleButton(
 ) {
     Card(
         onClick = onClick,
-        modifier = Modifier.semantics {
+        modifier = Modifier.mobileTap(onClick = { onClick() }).semantics {
             role = Role.Switch
             toggleableState = if (isEnabled) ToggleableState.On else ToggleableState.Off
         },

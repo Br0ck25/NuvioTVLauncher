@@ -900,8 +900,6 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 }
 
-// Launcher layer: app id, update repo, default account server and extra dependencies (see LAUNCHER_RULES.md).
-apply(from = "launcher.gradle")
 extra["usenetSdkDirectory"] = android.sdkDirectory.absolutePath
 extra["usenetNdkVersion"] = android.ndkVersion
 apply(from = rootProject.file("native/usenet/android.gradle.kts"))
@@ -910,3 +908,5 @@ extra["dvrSdk"] = android.sdkDirectory.absolutePath
 extra["dvrNdk"] = android.ndkVersion
 extra["dvrMpvVersion"] = dvrMpvVersion
 apply(from = rootProject.file("native/dvr/android.gradle.kts"))
+// Launcher layer: app id, update repo, default account server and extra dependencies (see LAUNCHER_RULES.md).
+apply(from = "launcher.gradle")

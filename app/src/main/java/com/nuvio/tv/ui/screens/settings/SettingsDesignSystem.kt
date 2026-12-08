@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.annotation.RawRes
@@ -177,7 +178,7 @@ internal fun settingsRowColors(): CardColors = if (isFlatSettingsStyle()) {
 internal fun settingsRowBorder(
     contentAlpha: Float = 1f,
     shape: RoundedCornerShape = settingsRowShape()
-): CardBorder = if (isFlatSettingsStyle()) {
+): CardBorder = if (isFlatSettingsStyle() || com.nuvio.tv.mobile.rememberIsMobileView()) { // Fork: no focus ring on a phone
     CardDefaults.border(border = Border.None, focusedBorder = Border.None)
 } else {
     CardDefaults.border(
@@ -337,7 +338,7 @@ internal fun SettingsWorkspaceSurface(
     classicContainer: Boolean = true,
     content: @Composable BoxScope.() -> Unit
 ) {
-    if (isFlatSettingsStyle() || !classicContainer) {
+    if (isFlatSettingsStyle() || !classicContainer || com.nuvio.tv.mobile.rememberIsMobileView()) { // Fork: no framed container on the phone
         Box(
             modifier = modifier.padding(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.sm),
             content = content
@@ -382,7 +383,7 @@ internal fun SettingsRailButton(
 
     Card(
         onClick = onClick,
-        modifier = appliedModifier
+        modifier = appliedModifier.mobileTap(onClick = onClick)
             .padding(top = NuvioTheme.spacing.xxs, bottom = NuvioTheme.spacing.xxs)
             .fillMaxWidth()
             .heightIn(min = SettingsRailItemHeight)
@@ -533,7 +534,7 @@ internal fun SettingsTopBarTab(
 
     Card(
         onClick = onClick,
-        modifier = appliedModifier
+        modifier = appliedModifier.mobileTap(onClick = onClick)
             .semantics {
                 role = Role.Tab
                 this.selected = isSelected
@@ -756,7 +757,7 @@ internal fun SettingsToggleRow(
         onClick = {
             if (enabled) onToggle()
         },
-        modifier = modifier
+        modifier = modifier.mobileTap(onClick = { if (enabled) onToggle() })
             .fillMaxWidth()
             .heightIn(min = 62.dp)
             .focusProperties { canFocus = enabled }
@@ -790,7 +791,7 @@ internal fun SettingsToggleRow(
                         text = title,
                         style = MaterialTheme.typography.bodyLarge,
                         color = NuvioTheme.colors.TextPrimary.copy(alpha = contentAlpha),
-                        maxLines = 1,
+                        maxLines = if (com.nuvio.tv.mobile.rememberIsMobileView()) 2 else 1, // Fork: long titles wrap on a phone
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false)
                     )
@@ -848,7 +849,7 @@ internal fun SettingsActionRow(
 
     Card(
         onClick = { if (enabled) onClick() },
-        modifier = modifier
+        modifier = modifier.mobileTap(onClick = { if (enabled) onClick() })
             .padding(top = NuvioTheme.spacing.xxs, bottom = NuvioTheme.spacing.xxs)
             .fillMaxWidth()
             .focusProperties { canFocus = enabled }
@@ -905,7 +906,7 @@ internal fun SettingsActionRow(
                         text = title,
                         style = MaterialTheme.typography.bodyLarge,
                         color = NuvioTheme.colors.TextPrimary.copy(alpha = contentAlpha),
-                        maxLines = 1,
+                        maxLines = if (com.nuvio.tv.mobile.rememberIsMobileView()) 2 else 1, // Fork: long titles wrap on a phone
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false)
                     )
@@ -998,7 +999,7 @@ internal fun <T> SettingsSingleChoiceDialog(
                     val isSelected = option.value == selectedValue
                     Card(
                         onClick = { onOptionSelected(option.value) },
-                        modifier = Modifier
+                        modifier = Modifier.mobileTap(onClick = { onOptionSelected(option.value) })
                             .fillMaxWidth()
                             .then(if (index == focusedIndex) Modifier.focusRequester(focusRequester) else Modifier)
                             .semantics {
@@ -1118,7 +1119,7 @@ internal fun <T> SettingsMultiChoiceDialog(
                                     selected.add(option.value)
                                 }
                             },
-                            modifier = Modifier
+                            modifier = Modifier.mobileTap(onClick = { if (isSelected) selected.remove(option.value) else if (maxSelections == null || selected.size < maxSelections) selected.add(option.value) })
                                 .fillMaxWidth()
                                 .then(if (index == firstSelectedIndex) Modifier.focusRequester(focusRequester) else Modifier)
                                 .semantics {
@@ -1244,7 +1245,7 @@ internal fun SettingsChoiceChip(
 
     Card(
         onClick = onClick,
-        modifier = modifier.onFocusChanged { state ->
+        modifier = modifier.mobileTap(onClick = onClick).onFocusChanged { state ->
             val nowFocused = state.isFocused
             if (isFocused != nowFocused) {
                 isFocused = nowFocused

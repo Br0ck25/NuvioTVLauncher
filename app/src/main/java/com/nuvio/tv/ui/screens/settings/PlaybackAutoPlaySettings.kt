@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import android.view.KeyEvent
@@ -618,7 +619,7 @@ private fun StreamAutoPlayProviderSelectionDialog(
         ) {
             Card(
                 onClick = { selected = emptySet() },
-                modifier = Modifier
+                modifier = Modifier.mobileTap(onClick = { selected = emptySet() }) // Fork: a finger tap in the mobile view
                     .fillMaxWidth()
                     .then(if (focusedItem == null) Modifier.focusRequester(focusRequester) else Modifier)
                     .semantics {
@@ -846,7 +847,7 @@ private fun StreamRegexDialog(
 
                 Card(
                     onClick = { inputFocusRequester.requestFocus() },
-                    modifier = Modifier
+                    modifier = Modifier.mobileTap(onClick = { inputFocusRequester.requestFocus() }) // Fork: a finger tap in the mobile view
                         .fillMaxWidth()
                         .onFocusChanged { isInputFocused = it.isFocused || it.hasFocus },
                     colors = CardDefaults.colors(

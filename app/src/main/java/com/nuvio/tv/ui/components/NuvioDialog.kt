@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.components
 
+import com.nuvio.tv.mobile.mobileSemanticTapFork
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.contentTextDirection
 
@@ -77,6 +78,7 @@ fun NuvioDialog(
         AmbientDialogEffect(onDismiss)
         Box(
             modifier = Modifier
+                .mobileSemanticTapFork()
                 .width(width)
                 .heightIn(max = maxDialogHeight)
                 .clip(containerShape)

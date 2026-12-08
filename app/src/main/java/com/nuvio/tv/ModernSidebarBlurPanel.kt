@@ -1,5 +1,7 @@
 package com.nuvio.tv
 
+import com.nuvio.tv.mobile.mobileTap
+
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -244,6 +246,7 @@ internal fun ModernSidebarBlurPanel(
                             .fillMaxWidth(0.92f)
                             .focusRequester(drawerItemFocusRequesters.getValue(item.route))
                             .then(com.nuvio.tv.ui.components.sidebarAppFade(item.appLeaving)) // Launcher: a playing app fades
+                            .mobileTap(onClick = { onDrawerItemClick(item.route) }) // Fork: a finger tap on a phone held sideways
                     )
                 }
             }

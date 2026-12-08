@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.mobile.mobileScrollX
+import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.components.LocalPlaybackAvailability
 import com.nuvio.tv.ui.navigation.LocalDetailChildClosedEpoch
 import com.nuvio.tv.ui.navigation.LocalDetailChildOverlayVisible
@@ -1020,7 +1022,7 @@ fun MetaDetailsScreen(
                     onToggleLibrary = { viewModel.onEvent(MetaDetailsEvent.OnToggleLibrary) },
                     onLibraryLongPress = { viewModel.onEvent(MetaDetailsEvent.OnLibraryLongPress) },
                     onToggleMovieWatched = { viewModel.onEvent(MetaDetailsEvent.OnToggleMovieWatched) },
-                    showRate = viewModel.canRateInCurio(),
+                    showRate = viewModel.canRateInCurio() && com.nuvio.tv.launcher.rememberCurioOn(), // Launcher: not with Curio off
                     onRate = { reaction -> viewModel.rateTitle(reaction) },
                     curioRating = curioRating,
                     onToggleEpisodeWatched = { video ->
@@ -1224,9 +1226,21 @@ fun MetaDetailsScreen(
                     .fillMaxSize()
                     .focusRequester(trailerControllerFocusRequester)
                     .focusable()
+                    .mobileTap(onClick = { restorePlayFocusAfterTrailerBackToken += 1; isTrailerPaused = false; viewModel.onEvent(MetaDetailsEvent.OnTrailerBackPress) }) // Fork: tap closes the trailer in the mobile view
                     .semantics { contentDescription = trailerControlsDescription }
             )
         }
+
+        // Fork: the hero trailer has no controls surface; in the mobile view a tap anywhere closes it.
+        if (uiState.isTrailerPlaying && !uiState.showTrailerControls && com.nuvio.tv.mobile.rememberIsMobileView()) {
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .mobileTap(onClick = { restorePlayFocusAfterTrailerBackToken += 1; isTrailerPaused = false; viewModel.onEvent(MetaDetailsEvent.OnTrailerBackPress) })
+            )
+        }
+
+        com.nuvio.tv.mobile.MobileBackArrow(onBackPress, Modifier.align(Alignment.TopStart)) // Fork: back arrow on the phone
 
         TrailerSeekOverlayHost(
             visible = uiState.isTrailerPlaying && uiState.showTrailerControls && trailerSeekOverlayVisible,
@@ -3539,7 +3553,7 @@ private fun PeopleSectionTabs(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(top = 20.dp, start = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xxxl),
+            .padding(top = 20.dp, start = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp), end = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp)),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
     ) {
         @Composable
@@ -3569,6 +3583,7 @@ private fun PeopleSectionTabs(
         }
 
         Row(
+            modifier = Modifier.mobileScrollX(), // Fork: scrolls sideways in the mobile view
             verticalAlignment = Alignment.CenterVertically,
         ) {
             renderTabs(tabs)
@@ -3599,6 +3614,7 @@ private fun PeopleSectionTabButton(
     Card(
         onClick = onFocused,
         modifier = Modifier
+            .mobileTap(onFocused) // Fork: a finger tap on a tab
             .focusRequester(focusRequester)
             .focusProperties {
                 this.canFocus = canFocus

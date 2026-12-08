@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.mobile.mobileScrollX
+import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.foundation.BorderStroke
@@ -324,7 +326,7 @@ private fun AudioTrackCard(
 
     Card(
         onClick = onClick,
-        modifier = Modifier
+        modifier = Modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
             .fillMaxWidth()
             .semantics {
                 role = Role.RadioButton
@@ -678,7 +680,7 @@ private fun AudioControlsContent(
 
             Card(
                 onClick = { onPersistAmplificationChange(!persistAmplification) },
-                modifier = Modifier
+                modifier = Modifier.mobileTap(onClick = { onPersistAmplificationChange(!persistAmplification) }) // Fork: a finger tap in the mobile view
                     .fillMaxWidth()
                     .focusRequester(persistFocusRequester)
                     .semantics {

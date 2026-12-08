@@ -69,7 +69,7 @@ class LiveTvPosterResolver @Inject constructor(
      * details page with your metadata and posters. Null if none of your catalogs has it.
      */
     suspend fun matchFor(title: String, series: Boolean, year: Int?, imdbId: String? = null, urgent: Boolean = false): Hit? {
-        val query = LiveTvSearchBridge.cleanTitle(title).ifBlank { title.trim() }
+        val query = com.nuvio.tv.livetv.ondemand.VodTitleMatch.query(title) // words in parentheses kept
         if (query.length < 2) return null
         val key = matchKey(query, series, year, imdbId)
         matchCache[key]?.let { return it }

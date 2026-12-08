@@ -876,7 +876,7 @@ open class MainActivity : ComponentActivity() {
                     LocalFastHorizontalNavigationEnabled provides mainUiPrefs.fastHorizontalNavigationEnabled,
                     LocalRecompositionHighlighterEnabled provides highlighterEnabled,
                     LocalCardDepthStyle provides mainUiPrefs.cardDepthStyle,
-                    LocalLandscapePosterMode provides mainUiPrefs.landscapePosterMode,
+                    LocalLandscapePosterMode provides (mainUiPrefs.landscapePosterMode && !com.nuvio.tv.mobile.rememberIsMobileView()), // Fork: posters are always vertical on the phone,
                     LocalAlwaysBackdropWithLogo provides mainUiPrefs.alwaysBackdropWithLogo,
                     LocalMemberAccess provides mainUiPrefs.memberAccess,
                     LocalAmbientIdleController provides ambientIdleController,
@@ -1494,8 +1494,9 @@ open class MainActivity : ComponentActivity() {
                         LauncherProfileSwitchEffect(launcher) {
                             if (profiles.size > 1 || activeProfileHasPin) handleSwitchProfile()
                         }
+                        androidx.compose.runtime.SideEffect { com.nuvio.tv.mobile.MobileMode.switchProfile = if (profiles.size > 1 || activeProfileHasPin) handleSwitchProfile else null } // Fork: Settings "Switch profile" on a phone
                         com.nuvio.tv.ui.screens.profile.ProfileIdleReturn(
-                            enabled = profiles.size > 1 || activeProfileHasPin,
+                            enabled = (profiles.size > 1 || activeProfileHasPin) && !com.nuvio.tv.mobile.rememberIsMobileView(), // Fork: no idle return on a phone
                             onIdle = handleSwitchProfile
                         )
                         Box(modifier = Modifier.fillMaxSize()) {
@@ -1506,7 +1507,20 @@ open class MainActivity : ComponentActivity() {
                                 val floatingPillShowsProfile by remember(activeProfileId) {
                                     layoutPreferenceDataStore.floatingPillShowsProfile
                                 }.collectAsState(initial = false)
-                                if (modernSidebarEnabled) {
+                                if (com.nuvio.tv.mobile.rememberIsMobileView()) {
+                                    // Fork: phone: the pages go in a bottom bar (mobile/MobileScaffold.kt).
+                                    com.nuvio.tv.mobile.MobileScaffold(
+                                        navController = navController,
+                                        startDestination = startDestination,
+                                        currentRoute = currentRoute,
+                                        rootRoutes = rootRoutes,
+                                        drawerItems = drawerItems,
+                                        selectedDrawerRoute = selectedDrawerRoute,
+                                        hideBuiltInHeaders = hideBuiltInHeadersForFloatingPill,
+                                        activeProfile = profiles.firstOrNull { it.id == activeProfileId },
+                                        onSelect = { optimisticRoute = it.route; navigateToDrawerRoute(navController, currentRoute, it.route) }
+                                    )
+                                } else if (modernSidebarEnabled) {
                                     ModernSidebarScaffold(
                                         floatingPillShowsProfile = floatingPillShowsProfile,
                                         longPressBackHeld = longPressBackHeld,
@@ -1586,8 +1600,7 @@ open class MainActivity : ComponentActivity() {
                             LaunchedEffect(liveTvPlaying) { ambientIdleController.onInteraction() }
                             val isTrailerPlaying by trailerPlayerPool.isTrailerPlaying.collectAsState()
                             // Music playing in the background keeps the screensaver off, like a video does.
-                            val musicState by com.nuvio.tv.music.MusicPlayer.state.collectAsState()
-                            val musicActive = musicState.isPlaying || musicState.isBuffering
+                            val musicActive = com.nuvio.tv.launcher.rememberMusicActive() // Launcher: not the whole state, which ticks with the play position
                             LaunchedEffect(isTrailerPlaying) {
                                 if (!isTrailerPlaying) ambientIdleController.onInteraction()
                             }
@@ -1705,6 +1718,18 @@ open class MainActivity : ComponentActivity() {
         val launchMode = intent.getStringExtra("launchMode") ?: return
         if (launchMode != "stream") return
         pendingLaunchIntent.value = intent
+    }
+
+    // Fork: home button while the phone's player is playing shrinks it to a picture-in-picture window
+    override fun onUserLeaveHint() {
+        super.onUserLeaveHint()
+        if (com.nuvio.tv.mobile.MobileMode.pipReady && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+            runCatching {
+                enterPictureInPictureMode(
+                    android.app.PictureInPictureParams.Builder().setAspectRatio(android.util.Rational(16, 9)).build()
+                )
+            }
+        }
     }
 
     override fun onPause() {
@@ -3251,12 +3276,15 @@ private fun navigateToDrawerRoute(
             // Settings opens on top of the section it came from, so Back returns to that section.
             navController.navigate(targetRoute) { launchSingleTop = true }
         } else {
+            // Fork: with Settings (or one of its pages) on the stack, don't save or restore tab state:
+            // a saved copy of Settings came back on top of the tab that was tapped.
+            val keepTabState = navController.currentBackStack.value.none { it.destination.route == Screen.Settings.route }
             navController.navigate(targetRoute) {
                 popUpTo(navController.graph.startDestinationId) {
-                    saveState = true
+                    saveState = keepTabState
                 }
                 launchSingleTop = true
-                restoreState = true
+                restoreState = keepTabState
             }
         }
     } catch (e: IllegalArgumentException) {

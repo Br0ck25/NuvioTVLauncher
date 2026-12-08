@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -156,7 +157,20 @@ fun SportsPicker(viewModel: SportsViewModel, onClose: () -> Unit) {
     LaunchedEffect(Unit) { delay(150); runCatching { firstSport.requestFocus() } }
 
     Box(Modifier.fillMaxSize().background(colors.Background)) {
-        Column(Modifier.fillMaxSize().padding(start = 56.dp, end = 44.dp, top = 26.dp)) {
+        val phone = com.nuvio.tv.mobile.MobileMode.scaffoldShown // Fork: phone layout
+        Column(Modifier.fillMaxSize().then(if (phone) Modifier.statusBarsPadding() else Modifier).padding(start = if (phone) 12.dp else 56.dp, end = if (phone) 12.dp else 44.dp, top = if (phone) 12.dp else 26.dp)) {
+            if (phone) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    SportsAction("‹", onClick = onClose)
+                    Spacer(Modifier.width(8.dp))
+                    LiveText("Follow Teams & Leagues", size = 20.sp, weight = FontWeight.Black, maxLines = 2, modifier = Modifier.weight(1f))
+                    SportsAction("↕", onClick = { arrange = true })
+                    Spacer(Modifier.width(6.dp))
+                    SportsAction("✓  Done", selected = true, onClick = onClose)
+                }
+                Spacer(Modifier.height(8.dp))
+                LiveTextField(value = query, onValueChange = { query = it }, hint = "Search teams and leagues", focusRequester = searchReq)
+            } else {
             // A way back that's on screen (Back works too): "‹ Sports" on the left, Done on the right.
             Row(verticalAlignment = Alignment.CenterVertically) {
                 SportsAction("‹  Sports", onClick = onClose)
@@ -176,28 +190,11 @@ fun SportsPicker(viewModel: SportsViewModel, onClose: () -> Unit) {
                 Spacer(Modifier.width(8.dp))
                 SportsAction("✓  Done", selected = true, onClick = onClose)
             }
+            }
             Spacer(Modifier.height(12.dp))
             FollowingBar(follows, viewModel, firstReq = followFirst, fallback = firstSport)
             Spacer(Modifier.height(14.dp))
-            Row(Modifier.fillMaxSize()) {
-                // ---- sports
-                LazyColumn(Modifier.width(196.dp).fillMaxHeight().keepFocusWhileHeld(), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                    items(sports, key = { it.name }) { s ->
-                        val count = follows.teams.count { SportsCatalog.league(it.leagueId)?.sport == s } +
-                            follows.pins.count { SportsCatalog.league(it)?.sport == s }
-                        SportRow(
-                            sport = s,
-                            selected = s.name == sport && query.isBlank(),
-                            count = count,
-                            modifier = if (s == sports.first()) Modifier.focusRequester(firstSport)
-                                .focusUp(if (hasFollows) followFirst else null) else Modifier,
-                            onFocused = { if (query.isBlank()) sport = s.name },
-                            onClick = { query = ""; sport = s.name; toLeagues++ }
-                        )
-                    }
-                }
-                Spacer(Modifier.width(18.dp))
-                Column(Modifier.weight(1f)) {
+            val rightPane: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit = rightPane@{
                     val results = searchResults
                     if (query.trim().length >= 2) {
                         if (leagueResults.isNotEmpty()) {
@@ -246,13 +243,13 @@ fun SportsPicker(viewModel: SportsViewModel, onClose: () -> Unit) {
                             SportsPill(if (already) "✓ Following \"$q\"" else "★ Follow \"$q\" as a name", selected = already) {
                                 if (!already) viewModel.repo.addWord(q)
                             }
-                            return@Column
+                            return@rightPane
                         }
                         TeamGrid(
                             results.orEmpty(), follows, viewModel, showLeague = true, modifier = Modifier.weight(1f),
                             upTarget = if (leagueResults.isNotEmpty()) resultFirst else if (hasFollows) followFirst else searchReq
                         )
-                        return@Column
+                        return@rightPane
                     }
                     // ---- leagues
                     LazyRow(state = leagueRowState, modifier = Modifier.keepFocusWhileHeld(vertical = false), horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = PaddingValues(end = 24.dp)) {
@@ -337,7 +334,45 @@ fun SportsPicker(viewModel: SportsViewModel, onClose: () -> Unit) {
                             else -> TeamGrid(teams.orEmpty(), follows, viewModel, showLeague = false, modifier = Modifier.weight(1f))
                         }
                     }
+            }
+            if (phone) {
+                Column(Modifier.fillMaxSize()) {
+                    androidx.compose.foundation.lazy.LazyRow(Modifier.keepFocusWhileHeld(vertical = false), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        items(sports, key = { it.name }) { s ->
+                            val count = follows.teams.count { SportsCatalog.league(it.leagueId)?.sport == s } +
+                                follows.pins.count { SportsCatalog.league(it)?.sport == s }
+                            SportRow(
+                                sport = s,
+                                selected = s.name == sport && query.isBlank(),
+                                count = count,
+                                modifier = (if (s == sports.first()) Modifier.focusRequester(firstSport) else Modifier).width(150.dp),
+                                onFocused = { if (query.isBlank()) sport = s.name },
+                                onClick = { query = ""; sport = s.name; toLeagues++ }
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    Column(Modifier.weight(1f)) { rightPane() }
                 }
+            } else Row(Modifier.fillMaxSize()) {
+                // ---- sports
+                LazyColumn(Modifier.width(196.dp).fillMaxHeight().keepFocusWhileHeld(), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    items(sports, key = { it.name }) { s ->
+                        val count = follows.teams.count { SportsCatalog.league(it.leagueId)?.sport == s } +
+                            follows.pins.count { SportsCatalog.league(it)?.sport == s }
+                        SportRow(
+                            sport = s,
+                            selected = s.name == sport && query.isBlank(),
+                            count = count,
+                            modifier = if (s == sports.first()) Modifier.focusRequester(firstSport)
+                                .focusUp(if (hasFollows) followFirst else null) else Modifier,
+                            onFocused = { if (query.isBlank()) sport = s.name },
+                            onClick = { query = ""; sport = s.name; toLeagues++ }
+                        )
+                    }
+                }
+                Spacer(Modifier.width(18.dp))
+                Column(Modifier.weight(1f)) { rightPane() }
             }
         }
     }
@@ -612,7 +647,7 @@ private fun TeamGrid(
     // The teams in the first row (four across): Up from them leaves the list.
     val topRow = remember(groups) { groups.values.firstOrNull()?.take(4)?.map { it.key }?.toSet().orEmpty() }
     LazyVerticalGrid(
-        columns = GridCells.Fixed(4),
+        columns = GridCells.Fixed(if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) 2 else 4), // Fork
         modifier = modifier.keepFocusWhileHeld(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),

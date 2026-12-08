@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -130,7 +131,7 @@ internal fun VideoZoomDialog(
                 Spacer(Modifier.size(NuvioTheme.spacing.xs))
                 Card(
                     onClick = onReset,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.mobileTap(onClick = { onReset() }).fillMaxWidth(),
                     colors = CardDefaults.colors(
                         containerColor = NuvioTheme.colors.BackgroundCard,
                         focusedContainerColor = NuvioTheme.colors.FocusBackground,
@@ -197,7 +198,7 @@ private fun ZoomStepButton(icon: ImageVector, onClick: () -> Unit, modifier: Mod
     var focused by remember { mutableStateOf(false) }
     IconButton(
         onClick = onClick,
-        modifier = modifier
+        modifier = modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
             .size(NuvioTheme.spacing.xxl)
             .onFocusChanged { focused = it.isFocused }
             .then(

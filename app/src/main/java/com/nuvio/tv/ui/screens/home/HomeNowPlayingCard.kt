@@ -34,6 +34,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
@@ -70,7 +72,7 @@ import kotlinx.coroutines.delay
  * jump to the next top bar button and the release would press it (as with the Home Music pill).
  */
 @Composable
-fun HomeNowPlayingCard(modifier: Modifier = Modifier) {
+fun HomeNowPlayingCard(modifier: Modifier = Modifier, focusRequester: FocusRequester? = null) {
     val context = LocalContext.current
     // Can be switched off in Settings → Menu & Features → Now Playing.
     val cardOn by remember { com.nuvio.tv.launcher.LauncherNowPlayingSettings.cardOnHome(context) }.collectAsStateWithLifecycle()
@@ -97,7 +99,7 @@ fun HomeNowPlayingCard(modifier: Modifier = Modifier) {
         exit = fadeOut(tween(FADE_MS))
     ) {
         last?.let {
-            NowPlayingCardBody(it, onStop = {
+            NowPlayingCardBody(it, focusRequester, onStop = {
                 releasing = true
                 NowPlaying.stopPlaying(context)
             })
@@ -108,7 +110,7 @@ fun HomeNowPlayingCard(modifier: Modifier = Modifier) {
 private const val FADE_MS = 450
 
 @Composable
-private fun NowPlayingCardBody(now: NowPlayingInfo, onStop: () -> Unit) {
+private fun NowPlayingCardBody(now: NowPlayingInfo, focusRequester: FocusRequester?, onStop: () -> Unit) {
     val context = LocalContext.current
     // A glass card holding three buttons: the song (opens the app), play/pause and next. Focus outlines only the
     // button it is on, like the top bar's other buttons, so it is always clear which one OK will press.
@@ -122,7 +124,11 @@ private fun NowPlayingCardBody(now: NowPlayingInfo, onStop: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(3.dp)
     ) {
-        CardButton(onClick = { openPlayingApp(context, now) }, onLongClick = onStop, modifier = Modifier.fillMaxHeight()) {
+        NowPlayingCardButton(
+            onClick = { openPlayingApp(context, now) },
+            onLongClick = onStop,
+            modifier = Modifier.fillMaxHeight().then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
+        ) {
             Row(
                 modifier = Modifier.fillMaxHeight().padding(start = 1.dp, end = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -162,7 +168,7 @@ private fun NowPlayingCardBody(now: NowPlayingInfo, onStop: () -> Unit) {
                 }
             }
         }
-        CardButton(onClick = NowPlaying::playPause, modifier = Modifier.size(30.dp), filled = true) {
+        NowPlayingCardButton(onClick = NowPlaying::playPause, modifier = Modifier.size(30.dp), filled = true) {
             Icon(
                 if (now.isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
                 contentDescription = stringResource(if (now.isPlaying) R.string.now_playing_pause else R.string.now_playing_play),
@@ -171,7 +177,7 @@ private fun NowPlayingCardBody(now: NowPlayingInfo, onStop: () -> Unit) {
             )
         }
         if (now.canSkipNext) {
-            CardButton(onClick = NowPlaying::skipNext, modifier = Modifier.size(30.dp), filled = true) {
+            NowPlayingCardButton(onClick = NowPlaying::skipNext, modifier = Modifier.size(30.dp), filled = true) {
                 Icon(Icons.Default.SkipNext, contentDescription = stringResource(R.string.now_playing_next), tint = Color.White, modifier = Modifier.size(18.dp))
             }
         }
@@ -180,7 +186,7 @@ private fun NowPlayingCardBody(now: NowPlayingInfo, onStop: () -> Unit) {
 
 /** One button in the card, with the top bar buttons' focus: the focus colour and ring around just this button. */
 @Composable
-private fun CardButton(
+internal fun NowPlayingCardButton(
     onClick: () -> Unit,
     modifier: Modifier,
     onLongClick: (() -> Unit)? = null,

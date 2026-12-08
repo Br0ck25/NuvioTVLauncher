@@ -562,8 +562,9 @@ internal fun ModernRowSection(
         }
         val rowTitle = row.title
         val textColor = NuvioTheme.colors.TextPrimary
-        val textModifier = remember(rowTitleBottom) {
-            Modifier.padding(start = 52.dp, bottom = rowTitleBottom)
+        val titleStart = com.nuvio.tv.mobile.mobileHomeRowPadding(52.dp) // Fork: narrower on a phone
+        val textModifier = remember(rowTitleBottom, titleStart) {
+            Modifier.padding(start = titleStart, bottom = rowTitleBottom)
         }
         Row(modifier = textModifier, verticalAlignment = Alignment.CenterVertically) {
             Text(
@@ -571,6 +572,7 @@ internal fun ModernRowSection(
                 style = rowTitleStyle.copy(textDirection = rowTitle.contentTextDirection()),
                 color = textColor
             )
+            com.nuvio.tv.mobile.MobileRowArrow(row.catalogId, row.addonId, row.apiType) // Fork: ">" opens the list as a grid on a phone
             // Live TV fork: "Live TV ▲" hint when this is the top row.
             com.nuvio.tv.livetv.home.LiveTvHomeHint()
         }
@@ -673,7 +675,7 @@ internal fun ModernRowSection(
         }
 
         val density = LocalDensity.current
-        val rowStartPadding = 52.dp
+        val rowStartPadding = com.nuvio.tv.mobile.mobileHomeRowPadding(52.dp)
         val context = LocalContext.current
         val imageLoader = context.imageLoader
 
@@ -1346,7 +1348,7 @@ private fun ModernCarouselCard(
             shape = cardShape
         )
     }
-    val effectiveFocusedBorder = if (isFastScrolling) transparentFocusBorder else focusedBorder
+    val effectiveFocusedBorder = if (isFastScrolling || com.nuvio.tv.mobile.rememberIsMobileView()) transparentFocusBorder else focusedBorder // Fork: nothing is highlighted on a phone
     val cardFocusGlow = when (payload) {
         is ModernPayload.CollectionFolder -> rememberArtworkBackedFocusGlow(
             imageUrl = imageUrl,
@@ -1355,7 +1357,7 @@ private fun ModernCarouselCard(
         )
         else -> Glow.None
     }
-    val effectiveFocusGlow = if (isFastScrolling) Glow.None else cardFocusGlow
+    val effectiveFocusGlow = if (isFastScrolling || com.nuvio.tv.mobile.rememberIsMobileView()) Glow.None else cardFocusGlow // Fork: no glow on a phone
     val titleStyle = remember(titleMedium) {
         titleMedium.copy(fontWeight = FontWeight.Medium)
     }

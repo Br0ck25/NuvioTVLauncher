@@ -1182,6 +1182,10 @@ class LiveTvPlaybackController @Inject constructor(
         /** The caller sets the player's source itself right after (a recording from Recordings). */
         sourceLater: Boolean = false,
     ) {
+        // A list channel's link is not a stream: find what is on now, then play that (see playListChannel).
+        val isListChannel = channel.url.startsWith(com.nuvio.tv.livetv.lists.LIST_CHANNEL_SCHEME)
+        if (isListChannel && overrideUrl == null) { playListChannel(channel); return }
+        if (!isListChannel) stopListChannel()
         pendingProviderTune?.cancel()
         pendingProviderTune = null
         if (currentChannel?.key != channel.key) {
@@ -1191,10 +1195,6 @@ class LiveTvPlaybackController @Inject constructor(
             }
             adaptiveBuffer.sourceChanged(newChannel = true)
         }
-        // A list channel's link is not a stream: find what is on now, then play that (see playListChannel).
-        val isListChannel = channel.url.startsWith(com.nuvio.tv.livetv.lists.LIST_CHANNEL_SCHEME)
-        if (isListChannel && overrideUrl == null) { playListChannel(channel); return }
-        if (!isListChannel) stopListChannel()
         if (stalkerStream == null && overrideUrl == null && catchupTitle == null && channel.stalkerRef != null &&
             currentChannel?.key == channel.key && activeStalkerRef == channel.stalkerRef && _state.value.error == null &&
             (stalkerResolveJob?.isActive == true || _player?.playbackState?.let { it != Player.STATE_IDLE } == true)

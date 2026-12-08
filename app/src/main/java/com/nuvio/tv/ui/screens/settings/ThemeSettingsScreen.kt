@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import android.app.Activity
@@ -262,6 +263,7 @@ fun ThemeSettingsContent(
                 }
             }
 
+            if (!com.nuvio.tv.mobile.rememberIsMobileView()) // Fork: a phone has one settings look
             SettingsGroupCard(
                 modifier = Modifier.fillMaxWidth(),
                 title = stringResource(R.string.appearance_settings_style),
@@ -269,6 +271,26 @@ fun ThemeSettingsContent(
             ) {
                 val firstAvailableStyle = uiState.availableSettingsUiStyles.firstOrNull()
                     ?: SettingsUiStyle.entries.first()
+                if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Fork: stacked in the mobile view
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = NuvioTheme.spacing.xs, vertical = NuvioTheme.spacing.xs)
+                            .settingsOptionRow(styleFocusRequesters.getValue(firstAvailableStyle)),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        uiState.availableSettingsUiStyles.forEach { style ->
+                            SettingsStyleOptionCard(
+                                style = style,
+                                isSelected = style == uiState.settingsUiStyle,
+                                onClick = { viewModel.onEvent(ThemeSettingsEvent.SelectSettingsUiStyle(style)) },
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .focusRequester(styleFocusRequesters.getValue(style))
+                            )
+                        }
+                    }
+                } else
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -440,7 +462,7 @@ private fun ThemeSwatchChip(
 
     Card(
         onClick = onClick,
-        modifier = modifier
+        modifier = modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
             .width(96.dp)
             .onFocusChanged { state ->
                 val nowFocused = state.isFocused
@@ -514,7 +536,7 @@ private fun SettingsStyleOptionCard(
 
     Card(
         onClick = onClick,
-        modifier = modifier
+        modifier = modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
             .onFocusChanged { state ->
                 val nowFocused = state.isFocused
                 if (isFocused != nowFocused) {

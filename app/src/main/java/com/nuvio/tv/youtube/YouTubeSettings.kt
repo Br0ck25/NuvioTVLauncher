@@ -69,7 +69,8 @@ object YouTubeSettings {
 
     /** How many posters fit across a row in the YouTube grids (3 to 5). */
     fun posterColumns(context: Context): Int =
-        prefs(context).getInt(KEY_POSTER_COLUMNS, 5).coerceIn(3, 5)
+        if (context.resources.configuration.screenWidthDp < 600) 2 // Fork: a phone's width fits two posters
+        else prefs(context).getInt(KEY_POSTER_COLUMNS, 5).coerceIn(3, 5)
     fun setPosterColumns(context: Context, columns: Int) =
         prefs(context).edit().putInt(KEY_POSTER_COLUMNS, columns.coerceIn(3, 5)).apply()
 

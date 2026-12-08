@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import android.content.Context
@@ -923,7 +924,7 @@ internal fun DebridTextListDialog(
     ) {
         Card(
             onClick = { inputFocusRequester.requestFocus() },
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.mobileTap(onClick = { inputFocusRequester.requestFocus() }).fillMaxWidth(),
             colors = CardDefaults.colors(
                 containerColor = NuvioTheme.colors.BackgroundElevated,
                 focusedContainerColor = NuvioTheme.colors.BackgroundElevated
@@ -1513,7 +1514,7 @@ private fun DebridApiKeyDialog(
     ) {
         Card(
             onClick = { inputFocusRequester.requestFocus() },
-            modifier = Modifier
+            modifier = Modifier.mobileTap(onClick = { inputFocusRequester.requestFocus() }) // Fork: a finger tap in the mobile view
                 .fillMaxWidth()
                 .onFocusChanged { isInputFocused = it.isFocused || it.hasFocus },
             colors = CardDefaults.colors(

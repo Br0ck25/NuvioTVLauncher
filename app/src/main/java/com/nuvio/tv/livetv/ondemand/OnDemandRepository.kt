@@ -1143,12 +1143,9 @@ class OnDemandRepository @Inject constructor(
         // Titles in categories you hid (or that are locked) never show up in Nuvio.
         val user = prefs.userState.first()
         val settings = prefs.settings.first()
-        val allowed = candidates.values.filter { item ->
-            val uid = "${item.kind.key}:${item.playlistId}:${item.categoryId}"
-            if (user.hidesVodCategory(uid)) return@filter false
-            val name = runCatching { db.categoryName(item.playlistId, item.kind, item.categoryId) }.getOrNull().orEmpty()
-            !com.nuvio.tv.livetv.parental.ParentalControls.isLocked("vod:$uid", name, settings, user.lockedGroups)
-        }
+        val allowed = OnDemandVisibility.allowed(
+            candidates.values.toList(), null, user.vodHiddenCategories, user.hiddenPlaylists
+        ) { item -> isCategoryLocked(item, settings, user.lockedGroups) }
         // Best copies first: by the quality in the name here (so a 4K copy isn't cut by the limit),
         // then by what the provider reports about each file below.
         val picked = allowed.sortedByDescending { qualityRank(qualityOf(it.name).orEmpty()) }.take(6)

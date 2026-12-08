@@ -122,11 +122,12 @@ object VodHomeIds {
     /** A card for a provider title: the matched addon details when found (poster, backdrop,
      *  logo, description, rating), otherwise the provider's own name and picture. With
      *  [posterPattern], your poster provider's pictures, as on your addons' rows. With [wide],
-     *  a wide card showing the backdrop (a row set to wide cards). */
+     *  a wide card showing the backdrop (a row set to wide cards). The provider's own synopsis
+     *  and backdrop fill gaps ([VodExtras]). */
     fun toMeta(item: VodItem, matched: MetaPreview?, poster: String?, name: String, posterPattern: String = "", wide: Boolean = false): MetaPreview =
-        VodExtras.decorate(item, toMetaCore(item, matched, poster, name, posterPattern, wide))
+        VodExtras.decorate(item, card(item, matched, poster, name, posterPattern, wide))
 
-    private fun toMetaCore(item: VodItem, matched: MetaPreview?, poster: String?, name: String, posterPattern: String, wide: Boolean): MetaPreview {
+    private fun card(item: VodItem, matched: MetaPreview?, poster: String?, name: String, posterPattern: String, wide: Boolean): MetaPreview {
         val card = baseMeta(item, matched, poster, name)
         val custom = posterId(item, matched)?.takeIf { posterPattern.isNotBlank() }?.let { id ->
             card.copy(id = id, imdbId = matched?.imdbId ?: card.imdbId)

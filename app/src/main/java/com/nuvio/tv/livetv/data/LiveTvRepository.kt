@@ -1,49 +1,26 @@
 package com.nuvio.tv.livetv.data
 
-import io.ktor.http.encodeURLParameter
 
 import android.content.Context
+import android.util.Log
 import com.nuvio.tv.R
 import com.nuvio.tv.core.util.withAppLocale
-import android.util.Log
+import com.nuvio.tv.livetv.model.CatchupInfo
 import com.nuvio.tv.livetv.model.EpgAssignment
-import com.nuvio.tv.livetv.record.LiveTvNotice
 import com.nuvio.tv.livetv.model.EpgChannelEntry
 import com.nuvio.tv.livetv.model.EpgProgram
-import com.nuvio.tv.livetv.model.EpgSourceChannels
 import com.nuvio.tv.livetv.model.EpgSource
+import com.nuvio.tv.livetv.model.EpgSourceChannels
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.model.LiveTvLoadReport as LIVE_REPORT
-import com.nuvio.tv.livetv.model.CatchupInfo
 import com.nuvio.tv.livetv.model.LiveTvSettings
-import com.nuvio.tv.livetv.model.PlaylistSource
-import com.nuvio.tv.livetv.model.PlaylistGroupOrder
 import com.nuvio.tv.livetv.model.PlaylistAccount
+import com.nuvio.tv.livetv.model.PlaylistGroupOrder
+import com.nuvio.tv.livetv.model.PlaylistSource
+import com.nuvio.tv.livetv.record.LiveTvNotice
 import com.nuvio.vpn.android.VpnHttpClient
 import dagger.hilt.android.qualifiers.ApplicationContext
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.flowOn
-import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.async
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
-import kotlinx.coroutines.sync.withPermit
-import kotlinx.coroutines.withContext
-import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
-import okhttp3.Request
-import org.json.JSONObject
+import io.ktor.http.encodeURLParameter
 import java.io.BufferedInputStream
 import java.io.File
 import java.io.InputStream
@@ -53,6 +30,29 @@ import java.util.concurrent.TimeUnit
 import java.util.zip.GZIPInputStream
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.sync.withPermit
+import kotlinx.coroutines.withContext
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
+import okhttp3.Request
+import org.json.JSONObject
 
 data class LiveTvStatus(
     val loading: Boolean = false,
@@ -120,11 +120,10 @@ class LiveTvRepository @Inject constructor(
 
     /** Programs keyed by [LiveChannel.key], sorted by start. Offset is not applied here. */
     private val _programs = MutableStateFlow<Map<String, List<EpgProgram>>>(emptyMap())
-    // The viewer's list channels carry their own schedule (see ListChannels.programmesFlow).
+    // Fork: the viewer's list channels carry their own schedule (see ListChannels.programmesFlow).
     val programs: StateFlow<Map<String, List<EpgProgram>>> =
-        combine(_programs, com.nuvio.tv.livetv.lists.ListChannels.programmesFlow) { guide, lists ->
-            if (lists.isEmpty()) guide else guide + lists
-        }.stateIn(scope, SharingStarted.Eagerly, emptyMap())
+        combine(_programs, com.nuvio.tv.livetv.lists.ListChannels.programmesFlow) { guide, lists -> if (lists.isEmpty()) guide else guide + lists }
+            .stateIn(scope, SharingStarted.Eagerly, emptyMap())
     private val storedGuideMode = MutableStateFlow(false)
     /** Guide/archive/remap writes, excluding now/next and viewport-cache publication. */
     internal val guideContentChanges = programs.guideContentChanges(
@@ -4529,10 +4528,10 @@ class LiveTvRepository @Inject constructor(
                 if (line.isEmpty() || line[0] == '#') continue
                 val link = line.substringBefore('|')
                 when {
-                    Regex("""/live/""", RegexOption.IGNORE_CASE).containsMatchIn(link) -> live++
-                    Regex("""/(movie|movies)/""", RegexOption.IGNORE_CASE).containsMatchIn(link) -> movie++
-                    Regex("""/series/""", RegexOption.IGNORE_CASE).containsMatchIn(link) -> series++
-                    Regex("""\.(mp4|mkv|avi|mov|wmv|m4v|webm|flv)(\?|$)""", RegexOption.IGNORE_CASE).containsMatchIn(link) -> byEnding++
+                    com.nuvio.tv.launcher.LinkShapes.LIVE.containsMatchIn(link) -> live++ // Launcher: regexes built once, not per line
+                    com.nuvio.tv.launcher.LinkShapes.MOVIE.containsMatchIn(link) -> movie++
+                    com.nuvio.tv.launcher.LinkShapes.SERIES.containsMatchIn(link) -> series++
+                    com.nuvio.tv.launcher.LinkShapes.VIDEO_FILE.containsMatchIn(link) -> byEnding++
                     else -> {
                         other++
                         val path = link.substringAfter("://", link).substringBefore('?')

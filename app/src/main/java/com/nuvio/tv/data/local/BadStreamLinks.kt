@@ -60,13 +60,13 @@ object BadStreamLinks {
             ?: stream.name.orEmpty()
         val raw = "${stream.addonName}|$where"
         val digest = MessageDigest.getInstance("SHA-256").digest(raw.toByteArray(Charsets.UTF_8))
-        return digest.joinToString("") { "%02x".format(it) }
+        return com.nuvio.tv.launcher.lowerHex(digest) // Launcher: same text, without a String.format per byte
     }
 
     /** The key for a link known only by its add-on and address (the player's current link). */
     fun keyForUrl(addonName: String?, url: String): String {
         val raw = "$addonName|$url"
         val digest = MessageDigest.getInstance("SHA-256").digest(raw.toByteArray(Charsets.UTF_8))
-        return digest.joinToString("") { "%02x".format(it) }
+        return com.nuvio.tv.launcher.lowerHex(digest) // Launcher: same text, without a String.format per byte
     }
 }

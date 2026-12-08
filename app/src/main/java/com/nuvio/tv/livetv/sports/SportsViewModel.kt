@@ -225,6 +225,8 @@ class SportsViewModel @Inject constructor(
     internal fun togglePreviewPause() = playback.togglePause()
     fun attachPlayer(): androidx.media3.common.Player = playback.attach()
     fun detachPlayer() { playback.detach() }
+    /** Fork: a phone's Sports page doesn't pick up what Live TV was playing. */
+    fun stopPlayback() { playback.stop() }
     fun onSurfaceAttached() = playback.onSurfaceAttached()
     /** The page has no spot for the video window (see LiveTvPlaybackController.setPictureHidden). */
     fun setPictureHidden(hidden: Boolean) = playback.setPictureHidden(hidden)

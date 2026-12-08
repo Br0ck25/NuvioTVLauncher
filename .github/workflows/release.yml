@@ -78,12 +78,14 @@ jobs:
         run: |
           SDKMANAGER="${ANDROID_HOME:-$ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager"
           yes | "$SDKMANAGER" --licenses > /dev/null || true
-          "$SDKMANAGER" "ndk;29.0.14206865"
+          "$SDKMANAGER" "ndk;29.0.14206865" "cmake;3.22.1"
 
       - uses: actions/setup-go@v5
         with:
           go-version-file: vpn-android/native/go.mod
-          cache: false
+          # Keeps Go's downloaded modules and compiled packages between runs (the tunnel is built for four CPU types).
+          cache: true
+          cache-dependency-path: vpn-android/native/go.sum
 
       # The app's keys. Starts from the LOCAL_PROPERTIES_BASE64 secret (a base64 copy of local.properties:
       # the Nuvio sign-in server and the other service keys), then any individual secret below replaces
@@ -196,7 +198,7 @@ jobs:
           ALLOW_MISSING_RELEASE_KEYS: 'true'
         run: |
           chmod +x gradlew
-          ./gradlew --console=plain :app:assembleFullRelease --stacktrace --no-daemon --max-workers=2             -Dorg.gradle.jvmargs="-Xmx5120m -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8"             -Pkotlin.daemon.jvmargs="-Xmx6144m" \
+          ./gradlew --console=plain :app:assembleFullRelease --stacktrace --no-daemon --build-cache --max-workers=2             -Dorg.gradle.jvmargs="-Xmx5120m -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8"             -Pkotlin.daemon.jvmargs="-Xmx6144m" \
             -PlivetvBuildNumber=${{ github.run_number }} \
             -PlivetvVersionName=${{ inputs.version }}
 
@@ -235,6 +237,15 @@ jobs:
       # Refuses to publish if x86, VLC or the bundled speech engine came back (see LAUNCHER_RULES.md).
       - name: APK size guard
         run: bash scripts/check-apk-size.sh out/*.apk
+
+      # Kept for a week, so a failed publish does not throw away a 40 minute build (the APKs can be attached by hand).
+      - name: Keep the APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-apks-${{ inputs.version }}
+          path: out/*.apk
+          retention-days: 7
+          if-no-files-found: error
 
       - name: Publish the release
         uses: softprops/action-gh-release@v2

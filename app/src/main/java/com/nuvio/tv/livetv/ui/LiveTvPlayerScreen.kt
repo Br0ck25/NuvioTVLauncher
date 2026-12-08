@@ -3,6 +3,8 @@ package com.nuvio.tv.livetv.ui
 import com.nuvio.tv.livetv.data.LiveTvRepository
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.activity.compose.BackHandler
+import com.nuvio.tv.mobile.mobileSwipeVertical
+import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -47,6 +49,9 @@ import androidx.compose.ui.Alignment
 import com.nuvio.tv.livetv.lists.isListChannelUrl
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.clickable
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.foundation.layout.size
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Brush
@@ -125,10 +130,10 @@ fun LiveTvPlayerScreen(
     val sportsSettings by sports.settings.collectAsStateWithLifecycle()
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val playback by viewModel.playbackState.collectAsStateWithLifecycle()
-    val audioSync by com.nuvio.tv.livetv.player.ChannelAudioSync.values.collectAsStateWithLifecycle()
     val zoomVm: com.nuvio.tv.livetv.player.LiveVideoZoomViewModel = hiltViewModel()
     val videoZoom by zoomVm.zoom.collectAsStateWithLifecycle()
     androidx.compose.runtime.LaunchedEffect(playback.channelKey) { zoomVm.open(playback.channelKey) }
+    val audioSync by com.nuvio.tv.livetv.player.ChannelAudioSync.values.collectAsStateWithLifecycle()
     val user by viewModel.userState.collectAsStateWithLifecycle()
     val pictureShapes by viewModel.pictureShapes.collectAsStateWithLifecycle()
     val pictureShape = com.nuvio.tv.livetv.player.PictureShape.of(playback.channelKey?.let { pictureShapes[it] })
@@ -754,12 +759,47 @@ fun LiveTvPlayerScreen(
 
     BackHandler(enabled = listVisible) { channelOverlay = ChannelOverlay.NONE }
 
+    // Fork: what a bar button does (OK on it with the remote, a tap on a phone); the same for both.
+    fun activateControl(c: PanelControl) {
+        val archive = playback.catchupTitle != null
+        when (c) {
+            PanelControl.BACK -> if (archive) scrub(forward = false, repeat = 0, stepMs = 30_000L) else viewModel.playback.shiftSeekBy(-30_000)
+            PanelControl.FORWARD -> if (archive) scrub(forward = true, repeat = 0, stepMs = 30_000L) else viewModel.playback.shiftSeekBy(30_000)
+            PanelControl.PLAY -> viewModel.playback.togglePause()
+            PanelControl.LIVE -> {
+                if (playingRecording) onBack()
+                else if (archive) current?.let { viewModel.backToLive(it) } else viewModel.playback.goLive()
+                controlFocus = PanelControl.PLAY
+            }
+            PanelControl.CC -> {
+                captionsOn = viewModel.playback.toggleCaptions()
+                toast = if (captionsOn) "Captions on" else if (viewModel.playback.subtitleTracks().isEmpty()) "No captions on this channel" else "Captions off"
+            }
+            PanelControl.AUDIO -> openGear("audio")
+            PanelControl.SIZE -> openGear("size")
+            PanelControl.SLEEP -> openGear("sleep")
+            PanelControl.BELL -> liveBell?.toggle?.invoke()
+            PanelControl.GAME -> openGamePanel(null)
+            PanelControl.PIN -> pinGame?.let { g ->
+                val pinned = com.nuvio.tv.livetv.sports.SportsLive.togglePin(g.id)
+                com.nuvio.tv.livetv.record.LiveTvNotice.show(if (pinned) "Score pinned to the corner" else "Score unpinned")
+            }
+            PanelControl.BACKUPS -> dialog = PlayerDialog.BACKUPS
+            PanelControl.SOURCES -> current?.let { openSources(it) }
+            PanelControl.SPORTS -> openMultiview()
+            PanelControl.MORE -> openGear()
+            PanelControl.TIMELINE -> Unit
+        }
+    }
+
     CompositionLocalProvider(LocalLiveSolidHighlight provides settings.solidHighlight) {
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(if (embedded) Color.Transparent else Color.Black)
             .focusRequester(rootFocus)
+            .mobileTap(onClick = { if (bannerVisible || panelFull) { closeFull(); bannerVisible = false } else if (current != null) { panelFull = true; controlFocus = PanelControl.PLAY; showBanner() } else showBanner() }) // Fork: tap the picture to bring the bar up or put it away
+            .mobileSwipeVertical(onUp = { if (!playingRecording) zap(1) }, onDown = { if (!playingRecording) zap(-1) }) // Fork: swipe up or down changes channel on a phone
             .onPreviewKeyEvent { e ->
                 if (sportsGamesOpen || gamePanelOpen || overlayOpen || dialog != PlayerDialog.NONE) return@onPreviewKeyEvent false
                 val isOk = e.key == Key.DirectionCenter || e.key == Key.Enter || e.key == Key.NumPadEnter
@@ -993,34 +1033,7 @@ fun LiveTvPlayerScreen(
                         }
                         isOk -> {
                             if (e.nativeKeyEvent.repeatCount > 0) return@onPreviewKeyEvent true
-                            when (buttons.getOrNull(i)) {
-                                PanelControl.BACK -> if (archive) scrub(forward = false, repeat = 0, stepMs = 30_000L) else viewModel.playback.shiftSeekBy(-30_000)
-                                PanelControl.FORWARD -> if (archive) scrub(forward = true, repeat = 0, stepMs = 30_000L) else viewModel.playback.shiftSeekBy(30_000)
-                                PanelControl.PLAY -> viewModel.playback.togglePause()
-                                PanelControl.LIVE -> {
-                                    if (playingRecording) onBack()
-                                    else if (archive) current?.let { viewModel.backToLive(it) } else viewModel.playback.goLive()
-                                    controlFocus = PanelControl.PLAY
-                                }
-                                PanelControl.CC -> {
-                                    captionsOn = viewModel.playback.toggleCaptions()
-                                    toast = if (captionsOn) "Captions on" else if (viewModel.playback.subtitleTracks().isEmpty()) "No captions on this channel" else "Captions off"
-                                }
-                                PanelControl.AUDIO -> openGear("audio")
-                                PanelControl.SIZE -> openGear("size")
-                                PanelControl.SLEEP -> openGear("sleep")
-                                PanelControl.BELL -> liveBell?.toggle?.invoke()
-                                PanelControl.GAME -> openGamePanel(null)
-                                PanelControl.PIN -> pinGame?.let { g ->
-                                    val pinned = com.nuvio.tv.livetv.sports.SportsLive.togglePin(g.id)
-                                    com.nuvio.tv.livetv.record.LiveTvNotice.show(if (pinned) "Score pinned to the corner" else "Score unpinned")
-                                }
-                                PanelControl.BACKUPS -> dialog = PlayerDialog.BACKUPS
-                                PanelControl.SOURCES -> current?.let { openSources(it) }
-                                PanelControl.SPORTS -> openMultiview()
-                                PanelControl.MORE -> openGear()
-                                PanelControl.TIMELINE, null -> Unit
-                            }
+                            buttons.getOrNull(i)?.let { activateControl(it) }
                             return@onPreviewKeyEvent true
                         }
                         else -> Unit
@@ -1249,6 +1262,19 @@ fun LiveTvPlayerScreen(
             value = browseProgram?.title?.let { viewModel.posterFor(it, browseProgram, c) }
                 ?: viewModel.channelPoster(c, browseProgram)
                 ?: browseProgram?.takeIf { !LiveTvRepository.isPlaceholderTitle(it.title) }?.icon
+        }
+        // Fork: on a phone there is no Back key, so a button sends one (closes the bar or a panel, then leaves)
+        if (com.nuvio.tv.mobile.rememberIsPhoneDevice() && (bannerVisible || panelFull || listVisible || rowPills || recentFocus != null)) {
+            Box(
+                Modifier.align(Alignment.TopStart).padding(12.dp).size(44.dp).clip(androidx.compose.foundation.shape.CircleShape)
+                    .background(Color.Black.copy(alpha = 0.55f))
+                    .clickable {
+                        if (listVisible) channelOverlay = ChannelOverlay.NONE else onBack() // leaves the player; a channel list is closed first
+                    },
+                contentAlignment = Alignment.Center
+            ) {
+                androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color.White)
+            }
         }
         if (browseChannel != null && bannerVisible) {
             // What's actually playing, top right.
@@ -1490,6 +1516,7 @@ fun LiveTvPlayerScreen(
                     paused = paused,
                     controls = panelControls(mode, paused, canSkip = archive || viewModel.playback.shiftCanSeek(), bell = bellInBar, pin = pinGame != null, backups = anyBackups, sports = multiviewEligible, game = gameButton, sources = listPlaying),
                     focused = controlFocus,
+                    onControl = if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) { c -> controlFocus = c; showBanner(); activateControl(c) } else null, // Fork: a tap on a bar button
                     captionsOn = captionsOn,
                     audioLabel = remember(playback.channelKey, bannerVisible) { viewModel.playback.audioLabel() },
                     // The same words as the Screen size list (Fit, Crop, Cinema Zoom…).

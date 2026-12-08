@@ -212,6 +212,7 @@ internal fun LiveTvPlayerPanel(
     paused: Boolean,
     controls: List<PanelControl>,
     focused: PanelControl?,
+    onControl: ((PanelControl) -> Unit)? = null, // Fork: a finger on a bar button (phone)
     captionsOn: Boolean,
     audioLabel: String,
     sizeLabel: String,
@@ -386,7 +387,8 @@ internal fun LiveTvPlayerPanel(
                                             else -> if (paused) Icons.Default.PlayArrow else Icons.Default.Pause
                                         },
                                         focused = focused == c && !inRow,
-                                        big = c == PanelControl.PLAY
+                                        big = c == PanelControl.PLAY,
+                                        onTap = onControl?.let { f -> { f(c) } }
                                     )
                                     Spacer(Modifier.width(8.dp))
                                 }
@@ -409,26 +411,26 @@ internal fun LiveTvPlayerPanel(
                                     Spacer(Modifier.width(8.dp))
                                 }
                                 if (PanelControl.SOURCES in controls) {
-                                    RoundButton(Icons.Default.Cloud, focused = focused == PanelControl.SOURCES && !inRow, big = false)
+                                    RoundButton(Icons.Default.Cloud, focused = focused == PanelControl.SOURCES && !inRow, big = false, onTap = onControl?.let { f -> { f(PanelControl.SOURCES) } })
                                     Spacer(Modifier.width(8.dp))
                                 }
                                 if (PanelControl.PIN in controls) {
                                     RoundButton(
                                         if (pinOn) Icons.Default.PushPin else Icons.Outlined.PushPin,
-                                        focused = focused == PanelControl.PIN && !inRow, big = false
+                                        focused = focused == PanelControl.PIN && !inRow, big = false, onTap = onControl?.let { f -> { f(PanelControl.PIN) } }
                                     )
                                     Spacer(Modifier.width(8.dp))
                                 }
                                 if (PanelControl.BELL in controls) {
                                     RoundButton(
                                         if (bellOn) Icons.Default.NotificationsActive else Icons.Default.NotificationsNone,
-                                        focused = focused == PanelControl.BELL && !inRow, big = false
+                                        focused = focused == PanelControl.BELL && !inRow, big = false, onTap = onControl?.let { f -> { f(PanelControl.BELL) } }
                                     )
                                     Spacer(Modifier.width(8.dp))
                                 }
                                 if (PanelControl.BACKUPS in controls) {
                                     Box(Modifier.onGloballyPositioned { onBackupsBounds(it.boundsInWindow()) }) {
-                                        RoundButton(Icons.Default.FilterNone, focused = focused == PanelControl.BACKUPS && !inRow, big = false)
+                                        RoundButton(Icons.Default.FilterNone, focused = focused == PanelControl.BACKUPS && !inRow, big = false, onTap = onControl?.let { f -> { f(PanelControl.BACKUPS) } })
                                     }
                                     Spacer(Modifier.width(8.dp))
                                 }
@@ -437,7 +439,7 @@ internal fun LiveTvPlayerPanel(
                                         onClick = onMultiview)
                                     Spacer(Modifier.width(8.dp))
                                 }
-                                RoundButton(Icons.Default.Settings, focused = focused == PanelControl.MORE && !inRow, big = false)
+                                RoundButton(Icons.Default.Settings, focused = focused == PanelControl.MORE && !inRow, big = false, onTap = onControl?.let { f -> { f(PanelControl.MORE) } })
                             }
                         }
                     }
@@ -514,7 +516,7 @@ private fun PillButton(icon: ImageVector, label: String, focused: Boolean, onCli
 
 /** A round icon button on the bar: white when highlighted. */
 @Composable
-private fun RoundButton(icon: ImageVector, focused: Boolean, big: Boolean, contentDescription: String? = null) {
+private fun RoundButton(icon: ImageVector, focused: Boolean, big: Boolean, contentDescription: String? = null, onTap: (() -> Unit)? = null) {
     val colors = NuvioTheme.colors
     val size: Dp = if (big) 32.dp else 27.dp
     Box(
@@ -523,7 +525,8 @@ private fun RoundButton(icon: ImageVector, focused: Boolean, big: Boolean, conte
             .size(size)
             .clip(CircleShape)
             .background(if (focused) Color.White else Color.White.copy(alpha = if (big) 0.18f else 0.10f))
-            .border(if (focused) 3.dp else 0.dp, if (focused) Color.White.copy(alpha = 0.25f) else Color.Transparent, CircleShape),
+            .border(if (focused) 3.dp else 0.dp, if (focused) Color.White.copy(alpha = 0.25f) else Color.Transparent, CircleShape)
+            .then(if (onTap != null) Modifier.clickable(onClick = onTap) else Modifier), // Fork: touch
         contentAlignment = Alignment.Center
     ) {
         Icon(icon, contentDescription = contentDescription, tint = if (focused) Color(0xFF111111) else colors.TextPrimary, modifier = Modifier.size(if (big) 18.dp else 15.dp))

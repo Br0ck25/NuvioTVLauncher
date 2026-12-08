@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.account
 
+import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.contentTextDirection
@@ -224,7 +225,7 @@ private fun SyncOverviewCard(overview: SyncOverview) {
                     style = MaterialTheme.typography.bodySmall,
                     color = NuvioTheme.colors.Secondary,
                     fontWeight = FontWeight.Bold,
-                    modifier = Modifier.width(100.dp)
+                    modifier = Modifier.width(com.nuvio.tv.mobile.mobileDp(100.dp, 44.dp)) // Fork: narrower in the mobile view
                 )
                 Row(
                     modifier = Modifier.weight(1f),
@@ -315,7 +316,7 @@ private fun ProfileSyncRow(profile: ProfileSyncStats) {
             fontWeight = FontWeight.Medium,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.width(70.dp)
+            modifier = Modifier.width(com.nuvio.tv.mobile.mobileDp(70.dp, 44.dp)) // Fork: narrower in the mobile view
         )
 
         Row(
@@ -343,6 +344,7 @@ private fun ProfileStatValue(count: Int, label: String) {
         Text(
             text = label,
             fontSize = 8.sp,
+            maxLines = 1, softWrap = false, // Fork: labels stay on one line
             color = NuvioTheme.colors.TextTertiary
         )
     }
@@ -380,7 +382,7 @@ private fun SettingsActionButton(
 
     Card(
         onClick = onClick,
-        modifier = modifier
+        modifier = modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
             .fillMaxWidth()
             .onFocusChanged { isFocused = it.isFocused },
         colors = CardDefaults.colors(
@@ -466,7 +468,7 @@ private fun SignOutSettingsButton(
 ) {
     Card(
         onClick = onClick,
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier.mobileTap(onClick = { onClick() }).fillMaxWidth(),
         colors = CardDefaults.colors(
             containerColor = NuvioPrimitives.red600.copy(alpha = 0.12f),
             focusedContainerColor = NuvioPrimitives.red600.copy(alpha = 0.25f)

@@ -489,19 +489,19 @@ private fun MusicHero(
                 contentAlignment = Alignment.Center
             ) {
                 Box(
-                    Modifier.size(212.dp),
+                    Modifier.size(com.nuvio.tv.mobile.mobileDp(212.dp, 140.dp)), // Fork: smaller record on a phone
                     contentAlignment = Alignment.Center
                 ) {
                     MusicVinyl(
                         colors = colors,
                         modifier = Modifier
-                            .size(187.dp)
-                            .offset(x = 55.dp, y = 7.dp),
+                            .size(com.nuvio.tv.mobile.mobileDp(187.dp, 124.dp))
+                            .offset(x = com.nuvio.tv.mobile.mobileDp(55.dp, 34.dp), y = 7.dp),
                         spinning = true
                     )
                     MusicArtwork(
                         url = item.thumbnailUrl,
-                        modifier = Modifier.size(212.dp),
+                        modifier = Modifier.size(com.nuvio.tv.mobile.mobileDp(212.dp, 140.dp)),
                         cornerRadius = 14.dp,
                         iconSize = 52.dp,
                         artworkPx = 1080
@@ -526,8 +526,8 @@ private fun MusicHero(
                     text = item.title,
                     color = MusicPalette.text,
                     fontFamily = MusicDisplay,
-                    fontSize = 44.sp,
-                    lineHeight = 42.sp,
+                    fontSize = com.nuvio.tv.mobile.mobileSp(44.sp, 30.sp),
+                    lineHeight = com.nuvio.tv.mobile.mobileSp(42.sp, 30.sp),
                     fontWeight = FontWeight.Bold,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
@@ -543,8 +543,9 @@ private fun MusicHero(
                     )
                 }
                 Spacer(Modifier.height(19.dp))
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
+                @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+                androidx.compose.foundation.layout.FlowRow( // Fork: the buttons wrap instead of squeezing on a phone
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     HeroAction(

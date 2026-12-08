@@ -464,14 +464,6 @@ class CatalogOrderViewModel @Inject constructor(
         curioKeys: List<String> = emptyList(),
     ): List<CatalogOrderItem> {
         val defaultEntries = buildDefaultCatalogEntries(addons)
-        // Launcher: the Apps row is listed like a collection, so it can be moved and turned off here.
-        val appsEntry = CatalogOrderEntry(
-            key = com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY,
-            disableKey = com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY,
-            catalogName = "Apps",
-            addonName = "Installed apps",
-            typeLabel = "apps"
-        )
         // Curio's enabled rows (moods, series, documentaries, anime): they start at the top of the
         // catalogs, under Continue watching.
         val curioEntries = curioKeys.map { key ->
@@ -490,6 +482,14 @@ class CatalogOrderViewModel @Inject constructor(
             )
         }
         val curioKeySet = curioEntries.map { it.key }.toSet()
+        // Launcher: the Apps row is listed like a collection, so it can be moved and turned off here.
+        val appsEntry = CatalogOrderEntry(
+            key = com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY,
+            disableKey = com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY,
+            catalogName = "Apps",
+            addonName = "Installed apps",
+            typeLabel = "apps"
+        )
         val collectionEntries = listOf(appsEntry) + collections.map { collection ->
             CatalogOrderEntry(
                 key = "collection_${collection.id}",

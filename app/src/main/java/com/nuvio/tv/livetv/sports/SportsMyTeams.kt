@@ -8,6 +8,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -238,7 +240,7 @@ internal fun MyTeamsRows(
     }
 
     // Stops above the hint line at the bottom, so it never sits over a row.
-    Column(Modifier.fillMaxSize().padding(start = 56.dp, end = 28.dp, top = 20.dp, bottom = SportsSpace.Bottom)) {
+    Column(Modifier.fillMaxSize().padding(start = com.nuvio.tv.mobile.mobileDp(56.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(28.dp, 12.dp), top = 20.dp, bottom = SportsSpace.Bottom)) {
         header()
         // 12dp under the top bar, the same as every Sports page (the bar keeps 2dp of its own).
         Spacer(Modifier.height(SportsSpace.RowGap + SportsSpace.RowPad))
@@ -279,7 +281,15 @@ internal fun MyTeamsRows(
                     playing = playing(shownEv),
                     reminded = follows.reminders.any { it.eventId == shownEv.id },
                     modifier = Modifier.weight(1.25f).fillMaxHeight().focusRequester(heroReq)
-                        .onFocusChanged { heroFocused = it.isFocused; if (it.isFocused) { previewId = null; onFocusKey("hero") } },
+                        .onFocusChanged { heroFocused = it.isFocused; if (it.isFocused) { previewId = null; onFocusKey("hero") } }
+                        // Fork: swipe the hero card to change game on a phone
+                        .then(if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) Modifier.pointerInput(heroes.size, heroAt) {
+                            var dx = 0f
+                            detectHorizontalDragGestures(
+                                onDragStart = { dx = 0f },
+                                onDragEnd = { if (dx < -60f) heroIndex = Math.floorMod(heroAt + 1, heroes.size) else if (dx > 60f) heroIndex = Math.floorMod(heroAt - 1, heroes.size) }
+                            ) { _, d -> dx += d }
+                        } else Modifier),
                     // Round and round: past the last game back to the first (and left from the first to the last).
                     onStep = { d -> heroIndex = Math.floorMod(heroAt + d, heroes.size) },
                     onClick = { onPlay(hero) },
@@ -308,18 +318,23 @@ internal fun MyTeamsRows(
                     Spacer(Modifier.height(10.dp))
                     SportsAction("✎  Follow Teams & Leagues", modifier = Modifier.focusRequester(heroReq), onClick = onPick)
                 }
-                if (videoOn) {
+                if (videoOn && !com.nuvio.tv.mobile.MobileMode.scaffoldShown) { // Fork: a phone stacks the player instead
                     Spacer(Modifier.width(16.dp))
                     videoSlot(Modifier.fillMaxHeight().aspectRatio(16f / 9f))
                 }
             }
+        }
+        // Fork: on a phone the player sits under the hero card, full width
+        if (videoOn && com.nuvio.tv.mobile.MobileMode.scaffoldShown) {
+            Spacer(Modifier.height(8.dp))
+            videoSlot(Modifier.fillMaxWidth().aspectRatio(16f / 9f))
         }
         Spacer(Modifier.height(6.dp))
         androidx.compose.runtime.CompositionLocalProvider(androidx.compose.foundation.gestures.LocalBringIntoViewSpec provides verticalSpec) {
             LazyColumn(
                 state = columnState,
                 modifier = Modifier.weight(1f).keepFocusWhileHeld(horizontal = false),
-                contentPadding = PaddingValues(bottom = 160.dp)
+                contentPadding = PaddingValues(bottom = com.nuvio.tv.mobile.mobileDp(160.dp, 24.dp)) // Fork: no blank scroll on a phone
             ) {
                 items(page.rows, key = { it.key }) { row ->
                     Column {
@@ -349,7 +364,7 @@ internal fun MyTeamsRows(
                                         }
                                         .focusGroup(),
                                     horizontalArrangement = Arrangement.spacedBy(SportsSpace.Card),
-                                    contentPadding = PaddingValues(start = 6.dp, end = 640.dp, top = 3.dp, bottom = 6.dp)
+                                    contentPadding = PaddingValues(start = 6.dp, end = com.nuvio.tv.mobile.mobileDp(640.dp, 24.dp), top = 3.dp, bottom = 6.dp)
                                 ) {
                                     itemsIndexed(row.events, key = { _, ev -> ev.id }) { i, ev ->
                                         val key = keyAt(i)

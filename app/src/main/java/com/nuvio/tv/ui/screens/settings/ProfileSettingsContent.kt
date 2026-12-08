@@ -28,6 +28,7 @@ internal fun ProfileSettingsContent(
     insightsViewModel: ProfileInsightsViewModel = hiltViewModel()
 ) {
     val insights by insightsViewModel.insights.collectAsState()
+    val phoneView = com.nuvio.tv.mobile.rememberIsMobileView() // Fork
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
@@ -52,7 +53,7 @@ internal fun ProfileSettingsContent(
                 )
             }
         }
-        item { ProfileIdleSettingsSection() }
+        if (!phoneView) item { ProfileIdleSettingsSection() } // Fork: not on a phone
         if (insights.loaded) {
             item {
                 SettingsDetailHeader(
