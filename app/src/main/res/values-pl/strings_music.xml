@@ -103,7 +103,6 @@
     <string name="music_p2_manage_downloads_retry_failures_and">Zarządzaj pobieraniem, niepowodzeniami ponownych prób i wolnym miejscem na ekranie Pobrane.</string>
     <string name="music_p2_moods_moments_and_genres_for">Nastroje, chwile i gatunki dla każdego pomieszczenia odsłuchowego.</string>
     <string name="music_p2_music_on_this_tv_usb">Muzyka na dyskach TV, USB i w udziale sieciowym.</string>
-    <string name="music_p2_music_playlist">Playlista muzyczna</string>
     <string name="music_p2_music_video">Teledysk</string>
     <string name="music_p2_next">Następny</string>
     <string name="music_p2_no_downloads_yet">Nie ma jeszcze pobranych plików</string>
@@ -192,7 +191,6 @@
     <string name="music_p2_downloaded_plays_offline">Pobrano · odtwarzane offline</string>
     <string name="music_p2_download_failed_retry">Pobieranie nie powiodło się · wybierz ponowną próbę</string>
     <string name="music_p2_songs_you_like_heart">Tutaj pojawią się utwory, które Ci się podobają. Użyj serca w „Teraz odtwarzane”.</string>
-    <string name="music_p2_sign_in_to_see_liked">Zaloguj się do YouTube Music, aby zobaczyć ulubione utwory i playlisty.</string>
     <string name="music_p2_service_no_moods">Serwis muzyczny nie wysłał żadnych nastrojów ani gatunków.</string>
     <string name="music_p2_connected_as">Połączono jako %1$s</string>
     <string name="music_tab_discover">Odkrywaj</string>

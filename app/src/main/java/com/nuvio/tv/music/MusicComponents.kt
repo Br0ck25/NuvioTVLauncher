@@ -428,7 +428,6 @@ internal fun MusicTrackRow(
     song: Song,
     index: Int,
     isCurrent: Boolean,
-    isPlaying: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     showArtwork: Boolean = true

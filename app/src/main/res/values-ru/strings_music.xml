@@ -103,7 +103,6 @@
     <string name="music_p2_manage_downloads_retry_failures_and">Управляйте загрузками, ошибками повторных попыток и свободным местом на экране «Загрузки».</string>
     <string name="music_p2_moods_moments_and_genres_for">Настроения, моменты и жанры для каждой комнаты прослушивания.</string>
     <string name="music_p2_music_on_this_tv_usb">Музыка на дисках TV, USB и в вашей сетевой папке.</string>
-    <string name="music_p2_music_playlist">Музыкальный плейлист</string>
     <string name="music_p2_music_video">Музыкальное видео</string>
     <string name="music_p2_next">Далее</string>
     <string name="music_p2_no_downloads_yet">Пока нет загрузок</string>
@@ -192,7 +191,6 @@
     <string name="music_p2_downloaded_plays_offline">Скачано · играет офлайн</string>
     <string name="music_p2_download_failed_retry">Загрузка не удалась · выберите повтор</string>
     <string name="music_p2_songs_you_like_heart">Здесь появятся песни, которые вам нравятся. Используйте сердце на «Сейчас исполняется».</string>
-    <string name="music_p2_sign_in_to_see_liked">Войдите в YouTube Music, чтобы просмотреть понравившиеся песни и плейлисты.</string>
     <string name="music_p2_service_no_moods">Музыкальный сервис не передал ни настроений, ни жанров.</string>
     <string name="music_p2_connected_as">Подключено как %1$s</string>
     <string name="music_tab_discover">Навигатор</string>

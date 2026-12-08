@@ -195,7 +195,6 @@ internal fun MusicDetailScreen(
                         song = song,
                         index = index,
                         isCurrent = playback.song?.videoId == song.videoId,
-                        isPlaying = playback.isPlaying && playback.song?.videoId == song.videoId,
                         onClick = { onPlay(index) },
                         modifier = Modifier
                             .padding(horizontal = 26.dp)

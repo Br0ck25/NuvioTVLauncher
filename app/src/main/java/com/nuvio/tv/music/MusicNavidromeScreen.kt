@@ -780,7 +780,6 @@ private fun NavidromeSongList(
                     song = song,
                     index = index,
                     isCurrent = playback.song?.videoId == song.videoId,
-                    isPlaying = playback.isPlaying && playback.song?.videoId == song.videoId,
                     onClick = { onPlay(songs, index) },
                     modifier = Modifier.padding(horizontal = 6.dp)
                 )

@@ -172,7 +172,11 @@ that made unused, build, test, tick.
       `SettingsStandaloneScaffold`'s title and subtitle (it never showed them; 8 callers passed them), a duplicate
       buffer-limit helper, trailer setters and a Torbox wrapper nothing calls, 4 injected stores, 3 locals. 5
       redundant null checks. Left: `onWeTrakrOpened` (see the WeTrakr item below).
-- [ ] `music` and `music/bitchord` (40k, 103)
+- [x] `music` and `music/bitchord` (40k, 103): 7 composables from an old library layout (account and playlist
+      grids, a brand mark; one icon and 2 strings), 25 functions nothing calls (lyrics helpers, a second lyrics
+      endpoint, locale helpers, track-matcher checks, cache getters, `setRepeatMode` next to `cycleRepeat`), 8
+      parameters (`isPlaying` on track and download rows draws nothing), 6 properties, 2 redundant null checks.
+      Left: YouTube Music play reporting and `adoptSessionScope` (see the music item below).
 - [ ] `livetv/sports` (28k, 71)
 - [ ] `ui/screens/home` (23k, 53)
 - [ ] `livetv/ui` (20k, 45)
@@ -374,6 +378,11 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       Gradle switch, the two Usenet tests in `app/src/androidTest` (they use card classes that don't exist) and
       the 384 Usenet strings and 4 plurals.
 
+- [ ] **Decision: YouTube Music play reporting.** `Innertube.playbackTracking`, `pingPlayback`, `pingWatchtime`,
+      `pingAtr` and `newCpn` register a play in the account's YouTube Music history, and nothing calls them, so
+      plays on the TV never reach it. `Innertube.adoptSessionScope` (which Google account in the sign-in cookie
+      requests act as) has no caller either. Wire them up, or remove them.
+
 - [ ] WeTrakr sign-in: `ExtraTrackersViewModel.onWeTrakrOpened` is the only caller of
       `WeTrakrAccount.resumePolling`, and nothing calls it, so a pending sign-in may not resume polling when
       the screen is reopened. Wire it to the screen opening, or remove both.
@@ -394,6 +403,7 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-08 | 4 | `music` and `music/bitchord` pass | this commit |
 | 2026-12-08 | 4 | `ui/screens/settings` pass | `cc51a10` |
 | 2026-12-08 | 4 | `ui/screens/player`: redundant null checks; item ticked | `af8c8e3` |
 | 2026-12-08 | 4 | `ui/screens/player`: unused code removed (detekt, R8 hints) | `3ba24cc` |

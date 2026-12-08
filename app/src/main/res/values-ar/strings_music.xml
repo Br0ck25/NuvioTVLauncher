@@ -103,7 +103,6 @@
     <string name="music_p2_manage_downloads_retry_failures_and">إدارة التنزيلات وإعادة المحاولة الفاشلة وتوفير مساحة خالية في شاشة التنزيلات.</string>
     <string name="music_p2_moods_moments_and_genres_for">الحالة المزاجية واللحظات والأنواع لكل غرفة استماع.</string>
     <string name="music_p2_music_on_this_tv_usb">الموسيقى الموجودة على محركات الأقراص TV وUSB ومشاركتها على الشبكة.</string>
-    <string name="music_p2_music_playlist">قائمة تشغيل الموسيقى</string>
     <string name="music_p2_music_video">فيديو موسيقي</string>
     <string name="music_p2_next">التالي</string>
     <string name="music_p2_no_downloads_yet">لا توجد تنزيلات بعد</string>
@@ -192,7 +191,6 @@
     <string name="music_p2_downloaded_plays_offline">تم التنزيل · يُشغَّل دون اتصال</string>
     <string name="music_p2_download_failed_retry">فشل التنزيل · اختر إعادة المحاولة</string>
     <string name="music_p2_songs_you_like_heart">ستظهر هنا الأغاني التي تعجبك. استخدم القلب في "التشغيل الآن".</string>
-    <string name="music_p2_sign_in_to_see_liked">قم بتسجيل الدخول إلى YouTube Music لرؤية الأغاني وقوائم التشغيل التي أعجبتك.</string>
     <string name="music_p2_service_no_moods">لم ترسل خدمة الموسيقى أي حالات مزاجية أو أنواع.</string>
     <string name="music_p2_connected_as">متصل باسم %1$s</string>
     <string name="music_tab_discover">استكشاف</string>

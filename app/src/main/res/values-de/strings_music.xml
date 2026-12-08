@@ -103,7 +103,6 @@
     <string name="music_p2_manage_downloads_retry_failures_and">Verwalten Sie Downloads, wiederholen Sie Fehler und geben Sie Speicherplatz im Download-Bildschirm frei.</string>
     <string name="music_p2_moods_moments_and_genres_for">Stimmungen, Momente und Genres für jeden Hörraum.</string>
     <string name="music_p2_music_on_this_tv_usb">Musik auf diesen Laufwerken TV, USB und Ihrer Netzwerkfreigabe.</string>
-    <string name="music_p2_music_playlist">Musik-Playlist</string>
     <string name="music_p2_music_video">Musikvideo</string>
     <string name="music_p2_next">Weiter</string>
     <string name="music_p2_no_downloads_yet">Noch keine Downloads</string>
@@ -192,7 +191,6 @@
     <string name="music_p2_downloaded_plays_offline">Heruntergeladen · offline abspielbar</string>
     <string name="music_p2_download_failed_retry">Download fehlgeschlagen · zum Wiederholen auswählen</string>
     <string name="music_p2_songs_you_like_heart">Songs, die Ihnen gefallen, werden hier angezeigt. Verwenden Sie das Herz bei „Aktuelle Wiedergabe“.</string>
-    <string name="music_p2_sign_in_to_see_liked">Melden Sie sich bei YouTube Music an, um Ihre Lieblingslieder und Wiedergabelisten anzuzeigen.</string>
     <string name="music_p2_service_no_moods">Der Musikdienst hat keine Stimmungen oder Genres gesendet.</string>
     <string name="music_p2_connected_as">Verbunden als %1$s</string>
     <string name="music_tab_discover">Entdecken</string>

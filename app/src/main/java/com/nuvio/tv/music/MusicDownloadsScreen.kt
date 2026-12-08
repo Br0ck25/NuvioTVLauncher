@@ -205,8 +205,6 @@ internal fun MusicDownloadsScreen(
                             DownloadRow(
                                 item = item,
                                 isCurrent = playback.song?.videoId == item.videoId,
-                                isPlaying = playback.isPlaying &&
-                                    playback.song?.videoId == item.videoId,
                                 focusModifier = if (!firstRowAssigned) {
                                     Modifier.focusRequester(firstRowFocus)
                                 } else {
@@ -232,7 +230,6 @@ internal fun MusicDownloadsScreen(
                             DownloadRow(
                                 item = item,
                                 isCurrent = false,
-                                isPlaying = false,
                                 focusModifier = if (!firstRowAssigned) {
                                     Modifier.focusRequester(firstRowFocus)
                                 } else {
@@ -259,8 +256,6 @@ internal fun MusicDownloadsScreen(
                             DownloadRow(
                                 item = item,
                                 isCurrent = playback.song?.videoId == item.videoId,
-                                isPlaying = playback.isPlaying &&
-                                    playback.song?.videoId == item.videoId,
                                 focusModifier = if (!firstRowAssigned) {
                                     Modifier.focusRequester(firstRowFocus)
                                 } else {
@@ -284,7 +279,6 @@ internal fun MusicDownloadsScreen(
 private fun DownloadRow(
     item: MusicDownloadItem,
     isCurrent: Boolean,
-    isPlaying: Boolean,
     focusModifier: Modifier,
     onFocused: () -> Unit,
     onPrimary: () -> Unit,

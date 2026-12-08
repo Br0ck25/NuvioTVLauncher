@@ -54,9 +54,6 @@ object YtMusicRepository {
     // both directions so switching back lines up without asking again.
     private val versionTimeMaps = ConcurrentHashMap<Pair<String, String>, VersionTimeMap>()
 
-    fun cachedAudioVersion(videoId: String): Song? = audioVersionCache[videoId]
-    fun cachedVideoVersion(videoId: String): Song? = videoVersionCache[videoId]
-
     /**
      * How a position in [fromId] maps into [toId], when YouTube Music paired
      * the two itself and said how they line up. Null for a pair found by
@@ -189,11 +186,6 @@ object YtMusicRepository {
     /** Removes a track from the account's listening history via its feedback token. */
     suspend fun removeFromHistory(token: String): Result<Unit> = call("removeFromHistory") {
         Innertube.sendFeedback(token)
-    }
-
-    /** Invalidates the in-memory history cache so the next load fetches fresh data. */
-    fun invalidateHistoryCache() {
-        historyMemo = null
     }
 
     /**

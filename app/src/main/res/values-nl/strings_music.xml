@@ -103,7 +103,6 @@
     <string name="music_p2_manage_downloads_retry_failures_and">Beheer downloads, mislukte pogingen en maak ruimte vrij in het scherm Downloads.</string>
     <string name="music_p2_moods_moments_and_genres_for">Stemmingen, momenten en genres voor elke luisterruimte.</string>
     <string name="music_p2_music_on_this_tv_usb">Muziek op deze TV, USB schijven en uw netwerkshare.</string>
-    <string name="music_p2_music_playlist">Muziek-afspeellijst</string>
     <string name="music_p2_music_video">Muziekvideo</string>
     <string name="music_p2_next">Volgende</string>
     <string name="music_p2_no_downloads_yet">Nog geen downloads</string>
@@ -192,7 +191,6 @@
     <string name="music_p2_downloaded_plays_offline">Gedownload · speelt offline</string>
     <string name="music_p2_download_failed_retry">Download mislukt · kies om opnieuw te proberen</string>
     <string name="music_p2_songs_you_like_heart">Nummers die je leuk vindt, verschijnen hier. Gebruik het hart op Now Playing.</string>
-    <string name="music_p2_sign_in_to_see_liked">Meld u aan bij YouTube Music om uw favoriete nummers en afspeellijsten te bekijken.</string>
     <string name="music_p2_service_no_moods">De muziekservice heeft geen stemmingen of genres verzonden.</string>
     <string name="music_p2_connected_as">Verbonden als %1$s</string>
     <string name="music_tab_discover">Ontdekken</string>

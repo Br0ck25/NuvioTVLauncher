@@ -64,7 +64,6 @@ internal fun MusicExploreScreen(
     onMoodClick: (MoodGenre) -> Unit,
     onMoodBack: () -> Unit,
     onShelfItemClick: (HomeShelf, Int) -> Unit,
-    onPlayShelfItem: (HomeShelf, Int) -> Unit,
     onRetry: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -92,9 +91,8 @@ internal fun MusicExploreScreen(
         MoodDetail(
             state = state,
             onBack = onMoodBack,
-            onRetry = { selected?.let(onMoodClick) },
+            onRetry = { onMoodClick(selected) },
             onShelfItemClick = onShelfItemClick,
-            onPlayShelfItem = onPlayShelfItem,
             modifier = modifier
         )
     }
@@ -333,7 +331,6 @@ private fun MoodDetail(
     onBack: () -> Unit,
     onRetry: () -> Unit,
     onShelfItemClick: (HomeShelf, Int) -> Unit,
-    onPlayShelfItem: (HomeShelf, Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val mood = state.selected ?: return

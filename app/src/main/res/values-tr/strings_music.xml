@@ -103,7 +103,6 @@
     <string name="music_p2_manage_downloads_retry_failures_and">İndirilenler ekranında indirmeleri, yeniden deneme hatalarını ve boş alanı yönetin.</string>
     <string name="music_p2_moods_moments_and_genres_for">Her dinleme odasına uygun ruh halleri, anlar ve türler.</string>
     <string name="music_p2_music_on_this_tv_usb">Bu TV, USB sürücülerdeki ve ağ paylaşımınızdaki müzik.</string>
-    <string name="music_p2_music_playlist">Müzik çalma listesi</string>
     <string name="music_p2_music_video">Müzik videosu</string>
     <string name="music_p2_next">Sonraki</string>
     <string name="music_p2_no_downloads_yet">Henüz indirme yok</string>
@@ -192,7 +191,6 @@
     <string name="music_p2_downloaded_plays_offline">İndirildi · çevrimdışı çalar</string>
     <string name="music_p2_download_failed_retry">İndirme başarısız · yeniden denemek için seçin</string>
     <string name="music_p2_songs_you_like_heart">Beğendiğiniz şarkılar burada görünecek. Şu An Çalınan\'da kalbi kullanın.</string>
-    <string name="music_p2_sign_in_to_see_liked">Beğendiğiniz şarkıları ve çalma listelerini görmek için YouTube Music\'de oturum açın.</string>
     <string name="music_p2_service_no_moods">Müzik hizmeti herhangi bir ruh hali veya tür göndermedi.</string>
     <string name="music_p2_connected_as">%1$s olarak bağlandı</string>
     <string name="music_tab_discover">Keşfet</string>

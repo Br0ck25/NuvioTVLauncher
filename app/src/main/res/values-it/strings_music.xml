@@ -103,7 +103,6 @@
     <string name="music_p2_manage_downloads_retry_failures_and">Gestisci i download, i tentativi falliti e lo spazio libero nella schermata Download.</string>
     <string name="music_p2_moods_moments_and_genres_for">Atmosfere, momenti e generi per ogni ambiente di ascolto.</string>
     <string name="music_p2_music_on_this_tv_usb">Musica su queste unità TV, USB e sulla tua condivisione di rete.</string>
-    <string name="music_p2_music_playlist">Playlist musicale</string>
     <string name="music_p2_music_video">Video musicale</string>
     <string name="music_p2_next">Avanti</string>
     <string name="music_p2_no_downloads_yet">Nessun download</string>
@@ -192,7 +191,6 @@
     <string name="music_p2_downloaded_plays_offline">Scaricato · riproduce offline</string>
     <string name="music_p2_download_failed_retry">Download non riuscito · scegli di riprovare</string>
     <string name="music_p2_songs_you_like_heart">Le canzoni che ti piacciono appariranno qui. Usa il cuore su Now Playing.</string>
-    <string name="music_p2_sign_in_to_see_liked">Accedi a YouTube Music per vedere i brani e le playlist che ti piacciono.</string>
     <string name="music_p2_service_no_moods">Il servizio musicale non ha inviato stati d\'animo o generi.</string>
     <string name="music_p2_connected_as">Connesso come %1$s</string>
     <string name="music_tab_discover">Scopri</string>

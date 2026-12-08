@@ -406,7 +406,7 @@ internal fun MusicNowPlayingScreen(
                                         false
                                     }
                                 }
-                                .clickable { song?.let(onOpenArtist) }
+                                .clickable { onOpenArtist(song) }
                                 .padding(horizontal = 6.dp, vertical = 2.dp)
                         } else {
                             Modifier
