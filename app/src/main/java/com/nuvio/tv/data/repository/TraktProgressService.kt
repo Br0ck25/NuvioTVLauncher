@@ -1009,6 +1009,7 @@ class TraktProgressService @Inject constructor(
     private fun refreshTicker(): Flow<Unit> = flow {
         while (true) {
             delay(refreshIntervalMs)
+            com.nuvio.tv.core.launcher.LauncherInFront.await() // Not while another app is in front: polls again on return
             emit(Unit)
         }
     }

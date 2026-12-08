@@ -154,6 +154,7 @@ class LiveTvCloudSync @Inject constructor(
         scope.launch {
             while (isActive) {
                 delay(60 * 60_000L)
+                com.nuvio.tv.core.launcher.LauncherInFront.await()
                 com.nuvio.tv.livetv.data.BackgroundWork.awaitLiveHold()
                 if (isOn()) syncNow()
             }

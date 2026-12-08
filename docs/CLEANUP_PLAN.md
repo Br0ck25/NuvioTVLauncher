@@ -162,8 +162,8 @@ that made unused, build, test, tick.
       waiting on a merge is Usenet's (see the Usenet decision).
 - [x] When this step is done, delete `LAUNCHER_TOUCHPOINTS.md`: deleted, with its mentions in `docs/INDEX.md` and the
       launcher manifest.
-- [ ] Decide whether `docs/MAP.md` should cover the whole app. Now it lists the launcher's own files (296 lines);
-      all 2,603 app files would make it about ten times longer, and `docs/INDEX.md` already maps the app by package.
+- [x] Decide whether `docs/MAP.md` should cover the whole app. **Brock:** no, it stays to the launcher's own files
+      (296 lines); `docs/INDEX.md` already maps the whole app by package.
 
 **Packages** (`tv/` = `app/src/main/java/com/nuvio/tv/`; lines, files):
 
@@ -332,9 +332,14 @@ Fix what the profiler and StrictMode show first. Then make the structure easier 
 
 **Measured problems** (filled in from Step 3):
 
-- [ ] Main-thread disk and network work reported by StrictMode
+- [ ] Main-thread disk and network work reported by StrictMode (needs a run on a device: no emulator on the build machine)
 - [ ] The slowest parts of cold start (`StartupTiming`)
-- [ ] Work that keeps running with another app in front (should wait on `LauncherInFront.await()`)
+- [x] Work that keeps running with another app in front (should wait on `LauncherInFront.await()`). Six app-wide
+      jobs polled on a timer behind other apps and now wait, running on return instead: Trakt progress (every minute),
+      member access (15 min), the guide's update check (30 min), Calendar (3 h), Live TV settings sync (hourly), and
+      Sports (the minute tick that ends live games, its safety round and its new-day round). Left running on
+      purpose: the phone setup page's close-when-idle check (security), Live TV reminders, and Home's own loops,
+      which only count (Compose pauses drawing when the launcher is stopped, but `delay` loops keep going).
 - [ ] Coroutines and flows that outlive their screen (scopes, `stateIn` with `Eagerly`)
 - [ ] Errors swallowed silently (`runCatching { }` with the failure dropped, empty `catch`)
 - [ ] Duplicate helpers across `livetv`, `music`, `ui` and `core` (HTTP clients, image loading, time formatting, title matching)
@@ -608,7 +613,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | `LAUNCHER_TOUCHPOINTS.md` deleted | this commit |
+| 2026-12-08 | 5 | Background work waits while another app is in front; MAP stays launcher-only | this commit |
+| 2026-12-08 | 4 | `LAUNCHER_TOUCHPOINTS.md` deleted | 590f211 |
 | 2026-12-08 | 4 | Resources pass | 0db409b |
 | 2026-12-08 | 4 | VPN, ffmpeg and baseline profile modules pass | 8f74128 |
 | 2026-12-08 | 4 | `mediaservicecore` pass | 73eaf6d |

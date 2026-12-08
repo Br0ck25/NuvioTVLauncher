@@ -200,6 +200,7 @@ class LiveTvRepository @Inject constructor(
             // until the box restarted or someone pressed Update now.
             while (true) {
                 delay(STALE_CHECK_MS)
+                com.nuvio.tv.core.launcher.LauncherInFront.await() // Checks on return instead
                 runCatching { refreshStale() }.onFailure { Log.w(TAG, "Update check failed", it) }
             }
         }

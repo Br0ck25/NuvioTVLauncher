@@ -136,6 +136,7 @@ class CalendarRepository @Inject constructor(
             // Then every few hours while the app is open.
             while (true) {
                 delay(3 * CalendarSources.HOUR)
+                com.nuvio.tv.core.launcher.LauncherInFront.await()
                 refresh(force = false)
             }
         }

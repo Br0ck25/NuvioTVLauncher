@@ -420,7 +420,7 @@ class SportsRepository @Inject constructor(
      * non-league seasons. A game in both counts once (the fresher copy, from the page's days).
      */
     /** Moves on every minute, so games that are over by the clock stop showing as live without new data. */
-    private val minuteTick: StateFlow<Long> = flow { while (true) { emit(System.currentTimeMillis() / 60_000L); delay(60_000L) } }
+    private val minuteTick: StateFlow<Long> = flow { while (true) { emit(System.currentTimeMillis() / 60_000L); delay(60_000L); com.nuvio.tv.core.launcher.LauncherInFront.await() } }
         .stateIn(scope, SharingStarted.Eagerly, System.currentTimeMillis() / 60_000L)
 
     private class KnownInputs(val ev: List<SportsEvent>, val extra: List<SportsEvent>)
@@ -2227,6 +2227,7 @@ class SportsRepository @Inject constructor(
             // Safety net: a round every few hours, in case something changed that we didn't hear about.
             while (true) {
                 delay(15 * MINUTE)
+                com.nuvio.tv.core.launcher.LauncherInFront.await()
                 if (System.currentTimeMillis() - lastRun > SAFETY_ROUND) kickMatch("a few hours since the last search")
             }
         }
@@ -2234,6 +2235,7 @@ class SportsRepository @Inject constructor(
             // A new day: "yesterday to tomorrow" moves on, so other games come into range.
             while (true) {
                 delay((dayStart(1) + MINUTE - System.currentTimeMillis()).coerceAtLeast(MINUTE))
+                com.nuvio.tv.core.launcher.LauncherInFront.await()
                 kickMatch("a new day")
             }
         }
