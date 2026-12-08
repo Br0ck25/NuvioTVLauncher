@@ -39,7 +39,6 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.combine
@@ -183,10 +182,6 @@ class WatchProgressRepositoryImpl @Inject constructor(
     var hasCompletedInitialWatchedItemsPull = false
 
     private val metadataState = MutableStateFlow<Map<String, ContentMetadata>>(emptyMap())
-    private val optimisticContinueWatchingUpdates = MutableSharedFlow<WatchProgress>(
-        replay = 1,
-        extraBufferCapacity = 16
-    )
     // Optimistic watched-movie toggles, keyed by the profile that made them.
     private val optimisticWatchedMovieAdditions = MutableStateFlow<Map<Int, Set<String>>>(emptyMap())
     private val optimisticWatchedMovieRemovals = MutableStateFlow<Map<Int, Set<String>>>(emptyMap())
@@ -680,10 +675,6 @@ class WatchProgressRepositoryImpl @Inject constructor(
             lowered == "trakt:"
     }
 
-    override fun observeOptimisticContinueWatchingUpdates(): Flow<WatchProgress> {
-        return optimisticContinueWatchingUpdates
-    }
-
     override suspend fun prepareNextUpSeed(progress: WatchProgress): WatchProgress {
         return activeProgressProvider()?.prepareNextUpSeed(progress) ?: progress
     }
@@ -871,9 +862,6 @@ class WatchProgressRepositoryImpl @Inject constructor(
             }
             if (syncRemote && authManager.isAuthenticated) {
                 triggerWatchedItemsSync(listOf(watchedItem), profileId = profileId)
-            }
-            if (profileManager.activeProfileId.value == profileId) {
-                optimisticContinueWatchingUpdates.tryEmit(progress)
             }
         }
     }
@@ -1153,7 +1141,6 @@ class WatchProgressRepositoryImpl @Inject constructor(
         )
         mutationStore.queueProgressUpserts(mapOf(progressKey to completed), profileId)
         if (profileManager.activeProfileId.value == profileId) {
-            optimisticContinueWatchingUpdates.tryEmit(completed)
             activeProgressProvider()?.applyOptimisticProgress(completed, quiet = false)
         }
         watchProgressPreferences.saveProgress(completed, profileId = profileId)
@@ -1222,7 +1209,6 @@ class WatchProgressRepositoryImpl @Inject constructor(
         if (profileManager.activeProfileId.value == profileId) {
             activeProgressProvider()?.let { provider ->
                 completedList.forEach { progress ->
-                    optimisticContinueWatchingUpdates.tryEmit(progress)
                     provider.applyOptimisticProgress(progress, quiet = false)
                 }
             }

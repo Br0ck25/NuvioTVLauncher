@@ -72,7 +72,7 @@ fun Meta.isWatchedAsOneItem(): Boolean =
 
 fun List<Video>.watchableEpisodes(): List<Video> {
     val candidates = filter {
-        it.season != null && it.episode != null && (it.season ?: 0) > 0
+        it.season != null && it.episode != null && it.season > 0
     }
     fun isFutureRelease(raw: String?): Boolean = isEpisodeReleaseAired(raw) == false
     val unavailableSeasons = candidates.groupBy { it.season }

@@ -68,12 +68,6 @@ interface WatchProgressRepository {
      */
     fun observeRemoteProgressLoaded(): Flow<Boolean>
 
-    /**
-     * Emits immediate optimistic updates that should patch Continue Watching
-     * without waiting for the regular progress flows to settle.
-     */
-    fun observeOptimisticContinueWatchingUpdates(): Flow<WatchProgress>
-
     suspend fun prepareNextUpSeed(progress: WatchProgress): WatchProgress
 
 
