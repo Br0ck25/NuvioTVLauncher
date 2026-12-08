@@ -75,10 +75,6 @@ object CalendarHomeFeed {
         if (until > System.currentTimeMillis()) true else { snoozed.remove(k); false }
     }
 
-    /** True for the Calendar's new-episode cards (they can be snoozed). */
-    fun canSnooze(contentId: String, videoId: String): Boolean =
-        isInjected(contentId, videoId) && released.any { it.info.contentId == contentId && it.info.videoId == videoId }
-
     /** Hides a new-episode card until 6 in the morning tomorrow. */
     fun snooze(contentId: String, season: Int?, episode: Int?) {
         val until = java.time.LocalDate.now().plusDays(1).atTime(6, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()

@@ -209,7 +209,7 @@ fun LiveTvHomeRow(
     if (profileId in settings.homeRowHiddenProfiles || !settings.showInSidebar || !above) return
     if (!LocalLiveTvHomeActions.current.onHome) return
     if (HomeRowFocus.homeShownAt == 0L) HomeRowFocus.homeShownAt = android.os.SystemClock.uptimeMillis()
-    LiveTvHomeRowContent(settings, takeInitialFocus = above, startPadding = startPadding, titleStyle = titleStyle, hideUnlessFocused = hideUnlessFocused && above)
+    LiveTvHomeRowContent(settings, startPadding = startPadding, titleStyle = titleStyle, hideUnlessFocused = hideUnlessFocused && above)
 }
 
 /** The home screen opens on the Live TV row (when it's on top) once per app start. */
@@ -258,7 +258,6 @@ object LiveTvHomeFocus {
 @Composable
 private fun LiveTvHomeRowContent(
     settings: com.nuvio.tv.livetv.model.LiveTvSettings,
-    takeInitialFocus: Boolean,
     startPadding: androidx.compose.ui.unit.Dp,
     titleStyle: androidx.compose.ui.text.TextStyle?,
     hideUnlessFocused: Boolean,

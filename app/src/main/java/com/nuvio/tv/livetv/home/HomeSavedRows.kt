@@ -209,7 +209,7 @@ internal fun rememberSavedHomeRows(
         saved.playRecording = { id ->
             val rec = latestRecordings?.byId?.get(id)
             if (rec == null || rec.durationSec <= 0) onOpenRecordings()
-            else onPlayRecording(id, latestRecordings?.posters?.get(id))
+            else onPlayRecording(id, latestRecordings.posters[id])
         }
     }
     return saved

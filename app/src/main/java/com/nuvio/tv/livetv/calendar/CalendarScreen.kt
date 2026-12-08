@@ -1161,7 +1161,7 @@ private fun GameArt(e: CalendarEntry, big: Boolean, modifier: Modifier, standalo
         ) {
             when {
                 hasScore -> {
-                    val text = "${a?.score} – ${b?.score}"
+                    val text = "${a.score} – ${b.score}"
                     val base = if (big) 40f else if (compact) 13f else 19f
                     // A long score (112 – 124) steps down instead of squeezing the logos.
                     val factor = if (text.length >= 9) 0.78f else if (text.length >= 7) 0.9f else 1f

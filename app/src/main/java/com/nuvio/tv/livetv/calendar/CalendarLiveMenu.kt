@@ -252,7 +252,7 @@ internal fun ChannelPicker(
         val savedRow = savedText != null && onForget != null
         LazyColumn(Modifier.heightIn(max = 440.dp)) {
             if (savedRow) item {
-                LiveFocusRow(modifier = Modifier.fillMaxWidth().focusRequester(first), onClick = { onForget?.invoke() }) { focused ->
+                LiveFocusRow(modifier = Modifier.fillMaxWidth().focusRequester(first), onClick = { onForget() }) { focused ->
                     Column(Modifier.weight(1f)) {
                         LiveText(savedText, size = 13.sp, weight = FontWeight.SemiBold, color = focusedTextColor(focused), maxLines = 2)
                         LiveText(stringResource(R.string.iptv_cal_forget), size = 11.sp, color = focusedTextColor(focused).copy(alpha = 0.65f))

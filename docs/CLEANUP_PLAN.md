@@ -236,7 +236,11 @@ that made unused, build, test, tick.
       timeshift text fetch and its connection helper, a relative seek the player's own seeking replaced), 1
       injected `ProfileManager` never read, 8 redundant null checks. Left: multiview pane show times (see below).
 - [x] `data/mediaserver` (7k, 31): 1 redundant null check. Nothing unused: detekt and R8's list found none.
-- [ ] `livetv/calendar`, `livetv/home` (12k, 40)
+- [x] `livetv/calendar`, `livetv/home` (12k, 40): 4 functions nothing calls, none at the merge either (a tall
+      Sports card `DrawnGameCard` replaced, a day-and-time label, a snooze check Continue Watching doesn't need,
+      a poster-size row style Classic and Grid don't use), 3 parameters (a focus flag that is always true, an
+      injected poster resolver and app context never read), 10 imports, 6 redundant null checks. Left: the
+      Calendar channel picker's label (see below).
 - [ ] `core/server` (6k, 15)
 - [ ] `data/simkl`, `data/mdblist`, `data/wetrakr`, `data/anilist`, `data/trailer`, `data/tracking` (18k, 101)
 - [ ] `core/sync`, `core/auth`, `core/profile` (8k, 38)
@@ -457,6 +461,11 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       times, but the pane's label shows only the title and nothing calls `multiviewShowTimes` (nor at the
       merge). Wire the times and progress into the pane label, or remove them.
 
+- [ ] Calendar channel picker label: `ChannelPicker` takes `label` ("a channel's name, with its group when
+      another of yours has the same name") and both callers pass `CalendarRepository.channelLabel`, but each
+      option is drawn with `h.channelName`, so two channels with the same name look alike. Use `label(h)`
+      there (a one-word fix), or drop the parameter.
+
 - [ ] Folder scroll-to-top: `FolderDetailScreen` scrolls to the top when `FolderDetailViewModel.scrollToTopTrigger`
       changes, but nothing calls `scrollToTop()` (nor at the merge). Wire it (for example to Back), or remove both.
 
@@ -498,7 +507,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | `data/mediaserver` pass | this commit |
+| 2026-12-08 | 4 | `livetv/calendar`, `livetv/home` pass | this commit |
+| 2026-12-08 | 4 | `data/mediaserver` pass | 3337e77 |
 | 2026-12-08 | 4 | `livetv/player`, `livetv/multiview` pass | c91b81e |
 | 2026-12-08 | 4 | `youtube` pass | ed5bb31 |
 | 2026-12-08 | 4 | `livetv/record`, `livetv/crash` pass | 9dc52e7 |

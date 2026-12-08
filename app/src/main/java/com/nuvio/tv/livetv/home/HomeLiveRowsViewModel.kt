@@ -45,31 +45,8 @@ class HomeLiveRowsViewModel @Inject constructor(
     channelStore: com.nuvio.tv.livetv.data.LiveTvChannelStore,
     private val recorder: com.nuvio.tv.livetv.record.LiveTvRecorder,
     private val homeRows: HomeLiveRows,
-    sportsRepo: com.nuvio.tv.livetv.sports.SportsRepository,
-    @dagger.hilt.android.qualifiers.ApplicationContext private val appContext: android.content.Context,
-    private val posterResolver: com.nuvio.tv.livetv.data.LiveTvPosterResolver
+    sportsRepo: com.nuvio.tv.livetv.sports.SportsRepository
 ) : ViewModel() {
-
-    /** "Today 7:30 PM", "Tomorrow 1:00 PM", "Sat 3:00 PM". */
-    private fun dayAndTime(startMs: Long, now: Long, use24h: Boolean): String {
-        val clock = com.nuvio.tv.livetv.ui.formatClock(startMs, use24h)
-        val cal = java.util.Calendar.getInstance()
-        cal.timeInMillis = now
-        val today = cal.get(java.util.Calendar.YEAR) * 1000 + cal.get(java.util.Calendar.DAY_OF_YEAR)
-        cal.add(java.util.Calendar.DAY_OF_YEAR, 1)
-        val tomorrow = cal.get(java.util.Calendar.YEAR) * 1000 + cal.get(java.util.Calendar.DAY_OF_YEAR)
-        cal.timeInMillis = startMs
-        val day = cal.get(java.util.Calendar.YEAR) * 1000 + cal.get(java.util.Calendar.DAY_OF_YEAR)
-        return when (day) {
-            today -> appContext.getString(com.nuvio.tv.R.string.home_rows_upcoming_today, clock)
-            tomorrow -> appContext.getString(com.nuvio.tv.R.string.home_rows_upcoming_tomorrow, clock)
-            else -> {
-                val locale = appContext.resources.configuration.locales[0]
-                val weekday = java.text.SimpleDateFormat("EEE", locale).format(java.util.Date(startMs))
-                appContext.getString(com.nuvio.tv.R.string.home_rows_upcoming_day, weekday, clock)
-            }
-        }
-    }
 
     /** Each row's name, by row id. */
     val names: StateFlow<Map<String, String>> = homeRows.names
