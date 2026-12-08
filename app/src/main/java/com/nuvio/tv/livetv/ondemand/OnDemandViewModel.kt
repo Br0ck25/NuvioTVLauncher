@@ -1044,7 +1044,7 @@ class OnDemandViewModel @Inject constructor(
                     }
             }.rethrowCancel().getOrNull()
             if (source?.videoUrl.isNullOrBlank()) { trailerMisses += cardId; return@launch }
-            trailerUrls[cardId] = source!!.videoUrl
+            trailerUrls[cardId] = source.videoUrl
             source.audioUrl?.takeIf { it.isNotBlank() }?.let { trailerAudioUrls[cardId] = it }
         }
     }

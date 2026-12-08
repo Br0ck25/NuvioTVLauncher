@@ -211,7 +211,8 @@ that made unused, build, test, tick.
       `originalTitleValue`, each ignored), 1 unused value, a Trakt history branch that can't run and 5 more
       always-true conditions or safe calls. R8's list had nothing else unused. Warnings in Moshi's generated
       adapters are left. Left: two data paths with nothing on the other end (see below).
-- [ ] `livetv/ondemand` (12k, 41)
+- [x] `livetv/ondemand` (12k, 41): 6 redundant null checks. Nothing else removed: what has no caller here reads
+      like On Demand features with nothing hooked up, not leftovers (see the On Demand item below).
 - [ ] `data/local` (11k, 44)
 - [ ] `core/player` (10k, 43)
 - [ ] `ui/screens/collection` (10k, 12)
@@ -429,6 +430,22 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       and the library logo backfill (`LibraryRepositoryImpl.hydrateLibraryLogos`, its `hydratedLogoIds` and
       `LibraryPreferences.updateLogo`), which nothing calls. Neither had a caller at the merge either. Wire them up, or remove them.
 
+- [ ] **Decision: On Demand pieces with nothing hooked up** (none had a caller at the merge either; their callers,
+      where there were any, sat in files nothing referenced, deleted in `774d3c0`). Check each on a device first:
+      - Tidy View genres: `OnDemandRepository.startGenreFill`, `OnDemandViewModel.toggleGenres`,
+        `OnDemandDatabase.needsTidyGenres`, `tagTidyGenres`, `replaceGenreFile`, `TidyGenres.fromTmdbIds`. Does
+        Tidy View's Genres collection fill?
+      - A second Downloads page, `PlaylistDownloadsScreen` ("laid out like Recordings"), with no route; the app
+        opens `ui/screens/downloads/VodDownloadsScreen`. Also `rememberMatchedDownloadAction`,
+        `rememberCatalogDownloadAction`, `canDownloadCatalogStream`, `VodDownloads.playbackUri`.
+      - Fix match and Fix poster: `OnDemandViewModel.pinned` ("the title picked with Fix match… always wins")
+        and `posterFixFor`. Does a Fix match pick stick?
+      - Trailers and TMDB look-ups on On Demand cards: `OnDemandHomeScreen`'s `trailers` parameter (its
+        `audioUrls`, `requestById`, `requestItem`), `OnDemandViewModel.matchedMeta`, `OnDemandHome.tmdbLookupId`,
+        `OnDemandRepository.tmdbFacts`.
+      - Smaller: `currentSort` (for the Sort button), `allCategories` (Manage visibility), `selectKind`,
+        `OnDemandRepository.awaitContentCheck`.
+
 - [ ] `core/curio`: `CurioStore.markPrompted`, `isPromptDue`, `react`'s `promptKey` and the stored `prompted`
       list have no caller (the deleted "How was it?" card never called them either). The list is saved and
       synced, so remove it with care.
@@ -451,7 +468,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | `data/repository`, `data/remote`, `data/mapper` pass | this commit |
+| 2026-12-08 | 4 | `livetv/ondemand` pass | this commit |
+| 2026-12-08 | 4 | `data/repository`, `data/remote`, `data/mapper` pass | `a4e56b2` |
 | 2026-12-08 | 4 | `livetv/data` and `livetv/model` pass | `b617cc5` |
 | 2026-12-08 | 4 | `ui/components` pass | `24c42f1` |
 | 2026-12-08 | 4 | `ui/screens/detail` pass | `0a692bd` |

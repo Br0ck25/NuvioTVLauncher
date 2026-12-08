@@ -209,7 +209,7 @@ internal fun ManageVodGroupsPanel(
                         ) {
                             ToggleSwitch(
                                 on = g.visible,
-                                focused = onLine && lineSpot?.control == GroupControl.TOGGLE,
+                                focused = onLine && lineSpot.control == GroupControl.TOGGLE,
                                 onClick = { press(PanelSpot.Line(i, GroupControl.TOGGLE)) }
                             )
                             Spacer(Modifier.width(12.dp))
@@ -220,15 +220,15 @@ internal fun ManageVodGroupsPanel(
                             SortChip(
                                 label = sortLabel(g.sort) ?: stringResource(R.string.iptv_vod_default),
                                 custom = g.sort != null,
-                                focused = onLine && lineSpot?.control == GroupControl.SORT,
+                                focused = onLine && lineSpot.control == GroupControl.SORT,
                                 onClick = { press(PanelSpot.Line(i, GroupControl.SORT)) }
                             )
                             Spacer(Modifier.width(6.dp))
-                            IconSquare(Icons.Default.Edit, onLine && lineSpot?.control == GroupControl.RENAME, onClick = { press(PanelSpot.Line(i, GroupControl.RENAME)) })
+                            IconSquare(Icons.Default.Edit, onLine && lineSpot.control == GroupControl.RENAME, onClick = { press(PanelSpot.Line(i, GroupControl.RENAME)) })
                             Spacer(Modifier.width(6.dp))
-                            IconSquare(Icons.Default.KeyboardArrowUp, onLine && lineSpot?.control == GroupControl.UP, enabled = i > 0, onClick = { press(PanelSpot.Line(i, GroupControl.UP)) })
+                            IconSquare(Icons.Default.KeyboardArrowUp, onLine && lineSpot.control == GroupControl.UP, enabled = i > 0, onClick = { press(PanelSpot.Line(i, GroupControl.UP)) })
                             Spacer(Modifier.width(6.dp))
-                            IconSquare(Icons.Default.KeyboardArrowDown, onLine && lineSpot?.control == GroupControl.DOWN, enabled = i < edited.lastIndex, onClick = { press(PanelSpot.Line(i, GroupControl.DOWN)) })
+                            IconSquare(Icons.Default.KeyboardArrowDown, onLine && lineSpot.control == GroupControl.DOWN, enabled = i < edited.lastIndex, onClick = { press(PanelSpot.Line(i, GroupControl.DOWN)) })
                         }
                     }
                 }
