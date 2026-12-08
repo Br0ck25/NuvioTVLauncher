@@ -181,7 +181,11 @@ that made unused, build, test, tick.
       league toggles, a Hilt entry point method, an ESPN cache read), 11 parameters (`now` on the listing
       filters, `onQuickWatch` and `playing` on rows that ignore them), 6 unused values (an old top bar among
       them; 1 string), 20 redundant null checks and always-true conditions.
-- [ ] `ui/screens/home` (23k, 53)
+- [x] `ui/screens/home` (23k, 53): a no-op Continue Watching debug session (64 calls, a `debug` parameter on 10
+      functions) and a no-op Next Up trace, 13 functions nothing calls (6 private forwarders to the pipelines,
+      focus-key and IMDb-rating updaters, a drawer row), 10 parameters (`season` and `episode` on
+      `nextUpDismissKey`, `showImdbRatings` on the item builders, trailer preview lists on the rows list),
+      4 constants, 21 unused values, 26 redundant null checks and always-true conditions.
 - [ ] `livetv/ui` (20k, 45)
 - [ ] `ui/screens/detail` (15k, 28)
 - [ ] `ui/components` (15k, 73)
@@ -406,7 +410,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | `livetv/sports` pass | this commit |
+| 2026-12-08 | 4 | `ui/screens/home` pass | this commit |
+| 2026-12-08 | 4 | `livetv/sports` pass | `ac91808` |
 | 2026-12-08 | 4 | `music` and `music/bitchord` pass | `4e29de7` |
 | 2026-12-08 | 4 | `ui/screens/settings` pass | `cc51a10` |
 | 2026-12-08 | 4 | `ui/screens/player`: redundant null checks; item ticked | `af8c8e3` |

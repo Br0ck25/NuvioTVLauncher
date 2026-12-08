@@ -88,7 +88,7 @@ fun HomeViewModel.openEpisodePicker(
                     is NetworkResult.Error -> {
                         episodePickerState.value = episodePickerState.value?.copy(
                             loading = false,
-                            error = result.message ?: "Could not load the episodes"
+                            error = result.message
                         )
                     }
                     is NetworkResult.Loading -> Unit
@@ -205,7 +205,7 @@ fun HomeViewModel.openSourcePicker(
                     is com.nuvio.tv.core.network.NetworkResult.Error -> {
                         sourcePickerState.value = sourcePickerState.value?.copy(
                             loading = false,
-                            error = result.message ?: "Could not find any sources"
+                            error = result.message
                         )
                     }
                     is com.nuvio.tv.core.network.NetworkResult.Loading -> Unit
@@ -256,7 +256,6 @@ val HomeViewModel.pendingDownload: kotlinx.coroutines.flow.StateFlow<PendingDown
  */
 fun HomeViewModel.resolveAndSaveSource(
     stream: com.nuvio.tv.domain.model.Stream,
-    videoId: String,
     type: String,
     title: String,
     poster: String?,

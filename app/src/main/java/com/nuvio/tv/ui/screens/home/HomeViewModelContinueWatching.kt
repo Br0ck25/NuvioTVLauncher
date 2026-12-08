@@ -95,7 +95,7 @@ internal data class CwMetaSummary(
     val videos: List<CwVideoSummary>
 ) {
     fun watchableEpisodes(): List<CwVideoSummary> {
-        val candidates = videos.filter { it.season != null && it.episode != null && (it.season ?: 0) > 0 }
+        val candidates = videos.filter { it.season != null && it.episode != null && it.season > 0 }
         fun isFutureRelease(raw: String?): Boolean = isEpisodeReleaseAired(raw) == false
         val unavailableSeasons = candidates.groupBy { it.season }
             .filter { (_, eps) ->
@@ -241,45 +241,6 @@ private data class NextUpReleaseState(
     val isNewSeasonRelease: Boolean
 )
 
-private class CwDebugSession {
-    fun markPhase(value: String) = Unit
-    fun logStart(
-        snapshot: ContinueWatchingSettingsSnapshot,
-        recentItemsCount: Int,
-        recentSeedsCount: Int,
-        cutoffMs: Long?
-    ) = Unit
-    fun recordInProgressCount(count: Int) = Unit
-    fun recordNextUpBuildComplete(count: Int, elapsedMs: Long) = Unit
-    fun recordLightweightRendered(count: Int, elapsedMs: Long) = Unit
-    fun recordInitialRendered(count: Int, elapsedMs: Long) = Unit
-    fun recordPartialRendered(count: Int, elapsedMs: Long) = Unit
-    fun recordEnrichmentDelay(delayMs: Long) = Unit
-    fun recordEnrichmentComplete(elapsedMs: Long, changed: Boolean) = Unit
-    fun recordMetaCacheHit(progress: WatchProgress) = Unit
-    fun recordMetaAttempt(
-        progress: WatchProgress,
-        type: String,
-        candidateId: String,
-        elapsedMs: Long,
-        outcome: String
-    ) = Unit
-    fun recordMetaResolveFinished(
-        progress: WatchProgress,
-        elapsedMs: Long,
-        success: Boolean,
-        attempts: Int
-    ) = Unit
-    fun recordMetaTimeout() = Unit
-    fun recordMetaError() = Unit
-    fun recordTmdbIdLookup(progress: WatchProgress, candidateCount: Int, resolved: Boolean, elapsedMs: Long) = Unit
-    fun recordTmdbIdCacheHit(progress: WatchProgress, resolved: Boolean) = Unit
-    fun recordTmdbCall(kind: String, elapsedMs: Long, success: Boolean) = Unit
-    fun recordNextUpAttempt(progress: WatchProgress) = Unit
-    fun recordNextUpResult(progress: WatchProgress, reason: String, elapsedMs: Long, resolved: Boolean) = Unit
-    fun recordNextUpCacheHit(progress: WatchProgress, resolved: Boolean, showUnairedNextUp: Boolean) = Unit
-    fun logSummary(cancelled: Boolean = false) = Unit
-}
 
 /**
  * Holds pipeline runs while the in-app player is open. Home is covered then, and a rebuild (for
@@ -344,11 +305,8 @@ internal fun HomeViewModel.loadContinueWatchingPipeline() {
             )
         }.debounce(CW_PROGRESS_DEBOUNCE_MS).holdWhilePlayerOpen().collectLatest { snapshot ->
             cwLastCycleStartedAtMs = System.currentTimeMillis()
-            val debug = CwDebugSession()
             val pipelineProfileId = profileManager.activeProfileId.value
             try {
-                debug.markPhase("filter-snapshot")
-                val cycleStartMs = SystemClock.elapsedRealtime()
                 val useTrackingProvider = watchProgressRepository.hasActiveTrackingProgressProvider()
                 val items = snapshot.items
                 val nextUpSeeds = snapshot.nextUpSeeds
@@ -400,12 +358,6 @@ internal fun HomeViewModel.loadContinueWatchingPipeline() {
                     }
                 }
 
-                debug.logStart(
-                    snapshot = snapshot,
-                    recentItemsCount = recentItems.size,
-                    recentSeedsCount = recentNextUpSeeds.size,
-                    cutoffMs = cutoffMs
-                )
 
                 // Load cached CW snapshots for instant render before Trakt responds
                 val (cachedNextUp, cachedInProgress) = coroutineScope {
@@ -545,9 +497,7 @@ internal fun HomeViewModel.loadContinueWatchingPipeline() {
                         }
                     }
                 }
-                debug.recordInProgressCount(inProgressOnly.size)
 
-                debug.markPhase("render-in-progress")
                 // Render in-progress items + cached next-up immediately
                 val currentSeedByContentId = nextUpSeeds
                     .filter { it.season != null && it.episode != null }
@@ -556,7 +506,7 @@ internal fun HomeViewModel.loadContinueWatchingPipeline() {
                     // Skip if this show is already in-progress (suppression)
                     if (inProgressOnly.any { it.progress.contentId == cached.contentId }) return@mapNotNull null
                     // Skip dismissed items
-                    if (nextUpDismissKey(cached.contentId, cached.seedSeason, cached.seedEpisode) in dismissedNextUp) return@mapNotNull null
+                    if (nextUpDismissKey(cached.contentId) in dismissedNextUp) return@mapNotNull null
                     // Recalculate release alert flags from persisted timestamps so that
                     // badges appear correctly even when the cache was written before the
                     // new season aired (fixes stale isNewSeasonRelease/isReleaseAlert/hasAired).
@@ -645,10 +595,6 @@ internal fun HomeViewModel.loadContinueWatchingPipeline() {
                         }
                     }
                     _initialCwResolved.value = true
-                    debug.recordInitialRendered(
-                        count = initialItems.size,
-                        elapsedMs = SystemClock.elapsedRealtime() - cycleStartMs
-                    )
                     // Persist in-progress snapshot early so force-close doesn't lose items.
                     if (inProgressOnly.isNotEmpty() && snapshot.hasLoadedRemoteProgress) {
                         viewModelScope.launch(Dispatchers.IO) {
@@ -679,8 +625,6 @@ internal fun HomeViewModel.loadContinueWatchingPipeline() {
                     }
                 }
 
-                debug.markPhase("build-next-up")
-                val nextUpStartMs = SystemClock.elapsedRealtime()
                 val publishedPartialNextUpCount = AtomicInteger(0)
                 val partialPublishMutex = Mutex()
                 val nextUpItems = buildLightweightNextUpItems(
@@ -690,7 +634,6 @@ internal fun HomeViewModel.loadContinueWatchingPipeline() {
                     dismissedNextUp = dismissedNextUp,
                     showUnairedNextUp = showUnairedNextUp,
                     nextUpFromFurthestEpisode = nextUpFromFurthestEpisode,
-                    debug = debug,
                     onPartialUpdate = { partialNextUpItems ->
                         partialPublishMutex.withLock {
                             val partialCount = partialNextUpItems.size
@@ -740,17 +683,9 @@ internal fun HomeViewModel.loadContinueWatchingPipeline() {
                                         state.copy(continueWatchingItems = partialMain, upcomingItems = partialUpcoming)
                                     }
                                 }
-                                debug.recordPartialRendered(
-                                    count = partialItems.size,
-                                    elapsedMs = SystemClock.elapsedRealtime() - cycleStartMs
-                                )
                             }
                         }
                     }
-                )
-                debug.recordNextUpBuildComplete(
-                    count = nextUpItems.size,
-                    elapsedMs = SystemClock.elapsedRealtime() - nextUpStartMs
                 )
 
                 // Badge evaluation is handled exclusively by publishBadgeUpdate below,
@@ -851,10 +786,6 @@ internal fun HomeViewModel.loadContinueWatchingPipeline() {
                 val conclusivelyProcessedOlderContentIds = ConcurrentHashMap.newKeySet<String>()
                 val resolvedOlderNextUpContentIds = ConcurrentHashMap.newKeySet<String>()
                 if (true) {
-                    val recentSeedContentIds = recentNextUpSeeds
-                        .filter { isSeriesTypeCW(it.contentType) && it.season != null && it.episode != null }
-                        .map { it.contentId }
-                        .toSet()
                     val allSeedContentIds = nextUpSeeds
                         .filter { isSeriesTypeCW(it.contentType) && it.season != null && it.episode != null }
                         .map { it.contentId }
@@ -1053,7 +984,6 @@ internal fun HomeViewModel.loadContinueWatchingPipeline() {
                     }
                 }
 
-                debug.markPhase("merge-lightweight")
                 // Include previously discovered older next-up items so they survive collectLatest restarts.
                 val persistedOlderItems = synchronized(discoveredOlderNextUpItems) {
                     discoveredOlderNextUpItems.toList()
@@ -1122,7 +1052,7 @@ internal fun HomeViewModel.loadContinueWatchingPipeline() {
                             it.info.contentId !in rejectedByFreshPipeline &&
                             // Respect "show unaired" setting for all items including cached.
                             (it.info.hasAired || showUnairedNextUp) &&
-                            nextUpDismissKey(it.info.contentId, it.info.seedSeason, it.info.seedEpisode) !in dismissedNextUp &&
+                            nextUpDismissKey(it.info.contentId) !in dismissedNextUp &&
                             !watchProgressRepository.isDroppedShow(it.info.contentId)
                         pass
                     }
@@ -1135,7 +1065,7 @@ internal fun HomeViewModel.loadContinueWatchingPipeline() {
                                 it.info.contentId in resolvedOlderNextUpContentIds
                         ) &&
                         it.info.contentId !in rejectedByFreshPipeline &&
-                        nextUpDismissKey(it.info.contentId, it.info.seedSeason, it.info.seedEpisode) !in dismissedNextUp
+                        nextUpDismissKey(it.info.contentId) !in dismissedNextUp
                 }
                 val finalNextUpItems = allNextUpItems + retainedFromCache
                 val normalItems = applyContinueWatchingEnrichmentOverlay(
@@ -1193,10 +1123,6 @@ internal fun HomeViewModel.loadContinueWatchingPipeline() {
                         preferFurthestEpisode = nextUpFromFurthestEpisode,
                         hasLoadedRemoteProgress = snapshot.hasLoadedRemoteProgress
                     )
-                )
-                debug.recordLightweightRendered(
-                    count = normalItems.size,
-                    elapsedMs = SystemClock.elapsedRealtime() - cycleStartMs
                 )
                 // Signal that the first CW cycle completed (items or confirmed empty).
                 if (!_initialCwResolved.value) {
@@ -1258,29 +1184,17 @@ internal fun HomeViewModel.loadContinueWatchingPipeline() {
                 // Rich metadata only runs after the final lightweight CW list is visible.
                 // If TMDB enrichment is enabled for CW, skip grace period to avoid
                 // visible flash of addon data being replaced by TMDB data.
-                debug.markPhase("enrichment-grace")
                 val tmdbEnrichCw = currentTmdbSettings.enabled && currentTmdbSettings.enrichContinueWatching
                 val enrichmentDelayMs = if (tmdbEnrichCw) 0L else remainingContinueWatchingEnrichmentGraceMs()
-                debug.recordEnrichmentDelay(enrichmentDelayMs)
                 if (enrichmentDelayMs > 0L) {
                     delay(enrichmentDelayMs)
                 }
 
-                debug.markPhase("enrich-visible-items")
-                val enrichStartMs = SystemClock.elapsedRealtime()
-                val changed = enrichVisibleContinueWatchingItems(
+                enrichVisibleContinueWatchingItems(
                     finalItems = normalItems,
-                    debug = debug,
                     pipelineProfileId = pipelineProfileId
                 )
-                debug.recordEnrichmentComplete(
-                    elapsedMs = SystemClock.elapsedRealtime() - enrichStartMs,
-                    changed = changed
-                )
-                debug.markPhase("completed")
-                debug.logSummary()
             } catch (cancelled: CancellationException) {
-                debug.logSummary(cancelled = true)
                 throw cancelled
             }
         }
@@ -1311,32 +1225,6 @@ private fun HomeViewModel.shouldTreatAsActiveInProgressForNextUpSuppression(
     if (!shouldTreatAsInProgressForContinueWatching(progress)) return false
     if (latestCompletedAt == null || latestCompletedAt == Long.MIN_VALUE) return true
     return progress.lastWatched >= latestCompletedAt
-}
-
-private fun logNextUpDecision(message: String) {
-    Unit
-}
-
-private fun shouldTraceNextUpSeries(progress: WatchProgress): Boolean = false
-
-private fun WatchProgress.toNextUpTraceString(): String {
-    return buildString {
-        append(name)
-        append("(")
-        append(contentId)
-        append(") s=")
-        append(season)
-        append(" e=")
-        append(episode)
-        append(" src=")
-        append(source)
-        append(" last=")
-        append(lastWatched)
-        append(" pct=")
-        append(progressPercent)
-        append(" videoId=")
-        append(videoId)
-    }
 }
 
 private fun nextUpSeedSourceRank(progress: WatchProgress): Int {
@@ -1381,42 +1269,6 @@ private fun choosePreferredNextUpSeed(items: List<WatchProgress>, nextUpFromFurt
         )
 }
 
-private suspend fun HomeViewModel.resolveCurrentEpisodeDescription(
-    progress: WatchProgress,
-    meta: CwMetaSummary,
-    video: CwVideoSummary?,
-    debug: CwDebugSession? = null
-): String? {
-    if (isSeriesTypeCW(progress.contentType)) {
-        if (video != null) {
-            val season = video.season
-            val episode = video.episode
-            val episodeOverview = video.overview?.takeIf { it.isNotBlank() }
-            if (episodeOverview != null) return episodeOverview
-            if (season != null && episode != null && currentTmdbSettings.enabled) {
-                val tmdbId = resolveTmdbIdForNextUp(progress, meta, debug)
-                if (tmdbId != null) {
-                    val tmdbStartedAtMs = SystemClock.elapsedRealtime()
-                    val tmdbOverview = runCatching {
-                        tmdbMetadataService.fetchEpisodeEnrichment(
-                            tmdbId = tmdbId,
-                            seasonNumbers = listOf(season),
-                            language = currentTmdbSettings.language
-                        )[season to episode]?.overview
-                    }.getOrNull()
-                    debug?.recordTmdbCall(
-                        kind = "current-episode-description",
-                        elapsedMs = SystemClock.elapsedRealtime() - tmdbStartedAtMs,
-                        success = !tmdbOverview.isNullOrBlank()
-                    )
-                    if (!tmdbOverview.isNullOrBlank()) return tmdbOverview
-                }
-            }
-        }
-    }
-    return meta.description?.takeIf { it.isNotBlank() }
-}
-
 private fun resolveVideoForProgress(progress: WatchProgress, meta: CwMetaSummary): CwVideoSummary? {
     if (!isSeriesTypeCW(progress.contentType)) return null
     val videos = meta.videos.filter { it.season != null && it.episode != null && it.season != 0 }
@@ -1455,7 +1307,6 @@ private suspend fun HomeViewModel.buildLightweightNextUpItems(
     dismissedNextUp: Set<String>,
     showUnairedNextUp: Boolean,
     nextUpFromFurthestEpisode: Boolean = true,
-    debug: CwDebugSession? = null,
     onPartialUpdate: suspend (List<ContinueWatchingItem.NextUp>) -> Unit = {}
 ): List<ContinueWatchingItem.NextUp> = coroutineScope {
     // Move seed filtering/grouping/sorting off the main thread.
@@ -1494,28 +1345,12 @@ private suspend fun HomeViewModel.buildLightweightNextUpItems(
             }
             .groupBy { it.contentId }
             .mapNotNull { (_, items) ->
-                if (items.any(::shouldTraceNextUpSeries)) {
-                    val candidates = items
-                        .sortedWith(
-                            compareBy<WatchProgress> { nextUpSeedSourceRank(it) }
-                                .thenByDescending { it.season ?: -1 }
-                                .thenByDescending { it.episode ?: -1 }
-                                .thenByDescending { it.lastWatched }
-                        )
-                        .joinToString(" || ") { it.toNextUpTraceString() }
-                    logNextUpDecision("seed-group contentId=${items.first().contentId} candidates=$candidates")
-                }
                 val chosen = choosePreferredNextUpSeed(items, nextUpFromFurthestEpisode)
-                if (chosen != null && shouldTraceNextUpSeries(chosen)) {
-                    logNextUpDecision(
-                        "seed-picked ${chosen.toNextUpTraceString()} rank=${nextUpSeedSourceRank(chosen)}"
-                    )
-                }
                 chosen
             }
             .filter { it.contentId !in ipIds }
             .filter { progress ->
-                nextUpDismissKey(progress.contentId, progress.season, progress.episode) !in dismissedNextUp
+                nextUpDismissKey(progress.contentId) !in dismissedNextUp
             }
             .sortedByDescending { it.lastWatched }
             // Skip seeds validated as "no next-up" ONLY if the seed hasn't changed.
@@ -1547,10 +1382,6 @@ private suspend fun HomeViewModel.buildLightweightNextUpItems(
         seeds to ipIds
     }
 
-    logNextUpDecision(
-        "seed candidates=${latestCompletedBySeries.joinToString { "${it.name}(${it.contentId}) s=${it.season} e=${it.episode}" }} " +
-            "suppressedInProgress=${inProgressIds.joinToString()}"
-    )
 
     if (latestCompletedBySeries.isEmpty()) {
         return@coroutineScope emptyList()
@@ -1573,8 +1404,7 @@ private suspend fun HomeViewModel.buildLightweightNextUpItems(
                 val remappedProgress = watchProgressRepository.prepareNextUpSeed(progress)
                 val nextUp = buildNextUpItem(
                     progress = remappedProgress,
-                    showUnairedNextUp = showUnairedNextUp,
-                    debug = debug
+                    showUnairedNextUp = showUnairedNextUp
                 ) ?: run {
                     // If meta was not available (network error, addon timeout),
                     // remove from processedContentIds so this series is NOT
@@ -1590,9 +1420,8 @@ private suspend fun HomeViewModel.buildLightweightNextUpItems(
                         processedContentIds.remove(progress.contentId)
                     } else {
                         cwNoNextUpSeeds[buildNextUpSeedCacheKey(progress, showUnairedNextUp)] =
-                            noNextUpRecheckAt(seedMeta?.earliestRevalidationMs(), System.currentTimeMillis())
+                            noNextUpRecheckAt(seedMeta.earliestRevalidationMs(), System.currentTimeMillis())
                     }
-                    logNextUpDecision("drop contentId=${progress.contentId} name=${progress.name} reason=buildNextUpItem-null metaResolved=$metaResolved")
                     return@withPermit
                 }
                 cwNoNextUpSeeds.remove(buildNextUpSeedCacheKey(progress, showUnairedNextUp))
@@ -1605,11 +1434,6 @@ private suspend fun HomeViewModel.buildLightweightNextUpItems(
                                 contentId = progress.contentId,
                                 nextSeason = nextUp.info.season,
                                 nextEpisode = nextUp.info.episode
-                            )
-                            logNextUpDecision(
-                                "keep contentId=${progress.contentId} name=${progress.name} " +
-                                    "reason=aired-next-up-cleared-fully-watched-badge " +
-                                    "next=${nextUp.info.season}x${nextUp.info.episode}"
                             )
                         }
                         FullyWatchedNextUpAction.KEEP_WITH_BADGE -> {
@@ -1711,7 +1535,6 @@ private fun remainingEpisodeCountFrom(
 
 private suspend fun HomeViewModel.enrichVisibleContinueWatchingItems(
     finalItems: List<ContinueWatchingItem>,
-    debug: CwDebugSession? = null,
     pipelineProfileId: Int
 ): Boolean = coroutineScope {
     if (finalItems.isEmpty()) return@coroutineScope false
@@ -1785,8 +1608,7 @@ private suspend fun HomeViewModel.enrichVisibleContinueWatchingItems(
                                 enrichInProgressItem(
                                     item,
                                     metaCache,
-                                    watchedEpisodesByShow[item.progress.contentId].orEmpty(),
-                                    debug
+                                    watchedEpisodesByShow[item.progress.contentId].orEmpty()
                                 )
                             }
                         }
@@ -1813,7 +1635,7 @@ private suspend fun HomeViewModel.enrichVisibleContinueWatchingItems(
                                     val updatedOverlay = overlay.copy(
                                         hasAired = freshHasAired,
                                         airDateLabel = if (freshHasAired) null else overlay.airDateLabel,
-                                        sortTimestamp = if (isReleaseAlert && releaseTimestamp != null) releaseTimestamp else overlay.lastWatched,
+                                        sortTimestamp = if (isReleaseAlert) releaseTimestamp else overlay.lastWatched,
                                         releaseTimestamp = releaseTimestamp,
                                         isReleaseAlert = isReleaseAlert,
                                         isNewSeasonRelease = isNewSeasonRelease
@@ -1827,8 +1649,7 @@ private suspend fun HomeViewModel.enrichVisibleContinueWatchingItems(
                                 enrichNextUpItem(
                                     item,
                                     metaCache,
-                                    watchedEpisodesByShow[item.info.contentId].orEmpty(),
-                                    debug
+                                    watchedEpisodesByShow[item.info.contentId].orEmpty()
                                 ).also { enriched ->
                                     // Once enriched in this session the overlay can be reused, like
                                     // one produced by an earlier cycle. Not when the meta is missing
@@ -2017,19 +1838,11 @@ internal fun splitUpcomingItems(
 
 private suspend fun HomeViewModel.buildNextUpItem(
     progress: WatchProgress,
-    showUnairedNextUp: Boolean,
-    debug: CwDebugSession? = null
+    showUnairedNextUp: Boolean
 ): ContinueWatchingItem.NextUp? {
-    debug?.recordNextUpAttempt(progress)
-    if (shouldTraceNextUpSeries(progress)) {
-        logNextUpDecision(
-            "build-start ${progress.toNextUpTraceString()} showUnaired=$showUnairedNextUp"
-        )
-    }
     val nextUp = findNextUpEpisodeFromMetaSeed(
         progress = progress,
-        showUnairedNextUp = showUnairedNextUp,
-        debug = debug
+        showUnairedNextUp = showUnairedNextUp
     ) ?: run {
         // Populate badge episode cache from meta that was already resolved by
         // findNextUpEpisodeFromMetaSeed — avoids duplicate meta fetch in badge pipeline.
@@ -2070,7 +1883,7 @@ private suspend fun HomeViewModel.buildNextUpItem(
         }
         return null
     }
-    val seedMeta = resolveMetaForProgress(progress, cwMetaCache, debug)
+    val seedMeta = resolveMetaForProgress(progress, cwMetaCache)
 
     val name = progress.name.trim().takeIf { it.isNotEmpty() }
         ?: seedMeta?.name
@@ -2112,18 +1925,13 @@ private suspend fun HomeViewModel.buildNextUpItem(
         seedEpisode = progress.episode,
         contentLanguage = normalizeLanguageCode(seedMeta?.language) ?: countryToLanguageCode(seedMeta?.country)
     )
-    logNextUpDecision(
-        "built contentId=${progress.contentId} name=${progress.name} next=${nextUp.season}x${nextUp.episode} " +
-            "videoId=${nextUp.videoId} lastWatched=${nextUp.lastWatched}"
-    )
     return ContinueWatchingItem.NextUp(info)
 }
 
 private suspend fun HomeViewModel.enrichInProgressItem(
     item: ContinueWatchingItem.InProgress,
     metaCache: MutableMap<String, CwMetaSummary?>,
-    watchedEpisodes: Set<Pair<Int, Int>> = emptySet(),
-    debug: CwDebugSession? = null
+    watchedEpisodes: Set<Pair<Int, Int>> = emptySet()
 ): ContinueWatchingItem.InProgress = coroutineScope {
     val shouldEnrichTmdb = currentTmdbSettings.enabled && currentTmdbSettings.enrichContinueWatching
 
@@ -2144,7 +1952,7 @@ private suspend fun HomeViewModel.enrichInProgressItem(
         }
     }
 
-    val meta = resolveMetaForProgress(item.progress, metaCache, debug)
+    val meta = resolveMetaForProgress(item.progress, metaCache)
     if (meta == null) {
         return@coroutineScope item
     }
@@ -2181,8 +1989,7 @@ private suspend fun HomeViewModel.enrichInProgressItem(
             progress = item.progress,
             meta = meta,
             season = item.progress.season ?: 1,
-            episode = item.progress.episode ?: 1,
-            debug = debug
+            episode = item.progress.episode ?: 1
         )
     } else null
     val imdbRating = tmdbData?.rating?.toFloat() ?: meta.imdbRating
@@ -2199,7 +2006,7 @@ private suspend fun HomeViewModel.enrichInProgressItem(
             if (imdbId != null || tmdbIdInt != null) {
                 runCatching {
                     imdbEpisodeRatingsRepository.getEpisodeRatings(imdbId, tmdbIdInt, meta.videos.map { AddonEpisodeAirDate(it.season, it.episode, it.released) })
-                }.getOrNull()?.get(item.progress.season!! to item.progress.episode!!)?.toFloat()
+                }.getOrNull()?.get(item.progress.season to item.progress.episode)?.toFloat()
             } else null
         }
         externalRating ?: addonRating
@@ -2244,8 +2051,7 @@ private suspend fun HomeViewModel.enrichInProgressItem(
 private suspend fun HomeViewModel.enrichNextUpItem(
     item: ContinueWatchingItem.NextUp,
     metaCache: MutableMap<String, CwMetaSummary?>,
-    watchedEpisodes: Set<Pair<Int, Int>> = emptySet(),
-    debug: CwDebugSession? = null
+    watchedEpisodes: Set<Pair<Int, Int>> = emptySet()
 ): ContinueWatchingItem.NextUp = coroutineScope {
     val progressSeed = item.info.toProgressSeed()
     val shouldEnrichTmdb = currentTmdbSettings.enabled && currentTmdbSettings.enrichContinueWatching
@@ -2265,7 +2071,7 @@ private suspend fun HomeViewModel.enrichNextUpItem(
         }
     }
 
-    val meta = resolveMetaForProgress(progressSeed, metaCache, debug) ?: return@coroutineScope item
+    val meta = resolveMetaForProgress(progressSeed, metaCache) ?: return@coroutineScope item
     val remainingEpisodes = if (isSeriesTypeCW(progressSeed.contentType)) {
         // Reconciled with the early publish above for the same reason as the in-progress branch:
         // two different sources publishing two different counts made the badge alternate.
@@ -2294,8 +2100,7 @@ private suspend fun HomeViewModel.enrichNextUpItem(
             progress = progressSeed,
             meta = meta,
             season = video?.season ?: item.info.season,
-            episode = video?.episode ?: item.info.episode,
-            debug = debug
+            episode = video?.episode ?: item.info.episode
         )
     } else {
         null
@@ -2367,32 +2172,18 @@ private suspend fun HomeViewModel.enrichNextUpItem(
         imdbRating = episodeRating,
         remainingEpisodes = remainingEpisodes
     )
-    if (shouldTraceNextUpSeries(progressSeed)) {
-        logNextUpDecision(
-            "enrich-result contentId=${item.info.contentId} seed=${item.info.seedSeason}x${item.info.seedEpisode} " +
-                "initial=${item.info.season}x${item.info.episode} final=${enrichedInfo.season}x${enrichedInfo.episode} " +
-                "released=${enrichedInfo.released} hasAired=${enrichedInfo.hasAired} title=${enrichedInfo.episodeTitle}"
-        )
-    }
     item.copy(info = enrichedInfo)
 }
 
 private suspend fun HomeViewModel.findNextUpEpisodeFromMetaSeed(
     progress: WatchProgress,
-    showUnairedNextUp: Boolean,
-    debug: CwDebugSession? = null
+    showUnairedNextUp: Boolean
 ): NextUpResolution? {
-    val startedAtMs = SystemClock.elapsedRealtime()
     val cacheKey = buildNextUpSeedCacheKey(progress, showUnairedNextUp)
     synchronized(cwNextUpResolutionCache) {
         if (cwNextUpResolutionCache.containsKey(cacheKey)) {
             val cached = cwNextUpResolutionCache[cacheKey]
             if (cached != null) {
-                debug?.recordNextUpCacheHit(
-                    progress = progress,
-                    resolved = true,
-                    showUnairedNextUp = showUnairedNextUp
-                )
                 // Recompute hasAired from the release date so a resolution cached
                 // while the episode was still unaired does not stay stuck as
                 // "unaired" after the episode drops (same-session / same-day).
@@ -2415,11 +2206,6 @@ private suspend fun HomeViewModel.findNextUpEpisodeFromMetaSeed(
             if (negativeCachedAt != null &&
                 SystemClock.elapsedRealtime() - negativeCachedAt < CW_META_NEGATIVE_CACHE_TTL_MS
             ) {
-                debug?.recordNextUpCacheHit(
-                    progress = progress,
-                    resolved = false,
-                    showUnairedNextUp = showUnairedNextUp
-                )
                 return null
             }
             // TTL expired — retry
@@ -2431,16 +2217,6 @@ private suspend fun HomeViewModel.findNextUpEpisodeFromMetaSeed(
     val season = progress.season
     val episode = progress.episode
     if (season == null || episode == null || season == 0) {
-        debug?.recordNextUpResult(
-            progress = progress,
-            reason = "missing-seed-season-episode",
-            elapsedMs = SystemClock.elapsedRealtime() - startedAtMs,
-            resolved = false
-        )
-        logNextUpDecision(
-            "drop contentId=$contentId name=${progress.name} reason=missing-seed-season-episode " +
-                "seed=${progress.season}x${progress.episode}"
-        )
         synchronized(cwNextUpResolutionCache) {
             cwNextUpResolutionCache[cacheKey] = null
             cwNextUpNegativeCacheTimestamps[cacheKey] = SystemClock.elapsedRealtime()
@@ -2448,14 +2224,7 @@ private suspend fun HomeViewModel.findNextUpEpisodeFromMetaSeed(
         return null
     }
 
-    val meta = resolveMetaForProgress(progress, cwMetaCache, debug) ?: run {
-        debug?.recordNextUpResult(
-            progress = progress,
-            reason = "no-meta-for-seed",
-            elapsedMs = SystemClock.elapsedRealtime() - startedAtMs,
-            resolved = false
-        )
-        logNextUpDecision("drop contentId=$contentId name=${progress.name} reason=no-meta-for-seed")
+    val meta = resolveMetaForProgress(progress, cwMetaCache) ?: run {
         synchronized(cwNextUpResolutionCache) {
             cwNextUpResolutionCache[cacheKey] = null
             cwNextUpNegativeCacheTimestamps[cacheKey] = SystemClock.elapsedRealtime()
@@ -2464,23 +2233,11 @@ private suspend fun HomeViewModel.findNextUpEpisodeFromMetaSeed(
     }
     val nextVideo = resolveNextUpVideoFromMeta(progress, meta, showUnairedNextUp)
     if (nextVideo == null) {
-        debug?.recordNextUpResult(
-            progress = progress,
-            reason = "no-next-video-after-seed",
-            elapsedMs = SystemClock.elapsedRealtime() - startedAtMs,
-            resolved = false
-        )
         synchronized(cwNextUpResolutionCache) {
             cwNextUpResolutionCache[cacheKey] = null
             cwNextUpNegativeCacheTimestamps[cacheKey] = SystemClock.elapsedRealtime()
         }
         return null
-    }
-    if (shouldTraceNextUpSeries(progress)) {
-        logNextUpDecision(
-            "next-video contentId=$contentId name=${progress.name} seed=${season}x${episode} src=${progress.source} " +
-                "showUnaired=$showUnairedNextUp next=${nextVideo.season}x${nextVideo.episode} released=${nextVideo.released} title=${nextVideo.title}"
-        )
     }
 
     val nextSeason = nextVideo.season ?: return null
@@ -2504,12 +2261,6 @@ private suspend fun HomeViewModel.findNextUpEpisodeFromMetaSeed(
             else formatEpisodeAirDateLabel(releaseDate)
         },
         lastWatched = progress.lastWatched
-    )
-    debug?.recordNextUpResult(
-        progress = progress,
-        reason = "resolved",
-        elapsedMs = SystemClock.elapsedRealtime() - startedAtMs,
-        resolved = true
     )
     synchronized(cwNextUpResolutionCache) {
         cwNextUpResolutionCache[cacheKey] = resolution
@@ -2562,19 +2313,12 @@ internal fun resolveNextUpVideoFromMeta(
                 val globalIndex = seedEpisode - 1 // 0-based
                 if (globalIndex in episodes.indices) {
                     watchedIndex = globalIndex
-                    logNextUpDecision(
-                        "remap-index contentId=${progress.contentId} seed=${seedSeason}x${seedEpisode} " +
-                            "-> ${episodes[globalIndex].season}x${episodes[globalIndex].episode} (index=$globalIndex)"
-                    )
                 }
             }
         }
     }
 
     if (watchedIndex < 0) {
-        logNextUpDecision(
-            "drop contentId=${progress.contentId} name=${progress.name} reason=seed-not-found-in-meta seed=${seedSeason}x${seedEpisode}"
-        )
         return null
     }
 
@@ -2586,10 +2330,6 @@ internal fun resolveNextUpVideoFromMeta(
         val isSeasonRollover = video.season != watchedEpisodeSeason
         if (isSeasonRollover) {
             if (releaseDate == null) {
-                logNextUpDecision(
-                    "skip contentId=${progress.contentId} name=${progress.name} reason=unaired-next-season-missing-date " +
-                        "seed=${seedSeason}x${seedEpisode} next=${video.season}x${video.episode}"
-                )
                 return@firstOrNull false
             }
             if (!releaseDate.isAfter(todayLocal)) {
@@ -2615,9 +2355,6 @@ internal fun resolveNextUpVideoFromMeta(
     }
 
     if (nextVideo == null) {
-        logNextUpDecision(
-            "drop contentId=${progress.contentId} name=${progress.name} reason=no-next-video-after-seed seed=${seedSeason}x${seedEpisode} showUnaired=$showUnairedNextUp"
-        )
         return null
     }
 
@@ -2631,23 +2368,19 @@ internal suspend fun HomeViewModel.resolveCwMeta(progress: WatchProgress) =
 
 private suspend fun HomeViewModel.resolveMetaForProgress(
     progress: WatchProgress,
-    metaCache: MutableMap<String, CwMetaSummary?>,
-    debug: CwDebugSession? = null
+    metaCache: MutableMap<String, CwMetaSummary?>
 ): CwMetaSummary? {
-    val startedAtMs = SystemClock.elapsedRealtime()
     val cacheKey = "${progress.contentType}:${progress.contentId}"
     synchronized(metaCache) {
         if (metaCache.containsKey(cacheKey)) {
             val cached = metaCache[cacheKey]
             if (cached != null) {
-                debug?.recordMetaCacheHit(progress)
                 return cached
             }
             val negativeCachedAt = cwMetaNegativeCacheTimestamps[cacheKey]
             if (negativeCachedAt != null &&
                 SystemClock.elapsedRealtime() - negativeCachedAt < CW_META_NEGATIVE_CACHE_TTL_MS
             ) {
-                debug?.recordMetaCacheHit(progress)
                 return null
             }
             metaCache.remove(cacheKey)
@@ -2668,7 +2401,6 @@ private suspend fun HomeViewModel.resolveMetaForProgress(
         for (type in typeCandidates) {
             for (candidateId in idCandidates) {
                 attempts += 1
-                val attemptStartedAtMs = SystemClock.elapsedRealtime()
                 val result = withTimeoutOrNull(6_000L) {
                     if (useAllAddons) {
                         metaRepository.getMetaFromAllAddons(
@@ -2682,37 +2414,13 @@ private suspend fun HomeViewModel.resolveMetaForProgress(
                         ).first { it !is NetworkResult.Loading }
                     }
                 }
-                val attemptElapsedMs = SystemClock.elapsedRealtime() - attemptStartedAtMs
                 if (result == null) {
-                    debug?.recordMetaTimeout()
-                    debug?.recordMetaAttempt(
-                        progress = progress,
-                        type = type,
-                        candidateId = candidateId,
-                        elapsedMs = attemptElapsedMs,
-                        outcome = "timeout"
-                    )
                     continue
                 }
                 when (result) {
                     is NetworkResult.Success<*> -> {
-                        debug?.recordMetaAttempt(
-                            progress = progress,
-                            type = type,
-                            candidateId = candidateId,
-                            elapsedMs = attemptElapsedMs,
-                            outcome = "success"
-                        )
                     }
                     is NetworkResult.Error -> {
-                        debug?.recordMetaError()
-                        debug?.recordMetaAttempt(
-                            progress = progress,
-                            type = type,
-                            candidateId = candidateId,
-                            elapsedMs = attemptElapsedMs,
-                            outcome = "error:${result.code ?: "unknown"}"
-                        )
                     }
                     NetworkResult.Loading -> Unit
                 }
@@ -2738,12 +2446,6 @@ private suspend fun HomeViewModel.resolveMetaForProgress(
                 if (summary != null) break
             }
         }
-        debug?.recordMetaResolveFinished(
-            progress = progress,
-            elapsedMs = SystemClock.elapsedRealtime() - startedAtMs,
-            success = summary != null,
-            attempts = attempts
-        )
         summary
     }
 
@@ -3044,7 +2746,7 @@ private suspend fun HomeViewModel.applyContinueWatchingEnrichmentOverlay(
                         val updated = overlay.copy(
                             hasAired = freshHasAired,
                             airDateLabel = if (freshHasAired) null else overlay.airDateLabel,
-                            sortTimestamp = if (isReleaseAlert && releaseTimestamp != null) releaseTimestamp else overlay.lastWatched,
+                            sortTimestamp = if (isReleaseAlert) releaseTimestamp else overlay.lastWatched,
                             releaseTimestamp = releaseTimestamp,
                             isReleaseAlert = isReleaseAlert,
                             isNewSeasonRelease = isNewSeasonRelease
@@ -3237,15 +2939,13 @@ private suspend fun HomeViewModel.resolveContinueWatchingTmdbData(
     progress: WatchProgress,
     meta: CwMetaSummary,
     season: Int,
-    episode: Int,
-    debug: CwDebugSession? = null
+    episode: Int
 ): NextUpTmdbData? {
     if (!currentTmdbSettings.enabled) return null
-    val tmdbId = resolveTmdbIdForNextUp(progress, meta, debug) ?: return null
+    val tmdbId = resolveTmdbIdForNextUp(progress, meta) ?: return null
     val language = currentTmdbSettings.language
 
     if (!isSeriesTypeCW(progress.contentType)) {
-        val startedAtMs = SystemClock.elapsedRealtime()
         val mdbEnabled = mdbListRepository.isAvailable(currentMdbListSettings)
         val (movieMeta, mdbImdbRating) = coroutineScope {
             val movieDeferred = async {
@@ -3262,11 +2962,6 @@ private suspend fun HomeViewModel.resolveContinueWatchingTmdbData(
             } else null
             movieDeferred.await() to mdbDeferred?.await()
         }
-        debug?.recordTmdbCall(
-            kind = "in-progress-movie-enrichment",
-            elapsedMs = SystemClock.elapsedRealtime() - startedAtMs,
-            success = movieMeta != null
-        )
         return movieMeta?.let {
             NextUpTmdbData(
                 thumbnail = null,
@@ -3284,7 +2979,6 @@ private suspend fun HomeViewModel.resolveContinueWatchingTmdbData(
         }
     }
 
-    val episodeStartedAtMs = SystemClock.elapsedRealtime()
 
     val (episodeMeta, showMeta) = coroutineScope {
         val episodeDeferred = async {
@@ -3308,16 +3002,6 @@ private suspend fun HomeViewModel.resolveContinueWatchingTmdbData(
         episodeDeferred.await() to showDeferred.await()
     }
 
-    debug?.recordTmdbCall(
-        kind = "next-up-episode-enrichment",
-        elapsedMs = SystemClock.elapsedRealtime() - episodeStartedAtMs,
-        success = episodeMeta != null
-    )
-    debug?.recordTmdbCall(
-        kind = "next-up-show-enrichment",
-        elapsedMs = SystemClock.elapsedRealtime() - episodeStartedAtMs,
-        success = showMeta != null
-    )
     val fallback = NextUpTmdbData(
         thumbnail = episodeMeta?.thumbnail.normalizeImageUrl(),
         backdrop = showMeta?.backdrop.normalizeImageUrl(),
@@ -3347,15 +3031,12 @@ private suspend fun HomeViewModel.resolveContinueWatchingTmdbData(
 
 private suspend fun HomeViewModel.resolveTmdbIdForNextUp(
     progress: WatchProgress,
-    meta: CwMetaSummary,
-    debug: CwDebugSession? = null
+    meta: CwMetaSummary
 ): String? {
-    val startedAtMs = SystemClock.elapsedRealtime()
     val cacheKey = "${progress.contentType}:${progress.contentId}"
     synchronized(cwTmdbIdCache) {
         if (cwTmdbIdCache.containsKey(cacheKey)) {
             val cached = cwTmdbIdCache[cacheKey]
-            debug?.recordTmdbIdCacheHit(progress, resolved = cached != null)
             return cached
         }
     }
@@ -3375,41 +3056,13 @@ private suspend fun HomeViewModel.resolveTmdbIdForNextUp(
             synchronized(cwTmdbIdCache) {
                 cwTmdbIdCache[cacheKey] = it
             }
-            debug?.recordTmdbIdLookup(
-                progress = progress,
-                candidateCount = candidates.size,
-                resolved = true,
-                elapsedMs = SystemClock.elapsedRealtime() - startedAtMs
-            )
             return it
         }
     }
     synchronized(cwTmdbIdCache) {
         cwTmdbIdCache[cacheKey] = null
     }
-    debug?.recordTmdbIdLookup(
-        progress = progress,
-        candidateCount = candidates.size,
-        resolved = false,
-        elapsedMs = SystemClock.elapsedRealtime() - startedAtMs
-    )
     return null
-}
-
-private fun shouldFetchNextUpTmdbFallback(
-    item: ContinueWatchingItem.NextUp,
-    meta: CwMetaSummary,
-    video: CwVideoSummary?
-): Boolean {
-    val hasName = !(item.info.name.isBlank() && meta.name.isNullOrBlank())
-    val hasPoster = item.info.poster != null || meta.poster.normalizeImageUrl() != null
-    val hasBackdrop = item.info.backdrop != null || meta.backdropUrl.normalizeImageUrl() != null
-    val hasLogo = item.info.logo != null || meta.logo.normalizeImageUrl() != null
-    val hasEpisodeTitle = item.info.episodeTitle != null || video?.title?.takeIf { it.isNotBlank() } != null
-    val hasEpisodeDescription = item.info.episodeDescription != null || video?.overview?.takeIf { it.isNotBlank() } != null
-    val hasThumbnail = item.info.thumbnail != null || video?.thumbnail.normalizeImageUrl() != null
-    val hasReleaseDate = item.info.released != null || video?.released?.trim()?.takeIf { it.isNotEmpty() } != null
-    return !(hasName && hasPoster && hasBackdrop && hasLogo && hasEpisodeTitle && hasEpisodeDescription && hasThumbnail && hasReleaseDate)
 }
 
 private fun formatEpisodeAirDateLabel(releaseDate: LocalDate): String {
@@ -3437,7 +3090,7 @@ private fun resolveNextUpReleaseState(
         (nowMs - releaseTimestamp) < sixtyDaysMs
 
     return NextUpReleaseState(
-        sortTimestamp = if (isReleaseAlert) releaseTimestamp!! else seedProgress.lastWatched,
+        sortTimestamp = if (isReleaseAlert) releaseTimestamp else seedProgress.lastWatched,
         releaseTimestamp = releaseTimestamp,
         isReleaseAlert = isReleaseAlert,
         isNewSeasonRelease = isReleaseAlert && seedProgress.season != null && nextSeason != seedProgress.season
@@ -3475,11 +3128,7 @@ private fun String?.normalizeImageUrl(): String? = this
     ?.trim()
     ?.takeIf { it.isNotEmpty() }
 
-internal fun nextUpDismissKey(
-    contentId: String,
-    season: Int?,
-    episode: Int?
-): String {
+internal fun nextUpDismissKey(contentId: String): String {
     return contentId.trim()
 }
 
@@ -3495,28 +3144,20 @@ internal fun HomeViewModel.removeContinueWatchingPipeline(
         return
     }
     if (isNextUp) {
-        val dismissKey = nextUpDismissKey(contentId, season, episode)
+        val dismissKey = nextUpDismissKey(contentId)
         _uiState.update { state ->
             state.copy(
                 continueWatchingItems = state.continueWatchingItems.filterNot { item ->
                     when (item) {
                         is ContinueWatchingItem.NextUp ->
-                            nextUpDismissKey(
-                                item.info.contentId,
-                                item.info.seedSeason,
-                                item.info.seedEpisode
-                            ) == dismissKey
+                            nextUpDismissKey(item.info.contentId) == dismissKey
                         is ContinueWatchingItem.InProgress -> false
                     }
                 },
                 upcomingItems = state.upcomingItems.filterNot { item ->
                     when (item) {
                         is ContinueWatchingItem.NextUp ->
-                            nextUpDismissKey(
-                                item.info.contentId,
-                                item.info.seedSeason,
-                                item.info.seedEpisode
-                            ) == dismissKey
+                            nextUpDismissKey(item.info.contentId) == dismissKey
                         is ContinueWatchingItem.InProgress -> false
                     }
                 }

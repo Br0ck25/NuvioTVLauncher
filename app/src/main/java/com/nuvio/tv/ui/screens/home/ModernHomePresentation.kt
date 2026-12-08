@@ -69,7 +69,6 @@ internal fun buildModernHomePresentation(
                         buildContinueWatchingItem(
                             item = item,
                             useLandscapePosters = input.useLandscapePosters,
-                            showImdbRatings = input.showImdbRatings,
                             detailImdbRatingsVisibility = input.detailImdbRatingsVisibility,
                             airsDateTemplate = strAirsDate,
                             upcomingLabel = strUpcoming,
@@ -111,7 +110,6 @@ internal fun buildModernHomePresentation(
                         buildContinueWatchingItem(
                             item = item,
                             useLandscapePosters = input.useLandscapePosters,
-                            showImdbRatings = input.showImdbRatings,
                             detailImdbRatingsVisibility = input.detailImdbRatingsVisibility,
                             airsDateTemplate = strAirsDate,
                             upcomingLabel = strUpcoming,
@@ -151,7 +149,6 @@ internal fun buildModernHomePresentation(
                         buildContinueWatchingItem(
                             item = item,
                             useLandscapePosters = input.useLandscapePosters,
-                            showImdbRatings = input.showImdbRatings,
                             detailImdbRatingsVisibility = input.detailImdbRatingsVisibility,
                             airsDateTemplate = strAirsDate,
                             upcomingLabel = strUpcoming,
@@ -191,7 +188,6 @@ internal fun buildModernHomePresentation(
                         buildContinueWatchingItem(
                             item = item,
                             useLandscapePosters = input.useLandscapePosters,
-                            showImdbRatings = input.showImdbRatings,
                             detailImdbRatingsVisibility = input.detailImdbRatingsVisibility,
                             airsDateTemplate = strAirsDate,
                             upcomingLabel = strUpcoming,
@@ -281,7 +277,6 @@ internal fun buildModernHomePresentation(
                                         strTypeMovie = strTypeMovie,
                                         strTypeSeries = strTypeSeries,
                                         showFullReleaseDate = input.showFullReleaseDate,
-                                        showImdbRatings = input.showImdbRatings,
                                         previousCachedItem = cachedItem?.carouselItem
                                     ).copy(key = row.stableItemKey(item, occurrence))
                                     rowItemCache[cacheKey] = CachedCarouselItem(

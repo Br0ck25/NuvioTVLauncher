@@ -103,8 +103,6 @@ internal fun ModernHomeRowsList(
     onItemFocus: (MetaPreview) -> Unit,
     onPreloadAdjacentItem: (MetaPreview) -> Unit,
     enrichedPreviews: State<StableMap<String, MetaPreview>>,
-    trailerPreviewUrls: StableMap<String, String>,
-    trailerPreviewAudioUrls: StableMap<String, String>,
     useLandscapePosters: Boolean,
     alwaysShowLandscapeClearlogo: Boolean = false,
     showLabels: Boolean,
@@ -141,7 +139,6 @@ internal fun ModernHomeRowsList(
     onFocusedCatalogSelectionChange: (FocusedCatalogSelection?) -> Unit,
     focusedHeroMediaNonce: State<Int>,
     onFocusedHeroMediaNonceChange: (Int) -> Unit,
-    onExpansionInteractionNonceChange: (Int) -> Unit,
     blockLeftOnFirstExpandedItem: Boolean = false,
     modifier: Modifier = Modifier
 ) {
@@ -150,8 +147,6 @@ internal fun ModernHomeRowsList(
     val focusManager = LocalFocusManager.current
     // Unwrap StableRef wrappers for internal use (not passed to child composables)
     val focusedItemByRowMap = focusedItemByRow.value
-    val rowListStatesMap = rowListStates.value
-    val loadMoreRequestedTotalsMap = loadMoreRequestedTotals.value
 
     val latestOnActiveRowKeyChange = rememberUpdatedState(onActiveRowKeyChange)
     val latestOnActiveItemIndexChange = rememberUpdatedState(onActiveItemIndexChange)

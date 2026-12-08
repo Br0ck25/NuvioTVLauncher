@@ -57,7 +57,7 @@ private fun HomeViewModel.finishedShuffleSeeds() = combine(
         profile.settings(seed.contentId, seed.contentType).enabled &&
             (seed.season ?: 0) > 0 && seed.episode != null &&
             (cutoff == null || seed.lastWatched >= cutoff) &&
-            nextUpDismissKey(seed.contentId, seed.season, seed.episode) !in dismissed &&
+            nextUpDismissKey(seed.contentId) !in dismissed &&
             !watchProgressRepository.isDroppedShow(seed.contentId) &&
             shouldUseAsCompletedSeed(seed)
     }.sortedByDescending { it.lastWatched }.distinctBy { it.contentId }

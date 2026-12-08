@@ -79,7 +79,7 @@ class ContinueWatchingNextUpReconciliationTest {
             currentItems = listOf(stale),
             resolvedItems = listOf(resolved),
             conclusivelyProcessedContentIds = setOf("series"),
-            dismissedNextUpKeys = setOf(nextUpDismissKey("series", 1, 2))
+            dismissedNextUpKeys = setOf(nextUpDismissKey("series"))
         )
 
         assertTrue(result.isEmpty())
@@ -174,7 +174,7 @@ class ContinueWatchingNextUpReconciliationTest {
             shownItems = listOf(dismissed),
             placedContentIds = emptySet(),
             seededContentIds = setOf("series"),
-            dismissedNextUpKeys = setOf(nextUpDismissKey("series", 1, 1))
+            dismissedNextUpKeys = setOf(nextUpDismissKey("series"))
         )
 
         assertTrue(result.isEmpty())

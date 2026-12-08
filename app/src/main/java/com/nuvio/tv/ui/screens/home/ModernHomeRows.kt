@@ -238,7 +238,6 @@ private fun ModernCatalogRowItem(
     expandedTrailerPreviewUrl: () -> String?,
     expandedTrailerPreviewAudioUrl: () -> String?,
     isCatalogItemWatched: (MetaPreview) -> Boolean,
-    isFocusTarget: Boolean = false,
     onFocused: () -> Unit,
     onItemFocus: (MetaPreview) -> Unit,
     onPreloadAdjacentItem: () -> Unit,
@@ -1206,7 +1205,7 @@ private fun ModernCarouselCard(
                 item.metaPreview?.landscapePoster ?: effectiveBackdropUrl ?: item.heroPreview.backdrop ?: item.imageUrl ?: item.heroPreview.poster
             }
         } else if (useLandscapeAsExpanded) {
-            item.metaPreview?.landscapePoster
+            item.metaPreview.landscapePoster
         } else {
             item.heroPreview.backdrop ?: item.imageUrl ?: item.heroPreview.poster
         }
@@ -1467,7 +1466,7 @@ private fun ModernCarouselCard(
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
-                                text = payload!!.coverEmoji!!,
+                                text = payload.coverEmoji,
                                 fontSize = 48.sp
                             )
                         }

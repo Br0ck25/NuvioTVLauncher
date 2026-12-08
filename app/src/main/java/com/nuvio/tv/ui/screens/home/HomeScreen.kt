@@ -226,11 +226,6 @@ fun HomeScreen(
         }
     }
     val onNavigateToFolderDetailStable = remember(onNavigateToFolderDetail) { onNavigateToFolderDetail }
-    val onRemoveContinueWatchingStable = remember(viewModel) {
-        { contentId: String, season: Int?, episode: Int?, isNextUp: Boolean ->
-            viewModel.onEvent(HomeEvent.OnRemoveContinueWatching(contentId, season, episode, isNextUp))
-        }
-    }
 
     LaunchedEffect(
         uiState.isLoading,
@@ -636,7 +631,6 @@ fun HomeScreen(
                 // list is not shown twice and there is nothing to navigate back from.
                 viewModel.resolveAndSaveSource(
                     stream = stream,
-                    videoId = picked.videoId,
                     type = picked.contentType.orEmpty(),
                     title = picked.title,
                     poster = picked.poster,
