@@ -382,6 +382,10 @@ Fix what the profiler and StrictMode show first. Then make the structure easier 
       use are internal now. `recordingProgramDetails` and `upcomingListings` stay members because tests mock them.
       Two tests that reached private methods by reflection now call them directly.
 - [ ] `ui/screens/settings/LiveTvSettingsContent.kt` (3,982)
+      Part done: the sync cards and phone dialogs, the source dialogs, and the shared labels and small parts moved to
+      `LiveTvSettingsSync`, `LiveTvSettingsDialogs` and `LiveTvSettingsParts`. 2,314 lines are left, almost all the
+      one `LiveTvSettingsContent` composable (2,221); it waits for the same device check as the guide.
+      `SettingsNote` stays private here: the package has another one, which an internal copy would override.
 - [ ] `ui/screens/detail/MetaDetailsScreen.kt` (3,663)
 - [ ] `ui/screens/home/HomeViewModelContinueWatching.kt` (3,614)
 - [ ] `livetv/sports/SportsRepository.kt` (3,507)
@@ -645,7 +649,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 5 | Large files: LiveTvRepository split into nine files by responsibility | this commit |
+| 2026-12-08 | 5 | Large files: Live TV settings sync, dialogs and parts in their own files | this commit |
+| 2026-12-08 | 5 | Large files: LiveTvRepository split into nine files by responsibility | c8ae7c0 |
 | 2026-12-08 | 5 | Large files: player surfaces, controls, indicators and dialogs in their own files | 38c2d92 |
 | 2026-12-08 | 5 | Large files: Live TV guide panels, dialogs and rows in their own files | 2d7d79d |
 | 2026-12-08 | 5 | Duplicate helpers: one media clock formatter | 28e3d47 |
