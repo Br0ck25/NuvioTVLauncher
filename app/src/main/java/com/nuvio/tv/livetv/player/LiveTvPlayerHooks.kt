@@ -1,6 +1,5 @@
 package com.nuvio.tv.livetv.player
 
-import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.livetv.data.LiveTvPreferences
 import com.nuvio.tv.livetv.data.LiveTvRepository
 import com.nuvio.tv.livetv.model.LiveChannel
@@ -35,7 +34,6 @@ class LiveTvPlayerHooks @Inject constructor(
     private val prefs: LiveTvPreferences,
     private val repository: LiveTvRepository,
     private val channelStore: com.nuvio.tv.livetv.data.LiveTvChannelStore,
-    private val profileManager: ProfileManager,
 ) {
     /** A Live TV screen that can switch to a backup channel and carry on a stalled replay. */
     interface Owner {

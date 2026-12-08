@@ -211,8 +211,6 @@ class LiveTvTimeshift(private val context: Context) {
         }
     }
 
-    private fun open(url: String, headers: Map<String, String>): HttpURLConnection = LiveHttp.open(url, headers, 20_000)
-
     private fun ownsWriter(writer: Job, dir: File): Boolean = synchronized(this) {
         job === writer && session?.dir == dir
     }
@@ -452,7 +450,7 @@ class LiveTvTimeshift(private val context: Context) {
                 withWriter(writer, dir) { recording = false }
                 return
             }
-            if (audio != null) report.add("$label: saving picture and sound separately (sound: ${choice?.audioLanguage ?: "default"})")
+            if (audio != null) report.add("$label: saving picture and sound separately (sound: ${choice.audioLanguage ?: "default"})")
             choice?.let { report.add("$label: saving ${it.streamAttrs.substringBefore(',')}" + if (watching != null) " (the quality being watched)" else "") }
             endPlaylists = {
                 if (audio == null) video.write(local, ended = true)
@@ -480,7 +478,7 @@ class LiveTvTimeshift(private val context: Context) {
                 val refreshed = if (HlsPieces.isMaster(text)) HlsPieces.pick(servedAt, text, audioLanguage, watching) else null
                 if ((refreshed?.audioUrl != null) != (audio != null)) throw IllegalStateException("The portal changed its audio format.")
                 video.url = refreshed?.videoUrl ?: servedAt
-                audio?.url = refreshed?.audioUrl ?: audio?.url.orEmpty()
+                audio?.url = refreshed?.audioUrl ?: audio.url
                 vm = if (refreshed == null) HlsPieces.parseMedia(text) else video.fetch()
                 am = audio?.fetch()
                 if (vm.encrypted || am?.encrypted == true) throw IllegalStateException("Encrypted portal streams cannot be buffered.")
@@ -516,7 +514,7 @@ class LiveTvTimeshift(private val context: Context) {
                     video.deleteDropped()
                     if (!masterWritten) {
                         checkWriter(writer, dir)
-                        HlsPieces.writeMaster(local, choice!!, videoFile.name, audioFile.name)
+                        HlsPieces.writeMaster(local, choice, videoFile.name, audioFile.name)
                         masterWritten = true
                     }
                 }
@@ -576,9 +574,6 @@ class LiveTvTimeshift(private val context: Context) {
             if (owner) endPlaylists?.let { end -> runCatching { end() } }
         }
     }
-
-    private fun fetchText(url: String, headers: Map<String, String>): String =
-        open(url, headers).inputStream.use { it.readBytes().toString(Charsets.UTF_8) }
 
     /**
      * Plays a file that's still being written (the TS recording): at the end of what's written

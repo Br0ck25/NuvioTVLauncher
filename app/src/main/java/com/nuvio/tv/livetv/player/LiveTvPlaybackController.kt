@@ -1981,11 +1981,6 @@ class LiveTvPlaybackController @Inject constructor(
         }
     }
 
-    fun seekBy(ms: Long) {
-        val p = _player ?: return
-        p.seekTo((p.currentPosition + ms).coerceAtLeast(0))
-    }
-
     /** Captions are showing (a text track is selected and text isn't switched off). */
     fun captionsOn(): Boolean {
         val p = _player ?: return false
@@ -2324,7 +2319,7 @@ class LiveTvPlaybackController @Inject constructor(
                 val base = super.getCodecAdapterFactory()
                 if (!com.nuvio.tv.livetv.multiview.MultiviewVideoWindows.isAmlogic) return base
                 return androidx.media3.exoplayer.mediacodec.MediaCodecAdapter.Factory { configuration ->
-                    configuration.mediaFormat?.let { LiveH264Cadence.apply(it) }
+                    LiveH264Cadence.apply(configuration.mediaFormat)
                     base.createAdapter(configuration)
                 }
             }

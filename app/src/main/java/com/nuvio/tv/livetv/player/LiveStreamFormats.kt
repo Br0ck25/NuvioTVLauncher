@@ -38,7 +38,7 @@ internal object LiveStreamFormats {
         if (error.errorCode == PlaybackException.ERROR_CODE_PARSING_MANIFEST_MALFORMED) return true
         var c: Throwable? = error
         while (c != null) {
-            if (c is androidx.media3.common.ParserException && c.message?.contains("malformed", true) == true) return true
+            if (c is androidx.media3.common.ParserException && c.message.contains("malformed", true)) return true
             c = c.cause
         }
         return false
@@ -48,7 +48,7 @@ internal object LiveStreamFormats {
         var c: Throwable? = error
         while (c != null) {
             if (c is androidx.media3.exoplayer.source.UnrecognizedInputFormatException) return true
-            if (c is androidx.media3.common.ParserException && c.message?.contains("ontainer", true) == true) return true
+            if (c is androidx.media3.common.ParserException && c.message.contains("ontainer", true)) return true
             c = c.cause
         }
         return error.errorCode == PlaybackException.ERROR_CODE_PARSING_CONTAINER_UNSUPPORTED

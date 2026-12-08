@@ -232,7 +232,9 @@ that made unused, build, test, tick.
 - [x] `youtube` (9k, 29): 1 unused value (a narrow-TV header flag whose use is gone), 2 parameters (a
       profile loader's `context`, never read; the player panel's `onScrollFractionChange`, never called: the
       fraction is set when the panel opens and closes), 2 redundant null checks. R8's list had nothing else.
-- [ ] `livetv/player`, `livetv/multiview` (12k, 43)
+- [x] `livetv/player`, `livetv/multiview` (12k, 43): 3 functions nothing calls, none at the merge either (a
+      timeshift text fetch and its connection helper, a relative seek the player's own seeking replaced), 1
+      injected `ProfileManager` never read, 8 redundant null checks. Left: multiview pane show times (see below).
 - [ ] `data/mediaserver` (7k, 31)
 - [ ] `livetv/calendar`, `livetv/home` (12k, 40)
 - [ ] `core/server` (6k, 15)
@@ -450,6 +452,11 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       `SmbClient.downloadTree` and `sizeOfTree` copy a recording folder down from the share. Wire them up, or
       remove them.
 
+- [ ] Multiview pane show times: `MultiviewPane` takes `now` and `use24h` (the screen passes its minute clock
+      and the 24-hour setting, "for the panes' on now and progress"), and `multiviewShowTimes` formats a show's
+      times, but the pane's label shows only the title and nothing calls `multiviewShowTimes` (nor at the
+      merge). Wire the times and progress into the pane label, or remove them.
+
 - [ ] Folder scroll-to-top: `FolderDetailScreen` scrolls to the top when `FolderDetailViewModel.scrollToTopTrigger`
       changes, but nothing calls `scrollToTop()` (nor at the merge). Wire it (for example to Back), or remove both.
 
@@ -491,7 +498,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | `youtube` pass | this commit |
+| 2026-12-08 | 4 | `livetv/player`, `livetv/multiview` pass | this commit |
+| 2026-12-08 | 4 | `youtube` pass | ed5bb31 |
 | 2026-12-08 | 4 | `livetv/record`, `livetv/crash` pass | 9dc52e7 |
 | 2026-12-08 | 4 | `ui/screens/collection` pass | 6d8d4e1 |
 | 2026-12-08 | 4 | `core/player` pass | f016e33 |
