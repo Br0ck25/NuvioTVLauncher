@@ -388,7 +388,6 @@ fun PlayerScreen(
     val youtubeActionsFocusRequester = remember { FocusRequester() }
     val episodesFocusRequester = remember { FocusRequester() }
     val chaptersFocusRequester = remember { FocusRequester() }
-    val streamsFocusRequester = remember { FocusRequester() }
     val sourceStreamsFocusRequester = remember { FocusRequester() }
     val skipIntroFocusRequester = remember { FocusRequester() }
     val streamInfoFocusRequester = remember { FocusRequester() }
@@ -1850,7 +1849,6 @@ fun PlayerScreen(
                 }
                 viewModel.onEvent(PlayerEvent.OnSkipIntro)
             },
-            onDismiss = { viewModel.onEvent(PlayerEvent.OnDismissSkipIntro) },
             onVisibilityChanged = { skipButtonActuallyVisible = it },
             onFocused = { viewModel.scheduleHideControls() },
             focusRequester = skipIntroFocusRequester,
@@ -1993,9 +1991,6 @@ fun PlayerScreen(
                 },
                 onPlayPause = { viewModel.onEvent(PlayerEvent.OnPlayPause) },
                 onPlayNextEpisode = { viewModel.onEvent(PlayerEvent.OnPlayNextEpisode) },
-                onSeekForward = { viewModel.onEvent(PlayerEvent.OnSeekForward) },
-                onSeekBackward = { viewModel.onEvent(PlayerEvent.OnSeekBackward) },
-                onSeekTo = { viewModel.onEvent(PlayerEvent.OnSeekTo(it)) },
                 onShowChaptersPanel = { viewModel.onEvent(PlayerEvent.OnShowChaptersPanel) },
                 onShowEpisodesPanel = { viewModel.onEvent(PlayerEvent.OnShowEpisodesPanel) },
                 onShowSourcesPanel = { viewModel.onEvent(PlayerEvent.OnShowSourcesPanel) },
@@ -2082,8 +2077,6 @@ fun PlayerScreen(
                     viewModel.onUserInteraction()
                 },
                 onHideControls = { viewModel.hideControls() },
-                onBack = { exitPlayer() },
-                skipButtonVisible = skipButtonActuallyVisible
             )
         }
 
@@ -2279,7 +2272,6 @@ fun PlayerScreen(
                 EpisodesSidePanel(
                     uiState = uiState,
                     episodesFocusRequester = episodesFocusRequester,
-                    streamsFocusRequester = streamsFocusRequester,
                     onClose = { viewModel.onEvent(PlayerEvent.OnDismissEpisodesPanel) },
                     onBackToEpisodes = { viewModel.onEvent(PlayerEvent.OnBackFromEpisodeStreams) },
                     onReloadEpisodeStreams = { viewModel.onEvent(PlayerEvent.OnReloadEpisodeStreams) },
@@ -3284,9 +3276,6 @@ private fun PlayerControlsOverlay(
     progressBarUpFocusRequester: FocusRequester? = null,
     onPlayPause: () -> Unit,
     onPlayNextEpisode: () -> Unit,
-    onSeekForward: () -> Unit,
-    onSeekBackward: () -> Unit,
-    onSeekTo: (Long) -> Unit,
     onShowChaptersPanel: () -> Unit,
     onShowEpisodesPanel: () -> Unit,
     onShowSourcesPanel: () -> Unit,
@@ -3334,9 +3323,7 @@ private fun PlayerControlsOverlay(
     onMarkCurrentLinkNotWorking: () -> Unit = {},
     onResetHideTimer: () -> Unit,
     onHideControls: () -> Unit,
-    onBack: () -> Unit,
     reportCodeVisible: Boolean,
-    skipButtonVisible: Boolean = false,
     subtitleReportingActive: Boolean = true,
     onSubtitleClearanceChanged: (Float) -> Unit = {},
     onSubtitleTitleBoundsChanged: (Float, Float) -> Unit = { _, _ -> }
@@ -5491,76 +5478,6 @@ private fun SpeedSelectionDialog(
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun MoreActionsDialog(
-    onPlaybackSpeed: () -> Unit,
-    onToggleAspectRatio: () -> Unit,
-    onOpenInExternalPlayer: () -> Unit,
-    onDismiss: () -> Unit
-) {
-    Dialog(onDismissRequest = onDismiss) {
-        Box(
-            modifier = Modifier
-                .width(360.dp)
-                .clip(RoundedCornerShape(NuvioTheme.radii.xl))
-                .background(NuvioTheme.colors.BackgroundElevated)
-        ) {
-            Column(
-                modifier = Modifier.padding(NuvioTheme.spacing.xl),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                Text(
-                    text = stringResource(R.string.player_more_actions_title),
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = NuvioTheme.colors.TextPrimary,
-                    modifier = Modifier.padding(bottom = NuvioTheme.spacing.sm)
-                )
-
-                MoreActionItem(
-                    text = stringResource(R.string.player_more_speed),
-                    onClick = onPlaybackSpeed
-                )
-                MoreActionItem(
-                    text = stringResource(R.string.player_more_aspect_ratio),
-                    onClick = onToggleAspectRatio
-                )
-                MoreActionItem(
-                    text = stringResource(R.string.player_more_open_external),
-                    onClick = onOpenInExternalPlayer
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun MoreActionItem(
-    text: String,
-    onClick: () -> Unit
-) {
-    var isFocused by remember { mutableStateOf(false) }
-
-    Card(
-        onClick = onClick,
-        modifier = Modifier
-            .mobileTap(onClick = onClick) // A finger tap in the mobile view
-            .fillMaxWidth()
-            .onFocusChanged { isFocused = it.isFocused },
-        colors = CardDefaults.colors(
-            containerColor = NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.FocusBackground
-        ),
-        shape = CardDefaults.shape(shape = RoundedCornerShape(10.dp))
-    ) {
-        Text(
-            text = text,
-            style = MaterialTheme.typography.bodyLarge,
-            color = NuvioTheme.colors.TextPrimary,
-            modifier = Modifier.padding(horizontal = NuvioTheme.spacing.lg, vertical = 14.dp)
-        )
     }
 }
 

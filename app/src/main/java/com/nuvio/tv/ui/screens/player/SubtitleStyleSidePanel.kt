@@ -69,10 +69,7 @@ import com.nuvio.tv.data.local.SubtitleStyleSettings
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 
-private val StyleCardWidth = 180.dp
 private val StyleCardHeight = 92.dp
-private val StyleCardGap = NuvioTheme.spacing.md
-private val StyleGridWidth = (StyleCardWidth * 3) + (StyleCardGap * 2)
 
 @Composable
 internal fun SubtitleStyleSidePanel(
@@ -83,11 +80,6 @@ internal fun SubtitleStyleSidePanel(
     isEditingHdrStyle: Boolean = false
 ) {
     val firstItemFocusRequester = remember { FocusRequester() }
-    val dispatchStyleEvent: (PlayerEvent) -> Unit = { event ->
-        if (!isStyleDisabledByLibass) {
-            onEvent(event)
-        }
-    }
     val contentModifier = if (isStyleDisabledByLibass) Modifier.alpha(0.35f) else Modifier
 
     LaunchedEffect(Unit) {

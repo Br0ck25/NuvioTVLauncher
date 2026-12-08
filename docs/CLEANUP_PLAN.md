@@ -381,7 +381,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | 702 `Fork:` and `Launcher:` comment markers removed | this commit |
+| 2026-12-08 | 4 | `ui/screens/player`: unused code removed (detekt, R8 hints) | this commit |
+| 2026-12-08 | 4 | 702 `Fork:` and `Launcher:` comment markers removed | `74adf3b` |
 | 2026-12-08 | 4 | detekt run; 805 unused imports removed | `09e1145` |
 | 2026-12-08 | 4 | `LauncherNuvioFixes.kt` split into the code it fixes | `aee2e17` |
 | 2026-12-08 | 4 | 1,450 unused strings and plurals (every language), 13 unused images and icons | `702d7c1` |

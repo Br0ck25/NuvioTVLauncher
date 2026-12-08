@@ -271,7 +271,6 @@ object NuvioExoPlayerPerformanceHelper {
      * or a standard ExoPlayer [DefaultLoadControl] when disabled.
      */
     fun buildLoadControl(
-        context: Context? = null,
         chunkOverheadMb: Int = 0,
         bufferForPlaybackMsOverride: Int? = null,
     ): DefaultLoadControl {

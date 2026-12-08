@@ -375,8 +375,7 @@ internal fun StreamSourcesSidePanel(
                         },
                         onFocusIndexChanged = { index ->
                             if (index != 1) userMovedFromFirstResult = true
-                        },
-                        debugTag = "SourcesSidePanel"
+                        }
                     )
                 }
             }

@@ -220,13 +220,11 @@ internal class DolbyVisionMatroskaTransformer(
     private fun convertRpuNal(nal: ByteArray, primaryMode: Int): ByteArray? {
         val outLen = DoviBridge.convertDv7RpuToDv81NonAllocating(nal, 0, nal.size, primaryMode)
         if (outLen > 0) {
-            DolbyVisionConversionStats.recordConversionMode(primaryMode)
             return DoviBridge.rpuOutBuffer.copyOfRange(0, outLen)
         }
         if (config.allowMode2Fallback && primaryMode == 2) {
             val fallbackLen = DoviBridge.convertDv7RpuToDv81NonAllocating(nal, 0, nal.size, 1)
             if (fallbackLen > 0) {
-                DolbyVisionConversionStats.recordConversionMode(1)
                 return DoviBridge.rpuOutBuffer.copyOfRange(0, fallbackLen)
             }
         }

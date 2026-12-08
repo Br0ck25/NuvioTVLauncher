@@ -735,9 +735,6 @@ internal object AutomaticSubtitleSync {
                     activePairJobs[jobId] = async(autoSyncDispatcher) {
                         val representative = hypothesis.family.representative
                         val evaluation = evaluatePair(
-                            label =
-                                "PAIR[${representative.index}/$referenceKey]",
-                            url = representative.candidate.url,
                             target = representative.loaded.cues,
                             rankedReference = hypothesis.rankedReference,
                             referenceActivityCache = referenceActivityCache,
@@ -821,9 +818,6 @@ internal object AutomaticSubtitleSync {
                         val evidence = preflightResult.evidenceByReferenceKey[referenceKey]
                         val isPreflightChampion = preflight?.referenceKey == referenceKey
                         val evaluation = evaluatePair(
-                            label =
-                                "FORCED PAIR[${family.representative.index}/$referenceKey]",
-                            url = family.representative.candidate.url,
                             target = target,
                             rankedReference = ranked,
                             referenceActivityCache = referenceActivityCache,
@@ -1127,8 +1121,6 @@ internal object AutomaticSubtitleSync {
     }
 
     private suspend fun evaluatePair(
-        label: String,
-        url: String,
         target: List<SubtitleSyncCue>,
         rankedReference: RankedReferenceCandidate,
         referenceActivityCache: MutableMap<String, AutoSyncTimelineRetimer.PreparedActivity?>,
@@ -1903,8 +1895,6 @@ internal object AutomaticSubtitleSync {
         headers.entries
             .sortedBy { it.key.lowercase() }
             .map { (key, value) -> key.lowercase() to value }
-
-    private fun fmt(value: Double): String = "%.4f".format(value)
 
     private data class ParsedSubtitleCacheKey(
         val url: String,

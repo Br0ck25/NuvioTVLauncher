@@ -1408,7 +1408,6 @@ internal fun PlayerRuntimeController.loadStreamsForEpisode(
 
         val targetChanged = requestKey != episodeStreamsCacheRequestKey
         episodeStreamsCacheRequestKey = requestKey
-        val previousAddonFilter = _uiState.value.episodeSelectedAddonFilter
         _uiState.update {
             it.copy(
                 showEpisodeStreams = autoPlaySettings == null,
@@ -1875,7 +1874,7 @@ internal fun PlayerRuntimeController.switchToEpisodeStream(
     lastActiveSkipType = null
     autoSkippedIntervalKeys.clear()
 
-    fetchParentalGuide(contentId, contentType, currentSeason, currentEpisode)
+    fetchParentalGuide(contentId, contentType)
     fetchSkipIntervals(contentId, currentSeason, currentEpisode)
 
     queuePlaybackRawEventLine(
@@ -1998,7 +1997,7 @@ private fun PlayerRuntimeController.switchToEpisodeStreamCommon(
     lastActiveSkipType = null
     autoSkippedIntervalKeys.clear()
 
-    fetchParentalGuide(contentId, contentType, currentSeason, currentEpisode)
+    fetchParentalGuide(contentId, contentType)
     fetchSkipIntervals(contentId, currentSeason, currentEpisode)
 }
 

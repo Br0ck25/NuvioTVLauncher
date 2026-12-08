@@ -524,7 +524,7 @@ internal fun PlayerRuntimeController.observeSubtitleSettings() {
             // Fetch parental guide on first settings emission (after we know
             // whether the feature is enabled). Subsequent emissions skip this.
             if (settings.parentalGuideEnabled && _uiState.value.parentalWarnings.isEmpty()) {
-                fetchParentalGuide(contentId, contentType, currentSeason, currentEpisode)
+                fetchParentalGuide(contentId, contentType)
             }
 
             if (!skipIntroEnabled) {
@@ -865,9 +865,6 @@ internal fun PlayerRuntimeController.cancelStallWatchdog() {
     stallWatchdogJob?.cancel()
     stallWatchdogJob = null
 }
-
-/** Tiny skip past the buffered edge to force Media3 to cancel the in-flight Range request. */
-private val STALL_WATCHDOG_SKIP_PAST_BUFFERED_MS = PlayerStallWatchdogPolicy.SKIP_PAST_BUFFERED_MS
 
 /** Re-seeks past the buffered edge when bufferedPosition stops advancing during buffering. */
 internal fun PlayerRuntimeController.maybeScheduleStallWatchdog() {

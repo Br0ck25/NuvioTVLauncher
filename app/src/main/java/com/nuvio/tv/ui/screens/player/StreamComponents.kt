@@ -297,8 +297,7 @@ internal fun AddonFilterChips(
     externalOrderedNames: List<String>? = null,
     onUpKey: (() -> Unit)? = null,
     onFocusIndexChanged: (Int) -> Unit = {},
-    chipListState: LazyListState = rememberLazyListState(),
-    debugTag: String = "AddonFilterChips"
+    chipListState: LazyListState = rememberLazyListState()
 ) {
     val isRtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
     val chipMap = sourceChips.associateBy { it.name }

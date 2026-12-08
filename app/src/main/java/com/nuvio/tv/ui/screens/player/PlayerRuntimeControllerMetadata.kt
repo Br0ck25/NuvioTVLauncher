@@ -557,7 +557,7 @@ internal fun PlayerRuntimeController.tryShowParentalGuide() {
     }
 }
 
-internal fun PlayerRuntimeController.fetchParentalGuide(id: String?, type: String?, season: Int?, episode: Int?) {
+internal fun PlayerRuntimeController.fetchParentalGuide(id: String?, type: String?) {
     if (!parentalGuideEnabled) return
     if (id.isNullOrBlank()) return
 

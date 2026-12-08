@@ -458,49 +458,6 @@ internal class PlayerMediaSourceFactory(private val context: Context) {
             "Mozilla/5.0 (Linux; Android 13; Android TV) AppleWebKit/537.36 " +
                 "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 
-        private const val MIME_PROBE_CACHE_SIZE = 64
-
-        data class StreamProbeInfo(
-            val contentLength: Long,
-            val acceptsRanges: Boolean
-        )
-
-        private val probeInfoCache = object : LinkedHashMap<String, StreamProbeInfo>(MIME_PROBE_CACHE_SIZE, 0.75f, true) {
-            override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, StreamProbeInfo>?): Boolean {
-                return size > MIME_PROBE_CACHE_SIZE
-            }
-        }
-
-        @JvmStatic
-        fun getProbeInfo(url: String, headers: Map<String, String>): StreamProbeInfo? {
-            val sanitizedHeaders = sanitizeHeaders(headers)
-            val cacheKey = buildMimeProbeCacheKey(url, sanitizedHeaders)
-            return synchronized(probeInfoCache) {
-                probeInfoCache[cacheKey]
-            }
-        }
-
-        private fun cacheProbeInfo(url: String, headers: Map<String, String>, contentLength: Long, acceptsRanges: Boolean) {
-            val sanitizedHeaders = sanitizeHeaders(headers)
-            val cacheKey = buildMimeProbeCacheKey(url, sanitizedHeaders)
-            synchronized(probeInfoCache) {
-                probeInfoCache[cacheKey] = StreamProbeInfo(contentLength, acceptsRanges)
-            }
-        }
-
-        private fun buildMimeProbeCacheKey(url: String, headers: Map<String, String>): String {
-            if (headers.isEmpty()) return url
-            return buildString {
-                append(url)
-                headers.toSortedMap(String.CASE_INSENSITIVE_ORDER).forEach { (key, value) ->
-                    append('|')
-                    append(key)
-                    append('=')
-                    append(value)
-                }
-            }
-        }
-
         data class NormalizedPlaybackRequest(
             val url: String,
             val headers: Map<String, String>
@@ -931,7 +888,6 @@ internal class PlayerMediaSourceFactory(private val context: Context) {
 
         suspend fun probeMimeType(
             url: String,
-            headers: Map<String, String>,
             filename: String? = null,
             responseHeaders: Map<String, String>? = null
         ): String? {

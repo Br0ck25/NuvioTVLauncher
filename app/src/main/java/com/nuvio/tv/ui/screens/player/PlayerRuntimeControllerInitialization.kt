@@ -88,7 +88,6 @@ import androidx.media3.common.Tracks
 
 
 private const val MPV_AFR_SETTLE_DELAY_MS = 2_000L
-private const val AUDIO_DELAY_REFRESH_DEBOUNCE_MS = 120L
 private const val PLAYER_RELEASE_TIMEOUT_MS = 3000L
 private const val PLAYER_REBUILD_SETTLE_DELAY_MS = 120L
 private const val ADAPTIVE_QUALITY_INCREASE_MIN_DURATION_MS = 2_000
@@ -100,10 +99,7 @@ internal data class StartupSubtitlePreparation(
     val fetchCompleted: Boolean
 )
 
-private suspend fun PlayerRuntimeController.resolveCurrentStreamMimeType(
-    url: String,
-    headers: Map<String, String>
-) {
+private suspend fun PlayerRuntimeController.resolveCurrentStreamMimeType(url: String) {
     currentStreamMimeType?.let { resolvedMimeType ->
         Log.d(
             PlayerRuntimeController.TAG,
@@ -113,7 +109,6 @@ private suspend fun PlayerRuntimeController.resolveCurrentStreamMimeType(
     }
     currentStreamMimeType = PlayerMediaSourceFactory.probeMimeType(
         url = url,
-        headers = headers,
         filename = currentFilename,
         responseHeaders = currentStreamResponseHeaders
     )
@@ -238,7 +233,6 @@ internal fun PlayerRuntimeController.initializePlayer(
                 shouldEnforceAutoplayOnFirstReady = false
             }
             val applyPcmFallbackOnStartup = pendingAudioPcmFallbackRebuild
-            val applyDv7FallbackOnStartup = forceDv7ToHevc
             if (!applyPcmFallbackOnStartup) {
                 hasTriedAudioPcmFallback = false
             }
@@ -363,10 +357,7 @@ internal fun PlayerRuntimeController.initializePlayer(
                 message = context.getString(R.string.player_loading_detecting_format)
             )
 
-            resolveCurrentStreamMimeType(
-                url = url,
-                headers = headers
-            )
+            resolveCurrentStreamMimeType(url = url)
 
             val afrJob = async {
                 // Native preflight readers cannot enforce the provider's per-hop credentials.
@@ -651,7 +642,6 @@ internal fun PlayerRuntimeController.initializePlayer(
                     "BUFFER_GATE: engine=exo-native-perf master=on parallelOverheadMb=$parallelOverheadMb; NuvioExoPlayerPerformanceHelper.buildLoadControl host=${diagnosticHost}"
                 )
                 NuvioExoPlayerPerformanceHelper.buildLoadControl(
-                    context,
                     parallelOverheadMb,
                     bufferForPlaybackMsOverride = if (youtubeVod) {
                         com.nuvio.tv.youtube.OneTubeStartupBufferPolicy.initialBufferMs(
@@ -2931,15 +2921,6 @@ private fun createDolbyVisionFallbackCodecSelector(
     return MediaCodecSelector.DEFAULT
 }
 
-private fun describeExtensionRendererMode(mode: Int): String {
-    return when (mode) {
-        DefaultRenderersFactory.EXTENSION_RENDERER_MODE_OFF -> "off"
-        DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON -> "on"
-        DefaultRenderersFactory.EXTENSION_RENDERER_MODE_PREFER -> "prefer"
-        else -> mode.toString()
-    }
-}
-
 private fun DefaultRenderersFactory.applyMapDv7ToHevcIfSupported(enabled: Boolean): DefaultRenderersFactory {
     return runCatching {
         val method = javaClass.getMethod("setMapDV7ToHevc", Boolean::class.javaPrimitiveType)
@@ -3021,8 +3002,6 @@ private fun PlayerRuntimeController.recordFirstFrameDiagnostics(
     val signalingRewrites = DolbyVisionConversionStats.getCodecStringRewriteCount()
     val sourceProfile = DolbyVisionConversionStats.getLastSourceProfile()
         ?: parseDvProfileFromCodecString(currentVideoTrackCodecs)
-    val conversionMode = DolbyVisionConversionStats.getLastSelectedConversionMode()
-    val conversionAttempted = hasAttemptedDv7ToDv81ForCurrentPlayback || conversionCalls > 0 || signalingRewrites > 0
     if (pendingSeekTelemetryAwaitingFirstFrame && pendingSeekTelemetryRequestedAtMs > 0L) {
         pendingSeekTelemetryRequestedAtMs = 0L
         pendingSeekTelemetryTargetMs = -1L

@@ -97,7 +97,6 @@ import com.nuvio.tv.R
 internal fun EpisodesSidePanel(
     uiState: PlayerUiState,
     episodesFocusRequester: FocusRequester,
-    streamsFocusRequester: FocusRequester,
     onClose: () -> Unit,
     onBackToEpisodes: () -> Unit,
     onReloadEpisodeStreams: () -> Unit,
@@ -382,8 +381,7 @@ private fun EpisodeStreamsView(
                 chipListState = chipListState,
                 onUpKey = {
                     try { backButtonFocusRequester.requestFocus() } catch (_: Exception) {}
-                },
-                debugTag = "EpisodeSidePanel"
+                }
             )
         }
     }
