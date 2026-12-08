@@ -49,10 +49,8 @@ object SupporterThemeColors {
         backgroundCard = Color(0xFF262116),
         surface = Color(0xFF211D16),
         surfaceVariant = Color(0xFF302A1D),
-        panel = Color(0xFF1D1A14),
         field = Color(0xFF292318),
-        menu = Color(0xFF211D16),
-        modal = Color(0xFF1D1A14)
+        menu = Color(0xFF211D16)
     )
 
     val Jade = ThemeColorPalette(
@@ -69,10 +67,8 @@ object SupporterThemeColors {
         backgroundCard = Color(0xFF16251D),
         surface = Color(0xFF17221C),
         surfaceVariant = Color(0xFF203128),
-        panel = Color(0xFF141D18),
         field = Color(0xFF1B2A22),
-        menu = Color(0xFF17221C),
-        modal = Color(0xFF141D18)
+        menu = Color(0xFF17221C)
     )
 
     val RoseGold = ThemeColorPalette(
@@ -88,10 +84,8 @@ object SupporterThemeColors {
         backgroundCard = Color(0xFF281A24),
         surface = Color(0xFF241921),
         surfaceVariant = Color(0xFF34242F),
-        panel = Color(0xFF1F161D),
         field = Color(0xFF2C1E28),
-        menu = Color(0xFF241921),
-        modal = Color(0xFF1F161D)
+        menu = Color(0xFF241921)
     )
 
     val ArcticBlue = ThemeColorPalette(
@@ -106,10 +100,8 @@ object SupporterThemeColors {
         backgroundCard = Color(0xFF161E2A),
         surface = Color(0xFF171F2C),
         surfaceVariant = Color(0xFF202B3B),
-        panel = Color(0xFF141A24),
         field = Color(0xFF1B2533),
-        menu = Color(0xFF171F2C),
-        modal = Color(0xFF141A24)
+        menu = Color(0xFF171F2C)
     )
 
     val Graphite = ThemeColorPalette(
@@ -125,9 +117,7 @@ object SupporterThemeColors {
         backgroundCard = Color(0xFF20242A),
         surface = Color(0xFF1C1F23),
         surfaceVariant = Color(0xFF292E35),
-        panel = Color(0xFF17191D),
         field = Color(0xFF24282E),
-        menu = Color(0xFF1C1F23),
-        modal = Color(0xFF17191D)
+        menu = Color(0xFF1C1F23)
     )
 }

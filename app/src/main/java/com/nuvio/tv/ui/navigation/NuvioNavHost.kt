@@ -493,16 +493,6 @@ private fun PlaybackNavHost(
                 }
             }
 
-            // A YouTube card resumes in Nuvio's player, resolving the stream first.
-            val youtubeExtractor = androidx.compose.runtime.remember(context) {
-                runCatching {
-                    dagger.hilt.android.EntryPointAccessors.fromApplication(
-                        context.applicationContext,
-                        com.nuvio.tv.youtube.YouTubePlaybackEntryPoint::class.java
-                    ).youTubeExtractor()
-                }.getOrNull()
-            }
-            val youtubePlayScope = androidx.compose.runtime.rememberCoroutineScope()
             // Continue Watching plays a OneTube video the same way the OneTube page does: the same lookup and
             // the same player route, so the controls match and the saved position is used.
             val youtubePlayVm: com.nuvio.tv.youtube.YouTubeViewModel = androidx.hilt.navigation.compose.hiltViewModel()

@@ -18,11 +18,8 @@ data class ThemeColorPalette(
     val backgroundCard: Color = NuvioPrimitives.neutral825,
     val surface: Color = NuvioPrimitives.neutral875,
     val surfaceVariant: Color = NuvioPrimitives.neutral800,
-    val panel: Color = NuvioPrimitives.neutral900,
-    val overlay: Color = Color(0xD9000000),
     val field: Color = NuvioPrimitives.neutral850,
     val menu: Color = NuvioPrimitives.neutral875,
-    val modal: Color = NuvioPrimitives.neutral900,
     val playerOverlay: Color = Color(0xCC000000)
 )
 

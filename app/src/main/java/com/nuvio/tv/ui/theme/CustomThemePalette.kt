@@ -26,9 +26,7 @@ fun CustomThemeColors.toColorPalette(): ThemeColorPalette {
         backgroundCard = surface(0xFF20242A, 0.06f),
         surface = surface(0xFF1C1F23, 0.05f),
         surfaceVariant = surface(0xFF292E35, 0.06f),
-        panel = surface(0xFF17191D, 0.045f),
         field = surface(0xFF24282E, 0.055f),
-        menu = surface(0xFF1C1F23, 0.05f),
-        modal = surface(0xFF17191D, 0.045f)
+        menu = surface(0xFF1C1F23, 0.05f)
     )
 }

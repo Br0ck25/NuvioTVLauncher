@@ -3141,7 +3141,6 @@ private fun CollapsedSidebarPill(
     val bgElevated = colors.BackgroundElevated
     val bgCard = colors.BackgroundCard
     val borderBase = colors.Border
-    val mediaColors = colors.media
     val pillBackgroundBrush = remember(blurEnabled) {
         val alpha = if (blurEnabled) 0.65f else 0.96f
         Brush.verticalGradient(listOf(

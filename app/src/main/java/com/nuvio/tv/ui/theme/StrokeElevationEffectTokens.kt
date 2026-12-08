@@ -17,16 +17,6 @@ data class NuvioStrokeTokens(
 )
 
 @Immutable
-data class NuvioElevationTokens(
-    val none: Dp,
-    val card: Dp,
-    val focused: Dp,
-    val menu: Dp,
-    val dialog: Dp,
-    val overlay: Dp
-)
-
-@Immutable
 data class NuvioEffectTokens(
     val blurSoft: Dp,
     val blurPanel: Dp,
@@ -52,17 +42,6 @@ object NuvioStrokes {
         heavy = 3.dp,
         progress = 4.dp,
         divider = 1.dp
-    )
-}
-
-object NuvioElevations {
-    val tokens = NuvioElevationTokens(
-        none = 0.dp,
-        card = 2.dp,
-        focused = 8.dp,
-        menu = 8.dp,
-        dialog = 12.dp,
-        overlay = 16.dp
     )
 }
 

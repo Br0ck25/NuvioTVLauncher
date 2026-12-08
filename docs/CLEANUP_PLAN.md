@@ -278,7 +278,12 @@ that made unused, build, test, tick.
       2 list-channel listeners nobody sets (the channel and programme flows replaced them) and a "what is on now"
       lookup nothing calls, 2 unused sync messages, 1 unused result, 5 redundant null checks or branches. Left:
       parental login and adult locks, and two list-channel pieces (see below).
-- [ ] `ui/navigation`, `ui/theme`, `ui/util`, `ui/scale`, `ui/membership`, `ui/screens/cast`, `ui/screens/ambient` (8k, 54)
+- [x] `ui/navigation`, `ui/theme`, `ui/util`, `ui/scale`, `ui/membership`, `ui/screens/cast`, `ui/screens/ambient` (8k, 54):
+      theme tokens nothing reads: the elevation and media token sets, seven colour groups (surfaces, focus,
+      selection, media, status, disabled, source) and their contrast pairs, 19 colour-scheme fields only they used,
+      the palette's panel, overlay and modal slots that fed them, and the `NuvioColors` accessor (its last reader was
+      Nuvio One's Discover screen), and a `MainActivity` local that read the media group and was never used. 2 unused
+      values in `NuvioNavHost` the YouTube view model replaced. Left: the sync-code screens (see below).
 - [ ] `domain` (4k, 65)
 - [ ] `core/di`, `core/network`, `core/image`, `core/diagnostics`, `core/util` and the other small `core/*` packages (6k, 70)
 - [ ] Root files: `MainActivity.kt`, `NuvioApplication.kt`, `ModernSidebarBlurPanel.kt` (4k, 5)
@@ -427,8 +432,6 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 - [ ] `SettingsCatalogTest` (1): doesn't expect the Curio settings category Nuvio One added in beta.5.1.
 - [ ] `LiveTvImportProgressPreferencesTest` (3), `MdbListLibraryServiceTest` (2), `RecordingNameTest` (1), `TraktAuthServiceTest` (2).
 - [ ] `LiveTvPlaylistStreamingTest` (2): "disabled or unmarked stray filtering" fails everywhere; "a malformed header value" passes on its own but fails after it in the same class, so the tests share state. Run with all of `com.nuvio.tv.livetv.*`, "streaming preserves whole-playlist stray decisions" fails too, and passes alone. `StalkerMimeProbeTest` ("a server ignoring Range…") failed once in that run too and passes alone: timing under load.
-- [ ] `StalkerMimeProbeTest` (1): "a server ignoring Range cannot make the probe consume its complete stream"
-      failed once in a package run, then passed alone and on two reruns. Timing-sensitive under load.
 - [ ] Robolectric tests (`BadStreamLinksAutoPlayTest`, `PlaybackLinkCheckTest`, `PlaybackImageCacheTest`) need its Android jars from Maven Central; on a throttled machine they fail before running. Cache them in CI.
 
 **Build** (for Step 8):
@@ -519,6 +522,10 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       are always on; and nothing calls `takePendingTorrentChannel` or `clearPendingTorrentChannel`, so the channel a
       torrent was started for is recorded but never read. Add the switch and wire the hand-off, or remove them.
 
+- [ ] Sync-code screens: `SyncCodeGenerateScreen` and `SyncCodeClaimScreen` (with `AccountViewModel`'s
+      `generateSyncCode`, `getSyncCode` and `claimSyncCode`) are complete, and `Screen` declares their routes, but no
+      route is registered and nothing opens them (nor at the merge). Wire them into Account, or remove them.
+
 - [ ] Folder scroll-to-top: `FolderDetailScreen` scrolls to the top when `FolderDetailViewModel.scrollToTopTrigger`
       changes, but nothing calls `scrollToTop()` (nor at the merge). Wire it (for example to Back), or remove both.
 
@@ -560,7 +567,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | `livetv/sync`, `thumbs`, `lists`, `stalker`, `nuvio/stalker` and small `livetv/*` pass | this commit |
+| 2026-12-08 | 4 | `ui/navigation`, `theme`, `util`, `scale`, `membership`, `ui/screens/cast`, `ambient` pass | this commit |
+| 2026-12-08 | 4 | `livetv/sync`, `thumbs`, `lists`, `stalker`, `nuvio/stalker` and small `livetv/*` pass | a29343c |
 | 2026-12-08 | 4 | `core/tmdb`, `ui/screens/tmdb`, `core/trakt`, `core/tracking` pass | aa8c609 |
 | 2026-12-08 | 4 | `core/debrid`, `cloud`, `torrent`, `downloads`, `ui/screens/downloads` pass | 358e147 |
 | 2026-12-08 | 4 | `ui/screens/curio`, `core/curio`, `core/recommendations` pass | ebcc52c |

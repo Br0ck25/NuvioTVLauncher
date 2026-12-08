@@ -153,9 +153,6 @@ object NuvioTheme {
     val strokes: NuvioStrokeTokens
         get() = NuvioStrokes.tokens
 
-    val elevations: NuvioElevationTokens
-        get() = NuvioElevations.tokens
-
     val effects: NuvioEffectTokens
         get() = NuvioEffects.tokens
 
@@ -172,9 +169,6 @@ object NuvioTheme {
 
     val layout: NuvioLayoutTokens
         get() = NuvioLayout.tokens
-
-    val media: NuvioMediaTokens
-        get() = NuvioMedia.tokens
 
     val components: NuvioComponentTokens
         get() = NuvioComponents.tokens
