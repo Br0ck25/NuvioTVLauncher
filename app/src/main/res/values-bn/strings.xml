@@ -1062,7 +1062,6 @@
     <string name="web_custom_poster_error_save">সেভ করা যায়নি</string>
     <string name="web_custom_poster_error_clear">ক্লিয়ার করা যায়নি</string>
     <string name="web_custom_poster_error_connection">কানেকশন এরর</string>
-    <string name="web_custom_poster_current">বর্তমান:</string>
     <string name="web_custom_poster_none">কোনো প্যাটার্ন সেট করা নেই</string>
     <string name="web_custom_poster_loading">লোড হচ্ছে…</string>
     <string name="web_custom_poster_placeholders_info">প্লেসহোল্ডার: {id} সব কন্টেন্ট ID পাস করে। {imdb_id}, {tmdb_id}, {tvdb_id}, {kitsu_id} একটি সিঙ্গেল ID টাইপ টার্গেট করে - অ্যাভেইলেবল না থাকলে মূল পোস্টার রেখে দেওয়া হয়। {imdb_id|tmdb_id|kitsu_id} সাপোর্টেড ID টাইপ ডিক্লেয়ার করে - ম্যাচ করাটি ব্যবহার করা হয়, অথবা মূল পোস্টার রেখে দেওয়া হয়। স্কিপ করার পরিবর্তে খালি করতে একটি প্লেসহোল্ডার অপশনাল করতে ? যোগ করুন: {imdb_id?}। অন্যান্য প্লেসহোল্ডার: {id_type}, {typed_id}, {type}, {shape}।</string>

@@ -941,7 +941,6 @@
     <string name="web_custom_poster_error_save">تعذّر الحفظ</string>
     <string name="web_custom_poster_error_clear">تعذّر المسح</string>
     <string name="web_custom_poster_error_connection">خطأ في الاتصال</string>
-    <string name="web_custom_poster_current">الحالي:</string>
     <string name="web_custom_poster_none">لم يُعيَّن نمط بعد</string>
     <string name="web_custom_poster_loading">جارٍ التحميل…</string>
     <string name="web_custom_poster_placeholders_info">العناصر النائبة: {id} يُستبدل بجميع معرّفات المحتوى. {imdb_id} و{tmdb_id} و{tvdb_id} و{kitsu_id} تستهدف نوع معرّف واحد — وإن لم يتوفّر يُحتفظ بالملصق الأصلي. {imdb_id|tmdb_id|kitsu_id} تعلن أنواع المعرّفات المدعومة — يُستخدم النوع المطابق، أو يُحتفظ بالملصق الأصلي. أضف «؟» لجعل العنصر النائب اختياريًا، فيُستبدل بفراغ بدلًا من التخطي: {imdb_id?}. عناصر نائبة أخرى: {id_type} و{typed_id} و{type} و{shape}.</string>

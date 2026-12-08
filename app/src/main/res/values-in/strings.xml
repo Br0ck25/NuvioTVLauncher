@@ -2602,7 +2602,6 @@
     <string name="web_custom_poster_error_save">Gagal menyimpan</string>
     <string name="web_custom_poster_error_clear">Gagal mengosongkan</string>
     <string name="web_custom_poster_error_connection">Error koneksi</string>
-    <string name="web_custom_poster_current">Saat ini:</string>
     <string name="web_custom_poster_none">Belum ada pola yang diatur</string>
     <string name="web_custom_poster_loading">Memuat…</string>
     <string name="web_custom_poster_placeholders_info">Placeholder: {id} meneruskan semua ID konten. {imdb_id}, {tmdb_id}, {tvdb_id}, {kitsu_id} menargetkan satu jenis ID - jika tidak tersedia, poster asli dipertahankan. {imdb_id|tmdb_id|kitsu_id} menyatakan jenis ID yang didukung - yang cocok akan digunakan, atau poster asli dipertahankan. Tambahkan ? agar placeholder bersifat opsional, menghasilkan kosong alih-alih dilewati: {imdb_id?}. Placeholder lain: {id_type}, {typed_id}, {type}, {shape}.</string>

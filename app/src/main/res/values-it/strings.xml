@@ -2976,7 +2976,6 @@
     <string name="web_custom_poster_error_save">Salvataggio non riuscito</string>
     <string name="web_custom_poster_error_clear">Impossibile cancellare</string>
     <string name="web_custom_poster_error_connection">Errore di connessione</string>
-    <string name="web_custom_poster_current">Attuale:</string>
     <string name="web_custom_poster_none">Nessuno schema configurato</string>
     <string name="web_custom_poster_loading">Caricamento\u2026</string>
     <string name="web_custom_poster_placeholders_info">Segnaposto: {id} include tutti gli ID dei contenuti. {imdb_id}, {tmdb_id}, {tvdb_id}, {kitsu_id} indicano un singolo tipo di ID: se non disponibile, viene mantenuta la locandina originale. {imdb_id|tmdb_id|kitsu_id} dichiara i tipi di ID supportati: viene usato quello corrispondente, altrimenti viene mantenuta la locandina originale. Aggiungi ? per rendere facoltativo un segnaposto: verrà sostituito con un valore vuoto invece di interrompere la ricerca ({imdb_id?}). Altri segnaposto: {id_type}, {typed_id}, {type}, {shape}.</string>

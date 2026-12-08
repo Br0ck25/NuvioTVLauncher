@@ -1218,7 +1218,6 @@
     <string name="web_custom_poster_error_save">Falha ao guardar</string>
     <string name="web_custom_poster_error_clear">Falha ao limpar</string>
     <string name="web_custom_poster_error_connection">Erro de ligação</string>
-    <string name="web_custom_poster_current">Atual:</string>
     <string name="web_custom_poster_none">Nenhum padrão definido</string>
     <string name="web_custom_poster_loading">A carregar…</string>
     <string name="web_custom_poster_placeholders_info">Marcadores: {id} passa todos os IDs de conteúdo. {imdb_id}, {tmdb_id}, {tvdb_id}, {kitsu_id} visam um único tipo de ID - se indisponível, o cartaz original é mantido. {imdb_id|tmdb_id|kitsu_id} declara os tipos de ID suportados - é usado o correspondente, ou mantém-se o cartaz original. Adiciona ? para tornar um marcador opcional, ficando vazio em vez de ignorar: {imdb_id?}. Outros marcadores: {id_type}, {typed_id}, {type}, {shape}.</string>

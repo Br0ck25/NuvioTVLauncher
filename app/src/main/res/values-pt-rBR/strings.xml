@@ -1161,7 +1161,6 @@
     <string name="web_custom_poster_error_save">Falha ao salvar</string>
     <string name="web_custom_poster_error_clear">Falha ao limpar</string>
     <string name="web_custom_poster_error_connection">Erro de conexão</string>
-    <string name="web_custom_poster_current">Atual:</string>
     <string name="web_custom_poster_none">Nenhum padrão definido</string>
     <string name="web_custom_poster_loading">Carregando…</string>
     <string name="web_custom_poster_placeholders_info">Espaços: {id} envia todos os IDs do conteúdo. {imdb_id}, {tmdb_id}, {tvdb_id}, {kitsu_id} miram um único tipo de ID - se indisponível, o pôster original é mantido. {imdb_id|tmdb_id|kitsu_id} declara os tipos de ID aceitos - o correspondente é usado, ou o pôster original é mantido. Adicione ? para tornar um espaço opcional, resolvendo como vazio em vez de pular: {imdb_id?}. Outros espaços: {id_type}, {typed_id}, {type}, {shape}.</string>

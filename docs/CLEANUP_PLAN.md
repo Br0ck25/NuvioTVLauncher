@@ -241,7 +241,8 @@ that made unused, build, test, tick.
       a poster-size row style Classic and Grid don't use), 3 parameters (a focus flag that is always true, an
       injected poster resolver and app context never read), 10 imports, 6 redundant null checks. Left: the
       Calendar channel picker's label (see below).
-- [ ] `core/server` (6k, 15)
+- [x] `core/server` (6k, 15): 1 unused value (a "Current:" label the custom-poster web page no longer shows)
+      and its string in 24 locales. No redundant null checks; R8's list had nothing else.
 - [ ] `data/simkl`, `data/mdblist`, `data/wetrakr`, `data/anilist`, `data/trailer`, `data/tracking` (18k, 101)
 - [ ] `core/sync`, `core/auth`, `core/profile` (8k, 38)
 - [ ] `ui/screens/stream`, `ui/screens/search`, `ui/screens/library` (14k, 22)
@@ -507,7 +508,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | `livetv/calendar`, `livetv/home` pass | this commit |
+| 2026-12-08 | 4 | `core/server` pass | this commit |
+| 2026-12-08 | 4 | `livetv/calendar`, `livetv/home` pass | d8569d5 |
 | 2026-12-08 | 4 | `data/mediaserver` pass | 3337e77 |
 | 2026-12-08 | 4 | `livetv/player`, `livetv/multiview` pass | c91b81e |
 | 2026-12-08 | 4 | `youtube` pass | ed5bb31 |

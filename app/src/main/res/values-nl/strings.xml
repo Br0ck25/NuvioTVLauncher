@@ -1143,7 +1143,6 @@
     <string name="web_custom_poster_error_save">Opslaan mislukt</string>
     <string name="web_custom_poster_error_clear">Wissen mislukt</string>
     <string name="web_custom_poster_error_connection">Verbindingsfout</string>
-    <string name="web_custom_poster_current">Huidig:</string>
     <string name="web_custom_poster_none">Geen patroon ingesteld</string>
     <string name="web_custom_poster_loading">Laden…</string>
     <string name="web_custom_poster_placeholders_info">Placeholders: {id} geeft alle ID\'s van de titel door. {imdb_id}, {tmdb_id}, {tvdb_id}, {kitsu_id} richten zich op één ID-type - als dat niet beschikbaar is, blijft de originele poster staan. {imdb_id|tmdb_id|kitsu_id} geeft aan welke ID-typen worden ondersteund - het overeenkomende type wordt gebruikt, anders blijft de originele poster staan. Voeg ? toe om een placeholder optioneel te maken: zonder waarde wordt die leeg ingevuld in plaats van overgeslagen, bijvoorbeeld {imdb_id?}. Andere placeholders: {id_type}, {typed_id}, {type}, {shape}.</string>

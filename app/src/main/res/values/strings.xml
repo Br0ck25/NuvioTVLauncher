@@ -1343,7 +1343,6 @@
     <string name="web_custom_poster_error_save">Save failed</string>
     <string name="web_custom_poster_error_clear">Clear failed</string>
     <string name="web_custom_poster_error_connection">Connection error</string>
-    <string name="web_custom_poster_current">Current:</string>
     <string name="web_custom_poster_none">No pattern set</string>
     <string name="web_custom_poster_loading">Loading…</string>
     <string name="web_custom_poster_placeholders_info">Placeholders: {id} passes all content IDs. {imdb_id}, {tmdb_id}, {tvdb_id}, {kitsu_id} target a single ID type - if unavailable, the original poster is kept. {imdb_id|tmdb_id|kitsu_id} declares supported ID types - the matching one is used, or the original poster is kept. Add ? to make a placeholder optional, resolving to empty instead of skipping: {imdb_id?}. Other placeholders: {id_type}, {typed_id}, {type}, {shape}.</string>

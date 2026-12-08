@@ -33,7 +33,6 @@ internal object CustomPosterWebPage {
         val errorSave = context?.getString(R.string.web_custom_poster_error_save) ?: "Save failed"
         val errorClear = context?.getString(R.string.web_custom_poster_error_clear) ?: "Clear failed"
         val errorConnection = context?.getString(R.string.web_custom_poster_error_connection) ?: "Connection error"
-        val currentLabel = context?.getString(R.string.web_custom_poster_current) ?: "Current:"
         val noPatternLabel = context?.getString(R.string.web_custom_poster_none) ?: "No pattern set"
         val loadingLabel = context?.getString(R.string.web_custom_poster_loading) ?: "Loading..."
         val placeholdersInfo = context?.getString(R.string.web_custom_poster_placeholders_info)

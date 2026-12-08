@@ -1219,7 +1219,6 @@
     <string name="web_custom_poster_error_save">Échec de l’enregistrement</string>
     <string name="web_custom_poster_error_clear">Échec de l’effacement</string>
     <string name="web_custom_poster_error_connection">Erreur de connexion</string>
-    <string name="web_custom_poster_current">Actuel&#160;:</string>
     <string name="web_custom_poster_none">Aucun modèle défini</string>
     <string name="web_custom_poster_loading">Chargement…</string>
     <string name="web_custom_poster_placeholders_info">Espaces réservés&#160;: {id} transmet tous les ID de contenu. {imdb_id}, {tmdb_id}, {tvdb_id} et {kitsu_id} ciblent un seul type d’ID&#160;; s’il n’est pas disponible, l’affiche d’origine est conservée. {imdb_id|tmdb_id|kitsu_id} déclare les types d’ID pris en charge&#160;: celui qui correspond est utilisé, sinon l’affiche d’origine est conservée. Ajoutez ? pour rendre un espace réservé facultatif, qui devient alors vide au lieu d’être ignoré&#160;: {imdb_id?}. Autres espaces réservés&#160;: {id_type}, {typed_id}, {type}, {shape}.</string>

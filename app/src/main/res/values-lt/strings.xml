@@ -1616,7 +1616,6 @@
     <string name="web_custom_poster_error_save">Nepavyko išsaugoti</string>
     <string name="web_custom_poster_error_clear">Nepavyko išvalyti</string>
     <string name="web_custom_poster_error_connection">Ryšio klaida</string>
-    <string name="web_custom_poster_current">Dabartinis:</string>
     <string name="web_custom_poster_none">Šablonas nenustatytas</string>
     <string name="web_custom_poster_loading">Įkeliama…</string>
     <string name="web_custom_poster_placeholders_info">Vietaženkliai: {id} perduoda visus turinio ID. {imdb_id}, {tmdb_id}, {tvdb_id}, {kitsu_id} nurodo vieną ID tipą; jei jo nėra, paliekamas originalus plakatas. {imdb_id|tmdb_id|kitsu_id} nurodo palaikomus ID tipus: naudojamas atitinkamas ID arba paliekamas originalus plakatas. Pridėkite ?, kad vietaženklis būtų neprivalomas: vietoj praleidimo bus naudojama tuščia reikšmė, pavyzdžiui, {imdb_id?}. Kiti vietaženkliai: {id_type}, {typed_id}, {type}, {shape}.</string>

@@ -1062,7 +1062,6 @@
     <string name="web_custom_poster_error_save">儲存失敗</string>
     <string name="web_custom_poster_error_clear">清除失敗</string>
     <string name="web_custom_poster_error_connection">連線錯誤</string>
-    <string name="web_custom_poster_current">目前：</string>
     <string name="web_custom_poster_none">未設定模式</string>
     <string name="web_custom_poster_loading">載入中…</string>
     <string name="web_custom_poster_placeholders_info">佔位符：{id} 傳遞所有內容 ID。{imdb_id}、{tmdb_id}、{tvdb_id}、{kitsu_id} 針對單一 ID 類型 - 如果不可用，則保留原始海報。{imdb_id|tmdb_id|kitsu_id} 宣告支援的 ID 類型 - 使用匹配的那個，否則保留原始海報。新增 ? 使佔位符變為可選，解析為空而非跳過：{imdb_id?}。其他佔位符：{id_type}、{typed_id}、{type}、{shape}。</string>

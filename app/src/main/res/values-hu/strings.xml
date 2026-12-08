@@ -1211,7 +1211,6 @@
     <string name="web_custom_poster_error_save">Nem sikerült menteni</string>
     <string name="web_custom_poster_error_clear">Nem sikerült törölni</string>
     <string name="web_custom_poster_error_connection">Kapcsolódási hiba</string>
-    <string name="web_custom_poster_current">Jelenlegi:</string>
     <string name="web_custom_poster_none">Nincs megadva URL-minta</string>
     <string name="web_custom_poster_loading">Betöltés…</string>
     <string name="web_custom_poster_placeholders_info">Helyőrzők: a {id} minden elérhető tartalomazonosítót továbbít. A {imdb_id}, {tmdb_id}, {tvdb_id}, {kitsu_id} egyetlen azonosítótípust céloz; ha nem elérhető, az eredeti poszter marad. A {imdb_id|tmdb_id|kitsu_id} felsorolja a támogatott azonosítótípusokat; a megfelelő lesz használva, egyébként az eredeti poszter marad. A helyőrzőt a ? jellel teheted opcionálissá, ilyenkor kihagyás helyett üres értéket kap: {imdb_id?}. További helyőrzők: {id_type}, {typed_id}, {type}, {shape}.</string>

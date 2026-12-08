@@ -1028,7 +1028,6 @@
   <string name="web_custom_poster_error_save">Η αποθήκευση απέτυχε</string>
   <string name="web_custom_poster_error_clear">Ο καθαρισμός απέτυχε</string>
   <string name="web_custom_poster_error_connection">Σφάλμα σύνδεσης</string>
-  <string name="web_custom_poster_current">Τρέχον:</string>
   <string name="web_custom_poster_none">Δεν έχει οριστεί μοτίβο</string>
   <string name="web_custom_poster_loading">Φόρτωση…</string>
   <string name="web_custom_poster_placeholders_info">Σύμβολα θέσης: το {id} περνά όλα τα ID περιεχομένου. Τα {imdb_id}, {tmdb_id}, {tvdb_id}, {kitsu_id} στοχεύουν έναν μόνο τύπο ID - αν δεν είναι διαθέσιμος, διατηρείται η αρχική αφίσα. Το {imdb_id|tmdb_id|kitsu_id} δηλώνει τους υποστηριζόμενους τύπους ID - χρησιμοποιείται ο αντίστοιχος ή, αν δεν υπάρχει, διατηρείται η αρχική αφίσα. Προσθέστε ? για να γίνει ένα σύμβολο θέσης προαιρετικό, ώστε να επιλύεται σε κενό αντί να παραλείπεται: {imdb_id?}. Άλλα σύμβολα θέσης: {id_type}, {typed_id}, {type}, {shape}.</string>

@@ -1156,7 +1156,6 @@
     <string name="web_custom_poster_error_save">Error al guardar</string>
     <string name="web_custom_poster_error_clear">Error al limpiar</string>
     <string name="web_custom_poster_error_connection">Error de conexión</string>
-    <string name="web_custom_poster_current">Actual:</string>
     <string name="web_custom_poster_none">Sin patrón establecido</string>
     <string name="web_custom_poster_loading">Cargando…</string>
     <string name="web_custom_poster_placeholders_info">Marcadores de posición: {id} pasa todos los IDs de contenido. {imdb_id}, {tmdb_id}, {tvdb_id}, {kitsu_id} apuntan a un único tipo de ID; si no está disponible, se conserva el póster original. {imdb_id|tmdb_id|kitsu_id} declara los tipos de ID admitidos; se usa el que coincida, o se conserva el póster original. Añade ? para hacer que un marcador de posición sea opcional, resolviéndose a vacío en lugar de omitirse: {imdb_id?}. Otros marcadores de posición: {id_type}, {typed_id}, {type}, {shape}.</string>

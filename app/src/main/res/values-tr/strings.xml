@@ -1218,7 +1218,6 @@
     <string name="web_custom_poster_error_save">Kaydetme başarısız</string>
     <string name="web_custom_poster_error_clear">Temizleme başarısız</string>
     <string name="web_custom_poster_error_connection">Bağlantı hatası</string>
-    <string name="web_custom_poster_current">Geçerli:</string>
     <string name="web_custom_poster_none">Şablon ayarlanmadı</string>
     <string name="web_custom_poster_loading">Yükleniyor…</string>
     <string name="web_custom_poster_placeholders_info">Yer tutucular: {id} tüm içerik kimliklerini iletir. {imdb_id}, {tmdb_id}, {tvdb_id}, {kitsu_id} tek bir kimlik türünü hedefler — kullanılamıyorsa orijinal poster korunur. {imdb_id|tmdb_id|kitsu_id} desteklenen kimlik türlerini belirtir — eşleşen kullanılır, aksi halde orijinal poster korunur. Bir yer tutucuyu isteğe bağlı yapmak için ? ekleyin (atlanmak yerine boş bırakılır): {imdb_id?}. Diğer yer tutucular: {id_type}, {typed_id}, {type}, {shape}.</string>

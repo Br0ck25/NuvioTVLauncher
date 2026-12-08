@@ -1090,7 +1090,6 @@
     <string name="web_custom_poster_error_save">Spremanje nije uspjelo</string>
     <string name="web_custom_poster_error_clear">Čišćenje nije uspjelo</string>
     <string name="web_custom_poster_error_connection">Pogreška veze</string>
-    <string name="web_custom_poster_current">Trenutno:</string>
     <string name="web_custom_poster_none">Uzorak nije postavljen</string>
     <string name="web_custom_poster_loading">Učitavanje…</string>
     <string name="web_custom_poster_placeholders_info">Rezervirana mjesta: {id} prosljeđuje sve ID-ove sadržaja. {imdb_id}, {tmdb_id}, {tvdb_id}, {kitsu_id} ciljaju jednu vrstu ID-a – ako nije dostupan, zadržava se izvorni poster. {imdb_id|tmdb_id|kitsu_id} navodi podržane vrste ID-a – koristi se odgovarajući ili se zadržava izvorni poster. Dodaj ? kako bi rezervirano mjesto bilo neobavezno, tj. postalo prazno umjesto preskakanja: {imdb_id?}. Ostala rezervirana mjesta: {id_type}, {typed_id}, {type}, {shape}.</string>

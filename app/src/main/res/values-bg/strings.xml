@@ -1140,7 +1140,6 @@
     <string name="web_custom_poster_error_save">Запазването не бе успешно</string>
     <string name="web_custom_poster_error_clear">Изчистването не бе успешно</string>
     <string name="web_custom_poster_error_connection">Грешка при свързване</string>
-    <string name="web_custom_poster_current">Текущо:</string>
     <string name="web_custom_poster_none">Няма зададен шаблон</string>
     <string name="web_custom_poster_loading">Зареждане…</string>
     <string name="web_custom_poster_placeholders_info">Заместители: {id} предава всички идентификатори на съдържание. {imdb_id}, {tmdb_id}, {tvdb_id}, {kitsu_id} са насочени към един тип идентификатор - ако не е наличен, се запазва оригиналният постер. {imdb_id|tmdb_id|kitsu_id} декларира поддържани типове идентификатори - използва се съответстващият или се запазва оригиналният постер. Добавете ?, за да направите заместителя по избор, като го разрешите да бъде празен, вместо да го пропуснете: {imdb_id?}. Други заместители: {id_type}, {typed_id}, {type}, {shape}.</string>

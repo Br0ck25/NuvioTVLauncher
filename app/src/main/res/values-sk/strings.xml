@@ -2943,7 +2943,6 @@
     <string name="web_custom_poster_error_save">Ukladanie zlyhalo</string>
     <string name="web_custom_poster_error_clear">Vymazanie zlyhalo</string>
     <string name="web_custom_poster_error_connection">Chyba pripojenia</string>
-    <string name="web_custom_poster_current">Aktuálne:</string>
     <string name="web_custom_poster_none">Nenastavený žiadny vzor</string>
     <string name="web_custom_poster_loading">Načítava sa…</string>
     <string name="web_custom_poster_placeholders_info">Zástupné znaky: {id} prenáša všetky ID obsahu. {imdb_id}, {tmdb_id}, {tvdb_id}, {kitsu_id} cielia na jeden typ ID - ak nie je dostupný, ponechá sa pôvodný plagát. {imdb_id|tmdb_id|kitsu_id} deklaruje podporované typy ID - použije sa ten, ktorý sa zhoduje, inak sa ponechá pôvodný plagát. Pridaním ? urobíte zástupný znak voliteľným (namiesto preskočenia zostane prázdny): {imdb_id?}. Ďalšie zástupné znaky: {id_type}, {typed_id}, {type}, {shape}.</string>
