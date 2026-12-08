@@ -1,0 +1,289 @@
+# 1.2.5 clean-up plan
+
+The plan for cleaning up the whole app (launcher layer and the code forked from Nuvio One) on the `1.2.5`
+branch. Collaborators work from this file and tick items off as they land.
+
+## How to use this file
+
+- **Claim an item** before you start: put your name after it, e.g. `- [ ] ui/screens/search (Sam)`, and
+  push that one-line change. That stops two people cleaning the same package.
+- **Tick an item** (`- [x]`) in the same commit that finishes it, and add the short commit hash after it.
+- **One area per commit or pull request**: one package, one file split or one fix. Each one is built, its
+  tests pass, and it's checked against the baseline (Step 3) before it lands.
+- **Found something outside your item?** Add it under "Found along the way" at the bottom instead of
+  fixing it on the side.
+- Rules for the code itself: `CLAUDE.md` and `LAUNCHER_RULES.md`.
+
+## Decisions (agreed)
+
+| Decision | Choice |
+|---|---|
+| Relationship with Nuvio One | **Hard fork.** We stop merging Nuvio One releases. All code is ours to change. Wanted upstream fixes are copied over by hand, with their tag named in the commit message. |
+| Features | **Keep every feature.** This clean-up removes dead code and fixes problems. It doesn't take features out. |
+| Branch | **`1.2.5`**, with `dev`'s work merged in. The clean-up lands here, not on `dev`. |
+
+## What "done" means for the whole clean-up
+
+- Both flavors (`full`, `playstore`) build, and all unit tests pass.
+- APK size, cold start and memory are no worse than the Step 3 baseline. The goal is better.
+- No file over about 800 lines, except generated or vendored code listed under "Exceptions" below.
+- No dead code reported by the tools in Step 4, except entries listed under "Exceptions" with the reason.
+- The screens in the Step 3 screenshot set look and behave as before, or better where Step 6 changed them on purpose.
+
+---
+
+## Step 1: Bring `dev` into `1.2.5`
+
+`1.2.5` split from `dev` on Dec 6 and then took Nuvio One 1.2.0-beta.5.2. `dev` went on to get 88 commits
+of its own (Mobile, the Usenet APK trim, phone-first setup, Nuvio One speed fixes, the TV-is-never-a-phone
+fix and more).
+
+- [x] Merge `dev` into `1.2.5`. Both branches had taken in Nuvio One beta.5 their own way, so the merged
+      content is `dev` merged straight into Nuvio One's beta.5.2 commit (one clean base, 4 conflicts instead of 31).
+- [x] Check that the lines `1.2.5`'s own merge commit wrote by hand survive (present, or replaced by `dev`'s newer version).
+- [x] `NUVIO_ONE_BASE` set to 1.2.0-beta.5.2, the fork point.
+- [x] Kotlin compile of the full debug variant passes.
+- [x] Unit tests run: 4,615 tests, 27 fail, 2 skipped. None is caused by the merge: 23 fail the same way on
+      `dev` or on `1.2.5` before the merge, 3 are Robolectric's download refused in the build machine, and
+      1 passes on its own but not after a sibling test (listed under "Found along the way").
+- [x] Duplicate Curio row in side-menu settings removed: Nuvio One has its own since beta.5.1.
+- [ ] newell00's three bug fixes land on `1.2.5` as their own pull request: Sports hold-OK into the guide,
+      Home at interface size below 100%, update banner buttons on a phone.
+- [ ] Check on a device: Mobile layout, phone-first setup, TV-is-never-a-phone, Live TV reveal from Home, Curio Home rows next to the Apps row.
+
+## Step 2: Make the hard fork official
+
+- [x] `CLAUDE.md` and `LAUNCHER_RULES.md` rewritten for the hard fork.
+- [x] Touchpoint guard removed (`scripts/check_touchpoints.py`, its baseline, its CI steps).
+- [x] `merge=ours` merge drivers removed (`.gitattributes`, `scripts/setup-merge-drivers.sh`).
+- [x] Upstream-merge workflows removed: `merge-nuvio-one`, `merge-nuvio-release`, `sync-upstream`, `sync-nuvio-releases`.
+- [x] "Launcher: ship" no longer merges the latest Nuvio One release, and its PR text no longer mentions it.
+- [x] `LAUNCHER_TOUCHPOINTS.md` marked historical (kept as a map until Step 4 is done).
+- [x] `docs/INDEX.md`: workflow names fixed, fork noted.
+- [ ] **Brock:** the scheduled `sync-upstream` (every 6 h) and `sync-nuvio-releases` (hourly; it merges a Nuvio
+      release and publishes a release in this repo) still run from `dev`, the default branch. Disable them in
+      the Actions tab, or make `1.2.5` the default branch.
+- [ ] Decide what happens to `apply-livetv-kit.yml` (unpacks an uploaded Live TV kit zip over the repo). Kept for now.
+- [x] Upstream watch for fixes to copy by hand: a weekly scheduled task (newell00, Sundays 6:41 PM Eastern) lists new
+      Nuvio One and Nuvio + IPTV releases and commits, whether we have each, and how hard it is to bring over.
+- [ ] Point that upstream watch at `1.2.5` once it is the main branch.
+
+## Step 3: Baseline
+
+Record before Step 4 starts. Every later change is compared against these numbers.
+
+- [ ] Both flavors build (`assembleFullRelease`, `assemblePlaystoreRelease`).
+- [ ] All unit tests pass: `./gradlew testFullDebugUnitTest` (count and failures recorded below).
+- [ ] APK size per ABI (`scripts/check-apk-size.sh`).
+- [ ] Cold start to first Home frame (`scripts/perf_baseline.sh`, `StartupTiming` lines), median of 5.
+- [ ] Home scroll and Live TV guide scroll: dropped frames (`ci/benchmarks`).
+- [ ] Memory after 5 minutes on Home, and after opening the guide and a player.
+- [ ] Screenshot set on a 1080p Android TV emulator: Home (Modern, Classic, Grid), Apps page, top-bar panels,
+      side menu, Settings → Launcher, Button Mapper, setup wizard, Live TV guide, Live TV player, details page,
+      stream list, player controls, Music, OneTube, phone layout.
+- [ ] Turn on StrictMode in debug builds (disk and network on the main thread), and list what it reports under "Found along the way".
+
+| Measure | Baseline | Now |
+|---|---|---|
+| APK size, arm64-v8a | | |
+| APK size, armeabi-v7a | | |
+| Cold start (median) | | |
+| Home scroll, dropped frames | | |
+| Guide scroll, dropped frames | | |
+| Memory on Home after 5 min | | |
+| Unit tests (passed / total) | 4,586 / 4,615 (27 failed, 2 skipped; 2026-12-08) | |
+
+## Step 4: Dead code (whole repo, no features removed)
+
+Tools first, reading second. For each package: run the tools, delete what they report as unused, delete what
+that made unused, build, test, tick.
+
+**Tool runs** (once, results attached to the first package commit):
+
+- [ ] R8's removed-code list from a release build (`-printusage`), filtered by package.
+- [ ] Android Lint: `UnusedResources`, `UnusedIds`, unused strings in every language.
+- [ ] Kotlin compiler warnings for unused parameters, variables and imports.
+- [ ] detekt `UnusedPrivateMember`, `UnusedPrivateClass`, `UnusedParameter`.
+- [ ] Files nothing imports or references.
+- [ ] Unused Gradle dependencies.
+- [ ] Settings keys in `data/local/*DataStore.kt` that nothing reads.
+- [ ] Debug and diagnostic code that is never shown (reports, logs nobody reads).
+
+**Code that existed only for upstream merges** (now just indirection):
+
+- [ ] `launcher/LauncherNuvioFixes.kt`: move each fix into the code it fixes.
+- [ ] `Fork:` and `Launcher:` comments: drop the marker and keep any explanation that's still useful.
+- [ ] Hooks that only forward into `LauncherHost`, `LauncherHostCompose` or `LauncherHomeOverlays`: inline where simpler.
+- [ ] Compatibility code waiting for Nuvio One to catch up (`LAUNCHER_TOUCHPOINTS.md` lists it).
+- [ ] When this step is done, delete `LAUNCHER_TOUCHPOINTS.md` and decide whether `docs/MAP.md` should cover the whole app.
+
+**Packages** (`tv/` = `app/src/main/java/com/nuvio/tv/`; lines, files):
+
+- [ ] `ui/screens/player` (77k, 215)
+- [ ] `ui/screens/settings` (43k, 119)
+- [ ] `music` and `music/bitchord` (40k, 103)
+- [ ] `livetv/sports` (28k, 71)
+- [ ] `ui/screens/home` (23k, 53)
+- [ ] `livetv/ui` (20k, 45)
+- [ ] `ui/screens/detail` (15k, 28)
+- [ ] `ui/components` (15k, 73)
+- [ ] `livetv/data`, `livetv/model` (17k, 49)
+- [ ] `data/repository`, `data/remote`, `data/mapper` (20k, 91)
+- [ ] `livetv/ondemand` (12k, 41)
+- [ ] `data/local` (11k, 44)
+- [ ] `core/player` (10k, 43)
+- [ ] `ui/screens/collection` (10k, 12)
+- [ ] `livetv/record`, `livetv/crash` (10k, 35)
+- [ ] `youtube` (9k, 29)
+- [ ] `livetv/player`, `livetv/multiview` (12k, 43)
+- [ ] `data/mediaserver` (7k, 31)
+- [ ] `livetv/calendar`, `livetv/home` (12k, 40)
+- [ ] `core/server` (6k, 15)
+- [ ] `data/simkl`, `data/mdblist`, `data/wetrakr`, `data/anilist`, `data/trailer`, `data/tracking` (18k, 101)
+- [ ] `core/sync`, `core/auth`, `core/profile` (8k, 38)
+- [ ] `ui/screens/stream`, `ui/screens/search`, `ui/screens/library` (14k, 22)
+- [ ] `ui/screens/addon`, `ui/screens/plugin`, `core/plugin` (7k, 15)
+- [ ] `ui/screens/account`, `ui/screens/profile`, `ui/screens/party`, `core/party` (11k, 32)
+- [ ] `ui/screens/curio`, `core/curio`, `core/recommendations` (7k, 23)
+- [ ] `core/debrid`, `core/cloud`, `core/torrent`, `core/downloads`, `ui/screens/downloads` (7k, 41)
+- [ ] `core/tmdb`, `ui/screens/tmdb`, `core/trakt`, `core/tracking` (5k, 29)
+- [ ] `livetv/sync`, `livetv/thumbs`, `livetv/lists`, `livetv/stalker`, `nuvio/stalker` and the small `livetv/*` packages (8k, 30)
+- [ ] `ui/navigation`, `ui/theme`, `ui/util`, `ui/scale`, `ui/membership`, `ui/screens/cast`, `ui/screens/ambient` (8k, 54)
+- [ ] `domain` (4k, 65)
+- [ ] `core/di`, `core/network`, `core/image`, `core/diagnostics`, `core/util` and the other small `core/*` packages (6k, 70)
+- [ ] Root files: `MainActivity.kt`, `NuvioApplication.kt`, `ModernSidebarBlurPanel.kt` (4k, 5)
+- [ ] Launcher layer: `core/launcher`, `core/apps`, `core/notification`, `launcher`, `ui/screens/apps`, `ui/screens/setup`, `mobile` (10k, 76)
+- [ ] `app/src/full`, `app/src/playstore` (8k)
+- [ ] `mediaservicecore` module (120k): only what the app reaches is needed
+- [ ] `vpn-core`, `vpn-android`, `ffmpeg-decoder-downmix`, `baselineprofile` (10k)
+- [ ] Resources: drawables, layouts, raw files and strings no longer referenced after the packages above
+
+## Step 5: Backend
+
+Fix what the profiler and StrictMode show first. Then make the structure easier to work in.
+
+**Measured problems** (filled in from Step 3):
+
+- [ ] Main-thread disk and network work reported by StrictMode
+- [ ] The slowest parts of cold start (`StartupTiming`)
+- [ ] Work that keeps running with another app in front (should wait on `LauncherInFront.await()`)
+- [ ] Coroutines and flows that outlive their screen (scopes, `stateIn` with `Eagerly`)
+- [ ] Errors swallowed silently (`runCatching { }` with the failure dropped, empty `catch`)
+- [ ] Duplicate helpers across `livetv`, `music`, `ui` and `core` (HTTP clients, image loading, time formatting, title matching)
+
+**Files over 1,500 lines** (split by responsibility to under about 800 each; one file per commit):
+
+- [ ] `livetv/ui/LiveTvGuideScreen.kt` (5,780)
+- [ ] `ui/screens/player/PlayerScreen.kt` (5,744)
+- [ ] `livetv/data/LiveTvRepository.kt` (4,802)
+- [ ] `ui/screens/settings/LiveTvSettingsContent.kt` (3,982)
+- [ ] `ui/screens/detail/MetaDetailsScreen.kt` (3,663)
+- [ ] `ui/screens/home/HomeViewModelContinueWatching.kt` (3,614)
+- [ ] `livetv/sports/SportsRepository.kt` (3,507)
+- [ ] `core/server/AddonWebPage.kt` (3,468)
+- [ ] `MainActivity.kt` (3,347)
+- [ ] `ui/screens/detail/MetaDetailsViewModel.kt` (3,290)
+- [ ] `livetv/player/LiveTvPlaybackController.kt` (3,274)
+- [ ] `ui/screens/player/PlayerRuntimeControllerInitialization.kt` (3,185)
+- [ ] `livetv/sports/SportsScreen.kt` (3,009)
+- [ ] `data/repository/TraktProgressService.kt` (2,961)
+- [ ] `ui/screens/stream/StreamScreenViewModel.kt` (2,847)
+- [ ] `ui/screens/profile/ProfileSelectionScreen.kt` (2,821)
+- [ ] `ui/navigation/NuvioNavHost.kt` (2,750)
+- [ ] `ui/screens/player/PlayerRuntimeControllerStreams.kt` (2,609)
+- [ ] `ui/screens/player/PlayerRuntimeControllerPlaybackEvents.kt` (2,607)
+- [ ] `livetv/ui/LiveTvPlayerScreen.kt` (2,543)
+- [ ] `livetv/data/LiveTvPreferences.kt` (2,541)
+- [ ] `ui/screens/player/SubtitleSelectionOverlay.kt` (2,506)
+- [ ] `data/local/PlayerSettingsDataStore.kt` (2,433)
+- [ ] `ui/screens/player/autosync/AutoSyncTimelineRetime.kt` (2,365)
+- [ ] `ui/screens/player/PlayerRuntimeControllerTracks.kt` (2,205)
+- [ ] `ui/screens/player/autosync/AutomaticSubtitleSync.kt` (2,203)
+- [ ] `livetv/ui/LiveTvViewModel.kt` (2,197)
+- [ ] `livetv/sports/SportsFeeds.kt` (2,140)
+- [ ] `livetv/calendar/CalendarScreen.kt` (2,059)
+- [ ] `livetv/sports/SportsMatcher.kt` (2,006)
+- [ ] `youtube/YouTubeScreen.kt` (1,955)
+- [ ] `ui/screens/stream/StreamScreen.kt` (1,952)
+- [ ] `ui/screens/player/ParallelRangeDataSource.kt` (1,870)
+- [ ] `core/tmdb/TmdbMetadataService.kt` (1,865)
+- [ ] `com/music/bitchord/data/innertube/InnertubeParser.kt` (1,839)
+- [ ] `ui/screens/addon/AddonManagerScreen.kt` (1,820)
+- [ ] `ui/screens/player/autosync/EmbeddedSubtitleTimelineLoader.kt` (1,788)
+- [ ] `ui/screens/collection/FolderDetailViewModel.kt` (1,751)
+- [ ] `livetv/data/EpgDatabase.kt` (1,741)
+- [ ] `ui/screens/library/LibraryScreen.kt` (1,721)
+- [ ] `ui/screens/plugin/PluginScreen.kt` (1,708)
+- [ ] `livetv/calendar/CalendarRepository.kt` (1,693)
+- [ ] `ui/screens/home/ModernHomeRows.kt` (1,666)
+- [ ] `youtube/YouTubeViewModel.kt` (1,650)
+- [ ] `livetv/ondemand/OnDemandDatabase.kt` (1,650)
+- [ ] `core/player/FrameRateUtils.kt` (1,648)
+- [ ] `ui/screens/settings/DebridSettingsScreen.kt` (1,647)
+- [ ] `ui/screens/search/SearchScreen.kt` (1,597)
+- [ ] `ui/components/ContinueWatchingSection.kt` (1,585)
+- [ ] `core/player/ExternalPlaybackTracker.kt` (1,542)
+- [ ] `music/MusicLibraryScreen.kt` (1,515)
+- [ ] Then the files between 800 and 1,500 lines (list made when the ones above are done)
+- [ ] Launcher files already past 800: `ui/screens/settings/ButtonCaptureDialog.kt` (1,197), `livetv/lists/ListChannels.kt` (1,020)
+
+## Step 6: Front end and UI
+
+Each item is checked on the TV emulator against the Step 3 screenshots, and on a phone for the screens Mobile covers.
+
+- [ ] D-pad focus on every screen: no dead ends, focus visible, Back returns focus where it came from, Home goes to the top.
+- [ ] Unnecessary redraws: Compose compiler reports (`compose_stability_config.conf` exists) and Layout Inspector recomposition counts on Home, the guide and the player.
+- [ ] One set of theme tokens: colours, spacing, corner radius and type from `ui/theme`, not literals in screens.
+- [ ] One look for panels and dialogs (`LauncherPanel` and the settings cards): same paddings, titles, focus style.
+- [ ] Text: hard-coded strings moved into string resources; truncation and marquee consistent.
+- [ ] Accessibility: content descriptions on icon-only buttons; TalkBack reads the main screens.
+- [ ] Sizes: 720p, 1080p and 4K TVs, overscan-safe margins, phone portrait and landscape.
+- [ ] Loading, empty and error states on every screen that loads data.
+
+## Step 7: Repo hygiene
+
+- [ ] Root Markdown files (`ACCESSIBILITY_HANDOVER`, `BUILT_IN_USENET`, `CONTROLS`, `MUSIC-PORTING`,
+      `MUSIC_RELEASE_NOTES`, `STREAM_FALLBACK`, `TEST_NOTES`, ...): move the ones still useful into `docs/`, delete the rest.
+- [ ] Workflows nothing uses anymore (check each one's last run first).
+- [ ] `docs/INDEX.md` and `docs/MAP.md` match the final layout.
+- [ ] Root folders that aren't part of the build (`org/`, `tools/`, `design/`, `nuvio-livetv.patch`, ...): keep, move or delete.
+
+---
+
+## Exceptions
+
+Files allowed over 800 lines, and dead-code reports deliberately kept, with the reason:
+
+| What | Why |
+|---|---|
+| `com/k2fsa/sherpa/onnx/*` | Vendored sherpa-onnx API; must match the downloaded library version |
+
+## Found along the way
+
+Problems noticed while working on another item. Add a line; whoever takes it moves it into the right step.
+
+**Unit tests that already fail** (on `dev` and `1.2.5` before the merge too):
+
+- [ ] `CatalogOrderViewModelTest` (5): positions off by one since the Apps row is listed among the collections.
+- [ ] `CurioEngineTest`, `CurioFilterTest`, `CurioMoodShelfTest` (5): Nuvio One's own Curio tests disagree with its code.
+- [ ] `LauncherManifestTest` (3): reads only `src/main/AndroidManifest.xml`; the HOME filter and accessibility service are in `src/launcher/AndroidManifest.xml`.
+- [ ] `SettingsCatalogTest` (1): doesn't expect the Curio settings category Nuvio One added in beta.5.1.
+- [ ] `LiveTvImportProgressPreferencesTest` (3), `MdbListLibraryServiceTest` (2), `RecordingNameTest` (1), `TraktAuthServiceTest` (2).
+- [ ] `LiveTvPlaylistStreamingTest` (2): "disabled or unmarked stray filtering" fails everywhere; "a malformed header value" passes on its own but fails after it in the same class, so the tests share state.
+- [ ] Robolectric tests (`BadStreamLinksAutoPlayTest`, `PlaybackLinkCheckTest`, `PlaybackImageCacheTest`) need its Android jars from Maven Central; on a throttled machine they fail before running. Cache them in CI.
+
+**From newell00's scan of the Nuvio One code:**
+
+- [ ] Private details in info logs: SMB share hosts and paths, bad-link keys, Curio title lookups.
+- [ ] `NuvioNavHost` `onPlayDownload` uses `CoroutineScope(Dispatchers.Main).launch` outside any lifecycle, so a double press opens the player twice.
+- [ ] Duplicated helpers: five byte-size formatters, three sha1, two `countryOf`.
+- [ ] Regexes rebuilt on every call in `AddonChannels.cleanName`, `ChannelNameTags` and `RugbyLive`.
+- [ ] Sports: if Back still misbehaves with the hold-OK fix in, look at `SportsLaunch.dropReturn()`, which clears "Back returns to Sports" when the guide is disposed more than 5 seconds after opening.
+
+## Log
+
+| Date | Step | What | Commit |
+|---|---|---|---|
+| 2026-12-08 | 1 | One Curio row in side-menu settings | `6c2eca8` |
+| 2026-12-08 | 2 | Hard fork: rules, guard, merge tools, upstream workflows | `c167820` |
+| 2026-12-08 | 1 | Merge `dev` into `1.2.5` on Nuvio One 1.2.0-beta.5.2 | `60e168e` |
