@@ -1296,11 +1296,6 @@ class LiveTvViewModel @Inject constructor(
     /** Re-downloads every guide and rebuilds the assignable channel lists. */
     fun fullEpgScan() = repository.refreshEpgOnly()
 
-    fun resetChannelEpg(channel: LiveChannel) = viewModelScope.launch {
-        prefs.setEpgOverride(channel.key, null)
-        notePendingEpg(channel.key, null)
-    }
-
     /**
      * "Unassign" in Assign EPG: the channel shows no guide at all (it used to only undo a
      * hand-picked guide, so automatically matched channels didn't change). Pressed again on an
@@ -1656,7 +1651,6 @@ class LiveTvViewModel @Inject constructor(
         prefs.addManyToCustomGroup(id, channels.map { it.key })
     }
 
-    fun addToGroup(groupId: String, channel: LiveChannel) = viewModelScope.launch { prefs.addToCustomGroup(groupId, channel.key) }
     fun removeFromGroup(groupId: String, channel: LiveChannel) = viewModelScope.launch { prefs.removeFromCustomGroup(groupId, channel.key) }
     fun moveInGroup(groupId: String, channel: LiveChannel, delta: Int) = viewModelScope.launch {
         prefs.moveInCustomGroup(groupId, channel.key, delta)
@@ -1708,9 +1702,6 @@ class LiveTvViewModel @Inject constructor(
         }
         return scheduler.addSeries(channel, program, newOnly)
     }
-
-    fun isSeries(channel: LiveChannel, program: EpgProgram): Boolean =
-        scheduler.seriesFor(channel.key, titleMarks(program.title).title) != null
 
     /** Every recording (for the REC marks in the guide and the player). */
     val recordings = recorder.recordings

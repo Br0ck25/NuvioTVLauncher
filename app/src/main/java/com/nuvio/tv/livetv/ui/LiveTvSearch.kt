@@ -296,7 +296,7 @@ fun LiveTvSearchPreview(results: LiveTvSearchResults, modifier: Modifier = Modif
     val settings by vm.settings.collectAsStateWithLifecycle()
     // Back on search after a details page (the player was let go meanwhile): start it again.
     LaunchedEffect(results.previewKey) {
-        val key = results.previewKey ?: return@LaunchedEffect
+        val key = results.previewKey
         if (vm.playback.state.value.channelKey != key) {
             results.hits.firstOrNull { it.channel.key == key }?.let { vm.preview(it.channel) }
         }
@@ -378,19 +378,10 @@ private fun LiveSearchCard(
                 )
             }
             if (live) {
-                ProgressBar(p!!.progress(now), Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(6.dp))
+                ProgressBar(p.progress(now), Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(6.dp))
             }
         }
     )
-}
-
-private fun startsInLabel(ms: Long): String {
-    val min = (ms / 60_000L).coerceAtLeast(1)
-    return when {
-        min < 60 -> "in $min min"
-        min < 24 * 60 -> "in ${min / 60}h ${min % 60}m"
-        else -> "in ${min / (24 * 60)} days"
-    }
 }
 
 /**

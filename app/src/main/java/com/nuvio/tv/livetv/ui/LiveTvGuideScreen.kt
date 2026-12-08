@@ -162,7 +162,6 @@ private fun nextMidnight(ms: Long): Long = java.util.Calendar.getInstance().appl
 
 @Composable
 fun LiveTvGuideScreen(
-    onOpenFullscreen: () -> Unit,
     onOpenSettings: () -> Unit,
     onOpenRecordings: () -> Unit = {},
     onFindInNuvio: () -> Unit = {},
@@ -187,7 +186,6 @@ fun LiveTvGuideScreen(
         return
     }
     LiveTvGuideScreenBody(
-        onOpenFullscreen = onOpenFullscreen,
         onOpenSettings = onOpenSettings,
         onOpenRecordings = onOpenRecordings,
         onOpenMultiview = onOpenMultiview,
@@ -204,7 +202,6 @@ fun LiveTvGuideScreen(
 
 @Composable
 private fun LiveTvGuideScreenBody(
-    onOpenFullscreen: () -> Unit,
     onOpenSettings: () -> Unit,
     /** Opens Recordings (the ● button beside the ⚙). */
     onOpenRecordings: () -> Unit = {},
@@ -596,7 +593,6 @@ private fun LiveTvGuideScreenBody(
             runCatching { groupsFocus.requestFocus() }
         }
     }
-    val selectedGroupTitle = ui.groups.firstOrNull { it.id == ui.selectedGroupId }?.title ?: "All channels"
     // The group on screen gets its listings for every day ahead (Guide Days Ahead), in the
     // background, so scrolling ahead in it doesn't run out after half a day.
     // Also after a guide update, which keeps only the hours around now in memory.
@@ -1285,7 +1281,6 @@ private fun LiveTvGuideScreenBody(
                 englishEvent = headerChannel?.key in presentation.eventLabels,
                 block = headerBlock,
                 poster = headerPoster,
-                onSurfaceAttached = { viewModel.playback.onSurfaceAttached() },
                 onPreviewBounds = { previewBounds = it },
                 onGlassBounds = { headerGlassBounds = it },
                 gearFocus = guideGearFocus,
@@ -1303,7 +1298,6 @@ private fun LiveTvGuideScreenBody(
                 settings = settings,
                 now = now,
                 showPreview = settings.showPreview,
-                player = viewModel.playback.player,
                 playingKey = playback.channelKey,
                 playbackBuffering = playback.isBuffering,
                 playbackError = playback.error,
@@ -2042,7 +2036,6 @@ private fun LiveTvGuideScreenBody(
         // shape on most TVs, so its four corners are painted over in exactly what's behind
         // them (the background and the theme glow), which looks the same.
         if (!fullscreen && pb != null && rb != null && pb.width > 1f) {
-            val bg = NuvioTheme.colors.Background
             val backdropResolved = resolveBackdrop(settings.guideBackdrop)
             val accent = NuvioTheme.colors.Secondary
             val glowTop = NuvioTheme.colors.BackgroundElevated
@@ -2326,7 +2319,6 @@ private fun LiveTvGuideScreenBody(
                 style = menuStyle,
                 hazeState = panelHaze,
                 modifier = Modifier.align(Alignment.CenterEnd),
-                onDone = closeLogoPanel,
                 onLeft = { runCatching { gridFocus.requestFocus() } },
                 focusTick = logoPanelFocusTick
             )
@@ -2871,14 +2863,11 @@ private fun GuideHeader(
     settings: LiveTvSettings,
     now: Long,
     showPreview: Boolean,
-    player: androidx.media3.common.Player?,
     playingKey: String?,
     playbackBuffering: Boolean,
     playbackError: String?,
     catchupTitle: String?,
     status: String?,
-    /** The preview took over the picture (the player checks the picture actually starts). */
-    onSurfaceAttached: () -> Unit = {},
     /** Where the preview window is on screen (null when it isn't shown). */
     onPreviewBounds: (androidx.compose.ui.geometry.Rect?) -> Unit = {},
     /** Where the header's glass panel is (the preview sits on it). */
@@ -2996,7 +2985,7 @@ private fun GuideHeader(
                     Spacer(Modifier.height(6.dp))
                 }
                 val schedule = block?.program?.channelNameSchedule
-                val p = if (schedule == null) rememberShowDetails(channel.key, block?.program) else block?.program
+                val p = if (schedule == null) rememberShowDetails(channel.key, block?.program) else block.program
                 if (GuideInfoPart.TITLE !in hid) {
                     LiveText(
                         text = p?.infoTitleForGuide(englishEvent) ?: channelName,
@@ -3785,7 +3774,7 @@ private fun GroupColumn(
                     stepScope.launch {
                         runCatching { listState.scrollToItem(0) }
                         androidx.compose.runtime.withFrameNanos { }
-                        val toSearch = hasSearch && runCatching { searchFocusRequester!!.requestFocus() }.isSuccess
+                        val toSearch = hasSearch && runCatching { searchFocusRequester.requestFocus() }.isSuccess
                         if (!toSearch) rowKeys.firstOrNull()?.let { k ->
                             focusedKey = k
                             runCatching { requesterFor(k).requestFocus() }
@@ -4155,7 +4144,7 @@ private fun ChannelContextMenu(
             if (!generated && canRestart && (program == null || (now >= program.startMs && now < program.stopMs))) item {
                 MenuItem(restartLabel, onClick = onRestart)
             }
-            if (canCatchup) item { MenuItem("Play from archive: ${titleMarks(program!!.titleForGuide(englishEvent)).title}", onClick = { onCatchup(program!!) }) }
+            if (canCatchup) item { MenuItem("Play from archive: ${titleMarks(program.titleForGuide(englishEvent)).title}", onClick = { onCatchup(program) }) }
             if (program != null || streamProgram != null) {
                 item { MenuHeader("This show") }
                 if (program != null) item { MenuItem("Program info", Modifier.focusRequester(infoItem), onClick = onProgramInfo) }
@@ -4438,7 +4427,6 @@ private fun EpgSidePanel(
                 EpgPanelButton(
                     icon = icon,
                     label = label,
-                    style = style,
                     modifier = Modifier
                         .weight(1f)
                         .then(if (i == 0) Modifier.focusRequester(buttonsFocus) else Modifier)
@@ -4475,7 +4463,6 @@ private fun EpgSidePanel(
                     EpgPanelButton(
                         icon = if (id == sourceFilter) Icons.Default.Check else Icons.Default.Tv,
                         label = label,
-                        style = style,
                         modifier = Modifier
                             .widthIn(min = 104.dp)
                             .then(if (i == 0) Modifier.focusRequester(chipsFocus) else Modifier)
@@ -4545,7 +4532,6 @@ private fun EpgSidePanel(
                 EpgPanelRow(
                     row = r,
                     selected = selected,
-                    style = style,
                     modifier = (if (index == focusIndex) Modifier.focusRequester(itemFocus) else Modifier)
                         .onFocusChanged { if (it.isFocused) focusIndex = index },
                     onClick = { onPick(r.source, r.entry) }
@@ -4581,47 +4567,6 @@ private fun EpgSidePanel(
     }
 }
 
-/** Item colors copied from Nuvio's side menu, for whichever menu appearance is selected. */
-private data class MenuItemColors(val background: Color, val content: Color, val secondary: Color)
-
-@Composable
-private fun menuItemColors(style: LiveMenuStyle, focused: Boolean, selected: Boolean): MenuItemColors {
-    val colors = NuvioTheme.colors
-    val target = if (style == LiveMenuStyle.CLASSIC) {
-        // Classic drawer: theme focus fill; the current choice filled with the accent.
-        when {
-            focused -> MenuItemColors(colors.FocusBackground, colors.TextPrimary, colors.TextSecondary)
-            selected -> MenuItemColors(colors.Secondary, colors.OnSecondary, colors.OnSecondary.copy(alpha = 0.8f))
-            else -> MenuItemColors(Color.Transparent, colors.TextSecondary, colors.TextTertiary)
-        }
-    } else {
-        // Modern panel: soft white when focused, accent tint and accent text for the current choice.
-        val accent = NuvioTheme.palette.secondary
-        MenuItemColors(
-            background = when {
-                focused && selected -> accent.copy(alpha = 0.28f)
-                focused -> Color.White.copy(alpha = 0.12f)
-                selected -> accent.copy(alpha = 0.15f)
-                else -> Color.Transparent
-            },
-            content = when {
-                selected -> accent
-                focused -> colors.TextPrimary
-                else -> colors.text.onOverlay
-            },
-            secondary = colors.TextSecondary
-        )
-    }
-    val bg by androidx.compose.animation.animateColorAsState(target.background, androidx.compose.animation.core.tween(150), label = "menuItemBg")
-    val fg by androidx.compose.animation.animateColorAsState(target.content, androidx.compose.animation.core.tween(150), label = "menuItemFg")
-    return MenuItemColors(bg, fg, target.secondary)
-}
-
-@Composable
-private fun menuItemShape(style: LiveMenuStyle): androidx.compose.ui.graphics.Shape =
-    if (style == LiveMenuStyle.CLASSIC) NuvioTheme.shapes.navItem
-    else RoundedCornerShape(com.nuvio.tv.ui.theme.NuvioRadii.tokens.full)
-
 /** Assign EPG tiles: the guide's own look (theme surface, focus fill and ring). */
 @Composable
 private fun epgTileColors(focused: Boolean, selected: Boolean): LiveCellColors = liveCellColors(
@@ -4632,7 +4577,7 @@ private fun epgTileColors(focused: Boolean, selected: Boolean): LiveCellColors =
 
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
-private fun EpgPanelRow(row: EpgRow, selected: Boolean, style: LiveMenuStyle, modifier: Modifier, onClick: () -> Unit) {
+private fun EpgPanelRow(row: EpgRow, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
     val colors = epgTileColors(focused, selected)
     val shape = RoundedCornerShape(liveCorner())
@@ -4687,7 +4632,6 @@ private fun EpgPanelRow(row: EpgRow, selected: Boolean, style: LiveMenuStyle, mo
 private fun EpgPanelButton(
     icon: androidx.compose.ui.graphics.vector.ImageVector,
     label: String,
-    style: LiveMenuStyle,
     modifier: Modifier,
     onClick: () -> Unit
 ) {
@@ -4713,8 +4657,6 @@ private fun EpgPanelButton(
         LiveText(label, color = colors.text, size = 12.sp)
     }
 }
-
-private const val EPG_PICKER_LIMIT = 300
 
 // Made once: making a pattern is slow, and these run for every guide channel.
 private val EPG_KEY_PREFIX = Regex("""^[a-z]{2,3}\s*[:|]\s*""")
@@ -4752,23 +4694,6 @@ internal fun epgClosestRow(entries: List<com.nuvio.tv.livetv.model.EpgChannelEnt
 }
 
 private fun epgSearchSeed(name: String): String = com.nuvio.tv.livetv.data.ChannelNameCleaner.clean(name)
-
-/** Every word of the query must appear in one of the channel's names or its id. */
-private fun filterEpgChannels(
-    channels: List<com.nuvio.tv.livetv.model.EpgChannelEntry>,
-    query: String
-): List<com.nuvio.tv.livetv.model.EpgChannelEntry> {
-    val words = query.lowercase().split(Regex("""\s+""")).filter { it.isNotBlank() }
-    if (words.isEmpty()) return channels.take(EPG_PICKER_LIMIT)
-    val scored = channels.mapNotNull { c ->
-        val haystack = (c.names + c.id).joinToString(" ").lowercase()
-        if (words.all { it in haystack }) {
-            val exact = c.names.any { it.equals(query.trim(), ignoreCase = true) }
-            c to if (exact) 0 else 1
-        } else null
-    }
-    return scored.sortedBy { it.second }.map { it.first }.take(EPG_PICKER_LIMIT)
-}
 
 private data class TextPrompt(
     val title: String,
@@ -4867,7 +4792,7 @@ private fun ProgramInfoDialog(
     val first = remember { FocusRequester() }
     val block = target.block
     val schedule = block?.program?.channelNameSchedule
-    val p = if (schedule == null) rememberShowDetails(target.channel.key, block?.program) else block?.program
+    val p = if (schedule == null) rememberShowDetails(target.channel.key, block?.program) else block.program
     val infoBell = if (schedule == null) com.nuvio.tv.livetv.calendar.rememberLiveBell(p, target.channel) else null
     val scroll = androidx.compose.foundation.rememberScrollState()
     val scope = rememberCoroutineScope()
@@ -4898,13 +4823,13 @@ private fun ProgramInfoDialog(
             val upcoming = schedule == null && p != null && block != null && block.startMs > now
             // For a show that hasn't started, streaming it through Nuvio is the main action.
             if (upcoming) {
-                LiveFocusRow(modifier = Modifier.focusRequester(first), onClick = { onFind(p!!) }) { f ->
+                LiveFocusRow(modifier = Modifier.focusRequester(first), onClick = { onFind(p) }) { f ->
                     LiveText("Find & stream in Nuvio", color = focusedTextColor(f))
                 }
             }
             when {
                 live -> LiveFocusRow(modifier = Modifier.focusRequester(first), onClick = onWatch) { f -> LiveText("Watch", color = focusedTextColor(f)) }
-                archive -> LiveFocusRow(modifier = Modifier.focusRequester(first), onClick = { onCatchup(p!!) }) { f -> LiveText("Play from archive", color = focusedTextColor(f)) }
+                archive -> LiveFocusRow(modifier = Modifier.focusRequester(first), onClick = { onCatchup(p) }) { f -> LiveText("Play from archive", color = focusedTextColor(f)) }
                 upcoming -> LiveFocusRow(onClick = onWatch) { f -> LiveText("Watch channel now", color = focusedTextColor(f)) }
                 else -> LiveFocusRow(modifier = Modifier.focusRequester(first), onClick = onWatch) { f -> LiveText("Watch channel now", color = focusedTextColor(f)) }
             }
@@ -5326,7 +5251,6 @@ private fun LogoSidePanel(
     style: LiveMenuStyle,
     hazeState: dev.chrisbanes.haze.HazeState,
     modifier: Modifier,
-    onDone: () -> Unit,
     /** Left: back to the guide's channels (the panel stays open and follows the highlight). */
     onLeft: () -> Unit = {},
     /** Goes up when the guide asks the panel to take the highlight (Right from the channels). */
@@ -5502,7 +5426,6 @@ private fun LogoSidePanel(
                 EpgPanelButton(
                     icon = icon,
                     label = label,
-                    style = style,
                     modifier = Modifier
                         .weight(1f)
                         .then(if (i == 0) Modifier.focusRequester(buttonsFocus) else Modifier)

@@ -150,7 +150,6 @@ fun LiveTvPlayerScreen(
     KeepScreenAwake(true)
 
     val rootFocus = remember { FocusRequester() }
-    val listFocus = remember { FocusRequester() }
     var bannerVisible by remember { mutableStateOf(true) }
     var bannerToken by remember { mutableIntStateOf(0) }
     var channelOverlay by remember { mutableStateOf(ChannelOverlay.NONE) }
@@ -1246,7 +1245,7 @@ fun LiveTvPlayerScreen(
         val browseProgram = browseChannel?.let { c -> programs[c.key]?.firstOrNull { now >= it.startMs && now < it.stopMs } }
         val browseSettled = browseChannel != null && settledBrowseKey == browseChannel.key
         val browseDetails = rememberShowDetails(
-            if (browseSettled) browseChannel?.key else null,
+            if (browseSettled) browseChannel.key else null,
             if (browseSettled) browseProgram else null
         )
         val browsePoster by androidx.compose.runtime.produceState<String?>(initialValue = null, settledBrowseKey, browseProgram?.title) {
@@ -1326,10 +1325,6 @@ fun LiveTvPlayerScreen(
                     paused = false,
                     controls = emptyList(),
                     focused = null,
-                    captionsOn = false,
-                    audioLabel = "",
-                    sizeLabel = "",
-                    sleepLabel = null,
                     clock = if (settings.clockMode == "never") "" else formatClock(tick, use24h),
                     resolution = null,
                     showNumber = true,
@@ -1510,11 +1505,6 @@ fun LiveTvPlayerScreen(
                     controls = panelControls(mode, paused, canSkip = archive || viewModel.playback.shiftCanSeek(), bell = bellInBar, pin = pinGame != null, backups = anyBackups, sports = multiviewEligible, game = gameButton, sources = listPlaying),
                     focused = controlFocus,
                     onControl = if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) { c -> controlFocus = c; showBanner(); activateControl(c) } else null, // A tap on a bar button
-                    captionsOn = captionsOn,
-                    audioLabel = remember(playback.channelKey, bannerVisible) { viewModel.playback.audioLabel() },
-                    // The same words as the Screen size list (Fit, Crop, Cinema Zoom…).
-                    sizeLabel = context.getString(aspectModeOf(settings.aspectMode).labelResId),
-                    sleepLabel = sleepAt?.let { at -> "Sleep " + ((at - tick).coerceAtLeast(0) / 60_000 + 1) + "m" },
                     clock = if (settings.clockMode == "never") "" else formatClock(tick, use24h),
                     // "1080p · 50 FPS": the frame rate rounded (23.976 -> 24, 59.94 -> 60).
                     resolution = if (playback.videoHeight > 0) {
@@ -2314,7 +2304,7 @@ private fun streamInfoRows(
         add("Channel" to "${channel.number}  ${channel.name}")
         v?.let { f ->
             if (f.width > 0) add("Resolution" to "${f.width} × ${f.height}" + qualityName(f.height)?.let { "  ($it)" }.orEmpty())
-            val size = exo?.videoSize ?: androidx.media3.common.VideoSize.UNKNOWN
+            val size = exo.videoSize
             val par = if (size.width > 0) size.pixelWidthHeightRatio else f.pixelWidthHeightRatio
             val w = if (size.width > 0) size.width else f.width
             val h = if (size.height > 0) size.height else f.height

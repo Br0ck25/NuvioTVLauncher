@@ -186,7 +186,12 @@ that made unused, build, test, tick.
       focus-key and IMDb-rating updaters, a drawer row), 10 parameters (`season` and `episode` on
       `nextUpDismissKey`, `showImdbRatings` on the item builders, trailer preview lists on the rows list),
       4 constants, 21 unused values, 26 redundant null checks and always-true conditions.
-- [ ] `livetv/ui` (20k, 45)
+- [x] `livetv/ui` (20k, 45): an unused "Channel info" dialog (the overlay's own Program info shows the same)
+      and the title helper only it used (and its test), 7 functions and a class nothing uses (old menu item colors and
+      shape, an EPG picker filter, a "starts in" label, a single-channel group add, a series check, an EPG
+      reset that "Unassign" replaced), 11 parameters (`onOpenFullscreen` on the guide, the preview's `player`
+      and `onSurfaceAttached` on the header, four labels the player bar no longer draws), 4 unused values,
+      1 constant, 15 redundant null checks and always-true conditions. Left: see the Live TV item below.
 - [ ] `ui/screens/detail` (15k, 28)
 - [ ] `ui/components` (15k, 73)
 - [ ] `livetv/data`, `livetv/model` (17k, 49)
@@ -358,7 +363,7 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 - [ ] `LauncherManifestTest` (3): reads only `src/main/AndroidManifest.xml`; the HOME filter and accessibility service are in `src/launcher/AndroidManifest.xml`.
 - [ ] `SettingsCatalogTest` (1): doesn't expect the Curio settings category Nuvio One added in beta.5.1.
 - [ ] `LiveTvImportProgressPreferencesTest` (3), `MdbListLibraryServiceTest` (2), `RecordingNameTest` (1), `TraktAuthServiceTest` (2).
-- [ ] `LiveTvPlaylistStreamingTest` (2): "disabled or unmarked stray filtering" fails everywhere; "a malformed header value" passes on its own but fails after it in the same class, so the tests share state.
+- [ ] `LiveTvPlaylistStreamingTest` (2): "disabled or unmarked stray filtering" fails everywhere; "a malformed header value" passes on its own but fails after it in the same class, so the tests share state. Run with all of `com.nuvio.tv.livetv.*`, "streaming preserves whole-playlist stray decisions" fails too, and passes alone.
 - [ ] Robolectric tests (`BadStreamLinksAutoPlayTest`, `PlaybackLinkCheckTest`, `PlaybackImageCacheTest`) need its Android jars from Maven Central; on a throttled machine they fail before running. Cache them in CI.
 
 **Build** (for Step 8):
@@ -394,6 +399,12 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       `WeTrakrAccount.resumePolling`, and nothing calls it, so a pending sign-in may not resume polling when
       the screen is reopened. Wire it to the screen opening, or remove both.
 
+- [ ] Live TV, three things with nothing wired to them: the guide's channel menu takes an `onSearch` that
+      opens Nuvio search limited to live channels (`LiveTvSearchBridge.GUIDE`), but the menu has no Search
+      item; `LiveTvSettingsViewModel.restoreFromFile` (restore a backup from a .json file) has no caller; and
+      `LiveTvViewModel.rememberPriority` (which channels to fill in first next time) has no caller. Wire each
+      up, or remove it.
+
 - [ ] `core/curio`: `CurioStore.markPrompted`, `isPromptDue`, `react`'s `promptKey` and the stored `prompted`
       list have no caller (the deleted "How was it?" card never called them either). The list is saved and
       synced, so remove it with care.
@@ -410,7 +421,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | `ui/screens/home` pass | this commit |
+| 2026-12-08 | 4 | `livetv/ui` pass | this commit |
+| 2026-12-08 | 4 | `ui/screens/home` pass | `14337db` |
 | 2026-12-08 | 4 | `livetv/sports` pass | `ac91808` |
 | 2026-12-08 | 4 | `music` and `music/bitchord` pass | `4e29de7` |
 | 2026-12-08 | 4 | `ui/screens/settings` pass | `cc51a10` |

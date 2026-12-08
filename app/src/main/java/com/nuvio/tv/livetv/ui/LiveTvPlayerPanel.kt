@@ -212,10 +212,6 @@ internal fun LiveTvPlayerPanel(
     controls: List<PanelControl>,
     focused: PanelControl?,
     onControl: ((PanelControl) -> Unit)? = null, // A finger on a bar button (phone)
-    captionsOn: Boolean,
-    audioLabel: String,
-    sizeLabel: String,
-    sleepLabel: String?,
     clock: String,
     resolution: String?,
     showNumber: Boolean,
@@ -373,7 +369,7 @@ internal fun LiveTvPlayerPanel(
                         ScrollingDescription(line.ifEmpty { " " }, size = 12.sp, color = colors.TextSecondary, maxLines = if (full) 2 else 1)
                     }
                     // The seek hint sits above the bar, so the bar's row makes room for it.
-                    val seekHint = full && showProgress && timeline != null && PanelControl.TIMELINE in controls
+                    val seekHint = full && showProgress && PanelControl.TIMELINE in controls
                     if (full || showProgress) {
                         Spacer(Modifier.height(if (seekHint) 22.dp else 6.dp))
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -395,7 +391,7 @@ internal fun LiveTvPlayerPanel(
                             }
                             Box(Modifier.weight(1f)) {
                                 when {
-                                    showProgress && timeline != null -> GlassTimeline(timeline, grabbed = focused == PanelControl.TIMELINE, hint = seekHint)
+                                    showProgress -> GlassTimeline(timeline, grabbed = focused == PanelControl.TIMELINE, hint = seekHint)
                                     // Progress bar off: the times, as words.
                                     timeline != null -> LiveText(
                                         timeline.leftLabel + " – " + timeline.rightLabel + "  ·  " + timeline.status,
@@ -457,7 +453,7 @@ internal fun LiveTvPlayerPanel(
                                 "UP NEXT" + (nextTime?.let { " · " + it.substringBefore(" –") } ?: ""),
                                 size = 10.sp, weight = FontWeight.Bold, color = colors.TextTertiary
                             )
-                            LiveText(nextTitle!!, size = 13.sp, weight = FontWeight.Bold, color = colors.TextPrimary, maxLines = 2)
+                            LiveText(nextTitle, size = 13.sp, weight = FontWeight.Bold, color = colors.TextPrimary, maxLines = 2)
                         }
                     }
                 }

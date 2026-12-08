@@ -2127,9 +2127,6 @@ private fun PlaybackNavHost(
 
         forkPageComposable(Screen.LiveTv.route) {
             com.nuvio.tv.livetv.ui.LiveTvGuideScreen(
-                onOpenFullscreen = {
-                    navController.navigate(Screen.LiveTvPlayer.route) { launchSingleTop = true }
-                },
                 onOpenSettings = { navController.navigate(Screen.LiveTvSettings.route) },
                 // Recordings opens from the guide now (Back comes back to the guide).
                 onOpenRecordings = { navController.navigate(Screen.Recordings.route) { launchSingleTop = true } },
