@@ -340,7 +340,11 @@ Fix what the profiler and StrictMode show first. Then make the structure easier 
       Sports (the minute tick that ends live games, its safety round and its new-day round). Left running on
       purpose: the phone setup page's close-when-idle check (security), Live TV reminders, and Home's own loops,
       which only count (Compose pauses drawing when the launcher is stopped, but `delay` loops keep going).
-- [ ] Coroutines and flows that outlive their screen (scopes, `stateIn` with `Eagerly`)
+- [x] Coroutines and flows that outlive their screen (scopes, `stateIn` with `Eagerly`). No `GlobalScope`; the
+      hand-made scopes belong to app-wide singletons, except a saved download's subtitle load in `NuvioNavHost`,
+      which ran in a scope of its own and could start the player after you had left Library: it now ends with the
+      Library page. `Eagerly` in a view model ends with it; the one fed by a timer, Home's Sports rows (rebuilt every
+      minute), now waits while another app is in front.
 - [ ] Errors swallowed silently (`runCatching { }` with the failure dropped, empty `catch`)
 - [ ] Duplicate helpers across `livetv`, `music`, `ui` and `core` (HTTP clients, image loading, time formatting, title matching)
 
@@ -613,7 +617,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 5 | Background work waits while another app is in front; MAP stays launcher-only | this commit |
+| 2026-12-08 | 5 | Scopes: download playback tied to Library, Home Sports clock waits | this commit |
+| 2026-12-08 | 5 | Background work waits while another app is in front; MAP stays launcher-only | d49648a |
 | 2026-12-08 | 4 | `LAUNCHER_TOUCHPOINTS.md` deleted | 590f211 |
 | 2026-12-08 | 4 | Resources pass | 0db409b |
 | 2026-12-08 | 4 | VPN, ffmpeg and baseline profile modules pass | 8f74128 |

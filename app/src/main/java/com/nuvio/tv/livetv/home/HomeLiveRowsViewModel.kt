@@ -124,7 +124,11 @@ class HomeLiveRowsViewModel @Inject constructor(
     }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
 
     private val sportsClock = kotlinx.coroutines.flow.flow {
-        while (true) { emit(System.currentTimeMillis()); delay(60_000) }
+        while (true) {
+            emit(System.currentTimeMillis())
+            delay(60_000)
+            com.nuvio.tv.core.launcher.LauncherInFront.await() // Home stays alive behind other apps
+        }
     }
 
     /**

@@ -2044,6 +2044,7 @@ private fun PlaybackNavHost(
         }
 
         rootComposable(Screen.Library.route) {
+            val downloadPlayScope = androidx.compose.runtime.rememberCoroutineScope()
             LibraryScreen(
                 showBuiltInHeader = !hideBuiltInHeaders,
                 onNavigateToDetail = { itemId, itemType, addonBaseUrl ->
@@ -2083,7 +2084,7 @@ private fun PlaybackNavHost(
                     if (playable != null) {
                         // Subtitles saved beside the download are read off the device or the share
                         // first (off the main thread), then handed to the player for this URL.
-                        kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Main).launch {
+                        downloadPlayScope.launch {
                             val subtitles = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                                 runCatching { com.nuvio.tv.core.downloads.DownloadSubtitles.load(context, item) }
                                     .getOrDefault(emptyList())
