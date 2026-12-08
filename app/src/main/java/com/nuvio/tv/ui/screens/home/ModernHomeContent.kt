@@ -1330,9 +1330,14 @@ fun ModernHomeContent(
             item = selectedOptionsItem,
             onDismiss = { optionsItem.value = null },
             onRemove = {
-                val targetIndex = if (uiState.continueWatchingItems.size <= 1) null
-                else (lastFocusedContinueWatchingIndex.intValue).coerceAtMost(uiState.continueWatchingItems.size - 2).coerceAtLeast(0)
-                pendingRowFocusKey.value = if (targetIndex != null) "continue_watching" else null
+                // A YouTube video sits in its own row: the focus stays there, not in Continue Watching.
+                val fromYoutubeRow = com.nuvio.tv.youtube.YouTubeProgress.isYouTubeId(selectedOptionsItem.contentId())
+                val rowItems = if (fromYoutubeRow) uiState.youtubeContinueWatchingItems else uiState.continueWatchingItems
+                val targetIndex = if (rowItems.size <= 1) null
+                else (lastFocusedContinueWatchingIndex.intValue).coerceAtMost(rowItems.size - 2).coerceAtLeast(0)
+                pendingRowFocusKey.value = if (targetIndex != null) {
+                    if (fromYoutubeRow) MODERN_YOUTUBE_ROW_KEY else "continue_watching"
+                } else null
                 pendingRowFocusIndex.value = targetIndex
                 pendingRowFocusNonce.intValue++
                 onRemoveContinueWatching(
@@ -1364,7 +1369,9 @@ fun ModernHomeContent(
                 pendingRowFocusNonce.intValue++
                 onMarkContinueWatchingWatched(selectedOptionsItem)
                 optionsItem.value = null
-            }
+            },
+            // A YouTube video has no details page.
+            showDetails = !com.nuvio.tv.youtube.YouTubeProgress.isYouTubeId(selectedOptionsItem.contentId())
         )
     }
 }

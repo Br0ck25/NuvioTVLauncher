@@ -28,10 +28,10 @@ class RecordingShareMediaTest {
     )
 
     @Test
-    fun `a joined recording on a share plays its joined file, even though none of it is here`() {
+    fun `a joined recording on a share plays through its playlist, even though none of it is here`() {
         val file = RecordingMedia.mediaFile(rec(smb = true, joined = "Death in Paradise 2026-11-30 20-00.ts"))
 
-        assertEquals("Death in Paradise 2026-11-30 20-00.ts", file.name)
+        assertEquals(RecordingMedia.PLAYLIST, file.name)
         // Nothing exists locally: the check must not depend on it.
         assertEquals(false, file.isFile)
     }

@@ -6,6 +6,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.domain.model.CatalogDescriptor
+import com.nuvio.tv.core.curio.curioHomeKey
 import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.Collection
 import com.nuvio.tv.domain.model.HomeLayout
@@ -769,6 +770,7 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
     _fullCatalogRows.update { rows ->
         if (rows == fullRowsFiltered) rows else fullRowsFiltered
     }
+    curioCatalogFeed.publish(fullRowsFiltered)
 
     heroItemOrder = baseHeroItems.map { it.id }
 
@@ -784,6 +786,7 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
             val liveVodKeys = vodRowKeys
             val emptyLiveKeys = emptyLiveRowKeys
             val liveVodCatalogs = vodRowsCache
+            val curioRows = curioHomeRowsCache
             collectionsCache.forEach { collection ->
                 val key = "collection_${collection.id}"
             if (collection.pinToTop && key !in disabledHomeCatalogKeys && addedCollectionIds.add(collection.id)) {
@@ -794,6 +797,13 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
             if (key in disabledHomeCatalogKeys) continue
             if (key == com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY) {
                 installedAppsCache.takeIf { it.isNotEmpty() }?.let { add(HomeRow.InstalledApps(it)) }
+                continue
+            }
+            if (com.nuvio.tv.core.curio.isCurioHomeKey(key)) {
+                // A Curio mood row sits where Home's order (and Reorder Home Catalogs) puts it.
+                curioRows.firstOrNull { it.curioHomeKey() == key }
+                    ?.takeIf { it.items.isNotEmpty() }
+                    ?.let { add(HomeRow.Catalog(it)) }
                 continue
             }
             val liveTitle = liveTitles[key]
@@ -1271,5 +1281,27 @@ internal fun HomeViewModel.refreshVisibleCatalogsPipeline(requestedByUser: Boole
     pendingCatalogLoads += toRefresh.size
     toRefresh.forEach { (addon, catalog) ->
         loadCatalogPipeline(addon, catalog, generation, isRefresh = true, requestedByUser = requestedByUser, forceReplace = forceReplace)
+    }
+}
+
+/**
+ * Curio's mood rows. When the moods switched on change, their place in the order is rebuilt; when
+ * the rows change, the Home rows are refreshed.
+ */
+internal fun HomeViewModel.observeCurioHomePipeline() {
+    val picks = curioHomePicks ?: return
+    picks.start(viewModelScope)
+    viewModelScope.launch {
+        picks.homeRowKeys.collectLatest {
+            rebuildCatalogOrder(addonsCache)
+            scheduleUpdateCatalogRows()
+        }
+    }
+    viewModelScope.launch {
+        picks.rows.collectLatest { rows ->
+            if (rows == curioHomeRowsCache) return@collectLatest
+            curioHomeRowsCache = rows
+            scheduleUpdateCatalogRows()
+        }
     }
 }

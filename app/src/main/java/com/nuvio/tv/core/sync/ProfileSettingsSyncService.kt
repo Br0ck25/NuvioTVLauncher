@@ -146,7 +146,10 @@ private val localOnlyPlayerProfileSettingsKeys = setOf(
     "migration_allow_large_target_buffer_off_done",
     "migration_buffer_budget_managed_exo_done",
     "migration_vod_cache_back_buffer_zeroed_done",
-    "nuvio_performance_mode_enabled"
+    "nuvio_performance_mode_enabled",
+    // The stream Filters (codec, resolution, HDR, debrid-first) are per device: a 1080p-only filter on a
+    // 4K TV must not follow the profile to the TV that plays 4K.
+    "stream_list_filters"
 )
 
 // 4K trailers depend on the device's RAM, so a choice made on one device must not reach another.

@@ -9,7 +9,6 @@ import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.core.player.LastPlaybackDiagnostics
 import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.domain.model.AuthState
-import com.nuvio.tv.livetv.crash.CrashCatcher
 import com.nuvio.tv.livetv.model.LiveTvLoadReport
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -115,13 +114,8 @@ object DebugReportBuilder {
             section("LIVE TV")
             appendLine(LiveTvLoadReport.shortText(limit = 8_000))
 
-            runCatching { CrashCatcher.lastReport(context) }
-                .getOrNull()
-                ?.takeIf { it.isNotBlank() }
-                ?.let { crash ->
-                    section("SAVED CRASH OR FREEZE REPORT")
-                    appendLine(crash.take(20_000))
-                }
+            section("LAST CRASH")
+            appendLine(CrashCapture.lastCrash(context) ?: "none recorded")
 
             section("RECENT LOG")
             appendLine(readRecentLogs())
@@ -146,14 +140,22 @@ object DebugReportBuilder {
      */
     private fun readRecentLogs(maxLines: Int = 20_000): String {
         return runCatching {
-            val process = ProcessBuilder(
-                // Same UID, not just this PID: after a native crash the app restarts with a new
-                // PID, and the old process's last lines (including the VLC/native crash) are
-                // exactly what the report needs.
-                "logcat", "-d", "-v", "time", "-t", maxLines.toString(), "--uid=${Process.myUid()}"
-            ).redirectErrorStream(true).start()
-            val output = process.inputStream.bufferedReader().use { it.readText() }
-            process.waitFor()
+            // Same UID, not just this PID: after a native crash the app restarts with a new
+            // PID, and the old process's last lines (including the VLC/native crash) are
+            // exactly what the report needs.
+            var output = runLogcat("-t", maxLines.toString(), "--uid=${Process.myUid()}")
+            // logcat prints its usage text for an option it doesn't know ("Unknown option" on the Shield,
+            // "Unrecognized Option" plus usage on Fire TV). Either way the UID filter didn't run.
+            if (output.contains("Unknown option", true) || output.contains("Unrecognized Option", true) || output.contains("Usage: logcat")) {
+                // Some Android versions (the Shield on Android 11 did) have no --uid, so the report
+                // got only that error. Read the buffer and keep this app's lines: its package name
+                // or its current process id in the brackets.
+                val pkg = BuildConfig.APPLICATION_ID
+                val pidPattern = Regex("\\(\\s*${Process.myPid()}\\)")
+                output = runLogcat("-t", maxLines.toString()).lineSequence()
+                    .filter { it.contains(pkg) || pidPattern.containsMatchIn(it) }
+                    .joinToString("\n")
+            }
             // YouTube's engine logs a "Path not found" line for every optional JSON field it
             // reads. A single video lookup fills the whole buffer with them and pushes the
             // useful YouTubeVM/player lines out, so leave them out of the report.
@@ -168,6 +170,13 @@ object DebugReportBuilder {
         }.getOrElse { error ->
             "Log unavailable (${error.javaClass.simpleName})."
         }
+    }
+
+    private fun runLogcat(vararg args: String): String {
+        val process = ProcessBuilder(listOf("logcat", "-d", "-v", "time") + args).redirectErrorStream(true).start()
+        val output = process.inputStream.bufferedReader().use { it.readText() }
+        process.waitFor()
+        return output
     }
 }
 

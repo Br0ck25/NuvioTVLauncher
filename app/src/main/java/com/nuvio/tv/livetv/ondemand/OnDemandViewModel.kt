@@ -76,7 +76,8 @@ class OnDemandViewModel @Inject constructor(
     private val trailerService: com.nuvio.tv.data.trailer.TrailerService,
     private val watchProgressRepository: com.nuvio.tv.domain.repository.WatchProgressRepository,
     private val watchedSeriesStateHolder: com.nuvio.tv.data.local.WatchedSeriesStateHolder,
-    private val vodTmdb: VodTmdbFallback
+    private val vodTmdb: VodTmdbFallback,
+    private val matchFixes: com.nuvio.tv.livetv.data.TitleMatchFixes
 ) : ViewModel() {
 
     private val imdbIds = com.nuvio.tv.livetv.data.boundedCache<String, String>(2_000)
@@ -464,7 +465,7 @@ class OnDemandViewModel @Inject constructor(
             for (spec in specs) {
                 val requested = if (spec.limit == 0) HOME_PAGE else spec.limit.coerceIn(1, 500)
                 val (kind, raw) = readHomeScreenRow(spec, 0, requested, user, settings, categories, excluded, merge)
-                val page = dedupe(emptyList(), raw)
+                val page = dedupe(emptyList(), hideRemovedFromHome(raw, user, spec))
                 primePosters(page)
                 homeItems[homeScreenRowKey(spec.rowId)] = page
                 homeRowRead[spec.rowId] = raw.size
@@ -540,6 +541,30 @@ class OnDemandViewModel @Inject constructor(
         repository.categories(item.kind).firstOrNull { it.uid == "${item.kind.key}:${item.playlistId}:${item.categoryId}" }?.name
     }.getOrNull().orEmpty()
 
+    /** Titles removed from Home stay off Home's On Demand rows; Continue Watching keeps its own list. */
+    private fun hideRemovedFromHome(items: List<VodItem>, user: LiveUserState, spec: HomeScreenRowSpec): List<VodItem> =
+        if (spec.source == com.nuvio.tv.livetv.home.HomeLiveRow.VOD_CONTINUE || user.vodHiddenHome.isEmpty()) items
+        else items.filterNot { it.uid in user.vodHiddenHome }
+
+    /**
+     * Home's remove on an On Demand card. On a Continue Watching card it removes the saved progress, so it
+     * leaves Continue Watching; on any other card the title stops showing on Home (it stays in On Demand).
+     */
+    fun removeFromHome(metaId: String) {
+        val uid = VodHomeIds.uidOf(metaId) ?: return
+        viewModelScope.launch {
+            if (VodHomeIds.isContinue(metaId)) {
+                watchProgressRepository.removeProgress(VodHomeIds.metaId(uid))
+            } else {
+                prefs.hideVodOnHome(uid)
+                homeItems.keys.filter { it.startsWith("homerow:") }.forEach { key ->
+                    homeItems[key] = homeItems[key].orEmpty().filterNot { it.uid == uid }
+                }
+                publishHomeScreenRows()
+            }
+        }
+    }
+
     fun continueTarget(metaId: String): Pair<VodItem, com.nuvio.tv.domain.model.WatchProgress>? {
         if (!VodHomeIds.isContinue(metaId)) return null
         val item = homeItem(metaId) ?: return null
@@ -565,7 +590,7 @@ class OnDemandViewModel @Inject constructor(
                 offset += raw.size
                 homeRowRead[id] = offset
                 if (raw.size < HOME_PAGE) homeRowEnded += id
-                val more = dedupe(have, raw)
+                val more = dedupe(have, hideRemovedFromHome(raw, user, spec))
                 primePosters(more)
                 homeItems[key] = have + more
                 publishHomeScreenRows()
@@ -1091,6 +1116,90 @@ class OnDemandViewModel @Inject constructor(
         @Volatile var lastSort: VodSort = VodSort.DEFAULT
         const val PAGE = 120
         const val WEEK_MS = 7L * 24 * 60 * 60 * 1000
+    }
+
+    /** The title picked with Fix match for this one, if any (it always wins). */
+    private suspend fun pinned(item: VodItem): LiveTvPosterResolver.Hit? =
+        matchFixes.get(com.nuvio.tv.livetv.data.TitleMatchFixes.vodKey(item.uid))
+
+    /** The pick for this title, for the Fix match window. */
+    fun pinnedNow(item: VodItem): LiveTvPosterResolver.Hit? =
+        matchFixes.fixes.value[com.nuvio.tv.livetv.data.TitleMatchFixes.vodKey(item.uid)]
+
+    /** Shows and movies for the Fix match search. */
+    suspend fun searchMatches(text: String, series: Boolean?, year: Int?) = matchFixes.search(text, series, year)
+
+    /**
+     * Fix match: this title is [picked] from now on (poster, artwork, details, and what it opens);
+     * null goes back to automatic. Also clears a name typed with the old "Fix poster".
+     */
+    fun pickMatch(item: VodItem, picked: com.nuvio.tv.livetv.data.TitleMatchFixes.Candidate?) {
+        viewModelScope.launch {
+            val hit = picked?.let { runCatching { matchFixes.toHit(it) }.rethrowCancel().getOrNull() }
+            if (picked != null && hit == null) return@launch
+            repository.setPosterFix(item, "", null)
+            matchFixes.set(com.nuvio.tv.livetv.data.TitleMatchFixes.vodKey(item.uid), hit, picked?.tmdbId)
+            posters.remove(item.uid)
+            names.remove(item.uid)
+            homeMatched.remove(item.uid)
+            homeHits.remove(item.uid)
+            homeDetailed.remove(item.uid)
+            forgetHomeMatch(item)
+            discardHomeCard(item.uid)
+            if (hit != null) useMatch(item, hit, detailed = true)
+            else {
+                enrichOne(item, urgent = true)
+                if (!homeMatched.containsKey(item.uid)) posterFor(item)
+            }
+            updateHomeRows()
+        }
+    }
+
+
+
+    /** Adult titles are kept off the Home screen and out of Continue Watching. */
+    suspend fun isAdult(item: VodItem): Boolean = runCatching { repository.isAdult(item) }.getOrDefault(false)
+
+    private fun discardHomeCard(uid: String) { discardedHomeShells += uid; markHomeChanged(uid) }
+
+    private fun rememberHomeMatch(uid: String, id: String) {
+        homeItems.values.forEach { (it as? VodHomeItems)?.rememberMatch(uid, id) }
+    }
+
+    private fun forgetHomeMatch(item: VodItem) {
+        VodHomeIds.forgetMatch(item)
+        homeItems.values.forEach { (it as? VodHomeItems)?.forgetMatch(item.uid) }
+    }
+
+    /** A title's match: on its card now, and saved for next time (see [VodMatchJson]). */
+    private suspend fun useMatch(item: VodItem, hit: LiveTvPosterResolver.Hit, detailed: Boolean) {
+        homeHits[item.uid] = hit
+        homeMatched[item.uid] = hit.meta
+        if (detailed && homeMatched.containsKey(item.uid) && homeHits.containsKey(item.uid)) homeDetailed += item.uid
+        // The title's own poster (your poster provider's is made from it when the card is drawn).
+        (hit.meta.rawPosterUrl ?: hit.meta.poster)?.let { posters[item.uid] = it; repository.cachePoster(item, it, hit.meta.name) }
+        hit.meta.name.takeIf { it.isNotBlank() }?.let { names[item.uid] = it }
+        markHomeChanged(item.uid)
+        hit.meta.genres.takeIf { it.isNotEmpty() && hit.addonBaseUrl != VodMatchJson.TMDB_SOURCE }?.let { repository.fillGenres(item, it) }
+        noteMatch(item, hit, detailed)
+    }
+
+    /** Saves a match (and the title's real id, for Home's trailers and details). */
+    private suspend fun noteMatch(item: VodItem, hit: LiveTvPosterResolver.Hit, detailed: Boolean) {
+        VodHomeIds.rememberReal(item, hit.meta.id)
+        rememberHomeMatch(item.uid, hit.meta.id)
+        repository.saveMatch(item, VodMatchJson.encode(hit), detailed)
+    }
+
+    private val discardedHomeShells = ConcurrentHashMap.newKeySet<String>()
+    private val homeRowVersions = ConcurrentHashMap<String, Long>()
+    private val homeMetadataClock = java.util.concurrent.atomic.AtomicLong()
+
+    private fun markHomeChanged(uid: String) {
+        val stamp = homeMetadataClock.incrementAndGet()
+        homeItems.forEach { (row, items) ->
+            if ((items as? VodHomeItems)?.containsUid(uid) == true) homeRowVersions[row] = stamp
+        }
     }
 }
 

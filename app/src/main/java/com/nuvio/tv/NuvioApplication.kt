@@ -95,9 +95,20 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         // Before super.onCreate(): Hilt creates injected services there, and the budget is read once.
         com.nuvio.tv.core.launcher.StartupTiming.mark(this, "Application.onCreate start")
         MemoryBudget.init(this)
+        com.nuvio.tv.data.local.BadStreamLinks.init(this)
+        com.nuvio.tv.core.player.StreamThroughputStore.init(this)
         com.nuvio.tv.core.player.PlaybackDeviceSupport.init(this)
+        // The decoder and screen checks query the system once; do that now, off the main thread, so the first sort isn't slow.
+        Thread { com.nuvio.tv.core.player.PlaybackDeviceSupport.warm() }.start()
         super.onCreate()
         com.nuvio.tv.core.launcher.StartupTiming.mark(this, "dependency graph ready (super.onCreate)")
+        // Live TV fork: why the last app process ended, and memory pressure, for the debug report.
+        com.nuvio.tv.livetv.record.LiveTvProcessReport.start(this)
+        com.nuvio.tv.core.diagnostics.CrashCapture.install(this)
+        // OneTube's engine connections leave from this device's address, not the VPN tunnel (see VpnBypassSockets).
+        com.liskovsoft.sharedutils.okhttp.OkHttpManager.setSocketFactory(
+            com.nuvio.vpn.android.VpnBypassSockets.factory(javax.net.SocketFactory.getDefault())
+        )
         PluginRuntimeHooks.onApplicationCreate(this)
         // Live TV fork: VPN progress lines go into the start-up report.
         com.nuvio.vpn.android.VpnPlaybackProtection.diagnostics =
@@ -106,6 +117,8 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         com.nuvio.tv.livetv.data.VpnReportLines.start()
         // The DNS setting (Live TV settings), before any Live TV or player request.
         com.nuvio.tv.livetv.data.ForkDns.init(this)
+        // Sports scores' name lookups, over the device's own network (not the VPN's).
+        com.nuvio.tv.core.network.VpnBypassDns.init(this)
         // Load locale synchronously so it's available before Activity.attachBaseContext.
         // SharedPreferences reads are fast (cached in memory after first access).
         val tag = getSharedPreferences("app_locale", Context.MODE_PRIVATE)

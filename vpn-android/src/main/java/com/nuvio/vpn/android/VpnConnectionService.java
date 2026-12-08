@@ -11,6 +11,8 @@ import android.os.SystemClock;
 import com.nuvio.vpn.core.ProtectionMode;
 import com.nuvio.vpn.core.VpnPreferences;
 import com.wireguard.config.Config;
+import java.lang.ref.WeakReference;
+import java.net.Socket;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
@@ -33,6 +35,18 @@ public final class VpnConnectionService extends android.net.VpnService {
     private static volatile ProtectionMode requestedMode = ProtectionMode.OFF;
     private static volatile HttpStreamTunnel httpProxy;
     private static final AtomicLong epoch = new AtomicLong();
+    private static volatile WeakReference<VpnConnectionService> live = new WeakReference<>(null);
+
+    /**
+     * Lets a socket skip the tunnel, for requests that must come from the device's own address (the
+     * sports scores, which the score sites refuse from a VPN address). True when there's no tunnel to
+     * skip or the socket was protected.
+     */
+    public static boolean protectSocket(Socket socket) {
+        if (!running) return true;
+        VpnConnectionService service = live.get();
+        return service != null && service.protect(socket);
+    }
     enum Phase { IDLE, STANDBY, CONNECTING, CONNECTED, WAITING, ERROR }
     static final class Snapshot {
         final Phase phase;
@@ -121,6 +135,7 @@ public final class VpnConnectionService extends android.net.VpnService {
 
     @Override public void onCreate() {
         super.onCreate();
+        live = new WeakReference<>(this);
         running = true;
         if (Build.VERSION.SDK_INT >= 26) {
             NotificationChannel channel = new NotificationChannel(CHANNEL, getString(R.string.vpn_profiles_title), NotificationManager.IMPORTANCE_LOW);
@@ -368,6 +383,7 @@ public final class VpnConnectionService extends android.net.VpnService {
     @Override public void onDestroy() {
         destroyed = true;
         running = false;
+        live = new WeakReference<>(null);
         requestedProfile = null;
         requestedMode = ProtectionMode.OFF;
         generation.incrementAndGet();

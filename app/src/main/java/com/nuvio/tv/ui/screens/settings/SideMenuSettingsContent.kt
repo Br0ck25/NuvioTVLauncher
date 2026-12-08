@@ -107,6 +107,10 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
                 } else setHidden(id, !off)
             }
         }
+        SideMenuPages.CURIO -> PageRow(
+            "Curio", "Picks and moods ranked by what you watch and rate. Off: the Curio page leaves the menu",
+            id !in hidden
+        ) { setHidden(id, id !in hidden) }
         SideMenuPages.SEARCH -> PageRow("Search", "Search movies, shows, channels and On Demand", id !in hidden) { setHidden(id, id !in hidden) }
         SideMenuPages.APPS -> PageRow("Apps", "Every app on this device. The Apps row on Home is placed in Reorder Home Catalogs", id !in hidden) { setHidden(id, id !in hidden) }
         SideMenuPages.LIBRARY -> PageRow("Library", "Your saved movies and shows", id !in hidden) { setHidden(id, id !in hidden) }

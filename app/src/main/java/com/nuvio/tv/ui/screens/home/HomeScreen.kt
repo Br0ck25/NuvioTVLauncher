@@ -36,6 +36,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.nuvio.tv.livetv.record.RecordingStorage
+import com.nuvio.tv.ui.screens.player.VodDownloadDialog
 import androidx.tv.material3.Button
 import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
@@ -64,6 +66,17 @@ import com.nuvio.tv.core.tracking.supportsMembershipFor
 import com.nuvio.tv.data.local.StartupAuthNotice
 import com.nuvio.tv.ui.components.posteroptions.TrackingRemovalConfirmationDialog
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.platform.LocalContext
+import dagger.hilt.android.EntryPointAccessors
+import com.nuvio.tv.core.curio.CurioStoreEntryPoint
+import com.nuvio.tv.core.curio.curioRatingKey
+import com.nuvio.tv.ui.screens.curio.MenuRateButton
+import com.nuvio.tv.core.curio.CurioReactions
+import com.nuvio.tv.core.curio.curioRatingOf
+import androidx.compose.runtime.collectAsState
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlin.math.roundToInt
 
 private data class HomePosterOptionsTarget(
@@ -137,6 +150,16 @@ fun HomeScreen(
     // Track that catalog loading has started at least once (isLoading went true→false).
     var catalogLoadingStarted by rememberSaveable { mutableStateOf(false) }
     var posterOptionsTarget by remember { mutableStateOf<HomePosterOptionsTarget?>(null) }
+    // Curio ratings from the Home poster menu, reached through the same entry point the other menus use.
+    val hostScope = rememberCoroutineScope()
+    val context = LocalContext.current
+    val curioStore = remember(context) {
+        runCatching {
+            EntryPointAccessors.fromApplication(context.applicationContext, CurioStoreEntryPoint::class.java).curioStore()
+        }.getOrNull()
+    }
+    val curioReactions = remember(curioStore) { curioStore?.reactions ?: MutableStateFlow(CurioReactions()) }
+    val reactionsNow by curioReactions.collectAsState()
 
     LaunchedEffect(uiState.homeLayout) {
         if (uiState.homeLayout != HomeLayout.MODERN) {
@@ -496,6 +519,7 @@ fun HomeScreen(
         val item = selectedPoster.item
         val statusKey = homeItemStatusKey(item.id, item.apiType)
         val isSeries = isSeriesLikeType(item.apiType)
+        val rateKey = curioRatingKey(item.apiType, item.id)
         HomePosterOptionsDialog(
             title = item.name,
             isInLibrary = uiState.posterLibraryMembership[statusKey] == true,
@@ -506,6 +530,39 @@ fun HomeScreen(
             onDismiss = { posterOptionsTarget = null },
             onDetails = {
                 onNavigateToDetail(item.id, item.apiType, selectedPoster.addonBaseUrl)
+                posterOptionsTarget = null
+            },
+            // On Demand cards: remove from Home (or from Continue Watching, on a Continue Watching card).
+            onRemoveFromHome = if (com.nuvio.tv.livetv.ondemand.VodHomeIds.uidOf(item.id) == null) null else ({
+                homeVodActions.removeFromHome(item.id)
+                posterOptionsTarget = null
+            }),
+            removeLabel = if (com.nuvio.tv.livetv.ondemand.VodHomeIds.isContinue(item.id)) {
+                R.string.home_remove_from_continue
+            } else {
+                R.string.home_remove_from_home
+            },
+            onDownload = {
+                // A show has no single episode to save, so its episodes are listed first; a film
+                // has one stream set, so its sources are listed straight away. Either way the
+                // sources open in a dialog on the poster, not on another screen.
+                if (isSeriesLikeType(item.apiType)) {
+                    viewModel.openEpisodePicker(
+                        id = item.id,
+                        type = item.apiType,
+                        title = item.name,
+                        poster = item.poster
+                    )
+                } else {
+                    viewModel.openSourcePicker(
+                        videoId = item.id,
+                        type = item.apiType,
+                        title = item.name,
+                        poster = item.poster,
+                        backdrop = item.background,
+                        contentId = item.id
+                    )
+                }
                 posterOptionsTarget = null
             },
             onToggleLibrary = {
@@ -523,7 +580,90 @@ fun HomeScreen(
                     viewModel.togglePosterMovieWatched(item)
                 }
                 posterOptionsTarget = null
+            },
+            showRate = rateKey != null && curioStore != null,
+            // Rating keeps the menu open, so Rate shows the rating that was chosen, as on the Curio page.
+            currentRating = rateKey?.let { curioRatingOf(reactionsNow, it) },
+            onRate = { reaction ->
+                val store = curioStore
+                if (store != null && rateKey != null) {
+                    hostScope.launch { runCatching { store.react(rateKey, reaction) } }
+                }
             }
+        )
+    }
+
+    // Which episode of a show to save. Only a show reaches here: a film's Download goes straight
+    // to its sources.
+    val picker = viewModel.episodePicker.collectAsStateWithLifecycle().value
+    if (picker != null) {
+        val backdrop = posterOptionsTarget?.item?.background
+        EpisodePickerDialog(
+            state = picker,
+            onDismiss = { viewModel.closeEpisodePicker() },
+            onSelectSeason = { viewModel.selectPickerSeason(it) },
+            onPickEpisode = { episode ->
+                viewModel.closeEpisodePicker()
+                // The chosen episode's sources, in the same dialog rather than another screen.
+                viewModel.openSourcePicker(
+                    videoId = episode.id,
+                    type = picker.showType,
+                    title = picker.title,
+                    season = episode.season,
+                    episode = episode.episode,
+                    poster = picker.poster,
+                    backdrop = backdrop,
+                    episodeName = episode.title,
+                    contentId = picker.showId
+                )
+            }
+        )
+    }
+
+    // The sources for a title, in its own dialog. A pick goes to the stream screen only to
+    // resolve that one source — where the debrid and header handling already lives — and lands
+    // straight on the save dialog.
+    val sources = viewModel.sourcePicker.collectAsStateWithLifecycle().value
+    if (sources != null) {
+        SourcePickerDialog(
+            state = sources,
+            onDismiss = { viewModel.closeSourcePicker() },
+            onSelectAddon = { viewModel.selectSourceAddon(it) },
+            onPick = { stream ->
+                val picked = sources
+                // Resolved here and saved from here: the source screen is never opened, so the
+                // list is not shown twice and there is nothing to navigate back from.
+                viewModel.resolveAndSaveSource(
+                    stream = stream,
+                    videoId = picked.videoId,
+                    type = picked.contentType.orEmpty(),
+                    title = picked.title,
+                    poster = picked.poster,
+                    season = picked.season,
+                    episode = picked.episode,
+                    episodeTitle = picked.episodeName,
+                    contentId = picked.contentId
+                )
+                viewModel.closeSourcePicker()
+            }
+        )
+    }
+
+    // Where to put the file, asked on the poster too. This is the same dialog the source screen
+    // used to show, just reached without leaving Home.
+    val pending = viewModel.pendingDownload.collectAsStateWithLifecycle().value
+    if (pending != null) {
+        val storageContext = androidx.compose.ui.platform.LocalContext.current
+        val destinations = remember(storageContext) { RecordingStorage.choices(storageContext) }
+        val smbConfigured = remember(storageContext) { RecordingStorage.isSmbConfigured(storageContext) }
+        VodDownloadDialog(
+            destinations = destinations,
+            supported = true,
+            smbConfigured = smbConfigured,
+            onDownload = { destinationId ->
+                viewModel.startPendingDownload(destinationId, null)
+            },
+            onDismiss = { viewModel.clearPendingDownload() }
         )
     }
 
@@ -789,8 +929,14 @@ private fun HomePosterOptionsDialog(
     isWatchedPending: Boolean,
     onDismiss: () -> Unit,
     onDetails: () -> Unit,
+    onDownload: (() -> Unit)? = null,
     onToggleLibrary: () -> Unit,
-    onToggleWatched: () -> Unit
+    onToggleWatched: () -> Unit,
+    showRate: Boolean = false,
+    onRate: (com.nuvio.tv.core.curio.CurioReaction) -> Unit = {},
+    currentRating: com.nuvio.tv.core.curio.CurioReaction? = null,
+    onRemoveFromHome: (() -> Unit)? = null,
+    removeLabel: Int = R.string.home_remove_from_home
 ) {
     val primaryFocusRequester = remember { FocusRequester() }
 
@@ -814,6 +960,33 @@ private fun HomePosterOptionsDialog(
             )
         ) {
             Text(stringResource(R.string.cw_action_go_to_details))
+        }
+
+        if (onRemoveFromHome != null) {
+            Button(
+                onClick = onRemoveFromHome,
+                modifier = Modifier.fillMaxWidth(),
+                colors = ButtonDefaults.colors(
+                    containerColor = NuvioTheme.colors.BackgroundCard,
+                    contentColor = NuvioTheme.colors.TextPrimary
+                )
+            ) {
+                Text(stringResource(removeLabel))
+            }
+        }
+
+        // Saving a title without playing it: the source list opens to pick what to save.
+        if (onDownload != null) {
+            Button(
+                onClick = onDownload,
+                modifier = Modifier.fillMaxWidth(),
+                colors = ButtonDefaults.colors(
+                    containerColor = NuvioTheme.colors.BackgroundCard,
+                    contentColor = NuvioTheme.colors.TextPrimary
+                )
+            ) {
+                Text(stringResource(R.string.vod_download_title))
+            }
         }
 
         Button(
@@ -854,6 +1027,10 @@ private fun HomePosterOptionsDialog(
                     stringResource(R.string.hero_mark_watched)
                 }
             )
+        }
+
+        if (showRate) {
+            MenuRateButton(currentRating = currentRating, onRate = onRate)
         }
     }
 }

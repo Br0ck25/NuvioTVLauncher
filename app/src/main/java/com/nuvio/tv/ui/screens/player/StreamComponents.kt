@@ -47,6 +47,7 @@ import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.Key
 import androidx.tv.material3.Border
@@ -86,8 +87,10 @@ internal fun StreamItem(
     badgePlacement: StreamBadgePlacement = StreamBadgePlacement.BOTTOM,
     onClick: () -> Unit,
     onFocusChanged: ((Boolean) -> Unit)? = null,
-    onUpKey: (() -> Unit)? = null
+    onUpKey: (() -> Unit)? = null,
+    onLongPress: (() -> Unit)? = null
 ) {
+    val longPressFired = remember { java.util.concurrent.atomic.AtomicBoolean(false) }
     val context = LocalContext.current
     val density = LocalDensity.current
     val unknownStreamLabel = stringResource(R.string.stream_unknown)
@@ -118,6 +121,24 @@ internal fun StreamItem(
             .onFocusChanged {
                 onFocusChanged?.invoke(it.isFocused)
             }
+            // Hold OK/Enter on a source to mark it as not working. The short press still plays it.
+            .then(if (onLongPress != null) Modifier.onPreviewKeyEvent { event ->
+                val native = event.nativeKeyEvent
+                val isSelect = native.keyCode == android.view.KeyEvent.KEYCODE_DPAD_CENTER ||
+                    native.keyCode == android.view.KeyEvent.KEYCODE_ENTER
+                if (!isSelect) return@onPreviewKeyEvent false
+                when (native.action) {
+                    android.view.KeyEvent.ACTION_DOWN -> {
+                        if (native.repeatCount > 0 && !longPressFired.get()) {
+                            longPressFired.set(true)
+                            onLongPress()
+                        }
+                        longPressFired.get()
+                    }
+                    android.view.KeyEvent.ACTION_UP -> longPressFired.getAndSet(false)
+                    else -> false
+                }
+            } else Modifier)
             .then(if (onUpKey != null) Modifier.onKeyEvent { event ->
                 if (event.nativeKeyEvent.action == android.view.KeyEvent.ACTION_DOWN &&
                     event.key == Key.DirectionUp) {
@@ -451,6 +472,7 @@ internal fun AddonFilterChips(
                 )
             }
         }
+
 
         item {
             val isAllSelected = selectedAddon == null && !refreshHasFocus

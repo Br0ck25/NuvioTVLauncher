@@ -31,7 +31,9 @@ class HomeVodActions(
     /** See all on an On Demand row: the On Demand page. */
     val seeAll: (addonId: String) -> Boolean = { false },
     /** Hold OK: Home's options for the title as your addons know it (or the provider's details). */
-    val longPress: (card: MetaPreview, show: (MetaPreview, String) -> Unit) -> Boolean = { _, _ -> false }
+    val longPress: (card: MetaPreview, show: (MetaPreview, String) -> Unit) -> Boolean = { _, _ -> false },
+    /** Home's Remove on an On Demand card: off Continue Watching, or off Home. */
+    val removeFromHome: (metaId: String) -> Boolean = { false }
 )
 
 val LocalHomeVodActions = compositionLocalOf { HomeVodActions() }
@@ -140,6 +142,10 @@ fun HomeVodRowsHost(
                     }
                 }
                 true
+            },
+            removeFromHome = { metaId ->
+                if (VodHomeIds.uidOf(metaId) == null) false
+                else { vod.removeFromHome(metaId); true }
             }
         )
     }
@@ -150,7 +156,7 @@ fun HomeVodRowsHost(
             item = item,
             viewModel = vod,
             onDismiss = { providerItem = null },
-            onPlay = { url, title, poster, season, episode, episodeName ->
+            onPlay = { url, title, poster, season, episode, episodeName, _ ->
                 providerItem = null
                 // Played with the title's id, so Nuvio tracks progress (resume, Continue watching).
                 onPlay(

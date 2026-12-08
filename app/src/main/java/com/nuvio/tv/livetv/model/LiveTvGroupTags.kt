@@ -20,7 +20,8 @@ internal object LiveTvGroupTags {
     /** Matches group titles against the selected tags, with a per-title cache. */
     class Matcher(tags: Set<String>) {
         private val wanted = tags.mapTo(HashSet()) { normalize(it) }
-        private val cache = HashMap<String, Boolean>()
+        // Shared across threads (guide, home rows and sports read the same user state), so the cache must be safe.
+        private val cache = java.util.concurrent.ConcurrentHashMap<String, Boolean>()
 
         fun matches(groupTitle: String): Boolean {
             if (wanted.isEmpty()) return false

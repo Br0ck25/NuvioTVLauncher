@@ -12,6 +12,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.runtime.collectAsState
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -211,7 +214,9 @@ fun ContinueWatchingSection(
     cardStyle: ContinueWatchingCardStyle = ContinueWatchingCardStyle.CARD,
     cornerRadius: Dp = NuvioTheme.radii.md,
     posterTitleOverride: TextStyle? = null,
-    isUpcomingSection: Boolean = false
+    isUpcomingSection: Boolean = false,
+    /** False for a row whose cards have no details page (YouTube videos). */
+    showDetailsOption: Boolean = true
 ) {
     if (items.isEmpty()) return
 
@@ -386,7 +391,8 @@ fun ContinueWatchingSection(
                 pendingFocusIndex = if (items.size <= 1) null else minOf(lastFocusedIndex, items.lastIndex)
                 onMarkWatched(menuItem)
                 optionsItem = null
-            }
+            },
+            showDetails = showDetailsOption
         )
     }
 
@@ -717,6 +723,9 @@ fun ContinueWatchingCard(
         (homeTile?.wideWidth ?: UPCOMING_SCHEDULE_CARD_WIDTH) * upcomingWidthScale
     } else cardWidth
 
+    // A OneTube video loading from this card: the badge shows a spinner until it starts.
+    val loadingContentId by com.nuvio.tv.youtube.YouTubePlayGate.loadingContentId.collectAsState()
+    val isLoadingCard = loadingContentId != null && progress?.contentId == loadingContentId
     LightweightCard(
         onClick = {
             if (longPressTriggered) {
@@ -823,6 +832,7 @@ fun ContinueWatchingCard(
         }
         if (isWideStyle) {
             WideCardContent(
+                isLoadingCard = isLoadingCard,
                 imageRequest = imageRequest,
                 effectiveImageModel = effectiveImageModel,
                 shouldBlur = shouldBlur,
@@ -986,11 +996,15 @@ fun ContinueWatchingCard(
                             .background(badgeBackground)
                             .padding(horizontal = NuvioTheme.spacing.sm, vertical = NuvioTheme.spacing.xs)
                     ) {
-                        Text(
-                            text = badgeText,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = NuvioTheme.colors.TextPrimary
-                        )
+                        if (isLoadingCard) {
+                            CwLoadingBadge(textColor = NuvioTheme.colors.TextPrimary)
+                        } else {
+                            Text(
+                                text = badgeText,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = NuvioTheme.colors.TextPrimary
+                            )
+                        }
                     }
                 }
 
@@ -1206,6 +1220,7 @@ private fun UpcomingScheduleCardContent(
 // Wide card layout with the artwork as a strip on the left and the details stacked beside it.
 @Composable
 private fun WideCardContent(
+    isLoadingCard: Boolean,
     imageRequest: ImageRequest,
     effectiveImageModel: String?,
     shouldBlur: Boolean,
@@ -1358,15 +1373,38 @@ private fun WideCardContent(
                             .background(NuvioTheme.colors.Secondary)
                     )
                 }
-                Text(
-                    text = badgeText,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = NuvioTheme.extendedColors.textSecondary,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
+                if (isLoadingCard) {
+                    CwLoadingBadge(textColor = NuvioTheme.extendedColors.textSecondary)
+                } else {
+                    Text(
+                        text = badgeText,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = NuvioTheme.extendedColors.textSecondary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
             }
         }
+    }
+}
+
+/** A spinner and "Loading…", shown on a OneTube Continue Watching card while its video starts. */
+@Composable
+private fun CwLoadingBadge(textColor: Color) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        CircularProgressIndicator(
+            modifier = Modifier.size(12.dp),
+            strokeWidth = 2.dp,
+            color = NuvioTheme.colors.Secondary
+        )
+        Text(
+            text = stringResource(R.string.youtube_loading_video),
+            style = MaterialTheme.typography.labelSmall,
+            color = textColor,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
     }
 }
 
@@ -1410,7 +1448,9 @@ fun ContinueWatchingOptionsDialog(
     onStartFromBeginning: () -> Unit = {},
     showPlayManually: Boolean = false,
     onPlayManually: () -> Unit = {},
-    onMarkWatched: () -> Unit = {}
+    onMarkWatched: () -> Unit = {},
+    /** False for a card with no details page (a YouTube video): no "Go to details" button. */
+    showDetails: Boolean = true
 ) {
     val isPlayEnabled = LocalPlaybackAvailability.current.canStream(item)
     val title = when (item) {
@@ -1420,8 +1460,10 @@ fun ContinueWatchingOptionsDialog(
 
     val detailsFocusRequester = remember { FocusRequester() }
 
+    // The first button takes the focus: Go to details, else Start from beginning, else Remove.
+    val startVisible = item is ContinueWatchingItem.InProgress && isPlayEnabled
     LaunchedEffect(Unit) {
-        detailsFocusRequester.requestFocus()
+        runCatching { detailsFocusRequester.requestFocus() }
     }
 
     NuvioDialog(
@@ -1429,7 +1471,7 @@ fun ContinueWatchingOptionsDialog(
         title = title,
         subtitle = stringResource(R.string.cw_dialog_subtitle)
     ) {
-        Button(
+        if (showDetails) Button(
             onClick = onDetails,
             modifier = Modifier
                 .fillMaxWidth()
@@ -1479,7 +1521,9 @@ fun ContinueWatchingOptionsDialog(
                     containerColor = NuvioTheme.colors.BackgroundCard,
                     contentColor = NuvioTheme.colors.TextPrimary
                 ),
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth().then(
+                    if (!showDetails) Modifier.focusRequester(detailsFocusRequester) else Modifier
+                )
             ) {
                 Text(stringResource(R.string.cw_action_start_from_beginning))
             }
@@ -1504,7 +1548,9 @@ fun ContinueWatchingOptionsDialog(
                 containerColor = NuvioTheme.colors.BackgroundCard,
                 contentColor = NuvioTheme.colors.TextPrimary
             ),
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth().then(
+                if (!showDetails && !startVisible) Modifier.focusRequester(detailsFocusRequester) else Modifier
+            )
         ) {
             Text(stringResource(R.string.cw_action_remove))
         }

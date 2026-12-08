@@ -3502,4 +3502,6 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="about_update_optimize_install_subtitle">"Primer inicio más rápido después de una actualización, pero la aplicación se cierra durante aproximadamente un minuto mientras se instala. Desactívelo para usar la pantalla del instalador de Android en su lugar"</string>
     <string name="update_ready_closes">"Descarga completa. La aplicación se cierra mientras se instala la actualización, lo que puede tardar un minuto. Ábrelo de nuevo después."</string>
     <string name="update_ready_closes_and_reopens">"Descarga completa. La aplicación se cierra mientras se instala la actualización y se abre nuevamente por sí sola, lo que puede tardar un minuto."</string>
+    <string name="settings_home_screen_rows">Filas de la pantalla de inicio</string>
+    <string name="settings_home_screen_rows_subtitle">Elige el orden de las filas en tu pantalla de inicio</string>
 </resources>

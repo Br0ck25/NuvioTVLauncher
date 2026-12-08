@@ -140,6 +140,7 @@
     <string name="onetube_up_next_seconds">Up next in %1$d</string>
     <string name="onetube_error_channel">"This channel can't be opened."</string>
     <string name="onetube_error_playlist">"This playlist can't be opened."</string>
+    <string name="onetube_error_unavailable">"This couldn't be loaded from YouTube right now. Try again in a moment."</string>
     <string name="onetube_load_failed">"Couldn't load this page."</string>
     <string name="onetube_playlists_failed">"Couldn't load your playlists."</string>
     <string name="onetube_playlist_no_delete">"This playlist can't be deleted from here."</string>
@@ -170,6 +171,7 @@
     <string name="onetube_no_channel_hide">"This video has no channel to hide."</string>
     <string name="onetube_this_channel">"This channel"</string>
     <string name="onetube_hidden">"Hidden: %1$s. Bring it back in Settings, then OneTube."</string>
+    <string name="onetube_shown_again">"Showing %1$s again."</string>
     <string name="onetube_comments_newest_off">"Newest first isn't available for this video."</string>
     <string name="onetube_comments_off">"Comments are off for this video."</string>
     <string name="onetube_comment_like_failed">"This comment can't be liked from here."</string>
@@ -180,4 +182,5 @@
     <string name="onetube_skip_prompt">"Skip %1$s?"</string>
     <string name="onetube_press_ok">"Press OK"</string>
     <string name="onetube_live_badge">"LIVE"</string>
+    <string name="onetube_remove_from_this_playlist">Remove from this playlist</string>
 </resources>

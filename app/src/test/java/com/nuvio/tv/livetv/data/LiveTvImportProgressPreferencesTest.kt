@@ -36,6 +36,7 @@ class LiveTvImportProgressPreferencesTest {
         }
         val profileManager = mockk<ProfileManager> {
             every { activeProfileId } returns MutableStateFlow(1)
+            every { profiles } returns MutableStateFlow(emptyList<com.nuvio.tv.domain.model.UserProfile>())
         }
         preferences = LiveTvPreferences(context, profileManager)
     }

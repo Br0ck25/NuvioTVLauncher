@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.Context
 import com.nuvio.stalker.StalkerConfig
 import com.nuvio.tv.core.profile.ProfileManager
+import com.nuvio.tv.domain.model.UserProfile
 import com.nuvio.tv.livetv.data.LiveTvPreferences
 import com.nuvio.tv.livetv.model.PlaylistSource
 import io.mockk.*
@@ -38,7 +39,10 @@ class StalkerSourcePersistenceTest {
             every { filesDir } returns directory
             every { noBackupFilesDir } returns File(directory, "no_backup").apply { mkdirs() }
         }
-        val profiles = mockk<ProfileManager> { every { activeProfileId } returns MutableStateFlow(1) }
+        val profiles = mockk<ProfileManager> {
+            every { activeProfileId } returns MutableStateFlow(1)
+            every { profiles } returns MutableStateFlow(emptyList<com.nuvio.tv.domain.model.UserProfile>())
+        }
         preferences = LiveTvPreferences(context, profiles)
     }
 
