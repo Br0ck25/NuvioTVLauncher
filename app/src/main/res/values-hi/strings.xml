@@ -724,10 +724,6 @@
     <string name="account_loading_sync">सिंक डेटा लोड हो रहा है\u2026</string>
     <string name="account_sign_out">साइन आउट</string>
 
-    <!-- AuthSignInScreen -->
-    <string name="auth_signin_title">साइन इन</string>
-    <string name="auth_signin_tv_disabled">टीवी पर ईमेल/पासवर्ड एंट्री बंद है। QR साइन इन जारी रखें।</string>
-    <string name="auth_signin_qr_btn">QR से जारी रखें</string>
 
     <!-- AuthQrSignInScreen -->
     <string name="auth_qr_finishing">साइन इन पूरा किया जा रहा है\u2026</string>

@@ -2013,9 +2013,6 @@
     <string name="account_generate_sync_signed_in_desc">他のデバイスがこのアカウントと同期できるようにコードを作成します。</string>
     <string name="account_unknown_device">不明なデバイス</string>
 
-    <string name="auth_signin_title">サインイン</string>
-    <string name="auth_signin_tv_disabled">TVでのメール/パスワード入力は無効です。QRサインインで続けてください</string>
-    <string name="auth_signin_qr_btn">QRで続ける</string>
     <string name="auth_email_hint">セルフホストサーバーのアカウントで直接サインインします。</string>
     <string name="auth_email_instruction">続けるにはメールアドレスとパスワードを入力してください。</string>
     <string name="auth_email_placeholder">メールアドレス</string>

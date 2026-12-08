@@ -1852,9 +1852,6 @@
     <string name="account_signed_in_as">সাইন ইন করা আছে</string>
     <string name="account_generate_sync_signed_in_desc">একটি কোড তৈরি করুন যাতে অন্যান্য ডিভাইস এই অ্যাকাউন্টের সাথে সিঙ্ক করতে পারে।</string>
     <string name="account_unknown_device">অজানা ডিভাইস</string>
-    <string name="auth_signin_title">সাইন ইন</string>
-    <string name="auth_signin_tv_disabled">টিভিতে ইমেইল/পাসওয়ার্ড এন্ট্রি নিষ্ক্রিয় করা আছে। QR সাইন ইন দিয়ে চালিয়ে যান।</string>
-    <string name="auth_signin_qr_btn">QR দিয়ে চালিয়ে যান</string>
     <string name="auth_email_hint">আপনার সেলফ-হোস্টেড সার্ভারে অ্যাকাউন্টটি দিয়ে সরাসরি সাইন ইন করুন।</string>
     <string name="auth_email_instruction">চালিয়ে যেতে আপনার ইমেইল এবং পাসওয়ার্ড লিখুন।</string>
     <string name="auth_email_placeholder">ইমেইল অ্যাড্রেস</string>

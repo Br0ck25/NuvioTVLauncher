@@ -1273,10 +1273,6 @@
     <string name="account_loading_sync">ஒத்திசைவு தரவு ஏற்றப்படுகிறது\u2026</string>
     <string name="account_sign_out">வெளியேறு</string>
 
-    <!-- AuthSignInScreen -->
-    <string name="auth_signin_title">உள்நுழை</string>
-    <string name="auth_signin_tv_disabled">தொலைக்காட்சியில் மின்னஞ்சல்/கடவுச்சொல் உள்ளீடு முடக்கப்பட்டுள்ளது. க்யூஆர் உள்நுழைவை தொடரவும்.</string>
-    <string name="auth_signin_qr_btn">க்யூஆர் மூலம் தொடர்க</string>
 
     <!-- AuthQrSignInScreen -->
     <string name="auth_qr_finishing">உள்நுழைவு முடிக்கப்படுகிறது\u2026</string>

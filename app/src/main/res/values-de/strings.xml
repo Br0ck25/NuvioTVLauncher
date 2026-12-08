@@ -1289,10 +1289,6 @@
     <string name="account_loading_sync">Synchronisierungsdaten werden geladen\u2026</string>
     <string name="account_sign_out">Abmelden</string>
 
-    <!-- AuthSignInScreen -->
-    <string name="auth_signin_title">Anmelden</string>
-    <string name="auth_signin_tv_disabled">Die Eingabe von E-Mail-Adresse/Passwort auf dem Fernseher ist deaktiviert. Fahren Sie mit der QR-Anmeldung fort.</string>
-    <string name="auth_signin_qr_btn">Mit QR fortfahren</string>
 
     <!-- AuthQrSignInScreen -->
     <string name="auth_qr_finishing">Anmeldung wird abgeschlossen\u2026</string>

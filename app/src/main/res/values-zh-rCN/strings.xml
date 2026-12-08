@@ -1862,9 +1862,6 @@
     <string name="account_generate_sync_signed_in_desc">创建代码，让其他设备可以与此账户同步。</string>
     <string name="account_unknown_device">未知设备</string>
 
-    <string name="auth_signin_title">登录</string>
-    <string name="auth_signin_tv_disabled">电视上的电子邮件/密码输入已禁用。请继续使用 QR 码登录。</string>
-    <string name="auth_signin_qr_btn">继续使用 QR</string>
     <string name="auth_email_hint">直接使用您自托管服务器上的账户登录。</string>
     <string name="auth_email_instruction">输入您的电子邮件和密码以继续。</string>
     <string name="auth_email_placeholder">电子邮件地址</string>

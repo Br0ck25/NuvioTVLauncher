@@ -1809,9 +1809,6 @@
     <string name="account_generate_sync_signed_in_desc">Kreirajte kod kako bi drugi uređaji mogli da se sinhronizuju sa ovim nalogom.</string>
     <string name="account_unknown_device">Nepoznat uređaj</string>
 
-    <string name="auth_signin_title">Prijavite se</string>
-    <string name="auth_signin_tv_disabled">Unos e-pošte/lozinke na TV-u je onemogućen. Nastavite sa QR prijavom.</string>
-    <string name="auth_signin_qr_btn">Nastavi sa QR kodom</string>
     <string name="auth_email_hint">Prijavite se direktno sa nalogom na vašem samostalno hostovanom (self-hosted) serveru.</string>
     <string name="auth_email_instruction">Unesite e-poštu i lozinku da biste nastavili.</string>
     <string name="auth_email_placeholder">E-adresa</string>

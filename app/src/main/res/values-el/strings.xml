@@ -1812,9 +1812,6 @@
   <string name="account_loading_sync">Φόρτωση δεδομένων συγχρονισμού…</string>
   <string name="account_sign_out">Αποσύνδεση</string>
   <!-- AuthSignInScreen -->
-  <string name="auth_signin_title">Σύνδεση</string>
-  <string name="auth_signin_tv_disabled">Η εισαγωγή email/κωδικού στην TV είναι απενεργοποιημένη. Συνεχίστε με QR σύνδεση.</string>
-  <string name="auth_signin_qr_btn">Συνέχεια με QR</string>
   <string name="auth_email_hint">Συνδεθείτε απευθείας με τον λογαριασμό στον αυτοφιλοξενούμενο διακομιστή σας.</string>
   <string name="auth_email_instruction">Εισάγετε το email και τον κωδικό πρόσβασης για να συνεχίσετε.</string>
   <string name="auth_email_placeholder">Διεύθυνση email</string>

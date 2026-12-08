@@ -1486,9 +1486,6 @@
     <string name="account_generate_sync_signed_in_desc">Створіть код, щоб інші пристрої могли синхронізуватися з цим акаунтом.</string>
     <string name="account_unknown_device">Невідомий пристрій</string>
 
-    <string name="auth_signin_title">Увійти</string>
-    <string name="auth_signin_tv_disabled">Введення Email/пароля на ТВ вимкнено. Продовжіть за допомогою QR-коду.</string>
-    <string name="auth_signin_qr_btn">Продовжити за QR</string>
 
     <string name="auth_qr_finishing">Завершення входу\u2026</string>
     <string name="auth_qr_expires">Закінчується через %1$s</string>

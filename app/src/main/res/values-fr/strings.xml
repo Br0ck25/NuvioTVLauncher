@@ -2094,9 +2094,6 @@
     <string name="account_generate_sync_signed_in_desc">Créez un code pour que d’autres appareils puissent se synchroniser avec ce compte.</string>
     <string name="account_unknown_device">Appareil inconnu</string>
 
-    <string name="auth_signin_title">Connexion</string>
-    <string name="auth_signin_tv_disabled">La saisie de l’adresse e-mail et du mot de passe sur TV est désactivée. Continuez avec la connexion par code QR.</string>
-    <string name="auth_signin_qr_btn">Continuer avec un code QR</string>
     <string name="auth_email_hint">Connectez-vous directement avec le compte de votre serveur auto-hébergé.</string>
     <string name="auth_email_instruction">Saisissez votre adresse e-mail et votre mot de passe pour continuer.</string>
     <string name="auth_email_placeholder">Adresse e-mail</string>

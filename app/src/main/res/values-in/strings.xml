@@ -1416,10 +1416,6 @@
     <string name="account_loading_sync">Memuat data sinkronisasi\u2026</string>
     <string name="account_sign_out">Keluar</string>
 
-    <!-- AuthSignInScreen -->
-    <string name="auth_signin_title">Masuk</string>
-    <string name="auth_signin_tv_disabled">Entri email/kata sandi di TV dinonaktifkan. Lanjutkan dengan masuk QR.</string>
-    <string name="auth_signin_qr_btn">Lanjutkan dengan QR</string>
 
     <!-- AuthQrSignInScreen -->
     <string name="auth_qr_finishing">Menyelesaikan masuk\u2026</string>

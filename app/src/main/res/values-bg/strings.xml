@@ -1984,9 +1984,6 @@
     <string name="account_generate_sync_signed_in_desc">Създайте код, за да могат други устройства да се синхронизират с този акаунт.</string>
     <string name="account_unknown_device">Неизвестно устройство</string>
     
-    <string name="auth_signin_title">Вход</string>
-    <string name="auth_signin_tv_disabled">Въвеждането на имейл/парола на телевизора е деактивирано. Продължете с влизане с QR код.</string>
-    <string name="auth_signin_qr_btn">Продължете с QR</string>
     <string name="auth_email_hint">Влезте директно с акаунта на вашия самостоятелно хостван сървър.</string>
     <string name="auth_email_instruction">Въведете имейл адреса и паролата си, за да продължите.</string>
     <string name="auth_email_placeholder">Имейл адрес</string>

@@ -815,10 +815,6 @@
     <string name="account_loading_sync">Laster synkdata\u2026</string>
     <string name="account_sign_out">Logg ut</string>
 
-    <!-- AuthSignInScreen -->
-    <string name="auth_signin_title">Logg inn</string>
-    <string name="auth_signin_tv_disabled">E-post/passordoppføring på TV er deaktivert. Fortsett med QR-innlogging.</string>
-    <string name="auth_signin_qr_btn">Fortsett med QR</string>
 
     <!-- AuthQrSignInScreen -->
     <string name="auth_qr_finishing">Avslutter pålogging\u2026</string>

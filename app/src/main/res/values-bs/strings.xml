@@ -972,10 +972,6 @@
     <string name="account_loading_sync">Učitavanje podataka za sinhronizaciju…</string>
     <string name="account_sign_out">Odjavi se</string>
 
-    <!-- AuthSignInScreen -->
-    <string name="auth_signin_title">Prijava</string>
-    <string name="auth_signin_tv_disabled">Unos emaila/lozinke na TV-u je onemogućen. Nastavi sa QR prijavom.</string>
-    <string name="auth_signin_qr_btn">Nastavi sa QR</string>
 
     <!-- AuthQrSignInScreen -->
     <string name="auth_qr_finishing">Završavanje prijave…</string>

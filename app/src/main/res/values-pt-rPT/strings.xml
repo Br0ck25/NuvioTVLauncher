@@ -2093,9 +2093,6 @@
     <string name="account_generate_sync_signed_in_desc">Cria um código para que outros dispositivos possam sincronizar com esta conta.</string>
     <string name="account_unknown_device">Dispositivo desconhecido</string>
 
-    <string name="auth_signin_title">Iniciar sessão</string>
-    <string name="auth_signin_tv_disabled">A introdução de e-mail/palavra-passe na TV está desativada. Continua com o início de sessão por QR.</string>
-    <string name="auth_signin_qr_btn">Continuar com QR</string>
     <string name="auth_email_hint">Inicia sessão diretamente com a conta no teu servidor autoalojado.</string>
     <string name="auth_email_instruction">Introduz o teu e-mail e palavra-passe para continuar.</string>
     <string name="auth_email_placeholder">Endereço de e-mail</string>

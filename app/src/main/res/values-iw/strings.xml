@@ -2099,9 +2099,6 @@
     <string name="account_generate_sync_signed_in_desc">יצירת קוד כדי שמכשירים אחרים יוכלו להסתנכרן עם החשבון הזה.</string>
     <string name="account_unknown_device">מכשיר לא ידוע</string>
 
-    <string name="auth_signin_title">התחברות</string>
-    <string name="auth_signin_tv_disabled">הזנת אימייל/סיסמה בטלוויזיה מושבתת. יש להמשיך עם כניסת קוד QR.</string>
-    <string name="auth_signin_qr_btn">המשך עם קוד QR</string>
     <string name="auth_email_hint">יש להתחבר ישירות עם החשבון בשרת שלך.</string>
     <string name="auth_email_instruction">יש להזין את האימייל והסיסמה שלך כדי להמשיך.</string>
     <string name="auth_email_placeholder">כתובת אימייל</string>

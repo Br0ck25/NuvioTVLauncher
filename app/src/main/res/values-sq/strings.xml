@@ -1615,9 +1615,6 @@
     <string name="account_signed_in_as">I kyçur si</string>
     <string name="account_generate_sync_signed_in_desc">Krijo një kod që pajisjet e tjera të mund të sinkronizohen me këtë llogari.</string>
     <string name="account_unknown_device">Pajisje e panjohur</string>
-    <string name="auth_signin_title">Hyr</string>
-    <string name="auth_signin_tv_disabled">Futja e emailit/fjalëkalimit në TV është çaktivizuar. Vazhdo me hyrjen QR.</string>
-    <string name="auth_signin_qr_btn">Vazhdo me QR</string>
     <string name="auth_email_hint">Hyr drejtpërdrejt me llogarinë në serverin tënd të vetë-hostuar.</string>
     <string name="auth_email_instruction">Shkruaj emailin dhe fjalëkalimin për të vazhduar.</string>
     <string name="auth_email_placeholder">Adresa e emailit</string>

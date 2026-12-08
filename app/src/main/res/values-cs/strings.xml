@@ -1577,9 +1577,6 @@
     <string name="account_generate_sync_signed_in_desc">Vytvořte kód, aby se další zařízení mohla synchronizovat s tímto účtem.</string>
     <string name="account_unknown_device">Neznámé zařízení</string>
 
-    <string name="auth_signin_title">Přihlásit se</string>
-    <string name="auth_signin_tv_disabled">Zadávání e-mailu/hesla na TV je zakázáno. Pokračujte přihlášením pomocí QR.</string>
-    <string name="auth_signin_qr_btn">Pokračovat s QR</string>
     <string name="auth_email_hint">Přihlaste se přímo účtem na svém self-hosted serveru.</string>
     <string name="auth_email_instruction">Pro pokračování zadejte svůj e-mail a heslo.</string>
     <string name="auth_email_placeholder">E-mailová adresa</string>

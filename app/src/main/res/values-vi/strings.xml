@@ -2094,9 +2094,6 @@
     <string name="account_generate_sync_signed_in_desc">Tạo một mã để các thiết bị khác có thể đồng bộ với tài khoản này.</string>
     <string name="account_unknown_device">Thiết bị không rõ</string>
 
-    <string name="auth_signin_title">Đăng nhập</string>
-    <string name="auth_signin_tv_disabled">Tính năng nhập email/mật khẩu trên TV đã bị tắt. Tiếp tục bằng cách đăng nhập qua mã QR.</string>
-    <string name="auth_signin_qr_btn">Tiếp tục bằng mã QR</string>
     <string name="auth_email_hint">Đăng nhập trực tiếp bằng tài khoản trên máy chủ riêng của bạn.</string>
     <string name="auth_email_instruction">Nhập email và mật khẩu để tiếp tục.</string>
     <string name="auth_email_placeholder">Địa chỉ email</string>

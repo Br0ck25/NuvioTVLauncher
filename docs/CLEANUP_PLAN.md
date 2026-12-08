@@ -257,7 +257,11 @@ that made unused, build, test, tick.
       redundant null checks or conditions. Left: holding OK on a downloaded episode (see below).
 - [x] `ui/screens/addon`, `ui/screens/plugin`, `core/plugin` (7k, 15): 1 parameter no caller sets (`showHeader`),
       2 unused values and their import, 2 redundant elvis operators. R8's list had nothing else.
-- [ ] `ui/screens/account`, `ui/screens/profile`, `ui/screens/party`, `core/party` (11k, 32)
+- [x] `ui/screens/account`, `ui/screens/profile`, `ui/screens/party`, `core/party` (11k, 32): 1 file
+      (`AuthSignInScreen`, a "use QR instead" page; its route shows the QR sign-in screen) and its 3 strings
+      in 38 locales, 4 functions nothing calls, none at the merge either (email sign-up and the `AuthManager`
+      call only it used, a manual QR poll, a sync stat chip), 2 injected preferences never read. Left: the
+      profile PIN badge (see below).
 - [ ] `ui/screens/curio`, `core/curio`, `core/recommendations` (7k, 23)
 - [ ] `core/debrid`, `core/cloud`, `core/torrent`, `core/downloads`, `ui/screens/downloads` (7k, 41)
 - [ ] `core/tmdb`, `ui/screens/tmdb`, `core/trakt`, `core/tracking` (5k, 29)
@@ -488,6 +492,10 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       `DownloadEpisodeRow`, which never uses it, so holding OK on an episode does not delete it. Hook it to the
       row's long press, or drop it.
 
+- [ ] Profile PIN badge: `ProfileGrid` takes `profilePinEnabled` (which profiles have a PIN) and the profile
+      screen passes it down, but the grid never draws anything from it, so PIN-protected profiles look like any
+      other until picked. Draw a lock on them, or drop the parameter.
+
 - [ ] Folder scroll-to-top: `FolderDetailScreen` scrolls to the top when `FolderDetailViewModel.scrollToTopTrigger`
       changes, but nothing calls `scrollToTop()` (nor at the merge). Wire it (for example to Back), or remove both.
 
@@ -529,7 +537,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | `ui/screens/addon`, `plugin`, `core/plugin` pass | this commit |
+| 2026-12-08 | 4 | `ui/screens/account`, `profile`, `party`, `core/party` pass | this commit |
+| 2026-12-08 | 4 | `ui/screens/addon`, `plugin`, `core/plugin` pass | 7fcceb9 |
 | 2026-12-08 | 4 | `ui/screens/stream`, `search`, `library` pass | 9c2cb65 |
 | 2026-12-08 | 4 | `core/sync`, `core/auth`, `core/profile` pass | f603f26 |
 | 2026-12-08 | 4 | data services pass | 11cc4c1 |

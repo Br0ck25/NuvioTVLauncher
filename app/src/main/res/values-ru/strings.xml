@@ -1177,9 +1177,6 @@
     <string name="account_sign_out_confirm_subtitle">Вам потребуется снова войти в аккаунт, чтобы синхронизировать библиотеку, прогресс просмотра, аддоны и плагины на этом устройстве.</string>
 
     <!-- AuthSignInScreen -->
-    <string name="auth_signin_title">Войти</string>
-    <string name="auth_signin_tv_disabled">Ввод Email/пароля на ТВ отключен. Продолжите с помощью QR-кода.</string>
-    <string name="auth_signin_qr_btn">Продолжить по QR</string>
     <string name="auth_email_hint">Войдите напрямую с помощью аккаунта на вашем сервере.</string>
     <string name="auth_email_instruction">Введите email и пароль, чтобы продолжить.</string>
     <string name="auth_email_placeholder">Адрес электронной почты</string>

@@ -1422,9 +1422,6 @@
     <string name="account_sign_out">Odhlásiť sa</string>
 
     
-    <string name="auth_signin_title">Prihlásiť sa</string>
-    <string name="auth_signin_tv_disabled">Zadávanie e-mailu/hesla na TV je vypnuté. Pokračujte prihlásením cez QR.</string>
-    <string name="auth_signin_qr_btn">Pokračovať cez QR</string>
 
     
     <string name="auth_qr_finishing">Dokončuje sa prihlásenie…</string>

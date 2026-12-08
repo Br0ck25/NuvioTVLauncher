@@ -2081,9 +2081,6 @@
     <string name="account_sign_out_confirm_subtitle">Bu cihazda kütüphane, izleme ilerlemesi, eklenti ve uzantıları eşitlemek için tekrar giriş yapman gerekir.</string>
 
     <!-- AuthSignInScreen -->
-    <string name="auth_signin_title">Oturum Aç</string>
-    <string name="auth_signin_tv_disabled">TV\'de E-Posta / Parola girişi devre dışı. QR ile Giriş sekmesinden devam edin.</string>
-    <string name="auth_signin_qr_btn">QR Kod ile Devam Et</string>
     <string name="auth_email_hint">Kendi sunucundaki hesabınla doğrudan giriş yap.</string>
     <string name="auth_email_instruction">Devam etmek için e-posta ve şifreni gir.</string>
     <string name="auth_email_placeholder">E-posta adresi</string>

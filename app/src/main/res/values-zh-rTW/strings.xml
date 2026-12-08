@@ -1862,9 +1862,6 @@
     <string name="account_generate_sync_signed_in_desc">建立代碼，讓其他裝置可以與此帳戶同步。</string>
     <string name="account_unknown_device">未知裝置</string>
 
-    <string name="auth_signin_title">登入</string>
-    <string name="auth_signin_tv_disabled">電視上的電子郵件/密碼輸入已停用。請繼續使用 QR 碼登入。</string>
-    <string name="auth_signin_qr_btn">繼續使用 QR</string>
     <string name="auth_email_hint">直接使用您自託管伺服器上的帳戶登入。</string>
     <string name="auth_email_instruction">輸入您的電子郵件和密碼以繼續。</string>
     <string name="auth_email_placeholder">電子郵件地址</string>

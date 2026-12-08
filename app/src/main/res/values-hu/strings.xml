@@ -2086,9 +2086,6 @@
     <string name="account_generate_sync_signed_in_desc">Hozz létre egy kódot, hogy más eszközök is szinkronizálhassanak ezzel a fiókkal.</string>
     <string name="account_unknown_device">Ismeretlen eszköz</string>
 
-    <string name="auth_signin_title">Bejelentkezés</string>
-    <string name="auth_signin_tv_disabled">Az e-mail és jelszó megadása TV-n le van tiltva. Folytasd a bejelentkezést QR-kóddal.</string>
-    <string name="auth_signin_qr_btn">Folytatás QR-kóddal</string>
     <string name="auth_email_hint">Jelentkezz be közvetlenül a saját üzemeltetésű szervereden lévő fiókkal.</string>
     <string name="auth_email_instruction">A folytatáshoz add meg az e-mail címed és a jelszavad.</string>
     <string name="auth_email_placeholder">E-mail cím</string>

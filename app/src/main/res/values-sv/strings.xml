@@ -774,10 +774,6 @@
     <string name="account_loading_sync">Laddar synkdata\u2026</string>
     <string name="account_sign_out">Logga ut</string>
 
-    <!-- AuthSignInScreen -->
-    <string name="auth_signin_title">Logga in</string>
-    <string name="auth_signin_tv_disabled">E-post-/lösenordsinmatning på TV är inaktiverad. Fortsätt med QR-inloggning.</string>
-    <string name="auth_signin_qr_btn">Fortsätt med QR</string>
 
     <!-- AuthQrSignInScreen -->
     <string name="auth_qr_finishing">Slutför inloggning\u2026</string>

@@ -1492,9 +1492,6 @@
     <string name="account_generate_sync_signed_in_desc">Opret en kode, så andre enheder kan synkronisere med denne konto.</string>
     <string name="account_unknown_device">Ukendt enhed</string>
 
-    <string name="auth_signin_title">Log ind</string>
-    <string name="auth_signin_tv_disabled">Indtastning af e-mail/adgangskode på TV er deaktiveret. Fortsæt med QR-login.</string>
-    <string name="auth_signin_qr_btn">Fortsæt med QR</string>
 
     <string name="auth_qr_finishing">Afslutter login\u2026</string>
     <string name="auth_qr_expires">Udløber om %1$s</string>

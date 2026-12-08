@@ -1993,9 +1993,6 @@
     <string name="account_generate_sync_signed_in_desc">Maak een code zodat andere apparaten met dit account kunnen synchroniseren.</string>
     <string name="account_unknown_device">Onbekend apparaat</string>
 
-    <string name="auth_signin_title">Aanmelden</string>
-    <string name="auth_signin_tv_disabled">Invoer van e-mailadres en wachtwoord op tv is uitgeschakeld. Ga door met QR-aanmelding.</string>
-    <string name="auth_signin_qr_btn">Doorgaan met QR</string>
     <string name="auth_email_hint">Meld je rechtstreeks aan met het account op je zelfgehoste server.</string>
     <string name="auth_email_instruction">Voer je e-mailadres en wachtwoord in om door te gaan.</string>
     <string name="auth_email_placeholder">E-mailadres</string>

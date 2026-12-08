@@ -1775,9 +1775,6 @@
 <string name="account_generate_sync_signed_in_desc">Crea un codice così altri dispositivi potranno sincronizzarsi con questo account.</string>
 <string name="account_unknown_device">Dispositivo sconosciuto</string>
 
-<string name="auth_signin_title">Accedi</string>
-<string name="auth_signin_tv_disabled">L\'inserimento di email/password su TV è disabilitato. Continua con l\'accesso tramite QR Code.</string>
-<string name="auth_signin_qr_btn">Continua con QR Code</string>
 <string name="auth_email_hint">Accedi direttamente con l\'account sul tuo server self-hosted.</string>
 <string name="auth_email_instruction">Inserisci email e password per continuare.</string>
 <string name="auth_email_placeholder">Indirizzo email</string>

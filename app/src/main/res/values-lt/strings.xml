@@ -719,10 +719,6 @@
     <string name="account_loading_sync">Įkeliami sinchronizavimo duomenys…</string>
     <string name="account_sign_out">Atsijungti</string>
 
-    <!-- AuthSignInScreen -->
-    <string name="auth_signin_title">Prisijungti</string>
-    <string name="auth_signin_tv_disabled">El. pašto ir slaptažodžio įvedimas televizoriuje išjungtas. Prisijunkite naudodami QR kodą.</string>
-    <string name="auth_signin_qr_btn">Prisijungti per QR</string>
 
     <!-- AuthQrSignInScreen -->
     <string name="auth_qr_finishing">Užbaigiama…</string>

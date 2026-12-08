@@ -1219,10 +1219,6 @@
     <string name="account_total_label">Skupaj</string>
     <string name="account_loading_sync">Nalaganje podatkov o sinhronizaciji\u2026</string>
     <string name="account_sign_out">Odjava</string>
-    <!-- AuthSignInScreen -->
-    <string name="auth_signin_title">Prijava</string>
-    <string name="auth_signin_tv_disabled">Vnos e-pošte/gesla na TV je onemogočen. Nadaljujte s prijavo QR.</string>
-    <string name="auth_signin_qr_btn">Nadaljuj s QR</string>
     <!-- AuthQrSignInScreen -->
     <string name="auth_qr_finishing">Dokončanje prijave\u2026</string>
     <string name="auth_qr_expires">Poteče v %1$s</string>

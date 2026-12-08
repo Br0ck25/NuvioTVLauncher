@@ -580,10 +580,6 @@
     <string name="account_loading_sync">Încărcare date de sincronizare\u2026</string>
     <string name="account_sign_out">Deconectare</string>
 
-    <!-- AuthSignInScreen -->
-    <string name="auth_signin_title">Autentificare</string>
-    <string name="auth_signin_tv_disabled">Introducerea de e‑mail/parolă pe TV este dezactivată. Continuați cu autentificarea prin QR.</string>
-    <string name="auth_signin_qr_btn">Continuați cu QR</string>
 
     <!-- AuthQrSignInScreen -->
     <string name="auth_qr_finishing">Se finalizează autentificarea\u2026</string>
