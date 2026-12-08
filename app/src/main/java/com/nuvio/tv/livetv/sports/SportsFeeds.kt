@@ -150,14 +150,6 @@ internal class SportsFeeds {
     fun espnSharedRaw(leagueId: String): String? = runCatching { get(DATA_URL + "espn/" + safeFileId(leagueId) + ".json") }.getOrNull()
 
     /**
-     * One day's ESPN scoreboard JSON out of a shared-cache file (as [espnSharedRaw] returns), if
-     * the shared job has reached that day and it isn't older than [maxAgeMs]. Null otherwise
-     * (the day isn't in the file yet, or it's gone stale) — the caller's cue to ask ESPN itself.
-     */
-    fun espnSharedDay(sharedRaw: String?, day: String, maxAgeMs: Long, now: Long): String? =
-        espnSharedDays(sharedRaw, listOf(day), maxAgeMs, now)[day]
-
-    /**
      * Several days out of one shared-cache file, reading the file once. (A file holds about two
      * weeks of a league's raw scoreboards, up to ~2 MB; reading it again for every day wanted
      * made a lot of throwaway memory on every update, enough to fill a small box's memory.)
@@ -491,8 +483,8 @@ internal class SportsFeeds {
                         GameState.OFF -> e.str("status") ?: "Postponed"
                         GameState.PRE -> null
                     },
-                    away = if (done) a.copy(winner = aS!! > hs!!) else a,
-                    home = if (done) h.copy(winner = hs!! > aS!!) else h,
+                    away = if (done) a.copy(winner = aS > hs) else a,
+                    home = if (done) h.copy(winner = hs > aS) else h,
                     source = EventSource.FIXTURES,
                     endMs = start + league.minutes * 60_000L,
                     note = if (!hasTime) "Time to be confirmed" else null
@@ -937,7 +929,7 @@ internal class SportsFeeds {
                 // yet that day): it's under way.
                 val nowMs = System.currentTimeMillis()
                 // (The end date is the start of the last day, so the last day counts too.)
-                val underWay = multiDay && end != null && end + 24 * 3_600_000L > nowMs && start <= nowMs
+                val underWay = multiDay && end + 24 * 3_600_000L > nowMs && start <= nowMs
                 val evState = if (underWay && (state == GameState.POST || state == GameState.PRE)) GameState.LIVE else state
                 return SportsEvent(
                     id = "espn:${league.id}:$espnId",
@@ -952,7 +944,7 @@ internal class SportsFeeds {
                     broadcasts = broadcasts.toList(),
                     espnId = espnId,
                     endMs = end,
-                    note = if (multiDay && end != null) "Until " + SimpleDateFormat("EEE d MMM", Locale.getDefault()).format(java.util.Date(end)) else null,
+                    note = if (multiDay) "Until " + SimpleDateFormat("EEE d MMM", Locale.getDefault()).format(java.util.Date(end)) else null,
                     standings = runCatching {
                         when {
                             // Tennis matches, a fight card's bouts: two at a time.
@@ -1000,7 +992,7 @@ internal class SportsFeeds {
             val a: Side = away ?: return null
             val offense = if (state == GameState.LIVE) offensiveTeam(league, comp, type, competitors, a, h) else null
 
-            val situation = comp?.optJSONObject("situation")?.let { s ->
+            val situation = comp.optJSONObject("situation")?.let { s ->
                 val dd = s.str("downDistanceText") ?: s.str("shortDownDistanceText")
                 val who = if (league.sport == Sport.AMERICAN_FOOTBALL)
                     listOf(h, a).firstOrNull { it.team.id == offense }?.team?.let { it.abbr.ifBlank { it.name } } else null
@@ -2062,14 +2054,14 @@ internal object OtherFeeds {
                     if (ab > 0 || h > 0) {
                         val score = h * 3 + hr * 4 + rbi * 2
                         val line = listOfNotNull("$h-$ab", hr.takeIf { it > 0 }?.let { if (it == 1) "HR" else "$it HR" }, rbi.takeIf { it > 0 }?.let { "$it RBI" }).joinToString(", ")
-                        if (bestBat == null || score > bestBat!!.third) bestBat = Triple(name, line, score)
+                        if (bestBat == null || score > bestBat.third) bestBat = Triple(name, line, score)
                     }
                 }
                 st.optJSONObject("pitching")?.let { pi ->
                     val ip = pi.optString("inningsPitched").toDoubleOrNull() ?: return@let
                     if (ip <= 0) return@let
                     val line = "${pi.optString("inningsPitched")} IP, ${pi.optInt("strikeOuts")} K, ${pi.optInt("earnedRuns")} ER"
-                    if (bestPitch == null || ip > bestPitch!!.third) bestPitch = Triple(name, line, ip)
+                    if (bestPitch == null || ip > bestPitch.third) bestPitch = Triple(name, line, ip)
                 }
             }
             val cats = listOfNotNull(bestBat?.let { Triple("BATTING", it.first, it.second) }, bestPitch?.let { Triple("PITCHING", it.first, it.second) })

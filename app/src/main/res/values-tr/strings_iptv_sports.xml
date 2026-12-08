@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_sports_title">"Spor"</string>
     <string name="iptv_sports_pick_channel_for">"%1$s için kanal seç"</string>
     <string name="iptv_sports_table_failed">"Puan durumu şu anda alınamıyor. Dönünce tekrar denenecek."</string>
     <string name="iptv_sports_getting_table">"Puan durumu yükleniyor…"</string>

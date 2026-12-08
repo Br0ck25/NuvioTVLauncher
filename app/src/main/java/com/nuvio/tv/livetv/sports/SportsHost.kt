@@ -53,7 +53,6 @@ import kotlinx.coroutines.delay
 interface SportsEntryPoint {
     fun sportsRepository(): SportsRepository
     fun sportsPlayback(): com.nuvio.tv.livetv.player.LiveTvPlaybackController
-    fun sportsLivePrefs(): com.nuvio.tv.livetv.data.LiveTvPreferences
 }
 
 /** Opens Live TV full screen on whatever it's now playing (or about to replay). */

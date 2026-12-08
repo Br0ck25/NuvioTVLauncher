@@ -143,7 +143,6 @@ internal fun MyTeamsRows(
     /** Goes up each time My Sports (or a sport) is picked on the top bar: the highlight goes to the big card. */
     jumpToHero: Int = 0,
     onOpen: (SportsEvent) -> Unit,
-    onQuickWatch: (SportsEvent) -> Unit,
     /** OK on a game card: play its first channel (or open the page when it has none). */
     onPlay: (SportsEvent) -> Unit,
     onPick: () -> Unit
@@ -276,7 +275,6 @@ internal fun MyTeamsRows(
                     use24h = use24h,
                     hideScores = settings.hideScores,
                     channel = channelOf(shownEv),
-                    playing = playing(shownEv),
                     reminded = follows.reminders.any { it.eventId == shownEv.id },
                     modifier = Modifier.weight(1.25f).fillMaxHeight().focusRequester(heroReq)
                         .onFocusChanged { heroFocused = it.isFocused; if (it.isFocused) { previewId = null; onFocusKey("hero") } }
@@ -336,7 +334,7 @@ internal fun MyTeamsRows(
             ) {
                 items(page.rows, key = { it.key }) { row ->
                     Column {
-                        RowHeader(row, follows, row.team?.let { places[it.key] })
+                        RowHeader(row, row.team?.let { places[it.key] })
                         if (row.events.isEmpty()) {
                             LiveText(
                                 "No games found for ${row.title} yet. They show here as soon as the schedule has them.",
@@ -404,7 +402,7 @@ internal fun MyTeamsRows(
 
 /** A row's heading: the team's badge (or the league's mark), its name, and how many games. */
 @Composable
-private fun RowHeader(row: SportsRow, follows: SportsFollows, place: String? = null) {
+private fun RowHeader(row: SportsRow, place: String? = null) {
     Row(Modifier.fillMaxWidth().height(30.dp).padding(top = 6.dp, bottom = 2.dp, start = 4.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         when (row.kind) {
             SportsRow.Kind.UPCOMING -> Box(Modifier.size(10.dp).clip(RoundedCornerShape(5.dp)).background(SportsLook.Live))
@@ -581,7 +579,6 @@ private fun HeroCard(
     use24h: Boolean,
     hideScores: Boolean,
     channel: String?,
-    playing: Boolean,
     reminded: Boolean,
     modifier: Modifier,
     onStep: (Int) -> Unit,

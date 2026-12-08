@@ -154,7 +154,7 @@ internal object SportsTvListings {
     fun countriesFor(s: SportsSettings): Set<String> {
         val english = namesOf(listOf("GB", "US", "IE", "CA", "AU", "NZ"))
         return when (val choice = s.channelRegion) {
-            "" -> when (val region = SportsCatalog.regionOf(s)) {
+            "" -> when (SportsCatalog.regionOf(s)) {
                 "US" -> namesOf(listOf("US"))
                 "UK" -> namesOf(listOf("GB"))
                 "IE" -> namesOf(listOf("IE"))

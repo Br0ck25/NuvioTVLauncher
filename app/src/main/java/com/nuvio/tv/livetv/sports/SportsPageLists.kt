@@ -78,7 +78,7 @@ internal object SportsPageLists {
     ): SportsPageData {
         val listings = SportsEventListings.forPage(
             events, known, follows, repo.dayStart(-SportsRepository.DAYS_BACK - 1),
-            repo.dayStart(SportsRepository.DAYS_AHEAD + 2), now
+            repo.dayStart(SportsRepository.DAYS_AHEAD + 2)
         )
         val dayStart = repo.dayStart(q.day)
         val dayEnd = repo.dayStart(q.day + 1)

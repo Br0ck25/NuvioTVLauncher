@@ -114,7 +114,7 @@ class SportsKnownChannelsTest {
         assertEquals(listOf(fixture.guide.id), repository.known.value.map { it.id })
         val displayedKnown = SportsEventListings.withContext(repository.known.value, context, fixture.now)
         val page = SportsEventListings.forPage(repository.events.value, displayedKnown, fixture.follows,
-            repository.dayStart(-1), repository.dayStart(2), fixture.now)
+            repository.dayStart(-1), repository.dayStart(2))
         assertEquals(listOf(fixture.imported.id), page.map { it.id })
 
         runQuickMatch()
@@ -138,7 +138,7 @@ class SportsKnownChannelsTest {
         assertTrue(withTimeout(10_000) { repository.listingContext.first { it.isEmpty() } }.isEmpty())
         assertFalse(repository.known.value.any { it.id == fixture.imported.id })
         val displayed = SportsEventListings.forPage(repository.events.value, repository.known.value, chosen,
-            repository.dayStart(-1), repository.dayStart(2), fixture.now)
+            repository.dayStart(-1), repository.dayStart(2))
         assertEquals(listOf(sportsDb.id), displayed.map { it.id })
     }
 
@@ -160,7 +160,7 @@ class SportsKnownChannelsTest {
         withTimeout(10_000) { repository.known.first { it.any { event -> event.id == scored.id } && it.none { event -> event.id == guide.id } } }
         val context = withTimeout(10_000) { repository.listingContext.first { it.any { event -> event.id == guide.id } } }
         val displayedKnown = SportsEventListings.withContext(repository.known.value, context, fixture.now)
-        assertTrue(SportsEventListings.visibleKnown(displayedKnown, fixture.follows, fixture.now).any { it.id == guide.id })
+        assertTrue(SportsEventListings.visibleKnown(displayedKnown, fixture.follows).any { it.id == guide.id })
 
         runQuickMatch()
         val published = awaitMatches(guide.id)

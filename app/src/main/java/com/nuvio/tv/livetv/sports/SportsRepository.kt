@@ -1836,9 +1836,6 @@ class SportsRepository @Inject constructor(
         return true
     }
 
-    /** Leagues whose feed wouldn't take a range of days (asked one day at a time from then on). */
-    private val dayByDay: MutableSet<String> = java.util.Collections.synchronizedSet(HashSet())
-
     /**
      * A league's games for the three days around today: one request for the whole range; if the
      * feed won't take that, one request per day; failing that, whatever day the feed picks.
@@ -2943,7 +2940,7 @@ class SportsRepository @Inject constructor(
                 // No connection: the last copy (it says how old it is on the page).
                 val old = runCatching { file.takeIf { it.exists() }?.readText() }.getOrNull()
                 val at = old?.substringBefore('\n')?.toLongOrNull() ?: return@withContext _standings.value[leagueId]
-                return@withContext (parseTable(league, old!!.substringAfter('\n'), at) ?: _standings.value[leagueId])
+                return@withContext (parseTable(league, old.substringAfter('\n'), at) ?: _standings.value[leagueId])
                     ?.also { st -> _standings.update { it + (leagueId to st) } }
             }
             var table = parseTable(league, raw, now)
@@ -3210,10 +3207,6 @@ class SportsRepository @Inject constructor(
         else f.copy(pins = f.pins + leagueId, unpinned = f.unpinned - leagueId, setUp = true)
     }
 
-    fun toggleLeague(leagueId: String) = updateFollows { f ->
-        f.copy(leagues = if (leagueId in f.leagues) f.leagues - leagueId else f.leagues + leagueId, setUp = true)
-    }
-
     fun addWord(word: String) {
         val w = word.trim()
         if (w.length < 3) return
@@ -3223,8 +3216,6 @@ class SportsRepository @Inject constructor(
     fun removeWord(word: String) = updateFollows { f -> f.copy(words = f.words.filterNot { it.equals(word, true) }) }
 
     fun markSetUp() = updateFollows { it.copy(setUp = true) }
-
-    fun isReminded(ev: SportsEvent): Boolean = follows.value.reminders.any { it.eventId == ev.id }
 
     fun toggleReminder(ev: SportsEvent) = updateFollows { f ->
         if (f.reminders.any { it.eventId == ev.id }) f.copy(reminders = f.reminders.filterNot { it.eventId == ev.id })

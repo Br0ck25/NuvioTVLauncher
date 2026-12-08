@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_sports_title">"Sports"</string>
     <string name="iptv_sports_pick_channel_for">"Pick the channel for %1$s"</string>
     <string name="iptv_sports_table_failed">"Couldn't get this table right now. It'll try again when you come back."</string>
     <string name="iptv_sports_getting_table">"Getting the table…"</string>

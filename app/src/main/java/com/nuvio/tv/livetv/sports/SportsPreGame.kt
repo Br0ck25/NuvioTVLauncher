@@ -35,8 +35,8 @@ internal data class PreGameTeam(val place: Int?, val form: String?, val win: Dou
     val isEmpty: Boolean get() = place == null && form.isNullOrEmpty() && win == null
 }
 
-/** Each side's numbers before [ev] starts, from the league table and the game's extras. */
-internal fun preGameTeams(ev: SportsEvent, sides: List<Side>, table: Standings?, x: GameExtras?): Map<String, PreGameTeam> =
+/** Each side's numbers before the game starts, from the league table and the game's extras. */
+internal fun preGameTeams(sides: List<Side>, table: Standings?, x: GameExtras?): Map<String, PreGameTeam> =
     sides.associate { s ->
         val row = table?.find(s.team.id)?.second
         val form = x?.form?.firstOrNull { it.teamId == s.team.id || it.team.equals(s.team.name, true) }

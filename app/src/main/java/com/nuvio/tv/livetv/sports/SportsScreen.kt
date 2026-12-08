@@ -43,7 +43,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -51,7 +50,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.structuralEqualityPolicy
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -270,9 +268,6 @@ fun SportsScreen(
     val hubFocus = remember { mutableStateOf<String?>(null) }
     val gameCardFocus = remember { GameCardFocus() }
     var focusedGameId by remember { mutableStateOf<String?>(null) }
-    val hasFocusedGame by remember {
-        derivedStateOf(structuralEqualityPolicy()) { focusedGameId != null }
-    }
     var openId by rememberSaveable { mutableStateOf<String?>(null) }
     // The page the open game came from (the Calendar): Back goes back there, not to the hub.
     var fromRoute by rememberSaveable { mutableStateOf<String?>(null) }
@@ -618,7 +613,6 @@ fun SportsScreen(
                 onBackToTop = { hubToTop(toPage = true) },
                 onTopBarFocus = { topBarFocused = it },
                 events = events,
-                known = known,
                 rowsState = rowsState,
                 rowState = { key, start -> rowStates.getOrPut(key) { androidx.compose.foundation.lazy.LazyListState(start) } },
                 lastRowFocus = rowFocus[0],
@@ -728,14 +722,13 @@ private fun VideoLayer(
     }
     val place = if (placed) with(density) {
         Modifier
-            .offset { IntOffset((slot!!.left - root!!.left).toInt(), (slot.top - root.top).toInt()) }
-            .size(slot!!.width.toDp(), slot.height.toDp())
+            .offset { IntOffset((slot.left - root.left).toInt(), (slot.top - root.top).toInt()) }
+            .size(slot.width.toDp(), slot.height.toDp())
     } else Modifier.size(1.dp)
     if (!hidden || placed) LivePlayerSurface(
         player = player, subtitleAppearance = subtitleAppearance, useSurfaceView = true, modifier = place, onAttached = onAttached
     )
     if (!placed) return
-    val bg = NuvioTheme.colors.Background
     val backdropResolved = com.nuvio.tv.livetv.ui.resolveBackdrop(backdrop)
     val accent = NuvioTheme.colors.Secondary
     val glowTop = NuvioTheme.colors.BackgroundElevated
@@ -745,7 +738,7 @@ private fun VideoLayer(
             .drawBehind {
                 // Rounded corners: exactly what's behind them (the page colour and the glow) over
                 // the picture's square corners, then the rounded window cut back out.
-                val dx = slot!!.left - root!!.left
+                val dx = slot.left - root.left
                 val dy = slot.top - root.top
                 translate(-dx, -dy) {
                     drawGuideBackdrop(backdropResolved, root.width, root.height)
@@ -775,7 +768,6 @@ private fun VideoLayer(
 @Composable
 private fun SportsHub(
     events: List<SportsEvent>,
-    known: List<SportsEvent>,
     rowsState: androidx.compose.foundation.lazy.LazyListState,
     rowState: (String, Int) -> androidx.compose.foundation.lazy.LazyListState,
     lastRowFocus: String?,
@@ -1162,7 +1154,6 @@ private fun SportsHub(
             onPick = onPick,
             // A tap on a phone plays the game in the window
             onOpen = onOpen,
-            onQuickWatch = onQuickWatch,
             onPlay = onPlay,
             leaguesLine = if (effectiveChip == CHIP_ALL && leagueView == null) leaguesLine else null,
             leaguesBarReq = leaguesBarReq,
@@ -1247,7 +1238,6 @@ private fun SportsHub(
                 onReturned = { focusedOnce = true; onRowsReturned(); onReturned() },
                 jumpToHero = contentJump,
                 onOpen = onOpen,
-                onQuickWatch = onQuickWatch,
                 onPlay = onPlay,
                 onPick = onPick
             )
@@ -1390,7 +1380,6 @@ private fun GameList(
     onShowAll: () -> Unit,
     onPick: () -> Unit,
     onOpen: (SportsEvent) -> Unit,
-    onQuickWatch: (SportsEvent) -> Unit,
     /** OK on a game card: play its first channel (or open the page when it has none). */
     onPlay: (SportsEvent) -> Unit,
     /** All Events only: the "Choose Leagues" bar above the games (null: no bar). */
@@ -1500,7 +1489,6 @@ private fun GameList(
                                 follows = follows,
                                 reminded = follows.reminders.any { it.eventId == ev.id },
                                 use24h = use24h,
-                                playing = playing(ev),
                                 modifier = Modifier.weight(1f).then(if (i == 0) rowFirst else Modifier).focusRequester(requesterFor(ev.id)),
                                 onClick = { onPlay(ev) },
                                 onLongClick = { onOpen(ev) }
@@ -1901,7 +1889,7 @@ private fun GamePage(
             runCatching { viewModel.repo.standings(ev.leagueId) }
     }
     val preGame = if (ev.state == GameState.PRE && sides.size == 2 && !settings.hideScores)
-        preGameTeams(ev, sides, tables[ev.leagueId], extras) else null
+        preGameTeams(sides, tables[ev.leagueId], extras) else null
 
     // "Channels from": the chosen region's channels only, the rest a click away. Worked out from
     // this game's own dozen matches (no new guide search), so it's instant.

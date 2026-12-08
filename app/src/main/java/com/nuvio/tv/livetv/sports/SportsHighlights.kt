@@ -6,7 +6,6 @@ import com.liskovsoft.mediaserviceinterfaces.data.MediaItem
 import com.liskovsoft.sharedutils.prefs.GlobalPreferences
 import com.nuvio.tv.core.build.AppFeaturePolicy
 import com.nuvio.tv.livetv.data.ForkHttp
-import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.youtube.AccountScope
 import com.nuvio.tv.youtube.YouTubeAccountScopes
 import java.io.File
@@ -153,20 +152,6 @@ internal object SportsHighlights {
     fun clearCache(context: Context, ev: SportsEvent) {
         runCatching { cacheFile(context, ev).delete() }
     }
-
-    fun displayChannel(video: SportsVideo): LiveChannel = LiveChannel(
-        key = "video:${video.id}",
-        sourceId = SOURCE_ID,
-        sourceName = video.source,
-        name = video.title,
-        tvgId = null,
-        tvgName = null,
-        logo = video.youtubeId?.let { "https://i.ytimg.com/vi/$it/hqdefault.jpg" },
-        groupId = SOURCE_ID,
-        group = video.source,
-        number = 0,
-        url = video.url,
-    )
 
     fun detail(video: SportsVideo): String = listOfNotNull(
         video.source.takeIf { it.isNotBlank() },

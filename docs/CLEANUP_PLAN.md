@@ -177,7 +177,10 @@ that made unused, build, test, tick.
       endpoint, locale helpers, track-matcher checks, cache getters, `setRepeatMode` next to `cycleRepeat`), 8
       parameters (`isPlaying` on track and download rows draws nothing), 6 properties, 2 redundant null checks.
       Left: YouTube Music play reporting and `adoptSessionScope` (see the music item below).
-- [ ] `livetv/sports` (28k, 71)
+- [x] `livetv/sports` (28k, 71): 6 functions nothing calls (an extras row, a highlights channel, reminder and
+      league toggles, a Hilt entry point method, an ESPN cache read), 11 parameters (`now` on the listing
+      filters, `onQuickWatch` and `playing` on rows that ignore them), 6 unused values (an old top bar among
+      them; 1 string), 20 redundant null checks and always-true conditions.
 - [ ] `ui/screens/home` (23k, 53)
 - [ ] `livetv/ui` (20k, 45)
 - [ ] `ui/screens/detail` (15k, 28)
@@ -403,7 +406,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | `music` and `music/bitchord` pass | this commit |
+| 2026-12-08 | 4 | `livetv/sports` pass | this commit |
+| 2026-12-08 | 4 | `music` and `music/bitchord` pass | `4e29de7` |
 | 2026-12-08 | 4 | `ui/screens/settings` pass | `cc51a10` |
 | 2026-12-08 | 4 | `ui/screens/player`: redundant null checks; item ticked | `af8c8e3` |
 | 2026-12-08 | 4 | `ui/screens/player`: unused code removed (detekt, R8 hints) | `3ba24cc` |

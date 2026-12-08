@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_sports_title">"Sport"</string>
     <string name="iptv_sports_pick_channel_for">"Scegli un canale per %1$s"</string>
     <string name="iptv_sports_table_failed">"La classifica non è disponibile ora. Riproverà al ritorno."</string>
     <string name="iptv_sports_getting_table">"Caricamento classifica…"</string>

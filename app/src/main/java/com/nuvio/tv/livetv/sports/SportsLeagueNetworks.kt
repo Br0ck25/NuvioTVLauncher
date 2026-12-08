@@ -176,7 +176,6 @@ internal fun LeagueNetworksPage(
     now: Long,
     use24h: Boolean,
     videoOn: Boolean,
-    filters: @Composable (Modifier) -> Unit = {},
     videoSlot: @Composable (Modifier) -> Unit,
     playingKey: String?,
     /** The Sports top bar's buttons (the same row every Sports page has). */
@@ -235,15 +234,6 @@ internal fun LeagueNetworksPage(
             lead == null -> pickFor = t.network
             !videoOn || playingKey == lead.key -> onWatchFull(lead)
             else -> viewModel.playChannelHere(lead)
-        }
-    }
-
-    // The Sports top bar, the same on every Sports page.
-    val topBar: @Composable () -> Unit = {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            LiveText(stringResource(R.string.iptv_sports_title), size = 26.sp, weight = FontWeight.Black)
-            Spacer(Modifier.width(14.dp))
-            filters(Modifier.weight(1f))
         }
     }
 
