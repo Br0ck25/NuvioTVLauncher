@@ -317,7 +317,11 @@ that made unused, build, test, tick.
       VPN kept for a stall check that no longer exists (its setter, `VpnPlaybackSignal`, went with the unreferenced
       files above). Two `VpnStalkerRoutingTest` tests failed before this pass because they saved a mode with no
       profile, which the VPN now counts as off; they now save one. Left: VPN recovery and the home bypass (see below).
-- [ ] Resources: drawables, layouts, raw files and strings no longer referenced after the packages above
+- [x] Resources: drawables, layouts, raw files and strings no longer referenced after the packages above. The YouTube
+      engine's dialog resources the removed dialogs used (5 layouts, 7 drawables, 7 colours, 3 styles) and 2 of its
+      strings; the guide's "No description available." (10 languages), unused since the channel overlay stopped
+      showing it; and the single-pass Anime4K "Fast" shader the five-pass set replaced (its notice now names the
+      files it covers). Left: 388 Usenet strings (784 with translations) no code reads, for the Usenet decision.
 
 ## Step 5: Backend
 
@@ -601,7 +605,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | VPN, ffmpeg and baseline profile modules pass | this commit |
+| 2026-12-08 | 4 | Resources pass | this commit |
+| 2026-12-08 | 4 | VPN, ffmpeg and baseline profile modules pass | 8f74128 |
 | 2026-12-08 | 4 | `mediaservicecore` pass | 73eaf6d |
 | 2026-12-08 | 4 | Flavour sources pass | ea7b5f4 |
 | 2026-12-08 | 4 | Launcher layer pass | 098fb65 |

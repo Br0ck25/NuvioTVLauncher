@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_guide_bell_on">"Dzwonek włączony"</string>
-    <string name="iptv_guide_no_description">"Brak opisu."</string>
     <string name="iptv_guide_deselect_all">"Odznacz wszystko"</string>
     <string name="iptv_guide_today">"Dziś"</string>
     <string name="iptv_guide_tomorrow">"Jutro"</string>

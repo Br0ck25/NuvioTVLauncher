@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_guide_bell_on">"Campainha ativada"</string>
-    <string name="iptv_guide_no_description">"Nenhuma descrição disponível."</string>
     <string name="iptv_guide_deselect_all">"Desmarcar tudo"</string>
     <string name="iptv_guide_today">"Hoje"</string>
     <string name="iptv_guide_tomorrow">"Amanhã"</string>

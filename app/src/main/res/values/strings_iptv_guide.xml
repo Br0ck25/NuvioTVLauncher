@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_guide_bell_on">"Bell on"</string>
-    <string name="iptv_guide_no_description">"No description available."</string>
     <string name="iptv_guide_deselect_all">"Deselect all"</string>
     <string name="iptv_guide_today">"Today"</string>
     <string name="iptv_guide_tomorrow">"Tomorrow"</string>
