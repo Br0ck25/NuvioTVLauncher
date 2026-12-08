@@ -4,7 +4,6 @@ import android.content.Context
 import com.nuvio.tv.R
 import com.nuvio.tv.core.debrid.DebridProviderCapability
 import com.nuvio.tv.core.debrid.DebridProviders
-import com.nuvio.tv.core.debrid.DebridServiceCredential
 import com.nuvio.tv.core.debrid.supports
 import com.nuvio.tv.data.local.DebridSettingsDataStore
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -88,14 +87,5 @@ class CloudLibraryRepository @Inject constructor(
             item = item,
             file = file
         )
-    }
-
-    suspend fun connectedCloudCredentials(): List<DebridServiceCredential> {
-        val settings = dataStore.settings.first()
-        return settings
-            .takeIf { it.cloudLibraryEnabled }
-            ?.let(DebridProviders::configuredServices)
-            .orEmpty()
-            .filter { credential -> credential.provider.supports(DebridProviderCapability.CloudLibrary) }
     }
 }

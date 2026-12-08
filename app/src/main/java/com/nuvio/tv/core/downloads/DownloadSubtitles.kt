@@ -108,7 +108,6 @@ internal object DownloadSubtitles {
     /** The subtitles stored beside [item], as files the player can open. Blocking: call off the main thread. */
     fun load(context: Context, item: VodDownloads.Item): List<Subtitle> {
         val base = item.filename.substringBeforeLast('.', item.filename)
-        val names = mutableListOf<String>()
         val deviceRoot = File(context.filesDir.parentFile ?: context.filesDir, "downloads")
         val result = mutableListOf<Subtitle>()
 

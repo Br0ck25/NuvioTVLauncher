@@ -267,7 +267,10 @@ that made unused, build, test, tick.
       genre overlap `sharedGenreShare` replaced, a family-genre set and an age-rating parameter the genre-only
       Family rule no longer reads, an unused trailer offset, the screen's `onClose` (Back opens the side menu),
       and 2 Watch Next helpers nothing calls, none at the merge either. Left: the prompt code (see below).
-- [ ] `core/debrid`, `core/cloud`, `core/torrent`, `core/downloads`, `ui/screens/downloads` (7k, 41)
+- [x] `core/debrid`, `core/cloud`, `core/torrent`, `core/downloads`, `ui/screens/downloads` (7k, 41): 4 functions
+      nothing calls, none at the merge either (debrid source names, a source-name check, connected cloud
+      credentials, a Torbox id-name map the typed `TorboxApi` queries replaced) and their import, 1 unused local.
+      Left: holding OK on a downloaded episode (see below).
 - [ ] `core/tmdb`, `ui/screens/tmdb`, `core/trakt`, `core/tracking` (5k, 29)
 - [ ] `livetv/sync`, `livetv/thumbs`, `livetv/lists`, `livetv/stalker`, `nuvio/stalker` and the small `livetv/*` packages (8k, 30)
 - [ ] `ui/navigation`, `ui/theme`, `ui/util`, `ui/scale`, `ui/membership`, `ui/screens/cast`, `ui/screens/ambient` (8k, 54)
@@ -541,7 +544,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | `ui/screens/curio`, `core/curio`, `core/recommendations` pass | this commit |
+| 2026-12-08 | 4 | `core/debrid`, `cloud`, `torrent`, `downloads`, `ui/screens/downloads` pass | this commit |
+| 2026-12-08 | 4 | `ui/screens/curio`, `core/curio`, `core/recommendations` pass | ebcc52c |
 | 2026-12-08 | 4 | `ui/screens/account`, `profile`, `party`, `core/party` pass | c658bd7 |
 | 2026-12-08 | 4 | `ui/screens/addon`, `plugin`, `core/plugin` pass | 7fcceb9 |
 | 2026-12-08 | 4 | `ui/screens/stream`, `search`, `library` pass | 9c2cb65 |
