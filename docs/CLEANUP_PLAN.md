@@ -417,6 +417,12 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 - [ ] Regexes rebuilt on every call in `AddonChannels.cleanName`, `ChannelNameTags` and `RugbyLive`.
 - [ ] Sports: if Back still misbehaves with the hold-OK fix in, look at `SportsLaunch.dropReturn()`, which clears "Back returns to Sports" when the guide is disposed more than 5 seconds after opening.
 
+**Bugs reported** (seen on a device):
+
+- [ ] Sports, every tab (My Sports for one): holding OK on a tile opens its details page, then releasing OK also
+      selects whatever is highlighted. The release that ends a hold must not count as a press.
+- [ ] Sports, My Sports: the on-screen player stays black instead of playing the item.
+
 ## Log
 
 | Date | Step | What | Commit |
