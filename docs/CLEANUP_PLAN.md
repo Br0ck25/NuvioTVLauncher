@@ -130,7 +130,10 @@ that made unused, build, test, tick.
       resolver, recording commercial status, on-demand adult guard, VPN playback signal, profile avatar colors,
       a crossfade factory; 43 strings only they used (740 across languages). Hilt modules, previews, benchmarks
       and tests show up in the scan but are used. `mediaservicecore` hits wait for its own item.
-- [ ] Unused Gradle dependencies.
+- [x] Unused Gradle dependencies: none to remove. Six have no import in our code, and each is still needed:
+      `recyclerview` by the bundled media3 UI library (`app/libs` AARs carry no dependency list of their own),
+      media3 RTSP and Smooth Streaming are loaded by reflection, `slf4j-android` is the SMB libraries' log
+      backend, and `re2j` and media3 `transformer` code survive R8 in the release APK, so a library uses them.
 - [x] Settings keys in `data/local/*DataStore.kt` that nothing reads: none (the only unread ones are old keys
       removed on purpose by a migration).
 - [ ] Debug and diagnostic code that is never shown (reports, logs nobody reads).
