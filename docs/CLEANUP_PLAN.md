@@ -73,10 +73,15 @@ fix and more).
 
 Record before Step 4 starts. Every later change is compared against these numbers.
 
-- [ ] Both flavors build (`assembleFullRelease`, `assemblePlaystoreRelease`).
-- [ ] All unit tests pass: `./gradlew testFullDebugUnitTest` (count and failures recorded below).
-- [ ] APK size per ABI (`scripts/check-apk-size.sh`).
-- [ ] Build times: clean `assembleFullDebug`, and incremental after a one-line change, with the machine's core count.
+- [x] Both flavors build (`assembleFullRelease`, `assemblePlaystoreRelease`). The full release needs more than
+      15 GB of RAM with an 8 GB Gradle heap; with the release workflow's 5 GB heap it builds.
+- [ ] All unit tests pass: `./gradlew testFullDebugUnitTest` (count recorded below; the 27 failures are listed
+      under "Found along the way" and are fixed in the step that owns their package).
+- [x] APK size per ABI (`scripts/check-apk-size.sh`): all six release APKs pass the guard.
+- [x] Build times: clean `assembleFullDebug`, and incremental after a one-line change, with the machine's core count.
+
+Still to do, on a TV or a 1080p Android TV emulator (the cloud build machine has no KVM, so it can't run one):
+
 - [ ] Cold start to first Home frame (`scripts/perf_baseline.sh`, `StartupTiming` lines), median of 5.
 - [ ] Home scroll and Live TV guide scroll: dropped frames (`NuvioFrameMetricsBenchmark` in `:baselineprofile`, run by `scripts/perf_baseline.sh`).
 - [ ] Memory after 5 minutes on Home, and after opening the guide and a player.
@@ -84,19 +89,20 @@ Record before Step 4 starts. Every later change is compared against these number
       side menu, Settings → Launcher, Button Mapper, setup wizard, Live TV guide, Live TV player, details page,
       stream list, player controls, Music, OneTube, phone layout.
 - [ ] Turn on StrictMode in debug builds (disk and network on the main thread), and list what it reports under "Found along the way".
-      On since this commit (`NuvioApplication.onCreate`, logcat tag `StrictMode`); the report still needs a device run.
+      On since `afc1649` (`NuvioApplication.onCreate`, logcat tag `StrictMode`); the report still needs a device run.
 
 | Measure | Baseline | Now |
 |---|---|---|
-| APK size, arm64-v8a | | |
-| APK size, armeabi-v7a | | |
+| APK size, arm64-v8a (full / playstore) | 91 / 87 MB | |
+| APK size, armeabi-v7a (full / playstore) | 87 / 83 MB | |
+| APK size, universal (full / playstore) | 133 / 128 MB | |
 | Cold start (median) | | |
 | Home scroll, dropped frames | | |
 | Guide scroll, dropped frames | | |
 | Memory on Home after 5 min | | |
 | Kotlin compile, full debug (min) | 9.5 (4 cores, 2 workers; Dec 8) | |
-| Clean debug APK build (min) | | |
-| Incremental debug build, one-line change (min) | | |
+| Clean debug APK build (min) | 20.2 (`clean`, no build cache, 4 cores, 2 workers) | |
+| Incremental debug build, one-line change (min) | 3.7 (8 GB Gradle heap; fails at the repo's 6 GB) | |
 | Unit tests (passed / total) | 4,586 / 4,615 (27 failed, 2 skipped; 2026-12-08) | |
 
 ## Step 4: Dead code (whole repo, no features removed)
@@ -305,6 +311,15 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 - [ ] `LiveTvPlaylistStreamingTest` (2): "disabled or unmarked stray filtering" fails everywhere; "a malformed header value" passes on its own but fails after it in the same class, so the tests share state.
 - [ ] Robolectric tests (`BadStreamLinksAutoPlayTest`, `PlaybackLinkCheckTest`, `PlaybackImageCacheTest`) need its Android jars from Maven Central; on a throttled machine they fail before running. Cache them in CI.
 
+**Build** (for Step 8):
+
+- [ ] An incremental debug build after any code change fails in `packageFullDebug` with "Java heap space" at
+      `gradle.properties`' 6 GB heap; it passes at 8 GB. A clean build packages fine.
+- [ ] A debug build with no change still runs 22 tasks: both CMake builds every time (`app` and `vpn-android`,
+      which also builds x86 and x86_64 in debug though we ship neither), dex merge, art profile, lint-vital and packaging.
+- [ ] The full release build's daemon was killed (out of memory) with an 8 GB Gradle heap plus the 6 GB Kotlin
+      daemon on a 15 GB machine without swap. The release workflow adds 8 GB of swap for this.
+
 **From newell00's scan of the Nuvio One code:**
 
 - [ ] Private details in info logs: SMB share hosts and paths, bad-link keys, Curio title lookups.
@@ -317,6 +332,7 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-08 | 3 | Baseline: both flavors build, APK sizes, build times; StrictMode in debug builds | this commit, `afc1649` |
 | 2026-12-08 | 1 | One Curio row in side-menu settings | `6c2eca8` |
 | 2026-12-08 | 2 | Hard fork: rules, guard, merge tools, upstream workflows | `c167820` |
 | 2026-12-08 | 1 | Merge `dev` into `1.2.5` on Nuvio One 1.2.0-beta.5.2 | `60e168e` |
