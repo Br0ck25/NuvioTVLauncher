@@ -170,7 +170,7 @@ that made unused, build, test, tick.
       `@OptIn(UnstableApi::class)` the compiler calls no-ops (lint still reads them) and 16 deprecated calls.
 - [x] `ui/screens/settings` (43k, 119): an old Discover-location row and dialog (9 strings), a brand panel,
       `SettingsStandaloneScaffold`'s title and subtitle (it never showed them; 8 callers passed them), a duplicate
-      buffer-limit helper, trailer setters and a Torbox wrapper nothing calls, 4 injected stores, 3 locals. 7
+      buffer-limit helper, trailer setters and a Torbox wrapper nothing calls, 4 injected stores, 3 locals. 5
       redundant null checks. Left: `onWeTrakrOpened` (see the WeTrakr item below).
 - [ ] `music` and `music/bitchord` (40k, 103)
 - [ ] `livetv/sports` (28k, 71)
@@ -394,7 +394,7 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | `ui/screens/settings` pass | this commit |
+| 2026-12-08 | 4 | `ui/screens/settings` pass | `cc51a10` |
 | 2026-12-08 | 4 | `ui/screens/player`: redundant null checks; item ticked | `af8c8e3` |
 | 2026-12-08 | 4 | `ui/screens/player`: unused code removed (detekt, R8 hints) | `3ba24cc` |
 | 2026-12-08 | 4 | 702 `Fork:` and `Launcher:` comment markers removed | `74adf3b` |
