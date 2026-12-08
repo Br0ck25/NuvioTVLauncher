@@ -1054,7 +1054,7 @@ object FrameRateUtils {
 
             // Keep the safe prefix at 0, then append Tracks contiguously at EOF. Writing at the
             // remote absolute offset creates a sparse hole that breaks Matroska demuxers.
-            if (layout != null && layout.safePrefixLength > 0L && tempFile.length() > layout.safePrefixLength) {
+            if (layout.safePrefixLength > 0L && tempFile.length() > layout.safePrefixLength) {
                 MatroskaAfrProbe.truncateToSafePrefix(tempFile, layout)
             }
             val tracksWriteOffset = tempFile.length()

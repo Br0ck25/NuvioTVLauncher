@@ -216,7 +216,9 @@ that made unused, build, test, tick.
 - [x] `data/local` (11k, 44): 4 functions nothing calls, none at the merge either (an addon-list migration the
       reads already cover, a Trakt "logged out unexpectedly" check next to the reconnect-required one Trakt uses,
       a watched-items merge sync replaced, a scraper-code wipe), 1 parameter. No redundant null checks.
-- [ ] `core/player` (10k, 43)
+- [x] `core/player` (10k, 43): 4 functions nothing calls (two Dolby Vision helpers unused at the merge too,
+      an allocating RPU converter the non-allocating one replaced, an external-player input builder callers
+      skip), 1 always-true null check. The vendored Matroska extractor in `dvmkv` is left as Media3 ships it.
 - [ ] `ui/screens/collection` (10k, 12)
 - [ ] `livetv/record`, `livetv/crash` (10k, 35)
 - [ ] `youtube` (9k, 29)
@@ -470,7 +472,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | `data/local` pass | this commit |
+| 2026-12-08 | 4 | `core/player` pass | this commit |
+| 2026-12-08 | 4 | `data/local` pass | ca2ab7b |
 | 2026-12-08 | 4 | `livetv/ondemand` pass | `37b185d` |
 | 2026-12-08 | 4 | `data/repository`, `data/remote`, `data/mapper` pass | `a4e56b2` |
 | 2026-12-08 | 4 | `livetv/data` and `livetv/model` pass | `b617cc5` |
