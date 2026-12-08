@@ -203,7 +203,7 @@ class LiveTvCloudSync @Inject constructor(
             val reply = call("POST", "/v1/profile-transfer", JSONObject().put("profileIndex", profileId))
             if (reply.code != 200) error(reply.json?.optString("error")?.takeIf(String::isNotBlank) ?: failText(reply.code))
             val code = reply.json?.optString("code")?.takeIf(String::isNotBlank) ?: error("The sync service returned no transfer code")
-            code to (reply.json?.optLong("expiresAt") ?: 0L)
+            code to reply.json.optLong("expiresAt")
         }
     }
 
@@ -277,7 +277,7 @@ class LiveTvCloudSync @Inject constructor(
                         reply.code != 200 || data == null -> failText(reply.code)
                         else -> {
                             applyShared(data)
-                            when (val outcome = put(reply.json?.optInt("currentRevision") ?: 0, data)) {
+                            when (val outcome = put(reply.json.optInt("currentRevision"), data)) {
                                 is Put.Saved -> { saved(uid, data, emptySet()); text(R.string.iptv_status_sync_restored_earlier_copy) }
                                 else -> putText(outcome)
                             }
@@ -351,7 +351,7 @@ class LiveTvCloudSync @Inject constructor(
                     )
                     applyShared(local)
                     val savedData = localView()
-                    when (val putResult = put(revision, savedData)) {
+                    when (put(revision, savedData)) {
                         is Put.Saved -> saved(uid, savedData, emptySet())
                         else -> Unit
                     }
@@ -715,7 +715,7 @@ class LiveTvCloudSync @Inject constructor(
         val data = reply.json?.optJSONObject("data")
         return when {
             reply.code == 200 && data != null ->
-                Remote.Found(reply.json?.optInt("revision") ?: 0, data)
+                Remote.Found(reply.json.optInt("revision"), data)
             reply.code == 404 -> Remote.None
             else -> Remote.Failed(reply.code)
         }
@@ -789,8 +789,6 @@ class LiveTvCloudSync @Inject constructor(
     companion object {
         /** Nuvio One's own sync service (see the livetv-cloud Worker). */
         val CLOUD_URL: String = BuildConfig.LIVETV_SYNC_URL
-        private const val UPDATED_TEXT = "Updated from your other TV."
-        private const val NETWORK_TEXT = "Couldn't reach sync. Will try again."
         private const val KEY_ENABLED = "enabled_"
         private const val KEY_DECLINED = "declined_"
         private const val KEY_BASE_USER = "base_user"

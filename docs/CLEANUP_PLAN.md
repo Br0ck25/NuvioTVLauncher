@@ -274,7 +274,10 @@ that made unused, build, test, tick.
 - [x] `core/tmdb`, `ui/screens/tmdb`, `core/trakt`, `core/tracking` (5k, 29): 2 unused tuple classes, a
       tracking list-writer interface nothing implements and a TMDB cache pre-fill nothing calls, none used at
       the merge either, 1 condition that is always true.
-- [ ] `livetv/sync`, `livetv/thumbs`, `livetv/lists`, `livetv/stalker`, `nuvio/stalker` and the small `livetv/*` packages (8k, 30)
+- [x] `livetv/sync`, `livetv/thumbs`, `livetv/lists`, `livetv/stalker`, `nuvio/stalker` and the small `livetv/*` packages (8k, 30):
+      2 list-channel listeners nobody sets (the channel and programme flows replaced them) and a "what is on now"
+      lookup nothing calls, 2 unused sync messages, 1 unused result, 5 redundant null checks or branches. Left:
+      parental login and adult locks, and two list-channel pieces (see below).
 - [ ] `ui/navigation`, `ui/theme`, `ui/util`, `ui/scale`, `ui/membership`, `ui/screens/cast`, `ui/screens/ambient` (8k, 54)
 - [ ] `domain` (4k, 65)
 - [ ] `core/di`, `core/network`, `core/image`, `core/diagnostics`, `core/util` and the other small `core/*` packages (6k, 70)
@@ -424,6 +427,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 - [ ] `SettingsCatalogTest` (1): doesn't expect the Curio settings category Nuvio One added in beta.5.1.
 - [ ] `LiveTvImportProgressPreferencesTest` (3), `MdbListLibraryServiceTest` (2), `RecordingNameTest` (1), `TraktAuthServiceTest` (2).
 - [ ] `LiveTvPlaylistStreamingTest` (2): "disabled or unmarked stray filtering" fails everywhere; "a malformed header value" passes on its own but fails after it in the same class, so the tests share state. Run with all of `com.nuvio.tv.livetv.*`, "streaming preserves whole-playlist stray decisions" fails too, and passes alone. `StalkerMimeProbeTest` ("a server ignoring Range…") failed once in that run too and passes alone: timing under load.
+- [ ] `StalkerMimeProbeTest` (1): "a server ignoring Range cannot make the probe consume its complete stream"
+      failed once in a package run, then passed alone and on two reruns. Timing-sensitive under load.
 - [ ] Robolectric tests (`BadStreamLinksAutoPlayTest`, `PlaybackLinkCheckTest`, `PlaybackImageCacheTest`) need its Android jars from Maven Central; on a throttled machine they fail before running. Cache them in CI.
 
 **Build** (for Step 8):
@@ -505,6 +510,15 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       screen passes it down, but the grid never draws anything from it, so PIN-protected profiles look like any
       other until picked. Draw a lock on them, or drop the parameter.
 
+- [ ] Parental locks with no way in: `LiveTvSettings.lockLogins` has no setting, so `loginsLocked`, `hideLogins`
+      and `unlockLogins` never apply; and nothing calls `unlockAdult` or `adultLocked`, so On Demand adult content
+      locked by "Lock adult content" can only be opened group by group. Add the setting and the Adult unlock, or
+      remove them.
+
+- [ ] List channels: `ListChannelSettings.setTorboxDownloads` has no switch, so Torbox downloads for list channels
+      are always on; and nothing calls `takePendingTorrentChannel` or `clearPendingTorrentChannel`, so the channel a
+      torrent was started for is recorded but never read. Add the switch and wire the hand-off, or remove them.
+
 - [ ] Folder scroll-to-top: `FolderDetailScreen` scrolls to the top when `FolderDetailViewModel.scrollToTopTrigger`
       changes, but nothing calls `scrollToTop()` (nor at the merge). Wire it (for example to Back), or remove both.
 
@@ -546,7 +560,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | `core/tmdb`, `ui/screens/tmdb`, `core/trakt`, `core/tracking` pass | this commit |
+| 2026-12-08 | 4 | `livetv/sync`, `thumbs`, `lists`, `stalker`, `nuvio/stalker` and small `livetv/*` pass | this commit |
+| 2026-12-08 | 4 | `core/tmdb`, `ui/screens/tmdb`, `core/trakt`, `core/tracking` pass | aa8c609 |
 | 2026-12-08 | 4 | `core/debrid`, `cloud`, `torrent`, `downloads`, `ui/screens/downloads` pass | 358e147 |
 | 2026-12-08 | 4 | `ui/screens/curio`, `core/curio`, `core/recommendations` pass | ebcc52c |
 | 2026-12-08 | 4 | `ui/screens/account`, `profile`, `party`, `core/party` pass | c658bd7 |

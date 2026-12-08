@@ -94,7 +94,7 @@ internal class SeekThumbsHls(
             when {
                 l.startsWith("#EXT-X-STREAM-INF") -> pending = attrs(l)
                 pending != null && l.isNotEmpty() && !l.startsWith("#") -> {
-                    val a = pending!!
+                    val a = pending
                     val h = a["RESOLUTION"]?.substringAfter('x', "")?.toIntOrNull() ?: 0
                     val codecs = a["CODECS"].orEmpty().lowercase()
                     val audioOnly = h == 0 && codecs.isNotEmpty() && listOf("avc", "hvc", "hev", "vp0", "vp9", "av01", "dvh").none { codecs.contains(it) }
