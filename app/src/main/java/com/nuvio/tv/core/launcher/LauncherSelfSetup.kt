@@ -2,13 +2,6 @@ package com.nuvio.tv.core.launcher
 
 import android.content.Context
 
-internal data class LauncherSelfSetupStatus(
-    val secureSettingsGranted: Boolean,
-    val isDefaultHome: Boolean,
-    val accessibilityEnabled: Boolean,
-    val watchdogOptedIn: Boolean
-)
-
 /** Shared finishing step and status for the on-device setup flow. */
 internal object LauncherSelfSetup {
     /** Call after the grants succeed: opts in to the watchdog and enables the service right away. */
@@ -27,11 +20,4 @@ internal object LauncherSelfSetup {
     /** Also true for TVs set up before this flag existed (they opted in to the watchdog). */
     fun wasSetUpFromPhone(context: Context): Boolean =
         LauncherSetup.preferences(context).getBoolean(SET_UP_FROM_PHONE, false) || AccessibilityWatchdog.isOptedIn(context)
-
-    fun status(context: Context) = LauncherSelfSetupStatus(
-        secureSettingsGranted = AccessibilityWatchdog.canWriteSecureSettings(context),
-        isDefaultHome = LauncherSetup.isDefaultHome(context),
-        accessibilityEnabled = LauncherAccessibilityService.isServiceEnabled(context),
-        watchdogOptedIn = AccessibilityWatchdog.isOptedIn(context)
-    )
 }

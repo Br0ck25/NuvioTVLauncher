@@ -207,35 +207,10 @@ internal object LauncherSetup {
             c.smallestScreenWidthDp < 600
     }
 
-    internal const val AUTO_REQUEST_ATTEMPTED = "auto_home_request_attempted"
     internal const val REQUEST_FAILED = "native_home_request_failed"
 
     internal fun preferences(context: Context) =
         context.getSharedPreferences("launcher_capabilities", Context.MODE_PRIVATE)
-
-    /** At most one automatic native dialog per installation. Manual retries remain available. */
-    fun takeAutomaticRoleRequest(context: Context): Intent? {
-        if (isPhone(context)) return null // A phone is not offered the launcher role
-        val capabilities = LauncherCapabilities.detect(context)
-        val prefs = preferences(context)
-        if (capabilities.isDefaultHome || capabilities.accessibilityEnabled || capabilities.homeRoleHeld) {
-            // Don't surprise an established user later if they deliberately choose another launcher.
-            prefs.edit().putBoolean(AUTO_REQUEST_ATTEMPTED, true).apply()
-            return null
-        }
-        if (!HomeCapabilityPolicy.shouldRequestNativeHome(
-                attempted = prefs.getBoolean(AUTO_REQUEST_ATTEMPTED, false),
-                defaultHome = capabilities.isDefaultHome,
-                roleAvailable = capabilities.homeRoleAvailable,
-                roleHeld = capabilities.homeRoleHeld,
-                accessibilityEnabled = capabilities.accessibilityEnabled
-            )) return null
-        // Persist before creating/launching, including failures and process death in the dialog.
-        if (!prefs.edit().putBoolean(AUTO_REQUEST_ATTEMPTED, true).commit()) return null
-        return createHomeRoleRequest(context).also {
-            if (it == null) recordRoleRequestResult(context, launchFailed = true)
-        }
-    }
 
     private const val ROLE_OFFER_PENDING = "home_role_offer_pending"
     private const val ROLE_OFFER_COUNT = "home_role_offer_count"

@@ -42,8 +42,6 @@ class IconPackManager @Inject constructor(
     @ApplicationContext private val context: Context
 ) {
     companion object {
-        private const val TAG = "IconPackManager"
-
         /** Standard launcher and Android TV / Projectivy icon pack intent filter actions. */
         val ICON_PACK_ACTIONS = listOf(
             "org.adw.launcher.THEMES",
@@ -248,16 +246,6 @@ class IconPackManager @Inject constructor(
             packDataCache.remove(packageName)
             appFilterCache.remove(packageName)
         }
-    }
-
-    /**
-     * Verifies if a given icon pack is currently installed.
-     */
-    fun isIconPackInstalled(packageName: String): Boolean {
-        return runCatching {
-            context.packageManager.getPackageInfo(packageName, 0)
-            true
-        }.getOrDefault(false)
     }
 
     private fun getOrLoadPackData(iconPackPackage: String): IconPackData {

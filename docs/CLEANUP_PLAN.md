@@ -295,7 +295,13 @@ that made unused, build, test, tick.
       in `MainActivity` (side menu sizes, timings and offsets the graphics-layer animation replaced, and three pill
       colours), and the "press back again to exit" composition local it provides twice that nothing reads, nor at
       the merge. `liveTvPlayerHooks` stays: it is injected for its setup.
-- [ ] Launcher layer: `core/launcher`, `core/apps`, `core/notification`, `launcher`, `ui/screens/apps`, `ui/screens/setup`, `mobile` (10k, 76)
+- [x] Launcher layer: `core/launcher`, `core/apps`, `core/notification`, `launcher`, `ui/screens/apps`, `ui/screens/setup`, `mobile` (10k, 76):
+      1 file (`GearPanelRequest`, from before "Open Apps" became "Go to Apps Row") with the Home overlay that watched
+      it and the settings drawer's start-on-apps option only it set; the automatic launcher-role request, its policy
+      check, its two tests and its saved flag (the phone setup wizard replaced it); a self-setup status the wizard
+      replaced; a seek-bar height the phone check replaced; a default-icon restore `normalizeLauncherEntries` covers;
+      5 more functions nothing calls (an icon-pack check, a key cancel, a shared gesture, a foreground check, a stock
+      launcher entry check) and 3 Hilt entry points nobody fetches; 1 parameter never read, 1 unused tag.
 - [ ] `app/src/full`, `app/src/playstore` (8k)
 - [ ] `mediaservicecore` module (120k): only what the app reaches is needed
 - [ ] `vpn-core`, `vpn-android`, `ffmpeg-decoder-downmix`, `baselineprofile` (10k)
@@ -575,7 +581,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | Root files pass | this commit |
+| 2026-12-08 | 4 | Launcher layer pass | this commit |
+| 2026-12-08 | 4 | Root files pass | d4d55dc |
 | 2026-12-08 | 4 | small `core/*` packages pass | c8b0f8f |
 | 2026-12-08 | 4 | `domain` pass | 7d2b475 |
 | 2026-12-08 | 4 | `ui/navigation`, `theme`, `util`, `scale`, `membership`, `ui/screens/cast`, `ambient` pass | 241daec |

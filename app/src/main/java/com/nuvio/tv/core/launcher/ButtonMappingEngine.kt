@@ -269,26 +269,12 @@ class ButtonMappingEngine(
     }
 
     /**
-     * Exposes the shared [HomeKeyGesture] instance for [LauncherHomeRequest] compatibility.
-     */
-    fun sharedHomeKeyGesture(): HomeKeyGesture = homeKeyGesture
-
-    /**
      * Cancels all pending gestures across all buttons (e.g., on Activity pause, focus loss, or capture start).
      */
     fun cancelAll() {
         synchronized(lock) {
             keyStates.values.forEach { it.resetAll() }
             keyStates.clear()
-        }
-    }
-
-    /**
-     * Cancels any pending gesture for a single [keyCode].
-     */
-    fun cancelKey(keyCode: Int) {
-        synchronized(lock) {
-            keyStates.remove(keyCode)?.resetAll()
         }
     }
 
