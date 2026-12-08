@@ -109,7 +109,7 @@ class SportsChannelIndexTest {
         assertEquals(expected, narrow.match(input).matches)
         narrow.prepareTable(input.events, leagues, followed, now, gentle = false)
         val before = database.sportsRowsInfo()!!.rev
-        database.putChannelRange("1-0", now, now + 2 * hour, listOf(EpgProgram(now, now + 2 * hour,
+        database.putChannelRange("1-0", listOf(EpgProgram(now, now + 2 * hour,
             "Detroit Lions at Pittsburgh Steelers", description = "Live NFL")))
         assertNotEquals(before, database.revision())
         assertEquals(SportsMatcher(database).match(input).matches, narrow.match(input).matches)
@@ -267,7 +267,7 @@ class SportsChannelIndexTest {
             }
             assertEquals(expectedTerms, terms)
             assertNotEquals(stamp, database.sportsRowsInfo()!!.stamp)
-            database.putChannelRange("1-0", now, now + 2 * hour, listOf(EpgProgram(now, now + 2 * hour,
+            database.putChannelRange("1-0", listOf(EpgProgram(now, now + 2 * hour,
                 "Detroit Lions at Pittsburgh Steelers", description = "Live NFL revision $trial")))
             val expectedRevision = read(SportsMatcher(database), extra)
             val (revised, revisionTime) = timed {

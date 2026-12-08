@@ -721,8 +721,6 @@ data class LiveTvSettings(
     val recordingStorage: String = "",
     /** Recordings: when storage runs low, "STOP" (stop recording) or "DELETE_OLDEST". */
     val recordingSpaceRule: String = "STOP",
-    /** Recordings: finished ones older than this many days are deleted by themselves (0 = never). */
-    val recordingKeepDays: Int = 0,
     val showCommercialSkip: Boolean = false,
     val detectCommercials: Boolean = false,
     val autoSkipCommercials: Boolean = false,
@@ -806,8 +804,6 @@ data class LiveTvSettings(
     val backupQualityOrder: String = "",
     /** Preferred channel groups ("playlistId<TAB>group name"), one per line, best first. Empty: none. */
     val backupGroupOrder: String = "",
-    /** OK opens Recent Channels from fullscreen live playback. */
-    val simpleLiveTv: Boolean = false,
     /** Channel surfing: Up / Down show other channels on the info bar; OK switches. */
     val channelSurf: Boolean = false,
     /** Parts of the full-screen bar switched off (⚙ → Play bar layout), comma separated. */
@@ -903,9 +899,6 @@ data class LiveUserState(
     /** Playlists this profile doesn't show (their ids): no channels, On Demand or Sports from them. */
     val hiddenPlaylists: Set<String> = emptySet()
 ) {
-    /** An On Demand category (uid "movie:<playlist>:<category>") hidden here, on its own or with its playlist. */
-    fun hidesVodCategory(uid: String): Boolean =
-        uid in vodHiddenCategories || (hiddenPlaylists.isNotEmpty() && uid.split(':').getOrNull(1) in hiddenPlaylists)
 
     /** A channel from a playlist this profile doesn't show. */
     fun hidesPlaylistOf(channel: LiveChannel): Boolean =

@@ -906,16 +906,6 @@ class LiveTvPreferences @Inject constructor(
         noteRemovedSources(removed)
     }
 
-    /** Every profile's playlists, with the same id once per profile that has it. */
-    suspend fun allProfilePlaylists(): List<PlaylistSource> =
-        store.data.first().asMap().filterKeys { it.name == Keys.playlists.name || it.name.startsWith("${Keys.playlists.name}_p") }
-            .values.flatMap { decodePlaylists(it as? String) }
-
-    /** Every profile's guide sources, with the same id once per profile that has it. */
-    suspend fun allProfileEpgSources(): List<EpgSource> =
-        store.data.first().asMap().filterKeys { it.name == Keys.epgs.name || it.name.startsWith("${Keys.epgs.name}_p") }
-            .values.flatMap { decodeEpgs(it as? String) }
-
     suspend fun updateAddonChannelSources(transform: (List<AddonChannelSource>) -> List<AddonChannelSource>) {
         store.edit { p ->
             p[Keys.addonChannels] = encodeAddonChannels(transform(decodeAddonChannels(p[Keys.addonChannels])))

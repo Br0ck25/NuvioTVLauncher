@@ -156,7 +156,7 @@ class EpgSourceWriterTest {
         assertEquals(expected.map { it.copy(startMs = it.startMs + shift, stopMs = it.stopMs + shift) },
             database.channelRange(channel, -1, Long.MAX_VALUE))
         val archive = List(2) { program(100 + it) }
-        database.putChannelRange(channel, 100_000 + shift, 200_000 + shift,
+        database.putChannelRange(channel,
             archive.map { it.copy(startMs = it.startMs + shift, stopMs = it.stopMs + shift) })
         assertEquals(archive.map { it.copy(startMs = it.startMs + shift, stopMs = it.stopMs + shift) },
             database.channelRange(channel, 100_000 + shift, 200_000 + shift))
@@ -196,7 +196,7 @@ class EpgSourceWriterTest {
         database.setChannels("gapped", setOf(channel), mapOf(channel to EpgDatabase.GuideLink(source, xid, shift)),
             mapOf("$source\u0000$xid" to old), { false })
         val replacement = listOf(old.first().copy(title = "Archive first"), old.last().copy(title = "Archive last"))
-        database.putChannelRange(channel, shift, shift + 5_000,
+        database.putChannelRange(channel,
             replacement.map { it.copy(startMs = it.startMs + shift, stopMs = it.stopMs + shift) })
         val expected = (listOf(replacement.first()) + old.subList(1, 4) + replacement.last())
             .map { it.copy(startMs = it.startMs + shift, stopMs = it.stopMs + shift) }

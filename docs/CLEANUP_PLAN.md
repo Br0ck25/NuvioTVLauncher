@@ -199,7 +199,13 @@ that made unused, build, test, tick.
 - [x] `ui/components` (15k, 73): 8 functions nothing calls (a "time left" formatter, three upcoming-card size
       helpers, two error-message helpers and the English fallback texts only they used, a skeleton pill),
       2 parameters, 1 unused value, 1 always-true condition. Left: Classic Home trailer previews (see below).
-- [ ] `livetv/data`, `livetv/model` (17k, 49)
+- [x] `livetv/data`, `livetv/model` (17k, 49): the old single-file guide cache (save, load, its two field
+      helpers and size limit; the guide lives in the EPG database, and the old file is still deleted on start),
+      a saved archive-fill record (archive fetches are tracked per session now), 6 more functions nothing
+      calls (an add-on channel-list picker and its class, all-profile playlist and guide getters, a VOD-hidden
+      check On Demand does itself, a request wrapper), 2 settings fields nothing saves, reads or shows
+      (`recordingKeepDays`, `simpleLiveTv`), `fromMs`/`toMs` on `putChannelRange` (it replaces per show),
+      2 unused values, 5 redundant null checks.
 - [ ] `data/repository`, `data/remote`, `data/mapper` (20k, 91)
 - [ ] `livetv/ondemand` (12k, 41)
 - [ ] `data/local` (11k, 44)
@@ -368,7 +374,7 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 - [ ] `LauncherManifestTest` (3): reads only `src/main/AndroidManifest.xml`; the HOME filter and accessibility service are in `src/launcher/AndroidManifest.xml`.
 - [ ] `SettingsCatalogTest` (1): doesn't expect the Curio settings category Nuvio One added in beta.5.1.
 - [ ] `LiveTvImportProgressPreferencesTest` (3), `MdbListLibraryServiceTest` (2), `RecordingNameTest` (1), `TraktAuthServiceTest` (2).
-- [ ] `LiveTvPlaylistStreamingTest` (2): "disabled or unmarked stray filtering" fails everywhere; "a malformed header value" passes on its own but fails after it in the same class, so the tests share state. Run with all of `com.nuvio.tv.livetv.*`, "streaming preserves whole-playlist stray decisions" fails too, and passes alone.
+- [ ] `LiveTvPlaylistStreamingTest` (2): "disabled or unmarked stray filtering" fails everywhere; "a malformed header value" passes on its own but fails after it in the same class, so the tests share state. Run with all of `com.nuvio.tv.livetv.*`, "streaming preserves whole-playlist stray decisions" fails too, and passes alone. `StalkerMimeProbeTest` ("a server ignoring Range…") failed once in that run too and passes alone: timing under load.
 - [ ] Robolectric tests (`BadStreamLinksAutoPlayTest`, `PlaybackLinkCheckTest`, `PlaybackImageCacheTest`) need its Android jars from Maven Central; on a throttled machine they fail before running. Cache them in CI.
 
 **Build** (for Step 8):
@@ -436,7 +442,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | `ui/components` pass | this commit |
+| 2026-12-08 | 4 | `livetv/data` and `livetv/model` pass | this commit |
+| 2026-12-08 | 4 | `ui/components` pass | `24c42f1` |
 | 2026-12-08 | 4 | `ui/screens/detail` pass | `0a692bd` |
 | 2026-12-08 | 4 | Two Sports bugs recorded | `b5e48ca` |
 | 2026-12-08 | 4 | `livetv/ui` pass | `a9c9378` |

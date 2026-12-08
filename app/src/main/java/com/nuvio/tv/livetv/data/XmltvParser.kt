@@ -102,7 +102,7 @@ object XmltvParser {
                         val channelId = parser.getAttributeValue(null, "channel")
                         if (channelId != null) seenIds += channelId
                         val keep = channelId != null && when {
-                            wanted != null -> channelId in wanted!!
+                            wanted != null -> channelId in wanted
                             keepUnlisted != null -> unlistedAnswers.getOrPut(channelId) { keepUnlisted(channelId) }
                             else -> true
                         }
@@ -113,7 +113,7 @@ object XmltvParser {
                                     if (bufId != channelId) { flush(); bufId = channelId }
                                     buf.add(program)
                                 } else {
-                                    programs.getOrPut(channelId!!) { ArrayList() }.add(program)
+                                    programs.getOrPut(channelId) { ArrayList() }.add(program)
                                 }
                             }
                         } else {

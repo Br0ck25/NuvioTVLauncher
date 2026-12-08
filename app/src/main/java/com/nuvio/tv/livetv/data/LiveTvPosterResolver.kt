@@ -16,7 +16,6 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.withPermit
-import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import java.util.concurrent.ConcurrentHashMap
@@ -36,7 +35,6 @@ class LiveTvPosterResolver @Inject constructor(
     private val store: LiveTvPosterStore
 ) {
     private val cache = boundedCache<String, Result>(4_000)
-    private val mutex = Mutex()
 
     data class Result(val poster: String?)
 
@@ -551,9 +549,6 @@ class LiveTvPosterResolver @Inject constructor(
         return hit?.meta
     }
 
-    private suspend fun <T> requestPermitsAware(block: suspend () -> T): T? =
-        runCatching { withTimeoutOrNull(20_000) { block() } }.getOrNull()
-
     /** A match in one of your addon catalogs: its details page and its poster. */
     data class Hit(val meta: MetaPreview, val addonBaseUrl: String, val type: String)
 
@@ -613,7 +608,7 @@ class LiveTvPosterResolver @Inject constructor(
                         val r = results.optJSONObject(i) ?: continue
                         if (normalize(r.optString(nameKey)) != wanted) continue
                         val votes = r.optInt("vote_count", 0)
-                        if (top == null || votes > top!!.second) {
+                        if (top == null || votes > top.second) {
                             top = TmdbFavourite(type, r.optString(dateKey).take(4).toIntOrNull()) to votes
                         }
                     }
@@ -664,7 +659,7 @@ class LiveTvPosterResolver @Inject constructor(
             }
             val wantSeries = hint?.kind?.let { it == Kind.SERIES }
             // A firm hint (an episode number, or "Movie") allows only that kind.
-            val pool = if (wantSeries != null && hint?.strong == true) found.filter { it.series == wantSeries } else found
+            val pool = if (wantSeries != null && hint.strong) found.filter { it.series == wantSeries } else found
             pool.maxWithOrNull(
                 compareBy<Found>({ if (wantSeries != null && it.series == wantSeries) 1 else 0 }, { it.votes })
             )?.poster
@@ -801,7 +796,7 @@ class LiveTvPosterResolver @Inject constructor(
             if (title == null || LiveTvRepository.isPlaceholderTitle(title) ||
                 (channel != null && isChannelFiller(channel, program))
             ) return sportsChannel
-            return isSportsTitle(title, program?.category, sportsChannel)
+            return isSportsTitle(title, program.category, sportsChannel)
         }
 
         /** The same check from a title, its category and whether the channel is a sports one. */

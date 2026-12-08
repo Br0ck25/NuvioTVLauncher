@@ -1,7 +1,6 @@
 package com.nuvio.tv.livetv.data
 
 import android.util.Base64
-import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.domain.model.CatalogDescriptor
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.model.LiveTvLoadReport
@@ -80,12 +79,6 @@ object AddonChannels {
     }
     private val refreshHttp by lazy { VpnHttpClient.wrapForRefresh(http) }
 
-    /** One channel list an add-on offers, as shown when adding one. */
-    data class ListChoice(val addon: Addon, val catalog: CatalogDescriptor) {
-        val listName: String get() = cleanName(catalog.name).ifBlank { catalog.id }
-        val addonName: String get() = addon.displayName.ifBlank { addon.name }
-    }
-
     /** A channel's link, as the add-on gave it. */
     data class Link(val url: String, val headers: Map<String, String>)
 
@@ -93,15 +86,6 @@ object AddonChannels {
     class AddonLinkException(message: String) : IOException(message)
 
     // ------------------------------------------------------------------ which lists
-
-    /**
-     * The channel lists the installed add-ons offer: lists of live TV channels ("tv" or "channel"
-     * type) that can be read without filling anything in (a country to pick from is fine, it
-     * becomes the groups). Replay and highlight lists are left out: those are videos, not channels.
-     */
-    fun channelLists(addons: List<Addon>): List<ListChoice> = addons.flatMap { a ->
-        a.catalogs.filter { isChannelList(it) }.map { ListChoice(a, it) }
-    }
 
     fun isChannelList(c: CatalogDescriptor): Boolean {
         if (c.apiType.lowercase(Locale.ROOT) !in TYPES) return false

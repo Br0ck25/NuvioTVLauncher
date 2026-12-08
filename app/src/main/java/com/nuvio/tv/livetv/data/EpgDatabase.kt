@@ -36,30 +36,6 @@ class EpgDatabase @Inject constructor(@ApplicationContext context: Context) :
      * Goes up whenever listings are written or removed: things worked out from the guide (Sports'
      * channel search) can tell they still hold without reading it again.
      */
-    /**
-     * Channels whose listings this app has already asked an Xtream provider for (kept in the
-     * meta table, so a fill that takes several visits continues after a restart).
-     */
-    fun archiveFilled(): Set<String> = runCatching {
-        readableDatabase.rawQuery("SELECT v FROM meta WHERE k = 'archive_filled'", null).use { c ->
-            if (c.moveToFirst()) c.getString(0).orEmpty().split('\n').filter { it.isNotBlank() }.toHashSet()
-            else HashSet()
-        }
-    }.getOrDefault(HashSet())
-
-    fun putArchiveFilled(channels: Collection<String>) {
-        if (channels.isEmpty()) return
-        runCatching {
-            writableDatabase.insertWithOnConflict("meta", null, ContentValues().apply {
-                put("k", "archive_filled"); put("v", channels.joinToString("\n"))
-            }, SQLiteDatabase.CONFLICT_REPLACE)
-        }
-    }
-
-    /** Wipes the record, so the next look asks for every channel again. */
-    fun clearArchiveFilled() {
-        runCatching { writableDatabase.delete("meta", "k = ?", arrayOf("archive_filled")) }
-    }
 
     private val _writeEvents = MutableStateFlow(1L)
     internal val writeEvents = _writeEvents.asStateFlow()
@@ -1288,7 +1264,7 @@ class EpgDatabase @Inject constructor(@ApplicationContext context: Context) :
      * stored for it at the times they cover. They go to the guide channel it points at (so channels sharing
      * that guide channel get them too); a channel with no guide gets a guide channel of its own.
      */
-    fun putChannelRange(ch: String, fromMs: Long, toMs: Long, all: List<EpgProgram>) {
+    fun putChannelRange(ch: String, all: List<EpgProgram>) {
         // An empty entry from a catch-up list mustn't take a real show's place either.
         val programs = all.filterNot { isEmptyListing(it) }
         if (programs.isEmpty()) return
