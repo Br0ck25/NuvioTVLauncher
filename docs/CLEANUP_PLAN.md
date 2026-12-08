@@ -291,7 +291,10 @@ that made unused, build, test, tick.
       1 file (`TrailerPlaybackMode`, with the flavour policy value the in-app and external trailer switches
       replaced), an import result type and a "previous" on the Now playing card (it has only Next), none used at the
       merge either, 2 parameters never read, 4 redundant `!!`.
-- [ ] Root files: `MainActivity.kt`, `NuvioApplication.kt`, `ModernSidebarBlurPanel.kt` (4k, 5)
+- [x] Root files: `MainActivity.kt`, `NuvioApplication.kt`, `ModernSidebarBlurPanel.kt` (4k, 5): 10 unused locals
+      in `MainActivity` (side menu sizes, timings and offsets the graphics-layer animation replaced, and three pill
+      colours), and the "press back again to exit" composition local it provides twice that nothing reads, nor at
+      the merge. `liveTvPlayerHooks` stays: it is injected for its setup.
 - [ ] Launcher layer: `core/launcher`, `core/apps`, `core/notification`, `launcher`, `ui/screens/apps`, `ui/screens/setup`, `mobile` (10k, 76)
 - [ ] `app/src/full`, `app/src/playstore` (8k)
 - [ ] `mediaservicecore` module (120k): only what the app reaches is needed
@@ -572,7 +575,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | small `core/*` packages pass | this commit |
+| 2026-12-08 | 4 | Root files pass | this commit |
+| 2026-12-08 | 4 | small `core/*` packages pass | c8b0f8f |
 | 2026-12-08 | 4 | `domain` pass | 7d2b475 |
 | 2026-12-08 | 4 | `ui/navigation`, `theme`, `util`, `scale`, `membership`, `ui/screens/cast`, `ambient` pass | 241daec |
 | 2026-12-08 | 4 | `livetv/sync`, `thumbs`, `lists`, `stalker`, `nuvio/stalker` and small `livetv/*` pass | a29343c |

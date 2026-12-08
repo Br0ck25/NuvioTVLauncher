@@ -240,8 +240,6 @@ val LocalForkPageInset = compositionLocalOf { 0.dp }
 
 /** Opens Nuvio's side menu from a screen (used by Live TV's back button). */
 val LocalOpenSidebar = compositionLocalOf<() -> Unit> { {} }
-/** Shows the shared "press back again to exit" prompt at the app root. */
-val LocalRequestAppExit = compositionLocalOf<() -> Unit> { {} }
 val LocalContentFocusRequester = compositionLocalOf { FocusRequester.Default }
 
 data class SplashBackground(
@@ -2360,7 +2358,6 @@ private fun LegacySidebarScaffold(
                 LocalRootContentInset provides rootContentInset,
                 LocalForkPageInset provides forkPageInset,
                 LocalContentFocusRequester provides contentFocusRequester,
-                LocalRequestAppExit provides onExitApp,
                 LocalOpenSidebar provides {
                     pendingSidebarFocusRequest = true
                     drawerState.setValue(DrawerValue.Open)
@@ -2574,7 +2571,6 @@ private fun ModernSidebarScaffold(
     // The whole app now behaves that way; Left/Menu/Back opens the menu.
     val hideSidebarRail = currentRoute == Screen.Music.route // Only Music is full-bleed; the pill follows "Hide floating pill" elsewhere
     val sidebarTokens = NuvioComponents.tokens.sidebar
-    val collapsedSidebarWidth = if (sidebarCollapsed || hideSidebarRail) NuvioTheme.spacing.none else sidebarTokens.collapsedWidth
     val openSidebarWidth = sidebarTokens.expandedWidth
 
     val focusManager = LocalFocusManager.current
@@ -2701,11 +2697,8 @@ private fun ModernSidebarScaffold(
     // Panel is always laid out at full expanded width; open/close is
     // purely a graphicsLayer transform (scale + alpha) so Compose never
     // re-layouts and haze doesn't re-render blur every frame.
-    val sidebarWidth = if (sidebarVisible) openSidebarWidth else collapsedSidebarWidth
-    val animationDuration = if (sidebarVisible) 400 else 300
     val animationEasing = if (sidebarVisible) FastOutSlowInEasing else FastOutLinearInEasing
 
-    val sidebarSlideX = NuvioTheme.spacing.none
     val sidebarSurfaceAlpha by animateFloatAsState(
         targetValue = if (isSidebarExpanded) 1f else 0f,
         animationSpec = tween(durationMillis = if (isSidebarExpanded) 280 else 200, easing = animationEasing),
@@ -2739,8 +2732,6 @@ private fun ModernSidebarScaffold(
     val sidebarShowCollapsedPill by remember { derivedStateOf { sidebarExpandProgress < 0.98f } }
 
     val sidebarIconScale = 1f
-    val sidebarBloomScale = 1f
-    val sidebarDeflateOffsetX = NuvioTheme.spacing.none
     val sidebarDeflateOffsetY = NuvioTheme.spacing.none
 
     // Back from the sidebar to Home, the Live TV row gets the highlight back only if
@@ -2916,7 +2907,6 @@ private fun ModernSidebarScaffold(
             CompositionLocalProvider(
                 LocalSidebarExpanded provides isSidebarExpanded,
                 LocalContentFocusRequester provides contentFocusRequester,
-                LocalRequestAppExit provides onExitApp,
                 LocalOpenSidebar provides {
                     isSidebarExpanded = true
                     sidebarCollapsePending = false
@@ -3137,10 +3127,6 @@ private fun CollapsedSidebarPill(
     onExpand: () -> Unit
 ) {
     val pillShape = RoundedCornerShape(NuvioRadii.tokens.full)
-    val colors = NuvioTheme.colors
-    val bgElevated = colors.BackgroundElevated
-    val bgCard = colors.BackgroundCard
-    val borderBase = colors.Border
     val pillBackgroundBrush = remember(blurEnabled) {
         val alpha = if (blurEnabled) 0.65f else 0.96f
         Brush.verticalGradient(listOf(
