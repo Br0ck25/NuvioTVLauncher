@@ -336,7 +336,7 @@ internal fun AudioTrackWire.label(): String {
         "aac" -> "AAC"
         "flac" -> "FLAC"
         null, "" -> null
-        else -> codec?.uppercase()
+        else -> codec.uppercase()
     }
     val atmos = listOfNotNull(profile, title).any { it.contains("Atmos", ignoreCase = true) }
     val channels = layout?.substringBefore('(')?.takeIf { it.isNotBlank() && it != "stereo" } ?: if (layout == "stereo") "2.0" else null

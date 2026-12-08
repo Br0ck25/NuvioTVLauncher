@@ -235,7 +235,7 @@ that made unused, build, test, tick.
 - [x] `livetv/player`, `livetv/multiview` (12k, 43): 3 functions nothing calls, none at the merge either (a
       timeshift text fetch and its connection helper, a relative seek the player's own seeking replaced), 1
       injected `ProfileManager` never read, 8 redundant null checks. Left: multiview pane show times (see below).
-- [ ] `data/mediaserver` (7k, 31)
+- [x] `data/mediaserver` (7k, 31): 1 redundant null check. Nothing unused: detekt and R8's list found none.
 - [ ] `livetv/calendar`, `livetv/home` (12k, 40)
 - [ ] `core/server` (6k, 15)
 - [ ] `data/simkl`, `data/mdblist`, `data/wetrakr`, `data/anilist`, `data/trailer`, `data/tracking` (18k, 101)
@@ -498,7 +498,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | `livetv/player`, `livetv/multiview` pass | this commit |
+| 2026-12-08 | 4 | `data/mediaserver` pass | this commit |
+| 2026-12-08 | 4 | `livetv/player`, `livetv/multiview` pass | c91b81e |
 | 2026-12-08 | 4 | `youtube` pass | ed5bb31 |
 | 2026-12-08 | 4 | `livetv/record`, `livetv/crash` pass | 9dc52e7 |
 | 2026-12-08 | 4 | `ui/screens/collection` pass | 6d8d4e1 |
