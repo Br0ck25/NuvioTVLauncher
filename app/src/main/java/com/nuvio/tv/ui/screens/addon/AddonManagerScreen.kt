@@ -70,7 +70,6 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.Role
@@ -227,7 +226,6 @@ fun AddonManagerScreen(
     val isEssential = experienceMode == ExperienceMode.ESSENTIAL
     val webConfigMode = viewModel.webConfigMode(experienceMode ?: ExperienceMode.ADVANCED)
     val keyboardController = LocalSoftwareKeyboardController.current
-    val focusManager = LocalFocusManager.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val coroutineScope = rememberCoroutineScope()
     val surfaceFocusRequester = remember { FocusRequester() }
@@ -1798,9 +1796,9 @@ private fun AddonCardContent(
         if (!addon.description.isNullOrBlank()) {
             Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
             Text(
-                text = addon.description ?: "",
+                text = addon.description,
                 style = MaterialTheme.typography.bodyMedium.copy(
-                    textDirection = (addon.description ?: "").contentTextDirection()
+                    textDirection = addon.description.contentTextDirection()
                 ),
                 color = NuvioTheme.colors.TextSecondary
             )

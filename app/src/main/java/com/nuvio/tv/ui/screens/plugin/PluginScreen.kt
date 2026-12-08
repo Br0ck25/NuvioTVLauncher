@@ -134,8 +134,7 @@ fun PluginScreen(
 @Composable
 fun PluginScreenContent(
     uiState: PluginUiState = PluginUiState(),
-    viewModel: PluginViewModel = hiltViewModel(),
-    showHeader: Boolean = true
+    viewModel: PluginViewModel = hiltViewModel()
 ) {
     var repoUrl by remember { mutableStateOf("") }
     val listState = rememberLazyListState()
@@ -1184,7 +1183,6 @@ private fun RepositoryCard(
     isReadOnly: Boolean = false
 ) {
     val enabledCount = repoScrapers.count { it.enabled }
-    val allEnabled = repoScrapers.isNotEmpty() && enabledCount == repoScrapers.size
     val anyEnabled = enabledCount > 0
     var isToggleFocused by remember { mutableStateOf(false) }
     var isRefreshFocused by remember { mutableStateOf(false) }

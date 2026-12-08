@@ -255,7 +255,8 @@ that made unused, build, test, tick.
       2 parameters never read, 3 injected or local values never read (a scrobble coordinator, a debrid
       presenter, a search focus requester the section order replaced), 1 unused saved state, 8 imports, 3
       redundant null checks or conditions. Left: holding OK on a downloaded episode (see below).
-- [ ] `ui/screens/addon`, `ui/screens/plugin`, `core/plugin` (7k, 15)
+- [x] `ui/screens/addon`, `ui/screens/plugin`, `core/plugin` (7k, 15): 1 parameter no caller sets (`showHeader`),
+      2 unused values and their import, 2 redundant elvis operators. R8's list had nothing else.
 - [ ] `ui/screens/account`, `ui/screens/profile`, `ui/screens/party`, `core/party` (11k, 32)
 - [ ] `ui/screens/curio`, `core/curio`, `core/recommendations` (7k, 23)
 - [ ] `core/debrid`, `core/cloud`, `core/torrent`, `core/downloads`, `ui/screens/downloads` (7k, 41)
@@ -528,7 +529,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | `ui/screens/stream`, `search`, `library` pass | this commit |
+| 2026-12-08 | 4 | `ui/screens/addon`, `plugin`, `core/plugin` pass | this commit |
+| 2026-12-08 | 4 | `ui/screens/stream`, `search`, `library` pass | 9c2cb65 |
 | 2026-12-08 | 4 | `core/sync`, `core/auth`, `core/profile` pass | f603f26 |
 | 2026-12-08 | 4 | data services pass | 11cc4c1 |
 | 2026-12-08 | 4 | `core/server` pass | 6851b57 |
