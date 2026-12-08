@@ -1,7 +1,6 @@
 package com.nuvio.tv.data.wetrakr
 
 import com.nuvio.tv.core.tracking.TrackingExternalIds
-import com.nuvio.tv.domain.model.WatchProgress
 import java.time.Instant
 import java.time.OffsetDateTime
 import kotlinx.serialization.Serializable

@@ -1,7 +1,6 @@
 package com.nuvio.tv.core.downloads
 
 import android.net.Uri
-import com.nuvio.tv.livetv.record.SmbClient
 import com.nuvio.tv.livetv.record.SmbConfig
 import java.io.IOException
 import java.net.InetAddress

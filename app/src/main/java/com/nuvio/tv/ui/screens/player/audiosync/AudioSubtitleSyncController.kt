@@ -14,7 +14,6 @@ import androidx.media3.exoplayer.audio.AudioSink
 import androidx.media3.extractor.ExtractorsFactory
 import androidx.media3.extractor.text.CuesWithTiming
 import com.nuvio.tv.R
-import com.nuvio.tv.ui.screens.player.audiosync.SubtitleSyncStatus
 import com.nuvio.tv.ui.screens.player.autosync.AutomaticSubtitleSync
 import com.nuvio.tv.ui.screens.player.parseSidecarTimedCuesRobust
 import com.nuvio.tv.ui.screens.player.audiosync.asr.AsrLock

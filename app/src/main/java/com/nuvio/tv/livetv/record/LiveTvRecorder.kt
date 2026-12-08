@@ -3,7 +3,6 @@ package com.nuvio.tv.livetv.record
 import android.content.Context
 import android.util.Log
 import com.nuvio.tv.R
-import com.nuvio.tv.livetv.data.LiveTvRepository
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.stalker.StalkerPlayback
 import com.nuvio.tv.livetv.stalker.StalkerMediaPolicy

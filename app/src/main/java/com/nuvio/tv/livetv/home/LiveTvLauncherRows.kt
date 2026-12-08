@@ -14,7 +14,6 @@ import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.model.LiveTvLoadReport
 import com.nuvio.tv.livetv.sports.GameState
 import com.nuvio.tv.livetv.sports.SportsCatalog
-import com.nuvio.tv.livetv.sports.SportsFeeds
 import com.nuvio.tv.livetv.sports.SportsEntryPoint
 import com.nuvio.tv.livetv.sports.SportsLaunch
 import com.nuvio.tv.livetv.sports.openLiveTvFullscreen

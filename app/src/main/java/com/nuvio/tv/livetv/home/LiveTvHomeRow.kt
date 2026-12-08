@@ -1,12 +1,10 @@
 package com.nuvio.tv.livetv.home
 
-import androidx.compose.ui.input.key.type
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 
 import androidx.compose.ui.input.key.key
 
-import androidx.compose.ui.input.key.onPreviewKeyEvent
 
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 
@@ -60,12 +58,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.ui.ChannelLogo
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.LiveTvViewModel
 import com.nuvio.tv.livetv.ui.formatClock
-import com.nuvio.tv.livetv.ui.liveCellColors
 import com.nuvio.tv.livetv.ui.minutesLeftLabel
 import com.nuvio.tv.ui.theme.NuvioTheme
 

@@ -126,8 +126,11 @@ that made unused, build, test, tick.
       unused code (that's IDE-only now), so detekt covers it. Of its 2,058 warnings, the ones worth a look in each
       package pass: unnecessary safe calls (161), unnecessary `!!` (57), Elvis that never runs (28), conditions
       always true or false (24), deprecated APIs (about 200).
-- [ ] detekt `UnusedPrivateMember`, `UnusedPrivateClass`, `UnusedParameter`. Not run yet: needs detekt added
-      (Gradle plugin or its command-line jar); the cloud session wasn't allowed to download the jar.
+- [x] detekt `UnusedPrivateMember`, `UnusedPrivateClass`, `UnusedParameter` (config and how to run it:
+      `scripts/detekt-unused.yml`). Found: 805 unused imports (removed), 51 unused private functions, composables
+      and classes, 94 unused private properties (many are unused loop variables or injected constructor
+      parameters), 201 unused parameters. The last three are fixed in each package's pass; most are in
+      `ui/screens/home` (78), `core/plugin` (33), `ui/screens/player` (27), `livetv/ui` (22) and `livetv/sports` (15).
 - [x] Files nothing imports or references: 19 app files (and the 6 tests that only tested them) deleted, none
       used in Nuvio One, `dev` or `1.2.5` either: Curio's "How was it?" card and its gate, Spotify's old phone-page
       link (its page in `spotify-link/` and `site/spotify-link/`, `SPOTIFY_LINK_BASE_URL`), VOD picture cache,
@@ -373,7 +376,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | `LauncherNuvioFixes.kt` split into the code it fixes | this commit |
+| 2026-12-08 | 4 | detekt run; 805 unused imports removed | this commit |
+| 2026-12-08 | 4 | `LauncherNuvioFixes.kt` split into the code it fixes | `aee2e17` |
 | 2026-12-08 | 4 | 1,450 unused strings and plurals (every language), 13 unused images and icons | `702d7c1` |
 | 2026-12-08 | 4 | Tool runs; 19 files nothing used, their 6 tests, 43 strings, Spotify phone page | `774d3c0` |
 | 2026-12-08 | 3 | Baseline: both flavors build, APK sizes, build times; StrictMode in debug builds | `e47f60b`, `afc1649` |

@@ -4,7 +4,6 @@ import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.livetv.data.LiveTvPreferences
 import com.nuvio.tv.livetv.data.LiveTvRepository
 import com.nuvio.tv.livetv.model.LiveChannel
-import com.nuvio.tv.livetv.ui.LiveTvFullscreen
 import com.nuvio.tv.livetv.ui.backupName
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

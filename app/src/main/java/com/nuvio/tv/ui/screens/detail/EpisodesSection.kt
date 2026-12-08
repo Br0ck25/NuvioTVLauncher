@@ -116,9 +116,7 @@ import com.nuvio.tv.ui.components.nuvioCardDepth
 import android.text.format.DateFormat
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.shadow
-import java.text.SimpleDateFormat
 import java.util.Locale
-import java.util.TimeZone
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.util.localizeEpisodeTitle
 import com.nuvio.tv.ui.util.SmoothDownscaleTransformation
