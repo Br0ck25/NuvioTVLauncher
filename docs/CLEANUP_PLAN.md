@@ -160,7 +160,10 @@ that made unused, build, test, tick.
 - [x] Compatibility code waiting for Nuvio One to catch up (`LAUNCHER_TOUCHPOINTS.md` lists it). Nothing left to
       undo: `LauncherNuvioFixes.kt` is moved, and the speed fixes it lists are now simply our code. The one switch
       waiting on a merge is Usenet's (see the Usenet decision).
-- [ ] When this step is done, delete `LAUNCHER_TOUCHPOINTS.md` and decide whether `docs/MAP.md` should cover the whole app.
+- [x] When this step is done, delete `LAUNCHER_TOUCHPOINTS.md`: deleted, with its mentions in `docs/INDEX.md` and the
+      launcher manifest.
+- [ ] Decide whether `docs/MAP.md` should cover the whole app. Now it lists the launcher's own files (296 lines);
+      all 2,603 app files would make it about ten times longer, and `docs/INDEX.md` already maps the app by package.
 
 **Packages** (`tv/` = `app/src/main/java/com/nuvio/tv/`; lines, files):
 
@@ -605,7 +608,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | Resources pass | this commit |
+| 2026-12-08 | 4 | `LAUNCHER_TOUCHPOINTS.md` deleted | this commit |
+| 2026-12-08 | 4 | Resources pass | 0db409b |
 | 2026-12-08 | 4 | VPN, ffmpeg and baseline profile modules pass | 8f74128 |
 | 2026-12-08 | 4 | `mediaservicecore` pass | 73eaf6d |
 | 2026-12-08 | 4 | Flavour sources pass | ea7b5f4 |

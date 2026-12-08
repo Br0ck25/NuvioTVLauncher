@@ -2,7 +2,7 @@
 <!--
   Launcher layer's manifest entries. Merged into every build type (see launcher.gradle.kts) so that
   Nuvio One's main AndroidManifest.xml stays close to upstream. What cannot move here (the singleTask
-  launch mode on MainActivity and the app-icon aliases) is listed in LAUNCHER_TOUCHPOINTS.md.
+  launch mode on MainActivity and the app-icon aliases) is in the main AndroidManifest.xml.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">

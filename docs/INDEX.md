@@ -1,7 +1,7 @@
 # Index: start here to find code
 
 `tv/` = `app/src/main/java/com/nuvio/tv/`. **(L)** = launcher layer; the rest came from Nuvio One (hard fork since 1.2.5: all of it is ours now).
-Every launcher file with its declarations: `docs/MAP.md` (generated). Where the launcher hooks into the rest: `LAUNCHER_TOUCHPOINTS.md` (historical). Clean-up in progress: `docs/CLEANUP_PLAN.md`.
+Every launcher file with its declarations: `docs/MAP.md` (generated). Clean-up in progress: `docs/CLEANUP_PLAN.md`.
 Read these before grepping; grep only inside the package they point to.
 
 ## Common tasks
