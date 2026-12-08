@@ -80,7 +80,6 @@ import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.transformations
 import coil3.request.crossfade
-import java.util.concurrent.TimeUnit
 import com.nuvio.tv.ui.util.recompositionHighlighter
 import com.nuvio.tv.ui.util.localizeEpisodeTitle
 import com.nuvio.tv.ui.util.rememberLongPressKeyTracker
@@ -131,13 +130,6 @@ private const val WIDE_POSTER_ASPECT = 2f / 3f
 internal val UPCOMING_SCHEDULE_CARD_WIDTH = 330.dp
 internal val UPCOMING_SCHEDULE_CARD_HEIGHT = 88.dp
 internal val UPCOMING_SCHEDULE_THUMB_WIDTH = 112.dp
-
-internal fun upcomingScheduleCardHeight(imageHeight: Dp): Dp = UPCOMING_SCHEDULE_CARD_HEIGHT
-
-internal fun upcomingScheduleThumbHeight(imageHeight: Dp): Dp =
-    (UPCOMING_SCHEDULE_CARD_HEIGHT - 16.dp).coerceAtLeast(64.dp)
-
-internal fun upcomingScheduleThumbWidth(imageHeight: Dp): Dp = UPCOMING_SCHEDULE_THUMB_WIDTH
 
 internal fun continueWatchingArtworkWidth(
     cardStyle: ContinueWatchingCardStyle,
@@ -805,7 +797,7 @@ fun ContinueWatchingCard(
                 effectiveImageModel = effectiveImageModel,
                 shouldBlur = shouldBlur,
                 backgroundPainter = backgroundPainter,
-                cardHeight = upcomingScheduleCardHeight(imageHeight),
+                cardHeight = UPCOMING_SCHEDULE_CARD_HEIGHT,
                 thumbWidth = artworkWidth,
                 cardShape = cwCardShape,
                 thumbCornerRadius = (cornerRadius - 3.dp).coerceAtLeast(6.dp),
@@ -944,7 +936,7 @@ fun ContinueWatchingCard(
                         contentScale = ContentScale.Crop,
                         onError = {
                             // Primary image failed (e.g. broken thumbnail URL) — remember and try fallback.
-                            if (!usesFallbackImage && effectiveImageModel != null) {
+                            if (!usesFallbackImage) {
                                 brokenImageUrls.add(effectiveImageModel)
                                 if (fallbackImageModel != null && fallbackImageModel != effectiveImageModel) {
                                     usesFallbackImage = true
@@ -1563,21 +1555,4 @@ private fun isSelectKey(keyCode: Int): Boolean {
 
 private fun firstNonBlank(vararg candidates: String?): String? {
     return candidates.firstOrNull { !it.isNullOrBlank() }?.trim()
-}
-
-internal fun formatRemainingTime(
-    remainingMs: Long,
-    strHoursMinLeft: String,
-    strMinLeft: String,
-    strAlmostDone: String
-): String {
-    val totalMinutes = TimeUnit.MILLISECONDS.toMinutes(remainingMs)
-    val hours = totalMinutes / 60
-    val minutes = totalMinutes % 60
-
-    return when {
-        hours > 0 -> strHoursMinLeft.format(hours, minutes)
-        minutes > 0 -> strMinLeft.format(minutes)
-        else -> strAlmostDone
-    }
 }

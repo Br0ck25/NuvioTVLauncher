@@ -1260,7 +1260,7 @@ private fun GridCollectionFolderCard(
                     style = cardDepthStyle
                 )
         ) {
-            val activeImageUrl = collectionFolderCardImageUrl(folder, isFocused)
+            val activeImageUrl = collectionFolderCardImageUrl(folder)
             if (!activeImageUrl.isNullOrBlank()) {
                 AsyncImage(
                     model = activeImageUrl,

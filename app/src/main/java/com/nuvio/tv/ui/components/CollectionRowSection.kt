@@ -92,14 +92,14 @@ fun CollectionRowSection(
     var lastRequestedFocusKey by remember { mutableStateOf<String?>(null) }
     var lastFocusedItemIndex by remember { mutableIntStateOf(-1) }
 
-    fun folderFocusKey(index: Int, folder: CollectionFolder): String {
+    fun folderFocusKey(folder: CollectionFolder): String {
         return "collection_${collection.id}_folder_${folder.id}"
     }
 
     // Clean up stale focus requesters when folders change
     LaunchedEffect(collection.folders) {
-        val validKeys = collection.folders.mapIndexedTo(mutableSetOf()) { index, folder ->
-            folderFocusKey(index, folder)
+        val validKeys = collection.folders.mapTo(mutableSetOf()) { folder ->
+            folderFocusKey(folder)
         }
         itemFocusRequesters.keys.retainAll(validKeys)
         if (lastRequestedFocusKey !in validKeys) {
@@ -111,7 +111,7 @@ fun CollectionRowSection(
     LaunchedEffect(focusedItemIndex, collection.folders) {
         if (focusedItemIndex >= 0 && focusedItemIndex < collection.folders.size) {
             val targetFolder = collection.folders[focusedItemIndex]
-            val targetKey = folderFocusKey(focusedItemIndex, targetFolder)
+            val targetKey = folderFocusKey(targetFolder)
             if (lastRequestedFocusKey == targetKey) return@LaunchedEffect
             val requester = itemFocusRequesters.getOrPut(targetKey) { FocusRequester() }
             repeat(2) { withFrameNanos { } }
@@ -187,7 +187,7 @@ fun CollectionRowSection(
                             ?: visibleIndices.firstOrNull()
                         restoreIdx?.let { index ->
                             collection.folders.getOrNull(index)?.let { folder ->
-                                itemFocusRequesters[folderFocusKey(index, folder)]
+                                itemFocusRequesters[folderFocusKey(folder)]
                             }
                         }
                             ?: FocusRequester.Default
@@ -198,7 +198,7 @@ fun CollectionRowSection(
             ) {
                 itemsIndexed(
                     items = collection.folders,
-                    key = { index, folder -> folderFocusKey(index, folder) },
+                    key = { _, folder -> folderFocusKey(folder) },
                     contentType = { _, _ -> "collection_folder" }
                 ) { index, folder ->
                     val isEntryTarget by remember(entryFocusRequester, index) {
@@ -228,7 +228,7 @@ fun CollectionRowSection(
                         },
                         modifier = if (isEntryTarget) Modifier.focusRequester(entryFocusRequester!!) else Modifier,
                         focusRequester = itemFocusRequesters.getOrPut(
-                            folderFocusKey(index, folder)
+                            folderFocusKey(folder)
                         ) { FocusRequester() }
                     )
                 }
@@ -311,7 +311,7 @@ private fun FolderCard(
                     style = cardDepthStyle
                 )
         ) {
-            val activeImageUrl = collectionFolderCardImageUrl(folder, isFocused)
+            val activeImageUrl = collectionFolderCardImageUrl(folder)
             if (!activeImageUrl.isNullOrBlank()) {
                 AsyncImage(
                     model = activeImageUrl,

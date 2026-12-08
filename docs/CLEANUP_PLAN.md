@@ -196,7 +196,9 @@ that made unused, build, test, tick.
       2 functions nothing calls (a dither and a comment line limit), 5 parameters (`restoreFocusToken` on More like
       this and Collection, which restore by item id; `nextEpisode` on the hero; `librarySourceMode`;
       `bottomGradient`), 5 unused values. No redundant null checks.
-- [ ] `ui/components` (15k, 73)
+- [x] `ui/components` (15k, 73): 8 functions nothing calls (a "time left" formatter, three upcoming-card size
+      helpers, two error-message helpers and the English fallback texts only they used, a skeleton pill),
+      2 parameters, 1 unused value, 1 always-true condition. Left: Classic Home trailer previews (see below).
 - [ ] `livetv/data`, `livetv/model` (17k, 49)
 - [ ] `data/repository`, `data/remote`, `data/mapper` (20k, 91)
 - [ ] `livetv/ondemand` (12k, 41)
@@ -408,6 +410,10 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       `LiveTvViewModel.rememberPriority` (which channels to fill in first next time) has no caller. Wire each
       up, or remove it.
 
+- [ ] Classic Home trailer previews: `ContentCard` takes `onRequestTrailerPreview` (Classic Home and the folder
+      screen pass it down) and has a 140 ms focus debounce for it, but never calls it, so focusing a card there
+      may never ask for a preview. Modern Home asks on its own. Wire it to card focus, or remove both.
+
 - [ ] `core/curio`: `CurioStore.markPrompted`, `isPromptDue`, `react`'s `promptKey` and the stored `prompted`
       list have no caller (the deleted "How was it?" card never called them either). The list is saved and
       synced, so remove it with care.
@@ -430,7 +436,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | `ui/screens/detail` pass | this commit |
+| 2026-12-08 | 4 | `ui/components` pass | this commit |
+| 2026-12-08 | 4 | `ui/screens/detail` pass | `0a692bd` |
 | 2026-12-08 | 4 | Two Sports bugs recorded | `b5e48ca` |
 | 2026-12-08 | 4 | `livetv/ui` pass | `a9c9378` |
 | 2026-12-08 | 4 | `ui/screens/home` pass | `14337db` |
