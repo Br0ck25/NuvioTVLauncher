@@ -1,19 +1,18 @@
 package com.nuvio.tv.livetv.record
 
-import android.content.Context
 import java.io.File
 
 /** Called on an IO dispatcher once when a finished recording opens with commercial skipping on. */
-internal fun recordingCommercialBreaks(context: Context, recording: LiveTvRecording, playlist: File): List<CommercialBreak> {
+internal fun recordingCommercialBreaks(recording: LiveTvRecording, playlist: File): List<CommercialBreak> {
     if (recording.status != RecordingStatus.DONE) return emptyList()
     val dir = playlist.parentFile ?: return emptyList()
     val durationMs = (recording.durationSec * 1000).toLong()
-    return commercialSidecarBreaks(context, dir, durationMs)
+    return commercialSidecarBreaks(dir, durationMs)
         ?: RecordingCommercials.playbackBreaks(playlist, recording.detectedCommercials, durationMs)
 }
 
 /** A usable external EDL overrides both provider cues and on-device detection. */
-internal fun commercialSidecarBreaks(context: Context, dir: File, durationMs: Long): List<CommercialBreak>? {
+internal fun commercialSidecarBreaks(dir: File, durationMs: Long): List<CommercialBreak>? {
     val limit = RecordingCommercials.MAX_EDL_BYTES.toLong()
     val edl = runCatching {
         // A Comskip EDL times one media file. Multi-part EDLs would need each part's time offset.

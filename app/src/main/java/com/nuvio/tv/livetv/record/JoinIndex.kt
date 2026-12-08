@@ -154,7 +154,7 @@ internal class JoinIndex private constructor(
          *
          * Returns the index as it now stands.
          */
-        fun join(dir: File, start: JoinIndex, advice: String? = null): JoinIndex {
+        fun join(dir: File, start: JoinIndex): JoinIndex {
             var idx = start
             if (idx.mode != Mode.JOIN) return idx
             var cur = idx.current ?: return idx

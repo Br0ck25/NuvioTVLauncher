@@ -224,7 +224,11 @@ that made unused, build, test, tick.
       handler `loadFromFile` replaced), a follow-layout focus saver for a Grid path the folder screen doesn't
       have, 1 UI state field, 3 parameters (both screens' `onBack`, back is the system's; the old import's
       `onImport`), 1 string in 33 locales, 6 redundant null checks. Left: folder scroll-to-top (see below).
-- [ ] `livetv/record`, `livetv/crash` (10k, 35)
+- [x] `livetv/record`, `livetv/crash` (10k, 35): 8 functions nothing calls, none at the merge either (a text
+      fetch and its connection helper, a content-type reader, a VPN reset for a Test that never changes it,
+      a saved free-space pair `SmbSpace` replaced, a share-folder helper, a drive check), 4 parameters never
+      read, 1 unused value, 10 redundant null checks. Left: three network-folder pieces with
+      nothing hooked up (see below).
 - [ ] `youtube` (9k, 29)
 - [ ] `livetv/player`, `livetv/multiview` (12k, 43)
 - [ ] `data/mediaserver` (7k, 31)
@@ -438,6 +442,12 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       and the library logo backfill (`LibraryRepositoryImpl.hydrateLibraryLogos`, its `hydratedLogoIds` and
       `LibraryPreferences.updateLogo`), which nothing calls. Neither had a caller at the merge either. Wire them up, or remove them.
 
+- [ ] Network folder pieces with nothing hooked up (none had a caller at the merge either):
+      `NetworkFolderStore.bindSync` keeps the recordings network folder in step with the synced copy across
+      devices; `SmbClient.listShares` lists a server's shares "so the setup dialog can offer them";
+      `SmbClient.downloadTree` and `sizeOfTree` copy a recording folder down from the share. Wire them up, or
+      remove them.
+
 - [ ] Folder scroll-to-top: `FolderDetailScreen` scrolls to the top when `FolderDetailViewModel.scrollToTopTrigger`
       changes, but nothing calls `scrollToTop()` (nor at the merge). Wire it (for example to Back), or remove both.
 
@@ -479,7 +489,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | `ui/screens/collection` pass | this commit |
+| 2026-12-08 | 4 | `livetv/record`, `livetv/crash` pass | this commit |
+| 2026-12-08 | 4 | `ui/screens/collection` pass | 6d8d4e1 |
 | 2026-12-08 | 4 | `core/player` pass | f016e33 |
 | 2026-12-08 | 4 | `data/local` pass | ca2ab7b |
 | 2026-12-08 | 4 | `livetv/ondemand` pass | `37b185d` |

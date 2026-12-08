@@ -113,7 +113,7 @@ internal object RecordingCombine {
                     done += SmbClient.copyTo(
                         config!!,
                         "${rec.shareDir}/${piece.uri}",
-                        output!!,
+                        output,
                         cancelled = { !coroutine.isActive },
                     ) { fileDone -> report(base + fileDone) }
                 } else {
@@ -123,7 +123,7 @@ internal object RecordingCombine {
                             coroutine.ensureActive()
                             val read = source.read(buffer)
                             if (read < 0) break
-                            output!!.write(buffer, 0, read)
+                            output.write(buffer, 0, read)
                             report(done + read)
                         }
                     }

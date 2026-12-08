@@ -338,9 +338,6 @@ object AddFromPhoneServer {
             dec(k) to dec(v).trim()
         }
 
-    private fun contentTypeOf(headers: Map<String, String>): String =
-        headers.entries.firstOrNull { it.key == "content-type" }?.value.orEmpty()
-
     /**
      * The first [length] bytes of a request body, and no more.
      *
@@ -409,7 +406,7 @@ object AddFromPhoneServer {
                 val mac = f["mac"].orEmpty()
                 val address = runCatching { java.net.URI(portal) }.getOrNull()
                 when {
-                    address?.scheme?.lowercase() !in listOf("http", "https") || address?.host.isNullOrBlank() || address?.rawUserInfo != null -> null to texts.portalInvalid
+                    address?.scheme?.lowercase() !in listOf("http", "https") || address?.host.isNullOrBlank() || address.rawUserInfo != null -> null to texts.portalInvalid
                     !Regex("^[0-9a-fA-F]{2}([:-][0-9a-fA-F]{2}){5}$").matches(mac) -> null to texts.macInvalid
                     !entry.includeLive && !entry.includeVod -> null to texts.inclusionMissing
                     guideBad -> null to texts.epgScheme

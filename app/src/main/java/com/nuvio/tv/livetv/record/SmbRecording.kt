@@ -164,9 +164,6 @@ internal object SmbClient {    private val contexts = ConcurrentHashMap<String, 
         return if (clean.isEmpty()) base else SmbFile(base, clean)
     }
 
-    fun recordingDir(config: SmbConfig, id: String): SmbFile =
-        SmbFile(config.baseUrl + SmbConfig.encode(id) + "/", context(config))
-
     /**
      * Checks the share can be written to, which is what recording needs. The probe file goes in
      * the recording folder (creating it if needed), so the answer matches what recording does:

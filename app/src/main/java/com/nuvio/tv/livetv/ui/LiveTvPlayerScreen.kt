@@ -408,7 +408,7 @@ fun LiveTvPlayerScreen(
     LaunchedEffect(recordingId, finishedRecording?.dir, finishedRecording?.detectedCommercials) {
         val recording = finishedRecording ?: return@LaunchedEffect
         commercialBreaks = withContext(Dispatchers.IO) {
-            recordingCommercialBreaks(context, recording, viewModel.recorder.playlistFile(recording))
+            recordingCommercialBreaks(recording, viewModel.recorder.playlistFile(recording))
         }
     }
     val activeBreak = RecordingCommercials.active(commercialBreaks, positionMs)

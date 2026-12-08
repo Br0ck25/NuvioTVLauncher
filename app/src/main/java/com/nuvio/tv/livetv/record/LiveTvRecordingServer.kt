@@ -150,7 +150,7 @@ object LiveTvRecordingServer {
         // directly, otherwise the piece's own slice.
         val whole = joined != null && relative.endsWith(".ts", ignoreCase = true)
         val length = when {
-            whole -> joined!!.file.length()
+            whole -> joined.file.length()
             joined != null -> joined.length
             local.isFile -> local.length()
             else -> base.smb?.let { SmbClient.length(it, remote!!) } ?: 0L

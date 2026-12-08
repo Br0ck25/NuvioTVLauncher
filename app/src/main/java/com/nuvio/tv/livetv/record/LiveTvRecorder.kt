@@ -242,7 +242,7 @@ class LiveTvRecorder @Inject constructor(
         JoinIndex.start(dir)
         startMirror(storage, rec, dir)
         LiveTvRecordingService.start(context)
-        if (finite) channel.sourceId?.let { catchupSources[id] = it }
+        if (finite) catchupSources[id] = channel.sourceId
         jobs[id] = scope.launch {
             // Accounts with one connection can refuse a new one while the old is still closing.
             if (startDelayMs > 0) delay(startDelayMs)
@@ -714,7 +714,7 @@ class LiveTvRecorder @Inject constructor(
                     first = false
                     val hadSec = segmenter.totalSec
                     try {
-                        if (refreshLink) resolveStream?.invoke()?.let { stream ->
+                        if (refreshLink) resolveStream.invoke().let { stream ->
                             if (stream.mimeType == StalkerMimeProbe.DASH || stream.mimeType == StalkerMimeProbe.HLS || looksHls(stream.url))
                                 throw IllegalStateException("The portal changed stream format during recording. Start a new recording.")
                             if (policy !== stream.policy) policy?.retire()
@@ -767,7 +767,7 @@ class LiveTvRecorder @Inject constructor(
                             problem = dropped("The provider closed the download early") + "; it carried on from where it got to"
                             rec = noteProblem(rec, problem)
                             com.nuvio.tv.livetv.model.LiveTvLoadReport.add(
-                                "Recording \"${rec.title}\": the provider closed the download at ${got.toInt() / 60} of ${(expectedSec ?: 0.0).toInt() / 60} min; carrying on from there"
+                                "Recording \"${rec.title}\": the provider closed the download at ${got.toInt() / 60} of ${expectedSec.toInt() / 60} min; carrying on from there"
                             )
                         }
                     } catch (e: kotlinx.coroutines.CancellationException) {
@@ -851,7 +851,7 @@ class LiveTvRecorder @Inject constructor(
                 joinPieces(done, dir)
                 finishJoin(done, dir)
                 queueCommercialScan(done.id)
-                val onShare = finishMirror(rec.id)
+                finishMirror(rec.id)
                 jobs.remove(rec.id)
                 stopRequested.remove(rec.id)
                 stopServiceIfIdle()
@@ -941,9 +941,9 @@ class LiveTvRecorder @Inject constructor(
             // The master names the picture first: it can't exist before the picture does, however
             // early the sound arrives.
             if (!videoReady) return
-            if (!masterWritten) { hls.writeMaster(playlist, choice!!, videoFile.name, audioFile.name.takeIf { audioReady }); masterWritten = true }
+            if (!masterWritten) { hls.writeMaster(playlist, choice, videoFile.name, audioFile.name.takeIf { audioReady }); masterWritten = true }
             else if (audioReady && !masterHasAudio) {
-                hls.writeMaster(playlist, choice!!, videoFile.name, audioFile.name)
+                hls.writeMaster(playlist, choice, videoFile.name, audioFile.name)
                 masterHasAudio = true
             }
         }
@@ -959,7 +959,7 @@ class LiveTvRecorder @Inject constructor(
             val refreshed = if (hls.isMaster(text)) hls.pick(servedAt, text, null) else null
             if ((refreshed?.audioUrl != null) != (audio != null)) throw IllegalStateException("The portal changed its audio format during recording.")
             video.url = refreshed?.videoUrl ?: servedAt
-            audio?.url = refreshed?.audioUrl ?: audio?.url.orEmpty()
+            audio?.url = refreshed?.audioUrl ?: audio.url
             vm = if (refreshed == null) hls.parseMedia(text) else video.fetch()
             am = audio?.fetch()
             if (vm.encrypted || am?.encrypted == true) throw IllegalStateException("Encrypted portal streams cannot be recorded.")
@@ -1245,13 +1245,6 @@ class LiveTvRecorder @Inject constructor(
         if (jobs.isEmpty() || _recordings.value.none { it.isRecording }) LiveTvRecordingService.stop(context)
     }
 
-    private fun open(url: String, headers: Map<String, String>): HttpURLConnection =
-        com.nuvio.tv.livetv.player.LiveHttp.open(url, headers, 30_000)
-
-    private fun fetchText(url: String, headers: Map<String, String>): String =
-        open(url, headers).inputStream.use { it.readBytes().toString(Charsets.UTF_8) }
-
-
     // ---- Commercial skip -------------------------------------------------------------------
     // Finished recordings wait in line for a commercial check. One runs at a time. It pauses
     // while something plays or records, and carries on from the same place afterwards.
@@ -1307,7 +1300,7 @@ class LiveTvRecorder @Inject constructor(
                 busy.first { !it }
                 try {
                     val durationMs = (rec.durationSec * 1000).toLong()
-                    val sidecar = commercialSidecarBreaks(context, dir, durationMs)
+                    val sidecar = commercialSidecarBreaks(dir, durationMs)
                     found = if (sidecar == null) {
                         edl = RecordingCommercialDetector.scan(context, rec, busy) { RecordingCommercials.scanProgress.value = it }
                         RecordingCommercials.playbackBreaks(playlistFile(rec), edl, durationMs).size
