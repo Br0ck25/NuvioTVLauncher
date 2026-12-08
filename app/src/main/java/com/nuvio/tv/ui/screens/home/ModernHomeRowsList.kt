@@ -297,7 +297,8 @@ internal fun ModernHomeRowsList(
                     val firstRowKey = carouselRows.list.firstOrNull()?.key
                     val lastRowKey = carouselRows.list.lastOrNull()?.key
                     // The Live TV Favorites row is tucked above the first carousel row.
-                    val liveTvAbove = liveTvRowAbove == true &&
+                    val liveTvOnTop = com.nuvio.tv.launcher.liveTvOnTopRow(liveTvRowAbove, carouselRows.list.map { it.key }) // Launcher
+                    val liveTvAbove = liveTvOnTop &&
                         com.nuvio.tv.livetv.home.LiveTvHomeReveal.available.value
                     // Live TV fork: not when the Live TV row is waiting above the top row (with no
                     // Continue watching, the top row is a catalog whose card expands, and this
@@ -325,7 +326,7 @@ internal fun ModernHomeRowsList(
                     ) {
                         // Launcher: open the Live TV row directly first; a plain "move Up" can reach the
                         // launcher's top-right buttons instead when the row's reveal spot is out of reach.
-                        if (liveTvRowAbove == true &&
+                        if (liveTvOnTop &&
                             (com.nuvio.tv.livetv.home.LiveTvHomeReveal.revealFromBelow() || focusManager.moveFocus(FocusDirection.Up))
                         ) {
                             return@onPreviewKeyEvent true
