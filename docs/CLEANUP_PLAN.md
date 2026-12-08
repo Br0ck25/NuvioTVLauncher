@@ -370,6 +370,11 @@ Fix what the profiler and StrictMode show first. Then make the structure easier 
       key handling share. Splitting that needs the state moved into a holder class, which changes how the guide
       redraws, so it waits for a device check.
 - [ ] `ui/screens/player/PlayerScreen.kt` (5,744)
+      Part done: the video surfaces and subtitle layout, the controls overlay, the progress bar and seek controls,
+      the indicators and the error and speed dialogs moved to `PlayerSurfaces`, `PlayerControlsOverlay`,
+      `PlayerProgressControls`, `PlayerIndicators` and `PlayerDialogs`. 2,464 lines are left, almost all the one
+      `PlayerScreen` composable (2,324), whose state its overlays and key handling share; like the guide, that
+      waits for a device check. `PlayerControlsOverlay` is one 853-line composable.
 - [ ] `livetv/data/LiveTvRepository.kt` (4,802)
 - [ ] `ui/screens/settings/LiveTvSettingsContent.kt` (3,982)
 - [ ] `ui/screens/detail/MetaDetailsScreen.kt` (3,663)
@@ -635,7 +640,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 5 | Large files: Live TV guide panels, dialogs and rows in their own files | this commit |
+| 2026-12-08 | 5 | Large files: player surfaces, controls, indicators and dialogs in their own files | this commit |
+| 2026-12-08 | 5 | Large files: Live TV guide panels, dialogs and rows in their own files | 2d7d79d |
 | 2026-12-08 | 5 | Duplicate helpers: one media clock formatter | 28e3d47 |
 | 2026-12-08 | 5 | Swallowed errors: add-ons page shows a failed collection save | 8533877 |
 | 2026-12-08 | 5 | Scopes: download playback tied to Library, Home Sports clock waits | 5a14cbf |
