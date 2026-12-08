@@ -66,7 +66,6 @@ fun SportsSettingsContent(
     var dialog by remember { mutableStateOf<String?>(null) }
     fun update(t: (SportsSettings) -> SportsSettings) = viewModel.repo.updateSettings(t)
     val region = SportsCatalog.regionOf(s)
-    val shownCount = SportsCatalog.all.count { SportsCatalog.shown(it, s) }
     val links = s.networkChannels.size + s.teamChannels.size + s.leagueChannels.size + s.eventChannels.size
     val fixes = links + s.blocked.size
 

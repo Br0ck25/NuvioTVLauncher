@@ -1037,14 +1037,6 @@
     <string name="layout_classic_focus_gradient_sub">Fondre les couleurs du visuel sur la droite de l’accueil classique.</string>
     <string name="layout_show_hero">Afficher la section hero</string>
     <string name="layout_show_hero_sub">Afficher le carrousel hero en haut de l’accueil.</string>
-    <string name="layout_show_discover">Afficher/Masquer Découvrir</string>
-    <string name="layout_show_discover_sub">Ajoute une section Découvrir pour parcourir le contenu.</string>
-    <string name="layout_discover_location_action">Emplacement de Découvrir</string>
-    <string name="layout_discover_location_dialog_title">Emplacement de Découvrir</string>
-    <string name="layout_discover_location_in_search">Afficher dans la recherche</string>
-    <string name="layout_discover_location_in_search_desc">Découvrir apparaît dans l’onglet Recherche.</string>
-    <string name="layout_discover_location_in_sidebar">Afficher dans le panneau latéral</string>
-    <string name="layout_discover_location_in_sidebar_desc">Découvrir dispose de son propre élément dans le panneau latéral.</string>
     <string name="layout_poster_labels">Afficher les titres des affiches</string>
     <string name="layout_poster_labels_sub">Afficher les titres sous les affiches dans les rangées, la grille et la vue complète.</string>
     <string name="layout_addon_name">Afficher le nom de l’addon</string>
@@ -2315,7 +2307,6 @@
     <string name="nav_library">Bibliothèque</string>
     <string name="nav_settings">Paramètres</string>
     <string name="action_select">Sélectionner</string>
-    <string name="settings_rounded_ui">Interface arrondie</string>
 
     <string name="update_waiting_for_stable">Vous recevrez la prochaine version stable dès qu’elle sera disponible</string>
     <string name="update_download_complete">Téléchargement terminé. Prêt à installer.</string>

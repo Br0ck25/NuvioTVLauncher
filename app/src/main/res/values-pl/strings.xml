@@ -420,8 +420,6 @@
     <string name="layout_modern_sidebar_blur_sub">Przełącz efekt rozmycia dla nowoczesnych powierzchni bocznych.</string>
     <string name="layout_show_hero">Pokaż sekcję hero</string>
     <string name="layout_show_hero_sub">Wyświetl karuzelę hero na górze strony głównej.</string>
-    <string name="layout_show_discover">Pokaż Odkrywaj w wyszukiwarce</string>
-    <string name="layout_show_discover_sub">Pokaż sekcję przeglądania gdy wyszukiwarka jest pusta.</string>
     <string name="layout_poster_labels">Pokaż etykiety plakatów</string>
     <string name="layout_poster_labels_sub">Pokaż tytuły pod plakatami w wierszach, siatce i widoku wszystkich.</string>
     <string name="layout_addon_name">Pokaż nazwę dodatku</string>
@@ -1084,7 +1082,6 @@
     <string name="nav_search">Szukaj</string>
     <string name="nav_library">Biblioteka</string>
     <string name="nav_settings">Ustawienia</string>
-    <string name="settings_rounded_ui">Zaokrąglony interfejs</string>
 
     <string name="action_close">Zamknij</string>
     <string name="supporters_contributors_back_button">Wróć do szczegółów</string>
@@ -2214,12 +2211,6 @@
     <string name="layout_cw_click_details_desc">Otwórz stronę szczegółów tytułu</string>
     <string name="layout_cw_click_details_upcoming">Szczegóły tylko dla nadchodzących</string>
     <string name="layout_cw_click_details_upcoming_desc">Szczegóły dla odcinków, które jeszcze nie wyszły, strumień dla pozostałych</string>
-    <string name="layout_discover_location_action">Lokalizacja Odkrywaj</string>
-    <string name="layout_discover_location_dialog_title">Lokalizacja Odkrywaj</string>
-    <string name="layout_discover_location_in_search">Pokaż w Szukaj</string>
-    <string name="layout_discover_location_in_search_desc">Odkrywaj pojawia się w zakładce Szukaj.</string>
-    <string name="layout_discover_location_in_sidebar">Pokaż w panelu bocznym</string>
-    <string name="layout_discover_location_in_sidebar_desc">Odkrywaj ma własny element w panelu bocznym.</string>
     <string name="library_error_delete_list_failed">Nie udało się usunąć listy</string>
     <string name="library_error_refresh_failed">Nie udało się odświeżyć biblioteki</string>
     <string name="library_error_reorder_lists_failed">Nie udało się zmienić kolejności list</string>

@@ -277,8 +277,6 @@
     <string name="layout_modern_sidebar_blur_sub">Comutați efectul de estompare pentru suprafețele barei laterale moderne.</string>
     <string name="layout_show_hero">Afișează Secțiunea Hero</string>
     <string name="layout_show_hero_sub">Afișează caruselul hero în partea de sus a paginii principale.</string>
-    <string name="layout_show_discover">Afișează Descoperă în Căutare</string>
-    <string name="layout_show_discover_sub">Afișează secțiunea de navigare când căutarea este goală.</string>
     <string name="layout_poster_labels">Afișează Etichete Poster</string>
     <string name="layout_poster_labels_sub">Afișează titlurile sub postere în rânduri, grilă și vezi tot.</string>
     <string name="layout_addon_name">Afișează Numele Addon-ului</string>
@@ -717,7 +715,6 @@
     <string name="nav_search">Căutare</string>
     <string name="nav_library">Bibliotecă</string>
     <string name="nav_settings">Setări</string>
-    <string name="settings_rounded_ui">Interfață rotunjită</string>
     <string name="update_close">Închide</string>
     <string name="update_open_settings">Deschide Setările</string>
     <string name="update_install">Instalează</string>

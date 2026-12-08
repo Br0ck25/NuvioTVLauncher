@@ -917,14 +917,6 @@
     <string name="layout_classic_focus_gradient_sub">将美术图颜色混合到经典首页的右侧。</string>
     <string name="layout_show_hero">显示焦点区块</string>
     <string name="layout_show_hero_sub">在首页顶部显示焦点区块轮播。</string>
-    <string name="layout_show_discover">显示/隐藏发现</string>
-    <string name="layout_show_discover_sub">添加发现区块以便浏览。</string>
-    <string name="layout_discover_location_action">发现位置</string>
-    <string name="layout_discover_location_dialog_title">发现位置</string>
-    <string name="layout_discover_location_in_search">在搜索中显示</string>
-    <string name="layout_discover_location_in_search_desc">发现显示在搜索标签内。</string>
-    <string name="layout_discover_location_in_sidebar">在侧边面板显示</string>
-    <string name="layout_discover_location_in_sidebar_desc">发现在侧边面板中有自己的项目。</string>
     <string name="layout_poster_labels">显示海报标签</string>
     <string name="layout_poster_labels_sub">在行、网格和「查看全部」中的海报下方显示标题。</string>
     <string name="layout_addon_name">显示扩展名称</string>
@@ -2082,7 +2074,6 @@
     <string name="nav_library">媒体库</string>
     <string name="nav_settings">设置</string>
     <string name="action_select">选择</string>
-    <string name="settings_rounded_ui">圆角 UI</string>
 
     <string name="update_waiting_for_stable">下一个稳定版本发布时您将收到通知</string>
     <string name="update_download_complete">下载完成。准备安装。</string>

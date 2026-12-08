@@ -913,14 +913,6 @@
     <string name="layout_classic_focus_gradient_sub">ক্লাসিক হোমের ডানদিকে আর্টওয়ার্কের রং ব্লেন্ড করুন।</string>
     <string name="layout_show_hero">হিরো সেকশন দেখান</string>
     <string name="layout_show_hero_sub">হোমের উপরে হিরো ক্যারোজেল দেখান।</string>
-    <string name="layout_show_discover">Discover দেখান/লুকান</string>
-    <string name="layout_show_discover_sub">ব্রাউজ করার জন্য একটি Discover সেকশন যোগ করে।</string>
-    <string name="layout_discover_location_action">Discover-এর লোকেশন</string>
-    <string name="layout_discover_location_dialog_title">Discover-এর লোকেশন</string>
-    <string name="layout_discover_location_in_search">সার্চে দেখান</string>
-    <string name="layout_discover_location_in_search_desc">Discover সার্চ ট্যাবের ভেতরে দেখা যাবে।</string>
-    <string name="layout_discover_location_in_sidebar">সাইড প্যানেলে দেখান</string>
-    <string name="layout_discover_location_in_sidebar_desc">Discover-এর সাইড প্যানেলে নিজস্ব আইটেম থাকবে।</string>
     <string name="layout_poster_labels">পোস্টার লেবেল দেখান</string>
     <string name="layout_poster_labels_sub">রো, গ্রিড এবং সি-অলে পোস্টারের নিচে টাইটেল দেখান।</string>
     <string name="layout_addon_name">অ্যাডনের নাম দেখান</string>
@@ -2048,7 +2040,6 @@
     <string name="nav_library">লাইব্রেরি</string>
     <string name="nav_settings">সেটিংস</string>
     <string name="action_select">নির্বাচন করুন</string>
-    <string name="settings_rounded_ui">রাউন্ডেড UI</string>
     <string name="update_waiting_for_stable">আপনি পরবর্তী স্থিতিশীল রিলিজ পাবেন যখন এটি উপলব্ধ হবে</string>
     <string name="update_download_complete">ডাউনলোড সম্পন্ন হয়েছে। ইনস্টল করতে প্রস্তুত।</string>
     <string name="update_close">বন্ধ করুন</string>

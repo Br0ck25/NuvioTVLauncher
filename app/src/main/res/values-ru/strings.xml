@@ -576,8 +576,6 @@
     <string name="layout_fullscreen_hero_backdrop_sub">Растягивать фон главного блока на весь экран.</string>
     <string name="layout_show_hero">Показывать главный блок</string>
     <string name="layout_show_hero_sub">Отображать карусель главного блока в верхней части.</string>
-    <string name="layout_show_discover">Показывать Навигатор в поиске</string>
-    <string name="layout_show_discover_sub">Показывать раздел навигации, когда поиск пуст.</string>
     <string name="layout_poster_labels">Показывать названия под постерами</string>
     <string name="layout_poster_labels_sub">Показывать названия под постерами в строках, сетке и меню \"показать все\".</string>
     <string name="layout_addon_name">Показывать имя аддона</string>
@@ -1384,7 +1382,6 @@
     <string name="nav_search">Поиск</string>
     <string name="nav_library">Библиотека</string>
     <string name="nav_settings">Настройки</string>
-    <string name="settings_rounded_ui">Скругленный интерфейс</string>
 
     <string name="update_waiting_for_stable">Вы получите следующий стабильный релиз, как только он станет доступен</string>
     <string name="update_download_complete">Скачивание завершено. Готово к установке.</string>
@@ -1905,12 +1902,6 @@
     <string name="autoplay_reuse_binge_group_sub">Запоминать и повторно использовать последнюю группу Binge между сессиями.</string>
     <string name="layout_classic_focus_gradient">Градиент сфокусированного элемента</string>
     <string name="layout_classic_focus_gradient_sub">Смешивать цвета обложки в правую часть классического главного экрана.</string>
-    <string name="layout_discover_location_action">Расположение Навигатора</string>
-    <string name="layout_discover_location_dialog_title">Расположение Навигатора</string>
-    <string name="layout_discover_location_in_search">Показать в Поиске</string>
-    <string name="layout_discover_location_in_search_desc">Навигатор отображается внутри вкладки Поиск.</string>
-    <string name="layout_discover_location_in_sidebar">Показать в боковой панели</string>
-    <string name="layout_discover_location_in_sidebar_desc">Навигатор получает отдельный элемент в боковой панели.</string>
     <string name="layout_section_continue_watching">Продолжить просмотр</string>
     <string name="layout_section_continue_watching_desc">Настройки раздела «Продолжить просмотр».</string>
     <string name="layout_cw_enabled">Показывать «Продолжить просмотр»</string>

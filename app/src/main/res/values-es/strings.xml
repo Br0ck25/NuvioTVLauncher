@@ -989,14 +989,6 @@
     <string name="layout_classic_focus_gradient_sub">Combina los colores de la ilustración con el lado derecho del inicio Clásico.</string>
     <string name="layout_show_hero">Mostrar sección destacada</string>
     <string name="layout_show_hero_sub">Muestra el carrusel destacado en la parte superior del inicio.</string>
-    <string name="layout_show_discover">Mostrar descubrir en búsqueda</string>
-    <string name="layout_show_discover_sub">Muestra sección de exploración cuando la búsqueda está vacía.</string>
-    <string name="layout_discover_location_action">Ubicación de Descubrir</string>
-    <string name="layout_discover_location_dialog_title">Ubicación de Descubrir</string>
-    <string name="layout_discover_location_in_search">Mostrar en Buscar</string>
-    <string name="layout_discover_location_in_search_desc">Descubrir aparece dentro de la pestaña Buscar.</string>
-    <string name="layout_discover_location_in_sidebar">Mostrar en barra lateral</string>
-    <string name="layout_discover_location_in_sidebar_desc">Descubrir obtiene su propio elemento en la barra lateral.</string>
     <string name="layout_poster_labels">Mostrar etiquetas de póster</string>
     <string name="layout_poster_labels_sub">Muestra títulos bajo pósters en filas, cuadrícula y ver todo.</string>
     <string name="layout_addon_name">Mostrar nombre del complemento</string>
@@ -2228,7 +2220,6 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="nav_library">Biblioteca</string>
     <string name="nav_settings">Ajustes</string>
     <string name="action_select">Seleccionar</string>
-    <string name="settings_rounded_ui">Interfaz redondeada</string>
 
     <string name="update_waiting_for_stable">Recibirás la próxima versión estable cuando esté disponible</string>
     <string name="update_download_complete">Descarga completada. Listo para instalar.</string>

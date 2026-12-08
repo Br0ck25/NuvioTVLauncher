@@ -1035,14 +1035,6 @@
     <string name="layout_classic_focus_gradient_sub">A borító színeinek elmosása a Klasszikus kezdőlap jobb oldalára.</string>
     <string name="layout_show_hero">Kiemelt rész megjelenítése</string>
     <string name="layout_show_hero_sub">Kiemelt galéria (carousel) megjelenítése a kezdőlap tetején.</string>
-    <string name="layout_show_discover">Felfedezés megjelenítése/elrejtése</string>
-    <string name="layout_show_discover_sub">Felfedezés szekció hozzáadása a böngészéshez.</string>
-    <string name="layout_discover_location_action">Felfedezés helye</string>
-    <string name="layout_discover_location_dialog_title">Felfedezés helye</string>
-    <string name="layout_discover_location_in_search">Megjelenítés a keresésben</string>
-    <string name="layout_discover_location_in_search_desc">A Felfedezés a Keresés lapon jelenik meg.</string>
-    <string name="layout_discover_location_in_sidebar">Megjelenítés az oldalsó panelen</string>
-    <string name="layout_discover_location_in_sidebar_desc">A Felfedezés saját elemet kap az oldalsó panelen.</string>
     <string name="layout_poster_labels">Poszter feliratok megjelenítése</string>
     <string name="layout_poster_labels_sub">Címek megjelenítése a poszterek alatt a sorokban, a rácsban és az Összes megtekintése nézetben.</string>
     <string name="layout_addon_name">Kiegészítő nevének megjelenítése</string>
@@ -2307,7 +2299,6 @@
     <string name="nav_library">Könyvtár</string>
     <string name="nav_settings">Beállítások</string>
     <string name="action_select">Kiválasztás</string>
-    <string name="settings_rounded_ui">Lekerekített felület</string>
 
     <string name="update_waiting_for_stable">Amint megjelenik a következő stabil kiadás, megkapod</string>
     <string name="update_download_complete">A letöltés befejeződött. Telepítésre kész.</string>

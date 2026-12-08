@@ -116,7 +116,6 @@ internal fun ColorSelectionDialog(
     title: String,
     colors: List<Color>,
     selectedColor: Color,
-    showTransparentOption: Boolean = false,
     onColorSelected: (Color) -> Unit,
     onDismiss: () -> Unit
 ) {

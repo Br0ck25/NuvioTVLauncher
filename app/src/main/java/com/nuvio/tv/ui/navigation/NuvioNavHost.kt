@@ -2456,9 +2456,7 @@ private fun PlaybackNavHost(
         }
 
         composable(Screen.LiveTvSettings.route) {
-            com.nuvio.tv.ui.screens.settings.LiveTvSettingsScreen(
-                onBack = { navController.popBackStack() }
-            )
+            com.nuvio.tv.ui.screens.settings.LiveTvSettingsScreen()
         }
 
         rootComposable(Screen.Settings.route) {

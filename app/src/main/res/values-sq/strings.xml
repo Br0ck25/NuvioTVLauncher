@@ -808,14 +808,6 @@
     <string name="layout_classic_focus_gradient_sub">Përziej ngjyrat e grafikës në anën e djathtë të faqes kryesore Klasike.</string>
     <string name="layout_show_hero">Shfaq seksionin hero</string>
     <string name="layout_show_hero_sub">Shfaq karuselin hero në krye të faqes kryesore.</string>
-    <string name="layout_show_discover">Shfaq/Fshih Zbulo</string>
-    <string name="layout_show_discover_sub">Shton një seksion Zbulo për shfletim.</string>
-    <string name="layout_discover_location_action">Vendndodhja e Zbulo</string>
-    <string name="layout_discover_location_dialog_title">Vendndodhja e Zbulo</string>
-    <string name="layout_discover_location_in_search">Shfaq në Kërkim</string>
-    <string name="layout_discover_location_in_search_desc">Zbulo shfaqet brenda skedës Kërkim.</string>
-    <string name="layout_discover_location_in_sidebar">Shfaq në panelin anësor</string>
-    <string name="layout_discover_location_in_sidebar_desc">Zbulo merr artikullin e vet në panelin anësor.</string>
     <string name="layout_poster_labels">Shfaq etiketat e posterëve</string>
     <string name="layout_poster_labels_sub">Shfaq titujt nën posterë në rreshta, rrjetë dhe shfaq-të-gjitha.</string>
     <string name="layout_addon_name">Shfaq emrin e shtesës</string>
@@ -1817,7 +1809,6 @@
     <string name="nav_library">Biblioteka</string>
     <string name="nav_settings">Cilësimet</string>
     <string name="action_select">Zgjidh</string>
-    <string name="settings_rounded_ui">Ndërfaqe e rrumbullakosur</string>
     <string name="update_download_complete">Shkarkimi përfundoi. Gati për instalim.</string>
     <string name="update_close">Mbyll</string>
     <string name="update_open_settings">Hap Cilësimet</string>

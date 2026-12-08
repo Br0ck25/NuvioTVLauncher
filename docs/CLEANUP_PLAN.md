@@ -168,7 +168,10 @@ that made unused, build, test, tick.
       strings), 14 properties, 12 parameters, and a stream probe cache that was read but never written. R8's
       list names nothing else. 17 redundant null checks and conversions the compiler flags. Left: the 17
       `@OptIn(UnstableApi::class)` the compiler calls no-ops (lint still reads them) and 16 deprecated calls.
-- [ ] `ui/screens/settings` (43k, 119)
+- [x] `ui/screens/settings` (43k, 119): an old Discover-location row and dialog (9 strings), a brand panel,
+      `SettingsStandaloneScaffold`'s title and subtitle (it never showed them; 8 callers passed them), a duplicate
+      buffer-limit helper, trailer setters and a Torbox wrapper nothing calls, 4 injected stores, 3 locals. 7
+      redundant null checks. Left: `onWeTrakrOpened` (see the WeTrakr item below).
 - [ ] `music` and `music/bitchord` (40k, 103)
 - [ ] `livetv/sports` (28k, 71)
 - [ ] `ui/screens/home` (23k, 53)
@@ -371,6 +374,10 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       Gradle switch, the two Usenet tests in `app/src/androidTest` (they use card classes that don't exist) and
       the 384 Usenet strings and 4 plurals.
 
+- [ ] WeTrakr sign-in: `ExtraTrackersViewModel.onWeTrakrOpened` is the only caller of
+      `WeTrakrAccount.resumePolling`, and nothing calls it, so a pending sign-in may not resume polling when
+      the screen is reopened. Wire it to the screen opening, or remove both.
+
 - [ ] `core/curio`: `CurioStore.markPrompted`, `isPromptDue`, `react`'s `promptKey` and the stored `prompted`
       list have no caller (the deleted "How was it?" card never called them either). The list is saved and
       synced, so remove it with care.
@@ -387,7 +394,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | `ui/screens/player`: redundant null checks; item ticked | this commit |
+| 2026-12-08 | 4 | `ui/screens/settings` pass | this commit |
+| 2026-12-08 | 4 | `ui/screens/player`: redundant null checks; item ticked | `af8c8e3` |
 | 2026-12-08 | 4 | `ui/screens/player`: unused code removed (detekt, R8 hints) | `3ba24cc` |
 | 2026-12-08 | 4 | 702 `Fork:` and `Launcher:` comment markers removed | `74adf3b` |
 | 2026-12-08 | 4 | detekt run; 805 unused imports removed | `09e1145` |

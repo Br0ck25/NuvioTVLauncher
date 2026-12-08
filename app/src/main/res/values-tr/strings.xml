@@ -1047,14 +1047,6 @@
     <string name="layout_classic_focus_gradient_sub">Klasik anasayfanın sağ tarafında kapak renklerini harmanlar.</string>
     <string name="layout_show_hero">Ana Alanı (Hero) Göster</string>
     <string name="layout_show_hero_sub">Ana sayfanın üstünde dikkat çeken içerikleri göster.</string>
-    <string name="layout_show_discover">Aramada Keşfeti Göster</string>
-    <string name="layout_show_discover_sub">Arama boşken gezinme bölümünü göster.</string>
-    <string name="layout_discover_location_action">Keşif Konumu</string>
-    <string name="layout_discover_location_dialog_title">Keşif Konumu</string>
-    <string name="layout_discover_location_in_search">Arama\'da göster</string>
-    <string name="layout_discover_location_in_search_desc">Keşif, Arama sekmesinin içinde görünür.</string>
-    <string name="layout_discover_location_in_sidebar">Yan panelde göster</string>
-    <string name="layout_discover_location_in_sidebar_desc">Keşif, yan panelde kendi öğesi olarak görünür.</string>
     <string name="layout_poster_labels">Poster Etiketlerini Göster</string>
     <string name="layout_poster_labels_sub">Satırlardaki, ızgaradaki ve tümünü gör listesindeki başlıkları posterlerin altında göster.</string>
     <string name="layout_addon_name">Eklenti Adını Göster</string>
@@ -2303,7 +2295,6 @@
     <string name="nav_library">Kütüphanem</string>
     <string name="nav_settings">Ayarlar</string>
     <string name="action_select">Seç</string>
-    <string name="settings_rounded_ui">Yuvarlak Arayüz</string>
 
     <string name="update_waiting_for_stable">Sonraki kararlı sürüm yayınlandığında alacaksınız</string>
     <string name="update_download_complete">İndirme tamamlandı. Kurulum için hazır.</string>

@@ -679,14 +679,6 @@
     <string name="layout_classic_focus_gradient_sub">Zlij barve naslovnice v desno stran klasičnega začetnega zaslona.</string>
     <string name="layout_show_hero">Prikaži glavni razdelek</string>
     <string name="layout_show_hero_sub">Prikaži glavni vrtiljak na vrhu začetnega zaslona.</string>
-    <string name="layout_show_discover">Prikaži/skrij Odkrivanje</string>
-    <string name="layout_show_discover_sub">Doda razdelek Odkrivanje za brskanje.</string>
-    <string name="layout_discover_location_action">Mesto Odkrivanja</string>
-    <string name="layout_discover_location_dialog_title">Mesto Odkrivanja</string>
-    <string name="layout_discover_location_in_search">Prikaži v Iskanju</string>
-    <string name="layout_discover_location_in_search_desc">Odkrivanje se prikaže znotraj zavihka Iskanje.</string>
-    <string name="layout_discover_location_in_sidebar">Prikaži v stranski plošči</string>
-    <string name="layout_discover_location_in_sidebar_desc">Odkrivanje dobi svoj element v stranski plošči.</string>
     <string name="layout_poster_labels">Prikaži oznake plakatov</string>
     <string name="layout_poster_labels_sub">Prikaži naslove pod plakati v vrsticah, mreži in pogledu za prikaz vseh.</string>
     <string name="layout_addon_name">Prikaži ime dodatka</string>
@@ -1370,7 +1362,6 @@
     <string name="nav_library">Knjižnica</string>										 
 	<string name="nav_settings">Nastavitve</string>
 	<string name="action_select">Izberi</string>											
-	<string name="settings_rounded_ui">Zaobljen vmesnik</string>													  
     <string name="update_download_complete">Prenos je končan. Pripravljeno na namestitev.</string>
     <string name="update_close">Zapri</string>
     <string name="update_open_settings">Odpri nastavitve</string>

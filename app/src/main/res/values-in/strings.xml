@@ -721,14 +721,6 @@
     <string name="layout_classic_focus_gradient_sub">Padukan warna gambar visual ke sisi kanan beranda Klasik.</string>
     <string name="layout_show_hero">Tampilkan Bagian Hero</string>
     <string name="layout_show_hero_sub">Tampilkan carousel hero di bagian atas beranda.</string>
-    <string name="layout_show_discover">Tampilkan/Sembunyikan Penemuan`</string>
-    <string name="layout_show_discover_sub">Menambahkan bagian Penemuan untuk penelusuran.</string>
-    <string name="layout_discover_location_action">Lokasi Penemuan</string>
-    <string name="layout_discover_location_dialog_title">Lokasi Penemuan</string>
-    <string name="layout_discover_location_in_search">Tampilkan di Pencarian</string>
-    <string name="layout_discover_location_in_search_desc">Penemuan muncul di dalam tab Pencarian.</string>
-    <string name="layout_discover_location_in_sidebar">Tampilkan di Panel Sisi</string>
-    <string name="layout_discover_location_in_sidebar_desc">Penemuan mendapat item tersendiri di panel sisi.</string>
     <string name="layout_poster_labels">Tampilkan Label Poster</string>
     <string name="layout_poster_labels_sub">Tampilkan judul di bawah poster di baris, grid, dan lihat-semua.</string>
     <string name="layout_addon_name">Tampilkan Nama Addon</string>
@@ -1582,7 +1574,6 @@
     <string name="nav_library">Pustaka</string>
     <string name="nav_settings">Pengaturan</string>
     <string name="action_select">Pilih</string>
-    <string name="settings_rounded_ui">UI Membulat</string>
 
     <string name="update_download_complete">Unduhan selesai. Siap dipasang.</string>
     <string name="update_close">Tutup</string>

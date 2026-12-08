@@ -127,8 +127,8 @@ fun VpnSettingsContent(initialFocusRequester: FocusRequester? = null) {
     DisposableEffect(context) {
         val window = context.vpnActivity()?.window
         val added = window != null && (window.attributes.flags and WindowManager.LayoutParams.FLAG_SECURE) == 0
-        if (added) window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
-        onDispose { if (added) window?.clearFlags(WindowManager.LayoutParams.FLAG_SECURE) }
+        if (added) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        onDispose { if (added) window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE) }
     }
     LaunchedEffect(controller) {
         while (true) {
@@ -218,7 +218,7 @@ fun VpnSettingsContent(initialFocusRequester: FocusRequester? = null) {
                     if (notice != null) {
                         SettingsNote(
                             text = notice,
-                            tone = if (current?.noticeIsError == true) SettingsNoteTone.Danger else SettingsNoteTone.Info
+                            tone = if (current.noticeIsError) SettingsNoteTone.Danger else SettingsNoteTone.Info
                         )
                     }
                     if (pickerMissing) {

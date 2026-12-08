@@ -369,8 +369,6 @@
     <string name="layout_modern_sidebar_blur_sub">मॉडर्न साइडबार सतहों के लिए ब्लर प्रभाव टॉगल करें।</string>
     <string name="layout_show_hero">हीरो सेक्शन दिखाएँ</string>
     <string name="layout_show_hero_sub">होम के शीर्ष पर हीरो कैरोसेल दिखाएँ।</string>
-    <string name="layout_show_discover">सर्च में डिस्कवर दिखाएँ</string>
-    <string name="layout_show_discover_sub">जब सर्च खाली हो तो ब्राउज़ सेक्शन दिखाएँ।</string>
     <string name="layout_poster_labels">पोस्टर लेबल दिखाएँ</string>
     <string name="layout_poster_labels_sub">रो, ग्रिड और see-all में पोस्टर के नीचे टाइटल दिखाएँ।</string>
     <string name="layout_addon_name">ऐडऑन नाम दिखाएँ</string>
@@ -869,7 +867,6 @@
     <string name="nav_search">खोज</string>
     <string name="nav_library">लाइब्रेरी</string>
     <string name="nav_settings">सेटिंग्स</string>
-    <string name="settings_rounded_ui">राउंडेड UI</string>
 
     <string name="update_close">बंद करें</string>
     <string name="update_open_settings">सेटिंग्स खोलें</string>

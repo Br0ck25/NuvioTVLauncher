@@ -880,14 +880,6 @@
 <string name="layout_classic_focus_gradient_sub">Sfuma i colori della locandina sul lato destro della Home Classica.</string>
 <string name="layout_show_hero">Mostra sezione Hero</string>
 <string name="layout_show_hero_sub">Visualizza il carosello hero nella parte superiore della home.</string>
-<string name="layout_show_discover">Mostra Scopri nella ricerca</string>
-<string name="layout_show_discover_sub">Mostra la sezione sfoglia quando la ricerca è vuota.</string>
-<string name="layout_discover_location_action">Posizione di Discover</string>
-<string name="layout_discover_location_dialog_title">Posizione di Discover</string>
-<string name="layout_discover_location_in_search">Mostra in Cerca</string>
-<string name="layout_discover_location_in_search_desc">Discover appare all\'interno della scheda Cerca.</string>
-<string name="layout_discover_location_in_sidebar">Mostra nel pannello laterale</string>
-<string name="layout_discover_location_in_sidebar_desc">Discover avrà la sua voce dedicata nel pannello laterale.</string>
 <string name="layout_poster_labels">Mostra etichette locandine</string>
 <string name="layout_poster_labels_sub">Mostra i titoli sotto le locandine nelle righe, nella griglia e in \"vedi tutto\".</string>
 <string name="layout_addon_name">Mostra nome addon</string>
@@ -1994,7 +1986,6 @@
 <string name="nav_library">Libreria</string>
 <string name="nav_settings">Impostazioni</string>
 <string name="action_select">Seleziona</string>
-<string name="settings_rounded_ui">Interfaccia arrotondata</string>
 
 <string name="update_waiting_for_stable">Riceverai la prossima versione stabile non appena sarà disponibile</string>
 <string name="update_download_complete">Download completato. Pronto per l\'installazione.</string>

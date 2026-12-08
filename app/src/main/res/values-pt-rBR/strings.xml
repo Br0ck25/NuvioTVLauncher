@@ -996,14 +996,6 @@
     <string name="layout_classic_focus_gradient_sub">Mescla cores da arte na lateral do Visual Clássico</string>
     <string name="layout_show_hero">Mostrar Destaque</string>
     <string name="layout_show_hero_sub">Exiba o banner de destaque no topo da Tela inicial.</string>
-    <string name="layout_show_discover">Mostrar/Ocultar Descobrir</string>
-    <string name="layout_show_discover_sub">Adiciona seção Descobrir para navegação</string>
-    <string name="layout_discover_location_action">Local do Descobrir</string>
-    <string name="layout_discover_location_dialog_title">Local do Descobrir</string>
-    <string name="layout_discover_location_in_search">Mostrar na Busca</string>
-    <string name="layout_discover_location_in_search_desc">Descobrir aparece dentro da aba Busca</string>
-    <string name="layout_discover_location_in_sidebar">Mostrar no Painel Lateral</string>
-    <string name="layout_discover_location_in_sidebar_desc">Descobrir terá item próprio no painel lateral</string>
     <string name="layout_poster_labels">Títulos nos pôsteres</string>
     <string name="layout_poster_labels_sub">Exiba os títulos abaixo das imagens e grades.</string>
     <string name="layout_addon_name">Nome do addon</string>
@@ -2231,7 +2223,6 @@
     <string name="nav_library">Biblioteca</string>
     <string name="nav_settings">Ajustes</string>
     <string name="action_select">Selecionar</string>
-    <string name="settings_rounded_ui">Interface Arredondada</string>
 
     <string name="update_waiting_for_stable">Você vai receber a próxima versão estável assim que estiver disponível</string>
     <string name="update_download_complete">Download concluído. Pronto para instalar.</string>

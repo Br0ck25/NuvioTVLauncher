@@ -102,8 +102,6 @@ import java.util.Date
 private val Context.settingsLocale: java.util.Locale
     get() = resources.configuration.locales[0]
 
-private val LIVE_TV_TITLE = R.string.iptv_settings_live_tv
-private val LIVE_TV_SUBTITLE = R.string.iptv_settings_playlists_tv_guide_and_channel_options
 
 /**
  * Live TV settings are one place in Settings with a row of tabs across the top of it (Setup,
@@ -175,11 +173,9 @@ private val LocalLiveFlat = androidx.compose.runtime.compositionLocalOf { false 
 /** Standalone version, opened from the guide's long-press menu. */
 @Composable
 fun LiveTvSettingsScreen(
-    onBack: () -> Unit = {},
     viewModel: LiveTvSettingsViewModel = hiltViewModel()
 ) {
-    val context = LocalContext.current
-    SettingsStandaloneScaffold(title = context.getString(LIVE_TV_TITLE), subtitle = context.getString(LIVE_TV_SUBTITLE)) {
+    SettingsStandaloneScaffold {
         LiveTvSettingsContent(viewModel = viewModel, page = LiveTvPage.ALL)
     }
 }
@@ -345,13 +341,6 @@ private fun hoursLabel(context: Context, h: Int): String = when {
 
 /** Typed into the channel name editor, this turns the hidden developer tools on or off. */
 private const val DEVELOPER_WORD = "#nuviodev"
-
-private fun openOnLabel(context: Context, page: String): String = when (page) {
-    "LIVE_TV" -> context.getString(R.string.iptv_settings_live_tv)
-    "ON_DEMAND" -> context.getString(R.string.iptv_settings_on_demand)
-    "SPORTS" -> context.getString(R.string.iptv_settings_sports)
-    else -> context.getString(R.string.nav_home)
-}
 
 private fun sourceStatus(context: Context, enabled: Boolean, updated: Long, error: String?, count: String): String {
     if (!enabled) return context.getString(R.string.iptv_settings_disabled)
@@ -605,7 +594,7 @@ internal fun LiveTvSettingsContent(
                             } + (account?.let { expiryLabel(context, it) }?.let { context.getString(R.string.iptv_settings_expires_1_s, it) } ?: ""),
                             value = when {
                                 !pl.enabled -> context.getString(R.string.playback_afr_off)
-                                expiring && (account?.expiresAtMs ?: 0L) <= System.currentTimeMillis() -> context.getString(R.string.iptv_settings_expired)
+                                expiring && account.expiresAtMs <= System.currentTimeMillis() -> context.getString(R.string.iptv_settings_expired)
                                 expiring -> context.getString(R.string.iptv_settings_expires_soon)
                                 else -> context.getString(R.string.iptv_settings_on)
                             },
@@ -3346,7 +3335,7 @@ private fun StalkerSourceDialog(
         validate = { values ->
             val address = runCatching { java.net.URI(values[1]) }.getOrNull()
             when {
-                address?.scheme?.lowercase() !in listOf("http", "https") || address?.host.isNullOrBlank() || address?.rawUserInfo != null -> context.getString(R.string.iptv_settings_enter_the_full_http_or_https_portal_url)
+                address?.scheme?.lowercase() !in listOf("http", "https") || address?.host.isNullOrBlank() || address.rawUserInfo != null -> context.getString(R.string.iptv_settings_enter_the_full_http_or_https_portal_url)
                 !Regex("^[0-9a-fA-F]{2}([:-][0-9a-fA-F]{2}){5}$").matches(values[2]) -> context.getString(R.string.iptv_settings_enter_the_mac_address_supplied_by_your_provider)
                 else -> null
             }

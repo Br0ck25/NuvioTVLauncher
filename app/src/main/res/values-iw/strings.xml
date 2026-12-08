@@ -1041,14 +1041,6 @@
     <string name="layout_classic_focus_gradient_sub">שילוב צבעי התמונה בצד הימני של דף הבית הקלאסי.</string>
     <string name="layout_show_hero">הצגת הבאנר הראשי</string>
     <string name="layout_show_hero_sub">הצגת קרוסלת הבאנר הראשי בראש הבית.</string>
-    <string name="layout_show_discover">הצגת כפתור \"גילוי\"</string>
-    <string name="layout_show_discover_sub">הצגת אזור גילוי למציאת סרטים וסדרות.</string>
-    <string name="layout_discover_location_action">מיקום \"גילוי\"</string>
-    <string name="layout_discover_location_dialog_title">מיקום \"גילוי\"</string>
-    <string name="layout_discover_location_in_search">הצגת כפתור בחיפוש</string>
-    <string name="layout_discover_location_in_search_desc">כפתור הגילוי יופיע במסך החיפוש.</string>
-    <string name="layout_discover_location_in_sidebar">הצגה בסרגל הצד</string>
-    <string name="layout_discover_location_in_sidebar_desc">כפתור הגילוי יופיע בסרגל בצד הימני.</string>
     <string name="layout_poster_labels">הצגת תוויות פוסטרים</string>
     <string name="layout_poster_labels_sub">הצגת כותרות מתחת לפוסטרים בשורות.</string>
     <string name="layout_addon_name">הצגת שם תוסף</string>
@@ -2320,7 +2312,6 @@
     <string name="nav_library">ספרייה</string>
     <string name="nav_settings">הגדרות</string>
     <string name="action_select">בחירה</string>
-    <string name="settings_rounded_ui">ממשק מעוגל</string>
 
     <string name="update_waiting_for_stable">הגרסה היציבה הבאה תתקבל כשתהיה זמינה</string>
     <string name="update_download_complete">ההורדה הושלמה. מוכן להתקנה.</string>

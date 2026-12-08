@@ -975,14 +975,6 @@
     <string name="layout_classic_focus_gradient_sub">Смесване на цветовете на графичните елементи в дясната част на класическия начален екран.</string>
     <string name="layout_show_hero">Показване на секцията „Герой“</string>
     <string name="layout_show_hero_sub">Показване на карусела с герои в горната част на началната страница.</string>
-    <string name="layout_show_discover">Показване/Скриване на Discover</string>
-    <string name="layout_show_discover_sub">Добавя секция „Открийте“ за сърфиране.</string>
-    <string name="layout_discover_location_action">Откриване на местоположение</string>
-    <string name="layout_discover_location_dialog_title">Откриване на местоположение</string>
-    <string name="layout_discover_location_in_search">Показване в търсенето</string>
-    <string name="layout_discover_location_in_search_desc">Discover се показва в раздела „Търсене“.</string>
-    <string name="layout_discover_location_in_sidebar">Показване в страничния панел</string>
-    <string name="layout_discover_location_in_sidebar_desc">Discover получава собствен елемент в страничния панел.</string>
     <string name="layout_poster_labels">Показване на етикетите на плакатите</string>
     <string name="layout_poster_labels_sub">Показване на заглавията под авторите в редове, мрежа и „виж всички“.</string>
     <string name="layout_addon_name">Показване на името на добавката</string>
@@ -2204,7 +2196,6 @@
     <string name="nav_library">Библиотека</string>
     <string name="nav_settings">Настройки</string>
     <string name="action_select">Избери</string>
-    <string name="settings_rounded_ui">Заоблен потребителски интерфейс</string>
     
     <string name="update_waiting_for_stable">Ще получите следващата стабилна версия, когато стане достъпна</string>
     <string name="update_download_complete">Изтеглянето е завършено. Готово за инсталиране.</string>

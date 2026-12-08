@@ -917,14 +917,6 @@
     <string name="layout_classic_focus_gradient_sub">將美術圖顏色混合到經典首頁的右側。</string>
     <string name="layout_show_hero">顯示焦點區塊</string>
     <string name="layout_show_hero_sub">在首頁頂部顯示焦點區塊輪播。</string>
-    <string name="layout_show_discover">顯示/隱藏探索</string>
-    <string name="layout_show_discover_sub">新增探索區塊以便瀏覽。</string>
-    <string name="layout_discover_location_action">探索位置</string>
-    <string name="layout_discover_location_dialog_title">探索位置</string>
-    <string name="layout_discover_location_in_search">在搜尋中顯示</string>
-    <string name="layout_discover_location_in_search_desc">探索顯示在搜尋標籤內。</string>
-    <string name="layout_discover_location_in_sidebar">在側邊面板顯示</string>
-    <string name="layout_discover_location_in_sidebar_desc">探索在側邊面板中有自己的項目。</string>
     <string name="layout_poster_labels">顯示海報標籤</string>
     <string name="layout_poster_labels_sub">在列、網格和「查看全部」中的海報下方顯示標題。</string>
     <string name="layout_addon_name">顯示擴充套件名稱</string>
@@ -2082,7 +2074,6 @@
     <string name="nav_library">媒體庫</string>
     <string name="nav_settings">設定</string>
     <string name="action_select">選擇</string>
-    <string name="settings_rounded_ui">圓角 UI</string>
 
     <string name="update_waiting_for_stable">下一個穩定版本發布時您將收到通知</string>
     <string name="update_download_complete">下載完成。準備安裝。</string>

@@ -24,8 +24,6 @@ import com.nuvio.tv.data.local.AudioOutputChannels
 import com.nuvio.tv.data.local.AutoSkipSegmentType
 import com.nuvio.tv.data.local.MpvHardwareDecodeMode
 import com.nuvio.tv.data.local.SubtitleOrganizationMode
-import com.nuvio.tv.data.local.TrailerSettings
-import com.nuvio.tv.data.local.TrailerSettingsDataStore
 import com.nuvio.tv.core.torrent.TorrentCacheClearResult
 import com.nuvio.tv.core.torrent.TorrentCacheSize
 import com.nuvio.tv.core.torrent.TorrentCacheState
@@ -49,7 +47,6 @@ import javax.inject.Inject
 class PlaybackSettingsViewModel @Inject constructor(
     private val playerSettingsDataStore: PlayerSettingsDataStore,
     private val deviceLocalPlayerPreferences: DeviceLocalPlayerPreferences,
-    private val trailerSettingsDataStore: TrailerSettingsDataStore,
     private val addonRepository: AddonRepository,
     private val pluginManager: PluginManager,
     private val torrentSettings: TorrentSettings,
@@ -59,7 +56,6 @@ class PlaybackSettingsViewModel @Inject constructor(
     val playerSettings: Flow<PlayerSettings> = playerSettingsDataStore.playerSettings
     val transparentLetterbox: Flow<Boolean> = deviceLocalPlayerPreferences.transparentLetterbox
     val releaseDecoderOnBackground: Flow<Boolean> = deviceLocalPlayerPreferences.releaseDecoderOnBackground
-    val trailerSettings: Flow<TrailerSettings> = trailerSettingsDataStore.settings
     val torrentSettingsFlow: Flow<TorrentSettingsData> = torrentSettings.settings
     val torrentCacheState: StateFlow<TorrentCacheState> = torrentService.cacheState
     val torrentState: StateFlow<TorrentState> = torrentService.state
@@ -112,14 +108,6 @@ class PlaybackSettingsViewModel @Inject constructor(
 
     suspend fun setExternalPlayerSendSkipSegments(enabled: Boolean) {
         playerSettingsDataStore.setExternalPlayerSendSkipSegments(enabled)
-    }
-
-    suspend fun setTrailerEnabled(enabled: Boolean) {
-        trailerSettingsDataStore.setEnabled(enabled)
-    }
-
-    suspend fun setTrailerDelaySeconds(seconds: Int) {
-        trailerSettingsDataStore.setDelaySeconds(seconds)
     }
 
     // Audio settings

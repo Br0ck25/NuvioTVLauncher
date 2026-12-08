@@ -1036,14 +1036,6 @@
     <string name="layout_classic_focus_gradient_sub">Misturar as cores do grafismo no lado direito do início clássico.</string>
     <string name="layout_show_hero">Mostrar secção de destaque</string>
     <string name="layout_show_hero_sub">Apresentar o carrossel de destaque no topo do início.</string>
-    <string name="layout_show_discover">Mostrar/ocultar Descobrir</string>
-    <string name="layout_show_discover_sub">Adiciona uma secção Descobrir para explorar conteúdos.</string>
-    <string name="layout_discover_location_action">Localização de Descobrir</string>
-    <string name="layout_discover_location_dialog_title">Localização de Descobrir</string>
-    <string name="layout_discover_location_in_search">Mostrar na Pesquisa</string>
-    <string name="layout_discover_location_in_search_desc">Descobrir aparece dentro do separador Pesquisa.</string>
-    <string name="layout_discover_location_in_sidebar">Mostrar no painel lateral</string>
-    <string name="layout_discover_location_in_sidebar_desc">Descobrir tem o seu próprio item no painel lateral.</string>
     <string name="layout_poster_labels">Mostrar títulos nos cartazes</string>
     <string name="layout_poster_labels_sub">Mostrar títulos por baixo dos cartazes nas filas, grelha e em Ver tudo.</string>
     <string name="layout_addon_name">Mostrar nome da extensão</string>
@@ -2314,7 +2306,6 @@
     <string name="nav_library">Biblioteca</string>
     <string name="nav_settings">Definições</string>
     <string name="action_select">Selecionar</string>
-    <string name="settings_rounded_ui">IU arredondada</string>
 
     <string name="update_waiting_for_stable">Receberás a próxima versão estável assim que estiver disponível</string>
     <string name="update_download_complete">Transferência concluída. Pronto a instalar.</string>

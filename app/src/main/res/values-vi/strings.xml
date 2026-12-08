@@ -1037,14 +1037,6 @@
     <string name="layout_classic_focus_gradient_sub">Hoà trộn màu ảnh hiển thị vào phần bên phải của Trang chủ Cổ điển.</string>
     <string name="layout_show_hero">Hiển thị Khu vực Nổi bật</string>
     <string name="layout_show_hero_sub">Hiển thị Khu vực Nổi bật dạng vòng quay ở đầu Trang chủ.</string>
-    <string name="layout_show_discover">Hiển thị/ẩn mục Khám phá</string>
-    <string name="layout_show_discover_sub">Thêm mục Khám phá để duyệt nội dung.</string>
-    <string name="layout_discover_location_action">Vị trí Khám phá</string>
-    <string name="layout_discover_location_dialog_title">Vị trí Khám phá</string>
-    <string name="layout_discover_location_in_search">Hiển thị trong Tìm kiếm</string>
-    <string name="layout_discover_location_in_search_desc">Hiển thị mục Khám phá trong thẻ Tìm kiếm.</string>
-    <string name="layout_discover_location_in_sidebar">Hiển thị trong Bảng bên</string>
-    <string name="layout_discover_location_in_sidebar_desc">Khám phá có mục riêng trong bảng bên.</string>
     <string name="layout_poster_labels">Hiển thị nhãn Poster</string>
     <string name="layout_poster_labels_sub">Hiển thị tiêu đề bên dưới poster trong hàng, lưới và xem tất cả.</string>
     <string name="layout_addon_name">Hiển thị tên tiện ích</string>
@@ -2315,7 +2307,6 @@
     <string name="nav_library">Thư viện</string>
     <string name="nav_settings">Cài đặt</string>
     <string name="action_select">Chọn</string>
-    <string name="settings_rounded_ui">Giao diện bo góc</string>
 
     <string name="update_waiting_for_stable">Bạn sẽ nhận bản phát hành ổn định tiếp theo khi có sẵn</string>
     <string name="update_download_complete">Tải xuống hoàn tất. Sẵn sàng cài đặt.</string>

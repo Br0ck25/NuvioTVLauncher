@@ -998,14 +998,6 @@
     <string name="layout_classic_focus_gradient_sub">Mezcla los colores del contenido en el lado derecho del inicio clásico.</string>
     <string name="layout_show_hero">Mostrar Sección Destacada</string>
     <string name="layout_show_hero_sub">Mostrar el carrusel destacado en la parte superior del inicio.</string>
-    <string name="layout_show_discover">Mostrar/Ocultar Descubrir</string>
-    <string name="layout_show_discover_sub">Agrega una sección Descubrir para explorar contenido.</string>
-    <string name="layout_discover_location_action">Ubicación de Descubrir</string>
-    <string name="layout_discover_location_dialog_title">Ubicación de Descubrir</string>
-    <string name="layout_discover_location_in_search">Mostrar en Búsqueda</string>
-    <string name="layout_discover_location_in_search_desc">Descubrir aparece dentro de la pestaña de Búsqueda.</string>
-    <string name="layout_discover_location_in_sidebar">Mostrar en el panel lateral</string>
-    <string name="layout_discover_location_in_sidebar_desc">Descubrir obtiene su propio elemento en el panel lateral.</string>
     <string name="layout_poster_labels">Mostrar Etiquetas de Pósteres</string>
     <string name="layout_poster_labels_sub">Mostrar los títulos debajo de los pósteres en filas, cuadrículas y en "ver todo".</string>
     <string name="layout_addon_name">Mostrar Nombre del Addon</string>
@@ -2235,7 +2227,6 @@
     <string name="nav_library">Biblioteca</string>
     <string name="nav_settings">Configuración</string>
     <string name="action_select">Seleccionar</string>
-    <string name="settings_rounded_ui">Interfaz redondeada</string>
 
     <string name="update_waiting_for_stable">Recibirás la próxima versión estable cuando esté disponible</string>
     <string name="update_download_complete">Descarga completa. Listo para instalar.</string>

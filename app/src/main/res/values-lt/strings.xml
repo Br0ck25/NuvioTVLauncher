@@ -360,8 +360,6 @@
     <string name="layout_modern_sidebar_blur_sub">Perjungti suliejimo efektą modernios šoninės juostos paviršiams.</string>
     <string name="layout_show_hero">Rodyti pagrindinę (hero) dalį</string>
     <string name="layout_show_hero_sub">Rodyti pagrindinius elementus pradinio ekrano viršuje.</string>
-    <string name="layout_show_discover">Rodyti arba slėpti „Atrasti“</string>
-    <string name="layout_show_discover_sub">Pridėti naršymui skirtą „Atrasti“ skiltį.</string>
     <string name="layout_poster_labels">Rodyti plakatų etiketes</string>
     <string name="layout_poster_labels_sub">Rodyti pavadinimus po plakatais eilutėse, tinklelyje ir „Rodyti viską“.</string>
     <string name="layout_addon_name">Rodyti priedo pavadinimą</string>
@@ -864,7 +862,6 @@
     <string name="nav_search">Paieška</string>
     <string name="nav_library">Biblioteka</string>
     <string name="nav_settings">Nustatymai</string>
-    <string name="settings_rounded_ui">Suapvalinta sąsaja</string>
 
     <string name="update_close">Uždaryti</string>
     <string name="update_open_settings">Atidaryti nustatymus</string>
@@ -1510,12 +1507,6 @@
     <string name="layout_fullscreen_hero_backdrop_sub">Išplėsti pagrindinį foną per visą ekraną.</string>
     <string name="layout_classic_focus_gradient">Pasirinkto elemento gradientas</string>
     <string name="layout_classic_focus_gradient_sub">Sulieti vaizdo spalvas su dešine klasikinio pradinio ekrano puse.</string>
-    <string name="layout_discover_location_action">„Atrasti“ vieta</string>
-    <string name="layout_discover_location_dialog_title">„Atrasti“ vieta</string>
-    <string name="layout_discover_location_in_search">Rodyti paieškoje</string>
-    <string name="layout_discover_location_in_search_desc">„Atrasti“ rodoma paieškos skirtuke.</string>
-    <string name="layout_discover_location_in_sidebar">Rodyti šoninėje juostoje</string>
-    <string name="layout_discover_location_in_sidebar_desc">„Atrasti“ turi atskirą elementą šoninėje juostoje.</string>
     <string name="layout_overall_ratings">Bendri įvertinimai</string>
     <string name="layout_overall_ratings_sub_on">Standartiniai ir TMDB įvertinimai rodomi.</string>
     <string name="layout_overall_ratings_sub_off">Standartiniai ir TMDB įvertinimai paslėpti. Informacijos puslapiuose pirmenybė teikiama MDBList teikėjų nustatymams.</string>

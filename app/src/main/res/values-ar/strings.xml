@@ -824,14 +824,6 @@
     <string name="layout_classic_focus_gradient_sub">دمج ألوان العمل الفني في الجانب الأيمن من الصفحة الرئيسية الكلاسيكية.</string>
     <string name="layout_show_hero">إظهار المحتوى المميز</string>
     <string name="layout_show_hero_sub">عرض شرائح المحتوى المميز أعلى الصفحة الرئيسية.</string>
-    <string name="layout_show_discover">إظهار استكشاف أو إخفاؤه</string>
-    <string name="layout_show_discover_sub">إضافة قسم استكشاف للتصفح.</string>
-    <string name="layout_discover_location_action">مكان استكشاف</string>
-    <string name="layout_discover_location_dialog_title">مكان قسم استكشاف</string>
-    <string name="layout_discover_location_in_search">إظهار في علامة تبويب البحث</string>
-    <string name="layout_discover_location_in_search_desc">يظهر قسم استكشاف داخل علامة تبويب البحث.</string>
-    <string name="layout_discover_location_in_sidebar">إظهار في القائمة الجانبية</string>
-    <string name="layout_discover_location_in_sidebar_desc">يحصل استكشاف على عنصر مستقل في القائمة الجانبية.</string>
     <string name="layout_poster_labels">إظهار عناوين البطاقات</string>
     <string name="layout_poster_labels_sub">إظهار العناوين تحت البطاقات في الصفوف والشبكة وعرض الكل.</string>
     <string name="layout_addon_name">إظهار اسم الإضافة</string>
@@ -1875,7 +1867,6 @@
     <string name="nav_library">المكتبة</string>
     <string name="nav_settings">الإعدادات</string>
     <string name="action_select">اختيار</string>
-    <string name="settings_rounded_ui">واجهة مستديرة</string>
 
     <string name="update_download_complete">اكتمل التنزيل. جاهز للتثبيت.</string>
     <string name="update_close">إغلاق</string>

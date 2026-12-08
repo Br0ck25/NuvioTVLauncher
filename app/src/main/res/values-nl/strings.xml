@@ -982,14 +982,6 @@
     <string name="layout_classic_focus_gradient_sub">Meng de kleuren van de illustratie in de rechterkant van het klassieke startscherm.</string>
     <string name="layout_show_hero">Hero-sectie tonen</string>
     <string name="layout_show_hero_sub">Toon de hero-carrousel bovenaan het startscherm.</string>
-    <string name="layout_show_discover">Ontdekken tonen/verbergen</string>
-    <string name="layout_show_discover_sub">Voegt een gedeelte Ontdekken toe om door inhoud te bladeren.</string>
-    <string name="layout_discover_location_action">Locatie van Ontdekken</string>
-    <string name="layout_discover_location_dialog_title">Locatie van Ontdekken</string>
-    <string name="layout_discover_location_in_search">Tonen in Zoeken</string>
-    <string name="layout_discover_location_in_search_desc">Ontdekken verschijnt binnen het tabblad Zoeken.</string>
-    <string name="layout_discover_location_in_sidebar">Tonen in zijpaneel</string>
-    <string name="layout_discover_location_in_sidebar_desc">Ontdekken krijgt een eigen item in het zijpaneel.</string>
     <string name="layout_poster_labels">Posterlabels tonen</string>
     <string name="layout_poster_labels_sub">Toon titels onder posters in rijen, raster en alles-bekijken.</string>
     <string name="layout_addon_name">Add-onnaam tonen</string>
@@ -2213,7 +2205,6 @@
     <string name="nav_library">Bibliotheek</string>
     <string name="nav_settings">Instellingen</string>
     <string name="action_select">Selecteren</string>
-    <string name="settings_rounded_ui">Afgeronde UI</string>
 
     <string name="update_waiting_for_stable">Je ontvangt de volgende stabiele release zodra die beschikbaar is</string>
     <string name="update_download_complete">Download voltooid. Klaar om te installeren.</string>

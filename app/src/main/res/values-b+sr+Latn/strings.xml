@@ -911,14 +911,6 @@
     <string name="layout_classic_focus_gradient_sub">Stopi boje ilustracije u desnu stranu Klasičnog početnog ekrana.</string>
     <string name="layout_show_hero">Prikaži glavnu sekciju (Hero)</string>
     <string name="layout_show_hero_sub">Prikaži vrtuljak glavne sekcije pri vrhu početnog ekrana.</string>
-    <string name="layout_show_discover">Prikaži/Sakrij Otkrij</string>
-    <string name="layout_show_discover_sub">Dodaje odeljak Otkrij za pregledanje.</string>
-    <string name="layout_discover_location_action">Lokacija za Otkrij</string>
-    <string name="layout_discover_location_dialog_title">Lokacija za Otkrij</string>
-    <string name="layout_discover_location_in_search">Prikaži u Pretrazi</string>
-    <string name="layout_discover_location_in_search_desc">Otkrij se pojavljuje unutar kartice Pretraga.</string>
-    <string name="layout_discover_location_in_sidebar">Prikaži u bočnom panelu</string>
-    <string name="layout_discover_location_in_sidebar_desc">Otkrij dobija sopstvenu stavku u bočnom panelu.</string>
     <string name="layout_poster_labels">Prikaži oznake postera</string>
     <string name="layout_poster_labels_sub">Prikaži naslove ispod postera u redovima, mreži i prikazu "Vidi sve".</string>
     <string name="layout_addon_name">Prikaži ime dodatka</string>
@@ -2028,7 +2020,6 @@
     <string name="nav_library">Biblioteka</string>
     <string name="nav_settings">Podešavanja</string>
     <string name="action_select">Izaberi</string>
-    <string name="settings_rounded_ui">Zaobljeni interfejs</string>
 
     <string name="update_waiting_for_stable">Primićete sledeće stabilno izdanje kada postane dostupno</string>
     <string name="update_download_complete">Preuzimanje je završeno. Spremno za instalaciju.</string>

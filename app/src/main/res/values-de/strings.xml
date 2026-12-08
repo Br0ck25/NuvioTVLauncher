@@ -715,14 +715,6 @@
     <string name="layout_classic_focus_gradient_sub">Blend artwork colors into the right side of Classic home.</string>
     <string name="layout_show_hero">Hero-Bereich anzeigen</string>
     <string name="layout_show_hero_sub">Hero-Karussell oben auf der Startseite anzeigen.</string>
-    <string name="layout_show_discover">Entdecken in der Suche anzeigen</string>
-    <string name="layout_show_discover_sub">Entdecken-Bereich anzeigen, wenn die Suche leer ist.</string>
-    <string name="layout_discover_location_action">Discover Location</string>
-    <string name="layout_discover_location_dialog_title">Discover Location</string>
-    <string name="layout_discover_location_in_search">Show in Search</string>
-    <string name="layout_discover_location_in_search_desc">Discover appears inside the Search tab.</string>
-    <string name="layout_discover_location_in_sidebar">Show in Side Panel</string>
-    <string name="layout_discover_location_in_sidebar_desc">Discover gets its own item in the side panel.</string>
     <string name="layout_poster_labels">Poster-Labels anzeigen</string>
     <string name="layout_poster_labels_sub">Titel unter Postern in Zeilen, Raster und „Alle anzeigen” anzeigen.</string>
     <string name="layout_addon_name">Addon-Name anzeigen</string>
@@ -1455,7 +1447,6 @@
     <string name="nav_library">Bibliothek</string>
     <string name="nav_settings">Optionen</string>
     <string name="action_select">Auswählen</string>
-    <string name="settings_rounded_ui">Abgerundete Benutzeroberfläche</string>
 
     <string name="update_download_complete">Update heruntergeladen. Bereit zum Installieren.</string>
     <string name="update_close">Schließen</string>

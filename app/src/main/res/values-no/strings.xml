@@ -411,8 +411,6 @@
     <string name="layout_fullscreen_hero_backdrop_sub">Utvid heltbakgrunn til å fylle hele skjermen.</string>
     <string name="layout_show_hero">Vis heltseksjonen</string>
     <string name="layout_show_hero_sub">Vis heltkarusell øverst på hjemmet.</string>
-    <string name="layout_show_discover">Vis Discover i søk</string>
-    <string name="layout_show_discover_sub">Vis blareavsnitt når søket er tomt.</string>
     <string name="layout_poster_labels">Vis plakatlabeler</string>
     <string name="layout_poster_labels_sub">Vis titler under plakater i rader, rutenett og se-alle.</string>
     <string name="layout_addon_name">Vis tilleggsavn</string>
@@ -963,7 +961,6 @@
     <string name="nav_search">Søk</string>
     <string name="nav_library">Bibliotek</string>
     <string name="nav_settings">Innstillinger</string>
-    <string name="settings_rounded_ui">Avrundet brukergrensesnitt</string>
 
     <string name="update_download_complete">Nedlasting ferdig. Klar til å installere.</string>
     <string name="update_close">Lukk</string>

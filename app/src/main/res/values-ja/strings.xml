@@ -998,14 +998,6 @@
     <string name="layout_classic_focus_gradient_sub">クラシックホームの右側にアートワークの色をブレンドします。</string>
     <string name="layout_show_hero">ヒーローセクションを表示</string>
     <string name="layout_show_hero_sub">ホームの上部にヒーローカルーセルを表示</string>
-    <string name="layout_show_discover">ディスカバーを表示/非表示</string>
-    <string name="layout_show_discover_sub">ブラウズ用のディスカバーセクションを追加</string>
-    <string name="layout_discover_location_action">ディスカバーの場所</string>
-    <string name="layout_discover_location_dialog_title">ディスカバーの場所</string>
-    <string name="layout_discover_location_in_search">検索内に表示</string>
-    <string name="layout_discover_location_in_search_desc">ディスカバーが検索タブ内に表示されます。</string>
-    <string name="layout_discover_location_in_sidebar">サイドパネルに表示</string>
-    <string name="layout_discover_location_in_sidebar_desc">ディスカバーがサイドパネルに独自の項目を持ちます。</string>
     <string name="layout_poster_labels">ポスターラベルを表示</string>
     <string name="layout_poster_labels_sub">行、グリッド、全表示のポスター下にタイトルを表示</string>
     <string name="layout_addon_name">アドオン名を表示</string>
@@ -2233,7 +2225,6 @@
     <string name="nav_library">ライブラリ</string>
     <string name="nav_settings">設定</string>
     <string name="action_select">選択</string>
-    <string name="settings_rounded_ui">丸みのあるUI</string>
 
     <string name="update_waiting_for_stable">次回の安定版リリースが利用可能になった時点で受け取ります</string>
     <string name="update_download_complete">ダウンロード完了。インストールの準備ができました</string>
