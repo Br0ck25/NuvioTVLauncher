@@ -2351,7 +2351,6 @@
     <string name="collections_import_url_placeholder">https://example.com/collections.json</string>
     <string name="collections_import_failed_fetch_http">Неуспешно извличане: HTTP %1$d</string>
     <string name="collections_import_failed_fetch_url">Неуспешно извличане на URL адрес: %1$s</string>
-    <string name="collections_import_paste_json_required">Поставете JSON файл на колекция за импортиране</string>
     <string name="collections_import_no_data">Няма данни за импортиране</string>
     <string name="collections_import_invalid_or_empty">Невалиден формат или празни колекции</string>
     <string name="collections_import_file_not_found_downloads">Файлът не е намерен в „Изтегляния“.\nПърво експортирайте колекциите, за да го създадете.</string>

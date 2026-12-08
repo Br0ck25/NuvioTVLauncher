@@ -2468,7 +2468,6 @@
     <string name="collections_import_url_placeholder">https://example.com/collections.json</string>
     <string name="collections_import_failed_fetch_http">Falha ao obter: HTTP %1$d</string>
     <string name="collections_import_failed_fetch_url">Falha ao obter o URL: %1$s</string>
-    <string name="collections_import_paste_json_required">Cola um JSON de coleções para importar</string>
     <string name="collections_import_no_data">Sem dados para importar</string>
     <string name="collections_import_invalid_or_empty">Formato inválido ou coleções vazias</string>
     <string name="collections_import_file_not_found_downloads">Ficheiro não encontrado em Transferências.\nExporta as coleções primeiro para o criar.</string>

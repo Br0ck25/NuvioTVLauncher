@@ -2474,7 +2474,6 @@
     <string name="collections_import_url_placeholder">https://example.com/collections.json</string>
     <string name="collections_import_failed_fetch_http">המשיכה נכשלה: HTTP %1$d</string>
     <string name="collections_import_failed_fetch_url">משיכת הכתובת נכשלה: %1$s</string>
-    <string name="collections_import_paste_json_required">יש להדביק JSON של אוספים לייבוא</string>
     <string name="collections_import_no_data">אין נתונים לייבוא</string>
     <string name="collections_import_invalid_or_empty">פורמט לא תקין או אוספים ריקים</string>
     <string name="collections_import_file_not_found_downloads">הקובץ לא נמצא בתיקיית ההורדות.\nיש לייצא אוספים תחילה כדי ליצור אותו.</string>

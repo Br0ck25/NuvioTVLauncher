@@ -2165,7 +2165,6 @@
     <string name="collections_import_url_placeholder">https://example.com/collections.json</string>
     <string name="collections_import_failed_fetch_http">Preuzimanje nije uspelo: HTTP %1$d</string>
     <string name="collections_import_failed_fetch_url">Preuzimanje URL-a nije uspelo: %1$s</string>
-    <string name="collections_import_paste_json_required">Nalepite JSON kolekcija za uvoz</string>
     <string name="collections_import_no_data">Nema podataka za uvoz</string>
     <string name="collections_import_invalid_or_empty">Nevažeći format ili prazne kolekcije</string>
     <string name="collections_import_file_not_found_downloads">Datoteka nije pronađena u Preuzimanjima.\nPrvo izvezite kolekcije da biste je kreirali.</string>

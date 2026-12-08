@@ -1933,7 +1933,6 @@
     <string name="collections_import_file_not_found_downloads">Nie znaleziono pliku w Pobrane.\nNajpierw wyeksportuj kolekcje, aby go utworzyć.</string>
     <string name="collections_import_invalid_or_empty">Nieprawidłowy format lub puste kolekcje</string>
     <string name="collections_import_no_data">Brak danych do importu</string>
-    <string name="collections_import_paste_json_required">Wklej JSON kolekcji, aby zaimportować</string>
     <string name="collections_import_url_placeholder">https://example.com/collections.json</string>
     <string name="debug_generate_library_result_added">Dodano %1$d elementów do biblioteki</string>
     <string name="error_unknown">Nieznany błąd</string>

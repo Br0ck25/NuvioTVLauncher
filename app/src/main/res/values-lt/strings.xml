@@ -2365,7 +2365,6 @@
     <string name="collections_import_url_placeholder">https://example.com/collections.json</string>
     <string name="collections_import_failed_fetch_http">Nepavyko gauti: HTTP %1$d</string>
     <string name="collections_import_failed_fetch_url">Nepavyko gauti iš URL: %1$s</string>
-    <string name="collections_import_paste_json_required">Įklijuokite kolekcijų JSON, kurį norite importuoti</string>
     <string name="collections_import_no_data">Nėra duomenų, kuriuos būtų galima importuoti</string>
     <string name="collections_import_invalid_or_empty">Netinkamas formatas arba tuščios kolekcijos</string>
     <string name="collections_import_file_not_found_downloads">Failas atsisiuntimų aplanke nerastas.\nPirmiausia eksportuokite kolekcijas, kad jis būtų sukurtas.</string>

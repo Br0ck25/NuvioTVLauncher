@@ -78,8 +78,7 @@ import kotlinx.coroutines.withContext
 @Composable
 fun CollectionManagementScreen(
     viewModel: CollectionManagementViewModel = hiltViewModel(),
-    onNavigateToEditor: (String?) -> Unit,
-    onBack: () -> Unit
+    onNavigateToEditor: (String?) -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
@@ -182,7 +181,6 @@ fun CollectionManagementScreen(
             importText = uiState.importText,
             importError = uiState.importError,
             onTextChange = { viewModel.updateImportText(it) },
-            onImport = { viewModel.importCollections() },
             onPaste = {},
             onBack = { viewModel.hideImportDialog() },
             importMode = uiState.importMode,
@@ -427,7 +425,6 @@ internal fun ImportContent(
     importText: String,
     importError: String?,
     onTextChange: (String) -> Unit,
-    onImport: () -> Unit,
     onPaste: () -> Unit,
     onBack: () -> Unit,
     importMode: ImportMode,

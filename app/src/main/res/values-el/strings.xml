@@ -2171,7 +2171,6 @@
   <string name="collections_import_url_placeholder">https://example.com/collections.json</string>
   <string name="collections_import_failed_fetch_http">Αποτυχία ανάκτησης: HTTP %1$d</string>
   <string name="collections_import_failed_fetch_url">Αποτυχία ανάκτησης URL: %1$s</string>
-  <string name="collections_import_paste_json_required">Επικολλήστε JSON συλλογών για εισαγωγή</string>
   <string name="collections_import_no_data">Δεν υπάρχουν δεδομένα για εισαγωγή</string>
   <string name="collections_import_invalid_or_empty">Μη έγκυρη μορφή ή κενές συλλογές</string>
   <string name="collections_import_file_not_found_downloads">Το αρχείο δεν βρέθηκε στις Λήψεις.\nΕξαγάγετε πρώτα τις συλλογές για να δημιουργηθεί.</string>

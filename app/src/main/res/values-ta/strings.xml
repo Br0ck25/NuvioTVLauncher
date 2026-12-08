@@ -1603,7 +1603,6 @@
     <string name="collections_import_url_placeholder">https://example.com/collections.json</string>
     <string name="collections_import_failed_fetch_http">பெறுதல் தோல்வியடைந்தது: எச்டிடிபி %1$d</string>
     <string name="collections_import_failed_fetch_url">யுஆர்எல் பெறுதல் தோல்வியடைந்தது: %1$s</string>
-    <string name="collections_import_paste_json_required">இறக்குமதி செய்ய தொகுப்பு ஜேசனை ஒட்டுங்கள்</string>
     <string name="collections_import_no_data">இறக்குமதி செய்ய தரவு இல்லை</string>
     <string name="collections_import_invalid_or_empty">தவறான வடிவம் அல்லது காலியான தொகுப்புகள்</string>
     <string name="collections_import_file_not_found_downloads">பதிவிறக்கங்களில் கோப்பு கிடைக்கவில்லை.\nஉருவாக்க முதலில் தொகுப்புகளை ஏற்றுமதி செய்யுங்கள்.</string>

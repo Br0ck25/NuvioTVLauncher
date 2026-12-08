@@ -1784,7 +1784,6 @@
     <string name="collections_import_url_placeholder">https://example.com/collections.json</string>
     <string name="collections_import_failed_fetch_http">Не вдалося завантажити: HTTP %1$d</string>
     <string name="collections_import_failed_fetch_url">Не вдалося завантажити URL: %1$s</string>
-    <string name="collections_import_paste_json_required">Вставте JSON колекцій для імпорту</string>
     <string name="collections_import_no_data">Немає даних для імпорту</string>
     <string name="collections_import_invalid_or_empty">Невірний формат або порожні колекції</string>
     <string name="collections_import_file_not_found_downloads">Файл не знайдено у Завантаженнях.\nСпочатку експортуйте колекції.</string>

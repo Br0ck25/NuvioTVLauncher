@@ -272,9 +272,9 @@ class FolderDetailViewModel @Inject constructor(
             val posterCardWidthDp = layoutPreferenceDataStore.posterCardWidthDp.first()
             val posterCardHeightDp = layoutPreferenceDataStore.posterCardHeightDp.first()
             val posterCardCornerRadiusDp = layoutPreferenceDataStore.posterCardCornerRadiusDp.first()
-            val showAll = (collection?.showAllTab ?: true) && folder.sources.size >= 2
+            val showAll = collection.showAllTab && folder.sources.size >= 2
 
-            val viewMode = collection?.viewMode ?: FolderViewMode.TABBED_GRID
+            val viewMode = collection.viewMode
             val useShimmerPlaceholders = viewMode == FolderViewMode.FOLLOW_LAYOUT &&
                 (homeLayout == HomeLayout.MODERN || homeLayout == HomeLayout.CLASSIC)
 
@@ -350,7 +350,7 @@ class FolderDetailViewModel @Inject constructor(
             _uiState.update {
                 it.copy(
                     folder = folder,
-                    collectionTitle = collection?.title ?: "",
+                    collectionTitle = collection.title,
                     viewMode = viewMode,
                     homeLayout = homeLayout,
                     homeImdbRatingsVisibility = homeImdbRatingsVisibility,
@@ -1020,22 +1020,6 @@ class FolderDetailViewModel @Inject constructor(
         }
     }
 
-    fun saveFollowLayoutGridFocusState(
-        verticalScrollIndex: Int,
-        verticalScrollOffset: Int,
-        focusedItemKey: String?
-    ) {
-        val nextState = com.nuvio.tv.ui.screens.home.HomeScreenFocusState(
-            verticalScrollIndex = verticalScrollIndex,
-            verticalScrollOffset = verticalScrollOffset,
-            focusedItemKey = focusedItemKey,
-            hasSavedFocus = true
-        )
-        if (_followLayoutFocusState.value != nextState) {
-            _followLayoutFocusState.value = nextState
-        }
-    }
-
     private fun loadTmdbSourceForTab(tabIndex: Int, source: TmdbCollectionSource, page: Int, append: Boolean) {
         if (append) {
             _uiState.update { s ->
@@ -1321,7 +1305,6 @@ class FolderDetailViewModel @Inject constructor(
 
                 updateItemInTabs(item.id) { merged ->
                     var result = merged
-                if (finalEnrichment != null) {
                     if (tmdbSettings.useBasicInfo) {
                         val isModern = _uiState.value.homeLayout == HomeLayout.MODERN
                         result = result.copy(
@@ -1351,7 +1334,6 @@ class FolderDetailViewModel @Inject constructor(
                     if (enrichedYtIds.isNotEmpty() && result.trailerYtIds.isEmpty()) {
                         result = result.copy(trailerYtIds = enrichedYtIds)
                     }
-                }
                 result
             }
             }

@@ -2461,7 +2461,6 @@
     <string name="collections_import_url_placeholder">https://pelda.hu/collections.json</string>
     <string name="collections_import_failed_fetch_http">Lekérés sikertelen: HTTP %1$d</string>
     <string name="collections_import_failed_fetch_url">Nem sikerült lekérni az URL-t: %1$s</string>
-    <string name="collections_import_paste_json_required">Illessz be egy JSON-t az importáláshoz</string>
     <string name="collections_import_no_data">Nincs importálható adat</string>
     <string name="collections_import_invalid_or_empty">Érvénytelen formátum vagy üres gyűjtemények</string>
     <string name="collections_import_file_not_found_downloads">Fájl nem található a Letöltésekben.\nExportáld először a gyűjteményeket a létrehozásához.</string>

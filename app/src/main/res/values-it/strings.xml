@@ -2131,7 +2131,6 @@
 <string name="collections_import_url_placeholder">https://esempio.it/collezioni.json</string>
 <string name="collections_import_failed_fetch_http">Recupero fallito: HTTP %1$d</string>
 <string name="collections_import_failed_fetch_url">Impossibile recuperare l\'URL: %1$s</string>
-<string name="collections_import_paste_json_required">Incolla il JSON delle collezioni per importare</string>
 <string name="collections_import_no_data">Nessun dato da importare</string>
 <string name="collections_import_invalid_or_empty">Formato non valido o collezioni vuote</string>
 <string name="collections_import_file_not_found_downloads">File non trovato nei Download.\nEsporta prima le collezioni per crearlo.</string>

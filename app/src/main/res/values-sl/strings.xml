@@ -1515,7 +1515,6 @@
     <string name="collections_import_url_placeholder">https://primer.si/collections.json</string>
     <string name="collections_import_failed_fetch_http">Pridobivanje ni uspelo: HTTP %1$d</string>
     <string name="collections_import_failed_fetch_url">Pridobivanje URL-ja ni uspelo: %1$s</string>
-    <string name="collections_import_paste_json_required">Prilepite JSON zbirk za uvoz</string>
     <string name="collections_import_no_data">Ni podatkov za uvoz</string>
     <string name="collections_import_invalid_or_empty">Neveljaven format ali prazne zbirke</string>
     <string name="collections_import_file_not_found_downloads">Datoteka ni najdena v prenosih.\nNajprej izvozite zbirke, da jo ustvarite.</string>

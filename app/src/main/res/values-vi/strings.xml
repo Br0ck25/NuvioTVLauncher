@@ -2469,7 +2469,6 @@
     <string name="collections_import_url_placeholder">https://example.com/collections.json</string>
     <string name="collections_import_failed_fetch_http">Không thể tải: HTTP %1$d</string>
     <string name="collections_import_failed_fetch_url">Không thể tải URL: %1$s</string>
-    <string name="collections_import_paste_json_required">Dán JSON bộ sưu tập để nhập</string>
     <string name="collections_import_no_data">Không có dữ liệu để nhập</string>
     <string name="collections_import_invalid_or_empty">Định dạng không hợp lệ hoặc bộ sưu tập trống</string>
     <string name="collections_import_file_not_found_downloads">Không tìm thấy tệp trong mục Tải xuống.\nXuất các bộ sưu tập trước để tạo tệp..</string>

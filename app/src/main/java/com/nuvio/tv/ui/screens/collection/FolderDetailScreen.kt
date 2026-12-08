@@ -100,8 +100,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun FolderDetailScreen(
     viewModel: FolderDetailViewModel = hiltViewModel(),
-    onNavigateToDetail: (String, String, String) -> Unit,
-    onBack: () -> Unit
+    onNavigateToDetail: (String, String, String) -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val rowsFocusState by viewModel.rowsFocusState.collectAsStateWithLifecycle()
@@ -509,7 +508,7 @@ private fun TabbedGridContent(
                     .distinctUntilChanged()
                     .collect { (lastVisible, total) ->
                         if (total > 0 && lastVisible >= total - 10) {
-                            if (catalogRow != null && catalogRow.hasMore && !catalogRow.isLoading) {
+                            if (catalogRow.hasMore && !catalogRow.isLoading) {
                                 onLoadMore()
                             }
                         }
@@ -563,7 +562,7 @@ private fun TabbedGridContent(
                         }
                     )
                 }
-                if (catalogRow != null && catalogRow.isLoading) {
+                if (catalogRow.isLoading) {
                     item(
                         key = "loading_more"
                     ) {

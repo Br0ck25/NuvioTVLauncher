@@ -2148,7 +2148,6 @@
     <string name="collections_import_url_placeholder">https://example.com/collections.json</string>
     <string name="collections_import_failed_fetch_http">ফেচ করতে ব্যর্থ: HTTP %1$d</string>
     <string name="collections_import_failed_fetch_url">URL ফেচ করতে ব্যর্থ: %1$s</string>
-    <string name="collections_import_paste_json_required">ইমপোর্ট করতে একটি কালেকশন JSON পেস্ট করুন</string>
     <string name="collections_import_no_data">ইমপোর্ট করার মতো কোনো ডেটা নেই</string>
     <string name="collections_import_invalid_or_empty">অকার্যকর ফরম্যাট বা খালি কালেকশন</string>
     <string name="collections_import_file_not_found_downloads">Downloads-এ ফাইল পাওয়া যায়নি।\nএটি তৈরি করতে প্রথমে কালেকশন এক্সপোর্ট করুন।</string>

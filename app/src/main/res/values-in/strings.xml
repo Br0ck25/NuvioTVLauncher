@@ -1746,7 +1746,6 @@
     <string name="collections_import_url_placeholder">https://example.com/collections.json</string>
     <string name="collections_import_failed_fetch_http">Gagal mengambil: HTTP %1$d</string>
     <string name="collections_import_failed_fetch_url">Gagal mengambil URL: %1$s</string>
-    <string name="collections_import_paste_json_required">Tempel JSON koleksi untuk diimpor</string>
     <string name="collections_import_no_data">Tidak ada data untuk diimpor</string>
     <string name="collections_import_invalid_or_empty">Format tidak valid atau koleksi kosong</string>
     <string name="collections_import_file_not_found_downloads">File tidak ditemukan di Unduhan.\nEkspor koleksi terlebih dahulu untuk membuatnya.</string>

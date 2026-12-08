@@ -2007,7 +2007,6 @@
     <string name="collections_import_url_placeholder">https://example.com/collections.json</string>
     <string name="collections_import_failed_fetch_http">تعذر الجلب: HTTP %1$d</string>
     <string name="collections_import_failed_fetch_url">تعذر جلب الرابط: %1$s</string>
-    <string name="collections_import_paste_json_required">الصق نص JSON لاستيراد المجموعات</string>
     <string name="collections_import_no_data">لا توجد بيانات للاستيراد</string>
     <string name="collections_import_invalid_or_empty">تنسيق خاطئ أو مجموعات فارغة</string>
     <string name="collections_import_file_not_found_downloads">الملف غير موجود في التنزيلات.\nصدّر المجموعات أولًا لإنشائه.</string>

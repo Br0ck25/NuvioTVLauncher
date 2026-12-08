@@ -2219,7 +2219,6 @@
     <string name="collections_import_url_placeholder">https://example.com/collections.json</string>
     <string name="collections_import_failed_fetch_http">擷取失敗：HTTP %1$d</string>
     <string name="collections_import_failed_fetch_url">擷取網址失敗：%1$s</string>
-    <string name="collections_import_paste_json_required">請貼上收藏 JSON 以匯入</string>
     <string name="collections_import_no_data">沒有要匯入的資料</string>
     <string name="collections_import_invalid_or_empty">格式無效或收藏為空</string>
     <string name="collections_import_file_not_found_downloads">在下載中找不到檔案。\n請先匯出收藏以建立它。</string>

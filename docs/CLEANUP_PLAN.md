@@ -219,7 +219,11 @@ that made unused, build, test, tick.
 - [x] `core/player` (10k, 43): 4 functions nothing calls (two Dolby Vision helpers unused at the merge too,
       an allocating RPU converter the non-allocating one replaced, an external-player input builder callers
       skip), 1 always-true null check. The vendored Matroska extractor in `dvmkv` is left as Media3 ships it.
-- [ ] `ui/screens/collection` (10k, 12)
+- [x] `ui/screens/collection` (10k, 12): 4 functions nothing calls, none at the merge either (a one-step
+      import the validate-then-confirm flow replaced, an export the web page does instead, its clear, a file
+      handler `loadFromFile` replaced), a follow-layout focus saver for a Grid path the folder screen doesn't
+      have, 1 UI state field, 3 parameters (both screens' `onBack`, back is the system's; the old import's
+      `onImport`), 1 string in 33 locales, 6 redundant null checks. Left: folder scroll-to-top (see below).
 - [ ] `livetv/record`, `livetv/crash` (10k, 35)
 - [ ] `youtube` (9k, 29)
 - [ ] `livetv/player`, `livetv/multiview` (12k, 43)
@@ -434,6 +438,9 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       and the library logo backfill (`LibraryRepositoryImpl.hydrateLibraryLogos`, its `hydratedLogoIds` and
       `LibraryPreferences.updateLogo`), which nothing calls. Neither had a caller at the merge either. Wire them up, or remove them.
 
+- [ ] Folder scroll-to-top: `FolderDetailScreen` scrolls to the top when `FolderDetailViewModel.scrollToTopTrigger`
+      changes, but nothing calls `scrollToTop()` (nor at the merge). Wire it (for example to Back), or remove both.
+
 - [ ] **Decision: On Demand pieces with nothing hooked up** (none had a caller at the merge either; their callers,
       where there were any, sat in files nothing referenced, deleted in `774d3c0`). Check each on a device first:
       - Tidy View genres: `OnDemandRepository.startGenreFill`, `OnDemandViewModel.toggleGenres`,
@@ -472,7 +479,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | `core/player` pass | this commit |
+| 2026-12-08 | 4 | `ui/screens/collection` pass | this commit |
+| 2026-12-08 | 4 | `core/player` pass | f016e33 |
 | 2026-12-08 | 4 | `data/local` pass | ca2ab7b |
 | 2026-12-08 | 4 | `livetv/ondemand` pass | `37b185d` |
 | 2026-12-08 | 4 | `data/repository`, `data/remote`, `data/mapper` pass | `a4e56b2` |

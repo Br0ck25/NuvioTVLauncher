@@ -1751,7 +1751,6 @@
     <string name="collections_import_url_placeholder">https://example.com/collections.json</string>
     <string name="collections_import_failed_fetch_http">Nepodarilo sa načítať: HTTP %1$d</string>
     <string name="collections_import_failed_fetch_url">Nepodarilo sa načítať URL: %1$s</string>
-    <string name="collections_import_paste_json_required">Vložte JSON kolekcií na import</string>
     <string name="collections_import_no_data">Žiadne údaje na import</string>
     <string name="collections_import_invalid_or_empty">Neplatný formát alebo prázdne kolekcie</string>
     <string name="collections_import_file_not_found_downloads">Súbor sa nenašiel v priečinku Stiahnuté.\nNajprv exportujte kolekcie, aby sa vytvoril.</string>

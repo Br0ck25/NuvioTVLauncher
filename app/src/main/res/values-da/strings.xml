@@ -1790,7 +1790,6 @@
     <string name="collections_import_url_placeholder">https://example.com/collections.json</string>
     <string name="collections_import_failed_fetch_http">Kunne ikke hente: HTTP %1$d</string>
     <string name="collections_import_failed_fetch_url">Kunne ikke hente URL: %1$s</string>
-    <string name="collections_import_paste_json_required">Indsæt en samlinger-JSON for at importere</string>
     <string name="collections_import_no_data">Ingen data at importere</string>
     <string name="collections_import_invalid_or_empty">Ugyldigt format eller tomme samlinger</string>
     <string name="collections_import_file_not_found_downloads">Fil ikke fundet i Downloads.\nEksporter samlinger først for at oprette den.</string>

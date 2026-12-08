@@ -2375,7 +2375,6 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="collections_import_url_placeholder">https://example.com/collections.json</string>
     <string name="collections_import_failed_fetch_http">Error al obtener: HTTP %1$d</string>
     <string name="collections_import_failed_fetch_url">Error al obtener la URL: %1$s</string>
-    <string name="collections_import_paste_json_required">Pega un JSON de colecciones para importar</string>
     <string name="collections_import_no_data">No hay datos para importar</string>
     <string name="collections_import_invalid_or_empty">Formato inválido o colecciones vacías</string>
     <string name="collections_import_file_not_found_downloads">Archivo no encontrado en Descargas.\nExporta las colecciones primero para crearlo.</string>

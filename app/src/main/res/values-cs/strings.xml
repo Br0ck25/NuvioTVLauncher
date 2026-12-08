@@ -1884,7 +1884,6 @@
     <string name="collections_import_url_placeholder">https://example.com/collections.json</string>
     <string name="collections_import_failed_fetch_http">Nepodařilo se načíst: HTTP %1$d</string>
     <string name="collections_import_failed_fetch_url">Nepodařilo se načíst URL: %1$s</string>
-    <string name="collections_import_paste_json_required">Pro import vložte JSON kolekcí</string>
     <string name="collections_import_no_data">Žádná data k importu</string>
     <string name="collections_import_invalid_or_empty">Neplatný formát nebo prázdné kolekce</string>
     <string name="collections_import_file_not_found_downloads">Soubor nebyl nalezen ve Stahování.\nNejprve exportujte kolekce pro jeho vytvoření.</string>

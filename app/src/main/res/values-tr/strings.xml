@@ -2713,7 +2713,6 @@
     <string name="collections_import_url_placeholder">https://example.com/collections.json</string>
     <string name="collections_import_failed_fetch_http">İndirilemedi: HTTP %1$d</string>
     <string name="collections_import_failed_fetch_url">URL indirilemedi: %1$s</string>
-    <string name="collections_import_paste_json_required">İçe aktarmak için koleksiyon JSON\'u yapıştırın</string>
     <string name="collections_import_no_data">İçe aktarılacak veri yok</string>
     <string name="collections_import_invalid_or_empty">Geçersiz format veya boş koleksiyonlar</string>
     <string name="collections_import_file_not_found_downloads">Dosya İndirilenler\'de bulunamadı.\nÖnce koleksiyonları dışa aktararak oluşturun.</string>

@@ -2380,7 +2380,6 @@
     <string name="collections_import_url_placeholder">https://example.com/collections.json</string>
     <string name="collections_import_failed_fetch_http">取得に失敗しました: HTTP %1$d</string>
     <string name="collections_import_failed_fetch_url">URLの取得に失敗しました: %1$s</string>
-    <string name="collections_import_paste_json_required">インポートするコレクションJSONを貼り付けてください</string>
     <string name="collections_import_no_data">インポートするデータがありません</string>
     <string name="collections_import_invalid_or_empty">形式が無効か、コレクションが空です</string>
     <string name="collections_import_file_not_found_downloads">ダウンロードフォルダにファイルが見つかりません。\nまずコレクションをエクスポートしてください。</string>
