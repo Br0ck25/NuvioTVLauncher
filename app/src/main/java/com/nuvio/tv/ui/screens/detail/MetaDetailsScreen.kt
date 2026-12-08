@@ -118,7 +118,6 @@ import com.nuvio.tv.domain.model.DetailImdbRatingsVisibility
 import com.nuvio.tv.domain.model.EpisodeOptionsOverlayStyle
 import com.nuvio.tv.domain.model.HomeImdbRatingsVisibility
 import com.nuvio.tv.domain.model.LibraryListTab
-import com.nuvio.tv.domain.model.LibrarySourceMode
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.MetaCastMember
 import com.nuvio.tv.domain.model.MetaPreview
@@ -373,25 +372,6 @@ private const val USER_INTERACTION_DISPATCH_DEBOUNCE_MS = 120L
 private fun formatDetailYearRange(releaseInfo: String?): String? {
     if (releaseInfo.isNullOrBlank()) return null
     return releaseInfo.trim()
-}
-
-private fun applyDither(bmp: android.graphics.Bitmap) {
-    val pixels = IntArray(bmp.width * bmp.height)
-    bmp.getPixels(pixels, 0, bmp.width, 0, 0, bmp.width, bmp.height)
-    val rng = java.util.Random(0)
-    for (i in pixels.indices) {
-        val p = pixels[i]
-        val a = (p ushr 24) and 0xFF
-        val r = (p ushr 16) and 0xFF
-        val g = (p ushr 8) and 0xFF
-        val b = p and 0xFF
-        val noise = rng.nextInt(3) - 1
-        pixels[i] = ((a shl 24) or
-            ((r + noise).coerceIn(0, 255) shl 16) or
-            ((g + noise).coerceIn(0, 255) shl 8) or
-            (b + noise).coerceIn(0, 255))
-    }
-    bmp.setPixels(pixels, 0, bmp.width, 0, 0, bmp.width, bmp.height)
 }
 
 @OptIn(ExperimentalTvMaterial3Api::class)
@@ -918,7 +898,6 @@ fun MetaDetailsScreen(
                     selectedSeason = uiState.selectedSeason,
                     episodesForSeason = uiState.episodesForSeason,
                     isInLibrary = uiState.isInLibrary,
-                    librarySourceMode = uiState.librarySourceMode,
                     nextToWatch = uiState.nextToWatch,
                     episodeProgressMap = uiState.episodeProgressMap,
                     watchedEpisodes = uiState.watchedEpisodes,
@@ -1277,7 +1256,6 @@ private fun MetaDetailsContent(
     selectedSeason: Int,
     episodesForSeason: List<Video>,
     isInLibrary: Boolean,
-    librarySourceMode: LibrarySourceMode,
     nextToWatch: NextToWatch?,
     episodeProgressMap: Map<Pair<Int, Int>, WatchProgress>,
     watchedEpisodes: Set<Pair<Int, Int>>,
@@ -1391,7 +1369,6 @@ private fun MetaDetailsContent(
         val defaultVideoId = meta.behaviorHints?.defaultVideoId
         meta.videos.firstOrNull { it.id == defaultVideoId && it.available != false }
     }
-    val nextEpisode = remember(episodesForSeason) { episodesForSeason.firstOrNull() }
     val heroVideo = remember(meta, nextToWatch, episodesForSeason) {
         resolveHeroPlaybackVideo(
             meta = meta,
@@ -2307,7 +2284,6 @@ private fun MetaDetailsContent(
 
     val leftGradientBitmap = remember(backgroundColor, backdropWidthPx, backdropHeightPx, isRtl) {
         val w = backdropWidthPx.coerceAtLeast(1)
-        val h = backdropHeightPx.coerceAtLeast(1)
         val transparent = backgroundColor.copy(alpha = 0f).toArgb()
         val bmp = android.graphics.Bitmap.createBitmap(w, 2, android.graphics.Bitmap.Config.ARGB_8888)
         val canvas = android.graphics.Canvas(bmp)
@@ -2352,48 +2328,18 @@ private fun MetaDetailsContent(
         })
         bmp.asImageBitmap()
     }
-    val bottomGradientBitmap = remember(backgroundColor, backdropWidthPx, backdropHeightPx) {
-        val w = backdropWidthPx.coerceAtLeast(1)
-        val h = backdropHeightPx.coerceAtLeast(1)
-        val transparent = backgroundColor.copy(alpha = 0f).toArgb()
-        val bmp = android.graphics.Bitmap.createBitmap(2, h, android.graphics.Bitmap.Config.ARGB_8888)
-        val canvas = android.graphics.Canvas(bmp)
-        val startY = h * 0.38f
-        val shader = android.graphics.LinearGradient(
-            0f, startY, 0f, h.toFloat(),
-            intArrayOf(
-                transparent,
-                backgroundColor.copy(alpha = 0.05f).toArgb(),
-                backgroundColor.copy(alpha = 0.18f).toArgb(),
-                backgroundColor.copy(alpha = 0.38f).toArgb(),
-                backgroundColor.copy(alpha = 0.60f).toArgb(),
-                backgroundColor.copy(alpha = 0.78f).toArgb(),
-                backgroundColor.copy(alpha = 0.91f).toArgb(),
-                backgroundColor.copy(alpha = 0.97f).toArgb(),
-                backgroundColor.copy(alpha = 1f).toArgb()
-            ),
-            floatArrayOf(0f, 0.10f, 0.22f, 0.36f, 0.52f, 0.66f, 0.78f, 0.90f, 1f),
-            android.graphics.Shader.TileMode.CLAMP
-        )
-        canvas.drawRect(0f, 0f, 2f, h.toFloat(), android.graphics.Paint().apply {
-            this.shader = shader
-        })
-        bmp.asImageBitmap()
-    }
 
     // Animated gradient alpha (moved outside subcomposition scope)
 
     // Always-composed bottom gradient alpha (avoids add/remove during scroll)
 
-    val contentBackgroundTrailerController = LocalBackgroundTrailerController.current
     Box(
         modifier = modifier
             .fillMaxSize()
             // No background is drawn here: this always sits inside MetaDetailsScreen's root Box,
             // which already fills the screen with the same colour. Painting it a second time
             // cost a full-screen layer on every details frame for no visible difference. The
-            // root's own draw already tests the same "a trailer is rendering" condition, and
-            // contentBackgroundTrailerController is read from the same CompositionLocal parent.
+            // root's own draw already tests the same "a trailer is rendering" condition.
             .onPreviewKeyEvent { randomEpisodePlaybackPending }
     ) {
         // Sticky background — backdrop or trailer
@@ -2414,7 +2360,6 @@ private fun MetaDetailsContent(
             onTrailerEnded = onTrailerEnded,
             isScrolledPastHero = isScrolledPastHero,
             leftGradient = leftGradientBitmap,
-            bottomGradient = bottomGradientBitmap,
         )
 
         // Single scrollable column with hero + content
@@ -2584,7 +2529,6 @@ private fun MetaDetailsContent(
                     }
                     HeroContentSection(
                         meta = meta,
-                        nextEpisode = nextEpisode,
                         nextToWatch = nextToWatch,
                         onPlayClick = { if (shufflePoolEmpty) showRandomEpisodeOverlay = true else heroPlayClick() },
                         isPlayEnabled = shufflePoolEmpty || isPlayEnabled,
@@ -2867,7 +2811,6 @@ private fun MetaDetailsContent(
                                     downFocusRequester = if (shouldShowCommentsSection && canToggleEpisodeComments) commentsSelectedModeFocusRequester else null,
                                     sectionFocusRequester = moreLikeSectionFocusRequester,
                                     restoreItemId = if (!childOverlayVisible && pendingRestoreType == RestoreTarget.MORE_LIKE_THIS) pendingRestoreMoreLikeItemId else null,
-                                    restoreFocusToken = if (pendingRestoreType == RestoreTarget.MORE_LIKE_THIS) restoreFocusToken else 0,
                                     blockDefaultRestore = pendingRestoreType != null && pendingRestoreType != RestoreTarget.MORE_LIKE_THIS,
                                     lastFocusedItemId = lastFocusedMoreLikeItemId,
                                     onLastFocusedItemIdChange = { lastFocusedMoreLikeItemId = it },
@@ -2922,7 +2865,6 @@ private fun MetaDetailsContent(
                                     downFocusRequester = if (shouldShowCommentsSection && canToggleEpisodeComments) commentsSelectedModeFocusRequester else null,
                                     sectionFocusRequester = collectionSectionFocusRequester,
                                     restoreItemId = if (!childOverlayVisible && pendingRestoreType == RestoreTarget.COLLECTION) pendingRestoreCollectionItemId else null,
-                                    restoreFocusToken = if (pendingRestoreType == RestoreTarget.COLLECTION) restoreFocusToken else 0,
                                     blockDefaultRestore = pendingRestoreType != null && pendingRestoreType != RestoreTarget.COLLECTION,
                                     lastFocusedItemId = lastFocusedCollectionItemId,
                                     onLastFocusedItemIdChange = { lastFocusedCollectionItemId = it },
@@ -2988,7 +2930,6 @@ private fun MetaDetailsContent(
                         },
                         sectionFocusRequester = collectionSectionFocusRequester,
                         restoreItemId = if (!childOverlayVisible && pendingRestoreType == RestoreTarget.COLLECTION) pendingRestoreCollectionItemId else null,
-                        restoreFocusToken = if (pendingRestoreType == RestoreTarget.COLLECTION) restoreFocusToken else 0,
                         blockDefaultRestore = pendingRestoreType != null && pendingRestoreType != RestoreTarget.COLLECTION,
                         lastFocusedItemId = lastFocusedCollectionItemId,
                         onLastFocusedItemIdChange = { lastFocusedCollectionItemId = it },
@@ -3387,7 +3328,6 @@ private fun BackdropLayer(
     onTrailerEnded: () -> Unit,
     isScrolledPastHero: Boolean,
     leftGradient: ImageBitmap,
-    bottomGradient: ImageBitmap,
 ) {
     var showHeroBackdropUnderlay by remember(heroBackdropRequest, backdropRequest) {
         mutableStateOf(heroBackdropRequest != null)

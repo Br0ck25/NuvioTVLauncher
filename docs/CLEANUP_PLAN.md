@@ -192,7 +192,10 @@ that made unused, build, test, tick.
       reset that "Unassign" replaced), 11 parameters (`onOpenFullscreen` on the guide, the preview's `player`
       and `onSurfaceAttached` on the header, four labels the player bar no longer draws), 4 unused values,
       1 constant, 15 redundant null checks and always-true conditions. Left: see the Live TV item below.
-- [ ] `ui/screens/detail` (15k, 28)
+- [x] `ui/screens/detail` (15k, 28): a bottom-gradient bitmap built for every details screen and never drawn,
+      2 functions nothing calls (a dither and a comment line limit), 5 parameters (`restoreFocusToken` on More like
+      this and Collection, which restore by item id; `nextEpisode` on the hero; `librarySourceMode`;
+      `bottomGradient`), 5 unused values. No redundant null checks.
 - [ ] `ui/components` (15k, 73)
 - [ ] `livetv/data`, `livetv/model` (17k, 49)
 - [ ] `data/repository`, `data/remote`, `data/mapper` (20k, 91)
@@ -427,7 +430,9 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | `livetv/ui` pass | this commit |
+| 2026-12-08 | 4 | `ui/screens/detail` pass | this commit |
+| 2026-12-08 | 4 | Two Sports bugs recorded | `b5e48ca` |
+| 2026-12-08 | 4 | `livetv/ui` pass | `a9c9378` |
 | 2026-12-08 | 4 | `ui/screens/home` pass | `14337db` |
 | 2026-12-08 | 4 | `livetv/sports` pass | `ac91808` |
 | 2026-12-08 | 4 | `music` and `music/bitchord` pass | `4e29de7` |
