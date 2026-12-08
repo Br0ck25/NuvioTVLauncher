@@ -277,8 +277,6 @@
     <string name="iptv_settings_start_in_full_screen">"全画面で開始"</string>
     <string name="iptv_settings_the_first_time_you_open_live_tv_after">"アプリ起動後、最初に Live TV を開いたときに最後のチャンネルを全画面で再生します"</string>
     <string name="iptv_settings_moving_around">"操作"</string>
-    <string name="iptv_settings_simple_live_tv">"シンプル Live TV"</string>
-    <string name="iptv_settings_simple_live_tv_description">"ライブ視聴中に OK を押すと最近見たチャンネルが開きます。もう一度 OK を押すと番組表が開きます。"</string>
     <string name="iptv_simple_live_tv_guide">"番組表"</string>
     <string name="iptv_simple_live_tv_recent_channels">"最近見たチャンネル"</string>
     <string name="iptv_simple_live_tv_no_recent_channels">"視聴したチャンネルがここに表示されます。"</string>
@@ -453,8 +451,6 @@
     <string name="iptv_settings_drive_not_listed">"ドライブが表示されない？"</string>
     <string name="iptv_settings_help">"ヘルプ"</string>
     <string name="iptv_settings_crash_report_start_up_report">"クラッシュレポート · 起動レポート"</string>
-    <string name="iptv_settings_crash_report">"クラッシュレポート"</string>
-    <string name="iptv_settings_the_last_time_the_app_crashed_froze_or">"前回アプリがクラッシュ、フリーズ、または終了したとき。スマホでコードを読み取って送信します。"</string>
     <string name="iptv_settings_start_up_report">"起動レポート"</string>
     <string name="iptv_settings_what_live_tv_did_while_loading_this_time">"今回の読み込み中に Live TV が行ったこと、かかった時間、失敗したもの"</string>
     <string name="iptv_settings_developer_tools">"開発者ツール"</string>
@@ -641,8 +637,6 @@
     <string name="iptv_settings_updated_at">"%1$s に更新"</string>
     <string name="iptv_settings_account_details">"アカウント: %1$s"</string>
     <string name="iptv_settings_catchup_zone_value">"キャッチアップのタイムゾーン: %1$s"</string>
-    <string name="iptv_settings_catchup_format_value">"見逃し配信の形式: %1$s"</string>
-    <string name="iptv_settings_catchup_format_always">"常に %1$s"</string>
     <string name="iptv_settings_guide_shift_value">"番組表の時差: %1$s"</string>
     <string name="iptv_settings_catchup_shift_value">"キャッチアップの時差: %1$s"</string>
     <string name="iptv_settings_time_shift_value">"時差: %1$s"</string>
@@ -678,8 +672,6 @@
     <string name="iptv_settings_sync_vpn_description">"VPN の構成、選択中のプロファイル、自動保護の範囲。"</string>
     <string name="iptv_settings_sync_favorites">"お気に入りとグループ"</string>
     <string name="iptv_settings_sync_favorites_description">"お気に入りのチャンネル、非表示のチャンネル、グループの順序。"</string>
-    <string name="iptv_settings_sync_home_rows">"ホームの行"</string>
-    <string name="iptv_settings_sync_home_rows_description">"ホームに追加したライブTV、スポーツ、オンデマンドの行。スマホとも共有されます。"</string>
     <string name="iptv_settings_sync_sports_description">"フォロー中のチームとリーグ、「リーグを選ぶ」。"</string>
     <string name="iptv_settings_sync_calendar">"カレンダー"</string>
     <string name="iptv_settings_sync_calendar_description">"フォロー中と非表示の番組。"</string>
@@ -710,30 +702,5 @@
     <string name="iptv_settings_dns_service_desc">"IPTV サーバーをブロックするインターネット会社を回避します。自宅の広告ブロッカーやファミリーフィルターも回避します。"</string>
     <string name="iptv_settings_hide_stray_entries">"はぐれた項目を隠す"</string>
     <string name="iptv_settings_hide_stray_entries_desc">"一部のプロバイダーがプレイリストに加える妙な残りもの（1 件だけのグループに入ったエピソードなど）を除外します。本物のチャンネルは隠されません"</string>
-    <string name="iptv_settings_hide_non_english_titles">"英語以外の作品を非表示"</string>
-    <string name="iptv_settings_hide_non_english_titles_sub">"英語以外の言語で制作された映画やシリーズを除外します（TMDB とプロバイダーの言語グループ・ラベルで判定）。非表示の作品は読み込みも検索もされません。"</string>
-    <string name="iptv_settings_number_of_channels">"チャンネル数"</string>
-    <string name="iptv_settings_lock_playlist_logins">"プレイリストのログイン情報をロック"</string>
-    <string name="iptv_settings_lock_playlist_logins_description">"プレイリスト、ガイド、ネットワークフォルダの編集やバックアップの作成に PIN が必要になります。パスワードは点で表示されます。"</string>
-    <string name="iptv_settings_enter_pin_for_logins">"プレイリストのログイン情報を見るには PIN を入力"</string>
-    <string name="iptv_settings_delete_recordings_after">"録画を削除するまでの期間"</string>
-    <string name="iptv_settings_delete_recordings_after_off">"録画は自分で削除するまで残ります"</string>
-    <string name="iptv_settings_delete_recordings_after_on">"この期間より古い録画は自動で削除されます"</string>
-    <string name="iptv_settings_delete_recordings_after_note">"すでにこの期間より古い録画はすぐに削除されます。「ずっと残す」にした録画（録画のメニューから）、途中まで見た録画、録画中のものは削除されません。"</string>
-    <string name="iptv_settings_recording_keep_days_n">"%1$d日"</string>
-    <string name="iptv_settings_picture_sound_and_pausing">"映像、音声、一時停止"</string>
-    <string name="iptv_settings_recordings_tab_subtitle">"録画の保存先、ネットワークフォルダ、保存期間"</string>
-    <string name="iptv_settings_skip_commercials">「CMをスキップ」ボタンを表示 (BETA)</string>
-    <string name="iptv_settings_skip_commercials_summary">録画済みの番組で、印の付いたCM中にスキップボタンを表示します。</string>
     <string name="iptv_skip_commercials">CMをスキップ</string>
-    <string name="iptv_dvr_detect">この端末でCMを検出 (BETA)</string>
-    <string name="iptv_dvr_detect_summary">端末を使っていないときに新しい録画のCMを探します。</string>
-    <string name="iptv_dvr_auto_skip">CMを自動でスキップ (BETA)</string>
-    <string name="iptv_dvr_auto_skip_summary">録画の再生中に印の付いたCMを飛ばします。巻き戻せば飛ばしたCMも見られます。</string>
-    <string name="iptv_dvr_scanning">録画のCMを確認中</string>
-    <string name="iptv_dvr_scan_action">CMを検出</string>
-    <string name="iptv_group_duplicate_channels">重複チャンネルをまとめる</string>
-    <string name="iptv_group_duplicate_channels_hint">局ごとに1行で表示。選択中の局のほかの配信は確認され、予備に残ります。</string>
-    <string name="iptv_dvr_status_title">CM</string>
-    <string name="iptv_dvr_status_checking">CMを検出中…</string>
 </resources>

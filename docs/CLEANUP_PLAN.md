@@ -116,7 +116,12 @@ that made unused, build, test, tick.
       app classes it lists as removed, many are in use (`SportsHostKt`, for one), because R8 also lists classes
       whose code it inlined or merged elsewhere. Check each by search in the package pass. To get it again: add
       `-printusage <file>` to `app/proguard-rules.pro` for one `assembleFullRelease` (about 15 min), and don't commit it.
-- [ ] Android Lint: `UnusedResources`, `UnusedIds`, unused strings in every language.
+- [x] Android Lint: `UnusedResources`, `UnusedIds`, unused strings in every language. Lint flagged 1,858; 1,850 of
+      those names appear nowhere else (checked against all source sets and modules, and no name is built at
+      runtime with `getIdentifier` in our own package). Removed: 1,445 strings and 5 plurals in every language
+      (about 21,800 entries), 9 drawables and 4 raw icons. Kept for a decision: Usenet's 384 strings and 4 plurals
+      (see "Found along the way"). To run it again: an `app/lint.xml` that sets `all` to `ignore` and these two
+      to `warning`, then `:app:lintFullDebug` (about 5 min); don't commit the file.
 - [x] Kotlin compiler warnings for unused parameters, variables and imports. The K2 compiler doesn't report
       unused code (that's IDE-only now), so detekt covers it. Of its 2,058 warnings, the ones worth a look in each
       package pass: unnecessary safe calls (161), unnecessary `!!` (57), Elvis that never runs (28), conditions
@@ -136,7 +141,9 @@ that made unused, build, test, tick.
       backend, and `re2j` and media3 `transformer` code survive R8 in the release APK, so a library uses them.
 - [x] Settings keys in `data/local/*DataStore.kt` that nothing reads: none (the only unread ones are old keys
       removed on purpose by a migration).
-- [ ] Debug and diagnostic code that is never shown (reports, logs nobody reads).
+- [x] Debug and diagnostic code that is never shown (reports, logs nobody reads). The shared ones reach the
+      debug report a user can send (Live TV load report, last crash, recent log). `StartupTiming`'s file is read
+      over adb, but it's the cold-start measure for Step 3. Smaller logs are checked in each package pass.
 
 **Code that existed only for upstream merges** (now just indirection):
 
@@ -330,6 +337,10 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 **Build** (for Step 8):
 
+- [ ] `app/src/androidTest` doesn't compile, in Nuvio One 1.2.0-beta.5.2 as well: tests for classes that aren't
+      there (`CollectionCoverNetworkClient`, the Usenet ones) and `TrackingSettingsOverviewTest` calling old
+      parameters. Fix or delete them so device tests can run.
+
 - [ ] An incremental debug build after any code change fails in `packageFullDebug` with "Java heap space" at
       `gradle.properties`' 6 GB heap; it passes at 8 GB. A clean build packages fine.
 - [ ] A debug build with no change still runs 22 tasks: both CMake builds every time (`app` and `vpn-android`,
@@ -338,6 +349,12 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       daemon on a 15 GB machine without swap. The release workflow adds 8 GB of swap for this.
 
 **Dead code** (for its package pass):
+
+- [ ] **Decision: Usenet.** Nuvio One ships a Usenet engine (`native/usenet`), but its Kotlin side never came over;
+      `app/launcher.gradle` leaves the engine out until `core/usenet` appears in `src/main`, which only a merge would
+      have brought. As a hard fork, either copy Usenet's Kotlin side over by hand, or remove `native/usenet`, that
+      Gradle switch, the two Usenet tests in `app/src/androidTest` (they use card classes that don't exist) and
+      the 384 Usenet strings and 4 plurals.
 
 - [ ] `core/curio`: `CurioStore.markPrompted`, `isPromptDue`, `react`'s `promptKey` and the stored `prompted`
       list have no caller (the deleted "How was it?" card never called them either). The list is saved and
@@ -355,7 +372,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | Tool runs; 19 files nothing used, their 6 tests, 43 strings, Spotify phone page | this commit |
+| 2026-12-08 | 4 | 1,450 unused strings and plurals (every language), 13 unused images and icons | this commit |
+| 2026-12-08 | 4 | Tool runs; 19 files nothing used, their 6 tests, 43 strings, Spotify phone page | `774d3c0` |
 | 2026-12-08 | 3 | Baseline: both flavors build, APK sizes, build times; StrictMode in debug builds | `e47f60b`, `afc1649` |
 | 2026-12-08 | 1 | One Curio row in side-menu settings | `6c2eca8` |
 | 2026-12-08 | 2 | Hard fork: rules, guard, merge tools, upstream workflows | `c167820` |

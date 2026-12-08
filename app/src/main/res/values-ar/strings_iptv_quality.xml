@@ -9,9 +9,7 @@
     <string name="stream_sort_sources">"ترتيب المصادر"</string>
     <string name="stream_sort_sources_sub">"ترتيب قائمة المصادر."</string>
     <string name="stream_sort_source_order">"ترتيب المصادر"</string>
-    <string name="stream_sort_source_order_desc">"كما يرسلها كل مصدر."</string>
     <string name="stream_sort_best_first">"أفضل جودة أولًا"</string>
-    <string name="stream_sort_best_first_desc">"مرتبة حسب قواعد الجودة. الروابط التي تستبعدها القواعد لا تظهر."</string>
     <string name="quality_low_groups_title">"مجموعات إصدار منخفضة الجودة"</string>
     <string name="quality_low_groups_subtitle">"مجموعات معروفة بإصدارات رديئة أو مزيفة (قائمة TRaSH Guides)."</string>
     <string name="quality_low_groups_push_down">"النقل إلى الأسفل"</string>

@@ -277,8 +277,6 @@
     <string name="iptv_settings_start_in_full_screen">"Starten in volledig scherm"</string>
     <string name="iptv_settings_the_first_time_you_open_live_tv_after">"De eerste keer dat je live tv opent na het starten van de app, speelt je laatste zender in volledig scherm"</string>
     <string name="iptv_settings_moving_around">"Navigeren"</string>
-    <string name="iptv_settings_simple_live_tv">"Eenvoudige live-tv"</string>
-    <string name="iptv_settings_simple_live_tv_description">"Tijdens het live tv-kijken opent OK de recente zenders. Druk nogmaals op OK om de tv-gids te openen."</string>
     <string name="iptv_simple_live_tv_guide">"Tv-gids"</string>
     <string name="iptv_simple_live_tv_recent_channels">"Recente zenders"</string>
     <string name="iptv_simple_live_tv_no_recent_channels">"Zenders die je bekijkt, verschijnen hier."</string>
@@ -453,8 +451,6 @@
     <string name="iptv_settings_drive_not_listed">"Schijf staat er niet bij?"</string>
     <string name="iptv_settings_help">"Hulp"</string>
     <string name="iptv_settings_crash_report_start_up_report">"Crashrapport · Opstartrapport"</string>
-    <string name="iptv_settings_crash_report">"Crashrapport"</string>
-    <string name="iptv_settings_the_last_time_the_app_crashed_froze_or">"De laatste keer dat de app crashte, vastliep of werd gesloten. Scan de code met je telefoon om het te versturen."</string>
     <string name="iptv_settings_start_up_report">"Opstartrapport"</string>
     <string name="iptv_settings_what_live_tv_did_while_loading_this_time">"Wat live tv deze keer deed tijdens het laden, hoe lang het duurde en wat er misging"</string>
     <string name="iptv_settings_developer_tools">"Ontwikkelaarstools"</string>
@@ -641,8 +637,6 @@
     <string name="iptv_settings_updated_at">"Bijgewerkt %1$s"</string>
     <string name="iptv_settings_account_details">"Account: %1$s"</string>
     <string name="iptv_settings_catchup_zone_value">"Tijdzone voor catch-up: %1$s"</string>
-    <string name="iptv_settings_catchup_format_value">"Catch-up-formaat: %1$s"</string>
-    <string name="iptv_settings_catchup_format_always">"Altijd %1$s"</string>
     <string name="iptv_settings_guide_shift_value">"Tijdverschuiving van de gids: %1$s"</string>
     <string name="iptv_settings_catchup_shift_value">"Tijdverschuiving voor catch-up: %1$s"</string>
     <string name="iptv_settings_time_shift_value">"Tijdverschuiving: %1$s"</string>
@@ -668,8 +662,6 @@
     <string name="iptv_settings_sync_vpn_description">"VPN-configuraties, gekozen profiel en reikwijdte van de automatische bescherming."</string>
     <string name="iptv_settings_sync_favorites">"Favorieten en groepen"</string>
     <string name="iptv_settings_sync_favorites_description">"Favoriete zenders, verborgen zenders en groepsvolgorde."</string>
-    <string name="iptv_settings_sync_home_rows">"Rijen op Start"</string>
-    <string name="iptv_settings_sync_home_rows_description">"Live tv-, Sport- en On demand-rijen die je aan Start hebt toegevoegd. Ook gedeeld met je telefoon."</string>
     <string name="iptv_settings_sync_sports_description">"Gevolgde teams en competities, en Competities kiezen."</string>
     <string name="iptv_settings_sync_calendar">"Kalender"</string>
     <string name="iptv_settings_sync_calendar_description">"Gevolgde en verborgen series."</string>
@@ -682,9 +674,7 @@
     <string name="iptv_settings_yesterday">"gisteren"</string>
     <string name="iptv_settings_expiry_expired">"verlopen"</string>
     <string name="iptv_settings_playlists_on_this_profile">"Afspeellijsten in dit profiel"</string>
-    <string name="iptv_settings_playlists_on_this_profile_sub">"Kies welke gedeelde afspeellijsten dit profiel toont. Bronnen blijven gedeeld."</string>
     <string name="iptv_settings_playlists_on_this_profile_hint">"Zet een afspeellijst uit om de zenders en groepen ervan in dit profiel te verbergen. Andere profielen houden hun eigen keuzes."</string>
-    <string name="iptv_settings_playlists_visible_count">"%1$d van %2$d"</string>
     <string name="iptv_settings_hold_to_jump_to_the_ends">"Ingedrukt houden om naar de uiteinden te springen"</string>
     <string name="iptv_settings_how_long_to_hold_up_or_down_in_the_group_list">"Hoe lang u Omhoog of Omlaag in de groepenlijst ingedrukt houdt om naar boven of onderen te springen. Normaal scrollen wordt niet beïnvloed."</string>
     <string name="iptv_settings_seconds_short">"%1$s s"</string>
@@ -700,9 +690,6 @@
     <string name="iptv_settings_group_tags_count">"%1$d zenders · %2$d groepen"</string>
     <string name="iptv_settings_group_tags_clear">"Alles wissen"</string>
     <string name="iptv_settings_group_tags_done">"Klaar"</string>
-    <string name="iptv_settings_restore_from_file">"Herstellen uit bestand"</string>
-    <string name="iptv_settings_restore_from_file_hint">"Kies een Nuvio Live TV-back-up (.json) van een USB-stick of Downloads."</string>
-    <string name="iptv_settings_restore_from_file_confirm">"Dit vervangt de Live TV-instellingen van deze tv door de gekozen back-up."</string>
     <string name="iptv_settings_restore_file_invalid">"Dat bestand is geen Nuvio Live TV-back-up."</string>
     <string name="iptv_settings_restore_file_empty">"Die back-up bevat geen afspeellijsten of gidsen."</string>
     <string name="iptv_settings_restore_file_done">"Live TV-instellingen hersteld."</string>
@@ -768,30 +755,5 @@
     <string name="iptv_settings_dns_service_desc">"Omzeilt internetbedrijven die IPTV-servers blokkeren. Omzeilt advertentieblokkers voor thuis en gezinsfilters."</string>
     <string name="iptv_settings_hide_stray_entries">"Verberg verdwaalde vermeldingen"</string>
     <string name="iptv_settings_hide_stray_entries_desc">"Laat vreemde restjes achterwege die sommige providers aan hun afspeellijsten toevoegen, zoals een aflevering van een show in een eigen groep met één item. Echte kanalen zijn nooit verborgen"</string>
-    <string name="iptv_settings_hide_non_english_titles">"Niet-Engelstalige titels verbergen"</string>
-    <string name="iptv_settings_hide_non_english_titles_sub">"Laat films en series weg die in een andere taal zijn gemaakt (gecontroleerd met TMDB en de taalgroepen en -labels van je provider). Verborgen titels worden nooit geladen of opgezocht."</string>
-    <string name="iptv_settings_number_of_channels">"Aantal zenders"</string>
-    <string name="iptv_settings_lock_playlist_logins">"Inloggegevens van playlists vergrendelen"</string>
-    <string name="iptv_settings_lock_playlist_logins_description">"Voor het bewerken van playlists, gidsen en de netwerkmap en het maken van back-ups is de pincode nodig. Wachtwoorden worden als puntjes getoond."</string>
-    <string name="iptv_settings_enter_pin_for_logins">"Voer je pincode in om de inloggegevens van playlists te zien"</string>
-    <string name="iptv_settings_delete_recordings_after">"Opnames verwijderen na"</string>
-    <string name="iptv_settings_delete_recordings_after_off">"Opnames blijven staan tot je ze verwijdert"</string>
-    <string name="iptv_settings_delete_recordings_after_on">"Klaar opnames die ouder zijn worden vanzelf verwijderd"</string>
-    <string name="iptv_settings_delete_recordings_after_note">"Opnames die al ouder zijn worden meteen verwijderd. Opnames met Altijd bewaren (in het menu van een opname), deels bekeken of nog bezig worden nooit verwijderd."</string>
-    <string name="iptv_settings_recording_keep_days_n">"%1$d dagen"</string>
-    <string name="iptv_settings_picture_sound_and_pausing">"Beeld, geluid en pauzeren"</string>
-    <string name="iptv_settings_recordings_tab_subtitle">"Waar opnames worden opgeslagen, de netwerkmap en hoe lang ze bewaard blijven"</string>
-    <string name="iptv_settings_skip_commercials">Knop Reclame overslaan tonen (BETA)</string>
-    <string name="iptv_settings_skip_commercials_summary">Toont een knop om gemarkeerde reclameblokken in klaar opnames over te slaan.</string>
     <string name="iptv_skip_commercials">Reclame overslaan</string>
-    <string name="iptv_dvr_detect">Reclame op dit apparaat herkennen (BETA)</string>
-    <string name="iptv_dvr_detect_summary">Zoekt reclameblokken in nieuwe opnames als dit apparaat niet in gebruik is.</string>
-    <string name="iptv_dvr_auto_skip">Reclame automatisch overslaan (BETA)</string>
-    <string name="iptv_dvr_auto_skip_summary">Springt over gemarkeerde blokken bij het afspelen van een opname. Spoel terug om een overgeslagen blok te zien.</string>
-    <string name="iptv_dvr_scanning">Opnames worden op reclame gecontroleerd</string>
-    <string name="iptv_dvr_scan_action">Reclameblokken herkennen</string>
-    <string name="iptv_group_duplicate_channels">Dubbele zenders samenvoegen</string>
-    <string name="iptv_group_duplicate_channels_hint">Eén rij per zender. Andere streams van de gemarkeerde zender worden gecontroleerd en bij de back-ups bewaard.</string>
-    <string name="iptv_dvr_status_title">Reclame</string>
-    <string name="iptv_dvr_status_checking">Zoekt naar reclame…</string>
 </resources>

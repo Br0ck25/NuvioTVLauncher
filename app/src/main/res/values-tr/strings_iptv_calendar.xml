@@ -25,7 +25,6 @@
     <string name="iptv_cal_nothing_filter">"Bu filtreyle hiçbir şey yok."</string>
     <string name="iptv_cal_no_bells">"Henüz zil çalınmadı"</string>
     <string name="iptv_cal_bell_help">"Takip etmek için bir programın sayfasında, Live TV’de veya Arama’da zili etkinleştirin (OK’ı basılı tutun)."</string>
-    <string name="iptv_cal_no_hidden">"Gizli program yok."</string>
     <string name="iptv_cal_on_now">"ŞİMDİ"</string>
     <string name="iptv_cal_out_home">"Evde izlemelik"</string>
     <string name="iptv_cal_title_hidden">"başlık gizli: henüz oraya gelmediniz"</string>

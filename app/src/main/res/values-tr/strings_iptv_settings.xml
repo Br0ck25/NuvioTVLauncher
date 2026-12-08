@@ -277,8 +277,6 @@
     <string name="iptv_settings_start_in_full_screen">"Tam ekranda başlat"</string>
     <string name="iptv_settings_the_first_time_you_open_live_tv_after">"Uygulamayı başlattıktan sonra Canlı TV’yi ilk açtığında son kanalın tam ekranda oynar"</string>
     <string name="iptv_settings_moving_around">"Gezinme"</string>
-    <string name="iptv_settings_simple_live_tv">"Basit Canlı TV"</string>
-    <string name="iptv_settings_simple_live_tv_description">"Canlı TV izlerken OK son izlenen kanalları açar. TV rehberini açmak için OK tuşuna tekrar basın."</string>
     <string name="iptv_simple_live_tv_guide">"TV rehberi"</string>
     <string name="iptv_simple_live_tv_recent_channels">"Son izlenen kanallar"</string>
     <string name="iptv_simple_live_tv_no_recent_channels">"İzlediğiniz kanallar burada görünür."</string>
@@ -453,8 +451,6 @@
     <string name="iptv_settings_drive_not_listed">"Sürücü listede yok mu?"</string>
     <string name="iptv_settings_help">"Yardım"</string>
     <string name="iptv_settings_crash_report_start_up_report">"Çökme raporu · Başlangıç raporu"</string>
-    <string name="iptv_settings_crash_report">"Çökme raporu"</string>
-    <string name="iptv_settings_the_last_time_the_app_crashed_froze_or">"Uygulamanın son çöktüğü, donduğu veya kapatıldığı an. Göndermek için kodu telefonunla tara."</string>
     <string name="iptv_settings_start_up_report">"Başlangıç raporu"</string>
     <string name="iptv_settings_what_live_tv_did_while_loading_this_time">"Canlı TV’nin bu sefer yüklenirken ne yaptığı, ne kadar sürdüğü ve neyin başarısız olduğu"</string>
     <string name="iptv_settings_developer_tools">"Geliştirici araçları"</string>
@@ -641,8 +637,6 @@
     <string name="iptv_settings_updated_at">"Güncellendi: %1$s"</string>
     <string name="iptv_settings_account_details">"Hesap: %1$s"</string>
     <string name="iptv_settings_catchup_zone_value">"Catch-up saat dilimi: %1$s"</string>
-    <string name="iptv_settings_catchup_format_value">"Catch-up biçimi: %1$s"</string>
-    <string name="iptv_settings_catchup_format_always">"Her zaman %1$s"</string>
     <string name="iptv_settings_guide_shift_value">"Rehber saat kaydırması: %1$s"</string>
     <string name="iptv_settings_catchup_shift_value">"Catch-up saat kaydırması: %1$s"</string>
     <string name="iptv_settings_time_shift_value">"Saat kaydırması: %1$s"</string>
@@ -668,8 +662,6 @@
     <string name="iptv_settings_sync_vpn_description">"VPN yapılandırmaları, seçili profil ve otomatik korumanın kapsamı."</string>
     <string name="iptv_settings_sync_favorites">"Favoriler ve gruplar"</string>
     <string name="iptv_settings_sync_favorites_description">"Favori kanallar, gizli kanallar ve grup sırası."</string>
-    <string name="iptv_settings_sync_home_rows">"Ana sayfa satırları"</string>
-    <string name="iptv_settings_sync_home_rows_description">"Ana sayfaya eklediğin Canlı TV, Spor ve İsteğe Bağlı satırları. Telefonunla da paylaşılır."</string>
     <string name="iptv_settings_sync_sports_description">"Takip edilen takımlar ve ligler ile Ligleri seç."</string>
     <string name="iptv_settings_sync_calendar">"Takvim"</string>
     <string name="iptv_settings_sync_calendar_description">"Takip edilen ve gizlenen diziler."</string>
@@ -682,9 +674,7 @@
     <string name="iptv_settings_yesterday">"dün"</string>
     <string name="iptv_settings_expiry_expired">"süresi doldu"</string>
     <string name="iptv_settings_playlists_on_this_profile">"Bu profildeki oynatma listeleri"</string>
-    <string name="iptv_settings_playlists_on_this_profile_sub">"Bu profilin hangi paylaşılan oynatma listelerini göstereceğini seçin. Kaynaklar paylaşılan olarak kalır."</string>
     <string name="iptv_settings_playlists_on_this_profile_hint">"Bu profilde kanallarını ve gruplarını gizlemek için bir oynatma listesini kapatın. Diğer profiller kendi seçimlerini korur."</string>
-    <string name="iptv_settings_playlists_visible_count">"%1$d / %2$d"</string>
     <string name="iptv_settings_hold_to_jump_to_the_ends">"Uçlara atlamak için basılı tutun"</string>
     <string name="iptv_settings_how_long_to_hold_up_or_down_in_the_group_list">"Grup listesinde başa veya sona atlamak için Yukarı veya Aşağı tuşunu ne kadar basılı tutacağınız. Normal kaydırma etkilenmez."</string>
     <string name="iptv_settings_seconds_short">"%1$s sn"</string>
@@ -700,9 +690,6 @@
     <string name="iptv_settings_group_tags_count">"%1$d kanal · %2$d grup"</string>
     <string name="iptv_settings_group_tags_clear">"Tümünü temizle"</string>
     <string name="iptv_settings_group_tags_done">"Bitti"</string>
-    <string name="iptv_settings_restore_from_file">"Dosyadan geri yükle"</string>
-    <string name="iptv_settings_restore_from_file_hint">"USB sürücüden veya İndirilenler'den bir Nuvio Live TV yedeği (.json) seçin."</string>
-    <string name="iptv_settings_restore_from_file_confirm">"Bu, bu TV'nin Live TV kurulumunu seçilen yedekle değiştirir."</string>
     <string name="iptv_settings_restore_file_invalid">"Bu dosya bir Nuvio Live TV yedeği değil."</string>
     <string name="iptv_settings_restore_file_empty">"Bu yedekte oynatma listesi veya rehber yok."</string>
     <string name="iptv_settings_restore_file_done">"Live TV kurulumu geri yüklendi."</string>
@@ -768,30 +755,5 @@
     <string name="iptv_settings_dns_service_desc">"IPTV sunucularını engelleyen internet şirketlerini atlatır. Evdeki reklam engelleyicileri ve aile filtrelerini ortadan kaldırır."</string>
     <string name="iptv_settings_hide_stray_entries">"Başıboş Girişleri Gizle"</string>
     <string name="iptv_settings_hide_stray_entries_desc">"Bazı sağlayıcıların kendi tek öğe grubunda yer alan bir gösteri bölümü gibi çalma listelerine eklediği tuhaf artıkları dışarıda bırakır. Gerçek kanallar asla gizlenmez"</string>
-    <string name="iptv_settings_hide_non_english_titles">"İngilizce olmayan yapımları gizle"</string>
-    <string name="iptv_settings_hide_non_english_titles_sub">"Başka bir dilde çekilmiş filmleri ve dizileri gizler (TMDB ile ve sağlayıcınızın dil grupları ve etiketleriyle kontrol edilir). Gizlenen yapımlar hiçbir zaman yüklenmez veya aranmaz."</string>
-    <string name="iptv_settings_number_of_channels">"Kanal sayısı"</string>
-    <string name="iptv_settings_lock_playlist_logins">"Oynatma listesi giriş bilgilerini kilitle"</string>
-    <string name="iptv_settings_lock_playlist_logins_description">"Oynatma listelerini, rehberleri ve ağ klasörünü düzenlemek ve yedek almak için PIN gerekir. Şifreler nokta olarak gösterilir."</string>
-    <string name="iptv_settings_enter_pin_for_logins">"Giriş bilgilerini görmek için PIN\'inizi girin"</string>
-    <string name="iptv_settings_delete_recordings_after">"Kayıtları şu süre sonra sil"</string>
-    <string name="iptv_settings_delete_recordings_after_off">"Kayıtlar siz silene kadar kalır"</string>
-    <string name="iptv_settings_delete_recordings_after_on">"Bundan eski bitmiş kayıtlar kendiliğinden silinir"</string>
-    <string name="iptv_settings_delete_recordings_after_note">"Zaten daha eski olan kayıtlar hemen silinir. Sonsuza Kadar Sakla olarak işaretlenenler (kaydın menüsünden), kısmen izlenenler veya hâlâ kaydedilenler asla silinmez."</string>
-    <string name="iptv_settings_recording_keep_days_n">"%1$d gün"</string>
-    <string name="iptv_settings_picture_sound_and_pausing">"Görüntü, ses ve duraklatma"</string>
-    <string name="iptv_settings_recordings_tab_subtitle">"Kayıtların kaydedildiği yer, ağ klasörü ve ne kadar süre tutulacakları"</string>
-    <string name="iptv_settings_skip_commercials">Reklamları atla düğmesini göster (BETA)</string>
-    <string name="iptv_settings_skip_commercials_summary">Biten kayıtlarda işaretli reklam aralarında bir atlama düğmesi gösterir.</string>
     <string name="iptv_skip_commercials">Reklamları atla</string>
-    <string name="iptv_dvr_detect">Bu cihazda reklamları algıla (BETA)</string>
-    <string name="iptv_dvr_detect_summary">Cihaz boştayken yeni kayıtlarda reklam aralarını arar.</string>
-    <string name="iptv_dvr_auto_skip">Reklamları otomatik atla (BETA)</string>
-    <string name="iptv_dvr_auto_skip_summary">Kayıt oynatılırken işaretli araları atlar. Atlanan bir arayı izlemek için geri sarın.</string>
-    <string name="iptv_dvr_scanning">Kayıtlarda reklam aranıyor</string>
-    <string name="iptv_dvr_scan_action">Reklam aralarını algıla</string>
-    <string name="iptv_group_duplicate_channels">Yinelenen kanalları grupla</string>
-    <string name="iptv_group_duplicate_channels_hint">Her kanal için tek satır. Seçili kanalın diğer yayınları kontrol edilir ve yedeklerde tutulur.</string>
-    <string name="iptv_dvr_status_title">Reklamlar</string>
-    <string name="iptv_dvr_status_checking">Reklamlar aranıyor…</string>
 </resources>

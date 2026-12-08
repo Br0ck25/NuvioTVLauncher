@@ -1,6 +1,5 @@
 <resources>
     <string name="usenet_title">Usenet</string>
-    <string name="stream_test_local_stream">Luồng phát gần nhất được truyền trực tiếp từ thiết bị này và đã đóng cùng lúc khi dừng phát nên không có máy chủ nào để kiểm tra.</string>
     <string name="usenet_hole_filling">Lấp đầy mảnh dữ liệu còn thiếu</string>
     <string name="usenet_hole_filling_description">Cố gắng phát tiếp qua các khoảng trống nhỏ trong video bị hỏng. Nội dung thiếu có thể gây lỗi hình ảnh hoặc âm thanh và một số video vẫn có thể không phát được. Mặc định tắt. Áp dụng cho luồng phát tiếp theo.</string>
     <string name="usenet_max_missing_articles">Mảnh dữ liệu còn thiếu tối đa</string>
@@ -105,11 +104,6 @@
     <string name="usenet_reason_timed_out">Mất quá nhiều thời gian để mở</string>
     <string name="usenet_reason_playback_failed">Phát lại thất bại</string>
     <!-- Error screen, after the HTTP status line, for a stream the Usenet engine gave up on. -->
-    <string name="player_error_usenet_missing_parts">\n\nBản phát hành này bị thiếu phần dữ liệu trên nhà cung cấp Usenet của bạn (đã bị xóa hoặc tải lên chưa hoàn tất). Vui lòng thử bản phát hành khác.</string>
-    <string name="player_error_usenet_damaged_parts">\n\nMột số phần của bản phát hành này bị hỏng trên nhà cung cấp Usenet của bạn, hoặc được đóng gói theo cách không thể phát trực tuyến. Vui lòng thử bản phát hành khác.</string>
-    <string name="player_error_usenet_provider_login">\n\nNhà cung cấp Usenet của bạn đã từ chối đăng nhập. Vui lòng kiểm tra tên người dùng và mật khẩu của nhà cung cấp trong cài đặt Usenet.</string>
-    <string name="player_error_usenet_provider_quota">\n\nHạn mức tải xuống từ nhà cung cấp Usenet của bạn đã dùng hết. Vui lòng kiểm tra tài khoản với nhà cung cấp.</string>
-    <string name="player_error_usenet_empty_release">\n\nBản phát hành này không có video thực sự nào bên trong. Vui lòng thử bản phát hành khác.</string>
     <string name="usenet_indexer_search_paused">%1$s: đã đạt giới hạn trình chỉ mục, tạm dừng đến %2$s.</string>
     <string name="usenet_indexer_search_failed">%1$s: tìm kiếm trên trình chỉ mục thất bại. Vui lòng kiểm tra URL API, khóa và các giới hạn.</string>
     <string name="usenet_size_season_share">Cả mùa %1$s (~%2$s mỗi tập)</string>

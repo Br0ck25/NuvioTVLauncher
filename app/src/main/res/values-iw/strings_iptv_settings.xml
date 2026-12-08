@@ -277,8 +277,6 @@
     <string name="iptv_settings_start_in_full_screen">"התחלה במסך מלא"</string>
     <string name="iptv_settings_the_first_time_you_open_live_tv_after">"בפעם הראשונה שפותחים את Live TV אחרי הפעלת האפליקציה, הערוץ האחרון מתנגן במסך מלא"</string>
     <string name="iptv_settings_moving_around">"תנועה"</string>
-    <string name="iptv_settings_simple_live_tv">"טלוויזיה חיה במצב פשוט"</string>
-    <string name="iptv_settings_simple_live_tv_description">"במהלך צפייה בשידור חי, לחיצה על OK פותחת את הערוצים האחרונים. לחיצה נוספת על OK פותחת את מדריך הטלוויזיה."</string>
     <string name="iptv_simple_live_tv_guide">"מדריך הטלוויזיה"</string>
     <string name="iptv_simple_live_tv_recent_channels">"הערוצים האחרונים"</string>
     <string name="iptv_simple_live_tv_no_recent_channels">"הערוצים שצפית בהם יופיעו כאן."</string>
@@ -453,8 +451,6 @@
     <string name="iptv_settings_drive_not_listed">"הכונן לא מופיע?"</string>
     <string name="iptv_settings_help">"עזרה"</string>
     <string name="iptv_settings_crash_report_start_up_report">"דוח קריסה · דוח הפעלה"</string>
-    <string name="iptv_settings_crash_report">"דוח קריסה"</string>
-    <string name="iptv_settings_the_last_time_the_app_crashed_froze_or">"הפעם האחרונה שהאפליקציה קרסה, קפאה או נסגרה. סרקו את הקוד בטלפון כדי לשלוח אותו."</string>
     <string name="iptv_settings_start_up_report">"דוח הפעלה"</string>
     <string name="iptv_settings_what_live_tv_did_while_loading_this_time">"מה Live TV עשה בזמן הטעינה הפעם, כמה זמן זה לקח ומה נכשל"</string>
     <string name="iptv_settings_developer_tools">"כלי מפתחים"</string>
@@ -641,8 +637,6 @@
     <string name="iptv_settings_updated_at">"עודכן %1$s"</string>
     <string name="iptv_settings_account_details">"חשבון: %1$s"</string>
     <string name="iptv_settings_catchup_zone_value">"אזור זמן לצפייה חוזרת: %1$s"</string>
-    <string name="iptv_settings_catchup_format_value">"פורמט צפייה חוזרת: %1$s"</string>
-    <string name="iptv_settings_catchup_format_always">"תמיד %1$s"</string>
     <string name="iptv_settings_guide_shift_value">"הסטת זמן למדריך: %1$s"</string>
     <string name="iptv_settings_catchup_shift_value">"הסטת זמן לצפייה חוזרת: %1$s"</string>
     <string name="iptv_settings_time_shift_value">"הסטת זמן: %1$s"</string>
@@ -678,8 +672,6 @@
     <string name="iptv_settings_sync_vpn_description">"תצורות VPN, הפרופיל הנבחר והיקף ההגנה האוטומטית."</string>
     <string name="iptv_settings_sync_favorites">"מועדפים וקבוצות"</string>
     <string name="iptv_settings_sync_favorites_description">"ערוצים מועדפים, ערוצים מוסתרים וסדר הקבוצות."</string>
-    <string name="iptv_settings_sync_home_rows">"שורות בדף הבית"</string>
-    <string name="iptv_settings_sync_home_rows_description">"שורות טלוויזיה חיה, ספורט ותוכן לפי דרישה שהוספת לדף הבית. משותפות גם עם הטלפון שלך."</string>
     <string name="iptv_settings_sync_sports_description">"קבוצות וליגות שעוקבים אחריהן, ובחירת ליגות."</string>
     <string name="iptv_settings_sync_calendar">"לוח שנה"</string>
     <string name="iptv_settings_sync_calendar_description">"תוכניות במעקב ומוסתרות."</string>
@@ -710,30 +702,5 @@
     <string name="iptv_settings_dns_service_desc">"עוקף ספקי אינטרנט שחוסמים שרתי IPTV. עוקף גם חוסמי פרסומות ומסנני משפחה בבית."</string>
     <string name="iptv_settings_hide_stray_entries">"הסתרת פריטים תועים"</string>
     <string name="iptv_settings_hide_stray_entries_desc">"משמיט שאריות מוזרות שחלק מהספקים מוסיפים לרשימות, כמו פרק בודד בקבוצה משלו. ערוצים אמיתיים אף פעם לא מוסתרים"</string>
-    <string name="iptv_settings_hide_non_english_titles">"הסתר כותרים שאינם באנגלית"</string>
-    <string name="iptv_settings_hide_non_english_titles_sub">"משמיט סרטים וסדרות שנעשו בשפה אחרת (נבדק מול TMDB ומול קבוצות ותוויות השפה של הספק שלך). כותרים מוסתרים לעולם לא נטענים או נבדקים."</string>
-    <string name="iptv_settings_number_of_channels">"מספר ערוצים"</string>
-    <string name="iptv_settings_lock_playlist_logins">"נעילת פרטי התחברות של רשימות השמעה"</string>
-    <string name="iptv_settings_lock_playlist_logins_description">"עריכת רשימות השמעה, מדריכים ותיקיית הרשת, ויצירת גיבויים, דורשות קוד PIN. סיסמאות מוצגות כנקודות."</string>
-    <string name="iptv_settings_enter_pin_for_logins">"הזן את קוד ה-PIN כדי לראות את פרטי ההתחברות"</string>
-    <string name="iptv_settings_delete_recordings_after">"מחיקת הקלטות אחרי"</string>
-    <string name="iptv_settings_delete_recordings_after_off">"ההקלטות נשמרות עד שתמחק אותן"</string>
-    <string name="iptv_settings_delete_recordings_after_on">"הקלטות שהסתיימו וישנות יותר נמחקות אוטומטית"</string>
-    <string name="iptv_settings_delete_recordings_after_note">"הקלטות שכבר ישנות יותר נמחקות מיד. הקלטות שסומנו \"שמור לתמיד\" (בתפריט ההקלטה), שנצפו חלקית או שעדיין מוקלטות לעולם לא נמחקות."</string>
-    <string name="iptv_settings_recording_keep_days_n">"%1$d ימים"</string>
-    <string name="iptv_settings_picture_sound_and_pausing">"תמונה, צליל והשהיה"</string>
-    <string name="iptv_settings_recordings_tab_subtitle">"היכן נשמרות ההקלטות, תיקיית הרשת וכמה זמן הן נשמרות"</string>
-    <string name="iptv_settings_skip_commercials">הצגת הכפתור \'דילוג על פרסומות\' (BETA)</string>
-    <string name="iptv_settings_skip_commercials_summary">מציג כפתור דילוג בהפסקות פרסומות מסומנות בהקלטות שהסתיימו.</string>
     <string name="iptv_skip_commercials">דילוג על פרסומות</string>
-    <string name="iptv_dvr_detect">זיהוי פרסומות במכשיר הזה (BETA)</string>
-    <string name="iptv_dvr_detect_summary">מחפש הפסקות פרסומות בהקלטות חדשות כשהמכשיר לא בשימוש.</string>
-    <string name="iptv_dvr_auto_skip">דילוג אוטומטי על פרסומות (BETA)</string>
-    <string name="iptv_dvr_auto_skip_summary">מדלג על הפסקות מסומנות בזמן ניגון הקלטה. חזרו אחורה כדי לצפות בהפסקה שדולגה.</string>
-    <string name="iptv_dvr_scanning">מחפש פרסומות בהקלטות</string>
-    <string name="iptv_dvr_scan_action">זיהוי הפסקות פרסומות</string>
-    <string name="iptv_group_duplicate_channels">איחוד ערוצים כפולים</string>
-    <string name="iptv_group_duplicate_channels_hint">שורה אחת לכל תחנה. שידורים אחרים של התחנה המסומנת נבדקים ונשמרים בגיבויים.</string>
-    <string name="iptv_dvr_status_title">פרסומות</string>
-    <string name="iptv_dvr_status_checking">בודק פרסומות…</string>
 </resources>

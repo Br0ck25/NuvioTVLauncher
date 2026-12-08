@@ -25,7 +25,6 @@
     <string name="iptv_cal_nothing_filter">"Здесь ничего нет с этим фильтром."</string>
     <string name="iptv_cal_no_bells">"Колокольчики ещё не включены"</string>
     <string name="iptv_cal_bell_help">"Включите колокольчик на странице передачи, в Live TV или в Поиске (удерживайте OK), чтобы отслеживать её."</string>
-    <string name="iptv_cal_no_hidden">"Скрытых передач нет."</string>
     <string name="iptv_cal_on_now">"СЕЙЧАС"</string>
     <string name="iptv_cal_out_home">"Смотреть дома"</string>
     <string name="iptv_cal_title_hidden">"название скрыто: вы ещё не дошли до этого"</string>

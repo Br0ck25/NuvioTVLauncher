@@ -47,7 +47,6 @@
     <string name="music_account_sign_out_youtube">Sign out of YouTube Music</string>
     <string name="music_account_qr">QR code to sign in</string>
 
-    <string name="music_settings_title">Settings</string>
     <string name="music_settings_screen_title">Music settings</string>
     <string name="music_settings_subtitle">Playback, sound, downloads and timers</string>
     <string name="music_settings_hint">LEFT / RIGHT TO CHANGE</string>
@@ -138,7 +137,6 @@
     <string name="music_p2_pause_all">Pause all</string>
     <string name="music_p2_play_a_track_to_see">Play a track to see its lyrics.</string>
     <string name="music_p2_playing_from_nuvio_music">PLAYING FROM NUVIO MUSIC</string>
-    <string name="music_p2_playing_from_this_device">PLAYING FROM THIS DEVICE</string>
     <string name="music_p2_playlists_from_your_youtube_music">Playlists from your YouTube Music account will appear here.</string>
     <string name="music_p2_plug_in_a_usb_drive">Plug in a USB drive with audio files, then press Scan.</string>
     <string name="music_p2_popular">Popular</string>
@@ -304,7 +302,6 @@
     <string name="music_settings_detail_skip_silence">"Skips long silent passages inside a track."</string>
     <string name="music_settings_pauses_in">"Pauses in %1$s."</string>
     <string name="music_account_scan_or_go">"Scan the code with your phone, or go to %1$s and enter:"</string>
-    <string name="music_settings_applied">"Applied to the music player."</string>
     <string name="music_settings_unsupported">"Not supported on this device; the choice is remembered."</string>
     <string name="music_account_waiting_approve">"Waiting for you to approve it."</string>
     <string name="music_account_follow_google">"Your likes, playlists and personalised Home will follow the same Google account you use for YouTube on this TV."</string>
@@ -417,7 +414,6 @@
     <string name="music_home_your_playlists">"Your playlists"</string>
     <string name="music_home_because">"Because you listened"</string>
     <string name="music_home_from_account">"From your account"</string>
-    <string name="music_settings_home_rows">"Home rows"</string>
     <string name="music_settings_home_rows_detail">"Left/Right moves a row; OK shows or hides it"</string>
     <string name="music_settings_row_position">"%1$d of %2$d"</string>
     <string name="music_settings_row_hidden">"Hidden"</string>

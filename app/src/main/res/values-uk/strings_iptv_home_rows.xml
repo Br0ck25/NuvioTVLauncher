@@ -2,14 +2,12 @@
 <resources>
     <string name="home_rows_add_button">"Додати рядок"</string>
     <string name="home_rows_add_button_hint">"Канали Live TV або матчі зі Спорту, що йдуть зараз"</string>
-    <string name="home_rows_edit">"Змінити"</string>
     <string name="home_rows_type_live">"Live TV"</string>
     <string name="home_rows_type_sports">"Спорт"</string>
     <string name="home_rows_desc_channels">"%1$s · до %2$d каналів"</string>
     <string name="home_rows_desc_sports">"%1$s · до %2$d матчів"</string>
     <string name="home_rows_add_title">"Додати рядок"</string>
     <string name="home_rows_add_subtitle">"Він з’явиться на самому верху Головної. Переміщуйте його в цьому списку, як будь-який інший рядок."</string>
-    <string name="home_rows_add_hint">"Виберіть, що показує рядок."</string>
     <string name="home_rows_section_live">"Live TV"</string>
     <string name="home_rows_section_sports">"Спорт"</string>
     <string name="home_rows_pick_favorites">"Обране"</string>
@@ -22,7 +20,6 @@
     <string name="home_rows_pick_my_group_title">"Виберіть одну з ваших груп"</string>
     <string name="home_rows_pick_sports_all">"Зараз в ефірі: увесь спорт"</string>
     <string name="home_rows_pick_sports_all_hint">"Зараз, потім скоро почнуться"</string>
-    <string name="home_rows_pick_sports_all_detail">"Матчі, що йдуть зараз і мають канал, потім матчі, які ось-ось почнуться. Ті самі картки, що на сторінці Спорту."</string>
     <string name="home_rows_pick_sports_one">"Зараз в ефірі: одна ліга чи вид спорту"</string>
     <string name="home_rows_pick_sports_one_title">"Виберіть вид спорту або лігу"</string>
     <string name="home_rows_sports_heading">"Види спорту"</string>
@@ -55,14 +52,12 @@
     <string name="home_rows_option_ok_plays_game_hint">"Утримуйте OK, щоб відкрити сторінку матчу"</string>
     <string name="home_rows_option_soon">"Показувати матчі, що скоро почнуться"</string>
     <string name="home_rows_option_soon_hint">"Після матчів в ефірі — матчі, що почнуться протягом пів години"</string>
-    <string name="home_rows_option_limit">"Найбільше карток у рядку"</string>
     <string name="home_rows_option_shape">"Форма карток"</string>
     <string name="home_rows_shape_auto">"Як у макеті Головної"</string>
     <string name="home_rows_shape_portrait">"Вертикальні"</string>
     <string name="home_rows_shape_landscape">"Горизонтальні"</string>
     <string name="home_rows_option_remove">"Видалити цей рядок"</string>
     <string name="home_rows_vod_continue_title">"Продовжити перегляд On Demand"</string>
-    <string name="home_rows_vod_continue_hint">"Фільми й серії від провайдера, які ви почали й не додивилися, спершу останні. OK продовжує з того місця, де ви зупинилися"</string>
     <string name="home_rows_add_pick_subtitle">"Виберіть одне. Це стане окремим рядком на головній."</string>
     <string name="home_rows_add_position">"%1$d з %2$d"</string>
     <string name="home_rows_add_keys_main">"OK — вибрати · Назад — закрити"</string>
@@ -72,11 +67,6 @@
     <string name="home_rows_pick_sports_one_hint">"Лише матчі вибраного виду спорту чи ліги"</string>
     <string name="home_rows_pick_vod_group_hint">"Категорія фільмів або серіалів вашого провайдера"</string>
     <string name="home_rows_pick_vod_continue_hint">"Розпочаті фільми й серії, останні переглянуті першими"</string>
-    <string name="home_rows_web_back">"Назад"</string>
-    <string name="home_rows_web_done">"Готово"</string>
-    <string name="home_rows_confirm_added">"Рядки додано на головну"</string>
-    <string name="home_rows_confirm_removed">"Рядки видалено з головної"</string>
-    <string name="home_rows_confirm_changed">"Налаштування рядків змінено"</string>
     <string name="home_rows_shape_step_title">"Форма карток"</string>
     <string name="home_rows_shape_step_subtitle">"Як виглядають картки цього ряду. Це можна змінити пізніше в налаштуваннях ряду."</string>
     <string name="home_rows_shape_landscape_hint">"Широкі картки: найкраще для спорту (теніс, гольф, бокс тощо) і каналів"</string>
@@ -84,9 +74,6 @@
     <string name="home_rows_shape_auto_hint">"Як решта рядів головного екрана"</string>
     <string name="home_rows_shape_recommended">"Рекомендовано"</string>
     <string name="home_rows_until">"До %1$s"</string>
-    <string name="home_rows_playlist_names">"Назва плейлиста в заголовках рядів"</string>
-    <string name="home_rows_playlist_names_hint">"Ряди ТБ і відео за запитом із групи плейлиста показують, з якого він плейлиста (UK: Entertainment - HBStrong)."</string>
-    <string name="home_rows_limit_all">"Усі"</string>
     <string name="home_rows_type_vod">"On Demand"</string>
     <string name="home_rows_desc_vod">"%1$s · до %2$d позицій"</string>
     <string name="home_rows_hidden_empty">"Зараз нічого показати – приховано на головній"</string>
@@ -112,16 +99,8 @@
     <string name="home_rows_options_vod_subtitle">"Ряд On Demand"</string>
     <string name="home_rows_option_vod">"Позиції з"</string>
     <string name="home_hero_live">"НАЖИВО"</string>
-    <string name="home_hero_min_left">"Лишилося %1$d хв"</string>
-    <string name="home_hero_starting">"Починається зараз"</string>
-    <string name="home_hero_starts_in_min">"За %1$d хв"</string>
-    <string name="home_hero_starts_in_hours">"За %1$d год %2$d хв"</string>
     <string name="home_hero_watch_on">"Дивитися на"</string>
     <string name="home_hero_next">"ДАЛІ"</string>
-    <string name="home_rows_section_saved">"Збережене"</string>
     <string name="home_rows_downloads_title">"Завантажене"</string>
-    <string name="home_rows_pick_downloads_hint">"Завантажені фільми й серіали, спочатку нові"</string>
     <string name="home_rows_recordings_title">"Записи"</string>
-    <string name="home_rows_pick_recordings_hint">"Передачі, записані з Live TV, спочатку нові"</string>
-    <string name="home_rows_options_saved_subtitle">"Рядок збереженого"</string>
 </resources>

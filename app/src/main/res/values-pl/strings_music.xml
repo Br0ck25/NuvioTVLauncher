@@ -40,7 +40,6 @@
     <string name="music_account_close">Zamknij panel konta</string>
     <string name="music_account_sign_out_youtube">Wyloguj się z YouTube Music</string>
     <string name="music_account_qr">Kod QR do logowania</string>
-    <string name="music_settings_title">Ustawienia</string>
     <string name="music_settings_screen_title">Ustawienia muzyki</string>
     <string name="music_settings_subtitle">Odtwarzanie, dźwięk, pobieranie i timery</string>
     <string name="music_settings_hint">LEWO / PRAWO, ABY ZMIENIĆ</string>
@@ -130,7 +129,6 @@
     <string name="music_p2_pause_all">Wstrzymaj wszystko</string>
     <string name="music_p2_play_a_track_to_see">Odtwórz utwór, aby zobaczyć jego tekst.</string>
     <string name="music_p2_playing_from_nuvio_music">ODTWARZANIE MUZYKI NUVIO</string>
-    <string name="music_p2_playing_from_this_device">GRA Z TEGO URZĄDZENIA</string>
     <string name="music_p2_playlists_from_your_youtube_music">Tutaj pojawią się playlisty z Twojego konta YouTube Music.</string>
     <string name="music_p2_plug_in_a_usb_drive">Podłącz dysk USB z plikami audio, a następnie naciśnij przycisk Skanuj.</string>
     <string name="music_p2_popular">Popularne</string>
@@ -273,7 +271,6 @@
     <string name="music_settings_detail_skip_silence">"Pomija długie fragmenty ciszy w utworze."</string>
     <string name="music_settings_pauses_in">"Wstrzymanie za %1$s."</string>
     <string name="music_account_scan_or_go">"Zeskanuj kod telefonem lub przejdź do %1$s i wpisz:"</string>
-    <string name="music_settings_applied">"Zastosowano do odtwarzacza muzyki."</string>
     <string name="music_settings_unsupported">"Nieobsługiwane na tym urządzeniu; wybór zostanie zapamiętany."</string>
     <string name="music_account_waiting_approve">"Oczekiwanie na Twoje zatwierdzenie."</string>
     <string name="music_account_follow_google">"Twoje polubienia, playlisty i spersonalizowana strona główna będą korzystać z tego samego konta Google, którego używasz do YouTube na tym telewizorze."</string>

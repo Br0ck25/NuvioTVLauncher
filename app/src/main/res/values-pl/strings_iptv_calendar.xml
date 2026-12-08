@@ -25,7 +25,6 @@
     <string name="iptv_cal_nothing_filter">"Nic tu nie ma z tym filtrem."</string>
     <string name="iptv_cal_no_bells">"Nie ustawiono jeszcze dzwonka"</string>
     <string name="iptv_cal_bell_help">"Ustaw dzwonek na stronie programu, w Live TV lub w Wyszukiwaniu (przytrzymaj OK), aby go obserwować."</string>
-    <string name="iptv_cal_no_hidden">"Brak ukrytych programów."</string>
     <string name="iptv_cal_on_now">"TERAZ"</string>
     <string name="iptv_cal_out_home">"Do obejrzenia w domu"</string>
     <string name="iptv_cal_title_hidden">"tytuł ukryty: jeszcze do tego nie doszedłeś"</string>

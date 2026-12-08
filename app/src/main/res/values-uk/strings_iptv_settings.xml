@@ -277,8 +277,6 @@
     <string name="iptv_settings_start_in_full_screen">"Починати на весь екран"</string>
     <string name="iptv_settings_the_first_time_you_open_live_tv_after">"Під час першого відкриття Live TV після запуску застосунку останній канал відтворюється на весь екран"</string>
     <string name="iptv_settings_moving_around">"Навігація"</string>
-    <string name="iptv_settings_simple_live_tv">"Простий режим Live TV"</string>
-    <string name="iptv_settings_simple_live_tv_description">"Під час перегляду наживо кнопка OK відкриває нещодавні канали. Натисніть OK ще раз, щоб відкрити телегід."</string>
     <string name="iptv_simple_live_tv_guide">"Телегід"</string>
     <string name="iptv_simple_live_tv_recent_channels">"Нещодавні канали"</string>
     <string name="iptv_simple_live_tv_no_recent_channels">"Тут з’являться канали, які ви переглядаєте."</string>
@@ -453,8 +451,6 @@
     <string name="iptv_settings_drive_not_listed">"Диска немає в списку?"</string>
     <string name="iptv_settings_help">"Довідка"</string>
     <string name="iptv_settings_crash_report_start_up_report">"Звіт про збій · Звіт про запуск"</string>
-    <string name="iptv_settings_crash_report">"Звіт про збій"</string>
-    <string name="iptv_settings_the_last_time_the_app_crashed_froze_or">"Останній раз, коли застосунок збоїв, завис або закрився. Скануйте код телефоном, щоб надіслати."</string>
     <string name="iptv_settings_start_up_report">"Звіт про запуск"</string>
     <string name="iptv_settings_what_live_tv_did_while_loading_this_time">"Що Live TV робив під час цього завантаження, скільки це тривало й що не вдалося"</string>
     <string name="iptv_settings_developer_tools">"Інструменти розробника"</string>
@@ -641,8 +637,6 @@
     <string name="iptv_settings_updated_at">"Оновлено %1$s"</string>
     <string name="iptv_settings_account_details">"Обліковий запис: %1$s"</string>
     <string name="iptv_settings_catchup_zone_value">"Часовий пояс архіву: %1$s"</string>
-    <string name="iptv_settings_catchup_format_value">"Формат архіву: %1$s"</string>
-    <string name="iptv_settings_catchup_format_always">"Завжди %1$s"</string>
     <string name="iptv_settings_guide_shift_value">"Зсув часу телегіда: %1$s"</string>
     <string name="iptv_settings_catchup_shift_value">"Зсув часу архіву: %1$s"</string>
     <string name="iptv_settings_time_shift_value">"Зсув часу: %1$s"</string>
@@ -678,8 +672,6 @@
     <string name="iptv_settings_sync_vpn_description">"Конфігурації VPN, вибраний профіль і обсяг автоматичного захисту."</string>
     <string name="iptv_settings_sync_favorites">"Обране й групи"</string>
     <string name="iptv_settings_sync_favorites_description">"Обрані канали, приховані канали й порядок груп."</string>
-    <string name="iptv_settings_sync_home_rows">"Ряди на головній"</string>
-    <string name="iptv_settings_sync_home_rows_description">"Ряди ТБ наживо, Спорту та За запитом, додані на головну. Також доступні на телефоні."</string>
     <string name="iptv_settings_sync_sports_description">"Команди й ліги, за якими ви стежите, і «Вибрати ліги»."</string>
     <string name="iptv_settings_sync_calendar">"Календар"</string>
     <string name="iptv_settings_sync_calendar_description">"Відстежувані й приховані передачі."</string>
@@ -710,30 +702,5 @@
     <string name="iptv_settings_dns_service_desc">"Обходить інтернет-провайдерів, що блокують сервери IPTV. Також обходить домашні блокувальники реклами й сімейні фільтри."</string>
     <string name="iptv_settings_hide_stray_entries">"Приховувати випадкові записи"</string>
     <string name="iptv_settings_hide_stray_entries_desc">"Не показує дивні залишки, які деякі провайдери додають у плейлисти, як-от окремий епізод у власній групі з одного елемента. Справжні канали ніколи не приховуються"</string>
-    <string name="iptv_settings_hide_non_english_titles">"Приховати неангломовні фільми"</string>
-    <string name="iptv_settings_hide_non_english_titles_sub">"Приховує фільми й серіали, зняті іншою мовою (перевірка за TMDB і за мовними групами та мітками провайдера). Приховані фільми ніколи не завантажуються і не шукаються."</string>
-    <string name="iptv_settings_number_of_channels">"Кількість каналів"</string>
-    <string name="iptv_settings_lock_playlist_logins">"Блокувати дані входу плейлистів"</string>
-    <string name="iptv_settings_lock_playlist_logins_description">"Для редагування плейлистів, телегідів і мережевої папки, а також для створення резервних копій потрібен PIN-код. Паролі показуються крапками."</string>
-    <string name="iptv_settings_enter_pin_for_logins">"Введіть PIN-код, щоб побачити дані входу плейлистів"</string>
-    <string name="iptv_settings_delete_recordings_after">"Видаляти записи через"</string>
-    <string name="iptv_settings_delete_recordings_after_off">"Записи зберігаються, доки ви їх не видалите"</string>
-    <string name="iptv_settings_delete_recordings_after_on">"Завершені записи, старші за цей термін, видаляються самі"</string>
-    <string name="iptv_settings_delete_recordings_after_note">"Записи, які вже старші, видаляються одразу. Записи з позначкою «Зберігати завжди» (у меню запису), переглянуті частково або ще в процесі ніколи не видаляються."</string>
-    <string name="iptv_settings_recording_keep_days_n">"%1$d дн."</string>
-    <string name="iptv_settings_picture_sound_and_pausing">"Зображення, звук і пауза"</string>
-    <string name="iptv_settings_recordings_tab_subtitle">"Де зберігаються записи, мережева тека і як довго їх тримати"</string>
-    <string name="iptv_settings_skip_commercials">Показувати кнопку «Пропустити рекламу» (BETA)</string>
-    <string name="iptv_settings_skip_commercials_summary">Показує кнопку пропуску позначених рекламних пауз у готових записах.</string>
     <string name="iptv_skip_commercials">Пропустити рекламу</string>
-    <string name="iptv_dvr_detect">Знаходити рекламу на цьому пристрої (BETA)</string>
-    <string name="iptv_dvr_detect_summary">Шукати рекламні паузи в нових записах, коли пристрій простоює.</string>
-    <string name="iptv_dvr_auto_skip">Пропускати рекламу автоматично (BETA)</string>
-    <string name="iptv_dvr_auto_skip_summary">Перескакує позначені паузи під час перегляду запису. Перемотайте назад, щоб переглянути пропущену паузу.</string>
-    <string name="iptv_dvr_scanning">Пошук реклами в записах</string>
-    <string name="iptv_dvr_scan_action">Знайти рекламні паузи</string>
-    <string name="iptv_group_duplicate_channels">Об’єднувати однакові канали</string>
-    <string name="iptv_group_duplicate_channels_hint">Один рядок на канал. Інші потоки виділеного каналу перевіряються й зберігаються в резервних.</string>
-    <string name="iptv_dvr_status_title">Реклама</string>
-    <string name="iptv_dvr_status_checking">Пошук реклами…</string>
 </resources>

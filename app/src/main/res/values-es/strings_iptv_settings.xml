@@ -277,8 +277,6 @@
     <string name="iptv_settings_start_in_full_screen">"Iniciar a pantalla completa"</string>
     <string name="iptv_settings_the_first_time_you_open_live_tv_after">"La primera vez que abres TV en directo después de iniciar la aplicación, el último canal se reproduce a pantalla completa"</string>
     <string name="iptv_settings_moving_around">"Desplazamiento"</string>
-    <string name="iptv_settings_simple_live_tv">"TV en directo simplificada"</string>
-    <string name="iptv_settings_simple_live_tv_description">"Al ver la TV en directo, OK abre los canales recientes. Pulsa OK de nuevo para abrir la guía de TV."</string>
     <string name="iptv_simple_live_tv_guide">"Guía de TV"</string>
     <string name="iptv_simple_live_tv_recent_channels">"Canales recientes"</string>
     <string name="iptv_simple_live_tv_no_recent_channels">"Aquí aparecerán los canales que veas."</string>
@@ -453,8 +451,6 @@
     <string name="iptv_settings_drive_not_listed">"¿No aparece la unidad?"</string>
     <string name="iptv_settings_help">"Ayuda"</string>
     <string name="iptv_settings_crash_report_start_up_report">"Informe de fallos · Informe de inicio"</string>
-    <string name="iptv_settings_crash_report">"Informe de fallos"</string>
-    <string name="iptv_settings_the_last_time_the_app_crashed_froze_or">"La última vez que la aplicación falló, se congeló o se cerró. Escanea el código con tu teléfono para enviarlo."</string>
     <string name="iptv_settings_start_up_report">"Informe de inicio"</string>
     <string name="iptv_settings_what_live_tv_did_while_loading_this_time">"Qué hizo TV en directo durante esta carga, cuánto tardó y qué falló"</string>
     <string name="iptv_settings_developer_tools">"Herramientas de desarrollo"</string>
@@ -641,8 +637,6 @@
     <string name="iptv_settings_updated_at">"Actualizado: %1$s"</string>
     <string name="iptv_settings_account_details">"Cuenta: %1$s"</string>
     <string name="iptv_settings_catchup_zone_value">"Zona horaria de reproducción en diferido: %1$s"</string>
-    <string name="iptv_settings_catchup_format_value">"Formato de catch-up: %1$s"</string>
-    <string name="iptv_settings_catchup_format_always">"Siempre %1$s"</string>
     <string name="iptv_settings_guide_shift_value">"Desfase horario de la guía: %1$s"</string>
     <string name="iptv_settings_catchup_shift_value">"Desfase horario de reproducción en diferido: %1$s"</string>
     <string name="iptv_settings_time_shift_value">"Desfase horario: %1$s"</string>
@@ -668,8 +662,6 @@
     <string name="iptv_settings_sync_vpn_description">"Configuraciones VPN, perfil seleccionado y alcance de la protección automática."</string>
     <string name="iptv_settings_sync_favorites">"Favoritos y grupos"</string>
     <string name="iptv_settings_sync_favorites_description">"Canales favoritos, canales ocultos y orden de los grupos."</string>
-    <string name="iptv_settings_sync_home_rows">"Filas de Inicio"</string>
-    <string name="iptv_settings_sync_home_rows_description">"Filas de TV en directo, Deportes y A la carta que añadiste a Inicio. También se comparten con tu teléfono."</string>
     <string name="iptv_settings_sync_sports_description">"Equipos y ligas seguidos y selección de ligas."</string>
     <string name="iptv_settings_sync_calendar">"Calendario"</string>
     <string name="iptv_settings_sync_calendar_description">"Programas seguidos y ocultos."</string>
@@ -682,9 +674,7 @@
     <string name="iptv_settings_yesterday">"ayer"</string>
     <string name="iptv_settings_expiry_expired">"caducado"</string>
     <string name="iptv_settings_playlists_on_this_profile">"Listas de reproducción en este perfil"</string>
-    <string name="iptv_settings_playlists_on_this_profile_sub">"Elige qué listas compartidas muestra este perfil. Las fuentes siguen siendo compartidas."</string>
     <string name="iptv_settings_playlists_on_this_profile_hint">"Desactiva una lista para ocultar sus canales y grupos en este perfil. Los demás perfiles conservan sus propias elecciones."</string>
-    <string name="iptv_settings_playlists_visible_count">"%1$d de %2$d"</string>
     <string name="iptv_settings_hold_to_jump_to_the_ends">"Mantén pulsado para ir a los extremos"</string>
     <string name="iptv_settings_how_long_to_hold_up_or_down_in_the_group_list">"Cuánto tiempo mantener pulsado Arriba o Abajo en la lista de grupos para ir al principio o al final. El desplazamiento normal no se ve afectado."</string>
     <string name="iptv_settings_seconds_short">"%1$s s"</string>
@@ -700,9 +690,6 @@
     <string name="iptv_settings_group_tags_count">"%1$d canales · %2$d grupos"</string>
     <string name="iptv_settings_group_tags_clear">"Borrar todo"</string>
     <string name="iptv_settings_group_tags_done">"Listo"</string>
-    <string name="iptv_settings_restore_from_file">"Restaurar desde archivo"</string>
-    <string name="iptv_settings_restore_from_file_hint">"Elige una copia de Live TV de Nuvio (.json) de un USB o Descargas."</string>
-    <string name="iptv_settings_restore_from_file_confirm">"Esto reemplaza la configuración de Live TV de este televisor con la copia seleccionada."</string>
     <string name="iptv_settings_restore_file_invalid">"Ese archivo no es una copia de Live TV de Nuvio."</string>
     <string name="iptv_settings_restore_file_empty">"Esa copia no tiene listas ni guías."</string>
     <string name="iptv_settings_restore_file_done">"Configuración de Live TV restaurada."</string>
@@ -768,30 +755,5 @@
     <string name="iptv_settings_dns_service_desc">"Evita las empresas de Internet que bloquean los servidores de IPTV. Evita bloqueadores de anuncios domésticos y filtros familiares."</string>
     <string name="iptv_settings_hide_stray_entries">"Ocultar entradas perdidas"</string>
     <string name="iptv_settings_hide_stray_entries_desc">"Deja de lado los restos extraños que algunos proveedores agregan a sus listas de reproducción, como un episodio de un programa en su propio grupo de un solo elemento. Los canales reales nunca están ocultos"</string>
-    <string name="iptv_settings_hide_non_english_titles">"Ocultar títulos no ingleses"</string>
-    <string name="iptv_settings_hide_non_english_titles_sub">"Oculta las películas y series hechas en otro idioma (comprobado con TMDB y con los grupos y etiquetas de idioma de tu proveedor). Los títulos ocultos nunca se cargan ni se buscan."</string>
-    <string name="iptv_settings_number_of_channels">"Número de canales"</string>
-    <string name="iptv_settings_lock_playlist_logins">"Bloquear datos de acceso de las listas"</string>
-    <string name="iptv_settings_lock_playlist_logins_description">"Editar listas, guías y la carpeta de red, y crear copias de seguridad, requiere el PIN. Las contraseñas se muestran como puntos."</string>
-    <string name="iptv_settings_enter_pin_for_logins">"Introduce tu PIN para ver los datos de acceso de las listas"</string>
-    <string name="iptv_settings_delete_recordings_after">"Borrar grabaciones tras"</string>
-    <string name="iptv_settings_delete_recordings_after_off">"Las grabaciones se guardan hasta que las borres"</string>
-    <string name="iptv_settings_delete_recordings_after_on">"Las grabaciones terminadas más antiguas se borran solas"</string>
-    <string name="iptv_settings_delete_recordings_after_note">"Las grabaciones que ya sean más antiguas se borran al momento. Nunca se borran las marcadas con Guardar siempre (en el menú de la grabación), las vistas a medias ni las que se están grabando."</string>
-    <string name="iptv_settings_recording_keep_days_n">"%1$d días"</string>
-    <string name="iptv_settings_picture_sound_and_pausing">"Imagen, sonido y pausa"</string>
-    <string name="iptv_settings_recordings_tab_subtitle">"Dónde se guardan las grabaciones, la carpeta de red y cuánto tiempo se conservan"</string>
-    <string name="iptv_settings_skip_commercials">Mostrar el botón Omitir anuncios (BETA)</string>
-    <string name="iptv_settings_skip_commercials_summary">Muestra un botón para saltar los bloques de anuncios marcados en las grabaciones terminadas.</string>
     <string name="iptv_skip_commercials">Saltar anuncios</string>
-    <string name="iptv_dvr_detect">Detectar anuncios en este dispositivo (BETA)</string>
-    <string name="iptv_dvr_detect_summary">Buscar bloques de anuncios en las grabaciones nuevas cuando este dispositivo esté inactivo.</string>
-    <string name="iptv_dvr_auto_skip">Saltar anuncios automáticamente (BETA)</string>
-    <string name="iptv_dvr_auto_skip_summary">Salta los bloques marcados al reproducir una grabación. Retrocede para ver un bloque omitido.</string>
-    <string name="iptv_dvr_scanning">Buscando anuncios en las grabaciones</string>
-    <string name="iptv_dvr_scan_action">Detectar bloques de anuncios</string>
-    <string name="iptv_group_duplicate_channels">Agrupar canales duplicados</string>
-    <string name="iptv_group_duplicate_channels_hint">Muestra una fila por emisora. Comprueba las señales alternativas de la emisora resaltada y las conserva en los canales de respaldo.</string>
-    <string name="iptv_dvr_status_title">Anuncios</string>
-    <string name="iptv_dvr_status_checking">Buscando anuncios…</string>
 </resources>

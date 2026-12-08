@@ -9,9 +9,7 @@
     <string name="stream_sort_sources">"ソースの並べ替え"</string>
     <string name="stream_sort_sources_sub">"ソース一覧の順番。"</string>
     <string name="stream_sort_source_order">"ソースの順番"</string>
-    <string name="stream_sort_source_order_desc">"各ソースが送ってきた順。"</string>
     <string name="stream_sort_best_first">"最高画質を先に"</string>
-    <string name="stream_sort_best_first_desc">"画質ルールで順位付けします。ルールで除外されたリンクは表示されません。"</string>
     <string name="quality_low_groups_title">"低品質なリリースグループ"</string>
     <string name="quality_low_groups_subtitle">"質の悪いリリースや偽物で知られるグループ（TRaSH Guides のリスト）。"</string>
     <string name="quality_low_groups_push_down">"最後に回す"</string>

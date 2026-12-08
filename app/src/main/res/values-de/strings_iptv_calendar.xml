@@ -25,7 +25,6 @@
     <string name="iptv_cal_nothing_filter">"Mit diesem Filter ist nichts hier."</string>
     <string name="iptv_cal_no_bells">"Noch keine Glocke aktiviert"</string>
     <string name="iptv_cal_bell_help">"Aktiviere die Glocke auf der Seite einer Sendung, in Live TV oder in der Suche (OK halten), um ihr zu folgen."</string>
-    <string name="iptv_cal_no_hidden">"Keine ausgeblendeten Sendungen."</string>
     <string name="iptv_cal_on_now">"JETZT"</string>
     <string name="iptv_cal_out_home">"Zuhause ansehen"</string>
     <string name="iptv_cal_title_hidden">"Titel verborgen: Du bist noch nicht so weit"</string>

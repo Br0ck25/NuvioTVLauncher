@@ -40,7 +40,6 @@
     <string name="music_account_close">Закрыть панель аккаунта</string>
     <string name="music_account_sign_out_youtube">Выйти из YouTube Music</string>
     <string name="music_account_qr">QR-код для входа</string>
-    <string name="music_settings_title">Настройки</string>
     <string name="music_settings_screen_title">Настройки музыки</string>
     <string name="music_settings_subtitle">Воспроизведение, звук, загрузки и таймеры</string>
     <string name="music_settings_hint">ВЛЕВО / ВПРАВО ДЛЯ ИЗМЕНЕНИЯ</string>
@@ -130,7 +129,6 @@
     <string name="music_p2_pause_all">Приостановить все</string>
     <string name="music_p2_play_a_track_to_see">Воспроизведите трек, чтобы увидеть его текст.</string>
     <string name="music_p2_playing_from_nuvio_music">ВОСПРОИЗВЕДЕНИЕ С NUVIO MUSIC</string>
-    <string name="music_p2_playing_from_this_device">ИГРА С ЭТОГО УСТРОЙСТВА</string>
     <string name="music_p2_playlists_from_your_youtube_music">Здесь появятся плейлисты из вашей учетной записи YouTube Music.</string>
     <string name="music_p2_plug_in_a_usb_drive">Подключите диск USB с аудиофайлами и нажмите «Сканировать».</string>
     <string name="music_p2_popular">Популярное</string>
@@ -273,7 +271,6 @@
     <string name="music_settings_detail_skip_silence">"Пропускает длинные паузы внутри трека."</string>
     <string name="music_settings_pauses_in">"Пауза через %1$s."</string>
     <string name="music_account_scan_or_go">"Отсканируйте код телефоном или перейдите на %1$s и введите:"</string>
-    <string name="music_settings_applied">"Применено к музыкальному проигрывателю."</string>
     <string name="music_settings_unsupported">"Не поддерживается на этом устройстве; выбор запоминается."</string>
     <string name="music_account_waiting_approve">"Ожидание вашего подтверждения."</string>
     <string name="music_account_follow_google">"Ваши отметки «Нравится», плейлисты и персональная главная страница будут использовать тот же аккаунт Google, что и YouTube на этом телевизоре."</string>

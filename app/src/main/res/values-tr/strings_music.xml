@@ -40,7 +40,6 @@
     <string name="music_account_close">Hesap panelini kapat</string>
     <string name="music_account_sign_out_youtube">YouTube Music oturumunu kapat</string>
     <string name="music_account_qr">Oturum açmak için QR kodu</string>
-    <string name="music_settings_title">Ayarlar</string>
     <string name="music_settings_screen_title">Müzik ayarları</string>
     <string name="music_settings_subtitle">Oynatma, ses, indirmeler ve zamanlayıcılar</string>
     <string name="music_settings_hint">DEĞİŞTİRMEK İÇİN SOL / SAĞ</string>
@@ -130,7 +129,6 @@
     <string name="music_p2_pause_all">Tümünü duraklat</string>
     <string name="music_p2_play_a_track_to_see">Şarkı sözlerini görmek için bir parçayı çalın.</string>
     <string name="music_p2_playing_from_nuvio_music">NUVIO MUSIC\'TEN ÇALMA</string>
-    <string name="music_p2_playing_from_this_device">BU CİHAZDAN OYNATMA</string>
     <string name="music_p2_playlists_from_your_youtube_music">YouTube Music hesabınızdaki oynatma listeleri burada görünecek.</string>
     <string name="music_p2_plug_in_a_usb_drive">Ses dosyalarının bulunduğu bir USB sürücüsünü takın ve Tara\'ya basın.</string>
     <string name="music_p2_popular">Popüler</string>
@@ -273,7 +271,6 @@
     <string name="music_settings_detail_skip_silence">"Bir parçadaki uzun sessiz bölümleri atlar."</string>
     <string name="music_settings_pauses_in">"%1$s içinde duraklar."</string>
     <string name="music_account_scan_or_go">"Kodu telefonunuzla tarayın veya %1$s adresine gidip şunu girin:"</string>
-    <string name="music_settings_applied">"Müzik oynatıcısına uygulandı."</string>
     <string name="music_settings_unsupported">"Bu cihazda desteklenmiyor; seçim hatırlanır."</string>
     <string name="music_account_waiting_approve">"Onaylamanız bekleniyor."</string>
     <string name="music_account_follow_google">"Beğenileriniz, oynatma listeleriniz ve kişiselleştirilmiş Ana sayfanız bu televizyonda YouTube için kullandığınız aynı Google hesabını izler."</string>

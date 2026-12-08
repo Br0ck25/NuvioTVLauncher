@@ -40,7 +40,6 @@
     <string name="music_account_close">إغلاق لوحة الحساب</string>
     <string name="music_account_sign_out_youtube">تسجيل الخروج من YouTube Music</string>
     <string name="music_account_qr">رمز QR لتسجيل الدخول</string>
-    <string name="music_settings_title">الإعدادات</string>
     <string name="music_settings_screen_title">إعدادات الموسيقى</string>
     <string name="music_settings_subtitle">التشغيل والصوت والتنزيلات والمؤقتات</string>
     <string name="music_settings_hint">يسار / يمين للتغيير</string>
@@ -130,7 +129,6 @@
     <string name="music_p2_pause_all">وقفة الكل</string>
     <string name="music_p2_play_a_track_to_see">قم بتشغيل مقطوعة موسيقية لرؤية كلماتها.</string>
     <string name="music_p2_playing_from_nuvio_music">التشغيل من موسيقى NUVIO</string>
-    <string name="music_p2_playing_from_this_device">اللعب من هذا الجهاز</string>
     <string name="music_p2_playlists_from_your_youtube_music">ستظهر هنا قوائم التشغيل من حساب YouTube Music الخاص بك.</string>
     <string name="music_p2_plug_in_a_usb_drive">قم بتوصيل محرك الأقراص USB بالملفات الصوتية، ثم اضغط على Scan.</string>
     <string name="music_p2_popular">شائع</string>
@@ -273,7 +271,6 @@
     <string name="music_settings_detail_skip_silence">"يتخطى فترات الصمت الطويلة داخل المقطع."</string>
     <string name="music_settings_pauses_in">"يتوقف بعد %1$s."</string>
     <string name="music_account_scan_or_go">"امسح الرمز بهاتفك، أو انتقل إلى %1$s وأدخل:"</string>
-    <string name="music_settings_applied">"تم التطبيق على مشغل الموسيقى."</string>
     <string name="music_settings_unsupported">"غير مدعوم على هذا الجهاز؛ يتم تذكر الاختيار."</string>
     <string name="music_account_waiting_approve">"بانتظار موافقتك."</string>
     <string name="music_account_follow_google">"ستتبع إعجاباتك وقوائم التشغيل وصفحتك الرئيسية المخصصة نفس حساب Google الذي تستخدمه لـ YouTube على هذا التلفاز."</string>

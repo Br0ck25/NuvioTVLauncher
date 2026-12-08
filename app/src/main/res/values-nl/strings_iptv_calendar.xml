@@ -25,7 +25,6 @@
     <string name="iptv_cal_nothing_filter">"Niets hier met dit filter."</string>
     <string name="iptv_cal_no_bells">"Nog geen bel geactiveerd"</string>
     <string name="iptv_cal_bell_help">"Activeer de bel op de pagina van een programma, in Live TV of in Zoeken (houd OK ingedrukt) om het te volgen."</string>
-    <string name="iptv_cal_no_hidden">"Geen verborgen programma’s."</string>
     <string name="iptv_cal_on_now">"NU"</string>
     <string name="iptv_cal_out_home">"Thuis te zien"</string>
     <string name="iptv_cal_title_hidden">"titel verborgen: je bent er nog niet"</string>

@@ -40,7 +40,6 @@
     <string name="music_account_close">Accountpaneel sluiten</string>
     <string name="music_account_sign_out_youtube">Uitloggen bij YouTube Music</string>
     <string name="music_account_qr">QR-code om in te loggen</string>
-    <string name="music_settings_title">Instellingen</string>
     <string name="music_settings_screen_title">Muziekinstellingen</string>
     <string name="music_settings_subtitle">Afspelen, geluid, downloads en timers</string>
     <string name="music_settings_hint">LINKS / RECHTS OM TE WIJZIGEN</string>
@@ -130,7 +129,6 @@
     <string name="music_p2_pause_all">Pauzeer alles</string>
     <string name="music_p2_play_a_track_to_see">Speel een nummer af om de songtekst te zien.</string>
     <string name="music_p2_playing_from_nuvio_music">SPELEN VAN NUVIO-MUZIEK</string>
-    <string name="music_p2_playing_from_this_device">SPELEN VANAF DIT APPARAAT</string>
     <string name="music_p2_playlists_from_your_youtube_music">Afspeellijsten van uw YouTube Music-account verschijnen hier.</string>
     <string name="music_p2_plug_in_a_usb_drive">Sluit een USB-station met audiobestanden aan en druk vervolgens op Scannen.</string>
     <string name="music_p2_popular">Populair</string>
@@ -273,7 +271,6 @@
     <string name="music_settings_detail_skip_silence">"Slaat lange stille stukken in een nummer over."</string>
     <string name="music_settings_pauses_in">"Pauzeert over %1$s."</string>
     <string name="music_account_scan_or_go">"Scan de code met je telefoon of ga naar %1$s en voer in:"</string>
-    <string name="music_settings_applied">"Toegepast op de muziekspeler."</string>
     <string name="music_settings_unsupported">"Niet ondersteund op dit apparaat; de keuze wordt onthouden."</string>
     <string name="music_account_waiting_approve">"Wachten tot je het goedkeurt."</string>
     <string name="music_account_follow_google">"Je likes, afspeellijsten en persoonlijke startpagina volgen hetzelfde Google-account dat je voor YouTube op deze tv gebruikt."</string>

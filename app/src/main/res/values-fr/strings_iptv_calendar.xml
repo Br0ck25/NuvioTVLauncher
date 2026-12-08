@@ -25,7 +25,6 @@
     <string name="iptv_cal_nothing_filter">"Rien ici avec ce filtre."</string>
     <string name="iptv_cal_no_bells">"Aucune cloche activée"</string>
     <string name="iptv_cal_bell_help">"Activez la cloche sur la page d’une émission, dans Live TV ou dans Rechercher (maintenez OK) pour la suivre."</string>
-    <string name="iptv_cal_no_hidden">"Aucune émission masquée."</string>
     <string name="iptv_cal_on_now">"MAINTENANT"</string>
     <string name="iptv_cal_out_home">"À voir à la maison"</string>
     <string name="iptv_cal_title_hidden">"titre masqué : vous n’y êtes pas encore"</string>

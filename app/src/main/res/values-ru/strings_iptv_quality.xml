@@ -9,9 +9,7 @@
     <string name="stream_sort_sources">"Сортировка источников"</string>
     <string name="stream_sort_sources_sub">"Порядок списка источников."</string>
     <string name="stream_sort_source_order">"Порядок источников"</string>
-    <string name="stream_sort_source_order_desc">"Как их присылает каждый источник."</string>
     <string name="stream_sort_best_first">"Сначала лучшее качество"</string>
-    <string name="stream_sort_best_first_desc">"По вашим правилам качества. Ссылки, исключённые правилами, не показываются."</string>
     <string name="quality_low_groups_title">"Релиз-группы низкого качества"</string>
     <string name="quality_low_groups_subtitle">"Группы, известные плохими или поддельными релизами (список TRaSH Guides)."</string>
     <string name="quality_low_groups_push_down">"Переносить в конец"</string>

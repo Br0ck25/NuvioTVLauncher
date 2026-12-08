@@ -9,9 +9,7 @@
     <string name="stream_sort_sources">"Quellen sortieren"</string>
     <string name="stream_sort_sources_sub">"Die Reihenfolge der Quellenliste."</string>
     <string name="stream_sort_source_order">"Quellenreihenfolge"</string>
-    <string name="stream_sort_source_order_desc">"So, wie jede Quelle sie sendet."</string>
     <string name="stream_sort_best_first">"Beste Qualität zuerst"</string>
-    <string name="stream_sort_best_first_desc">"Nach deinen Qualitätsregeln sortiert. Links, die die Regeln ausschließen, werden nicht gelistet."</string>
     <string name="quality_low_groups_title">"Release-Gruppen geringer Qualität"</string>
     <string name="quality_low_groups_subtitle">"Gruppen, die für schlechte oder gefälschte Releases bekannt sind (Liste von TRaSH Guides)."</string>
     <string name="quality_low_groups_push_down">"Ans Ende verschieben"</string>

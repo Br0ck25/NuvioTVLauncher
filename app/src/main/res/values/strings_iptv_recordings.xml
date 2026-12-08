@@ -22,22 +22,9 @@
     <string name="iptv_rec_episodes_to_keep_value">"Episodes to Keep: %1$s"</string>
     <string name="iptv_rec_keep_all_episodes">"Keep All Episodes"</string>
     <string name="iptv_rec_keep_last_n">"Keep the Last %1$d"</string>
-    <string name="iptv_rec_series_detail">"Every new episode on %1$s (repeats of episodes already recorded are skipped). Stopping it also cancels the airings it set that haven\'t started; what\'s recorded is kept."</string>
     <string name="iptv_rec_keep_detail">"%1$s: older episodes are deleted as new ones are recorded."</string>
-    <string name="iptv_rec_schedule_title">"Schedule a Recording"</string>
     <string name="iptv_rec_channel">"Channel"</string>
-    <string name="iptv_rec_day">"Day"</string>
-    <string name="iptv_rec_start_time">"Start time"</string>
     <string name="iptv_rec_length">"Length"</string>
-    <string name="iptv_rec_name">"Name"</string>
-    <string name="iptv_rec_ends_at">"Ends at %1$s. Your Start Early and Keep Recording After times are added."</string>
-    <string name="iptv_rec_time_passed">"That time has already passed. Pick a later day or time."</string>
-    <string name="iptv_rec_schedule">"Schedule"</string>
-    <string name="iptv_rec_set">"Set"</string>
-    <string name="iptv_rec_bad_time">"Couldn't read "%1$s" as a time. Try 8:30 PM or 20:30."</string>
-    <string name="iptv_rec_recording_name">"Recording name"</string>
-    <string name="iptv_rec_help">"Your favorites and recent channels. For any other channel, long-press it in the guide and choose Schedule a Recording."</string>
-    <string name="iptv_rec_none">"No favorites or recent channels yet."</string>
     <string name="iptv_rec_all_watched">"All watched"</string>
     <string name="iptv_rec_watched_of">"%1$d of %2$d watched"</string>
     <string name="iptv_rec_breadcrumb">"Recordings · %1$s"</string>
@@ -79,10 +66,6 @@
     <string name="iptv_rec_saving_catchup_now">"Saving from catch-up now"</string>
     <string name="iptv_rec_not_ready">"Not ready at the provider yet: trying again at %1$s (%2$d of %3$d)"</string>
     <string name="iptv_rec_saved_catchup">"Saved from catch-up at %1$s, after it ends"</string>
-    <string name="iptv_rec_change_setting">"◀ ▶ change the highlighted setting"</string>
-    <string name="iptv_rec_min_short">"%1$d min"</string>
-    <string name="iptv_rec_hours_short">"%1$d h"</string>
-    <string name="iptv_rec_hours_min">"%1$d h %2$d min"</string>
     <string name="iptv_rec_fresh_new">"%1$d new"</string>
     <string name="iptv_rec_latest">"latest %1$s"</string>
     <plurals name="iptv_rec_episode_count">
@@ -95,16 +78,6 @@
     <string name="iptv_rec_notif_recording_description">"Shown while Live TV is recording"</string>
     <string name="iptv_rec_notif_recording_title">"Recording Live TV"</string>
 
-    <string name="iptv_rec_repeat">"Repeat"</string>
-    <string name="iptv_rec_repeat_never">"Never"</string>
-    <string name="iptv_rec_repeat_every_day">"Every day"</string>
-    <string name="iptv_rec_repeat_weekdays">"Weekdays"</string>
-    <string name="iptv_rec_repeat_weekends">"Weekends"</string>
-    <string name="iptv_rec_repeat_pick_days">"Pick days"</string>
-    <string name="iptv_rec_repeat_on">"Repeat on"</string>
-    <string name="iptv_rec_repeat_ok">"OK ticks a day"</string>
-    <string name="iptv_rec_pick_repeat_day">"Pick at least one day to repeat on."</string>
-    <string name="iptv_rec_ends_repeat">" Records every week on these days until you stop it in Recordings."</string>
     <string name="iptv_rec_new_episodes">"New episodes"</string>
     <string name="iptv_rec_series_detail_new_only">"Only airings the guide marks as NEW on %1$s (repeats of episodes already recorded are skipped). Stopping it also cancels the airings it set that haven't started; what's recorded is kept."</string>
     <string name="iptv_rec_series_detail_all">"Every episode on %1$s (repeats of episodes already recorded are skipped). Stopping it also cancels the airings it set that haven't started; what's recorded is kept."</string>
@@ -112,7 +85,6 @@
     <string name="iptv_rec_record_all">"Record: All Episodes"</string>
     <string name="iptv_rec_stop_repeating">"Stop Repeating"</string>
     <string name="iptv_rec_repeat_detail">"%1$s ? %2$s at %3$s. Stopping it also cancels the airings it set that haven't started; what's recorded is kept."</string>
-    <string name="iptv_rec_done">"Done"</string>
 
     <string name="iptv_rec_smb_set_up">"Set up SMB share"</string>
     <string name="iptv_rec_smb_change">"Change SMB share"</string>
@@ -130,13 +102,10 @@
     <string name="iptv_rec_smb_find_title">"Computers on your network"</string>
     <string name="iptv_rec_smb_find_searching">"Looking for file sharing on your network…"</string>
     <string name="iptv_rec_smb_find_none">"Nothing found yet. A computer or NAS only appears when it answers; Windows PCs can take a few seconds."</string>
-    <string name="iptv_rec_smb_find_use">"Use %1$s"</string>
     <string name="iptv_rec_smb_phone">"Set up from phone"</string>
     <string name="iptv_rec_smb_phone_title">"Set up the share from your phone"</string>
     <string name="iptv_rec_smb_phone_hint">"Scan the code, or open the address in your phone's browser, and type the share's details there. They come straight to this TV."</string>
     <string name="iptv_rec_smb_phone_received">"Sent from your phone: %1$s. Look over the details, then Test or Save."</string>
-    <string name="iptv_rec_smb_credentials_note">"The username and password are kept encrypted on this device."</string>
-    <string name="iptv_rec_smb_saved">"Saved. New recordings go to this share."</string>
     <string name="iptv_rec_smb_connected">"Connected: %1$s"</string>
     <string name="iptv_rec_smb_failed">"Couldn\'t connect: %1$s"</string>
     <string name="iptv_rec_smb_removed">"SMB share removed. New recordings go to this device."</string>

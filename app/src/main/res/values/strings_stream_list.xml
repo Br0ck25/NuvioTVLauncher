@@ -1,12 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="stream_list_play_best">Play best for this device</string>
-    <string name="stream_list_play_best_hint">Plays the top Best match stream</string>
-    <string name="stream_list_sort_button">Sort</string>
     <string name="stream_list_sort_title">Sort streams</string>
     <string name="stream_list_filters">Filters</string>
     <string name="stream_list_clear_all">Clear all</string>
-    <string name="stream_list_remove_filter">Remove %1$s filter</string>
     <string name="stream_list_instant_only">Instant only</string>
     <string name="stream_list_instant_only_desc">Streams that start with no waiting</string>
     <string name="stream_list_remember">Use for every title</string>
@@ -27,7 +24,6 @@
     <string name="stream_list_sort_largest_desc">Usually the highest bitrate</string>
     <string name="stream_list_sort_addon">Addon order</string>
     <string name="stream_list_sort_addon_desc">Grouped by addon, like before</string>
-    <string name="stream_list_no_instant">No instant streams for this title</string>
     <string name="stream_list_on">On</string>
     <string name="stream_list_off">Off</string>
     <string name="stream_list_filter_any">Any</string>

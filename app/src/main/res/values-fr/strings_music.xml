@@ -40,7 +40,6 @@
     <string name="music_account_close">Fermer le panneau du compte</string>
     <string name="music_account_sign_out_youtube">Se déconnecter de YouTube Music</string>
     <string name="music_account_qr">QR code pour se connecter</string>
-    <string name="music_settings_title">Paramètres</string>
     <string name="music_settings_screen_title">Paramètres de musique</string>
     <string name="music_settings_subtitle">Lecture, son, téléchargements et minuteurs</string>
     <string name="music_settings_hint">GAUCHE / DROITE POUR MODIFIER</string>
@@ -130,7 +129,6 @@
     <string name="music_p2_pause_all">Tout mettre en pause</string>
     <string name="music_p2_play_a_track_to_see">Jouez un morceau pour voir ses paroles.</string>
     <string name="music_p2_playing_from_nuvio_music">LECTURE À PARTIR DE NUVIO MUSIC</string>
-    <string name="music_p2_playing_from_this_device">JOUER À PARTIR DE CET APPAREIL</string>
     <string name="music_p2_playlists_from_your_youtube_music">Les playlists de votre compte YouTube Music apparaîtront ici.</string>
     <string name="music_p2_plug_in_a_usb_drive">Branchez un lecteur USB avec des fichiers audio, puis appuyez sur Scan.</string>
     <string name="music_p2_popular">Populaire</string>
@@ -273,7 +271,6 @@
     <string name="music_settings_detail_skip_silence">"Saute les longs passages silencieux d’un titre."</string>
     <string name="music_settings_pauses_in">"Pause dans %1$s."</string>
     <string name="music_account_scan_or_go">"Scannez le code avec votre téléphone ou allez sur %1$s et saisissez :"</string>
-    <string name="music_settings_applied">"Appliqué au lecteur de musique."</string>
     <string name="music_settings_unsupported">"Non pris en charge sur cet appareil ; le choix est mémorisé."</string>
     <string name="music_account_waiting_approve">"En attente de votre approbation."</string>
     <string name="music_account_follow_google">"Vos mentions J’aime, playlists et accueil personnalisé suivront le même compte Google que celui utilisé pour YouTube sur ce téléviseur."</string>

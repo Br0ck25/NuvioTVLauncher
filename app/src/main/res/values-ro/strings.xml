@@ -18,7 +18,6 @@
     <string name="cw_resume">Reia</string>
     <string name="cw_hours_min_left">%1$dh %2$dm rămase</string>
     <string name="cw_min_left">%1$dm rămase</string>
-    <string name="cw_almost_done">Aproape gata</string>
     <string name="cw_airs_date">Difuzat %1$s</string>
     <string name="cw_airs_today">Difuzat astăzi</string>
     <string name="cw_airs_tomorrow">Difuzat mâine</string>
@@ -42,14 +41,12 @@
     <string name="hero_director">Director: %1$s</string>
     <string name="hero_writer">Scriitor: %1$s</string>
     <string name="hero_play">Redă</string>
-    <string name="hero_play_episode">Redă S%1$d E%2$d</string>
     <string name="hero_add_to_library">Adaugă în bibliotecă</string>
     <string name="hero_remove_from_library">Elimină din bibliotecă</string>
     <string name="hero_mark_watched">Marchează ca vizionat</string>
     <string name="hero_mark_unwatched">Marchează ca nevizionat</string>
     <string name="hero_play_trailer">Redă trailerul</string>
     <string name="hero_press_back_trailer">Apăsați înapoi pentru a ieși din trailer</string>
-    <string name="cd_rating">Evaluare</string>
 
     <!-- EpisodesSection -->
     <string name="episodes_season">Sezon %1$d</string>
@@ -125,13 +122,9 @@
     <string name="settings_account">Cont</string>
     <string name="settings_profiles">Profile</string>
     <string name="settings_layout">Aranjament</string>
-    <string name="settings_plugins">Plugin-uri</string>
-    <string name="settings_plugins_subtitle">Depozite și furnizori</string>
     <string name="settings_integration">Integrări</string>
     <string name="settings_playback">Redare</string>
-    <string name="settings_trakt_subtitle">Deschide ecranul de conectare Trakt</string>
     <string name="settings_debug">Depanare</string>
-    <string name="settings_plugins_section_subtitle">Gestionează depozitele, furnizorii și stările pluginurilor</string>
     <string name="settings_account_section_subtitle">Statutul contului și sincronizării</string>
     <string name="account_stat_addons">add-on-uri</string>
     <string name="account_stat_plugins">pluginuri</string>
@@ -176,7 +169,6 @@
     <string name="playback_afr_on_start_stop_sub">Comută la pornire și restaurează la oprire.</string>
     <string name="playback_player_external_desc">Deschide întotdeauna fluxurile într-o aplicație externă</string>
     <string name="playback_player_ask_desc">Alege playerul de fiecare dată</string>
-    <string name="audio_trailer_section">Trailer</string>
     <string name="audio_autoplay_trailers">Redare automată trailere</string>
     <string name="audio_autoplay_trailers_sub">Redă automat trailerele pe ecranul de detalii după o perioadă de inactivitate</string>
     <string name="audio_trailer_delay">Întârziere trailer</string>
@@ -200,7 +192,6 @@
     <string name="audio_decoder_controls">Controlează dacă decodoarele hardware sau software (FFmpeg) sunt utilizate pentru audio și video</string>
 
     <!-- PlaybackSubtitleSettings -->
-    <string name="sub_section">Subtitrări</string>
     <string name="sub_not_set">Nesetat</string>
     <string name="sub_forced_lang">Forțat</string>
     <string name="sub_preferred_lang">Limba preferată</string>
@@ -209,7 +200,6 @@
     <string name="sub_use_forced_subtitles_desc">Preferă subtitrările forțate când sunetul corespunde limbii subtitrării; dacă nu sunt disponibile, nu selecta nimic</string>
     <string name="sub_show_only_preferred_languages">Afișează doar limbile preferate</string>
     <string name="sub_show_only_preferred_languages_desc">Ascunde toate celelalte limbi de subtitrare din lista de selecție</string>
-    <string name="sub_organization">Organizarea subtitrărilor</string>
     <string name="sub_size">Dimensiune</string>
     <string name="sub_vertical_offset">Offset vertical</string>
     <string name="sub_bold">Îngroșat</string>
@@ -222,13 +212,6 @@
     <string name="sub_advanced_section">Redare avansată a subtitrărilor</string>
     <string name="sub_libass">Folosește libass pentru subtitrările ASS/SSA</string>
     <string name="sub_libass_sub">Randare avansată ASS/SSA (stiluri, poziționare, animații)</string>
-    <string name="sub_libass_mode">Mod de redare Libass</string>
-    <string name="sub_org_none">Niciuna (ordine implicită)</string>
-    <string name="sub_org_by_lang">După limbă</string>
-    <string name="sub_org_by_addon">După supliment</string>
-    <string name="sub_org_none_desc">Arată subtitrările în ordinea implicită a rezultatelor suplimentului.</string>
-    <string name="sub_org_by_lang_desc">Grupează subtitrările după limbă.</string>
-    <string name="sub_org_by_addon_desc">Grupează subtitrările după sursa suplimentului.</string>
 
     <!-- PlaybackAutoPlaySettings -->
     <string name="autoplay_reuse_last_link">Reutilizează ultimul link</string>
@@ -246,7 +229,6 @@
     <string name="autoplay_threshold_pct_title">Procentaj prag</string>
     <string name="autoplay_threshold_pct_sub">Alternativă când nu există marcaj de final.</string>
     <string name="autoplay_threshold_min_title">Minute prag</string>
-    <string name="autoplay_threshold_min_sub">Alternativă când nu există marcaj de final.</string>
     <string name="autoplay_scope_all">Toate sursele</string>
     <string name="autoplay_scope_addons">Doar suplimentele instalate</string>
     <string name="autoplay_scope_plugins">Doar pluginurile activate</string>
@@ -283,8 +265,6 @@
     <string name="layout_section_home_desc">Alegeți structura și sursa hero.</string>
     <string name="layout_landscape_posters">Postere peisaj</string>
     <string name="layout_landscape_posters_sub">Comutați între carduri portret și peisaj pentru vizualizarea Modernă.</string>
-    <string name="layout_preview_row">Afișează rândul de previzualizare</string>
-    <string name="layout_preview_row_sub">Afișează o previzualizare parțială a rândului de dedesubt în aranjamentul Modern al paginii principale.</string>
     <string name="layout_hero_catalogs">Cataloage Hero</string>
     <string name="layout_hero_catalogs_sub">Selectați unul sau mai multe cataloage pentru conținutul hero.</string>
     <string name="layout_section_content">Conținut acasă</string>
@@ -358,23 +338,7 @@
     <string name="mdblist_enable_title">Activează ratingurile MDBList</string>
     <string name="mdblist_enable_subtitle">Obține ratinguri de la furnizori externi în ecranul de detalii ale metadatelor</string>
     <string name="mdblist_api_key_title">Cheie API</string>
-    <string name="mdblist_api_key_subtitle">Necesară pentru a obține ratinguri de la MDBList</string>
-    <string name="mdblist_trakt_title">Trakt</string>
-    <string name="mdblist_trakt_subtitle">Afișează scorul Trakt</string>
-    <string name="mdblist_imdb_title">IMDb</string>
-    <string name="mdblist_imdb_subtitle">Afișează scorul IMDb (și ascunde linia implicită IMDb când este disponibilă)</string>
-    <string name="mdblist_tmdb_title">TMDB</string>
-    <string name="mdblist_tmdb_subtitle">Afișează scorul TMDB</string>
-    <string name="mdblist_letterboxd_title">Letterboxd</string>
-    <string name="mdblist_letterboxd_subtitle">Afișează scorul Letterboxd</string>
-    <string name="mdblist_tomatoes_title">Rotten Tomatoes</string>
-    <string name="mdblist_tomatoes_subtitle">Afișează scorul criticilor</string>
-    <string name="mdblist_audience_title">Scorul publicului</string>
-    <string name="mdblist_audience_subtitle">Afișează scorul publicului</string>
-    <string name="mdblist_metacritic_title">Metacritic</string>
-    <string name="mdblist_metacritic_subtitle">Afișează scorul Metacritic</string>
     <string name="mdblist_dialog_title">Cheie API MDBList</string>
-    <string name="mdblist_dialog_subtitle">Introduceți cheia API pentru a prelua ratinguri externe</string>
     <string name="mdblist_dialog_placeholder">Introduceți cheia API MDBList</string>
     <string name="mdblist_not_set">Nesetat</string>
     <string name="action_clear">Șterge</string>
@@ -407,7 +371,6 @@
     <!-- TraktScreen -->
     <string name="trakt_description">Sincronizați lista de vizionare, progresul de vizionare, continuarea vizionării, scrobbles și listele personale cu Trakt.</string>
     <string name="trakt_connected_as">Connected as %1$s</string>
-    <string name="trakt_account_login">Autentificare cont</string>
     <string name="trakt_awaiting_instruction">Accesați trakt.tv/activate și introduceți acest cod:</string>
     <string name="trakt_waiting_approval">Aștept aprobare…</string>
     <string name="qr_login_approved">Autentificare aprobată. Se finalizează conectarea…</string>
@@ -415,14 +378,9 @@
     <string name="qr_login_expired">Autentificarea QR a expirat. Generați un cod nou.</string>
     <string name="trakt_code_expires">Codul expiră în %1$s</string>
     <string name="trakt_token_refreshes">Tokenul de acces Trakt se reînnoiește în %1$s</string>
-    <string name="trakt_login_instruction">Apăsați Autentificare pentru a începe autentificarea dispozitivului Trakt. Un cod QR va apărea aici.</string>
     <string name="trakt_missing_credentials">Lipsă TRAKT_CLIENT_ID / TRAKT_CLIENT_SECRET în local.properties.</string>
     <string name="trakt_continue_watching_window">Fereastră de continuare a vizionării</string>
     <string name="trakt_continue_watching_subtitle">Istoricul Trakt este luat în considerare pentru continuarea vizionării</string>
-    <string name="trakt_unaired_next_up">Episoade următoare neemise</string>
-    <string name="trakt_unaired_next_up_subtitle">Afișează episoadele viitoare înainte de difuzare</string>
-    <string name="trakt_unaired_shown">Afișat</string>
-    <string name="trakt_unaired_hidden">Ascuns</string>
     <string name="trakt_cached_label">Cacheat</string>
     <string name="trakt_stat_movies">Filme</string>
     <string name="trakt_stat_shows">Seriale</string>
@@ -431,15 +389,8 @@
     <string name="trakt_disconnect">Deconectare</string>
     <string name="trakt_disconnect_title">Deconectare Trakt?</string>
     <string name="trakt_disconnect_subtitle">Aceasta va deconecta contul tău Trakt de Nuvio.</string>
-    <string name="trakt_login">Autentificare</string>
-    <string name="trakt_retry">Reîncercare</string>
-    <string name="trakt_back">Înapoi</string>
     <string name="trakt_cw_window_title">Fereastră Continuă vizionarea</string>
     <string name="trakt_cw_window_subtitle">Alege câtă activitate Trakt ar trebui să apară în continuarea vizionării.</string>
-    <string name="trakt_unaired_dialog_title">Episoade următoare neemise în difuzare</string>
-    <string name="trakt_unaired_dialog_subtitle">Alege dacă Continuă vizionarea ar trebui să includă episoadele viitoare înainte de lansare.</string>
-    <string name="trakt_show_unaired">Arată episoade neemise în difuzare</string>
-    <string name="trakt_hide_unaired">Ascunde episoade neemise în difuzare</string>
     <string name="trakt_all_history">Tot istoricul</string>
     <string name="trakt_days_format">%1$d zile</string>
 
@@ -468,22 +419,12 @@
     <!-- ProfileSettingsContent -->
     <string name="profile_title">Profiluri</string>
     <string name="profile_subtitle">Gestionează profilurile utilizatorului pentru acest cont</string>
-    <string name="profile_primary_label">Principal</string>
-    <string name="profile_shares_primary">Împărtășește %1$s al profilului principal</string>
     <string name="profile_edit_label">Editează</string>
-    <string name="profile_add">Adaugă profil</string>
     <string name="profile_create_title">Creează profil</string>
-    <string name="profile_edit_title">Editează profilul %1$s</string>
     <string name="profile_name_placeholder">Nume profil</string>
-    <string name="profile_avatar_color">Culoare avatar</string>
-    <string name="profile_use_primary_addons">Folosește suplimentele profilului principal</string>
-    <string name="profile_use_primary_plugins">Folosește plugin-urile profilului principal</string>
     <string name="profile_creating">Se creează\u2026</string>
     <string name="profile_create_btn">Creează</string>
-    <string name="profile_confirm">Confirmă</string>
     <string name="profile_delete">Șterge</string>
-    <string name="profile_addons">complementuri</string>
-    <string name="profile_plugins">pluginuri</string>
 
 
     <!-- AddonManagerScreen -->
@@ -495,7 +436,6 @@
     <string name="addon_install_btn">Instalează</string>
     <string name="addon_installed_section">Instalat</string>
     <string name="addon_empty">Niciun complement instalat. Adaugă unul pentru a începe.</string>
-    <string name="addon_remove">Înlătură</string>
     <string name="addon_manage_from_phone_title">Gestionează de pe telefon</string>
     <string name="addon_manage_from_phone_subtitle">Scanează un cod QR pentru a gestiona complementele și cataloagele Home de pe telefon</string>
     <string name="addon_reorder_title">Rearanjează cataloagele Home</string>
@@ -527,9 +467,6 @@
     <string name="stream_no_streams">Nu s-au găsit fluxuri</string>
     <string name="stream_no_streams_hint">Încearcă să instalezi mai multe suplimente pentru a găsi fluxuri</string>
     <string name="stream_finding_source">Se caută sursa fluxului</string>
-    <string name="stream_type_torrent">Torrent</string>
-    <string name="stream_type_youtube">YouTube</string>
-    <string name="stream_type_external">Extern</string>
     <string name="stream_player_picker_title">Ce player ar trebui folosit?</string>
     <string name="stream_player_internal">Intern</string>
     <string name="stream_player_external">Extern</string>
@@ -547,7 +484,6 @@
 
     <!-- StreamSourcesSidePanel -->
     <string name="sources_title">Surse</string>
-    <string name="sources_reload">Reîncarcă</string>
     <string name="sources_close">Închide</string>
     <string name="sources_playing">Redare</string>
     <string name="sources_no_streams">Nu s-au găsit fluxuri</string>
@@ -555,7 +491,6 @@
     !-- EpisodesSidePanel -->
     <string name="episodes_panel_close">Închide</string>
     <string name="episodes_panel_back">Înapoi</string>
-    <string name="episodes_panel_reload">Reîncarcă</string>
     <string name="episodes_panel_no_streams">Nu s-au găsit fluxuri</string>
     <string name="episodes_panel_no_episodes">Nu există episoade disponibile</string>
     <string name="episodes_panel_title">Episoade</string>
@@ -572,26 +507,15 @@
 
     <!-- SubtitleDialog / SubtitleStyleSidePanel -->
     <string name="subtitle_dialog_title">Subtitrări</string>
-    <string name="subtitle_no_builtin">Nu există subtitrări încorporate disponibile</string>
     <string name="subtitle_loading_addon">Se încarcă subtitrările din addon-uri\u2026</string>
     <string name="subtitle_no_addon">Nu există subtitrări din addon-uri disponibile</string>
     <string name="subtitle_text_color">Culoare text</string>
     <string name="subtitle_outline_color">Culoare contur</string>
     <string name="subtitle_reset_defaults">Resetează valorile implicite</string>
-    <string name="subtitle_tab_builtin">Încorporat</string>
-    <string name="subtitle_tab_addons">Add-onuri</string>
     <string name="subtitle_tab_languages">Limbi</string>
-    <string name="subtitle_tab_style">Stil</string>
     <string name="subtitle_tab_delay">Întârziere</string>
     <string name="subtitle_none">Nimic</string>
-    <string name="subtitle_all">Toate</string>
-    <string name="subtitle_section_core">Nucleu</string>
-    <string name="subtitle_section_advanced">Avansat</string>
-    <string name="subtitle_font_size">Dimensiune font</string>
     <string name="subtitle_bold">Îngroșat</string>
-    <string name="subtitle_outline">Contur</string>
-    <string name="subtitle_bottom_offset">Decalaj jos</string>
-    <string name="subtitle_on">Activat</string>
     <string name="subtitle_off">Dezactivat</string>
     <string name="subtitle_style_title">Stil subtitrare</string>
     <string name="subtitle_style_color">Culoare</string>
@@ -604,8 +528,6 @@
     <string name="subtitle_style_defaults">Implicite</string>
     <string name="subtitle_style_on">Activ</string>
     <string name="subtitle_style_off">Dezactiv</string>
-    <string name="panel_failed_load_streams">Încărcarea fluxurilor a eșuat</string>
-    <string name="panel_failed_load_episodes">Încărcarea episoadelor a eșuat</string>
 
     <!-- PauseOverlay -->
     <string name="pause_you_are_watching">Vizionați</string>
@@ -628,20 +550,17 @@
 
 
     <!-- SearchScreen -->
-    <string name="search_keyboard_hint">Apăsați Gata pe tastatură pentru a căuta</string>
     <string name="search_placeholder">Caută filme &amp; seriale</string>
     <string name="search_start_title">Începe căutarea</string>
     <string name="search_start_subtitle">Introdu cel puțin 2 caractere</string>
     <string name="search_start_subtitle_no_discover">Descoperirea este dezactivată. Introdu cel puțin 2 caractere</string>
 
     !-- LibraryScreen -->
-    <string name="library_syncing">Se sincronizează biblioteca Trakt\u2026</string>
     <string name="library_title">Bibliotecă</string>
     <string name="library_filter_list">Listă</string>
     <string name="library_filter_type">Tip</string>
     <string name="library_filter_sort">Sortare</string>
     <string name="library_manage_lists">Administrează listele</string>
-    <string name="library_manage_trakt_lists">Administrează listele Trakt</string>
     <string name="library_no_lists">Încă nu există liste personale.</string>
     <string name="library_list_create">Creează</string>
     <string name="library_list_edit">Editează</string>
@@ -654,7 +573,6 @@
     <string name="library_list_privacy">Confidențialitate</string>
     <string name="library_delete_title">Ștergi această listă?</string>
     <string name="library_delete_subtitle">Aceasta elimină lista și toate elementele din listă de pe Trakt.</string>
-    <string name="library_delete_confirm">Șterge</string>
     <string name="library_source_local">LOCAL</string>
     <string name="library_type_all">Toate</string>
 
@@ -674,12 +592,9 @@
     <string name="auth_signin_qr_btn">Continuați cu QR</string>
 
     <!-- AuthQrSignInScreen -->
-    <string name="auth_qr_title">Autentificare cu QR</string>
     <string name="auth_qr_finishing">Se finalizează autentificarea\u2026</string>
-    <string name="auth_qr_code_label">Cod: %1$s</string>
     <string name="auth_qr_expires">Expiră în %1$s</string>
     <string name="auth_qr_scan_instruction">Scanați QR, aprobați în browser, apoi reveniți aici.</string>
-    <string name="auth_qr_code_display">Cod: %1$s</string>
     <string name="auth_qr_refresh">Reîmprospătează QR</string>
     <string name="auth_qr_continue_without_account">Continuă fără cont</string>
     <string name="auth_qr_connected">Contul tău este conectat pe acest TV.</string>
@@ -714,7 +629,6 @@
     <string name="plugin_repositories_section">Depozite (%1$d)</string>
     <string name="plugin_providers_section">Furnizori (%1$d)</string>
     <string name="plugin_title">Pluginuri</string>
-    <string name="plugin_subtitle">Gestionează colectoarele și furnizorii locali</string>
     <string name="plugin_add_repository">Adaugă depozit</string>
     <string name="plugin_add_btn">Adaugă</string>
     <string name="plugin_manage_from_phone_title">Gestionează de pe telefon</string>
@@ -757,7 +671,6 @@
 
     <!-- UpdatePromptDialog -->
     <string name="update_title">Actualizare aplicație</string>
-    <string name="update_downloading">Se descarcă actualizarea</string>
     <string name="update_unknown_sources">Permite instalarea din surse necunoscute pentru a continua.</string>
     <!-- AccountScreen -->
     <string name="account_title">Cont</string>
@@ -795,12 +708,9 @@
     <!-- PluginScreen -->
     <string name="plugin_and_more">... și %1$d în plus</string>
     <string name="plugin_providers_count">%1$d furnizori</string>
-    <string name="plugin_enabled">Activat</string>
-    <string name="plugin_disabled">Dezactivat</string>
     <string name="plugin_no_repos">Nu au fost adăugate încă depozite.\nAdăugați un depozit pentru a începe.</string>
 
     <!-- ProfileSettingsContent -->
-    <string name="profile_edit_title_id">Editați profilul %1$d</string>
 
     <!-- PlaybackAudioSettings -->
     <string name="audio_passthrough_info">Passthrough audio (TrueHD, DTS, AC-3, etc.) este automat. Când este conectat la un receptor AV compatibil sau soundbar prin HDMI, audio lossless este trimis așa cum este, fără decodare.</string>
@@ -810,17 +720,12 @@
     <string name="nav_discover">Descoperă</string>
     <string name="nav_search">Căutare</string>
     <string name="nav_library">Bibliotecă</string>
-    <string name="nav_addons">Add-onuri</string>
     <string name="nav_settings">Setări</string>
     <string name="settings_rounded_ui">Interfață rotunjită</string>
-    <string name="cd_expand_sidebar">Extinde bara laterală</string>
     <string name="update_close">Închide</string>
     <string name="update_open_settings">Deschide Setările</string>
     <string name="update_install">Instalează</string>
-    <string name="update_ignore">Ignoră</string>
       <string name="playback_player_auto">Automat (Cel mai bun pentru conținut)</string>
     <string name="playback_player_auto_desc">ExoPlayer pentru Filme și Seriale · MPV pentru Anime</string>
     <string name="settings_vpn">VPN</string>
-    <string name="settings_home_screen_rows">Rândurile ecranului de pornire</string>
-    <string name="settings_home_screen_rows_subtitle">Alege ordinea rândurilor de pe ecranul de pornire</string>
 </resources>

@@ -25,7 +25,6 @@
     <string name="iptv_cal_nothing_filter">"No hay nada con este filtro."</string>
     <string name="iptv_cal_no_bells">"Aún no hay campanas activadas"</string>
     <string name="iptv_cal_bell_help">"Activa la campana en la página de un programa, en Live TV o en Buscar (mantén OK) para seguirlo."</string>
-    <string name="iptv_cal_no_hidden">"No hay programas ocultos."</string>
     <string name="iptv_cal_on_now">"AHORA"</string>
     <string name="iptv_cal_out_home">"Para ver en casa"</string>
     <string name="iptv_cal_title_hidden">"título oculto: aún no has llegado"</string>

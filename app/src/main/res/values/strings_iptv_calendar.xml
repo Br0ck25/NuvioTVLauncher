@@ -25,7 +25,6 @@
     <string name="iptv_cal_nothing_filter">"Nothing here with this filter."</string>
     <string name="iptv_cal_no_bells">"No bells rung yet"</string>
     <string name="iptv_cal_bell_help">"Ring the bell on a show's page, in Live TV or in Search (hold OK) to follow it."</string>
-    <string name="iptv_cal_no_hidden">"No hidden shows."</string>
     <string name="iptv_cal_on_now">"ON NOW"</string>
     <string name="iptv_cal_out_home">"Out to watch at home"</string>
     <string name="iptv_cal_title_hidden">"title hidden: you're not there yet"</string>
