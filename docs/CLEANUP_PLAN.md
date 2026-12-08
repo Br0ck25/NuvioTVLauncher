@@ -147,7 +147,8 @@ that made unused, build, test, tick.
 
 **Code that existed only for upstream merges** (now just indirection):
 
-- [ ] `launcher/LauncherNuvioFixes.kt`: move each fix into the code it fixes.
+- [x] `launcher/LauncherNuvioFixes.kt`: move each fix into the code it fixes. Hex and the Live TV row check are
+      private in their only user; the Curio, music and link-shape helpers sit in their own packages.
 - [ ] `Fork:` and `Launcher:` comments: drop the marker and keep any explanation that's still useful.
 - [ ] Hooks that only forward into `LauncherHost`, `LauncherHostCompose` or `LauncherHomeOverlays`: inline where simpler.
 - [ ] Compatibility code waiting for Nuvio One to catch up (`LAUNCHER_TOUCHPOINTS.md` lists it).
@@ -372,7 +373,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | 1,450 unused strings and plurals (every language), 13 unused images and icons | this commit |
+| 2026-12-08 | 4 | `LauncherNuvioFixes.kt` split into the code it fixes | this commit |
+| 2026-12-08 | 4 | 1,450 unused strings and plurals (every language), 13 unused images and icons | `702d7c1` |
 | 2026-12-08 | 4 | Tool runs; 19 files nothing used, their 6 tests, 43 strings, Spotify phone page | `774d3c0` |
 | 2026-12-08 | 3 | Baseline: both flavors build, APK sizes, build times; StrictMode in debug builds | `e47f60b`, `afc1649` |
 | 2026-12-08 | 1 | One Curio row in side-menu settings | `6c2eca8` |

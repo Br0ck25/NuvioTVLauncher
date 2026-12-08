@@ -2205,7 +2205,7 @@ private fun PlaybackNavHost(
 
         composable(Screen.Curio.route) {
             // Curio: local discovery, ranked from this profile's own history.
-            com.nuvio.tv.launcher.CurioMenuRoom { // Launcher: room for the side menu, faded into Curio
+            com.nuvio.tv.ui.screens.curio.CurioMenuRoom { // room for the side menu, faded into Curio
             SectionScaleHost(sectionKeyForRoute(Screen.Curio.route)) {
                 com.nuvio.tv.ui.screens.curio.CurioScreen(
                     onOpenDetail = { id, type ->

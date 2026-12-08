@@ -1022,7 +1022,7 @@ fun MetaDetailsScreen(
                     onToggleLibrary = { viewModel.onEvent(MetaDetailsEvent.OnToggleLibrary) },
                     onLibraryLongPress = { viewModel.onEvent(MetaDetailsEvent.OnLibraryLongPress) },
                     onToggleMovieWatched = { viewModel.onEvent(MetaDetailsEvent.OnToggleMovieWatched) },
-                    showRate = viewModel.canRateInCurio() && com.nuvio.tv.launcher.rememberCurioOn(), // Launcher: not with Curio off
+                    showRate = viewModel.canRateInCurio() && com.nuvio.tv.ui.screens.curio.rememberCurioOn(), // not with Curio off
                     onRate = { reaction -> viewModel.rateTitle(reaction) },
                     curioRating = curioRating,
                     onToggleEpisodeWatched = { video ->

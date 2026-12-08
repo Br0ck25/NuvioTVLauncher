@@ -297,7 +297,7 @@ internal fun ModernHomeRowsList(
                     val firstRowKey = carouselRows.list.firstOrNull()?.key
                     val lastRowKey = carouselRows.list.lastOrNull()?.key
                     // The Live TV Favorites row is tucked above the first carousel row.
-                    val liveTvOnTop = com.nuvio.tv.launcher.liveTvOnTopRow(liveTvRowAbove, carouselRows.list.map { it.key }) // Launcher
+                    val liveTvOnTop = liveTvOnTopRow(liveTvRowAbove, carouselRows.list.map { it.key })
                     val liveTvAbove = liveTvOnTop &&
                         com.nuvio.tv.livetv.home.LiveTvHomeReveal.available.value
                     // Live TV fork: not when the Live TV row is waiting above the top row (with no
@@ -556,5 +556,23 @@ internal fun ModernHomeRowsList(
                 }
             }
         }
+    }
+}
+
+/**
+ * The tucked-away Live TV row sits above the top Home row. It goes where this list draws it: with Continue watching
+ * (above it, or above the first row when there's no Continue watching), else with the On Demand row, else above the
+ * first row. A check that only knew "above" sent Up from the top row past it, to the top-right buttons, when the row
+ * was set below Continue watching and no Continue watching showed.
+ */
+private fun liveTvOnTopRow(position: Boolean?, rowKeys: List<String>): Boolean {
+    if (position == null) return false
+    val first = rowKeys.firstOrNull() ?: return false
+    val hasCw = MODERN_CONTINUE_WATCHING_ROW_KEY in rowKeys
+    if (!position && hasCw) return false
+    return when {
+        hasCw -> first == MODERN_CONTINUE_WATCHING_ROW_KEY
+        rowKeys.any { it == MODERN_ON_DEMAND_ROW_KEY || it == MODERN_YOUTUBE_ROW_KEY } -> first == MODERN_ON_DEMAND_ROW_KEY
+        else -> true
     }
 }
