@@ -164,7 +164,10 @@ that made unused, build, test, tick.
 
 **Packages** (`tv/` = `app/src/main/java/com/nuvio/tv/`; lines, files):
 
-- [ ] `ui/screens/player` (77k, 215)
+- [x] `ui/screens/player` (77k, 215): 9 unused functions (the old More actions dialog among them, and its 4
+      strings), 14 properties, 12 parameters, and a stream probe cache that was read but never written. R8's
+      list names nothing else. 17 redundant null checks and conversions the compiler flags. Left: the 17
+      `@OptIn(UnstableApi::class)` the compiler calls no-ops (lint still reads them) and 16 deprecated calls.
 - [ ] `ui/screens/settings` (43k, 119)
 - [ ] `music` and `music/bitchord` (40k, 103)
 - [ ] `livetv/sports` (28k, 71)
@@ -357,6 +360,9 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 - [ ] The full release build's daemon was killed (out of memory) with an 8 GB Gradle heap plus the 6 GB Kotlin
       daemon on a 15 GB machine without swap. The release workflow adds 8 GB of swap for this.
 
+- [ ] Two OkHttp versions: `response.body` is nullable in one compile and not in the other, so the compiler
+      flags safe calls that the other build needs (`PlayerMediaSourceFactory`, `PlayerRuntimeControllerSubtitleTiming`).
+
 **Dead code** (for its package pass):
 
 - [ ] **Decision: Usenet.** Nuvio One ships a Usenet engine (`native/usenet`), but its Kotlin side never came over;
@@ -381,7 +387,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | `ui/screens/player`: unused code removed (detekt, R8 hints) | this commit |
+| 2026-12-08 | 4 | `ui/screens/player`: redundant null checks; item ticked | this commit |
+| 2026-12-08 | 4 | `ui/screens/player`: unused code removed (detekt, R8 hints) | `3ba24cc` |
 | 2026-12-08 | 4 | 702 `Fork:` and `Launcher:` comment markers removed | `74adf3b` |
 | 2026-12-08 | 4 | detekt run; 805 unused imports removed | `09e1145` |
 | 2026-12-08 | 4 | `LauncherNuvioFixes.kt` split into the code it fixes | `aee2e17` |

@@ -149,7 +149,7 @@ private class AudioTapTrackOutput(
                 cryptoData == null && flags and UNSUPPORTED_FLAGS == 0
             if (usable) {
                 try {
-                    sink.onSample(currentFormat!!, timeUs, pending, sampleStart, size)
+                    sink.onSample(currentFormat, timeUs, pending, sampleStart, size)
                 } catch (_: Throwable) {
                     // Never let sync analysis disturb playback.
                 }

@@ -557,7 +557,7 @@ private fun PlayerRuntimeController.recordingResumeProgress(): WatchProgress? {
         poster = poster,
         backdrop = null,
         logo = null,
-        videoId = contentId ?: return null,
+        videoId = contentId,
         season = null,
         episode = null,
         episodeTitle = null,
@@ -713,7 +713,7 @@ internal fun PlayerRuntimeController.fetchSkipIntervals(id: String?, season: Int
         val key = "mal:$malId:$malEpisode"
         if (skipIntroFetchedKey == key) return
         skipIntroFetchedKey = key
-        val imdbId = id?.takeIf { it.startsWith("tt") } ?: metaImdbId
+        val imdbId = id.takeIf { it.startsWith("tt") } ?: metaImdbId
         scope.launch {
             val api = withTimeoutOrNull(15_000L) {
                 skipIntroRepository.getSkipIntervalsForMal(malId, malEpisode, imdbId = imdbId, imdbSeason = season, imdbEpisode = episode)
@@ -731,7 +731,7 @@ internal fun PlayerRuntimeController.fetchSkipIntervals(id: String?, season: Int
         val key = "kitsu:$kitsuId:$kitsuEpisode"
         if (skipIntroFetchedKey == key) return
         skipIntroFetchedKey = key
-        val imdbId = id?.takeIf { it.startsWith("tt") } ?: metaImdbId
+        val imdbId = id.takeIf { it.startsWith("tt") } ?: metaImdbId
         scope.launch {
             val api = withTimeoutOrNull(15_000L) {
                 skipIntroRepository.getSkipIntervalsForKitsu(kitsuId, kitsuEpisode, imdbId = imdbId, imdbSeason = season, imdbEpisode = episode)

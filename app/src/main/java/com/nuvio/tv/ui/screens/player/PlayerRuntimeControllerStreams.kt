@@ -779,7 +779,7 @@ private fun PlayerRuntimeController.persistSelectedStreamForReuse(
     if (!streamReuseLastLinkEnabled || stream.serverTarget != null) return
 
     val key = streamCacheKey ?: return
-    val streamName = (stream.name?.takeIf { it.isNotBlank() } ?: stream.addonName)?.takeIf { it.isNotBlank() }
+    val streamName = (stream.name?.takeIf { it.isNotBlank() } ?: stream.addonName).takeIf { it.isNotBlank() }
         ?: title
 
     scope.launch {
@@ -810,7 +810,7 @@ private fun PlayerRuntimeController.persistTorrentStreamForReuse(stream: Stream)
 
     val key = streamCacheKey ?: return
     val infoHash = stream.getEffectiveInfoHash() ?: return
-    val streamName = (stream.name?.takeIf { it.isNotBlank() } ?: stream.addonName)?.takeIf { it.isNotBlank() }
+    val streamName = (stream.name?.takeIf { it.isNotBlank() } ?: stream.addonName).takeIf { it.isNotBlank() }
         ?: title
 
     scope.launch {
@@ -2132,7 +2132,7 @@ internal fun PlayerRuntimeController.playNextEpisode(userInitiated: Boolean = fa
         return
     }
 
-    val episodeForMode = state.nextEpisode ?: nextInfo
+    val episodeForMode = state.nextEpisode
     _uiState.update {
         it.copy(
             postPlayMode = PostPlayMode.AutoPlay(

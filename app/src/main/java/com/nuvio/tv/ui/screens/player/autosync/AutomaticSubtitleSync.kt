@@ -2092,7 +2092,7 @@ internal object EmbeddedSubtitleCueStore {
                 }
 
                 generation = currentGeneration + 1L
-                generations[sourceKey] = generation!!
+                generations[sourceKey] = generation
                 sources[sourceKey] = linkedMapOf()
             }
             lastSeekTargetMs[sourceKey] = targetTimeMs

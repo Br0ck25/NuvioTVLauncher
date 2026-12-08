@@ -1861,7 +1861,7 @@ internal fun PlayerRuntimeController.tryAutoSelectPreferredSubtitleFromAvailable
 
     if (autoSubtitleSelected) {
         val currentSelectedLang = when {
-            state.selectedAddonSubtitle != null -> state.selectedAddonSubtitle?.lang
+            state.selectedAddonSubtitle != null -> state.selectedAddonSubtitle.lang
             state.selectedSubtitleTrackIndex >= 0 -> state.subtitleTracks.getOrNull(state.selectedSubtitleTrackIndex)?.language
             else -> null
         }
@@ -1962,7 +1962,7 @@ internal fun PlayerRuntimeController.tryAutoSelectPreferredSubtitleFromAvailable
     }
 
     if (forcedOnly) {
-        val requiredForcedTarget = forcedTarget ?: return
+        val requiredForcedTarget = forcedTarget
         if (!hasScannedTextTracksOnce) {
             Log.d(PlayerRuntimeController.TAG, "AUTO_SUB defer forced: text tracks not scanned yet")
             return
@@ -2002,7 +2002,7 @@ internal fun PlayerRuntimeController.tryAutoSelectPreferredSubtitleFromAvailable
         (!useForcedSubtitles || !addonSubtitleIsForced(selectedAddon)) &&
         targets.any { target -> PlayerSubtitleUtils.matchesLanguageCode(selectedAddon.lang, target) }
     if (selectedAddonMatchesTarget) {
-        val matchingSelectedAddon = selectedAddon ?: return
+        val matchingSelectedAddon = selectedAddon
         val selectedMatchesPrimary = PlayerSubtitleUtils.matchesLanguageCode(
             matchingSelectedAddon.lang, targets.first()
         )

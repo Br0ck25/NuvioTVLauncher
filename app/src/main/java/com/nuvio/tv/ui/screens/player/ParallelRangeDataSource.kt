@@ -1082,7 +1082,7 @@ internal class ParallelRangeDataSource(
             if (!escalatedThisWait &&
                 wmNow == baselineWatermark &&
                 SystemClock.elapsedRealtime() - waitT0 >=
-                    minOf(ESCALATE_AFTER_MS, IN_FLIGHT_WAIT_CAP_MS.toLong())
+                    minOf(ESCALATE_AFTER_MS, IN_FLIGHT_WAIT_CAP_MS)
             ) {
                 escalateReaderBlockedChunk(
                     activeSession, chunkIndex, future,
@@ -1091,7 +1091,7 @@ internal class ParallelRangeDataSource(
                 escalatedThisWait = true
             }
             if (SystemClock.elapsedRealtime() - waitT0 >=
-                IN_FLIGHT_WAIT_CAP_MS.toLong() +
+                IN_FLIGHT_WAIT_CAP_MS +
                     (if (escalatedThisWait) ESCALATE_POLL_EXTENSION_MS else 0L)
             ) {
                 Log.i(
@@ -1329,7 +1329,7 @@ internal class ParallelRangeDataSource(
     ): Long {
         val jitter = (Math.random() * RATE_LIMIT_BACKOFF_JITTER_MS).toLong()
         val header = rl.headerFields.entries
-            .firstOrNull { it.key?.equals("Retry-After", ignoreCase = true) == true }
+            .firstOrNull { it.key.equals("Retry-After", ignoreCase = true) == true }
             ?.value?.firstOrNull()?.trim()
         val headerMs = ParallelRangeRetryAfter.parseHeaderMs(header)
         if (headerMs != null) {

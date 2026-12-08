@@ -386,7 +386,7 @@ private fun CastDetailView(
 
                 if (!member.character.isNullOrBlank()) {
                     Text(
-                        text = stringResource(R.string.pause_as_character, member.character ?: ""),
+                        text = stringResource(R.string.pause_as_character, member.character),
                         style = MaterialTheme.typography.bodyLarge,
                         color = NuvioTheme.colors.TextSecondary,
                         modifier = Modifier.padding(top = NuvioTheme.spacing.sm),
