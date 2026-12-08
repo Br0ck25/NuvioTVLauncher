@@ -363,6 +363,12 @@ Fix what the profiler and StrictMode show first. Then make the structure easier 
 **Files over 1,500 lines** (split by responsibility to under about 800 each; one file per commit):
 
 - [ ] `livetv/ui/LiveTvGuideScreen.kt` (5,780)
+      Part done: its rows and header, group and playlist columns, Assign EPG panel, logo panel, dialogs and scale
+      helpers moved to `LiveTvGuideGrid`, `LiveTvGuideGroups`, `LiveTvGuideEpgPanel`, `LiveTvGuideLogoPanel`,
+      `LiveTvGuideDialogs` and `LiveTvGuideScale` (each under about 800). 2,822 lines are left, almost all one
+      composable, `LiveTvGuideScreenBody`: about 150 pieces of state and 25 local functions that its layout and
+      key handling share. Splitting that needs the state moved into a holder class, which changes how the guide
+      redraws, so it waits for a device check.
 - [ ] `ui/screens/player/PlayerScreen.kt` (5,744)
 - [ ] `livetv/data/LiveTvRepository.kt` (4,802)
 - [ ] `ui/screens/settings/LiveTvSettingsContent.kt` (3,982)
@@ -629,7 +635,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 5 | Duplicate helpers: one media clock formatter | this commit |
+| 2026-12-08 | 5 | Large files: Live TV guide panels, dialogs and rows in their own files | this commit |
+| 2026-12-08 | 5 | Duplicate helpers: one media clock formatter | 28e3d47 |
 | 2026-12-08 | 5 | Swallowed errors: add-ons page shows a failed collection save | 8533877 |
 | 2026-12-08 | 5 | Scopes: download playback tied to Library, Home Sports clock waits | 5a14cbf |
 | 2026-12-08 | 5 | Background work waits while another app is in front; MAP stays launcher-only | d49648a |
