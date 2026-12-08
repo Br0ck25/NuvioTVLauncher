@@ -89,21 +89,6 @@ class AuthSessionNoticeDataStore @Inject constructor(
         }
     }
 
-    suspend fun markUnexpectedTraktLogoutIfNeeded(): Boolean {
-        var marked = false
-        context.authSessionNoticeDataStore.edit { preferences ->
-            val hadAuth = preferences[hadTraktAuthKey] == true
-            val explicitLogout = preferences[traktExplicitLogoutKey] == true
-            if (hadAuth && !explicitLogout) {
-                preferences[pendingTraktNoticeKey] = true
-                marked = true
-            }
-            preferences[hadTraktAuthKey] = false
-            preferences[traktExplicitLogoutKey] = false
-        }
-        return marked
-    }
-
     suspend fun markTraktReconnectRequired() {
         context.authSessionNoticeDataStore.edit { preferences ->
             preferences[pendingTraktNoticeKey] = true

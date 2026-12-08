@@ -213,7 +213,9 @@ that made unused, build, test, tick.
       adapters are left. Left: two data paths with nothing on the other end (see below).
 - [x] `livetv/ondemand` (12k, 41): 6 redundant null checks. Nothing else removed: what has no caller here reads
       like On Demand features with nothing hooked up, not leftovers (see the On Demand item below).
-- [ ] `data/local` (11k, 44)
+- [x] `data/local` (11k, 44): 4 functions nothing calls, none at the merge either (an addon-list migration the
+      reads already cover, a Trakt "logged out unexpectedly" check next to the reconnect-required one Trakt uses,
+      a watched-items merge sync replaced, a scraper-code wipe), 1 parameter. No redundant null checks.
 - [ ] `core/player` (10k, 43)
 - [ ] `ui/screens/collection` (10k, 12)
 - [ ] `livetv/record`, `livetv/crash` (10k, 35)
@@ -468,7 +470,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | `livetv/ondemand` pass | this commit |
+| 2026-12-08 | 4 | `data/local` pass | this commit |
+| 2026-12-08 | 4 | `livetv/ondemand` pass | `37b185d` |
 | 2026-12-08 | 4 | `data/repository`, `data/remote`, `data/mapper` pass | `a4e56b2` |
 | 2026-12-08 | 4 | `livetv/data` and `livetv/model` pass | `b617cc5` |
 | 2026-12-08 | 4 | `ui/components` pass | `24c42f1` |

@@ -181,7 +181,7 @@ class ProfileDataStoreFactory @Inject constructor(
         return scoped
     }
 
-    internal fun writeShadowCopy(fileName: String, preferences: Preferences) {
+    internal fun writeShadowCopy(fileName: String) {
         val sourceFile = File(File(context.filesDir, "datastore"), "$fileName.preferences_pb")
         val backupFile = File(File(context.filesDir, "datastore"), "$fileName.preferences_pb.bak")
         try {
@@ -235,7 +235,7 @@ private class ShadowCopyDataStore(
                     try {
                         val prefs = delegate.data.first()
                         if (prefs != emptyPreferences()) {
-                            factory.writeShadowCopy(fileName, prefs)
+                            factory.writeShadowCopy(fileName)
                             shadowWritten = true
                         }
                     } catch (_: Exception) { }
@@ -247,7 +247,7 @@ private class ShadowCopyDataStore(
         val result = delegate.updateData(transform)
         scope.launch(Dispatchers.IO) {
             try {
-                factory.writeShadowCopy(fileName, result)
+                factory.writeShadowCopy(fileName)
                 shadowWritten = true
             } catch (_: Exception) { }
         }

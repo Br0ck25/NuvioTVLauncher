@@ -11,7 +11,6 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
@@ -80,18 +79,6 @@ class AddonPreferences @Inject constructor(
             preferences[addonEnabledStatesKey]
                 ?.let(::parseEnabledStateMap)
                 .orEmpty()
-        }
-    }
-
-    suspend fun ensureMigrated() {
-        val ds = store()
-        val prefs = ds.data.first()
-        if (prefs[orderedUrlsKey] == null) {
-            val legacySet = prefs[legacyUrlsKey] ?: getDefaultAddons()
-            ds.edit { preferences ->
-                preferences[orderedUrlsKey] = gson.toJson(legacySet.toList())
-                preferences.remove(legacyUrlsKey)
-            }
         }
     }
 

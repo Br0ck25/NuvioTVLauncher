@@ -238,12 +238,6 @@ class PluginDataStore @Inject constructor(
         }
     }
 
-    suspend fun clearAllScraperCode() {
-        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-            codeDir.listFiles()?.forEach { it.delete() }
-        }
-    }
-
     // Per-scraper settings
     suspend fun getScraperSettings(scraperId: String): Map<String, Any> {
         val prefs = store().data.first()
