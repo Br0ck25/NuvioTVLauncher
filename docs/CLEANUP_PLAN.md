@@ -351,7 +351,14 @@ Fix what the profiler and StrictMode show first. Then make the structure easier 
       collection change sent with add-ons from the phone page was dropped unseen if it failed to save; Add-ons now
       shows the error. The other 742 dropped `runCatching` results (focus, release, delete and similar) weren't
       reviewed one by one.
-- [ ] Duplicate helpers across `livetv`, `music`, `ui` and `core` (HTTP clients, image loading, time formatting, title matching)
+- [x] Duplicate helpers across `livetv`, `music`, `ui` and `core` (HTTP clients, image loading, time formatting, title matching)
+      Done: seven copies of the player clock ("1:02:03", or "2:03" under an hour) in the player, chapters, music,
+      music add-ons, YouTube chapters and the Live TV player are now one `ui/util/MediaTimeFormat.kt`. Other time
+      formats that differ on purpose (zero-padded, `1h 5m`, a fixed locale, blank for zero) stay. Image loading has
+      one app loader plus the badge chips' own small cache, kept on purpose. HTTP clients: 41 built separately, on
+      `ForkHttp.builder()` where they share a pool; folding the rest would change pooling, thread limits and the
+      Live TV DNS choice, which needs a device to check, so they stay. Title matching: the small `norm()` helpers
+      treat `&`, accents, non-Latin letters and spaces differently for their own source, so they stay.
 
 **Files over 1,500 lines** (split by responsibility to under about 800 each; one file per commit):
 
@@ -622,7 +629,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 5 | Swallowed errors: add-ons page shows a failed collection save | this commit |
+| 2026-12-08 | 5 | Duplicate helpers: one media clock formatter | this commit |
+| 2026-12-08 | 5 | Swallowed errors: add-ons page shows a failed collection save | 8533877 |
 | 2026-12-08 | 5 | Scopes: download playback tied to Library, Home Sports clock waits | 5a14cbf |
 | 2026-12-08 | 5 | Background work waits while another app is in front; MAP stays launcher-only | d49648a |
 | 2026-12-08 | 4 | `LAUNCHER_TOUCHPOINTS.md` deleted | 590f211 |

@@ -60,6 +60,7 @@ import com.nuvio.tv.core.audio.SevenBandPreset
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
+import com.nuvio.tv.ui.util.formatMediaTime
 
 /** Playback, sound and timer preferences for the Music section. */
 @Composable
@@ -344,7 +345,7 @@ internal fun MusicSettingsScreen(onClose: () -> Unit) {
                     SettingsSelector(
                         title = stringResource(R.string.music_settings_sleep_timer),
                         detail = if (playback.sleepTimerMinutes != null && remaining != null) {
-                            stringResource(R.string.music_settings_pauses_in, formatMusicTime(remaining))
+                            stringResource(R.string.music_settings_pauses_in, formatMediaTime(remaining))
                         } else {
                             stringResource(R.string.music_settings_pauses_after)
                         },

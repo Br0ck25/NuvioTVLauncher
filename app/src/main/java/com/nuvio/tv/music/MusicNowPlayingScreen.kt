@@ -102,6 +102,7 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import com.music.bitchord.data.YtMusicRepository
 import com.music.bitchord.data.model.Song
+import com.nuvio.tv.ui.util.formatMediaTime
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -593,12 +594,12 @@ internal fun MusicNowPlayingScreen(
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Text(
-                                text = formatMusicTime(state.positionMs),
+                                text = formatMediaTime(state.positionMs),
                                 color = Color.White.copy(alpha = 0.42f),
                                 fontSize = 10.sp
                             )
                             Text(
-                                text = formatMusicTime(state.durationMs),
+                                text = formatMediaTime(state.durationMs),
                                 color = Color.White.copy(alpha = 0.42f),
                                 fontSize = 10.sp
                             )
@@ -944,7 +945,7 @@ private fun NowSeekBar(
 @Composable
 private fun NowInfoPanel(song: Song?, state: MusicPlayer.State, isLiked: Boolean) {
     val duration = if (state.durationMs > 0L) {
-        formatMusicTime(state.durationMs)
+        formatMediaTime(state.durationMs)
     } else {
         song?.durationText.orEmpty()
     }

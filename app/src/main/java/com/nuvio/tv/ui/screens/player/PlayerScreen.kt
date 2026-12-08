@@ -15,6 +15,7 @@ import com.nuvio.tv.ui.screens.detail.formatPlaybackTime
 import com.nuvio.tv.ui.screens.settings.DebugReportDialog
 import com.nuvio.tv.ui.screens.player.autosync.AutoSyncToast
 import com.nuvio.tv.ui.theme.NuvioMotion
+import com.nuvio.tv.ui.util.formatMediaTime
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
@@ -215,7 +216,6 @@ import android.text.format.DateFormat
 import com.nuvio.tv.ui.util.rememberRawSvgPainter
 import java.util.Date
 import java.util.Locale
-import java.util.concurrent.TimeUnit
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.foundation.lazy.rememberLazyListState
 import kotlinx.coroutines.Dispatchers
@@ -4257,7 +4257,7 @@ private fun PlayerControlsProgressBarHost(
     // The time, and the speed line, right-aligned under the bar.
     val live = playbackTimeline.isLive || forceLive
     val timeText = if (live) null else
-        "${formatTime(playbackTimeline.currentPosition)} / ${formatTime(playbackTimeline.duration)}"
+        "${formatMediaTime(playbackTimeline.currentPosition)} / ${formatMediaTime(playbackTimeline.duration)}"
     val underBar = listOfNotNull(infoText?.takeIf { it.isNotBlank() }, timeText).joinToString("   ")
     if (underBar.isNotEmpty()) {
         Text(
@@ -4753,7 +4753,7 @@ private fun SeekOverlay(
                     text = if (isLive) {
                         "LIVE"
                     } else {
-                        "${formatTime(currentPosition)} / ${formatTime(duration)}"
+                        "${formatMediaTime(currentPosition)} / ${formatMediaTime(duration)}"
                     },
                     style = MaterialTheme.typography.bodyMedium,
                     color = Color.White.copy(alpha = 0.9f)
@@ -5571,26 +5571,12 @@ internal fun DialogButton(
 private fun partyNoticeText(notice: PartyNotice): String = when (notice.action) {
     PartyAction.Paused -> stringResource(R.string.party_action_paused, notice.name)
     PartyAction.Resumed -> stringResource(R.string.party_action_resumed, notice.name)
-    PartyAction.Seeked -> stringResource(R.string.party_action_seeked, notice.name, formatTime(notice.positionMs))
+    PartyAction.Seeked -> stringResource(R.string.party_action_seeked, notice.name, formatMediaTime(notice.positionMs))
     PartyAction.Speed -> stringResource(R.string.party_action_speed, notice.name, formatSpeedLabel(notice.rate))
 }
 
 private fun formatSpeedLabel(rate: Float): String =
     if (rate % 1f == 0f) "${rate.toInt()}x" else "${rate}x"
-
-internal fun formatTime(millis: Long): String {
-    if (millis <= 0) return "0:00"
-
-    val hours = TimeUnit.MILLISECONDS.toHours(millis)
-    val minutes = TimeUnit.MILLISECONDS.toMinutes(millis) % 60
-    val seconds = TimeUnit.MILLISECONDS.toSeconds(millis) % 60
-
-    return if (hours > 0) {
-        String.format("%d:%02d:%02d", hours, minutes, seconds)
-    } else {
-        String.format("%d:%02d", minutes, seconds)
-    }
-}
 
 private fun formatSubtitleDelay(delayMs: Int): String {
     return String.format(Locale.US, "%+.3fs", delayMs / 1000f)

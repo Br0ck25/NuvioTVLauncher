@@ -62,6 +62,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.nuvio.tv.ui.util.formatMediaTime
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import com.nuvio.tv.livetv.record.CommercialBreak
@@ -1402,8 +1403,8 @@ fun LiveTvPlayerScreen(
                             recordedUntilMs = readyUntilMs?.let { (session.program.startMs + it).coerceAtMost(aired) } ?: aired,
                             leftLabel = formatClock(session.program.startMs, use24h),
                             rightLabel = formatClock(session.program.stopMs, use24h),
-                            status = formatDuration(pos) + " / " + formatDuration(len) +
-                                (if (behind < 12 * 3_600_000L) "  ·  " + formatDuration(behind) + " behind live" else ""),
+                            status = formatMediaTime(pos) + " / " + formatMediaTime(len) +
+                                (if (behind < 12 * 3_600_000L) "  ·  " + formatMediaTime(behind) + " behind live" else ""),
                             statusLive = stillOn,
                             breaks = if (session.recordingId != null && session.recordingId == recordingId)
                                 commercialBreaks.map { (session.program.startMs + it.startMs) to (session.program.startMs + it.endMs) }
@@ -1424,7 +1425,7 @@ fun LiveTvPlayerScreen(
                                 recordedUntilMs = tick,
                                 leftLabel = "From " + formatClock(start, use24h),
                                 rightLabel = "Live " + formatClock(tick, use24h),
-                                status = formatDuration(behind) + " behind live",
+                                status = formatMediaTime(behind) + " behind live",
                                 statusLive = true
                             )
                         } else PanelTimeline(
@@ -1433,9 +1434,9 @@ fun LiveTvPlayerScreen(
                             endMs = o.durationMs,
                             positionMs = o.positionMs,
                             recordedUntilMs = o.durationMs,
-                            leftLabel = formatDuration(0L),
-                            rightLabel = formatDuration(o.durationMs),
-                            status = formatDuration(o.positionMs) + " / " + formatDuration(o.durationMs)
+                            leftLabel = formatMediaTime(0L),
+                            rightLabel = formatMediaTime(o.durationMs),
+                            status = formatMediaTime(o.positionMs) + " / " + formatMediaTime(o.durationMs)
                         )
                     } else {
                         // The buffer's earliest point (older parts drop off past its length).
@@ -1455,7 +1456,7 @@ fun LiveTvPlayerScreen(
                             recordedUntilMs = tick,
                             leftLabel = "From " + formatClock(showStart, use24h),
                             rightLabel = "Live " + formatClock(tick, use24h),
-                            status = formatDuration(behind) + " behind live",
+                            status = formatMediaTime(behind) + " behind live",
                             statusLive = true
                         )
                     }
@@ -2255,14 +2256,6 @@ private fun ScreenSizeDialog(
         }
     }
     LaunchedEffect(Unit) { delay(60); runCatching { first.requestFocus() } }
-}
-
-private fun formatDuration(ms: Long): String {
-    val total = (ms / 1000).coerceAtLeast(0)
-    val h = total / 3600
-    val m = (total % 3600) / 60
-    val sec = total % 60
-    return if (h > 0) "%d:%02d:%02d".format(h, m, sec) else "%d:%02d".format(m, sec)
 }
 
 /** Resolution, frame rate, codecs and bitrate of what's playing. */

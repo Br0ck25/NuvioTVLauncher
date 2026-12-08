@@ -7,6 +7,7 @@ import com.liskovsoft.mediaserviceinterfaces.data.MediaItem
 import com.liskovsoft.sharedutils.prefs.GlobalPreferences
 import com.liskovsoft.youtubeapi.service.YouTubeServiceManager
 import com.liskovsoft.youtubeapi.service.data.YouTubeMediaItem
+import com.nuvio.tv.ui.util.formatMediaTime
 import com.nuvio.tv.youtube.AccountScope
 import com.nuvio.tv.youtube.YouTubeAccountScopes
 import com.music.bitchord.data.model.HomeShelf
@@ -395,16 +396,6 @@ object MusicAccountRepository {
         )
     }
 
-    private fun formatDuration(milliseconds: Long): String? {
-        if (milliseconds <= 0L) return null
-        val totalSeconds = milliseconds / 1000L
-        val hours = totalSeconds / 3600L
-        val minutes = (totalSeconds % 3600L) / 60L
-        val seconds = totalSeconds % 60L
-        return if (hours > 0L) {
-            "%d:%02d:%02d".format(hours, minutes, seconds)
-        } else {
-            "%d:%02d".format(minutes, seconds)
-        }
-    }
+    private fun formatDuration(milliseconds: Long): String? =
+        if (milliseconds <= 0L) null else formatMediaTime(milliseconds)
 }
