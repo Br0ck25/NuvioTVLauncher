@@ -632,8 +632,7 @@ internal class PostPlayRecommendationController(
                 runCatching {
                     simklRelatedService.getRelated(
                         meta = meta,
-                        fallbackItemId = playbackController.contentId,
-                        fallbackItemType = playbackController.contentType
+                        fallbackItemId = playbackController.contentId
                     )
                 }.getOrDefault(emptyList())
             } else if (sourcePreference == MoreLikeThisSourcePreference.TRAKT && traktAuthenticated) {

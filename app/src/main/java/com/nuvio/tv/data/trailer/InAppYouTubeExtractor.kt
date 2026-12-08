@@ -439,7 +439,7 @@ class InAppYouTubeExtractor internal constructor(
                 val playabilityStatus = playerResponse.mapValue("playabilityStatus")
                 val status = playabilityStatus?.stringValue("status")
                 if (status == "LOGIN_REQUIRED") {
-                    val reason = playabilityStatus?.stringValue("reason").orEmpty()
+                    val reason = playabilityStatus.stringValue("reason").orEmpty()
                     when {
                         // "Sign in to confirm you're not a bot": YouTube is throttling this IP.
                         BOT_CHECK_REGEX.containsMatchIn(reason) -> {
@@ -640,7 +640,7 @@ class InAppYouTubeExtractor internal constructor(
                     sortCandidates(streams.progressive).firstOrNull()
                         ?.let { candidate ->
                             Log.i(TAG, "Trailer stream: progressive ${candidate.width}x${candidate.height}")
-                            candidate.url?.let { resolveReachableUrl(it) }
+                            resolveReachableUrl(candidate.url)
                         }
                         ?.let { TrailerPlaybackSource(videoUrl = it, audioUrl = null) }
             }

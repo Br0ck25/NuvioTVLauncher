@@ -243,7 +243,9 @@ that made unused, build, test, tick.
       Calendar channel picker's label (see below).
 - [x] `core/server` (6k, 15): 1 unused value (a "Current:" label the custom-poster web page no longer shows)
       and its string in 24 locales. No redundant null checks; R8's list had nothing else.
-- [ ] `data/simkl`, `data/mdblist`, `data/wetrakr`, `data/anilist`, `data/trailer`, `data/tracking` (18k, 101)
+- [x] `data/simkl`, `data/mdblist`, `data/wetrakr`, `data/anilist`, `data/trailer`, `data/tracking` (18k, 101): 1
+      unused coroutine scope, 1 parameter (Simkl related `fallbackItemType`, ignored), 1 redundant conversion,
+      2 redundant null checks. Left: `WeTrakrWrites.currentStatus` (added to the WeTrakr item below).
 - [ ] `core/sync`, `core/auth`, `core/profile` (8k, 38)
 - [ ] `ui/screens/stream`, `ui/screens/search`, `ui/screens/library` (14k, 22)
 - [ ] `ui/screens/addon`, `ui/screens/plugin`, `core/plugin` (7k, 15)
@@ -434,7 +436,9 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 - [ ] WeTrakr sign-in: `ExtraTrackersViewModel.onWeTrakrOpened` is the only caller of
       `WeTrakrAccount.resumePolling`, and nothing calls it, so a pending sign-in may not resume polling when
-      the screen is reopened. Wire it to the screen opening, or remove both.
+      the screen is reopened. Wire it to the screen opening, or remove both. Also
+      `WeTrakrWrites.currentStatus` (a title's status on your WeTrakr lists, read from the synced copy) has no
+      caller, nor at the merge.
 
 - [ ] Live TV, three things with nothing wired to them: the guide's channel menu takes an `onSearch` that
       opens Nuvio search limited to live channels (`LiveTvSearchBridge.GUIDE`), but the menu has no Search
@@ -508,7 +512,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | `core/server` pass | this commit |
+| 2026-12-08 | 4 | data services pass | this commit |
+| 2026-12-08 | 4 | `core/server` pass | 6851b57 |
 | 2026-12-08 | 4 | `livetv/calendar`, `livetv/home` pass | d8569d5 |
 | 2026-12-08 | 4 | `data/mediaserver` pass | 3337e77 |
 | 2026-12-08 | 4 | `livetv/player`, `livetv/multiview` pass | c91b81e |

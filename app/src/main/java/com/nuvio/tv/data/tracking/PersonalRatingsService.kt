@@ -91,7 +91,7 @@ class PersonalRatingsService @Inject constructor(
                     putJsonObject("ids") {
                         media.ids.imdb?.let { put("imdb", it) }
                         media.ids.tmdb?.let { put("tmdb", it.toString()) }
-                        media.ids.tvdb?.let { put("tvdb", it.toString()) }
+                        media.ids.tvdb?.let { put("tvdb", it) }
                         media.ids.simkl?.let { put("simkl", it) }
                         media.ids.mal?.let { put("mal", it.toString()) }
                     }

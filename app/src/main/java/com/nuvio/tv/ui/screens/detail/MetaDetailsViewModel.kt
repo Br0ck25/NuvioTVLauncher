@@ -1349,8 +1349,7 @@ class MetaDetailsViewModel @Inject constructor(
                     runCatching {
                         simklRelatedService.getRelated(
                             meta = meta,
-                            fallbackItemId = itemId,
-                            fallbackItemType = itemType
+                            fallbackItemId = itemId
                         )
                     }.getOrElse {
                         Log.w(TAG, "Failed to load Simkl related titles for ${meta.id}: ${it.message}")

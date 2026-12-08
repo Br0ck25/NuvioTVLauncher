@@ -13,9 +13,6 @@ import com.nuvio.tv.domain.model.WatchProgress
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -35,8 +32,6 @@ class WeTrakrProgressProvider @Inject internal constructor(
     profiles: ProfileManager,
     layout: LayoutPreferenceDataStore
 ) : TrackingProgressProvider {
-    private val coroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-
     override val providerId = TrackingProviderId.WETRAKR
     override val isAuthenticated = combine(auth.state, profiles.activeProfileId) { authorization, profileId ->
         authorization.isAuthenticated && authorization.scope.profileId == profileId
