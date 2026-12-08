@@ -25,6 +25,7 @@ branch. Collaborators work from this file and tick items off as they land.
 ## What "done" means for the whole clean-up
 
 - Both flavors (`full`, `playstore`) build, and all unit tests pass.
+- Clean and incremental build times are lower than the Step 3 baseline.
 - APK size, cold start and memory are no worse than the Step 3 baseline. The goal is better.
 - No file over about 800 lines, except generated or vendored code listed under "Exceptions" below.
 - No dead code reported by the tools in Step 4, except entries listed under "Exceptions" with the reason.
@@ -60,9 +61,9 @@ fix and more).
 - [x] "Launcher: ship" no longer merges the latest Nuvio One release, and its PR text no longer mentions it.
 - [x] `LAUNCHER_TOUCHPOINTS.md` marked historical (kept as a map until Step 4 is done).
 - [x] `docs/INDEX.md`: workflow names fixed, fork noted.
-- [ ] **Brock:** the scheduled `sync-upstream` (every 6 h) and `sync-nuvio-releases` (hourly; it merges a Nuvio
+- [x] **Brock:** the scheduled `sync-upstream` (every 6 h) and `sync-nuvio-releases` (hourly; it merges a Nuvio
       release and publishes a release in this repo) still run from `dev`, the default branch. Disable them in
-      the Actions tab, or make `1.2.5` the default branch.
+      the Actions tab, or make `1.2.5` the default branch. Both disabled.
 - [ ] Decide what happens to `apply-livetv-kit.yml` (unpacks an uploaded Live TV kit zip over the repo). Kept for now.
 - [x] Upstream watch for fixes to copy by hand: a weekly scheduled task (newell00, Sundays 6:41 PM Eastern) lists new
       Nuvio One and Nuvio + IPTV releases and commits, whether we have each, and how hard it is to bring over.
@@ -75,6 +76,7 @@ Record before Step 4 starts. Every later change is compared against these number
 - [ ] Both flavors build (`assembleFullRelease`, `assemblePlaystoreRelease`).
 - [ ] All unit tests pass: `./gradlew testFullDebugUnitTest` (count and failures recorded below).
 - [ ] APK size per ABI (`scripts/check-apk-size.sh`).
+- [ ] Build times: clean `assembleFullDebug`, and incremental after a one-line change, with the machine's core count.
 - [ ] Cold start to first Home frame (`scripts/perf_baseline.sh`, `StartupTiming` lines), median of 5.
 - [ ] Home scroll and Live TV guide scroll: dropped frames (`ci/benchmarks`).
 - [ ] Memory after 5 minutes on Home, and after opening the guide and a player.
@@ -91,6 +93,9 @@ Record before Step 4 starts. Every later change is compared against these number
 | Home scroll, dropped frames | | |
 | Guide scroll, dropped frames | | |
 | Memory on Home after 5 min | | |
+| Kotlin compile, full debug (min) | 9.5 (4 cores, 2 workers; Dec 8) | |
+| Clean debug APK build (min) | | |
+| Incremental debug build, one-line change (min) | | |
 | Unit tests (passed / total) | 4,586 / 4,615 (27 failed, 2 skipped; 2026-12-08) | |
 
 ## Step 4: Dead code (whole repo, no features removed)
@@ -247,6 +252,33 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
 - [ ] Workflows nothing uses anymore (check each one's last run first).
 - [ ] `docs/INDEX.md` and `docs/MAP.md` match the final layout.
 - [ ] Root folders that aren't part of the build (`org/`, `tools/`, `design/`, `nuvio-livetv.patch`, ...): keep, move or delete.
+
+## Step 8: Build speed
+
+A Kotlin compile of the app takes about 9.5 minutes on a 4-core machine: the whole app is one Gradle module, and
+several native libraries build from source. The first five items can start any time after Step 3; the module
+split comes after Step 5, whose file splits show where the module boundaries are.
+
+- [ ] Measure: `--profile` or a build scan of `assembleFullDebug`, so the slowest tasks are known before changing anything.
+- [ ] `gradle.properties`: turn on `org.gradle.caching`, `org.gradle.parallel` and `org.gradle.configuration-cache`, fixing any script or plugin the configuration cache rejects.
+- [ ] A fast developer variant: arm64-v8a only, no minify or resource shrinking, no baseline profile. Documented as the one to build while working.
+- [ ] Native libraries (DVR, Usenet, OpenVPN and its Go engine, FFmpeg downmix, J2V8, libdovi): build once per version and reuse the `.so` files, instead of rebuilding them in every build.
+- [ ] CI: cache the NDK and CMake, Gradle's build cache and Robolectric's Android jars between runs; review the release build's `--no-daemon` and `--max-workers=2`.
+- [ ] Turn off Android build features nothing uses (AIDL, RenderScript, shaders, BuildConfig in modules that don't read it).
+- [ ] Feature modules: split `app` into modules (`livetv`, `player`, `music`, `youtube`, `launcher`, shared `core` and `ui`), so a change recompiles only its module and modules compile in parallel.
+
+## Step 9: Finding and reusing code
+
+Small files, a map of the whole app and a catalog of shared helpers let people and Claude find and reuse code
+without reading whole files. Most of the saving comes from Step 5's file splits: a 5,700-line file costs about
+70k tokens to read, an 800-line one about 10k.
+
+- [ ] Extend `docs/MAP.md` to the whole app: one section per package, each file with its main declarations (`scripts/gen_map.py` lists only launcher files today).
+- [ ] A short `CLAUDE.md` in the large packages (`livetv/`, `ui/screens/player/`, `music/`, `youtube/`): what lives where and which helpers to use. Claude Code reads it when working in that folder.
+- [ ] A catalog of shared helpers and UI components (`ui/components`, `ui/util`, `ui/theme`, `core/network`, `core/util`), one line each, in `docs/`. Helpers merged in Step 5 go into it.
+- [ ] `CLAUDE.md` points to the catalog: check it before writing a new helper or component.
+- [ ] A check that fails when a file goes past 800 lines, so the splits from Step 5 stay split.
+- [ ] A per-module check that compiles and tests only what changed (needs Step 8's modules). Until then, `scripts/launcher_quick_check.sh` compiles the whole app.
 
 ---
 
