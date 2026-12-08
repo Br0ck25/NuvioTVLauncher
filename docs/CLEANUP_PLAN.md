@@ -305,7 +305,14 @@ that made unused, build, test, tick.
 - [x] `app/src/full`, `app/src/playstore` (8k): a hex helper nothing calls, the CloudStream runner's extractor-call
       log that nothing read, 1 parameter never read, 3 redundant null checks on the update banner. The Play Store
       stubs keep their unused parameters: they mirror the full flavour's signatures.
-- [ ] `mediaservicecore` module (120k): only what the app reaches is needed
+- [x] `mediaservicecore` module (120k): only what the app reaches is needed. 73 files nothing reaches from the app
+      (5.6k lines: the Google Drive and OAuth2 clients, the old V1 video-info, watch-next and auth services, the
+      cloud and V8 PO-token generators with the 3 scripts only they loaded, the old signature extractors, an MPD
+      parser, 5 dialogs and their 2 strings, test helpers in the main sources); the bundled commons-io copy (44k
+      lines), whose only live use was a reader wrapper for skipping a first line, now done on the stream; and the
+      `androidTest` folders (53 tests, 21k lines, plus 256k lines of test scripts), which no module could compile.
+      Reach was checked per file by the names each one mentions, so files the app reaches stay whole (the service
+      manager ties most of the engine together); `j2v8` stays whole because its native library calls back into it.
 - [ ] `vpn-core`, `vpn-android`, `ffmpeg-decoder-downmix`, `baselineprofile` (10k)
 - [ ] Resources: drawables, layouts, raw files and strings no longer referenced after the packages above
 
@@ -583,7 +590,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | Flavour sources pass | this commit |
+| 2026-12-08 | 4 | `mediaservicecore` pass | this commit |
+| 2026-12-08 | 4 | Flavour sources pass | ea7b5f4 |
 | 2026-12-08 | 4 | Launcher layer pass | 098fb65 |
 | 2026-12-08 | 4 | Root files pass | d4d55dc |
 | 2026-12-08 | 4 | small `core/*` packages pass | c8b0f8f |

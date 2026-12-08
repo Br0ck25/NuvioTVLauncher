@@ -15,7 +15,6 @@ android {
 }
 
 dependencies {
-    implementation(project(":mediaservicecore:commons-io-2.8.0"))
     implementation(project(":mediaservicecore:sharedutils"))
     api(project(":mediaservicecore:mediaserviceinterfaces"))
     implementation(project(":mediaservicecore:j2v8"))

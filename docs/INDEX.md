@@ -40,7 +40,7 @@ Read these before grepping; grep only inside the package they point to.
 | Module | What |
 |---|---|
 | `app` | The app. Flavors: `src/full` (sideload: updater, plugins, self-ADB), `src/playstore` (stubs). `src/launcher/AndroidManifest.xml` **(L)** merged into every variant; `app/launcher.gradle` **(L)** Gradle overrides |
-| `mediaservicecore/*` | YouTube backend (youtubeapi, j2v8 JS engine, shared utils, commons-io) |
+| `mediaservicecore/*` | YouTube backend (youtubeapi, j2v8 JS engine, shared utils) |
 | `vpn-core`, `vpn-android` | Playback VPN (OpenVPN native) |
 | `ffmpeg-decoder-downmix` | FFmpeg audio decoder with downmix |
 | `baselineprofile` | Baseline profile generator |
