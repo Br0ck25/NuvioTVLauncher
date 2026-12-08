@@ -1629,10 +1629,7 @@ private fun PlaybackNavHost(
                                 startWithRecommendations = playerUi.youTubePanelStartWithRecommendations,
                                 startInComments = playerUi.youTubePanelStartWithComments,
                                 startInPlaylists = playerUi.youTubePanelStartWithPlaylists,
-                                scrollFraction = playerUi.youTubeScrollFraction,
-                                onScrollFractionChange = { fraction ->
-                                    upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnSetYouTubeScrollFraction(fraction))
-                                }
+                                scrollFraction = playerUi.youTubeScrollFraction
                             )
                         }
                         // A hint that related videos are further down: press Down to bring them up.

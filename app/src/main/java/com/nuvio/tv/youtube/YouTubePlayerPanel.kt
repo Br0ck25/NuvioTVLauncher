@@ -109,8 +109,7 @@ fun BoxScope.YouTubePlayerPanel(
     /** Opened by the player's Save to playlist button: show the playlists first. */
     startInPlaylists: Boolean = false,
     /** 0 = video at full screen, 1 = recommendations fill the screen. */
-    scrollFraction: Float = 0f,
-    onScrollFractionChange: (Float) -> Unit = {}
+    scrollFraction: Float = 0f
 ) {
     val state by viewModel.state.collectAsState()
     // Frosted copy of the video behind the panel, taken once when it opens.

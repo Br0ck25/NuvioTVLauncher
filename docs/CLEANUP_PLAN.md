@@ -229,7 +229,9 @@ that made unused, build, test, tick.
       a saved free-space pair `SmbSpace` replaced, a share-folder helper, a drive check), 4 parameters never
       read, 1 unused value, 10 redundant null checks. Left: three network-folder pieces with
       nothing hooked up (see below).
-- [ ] `youtube` (9k, 29)
+- [x] `youtube` (9k, 29): 1 unused value (a narrow-TV header flag whose use is gone), 2 parameters (a
+      profile loader's `context`, never read; the player panel's `onScrollFractionChange`, never called: the
+      fraction is set when the panel opens and closes), 2 redundant null checks. R8's list had nothing else.
 - [ ] `livetv/player`, `livetv/multiview` (12k, 43)
 - [ ] `data/mediaserver` (7k, 31)
 - [ ] `livetv/calendar`, `livetv/home` (12k, 40)
@@ -489,7 +491,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | `livetv/record`, `livetv/crash` pass | this commit |
+| 2026-12-08 | 4 | `youtube` pass | this commit |
+| 2026-12-08 | 4 | `livetv/record`, `livetv/crash` pass | 9dc52e7 |
 | 2026-12-08 | 4 | `ui/screens/collection` pass | 6d8d4e1 |
 | 2026-12-08 | 4 | `core/player` pass | f016e33 |
 | 2026-12-08 | 4 | `data/local` pass | ca2ab7b |

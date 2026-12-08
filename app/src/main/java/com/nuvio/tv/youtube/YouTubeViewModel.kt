@@ -839,7 +839,7 @@ class YouTubeViewModel @Inject constructor(
                 } else {
                     menu.copy(
                         item = if (menu.item.channelId == null && !meta?.channelId.isNullOrBlank()) {
-                            menu.item.copy(channelId = meta?.channelId)
+                            menu.item.copy(channelId = meta.channelId)
                         } else {
                             menu.item
                         },
