@@ -387,6 +387,11 @@ Fix what the profiler and StrictMode show first. Then make the structure easier 
       one `LiveTvSettingsContent` composable (2,221); it waits for the same device check as the guide.
       `SettingsNote` stays private here: the package has another one, which an internal copy would override.
 - [ ] `ui/screens/detail/MetaDetailsScreen.kt` (3,663)
+      Part done: 970 lines. The return-focus rules, the backdrop and people tabs, and the `MetaDetailsContent`
+      composable moved to `MetaDetailsReturnFocus`, `MetaDetailsBackdrop` and `MetaDetailsContent`. Left over
+      800: the `MetaDetailsScreen` composable (867) and `MetaDetailsContent.kt` (one 2,004-line composable), which
+      wait for the same device check as the guide. The generated baseline and startup profiles now name the files
+      the moved player and details functions live in, so they keep their ahead-of-time compiling.
 - [ ] `ui/screens/home/HomeViewModelContinueWatching.kt` (3,614)
 - [ ] `livetv/sports/SportsRepository.kt` (3,507)
 - [ ] `core/server/AddonWebPage.kt` (3,468)
@@ -649,7 +654,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 5 | Large files: Live TV settings sync, dialogs and parts in their own files | this commit |
+| 2026-12-08 | 5 | Large files: details screen content, backdrop and return focus in their own files | this commit |
+| 2026-12-08 | 5 | Large files: Live TV settings sync, dialogs and parts in their own files | 83169d8 |
 | 2026-12-08 | 5 | Large files: LiveTvRepository split into nine files by responsibility | c8ae7c0 |
 | 2026-12-08 | 5 | Large files: player surfaces, controls, indicators and dialogs in their own files | 38c2d92 |
 | 2026-12-08 | 5 | Large files: Live TV guide panels, dialogs and rows in their own files | 2d7d79d |
