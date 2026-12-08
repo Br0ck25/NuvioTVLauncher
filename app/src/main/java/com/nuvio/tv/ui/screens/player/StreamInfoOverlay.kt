@@ -341,7 +341,7 @@ private fun StreamInfoHudButton(
         onClick = onClick,
         // Every direction leads back to this button, so a stray press cannot drop focus onto the
         // transport controls still drawn behind the overlay.
-        modifier = modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
+        modifier = modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
             .focusRequester(focusRequester)
             .onPlaced { onLaidOut() }
             .onFocusChanged {

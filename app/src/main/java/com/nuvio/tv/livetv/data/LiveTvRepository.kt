@@ -120,7 +120,7 @@ class LiveTvRepository @Inject constructor(
 
     /** Programs keyed by [LiveChannel.key], sorted by start. Offset is not applied here. */
     private val _programs = MutableStateFlow<Map<String, List<EpgProgram>>>(emptyMap())
-    // Fork: the viewer's list channels carry their own schedule (see ListChannels.programmesFlow).
+    // The viewer's list channels carry their own schedule (see ListChannels.programmesFlow).
     val programs: StateFlow<Map<String, List<EpgProgram>>> =
         combine(_programs, com.nuvio.tv.livetv.lists.ListChannels.programmesFlow) { guide, lists -> if (lists.isEmpty()) guide else guide + lists }
             .stateIn(scope, SharingStarted.Eagerly, emptyMap())

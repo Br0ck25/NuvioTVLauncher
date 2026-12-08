@@ -462,7 +462,7 @@ private fun SubtitleStyleColorChip(
 
     IconButton(
         onClick = onClick,
-        modifier = Modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
+        modifier = Modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
             .size(30.dp)
             .then(borderModifier)
             .clearAndSetSemantics {

@@ -24,7 +24,7 @@ import java.util.Locale
 import com.nuvio.tv.ui.util.languageCodeToName
 
 @UnstableApi
-/** YouTube fork: tells the player which video format to prefer when a size comes in several. */
+/** Tells the player which video format to prefer when a size comes in several. */
 internal fun PlayerRuntimeController.applyYouTubeCodecPreference() {
     val player = _exoPlayer ?: return
     val order = com.nuvio.tv.youtube.YouTubeSettings.codecMimeOrder(context)
@@ -42,7 +42,7 @@ internal fun PlayerRuntimeController.selectVideoQuality(height: Int) {
         var bestGroup: androidx.media3.common.TrackGroup? = null
         var bestIndex = -1
         var bestBitrate = -1
-        // YouTube fork: the chosen codec comes first; the rest only if that size isn't offered in it.
+        // The chosen codec comes first; the rest only if that size isn't offered in it.
         val order = if (com.nuvio.tv.youtube.YouTubeProgress.isYouTubeId(contentId)) {
             com.nuvio.tv.youtube.YouTubeSettings.codecMimeOrder(context)
         } else emptyList()
@@ -423,7 +423,7 @@ internal fun PlayerRuntimeController.updateAvailableTracks(tracks: Tracks) {
         )
     }
     updateAudioControlAvailability(audioTracks, selectedAudioIndex)
-    // YouTube fork: start at your default quality, once, when the sizes are known.
+    // Start at your default quality, once, when the sizes are known.
     if (!youtubeQualityApplied && videoQualities.isNotEmpty() &&
         com.nuvio.tv.youtube.YouTubeProgress.isYouTubeId(contentId)
     ) {

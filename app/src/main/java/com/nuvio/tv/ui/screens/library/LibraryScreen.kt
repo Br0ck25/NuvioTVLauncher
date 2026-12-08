@@ -216,12 +216,12 @@ fun LibraryScreen(
             keys.firstOrNull() // First in logical order = leftmost in LTR
         }
     }
-    val libraryInset = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp) // Fork: narrower side margin on a phone
+    val libraryInset = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp) // Narrower side margin on a phone
     val posterCardStyle = PosterCardDefaults.Style.copy(
         width = uiState.posterCardWidthDp.dp,
         height = (uiState.posterCardWidthDp * 3 / 2).dp,
         cornerRadius = uiState.posterCardCornerRadiusDp.dp,
-        focusedBorderWidth = com.nuvio.tv.mobile.mobileDp(PosterCardDefaults.Style.focusedBorderWidth, 0.dp) // Fork: no highlight on a phone
+        focusedBorderWidth = com.nuvio.tv.mobile.mobileDp(PosterCardDefaults.Style.focusedBorderWidth, 0.dp) // No highlight on a phone
     )
 
     val routeCloudPlayback: (CloudLibraryPlaybackInfo) -> Unit = { info ->
@@ -341,11 +341,11 @@ fun LibraryScreen(
 
     LazyVerticalGrid(
         columns = GridCells.Adaptive(
-            minSize = if (rememberIsMobileView()) 100.dp else if (globalLandscape) posterCardStyle.height else posterCardStyle.width // Fork: 2-3 posters across in the mobile view
+            minSize = if (rememberIsMobileView()) 100.dp else if (globalLandscape) posterCardStyle.height else posterCardStyle.width // 2-3 posters across in the mobile view
         ),
         state = gridState,
         modifier = Modifier
-            .then(if (rememberIsMobileView()) Modifier.statusBarsPadding() else Modifier) // Fork: clear of the status bar in the mobile view
+            .then(if (rememberIsMobileView()) Modifier.statusBarsPadding() else Modifier) // Clear of the status bar in the mobile view
             .fillMaxSize()
             .background(NuvioTheme.colors.Background)
             .focusRestorer {
@@ -890,7 +890,7 @@ private fun LibraryViewModeRow(
                 Button(
                     onClick = { onSelected(mode) },
                     modifier = Modifier
-                        .mobileTap(onClick = { onSelected(mode) }) // Fork: a finger tap in the mobile view
+                        .mobileTap(onClick = { onSelected(mode) }) // A finger tap in the mobile view
                         .then(if (selected) Modifier.focusRequester(primaryFocusRequester) else Modifier)
                         .semantics {
                             role = Role.Tab
@@ -1508,7 +1508,7 @@ private fun LibraryDropdownPicker(
         Card(
             onClick = { onExpandedChange(!expanded) },
             modifier = Modifier
-                .mobileTap(onClick = { onExpandedChange(!expanded) }) // Fork: a finger tap in the mobile view
+                .mobileTap(onClick = { onExpandedChange(!expanded) }) // A finger tap in the mobile view
                 .fillMaxWidth()
                 .then(
                     if (upFocusRequester != null) {

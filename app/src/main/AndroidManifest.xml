@@ -20,25 +20,25 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
-    <!-- Music fork: the playback notification on Android 13+. -->
+    <!-- The playback notification on Android 13+. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <!-- Live TV fork: recordings keep running in the background (foreground service, awake, Wi-Fi on). -->
+    <!-- Recordings keep running in the background (foreground service, awake, Wi-Fi on). -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
-    <!-- Live TV fork: scheduled recordings start on time. -->
+    <!-- Scheduled recordings start on time. -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
     <!-- Android 13+: granted automatically (SCHEDULE_EXACT_ALARM isn't on Android 14+), so
          recordings start on time and can run in the background with the app closed. -->
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
-    <!-- Live TV fork: recordings to a folder the user picks on a USB drive (Android 11+), for boxes
+    <!-- Recordings to a folder the user picks on a USB drive (Android 11+), for boxes
          that don't give apps their own folder on the drive. Only asked for when a folder is picked. -->
     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
         tools:ignore="ScopedStorage" />
 
-    <!-- Music fork: scanning audio on the device and USB drives. -->
+    <!-- Scanning audio on the device and USB drives. -->
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
-    <!-- Launcher: the Apps row wallpaper picture browser. -->
+    <!-- The Apps row wallpaper picture browser. -->
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
 
     <uses-feature
@@ -84,7 +84,7 @@
                 android:resource="@xml/file_paths" />
         </provider>
 
-        <!-- Live TV fork: brings the launcher's home screen rows up to date (a new show, a new score). -->
+        <!-- Brings the launcher's home screen rows up to date (a new show, a new score). -->
         <receiver
             android:name=".livetv.home.LauncherRowsReceiver"
             android:exported="false">
@@ -93,7 +93,7 @@
             </intent-filter>
         </receiver>
 
-        <!-- Live TV fork: the pictures for the launcher's home screen rows. -->
+        <!-- The pictures for the launcher's home screen rows. -->
         <provider
             android:name=".livetv.home.LauncherImageProvider"
             android:authorities="${applicationId}.launcherimg"
@@ -113,7 +113,7 @@
             android:exported="false"
             android:permission="android.permission.BIND_JOB_SERVICE" />
 
-        <!-- Live TV fork: wakes the app for scheduled recordings, and sets them again after a restart. -->
+        <!-- Wakes the app for scheduled recordings, and sets them again after a restart. -->
         <receiver
             android:name=".livetv.record.RecordingAlarmReceiver"
             android:exported="false">
@@ -123,7 +123,7 @@
             </intent-filter>
         </receiver>
 
-        <!-- Live TV fork: keeps recordings going while the app is in the background. -->
+        <!-- Keeps recordings going while the app is in the background. -->
         <service
             android:name=".livetv.ondemand.VodDownloadService"
             android:exported="false"
@@ -138,19 +138,19 @@
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
 
-        <!-- Music fork: keeps audio playing while the music screens are closed. -->
+        <!-- Keeps audio playing while the music screens are closed. -->
         <service
             android:name=".music.MusicPlaybackService"
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
 
-        <!-- Music fork: downloads continue while the viewer browses other sections. -->
+        <!-- Downloads continue while the viewer browses other sections. -->
         <service
             android:name=".music.MusicDownloadService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
 
-        <!-- Music fork: keeps the Party LAN page reachable while the viewer browses. -->
+        <!-- Keeps the Party LAN page reachable while the viewer browses. -->
         <service
             android:name=".music.MusicPartyService"
             android:exported="false"

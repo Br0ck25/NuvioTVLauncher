@@ -29,7 +29,7 @@
             </intent-filter>
         </receiver>
 
-        <!-- Live TV fork: lets app buttons (Netflix, YouTube, music…) be used in Nuvio when the user turns it on. -->
+        <!-- Lets app buttons (Netflix, YouTube, music…) be used in Nuvio when the user turns it on. -->
         <service
             android:name="com.nuvio.tv.remote.helper.AppButtonHelperService"
             android:exported="false"
@@ -43,7 +43,7 @@
                 android:resource="@xml/app_button_helper" />
         </service>
 
-        <!-- Live TV fork: Nuvio One Live TV icons (one per icon color). Fork: the Nuvio TV Launcher icon (the
+        <!-- Nuvio One Live TV icons (one per icon color). The Nuvio TV Launcher icon (the
              AppIconDefault alias in the main manifest) is the one enabled by default; these are the optional
              "Live TV badge on the icon" versions (Settings > Appearance > App icon). This used to disable the
              main alias with an <activity> element of the same name, which the manifest merger cannot match to an

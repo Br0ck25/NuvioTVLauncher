@@ -91,7 +91,7 @@ class HomeViewModel @Inject constructor(
     internal val profileManager: com.nuvio.tv.core.profile.ProfileManager,
     internal val tvRecommendationManager: TvRecommendationManager,
     internal val serverCatalog: ServerCatalog,
-    // Live TV fork: On Demand's own Continue Watching row on Home.
+    // On Demand's own Continue Watching row on Home.
     internal val onDemandRepository: com.nuvio.tv.livetv.ondemand.OnDemandRepository,
     internal val liveTvPreferences: com.nuvio.tv.livetv.data.LiveTvPreferences,
     internal val homeLiveRows: com.nuvio.tv.livetv.home.HomeLiveRows,
@@ -387,7 +387,7 @@ class HomeViewModel @Inject constructor(
         get() = trailerPreviewAudioUrlsState
 
     init {
-        // Live TV fork: On Demand's progress lives in the same watch-progress store; make sure
+        // On Demand's progress lives in the same watch-progress store; make sure
         // its database is open so the Home row can map those entries back to provider items.
         runCatching { onDemandRepository.start() }
         viewModelScope.launch {
@@ -412,7 +412,7 @@ class HomeViewModel @Inject constructor(
         }
 
         observeStartupAuthNotice()
-        // Live TV fork: the Calendar's cards changed (a new episode is out, a bell rung): put
+        // The Calendar's cards changed (a new episode is out, a bell rung): put
         // them in again without waiting for Continue Watching's next update.
         viewModelScope.launch {
             com.nuvio.tv.livetv.calendar.CalendarHomeFeed.version.collect {
@@ -798,7 +798,7 @@ class HomeViewModel @Inject constructor(
             is HomeEvent.OnLoadMoreCatalog -> loadMoreCatalogItems(event.catalogId, event.addonId, event.type)
             is HomeEvent.OnMarkContinueWatchingWatched -> markContinueWatchingWatched(event.item)
             is HomeEvent.OnRemoveContinueWatching -> {
-                // Live TV fork: a Calendar card is just taken away (there's no progress to remove).
+                // A Calendar card is just taken away (there's no progress to remove).
                 if (!com.nuvio.tv.livetv.calendar.CalendarHomeFeed.dismiss(event.contentId, event.season, event.episode)) {
                     removeContinueWatching(
                         contentId = event.contentId,

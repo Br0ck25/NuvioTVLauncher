@@ -45,7 +45,7 @@ import com.nuvio.tv.ui.scale.SectionScalingViewModel
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /**
- * Live TV fork: Settings → Appearance → Section scaling.
+ * Settings → Appearance → Section scaling.
  *
  * Pick a section, then give it its own text size and interface size. Text size changes text
  * only; interface size scales the whole page. Settings itself is never scaled, and Live TV
@@ -71,7 +71,7 @@ internal fun SectionScalingSettingsCard(
         }
         // Controls on the left, sample on the right: the preview stays in view while the
         // sliders are being adjusted, instead of sitting below them off screen.
-        // Fork: stacked instead of side by side in the mobile view
+        // Stacked instead of side by side in the mobile view
         val controlsPane: @Composable (Modifier) -> Unit = { paneModifier ->
             Column(
                 modifier = paneModifier,

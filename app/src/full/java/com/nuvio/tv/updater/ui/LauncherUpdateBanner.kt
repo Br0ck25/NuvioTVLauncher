@@ -56,7 +56,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 private const val AUTO_DISMISS_MS = 20_000
 
 /**
- * Launcher: updates show as a banner across the top of the screen, as in base Nuvio, instead of a popup. Two kinds:
+ * Updates show as a banner across the top of the screen, as in base Nuvio, instead of a popup. Two kinds:
  *  - a new version: Download / Install, Release notes and Close (download progress fills the banner);
  *  - just updated ([installedNotes] set): "Updated to …", Release notes and Dismiss, closing by itself after 20 seconds,
  *    with a thin bar along the bottom running down right to left. The time pauses while the banner has the highlight.
@@ -206,7 +206,7 @@ private fun BannerButton(text: String, onClick: () -> Unit, primary: Boolean = f
 }
 
 /**
- * Launcher: Nuvio One's [UpdateBannerHost], unchanged, with the banner above in place of its popup card. The host
+ * Nuvio One's [UpdateBannerHost], unchanged, with the banner above in place of its popup card. The host
  * still handles everything else (unknown-sources prompt, messages); it's only told there is no card to show. Kept
  * as a wrapper so Nuvio One's own update files merge in without conflicts. MainActivity calls this instead.
  */

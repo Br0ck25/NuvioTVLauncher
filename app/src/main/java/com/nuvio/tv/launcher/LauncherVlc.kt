@@ -4,7 +4,7 @@ import android.content.Context
 import java.io.File
 
 /**
- * Launcher: the built-in VLC player is optional. The build leaves VLC's native library out (app/build.gradle.kts,
+ * The built-in VLC player is optional. The build leaves VLC's native library out (app/build.gradle.kts,
  * `includeVlc`), which saves tens of MB; nothing picks VLC on its own (Auto and the error fallback use ExoPlayer
  * and mpv). This looks for the library in the installed app, so everything follows the build: when it is left
  * out, a saved "VLC" choice plays with Auto and VLC is not offered in Settings. The external player option (the

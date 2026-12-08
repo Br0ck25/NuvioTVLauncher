@@ -258,7 +258,7 @@ fun ContinueWatchingSection(
                     style = MaterialTheme.typography.headlineMedium,
                     color = NuvioTheme.colors.TextPrimary
                 )
-                // Live TV fork: "Live TV ▲" hint when this is the top row.
+                // "Live TV ▲" hint when this is the top row.
                 if (showLiveTvHint) com.nuvio.tv.livetv.home.LiveTvHomeHint()
             }
         }
@@ -766,7 +766,7 @@ fun ContinueWatchingCard(
         shape = cwCardShape,
         containerColor = Color.Transparent,
         // With text under the artwork the card border would ring the text too, so the artwork draws its own.
-        focusedBorder = if (textBelowArtwork || com.nuvio.tv.mobile.rememberIsMobileView()) { // Fork: nothing is highlighted on a phone
+        focusedBorder = if (textBelowArtwork || com.nuvio.tv.mobile.rememberIsMobileView()) { // Nothing is highlighted on a phone
             Border.None
         } else {
             Border(
@@ -1482,7 +1482,7 @@ fun ContinueWatchingOptionsDialog(
             Text(stringResource(R.string.cw_action_go_to_details))
         }
 
-        // Live TV fork: a Calendar "new episode" card can be put off until tomorrow.
+        // A Calendar "new episode" card can be put off until tomorrow.
         if (item is ContinueWatchingItem.NextUp && item.info.fromCalendar && item.info.isReleaseAlert) {
             Button(
                 onClick = {

@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
 /**
- * Live TV fork: the one tile size the Home rows share — Continue Watching's 16:9 card.
+ * The one tile size the Home rows share — Continue Watching's 16:9 card.
  *
  * Collection folders, Upcoming and the Live TV row read it so they line up. Upcoming and Live TV
  * cards are two tiles wide ([wideWidth]).

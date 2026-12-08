@@ -311,7 +311,7 @@ fun ContentCard(
             },
             modifier = Modifier
                 .fillMaxWidth()
-                .mobileTap(onClick, onLongPress) // Fork: a finger tap and long press on a phone
+                .mobileTap(onClick, onLongPress) // A finger tap and long press on a phone
                 .onFocusChanged { state ->
                     val focusedNow = state.isFocused
                     if (needsFocusState) {

@@ -148,7 +148,7 @@ private fun SignInCodePanel(
         runCatching { firstActionFocus.requestFocus() }
     }
 
-    if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Fork: code boxes and a tappable link on a phone, no QR
+    if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Code boxes and a tappable link on a phone, no QR
         com.nuvio.tv.mobile.MobileSignIn(
             stringResource(R.string.music_p2_sign_in_to_youtube_music), stringResource(R.string.music_account_go_and_enter, account.url), account.url, account.activateLink, account.code.orEmpty(),
             stringResource(R.string.music_account_waiting_approve), stringResource(R.string.action_cancel), onCancel,

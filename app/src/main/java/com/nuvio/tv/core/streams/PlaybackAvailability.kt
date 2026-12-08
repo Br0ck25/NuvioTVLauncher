@@ -36,6 +36,6 @@ internal data class PlaybackAvailability(
         addons.any { it.enabled && it.supportsStreamResource(type, videoId) } ||
         scrapers.any { it.enabled && it.supportsType(type) } ||
         serverStreams(type, videoId) ||
-        // Live TV fork: your IPTV provider's On Demand may have it (offered as "📡 On Demand").
+        // Your IPTV provider's On Demand may have it (offered as "📡 On Demand").
         ((type == "movie" || type == "series") && com.nuvio.tv.livetv.ondemand.OnDemandStreams.offeredInStreams)
 }

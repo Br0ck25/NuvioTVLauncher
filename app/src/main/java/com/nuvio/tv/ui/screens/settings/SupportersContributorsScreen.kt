@@ -602,7 +602,7 @@ private fun TabErrorState(
             )
             Button(
                 onClick = onRetry,
-                modifier = Modifier.mobileTap(onClick = { onRetry() }) // Fork: a finger tap in the mobile view
+                modifier = Modifier.mobileTap(onClick = { onRetry() }) // A finger tap in the mobile view
                     .focusRequester(retryFocusRequester)
                     .focusProperties { left = leftFocusRequester },
                 colors = ButtonDefaults.colors(
@@ -631,7 +631,7 @@ private fun SupporterCard(
 
     Card(
         onClick = onClick,
-        modifier = Modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
+        modifier = Modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
             .fillMaxWidth()
             .focusRequester(focusRequester)
             .focusProperties {
@@ -719,7 +719,7 @@ private fun SponsorCard(
 
     Card(
         onClick = onClick,
-        modifier = Modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
+        modifier = Modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
             .fillMaxWidth()
             .focusRequester(focusRequester)
             .focusProperties {
@@ -788,7 +788,7 @@ private fun ContributorCard(
 
     Card(
         onClick = onClick,
-        modifier = Modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
+        modifier = Modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
             .fillMaxWidth()
             .focusRequester(focusRequester)
             .focusProperties {
@@ -947,7 +947,7 @@ private fun RowScope.SupportersTabButton(
 
     Card(
         onClick = onClick,
-        modifier = Modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
+        modifier = Modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
             .weight(1f)
             .heightIn(min = 54.dp)
             .focusRequester(focusRequester)

@@ -1080,7 +1080,7 @@ internal fun PlayerRuntimeController.initializePlayer(
                 subtitleDelayUsProvider = { subtitleDelayUs.get() + streamSubtitleDelayUs.get() },
                 audioDelayUsProvider = audioDelayUs::get,
                 shouldNormalizeCuePositionProvider = { true },
-                // YouTube fork: YouTube captions carry their own position and alignment, which
+                // YouTube captions carry their own position and alignment, which
                 // can push them off-centre; show them like normal subtitles.
                 shouldCenterCuesProvider = { com.nuvio.tv.youtube.YouTubeProgress.isYouTubeId(contentId) },
                 shouldStripSdhProvider = {

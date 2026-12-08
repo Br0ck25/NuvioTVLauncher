@@ -73,7 +73,7 @@ data class LayoutSettingsUiState(
     val focusedPosterBackdropTrailerPlaybackTarget: FocusedPosterTrailerPlaybackTarget =
         FocusedPosterTrailerPlaybackTarget.HERO_MEDIA,
     val posterCardWidthDp: Int = 126,
-    /** Live TV fork: the chosen Tile size preset (a poster width in dp), or null to follow poster Width. */
+    /** The chosen Tile size preset (a poster width in dp), or null to follow poster Width. */
     val homeTileWidthDp: Int? = null,
     val liveTvRowWidthDp: Int = 126,
     val upcomingRowWidthDp: Int = 126,

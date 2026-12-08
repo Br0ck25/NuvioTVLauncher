@@ -155,7 +155,7 @@ fun SkipIntroButton(
         Card(
             onClick = onSkip,
             modifier = Modifier
-                .mobileTap(onClick = onSkip) // Fork: a finger tap in the mobile view
+                .mobileTap(onClick = onSkip) // A finger tap in the mobile view
                 .focusRequester(activeFocusRequester)
                 .focusProperties {
                     this.canFocus = canFocus

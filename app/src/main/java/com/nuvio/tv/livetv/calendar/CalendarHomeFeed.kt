@@ -24,7 +24,7 @@ object CalendarHomeFeed {
     val version: StateFlow<Int> = _version
 
     /**
-     * Live TV fork: the new Upcoming row (wide schedule cards + every airing show). Off restores
+     * The new Upcoming row (wide schedule cards + every airing show). Off restores
      * the previous filtering and card style. Set from Live TV settings.
      */
     @Volatile var newUpcomingRow: Boolean = true

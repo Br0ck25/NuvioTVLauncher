@@ -224,7 +224,7 @@ private fun SyncOverviewCard(overview: SyncOverview) {
                     style = MaterialTheme.typography.bodySmall,
                     color = NuvioTheme.colors.Secondary,
                     fontWeight = FontWeight.Bold,
-                    modifier = Modifier.width(com.nuvio.tv.mobile.mobileDp(100.dp, 44.dp)) // Fork: narrower in the mobile view
+                    modifier = Modifier.width(com.nuvio.tv.mobile.mobileDp(100.dp, 44.dp)) // Narrower in the mobile view
                 )
                 Row(
                     modifier = Modifier.weight(1f),
@@ -315,7 +315,7 @@ private fun ProfileSyncRow(profile: ProfileSyncStats) {
             fontWeight = FontWeight.Medium,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.width(com.nuvio.tv.mobile.mobileDp(70.dp, 44.dp)) // Fork: narrower in the mobile view
+            modifier = Modifier.width(com.nuvio.tv.mobile.mobileDp(70.dp, 44.dp)) // Narrower in the mobile view
         )
 
         Row(
@@ -343,7 +343,7 @@ private fun ProfileStatValue(count: Int, label: String) {
         Text(
             text = label,
             fontSize = 8.sp,
-            maxLines = 1, softWrap = false, // Fork: labels stay on one line
+            maxLines = 1, softWrap = false, // Labels stay on one line
             color = NuvioTheme.colors.TextTertiary
         )
     }
@@ -381,7 +381,7 @@ private fun SettingsActionButton(
 
     Card(
         onClick = onClick,
-        modifier = modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
+        modifier = modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
             .fillMaxWidth()
             .onFocusChanged { isFocused = it.isFocused },
         colors = CardDefaults.colors(

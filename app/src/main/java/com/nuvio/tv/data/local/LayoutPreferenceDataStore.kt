@@ -105,7 +105,7 @@ class LayoutPreferenceDataStore @Inject constructor(
     private val upcomingRowEnabledKey = booleanPreferencesKey("upcoming_home_row_enabled")
     private val posterCardHeightDpKey = intPreferencesKey("poster_card_height_dp")
     private val posterCardCornerRadiusDpKey = intPreferencesKey("poster_card_corner_radius_dp")
-    // Live TV fork: one text and one interface percentage for each top-level section.
+    // One text and one interface percentage for each top-level section.
     private val sectionTextScaleKeys = SectionScales.ALL.associateWith {
         intPreferencesKey("section_text_scale_$it")
     }
@@ -350,7 +350,7 @@ class LayoutPreferenceDataStore @Inject constructor(
     }
 
     /**
-     * Live TV fork: the Home tile size as a poster-width preset (104–140). A tile is the size of a
+     * The Home tile size as a poster-width preset (104–140). A tile is the size of a
      * landscape poster at that preset. Null follows the poster Width setting, exactly as before.
      */
     val homeTileWidthDp: Flow<Int?> = profileFlow { prefs ->
@@ -397,7 +397,7 @@ class LayoutPreferenceDataStore @Inject constructor(
         prefs[posterCardCornerRadiusDpKey] ?: DEFAULT_POSTER_CARD_CORNER_RADIUS_DP
     }
 
-    // Live TV fork: per-section text and interface size for the current profile.
+    // Per-section text and interface size for the current profile.
     val sectionScales: Flow<Map<String, SectionScale>> = profileFlow { prefs ->
         SectionScales.ALL.associateWith { key ->
             val default = SectionScales.defaultFor(key)
@@ -810,7 +810,7 @@ class LayoutPreferenceDataStore @Inject constructor(
         }
     }
 
-    /** Live TV fork: the shared Home tile size, or null to follow the poster Width setting. */
+    /** The shared Home tile size, or null to follow the poster Width setting. */
     suspend fun setHomeTileWidthDp(widthDp: Int?) {
         store().edit { prefs ->
             if (widthDp == null) {
@@ -845,7 +845,7 @@ class LayoutPreferenceDataStore @Inject constructor(
         }
     }
 
-    /** Live TV fork: one section's text size, as a percentage (see [SectionScales]). */
+    /** One section's text size, as a percentage (see [SectionScales]). */
     suspend fun setSectionTextScale(section: String, percent: Int) {
         val key = sectionTextScaleKeys[section] ?: return
         store().edit { prefs ->
@@ -853,7 +853,7 @@ class LayoutPreferenceDataStore @Inject constructor(
         }
     }
 
-    /** Live TV fork: one section's whole-interface size, as a percentage. */
+    /** One section's whole-interface size, as a percentage. */
     suspend fun setSectionUiScale(section: String, percent: Int) {
         val key = sectionUiScaleKeys[section] ?: return
         store().edit { prefs ->
@@ -861,7 +861,7 @@ class LayoutPreferenceDataStore @Inject constructor(
         }
     }
 
-    /** Live TV fork: every section goes back to its first-run size. */
+    /** Every section goes back to its first-run size. */
     suspend fun resetSectionScales() {
         store().edit { prefs ->
             sectionTextScaleKeys.values.forEach { prefs.remove(it) }

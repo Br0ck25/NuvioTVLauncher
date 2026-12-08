@@ -482,7 +482,7 @@ class CatalogOrderViewModel @Inject constructor(
             )
         }
         val curioKeySet = curioEntries.map { it.key }.toSet()
-        // Launcher: the Apps row is listed like a collection, so it can be moved and turned off here.
+        // The Apps row is listed like a collection, so it can be moved and turned off here.
         val appsEntry = CatalogOrderEntry(
             key = com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY,
             disableKey = com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY,
@@ -547,7 +547,7 @@ class CatalogOrderViewModel @Inject constructor(
             val missing = unpinnedDefaultOrderKeys.filterNot { it in savedKeySet || it in curioKeySet }
             unpinnedEffectiveOrder = missingCurio + savedValidUnpinned + missing
         }
-        // Launcher: until the user has placed the Apps row, Home shows it first; show it first here too.
+        // Until the user has placed the Apps row, Home shows it first; show it first here too.
         val appsKey = com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY
         val orderedUnpinned = if (appsKey !in savedOrderKeys && appsKey in unpinnedEffectiveOrder) {
             listOf(appsKey) + unpinnedEffectiveOrder.filterNot { it == appsKey }

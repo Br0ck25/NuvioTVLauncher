@@ -13,7 +13,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 /**
- * Live TV fork: the active profile's per-section text and interface sizes.
+ * The active profile's per-section text and interface sizes.
  *
  * The first value is the same size the app used before this setting existed, so there is no
  * flash or resize while the stored values are read.

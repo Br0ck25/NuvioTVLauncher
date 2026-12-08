@@ -329,7 +329,7 @@ internal fun TrackingDeviceAuthContent(
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth()
             )
-            val phoneLink = com.nuvio.tv.mobile.rememberIsPhoneDevice() // Fork: on a phone, a link to tap instead of a QR code to scan
+            val phoneLink = com.nuvio.tv.mobile.rememberIsPhoneDevice() // On a phone, a link to tap instead of a QR code to scan
             val linkContext = androidx.compose.ui.platform.LocalContext.current
             if (phoneLink) {
                 Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
@@ -706,7 +706,7 @@ private fun TrackingBrandPrimaryButton(
     Button(
         onClick = onClick,
         enabled = enabled,
-        modifier = Modifier.mobileTap(onClick = { if (enabled) onClick() }) // Fork: a finger tap in the mobile view
+        modifier = Modifier.mobileTap(onClick = { if (enabled) onClick() }) // A finger tap in the mobile view
             .fillMaxWidth()
             .height(48.dp),
         colors = ButtonDefaults.colors(

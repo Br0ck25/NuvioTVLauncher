@@ -157,7 +157,7 @@ fun NuvioTextField(
 
     Surface(
         onClick = { isEditing = true },
-        modifier = modifier.focusRequester(surfaceFocusRequester).mobileTap(onClick = { isEditing = true }), // Fork: a finger tap starts typing
+        modifier = modifier.focusRequester(surfaceFocusRequester).mobileTap(onClick = { isEditing = true }), // A finger tap starts typing
         colors = ClickableSurfaceDefaults.colors(
             containerColor = NuvioTheme.colors.BackgroundElevated,
             focusedContainerColor = NuvioTheme.colors.BackgroundElevated
@@ -181,7 +181,7 @@ fun NuvioTextField(
                 onValueChange = onValueChange,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .focusProperties { canFocus = isEditing || fingerTyping } // Fork: a finger tap can focus the field directly
+                    .focusProperties { canFocus = isEditing || fingerTyping } // A finger tap can focus the field directly
                     .focusRequester(textFieldFocusRequester)
                     .onFocusChanged {
                         if (!it.isFocused && isEditing) {

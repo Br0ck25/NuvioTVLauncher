@@ -35,7 +35,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /*
- * Launcher: the panel look for the launcher's own popups (the app menu, Change icon, the phone setup). One rounded row
+ * The panel look for the launcher's own popups (the app menu, Change icon, the phone setup). One rounded row
  * per option: an icon, a short label and, at the right, its value in small capitals; optionally one short line under
  * the label. Settings → Launcher uses Nuvio's own settings rows instead, to match the other settings pages.
  */

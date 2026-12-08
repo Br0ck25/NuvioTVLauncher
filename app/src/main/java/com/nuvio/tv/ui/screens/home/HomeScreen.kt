@@ -109,7 +109,7 @@ fun HomeScreen(
     onNavigateToFolderDetail: (String, String) -> Unit = { _, _ -> },
     onNavigateToSettings: () -> Unit = {},
     onOpenMusic: () -> Unit = {},
-    onOpenLibrary: () -> Unit = {} // Launcher: the gear panel's Library button
+    onOpenLibrary: () -> Unit = {} // The gear panel's Library button
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val homeVodActions = com.nuvio.tv.livetv.home.LocalHomeVodActions.current
@@ -201,11 +201,11 @@ fun HomeScreen(
     val latestContinueWatchingClickAction = androidx.compose.runtime.rememberUpdatedState(uiState.continueWatchingClickAction)
     val onContinueWatchingClickStable = remember(onContinueWatchingClick, onNavigateToDetail) {
         { item: ContinueWatchingItem ->
-            // Live TV fork: On Demand cards always resume from the provider; they have no
+            // On Demand cards always resume from the provider; they have no
             // Nuvio details page behind their `nuviovod:` id.
             val onDemand = item is ContinueWatchingItem.InProgress &&
                 com.nuvio.tv.livetv.ondemand.VodHomeIds.isOnDemandContentId(item.progress.contentId)
-            // YouTube fork: these have no Nuvio details page; they always resume in the player.
+            // These have no Nuvio details page; they always resume in the player.
             val youtube = item is ContinueWatchingItem.InProgress &&
                 com.nuvio.tv.youtube.YouTubeProgress.isYouTubeId(item.progress.contentId)
             if (!onDemand && !youtube && latestContinueWatchingClickAction.value.opensDetails(item)) {
@@ -320,7 +320,7 @@ fun HomeScreen(
     Box(
         modifier = Modifier.fillMaxSize()
     ) {
-        // Launcher: the focused Apps-row app's artwork as the background (behind the rows).
+        // The focused Apps-row app's artwork as the background (behind the rows).
         AppsRowBackdrop()
         when {
             !uiState.layoutPreferencesReady -> {
@@ -428,7 +428,7 @@ fun HomeScreen(
                                 )
                         }
                     ) {
-                        androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.mobile.LocalMobileSeeAll provides onNavigateToCatalogSeeAllStable) { // Fork: the phone's ">" on a row
+                        androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.mobile.LocalMobileSeeAll provides onNavigateToCatalogSeeAllStable) { // The phone's ">" on a row
                         when (uiState.homeLayout) {
                             HomeLayout.CLASSIC -> ClassicHomeRoute(
                                 viewModel = viewModel,
@@ -511,7 +511,7 @@ fun HomeScreen(
             }
         }
 
-        // Launcher: top-right buttons (Downloads now lives in Library, as in Nuvio One).
+        // Top-right buttons (Downloads now lives in Library, as in Nuvio One).
         LauncherHomeOverlays(scrollToTopTrigger, showHomeLoader, onNavigateToSettings, onOpenMusic, onOpenLibrary)
     }
 

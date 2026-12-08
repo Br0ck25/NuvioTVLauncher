@@ -280,7 +280,7 @@ internal fun MyTeamsRows(
                     reminded = follows.reminders.any { it.eventId == shownEv.id },
                     modifier = Modifier.weight(1.25f).fillMaxHeight().focusRequester(heroReq)
                         .onFocusChanged { heroFocused = it.isFocused; if (it.isFocused) { previewId = null; onFocusKey("hero") } }
-                        // Fork: swipe the hero card to change game on a phone
+                        // Swipe the hero card to change game on a phone
                         .then(if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) Modifier.pointerInput(heroes.size, heroAt) {
                             var dx = 0f
                             detectHorizontalDragGestures(
@@ -316,13 +316,13 @@ internal fun MyTeamsRows(
                     Spacer(Modifier.height(10.dp))
                     SportsAction("✎  Follow Teams & Leagues", modifier = Modifier.focusRequester(heroReq), onClick = onPick)
                 }
-                if (videoOn && !com.nuvio.tv.mobile.MobileMode.scaffoldShown) { // Fork: a phone stacks the player instead
+                if (videoOn && !com.nuvio.tv.mobile.MobileMode.scaffoldShown) { // A phone stacks the player instead
                     Spacer(Modifier.width(16.dp))
                     videoSlot(Modifier.fillMaxHeight().aspectRatio(16f / 9f))
                 }
             }
         }
-        // Fork: on a phone the player sits under the hero card, full width
+        // On a phone the player sits under the hero card, full width
         if (videoOn && com.nuvio.tv.mobile.MobileMode.scaffoldShown) {
             Spacer(Modifier.height(8.dp))
             videoSlot(Modifier.fillMaxWidth().aspectRatio(16f / 9f))
@@ -332,7 +332,7 @@ internal fun MyTeamsRows(
             LazyColumn(
                 state = columnState,
                 modifier = Modifier.weight(1f).keepFocusWhileHeld(horizontal = false),
-                contentPadding = PaddingValues(bottom = com.nuvio.tv.mobile.mobileDp(160.dp, 24.dp)) // Fork: no blank scroll on a phone
+                contentPadding = PaddingValues(bottom = com.nuvio.tv.mobile.mobileDp(160.dp, 24.dp)) // No blank scroll on a phone
             ) {
                 items(page.rows, key = { it.key }) { row ->
                     Column {

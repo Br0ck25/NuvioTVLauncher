@@ -269,7 +269,7 @@ object MusicPlayer {
     }
 
     /**
-     * Launcher: plays [song] alone, from [positionMs]. Used for a OneTube video carried on as audio
+     * Plays [song] alone, from [positionMs]. Used for a OneTube video carried on as audio
      * (OneTubeBackground); like any new track, it becomes the queue.
      */
     fun playFrom(song: Song, positionMs: Long) {
@@ -314,7 +314,7 @@ object MusicPlayer {
      */
     fun onLeaveMusicScreen() {
         if (MusicSettings.keepPlayingWhileBrowsing.value) return
-        // Launcher: a OneTube video carried on as audio has its own setting (OneTube → background).
+        // A OneTube video carried on as audio has its own setting (OneTube → background).
         if (com.nuvio.tv.youtube.OneTubeBackground.owns(_state.value.song)) return
         if (_state.value.isPlaying || _state.value.isBuffering) pause()
     }
@@ -327,7 +327,7 @@ object MusicPlayer {
     fun next(auto: Boolean = false) {
         val current = _state.value
         if (current.queue.isEmpty()) return
-        // Launcher: a OneTube video carried on as audio ends like the video would: no repeat, no music radio after it.
+        // A OneTube video carried on as audio ends like the video would: no repeat, no music radio after it.
         if (auto && com.nuvio.tv.youtube.OneTubeBackground.owns(current.song)) {
             player?.pause()
             _state.update { it.copy(isPlaying = false, positionMs = it.durationMs) }
@@ -866,7 +866,7 @@ object MusicPlayer {
         fadeJob?.cancel()
         fadeOutStarted = false
         val p = player ?: return
-        // Launcher: a OneTube video carried on as audio picks up mid-sentence: no fade.
+        // A OneTube video carried on as audio picks up mid-sentence: no fade.
         val seconds = if (com.nuvio.tv.youtube.OneTubeBackground.owns(_state.value.song)) 0 else MusicSettings.fadeSeconds.value
         if (seconds <= 0) {
             p.volume = 1f
@@ -1017,7 +1017,7 @@ object MusicPlayer {
         resumePositionMs = resumeAt
     }
 
-    // Launcher: called before prepare(), so loading starts at the resume point and nothing from the start plays first.
+    // Called before prepare(), so loading starts at the resume point and nothing from the start plays first.
     private fun applyResumePosition(p: ExoPlayer, song: Song) {
         val id = resumeVideoId ?: return
         if (id != song.videoId) return
@@ -1027,7 +1027,7 @@ object MusicPlayer {
         if (position > 0L) runCatching { p.seekTo(position) }
     }
 
-    /** Launcher: where the track is right now, to the millisecond (the state's position ticks less often). */
+    /** Where the track is right now, to the millisecond (the state's position ticks less often). */
     fun currentPositionMs(): Long = player?.currentPosition ?: _state.value.positionMs
 
     /**

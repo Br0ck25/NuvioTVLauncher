@@ -371,7 +371,7 @@ internal fun shouldTreatAsNaturalPlaybackCompletion(
 /** Streams shorter than ~2:01 are treated as error/placeholder clips, not real episodes. */
 internal fun isShortPlaceholderDuration(duration: Long): Boolean = duration in 1..120_999L
 
-/** YouTube fork: jumps past a SponsorBlock segment you've chosen to skip. */
+/** Jumps past a SponsorBlock segment you've chosen to skip. */
 internal fun PlayerRuntimeController.skipYouTubeSponsorSegment(player: androidx.media3.exoplayer.ExoPlayer, positionMs: Long) {
     val id = contentId
     if (!com.nuvio.tv.youtube.YouTubeProgress.isYouTubeId(id) || player.isCurrentMediaItemLive) return
@@ -490,7 +490,7 @@ internal fun PlayerRuntimeController.startProgressUpdates() {
                         duration = playerDuration,
                         bufferedPosition = (pos + (view.demuxerCacheDurationSec() * 1000.0).toLong())
                             .coerceAtLeast(displayPosition),
-                        // Live TV fork: a recording still being made looks live to the player (and its
+                        // A recording still being made looks live to the player (and its
                         // length keeps growing), but it's a recording: skipping back and forward stay on.
                         playerReportsLive = (view.isLiveStreamNow() || mpvDurationGrowth.grew) &&
                             !com.nuvio.tv.livetv.record.RecordingResume.isRecording(contentType),
@@ -510,7 +510,7 @@ internal fun PlayerRuntimeController.startProgressUpdates() {
                         hasFatalError = !_uiState.value.error.isNullOrBlank(),
                         durationMs = effectiveDuration
                     )
-                    // Live TV fork: a recording that has played to its end finishes (and returns to
+                    // A recording that has played to its end finishes (and returns to
                     // Recordings) whatever its length; the check above skips anything under about
                     // two minutes as a placeholder clip.
                     val recordingEnded = !naturalEnded &&
@@ -564,13 +564,13 @@ internal fun PlayerRuntimeController.startProgressUpdates() {
                     currentPosition = displayPosition,
                     duration = playerDuration.coerceAtLeast(0L),
                     bufferedPosition = player.bufferedPosition.coerceAtLeast(displayPosition),
-                    // Live TV fork: a recording still being made looks live to the player, but
+                    // A recording still being made looks live to the player, but
                     // it's a recording: skipping back and forward stay on.
                     playerReportsLive = player.isCurrentMediaItemLive &&
                         !com.nuvio.tv.livetv.record.RecordingResume.isRecording(contentType),
                     isPlaying = player.isPlaying
                 )
-                // Live TV fork: a recording that has played to its end finishes (and returns to
+                // A recording that has played to its end finishes (and returns to
                 // Recordings) whatever its length; Nuvio's own end check skips anything under
                 // about two minutes as a placeholder clip.
                 if (com.nuvio.tv.livetv.record.RecordingResume.isRecording(contentType) &&
@@ -718,7 +718,7 @@ internal fun PlayerRuntimeController.checkExoPlaybackOverrun(
 internal fun PlayerRuntimeController.stopProgressUpdates() {
     progressJob?.cancel()
     progressJob = null
-    // Live TV fork: a recording that has played to its end finishes (and returns to Recordings)
+    // A recording that has played to its end finishes (and returns to Recordings)
     // whatever its length. Nuvio's own end check skips anything under about two minutes as a
     // placeholder clip, and the progress check above stops at the end, so it's caught here,
     // where the player stops it.
@@ -1104,10 +1104,10 @@ internal fun PlayerRuntimeController.currentWatchProgress(
 )
 
 internal fun PlayerRuntimeController.saveWatchProgressInternal(position: Long, duration: Long, syncRemote: Boolean = true) {
-    // Live TV fork: a recording keeps its own place (kept out of Continue Watching and history).
+    // A recording keeps its own place (kept out of Continue Watching and history).
     if (com.nuvio.tv.livetv.record.RecordingResume.isRecording(contentType)) {
         if (position >= 1000) com.nuvio.tv.livetv.record.RecordingResume.save(context, contentId, position, duration)
-        // YouTube fork: also keep the bar on the card, and tell YouTube when signed in.
+        // Also keep the bar on the card, and tell YouTube when signed in.
         if (com.nuvio.tv.youtube.YouTubeProgress.isYouTubeId(contentId)) {
             com.nuvio.tv.youtube.YouTubeProgress.record(
                 context = context,
@@ -1207,7 +1207,7 @@ internal fun PlayerRuntimeController.refreshScrobbleItem() {
 }
 
 internal fun PlayerRuntimeController.buildScrobbleItem(): TrackingMediaReference? {
-    // Live TV fork: recordings are never sent to Trakt or other trackers.
+    // Recordings are never sent to Trakt or other trackers.
     if (com.nuvio.tv.livetv.record.RecordingResume.isRecording(contentType)) return null
     val rawContentId = contentId ?: return null
     val isServerItem = ServerItemRef.isServerId(rawContentId)
@@ -1931,7 +1931,7 @@ fun PlayerRuntimeController.onEvent(
             contentId?.takeIf { it.isNotBlank() }?.let { id ->
                 scope.launch { trackPreferenceDataStore.savePlaybackSpeed(id, event.speed) }
             }
-            // YouTube fork: the next YouTube video starts at the speed you last picked.
+            // The next YouTube video starts at the speed you last picked.
             if (com.nuvio.tv.youtube.YouTubeProgress.isYouTubeId(contentId)) {
                 com.nuvio.tv.youtube.YouTubeSettings.setPlaybackSpeed(context, event.speed)
             }

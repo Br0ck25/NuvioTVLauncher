@@ -73,7 +73,7 @@ fun PosterOptionsDialog(
     onDetails: () -> Unit,
     onToggleLibrary: () -> Unit,
     onToggleWatched: () -> Unit,
-    /** Live TV fork: the Calendar's bell for a show ("Ring the bell…"), when offered. */
+    /** The Calendar's bell for a show ("Ring the bell…"), when offered. */
     bellLabel: String? = null,
     onBell: () -> Unit = {},
     /** Curio ratings: Rate, opening Not for me, Like it and Love it. Offered for films and series. */
@@ -264,7 +264,7 @@ fun PosterOptionsHost(
     state: PosterOptionsState,
     controller: PosterOptionsController,
     onNavigateToDetail: (id: String, type: String, addonBaseUrl: String) -> Unit,
-    /** Live TV fork: offer the Calendar's bell for shows (Search). */
+    /** Offer the Calendar's bell for shows (Search). */
     calendarBell: Boolean = false
 ) {
     val target = state.target

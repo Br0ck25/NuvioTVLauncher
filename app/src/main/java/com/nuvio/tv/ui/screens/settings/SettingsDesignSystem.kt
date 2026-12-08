@@ -178,7 +178,7 @@ internal fun settingsRowColors(): CardColors = if (isFlatSettingsStyle()) {
 internal fun settingsRowBorder(
     contentAlpha: Float = 1f,
     shape: RoundedCornerShape = settingsRowShape()
-): CardBorder = if (isFlatSettingsStyle() || com.nuvio.tv.mobile.rememberIsMobileView()) { // Fork: no focus ring on a phone
+): CardBorder = if (isFlatSettingsStyle() || com.nuvio.tv.mobile.rememberIsMobileView()) { // No focus ring on a phone
     CardDefaults.border(border = Border.None, focusedBorder = Border.None)
 } else {
     CardDefaults.border(
@@ -338,7 +338,7 @@ internal fun SettingsWorkspaceSurface(
     classicContainer: Boolean = true,
     content: @Composable BoxScope.() -> Unit
 ) {
-    if (isFlatSettingsStyle() || !classicContainer || com.nuvio.tv.mobile.rememberIsMobileView()) { // Fork: no framed container on the phone
+    if (isFlatSettingsStyle() || !classicContainer || com.nuvio.tv.mobile.rememberIsMobileView()) { // No framed container on the phone
         Box(
             modifier = modifier.padding(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.sm),
             content = content
@@ -791,7 +791,7 @@ internal fun SettingsToggleRow(
                         text = title,
                         style = MaterialTheme.typography.bodyLarge,
                         color = NuvioTheme.colors.TextPrimary.copy(alpha = contentAlpha),
-                        maxLines = if (com.nuvio.tv.mobile.rememberIsMobileView()) 2 else 1, // Fork: long titles wrap on a phone
+                        maxLines = if (com.nuvio.tv.mobile.rememberIsMobileView()) 2 else 1, // Long titles wrap on a phone
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false)
                     )
@@ -906,7 +906,7 @@ internal fun SettingsActionRow(
                         text = title,
                         style = MaterialTheme.typography.bodyLarge,
                         color = NuvioTheme.colors.TextPrimary.copy(alpha = contentAlpha),
-                        maxLines = if (com.nuvio.tv.mobile.rememberIsMobileView()) 2 else 1, // Fork: long titles wrap on a phone
+                        maxLines = if (com.nuvio.tv.mobile.rememberIsMobileView()) 2 else 1, // Long titles wrap on a phone
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false)
                     )

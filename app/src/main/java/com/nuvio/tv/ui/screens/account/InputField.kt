@@ -87,7 +87,7 @@ internal fun InputField(
                 .padding(horizontal = NuvioTheme.spacing.lg, vertical = 14.dp)
                 .focusRequester(textFieldFocusRequester)
                 .onFocusChanged {
-                    if (it.isFocused) isEditing = true // Fork: a finger tap focuses the field directly in the mobile view
+                    if (it.isFocused) isEditing = true // A finger tap focuses the field directly in the mobile view
                     if (!it.isFocused && isEditing) {
                         isEditing = false
                         keyboardController?.hide()

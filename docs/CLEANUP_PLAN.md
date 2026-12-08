@@ -152,9 +152,14 @@ that made unused, build, test, tick.
 
 - [x] `launcher/LauncherNuvioFixes.kt`: move each fix into the code it fixes. Hex and the Live TV row check are
       private in their only user; the Curio, music and link-shape helpers sit in their own packages.
-- [ ] `Fork:` and `Launcher:` comments: drop the marker and keep any explanation that's still useful.
-- [ ] Hooks that only forward into `LauncherHost`, `LauncherHostCompose` or `LauncherHomeOverlays`: inline where simpler.
-- [ ] Compatibility code waiting for Nuvio One to catch up (`LAUNCHER_TOUCHPOINTS.md` lists it).
+- [x] `Fork:` and `Launcher:` comments: drop the marker and keep any explanation that's still useful. 702 markers
+      removed across 257 files (also `Live TV fork:`, `YouTube fork:`, `Music fork:`); the explanations stay.
+- [x] Hooks that only forward into `LauncherHost`, `LauncherHostCompose` or `LauncherHomeOverlays`: inline where simpler.
+      Kept: they hold the launcher's own logic, and inlining would add it back into `MainActivity.kt` (3,347 lines)
+      and `NuvioNavHost.kt` (2,750), which Step 5 splits.
+- [x] Compatibility code waiting for Nuvio One to catch up (`LAUNCHER_TOUCHPOINTS.md` lists it). Nothing left to
+      undo: `LauncherNuvioFixes.kt` is moved, and the speed fixes it lists are now simply our code. The one switch
+      waiting on a merge is Usenet's (see the Usenet decision).
 - [ ] When this step is done, delete `LAUNCHER_TOUCHPOINTS.md` and decide whether `docs/MAP.md` should cover the whole app.
 
 **Packages** (`tv/` = `app/src/main/java/com/nuvio/tv/`; lines, files):
@@ -376,7 +381,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | detekt run; 805 unused imports removed | this commit |
+| 2026-12-08 | 4 | 702 `Fork:` and `Launcher:` comment markers removed | this commit |
+| 2026-12-08 | 4 | detekt run; 805 unused imports removed | `09e1145` |
 | 2026-12-08 | 4 | `LauncherNuvioFixes.kt` split into the code it fixes | `aee2e17` |
 | 2026-12-08 | 4 | 1,450 unused strings and plurals (every language), 13 unused images and icons | `702d7c1` |
 | 2026-12-08 | 4 | Tool runs; 19 files nothing used, their 6 tests, 43 strings, Spotify phone page | `774d3c0` |

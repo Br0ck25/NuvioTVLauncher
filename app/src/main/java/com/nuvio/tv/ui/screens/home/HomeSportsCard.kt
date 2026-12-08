@@ -62,7 +62,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /**
- * Launcher: your followed teams' score in Home's top bar, in Now Playing's spot (HomeTopBarPlayingSlot). A live game
+ * Your followed teams' score in Home's top bar, in Now Playing's spot (HomeTopBarPlayingSlot). A live game
  * (several rotate), otherwise yesterday's or today's final, or a game later today. OK opens the game in Sports;
  * holding OK hides it.
  */

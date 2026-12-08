@@ -7,7 +7,7 @@ import android.os.Looper
 import android.view.KeyEvent
 
 /**
- * Launcher: holding a volume button changes the volume smoothly while the Home button override runs.
+ * Holding a volume button changes the volume smoothly while the Home button override runs.
  *
  * To catch Home, the accessibility service has Android route every remote button through it (Android can't filter
  * one key), and keys re-delivered that way lose their "held down" repeats: volume moved one step per press. So the

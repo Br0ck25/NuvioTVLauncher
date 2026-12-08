@@ -13,7 +13,7 @@ import kotlinx.coroutines.withContext
 import java.text.Normalizer
 
 /**
- * Launcher: better title matching for On Demand (movies and series from M3U / Xtream / MAC playlists).
+ * Better title matching for On Demand (movies and series from M3U / Xtream / MAC playlists).
  * Fork file. The rest of the app calls into it from a few one-line hooks:
  *  - [fold]: how titles are compared. Accents, Arabic letter variants and digits in other scripts no longer
  *    make two spellings of one title differ ("Amélie" = "Amelie", "أحمد" = "احمد").

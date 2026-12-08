@@ -65,7 +65,7 @@ internal class ModernAppsRowState(
     }
 }
 
-/** Launcher: the Apps row. Long-press on an app opens its menu (open, rename, move, app info). */
+/** The Apps row. Long-press on an app opens its menu (open, rename, move, app info). */
 @Composable
 internal fun rememberModernAppsRow(row: HeroCarouselRow): ModernAppsRowState {
     val appsViewModel: InstalledAppsViewModel? =

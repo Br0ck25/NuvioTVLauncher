@@ -1161,7 +1161,7 @@ class PlayerSettingsDataStore @Inject constructor(
                 } ?: PlayerPreference.INTERNAL,
                 internalPlayerEngine = (prefs[internalPlayerEngineKey]?.let {
                     runCatching { InternalPlayerEngine.valueOf(it) }.getOrDefault(InternalPlayerEngine.EXOPLAYER)
-                } ?: InternalPlayerEngine.EXOPLAYER).let { // Launcher: VLC left out of this build plays with Auto
+                } ?: InternalPlayerEngine.EXOPLAYER).let { // VLC left out of this build plays with Auto
                     if (it == InternalPlayerEngine.VLC_PLAYER && !com.nuvio.tv.launcher.LauncherVlc.isBundled(context)) InternalPlayerEngine.AUTO else it
                 },
                 autoSwitchInternalPlayerOnError = prefs[autoSwitchInternalPlayerOnErrorKey] ?: false,

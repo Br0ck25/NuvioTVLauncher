@@ -267,7 +267,7 @@ private fun LiveTvGuideScreenBody(
     val channelFilters by viewModel.guideFilters.collectAsStateWithLifecycle()
     val filterCoverage by viewModel.guideFilterCoverage.collectAsStateWithLifecycle()
     val rawSettings by viewModel.settings.collectAsStateWithLifecycle()
-    // Fork: on a phone the guide shows logos only, a small header and no preview, so the shows get the width
+    // On a phone the guide shows logos only, a small header and no preview, so the shows get the width
     val settings = if (com.nuvio.tv.mobile.MobileMode.scaffoldShown)
         rawSettings.copy(showChannelNumbers = false, showChannelNames = false, showChannelLogos = true, showPreview = false, smallHeader = true)
     else rawSettings
@@ -796,7 +796,7 @@ private fun LiveTvGuideScreenBody(
         delay(80)
         runCatching { gridFocus.requestFocus() }
     }
-    com.nuvio.tv.mobile.MobileFullscreenLandscape(fullscreen) // Fork: full screen plays in landscape on a phone
+    com.nuvio.tv.mobile.MobileFullscreenLandscape(fullscreen) // Full screen plays in landscape on a phone
     LaunchedEffect(fullscreen) { LiveTvFullscreen.active.value = fullscreen }
     androidx.compose.runtime.DisposableEffect(Unit) {
         onDispose {
@@ -1057,7 +1057,7 @@ private fun LiveTvGuideScreenBody(
         if (!settings.showPreview || settings.openFullscreenOnSelect || alreadyPreviewing) goFullscreen()
     }
 
-    var tapNonce by remember { mutableIntStateOf(0) } // Fork: a touch on the guide
+    var tapNonce by remember { mutableIntStateOf(0) } // A touch on the guide
     fun activate() {
         if (!ui.hasSources) { onOpenSettings(); return }
         val ch = focusedChannel ?: return
@@ -1556,7 +1556,7 @@ private fun LiveTvGuideScreenBody(
                                 )
                             }
                             // The current time at the right end (past the last time label).
-                            if (!com.nuvio.tv.mobile.MobileMode.scaffoldShown) LiveText( // Fork: no chip over the labels on a phone
+                            if (!com.nuvio.tv.mobile.MobileMode.scaffoldShown) LiveText( // No chip over the labels on a phone
                                 formatClock(now, settings.use24HourClock),
                                 modifier = Modifier
                                     .align(Alignment.CenterEnd)
@@ -1908,7 +1908,7 @@ private fun LiveTvGuideScreenBody(
                                 LazyColumn(
                                     state = listState,
                                     modifier = Modifier.fillMaxSize()
-                                    // Fork: tap a channel to play it, tap a show to play it (or open its info)
+                                    // Tap a channel to play it, tap a show to play it (or open its info)
                                     .then(if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) Modifier.pointerInput(channels, windowStart, channelColWidth, programAreaWidth) {
                                         detectTapGestures { pos ->
                                             val hit = listState.layoutInfo.visibleItemsInfo.firstOrNull { pos.y >= it.offset && pos.y < it.offset + it.size } ?: return@detectTapGestures
@@ -1927,7 +1927,7 @@ private fun LiveTvGuideScreenBody(
                                         if (it.height != gridHeightPx) gridHeightPx = it.height
                                     },
                                     contentPadding = PaddingValues(bottom = endPadding),
-                                    userScrollEnabled = com.nuvio.tv.mobile.MobileMode.scaffoldShown // Fork: swipe the list on a phone
+                                    userScrollEnabled = com.nuvio.tv.mobile.MobileMode.scaffoldShown // Swipe the list on a phone
                                 ) {
                                     itemsIndexed(channels, key = { _, c -> c.key }) { index, ch ->
                                         androidx.compose.runtime.CompositionLocalProvider(LocalGuideScale provides guideScale(settings)) { GuideRow(

@@ -349,7 +349,7 @@ private fun SeasonTab(
                 }
             },
             modifier = Modifier
-                .mobileTap(onClick = { onClick(season) }, onLongPress = { onLongPress(season) }) // Fork: a finger tap in the mobile view
+                .mobileTap(onClick = { onClick(season) }, onLongPress = { onLongPress(season) }) // A finger tap in the mobile view
                 .focusRequester(focusRequester)
                 .focusProperties {
                     canFocus = isFocusEnabled
@@ -524,7 +524,7 @@ fun EpisodesRow(
 ) {
     val dedupedEpisodes = remember(episodes) { episodes.distinctBy { it.id } }
     var optionsEpisode by remember { mutableStateOf<Video?>(null) }
-    // Live TV fork: Record and the Live TV options for the episode whose menu is open.
+    // Record and the Live TV options for the episode whose menu is open.
     val liveTvLines = com.nuvio.tv.livetv.calendar.rememberEpisodeLiveTv(
         optionsEpisode?.id, optionsEpisode?.season, optionsEpisode?.episode
     )
@@ -1450,7 +1450,7 @@ private fun formatEpisodeCardDate(isoDate: String): String {
     val bestPattern = android.text.format.DateFormat.getBestDateTimePattern(locale, "dMMMMy")
     val formatter = java.time.format.DateTimeFormatter.ofPattern(bestPattern, locale)
     val localDate = parseEpisodeReleaseLocalDate(isoDate) ?: return ""
-    // Live TV fork: episodes not out yet say when they air (instead of looking like they're missing).
+    // Episodes not out yet say when they air (instead of looking like they're missing).
     if (localDate.isAfter(java.time.LocalDate.now())) return "Airs " + formatter.format(localDate)
     return formatter.format(localDate)
 }

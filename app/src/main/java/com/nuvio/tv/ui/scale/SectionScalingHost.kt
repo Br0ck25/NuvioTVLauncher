@@ -9,7 +9,7 @@ import androidx.compose.ui.unit.Density
 import com.nuvio.tv.domain.model.SectionScale
 
 /**
- * Live TV fork: the active profile's section sizes, provided above the navigation host.
+ * The active profile's section sizes, provided above the navigation host.
  * The key is one of [com.nuvio.tv.domain.model.SectionScales]'s section names.
  */
 val LocalSectionScales = staticCompositionLocalOf<Map<String, SectionScale>> { emptyMap() }

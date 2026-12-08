@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Live TV fork: the Nuvio button helper only filters remote buttons. It does not read the screen. -->
+<!-- The Nuvio button helper only filters remote buttons. It does not read the screen. -->
 <accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
     android:accessibilityEventTypes="typeAnnouncement"
     android:accessibilityFeedbackType="feedbackGeneric"

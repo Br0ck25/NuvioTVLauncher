@@ -826,7 +826,7 @@ data class LiveTvSettings(
      * of Animation, and a US/EU viewer doesn't want it filling the day.
      */
     val calendarJapanAnime: Boolean = false,
-    /** Live TV fork: wide schedule cards and every airing show in the Upcoming row. */
+    /** Wide schedule cards and every airing show in the Upcoming row. */
     val calendarUpcomingNewRow: Boolean = true,
     /**
      * Downloads: keep a poster image with each download, so the downloads library still shows

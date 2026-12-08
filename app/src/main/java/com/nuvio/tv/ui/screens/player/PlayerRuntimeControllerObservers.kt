@@ -547,7 +547,7 @@ internal fun PlayerRuntimeController.observeSubtitleSettings() {
     }
 }
 
-/** Live TV fork: where a recording was left off, as a saved-progress entry the player resumes from. */
+/** Where a recording was left off, as a saved-progress entry the player resumes from. */
 private fun PlayerRuntimeController.recordingResumeProgress(): WatchProgress? {
     val (pos, dur) = com.nuvio.tv.livetv.record.RecordingResume.load(context, contentId) ?: return null
     return WatchProgress(

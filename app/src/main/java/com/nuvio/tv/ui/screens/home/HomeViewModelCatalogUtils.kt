@@ -315,7 +315,7 @@ internal fun HomeViewModel.rebuildCatalogOrder(addons: List<Addon>) {
         }
     }
 
-    // Launcher: until the user has put the Apps row somewhere, it goes first, right under Continue Watching.
+    // Until the user has put the Apps row somewhere, it goes first, right under Continue Watching.
     synchronized(catalogStateLock) {
         val appsKey = com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY
         if (appsKey !in homeCatalogOrderKeys && catalogOrder.remove(appsKey)) catalogOrder.add(0, appsKey)

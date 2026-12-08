@@ -257,13 +257,13 @@ fun PlayerScreen(
     onBackPress: (currentVideoId: String?, currentSeason: Int?, currentEpisode: Int?, autoPlayEnabled: Boolean, playbackCompleted: Boolean) -> Unit,
     onPlaybackErrorBack: () -> Unit = { onBackPress(null, null, null, false, false) },
     onPlaybackEnded: ((nextVideoId: String?, nextSeason: Int?, nextEpisode: Int?, exitReason: PlayerExitReason?) -> Unit)? = null,
-    /** YouTube fork: anything extra to draw over the player, such as the "up next" card. */
+    /** Anything extra to draw over the player, such as the "up next" card. */
     extraOverlay: @Composable androidx.compose.foundation.layout.BoxScope.() -> Unit = {},
-    /** YouTube fork: show the YouTube button in the controls. */
+    /** Show the YouTube button in the controls. */
     showYouTubeButton: Boolean = false,
-    /** YouTube fork: the video is live, even when the player doesn't flag the stream as live. */
+    /** The video is live, even when the player doesn't flag the stream as live. */
     youtubeLive: Boolean = false,
-    /** YouTube fork: whether you're subscribed to this video's channel, and the Subscribe and Channel buttons' actions. */
+    /** Whether you're subscribed to this video's channel, and the Subscribe and Channel buttons' actions. */
     youtubeSubscribed: Boolean = false,
     onYouTubeSubscribe: (() -> Unit)? = null,
     youtubeLiked: Boolean = false,
@@ -276,25 +276,25 @@ fun PlayerScreen(
     onYouTubeHideChannel: (() -> Unit)? = null,
     youtubeChannelHidden: Boolean = false,
     youtubeChannelImage: String? = null,
-    /** YouTube fork: the channel name, shown above the video title in the controls. */
+    /** The channel name, shown above the video title in the controls. */
     youtubeChannelName: String? = null,
-    /** YouTube fork: the channel's subscriber count, shown after the channel name. */
+    /** The channel's subscriber count, shown after the channel name. */
     youtubeSubscribers: String? = null,
-    /** YouTube fork: the video's view count, upload date and like/dislike counts. */
+    /** The video's view count, upload date and like/dislike counts. */
     youtubeViewCount: String? = null,
     youtubePublishedDate: String? = null,
     youtubeLikeCount: String? = null,
     youtubeDislikeCount: String? = null,
-    /** YouTube fork: the live chat button (null when the stream has no chat), and whether chat is showing. */
+    /** The live chat button (null when the stream has no chat), and whether chat is showing. */
     onYouTubeChat: (() -> Unit)? = null,
     youtubeChatOn: Boolean = false,
-    /** YouTube fork: the loop button, and whether the video is repeating. */
+    /** The loop button, and whether the video is repeating. */
     onYouTubeLoop: (() -> Unit)? = null,
     youtubeLoopOn: Boolean = false,
-    /** YouTube fork: previous and next videos of this session (null while a live stream is on). */
+    /** Previous and next videos of this session (null while a live stream is on). */
     onYouTubePrevious: (() -> Unit)? = null,
     onYouTubeNext: (() -> Unit)? = null,
-    /** YouTube fork: sees every key first; returns true to keep the player from acting on it. */
+    /** Sees every key first; returns true to keep the player from acting on it. */
     previewKeyHook: ((androidx.compose.ui.input.key.KeyEvent) -> Boolean)? = null,
     onPlayRecommendation: (PostPlayRecommendation, manualSelection: Boolean) -> Unit = { _, _ -> },
     onOpenRecommendationDetails: (PostPlayRecommendation) -> Unit = {},
@@ -633,7 +633,7 @@ fun PlayerScreen(
         val observer = LifecycleEventObserver { _, event ->
             when (event) {
                 Lifecycle.Event.ON_PAUSE -> {
-                    // Fork: going to the phone's home screen keeps playing in a picture-in-picture window
+                    // Going to the phone's home screen keeps playing in a picture-in-picture window
                     if (!com.nuvio.tv.mobile.MobileMode.pipReady) viewModel.pauseForLifecycle()
                 }
                 Lifecycle.Event.ON_STOP -> {
@@ -702,9 +702,9 @@ fun PlayerScreen(
             viewModel.attachHostActivity(null)
         }
     }
-    // Fork: a phone plays in landscape, and goes back to however it was held when the player closes
+    // A phone plays in landscape, and goes back to however it was held when the player closes
     val phoneDevice = com.nuvio.tv.mobile.rememberIsPhoneDevice()
-    // Fork: full screen on a phone (no status or navigation bar), and a picture-in-picture window when the app is left
+    // Full screen on a phone (no status or navigation bar), and a picture-in-picture window when the app is left
     com.nuvio.tv.mobile.MobileFullscreenLandscape()
     val pipPlaying = phoneDevice && uiState.isPlaying
     DisposableEffect(pipPlaying) {
@@ -863,7 +863,7 @@ fun PlayerScreen(
             .then(if (transparentLetterbox) Modifier else Modifier.background(Color.Black))
             .focusRequester(containerFocusRequester)
             .focusable(enabled = uiState.error == null)
-            .mobilePlayerTap(onTap = { viewModel.onEvent(PlayerEvent.OnToggleControls) }, onSkip = { fwd -> viewModel.onEvent(PlayerEvent.OnSeekBy(if (fwd) 10_000L else -10_000L)) }) // Fork: tap shows or hides the controls, double-tap skips 10s on a phone
+            .mobilePlayerTap(onTap = { viewModel.onEvent(PlayerEvent.OnToggleControls) }, onSkip = { fwd -> viewModel.onEvent(PlayerEvent.OnSeekBy(if (fwd) 10_000L else -10_000L)) }) // Tap shows or hides the controls, double-tap skips 10s on a phone
             .onPreviewKeyEvent { keyEvent ->
                 if (previewKeyHook?.invoke(keyEvent) == true) return@onPreviewKeyEvent true
                 // Consume the confirm KEY_UP that opened the subtitle timing dialog before
@@ -1724,7 +1724,7 @@ fun PlayerScreen(
                 .then(playerControlsDim)
         )
 
-        if (com.nuvio.tv.mobile.rememberIsPhoneDevice() && uiState.showControls && !inPip) { // Fork: a back button to leave the player on a phone
+        if (com.nuvio.tv.mobile.rememberIsPhoneDevice() && uiState.showControls && !inPip) { // A back button to leave the player on a phone
             androidx.compose.foundation.layout.Box(
                 Modifier
                     .align(Alignment.TopStart)
@@ -1822,7 +1822,7 @@ fun PlayerScreen(
         }
 
         val skipButtonBottomPadding by animateDpAsState(
-            targetValue = if (uiState.showControls) com.nuvio.tv.mobile.mobileDp(122.dp, 200.dp) else 30.dp, // Fork: clear the taller phone control bar
+            targetValue = if (uiState.showControls) com.nuvio.tv.mobile.mobileDp(122.dp, 200.dp) else 30.dp, // Clear the taller phone control bar
             animationSpec = tween(durationMillis = NuvioMotion.tokens.durations.fast),
             label = "skipButtonBottomPadding"
         )
@@ -1999,7 +1999,7 @@ fun PlayerScreen(
                 onShowChaptersPanel = { viewModel.onEvent(PlayerEvent.OnShowChaptersPanel) },
                 onShowEpisodesPanel = { viewModel.onEvent(PlayerEvent.OnShowEpisodesPanel) },
                 onShowSourcesPanel = { viewModel.onEvent(PlayerEvent.OnShowSourcesPanel) },
-                // YouTube fork: no watch party for YouTube videos.
+                // No watch party for YouTube videos.
                 onShowPartyPanel = if (partyAvailable && viewModel.canUseParty && !showYouTubeButton) {
                     { viewModel.onEvent(PlayerEvent.OnShowPartyPanel) }
                 } else {
@@ -3798,7 +3798,7 @@ private fun PlayerControlsOverlay(
                                 }
                             }
 
-                            // Live TV fork: loop the current movie or episode. Hidden for live streams and
+                            // Loop the current movie or episode. Hidden for live streams and
                             // for OneTube, which has its own loop button in its action row.
                             PlayerControlButton.REPEAT -> {
                                 if (!showYouTubeButton && !isLivePlayback && PlayerControlButton.REPEAT !in hiddenControls) {
@@ -3876,7 +3876,7 @@ private fun PlayerControlsOverlay(
                                 }
                             }
 
-                            // YouTube fork: a YouTube video has no other sources to switch to.
+                            // A YouTube video has no other sources to switch to.
                             PlayerControlButton.SOURCES -> {
                                 if (!showYouTubeButton && PlayerControlButton.SOURCES !in hiddenControls) {
                                     ControlButton(
@@ -4356,7 +4356,7 @@ private fun ControlButton(
         enabled = enabled,
         modifier = Modifier
             .size(NuvioTheme.spacing.xxxl)
-            .mobileTap(onClick = { if (enabled) onClick() }, onLongPress = onLongClick) // Fork: a finger tap in the mobile view
+            .mobileTap(onClick = { if (enabled) onClick() }, onLongPress = onLongClick) // A finger tap in the mobile view
             .then(
                 if (focusRequester != null) Modifier.focusRequester(focusRequester)
                 else Modifier
@@ -4529,8 +4529,8 @@ private fun ProgressBar(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) 36.dp else NuvioTheme.spacing.md) // Fork: taller touch area in the mobile view
-            .mobileSeek(currentPosition, duration, onSeekPreview, onSeekCommit) // Fork: tap or drag to seek in the mobile view
+            .height(if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) 36.dp else NuvioTheme.spacing.md) // Taller touch area in the mobile view
+            .mobileSeek(currentPosition, duration, onSeekPreview, onSeekCommit) // Tap or drag to seek in the mobile view
             .then(
                 if (focusRequester != null) Modifier.focusRequester(focusRequester)
                 else Modifier
@@ -5105,7 +5105,7 @@ private fun SubtitleDelayOverlay(
             Card(
                 onClick = onResetDelay,
                 modifier = Modifier
-                    .mobileTap(onClick = onResetDelay) // Fork: a finger tap in the mobile view
+                    .mobileTap(onClick = onResetDelay) // A finger tap in the mobile view
                     .weight(1f)
                     .focusRequester(resetFocusRequester)
                     .onFocusChanged { focusState ->
@@ -5142,7 +5142,7 @@ private fun SubtitleDelayOverlay(
             Card(
                 onClick = onOpenSyncByLine,
                 modifier = Modifier
-                    .mobileTap(onClick = onOpenSyncByLine) // Fork: a finger tap in the mobile view
+                    .mobileTap(onClick = onOpenSyncByLine) // A finger tap in the mobile view
                     .weight(1f)
                     .focusRequester(syncLineFocusRequester)
                     .onFocusChanged { focusState ->
@@ -5406,7 +5406,7 @@ internal fun PlayerOverlayButton(
     Button(
         onClick = onClick,
         enabled = enabled,
-        modifier = modifier.mobileTap(onClick = { if (enabled) onClick() }), // Fork: a finger tap in the mobile view
+        modifier = modifier.mobileTap(onClick = { if (enabled) onClick() }), // A finger tap in the mobile view
         colors = ButtonDefaults.colors(
             containerColor = if (primary) Color.White else NuvioTheme.colors.BackgroundCard,
             focusedContainerColor = if (primary) Color.White else NuvioTheme.colors.Secondary,
@@ -5546,7 +5546,7 @@ private fun MoreActionItem(
     Card(
         onClick = onClick,
         modifier = Modifier
-            .mobileTap(onClick = onClick) // Fork: a finger tap in the mobile view
+            .mobileTap(onClick = onClick) // A finger tap in the mobile view
             .fillMaxWidth()
             .onFocusChanged { isFocused = it.isFocused },
         colors = CardDefaults.colors(
@@ -5576,7 +5576,7 @@ private fun SpeedItem(
     Card(
         onClick = onClick,
         modifier = modifier
-            .mobileTap(onClick = onClick) // Fork: a finger tap in the mobile view
+            .mobileTap(onClick = onClick) // A finger tap in the mobile view
             .fillMaxWidth()
             .onFocusChanged { isFocused = it.isFocused },
         colors = CardDefaults.colors(
@@ -5621,7 +5621,7 @@ internal fun DialogButton(
     Button(
         onClick = onClick,
         enabled = enabled,
-        modifier = modifier.mobileTap(onClick = { if (enabled) onClick() }), // Fork: a finger tap in the mobile view
+        modifier = modifier.mobileTap(onClick = { if (enabled) onClick() }), // A finger tap in the mobile view
         colors = ButtonDefaults.colors(
             containerColor = if (isPrimary) NuvioTheme.colors.Secondary else NuvioTheme.colors.BackgroundCard,
             contentColor = if (isPrimary) NuvioTheme.colors.OnSecondary else NuvioTheme.colors.TextSecondary,

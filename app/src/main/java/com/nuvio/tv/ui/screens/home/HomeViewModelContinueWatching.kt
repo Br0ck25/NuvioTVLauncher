@@ -71,7 +71,7 @@ private data class ContinueWatchingSettingsSnapshot(
     val continueWatchingSortMode: ContinueWatchingSortMode,
     val watchedItemsVersion: Int,  // triggers re-evaluation when watched items change
     val hasLoadedRemoteProgress: Boolean,
-    /** Live TV fork: On Demand titles have their own Home row, so leave them out here. */
+    /** On Demand titles have their own Home row, so leave them out here. */
     val onDemandHomeRowActive: Boolean = false
 )
 
@@ -318,7 +318,7 @@ internal fun HomeViewModel.loadContinueWatchingPipeline() {
             },
             watchProgressRepository.watchedItems.map { it.size },
             cwPipelineRefreshTrigger,
-            // Live TV fork: when the On Demand row is on, its titles move to that row.
+            // When the On Demand row is on, its titles move to that row.
             liveTvPreferences.settings
                 .map { it.onDemandEnabled && it.onDemandHomeRowEnabled }
                 .distinctUntilChanged()
@@ -2004,7 +2004,7 @@ internal fun splitUpcomingItems(
 ): Pair<List<ContinueWatchingItem>, List<ContinueWatchingItem>> {
     // With the Upcoming row off, nothing is split out: unaired episodes stay in Continue Watching.
     if (mode != ContinueWatchingSortMode.SPLIT_UPCOMING || !upcomingRowShown) {
-        // Live TV fork: the Calendar's cards (new episodes of shows whose bell is rung, and the
+        // The Calendar's cards (new episodes of shows whose bell is rung, and the
         // Upcoming row) go in here, where every update of Continue Watching passes.
         return com.nuvio.tv.livetv.calendar.CalendarHomeFeed.apply(items, emptyList())
     }

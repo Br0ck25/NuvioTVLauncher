@@ -1,7 +1,7 @@
 package com.nuvio.tv.domain.model
 
 /**
- * Live TV fork: how large one top-level section draws its text and its interface.
+ * How large one top-level section draws its text and its interface.
  *
  * [textPercent] changes text only (it is applied on top of the system font scale).
  * [uiPercent] scales the whole page — spacing, cards and text together.

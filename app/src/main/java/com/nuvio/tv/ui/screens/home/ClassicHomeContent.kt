@@ -112,7 +112,7 @@ fun ClassicHomeContent(
     scrollToTopTrigger: Int = 0,
     onRequestLazyCatalogLoad: (String) -> Unit = {}
 ) {
-    // Live TV fork: where the Live TV row goes (null = hidden).
+    // Where the Live TV row goes (null = hidden).
     val liveTvRowAbove = com.nuvio.tv.livetv.home.rememberLiveTvHomeRowPosition()
     val defaultBringIntoViewSpec = LocalBringIntoViewSpec.current
     val density = LocalDensity.current
@@ -706,7 +706,7 @@ fun ClassicHomeContent(
             }
         }
 
-        // Live TV fork: the Live TV row, above Continue watching (when set so).
+        // The Live TV row, above Continue watching (when set so).
         if (liveTvRowAbove == true) item(key = "live_tv_home_above", contentType = "live_tv_home") {
             com.nuvio.tv.livetv.home.LiveTvHomeRow(above = true, startPadding = NuvioTheme.spacing.xxxl, titleStyle = MaterialTheme.typography.headlineMedium)
         }
@@ -799,7 +799,7 @@ fun ClassicHomeContent(
 }
         }
 
-        // YouTube fork: videos started on the YouTube page, in their own row.
+        // Videos started on the YouTube page, in their own row.
         if (uiState.continueWatchingEnabled && uiState.youtubeContinueWatchingItems.isNotEmpty()) {
             item(key = "youtube_continue_watching", contentType = "youtube_continue_watching") {
                 val youtubeRowContext = androidx.compose.ui.platform.LocalContext.current
@@ -834,11 +834,11 @@ fun ClassicHomeContent(
                 )
             }
         }
-        // Live TV fork: the Live TV row, below Continue watching (the default).
+        // The Live TV row, below Continue watching (the default).
         if (liveTvRowAbove == false) item(key = "live_tv_home_below", contentType = "live_tv_home") {
             com.nuvio.tv.livetv.home.LiveTvHomeRow(above = false, startPadding = NuvioTheme.spacing.xxxl, titleStyle = MaterialTheme.typography.headlineMedium)
         }
-        // Live TV fork: the On Demand titles you started, in their own row.
+        // The On Demand titles you started, in their own row.
         if (uiState.onDemandContinueWatchingItems.isNotEmpty()) {
             item(key = "on_demand_continue_watching", contentType = "on_demand_continue_watching") {
                 ContinueWatchingSection(
@@ -1115,7 +1115,7 @@ fun ClassicHomeContent(
                 }
 
                 is HomeRow.InstalledApps -> {
-                    // Launcher: the installed apps, placed like any other row.
+                    // The installed apps, placed like any other row.
                     com.nuvio.tv.ui.components.InstalledAppsHomeRow(startPadding = NuvioTheme.spacing.xxxl, titleStyle = MaterialTheme.typography.headlineMedium)
                 }
 

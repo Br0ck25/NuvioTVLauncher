@@ -244,12 +244,12 @@ fun SettingsScreen(
             isEssentialMode = isEssentialMode,
             isDebugBuild = BuildConfig.IS_DEBUG_BUILD,
             isWatchPartyAvailable = isWatchPartyAvailable
-        ).filter { !mobileSettingsView || it != SettingsCategory.DEFAULT_LAUNCHER && it != SettingsCategory.REMOTE_BUTTONS && it != SettingsCategory.SIDE_MENU } // Fork: a phone has no launcher role or remote buttons
+        ).filter { !mobileSettingsView || it != SettingsCategory.DEFAULT_LAUNCHER && it != SettingsCategory.REMOTE_BUTTONS && it != SettingsCategory.SIDE_MENU } // A phone has no launcher role or remote buttons
     }
     val visibleSections = visibleCategories.map { category -> settingsSectionSpec(category) }
 
     val isRtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
-    val isHorizonStyle = NuvioTheme.settingsUiStyle == SettingsUiStyle.HORIZON || com.nuvio.tv.mobile.rememberIsMobileView() // Fork: phone uses the top tab rail
+    val isHorizonStyle = NuvioTheme.settingsUiStyle == SettingsUiStyle.HORIZON || com.nuvio.tv.mobile.rememberIsMobileView() // Phone uses the top tab rail
     var selectedCategory by rememberSaveable {
         mutableStateOf(
             SettingsLaunch.pendingCategory
@@ -257,7 +257,7 @@ fun SettingsScreen(
                 ?: SettingsCategory.APPEARANCE
         )
     }
-    var mobileDetailOpen by rememberSaveable { mutableStateOf(SettingsLaunch.pendingCategory != null) } // Fork: phone shows a list first
+    var mobileDetailOpen by rememberSaveable { mutableStateOf(SettingsLaunch.pendingCategory != null) } // Phone shows a list first
     // A shortcut only chooses the first screen; the next visit starts normally.
     LaunchedEffect(Unit) { SettingsLaunch.pendingCategory = null }
     val railFocusRequesters = remember(visibleSections) {
@@ -426,7 +426,7 @@ fun SettingsScreen(
 
     fun openSearchResult(result: SettingsSearchResult) {
         showSettingsSearch = false
-        mobileDetailOpen = true // Fork: a search hit opens its section on the phone
+        mobileDetailOpen = true // A search hit opens its section on the phone
         restoreSearchFocus = false
         pendingPlaybackSection = result.playbackSection
         when (result.route) {
@@ -495,7 +495,7 @@ fun SettingsScreen(
             .fillMaxSize()
             .background(NuvioTheme.colors.Background)
             .padding(
-                start = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxl, 0.dp), // Fork: full width on the phone
+                start = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxl, 0.dp), // Full width on the phone
                 end = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxl, 0.dp),
                 top = com.nuvio.tv.mobile.mobileDp(if (showBuiltInHeader) NuvioTheme.spacing.xl else 68.dp, 0.dp),
                 bottom = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xl, 0.dp)
@@ -557,7 +557,7 @@ fun SettingsScreen(
                 }
             }
 
-            if (com.nuvio.tv.mobile.rememberIsMobileView() && !mobileDetailOpen) { // Fork: the phone's Settings list (mobile/MobileSettingsList.kt)
+            if (com.nuvio.tv.mobile.rememberIsMobileView() && !mobileDetailOpen) { // The phone's Settings list (mobile/MobileSettingsList.kt)
                 com.nuvio.tv.mobile.MobileSettingsList(
                     entries = visibleSections.mapIndexed { index, section ->
                         com.nuvio.tv.mobile.MobileSettingsEntry(
@@ -580,7 +580,7 @@ fun SettingsScreen(
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .then(if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.size(0.dp) else Modifier) // Fork: no tab rail on the phone
+                            .then(if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.size(0.dp) else Modifier) // No tab rail on the phone
                             .onGloballyPositioned { topBarCoordinates = it }
                     ) {
                         focusedTabBounds?.let { bounds ->
@@ -709,7 +709,7 @@ fun SettingsScreen(
                         SettingsHorizontalScrollIndicators(state = railListState)
                     }
 
-                    if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Fork: back arrow and section name above the opened section
+                    if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Back arrow and section name above the opened section
                         com.nuvio.tv.mobile.MobileSettingsHeader(
                             title = visibleSections.firstOrNull { it.category == selectedCategory }?.title ?: "",
                             onBack = { mobileDetailOpen = false },

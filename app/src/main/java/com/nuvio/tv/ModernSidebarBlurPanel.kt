@@ -196,7 +196,7 @@ internal fun ModernSidebarBlurPanel(
 
         Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
 
-        // Live TV fork: every page in one menu. Slimmer items, a thin line between Nuvio's pages
+        // Every page in one menu. Slimmer items, a thin line between Nuvio's pages
         // and the Live TV pages, Settings kept at the bottom, and the list starts under the logo
         // (scrolling if it ever doesn't fit) instead of being centred, which grew up into the
         // logo as pages were added.
@@ -234,15 +234,15 @@ internal fun ModernSidebarBlurPanel(
                             }
                         },
                         onClick = { onDrawerItemClick(item.route) },
-                        // Launcher: hold OK on an app for its menu (unpin, rename, icon).
+                        // Hold OK on an app for its menu (unpin, rename, icon).
                         onLongClick = item.appPackage?.let { pkg -> { com.nuvio.tv.launcher.LauncherSidebarAppMenuRequest.show(pkg) } },
-                        // Live TV fork: recording dot.
+                        // Recording dot.
                         badge = item.badge,
                         modifier = Modifier
                             .fillMaxWidth(0.92f)
                             .focusRequester(drawerItemFocusRequesters.getValue(item.route))
-                            .then(com.nuvio.tv.ui.components.sidebarAppFade(item.appLeaving)) // Launcher: a playing app fades
-                            .mobileTap(onClick = { onDrawerItemClick(item.route) }) // Fork: a finger tap on a phone held sideways
+                            .then(com.nuvio.tv.ui.components.sidebarAppFade(item.appLeaving)) // A playing app fades
+                            .mobileTap(onClick = { onDrawerItemClick(item.route) }) // A finger tap on a phone held sideways
                     )
                 }
             }
@@ -387,7 +387,7 @@ private fun SidebarNavigationItem(
                     this.selected = selected
                 }
                 .fillMaxWidth()
-                .padding(horizontal = NuvioTheme.spacing.lg - NuvioTheme.spacing.xxs, vertical = 7.dp), // Live TV fork: slimmer items, so every page fits in the one menu
+                .padding(horizontal = NuvioTheme.spacing.lg - NuvioTheme.spacing.xxs, vertical = 7.dp), // Slimmer items, so every page fits in the one menu
             verticalAlignment = Alignment.CenterVertically
         ) {
         Box(
@@ -413,7 +413,7 @@ private fun SidebarNavigationItem(
                 Modifier.size(NuvioComponents.tokens.sidebar.iconSize)
             }
             when {
-                // Launcher: an app shortcut (pinned, or playing music).
+                // An app shortcut (pinned, or playing music).
                 isApp -> com.nuvio.tv.ui.components.SidebarAppIcon(
                     bitmap = appIcon,
                     glyph = appIconGlyph,
@@ -433,7 +433,7 @@ private fun SidebarNavigationItem(
                     modifier = iconModifier
                 )
             }
-            // Live TV fork: something is recording: a small red dot on the icon, like a badge.
+            // Something is recording: a small red dot on the icon, like a badge.
             if (badge) {
                 Box(
                     modifier = Modifier
@@ -442,18 +442,18 @@ private fun SidebarNavigationItem(
                         .background(Color(0xFFE53935), CircleShape)
                 )
             }
-            // Launcher: this app is playing (the dot fades in and out).
+            // This app is playing (the dot fades in and out).
             com.nuvio.tv.ui.components.SidebarPlayingDot(visible = !badge && nowPlaying, color = accentColor, modifier = Modifier.align(Alignment.TopEnd))
         }
         Spacer(modifier = Modifier.width(SidebarContentGap))
 
-        // Live TV fork: every label the same size, small enough for all of them to fit (see
+        // Every label the same size, small enough for all of them to fit (see
         // SidebarLabel).
         SidebarLabel(
             text = label,
             color = contentColor,
             key = label + if (trailingIcon != null) "|arrow" else "",
-            sharesSize = !isApp, // Launcher: app names don't shrink the menu
+            sharesSize = !isApp, // App names don't shrink the menu
             modifier = Modifier
                 .weight(1f)
                 .graphicsLayer { alpha = labelAlpha }

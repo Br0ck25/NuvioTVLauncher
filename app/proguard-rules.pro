@@ -175,7 +175,7 @@
 -keep class com.k2fsa.sherpa.onnx.** { *; }
 -keep interface com.k2fsa.sherpa.onnx.** { *; }
 
-# YouTube fork: SmartTube's MediaServiceCore reads YouTube's JSON into classes by field name, calls into a
+# SmartTube's MediaServiceCore reads YouTube's JSON into classes by field name, calls into a
 # JavaScript engine, and builds its requests with reflection. Shrinking or renaming any of it breaks YouTube.
 -keep class com.liskovsoft.** { *; }
 -keepclassmembers class com.liskovsoft.** { *; }
@@ -192,13 +192,13 @@
 # dnsjava (used by the YouTube engine) mentions desktop-Java classes that Android doesn't have and never calls.
 -dontwarn org.xbill.DNS.spi.**
 
-# ── Live TV fork: readable crash and freeze reports ───────────────────────────
+# ── Readable crash and freeze reports ───────────────────────────
 # Keeps the app's own class and function names (unused code is still removed and the rest
 # still optimised), so a crash or freeze report names the real screen and function instead
 # of scrambled letters like "za.q2.f".
 -keep,allowshrinking,allowoptimization class com.nuvio.tv.** { *; }
 
-# ── Live TV fork: recording to a network folder (smbj) ────────────────────────
+# ── Recording to a network folder (smbj) ────────────────────────
 # smbj's event bus (mbassador) finds its listeners by their @Handler annotation, so keep both
 # whole. Kerberos logins (org.ietf.jgss) aren't on Android and aren't used (password logins only).
 -keep class com.hierynomus.** { *; }

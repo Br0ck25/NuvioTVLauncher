@@ -485,7 +485,7 @@ private fun MusicHero(
                 contentAlignment = Alignment.Center
             ) {
                 Box(
-                    Modifier.size(com.nuvio.tv.mobile.mobileDp(212.dp, 140.dp)), // Fork: smaller record on a phone
+                    Modifier.size(com.nuvio.tv.mobile.mobileDp(212.dp, 140.dp)), // Smaller record on a phone
                     contentAlignment = Alignment.Center
                 ) {
                     MusicVinyl(
@@ -540,7 +540,7 @@ private fun MusicHero(
                 }
                 Spacer(Modifier.height(19.dp))
                 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
-                androidx.compose.foundation.layout.FlowRow( // Fork: the buttons wrap instead of squeezing on a phone
+                androidx.compose.foundation.layout.FlowRow( // The buttons wrap instead of squeezing on a phone
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {

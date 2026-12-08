@@ -53,7 +53,7 @@ internal fun ProfileSettingsContent(
                 )
             }
         }
-        if (!phoneView) item { ProfileIdleSettingsSection() } // Fork: not on a phone
+        if (!phoneView) item { ProfileIdleSettingsSection() } // Not on a phone
         if (insights.loaded) {
             item {
                 SettingsDetailHeader(

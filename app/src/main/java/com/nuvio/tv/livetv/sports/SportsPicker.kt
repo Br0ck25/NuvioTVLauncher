@@ -156,7 +156,7 @@ fun SportsPicker(viewModel: SportsViewModel, onClose: () -> Unit) {
     LaunchedEffect(Unit) { delay(150); runCatching { firstSport.requestFocus() } }
 
     Box(Modifier.fillMaxSize().background(colors.Background)) {
-        val phone = com.nuvio.tv.mobile.MobileMode.scaffoldShown // Fork: phone layout
+        val phone = com.nuvio.tv.mobile.MobileMode.scaffoldShown // Phone layout
         Column(Modifier.fillMaxSize().then(if (phone) Modifier.statusBarsPadding() else Modifier).padding(start = if (phone) 12.dp else 56.dp, end = if (phone) 12.dp else 44.dp, top = if (phone) 12.dp else 26.dp)) {
             if (phone) {
                 Row(verticalAlignment = Alignment.CenterVertically) {

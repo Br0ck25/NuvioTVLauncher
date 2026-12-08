@@ -118,7 +118,7 @@ fun GridContentCard(
                 }
             },
             modifier = Modifier
-                .mobileTap(onClick, onLongPress) // Fork: a finger tap and long press on a phone
+                .mobileTap(onClick, onLongPress) // A finger tap and long press on a phone
                 .then(
                     if (globalLandscape) Modifier.fillMaxWidth().aspectRatio(PosterShape.LANDSCAPE.aspectRatio())
                     else Modifier.width(posterCardStyle.width).height(cardHeight)
@@ -176,7 +176,7 @@ fun GridContentCard(
                 },
             shape = cardShape,
             containerColor = androidx.compose.ui.graphics.Color.Transparent,
-            focusedBorder = if (com.nuvio.tv.mobile.rememberIsMobileView()) Border.None else Border( // Fork: no focus ring on a phone
+            focusedBorder = if (com.nuvio.tv.mobile.rememberIsMobileView()) Border.None else Border( // No focus ring on a phone
                 border = NuvioTheme.focusRing.border(posterCardStyle.focusedBorderWidth),
                 shape = cardShape
             ),

@@ -1063,7 +1063,7 @@ class StreamScreenViewModel @Inject constructor(
             }
 
             val streamLoadInner = launch {
-                // Live TV fork: add "Watch On Demand" when an IPTV provider has this title.
+                // Add "Watch On Demand" when an IPTV provider has this title.
                 com.nuvio.tv.livetv.ondemand.OnDemandStreams.withOnDemand(
                     context = context,
                     source = streamRepository.getStreamsFromAllAddons(
@@ -2577,7 +2577,7 @@ class StreamScreenViewModel @Inject constructor(
                 context = context
             )
             if (launched) rememberPlayedPlugin(playbackInfo.bingeGroup)
-            if (launched && playbackInfo.isServerStream) com.nuvio.tv.data.mediaserver.ServerExternalPlayback.get(context).launched(playUrl) // Fork: media-server item in an external player
+            if (launched && playbackInfo.isServerStream) com.nuvio.tv.data.mediaserver.ServerExternalPlayback.get(context).launched(playUrl) // Media-server item in an external player
         } finally {
             if (!launched) abortExternalHandoff()
         }

@@ -91,7 +91,7 @@ internal fun buildModernHomePresentation(
             cache.continueWatchingRow = null
         }
 
-        // Live TV fork: the On Demand titles you started, in their own row.
+        // The On Demand titles you started, in their own row.
         val strOnDemandContinueWatching = localizedContext.getString(R.string.on_demand_continue_watching)
         if (input.onDemandItems.isNotEmpty()) {
             val reuseOnDemandRow =
@@ -131,7 +131,7 @@ internal fun buildModernHomePresentation(
             cache.onDemandRow = null
         }
 
-        // YouTube fork: videos started on the YouTube page, in their own row.
+        // Videos started on the YouTube page, in their own row.
         val strYouTubeContinueWatching = localizedContext.getString(R.string.youtube_continue_watching)
         if (input.youtubeItems.isNotEmpty()) {
             val reuseYouTubeRow =

@@ -234,7 +234,7 @@ internal fun PlayerRuntimeController.loadSourceStreams(forceRefresh: Boolean) {
         }
 
         com.nuvio.tv.livetv.ondemand.OnDemandStreams.withOnDemand(
-            // Live TV fork: your provider's copy (📡 On Demand) here too, for source switching
+            // Your provider's copy (📡 On Demand) here too, for source switching
             // and the next episode.
             context = context,
             source = streamRepository.getStreamsFromAllAddons(
@@ -1441,7 +1441,7 @@ internal fun PlayerRuntimeController.loadStreamsForEpisode(
         )
 
         com.nuvio.tv.livetv.ondemand.OnDemandStreams.withOnDemand(
-            // Live TV fork: your provider's copy (📡 On Demand) here too, for source switching
+            // Your provider's copy (📡 On Demand) here too, for source switching
             // and the next episode.
             context = context,
             source = streamRepository.getStreamsFromAllAddons(
@@ -2317,7 +2317,7 @@ internal fun PlayerRuntimeController.playNextEpisode(userInitiated: Boolean = fa
             val continuingPlugin = scraperIdFromPluginBingeGroup(currentStreamBingeGroup) != null
             val innerJob = launch {
                 com.nuvio.tv.livetv.ondemand.OnDemandStreams.withOnDemand(
-                    // Live TV fork: your provider's next episode (📡 On Demand) is a candidate too.
+                    // Your provider's next episode (📡 On Demand) is a candidate too.
                     context = context,
                     source = streamRepository.getStreamsFromAllAddons(
                         type = type,

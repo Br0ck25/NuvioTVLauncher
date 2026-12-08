@@ -229,7 +229,7 @@ internal fun TablesPage(
     // The Sports top bar across the top (like My Sports), then the table, with the video window
     // beside it.
     Box(Modifier.fillMaxSize()) {
-        if (videoOn && !com.nuvio.tv.mobile.MobileMode.scaffoldShown) { // Fork: no side-by-side player on a phone
+        if (videoOn && !com.nuvio.tv.mobile.MobileMode.scaffoldShown) { // No side-by-side player on a phone
             Column(Modifier.fillMaxSize().padding(start = 56.dp, end = 28.dp, top = 20.dp, bottom = SportsSpace.Bottom)) {
                 header()
                 Spacer(Modifier.height(SportsSpace.RowGap))

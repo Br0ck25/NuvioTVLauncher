@@ -13,11 +13,11 @@ import android.graphics.drawable.Drawable
 import android.os.Build
 import java.io.File
 
-/** Launcher: an app's icon for the side menu. [glyph]: a one-colour shape, tinted exactly like the menu's own icons. */
+/** An app's icon for the side menu. [glyph]: a one-colour shape, tinted exactly like the menu's own icons. */
 class MenuIcon(val bitmap: Bitmap, val glyph: Boolean)
 
 /**
- * Launcher: side-menu icons for apps, made to sit with the menu's own icons: the logo alone (no tile or background),
+ * Side-menu icons for apps, made to sit with the menu's own icons: the logo alone (no tile or background),
  * transparent, trimmed and sized like a page icon. Best first:
  *  1. the adaptive icon's monochrome layer (Android 13+), one colour;
  *  2. the adaptive icon's foreground layer (the logo without its background), shown grey;

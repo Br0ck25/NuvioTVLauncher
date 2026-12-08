@@ -119,12 +119,12 @@ fun GridHomeContent(
     onFocusedRowKeyChanged: (String?) -> Unit = {},
     scrollToTopTrigger: Int = 0,
     /**
-     * Live TV fork: a fixed title for the header at the top (On Demand shows "On Demand - the
+     * A fixed title for the header at the top (On Demand shows "On Demand - the
      * playlist" there) instead of the name of the group scrolled to.
      */
     stickyTitle: String? = null
 ) {
-    // Live TV fork: where the Live TV row goes (null = hidden).
+    // Where the Live TV row goes (null = hidden).
     val liveTvRowAbove = com.nuvio.tv.livetv.home.rememberLiveTvHomeRowPosition()
     val newUpcomingRow by com.nuvio.tv.livetv.calendar.CalendarHomeFeed.newUpcomingRowFlow.collectAsState()
     // Grid's Continue Watching is a fixed size, so the other rows keep lining up with it.
@@ -587,7 +587,7 @@ fun GridHomeContent(
             }
 
             // Emit Continue Watching as a dedicated item
-            // Live TV fork: the Live TV row, above Continue watching (when set so).
+            // The Live TV row, above Continue watching (when set so).
             if (liveTvRowAbove == true) item(key = "live_tv_home_above", span = { GridItemSpan(maxLineSpan) }, contentType = "live_tv_home") {
                 com.nuvio.tv.livetv.home.LiveTvHomeRow(above = true, startPadding = 0.dp, titleStyle = MaterialTheme.typography.headlineMedium)
             }
@@ -660,7 +660,7 @@ fun GridHomeContent(
                 }
             }
 
-            // YouTube fork: videos started on the YouTube page, in their own row.
+            // Videos started on the YouTube page, in their own row.
             if (uiState.continueWatchingEnabled && uiState.youtubeContinueWatchingItems.isNotEmpty()) {
                 item(
                     key = "youtube_continue_watching",
@@ -702,11 +702,11 @@ fun GridHomeContent(
             }
 
             // Emit Upcoming section if SPLIT_UPCOMING mode has upcoming items
-            // Live TV fork: the Live TV row, below Continue watching (the default).
+            // The Live TV row, below Continue watching (the default).
             if (liveTvRowAbove == false) item(key = "live_tv_home_below", span = { GridItemSpan(maxLineSpan) }, contentType = "live_tv_home") {
                 com.nuvio.tv.livetv.home.LiveTvHomeRow(above = false, startPadding = 0.dp, titleStyle = MaterialTheme.typography.headlineMedium)
             }
-            // Live TV fork: the On Demand titles you started, in their own row.
+            // The On Demand titles you started, in their own row.
             if (uiState.onDemandContinueWatchingItems.isNotEmpty()) {
                 item(
                     key = "on_demand_continue_watching",
@@ -978,7 +978,7 @@ fun GridHomeContent(
                     }
 
                     is GridItem.InstalledAppsRow -> {
-                        // Launcher: the installed apps, placed like any other row.
+                        // The installed apps, placed like any other row.
                         com.nuvio.tv.ui.components.InstalledAppsHomeRow(startPadding = 0.dp, titleStyle = MaterialTheme.typography.headlineMedium)
                     }
                     is GridItem.CollectionFolder -> {

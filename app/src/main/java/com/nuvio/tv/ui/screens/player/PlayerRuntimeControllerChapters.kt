@@ -95,14 +95,14 @@ internal fun PlayerRuntimeController.loadExoChapters() {
     }
 }
 
-/** YouTube fork: gives the player a YouTube video's chapters, which don't come with the stream. */
+/** Gives the player a YouTube video's chapters, which don't come with the stream. */
 internal fun PlayerRuntimeController.setExternalChapters(chapters: List<PlayerChapter>) {
     val normalized = PlayerChapters.normalize(chapters)
     if (normalized.isEmpty() || _uiState.value.chapters == normalized) return
     _uiState.update { it.copy(chapters = normalized) }
 }
 
-/** YouTube fork: repeats the video that's playing instead of ending, or goes back to ending. */
+/** Repeats the video that's playing instead of ending, or goes back to ending. */
 internal fun PlayerRuntimeController.setRepeatOne(enabled: Boolean) {
     repeatOneRequested = enabled
     if (_uiState.value.repeatOne != enabled) {
@@ -115,7 +115,7 @@ internal fun PlayerRuntimeController.setRepeatOne(enabled: Boolean) {
     mpvView?.setRepeatFile(enabled)
 }
 
-/** Live TV fork: the movie/episode repeat button in the player controls. */
+/** The movie/episode repeat button in the player controls. */
 internal fun PlayerRuntimeController.toggleRepeatOne() {
     setRepeatOne(!repeatOneRequested)
 }

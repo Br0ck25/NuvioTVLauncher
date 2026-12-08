@@ -269,7 +269,7 @@ fun StreamScreen(
         if (openExternalInBrowser(playbackInfo)) {
             return
         }
-        val preference = playerPreference ?: return // Fork: media-server items follow the player setting too (External, Ask every time)
+        val preference = playerPreference ?: return // Media-server items follow the player setting too (External, Ask every time)
         if (playbackInfo.isTorrent && !p2pEnabled) {
             pendingTorrentPlaybackInfo = playbackInfo
             showP2pConsentDialog = true
@@ -302,7 +302,7 @@ fun StreamScreen(
             showP2pConsentDialog = true
             return
         }
-        val preference = playerPreference ?: return // Fork: media-server items follow the player setting too
+        val preference = playerPreference ?: return // Media-server items follow the player setting too
         if (uiState.isDirectAutoPlayFlow) {
             // Respect player preference even in direct autoplay flow
             when (preference) {

@@ -145,15 +145,15 @@ fun NuvioNavHost(
             }
         }
     }
-    // Live TV fork: "Remind me" messages, shown on top of whatever screen you're on.
+    // "Remind me" messages, shown on top of whatever screen you're on.
     com.nuvio.tv.livetv.reminders.LiveTvReminderHost(navController)
-    // Live TV fork: Nuvio account sync: starts when the app opens, and asks its one-time questions.
+    // Nuvio account sync: starts when the app opens, and asks its one-time questions.
     com.nuvio.tv.livetv.sync.CloudSyncHost()
-    // Live TV fork: "Loading channels… / Importing movies…" pill while things download.
+    // "Loading channels… / Importing movies…" pill while things download.
     com.nuvio.tv.livetv.ui.LiveTvLoadingHost(navController)
-    // Live TV fork: Sports reminders and scoring alerts, on top of whatever screen you're on.
+    // Sports reminders and scoring alerts, on top of whatever screen you're on.
     com.nuvio.tv.livetv.sports.SportsHost(navController)
-    // Live TV fork: pinned game scoreboards in the corner while something plays.
+    // Pinned game scoreboards in the corner while something plays.
     com.nuvio.tv.livetv.sports.SportsPinsHost(navController)
 }
 
@@ -202,7 +202,7 @@ private fun NavGraphBuilder.rootComposable(
     composable(route) { backStackEntry ->
         val inset = if (withInset) LocalRootContentInset.current else 0.dp
         Box(modifier = Modifier.padding(start = inset)) {
-            if (withInset) com.nuvio.tv.launcher.LauncherSectionBack(route) // Fork: Back opens the side menu
+            if (withInset) com.nuvio.tv.launcher.LauncherSectionBack(route) // Back opens the side menu
             SectionScaleHost(sectionKeyForRoute(route)) {
                 content(backStackEntry)
             }
@@ -248,10 +248,10 @@ private fun PlaybackNavHost(
     // full-screen video. Both checks are cheap and idempotent.
     val musicRouteEntry by navController.currentBackStackEntryAsState()
     val musicRoute = musicRouteEntry?.destination?.route
-    com.nuvio.tv.launcher.LauncherNavEffects(navController) // Launcher: Now playing and OneTube background audio.
+    com.nuvio.tv.launcher.LauncherNavEffects(navController) // Now playing and OneTube background audio.
     androidx.compose.runtime.LaunchedEffect(musicRoute) {
         if (musicRoute == Screen.Player.route) {
-            // Launcher: OneTube audio carried on keeps sounding until the video plays (OneTubeBackgroundPlayerHooks).
+            // OneTube audio carried on keeps sounding until the video plays (OneTubeBackgroundPlayerHooks).
             if (!com.nuvio.tv.youtube.OneTubeBackground.isCarrying) com.nuvio.tv.music.MusicPlayer.pauseForVideo()
         }
     }
@@ -379,9 +379,9 @@ private fun PlaybackNavHost(
         }
 
         rootComposable(Screen.Home.route) {
-            // Live TV fork: back from On Demand, Home starts from its own hero backdrop.
+            // Back from On Demand, Home starts from its own hero backdrop.
             com.nuvio.tv.livetv.ondemand.OnDemandBackdropGuard.restoreForHome()
-            // Live TV fork: keep Home's latest layout settings for the On Demand page.
+            // Keep Home's latest layout settings for the On Demand page.
             // Collected in the background, never read while drawing: reading it here made the
             // whole Home page rebuild on every change (scrolling, posters, trailers).
             run {
@@ -441,7 +441,7 @@ private fun PlaybackNavHost(
                 }
             }
 
-            // Live TV fork: an On Demand card resumes the provider's own copy, like Play does.
+            // An On Demand card resumes the provider's own copy, like Play does.
             val onDemandPlayScope = androidx.compose.runtime.rememberCoroutineScope()
             fun playOnDemandContinueWatching(
                 item: ContinueWatchingItem,
@@ -493,7 +493,7 @@ private fun PlaybackNavHost(
                 }
             }
 
-            // YouTube fork: a YouTube card resumes in Nuvio's player, resolving the stream first.
+            // A YouTube card resumes in Nuvio's player, resolving the stream first.
             val youtubeExtractor = androidx.compose.runtime.remember(context) {
                 runCatching {
                     dagger.hilt.android.EntryPointAccessors.fromApplication(
@@ -532,11 +532,11 @@ private fun PlaybackNavHost(
                 return true
             }
 
-            // Live TV fork: get Live TV ready in the background, so the guide is there when opened.
+            // Get Live TV ready in the background, so the guide is there when opened.
             androidx.compose.runtime.LaunchedEffect(Unit) {
                 runCatching { com.nuvio.tv.livetv.startup.LiveTvPreload.start(context) }
             }
-            // Live TV fork: what the home screen's Live TV row opens.
+            // What the home screen's Live TV row opens.
             val openLiveTv = {
                 navController.navigate(Screen.LiveTv.route) {
                     popUpTo(navController.graph.startDestinationId) { saveState = true }
@@ -606,7 +606,7 @@ private fun PlaybackNavHost(
                     }
                 },
                 onNavigateToSettings = { navController.navigate(Screen.Settings.route) { launchSingleTop = true } },
-                // Launcher: the gear panel's Library button, opened like the side menu opens it.
+                // The gear panel's Library button, opened like the side menu opens it.
                 onOpenLibrary = {
                     navController.navigate(Screen.Library.route) {
                         popUpTo(navController.graph.startDestinationId) { saveState = true }
@@ -804,7 +804,7 @@ private fun PlaybackNavHost(
                     childNav.navigateNestedDetail(itemId, itemType, addonBaseUrl)
                 },
                 onPlayClick = { videoId, contentType, contentId, title, poster, backdrop, logo, season, episode, episodeName, genres, year, runtime, contentLanguage ->
-                  // Live TV fork: Play shows every source, also for titles opened from On Demand.
+                  // Play shows every source, also for titles opened from On Demand.
                   val onDemandUid = savedState.get<String>(com.nuvio.tv.livetv.ondemand.OnDemandPlay.KEY)
                   val openStreams = {
                     navController.navigate(
@@ -1409,7 +1409,7 @@ private fun PlaybackNavHost(
                 }
             }
 
-            // YouTube fork: the YouTube page is still underneath the player, and its view model knows what plays next.
+            // The YouTube page is still underneath the player, and its view model knows what plays next.
             val playerContext = androidx.compose.ui.platform.LocalContext.current
             val youtubeEntry: androidx.navigation.NavBackStackEntry? =
                 runCatching { navController.getBackStackEntry(Screen.YouTube.route) }.getOrNull()
@@ -1455,7 +1455,7 @@ private fun PlaybackNavHost(
                     ytPlayerVm.stopChat()
                 }
             }
-            // Launcher: OneTube keeps playing as audio when you leave a video (Settings → OneTube).
+            // OneTube keeps playing as audio when you leave a video (Settings → OneTube).
             com.nuvio.tv.youtube.OneTubeBackgroundPlayerHooks(backStackEntry.arguments, upNextVideoId, upNextPlayerVm) { ytState.info }
 
             PlayerScreen(
@@ -1656,7 +1656,7 @@ private fun PlaybackNavHost(
                 },
                 onBackPress = { currentVideoId, currentSeason, currentEpisode, autoPlayEnabled, playbackCompleted ->
                     val args = backStackEntry.arguments
-                    // Live TV fork: a recording goes back to Recordings (it has no details page).
+                    // A recording goes back to Recordings (it has no details page).
                     if (com.nuvio.tv.livetv.record.RecordingResume.isRecording(args?.getString("contentType"))) {
                         navController.popBackStack()
                         return@PlayerScreen
@@ -1782,7 +1782,7 @@ private fun PlaybackNavHost(
                 },
                 onPlaybackEnded = { nextVideoId, nextSeason, nextEpisode, exitReason ->
                     val args = backStackEntry.arguments
-                    // YouTube fork: a video that ends by itself carries on with the next one, if autoplay is on.
+                    // A video that ends by itself carries on with the next one, if autoplay is on.
                     val endedYouTubeId = args?.getString("contentId")
                         ?.takeIf { com.nuvio.tv.youtube.YouTubeProgress.isYouTubeId(it) }
                         ?.removePrefix(com.nuvio.tv.youtube.YouTubeProgress.ID_PREFIX)
@@ -1808,7 +1808,7 @@ private fun PlaybackNavHost(
                         )
                         return@PlayerScreen
                     }
-                    // Live TV fork: a recording that finishes goes back to Recordings.
+                    // A recording that finishes goes back to Recordings.
                     if (com.nuvio.tv.livetv.record.RecordingResume.isRecording(args?.getString("contentType"))) {
                         navController.popBackStack()
                         return@PlayerScreen
@@ -1985,7 +1985,7 @@ private fun PlaybackNavHost(
                 androidx.hilt.navigation.compose.hiltViewModel(backStackEntry)
             SearchScreen(
                 viewModel = searchViewModel,
-                // Live TV fork: the On Demand row (your provider's own titles).
+                // The On Demand row (your provider's own titles).
                 onOpenOnDemand = { itemId, itemType, addonBaseUrl, onDemandUid ->
                     navController.navigate(Screen.Detail.createRoute(itemId, itemType, addonBaseUrl))
                     navController.currentBackStackEntry?.savedStateHandle?.set(
@@ -2159,7 +2159,7 @@ private fun PlaybackNavHost(
         }
 
         forkPageComposable(Screen.Recordings.route) {
-            // Live TV fork: recorded shows, played full screen in Live TV's own player (its seek
+            // Recorded shows, played full screen in Live TV's own player (its seek
             // bar, 30 s skips); Back comes back here.
             com.nuvio.tv.livetv.record.RecordingsScreen(
                 onPlay = { _, _, _, recordingId, fromStart ->
@@ -2176,7 +2176,7 @@ private fun PlaybackNavHost(
         }
 
         composable(Screen.YouTube.route) {
-            // YouTube fork: browse and search, played in Nuvio's own player.
+            // Browse and search, played in Nuvio's own player.
             SectionScaleHost(sectionKeyForRoute(Screen.YouTube.route)) {
                 com.nuvio.tv.youtube.YouTubeScreen(
                     onOpenSettings = {
@@ -2191,14 +2191,14 @@ private fun PlaybackNavHost(
         }
 
         composable(Screen.Music.route) {
-            // Music fork: YouTube Music browsing and the audio-first player. The host rail is
+            // YouTube Music browsing and the audio-first player. The host rail is
             // hidden behind Music's own rail, and Left opens Nuvio's menu over it.
             SectionScaleHost(sectionKeyForRoute(Screen.Music.route)) {
                 com.nuvio.tv.music.MusicScreen()
             }
         }
 
-        // Launcher: every app installed on the TV.
+        // Every app installed on the TV.
         rootComposable(Screen.Apps.route) {
             com.nuvio.tv.ui.screens.apps.AppsScreen()
         }
@@ -2248,7 +2248,7 @@ private fun PlaybackNavHost(
         }
 
         forkPageComposable(Screen.Calendar.route) {
-            // Live TV fork: when your shows' new episodes and your movies come out.
+            // When your shows' new episodes and your movies come out.
             com.nuvio.tv.livetv.calendar.CalendarScreen(
                 onOpenDetail = { id, type, addonBaseUrl, season, episode ->
                     navController.navigate(
@@ -2320,7 +2320,7 @@ private fun PlaybackNavHost(
                     sportsShown = false
                 }
             }
-            // Live TV fork: the Sports page (scores, schedules, which of your channels show each game).
+            // The Sports page (scores, schedules, which of your channels show each game).
             if (sportsShown) com.nuvio.tv.livetv.sports.SportsScreen(
                 onOpenLive = { com.nuvio.tv.livetv.sports.openLiveTvFullscreen(navController) },
                 onOpenMultiview = { channelKey ->
@@ -2347,7 +2347,7 @@ private fun PlaybackNavHost(
         }
 
         forkPageComposable(Screen.OnDemand.route) {
-            // Live TV fork: On Demand in Nuvio's own home layout (Classic, Grid or Modern, as set
+            // On Demand in Nuvio's own home layout (Classic, Grid or Modern, as set
             // for Home), with every layout option taken from Home itself.
             // Home's settings, read safely: Home may not be in the history (it's removed when the
             // side menu switches pages and a profile picker is the start), and a removed Home
@@ -2442,7 +2442,7 @@ private fun PlaybackNavHost(
         }
 
         composable(Screen.LiveTvPlayer.route) {
-            // Live TV fork: full screen now happens inside the guide (one video view that just
+            // Full screen now happens inside the guide (one video view that just
             // grows), so this route hands over to the guide in full screen.
             androidx.compose.runtime.LaunchedEffect(Unit) {
                 com.nuvio.tv.livetv.ui.LiveTvFullscreen.request()

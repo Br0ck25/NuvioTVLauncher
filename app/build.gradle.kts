@@ -180,7 +180,7 @@ gradle.taskGraph.whenReady {
     val buildingRelease = allTasks.any { task ->
         task.name.startsWith("assemble") && task.name.contains("Release", ignoreCase = true)
     }
-    // Fork: our CI does not hold every Nuvio One key (Trakt secret, Premiumize, ...), so it sets
+    // Our CI does not hold every Nuvio One key (Trakt secret, Premiumize, ...), so it sets
     // ALLOW_MISSING_RELEASE_KEYS=true and the missing ones are only listed.
     if (buildingRelease && !truthy(env("ALLOW_MISSING_RELEASE_KEYS"))) {
         val missing = missingReleaseKeys()
@@ -446,7 +446,7 @@ android {
             isEnable = !buildingAppBundle &&
                 (!isTestBuild || testAbiSplitsEnabled)
             reset()
-            // Live TV fork: TV boxes are all ARM. The x86 copies (for PC emulators) only made
+            // TV boxes are all ARM. The x86 copies (for PC emulators) only made
             // the all-in-one APK, the one most people install, far bigger.
             if (isTestBuild && testAbiSplitsEnabled && requestedTestAbi != null) {
                 require(requestedTestAbi in setOf("armeabi-v7a", "arm64-v8a", "x86_64")) {
@@ -523,7 +523,7 @@ android {
 // Live TV fork versioning. Each build's versionCode is Nuvio's code x 100 plus a fork build
 // number, so fork updates released between Nuvio versions install as normal upgrades.
 // The release workflow passes -PlivetvBuildNumber and -PlivetvVersionName.
-// Live TV fork: Google Drive sync (OAuth client of type "TVs and Limited Input devices").
+// Google Drive sync (OAuth client of type "TVs and Limited Input devices").
 android.defaultConfig.buildConfigField(
     "String", "GOOGLE_DRIVE_CLIENT_ID", "\"${localProperties.getProperty("GOOGLE_DRIVE_CLIENT_ID", "")}\""
 )
@@ -585,7 +585,7 @@ androidComponents {
         val debugAppId = (findProperty("livetvDebugAppId") as String?)?.takeIf { it.isNotBlank() } ?: "com.nuvio.livetv"
         variant.applicationId.set(if (isPlaystore) "com.nuvio.appdebug" else debugAppId)
     }
-    // Live TV fork: release builds get their own app ID too, so they install next to official
+    // Release builds get their own app ID too, so they install next to official
     // Nuvio and update the fork's earlier builds in place.
     onVariants(selector().withBuildType("release")) { variant ->
         val isPlaystore = variant.productFlavors.any { it.second == "playstore" }

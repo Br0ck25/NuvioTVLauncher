@@ -420,7 +420,7 @@ fun CalendarScreen(
             }
             // ---------------------------------------------------------------- where you are: tabs, view, refresh
             Row(
-                Modifier.then(if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.horizontalScroll(rememberScrollState()) else Modifier).padding(start = com.nuvio.tv.mobile.mobileDp(56.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(32.dp, 12.dp), bottom = 2.dp), // Fork: the phone's tab row scrolls sideways
+                Modifier.then(if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.horizontalScroll(rememberScrollState()) else Modifier).padding(start = com.nuvio.tv.mobile.mobileDp(56.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(32.dp, 12.dp), bottom = 2.dp), // The phone's tab row scrolls sideways
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
@@ -459,7 +459,7 @@ fun CalendarScreen(
             // ---------------------------------------------------------------- what you see: filters (quieter)
             if (tab == CalTab.UPCOMING || tab == CalTab.RECENT || tab == CalTab.AIRING) {
                 Row(
-                    Modifier.then(if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.horizontalScroll(rememberScrollState()) else Modifier).padding(start = com.nuvio.tv.mobile.mobileDp(64.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(32.dp, 12.dp), bottom = 8.dp), // Fork: the phone's filter row scrolls sideways
+                    Modifier.then(if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.horizontalScroll(rememberScrollState()) else Modifier).padding(start = com.nuvio.tv.mobile.mobileDp(64.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(32.dp, 12.dp), bottom = 8.dp), // The phone's filter row scrolls sideways
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
@@ -772,7 +772,7 @@ private fun HeroBackdrop(e: CalendarEntry?) {
         e.spoiler -> e.background
         else -> e.background ?: e.episodeImage
     }
-    val phone = com.nuvio.tv.mobile.rememberIsMobileView() // Fork: full-width, dimmed picture that fades out before the tabs
+    val phone = com.nuvio.tv.mobile.rememberIsMobileView() // Full-width, dimmed picture that fades out before the tabs
     Box(Modifier.fillMaxWidth().height(if (phone) (HERO_H + 20).dp else (HERO_H + 120).dp)) {
         Box(
             Modifier
@@ -821,7 +821,7 @@ private fun Hero(
     use24h: Boolean,
     loading: Boolean
 ) {
-    val ph = com.nuvio.tv.mobile.rememberIsMobileView() // Fork: centred hero on a phone
+    val ph = com.nuvio.tv.mobile.rememberIsMobileView() // Centred hero on a phone
     val phCenter = if (ph) Alignment.CenterHorizontally else Alignment.Start
     val phText = if (ph) androidx.compose.ui.text.style.TextAlign.Center else null
     val phWide = if (ph) Modifier.fillMaxWidth() else Modifier.width(560.dp)
@@ -1765,7 +1765,7 @@ private fun PosterGrid(
     }
     LazyVerticalGrid(
         state = gridState,
-        columns = GridCells.Fixed(if (com.nuvio.tv.mobile.rememberIsMobileView()) 3 else 7), // Fork: 3 posters across on a phone
+        columns = GridCells.Fixed(if (com.nuvio.tv.mobile.rememberIsMobileView()) 3 else 7), // 3 posters across on a phone
         contentPadding = PaddingValues(start = com.nuvio.tv.mobile.mobileDp(64.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(40.dp, 12.dp), top = 6.dp, bottom = 60.dp),
         horizontalArrangement = Arrangement.spacedBy(14.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
@@ -1811,7 +1811,7 @@ private fun FollowingGrid(
     }
     LazyVerticalGrid(
         state = gridState,
-        columns = GridCells.Fixed(if (com.nuvio.tv.mobile.rememberIsMobileView()) 3 else 7), // Fork: 3 posters across on a phone
+        columns = GridCells.Fixed(if (com.nuvio.tv.mobile.rememberIsMobileView()) 3 else 7), // 3 posters across on a phone
         contentPadding = PaddingValues(start = com.nuvio.tv.mobile.mobileDp(64.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(40.dp, 12.dp), top = 6.dp, bottom = 60.dp),
         horizontalArrangement = Arrangement.spacedBy(14.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)

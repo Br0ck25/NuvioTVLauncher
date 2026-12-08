@@ -31,7 +31,7 @@ internal interface WatchedGameAlertsEntryPoint {
 }
 
 /**
- * Launcher: no scoring alert for the game you're watching on Live TV, and none on Home while its sports card shows
+ * No scoring alert for the game you're watching on Live TV, and none on Home while its sports card shows
  * (the card shows the goal itself, HomeSportsTicker). Its feed runs behind, so the alert would tell
  * the score before you see it. Sports' alerts go through SportsLive.alerts; one for the game on the channel playing
  * (SportsLive.cardByChannel) is cleared before it shows. Alerts for other games still show. Switch: Sports settings →

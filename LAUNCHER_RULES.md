@@ -13,8 +13,8 @@ only got small recorded hooks, and every Nuvio One release was merged in. Since 
 - **Taking a fix from Nuvio One:** read the change in their repository (`zoga2o3-ops/Nuvio-One`), copy or adapt
   it by hand, and name the tag it came from in the commit message ("From Nuvio One 1.2.0-beta.6: ...").
   Don't merge their tags or branches: their history no longer fits ours.
-- `Fork:` and `Launcher:` comments marked edits to Nuvio One's files. New code doesn't need them, and the
-  clean-up removes the old ones as it goes through each file.
+- Don't mark comments with `Fork:` or `Launcher:`. They marked edits to Nuvio One's files before the fork and are
+  gone from the code.
 
 ## 1. Where new code goes
 

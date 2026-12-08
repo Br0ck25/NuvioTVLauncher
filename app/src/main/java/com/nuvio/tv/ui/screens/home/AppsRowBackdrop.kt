@@ -39,7 +39,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /**
- * Launcher: while an app on the Home Apps row has the highlight, Home's background changes: a soft glow in the theme's
+ * While an app on the Home Apps row has the highlight, Home's background changes: a soft glow in the theme's
  * colours (the default), the app's own artwork blurred and dimmed, or the user's wallpaper. It fades away again
  * when the highlight leaves the row.
  * Fork file. The two Apps-row tiles call [reportAppsRowFocus]; HomeScreen makes one call to [AppsRowBackdrop],

@@ -1216,12 +1216,12 @@ fun MetaDetailsScreen(
                     .fillMaxSize()
                     .focusRequester(trailerControllerFocusRequester)
                     .focusable()
-                    .mobileTap(onClick = { restorePlayFocusAfterTrailerBackToken += 1; isTrailerPaused = false; viewModel.onEvent(MetaDetailsEvent.OnTrailerBackPress) }) // Fork: tap closes the trailer in the mobile view
+                    .mobileTap(onClick = { restorePlayFocusAfterTrailerBackToken += 1; isTrailerPaused = false; viewModel.onEvent(MetaDetailsEvent.OnTrailerBackPress) }) // Tap closes the trailer in the mobile view
                     .semantics { contentDescription = trailerControlsDescription }
             )
         }
 
-        // Fork: the hero trailer has no controls surface; in the mobile view a tap anywhere closes it.
+        // The hero trailer has no controls surface; in the mobile view a tap anywhere closes it.
         if (uiState.isTrailerPlaying && !uiState.showTrailerControls && com.nuvio.tv.mobile.rememberIsMobileView()) {
             Box(
                 Modifier
@@ -1230,7 +1230,7 @@ fun MetaDetailsScreen(
             )
         }
 
-        com.nuvio.tv.mobile.MobileBackArrow(onBackPress, Modifier.align(Alignment.TopStart)) // Fork: back arrow on the phone
+        com.nuvio.tv.mobile.MobileBackArrow(onBackPress, Modifier.align(Alignment.TopStart)) // Back arrow on the phone
 
         TrailerSeekOverlayHost(
             visible = uiState.isTrailerPlaying && uiState.showTrailerControls && trailerSeekOverlayVisible,
@@ -3573,7 +3573,7 @@ private fun PeopleSectionTabs(
         }
 
         Row(
-            modifier = Modifier.mobileScrollX(), // Fork: scrolls sideways in the mobile view
+            modifier = Modifier.mobileScrollX(), // Scrolls sideways in the mobile view
             verticalAlignment = Alignment.CenterVertically,
         ) {
             renderTabs(tabs)
@@ -3604,7 +3604,7 @@ private fun PeopleSectionTabButton(
     Card(
         onClick = onFocused,
         modifier = Modifier
-            .mobileTap(onFocused) // Fork: a finger tap on a tab
+            .mobileTap(onFocused) // A finger tap on a tab
             .focusRequester(focusRequester)
             .focusProperties {
                 this.canFocus = canFocus

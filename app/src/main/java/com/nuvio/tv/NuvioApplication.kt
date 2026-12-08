@@ -106,7 +106,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         Thread { com.nuvio.tv.core.player.PlaybackDeviceSupport.warm() }.start()
         super.onCreate()
         com.nuvio.tv.core.launcher.StartupTiming.mark(this, "dependency graph ready (super.onCreate)")
-        // Live TV fork: why the last app process ended, and memory pressure, for the debug report.
+        // Why the last app process ended, and memory pressure, for the debug report.
         com.nuvio.tv.livetv.record.LiveTvProcessReport.start(this)
         com.nuvio.tv.core.diagnostics.CrashCapture.install(this)
         // OneTube's engine connections leave from this device's address, not the VPN tunnel (see VpnBypassSockets).
@@ -114,7 +114,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
             com.nuvio.vpn.android.VpnBypassSockets.factory(javax.net.SocketFactory.getDefault())
         )
         PluginRuntimeHooks.onApplicationCreate(this)
-        // Live TV fork: VPN progress lines go into the start-up report.
+        // VPN progress lines go into the start-up report.
         com.nuvio.vpn.android.VpnPlaybackProtection.diagnostics =
             java.util.function.Consumer { line -> com.nuvio.tv.livetv.model.LiveTvLoadReport.add(line) }
         // ...and whether it's on and which profile (at start and whenever it changes).
@@ -141,10 +141,10 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
             runCatching { simklAnimeIdPreferenceHolder.get() }
             runCatching { androidTvChannelSyncService.get().start() }
             runCatching { serverUserStateProjection.get().start() }
-            // Launcher: keeps this app's own accessibility service switched on once the phone setup has
+            // Keeps this app's own accessibility service switched on once the phone setup has
             // granted the permission. Reads system settings, so it runs off the main thread.
             runCatching { com.nuvio.tv.core.launcher.AccessibilityWatchdog.start(this) }
-            runCatching { com.nuvio.tv.core.launcher.LauncherIdleCompile.arm(this) } // Launcher: speed-up compile at standby
+            runCatching { com.nuvio.tv.core.launcher.LauncherIdleCompile.arm(this) } // Speed-up compile at standby
         }
     }
 
@@ -238,7 +238,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
                     .maxSizeBytes(200L * 1024 * 1024)
                     .build()
             }
-            .let { com.nuvio.tv.core.launcher.LauncherImageLimits.capToScreen(it, this) } // Launcher: no decode larger than the screen
+            .let { com.nuvio.tv.core.launcher.LauncherImageLimits.capToScreen(it, this) } // No decode larger than the screen
             .crossfade(false)
             .precision(coil3.size.Precision.INEXACT)
             .allowHardware(false)

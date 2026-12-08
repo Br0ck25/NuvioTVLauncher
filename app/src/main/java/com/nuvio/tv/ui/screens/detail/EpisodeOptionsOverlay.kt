@@ -127,7 +127,7 @@ internal fun EpisodeOptionsOverlay(
     showWatchedActions: Boolean = true,
     isCurrentlyPlaying: Boolean = false,
     onNavigateEpisode: ((Int) -> Unit)? = null,
-    /** Live TV fork: more lines after Play (Record on your channel, Live TV options). */
+    /** More lines after Play (Record on your channel, Live TV options). */
     extraActions: List<Pair<String, () -> Unit>> = emptyList(),
     ratingMedia: TrackingMediaReference? = null
 ) {
