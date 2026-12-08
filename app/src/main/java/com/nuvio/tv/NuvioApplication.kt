@@ -94,6 +94,10 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
     override fun onCreate() {
         // Before super.onCreate(): Hilt creates injected services there, and the budget is read once.
         com.nuvio.tv.core.launcher.StartupTiming.mark(this, "Application.onCreate start")
+        // Debug builds log disk and network use on the main thread (logcat tag StrictMode); see docs/CLEANUP_PLAN.md Step 3.
+        if (BuildConfig.DEBUG) {
+            StrictMode.setThreadPolicy(StrictMode.ThreadPolicy.Builder().detectDiskReads().detectDiskWrites().detectNetwork().penaltyLog().build())
+        }
         MemoryBudget.init(this)
         com.nuvio.tv.data.local.BadStreamLinks.init(this)
         com.nuvio.tv.core.player.StreamThroughputStore.init(this)

@@ -78,12 +78,13 @@ Record before Step 4 starts. Every later change is compared against these number
 - [ ] APK size per ABI (`scripts/check-apk-size.sh`).
 - [ ] Build times: clean `assembleFullDebug`, and incremental after a one-line change, with the machine's core count.
 - [ ] Cold start to first Home frame (`scripts/perf_baseline.sh`, `StartupTiming` lines), median of 5.
-- [ ] Home scroll and Live TV guide scroll: dropped frames (`ci/benchmarks`).
+- [ ] Home scroll and Live TV guide scroll: dropped frames (`NuvioFrameMetricsBenchmark` in `:baselineprofile`, run by `scripts/perf_baseline.sh`).
 - [ ] Memory after 5 minutes on Home, and after opening the guide and a player.
 - [ ] Screenshot set on a 1080p Android TV emulator: Home (Modern, Classic, Grid), Apps page, top-bar panels,
       side menu, Settings → Launcher, Button Mapper, setup wizard, Live TV guide, Live TV player, details page,
       stream list, player controls, Music, OneTube, phone layout.
 - [ ] Turn on StrictMode in debug builds (disk and network on the main thread), and list what it reports under "Found along the way".
+      On since this commit (`NuvioApplication.onCreate`, logcat tag `StrictMode`); the report still needs a device run.
 
 | Measure | Baseline | Now |
 |---|---|---|
