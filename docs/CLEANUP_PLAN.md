@@ -285,9 +285,12 @@ that made unused, build, test, tick.
       Nuvio One's Discover screen), and a `MainActivity` local that read the media group and was never used. 2 unused
       values in `NuvioNavHost` the YouTube view model replaced. Left: the sync-code screens (see below).
 - [x] `domain` (4k, 65): an optimistic Continue Watching flow that is emitted but never observed, none at the merge
-      either (its repository method, implementation and emit), 1 redundant elvis. The plugin binge group's ignored
+      either (its repository method, implementation and three emits), 1 redundant elvis. The plugin binge group's ignored
       `url` stays: tests pass it to show a server change keeps the group.
-- [ ] `core/di`, `core/network`, `core/image`, `core/diagnostics`, `core/util` and the other small `core/*` packages (6k, 70)
+- [x] `core/di`, `core/network`, `core/image`, `core/diagnostics`, `core/util` and the other small `core/*` packages (6k, 70):
+      1 file (`TrailerPlaybackMode`, with the flavour policy value the in-app and external trailer switches
+      replaced), an import result type and a "previous" on the Now playing card (it has only Next), none used at the
+      merge either, 2 parameters never read, 4 redundant `!!`.
 - [ ] Root files: `MainActivity.kt`, `NuvioApplication.kt`, `ModernSidebarBlurPanel.kt` (4k, 5)
 - [ ] Launcher layer: `core/launcher`, `core/apps`, `core/notification`, `launcher`, `ui/screens/apps`, `ui/screens/setup`, `mobile` (10k, 76)
 - [ ] `app/src/full`, `app/src/playstore` (8k)
@@ -569,7 +572,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | `domain` pass | this commit |
+| 2026-12-08 | 4 | small `core/*` packages pass | this commit |
+| 2026-12-08 | 4 | `domain` pass | 7d2b475 |
 | 2026-12-08 | 4 | `ui/navigation`, `theme`, `util`, `scale`, `membership`, `ui/screens/cast`, `ambient` pass | 241daec |
 | 2026-12-08 | 4 | `livetv/sync`, `thumbs`, `lists`, `stalker`, `nuvio/stalker` and small `livetv/*` pass | a29343c |
 | 2026-12-08 | 4 | `core/tmdb`, `ui/screens/tmdb`, `core/trakt`, `core/tracking` pass | aa8c609 |

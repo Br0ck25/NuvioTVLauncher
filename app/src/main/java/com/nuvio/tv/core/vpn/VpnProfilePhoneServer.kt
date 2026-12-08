@@ -147,7 +147,7 @@ object VpnProfilePhoneServer {
                 }
                 when {
                     method == "GET" && path == token ->
-                        send("200 OK", "text/html; charset=utf-8", page(token, texts, accent).toByteArray(Charsets.UTF_8))
+                        send("200 OK", "text/html; charset=utf-8", page(texts, accent).toByteArray(Charsets.UTF_8))
                     method == "POST" && path == "$token/profile" -> {
                         if (length !in 1..1024 * 1024) {
                             send("413 Payload Too Large", "application/json", json(false, texts.tooLarge))
@@ -204,7 +204,7 @@ object VpnProfilePhoneServer {
 
     private fun esc(s: String) = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;")
 
-    private fun page(token: String, texts: Texts, accent: String): String = """<!doctype html>
+    private fun page(texts: Texts, accent: String): String = """<!doctype html>
 <html lang="${esc(texts.languageTag)}" dir="${if (texts.isRtl) "rtl" else "ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(texts.title)}</title>
 <style>

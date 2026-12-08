@@ -289,10 +289,6 @@ object NowPlaying {
         if (inAppShown) com.nuvio.tv.music.MusicPlayer.next() else shown?.transportControls?.skipToNext()
     }
 
-    fun skipPrevious() {
-        if (inAppShown) com.nuvio.tv.music.MusicPlayer.previous() else shown?.transportControls?.skipToPrevious()
-    }
-
     /**
      * Opens the app that is playing, on its own player screen when it offers one (the session's activity), the way
      * the stock home's card does. Falls back to [fallback] for any other package (a pinned app, say).
