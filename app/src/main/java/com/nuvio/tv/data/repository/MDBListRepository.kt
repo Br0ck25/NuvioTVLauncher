@@ -63,7 +63,6 @@ class MDBListRepository internal constructor(
                 links = emptyList()
             ),
             fallbackItemId = itemId,
-            fallbackItemType = itemType,
             mediaType = mediaType
         ) ?: return null
 
@@ -83,7 +82,7 @@ class MDBListRepository internal constructor(
         if (!settings.hasEnabledProviders()) return null
 
         val mediaType = normalizeMediaType(meta.apiType.ifBlank { fallbackItemType })
-        val ref = resolveMediaRef(meta, fallbackItemId, fallbackItemType, mediaType) ?: return null
+        val ref = resolveMediaRef(meta, fallbackItemId, mediaType) ?: return null
 
         val ratings = ratingsLoader.getRatings(ref.provider, ref.mediaType, ref.id, credential)?.let { allRatings ->
             MDBListRatings(
@@ -109,7 +108,6 @@ class MDBListRepository internal constructor(
     private suspend fun resolveMediaRef(
         meta: Meta,
         fallbackItemId: String,
-        fallbackItemType: String,
         mediaType: String
     ): MediaRef? {
         // 1. Try IMDB ID first (most reliable).

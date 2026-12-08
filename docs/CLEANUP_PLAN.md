@@ -206,7 +206,11 @@ that made unused, build, test, tick.
       check On Demand does itself, a request wrapper), 2 settings fields nothing saves, reads or shows
       (`recordingKeepDays`, `simpleLiveTv`), `fromMs`/`toMs` on `putChannelRange` (it replaces per show),
       2 unused values, 5 redundant null checks.
-- [ ] `data/repository`, `data/remote`, `data/mapper` (20k, 91)
+- [x] `data/repository`, `data/remote`, `data/mapper` (20k, 91): 2 functions nothing calls (an episode-progress
+      "loaded" flow, a string helper), 4 parameters (`fallbackItemType`, `contentType`, `episode` and
+      `originalTitleValue`, each ignored), 1 unused value, a Trakt history branch that can't run and 5 more
+      always-true conditions or safe calls. R8's list had nothing else unused. Warnings in Moshi's generated
+      adapters are left. Left: two data paths with nothing on the other end (see below).
 - [ ] `livetv/ondemand` (12k, 41)
 - [ ] `data/local` (11k, 44)
 - [ ] `core/player` (10k, 43)
@@ -420,6 +424,11 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       screen pass it down) and has a 140 ms focus debounce for it, but never calls it, so focusing a card there
       may never ask for a preview. Modern Home asks on its own. Wire it to card focus, or remove both.
 
+- [ ] Two data paths with nothing on the other end: `WatchProgressRepository.observeOptimisticContinueWatchingUpdates`
+      (three places emit a just-watched item so Continue Watching can update at once, and nothing collects it),
+      and the library logo backfill (`LibraryRepositoryImpl.hydrateLibraryLogos`, its `hydratedLogoIds` and
+      `LibraryPreferences.updateLogo`), which nothing calls. Neither had a caller at the merge either. Wire them up, or remove them.
+
 - [ ] `core/curio`: `CurioStore.markPrompted`, `isPromptDue`, `react`'s `promptKey` and the stored `prompted`
       list have no caller (the deleted "How was it?" card never called them either). The list is saved and
       synced, so remove it with care.
@@ -442,7 +451,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | `livetv/data` and `livetv/model` pass | this commit |
+| 2026-12-08 | 4 | `data/repository`, `data/remote`, `data/mapper` pass | this commit |
+| 2026-12-08 | 4 | `livetv/data` and `livetv/model` pass | `b617cc5` |
 | 2026-12-08 | 4 | `ui/components` pass | `24c42f1` |
 | 2026-12-08 | 4 | `ui/screens/detail` pass | `0a692bd` |
 | 2026-12-08 | 4 | Two Sports bugs recorded | `b5e48ca` |

@@ -207,7 +207,6 @@ private fun TraktMovieDto.toMetaPreview(
         languagesList = languages,
         countryValue = country,
         statusValue = status,
-        originalTitleValue = originalTitle,
         imagesValue = images,
         defaultType = defaultType,
         rawType = rawType
@@ -231,7 +230,6 @@ private fun TraktShowDto.toMetaPreview(
         languagesList = languages,
         countryValue = country,
         statusValue = status,
-        originalTitleValue = originalTitle,
         imagesValue = images,
         defaultType = defaultType,
         rawType = rawType
@@ -251,7 +249,6 @@ private fun toMetaPreviewInternal(
     languagesList: List<String>?,
     countryValue: String?,
     statusValue: String?,
-    originalTitleValue: String?,
     imagesValue: TraktImagesDto?,
     defaultType: ContentType,
     rawType: String

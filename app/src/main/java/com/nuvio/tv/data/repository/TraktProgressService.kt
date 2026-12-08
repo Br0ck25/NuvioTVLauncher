@@ -562,7 +562,7 @@ class TraktProgressService @Inject constructor(
                         val siblings = currentSiblings[seed.contentId]
                         val isAmbiguous = siblings != null && "__ambiguous__" in siblings
                         if (isAmbiguous) {
-                            val tmdbSibling = siblings?.firstOrNull { it.startsWith("tmdb:") }
+                            val tmdbSibling = siblings.firstOrNull { it.startsWith("tmdb:") }
                             if (tmdbSibling != null) seed.copy(contentId = tmdbSibling) else seed
                         } else seed
                     } else seed
@@ -622,13 +622,6 @@ class TraktProgressService @Inject constructor(
                     ensureEpisodeProgressSnapshot(contentId = cacheKey, forceRefresh = false)
                 }
             }
-            .distinctUntilChanged()
-    }
-
-    fun observeEpisodeProgressLoaded(contentId: String): Flow<Boolean> {
-        val cacheKey = canonicalLookupKey(contentId)
-        return episodeProgressState
-            .map { state -> state[cacheKey]?.hasCompletedSnapshot == true }
             .distinctUntilChanged()
     }
 
@@ -959,7 +952,7 @@ class TraktProgressService @Inject constructor(
         // If Trakt didn't delete anything for a series episode, retry with remapped
         // numbering (anime where addon S3E12 maps to a different Trakt numbering).
         val responseBody = response?.body()
-        if (likelySeries && season != null && episode != null &&
+        if (likelySeries &&
             (responseBody?.deleted?.episodes ?: 0) == 0
         ) {
             val remapped = traktEpisodeMappingService.resolveEpisodeMapping(
@@ -999,20 +992,16 @@ class TraktProgressService @Inject constructor(
             // invalidating the entire series cache (which causes all episodes to
             // briefly appear unwatched until the next Trakt fetch completes).
             val cacheKey = canonicalLookupKey(contentId.trim())
-            if (season != null && episode != null) {
-                episodeProgressState.update { current ->
-                    val entry = current[cacheKey] ?: return@update current
-                    val updatedProgress = entry.progress.toMutableMap().apply {
-                        remove(season to episode)
-                    }
-                    current + (cacheKey to entry.copy(progress = updatedProgress))
+            episodeProgressState.update { current ->
+                val entry = current[cacheKey] ?: return@update current
+                val updatedProgress = entry.progress.toMutableMap().apply {
+                    remove(season to episode)
                 }
-                // Also update watchedShowEpisodesMap so badge pipeline sees the
-                // change immediately without waiting for a full Trakt re-fetch.
-                optimisticallyRemoveWatchedEpisode(contentId.trim(), season, episode)
-            } else {
-                invalidateEpisodeProgressCache(contentId)
+                current + (cacheKey to entry.copy(progress = updatedProgress))
             }
+            // Also update watchedShowEpisodesMap so badge pipeline sees the
+            // change immediately without waiting for a full Trakt re-fetch.
+            optimisticallyRemoveWatchedEpisode(contentId.trim(), season, episode)
         }
         refreshNow()
     }
@@ -2356,7 +2345,6 @@ class TraktProgressService @Inject constructor(
 
     internal suspend fun remapEpisodeSeedToAddon(
         contentId: String,
-        contentType: String,
         season: Int,
         episode: Int,
         episodeTitle: String?

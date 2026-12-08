@@ -109,13 +109,12 @@ class SimklIdResolver @Inject constructor(
     }
 
     /**
-     * Given an IMDB ID and a TVDB-style season+episode, resolve the anime-specific IDs
+     * Given an IMDB ID and a TVDB-style season, resolve the anime-specific IDs
      * (MAL, AniList, Kitsu) for the correct season entry.
      */
     suspend fun resolveIdsForImdbEpisode(
         imdbId: String,
-        season: Int,
-        episode: Int
+        season: Int
     ): ResolvedIds? {
         val base = resolveIds("imdb", imdbId) ?: return null
         if (base.type != "anime") return base
