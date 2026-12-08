@@ -257,14 +257,10 @@ public final class VpnPlaybackProtection {
         networkRecovery.incrementAndGet();
         for (Runnable listener : recoveryListeners) main.post(() -> { if (recoveryListeners.contains(listener)) listener.run(); });
     }
-    private static volatile boolean playbackActive;
-    /** The host says whether video is playing. The VPN only checks a quiet connection for a stall while something plays. */
     /** Where a request to [uri] goes under [mode] right now: direct, through the tunnel, or blocked. */
     public static StreamRoutePolicy.Route playbackRoute(URI uri, ProtectionMode mode) {
         return StreamRoutePolicy.decide(uri, mode, isOn());
     }
-    public static void setPlaybackActive(boolean active) { playbackActive = active; }
-    static boolean playbackActive() { return playbackActive; }
 
     /** Network-worker boundary, including preload and range requests. */
     public static void beforeRequest(String source) throws IOException {

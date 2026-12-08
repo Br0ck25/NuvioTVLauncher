@@ -313,7 +313,10 @@ that made unused, build, test, tick.
       `androidTest` folders (53 tests, 21k lines, plus 256k lines of test scripts), which no module could compile.
       Reach was checked per file by the names each one mentions, so files the app reaches stay whole (the service
       manager ties most of the engine together); `j2v8` stays whole because its native library calls back into it.
-- [ ] `vpn-core`, `vpn-android`, `ffmpeg-decoder-downmix`, `baselineprofile` (10k)
+- [x] `vpn-core`, `vpn-android`, `ffmpeg-decoder-downmix`, `baselineprofile` (10k): a "video is playing" flag the
+      VPN kept for a stall check that no longer exists (its setter, `VpnPlaybackSignal`, went with the unreferenced
+      files above). Two `VpnStalkerRoutingTest` tests failed before this pass because they saved a mode with no
+      profile, which the VPN now counts as off; they now save one. Left: VPN recovery and the home bypass (see below).
 - [ ] Resources: drawables, layouts, raw files and strings no longer referenced after the packages above
 
 ## Step 5: Backend
@@ -549,6 +552,14 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       `generateSyncCode`, `getSyncCode` and `claimSyncCode`) are complete, and `Screen` declares their routes, but no
       route is registered and nothing opens them (nor at the merge). Wire them into Account, or remove them.
 
+- [ ] VPN recovery: `MultiviewPlaybackSession` and `SportsProbeHost` listen for `VpnPlaybackProtection`'s
+      connection-recovered events, but nothing calls `connectionRecovered()` (nor at the merge), so they never fire.
+      Call it where the tunnel carries traffic again, or remove the listeners.
+
+- [ ] VPN home bypass: `NetworkFolderStore` saves the recordings folder's host with `VpnHomeBypass.set` so the
+      Full app VPN reaches it directly, but nothing reads `VpnHomeBypass.hosts` (its own comment says the routing
+      is not wired yet). Exclude those hosts from the Full app tunnel, or remove both.
+
 - [ ] Folder scroll-to-top: `FolderDetailScreen` scrolls to the top when `FolderDetailViewModel.scrollToTopTrigger`
       changes, but nothing calls `scrollToTop()` (nor at the merge). Wire it (for example to Back), or remove both.
 
@@ -590,7 +601,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | `mediaservicecore` pass | this commit |
+| 2026-12-08 | 4 | VPN, ffmpeg and baseline profile modules pass | this commit |
+| 2026-12-08 | 4 | `mediaservicecore` pass | 73eaf6d |
 | 2026-12-08 | 4 | Flavour sources pass | ea7b5f4 |
 | 2026-12-08 | 4 | Launcher layer pass | 098fb65 |
 | 2026-12-08 | 4 | Root files pass | d4d55dc |
