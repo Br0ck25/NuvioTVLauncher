@@ -9,7 +9,6 @@ import io.mockk.coEvery
 import io.mockk.mockk
 import java.io.File
 import java.util.UUID
-import kotlin.coroutines.intrinsics.suspendCoroutineUninterceptedOrReturn
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.*
@@ -50,9 +49,8 @@ class LiveTvPlaylistStreamingTest {
         return LiveTvRepository(RuntimeEnvironment.getApplication(), prefs, mockk(relaxed = true), mockk(relaxed = true))
     }
 
-    private suspend fun build(repo: LiveTvRepository): Unit = suspendCoroutineUninterceptedOrReturn { continuation ->
-        LiveTvRepository::class.java.declaredMethods.single { it.name == "buildChannels" }.apply { isAccessible = true }
-            .invoke(repo, "fixture", continuation)
+    private suspend fun build(repo: LiveTvRepository) {
+        repo.buildChannels("fixture")
     }
 
     private fun markedPlaylist(live: Int = 50, vod: Int = 50): String = buildString {

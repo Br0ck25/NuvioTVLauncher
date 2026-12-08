@@ -2,6 +2,7 @@ package com.nuvio.tv.livetv.ui
 
 import com.nuvio.tv.livetv.data.LiveTvPreferences
 import com.nuvio.tv.livetv.data.LiveTvRepository
+import com.nuvio.tv.livetv.data.providerGuideCoverage
 import com.nuvio.tv.livetv.model.GuideChannelFilters
 import com.nuvio.tv.livetv.model.GuideChannelLanguages
 import com.nuvio.tv.livetv.model.GuideListings

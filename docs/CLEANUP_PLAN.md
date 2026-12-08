@@ -375,7 +375,12 @@ Fix what the profiler and StrictMode show first. Then make the structure easier 
       `PlayerProgressControls`, `PlayerIndicators` and `PlayerDialogs`. 2,464 lines are left, almost all the one
       `PlayerScreen` composable (2,324), whose state its overlays and key handling share; like the guide, that
       waits for a device check. `PlayerControlsOverlay` is one 853-line composable.
-- [ ] `livetv/data/LiveTvRepository.kt` (4,802)
+- [x] `livetv/data/LiveTvRepository.kt` (4,802)
+      Done: 756 lines. Its methods moved, unchanged, to `internal fun LiveTvRepository.…` extensions in nine files
+      beside it (downloads, providers, guide build, guide matching, guide reading, guide ranges, channels, refresh,
+      sources), as the player controller already does. The fields stay in the class; the private ones those files
+      use are internal now. `recordingProgramDetails` and `upcomingListings` stay members because tests mock them.
+      Two tests that reached private methods by reflection now call them directly.
 - [ ] `ui/screens/settings/LiveTvSettingsContent.kt` (3,982)
 - [ ] `ui/screens/detail/MetaDetailsScreen.kt` (3,663)
 - [ ] `ui/screens/home/HomeViewModelContinueWatching.kt` (3,614)
@@ -640,7 +645,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 5 | Large files: player surfaces, controls, indicators and dialogs in their own files | this commit |
+| 2026-12-08 | 5 | Large files: LiveTvRepository split into nine files by responsibility | this commit |
+| 2026-12-08 | 5 | Large files: player surfaces, controls, indicators and dialogs in their own files | 38c2d92 |
 | 2026-12-08 | 5 | Large files: Live TV guide panels, dialogs and rows in their own files | 2d7d79d |
 | 2026-12-08 | 5 | Duplicate helpers: one media clock formatter | 28e3d47 |
 | 2026-12-08 | 5 | Swallowed errors: add-ons page shows a failed collection save | 8533877 |
