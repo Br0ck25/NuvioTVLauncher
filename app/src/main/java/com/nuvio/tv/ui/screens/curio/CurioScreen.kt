@@ -140,7 +140,6 @@ private val TRAILER_POSTER_OVERLAP = 48.dp
 @Composable
 fun CurioScreen(
     onOpenDetail: (id: String, type: String) -> Unit,
-    onClose: () -> Unit,
     onOpenStats: () -> Unit,
     /** Opens the source picker for a title, the same page the details page's manual play uses. */
     onPlaySources: (MetaPreview) -> Unit,
@@ -246,9 +245,8 @@ fun CurioScreen(
     // Top edge of the poster row in root coordinates, so the trailer can stop just above it.
     var posterTopPx by remember { mutableFloatStateOf(0f) }
     // The trailer runs from its top (level with the mood picker) down to just behind the top of the posters.
-    val heroTopPx = (moodBottomPx - with(density) { TRAILER_LIFT.toPx() }).coerceAtLeast(0f)
-    // The hero box starts at the top of the page and its top padding moves the trailer down to heroTopPx,
-    // so its height has to reach the poster row in page coordinates, not measured from heroTopPx.
+    // The hero box starts at the top of the page and its top padding moves the trailer down,
+    // so its height has to reach the poster row in page coordinates, not measured from the trailer's top.
     val heroHeight = with(density) {
         (posterTopPx + TRAILER_POSTER_OVERLAP.toPx()).coerceAtLeast(0f).toDp()
     }

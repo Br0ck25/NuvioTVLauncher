@@ -2205,7 +2205,6 @@ private fun PlaybackNavHost(
                     onOpenDetail = { id, type ->
                         navController.navigate(Screen.Detail.createRoute(itemId = id, itemType = type))
                     },
-                    onClose = { navController.popBackStack() },
                     onOpenStats = { navController.navigate(Screen.WatchStats.route) },
                     onPlaySources = { item ->
                         // Play opens the source picker, not the best stream, as the details page's manual play does.

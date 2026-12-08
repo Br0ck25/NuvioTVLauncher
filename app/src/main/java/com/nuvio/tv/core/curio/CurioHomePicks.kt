@@ -6,7 +6,6 @@ import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.WatchProgress
 import com.nuvio.tv.domain.repository.WatchProgressRepository
 import com.nuvio.tv.core.profile.ProfileManager
-import java.util.Calendar
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.CancellationException
@@ -213,7 +212,6 @@ class CurioHomePicks @Inject constructor(
             emptyMap()
         }
         val pools = withContext(Dispatchers.IO) { moodLists.pools() }
-        val nowYear = Calendar.getInstance().get(Calendar.YEAR)
 
         // Each shelf set is worked out in one pass, so the rows on at once never repeat a title.
         // Documentaries and anime are filtered shelves, each its own pass, and only when switched on.
@@ -224,7 +222,6 @@ class CurioHomePicks @Inject constructor(
                 watchedKeys = watchedKeys,
                 reactions = reactions,
                 dismissed = reactions.hidden,
-                nowYear = nowYear,
                 episodesWatched = episodesWatched,
                 recommendations = recommended,
                 moodPools = pools,

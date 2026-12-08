@@ -238,7 +238,7 @@ class CurioEngineTest {
             CurioCandidate(item("dramedy", "Dramedy", genres = listOf("drama", "comedy"), rating = 8f, released = "2010"), CurioKind.Movie),
         )
 
-        val picks = pickForTaste(candidates, taste, mood = CurioMood.Funny, nowYear = 2025)
+        val picks = pickForTaste(candidates, taste, mood = CurioMood.Funny)
 
         assertEquals("dramedy", picks.first().item.id)
     }

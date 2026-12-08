@@ -27,7 +27,6 @@ internal object CurioDeckBuilder {
         reactions: CurioReactions = CurioReactions(),
         dismissed: Set<String> = emptySet(),
         rotationSeed: Int = 0,
-        nowYear: Int? = null,
         /** Restricts the shelf to one genre; null means every taste. */
         genre: String? = null,
         /** Restricts the shelf to a documentary or anime filter; null means no filter. */
@@ -105,7 +104,6 @@ internal object CurioDeckBuilder {
             reactions = reactions,
             dismissed = dismissed,
             rotationSeed = rotationSeed,
-            nowYear = nowYear,
             dislikedGenres = reactions.dislikedGenres(
                 dismissed.mapNotNull { key ->
                     // The genres behind a rejected title, looked up in the same catalog the
@@ -137,7 +135,6 @@ internal object CurioDeckBuilder {
         dismissed: Set<String> = emptySet(),
         mood: CurioMood = CurioMood.ForYou,
         rotationSeed: Int = 0,
-        nowYear: Int? = null,
         genre: String? = null,
         filter: CurioFilter? = null,
         episodesWatched: Map<String, Int> = emptyMap(),
@@ -151,7 +148,6 @@ internal object CurioDeckBuilder {
         reactions = reactions,
         dismissed = dismissed,
         rotationSeed = rotationSeed,
-        nowYear = nowYear,
         genre = genre,
         filter = filter,
         episodesWatched = episodesWatched,

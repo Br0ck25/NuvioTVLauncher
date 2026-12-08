@@ -34,7 +34,6 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.util.Calendar
 import javax.inject.Inject
 import kotlin.random.Random
 
@@ -617,7 +616,6 @@ class CurioViewModel @Inject constructor(
                     mood = if (state.filter != null) CurioMood.ForYou else state.mood,
                     filter = state.filter,
                     rotationSeed = visitSeed,
-                    nowYear = Calendar.getInstance().get(Calendar.YEAR),
                     episodesWatched = episodes,
                 )
             }

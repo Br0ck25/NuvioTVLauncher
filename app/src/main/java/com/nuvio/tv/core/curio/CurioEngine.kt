@@ -52,7 +52,6 @@ sealed interface CurioReason {
     data class Taste(val cluster: String) : CurioReason
     data class Genre(val genre: String) : CurioReason
     data object HiddenGem : CurioReason
-    data object NewRelease : CurioReason
     data object Popular : CurioReason
 }
 
@@ -197,13 +196,12 @@ internal fun pickForTaste(
     reactions: CurioReactions = CurioReactions(),
     dismissed: Set<String> = emptySet(),
     rotationSeed: Int = 0,
-    nowYear: Int? = null,
     limit: Int = CURIO_ROW_SIZE,
     /** Genres this profile turned down, from the titles it hid. A lean, never a block. */
     dislikedGenres: Map<String, Int> = emptyMap(),
 ): List<CurioPick> {
     if (limit <= 0 || candidates.isEmpty()) return emptyList()
-    val scored = scoreForTaste(candidates, taste, mood, reactions, dismissed, rotationSeed, nowYear, dislikedGenres)
+    val scored = scoreForTaste(candidates, taste, mood, reactions, dismissed, rotationSeed, dislikedGenres)
     if (scored.isEmpty()) return emptyList()
     return spreadAcrossGenres(scored, limit).map { entry -> toPick(entry, taste, mood) }
 }
@@ -219,7 +217,6 @@ private fun scoreForTaste(
     reactions: CurioReactions,
     dismissed: Set<String>,
     rotationSeed: Int,
-    nowYear: Int?,
     dislikedGenres: Map<String, Int>,
     /**
      * How strictly a title must fit: 0 needs the mood and the taste, 1 needs only the taste (the mood's
@@ -236,11 +233,11 @@ private fun scoreForTaste(
         .mapNotNull { candidate ->
             val genres = candidate.item.genres.mapTo(linkedSetOf(), ::normalize)
             if (genres.isEmpty()) return@mapNotNull null
-            if (tier == 0 && !moodFits(genres, mood, candidate.item.ageRating)) return@mapNotNull null
+            if (tier == 0 && !moodFits(genres, mood)) return@mapNotNull null
             // Family keeps its own floor at every tier: a title must still be a family pick. Comedy alone is not
             // one, so an adult comedy with no rating cannot slip onto the Family shelf as a filler.
             // Every tier needs the mood's own genres. Loosening the later tiers let unrelated titles fill a shelf.
-            if (tier >= 1 && !moodFits(genres, mood, candidate.item.ageRating)) {
+            if (tier >= 1 && !moodFits(genres, mood)) {
                 return@mapNotNull null
             }
             val overlap = genres.intersect(taste.genres.mapTo(linkedSetOf(), ::normalize))
@@ -267,7 +264,7 @@ private fun scoreForTaste(
                     quality * 0.25 +
                     popularity * 0.15 +
                     reactions.strength(candidate.item.curioKey()) * 0.75 +
-                    moodScore(candidate.item, genres, mood, nowYear) +
+                    moodScore(candidate.item, genres, mood) +
                     rotationValue(candidate.item.curioKey(), rotationSeed) +
                     reactions.dislikePenalty(genres, dislikedGenres),
             )
@@ -323,14 +320,13 @@ internal fun buildCurioMoodDecks(
     reactions: CurioReactions = CurioReactions(),
     dismissed: Set<String> = emptySet(),
     rotationSeed: Int = 0,
-    nowYear: Int? = null,
     shelfSize: Int = CURIO_SHELF_SIZE,
     dislikedGenres: Map<String, Int> = emptyMap(),
     /** Each mood's own candidates. A mood with none ranks the shared [candidates]. */
     moodPools: Map<CurioMood, List<CurioCandidate>> = emptyMap(),
 ): Map<CurioMood, CurioDeck> {
-    val movies = shelvesForKind(CurioKind.Movie, candidates, seeds, moods, reactions, dismissed, rotationSeed, nowYear, shelfSize, dislikedGenres, moodPools)
-    val series = shelvesForKind(CurioKind.Series, candidates, seeds, moods, reactions, dismissed, rotationSeed, nowYear, shelfSize, dislikedGenres, moodPools)
+    val movies = shelvesForKind(CurioKind.Movie, candidates, seeds, moods, reactions, dismissed, rotationSeed, shelfSize, dislikedGenres, moodPools)
+    val series = shelvesForKind(CurioKind.Series, candidates, seeds, moods, reactions, dismissed, rotationSeed, shelfSize, dislikedGenres, moodPools)
     return moods.associateWith { mood ->
         CurioDeck(
             movieRows = movies[mood]?.let { listOf(CurioRow(taste = null, kind = CurioKind.Movie, picks = it)) }.orEmpty(),
@@ -347,7 +343,6 @@ private fun shelvesForKind(
     reactions: CurioReactions,
     dismissed: Set<String>,
     rotationSeed: Int,
-    nowYear: Int?,
     shelfSize: Int,
     dislikedGenres: Map<String, Int>,
     moodPools: Map<CurioMood, List<CurioCandidate>>,
@@ -379,7 +374,7 @@ private fun shelvesForKind(
         for (tier in 0..CURIO_LAST_FILL_TIER) {
             val best = LinkedHashMap<String, Pair<ScoredPick, CurioTaste>>()
             for (taste in tastes) {
-                for (entry in scoreForTaste(pool, taste, mood, reactions, dismissed, rotationSeed, nowYear, dislikedGenres, tier)) {
+                for (entry in scoreForTaste(pool, taste, mood, reactions, dismissed, rotationSeed, dislikedGenres, tier)) {
                     val key = entry.candidate.item.curioKey()
                     if (key in claimed) continue
                     val current = best[key]
@@ -596,7 +591,6 @@ internal fun buildCurioDeck(
     reactions: CurioReactions = CurioReactions(),
     dismissed: Set<String> = emptySet(),
     rotationSeed: Int = 0,
-    nowYear: Int? = null,
     rowSize: Int = CURIO_ROW_SIZE,
     dislikedGenres: Map<String, Int> = emptyMap(),
 ): CurioDeck {
@@ -616,7 +610,6 @@ internal fun buildCurioDeck(
                 reactions = reactions,
                 dismissed = dismissed,
                 rotationSeed = rotationSeed,
-                nowYear = nowYear,
                 limit = rowSize,
                 dislikedGenres = dislikedGenres,
             )
@@ -650,13 +643,6 @@ private fun sharedGenreShare(left: Set<String>, right: Set<String>): Double {
     if (left.isEmpty() || right.isEmpty()) return 0.0
     val shared = left.count { it in right }
     return shared.toDouble() / (left.size + right.size - shared)
-}
-
-private fun genreOverlap(left: Set<String>, right: Set<String>): Double {
-    if (left.isEmpty() || right.isEmpty()) return 0.0
-    val a = left.mapTo(linkedSetOf(), ::normalize)
-    val b = right.mapTo(linkedSetOf(), ::normalize)
-    return a.intersect(b).size.toDouble() / a.union(b).size
 }
 
 /** A title is a hidden gem when it is well rated but nobody has heard of it. */
@@ -712,7 +698,6 @@ private fun moodAllows(item: MetaPreview, mood: CurioMood): Boolean {
 private fun moodFits(
     genres: Set<String>,
     mood: CurioMood,
-    ageRating: String?,
     requireWanted: Boolean = true,
 ): Boolean {
     // Family needs a family or kids genre. A family rating alone is not enough: a TV-PG sitcom or a cartoon for
@@ -746,7 +731,7 @@ private fun moodFits(
     return true
 }
 
-private fun moodScore(item: MetaPreview, genres: Set<String>, mood: CurioMood, nowYear: Int?): Double =
+private fun moodScore(item: MetaPreview, genres: Set<String>, mood: CurioMood): Double =
     when (mood) {
         CurioMood.ForYou -> 0.0
         CurioMood.FeelGood ->
@@ -853,9 +838,6 @@ private val CurioStrangeGenres = setOf("fantasy", "science fiction", "sci-fi", "
 private val CurioDarkGenres = setOf("horror", "thriller", "crime", "mystery", "drama", "war")
 // Science fiction and fantasy are not cosy or feel-good, even when played for laughs (satire such as Idiocracy).
 private val CurioSciFiGenres = setOf("sci-fi & fantasy", "fantasy", "science fiction", "sci-fi")
-// Family needs a genre a family would sit down to. Comedy alone is not enough: a catalogue title often has no
-// age rating, so an R comedy such as This Is the End would otherwise pass. A confirmed family rating skips this.
-private val CurioFamilyGenres = setOf("family", "animation")
 // Sci-fi played for adults (cyberpunk, space opera) is vetoed; plain fantasy stays, as it does in family films.
 private val CurioFamilySciFiGenres = setOf("sci-fi & fantasy", "science fiction", "sci-fi")
 // Animation and family films are not thrillers or gritty dramas, whatever crime tag they carry.

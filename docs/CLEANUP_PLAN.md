@@ -262,7 +262,11 @@ that made unused, build, test, tick.
       in 38 locales, 4 functions nothing calls, none at the merge either (email sign-up and the `AuthManager`
       call only it used, a manual QR poll, a sync stat chip), 2 injected preferences never read. Left: the
       profile PIN badge (see below).
-- [ ] `ui/screens/curio`, `core/curio`, `core/recommendations` (7k, 23)
+- [x] `ui/screens/curio`, `core/curio`, `core/recommendations` (7k, 23): leftovers of the old Newer and Older
+      moods (the year passed through 8 functions to score them, and a "new release" reason nothing gives), a
+      genre overlap `sharedGenreShare` replaced, a family-genre set and an age-rating parameter the genre-only
+      Family rule no longer reads, an unused trailer offset, the screen's `onClose` (Back opens the side menu),
+      and 2 Watch Next helpers nothing calls, none at the merge either. Left: the prompt code (see below).
 - [ ] `core/debrid`, `core/cloud`, `core/torrent`, `core/downloads`, `ui/screens/downloads` (7k, 41)
 - [ ] `core/tmdb`, `ui/screens/tmdb`, `core/trakt`, `core/tracking` (5k, 29)
 - [ ] `livetv/sync`, `livetv/thumbs`, `livetv/lists`, `livetv/stalker`, `nuvio/stalker` and the small `livetv/*` packages (8k, 30)
@@ -537,7 +541,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | `ui/screens/account`, `profile`, `party`, `core/party` pass | this commit |
+| 2026-12-08 | 4 | `ui/screens/curio`, `core/curio`, `core/recommendations` pass | this commit |
+| 2026-12-08 | 4 | `ui/screens/account`, `profile`, `party`, `core/party` pass | c658bd7 |
 | 2026-12-08 | 4 | `ui/screens/addon`, `plugin`, `core/plugin` pass | 7fcceb9 |
 | 2026-12-08 | 4 | `ui/screens/stream`, `search`, `library` pass | 9c2cb65 |
 | 2026-12-08 | 4 | `core/sync`, `core/auth`, `core/profile` pass | f603f26 |
