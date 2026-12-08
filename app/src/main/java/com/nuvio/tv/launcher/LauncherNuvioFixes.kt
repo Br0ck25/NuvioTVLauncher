@@ -93,3 +93,23 @@ object LinkShapes {
     val SERIES = Regex("""/series/""", RegexOption.IGNORE_CASE)
     val VIDEO_FILE = Regex("""\.(mp4|mkv|avi|mov|wmv|m4v|webm|flv)(\?|$)""", RegexOption.IGNORE_CASE)
 }
+
+/**
+ * The tucked-away Live TV row sits above the top Home row (Modern layout). It goes where `ModernHomeRowsList` draws it:
+ * with Continue watching (above it, or above the first row when there's no Continue watching), else with the On Demand
+ * row, else above the first row. Nuvio's check only knew "above", so with the row set below Continue watching and no
+ * Continue watching showing, Up from the top row skipped it and went to the top-right buttons.
+ */
+fun liveTvOnTopRow(position: Boolean?, rowKeys: List<String>): Boolean {
+    if (position == null) return false
+    val first = rowKeys.firstOrNull() ?: return false
+    val cw = com.nuvio.tv.ui.screens.home.MODERN_CONTINUE_WATCHING_ROW_KEY
+    val od = com.nuvio.tv.ui.screens.home.MODERN_ON_DEMAND_ROW_KEY
+    val hasCw = cw in rowKeys
+    if (!position && hasCw) return false
+    return when {
+        hasCw -> first == cw
+        rowKeys.any { it == od || it == com.nuvio.tv.ui.screens.home.MODERN_YOUTUBE_ROW_KEY } -> first == od
+        else -> true
+    }
+}
