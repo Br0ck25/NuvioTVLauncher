@@ -302,7 +302,9 @@ that made unused, build, test, tick.
       replaced; a seek-bar height the phone check replaced; a default-icon restore `normalizeLauncherEntries` covers;
       5 more functions nothing calls (an icon-pack check, a key cancel, a shared gesture, a foreground check, a stock
       launcher entry check) and 3 Hilt entry points nobody fetches; 1 parameter never read, 1 unused tag.
-- [ ] `app/src/full`, `app/src/playstore` (8k)
+- [x] `app/src/full`, `app/src/playstore` (8k): a hex helper nothing calls, the CloudStream runner's extractor-call
+      log that nothing read, 1 parameter never read, 3 redundant null checks on the update banner. The Play Store
+      stubs keep their unused parameters: they mirror the full flavour's signatures.
 - [ ] `mediaservicecore` module (120k): only what the app reaches is needed
 - [ ] `vpn-core`, `vpn-android`, `ffmpeg-decoder-downmix`, `baselineprofile` (10k)
 - [ ] Resources: drawables, layouts, raw files and strings no longer referenced after the packages above
@@ -581,7 +583,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 4 | Launcher layer pass | this commit |
+| 2026-12-08 | 4 | Flavour sources pass | this commit |
+| 2026-12-08 | 4 | Launcher layer pass | 098fb65 |
 | 2026-12-08 | 4 | Root files pass | d4d55dc |
 | 2026-12-08 | 4 | small `core/*` packages pass | c8b0f8f |
 | 2026-12-08 | 4 | `domain` pass | 7d2b475 |

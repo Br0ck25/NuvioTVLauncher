@@ -79,7 +79,7 @@ internal fun LauncherUpdateBanner(
     var hasFocus by remember { mutableStateOf(false) }
     val downloading = state?.isDownloading == true
     val progress by animateFloatAsState(
-        targetValue = if (downloading) (state?.downloadProgress ?: 0f).coerceIn(0f, 1f) else 0f,
+        targetValue = if (downloading) (state.downloadProgress ?: 0f).coerceIn(0f, 1f) else 0f,
         animationSpec = tween(180),
         label = "updateBannerProgress"
     )
@@ -91,8 +91,8 @@ internal fun LauncherUpdateBanner(
     val subtitle = when {
         justInstalled -> stringResource(R.string.update_banner_see_notes)
         state?.errorMessage != null -> state.errorMessage
-        downloading && state?.downloadProgress != null ->
-            stringResource(R.string.update_downloading_progress, ((state.downloadProgress ?: 0f) * 100).toInt().coerceIn(0, 100))
+        downloading && state.downloadProgress != null ->
+            stringResource(R.string.update_downloading_progress, (state.downloadProgress * 100).toInt().coerceIn(0, 100))
         downloading -> stringResource(R.string.update_preparing_download)
         state?.downloadedApkPath != null && state.optimizeDuringInstall && state.optimizeDuringInstallSupported ->
             stringResource(if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) R.string.update_ready_closes_and_reopens else R.string.update_ready_closes)
