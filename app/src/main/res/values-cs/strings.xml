@@ -1960,8 +1960,6 @@
     <string name="nav_search">Hledat</string>
     <string name="nav_library">Knihovna</string>
     <string name="nav_addons">Doplňky</string>
-    <string name="nav_movies">Filmy</string>
-    <string name="nav_series">Seriály</string>
     <string name="nav_settings">Nastavení</string>
     <string name="action_select">Vybrat</string>
     <string name="settings_rounded_ui">Zakulacené UI</string>

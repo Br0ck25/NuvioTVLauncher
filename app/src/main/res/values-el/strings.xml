@@ -2225,8 +2225,6 @@
   <string name="nav_search">Αναζήτηση</string>
   <string name="nav_library">Βιβλιοθήκη</string>
   <string name="nav_addons">Πρόσθετα</string>
-  <string name="nav_movies">Ταινίες</string>
-  <string name="nav_series">Σειρές</string>
   <string name="nav_settings">Ρυθμίσεις</string>
   <string name="action_select">Επιλογή</string>
   <string name="settings_rounded_ui">Στρογγυλεμένο UI</string>

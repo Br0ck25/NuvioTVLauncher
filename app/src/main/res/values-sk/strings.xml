@@ -1792,8 +1792,6 @@
     <string name="nav_search">Hľadať</string>
     <string name="nav_library">Knižnica</string>
     <string name="nav_addons">Doplnky</string>
-    <string name="nav_movies">Filmy</string>
-    <string name="nav_series">Seriály</string>
     <string name="nav_settings">Nastavenia</string>
     <string name="action_select">Vybrať</string>
     <string name="settings_rounded_ui">Zaoblené UI</string>

@@ -2481,8 +2481,6 @@
     <string name="update_latest_version">Naudojate naujausią versiją.</string>
     <string name="audio_dv_title">DV7 – HEVC pakaitalas</string>
     <string name="audio_dv_sub">Įrenginiuose, kurių aparatinė įranga nepalaiko DV, pakeisti „Dolby Vision Profile 7“ į standartinį HEVC</string>
-    <string name="nav_movies">Filmai</string>
-    <string name="nav_series">Serialai</string>
     <string name="action_select">Pasirinkti</string>
     <string name="update_checking">Ieškoma atnaujinimų…</string>
     <string name="update_waiting_for_stable">Gausite kitą stabilią versiją, kai ji pasirodys</string>

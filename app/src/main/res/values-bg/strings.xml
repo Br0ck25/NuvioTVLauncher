@@ -2421,8 +2421,6 @@
     <string name="nav_search">Търсене</string>
     <string name="nav_library">Библиотека</string>
     <string name="nav_addons">Добавки</string>
-    <string name="nav_movies">Филми</string>
-    <string name="nav_series">Серия</string>
     <string name="nav_settings">Настройки</string>
     <string name="action_select">Избери</string>
     <string name="settings_rounded_ui">Заоблен потребителски интерфейс</string>

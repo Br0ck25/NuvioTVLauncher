@@ -2430,8 +2430,6 @@
     <string name="nav_search">Zoeken</string>
     <string name="nav_library">Bibliotheek</string>
     <string name="nav_addons">Add-ons</string>
-    <string name="nav_movies">Films</string>
-    <string name="nav_series">Series</string>
     <string name="nav_settings">Instellingen</string>
     <string name="action_select">Selecteren</string>
     <string name="settings_rounded_ui">Afgeronde UI</string>

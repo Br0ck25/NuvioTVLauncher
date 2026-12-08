@@ -2532,8 +2532,6 @@
     <string name="nav_search">Rechercher</string>
     <string name="nav_library">Bibliothèque</string>
     <string name="nav_addons">Addons</string>
-    <string name="nav_movies">Films</string>
-    <string name="nav_series">Séries</string>
     <string name="nav_settings">Paramètres</string>
     <string name="action_select">Sélectionner</string>
     <string name="settings_rounded_ui">Interface arrondie</string>

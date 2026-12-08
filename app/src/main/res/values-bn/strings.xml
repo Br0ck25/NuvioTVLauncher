@@ -2265,8 +2265,6 @@
     <string name="nav_search">সার্চ</string>
     <string name="nav_library">লাইব্রেরি</string>
     <string name="nav_addons">অ্যাডনসমূহ</string>
-    <string name="nav_movies">সিনেমা</string>
-    <string name="nav_series">সিরিজ</string>
     <string name="nav_settings">সেটিংস</string>
     <string name="action_select">নির্বাচন করুন</string>
     <string name="settings_rounded_ui">রাউন্ডেড UI</string>

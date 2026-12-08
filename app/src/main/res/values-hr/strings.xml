@@ -2350,8 +2350,6 @@
     <string name="nav_search">Pretraživanje</string>
     <string name="nav_library">Biblioteka</string>
     <string name="nav_addons">Dodaci</string>
-    <string name="nav_movies">Filmovi</string>
-    <string name="nav_series">Serije</string>
     <string name="nav_settings">Postavke</string>
     <string name="action_select">Odaberi</string>
     <string name="settings_rounded_ui">Zaobljeno sučelje</string>

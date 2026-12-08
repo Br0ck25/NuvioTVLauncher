@@ -12,14 +12,5 @@
     <string name="iptv_group_duplicate_channels">Grupiši duple kanale</string>
     <string name="iptv_group_duplicate_channels_hint">Jedan red po stanici. Ostali streamovi označene stanice se provjeravaju i ostaju u rezervnim.</string>
     <string name="iptv_dvr_status_title">Reklame</string>
-    <string name="iptv_dvr_status_waiting">Čeka na provjeru reklama</string>
     <string name="iptv_dvr_status_checking">Provjera reklama…</string>
-    <string name="iptv_dvr_status_checking_percent">Provjera reklama… %1$d%%</string>
-    <string name="iptv_dvr_status_logo">Prepoznavanje logotipa kanala… %1$d:%2$02d</string>
-    <string name="iptv_dvr_status_logo_paused">Prepoznavanje logotipa je pauzirano</string>
-    <string name="iptv_dvr_status_memory_restart">Malo memorije — čeka se ponovna provjera</string>
-    <string name="iptv_dvr_status_paused">Provjera reklama pauzirana: %1$d%%</string>
-    <string name="iptv_dvr_status_found">Reklamni blokovi: %1$d</string>
-    <string name="iptv_dvr_status_none">Nisu pronađeni reklamni blokovi</string>
-    <string name="iptv_dvr_status_failed">Provjera reklama nije uspjela</string>
 </resources>

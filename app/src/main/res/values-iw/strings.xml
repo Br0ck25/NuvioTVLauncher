@@ -2538,8 +2538,6 @@
     <string name="nav_search">חיפוש</string>
     <string name="nav_library">ספרייה</string>
     <string name="nav_addons">תוספים</string>
-    <string name="nav_movies">סרטים</string>
-    <string name="nav_series">סדרות</string>
     <string name="nav_settings">הגדרות</string>
     <string name="action_select">בחירה</string>
     <string name="settings_rounded_ui">ממשק מעוגל</string>

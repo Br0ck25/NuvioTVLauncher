@@ -2127,8 +2127,6 @@
     <string name="library_status_on_hold">Wstrzymane</string>
     <string name="library_status_completed">Ukończone</string>
     <string name="library_status_dropped">Porzucone</string>
-    <string name="nav_movies">Filmy</string>
-    <string name="nav_series">Seriale</string>
     <string name="playback_auto_skip_segments">Automatyczne pomijanie</string>
     <string name="playback_auto_skip_segments_sub">Wybierz, które segmenty mają być pomijane automatycznie.</string>
     <string name="player_error_failed_start_torrent">Nie udało się uruchomić torrenta: %1$s</string>

@@ -2526,8 +2526,6 @@
     <string name="nav_search">Keresés</string>
     <string name="nav_library">Könyvtár</string>
     <string name="nav_addons">Kiegészítők</string>
-    <string name="nav_movies">Filmek</string>
-    <string name="nav_series">Sorozatok</string>
     <string name="nav_settings">Beállítások</string>
     <string name="action_select">Kiválasztás</string>
     <string name="settings_rounded_ui">Lekerekített felület</string>

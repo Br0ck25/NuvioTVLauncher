@@ -6,10 +6,8 @@
     <string name="music_tab_local">Local</string>
     <string name="music_tab_search">Search</string>
 
-    <string name="music_sidebar_webdav">WebDAV</string>
     <string name="music_sidebar_party">Party</string>
     <string name="music_sidebar_integrations">Integrations</string>
-    <string name="music_sidebar_settings">Settings</string>
 
     <string name="music_section_jump_back_in">Jump back in</string>
     <string name="music_section_songs_you_love">Songs you love</string>
@@ -441,8 +439,6 @@
     <string name="music_navidrome_albums">"Albums"</string>
     <string name="music_navidrome_playlists">"Playlists"</string>
     <string name="music_play">"Play"</string>
-    <string name="music_spotify_show_new_qr">"Show new QR"</string>
-    <string name="music_spotify_new_qr">"New QR"</string>
     <string name="music_party_approve">"Approve %1$s"</string>
     <string name="music_party_decline">"Decline %1$s"</string>
     <string name="music_back">"Back"</string>
@@ -523,26 +519,9 @@
     <string name="music_player_no_radio">"No radio tracks were found."</string>
     <string name="music_player_playback_failed">"Playback failed: %1$s"</string>
     <string name="music_settings_content_description">"Music settings"</string>
-    <string name="music_spotify_qr_description">"Spotify link QR code"</string>
-    <string name="music_spotify_link_not_configured">"Spotify linking isn't set up in this build. Add SPOTIFY_CLIENT_ID and SPOTIFY_LINK_BASE_URL, then build again."</string>
-    <string name="music_spotify_link_expired">"The Spotify link expired. Show a new QR code."</string>
-    <string name="music_spotify_link_again">"Link Spotify again to sync your library."</string>
-    <string name="music_spotify_sign_in_expired">"Spotify sign-in expired. Link the account again."</string>
-    <string name="music_spotify_answer_mismatch">"The Spotify answer did not match this TV. Show a new QR code."</string>
-    <string name="music_spotify_finishing_link">"Finishing the Spotify link…"</string>
-    <string name="music_spotify_link_rejected">"Spotify didn't accept the link. Show a new QR code."</string>
-    <string name="music_spotify_tv_not_ready">"The TV isn't ready."</string>
-    <string name="music_spotify_linked">"Spotify linked."</string>
-    <string name="music_spotify_linked_browser">"Spotify linked. You can return to your TV."</string>
-    <string name="music_spotify_no_code">"Spotify didn't return an authorization code. Show a new QR code on the TV."</string>
-    <string name="music_spotify_waiting_qr">"Waiting for Spotify…"</string>
-    <string name="music_spotify_preparing_qr">"Preparing the QR code…"</string>
     <string name="music_spotify_reading_library">"Reading your Spotify library…"</string>
-    <string name="music_spotify_close_link">"Close Spotify link"</string>
     <string name="music_player_radio_failed">"Couldn't start the radio."</string>
     <string name="music_spotify_link_first">"Link Spotify first."</string>
-    <string name="music_spotify_panel_use_sync">"Use &quot;Sync playlists &amp; Liked Songs&quot; in Integrations to bring them into Music."</string>
-    <string name="music_spotify_panel_keep_wifi">"Keep the TV and phone on the same Wi-Fi. The QR expires after five minutes."</string>
     <string name="music_drive_cant_reach_google">"Couldn't reach Google. Try again."</string>
     <string name="music_drive_signin_not_started">"Google didn't start the sign-in."</string>
     <string name="music_drive_declined">"Google Drive access was declined."</string>
@@ -579,9 +558,6 @@
     <string name="music_navidrome_album_failed">"Couldn't load that album."</string>
     <string name="music_navidrome_playlist_failed">"Couldn't load that playlist."</string>
     <string name="music_navidrome_connect_failed">"Couldn't connect."</string>
-    <string name="music_spotify_linked_title">"Spotify linked"</string>
-    <string name="music_spotify_link_qr_title">"Link Spotify with QR"</string>
-    <string name="music_spotify_scan_help">"Scan the code with your phone camera, then approve access on Spotify."</string>
     <string name="music_spotify_library_sync_failed">"The Spotify library couldn't be synced."</string>
     <string name="music_youtube_music_busy">"YouTube Music is busy; waiting 20 seconds."</string>
     <string name="music_youtube_music_limited">"YouTube Music is temporarily limiting requests. Wait a few minutes, then sync again. The tracks already added are safe."</string>
@@ -589,13 +565,7 @@
     <string name="music_spotify_syncing">"Syncing Spotify…"</string>
     <string name="music_library_playlist_label">"PLAYLIST"</string>
     <string name="music_optional">"optional"</string>
-    <string name="music_spotify_start_failed">"Couldn't start the Spotify link."</string>
-    <string name="music_spotify_link_inactive">"This link is no longer active. Show a new QR code on the TV."</string>
-    <string name="music_spotify_access_denied">"Spotify access was denied. Nothing was linked."</string>
-    <string name="music_spotify_not_linked">"Spotify was not linked."</string>
-    <string name="music_spotify_returned_error">"Spotify returned an error: %1$s"</string>
 
-    <string name="music_spotify_imported_tracks">"Imported %1$d of %2$d tracks from %3$d Spotify playlists."</string>
     <string name="music_spotify_playlist_progress">"%1$s (%2$d of %3$d)?"</string>
     <string name="music_spotify_track_progress">"%1$s: %2$d of %3$d?"</string>
 </resources>

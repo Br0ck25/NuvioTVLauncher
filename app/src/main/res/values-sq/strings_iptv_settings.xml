@@ -12,14 +12,5 @@
     <string name="iptv_group_duplicate_channels">Grupo kanalet e dyfishta</string>
     <string name="iptv_group_duplicate_channels_hint">Një rresht për stacion. Transmetimet e tjera të stacionit të theksuar kontrollohen dhe mbahen te rezervat.</string>
     <string name="iptv_dvr_status_title">Reklamat</string>
-    <string name="iptv_dvr_status_waiting">Në pritje për kontrollin e reklamave</string>
     <string name="iptv_dvr_status_checking">Po kontrollohen reklamat…</string>
-    <string name="iptv_dvr_status_checking_percent">Po kontrollohen reklamat… %1$d%%</string>
-    <string name="iptv_dvr_status_logo">Po njihet logoja e kanalit… %1$d:%2$02d</string>
-    <string name="iptv_dvr_status_logo_paused">Njohja e logos është pezulluar</string>
-    <string name="iptv_dvr_status_memory_restart">Memorie e pamjaftueshme — në pritje të rinisjes së kontrollit</string>
-    <string name="iptv_dvr_status_paused">Kontrolli i reklamave në pauzë: %1$d%%</string>
-    <string name="iptv_dvr_status_found">Pushime reklamash: %1$d</string>
-    <string name="iptv_dvr_status_none">Nuk u gjetën pushime reklamash</string>
-    <string name="iptv_dvr_status_failed">Reklamat nuk mund të kontrolloheshin</string>
 </resources>

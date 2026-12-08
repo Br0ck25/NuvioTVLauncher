@@ -793,14 +793,5 @@
     <string name="iptv_group_duplicate_channels">Doppelte Sender zusammenfassen</string>
     <string name="iptv_group_duplicate_channels_hint">Eine Zeile pro Sender. Andere Streams des markierten Senders werden geprüft und unter Ersatzsender aufgehoben.</string>
     <string name="iptv_dvr_status_title">Werbung</string>
-    <string name="iptv_dvr_status_waiting">Wartet auf Werbeprüfung</string>
     <string name="iptv_dvr_status_checking">Werbung wird gesucht…</string>
-    <string name="iptv_dvr_status_checking_percent">Werbung wird gesucht… %1$d%%</string>
-    <string name="iptv_dvr_status_logo">Senderlogo wird erkannt… %1$d:%2$02d</string>
-    <string name="iptv_dvr_status_logo_paused">Logoerkennung pausiert</string>
-    <string name="iptv_dvr_status_memory_restart">Zu wenig Speicher — erneute Prüfung ausstehend</string>
-    <string name="iptv_dvr_status_paused">Werbesuche pausiert: %1$d%%</string>
-    <string name="iptv_dvr_status_found">Werbepausen: %1$d</string>
-    <string name="iptv_dvr_status_none">Keine Werbepausen gefunden</string>
-    <string name="iptv_dvr_status_failed">Werbung konnte nicht geprüft werden</string>
 </resources>

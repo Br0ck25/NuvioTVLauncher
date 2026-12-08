@@ -1521,9 +1521,7 @@
     <string name="nav_discover">Odkrij</string>
     <string name="nav_search">Iskanje</string>
     <string name="nav_library">Knjižnica</string>
-    <string name="nav_addons">Dodatki</string>
-	<string name="nav_movies">Filmi</string>
-    <string name="nav_series">Serije</string>										 
+    <string name="nav_addons">Dodatki</string>										 
 	<string name="nav_settings">Nastavitve</string>
 	<string name="action_select">Izberi</string>											
 	<string name="settings_rounded_ui">Zaobljen vmesnik</string>													  

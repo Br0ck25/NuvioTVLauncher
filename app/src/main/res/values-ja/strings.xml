@@ -2450,8 +2450,6 @@
     <string name="nav_search">検索</string>
     <string name="nav_library">ライブラリ</string>
     <string name="nav_addons">アドオン</string>
-    <string name="nav_movies">映画</string>
-    <string name="nav_series">シリーズ</string>
     <string name="nav_settings">設定</string>
     <string name="action_select">選択</string>
     <string name="settings_rounded_ui">丸みのあるUI</string>

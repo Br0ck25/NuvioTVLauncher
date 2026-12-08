@@ -1855,8 +1855,6 @@
     <string name="nav_search">Søg</string>
     <string name="nav_library">Bibliotek</string>
     <string name="nav_addons">Addons</string>
-    <string name="nav_movies">Film</string>
-    <string name="nav_series">Serier</string>
     <string name="nav_settings">Indstillinger</string>
     <string name="action_select">Vælg</string>
     <string name="settings_rounded_ui">Afrundet UI</string>

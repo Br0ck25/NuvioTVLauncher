@@ -2298,8 +2298,6 @@
     <string name="nav_search">搜索</string>
     <string name="nav_library">媒体库</string>
     <string name="nav_addons">扩展</string>
-    <string name="nav_movies">电影</string>
-    <string name="nav_series">剧集</string>
     <string name="nav_settings">设置</string>
     <string name="action_select">选择</string>
     <string name="settings_rounded_ui">圆角 UI</string>

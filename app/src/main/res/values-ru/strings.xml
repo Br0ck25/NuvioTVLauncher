@@ -2432,8 +2432,6 @@
     <string name="plugin_diagnostics_collapse">Диагностика (нажмите для сворачивания)</string>
     <string name="plugin_diagnostics_expand">Диагностика (нажмите для разворачивания)</string>
     <string name="audio_dv_sub">Преобразовать Dolby Vision Profile 7 в стандартный HEVC для устройств без аппаратной поддержки DV</string>
-    <string name="nav_movies">Фильмы</string>
-    <string name="nav_series">Сериалы</string>
     <string name="action_select">Выбрать</string>
     <string name="update_error_check_failed">Проверка обновлений не удалась</string>
     <string name="update_error_download_failed">Загрузка не удалась</string>

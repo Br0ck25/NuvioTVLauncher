@@ -1606,8 +1606,6 @@
     <string name="nav_search">Suchen</string>
     <string name="nav_library">Bibliothek</string>
     <string name="nav_addons">Addons</string>
-    <string name="nav_movies">Filme</string>
-    <string name="nav_series">Serien</string>
     <string name="nav_settings">Optionen</string>
     <string name="action_select">Auswählen</string>
     <string name="settings_rounded_ui">Abgerundete Benutzeroberfläche</string>

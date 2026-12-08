@@ -1779,8 +1779,6 @@
     <string name="nav_search">Pencarian</string>
     <string name="nav_library">Pustaka</string>
     <string name="nav_addons">Addon</string>
-    <string name="nav_movies">Film</string>
-    <string name="nav_series">Serial</string>
     <string name="nav_settings">Pengaturan</string>
     <string name="action_select">Pilih</string>
     <string name="settings_rounded_ui">UI Membulat</string>

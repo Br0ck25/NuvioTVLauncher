@@ -735,14 +735,5 @@
     <string name="iptv_group_duplicate_channels">איחוד ערוצים כפולים</string>
     <string name="iptv_group_duplicate_channels_hint">שורה אחת לכל תחנה. שידורים אחרים של התחנה המסומנת נבדקים ונשמרים בגיבויים.</string>
     <string name="iptv_dvr_status_title">פרסומות</string>
-    <string name="iptv_dvr_status_waiting">ממתין לבדיקת פרסומות</string>
     <string name="iptv_dvr_status_checking">בודק פרסומות…</string>
-    <string name="iptv_dvr_status_checking_percent">בודק פרסומות… %1$d%%</string>
-    <string name="iptv_dvr_status_logo">מתבצע זיהוי של סמל הערוץ… %1$d:%2$02d</string>
-    <string name="iptv_dvr_status_logo_paused">זיהוי סמל הערוץ מושהה</string>
-    <string name="iptv_dvr_status_memory_restart">אין מספיק זיכרון — בהמתנה להפעלה מחדש של הבדיקה</string>
-    <string name="iptv_dvr_status_paused">בדיקת הפרסומות מושהית: %1$d%%</string>
-    <string name="iptv_dvr_status_found">הפסקות פרסומות: %1$d</string>
-    <string name="iptv_dvr_status_none">לא נמצאו הפסקות פרסומות</string>
-    <string name="iptv_dvr_status_failed">לא ניתן היה לבדוק פרסומות</string>
 </resources>

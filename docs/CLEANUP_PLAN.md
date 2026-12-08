@@ -112,13 +112,27 @@ that made unused, build, test, tick.
 
 **Tool runs** (once, results attached to the first package commit):
 
-- [ ] R8's removed-code list from a release build (`-printusage`), filtered by package.
+- [x] R8's removed-code list from a release build (`-printusage`), filtered by package. A hint only: of the 891
+      app classes it lists as removed, many are in use (`SportsHostKt`, for one), because R8 also lists classes
+      whose code it inlined or merged elsewhere. Check each by search in the package pass. To get it again: add
+      `-printusage <file>` to `app/proguard-rules.pro` for one `assembleFullRelease` (about 15 min), and don't commit it.
 - [ ] Android Lint: `UnusedResources`, `UnusedIds`, unused strings in every language.
-- [ ] Kotlin compiler warnings for unused parameters, variables and imports.
-- [ ] detekt `UnusedPrivateMember`, `UnusedPrivateClass`, `UnusedParameter`.
-- [ ] Files nothing imports or references.
+- [x] Kotlin compiler warnings for unused parameters, variables and imports. The K2 compiler doesn't report
+      unused code (that's IDE-only now), so detekt covers it. Of its 2,058 warnings, the ones worth a look in each
+      package pass: unnecessary safe calls (161), unnecessary `!!` (57), Elvis that never runs (28), conditions
+      always true or false (24), deprecated APIs (about 200).
+- [ ] detekt `UnusedPrivateMember`, `UnusedPrivateClass`, `UnusedParameter`. Not run yet: needs detekt added
+      (Gradle plugin or its command-line jar); the cloud session wasn't allowed to download the jar.
+- [x] Files nothing imports or references: 19 app files (and the 6 tests that only tested them) deleted, none
+      used in Nuvio One, `dev` or `1.2.5` either: Curio's "How was it?" card and its gate, Spotify's old phone-page
+      link (its page in `spotify-link/` and `site/spotify-link/`, `SPOTIFY_LINK_BASE_URL`), VOD picture cache,
+      VOD home window and workers, player letterbox mask, an old top bar, music sidebar, addon channel stream
+      resolver, recording commercial status, on-demand adult guard, VPN playback signal, profile avatar colors,
+      a crossfade factory; 43 strings only they used (740 across languages). Hilt modules, previews, benchmarks
+      and tests show up in the scan but are used. `mediaservicecore` hits wait for its own item.
 - [ ] Unused Gradle dependencies.
-- [ ] Settings keys in `data/local/*DataStore.kt` that nothing reads.
+- [x] Settings keys in `data/local/*DataStore.kt` that nothing reads: none (the only unread ones are old keys
+      removed on purpose by a migration).
 - [ ] Debug and diagnostic code that is never shown (reports, logs nobody reads).
 
 **Code that existed only for upstream merges** (now just indirection):
@@ -320,6 +334,12 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 - [ ] The full release build's daemon was killed (out of memory) with an 8 GB Gradle heap plus the 6 GB Kotlin
       daemon on a 15 GB machine without swap. The release workflow adds 8 GB of swap for this.
 
+**Dead code** (for its package pass):
+
+- [ ] `core/curio`: `CurioStore.markPrompted`, `isPromptDue`, `react`'s `promptKey` and the stored `prompted`
+      list have no caller (the deleted "How was it?" card never called them either). The list is saved and
+      synced, so remove it with care.
+
 **From newell00's scan of the Nuvio One code:**
 
 - [ ] Private details in info logs: SMB share hosts and paths, bad-link keys, Curio title lookups.
@@ -332,7 +352,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 3 | Baseline: both flavors build, APK sizes, build times; StrictMode in debug builds | this commit, `afc1649` |
+| 2026-12-08 | 4 | Tool runs; 19 files nothing used, their 6 tests, 43 strings, Spotify phone page | this commit |
+| 2026-12-08 | 3 | Baseline: both flavors build, APK sizes, build times; StrictMode in debug builds | `e47f60b`, `afc1649` |
 | 2026-12-08 | 1 | One Curio row in side-menu settings | `6c2eca8` |
 | 2026-12-08 | 2 | Hard fork: rules, guard, merge tools, upstream workflows | `c167820` |
 | 2026-12-08 | 1 | Merge `dev` into `1.2.5` on Nuvio One 1.2.0-beta.5.2 | `60e168e` |
