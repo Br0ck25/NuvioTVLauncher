@@ -21,6 +21,7 @@ import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkObject
+import io.mockk.spyk
 import io.mockk.unmockkObject
 import io.mockk.just
 import io.mockk.Runs
@@ -555,9 +556,14 @@ class OnDemandHomeViewModelTest {
             every { fullyWatchedSeriesIds } returns MutableStateFlow(emptySet())
         }
         val metadata = mockk<MetaRepository>()
+        // Unit tests run without the app's resources, so the playlist chooser's labels come from here.
+        val app = spyk(RuntimeEnvironment.getApplication()) {
+            every { getString(any()) } answers { "string ${firstArg<Int>()}" }
+            every { getString(any(), *anyVararg()) } answers { "string ${firstArg<Int>()}" }
+        }
         return Fixture(repository, metadata, revision, prefs, settingsFlow, userFlow) {
             OnDemandViewModel(repository, prefs, mockk(relaxed = true), mockk(), mockk(), metadata, mockk(), progress, watched,
-                RuntimeEnvironment.getApplication(), layout, matchFixes, mockk<TidyViewSource>(relaxed = true) { every { updates } returns MutableStateFlow(0) }).also { models += it }
+                app, layout, matchFixes, mockk<TidyViewSource>(relaxed = true) { every { updates } returns MutableStateFlow(0) }).also { models += it }
         }
     }
 
