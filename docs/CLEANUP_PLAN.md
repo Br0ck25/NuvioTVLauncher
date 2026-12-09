@@ -65,20 +65,175 @@ what's left to do on the new base.
 
 ### Redo on the new base
 
-- [ ] Step 3: new baseline (APK size, build times, cold start).
+- [x] Step 3, cloud part: both release flavors build, APK sizes, build times and unit test count recorded
+      (the "1.3.0" column of Step 3's table). The device part (cold start, frames, memory, screenshots) is open.
 - [ ] Step 4: dead code.
   - [x] Files nothing uses, back from the merge: 6 deleted, with the `SPOTIFY_LINK_BASE_URL` build field (`2326ca6`).
   - [x] `Fork:` / `Launcher:` markers: 728 dropped in 250 files (`5afc182`).
   - [x] Unused resources: 344 strings in every language, 9 drawables, 4 raw icons (`48be114`). None belongs to a
         feature the move lost (each checked against our code before the move).
-  - [x] Unused imports: 743 in 192 files (detekt).
+  - [x] Unused imports: 743 in 192 files (detekt, `f0a2471`).
   - [ ] In each package's pass (detekt, Dec 9): 4 unused private classes, 45 unused private functions, 85 unused
         private properties, 185 unused parameters. All are unused in NuvioPlusIPTV's code or ours before the move
         too, so none is a call the merge lost.
-- [ ] Step 5: large files split again (`PlayerScreen.kt`, `NuvioNavHost.kt`, `MainActivity.kt`,
-      `SportsRepository.kt`, `LiveTvRepository.kt` and the rest over about 800 lines).
+- [ ] Step 5: large files split again, 149 files over about 800 lines. Next; see "Files to split next" in the
+      Handoff section.
 - [ ] Steps 6 to 9 as written below, against the new code.
 - [ ] Unit tests: get the full run back to green (failures from before the move are listed below).
+
+## Handoff: picking up from here (Dec 9)
+
+Written for the next collaborator, person or AI. Read this section first; it says where the work stopped and how
+to continue without the history of the conversation that got it here.
+
+### Prompt to start a new session
+
+Paste this as the first message of a new AI coding session on this repo:
+
+> You are continuing the clean-up of `Br0ck25/NuvioTVLauncher` (Android TV launcher; Kotlin, Compose for TV, Hilt).
+> Work on branch `1.3.0-npi`. First read `CLAUDE.md`, `LAUNCHER_RULES.md`, `docs/INDEX.md`, `docs/MAP.md`, and
+> in `docs/CLEANUP_PLAN.md` the sections "Handoff", "Step 0" and "Step 5". The next job is Step 5's file splits:
+> take the files listed under "Files to split next" one at a time, largest first, and split each by
+> responsibility into files under about 800 lines, without changing behaviour. One file per commit. For each:
+> compile both flavors and the unit tests, run the tests of that package, run `scripts/gen_map.py`, tick the item in
+> `docs/CLEANUP_PLAN.md` with the commit hash in the same commit, and add a row to the Log. Follow the method and
+> the gotchas in the Handoff section. Ask before anything that changes behaviour, deletes a feature, or needs a
+> device to check. Don't trigger CI builds or push unless asked.
+
+### Where things stand
+
+- Branch `1.3.0-npi` is the work branch (pushed). Base: NuvioPlusIPTV 1.2.0-beta.4.3 (`UPSTREAM_BASE`), with our
+  launcher layer, OneTube and Music on top. `dev` and `1.2.5` are the old Nuvio One-based line; don't build on them.
+- Done: Step 0 (the move), the cloud part of the Step 3 baseline (table in Step 3), and Step 4's whole-repo passes
+  on the new base (unused files, markers, resources, imports). Step 4's per-package leftovers (detekt's unused
+  private functions, properties and parameters) are listed in Step 0's redo list; do them in a package's pass.
+- Steps 5 to 9 below were written and partly done on the old base. Their ticks describe code that the move
+  replaced with NuvioPlusIPTV's; treat every file split in Step 5 as **not done** on the new base. The old split
+  commits on `1.2.5` are good templates for the same files: `c8ae7c0` (LiveTvRepository), `4f8a1be`
+  (SportsRepository), `36049a0` (Home's Continue Watching), `0c2d758` (details screen). Read them with
+  `git show <hash>`; don't cherry-pick, the code under them changed.
+- Unit tests: 5,214 run, 30 fail every time and 2 are timing flakes. All are listed under "Found along the way";
+  none comes from the clean-up. A split must not add to them.
+- Needs a TV or a 1080p Android TV emulator (the cloud machines have no KVM): cold start, scroll frames, memory,
+  the screenshot set, the StrictMode report (Step 3), and the splits that wait for a device check (Step 5).
+
+### Files to split next
+
+Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and `playstore` (vendored
+`com/k2fsa` excluded). These are the 54 over 1,500; list the rest with the command after the list.
+
+- [ ] `livetv/ui/LiveTvGuideScreen.kt` (5,549)
+- [ ] `ui/screens/player/PlayerScreen.kt` (5,318)
+- [ ] `livetv/data/LiveTvRepository.kt` (4,642)
+- [ ] `ui/screens/settings/LiveTvSettingsContent.kt` (3,976)
+- [ ] `ui/screens/detail/MetaDetailsScreen.kt` (3,664)
+- [ ] `ui/screens/home/HomeViewModelContinueWatching.kt` (3,534)
+- [ ] `livetv/sports/SportsRepository.kt` (3,482)
+- [ ] `core/server/AddonWebPage.kt` (3,479)
+- [ ] `ui/screens/detail/MetaDetailsViewModel.kt` (3,473)
+- [ ] `ui/screens/player/autosync/AutoSyncTimelineRetime.kt` (3,406)
+- [ ] `livetv/player/LiveTvPlaybackController.kt` (3,241)
+- [ ] `MainActivity.kt` (3,186)
+- [ ] `ui/screens/player/PlayerRuntimeControllerInitialization.kt` (3,160)
+- [ ] `livetv/sports/SportsScreen.kt` (2,964)
+- [ ] `data/repository/TraktProgressService.kt` (2,960)
+- [ ] `ui/screens/profile/ProfileSelectionScreen.kt` (2,845)
+- [ ] `ui/screens/player/PlayerRuntimeControllerPlaybackEvents.kt` (2,726)
+- [ ] `ui/screens/stream/StreamScreenViewModel.kt` (2,718)
+- [ ] `ui/screens/player/PlayerRuntimeControllerStreams.kt` (2,617)
+- [ ] `livetv/ui/LiveTvPlayerScreen.kt` (2,615)
+- [ ] `ui/navigation/NuvioNavHost.kt` (2,609)
+- [ ] `livetv/data/LiveTvPreferences.kt` (2,461)
+- [ ] `ui/screens/player/autosync/AutomaticSubtitleSync.kt` (2,450)
+- [ ] `livetv/ondemand/OnDemandViewModel.kt` (2,421)
+- [ ] `ui/screens/player/SubtitleSelectionOverlay.kt` (2,292)
+- [ ] `data/local/PlayerSettingsDataStore.kt` (2,288)
+- [ ] `ui/screens/player/autosync/EmbeddedSubtitleTimelineLoader.kt` (2,214)
+- [ ] `livetv/ui/LiveTvViewModel.kt` (2,178)
+- [ ] `livetv/sports/SportsFeeds.kt` (2,137)
+- [ ] `ui/screens/player/PlayerRuntimeControllerTracks.kt` (2,063)
+- [ ] `livetv/calendar/CalendarScreen.kt` (2,054)
+- [ ] `ui/screens/addon/AddonManagerScreen.kt` (2,024)
+- [ ] `livetv/record/RecordingsScreen.kt` (2,008)
+- [ ] `livetv/sports/SportsMatcher.kt` (2,006)
+- [ ] `youtube/YouTubeScreen.kt` (1,934)
+- [ ] `ui/screens/player/ParallelRangeDataSource.kt` (1,868)
+- [ ] `core/tmdb/TmdbMetadataService.kt` (1,864)
+- [ ] `com/music/bitchord/data/innertube/InnertubeParser.kt` (1,839)
+- [ ] `ui/screens/collection/FolderDetailViewModel.kt` (1,777)
+- [ ] `ui/screens/stream/StreamScreen.kt` (1,724)
+- [ ] `ui/screens/plugin/PluginScreen.kt` (1,708)
+- [ ] `livetv/data/EpgDatabase.kt` (1,701)
+- [ ] `livetv/ondemand/OnDemandDatabase.kt` (1,650)
+- [ ] `core/player/FrameRateUtils.kt` (1,650)
+- [ ] `ui/screens/settings/DebridSettingsScreen.kt` (1,644)
+- [ ] `ui/screens/home/ModernHomeRows.kt` (1,639)
+- [ ] `youtube/YouTubeViewModel.kt` (1,633)
+- [ ] `core/player/ExternalPlaybackTracker.kt` (1,633)
+- [ ] `livetv/calendar/CalendarRepository.kt` (1,625)
+- [ ] `ui/screens/library/LibraryScreen.kt` (1,593)
+- [ ] `ui/screens/search/SearchScreen.kt` (1,578)
+- [ ] `music/MusicLibraryScreen.kt` (1,515)
+- [ ] `ui/screens/detail/EpisodesSection.kt` (1,513)
+- [ ] `data/repository/WatchProgressRepositoryImpl.kt` (1,509)
+
+Paths are under `app/src/main/java/com/nuvio/tv/` unless they start with `com/`. The full list:
+
+```bash
+git ls-files 'app/src/main/*.kt' 'app/src/full/*.kt' 'app/src/playstore/*.kt' | grep -v k2fsa | xargs wc -l | grep -v ' total$' | sort -rn | awk '$1>800'
+```
+
+### How to split a file (the method the old splits used)
+
+1. Read the file and group its declarations by what they do (state, loading, matching, UI sections, dialogs).
+   Each group becomes a file next to it in the same package, named `<File><Part>.kt`
+   (e.g. `LiveTvRepositoryGuide.kt`).
+2. Move code unchanged. Class methods move as `internal fun TheClass.method(...)` extensions in the new file, as
+   `PlayerRuntimeController*.kt` already do; the fields stay in the class, and the private ones the new files use
+   become `internal`. Private top-level helpers become `internal` only when another file needs them; watch for a
+   same-named private helper elsewhere in the package, which an internal one would clash with.
+3. Keep members that tests mock or reach by reflection as members (check `app/src/test` for the class first).
+4. A composable too big to split without moving its local state into a holder class (the guide, the player,
+   Live TV settings, the details screen) waits for a device check: split around it, note what is left in the
+   item, and don't change how it recomposes.
+5. Imports: add what each new file needs, drop what the old one no longer uses (detekt's `UnusedImports`).
+6. Baseline and startup profiles name classes: if a split moves a function into a new file class (`...Kt`), the
+   generated `baseline-prof.txt` lines for it go stale; note it in the commit, it's regenerated in Step 8.
+
+### Checking a change
+
+```bash
+./gradlew compileFullDebugKotlin compilePlaystoreDebugKotlin compileFullDebugUnitTestKotlin --max-workers=2
+./gradlew testFullDebugUnitTest --tests 'com.nuvio.tv.<package>.*' -I testheap.gradle --max-workers=2
+python3 scripts/gen_map.py      # after adding or removing a file; CI fails if docs/MAP.md is stale
+```
+
+- `testheap.gradle`, outside the repo: `allprojects { tasks.withType(Test).configureEach { maxHeapSize = "3g" } }`.
+  The default 512 MB test heap runs out of memory on the full suite (it hangs in GC instead of failing).
+- 4 cores and 15 GB of RAM need `--max-workers=2`. A release build needs the Gradle heap at 5 GB
+  (`-Dorg.gradle.jvmargs=-Xmx5120m`), not the repo's 6 GB, next to the 6 GB Kotlin daemon.
+- A release build needs signing: set `NUVIO_RELEASE_STORE_FILE`, `NUVIO_RELEASE_KEY_ALIAS`,
+  `NUVIO_RELEASE_KEY_PASSWORD` and `NUVIO_RELEASE_STORE_PASSWORD` to any throwaway keystore made with `keytool`.
+- `docs/` is in `.gitignore`, but its files are tracked: stage them with `git add -u` or `git add -f`.
+
+### Gotchas
+
+- Two OkHttp versions: the `full` flavor gets OkHttp 5 (through NiceHttp), `playstore` OkHttp 4, where
+  `Response.body` is nullable. Code both compile must work with both (`checkNotNull(response.body)`).
+- The full test run's failures are listed under "Found along the way"; compare against that list, not zero.
+  `StalkerMimeProbeTest` and `RecordingOptimizationPreferencesTest` fail now and then under load and pass alone.
+- `LiveTvRepository.channels` and `programs` add the list channels through `stateIn` on the IO scope, so their
+  `value` lags a moment behind `_channels`; keep that in mind if a split touches them.
+- Trakt sign-in uses PKCE: Trakt gives new apps no client secret. Don't add a requirement for
+  `TRAKT_CLIENT_SECRET` back anywhere; `TRAKT_CLIENT_ID` is enough.
+- Back on Home never exits the app (`launcherMode = { launcher.suppressAppExit() }` in `MainActivity`'s
+  scaffolds); keep it when splitting `MainActivity.kt`.
+- Keep the live doc in step: https://claude.ai/artifact/6iPuFJHjeWXgp1ynhCaizt mirrors this file.
+
+### Open items for Brock
+
+- The test-build workflow log prints the test keystore passwords. Move them to repository secrets.
+- The device checks listed under "Where things stand".
 
 ## Step 1: Bring `dev` into `1.2.5`
 
