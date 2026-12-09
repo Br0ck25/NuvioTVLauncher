@@ -3,8 +3,6 @@ package com.nuvio.tv.livetv.record.optimize
 import android.content.Context
 import android.media.MediaCodecInfo
 import android.media.MediaCodecList
-import android.media.MediaExtractor
-import android.media.MediaFormat
 import android.net.Uri
 import android.os.Build
 import android.media.metrics.LogSessionId

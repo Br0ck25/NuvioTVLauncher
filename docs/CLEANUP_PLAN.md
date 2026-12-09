@@ -66,8 +66,15 @@ what's left to do on the new base.
 ### Redo on the new base
 
 - [ ] Step 3: new baseline (APK size, build times, cold start).
-- [ ] Step 4: dead code. `Fork:` / `Launcher:` comment markers are back from the merge; unused imports, strings
-      and files (`MusicSidebar.kt` and `MusicSpotifyLinkPanel.kt` were already unused before the move).
+- [ ] Step 4: dead code.
+  - [x] Files nothing uses, back from the merge: 6 deleted, with the `SPOTIFY_LINK_BASE_URL` build field (`2326ca6`).
+  - [x] `Fork:` / `Launcher:` markers: 728 dropped in 250 files (`5afc182`).
+  - [x] Unused resources: 344 strings in every language, 9 drawables, 4 raw icons (`48be114`). None belongs to a
+        feature the move lost (each checked against our code before the move).
+  - [x] Unused imports: 743 in 192 files (detekt).
+  - [ ] In each package's pass (detekt, Dec 9): 4 unused private classes, 45 unused private functions, 85 unused
+        private properties, 185 unused parameters. All are unused in NuvioPlusIPTV's code or ours before the move
+        too, so none is a call the merge lost.
 - [ ] Step 5: large files split again (`PlayerScreen.kt`, `NuvioNavHost.kt`, `MainActivity.kt`,
       `SportsRepository.kt`, `LiveTvRepository.kt` and the rest over about 800 lines).
 - [ ] Steps 6 to 9 as written below, against the new code.
@@ -564,7 +571,7 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 - [x] `LauncherManifestTest` (3): reads only `src/main/AndroidManifest.xml`; the HOME filter and accessibility service are in `src/launcher/AndroidManifest.xml`. Fixed on `1.3.0-npi`.
 - [x] `SettingsCatalogTest` (1): doesn't expect the Curio settings category Nuvio One added in beta.5.1. Fixed on `1.3.0-npi`.
 - [x] `LiveTvImportProgressPreferencesTest` (3), `MdbListLibraryServiceTest` (2), `RecordingNameTest` (1): pass after the move.
-- [ ] `TraktAuthServiceTest` (2): the refresh tests need `TRAKT_CLIENT_ID` set at build time; without it the service skips the refresh.
+- [ ] `TraktAuthServiceTest` (2): the refresh tests need `TRAKT_CLIENT_ID` (Trakt's public app ID) set at build time; without it the service skips the refresh. Sign-in uses PKCE, so no client secret is needed; the release workflow no longer requires one (`8165c5a`).
 - [ ] `LiveTvPlaylistStreamingTest` (1): `LiveTvRepository.channels` adds the list channels through `stateIn` on the IO
       scope, so `channels.value` lags a moment behind a rebuild ("streaming preserves whole-playlist stray decisions" reads it straight after). Older notes: (2) "disabled or unmarked stray filtering" fails everywhere; "a malformed header value" passes on its own but fails after it in the same class, so the tests share state. Run with all of `com.nuvio.tv.livetv.*`, "streaming preserves whole-playlist stray decisions" fails too, and passes alone. `StalkerMimeProbeTest` ("a server ignoring Range…") failed once in that run too and passes alone: timing under load.
 - [ ] Fail in NuvioPlusIPTV 1.2.0-beta.4.3's own code too (its tests disagree with its code):
