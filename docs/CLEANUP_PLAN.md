@@ -114,6 +114,11 @@ Paste this as the first message of a new AI coding session on this repo:
   `git show <hash>`; don't cherry-pick, the code under them changed.
 - Unit tests: 5,214 run and all pass (Dec 9); `StalkerMimeProbeTest` and `RecordingOptimizationPreferencesTest`
   sometimes fail under load and pass on a rerun. A split must keep the run green.
+- Step 8 (build speed) is done except the feature modules, which wait for Step 5. While working, build
+  `./gradlew assembleFullDebug -PdevAbi=arm64-v8a --max-workers=2` (one APK, one ABI): a one-line code change takes
+  about 2 min, a clean build about 12 (3.4 from the build cache). Debug builds skip lint-vital unless `CI=true`.
+  The build workflows' shared setup step (`.github/actions/android-setup`, caches for Gradle, the NDK, CMake and Go)
+  hasn't run on GitHub yet: check the first run's log for the cache steps.
 - Needs a TV or a 1080p Android TV emulator (the cloud machines have no KVM): cold start, scroll frames, memory,
   the screenshot set, the StrictMode report (Step 3), and the splits that wait for a device check (Step 5).
 
