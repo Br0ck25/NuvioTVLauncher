@@ -23,6 +23,12 @@ runs:
         cache: true
         cache-dependency-path: vpn-android/native/go.sum
 
+    # vpn-android builds Go with its own cache folders unless these are set: point it at the ones setup-go keeps.
+    - shell: bash
+      run: |
+        echo "GOCACHE=$(go env GOCACHE)" >> "$GITHUB_ENV"
+        echo "GOMODCACHE=$(go env GOMODCACHE)" >> "$GITHUB_ENV"
+
     - id: sdk
       shell: bash
       run: echo "root=${ANDROID_HOME:-$ANDROID_SDK_ROOT}" >> "$GITHUB_OUTPUT"

@@ -702,8 +702,8 @@ split comes after Step 5, whose file splits show where the module boundaries are
 - [ ] Native libraries (DVR, Usenet, OpenVPN and its Go engine, FFmpeg downmix, J2V8, libdovi): build once per version and reuse the `.so` files, instead of rebuilding them in every build.
 - [x] CI: cache the NDK and CMake, Gradle's build cache and Robolectric's Android jars between runs; review the release build's `--no-daemon` and `--max-workers=2`.
       The build workflows share `.github/actions/android-setup`: Java, `setup-gradle` (downloads and the build cache;
-      every run but a pull request saves it, since builds run from branches other than dev), Go with its module cache
-      (only `release.yml` had it), and the NDK and CMake kept with `actions/cache`, so sdkmanager runs on a miss only.
+      every run but a pull request saves it, since builds run from branches other than dev), Go with its caches
+      (only `release.yml` had them, and its build didn't use them: vpn-android reads `GOCACHE` and `GOMODCACHE`), and the NDK and CMake kept with `actions/cache`, so sdkmanager runs on a miss only.
       Robolectric's jars need no cache: CI runs only the updater tests, and none of them uses Robolectric. The release
       build keeps `--no-daemon` and `--max-workers=2`: they hold its memory to the runner's (the 5 GB heap and swap step).
 - [x] Turn off Android build features nothing uses (AIDL, RenderScript, shaders, BuildConfig in modules that don't read it).
