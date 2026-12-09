@@ -234,7 +234,7 @@ class SearchViewModel @Inject constructor(
 
     fun onEvent(event: SearchEvent) {
         when (event) {
-            is SearchEvent.QueryChanged -> onQueryChanged(event.query)
+            is SearchEvent.QueryChanged -> onQueryChanged(event.query, event.cleared)
             SearchEvent.SubmitSearch -> submitSearch()
             SearchEvent.RememberSearchFromTextInput -> rememberSearchFromTextInput()
             SearchEvent.ClearRecentSearches -> clearRecentSearches()
@@ -258,7 +258,7 @@ class SearchViewModel @Inject constructor(
         }
     }
 
-    private fun onQueryChanged(query: String) {
+    private fun onQueryChanged(query: String, cleared: Boolean = false) {
         // Skip if query is exactly the same (no change at all)
         if (query == _uiState.value.query) {
             return
@@ -266,7 +266,7 @@ class SearchViewModel @Inject constructor(
         
         // Detect if this is a recomposition artifact: transitioning to empty from the current
         // non-empty query. This happens when focus changes and Compose recomposes the text field.
-        val isRecompositionArtifact = query.isEmpty() && query != _uiState.value.query && _uiState.value.query == lastNonEmptyQuery
+        val isRecompositionArtifact = !cleared && query.isEmpty() && query != _uiState.value.query && _uiState.value.query == lastNonEmptyQuery
         
         // Track non-empty queries for recomposition detection
         if (query.isNotEmpty()) {

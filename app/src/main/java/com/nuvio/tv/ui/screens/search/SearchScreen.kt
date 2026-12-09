@@ -489,7 +489,7 @@ fun SearchScreen(
             submitCurrentQuery(title)
         }
     }
-    val handleQueryChanged: (String) -> Unit = { nextQuery ->
+    val handleQueryChanged: (String, Boolean) -> Unit = { nextQuery, cleared ->
         // A real edit is user intent. An IME that re-commits the same text on dismiss is not.
         if (nextQuery != uiState.query) backToFieldLatched = false
         val previousQuery = uiState.query.trim()
@@ -504,7 +504,7 @@ fun SearchScreen(
         pendingFocusMoveToResultsQuery = null
         pendingFocusMoveSawSearching = false
         pendingFocusMoveHadExistingSearchRows = false
-        viewModel.onEvent(SearchEvent.QueryChanged(nextQuery))
+        viewModel.onEvent(SearchEvent.QueryChanged(nextQuery, cleared))
         if (selectedSuggestion) {
             submitCurrentQuery(trimmedNextQuery)
         }
@@ -1313,7 +1313,7 @@ private fun SearchInputField(
     searchFocusRequester: FocusRequester,
     onSearchFieldFocusChanged: (Boolean) -> Unit,
     onVoiceFocusChanged: (Boolean) -> Unit,
-    onQueryChanged: (String) -> Unit,
+    onQueryChanged: (String, cleared: Boolean) -> Unit,
     onSubmit: () -> Unit,
     showVoiceSearch: Boolean,
     isVoiceListening: Boolean,
@@ -1466,7 +1466,7 @@ private fun SearchInputField(
 
         OutlinedTextField(
             value = query,
-            onValueChange = onQueryChanged,
+            onValueChange = { onQueryChanged(it, false) },
             modifier = Modifier
                 .weight(1f)
                 .focusRequester(searchFocusRequester)
@@ -1552,7 +1552,7 @@ private fun SearchInputField(
                 onClick = {
                     // Clearing drops this button from the row, so hand focus back first.
                     runCatching { searchFocusRequester.requestFocus() }
-                    onQueryChanged("")
+                    onQueryChanged("", true)
                 },
                 modifier = Modifier
                     .onFocusChanged { isClearButtonFocused = it.isFocused }
