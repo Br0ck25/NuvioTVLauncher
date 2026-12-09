@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.search
 
+import com.nuvio.tv.ui.util.isRtlLayout
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.screens.home.HeroBackdropState
 
@@ -346,6 +347,27 @@ fun SearchScreen(
     // The first of the fork's rows (above the addon rows): where Down from the field goes.
     val hasForkResults = hasLiveTvResults || hasOnDemandResults
     val forkEntryFocusRequester = if (hasLiveTvResults) liveTvRowFocusRequester else onDemandRowFocusRequester
+    // Live TV fork: a search that leaves out movies & series (opened from the guide or On Demand,
+    // as set in Live TV settings) reads as what it searches, not as Nuvio's movie search: its own
+    // wording, no Discover, no recent movie searches, and the addons aren't searched at all.
+    LaunchedEffect(searchScope.catalog) { viewModel.setAddonSearchEnabled(searchScope.catalog) }
+    val searchPlaceholder = when {
+        searchScope.catalog -> stringResource(R.string.search_placeholder)
+        searchScope.live && searchScope.onDemand -> stringResource(R.string.search_placeholder_live_on_demand)
+        searchScope.live -> stringResource(R.string.search_placeholder_live)
+        else -> stringResource(R.string.search_placeholder_on_demand)
+    }
+    val searchStartSubtitle = when {
+        searchScope.catalog -> null
+        searchScope.live -> stringResource(R.string.search_start_subtitle_live)
+        else -> stringResource(R.string.search_start_subtitle_on_demand)
+    }
+    val noResultsTitle = when {
+        searchScope.catalog -> stringResource(R.string.search_no_results_title)
+        searchScope.live && searchScope.onDemand -> stringResource(R.string.search_no_results_live_on_demand)
+        searchScope.live -> stringResource(R.string.search_no_results_live)
+        else -> stringResource(R.string.search_no_results_on_demand)
+    }
 
     // Stable per-row state maps — mirrors ClassicHomeContent pattern so
     // CatalogRowSection keeps focus when placeholder→real data transitions.
@@ -428,8 +450,8 @@ fun SearchScreen(
     }
 
     val mobileView = com.nuvio.tv.mobile.rememberIsMobileView() // Discover sits under the search field on the phone
-    val isDiscoverMode = remember(uiState.discoverLocation, trimmedQuery, trimmedSubmittedQuery) {
-        shouldShowDiscoverInSearch(
+    val isDiscoverMode = remember(uiState.discoverLocation, trimmedQuery, trimmedSubmittedQuery, searchScope.catalog) {
+        searchScope.catalog && shouldShowDiscoverInSearch(
             discoverLocation = uiState.discoverLocation,
             query = trimmedQuery,
             submittedQuery = trimmedSubmittedQuery
@@ -445,9 +467,11 @@ fun SearchScreen(
     }
     val showRecentSearches = remember(
         trimmedQuery,
-        uiState.recentSearches
+        uiState.recentSearches,
+        searchScope.catalog
     ) {
-        trimmedQuery.isEmpty() &&
+        searchScope.catalog &&
+            trimmedQuery.isEmpty() &&
             uiState.recentSearches.isNotEmpty()
     }
     val canMoveToResults = remember(
@@ -743,7 +767,8 @@ fun SearchScreen(
                         onOpenDiscover()
                     },
                     discoverFocusRequester = discoverButtonFocusRequester,
-                    showDiscoverButton = uiState.discoverLocation == DiscoverLocation.IN_SEARCH && !mobileView, // No separate Discover page on the phone
+                    showDiscoverButton = searchScope.catalog && uiState.discoverLocation == DiscoverLocation.IN_SEARCH && !mobileView, // No separate Discover page on the phone
+                    placeholder = searchPlaceholder,
                     keyboardController = keyboardController,
                     clearHistoryFocusRequester = if (showRecentSearches) recentClearHistoryFocusRequester else null,
                     isScreenActive = isScreenActive
@@ -841,7 +866,9 @@ fun SearchScreen(
                             } else {
                                 EmptyScreenState(
                                     title = stringResource(R.string.search_start_title),
-                                    subtitle = if (uiState.discoverLocation == DiscoverLocation.OFF) {
+                                    subtitle = if (searchStartSubtitle != null) {
+                                        searchStartSubtitle
+                                    } else if (uiState.discoverLocation == DiscoverLocation.OFF) {
                                         stringResource(R.string.search_start_subtitle_no_discover)
                                     } else {
                                         stringResource(R.string.search_start_subtitle)
@@ -923,7 +950,7 @@ fun SearchScreen(
                         liveTvResults.hits.isEmpty() && onDemandResults.items.isEmpty() -> {
                         item {
                             EmptyScreenState(
-                                title = stringResource(R.string.search_no_results_title),
+                                title = noResultsTitle,
                                 subtitle = stringResource(R.string.search_no_results_subtitle),
                                 icon = Icons.Default.Search
                             )
@@ -1109,7 +1136,7 @@ private fun RecentSearchesSection(
     emptyHistoryFocusRequester: FocusRequester,
     modifier: Modifier = Modifier
 ) {
-    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val isRtl = isRtlLayout()
     val searchFocusRequesters = remember { mutableMapOf<String, FocusRequester>() }
     val removeFocusRequesters = remember { mutableMapOf<String, FocusRequester>() }
     var pendingDownwardFocus by remember { mutableStateOf<Pair<String, String>?>(null) }
@@ -1323,14 +1350,14 @@ private fun SearchInputField(
     onOpenDiscover: () -> Unit,
     discoverFocusRequester: FocusRequester? = null,
     showDiscoverButton: Boolean,
+    placeholder: String,
     keyboardController: androidx.compose.ui.platform.SoftwareKeyboardController?,
     clearHistoryFocusRequester: FocusRequester?,
     isScreenActive: Boolean = true
 ) {
     var isDiscoverButtonFocused by remember { mutableStateOf(false) }
     var isVoiceButtonFocused by remember { mutableStateOf(false) }
-    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-
+    val isRtl = isRtlLayout()
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -1525,7 +1552,7 @@ private fun SearchInputField(
             shape = RoundedCornerShape(NuvioTheme.radii.md),
             placeholder = {
                 Text(
-                    text = stringResource(R.string.search_placeholder),
+                    text = placeholder,
                     color = NuvioTheme.colors.TextTertiary
                 )
             },

@@ -62,7 +62,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
     val entry = remember { EntryPointAccessors.fromApplication(context.applicationContext, CalendarEntryPoint::class.java) }
     val prefs = remember { entry.liveTvPreferences() }
     val sports = remember { entry.sportsRepository() }
-    val calendar = remember { entry.calendarRepository() }
+    val calendar = remember { entry.liveCalendarRepository() }
     val layout = remember { entry.layoutPreferences() }
     val onDemand = remember { entry.onDemandRepository() }
     val s by prefs.settings.collectAsStateWithLifecycle(initialValue = LiveTvSettings())
@@ -192,6 +192,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
             subtitle = "What's in the app, its order in the side menu, and the page it opens on. A page that's off is off everywhere."
         )
         LazyColumn(
+            state = rememberSettingsSearchListState(),
             modifier = Modifier.fillMaxWidth().weight(1f),
             contentPadding = PaddingValues(bottom = 18.dp),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
@@ -372,7 +373,7 @@ fun CalendarSettingsContent(initialFocusRequester: FocusRequester? = null) {
     val context = LocalContext.current
     val entry = remember { EntryPointAccessors.fromApplication(context.applicationContext, CalendarEntryPoint::class.java) }
     val prefs = remember { entry.liveTvPreferences() }
-    val calendar = remember { entry.calendarRepository() }
+    val calendar = remember { entry.liveCalendarRepository() }
     val s by prefs.settings.collectAsStateWithLifecycle(initialValue = LiveTvSettings())
     val follows by calendar.follows.collectAsStateWithLifecycle()
     val hiddenShows by calendar.hiddenShows.collectAsStateWithLifecycle()
@@ -392,6 +393,7 @@ fun CalendarSettingsContent(initialFocusRequester: FocusRequester? = null) {
             subtitle = "When your shows' new episodes and your movies come out (shows whose bell you rang, your Library, and what you're watching)"
         )
         LazyColumn(
+            state = rememberSettingsSearchListState(),
             modifier = Modifier.fillMaxWidth().weight(1f),
             contentPadding = PaddingValues(bottom = 18.dp),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
@@ -430,7 +432,7 @@ fun CalendarSettingsContent(initialFocusRequester: FocusRequester? = null) {
                     SettingsActionRow(
                         title = "Opens In",
                         subtitle = "The list by day, a week, or a month at a time",
-                        value = when (s.calendarView) { "MONTH" -> "Month"; "WEEK" -> "Week"; else -> "List" },
+                        value = when (s.calendarView) { "MONTH" -> "Month"; "WEEK" -> "Week"; else -> "Agenda" },
                         onClick = {
                             update {
                                 it.copy(calendarView = when (it.calendarView) { "MONTH" -> "LIST"; "WEEK" -> "MONTH"; else -> "WEEK" })

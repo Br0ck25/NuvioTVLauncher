@@ -757,7 +757,9 @@ internal fun SettingsToggleRow(
         onClick = {
             if (enabled) onToggle()
         },
-        modifier = modifier.mobileTap(onClick = { if (enabled) onToggle() })
+        modifier = modifier
+            .settingsSearchTarget(title, enabled)
+            .mobileTap(onClick = { if (enabled) onToggle() })
             .fillMaxWidth()
             .focusProperties { canFocus = enabled }
             .semantics {
@@ -849,7 +851,9 @@ internal fun SettingsActionRow(
 
     Card(
         onClick = { if (enabled) onClick() },
-        modifier = modifier.mobileTap(onClick = { if (enabled) onClick() })
+        modifier = modifier
+            .settingsSearchTarget(title, enabled)
+            .mobileTap(onClick = { if (enabled) onClick() })
             .padding(top = NuvioTheme.spacing.xxs, bottom = NuvioTheme.spacing.xxs)
             .fillMaxWidth()
             .focusProperties { canFocus = enabled }

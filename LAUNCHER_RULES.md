@@ -6,7 +6,7 @@ Until 1.2.5 the launcher was a thin layer over Nuvio One: our code lived in our 
 only got small recorded hooks, and every Nuvio One release was merged in. Since the 1.2.5 clean-up
 (`docs/CLEANUP_PLAN.md`) that is over. In 1.3.0 the base moved from Nuvio One to NuvioPlusIPTV
 (`homelessbrian/NuvioPlusIPTV`), the app Nuvio One itself was built on: its files were taken as they are in the
-release in `UPSTREAM_BASE` (`1.2.0-beta.4.3`), with our launcher, phone layout, Live TV lists, setup screens and
+release in `UPSTREAM_BASE` (`1.2.0-beta.4.3`, brought up to `1.2.0-beta.5.1` on Dec 9), with our launcher, phone layout, Live TV lists, setup screens and
 fixes kept, plus Nuvio One's OneTube and Music.
 
 - **We don't merge upstream releases.** The upstream-merge workflows, the touchpoint guard and the `merge=ours`

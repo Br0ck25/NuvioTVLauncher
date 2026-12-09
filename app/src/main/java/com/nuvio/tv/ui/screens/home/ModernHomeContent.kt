@@ -1149,7 +1149,7 @@ fun ModernHomeContent(
                 }
             }
 
-            val onTrailerEndedLambda = remember {
+            val onTrailerEndedLambda = remember(shouldPlayCollectionHeroVideoState, collectionHeroVideoPlaybackKey) {
                 {
                     if (shouldPlayCollectionHeroVideoState.value && collectionHeroVideoPlaybackKey != null) {
                         endedCollectionHeroVideoPlaybackKey = collectionHeroVideoPlaybackKey
@@ -1171,16 +1171,7 @@ fun ModernHomeContent(
                 }
             }
             fullscreenHeroTrailerPlaying.value = isHeroTrailerPlayingFullscreenState.value
-            stopHeroTrailer.value = remember {
-                {
-                    val collectionKey = collectionHeroVideoPlaybackKeyState.value
-                    if (shouldPlayCollectionHeroVideoState.value && collectionKey != null) {
-                        endedCollectionHeroVideoPlaybackKey = collectionKey
-                    } else {
-                        endedHeroTrailerFocusKey = expandedCatalogFocusKey.value
-                    }
-                }
-            }
+            stopHeroTrailer.value = onTrailerEndedLambda
 
             val phoneNoHero = com.nuvio.tv.mobile.LocalMobileNoHero.current // Fork
             if (!phoneNoHero) Box(Modifier.fillMaxSize().graphicsLayer { if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) translationY = (verticalRowListState.layoutInfo.visibleItemsInfo.firstOrNull { it.index == 0 }?.offset?.toFloat() ?: -100000f) }) { // The phone's hero scrolls up and away with the rows

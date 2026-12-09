@@ -103,6 +103,8 @@ fun LiveTvPlayerScreen(
     onBackToGroups: () -> Unit = onBack,
     /** The Channel Row's TV Guide tile: always the guide, even when Back would go to Sports. */
     onOpenGuide: () -> Unit = onBack,
+    /** Stop playback (a remote button): leave like Back, but nothing keeps playing in the guide's preview. */
+    onStop: () -> Unit = onBack,
     /**
      * Shown inside the guide (the guide draws the video, the same view as its preview, so the
      * picture never has to move to another view). This screen then only draws the controls.
@@ -129,7 +131,7 @@ fun LiveTvPlayerScreen(
     val audioSync by com.nuvio.tv.livetv.player.ChannelAudioSync.values.collectAsStateWithLifecycle()
     val user by viewModel.userState.collectAsStateWithLifecycle()
     val pictureShapes by viewModel.pictureShapes.collectAsStateWithLifecycle()
-    val pictureShape = com.nuvio.tv.livetv.player.PictureShape.of(playback.channelKey?.let { pictureShapes[it] })
+    val pictureShape = viewModel.pictureShapeOf(playback.channelKey)
     val ui by viewModel.uiState.collectAsStateWithLifecycle()
     val programs by viewModel.programs.collectAsStateWithLifecycle()
     val recordings by viewModel.recordings.collectAsStateWithLifecycle()
@@ -190,7 +192,10 @@ fun LiveTvPlayerScreen(
     val displayList by viewModel.displayChannels.collectAsStateWithLifecycle()
     val current: LiveChannel? = remember(ui.channels, displayList, playback.channelKey) {
         // The current group's list first: its numbers match the guide's (1, 2, 3… per group).
-        playback.channelKey?.let { k -> ui.channels.firstOrNull { it.key == k } ?: displayList.firstOrNull { it.key == k } }
+        playback.channelKey?.let { k ->
+            ui.channels.firstOrNull { it.key == k } ?: displayList.firstOrNull { it.key == k }
+                ?: viewModel.channelByKey(k)
+        }
             ?: viewModel.playback.playingChannel?.takeIf { it.key == playback.channelKey }
     }
 
@@ -660,6 +665,8 @@ fun LiveTvPlayerScreen(
         if (before == null || before.first != g.id || scores.size != 2) return@LaunchedEffect
         val scorer = g.sides.firstOrNull { (scores[it.team.id] ?: 0.0) > (before.second[it.team.id] ?: Double.MAX_VALUE) } ?: return@LaunchedEffect
         if (!sportsSettings.goalPopups || sportsSettings.hideScores || g.state != com.nuvio.tv.livetv.sports.GameState.LIVE) return@LaunchedEffect
+        // Only sports where a score is an event: in basketball it would pop up every few seconds.
+        if (com.nuvio.tv.livetv.sports.SportsCatalog.league(g.leagueId)?.sport?.fewScores != true) return@LaunchedEffect
         if (dialog != PlayerDialog.NONE || overlayOpen || sportsGamesOpen || gamePanelOpen || upNext != null) return@LaunchedEffect
         val league = com.nuvio.tv.livetv.sports.SportsCatalog.league(g.leagueId)
         val table = runCatching {
@@ -669,6 +676,13 @@ fun LiveTvPlayerScreen(
         goalNote = GoalNote(g, scorer.team, table)
         delay(8_000)
         goalNote = null
+    }
+    // No Scoring Alerts for the game on screen (alerts for other games still come).
+    DisposableEffect(liveGameHere?.id) {
+        val id = liveGameHere?.id
+        com.nuvio.tv.livetv.sports.SportsLive.watching.value = id
+        com.nuvio.tv.livetv.sports.SportsLive.alerts.value?.let { if (id != null && it.event.id == id) com.nuvio.tv.livetv.sports.SportsLive.done(it) }
+        onDispose { if (com.nuvio.tv.livetv.sports.SportsLive.watching.value == id) com.nuvio.tv.livetv.sports.SportsLive.watching.value = null }
     }
     // A Scoring Alert for the same goal would be a second card in the same corner: this one is enough.
     val scoringAlert by com.nuvio.tv.livetv.sports.SportsLive.alerts.collectAsStateWithLifecycle()
@@ -782,7 +796,7 @@ fun LiveTvPlayerScreen(
         }
     }
 
-    CompositionLocalProvider(LocalLiveSolidHighlight provides settings.solidHighlight) {
+    CompositionLocalProvider {
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -845,6 +859,13 @@ fun LiveTvPlayerScreen(
                 // ---- the remote's Fast Forward and Rewind: in catch-up and recordings 10 seconds
                 // a press (held, faster), in Rewind Anytime 30 seconds, wherever the highlight is.
                 val mediaCode = e.nativeKeyEvent.keyCode
+                // ---- the remote's Stop button: stops playback, wherever the highlight is.
+                if (mediaCode == AndroidKeyEvent.KEYCODE_MEDIA_STOP) {
+                    if (e.type == KeyEventType.KeyDown && e.nativeKeyEvent.repeatCount == 0) {
+                        closeFull(); bannerVisible = false; onStop()
+                    }
+                    return@onPreviewKeyEvent true
+                }
                 if (mediaCode == AndroidKeyEvent.KEYCODE_MEDIA_FAST_FORWARD || mediaCode == AndroidKeyEvent.KEYCODE_MEDIA_REWIND ||
                     mediaCode == AndroidKeyEvent.KEYCODE_MEDIA_SKIP_FORWARD || mediaCode == AndroidKeyEvent.KEYCODE_MEDIA_SKIP_BACKWARD
                 ) {
@@ -1755,11 +1776,26 @@ fun LiveTvPlayerScreen(
         goalNote?.let { n ->
             com.nuvio.tv.livetv.sports.GoalPopup(n.event, n.team, n.table, modifier = Modifier.align(Alignment.TopEnd))
         }
-        if (playback.channelKey != null && recordings.any { it.channelKey == playback.channelKey && it.isRecording }) {
+        // REC mark: shows when you land on a channel that's recording, then fades away.
+        val recordingThisChannel = playback.channelKey != null &&
+            recordings.any { it.channelKey == playback.channelKey && it.isRecording }
+        var recMarkVisible by remember(playback.channelKey) { mutableStateOf(true) }
+        LaunchedEffect(playback.channelKey, recordingThisChannel) {
+            if (recordingThisChannel) {
+                recMarkVisible = true
+                delay(5000)
+                recMarkVisible = false
+            }
+        }
+        AnimatedVisibility(
+            visible = recordingThisChannel && recMarkVisible,
+            enter = fadeIn(),
+            exit = fadeOut(),
+            modifier = Modifier.align(Alignment.TopEnd)
+        ) {
             LiveText(
                 "● REC",
                 modifier = Modifier
-                    .align(Alignment.TopEnd)
                     .padding(top = 24.dp, end = 28.dp)
                     .clip(RoundedCornerShape(8.dp))
                     .background(Color.Black.copy(alpha = 0.6f))
@@ -2077,7 +2113,7 @@ private fun TrackDialog(
                     selected = o.selected,
                     onClick = { onPick(o) }
                 ) { f ->
-                    LiveText((if (o.selected) "✓  " else "") + o.label, color = focusedTextColor(f))
+                    LiveText((if (o.selected) "✓  " else "") + o.label, color = if (o.selected && !f) NuvioTheme.colors.OnSecondary else focusedTextColor(f))
                 }
             }
             if (more.isNotEmpty()) {
@@ -2096,7 +2132,7 @@ private fun TrackDialog(
                             selected = o.selected,
                             onClick = { onPick(o) }
                         ) { f ->
-                            LiveText((if (o.selected) "✓  " else "") + o.label, color = focusedTextColor(f))
+                            LiveText((if (o.selected) "✓  " else "") + o.label, color = if (o.selected && !f) NuvioTheme.colors.OnSecondary else focusedTextColor(f))
                         }
                     }
                 }

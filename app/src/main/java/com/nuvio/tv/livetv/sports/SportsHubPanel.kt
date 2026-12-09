@@ -43,7 +43,7 @@ import kotlinx.coroutines.delay
  * the picked league has nothing on the day ("Showing the next match day").
  */
 
-/** A league's button on All Events' league row: its mark and name, filled white when picked. */
+/** A league's button on All Events' league row: its mark and name, filled with the theme colour when picked. */
 @Composable
 internal fun LeagueChip(league: League?, label: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
@@ -54,7 +54,7 @@ internal fun LeagueChip(league: League?, label: String, selected: Boolean, modif
             .clip(shape)
             .background(
                 when {
-                    selected -> Color.White
+                    selected -> NuvioTheme.colors.Secondary
                     focused -> SportsLook.CardRaised
                     else -> SportsLook.Card
                 }
@@ -69,7 +69,7 @@ internal fun LeagueChip(league: League?, label: String, selected: Boolean, modif
             LeagueMark(league, 22.dp)
             Spacer(Modifier.width(7.dp))
         }
-        LiveText(label, color = if (selected) SportsLook.Ink else Color.White, size = 12.sp, weight = FontWeight.ExtraBold)
+        LiveText(label, color = if (selected) NuvioTheme.colors.OnSecondary else Color.White, size = 12.sp, weight = FontWeight.ExtraBold)
     }
 }
 
@@ -126,7 +126,7 @@ internal fun HubIdlePanel(
         Spacer(Modifier.height(6.dp))
         LiveText(
             when {
-                !hasChannels -> "Add a playlist in Live TV settings to watch games here"
+                !hasChannels -> "No playlist yet: add one in Settings › Live TV › Playlists & Guides to watch games here"
                 ms.isEmpty() && ev.state == GameState.POST -> "Finished  ·  OK: results, highlights and replays"
                 ms.isEmpty() -> "Not found on your channels yet  ·  OK: game page"
                 ms.size == 1 -> "On ${ms[0].channel.name}  ·  Hold OK to watch it here"

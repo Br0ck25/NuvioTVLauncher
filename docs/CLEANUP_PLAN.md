@@ -20,7 +20,7 @@ on a Nuvio One base; since 1.3.0 the base is NuvioPlusIPTV (Step 0) and the clea
 | Decision | Choice |
 |---|---|
 | Relationship with Nuvio One | **Hard fork.** We stop merging Nuvio One releases. All code is ours to change. Wanted upstream fixes are copied over by hand, with their tag named in the commit message. |
-| Base (1.3.0) | **NuvioPlusIPTV 1.2.0-beta.4.3** (`UPSTREAM_BASE`), the app Nuvio One is built on. Kept from ours: the launcher and apps, the phone layout, Live TV lists, the setup screens, our Home and Settings additions and our bug fixes. Kept from Nuvio One: OneTube and Music. Dropped: Curio, AniList, WeTrakr, Nuvio One's Downloads (NuvioPlusIPTV has its own), VLC, our seek previews (NuvioPlusIPTV has its own seek thumbnails). Still a hard fork: fixes are copied by hand. |
+| Base (1.3.0) | **NuvioPlusIPTV 1.2.0-beta.5.1** (`UPSTREAM_BASE`; 1.2.0-beta.4.3 until Dec 9), the app Nuvio One is built on. Kept from ours: the launcher and apps, the phone layout, Live TV lists, the setup screens, our Home and Settings additions and our bug fixes. Kept from Nuvio One: OneTube and Music. Dropped: Curio, AniList, WeTrakr, Nuvio One's Downloads (NuvioPlusIPTV has its own), VLC, our seek previews (NuvioPlusIPTV has its own seek thumbnails). Still a hard fork: fixes are copied by hand. |
 | Features | **Keep every feature.** This clean-up removes dead code and fixes problems. It doesn't take features out. |
 | Branch | **`1.2.5`**, with `dev`'s work merged in. The clean-up lands here, not on `dev`. |
 
@@ -102,7 +102,7 @@ Paste this as the first message of a new AI coding session on this repo:
 
 ### Where things stand
 
-- Branch `1.3.0-npi` is the work branch (pushed). Base: NuvioPlusIPTV 1.2.0-beta.4.3 (`UPSTREAM_BASE`), with our
+- Branch `1.3.0-npi` is the work branch (pushed). Base: NuvioPlusIPTV 1.2.0-beta.5.1 (`UPSTREAM_BASE`; was 1.2.0-beta.4.3), with our
   launcher layer, OneTube and Music on top. `dev` and `1.2.5` are the old Nuvio One-based line; don't build on them.
 - Done: Step 0 (the move), the cloud part of the Step 3 baseline (table in Step 3), and Step 4's whole-repo passes
   on the new base (unused files, markers, resources, imports). Step 4's per-package leftovers (detekt's unused
@@ -950,6 +950,7 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-09 | 0 | NuvioPlusIPTV 1.2.0-beta.4.3 → 1.2.0-beta.5.1 brought over in one commit: its changes applied three-way on `UPSTREAM_BASE` (66 clashes resolved, no merge history). Kept ours: the remote buttons stay removed (its per-setting sharing entry too), our phone layout, Title Case, our watched-game alert hook beside its own. Taken from it: the Calendar redesign (re-check on a phone), the profile copy dialogs | this commit |
 | 2026-12-09 | 8 | Release build profiled: 23.0 min; R8 is the floor (8.5 min, all cores), lint 2.3 min | this commit |
 | 2026-12-09 | 8 | Build speed, second pass: developer build (`-PdevAbi`), library lint-vital skipped, unused BuildConfig off, CI caches; native libraries measured | `ce459a6`, `30ca068`, `6a070fa`, this commit |
 | 2026-12-09 | 8 | Build speed, first pass: debug builds skip lint-vital, build cache and parallel on, OpenVPN for ARM only, clean fixed | `4201cb6`, `7ba44e7`, `a8bfe01`, `ea58cb9` |
