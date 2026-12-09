@@ -661,12 +661,18 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       Fixed: the game page swallows the rest of a press that began before it opened, using the same guard
       as Sports pop-ups (`swallowPressFromBefore`, `SportsPressGuard.kt`). Check on a device.
 - [ ] Sports, My Sports: the on-screen player stays black instead of playing the item.
+- [x] Sports, game page: Back from full screen returns to the game page but also opens the side menu.
+      Fixed: Live TV leaves full screen on Back's key-down and marks the rest of the press to be swallowed,
+      but the older side menu cleared that mark on every page change, so the key-up reached the menu's Back
+      handler on Sports. A new Back press now clears a leftover mark itself, and the page-change reset is
+      gone. Check on a device.
 
 ## Log
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-09 | 5 | Bug: holding OK on a Sports tile no longer also presses the game page's first item | this commit |
+| 2026-12-09 | 5 | Bug: Back from full screen to a Sports game page no longer opens the side menu | this commit |
+| 2026-12-09 | 5 | Bug: holding OK on a Sports tile no longer also presses the game page's first item | 2c79e26 |
 | 2026-12-09 | 5 | Large files: SportsRepository split into eight files by responsibility | 4f8a1be |
 | 2026-12-08 | 5 | Large files: Continue Watching split into Next Up, enrichment, metadata and pipeline | 36049a0 |
 | 2026-12-08 | 5 | Large files: details screen content, backdrop and return focus in their own files | 0c2d758 |

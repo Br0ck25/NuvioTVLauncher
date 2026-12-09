@@ -1787,6 +1787,7 @@ open class MainActivity : ComponentActivity() {
         }
         if (ambientIdleController.consumeKeyEvent(event)) return true
         if (event.keyCode == KeyEvent.KEYCODE_BACK) {
+            if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) longPressBackHeld.value = false // A new press: the last one's swallow is over
             if (longPressBackHeld.value) {
                 if (event.action == KeyEvent.ACTION_UP) longPressBackHeld.value = false
                 return true
@@ -1948,7 +1949,6 @@ private fun LegacySidebarScaffold(
     var legacyDrawerInteractionVersion by remember { mutableStateOf(0) }
 
     LaunchedEffect(currentRoute) {
-        longPressBackHeld.value = false
         drawerState.setValue(DrawerValue.Closed)
     }
 
