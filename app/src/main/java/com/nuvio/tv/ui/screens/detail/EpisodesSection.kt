@@ -108,6 +108,7 @@ import com.nuvio.tv.ui.components.ImdbRatingSourceLabel
 import com.nuvio.tv.ui.components.LightweightCard
 import com.nuvio.tv.ui.components.MonochromePosterPlaceholder
 import com.nuvio.tv.ui.components.NuvioDialog
+import com.nuvio.tv.ui.components.RewatchMarker
 import com.nuvio.tv.ui.components.WatchedMarker
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.domain.model.CardDepthSurface
@@ -116,7 +117,9 @@ import com.nuvio.tv.ui.components.nuvioCardDepth
 import android.text.format.DateFormat
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.shadow
+import java.text.SimpleDateFormat
 import java.util.Locale
+import java.util.TimeZone
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.util.localizeEpisodeTitle
 import com.nuvio.tv.ui.util.SmoothDownscaleTransformation
@@ -349,7 +352,7 @@ private fun SeasonTab(
                 }
             },
             modifier = Modifier
-                .mobileTap(onClick = { onClick(season) }, onLongPress = { onLongPress(season) }) // A finger tap in the mobile view
+                .mobileTap(onClick = { onClick(season) }, onLongPress = { onLongPress(season) }) // Fork: a finger tap in the mobile view
                 .focusRequester(focusRequester)
                 .focusProperties {
                     canFocus = isFocusEnabled
@@ -492,6 +495,7 @@ fun EpisodesRow(
     episodeProgressMap: Map<Pair<Int, Int>, com.nuvio.tv.domain.model.WatchProgress> = emptyMap(),
     episodeRatings: Map<Pair<Int, Int>, Double> = emptyMap(),
     watchedEpisodes: Set<Pair<Int, Int>> = emptySet(),
+    rewatchedEpisodes: Set<Pair<Int, Int>> = emptySet(),
     episodeWatchedPendingKeys: Set<String> = emptySet(),
     blurUnwatchedEpisodes: Boolean = false,
     episodeOptionsOverlayStyle: EpisodeOptionsOverlayStyle = EpisodeOptionsOverlayStyle.ARTWORK,
@@ -499,8 +503,11 @@ fun EpisodesRow(
     onEpisodeClick: (Video) -> Unit,
     canPlayEpisode: (Video) -> Boolean = { true },
     onEpisodeManualPlayClick: (Video) -> Unit = onEpisodeClick,
+    onDownload: ((Video) -> Unit)? = null,
     onEpisodeStartFromBeginningClick: (Video) -> Unit = onEpisodeClick,
     onToggleEpisodeWatched: (Video) -> Unit,
+    onMarkEpisodeRewatched: (Video) -> Unit = {},
+    onUnmarkEpisodeRewatched: (Video) -> Unit = {},
     showManualPlayOption: Boolean = false,
     onMarkSeasonWatched: (Int) -> Unit = {},
     onMarkSeasonUnwatched: (Int) -> Unit = {},
@@ -524,7 +531,7 @@ fun EpisodesRow(
 ) {
     val dedupedEpisodes = remember(episodes) { episodes.distinctBy { it.id } }
     var optionsEpisode by remember { mutableStateOf<Video?>(null) }
-    // Record and the Live TV options for the episode whose menu is open.
+    // Live TV fork: Record and the Live TV options for the episode whose menu is open.
     val liveTvLines = com.nuvio.tv.livetv.calendar.rememberEpisodeLiveTv(
         optionsEpisode?.id, optionsEpisode?.season, optionsEpisode?.episode
     )
@@ -649,6 +656,7 @@ fun EpisodesRow(
             val progress = remember(seasonEp, episodeProgressMap) { seasonEp?.let { episodeProgressMap[it] } }
             val imdbRating = remember(seasonEp, episodeRatings) { seasonEp?.let { episodeRatings[it] } }
             val isMarkedWatched = remember(seasonEp, watchedEpisodes) { seasonEp?.let { watchedEpisodes.contains(it) } ?: false }
+            val isMarkedRewatched = remember(seasonEp, rewatchedEpisodes) { seasonEp?.let { rewatchedEpisodes.contains(it) } ?: false }
             val episodeFocusRequester = remember(episode.id) { episodeFocusRequesters.getOrPut(episode.id) { FocusRequester() } }
             val episodeOnClick = remember(episode, onEpisodeClick) { { onEpisodeClick(episode) } }
             val episodeOnLongPress = remember(episode.id) { { optionsEpisode = episode } }
@@ -662,6 +670,7 @@ fun EpisodesRow(
                 watchProgress = progress,
                 imdbRating = imdbRating,
                 isMarkedWatched = isMarkedWatched,
+                isMarkedRewatched = isMarkedRewatched,
                 blurUnwatched = blurUnwatchedEpisodes,
                 suppressMarquee = isOverlayOpen,
                 cardMetrics = cardMetrics,
@@ -696,6 +705,10 @@ fun EpisodesRow(
                 selectedEpisode.episode?.let { episode -> episodeRatings[season to episode] }
             },
             isWatched = selectedWatched,
+            isRewatched = selectedEpisode.season?.let { season ->
+                selectedEpisode.episode?.let { episode -> rewatchedEpisodes.contains(season to episode) }
+            } ?: false,
+            hasActiveRewatch = rewatchedEpisodes.isNotEmpty(),
             blurUnwatchedEpisodes = blurUnwatchedEpisodes,
             style = episodeOptionsOverlayStyle,
             isPending = isPending,
@@ -713,7 +726,15 @@ fun EpisodesRow(
                 adjacentEpisode(dedupedEpisodes, selectedEpisode, step)?.let { optionsEpisode = it }
             },
             isPlayEnabled = canPlayEpisode(selectedEpisode),
-            extraActions = liveTvLines.map { (label, act) -> label to { optionsEpisode = null; act() } },
+            extraActions = buildList {
+                if (onDownload != null && selectedEpisode.season != null && selectedEpisode.episode != null) {
+                    add("Download episode" to {
+                        optionsEpisode = null
+                        onDownload(selectedEpisode)
+                    })
+                }
+                liveTvLines.forEach { (label, action) -> add(label to { optionsEpisode = null; action() }) }
+            },
             onPlay = {
                 onEpisodeClick(selectedEpisode)
                 optionsEpisode = null
@@ -734,6 +755,14 @@ fun EpisodesRow(
             showPlayManually = showManualPlayOption && canPlayEpisode(selectedEpisode),
             onToggleWatched = {
                 onToggleEpisodeWatched(selectedEpisode)
+                optionsEpisode = null
+            },
+            onMarkRewatched = {
+                onMarkEpisodeRewatched(selectedEpisode)
+                optionsEpisode = null
+            },
+            onUnmarkRewatched = {
+                onUnmarkEpisodeRewatched(selectedEpisode)
                 optionsEpisode = null
             },
             onMarkSeasonWatched = {
@@ -760,6 +789,7 @@ private fun EpisodeCard(
     watchProgress: com.nuvio.tv.domain.model.WatchProgress? = null,
     imdbRating: Double? = null,
     isMarkedWatched: Boolean = false,
+    isMarkedRewatched: Boolean = false,
     blurUnwatched: Boolean = false,
     suppressMarquee: Boolean = false,
     cardMetrics: EpisodeCardMetrics,
@@ -790,10 +820,16 @@ private fun EpisodeCard(
     val progressPercent = remember(watchProgress) { watchProgress?.progressPercentage ?: 0f }
     val showProgress = remember(watchProgress) { watchProgress?.isInProgress() == true }
     val showCompletedBadge = isWatched
+    // The check marks any watched episode. The R beside it is the rewatch marker and only appears
+    // when the running session has covered this exact episode.
+    val showRewatchBadge = showCompletedBadge && isMarkedRewatched
     val showNotStartedBadge = !showCompletedBadge && !showProgress
     val isUnavailable = remember(episode.available) { episode.available == false }
     val cardBgColor = NuvioTheme.colors.BackgroundCard
     val isFocusedState = remember { mutableStateOf(false) }
+    val cardCornerRadius = remember(cardMetrics.cornerRadius, density) {
+        with(density) { cardMetrics.cornerRadius.toPx() }
+    }
     var isFocused by isFocusedState
     var longPressTriggered by remember { mutableStateOf(false) }
     val longPressKeyTracker = rememberLongPressKeyTracker()
@@ -804,6 +840,18 @@ private fun EpisodeCard(
     }
     val thumbnailHeightPx = remember(cardMetrics.cardHeight, density) {
         with(density) { cardMetrics.cardHeight.roundToPx() }
+    }
+    val overlayBrush = remember {
+        Brush.verticalGradient(
+            colorStops = arrayOf(
+                0.0f to Color.Transparent,
+                0.15f to Color.Black.copy(alpha = 0.08f),
+                0.35f to Color.Black.copy(alpha = 0.28f),
+                0.60f to Color.Black.copy(alpha = 0.72f),
+                0.85f to Color.Black.copy(alpha = 0.90f),
+                1.0f to Color.Black.copy(alpha = 0.96f)
+            )
+        )
     }
     val typography = MaterialTheme.typography
     val episodeBadgeStyle = remember(typography, cardMetrics) {
@@ -1175,16 +1223,27 @@ private fun EpisodeCard(
             }
 
             if (showCompletedBadge) {
-                WatchedMarker(
+                Row(
                     modifier = Modifier
                         .align(Alignment.TopEnd)
                         .padding(
                             end = cardMetrics.statusBadgeInset,
                             top = cardMetrics.statusBadgeInset
                         ),
-                    size = cardMetrics.statusBadgeSize,
-                    iconSize = cardMetrics.statusIconSize
-                )
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    if (showRewatchBadge) {
+                        RewatchMarker(
+                            size = cardMetrics.statusBadgeSize,
+                            iconSize = cardMetrics.statusRewatchIconSize
+                        )
+                    }
+                    WatchedMarker(
+                        size = cardMetrics.statusBadgeSize,
+                        iconSize = cardMetrics.statusIconSize
+                    )
+                }
             }
 
             if (isUnavailable) {
@@ -1307,6 +1366,7 @@ private data class EpisodeCardMetrics(
     val progressBarHeight: Dp,
     val statusBadgeSize: Dp,
     val statusIconSize: Dp,
+    val statusRewatchIconSize: Dp,
     val statusBadgeInset: Dp
 )
 
@@ -1337,7 +1397,8 @@ private fun rememberEpisodeCardMetrics(posterCardCornerRadiusDp: Int = 12): Epis
                 imdbLogoHeight = 14.dp,
                 progressBarHeight = NuvioTheme.spacing.xs,
                 statusBadgeSize = NuvioTheme.spacing.xxl,
-                statusIconSize = 20.dp,
+                statusIconSize = 23.dp,
+                statusRewatchIconSize = 26.dp,
                 statusBadgeInset = NuvioTheme.spacing.lg
             )
 
@@ -1362,7 +1423,8 @@ private fun rememberEpisodeCardMetrics(posterCardCornerRadiusDp: Int = 12): Epis
                 imdbLogoHeight = 13.dp,
                 progressBarHeight = NuvioTheme.spacing.xs,
                 statusBadgeSize = 28.dp,
-                statusIconSize = 18.dp,
+                statusIconSize = 20.dp,
+                statusRewatchIconSize = 23.dp,
                 statusBadgeInset = 14.dp
             )
 
@@ -1387,7 +1449,8 @@ private fun rememberEpisodeCardMetrics(posterCardCornerRadiusDp: Int = 12): Epis
                 imdbLogoHeight = NuvioTheme.spacing.md,
                 progressBarHeight = NuvioTheme.spacing.xs,
                 statusBadgeSize = NuvioTheme.spacing.xl,
-                statusIconSize = NuvioTheme.spacing.lg,
+                statusIconSize = 17.dp,
+                statusRewatchIconSize = 19.dp,
                 statusBadgeInset = NuvioTheme.spacing.md
             )
 
@@ -1412,7 +1475,8 @@ private fun rememberEpisodeCardMetrics(posterCardCornerRadiusDp: Int = 12): Epis
                 imdbLogoHeight = 11.dp,
                 progressBarHeight = NuvioTheme.spacing.xs,
                 statusBadgeSize = 22.dp,
-                statusIconSize = 14.dp,
+                statusIconSize = 16.dp,
+                statusRewatchIconSize = 18.dp,
                 statusBadgeInset = 10.dp
             )
         }
@@ -1435,7 +1499,7 @@ private fun formatEpisodeCardDate(isoDate: String): String {
     val bestPattern = android.text.format.DateFormat.getBestDateTimePattern(locale, "dMMMMy")
     val formatter = java.time.format.DateTimeFormatter.ofPattern(bestPattern, locale)
     val localDate = parseEpisodeReleaseLocalDate(isoDate) ?: return ""
-    // Episodes not out yet say when they air (instead of looking like they're missing).
+    // Live TV fork: episodes not out yet say when they air (instead of looking like they're missing).
     if (localDate.isAfter(java.time.LocalDate.now())) return "Airs " + formatter.format(localDate)
     return formatter.format(localDate)
 }

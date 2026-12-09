@@ -3,6 +3,9 @@
 package com.nuvio.tv.livetv.sports
 
 import com.nuvio.tv.R
+import com.nuvio.tv.remote.RemoteAction
+import com.nuvio.tv.remote.RemoteScreen
+import com.nuvio.tv.remote.host.RemoteActionHost
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -43,6 +46,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -50,6 +54,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.structuralEqualityPolicy
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -62,8 +67,12 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.layout.boundsInRoot
@@ -189,7 +198,6 @@ object SportsLaunch {
     private var picked by mutableStateOf<Pair<String, String>?>(null)
     fun pickGame(eventId: String?, channelKey: String?) {
         picked = if (eventId != null && channelKey != null) channelKey to eventId else null
-        SportsLive.picked.value = picked
     }
     /** The game picked on [channelKey], or null when that channel wasn't started from a game. */
     fun pickedGame(channelKey: String?): String? =
@@ -268,6 +276,9 @@ fun SportsScreen(
     val hubFocus = remember { mutableStateOf<String?>(null) }
     val gameCardFocus = remember { GameCardFocus() }
     var focusedGameId by remember { mutableStateOf<String?>(null) }
+    val hasFocusedGame by remember {
+        derivedStateOf(structuralEqualityPolicy()) { focusedGameId != null }
+    }
     var openId by rememberSaveable { mutableStateOf<String?>(null) }
     // The page the open game came from (the Calendar): Back goes back there, not to the hub.
     var fromRoute by rememberSaveable { mutableStateOf<String?>(null) }
@@ -387,7 +398,7 @@ fun SportsScreen(
     var root by remember { mutableStateOf<Rect?>(null) }
     val videoSlot: @Composable (Modifier) -> Unit = { m -> VideoSlot(m) { slot = it } }
 
-    // A phone's Sports page starts with nothing playing (not what Live TV had on)
+    // Fork: a phone's Sports page starts with nothing playing (not what Live TV had on)
     LaunchedEffect(Unit) { if (com.nuvio.tv.mobile.MobileMode.scaffoldShown && !rowsReturning && SportsLaunch.peekFocusEvent() == null) viewModel.stopPlayback() }
     DisposableEffect(Unit) {
         viewModel.repo.setViewing(true)
@@ -428,7 +439,7 @@ fun SportsScreen(
             else -> { SportsLaunch.pickGame(ev.id, m.channel.key); viewModel.playHere(m) }
         }
     }
-    /** Quickly watch a game's best channel. */
+    /** Hold OK on a game: its best channel, straight away. */
     fun quickWatch(ev: SportsEvent) {
         val m = matches[ev.id]?.firstOrNull()
         if (m == null && ev.state == GameState.POST) {
@@ -440,16 +451,6 @@ fun SportsScreen(
             videoOn && ev.state != GameState.POST -> { SportsLaunch.pickGame(ev.id, m.channel.key); viewModel.playHere(m) }
             else -> watch(ev, m)
         }
-    }
-    /**
-     * OK on a game: its first channel, straight away. A game with no channel found yet (or one
-     * not on for a while) opens its page instead, which is where a channel is chosen. Hold OK
-     * is the reverse: the page, with every channel listed.
-     */
-    fun playOrOpen(ev: SportsEvent) {
-        if (matches[ev.id].isNullOrEmpty()) {
-            fromRoute = null; fromLabel = null; openId = ev.id
-        } else quickWatch(ev)
     }
 
     // Back up to the top bar: the button of the page you're on (My Sports if that fails), so one
@@ -474,6 +475,36 @@ fun SportsScreen(
         val key = playingKey ?: return
         SportsLaunch.openedFromSports(playingEventId(key, events, matches, System.currentTimeMillis()))
         onOpenLive()
+    }
+    val remoteContext = androidx.compose.ui.platform.LocalContext.current
+    RemoteActionHost(
+        screen = RemoteScreen.SPORTS,
+        enabled = hasFocusedGame && !picker && fixFor == null && tableReq == null &&
+            openId == null && !topBarFocused
+    ) { action ->
+        fun unavailable() = LiveTvNotice.show(remoteContext.getString(com.nuvio.tv.R.string.remote_action_unavailable))
+        val focusedGame = focusedGameId?.let { id -> known.firstOrNull { it.id == id } }
+        when (action) {
+            RemoteAction.RETURN_FULLSCREEN -> {
+                if (videoOn && playingKey != null && playingNow) backToFullscreen() else unavailable()
+                true
+            }
+            RemoteAction.PLAY_PAUSE -> {
+                if (videoOn && playingKey != null) viewModel.togglePreviewPause() else unavailable()
+                true
+            }
+            RemoteAction.SHOW_INFO -> {
+                if (focusedGame == null) unavailable()
+                else { fromRoute = null; fromLabel = null; openId = focusedGame.id }
+                true
+            }
+            RemoteAction.ACTIVATE -> {
+                if (focusedGame == null) unavailable() else quickWatch(focusedGame)
+                true
+            }
+            RemoteAction.NONE -> true
+            else -> false
+        }
     }
     com.nuvio.tv.livetv.ui.FrameMeter("Sports")
     // A finished game's replays are looked for as soon as its card is highlighted.
@@ -613,6 +644,7 @@ fun SportsScreen(
                 onBackToTop = { hubToTop(toPage = true) },
                 onTopBarFocus = { topBarFocused = it },
                 events = events,
+                known = known,
                 rowsState = rowsState,
                 rowState = { key, start -> rowStates.getOrPut(key) { androidx.compose.foundation.lazy.LazyListState(start) } },
                 lastRowFocus = rowFocus[0],
@@ -649,7 +681,6 @@ fun SportsScreen(
                 // Opened here: Back comes back here.
                 onOpen = { ev -> fromRoute = null; fromLabel = null; openId = ev.id },
                 onQuickWatch = ::quickWatch,
-                onPlay = ::playOrOpen,
                 onPick = { picker = true },
                 onOpenMultiview = { onOpenMultiview(viewModel.prepareMultiview()) },
                 onWatchChannel = { ch -> SportsLaunch.openedFromSports(); viewModel.watchChannel(ch); onOpenLive() }
@@ -722,13 +753,14 @@ private fun VideoLayer(
     }
     val place = if (placed) with(density) {
         Modifier
-            .offset { IntOffset((slot.left - root.left).toInt(), (slot.top - root.top).toInt()) }
-            .size(slot.width.toDp(), slot.height.toDp())
+            .offset { IntOffset((slot!!.left - root!!.left).toInt(), (slot.top - root.top).toInt()) }
+            .size(slot!!.width.toDp(), slot.height.toDp())
     } else Modifier.size(1.dp)
     if (!hidden || placed) LivePlayerSurface(
         player = player, subtitleAppearance = subtitleAppearance, useSurfaceView = true, modifier = place, onAttached = onAttached
     )
     if (!placed) return
+    val bg = NuvioTheme.colors.Background
     val backdropResolved = com.nuvio.tv.livetv.ui.resolveBackdrop(backdrop)
     val accent = NuvioTheme.colors.Secondary
     val glowTop = NuvioTheme.colors.BackgroundElevated
@@ -738,7 +770,7 @@ private fun VideoLayer(
             .drawBehind {
                 // Rounded corners: exactly what's behind them (the page colour and the glow) over
                 // the picture's square corners, then the rounded window cut back out.
-                val dx = slot.left - root.left
+                val dx = slot!!.left - root!!.left
                 val dy = slot.top - root.top
                 translate(-dx, -dy) {
                     drawGuideBackdrop(backdropResolved, root.width, root.height)
@@ -768,6 +800,7 @@ private fun VideoLayer(
 @Composable
 private fun SportsHub(
     events: List<SportsEvent>,
+    known: List<SportsEvent>,
     rowsState: androidx.compose.foundation.lazy.LazyListState,
     rowState: (String, Int) -> androidx.compose.foundation.lazy.LazyListState,
     lastRowFocus: String?,
@@ -812,8 +845,6 @@ private fun SportsHub(
     viewModel: SportsViewModel,
     onOpen: (SportsEvent) -> Unit,
     onQuickWatch: (SportsEvent) -> Unit,
-    /** OK on a game card: play its first channel (or open the page when it has none). */
-    onPlay: (SportsEvent) -> Unit,
     onPick: () -> Unit,
     onOpenMultiview: () -> Unit,
     onWatchChannel: (LiveChannel) -> Unit
@@ -901,31 +932,6 @@ private fun SportsHub(
         DaySections(emptyList(), emptyList(), emptyList(), emptyList(), 0)
     }
     val columns = if (videoOn) 1 else 2
-
-    // A league's page also lists that league's own channels (NFL Network and NFL RedZone on the
-    // NFL page), so they are one OK away instead of only under League Networks.
-    val networksFound by viewModel.repo.leagueNetworks.collectAsStateWithLifecycle()
-    // The league whose channels show: a league page, or the league picked on All Events.
-    val networkLeague = leagueView ?: if (effectiveChip == CHIP_ALL) leaguePick else null
-    val networkTiles = remember(networksFound, settings, networkLeague) {
-        if (networkLeague == null) emptyList()
-        else {
-            val picked = settings.leagueNetworkChannels.values.toSet()
-            val byKey = if (picked.isEmpty()) emptyMap() else viewModel.repo.channelsForPicker().filter { it.key in picked }.associateBy { it.key }
-            LeagueNetworks.tiles(networksFound, settings, byKey).filter { networkLeague in it.network.leagueIds }
-        }
-    }
-    // Hold OK on one: its other copies and the choice of a different channel, as on League Networks.
-    var networkMenu by remember { mutableStateOf<NetworkTile?>(null) }
-    networkMenu?.let { t -> NetworkMenu(t, viewModel, onWatchFull = onWatchChannel, onDismiss = { networkMenu = null }) }
-    fun playNetwork(t: NetworkTile) {
-        val lead = t.lead
-        when {
-            lead == null -> LiveTvNotice.show("No channel found for ${t.network.name}. Choose one under League Networks.")
-            !videoOn || playingKey == lead.key -> onWatchChannel(lead)
-            else -> viewModel.playChannelHere(lead)
-        }
-    }
 
     // All Events: a bar above the games says how many leagues show (and how many you've hidden);
     // OK on it opens the list to turn leagues on and off.
@@ -1107,8 +1113,8 @@ private fun SportsHub(
                 SportsScoresToggle(settings.hideScores, labelPadding = labelPadding) {
                     viewModel.repo.updateSettings { it.copy(hideScores = !it.hideScores) }
                 }
-                if (!com.nuvio.tv.mobile.MobileMode.scaffoldShown) FilterIcon("", "Multiview", false, labelPadding = labelPadding, vector = Icons.Outlined.GridView, labelOnFocus = true, onClick = onOpenMultiview) // No multiview on a phone
-                if (rowsPage || com.nuvio.tv.mobile.MobileMode.scaffoldShown) { // On a phone Follow Teams is always in the bar
+                if (!com.nuvio.tv.mobile.MobileMode.scaffoldShown) FilterIcon("", "Multiview", false, labelPadding = labelPadding, vector = Icons.Outlined.GridView, labelOnFocus = true, onClick = onOpenMultiview) // Fork: no multiview on a phone
+                if (rowsPage || com.nuvio.tv.mobile.MobileMode.scaffoldShown) { // Fork: on a phone Follow Teams is always in the bar
                     FilterIcon("", "Follow Teams & Leagues", false, labelPadding = labelPadding, vector = Icons.Outlined.Edit, labelOnFocus = true, onClick = onPick)
                 }
             }
@@ -1152,15 +1158,12 @@ private fun SportsHub(
             anyToday = dayEvents.isNotEmpty(),
             onShowAll = { onChip(CHIP_ALL) },
             onPick = onPick,
-            // A tap on a phone plays the game in the window
+            // Fork: a tap on a phone plays the game in the window
             onOpen = onOpen,
-            onPlay = onPlay,
+            onQuickWatch = onQuickWatch,
             leaguesLine = if (effectiveChip == CHIP_ALL && leagueView == null) leaguesLine else null,
             leaguesBarReq = leaguesBarReq,
-            onChooseLeagues = { leaguesOpen = true },
-            networkTiles = networkTiles,
-            onPlayNetwork = ::playNetwork,
-            onNetworkOptions = { t -> if (t.lead != null) networkMenu = t else playNetwork(t) }
+            onChooseLeagues = { leaguesOpen = true }
         )
     }
 
@@ -1238,7 +1241,7 @@ private fun SportsHub(
                 onReturned = { focusedOnce = true; onRowsReturned(); onReturned() },
                 jumpToHero = contentJump,
                 onOpen = onOpen,
-                onPlay = onPlay,
+                onQuickWatch = onQuickWatch,
                 onPick = onPick
             )
             LiveText(
@@ -1252,7 +1255,7 @@ private fun SportsHub(
     }
 
     Box(Modifier.fillMaxSize()) {
-    if (videoOn && !com.nuvio.tv.mobile.MobileMode.scaffoldShown) { // A phone stacks the player instead
+    if (videoOn && !com.nuvio.tv.mobile.MobileMode.scaffoldShown) { // Fork: a phone stacks the player instead
         // The same top bar as every Sports page, then the list with the video window beside it.
         // Stops above the hint line at the bottom, so no game sits behind it.
         Column(Modifier.fillMaxSize().padding(start = com.nuvio.tv.mobile.mobileDp(56.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(28.dp, 12.dp), top = 20.dp, bottom = SportsSpace.Bottom)) {
@@ -1295,7 +1298,7 @@ private fun SportsHub(
             dayBar(Modifier.fillMaxWidth())
             sportBar()
             Spacer(Modifier.height(SportsSpace.RowGap))
-            if (videoOn) { videoSlot(Modifier.fillMaxWidth().aspectRatio(16f / 9f)); Spacer(Modifier.height(8.dp)) } // Phone player under the bars
+            if (videoOn) { videoSlot(Modifier.fillMaxWidth().aspectRatio(16f / 9f)); Spacer(Modifier.height(8.dp)) } // Fork: phone player under the bars
             list(Modifier.weight(1f))
         }
     }
@@ -1380,16 +1383,11 @@ private fun GameList(
     onShowAll: () -> Unit,
     onPick: () -> Unit,
     onOpen: (SportsEvent) -> Unit,
-    /** OK on a game card: play its first channel (or open the page when it has none). */
-    onPlay: (SportsEvent) -> Unit,
-    /** All Events only: the "Choose Leagues" bar above the games (null: no bar). */
+    onQuickWatch: (SportsEvent) -> Unit,
+    /** All Events only: the "Edit League List" bar above the games (null: no bar). */
     leaguesLine: String? = null,
     leaguesBarReq: FocusRequester? = null,
-    onChooseLeagues: () -> Unit = {},
-    /** A league page: that league's own channels, shown above its games. */
-    networkTiles: List<NetworkTile> = emptyList(),
-    onPlayNetwork: (NetworkTile) -> Unit = {},
-    onNetworkOptions: (NetworkTile) -> Unit = {}
+    onChooseLeagues: () -> Unit = {}
 ) {
     val playingId = playingEventId(playingKey, sections.live + sections.upcoming + sections.weekLong + sections.finished, matches, now)
     fun playing(ev: SportsEvent) = ev.id == playingId
@@ -1404,30 +1402,6 @@ private fun GameList(
     ) {
         if (leaguesLine != null) item(key = "leagues_bar") {
             LeaguesBar(leaguesLine, if (leaguesBarReq != null) Modifier.focusRequester(leaguesBarReq) else Modifier, onClick = onChooseLeagues)
-        }
-        if (networkTiles.isNotEmpty()) {
-            item(key = "networks_label") { SectionHeader("CHANNELS", count = networkTiles.size) }
-            // Compact cards, side by side (up to 4 per row) so the channels take less height.
-            networkTiles.chunked(4).forEach { row ->
-                item(key = "net_" + row.first().network.id) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        row.forEach { t ->
-                            NetworkCard(
-                                name = t.network.name, mark = t.network.mark, color = t.network.color,
-                                logo = t.lead?.logo, others = t.others.size,
-                                line = t.lead?.name ?: "Not found. Choose one under League Networks",
-                                live = false, found = t.lead != null,
-                                playing = playingKey != null && (t.lead?.key == playingKey || t.others.any { it.key == playingKey }),
-                                modifier = Modifier.weight(1f),
-                                compact = true,
-                                onClick = { onPlayNetwork(t) },
-                                onLongClick = { onNetworkOptions(t) }
-                            )
-                        }
-                        repeat(4 - row.size) { Spacer(Modifier.weight(1f)) }
-                    }
-                }
-            }
         }
         if (!hasChannels) item(key = "nochannels") {
             LiveText(
@@ -1457,8 +1431,8 @@ private fun GameList(
                                 hideScores = settings.hideScores,
                                 playing = playing(ev),
                                 modifier = Modifier.weight(1f).then(if (i == 0) rowFirst else Modifier).focusRequester(requesterFor(ev.id)),
-                                onClick = { onPlay(ev) },
-                                onLongClick = { onOpen(ev) }
+                                onClick = { onOpen(ev) },
+                                onLongClick = { onQuickWatch(ev) }
                             )
                         }
                         repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
@@ -1489,9 +1463,10 @@ private fun GameList(
                                 follows = follows,
                                 reminded = follows.reminders.any { it.eventId == ev.id },
                                 use24h = use24h,
+                                playing = playing(ev),
                                 modifier = Modifier.weight(1f).then(if (i == 0) rowFirst else Modifier).focusRequester(requesterFor(ev.id)),
-                                onClick = { onPlay(ev) },
-                                onLongClick = { onOpen(ev) }
+                                onClick = { onOpen(ev) },
+                                onLongClick = { onQuickWatch(ev) }
                             )
                         }
                         repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
@@ -1889,7 +1864,7 @@ private fun GamePage(
             runCatching { viewModel.repo.standings(ev.leagueId) }
     }
     val preGame = if (ev.state == GameState.PRE && sides.size == 2 && !settings.hideScores)
-        preGameTeams(sides, tables[ev.leagueId], extras) else null
+        preGameTeams(ev, sides, tables[ev.leagueId], extras) else null
 
     // "Channels from": the chosen region's channels only, the rest a click away. Worked out from
     // this game's own dozen matches (no new guide search), so it's instant.
@@ -2387,7 +2362,7 @@ private fun GamePage(
     // Something playing: the two teams' colours wash across the top of the page and fade into it.
     Box(Modifier.fillMaxSize().swallowPressFromBefore(ev.id)) {
     if (showVideo && sides.size == 2) TeamColourWash(sides, Modifier.fillMaxWidth().height(TEAM_WASH_HEIGHT))
-    if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) { // One scrolling column on a phone
+    if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) { // Fork: one scrolling column on a phone
         Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 32.dp)) {
             top()
             Spacer(Modifier.height(8.dp))

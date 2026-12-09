@@ -11,7 +11,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** How the Apps row (a local-only Home row) behaves in the Home catalog sync. */
+/** Launcher: how the Apps row (a local-only Home row) behaves in the Home catalog sync. */
 class LauncherHomeCatalogSyncTest {
 
     @Test

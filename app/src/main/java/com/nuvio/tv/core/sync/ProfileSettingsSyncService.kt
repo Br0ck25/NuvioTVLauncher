@@ -15,13 +15,16 @@ import androidx.datastore.preferences.core.stringSetPreferencesKey
 import com.nuvio.tv.core.auth.AuthManager
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.data.local.AmbientModeDataStore
+import com.nuvio.tv.data.local.ContinueWatchingEnrichmentCache
 import com.nuvio.tv.data.local.ExperienceModeDataStore
 import com.nuvio.tv.data.local.PluginDataStore
 import com.nuvio.tv.data.local.ProfileDataStoreFactory
 import com.nuvio.tv.data.local.StreamBadgeSettingsDataStore
+import com.nuvio.tv.data.local.TmdbSettingsDataStore
 import com.nuvio.tv.data.remote.supabase.SupabaseProfileSetupCopyResult
 import com.nuvio.tv.data.remote.supabase.SupabaseProfileSettingsBlob
 import com.nuvio.tv.domain.model.DiscoverLocation
+import com.nuvio.tv.domain.repository.MetaRepository
 import io.github.jan.supabase.postgrest.Postgrest
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -143,10 +146,7 @@ private val localOnlyPlayerProfileSettingsKeys = setOf(
     "migration_allow_large_target_buffer_off_done",
     "migration_buffer_budget_managed_exo_done",
     "migration_vod_cache_back_buffer_zeroed_done",
-    "nuvio_performance_mode_enabled",
-    // The stream Filters (codec, resolution, HDR, debrid-first) are per device: a 1080p-only filter on a
-    // 4K TV must not follow the profile to the TV that plays 4K.
-    "stream_list_filters"
+    "nuvio_performance_mode_enabled"
 )
 
 // 4K trailers depend on the device's RAM, so a choice made on one device must not reach another.
@@ -185,7 +185,10 @@ class ProfileSettingsSyncService @Inject constructor(
     private val profileDataStoreFactory: ProfileDataStoreFactory,
     private val syncClientIdentity: SyncClientIdentity,
     private val providerCredentialSyncService: ProviderCredentialSyncService,
-    private val mediaServerSyncService: MediaServerSyncService
+    private val mediaServerSyncService: MediaServerSyncService,
+    private val tmdbSettingsDataStore: TmdbSettingsDataStore,
+    private val metaRepository: MetaRepository,
+    private val cwEnrichmentCache: ContinueWatchingEnrichmentCache
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val syncMutex = Mutex()
@@ -215,7 +218,7 @@ class ProfileSettingsSyncService @Inject constructor(
         AmbientModeDataStore.FEATURE
     )
 
-    /** The settings this service keeps per profile (matched profiles follow these). */
+    /** The settings this service keeps per profile (Live TV fork: matched profiles follow these). */
     internal val syncedFeatureNames: List<String> get() = syncedFeatures
 
     init {

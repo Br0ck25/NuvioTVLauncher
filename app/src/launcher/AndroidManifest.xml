@@ -2,7 +2,7 @@
 <!--
   Launcher layer's manifest entries. Merged into every build type (see launcher.gradle.kts) so that
   Nuvio One's main AndroidManifest.xml stays close to upstream. What cannot move here (the singleTask
-  launch mode on MainActivity and the app-icon aliases) is in the main AndroidManifest.xml.
+  launch mode on MainActivity and the app-icon aliases) is listed in LAUNCHER_TOUCHPOINTS.md.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
@@ -11,7 +11,7 @@
         <intent>
             <action android:name="android.settings.HOME_SETTINGS" />
         </intent>
-        <!-- Installed apps are listed through these, and the Home chooser needs the HOME query. -->
+        <!-- Launcher: installed apps are listed through these, and the Home chooser needs the HOME query. -->
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.HOME" />
@@ -87,7 +87,7 @@
         <receiver android:name=".livetv.home.LauncherRowsReceiver" tools:node="remove" />
         <provider android:name=".livetv.home.LauncherImageProvider" tools:node="remove" />
 
-        <!-- Brings the app up on the Home button when Android won't deliver it as the Home app,
+        <!-- Launcher: brings the app up on the Home button when Android won't deliver it as the Home app,
              and re-enables itself after a reboot or update. Authorised by the user (or the phone setup). -->
         <receiver
             android:name=".core.launcher.LauncherBootReceiver"

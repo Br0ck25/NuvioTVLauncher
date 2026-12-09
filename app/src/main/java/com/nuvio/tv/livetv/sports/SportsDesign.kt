@@ -180,7 +180,7 @@ internal fun Modifier.sportsFrame(
 internal fun LeagueMark(league: League?, size: Dp) {
     val logo = league?.let { SportsFeeds.leagueLogos[it.id] }
     when {
-        logo != null -> SportsLogoImage(logo, size, league.name)
+        logo != null -> SportsLogoImage(logo, size, league?.name)
         // A wrestling promotion without an approved logo (AEW, TNA): its name in its colour,
         // lettering only (like the NXT tile), rather than the sport's symbol.
         league != null && league.sport == Sport.WRESTLING && league.short.length <= 4 -> Box(
@@ -646,6 +646,7 @@ internal fun UpcomingRow(
     follows: SportsFollows,
     reminded: Boolean,
     use24h: Boolean,
+    playing: Boolean,
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
     onLongClick: () -> Unit
@@ -1084,7 +1085,7 @@ internal fun SportsChannelRow(
                 }
                 when {
                     problem -> SportsProbeStatusLine(check, now)
-                    withGuide -> {
+                    withGuide && guide != null -> {
                         // "● Live PL: Everton v Liverpool": on now needs no words, the dot says it.
                         val detail = if (focused && !m.sure) line else guide.detail ?: line
                         val text = if (guide.kind == GuideKind.NOW) detail else "${guide.text} · $detail"
@@ -1111,8 +1112,8 @@ internal fun SportsChannelRow(
                 val tier = quality?.tier
                 val rate = quality?.rateBadge
                 if (tier != null || rate != null) Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    if (tier != null) QualityBadge(tier, quality.sizeMeasured, accent)
-                    if (rate != null) QualityBadge(rate, quality.rateMeasured, accent)
+                    if (tier != null) QualityBadge(tier, quality?.sizeMeasured == true, accent)
+                    if (rate != null) QualityBadge(rate, quality?.rateMeasured == true, accent)
                 }
                 if (from.isNotEmpty()) {
                     if (tier != null || rate != null) Spacer(Modifier.height(3.dp))

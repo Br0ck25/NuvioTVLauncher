@@ -50,7 +50,6 @@ import com.nuvio.tv.livetv.sports.SportsEvent
 import com.nuvio.tv.livetv.sports.SportsFollows
 import com.nuvio.tv.livetv.sports.SportsRepository
 import com.nuvio.tv.livetv.sports.TeamLogo
-import com.nuvio.tv.livetv.sports.setViewing
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
@@ -63,7 +62,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /**
- * Your followed teams' score in Home's top bar, in Now Playing's spot (HomeTopBarPlayingSlot). A live game
+ * Launcher: your followed teams' score in Home's top bar, in Now Playing's spot (HomeTopBarPlayingSlot). A live game
  * (several rotate), otherwise yesterday's or today's final, or a game later today. OK opens the game in Sports;
  * holding OK hides it.
  */

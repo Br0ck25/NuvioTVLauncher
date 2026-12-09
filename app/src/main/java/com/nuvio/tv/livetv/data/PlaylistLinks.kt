@@ -65,11 +65,3 @@ internal object PlaylistLinks {
         return true
     }
 }
-
-/** The playlist link kinds LiveTvRepository counts for its report, built once instead of for every line of the playlist. */
-internal object LinkShapes {
-    val LIVE = Regex("""/live/""", RegexOption.IGNORE_CASE)
-    val MOVIE = Regex("""/(movie|movies)/""", RegexOption.IGNORE_CASE)
-    val SERIES = Regex("""/series/""", RegexOption.IGNORE_CASE)
-    val VIDEO_FILE = Regex("""\.(mp4|mkv|avi|mov|wmv|m4v|webm|flv)(\?|$)""", RegexOption.IGNORE_CASE)
-}

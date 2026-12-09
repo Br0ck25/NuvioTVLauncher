@@ -1,7 +1,5 @@
 package com.nuvio.tv.livetv.sports
 
-import android.app.Application
-
 import com.nuvio.tv.data.trailer.InAppYouTubeExtractor
 import com.nuvio.tv.livetv.data.BackgroundWork
 import com.nuvio.tv.livetv.data.EpgDatabase
@@ -34,6 +32,8 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.SQLiteMode
+import kotlin.coroutines.Continuation
+import kotlin.coroutines.intrinsics.suspendCoroutineUninterceptedOrReturn
 
 /**
  * Exercises the actual repository projections before matching. Passing both cards straight to
@@ -41,7 +41,7 @@ import org.robolectric.annotation.SQLiteMode
  * The repository is never started, so the fixture performs no feed or provider requests.
  */
 @RunWith(RobolectricTestRunner::class)
-@Config(application = Application::class, manifest = Config.NONE, sdk = [34])
+@Config(manifest = Config.NONE, sdk = [34])
 @SQLiteMode(SQLiteMode.Mode.NATIVE)
 class SportsKnownChannelsTest {
     private lateinit var database: EpgDatabase
@@ -112,7 +112,7 @@ class SportsKnownChannelsTest {
         assertEquals(listOf(fixture.guide.id), repository.known.value.map { it.id })
         val displayedKnown = SportsEventListings.withContext(repository.known.value, context, fixture.now)
         val page = SportsEventListings.forPage(repository.events.value, displayedKnown, fixture.follows,
-            repository.dayStart(-1), repository.dayStart(2))
+            repository.dayStart(-1), repository.dayStart(2), fixture.now)
         assertEquals(listOf(fixture.imported.id), page.map { it.id })
 
         runQuickMatch()
@@ -136,7 +136,7 @@ class SportsKnownChannelsTest {
         assertTrue(withTimeout(10_000) { repository.listingContext.first { it.isEmpty() } }.isEmpty())
         assertFalse(repository.known.value.any { it.id == fixture.imported.id })
         val displayed = SportsEventListings.forPage(repository.events.value, repository.known.value, chosen,
-            repository.dayStart(-1), repository.dayStart(2))
+            repository.dayStart(-1), repository.dayStart(2), fixture.now)
         assertEquals(listOf(sportsDb.id), displayed.map { it.id })
     }
 
@@ -158,7 +158,7 @@ class SportsKnownChannelsTest {
         withTimeout(10_000) { repository.known.first { it.any { event -> event.id == scored.id } && it.none { event -> event.id == guide.id } } }
         val context = withTimeout(10_000) { repository.listingContext.first { it.any { event -> event.id == guide.id } } }
         val displayedKnown = SportsEventListings.withContext(repository.known.value, context, fixture.now)
-        assertTrue(SportsEventListings.visibleKnown(displayedKnown, fixture.follows).any { it.id == guide.id })
+        assertTrue(SportsEventListings.visibleKnown(displayedKnown, fixture.follows, fixture.now).any { it.id == guide.id })
 
         runQuickMatch()
         val published = awaitMatches(guide.id)
@@ -190,7 +190,8 @@ class SportsKnownChannelsTest {
         @Suppress("UNCHECKED_CAST")
         val reminderContext = field("reminderContext").get(repository) as StateFlow<List<SportsEvent>>
         withTimeout(10_000) { reminderContext.first { it.any { event -> event.id == fixture.imported.id } } }
-        val required = repository.requiredDuringPlayback()
+        val required = SportsRepository::class.java.getDeclaredMethod("requiredDuringPlayback")
+            .apply { isAccessible = true }.invoke(repository) as Set<*>
         assertTrue(required.contains(fixture.imported.leagueId))
         assertEquals(listOf(fixture.guide.id), repository.events.value.map { it.id })
         assertEquals(listOf(fixture.guide.id), repository.known.value.map { it.id })
@@ -265,8 +266,11 @@ class SportsKnownChannelsTest {
         )
     }
 
-    private suspend fun runQuickMatch() {
-        repository.runMatch(true)
+    private suspend fun runQuickMatch(): Unit = suspendCoroutineUninterceptedOrReturn { continuation ->
+        val method = SportsRepository::class.java.getDeclaredMethod(
+            "runMatch", Boolean::class.javaPrimitiveType, Continuation::class.java
+        ).apply { isAccessible = true }
+        method.invoke(repository, true, continuation)
     }
 
     private suspend fun awaitMatches(eventId: String): Map<String, List<ChannelMatch>> = withTimeout(10_000) {

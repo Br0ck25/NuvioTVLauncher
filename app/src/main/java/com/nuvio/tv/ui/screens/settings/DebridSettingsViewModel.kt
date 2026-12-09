@@ -196,6 +196,10 @@ class DebridSettingsViewModel @Inject constructor(
         update { dataStore.setProviderApiKey(providerId, value.trim()) }
     }
 
+    fun validateAndSaveTorboxApiKey(value: String, onSuccess: () -> Unit) {
+        validateAndSaveProviderApiKey(DebridProviders.TORBOX_ID, value, onSuccess)
+    }
+
     fun validateAndSaveProviderApiKey(providerId: String, value: String, onSuccess: () -> Unit) {
         val trimmed = value.trim()
         if (trimmed.isBlank()) {
@@ -259,7 +263,7 @@ class DebridSettingsViewModel @Inject constructor(
             DebridProviders.PREMIUMIZE_ID -> {
                 val clientId = premiumizeClientIdOrThrow()
                 val response = premiumizeApi.startDeviceAuthorization(clientId = clientId)
-                // Say what Premiumize answered instead of a generic failure.
+                // Live TV fork: say what Premiumize answered instead of a generic failure.
                 val data = response.body()?.takeIf { response.isSuccessful }
                     ?: throw IllegalStateException(
                         "Premiumize said: " + (runCatching { response.errorBody()?.string() }.getOrNull()

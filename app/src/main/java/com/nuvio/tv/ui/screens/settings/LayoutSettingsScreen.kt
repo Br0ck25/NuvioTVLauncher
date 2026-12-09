@@ -40,7 +40,10 @@ fun LayoutSettingsScreen(
 ) {
     BackHandler { onBackPress() }
 
-    SettingsStandaloneScaffold {
+    SettingsStandaloneScaffold(
+        title = stringResource(R.string.layout_title),
+        subtitle = stringResource(R.string.layout_subtitle)
+    ) {
         LayoutSettingsContent(viewModel = viewModel)
     }
 }
@@ -58,7 +61,7 @@ fun LayoutSettingsContent(
     val sections = visibleLayoutSections(
         essentialMode = essentialMode,
         focusedPosterHasOptions = uiState.focusedPosterHasOptions()
-    ).let { l -> if (com.nuvio.tv.mobile.rememberIsMobileView()) l.filter { it != LayoutSection.SIDEBAR } else l } // A phone has no sidebar
+    ).let { l -> if (com.nuvio.tv.mobile.rememberIsMobileView()) l.filter { it != LayoutSection.SIDEBAR } else l } // Fork: a phone has no sidebar
     var expandedSections by rememberSaveable(essentialMode) {
         mutableStateOf(if (essentialMode) listOf(LayoutSection.HOME_LAYOUT.name) else emptyList())
     }
@@ -171,7 +174,6 @@ private fun LayoutSectionContent(
     when (section) {
         LayoutSection.HOME_LAYOUT -> LayoutHomeLayoutSection(uiState, onEvent)
         LayoutSection.HOME_CONTENT -> LayoutHomeContentSection(uiState, onEvent)
-        LayoutSection.HOME_ROWS -> LayoutHomeRowsSection()
         LayoutSection.SIDEBAR -> LayoutSidebarSection(uiState, onEvent)
         LayoutSection.CONTINUE_WATCHING -> LayoutContinueWatchingSection(uiState, onEvent)
         LayoutSection.FOCUSED_POSTER -> LayoutFocusedPosterSection(uiState, onEvent)

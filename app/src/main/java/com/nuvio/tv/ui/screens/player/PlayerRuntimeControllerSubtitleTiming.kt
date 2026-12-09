@@ -8,6 +8,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import com.nuvio.tv.core.network.IPv4FirstDns
 import com.nuvio.tv.core.player.SubtitleCharsetDetector
 import okhttp3.HttpUrl
 import okhttp3.OkHttpClient
@@ -401,13 +402,12 @@ internal fun buildSubtitleRequest(
 internal fun executeSubtitleRequest(
     request: Request,
     validated: OkHttpClient = subtitleHttpClient,
-    permissive: OkHttpClient = subtitleUnvalidatedTlsHttpClient,
-    callFactory: (OkHttpClient) -> okhttp3.Call.Factory = { com.nuvio.vpn.android.VpnHttpClient.wrap(it) }
+    permissive: OkHttpClient = subtitleUnvalidatedTlsHttpClient
 ): okhttp3.Response =
     try {
-        callFactory(validated).newCall(request).execute()
+        com.nuvio.vpn.android.VpnHttpClient.wrap(validated).newCall(request).execute()
     } catch (e: SSLException) {
-        callFactory(permissive).newCall(request.withoutCredentialHeaders()).execute()
+        com.nuvio.vpn.android.VpnHttpClient.wrap(permissive).newCall(request.withoutCredentialHeaders()).execute()
     }
 
 private fun PlayerRuntimeController.executeSubtitleDownload(

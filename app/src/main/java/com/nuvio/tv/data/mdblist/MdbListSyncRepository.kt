@@ -66,27 +66,7 @@ class MdbListSyncRepository(
     internal fun currentProjection(): MdbListProgressProjection = mutableProjection.value
         .takeIf { matchesCurrent(it.scope) && auth.state.value.isAuthenticated }?.projection ?: MdbListProgressProjection.Empty
 
-    /**
-     * Returns the current account's snapshot, loading it from disk if needed. When the snapshot is
-     * already published for the current scope and account, it is returned without waiting on the
-     * sync mutex, so readers are not held up by a running sync. Loading, clearing on sign-out and
-     * every write still go through the mutex.
-     */
-    suspend fun ensureLoaded(): MdbListSyncSnapshot? {
-        loadedSnapshot()?.let { return it }
-        return withContext(dispatcher) { mutex.withLock { loadCurrent() } }
-    }
-
-    /** The same early return as [loadCurrent], without the lock; null means "take the locked path". */
-    private fun loadedSnapshot(): MdbListSyncSnapshot? {
-        val scope = auth.scope()
-        if (!matchesCurrent(scope)) return null
-        val authorization = auth.state.value
-        if (!authorization.isAuthenticated) return null
-        val accountId = authorization.user?.id ?: return null
-        val current = mutableState.value
-        return current.snapshot?.takeIf { current.scope == scope && it.accountId == accountId }
-    }
+    suspend fun ensureLoaded() = withContext(dispatcher) { mutex.withLock { loadCurrent() } }
 
     fun refreshAsync(intent: TrackingRefreshIntent) {
         coroutineScope.launch { refresh(intent) }

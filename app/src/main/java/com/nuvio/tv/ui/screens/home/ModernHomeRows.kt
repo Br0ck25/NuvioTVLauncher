@@ -12,7 +12,9 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.gestures.BringIntoViewSpec
 import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
@@ -40,7 +42,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.key
@@ -50,9 +51,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.focus.focusProperties
@@ -63,8 +67,10 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.IntrinsicMeasurable
 import androidx.compose.ui.layout.IntrinsicMeasureScope
@@ -77,10 +83,13 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.constrain
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
@@ -91,20 +100,24 @@ import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Glow
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
+import coil3.Image
 import coil3.compose.AsyncImage
+import coil3.compose.AsyncImagePainter
 import coil3.imageLoader
 import coil3.memory.MemoryCache
 import coil3.request.ImageRequest
+import coil3.request.CachePolicy
 import coil3.request.crossfade
 import coil3.request.transformations
+import com.nuvio.tv.core.image.collectionCover
+import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.FocusedPosterTrailerPlaybackTarget
 import com.nuvio.tv.domain.model.CardDepthSurface
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.ContinueWatchingCardStyle
+import com.nuvio.tv.domain.model.PLACEHOLDER_IMAGE_URL
 import com.nuvio.tv.domain.model.isPlaceholder
 import com.nuvio.tv.ui.components.ContinueWatchingCard
-import com.nuvio.tv.ui.components.UPCOMING_SCHEDULE_CARD_WIDTH
-import com.nuvio.tv.ui.components.continueWatchingArtworkHeight
 import com.nuvio.tv.ui.components.continueWatchingArtworkWidth
 import com.nuvio.tv.ui.components.continueWatchingImageCacheKey
 import com.nuvio.tv.ui.components.continueWatchingImageModel
@@ -127,9 +140,11 @@ import kotlinx.coroutines.delay
 import com.nuvio.tv.ui.util.recompositionHighlighter
 import com.nuvio.tv.ui.util.StableMap
 import com.nuvio.tv.ui.util.StableRef
+import com.nuvio.tv.ui.util.asStable
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.util.rememberLongPressKeyTracker
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.debounce
 
 private const val MODERN_HORIZONTAL_FOCUS_DEBOUNCE_MS = 140L
 private const val POSTER_PREFETCH_DISTANCE = 1
@@ -163,7 +178,6 @@ private fun ModernContinueWatchingRowItem(
     onFocused: () -> Unit,
     onContinueWatchingClick: (ContinueWatchingItem) -> Unit,
     onShowOptions: (ContinueWatchingItem) -> Unit,
-    isUpcomingCard: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     val item = payload.item
@@ -202,7 +216,6 @@ private fun ModernContinueWatchingRowItem(
         cardStyle = continueWatchingCardStyle,
         cornerRadius = continueWatchingCornerRadius,
         isFocused = isCardFocused,
-        isUpcomingCard = isUpcomingCard,
         modifier = modifier
             .focusRequester(requester)
             .onFocusChanged {
@@ -238,6 +251,7 @@ private fun ModernCatalogRowItem(
     expandedTrailerPreviewUrl: () -> String?,
     expandedTrailerPreviewAudioUrl: () -> String?,
     isCatalogItemWatched: (MetaPreview) -> Boolean,
+    isFocusTarget: Boolean = false,
     onFocused: () -> Unit,
     onItemFocus: (MetaPreview) -> Unit,
     onPreloadAdjacentItem: () -> Unit,
@@ -319,18 +333,9 @@ private fun ModernCatalogRowItem(
         }
     }
 
-    // Claim the highlight once, when this card BECOMES the row's target. It used to re-run for as
-    // long as isTargetItem stayed true, and isTargetItem is true the whole time the row is active —
-    // so any moment the card was not focused (moving up into the Live TV row above it, for one)
-    // pulled the highlight straight back down here. Re-arming on `isCardFocused` as well would keep
-    // that behaviour, so only the false→true change of isTargetItem triggers it.
-    var claimedForTarget by remember { mutableStateOf(false) }
     LaunchedEffect(isTargetItem) {
-        if (isTargetItem && !claimedForTarget) {
-            claimedForTarget = true
-            if (!isCardFocused) runCatching { requester.requestFocus() }
-        } else if (!isTargetItem) {
-            claimedForTarget = false
+        if (isTargetItem && !isCardFocused) {
+            runCatching { requester.requestFocus() }
         }
     }
 
@@ -484,6 +489,8 @@ internal fun ModernRowSection(
     onLoadMoreCatalog: (String, String, String) -> Unit,
     onBackdropInteraction: () -> Unit,
     onExpandedCatalogFocusKeyChange: (String?) -> Unit,
+    /** Holding OK on a collection folder (null = nothing happens, as on Home). */
+    onFolderLongPress: ((String, String) -> Unit)? = null,
     sharedPlaceholderShimmerOffsetState: State<Float>?,
     itemFocusRequesters: StableRef<MutableMap<Int, FocusRequester>> = StableRef(mutableMapOf())
 ) {
@@ -493,8 +500,6 @@ internal fun ModernRowSection(
     @Suppress("NAME_SHADOWING") val loadMoreRequestedTotals = loadMoreRequestedTotals.value
     @Suppress("NAME_SHADOWING") val itemFocusRequesters = itemFocusRequesters.value
     val rowKey = row.key
-    val newUpcomingRow by com.nuvio.tv.livetv.calendar.CalendarHomeFeed.newUpcomingRowFlow.collectAsState()
-    val upcomingRowWidthScale = com.nuvio.tv.ui.components.rememberUpcomingHomeRowScale()
 
     // Per-row derived state: only invalidates when THIS row's focused index
     // changes, not when any other row's index changes in the shared map.
@@ -546,7 +551,7 @@ internal fun ModernRowSection(
         }
         val rowTitle = row.title
         val textColor = NuvioTheme.colors.TextPrimary
-        val titleStart = com.nuvio.tv.mobile.mobileHomeRowPadding(52.dp) // Narrower on a phone
+        val titleStart = com.nuvio.tv.mobile.mobileHomeRowPadding(52.dp) // Fork: narrower on a phone
         val textModifier = remember(rowTitleBottom, titleStart) {
             Modifier.padding(start = titleStart, bottom = rowTitleBottom)
         }
@@ -556,8 +561,8 @@ internal fun ModernRowSection(
                 style = rowTitleStyle.copy(textDirection = rowTitle.contentTextDirection()),
                 color = textColor
             )
-            com.nuvio.tv.mobile.MobileRowArrow(row.catalogId, row.addonId, row.apiType) // ">" opens the list as a grid on a phone
-            // "Live TV ▲" hint when this is the top row.
+            com.nuvio.tv.mobile.MobileRowArrow(row.catalogId, row.addonId, row.apiType) // Fork: ">" opens the list as a grid on a phone
+            // Live TV fork: "Live TV ▲" hint when this is the top row.
             com.nuvio.tv.livetv.home.LiveTvHomeHint()
         }
 
@@ -574,7 +579,7 @@ internal fun ModernRowSection(
         }
 
         val firstItemKey = row.items.list.firstOrNull()?.key
-        LauncherKeepRowAtStart(rowListState, firstItemKey, isActiveRow) // A row that was at its start stays there when items are added in front
+        LauncherKeepRowAtStart(rowListState, firstItemKey, isActiveRow) // Fork: a row that was at its start stays there when items are added in front
 
         // When placeholder items are replaced by real data and this row
         // is the active row, re-request focus on the first real item.
@@ -676,22 +681,16 @@ internal fun ModernRowSection(
             continueWatchingCardWidth,
             continueWatchingCardHeight,
             useEpisodeThumbnails,
-            blurUnwatchedEpisodes,
-            newUpcomingRow
+            blurUnwatchedEpisodes
         ) {
             if (!isActiveRow() || isVerticalRowsScrollingState.value) return@LaunchedEffect
             delay(150) // Wait before spamming image requests to survive rapid vertical D-pad scrolls!
-            val isUpcomingRow = row.key == MODERN_UPCOMING_ROW_KEY && newUpcomingRow
             val cwWidthPx = with(density) {
                 continueWatchingArtworkWidth(
-                    continueWatchingCardStyle, continueWatchingCardWidth, continueWatchingCardHeight, isUpcomingRow
+                    continueWatchingCardStyle, continueWatchingCardWidth, continueWatchingCardHeight
                 ).roundToPx()
             }
-            val cwHeightPx = with(density) {
-                com.nuvio.tv.ui.components.continueWatchingArtworkHeight(
-                    continueWatchingCardHeight, isUpcomingRow
-                ).roundToPx()
-            }
+            val cwHeightPx = with(density) { continueWatchingCardHeight.roundToPx() }
             fun imageUrlAndKey(item: ModernCarouselItem): Pair<String, MemoryCache.Key>? {
                 return when (val payload = item.payload) {
                     is ModernPayload.InstalledApp -> null
@@ -756,6 +755,7 @@ internal fun ModernRowSection(
                         .size(width = widthPx, height = heightPx)
                         .apply {
                             if (blur) transformations(com.nuvio.tv.ui.util.BlurTransformation())
+                            if (payload is ModernPayload.CollectionFolder) collectionCover()
                         }
                         .build()
                 )
@@ -918,7 +918,7 @@ internal fun ModernRowSection(
                 }
         }
 
-        CompositionLocalProvider(LocalBringIntoViewSpec provides rememberRowEndEase(horizontalBringIntoViewSpec, rowListState)) { // Ease into a row's end
+        CompositionLocalProvider(LocalBringIntoViewSpec provides rememberRowEndEase(horizontalBringIntoViewSpec, rowListState)) { // Fork: ease into a row's end
             val usesPlaceholderShimmer = row.showsPlaceholderShimmer()
             val placeholderShimmerOffsetState = if (usesPlaceholderShimmer) {
                 sharedPlaceholderShimmerOffsetState
@@ -965,16 +965,7 @@ internal fun ModernRowSection(
                     }
                 ) { index, item ->
                     val requester = itemFocusRequesters.getOrPut(index) { FocusRequester() }
-                    val isContinueWatchingRow = row.key == MODERN_CONTINUE_WATCHING_ROW_KEY || row.key == MODERN_UPCOMING_ROW_KEY || row.key == MODERN_ON_DEMAND_ROW_KEY || row.key == MODERN_YOUTUBE_ROW_KEY
-                    // On Demand cards have no Nuvio details page behind them, so no options menu. A
-                    // YouTube card gets one too (Start from beginning, Remove), without the details button.
-                    val onShowOptionsForRow = remember(row.key, onContinueWatchingOptions) {
-                        if (row.key == MODERN_ON_DEMAND_ROW_KEY) {
-                            { _: ContinueWatchingItem -> }
-                        } else {
-                            onContinueWatchingOptions
-                        }
-                    }
+                    val isContinueWatchingRow = row.key == MODERN_CONTINUE_WATCHING_ROW_KEY || row.key == MODERN_UPCOMING_ROW_KEY || row.key == MODERN_YOUTUBE_ROW_KEY
                     val onFocused = remember(row.key, index, isContinueWatchingRow) {
                         {
                             onRowItemFocused(row.key, index, isContinueWatchingRow)
@@ -999,16 +990,11 @@ internal fun ModernRowSection(
                     when (val payload = item.payload) {
                         is ModernPayload.InstalledApp -> ModernAppsRowTile(appsRow, payload, isTargetItem, requester, onFocused, posterCardCornerRadius)
                         is ModernPayload.ContinueWatching -> {
-                            val isUpcoming = row.key == MODERN_UPCOMING_ROW_KEY && newUpcomingRow
                             ModernContinueWatchingRowItem(
                                 payload = payload,
                                 requester = requester,
                                 isTargetItem = isTargetItem,
-                                cardWidth = (if (isUpcoming) {
-                                    com.nuvio.tv.ui.components.UPCOMING_SCHEDULE_CARD_WIDTH
-                                } else {
-                                    continueWatchingCardWidth
-                                }) * if (isUpcoming) upcomingRowWidthScale else 1f,
+                                cardWidth = continueWatchingCardWidth,
                                 imageHeight = continueWatchingCardHeight,
                                 blurUnwatchedEpisodes = blurUnwatchedEpisodes,
                                 useEpisodeThumbnails = useEpisodeThumbnails,
@@ -1016,8 +1002,7 @@ internal fun ModernRowSection(
                                 continueWatchingCornerRadius = continueWatchingCornerRadius,
                                 onFocused = onFocused,
                                 onContinueWatchingClick = onContinueWatchingClick,
-                                onShowOptions = onShowOptionsForRow,
-                                isUpcomingCard = isUpcoming
+                                onShowOptions = onContinueWatchingOptions
                             )
                         }
 
@@ -1035,6 +1020,10 @@ internal fun ModernRowSection(
                                         Unit
                                     }
                                 }
+                                payload is ModernPayload.CollectionFolder && onFolderLongPress != null ->
+                                    remember(payload.collectionId, payload.folderId, onFolderLongPress) {
+                                        { onFolderLongPress(payload.collectionId, payload.folderId) }
+                                    }
                                 else -> remember(Unit) { {} }
                             }
                             val expandedFocusKey = when (payload) {
@@ -1197,7 +1186,10 @@ private fun ModernCarouselCard(
     val useLandscapeAsExpanded = focusedPosterBackdropExpandEnabled && isBackdropExpanded &&
         !alwaysShowLandscapeClearlogo &&
         !item.metaPreview?.landscapePoster.isNullOrBlank()
-    val baseImageUrl = if (focusedPosterBackdropExpandEnabled && isBackdropExpanded) {
+    val baseImageUrl = if (payload?.textCardTint != null) {
+        // A name-only card (Tidy View's genres): no picture, the hero keeps its own.
+        null
+    } else if (focusedPosterBackdropExpandEnabled && isBackdropExpanded) {
         if (useLandscapeOverlayTreatment) {
             if (effectiveIgnoreLandscapePoster) {
                 effectiveBackdropUrl ?: item.heroPreview.backdrop ?: item.imageUrl ?: item.heroPreview.poster
@@ -1205,7 +1197,7 @@ private fun ModernCarouselCard(
                 item.metaPreview?.landscapePoster ?: effectiveBackdropUrl ?: item.heroPreview.backdrop ?: item.imageUrl ?: item.heroPreview.poster
             }
         } else if (useLandscapeAsExpanded) {
-            item.metaPreview.landscapePoster
+            item.metaPreview?.landscapePoster
         } else {
             item.heroPreview.backdrop ?: item.imageUrl ?: item.heroPreview.poster
         }
@@ -1227,7 +1219,7 @@ private fun ModernCarouselCard(
         else -> baseImageUrl
     }
     // GIF overlay: shown on top of the base image only when focused and loaded
-    val gifFocus = rememberSettledFocus(isFocused) // GIF only on the card focus stops on
+    val gifFocus = rememberSettledFocus(isFocused) // Fork: GIF only on the card focus stops on
     val focusGifUrl = when {
         payload == null -> null
         !payload.focusGifEnabled -> null
@@ -1257,7 +1249,7 @@ private fun ModernCarouselCard(
 
     val revalidationKey = com.nuvio.tv.core.image.rememberImageRevalidationKey(imageUrl)
     var customPosterLoadFailed by remember(imageUrl) { mutableStateOf(false) }
-    val imageModel = remember(context, imageUrl, requestWidthPx, requestHeightPx, revalidationKey) {
+    val imageModel = remember(context, imageUrl, requestWidthPx, requestHeightPx, revalidationKey, isCollectionFolder) {
         imageUrl?.let {
             val isLandscapeCustomPoster = useLandscapeOverlayTreatment && !effectiveIgnoreLandscapePoster && !item.metaPreview?.landscapePoster.isNullOrBlank()
             val fallbackUrl = item.cardImageFallbackUrl(isLandscapeCustomPoster)
@@ -1266,6 +1258,7 @@ private fun ModernCarouselCard(
                 .crossfade(true)
                 .memoryCacheKey(cardImageMemoryCacheKey(it, requestWidthPx, requestHeightPx, fallbackUrl, revalidationKey))
                 .size(width = requestWidthPx, height = requestHeightPx)
+            if (isCollectionFolder) builder.collectionCover()
             if (revalidationKey > 0) {
                 builder.placeholderMemoryCacheKey(
                     cardImageMemoryCacheKey(it, requestWidthPx, requestHeightPx, fallbackUrl, revalidationKey - 1)
@@ -1332,16 +1325,22 @@ private fun ModernCarouselCard(
             shape = cardShape
         )
     }
-    val effectiveFocusedBorder = if (isFastScrolling || com.nuvio.tv.mobile.rememberIsMobileView()) transparentFocusBorder else focusedBorder // Nothing is highlighted on a phone
+    val effectiveFocusedBorder = if (isFastScrolling || com.nuvio.tv.mobile.rememberIsMobileView()) transparentFocusBorder else focusedBorder // Fork: nothing is highlighted on a phone
+    val loadedCover = if (isCollectionFolder) {
+        remember(imageModel) { mutableStateOf<Image?>(null) }
+    } else {
+        null
+    }
     val cardFocusGlow = when (payload) {
         is ModernPayload.CollectionFolder -> rememberArtworkBackedFocusGlow(
-            imageUrl = imageUrl,
+            cover = loadedCover?.value,
+            isFocused = isFocused,
             fallbackSeed = "${item.title}:${payload.collectionTitle}",
             enabled = payload.focusGlowEnabled
         )
         else -> Glow.None
     }
-    val effectiveFocusGlow = if (isFastScrolling || com.nuvio.tv.mobile.rememberIsMobileView()) Glow.None else cardFocusGlow // No glow on a phone
+    val effectiveFocusGlow = if (isFastScrolling || com.nuvio.tv.mobile.rememberIsMobileView()) Glow.None else cardFocusGlow // Fork: no glow on a phone
     val titleStyle = remember(titleMedium) {
         titleMedium.copy(fontWeight = FontWeight.Medium)
     }
@@ -1454,19 +1453,24 @@ private fun ModernCarouselCard(
                             error = backgroundPainter,
                             fallback = backgroundPainter,
                             contentScale = imageContentScale,
+                            onSuccess = loadedCover?.let { cover ->
+                                { success: AsyncImagePainter.State.Success -> cover.value = success.result.image }
+                            },
                             onError = {
                                 if (!item.metaPreview?.landscapePoster.isNullOrBlank() || !item.metaPreview?.rawPosterUrl.isNullOrBlank()) {
                                     customPosterLoadFailed = true
                                 }
                             }
                         )
+                    } else if (payload?.textCardTint != null) {
+                        com.nuvio.tv.ui.components.TextFolderCardFace(title = item.title, tint = payload.textCardTint, locked = payload.textCardLocked)
                     } else if (isCollectionFolder && !payload?.coverEmoji.isNullOrBlank()) {
                         Box(
                             modifier = Modifier.fillMaxSize(),
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
-                                text = payload.coverEmoji,
+                                text = payload!!.coverEmoji!!,
                                 fontSize = 48.sp
                             )
                         }

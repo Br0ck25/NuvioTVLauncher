@@ -46,7 +46,6 @@ fun InstalledAppsHomeRow(
     var actionsFor by remember { mutableStateOf<com.nuvio.tv.core.apps.InstalledApp?>(null) }
     val move = rememberAppMoveState()
     val context = LocalContext.current
-    val tile = rememberHomeTile()
     val listState = androidx.compose.foundation.lazy.rememberLazyListState()
     // After each step the carried app gets the focus back and is kept on screen: when it moved to a place that was not
     // composed (off the row's edge) the highlight was lost and the D-pad did nothing, so moving seemed to freeze.
@@ -119,7 +118,7 @@ fun InstalledAppsHomeRow(
                         onLongClick = { actionsFor = app },
                         modifier = Modifier.focusRequester(requesters.getOrPut(app.packageName) { androidx.compose.ui.focus.FocusRequester() })
                             .reportAppsRowFocus(app) { viewModel.image(it) },
-                        width = (tile?.width ?: 160.dp) * com.nuvio.tv.core.apps.rememberAppsRowSize().scale,
+                        width = 160.dp * com.nuvio.tv.core.apps.rememberAppsRowSize().scale,
                         showLabel = false,
                         moving = move.carrying == app.packageName
                     )

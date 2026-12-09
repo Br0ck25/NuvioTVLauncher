@@ -30,13 +30,7 @@ import java.util.Locale
 
 /** Android folder picker where available; Fire TV can instead use the existing TV drive browser. */
 @Composable
-internal fun PlaylistDownloadFolderPicker(
-    profile: Int,
-    onChosen: () -> Unit,
-    onDismiss: () -> Unit,
-    /** Set to only pick a folder (to move downloads into), leaving where new downloads go as it is. */
-    onPicked: ((VodDownloadFolder) -> Unit)? = null,
-) {
+internal fun PlaylistDownloadFolderPicker(profile: Int, onChosen: () -> Unit, onDismiss: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var browse by rememberSaveable { mutableStateOf(false) }
@@ -48,11 +42,9 @@ internal fun PlaylistDownloadFolderPicker(
         if (saving) return
         saving = true
         scope.launch {
-            val saved = if (onPicked != null) vodDownloads(context).checkFolder(id)
-                else vodDownloads(context).chooseFolder(profile, id, label)
+            val saved = vodDownloads(context).chooseFolder(profile, id, label)
             saving = false
-            if (saved && onPicked != null) onPicked(VodDownloadFolder(id, label))
-            else if (saved) onChosen() else {
+            if (saved) onChosen() else {
                 browse = false
                 problem = context.getString(R.string.iptv_od_folder_write_failed)
             }
@@ -92,15 +84,10 @@ internal fun PlaylistDownloadFolderPicker(
     if (browse) {
         DriveFolderDialog(locale = Locale.getDefault(), forDownloads = true, onDismiss = { browse = false }, onChosen = { id ->
             val folder = DriveFolders.parse(id)
-            if (folder != null) {
-                // Moving: name the drive as it's shown (not its id), as the Move To list does.
-                val drive = if (onPicked != null) DriveFolders.drives(context).firstOrNull { it.id == folder.drive } else null
-                val name = drive?.let { if (it.primary) context.getString(R.string.iptv_od_move_this_device) else it.label }
-                save(id, if (name != null) (if (folder.path.isEmpty()) name else "$name › ${folder.path}") else folder.drive + "/" + folder.path)
-            }
+            if (folder != null) save(id, folder.drive + "/" + folder.path)
         })
     } else {
-        NuvioDialog(onDismiss = onDismiss, title = stringResource(if (onPicked != null) R.string.iptv_od_move_title else R.string.iptv_od_dl_folder),
+        NuvioDialog(onDismiss = onDismiss, title = stringResource(R.string.iptv_od_dl_folder),
             subtitle = problem ?: stringResource(R.string.iptv_od_dl_folder_hint)) {
             SettingsActionRow(stringResource(R.string.iptv_od_choose_folder), subtitle = null, enabled = !saving, onClick = {
                 try {

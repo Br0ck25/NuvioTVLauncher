@@ -9,6 +9,7 @@ import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.LocaleCache
 import com.nuvio.tv.core.player.StreamAutoPlayPolicy
 import com.nuvio.tv.core.recommendations.TvRecommendationManager
+import com.nuvio.tv.core.tracking.RewatchRunPosition
 import com.nuvio.tv.core.tmdb.MetaPreviewEnricher
 import com.nuvio.tv.core.tmdb.TmdbMetadataService
 import com.nuvio.tv.core.tmdb.TmdbService
@@ -30,6 +31,7 @@ import com.nuvio.tv.domain.model.Collection
 import com.nuvio.tv.domain.model.ContinueWatchingSortMode
 import com.nuvio.tv.domain.model.LibraryEntryInput
 import com.nuvio.tv.domain.model.ListMembershipChanges
+import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.data.repository.MDBListRepository
 import com.nuvio.tv.domain.model.MDBListSettings
@@ -47,6 +49,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -54,6 +57,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.withTimeoutOrNull
 import java.util.Collections
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
@@ -68,10 +72,6 @@ class HomeViewModel @Inject constructor(
     internal val watchProgressRepository: WatchProgressRepository,
     internal val libraryRepository: LibraryRepository,
     internal val metaRepository: MetaRepository,
-    /** Sources for a poster's Download, listed in its own dialog rather than another screen. */
-    internal val streamRepository: com.nuvio.tv.domain.repository.StreamRepository,
-    /** Resolves a picked source into a downloadable URL, for the save dialog on Home. */
-    internal val directDebridResolver: com.nuvio.tv.core.debrid.DirectDebridResolver,
     internal val episodeShuffleStore: com.nuvio.tv.data.local.EpisodeShuffleStore,
     internal val episodeShuffle: com.nuvio.tv.domain.model.EpisodeShuffle,
     internal val collectionsDataStore: CollectionsDataStore,
@@ -90,18 +90,14 @@ class HomeViewModel @Inject constructor(
     internal val cwEnrichmentCache: ContinueWatchingEnrichmentCache,
     internal val profileManager: com.nuvio.tv.core.profile.ProfileManager,
     internal val tvRecommendationManager: TvRecommendationManager,
+    internal val simklSyncRepository: com.nuvio.tv.data.simkl.SimklSyncRepository,
+    internal val simklRewatchWriter: com.nuvio.tv.data.simkl.SimklRewatchWriter,
     internal val serverCatalog: ServerCatalog,
-    // On Demand's own Continue Watching row on Home.
-    internal val onDemandRepository: com.nuvio.tv.livetv.ondemand.OnDemandRepository,
-    internal val liveTvPreferences: com.nuvio.tv.livetv.data.LiveTvPreferences,
+    // Live TV fork: Live TV and Sports rows added to Home.
     internal val homeLiveRows: com.nuvio.tv.livetv.home.HomeLiveRows,
     internal val installedAppsRepository: com.nuvio.tv.core.apps.InstalledAppsRepository? = null,
     internal val trailerPlayerPool: com.nuvio.tv.core.player.TrailerPlayerPool,
     internal val backgroundTrailerController: com.nuvio.tv.core.player.BackgroundTrailerController,
-    // Curio ranks the catalogs Home has already loaded; Home publishes them here.
-    internal val curioCatalogFeed: com.nuvio.tv.core.curio.CurioCatalogFeed = com.nuvio.tv.core.curio.CurioCatalogFeed(),
-    // Curio's mood rows for Home, one per mood switched on in Curio settings.
-    internal val curioHomePicks: com.nuvio.tv.core.curio.CurioHomePicks? = null,
     internal val metaPreviewEnricher: MetaPreviewEnricher = MetaPreviewEnricher(
         tmdbService,
         tmdbMetadataService,
@@ -112,6 +108,10 @@ class HomeViewModel @Inject constructor(
         internal const val TAG = "HomeViewModel"
         internal const val STARTUP_GRACE_PERIOD_MS = 1_500L
         internal const val CONTINUE_WATCHING_ENRICHMENT_GRACE_PERIOD_MS = 1_000L
+        private const val CONTINUE_WATCHING_WINDOW_MS = 30L * 24 * 60 * 60 * 1000
+        private const val MAX_RECENT_PROGRESS_ITEMS = 300
+        private const val MAX_NEXT_UP_LOOKUPS = 24
+        private const val MAX_NEXT_UP_CONCURRENCY = 4
         private const val MAX_CATALOG_LOAD_CONCURRENCY = 3
 
         /** How long a home catalog is left alone before a return to Home re-requests it. */
@@ -132,8 +132,6 @@ class HomeViewModel @Inject constructor(
     }
 
     internal val _uiState = MutableStateFlow(HomeUiState())
-    /** Whether Home draws the Upcoming row. Off, unaired next-up episodes stay in Continue Watching (issue 65). */
-    @Volatile internal var upcomingRowShown: Boolean = true
     internal val shuffleHomeRefresh = MutableStateFlow(HomeShuffleRefresh())
     val uiState: StateFlow<HomeUiState> by lazy { createShuffleHomeState() }
 
@@ -242,14 +240,14 @@ class HomeViewModel @Inject constructor(
     internal val catalogOrder = mutableListOf<String>()
     internal var addonsCache: List<Addon> = emptyList()
     internal var collectionsCache: List<Collection> = emptyList()
-    /** Live TV, Sports, and On Demand Home rows, keyed for insertion into catalog order. */
+    /** Live TV fork: the Live TV and Sports rows (key to name), in no particular order. */
     internal var liveRowsCache: List<Pair<String, String>> = emptyList()
+    /** Live TV fork: On Demand rows' titles (by row key), and Live TV/Sports rows with nothing to show. */
     internal var vodRowsCache: Map<String, CatalogRow> = emptyMap()
     internal var vodRowKeys: Set<String> = emptySet()
     internal var emptyLiveRowKeys: Set<String> = emptySet()
     @Volatile internal var installedAppsCache: List<com.nuvio.tv.core.apps.InstalledApp> = emptyList()
     internal var homeCatalogOrderKeys: List<String> = emptyList()
-    internal var curioHomeRowsCache: List<CatalogRow> = emptyList()
     internal var disabledHomeCatalogKeys: Set<String> = emptySet()
     internal var followAddonsOrderEnabled: Boolean = false
     internal var customCatalogTitles: Map<String, String> = emptyMap()
@@ -305,9 +303,6 @@ class HomeViewModel @Inject constructor(
     /** Snapshot of watchedShowEpisodes keys from the last badge evaluation cycle. */
     @Volatile
     internal var cwLastBadgeEpisodeKeys: Set<String> = emptySet()
-    /** Watched-episode counts used by the cards' "episodes left" badge. */
-    @Volatile
-    internal var cwLastWatchedEpisodeCounts: Map<String, Int> = emptyMap()
     /** Cached show ID siblings from the last badge evaluation cycle (for anime ID expansion). */
     @Volatile
     internal var cwLastShowIdSiblings: Map<String, Set<String>> = emptyMap()
@@ -317,6 +312,15 @@ class HomeViewModel @Inject constructor(
     internal val discoveredOlderNextUpItems = Collections.synchronizedList(mutableListOf<ContinueWatchingItem.NextUp>())
     internal val cwLastProcessedNextUpContentIds: MutableSet<String> = ConcurrentHashMap.newKeySet()
     internal val cwProcessedOlderSeedContentIds: MutableSet<String> = ConcurrentHashMap.newKeySet()
+    /** Running rewatch cards whose close write is still in flight. */
+    internal val cwPendingRewatchCloseContentIds: MutableSet<String> = ConcurrentHashMap.newKeySet()
+
+    /**
+     * Runs advanced locally by a Continue Watching mark, kept over the account read until the read
+     * reports the same or a later episode. The classic mark is held by the provider's optimistic
+     * progress; a rewatch has no such provider row, so the run itself is advanced here.
+     */
+    internal val cwOptimisticRewatchRuns = MutableStateFlow<Map<String, RewatchRunPosition>>(emptyMap())
     internal val cwEnrichedNextUpOverlay = ConcurrentHashMap<String, NextUpInfo>()
     /** Next-up overlay entries restored from the disk snapshot and not enriched yet in this session. */
     internal val cwDiskSeededNextUpOverlayIds: MutableSet<String> = ConcurrentHashMap.newKeySet()
@@ -334,6 +338,8 @@ class HomeViewModel @Inject constructor(
     internal var cwPipelineJob: Job? = null
     internal val fullyWatchedSeriesIds get() = watchedSeriesStateHolder
     internal var tmdbEnrichFocusJob: Job? = null
+    /** Live TV fork: waiting for a highlighted On Demand card's match (see onItemFocusPipeline). */
+    internal var vodMatchWaitJob: Job? = null
     internal var pendingTmdbEnrichItemId: String? = null
     /** Item that was focused during startup grace period — will be enriched once grace ends. */
     internal var deferredEnrichItem: MetaPreview? = null
@@ -345,12 +351,6 @@ class HomeViewModel @Inject constructor(
     internal var seriesWatchedObserverJob: Job? = null
     internal var libraryTabsObserverJob: Job? = null
     internal var activePosterListPickerInput: LibraryEntryInput? = null
-    /** The episode picker a series poster's Download opens; null when it is closed. */
-    internal val episodePickerState = kotlinx.coroutines.flow.MutableStateFlow<EpisodePickerState?>(null)
-    /** The source picker a poster's Download opens last; null when it is closed. */
-    internal val sourcePickerState = kotlinx.coroutines.flow.MutableStateFlow<SourcePickerState?>(null)
-    /** A source resolved and waiting for a destination, from the same poster. */
-    internal val pendingDownloadFlow = kotlinx.coroutines.flow.MutableStateFlow<PendingDownload?>(null)
     internal var pendingPosterListPickerChanges: ListMembershipChanges? = null
     @Volatile
     internal var externalMetaPrefetchEnabled: Boolean = false
@@ -383,9 +383,6 @@ class HomeViewModel @Inject constructor(
         get() = trailerPreviewAudioUrlsState
 
     init {
-        // On Demand's progress lives in the same watch-progress store; make sure
-        // its database is open so the Home row can map those entries back to provider items.
-        runCatching { onDemandRepository.start() }
         viewModelScope.launch {
             layoutPreferenceDataStore.focusedPosterTrailerContinueInDetails.collect { enabled ->
                 continueTrailerInDetails = enabled
@@ -408,7 +405,7 @@ class HomeViewModel @Inject constructor(
         }
 
         observeStartupAuthNotice()
-        // The Calendar's cards changed (a new episode is out, a bell rung): put
+        // Live TV fork: the Calendar's cards changed (a new episode is out, a bell rung): put
         // them in again without waiting for Continue Watching's next update.
         viewModelScope.launch {
             com.nuvio.tv.livetv.calendar.CalendarHomeFeed.version.collect {
@@ -424,12 +421,12 @@ class HomeViewModel @Inject constructor(
             observeLayoutPreferences()
             observeModernHomePresentation()
             loadContinueWatching()
-            observeContinueWatchingReleases()
-            observeOnDemandContinueWatching()
             observeYouTubeContinueWatching()
+            observeContinueWatchingReleases()
             watchedSeriesStateHolder.loadFromDisk()
             observeExternalMetaPrefetchPreference()
             observeContinueWatchingSortMode()
+            observeRewatchRuns()
             loadHomeCatalogOrderPreference()
             loadFollowAddonsOrder()
             loadDisabledHomeCatalogPreference()
@@ -442,7 +439,6 @@ class HomeViewModel @Inject constructor(
             observeProgressSourceChanges()
             observeCollections()
             observeInstalledAddons()
-            observeCurioHomePipeline()
             observeManualAddonRefresh()
 
             // Clear CW state when profile changes so items don't leak between profiles.
@@ -472,7 +468,8 @@ class HomeViewModel @Inject constructor(
                     cwEnrichedInProgressOverlay.clear()
                     cwLastBadgeEpisodeKeys = emptySet()
                     cwLastShowIdSiblings = emptyMap()
-                    cwLastWatchedEpisodeCounts = emptyMap()
+                    cwPendingRewatchCloseContentIds.clear()
+                    cwOptimisticRewatchRuns.value = emptyMap()
                     _uiState.update {
                         it.copy(layoutPreferencesReady = false, continueWatchingItems = emptyList())
                     }
@@ -530,9 +527,8 @@ class HomeViewModel @Inject constructor(
         cwEnrichedInProgressOverlay.clear()
         cwLastBadgeEpisodeKeys = emptySet()
         cwLastShowIdSiblings = emptyMap()
-        cwLastWatchedEpisodeCounts = emptyMap()
         watchedSeriesStateHolder.clearValidationState()
-        _uiState.update { it.copy(continueWatchingItems = emptyList(), onDemandContinueWatchingItems = emptyList(), youtubeContinueWatchingItems = emptyList(), upcomingItems = emptyList()) }
+        _uiState.update { it.copy(continueWatchingItems = emptyList(), youtubeContinueWatchingItems = emptyList(), upcomingItems = emptyList()) }
         // Bump trigger so the pipeline's collectLatest restarts with fresh state.
         cwPipelineRefreshTrigger.value++
     }
@@ -572,6 +568,58 @@ class HomeViewModel @Inject constructor(
         }
     }
 
+    /**
+     * Rewatches in Continue Watching: the runs decide which series the row follows, and the caches hold
+     * the answers for the previous ones per content id. A run that appears or moves (a confirmed
+     * rewatch, a sync, or the mode setting re-deriving them) has to drop those answers, or the row
+     * keeps the one it already had until the app restarts.
+     */
+    private fun observeRewatchRuns() {
+        viewModelScope.launch {
+            var previousRuns: List<RewatchRunPosition>? = null
+            simklSyncRepository.state
+                .map { state -> state.snapshot.rewatchRuns }
+                .distinctUntilChanged()
+                .collect { runs ->
+                    // Dismissals are not healed here any more: clearing every run's keys on every
+                    // emission (the first included) made a dismissal unable to keep a run card
+                    // hidden. The close path clears the keys of the one run it actually closes; the
+                    // cost is that a stale dismissal from a build that could not close a session is
+                    // no longer swept away.
+                    val previous = previousRuns
+                    previousRuns = runs
+                    if (previous == null) return@collect
+                    invalidateCwCachesForRewatchRuns(changedRewatchRunKeys(previous, runs))
+                }
+        }
+    }
+
+    /**
+     * Drops the Continue Watching answers of the series whose run changed, and leaves the others.
+     *
+     * The pipeline already watches the runs, so it rebuilds on the change. Clearing every series
+     * instead is what made the other cards fall back to their raw provider titles until enrichment
+     * ran again. A run whose mark time alone changed is not passed here: its position did not move.
+     */
+    private fun invalidateCwCachesForRewatchRuns(keys: Set<String>) {
+        if (keys.isEmpty()) return
+        // The enriched overlays stay: they are reused for the same episode only, and the series
+        // title and artwork they hold are what the card keeps while its next episode is enriched.
+        // Dropping them made the card that just moved show its raw provider title in between.
+        synchronized(cwNextUpResolutionCache) {
+            cwNextUpResolutionCache.keys.removeAll { key -> key.substringBefore('|') in keys }
+        }
+        cwNextUpNegativeCacheTimestamps.keys.removeAll { key -> key.substringBefore('|') in keys }
+        synchronized(discoveredOlderNextUpItems) {
+            discoveredOlderNextUpItems.removeAll { item -> item.info.contentId in keys }
+        }
+        cwLastProcessedNextUpContentIds.removeAll(keys)
+        cwProcessedOlderSeedContentIds.removeAll(keys)
+        // A run that disappeared can put the canonical seed back in the row, and the older-seed
+        // path skips a series whose validation deadline is still fresh. Expire only this series.
+        watchedSeriesStateHolder.clearValidationStateFor(keys)
+    }
+
     private fun observeBlurUnwatchedEpisodes() {
         viewModelScope.launch {
             layoutPreferenceDataStore.blurContinueWatchingNextUp
@@ -585,13 +633,6 @@ class HomeViewModel @Inject constructor(
                 .distinctUntilChanged()
                 .collect { enabled ->
                     _uiState.update { it.copy(useEpisodeThumbnailsInCw = enabled) }
-                }
-        }
-        viewModelScope.launch {
-            layoutPreferenceDataStore.showContinueWatchingEpisodeCount
-                .distinctUntilChanged()
-                .collect { enabled ->
-                    _uiState.update { it.copy(showContinueWatchingEpisodeCount = enabled) }
                 }
         }
         viewModelScope.launch {
@@ -790,11 +831,11 @@ class HomeViewModel @Inject constructor(
 
     fun onEvent(event: HomeEvent) {
         when (event) {
-            is HomeEvent.OnItemClick -> navigateToDetail(event.itemId)
+            is HomeEvent.OnItemClick -> navigateToDetail(event.itemId, event.itemType)
             is HomeEvent.OnLoadMoreCatalog -> loadMoreCatalogItems(event.catalogId, event.addonId, event.type)
             is HomeEvent.OnMarkContinueWatchingWatched -> markContinueWatchingWatched(event.item)
             is HomeEvent.OnRemoveContinueWatching -> {
-                // A Calendar card is just taken away (there's no progress to remove).
+                // Live TV fork: a Calendar card is just taken away (there's no progress to remove).
                 if (!com.nuvio.tv.livetv.calendar.CalendarHomeFeed.dismiss(event.contentId, event.season, event.episode)) {
                     removeContinueWatching(
                         contentId = event.contentId,
@@ -841,13 +882,12 @@ class HomeViewModel @Inject constructor(
                         episodeDescription = cached.episodeDescription,
                         episodeImdbRating = if (cached.ratingVisible) cached.episodeImdbRating else null,
                         genres = cached.genres,
-                        releaseInfo = cached.releaseInfo,
-                        remainingEpisodes = cached.remainingEpisodes
+                        releaseInfo = cached.releaseInfo
                     )
                 }
             val nextUpItems = cachedNextUp
                 .filter { !watchProgressRepository.isDroppedShow(it.contentId) }
-                .filter { nextUpDismissKey(it.contentId) !in dismissedNextUp }
+                .filter { nextUpDismissKey(it.contentId, it.seedSeason, it.seedEpisode) !in dismissedNextUp }
                 .map { cached ->
                 ContinueWatchingItem.NextUp(
                     info = NextUpInfo(
@@ -876,8 +916,7 @@ class HomeViewModel @Inject constructor(
                         isNewSeasonRelease = cached.isNewSeasonRelease,
                         seedSeason = cached.seedSeason,
                         seedEpisode = cached.seedEpisode,
-                        contentLanguage = cached.contentLanguage,
-                        remainingEpisodes = cached.remainingEpisodes
+                        contentLanguage = cached.contentLanguage
                     )
                 )
             }
@@ -888,7 +927,7 @@ class HomeViewModel @Inject constructor(
                 mode = sortMode
             )
             if (items.isNotEmpty()) {
-                val (mainItems, upcomingOnly) = splitUpcomingItems(items, sortMode, upcomingRowShown)
+                val (mainItems, upcomingOnly) = splitUpcomingItems(items, sortMode)
                 _uiState.update { it.copy(continueWatchingItems = mainItems, upcomingItems = upcomingOnly) }
                 _initialCwResolved.value = true
             }
@@ -910,10 +949,74 @@ class HomeViewModel @Inject constructor(
 
     private fun markContinueWatchingWatched(item: ContinueWatchingItem) {
         if (!item.canMarkWatched()) return
+        val optimisticRun = optimisticRewatchRunFor(item)
+        if (optimisticRun != null) {
+            cwOptimisticRewatchRuns.update { runs -> runs + (optimisticRun.contentId to optimisticRun) }
+            viewModelScope.launch {
+                withTimeoutOrNull(30_000) {
+                    simklSyncRepository.state.first { state ->
+                        accountCaughtUpWithOptimisticRun(state.snapshot.rewatchRuns, optimisticRun)
+                    }
+                }
+                cwOptimisticRewatchRuns.update { runs ->
+                    if (runs[optimisticRun.contentId] == optimisticRun) {
+                        runs - optimisticRun.contentId
+                    } else {
+                        runs
+                    }
+                }
+            }
+        }
         viewModelScope.launch {
             runCatching { watchProgressRepository.markAsCompleted(item.toCompletedProgress()) }
                 .onFailure { error -> Log.w(TAG, "Failed to mark continue watching item as watched", error) }
         }
+    }
+
+    /**
+     * The run position a Continue Watching mark asks for, before the account read sees it.
+     *
+     * Only the card the run itself offered may advance the run. The classic mark is held by the
+     * provider's optimistic progress until the account catches up; a rewatch has no such provider
+     * row, so the run is advanced here by the same rule the mark follows. A flat anime session has
+     * no season, so its next step is the next number.
+     */
+    private fun optimisticRewatchRunFor(item: ContinueWatchingItem): RewatchRunPosition? {
+        val contentId = when (item) {
+            is ContinueWatchingItem.NextUp -> item.info.contentId
+            is ContinueWatchingItem.InProgress -> item.progress.contentId
+        }
+        val accountRun = simklSyncRepository.state.value.snapshot.rewatchRuns
+            .firstOrNull { candidate -> candidate.matches(contentId) } ?: return null
+        val run = cwOptimisticRewatchRuns.value[accountRun.contentId]
+            ?.takeIf { optimistic -> optimistic.isAtOrPast(accountRun) }
+            ?: accountRun
+        val markedSeason: Int?
+        val markedEpisode: Int?
+        when (item) {
+            is ContinueWatchingItem.NextUp -> {
+                if (item.info.seedSeason != run.seasonNumber || item.info.seedEpisode != run.episodeNumber) {
+                    return null
+                }
+                markedSeason = item.info.season
+                markedEpisode = item.info.episode
+            }
+            is ContinueWatchingItem.InProgress -> {
+                markedSeason = item.progress.season
+                markedEpisode = item.progress.episode
+                if (markedSeason == null || markedEpisode == null) return null
+                if (markedSeason != run.seasonNumber) return null
+                if (markedEpisode != run.episodeNumber && markedEpisode != run.episodeNumber + 1) return null
+            }
+        }
+        val nextEpisode = markedEpisode ?: return null
+        val advancedSeason = if (run.seasonNumber == 0) 0 else markedSeason ?: run.seasonNumber
+        val advancedEpisode = if (run.seasonNumber == 0) run.episodeNumber + 1 else nextEpisode
+        return run.copy(
+            seasonNumber = advancedSeason,
+            episodeNumber = advancedEpisode,
+            markedAtEpochMs = System.currentTimeMillis()
+        )
     }
 
     private fun observeCollections() {
@@ -979,6 +1082,9 @@ class HomeViewModel @Inject constructor(
     private suspend fun loadAllCatalogs(addons: List<Addon>, forceReload: Boolean = false) =
         loadAllCatalogsPipeline(addons, forceReload)
 
+    private fun loadCatalog(addon: Addon, catalog: CatalogDescriptor, generation: Long) =
+        loadCatalogPipeline(addon, catalog, generation)
+
     private fun loadMoreCatalogItems(catalogId: String, addonId: String, type: String) =
         loadMoreCatalogItemsPipeline(catalogId, addonId, type)
 
@@ -1011,16 +1117,12 @@ class HomeViewModel @Inject constructor(
         if (catalogKey in lazyLoadRequestedKeys) {
             return
         }
-        // A lazy catalog is waiting in pendingLazyCatalogs. A row whose eager load was
-        // cancelled by a reload is in neither queue, so find its catalog again; otherwise
-        // that row stayed as gray loading cards forever.
         val pair = synchronized(catalogStateLock) {
             pendingLazyCatalogs.remove(catalogKey)
-        } ?: addonsCache.firstNotNullOfOrNull { addon ->
-            addon.catalogs.firstOrNull { catalog ->
-                catalogKey(addon.id, catalog.apiType, catalog.id) == catalogKey
-            }?.let { catalog -> addon to catalog }
-        } ?: return
+        }
+        if (pair == null) {
+            return
+        }
         if (!lazyLoadRequestedKeys.add(catalogKey)) {
             return
         }
@@ -1055,9 +1157,28 @@ class HomeViewModel @Inject constructor(
 
     internal var posterStatusReconcileJob: Job? = null
 
-    private fun navigateToDetail(itemId: String) {
+    private fun schedulePosterStatusReconcile(rows: List<CatalogRow>) =
+        schedulePosterStatusReconcilePipeline(rows)
+
+    private fun reconcilePosterStatusObservers(rows: List<CatalogRow>) =
+        reconcilePosterStatusObserversPipeline(rows)
+
+    private fun navigateToDetail(itemId: String, itemType: String) {
         _uiState.update { it.copy(selectedItemId = itemId) }
     }
+
+    private suspend fun enrichHeroItems(
+        items: List<MetaPreview>,
+        settings: TmdbSettings
+    ): List<MetaPreview> = enrichHeroItemsPipeline(items, settings)
+
+    private fun replaceGridHeroItems(
+        gridItems: List<GridItem>,
+        heroItems: List<MetaPreview>
+    ): List<GridItem> = replaceGridHeroItemsPipeline(gridItems, heroItems)
+
+    private fun heroEnrichmentSignature(items: List<MetaPreview>, settings: TmdbSettings): String =
+        heroEnrichmentSignaturePipeline(items, settings)
 
     /**
      * Saves the current focus and scroll state for restoration when returning to this screen.
@@ -1094,6 +1215,27 @@ class HomeViewModel @Inject constructor(
         )
         if (_focusState.value == nextState) return
         _focusState.value = nextState
+    }
+
+    /**
+     * Updates the stable focus target for a specific row.
+     */
+    fun updateFocusedItemKey(rowKey: String, itemKey: String) {
+        _focusState.update { state ->
+            val nextMap = state.focusedItemKeyByRow.toMutableMap()
+            if (nextMap[rowKey] == itemKey) return@update state
+            nextMap[rowKey] = itemKey
+            state.copy(focusedItemKeyByRow = nextMap)
+        }
+    }
+
+    /**
+     * Updates the currently focused row key.
+     */
+    fun updateFocusedRowKey(rowKey: String?) {
+        _focusState.update { state ->
+            if (state.focusedRowKey == rowKey) state else state.copy(focusedRowKey = rowKey)
+        }
     }
 
     /**

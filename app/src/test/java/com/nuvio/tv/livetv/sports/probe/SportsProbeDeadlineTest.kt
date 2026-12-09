@@ -1,7 +1,5 @@
 package com.nuvio.tv.livetv.sports.probe
 
-import android.app.Application
-
 import com.nuvio.stalker.StalkerContentKind
 import com.nuvio.stalker.StalkerStreamRef
 import com.nuvio.tv.livetv.model.LiveChannel
@@ -23,7 +21,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = Application::class, manifest = Config.NONE, sdk = [34])
+@Config(manifest = Config.NONE, sdk = [34])
 @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
 class SportsProbeDeadlineTest {
     @Test fun `actual adapter stops provider preparation at the total seven second deadline`() = runTest {

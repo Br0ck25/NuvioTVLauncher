@@ -43,6 +43,9 @@ object InnertubeParser {
 
     // ---- Search -------------------------------------------------------------
 
+    fun parseSearchSongs(response: JsonObject): List<Song> =
+        parseSearch(response).filterIsInstance<SearchResult.Track>().map { it.song }
+
     /** One page of search rows, plus the token for the next page if YouTube offers one. */
     data class SearchPage(val rows: List<SearchResult>, val continuation: String?)
 

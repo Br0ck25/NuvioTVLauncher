@@ -15,6 +15,9 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 interface ButtonMapperEntryPoint {
     fun buttonKeyEventHandler(): ButtonKeyEventHandler
+    fun buttonMappingRepository(): ButtonMappingRepository
+    fun buttonCaptureController(): ButtonCaptureController
+    fun buttonActionExecutor(): ButtonActionExecutor
 }
 
 /**
@@ -51,7 +54,7 @@ class ButtonKeyEventHandler(
         scheduler = scheduler,
         timingConfig = repository.currentSnapshot().timingConfig,
         onPassthroughBack = { source ->
-            actionExecutor.executePassthroughBack()
+            actionExecutor.executePassthroughBack(source)
         },
         onActionResolved = { gesture ->
             actionExecutor.execute(gesture.action)

@@ -1,7 +1,7 @@
 package com.nuvio.tv.core.player
 
 import com.nuvio.tv.core.build.AppFeaturePolicy
-import com.nuvio.tv.data.local.BadStreamLinks
+import com.nuvio.tv.core.usenet.BuiltInUsenetService
 import com.nuvio.tv.data.local.StreamAutoPlayMode
 import com.nuvio.tv.data.local.StreamAutoPlaySource
 import com.nuvio.tv.domain.model.AddonStreams
@@ -17,7 +17,7 @@ object StreamAutoPlaySelector {
         preferredNames: Set<String> = emptySet()
     ): List<AddonStreams> {
         if (streams.isEmpty()) return streams
-        // The On Demand tab goes where it's set in Live TV settings (first, after
+        // Live TV fork: the On Demand tab goes where it's set in Live TV settings (first, after
         // the first addon, or last), not wherever sorting by installed addons would put it.
         val onDemand = streams.firstOrNull { it.addonName == com.nuvio.tv.livetv.ondemand.OnDemandStreams.GROUP_NAME }
         if (onDemand != null) {
@@ -60,6 +60,7 @@ object StreamAutoPlaySelector {
         }
         return stream.isTorrent() ||
             stream.isDirectDebrid() ||
+            stream.isUsenet() ||
             // A YouTube id is resolved to a playable URL on the device when the stream is played.
             // Builds without in-app YouTube playback open the watch page instead, an external link.
             (AppFeaturePolicy.inAppTrailerPlaybackEnabled && stream.youTubeIdToResolve() != null)
@@ -94,8 +95,7 @@ object StreamAutoPlaySelector {
      */
     fun selectEarlyBingeGroupMatch(streams: List<Stream>, targetBingeGroup: String): Stream? {
         if (targetBingeGroup.isBlank()) return null
-        // Links marked as not working on this TV are never picked, not even to carry on a binge group.
-        val visible = streams.filter { !it.isExternal() && !BadStreamLinks.isBad(it) }
+        val visible = streams.filter { !it.isExternal() }
         val exact = visible.firstOrNull { it.behaviorHints?.bingeGroup == targetBingeGroup }
         if (exact != null) return exact
         if (scraperIdFromPluginBingeGroup(targetBingeGroup) == null) return null
@@ -124,12 +124,15 @@ object StreamAutoPlaySelector {
             source
         }
 
+        // Built-in Usenet is a source the user set up like an addon, not a plugin.
+        fun isAddonStream(stream: Stream) =
+            stream.addonName in installedAddonNames || stream.addonName == BuiltInUsenetService.GROUP_NAME
         val sourceScopedStreams = when (effectiveSource) {
             StreamAutoPlaySource.ALL_SOURCES -> streams
-            StreamAutoPlaySource.INSTALLED_ADDONS_ONLY -> streams.filter { it.serverTarget != null || it.addonName in installedAddonNames }
-            StreamAutoPlaySource.ENABLED_PLUGINS_ONLY -> streams.filter { it.addonName !in installedAddonNames }
-        }.filterNot { BadStreamLinks.isBad(it) }.filterNot {
-            // Provider copies (📡 On Demand) aren't picked automatically, except to
+            StreamAutoPlaySource.INSTALLED_ADDONS_ONLY -> streams.filter { it.serverTarget != null || isAddonStream(it) }
+            StreamAutoPlaySource.ENABLED_PLUGINS_ONLY -> streams.filter { !isAddonStream(it) }
+        }.filterNot {
+            // Live TV fork: provider copies (📡 On Demand) aren't picked automatically, except to
             // carry on a show you're already watching from your provider (same binge group), or
             // when set to be allowed in Live TV settings (with On Demand as the first tab).
             it.addonName == com.nuvio.tv.livetv.ondemand.OnDemandStreams.GROUP_NAME &&
@@ -137,10 +140,9 @@ object StreamAutoPlaySelector {
                 preferredBingeGroup?.trim() != com.nuvio.tv.livetv.ondemand.OnDemandStreams.BINGE_GROUP
         }
         val candidateStreams = sourceScopedStreams.filter { stream ->
-            val isAddonStream = stream.addonName in installedAddonNames
             if (stream.serverTarget != null) {
                 true
-            } else if (isAddonStream) {
+            } else if (isAddonStream(stream)) {
                 selectedAddons.isEmpty() || stream.addonName in selectedAddons
             } else {
                 selectedPlugins.isEmpty() || stream.addonName in selectedPlugins
@@ -153,10 +155,9 @@ object StreamAutoPlaySelector {
         // filter would otherwise drop a plugin result set and open the sidebar.
         val targetBingeGroup = preferredBingeGroup?.trim().orEmpty()
         if (preferBingeGroupInSelection && targetBingeGroup.isNotEmpty()) {
+            // Best quality: when several links share the binge group, take the best of them.
             val sameGroup = if (mode == StreamAutoPlayMode.QUALITY_RANK) {
-                streams.filter {
-                    !it.isExternal() && it.behaviorHints?.bingeGroup == targetBingeGroup && isPlayable(it)
-                }
+                streams.filter { !it.isExternal() && it.behaviorHints?.bingeGroup == targetBingeGroup && isPlayable(it) }
             } else {
                 emptyList()
             }

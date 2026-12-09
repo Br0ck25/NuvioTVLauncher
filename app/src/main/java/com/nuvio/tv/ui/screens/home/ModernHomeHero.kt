@@ -58,7 +58,9 @@ import coil3.request.crossfade
 import com.nuvio.tv.ui.util.LocalRecompositionHighlighterEnabled
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.util.recompositionHighlighter
+import coil3.request.transitionFactory
 import com.nuvio.tv.R
+import kotlinx.coroutines.delay
 import com.nuvio.tv.ui.components.ImdbRatingSourceLabel
 import com.nuvio.tv.ui.components.TrailerPlayer
 import androidx.compose.ui.geometry.Rect
@@ -127,9 +129,7 @@ internal fun ModernHeroMediaLayer(
     onFirstFrameRendered: () -> Unit,
     modifier: Modifier,
     requestWidthPx: Int,
-    requestHeightPx: Int,
-    /** How far the trailer is zoomed to fill the hero. Home crops in; a page with a smaller box can show more of the frame. */
-    trailerOverscanZoom: Float = MODERN_TRAILER_OVERSCAN_ZOOM,
+    requestHeightPx: Int
 ) {
     val shouldPlay by remember { derivedStateOf { shouldPlayHeroTrailer() } }
     val trailerRendered by remember { derivedStateOf { heroTrailerFirstFrameRendered() } }
@@ -234,11 +234,10 @@ internal fun ModernHeroMediaLayer(
                     onFirstFrameRendered = onFirstFrameRendered,
                     muted = mutedVal,
                     cropToFill = true,
-                    overscanZoom = trailerOverscanZoom,
+                    overscanZoom = MODERN_TRAILER_OVERSCAN_ZOOM,
                     modifier = Modifier
                         .fillMaxSize()
                         .graphicsLayer {
-                            compositingStrategy = CompositingStrategy.ModulateAlpha
                             alpha = transitionProgressState.value
                         }
                 )
@@ -447,7 +446,7 @@ private fun HeroTitleContent(
     Column(
         modifier = (if (highlighterEnabled) Modifier.recompositionHighlighter() else Modifier).then(if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.fillMaxWidth() else Modifier), // Fork
         verticalArrangement = Arrangement.spacedBy(titleSpacing),
-        horizontalAlignment = if (com.nuvio.tv.mobile.rememberIsMobileView()) Alignment.CenterHorizontally else Alignment.Start // Centred hero on a phone
+        horizontalAlignment = if (com.nuvio.tv.mobile.rememberIsMobileView()) Alignment.CenterHorizontally else Alignment.Start // Fork: centred hero on a phone
     ) {
         var logoLoadFailed by remember(preview.logo) { mutableStateOf(false) }
         val showLogo = !preview.logo.isNullOrBlank() && !logoLoadFailed
@@ -457,7 +456,7 @@ private fun HeroTitleContent(
                 contentDescription = preview.title,
                 onError = { logoLoadFailed = true },
                 modifier = Modifier
-                    .height(com.nuvio.tv.mobile.mobileDp(100.dp, 130.dp)) // Bigger logo on a phone
+                    .height(com.nuvio.tv.mobile.mobileDp(100.dp, 130.dp)) // Fork: bigger logo on a phone
                     .widthIn(min = 100.dp, max = com.nuvio.tv.mobile.mobileDp(220.dp, 300.dp))
                     .fillMaxWidth(),
                 contentScale = ContentScale.Fit,
@@ -517,7 +516,7 @@ private fun HeroTitleContent(
         val hasImdbRatingForLayout = !preview.imdbText.isNullOrBlank()
         val hasMdbListRatings = mdbListShowOnHero && preview.mdbListRatings != null && !preview.mdbListRatings.isEmpty()
         // When MDBList ratings are shown, don't reserve space for standalone IMDb badge.
-        val phoneImdbLine = com.nuvio.tv.mobile.rememberIsMobileView() // On a phone the rating sits on its own line, like Nuvio
+        val phoneImdbLine = com.nuvio.tv.mobile.rememberIsMobileView() // Fork: on a phone the rating sits on its own line, like Nuvio
         val reserveImdbInPrimary = !phoneImdbLine && !hasMdbListRatings && !preview.isSeries && !hasSecondaryBadge && hasImdbRatingForLayout
         val reserveImdbInPrimaryWithHighlight = reserveImdbInPrimary && secondaryHighlightText == null
         val reserveImdbInSecondary = !hasMdbListRatings && hasImdbRatingForLayout &&
@@ -702,7 +701,7 @@ private fun HeroTitleContent(
             }
         }
 
-        preview.description?.takeIf { it.isNotBlank() && !com.nuvio.tv.mobile.MobileMode.scaffoldShown }?.let { description -> // No description on the phone hero
+        preview.description?.takeIf { it.isNotBlank() && !com.nuvio.tv.mobile.MobileMode.scaffoldShown }?.let { description -> // Fork: no description on the phone hero
             AutoScrollingText(
                 text = description,
                 style = scaledDescriptionStyle.copy(textDirection = description.contentTextDirection()),

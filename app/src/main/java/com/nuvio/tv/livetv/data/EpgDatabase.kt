@@ -30,13 +30,12 @@ import kotlinx.coroutines.flow.asStateFlow
  */
 @Singleton
 class EpgDatabase @Inject constructor(@ApplicationContext context: Context) :
-    SQLiteOpenHelper(context, "livetv_guide2.db", null, 5) {
+    SQLiteOpenHelper(context, "livetv_guide2.db", null, 4) {
 
     /**
      * Goes up whenever listings are written or removed: things worked out from the guide (Sports'
      * channel search) can tell they still hold without reading it again.
      */
-
     private val _writeEvents = MutableStateFlow(1L)
     internal val writeEvents = _writeEvents.asStateFlow()
     @Volatile var changes: Long = 1L
@@ -82,14 +81,6 @@ class EpgDatabase @Inject constructor(@ApplicationContext context: Context) :
         db.execSQL("CREATE TABLE meta (k TEXT PRIMARY KEY, v TEXT)")
     }
 
-    private fun addColumnIfMissing(db: SQLiteDatabase, table: String, column: String, definition: String) {
-        val present = db.rawQuery("PRAGMA table_info($table)", null).use { c ->
-            val nameIdx = c.getColumnIndexOrThrow("name")
-            generateSequence { if (c.moveToNext()) c.getString(nameIdx) else null }.any { it == column }
-        }
-        if (!present) db.execSQL("ALTER TABLE $table ADD COLUMN $column $definition")
-    }
-
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
         // Add archive identifiers without discarding any cached guide or channel assignments.
         if (oldVersion < 2) {
@@ -103,13 +94,6 @@ class EpgDatabase @Inject constructor(@ApplicationContext context: Context) :
         if (oldVersion < 4) {
             // The previous parser could store a localized sports heading as the English alternative.
             // Keep the guide live while each retained XMLTV file is read again for its other titles.
-            db.execSQL("UPDATE guide_src SET stamp = ''")
-        }
-        // Version 5: a version 4 guide from the earlier build has no English-title columns. Add the ones
-        // that are missing (existing rows keep their values) and read the retained XMLTV again.
-        if (oldVersion < 5) {
-            addColumnIfMissing(db, "listings", "english_title", "TEXT")
-            addColumnIfMissing(db, "listings", "only_non_english", "INTEGER NOT NULL DEFAULT 0")
             db.execSQL("UPDATE guide_src SET stamp = ''")
         }
     }
@@ -1264,7 +1248,7 @@ class EpgDatabase @Inject constructor(@ApplicationContext context: Context) :
      * stored for it at the times they cover. They go to the guide channel it points at (so channels sharing
      * that guide channel get them too); a channel with no guide gets a guide channel of its own.
      */
-    fun putChannelRange(ch: String, all: List<EpgProgram>) {
+    fun putChannelRange(ch: String, fromMs: Long, toMs: Long, all: List<EpgProgram>) {
         // An empty entry from a catch-up list mustn't take a real show's place either.
         val programs = all.filterNot { isEmptyListing(it) }
         if (programs.isEmpty()) return

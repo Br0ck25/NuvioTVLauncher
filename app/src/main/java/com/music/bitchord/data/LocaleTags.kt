@@ -43,6 +43,9 @@ object LocaleTags {
         }
     }
 
+    /** Full tag for the current device/app locale, script-preserving. */
+    fun systemTag(): String = normalizeAppTag(Locale.getDefault().toLanguageTag())
+
     /** What YouTube Music wants as `hl` / Innertube context hl. */
     fun ytHl(appTag: String): String {
         val norm = normalizeAppTag(appTag)
@@ -89,4 +92,39 @@ object LocaleTags {
         }
     }
 
+    /**
+     * What the lyrics endpoint wants as `tl`. Google understands zh-TW /
+     * zh-CN as scripts; sending bare "zh" always returns Simplified, and
+     * sending "zh-Hant" is not reliably honoured — so map script to region.
+     * An explicit translator choice in zh-TW/zh-CN form passes through.
+     */
+    fun translationWireTarget(tag: String): String {
+        val t = tag.trim().replace('_', '-')
+        if (t.equals("zh-TW", ignoreCase = true) || t.equals("zh-Hant", ignoreCase = true)) return ZH_TW_WIRE
+        if (t.equals("zh-CN", ignoreCase = true) || t.equals("zh-Hans", ignoreCase = true)) return ZH_CN_WIRE
+        val norm = normalizeAppTag(t)
+        return when (norm) {
+            ZH_HANT -> ZH_TW_WIRE
+            ZH_HANS -> ZH_CN_WIRE
+            else -> t.ifBlank { "en" }
+        }
+    }
+
+    /** Script-aware equality: zh-Hant != zh-Hans != zh, unlike base-language compare. */
+    fun sameLanguageScriptAware(first: String, second: String): Boolean {
+        fun canon(tag: String): String {
+            val t = tag.trim().replace('_', '-')
+            val lower = t.lowercase(Locale.ROOT)
+            if (lower.startsWith("zh")) {
+                if ("tw" in lower || "hant" in lower || "hk" in lower || "mo" in lower) return "zh-hant"
+                if ("cn" in lower || "hans" in lower || "sg" in lower) return "zh-hans"
+                return "zh"
+            }
+            return Locale.forLanguageTag(t).language.lowercase(Locale.ROOT).ifBlank { lower.substringBefore('-') }
+        }
+        return canon(first) == canon(second)
+    }
+
+    fun isChineseTag(tag: String): Boolean =
+        tag.trim().replace('_', '-').lowercase(Locale.ROOT).startsWith("zh")
 }

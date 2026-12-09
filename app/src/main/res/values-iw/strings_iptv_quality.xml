@@ -9,7 +9,9 @@
     <string name="stream_sort_sources">"מיון מקורות"</string>
     <string name="stream_sort_sources_sub">"סדר רשימת המקורות."</string>
     <string name="stream_sort_source_order">"סדר מקורות"</string>
+    <string name="stream_sort_source_order_desc">"כפי שכל מקור שולח אותם."</string>
     <string name="stream_sort_best_first">"האיכות הטובה ביותר קודם"</string>
+    <string name="stream_sort_best_first_desc">"מדורג לפי כללי האיכות. קישורים שהכללים מוציאים לא מופיעים."</string>
     <string name="quality_low_groups_title">"קבוצות שחרור באיכות נמוכה"</string>
     <string name="quality_low_groups_subtitle">"קבוצות שידועות בשחרורים גרועים או מזויפים (רשימת TRaSH Guides)."</string>
     <string name="quality_low_groups_push_down">"העברה לתחתית"</string>

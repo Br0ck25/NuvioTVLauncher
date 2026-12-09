@@ -33,8 +33,7 @@ class TraktTrackingProvider @Inject constructor(
             TrackingCapability.PROGRESS_WRITE,
             TrackingCapability.SCROBBLE,
             TrackingCapability.COMMENTS,
-            TrackingCapability.RECOMMENDATIONS,
-            TrackingCapability.RATINGS
+            TrackingCapability.RECOMMENDATIONS
         )
     )
     override val isAuthenticated = authDataStore.isEffectivelyAuthenticated

@@ -52,6 +52,9 @@ object NetworkFolderStore {
         root(context)
     }
 
+    /** Back to the saved folder's address for the VPN (a Test of another address was left unsaved). */
+    fun restoreVpn(context: Context) { runCatching { tellVpn(context, config(context)) } }
+
     /** The VPN's Full app mode reaches this address directly (home network only; see VpnHomeBypass). */
     internal fun tellVpn(context: Context, config: NetworkFolderConfig?) {
         val host = config?.host?.trim()?.let { h -> if (h.count { it == ':' } == 1) h.substringBefore(':') else h }
@@ -158,6 +161,19 @@ object NetworkFolderStore {
     fun bufferMb(context: Context): Int = info(context).getInt("buffer_mb", DEFAULT_BUFFER_MB)
     fun setBufferMb(context: Context, mb: Int) { info(context).edit().putInt("buffer_mb", mb).apply() }
     fun bufferBytes(context: Context): Long = bufferMb(context).toLong() * 1024 * 1024
+
+    /** The free space and size last read from the folder (null: not known). */
+    fun cachedSpace(context: Context): Pair<Long, Long>? {
+        val p = info(context)
+        val total = p.getLong("total", 0L)
+        return if (total > 0) p.getLong("free", 0L) to total else null
+    }
+
+    fun rememberSpace(context: Context, space: Pair<Long, Long>?) {
+        val e = info(context).edit()
+        if (space == null) e.remove("free").remove("total") else e.putLong("free", space.first).putLong("total", space.second)
+        e.apply()
+    }
 
     /**
      * Where network recordings are kept on this device: each one's details and playlists (small),

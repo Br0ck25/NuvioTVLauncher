@@ -44,6 +44,7 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.domain.model.DiscoverLocation
 import com.nuvio.tv.domain.model.HomeImdbRatingsVisibility
 import com.nuvio.tv.domain.model.HomeLayout
 import com.nuvio.tv.ui.components.ClassicLayoutPreview
@@ -137,45 +138,6 @@ internal fun LayoutHomeLayoutSection(
                 }
             }
         }
-    }
-
-    // Navigation sound. Home Layout is the one section Essential mode still shows, so the sound
-    // options live here and stay reachable on both settings layouts.
-    SettingsToggleRow(
-        title = "Sounds when moving around",
-        subtitle = "A short sound as the highlight moves between rows, cards and buttons",
-        checked = uiState.uiSoundsEnabled,
-        onToggle = { onEvent(LayoutSettingsEvent.SetUiSoundsEnabled(!uiState.uiSoundsEnabled)) }
-    )
-    if (uiState.uiSoundsEnabled) {
-        // Each row plays its sound only when OK is pressed. Playing on focus made browsing the
-        // list noisy: reaching the volume row meant hearing every sound on the way down.
-        com.nuvio.tv.core.sound.UiSound.entries.forEach { sound ->
-            val selected = sound.id == uiState.uiSoundChoice
-            SettingsActionRow(
-                title = (if (selected) "✓  " else "     ") + sound.label,
-                subtitle = sound.description,
-                value = "Preview",
-                onClick = { onEvent(LayoutSettingsEvent.SetUiSoundChoice(sound.id)) }
-            )
-        }
-        SettingsActionRow(
-            title = "Volume",
-            subtitle = "How loud the navigation sound is (does not change your TV's volume). " +
-                "OK steps it up; it starts again from 10% after 100%.",
-            value = "${uiState.uiSoundVolume}%",
-            onClick = {
-                // Steps up in tens and wraps, so one button covers the range without a slider row
-                // the remote can't easily drag.
-                val next = if (uiState.uiSoundVolume >= 100) 10 else uiState.uiSoundVolume + 10
-                onEvent(LayoutSettingsEvent.SetUiSoundVolume(next))
-                onEvent(
-                    LayoutSettingsEvent.PreviewUiSound(
-                        com.nuvio.tv.core.sound.UiSound.fromId(uiState.uiSoundChoice)
-                    )
-                )
-            }
-        )
     }
 }
 
@@ -283,8 +245,7 @@ internal fun LayoutSidebarSection(
             onToggle = { onEvent(LayoutSettingsEvent.SetSidebarCollapsed(!uiState.sidebarCollapsedByDefault)) }
         )
     }
-    // The menu is hidden in every section now; Left/Menu/Back opens it and a
-    // selection hides it again. The old Collapse/Hide Pill switches no longer apply.
+    // Live TV fork: where Discover goes is set in Settings → Menu & Features (with the rest of the menu).
 }
 
 @Composable
@@ -299,7 +260,7 @@ private fun LayoutCard(
 
     Card(
         onClick = onClick,
-        modifier = modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
+        modifier = modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
             .onFocusChanged { state ->
                 val nowFocused = state.isFocused
                 if (isFocused != nowFocused) {
@@ -397,5 +358,91 @@ private fun CatalogChip(
         selected = isSelected,
         onClick = onClick,
         multiSelect = true
+    )
+}
+
+@Composable
+private fun DiscoverLocationRow(
+    selectedLocation: DiscoverLocation,
+    rememberedLocation: DiscoverLocation,
+    onLocationSelected: (DiscoverLocation) -> Unit
+) {
+    val sectionEnabled = selectedLocation != DiscoverLocation.OFF
+    var dialogOpen by remember { mutableStateOf(false) }
+
+    SettingsToggleRow(
+        title = stringResource(R.string.layout_show_discover),
+        subtitle = stringResource(R.string.layout_show_discover_sub),
+        checked = sectionEnabled,
+        onToggle = {
+            onLocationSelected(
+                when (selectedLocation) {
+                    DiscoverLocation.OFF -> rememberedLocation
+                    DiscoverLocation.IN_SEARCH,
+                    DiscoverLocation.IN_SIDEBAR -> DiscoverLocation.OFF
+                }
+            )
+        }
+    )
+    if (sectionEnabled) {
+        val currentLabel = when (selectedLocation) {
+            DiscoverLocation.IN_SIDEBAR -> stringResource(R.string.layout_discover_location_in_sidebar)
+            DiscoverLocation.IN_SEARCH -> stringResource(R.string.layout_discover_location_in_search)
+            DiscoverLocation.OFF -> ""
+        }
+        SettingsActionRow(
+            title = stringResource(R.string.layout_discover_location_action),
+            subtitle = null,
+            value = currentLabel,
+            onClick = { dialogOpen = true }
+        )
+    }
+
+    if (dialogOpen) {
+        DiscoverLocationDialog(
+            selectedLocation = selectedLocation,
+            onLocationSelected = { location ->
+                onLocationSelected(location)
+                dialogOpen = false
+            },
+            onDismiss = { dialogOpen = false }
+        )
+    }
+}
+
+@OptIn(ExperimentalTvMaterial3Api::class)
+@Composable
+private fun DiscoverLocationDialog(
+    selectedLocation: DiscoverLocation,
+    onLocationSelected: (DiscoverLocation) -> Unit,
+    onDismiss: () -> Unit
+) {
+    val options = listOf(
+        SettingsPickerOption(
+            DiscoverLocation.IN_SEARCH,
+            stringResource(R.string.layout_discover_location_in_search),
+            stringResource(R.string.layout_discover_location_in_search_desc)
+        ),
+        SettingsPickerOption(
+            DiscoverLocation.IN_SIDEBAR,
+            stringResource(R.string.layout_discover_location_in_sidebar),
+            stringResource(R.string.layout_discover_location_in_sidebar_desc)
+        )
+    )
+
+    val effectiveSelected = if (selectedLocation == DiscoverLocation.OFF) {
+        DiscoverLocation.IN_SEARCH
+    } else {
+        selectedLocation
+    }
+
+    SettingsSingleChoiceDialog(
+        title = stringResource(R.string.layout_discover_location_dialog_title),
+        options = options,
+        selectedValue = effectiveSelected,
+        onOptionSelected = onLocationSelected,
+        onDismiss = onDismiss,
+        width = 460.dp,
+        maxHeight = 320.dp
     )
 }

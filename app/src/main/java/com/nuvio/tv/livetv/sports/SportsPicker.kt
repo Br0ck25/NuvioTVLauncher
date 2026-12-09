@@ -48,6 +48,7 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.semantics.Role
@@ -156,7 +157,7 @@ fun SportsPicker(viewModel: SportsViewModel, onClose: () -> Unit) {
     LaunchedEffect(Unit) { delay(150); runCatching { firstSport.requestFocus() } }
 
     Box(Modifier.fillMaxSize().background(colors.Background)) {
-        val phone = com.nuvio.tv.mobile.MobileMode.scaffoldShown // Phone layout
+        val phone = com.nuvio.tv.mobile.MobileMode.scaffoldShown // Fork: phone layout
         Column(Modifier.fillMaxSize().then(if (phone) Modifier.statusBarsPadding() else Modifier).padding(start = if (phone) 12.dp else 56.dp, end = if (phone) 12.dp else 44.dp, top = if (phone) 12.dp else 26.dp)) {
             if (phone) {
                 Row(verticalAlignment = Alignment.CenterVertically) {

@@ -134,6 +134,11 @@ data class StreamBadgeGroup(
     val isExpanded: Boolean = true
 )
 
+sealed interface StreamBadgeImportResult {
+    data class Success(val rules: StreamBadgeRules) : StreamBadgeImportResult
+    data class Error(val message: String) : StreamBadgeImportResult
+}
+
 internal object StreamBadgeRulesParser {
     @OptIn(ExperimentalSerializationApi::class)
     private val json = Json {
@@ -333,20 +338,20 @@ internal object StreamBadgeMatcher {
                         val firstKey = firstMatch!!.dedupeKey()
                         if (key == firstKey) return@forEach // duplicate
                         matched = LinkedHashMap<String, StreamBadge>(4).also {
-                            it[firstKey] = firstMatch
+                            it[firstKey] = firstMatch!!
                             it[key] = pooled
                         }
                     }
                     else -> {
-                        matched.putIfAbsent(key, pooled)
+                        matched!!.putIfAbsent(key, pooled)
                     }
                 }
             }
         }
 
         return when {
-            matched != null -> matched.values.toList()
-            firstMatch != null -> listOf(firstMatch)
+            matched != null -> matched!!.values.toList()
+            firstMatch != null -> listOf(firstMatch!!)
             else -> emptyList()
         }
     }

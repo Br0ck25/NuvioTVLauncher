@@ -16,6 +16,7 @@ import kotlinx.coroutines.withContext
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.roundToInt
 import java.net.URLDecoder
 import java.nio.charset.StandardCharsets
 import java.util.Locale
@@ -802,6 +803,9 @@ object FrameRateUtils {
         filename: String? = null,
         isCancelled: () -> Boolean = NEVER_CANCELLED
     ): FrameRateDetection? {
+        // This probe writes video snippets to a temporary file. Usenet stays
+        // memory-backed; use the player's extractor/decoded-format AFR path.
+        if (com.nuvio.tv.core.usenet.UsenetSidecar.isSessionUrl(sourceUrl)) return null
         val scheme = parseUriScheme(sourceUrl)
         if (scheme != "http" && scheme != "https") return null
         if (isLiveStreamUrl(sourceUrl)) return null
@@ -1054,7 +1058,7 @@ object FrameRateUtils {
 
             // Keep the safe prefix at 0, then append Tracks contiguously at EOF. Writing at the
             // remote absolute offset creates a sparse hole that breaks Matroska demuxers.
-            if (layout.safePrefixLength > 0L && tempFile.length() > layout.safePrefixLength) {
+            if (layout != null && layout.safePrefixLength > 0L && tempFile.length() > layout.safePrefixLength) {
                 MatroskaAfrProbe.truncateToSafePrefix(tempFile, layout)
             }
             val tracksWriteOffset = tempFile.length()

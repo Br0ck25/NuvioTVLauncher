@@ -72,7 +72,7 @@ fun Meta.isWatchedAsOneItem(): Boolean =
 
 fun List<Video>.watchableEpisodes(): List<Video> {
     val candidates = filter {
-        it.season != null && it.episode != null && it.season > 0
+        it.season != null && it.episode != null && (it.season ?: 0) > 0
     }
     fun isFutureRelease(raw: String?): Boolean = isEpisodeReleaseAired(raw) == false
     val unavailableSeasons = candidates.groupBy { it.season }
@@ -208,7 +208,14 @@ data class Video(
     /** Per-episode rating supplied by the addon, when it provides one. */
     val rating: Double? = null,
     val available: Boolean? = null,
-    val seasonPoster: String? = null
+    val seasonPoster: String? = null,
+    /**
+     * The episode on IMDb, when the addon numbers it its own way (anime catalogs restart each
+     * season or count on past a thousand): its IMDb id, season and episode.
+     */
+    val imdbId: String? = null,
+    val imdbSeason: Int? = null,
+    val imdbEpisode: Int? = null
 )
 
 @Immutable

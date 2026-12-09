@@ -17,11 +17,11 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.filled.OpenInNew
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -34,6 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -54,7 +55,10 @@ fun AboutScreen(
 ) {
     BackHandler { onBackPress() }
 
-    SettingsStandaloneScaffold {
+    SettingsStandaloneScaffold(
+        title = stringResource(R.string.about_title),
+        subtitle = stringResource(R.string.about_subtitle)
+    ) {
         AboutSettingsContent(
             onNavigateToSupportersContributors = onNavigateToSupportersContributors,
             onNavigateToLicensesAttributions = onNavigateToLicensesAttributions
@@ -71,7 +75,6 @@ fun AboutSettingsContent(
     val context = LocalContext.current
     val aboutScrollState = rememberScrollState()
     var firstRowFocused by remember { mutableStateOf(false) }
-    var showDebugReportDialog by remember { mutableStateOf(false) }
     val firstRowModifier = Modifier.onFocusChanged { firstRowFocused = it.isFocused }
     val defaultBringIntoViewSpec = LocalBringIntoViewSpec.current
     val aboutBringIntoViewSpec = remember(aboutScrollState, defaultBringIntoViewSpec) {
@@ -177,22 +180,11 @@ fun AboutSettingsContent(
                                 trailingIcon = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                                 onClick = onNavigateToLicensesAttributions
                             )
-
-                            SettingsActionRow(
-                                title = stringResource(R.string.about_send_debug_report),
-                                subtitle = stringResource(R.string.about_send_debug_report_subtitle),
-                                leadingIcon = Icons.Default.BugReport,
-                                onClick = { showDebugReportDialog = true }
-                            )
                         }
                     }
                 }
                 SettingsVerticalScrollIndicators(state = aboutScrollState)
             }
         }
-    }
-
-    if (showDebugReportDialog) {
-        DebugReportDialog(onDismiss = { showDebugReportDialog = false })
     }
 }

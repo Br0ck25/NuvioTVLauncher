@@ -37,7 +37,7 @@ internal fun HomeViewModel.createShuffleHomeState(): StateFlow<HomeUiState> {
         finished
     ) { state, profile, watched, refresh, seeds ->
         val cards = seeds.mapNotNull { seed -> cachedCwMeta(seed.contentType, seed.contentId)?.let(seed::toShuffleCard) }
-        applyHomeShuffle(state, profile, watched, episodeShuffle, refresh.visit, continueWatchingSortMode, cards, upcomingRowShown) { id, type ->
+        applyHomeShuffle(state, profile, watched, episodeShuffle, refresh.visit, continueWatchingSortMode, cards) { id, type ->
             cachedCwMeta(type, id)?.videos?.map { video ->
                 Video(video.id, video.title.orEmpty(), video.released, video.thumbnail,
                     season = video.season, episode = video.episode, overview = video.overview, available = video.available)
@@ -57,7 +57,7 @@ private fun HomeViewModel.finishedShuffleSeeds() = combine(
         profile.settings(seed.contentId, seed.contentType).enabled &&
             (seed.season ?: 0) > 0 && seed.episode != null &&
             (cutoff == null || seed.lastWatched >= cutoff) &&
-            nextUpDismissKey(seed.contentId) !in dismissed &&
+            nextUpDismissKey(seed.contentId, seed.season, seed.episode) !in dismissed &&
             !watchProgressRepository.isDroppedShow(seed.contentId) &&
             shouldUseAsCompletedSeed(seed)
     }.sortedByDescending { it.lastWatched }.distinctBy { it.contentId }
@@ -81,7 +81,6 @@ internal fun applyHomeShuffle(
     visit: Long,
     sortMode: ContinueWatchingSortMode,
     finished: List<ContinueWatchingItem.NextUp> = emptyList(),
-    upcomingRowShown: Boolean = true,
     videos: (String, String) -> List<Video>?
 ): HomeUiState {
     if (!profile.available || profile.shows.values.none { it.enabled }) return state
@@ -122,6 +121,6 @@ internal fun applyHomeShuffle(
         }
     }
     val unique = projected.distinctBy { it.shuffleFocusKey ?: continueWatchingItemKey(it) }
-    val (current, upcoming) = splitUpcomingItems(unique, sortMode, upcomingRowShown)
+    val (current, upcoming) = splitUpcomingItems(unique, sortMode)
     return state.copy(continueWatchingItems = current, upcomingItems = upcoming)
 }

@@ -120,12 +120,7 @@ object YouTubeMpdServer {
     private val translatedCache = ConcurrentHashMap<String, ByteArray>()
     private val sourceCache = ConcurrentHashMap<String, String>()
     private val segmentLock = Any()
-    // Caption and player requests leave from this device's address like the rest of OneTube (see VpnBypassSockets).
-    private val http by lazy {
-        OkHttpClient.Builder().followRedirects(true)
-            .socketFactory(com.nuvio.vpn.android.VpnBypassSockets.factory(javax.net.SocketFactory.getDefault()))
-            .build()
-    }
+    private val http by lazy { OkHttpClient.Builder().followRedirects(true).build() }
 
     private fun rewriteTranslatedCaptions(
         videoId: String,

@@ -24,19 +24,8 @@ internal fun liveTvChannelVisibility(
 ): LiveTvChannelVisibility {
     // A hidden playlist group can still supply custom groups, but never the all-channels picker.
     // A playlist this profile doesn't show supplies nothing at all, custom groups included.
-    val kept = user.keptChannelKeys
-    val tagMatcher = user.groupTagFilters.takeIf { it.isNotEmpty() }
-        ?.let { com.nuvio.tv.livetv.model.LiveTvGroupTags.Matcher(it) }
-    val notHidden = channels.filter {
-        it.key !in user.hiddenChannels && !user.hidesPlaylistOf(it) &&
-            (tagMatcher == null || it.key in kept || !tagMatcher.matches(it.group))
-    }
-    // Older setups (and the Drive backup) keep plain group names; match those too.
-    val shown = notHidden.filter {
-        it.groupId !in user.hiddenGroups &&
-            it.group !in user.hiddenGroups &&
-            it.groupId.substringAfter("::") !in user.hiddenGroups
-    }
+    val notHidden = channels.filter { it.key !in user.hiddenChannels && !user.hidesPlaylistOf(it) }
+    val shown = notHidden.filter { it.groupId !in user.hiddenGroups }
     val lockedIds = HashSet<String>()
     notHidden.distinctBy { it.groupId }.forEach { channel ->
         if (ParentalControls.isLocked(channel.groupId, channel.group, settings, user.lockedGroups)) {

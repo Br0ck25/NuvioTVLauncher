@@ -6,7 +6,6 @@ import android.util.Base64
 import android.util.Log
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.sources.TrackMatcher
-import com.nuvio.tv.ui.util.formatMediaTime
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -771,7 +770,7 @@ internal fun MusicAddonTrack.toSong(config: MusicAddonConfig): Song {
         title = title,
         artist = artist.ifBlank { config.name },
         thumbnailUrl = artworkUrl,
-        durationText = durationSeconds?.let { formatMediaTime(it * 1000L) },
+        durationText = durationSeconds?.let(::addonDurationText),
         albumName = album,
         playbackSource = config.name,
         sourceQuality = when {
@@ -782,6 +781,18 @@ internal fun MusicAddonTrack.toSong(config: MusicAddonConfig): Song {
             else -> null
         }
     )
+}
+
+private fun addonDurationText(seconds: Int): String {
+    val safe = seconds.coerceAtLeast(0)
+    val hours = safe / 3600
+    val minutes = (safe % 3600) / 60
+    val remainder = safe % 60
+    return if (hours > 0) {
+        "%d:%02d:%02d".format(hours, minutes, remainder)
+    } else {
+        "%d:%02d".format(minutes, remainder)
+    }
 }
 
 /** Reads `true`/`false`, `1`/`0` or their string forms. */

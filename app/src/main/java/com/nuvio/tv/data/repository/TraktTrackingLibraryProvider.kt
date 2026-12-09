@@ -56,8 +56,6 @@ class TraktTrackingLibraryProvider @Inject constructor(
     override fun observeMembership(itemId: String, itemType: String) =
         service.observeMembership(itemId, itemType)
 
-    override val defaultToggleIsWatchlist: Boolean get() = true
-
     override fun toggledDefaultMembership(
         currentMembership: Map<String, Boolean>
     ): Map<String, Boolean> {

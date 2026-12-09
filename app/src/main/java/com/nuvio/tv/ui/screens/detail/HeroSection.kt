@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -35,12 +36,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.onPreviewKeyEvent
@@ -67,6 +72,7 @@ import com.nuvio.tv.core.tracking.TrackingRatingState
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.MDBListRatings
+import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.domain.model.NextToWatch
 import com.nuvio.tv.domain.model.isWatchedAsOneItem
 import com.nuvio.tv.ui.components.ImdbRatingSourceLabel
@@ -76,6 +82,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.NotificationsNone
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.GetApp
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Shuffle
 import androidx.compose.material.icons.filled.Stop
@@ -98,10 +105,12 @@ private const val MAX_VISIBLE_HERO_GENRES = 6
 @Composable
 fun HeroContentSection(
     meta: Meta,
+    nextEpisode: Video?,
     nextToWatch: NextToWatch?,
     onPlayClick: () -> Unit,
     isPlayEnabled: Boolean = true,
     onPlayLongPress: (() -> Unit)? = null,
+    onDownloadMovie: (() -> Unit)? = null,
     isInLibrary: Boolean,
     onToggleLibrary: () -> Unit,
     onLibraryLongPress: () -> Unit,
@@ -110,11 +119,6 @@ fun HeroContentSection(
     onToggleMovieWatched: () -> Unit,
     ratingState: TrackingRatingState = TrackingRatingState(),
     onRateClick: () -> Unit = {},
-    /** Curio rating: the Rate control, for films and series Curio ranks. */
-    showRate: Boolean = false,
-    onRate: (com.nuvio.tv.core.curio.CurioReaction) -> Unit = {},
-    /** The rating the title already has, shown on the Rate button in place of "Rate". */
-    curioRating: com.nuvio.tv.core.curio.CurioReaction? = null,
     trailerAvailable: Boolean = false,
     onTrailerClick: () -> Unit = {},
     showRandomEpisodeButton: Boolean = false,
@@ -191,7 +195,7 @@ fun HeroContentSection(
     val screenHeight = LocalConfiguration.current.screenHeightDp.dp
     val mobileHero = com.nuvio.tv.mobile.rememberIsMobileView() // Fork
     val heroHeight by animateDpAsState(
-        targetValue = if (isTrailerPlaying) maxOf(540.dp, screenHeight) else if (mobileHero) screenHeight * 0.92f else 540.dp, // The phone's picture fills the top of the page
+        targetValue = if (isTrailerPlaying) maxOf(540.dp, screenHeight) else if (mobileHero) screenHeight * 0.92f else 540.dp, // Fork: the phone's picture fills the top of the page
         animationSpec = tween(600),
         label = "heroHeight"
     )
@@ -209,7 +213,7 @@ fun HeroContentSection(
                 )
                 .padding(start = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp), end = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp), bottom = NuvioTheme.spacing.lg),
             verticalArrangement = Arrangement.Bottom,
-            horizontalAlignment = if (mobileHero) Alignment.CenterHorizontally else Alignment.Start // Logo and genres centred on a phone
+            horizontalAlignment = if (mobileHero) Alignment.CenterHorizontally else Alignment.Start // Fork: logo and genres centred on a phone
         ) {
             // Logo/Title — always visible during trailer, animates size
             if (shouldShowLogo) {
@@ -262,7 +266,7 @@ fun HeroContentSection(
                 exit = fadeOut(tween(NuvioMotion.tokens.durations.overlay))
             ) {
                 Column {
-                    if (mobileHero && meta.genres.isNotEmpty()) { // Genres sit centred under the logo
+                    if (mobileHero && meta.genres.isNotEmpty()) { // Fork: genres sit centred under the logo
                         Text(
                             text = meta.genres.take(MAX_VISIBLE_HERO_GENRES).joinToString(" • ") { localizedGenreLabel(context, it) },
                             style = MaterialTheme.typography.bodyLarge,
@@ -271,7 +275,7 @@ fun HeroContentSection(
                             modifier = Modifier.fillMaxWidth().padding(bottom = NuvioTheme.spacing.md)
                         )
                     }
-                    com.nuvio.tv.mobile.MobileActionRow( // Play takes a whole line on a phone
+                    com.nuvio.tv.mobile.MobileActionRow( // Fork: Play takes a whole line on a phone
                         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -289,6 +293,15 @@ fun HeroContentSection(
                             }
                         )
 
+                        onDownloadMovie?.let {
+                            ActionIconButton(
+                                icon = Icons.Default.GetApp,
+                                contentDescription = "Download movie",
+                                onClick = it,
+                                onFocused = onHeroActionFocused
+                            )
+                        }
+
                         ActionIconButton(
                             icon = if (isInLibrary) Icons.Default.Check else null,
                             painter = if (!isInLibrary) {
@@ -302,7 +315,7 @@ fun HeroContentSection(
                             onFocused = onHeroActionFocused
                         )
 
-                        // The bell puts it on your Calendar (new episodes on Home).
+                        // Live TV fork: the bell puts it on your Calendar (new episodes on Home).
                         com.nuvio.tv.livetv.calendar.rememberCalendarBell(meta)?.let { bell ->
                             ActionIconButton(
                                 icon = if (bell.on) Icons.Default.NotificationsActive
@@ -355,11 +368,6 @@ fun HeroContentSection(
                             )
                         }
 
-                        // Rate sits to the right of the trailer button, and its ratings open to its right.
-                        if (showRate) {
-                            com.nuvio.tv.ui.screens.curio.CurioRateChoices(onRate = onRate, currentRating = curioRating)
-                        }
-
                         if (showRandomEpisodeButton) {
                             ActionIconButton(
                                 icon = if (episodeShuffle.enabled) Icons.Default.Stop else Icons.Default.Shuffle,
@@ -375,12 +383,12 @@ fun HeroContentSection(
 
                     Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
 
-                    if (mobileHero) { // Year, runtime and rating come right after the buttons, like the official app
+                    if (mobileHero) { // Fork: year, runtime and rating come right after the buttons, like the official app
                         MetaInfoRow(meta = meta, hideImdbRating = hideMetaInfoImdb, showFullReleaseDate = showFullReleaseDate, tmdbRating = tmdbRating, hideGenres = true)
                         Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
                     }
 
-                    // When the next episode airs (and Record, when it's in your guide).
+                    // Live TV fork: when the next episode airs (and Record, when it's in your guide).
                     com.nuvio.tv.livetv.calendar.CalendarNextLine(meta = meta, onFocused = onHeroActionFocused)
 
                     // Director/Writer line above description
@@ -461,7 +469,7 @@ internal fun PlayButton(
             }
         },
         modifier = modifier
-            .mobileTap(onClick = { if (enabled) onClick() }, onLongPress = onLongPress) // A finger tap in the mobile view
+            .mobileTap(onClick = { if (enabled) onClick() }, onLongPress = onLongPress) // Fork: a finger tap in the mobile view
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .onFocusChanged {
                 if (it.isFocused) {
@@ -508,23 +516,22 @@ internal fun PlayButton(
                     Modifier
                 }
             ),
-        // Frosted glass, the same as the Curio buttons: a faint white fill, brighter when focused.
         colors = ButtonDefaults.colors(
-            containerColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.08f),
-            focusedContainerColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.32f),
-            contentColor = androidx.compose.ui.graphics.Color.White,
-            focusedContentColor = androidx.compose.ui.graphics.Color.White
+            containerColor = androidx.compose.ui.graphics.Color.White,
+            focusedContainerColor = androidx.compose.ui.graphics.Color.White,
+            contentColor = androidx.compose.ui.graphics.Color.Black,
+            focusedContentColor = androidx.compose.ui.graphics.Color.Black
         ),
         shape = ButtonDefaults.shape(
-            shape = RoundedCornerShape(8.dp)
+            shape = RoundedCornerShape(NuvioTheme.spacing.xxl)
         ),
         border = ButtonDefaults.border(
             focusedBorder = Border(
                 border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                shape = RoundedCornerShape(8.dp)
+                shape = RoundedCornerShape(NuvioTheme.spacing.xxl)
             )
         ),
-        scale = ButtonDefaults.scale(focusedScale = if (com.nuvio.tv.mobile.rememberIsMobileView()) 1f else 1.1f), // No grow past the screen on a phone
+        scale = ButtonDefaults.scale(focusedScale = if (com.nuvio.tv.mobile.rememberIsMobileView()) 1f else 1.1f), // Fork: no grow past the screen on a phone
         contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.xl, vertical = 14.dp)
     ) {
         Row(
@@ -570,26 +577,25 @@ private fun ActionIconButtonPainter(
         enabled = enabled,
         modifier = Modifier
             .size(NuvioTheme.spacing.xxxl)
-            .mobileTap(onClick = { if (enabled) onClick() }) // A finger tap in the mobile view
+            .mobileTap(onClick = { if (enabled) onClick() }) // Fork: a finger tap in the mobile view
             .onFocusChanged { state ->
                 if (state.isFocused) onFocused()
             }
             .focusProperties { up = FocusRequester.Cancel },
-        // Frosted glass, the same as the Curio buttons.
         colors = IconButtonDefaults.colors(
-            containerColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.08f),
-            focusedContainerColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.32f),
-            contentColor = androidx.compose.ui.graphics.Color.White,
-            focusedContentColor = androidx.compose.ui.graphics.Color.White
+            containerColor = NuvioTheme.colors.BackgroundCard,
+            focusedContainerColor = NuvioTheme.colors.Secondary,
+            contentColor = NuvioTheme.colors.TextPrimary,
+            focusedContentColor = NuvioTheme.colors.OnSecondary
         ),
         border = IconButtonDefaults.border(
             focusedBorder = Border(
                 border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                shape = RoundedCornerShape(8.dp)
+                shape = CircleShape
             )
         ),
         shape = IconButtonDefaults.shape(
-            shape = RoundedCornerShape(8.dp)
+            shape = CircleShape
         )
     ) {
         Icon(
@@ -633,7 +639,7 @@ private fun ActionIconButton(
         modifier = Modifier
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .size(NuvioTheme.spacing.xxxl)
-            .mobileTap(onClick = { if (enabled) onClick() }, onLongPress = onLongPress) // A finger tap in the mobile view
+            .mobileTap(onClick = { if (enabled) onClick() }, onLongPress = onLongPress) // Fork: a finger tap in the mobile view
             .onFocusChanged { state ->
                 if (state.isFocused) onFocused()
             }
@@ -676,21 +682,20 @@ private fun ActionIconButton(
                     toggleableState = if (selected) ToggleableState.On else ToggleableState.Off
                 }
             },
-        // Frosted glass, the same as the Curio buttons. A selected button keeps its own colour.
         colors = IconButtonDefaults.colors(
-            containerColor = if (selected) selectedContainerColor else androidx.compose.ui.graphics.Color.White.copy(alpha = 0.08f),
-            focusedContainerColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.32f),
-            contentColor = if (selected) selectedContentColor else androidx.compose.ui.graphics.Color.White,
-            focusedContentColor = androidx.compose.ui.graphics.Color.White
+            containerColor = if (selected) selectedContainerColor else NuvioTheme.colors.BackgroundCard,
+            focusedContainerColor = NuvioTheme.colors.Secondary,
+            contentColor = if (selected) selectedContentColor else NuvioTheme.colors.TextPrimary,
+            focusedContentColor = NuvioTheme.colors.OnSecondary
         ),
         border = IconButtonDefaults.border(
             focusedBorder = Border(
                 border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                shape = RoundedCornerShape(8.dp)
+                shape = CircleShape
             )
         ),
         shape = IconButtonDefaults.shape(
-            shape = RoundedCornerShape(8.dp)
+            shape = CircleShape
         )
     ) {
         when {
@@ -715,7 +720,7 @@ private fun MetaInfoRow(
     hideImdbRating: Boolean,
     showFullReleaseDate: Boolean = true,
     tmdbRating: Float? = null,
-    hideGenres: Boolean = false // The phone shows the genres under the logo instead
+    hideGenres: Boolean = false // Fork: the phone shows the genres under the logo instead
 ) {
     val context = LocalContext.current
     val genresText = remember(meta.genres) {

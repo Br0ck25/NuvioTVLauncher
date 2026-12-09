@@ -71,7 +71,7 @@ internal object AccessibilityWatchdog {
     fun ensureEnabled(context: Context): Boolean {
         if (!isOptedIn(context) || !canWriteSecureSettings(context)) return false
         val app = context.applicationContext
-        // With this app as the Home app the override does nothing but cost frame time; leave it off
+        // Launcher: with this app as the Home app the override does nothing but cost frame time; leave it off
         // unless a mapped remote button needs it. Look again once the mappings are read instead of guessing.
         if (LauncherSetup.isDefaultHome(app)) {
             when (HomeOverridePolicy.buttonsNeedService()) {

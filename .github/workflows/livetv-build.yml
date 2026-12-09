@@ -24,10 +24,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # docs/MAP.md must match our files. Only the Nuvio One base commit is fetched.
+      # docs/MAP.md must match our files. Only the NuvioPlusIPTV base commit is fetched.
       - name: Code map
         run: |
-          git fetch --depth=1 origin "$(cut -d' ' -f1 NUVIO_ONE_BASE)"
+          git fetch --depth=1 https://github.com/homelessbrian/NuvioPlusIPTV.git "$(cut -d' ' -f1 UPSTREAM_BASE)"
           python3 scripts/gen_map.py --check
 
       - name: Set up Java

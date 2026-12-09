@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
@@ -93,7 +94,7 @@ private suspend fun queryPictures(context: Context): List<Uri> = withContext(Dis
 }
 
 /**
- * A picture picker that works with a remote. The system pickers on TV boxes are either missing or phone-style
+ * Launcher: a picture picker that works with a remote. The system pickers on TV boxes are either missing or phone-style
  * (touch-only) screens, so this lists the pictures the box has indexed (Pictures, Downloads, Screenshots, USB drives) as a
  * D-pad grid. Own file; used by the Apps row wallpaper.
  */
@@ -201,7 +202,7 @@ fun PictureBrowserDialog(
                 itemsIndexed(list, key = { _, uri -> uri.toString() }) { index, uri ->
                     Card(
                         onClick = { onPicked(uri) },
-                        modifier = Modifier.mobileTap(onClick = { onPicked(uri) }) // A finger tap in the mobile view
+                        modifier = Modifier.mobileTap(onClick = { onPicked(uri) }) // Fork: a finger tap in the mobile view
                             .fillMaxWidth()
                             .aspectRatio(16f / 9f)
                             .focusRequester(requesters[index])

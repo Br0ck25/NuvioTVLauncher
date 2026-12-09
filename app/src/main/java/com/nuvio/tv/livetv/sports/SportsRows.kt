@@ -56,7 +56,7 @@ internal object SportsRows {
      * from the top bar shows Arsenal, England and the Premier League, not the NFL).
      */
     fun build(known: List<SportsEvent>, follows: SportsFollows, now: Long, sport: Sport? = null, isMine: (SportsEvent) -> Boolean): MyTeamsPage =
-        buildVisible(SportsEventListings.visibleKnown(known, follows), follows, now, sport, isMine)
+        buildVisible(SportsEventListings.visibleKnown(known, follows, now), follows, now, sport, isMine)
 
     private fun buildVisible(known: List<SportsEvent>, follows: SportsFollows, now: Long, sport: Sport?, isMine: (SportsEvent) -> Boolean): MyTeamsPage {
         if (sport != null) {

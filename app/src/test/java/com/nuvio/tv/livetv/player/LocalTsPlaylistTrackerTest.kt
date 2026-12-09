@@ -112,33 +112,25 @@ class LocalTsPlaylistTrackerTest {
         assertTrue(sourceTracker(kind = LiveTvTimeshift.Kind.HLS) is DefaultHlsPlaylistTracker)
         assertTrue(sourceTracker(uri = Uri.parse("https://fixture.invalid/index.m3u8")) is DefaultHlsPlaylistTracker)
         set(field(controller, "timeshift"), "session", null)
-        val recording = hls(controller.localRecordingSource(Uri.parse(playlist.toURI().toString())))
+        val recording = controller.localRecordingSource(Uri.parse(playlist.toURI().toString())) as HlsMediaSource
         assertTrue(field(recording, "playlistTracker") is DefaultHlsPlaylistTracker)
         sourceTracker()
-        val unrelated = hls(controller.localRecordingSource(Uri.parse(File(temporary.root, "saved.m3u8").toURI().toString())))
+        val unrelated = controller.localRecordingSource(Uri.parse(File(temporary.root, "saved.m3u8").toURI().toString())) as HlsMediaSource
         assertTrue(field(unrelated, "playlistTracker") is DefaultHlsPlaylistTracker)
         mockkObject(NetworkFolderStore)
         try {
             every { NetworkFolderStore.playUriFor(Uri.parse(playlist.toURI().toString())) } returns
                 Uri.parse("http://127.0.0.1:8080/recording/index.m3u8")
-            val network = hls(controller.localRecordingSource(Uri.parse(playlist.toURI().toString())))
+            val network = controller.localRecordingSource(Uri.parse(playlist.toURI().toString())) as HlsMediaSource
             assertTrue(field(network, "playlistTracker") is DefaultHlsPlaylistTracker)
         } finally { unmockkObject(NetworkFolderStore) }
     }
-
-    /** Recording sources carry the per-channel audio delay wrapper; the HLS source is inside it. */
-    private fun hls(source: androidx.media3.exoplayer.source.MediaSource): HlsMediaSource =
-        (if (source is com.nuvio.tv.ui.screens.player.AudioDelayMediaSource) unwrapped(source) else source) as HlsMediaSource
-
-    private fun unwrapped(source: androidx.media3.exoplayer.source.WrappingMediaSource): Any? =
-        androidx.media3.exoplayer.source.WrappingMediaSource::class.java.getDeclaredField("mediaSource")
-            .apply { isAccessible = true }.get(source)
 
     private fun sourceTracker(kind: LiveTvTimeshift.Kind = LiveTvTimeshift.Kind.TS,
                               owner: String = "timeshift", uri: Uri = Uri.parse(playlist.toURI().toString())): HlsPlaylistTracker {
         val recorder = field(controller, owner)
         set(recorder, "session", LiveTvTimeshift.Session(kind, 0, uri, playlist.parentFile!!))
-        val source = hls(controller.localRecordingSource(uri))
+        val source = controller.localRecordingSource(uri) as HlsMediaSource
         return field(source, "playlistTracker") as HlsPlaylistTracker
     }
 

@@ -14,8 +14,10 @@ import java.io.IOException
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.ConcurrentLinkedDeque
 import java.util.concurrent.CompletableFuture
+import java.util.concurrent.Executors
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.ThreadPoolExecutor
+import java.util.concurrent.SynchronousQueue
 import java.util.concurrent.ThreadFactory
 import java.util.concurrent.TimeUnit
 import com.nuvio.tv.data.local.PlayerSettings
@@ -760,6 +762,7 @@ internal class ParallelRangeDataSource(
         Log.d(TAG, "Parallel mode: ${parallelConnections} connections, ${chunkSize / 1024 / 1024}MB chunks, " +
                 "file=${totalFileLength / 1024 / 1024}MB, resolved=${resolvedUri?.host}")
 
+        val firstChunkIndex = position / chunkSize
         if (openLength > 0L) {
             val bootstrapBytes = minOf(minOf(chunkSize, BOOTSTRAP_READ_BYTES), openLength).toInt()
             val diagReadStartMs = SystemClock.uptimeMillis()
@@ -1082,7 +1085,7 @@ internal class ParallelRangeDataSource(
             if (!escalatedThisWait &&
                 wmNow == baselineWatermark &&
                 SystemClock.elapsedRealtime() - waitT0 >=
-                    minOf(ESCALATE_AFTER_MS, IN_FLIGHT_WAIT_CAP_MS)
+                    minOf(ESCALATE_AFTER_MS, IN_FLIGHT_WAIT_CAP_MS.toLong())
             ) {
                 escalateReaderBlockedChunk(
                     activeSession, chunkIndex, future,
@@ -1091,7 +1094,7 @@ internal class ParallelRangeDataSource(
                 escalatedThisWait = true
             }
             if (SystemClock.elapsedRealtime() - waitT0 >=
-                IN_FLIGHT_WAIT_CAP_MS +
+                IN_FLIGHT_WAIT_CAP_MS.toLong() +
                     (if (escalatedThisWait) ESCALATE_POLL_EXTENSION_MS else 0L)
             ) {
                 Log.i(
@@ -1329,7 +1332,7 @@ internal class ParallelRangeDataSource(
     ): Long {
         val jitter = (Math.random() * RATE_LIMIT_BACKOFF_JITTER_MS).toLong()
         val header = rl.headerFields.entries
-            .firstOrNull { it.key.equals("Retry-After", ignoreCase = true) == true }
+            .firstOrNull { it.key?.equals("Retry-After", ignoreCase = true) == true }
             ?.value?.firstOrNull()?.trim()
         val headerMs = ParallelRangeRetryAfter.parseHeaderMs(header)
         if (headerMs != null) {

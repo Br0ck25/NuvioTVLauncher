@@ -1,14 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_gear_sleep_timer">"Таймер"</string>
-    <string name="iptv_gear_off">"Выкл."</string>
     <string name="iptv_gear_add_multiview">"Добавить в Multiview"</string>
-    <string name="iptv_gear_screen_size">"Размер экрана"</string>
-    <string name="iptv_gear_previous_channel">"Предыдущий канал"</string>
-    <string name="iptv_gear_stream_info">"Информация о потоке"</string>
-    <string name="iptv_gear_reload_stream">"Перезагрузить поток"</string>
     <string name="iptv_gear_hide_channel">"Скрыть канал"</string>
-    <string name="iptv_gear_theme_standard">"Стандартно"</string>
-    <string name="iptv_gear_theme_darkest">"Самый тёмный"</string>
-    <string name="iptv_gear_theme_lightest">"Самый светлый"</string>
+    <string name="iptv_gear_previous_channel">"Предыдущий канал"</string>
+    <string name="iptv_gear_reload_stream">"Перезагрузить поток"</string>
+    <string name="iptv_gear_screen_size">"Размер экрана"</string>
+    <string name="iptv_gear_sleep_timer">"Таймер"</string>
+    <string name="iptv_gear_stream_info">"Информация о потоке"</string>
 </resources>

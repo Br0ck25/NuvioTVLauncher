@@ -96,7 +96,7 @@ class SkipIntroRepository @Inject constructor(
             if (introDbConfigured) fetchFromIntroDb(imdbId, season, episode) else emptyList()
         }
         // Resolve IMDB -> season-specific MAL/AniList via Simkl episode mapping
-        val simklIdsDeferred = async { simklResolver.resolveIdsForImdbEpisode(imdbId, season) }
+        val simklIdsDeferred = async { simklResolver.resolveIdsForImdbEpisode(imdbId, season, episode) }
         val simklIds = simklIdsDeferred.await()
         val malId = simklIds?.mal
         val anilistId = simklIds?.anilist

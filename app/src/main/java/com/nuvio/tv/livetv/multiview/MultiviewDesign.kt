@@ -30,8 +30,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import com.nuvio.tv.R
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
@@ -54,6 +52,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 import android.view.LayoutInflater
+import com.nuvio.tv.R
 import androidx.tv.material3.Icon
 import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.sports.SportsBadge
@@ -222,7 +221,7 @@ internal fun MultiviewPane(
             }
         }
         if (empty) {
-            LiveText(stringResource(R.string.iptv_mv_pane, pane.id + 1), Modifier.align(Alignment.TopStart).padding(10.dp).clip(RoundedCornerShape(5.dp))
+            LiveText("P${pane.id + 1}", Modifier.align(Alignment.TopStart).padding(10.dp).clip(RoundedCornerShape(5.dp))
                 .background(Color.White.copy(alpha = 0.08f)).padding(horizontal = 6.dp, vertical = 2.dp),
                 color = NuvioTheme.colors.TextSecondary, size = 9.sp, weight = FontWeight.ExtraBold)
         }
@@ -239,14 +238,14 @@ internal fun MultiviewPane(
                     }
                 }
                 LiveText(when {
-                    pane.error != null -> stringResource(R.string.iptv_mv_stream_unavailable)
-                    pane.isBuffering -> stringResource(R.string.iptv_guide_loading)
-                    else -> stringResource(R.string.iptv_mv_add_channel)
+                    pane.error != null -> "Stream unavailable"
+                    pane.isBuffering -> "Loading…"
+                    else -> "Add a channel"
                 }, size = 14.sp, weight = FontWeight.Bold)
                 if (empty) LiveText(emptyHint, color = NuvioTheme.colors.TextSecondary, size = 11.sp)
                 pane.error?.let { reason ->
                     LiveText(reason, color = NuvioTheme.colors.TextSecondary, size = 11.sp, maxLines = 3)
-                    LiveText(errorHint ?: stringResource(R.string.iptv_mv_replace_retry), color = NuvioTheme.colors.TextPrimary,
+                    LiveText(errorHint ?: "OK to replace or retry this pane", color = NuvioTheme.colors.TextPrimary,
                         size = 11.sp, weight = FontWeight.SemiBold, maxLines = 2)
                 }
             }
@@ -286,7 +285,7 @@ internal fun MultiviewPane(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(Icons.Default.VolumeUp, contentDescription = null, tint = NuvioTheme.colors.OnSecondary, modifier = Modifier.size(11.dp))
-                LiveText(stringResource(R.string.iptv_mv_sound), color = NuvioTheme.colors.OnSecondary, size = 9.sp, weight = FontWeight.Black)
+                LiveText("SOUND", color = NuvioTheme.colors.OnSecondary, size = 9.sp, weight = FontWeight.Black)
             }
         }
         if (overlayVisible && pane.channelKey != null) {

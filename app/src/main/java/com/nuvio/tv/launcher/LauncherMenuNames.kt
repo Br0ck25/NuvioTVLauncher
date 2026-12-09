@@ -42,7 +42,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /**
- * A pinned app's name in the side menu only (Menu & Features → Pages → the pencil), so a long name such as
+ * Launcher: a pinned app's name in the side menu only (Menu & Features → Pages → the pencil), so a long name such as
  * "Send files to TV" can be shortened there without renaming the app everywhere. Kept on this device.
  */
 object LauncherMenuNames {

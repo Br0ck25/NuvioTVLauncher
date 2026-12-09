@@ -5,6 +5,8 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.drawable.Drawable
+import android.util.Log
+import android.util.Xml
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.core.graphics.drawable.toBitmap
@@ -13,6 +15,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.xmlpull.v1.XmlPullParser
 import org.xmlpull.v1.XmlPullParserFactory
+import java.io.InputStream
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -42,6 +45,8 @@ class IconPackManager @Inject constructor(
     @ApplicationContext private val context: Context
 ) {
     companion object {
+        private const val TAG = "IconPackManager"
+
         /** Standard launcher and Android TV / Projectivy icon pack intent filter actions. */
         val ICON_PACK_ACTIONS = listOf(
             "org.adw.launcher.THEMES",
@@ -246,6 +251,16 @@ class IconPackManager @Inject constructor(
             packDataCache.remove(packageName)
             appFilterCache.remove(packageName)
         }
+    }
+
+    /**
+     * Verifies if a given icon pack is currently installed.
+     */
+    fun isIconPackInstalled(packageName: String): Boolean {
+        return runCatching {
+            context.packageManager.getPackageInfo(packageName, 0)
+            true
+        }.getOrDefault(false)
     }
 
     private fun getOrLoadPackData(iconPackPackage: String): IconPackData {

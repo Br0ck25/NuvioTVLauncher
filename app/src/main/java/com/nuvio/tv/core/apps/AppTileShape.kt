@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /**
- * The shape of the app tiles on the Home Apps row, the Apps page and the gear panel.
+ * Launcher: the shape of the app tiles on the Home Apps row, the Apps page and the gear panel.
  * [BANNER] is the original wide tile; [PILL] is a capsule as wide as a banner with the icon and the name; the
  * others are drawn from each app's square icon at the banner's height. Fork file; InstalledAppCard, the Apps page grid, the icon loader and
  * the Appearance setting use it.

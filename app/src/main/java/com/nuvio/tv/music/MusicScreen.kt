@@ -1,6 +1,7 @@
 package com.nuvio.tv.music
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
@@ -25,7 +26,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
+import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -51,11 +56,11 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -73,13 +78,11 @@ import com.music.bitchord.data.YtMusicRepository
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.music.bitchord.data.model.HomeShelf
+import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.youtube.YouTubeAccountViewModel
 import com.nuvio.tv.LocalOpenSidebar
 import com.nuvio.tv.LocalSidebarExpanded
-import com.nuvio.tv.domain.model.SectionScale
-import com.nuvio.tv.domain.model.SectionScales
-import com.nuvio.tv.ui.scale.LocalSectionScales
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -561,6 +564,10 @@ fun MusicScreen(
                         onMoodClick = viewModel::openMood,
                         onMoodBack = viewModel::closeMood,
                         onShelfItemClick = ::openShelfItem,
+                        onPlayShelfItem = { shelf, index ->
+                            viewModel.playShelfItem(shelf, index)
+                            showNowPlaying = true
+                        },
                         onRetry = viewModel::loadExplore
                     )
                     state.tab == MusicTab.LIBRARY && openPlaylist != null ->
@@ -791,29 +798,9 @@ fun MusicScreen(
 }
 
 @Composable
-private fun MusicTextTheme(
-    scale: SectionScale? = null,
-    content: @Composable () -> Unit
-) {
+private fun MusicTextTheme(content: @Composable () -> Unit) {
     val base = LocalTextStyle.current
-    val density = LocalDensity.current
-    // Music is a dense, editorial section. The main screen is scaled by the Music section
-    // setting above the NavHost; dialogs open in their own window and lose that density, so
-    // MusicOverlayDialog passes the same section scale in here.
-    val scaledDensity = if (scale == null || (scale.textPercent == 100 && scale.uiPercent == 100)) {
-        density
-    } else {
-        remember(density, scale) {
-            Density(
-                density = density.density * scale.uiFactor,
-                fontScale = density.fontScale * scale.textFactor
-            )
-        }
-    }
-    CompositionLocalProvider(
-        LocalTextStyle provides base.copy(fontFamily = MusicSans),
-        LocalDensity provides scaledDensity
-    ) {
+    CompositionLocalProvider(LocalTextStyle provides base.copy(fontFamily = MusicSans)) {
         content()
     }
 }
@@ -823,9 +810,6 @@ private fun MusicOverlayDialog(
     onDismiss: () -> Unit,
     content: @Composable () -> Unit
 ) {
-    // Captured before the dialog opens: the dialog's own window does not inherit the
-    // section's density, so the dialog has to apply it itself.
-    val musicScale = LocalSectionScales.current[SectionScales.MUSIC]
     Dialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(
@@ -835,7 +819,7 @@ private fun MusicOverlayDialog(
             dismissOnClickOutside = false
         )
     ) {
-        MusicTextTheme(musicScale) {
+        MusicTextTheme {
             Box(Modifier.fillMaxSize()) {
                 content()
             }
@@ -888,7 +872,7 @@ private fun MusicTopNavigation(
                 onOpenNuvioMenu = onOpenNuvioMenu,
                 initialFocus = initialFocus,
                 // Nudge left so the right-hand controls and Now Playing pill fit without overlap.
-                modifier = if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.align(Alignment.CenterStart).padding(end = 104.dp) else Modifier.align(Alignment.Center).offset(x = (-12).dp) // The tabs scroll beside the buttons on a phone
+                modifier = if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.align(Alignment.CenterStart).padding(end = 104.dp) else Modifier.align(Alignment.Center).offset(x = (-12).dp) // Fork: the tabs scroll beside the buttons on a phone
             )
             Column(
                 modifier = Modifier.align(Alignment.CenterEnd),
@@ -1012,6 +996,28 @@ private fun MusicNavigationPill(
             label = stringResource(R.string.music_sidebar_integrations),
             selected = false,
             onClick = onOpenIntegrations
+        )
+    }
+}
+
+@Composable
+private fun MusicBrand(modifier: Modifier = Modifier) {
+    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+        Image(
+            painter = painterResource(R.drawable.app_logo_mark),
+            contentDescription = null,
+            modifier = Modifier
+                .size(34.dp)
+                .clip(CircleShape)
+        )
+        Spacer(Modifier.width(9.dp))
+        Text(
+            text = "Nuvio One Music",
+            color = MusicPalette.text,
+            fontSize = 13.sp,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = 0.2.sp,
+            maxLines = 1
         )
     }
 }

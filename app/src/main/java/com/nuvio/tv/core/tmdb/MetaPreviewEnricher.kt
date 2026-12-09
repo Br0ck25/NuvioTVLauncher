@@ -86,7 +86,7 @@ class MetaPreviewEnricher @Inject constructor(
         val mdbResult = mdbDeferred?.await()
 
         var enriched = item
-        if (mdbResult != null) {
+        if (mdbResult != null && mdbSettings != null) {
             enriched = enriched.copy(
                 mdbListRatings = mdbResult.ratings,
                 mdbListRatingOrder = mdbSettings.ratingOrder,

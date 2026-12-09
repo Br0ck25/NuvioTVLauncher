@@ -4,7 +4,6 @@ import android.os.SystemClock
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.nuvio.tv.core.curio.curioHomeRowName
 import com.nuvio.tv.core.sync.HomeCatalogSettingsSyncService
 import com.nuvio.tv.core.sync.homeCatalogKey
 import com.nuvio.tv.core.sync.homeLegacyDisabledCatalogKey
@@ -41,8 +40,8 @@ class CatalogOrderViewModel @Inject constructor(
     private val layoutPreferenceDataStore: LayoutPreferenceDataStore,
     private val homeCatalogSettingsSyncService: HomeCatalogSettingsSyncService,
     private val serverCatalog: ServerCatalog,
-    private val homeLiveRows: com.nuvio.tv.livetv.home.HomeLiveRows,
-    private val curioStore: com.nuvio.tv.core.curio.CurioStore? = null,
+    // Live TV fork: Live TV and Sports rows sit in this list too.
+    private val homeLiveRows: com.nuvio.tv.livetv.home.HomeLiveRows
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(CatalogOrderUiState())
@@ -373,9 +372,7 @@ class CatalogOrderViewModel @Inject constructor(
                 layoutPreferenceDataStore.disabledHomeCatalogKeys,
                 layoutPreferenceDataStore.customCatalogTitles,
                 layoutPreferenceDataStore.followAddonsOrder,
-                homeLiveRows.rows,
-                homeLiveRows.names,
-                curioStore?.homeRowKeys ?: kotlinx.coroutines.flow.flowOf(emptyList<String>()),
+                combine(homeLiveRows.rows, homeLiveRows.names) { rows, names -> rows to names },
             ) { values ->
                 @Suppress("UNCHECKED_CAST")
                 val addons = values[0] as List<Addon>
@@ -389,11 +386,7 @@ class CatalogOrderViewModel @Inject constructor(
                 val customTitles = values[4] as Map<String, String>
                 val followAddons = values[5] as Boolean
                 @Suppress("UNCHECKED_CAST")
-                val homeRows = values[6] as List<com.nuvio.tv.livetv.home.HomeLiveRow>
-                @Suppress("UNCHECKED_CAST")
-                val homeRowNames = values[7] as Map<String, String>
-                @Suppress("UNCHECKED_CAST")
-                val curioKeys = values[8] as List<String>
+                val live = values[6] as Pair<List<com.nuvio.tv.livetv.home.HomeLiveRow>, Map<String, String>>
                 persistedDisabledKeys = disabledKeys
 
                 val items = buildOrderedCatalogItems(
@@ -403,9 +396,8 @@ class CatalogOrderViewModel @Inject constructor(
                     disabledKeys = disabledKeys,
                     customTitles = customTitles,
                     followAddonsOrder = followAddons,
-                    homeRows = homeRows,
-                    homeRowNames = homeRowNames,
-                    curioKeys = curioKeys,
+                    liveRows = live.first,
+                    liveNames = live.second
                 )
                 Triple(items, followAddons, savedOrderKeys)
             }.collectLatest { (orderedItems, followAddons, diskOrderKeys) ->
@@ -459,30 +451,11 @@ class CatalogOrderViewModel @Inject constructor(
         disabledKeys: Set<String>,
         customTitles: Map<String, String> = emptyMap(),
         followAddonsOrder: Boolean = false,
-        homeRows: List<com.nuvio.tv.livetv.home.HomeLiveRow> = emptyList(),
-        homeRowNames: Map<String, String> = emptyMap(),
-        curioKeys: List<String> = emptyList(),
+        liveRows: List<com.nuvio.tv.livetv.home.HomeLiveRow> = emptyList(),
+        liveNames: Map<String, String> = emptyMap()
     ): List<CatalogOrderItem> {
         val defaultEntries = buildDefaultCatalogEntries(addons)
-        // Curio's enabled rows (moods, series, documentaries, anime): they start at the top of the
-        // catalogs, under Continue watching.
-        val curioEntries = curioKeys.map { key ->
-            CatalogOrderEntry(
-                key = key,
-                disableKey = key,
-                catalogName = curioHomeRowName(key) ?: key,
-                addonName = "Curio",
-                // Shown after the name, as on Home: Series for series rows, Movie for the rest.
-                // Series rows are labelled Series, documentary and anime rows get no label, the rest Movie.
-                typeLabel = when {
-                    key.startsWith("curio_home_series_") -> "series"
-                    key.startsWith("curio_home_documentary") || key.startsWith("curio_home_anime") -> ""
-                    else -> "movie"
-                },
-            )
-        }
-        val curioKeySet = curioEntries.map { it.key }.toSet()
-        // The Apps row is listed like a collection, so it can be moved and turned off here.
+        // Launcher: the Apps row is listed like a collection, so it can be moved and turned off here.
         val appsEntry = CatalogOrderEntry(
             key = com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY,
             disableKey = com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY,
@@ -499,23 +472,25 @@ class CatalogOrderViewModel @Inject constructor(
                 typeLabel = "collection",
                 isPinnedToTop = collection.pinToTop
             )
-        } + homeRows.map { row ->
+        }
+        // Live TV fork: each Live TV / Sports row (moves like a collection, never pinned).
+        val liveEntries = liveRows.map { row ->
             CatalogOrderEntry(
                 key = row.key,
                 disableKey = row.key,
-                catalogName = homeRowNames[row.id] ?: row.title.ifBlank { row.source },
-                addonName = "Home row",
-                typeLabel = "home_row",
+                catalogName = liveNames[row.id] ?: row.title,
+                addonName = "",
+                typeLabel = row.kind,
                 liveRow = row
             )
         }
         val pinnedEntries = collectionEntries.filter { it.isPinnedToTop }
-        val unpinnedCollectionEntries = collectionEntries.filterNot { it.isPinnedToTop }
+        val unpinnedCollectionEntries = collectionEntries.filterNot { it.isPinnedToTop } + liveEntries
         val pinnedKeys = pinnedEntries.map { it.key }
         val pinnedKeySet = pinnedKeys.toSet()
-        val allEntries = pinnedEntries + curioEntries + defaultEntries + unpinnedCollectionEntries
+        val allEntries = pinnedEntries + defaultEntries + unpinnedCollectionEntries
         val availableMap = allEntries.associateBy { it.key }
-        val unpinnedDefaultOrderKeys = (curioEntries + defaultEntries + unpinnedCollectionEntries).map { it.key }
+        val unpinnedDefaultOrderKeys = (defaultEntries + unpinnedCollectionEntries).map { it.key }
         val unpinnedKeySet = unpinnedDefaultOrderKeys.toSet()
         lastManifestAddonKeys = defaultEntries.map { it.key }
 
@@ -528,7 +503,7 @@ class CatalogOrderViewModel @Inject constructor(
                 .filter { it in unpinnedKeySet }
                 .distinct()
                 .toList()
-            unpinnedEffectiveOrder = curioEntries.map { it.key } + computeFollowAddonsOrderKeys(
+            unpinnedEffectiveOrder = computeFollowAddonsOrderKeys(
                 addonKeys = addonKeys,
                 collectionKeys = unpinnedCollectionKeys,
                 referenceOrderKeys = savedValidUnpinned,
@@ -542,12 +517,10 @@ class CatalogOrderViewModel @Inject constructor(
                 .toList()
 
             val savedKeySet = savedValidUnpinned.toSet()
-            // Curio rows not placed yet go to the top, under Continue watching.
-            val missingCurio = curioEntries.map { it.key }.filterNot { it in savedKeySet }
-            val missing = unpinnedDefaultOrderKeys.filterNot { it in savedKeySet || it in curioKeySet }
-            unpinnedEffectiveOrder = missingCurio + savedValidUnpinned + missing
+            val missing = unpinnedDefaultOrderKeys.filterNot { it in savedKeySet }
+            unpinnedEffectiveOrder = savedValidUnpinned + missing
         }
-        // Until the user has placed the Apps row, Home shows it first; show it first here too.
+        // Launcher: until the user has placed the Apps row, Home shows it first; show it first here too.
         val appsKey = com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY
         val orderedUnpinned = if (appsKey !in savedOrderKeys && appsKey in unpinnedEffectiveOrder) {
             listOf(appsKey) + unpinnedEffectiveOrder.filterNot { it == appsKey }
@@ -772,6 +745,7 @@ data class CatalogOrderItem(
     val canMoveUp: Boolean,
     val canMoveDown: Boolean,
     val canMove: Boolean,
+    /** Live TV fork: set for a Live TV or Sports row (it gets an Edit button). */
     val liveRow: com.nuvio.tv.livetv.home.HomeLiveRow? = null,
 )
 
@@ -787,6 +761,6 @@ private data class CatalogOrderEntry(
     val liveRow: com.nuvio.tv.livetv.home.HomeLiveRow? = null
 )
 
+/** Live TV fork: collections, Live TV rows and Sports rows move between addons' catalogs. */
 private fun String.isMovableKey(): Boolean =
-    startsWith("collection_") || com.nuvio.tv.livetv.home.isLiveHomeRowKey(this) ||
-        com.nuvio.tv.core.curio.isCurioHomeKey(this)
+    startsWith("collection_") || com.nuvio.tv.livetv.home.isLiveHomeRowKey(this)

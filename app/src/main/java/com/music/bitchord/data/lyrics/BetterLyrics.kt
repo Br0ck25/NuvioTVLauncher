@@ -19,6 +19,7 @@ import okhttp3.HttpUrl.Companion.toHttpUrl
 object BetterLyrics {
 
     private const val BASE = "https://lyrics-api.boidu.dev/getLyrics"
+    private const val PORTATO = "https://lyrics-api.boidu.dev/qq/getLyrics"
 
     suspend fun lyrics(
         title: String,
@@ -26,6 +27,14 @@ object BetterLyrics {
         durationMs: Long,
         album: String? = null,
     ): List<LyricLine>? = fetch(BASE, title, artist, durationMs, album)
+
+    /** QQ Music's karaoke timings through BetterLyrics' Portato endpoint. */
+    suspend fun portato(
+        title: String,
+        artist: String,
+        durationMs: Long,
+        album: String? = null,
+    ): List<LyricLine>? = fetch(PORTATO, title, artist, durationMs, album)
 
     private suspend fun fetch(
         endpoint: String,

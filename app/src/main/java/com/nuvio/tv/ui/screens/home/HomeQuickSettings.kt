@@ -112,7 +112,7 @@ internal fun HomeQuickSettingsPanel(
     Column(modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                // The weather to the right of the date (the same reading as under Home's clock).
+                // Launcher: the weather to the right of the date (the same reading as under Home's clock).
                 // A thin divider and the weather in the clock's white keep it a separate item from the date.
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                     Text(dateText, style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextSecondary)

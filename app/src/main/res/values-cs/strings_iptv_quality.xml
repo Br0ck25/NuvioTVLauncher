@@ -9,7 +9,9 @@
     <string name="stream_sort_sources">"Řadit zdroje"</string>
     <string name="stream_sort_sources_sub">"Pořadí seznamu zdrojů."</string>
     <string name="stream_sort_source_order">"Pořadí zdrojů"</string>
+    <string name="stream_sort_source_order_desc">"Tak, jak je posílá každý zdroj."</string>
     <string name="stream_sort_best_first">"Nejlepší kvalita první"</string>
+    <string name="stream_sort_best_first_desc">"Seřazeno podle vašich pravidel kvality. Odkazy, které pravidla vyřadí, se nezobrazí."</string>
     <string name="quality_low_groups_title">"Release skupiny nízké kvality"</string>
     <string name="quality_low_groups_subtitle">"Skupiny známé špatnými nebo falešnými release (seznam TRaSH Guides)."</string>
     <string name="quality_low_groups_push_down">"Přesunout na konec"</string>

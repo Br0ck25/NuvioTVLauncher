@@ -265,6 +265,22 @@ class WatchedItemsPreferences @Inject constructor(
         return decodeItems(profileId, preferences[watchedItemsKey] ?: emptySet())
     }
 
+    suspend fun mergeRemoteItems(remoteItems: List<WatchedItem>, profileId: Int = profileManager.activeProfileId.value) {
+        store(profileId).edit { preferences ->
+            val current = preferences[watchedItemsKey] ?: emptySet()
+            val localItems = decodeItems(profileId, current)
+            val localKeys = localItems.map { Triple(it.contentId, it.season, it.episode) }.toSet()
+
+            val newItems = remoteItems.filter { remote ->
+                Triple(remote.contentId, remote.season, remote.episode) !in localKeys
+            }
+
+            if (newItems.isNotEmpty()) {
+                preferences[watchedItemsKey] = current + newItems.map { gson.toJson(it) }.toSet()
+            }
+        }
+    }
+
     suspend fun applyRemoteChanges(
         upserts: List<WatchedItem>,
         deletes: List<Triple<String, Int?, Int?>>,

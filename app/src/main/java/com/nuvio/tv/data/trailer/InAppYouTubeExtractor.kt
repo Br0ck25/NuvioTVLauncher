@@ -439,7 +439,7 @@ class InAppYouTubeExtractor internal constructor(
                 val playabilityStatus = playerResponse.mapValue("playabilityStatus")
                 val status = playabilityStatus?.stringValue("status")
                 if (status == "LOGIN_REQUIRED") {
-                    val reason = playabilityStatus.stringValue("reason").orEmpty()
+                    val reason = playabilityStatus?.stringValue("reason").orEmpty()
                     when {
                         // "Sign in to confirm you're not a bot": YouTube is throttling this IP.
                         BOT_CHECK_REGEX.containsMatchIn(reason) -> {
@@ -620,7 +620,7 @@ class InAppYouTubeExtractor internal constructor(
                         PREFERRED_SEPARATE_CLIENT
                     )
                     if (bestVideo != null) {
-                        Log.i(TAG, "Trailer stream: adaptive ${bestVideo.width}x${bestVideo.height} itag=${bestVideo.itag} codecs=${bestVideo.codecs} (maxHeight=$maxVideoHeight)")
+                        Log.d(TAG, "Adaptive video: ${bestVideo.width}x${bestVideo.height} itag=${bestVideo.itag} codecs=${bestVideo.codecs} (maxHeight=$maxVideoHeight)")
                     }
                     val bestAudio = pickBestForClient(streams.adaptiveAudio, PREFERRED_SEPARATE_CLIENT)
                     val resolvedVideo = bestVideo?.url?.let { resolveReachableUrl(it) }
@@ -631,17 +631,10 @@ class InAppYouTubeExtractor internal constructor(
                 // only downloaded here, once the adaptive streams have failed.
                 PlaybackSourceKind.HLS_MANIFEST ->
                     pickBestManifest(streams.manifestUrls)
-                        ?.let {
-                            Log.i(TAG, "Trailer stream: HLS manifest ${it.height}p")
-                            TrailerPlaybackSource(videoUrl = it.manifestUrl, audioUrl = null)
-                        }
+                        ?.let { TrailerPlaybackSource(videoUrl = it.manifestUrl, audioUrl = null) }
                 // Progressive (combined video+audio, usually low quality)
                 PlaybackSourceKind.PROGRESSIVE ->
-                    sortCandidates(streams.progressive).firstOrNull()
-                        ?.let { candidate ->
-                            Log.i(TAG, "Trailer stream: progressive ${candidate.width}x${candidate.height}")
-                            resolveReachableUrl(candidate.url)
-                        }
+                    sortCandidates(streams.progressive).firstOrNull()?.url?.let { resolveReachableUrl(it) }
                         ?.let { TrailerPlaybackSource(videoUrl = it, audioUrl = null) }
             }
             if (source != null) {

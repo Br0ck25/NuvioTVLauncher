@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -112,7 +113,7 @@ internal fun HubIdlePanel(
         if (ev == null) {
             Column(Modifier.fillMaxWidth().sportsFrame(false, accent = NuvioTheme.colors.Secondary).padding(16.dp)) {
                 LiveText("Pick a game to see it here", color = Color.White, size = 14.sp, weight = FontWeight.Bold)
-                LiveText("OK on a game to watch it here while you browse. Hold OK for its game stats.", color = SportsLook.Dim, size = 11.sp)
+                LiveText("Hold OK on a game to watch it here while you browse.", color = SportsLook.Dim, size = 11.sp)
             }
             return@Column
         }
@@ -129,8 +130,8 @@ internal fun HubIdlePanel(
                 !hasChannels -> "Add a playlist in Live TV settings to watch games here"
                 ms.isEmpty() && ev.state == GameState.POST -> "Finished  ·  OK: results, highlights and replays"
                 ms.isEmpty() -> "Not found on your channels yet  ·  OK: game page"
-                ms.size == 1 -> "On ${ms[0].channel.name}  ·  OK to watch it here  ·  Hold OK: game stats"
-                else -> "On ${ms.size} of your channels  ·  OK to watch it here  ·  Hold OK: game stats"
+                ms.size == 1 -> "On ${ms[0].channel.name}  ·  Hold OK to watch it here"
+                else -> "On ${ms.size} of your channels  ·  Hold OK to watch it here"
             },
             color = SportsLook.Dim, size = 11.sp, weight = FontWeight.Bold, maxLines = 1,
             modifier = Modifier.padding(start = 4.dp)

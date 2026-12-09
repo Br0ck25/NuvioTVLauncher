@@ -254,7 +254,7 @@ internal class AudioSyncTracker(
         val near = nearRated ?: nearUnit
         val useNear = near != null && !near.atSearchEdge &&
             (abs(candidate.shiftMs) <= provisionalPolicy.nearRangeMs || near.peak >= candidate.peak - NEAR_PEAK_TOLERANCE)
-        val best = if (useNear) near else candidate
+        val best = if (useNear) near!! else candidate
         if (provisionalPolicy.rateVetoMargin >= 0 && best.scale == 1.0 && estimate.scale != 1.0 &&
             estimate.peak >= best.peak + provisionalPolicy.rateVetoMargin
         ) {

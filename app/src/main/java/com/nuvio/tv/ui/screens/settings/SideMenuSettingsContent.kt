@@ -32,21 +32,20 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.nuvio.tv.R
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.livetv.calendar.CalendarEntryPoint
 import com.nuvio.tv.livetv.calendar.SideMenuPages
 import com.nuvio.tv.domain.model.DiscoverLocation
 import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.livetv.record.LiveTvNotice
-import com.nuvio.tv.livetv.sports.updateSettings
 import com.nuvio.tv.livetv.ui.focusedTextColor
 import com.nuvio.tv.livetv.ui.liveCellColors
 import com.nuvio.tv.ui.theme.NuvioTheme
 import dagger.hilt.android.EntryPointAccessors
 import kotlinx.coroutines.launch
+import androidx.compose.ui.res.stringResource
+import com.nuvio.tv.R
 
 /** One page's row in Menu & Features: a switch, or a choice when [value] is set. */
 private data class PageRow(val title: String, val subtitle: String, val on: Boolean, val value: String? = null, val onClick: () -> Unit)
@@ -75,7 +74,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
     fun update(t: (LiveTvSettings) -> LiveTvSettings) = scope.launch { prefs.updateSettings(t) }
     var dialog by remember { mutableStateOf<String?>(null) }
 
-    val pinnedPages = com.nuvio.tv.launcher.rememberPinnedPages() // Pinned apps sit among the pages.
+    val pinnedPages = com.nuvio.tv.launcher.rememberPinnedPages() // Launcher: pinned apps sit among the pages.
     val order = com.nuvio.tv.launcher.LauncherMenuOrder.orderWithApps(s.sideMenuOrder, pinnedPages.pinned)
     val hidden = SideMenuPages.hidden(s.sideMenuHidden)
     val startRoute = com.nuvio.tv.livetv.startup.StartPage.routeFor(s, sportsSettings.showInSidebar)
@@ -108,10 +107,6 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
                 } else setHidden(id, !off)
             }
         }
-        SideMenuPages.CURIO -> PageRow(
-            "Curio", "Picks and moods ranked by what you watch and rate. Off: the Curio page leaves the menu",
-            id !in hidden
-        ) { setHidden(id, id !in hidden) }
         SideMenuPages.SEARCH -> PageRow("Search", "Search movies, shows, channels and On Demand", id !in hidden) { setHidden(id, id !in hidden) }
         SideMenuPages.APPS -> PageRow("Apps", "Every app on this device. The Apps row on Home is placed in Reorder Home Catalogs", id !in hidden) { setHidden(id, id !in hidden) }
         SideMenuPages.LIBRARY -> PageRow("Library", "Your saved movies and shows", id !in hidden) { setHidden(id, id !in hidden) }
@@ -158,6 +153,12 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
             else "Off the menu only: recording still works, and Recordings is always in Live TV (● by the guide's ⚙)",
             s.recordingsInSidebar
         ) { update { it.copy(recordingsInSidebar = !it.recordingsInSidebar) } }
+        SideMenuPages.DOWNLOADS -> PageRow(
+            "Downloads",
+            if (id !in hidden) "In the menu once anything is downloaded. Always in On Demand and Library too"
+            else "Off the menu only: downloads still work, and Downloads is always in On Demand and Library",
+            id !in hidden
+        ) { setHidden(id, id !in hidden) }
         SideMenuPages.YOUTUBE -> PageRow(
             "OneTube",
             "The OneTube YouTube section: Home, subscriptions, search, playlists and playback",
@@ -410,22 +411,6 @@ fun CalendarSettingsContent(initialFocusRequester: FocusRequester? = null) {
                         s.calendarUpcomingRow,
                         { update { it.copy(calendarUpcomingRow = !it.calendarUpcomingRow) } }
                     )
-                    SettingsToggleRow(
-                        "New Upcoming Row",
-                        "Wide schedule cards and every show with an episode in the next 7 days. Off: the previous cards and filtering.",
-                        s.calendarUpcomingNewRow,
-                        { update { it.copy(calendarUpcomingNewRow = !it.calendarUpcomingNewRow) } }
-                    )
-                }
-            }
-            item(key = "detail_pages") {
-                SettingsGroupCard(title = "Show and Movie Pages") {
-                    SettingsToggleRow(
-                        "Live TV Options Button",
-                        "The Live TV button under the buttons on a show or movie page (record, remind, channel). Off hides it; recordings and reminders you already set stay.",
-                        s.pageLiveTvOptions,
-                        { update { it.copy(pageLiveTvOptions = !it.pageLiveTvOptions) } }
-                    )
                 }
             }
             item(key = "page") {
@@ -480,13 +465,6 @@ fun CalendarSettingsContent(initialFocusRequester: FocusRequester? = null) {
                         "Also sports and panel shows",
                         s.calendarSkipNewsTalk,
                         { update { it.copy(calendarSkipNewsTalk = !it.calendarSkipNewsTalk) } }
-                    )
-                    SettingsToggleRow(
-                        "Airing Today: Include Japanese Anime",
-                        "Anime that airs first in Japan is in neither the country list nor the " +
-                            "streaming list, so it never appears without this",
-                        s.calendarJapanAnime,
-                        { update { it.copy(calendarJapanAnime = !it.calendarJapanAnime) } }
                     )
                 }
             }

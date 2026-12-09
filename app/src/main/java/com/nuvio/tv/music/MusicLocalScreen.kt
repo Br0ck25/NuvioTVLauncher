@@ -1,5 +1,6 @@
 package com.nuvio.tv.music
 
+import android.Manifest
 import android.graphics.Bitmap
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -8,6 +9,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -36,6 +38,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -282,6 +285,7 @@ internal fun MusicLocalScreen(
                     song = song,
                     index = index,
                     isCurrent = playback.song?.videoId == song.videoId,
+                    isPlaying = playback.isPlaying && playback.song?.videoId == song.videoId,
                     onClick = { onPlay(tracks, index) },
                     modifier = Modifier.padding(horizontal = 26.dp)
                 )

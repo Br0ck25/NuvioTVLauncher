@@ -4,14 +4,18 @@
 
 Until 1.2.5 the launcher was a thin layer over Nuvio One: our code lived in our own files, Nuvio One's files
 only got small recorded hooks, and every Nuvio One release was merged in. Since the 1.2.5 clean-up
-(`docs/CLEANUP_PLAN.md`) that is over:
+(`docs/CLEANUP_PLAN.md`) that is over. In 1.3.0 the base moved from Nuvio One to NuvioPlusIPTV
+(`homelessbrian/NuvioPlusIPTV`), the app Nuvio One itself was built on: its files were taken as they are in the
+release in `UPSTREAM_BASE` (`1.2.0-beta.4.3`), with our launcher, phone layout, Live TV lists, setup screens and
+fixes kept, plus Nuvio One's OneTube and Music.
 
-- **We no longer merge Nuvio One releases.** The code was forked from the release in `NUVIO_ONE_BASE`
-  (`1.2.0-beta.5.2`). The upstream-merge workflows, the touchpoint guard and the `merge=ours` drivers are gone.
+- **We don't merge upstream releases.** The upstream-merge workflows, the touchpoint guard and the `merge=ours`
+  drivers are gone.
 - **All the code is ours.** Fix bugs, remove dead code and restructure where the code needs it, in any file.
   The working rules in `CLAUDE.md` still apply: small, focused changes, each one built and checked.
-- **Taking a fix from Nuvio One:** read the change in their repository (`zoga2o3-ops/Nuvio-One`), copy or adapt
-  it by hand, and name the tag it came from in the commit message ("From Nuvio One 1.2.0-beta.6: ...").
+- **Taking a fix from NuvioPlusIPTV (or Nuvio One, for OneTube and Music):** read the change in their repository
+  (`homelessbrian/NuvioPlusIPTV`, `zoga2o3-ops/Nuvio-One`), copy or adapt it by hand, and name the tag it came from
+  in the commit message ("From NuvioPlusIPTV 1.2.0-beta.4.4: ...").
   Don't merge their tags or branches: their history no longer fits ours.
 - Don't mark comments with `Fork:` or `Launcher:`. They marked edits to Nuvio One's files before the fork and are
   gone from the code.

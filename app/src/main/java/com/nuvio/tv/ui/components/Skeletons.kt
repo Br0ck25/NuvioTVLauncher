@@ -23,15 +23,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.Stable
-import androidx.compose.runtime.State
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -110,7 +105,7 @@ fun StreamCardSkeleton(
 
 @Composable
 fun MetaDetailsSkeleton(backdropAware: Boolean = false) {
-    val shimmer = rememberSkeletonShimmer(backdropAware = backdropAware)
+    val shimmerBrush = rememberShimmerBrush(backdropAware = backdropAware)
     val episodeCardColor = if (backdropAware) {
         NuvioTheme.colors.BackgroundCard.copy(alpha = 0.40f)
     } else {
@@ -130,30 +125,30 @@ fun MetaDetailsSkeleton(backdropAware: Boolean = false) {
             modifier = Modifier.fillMaxSize()
         ) {
             item {
-                MetaHeroSkeleton(shimmer = shimmer)
+                MetaHeroSkeleton(shimmerBrush = shimmerBrush)
             }
 
             item {
-                SeasonTabsSkeleton(shimmer = shimmer)
+                SeasonTabsSkeleton(shimmerBrush = shimmerBrush)
             }
 
             item {
                 EpisodesRowSkeleton(
-                    shimmer = shimmer,
+                    shimmerBrush = shimmerBrush,
                     cardColor = episodeCardColor
                 )
             }
 
             item {
-                CastSectionSkeleton(shimmer = shimmer)
+                CastSectionSkeleton(shimmerBrush = shimmerBrush)
             }
 
             item {
-                CompanyLogosSkeleton(titleWidth = 140.dp, shimmer = shimmer)
+                CompanyLogosSkeleton(titleWidth = 140.dp, shimmerBrush = shimmerBrush)
             }
 
             item {
-                CompanyLogosSkeleton(titleWidth = 110.dp, shimmer = shimmer)
+                CompanyLogosSkeleton(titleWidth = 110.dp, shimmerBrush = shimmerBrush)
             }
         }
     }
@@ -215,7 +210,7 @@ private fun BackdropLoadingScrim() {
 }
 
 @Composable
-private fun MetaHeroSkeleton(shimmer: SkeletonShimmer) {
+private fun MetaHeroSkeleton(shimmerBrush: Brush) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -228,10 +223,10 @@ private fun MetaHeroSkeleton(shimmer: SkeletonShimmer) {
                 .padding(start = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xxxl, bottom = NuvioTheme.spacing.lg),
             verticalArrangement = Arrangement.Bottom
         ) {
-            ShimmerBar(
+            SkeletonBar(
                 width = 0.4f,
                 height = 100.dp,
-                shimmer = shimmer,
+                brush = shimmerBrush,
                 cornerRadius = NuvioTheme.spacing.md
             )
 
@@ -241,58 +236,58 @@ private fun MetaHeroSkeleton(shimmer: SkeletonShimmer) {
                 horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                ShimmerPill(width = 100.dp, height = NuvioTheme.spacing.xxxl, shimmer = shimmer)
+                SkeletonPill(width = 100.dp, height = NuvioTheme.spacing.xxxl, brush = shimmerBrush)
                 Box(
                     modifier = Modifier
                         .size(NuvioTheme.spacing.xxxl)
                         .clip(CircleShape)
-                        .shimmerBackground(shimmer)
+                        .background(shimmerBrush)
                 )
             }
 
             Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
 
-            ShimmerBar(width = 0.5f, height = 14.dp, shimmer = shimmer, cornerRadius = 10.dp)
+            SkeletonBar(width = 0.5f, height = 14.dp, brush = shimmerBrush, cornerRadius = 10.dp)
             Spacer(modifier = Modifier.height(10.dp))
-            ShimmerBar(width = 0.6f, height = NuvioTheme.spacing.lg, shimmer = shimmer, cornerRadius = 10.dp)
+            SkeletonBar(width = 0.6f, height = NuvioTheme.spacing.lg, brush = shimmerBrush, cornerRadius = 10.dp)
             Spacer(modifier = Modifier.height(6.dp))
-            ShimmerBar(width = 0.55f, height = NuvioTheme.spacing.lg, shimmer = shimmer, cornerRadius = 10.dp)
+            SkeletonBar(width = 0.55f, height = NuvioTheme.spacing.lg, brush = shimmerBrush, cornerRadius = 10.dp)
 
             Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
 
             Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
-                ShimmerBar(width = 96.dp, height = 14.dp, shimmer = shimmer, cornerRadius = 10.dp)
-                ShimmerBar(width = 72.dp, height = 14.dp, shimmer = shimmer, cornerRadius = 10.dp)
-                ShimmerBar(width = 84.dp, height = 14.dp, shimmer = shimmer, cornerRadius = 10.dp)
-                ShimmerBar(width = 64.dp, height = 14.dp, shimmer = shimmer, cornerRadius = 10.dp)
+                SkeletonBar(width = 96.dp, height = 14.dp, brush = shimmerBrush, cornerRadius = 10.dp)
+                SkeletonBar(width = 72.dp, height = 14.dp, brush = shimmerBrush, cornerRadius = 10.dp)
+                SkeletonBar(width = 84.dp, height = 14.dp, brush = shimmerBrush, cornerRadius = 10.dp)
+                SkeletonBar(width = 64.dp, height = 14.dp, brush = shimmerBrush, cornerRadius = 10.dp)
             }
 
             Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
 
             Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
-                ShimmerBar(width = 72.dp, height = NuvioTheme.spacing.md, shimmer = shimmer, cornerRadius = 10.dp)
-                ShimmerBar(width = NuvioTheme.spacing.huge, height = NuvioTheme.spacing.md, shimmer = shimmer, cornerRadius = 10.dp)
+                SkeletonBar(width = 72.dp, height = NuvioTheme.spacing.md, brush = shimmerBrush, cornerRadius = 10.dp)
+                SkeletonBar(width = NuvioTheme.spacing.huge, height = NuvioTheme.spacing.md, brush = shimmerBrush, cornerRadius = 10.dp)
             }
         }
     }
 }
 
 @Composable
-private fun SeasonTabsSkeleton(shimmer: SkeletonShimmer) {
+private fun SeasonTabsSkeleton(shimmerBrush: Brush) {
     LazyRow(
         modifier = Modifier.fillMaxWidth(),
         contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.xxxl, vertical = NuvioTheme.spacing.xl),
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
     ) {
         items(5) {
-            ShimmerPill(width = 96.dp, height = 36.dp, shimmer = shimmer)
+            SkeletonPill(width = 96.dp, height = 36.dp, brush = shimmerBrush)
         }
     }
 }
 
 @Composable
 private fun EpisodesRowSkeleton(
-    shimmer: SkeletonShimmer,
+    shimmerBrush: Brush,
     cardColor: Color
 ) {
     LazyRow(
@@ -312,12 +307,12 @@ private fun EpisodesRowSkeleton(
                         .fillMaxWidth()
                         .height(158.dp)
                         .clip(RoundedCornerShape(topStart = NuvioTheme.spacing.md, topEnd = NuvioTheme.spacing.md))
-                        .shimmerBackground(shimmer)
+                        .background(shimmerBrush)
                 )
                 Column(modifier = Modifier.padding(NuvioTheme.spacing.md)) {
-                    ShimmerBar(width = 160.dp, height = 14.dp, shimmer = shimmer, cornerRadius = 10.dp)
+                    SkeletonBar(width = 160.dp, height = 14.dp, brush = shimmerBrush, cornerRadius = 10.dp)
                     Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
-                    ShimmerBar(width = 120.dp, height = NuvioTheme.spacing.md, shimmer = shimmer, cornerRadius = 10.dp)
+                    SkeletonBar(width = 120.dp, height = NuvioTheme.spacing.md, brush = shimmerBrush, cornerRadius = 10.dp)
                 }
             }
         }
@@ -325,14 +320,14 @@ private fun EpisodesRowSkeleton(
 }
 
 @Composable
-private fun CastSectionSkeleton(shimmer: SkeletonShimmer) {
+private fun CastSectionSkeleton(shimmerBrush: Brush) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .padding(top = 20.dp, bottom = NuvioTheme.spacing.sm)
     ) {
         Box(modifier = Modifier.padding(horizontal = NuvioTheme.spacing.xxxl)) {
-            ShimmerBar(width = 120.dp, height = 20.dp, shimmer = shimmer, cornerRadius = 10.dp)
+            SkeletonBar(width = 120.dp, height = 20.dp, brush = shimmerBrush, cornerRadius = 10.dp)
         }
 
         Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
@@ -351,12 +346,12 @@ private fun CastSectionSkeleton(shimmer: SkeletonShimmer) {
                         modifier = Modifier
                             .size(72.dp)
                             .clip(CircleShape)
-                            .shimmerBackground(shimmer)
+                            .background(shimmerBrush)
                     )
                     Spacer(modifier = Modifier.height(10.dp))
-                    ShimmerBar(width = 90.dp, height = NuvioTheme.spacing.md, shimmer = shimmer, cornerRadius = 10.dp)
+                    SkeletonBar(width = 90.dp, height = NuvioTheme.spacing.md, brush = shimmerBrush, cornerRadius = 10.dp)
                     Spacer(modifier = Modifier.height(6.dp))
-                    ShimmerBar(width = 70.dp, height = 10.dp, shimmer = shimmer, cornerRadius = 10.dp)
+                    SkeletonBar(width = 70.dp, height = 10.dp, brush = shimmerBrush, cornerRadius = 10.dp)
                 }
             }
         }
@@ -366,7 +361,7 @@ private fun CastSectionSkeleton(shimmer: SkeletonShimmer) {
 @Composable
 private fun CompanyLogosSkeleton(
     titleWidth: Dp,
-    shimmer: SkeletonShimmer
+    shimmerBrush: Brush
 ) {
     Column(
         modifier = Modifier
@@ -374,7 +369,7 @@ private fun CompanyLogosSkeleton(
             .padding(top = 20.dp, bottom = NuvioTheme.spacing.sm)
     ) {
         Box(modifier = Modifier.padding(horizontal = NuvioTheme.spacing.xxxl)) {
-            ShimmerBar(width = titleWidth, height = 20.dp, shimmer = shimmer, cornerRadius = 10.dp)
+            SkeletonBar(width = titleWidth, height = 20.dp, brush = shimmerBrush, cornerRadius = 10.dp)
         }
 
         LazyRow(
@@ -388,7 +383,7 @@ private fun CompanyLogosSkeleton(
                         .width(140.dp)
                         .height(NuvioTheme.spacing.huge)
                         .clip(RoundedCornerShape(NuvioTheme.radii.md))
-                        .shimmerBackground(shimmer)
+                        .background(shimmerBrush)
                 )
             }
         }
@@ -428,8 +423,23 @@ fun SkeletonBar(
 }
 
 @Composable
-private fun skeletonShimmerColors(backdropAware: Boolean): List<Color> =
-    if (backdropAware) {
+fun SkeletonPill(
+    width: Dp,
+    height: Dp,
+    brush: Brush
+) {
+    Box(
+        modifier = Modifier
+            .width(width)
+            .height(height)
+            .clip(RoundedCornerShape(NuvioTheme.spacing.xxl))
+            .background(brush)
+    )
+}
+
+@Composable
+fun rememberShimmerBrush(backdropAware: Boolean = false): Brush {
+    val shimmerColors = if (backdropAware) {
         listOf(
             NuvioTheme.colors.TextPrimary.copy(alpha = 0.08f),
             NuvioTheme.colors.TextPrimary.copy(alpha = 0.20f),
@@ -442,90 +452,6 @@ private fun skeletonShimmerColors(backdropAware: Boolean): List<Color> =
             NuvioTheme.colors.SurfaceVariant.copy(alpha = 0.30f)
         )
     }
-
-@Stable
-class SkeletonShimmer internal constructor(
-    private val colors: List<Color>,
-    private val translate: State<Float>
-) {
-    val brush: Brush by derivedStateOf {
-        val offset = translate.value
-        Brush.linearGradient(
-            colors = colors,
-            start = Offset(offset - 1000f, 0f),
-            end = Offset(offset, 0f)
-        )
-    }
-}
-
-@Composable
-fun rememberSkeletonShimmer(backdropAware: Boolean = false): SkeletonShimmer {
-    val colors = skeletonShimmerColors(backdropAware)
-    val transition = rememberInfiniteTransition(label = "shimmer")
-    val translate = transition.animateFloat(
-        initialValue = 0f,
-        targetValue = 1000f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 1400, easing = LinearEasing)
-        ),
-        label = "shimmer_translate"
-    )
-    return remember(colors, translate) { SkeletonShimmer(colors, translate) }
-}
-
-fun Modifier.shimmerBackground(shimmer: SkeletonShimmer): Modifier =
-    drawBehind { drawRect(shimmer.brush) }
-
-@Composable
-private fun ShimmerBar(
-    width: Dp,
-    height: Dp,
-    shimmer: SkeletonShimmer,
-    cornerRadius: Dp = NuvioTheme.spacing.sm
-) {
-    Box(
-        modifier = Modifier
-            .width(width)
-            .height(height)
-            .clip(RoundedCornerShape(cornerRadius))
-            .shimmerBackground(shimmer)
-    )
-}
-
-@Composable
-private fun ShimmerBar(
-    width: Float,
-    height: Dp,
-    shimmer: SkeletonShimmer,
-    cornerRadius: Dp = NuvioTheme.spacing.sm
-) {
-    Box(
-        modifier = Modifier
-            .fillMaxWidth(width)
-            .height(height)
-            .clip(RoundedCornerShape(cornerRadius))
-            .shimmerBackground(shimmer)
-    )
-}
-
-@Composable
-private fun ShimmerPill(
-    width: Dp,
-    height: Dp,
-    shimmer: SkeletonShimmer
-) {
-    Box(
-        modifier = Modifier
-            .width(width)
-            .height(height)
-            .clip(RoundedCornerShape(NuvioTheme.spacing.xxl))
-            .shimmerBackground(shimmer)
-    )
-}
-
-@Composable
-fun rememberShimmerBrush(backdropAware: Boolean = false): Brush {
-    val shimmerColors = skeletonShimmerColors(backdropAware)
     val transition = rememberInfiniteTransition(label = "shimmer")
     val translate by transition.animateFloat(
         initialValue = 0f,

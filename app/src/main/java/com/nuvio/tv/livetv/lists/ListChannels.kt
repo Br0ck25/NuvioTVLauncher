@@ -67,10 +67,15 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withTimeoutOrNull
+import okhttp3.CacheControl
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
+import okhttp3.Request
 import okhttp3.RequestBody
 import okhttp3.RequestBody.Companion.toRequestBody
+import org.json.JSONArray
+import org.json.JSONObject
+import java.net.URLEncoder
 
 @EntryPoint
 @InstallIn(SingletonComponent::class)
@@ -161,6 +166,11 @@ internal object ListChannels {
     /** The channel the player is showing right now (its id), or null: the only time anything is prepared ahead. */
     @Volatile private var watchingChannelId: String? = null
 
+    /** Set by Live TV: the list of channels changed. */
+    @Volatile var channelsListener: () -> Unit = {}
+    /** Set by Live TV: what is on now moved on. */
+    @Volatile var programmesListener: () -> Unit = {}
+
     /** The list channels as Live TV channels, for the guide. */
     private val _liveChannels = MutableStateFlow<List<LiveChannel>>(emptyList())
     val liveChannelsFlow: StateFlow<List<LiveChannel>> = _liveChannels.asStateFlow()
@@ -171,10 +181,12 @@ internal object ListChannels {
 
     private fun onChannelsChanged() {
         _liveChannels.value = liveChannels()
+        channelsListener()
     }
 
     private fun onProgrammesChanged() {
         _programmes.value = slotsById.entries.associate { (id, slots) -> listChannelGuideKey(id) to slots.map { it.toProgramme() } }
+        programmesListener()
     }
 
 
@@ -347,6 +359,15 @@ internal object ListChannels {
     // endregion
 
     // region Guide
+
+    /** What is on now for each list channel, by guide key. A memory lookup. */
+    fun nowProgrammes(nowMs: Long = System.currentTimeMillis()): Map<String, EpgProgram> {
+        val result = HashMap<String, EpgProgram>()
+        slotsById.forEach { (id, slots) ->
+            slots.firstOrNull { nowMs in it.startMs until it.endMs }?.let { result[listChannelGuideKey(id)] = it.toProgramme() }
+        }
+        return result
+    }
 
     /** The scheduled programmes of the channel with [guideKey], earliest first. */
     fun schedule(guideKey: String): List<EpgProgram> {
@@ -620,6 +641,7 @@ internal object ListChannels {
                             catalogItems(source.addonId, source.type, source.catalogId, source.genre, ref.title)
                         is TmdbCollectionSource -> rowItems(fetch { d.tmdbResolver().resolve(source, 1) })
                         is TraktCollectionSource -> rowItems(fetch { d.traktResolver().resolve(source, 1) })
+                        else -> emptyList()
                     }
                 }
             }

@@ -107,15 +107,21 @@ internal enum class NalFormat { ANNEX_B, LENGTH_DELIMITED }
 internal object DolbyVisionConversionStats {
     private val codecStringRewriteCount = AtomicLong(0)
     @Volatile private var lastSourceProfile: Int? = null
+    @Volatile private var lastConversionMode: Int? = null
 
     fun reset() {
         codecStringRewriteCount.set(0)
         lastSourceProfile = null
+        lastConversionMode = null
     }
 
     /** Records the SOURCE DV profile (pre-conversion), e.g. 7. */
     fun recordSourceProfile(profile: Int?) {
         if (profile != null) lastSourceProfile = profile
+    }
+
+    fun recordConversionMode(mode: Int) {
+        lastConversionMode = mode
     }
 
     fun recordCodecStringRewrite() {
@@ -124,6 +130,7 @@ internal object DolbyVisionConversionStats {
 
     fun getCodecStringRewriteCount(): Long = codecStringRewriteCount.get()
     fun getLastSourceProfile(): Int? = lastSourceProfile
+    fun getLastSelectedConversionMode(): Int? = lastConversionMode
 }
 
 /**
@@ -282,6 +289,7 @@ private class NativeOptimizedVideoTrackOutput(
         var outFormat = format
         if (converting) {
             DolbyVisionConversionStats.recordSourceProfile(profile)
+            DolbyVisionConversionStats.recordConversionMode(config.conversionMode(profile))
         }
         if (codecsToUse != null && codecsToUse != format.codecs) {
             outFormat = format.buildUpon().setCodecs(codecsToUse).build()

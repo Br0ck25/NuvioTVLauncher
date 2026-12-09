@@ -43,6 +43,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.launch as coroutineLaunch
 import kotlinx.coroutines.flow.first
 import androidx.compose.ui.focus.focusRequester
@@ -52,7 +53,6 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import com.nuvio.tv.domain.model.Stream
-import com.nuvio.tv.ui.components.GlassFill
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.SourceChipStatus
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -71,7 +71,6 @@ internal fun StreamSourcesSidePanel(
     onAddonFilterSelected: (String?) -> Unit,
     onStreamSelected: (Stream) -> Unit,
     onExpandStreams: () -> Unit = {},
-    onMarkNotWorking: (Stream) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val isRtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
@@ -147,7 +146,6 @@ internal fun StreamSourcesSidePanel(
     var focusedStreamKey by remember { mutableStateOf<String?>(null) }
     var closeButtonHasFocus by remember { mutableStateOf(false) }
     var chipsHasFocus by remember { mutableStateOf(false) }
-    var focusFirstOnFilterChange by remember { mutableStateOf(false) }
 
     LaunchedEffect(streamKeys, focusedStreamKey, userMovedFromFirstResult) {
         if (!userMovedFromFirstResult) return@LaunchedEffect
@@ -248,11 +246,20 @@ internal fun StreamSourcesSidePanel(
         }
     }
 
-    // Picking an addon filter (chip OK, chip row left/right, or from the list) moves focus to the
-    // first result of the filtered list, the same way the details-page source picker does.
+    // Called when navigating tabs horizontally from within the stream list
     fun onAddonFilterSelectedGuarded(addon: String?) {
         userMovedFromFirstResult = true
-        focusFirstOnFilterChange = true
+        val targetRequester = if (addon == null) {
+            chipFocusRequesters.getOrNull(1)
+        } else {
+            addonFocusRequesters[addon]
+        }
+        focusJob?.cancel()
+        // Focus the chip before the results change: once the focused card is gone,
+        // Compose would otherwise park focus on another chip first.
+        focusJob = scope.coroutineLaunch(start = CoroutineStart.UNDISPATCHED) {
+            chipListState.focusChip(chipFocusRequesters.indexOf(targetRequester), chipFocusRequesters)
+        }
         onAddonFilterSelected(addon)
     }
 
@@ -261,25 +268,12 @@ internal fun StreamSourcesSidePanel(
         streamListState.scrollToItem(0)
     }
 
-    // After a filter pick, focus the first result of the filtered list once it is on screen.
-    LaunchedEffect(uiState.sourceSelectedAddonFilter, firstStreamKey, focusFirstOnFilterChange) {
-        if (!focusFirstOnFilterChange) return@LaunchedEffect
-        if (firstStreamKey == null) {
-            // Nothing to focus yet (empty or still loading): leave focus to the existing fallbacks.
-            focusFirstOnFilterChange = false
-            return@LaunchedEffect
-        }
-        focusFirstOnFilterChange = false
-        withFrameNanos { }
-        runCatching { streamsFocusRequester.requestFocus() }
-    }
-
     Box(
         modifier = modifier
             .fillMaxHeight()
             .width(520.dp)
             .clip(RoundedCornerShape(topStart = NuvioTheme.spacing.lg, bottomStart = NuvioTheme.spacing.lg))
-            .background(GlassFill)
+            .background(NuvioTheme.colors.BackgroundElevated)
     ) {
         Column(modifier = Modifier.padding(NuvioTheme.spacing.xl)) {
             Row(
@@ -362,7 +356,6 @@ internal fun StreamSourcesSidePanel(
                             onReload()
                         },
                         onAddonSelected = {
-                            // Moving across the chips keeps focus on the chips.
                             userMovedFromFirstResult = true
                             onAddonFilterSelected(it)
                         },
@@ -375,7 +368,8 @@ internal fun StreamSourcesSidePanel(
                         },
                         onFocusIndexChanged = { index ->
                             if (index != 1) userMovedFromFirstResult = true
-                        }
+                        },
+                        debugTag = "SourcesSidePanel"
                     )
                 }
             }
@@ -510,7 +504,6 @@ internal fun StreamSourcesSidePanel(
                                 showAddonLogo = uiState.showAddonLogo,
                                 badgePlacement = uiState.streamBadgePlacement,
                                 onClick = { onStreamSelected(stream) },
-                                onLongPress = { onMarkNotWorking(stream) },
                                 onFocusChanged = { focused ->
                                     if (focused) {
                                         focusedStreamKey = streamKeys[index]

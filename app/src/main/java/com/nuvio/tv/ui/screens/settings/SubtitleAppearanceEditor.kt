@@ -144,7 +144,7 @@ private fun SubtitleAppearanceControls(
                     valueText = "${style.size}%",
                     minValue = 50,
                     maxValue = 200,
-                    step = 5,
+                    step = 10,
                     onValueChange = { size -> onUpdate { setSubtitleSize(size) } }
                 )
             }

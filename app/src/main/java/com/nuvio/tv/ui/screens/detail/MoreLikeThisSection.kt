@@ -48,6 +48,7 @@ fun MoreLikeThisSection(
     downFocusRequester: FocusRequester? = null,
     sectionFocusRequester: FocusRequester? = null,
     restoreItemId: String? = null,
+    restoreFocusToken: Int = 0,
     blockDefaultRestore: Boolean = false,
     lastFocusedItemId: String? = null,
     onLastFocusedItemIdChange: (String) -> Unit = {},

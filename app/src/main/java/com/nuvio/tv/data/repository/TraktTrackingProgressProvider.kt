@@ -100,6 +100,7 @@ class TraktTrackingProgressProvider @Inject constructor(
         val episode = progress.episode ?: return progress
         return service.remapEpisodeSeedToAddon(
             contentId = progress.contentId,
+            contentType = progress.contentType,
             season = season,
             episode = episode,
             episodeTitle = progress.episodeTitle

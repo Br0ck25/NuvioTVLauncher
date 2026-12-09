@@ -1,14 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_gear_sleep_timer">"Slaaptimer"</string>
-    <string name="iptv_gear_off">"Uit"</string>
     <string name="iptv_gear_add_multiview">"Toevoegen aan Multiview"</string>
-    <string name="iptv_gear_screen_size">"Schermformaat"</string>
-    <string name="iptv_gear_previous_channel">"Vorige zender"</string>
-    <string name="iptv_gear_stream_info">"Streaminfo"</string>
-    <string name="iptv_gear_reload_stream">"Stream herladen"</string>
     <string name="iptv_gear_hide_channel">"Zender verbergen"</string>
-    <string name="iptv_gear_theme_standard">"Standaard"</string>
-    <string name="iptv_gear_theme_darkest">"Donkerst"</string>
-    <string name="iptv_gear_theme_lightest">"Lichtt"</string>
+    <string name="iptv_gear_previous_channel">"Vorige zender"</string>
+    <string name="iptv_gear_reload_stream">"Stream herladen"</string>
+    <string name="iptv_gear_screen_size">"Schermformaat"</string>
+    <string name="iptv_gear_sleep_timer">"Slaaptimer"</string>
+    <string name="iptv_gear_stream_info">"Streaminfo"</string>
 </resources>

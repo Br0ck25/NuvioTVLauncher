@@ -1,7 +1,5 @@
 package com.nuvio.tv.livetv.data
 
-import android.app.Application
-
 import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.livetv.model.PlaylistGroupOrder
 import com.nuvio.tv.livetv.model.PlaylistSource
@@ -9,6 +7,7 @@ import io.mockk.coEvery
 import io.mockk.mockk
 import java.io.File
 import java.util.UUID
+import kotlin.coroutines.intrinsics.suspendCoroutineUninterceptedOrReturn
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.*
@@ -19,7 +18,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = Application::class, manifest = Config.NONE, sdk = [28])
+@Config(manifest = Config.NONE, sdk = [28])
 class LiveTvPlaylistStreamingTest {
     private val files = ArrayList<File>()
     private val previousRanks = PlaylistGroupOrder.ranks
@@ -49,8 +48,9 @@ class LiveTvPlaylistStreamingTest {
         return LiveTvRepository(RuntimeEnvironment.getApplication(), prefs, mockk(relaxed = true), mockk(relaxed = true))
     }
 
-    private suspend fun build(repo: LiveTvRepository) {
-        repo.buildChannels("fixture")
+    private suspend fun build(repo: LiveTvRepository): Unit = suspendCoroutineUninterceptedOrReturn { continuation ->
+        LiveTvRepository::class.java.declaredMethods.single { it.name == "buildChannels" }.apply { isAccessible = true }
+            .invoke(repo, "fixture", continuation)
     }
 
     private fun markedPlaylist(live: Int = 50, vod: Int = 50): String = buildString {
@@ -123,9 +123,9 @@ class LiveTvPlaylistStreamingTest {
         }
     }
 
-    @Test fun `a malformed header value is kept as written and never costs the playlist its channels`() = runBlocking {
+    @Test fun `a late parse failure rolls back streamed rows keys and numbering before the next playlist`() = runBlocking {
         val broken = source("""#EXTM3U url-tvg="http://fixture.test/unused.xml"
-            |#EXTINF:-1 tvg-chno="500",First
+            |#EXTINF:-1 tvg-chno="500",Must roll back
             |http://fixture.test/live/first
             |#EXTINF:-1,Invalid headers
             |http://fixture.test/live/second|Referer=%GG
@@ -137,12 +137,12 @@ class LiveTvPlaylistStreamingTest {
         playlists = listOf(broken, good)
         val repo = repository()
         build(repo)
-        val rows = repo.channels.value
-        assertEquals(listOf("First", "Invalid headers", "Good"), rows.map { it.name })
-        assertEquals(listOf(broken.id, broken.id, good.id), rows.map { it.sourceId })
-        assertEquals(2, playlists[0].channelCount)
+        val row = repo.channels.value.single()
+        assertEquals("Good", row.name)
+        assertEquals(1, row.number)
+        assertEquals(good.id, row.sourceId)
+        assertEquals(0, playlists[0].channelCount)
         assertEquals(1, playlists[1].channelCount)
-        // The playlist parsed, so its own guide (url-tvg) is the one that counts.
-        assertEquals(setOf(broken.id), repo.playlistsWithOwnGuide(playlists))
+        assertTrue(repo.playlistsWithOwnGuide(playlists).isEmpty())
     }
 }

@@ -9,7 +9,9 @@
     <string name="stream_sort_sources">"Urutkan sumber"</string>
     <string name="stream_sort_sources_sub">"Urutan daftar sumber."</string>
     <string name="stream_sort_source_order">"Urutan sumber"</string>
+    <string name="stream_sort_source_order_desc">"Sesuai yang dikirim setiap sumber."</string>
     <string name="stream_sort_best_first">"Kualitas terbaik dulu"</string>
+    <string name="stream_sort_best_first_desc">"Diurutkan menurut aturan Kualitas. Tautan yang dikecualikan aturan tidak ditampilkan."</string>
     <string name="quality_low_groups_title">"Grup rilis berkualitas rendah"</string>
     <string name="quality_low_groups_subtitle">"Grup yang dikenal dengan rilis buruk atau palsu (daftar TRaSH Guides)."</string>
     <string name="quality_low_groups_push_down">"Pindah ke bawah"</string>

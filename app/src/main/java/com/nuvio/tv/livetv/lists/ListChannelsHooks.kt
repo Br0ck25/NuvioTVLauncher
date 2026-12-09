@@ -8,7 +8,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * The viewer's list channels (made from Home rows, folders and library lists) are kept per
+ * Live TV fork: the viewer's list channels (made from Home rows, folders and library lists) are kept per
  * profile; switching profile switches the channels. Called once from `MainActivity.onCreate`.
  */
 fun ComponentActivity.attachListChannelsToProfile(profileManager: ProfileManager) {

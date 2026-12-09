@@ -3,8 +3,6 @@ package com.nuvio.tv.livetv.ui
 import com.nuvio.tv.livetv.data.LiveTvRepository
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.activity.compose.BackHandler
-import com.nuvio.tv.livetv.sports.gameChannelsFor
-import com.nuvio.tv.livetv.sports.lookForStreamsOn
 import com.nuvio.tv.mobile.mobileSwipeVertical
 import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.animation.AnimatedVisibility
@@ -18,12 +16,15 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -31,6 +32,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -52,6 +54,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -64,7 +67,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.nuvio.tv.ui.util.formatMediaTime
+import androidx.media3.common.C
+import androidx.media3.ui.AspectRatioFrameLayout
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import com.nuvio.tv.livetv.record.CommercialBreak
@@ -79,6 +83,10 @@ import com.nuvio.tv.livetv.player.LiveTrackOption
 import com.nuvio.tv.livetv.player.LiveFrameRateStabilizer
 import com.nuvio.tv.livetv.player.liveFrameRateForSession
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.remote.RemoteAction
+import com.nuvio.tv.remote.RemoteScreen
+import com.nuvio.tv.remote.host.RemoteActionHost
+import com.nuvio.tv.remote.host.RemoteHostDefaults
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -153,6 +161,7 @@ fun LiveTvPlayerScreen(
     KeepScreenAwake(true)
 
     val rootFocus = remember { FocusRequester() }
+    val listFocus = remember { FocusRequester() }
     var bannerVisible by remember { mutableStateOf(true) }
     var bannerToken by remember { mutableIntStateOf(0) }
     var channelOverlay by remember { mutableStateOf(ChannelOverlay.NONE) }
@@ -411,7 +420,7 @@ fun LiveTvPlayerScreen(
     LaunchedEffect(recordingId, finishedRecording?.dir, finishedRecording?.detectedCommercials) {
         val recording = finishedRecording ?: return@LaunchedEffect
         commercialBreaks = withContext(Dispatchers.IO) {
-            recordingCommercialBreaks(recording, viewModel.recorder.playlistFile(recording))
+            recordingCommercialBreaks(context, recording, viewModel.recorder.playlistFile(recording))
         }
     }
     val activeBreak = RecordingCommercials.active(commercialBreaks, positionMs)
@@ -696,10 +705,6 @@ fun LiveTvPlayerScreen(
     val backups = remember(backupBase?.key, panelFull, playback.catchupTitle, backupsTick) {
         backupBase?.takeIf { playback.catchupTitle == null }?.let { viewModel.backupsFor(it) }.orEmpty()
     }
-    // Other playlists carrying the copy held for the Hold OK menu (its "Other sources" rows).
-    val menuSources = remember(backupMenuFor?.key, backupsTick) {
-        backupMenuFor?.let { held -> viewModel.backupsFor(held).filter { it.key != held.key } }.orEmpty()
-    }
     // A live game on this channel: the other channels showing it, under this channel's own
     // copies in both backup lists (worked out again each time a list opens).
     val sportsRepo = remember {
@@ -752,9 +757,96 @@ fun LiveTvPlayerScreen(
             ?: hintProgram?.takeIf { !LiveTvRepository.isPlaceholderTitle(it.title) }?.icon
     }
 
+    RemoteActionHost(
+        screen = if (playingRecording) RemoteScreen.MOVIE else RemoteScreen.LIVE_TV,
+        enabled = current != null && playback.error == null && upNext == null &&
+            !sportsGamesOpen && !gamePanelOpen && !overlayOpen && dialog == PlayerDialog.NONE &&
+            !panelFull && controlFocus == null,
+        canHandleAction = {
+            RemoteHostDefaults.canHandleLiveAction(it, browsing = browseKey != null, recentChannelsAvailable = recentChannelsAvailable())
+        },
+        canRemapButton = { RemoteHostDefaults.canRemapLiveButton(it, browsing = browseKey != null) },
+        onNativeCancel = {
+            okHoldJob?.cancel()
+            okHoldJob = null
+            longPressFired = false
+            rightDownAt = 0L
+            rightHoldDone = false
+        },
+        defaults = {
+            if (playingRecording) RemoteHostDefaults.recording()
+            else {
+                val shifting = shiftStartedAt != null || ownTimeline
+                val behind = shifting && viewModel.playback.shiftCanSeek() && viewModel.playback.shiftIsBehind()
+                RemoteHostDefaults.live(settings, replaying = playback.catchupTitle != null,
+                    leftSeeks = shifting && viewModel.playback.shiftCanSeek() && (bannerVisible || behind),
+                    rightSeeks = behind, recentChannelsAvailable = recentChannelsAvailable())
+            }
+        }
+    ) { action ->
+        fun unavailable() {
+            toast = context.getString(com.nuvio.tv.R.string.remote_action_unavailable)
+        }
+        fun changeChannel(next: Boolean, browse: Boolean) {
+            if (playingRecording) { unavailable(); return }
+            // Semantic next/previous is independent of the physical Up/Down reversal preference.
+            val direction = (if (next) 1 else -1) * if (viewModel.settings.value.reverseZap) -1 else 1
+            val channel = viewModel.zap(if (browse) browseKey ?: playback.channelKey else playback.channelKey, direction)
+            if (channel == null) unavailable()
+            else {
+                if (browse) browseKey = channel.key else viewModel.preview(channel)
+                showBanner()
+            }
+        }
+        when (action) {
+            RemoteAction.OPEN_GUIDE -> { closeFull(); bannerVisible = false; onOpenGuide(); true }
+            RemoteAction.CHANNEL_BROWSER -> { closeFull(); channelOverlay = ChannelOverlay.BROWSER; true }
+            RemoteAction.OPEN_RECENT_CHANNELS -> {
+                if (recentChannelsAvailable()) openRecentChannels() else unavailable()
+                true
+            }
+            RemoteAction.SHOW_INFO -> { showBanner(); true }
+            RemoteAction.SHOW_CONTROLS -> { panelFull = true; controlFocus = PanelControl.PLAY; showBanner(); true }
+            RemoteAction.NEXT_CHANNEL -> { changeChannel(next = true, browse = false); true }
+            RemoteAction.PREVIOUS_CHANNEL -> { changeChannel(next = false, browse = false); true }
+            RemoteAction.BROWSE_NEXT_CHANNEL -> { changeChannel(next = true, browse = true); true }
+            RemoteAction.BROWSE_PREVIOUS_CHANNEL -> { changeChannel(next = false, browse = true); true }
+            RemoteAction.LAST_CHANNEL -> {
+                val previous = viewModel.previousChannel()?.takeIf { it.key != playback.channelKey }
+                if (previous == null) toast = context.getString(com.nuvio.tv.R.string.remote_no_previous_channel)
+                else { viewModel.preview(previous); showBanner() }
+                true
+            }
+            RemoteAction.PLAY_PAUSE -> { viewModel.playback.togglePause(); true }
+            RemoteAction.PLAY -> { viewModel.playback.setPaused(false); true }
+            RemoteAction.PAUSE -> { viewModel.playback.setPaused(true); true }
+            RemoteAction.NEXT_CHAPTER, RemoteAction.PREVIOUS_CHAPTER -> { unavailable(); true }
+            RemoteAction.OPTIONS -> { openGear(); true }
+            RemoteAction.AUDIO -> { openGear("audio"); true }
+            RemoteAction.SUBTITLES -> { openGear("subs"); true }
+            RemoteAction.MULTIVIEW -> { if (multiviewEligible) openMultiview() else unavailable(); true }
+            RemoteAction.GAME_PANEL -> { if (gameButton) openGamePanel(null) else unavailable(); true }
+            RemoteAction.SEEK_BACK, RemoteAction.SEEK_FORWARD -> {
+                val forward = action == RemoteAction.SEEK_FORWARD
+                when {
+                    catchupSession != null -> scrub(forward = forward, repeat = 0)
+                    viewModel.playback.shiftCanSeek() -> {
+                        viewModel.playback.shiftSeekBy(if (forward) 10_000L else -10_000L)
+                        showBanner()
+                    }
+                    else -> unavailable()
+                }
+                true
+            }
+            RemoteAction.RETURN -> { closeFull(); bannerVisible = false; onBack(); true }
+            RemoteAction.NONE -> true
+            else -> false
+        }
+    }
+
     BackHandler(enabled = listVisible) { channelOverlay = ChannelOverlay.NONE }
 
-    // What a bar button does (OK on it with the remote, a tap on a phone); the same for both.
+    // Fork: what a bar button does (OK on it with the remote, a tap on a phone); the same for both.
     fun activateControl(c: PanelControl) {
         val archive = playback.catchupTitle != null
         when (c) {
@@ -793,8 +885,8 @@ fun LiveTvPlayerScreen(
             .fillMaxSize()
             .background(if (embedded) Color.Transparent else Color.Black)
             .focusRequester(rootFocus)
-            .mobileTap(onClick = { if (bannerVisible || panelFull) { closeFull(); bannerVisible = false } else if (current != null) { panelFull = true; controlFocus = PanelControl.PLAY; showBanner() } else showBanner() }) // Tap the picture to bring the bar up or put it away
-            .mobileSwipeVertical(onUp = { if (!playingRecording) zap(1) }, onDown = { if (!playingRecording) zap(-1) }) // Swipe up or down changes channel on a phone
+            .mobileTap(onClick = { if (bannerVisible || panelFull) { closeFull(); bannerVisible = false } else if (current != null) { panelFull = true; controlFocus = PanelControl.PLAY; showBanner() } else showBanner() }) // Fork: tap the picture to bring the bar up or put it away
+            .mobileSwipeVertical(onUp = { if (!playingRecording) zap(1) }, onDown = { if (!playingRecording) zap(-1) }) // Fork: swipe up or down changes channel on a phone
             .onPreviewKeyEvent { e ->
                 if (sportsGamesOpen || gamePanelOpen || overlayOpen || dialog != PlayerDialog.NONE) return@onPreviewKeyEvent false
                 val isOk = e.key == Key.DirectionCenter || e.key == Key.Enter || e.key == Key.NumPadEnter
@@ -1061,6 +1153,8 @@ fun LiveTvPlayerScreen(
                             openGear()
                         } else when {
                             playback.error != null && (playback.reconnectAttempt > 8 || playingRecording) -> viewModel.playback.retry()
+                            RemoteHostDefaults.liveOkAction(settings, recentChannelsAvailable()) == RemoteAction.OPEN_RECENT_CHANNELS ->
+                                openRecentChannels()
                             // OK: the full panel (timeline, buttons, options), on Play/Pause.
                             current != null -> { panelFull = true; controlFocus = PanelControl.PLAY; showBanner() }
                             else -> showBanner()
@@ -1248,7 +1342,7 @@ fun LiveTvPlayerScreen(
         val browseProgram = browseChannel?.let { c -> programs[c.key]?.firstOrNull { now >= it.startMs && now < it.stopMs } }
         val browseSettled = browseChannel != null && settledBrowseKey == browseChannel.key
         val browseDetails = rememberShowDetails(
-            if (browseSettled) browseChannel.key else null,
+            if (browseSettled) browseChannel?.key else null,
             if (browseSettled) browseProgram else null
         )
         val browsePoster by androidx.compose.runtime.produceState<String?>(initialValue = null, settledBrowseKey, browseProgram?.title) {
@@ -1258,7 +1352,7 @@ fun LiveTvPlayerScreen(
                 ?: viewModel.channelPoster(c, browseProgram)
                 ?: browseProgram?.takeIf { !LiveTvRepository.isPlaceholderTitle(it.title) }?.icon
         }
-        // On a phone there is no Back key, so a button sends one (closes the bar or a panel, then leaves)
+        // Fork: on a phone there is no Back key, so a button sends one (closes the bar or a panel, then leaves)
         if (com.nuvio.tv.mobile.rememberIsPhoneDevice() && (bannerVisible || panelFull || listVisible || rowPills || recentFocus != null)) {
             Box(
                 Modifier.align(Alignment.TopStart).padding(12.dp).size(44.dp).clip(androidx.compose.foundation.shape.CircleShape)
@@ -1328,6 +1422,10 @@ fun LiveTvPlayerScreen(
                     paused = false,
                     controls = emptyList(),
                     focused = null,
+                    captionsOn = false,
+                    audioLabel = "",
+                    sizeLabel = "",
+                    sleepLabel = null,
                     clock = if (settings.clockMode == "never") "" else formatClock(tick, use24h),
                     resolution = null,
                     showNumber = true,
@@ -1405,8 +1503,8 @@ fun LiveTvPlayerScreen(
                             recordedUntilMs = readyUntilMs?.let { (session.program.startMs + it).coerceAtMost(aired) } ?: aired,
                             leftLabel = formatClock(session.program.startMs, use24h),
                             rightLabel = formatClock(session.program.stopMs, use24h),
-                            status = formatMediaTime(pos) + " / " + formatMediaTime(len) +
-                                (if (behind < 12 * 3_600_000L) "  ·  " + formatMediaTime(behind) + " behind live" else ""),
+                            status = formatDuration(pos) + " / " + formatDuration(len) +
+                                (if (behind < 12 * 3_600_000L) "  ·  " + formatDuration(behind) + " behind live" else ""),
                             statusLive = stillOn,
                             breaks = if (session.recordingId != null && session.recordingId == recordingId)
                                 commercialBreaks.map { (session.program.startMs + it.startMs) to (session.program.startMs + it.endMs) }
@@ -1427,7 +1525,7 @@ fun LiveTvPlayerScreen(
                                 recordedUntilMs = tick,
                                 leftLabel = "From " + formatClock(start, use24h),
                                 rightLabel = "Live " + formatClock(tick, use24h),
-                                status = formatMediaTime(behind) + " behind live",
+                                status = formatDuration(behind) + " behind live",
                                 statusLive = true
                             )
                         } else PanelTimeline(
@@ -1436,9 +1534,9 @@ fun LiveTvPlayerScreen(
                             endMs = o.durationMs,
                             positionMs = o.positionMs,
                             recordedUntilMs = o.durationMs,
-                            leftLabel = formatMediaTime(0L),
-                            rightLabel = formatMediaTime(o.durationMs),
-                            status = formatMediaTime(o.positionMs) + " / " + formatMediaTime(o.durationMs)
+                            leftLabel = formatDuration(0L),
+                            rightLabel = formatDuration(o.durationMs),
+                            status = formatDuration(o.positionMs) + " / " + formatDuration(o.durationMs)
                         )
                     } else {
                         // The buffer's earliest point (older parts drop off past its length).
@@ -1458,7 +1556,7 @@ fun LiveTvPlayerScreen(
                             recordedUntilMs = tick,
                             leftLabel = "From " + formatClock(showStart, use24h),
                             rightLabel = "Live " + formatClock(tick, use24h),
-                            status = formatMediaTime(behind) + " behind live",
+                            status = formatDuration(behind) + " behind live",
                             statusLive = true
                         )
                     }
@@ -1507,7 +1605,12 @@ fun LiveTvPlayerScreen(
                     paused = paused,
                     controls = panelControls(mode, paused, canSkip = archive || viewModel.playback.shiftCanSeek(), bell = bellInBar, pin = pinGame != null, backups = anyBackups, sports = multiviewEligible, game = gameButton, sources = listPlaying),
                     focused = controlFocus,
-                    onControl = if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) { c -> controlFocus = c; showBanner(); activateControl(c) } else null, // A tap on a bar button
+                    onControl = if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) { c -> controlFocus = c; showBanner(); activateControl(c) } else null, // Fork: a tap on a bar button
+                    captionsOn = captionsOn,
+                    audioLabel = remember(playback.channelKey, bannerVisible) { viewModel.playback.audioLabel() },
+                    // The same words as the Screen size list (Fit, Crop, Cinema Zoom…).
+                    sizeLabel = context.getString(aspectModeOf(settings.aspectMode).labelResId),
+                    sleepLabel = sleepAt?.let { at -> "Sleep " + ((at - tick).coerceAtLeast(0) / 60_000 + 1) + "m" },
                     clock = if (settings.clockMode == "never") "" else formatClock(tick, use24h),
                     // "1080p · 50 FPS": the frame rate rounded (23.976 -> 24, 59.94 -> 60).
                     resolution = if (playback.videoHeight > 0) {
@@ -2024,17 +2127,7 @@ fun LiveTvPlayerScreen(
             },
             onRestarted = { closeAll(); showBanner() },
             // Back to the list it came from (names or numbers may have changed).
-            onDismiss = { backupMenuFor = null; backupsTick++ },
-            otherSources = menuSources,
-            onSwitchTo = { target ->
-                val fromBar = dialog == PlayerDialog.BACKUPS
-                closeAll()
-                if (target.key != playback.channelKey) {
-                    if (fromBar) closeFull()
-                    viewModel.preview(target)
-                    showBanner()
-                }
-            }
+            onDismiss = { backupMenuFor = null; backupsTick++ }
         )
     }
     }
@@ -2260,6 +2353,14 @@ private fun ScreenSizeDialog(
     LaunchedEffect(Unit) { delay(60); runCatching { first.requestFocus() } }
 }
 
+private fun formatDuration(ms: Long): String {
+    val total = (ms / 1000).coerceAtLeast(0)
+    val h = total / 3600
+    val m = (total % 3600) / 60
+    val sec = total % 60
+    return if (h > 0) "%d:%02d:%02d".format(h, m, sec) else "%d:%02d".format(m, sec)
+}
+
 /** Resolution, frame rate, codecs and bitrate of what's playing. */
 @Composable
 private fun StreamInfoDialog(
@@ -2299,7 +2400,7 @@ private fun streamInfoRows(
         add("Channel" to "${channel.number}  ${channel.name}")
         v?.let { f ->
             if (f.width > 0) add("Resolution" to "${f.width} × ${f.height}" + qualityName(f.height)?.let { "  ($it)" }.orEmpty())
-            val size = exo.videoSize
+            val size = exo?.videoSize ?: androidx.media3.common.VideoSize.UNKNOWN
             val par = if (size.width > 0) size.pixelWidthHeightRatio else f.pixelWidthHeightRatio
             val w = if (size.width > 0) size.width else f.width
             val h = if (size.height > 0) size.height else f.height

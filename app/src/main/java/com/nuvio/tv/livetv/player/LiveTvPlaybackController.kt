@@ -34,24 +34,6 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** How far a channel's audio can be nudged either way, and by how much each press moves it. */
-object LiveTvAudioSync {
-    const val MIN_MS = -5_000
-    const val MAX_MS = 5_000
-    const val STEP_MS = 50
-
-    fun clamp(ms: Int): Int = ms.coerceIn(MIN_MS, MAX_MS)
-
-    /** Holding the direction button accelerates after a moment, up to ten steps a press. */
-    fun stepForRepeat(repeatCount: Int): Int =
-        STEP_MS * (1 + (repeatCount / 3).coerceIn(0, 9))
-
-    fun format(ms: Int): String = when {
-        ms > 0 -> "+$ms ms"
-        else -> "$ms ms"
-    }
-}
-
 data class LivePlaybackState(
     val channelKey: String? = null,
     val isBuffering: Boolean = false,
@@ -633,10 +615,8 @@ class LiveTvPlaybackController @Inject constructor(
      * Plays a recording from Recordings like a replay that's all on this box: the catch-up seek
      * bar (Up to seek, 30 s skips), starting [startAtMs] in. Nothing is asked of the provider.
      */
-    fun playSavedRecording(channel: LiveChannel, playlist: java.io.File, title: String, recordingId: String, startAtMs: Long, url: String? = null) {
-        // An SMB recording's pieces are on the share: its HTTP link reads them from there.
-        val uri = url?.let(android.net.Uri::parse) ?: android.net.Uri.fromFile(playlist)
-        play(channel, overrideUrl = uri.toString(), catchupTitle = title, sourceLater = true)
+    fun playSavedRecording(channel: LiveChannel, playlist: java.io.File, title: String, recordingId: String, startAtMs: Long) {
+        play(channel, overrideUrl = android.net.Uri.fromFile(playlist).toString(), catchupTitle = title, sourceLater = true)
         val p = _player ?: return
         recordingReloads = 0
         recordingWatchFrom = -1L
@@ -646,7 +626,7 @@ class LiveTvPlaybackController @Inject constructor(
         archiveStartPending = false
         leadSeekMs = 0L
         fallbackUrls.clear()
-        p.setMediaSource(localRecordingSource(uri, 0L))
+        p.setMediaSource(localRecordingSource(android.net.Uri.fromFile(playlist), 0L))
         p.prepare()
         p.playWhenReady = true
         com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Recording \"$title\": playing in the Live TV player" + if (startAtMs > 0) " from ${startAtMs / 1000} s" else "")
@@ -743,14 +723,13 @@ class LiveTvPlaybackController @Inject constructor(
     }
 
     /** Plays [playlist] (a recording that's still being made), a few seconds behind live. */
-    fun playFromRecording(playlist: java.io.File, fromStart: Boolean = false, url: String? = null) {
+    fun playFromRecording(playlist: java.io.File, fromStart: Boolean = false) {
         val p = _player ?: return
-        val uri = url?.let(android.net.Uri::parse) ?: android.net.Uri.fromFile(playlist)
         _recordingPlayback.value = playlist
         shiftJob?.cancel()
         if (appInBackground) {
             _recordingStarting.value = false
-            resumeAfterBackground = { playFromRecording(playlist, fromStart, url) }
+            resumeAfterBackground = { playFromRecording(playlist, fromStart) }
             return
         }
         _recordingStarting.value = true
@@ -771,10 +750,10 @@ class LiveTvPlaybackController @Inject constructor(
                 return@launch
             }
             if (appInBackground) {
-                resumeAfterBackground = { playFromRecording(playlist, fromStart, url) }
+                resumeAfterBackground = { playFromRecording(playlist, fromStart) }
                 return@launch
             }
-            p.setMediaSource(localRecordingSource(uri, 15_000))
+            p.setMediaSource(localRecordingSource(android.net.Uri.fromFile(playlist), 15_000))
             p.prepare()
             p.playWhenReady = true
             if (fromStart) {
@@ -827,12 +806,8 @@ class LiveTvPlaybackController @Inject constructor(
             p.currentTracks.groups.firstOrNull { it.type == C.TRACK_TYPE_AUDIO && it.isSelected }
                 ?.let { g -> (0 until g.length).firstOrNull { g.isTrackSelected(it) }?.let { g.getTrackFormat(it).language } }
         }.getOrNull()
-        // HLS: saved in the quality being watched, so it keeps up as well as playing did.
-        val watching = runCatching { p.videoFormat }.getOrNull()?.let { f ->
-            HlsPieces.Watching(bitrate = f.bitrate.coerceAtLeast(0), height = f.height.coerceAtLeast(0))
-        }?.takeIf { it.bitrate > 0 || it.height > 0 }
         p.stop() // hand the provider connection over to the recording
-        val session = timeshift.start(url, ch.headers, timeshiftMinutes, leadMs = behindLive, audioLanguage = audioLanguage, watching = watching, refreshStream = bufferResolver(ch), policy = stalkerMediaPolicy, mimeType = stalkerMimeType)
+        val session = timeshift.start(url, ch.headers, timeshiftMinutes, leadMs = behindLive, audioLanguage = audioLanguage, refreshStream = bufferResolver(ch), policy = stalkerMediaPolicy, mimeType = stalkerMimeType)
         if (session == null) {
             // Couldn't record: back to the live stream, paused.
             com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Pause buffer: couldn't start recording (no room, or provider refused); paused live instead")
@@ -1570,13 +1545,6 @@ class LiveTvPlaybackController @Inject constructor(
         var cause: Throwable? = error
         while (cause != null) {
             if (cause is androidx.media3.datasource.HttpDataSource.InvalidResponseCodeException) {
-                // For analysis: which host answered, where a redirect pointed (host only, no link), and the DNS setting.
-                val location = cause.headerFields.entries.firstOrNull { it.key.equals("Location", true) }?.value?.firstOrNull()
-                val locationHost = location?.let { runCatching { android.net.Uri.parse(it).host }.getOrNull() ?: "relative" }
-                com.nuvio.tv.livetv.model.LiveTvLoadReport.add(
-                    "Stream answered HTTP ${cause.responseCode} from ${cause.dataSpec.uri.host ?: "unknown host"}" +
-                        ", redirect to ${locationHost ?: "none"}, DNS setting ${com.nuvio.tv.livetv.data.ForkDns.choice}"
-                )
                 return when (cause.responseCode) {
                     401, 403 -> "Provider refused the stream (HTTP ${cause.responseCode}): account limit, expired, or blocked"
                     404 -> "Stream not found (HTTP 404). Try another stream format in the playlist's settings"
@@ -1981,6 +1949,11 @@ class LiveTvPlaybackController @Inject constructor(
         }
     }
 
+    fun seekBy(ms: Long) {
+        val p = _player ?: return
+        p.seekTo((p.currentPosition + ms).coerceAtLeast(0))
+    }
+
     /** Captions are showing (a text track is selected and text isn't switched off). */
     fun captionsOn(): Boolean {
         val p = _player ?: return false
@@ -2319,7 +2292,7 @@ class LiveTvPlaybackController @Inject constructor(
                 val base = super.getCodecAdapterFactory()
                 if (!com.nuvio.tv.livetv.multiview.MultiviewVideoWindows.isAmlogic) return base
                 return androidx.media3.exoplayer.mediacodec.MediaCodecAdapter.Factory { configuration ->
-                    LiveH264Cadence.apply(configuration.mediaFormat)
+                    configuration.mediaFormat?.let { LiveH264Cadence.apply(it) }
                     base.createAdapter(configuration)
                 }
             }
@@ -2349,7 +2322,7 @@ class LiveTvPlaybackController @Inject constructor(
         val targetBufferBytes = bufferPolicy.targetBytes
         val loadControl = DefaultLoadControl.Builder()
             .setBufferDurationsMs(minMs, maxMs, startMs, rebufferMs)
-            .setPrioritizeTimeOverSizeThresholds(bufferPolicy.prioritizeTimeOverSize)
+            .setPrioritizeTimeOverSizeThresholds(bufferPolicy.prioritizeTime)
             // The download-ahead lives in the app's memory. The player's own cap (about 130 MB
             // for video) is more than half of what a cheap stick gives an app, which made the
             // whole app stutter as memory ran short. Capped to about 30% of the memory the app can
@@ -2516,7 +2489,7 @@ class LiveTvPlaybackController @Inject constructor(
             // HLS catch-up failed and the TS link plays: remember it for this provider.
             hlsCatchupFailedOn?.let { source ->
                 hlsCatchupFailedOn = null
-                onCatchupHlsUnsupported?.invoke(source, _state.value.catchupTitle)
+                onCatchupHlsUnsupported?.invoke(source)
             }
             // Catch-up playing: remember which kind of link this provider answers, and say how
             // long it took (Start-Up Report), once per replay.
@@ -2609,7 +2582,6 @@ class LiveTvPlaybackController @Inject constructor(
             }
             if (playbackState == Player.STATE_ENDED && _shiftStartedAt.value != null && !alwaysBuffer) {
                 com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Pause buffer: playback ended (recording stopped); back to live")
-                if (timeshift.endedByProblem) com.nuvio.tv.livetv.record.LiveTvNotice.show(context.getString(com.nuvio.tv.R.string.iptv_pause_buffer_channel_stopped))
                 goLive()
                 return
             }
@@ -2869,8 +2841,8 @@ class LiveTvPlaybackController @Inject constructor(
 
     /** A provider's HLS catch-up just failed and its TS link is being tried (playlist id). */
     @Volatile private var hlsCatchupFailedOn: String? = null
-    /** Called with the playlist id (and the show) when that provider's catch-up works as TS but not HLS. */
-    var onCatchupHlsUnsupported: ((String, String?) -> Unit)? = null
+    /** Called with the playlist id when that provider's catch-up works as TS but not HLS. */
+    var onCatchupHlsUnsupported: ((String) -> Unit)? = null
     /** Called with the playlist id when that provider's catch-up plays as HLS. */
     var onCatchupHlsWorks: ((String) -> Unit)? = null
 

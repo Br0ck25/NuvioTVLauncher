@@ -60,5 +60,4 @@
     <string name="iptv_status_sync_too_big">"Your Live TV setup is too big to save to the cloud."</string>
     <string name="iptv_status_sync_limit">"Too many saves today. Syncing continues tomorrow."</string>
     <string name="iptv_status_sync_unreachable">"Couldn\'t reach sync. Will try again."</string>
-
 </resources>

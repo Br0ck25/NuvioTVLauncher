@@ -57,11 +57,14 @@ import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.SkipPrevious
 import androidx.compose.material.icons.filled.Videocam
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -72,6 +75,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
@@ -102,7 +106,6 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import com.music.bitchord.data.YtMusicRepository
 import com.music.bitchord.data.model.Song
-import com.nuvio.tv.ui.util.formatMediaTime
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -407,7 +410,7 @@ internal fun MusicNowPlayingScreen(
                                         false
                                     }
                                 }
-                                .clickable { onOpenArtist(song) }
+                                .clickable { song?.let(onOpenArtist) }
                                 .padding(horizontal = 6.dp, vertical = 2.dp)
                         } else {
                             Modifier
@@ -594,12 +597,12 @@ internal fun MusicNowPlayingScreen(
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Text(
-                                text = formatMediaTime(state.positionMs),
+                                text = formatMusicTime(state.positionMs),
                                 color = Color.White.copy(alpha = 0.42f),
                                 fontSize = 10.sp
                             )
                             Text(
-                                text = formatMediaTime(state.durationMs),
+                                text = formatMusicTime(state.durationMs),
                                 color = Color.White.copy(alpha = 0.42f),
                                 fontSize = 10.sp
                             )
@@ -945,7 +948,7 @@ private fun NowSeekBar(
 @Composable
 private fun NowInfoPanel(song: Song?, state: MusicPlayer.State, isLiked: Boolean) {
     val duration = if (state.durationMs > 0L) {
-        formatMediaTime(state.durationMs)
+        formatMusicTime(state.durationMs)
     } else {
         song?.durationText.orEmpty()
     }

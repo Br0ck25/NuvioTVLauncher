@@ -22,6 +22,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -35,7 +40,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /*
- * The panel look for the launcher's own popups (the app menu, Change icon, the phone setup). One rounded row
+ * Launcher: the panel look for the launcher's own popups (the app menu, Change icon, the phone setup). One rounded row
  * per option: an icon, a short label and, at the right, its value in small capitals; optionally one short line under
  * the label. Settings → Launcher uses Nuvio's own settings rows instead, to match the other settings pages.
  */

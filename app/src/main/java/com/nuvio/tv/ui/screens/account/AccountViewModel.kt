@@ -26,7 +26,9 @@ import com.nuvio.tv.core.sync.WatchedItemsSyncService
 import com.nuvio.tv.core.sync.ProfileSettingsSyncService
 import com.nuvio.tv.core.sync.ProviderCredentialSyncService
 import com.nuvio.tv.data.local.LibraryPreferences
+import com.nuvio.tv.data.local.WatchedItemsPreferences
 import com.nuvio.tv.data.local.TraktAuthDataStore
+import com.nuvio.tv.data.local.WatchProgressPreferences
 import com.nuvio.tv.data.repository.AddonRepositoryImpl
 import com.nuvio.tv.data.repository.AuthDiagnosticReportRepository
 import com.nuvio.tv.data.repository.LibraryRepositoryImpl
@@ -76,7 +78,9 @@ class AccountViewModel @Inject constructor(
     private val addonRepository: AddonRepositoryImpl,
     private val watchProgressRepository: WatchProgressRepositoryImpl,
     private val libraryRepository: LibraryRepositoryImpl,
+    private val watchProgressPreferences: WatchProgressPreferences,
     private val libraryPreferences: LibraryPreferences,
+    private val watchedItemsPreferences: WatchedItemsPreferences,
     private val traktAuthDataStore: TraktAuthDataStore,
     private val postgrest: Postgrest,
     private val profileManager: ProfileManager,
@@ -135,6 +139,21 @@ class AccountViewModel @Inject constructor(
                 )
                 _uiState.update { it.copy(syncOverview = updated) }
             }
+        }
+    }
+
+    fun signUp(email: String, password: String) {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isLoading = true, error = null) }
+            authManager.signUpWithEmail(email, password).fold(
+                onSuccess = {
+                    pushLocalDataToRemote()
+                    _uiState.update { it.copy(isLoading = false) }
+                },
+                onFailure = { e ->
+                    _uiState.update { it.copy(isLoading = false, error = userFriendlyError(e)) }
+                }
+            )
         }
     }
 
@@ -359,6 +378,13 @@ class AccountViewModel @Inject constructor(
                     }
                 }
             )
+        }
+    }
+
+    fun pollQrLogin() {
+        viewModelScope.launch {
+            Log.d(TAG, "QR_LOGIN[${activeQrLoginTraceId ?: "-"}] manual poll requested")
+            pollQrLoginOnce()
         }
     }
 

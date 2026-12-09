@@ -28,8 +28,6 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import com.nuvio.tv.R
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
@@ -176,6 +174,15 @@ internal fun RowScope.ExtrasBox(panel: ExtrasPanel, weight: Float = 1f) {
     }
 }
 
+/** Panels side by side in [modifier]'s space. */
+@Composable
+internal fun ExtrasRow(panels: List<ExtrasPanel>, modifier: Modifier) {
+    if (panels.isEmpty()) return
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        panels.forEach { ExtrasBox(it) }
+    }
+}
+
 @Composable
 private fun PanelTitle(text: String) {
     LiveText(text, color = SportsLook.Dim, size = 9.sp, weight = FontWeight.Black)
@@ -268,7 +275,7 @@ private fun ChanceBar(ev: SportsEvent, x: GameExtras, awayColor: Color, homeColo
 private fun TablePanel(x: GameExtras, opens: Boolean) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         LiveText((x.tableTitle ?: "TABLE").uppercase(Locale.ROOT), color = SportsLook.Dim, size = 9.sp, weight = FontWeight.Black, modifier = Modifier.weight(1f))
-        if (opens) LiveText(stringResource(R.string.iptv_sports_full_table), color = NuvioTheme.colors.Secondary, size = 9.sp, weight = FontWeight.Black)
+        if (opens) LiveText("OK · FULL TABLE ›", color = NuvioTheme.colors.Secondary, size = 9.sp, weight = FontWeight.Black)
     }
     Spacer(Modifier.height(5.dp))
     Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp)) {
@@ -366,8 +373,8 @@ private fun ChancePanel(ev: SportsEvent, x: GameExtras, awayColor: Color, homeCo
         }
         Spacer(Modifier.height(3.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            LiveText(stringResource(R.string.iptv_sports_start_label), color = SportsLook.Dim, size = 8.sp, weight = FontWeight.Black)
-            LiveText(if (ev.state == GameState.LIVE) stringResource(R.string.iptv_sports_now_label) else stringResource(R.string.iptv_sports_end_label), color = SportsLook.Dim, size = 8.sp, weight = FontWeight.Black)
+            LiveText("START", color = SportsLook.Dim, size = 8.sp, weight = FontWeight.Black)
+            LiveText(if (ev.state == GameState.LIVE) "NOW" else "END", color = SportsLook.Dim, size = 8.sp, weight = FontWeight.Black)
         }
     } else if (home != null && away != null) {
         ChanceBar(ev, x, awayColor, homeColor)

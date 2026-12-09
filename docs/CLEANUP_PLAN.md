@@ -1,7 +1,8 @@
-# 1.2.5 clean-up plan
+# Clean-up plan
 
-The plan for cleaning up the whole app (launcher layer and the code forked from Nuvio One) on the `1.2.5`
-branch. Collaborators work from this file and tick items off as they land.
+The plan for cleaning up the whole app (launcher layer and the code it is forked from). It started on `1.2.5`
+on a Nuvio One base; since 1.3.0 the base is NuvioPlusIPTV (Step 0) and the clean-up is redone there, on
+`1.3.0-npi`. Collaborators work from this file and tick items off as they land.
 
 ## How to use this file
 
@@ -19,6 +20,7 @@ branch. Collaborators work from this file and tick items off as they land.
 | Decision | Choice |
 |---|---|
 | Relationship with Nuvio One | **Hard fork.** We stop merging Nuvio One releases. All code is ours to change. Wanted upstream fixes are copied over by hand, with their tag named in the commit message. |
+| Base (1.3.0) | **NuvioPlusIPTV 1.2.0-beta.4.3** (`UPSTREAM_BASE`), the app Nuvio One is built on. Kept from ours: the launcher and apps, the phone layout, Live TV lists, the setup screens, our Home and Settings additions and our bug fixes. Kept from Nuvio One: OneTube and Music. Dropped: Curio, AniList, WeTrakr, Nuvio One's Downloads (NuvioPlusIPTV has its own), VLC, our seek previews (NuvioPlusIPTV has its own seek thumbnails). Still a hard fork: fixes are copied by hand. |
 | Features | **Keep every feature.** This clean-up removes dead code and fixes problems. It doesn't take features out. |
 | Branch | **`1.2.5`**, with `dev`'s work merged in. The clean-up lands here, not on `dev`. |
 
@@ -32,6 +34,40 @@ branch. Collaborators work from this file and tick items off as they land.
 - The screens in the Step 3 screenshot set look and behave as before, or better where Step 6 changed them on purpose.
 
 ---
+
+## Step 0: Move to NuvioPlusIPTV (1.3.0, branch `1.3.0-npi`)
+
+The clean-up below (Steps 1 to 9) was done on the Nuvio One base. The move took NuvioPlusIPTV's files, so its
+ticks describe code that is gone or replaced; they stay as a record. The redo list at the end of this step is
+what's left to do on the new base.
+
+- [x] Every file 3-way merged: base Nuvio One 1.2.0-beta.5.2, ours `60e168e` (before the clean-up), theirs
+      NuvioPlusIPTV 1.2.0-beta.4.3. Nuvio One-only code drops out; our additions stay.
+- [x] OneTube and Music hooked back into NuvioPlusIPTV's player, navigation, Home (OneTube Continue Watching
+      row in all three layouts), side menu, Settings (OneTube section), screensaver (Music), trailers (OneTube
+      fallback) and start page.
+- [x] Our launcher Remote Buttons settings renamed `LAUNCHER_BUTTONS`: NuvioPlusIPTV has its own in-player
+      `REMOTE_BUTTONS`; both stay.
+- [x] Not brought back (Nuvio One code NuvioPlusIPTV doesn't have): OneTube caption translation, quality
+      picker, audio gain, startup buffer, live red bar, debug report and the section scale settings; Sports'
+      OneTube highlight search (Nuvio One's highlights); the phone setup's device and speed checks; cloud sync
+      of Music's Gemini key; the VPN bypass for OneTube; the settings search on the phone.
+- [x] Fixes made after `60e168e` re-applied: Back after a held press (`94d3e8a`), polling waits while another
+      app is in front (`d49648a`), Home's Sports clock waits (`5a14cbf`), failed collection save shown
+      (`8533877`), Sports press guard (`2c79e26`).
+- [x] `NUVIO_ONE_BASE` replaced by `UPSTREAM_BASE`; `CLAUDE.md`, `LAUNCHER_RULES.md`, `README.md`, `docs/INDEX.md`,
+      `scripts/gen_map.py`, the quick check and the test build workflow point at NuvioPlusIPTV.
+- [x] Both flavors compile.
+
+### Redo on the new base
+
+- [ ] Step 3: new baseline (APK size, build times, cold start).
+- [ ] Step 4: dead code. `Fork:` / `Launcher:` comment markers are back from the merge; unused imports, strings
+      and files (`MusicSidebar.kt` and `MusicSpotifyLinkPanel.kt` were already unused before the move).
+- [ ] Step 5: large files split again (`PlayerScreen.kt`, `NuvioNavHost.kt`, `MainActivity.kt`,
+      `SportsRepository.kt`, `LiveTvRepository.kt` and the rest over about 800 lines).
+- [ ] Steps 6 to 9 as written below, against the new code.
+- [ ] Unit tests: get the full run back to green (failures from before the move are listed below).
 
 ## Step 1: Bring `dev` into `1.2.5`
 
@@ -675,6 +711,7 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-09 | 0 | Move to NuvioPlusIPTV 1.2.0-beta.4.3, keeping the launcher, OneTube and Music | this commit |
 | 2026-12-09 | 5 | Large files: AddonWebPage's styles and script moved into six files | this commit |
 | 2026-12-09 | 5 | Bug: Back from full screen to a Sports game page no longer opens the side menu | 94d3e8a |
 | 2026-12-09 | 5 | Bug: holding OK on a Sports tile no longer also presses the game page's first item | 2c79e26 |

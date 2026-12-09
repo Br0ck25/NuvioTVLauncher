@@ -23,7 +23,7 @@ internal object SportsEventListings {
         }
     }
 
-    fun visibleKnown(known: List<SportsEvent>, follows: SportsFollows): List<SportsEvent> {
+    fun visibleKnown(known: List<SportsEvent>, follows: SportsFollows, now: Long): List<SportsEvent> {
         if (!hasChoices(follows)) return known
         return known.filter { allows(it, follows) }
     }
@@ -34,7 +34,7 @@ internal object SportsEventListings {
      */
     fun forPage(
         current: List<SportsEvent>, known: List<SportsEvent>, follows: SportsFollows,
-        from: Long, to: Long
+        from: Long, to: Long, now: Long
     ): List<SportsEvent> {
         if (!hasChoices(follows)) return current
         val out = current.filterTo(ArrayList()) { allows(it, follows) }

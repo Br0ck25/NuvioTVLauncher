@@ -10,10 +10,9 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.res.stringResource
-import com.nuvio.tv.R
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -35,8 +34,8 @@ internal data class PreGameTeam(val place: Int?, val form: String?, val win: Dou
     val isEmpty: Boolean get() = place == null && form.isNullOrEmpty() && win == null
 }
 
-/** Each side's numbers before the game starts, from the league table and the game's extras. */
-internal fun preGameTeams(sides: List<Side>, table: Standings?, x: GameExtras?): Map<String, PreGameTeam> =
+/** Each side's numbers before [ev] starts, from the league table and the game's extras. */
+internal fun preGameTeams(ev: SportsEvent, sides: List<Side>, table: Standings?, x: GameExtras?): Map<String, PreGameTeam> =
     sides.associate { s ->
         val row = table?.find(s.team.id)?.second
         val form = x?.form?.firstOrNull { it.teamId == s.team.id || it.team.equals(s.team.name, true) }
@@ -130,7 +129,7 @@ internal fun PreGameTimeColumn(ev: SportsEvent, sides: List<Side>, x: GameExtras
             sides.forEach { s -> if (s.team.abbr.isNotBlank()) text = text.replace(s.team.name, s.team.abbr) }
             val month = m.dateMs?.let { synchronized(monthFmt) { monthFmt.format(Date(it)) } }
             Spacer(Modifier.height(4.dp))
-            LiveText(stringResource(R.string.iptv_sports_last_met, text + (month?.let { " · $it" } ?: "")), color = SportsLook.Dim, size = 9.sp, maxLines = 1, align = TextAlign.Center)
+            LiveText("Last met " + text + (month?.let { " · $it" } ?: ""), color = SportsLook.Dim, size = 9.sp, maxLines = 1, align = TextAlign.Center)
         }
     }
 }

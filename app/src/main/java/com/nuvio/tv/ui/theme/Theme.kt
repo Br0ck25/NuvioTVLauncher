@@ -112,7 +112,7 @@ fun NuvioTheme(
         MaterialTheme(
             colorScheme = materialColorScheme,
             typography = typography,
-            content = { androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSize().mobileSemanticTap()) { content() } } // Finger taps reach TV buttons
+            content = { androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSize().mobileSemanticTap()) { content() } } // Fork: finger taps reach TV buttons
         )
     }
 }
@@ -153,6 +153,9 @@ object NuvioTheme {
     val strokes: NuvioStrokeTokens
         get() = NuvioStrokes.tokens
 
+    val elevations: NuvioElevationTokens
+        get() = NuvioElevations.tokens
+
     val effects: NuvioEffectTokens
         get() = NuvioEffects.tokens
 
@@ -169,6 +172,9 @@ object NuvioTheme {
 
     val layout: NuvioLayoutTokens
         get() = NuvioLayout.tokens
+
+    val media: NuvioMediaTokens
+        get() = NuvioMedia.tokens
 
     val components: NuvioComponentTokens
         get() = NuvioComponents.tokens

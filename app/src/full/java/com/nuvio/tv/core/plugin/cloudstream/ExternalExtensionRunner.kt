@@ -171,6 +171,10 @@ class ExternalExtensionRunner @Inject constructor(
         val links = mutableListOf<ExtractorLink>()
         val subtitles = mutableListOf<SubtitleFile>()
 
+        // Instrument loadExtractor to log each call's result
+        data class ExtractorCall(val url: String, var matched: Boolean = false, var linkCount: Int = 0, var error: String? = null)
+        val extractorCalls = mutableListOf<ExtractorCall>()
+
         val success = try {
             api.loadLinks(
                 data = data,
@@ -310,7 +314,7 @@ class ExternalExtensionRunner @Inject constructor(
         }
         diagnostics.addStep("Loaded: ${loadResponse.javaClass.simpleName}")
 
-        val data = extractData(loadResponse, season, episode)
+        val data = extractData(loadResponse, mediaType, season, episode)
         if (data == null) {
             diagnostics.addStep("No episode data for S${season}E${episode}")
             return emptyList()
@@ -392,7 +396,7 @@ class ExternalExtensionRunner @Inject constructor(
 
         if (loadResponse != null) {
             Log.d(TAG, "TmdbProvider ${api.name}: loaded ${loadResponse.javaClass.simpleName}")
-            val data = extractData(loadResponse, season, episode)
+            val data = extractData(loadResponse, mediaType, season, episode)
             if (data != null) {
                 Log.d(TAG, "TmdbProvider ${api.name}: loadLinks data=${data.take(200)}")
                 return executeTmdbLoadLinks(api, data)
@@ -415,7 +419,7 @@ class ExternalExtensionRunner @Inject constructor(
         } catch (e: Error) { null }
 
         if (fallbackResponse != null) {
-            val data = extractData(fallbackResponse, season, episode)
+            val data = extractData(fallbackResponse, mediaType, season, episode)
             if (data != null) {
                 Log.d(TAG, "TmdbProvider ${api.name}: fallback loadLinks data=${data.take(200)}")
                 return executeTmdbLoadLinks(api, data)
@@ -584,7 +588,7 @@ class ExternalExtensionRunner @Inject constructor(
         }
         Log.d(TAG, "SearchBased ${api.name}: loaded ${loadResponse.javaClass.simpleName}")
 
-        val data = extractData(loadResponse, season, episode)
+        val data = extractData(loadResponse, mediaType, season, episode)
         if (data == null) {
             Log.d(TAG, "No data extracted from ${api.name} for S${season}E${episode}")
             return emptyList()
@@ -738,6 +742,7 @@ class ExternalExtensionRunner @Inject constructor(
 
     private fun extractData(
         response: LoadResponse,
+        mediaType: String,
         season: Int?,
         episode: Int?
     ): String? = when (response) {

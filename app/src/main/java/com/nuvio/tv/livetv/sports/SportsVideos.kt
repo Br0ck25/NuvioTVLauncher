@@ -35,9 +35,7 @@ import java.util.concurrent.TimeUnit
 internal class SportsVideos(
     /** Reads one of our own data files (TheSportsDB's highlights list). */
     private val dataGet: (String) -> String,
-    private val youTube: InAppYouTubeExtractor,
-    /** OneTube's search: the videos for a query. */
-    private val oneTube: (String) -> List<OneTubeHit> = { emptyList() },
+    private val youTube: InAppYouTubeExtractor
 ) {
     enum class Kind(val label: String) {
         REPLAY("Replay"), CONDENSED("Condensed game"), RECAP("Recap"), HIGHLIGHTS("Highlights"), PLAY("Play")
@@ -84,10 +82,7 @@ internal class SportsVideos(
             val league = nhl.await() + mlb.await()
             // NHL lists every goal and so does ESPN: one set of them is plenty.
             val espnKept = if (league.any { it.kind == Kind.PLAY }) espn.filter { it.kind != Kind.PLAY } else espn
-            val shared = yt.await()
-            // Nothing official or from the shared list has this game's highlights: ask OneTube for them.
-            val onetube = if ((league + espnKept + shared).none { it.kind == Kind.HIGHLIGHTS }) safe { oneTubeFor(ev) } else emptyList()
-            val all = league + espnKept + shared + onetube
+            val all = league + espnKept + yt.await()
             all.distinctBy { it.url }
                 .sortedWith(compareBy<Video> { it.kind.ordinal }.thenBy { FROM_ORDER.indexOf(it.from).let { i -> if (i < 0) 99 else i } })
                 .let { list ->
@@ -104,24 +99,6 @@ internal class SportsVideos(
         throw e
     } catch (_: Throwable) {
         emptyList()
-    }
-
-    // ------------------------------------------------------------------ OneTube search
-
-    /** The game's highlights from OneTube's search: "<away> vs <home> highlights", kept to the ones that name this game. */
-    private fun oneTubeFor(ev: SportsEvent): List<Video> {
-        if (!AppFeaturePolicy.inAppTrailerPlaybackEnabled) return emptyList()
-        val away = ev.away?.team
-        val home = ev.home?.team
-        val query = if (away != null && home != null) "${away.name} vs ${home.name} highlights" else "${ev.title} highlights"
-        val m = YtMatch.of(ev, SportsCatalog.league(ev.leagueId)?.sport)
-        return oneTube(query)
-            .filter { m.nameFits(it.title) }
-            .take(3)
-            .map { hit ->
-                val kind = if (YtMatch.isWhole(hit.title)) Kind.REPLAY else Kind.HIGHLIGHTS
-                Video("yt:${hit.id}", hit.title, kind, "OneTube", hit.seconds, "https://www.youtube.com/watch?v=${hit.id}")
-            }
     }
 
     // ------------------------------------------------------------------ NHL

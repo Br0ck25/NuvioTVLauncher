@@ -1,12 +1,15 @@
 package com.nuvio.tv.music.spotifyweb
 
+import java.net.URLEncoder
 import android.util.Base64
+import java.security.MessageDigest
 import javax.crypto.Mac
 import javax.crypto.spec.SecretKeySpec
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -17,6 +20,7 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.intOrNull
+import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.longOrNull
@@ -401,6 +405,7 @@ internal class SpotifyWebClient private constructor(
     }
 
     private fun JsonObject?.obj(key: String): JsonObject? = this?.get(key) as? JsonObject
+    private fun JsonObject?.objOrNull(): JsonObject? = this
     private fun JsonObject?.array(key: String): List<JsonObject>? =
         (this?.get(key) as? JsonArray)?.mapNotNull { it as? JsonObject }
     private fun JsonObject?.string(key: String): String? =
@@ -421,6 +426,7 @@ internal class SpotifyWebClient private constructor(
         )
         private const val PageSize = 343
         private const val LibraryPage = 50
+        private const val Cdn = "https://open.spotifycdn.com/cdn/build/web-player/"
         private val Operations = listOf("fetchPlaylist", "fetchLibraryTracks", "libraryV3", "profileAttributes")
 
         suspend fun connect(

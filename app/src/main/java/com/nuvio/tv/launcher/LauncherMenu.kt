@@ -34,7 +34,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /*
- * Pinned apps and the app playing in the background, in the side menu. Kept in launcher files so Nuvio One's
+ * Launcher: pinned apps and the app playing in the background, in the side menu. Kept in launcher files so Nuvio One's
  * files only hold short hooks into it.
  */
 

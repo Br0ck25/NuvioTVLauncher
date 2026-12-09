@@ -1,8 +1,8 @@
 package com.nuvio.tv.core.player
 
 import com.nuvio.tv.core.debrid.DirectDebridStreamFilter
+import com.nuvio.tv.domain.model.DebridStreamEncode
 import com.nuvio.tv.domain.model.DebridStreamPreferences
-import com.nuvio.tv.domain.model.DebridStreamResolution
 import com.nuvio.tv.domain.model.DebridStreamVisualTag
 import com.nuvio.tv.domain.model.Stream
 
@@ -11,9 +11,9 @@ import com.nuvio.tv.domain.model.Stream
  *
  * Kept: links that pass the "Never" rules and the "Only" rules; if none do, those that pass "Never";
  * if none do, all of them (a pick is always possible). Then, best first:
- * playable on this box ??? not a low-quality group (when set to push down) ??? resolution ??? source
- * (Remux, BluRay, WEB???) ??? trusted release group ??? HDR / Dolby Vision ??? audio ??? channels ??? codec ???
- * bigger file ??? MKV. Ties keep the incoming (source) order.
+ * playable on this box → not a low-quality group (when set to push down) → resolution → source
+ * (Remux, BluRay, WEB…) → trusted release group → HDR / Dolby Vision → audio → channels → codec →
+ * bigger file → MKV. Ties keep the incoming (source) order.
  */
 object StreamQualityRank {
 
@@ -48,17 +48,13 @@ object StreamQualityRank {
         val kept = passOnly.ifEmpty { passNever }.ifEmpty { streams.indices.toList() }.toHashSet()
         val sinks = IntArray(streams.size) { i ->
             var s = 0
-            if (!dolbyVisionOkHere(facts[i])) s += 2
-            // Above what this box decodes (4K on a 1080p-only box): kept in the list, but always after the links it can play.
-            if (facts[i].resolution == DebridStreamResolution.P2160 && !PlaybackDeviceSupport.decodes4k) s += 4
+            if (!playableHere(facts[i])) s += 2
             if (lowQuality == LowQualityGroups.PUSH_DOWN && lq[i]) s += 1
             s
         }
-        val scores = DoubleArray(streams.size) { DeviceMatchScore.score(streams[it], facts[it]) }
         val mkv = IntArray(streams.size) { if (isMkv(streams[it])) 1 else 0 }
         val sorted = streams.indices.sortedWith(
             compareBy<Int> { sinks[it] }
-                .thenByDescending { scores[it] }
                 .thenBy { facts[it].resolutionRank }
                 .thenBy { facts[it].qualityRank }
                 .thenBy { facts[it].groupRank }
@@ -72,9 +68,11 @@ object StreamQualityRank {
         return Order(sorted, streams.indices.filterTo(HashSet()) { it !in kept })
     }
 
-    /** A Dolby Vision-only link on a screen without Dolby Vision goes to the bottom; the rest is scored by [DeviceMatchScore]. */
-    private fun dolbyVisionOkHere(facts: DirectDebridStreamFilter.StreamFacts): Boolean =
-        DebridStreamVisualTag.DV_ONLY !in facts.visualTags || PlaybackDeviceSupport.dolbyVisionScreen
+    private fun playableHere(facts: DirectDebridStreamFilter.StreamFacts): Boolean {
+        if (facts.encode == DebridStreamEncode.AV1 && !PlaybackDeviceSupport.hardwareAv1) return false
+        if (DebridStreamVisualTag.DV_ONLY in facts.visualTags && !PlaybackDeviceSupport.dolbyVisionScreen) return false
+        return true
+    }
 
     private fun isMkv(stream: Stream): Boolean {
         val text = listOfNotNull(stream.behaviorHints?.filename, stream.url, stream.name, stream.title).joinToString(" ")

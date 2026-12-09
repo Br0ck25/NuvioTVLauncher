@@ -4,14 +4,14 @@
 
 # Nuvio TV Launcher
 
-**A real Android TV home screen built on [Nuvio One](https://github.com/zoga2o3-ops/Nuvio-One): your apps, your Live TV guide, Sports, Calendar, recordings, YouTube (OneTube) and Music, all in one launcher for Google TV, Android TV and Fire TV. Sign in with your Nuvio account and your setup follows you.**
+**A real Android TV home screen built on [Nuvio + IPTV](https://github.com/homelessbrian/NuvioPlusIPTV): your apps, your Live TV guide, Sports, Calendar, recordings, YouTube (OneTube) and Music, all in one launcher for Google TV, Android TV and Fire TV. Sign in with your Nuvio account and your setup follows you.**
 
 [![Latest release](https://img.shields.io/github/v/release/Br0ck25/NuvioTVLauncher?label=latest%20release&style=for-the-badge)](https://github.com/Br0ck25/NuvioTVLauncher/releases/latest)
 [![Latest beta](https://img.shields.io/github/v/release/Br0ck25/NuvioTVLauncher?include_prereleases&label=latest%20beta&style=for-the-badge&color=orange)](https://github.com/Br0ck25/NuvioTVLauncher/releases)
 [![Downloads](https://img.shields.io/github/downloads/Br0ck25/NuvioTVLauncher/total?style=for-the-badge)](https://github.com/Br0ck25/NuvioTVLauncher/releases)
 [![License](https://img.shields.io/badge/license-GPL--3.0-blue?style=for-the-badge)](LICENSE)
 [![Support on Ko-fi](https://img.shields.io/badge/support-Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/nuviotvlauncher)
-[![Based on Nuvio One](https://img.shields.io/badge/based%20on-Nuvio%20One-8A2BE2?style=for-the-badge)](https://github.com/zoga2o3-ops/Nuvio-One)
+[![Based on Nuvio + IPTV](https://img.shields.io/badge/based%20on-Nuvio%20%2B%20IPTV-8A2BE2?style=for-the-badge)](https://github.com/homelessbrian/NuvioPlusIPTV)
 
 [Download](#installation) · [Setup](#getting-started) · [Home screen](#use-it-as-your-home-screen) · [Live TV](#live-tv-features) · [Sports](#sports-hub) · [Calendar](#calendar) · [OneTube](#onetube-youtube-built-in) · [Music](#music) · [Sync](#your-setup-everywhere) · [Remote controls](CONTROLS.md) · [FAQ](#faq) · [Report a bug](#reporting-bugs-and-requesting-features) · [Support](#support-the-project)
 
@@ -23,7 +23,7 @@
 
 ## Built on Nuvio One
 
-Nuvio TV Launcher is a fork of **[Nuvio One](https://github.com/zoga2o3-ops/Nuvio-One)** by zoga2o3, which is itself built on [Nuvio](https://github.com/NuvioMedia/NuvioTV) and [NuvioPlusIPTV](https://github.com/homelessbrian/NuvioPlusIPTV). From Nuvio One this app gets **OneTube** (YouTube built in), **Music**, the Live TV guide, Sports hub, recordings and On Demand, and Nuvio One's sync and sports data services. On top of that it adds the launcher: it can be your TV's Home screen, with a phone-driven setup, an Apps row and page, remote button mapping and more.
+Nuvio TV Launcher is a fork of **[Nuvio + IPTV](https://github.com/homelessbrian/NuvioPlusIPTV)** by homelessbrian, which is itself built on [Nuvio](https://github.com/NuvioMedia/NuvioTV). From Nuvio + IPTV this app gets the Live TV guide, Sports hub, Calendar, recordings, On Demand and sync. **OneTube** (YouTube built in) and **Music** come from [Nuvio One](https://github.com/zoga2o3-ops/Nuvio-One) by zoga2o3. On top of that it adds the launcher: it can be your TV's Home screen, with a phone-driven setup, an Apps row and page, remote button mapping and more.
 
 ---
 
@@ -635,9 +635,9 @@ Your Live TV setup, in a private app folder in your own Google Drive that only t
 
 ## Credits
 
-- **[Nuvio One](https://github.com/zoga2o3-ops/Nuvio-One)** by zoga2o3: the app this launcher is a fork of. OneTube, Music, the Live TV guide, Sports hub, recordings and On Demand integration, and the sync and sports data services this app uses all come from Nuvio One. A big thank you: without it there is no launcher.
-- **[Nuvio](https://github.com/NuvioMedia/NuvioTV)** by the NuvioMedia team, which Nuvio One and this app are built on.
-- **[Nuvio + IPTV](https://github.com/homelessbrian/NuvioPlusIPTV)** by [homelessbrian](https://github.com/homelessbrian): the Live TV guide, Sports hub, Calendar, recordings, On Demand and sync that Nuvio One is built on.
+- **[Nuvio + IPTV](https://github.com/homelessbrian/NuvioPlusIPTV)** by [homelessbrian](https://github.com/homelessbrian): the app this launcher is a fork of (since 1.3.0). The Live TV guide, Sports hub, Calendar, recordings, On Demand and sync all come from it.
+- **[Nuvio One](https://github.com/zoga2o3-ops/Nuvio-One)** by zoga2o3: the launcher's base until 1.2.5, and where OneTube and Music come from. A big thank you: without it there is no launcher.
+- **[Nuvio](https://github.com/NuvioMedia/NuvioTV)** by the NuvioMedia team, which Nuvio + IPTV and this app are built on.
 - **[ghbarker](https://github.com/ghbarker)**: made the original [phone port](https://github.com/ghbarker/NuvioMobile-IPTV) that the phone app is built on, and the built-in VPN in Nuvio + IPTV.
 - **[SmartTube](https://github.com/yuliskov/SmartTube) / [MediaServiceCore](https://github.com/yuliskov/MediaServiceCore)** by Yurii Liskov (MIT licence): the YouTube engine. **[BitChord](https://github.com/kushagrasinghx/BitChord)** by Kushagra Singh (GPL-3.0): the YouTube Music catalogue client and the Music section's design. **[SponsorBlock](https://sponsor.ajay.app)** and **[DeArrow](https://dearrow.ajay.app)** by Ajay Ramachandran and their communities (CC BY-NC-SA 4.0).
 - The launcher itself (Home screen, Apps, the phone-driven setup) takes its approach from [FLauncher](https://gitlab.com/flauncher/flauncher) and [ArcLauncher](https://github.com/meddouribadis/arclauncher).
@@ -658,9 +658,7 @@ Releases are built by the **Release** workflow (Actions tab → Release → Run 
 
 It needs these repository secrets: `NUVIO_RELEASE_KEYSTORE_BASE64`, `NUVIO_RELEASE_KEY_ALIAS`, `NUVIO_RELEASE_KEY_PASSWORD`, `NUVIO_RELEASE_STORE_PASSWORD` (or the `LAUNCHER_*` equivalents), and `TMDB_API_KEY` for artwork and logos, plus `NUVIO_BACKEND_URL` / `NUVIO_BACKEND_KEY` for the Nuvio account. Without `TMDB_API_KEY` the app shows titles as plain text instead of logos.
 
-**Branches.** `dev` is the release branch: it holds what is shipped, and stable releases are built from it (run the Release workflow on `dev` with **Pre-release** off and a plain version like `1.2.5`). A change is made on its own branch, and a beta is built from that branch (tick **Pre-release**, version like `1.2.5-beta.1`). When a beta has been tested, merge the branch into `dev`. `main` is only a mirror of Nuvio One's `main`; nothing is built from it. The workflow refuses a stable build from any branch but `dev`, a beta from `main`, and a version whose suffix doesn't match.
-
-The **Sync upstream** workflow tries merging [Nuvio One](https://github.com/zoga2o3-ops/Nuvio-One)'s release branch (`hotfix/17.2.1` at the moment; set the repository variable `NUVIOONE_SYNC_BRANCH` when they release from another branch) into this repo every 6 hours and pushes a clean merge to `sync/nuvioone` for review.
+**Branches.** `dev` is the release branch: it holds what is shipped, and stable releases are built from it (run the Release workflow on `dev` with **Pre-release** off and a plain version like `1.2.5`). A change is made on its own branch, and a beta is built from that branch (tick **Pre-release**, version like `1.2.5-beta.1`). When a beta has been tested, merge the branch into `dev`. Nothing is built from `main`. The workflow refuses a stable build from any branch but `dev`, a beta from `main`, and a version whose suffix doesn't match.
 
 ## Legal
 

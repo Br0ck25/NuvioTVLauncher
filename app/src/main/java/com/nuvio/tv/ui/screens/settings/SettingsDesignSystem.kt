@@ -39,6 +39,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -92,6 +93,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.SettingsUiStyle
 import com.nuvio.tv.ui.components.FocusMarqueeText
+import com.nuvio.tv.ui.components.BrandWordmark
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
@@ -176,7 +178,7 @@ internal fun settingsRowColors(): CardColors = if (isFlatSettingsStyle()) {
 internal fun settingsRowBorder(
     contentAlpha: Float = 1f,
     shape: RoundedCornerShape = settingsRowShape()
-): CardBorder = if (isFlatSettingsStyle() || com.nuvio.tv.mobile.rememberIsMobileView()) { // No focus ring on a phone
+): CardBorder = if (isFlatSettingsStyle() || com.nuvio.tv.mobile.rememberIsMobileView()) { // Fork: no focus ring on a phone
     CardDefaults.border(border = Border.None, focusedBorder = Border.None)
 } else {
     CardDefaults.border(
@@ -219,6 +221,8 @@ internal data class SettingsPickerOption<T>(
 
 @Composable
 internal fun SettingsStandaloneScaffold(
+    title: String,
+    subtitle: String,
     classicContainer: Boolean = true,
     content: @Composable ColumnScope.() -> Unit
 ) {
@@ -243,12 +247,98 @@ internal fun SettingsStandaloneScaffold(
 }
 
 @Composable
+internal fun SettingsBrandPanel(
+    title: String,
+    subtitle: String,
+    modifier: Modifier = Modifier,
+    showBuiltInHeader: Boolean = true
+) {
+    val titleColor = if (showBuiltInHeader) NuvioTheme.colors.TextPrimary else Color.Transparent
+    val subtitleColor = if (showBuiltInHeader) NuvioTheme.colors.TextSecondary else Color.Transparent
+
+    Column(
+        modifier = modifier
+            .clip(RoundedCornerShape(SettingsContainerRadius))
+            .background(NuvioTheme.colors.BackgroundElevated)
+            .border(
+                width = NuvioTheme.spacing.hairline,
+                color = NuvioTheme.colors.Border,
+                shape = RoundedCornerShape(SettingsContainerRadius)
+            )
+            .padding(26.dp),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.Start
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                modifier = Modifier
+                    .size(44.dp)
+                    .clip(CircleShape)
+                    .background(NuvioTheme.colors.BackgroundCard),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Settings,
+                    contentDescription = null,
+                    tint = titleColor
+                )
+            }
+            Spacer(modifier = Modifier.width(NuvioTheme.spacing.md))
+            Text(
+                text = stringResource(R.string.nav_settings),
+                style = MaterialTheme.typography.titleLarge,
+                color = titleColor
+            )
+        }
+
+        Spacer(modifier = Modifier.height(26.dp))
+
+        BrandWordmark(
+            contentDescription = stringResource(R.string.cd_nuvio_logo),
+            modifier = Modifier
+                .fillMaxWidth(0.9f)
+                .height(72.dp),
+            contentScale = ContentScale.Fit
+        )
+
+        Spacer(modifier = Modifier.height(14.dp))
+
+        Text(
+            text = title,
+            style = MaterialTheme.typography.headlineMedium,
+            color = titleColor,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis
+        )
+
+        Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
+
+        Text(
+            text = subtitle,
+            style = MaterialTheme.typography.bodyMedium,
+            color = subtitleColor,
+            maxLines = 4,
+            overflow = TextOverflow.Ellipsis
+        )
+
+        Spacer(modifier = Modifier.weight(1f))
+
+        Text(
+            text = stringResource(R.string.settings_rounded_ui),
+            style = MaterialTheme.typography.labelMedium,
+            letterSpacing = 1.2.sp,
+            color = subtitleColor
+        )
+    }
+}
+
+@Composable
 internal fun SettingsWorkspaceSurface(
     modifier: Modifier = Modifier,
     classicContainer: Boolean = true,
     content: @Composable BoxScope.() -> Unit
 ) {
-    if (isFlatSettingsStyle() || !classicContainer || com.nuvio.tv.mobile.rememberIsMobileView()) { // No framed container on the phone
+    if (isFlatSettingsStyle() || !classicContainer || com.nuvio.tv.mobile.rememberIsMobileView()) { // Fork: no framed container on the phone
         Box(
             modifier = modifier.padding(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.sm),
             content = content
@@ -669,7 +759,6 @@ internal fun SettingsToggleRow(
         },
         modifier = modifier.mobileTap(onClick = { if (enabled) onToggle() })
             .fillMaxWidth()
-            .heightIn(min = 62.dp)
             .focusProperties { canFocus = enabled }
             .semantics {
                 if (!enabled) disabled()
@@ -689,8 +778,11 @@ internal fun SettingsToggleRow(
         scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f)
     ) {
         Row(
+            // The minimum height on the row itself (as on action rows), so a title with no line
+            // under it sits in the middle instead of at the top of a taller card.
             modifier = Modifier
                 .fillMaxWidth()
+                .heightIn(min = 62.dp)
                 .padding(horizontal = 18.dp, vertical = NuvioTheme.spacing.md),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
@@ -701,7 +793,7 @@ internal fun SettingsToggleRow(
                         text = title,
                         style = MaterialTheme.typography.bodyLarge,
                         color = NuvioTheme.colors.TextPrimary.copy(alpha = contentAlpha),
-                        maxLines = if (com.nuvio.tv.mobile.rememberIsMobileView()) 2 else 1, // Long titles wrap on a phone
+                        maxLines = if (com.nuvio.tv.mobile.rememberIsMobileView()) 2 else 1, // Fork: long titles wrap on a phone
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false)
                     )
@@ -750,9 +842,7 @@ internal fun SettingsActionRow(
     leadingIcon: ImageVector? = null,
     @RawRes leadingRawIconRes: Int? = null,
     leadingArtworkSize: Dp = NuvioTheme.spacing.xl,
-    valueColor: Color = NuvioTheme.colors.TextSecondary,
-    /** A logo kept as a normal drawable (a PNG or vector), for artwork that is not an SVG. */
-    @androidx.annotation.DrawableRes leadingDrawableRes: Int? = null
+    valueColor: Color = NuvioTheme.colors.TextSecondary
 ) {
     val contentAlpha = if (enabled) 1f else 0.4f
     var isFocused by remember { mutableStateOf(false) }
@@ -786,17 +876,7 @@ internal fun SettingsActionRow(
                 .padding(horizontal = 18.dp, vertical = NuvioTheme.spacing.md),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            if (leadingDrawableRes != null) {
-                Image(
-                    painter = androidx.compose.ui.res.painterResource(leadingDrawableRes),
-                    contentDescription = null,
-                    modifier = Modifier
-                        .size(leadingArtworkSize)
-                        .alpha(contentAlpha),
-                    contentScale = ContentScale.Fit
-                )
-                Spacer(modifier = Modifier.width(NuvioTheme.spacing.lg))
-            } else if (leadingRawIconRes != null) {
+            if (leadingRawIconRes != null) {
                 Image(
                     painter = rememberRawSvgPainter(leadingRawIconRes, leadingArtworkSize),
                     contentDescription = null,
@@ -816,7 +896,7 @@ internal fun SettingsActionRow(
                         text = title,
                         style = MaterialTheme.typography.bodyLarge,
                         color = NuvioTheme.colors.TextPrimary.copy(alpha = contentAlpha),
-                        maxLines = if (com.nuvio.tv.mobile.rememberIsMobileView()) 2 else 1, // Long titles wrap on a phone
+                        maxLines = if (com.nuvio.tv.mobile.rememberIsMobileView()) 2 else 1, // Fork: long titles wrap on a phone
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false)
                     )
@@ -980,8 +1060,7 @@ internal fun <T> SettingsMultiChoiceDialog(
     subtitle: String? = null,
     width: Dp = 520.dp,
     maxHeight: Dp = 420.dp,
-    maxSelections: Int? = null,
-    showSelectAll: Boolean = false
+    maxSelections: Int? = null
 ) {
     val focusRequester = remember { FocusRequester() }
     val selected = remember(selectedValues) { mutableStateListOf<T>().also { it.addAll(selectedValues) } }
@@ -1080,15 +1159,6 @@ internal fun <T> SettingsMultiChoiceDialog(
                 }
             }
             SettingsDialogActionRow {
-                if (showSelectAll) {
-                    SettingsDialogActionButton(
-                        text = stringResource(R.string.action_select_all),
-                        onClick = {
-                            selected.clear()
-                            selected.addAll(options.map { it.value })
-                        }
-                    )
-                }
                 SettingsDialogActionButton(
                     text = stringResource(R.string.action_clear),
                     onClick = { selected.clear() }

@@ -1,27 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_guide_bell_on">"Уведомления включены"</string>
-    <string name="iptv_guide_deselect_all">"Снять выделение"</string>
-    <string name="iptv_guide_today">"Сегодня"</string>
-    <string name="iptv_guide_tomorrow">"Завтра"</string>
-    <string name="iptv_guide_yesterday">"Вчера"</string>
-    <string name="iptv_guide_recordings">"Записи"</string>
-    <string name="iptv_guide_channel">"Канал"</string>
-    <string name="iptv_guide_description">"Описание"</string>
-    <string name="iptv_guide_record">"Записать"</string>
-    <string name="iptv_guide_loading">"Загрузка…"</string>
-    <string name="iptv_vod_save_title">"Сохранить изменения?"</string>
-    <string name="iptv_vod_movies">"Фильмы"</string>
-    <string name="iptv_vod_dont_save">"Не сохранять"</string>
-    <string name="iptv_vod_manage_groups">"Управление группами VOD"</string>
-    <string name="iptv_vod_default">"По умолчанию"</string>
-    <string name="iptv_vod_series">"Сериалы"</string>
-    <string name="iptv_vod_reset_default">"Сбросить настройки"</string>
-    <string name="iptv_vod_manage_help">"Показывать, скрывать, сортировать, переименовывать и изменять порядок групп на этой странице."</string>
-    <string name="iptv_vod_save_body">"Вы изменили некоторые группы. Сохранить их перед выходом?"</string>
-    <string name="iptv_vod_rename_group">"Переименовать группу"</string>
-    <string name="iptv_vod_sort_group">"Сортировать %1$s"</string>
-    <string name="iptv_vod_default_sort">"По умолчанию (%1$s)"</string>
     <string name="iptv_guide_add_favorite_group">"Добавить в избранные группы"</string>
     <string name="iptv_guide_remove_favorite_group">"Убрать из избранных групп"</string>
+    <string name="iptv_guide_no_description">"Описание недоступно."</string>
 </resources>

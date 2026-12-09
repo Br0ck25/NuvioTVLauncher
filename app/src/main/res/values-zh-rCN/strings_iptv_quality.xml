@@ -9,7 +9,9 @@
     <string name="stream_sort_sources">"来源排序"</string>
     <string name="stream_sort_sources_sub">"来源列表的顺序。"</string>
     <string name="stream_sort_source_order">"来源顺序"</string>
+    <string name="stream_sort_source_order_desc">"按各来源发送的顺序。"</string>
     <string name="stream_sort_best_first">"最佳画质优先"</string>
+    <string name="stream_sort_best_first_desc">"按你的画质规则排列。被规则排除的链接不会列出。"</string>
     <string name="quality_low_groups_title">"低质量发布组"</string>
     <string name="quality_low_groups_subtitle">"以劣质或虚假发布闻名的组（TRaSH Guides 列表）。"</string>
     <string name="quality_low_groups_push_down">"移到底部"</string>

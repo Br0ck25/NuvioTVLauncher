@@ -6,28 +6,6 @@ import com.nuvio.tv.livetv.data.CatchupUrlBuilder
 import com.nuvio.tv.livetv.data.LiveTvPreferences
 import com.nuvio.tv.livetv.data.LiveTvRepository
 import com.nuvio.tv.livetv.data.LiveTvStatus
-import com.nuvio.tv.livetv.data.applyEpgChanges
-import com.nuvio.tv.livetv.data.ensureCatchupRange
-import com.nuvio.tv.livetv.data.ensureChannelSchedule
-import com.nuvio.tv.livetv.data.ensureEpgDetails
-import com.nuvio.tv.livetv.data.ensureFullRange
-import com.nuvio.tv.livetv.data.ensureRange
-import com.nuvio.tv.livetv.data.ensureSchedulePreview
-import com.nuvio.tv.livetv.data.guideShiftMs
-import com.nuvio.tv.livetv.data.learnServerZone
-import com.nuvio.tv.livetv.data.loadChannelsNow
-import com.nuvio.tv.livetv.data.loadXtreamArchive
-import com.nuvio.tv.livetv.data.programDetails
-import com.nuvio.tv.livetv.data.recheckServerZone
-import com.nuvio.tv.livetv.data.releaseCatchupViewport
-import com.nuvio.tv.livetv.data.releaseScheduleViewport
-import com.nuvio.tv.livetv.data.rematchEpg
-import com.nuvio.tv.livetv.data.rememberPriority
-import com.nuvio.tv.livetv.data.renamePlaylist
-import com.nuvio.tv.livetv.data.searchAirings
-import com.nuvio.tv.livetv.data.searchListings
-import com.nuvio.tv.livetv.data.setGuideNameMatch
-import com.nuvio.tv.livetv.data.updatePlaylistNow
 import com.nuvio.tv.livetv.model.ChannelGroup
 import com.nuvio.tv.livetv.model.ChannelSort
 import com.nuvio.tv.livetv.model.EpgProgram
@@ -89,8 +67,6 @@ class LiveTvSession @Inject constructor(repository: LiveTvRepository, prefs: Liv
     /** Overlay mode off: Left in full screen returns to the guide with the groups open. */
     var openGroupsOnReturn = false
     val collapsedPlaylists = MutableStateFlow<Set<String>>(emptySet())
-    /** The playlist picked in the playlist column; null = All playlists. */
-    val selectedPlaylistId = MutableStateFlow<String?>(null)
     /** The saved folded playlists have been loaded into [collapsedPlaylists]. */
     var collapsedLoaded = false
     /** Sleep timer: when playback stops (null = off). Kept while the app is open. */
@@ -260,8 +236,8 @@ class LiveTvViewModel @Inject constructor(
     }
 
     private val hasSources: StateFlow<Boolean> =
-        combine(prefs.playlists, prefs.addonChannelSources, com.nuvio.tv.livetv.lists.ListChannels.liveChannelsFlow) { playlists, addons, lists ->
-            playlists.isNotEmpty() || addons.any { it.enabled } || lists.isNotEmpty()
+        combine(prefs.playlists, com.nuvio.tv.livetv.lists.ListChannels.liveChannelsFlow) { playlists, lists ->
+            playlists.isNotEmpty() || lists.isNotEmpty()
         }.stateIn(viewModelScope, SharingStarted.Eagerly, true)
 
     /**
@@ -728,10 +704,8 @@ class LiveTvViewModel @Inject constructor(
      */
     fun playRecording(recordingId: String, fromStart: Boolean, poster: String? = null): Boolean {
         val rec = recorder.recordings.value.firstOrNull { it.id == recordingId } ?: return false
-        val file = recorder.mediaFile(rec)
-        // A recording on a share keeps nothing here: its media is read from the share, so only a
-        // local recording can be checked for the file.
-        if (!rec.smb && !file.isFile) return false
+        val file = recorder.playlistFile(rec)
+        if (!file.isFile) return false
         val ctx = recorder.appContext
         val cid = com.nuvio.tv.livetv.record.RecordingResume.contentIdFor(rec.id)
         val resume = if (fromStart) 0L else com.nuvio.tv.livetv.record.RecordingResume.load(ctx, cid)?.first ?: 0L
@@ -752,7 +726,7 @@ class LiveTvViewModel @Inject constructor(
         _catchup.value = CatchupSession(channel, program, 0L, recordingId = rec.id, recordingPoster = poster)
         _recordingEnded.value = null
         recordingSavedAt = 0L
-        playback.playSavedRecording(channel, file, rec.title, rec.id, resume, if (rec.smb) recorder.playUrl(rec) else null)
+        playback.playSavedRecording(channel, file, rec.title, rec.id, resume)
         return true
     }
 
@@ -784,7 +758,7 @@ class LiveTvViewModel @Inject constructor(
         val i = show.episodes.indexOfFirst { it.id == recordingId }
         val next = show.episodes.getOrNull(i + 1) ?: return null
         if (!recorder.playlistFile(next).isFile) return null
-        return RecordingUpNext(next.id, next.title, com.nuvio.tv.livetv.record.episodeLabel(recorder.appContext, next))
+        return RecordingUpNext(next.id, next.title, com.nuvio.tv.livetv.record.episodeLabel(next))
     }
 
     /** Plays the episode offered at the end. False if it can't be played. */
@@ -871,7 +845,8 @@ class LiveTvViewModel @Inject constructor(
         val windowStop = maxOf(program.stopMs, minOf(now - 30_000, program.stopMs + CONTINUE_MS))
         val url = CatchupUrlBuilder.build(
             channel.url, catchup, start - shift, windowStop - shift, now,
-            preferHls = catchupPrefersHls(channel.sourceId, now),
+            preferHls = settings.value.catchupPreferHls &&
+                now - (playlistNoHls.value[channel.sourceId] ?: 0L) > HLS_RETRY_MS,
             serverTimezone = zone
         ) ?: return false
         if (zone.isNullOrBlank()) warnZoneUnknown(channel.sourceId, url)
@@ -891,11 +866,7 @@ class LiveTvViewModel @Inject constructor(
                 showMinutes = (program.stopMs - from) / 60_000,
                 airedMinutes = if (now < program.stopMs) (now - from) / 60_000 else null
             ),
-            // A remembered plain TS link never goes ahead of HLS when HLS is wanted: that kept
-            // providers on (often much slower) TS for good after one failed HLS replay.
-            catchupForms[channel.sourceId]?.takeUnless {
-                it.startsWith("ts") && url.substringBefore('?').endsWith(".m3u8", ignoreCase = true)
-            }
+            catchupForms[channel.sourceId]
         )
         playback.play(
             channel, overrideUrl = links.first(), catchupTitle = program.title,
@@ -929,21 +900,6 @@ class LiveTvViewModel @Inject constructor(
 
     /** Playlist id -> the kind of catch-up link that last worked there (this session only, shared by every screen). */
     private val catchupForms: java.util.concurrent.ConcurrentHashMap<String, String> get() = hooks.catchupForms
-
-    /**
-     * Whether catch-up on this playlist asks for HLS first: its picked catch-up format, else (Automatic)
-     * the "Prefer HLS" setting unless HLS failed there in the last day.
-     */
-    private fun catchupPrefersHls(sourceId: String?, now: Long): Boolean = when (playlistCatchupFormat.value[sourceId]) {
-        "hls" -> true
-        "ts" -> false
-        else -> settings.value.catchupPreferHls && now - (playlistNoHls.value[sourceId] ?: 0L) > HLS_RETRY_MS
-    }
-
-    /** Playlist id -> the catch-up format picked in its settings ("" = Automatic). */
-    private val playlistCatchupFormat: StateFlow<Map<String, String>> = prefs.playlists
-        .map { l -> l.associate { it.id to it.catchupFormat } }
-        .stateIn(viewModelScope, SharingStarted.Eagerly, emptyMap())
 
     /** Playlist id -> when HLS catch-up last failed there (see [PlaylistSource.catchupNoHlsSince]). */
     private val playlistNoHls: StateFlow<Map<String, Long>> = prefs.playlists
@@ -1037,7 +993,7 @@ class LiveTvViewModel @Inject constructor(
         }
         val rec = recorder.activeFor(channel.key) ?: return false
         if (playback.playingChannel?.key != channel.key) preview(channel)
-        playback.playFromRecording(recorder.mediaFile(rec), fromStart = true, url = if (rec.smb) recorder.playUrl(rec) else null)
+        playback.playFromRecording(recorder.playlistFile(rec), fromStart = true)
         return true
     }
 
@@ -1317,6 +1273,11 @@ class LiveTvViewModel @Inject constructor(
 
     /** Re-downloads every guide and rebuilds the assignable channel lists. */
     fun fullEpgScan() = repository.refreshEpgOnly()
+
+    fun resetChannelEpg(channel: LiveChannel) = viewModelScope.launch {
+        prefs.setEpgOverride(channel.key, null)
+        notePendingEpg(channel.key, null)
+    }
 
     /**
      * "Unassign" in Assign EPG: the channel shows no guide at all (it used to only undo a
@@ -1614,14 +1575,6 @@ class LiveTvViewModel @Inject constructor(
     /** Playlists folded away in the group list (saved, so they stay folded next time). */
     val collapsedPlaylists = session.collapsedPlaylists
 
-    /** The playlist picked in the guide's playlist column; null = All playlists. */
-    val selectedPlaylistId = session.selectedPlaylistId
-
-    /** Show only [id]'s groups in the guide; null shows every playlist. */
-    fun selectPlaylist(id: String?) {
-        session.selectedPlaylistId.value = id
-    }
-
     fun togglePlaylistCollapsed(id: String) {
         val cur = session.collapsedPlaylists.value
         val next = if (id in cur) cur - id else cur + id
@@ -1673,6 +1626,7 @@ class LiveTvViewModel @Inject constructor(
         prefs.addManyToCustomGroup(id, channels.map { it.key })
     }
 
+    fun addToGroup(groupId: String, channel: LiveChannel) = viewModelScope.launch { prefs.addToCustomGroup(groupId, channel.key) }
     fun removeFromGroup(groupId: String, channel: LiveChannel) = viewModelScope.launch { prefs.removeFromCustomGroup(groupId, channel.key) }
     fun moveInGroup(groupId: String, channel: LiveChannel, delta: Int) = viewModelScope.launch {
         prefs.moveInCustomGroup(groupId, channel.key, delta)
@@ -1725,6 +1679,9 @@ class LiveTvViewModel @Inject constructor(
         return scheduler.addSeries(channel, program, newOnly)
     }
 
+    fun isSeries(channel: LiveChannel, program: EpgProgram): Boolean =
+        scheduler.seriesFor(channel.key, titleMarks(program.title).title) != null
+
     /** Every recording (for the REC marks in the guide and the player). */
     val recordings = recorder.recordings
 
@@ -1776,13 +1733,19 @@ class LiveTvViewModel @Inject constructor(
         onResult("Starting recording \"$title\"")
         viewModelScope.launch {
             val request = coroutineContext.job
+            var prepared: com.nuvio.tv.livetv.record.LiveTvRecorder.PreparedStorage? = null
             var handedOver = false
             try {
                 val full = show?.withRecordingGuideDetails(guideOffsetMs) { repository.recordingProgramDetails(channel.key, it) }
                 var freeBytes = Long.MAX_VALUE
-                withContext(Dispatchers.IO) { freeBytes = recorder.freeBytes() }
-                // The user may have changed channels while the recorder was starting.
-                val watching = playback.playingChannel?.key == channel.key &&
+                withContext(Dispatchers.IO) {
+                    // Keep the preparation reference even if cancellation happens on dispatch back.
+                    prepared = recorder.prepareStorage(title)
+                    freeBytes = recorder.freeBytes()
+                }
+                val storage = checkNotNull(prepared)
+                // The user may have changed channels while a sleeping USB drive woke up.
+                val watching = storage.hasSpace && playback.playingChannel?.key == channel.key &&
                     playback.state.value.catchupTitle == null && recorder.activeFor(channel.key) == null
                 val url = playback.liveUrlFor(channel)
                 // Once the connection is handed over, finish committing it even if this screen
@@ -1795,6 +1758,7 @@ class LiveTvViewModel @Inject constructor(
                             episode = full?.episode, description = full?.description,
                             programStartMs = show?.startMs ?: 0L, programStopMs = show?.stopMs ?: 0L,
                             stopAtMs = stopAt, startDelayMs = if (watching) 1_500L else 0L,
+                            preparedStorage = storage,
                         )
                     }
                     if (request.isActive && handedOver && playback.playingChannel?.key == channel.key && playback.state.value.catchupTitle == null) {
@@ -1817,6 +1781,7 @@ class LiveTvViewModel @Inject constructor(
                 }
             } finally {
                 startingRecordings.remove(channel.key)
+                withContext(NonCancellable + Dispatchers.IO) { prepared?.let(recorder::discardPreparedStorage) }
             }
         }
     }
@@ -1962,7 +1927,7 @@ private fun com.nuvio.tv.livetv.data.LiveTv247Matcher.Match.toMeta() = com.nuvio
 )
 
 /** How long catch-up sticks to TS on a provider whose HLS replays failed, before trying HLS again. */
-private const val HLS_RETRY_MS = 24L * 3_600_000L
+private const val HLS_RETRY_MS = 7L * 24 * 3_600_000L
 
 /**
  * A channel's name without what differs between copies of the same channel: a country or
@@ -2125,13 +2090,16 @@ internal fun buildUi(
         regular += ChannelGroup(id, v.first, v.second + copied, sourceId = groupSource[id], locked = id in lockedIds)
     }
     val orderIndex = user.groupOrder.withIndex().associate { (i, id) -> id to i }
+    // Playlists in their own order (your own groups first), for keeping each playlist's
+    // groups together when sorting by name.
+    val playlistIndex = HashMap<String, Int>().also { m -> shown.forEach { c -> m.putIfAbsent(c.sourceId, m.size) } }
     val orderedRegular = when (s.groupSort) {
         // As the playlist lists them (your own groups first).
         "playlist" -> regular
-        // A–Z is one list across every playlist shown (not playlist by playlist).
+        // A–Z, kept per playlist when playlist headings are on.
         "name" -> regular.sortedWith(
             compareBy<ChannelGroup>(
-                { g -> if (g.sourceId == null) -1 else 0 },
+                { g -> if (g.sourceId == null) -1 else if (s.groupPlaylistHeadings) playlistIndex[g.sourceId] ?: Int.MAX_VALUE else 0 },
                 { g -> g.title.lowercase() }
             )
         )

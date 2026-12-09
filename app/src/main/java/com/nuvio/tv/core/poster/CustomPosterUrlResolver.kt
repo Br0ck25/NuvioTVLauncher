@@ -170,7 +170,7 @@ object CustomPosterUrlResolver {
         var cursor = 0
         for (token in tokens) {
             url.append(decoded, cursor, token.start)
-            if (!appendToken(url, decoded, token, ids, rawIdType, typedId, type, shape)) {
+            if (!appendToken(url, decoded, token, ids, rawId, rawIdType, typedId, type, shape)) {
                 return null
             }
             cursor = token.end
@@ -184,6 +184,7 @@ object CustomPosterUrlResolver {
         decoded: String,
         token: Token,
         ids: ContentIds,
+        rawId: String,
         rawIdType: String,
         typedId: String,
         type: String,
@@ -191,7 +192,7 @@ object CustomPosterUrlResolver {
     ): Boolean {
         if (token.keys.size > 1) {
             for (key in token.keys) {
-                val value = lookup(key, ids, rawIdType, typedId, type, shape) ?: continue
+                val value = lookup(key, ids, rawId, rawIdType, typedId, type, shape) ?: continue
                 if (value.isNotEmpty()) {
                     url.append(value)
                     return true
@@ -199,7 +200,7 @@ object CustomPosterUrlResolver {
             }
             return false
         }
-        val value = lookup(token.keys[0], ids, rawIdType, typedId, type, shape)
+        val value = lookup(token.keys[0], ids, rawId, rawIdType, typedId, type, shape)
         if (value == null) {
             url.append(decoded, token.start, token.end)
             return true
@@ -213,6 +214,7 @@ object CustomPosterUrlResolver {
     private fun lookup(
         key: String,
         ids: ContentIds,
+        rawId: String,
         rawIdType: String,
         typedId: String,
         type: String,

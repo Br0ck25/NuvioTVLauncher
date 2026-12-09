@@ -1,9 +1,12 @@
 package com.nuvio.tv.youtube
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
 import com.nuvio.tv.ui.components.GlassBackdropLayer
 import com.nuvio.tv.ui.components.rememberGlassBackdrop
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -63,7 +66,6 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
 import coil3.compose.AsyncImage
 import com.nuvio.tv.R
-import com.nuvio.tv.ui.util.formatMediaTime
 
 private enum class PanelMode { HOME, PLAYLISTS, COMMENTS, REPLIES }
 
@@ -110,7 +112,8 @@ fun BoxScope.YouTubePlayerPanel(
     /** Opened by the player's Save to playlist button: show the playlists first. */
     startInPlaylists: Boolean = false,
     /** 0 = video at full screen, 1 = recommendations fill the screen. */
-    scrollFraction: Float = 0f
+    scrollFraction: Float = 0f,
+    onScrollFractionChange: (Float) -> Unit = {}
 ) {
     val state by viewModel.state.collectAsState()
     // Frosted copy of the video behind the panel, taken once when it opens.
@@ -291,7 +294,7 @@ fun BoxScope.YouTubePlayerPanel(
                     if (chapters.isNotEmpty()) {
                         add(PanelEntry(stringResource(R.string.onetube_chapters_label), null))
                         chapters.forEach { (title, startMs) ->
-                            add(PanelEntry(title, formatMediaTime(startMs)) {
+                            add(PanelEntry(title, formatChapterTime(startMs)) {
                                 onSeekTo(startMs)
                                 onClose()
                             })
@@ -436,7 +439,7 @@ private fun RecommendationsContent(
                             val (chapterTitle, startMs) = chapters[index]
                             RecommendationCard(
                                 title = chapterTitle,
-                                detail = formatMediaTime(startMs),
+                                detail = formatChapterTime(startMs),
                                 thumbnail = null,
                                 focusRequester = if (index == 0) firstItemFocusRequester else null,
                                 upFocusRequester = if (index == 0) firstItemUpFocusRequester else null,
@@ -636,6 +639,15 @@ private fun ChannelRecommendationCard(
             }
         }
     }
+}
+
+private fun formatChapterTime(timeMs: Long): String {
+    val totalSeconds = (timeMs / 1000L).coerceAtLeast(0L)
+    val hours = totalSeconds / 3600L
+    val minutes = (totalSeconds % 3600L) / 60L
+    val seconds = totalSeconds % 60L
+    return if (hours > 0L) "%d:%02d:%02d".format(hours, minutes, seconds)
+    else "%d:%02d".format(minutes, seconds)
 }
 
 /** The "Top / Newest" choice above the comments, like the one on the YouTube page. */

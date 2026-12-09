@@ -1,6 +1,8 @@
 package com.nuvio.tv.ui.screens.player
 
+import androidx.media3.common.C
 import androidx.media3.common.MimeTypes
+import androidx.media3.common.TrackGroup
 import androidx.media3.ui.AspectRatioFrameLayout
 import com.nuvio.tv.core.streams.CompiledStreamBadgeFilter
 import com.nuvio.tv.core.streams.StreamBadgePlacement
@@ -9,7 +11,6 @@ import com.nuvio.tv.data.local.InternalPlayerEngine
 import com.nuvio.tv.data.local.LibassRenderType
 import com.nuvio.tv.data.local.LibassRenderMode
 import com.nuvio.tv.data.local.NightMode
-import com.nuvio.tv.data.local.PlayerControlButton
 import com.nuvio.tv.data.local.StreamAutoPlayMode
 import com.nuvio.tv.data.local.SubtitleStyleSettings
 import com.nuvio.tv.data.repository.SkipInterval
@@ -64,8 +65,6 @@ sealed interface PostPlayMode {
 
 data class PlayerUiState(
     val isPlaying: Boolean = false,
-    /** The current movie or episode is looping instead of ending. */
-    val repeatOne: Boolean = false,
     val isBuffering: Boolean = true,
     val playbackEnded: Boolean = false,
     val pendingExitReason: PlayerExitReason? = null,
@@ -89,14 +88,6 @@ data class PlayerUiState(
     val playbackSpeed: Float = 1f,
     val loadingOverlayEnabled: Boolean = true,
     val showPlayerLoadingStatus: Boolean = false,
-    /** The resolution, codec and speed line above the title. Off unless turned on. */
-    val showPlaybackInfo: Boolean = false,
-    /** Control-row buttons turned off in Playback settings. */
-    val hiddenPlayerControls: Set<PlayerControlButton> = PlayerControlButton.defaultHidden,
-    /** Order of the movable control-row buttons, set in Playback > Player Interface. */
-    val playerControlOrder: List<PlayerControlButton> = PlayerControlButton.defaultOrder,
-    /** Experimental seek-bar thumbnails, off unless the viewer turns them on. */
-    val seekPreviewEnabled: Boolean = false,
     val playbackIssueReportsEnabled: Boolean = false,
     val showLoadingOverlay: Boolean = true,
     val loadingMessage: String? = null,
@@ -132,8 +123,6 @@ data class PlayerUiState(
     val nightMode: NightMode = NightMode.OFF,
     val isNightModeAvailable: Boolean = false,
     val showAudioOverlay: Boolean = false,
-    /** Video sizes the stream offers, tallest first; only set when there is a real choice. */
-    val videoQualities: List<VideoQualityOption> = emptyList(),
     val showQualityOverlay: Boolean = false,
     val showYouTubePanel: Boolean = false,
     /** The panel was opened for recommendations (Down) rather than the action list. */
@@ -144,8 +133,6 @@ data class PlayerUiState(
     val youTubePanelStartWithPlaylists: Boolean = false,
     /** 0 = video full screen, 1 = recommendations fill the screen and the video is scrolled away. */
     val youTubeScrollFraction: Float = 0f,
-    /** The chosen video height; 0 is automatic. */
-    val selectedVideoQualityHeight: Int = 0,
     val showSubtitleOverlay: Boolean = false,
     val showSubtitleStylePanel: Boolean = false,
     val showSubtitleTimingDialog: Boolean = false,
@@ -161,6 +148,10 @@ data class PlayerUiState(
     val showZoomDialog: Boolean = false,
     /** Manual zoom (width, height, position) on top of the aspect mode; saved per show. */
     val videoZoom: VideoZoom = VideoZoom.IDENTITY,
+    val showDiscTitlesDialog: Boolean = false,
+    /** A Blu-ray's titles, when the stream is one clip of a disc with more than one. */
+    val discTitles: List<DiscTitle> = emptyList(),
+    val currentDiscTitle: String? = null,
     val showMoreDialog: Boolean = false,
     // Subtitle style settings
     val subtitleStyle: SubtitleStyleSettings = SubtitleStyleSettings(),
@@ -206,8 +197,6 @@ data class PlayerUiState(
     val partyBehind: Boolean = false,
     val partyBehindMs: Long? = null,
     // Stream sources side panel (for switching streams during playback)
-    /** The link that is playing stopped like a placeholder: the card offers the next best source. */
-    val deadLinkCardVisible: Boolean = false,
     val showSourcesPanel: Boolean = false,
     val isLoadingSourceStreams: Boolean = false,
     val sourceStreamsError: String? = null,
@@ -220,8 +209,6 @@ data class PlayerUiState(
     val showAddonLogo: Boolean = true,
     val streamBadgePlacement: StreamBadgePlacement = StreamBadgePlacement.BOTTOM,
     val playerBadgeFilters: List<CompiledStreamBadgeFilter> = emptyList(),
-    /** "Show in player" is on: built-in badges show, and the user's pack replaces them when it matches. */
-    val showPlayerBadges: Boolean = false,
     val error: String? = null,
     val showSwitchToMpvErrorAction: Boolean = false,
     val playbackIssueReportStatus: PlaybackIssueReportStatus = PlaybackIssueReportStatus.Idle,
@@ -264,8 +251,6 @@ data class PlayerUiState(
     // Aspect ratio / resize mode
     val resizeMode: Int = AspectRatioFrameLayout.RESIZE_MODE_FIT,
     val aspectMode: AspectMode = AspectMode.ORIGINAL,
-    /** A vertical video (such as a Short): its aspect is fixed to the video's own shape. */
-    val isPortraitVideo: Boolean = false,
     val tunneledSurfaceFill: Boolean = false,
     val tunnelingEnabled: Boolean = false,
     val showAspectRatioIndicator: Boolean = false,
@@ -350,8 +335,6 @@ data class PlaybackTimelineState(
     val watchedDurationMs: Long = 0L
 )
 
-data class VideoQualityOption(val height: Int, val label: String)
-
 data class TrackInfo(
     val index: Int,
     val name: String,
@@ -363,10 +346,6 @@ data class TrackInfo(
     val isSelected: Boolean = false,
     val sampleRate: Int? = null
 )
-
-/** The aspect the picture uses. Portrait videos follow the same setting so the More menu can change them. */
-internal val PlayerUiState.effectiveAspectMode: AspectMode
-    get() = aspectMode
 
 data class NextEpisodeInfo(
     val videoId: String,
@@ -412,12 +391,10 @@ sealed class PlayerEvent {
     data class OnSetPlaybackSpeed(val speed: Float) : PlayerEvent()
     data object OnToggleControls : PlayerEvent()
     data object OnShowAudioOverlay : PlayerEvent()
-    data object OnShowQualityOverlay : PlayerEvent()
     data object OnShowYouTubeRecommendations : PlayerEvent()
     data object OnShowYouTubeComments : PlayerEvent()
     data object OnShowYouTubePlaylists : PlayerEvent()
     data class OnSetYouTubeScrollFraction(val fraction: Float) : PlayerEvent()
-    data class OnSelectVideoQuality(val height: Int) : PlayerEvent()
     data object OnShowSubtitleOverlay : PlayerEvent()
     data object OnOpenSubtitleStylePanel : PlayerEvent()
     data object OnDismissSubtitleStylePanel : PlayerEvent()
@@ -431,6 +408,8 @@ sealed class PlayerEvent {
     data class OnAdjustSubtitleDelay(val deltaMs: Int, val showOverlay: Boolean = true) : PlayerEvent()
     data class OnResetSubtitleDelay(val showOverlay: Boolean = true) : PlayerEvent()
     data object OnShowSpeedDialog : PlayerEvent()
+    data object OnShowDiscTitles : PlayerEvent()
+    data class OnSelectDiscTitle(val name: String) : PlayerEvent()
     data object OnShowMoreDialog : PlayerEvent()
     data object OnDismissMoreDialog : PlayerEvent()
     data object OnShowEpisodesPanel : PlayerEvent()
@@ -448,13 +427,6 @@ sealed class PlayerEvent {
     data object OnReloadSourceStreams : PlayerEvent()
     data class OnSourceAddonFilterSelected(val addonName: String?) : PlayerEvent()
     data class OnSourceStreamSelected(val stream: Stream) : PlayerEvent()
-    data class OnSourceStreamMarkedNotWorking(val stream: Stream) : PlayerEvent()
-    /** Mark the link that is playing now as not working (the player's Mark link button). */
-    object OnCurrentLinkMarkedNotWorking : PlayerEvent()
-    /** Dead-link card: play the next best source instead of the link that stopped. */
-    data object OnDeadLinkPlayNextBest : PlayerEvent()
-    /** Dead-link card: keep the current link playing (it stays marked). */
-    data object OnDeadLinkKeepWatching : PlayerEvent()
     data object OnDismissTransientOverlay : PlayerEvent()
     data object OnRetry : PlayerEvent()
     data object OnReportPlaybackIssue : PlayerEvent()
@@ -544,4 +516,14 @@ data class StreamInfoData(
     val subtitleSource: String? = null,
     val playerEngine: String? = null,
     val serverPlayback: String? = null
+)
+
+/** A title of a Blu-ray disc: one of its playlists. */
+data class DiscTitle(
+    val name: String,
+    val durationMs: Long,
+    val clipCount: Int,
+    val isFeature: Boolean,
+    val audioLanguages: List<String> = emptyList(),
+    val subtitleLanguages: List<String> = emptyList()
 )

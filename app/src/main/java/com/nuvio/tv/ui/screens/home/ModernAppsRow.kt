@@ -25,7 +25,6 @@ import com.nuvio.tv.ui.components.InstalledAppCard
 import com.nuvio.tv.ui.components.appMoveKeys
 import com.nuvio.tv.ui.components.clampedStep
 import com.nuvio.tv.ui.components.rememberAppMoveState
-import com.nuvio.tv.ui.components.rememberHomeTile
 
 /**
  * The launcher's Apps row inside Modern Home, kept out of `ModernHomeRows.kt` so that file stays close to
@@ -65,7 +64,7 @@ internal class ModernAppsRowState(
     }
 }
 
-/** The Apps row. Long-press on an app opens its menu (open, rename, move, app info). */
+/** Launcher: the Apps row. Long-press on an app opens its menu (open, rename, move, app info). */
 @Composable
 internal fun rememberModernAppsRow(row: HeroCarouselRow): ModernAppsRowState {
     val appsViewModel: InstalledAppsViewModel? =
@@ -178,7 +177,7 @@ internal fun LazyItemScope.ModernAppsRowTile(
                 .focusRequester(requester)
                 .onFocusChanged { if (it.isFocused) onFocused() }
                 .reportAppsRowFocus(payload.app) { appsVm.image(it) },
-            width = (rememberHomeTile()?.width ?: 160.dp) * com.nuvio.tv.core.apps.rememberAppsRowSize().scale,
+            width = 160.dp * com.nuvio.tv.core.apps.rememberAppsRowSize().scale,
             showLabel = false,
             // The same corner as the poster cards in this row (the setting), so the tiles match.
             cornerRadius = posterCardCornerRadius,

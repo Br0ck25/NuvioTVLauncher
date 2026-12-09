@@ -1,14 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_gear_sleep_timer">"Sleep-Timer"</string>
-    <string name="iptv_gear_off">"Aus"</string>
     <string name="iptv_gear_add_multiview">"Zu Multiview hinzufügen"</string>
-    <string name="iptv_gear_screen_size">"Bildgröße"</string>
-    <string name="iptv_gear_previous_channel">"Vorheriger Sender"</string>
-    <string name="iptv_gear_stream_info">"Stream-Info"</string>
-    <string name="iptv_gear_reload_stream">"Stream neu laden"</string>
     <string name="iptv_gear_hide_channel">"Sender ausblenden"</string>
-    <string name="iptv_gear_theme_standard">"Standard"</string>
-    <string name="iptv_gear_theme_darkest">"Am dunkelsten"</string>
-    <string name="iptv_gear_theme_lightest">"Am hellsten"</string>
+    <string name="iptv_gear_previous_channel">"Vorheriger Sender"</string>
+    <string name="iptv_gear_reload_stream">"Stream neu laden"</string>
+    <string name="iptv_gear_screen_size">"Bildgröße"</string>
+    <string name="iptv_gear_sleep_timer">"Sleep-Timer"</string>
+    <string name="iptv_gear_stream_info">"Stream-Info"</string>
 </resources>

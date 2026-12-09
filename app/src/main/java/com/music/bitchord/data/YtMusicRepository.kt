@@ -35,6 +35,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.JsonObject
+import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 
 /** Suspend API over Innertube. Every call returns a Result so the UI can show a real error. */
@@ -53,6 +54,9 @@ object YtMusicRepository {
     // (from, to) -> YouTube's own alignment between two versions, kept for
     // both directions so switching back lines up without asking again.
     private val versionTimeMaps = ConcurrentHashMap<Pair<String, String>, VersionTimeMap>()
+
+    fun cachedAudioVersion(videoId: String): Song? = audioVersionCache[videoId]
+    fun cachedVideoVersion(videoId: String): Song? = videoVersionCache[videoId]
 
     /**
      * How a position in [fromId] maps into [toId], when YouTube Music paired
@@ -186,6 +190,11 @@ object YtMusicRepository {
     /** Removes a track from the account's listening history via its feedback token. */
     suspend fun removeFromHistory(token: String): Result<Unit> = call("removeFromHistory") {
         Innertube.sendFeedback(token)
+    }
+
+    /** Invalidates the in-memory history cache so the next load fetches fresh data. */
+    fun invalidateHistoryCache() {
+        historyMemo = null
     }
 
     /**

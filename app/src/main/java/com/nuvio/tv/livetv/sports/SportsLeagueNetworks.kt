@@ -30,8 +30,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import com.nuvio.tv.R
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
@@ -66,9 +64,7 @@ internal class LeagueNetwork(
     val mark: String,
     val color: Long,
     val words: List<String>,
-    val not: List<String> = emptyList(),
-    /** The leagues whose own page lists this channel too (NFL RedZone on the NFL page). */
-    val leagueIds: List<String> = emptyList()
+    val not: List<String> = emptyList()
 )
 
 /** A network on the page: the channel it plays on now, and the other copies of it you have. */
@@ -82,13 +78,13 @@ internal class NetworkTile(
 internal object LeagueNetworks {
     /** In page order: sports in this order, a sport's networks in this order. */
     val all: List<LeagueNetwork> = listOf(
-        LeagueNetwork("nfl", "FOOTBALL", "NFL Network", "NFL", 0xFF1C4F9C, listOf("nfl network"), listOf("redzone", "red zone"), listOf("football/nfl")),
-        LeagueNetwork("redzone", "FOOTBALL", "NFL RedZone", "RZ", 0xFFA8322D, listOf("redzone", "red zone"), emptyList(), listOf("football/nfl")),
-        LeagueNetwork("nbatv", "BASKETBALL", "NBA TV", "NBA", 0xFF8A3B1F, listOf("nba tv"), listOf("canada"), listOf("basketball/nba")),
+        LeagueNetwork("nfl", "FOOTBALL", "NFL Network", "NFL", 0xFF1C4F9C, listOf("nfl network"), listOf("redzone", "red zone")),
+        LeagueNetwork("redzone", "FOOTBALL", "NFL RedZone", "RZ", 0xFFA8322D, listOf("redzone", "red zone")),
+        LeagueNetwork("nbatv", "BASKETBALL", "NBA TV", "NBA", 0xFF8A3B1F, listOf("nba tv"), listOf("canada")),
         LeagueNetwork("nbatvca", "BASKETBALL", "NBA TV Canada", "NBA", 0xFF5A3A8F, listOf("nba tv canada")),
-        LeagueNetwork("mlb", "BASEBALL", "MLB Network", "MLB", 0xFF1D6B5A, listOf("mlb network"), listOf("strike zone"), listOf("baseball/mlb")),
-        LeagueNetwork("strikezone", "BASEBALL", "MLB Strike Zone", "SZ", 0xFF4B5870, listOf("strike zone"), emptyList(), listOf("baseball/mlb")),
-        LeagueNetwork("nhl", "HOCKEY", "NHL Network", "NHL", 0xFF2F5D8A, listOf("nhl network"), emptyList(), listOf("hockey/nhl")),
+        LeagueNetwork("mlb", "BASEBALL", "MLB Network", "MLB", 0xFF1D6B5A, listOf("mlb network"), listOf("strike zone")),
+        LeagueNetwork("strikezone", "BASEBALL", "MLB Strike Zone", "SZ", 0xFF4B5870, listOf("strike zone")),
+        LeagueNetwork("nhl", "HOCKEY", "NHL Network", "NHL", 0xFF2F5D8A, listOf("nhl network")),
         LeagueNetwork("golf", "GOLF", "Golf Channel", "GC", 0xFF2E7D4F, listOf("golf channel")),
         LeagueNetwork("tennis", "TENNIS", "Tennis Channel", "TC", 0xFF7A8A22, listOf("tennis channel")),
         LeagueNetwork("laliga", "SOCCER", "LaLiga TV", "LL", 0xFFB5372E, listOf("laliga tv", "la liga tv")),
@@ -203,7 +199,7 @@ internal fun LeagueNetworksPage(
     chooseFrom?.let { list ->
         val first = remember { FocusRequester() }
         SportsDialog(onDismiss = { chooseFrom = null }, width = 460.dp) {
-            LiveText(stringResource(R.string.iptv_sports_choose_channel_for), size = 18.sp, weight = FontWeight.Bold)
+            LiveText("Choose a channel for…", size = 18.sp, weight = FontWeight.Bold)
             Spacer(Modifier.height(8.dp))
             list.forEachIndexed { i, net ->
                 SportsMenuRow(net.name, if (i == 0) Modifier.focusRequester(first) else Modifier) { chooseFrom = null; pickFor = net }
@@ -213,7 +209,7 @@ internal fun LeagueNetworksPage(
     }
     pickFor?.let { net ->
         ChannelPickerDialog(
-            title = stringResource(R.string.iptv_sports_pick_channel_for, net.name),
+            title = "Pick the channel for ${net.name}",
             initial = net.name,
             viewModel = viewModel,
             onPick = { ch ->
@@ -288,7 +284,7 @@ internal fun LeagueNetworksPage(
 
     // The top bar across the page (like My Sports), then the list with the video window beside it.
     Box(Modifier.fillMaxSize()) {
-        if (videoOn && !com.nuvio.tv.mobile.MobileMode.scaffoldShown) { // No side-by-side player on a phone
+        if (videoOn && !com.nuvio.tv.mobile.MobileMode.scaffoldShown) { // Fork: no side-by-side player on a phone
             Column(Modifier.fillMaxSize().padding(start = 56.dp, end = 28.dp, top = 20.dp, bottom = SportsSpace.Bottom)) {
                 header()
                 Spacer(Modifier.height(SportsSpace.RowGap))
@@ -335,7 +331,7 @@ internal fun LeagueNetworksPage(
 /** One network: its channel's logo (or its mark when not found), name, and what's on. */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-internal fun NetworkCard(
+private fun NetworkCard(
     name: String,
     mark: String,
     color: Long,
@@ -346,17 +342,14 @@ internal fun NetworkCard(
     found: Boolean,
     playing: Boolean,
     modifier: Modifier,
-    /** A smaller card (shorter, smaller crest) for rows of several channels. */
-    compact: Boolean = false,
     onClick: () -> Unit,
     onLongClick: () -> Unit
 ) {
     var focused by remember { mutableStateOf(false) }
     val accent = NuvioTheme.colors.Secondary
-    val crest = if (compact) 28.dp else 40.dp
     Box(
         modifier
-            .height(if (compact) 58.dp else 78.dp)
+            .height(78.dp)
             .sportsFrame(focused, playing, accent)
             .onFocusChanged { focused = it.isFocused }
             .combinedClickable(
@@ -368,9 +361,9 @@ internal fun NetworkCard(
     ) {
         Row(Modifier.fillMaxSize().padding(horizontal = 12.dp).alpha(if (found) 1f else 0.6f), verticalAlignment = Alignment.CenterVertically) {
             if (found) {
-                ChannelLogo(logo, crest)
+                ChannelLogo(logo, 40.dp)
             } else {
-                Box(Modifier.size(crest).clip(RoundedCornerShape(9.dp)).background(Color(color)), contentAlignment = Alignment.Center) {
+                Box(Modifier.size(40.dp).clip(RoundedCornerShape(9.dp)).background(Color(color)), contentAlignment = Alignment.Center) {
                     LiveText(mark, color = Color.White, size = 12.sp, weight = FontWeight.ExtraBold)
                 }
             }
@@ -380,7 +373,7 @@ internal fun NetworkCard(
                     LiveText(name, color = Color.White, size = 14.sp, weight = FontWeight.ExtraBold, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
                     if (others > 0) {
                         Spacer(Modifier.width(8.dp))
-                        LiveText(stringResource(R.string.iptv_sports_more_count, others), color = SportsLook.Dim, size = 11.sp, maxLines = 1)
+                        LiveText("+$others more", color = SportsLook.Dim, size = 11.sp, maxLines = 1)
                     }
                 }
                 Spacer(Modifier.height(3.dp))
@@ -398,7 +391,7 @@ internal fun NetworkCard(
 
 /** Hold OK on a network: watch it, its other copies, a channel of your own, or back to automatic. */
 @Composable
-internal fun NetworkMenu(
+private fun NetworkMenu(
     tile: NetworkTile,
     viewModel: SportsViewModel,
     onWatchFull: (LiveChannel) -> Unit,
@@ -411,8 +404,8 @@ internal fun NetworkMenu(
     when (mode) {
         "copies" -> {
             SportsDialog(onDismiss = { mode = "menu" }, width = 560.dp) {
-                LiveText(stringResource(R.string.iptv_sports_other_copies, net.name), size = 18.sp, weight = FontWeight.Bold, maxLines = 2)
-                LiveText(stringResource(R.string.iptv_sports_ok_uses_copy), color = SportsLook.Dim, size = 12.sp)
+                LiveText("Other copies of ${net.name}", size = 18.sp, weight = FontWeight.Bold, maxLines = 2)
+                LiveText("OK uses that copy.", color = SportsLook.Dim, size = 12.sp)
                 Spacer(Modifier.height(8.dp))
                 val list = listOf(lead) + tile.others
                 LazyColumn(Modifier.heightIn(max = 330.dp).keepFocusWhileHeld(horizontal = false), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -433,7 +426,7 @@ internal fun NetworkMenu(
             LaunchedEffect(Unit) { delay(80); runCatching { first.requestFocus() } }
         }
         "pick" -> ChannelPickerDialog(
-            title = stringResource(R.string.iptv_sports_pick_channel_for, net.name),
+            title = "Pick the channel for ${net.name}",
             initial = net.name,
             viewModel = viewModel,
             onPick = { ch ->

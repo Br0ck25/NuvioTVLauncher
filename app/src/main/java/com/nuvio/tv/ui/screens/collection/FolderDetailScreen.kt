@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -48,7 +49,11 @@ import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.util.dpadRepeatThrottle
@@ -73,6 +78,7 @@ import coil3.compose.AsyncImage
 import com.nuvio.tv.domain.model.FolderViewMode
 import com.nuvio.tv.domain.model.HomeLayout
 import com.nuvio.tv.ui.components.CatalogRowSection
+import com.nuvio.tv.ui.components.ContentCard
 import com.nuvio.tv.ui.components.GridContentCard
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.R
@@ -85,8 +91,10 @@ import com.nuvio.tv.ui.components.nuvioCardDepth
 import com.nuvio.tv.domain.model.CardDepthSurface
 import com.nuvio.tv.ui.screens.home.ClassicFocusArtwork
 import com.nuvio.tv.ui.screens.home.ClassicFocusGradientBackdrop
+import com.nuvio.tv.ui.screens.home.ClassicHomeContent
 import com.nuvio.tv.ui.screens.home.toClassicFocusArtwork
 import com.nuvio.tv.ui.screens.home.ContinueWatchingItem
+import com.nuvio.tv.ui.screens.home.GridHomeContent
 import com.nuvio.tv.ui.screens.home.HeroBackdropState
 import com.nuvio.tv.ui.screens.home.HomeScreenFocusState
 import com.nuvio.tv.ui.screens.home.key
@@ -100,7 +108,8 @@ import kotlinx.coroutines.launch
 @Composable
 fun FolderDetailScreen(
     viewModel: FolderDetailViewModel = hiltViewModel(),
-    onNavigateToDetail: (String, String, String) -> Unit
+    onNavigateToDetail: (String, String, String) -> Unit,
+    onBack: () -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val rowsFocusState by viewModel.rowsFocusState.collectAsStateWithLifecycle()
@@ -134,8 +143,14 @@ fun FolderDetailScreen(
     val trailerPreviewUrls by viewModel.trailerPreviewUrls.collectAsStateWithLifecycle()
     val trailerPreviewAudioUrls by viewModel.trailerPreviewAudioUrls.collectAsStateWithLifecycle()
     val scrollToTopTrigger by viewModel.scrollToTopTrigger.collectAsStateWithLifecycle()
+    val onNavigateToDetailWithTrailer = remember(onNavigateToDetail, viewModel) {
+        { itemId: String, itemType: String, addonBaseUrl: String ->
+            viewModel.beginTrailerHandoff(itemId)
+            onNavigateToDetail(itemId, itemType, addonBaseUrl)
+        }
+    }
 
-    // The phone's ">" on a folder's row opens that row's items as a grid
+    // Fork: the phone's ">" on a folder's row opens that row's items as a grid
     var seeAllKey by remember { androidx.compose.runtime.mutableStateOf<Triple<String, String, String>?>(null) }
     val seeAllRow = seeAllKey?.let { (cid, aid, t) ->
         (uiState.followLayoutHomeState?.catalogRows.orEmpty() + uiState.tabs.mapNotNull { it.catalogRow })
@@ -151,7 +166,7 @@ fun FolderDetailScreen(
             enrichingItemId = enrichingItemId,
             enrichedPreviews = enrichedPreviews,
             failedEnrichmentIds = failedEnrichmentIds,
-            onNavigateToDetail = onNavigateToDetail,
+            onNavigateToDetail = onNavigateToDetailWithTrailer,
             onLoadMoreCatalog = viewModel::loadMoreForCatalog,
             onSelectTab = viewModel::selectTab,
             onLoadMoreForSelectedTab = { viewModel.loadMoreItems(viewModel.uiState.value.selectedTabIndex) },
@@ -508,7 +523,7 @@ private fun TabbedGridContent(
                     .distinctUntilChanged()
                     .collect { (lastVisible, total) ->
                         if (total > 0 && lastVisible >= total - 10) {
-                            if (catalogRow.hasMore && !catalogRow.isLoading) {
+                            if (catalogRow != null && catalogRow.hasMore && !catalogRow.isLoading) {
                                 onLoadMore()
                             }
                         }
@@ -562,7 +577,7 @@ private fun TabbedGridContent(
                         }
                     )
                 }
-                if (catalogRow.isLoading) {
+                if (catalogRow != null && catalogRow.isLoading) {
                     item(
                         key = "loading_more"
                     ) {
@@ -1041,7 +1056,7 @@ private fun FollowLayoutContent(
                 )
             }
         }
-        HomeLayout.MODERN -> Column(Modifier.fillMaxSize()) { val backDispatcher = androidx.activity.compose.LocalOnBackPressedDispatcherOwner.current; com.nuvio.tv.mobile.MobileFolderHeader(uiState.folder?.title.orEmpty(), uiState.folder?.titleLogoUrl ?: uiState.folder?.coverImageUrl ?: uiState.folder?.heroBackdropUrl) { backDispatcher?.onBackPressedDispatcher?.onBackPressed() }; Box(Modifier.weight(1f)) { androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.mobile.LocalMobileNoHero provides com.nuvio.tv.mobile.MobileMode.scaffoldShown) { ModernHomeContent( // Phone banner and title, no hero
+        HomeLayout.MODERN -> Column(Modifier.fillMaxSize()) { val backDispatcher = androidx.activity.compose.LocalOnBackPressedDispatcherOwner.current; com.nuvio.tv.mobile.MobileFolderHeader(uiState.folder?.title.orEmpty(), uiState.folder?.titleLogoUrl ?: uiState.folder?.coverImageUrl ?: uiState.folder?.heroBackdropUrl) { backDispatcher?.onBackPressedDispatcher?.onBackPressed() }; Box(Modifier.weight(1f)) { androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.mobile.LocalMobileNoHero provides com.nuvio.tv.mobile.MobileMode.scaffoldShown) { ModernHomeContent( // Fork: phone banner and title, no hero
             uiState = homeState,
             modernPresentation = homeState.modernHomePresentation,
             focusState = focusState,

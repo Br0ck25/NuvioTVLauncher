@@ -6,5 +6,6 @@ object AppFeaturePolicy {
     val inAppTrailerPlaybackEnabled: Boolean = false
     val externalTrailerPlaybackEnabled: Boolean = true
     val supportNuvioEnabled: Boolean = false
+    val trailerPlaybackMode: TrailerPlaybackMode = TrailerPlaybackMode.EXTERNAL
     val imdbRatingLogoEnabled: Boolean = false
 }

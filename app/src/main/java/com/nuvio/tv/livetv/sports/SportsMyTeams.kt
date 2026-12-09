@@ -40,10 +40,12 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.key
@@ -143,8 +145,7 @@ internal fun MyTeamsRows(
     /** Goes up each time My Sports (or a sport) is picked on the top bar: the highlight goes to the big card. */
     jumpToHero: Int = 0,
     onOpen: (SportsEvent) -> Unit,
-    /** OK on a game card: play its first channel (or open the page when it has none). */
-    onPlay: (SportsEvent) -> Unit,
+    onQuickWatch: (SportsEvent) -> Unit,
     onPick: () -> Unit
 ) {
     val playingId = playingKey?.let { key ->
@@ -275,10 +276,11 @@ internal fun MyTeamsRows(
                     use24h = use24h,
                     hideScores = settings.hideScores,
                     channel = channelOf(shownEv),
+                    playing = playing(shownEv),
                     reminded = follows.reminders.any { it.eventId == shownEv.id },
                     modifier = Modifier.weight(1.25f).fillMaxHeight().focusRequester(heroReq)
                         .onFocusChanged { heroFocused = it.isFocused; if (it.isFocused) { previewId = null; onFocusKey("hero") } }
-                        // Swipe the hero card to change game on a phone
+                        // Fork: swipe the hero card to change game on a phone
                         .then(if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) Modifier.pointerInput(heroes.size, heroAt) {
                             var dx = 0f
                             detectHorizontalDragGestures(
@@ -288,8 +290,8 @@ internal fun MyTeamsRows(
                         } else Modifier),
                     // Round and round: past the last game back to the first (and left from the first to the last).
                     onStep = { d -> heroIndex = Math.floorMod(heroAt + d, heroes.size) },
-                    onClick = { onPlay(hero) },
-                    onLongClick = { onOpen(hero) }
+                    onClick = { onOpen(hero) },
+                    onLongClick = { onQuickWatch(hero) }
                 )
                 viewModel?.let { vm ->
                     Spacer(Modifier.width(16.dp))
@@ -314,13 +316,13 @@ internal fun MyTeamsRows(
                     Spacer(Modifier.height(10.dp))
                     SportsAction("✎  Follow Teams & Leagues", modifier = Modifier.focusRequester(heroReq), onClick = onPick)
                 }
-                if (videoOn && !com.nuvio.tv.mobile.MobileMode.scaffoldShown) { // A phone stacks the player instead
+                if (videoOn && !com.nuvio.tv.mobile.MobileMode.scaffoldShown) { // Fork: a phone stacks the player instead
                     Spacer(Modifier.width(16.dp))
                     videoSlot(Modifier.fillMaxHeight().aspectRatio(16f / 9f))
                 }
             }
         }
-        // On a phone the player sits under the hero card, full width
+        // Fork: on a phone the player sits under the hero card, full width
         if (videoOn && com.nuvio.tv.mobile.MobileMode.scaffoldShown) {
             Spacer(Modifier.height(8.dp))
             videoSlot(Modifier.fillMaxWidth().aspectRatio(16f / 9f))
@@ -330,11 +332,11 @@ internal fun MyTeamsRows(
             LazyColumn(
                 state = columnState,
                 modifier = Modifier.weight(1f).keepFocusWhileHeld(horizontal = false),
-                contentPadding = PaddingValues(bottom = com.nuvio.tv.mobile.mobileDp(160.dp, 24.dp)) // No blank scroll on a phone
+                contentPadding = PaddingValues(bottom = com.nuvio.tv.mobile.mobileDp(160.dp, 24.dp)) // Fork: no blank scroll on a phone
             ) {
                 items(page.rows, key = { it.key }) { row ->
                     Column {
-                        RowHeader(row, row.team?.let { places[it.key] })
+                        RowHeader(row, follows, row.team?.let { places[it.key] })
                         if (row.events.isEmpty()) {
                             LiveText(
                                 "No games found for ${row.title} yet. They show here as soon as the schedule has them.",
@@ -386,8 +388,8 @@ internal fun MyTeamsRows(
                                                     GameFocus.changed(focusOwner, ev, it.isFocused)
                                                 }
                                                 .steadyRowKeys(state, i, row.events.size) { j -> requesterFor(keyAt(j)) },
-                                            onClick = { onPlay(ev) },
-                                            onLongClick = { onOpen(ev) }
+                                            onClick = { onOpen(ev) },
+                                            onLongClick = { onQuickWatch(ev) }
                                         )
                                     }
                                 }
@@ -402,7 +404,7 @@ internal fun MyTeamsRows(
 
 /** A row's heading: the team's badge (or the league's mark), its name, and how many games. */
 @Composable
-private fun RowHeader(row: SportsRow, place: String? = null) {
+private fun RowHeader(row: SportsRow, follows: SportsFollows, place: String? = null) {
     Row(Modifier.fillMaxWidth().height(30.dp).padding(top = 6.dp, bottom = 2.dp, start = 4.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         when (row.kind) {
             SportsRow.Kind.UPCOMING -> Box(Modifier.size(10.dp).clip(RoundedCornerShape(5.dp)).background(SportsLook.Live))
@@ -579,6 +581,7 @@ private fun HeroCard(
     use24h: Boolean,
     hideScores: Boolean,
     channel: String?,
+    playing: Boolean,
     reminded: Boolean,
     modifier: Modifier,
     onStep: (Int) -> Unit,

@@ -42,7 +42,6 @@ import androidx.tv.material3.Card
 import androidx.tv.material3.CardDefaults
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.theme.NuvioTheme
-import com.nuvio.tv.ui.util.formatMediaTime
 import kotlinx.coroutines.delay
 
 /**
@@ -184,7 +183,7 @@ private fun ChapterItem(
                     modifier = Modifier.weight(1f)
                 )
                 Text(
-                    text = formatMediaTime(chapter.startMs),
+                    text = formatTime(chapter.startMs),
                     style = MaterialTheme.typography.bodyMedium,
                     color = NuvioTheme.extendedColors.textSecondary
                 )
@@ -211,7 +210,7 @@ private fun ChapterItem(
                         )
                     }
                     Text(
-                        text = stringResource(R.string.player_chapter_remaining, formatMediaTime(remainingMs)),
+                        text = stringResource(R.string.player_chapter_remaining, formatTime(remainingMs)),
                         style = MaterialTheme.typography.bodySmall,
                         color = NuvioTheme.extendedColors.textTertiary
                     )

@@ -12,9 +12,10 @@ import com.liskovsoft.mediaserviceinterfaces.data.MediaGroup
 import com.liskovsoft.mediaserviceinterfaces.data.MediaItem
 import com.liskovsoft.mediaserviceinterfaces.data.MediaItemFormatInfo
 import com.liskovsoft.mediaserviceinterfaces.data.SearchOptions
+import com.liskovsoft.sharedutils.prefs.GlobalPreferences
+import com.liskovsoft.youtubeapi.service.YouTubeServiceManager
 import com.liskovsoft.youtubeapi.service.internal.MediaServiceData
 import com.nuvio.tv.data.local.PlayerSettingsDataStore
-import com.nuvio.tv.ui.screens.player.seekpreview.YouTubeStoryboardCache
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CompletableDeferred
@@ -250,9 +251,6 @@ class YouTubeViewModel @Inject constructor(
         }
         selectTab(YouTubeSettings.lastTab(context))
         YouTubeMpdServer.attach(context.cacheDir)
-        // A killed process can leave sprite sheets behind; they are only useful while a
-        // player is open, so sweep them before a new one starts.
-        YouTubeStoryboardCache.cleanup(context)
         // Keep the caption keep-list in step with Playback > Subtitles. Reading the whole
         // settings flow is cheap here and avoids a DataStore read for every video lookup.
         viewModelScope.launch {
@@ -839,7 +837,7 @@ class YouTubeViewModel @Inject constructor(
                 } else {
                     menu.copy(
                         item = if (menu.item.channelId == null && !meta?.channelId.isNullOrBlank()) {
-                            menu.item.copy(channelId = meta.channelId)
+                            menu.item.copy(channelId = meta?.channelId)
                         } else {
                             menu.item
                         },
@@ -1228,17 +1226,6 @@ class YouTubeViewModel @Inject constructor(
             Log.i(TAG, "lookup with client=${info.clientInfo?.clientName} at ${since()}ms")
         }
         if (info.isUnplayable) error(friendlyReason(info.playabilityReason))
-        // The seek preview uses YouTube's sprite sheets, so it has no need for a second decoder.
-        // Some playback clients omit storyboards from their response; fetch those in the background
-        // through the older video-info path rather than delaying playback.
-        if (info.isLive) {
-            YouTubeStoryboards.clear(videoId)
-        } else {
-            val directStoryboard = runCatching { info.createStoryboard() }.getOrNull()
-            Log.i(TAG, "storyboard video=$videoId direct=${directStoryboard != null}")
-            YouTubeStoryboards.put(videoId, directStoryboard)
-            if (directStoryboard == null) YouTubeStoryboards.ensure(videoId)
-        }
         Log.i(TAG, "formats video=$videoId dash=${info.containsDashFormats()} " +
             "sabr=${info.containsSabrFormats()} hls=${info.containsHlsUrl()} " +
             "adaptive=${info.adaptiveFormats?.size} urlFormats=${info.urlFormats?.size ?: 0} " +

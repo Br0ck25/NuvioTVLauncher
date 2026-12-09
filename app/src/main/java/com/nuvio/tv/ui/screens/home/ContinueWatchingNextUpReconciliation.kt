@@ -25,7 +25,11 @@ internal fun reconcileConclusiveNextUpItems(
     val acceptedResolvedItems = resolvedByContentId.values.filter { item ->
         item.info.contentId !in inProgressContentIds &&
             item.info.contentId in conclusivelyProcessedContentIds &&
-            nextUpDismissKey(item.info.contentId) !in dismissedNextUpKeys
+            nextUpDismissKey(
+                item.info.contentId,
+                item.info.seedSeason,
+                item.info.seedEpisode
+            ) !in dismissedNextUpKeys
     }
     return retainedItems + acceptedResolvedItems
 }
@@ -45,7 +49,7 @@ internal fun continueWatchingCardsAwaitingNextUp(
     contentId !in placedContentIds &&
         contentId in seededContentIds &&
         (item !is ContinueWatchingItem.NextUp ||
-            nextUpDismissKey(contentId) !in dismissedNextUpKeys)
+            nextUpDismissKey(contentId, item.info.seedSeason, item.info.seedEpisode) !in dismissedNextUpKeys)
 }
 
 internal fun mergeConcurrentContinueWatchingEnrichment(
@@ -75,7 +79,11 @@ internal suspend fun HomeViewModel.applyConclusiveOlderNextUpResults(
         .distinctBy { item -> item.info.contentId }
         .filter { item ->
             item.info.contentId in conclusivelyProcessedContentIds &&
-                nextUpDismissKey(item.info.contentId) !in dismissedNextUpKeys
+                nextUpDismissKey(
+                    item.info.contentId,
+                    item.info.seedSeason,
+                    item.info.seedEpisode
+                ) !in dismissedNextUpKeys
         }
     val reconciledContentIds = conclusivelyProcessedContentIds
 
@@ -95,8 +103,17 @@ internal suspend fun HomeViewModel.applyConclusiveOlderNextUpResults(
             dismissedNextUpKeys = dismissedNextUpKeys
         )
         val sorted = sortContinueWatchingItems(reconciled, sortMode)
-        val (main, upcoming) = splitUpcomingItems(sorted, sortMode, upcomingRowShown)
-        if (state.continueWatchingItems == main && state.upcomingItems == upcoming) {
+        val (main, upcoming) = splitUpcomingItems(sorted, sortMode)
+        val holdForRewatchClose = shouldHoldContinueWatchingDuringRewatchClose(
+            currentMain = state.continueWatchingItems,
+            currentUpcoming = state.upcomingItems,
+            incomingMain = main,
+            incomingUpcoming = upcoming,
+            rewatchClosePending = cwPendingRewatchCloseContentIds.isNotEmpty()
+        )
+        if (holdForRewatchClose) {
+            state
+        } else if (state.continueWatchingItems == main && state.upcomingItems == upcoming) {
             state
         } else {
             state.copy(continueWatchingItems = main, upcomingItems = upcoming)
@@ -144,8 +161,7 @@ internal fun List<ContinueWatchingItem>.toCachedNextUpSnapshot(
         isNewSeasonRelease = info.isNewSeasonRelease,
         seedSeason = info.seedSeason,
         seedEpisode = info.seedEpisode,
-        contentLanguage = info.contentLanguage,
-        remainingEpisodes = info.remainingEpisodes
+        contentLanguage = info.contentLanguage
     )
 }
 

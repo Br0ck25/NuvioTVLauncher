@@ -1,10 +1,10 @@
 package com.nuvio.tv.ui.screens.settings
 
-import android.app.ActivityManager
 import android.content.Context
 import android.util.Log
 import androidx.media3.common.util.UnstableApi
 import com.nuvio.tv.data.local.BufferSettings
+import com.nuvio.tv.data.local.PlayerSettings
 import com.nuvio.tv.ui.screens.player.NuvioExoPlayerPerformanceHelper
 
 /**
@@ -80,13 +80,9 @@ object MemoryBudget {
      * (Application.onCreate, before super.onCreate()).
      */
     fun init(context: Context) {
-        val activityManager = context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
         snapshot = snapshotFor(
             maxHeapMb = runtimeMaxHeapMb(),
             physicalRamBytes = NuvioExoPlayerPerformanceHelper.getDevicePhysicalRamBytes(context),
-            // Android's own low-RAM flag catches devices whose heap looks large but whose
-            // system is still 1 GB class (or an OEM low-RAM build).
-            androidLowRam = activityManager?.isLowRamDevice == true,
         )
         Log.i(TAG, "Memory budget: $snapshot")
     }
@@ -116,13 +112,9 @@ object MemoryBudget {
 
     private fun runtimeMaxHeapMb(): Long = Runtime.getRuntime().maxMemory() / (1024L * 1024L)
 
-    internal fun snapshotFor(
-        maxHeapMb: Long,
-        physicalRamBytes: Long,
-        androidLowRam: Boolean = false,
-    ): Snapshot {
+    internal fun snapshotFor(maxHeapMb: Long, physicalRamBytes: Long): Snapshot {
         val heapMb = budgetHeapMb(maxHeapMb, physicalRamBytes)
-        val lowRamTier = androidLowRam || heapMb < HIGH_HEAP_THRESHOLD_MB
+        val lowRamTier = heapMb < HIGH_HEAP_THRESHOLD_MB
         // Pre-cap ratio budget, before the low-RAM reserve trims it below.
         val rawBudgetMb = (heapMb * (if (lowRamTier) LOW_HEAP_RATIO else HIGH_HEAP_RATIO)).toInt()
         // The flat reserve collapses the budget on small heaps, so hold a floor that still leaves
@@ -191,6 +183,18 @@ object MemoryBudget {
     fun maxBufferMb(parallelOverheadMb: Int): Int =
         ((budgetMb - parallelOverheadMb) / BUFFER_STEP_MB * BUFFER_STEP_MB)
             .coerceIn(MIN_BUFFER_MB, MAX_BUFFER_MB)
+
+    /** Slider max for target buffer, optionally raised to 2GB when override is on. */
+    fun maxBufferMbWithOverride(parallelOverheadMb: Int, allowLargeTargetBuffer: Boolean): Int {
+        val safeMax = maxBufferMb(parallelOverheadMb)
+        return if (allowLargeTargetBuffer) {
+            PlayerSettings.LARGE_TARGET_BUFFER_MAX_MB
+                .coerceAtMost(MAX_BUFFER_MB)
+                .coerceAtLeast(safeMax)
+        } else {
+            safeMax
+        }
+    }
 
     /**
      * Enforce budget: reduce chunk first, then buffer as last resort.

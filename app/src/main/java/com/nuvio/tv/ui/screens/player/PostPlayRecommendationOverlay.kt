@@ -719,7 +719,7 @@ private fun PostPlayRecommendationNavigationButton(
     IconButton(
         onClick = onClick,
         enabled = enabled,
-        modifier = modifier.mobileTap(onClick = { if (enabled) onClick() }) // A finger tap in the mobile view
+        modifier = modifier.mobileTap(onClick = { if (enabled) onClick() }) // Fork: a finger tap in the mobile view
             .size(NuvioTheme.spacing.xxxl)
             .focusRequester(focusRequester),
         colors = IconButtonDefaults.colors(

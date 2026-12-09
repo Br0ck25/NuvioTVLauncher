@@ -116,6 +116,7 @@ internal fun ColorSelectionDialog(
     title: String,
     colors: List<Color>,
     selectedColor: Color,
+    showTransparentOption: Boolean = false,
     onColorSelected: (Color) -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -356,7 +357,7 @@ internal fun ColorOption(
 
     Card(
         onClick = onClick,
-        modifier = Modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
+        modifier = Modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
             .size(NuvioTheme.spacing.xxxl)
             .then(modifier)
             .onFocusChanged { isFocused = it.isFocused }

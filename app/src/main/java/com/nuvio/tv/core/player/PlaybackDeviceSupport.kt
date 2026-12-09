@@ -19,25 +19,7 @@ object PlaybackDeviceSupport {
         appContext = context.applicationContext
     }
 
-    /** Reads every lazy check now (decoder lists and display modes), so the first ranking doesn't wait for them. */
-    fun warm() {
-        hardwareAv1
-        hardwareHevc
-        decodes4k
-        dolbyVisionScreen
-        hdrScreen
-    }
-
     val hardwareAv1: Boolean by lazy { hasHardwareDecoder("video/av01") }
-
-    val hardwareHevc: Boolean by lazy { hasHardwareDecoder("video/hevc") }
-
-    /**
-     * Whether a hardware decoder can take a 4K picture. Read from the decoder's own size limits, as
-     * Nuvio Enhanced does (SmartStreamDevice), so a box that can't decode 4K isn't handed a 4K link.
-     * Unknown counts as yes so nothing is pushed down by mistake.
-     */
-    val decodes4k: Boolean by lazy { hasHardwareDecoderFor4k("video/hevc") || hasHardwareDecoderFor4k("video/av01") }
 
     val dolbyVisionScreen: Boolean by lazy {
         val context = appContext ?: return@lazy true
@@ -66,17 +48,6 @@ object PlaybackDeviceSupport {
                 !isSoftware(info)
         }
     }.getOrDefault(false)
-
-    private fun hasHardwareDecoderFor4k(mime: String): Boolean = runCatching {
-        MediaCodecList(MediaCodecList.REGULAR_CODECS).codecInfos.any { info ->
-            !info.isEncoder &&
-                !isSoftware(info) &&
-                info.supportedTypes.any { it.equals(mime, ignoreCase = true) } &&
-                info.getCapabilitiesForType(
-                    info.supportedTypes.first { it.equals(mime, ignoreCase = true) }
-                ).videoCapabilities?.isSizeSupported(3840, 2160) == true
-        }
-    }.getOrDefault(true)
 
     private fun isSoftware(info: android.media.MediaCodecInfo): Boolean {
         if (Build.VERSION.SDK_INT >= 29) return info.isSoftwareOnly

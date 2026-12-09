@@ -21,8 +21,8 @@ class SportsEventListingsTest {
         val current = listOf(guide)
         val known = listOf(guide, scheduled)
         for (follows in listOf(SportsFollows(), choice(SportsListingSource.BOTH))) {
-            assertSame(current, SportsEventListings.forPage(current, known, follows, today, today + day))
-            assertSame(known, SportsEventListings.visibleKnown(known, follows))
+            assertSame(current, SportsEventListings.forPage(current, known, follows, today, today + day, now))
+            assertSame(known, SportsEventListings.visibleKnown(known, follows, now))
             assertSame(known, SportsEventListings.withContext(known, emptyList(), now))
         }
     }
@@ -38,13 +38,13 @@ class SportsEventListingsTest {
             val held = delay.apply(listOf(live), 60_000, clock).single()
             assertEquals(GameState.PRE, held.state)
             val follows = choice(selection)
-            assertSame(held, SportsEventListings.visibleKnown(listOf(held), follows).single())
-            assertSame(held, SportsEventListings.forPage(listOf(held), listOf(live), follows, today, today + day).single())
-            assertSame(held, SportsEventListings.forPage(emptyList(), listOf(held), follows, today, today + day).single())
+            assertSame(held, SportsEventListings.visibleKnown(listOf(held), follows, clock).single())
+            assertSame(held, SportsEventListings.forPage(listOf(held), listOf(live), follows, today, today + day, clock).single())
+            assertSame(held, SportsEventListings.forPage(emptyList(), listOf(held), follows, today, today + day, clock).single())
 
             val released = delay.apply(listOf(live), 60_000, now + 61_000).single()
             assertSame(live, released)
-            assertSame(released, SportsEventListings.visibleKnown(listOf(released), follows).single())
+            assertSame(released, SportsEventListings.visibleKnown(listOf(released), follows, now + 61_000).single())
         }
     }
 
@@ -68,7 +68,7 @@ class SportsEventListingsTest {
         val follows = choice(SportsListingSource.GUIDE)
         val page = page(listOf(scheduled, f1), listOf(guide, scheduled, f1), follows)
         assertEquals(setOf(guide.id, f1.id), page.dayEvents.map { it.id }.toSet())
-        assertEquals(listOf(guide.id), SportsEventListings.visibleKnown(listOf(guide, scheduled), follows).map { it.id })
+        assertEquals(listOf(guide.id), SportsEventListings.visibleKnown(listOf(guide, scheduled), follows, now).map { it.id })
     }
 
     @Test fun `source filtering happens before live upcoming and hero caps`() {
@@ -94,7 +94,7 @@ class SportsEventListingsTest {
             assertEquals(listOf(word.id, scheduled.id), rows.rows.single { it.kind == SportsRow.Kind.UPCOMING }.events.map { it.id })
         }
         assertEquals(listOf(word.id), SportsRows.build(known, follows, now) { true }.rows.single { it.kind == SportsRow.Kind.WORD }.events.map { it.id })
-        assertFalse(SportsEventListings.visibleKnown(known, choice(SportsListingSource.SCHEDULE)).any { it.id == word.id })
+        assertFalse(SportsEventListings.visibleKnown(known, choice(SportsListingSource.SCHEDULE), now).any { it.id == word.id })
     }
 
     @Test fun `restoration respects the page horizon and current card identity`() {
@@ -105,7 +105,7 @@ class SportsEventListingsTest {
         val end = event("end", EventSource.FIXTURES, at = today + day)
         val later = event("later", EventSource.FIXTURES, at = today + 20 * day)
         val result = SportsEventListings.forPage(listOf(current), listOf(replacement, before, start, end, later),
-            choice(SportsListingSource.SCHEDULE), today, today + day)
+            choice(SportsListingSource.SCHEDULE), today, today + day, now)
         assertEquals(listOf(current.id, start.id), result.map { it.id })
         assertSame(current, result.first())
     }

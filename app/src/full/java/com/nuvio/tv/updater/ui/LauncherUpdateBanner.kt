@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -27,7 +28,6 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CloudDownload
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -56,7 +56,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 private const val AUTO_DISMISS_MS = 20_000
 
 /**
- * Updates show as a banner across the top of the screen, as in base Nuvio, instead of a popup. Two kinds:
+ * Launcher: updates show as a banner across the top of the screen, as in base Nuvio, instead of a popup. Two kinds:
  *  - a new version: Download / Install, Release notes and Close (download progress fills the banner);
  *  - just updated ([installedNotes] set): "Updated to …", Release notes and Dismiss, closing by itself after 20 seconds,
  *    with a thin bar along the bottom running down right to left. The time pauses while the banner has the highlight.
@@ -79,7 +79,7 @@ internal fun LauncherUpdateBanner(
     var hasFocus by remember { mutableStateOf(false) }
     val downloading = state?.isDownloading == true
     val progress by animateFloatAsState(
-        targetValue = if (downloading) (state.downloadProgress ?: 0f).coerceIn(0f, 1f) else 0f,
+        targetValue = if (downloading) (state?.downloadProgress ?: 0f).coerceIn(0f, 1f) else 0f,
         animationSpec = tween(180),
         label = "updateBannerProgress"
     )
@@ -91,8 +91,8 @@ internal fun LauncherUpdateBanner(
     val subtitle = when {
         justInstalled -> stringResource(R.string.update_banner_see_notes)
         state?.errorMessage != null -> state.errorMessage
-        downloading && state.downloadProgress != null ->
-            stringResource(R.string.update_downloading_progress, (state.downloadProgress * 100).toInt().coerceIn(0, 100))
+        downloading && state?.downloadProgress != null ->
+            stringResource(R.string.update_downloading_progress, ((state.downloadProgress ?: 0f) * 100).toInt().coerceIn(0, 100))
         downloading -> stringResource(R.string.update_preparing_download)
         state?.downloadedApkPath != null && state.optimizeDuringInstall && state.optimizeDuringInstallSupported ->
             stringResource(if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) R.string.update_ready_closes_and_reopens else R.string.update_ready_closes)
@@ -206,7 +206,7 @@ private fun BannerButton(text: String, onClick: () -> Unit, primary: Boolean = f
 }
 
 /**
- * Nuvio One's [UpdateBannerHost], unchanged, with the banner above in place of its popup card. The host
+ * Launcher: Nuvio One's [UpdateBannerHost], unchanged, with the banner above in place of its popup card. The host
  * still handles everything else (unknown-sources prompt, messages); it's only told there is no card to show. Kept
  * as a wrapper so Nuvio One's own update files merge in without conflicts. MainActivity calls this instead.
  */
@@ -224,12 +224,9 @@ fun LauncherUpdateBannerHost(
     content: @Composable () -> Unit
 ) {
     var showReleaseNotes by remember { mutableStateOf(false) }
-    // A newer release first; otherwise "updated to …" once after an update (WhatsNewViewModel), or the release that
-    // was just installed automatically.
-    val whatsNew: com.nuvio.tv.updater.WhatsNewViewModel = androidx.hilt.navigation.compose.hiltViewModel()
-    val installedNotes by whatsNew.notes.collectAsState()
+    // A newer release first; otherwise the release that was just installed.
     val newer = state.update?.takeIf { state.showBanner }
-    val update = newer ?: installedNotes ?: state.installedUpdate?.takeIf { state.showBanner }
+    val update = newer ?: state.installedUpdate?.takeIf { state.showBanner }
 
     UpdateBannerHost(
         state = state.copy(showBanner = false),
@@ -250,7 +247,7 @@ fun LauncherUpdateBannerHost(
                     onDownload = onDownload,
                     onInstall = onInstall,
                     onShowReleaseNotes = { showReleaseNotes = true },
-                    onDismiss = { if (newer == null && installedNotes != null) whatsNew.dismiss() else onDismissBanner() },
+                    onDismiss = onDismissBanner,
                     modifier = Modifier.align(Alignment.TopCenter),
                     paused = showReleaseNotes
                 )

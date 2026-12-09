@@ -22,6 +22,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.window.Dialog
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -143,11 +144,11 @@ fun HomeTopBarHeader(
 
     Row(
         modifier = modifier
-            .padding(end = com.nuvio.tv.mobile.mobileHomeRowPadding(48.dp), top = 28.dp), // Phone edge
+            .padding(end = com.nuvio.tv.mobile.mobileHomeRowPadding(48.dp), top = 28.dp), // Fork: phone edge
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        // What Spotify (or any other app) is playing, like the stock home's Now playing card.
+        // Launcher: what Spotify (or any other app) is playing, like the stock home's Now playing card.
         HomeTopBarPlayingSlot() // Now Playing, and your teams' score (HomeSportsCard)
         HomeVpnChip()
         // Downloads Button

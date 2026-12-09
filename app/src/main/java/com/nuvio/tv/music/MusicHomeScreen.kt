@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -25,6 +26,7 @@ import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -33,6 +35,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -485,7 +489,7 @@ private fun MusicHero(
                 contentAlignment = Alignment.Center
             ) {
                 Box(
-                    Modifier.size(com.nuvio.tv.mobile.mobileDp(212.dp, 140.dp)), // Smaller record on a phone
+                    Modifier.size(com.nuvio.tv.mobile.mobileDp(212.dp, 140.dp)), // Fork: smaller record on a phone
                     contentAlignment = Alignment.Center
                 ) {
                     MusicVinyl(
@@ -540,7 +544,7 @@ private fun MusicHero(
                 }
                 Spacer(Modifier.height(19.dp))
                 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
-                androidx.compose.foundation.layout.FlowRow( // The buttons wrap instead of squeezing on a phone
+                androidx.compose.foundation.layout.FlowRow( // Fork: the buttons wrap instead of squeezing on a phone
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {

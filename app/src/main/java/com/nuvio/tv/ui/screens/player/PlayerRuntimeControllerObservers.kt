@@ -2,6 +2,7 @@ package com.nuvio.tv.ui.screens.player
 
 import android.util.Log
 import com.nuvio.tv.core.player.OpenSubtitlesHasher
+import androidx.media3.common.C
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import com.nuvio.tv.data.local.FrameRateMatchingMode
@@ -10,6 +11,7 @@ import com.nuvio.tv.data.repository.SkipInterval
 import com.nuvio.tv.domain.model.Subtitle
 import com.nuvio.tv.domain.model.WatchProgress
 import com.nuvio.tv.domain.model.enabledAddons
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
@@ -356,10 +358,6 @@ internal fun PlayerRuntimeController.observeSubtitleSettings() {
                     assSubtitleStyle = settings.assSubtitleStyle,
                     loadingOverlayEnabled = settings.loadingOverlayEnabled,
                     showPlayerLoadingStatus = settings.showPlayerLoadingStatus,
-                    showPlaybackInfo = settings.showPlaybackInfo,
-                    hiddenPlayerControls = settings.hiddenPlayerControls,
-                    playerControlOrder = settings.playerControlOrder,
-                    seekPreviewEnabled = settings.seekPreviewEnabled,
                     playbackIssueReportsEnabled = settings.playbackIssueReportsEnabled,
                     showLoadingOverlay = shouldShowOverlay,
                     loadingIssueReportVisible = if (settings.playbackIssueReportsEnabled) {
@@ -458,17 +456,6 @@ internal fun PlayerRuntimeController.observeSubtitleSettings() {
                 mpvView?.applyHardwareDecodeMode(mpvHardwareDecodeModeSetting)
             }
 
-            val previousMpvAnimeUpscaler = mpvAnimeUpscalerEnabledSetting
-            val previousMpvAnimeLineSharpen = mpvAnimeLineSharpenEnabledSetting
-            mpvAnimeUpscalerEnabledSetting = settings.mpvAnimeUpscalerEnabled
-            mpvAnimeLineSharpenEnabledSetting = settings.mpvAnimeLineSharpenEnabled
-            if (isUsingMpvEngine() &&
-                (previousMpvAnimeUpscaler != mpvAnimeUpscalerEnabledSetting ||
-                    previousMpvAnimeLineSharpen != mpvAnimeLineSharpenEnabledSetting)
-            ) {
-                mpvView?.applyAnimeShaders(mpvAnimeUpscalerEnabledSetting, mpvAnimeLineSharpenEnabledSetting)
-            }
-
             val resolvedAudioLanguages = resolvePreferredAudioLanguages(
                 preferredAudioLanguage = settings.preferredAudioLanguage,
                 secondaryPreferredAudioLanguage = settings.secondaryPreferredAudioLanguage,
@@ -524,7 +511,7 @@ internal fun PlayerRuntimeController.observeSubtitleSettings() {
             // Fetch parental guide on first settings emission (after we know
             // whether the feature is enabled). Subsequent emissions skip this.
             if (settings.parentalGuideEnabled && _uiState.value.parentalWarnings.isEmpty()) {
-                fetchParentalGuide(contentId, contentType)
+                fetchParentalGuide(contentId, contentType, currentSeason, currentEpisode)
             }
 
             if (!skipIntroEnabled) {
@@ -547,7 +534,7 @@ internal fun PlayerRuntimeController.observeSubtitleSettings() {
     }
 }
 
-/** Where a recording was left off, as a saved-progress entry the player resumes from. */
+/** Live TV fork: where a recording was left off, as a saved-progress entry the player resumes from. */
 private fun PlayerRuntimeController.recordingResumeProgress(): WatchProgress? {
     val (pos, dur) = com.nuvio.tv.livetv.record.RecordingResume.load(context, contentId) ?: return null
     return WatchProgress(
@@ -557,7 +544,7 @@ private fun PlayerRuntimeController.recordingResumeProgress(): WatchProgress? {
         poster = poster,
         backdrop = null,
         logo = null,
-        videoId = contentId,
+        videoId = contentId ?: return null,
         season = null,
         episode = null,
         episodeTitle = null,
@@ -713,7 +700,7 @@ internal fun PlayerRuntimeController.fetchSkipIntervals(id: String?, season: Int
         val key = "mal:$malId:$malEpisode"
         if (skipIntroFetchedKey == key) return
         skipIntroFetchedKey = key
-        val imdbId = id.takeIf { it.startsWith("tt") } ?: metaImdbId
+        val imdbId = id?.takeIf { it.startsWith("tt") } ?: metaImdbId
         scope.launch {
             val api = withTimeoutOrNull(15_000L) {
                 skipIntroRepository.getSkipIntervalsForMal(malId, malEpisode, imdbId = imdbId, imdbSeason = season, imdbEpisode = episode)
@@ -731,7 +718,7 @@ internal fun PlayerRuntimeController.fetchSkipIntervals(id: String?, season: Int
         val key = "kitsu:$kitsuId:$kitsuEpisode"
         if (skipIntroFetchedKey == key) return
         skipIntroFetchedKey = key
-        val imdbId = id.takeIf { it.startsWith("tt") } ?: metaImdbId
+        val imdbId = id?.takeIf { it.startsWith("tt") } ?: metaImdbId
         scope.launch {
             val api = withTimeoutOrNull(15_000L) {
                 skipIntroRepository.getSkipIntervalsForKitsu(kitsuId, kitsuEpisode, imdbId = imdbId, imdbSeason = season, imdbEpisode = episode)
@@ -865,6 +852,9 @@ internal fun PlayerRuntimeController.cancelStallWatchdog() {
     stallWatchdogJob?.cancel()
     stallWatchdogJob = null
 }
+
+/** Tiny skip past the buffered edge to force Media3 to cancel the in-flight Range request. */
+private val STALL_WATCHDOG_SKIP_PAST_BUFFERED_MS = PlayerStallWatchdogPolicy.SKIP_PAST_BUFFERED_MS
 
 /** Re-seeks past the buffered edge when bufferedPosition stops advancing during buffering. */
 internal fun PlayerRuntimeController.maybeScheduleStallWatchdog() {
@@ -1004,12 +994,16 @@ internal fun PlayerRuntimeController.handleVc1PlaybackFailure(errorMessage: Stri
     val displayMessage = errorMessage?.takeIf { it.isNotBlank() }
         ?: _exoPlayer?.playerError?.toDisplayMessage(context)
         ?: return
+    if (returnToFeatureAfterExtraFailure(displayMessage)) return
+    if (tryNextStream(displayMessage)) return
     cancelFirstFrameWatchdog()
     cancelStallWatchdog()
     cancelStableProgressReset()
     errorRetryJob?.cancel()
     errorRetryJob = null
     releasePlayer(flushPlaybackState = false)
+    // An auto-selected source tries the next matching one before showing the VC-1 error.
+    if (tryFallbackToNextSourceAfterError(displayMessage)) return
     cancelNextEpisodeAutoPlayOnFatalError()
     _uiState.update {
         it.copy(

@@ -49,7 +49,7 @@ private fun idleLabel(minutes: Int): String = when {
 }
 
 /**
- * "Return to profile picker after" in Settings -> Profile. Own file; ProfileSettingsContent makes the one
+ * Launcher: "Return to profile picker after" in Settings -> Profile. Own file; ProfileSettingsContent makes the one
  * call. The limit itself is read by ProfileIdleReturn.
  */
 @Composable
@@ -76,8 +76,7 @@ fun ProfileIdleSettingsSection() {
             title = stringResource(R.string.profile_idle_title),
             subtitle = stringResource(R.string.profile_idle_dialog_subtitle),
             width = 520.dp,
-            suppressFirstKeyUp = false,
-            scrollContent = true
+            suppressFirstKeyUp = false
         ) {
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
                 ProfileIdleStore.OPTIONS_MINUTES.forEach { option ->

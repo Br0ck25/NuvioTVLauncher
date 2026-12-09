@@ -39,13 +39,13 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Groups
 import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.filled.PlayCircle
 import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.SettingsRemote
+import androidx.compose.material.icons.filled.PlayCircle
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.CloudDownload
+import androidx.compose.material.icons.filled.Dns
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.FastForward
 import androidx.compose.material.icons.filled.GridView
@@ -55,13 +55,13 @@ import androidx.compose.material.icons.filled.LiveTv
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Movie
-import androidx.compose.material.icons.filled.VideoLibrary
 import androidx.compose.material.icons.filled.DateRange
-import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.SettingsRemote
+import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.runtime.Composable
@@ -117,6 +117,7 @@ import kotlin.math.roundToInt
 private enum class IntegrationSettingsSection {
     Hub,
     Debrid,
+    Usenet,
     Tmdb,
     MdbList,
     AnimeSkip
@@ -175,29 +176,20 @@ private fun settingsSectionSpec(category: SettingsCategory): SettingsSectionSpec
     SettingsCategory.INTEGRATION -> SettingsSectionSpec(category, stringResource(R.string.settings_integration), Icons.Default.Link, destination = SettingsSectionDestination.Inline)
     SettingsCategory.TRACKING -> SettingsSectionSpec(category, stringResource(R.string.settings_tracking_title), Icons.Default.Sync, destination = SettingsSectionDestination.Inline)
     SettingsCategory.DEFAULT_LAUNCHER -> SettingsSectionSpec(category, stringResource(R.string.settings_default_launcher), Icons.Default.Home, destination = SettingsSectionDestination.Inline)
-    SettingsCategory.REMOTE_BUTTONS -> SettingsSectionSpec(category, stringResource(R.string.settings_remote_buttons), Icons.Default.SettingsRemote, destination = SettingsSectionDestination.Inline)
-    SettingsCategory.VPN -> SettingsSectionSpec(category, stringResource(R.string.settings_vpn), Icons.Default.Shield, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.YOUTUBE -> SettingsSectionSpec(category, "OneTube", Icons.Default.PlayCircle, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.LAUNCHER_BUTTONS -> SettingsSectionSpec(category, stringResource(R.string.settings_remote_buttons), Icons.Default.SettingsRemote, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.VPN -> SettingsSectionSpec(category, stringResource(com.nuvio.vpn.android.R.string.vpn_profiles_title), Icons.Default.Shield, destination = SettingsSectionDestination.Inline)
     SettingsCategory.ADVANCED -> SettingsSectionSpec(category, stringResource(R.string.settings_advanced), Icons.Default.Build, destination = SettingsSectionDestination.Inline)
     SettingsCategory.ABOUT -> SettingsSectionSpec(category, stringResource(R.string.about_title), Icons.Default.Info, destination = SettingsSectionDestination.Inline)
     SettingsCategory.DEBUG -> SettingsSectionSpec(category, stringResource(R.string.settings_debug), Icons.Default.BugReport, destination = SettingsSectionDestination.Inline)
     // Live TV fork
     SettingsCategory.LIVE_TV -> SettingsSectionSpec(category, stringResource(R.string.iptv_settings_live_tv), Icons.Default.LiveTv, destination = SettingsSectionDestination.Inline)
-    SettingsCategory.LIBRARY -> SettingsSectionSpec(category, stringResource(R.string.settings_library), Icons.Default.VideoLibrary, destination = SettingsSectionDestination.Inline)
     SettingsCategory.ON_DEMAND -> SettingsSectionSpec(category, stringResource(R.string.iptv_settings_on_demand), Icons.Default.Movie, destination = SettingsSectionDestination.Inline)
     SettingsCategory.SPORTS -> SettingsSectionSpec(category, "Sports", Icons.Default.EmojiEvents, destination = SettingsSectionDestination.Inline)
-    SettingsCategory.YOUTUBE -> SettingsSectionSpec(category, "OneTube", Icons.Default.PlayCircle, destination = SettingsSectionDestination.Inline)
     SettingsCategory.SIDE_MENU -> SettingsSectionSpec(category, "Menu & Features", Icons.Default.Menu, destination = SettingsSectionDestination.Inline)
     SettingsCategory.CALENDAR -> SettingsSectionSpec(category, "Calendar", Icons.Default.DateRange, destination = SettingsSectionDestination.Inline)
-    SettingsCategory.CURIO -> SettingsSectionSpec(category, "Curio", Icons.Default.Star, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.REMOTE_BUTTONS -> SettingsSectionSpec(category, stringResource(R.string.remote_buttons_title), Icons.Default.SettingsRemote, destination = SettingsSectionDestination.Inline)
     SettingsCategory.EXPERIENCE -> SettingsSectionSpec(category, stringResource(R.string.settings_experience), Icons.Default.Tune, destination = SettingsSectionDestination.Inline)
-}
-
-/**
- * A category to open Settings on, for shortcuts such as the YouTube page's gear. Set it right
- * before navigating; the next Settings screen uses it once and clears it.
- */
-internal object SettingsLaunch {
-    var pendingCategory: SettingsCategory? = null
 }
 
 @Composable
@@ -207,6 +199,7 @@ fun SettingsScreen(
     onNavigateToSportsTeams: () -> Unit = {},
     onNavigateToAddons: () -> Unit = {},
     onNavigateToPlugins: () -> Unit = {},
+    onNavigateToHomeRows: () -> Unit = {},
     onNavigateToAuthQrSignIn: () -> Unit = {},
     onNavigateToManageProfiles: () -> Unit = {},
     onNavigateToSupportersContributors: () -> Unit = {},
@@ -217,6 +210,7 @@ fun SettingsScreen(
     partyViewModel: PartyViewModel = hiltViewModel()
 ) {
     val isPrimaryProfileActive by profileViewModel.isPrimaryProfileActive.collectAsStateWithLifecycle()
+    val isAddonManagementReadOnly by profileViewModel.isAddonManagementReadOnly.collectAsStateWithLifecycle()
     val isWatchPartyAvailable by partyViewModel.party.available.collectAsStateWithLifecycle()
     val experienceModeState by remember(experienceModeViewModel) {
         experienceModeViewModel.mode.map<ExperienceMode?, ExperienceModeLoadState> {
@@ -244,22 +238,18 @@ fun SettingsScreen(
             isEssentialMode = isEssentialMode,
             isDebugBuild = BuildConfig.IS_DEBUG_BUILD,
             isWatchPartyAvailable = isWatchPartyAvailable
-        ).filter { !mobileSettingsView || it != SettingsCategory.DEFAULT_LAUNCHER && it != SettingsCategory.REMOTE_BUTTONS && it != SettingsCategory.SIDE_MENU } // A phone has no launcher role or remote buttons
+        ).filter { !mobileSettingsView || it != SettingsCategory.DEFAULT_LAUNCHER && it != SettingsCategory.LAUNCHER_BUTTONS && it != SettingsCategory.REMOTE_BUTTONS && it != SettingsCategory.SIDE_MENU } // Fork: a phone has no launcher role or remote buttons
     }
     val visibleSections = visibleCategories.map { category -> settingsSectionSpec(category) }
 
     val isRtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
-    val isHorizonStyle = NuvioTheme.settingsUiStyle == SettingsUiStyle.HORIZON || com.nuvio.tv.mobile.rememberIsMobileView() // Phone uses the top tab rail
+    val isHorizonStyle = NuvioTheme.settingsUiStyle == SettingsUiStyle.HORIZON || com.nuvio.tv.mobile.rememberIsMobileView() // Fork: phone uses the top tab rail
     var selectedCategory by rememberSaveable {
         mutableStateOf(
-            SettingsLaunch.pendingCategory
-                ?: visibleSections.firstOrNull()?.category
-                ?: SettingsCategory.APPEARANCE
+            visibleSections.firstOrNull()?.category ?: SettingsCategory.APPEARANCE
         )
     }
-    var mobileDetailOpen by rememberSaveable { mutableStateOf(SettingsLaunch.pendingCategory != null) } // Phone shows a list first
-    // A shortcut only chooses the first screen; the next visit starts normally.
-    LaunchedEffect(Unit) { SettingsLaunch.pendingCategory = null }
+    var mobileDetailOpen by rememberSaveable { mutableStateOf(false) } // Fork: phone shows a list first
     val railFocusRequesters = remember(visibleSections) {
         visibleSections.associate { it.category to FocusRequester() }
     }
@@ -273,15 +263,15 @@ fun SettingsScreen(
             SettingsCategory.CONTENT_DISCOVERY to FocusRequester(),
             SettingsCategory.INTEGRATION to FocusRequester(),
             SettingsCategory.TRACKING to FocusRequester(),
-            SettingsCategory.VPN to FocusRequester(),
             SettingsCategory.LIVE_TV to FocusRequester(),
-            SettingsCategory.LIBRARY to FocusRequester(),
             SettingsCategory.ON_DEMAND to FocusRequester(),
             SettingsCategory.SPORTS to FocusRequester(),
-            SettingsCategory.YOUTUBE to FocusRequester(),
+            SettingsCategory.VPN to FocusRequester(),
             SettingsCategory.SIDE_MENU to FocusRequester(),
             SettingsCategory.CALENDAR to FocusRequester(),
-            SettingsCategory.CURIO to FocusRequester(),
+            SettingsCategory.REMOTE_BUTTONS to FocusRequester(),
+            SettingsCategory.LAUNCHER_BUTTONS to FocusRequester(),
+            SettingsCategory.YOUTUBE to FocusRequester(),
             SettingsCategory.PLAYBACK to FocusRequester(),
             SettingsCategory.DEFAULT_LAUNCHER to FocusRequester(),
             SettingsCategory.ADVANCED to FocusRequester(),
@@ -292,6 +282,7 @@ fun SettingsScreen(
     val railContainerFocusRequester = remember { FocusRequester() }
     val integrationHubFocusRequester = remember { FocusRequester() }
     val integrationDebridFocusRequester = remember { FocusRequester() }
+    val integrationUsenetFocusRequester = remember { FocusRequester() }
     val integrationTmdbFocusRequester = remember { FocusRequester() }
     val integrationMdbListFocusRequester = remember { FocusRequester() }
     val integrationAnimeSkipFocusRequester = remember { FocusRequester() }
@@ -299,10 +290,6 @@ fun SettingsScreen(
     var integrationHubReturnSection by remember { mutableStateOf(IntegrationSettingsSection.Hub) }
     var pendingContentFocusCategory by remember { mutableStateOf<SettingsCategory?>(null) }
     var pendingContentFocusRequestId by remember { mutableLongStateOf(0L) }
-    var pendingPlaybackSection by remember { mutableStateOf<PlaybackSection?>(null) }
-    var showSettingsSearch by rememberSaveable { mutableStateOf(false) }
-    var restoreSearchFocus by remember { mutableStateOf(false) }
-    val searchButtonFocus = remember { FocusRequester() }
     // Saveable so it survives a trip out to one of the screens a category opens. The pane bounces
     // focus back to the rail whenever it gains focus while this is false, so a plain remember made
     // every return from those screens land on the rail rather than where the user had been.
@@ -419,37 +406,6 @@ fun SettingsScreen(
 
     val focusManager = LocalFocusManager.current
 
-    fun dismissSettingsSearch() {
-        showSettingsSearch = false
-        restoreSearchFocus = true
-    }
-
-    fun openSearchResult(result: SettingsSearchResult) {
-        showSettingsSearch = false
-        mobileDetailOpen = true // A search hit opens its section on the phone
-        restoreSearchFocus = false
-        pendingPlaybackSection = result.playbackSection
-        when (result.route) {
-            SettingsSearchRoute.CloudStream -> onNavigateToPlugins()
-            SettingsSearchRoute.Addons -> onNavigateToAddons()
-            SettingsSearchRoute.LiveTv -> onNavigateToLiveTv()
-            SettingsSearchRoute.None -> {
-                allowDetailAutofocus = true
-                selectedCategory = result.category
-                pendingContentFocusCategory = result.category
-                pendingContentFocusRequestId += 1L
-            }
-        }
-    }
-
-    LaunchedEffect(restoreSearchFocus, showSettingsSearch) {
-        if (restoreSearchFocus && !showSettingsSearch) {
-            withFrameNanos { }
-            runCatching { searchButtonFocus.requestFocus() }
-            restoreSearchFocus = false
-        }
-    }
-
     LaunchedEffect(visibleSections) {
         if (visibleSections.none { it.category == selectedCategory }) {
             selectedCategory = visibleSections.firstOrNull()?.category ?: SettingsCategory.APPEARANCE
@@ -495,7 +451,7 @@ fun SettingsScreen(
             .fillMaxSize()
             .background(NuvioTheme.colors.Background)
             .padding(
-                start = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxl, 0.dp), // Full width on the phone
+                start = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxl, 0.dp), // Fork: full width on the phone
                 end = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxl, 0.dp),
                 top = com.nuvio.tv.mobile.mobileDp(if (showBuiltInHeader) NuvioTheme.spacing.xl else 68.dp, 0.dp),
                 bottom = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xl, 0.dp)
@@ -523,7 +479,6 @@ fun SettingsScreen(
                         integrationSection = IntegrationSettingsSection.Hub
                         integrationHubReturnSection = IntegrationSettingsSection.Hub
                     }
-                    pendingPlaybackSection = null
                     allowDetailAutofocus = true
                     selectedCategory = section.category
                     pendingContentFocusCategory = section.category
@@ -557,7 +512,7 @@ fun SettingsScreen(
                 }
             }
 
-            if (com.nuvio.tv.mobile.rememberIsMobileView() && !mobileDetailOpen) { // The phone's Settings list (mobile/MobileSettingsList.kt)
+            if (com.nuvio.tv.mobile.rememberIsMobileView() && !mobileDetailOpen) { // Fork: the phone's Settings list (mobile/MobileSettingsList.kt)
                 com.nuvio.tv.mobile.MobileSettingsList(
                     entries = visibleSections.mapIndexed { index, section ->
                         com.nuvio.tv.mobile.MobileSettingsEntry(
@@ -566,7 +521,6 @@ fun SettingsScreen(
                             onClick = { onSectionClick(section); mobileDetailOpen = true },
                         )
                     },
-                    onSearch = { showSettingsSearch = true },
                 )
             } else if (isHorizonStyle) {
                 var topBarCoordinates by remember { mutableStateOf<LayoutCoordinates?>(null) }
@@ -580,7 +534,7 @@ fun SettingsScreen(
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .then(if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.size(0.dp) else Modifier) // No tab rail on the phone
+                            .then(if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.size(0.dp) else Modifier) // Fork: no tab rail on the phone
                             .onGloballyPositioned { topBarCoordinates = it }
                     ) {
                         focusedTabBounds?.let { bounds ->
@@ -653,16 +607,6 @@ fun SettingsScreen(
                             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm, Alignment.CenterHorizontally),
                             contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.xs)
                         ) {
-                            item(key = "settings_search_tab") {
-                                SettingsTopBarTab(
-                                    title = "Search",
-                                    icon = Icons.Default.Search,
-                                    isSelected = false,
-                                    focusRequester = searchButtonFocus,
-                                    onFocused = { focusedTabCategory = null },
-                                    onClick = { showSettingsSearch = true }
-                                )
-                            }
                             itemsIndexed(
                                 items = visibleSections,
                                 key = { _, section -> section.category }
@@ -709,7 +653,7 @@ fun SettingsScreen(
                         SettingsHorizontalScrollIndicators(state = railListState)
                     }
 
-                    if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Back arrow and section name above the opened section
+                    if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Fork: back arrow and section name above the opened section
                         com.nuvio.tv.mobile.MobileSettingsHeader(
                             title = visibleSections.firstOrNull { it.category == selectedCategory }?.title ?: "",
                             onBack = { mobileDetailOpen = false },
@@ -754,7 +698,6 @@ fun SettingsScreen(
                                 selectedCategory = animatedCategory,
                                 isEssentialMode = isEssentialMode,
                                 allowDetailAutofocus = allowDetailAutofocus,
-                                initialPlaybackSection = pendingPlaybackSection,
                                 contentFocusRequesters = contentFocusRequesters,
                                 experienceModeViewModel = experienceModeViewModel,
                                 integrationSection = integrationSection,
@@ -767,12 +710,15 @@ fun SettingsScreen(
                                 integrationHubReturnSection = integrationHubReturnSection,
                                 integrationHubFocusRequester = integrationHubFocusRequester,
                                 integrationDebridFocusRequester = integrationDebridFocusRequester,
+                                integrationUsenetFocusRequester = integrationUsenetFocusRequester,
                                 integrationTmdbFocusRequester = integrationTmdbFocusRequester,
                                 integrationMdbListFocusRequester = integrationMdbListFocusRequester,
                                 integrationAnimeSkipFocusRequester = integrationAnimeSkipFocusRequester,
                                 onNavigateToManageProfiles = onNavigateToManageProfiles,
                                 onNavigateToAddons = onNavigateToAddons,
                                 onNavigateToPlugins = onNavigateToPlugins,
+                                onNavigateToHomeRows = onNavigateToHomeRows,
+                                isAddonManagementReadOnly = isAddonManagementReadOnly,
                                 onNavigateToAuthQrSignIn = onNavigateToAuthQrSignIn,
                                 onNavigateToSupportersContributors = onNavigateToSupportersContributors,
                                 onNavigateToLicensesAttributions = onNavigateToLicensesAttributions,
@@ -789,7 +735,7 @@ fun SettingsScreen(
             ) {
                 Box(
                     modifier = Modifier
-                        .width(250.dp)
+                        .width(220.dp)
                         .fillMaxHeight()
                 ) {
                     LazyColumn(
@@ -847,19 +793,6 @@ fun SettingsScreen(
                             },
                         verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterVertically)
                     ) {
-                        item(key = "settings_search_row") {
-                            Column {
-                                SettingsRailButton(
-                                    title = "Search settings",
-                                    icon = Icons.Default.Search,
-                                    isSelected = false,
-                                    focusRequester = searchButtonFocus,
-                                    onFocused = { focusedTabCategory = null },
-                                    onClick = { showSettingsSearch = true }
-                                )
-                                SettingsRailDivider()
-                            }
-                        }
                         itemsIndexed(
                             items = visibleSections,
                             key = { _, section -> section.category }
@@ -929,7 +862,6 @@ fun SettingsScreen(
                         selectedCategory = selectedCategory,
                         isEssentialMode = isEssentialMode,
                         allowDetailAutofocus = allowDetailAutofocus,
-                        initialPlaybackSection = pendingPlaybackSection,
                         contentFocusRequesters = contentFocusRequesters,
                         experienceModeViewModel = experienceModeViewModel,
                         integrationSection = integrationSection,
@@ -942,12 +874,15 @@ fun SettingsScreen(
                         integrationHubReturnSection = integrationHubReturnSection,
                         integrationHubFocusRequester = integrationHubFocusRequester,
                         integrationDebridFocusRequester = integrationDebridFocusRequester,
+                        integrationUsenetFocusRequester = integrationUsenetFocusRequester,
                         integrationTmdbFocusRequester = integrationTmdbFocusRequester,
                         integrationMdbListFocusRequester = integrationMdbListFocusRequester,
                         integrationAnimeSkipFocusRequester = integrationAnimeSkipFocusRequester,
                         onNavigateToManageProfiles = onNavigateToManageProfiles,
                         onNavigateToAddons = onNavigateToAddons,
                         onNavigateToPlugins = onNavigateToPlugins,
+                        onNavigateToHomeRows = onNavigateToHomeRows,
+                        isAddonManagementReadOnly = isAddonManagementReadOnly,
                         onNavigateToAuthQrSignIn = onNavigateToAuthQrSignIn,
                         onNavigateToSupportersContributors = onNavigateToSupportersContributors,
                         onNavigateToLicensesAttributions = onNavigateToLicensesAttributions,
@@ -958,14 +893,6 @@ fun SettingsScreen(
             }
             }
         }
-        if (showSettingsSearch) {
-            SettingsSearchOverlay(
-                sections = visibleSections,
-                isEssentialMode = isEssentialMode,
-                onDismiss = { dismissSettingsSearch() },
-                onOpen = { result -> openSearchResult(result) }
-            )
-        }
     }
 }
 
@@ -974,7 +901,6 @@ private fun SettingsDetailPane(
     selectedCategory: SettingsCategory,
     isEssentialMode: Boolean,
     allowDetailAutofocus: Boolean,
-    initialPlaybackSection: PlaybackSection? = null,
     contentFocusRequesters: Map<SettingsCategory, FocusRequester>,
     experienceModeViewModel: ExperienceModeSettingsViewModel,
     integrationSection: IntegrationSettingsSection,
@@ -982,12 +908,15 @@ private fun SettingsDetailPane(
     integrationHubReturnSection: IntegrationSettingsSection,
     integrationHubFocusRequester: FocusRequester,
     integrationDebridFocusRequester: FocusRequester,
+    integrationUsenetFocusRequester: FocusRequester,
     integrationTmdbFocusRequester: FocusRequester,
     integrationMdbListFocusRequester: FocusRequester,
     integrationAnimeSkipFocusRequester: FocusRequester,
     onNavigateToManageProfiles: () -> Unit,
     onNavigateToAddons: () -> Unit,
     onNavigateToPlugins: () -> Unit,
+    onNavigateToHomeRows: () -> Unit,
+    isAddonManagementReadOnly: Boolean,
     onNavigateToAuthQrSignIn: () -> Unit,
     onNavigateToSupportersContributors: () -> Unit,
     onNavigateToLicensesAttributions: () -> Unit,
@@ -995,6 +924,13 @@ private fun SettingsDetailPane(
     onNavigateToSportsTeams: () -> Unit = {}
 ) {
     when (selectedCategory) {
+        SettingsCategory.VPN -> VpnSettingsContent(
+            initialFocusRequester = if (allowDetailAutofocus) {
+                contentFocusRequesters[SettingsCategory.VPN]
+            } else {
+                null
+            }
+        )
         SettingsCategory.EXPERIENCE -> EssentialAdvancedSettingsContent(
             experienceModeViewModel = experienceModeViewModel,
             initialFocusRequester = if (allowDetailAutofocus) {
@@ -1048,13 +984,19 @@ private fun SettingsDetailPane(
                     contentFocusRequesters[SettingsCategory.PLAYBACK]
                 } else {
                     null
-                },
-                initialSection = initialPlaybackSection
+                }
             )
         }
-        SettingsCategory.REMOTE_BUTTONS -> ButtonMapperSettingsContent(
+        SettingsCategory.YOUTUBE -> YouTubeSettingsContent(
             initialFocusRequester = if (allowDetailAutofocus) {
-                contentFocusRequesters[SettingsCategory.REMOTE_BUTTONS]
+                contentFocusRequesters[SettingsCategory.YOUTUBE]
+            } else {
+                null
+            }
+        )
+        SettingsCategory.LAUNCHER_BUTTONS -> ButtonMapperSettingsContent(
+            initialFocusRequester = if (allowDetailAutofocus) {
+                contentFocusRequesters[SettingsCategory.LAUNCHER_BUTTONS]
             } else {
                 null
             }
@@ -1096,6 +1038,7 @@ private fun SettingsDetailPane(
             },
             hubFocusRequester = integrationHubFocusRequester,
             debridFocusRequester = integrationDebridFocusRequester,
+            usenetFocusRequester = integrationUsenetFocusRequester,
             tmdbFocusRequester = integrationTmdbFocusRequester,
             mdbListFocusRequester = integrationMdbListFocusRequester,
             animeSkipFocusRequester = integrationAnimeSkipFocusRequester,
@@ -1113,7 +1056,9 @@ private fun SettingsDetailPane(
         SettingsCategory.CONTENT_DISCOVERY -> ContentDiscoverySettingsContent(
             onNavigateToAddons = onNavigateToAddons,
             onNavigateToPlugins = onNavigateToPlugins,
+            onNavigateToHomeRows = onNavigateToHomeRows,
             showPlugins = AppFeaturePolicy.pluginsEnabled && !isEssentialMode,
+            showHomeRows = !isEssentialMode && !isAddonManagementReadOnly,
             initialFocusRequester = if (allowDetailAutofocus) {
                 contentFocusRequesters[SettingsCategory.CONTENT_DISCOVERY]
             } else {
@@ -1144,20 +1089,6 @@ private fun SettingsDetailPane(
                 null
             }
         )
-        SettingsCategory.LIBRARY -> LibrarySettingsContent(
-            initialFocusRequester = if (allowDetailAutofocus) {
-                contentFocusRequesters[SettingsCategory.LIBRARY]
-            } else {
-                null
-            }
-        )
-        SettingsCategory.YOUTUBE -> YouTubeSettingsContent(
-            initialFocusRequester = if (allowDetailAutofocus) {
-                contentFocusRequesters[SettingsCategory.YOUTUBE]
-            } else {
-                null
-            }
-        )
         SettingsCategory.ON_DEMAND -> LiveTvSettingsContent(
             page = LiveTvPage.ON_DEMAND,
             initialFocusRequester = if (allowDetailAutofocus) {
@@ -1180,9 +1111,9 @@ private fun SettingsDetailPane(
                 null
             }
         )
-        SettingsCategory.CURIO -> CurioSettingsContent(
+        SettingsCategory.REMOTE_BUTTONS -> com.nuvio.tv.remote.ui.RemoteButtonsSettingsContent(
             initialFocusRequester = if (allowDetailAutofocus) {
-                contentFocusRequesters[SettingsCategory.CURIO]
+                contentFocusRequesters[SettingsCategory.REMOTE_BUTTONS]
             } else {
                 null
             }
@@ -1191,13 +1122,6 @@ private fun SettingsDetailPane(
             onOpenTeams = onNavigateToSportsTeams,
             initialFocusRequester = if (allowDetailAutofocus) {
                 contentFocusRequesters[SettingsCategory.SPORTS]
-            } else {
-                null
-            }
-        )
-        SettingsCategory.VPN -> VpnSettingsContent(
-            initialFocusRequester = if (allowDetailAutofocus) {
-                contentFocusRequesters[SettingsCategory.VPN]
             } else {
                 null
             }
@@ -1283,6 +1207,7 @@ private fun IntegrationSettingsContent(
     initialFocusRequester: FocusRequester?,
     hubFocusRequester: FocusRequester,
     debridFocusRequester: FocusRequester,
+    usenetFocusRequester: FocusRequester,
     tmdbFocusRequester: FocusRequester,
     mdbListFocusRequester: FocusRequester,
     animeSkipFocusRequester: FocusRequester,
@@ -1295,6 +1220,7 @@ private fun IntegrationSettingsContent(
         IntegrationSettingsSection.Hub ->
             initialFocusRequester ?: hubFocusRequester
         IntegrationSettingsSection.Debrid -> debridFocusRequester
+        IntegrationSettingsSection.Usenet -> usenetFocusRequester
         IntegrationSettingsSection.Tmdb -> tmdbFocusRequester
         IntegrationSettingsSection.MdbList -> mdbListFocusRequester
         IntegrationSettingsSection.AnimeSkip -> animeSkipFocusRequester
@@ -1308,6 +1234,7 @@ private fun IntegrationSettingsContent(
         val requester = when (selectedSection) {
             IntegrationSettingsSection.Hub -> hubEntryFocusRequester
             IntegrationSettingsSection.Debrid -> debridFocusRequester
+            IntegrationSettingsSection.Usenet -> usenetFocusRequester
             IntegrationSettingsSection.Tmdb -> tmdbFocusRequester
             IntegrationSettingsSection.MdbList -> mdbListFocusRequester
             IntegrationSettingsSection.AnimeSkip -> animeSkipFocusRequester
@@ -1344,6 +1271,19 @@ private fun IntegrationSettingsContent(
                                     leadingIcon = Icons.Default.CloudDownload,
                                     onClick = { onSelectSection(IntegrationSettingsSection.Debrid) },
                                     modifier = if (hubEntryTargetSection == IntegrationSettingsSection.Debrid) {
+                                        Modifier.focusRequester(hubEntryFocusRequester)
+                                    } else {
+                                        Modifier
+                                    }
+                                )
+                            }
+                            item(key = "integration_hub_usenet") {
+                                SettingsActionRow(
+                                    title = stringResource(R.string.usenet_title),
+                                    subtitle = stringResource(R.string.settings_usenet_subtitle),
+                                    leadingIcon = Icons.Default.Dns,
+                                    onClick = { onSelectSection(IntegrationSettingsSection.Usenet) },
+                                    modifier = if (hubEntryTargetSection == IntegrationSettingsSection.Usenet) {
                                         Modifier.focusRequester(hubEntryFocusRequester)
                                     } else {
                                         Modifier
@@ -1400,6 +1340,10 @@ private fun IntegrationSettingsContent(
             DebridSettingsContent(
                 initialFocusRequester = debridFocusRequester
             )
+        }
+
+        IntegrationSettingsSection.Usenet -> {
+            UsenetSettingsContent(initialFocusRequester = usenetFocusRequester)
         }
 
         IntegrationSettingsSection.Tmdb -> {

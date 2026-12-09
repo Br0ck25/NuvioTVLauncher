@@ -10,7 +10,7 @@ on:
       - "app/**"
       - "scripts/**"
       - "docs/MAP.md"
-      - "NUVIO_ONE_BASE"
+      - "UPSTREAM_BASE"
   workflow_dispatch:
 
 concurrency:

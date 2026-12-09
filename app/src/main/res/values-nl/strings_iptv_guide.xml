@@ -1,27 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_guide_bell_on">"Bel aan"</string>
-    <string name="iptv_guide_deselect_all">"Alles deselecteren"</string>
-    <string name="iptv_guide_today">"Vandaag"</string>
-    <string name="iptv_guide_tomorrow">"Morgen"</string>
-    <string name="iptv_guide_yesterday">"Gisteren"</string>
-    <string name="iptv_guide_recordings">"Opnames"</string>
-    <string name="iptv_guide_channel">"Zender"</string>
-    <string name="iptv_guide_description">"Beschrijving"</string>
-    <string name="iptv_guide_record">"Opnemen"</string>
-    <string name="iptv_guide_loading">"Laden…"</string>
-    <string name="iptv_vod_save_title">"Wijzigingen opslaan?"</string>
-    <string name="iptv_vod_movies">"Films"</string>
-    <string name="iptv_vod_dont_save">"Niet opslaan"</string>
-    <string name="iptv_vod_manage_groups">"VOD-groepen beheren"</string>
-    <string name="iptv_vod_default">"Standaard"</string>
-    <string name="iptv_vod_series">"Series"</string>
-    <string name="iptv_vod_reset_default">"Standaard herstellen"</string>
-    <string name="iptv_vod_manage_help">"Groepen op deze pagina tonen, verbergen, sorteren, hernoemen en herordenen."</string>
-    <string name="iptv_vod_save_body">"Je hebt enkele groepen gewijzigd. Opslaan voordat je weggaat?"</string>
-    <string name="iptv_vod_rename_group">"Groep hernoemen"</string>
-    <string name="iptv_vod_sort_group">"%1$s sorteren"</string>
-    <string name="iptv_vod_default_sort">"Standaard (%1$s)"</string>
     <string name="iptv_guide_add_favorite_group">"Toevoegen aan favoriete groepen"</string>
     <string name="iptv_guide_remove_favorite_group">"Verwijderen uit favoriete groepen"</string>
+    <string name="iptv_guide_no_description">"Geen beschrijving beschikbaar."</string>
 </resources>

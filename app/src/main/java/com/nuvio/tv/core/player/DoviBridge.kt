@@ -37,13 +37,6 @@ object DoviBridge {
     val isLibraryLoaded: Boolean
         get() = nativeLoaded
 
-    /**
-     * True only when the library loaded AND the conversion really works (the startup self-test passed).
-     * A loaded library alone is not enough: on devices where conversion returns nothing, AUTO picked
-     * DV8.1 and played a black picture with audio.
-     */
-    fun isConversionUsable(): Boolean = isLibraryLoaded && runStartupSelfTest("").passed
-
     fun isAvailable(): Boolean = isNativeEnabledInBuild && nativeLoaded
 
     fun getBridgeVersionOrNull(): String? {
@@ -194,6 +187,18 @@ object DoviBridge {
     fun getConversionCallCount(): Long = conversionCallCount.get()
 
     fun getConversionSuccessCount(): Long = conversionSuccessCount.get()
+
+    fun convertDv7RpuToDv81(payload: ByteArray, mode: Int = 1): ByteArray? {
+        if (!isAvailable() || payload.isEmpty()) return null
+        conversionCallCount.incrementAndGet()
+        val converted = runCatching { nativeConvertDv7RpuToDv81(payload, mode) }
+            .onFailure { Log.w(TAG, "Conversion failed: ${it.message}") }
+            .getOrNull()
+        if (converted != null && converted.isNotEmpty()) {
+            conversionSuccessCount.incrementAndGet()
+        }
+        return converted
+    }
 
     // Reusable output buffer for the non-allocating path. Sized for typical RPU NALs; grows on
     // demand if the native side reports a larger required size (see negative-return contract

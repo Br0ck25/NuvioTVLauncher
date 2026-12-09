@@ -12,6 +12,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -84,8 +85,8 @@ import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.artworkAt
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
-import com.nuvio.tv.ui.util.formatMediaTime
 import kotlin.math.abs
+import kotlin.math.max
 
 /** Nuvio One's Music palette: an ink canvas with album-derived violet/cyan light. */
 internal object MusicPalette {
@@ -428,6 +429,7 @@ internal fun MusicTrackRow(
     song: Song,
     index: Int,
     isCurrent: Boolean,
+    isPlaying: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     showArtwork: Boolean = true
@@ -780,6 +782,17 @@ internal fun MusicEmptyState(
 }
 
 /** "3:07" / "1:02:44"; negative or unknown lengths become "0:00". */
+internal fun formatMusicTime(milliseconds: Long): String {
+    val totalSeconds = max(0L, milliseconds / 1000L)
+    val hours = totalSeconds / 3600L
+    val minutes = (totalSeconds % 3600L) / 60L
+    val seconds = totalSeconds % 60L
+    return if (hours > 0) {
+        "%d:%02d:%02d".format(hours, minutes, seconds)
+    } else {
+        "%d:%02d".format(minutes, seconds)
+    }
+}
 
 /**
  * A TV text field that does not open the keyboard just because it received focus. The remote

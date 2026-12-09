@@ -50,8 +50,7 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
     var actionsFor by remember { mutableStateOf<com.nuvio.tv.core.apps.InstalledApp?>(null) }
     val move = rememberAppMoveState()
     val gridState = rememberLazyGridState()
-    // The same tile as the Home rows.
-    val tileWidth = com.nuvio.tv.ui.components.rememberHomeTile()?.width ?: 176.dp
+    val tileWidth = 176.dp
     val gridCellWidth = com.nuvio.tv.core.apps.AppTileShapeStore.widthFor(tileWidth, com.nuvio.tv.core.apps.rememberAppTileShape(menu = true))
     val context = LocalContext.current
     LaunchedEffect(apps.isNotEmpty()) {

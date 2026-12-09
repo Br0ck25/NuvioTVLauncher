@@ -56,8 +56,7 @@ import kotlinx.coroutines.launch
 @Composable
 internal fun UpdateReleaseNotesDialog(
     update: AppUpdate,
-    onDismiss: () -> Unit,
-    dialogTitle: String? = null
+    onDismiss: () -> Unit
 ) {
     val dismissFocusRequester = remember { FocusRequester() }
     val scrollState = rememberScrollState()
@@ -72,7 +71,7 @@ internal fun UpdateReleaseNotesDialog(
 
     NuvioDialog(
         onDismiss = onDismiss,
-        title = dialogTitle ?: stringResource(R.string.update_release_notes),
+        title = stringResource(R.string.update_release_notes),
         subtitle = update.title,
         width = 680.dp,
         suppressFirstKeyUp = false

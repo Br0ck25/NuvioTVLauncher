@@ -162,6 +162,7 @@ object MusicPhoneSetup {
                     }
                     scope.launch {
                         MusicSpotifyImport.import(
+                            app,
                             playlist,
                             onProgress = { done, total ->
                                 _state.update {

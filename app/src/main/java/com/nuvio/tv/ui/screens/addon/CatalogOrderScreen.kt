@@ -22,11 +22,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.filled.Reorder
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.runtime.Composable
@@ -75,8 +78,33 @@ fun CatalogOrderScreen(
     onBackPress: () -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    // Live TV fork: adding and changing Live TV / Sports rows.
     val rowsSetup: com.nuvio.tv.livetv.home.HomeRowsSetupViewModel = hiltViewModel()
+    var addingRow by remember { mutableStateOf(false) }
+    var editingRowId by remember { mutableStateOf<String?>(null) }
+    val liveRows by rowsSetup.rows.collectAsState()
     val emptyRowIds by rowsSetup.emptyRowIds.collectAsState()
+    val playlistNames by rowsSetup.playlistNames.collectAsState()
+    if (addingRow) {
+        com.nuvio.tv.livetv.home.AddHomeRowDialog(viewModel = rowsSetup, onDismiss = { addingRow = false })
+    }
+    editingRowId?.let { id ->
+        val row = liveRows.firstOrNull { it.id == id }
+        if (row == null) editingRowId = null
+        else com.nuvio.tv.livetv.home.HomeRowOptionsDialog(row = row, viewModel = rowsSetup, onDismiss = { editingRowId = null })
+    }
+    // Live TV fork: Add a row, and naming rows with their playlist, under the header.
+    val liveRowHeaderExtras: @Composable () -> Unit = {
+        AddLiveRowCard(onClick = { addingRow = true })
+        Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
+        com.nuvio.tv.ui.screens.settings.SettingsToggleRow(
+            title = stringResource(R.string.home_rows_playlist_names),
+            subtitle = stringResource(R.string.home_rows_playlist_names_hint),
+            checked = playlistNames,
+            onToggle = { rowsSetup.setPlaylistNames(!playlistNames) }
+        )
+        Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
+    }
     val pinToMoveNotice = stringResource(R.string.catalog_order_pin_to_move_toast)
     var pinnedNoticeMessage by remember { mutableStateOf<String?>(null) }
     var pinnedNoticeNonce by remember { mutableIntStateOf(0) }
@@ -130,6 +158,7 @@ fun CatalogOrderScreen(
                         followAddonsOrder = uiState.followAddonsOrder,
                         movingKey = uiState.movingKey,
                         onToggleFollowAddons = viewModel::toggleFollowAddonsOrder,
+                        extras = liveRowHeaderExtras,
                     )
                     Text(
                         text = stringResource(R.string.catalog_order_empty),
@@ -167,6 +196,7 @@ fun CatalogOrderScreen(
                             followAddonsOrder = uiState.followAddonsOrder,
                             movingKey = uiState.movingKey,
                             onToggleFollowAddons = viewModel::toggleFollowAddonsOrder,
+                            extras = liveRowHeaderExtras,
                         )
                     },
                     useHeaderAwareBringIntoView = true,
@@ -183,6 +213,7 @@ fun CatalogOrderScreen(
                         },
                         onToggleEnabled = { viewModel.toggleCatalogEnabled(item.disableKey) },
                         actionsEnabled = uiState.movingKey == null || isMoving,
+                        onEdit = item.liveRow?.let { r -> { editingRowId = r.id } },
                         hiddenEmpty = item.liveRow?.id?.let { it in emptyRowIds } == true,
                     )
                 }
@@ -240,6 +271,7 @@ private fun CatalogOrderHeader(
     followAddonsOrder: Boolean,
     movingKey: String?,
     onToggleFollowAddons: (Boolean) -> Unit,
+    extras: @Composable () -> Unit = {},
 ) {
     Column(modifier = Modifier.fillMaxWidth()) {
     Text(
@@ -311,6 +343,7 @@ private fun CatalogOrderHeader(
         }
     }
     Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
+    extras()
     }
 }
 
@@ -323,6 +356,8 @@ private fun CatalogOrderCard(
     onPinnedMoveAttempt: () -> Unit,
     onToggleEnabled: () -> Unit,
     actionsEnabled: Boolean,
+    onEdit: (() -> Unit)? = null,
+    /** Live TV fork: a row left off Home for now, having nothing to show. */
     hiddenEmpty: Boolean = false,
 ) {
     val cardColor by animateColorAsState(
@@ -361,32 +396,37 @@ private fun CatalogOrderCard(
             ) {
                 Column {
                     val live = item.liveRow
-                    val typeName = when (live?.kind) {
-                        com.nuvio.tv.livetv.home.HomeLiveRow.KIND_CHANNELS -> stringResource(R.string.home_rows_type_live)
+                    val typeText = when (live?.kind) {
                         com.nuvio.tv.livetv.home.HomeLiveRow.KIND_SPORTS -> stringResource(R.string.home_rows_type_sports)
+                        com.nuvio.tv.livetv.home.HomeLiveRow.KIND_CHANNELS -> stringResource(R.string.home_rows_type_live)
                         com.nuvio.tv.livetv.home.HomeLiveRow.KIND_VOD -> stringResource(R.string.home_rows_type_vod)
+                        com.nuvio.tv.livetv.home.HomeLiveRow.KIND_DOWNLOADS,
+                        com.nuvio.tv.livetv.home.HomeLiveRow.KIND_RECORDINGS -> stringResource(R.string.home_rows_section_saved)
                         else -> item.typeLabel.toDisplayTypeLabel()
                     }
                     Text(
-                        text = if (typeName.isBlank()) item.catalogName else "${item.catalogName} - $typeName",
+                        text = "${item.catalogName} - $typeText",
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                         color = if (item.isDisabled) NuvioTheme.colors.TextSecondary else NuvioTheme.colors.TextPrimary
                     )
                     Spacer(modifier = Modifier.height(NuvioTheme.spacing.xs))
                     val subtitle = if (item.isPinnedToTop) {
                         "${item.addonName} • ${stringResource(R.string.catalog_order_pinned_to_top)}"
-                    } else if (live != null) {
-                        stringResource(
-                            when (live.kind) {
-                                com.nuvio.tv.livetv.home.HomeLiveRow.KIND_CHANNELS -> R.string.home_rows_desc_channels
-                                com.nuvio.tv.livetv.home.HomeLiveRow.KIND_SPORTS -> R.string.home_rows_desc_sports
-                                else -> R.string.home_rows_desc_vod
-                            },
-                            typeName,
+                    } else when (live?.kind) {
+                        com.nuvio.tv.livetv.home.HomeLiveRow.KIND_SPORTS -> stringResource(
+                            R.string.home_rows_desc_sports,
+                            stringResource(if (live.startingSoon) R.string.home_rows_pick_sports_all_hint else R.string.home_rows_type_sports),
                             live.limit
                         )
-                    } else {
-                        item.addonName
+                        com.nuvio.tv.livetv.home.HomeLiveRow.KIND_CHANNELS -> stringResource(
+                            R.string.home_rows_desc_channels, stringResource(R.string.home_rows_type_live), live.limit
+                        )
+                        com.nuvio.tv.livetv.home.HomeLiveRow.KIND_VOD -> stringResource(
+                            R.string.home_rows_desc_vod, stringResource(R.string.home_rows_type_vod), live.limit
+                        )
+                        com.nuvio.tv.livetv.home.HomeLiveRow.KIND_DOWNLOADS -> stringResource(R.string.home_rows_pick_downloads_hint)
+                        com.nuvio.tv.livetv.home.HomeLiveRow.KIND_RECORDINGS -> stringResource(R.string.home_rows_pick_recordings_hint)
+                        else -> item.addonName
                     }
                     Text(
                         text = subtitle,
@@ -395,7 +435,11 @@ private fun CatalogOrderCard(
                     )
                     if (hiddenEmpty && !item.isDisabled) {
                         Spacer(modifier = Modifier.height(NuvioTheme.spacing.xs))
-                        Text(stringResource(R.string.home_rows_hidden_empty), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextTertiary)
+                        Text(
+                            text = stringResource(R.string.home_rows_hidden_empty),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = NuvioTheme.colors.TextTertiary
+                        )
                     }
                     if (item.isDisabled) {
                         Spacer(modifier = Modifier.height(NuvioTheme.spacing.xs))
@@ -412,6 +456,30 @@ private fun CatalogOrderCard(
                 horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
                 verticalAlignment = Alignment.CenterVertically
             ) {
+                // Live TV fork: a Live TV or Sports row's options.
+                if (onEdit != null) {
+                    Button(
+                        onClick = onEdit,
+                        enabled = actionsEnabled && !isMoving,
+                        colors = ButtonDefaults.colors(
+                            containerColor = NuvioTheme.colors.BackgroundCard,
+                            contentColor = NuvioTheme.colors.TextSecondary,
+                            focusedContainerColor = NuvioTheme.colors.FocusBackground,
+                            focusedContentColor = NuvioTheme.colors.Primary
+                        ),
+                        border = ButtonDefaults.border(
+                            focusedBorder = Border(
+                                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                                shape = RoundedCornerShape(NuvioTheme.radii.md)
+                            )
+                        ),
+                        shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
+                    ) {
+                        Icon(imageVector = Icons.Default.Edit, contentDescription = null)
+                        Spacer(modifier = Modifier.width(NuvioTheme.spacing.xs))
+                        Text(text = stringResource(R.string.home_rows_edit))
+                    }
+                }
                 val toggleLabel = stringResource(
                     if (item.isDisabled) R.string.catalog_order_enable else R.string.catalog_order_disable
                 )
@@ -510,6 +578,47 @@ private fun CatalogOrderCard(
                     }
                 }
 
+            }
+        }
+    }
+}
+
+/** Live TV fork: the Add a row button at the top of the list. */
+@Composable
+private fun AddLiveRowCard(onClick: () -> Unit) {
+    androidx.tv.material3.Card(
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth(),
+        colors = androidx.tv.material3.CardDefaults.colors(
+            containerColor = NuvioTheme.colors.BackgroundCard,
+            focusedContainerColor = NuvioTheme.colors.FocusBackground
+        ),
+        border = androidx.tv.material3.CardDefaults.border(
+            focusedBorder = Border(
+                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                shape = RoundedCornerShape(NuvioTheme.radii.md)
+            )
+        ),
+        shape = androidx.tv.material3.CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
+        scale = androidx.tv.material3.CardDefaults.scale(focusedScale = 1f)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(20.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(imageVector = Icons.Default.Add, contentDescription = null, tint = NuvioTheme.colors.Primary)
+            Spacer(modifier = Modifier.width(NuvioTheme.spacing.md))
+            Column {
+                Text(
+                    text = stringResource(R.string.home_rows_add_button),
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                    color = NuvioTheme.colors.TextPrimary
+                )
+                Text(
+                    text = stringResource(R.string.home_rows_add_button_hint),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = NuvioTheme.colors.TextSecondary
+                )
             }
         }
     }

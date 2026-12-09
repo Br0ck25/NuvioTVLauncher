@@ -80,7 +80,6 @@ internal fun LocalAdbSetupDialog(
                 SetupStep.ALLOW_ON_TV -> R.string.self_setup_step_allow
                 SetupStep.HOME -> R.string.self_setup_step_home
                 SetupStep.NOTIFICATIONS -> R.string.self_setup_step_notifications
-                SetupStep.CHECKS -> R.string.self_setup_step_checks
                 SetupStep.CONNECT, null -> R.string.self_setup_step_connect
             }
         )

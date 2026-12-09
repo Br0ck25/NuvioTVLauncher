@@ -134,7 +134,8 @@ fun PluginScreen(
 @Composable
 fun PluginScreenContent(
     uiState: PluginUiState = PluginUiState(),
-    viewModel: PluginViewModel = hiltViewModel()
+    viewModel: PluginViewModel = hiltViewModel(),
+    showHeader: Boolean = true
 ) {
     var repoUrl by remember { mutableStateOf("") }
     val listState = rememberLazyListState()
@@ -693,7 +694,7 @@ private fun ManageFromPhoneCard(
     onClick: () -> Unit,
     focusRequester: FocusRequester
 ) {
-    if (com.nuvio.tv.mobile.rememberIsMobileView()) return // The phone cannot scan its own QR code
+    if (com.nuvio.tv.mobile.rememberIsMobileView()) return // Fork: the phone cannot scan its own QR code
     var isFocused by remember { mutableStateOf(false) }
 
     Surface(
@@ -1183,6 +1184,7 @@ private fun RepositoryCard(
     isReadOnly: Boolean = false
 ) {
     val enabledCount = repoScrapers.count { it.enabled }
+    val allEnabled = repoScrapers.isNotEmpty() && enabledCount == repoScrapers.size
     val anyEnabled = enabledCount > 0
     var isToggleFocused by remember { mutableStateOf(false) }
     var isRefreshFocused by remember { mutableStateOf(false) }

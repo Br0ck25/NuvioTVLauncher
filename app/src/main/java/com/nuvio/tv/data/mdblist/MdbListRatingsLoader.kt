@@ -9,7 +9,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 internal class MdbListRatingsLoader(
     private val client: MdbListRatingsClient,
@@ -58,9 +57,8 @@ internal class MdbListRatingsLoader(
                 }
             }
         }
-        // Check disk cache before waiting for network. Its first use reads the cache file, so do
-        // it on IO: callers include view models on the main thread.
-        val diskCached = diskCache?.let { disk -> withContext(Dispatchers.IO) { disk.get(diskKey) } }
+        // Check disk cache before waiting for network.
+        val diskCached = diskCache?.get(diskKey)
         if (diskCached != null) {
             synchronized(lock) {
                 cache[key] = CacheEntry(diskCached, now() + CACHE_TTL_MS)

@@ -90,6 +90,9 @@ object DriveFolders {
         }
     }
 
+    /** The drive can be read (so a folder on it can be picked once access is on). */
+    fun canBrowse(drive: Drive): Boolean = runCatching { drive.root.isDirectory }.getOrDefault(false)
+
     /** Drives (and the device's shared storage) that are plugged in and can be read now. */
     fun drives(context: Context): List<Drive> {
         if (Build.VERSION.SDK_INT < 30) return emptyList()

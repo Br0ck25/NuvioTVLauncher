@@ -22,10 +22,12 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.SportsSoccer
@@ -616,7 +618,7 @@ internal fun MultiviewChannelPicker(
                                     event.key == Key.DirectionUp -> { if (streamIndex > 0) streamIndex-- else upFromList() }
                                     event.key == Key.DirectionLeft -> streamOpenGame = null
                                     ok && event.nativeKeyEvent.repeatCount == 0 -> streams.getOrNull(streamIndex)?.let { m ->
-                                        streamsGame.let { g -> val k = m.channel.key; closeAfterStream(k); onStream(g, k) }
+                                        streamsGame?.let { g -> val k = m.channel.key; closeAfterStream(k); onStream(g, k) }
                                     }
                                 }
                                 sportsMode -> {
@@ -720,7 +722,7 @@ internal fun MultiviewChannelPicker(
                                         active = hasFocus,
                                         playing = match.channel.key == selectedPane?.channelKey,
                                         best = i == 0,
-                                        onClick = { streamsGame.let { g -> val k = match.channel.key; closeAfterStream(k); onStream(g, k) } },
+                                        onClick = { streamsGame?.let { g -> val k = match.channel.key; closeAfterStream(k); onStream(g, k) } },
                                     )
                                 }
                             }

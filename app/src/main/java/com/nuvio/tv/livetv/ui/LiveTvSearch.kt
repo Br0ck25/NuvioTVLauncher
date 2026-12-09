@@ -1,23 +1,34 @@
 package com.nuvio.tv.livetv.ui
 
 import com.nuvio.tv.livetv.data.LiveTvRepository
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.layout.ContentScale
+import coil3.compose.AsyncImage
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -28,9 +39,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import com.nuvio.tv.R
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -260,7 +270,7 @@ fun LiveTvSearchRow(
         results.viewModel?.let { vm -> ChannelQuickMenu(hit.channel, vm, program = hit.program, onDismiss = { menuFor = null }) }
     }
     val previewOn = results.viewModel?.settings?.collectAsStateWithLifecycle()?.value?.searchPreview ?: false
-    SearchResultsRow(title = stringResource(R.string.iptv_settings_live_tv), modifier = modifier) {
+    SearchResultsRow(title = "Live TV", modifier = modifier) {
         itemsIndexed(results.hits, key = { _, h -> h.channel.key }) { index, hit ->
             LiveSearchCard(
                 hit = hit,
@@ -296,7 +306,7 @@ fun LiveTvSearchPreview(results: LiveTvSearchResults, modifier: Modifier = Modif
     val settings by vm.settings.collectAsStateWithLifecycle()
     // Back on search after a details page (the player was let go meanwhile): start it again.
     LaunchedEffect(results.previewKey) {
-        val key = results.previewKey
+        val key = results.previewKey ?: return@LaunchedEffect
         if (vm.playback.state.value.channelKey != key) {
             results.hits.firstOrNull { it.channel.key == key }?.let { vm.preview(it.channel) }
         }
@@ -312,7 +322,7 @@ fun LiveTvSearchPreview(results: LiveTvSearchResults, modifier: Modifier = Modif
         Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.62f)))
         playback.error?.let {
             PlayerStatusMessage(
-                stringResource(R.string.iptv_ge_reconnecting), it,
+                "Reconnecting…", it,
                 modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 24.dp),
                 compact = true
             )
@@ -349,7 +359,7 @@ private fun LiveSearchCard(
     val title = p?.title?.takeIf { !LiveTvRepository.isPlaceholderTitle(it) }?.let { titleMarks(it).title } ?: hit.channel.name
     SearchResultCard(
         title = title,
-        lines = listOfNotNull(stringResource(R.string.iptv_ge_channel_prefix, hit.channel.name), playlistName),
+        lines = listOfNotNull("CH: ${hit.channel.name}", playlistName),
         poster = poster,
         logo = hit.channel.logo,
         posterCardStyle = posterCardStyle,
@@ -358,9 +368,9 @@ private fun LiveSearchCard(
         onLongClick = onLongClick,
         badge = {
             val tag = when {
-                playing -> stringResource(R.string.iptv_ge_playing)
-                live -> stringResource(R.string.iptv_ge_tag_live)
-                upcoming -> stringResource(R.string.iptv_ge_upcoming)
+                playing -> "PLAYING"
+                live -> "LIVE"
+                upcoming -> "UPCOMING"
                 else -> null
             }
             tag?.let {
@@ -378,10 +388,19 @@ private fun LiveSearchCard(
                 )
             }
             if (live) {
-                ProgressBar(p.progress(now), Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(6.dp))
+                ProgressBar(p!!.progress(now), Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(6.dp))
             }
         }
     )
+}
+
+private fun startsInLabel(ms: Long): String {
+    val min = (ms / 60_000L).coerceAtLeast(1)
+    return when {
+        min < 60 -> "in $min min"
+        min < 24 * 60 -> "in ${min / 60}h ${min % 60}m"
+        else -> "in ${min / (24 * 60)} days"
+    }
 }
 
 /**
@@ -404,9 +423,6 @@ object LiveTvSearchBridge {
     val pending = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
 
     fun request(programTitle: String) {
-        // Only Live TV asks for a search this way (the player and the guide), so it is searched
-        // the way the guide's search is: Live TV channels only, not the whole library.
-        origin.value = GUIDE
         pending.value = cleanTitle(programTitle).ifBlank { programTitle.trim() }
     }
 
@@ -471,27 +487,27 @@ private fun ChannelQuickMenu(channel: LiveChannel, viewModel: LiveTvViewModel, p
     val first = remember { FocusRequester() }
     when (step) {
         "rename" -> TextInputDialog(
-            title = stringResource(R.string.iptv_ge_rename_channel),
+            title = "Rename channel",
             initial = channel.name,
-            hint = stringResource(R.string.iptv_ge_leave_name),
-            confirmLabel = stringResource(R.string.action_save),
+            hint = "Leave empty to use the playlist name",
+            confirmLabel = "Save",
             onDismiss = onDismiss,
             onConfirm = { viewModel.renameChannel(channel, it); onDismiss() }
         )
         "number" -> TextInputDialog(
-            title = stringResource(R.string.iptv_ge_channel_number),
+            title = "Channel number",
             initial = channel.number.toString(),
-            hint = stringResource(R.string.iptv_ge_leave_number),
-            confirmLabel = stringResource(R.string.action_save),
+            hint = "Leave empty to use the playlist number",
+            confirmLabel = "Save",
             numeric = true,
             onDismiss = onDismiss,
             onConfirm = { viewModel.setChannelNumber(channel, it.trim().toIntOrNull()); onDismiss() }
         )
         "newgroup" -> TextInputDialog(
-            title = stringResource(R.string.iptv_ge_new_group),
+            title = "New group",
             initial = "",
-            hint = stringResource(R.string.iptv_ge_group_name),
-            confirmLabel = stringResource(R.string.action_save),
+            hint = "Group name",
+            confirmLabel = "Save",
             onDismiss = onDismiss,
             onConfirm = { name -> viewModel.createGroupWith(name, channel); onDismiss() }
         )
@@ -512,7 +528,7 @@ private fun ChannelQuickMenu(channel: LiveChannel, viewModel: LiveTvViewModel, p
                 LiveText(channel.group, color = NuvioTheme.colors.TextSecondary, size = 13.sp)
                 Spacer(Modifier.height(14.dp))
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    MenuItem(if (isFavorite) stringResource(R.string.iptv_ge_remove_favorites) else stringResource(R.string.iptv_ge_add_favorites), Modifier.focusRequester(first)) {
+                    MenuItem(if (isFavorite) "Remove from favorites" else "Add to favorites", Modifier.focusRequester(first)) {
                         viewModel.toggleFavorite(channel)
                         onDismiss()
                     }
@@ -520,10 +536,10 @@ private fun ChannelQuickMenu(channel: LiveChannel, viewModel: LiveTvViewModel, p
                         bell.toggle()
                         onDismiss()
                     }
-                    MenuItem(stringResource(R.string.iptv_ge_add_to_group)) { step = "group" }
-                    MenuItem(stringResource(R.string.iptv_ge_rename_channel)) { step = "rename" }
-                    MenuItem(stringResource(R.string.iptv_ge_change_number)) { step = "number" }
-                    MenuItem(stringResource(R.string.iptv_gear_hide_channel)) {
+                    MenuItem("Copy to group…") { step = "group" }
+                    MenuItem("Rename channel…") { step = "rename" }
+                    MenuItem("Change channel number…") { step = "number" }
+                    MenuItem("Hide channel") {
                         viewModel.hideChannel(channel)
                         onDismiss()
                     }
@@ -570,8 +586,7 @@ fun rememberSearchScope(): SearchScope {
     val origin by LiveTvSearchBridge.origin.collectAsStateWithLifecycle()
     val s = settings ?: com.nuvio.tv.livetv.model.LiveTvSettings()
     return when (origin) {
-        // Search from the Live TV guide searches Live TV only, as in 4.7.
-        LiveTvSearchBridge.GUIDE -> SearchScope(live = true, catalog = false, onDemand = false)
+        LiveTvSearchBridge.GUIDE -> SearchScope(s.guideSearchLive, s.guideSearchCatalog, s.guideSearchOnDemand)
         LiveTvSearchBridge.ON_DEMAND -> SearchScope(s.onDemandSearchLive, s.onDemandSearchCatalog, s.onDemandSearchOnDemand)
         else -> SearchScope(live = true, catalog = true, onDemand = true)
     }.let { if (!it.live && !it.catalog && !it.onDemand) SearchScope(true, true, true) else it }

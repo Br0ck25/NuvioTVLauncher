@@ -1,27 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_guide_bell_on">"Glocke an"</string>
-    <string name="iptv_guide_deselect_all">"Alle abwählen"</string>
-    <string name="iptv_guide_today">"Heute"</string>
-    <string name="iptv_guide_tomorrow">"Morgen"</string>
-    <string name="iptv_guide_yesterday">"Gestern"</string>
-    <string name="iptv_guide_recordings">"Aufnahmen"</string>
-    <string name="iptv_guide_channel">"Sender"</string>
-    <string name="iptv_guide_description">"Beschreibung"</string>
-    <string name="iptv_guide_record">"Aufnehmen"</string>
-    <string name="iptv_guide_loading">"Wird geladen…"</string>
-    <string name="iptv_vod_save_title">"Änderungen speichern?"</string>
-    <string name="iptv_vod_movies">"Filme"</string>
-    <string name="iptv_vod_dont_save">"Nicht speichern"</string>
-    <string name="iptv_vod_manage_groups">"VOD-Gruppen verwalten"</string>
-    <string name="iptv_vod_default">"Standard"</string>
-    <string name="iptv_vod_series">"Serien"</string>
-    <string name="iptv_vod_reset_default">"Auf Standard zurücksetzen"</string>
-    <string name="iptv_vod_manage_help">"Gruppen auf dieser Seite anzeigen, ausblenden, sortieren, umbenennen und neu anordnen."</string>
-    <string name="iptv_vod_save_body">"Du hast einige deiner Gruppen geändert. Vor dem Verlassen speichern?"</string>
-    <string name="iptv_vod_rename_group">"Gruppe umbenennen"</string>
-    <string name="iptv_vod_sort_group">"%1$s sortieren"</string>
-    <string name="iptv_vod_default_sort">"Standard (%1$s)"</string>
     <string name="iptv_guide_add_favorite_group">"Zu Lieblingsgruppen hinzufügen"</string>
     <string name="iptv_guide_remove_favorite_group">"Aus Lieblingsgruppen entfernen"</string>
+    <string name="iptv_guide_no_description">"Keine Beschreibung verfügbar."</string>
 </resources>

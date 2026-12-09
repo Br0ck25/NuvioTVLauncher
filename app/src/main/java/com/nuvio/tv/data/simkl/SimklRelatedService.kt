@@ -70,6 +70,7 @@ class SimklRelatedService @Inject constructor(
     suspend fun getRelated(
         meta: Meta,
         fallbackItemId: String? = null,
+        fallbackItemType: String? = null,
         forceRefresh: Boolean = false
     ): List<MetaPreview> = withContext(Dispatchers.IO) {
         val resolved = resolveSimklTarget(meta, fallbackItemId)

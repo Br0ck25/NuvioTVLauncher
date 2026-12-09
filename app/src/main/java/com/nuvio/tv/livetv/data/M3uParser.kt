@@ -115,7 +115,8 @@ object M3uParser {
                             val v = pendingProps[key]
                             if (!v.isNullOrBlank()) v.split('&').forEach { part ->
                                 val k = part.substringBefore('=').trim()
-                                if (k.isNotEmpty()) pendingHeaders[normalizeHeader(k)] = decodeHeaderValue(part.substringAfter('=', ""))
+                                if (k.isNotEmpty()) pendingHeaders[normalizeHeader(k)] =
+                                    runCatching { java.net.URLDecoder.decode(part.substringAfter('=', ""), "UTF-8") }.getOrDefault(part.substringAfter('=', ""))
                             }
                         }
                         onEntry(buildEntry(
@@ -155,13 +156,13 @@ object M3uParser {
         val headers = LinkedHashMap<String, String>()
         parts.getOrNull(1)?.takeIf { it.contains('=') }?.split('&')?.forEach { h ->
             val k = h.substringBefore('=').trim()
-            if (k.isNotEmpty()) headers[normalizeHeader(k)] = decodeHeaderValue(h.substringAfter('=', ""))
+            if (k.isNotEmpty()) headers[normalizeHeader(k)] = java.net.URLDecoder.decode(h.substringAfter('=', ""), "UTF-8")
         }
         // Newer Kodi style: license request headers on their own line.
         props["license_headers"]?.takeIf { it.isNotBlank() }?.split('&')?.forEach { h ->
             val k = h.substringBefore('=').trim()
             if (k.isNotEmpty()) headers[normalizeHeader(k)] =
-                decodeHeaderValue(h.substringAfter('=', ""))
+                runCatching { java.net.URLDecoder.decode(h.substringAfter('=', ""), "UTF-8") }.getOrDefault(h.substringAfter('=', ""))
         }
         if (license.isBlank() && scheme != "clearkey") return null
         return com.nuvio.tv.livetv.model.DrmInfo(
@@ -195,7 +196,7 @@ object M3uParser {
                 url = urlLine.substring(0, pipe)
                 urlLine.substring(pipe + 1).split('&').forEach { part ->
                     val k = part.substringBefore('=').trim()
-                    val v = decodeHeaderValue(part.substringAfter('=', ""))
+                    val v = java.net.URLDecoder.decode(part.substringAfter('=', ""), "UTF-8")
                     if (k.isNotEmpty()) headers[normalizeHeader(k)] = v
                 }
             }
@@ -242,10 +243,6 @@ object M3uParser {
         "cookie" -> "Cookie"
         else -> key
     }
-
-    /** A malformed percent escape in an optional header must not invalidate the whole playlist. */
-    private fun decodeHeaderValue(value: String): String =
-        runCatching { java.net.URLDecoder.decode(value, "UTF-8") }.getOrDefault(value)
 
     /**
      * name="value" and name=value pairs on a line, read in one pass (this used to be two

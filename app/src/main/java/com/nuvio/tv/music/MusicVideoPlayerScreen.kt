@@ -93,11 +93,11 @@ import androidx.media3.datasource.DefaultHttpDataSource
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
+import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import com.music.bitchord.data.model.Song
-import com.nuvio.tv.ui.util.formatMediaTime
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -531,12 +531,12 @@ internal fun MusicVideoPlayerScreen(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = formatMediaTime(positionMs),
+                    text = formatMusicTime(positionMs),
                     color = Color.White.copy(alpha = 0.62f),
                     fontSize = 11.sp
                 )
                 Text(
-                    text = formatMediaTime(durationMs),
+                    text = formatMusicTime(durationMs),
                     color = Color.White.copy(alpha = 0.62f),
                     fontSize = 11.sp
                 )

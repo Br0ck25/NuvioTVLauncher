@@ -4,6 +4,7 @@ internal enum class SettingsRailGroup {
     YOU,
     LOOK,
     WATCH,
+    EXTRAS,
     SERVICES,
     SYSTEM
 }
@@ -17,19 +18,17 @@ internal enum class SettingsCategory(val group: SettingsRailGroup) {
     SIDE_MENU(SettingsRailGroup.LOOK), // Live TV fork
     CONTENT_DISCOVERY(SettingsRailGroup.WATCH),
     PLAYBACK(SettingsRailGroup.WATCH),
-    /** Saved and downloaded titles: the library itself, and what a download keeps with it. */
-    LIBRARY(SettingsRailGroup.WATCH),
-    LIVE_TV(SettingsRailGroup.WATCH), // Live TV fork
-    ON_DEMAND(SettingsRailGroup.WATCH), // Live TV fork
-    SPORTS(SettingsRailGroup.WATCH), // Live TV fork
-    YOUTUBE(SettingsRailGroup.WATCH), // YouTube fork
-    CALENDAR(SettingsRailGroup.WATCH), // Live TV fork
-    CURIO(SettingsRailGroup.WATCH),
-    VPN(SettingsRailGroup.WATCH),
+    REMOTE_BUTTONS(SettingsRailGroup.WATCH), // Live TV fork
+    LIVE_TV(SettingsRailGroup.EXTRAS), // Live TV fork
+    ON_DEMAND(SettingsRailGroup.EXTRAS), // Live TV fork
+    SPORTS(SettingsRailGroup.EXTRAS), // Live TV fork
+    YOUTUBE(SettingsRailGroup.EXTRAS), // YouTube fork
+    CALENDAR(SettingsRailGroup.EXTRAS), // Live TV fork
+    VPN(SettingsRailGroup.EXTRAS),
     INTEGRATION(SettingsRailGroup.SERVICES),
     TRACKING(SettingsRailGroup.SERVICES),
     DEFAULT_LAUNCHER(SettingsRailGroup.SYSTEM), // Launcher
-    REMOTE_BUTTONS(SettingsRailGroup.SYSTEM), // Launcher
+    LAUNCHER_BUTTONS(SettingsRailGroup.SYSTEM), // Launcher
     ADVANCED(SettingsRailGroup.SYSTEM),
     ABOUT(SettingsRailGroup.SYSTEM),
     DEBUG(SettingsRailGroup.SYSTEM),

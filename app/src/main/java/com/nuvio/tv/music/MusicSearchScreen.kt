@@ -33,6 +33,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -311,6 +312,7 @@ internal fun MusicSearchScreen(
                                         song = row.song,
                                         state = state,
                                         playingSongId = playback.song?.videoId,
+                                        playing = playback.isPlaying,
                                         onTrackClick = onTrackClick
                                     )
                                 }
@@ -329,6 +331,7 @@ internal fun MusicSearchScreen(
                                         song = row.song,
                                         state = state,
                                         playingSongId = playback.song?.videoId,
+                                        playing = playback.isPlaying,
                                         onTrackClick = onTrackClick
                                     )
                                 }
@@ -400,12 +403,14 @@ internal fun MusicSearchScreen(
                                         song = row.song,
                                         state = state,
                                         playingSongId = playback.song?.videoId,
+                                        playing = playback.isPlaying,
                                         onTrackClick = onTrackClick
                                     )
                                     is SearchResult.Track -> TrackResult(
                                         song = row.song,
                                         state = state,
                                         playingSongId = playback.song?.videoId,
+                                        playing = playback.isPlaying,
                                         onTrackClick = onTrackClick
                                     )
                                     is SearchResult.Browse -> MusicBrowseRow(
@@ -566,6 +571,7 @@ private fun TrackResult(
     song: Song,
     state: MusicSearchState,
     playingSongId: String?,
+    playing: Boolean,
     onTrackClick: (Song) -> Unit
 ) {
     val index = state.songs.indexOfFirst { it.videoId == song.videoId }.coerceAtLeast(0)
@@ -573,6 +579,7 @@ private fun TrackResult(
         song = song,
         index = index,
         isCurrent = playingSongId == song.videoId,
+        isPlaying = playing && playingSongId == song.videoId,
         onClick = { onTrackClick(song) }
     )
 }

@@ -22,6 +22,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -35,7 +36,7 @@ private const val CUSTOM_ICON_DIR = "custom_app_icons"
 private const val CUSTOM_ICON_MAX_PX = 512
 
 /**
- * An app shown in the side menu: its name (the user's own, if they renamed it) and its logo ([MenuIcons]).
+ * Launcher: an app shown in the side menu: its name (the user's own, if they renamed it) and its logo ([MenuIcons]).
  * [glyph]: the logo is one colour, tinted like the menu's own icons; otherwise it is shown grey.
  */
 data class MenuApp(val packageName: String, val label: String, val icon: Bitmap?, val glyph: Boolean)
@@ -57,7 +58,7 @@ data class InstalledApp(
     val hidden: Boolean = false,
     /** The user hid this app from the Apps page (this profile). The gear panel's Apps still lists it. */
     val hiddenOnPage: Boolean = false,
-    /** Pinned to the side menu, like a taskbar shortcut (this profile). */
+    /** Launcher: pinned to the side menu, like a taskbar shortcut (this profile). */
     val pinned: Boolean = false
 )
 
@@ -165,7 +166,7 @@ class InstalledAppsRepository @Inject constructor(
         savedHiddenPage.value = updated
     }
 
-    /** The apps pinned to the side menu (package names, in the order pinned), for the profile in use. Where they sit in the menu is part of the page order (SideMenuPages.orderWithApps). */
+    /** Launcher: the apps pinned to the side menu (package names, in the order pinned), for the profile in use. Where they sit in the menu is part of the page order (SideMenuPages.orderWithApps). */
     val pinned: StateFlow<List<String>> = savedPinned.asStateFlow()
 
     /** The names the user gave apps (package to name), so the side menu follows a rename. */
@@ -349,7 +350,7 @@ class InstalledAppsRepository @Inject constructor(
             }
             runCatching {
                 val info = pm.getApplicationInfo(app.packageName, 0)
-                // Only the banner shape shows a TV app's banner; the square shapes use its icon.
+                // Launcher: only the banner shape shows a TV app's banner; the square shapes use its icon.
                 val banner = app.isTvApp && !tileShape.usesIcon
                 val drawable = (if (banner) info.loadBanner(pm) else null) ?: info.loadIcon(pm)
                 if (tileShape.usesIcon) {

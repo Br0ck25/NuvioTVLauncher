@@ -8,6 +8,7 @@ import com.nuvio.tv.core.sync.WatchedItemsSyncService
 import android.os.SystemClock
 import android.util.Log
 import com.nuvio.tv.data.local.TraktSettingsDataStore
+import com.nuvio.tv.data.local.WatchProgressSource
 import com.nuvio.tv.data.local.WatchProgressPreferences
 import com.nuvio.tv.data.local.WatchedItemsPreferences
 import com.nuvio.tv.data.mediaserver.ServerItemRef
@@ -25,8 +26,11 @@ import com.nuvio.tv.core.tracking.TrackingProgressProviderRegistry
 import com.nuvio.tv.core.tracking.mergeProgressProjectionWithRetainedLocal
 import com.nuvio.tv.core.tracking.mergeWatchedEpisodeProjection
 import com.nuvio.tv.core.tracking.TrackingProviderId
+import com.nuvio.tv.core.tracking.TrackingRefreshIntent
 import com.nuvio.tv.core.tracking.buildTrackingMediaReference
 import com.nuvio.tv.core.tracking.effectiveWatchProgressSource
+import com.nuvio.tv.core.tracking.localCompletionThresholdFor
+import kotlinx.coroutines.CancellationException
 import com.nuvio.tv.core.tracking.providerId
 import com.nuvio.tv.domain.repository.MetaRepository
 import com.nuvio.tv.domain.repository.WatchProgressRepository
@@ -39,6 +43,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.combine
@@ -182,6 +187,10 @@ class WatchProgressRepositoryImpl @Inject constructor(
     var hasCompletedInitialWatchedItemsPull = false
 
     private val metadataState = MutableStateFlow<Map<String, ContentMetadata>>(emptyMap())
+    private val optimisticContinueWatchingUpdates = MutableSharedFlow<WatchProgress>(
+        replay = 1,
+        extraBufferCapacity = 16
+    )
     // Optimistic watched-movie toggles, keyed by the profile that made them.
     private val optimisticWatchedMovieAdditions = MutableStateFlow<Map<Int, Set<String>>>(emptyMap())
     private val optimisticWatchedMovieRemovals = MutableStateFlow<Map<Int, Set<String>>>(emptyMap())
@@ -675,6 +684,10 @@ class WatchProgressRepositoryImpl @Inject constructor(
             lowered == "trakt:"
     }
 
+    override fun observeOptimisticContinueWatchingUpdates(): Flow<WatchProgress> {
+        return optimisticContinueWatchingUpdates
+    }
+
     override suspend fun prepareNextUpSeed(progress: WatchProgress): WatchProgress {
         return activeProgressProvider()?.prepareNextUpSeed(progress) ?: progress
     }
@@ -862,6 +875,9 @@ class WatchProgressRepositoryImpl @Inject constructor(
             }
             if (syncRemote && authManager.isAuthenticated) {
                 triggerWatchedItemsSync(listOf(watchedItem), profileId = profileId)
+            }
+            if (profileManager.activeProfileId.value == profileId) {
+                optimisticContinueWatchingUpdates.tryEmit(progress)
             }
         }
     }
@@ -1141,6 +1157,7 @@ class WatchProgressRepositoryImpl @Inject constructor(
         )
         mutationStore.queueProgressUpserts(mapOf(progressKey to completed), profileId)
         if (profileManager.activeProfileId.value == profileId) {
+            optimisticContinueWatchingUpdates.tryEmit(completed)
             activeProgressProvider()?.applyOptimisticProgress(completed, quiet = false)
         }
         watchProgressPreferences.saveProgress(completed, profileId = profileId)
@@ -1209,6 +1226,7 @@ class WatchProgressRepositoryImpl @Inject constructor(
         if (profileManager.activeProfileId.value == profileId) {
             activeProgressProvider()?.let { provider ->
                 completedList.forEach { progress ->
+                    optimisticContinueWatchingUpdates.tryEmit(progress)
                     provider.applyOptimisticProgress(progress, quiet = false)
                 }
             }
@@ -1334,6 +1352,24 @@ class WatchProgressRepositoryImpl @Inject constructor(
 
     override fun hasActiveTrackingProgressProvider(): Boolean =
         activeProgressProviderId != null
+
+    /*
+     * Only the active source has a say: with the app's own progress as the source the local bar stays
+     * the one this device decides by, whatever the connected trackers count. A source that cannot
+     * name its bar leaves the local one in place rather than failing the progress save.
+     */
+    override suspend fun sourceCompletionThreshold(contentEndPercent: Double?): Float? {
+        val provider = activeProgressProvider() ?: return null
+        val sourcePercent = try {
+            provider.completionThresholdPercent(contentEndPercent)
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Throwable) {
+            Log.w(TAG, "${provider.providerId.storageId} completion threshold unavailable", error)
+            null
+        }
+        return localCompletionThresholdFor(sourcePercent)
+    }
 
     override fun activeProviderOwnsCompletedHistoryProjection(): Boolean =
         activeProgressProviderId

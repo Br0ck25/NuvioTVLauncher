@@ -188,19 +188,6 @@ object VodHomeIds {
         // page; without this, Modern stopped every On Demand row at its first 30 titles.
         supportsSkip = true
     )
-
-    /** Whether a watch-progress content id belongs to an On Demand title. */
-    fun isOnDemandContentId(contentId: String?): Boolean = contentId?.startsWith(PREFIX) == true
-
-    /**
-     * The provider item UID behind a watch-progress content id. Series episode keys may carry
-     * a "_s<season>e<episode>" suffix; the base UID is what the On Demand database knows.
-     */
-    fun uidOfProgress(contentId: String): String? {
-        if (!contentId.startsWith(PREFIX)) return null
-        val raw = contentId.removePrefix(PREFIX)
-        return raw.substringBefore("_s").takeIf { it.isNotBlank() }
-    }
 }
 
 

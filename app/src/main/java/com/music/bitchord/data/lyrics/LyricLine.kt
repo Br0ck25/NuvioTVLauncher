@@ -43,6 +43,33 @@ data class LyricWord(
         return text.length.toFloat()
     }
 
+    /**
+     * This word with every character [drop] matches taken out of its text, and
+     * the syllables moved to keep covering the same letters. Null if nothing
+     * is left.
+     */
+    fun withoutChars(drop: (Char) -> Boolean): LyricWord? {
+        if (text.none(drop)) return this
+        // Where each old offset lands once the dropped characters are gone.
+        val moved = IntArray(text.length + 1)
+        val kept = StringBuilder()
+        text.forEachIndexed { index, char ->
+            moved[index] = kept.length
+            if (!drop(char)) kept.append(char)
+        }
+        moved[text.length] = kept.length
+        val lead = kept.indexOfFirst { !it.isWhitespace() }.takeIf { it >= 0 } ?: return null
+        val trimmed = kept.toString().trim()
+        val parts = syllables.map {
+            LyricSyllable(
+                startMs = it.startMs,
+                endMs = it.endMs,
+                startChar = (moved[it.startChar] - lead).coerceAtLeast(0),
+                endChar = (moved[it.endChar] - lead).coerceAtMost(trimmed.length),
+            )
+        }
+        return copy(text = trimmed, syllables = LyricSyllable.normalized(parts, trimmed.length))
+    }
 }
 
 /**
@@ -164,6 +191,22 @@ data class LyricLine(
     }
 
     /**
+     * Whether anything on this line is off the floor at [positionMs].
+     *
+     * Two comparisons, so the lines that are not being sung — which is every
+     * line but one, on every frame — settle the question without walking their
+     * words to find out that none of them have moved.
+     */
+    fun isLifted(positionMs: Long): Boolean {
+        val first = words.firstOrNull() ?: return false
+        if (positionMs <= first.startMs) return false
+        // A word animated letter by letter runs on past the ordinary fall — its
+        // last letter only starts moving as the word ends. Stopping at the fall
+        // would drop that letter back to the line mid-swell.
+        return positionMs < words.last().endMs + RISE_MS || isGrowing(positionMs)
+    }
+
+    /**
      * The stretch of the song over which anything drawn for this line moves —
      * the sweep, the lift and its settle, a held word's letters — from
      * [animatesFromMs] to [animatesUntilMs]. Before it the line is drawn
@@ -273,6 +316,22 @@ data class LyricLine(
     }
 
     /**
+     * How much of a word's lift is left at [positionMs] — its full
+     * [liftHeight] while it is being sung, easing to 0 over [RISE_MS] once it
+     * is past. Carries the height so a letter-by-letter word comes to rest at
+     * exactly the lift [wordLift] hands it over to.
+     *
+     * Split out of [wordLift] because a word animated letter by letter has its
+     * own way up but settles back down the same way every other word does; the
+     * fall is the half of the movement the two share.
+     */
+    fun wordFall(index: Int, positionMs: Long): Float {
+        val word = words.getOrNull(index) ?: return 0f
+        val falling = (1f - (positionMs - word.endMs) / RISE_MS).coerceIn(0f, 1f)
+        return liftHeight(word) * smooth(falling)
+    }
+
+    /**
      * The words held long enough to be worth animating letter by letter.
      *
      * A word carried for a second and a half is the one moment in a line where
@@ -291,6 +350,18 @@ data class LyricLine(
         }
     }
 
+    /** The letter-by-letter treatment for word [index], where it has earned one. */
+    fun growingAt(index: Int): GrowingWord? =
+        growingWords.firstOrNull { it.index == index }
+
+    /**
+     * Whether any word on this line is mid-flight at [positionMs]. Answered
+     * without touching the words themselves, so the lines that have no held
+     * word — which is most of them — settle it in a comparison.
+     */
+    fun isGrowing(positionMs: Long): Boolean = growingWords.any {
+        positionMs >= it.startMs && positionMs <= it.restsAtMs
+    }
 }
 
 /**

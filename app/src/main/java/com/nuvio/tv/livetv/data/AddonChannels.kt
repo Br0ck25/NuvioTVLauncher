@@ -1,6 +1,7 @@
 package com.nuvio.tv.livetv.data
 
 import android.util.Base64
+import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.domain.model.CatalogDescriptor
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.model.LiveTvLoadReport
@@ -79,6 +80,12 @@ object AddonChannels {
     }
     private val refreshHttp by lazy { VpnHttpClient.wrapForRefresh(http) }
 
+    /** One channel list an add-on offers, as shown when adding one. */
+    data class ListChoice(val addon: Addon, val catalog: CatalogDescriptor) {
+        val listName: String get() = cleanName(catalog.name).ifBlank { catalog.id }
+        val addonName: String get() = addon.displayName.ifBlank { addon.name }
+    }
+
     /** A channel's link, as the add-on gave it. */
     data class Link(val url: String, val headers: Map<String, String>)
 
@@ -86,6 +93,15 @@ object AddonChannels {
     class AddonLinkException(message: String) : IOException(message)
 
     // ------------------------------------------------------------------ which lists
+
+    /**
+     * The channel lists the installed add-ons offer: lists of live TV channels ("tv" or "channel"
+     * type) that can be read without filling anything in (a country to pick from is fine, it
+     * becomes the groups). Replay and highlight lists are left out: those are videos, not channels.
+     */
+    fun channelLists(addons: List<Addon>): List<ListChoice> = addons.flatMap { a ->
+        a.catalogs.filter { isChannelList(it) }.map { ListChoice(a, it) }
+    }
 
     fun isChannelList(c: CatalogDescriptor): Boolean {
         if (c.apiType.lowercase(Locale.ROOT) !in TYPES) return false
@@ -117,10 +133,10 @@ object AddonChannels {
             LiveTvLoadReport.add("Add-on list \"${pl.name}\": the add-on's details couldn't be read (${reason(it)})")
             throw unreachable(pl.name, it)
         }
-        val catalog = manifestCatalog(manifest, pl)
+        val catalog = (0 until (manifest.optJSONArray("catalogs")?.length() ?: 0))
+            .mapNotNull { manifest.optJSONArray("catalogs")?.optJSONObject(it) }
+            .firstOrNull { it.optString("id") == pl.addonCatalog && it.optString("type").equals(pl.addonType, true) }
             ?: throw AddonLinkException("The add-on no longer offers \"${pl.name}\". It may have been changed or removed.")
-        // Read with the type the add-on itself gives this catalog (a saved type can be out of date).
-        val pl = pl.copy(addonType = catalog.optString("type").ifBlank { pl.addonType })
         val genres = genreOptions(catalog)
         val limit = pageLimit(catalog)
         val listName = pl.name
@@ -262,18 +278,6 @@ object AddonChannels {
         return extraNames(catalog).contains("date")
     }
 
-    /**
-     * The manifest's catalog for a saved list: the same id and type first, else the same id alone.
-     * The saved type can be out of date while the add-on still offers the catalog under its id.
-     */
-    private fun manifestCatalog(manifest: JSONObject, pl: PlaylistSource): JSONObject? {
-        val all = manifest.optJSONArray("catalogs")
-            ?.let { a -> (0 until a.length()).mapNotNull { a.optJSONObject(it) } }
-            .orEmpty()
-        return all.firstOrNull { it.optString("id") == pl.addonCatalog && it.optString("type").equals(pl.addonType, true) }
-            ?: all.firstOrNull { it.optString("id") == pl.addonCatalog }
-    }
-
     /** Channels to ask for per page: lots at once when the list takes a "limit", else the add-on's own page size. */
     private fun pageLimit(catalog: JSONObject): Int? = if ("limit" in extraNames(catalog)) PAGE_LIMIT else null
 
@@ -299,9 +303,10 @@ object AddonChannels {
      */
     suspend fun writeGuide(pl: PlaylistSource, fromMs: Long, toMs: Long, out: java.io.OutputStream): Int = withContext(Dispatchers.IO) {
         val manifest = runCatching { fetch(manifestUrl(pl.url)) }.getOrElse { throw unreachable(pl.name, it) }
-        val catalog = manifestCatalog(manifest, pl)
+        val catalog = (0 until (manifest.optJSONArray("catalogs")?.length() ?: 0))
+            .mapNotNull { manifest.optJSONArray("catalogs")?.optJSONObject(it) }
+            .firstOrNull { it.optString("id") == pl.addonCatalog && it.optString("type").equals(pl.addonType, true) }
             ?: throw AddonLinkException("The add-on no longer offers \"${pl.name}\". It may have been changed or removed.")
-        val pl = pl.copy(addonType = catalog.optString("type").ifBlank { pl.addonType })
         val limit = pageLimit(catalog)?.let { GUIDE_PAGE_LIMIT }
         val utc = java.util.TimeZone.getTimeZone("UTC")
         val day = java.text.SimpleDateFormat("yyyy-MM-dd", Locale.US).apply { timeZone = utc }

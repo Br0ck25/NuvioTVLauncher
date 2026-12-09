@@ -12,10 +12,9 @@ import com.nuvio.tv.LocalRootContentInset
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import com.nuvio.tv.core.player.LocalBackgroundTrailerController
+import com.nuvio.tv.ui.screens.home.HOME_HERO_TRAILER_OWNER
 import com.nuvio.tv.ui.components.BackgroundTrailerLayer
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavBackStackEntry
@@ -26,8 +25,6 @@ import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -47,15 +44,14 @@ import androidx.navigation.navArgument
 import com.nuvio.tv.core.build.AppFeaturePolicy
 import com.nuvio.tv.core.party.PartyMedia
 import com.nuvio.tv.domain.model.ExperienceMode
-import com.nuvio.tv.domain.model.SectionScales
-import com.nuvio.tv.ui.scale.LocalSectionScales
-import com.nuvio.tv.ui.scale.SectionScaleHost
-import com.nuvio.tv.ui.scale.SectionScalingViewModel
+import com.nuvio.tv.domain.model.Meta
+import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.data.mediaserver.ServerCatalog
 import com.nuvio.tv.ui.screens.CatalogSeeAllScreen
 import com.nuvio.tv.ui.screens.ExperienceModeSelectionScreen
 import com.nuvio.tv.ui.screens.LayoutSelectionScreen
 import com.nuvio.tv.ui.screens.detail.MetaDetailsScreen
+import com.nuvio.tv.ui.screens.detail.EpisodeDownloadChooser
 import com.nuvio.tv.ui.screens.home.HomeScreen
 import com.nuvio.tv.ui.screens.addon.AddonManagerScreen
 import com.nuvio.tv.ui.screens.addon.CatalogOrderScreen
@@ -92,6 +88,8 @@ import com.nuvio.tv.ui.screens.profile.ProfileSelectionMode
 import com.nuvio.tv.ui.screens.profile.ProfileSelectionScreen
 import com.nuvio.tv.ui.screens.tmdb.TmdbEntityBrowseScreen
 import com.nuvio.tv.ui.screens.home.HeroBackdropState
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.filled.KeyboardArrowDown
 
 /** The player route for a YouTube video; used from the page and when autoplay moves on. */
 private fun youtubePlayerRoute(v: com.nuvio.tv.youtube.YtPlayable): String =
@@ -107,17 +105,6 @@ private fun youtubePlayerRoute(v: com.nuvio.tv.youtube.YtPlayable): String =
         youtubeLive = v.isLive
     )
 
-/** How long the Curio to title page move takes. Short, so it stays cheap on a Fire Stick. */
-private const val CURIO_DETAIL_MS = 320
-
-/** Curio opening a title: the page fades and settles in from a slight zoom. */
-private fun isCurioToDetail(from: String, to: String): Boolean =
-    from == Screen.Curio.route && to.startsWith("detail/")
-
-/** Going back from a title to Curio: the reverse of the same move. */
-private fun isDetailToCurio(from: String, to: String): Boolean =
-    from.startsWith("detail/") && to == Screen.Curio.route
-
 @Composable
 fun NuvioNavHost(
     navController: NavHostController,
@@ -125,71 +112,30 @@ fun NuvioNavHost(
     hideBuiltInHeaders: Boolean = false,
     discoverIsRoot: Boolean = false
 ) {
-    val sectionScaling: SectionScalingViewModel =
-        androidx.hilt.navigation.compose.hiltViewModel()
-    val sectionScales by sectionScaling.scales.collectAsStateWithLifecycle()
-
-    CompositionLocalProvider(LocalSectionScales provides sectionScales) {
-        PlaybackAvailabilityProvider {
-            // The NavController keeps its back stack ViewModels in the store of the owner it is
-            // composed under, so use the session store when MainActivity provides one.
-            val navViewModelStoreOwner = LocalNavViewModelStoreOwner.current
-                ?: checkNotNull(LocalViewModelStoreOwner.current)
-            CompositionLocalProvider(LocalViewModelStoreOwner provides navViewModelStoreOwner) {
-                Box(modifier = Modifier.fillMaxSize()) {
-                    LocalBackgroundTrailerController.current?.let { controller ->
-                        BackgroundTrailerLayer(controller = controller)
-                    }
-                    PlaybackNavHost(navController, startDestination, hideBuiltInHeaders, discoverIsRoot)
+    PlaybackAvailabilityProvider {
+        // The NavController keeps its back stack ViewModels in the store of the owner it is
+        // composed under, so use the session store when MainActivity provides one.
+        val navViewModelStoreOwner = LocalNavViewModelStoreOwner.current
+            ?: checkNotNull(LocalViewModelStoreOwner.current)
+        CompositionLocalProvider(LocalViewModelStoreOwner provides navViewModelStoreOwner) {
+            Box(modifier = Modifier.fillMaxSize()) {
+                LocalBackgroundTrailerController.current?.let { controller ->
+                    BackgroundTrailerLayer(controller = controller)
                 }
+                PlaybackNavHost(navController, startDestination, hideBuiltInHeaders, discoverIsRoot)
             }
         }
     }
-    // "Remind me" messages, shown on top of whatever screen you're on.
+    // Live TV fork: "Remind me" messages, shown on top of whatever screen you're on.
     com.nuvio.tv.livetv.reminders.LiveTvReminderHost(navController)
-    // Nuvio account sync: starts when the app opens, and asks its one-time questions.
+    // Live TV fork: Nuvio account sync: starts when the app opens, and asks its one-time questions.
     com.nuvio.tv.livetv.sync.CloudSyncHost()
-    // "Loading channels… / Importing movies…" pill while things download.
+    // Live TV fork: "Loading channels… / Importing movies…" pill while things download.
     com.nuvio.tv.livetv.ui.LiveTvLoadingHost(navController)
-    // Sports reminders and scoring alerts, on top of whatever screen you're on.
+    // Live TV fork: Sports reminders and scoring alerts, on top of whatever screen you're on.
     com.nuvio.tv.livetv.sports.SportsHost(navController)
-    // Pinned game scoreboards in the corner while something plays.
+    // Live TV fork: pinned game scoreboards in the corner while something plays.
     com.nuvio.tv.livetv.sports.SportsPinsHost(navController)
-}
-
-/** The per-section size a menu page belongs to; pages not listed here keep the normal size. */
-private fun sectionKeyForRoute(route: String): String? = when (route) {
-    Screen.Home.route -> SectionScales.HOME
-    Screen.Discover.route -> SectionScales.DISCOVER
-    Screen.Search.route -> SectionScales.SEARCH
-    Screen.Library.route -> SectionScales.LIBRARY
-    Screen.Calendar.route -> SectionScales.CALENDAR
-    Screen.LiveTv.route -> SectionScales.LIVE_TV
-    Screen.Sports.route -> SectionScales.SPORTS
-    Screen.OnDemand.route -> SectionScales.ON_DEMAND
-    Screen.Recordings.route -> SectionScales.RECORDINGS
-    Screen.YouTube.route -> SectionScales.YOUTUBE
-    Screen.Music.route -> SectionScales.MUSIC
-    Screen.Curio.route -> SectionScales.HOME
-    else -> null
-}
-
-/**
- * A destination that follows a section's size, re-read as the setting changes.
- *
- * Details and Sources are opened from Home and have no size of their own, so they take Home's.
- * They are separate destinations rather than children of Home, so without this they would be the
- * one pair of pages the setting never reached.
- */
-private fun NavGraphBuilder.scaledComposable(
-    route: String,
-    sectionKey: String,
-    arguments: List<androidx.navigation.NamedNavArgument> = emptyList(),
-    content: @Composable (NavBackStackEntry) -> Unit
-) {
-    composable(route = route, arguments = arguments) { entry ->
-        SectionScaleHost(sectionKey) { content(entry) }
-    }
 }
 
 // Root destinations carry the legacy sidebar inset themselves so the NavHost container
@@ -202,12 +148,35 @@ private fun NavGraphBuilder.rootComposable(
     composable(route) { backStackEntry ->
         val inset = if (withInset) LocalRootContentInset.current else 0.dp
         Box(modifier = Modifier.padding(start = inset)) {
-            if (withInset) com.nuvio.tv.launcher.LauncherSectionBack(route) // Back opens the side menu
-            SectionScaleHost(sectionKeyForRoute(route)) {
-                content(backStackEntry)
-            }
+            if (withInset) com.nuvio.tv.launcher.LauncherSectionBack(route) // Fork: Back opens the side menu
+            content(backStackEntry)
         }
     }
+}
+
+/** Live TV fork: plays a saved download as its movie/episode, so it saves its place (resume, Continue Watching). */
+internal fun playDownload(navController: NavHostController, play: com.nuvio.tv.livetv.ondemand.VodDownloadPlay) {
+    val id = play.contentId
+    navController.navigate(Screen.Player.createRoute(
+        streamUrl = play.uri.toString(), title = play.title,
+        contentType = if (id == null) Screen.PlaylistDownloads.CONTENT_TYPE else play.contentType,
+        contentId = id, contentName = id?.let { play.contentName }, poster = play.poster,
+        videoId = id?.let { play.videoId }, season = play.season, episode = play.episode,
+        episodeTitle = play.episodeTitle
+    ))
+}
+
+/** Live TV fork: the Recordings page; a recording played from it comes back to [route]. */
+@Composable
+private fun RecordingsRoute(navController: NavHostController, route: String) {
+    com.nuvio.tv.livetv.record.RecordingsScreen(
+        onPlay = { _, _, poster, recordingId, fromStart ->
+            com.nuvio.tv.livetv.record.RecordingLaunch.open(recordingId, fromStart, route, poster)
+            navController.navigate(Screen.LiveTvPlayer.route) { launchSingleTop = true }
+        },
+        onOpenSettings = { navController.navigate(Screen.RecordingSettings.route) { launchSingleTop = true } },
+        onLeave = if (route == Screen.RecordingsOpened.route) ({ navController.popBackStack() }) else null
+    )
 }
 
 /**
@@ -227,9 +196,7 @@ private fun NavGraphBuilder.forkPageComposable(
         // Full screen must fill its first frame, without waiting for the sidebar inset animation.
         val inset = if (liveTvFullscreen) 0.dp else com.nuvio.tv.LocalForkPageInset.current
         Box(modifier = Modifier.padding(start = inset)) {
-            SectionScaleHost(sectionKeyForRoute(route)) {
-                content(backStackEntry)
-            }
+            content(backStackEntry)
         }
     }
 }
@@ -248,10 +215,10 @@ private fun PlaybackNavHost(
     // full-screen video. Both checks are cheap and idempotent.
     val musicRouteEntry by navController.currentBackStackEntryAsState()
     val musicRoute = musicRouteEntry?.destination?.route
-    com.nuvio.tv.launcher.LauncherNavEffects(navController) // Now playing and OneTube background audio.
+    com.nuvio.tv.launcher.LauncherNavEffects(navController) // Launcher: Now playing and OneTube background audio.
     androidx.compose.runtime.LaunchedEffect(musicRoute) {
         if (musicRoute == Screen.Player.route) {
-            // OneTube audio carried on keeps sounding until the video plays (OneTubeBackgroundPlayerHooks).
+            // Launcher: OneTube audio carried on keeps sounding until the video plays (OneTubeBackgroundPlayerHooks).
             if (!com.nuvio.tv.youtube.OneTubeBackground.isCarrying) com.nuvio.tv.music.MusicPlayer.pauseForVideo()
         }
     }
@@ -261,6 +228,14 @@ private fun PlaybackNavHost(
             com.nuvio.tv.music.MusicPlayer.pauseForVideo()
         }
     }
+    val backgroundTrailerController = LocalBackgroundTrailerController.current
+    fun isLeavingFramedHeroTrailer(): Boolean {
+        val controller = backgroundTrailerController ?: return false
+        return controller.activeRequest?.bounds != null &&
+            controller.isRenderingFor(HOME_HERO_TRAILER_OWNER) &&
+            !controller.isPinned(HOME_HERO_TRAILER_OWNER)
+    }
+
     fun isStreamToPlayer(from: String, to: String): Boolean {
         return from.startsWith("stream/") && to.startsWith("player/")
     }
@@ -300,9 +275,6 @@ private fun PlaybackNavHost(
                 ?.toBooleanStrictOrNull() == true
             if (isStreamToPlayer(from, to) && isAutoPlayNav) {
                 EnterTransition.None
-            } else if (isCurioToDetail(from, to)) {
-                fadeIn(animationSpec = tween(CURIO_DETAIL_MS)) +
-                    scaleIn(animationSpec = tween(CURIO_DETAIL_MS), initialScale = 0.96f)
             } else {
                 fadeIn(animationSpec = tween(NuvioMotion.tokens.durations.medium))
             }
@@ -315,9 +287,8 @@ private fun PlaybackNavHost(
                 ?.toBooleanStrictOrNull() == true
             if (isStreamToPlayer(from, to) && isAutoPlayNav) {
                 ExitTransition.None
-            } else if (isCurioToDetail(from, to)) {
-                fadeOut(animationSpec = tween(CURIO_DETAIL_MS)) +
-                    scaleOut(animationSpec = tween(CURIO_DETAIL_MS), targetScale = 1.04f)
+            } else if (isLeavingFramedHeroTrailer()) {
+                fadeOut(animationSpec = tween(NuvioMotion.tokens.durations.medium), targetAlpha = 1f)
             } else {
                 fadeOut(animationSpec = tween(NuvioMotion.tokens.durations.medium))
             }
@@ -330,9 +301,6 @@ private fun PlaybackNavHost(
                 ?.toBooleanStrictOrNull() == true
             if (isPlayerToStream(from, to) && isAutoPlayNav) {
                 EnterTransition.None
-            } else if (isDetailToCurio(from, to)) {
-                fadeIn(animationSpec = tween(CURIO_DETAIL_MS)) +
-                    scaleIn(animationSpec = tween(CURIO_DETAIL_MS), initialScale = 1.04f)
             } else {
                 fadeIn(animationSpec = tween(NuvioMotion.tokens.durations.medium))
             }
@@ -345,9 +313,6 @@ private fun PlaybackNavHost(
                 ?.toBooleanStrictOrNull() == true
             if (isPlayerToStream(from, to) && isAutoPlayNav) {
                 ExitTransition.None
-            } else if (isDetailToCurio(from, to)) {
-                fadeOut(animationSpec = tween(CURIO_DETAIL_MS)) +
-                    scaleOut(animationSpec = tween(CURIO_DETAIL_MS), targetScale = 0.96f)
             } else {
                 fadeOut(animationSpec = tween(NuvioMotion.tokens.durations.medium))
             }
@@ -379,9 +344,9 @@ private fun PlaybackNavHost(
         }
 
         rootComposable(Screen.Home.route) {
-            // Back from On Demand, Home starts from its own hero backdrop.
+            // Live TV fork: back from On Demand, Home starts from its own hero backdrop.
             com.nuvio.tv.livetv.ondemand.OnDemandBackdropGuard.restoreForHome()
-            // Keep Home's latest layout settings for the On Demand page.
+            // Live TV fork: keep Home's latest layout settings for the On Demand page.
             // Collected in the background, never read while drawing: reading it here made the
             // whole Home page rebuild on every change (scrolling, posters, trailers).
             run {
@@ -393,11 +358,12 @@ private fun PlaybackNavHost(
             fun createContinueWatchingRoute(
                 item: ContinueWatchingItem,
                 manualSelection: Boolean = false,
-                startFromBeginning: Boolean = false
+                startFromBeginning: Boolean = false,
+                downloadMode: Boolean = false
             ): String {
                 return when (item) {
                     is ContinueWatchingItem.InProgress -> Screen.Stream.createRoute(
-                        videoId = item.progress.videoId,
+                        videoId = item.progress.videoId.ifBlank { if (downloadMode) item.progress.contentId else "" },
                         contentType = item.progress.contentType,
                         title = item.progress.name,
                         poster = item.progress.poster,
@@ -415,10 +381,11 @@ private fun PlaybackNavHost(
                         returnToDetailOnBack = item.progress.contentType.equals("series", ignoreCase = true),
                         returnToHomeOnBack = true,
                         startFromBeginning = startFromBeginning,
-                        contentLanguage = item.contentLanguage
+                        contentLanguage = item.contentLanguage,
+                        downloadMode = downloadMode
                     )
                     is ContinueWatchingItem.NextUp -> Screen.Stream.createRoute(
-                        videoId = item.info.videoId,
+                        videoId = item.info.videoId.ifBlank { if (downloadMode) item.info.contentId else "" },
                         contentType = item.info.contentType,
                         title = item.info.name,
                         poster = item.info.poster,
@@ -436,63 +403,13 @@ private fun PlaybackNavHost(
                         returnToDetailOnBack = item.info.contentType.equals("series", ignoreCase = true),
                         returnToHomeOnBack = true,
                         startFromBeginning = startFromBeginning,
-                        contentLanguage = item.info.contentLanguage
+                        contentLanguage = item.info.contentLanguage,
+                        downloadMode = downloadMode
                     )
                 }
             }
 
-            // An On Demand card resumes the provider's own copy, like Play does.
-            val onDemandPlayScope = androidx.compose.runtime.rememberCoroutineScope()
-            fun playOnDemandContinueWatching(
-                item: ContinueWatchingItem,
-                startFromBeginning: Boolean,
-                fallback: () -> Unit
-            ) {
-                val progress = (item as? ContinueWatchingItem.InProgress)?.progress
-                val uid = progress?.contentId
-                    ?.let { com.nuvio.tv.livetv.ondemand.VodHomeIds.uidOfProgress(it) }
-                if (progress == null || uid == null) {
-                    fallback()
-                    return
-                }
-                onDemandPlayScope.launch {
-                    val resolved = runCatching {
-                        com.nuvio.tv.livetv.ondemand.OnDemandPlay.resolve(
-                            context, uid, progress.season, progress.episode
-                        )
-                    }.getOrNull()
-                    if (resolved == null) {
-                        // Gone from the provider's catalog (the row drops it on the next update).
-                        Toast.makeText(
-                            context,
-                            R.string.on_demand_continue_unavailable,
-                            Toast.LENGTH_SHORT
-                        ).show()
-                        return@launch
-                    }
-                    navController.navigate(
-                        Screen.Player.createRoute(
-                            streamUrl = resolved.url,
-                            title = resolved.title,
-                            contentId = progress.contentId,
-                            contentType = progress.contentType,
-                            contentName = progress.name,
-                            poster = progress.poster ?: resolved.poster,
-                            backdrop = progress.backdrop,
-                            logo = progress.logo,
-                            videoId = progress.videoId,
-                            season = progress.season,
-                            episode = progress.episode,
-                            episodeTitle = progress.episodeTitle,
-                            addonName = com.nuvio.tv.livetv.ondemand.OnDemandStreams.GROUP_NAME,
-                            bingeGroup = com.nuvio.tv.livetv.ondemand.OnDemandStreams.BINGE_GROUP,
-                            returnToHomeOnBack = true,
-                            startFromBeginning = startFromBeginning
-                        )
-                    )
-                }
-            }
-
+            // YouTube fork: a YouTube card resumes in Nuvio's player, resolving the stream first.
             // Continue Watching plays a OneTube video the same way the OneTube page does: the same lookup and
             // the same player route, so the controls match and the saved position is used.
             val youtubePlayVm: com.nuvio.tv.youtube.YouTubeViewModel = androidx.hilt.navigation.compose.hiltViewModel()
@@ -522,11 +439,11 @@ private fun PlaybackNavHost(
                 return true
             }
 
-            // Get Live TV ready in the background, so the guide is there when opened.
+            // Live TV fork: get Live TV ready in the background, so the guide is there when opened.
             androidx.compose.runtime.LaunchedEffect(Unit) {
                 runCatching { com.nuvio.tv.livetv.startup.LiveTvPreload.start(context) }
             }
-            // What the home screen's Live TV row opens.
+            // Live TV fork: what the home screen's Live TV row opens.
             val openLiveTv = {
                 navController.navigate(Screen.LiveTv.route) {
                     popUpTo(navController.graph.startDestinationId) { saveState = true }
@@ -543,6 +460,7 @@ private fun PlaybackNavHost(
                     },
                     openGuide = { openLiveTv() },
                     openGame = { id ->
+                        // Back on the game comes back to Home.
                         com.nuvio.tv.livetv.sports.SportsLaunch.openEvent(
                             id, com.nuvio.tv.livetv.sports.SportsLaunch.Origin(Screen.Home.route, "Home")
                         )
@@ -554,16 +472,20 @@ private fun PlaybackNavHost(
                     }
                 )
             ) {
+            // Live TV fork: On Demand rows on Home (their cards open like on the On Demand page).
             com.nuvio.tv.livetv.home.HomeVodRowsHost(
-                onOpenDetail = { itemId, itemType, addonBaseUrl, _ ->
-                    navController.navigate(
-                        Screen.Detail.createRoute(
-                            itemId = itemId,
-                            itemType = itemType,
-                            addonBaseUrl = addonBaseUrl,
-                            returnToHomeOnBack = true,
-                            heroBackdropUrl = HeroBackdropState.consumeAndClear()
-                        )
+                onOpenDetail = { itemId, itemType, addonBaseUrl, onDemandUid ->
+                    navController.navigate(Screen.Detail.createRoute(itemId, itemType, addonBaseUrl))
+                    navController.currentBackStackEntry?.savedStateHandle?.set(
+                        com.nuvio.tv.livetv.ondemand.OnDemandPlay.KEY, onDemandUid
+                    )
+                },
+                onOpenDownloadEpisodes = { itemId, itemType, addonBaseUrl, onDemandUid ->
+                    navController.navigate(Screen.Detail.createRoute(
+                        itemId, itemType, addonBaseUrl, chooseDownloadEpisode = true
+                    ))
+                    navController.currentBackStackEntry?.savedStateHandle?.set(
+                        com.nuvio.tv.livetv.ondemand.OnDemandPlay.KEY, onDemandUid
                     )
                 },
                 onPlay = { url, title, type, poster, contentId, contentName, season, episode, episodeName ->
@@ -571,20 +493,36 @@ private fun PlaybackNavHost(
                         Screen.Player.createRoute(
                             streamUrl = url,
                             title = title,
-                            contentId = contentId,
+                            // A blank id (adult titles): played without saving its place.
+                            contentId = contentId.ifBlank { null },
                             contentType = type,
                             contentName = contentName,
                             poster = poster,
+                            videoId = if (contentId.isBlank()) null else if (type == "series" && season != null && episode != null) "$contentId:$season:$episode" else contentId,
                             season = season,
                             episode = episode,
                             episodeTitle = episodeName,
-                            returnToHomeOnBack = true
+                            addonName = com.nuvio.tv.livetv.ondemand.OnDemandStreams.GROUP_NAME
                         )
                     )
                 },
                 onOpenOnDemand = {
-                    navController.navigate(Screen.OnDemand.route) { launchSingleTop = true }
-                }
+                    navController.navigate(Screen.OnDemand.route) {
+                        popUpTo(navController.graph.startDestinationId) { saveState = true }
+                        launchSingleTop = true
+                        restoreState = true
+                    }
+                },
+                // Downloaded and Recordings rows.
+                onPlayDownload = { play -> playDownload(navController, play) },
+                onOpenDownloads = { navController.navigate(Screen.PlaylistDownloads.route) { launchSingleTop = true } },
+                onPlayRecording = { recordingId, poster ->
+                    // Like Recordings: full screen in Live TV's player; Back comes back to Home.
+                    com.nuvio.tv.livetv.record.RecordingLaunch.open(recordingId, false, Screen.Home.route, poster)
+                    navController.navigate(Screen.LiveTvPlayer.route) { launchSingleTop = true }
+                },
+                // Not as a menu page: Back comes straight back to Home.
+                onOpenRecordings = { navController.navigate(Screen.RecordingsOpened.route) { launchSingleTop = true } }
             ) {
             HomeScreen(
                 onOpenMusic = {
@@ -596,7 +534,7 @@ private fun PlaybackNavHost(
                     }
                 },
                 onNavigateToSettings = { navController.navigate(Screen.Settings.route) { launchSingleTop = true } },
-                // The gear panel's Library button, opened like the side menu opens it.
+                // Launcher: the gear panel's Library button, opened like the side menu opens it.
                 onOpenLibrary = {
                     navController.navigate(Screen.Library.route) {
                         popUpTo(navController.graph.startDestinationId) { saveState = true }
@@ -619,15 +557,6 @@ private fun PlaybackNavHost(
                     if (playYouTubeContinueWatching(item, startFromBeginning = false)) {
                         return@onContinueWatchingClick
                     }
-                    if (com.nuvio.tv.livetv.ondemand.VodHomeIds.isOnDemandContentId(
-                            (item as? ContinueWatchingItem.InProgress)?.progress?.contentId
-                        )
-                    ) {
-                        playOnDemandContinueWatching(item, startFromBeginning = false) {
-                            navController.navigate(createContinueWatchingRoute(item))
-                        }
-                        return@onContinueWatchingClick
-                    }
                     if (!playbackAvailability.canStream(item)) {
                         Toast.makeText(context, R.string.playback_unavailable_message, Toast.LENGTH_SHORT).show()
                         return@onContinueWatchingClick
@@ -636,17 +565,6 @@ private fun PlaybackNavHost(
                 },
                 onContinueWatchingStartFromBeginning = onContinueWatchingStartFromBeginning@{ item ->
                     if (playYouTubeContinueWatching(item, startFromBeginning = true)) {
-                        return@onContinueWatchingStartFromBeginning
-                    }
-                    if (com.nuvio.tv.livetv.ondemand.VodHomeIds.isOnDemandContentId(
-                            (item as? ContinueWatchingItem.InProgress)?.progress?.contentId
-                        )
-                    ) {
-                        playOnDemandContinueWatching(item, startFromBeginning = true) {
-                            navController.navigate(
-                                createContinueWatchingRoute(item, startFromBeginning = true)
-                            )
-                        }
                         return@onContinueWatchingStartFromBeginning
                     }
                     if (!playbackAvailability.canStream(item)) {
@@ -666,6 +584,26 @@ private fun PlaybackNavHost(
                         createContinueWatchingRoute(item, manualSelection = true)
                     )
                 },
+                onDownloadCatalogMovie = { item ->
+                    navController.navigate(Screen.Stream.createRoute(
+                        videoId = item.id,
+                        contentType = item.apiType,
+                        title = item.name,
+                        poster = item.poster,
+                        backdrop = item.backdropUrl,
+                        logo = item.logo,
+                        contentId = item.id,
+                        downloadMode = true
+                    ))
+                },
+                onDownloadCatalogSeries = { item, addonBaseUrl ->
+                    navController.navigate(Screen.Detail.createRoute(
+                        item.id, item.apiType, addonBaseUrl, chooseDownloadEpisode = true
+                    ))
+                },
+                onDownloadContinueWatching = { item ->
+                    navController.navigate(createContinueWatchingRoute(item, downloadMode = true))
+                },
                 onNavigateToCatalogSeeAll = { catalogId, addonId, type ->
                     navController.navigate(Screen.CatalogSeeAll.createRoute(catalogId, addonId, type))
                 },
@@ -677,9 +615,8 @@ private fun PlaybackNavHost(
             }
         }
 
-        scaledComposable(
+        composable(
             route = Screen.Detail.route,
-            sectionKey = SectionScales.HOME,
             arguments = listOf(
                 navArgument("itemId") { type = NavType.StringType },
                 navArgument("itemType") { type = NavType.StringType },
@@ -717,13 +654,17 @@ private fun PlaybackNavHost(
                     type = NavType.StringType
                     nullable = true
                     defaultValue = "false"
+                },
+                navArgument("chooseDownloadEpisode") {
+                    type = NavType.StringType
+                    defaultValue = "false"
                 }
             )
         ) { backStackEntry ->
             val detailArgs = backStackEntry.arguments
             if (ServerCatalog.isCollection(detailArgs?.getString("itemId"), detailArgs?.getString("itemType"))) {
                 ServerCatalogDestination(navController, backStackEntry)
-                return@scaledComposable
+                return@composable
             }
             val savedState = backStackEntry.savedStateHandle
             val returnToHomeOnBack = detailArgs
@@ -753,8 +694,23 @@ private fun PlaybackNavHost(
                     onDismiss = { onDemandVersions = null }
                 )
             }
+            val playlistUid by savedState.getStateFlow<String?>(
+                com.nuvio.tv.livetv.ondemand.OnDemandPlay.KEY, null
+            ).collectAsState()
+            val playlistDownload = playlistUid?.let { uid ->
+                com.nuvio.tv.livetv.ondemand.rememberMatchedDownloadAction(uid)
+            }
+            val download: (Meta, Video?) -> Unit = { meta, video ->
+                if (playlistDownload != null) playlistDownload(video?.season, video?.episode)
+                else navController.navigate(catalogDownloadRoute(meta, video))
+            }
+            if (detailArgs?.getString("chooseDownloadEpisode")?.toBooleanStrictOrNull() == true) {
+                EpisodeDownloadChooser(onDismiss = { navController.popBackStack() }, onDownload = download)
+                return@composable
+            }
             DetailChildHost(parentNavController = navController) { childNav ->
             MetaDetailsScreen(
+                onDownload = download,
                 returnFocusSeason = returnFocusSeason,
                 returnFocusEpisode = returnFocusEpisode,
                 heroRestoreToken = heroRestoreToken,
@@ -794,7 +750,7 @@ private fun PlaybackNavHost(
                     childNav.navigateNestedDetail(itemId, itemType, addonBaseUrl)
                 },
                 onPlayClick = { videoId, contentType, contentId, title, poster, backdrop, logo, season, episode, episodeName, genres, year, runtime, contentLanguage ->
-                  // Play shows every source, also for titles opened from On Demand.
+                  // Live TV fork: Play shows every source, also for titles opened from On Demand.
                   val onDemandUid = savedState.get<String>(com.nuvio.tv.livetv.ondemand.OnDemandPlay.KEY)
                   val openStreams = {
                     navController.navigate(
@@ -913,9 +869,8 @@ private fun PlaybackNavHost(
             }
         }
 
-        scaledComposable(
+        composable(
             route = Screen.Stream.route,
-            sectionKey = SectionScales.HOME,
             arguments = listOf(
                 navArgument("videoId") { type = NavType.StringType },
                 navArgument("contentType") { type = NavType.StringType },
@@ -1010,13 +965,7 @@ private fun PlaybackNavHost(
                 },
                 navArgument("downloadMode") {
                     type = NavType.StringType
-                    nullable = true
                     defaultValue = "false"
-                },
-                navArgument("downloadSource") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
                 }
             )
         ) { backStackEntry ->
@@ -1025,12 +974,6 @@ private fun PlaybackNavHost(
             val restoreSourceSelection by streamSavedState.getStateFlow(
                 SOURCE_SELECTION_RESTORE_STATE_KEY, false
             ).collectAsState()
-            val downloadMode = streamArgs
-                ?.getString("downloadMode")
-                ?.toBooleanStrictOrNull() == true
-            val downloadSource = streamArgs
-                ?.getString("downloadSource")
-                ?.takeIf { it.isNotBlank() }
             val returnToDetailOnBack = streamArgs
                 ?.getString("returnToDetailOnBack")
                 ?.toBooleanStrictOrNull() == true
@@ -1040,15 +983,18 @@ private fun PlaybackNavHost(
             val startFromBeginning = streamArgs
                 ?.getString("startFromBeginning")
                 ?.toBooleanStrictOrNull() == true
+            val downloadMode = streamArgs?.getString("downloadMode")?.toBooleanStrictOrNull() == true
             StreamScreen(
                 startFromBeginning = startFromBeginning,
-                downloadMode = downloadMode,
-                downloadSource = downloadSource,
                 restoreSourceSelection = restoreSourceSelection,
                 onSourceSelectionRestoreHandled = {
                     streamSavedState[SOURCE_SELECTION_RESTORE_STATE_KEY] = false
                 },
-                onBackPress = {
+                onBackPress = onBackPress@{
+                    if (downloadMode) {
+                        navController.popBackStack()
+                        return@onBackPress
+                    }
                     val streamContentType = streamArgs?.getString("contentType").orEmpty()
                     val streamContentId = streamArgs?.getString("contentId").orEmpty()
                     val season = streamArgs?.getString("season")?.toIntOrNull()
@@ -1259,16 +1205,6 @@ private fun PlaybackNavHost(
                     nullable = true
                     defaultValue = "false"
                 },
-                navArgument("localDownload") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = "false"
-                },
-                navArgument("fileLocal") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = "false"
-                },
                 navArgument("returnToDetailOnBack") {
                     type = NavType.StringType
                     nullable = true
@@ -1344,12 +1280,7 @@ private fun PlaybackNavHost(
                     nullable = true
                     defaultValue = null
                 },
-                navArgument("audioSlaveUrl") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("youtubeLive") {
+                navArgument("youtubeLive") { // OneTube
                     type = NavType.StringType
                     nullable = true
                     defaultValue = "false"
@@ -1399,7 +1330,7 @@ private fun PlaybackNavHost(
                 }
             }
 
-            // The YouTube page is still underneath the player, and its view model knows what plays next.
+            // YouTube fork: the YouTube page is still underneath the player, and its view model knows what plays next.
             val playerContext = androidx.compose.ui.platform.LocalContext.current
             val youtubeEntry: androidx.navigation.NavBackStackEntry? =
                 runCatching { navController.getBackStackEntry(Screen.YouTube.route) }.getOrNull()
@@ -1445,7 +1376,7 @@ private fun PlaybackNavHost(
                     ytPlayerVm.stopChat()
                 }
             }
-            // OneTube keeps playing as audio when you leave a video (Settings → OneTube).
+            // Launcher: OneTube keeps playing as audio when you leave a video (Settings → OneTube).
             com.nuvio.tv.youtube.OneTubeBackgroundPlayerHooks(backStackEntry.arguments, upNextVideoId, upNextPlayerVm) { ytState.info }
 
             PlayerScreen(
@@ -1619,7 +1550,10 @@ private fun PlaybackNavHost(
                                 startWithRecommendations = playerUi.youTubePanelStartWithRecommendations,
                                 startInComments = playerUi.youTubePanelStartWithComments,
                                 startInPlaylists = playerUi.youTubePanelStartWithPlaylists,
-                                scrollFraction = playerUi.youTubeScrollFraction
+                                scrollFraction = playerUi.youTubeScrollFraction,
+                                onScrollFractionChange = { fraction ->
+                                    upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnSetYouTubeScrollFraction(fraction))
+                                }
                             )
                         }
                         // A hint that related videos are further down: press Down to bring them up.
@@ -1643,7 +1577,7 @@ private fun PlaybackNavHost(
                 },
                 onBackPress = { currentVideoId, currentSeason, currentEpisode, autoPlayEnabled, playbackCompleted ->
                     val args = backStackEntry.arguments
-                    // A recording goes back to Recordings (it has no details page).
+                    // Live TV fork: a recording goes back to Recordings (it has no details page).
                     if (com.nuvio.tv.livetv.record.RecordingResume.isRecording(args?.getString("contentType"))) {
                         navController.popBackStack()
                         return@PlayerScreen
@@ -1691,14 +1625,6 @@ private fun PlaybackNavHost(
                         }
                     }
 
-                    fun popPlayerOrFinish() {
-                        if (!navController.popBackStack()) {
-                            // No screen underneath (launcher or deep-link playback). Close the
-                            // player instead of leaving a released player on a black screen.
-                            playerContext.findHostActivity()?.finish()
-                        }
-                    }
-
                     when {
                         playbackCompleted && contentId.isNotBlank() -> {
                             returnToDetail()
@@ -1722,7 +1648,7 @@ private fun PlaybackNavHost(
                                         state["returnFocusEpisode"] = focusEpisode
                                     }
                             } else {
-                                popPlayerOrFinish()
+                                navController.popBackStack()
                             }
                         }
                         playerBackOpensCurrentEpisodeStreams(episodeChangedInPlace, autoPlayEnabled) -> {
@@ -1752,7 +1678,7 @@ private fun PlaybackNavHost(
                                     launchSingleTop = true
                                 }
                             } else {
-                                popPlayerOrFinish()
+                                navController.popBackStack()
                             }
                         }
                         else -> {
@@ -1761,7 +1687,7 @@ private fun PlaybackNavHost(
                                 if (returnToDetailOnBack && contentType.equals("series", ignoreCase = true) && contentId.isNotBlank()) {
                                     returnToDetail()
                                 } else {
-                                    popPlayerOrFinish()
+                                    navController.popBackStack()
                                 }
                             }
                         }
@@ -1769,7 +1695,7 @@ private fun PlaybackNavHost(
                 },
                 onPlaybackEnded = { nextVideoId, nextSeason, nextEpisode, exitReason ->
                     val args = backStackEntry.arguments
-                    // A video that ends by itself carries on with the next one, if autoplay is on.
+                    // YouTube fork: a video that ends by itself carries on with the next one, if autoplay is on.
                     val endedYouTubeId = args?.getString("contentId")
                         ?.takeIf { com.nuvio.tv.youtube.YouTubeProgress.isYouTubeId(it) }
                         ?.removePrefix(com.nuvio.tv.youtube.YouTubeProgress.ID_PREFIX)
@@ -1795,7 +1721,7 @@ private fun PlaybackNavHost(
                         )
                         return@PlayerScreen
                     }
-                    // A recording that finishes goes back to Recordings.
+                    // Live TV fork: a recording that finishes goes back to Recordings.
                     if (com.nuvio.tv.livetv.record.RecordingResume.isRecording(args?.getString("contentType"))) {
                         navController.popBackStack()
                         return@PlayerScreen
@@ -1972,7 +1898,7 @@ private fun PlaybackNavHost(
                 androidx.hilt.navigation.compose.hiltViewModel(backStackEntry)
             SearchScreen(
                 viewModel = searchViewModel,
-                // The On Demand row (your provider's own titles).
+                // Live TV fork: the On Demand row (your provider's own titles).
                 onOpenOnDemand = { itemId, itemType, addonBaseUrl, onDemandUid ->
                     navController.navigate(Screen.Detail.createRoute(itemId, itemType, addonBaseUrl))
                     navController.currentBackStackEntry?.savedStateHandle?.set(
@@ -1984,11 +1910,12 @@ private fun PlaybackNavHost(
                         Screen.Player.createRoute(
                             streamUrl = url,
                             title = title,
-                            contentId = contentId,
+                            // A blank id (adult titles): played without saving its place.
+                            contentId = contentId.ifBlank { null },
                             contentType = type,
                             contentName = contentName,
                             poster = poster,
-                            videoId = if (type == "series" && season != null && episode != null) "$contentId:$season:$episode" else contentId,
+                            videoId = if (contentId.isBlank()) null else if (type == "series" && season != null && episode != null) "$contentId:$season:$episode" else contentId,
                             season = season,
                             episode = episode,
                             episodeTitle = episodeName,
@@ -2043,9 +1970,20 @@ private fun PlaybackNavHost(
             )
         }
 
+        composable(Screen.PlaylistDownloads.route) {
+            com.nuvio.tv.livetv.ondemand.PlaylistDownloadsScreen(
+                onLeave = { navController.popBackStack() }
+            ) { play -> playDownload(navController, play) }
+        }
+
+        // The same page from the side menu: a menu page (Back opens the menu).
+        forkPageComposable(Screen.DownloadsPage.route) {
+            com.nuvio.tv.livetv.ondemand.PlaylistDownloadsScreen { play -> playDownload(navController, play) }
+        }
+
         rootComposable(Screen.Library.route) {
-            val downloadPlayScope = androidx.compose.runtime.rememberCoroutineScope()
             LibraryScreen(
+                onOpenDownloads = { navController.navigate(Screen.PlaylistDownloads.route) },
                 showBuiltInHeader = !hideBuiltInHeaders,
                 onNavigateToDetail = { itemId, itemType, addonBaseUrl ->
                     navController.navigate(Screen.Detail.createRoute(itemId, itemType, addonBaseUrl))
@@ -2073,48 +2011,15 @@ private fun PlaybackNavHost(
                             cloudSessionToken = info.sessionToken
                         )
                     )
-                },
-                onOpenDownloads = {
-                    navController.navigate(Screen.VodDownloads.route) { launchSingleTop = true }
-                },
-                onPlayDownload = { item ->
-                    // A per-destination decision: a local or USB download plays from its file,
-                    // a download kept on a share plays through the share.
-                    val playable = com.nuvio.tv.core.downloads.VodDownloads.playbackTarget(context, item)
-                    if (playable != null) {
-                        // Subtitles saved beside the download are read off the device or the share
-                        // first (off the main thread), then handed to the player for this URL.
-                        downloadPlayScope.launch {
-                            val subtitles = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-                                runCatching { com.nuvio.tv.core.downloads.DownloadSubtitles.load(context, item) }
-                                    .getOrDefault(emptyList())
-                            }
-                            com.nuvio.tv.ui.screens.player.StreamSidecarSubtitles.set(playable.url, subtitles)
-                            navController.navigate(
-                                Screen.Player.createRoute(
-                                    streamUrl = playable.url,
-                                    title = item.title,
-                                    streamName = playable.name,
-                                    contentType = item.contentType ?: "movie",
-                                    contentName = item.title,
-                                    videoId = item.contentId ?: item.id,
-                                    filename = playable.name,
-                                    // Marks this as a saved download, so the player can pick the
-                                    // engine by file type for downloads alone.
-                                    localDownload = true
-                                )
-                            )
-                        }
-                    }
-                },
-                onDeleteDownload = { item ->
-                    com.nuvio.tv.core.downloads.VodDownloads.remove(context, item.id)
                 }
             )
         }
 
         forkPageComposable(Screen.LiveTv.route) {
             com.nuvio.tv.livetv.ui.LiveTvGuideScreen(
+                onOpenFullscreen = {
+                    navController.navigate(Screen.LiveTvPlayer.route) { launchSingleTop = true }
+                },
                 onOpenSettings = { navController.navigate(Screen.LiveTvSettings.route) },
                 // Recordings opens from the guide now (Back comes back to the guide).
                 onOpenRecordings = { navController.navigate(Screen.Recordings.route) { launchSingleTop = true } },
@@ -2127,7 +2032,31 @@ private fun PlaybackNavHost(
                     // Back from search returns to the guide.
                     navController.navigate(Screen.Search.route) { launchSingleTop = true }
                 },
+                onOpenNuvioTitle = { t ->
+                    // The show's page in Nuvio (on its episode when the guide gives it); Back returns to the guide.
+                    navController.navigate(
+                        Screen.Detail.createRoute(
+                            itemId = t.id,
+                            itemType = t.type,
+                            addonBaseUrl = t.addonBaseUrl,
+                            returnFocusSeason = t.season,
+                            returnFocusEpisode = t.episode
+                        )
+                    ) { launchSingleTop = true }
+                },
                 onReturnToSports = {
+                    navController.navigate(Screen.Sports.route) {
+                        popUpTo(navController.graph.startDestinationId) { saveState = true }
+                        launchSingleTop = true
+                        restoreState = true
+                    }
+                },
+                // Full screen, the Games list: the game you're watching on its Sports page (the
+                // picture carries on in the page's window); Back there goes back to full screen.
+                onOpenSportsGame = { id ->
+                    com.nuvio.tv.livetv.sports.SportsLaunch.openEvent(
+                        id, com.nuvio.tv.livetv.sports.SportsLaunch.Origin(com.nuvio.tv.livetv.sports.SportsLaunch.LIVE_FULLSCREEN, "Live TV")
+                    )
                     navController.navigate(Screen.Sports.route) {
                         popUpTo(navController.graph.startDestinationId) { saveState = true }
                         launchSingleTop = true
@@ -2144,95 +2073,41 @@ private fun PlaybackNavHost(
         }
 
         forkPageComposable(Screen.Recordings.route) {
-            // Recorded shows, played full screen in Live TV's own player (its seek
+            // Live TV fork: recorded shows, played full screen in Live TV's own player (its seek
             // bar, 30 s skips); Back comes back here.
-            com.nuvio.tv.livetv.record.RecordingsScreen(
-                onPlay = { _, _, _, recordingId, fromStart ->
-                    com.nuvio.tv.livetv.record.RecordingLaunch.open(recordingId, fromStart, Screen.Recordings.route)
-                    navController.navigate(Screen.LiveTvPlayer.route) { launchSingleTop = true }
-                }
-            )
+            RecordingsRoute(navController, Screen.Recordings.route)
         }
 
-        forkPageComposable(Screen.VodDownloads.route) {
-            com.nuvio.tv.ui.screens.downloads.VodDownloadsScreen(
-                onBack = { navController.popBackStack() }
-            )
+        // The same page opened from a Home row card: not a menu page, so Back returns to Home.
+        composable(Screen.RecordingsOpened.route) {
+            RecordingsRoute(navController, Screen.RecordingsOpened.route)
         }
 
         composable(Screen.YouTube.route) {
-            // Browse and search, played in Nuvio's own player.
-            SectionScaleHost(sectionKeyForRoute(Screen.YouTube.route)) {
-                com.nuvio.tv.youtube.YouTubeScreen(
-                    onOpenSettings = {
-                        // The gear goes straight to the YouTube section, not the top of Settings.
-                        com.nuvio.tv.ui.screens.settings.SettingsLaunch.pendingCategory =
-                            com.nuvio.tv.ui.screens.settings.SettingsCategory.YOUTUBE
-                        navController.navigate(Screen.Settings.route) { launchSingleTop = true }
-                    },
-                    onPlay = { v -> navController.navigate(youtubePlayerRoute(v)) }
-                )
-            }
+            // YouTube fork: browse and search, played in Nuvio's own player.
+            com.nuvio.tv.youtube.YouTubeScreen(
+                onOpenSettings = { navController.navigate(Screen.Settings.route) { launchSingleTop = true } },
+                onPlay = { v -> navController.navigate(youtubePlayerRoute(v)) }
+            )
         }
 
         composable(Screen.Music.route) {
-            // YouTube Music browsing and the audio-first player. The host rail is
+            // Music fork: YouTube Music browsing and the audio-first player. The host rail is
             // hidden behind Music's own rail, and Left opens Nuvio's menu over it.
-            SectionScaleHost(sectionKeyForRoute(Screen.Music.route)) {
-                com.nuvio.tv.music.MusicScreen()
-            }
+            com.nuvio.tv.music.MusicScreen()
         }
 
-        // Every app installed on the TV.
+        // Launcher: every app installed on the TV.
         rootComposable(Screen.Apps.route) {
             com.nuvio.tv.ui.screens.apps.AppsScreen()
         }
 
-        composable(Screen.Curio.route) {
-            // Curio: local discovery, ranked from this profile's own history.
-            com.nuvio.tv.ui.screens.curio.CurioMenuRoom { // room for the side menu, faded into Curio
-            SectionScaleHost(sectionKeyForRoute(Screen.Curio.route)) {
-                com.nuvio.tv.ui.screens.curio.CurioScreen(
-                    onOpenDetail = { id, type ->
-                        navController.navigate(Screen.Detail.createRoute(itemId = id, itemType = type))
-                    },
-                    onOpenStats = { navController.navigate(Screen.WatchStats.route) },
-                    onPlaySources = { item ->
-                        // Play opens the source picker, not the best stream, as the details page's manual play does.
-                        navController.navigateToDetailStream(
-                            videoId = item.id,
-                            contentType = item.apiType,
-                            contentId = item.id,
-                            title = item.name,
-                            poster = item.poster,
-                            backdrop = item.backdropUrl,
-                            logo = item.logo,
-                            season = null,
-                            episode = null,
-                            episodeName = null,
-                            genres = item.genres.takeIf { it.isNotEmpty() }?.joinToString(" • "),
-                            year = item.releaseInfo?.take(4),
-                            runtime = null,
-                            contentLanguage = null,
-                            manualSelection = true,
-                        )
-                    },
-                )
-            }
-            }
-        }
-
-        composable(Screen.WatchStats.route) {
-            // Curio's watch stats: watch time, Taste DNA and the viewing level. Back returns to Curio.
-            SectionScaleHost(sectionKeyForRoute(Screen.Curio.route)) {
-                com.nuvio.tv.ui.screens.curio.WatchStatsScreen(
-                    onClose = { navController.popBackStack() },
-                )
-            }
+        composable(Screen.RecordingSettings.route) {
+            com.nuvio.tv.ui.screens.settings.RecordingSettingsScreen()
         }
 
         forkPageComposable(Screen.Calendar.route) {
-            // When your shows' new episodes and your movies come out.
+            // Live TV fork: when your shows' new episodes and your movies come out.
             com.nuvio.tv.livetv.calendar.CalendarScreen(
                 onOpenDetail = { id, type, addonBaseUrl, season, episode ->
                     navController.navigate(
@@ -2304,7 +2179,7 @@ private fun PlaybackNavHost(
                     sportsShown = false
                 }
             }
-            // The Sports page (scores, schedules, which of your channels show each game).
+            // Live TV fork: the Sports page (scores, schedules, which of your channels show each game).
             if (sportsShown) com.nuvio.tv.livetv.sports.SportsScreen(
                 onOpenLive = { com.nuvio.tv.livetv.sports.openLiveTvFullscreen(navController) },
                 onOpenMultiview = { channelKey ->
@@ -2314,7 +2189,10 @@ private fun PlaybackNavHost(
                 // Back on a game opened from another page: that page again, as it was (like
                 // picking it in the side menu).
                 onReturnTo = { route ->
-                    if (route == Screen.LiveTvMultiview.route || route == Screen.SportsMultiview.route) {
+                    if (route == com.nuvio.tv.livetv.sports.SportsLaunch.LIVE_FULLSCREEN) {
+                        // Opened from full screen (the Games list): back to full screen.
+                        com.nuvio.tv.livetv.sports.openLiveTvFullscreen(navController)
+                    } else if (route == Screen.LiveTvMultiview.route || route == Screen.SportsMultiview.route) {
                         // Multiview is still under this page: go back to it, the pages beneath stay as they were.
                         if (!navController.popBackStack(route, inclusive = false)) {
                             runCatching { navController.navigate(route) { launchSingleTop = true } }
@@ -2331,7 +2209,7 @@ private fun PlaybackNavHost(
         }
 
         forkPageComposable(Screen.OnDemand.route) {
-            // On Demand in Nuvio's own home layout (Classic, Grid or Modern, as set
+            // Live TV fork: On Demand in Nuvio's own home layout (Classic, Grid or Modern, as set
             // for Home), with every layout option taken from Home itself.
             // Home's settings, read safely: Home may not be in the history (it's removed when the
             // side menu switches pages and a profile picker is the start), and a removed Home
@@ -2349,6 +2227,7 @@ private fun PlaybackNavHost(
                 ?.also { com.nuvio.tv.livetv.ondemand.OnDemandHomeSettings.last = it }
                 ?: com.nuvio.tv.livetv.ondemand.OnDemandHomeSettings.last?.settingsOnly()
             com.nuvio.tv.livetv.ondemand.OnDemandHomeScreen(
+                onOpenDownloads = { navController.navigate(Screen.PlaylistDownloads.route) },
                 homeSettings = homeSettings,
                 onOpenDetail = { itemId, itemType, addonBaseUrl, onDemandUid ->
                     navController.navigate(Screen.Detail.createRoute(itemId, itemType, addonBaseUrl))
@@ -2361,11 +2240,12 @@ private fun PlaybackNavHost(
                         Screen.Player.createRoute(
                             streamUrl = url,
                             title = title,
-                            contentId = contentId,
+                            // A blank id (adult titles): played without saving its place.
+                            contentId = contentId.ifBlank { null },
                             contentType = type,
                             contentName = contentName,
                             poster = poster,
-                            videoId = if (type == "series" && season != null && episode != null) "$contentId:$season:$episode" else contentId,
+                            videoId = if (contentId.isBlank()) null else if (type == "series" && season != null && episode != null) "$contentId:$season:$episode" else contentId,
                             season = season,
                             episode = episode,
                             episodeTitle = episodeName,
@@ -2426,7 +2306,7 @@ private fun PlaybackNavHost(
         }
 
         composable(Screen.LiveTvPlayer.route) {
-            // Full screen now happens inside the guide (one video view that just
+            // Live TV fork: full screen now happens inside the guide (one video view that just
             // grows), so this route hands over to the guide in full screen.
             androidx.compose.runtime.LaunchedEffect(Unit) {
                 com.nuvio.tv.livetv.ui.LiveTvFullscreen.request()
@@ -2440,7 +2320,9 @@ private fun PlaybackNavHost(
         }
 
         composable(Screen.LiveTvSettings.route) {
-            com.nuvio.tv.ui.screens.settings.LiveTvSettingsScreen()
+            com.nuvio.tv.ui.screens.settings.LiveTvSettingsScreen(
+                onBack = { navController.popBackStack() }
+            )
         }
 
         rootComposable(Screen.Settings.route) {
@@ -2456,6 +2338,7 @@ private fun PlaybackNavHost(
                 },
                 onNavigateToAddons = { navController.navigate(Screen.AddonManager.route) },
                 onNavigateToPlugins = { navController.navigate(Screen.Plugins.route) },
+                onNavigateToHomeRows = { navController.navigate(Screen.CatalogOrder.route) },
                 onNavigateToAuthQrSignIn = { navController.navigate(Screen.AuthQrSignIn.route) },
                 onNavigateToManageProfiles = { navController.navigate(Screen.ManageProfiles.route) },
                 onNavigateToSupportersContributors = {
@@ -2561,7 +2444,8 @@ private fun PlaybackNavHost(
             com.nuvio.tv.ui.screens.collection.CollectionManagementScreen(
                 onNavigateToEditor = { collectionId ->
                     navController.navigate(Screen.CollectionEditor.createRoute(collectionId))
-                }
+                },
+                onBack = { navController.popBackStack() }
             )
         }
 
@@ -2591,7 +2475,8 @@ private fun PlaybackNavHost(
                 onNavigateToDetail = { itemId, itemType, addonBaseUrl ->
                     val heroBackdrop = HeroBackdropState.consumeAndClear()
                     navController.navigate(Screen.Detail.createRoute(itemId, itemType, addonBaseUrl, heroBackdropUrl = heroBackdrop))
-                }
+                },
+                onBack = { navController.popBackStack() }
             )
         }
 
@@ -2721,10 +2606,4 @@ private fun PlaybackNavHost(
             )
         }
     }
-}
-
-private tailrec fun android.content.Context.findHostActivity(): android.app.Activity? = when (this) {
-    is android.app.Activity -> this
-    is android.content.ContextWrapper -> baseContext.findHostActivity()
-    else -> null
 }

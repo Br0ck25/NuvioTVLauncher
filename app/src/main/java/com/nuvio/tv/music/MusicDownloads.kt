@@ -14,6 +14,7 @@ import androidx.media3.common.TrackSelectionParameters
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.database.StandaloneDatabaseProvider
 import androidx.media3.datasource.DataSource
+import androidx.media3.datasource.HttpDataSource
 import androidx.media3.datasource.cache.CacheDataSource
 import androidx.media3.datasource.cache.LeastRecentlyUsedCacheEvictor
 import androidx.media3.datasource.cache.SimpleCache
@@ -41,6 +42,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -105,6 +107,7 @@ data class MusicDownloadsState(
  */
 @UnstableApi
 object MusicDownloads {
+    private const val CHANNEL_ID = "music_downloads"
     private const val CACHE_FOLDER = "NuvioDownloads"
     private const val STREAM_CACHE_BYTES = 512L * 1024 * 1024
     private const val DEFAULT_USER_AGENT =
@@ -300,6 +303,9 @@ object MusicDownloads {
         refresh()
     }
 
+    fun downloadedSong(videoId: String): Song? =
+        _state.value.completed.firstOrNull { it.videoId == videoId }?.song
+
     /**
      * The player's copy of a downloaded track. The stored request keeps the original URI,
      * which is also the cache key, so both the manifest and every segment resolve from the
@@ -321,6 +327,9 @@ object MusicDownloads {
                 )
         )
     }
+
+    fun isDownloaded(videoId: String): Boolean =
+        manager?.downloadIndex?.getDownload(videoId)?.state == Download.STATE_COMPLETED
 
     private fun updateRequirements() {
         val m = manager ?: return

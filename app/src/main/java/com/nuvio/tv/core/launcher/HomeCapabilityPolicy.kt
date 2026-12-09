@@ -10,6 +10,14 @@ internal object HomeCapabilityPolicy {
         enabled && operational && fallbackAllowed -> HomeMechanism.ACCESSIBILITY
         else -> HomeMechanism.UNAVAILABLE
     }
+
+    fun shouldRequestNativeHome(
+        attempted: Boolean,
+        defaultHome: Boolean,
+        roleAvailable: Boolean,
+        roleHeld: Boolean,
+        accessibilityEnabled: Boolean
+    ): Boolean = !attempted && !defaultHome && roleAvailable && !roleHeld && !accessibilityEnabled
 }
 
 /**

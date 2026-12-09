@@ -58,6 +58,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.tv.material3.Border
@@ -97,6 +98,7 @@ import com.nuvio.tv.R
 internal fun EpisodesSidePanel(
     uiState: PlayerUiState,
     episodesFocusRequester: FocusRequester,
+    streamsFocusRequester: FocusRequester,
     onClose: () -> Unit,
     onBackToEpisodes: () -> Unit,
     onReloadEpisodeStreams: () -> Unit,
@@ -381,7 +383,8 @@ private fun EpisodeStreamsView(
                 chipListState = chipListState,
                 onUpKey = {
                     try { backButtonFocusRequester.requestFocus() } catch (_: Exception) {}
-                }
+                },
+                debugTag = "EpisodeSidePanel"
             )
         }
     }
@@ -726,7 +729,7 @@ private fun EpisodesSeasonTabs(
 
             Card(
                 onClick = { onSeasonSelected(season) },
-                modifier = Modifier.mobileTap(onClick = { onSeasonSelected(season) }) // A finger tap in the mobile view
+                modifier = Modifier.mobileTap(onClick = { onSeasonSelected(season) }) // Fork: a finger tap in the mobile view
                     .then(if (index == focusEntryIndex) Modifier.focusRequester(selectedTabFocusRequester) else Modifier)
                     .semantics {
                         role = Role.Tab
@@ -808,7 +811,7 @@ private fun EpisodeItem(
     Card(
         onClick = onClick,
         onLongClick = onLongClick,
-        modifier = Modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
+        modifier = Modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
             .fillMaxWidth()
             .then(if (requestInitialFocus) Modifier.focusRequester(focusRequester) else Modifier)
             .onFocusChanged { isFocused = it.isFocused }

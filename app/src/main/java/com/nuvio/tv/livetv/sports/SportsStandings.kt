@@ -164,6 +164,7 @@ data class Standings(
     }
 
     companion object {
+        private const val HOUR = 3_600_000L
 
         /** US college leagues (their tables come one per conference). */
         fun isCollegeLeague(leagueId: String): Boolean = "college" in leagueId || ".ncaa." in leagueId
@@ -399,9 +400,7 @@ data class Standings(
             val sorted = groups.flatMap { it.rows }
             val columns = listOf(c("gamesPlayed", "P"), c("wins", "W"), c("ties", "D"), c("losses", "L"), c("pointDifferential", "GD"), c("points", "PTS"))
                 .filter { col -> sorted.any { !it.values[col.key].isNullOrBlank() } }
-            // Extra leagues come from the shared data files (FotMob ids); built-in ones from TheSportsDB.
-            val source = if (league.id.startsWith("tsdb/")) "FotMob" else "TheSportsDB"
-            return Standings(league.id, root.str("season"), StandingsKind.TABLE, columns, groups, source, now)
+            return Standings(league.id, root.str("season"), StandingsKind.TABLE, columns, groups, "TheSportsDB", now)
         }
 
         // ------------------------------------------------------------------ AFCON qualifying

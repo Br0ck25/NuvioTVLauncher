@@ -37,16 +37,18 @@ fun PlaybackSettingsScreen(
 ) {
     BackHandler { onBackPress() }
 
-    SettingsStandaloneScaffold {
+    SettingsStandaloneScaffold(
+        title = stringResource(R.string.playback_title),
+        subtitle = stringResource(R.string.playback_subtitle)
+    ) {
         PlaybackSettingsContent(viewModel = viewModel)
     }
 }
 
 @Composable
-internal fun PlaybackSettingsContent(
+fun PlaybackSettingsContent(
     viewModel: PlaybackSettingsViewModel = hiltViewModel(),
-    initialFocusRequester: FocusRequester? = null,
-    initialSection: PlaybackSection? = null
+    initialFocusRequester: FocusRequester? = null
 ) {
     val playerSettings by viewModel.playerSettings.collectAsStateWithLifecycle(initialValue = PlayerSettings())
     val transparentLetterbox by viewModel.transparentLetterbox.collectAsStateWithLifecycle(initialValue = false)
@@ -120,8 +122,7 @@ internal fun PlaybackSettingsContent(
                             .onFailure { torrentCacheClearFailed = true }
                     }
                 },
-                initialFocusRequester = initialFocusRequester,
-                initialSection = initialSection
+                initialFocusRequester = initialFocusRequester
             )
         }
 

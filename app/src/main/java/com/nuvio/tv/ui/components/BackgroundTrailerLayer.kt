@@ -143,8 +143,8 @@ fun BackgroundTrailerLayer(
                     modifier = Modifier
                         .fillMaxSize()
                         .graphicsLayer {
-                            compositingStrategy = CompositingStrategy.ModulateAlpha
                             alpha = latestRequest.alpha()
+                            compositingStrategy = CompositingStrategy.ModulateAlpha
                         }
                 )
             }

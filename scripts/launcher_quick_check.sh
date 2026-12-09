@@ -4,8 +4,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-base=$(cut -d' ' -f1 NUVIO_ONE_BASE)
-git cat-file -e "$base^{commit}" 2>/dev/null || git fetch --depth=1 https://github.com/zoga2o3-ops/Nuvio-One.git "$base"
+base=$(cut -d' ' -f1 UPSTREAM_BASE)
+git cat-file -e "$base^{commit}" 2>/dev/null || git fetch --depth=1 https://github.com/homelessbrian/NuvioPlusIPTV.git "$base"
 python3 scripts/gen_map.py --check
 
 # The build reads these; empty is fine for a compile.

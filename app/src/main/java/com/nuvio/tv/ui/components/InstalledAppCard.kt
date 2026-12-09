@@ -96,7 +96,7 @@ fun InstalledAppCard(
     val image by produceState<Bitmap?>(initialValue = null, app.packageName, app.iconKey, tileShape) { value = loadImage(app, tileShape) }
     var focused by remember { mutableStateOf(false) }
     val isPill = tileShape == com.nuvio.tv.core.apps.AppTileShape.PILL
-    // The tile shape setting. Banners keep the original tile; pills are a capsule as wide as a banner; the
+    // Launcher: the tile shape setting. Banners keep the original tile; pills are a capsule as wide as a banner; the
     // other shapes are as tall as the banner.
     val cardShape: androidx.compose.ui.graphics.Shape = when (tileShape) {
         com.nuvio.tv.core.apps.AppTileShape.BANNER -> RoundedCornerShape(cornerRadius)
@@ -192,7 +192,7 @@ fun InstalledAppCard(
                 }
             }
         }
-        // On Home, a name shown only for the highlighted icon tile may be wider than the tile (only one shows
+        // Launcher: on Home, a name shown only for the highlighted icon tile may be wider than the tile (only one shows
         // at a time), so it isn't cut down to a few letters; names always shown stay within their tile, on two lines.
         val nameOverflows = !showLabel && tileShape.usesIcon && nameMode != com.nuvio.tv.core.apps.AppNameMode.ALWAYS
         if (nameUnder) Text(

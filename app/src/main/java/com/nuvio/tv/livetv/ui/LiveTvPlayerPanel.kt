@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -211,7 +212,11 @@ internal fun LiveTvPlayerPanel(
     paused: Boolean,
     controls: List<PanelControl>,
     focused: PanelControl?,
-    onControl: ((PanelControl) -> Unit)? = null, // A finger on a bar button (phone)
+    onControl: ((PanelControl) -> Unit)? = null, // Fork: a finger on a bar button (phone)
+    captionsOn: Boolean,
+    audioLabel: String,
+    sizeLabel: String,
+    sleepLabel: String?,
     clock: String,
     resolution: String?,
     showNumber: Boolean,
@@ -369,7 +374,7 @@ internal fun LiveTvPlayerPanel(
                         ScrollingDescription(line.ifEmpty { " " }, size = 12.sp, color = colors.TextSecondary, maxLines = if (full) 2 else 1)
                     }
                     // The seek hint sits above the bar, so the bar's row makes room for it.
-                    val seekHint = full && showProgress && PanelControl.TIMELINE in controls
+                    val seekHint = full && showProgress && timeline != null && PanelControl.TIMELINE in controls
                     if (full || showProgress) {
                         Spacer(Modifier.height(if (seekHint) 22.dp else 6.dp))
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -391,7 +396,7 @@ internal fun LiveTvPlayerPanel(
                             }
                             Box(Modifier.weight(1f)) {
                                 when {
-                                    showProgress -> GlassTimeline(timeline, grabbed = focused == PanelControl.TIMELINE, hint = seekHint)
+                                    showProgress && timeline != null -> GlassTimeline(timeline, grabbed = focused == PanelControl.TIMELINE, hint = seekHint)
                                     // Progress bar off: the times, as words.
                                     timeline != null -> LiveText(
                                         timeline.leftLabel + " – " + timeline.rightLabel + "  ·  " + timeline.status,
@@ -453,7 +458,7 @@ internal fun LiveTvPlayerPanel(
                                 "UP NEXT" + (nextTime?.let { " · " + it.substringBefore(" –") } ?: ""),
                                 size = 10.sp, weight = FontWeight.Bold, color = colors.TextTertiary
                             )
-                            LiveText(nextTitle, size = 13.sp, weight = FontWeight.Bold, color = colors.TextPrimary, maxLines = 2)
+                            LiveText(nextTitle!!, size = 13.sp, weight = FontWeight.Bold, color = colors.TextPrimary, maxLines = 2)
                         }
                     }
                 }
@@ -521,7 +526,7 @@ private fun RoundButton(icon: ImageVector, focused: Boolean, big: Boolean, conte
             .clip(CircleShape)
             .background(if (focused) Color.White else Color.White.copy(alpha = if (big) 0.18f else 0.10f))
             .border(if (focused) 3.dp else 0.dp, if (focused) Color.White.copy(alpha = 0.25f) else Color.Transparent, CircleShape)
-            .then(if (onTap != null) Modifier.clickable(onClick = onTap) else Modifier), // Touch
+            .then(if (onTap != null) Modifier.clickable(onClick = onTap) else Modifier), // Fork: touch
         contentAlignment = Alignment.Center
     ) {
         Icon(icon, contentDescription = contentDescription, tint = if (focused) Color(0xFF111111) else colors.TextPrimary, modifier = Modifier.size(if (big) 18.dp else 15.dp))

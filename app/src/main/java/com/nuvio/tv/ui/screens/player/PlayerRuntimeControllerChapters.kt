@@ -95,31 +95,6 @@ internal fun PlayerRuntimeController.loadExoChapters() {
     }
 }
 
-/** Gives the player a YouTube video's chapters, which don't come with the stream. */
-internal fun PlayerRuntimeController.setExternalChapters(chapters: List<PlayerChapter>) {
-    val normalized = PlayerChapters.normalize(chapters)
-    if (normalized.isEmpty() || _uiState.value.chapters == normalized) return
-    _uiState.update { it.copy(chapters = normalized) }
-}
-
-/** Repeats the video that's playing instead of ending, or goes back to ending. */
-internal fun PlayerRuntimeController.setRepeatOne(enabled: Boolean) {
-    repeatOneRequested = enabled
-    if (_uiState.value.repeatOne != enabled) {
-        _uiState.update { it.copy(repeatOne = enabled) }
-    }
-    _exoPlayer?.repeatMode =
-        if (enabled) androidx.media3.common.Player.REPEAT_MODE_ONE
-        else androidx.media3.common.Player.REPEAT_MODE_OFF
-    // mpv loops by itself; VLC and any other engine are restarted from the end handler.
-    mpvView?.setRepeatFile(enabled)
-}
-
-/** The movie/episode repeat button in the player controls. */
-internal fun PlayerRuntimeController.toggleRepeatOne() {
-    setRepeatOne(!repeatOneRequested)
-}
-
 /**
  * Store raw chapters for skip detection (independent of UI list) and compute intervals
  * if duration is already known. The raw chapters are kept so they survive the UI list
@@ -162,4 +137,11 @@ internal fun PlayerRuntimeController.clearChapterSkipState() {
     skipDetectionChapters = emptyList()
     chapterSkipIntervals = emptyList()
     skipChaptersComputedForDuration = 0L
+}
+
+/** YouTube fork: gives the player a YouTube video's chapters, which don't come with the stream. */
+internal fun PlayerRuntimeController.setExternalChapters(chapters: List<PlayerChapter>) {
+    val normalized = PlayerChapters.normalize(chapters)
+    if (normalized.isEmpty() || _uiState.value.chapters == normalized) return
+    _uiState.update { it.copy(chapters = normalized) }
 }

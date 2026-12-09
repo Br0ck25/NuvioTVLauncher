@@ -44,6 +44,8 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -156,18 +158,8 @@ class LibraryRepositoryImpl @Inject constructor(
         return sourceMode.flatMapLatest { mode ->
             val provider = mode.providerId?.let(trackingProviders::provider)
             if (provider != null) {
-                if (provider.defaultToggleIsWatchlist) {
-                    // The button only changes the watchlist, so other lists must not show a checkmark.
-                    combine(
-                        provider.observeMembership(itemId, itemType),
-                        provider.tabs
-                    ) { memberships, tabs ->
-                        tabs.any { tab -> tab.type == LibraryListTab.Type.WATCHLIST && tab.key in memberships }
-                    }
-                } else {
-                    provider.observeMembership(itemId, itemType)
-                        .map { memberships -> memberships.isNotEmpty() }
-                }
+                provider.observeMembership(itemId, itemType)
+                    .map { memberships -> memberships.isNotEmpty() }
             } else {
                 libraryPreferences.isInLibrary(itemId = itemId, itemType = itemType)
             }

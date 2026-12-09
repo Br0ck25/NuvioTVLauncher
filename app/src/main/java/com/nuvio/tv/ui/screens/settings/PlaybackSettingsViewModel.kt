@@ -13,7 +13,6 @@ import com.nuvio.tv.data.local.NightMode
 import com.nuvio.tv.data.local.Dv7HandlingMode
 import com.nuvio.tv.data.local.PlayerSettings
 import com.nuvio.tv.data.local.PlayerSettingsDataStore
-import com.nuvio.tv.data.local.PlayerControlButton
 import com.nuvio.tv.data.local.PlayerPreference
 import com.nuvio.tv.core.player.LastPlaybackDiagnostics
 import com.nuvio.tv.data.local.FrameRateMatchingMode
@@ -24,6 +23,8 @@ import com.nuvio.tv.data.local.AudioOutputChannels
 import com.nuvio.tv.data.local.AutoSkipSegmentType
 import com.nuvio.tv.data.local.MpvHardwareDecodeMode
 import com.nuvio.tv.data.local.SubtitleOrganizationMode
+import com.nuvio.tv.data.local.TrailerSettings
+import com.nuvio.tv.data.local.TrailerSettingsDataStore
 import com.nuvio.tv.core.torrent.TorrentCacheClearResult
 import com.nuvio.tv.core.torrent.TorrentCacheSize
 import com.nuvio.tv.core.torrent.TorrentCacheState
@@ -47,15 +48,18 @@ import javax.inject.Inject
 class PlaybackSettingsViewModel @Inject constructor(
     private val playerSettingsDataStore: PlayerSettingsDataStore,
     private val deviceLocalPlayerPreferences: DeviceLocalPlayerPreferences,
+    private val trailerSettingsDataStore: TrailerSettingsDataStore,
     private val addonRepository: AddonRepository,
     private val pluginManager: PluginManager,
     private val torrentSettings: TorrentSettings,
-    private val torrentService: TorrentService
+    private val torrentService: TorrentService,
+    private val usenetSourceSettings: com.nuvio.tv.core.usenet.UsenetSourceSettings
 ) : ViewModel() {
 
     val playerSettings: Flow<PlayerSettings> = playerSettingsDataStore.playerSettings
     val transparentLetterbox: Flow<Boolean> = deviceLocalPlayerPreferences.transparentLetterbox
     val releaseDecoderOnBackground: Flow<Boolean> = deviceLocalPlayerPreferences.releaseDecoderOnBackground
+    val trailerSettings: Flow<TrailerSettings> = trailerSettingsDataStore.settings
     val torrentSettingsFlow: Flow<TorrentSettingsData> = torrentSettings.settings
     val torrentCacheState: StateFlow<TorrentCacheState> = torrentService.cacheState
     val torrentState: StateFlow<TorrentState> = torrentService.state
@@ -76,6 +80,9 @@ class PlaybackSettingsViewModel @Inject constructor(
                 }
             }
             .map { it.displayName }
+            // Auto-play counts built-in Usenet among the addons, so it can be allowed like one.
+            .plus(listOfNotNull(com.nuvio.tv.core.usenet.BuiltInUsenetService.GROUP_NAME
+                .takeIf { runCatching { usenetSourceSettings.read().enabled }.getOrDefault(false) }))
             .distinct()
             .sorted()
     }
@@ -108,6 +115,14 @@ class PlaybackSettingsViewModel @Inject constructor(
 
     suspend fun setExternalPlayerSendSkipSegments(enabled: Boolean) {
         playerSettingsDataStore.setExternalPlayerSendSkipSegments(enabled)
+    }
+
+    suspend fun setTrailerEnabled(enabled: Boolean) {
+        trailerSettingsDataStore.setEnabled(enabled)
+    }
+
+    suspend fun setTrailerDelaySeconds(seconds: Int) {
+        trailerSettingsDataStore.setDelaySeconds(seconds)
     }
 
     // Audio settings
@@ -168,24 +183,8 @@ class PlaybackSettingsViewModel @Inject constructor(
         playerSettingsDataStore.setLoadingOverlayEnabled(enabled)
     }
 
-    suspend fun setSeekPreviewEnabled(enabled: Boolean) {
-        playerSettingsDataStore.setSeekPreviewEnabled(enabled)
-    }
-
     suspend fun setShowPlayerLoadingStatus(enabled: Boolean) {
         playerSettingsDataStore.setShowPlayerLoadingStatus(enabled)
-    }
-
-    suspend fun setShowPlaybackInfo(enabled: Boolean) {
-        playerSettingsDataStore.setShowPlaybackInfo(enabled)
-    }
-
-    suspend fun setHiddenPlayerControls(controls: Set<PlayerControlButton>) {
-        playerSettingsDataStore.setHiddenPlayerControls(controls)
-    }
-
-    suspend fun setPlayerControlOrder(order: List<PlayerControlButton>) {
-        playerSettingsDataStore.setPlayerControlOrder(order)
     }
 
     suspend fun setPauseOverlayEnabled(enabled: Boolean) {
@@ -231,18 +230,6 @@ class PlaybackSettingsViewModel @Inject constructor(
 
     suspend fun setMpvHardwareDecodeMode(mode: MpvHardwareDecodeMode) {
         playerSettingsDataStore.setMpvHardwareDecodeMode(mode)
-    }
-
-    suspend fun setPlayBestEnabled(enabled: Boolean) {
-        playerSettingsDataStore.setPlayBestEnabled(enabled)
-    }
-
-    suspend fun setMpvAnimeLineSharpenEnabled(enabled: Boolean) {
-        playerSettingsDataStore.setMpvAnimeLineSharpenEnabled(enabled)
-    }
-
-    suspend fun setMpvAnimeUpscalerEnabled(enabled: Boolean) {
-        playerSettingsDataStore.setMpvAnimeUpscalerEnabled(enabled)
     }
 
     suspend fun setMpvHi10pGnextSoftwareFallbackEnabled(enabled: Boolean) {
@@ -476,6 +463,10 @@ class PlaybackSettingsViewModel @Inject constructor(
     }
     suspend fun setBufferEngineEnabled(enabled: Boolean) {
         playerSettingsDataStore.setBufferEngineEnabled(enabled)
+    }
+
+    suspend fun setAdaptiveVodBufferEnabled(enabled: Boolean) {
+        playerSettingsDataStore.setAdaptiveVodBufferEnabled(enabled)
     }
 
     suspend fun setParallelNetworkEnabled(enabled: Boolean) {

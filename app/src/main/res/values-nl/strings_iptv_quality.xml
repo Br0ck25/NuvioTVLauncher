@@ -9,7 +9,9 @@
     <string name="stream_sort_sources">"Bronnen sorteren"</string>
     <string name="stream_sort_sources_sub">"De volgorde van de bronnenlijst."</string>
     <string name="stream_sort_source_order">"Bronvolgorde"</string>
+    <string name="stream_sort_source_order_desc">"Zoals elke bron ze stuurt."</string>
     <string name="stream_sort_best_first">"Beste kwaliteit eerst"</string>
+    <string name="stream_sort_best_first_desc">"Gerangschikt volgens je kwaliteitsregels. Links die de regels uitsluiten worden niet getoond."</string>
     <string name="quality_low_groups_title">"Releasegroepen van lage kwaliteit"</string>
     <string name="quality_low_groups_subtitle">"Groepen bekend om slechte of nep-releases (lijst van TRaSH Guides)."</string>
     <string name="quality_low_groups_push_down">"Onderaan zetten"</string>

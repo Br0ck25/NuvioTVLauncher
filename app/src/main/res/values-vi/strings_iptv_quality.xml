@@ -9,7 +9,9 @@
     <string name="stream_sort_sources">"Sắp xếp nguồn"</string>
     <string name="stream_sort_sources_sub">"Thứ tự danh sách nguồn."</string>
     <string name="stream_sort_source_order">"Thứ tự nguồn"</string>
+    <string name="stream_sort_source_order_desc">"Theo thứ tự mỗi nguồn gửi."</string>
     <string name="stream_sort_best_first">"Chất lượng tốt nhất trước"</string>
+    <string name="stream_sort_best_first_desc">"Xếp theo quy tắc Chất lượng. Liên kết bị quy tắc loại ra không được liệt kê."</string>
     <string name="quality_low_groups_title">"Nhóm phát hành chất lượng thấp"</string>
     <string name="quality_low_groups_subtitle">"Các nhóm nổi tiếng với bản phát hành kém hoặc giả (danh sách TRaSH Guides)."</string>
     <string name="quality_low_groups_push_down">"Đưa xuống cuối"</string>

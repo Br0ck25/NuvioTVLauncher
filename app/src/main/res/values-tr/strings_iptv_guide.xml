@@ -1,27 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_guide_bell_on">"Zil açık"</string>
-    <string name="iptv_guide_deselect_all">"Tüm seçimi kaldır"</string>
-    <string name="iptv_guide_today">"Bugün"</string>
-    <string name="iptv_guide_tomorrow">"Yarın"</string>
-    <string name="iptv_guide_yesterday">"Dün"</string>
-    <string name="iptv_guide_recordings">"Kayıtlar"</string>
-    <string name="iptv_guide_channel">"Kanal"</string>
-    <string name="iptv_guide_description">"Açıklama"</string>
-    <string name="iptv_guide_record">"Kaydet"</string>
-    <string name="iptv_guide_loading">"Yükleniyor…"</string>
-    <string name="iptv_vod_save_title">"Değişiklikler kaydedilsin mi?"</string>
-    <string name="iptv_vod_movies">"Filmler"</string>
-    <string name="iptv_vod_dont_save">"Kaydetme"</string>
-    <string name="iptv_vod_manage_groups">"VOD gruplarını yönet"</string>
-    <string name="iptv_vod_default">"Varsayılan"</string>
-    <string name="iptv_vod_series">"Diziler"</string>
-    <string name="iptv_vod_reset_default">"Varsayılana sıfırla"</string>
-    <string name="iptv_vod_manage_help">"Bu sayfadaki grupları göster, gizle, sırala, yeniden adlandır ve yeniden düzenle."</string>
-    <string name="iptv_vod_save_body">"Bazı gruplarınızı değiştirdiniz. Çıkmadan önce kaydedilsin mi?"</string>
-    <string name="iptv_vod_rename_group">"Grubu yeniden adlandır"</string>
-    <string name="iptv_vod_sort_group">"%1$s sırala"</string>
-    <string name="iptv_vod_default_sort">"Varsayılan (%1$s)"</string>
     <string name="iptv_guide_add_favorite_group">"Favori gruplara ekle"</string>
     <string name="iptv_guide_remove_favorite_group">"Favori gruplardan çıkar"</string>
+    <string name="iptv_guide_no_description">"Açıklama yok."</string>
 </resources>

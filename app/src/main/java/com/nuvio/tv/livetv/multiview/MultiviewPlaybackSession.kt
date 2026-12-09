@@ -1,8 +1,6 @@
 package com.nuvio.tv.livetv.multiview
 
 import android.os.SystemClock
-import com.nuvio.tv.R
-import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.livetv.model.LiveTvLoadReport
 import android.content.Context
 import android.media.AudioFocusRequest
@@ -140,7 +138,7 @@ class MultiviewPlaybackSession(
     }
 
     // Closing this subscription matters: sessions are short lived, unlike the single player.
-    private val vpnSubscription = com.nuvio.vpn.android.VpnPlaybackProtection.observeSettings {
+    private val vpnSubscription = VpnPlaybackProtection.observeSettings {
         mainHandler.post { if (!released) core.restartPlayers() }
     }
 
@@ -313,7 +311,7 @@ private class AndroidMultiviewPanePlayer(
                 player.stop()
                 player.clearMediaItems()
                 if (scheduleReconnect("stream ended")) return
-                fail(appContext.withAppLocale().getString(R.string.iptv_mv_lost_connection))
+                fail(LOST_MESSAGE)
             }
         }
     }
@@ -807,6 +805,7 @@ private const val START_STAGGER_MS = 350L
 /** When the next pane may open its stream (shared by every pane, main thread only). */
 private var nextStartAt = 0L
 private const val RECOVERED_AFTER_MS = 60_000L
+private const val LOST_MESSAGE = "Lost the connection to this stream. Retry or choose another channel."
 
 /** Provider failures are deliberately described using codes only, never exception messages. */
 internal object MultiviewPlaybackErrors {

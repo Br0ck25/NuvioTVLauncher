@@ -141,7 +141,7 @@ internal fun TopPlayersPanel(
                     val lBright = lv == null || rv == null || lv >= rv
                     val rBright = lv == null || rv == null || rv >= lv
                     Row(Modifier.fillMaxWidth().height(54.dp), verticalAlignment = Alignment.CenterVertically) {
-                        LeaderSide(l, false, lBright, colorOf(l?.teamId ?: leftId), l?.let { photoOf(it.teamId, it.name, it.photo) }, Modifier.weight(1f)) { l?.let { pick(it) } }
+                        LeaderSide(l, leftId, false, lBright, colorOf(l?.teamId ?: leftId), l?.let { photoOf(it.teamId, it.name, it.photo) }, Modifier.weight(1f)) { l?.let { pick(it) } }
                         Column(Modifier.width(84.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                             LiveText(cat, color = SportsLook.Dim, size = 9.sp, weight = FontWeight.Black, maxLines = 1, align = TextAlign.Center)
                             Spacer(Modifier.height(4.dp))
@@ -153,7 +153,7 @@ internal fun TopPlayersPanel(
                             }
                             if (lv != null && rv != null && lv == rv) LiveText("tied", color = SportsLook.Dim, size = 8.sp, modifier = Modifier.padding(top = 2.dp))
                         }
-                        LeaderSide(r, true, rBright, colorOf(r?.teamId ?: rightId), r?.let { photoOf(it.teamId, it.name, it.photo) }, Modifier.weight(1f)) { r?.let { pick(it) } }
+                        LeaderSide(r, rightId, true, rBright, colorOf(r?.teamId ?: rightId), r?.let { photoOf(it.teamId, it.name, it.photo) }, Modifier.weight(1f)) { r?.let { pick(it) } }
                     }
                 }
                 if (standouts.isNotEmpty()) {
@@ -263,7 +263,7 @@ private fun HeroCard(
 /** One team's leader in a stat row: photo, name and the number (dimmed when the other side's is higher). */
 @Composable
 private fun LeaderSide(
-    p: Performer?, mirrored: Boolean, bright: Boolean, color: Color, photo: String?,
+    p: Performer?, teamId: String?, mirrored: Boolean, bright: Boolean, color: Color, photo: String?,
     modifier: Modifier, onClick: () -> Unit
 ) {
     if (p == null) {

@@ -141,7 +141,6 @@
 <string name="self_setup_step_allow">On the TV, tick Always allow, then choose Allow.</string>
 <string name="self_setup_step_home">Taking over the Home button…</string>
 <string name="self_setup_step_notifications">Allowing notifications…</string>
-<string name="self_setup_step_checks">Checking what this TV can play and your internet speed…</string>
 <string name="self_setup_needs_code">Enter the pairing code on your phone.</string>
 <string name="self_setup_done">Done. Press Home to try it.</string>
 <string name="self_setup_run_again">Run setup again</string>
@@ -300,6 +299,7 @@
     <string name="profile_idle_subtitle">Go back to the profile picker when the remote has not been used for a while</string>
     <string name="profile_idle_dialog_subtitle">Does not apply while video or music is playing</string>
     <string name="profile_idle_never">Never</string>
+    <string name="iptv_overlay_channel_info">Channel info</string>
     <plurals name="profile_idle_minutes">
         <item quantity="one">%1$d minute</item>
         <item quantity="other">%1$d minutes</item>

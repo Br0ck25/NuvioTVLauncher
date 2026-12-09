@@ -16,7 +16,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.delay
 
 /**
- * After the idle limit (15 minutes unless the user changed it in Settings -> Profile; see [ProfileIdleStore])
+ * Launcher: after the idle limit (15 minutes unless the user changed it in Settings -> Profile; see [ProfileIdleStore])
  * with no remote or touch input, the app returns to the profile picker.
  * Fork file; MainActivity calls [touch] on every input and shows [ProfileIdleReturn] next to its
  * existing "switch profile" action.
