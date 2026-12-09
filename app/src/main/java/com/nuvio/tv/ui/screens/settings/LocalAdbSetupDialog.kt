@@ -92,7 +92,7 @@ internal fun LocalAdbSetupDialog(
     NuvioDialog(
         onDismiss = { if (!running) onDismiss() },
         title = "",
-        width = 640.dp,
+        width = 820.dp, // Wide enough for the QR code and the steps beside it without squeezing them
         contentPadding = 28.dp,
         contentSpacing = 20.dp
     ) {
@@ -105,13 +105,13 @@ internal fun LocalAdbSetupDialog(
                         bitmap = it.asImageBitmap(),
                         contentDescription = stringResource(R.string.self_setup_scan_phone),
                         modifier = Modifier
-                            .size(210.dp)
+                            .size(190.dp)
                             .clip(RoundedCornerShape(16.dp))
                             .background(Color.White)
                             .padding(10.dp)
                     )
                 }
-                Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                     SetupTip(1, stringResource(R.string.self_setup_tip_scan))
                     SetupTip(2, stringResource(R.string.self_setup_tip_follow))
                     SetupTip(3, stringResource(R.string.self_setup_tip_rest))
@@ -177,6 +177,7 @@ private fun SetupTip(number: Int, text: String) {
             Modifier.size(26.dp).background(Color.White.copy(alpha = 0.10f), RoundedCornerShape(50)),
             contentAlignment = Alignment.Center
         ) { Text(number.toString(), color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
-        Text(text, color = Color.White.copy(alpha = 0.85f), fontSize = 16.sp)
+        // Its own line height: the theme's is set for larger text, so wrapped lines ran into each other.
+        Text(text, color = Color.White.copy(alpha = 0.85f), fontSize = 16.sp, lineHeight = 21.sp)
     }
 }
