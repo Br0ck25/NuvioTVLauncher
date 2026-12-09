@@ -173,7 +173,11 @@ class SportsParserReuseTest {
         )
         assertEquals(listOf(expected), parsed)
         assertEquals(parsed, SportsEventCodec.decode(SportsEventCodec.encode(parsed)))
-        val live = SportsFeeds.parseScoreboard(league, JSONObject().put("events", JSONArray().put(teamEvent("live", "2026-11-08T18:54Z", "STATUS_IN_PROGRESS", "in"))).toString()).single()
+        // Possession shows only while ESPN reports the game as in progress.
+        val liveEvent = teamEvent("live", "2026-11-08T18:54Z", "STATUS_IN_PROGRESS", "in").apply {
+            getJSONArray("competitions").getJSONObject(0).getJSONObject("status").getJSONObject("type").put("description", "In Progress")
+        }
+        val live = SportsFeeds.parseScoreboard(league, JSONObject().put("events", JSONArray().put(liveEvent)).toString()).single()
         assertEquals("HOM ball · 2nd & 7", live.situation)
         assertEquals("3rd · 8:34", live.status)
         assertTrue(live.progress != null && live.progress!! in 0f..1f)
