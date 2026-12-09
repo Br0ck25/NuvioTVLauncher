@@ -719,7 +719,7 @@ split comes after Step 5, whose file splits show where the module boundaries are
       for this much code; its thread pool already matches the core count. What's left: Kotlin waits for the module
       split; R8 shrinks only with less code or narrower keep rules (`kotlin.**`, `io.ktor.**`, Jackson and others
       are kept whole), which needs testing on a TV; skipping lint-vital in release builds would save about 2.3 min,
-      but it's the release's last check for fatal errors, so it stays unless decided otherwise.
+      but it's the release's last check for fatal errors: kept (decided Dec 9).
 - [x] CI: cache the NDK and CMake, Gradle's build cache and Robolectric's Android jars between runs; review the release build's `--no-daemon` and `--max-workers=2`.
       The build workflows share `.github/actions/android-setup`: Java, `setup-gradle` (downloads and the build cache;
       every run but a pull request saves it, since builds run from branches other than dev), Go with its caches
