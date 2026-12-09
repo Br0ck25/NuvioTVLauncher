@@ -1876,7 +1876,6 @@ private fun LegacySidebarScaffold(
     val liveTvFullscreen by com.nuvio.tv.livetv.ui.LiveTvFullscreen.active.collectAsState()
     val showSidebar = currentRoute in rootRoutes && !liveTvFullscreen &&
         !com.nuvio.tv.livetv.ui.LiveTvFullscreen.pending
-    val hideSidebarRail = currentRoute == Screen.Music.route // Only Music is full-bleed; the rail follows "Collapse sidebar" elsewhere
 
     LaunchedEffect(currentRoute) {
         // A held Back can navigate Sports to full screen. Only its UP releases the

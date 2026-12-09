@@ -2092,9 +2092,11 @@ private fun PlaybackNavHost(
         }
 
         composable(Screen.Music.route) {
-            // YouTube Music browsing and the audio-first player. The host rail is
-            // hidden behind Music's own rail, and Left opens Nuvio's menu over it.
-            com.nuvio.tv.music.MusicScreen()
+            // YouTube Music browsing and the audio-first player. Left opens Nuvio's menu over Music's own rail.
+            // With the classic menu, Music moves aside for its rail, as the Live TV pages do.
+            Box(modifier = Modifier.padding(start = com.nuvio.tv.LocalForkPageInset.current)) {
+                com.nuvio.tv.music.MusicScreen()
+            }
         }
 
         // Every app installed on the TV.
