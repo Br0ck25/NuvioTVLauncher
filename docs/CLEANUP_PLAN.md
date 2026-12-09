@@ -58,6 +58,10 @@ what's left to do on the new base.
 - [x] `NUVIO_ONE_BASE` replaced by `UPSTREAM_BASE`; `CLAUDE.md`, `LAUNCHER_RULES.md`, `README.md`, `docs/INDEX.md`,
       `scripts/gen_map.py`, the quick check and the test build workflow point at NuvioPlusIPTV.
 - [x] Both flavors compile.
+- [x] Music's three services and its notification permission put back in the manifest (the merge had dropped
+      them); Music's artist-name regex made one Android accepts (`AndroidRegexCompatibilityTest`).
+- [x] Unit tests: 5,214 run, 40 failed after the move. Fixed: `CatalogOrderViewModelTest`, `LauncherManifestTest`,
+      `SettingsCatalogTest`, `AndroidRegexCompatibilityTest`. The rest are listed under "Found along the way".
 
 ### Redo on the new base
 
@@ -555,12 +559,20 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 **Unit tests that already fail** (on `dev` and `1.2.5` before the merge too):
 
-- [ ] `CatalogOrderViewModelTest` (5): positions off by one since the Apps row is listed among the collections.
-- [ ] `CurioEngineTest`, `CurioFilterTest`, `CurioMoodShelfTest` (5): Nuvio One's own Curio tests disagree with its code.
-- [ ] `LauncherManifestTest` (3): reads only `src/main/AndroidManifest.xml`; the HOME filter and accessibility service are in `src/launcher/AndroidManifest.xml`.
-- [ ] `SettingsCatalogTest` (1): doesn't expect the Curio settings category Nuvio One added in beta.5.1.
-- [ ] `LiveTvImportProgressPreferencesTest` (3), `MdbListLibraryServiceTest` (2), `RecordingNameTest` (1), `TraktAuthServiceTest` (2).
-- [ ] `LiveTvPlaylistStreamingTest` (2): "disabled or unmarked stray filtering" fails everywhere; "a malformed header value" passes on its own but fails after it in the same class, so the tests share state. Run with all of `com.nuvio.tv.livetv.*`, "streaming preserves whole-playlist stray decisions" fails too, and passes alone. `StalkerMimeProbeTest` ("a server ignoring Range…") failed once in that run too and passes alone: timing under load.
+- [x] `CatalogOrderViewModelTest` (5): positions off by one since the Apps row is listed among the collections. Fixed on `1.3.0-npi`.
+- [x] `CurioEngineTest`, `CurioFilterTest`, `CurioMoodShelfTest` (5): gone with Curio in the move.
+- [x] `LauncherManifestTest` (3): reads only `src/main/AndroidManifest.xml`; the HOME filter and accessibility service are in `src/launcher/AndroidManifest.xml`. Fixed on `1.3.0-npi`.
+- [x] `SettingsCatalogTest` (1): doesn't expect the Curio settings category Nuvio One added in beta.5.1. Fixed on `1.3.0-npi`.
+- [x] `LiveTvImportProgressPreferencesTest` (3), `MdbListLibraryServiceTest` (2), `RecordingNameTest` (1): pass after the move.
+- [ ] `TraktAuthServiceTest` (2): the refresh tests need `TRAKT_CLIENT_ID` set at build time; without it the service skips the refresh.
+- [ ] `LiveTvPlaylistStreamingTest` (1): `LiveTvRepository.channels` adds the list channels through `stateIn` on the IO
+      scope, so `channels.value` lags a moment behind a rebuild ("streaming preserves whole-playlist stray decisions" reads it straight after). Older notes: (2) "disabled or unmarked stray filtering" fails everywhere; "a malformed header value" passes on its own but fails after it in the same class, so the tests share state. Run with all of `com.nuvio.tv.livetv.*`, "streaming preserves whole-playlist stray decisions" fails too, and passes alone. `StalkerMimeProbeTest` ("a server ignoring Range…") failed once in that run too and passes alone: timing under load.
+- [ ] Fail in NuvioPlusIPTV 1.2.0-beta.4.3's own code too (its tests disagree with its code):
+      `AfrPreflightPolicyTest` (1, expects a 15 s OkHttp preflight, the code has 4 s), `ContinuousTsMediaSourceTest`
+      and `LiveTvDecoderRecoveryTest` (1 each, the mocked `Context` has no `applicationContext` for `ChannelAudioSync`),
+      `LocalTsPlaylistTrackerTest` (3, the source is now wrapped in `AudioDelayMediaSource`), `OnDemandHomeViewModelTest`
+      (11 time out, also with NuvioPlusIPTV's On Demand files), `AutoSyncReliabilityAndEdgeCasesTest` (7),
+      `SearchViewModelSuggestionsTest`, `SportsParserReuseTest`, `SubtitleCredentialScopeTest` (1 each).
 - [ ] Robolectric tests (`BadStreamLinksAutoPlayTest`, `PlaybackLinkCheckTest`, `PlaybackImageCacheTest`) need its Android jars from Maven Central; on a throttled machine they fail before running. Cache them in CI.
 
 **Build** (for Step 8):

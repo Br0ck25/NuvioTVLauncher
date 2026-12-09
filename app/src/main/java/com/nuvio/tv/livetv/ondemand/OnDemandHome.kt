@@ -123,7 +123,7 @@ object VodHomeIds {
      *  logo, description, rating), otherwise the provider's own name and picture. With
      *  [posterPattern], your poster provider's pictures, as on your addons' rows. With [wide],
      *  a wide card showing the backdrop (a row set to wide cards). The provider's own synopsis
-     *  and backdrop fill gaps ([VodExtras]). */
+     *  fills a missing one ([VodExtras]). */
     fun toMeta(item: VodItem, matched: MetaPreview?, poster: String?, name: String, posterPattern: String = "", wide: Boolean = false): MetaPreview =
         VodExtras.decorate(item, card(item, matched, poster, name, posterPattern, wide))
 

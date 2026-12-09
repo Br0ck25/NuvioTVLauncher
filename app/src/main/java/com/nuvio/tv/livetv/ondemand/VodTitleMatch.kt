@@ -1,7 +1,6 @@
 package com.nuvio.tv.livetv.ondemand
 
 import com.nuvio.tv.domain.model.MetaPreview
-import com.nuvio.tv.livetv.data.boundedCache
 import com.nuvio.tv.livetv.ui.LiveTvSearchBridge
 import java.text.Normalizer
 
@@ -61,26 +60,12 @@ object VodTitleMatch {
     fun hasArabic(s: String): Boolean = s.any { it in '؀'..'ۿ' || it in 'ݐ'..'ݿ' }
 }
 
-/** What On Demand's hero can show for a title when the addons gave nothing: provider synopsis, TMDB synopsis and backdrop. */
+/** What On Demand's hero can show for a title when the addons gave no synopsis: the provider's own. */
 object VodExtras {
-    data class Extra(val description: String?, val background: String?)
-
-    private val extras = boundedCache<String, Extra>(1_500)
-
-    fun put(uid: String, extra: Extra) { extras[uid] = extra }
-    fun has(uid: String): Boolean = extras.containsKey(uid)
-
-    /**
-     * Fills the gaps in a card: no synopsis from the addons gives the provider's own, then TMDB's;
-     * no backdrop gives TMDB's. Never replaces what the addons supplied.
-     */
+    /** Fills a card's missing synopsis with the provider's own. Never replaces what the addons supplied. */
     fun decorate(item: VodItem, meta: MetaPreview): MetaPreview {
-        val extra = extras[item.uid]
-        val description = meta.description?.takeIf { it.isNotBlank() }
-            ?: item.providerPlot?.takeIf { it.isNotBlank() }
-            ?: extra?.description?.takeIf { it.isNotBlank() }
-        val background = meta.background?.takeIf { it.isNotBlank() } ?: extra?.background?.takeIf { it.isNotBlank() }
-        return if (description == meta.description && background == meta.background) meta
-        else meta.copy(description = description, background = background)
+        if (!meta.description.isNullOrBlank()) return meta
+        val plot = item.providerPlot?.takeIf { it.isNotBlank() } ?: return meta
+        return meta.copy(description = plot)
     }
 }
