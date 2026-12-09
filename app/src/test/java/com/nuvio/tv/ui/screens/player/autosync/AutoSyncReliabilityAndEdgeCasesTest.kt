@@ -2,6 +2,7 @@ package com.nuvio.tv.ui.screens.player.autosync
 
 import androidx.media3.common.C
 import com.nuvio.tv.ui.screens.player.SubtitleSyncCue
+import com.nuvio.tv.ui.screens.player.VpnPassThroughRule
 import java.io.ByteArrayOutputStream
 import kotlin.math.abs
 import kotlin.math.roundToLong
@@ -17,6 +18,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Rule
 import org.junit.Test
 
 /**
@@ -25,6 +27,7 @@ import org.junit.Test
  * and zero-false-positive safety gates.
  */
 class AutoSyncReliabilityAndEdgeCasesTest {
+    @get:Rule val vpn = VpnPassThroughRule()
 
     @Test
     fun activityTimelineWordBoundaryBitOperationsAreExact() {

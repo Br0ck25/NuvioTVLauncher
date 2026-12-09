@@ -1,17 +1,12 @@
 package com.nuvio.tv.ui.screens.player
 
-import com.nuvio.vpn.android.VpnHttpClient
-import io.mockk.every
-import io.mockk.mockk
-import io.mockk.mockkStatic
-import io.mockk.unmockkStatic
 import okhttp3.Dns
 import okhttp3.HttpUrl.Companion.toHttpUrl
-import okhttp3.OkHttpClient
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Rule
 import org.junit.Test
 import java.net.InetAddress
 import java.net.ServerSocket
@@ -24,6 +19,8 @@ import javax.net.ssl.X509TrustManager
 import kotlin.concurrent.thread
 
 class SubtitleCredentialScopeTest {
+    @get:Rule val vpn = VpnPassThroughRule()
+
 
     private val streamHeaders = mapOf(
         "Authorization" to "Bearer token",
@@ -285,17 +282,7 @@ class SubtitleCredentialScopeTest {
                 .retryOnConnectionFailure(false)
                 .build()
 
-            // The app's VPN layer is not set up in host tests, so its wrapper passes calls straight through.
-            mockkStatic(VpnHttpClient::class)
-            try {
-                every { VpnHttpClient.wrap(any()) } answers {
-                    val client = firstArg<OkHttpClient>()
-                    mockk<VpnHttpClient> { every { newCall(any()) } answers { client.newCall(firstArg()) } }
-                }
-                executeSubtitleRequest(request, validated, permissive).use { assertEquals(200, it.code) }
-            } finally {
-                unmockkStatic(VpnHttpClient::class)
-            }
+            executeSubtitleRequest(request, validated, permissive).use { assertEquals(200, it.code) }
 
             // Validated attempt, with credentials.
             val redirectHops = server.requestsTo("/redirect.srt")
