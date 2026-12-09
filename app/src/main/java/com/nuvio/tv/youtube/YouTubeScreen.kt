@@ -375,7 +375,8 @@ fun YouTubeScreen(
                     ) {
                         if (!searchExpanded) {
                             // Reloads this page now, with the newest uploads from the subscriptions.
-                            IconChip(Icons.Default.Refresh, stringResource(R.string.onetube_refresh)) {
+                            // Down goes to the tab you're on, like the other header buttons (it fell to the nearest tab, News).
+                            IconChip(Icons.Default.Refresh, stringResource(R.string.onetube_refresh), downFocusRequester = headerDownFocus) {
                                 viewModel.refreshNow()
                             }
                             IconChip(
