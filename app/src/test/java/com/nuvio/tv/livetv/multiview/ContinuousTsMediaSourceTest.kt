@@ -205,7 +205,9 @@ class ContinuousTsMediaSourceTest {
         val preferences = mockk<SharedPreferences>(relaxed = true)
         val context = mockk<Context> {
             every { cacheDir } returns temporary.root
-            every { getSharedPreferences("livetv_start_guard", Context.MODE_PRIVATE) } returns preferences
+            every { applicationContext } returns this
+            // The start guard and the per-channel audio delay (ChannelAudioSync) keep their settings here.
+            every { getSharedPreferences(any(), Context.MODE_PRIVATE) } returns preferences
         }
         val controller = LiveTvPlaybackController(context, mockk(relaxed = true))
         try {
@@ -217,7 +219,7 @@ class ContinuousTsMediaSourceTest {
                 @Suppress("UNCHECKED_CAST") val state = field(controller, "_state") as MutableStateFlow<LivePlaybackState>
                 for (catchup in listOf(false, true)) {
                     state.value = state.value.copy(catchupTitle = if (catchup) "Earlier programme" else null)
-                    val source = build.invoke(controller, url, emptyMap<String, String>(), !catchup) as ProgressiveMediaSource
+                    val source = unwrap(build.invoke(controller, url, emptyMap<String, String>(), !catchup)) as ProgressiveMediaSource
                     val transport = dataSourceFactory(source).createDataSource()
                     try {
                         val length = transport.open(DataSpec(source.mediaItem.localConfiguration!!.uri))
@@ -271,6 +273,13 @@ class ContinuousTsMediaSourceTest {
     }
 
     private fun dataSourceFactory(source: ProgressiveMediaSource) = field(source, "dataSourceFactory") as DataSource.Factory
+    /** The source under the controller's audio-delay wrapper ([com.nuvio.tv.ui.screens.player.AudioDelayMediaSource]). */
+    private fun unwrap(source: Any?): Any? =
+        if (source is androidx.media3.exoplayer.source.WrappingMediaSource) {
+            androidx.media3.exoplayer.source.WrappingMediaSource::class.java.getDeclaredField("mediaSource")
+                .apply { isAccessible = true }.get(source)
+        } else source
+
     private fun field(owner: Any, name: String): Any = owner.javaClass.getDeclaredField(name).apply { isAccessible = true }.get(owner)
 
     private fun server(throttled: Boolean = false, block: (MockWebServer, List<RecordedRequest>) -> Unit) {
