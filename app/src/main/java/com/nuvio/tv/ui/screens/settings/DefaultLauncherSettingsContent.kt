@@ -20,6 +20,7 @@ import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.SportsScore
+import androidx.compose.material.icons.filled.SwitchAccount
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Title
@@ -155,6 +156,7 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
             },
             modifier = if (initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier
         )
+        ProfileIdleSettingsRow(icon = Icons.Default.SwitchAccount)
 
         SettingsSectionLabel(stringResource(R.string.launcher_settings_section_apps))
         // Per profile, unlike hiding the row in Content & Discovery (shared by profiles that use the main add-ons).

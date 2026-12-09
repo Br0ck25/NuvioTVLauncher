@@ -45,7 +45,7 @@ object ProfileIdleStore {
     private const val PREFS = "launcher_profile_idle"
     private const val KEY = "minutes"
     const val DEFAULT_MINUTES = 15
-    val OPTIONS_MINUTES = listOf(5, 10, 15, 30, 60, 120, 0)
+    val OPTIONS_MINUTES = listOf(0, 5, 10, 15, 30, 60, 120) // Off first
 
     private val _minutes = kotlinx.coroutines.flow.MutableStateFlow(-1)
     val minutes: kotlinx.coroutines.flow.StateFlow<Int> = _minutes

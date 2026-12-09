@@ -298,7 +298,7 @@
     <string name="profile_idle_title">Return to profile picker after</string>
     <string name="profile_idle_subtitle">Go back to the profile picker when the remote has not been used for a while</string>
     <string name="profile_idle_dialog_subtitle">Does not apply while video or music is playing</string>
-    <string name="profile_idle_never">Never</string>
+    <string name="profile_idle_never">Off</string>
     <plurals name="profile_idle_minutes">
         <item quantity="one">%1$d minute</item>
         <item quantity="other">%1$d minutes</item>

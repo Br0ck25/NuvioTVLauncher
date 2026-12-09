@@ -41,6 +41,5 @@ internal fun ProfileSettingsContent(
                 }
             )
         }
-        if (!com.nuvio.tv.mobile.rememberIsMobileView()) ProfileIdleSettingsSection() // Not on a phone
     }
 }
