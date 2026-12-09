@@ -3103,4 +3103,20 @@
     <string name="settings_home_screen_rows_subtitle">Scegli l\'ordine delle righe nella schermata Home</string>
     <string name="music_downloads_channel_name">"Download di musica"</string>
     <string name="music_party_channel_name">"Festa musicale"</string>
+    <string name="about_update_optimize_install_subtitle">"Primo avvio più veloce dopo un aggiornamento, ma l'app si chiude per circa un minuto durante l'installazione. Disattivalo per utilizzare invece la schermata di installazione di Android"</string>
+    <string name="about_update_optimize_install_title">"Ottimizza gli aggiornamenti durante l'installazione"</string>
+    <string name="addon_tracking_consent_body">"%1$s è un componente aggiuntivo di monitoraggio. Nuvio gli invierà la tua attività: cosa riproduci, metti in pausa e interrompi con la posizione di riproduzione, cosa aggiungi o rimuovi dalla tua libreria e cosa contrassegni come guardato o non guardato. Questi dati lasciano Nuvio e vengono gestiti dallo sviluppatore del componente aggiuntivo e dal servizio a cui si connette."</string>
+    <string name="addon_tracking_consent_cancel">"Cancellare"</string>
+    <string name="addon_tracking_consent_checkbox">"Accetto di condividere la mia attività di visualizzazione e la mia libreria con questo componente aggiuntivo"</string>
+    <string name="addon_tracking_consent_checked">"Controllato"</string>
+    <string name="addon_tracking_consent_install">"Installare"</string>
+    <string name="addon_tracking_consent_title">"Componente aggiuntivo di monitoraggio"</string>
+    <string name="addon_tracking_consent_unchecked">"Non controllato"</string>
+    <string name="library_empty_local_hint">"Modifica i filtri o inizia a salvare i tuoi preferiti per vederli qui"</string>
+    <string name="library_empty_simkl_hint">"Modifica i filtri o utilizza + nei dettagli per aggiungere elementi a uno stato Simkl"</string>
+    <string name="library_empty_title">"Nessun elemento da visualizzare"</string>
+    <string name="library_empty_trakt_hint">"Modifica i filtri o utilizza + nei dettagli per aggiungere elementi alla watchlist o agli elenchi"</string>
+    <string name="sub_outline_width">"Larghezza contorno"</string>
+    <string name="update_ready_closes">"Scaricamento completato. L'app si chiude durante l'installazione dell'aggiornamento, operazione che può richiedere un minuto. Aprilo di nuovo in seguito."</string>
+    <string name="update_ready_closes_and_reopens">"Scaricamento completato. L'app si chiude durante l'installazione dell'aggiornamento e si riapre da sola, operazione che può richiedere un minuto."</string>
 </resources>

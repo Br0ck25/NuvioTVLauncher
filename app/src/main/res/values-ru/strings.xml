@@ -2856,4 +2856,20 @@
     <string name="settings_home_screen_rows_subtitle">Выберите порядок рядов на главном экране</string>
     <string name="music_downloads_channel_name">"Загрузка музыки"</string>
     <string name="music_party_channel_name">"Музыкальная вечеринка"</string>
+    <string name="about_update_optimize_install_subtitle">"Более быстрый первый запуск после обновления, но приложение закрывается примерно на минуту во время установки. Выключите, чтобы вместо этого использовать экран установщика Android."</string>
+    <string name="about_update_optimize_install_title">"Оптимизация обновлений во время установки"</string>
+    <string name="addon_tracking_consent_body">"%1$s — это дополнение для отслеживания. Nuvio будет отправлять на него ваши действия: что вы воспроизводите, приостанавливаете и останавливаете с указанием позиции воспроизведения, что вы добавляете в свою библиотеку или удаляете из нее, а также что вы отмечаете как просмотренное или непросмотренное. Эти данные покидают Nuvio и обрабатываются разработчиком дополнения и службой, к которой оно подключается."</string>
+    <string name="addon_tracking_consent_cancel">"Отмена"</string>
+    <string name="addon_tracking_consent_checkbox">"Я согласен поделиться своей историей просмотра и библиотекой с этим дополнением"</string>
+    <string name="addon_tracking_consent_checked">"Проверено"</string>
+    <string name="addon_tracking_consent_install">"Установить"</string>
+    <string name="addon_tracking_consent_title">"Аддон отслеживания"</string>
+    <string name="addon_tracking_consent_unchecked">"Не проверено"</string>
+    <string name="library_empty_local_hint">"Измените фильтры или начните сохранять избранное, чтобы увидеть их здесь."</string>
+    <string name="library_empty_simkl_hint">"Измените фильтры или используйте + в деталях, чтобы добавить элементы в статус Simkl."</string>
+    <string name="library_empty_title">"Нет элементов для отображения"</string>
+    <string name="library_empty_trakt_hint">"Измените фильтры или используйте + в деталях, чтобы добавить элементы в список или списки наблюдения."</string>
+    <string name="sub_outline_width">"Ширина контура"</string>
+    <string name="update_ready_closes">"Загрузка завершена. Приложение закрывается во время установки обновления, что может занять минуту. После этого откройте его снова."</string>
+    <string name="update_ready_closes_and_reopens">"Загрузка завершена. Приложение закрывается во время установки обновления и открывается снова само по себе, что может занять минуту."</string>
 </resources>

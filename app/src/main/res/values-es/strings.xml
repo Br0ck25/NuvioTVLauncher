@@ -3169,4 +3169,20 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="settings_home_screen_rows_subtitle">Elige el orden de las filas en tu pantalla de inicio</string>
     <string name="music_downloads_channel_name">"Descargas de música"</string>
     <string name="music_party_channel_name">"fiesta de musica"</string>
+    <string name="about_update_optimize_install_subtitle">"Primer inicio más rápido después de una actualización, pero la aplicación se cierra durante aproximadamente un minuto mientras se instala. Desactívelo para usar la pantalla del instalador de Android en su lugar"</string>
+    <string name="about_update_optimize_install_title">"Optimice las actualizaciones durante la instalación"</string>
+    <string name="addon_tracking_consent_body">"%1$s es un complemento de seguimiento. Nuvio le enviará su actividad: lo que reproduce, pausa y detiene con la posición de reproducción, lo que agrega o elimina de su biblioteca y lo que marca como visto o no visto. Estos datos salen de Nuvio y son manejados por el desarrollador del complemento y el servicio al que se conecta."</string>
+    <string name="addon_tracking_consent_cancel">"Cancelar"</string>
+    <string name="addon_tracking_consent_checkbox">"Acepto compartir mi actividad de visualización y mi biblioteca con este complemento"</string>
+    <string name="addon_tracking_consent_checked">"Comprobado"</string>
+    <string name="addon_tracking_consent_install">"Instalar"</string>
+    <string name="addon_tracking_consent_title">"Complemento de seguimiento"</string>
+    <string name="addon_tracking_consent_unchecked">"No comprobado"</string>
+    <string name="library_empty_local_hint">"Cambia tus filtros o comienza a guardar tus favoritos para verlos aquí"</string>
+    <string name="library_empty_simkl_hint">"Cambie sus filtros o use + en detalles para agregar elementos a un estado de Simkl"</string>
+    <string name="library_empty_title">"No hay elementos para mostrar"</string>
+    <string name="library_empty_trakt_hint">"Cambie sus filtros o use + en detalles para agregar elementos a la lista o listas de seguimiento"</string>
+    <string name="sub_outline_width">"Ancho del contorno"</string>
+    <string name="update_ready_closes">"Descarga completa. La aplicación se cierra mientras se instala la actualización, lo que puede tardar un minuto. Ábrelo de nuevo después."</string>
+    <string name="update_ready_closes_and_reopens">"Descarga completa. La aplicación se cierra mientras se instala la actualización y se abre nuevamente por sí sola, lo que puede tardar un minuto."</string>
 </resources>
