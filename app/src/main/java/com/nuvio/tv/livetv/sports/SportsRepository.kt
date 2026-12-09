@@ -3454,8 +3454,13 @@ object SportsLive {
     /** The alert on screen now; others wait their turn (several games can score or finish in one update). */
     val alerts = MutableStateFlow<SportsAlert?>(null)
     private val waiting = ArrayDeque<SportsAlert>()
-    fun alert(a: SportsAlert) = synchronized(waiting) {
-        if (alerts.value == null) alerts.value = a else if (waiting.size < 8) waiting.addLast(a)
+    /** True for an alert that mustn't show (the game being watched; LauncherWatchedGameAlerts sets it). */
+    @Volatile var hidden: (SportsAlert) -> Boolean = { false }
+    fun alert(a: SportsAlert) {
+        if (hidden(a)) return
+        synchronized(waiting) {
+            if (alerts.value == null) alerts.value = a else if (waiting.size < 8) waiting.addLast(a)
+        }
     }
     /** [a] has been on screen long enough: the next one, if any. */
     fun done(a: SportsAlert) = synchronized(waiting) {
