@@ -305,7 +305,7 @@ Still to do, on a TV or a 1080p Android TV emulator (the cloud build machine has
 | Clean debug APK build (min) | 20.2 (`clean`, no build cache, 4 cores, 2 workers) | 18.2 | 12.0 without the build cache, 3.4 from it (Dec 9) |
 | Incremental debug build, one-line change (min) | 3.7 (8 GB Gradle heap; fails at the repo's 6 GB) | 3.5 (8 GB heap) | 2.1 for a code change, 0.75 when the classes don't change (6 GB heap, Dec 9) |
 | Unit tests (passed / total) | 4,586 / 4,615 (27 failed, 2 skipped; 2026-12-08) | 5,181 / 5,214 (32 failed, 2 of them flaky; 1 skipped) | |
-| Release build, full / playstore (min) | 13.6 / 19.0 | 32.5 / 19.4 (5 GB Gradle heap) | |
+| Release build, full / playstore (min) | 13.6 / 19.0 | 32.5 / 19.4 (5 GB Gradle heap) | 23.0 full (Dec 9) |
 
 The 1.3.0 APK sizes and release build times are from `5758a88`, before the Step 4 redo; the debug build times and
 test count from `f0a2471`, after it.
@@ -710,8 +710,16 @@ split comes after Step 5, whose file splits show where the module boundaries are
       its FFmpeg paths; J2V8 is prebuilt; Usenet is off. Only OpenVPN costs anything: 111 s per ABI, and only after a
       `clean` (CMake keeps it in `.cxx`). Android's CMake tasks can't go in Gradle's build cache, and committing the
       `.so` files isn't worth it for that, so nothing changed here.
-- [ ] Release build: 13.6 min on 1.2.5, 32.5 min on 1.3.0 (full flavor, 5 GB heap). Profile `assembleFullRelease`,
+- [x] Release build: 13.6 min on 1.2.5, 32.5 min on 1.3.0 (full flavor, 5 GB heap). Profile `assembleFullRelease`,
       find which tasks grew (R8, or garbage collection at the 5 GB heap), and fix what it shows.
+      Dec 9, 4 cores, the release workflow's settings: 23.0 min now, from this step's earlier changes (OpenVPN for ARM
+      only). Of its task time, R8 took 720 s, the app's lint-vital 520 s, Kotlin 364 s, OpenVPN 133 s. Rerunning only
+      R8 and lint: 654 s together, 643 s with lint in its own process (`android.experimental.runLintInProcess=false`,
+      not worth its extra 4 GB), 505 s for R8 alone. R8 uses all four cores (86% busy), so about 8.5 min is its floor
+      for this much code; its thread pool already matches the core count. What's left: Kotlin waits for the module
+      split; R8 shrinks only with less code or narrower keep rules (`kotlin.**`, `io.ktor.**`, Jackson and others
+      are kept whole), which needs testing on a TV; skipping lint-vital in release builds would save about 2.3 min,
+      but it's the release's last check for fatal errors, so it stays unless decided otherwise.
 - [x] CI: cache the NDK and CMake, Gradle's build cache and Robolectric's Android jars between runs; review the release build's `--no-daemon` and `--max-workers=2`.
       The build workflows share `.github/actions/android-setup`: Java, `setup-gradle` (downloads and the build cache;
       every run but a pull request saves it, since builds run from branches other than dev), Go with its caches
@@ -929,6 +937,7 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-09 | 8 | Release build profiled: 23.0 min; R8 is the floor (8.5 min, all cores), lint 2.3 min | this commit |
 | 2026-12-09 | 8 | Build speed, second pass: developer build (`-PdevAbi`), library lint-vital skipped, unused BuildConfig off, CI caches; native libraries measured | `ce459a6`, `30ca068`, `6a070fa`, this commit |
 | 2026-12-09 | 8 | Build speed, first pass: debug builds skip lint-vital, build cache and parallel on, OpenVPN for ARM only, clean fixed | `4201cb6`, `7ba44e7`, `a8bfe01`, `ea58cb9` |
 | 2026-12-09 | 0 | Unit tests green: 30 failures fixed in the tests, and Search's Clear button | `bf1ffd5` … `5e50c84`, `8f033d3` |
