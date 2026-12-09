@@ -302,8 +302,8 @@ Still to do, on a TV or a 1080p Android TV emulator (the cloud build machine has
 | Guide scroll, dropped frames | | | |
 | Memory on Home after 5 min | | | |
 | Kotlin compile, full debug (min) | 9.5 (4 cores, 2 workers; Dec 8) | 6.7 | |
-| Clean debug APK build (min) | 20.2 (`clean`, no build cache, 4 cores, 2 workers) | 18.2 | |
-| Incremental debug build, one-line change (min) | 3.7 (8 GB Gradle heap; fails at the repo's 6 GB) | 3.5 (8 GB heap) | |
+| Clean debug APK build (min) | 20.2 (`clean`, no build cache, 4 cores, 2 workers) | 18.2 | 12.0 without the build cache, 3.4 from it (Dec 9) |
+| Incremental debug build, one-line change (min) | 3.7 (8 GB Gradle heap; fails at the repo's 6 GB) | 3.5 (8 GB heap) | 0.75 at the repo's 6 GB heap (Dec 9) |
 | Unit tests (passed / total) | 4,586 / 4,615 (27 failed, 2 skipped; 2026-12-08) | 5,181 / 5,214 (32 failed, 2 of them flaky; 1 skipped) | |
 | Release build, full / playstore (min) | 13.6 / 19.0 | 32.5 / 19.4 (5 GB Gradle heap) | |
 
@@ -687,8 +687,17 @@ A Kotlin compile of the app takes about 9.5 minutes on a 4-core machine: the who
 several native libraries build from source. The first six items can start any time after Step 3; the module
 split comes after Step 5, whose file splits show where the module boundaries are.
 
-- [ ] Measure: `--profile` or a build scan of `assembleFullDebug`, so the slowest tasks are known before changing anything.
-- [ ] `gradle.properties`: turn on `org.gradle.caching`, `org.gradle.parallel` and `org.gradle.configuration-cache`, fixing any script or plugin the configuration cache rejects.
+- [x] Measure: `--profile` or a build scan of `assembleFullDebug`, so the slowest tasks are known before changing anything.
+      Dec 9, 4 cores: of a one-line change's 197 s, lint-vital took 161 s, KSP 22 s, packaging 16 s, Kotlin 10 s. A
+      no-change build reruns the CMake tasks, but they take 0.06 s each. Configuration takes about 1 s.
+- [x] `gradle.properties`: turn on `org.gradle.caching`, `org.gradle.parallel` and `org.gradle.configuration-cache`, fixing any script or plugin the configuration cache rejects.
+      Caching and parallel on (`7ba44e7`). The configuration cache stays off: configuration takes about 1 s, and
+      `native/dvr` and `native/usenet`'s `android.gradle.kts` call `project.exec` and script values from task actions.
+- [x] Debug builds skip lint-vital outside CI (`4201cb6`): debug builds aren't debuggable, so Android ran release
+      lint on them. The PR build (CI) and release builds keep it. This also ended the "Java heap space" failure below.
+- [x] vpn-android's OpenVPN library builds for ARM only (`a8bfe01`), like its x86 Go builds already.
+- [x] `clean` also clears `vpn-android/.cxx` (`ea58cb9`): after a clean, its CMake state pointed at deleted OpenVPN
+      sources, ran git in the empty folder, reached this repository and failed.
 - [ ] A fast developer variant: arm64-v8a only, no minify or resource shrinking, no baseline profile. Documented as the one to build while working.
 - [ ] Native libraries (DVR, Usenet, OpenVPN and its Go engine, FFmpeg downmix, J2V8, libdovi): build once per version and reuse the `.so` files, instead of rebuilding them in every build.
 - [ ] CI: cache the NDK and CMake, Gradle's build cache and Robolectric's Android jars between runs; review the release build's `--no-daemon` and `--max-workers=2`.
@@ -757,10 +766,12 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       there (`CollectionCoverNetworkClient`, the Usenet ones) and `TrackingSettingsOverviewTest` calling old
       parameters. Fix or delete them so device tests can run.
 
-- [ ] An incremental debug build after any code change fails in `packageFullDebug` with "Java heap space" at
-      `gradle.properties`' 6 GB heap; it passes at 8 GB. A clean build packages fine.
-- [ ] A debug build with no change still runs 22 tasks: both CMake builds every time (`app` and `vpn-android`,
+- [x] An incremental debug build after any code change fails in `packageFullDebug` with "Java heap space" at
+      `gradle.properties`' 6 GB heap; it passes at 8 GB. A clean build packages fine. Passes at 6 GB since debug
+      builds skip lint-vital (`4201cb6`).
+- [x] A debug build with no change still runs 22 tasks: both CMake builds every time (`app` and `vpn-android`,
       which also builds x86 and x86_64 in debug though we ship neither), dex merge, art profile, lint-vital and packaging.
+      Measured Dec 9: the CMake reruns take 0.06 s each; lint-vital is skipped and x86 dropped (see Step 8).
 - [ ] The full release build's daemon was killed (out of memory) with an 8 GB Gradle heap plus the 6 GB Kotlin
       daemon on a 15 GB machine without swap. The release workflow adds 8 GB of swap for this.
 
@@ -899,6 +910,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-09 | 8 | Build speed, first pass: debug builds skip lint-vital, build cache and parallel on, OpenVPN for ARM only, clean fixed | `4201cb6`, `7ba44e7`, `a8bfe01`, `ea58cb9` |
+| 2026-12-09 | 0 | Unit tests green: 30 failures fixed in the tests, and Search's Clear button | `bf1ffd5` … `5e50c84`, `8f033d3` |
 | 2026-12-09 | 0 | Move to NuvioPlusIPTV 1.2.0-beta.4.3, keeping the launcher, OneTube and Music | this commit |
 | 2026-12-09 | 5 | Large files: AddonWebPage's styles and script moved into six files | this commit |
 | 2026-12-09 | 5 | Bug: Back from full screen to a Sports game page no longer opens the side menu | 94d3e8a |
