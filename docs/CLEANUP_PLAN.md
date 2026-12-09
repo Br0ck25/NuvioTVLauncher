@@ -46,8 +46,8 @@ what's left to do on the new base.
 - [x] OneTube and Music hooked back into NuvioPlusIPTV's player, navigation, Home (OneTube Continue Watching
       row in all three layouts), side menu, Settings (OneTube section), screensaver (Music), trailers (OneTube
       fallback) and start page.
-- [x] Our launcher Remote Buttons settings renamed `LAUNCHER_BUTTONS`: NuvioPlusIPTV has its own in-player
-      `REMOTE_BUTTONS`; both stay.
+- [x] Our launcher Remote Buttons settings renamed `LAUNCHER_BUTTONS`. NuvioPlusIPTV's per-screen
+      `REMOTE_BUTTONS` (page, key router, app-button accessibility service) removed Dec 9: ours only.
 - [x] Not brought back (Nuvio One code NuvioPlusIPTV doesn't have): OneTube caption translation, quality
       picker, audio gain, startup buffer, live red bar, debug report and the section scale settings; Sports'
       OneTube highlight search (Nuvio One's highlights); the phone setup's device and speed checks; cloud sync

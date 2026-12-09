@@ -1,8 +1,5 @@
 package com.nuvio.tv.livetv.ui
 
-import com.nuvio.tv.remote.RemoteAction
-import com.nuvio.tv.remote.RemoteScreen
-import com.nuvio.tv.remote.host.RemoteActionHost
 
 import com.nuvio.tv.livetv.data.LiveTvRepository
 import androidx.activity.compose.BackHandler
@@ -1148,47 +1145,6 @@ private fun LiveTvGuideScreenBody(
                 viewModel.groupToShow(playing)?.let { viewModel.selectGroup(it) }
             }
             goFullscreen()
-        }
-    }
-    RemoteActionHost(
-        screen = RemoteScreen.TV_GUIDE,
-        enabled = !fullscreen && !fullscreenComing && gridFocused && !groupsOpen &&
-            !visibilityMode && !reorderActive && !groupReorderMode && !favoritesMode && !copyPickMode &&
-            !copyTargetPicker && copyPickerFor == null && pinGroup == null && menuTarget == null &&
-            !guideGearOpen && manualRecordingFor == null && infoTarget == null && !searchOpen &&
-            textPrompt == null && groupMenu == null && playlistMenu == null && !epgListsOpen
-    ) { action ->
-        lastKeyAt = System.currentTimeMillis()
-        fun unavailable() = com.nuvio.tv.livetv.record.LiveTvNotice.show(
-            remoteContext.getString(com.nuvio.tv.R.string.remote_action_unavailable))
-        when (action) {
-            RemoteAction.ACTIVATE -> { activate(); true }
-            RemoteAction.CHANNEL_MENU -> {
-                val channel = focusedChannel
-                if (channel == null) unavailable()
-                else { menuOnInfo = false; menuTarget = MenuTarget(channel, focusedBlock) }
-                true
-            }
-            RemoteAction.RETURN_FULLSCREEN -> {
-                if (playback.channelKey != null) returnToPlaying() else unavailable()
-                true
-            }
-            RemoteAction.SEARCH -> {
-                LiveTvSearchBridge.origin.value = LiveTvSearchBridge.GUIDE
-                onOpenNuvioSearch()
-                true
-            }
-            RemoteAction.PAGE_UP -> { moveRow(-8); true }
-            RemoteAction.PAGE_DOWN -> { moveRow(8); true }
-            RemoteAction.LAST_CHANNEL -> {
-                val channel = viewModel.previousChannel()
-                if (channel == null) com.nuvio.tv.livetv.record.LiveTvNotice.show(
-                    remoteContext.getString(com.nuvio.tv.R.string.remote_no_previous_channel))
-                else playChannel(channel)
-                true
-            }
-            RemoteAction.NONE -> true
-            else -> false
         }
     }
     FrameMeter("Guide")

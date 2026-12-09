@@ -318,18 +318,7 @@ private data class MainUiPrefs(
 )
 
 @AndroidEntryPoint
-open class MainActivity : ComponentActivity(), com.nuvio.tv.remote.RemoteInputOwner {
-
-    @Inject
-    lateinit var remoteControlStore: com.nuvio.tv.remote.RemoteControlStore
-
-    override val remoteInputRouter by lazy {
-        com.nuvio.tv.remote.RemoteInputRouter(
-            configuration = { remoteControlStore.state.value.configuration },
-            // Replay bypasses our override, so an unchanged half of a custom gesture cannot loop.
-            replay = { super.dispatchKeyEvent(it) }
-        )
-    }
+open class MainActivity : ComponentActivity() {
 
     @Inject
     lateinit var themeDataStore: ThemeDataStore
@@ -467,8 +456,6 @@ open class MainActivity : ComponentActivity(), com.nuvio.tv.remote.RemoteInputOw
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
-        // The button helper (if turned on) hands app buttons to this screen.
-        com.nuvio.tv.remote.helper.AppButtons.attach(this)
         // A fresh open of the app (not a rebuild of the same screen), so "Start in
         // Full Screen" runs again even if Android kept the app running in the background.
         if (savedInstanceState == null) com.nuvio.tv.livetv.ui.LiveTvAppOpens.count++
@@ -1730,7 +1717,6 @@ open class MainActivity : ComponentActivity(), com.nuvio.tv.remote.RemoteInputOw
 
     override fun onPause() {
         launcher.onPause()
-        remoteInputRouter.cancelPending()
         super.onPause()
         if (::jankStats.isInitialized) jankStats.isTrackingEnabled = false
     }
@@ -1775,12 +1761,10 @@ open class MainActivity : ComponentActivity(), com.nuvio.tv.remote.RemoteInputOw
             return true
         }
         if (launcher.onMappedKeyEvent(event)) return true
-        if (remoteInputRouter.dispatch(event)) return true
         return super.dispatchKeyEvent(event)
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
-        if (!hasFocus) remoteInputRouter.cancelPending()
         super.onWindowFocusChanged(hasFocus)
         launcher.onWindowFocusChanged(hasFocus)
     }
@@ -1813,8 +1797,6 @@ open class MainActivity : ComponentActivity(), com.nuvio.tv.remote.RemoteInputOw
 
     override fun onDestroy() {
         launcher.onDestroy()
-        com.nuvio.tv.remote.helper.AppButtons.detach(this)
-        remoteInputRouter.close()
         super.onDestroy()
         PluginRuntimeHooks.onActivityDestroy()
     }
