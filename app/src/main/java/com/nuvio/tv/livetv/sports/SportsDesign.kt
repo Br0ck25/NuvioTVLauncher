@@ -943,17 +943,10 @@ internal fun SportsDialog(
     header: (@Composable () -> Unit)? = null,
     content: @Composable () -> Unit
 ) {
-    var sawKeyDown by remember { mutableStateOf(false) }
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Column(
             Modifier
-                .onPreviewKeyEvent { e ->
-                    when (e.type) {
-                        KeyEventType.KeyDown -> if (!sawKeyDown && e.nativeKeyEvent.repeatCount > 0) true else { sawKeyDown = true; false }
-                        KeyEventType.KeyUp -> !sawKeyDown
-                        else -> false
-                    }
-                }
+                .swallowPressFromBefore()
                 .widthIn(min = 320.dp, max = width)
                 .heightIn(max = 620.dp)
                 .clip(RoundedCornerShape(16.dp))

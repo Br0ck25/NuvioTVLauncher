@@ -656,15 +656,18 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 **Bugs reported** (seen on a device):
 
-- [ ] Sports, every tab (My Sports for one): holding OK on a tile opens its details page, then releasing OK also
+- [x] Sports, every tab (My Sports for one): holding OK on a tile opens its details page, then releasing OK also
       selects whatever is highlighted. The release that ends a hold must not count as a press.
+      Fixed: the game page swallows the rest of a press that began before it opened, using the same guard
+      as Sports pop-ups (`swallowPressFromBefore`, `SportsPressGuard.kt`). Check on a device.
 - [ ] Sports, My Sports: the on-screen player stays black instead of playing the item.
 
 ## Log
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-09 | 5 | Large files: SportsRepository split into eight files by responsibility | this commit |
+| 2026-12-09 | 5 | Bug: holding OK on a Sports tile no longer also presses the game page's first item | this commit |
+| 2026-12-09 | 5 | Large files: SportsRepository split into eight files by responsibility | 4f8a1be |
 | 2026-12-08 | 5 | Large files: Continue Watching split into Next Up, enrichment, metadata and pipeline | 36049a0 |
 | 2026-12-08 | 5 | Large files: details screen content, backdrop and return focus in their own files | 0c2d758 |
 | 2026-12-08 | 5 | Large files: Live TV settings sync, dialogs and parts in their own files | 83169d8 |

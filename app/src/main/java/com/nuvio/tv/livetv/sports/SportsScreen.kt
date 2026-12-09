@@ -2385,7 +2385,7 @@ private fun GamePage(
         onStripFocused()
     }
     // Something playing: the two teams' colours wash across the top of the page and fade into it.
-    Box(Modifier.fillMaxSize()) {
+    Box(Modifier.fillMaxSize().swallowPressFromBefore(ev.id)) {
     if (showVideo && sides.size == 2) TeamColourWash(sides, Modifier.fillMaxWidth().height(TEAM_WASH_HEIGHT))
     if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) { // One scrolling column on a phone
         Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 32.dp)) {
