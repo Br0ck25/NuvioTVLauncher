@@ -303,7 +303,7 @@ Still to do, on a TV or a 1080p Android TV emulator (the cloud build machine has
 | Memory on Home after 5 min | | | |
 | Kotlin compile, full debug (min) | 9.5 (4 cores, 2 workers; Dec 8) | 6.7 | |
 | Clean debug APK build (min) | 20.2 (`clean`, no build cache, 4 cores, 2 workers) | 18.2 | 12.0 without the build cache, 3.4 from it (Dec 9) |
-| Incremental debug build, one-line change (min) | 3.7 (8 GB Gradle heap; fails at the repo's 6 GB) | 3.5 (8 GB heap) | 0.75 at the repo's 6 GB heap (Dec 9) |
+| Incremental debug build, one-line change (min) | 3.7 (8 GB Gradle heap; fails at the repo's 6 GB) | 3.5 (8 GB heap) | 2.1 for a code change, 0.75 when the classes don't change (6 GB heap, Dec 9) |
 | Unit tests (passed / total) | 4,586 / 4,615 (27 failed, 2 skipped; 2026-12-08) | 5,181 / 5,214 (32 failed, 2 of them flaky; 1 skipped) | |
 | Release build, full / playstore (min) | 13.6 / 19.0 | 32.5 / 19.4 (5 GB Gradle heap) | |
 
@@ -698,8 +698,20 @@ split comes after Step 5, whose file splits show where the module boundaries are
 - [x] vpn-android's OpenVPN library builds for ARM only (`a8bfe01`), like its x86 Go builds already.
 - [x] `clean` also clears `vpn-android/.cxx` (`ea58cb9`): after a clean, its CMake state pointed at deleted OpenVPN
       sources, ran git in the empty folder, reached this repository and failed.
-- [ ] A fast developer variant: arm64-v8a only, no minify or resource shrinking, no baseline profile. Documented as the one to build while working.
-- [ ] Native libraries (DVR, Usenet, OpenVPN and its Go engine, FFmpeg downmix, J2V8, libdovi): build once per version and reuse the `.so` files, instead of rebuilding them in every build.
+- [x] A fast developer variant: arm64-v8a only, no minify or resource shrinking, no baseline profile. Documented as the one to build while working.
+      `assembleFullDebug -PdevAbi=arm64-v8a` (or `armeabi-v7a` for a box with 32-bit Android) is the one to build
+      while working: one APK with that ABI's native code, nothing native compiled for the other. Debug builds already
+      had no minify and no baseline profile. Gain is small: a one-line code change takes 110 s against 124 s (Dec 9,
+      no build cache), and a clean build is no quicker (12.6 min), since its native work ran alongside the Kotlin
+      compile. Lint-vital is now skipped in the library modules' debug builds too (youtubeapi alone was 37 s).
+- [x] Native libraries (DVR, Usenet, OpenVPN and its Go engine, FFmpeg downmix, J2V8, libdovi): build once per version and reuse the `.so` files, instead of rebuilding them in every build.
+      Measured Dec 9 (clean build profile): they're already reused between builds. Comskip takes 4.3 s and the Go
+      tunnel 3.8 s per ABI (Go keeps its own cache); the app's CMake under 1 s; FFmpeg downmix isn't built without
+      its FFmpeg paths; J2V8 is prebuilt; Usenet is off. Only OpenVPN costs anything: 111 s per ABI, and only after a
+      `clean` (CMake keeps it in `.cxx`). Android's CMake tasks can't go in Gradle's build cache, and committing the
+      `.so` files isn't worth it for that, so nothing changed here.
+- [ ] Release build: 13.6 min on 1.2.5, 32.5 min on 1.3.0 (full flavor, 5 GB heap). Profile `assembleFullRelease`,
+      find which tasks grew (R8, or garbage collection at the 5 GB heap), and fix what it shows.
 - [x] CI: cache the NDK and CMake, Gradle's build cache and Robolectric's Android jars between runs; review the release build's `--no-daemon` and `--max-workers=2`.
       The build workflows share `.github/actions/android-setup`: Java, `setup-gradle` (downloads and the build cache;
       every run but a pull request saves it, since builds run from branches other than dev), Go with its caches
@@ -917,6 +929,7 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-09 | 8 | Build speed, second pass: developer build (`-PdevAbi`), library lint-vital skipped, unused BuildConfig off, CI caches; native libraries measured | `ce459a6`, `30ca068`, `6a070fa`, this commit |
 | 2026-12-09 | 8 | Build speed, first pass: debug builds skip lint-vital, build cache and parallel on, OpenVPN for ARM only, clean fixed | `4201cb6`, `7ba44e7`, `a8bfe01`, `ea58cb9` |
 | 2026-12-09 | 0 | Unit tests green: 30 failures fixed in the tests, and Search's Clear button | `bf1ffd5` … `5e50c84`, `8f033d3` |
 | 2026-12-09 | 0 | Move to NuvioPlusIPTV 1.2.0-beta.4.3, keeping the launcher, OneTube and Music | this commit |
