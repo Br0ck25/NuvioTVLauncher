@@ -17,6 +17,7 @@ import com.nuvio.tv.livetv.sports.SportsCatalog
 import com.nuvio.tv.livetv.sports.SportsEntryPoint
 import com.nuvio.tv.livetv.sports.SportsLaunch
 import com.nuvio.tv.livetv.sports.openLiveTvFullscreen
+import com.nuvio.tv.livetv.sports.start
 import com.nuvio.tv.livetv.startup.LiveTvStartupEntryPoint
 import com.nuvio.tv.ui.navigation.Screen
 import dagger.hilt.android.EntryPointAccessors

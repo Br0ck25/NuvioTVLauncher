@@ -41,6 +41,7 @@ import com.nuvio.tv.livetv.calendar.SideMenuPages
 import com.nuvio.tv.domain.model.DiscoverLocation
 import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.livetv.record.LiveTvNotice
+import com.nuvio.tv.livetv.sports.updateSettings
 import com.nuvio.tv.livetv.ui.focusedTextColor
 import com.nuvio.tv.livetv.ui.liveCellColors
 import com.nuvio.tv.ui.theme.NuvioTheme

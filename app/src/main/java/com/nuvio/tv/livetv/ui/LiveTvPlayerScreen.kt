@@ -3,6 +3,8 @@ package com.nuvio.tv.livetv.ui
 import com.nuvio.tv.livetv.data.LiveTvRepository
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.activity.compose.BackHandler
+import com.nuvio.tv.livetv.sports.gameChannelsFor
+import com.nuvio.tv.livetv.sports.lookForStreamsOn
 import com.nuvio.tv.mobile.mobileSwipeVertical
 import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.animation.AnimatedVisibility

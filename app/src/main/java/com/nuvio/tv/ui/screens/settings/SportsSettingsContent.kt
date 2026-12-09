@@ -42,6 +42,12 @@ import com.nuvio.tv.livetv.sports.SportsCatalog
 import com.nuvio.tv.livetv.sports.SportsScoreDelay
 import com.nuvio.tv.livetv.sports.SportsSettings
 import com.nuvio.tv.livetv.sports.SportsViewModel
+import com.nuvio.tv.livetv.sports.channelLinks
+import com.nuvio.tv.livetv.sports.channelsForPicker
+import com.nuvio.tv.livetv.sports.clearFixes
+import com.nuvio.tv.livetv.sports.refreshNow
+import com.nuvio.tv.livetv.sports.removeLink
+import com.nuvio.tv.livetv.sports.updateSettings
 import com.nuvio.tv.livetv.ui.LiveDialog
 import com.nuvio.tv.livetv.ui.LiveFocusRow
 import com.nuvio.tv.livetv.ui.LiveText

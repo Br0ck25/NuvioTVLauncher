@@ -50,6 +50,7 @@ import com.nuvio.tv.livetv.sports.SportsEvent
 import com.nuvio.tv.livetv.sports.SportsFollows
 import com.nuvio.tv.livetv.sports.SportsRepository
 import com.nuvio.tv.livetv.sports.TeamLogo
+import com.nuvio.tv.livetv.sports.setViewing
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors

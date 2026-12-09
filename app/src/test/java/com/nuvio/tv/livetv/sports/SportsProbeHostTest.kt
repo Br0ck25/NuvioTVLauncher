@@ -474,7 +474,7 @@ class SportsProbeHostTest {
                 every { known } returns this@Fixture.known
                 every { matches } returns this@Fixture.matches
                 every { vodMatches } returns MutableStateFlow(emptyMap())
-                every { videoMatches } returns videos
+                every { videoMatches } returns this@Fixture.videos
             }
             val unbound = SportsProbeHost(context, engine, playback, recorder, preferences, channelStore, addons, profiles, repository, history)
             host = if (guide) unbound.bindGuide(scope) { key -> channelList.value.find { it.key == key } }

@@ -397,7 +397,13 @@ Fix what the profiler and StrictMode show first. Then make the structure easier 
       `HomeViewModelNextUp`, `HomeViewModelCwEnrichment`, `HomeViewModelCwMeta` and `HomeViewModelCwPipeline`, and
       the baseline and startup profiles follow them. Left over 800: `HomeViewModelCwPipeline.kt` is one 945-line
       function, `loadContinueWatchingPipeline`, which needs breaking into steps.
-- [ ] `livetv/sports/SportsRepository.kt` (3,507)
+- [x] `livetv/sports/SportsRepository.kt` (3,507)
+      Done: 809 lines. Its methods moved, unchanged, to `internal fun SportsRepository.…` extensions in eight files
+      beside it (updates, fetch and saved data, matching, scores and tables, settings, games, events, lifecycle). The
+      fields stay in the class; private ones those files use are internal now. `activeLeagues`, `dayStart`,
+      `requiredDuringPlayback` and `runMatch` stay members (tests mock or call them); two tests that reached the last
+      two by reflection now call them directly, and one mock names its fixture's `videos` explicitly, since the
+      repository's own `videos` is visible to it now.
 - [ ] `core/server/AddonWebPage.kt` (3,468)
 - [ ] `MainActivity.kt` (3,347)
 - [ ] `ui/screens/detail/MetaDetailsViewModel.kt` (3,290)
@@ -658,7 +664,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-08 | 5 | Large files: Continue Watching split into Next Up, enrichment, metadata and pipeline | this commit |
+| 2026-12-09 | 5 | Large files: SportsRepository split into eight files by responsibility | this commit |
+| 2026-12-08 | 5 | Large files: Continue Watching split into Next Up, enrichment, metadata and pipeline | 36049a0 |
 | 2026-12-08 | 5 | Large files: details screen content, backdrop and return focus in their own files | 0c2d758 |
 | 2026-12-08 | 5 | Large files: Live TV settings sync, dialogs and parts in their own files | 83169d8 |
 | 2026-12-08 | 5 | Large files: LiveTvRepository split into nine files by responsibility | c8ae7c0 |
