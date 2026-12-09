@@ -13,7 +13,6 @@
     <string name="iptv_group_duplicate_channels_hint">Uma linha por canal. Os outros sinais do canal destacado são verificados e mantidos nas reservas.</string>
     <string name="iptv_dvr_status_title">Anúncios</string>
     <string name="iptv_dvr_status_waiting">A aguardar a procura de anúncios</string>
-    <string name="iptv_dvr_status_checking">A procurar anúncios…</string>
     <string name="iptv_dvr_status_checking_percent">A procurar anúncios… %1$d%%</string>
     <string name="iptv_dvr_status_logo">A reconhecer o logótipo do canal… %1$d:%2$02d</string>
     <string name="iptv_dvr_status_logo_paused">Reconhecimento do logótipo em pausa</string>

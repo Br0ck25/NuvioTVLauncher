@@ -6,7 +6,6 @@
     <string name="iptv_settings_setup">"Configuration"</string>
     <string name="iptv_settings_how_the_guide_looks_and_behaves_while_you">"L’apparence et le comportement du guide pendant la navigation"</string>
     <string name="iptv_settings_guide">"Guide"</string>
-    <string name="iptv_settings_picture_sound_pausing_and_recording">"Image, son, pause et enregistrement"</string>
     <string name="iptv_settings_playback">"Lecture"</string>
     <string name="iptv_settings_on_demand">"À la demande"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">"Films et séries de votre fournisseur"</string>
@@ -383,8 +382,6 @@
     <string name="iptv_settings_row_order">"Ordre de la rangée"</string>
     <string name="iptv_settings_your_order_channel_number_or_the_shows_ending">"Votre ordre, le numéro de chaîne, ou les programmes qui finissent le plus tôt d’abord"</string>
     <string name="iptv_settings_ending_soonest">"Finit le plus tôt"</string>
-    <string name="iptv_settings_how_many_channels_the_row_shows">"Le nombre de chaînes affichées dans la rangée"</string>
-    <string name="iptv_settings_all">"Toutes"</string>
     <string name="iptv_settings_hide_channels_with_no_listings">"Masquer les chaînes sans programmes"</string>
     <string name="iptv_settings_leaves_out_channels_showing_only_programming_or_no">"Écarte les chaînes qui affichent seulement « Programmation » ou aucune information"</string>
     <string name="iptv_settings_ok_opens_the_guide">"OK ouvre le guide"</string>
@@ -448,7 +445,6 @@
     <string name="iptv_settings_stop_recording">"Arrêter l’enregistrement"</string>
     <string name="iptv_settings_delete_old_recordings">"Supprimer les anciens enregistrements ?"</string>
     <string name="iptv_settings_when_space_runs_low_the_oldest_recordings_on">"Quand l’espace manque, les enregistrements les plus anciens de ce disque seront supprimés pour faire de la place aux nouveaux."</string>
-    <string name="iptv_settings_1_s_can_t_be_used">"%1$s · Inutilisable"</string>
     <string name="iptv_settings_1_s_can_t_be_used_2">"%1$s inutilisable"</string>
     <string name="iptv_settings_drive_not_listed">"Disque absent de la liste ?"</string>
     <string name="iptv_settings_help">"Aide"</string>
@@ -710,7 +706,6 @@
     <string name="iptv_settings_hide_stray_entries_desc">"Écarte les restes bizarres que certains fournisseurs ajoutent à leurs playlists, comme un épisode seul dans son propre groupe. Les vraies chaînes ne sont jamais masquées"</string>
     <string name="iptv_settings_hide_non_english_titles">"Masquer les titres non anglais"</string>
     <string name="iptv_settings_hide_non_english_titles_sub">"Masque les films et séries tournés dans une autre langue (vérifié avec TMDB et les groupes et étiquettes de langue de votre fournisseur). Les titres masqués ne sont jamais chargés ni recherchés."</string>
-    <string name="iptv_settings_number_of_channels">"Nombre de chaînes"</string>
     <string name="iptv_settings_lock_playlist_logins">"Verrouiller les identifiants des playlists"</string>
     <string name="iptv_settings_lock_playlist_logins_description">"Modifier les playlists, les guides et le dossier réseau, et créer des sauvegardes, demande le code PIN. Les mots de passe s\'affichent en points."</string>
     <string name="iptv_settings_enter_pin_for_logins">"Saisissez votre code PIN pour voir les identifiants des playlists"</string>
@@ -734,7 +729,6 @@
     <string name="iptv_group_duplicate_channels_hint">Une ligne par chaîne. Les autres flux de la chaîne en surbrillance sont vérifiés et gardés dans Secours.</string>
     <string name="iptv_dvr_status_title">Publicités</string>
     <string name="iptv_dvr_status_waiting">En attente de recherche des publicités</string>
-    <string name="iptv_dvr_status_checking">Recherche des publicités…</string>
     <string name="iptv_dvr_status_checking_percent">Recherche des publicités… %1$d%%</string>
     <string name="iptv_dvr_status_logo">Reconnaissance du logo de la chaîne… %1$d:%2$02d</string>
     <string name="iptv_dvr_status_logo_paused">Reconnaissance du logo en pause</string>

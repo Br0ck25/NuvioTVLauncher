@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_drive_folder_choose">"בחירת תיקייה בכונן…"</string>
-    <string name="iptv_drive_folder_forget">"הפסקת שימוש בתיקייה…"</string>
     <string name="iptv_drive_folder_title">"בחירת תיקייה"</string>
     <string name="iptv_drive_folder_pick_drive">"יש לבחור כונן ואז את התיקייה שבה יישמרו ההקלטות."</string>
     <string name="iptv_drive_folder_no_drives">"לא נמצאו כוננים. יש לוודא שהכונן מחובר ומופיע בהגדרות האחסון של הממיר."</string>

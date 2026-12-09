@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_drive_folder_choose">"选择驱动器上的文件夹…"</string>
-    <string name="iptv_drive_folder_forget">"停止使用某个文件夹…"</string>
     <string name="iptv_drive_folder_title">"选择文件夹"</string>
     <string name="iptv_drive_folder_pick_drive">"先选驱动器，再选存放录制的文件夹。"</string>
     <string name="iptv_drive_folder_no_drives">"未找到驱动器。请检查驱动器已插好，并出现在盒子自己的“存储”设置中。"</string>

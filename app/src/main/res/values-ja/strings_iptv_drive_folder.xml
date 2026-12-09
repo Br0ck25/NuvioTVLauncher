@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_drive_folder_choose">"ドライブのフォルダを選ぶ…"</string>
-    <string name="iptv_drive_folder_forget">"フォルダの使用をやめる…"</string>
     <string name="iptv_drive_folder_title">"フォルダを選ぶ"</string>
     <string name="iptv_drive_folder_pick_drive">"ドライブを選び、次に録画を入れるフォルダを選びます。"</string>
     <string name="iptv_drive_folder_no_drives">"ドライブが見つかりません。ドライブが接続され、本体の「ストレージ」設定に表示されているか確認してください。"</string>

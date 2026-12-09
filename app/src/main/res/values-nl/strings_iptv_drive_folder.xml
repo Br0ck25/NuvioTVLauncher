@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_drive_folder_choose">"Map op een schijf kiezen…"</string>
-    <string name="iptv_drive_folder_forget">"Map niet meer gebruiken…"</string>
     <string name="iptv_drive_folder_title">"Map kiezen"</string>
     <string name="iptv_drive_folder_pick_drive">"Kies de schijf en daarna de map waar opnames in komen."</string>
     <string name="iptv_drive_folder_no_drives">"Geen schijven gevonden. Controleer of de schijf is aangesloten en in de opslaginstellingen van het kastje staat."</string>

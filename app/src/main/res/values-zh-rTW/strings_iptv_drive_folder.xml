@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_drive_folder_choose">"選擇磁碟上的資料夾…"</string>
-    <string name="iptv_drive_folder_forget">"停止使用某個資料夾…"</string>
     <string name="iptv_drive_folder_title">"選擇資料夾"</string>
     <string name="iptv_drive_folder_pick_drive">"先選磁碟，再選存放錄製的資料夾。"</string>
     <string name="iptv_drive_folder_no_drives">"未找到磁碟。請檢查磁碟已插好，並出現在盒子自己的“儲存”設定中。"</string>

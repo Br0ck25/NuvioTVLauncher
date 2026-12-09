@@ -2,8 +2,6 @@
 <resources>
     <string name="iptv_storage_network_folder">"Cartella di rete (%1$s)"</string>
     <string name="iptv_settings_network_folder">"Cartella di rete"</string>
-    <string name="iptv_settings_network_folder_set_up">"Cartella di rete (NAS o computer)…"</string>
-    <string name="iptv_settings_network_folder_change">"Cambia cartella di rete…"</string>
     <string name="iptv_settings_network_folder_row_subtitle">"Ogni registrazione viene salvata prima qui; ogni parte finita viene copiata nella cartella di rete, controllata e poi rimossa da questo dispositivo."</string>
     <string name="iptv_settings_network_space">"Spazio da usare su questo dispositivo"</string>
     <string name="iptv_settings_network_space_subtitle">"La parte più recente di ogni registrazione aspetta qui finché non viene copiata. Se la cartella di rete non è raggiungibile per un po’, la registrazione si ferma in modo pulito quando questo spazio si riempie, tenendo ciò che ha."</string>

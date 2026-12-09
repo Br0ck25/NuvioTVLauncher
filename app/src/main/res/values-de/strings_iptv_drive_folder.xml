@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_drive_folder_choose">"Ordner auf einem Laufwerk wählen…"</string>
-    <string name="iptv_drive_folder_forget">"Ordner nicht mehr verwenden…"</string>
     <string name="iptv_drive_folder_title">"Ordner wählen"</string>
     <string name="iptv_drive_folder_pick_drive">"Wähle das Laufwerk und dann den Ordner für die Aufnahmen."</string>
     <string name="iptv_drive_folder_no_drives">"Keine Laufwerke gefunden. Prüfe, ob das Laufwerk angeschlossen ist und in den Speicher-Einstellungen der Box erscheint."</string>

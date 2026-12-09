@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_drive_folder_choose">"Chọn thư mục trên ổ đĩa…"</string>
-    <string name="iptv_drive_folder_forget">"Ngừng dùng một thư mục…"</string>
     <string name="iptv_drive_folder_title">"Chọn thư mục"</string>
     <string name="iptv_drive_folder_pick_drive">"Chọn ổ đĩa, rồi chọn thư mục để lưu bản ghi."</string>
     <string name="iptv_drive_folder_no_drives">"Không tìm thấy ổ đĩa. Hãy kiểm tra ổ đã cắm và hiện trong cài đặt Bộ nhớ của hộp."</string>

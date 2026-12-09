@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_drive_folder_choose">"Wybierz folder na dysku…"</string>
-    <string name="iptv_drive_folder_forget">"Przestań używać folderu…"</string>
     <string name="iptv_drive_folder_title">"Wybierz folder"</string>
     <string name="iptv_drive_folder_pick_drive">"Wybierz dysk, a potem folder na nagrania."</string>
     <string name="iptv_drive_folder_no_drives">"Nie znaleziono dysków. Sprawdź, czy dysk jest podłączony i widoczny w ustawieniach Pamięci urządzenia."</string>

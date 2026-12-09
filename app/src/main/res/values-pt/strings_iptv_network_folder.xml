@@ -2,8 +2,6 @@
 <resources>
     <string name="iptv_storage_network_folder">"Pasta de rede (%1$s)"</string>
     <string name="iptv_settings_network_folder">"Pasta de rede"</string>
-    <string name="iptv_settings_network_folder_set_up">"Pasta de rede (NAS ou computador)…"</string>
-    <string name="iptv_settings_network_folder_change">"Trocar pasta de rede…"</string>
     <string name="iptv_settings_network_folder_row_subtitle">"Cada gravação é salva aqui primeiro; cada parte pronta é copiada para a pasta de rede, verificada e depois removida deste aparelho."</string>
     <string name="iptv_settings_network_space">"Espaço a usar neste aparelho"</string>
     <string name="iptv_settings_network_space_subtitle">"A parte mais recente de cada gravação espera aqui até ser copiada. Se a pasta de rede ficar inacessível por um tempo, a gravação para de forma limpa quando isso enche, mantendo o que já tem."</string>

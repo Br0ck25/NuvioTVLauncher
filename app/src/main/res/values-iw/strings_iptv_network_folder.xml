@@ -2,8 +2,6 @@
 <resources>
     <string name="iptv_storage_network_folder">"תיקיית רשת (%1$s)"</string>
     <string name="iptv_settings_network_folder">"תיקיית רשת"</string>
-    <string name="iptv_settings_network_folder_set_up">"תיקיית רשת (NAS או מחשב)…"</string>
-    <string name="iptv_settings_network_folder_change">"החלפת תיקיית רשת…"</string>
     <string name="iptv_settings_network_folder_row_subtitle">"כל הקלטה נשמרת קודם כאן; כל חלק שהסתיים מועתק לתיקיית הרשת, נבדק ואז נמחק מהמכשיר הזה."</string>
     <string name="iptv_settings_network_space">"מקום לשימוש במכשיר הזה"</string>
     <string name="iptv_settings_network_space_subtitle">"החלק החדש ביותר של כל הקלטה ממתין כאן עד שיועתק. אם אין גישה לתיקיית הרשת לזמן מה, ההקלטה נעצרת בצורה מסודרת כשהמקום הזה מתמלא ושומרת את מה שיש לה."</string>

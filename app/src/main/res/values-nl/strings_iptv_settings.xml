@@ -6,7 +6,6 @@
     <string name="iptv_settings_setup">"Instellen"</string>
     <string name="iptv_settings_how_the_guide_looks_and_behaves_while_you">"Hoe de gids eruitziet en werkt terwijl je bladert"</string>
     <string name="iptv_settings_guide">"Gids"</string>
-    <string name="iptv_settings_picture_sound_pausing_and_recording">"Beeld, geluid, pauzeren en opnemen"</string>
     <string name="iptv_settings_playback">"Afspelen"</string>
     <string name="iptv_settings_on_demand">"On Demand"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">"Films en series van je provider"</string>
@@ -383,8 +382,6 @@
     <string name="iptv_settings_row_order">"Volgorde in de rij"</string>
     <string name="iptv_settings_your_order_channel_number_or_the_shows_ending">"Jouw volgorde, zendernummer of de programma’s die het eerst eindigen"</string>
     <string name="iptv_settings_ending_soonest">"Eindigt het eerst"</string>
-    <string name="iptv_settings_how_many_channels_the_row_shows">"Hoeveel zenders de rij toont"</string>
-    <string name="iptv_settings_all">"Alle"</string>
     <string name="iptv_settings_hide_channels_with_no_listings">"Zenders zonder programmering verbergen"</string>
     <string name="iptv_settings_leaves_out_channels_showing_only_programming_or_no">"Laat zenders weg die alleen \"Programmering\" of geen informatie tonen"</string>
     <string name="iptv_settings_ok_opens_the_guide">"OK opent de gids"</string>
@@ -448,7 +445,6 @@
     <string name="iptv_settings_stop_recording">"Opname stoppen"</string>
     <string name="iptv_settings_delete_old_recordings">"Oude opnames verwijderen?"</string>
     <string name="iptv_settings_when_space_runs_low_the_oldest_recordings_on">"Als de ruimte bijna op is, worden de oudste opnames op die schijf verwijderd om plaats te maken voor nieuwe."</string>
-    <string name="iptv_settings_1_s_can_t_be_used">"%1$s · Niet bruikbaar"</string>
     <string name="iptv_settings_1_s_can_t_be_used_2">"%1$s niet bruikbaar"</string>
     <string name="iptv_settings_drive_not_listed">"Schijf staat er niet bij?"</string>
     <string name="iptv_settings_help">"Hulp"</string>
@@ -710,7 +706,6 @@
     <string name="iptv_settings_hide_stray_entries_desc">"Laat rare restjes weg die sommige providers in hun playlists zetten, zoals één aflevering in een eigen groepje. Echte zenders worden nooit verborgen"</string>
     <string name="iptv_settings_hide_non_english_titles">"Niet-Engelstalige titels verbergen"</string>
     <string name="iptv_settings_hide_non_english_titles_sub">"Laat films en series weg die in een andere taal zijn gemaakt (gecontroleerd met TMDB en de taalgroepen en -labels van je provider). Verborgen titels worden nooit geladen of opgezocht."</string>
-    <string name="iptv_settings_number_of_channels">"Aantal zenders"</string>
     <string name="iptv_settings_lock_playlist_logins">"Inloggegevens van playlists vergrendelen"</string>
     <string name="iptv_settings_lock_playlist_logins_description">"Voor het bewerken van playlists, gidsen en de netwerkmap en het maken van back-ups is de pincode nodig. Wachtwoorden worden als puntjes getoond."</string>
     <string name="iptv_settings_enter_pin_for_logins">"Voer je pincode in om de inloggegevens van playlists te zien"</string>
@@ -734,7 +729,6 @@
     <string name="iptv_group_duplicate_channels_hint">Eén rij per zender. Andere streams van de gemarkeerde zender worden gecontroleerd en bij de back-ups bewaard.</string>
     <string name="iptv_dvr_status_title">Reclame</string>
     <string name="iptv_dvr_status_waiting">Wacht op controle op reclame</string>
-    <string name="iptv_dvr_status_checking">Zoekt naar reclame…</string>
     <string name="iptv_dvr_status_checking_percent">Zoekt naar reclame… %1$d%%</string>
     <string name="iptv_dvr_status_logo">Zenderlogo herkennen… %1$d:%2$02d</string>
     <string name="iptv_dvr_status_logo_paused">Logoherkenning gepauzeerd</string>

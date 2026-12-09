@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_drive_folder_choose">"Pilih Folder di Drive…"</string>
-    <string name="iptv_drive_folder_forget">"Berhenti Memakai Folder…"</string>
     <string name="iptv_drive_folder_title">"Pilih Folder"</string>
     <string name="iptv_drive_folder_pick_drive">"Pilih drive, lalu folder tempat rekaman disimpan."</string>
     <string name="iptv_drive_folder_no_drives">"Tidak ada drive. Pastikan drive tercolok dan muncul di pengaturan Penyimpanan box."</string>

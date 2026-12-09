@@ -6,7 +6,6 @@
     <string name="iptv_settings_setup">"Налаштування"</string>
     <string name="iptv_settings_how_the_guide_looks_and_behaves_while_you">"Вигляд і поведінка телегіда під час перегляду"</string>
     <string name="iptv_settings_guide">"Телегід"</string>
-    <string name="iptv_settings_picture_sound_pausing_and_recording">"Зображення, звук, пауза й запис"</string>
     <string name="iptv_settings_playback">"Відтворення"</string>
     <string name="iptv_settings_on_demand">"On Demand"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">"Фільми й передачі від вашого провайдера"</string>
@@ -383,8 +382,6 @@
     <string name="iptv_settings_row_order">"Порядок рядка"</string>
     <string name="iptv_settings_your_order_channel_number_or_the_shows_ending">"Ваш порядок, номер каналу або передачі, що закінчуються найшвидше"</string>
     <string name="iptv_settings_ending_soonest">"Скоро закінчуються"</string>
-    <string name="iptv_settings_how_many_channels_the_row_shows">"Скільки каналів показує рядок"</string>
-    <string name="iptv_settings_all">"Усі"</string>
     <string name="iptv_settings_hide_channels_with_no_listings">"Приховувати канали без програми"</string>
     <string name="iptv_settings_leaves_out_channels_showing_only_programming_or_no">"Не показує канали лише з «Programming» або без інформації"</string>
     <string name="iptv_settings_ok_opens_the_guide">"OK відкриває телегід"</string>
@@ -448,7 +445,6 @@
     <string name="iptv_settings_stop_recording">"Зупиняти запис"</string>
     <string name="iptv_settings_delete_old_recordings">"Видаляти старі записи?"</string>
     <string name="iptv_settings_when_space_runs_low_the_oldest_recordings_on">"Коли закінчується місце, найстаріші записи на цьому диску видалятимуться, щоб звільнити місце для нових."</string>
-    <string name="iptv_settings_1_s_can_t_be_used">"%1$s · Не можна використати"</string>
     <string name="iptv_settings_1_s_can_t_be_used_2">"%1$s не можна використати"</string>
     <string name="iptv_settings_drive_not_listed">"Диска немає в списку?"</string>
     <string name="iptv_settings_help">"Довідка"</string>
@@ -710,7 +706,6 @@
     <string name="iptv_settings_hide_stray_entries_desc">"Не показує дивні залишки, які деякі провайдери додають у плейлисти, як-от окремий епізод у власній групі з одного елемента. Справжні канали ніколи не приховуються"</string>
     <string name="iptv_settings_hide_non_english_titles">"Приховати неангломовні фільми"</string>
     <string name="iptv_settings_hide_non_english_titles_sub">"Приховує фільми й серіали, зняті іншою мовою (перевірка за TMDB і за мовними групами та мітками провайдера). Приховані фільми ніколи не завантажуються і не шукаються."</string>
-    <string name="iptv_settings_number_of_channels">"Кількість каналів"</string>
     <string name="iptv_settings_lock_playlist_logins">"Блокувати дані входу плейлистів"</string>
     <string name="iptv_settings_lock_playlist_logins_description">"Для редагування плейлистів, телегідів і мережевої папки, а також для створення резервних копій потрібен PIN-код. Паролі показуються крапками."</string>
     <string name="iptv_settings_enter_pin_for_logins">"Введіть PIN-код, щоб побачити дані входу плейлистів"</string>
@@ -734,7 +729,6 @@
     <string name="iptv_group_duplicate_channels_hint">Один рядок на канал. Інші потоки виділеного каналу перевіряються й зберігаються в резервних.</string>
     <string name="iptv_dvr_status_title">Реклама</string>
     <string name="iptv_dvr_status_waiting">Очікує пошуку реклами</string>
-    <string name="iptv_dvr_status_checking">Пошук реклами…</string>
     <string name="iptv_dvr_status_checking_percent">Пошук реклами… %1$d%%</string>
     <string name="iptv_dvr_status_logo">Розпізнавання логотипа каналу… %1$d:%2$02d</string>
     <string name="iptv_dvr_status_logo_paused">Розпізнавання логотипа призупинено</string>

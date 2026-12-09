@@ -13,7 +13,6 @@
     <string name="iptv_group_duplicate_channels_hint">Jedan red po postaji. Ostali streamovi označene postaje provjeravaju se i ostaju u rezervnima.</string>
     <string name="iptv_dvr_status_title">Reklame</string>
     <string name="iptv_dvr_status_waiting">Čeka provjeru reklama</string>
-    <string name="iptv_dvr_status_checking">Provjera reklama…</string>
     <string name="iptv_dvr_status_checking_percent">Provjera reklama… %1$d%%</string>
     <string name="iptv_dvr_status_logo">Prepoznavanje logotipa kanala… %1$d:%2$02d</string>
     <string name="iptv_dvr_status_logo_paused">Prepoznavanje logotipa je pauzirano</string>

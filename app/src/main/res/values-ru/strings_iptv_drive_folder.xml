@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_drive_folder_choose">"Выбрать папку на диске…"</string>
-    <string name="iptv_drive_folder_forget">"Больше не использовать папку…"</string>
     <string name="iptv_drive_folder_title">"Выбор папки"</string>
     <string name="iptv_drive_folder_pick_drive">"Выберите диск, затем папку для записей."</string>
     <string name="iptv_drive_folder_no_drives">"Диски не найдены. Проверьте, что диск подключён и виден в настройках хранилища приставки."</string>

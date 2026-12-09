@@ -2,8 +2,6 @@
 <resources>
     <string name="iptv_storage_network_folder">"Dossier réseau (%1$s)"</string>
     <string name="iptv_settings_network_folder">"Dossier réseau"</string>
-    <string name="iptv_settings_network_folder_set_up">"Dossier réseau (NAS ou ordinateur)…"</string>
-    <string name="iptv_settings_network_folder_change">"Changer de dossier réseau…"</string>
     <string name="iptv_settings_network_folder_row_subtitle">"Chaque enregistrement est d’abord sauvegardé ici ; chaque partie terminée est copiée dans le dossier réseau, vérifiée, puis supprimée de cet appareil."</string>
     <string name="iptv_settings_network_space">"Espace à utiliser sur cet appareil"</string>
     <string name="iptv_settings_network_space_subtitle">"La partie la plus récente de chaque enregistrement attend ici d’être copiée. Si le dossier réseau est injoignable un moment, l’enregistrement s’arrête proprement une fois cet espace plein, en gardant ce qu’il a."</string>

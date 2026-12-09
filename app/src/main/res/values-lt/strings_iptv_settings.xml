@@ -13,7 +13,6 @@
     <string name="iptv_group_duplicate_channels_hint">Viena eilutė stočiai. Kiti pažymėtos stoties srautai patikrinami ir laikomi atsarginiuose.</string>
     <string name="iptv_dvr_status_title">Reklamos</string>
     <string name="iptv_dvr_status_waiting">Laukiama reklamų paieškos</string>
-    <string name="iptv_dvr_status_checking">Ieškoma reklamų…</string>
     <string name="iptv_dvr_status_checking_percent">Ieškoma reklamų… %1$d%%</string>
     <string name="iptv_dvr_status_logo">Atpažįstamas kanalo logotipas… %1$d:%2$02d</string>
     <string name="iptv_dvr_status_logo_paused">Logotipo atpažinimas pristabdytas</string>

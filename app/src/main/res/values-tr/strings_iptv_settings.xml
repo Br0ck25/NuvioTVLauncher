@@ -6,7 +6,6 @@
     <string name="iptv_settings_setup">"Kurulum"</string>
     <string name="iptv_settings_how_the_guide_looks_and_behaves_while_you">"Göz atarken rehberin görünümü ve davranışı"</string>
     <string name="iptv_settings_guide">"Rehber"</string>
-    <string name="iptv_settings_picture_sound_pausing_and_recording">"Görüntü, ses, duraklatma ve kayıt"</string>
     <string name="iptv_settings_playback">"Oynatma"</string>
     <string name="iptv_settings_on_demand">"On Demand"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">"Sağlayıcından filmler ve diziler"</string>
@@ -383,8 +382,6 @@
     <string name="iptv_settings_row_order">"Satır sırası"</string>
     <string name="iptv_settings_your_order_channel_number_or_the_shows_ending">"Senin sıran, kanal numarası veya önce en erken biten programlar"</string>
     <string name="iptv_settings_ending_soonest">"En erken biten"</string>
-    <string name="iptv_settings_how_many_channels_the_row_shows">"Satırın kaç kanal gösterdiği"</string>
-    <string name="iptv_settings_all">"Tümü"</string>
     <string name="iptv_settings_hide_channels_with_no_listings">"Yayın akışı olmayan kanalları gizle"</string>
     <string name="iptv_settings_leaves_out_channels_showing_only_programming_or_no">"Yalnızca \"Programming\" gösteren veya hiç bilgisi olmayan kanalları dışarıda bırakır"</string>
     <string name="iptv_settings_ok_opens_the_guide">"OK rehberi açar"</string>
@@ -448,7 +445,6 @@
     <string name="iptv_settings_stop_recording">"Kaydı durdur"</string>
     <string name="iptv_settings_delete_old_recordings">"Eski kayıtlar silinsin mi?"</string>
     <string name="iptv_settings_when_space_runs_low_the_oldest_recordings_on">"Yer azaldığında, yenilerine yer açmak için o sürücüdeki en eski kayıtlar silinir."</string>
-    <string name="iptv_settings_1_s_can_t_be_used">"%1$s · Kullanılamıyor"</string>
     <string name="iptv_settings_1_s_can_t_be_used_2">"%1$s kullanılamıyor"</string>
     <string name="iptv_settings_drive_not_listed">"Sürücü listede yok mu?"</string>
     <string name="iptv_settings_help">"Yardım"</string>
@@ -710,7 +706,6 @@
     <string name="iptv_settings_hide_stray_entries_desc">"Bazı sağlayıcıların listelerine eklediği tuhaf artıkları dışarıda bırakır; örneğin tek öğeli kendi grubunda duran bir bölüm. Gerçek kanallar asla gizlenmez"</string>
     <string name="iptv_settings_hide_non_english_titles">"İngilizce olmayan yapımları gizle"</string>
     <string name="iptv_settings_hide_non_english_titles_sub">"Başka bir dilde çekilmiş filmleri ve dizileri gizler (TMDB ile ve sağlayıcınızın dil grupları ve etiketleriyle kontrol edilir). Gizlenen yapımlar hiçbir zaman yüklenmez veya aranmaz."</string>
-    <string name="iptv_settings_number_of_channels">"Kanal sayısı"</string>
     <string name="iptv_settings_lock_playlist_logins">"Oynatma listesi giriş bilgilerini kilitle"</string>
     <string name="iptv_settings_lock_playlist_logins_description">"Oynatma listelerini, rehberleri ve ağ klasörünü düzenlemek ve yedek almak için PIN gerekir. Şifreler nokta olarak gösterilir."</string>
     <string name="iptv_settings_enter_pin_for_logins">"Giriş bilgilerini görmek için PIN\'inizi girin"</string>
@@ -734,7 +729,6 @@
     <string name="iptv_group_duplicate_channels_hint">Her kanal için tek satır. Seçili kanalın diğer yayınları kontrol edilir ve yedeklerde tutulur.</string>
     <string name="iptv_dvr_status_title">Reklamlar</string>
     <string name="iptv_dvr_status_waiting">Reklam kontrolü bekleniyor</string>
-    <string name="iptv_dvr_status_checking">Reklamlar aranıyor…</string>
     <string name="iptv_dvr_status_checking_percent">Reklamlar aranıyor… %%%1$d</string>
     <string name="iptv_dvr_status_logo">Kanal logosu tanınıyor… %1$d:%2$02d</string>
     <string name="iptv_dvr_status_logo_paused">Logo tanıma duraklatıldı</string>

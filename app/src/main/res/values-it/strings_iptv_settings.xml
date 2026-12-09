@@ -6,7 +6,6 @@
     <string name="iptv_settings_setup">"Configurazione"</string>
     <string name="iptv_settings_how_the_guide_looks_and_behaves_while_you">"Aspetto e comportamento della guida mentre navighi"</string>
     <string name="iptv_settings_guide">"Guida"</string>
-    <string name="iptv_settings_picture_sound_pausing_and_recording">"Immagine, audio, pausa e registrazione"</string>
     <string name="iptv_settings_playback">"Riproduzione"</string>
     <string name="iptv_settings_on_demand">"On Demand"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">"Film e serie del tuo provider"</string>
@@ -383,8 +382,6 @@
     <string name="iptv_settings_row_order">"Ordine della riga"</string>
     <string name="iptv_settings_your_order_channel_number_or_the_shows_ending">"Il tuo ordine, il numero del canale, o prima i programmi che finiscono prima"</string>
     <string name="iptv_settings_ending_soonest">"Finiscono prima"</string>
-    <string name="iptv_settings_how_many_channels_the_row_shows">"Quanti canali mostra la riga"</string>
-    <string name="iptv_settings_all">"Tutti"</string>
     <string name="iptv_settings_hide_channels_with_no_listings">"Nascondi i canali senza programmi"</string>
     <string name="iptv_settings_leaves_out_channels_showing_only_programming_or_no">"Esclude i canali che mostrano solo \"Programmazione\" o nessuna informazione"</string>
     <string name="iptv_settings_ok_opens_the_guide">"OK apre la guida"</string>
@@ -448,7 +445,6 @@
     <string name="iptv_settings_stop_recording">"Ferma la registrazione"</string>
     <string name="iptv_settings_delete_old_recordings">"Eliminare le registrazioni vecchie?"</string>
     <string name="iptv_settings_when_space_runs_low_the_oldest_recordings_on">"Quando lo spazio si esaurisce, le registrazioni più vecchie su quell’unità verranno eliminate per fare spazio a quelle nuove."</string>
-    <string name="iptv_settings_1_s_can_t_be_used">"%1$s · Non utilizzabile"</string>
     <string name="iptv_settings_1_s_can_t_be_used_2">"%1$s non utilizzabile"</string>
     <string name="iptv_settings_drive_not_listed">"L’unità non compare?"</string>
     <string name="iptv_settings_help">"Aiuto"</string>
@@ -710,7 +706,6 @@
     <string name="iptv_settings_hide_stray_entries_desc">"Esclude strani avanzi che alcuni provider mettono nelle playlist, come un episodio da solo in un gruppo tutto suo. I canali veri non vengono mai nascosti"</string>
     <string name="iptv_settings_hide_non_english_titles">"Nascondi titoli non in inglese"</string>
     <string name="iptv_settings_hide_non_english_titles_sub">"Esclude film e serie girati in un\'altra lingua (verificato con TMDB e con i gruppi e le etichette di lingua del tuo provider). I titoli nascosti non vengono mai caricati né cercati."</string>
-    <string name="iptv_settings_number_of_channels">"Numero di canali"</string>
     <string name="iptv_settings_lock_playlist_logins">"Blocca credenziali delle playlist"</string>
     <string name="iptv_settings_lock_playlist_logins_description">"Per modificare playlist, guide e cartella di rete e per creare backup serve il PIN. Le password appaiono come puntini."</string>
     <string name="iptv_settings_enter_pin_for_logins">"Inserisci il PIN per vedere le credenziali delle playlist"</string>
@@ -734,7 +729,6 @@
     <string name="iptv_group_duplicate_channels_hint">Una riga per canale. Gli altri flussi del canale evidenziato vengono controllati e tenuti nelle riserve.</string>
     <string name="iptv_dvr_status_title">Pubblicità</string>
     <string name="iptv_dvr_status_waiting">In attesa di cercare la pubblicità</string>
-    <string name="iptv_dvr_status_checking">Ricerca della pubblicità…</string>
     <string name="iptv_dvr_status_checking_percent">Ricerca della pubblicità… %1$d%%</string>
     <string name="iptv_dvr_status_logo">Riconoscimento del logo del canale… %1$d:%2$02d</string>
     <string name="iptv_dvr_status_logo_paused">Riconoscimento del logo in pausa</string>

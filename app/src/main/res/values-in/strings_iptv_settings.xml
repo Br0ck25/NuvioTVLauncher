@@ -6,7 +6,6 @@
     <string name="iptv_settings_setup">"Penyiapan"</string>
     <string name="iptv_settings_how_the_guide_looks_and_behaves_while_you">"Tampilan dan perilaku panduan saat Anda menjelajah"</string>
     <string name="iptv_settings_guide">"Panduan"</string>
-    <string name="iptv_settings_picture_sound_pausing_and_recording">"Gambar, suara, jeda, dan rekaman"</string>
     <string name="iptv_settings_playback">"Pemutaran"</string>
     <string name="iptv_settings_on_demand">"On Demand"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">"Film dan acara dari penyedia Anda"</string>
@@ -383,8 +382,6 @@
     <string name="iptv_settings_row_order">"Urutan Baris"</string>
     <string name="iptv_settings_your_order_channel_number_or_the_shows_ending">"Urutan Anda, nomor saluran, atau acara yang paling cepat berakhir dulu"</string>
     <string name="iptv_settings_ending_soonest">"Paling cepat berakhir"</string>
-    <string name="iptv_settings_how_many_channels_the_row_shows">"Berapa banyak saluran yang ditampilkan baris"</string>
-    <string name="iptv_settings_all">"Semua"</string>
     <string name="iptv_settings_hide_channels_with_no_listings">"Sembunyikan Saluran Tanpa Jadwal"</string>
     <string name="iptv_settings_leaves_out_channels_showing_only_programming_or_no">"Tidak menyertakan saluran yang hanya menampilkan \"Programming\" atau tanpa informasi"</string>
     <string name="iptv_settings_ok_opens_the_guide">"OK Membuka Panduan"</string>
@@ -448,7 +445,6 @@
     <string name="iptv_settings_stop_recording">"Hentikan Rekaman"</string>
     <string name="iptv_settings_delete_old_recordings">"Hapus Rekaman Lama?"</string>
     <string name="iptv_settings_when_space_runs_low_the_oldest_recordings_on">"Saat ruang hampir habis, rekaman terlama di penyimpanan itu akan dihapus untuk memberi ruang bagi yang baru."</string>
-    <string name="iptv_settings_1_s_can_t_be_used">"%1$s · Tidak Bisa Dipakai"</string>
     <string name="iptv_settings_1_s_can_t_be_used_2">"%1$s Tidak Bisa Dipakai"</string>
     <string name="iptv_settings_drive_not_listed">"Penyimpanan Tidak Tercantum?"</string>
     <string name="iptv_settings_help">"Bantuan"</string>
@@ -710,7 +706,6 @@
     <string name="iptv_settings_hide_stray_entries_desc">"Tidak menyertakan sisa-sisa aneh yang ditambahkan sebagian penyedia ke playlist, seperti satu episode di grupnya sendiri. Saluran asli tidak pernah disembunyikan"</string>
     <string name="iptv_settings_hide_non_english_titles">"Sembunyikan judul non-Inggris"</string>
     <string name="iptv_settings_hide_non_english_titles_sub">"Menyembunyikan film dan serial yang dibuat dalam bahasa lain (dicek dengan TMDB serta grup dan label bahasa dari penyedia Anda). Judul yang disembunyikan tidak pernah dimuat atau dicari."</string>
-    <string name="iptv_settings_number_of_channels">"Jumlah saluran"</string>
     <string name="iptv_settings_lock_playlist_logins">"Kunci Info Login Playlist"</string>
     <string name="iptv_settings_lock_playlist_logins_description">"Mengedit playlist, panduan, dan folder jaringan, serta membuat cadangan, memerlukan PIN. Kata sandi ditampilkan sebagai titik."</string>
     <string name="iptv_settings_enter_pin_for_logins">"Masukkan PIN untuk melihat info login playlist"</string>
@@ -734,7 +729,6 @@
     <string name="iptv_group_duplicate_channels_hint">Satu baris per stasiun. Siaran lain dari stasiun yang disorot diperiksa dan disimpan di cadangan.</string>
     <string name="iptv_dvr_status_title">Iklan</string>
     <string name="iptv_dvr_status_waiting">Menunggu pemeriksaan iklan</string>
-    <string name="iptv_dvr_status_checking">Memeriksa iklan…</string>
     <string name="iptv_dvr_status_checking_percent">Memeriksa iklan… %1$d%%</string>
     <string name="iptv_dvr_status_logo">Mengenali logo saluran… %1$d:%2$02d</string>
     <string name="iptv_dvr_status_logo_paused">Pengenalan logo dijeda</string>

@@ -147,7 +147,6 @@
   <string name="cw_percent_watched">%1$d%% προβλήθηκε</string>
   <string name="cw_hours_min_left">%1$d ώρ. %2$d λεπ. απομένουν</string>
   <string name="cw_min_left">%1$d λεπ. απομένουν</string>
-  <string name="cw_almost_done">Σχεδόν τελείωσε</string>
   <string name="cw_airs_date">Πρεμιέρα %1$s</string>
   <string name="cw_airs_today">Πρεμιέρα σήμερα</string>
   <string name="cw_airs_tomorrow">Πρεμιέρα αύριο</string>
@@ -177,14 +176,12 @@
   <string name="hero_director">Σκηνοθέτης: %1$s</string>
   <string name="hero_writer">Σεναριογράφος: %1$s</string>
   <string name="hero_play">Αναπαραγωγή</string>
-  <string name="hero_play_episode">Αναπαραγωγή S%1$d E%2$d</string>
   <string name="hero_add_to_library">Προσθήκη στη βιβλιοθήκη</string>
   <string name="hero_remove_from_library">Αφαίρεση από τη βιβλιοθήκη</string>
   <string name="hero_mark_watched">Επισήμανση ως προβληθέν</string>
   <string name="hero_mark_unwatched">Επισήμανση ως μη προβληθέν</string>
   <string name="hero_play_trailer">Αναπαραγωγή τρέιλερ</string>
   <string name="hero_press_back_trailer">Πατήστε πίσω για έξοδο από το τρέιλερ</string>
-  <string name="cd_rating">Βαθμολογία</string>
   <!-- EpisodesSection -->
   <string name="episodes_season">Σεζόν %1$d</string>
   <string name="episodes_specials">Ειδικά</string>
@@ -246,10 +243,8 @@
   <string name="detail_section_production">Παραγωγή</string>
   <string name="detail_comments_empty">Δεν υπάρχουν ακόμα κριτικές από το Trakt.</string>
   <string name="detail_comments_error">Δεν ήταν δυνατή η φόρτωση κριτικών από το Trakt αυτή τη στιγμή.</string>
-  <string name="detail_trailer_loading">Φόρτωση τρέιλερ...</string>
   <string name="detail_trailer_error">Δεν ήταν δυνατή η φόρτωση τρέιλερ αυτή τη στιγμή.</string>
   <string name="detail_comments_spoiler_hidden">Κριτική με σπόιλερ. Πατήστε OK για αποκάλυψη.</string>
-  <string name="detail_comments_reveal_spoiler">Αποκάλυψη σπόιλερ</string>
   <string name="detail_comments_reveal_spoiler_hint">Πατήστε OK για αποκάλυψη σπόιλερ.</string>
   <string name="detail_comments_back_hint">Πατήστε πίσω για κλείσιμο</string>
   <string name="detail_comments_badge_review">Κριτική</string>
@@ -398,7 +393,6 @@
   <string name="update_channel_beta_description">Πρώιμες ενημερώσεις που μπορεί να περιέχουν σφάλματα, να χαλάνε λειτουργίες ή να συμπεριφέρονται απροσδόκητα.</string>
   <string name="about_privacy_policy">Πολιτική απορρήτου</string>
   <string name="about_privacy_policy_subtitle">Δείτε την πολιτική απορρήτου μας</string>
-  <string name="about_supporters_contributors">Υποστηρικτές &amp; Συνεισφέροντες</string>
   <string name="about_supporters_contributors_subtitle">Αναγνώριση και συντελεστές έργου</string>
   <string name="about_licenses_attributions">Άδειες &amp; αναγνώριση</string>
   <string name="about_licenses_attributions_subtitle">Πηγές δεδομένων, ευχαριστίες και άδειες Android</string>
@@ -433,13 +427,8 @@
   <string name="settings_account">Λογαριασμός</string>
   <string name="settings_profiles">Προφίλ</string>
   <string name="settings_layout">Διάταξη</string>
-  <string name="settings_plugins">Πρόσθετα</string>
-  <string name="settings_plugins_subtitle">Αποθετήρια και πάροχοι</string>
   <string name="settings_integration">Ενσωματώσεις</string>
   <string name="settings_playback">Αναπαραγωγή</string>
-  <string name="settings_trakt_subtitle">Άνοιγμα οθόνης σύνδεσης Trakt</string>
-  <string name="settings_network">Ταχύτητα δικτύου</string>
-  <string name="settings_network_subtitle">Διαγνωστικά καθυστέρησης και λήψης</string>
   <string name="settings_advanced">Για προχωρημένους</string>
   <string name="settings_advanced_subtitle">Εκτέλεση διαγνωστικών ταχύτητας δικτύου</string>
   <string name="experience_mode_essential">Βασική</string>
@@ -528,8 +517,6 @@
   <string name="advanced_nuvio_focus_scroll_subtitle">Χρήση του προσαρμοσμένου καθολικού animation και positioning κύλισης εστίασης του Nuvio.</string>
   <string name="advanced_rgb565">Αποκωδικοποίηση εικόνων RGB565</string>
   <string name="advanced_rgb565_subtitle">Χρήση 16-bit χρώματος με χαμηλότερη κατανάλωση μνήμης για κατάλληλες αδιαφανείς εικόνες. Η αλλαγή επανεκκινεί την εφαρμογή.</string>
-  <string name="advanced_memory_only_vertical_scroll">Κάθετη κύλιση μόνο από μνήμη</string>
-  <string name="advanced_memory_only_vertical_scroll_subtitle">Παράλειψη αιτημάτων εικόνων από δίσκο και δίκτυο κατά την κάθετη κύλιση των σειρών αρχικής.</string>
   <string name="advanced_compose_highlighter">Επισήμανση Compose</string>
   <string name="advanced_compose_highlighter_subtitle">Αναβόσβημα περιγραμμάτων γύρω από στοιχεία UI που επανασυντίθενται για αποσφαλμάτωση απόδοσης.</string>
   <string name="advanced_clear_cw_cache">Καθαρισμός προσωρινής μνήμης Συνέχεια παρακολούθησης</string>
@@ -537,11 +524,8 @@
   <string name="advanced_clear_cw_cache_done">Η προσωρινή μνήμη καθαρίστηκε</string>
   <string name="advanced_remember_last_profile">Απομνημόνευση τελευταίου προφίλ</string>
   <string name="advanced_remember_last_profile_subtitle">Απομνημόνευση του τελευταίου επιλεγμένου προφίλ κατά την εκκίνηση</string>
-  <string name="advanced_confirm_exit">Πλήρης έξοδος κατά το κλείσιμο</string>
-  <string name="advanced_confirm_exit_subtitle">Πλήρης τερματισμός της εφαρμογής και απελευθέρωση μνήμης κατά την έξοδο. Απαιτείται διπλό πάτημα του πλήκτρου πίσω για επιβεβαίωση.</string>
   <string name="confirm_exit_toast">Πατήστε ξανά πίσω για έξοδο</string>
   <string name="settings_debug">Αποσφαλμάτωση</string>
-  <string name="settings_plugins_section_subtitle">Διαχείριση αποθετηρίων, παρόχων και καταστάσεων πρόσθετων</string>
   <string name="settings_account_section_subtitle">Κατάσταση λογαριασμού και συγχρονισμού</string>
   <string name="account_stat_addons">πρόσθετα</string>
   <string name="account_stat_plugins">πρόσθετα</string>
@@ -566,14 +550,6 @@
   <string name="action_back">Πίσω</string>
   <string name="action_close">Κλείσιμο</string>
   <!-- SupportersContributorsScreen -->
-  <string name="supporters_contributors_title">Υποστηρικτές &amp; Συνεισφέροντες</string>
-  <string name="supporters_contributors_subtitle">Οι άνθρωποι που υποστηρίζουν το Nuvio και οι συνεισφέροντες που το χτίζουν σε TV και κινητά.</string>
-  <string name="supporters_contributors_supporters_copy">Οι υποστηρικτές και δωρητές βοηθούν να συνεχίζεται το έργο, χρηματοδοτούν την υποδομή και ανοίγουν χώρο για φιλόδοξα χαρακτηριστικά.</string>
-  <string name="supporters_contributors_donate_copy">Το Nuvio θα παραμείνει δωρεάν και ανοιχτού κώδικα. Αν θέλετε να υποστηρίξετε το έργο, μπορείτε να βοηθήσετε στην κάλυψη του χρόνου και της υποδομής πίσω από αυτό.</string>
-  <string name="supporters_contributors_donate_button">Δωρεά στο Nuvio</string>
-  <string name="supporters_contributors_qr_title">Σάρωση για δωρεά</string>
-  <string name="supporters_contributors_qr_subtitle">Ανοίξτε τον σύνδεσμο στο κινητό σας για να υποστηρίξετε το Nuvio.</string>
-  <string name="supporters_contributors_qr_hint">Στρέψτε την κάμερα στο QR code ή χρησιμοποιήστε το κουμπί παρακάτω.</string>
   <string name="supporters_contributors_back_button">Επιστροφή σε λεπτομέρειες</string>
   <string name="supporters_tab">Υποστηρικτές</string>
   <string name="sponsors_tab">Χορηγοί</string>
@@ -581,7 +557,6 @@
   <string name="supporters_loading">Φόρτωση υποστηρικτών…</string>
   <string name="supporters_empty">Δεν βρέθηκαν ακόμα υποστηρικτές.</string>
   <string name="supporters_error_title">Δεν ήταν δυνατή η φόρτωση υποστηρικτών</string>
-  <string name="supporters_no_message">Δεν έχει κοινοποιηθεί μήνυμα.</string>
   <string name="supporters_open_donations">Άνοιγμα σελίδας δωρεών</string>
   <string name="sponsors_loading">Φόρτωση χορηγών…</string>
   <string name="sponsors_empty">Δεν βρέθηκαν ακόμα χορηγοί.</string>
@@ -592,7 +567,6 @@
   <string name="contributors_loading">Φόρτωση συνεισφερόντων από GitHub…</string>
   <string name="contributors_empty">Δεν βρέθηκαν ακόμα συνεισφέροντες.</string>
   <string name="contributors_error_title">Δεν ήταν δυνατή η φόρτωση συνεισφερόντων</string>
-  <string name="contributors_total_contributions">%1$d συνολικές συνεισφορές</string>
   <string name="contributors_open_github">Άνοιγμα προφίλ GitHub</string>
   <string name="contributors_show_kofi_qr">Εμφάνιση QR Ko-fi</string>
   <string name="contributors_hide_kofi_qr">Απόκρυψη QR Ko-fi</string>
@@ -707,7 +681,6 @@
   <string name="playback_true_black_letterbox_sub">Αφήστε τις μπάρες γύρω από την εικόνα άβαφες ώστε το HDR να παραμένει πραγματικά μαύρο. Κρατήστε το ανενεργό αν εμφανίζεται φωτεινή γραμμή στις μπάρες.</string>
   <string name="playback_exo_chapters_title">Εμφάνιση κεφαλαίων</string>
   <string name="playback_exo_chapters_sub">Ανάγνωση των κεφαλαίων των αρχείων MKV για σήμανσή τους στη γραμμή προόδου και μετάβαση μεταξύ τους.</string>
-  <string name="audio_trailer_section">Τρέιλερ</string>
   <string name="audio_autoplay_trailers">Αυτόματη αναπαραγωγή τρέιλερ</string>
   <string name="audio_autoplay_trailers_sub">Αυτόματη αναπαραγωγή τρέιλερ στην οθόνη λεπτομερειών μετά από περίοδο αδράνειας</string>
   <string name="audio_trailer_delay">Καθυστέρηση τρέιλερ</string>
@@ -763,7 +736,6 @@
   <string name="audio_decoder_prefer_app_desc">Χρήση αποκωδικοποιητών FFmpeg όταν είναι διαθέσιμοι. Καλύτερη υποστήριξη φορμά αλλά υψηλότερη χρήση CPU.</string>
   <string name="audio_decoder_controls">Ελέγχει αν χρησιμοποιούνται αποκωδικοποιητές υλικού ή λογισμικού (FFmpeg) για ήχο και βίντεο</string>
   <!-- PlaybackSubtitleSettings -->
-  <string name="sub_section">Υπότιτλοι</string>
   <string name="sub_not_set">Δεν ορίστηκε</string>
   <string name="sub_forced_lang">Εξαναγκασμένος</string>
   <string name="sub_preferred_lang">Προτιμώμενη γλώσσα</string>
@@ -772,7 +744,6 @@
   <string name="sub_use_forced_subtitles_desc">Προτίμηση εξαναγκασμένων υποτίτλων όταν ο ήχος ταιριάζει με τη γλώσσα υποτίτλων· αν δεν είναι διαθέσιμοι, μην επιλέξετε τίποτα</string>
   <string name="sub_show_only_preferred_languages">Εμφάνιση μόνο προτιμώμενων γλωσσών</string>
   <string name="sub_show_only_preferred_languages_desc">Απόκρυψη όλων των άλλων γλωσσών υποτίτλων από τη λίστα επιλογής</string>
-  <string name="sub_organization">Οργάνωση υποτίτλων</string>
   <string name="sub_size">Μέγεθος</string>
   <string name="sub_vertical_offset">Κάθετη μετατόπιση</string>
   <string name="sub_bold">Έντονα</string>
@@ -791,7 +762,6 @@
   <string name="sub_advanced_section">Προχωρημένη απόδοση υποτίτλων</string>
   <string name="sub_libass">Χρήση libass για υποτίτλους ASS/SSA</string>
   <string name="sub_libass_sub">Προχωρημένη απόδοση ASS/SSA (στυλ, τοποθέτηση, κινούμενα σχέδια)</string>
-  <string name="sub_libass_mode">Λειτουργία απόδοσης Libass</string>
   <string name="sub_libass_render_scale">Ανάλυση απόδοσης υποτίτλων</string>
   <string name="sub_libass_render_scale_sub">Η χαμηλότερη ανάλυση βελτιώνει την απόδοση σε βαριά στοιχειοθεσία με κόστος την ευκρίνεια</string>
   <string name="sub_libass_render_mode">Λειτουργία απόδοσης ASS</string>
@@ -801,12 +771,6 @@
   <string name="sub_libass_render_mode_video_effect_sub">Σχεδιάζει τους υποτίτλους απευθείας σε κάθε καρέ του βίντεο. Ακριβής χρονισμός ως το καρέ σε κάθε υλικό. Το περιεχόμενο HDR μετατρέπεται σε SDR με χαρτογράφηση τόνων.</string>
   <string name="sub_libass_render_mode_overlay">Επικάλυψη</string>
   <string name="sub_libass_render_mode_overlay_sub">Αποδίδει τους υποτίτλους σε ξεχωριστό επίπεδο επιφάνειας. Διατηρεί την έξοδο HDR. Ο χρονισμός των υποτίτλων μπορεί να μην είναι απόλυτα ακριβής σε ορισμένες συσκευές.</string>
-  <string name="sub_org_none">Κανένα (προεπιλεγμένη σειρά)</string>
-  <string name="sub_org_by_lang">Ανά γλώσσα</string>
-  <string name="sub_org_by_addon">Ανά πρόσθετο</string>
-  <string name="sub_org_none_desc">Εμφάνιση υποτίτλων με την προεπιλεγμένη σειρά αποτελεσμάτων πρόσθετου.</string>
-  <string name="sub_org_by_lang_desc">Ομαδοποίηση υποτίτλων ανά γλώσσα.</string>
-  <string name="sub_org_by_addon_desc">Ομαδοποίηση υποτίτλων ανά πηγή πρόσθετου.</string>
   <string name="sub_strip_sdh">Αφαίρεση υποτίτλων SDH</string>
   <string name="sub_strip_sdh_desc">Απόκρυψη περιγραφών ήχου και ετικετών ομιλητών από τους υποτίτλους κειμένου</string>
   <!-- PlaybackAutoPlaySettings -->
@@ -842,7 +806,6 @@
   <string name="autoplay_threshold_pct_title">Ποσοστό κατωφλίου</string>
   <string name="autoplay_threshold_pct_sub">Εναλλακτική όταν δεν υπάρχει χρονοσήμανση επιλόγου.</string>
   <string name="autoplay_threshold_min_title">Λεπτά κατωφλίου</string>
-  <string name="autoplay_threshold_min_sub">Εναλλακτική όταν δεν υπάρχει χρονοσήμανση επιλόγου.</string>
   <string name="autoplay_scope_all">Όλες οι πηγές</string>
   <string name="autoplay_scope_addons">Μόνο εγκατεστημένα πρόσθετα</string>
   <string name="autoplay_scope_plugins">Μόνο ενεργοποιημένα πρόσθετα</string>
@@ -882,8 +845,6 @@
   <string name="layout_section_home_desc">Επιλογή δομής και πηγής ηρωικής ενότητας.</string>
   <string name="layout_landscape_posters">Οριζόντιες αφίσες</string>
   <string name="layout_landscape_posters_sub">Εναλλαγή μεταξύ πορτρέτου και οριζόντιων καρτών για τη μοντέρνα προβολή.</string>
-  <string name="layout_preview_row">Εμφάνιση σειράς προεπισκόπησης</string>
-  <string name="layout_preview_row_sub">Εμφάνιση μερικής προεπισκόπησης της σειράς από κάτω στη μοντέρνα διάταξη αρχικής οθόνης.</string>
   <string name="layout_hero_catalogs">Καταλόγοι ηρωικής ενότητας</string>
   <string name="layout_hero_catalogs_sub">Επιλογή ενός ή περισσότερων καταλόγων για περιεχόμενο ηρωικής ενότητας.</string>
   <string name="layout_section_content">Περιεχόμενο αρχικής οθόνης</string>
@@ -1008,8 +969,6 @@
   <string name="layout_preset_balanced">Ισορροπημένο</string>
   <string name="layout_preset_comfort">Άνετο</string>
   <string name="layout_preset_large">Μεγάλο</string>
-  <string name="layout_memory_only_scroll">Κάθετη κύλιση μόνο από μνήμη</string>
-  <string name="layout_memory_only_scroll_sub">Παράλειψη φόρτωσης νέων εικόνων κατά την κάθετη κύλιση.</string>
   <string name="layout_preset_sharp">Έντονο</string>
   <string name="layout_preset_subtle">Διακριτικό</string>
   <string name="layout_preset_classic">Κλασικό</string>
@@ -1105,31 +1064,12 @@
   <string name="mdblist_enable_title">Ενεργοποίηση βαθμολογιών MDBList</string>
   <string name="mdblist_enable_subtitle">Λήψη βαθμολογιών από εξωτερικούς παρόχους στην οθόνη λεπτομερειών μεταδεδομένων</string>
   <string name="mdblist_api_key_title">Κλειδί API</string>
-  <string name="mdblist_api_key_subtitle">Απαιτείται για λήψη βαθμολογιών από το MDBList</string>
   <string name="mdblist_ratings_credentials_subtitle">Χρησιμοποιήστε τον λογαριασμό MDBList που έχετε συνδέσει στην Παρακολούθηση ή εισαγάγετε ξεχωριστό κλειδί API για τις βαθμολογίες.</string>
   <string name="mdblist_ratings_connected_account">Χρήση συνδεδεμένου λογαριασμού</string>
   <string name="mdblist_ratings_key_override_subtitle">Ένα κλειδί API υπερισχύει του συνδεδεμένου λογαριασμού για τις βαθμολογίες. Καθαρίστε το για να χρησιμοποιηθεί ξανά ο συνδεδεμένος λογαριασμός.</string>
-  <string name="mdblist_trakt_title">Trakt</string>
-  <string name="mdblist_trakt_subtitle">Εμφάνιση βαθμολογίας Trakt</string>
-  <string name="mdblist_imdb_title">IMDb</string>
-  <string name="mdblist_imdb_subtitle">Εμφάνιση βαθμολογίας IMDb (και απόκρυψη προεπιλεγμένης γραμμής IMDb όταν υπάρχει)</string>
-  <string name="mdblist_tmdb_title">TMDB</string>
-  <string name="mdblist_tmdb_subtitle">Εμφάνιση βαθμολογίας TMDB</string>
-  <string name="mdblist_letterboxd_title">Letterboxd</string>
-  <string name="mdblist_letterboxd_subtitle">Εμφάνιση βαθμολογίας Letterboxd</string>
-  <string name="mdblist_tomatoes_title">Rotten Tomatoes</string>
-  <string name="mdblist_tomatoes_subtitle">Εμφάνιση βαθμολογίας κριτικών</string>
-  <string name="mdblist_audience_title">Βαθμολογία κοινού</string>
-  <string name="mdblist_mal_title">MyAnimeList</string>
-  <string name="mdblist_mal_subtitle">Εμφάνιση βαθμολογίας MyAnimeList</string>
-  <string name="mdblist_audience_subtitle">Εμφάνιση βαθμολογίας κοινού</string>
-  <string name="mdblist_metacritic_title">Metacritic</string>
-  <string name="mdblist_metacritic_subtitle">Εμφάνιση βαθμολογίας Metacritic</string>
   <string name="mdblist_show_on_hero_title">Χρήση βαθμολογιών στην ηρωική ενότητα</string>
   <string name="mdblist_show_on_hero_subtitle">Εμφάνιση βαθμολογιών MDBList στο καρουζέλ της ηρωικής ενότητας (μοντέρνα και κλασική προβολή/πλέγμα)</string>
-  <string name="mdblist_rating_order_title">Σειρά βαθμολογιών</string>
   <string name="mdblist_dialog_title">Κλειδί API MDBList</string>
-  <string name="mdblist_dialog_subtitle">Εισάγετε το κλειδί API σας για λήψη εξωτερικών βαθμολογιών</string>
   <string name="mdblist_dialog_placeholder">Εισάγετε κλειδί API MDBList</string>
   <string name="mdblist_not_set">Δεν έχει οριστεί</string>
   <string name="mdblist_invalid_api_key">Μη έγκυρο κλειδί API MDBList</string>
@@ -1153,25 +1093,11 @@
   <string name="debrid_section_instant_playback">Προετοιμασία συνδέσμων</string>
   <string name="debrid_section_filters">Φίλτρα &amp; ταξινόμηση</string>
   <string name="debrid_section_formatting">Μορφοποίηση</string>
-  <string name="debrid_provider_title">Πάροχος</string>
-  <string name="debrid_provider_subtitle">Θα προστεθούν επιπλέον πάροχοι αργότερα</string>
-  <string name="debrid_provider_torbox">Torbox</string>
-  <string name="debrid_provider_available">Torbox</string>
-  <string name="debrid_api_key_title">Torbox</string>
-  <string name="debrid_api_key_subtitle">Συνδέστε τον λογαριασμό Torbox σας.</string>
   <string name="debrid_provider_description">Συνδέστε τον λογαριασμό σας %1$s.</string>
   <string name="debrid_provider_device_description">Συνδέστε τον λογαριασμό σας %1$s στο πρόγραμμα περιήγησης.</string>
   <string name="debrid_api_key_dialog_title">Κλειδί API %1$s</string>
   <string name="debrid_api_key_dialog_subtitle">Εισάγετε το κλειδί API %1$s σας.</string>
   <string name="debrid_api_key_dialog_placeholder">Εισάγετε κλειδί API %1$s</string>
-  <string name="debrid_dialog_title">Κλειδί API Torbox</string>
-  <string name="debrid_dialog_subtitle">Εισάγετε το κλειδί API Torbox σας.</string>
-  <string name="debrid_dialog_placeholder">Εισάγετε κλειδί API Torbox</string>
-  <string name="debrid_real_debrid_api_key_title">Διακριτικό API Real-Debrid</string>
-  <string name="debrid_real_debrid_api_key_subtitle">Απαιτείται για τοπική επίλυση συνδέσμων Real-Debrid</string>
-  <string name="debrid_real_debrid_dialog_title">Διακριτικό API Real-Debrid</string>
-  <string name="debrid_real_debrid_dialog_subtitle">Εισάγετε το διακριτικό API Real-Debrid για Direct Debrid</string>
-  <string name="debrid_real_debrid_dialog_placeholder">Εισάγετε διακριτικό API Real-Debrid</string>
   <string name="debrid_not_set">Δεν έχει οριστεί</string>
   <string name="debrid_connected">Συνδεδεμένο</string>
   <string name="debrid_connect_provider">Σύνδεση %1$s</string>
@@ -1180,14 +1106,11 @@
   <string name="debrid_device_auth_connected">Το %1$s είναι συνδεδεμένο σε αυτή τη συσκευή.</string>
   <string name="debrid_device_auth_starting">Εκκίνηση ασφαλούς σύνδεσης…</string>
   <string name="debrid_device_auth_instructions">Σαρώστε το QR και εισάγετε αυτόν τον κωδικό για έγκριση του Nuvio.</string>
-  <string name="debrid_device_auth_code_copied">Ο κωδικός αντιγράφηκε.</string>
   <string name="debrid_device_auth_waiting">Αναμονή για έγκριση…</string>
   <string name="debrid_device_auth_failed">Δεν ήταν δυνατή η εκκίνηση της σύνδεσης.</string>
   <string name="debrid_device_auth_missing_configuration">Αυτή η μέθοδος σύνδεσης δεν έχει ρυθμιστεί σε αυτή την έκδοση.</string>
   <string name="debrid_device_auth_expired">Αυτός ο κωδικός έληξε. Δοκιμάστε ξανά.</string>
   <string name="debrid_key_invalid">Δεν ήταν δυνατή η επικύρωση αυτού του κλειδιού API.</string>
-  <string name="debrid_invalid_torbox_api_key">Δεν ήταν δυνατή η επικύρωση αυτού του κλειδιού API.</string>
-  <string name="debrid_invalid_real_debrid_api_key">Δεν ήταν δυνατή η επικύρωση αυτού του κλειδιού API.</string>
   <string name="debrid_prepare_instant_playback">Προετοιμασία συνδέσμων</string>
   <string name="debrid_prepare_instant_playback_description">Επίλυση των πρώτων πηγών πριν ξεκινήσει η αναπαραγωγή.</string>
   <string name="debrid_prepare_stream_count">Πηγές προς προετοιμασία</string>
@@ -1200,29 +1123,6 @@
   <string name="debrid_stream_max_results_count">%1$d ροές</string>
   <string name="debrid_stream_sort_title">Ταξινόμηση ροών</string>
   <string name="debrid_stream_sort_subtitle">Επιλέξτε πώς ταξινομούνται οι πηγές Direct Debrid.</string>
-  <string name="debrid_stream_sort_default">Προεπιλογή</string>
-  <string name="debrid_stream_sort_quality">Ποιότητα, υψηλότερη πρώτα</string>
-  <string name="debrid_stream_sort_size_desc">Μέγεθος, μεγαλύτερο πρώτα</string>
-  <string name="debrid_stream_sort_size_asc">Μέγεθος, μικρότερο πρώτα</string>
-  <string name="debrid_stream_min_quality_title">Ελάχιστη ποιότητα</string>
-  <string name="debrid_stream_min_quality_subtitle">Απόκρυψη πηγών κάτω από την επιλεγμένη ανάλυση.</string>
-  <string name="debrid_stream_min_quality_any">Οποιαδήποτε ποιότητα</string>
-  <string name="debrid_stream_min_quality_720">720p και άνω</string>
-  <string name="debrid_stream_min_quality_1080">1080p και άνω</string>
-  <string name="debrid_stream_min_quality_2160">Μόνο 4K</string>
-  <string name="debrid_stream_dolby_vision_title">Dolby Vision</string>
-  <string name="debrid_stream_dolby_vision_subtitle">Εμφάνιση, απόκρυψη ή απαίτηση πηγών Dolby Vision.</string>
-  <string name="debrid_stream_hdr_title">HDR</string>
-  <string name="debrid_stream_hdr_subtitle">Εμφάνιση, απόκρυψη ή απαίτηση πηγών HDR.</string>
-  <string name="debrid_stream_feature_any">Οποιαδήποτε</string>
-  <string name="debrid_stream_feature_exclude">Απόκρυψη</string>
-  <string name="debrid_stream_feature_only">Μόνο</string>
-  <string name="debrid_stream_codec_title">Codec</string>
-  <string name="debrid_stream_codec_subtitle">Φιλτράρισμα πηγών κατά codec βίντεο.</string>
-  <string name="debrid_stream_codec_any">Οποιοδήποτε codec</string>
-  <string name="debrid_stream_codec_h264">H.264 / AVC</string>
-  <string name="debrid_stream_codec_hevc">HEVC / H.265</string>
-  <string name="debrid_stream_codec_av1">AV1</string>
   <string name="debrid_formatter_title">Επεξεργαστής web</string>
   <string name="debrid_formatter_subtitle">Ρυθμίστε εμφάνιση πηγών, φίλτρα και ταξινόμηση από άλλη συσκευή.</string>
   <string name="debrid_formatter_configure">Άνοιγμα επεξεργαστή web</string>
@@ -1276,14 +1176,12 @@
   <!-- TraktScreen -->
   <string name="trakt_description">Συγχρονίστε τη λίστα παρακολούθησης, την πρόοδο, τη Συνέχεια παρακολούθησης, τα scrobbles και τις προσωπικές σας λίστες με το Trakt.</string>
   <string name="trakt_connected_as">Συνδεδεμένος ως %1$s</string>
-  <string name="trakt_account_login">Σύνδεση λογαριασμού</string>
   <string name="trakt_awaiting_instruction">Μεταβείτε στο trakt.tv/activate και εισάγετε αυτόν τον κωδικό:</string>
   <string name="trakt_waiting_approval">Αναμονή έγκρισης…</string>
   <string name="qr_login_approved">Η σύνδεση εγκρίθηκε. Ολοκλήρωση σύνδεσης…</string>
   <string name="qr_login_pending">Αναμονή έγκρισης στο κινητό σας…</string>
   <string name="qr_login_expired">Η σύνδεση QR έληξε. Δημιουργήστε νέο κωδικό.</string>
   <string name="qr_login_preparing">Προετοιμασία σύνδεσης QR...</string>
-  <string name="qr_login_device_auth_failed">Αποτυχία ταυτοποίησης συσκευής</string>
   <string name="qr_login_scan_prompt">Σαρώστε το QR και συνδεθείτε από το τηλέφωνό σας</string>
   <string name="qr_login_start_failed">Αποτυχία έναρξης σύνδεσης QR</string>
   <string name="qr_login_signing_in">Γίνεται σύνδεση…</string>
@@ -1291,38 +1189,20 @@
   <string name="qr_login_exchange_failed">Δεν ήταν δυνατή η ολοκλήρωση της σύνδεσης QR</string>
   <string name="trakt_code_expires">Ο κωδικός λήγει σε %1$s</string>
   <string name="trakt_token_refreshes">Το token πρόσβασης Trakt ανανεώνεται σε %1$s</string>
-  <string name="trakt_login_instruction">Πατήστε Σύνδεση για να ξεκινήσει η πιστοποίηση Trakt. Θα εμφανιστεί QR code εδώ.</string>
   <string name="trakt_missing_credentials">Λείπουν TRAKT_CLIENT_ID / TRAKT_CLIENT_SECRET στο local.properties.</string>
   <string name="trakt_watch_progress_title">Πρόοδος παρακολούθησης</string>
   <string name="trakt_watch_progress_subtitle">Επιλέξτε ποια πηγή θα τροφοδοτεί την επανάληψη και τη Συνέχεια παρακολούθησης</string>
   <string name="trakt_watch_progress_dialog_title">Πρόοδος παρακολούθησης</string>
-  <string name="trakt_watch_progress_dialog_subtitle">Επιλέξτε αν η επανάληψη και η Συνέχεια παρακολούθησης θα χρησιμοποιούν Trakt ή Nuvio Sync ενώ το scrobbling Trakt παραμένει ενεργό.</string>
-  <string name="trakt_watch_progress_source_trakt">Trakt</string>
   <string name="trakt_watch_progress_source_nuvio">Nuvio Sync</string>
   <string name="trakt_library_source_title">Πηγή βιβλιοθήκης</string>
   <string name="trakt_library_source_subtitle">Επιλέξτε ποια βιβλιοθήκη θα χρησιμοποιείται για αποθήκευση και προβολή της συλλογής σας</string>
   <string name="trakt_library_source_dialog_title">Πηγή βιβλιοθήκης</string>
-  <string name="trakt_library_source_dialog_subtitle">Επιλέξτε πού θα αποθηκεύονται και θα διαχειρίζονται τα στοιχεία της βιβλιοθήκης σας</string>
-  <string name="trakt_library_source_trakt">Trakt</string>
   <string name="trakt_library_source_nuvio">Βιβλιοθήκη Nuvio</string>
-  <string name="trakt_library_source_trakt_selected">Επιλέχθηκε η βιβλιοθήκη Trakt</string>
-  <string name="trakt_library_source_nuvio_selected">Επιλέχθηκε η βιβλιοθήκη Nuvio</string>
-  <string name="trakt_setting_on">Ενεργό</string>
   <string name="trakt_setting_off">Απενεργοποιημένο</string>
-  <string name="trakt_watch_progress_trakt_selected">Η πηγή προόδου ορίστηκε σε Trakt</string>
-  <string name="trakt_watch_progress_nuvio_selected">Η πηγή προόδου ορίστηκε σε Nuvio Sync</string>
   <string name="trakt_continue_watching_window">Παράθυρο Συνέχεια παρακολούθησης</string>
   <string name="trakt_continue_watching_subtitle">Ιστορικό Trakt που λαμβάνεται υπόψη για Συνέχεια παρακολούθησης</string>
-  <string name="trakt_unaired_next_up">Επόμενα επεισόδια που δεν έχουν προβληθεί</string>
-  <string name="trakt_unaired_next_up_subtitle">Εμφάνιση επεισοδίων πριν την προβολή τους</string>
-  <string name="trakt_unaired_shown">Εμφανίζονται</string>
-  <string name="trakt_unaired_hidden">Απόκρυψη</string>
-  <string name="trakt_unaired_now_shown">Τα επεισόδια που δεν έχουν προβληθεί εμφανίζονται πλέον</string>
-  <string name="trakt_unaired_now_hidden">Τα επεισόδια που δεν έχουν προβληθεί είναι πλέον κρυφά</string>
   <string name="trakt_comments_title">Σχόλια</string>
   <string name="trakt_comments_subtitle">Εμφάνιση κριτικών Trakt στις σελίδες μεταδεδομένων</string>
-  <string name="trakt_comments_dialog_title">Σχόλια</string>
-  <string name="trakt_comments_dialog_subtitle">Επιλέξτε αν οι σελίδες μεταδεδομένων θα εμφανίζουν κριτικές Trakt όταν ο λογαριασμός σας είναι συνδεδεμένος.</string>
   <string name="trakt_comments_now_shown">Οι κριτικές Trakt εμφανίζονται πλέον στις σελίδες μεταδεδομένων</string>
   <string name="trakt_comments_now_hidden">Οι κριτικές Trakt είναι πλέον κρυφές στις σελίδες μεταδεδομένων</string>
   <string name="trakt_more_like_this_source_title">Πηγή Παρόμοια</string>
@@ -1340,15 +1220,8 @@
   <string name="trakt_disconnect">Αποσύνδεση</string>
   <string name="trakt_disconnect_title">Αποσύνδεση Trakt;</string>
   <string name="trakt_disconnect_subtitle">Αυτό θα αποσυνδέσει τον λογαριασμό σας Trakt από το Nuvio.</string>
-  <string name="trakt_login">Σύνδεση</string>
-  <string name="trakt_retry">Δοκιμή ξανά</string>
-  <string name="trakt_back">Πίσω</string>
   <string name="trakt_cw_window_title">Παράθυρο Συνέχεια παρακολούθησης</string>
   <string name="trakt_cw_window_subtitle">Επιλέξτε πόση δραστηριότητα Trakt θα εμφανίζεται στη Συνέχεια παρακολούθησης.</string>
-  <string name="trakt_unaired_dialog_title">Επόμενα επεισόδια που δεν έχουν προβληθεί</string>
-  <string name="trakt_unaired_dialog_subtitle">Επιλέξτε αν η Συνέχεια παρακολούθησης θα περιλαμβάνει επεισόδια πριν την κυκλοφορία τους.</string>
-  <string name="trakt_show_unaired">Εμφάνιση επεισοδίων που δεν έχουν προβληθεί</string>
-  <string name="trakt_hide_unaired">Απόκρυψη επεισοδίων που δεν έχουν προβληθεί</string>
   <string name="trakt_all_history">Όλο το ιστορικό</string>
   <string name="trakt_days_format">%1$d ημέρες</string>
   <!-- Tracking (Trakt / Simkl) -->
@@ -1380,16 +1253,12 @@
   <string name="trakt_name">Trakt</string>
   <string name="simkl_name">Simkl</string>
   <!-- SimklScreen -->
-  <string name="simkl_account_title">Λογαριασμός Simkl</string>
   <string name="simkl_description">Συνδέστε το Simkl για συγχρονισμό λιστών, ιστορικού προβολής, προόδου αναπαραγωγής και scrobbles.</string>
-  <string name="simkl_connect">Σύνδεση με Simkl</string>
-  <string name="simkl_disconnect">Αποσύνδεση από το Simkl</string>
   <string name="simkl_disconnect_title">Αποσύνδεση από το Simkl;</string>
   <string name="simkl_disconnect_subtitle">Αυτό αφαιρεί τον λογαριασμό Simkl και τα αποθηκευμένα δεδομένα Simkl από αυτό το προφίλ.</string>
   <string name="simkl_connected_as">Συνδεδεμένος ως %1$s</string>
   <string name="simkl_user_fallback">Χρήστης Simkl</string>
   <string name="simkl_awaiting_instruction">Ανοίξτε τη σελίδα επαλήθευσης του Simkl και εισάγετε αυτόν τον κωδικό.</string>
-  <string name="simkl_code_expires">Ο κωδικός λήγει σε %1$s</string>
   <string name="simkl_sync_now">Συγχρονισμός τώρα</string>
   <string name="simkl_visit">Επίσκεψη στο Simkl</string>
   <string name="simkl_sync_info_action">Πώς λειτουργεί ο συγχρονισμός</string>
@@ -1407,8 +1276,6 @@
   <string name="simkl_status_disconnected">Αποσυνδέθηκε από το Simkl</string>
   <string name="simkl_status_syncing">Συγχρονισμός με το Simkl…</string>
   <string name="simkl_status_synced">Ο συγχρονισμός Simkl ολοκληρώθηκε</string>
-  <string name="simkl_watch_progress_selected">Το Simkl επιλέχθηκε για τη Συνέχεια παρακολούθησης</string>
-  <string name="simkl_library_source_selected">Το Simkl επιλέχθηκε για τη Βιβλιοθήκη</string>
   <string name="simkl_error_code_expired">Ο κωδικός Simkl έληξε. Ξεκινήστε ξανά.</string>
   <string name="simkl_error_authorization_revoked">Η εξουσιοδότηση Simkl ανακλήθηκε. Συνδεθείτε ξανά.</string>
   <string name="simkl_error_network">Δεν ήταν δυνατή η πρόσβαση στο Simkl. Δοκιμάστε ξανά.</string>
@@ -1462,23 +1329,13 @@
   <string name="profile_manage_title">Διαχείριση προφίλ</string>
   <string name="profile_manage_subtitle">Επιλέξτε προφίλ για επεξεργασία, εναλλαγή ή δημιουργία νέου</string>
   <string name="profile_manage_hint">Επιλέξτε προφίλ για διαχείριση</string>
-  <string name="profile_primary_label">Κύριο</string>
-  <string name="profile_shares_primary">Μοιράζεται το %1$s του κύριου προφίλ</string>
   <string name="profile_edit_label">Επεξεργασία</string>
   <string name="profile_edit_header">Επεξεργασία προφίλ</string>
-  <string name="profile_add">Προσθήκη προφίλ</string>
   <string name="profile_create_title">Δημιουργία προφίλ</string>
-  <string name="profile_edit_title">Επεξεργασία προφίλ %1$s</string>
   <string name="profile_name_placeholder">Όνομα προφίλ</string>
-  <string name="profile_avatar_color">Χρώμα avatar</string>
-  <string name="profile_use_primary_addons">Χρήση πρόσθετων του κύριου προφίλ</string>
-  <string name="profile_use_primary_plugins">Χρήση πρόσθετων του κύριου προφίλ</string>
   <string name="profile_creating">Δημιουργία…</string>
   <string name="profile_create_btn">Δημιουργία</string>
-  <string name="profile_confirm">Επιβεβαίωση</string>
   <string name="profile_delete">Διαγραφή</string>
-  <string name="profile_addons">πρόσθετα</string>
-  <string name="profile_plugins">πρόσθετα</string>
   <string name="profile_choose_avatar">Επιλογή avatar</string>
   <string name="profile_custom_avatar_web_panel_note">Οι URL προσαρμοσμένων avatar μπορούν να ρυθμιστούν από το web panel Nuvio.</string>
   <string name="profile_editor_tab_avatar">Avatar</string>
@@ -1487,7 +1344,6 @@
   <string name="profile_background_member_note">Οι URL προσαρμοσμένων φόντων μπορούν να ρυθμιστούν από το web panel Nuvio.</string>
   <string name="profile_background_normal">Κανονικό</string>
   <string name="profile_background_custom">Προσαρμοσμένο</string>
-  <string name="profile_avatar_none_selected">Δεν επιλέχθηκε avatar</string>
   <string name="profile_avatar_focus_hint">Εστιάστε σε ένα avatar για να δείτε το όνομά του</string>
   <string name="profile_avatar_category_all">Όλα</string>
   <string name="profile_avatar_category_supporter">Υποστηρικτής</string>
@@ -1521,30 +1377,18 @@
   <string name="profile_copy_settings_created_success">Το προφίλ δημιουργήθηκε με ρυθμίσεις από το %1$s.</string>
   <string name="profile_copy_settings_created_error">Το προφίλ δημιουργήθηκε, αλλά δεν ήταν δυνατή η αντιγραφή των ρυθμίσεων. Μπορείτε να δοκιμάσετε ξανά από τις Επιλογές προφίλ.</string>
   <string name="profile_create_error">Δεν ήταν δυνατή η δημιουργία προφίλ. Δοκιμάστε ξανά.</string>
-  <string name="profile_pin_title">Κλείδωμα προφίλ με PIN</string>
-  <string name="profile_pin_enabled_subtitle">Αυτό το προφίλ απαιτεί 4-ψήφιο PIN πριν την εναλλαγή.</string>
-  <string name="profile_pin_disabled_subtitle">Ορίστε 4-ψήφιο PIN για κλείδωμα αυτού του προφίλ.</string>
   <string name="profile_pin_set">Ορισμός PIN</string>
   <string name="profile_pin_change">Αλλαγή PIN</string>
   <string name="profile_pin_remove">Αφαίρεση PIN</string>
-  <string name="profile_pin_set_title">Ορισμός PIN προφίλ</string>
-  <string name="profile_pin_set_subtitle">Εισάγετε 4-ψήφιο PIN και επιβεβαιώστε το.</string>
   <string name="profile_pin_enter">Εισάγετε 4-ψήφιο PIN</string>
-  <string name="profile_pin_confirm">Επιβεβαίωση 4-ψήφιου PIN</string>
-  <string name="profile_pin_mismatch">Τα PIN δεν ταιριάζουν.</string>
-  <string name="profile_pin_save">Αποθήκευση PIN</string>
   <string name="profile_pin_unlock_title">Ξεκλείδωμα %1$s</string>
-  <string name="profile_pin_unlock_subtitle">Εισάγετε το 4-ψήφιο PIN για να συνεχίσετε.</string>
   <string name="profile_pin_verifying">Επαλήθευση…</string>
-  <string name="profile_pin_unlock_action">Ξεκλείδωμα</string>
   <string name="profile_pin_overlay_unlock_heading">Εισάγετε το PIN σας για πρόσβαση στο %1$s.</string>
   <string name="profile_pin_overlay_set_heading">Δημιουργήστε 4-ψήφιο PIN για το %1$s.</string>
   <string name="profile_pin_overlay_confirm_heading">Επιβεβαιώστε το νέο σας PIN.</string>
   <string name="profile_pin_overlay_unlock_support">Χρησιμοποιήστε το τηλεχειριστήριο ή το πληκτρολόγιο για να εισάγετε 4 ψηφία.</string>
-  <string name="profile_pin_overlay_change_verify_kicker">Απαιτείται έλεγχος ασφαλείας.</string>
   <string name="profile_pin_overlay_change_verify_heading">Εισάγετε το τρέχον PIN για αλλαγή PIN του %1$s.</string>
   <string name="profile_pin_overlay_change_verify_support">Εισάγετε το τρέχον 4-ψήφιο PIN πριν ορίσετε νέο.</string>
-  <string name="profile_pin_overlay_remove_verify_kicker">Απαιτείται έλεγχος ασφαλείας.</string>
   <string name="profile_pin_overlay_remove_verify_heading">Εισάγετε το τρέχον PIN για αφαίρεση κλειδώματος του %1$s.</string>
   <string name="profile_pin_overlay_remove_verify_support">Εισάγετε το τρέχον 4-ψήφιο PIN για αφαίρεση του κλειδώματος.</string>
   <string name="profile_pin_overlay_delete_verify_heading">Εισάγετε το τρέχον PIN για διαγραφή του %1$s.</string>
@@ -1574,7 +1418,6 @@
   <string name="addon_error_invalid_scheme">Το URL του πρόσθετου πρέπει να ξεκινά με http ή https</string>
   <string name="addon_installed_section">Εγκατεστημένα</string>
   <string name="addon_empty">Δεν έχετε εγκαταστήσει πρόσθετα. Προσθέστε ένα για να ξεκινήσετε.</string>
-  <string name="addon_remove">Αφαίρεση</string>
   <string name="addon_delete_confirm_title">Διαγραφή πρόσθετου;</string>
   <string name="addon_delete_confirm_message">Είστε σίγουροι ότι θέλετε να το διαγράψετε;</string>
   <string name="addon_delete_no">Όχι</string>
@@ -1626,8 +1469,6 @@
   <string name="debrid_resolution_failed">Δεν ήταν δυνατή η επίλυση αυτής της ροής Debrid.</string>
   <string name="youtube_resolving_stream">Φόρτωση βίντεο YouTube</string>
   <string name="youtube_resolution_failed">Δεν ήταν δυνατή η φόρτωση αυτού του βίντεο YouTube.</string>
-  <string name="stream_type_torrent">Torrent</string>
-  <string name="stream_type_youtube">YouTube</string>
   <string name="p2p_consent_title">Ροή P2P</string>
   <string name="p2p_consent_body">Αυτή η ροή χρησιμοποιεί τεχνολογία peer-to-peer (P2P). Ενεργοποιώντας το P2P, αναγνωρίζετε και αποδέχεστε ότι:\n\n• Η διεύθυνση IP σας θα είναι ορατή σε άλλους ομότιμους κόμβους (peers) στο δίκτυο\n• Είστε αποκλειστικά υπεύθυνοι για το περιεχόμενο που προσπελάζετε\n• Επιβεβαιώνετε ότι έχετε το νομικό δικαίωμα να κάνετε streaming αυτού του περιεχομένου στη δικαιοδοσία σας\n• Το Nuvio δεν φιλοξενεί, δεν διανέμει και δεν ελέγχει κανένα περιεχόμενο P2P\n• Το Nuvio δεν φέρει καμία ευθύνη για νομικές συνέπειες που προκύπτουν από τη χρήση του P2P streaming\n\nΧρησιμοποιείτε αυτή τη λειτουργία αποκλειστικά με δική σας ευθύνη. Το P2P μπορεί να απενεργοποιηθεί οποιαδήποτε στιγμή στις Ρυθμίσεις.</string>
   <string name="p2p_consent_enable">Ενεργοποίηση P2P</string>
@@ -1656,9 +1497,6 @@
   <string name="settings_p2p_clear_cache_playback_active">Σταματήστε την αναπαραγωγή P2P πριν από τον καθαρισμό της προσωρινής μνήμης</string>
   <string name="settings_p2p_clear_cache_done">Καθαρίστηκαν %1$s ανενεργών δεδομένων torrent</string>
   <string name="settings_p2p_clear_cache_failed">Δεν ήταν δυνατός ο καθαρισμός της προσωρινής μνήμης torrent</string>
-  <string name="p2p_download_title">Λήψη μηχανής P2P</string>
-  <string name="p2p_download_subtitle">Αυτή είναι μια εφάπαξ λήψη που απαιτείται για ροή P2P.</string>
-  <string name="stream_type_external">Εξωτερικό</string>
   <string name="stream_player_picker_title">Ποιο πρόγραμμα αναπαραγωγής να χρησιμοποιηθεί;</string>
   <string name="stream_player_internal">Εσωτερικό</string>
   <string name="stream_player_external">Εξωτερικό</string>
@@ -1667,15 +1505,12 @@
   <string name="player_no_external_player">Δεν βρέθηκε εξωτερικό πρόγραμμα αναπαραγωγής</string>
   <string name="player_loading_preparing">Προετοιμασία ροής…</string>
   <string name="player_loading_detecting_format">Ανίχνευση μορφής ροής…</string>
-  <string name="player_loading_subtitles">Ανάκτηση υποτίτλων…</string>
   <string name="player_loading_subtitles_from">Ανάκτηση υποτίτλων από %1$d πρόσθετα…</string>
   <string name="player_loading_subtitles_progress">Ανάκτηση υποτίτλων… (%1$d / %2$d)</string>
   <string name="player_loading_subtitles_addon">Υπότιτλοι: %1$s (%2$d / %3$d)</string>
   <string name="player_loading_building">Δημιουργία προγράμματος αναπαραγωγής…</string>
   <string name="player_loading_starting">Εκκίνηση ροής…</string>
   <string name="player_loading_buffering">Αποθήκευση στην προσωρινή μνήμη…</string>
-  <string name="player_loading_fallback_pcm_audio">Αποτυχία αρχικοποίησης κομματιού ήχου - μετάβαση σε ήχο PCM…</string>
-  <string name="player_loading_fallback_hevc_decoder">Αποτυχία αρχικοποίησης αποκωδικοποιητή - μετάβαση σε αποκωδικοποιητή HEVC…</string>
   <string name="player_engine_switching_title">Αλλαγή μηχανής αναπαραγωγής</string>
   <string name="player_engine_switching_message">Η εκκίνηση απέτυχε. Εναλλαγή σε %1$s…</string>
   <string name="player_engine_switching_manual_message">Εναλλαγή σε %1$s...</string>
@@ -1740,14 +1575,12 @@
   <string name="stream_info_player_engine">Μηχανή αναπαραγωγής</string>
   <!-- StreamSourcesSidePanel -->
   <string name="sources_title">Πηγές</string>
-  <string name="sources_reload">Επαναφόρτωση</string>
   <string name="sources_close">Κλείσιμο</string>
   <string name="sources_playing">Παίζει</string>
   <string name="sources_no_streams">Δεν βρέθηκαν ροές</string>
   <!-- EpisodesSidePanel -->
   <string name="episodes_panel_close">Κλείσιμο</string>
   <string name="episodes_panel_back">Πίσω</string>
-  <string name="episodes_panel_reload">Επαναφόρτωση</string>
   <string name="episodes_panel_no_streams">Δεν βρέθηκαν ροές</string>
   <string name="episodes_panel_no_episodes">Δεν υπάρχουν διαθέσιμα επεισόδια</string>
   <string name="episodes_panel_title">Επεισόδια</string>
@@ -1763,8 +1596,6 @@
   <string name="player_aspect_mode_cinema_zoom">Κινηματογραφικό zoom</string>
   <!-- AudioDialog -->
   <string name="audio_dialog_title">Ήχος</string>
-  <string name="audio_dialog_tab_tracks">Ήχος</string>
-  <string name="audio_dialog_tab_mix">Μίξη</string>
   <string name="audio_delay_label">Καθυστέρηση ήχου</string>
   <string name="audio_delay_range">Εύρος: %1$.2fs έως %2$.2fs</string>
   <string name="audio_mix_label">Ενίσχυση (PCM)</string>
@@ -1788,30 +1619,17 @@
   <string name="audio_downmix_lfe_level_full">100%</string>
   <!-- SubtitleDialog / SubtitleStyleSidePanel -->
   <string name="subtitle_dialog_title">Υπότιτλοι</string>
-  <string name="subtitle_no_builtin">Δεν υπάρχουν ενσωματωμένοι υπότιτλοι</string>
   <string name="subtitle_loading_addon">Φόρτωση υποτίτλων από πρόσθετα…</string>
   <string name="subtitle_no_addon">Δεν υπάρχουν υπότιτλοι από πρόσθετα</string>
   <string name="subtitle_text_color">Χρώμα κειμένου</string>
   <string name="subtitle_outline_color">Χρώμα περιγράμματος</string>
   <string name="subtitle_reset_defaults">Επαναφορά προεπιλογών</string>
-  <string name="subtitle_tab_builtin">Ενσωματωμένοι</string>
-  <string name="subtitle_tab_addons">Πρόσθετα</string>
   <string name="subtitle_tab_languages">Γλώσσες</string>
-  <string name="subtitle_tab_style">Στυλ</string>
   <string name="subtitle_tab_delay">Καθυστέρηση</string>
   <string name="subtitle_none">Κανένας</string>
   <string name="subtitle_built_in">Ενσωματωμένο</string>
-  <string name="subtitle_all">Όλοι</string>
-  <string name="subtitle_section_core">Βασικά</string>
-  <string name="subtitle_section_advanced">Προχωρημένα</string>
-  <string name="subtitle_font_size">Μέγεθος γραμματοσειράς</string>
   <string name="subtitle_bold">Έντονα</string>
-  <string name="subtitle_outline">Περίγραμμα</string>
-  <string name="subtitle_bottom_offset">Μετατόπιση κάτω</string>
-  <string name="subtitle_on">Ενεργό</string>
-  <string name="subtitle_off">Απενεργοποιημένο</string>
   <string name="subtitle_style_title">Στυλ υποτίτλων</string>
-  <string name="subtitle_style_customize">Προσαρμογή</string>
   <string name="subtitle_style_color">Χρώμα</string>
   <string name="subtitle_style_reset">Επαναφορά</string>
   <string name="subtitle_delay_reset">Επαναφορά</string>
@@ -1827,8 +1645,6 @@
   <string name="subtitle_style_defaults">Προεπιλογές</string>
   <string name="subtitle_style_on">Ενεργό</string>
   <string name="subtitle_style_off">Απενεργοποιημένο</string>
-  <string name="panel_failed_load_streams">Αποτυχία φόρτωσης ροών</string>
-  <string name="panel_failed_load_episodes">Αποτυχία φόρτωσης επεισοδίων</string>
   <!-- PauseOverlay -->
   <string name="pause_you_are_watching">Παρακολουθείτε</string>
   <string name="pause_cast_label">Ηθοποιοί</string>
@@ -1869,7 +1685,6 @@
   <string name="display_mode_refresh">Ανανέωση</string>
   <string name="display_mode_resolution">Ανάλυση</string>
   <!-- SearchScreen -->
-  <string name="search_keyboard_hint">Πατήστε Τέλος στο πληκτρολόγιο για αναζήτηση</string>
   <string name="search_placeholder">Αναζήτηση ταινιών &amp; σειρών</string>
   <string name="search_start_title">Ξεκινήστε την αναζήτηση</string>
   <string name="search_start_subtitle">Εισάγετε τουλάχιστον 2 χαρακτήρες</string>
@@ -1882,7 +1697,6 @@
   <string name="search_voice_failed">Η αναγνώριση φωνής απέτυχε. Δοκιμάστε ξανά.</string>
   <string name="search_voice_unavailable">Η φωνητική αναζήτηση δεν είναι διαθέσιμη σε αυτή τη συσκευή.</string>
   <!-- LibraryScreen -->
-  <string name="library_syncing">Συγχρονισμός βιβλιοθήκης Trakt…</string>
   <string name="library_title">Βιβλιοθήκη</string>
   <string name="library_filter_list">Λίστα</string>
   <string name="library_filter_type">Τύπος</string>
@@ -1939,7 +1753,6 @@
   <string name="genre_sporting_event">Αθλητική εκδήλωση</string>
   <string name="genre_superhero">Υπερήρωες</string>
   <string name="genre_suspense">Αγωνία</string>
-  <string name="library_sort_trakt_order">Σειρά Trakt</string>
   <string name="library_sort_added_desc">Προστέθηκε ↓</string>
   <string name="library_sort_added_asc">Προστέθηκε ↑</string>
   <string name="library_sort_released_desc">Κυκλοφόρησε ↓</string>
@@ -1948,7 +1761,6 @@
   <string name="library_sort_title_desc">Τίτλος Ω-Α</string>
   <string name="library_error_sort_failed">Δεν ήταν δυνατή η φόρτωση της σειράς ταξινόμησης. Εμφάνιση σειράς παρόχου.</string>
   <string name="library_manage_lists">Διαχείριση λιστών</string>
-  <string name="library_manage_trakt_lists">Διαχείριση λιστών Trakt</string>
   <string name="library_no_lists">Δεν υπάρχουν ακόμα προσωπικές λίστες.</string>
   <string name="library_list_create">Δημιουργία</string>
   <string name="library_list_edit">Επεξεργασία</string>
@@ -1962,10 +1774,7 @@
   <string name="library_list_privacy">Απόρρητο</string>
   <string name="library_delete_title">Διαγραφή αυτής της λίστας;</string>
   <string name="library_delete_subtitle">Αυτό θα διαγράψει τη λίστα και όλα τα στοιχεία της από το Trakt.</string>
-  <string name="library_delete_confirm">Διαγραφή</string>
   <string name="library_source_local">ΤΟΠΙΚΗ</string>
-  <string name="library_source_nuvio">NUVIO</string>
-  <string name="library_source_trakt">TRAKT</string>
   <string name="library_source_saved">Αποθηκευμένα</string>
   <string name="library_source_cloud">Cloud</string>
   <string name="library_watchlist">Λίστα παρακολούθησης</string>
@@ -1978,18 +1787,13 @@
   <string name="library_type_all">Όλα</string>
   <string name="library_empty_trakt_not_auth_title">Το Trakt δεν είναι συνδεδεμένο</string>
   <string name="library_empty_trakt_not_auth_subtitle">Συνδέστε τον λογαριασμό Trakt στις Ρυθμίσεις για να δείτε τη βιβλιοθήκη Trakt</string>
-  <string name="cloud_library_connect_action">Σύνδεση λογαριασμού</string>
   <string name="cloud_library_connect_message">Συνδέστε έναν λογαριασμό στις ρυθμίσεις Συνδεδεμένων υπηρεσιών για να περιηγηθείτε σε αναπαραγώγιμα αρχεία από τη βιβλιοθήκη cloud σας.</string>
   <string name="cloud_library_connect_title">Δεν έχει συνδεθεί λογαριασμός cloud</string>
-  <string name="cloud_library_disabled_action">Άνοιγμα Συνδεδεμένων υπηρεσιών</string>
   <string name="cloud_library_disabled_message">Ενεργοποιήστε τη βιβλιοθήκη cloud στις ρυθμίσεις Συνδεδεμένων υπηρεσιών για να περιηγηθείτε σε αρχεία από συνδεδεμένους λογαριασμούς.</string>
   <string name="cloud_library_disabled_title">Η βιβλιοθήκη cloud είναι ανενεργή</string>
   <string name="cloud_library_empty_message">Δεν υπάρχουν αναπαραγώγιμα αρχεία cloud που να ταιριάζουν στα τρέχοντα φίλτρα.</string>
   <string name="cloud_library_empty_title">Δεν υπάρχει ακόμα περιεχόμενο</string>
   <string name="cloud_library_file_picker_title">Επιλέξτε αρχείο για αναπαραγωγή</string>
-  <string name="cloud_library_load_failed">Δεν ήταν δυνατή η φόρτωση της βιβλιοθήκης cloud %1$s</string>
-  <string name="cloud_library_no_files_message">Αυτό το στοιχείο δεν εκθέτει αναπαραγώγιμο αρχείο βίντεο.</string>
-  <string name="cloud_library_no_files_title">Δεν υπάρχουν αναπαραγώγιμα αρχεία</string>
   <string name="cloud_library_no_playable_files">Δεν υπάρχουν αναπαραγώγιμα αρχεία</string>
   <string name="cloud_library_one_playable_file">1 αναπαραγώγιμο αρχείο</string>
   <string name="cloud_library_opening">Άνοιγμα…</string>
@@ -2072,12 +1876,9 @@
   <string name="custom_server_session_clear_failed">Δεν ήταν δυνατή η ασφαλής εκκαθάριση της τρέχουσας συνεδρίας. Ο διακομιστής δεν άλλαξε.</string>
   <string name="custom_server_restart_failed">Ο διακομιστής αποθηκεύτηκε, αλλά η εφαρμογή δεν μπόρεσε να επανεκκινήσει αυτόματα. Επανεκκινήστε την χειροκίνητα.</string>
   <!-- AuthQrSignInScreen -->
-  <string name="auth_qr_title">Σύνδεση με QR</string>
   <string name="auth_qr_finishing">Ολοκλήρωση σύνδεσης…</string>
-  <string name="auth_qr_code_label">Κωδικός: %1$s</string>
   <string name="auth_qr_expires">Λήγει σε %1$s</string>
   <string name="auth_qr_scan_instruction">Σαρώστε QR, εγκρίνετε στον browser και επιστρέψτε εδώ.</string>
-  <string name="auth_qr_code_display">Κωδικός: %1$s</string>
   <string name="auth_qr_manual_instruction">Ή μεταβείτε στο %1$s και εισάγετε τον κωδικό</string>
   <string name="auth_qr_refresh">Ανανέωση QR</string>
   <string name="auth_qr_continue_without_account">Συνέχεια χωρίς λογαριασμό</string>
@@ -2110,7 +1911,6 @@
   <string name="plugin_repositories_section">Αποθετήρια (%1$d)</string>
   <string name="plugin_providers_section">Πάροχοι (%1$d)</string>
   <string name="plugin_title">Αποθετήρια πρόσθετων</string>
-  <string name="plugin_subtitle">Διαχείριση τοπικών ανιχνευτών και παρόχων</string>
   <string name="plugin_enable_plugins_title">Καθολική ενεργοποίηση παρόχων πρόσθετων</string>
   <string name="plugin_enable_plugins_subtitle">Χρήση παρόχων πρόσθετων κατά την αναζήτηση ροών</string>
   <string name="plugin_group_by_repository_title">Ομαδοποίηση παρόχων πρόσθετων ανά αποθετήριο</string>
@@ -2167,7 +1967,6 @@
   <string name="layout_selection_continue">Συνέχεια</string>
   <!-- UpdatePromptDialog -->
   <string name="update_title">Ενημέρωση εφαρμογής</string>
-  <string name="update_downloading">Λήψη ενημέρωσης</string>
   <string name="update_download">Λήψη</string>
   <string name="update_available">Διαθέσιμη ενημέρωση</string>
   <string name="update_downloading_progress">Λήψη %1$d%%</string>
@@ -2210,37 +2009,24 @@
   <!-- PluginScreen -->
   <string name="plugin_and_more">… και %1$d ακόμα</string>
   <string name="plugin_providers_count">%1$d πάροχοι</string>
-  <string name="plugin_enabled">Ενεργό</string>
-  <string name="plugin_disabled">Απενεργοποιημένο</string>
   <string name="plugin_no_repos">Δεν έχουν προστεθεί ακόμα αποθετήρια.\nΠροσθέστε ένα αποθετήριο για να ξεκινήσετε.</string>
   <!-- ProfileSettingsContent -->
-  <string name="profile_edit_title_id">Επεξεργασία προφίλ %1$d</string>
   <!-- PlaybackAudioSettings -->
   <string name="audio_passthrough_info">Το passthrough ήχου (TrueHD, DTS, AC-3 κ.λπ.) είναι αυτόματο. Όταν συνδέεστε σε συμβατό AV receiver ή soundbar μέσω HDMI, ο lossless ήχος αποστέλλεται ως έχει χωρίς αποκωδικοποίηση.</string>
-  <string name="audio_dv_title">DV7 - Εναλλακτική HEVC</string>
   <!-- SidebarNavigation / MainActivity -->
   <string name="nav_home">Αρχική</string>
   <string name="nav_discover">Ανακάλυψη</string>
   <string name="nav_search">Αναζήτηση</string>
   <string name="nav_library">Βιβλιοθήκη</string>
-  <string name="nav_addons">Πρόσθετα</string>
-  <string name="nav_movies">Ταινίες</string>
-  <string name="nav_series">Σειρές</string>
   <string name="nav_settings">Ρυθμίσεις</string>
   <string name="action_select">Επιλογή</string>
   <string name="settings_rounded_ui">Στρογγυλεμένο UI</string>
-  <string name="cd_expand_sidebar">Επέκταση πλευρικής μπάρας</string>
-  <string name="update_checking">Έλεγχος ενημερώσεων…</string>
   <string name="update_waiting_for_stable">Θα λάβετε την επόμενη σταθερή έκδοση όταν γίνει διαθέσιμη</string>
   <string name="update_download_complete">Η λήψη ολοκληρώθηκε. Έτοιμο για εγκατάσταση.</string>
   <string name="update_installed_automatically">Ενημερώθηκε αυτόματα όταν η συσκευή ήταν σε αδράνεια</string>
-  <string name="update_up_to_date">Το σύστημα είναι ενημερωμένο. Τελευταίες αλλαγές:</string>
   <string name="update_close">Κλείσιμο</string>
   <string name="update_open_settings">Άνοιγμα Ρυθμίσεων</string>
   <string name="update_install">Εγκατάσταση</string>
-  <string name="update_ignore">Αγνόηση</string>
-  <string name="watchlist_added">Προστέθηκε στη watchlist</string>
-  <string name="watchlist_removed">Αφαιρέθηκε από τη watchlist</string>
   <!-- Profile PIN errors -->
   <string name="profile_pin_save_error">Δεν ήταν δυνατή η αποθήκευση του PIN. Δοκιμάστε ξανά.</string>
   <string name="profile_pin_locked">Το προφίλ είναι κλειδωμένο. Δοκιμάστε ξανά σε %1$ds.</string>
@@ -2314,7 +2100,6 @@
   <!-- Search errors -->
   <string name="search_error_no_catalogs">Δεν βρέθηκαν κατάλογοι με δυνατότητα αναζήτησης στα εγκατεστημένα πρόσθετα</string>
   <!-- Home errors -->
-  <string name="home_error_no_addons">Δεν υπάρχουν εγκατεστημένα πρόσθετα</string>
   <string name="home_error_no_catalog_addons">Δεν υπάρχουν εγκατεστημένα πρόσθετα καταλόγου</string>
   <!-- Player errors -->
   <string name="player_error_no_stream_url">Δεν δόθηκε URL ροής</string>
@@ -2346,7 +2131,6 @@
   <string name="cd_stream_info">Πληροφορίες ροής</string>
   <string name="cd_more_actions">Περισσότερες ενέργειες</string>
   <string name="cd_close_more_actions">Κλείσιμο περισσότερων ενεργειών</string>
-  <string name="cd_back">Πίσω</string>
   <string name="cd_next_episode_thumbnail">Μικρογραφία επόμενου επεισοδίου</string>
   <string name="cd_current">Τρέχον</string>
   <string name="cd_loading_backdrop">Φόρτωση φόντου</string>
@@ -2375,7 +2159,6 @@
   <string name="cd_imdb">IMDb</string>
   <string name="cd_open_discover">Άνοιγμα Ανακάλυψης</string>
   <string name="cd_voice_search">Φωνητική αναζήτηση</string>
-  <string name="cd_donation_qr">Κωδικός QR δωρεάς</string>
   <string name="cd_contributor_qr">Κωδικός QR υποστήριξης συνεισφερόντων</string>
   <string name="cd_expand">Ανάπτυξη %1$s</string>
   <string name="cd_collapse">Σύμπτυξη %1$s</string>
@@ -2456,7 +2239,6 @@
   <string name="collections_editor_choose_emoji">Επιλογή emoji</string>
   <string name="collections_editor_back">Πίσω</string>
   <string name="collections_editor_edit_collection">Επεξεργασία συλλογής</string>
-  <string name="collections_editor_catalog_count">%1$d κατάλογος(οι)</string>
   <string name="collections_editor_source_count">%1$d πηγή(ές)</string>
   <string name="collections_editor_sources">Πηγές</string>
   <string name="collections_editor_source">Πηγή</string>
@@ -2487,7 +2269,6 @@
   <string name="collections_editor_tmdb_collection_id">ID συλλογής</string>
   <string name="collections_editor_tmdb_company_search">Όνομα εταιρείας παραγωγής, ID ή URL</string>
   <string name="collections_editor_tmdb_display_title">Τίτλος εμφάνισης</string>
-  <string name="collections_editor_tmdb_title_optional">Τίτλος (προαιρετικό)</string>
   <string name="collections_editor_tmdb_search">Αναζήτηση</string>
   <string name="collections_editor_add_source">Προσθήκη πηγής</string>
   <string name="collections_editor_save_source">Αποθήκευση πηγής</string>
@@ -2628,7 +2409,6 @@
   <string name="collections_card_subtitle">Ομαδοποιήστε καταλόγους σε φακέλους στην αρχική οθόνη σας</string>
   <string name="collections_tab_all">Όλα</string>
   <string name="collections_tab_combined">Συνδυασμένα</string>
-  <string name="collection_editor_remove_cd">Αφαίρεση</string>
   <string name="collection_editor_choice_both">Και τα δύο</string>
   <string name="collection_editor_resolved_trakt_list">Επιλυμένη λίστα Trakt</string>
   <string name="collection_editor_trakt_search_placeholder">Αναζήτηση τίτλου, URL Trakt ή ID λίστας</string>
@@ -2711,7 +2491,6 @@
   <string name="player_error_stream_rate_limited">\n\nΠάρα πολλά αιτήματα προς την πηγή ροής. Περιμένετε λίγο και δοκιμάστε ξανά.</string>
   <string name="player_error_stream_unavailable">\n\nΟ διακομιστής ροής δεν είναι διαθέσιμος αυτή τη στιγμή. Δοκιμάστε διαφορετική πηγή.</string>
   <string name="player_error_source_invalid_content">Σφάλμα πηγής: Η πηγή ροής επέστρεψε μη έγκυρο ή μη αναπαραγώγιμο περιεχόμενο. Ο σύνδεσμος μπορεί να έληξε ή ο διακομιστής επέστρεψε σελίδα σφάλματος αντί για βίντεο.\n\nΔοκιμάστε διαφορετική πηγή. [%1$s]</string>
-  <string name="player_error_decoder">Σφάλμα αποκωδικοποιητή</string>
   <string name="player_error_unsupported_format">Αυτή η ροή χρησιμοποιεί μορφή που η συσκευή σας μπορεί να μην υποστηρίζει. Δοκιμάστε διαφορετική πηγή. [%1$s]</string>
   <string name="player_error_initialize_failed">Αποτυχία αρχικοποίησης προγράμματος αναπαραγωγής</string>
   <string name="player_error_mpv_surface_failed">Αποτυχία αρχικοποίησης επιφάνειας libmpv</string>
@@ -2744,7 +2523,6 @@
   <string name="library_synced">Η βιβλιοθήκη συγχρονίστηκε</string>
   <string name="library_error_refresh_failed">Αποτυχία ανανέωσης βιβλιοθήκης</string>
   <string name="library_list_created">Η λίστα δημιουργήθηκε</string>
-  <string name="library_error_invalid_list">Μη έγκυρη λίστα</string>
   <string name="library_list_updated">Η λίστα ενημερώθηκε</string>
   <string name="library_error_save_list_failed">Αποτυχία αποθήκευσης λίστας</string>
   <string name="library_list_deleted">Η λίστα διαγράφηκε</string>
@@ -2753,12 +2531,7 @@
   <string name="library_error_reorder_lists_failed">Αποτυχία αναδιάταξης λιστών</string>
   <string name="library_list_fallback_title">Λίστα</string>
   <!-- Library privacy display labels (mapped from API value, not used as a key) -->
-  <string name="library_privacy_private">Ιδιωτική</string>
-  <string name="library_privacy_link">Σύνδεσμος</string>
-  <string name="library_privacy_friends">Φίλοι</string>
-  <string name="library_privacy_public">Δημόσια</string>
   <!-- Trakt errors -->
-  <string name="trakt_error_auth_required">Απαιτείται ταυτοποίηση Trakt</string>
   <string name="trakt_library_error_request_failed">Αποτυχία αιτήματος Trakt</string>
   <string name="trakt_library_error_create_list_failed">Αποτυχία δημιουργίας λίστας</string>
   <string name="trakt_library_error_update_list_failed">Αποτυχία ενημέρωσης λίστας</string>
@@ -2775,7 +2548,6 @@
   <string name="trakt_library_error_auth_expired">Η ταυτοποίηση Trakt έληξε</string>
   <string name="trakt_library_error_list_not_found">Η λίστα Trakt δεν βρέθηκε</string>
   <string name="trakt_library_error_list_limit_reached">Επιτεύχθηκε το όριο λιστών Trakt. Απαιτείται αναβάθμιση.</string>
-  <string name="trakt_error_insufficient_ids_mark_watched">Ανεπαρκή ID Trakt για σήμανση ως παρακολουθημένο</string>
   <string name="trakt_error_request_failed">Αποτυχία αιτήματος Trakt</string>
   <string name="trakt_error_mark_watched_failed">Αποτυχία σήμανσης ως παρακολουθημένο στο Trakt (%1$d)</string>
   <!-- Detail / poster options errors -->
@@ -2794,13 +2566,10 @@
   <string name="stream_embedded_group">Ενσωματωμένες ροές</string>
   <string name="stream_embedded_fallback_name">Ενσωματωμένη ροή</string>
   <string name="stream_quality_unknown">Άγνωστη</string>
-  <string name="stream_addon_unknown">Άγνωστο</string>
-  <string name="tmdb_unknown_entity">Άγνωστο</string>
   <string name="web_tmdb_company_fallback">Εταιρεία TMDB %1$d</string>
   <string name="web_tmdb_collection_fallback">Συλλογή TMDB %1$d</string>
   <string name="web_error_invalid_request_body">Μη έγκυρο σώμα αιτήματος</string>
   <!-- Subtitle preferred language fallback -->
-  <string name="language_english">Αγγλικά</string>
   <!-- Supporters / contributors / sponsors errors -->
   <string name="supporters_error_load">Δεν ήταν δυνατή η φόρτωση των υποστηρικτών.</string>
   <string name="contributors_error_load">Δεν ήταν δυνατή η φόρτωση των συντελεστών.</string>
@@ -2808,7 +2577,6 @@
   <string name="contributors_error_api_not_configured">Το API συντελεστών δεν είναι ρυθμισμένο.</string>
   <string name="contributors_error_api_http">Σφάλμα API συντελεστών: %1$d</string>
   <string name="supporters_error_api_http">Σφάλμα API δωρητών: %1$d</string>
-  <string name="sponsors_error_api_http">Σφάλμα API χορηγών: %1$d</string>
   <!-- Contributor role badges -->
   <string name="contributor_role_translator">Μεταφραστής</string>
   <string name="contributor_role_maintainer">Συντηρητής</string>
@@ -2822,18 +2590,12 @@
   <!-- Player runtime: stream / external link errors -->
   <string name="torrent_error_start_timeout">Η ροή torrent δεν ξεκίνησε εντός %1$d δευτ.</string>
   <string name="player_torrent_starting_engine">Εκκίνηση μηχανής P2P…</string>
-  <string name="player_torrent_rebuffer_status">%1$s στην προσωρινή μνήμη</string>
   <string name="player_stream_error_invalid_external_url">Μη έγκυρη εξωτερική URL</string>
   <string name="player_stream_error_open_external_link_failed">Δεν ήταν δυνατό το άνοιγμα εξωτερικού συνδέσμου</string>
   <string name="player_stream_error_invalid_url">Μη έγκυρη URL ροής</string>
   <string name="player_stream_error_missing_content_type">Λείπει τύπος περιεχομένου</string>
   <!-- Meta repository: addon detail error fragments -->
   <string name="meta_error_detail_no_metadata_for_id">δεν επέστρεψε μεταδεδομένα για αυτό το id</string>
-  <string name="meta_error_detail_addon_unreachable">δεν ήταν δυνατή η πρόσβαση στον διακομιστή πρόσθετου</string>
-  <string name="meta_error_detail_addon_connection_failed">η σύνδεση με το πρόσθετο απέτυχε</string>
-  <string name="meta_error_detail_addon_timeout">το αίτημα προς το πρόσθετο έληξε</string>
-  <string name="meta_error_detail_addon_cleartext_blocked">το πρόσθετο χρησιμοποιεί μη ασφαλή σύνδεση HTTP που αποκλείεται από το Android</string>
-  <string name="meta_error_detail_addon_request_failed">το αίτημα προς το πρόσθετο απέτυχε</string>
   <!-- Stream repository: addon detail error fragments + fetch -->
   <string name="stream_error_detail_no_streams_for_id">δεν επέστρεψε ροές για αυτό το id</string>
   <string name="stream_error_detail_addon_unreachable">δεν ήταν δυνατή η πρόσβαση στον διακομιστή πρόσθετου</string>
@@ -2915,11 +2677,9 @@
   <string name="settings_stream_size_badges_description">Εμφάνιση σημάτων μεγέθους αρχείου στα αποτελέσματα ροών και στα πάνελ πηγών του προγράμματος αναπαραγωγής.</string>
   <string name="settings_stream_badge_urls_title">URL σημάτων Fusion</string>
   <string name="settings_stream_badge_urls_description">Εισαγάγετε έως %1$d URL JSON σημάτων ροών τύπου Fusion. Κάθε URL μπορεί να ενημερωθεί ή να διαγραφεί ξεχωριστά.</string>
-  <string name="settings_stream_badge_urls_search_description">Διαχείριση των εισηγμένων URL JSON σημάτων ροών τύπου Fusion.</string>
   <string name="settings_fusion_badges_summary">%1$d/%2$d URLs, %3$d ενεργά σήματα Fusion</string>
   <string name="settings_fusion_badges_empty">Δεν έχουν εισαχθεί URL σημάτων Fusion.</string>
   <string name="settings_fusion_badge_url_label">URL JSON σημάτων Fusion</string>
-  <string name="settings_fusion_badge_urls_imported">Εισήχθησαν %1$d/%2$d Fusion URLs</string>
   <string name="settings_fusion_badge_url_active">Ενεργό</string>
   <string name="settings_fusion_badge_url_inactive">Ανενεργό</string>
   <string name="settings_fusion_badge_url_status_summary">%1$s, %2$d ενεργά σήματα, %3$d ομάδες</string>
@@ -2937,7 +2697,6 @@
   <string name="debug_buffer_logs_subtitle">Αποστολή περιοδικών διαγνωστικών buffer του προγράμματος αναπαραγωγής στο logcat (απενεργοποιημένο από προεπιλογή)</string>
   <string name="cloud_library_error_provider_unavailable">Η cloud βιβλιοθήκη δεν είναι διαθέσιμη για %1$s.</string>
   <string name="cloud_library_error_disabled">Η cloud βιβλιοθήκη είναι απενεργοποιημένη.</string>
-  <string name="audio_dv_sub">Χαρτογράφηση Dolby Vision Profile 7 σε standard HEVC για συσκευές χωρίς hardware υποστήριξη DV</string>
   <string name="update_error_check_failed">Ο έλεγχος ενημέρωσης απέτυχε</string>
   <string name="update_error_download_failed">Η λήψη απέτυχε</string>
   <string name="update_error_apk_missing">Το ληφθέν αρχείο λείπει</string>
@@ -3062,7 +2821,6 @@
   <string name="playback_net_nuvio_performance_mode_sub">Ενεργοποίηση εγγενούς εκχωρητή μνήμης εκτός σωρού και βελτιστοποιήσεων μετακίνησης στο βίντεο.</string>
   <string name="dv7_libdovi_mode_3_sub">Μετατρέπει τις ροές Προφίλ 5 (DV5) σε Προφίλ 8.1. Ίδια μετατροπή με αυτή που χρησιμοποιεί η εναλλαγή «Μετατροπή DV5 σε DV8.1».</string>
   <string name="web_debrid_title">Ρυθμίσεις άμεσου Debrid</string>
-  <string name="buffer_unsafe_warning">Προειδοποίηση: Υπερβαίνει το προτεινόμενο ασφαλές όριο (%1$d MB) για τη συσκευή σας %2$s. Ενδέχεται να προκαλέσει κολλήματα της εφαρμογής.</string>
   <string name="web_stream_badge_error_url_scheme">Το URL σημάτων πρέπει να ξεκινά με http:// ή https://.</string>
   <string name="web_debrid_template_fields">Πεδία προτύπου</string>
   <string name="diag_label_first_frame">Πρώτο καρέ</string>
@@ -3092,7 +2850,6 @@
   <string name="diag_value_not_ready">Μη έτοιμο</string>
   <string name="web_stream_badge_error_import_limit">Μπορείτε να εισαγάγετε έως %1$d URL σημάτων.</string>
   <string name="dv7_libdovi_mode_4_sub">Μετατροπή σε στατικό προφίλ 8.4.</string>
-  <string name="advanced_nuvio_performance_mode_subtitle">Ενεργοποιεί εγγενή εκχωρητή υψηλής απόδοσης, μνήμη εκτός σωρού και βελτιστοποιήσεις δικτύου για πιο ομαλή αναπαραγωγή</string>
   <string name="diag_value_decoder_hidden">%1$s (κρυφό)</string>
   <string name="web_debrid_tab_formatter">Διαμορφωτής</string>
   <string name="player_report_issue_sending">Αποστολή αναφοράς αναπαραγωγής...</string>
@@ -3101,14 +2858,12 @@
   <string name="diag_label_conversions">Μετατροπές</string>
   <string name="stream_test_label_parallel16">Παράλληλη σύνδεση (16 συνδέσεις)</string>
   <string name="licenses_attributions_premiumize_title">Premiumize</string>
-  <string name="supporters_contributors_loading_donation_progress">Φόρτωση προόδου χρηματοδότησης...</string>
   <string name="stream_test_btn_measuring_parallel16">Μέτρηση παράλληλης (16 συνδέσεις)...</string>
   <string name="dv7_libdovi_mode_1_sub">Μετατρέπει το RPU ώστε να είναι συμβατό με MEL (Minimum Enhancement Layer).</string>
   <string name="stream_test_btn_measuring_parallel4">Μέτρηση παράλληλης (4 συνδέσεις)...</string>
   <string name="diag_label_source_profile">Προφίλ πηγής</string>
   <string name="web_debrid_per_quality">Ανά ποιότητα</string>
   <string name="advanced_playback_issue_reports">Αναφορές προβλημάτων αναπαραγωγής</string>
-  <string name="buffer_device_ram_info">RAM συσκευής: %s</string>
   <string name="diag_value_on">Ενεργό</string>
   <string name="player_report_issue_sent">Η αναφορά στάλθηκε: %1$s</string>
   <string name="hero_synopsis_dismiss_hint">Πατήστε πίσω για κλείσιμο</string>
@@ -3136,7 +2891,6 @@
   <string name="settings_content_discovery">Περιεχόμενο &amp; Ανακάλυψη</string>
   <string name="web_debrid_max_size_gb">Μέγιστο μέγεθος (GB)</string>
   <string name="stream_test_error_prefix">Σφάλμα: %1$s</string>
-  <string name="supporters_contributors_donation_progress_complete">Καλύφθηκε. Η επιπλέον υποστήριξη διατίθεται πλέον στην ανάπτυξη.</string>
   <string name="web_debrid_status_load_error">Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων Debrid</string>
   <string name="diag_value_conversions_fmt">%1$d από %2$d επιτυχείς</string>
   <string name="web_debrid_tab_rules">Φίλτρα &amp; Ταξινόμηση</string>
@@ -3148,9 +2902,7 @@
   <string name="diag_label_dv_mode_requested">Λειτουργία DV (αιτούμενη)</string>
   <string name="auth_qr_terms_prefix">Με την εγγραφή / σύνδεση, συμφωνώ με τους</string>
   <string name="playback_net_nuvio_performance_mode">Εγγενής μνήμη ExoPlayer</string>
-  <string name="stream_test_btn_start">Έναρξη δοκιμής</string>
   <string name="diag_label_dv_mode_effective">Λειτουργία DV (ενεργή)</string>
-  <string name="buffer_safe_limit_info">Προτεινόμενο ασφαλές όριο: %d MB</string>
   <string name="diag_value_available">Διαθέσιμο</string>
   <string name="settings_stream_addon_logo_description">Εμφάνιση λογότυπου και ονόματος πρόσθετου δίπλα στις πηγές ροών.</string>
   <string name="dv7_libdovi_mode_3_title">Λειτουργία 3 — Προφίλ 5 σε 8.1</string>
@@ -3165,7 +2917,6 @@
   <string name="settings_content_discovery_plugins_subtitle">Διαχείριση αποθετηρίων και παρόχων ροών</string>
   <string name="diag_section_source_hardware">Πηγή &amp; Υλικό</string>
   <string name="stream_test_label_baseline">Τυπική μονή σύνδεση (βάση αναφοράς)</string>
-  <string name="supporters_contributors_donation_progress_title">Διακομιστής &amp; συντήρηση αυτού του μήνα</string>
   <string name="stream_test_label_parallel1">Παράλληλη σύνδεση (1 σύνδεση)</string>
   <string name="unit_size_b">%1$d B</string>
   <string name="diag_label_bridge_reason">Αιτία γέφυρας</string>
@@ -3182,20 +2933,17 @@
   <string name="diag_label_rebuffers">Επαναφορτίσεις buffer</string>
   <string name="player_report_issue">Αναφορά προβλήματος</string>
   <string name="unit_size_gb">%1$s GB</string>
-  <string name="supporters_contributors_donation_progress_remaining">Μετά το 100%, η επιπλέον υποστήριξη διατίθεται στην ανάπτυξη.</string>
   <string name="stream_test_btn_measuring_parallel1">Μέτρηση παράλληλης (1 σύνδεση)...</string>
   <string name="stream_test_btn_running">Εκτελείται...</string>
   <string name="diag_value_none">Καμία</string>
   <string name="diag_label_display">Οθόνη</string>
   <string name="diag_label_auto_decision">Αυτόματη απόφαση</string>
-  <string name="buffer_auto_limit_active">Αυτόματα προσαρμοσμένο ασφαλές όριο: %d MB</string>
   <string name="playback_net_device_memory_info">Μνήμη συσκευής: %1$s | Προτεινόμενο όριο ασφαλείας: %2$d MB</string>
   <string name="diag_label_hdr_format_intended">Μορφή HDR (επιδιωκόμενη)</string>
   <string name="diag_label_when">Πότε</string>
   <string name="diag_value_never_rendered">Δεν αποδόθηκε ποτέ</string>
   <string name="audio_strip_hdr10plus_title">Αφαίρεση μεταδεδομένων HDR10+</string>
   <string name="diag_label_dv7_decoder">Αποκωδικοποιητής DV7</string>
-  <string name="advanced_nuvio_performance_mode">Εγγενής μνήμη ExoPlayer</string>
   <string name="web_debrid_stream_rules">Κανόνες ροών</string>
   <string name="player_report_issue_failed">Δεν ήταν δυνατή η αποστολή αναφοράς</string>
   <string name="web_debrid_min_size_gb">Ελάχιστο μέγεθος (GB)</string>
@@ -3207,7 +2955,6 @@
   <string name="web_debrid_save_settings">Αποθήκευση ρυθμίσεων</string>
   <string name="diag_label_dv_bridge">Γέφυρα DV</string>
   <string name="settings_stream_badge_position_dialog_description">Επιλέξτε πού εμφανίζονται τα σήματα των ροών στις κάρτες ροών.</string>
-  <string name="buffer_safe_status">Ασφαλές: Εντός του προτεινόμενου ορίου για τη συσκευή σας.</string>
   <string name="diag_label_custom_network_cache">Προσαρμοσμένο δίκτυο/προσωρινή μνήμη</string>
   <string name="advanced_section_startup">Εκκίνηση &amp; έξοδος</string>
   <string name="advanced_section_network_tests">Δοκιμές δικτύου</string>
@@ -3235,7 +2982,6 @@
   <string name="diag_label_result">Αποτέλεσμα</string>
   <string name="playback_net_nuvio_performance_mode_not_supported">Αυτή η λειτουργία δεν υποστηρίζεται από τη συσκευή σας.</string>
   <string name="stream_test_server_label">Διακομιστής: %1$s</string>
-  <string name="stream_test_btn_run_again">Εκτέλεση ξανά</string>
   <string name="dv7_libdovi_mode_caption">Λειτουργία μετατροπής (αυτόματα επιλεγμένη, μην την αλλάξετε εκτός αν σας υποδειχθεί). Επιλέξτε μία για να την επιβάλετε· το Κανένα χρησιμοποιεί την αυτόματη. Ενεργή μόνο όταν ο Χειρισμός DV7 είναι «Μετατροπή σε DV8.1».</string>
   <string name="diag_label_host">Κεντρικός υπολογιστής</string>
   <string name="web_stream_badge_imported">Το URL σημάτων εισήχθη.</string>

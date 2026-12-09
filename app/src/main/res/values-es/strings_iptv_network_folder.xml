@@ -2,8 +2,6 @@
 <resources>
     <string name="iptv_storage_network_folder">"Carpeta de red (%1$s)"</string>
     <string name="iptv_settings_network_folder">"Carpeta de red"</string>
-    <string name="iptv_settings_network_folder_set_up">"Carpeta de red (NAS u ordenador)…"</string>
-    <string name="iptv_settings_network_folder_change">"Cambiar carpeta de red…"</string>
     <string name="iptv_settings_network_folder_row_subtitle">"Cada grabación se guarda primero aquí; cada parte terminada se copia a la carpeta de red, se comprueba y luego se borra de este dispositivo."</string>
     <string name="iptv_settings_network_space">"Espacio a usar en este dispositivo"</string>
     <string name="iptv_settings_network_space_subtitle">"La parte más reciente de cada grabación espera aquí hasta copiarse. Si no se puede acceder a la carpeta de red durante un rato, la grabación se detiene limpiamente cuando esto se llena, conservando lo que tiene."</string>

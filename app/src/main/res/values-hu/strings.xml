@@ -147,7 +147,6 @@
     <string name="cw_percent_watched">%1$d%% megtekintve</string>
     <string name="cw_hours_min_left">%1$d óra %2$d perc van hátra</string>
     <string name="cw_min_left">%1$d perc van hátra</string>
-    <string name="cw_almost_done">Mindjárt kész</string>
     <string name="cw_airs_date">Adásba kerül: %1$s</string>
     <string name="cw_airs_today">Ma kerül adásba</string>
     <string name="cw_airs_tomorrow">Holnap kerül adásba</string>
@@ -176,7 +175,6 @@
     <string name="hero_director">Rendező: %1$s</string>
     <string name="hero_writer">Író: %1$s</string>
     <string name="hero_play">Lejátszás</string>
-    <string name="hero_play_episode">Lejátszás S%1$d E%2$d</string>
     <string name="hero_add_to_library">Hozzáadás a könyvtárhoz</string>
     <string name="hero_remove_from_library">Eltávolítás a könyvtárból</string>
     <string name="hero_mark_watched">Megjelölés megtekintettként</string>
@@ -185,7 +183,6 @@
     <string name="hero_press_back_trailer">Nyomd meg a vissza gombot az előzetes bezárásához</string>
     <string name="hero_synopsis_read_more">Bővebben</string>
     <string name="hero_synopsis_dismiss_hint">A bezáráshoz nyomd meg a vissza gombot</string>
-    <string name="cd_rating">Értékelés</string>
 
     <string name="episodes_season">%1$d. évad</string>
     <string name="episodes_specials">Különkiadások</string>
@@ -247,10 +244,8 @@
     <string name="detail_section_production">Gyártás</string>
     <string name="detail_comments_empty">Még nincsenek Trakt-kritikák.</string>
     <string name="detail_comments_error">Jelenleg nem sikerült betölteni a Trakt-kritikákat.</string>
-    <string name="detail_trailer_loading">Előzetes betöltése...</string>
     <string name="detail_trailer_error">Jelenleg nem sikerült betölteni az előzetest.</string>
     <string name="detail_comments_spoiler_hidden">Spoileres kritika. Nyomd meg az OK gombot a felfedéshez.</string>
-    <string name="detail_comments_reveal_spoiler">Spoiler felfedése</string>
     <string name="detail_comments_reveal_spoiler_hint">Nyomd meg az OK gombot a spoiler felfedéséhez.</string>
     <string name="detail_comments_back_hint">Kattints a vissza gombra a bezáráshoz</string>
     <string name="detail_comments_badge_review">Kritika</string>
@@ -430,7 +425,6 @@
     <string name="about_privacy_policy">Adatvédelmi irányelvek</string>
     <string name="about_privacy_policy_subtitle">Adatvédelmi irányelvek megtekintése</string>
     <string name="support_nuvio_name">Nuvio támogatása</string>
-    <string name="about_supporters_contributors">Nuvio támogatása</string>
     <string name="about_supporters_contributors_subtitle">Támogasd a projektet, és nézd meg a közösségi közreműködőket</string>
     <string name="about_licenses_attributions">Licencek és köszönetnyilvánítások</string>
     <string name="about_licenses_attributions_subtitle">Adatforrások, köszönetnyilvánítások és Android licencek</string>
@@ -474,11 +468,8 @@
     <string name="settings_content_discovery_subtitle">Kiegészítők, bővítmények, katalógusok és felfedezési források</string>
     <string name="settings_content_discovery_addons_subtitle">Kiegészítők, katalógussorrend és gyűjtemények kezelése</string>
     <string name="settings_content_discovery_plugins_subtitle">Tárolók és streamszolgáltatók kezelése</string>
-    <string name="settings_plugins">Bővítmények</string>
-    <string name="settings_plugins_subtitle">Tárolók és szolgáltatók</string>
     <string name="settings_integration">Integrációk</string>
     <string name="settings_playback">Lejátszás</string>
-    <string name="settings_trakt_subtitle">Trakt-kapcsolat kezelése</string>
     <string name="settings_tracking_title">Aktivitáskövetés</string>
     <string name="settings_tracking_description">Követési szolgáltatások csatlakoztatása, valamint a Könyvtár és a Nézés folytatása forrásának kiválasztása</string>
     <string name="tracking_accounts_title">Fiókok</string>
@@ -506,8 +497,6 @@
     <string name="tracking_trakt_progress_required">Akkor érhető el, ha a Trakt a megtekintési előrehaladás forrása</string>
     <string name="trakt_name">Trakt</string>
     <string name="simkl_name">Simkl</string>
-    <string name="settings_network">Hálózati sebesség</string>
-    <string name="settings_network_subtitle">Késleltetés és letöltés diagnosztikája</string>
     <string name="settings_advanced">Haladó</string>
     <string name="settings_advanced_subtitle">Teljesítmény, navigáció, gyorsítótár és diagnosztika</string>
     <string name="experience_mode_essential">Alapvető</string>
@@ -615,21 +604,12 @@
     <string name="advanced_section_dv_diagnostics" translatable="false">DV Diagnostics</string>
     <string name="advanced_fast_horizontal_navigation">Gyors vízszintes navigáció</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Növeli az iránygomb (D-pad) ismétlési sebességét a sorokban, miközben a görgetés korlátozása aktív marad.</string>
-    <string name="advanced_nuvio_performance_mode">ExoPlayer natív memória</string>
-    <string name="advanced_nuvio_performance_mode_subtitle">Nagy teljesítményű natív memóriakezelést, a heapen kívüli memóriát és hálózati optimalizációkat használ az egyenletesebb lejátszáshoz</string>
-    <string name="buffer_device_ram_info">Eszköz RAM: %s</string>
-    <string name="buffer_safe_limit_info">Ajánlott biztonságos határ: %d MB</string>
-    <string name="buffer_safe_status">Biztonságos: az eszközödhöz ajánlott határon belül.</string>
-    <string name="buffer_unsafe_warning">Figyelem: a puffer túllépi az eszközhöz (%2$s) ajánlott biztonságos határt (%1$d MB). Az alkalmazás összeomolhat.</string>
-    <string name="buffer_auto_limit_active">Automatikusan skálázott biztonságos határ: %d MB</string>
     <string name="advanced_nuvio_focus_scroll">Nuvio fókusz görgetés</string>
     <string name="advanced_nuvio_focus_scroll_subtitle">A Nuvio saját, globális fókusz görgetési animációjának és pozicionálásának használata.</string>
     <string name="advanced_rgb565">Képek dekódolása RGB565 formátumban</string>
     <string name="advanced_rgb565_subtitle">Az arra alkalmas, átlátszatlan képeket 16 bites színmélységgel tölti be, így kevesebb memóriát használ. A beállítás módosítása újraindítja az alkalmazást.</string>
     <string name="advanced_hardware_bitmaps">Hardveres képdekódolás</string>
     <string name="advanced_hardware_bitmaps_subtitle">A dekódolt képek csak a grafikus memóriában maradnak. Kevesebb RAM-ot használ, de gyengébb GPU-kon az új képek betöltése akadozhat.</string>
-    <string name="advanced_memory_only_vertical_scroll">Csak memóriás függőleges görgetés</string>
-    <string name="advanced_memory_only_vertical_scroll_subtitle">A lemez- és hálózati képkérések kihagyása a kezdőlap sorainak függőleges görgetése közben.</string>
     <string name="advanced_compose_highlighter">Compose Kiemelő</string>
     <string name="advanced_compose_highlighter_subtitle">Keretek felvillantása az újrarajzolódó (recomposing) UI elemek körül teljesítmény-hibakereséshez.</string>
     <string name="advanced_clear_cw_cache">„Nézés folytatása” gyorsítótár törlése</string>
@@ -637,11 +617,8 @@
     <string name="advanced_clear_cw_cache_done">Gyorsítótár törölve</string>
     <string name="advanced_remember_last_profile">Utolsó profil megjegyzése</string>
     <string name="advanced_remember_last_profile_subtitle">Indításkor az utoljára használt profil automatikus kiválasztása</string>
-    <string name="advanced_confirm_exit">Teljes kilépés bezáráskor</string>
-    <string name="advanced_confirm_exit_subtitle">Kilépéskor az alkalmazás teljes leállítása és a memória felszabadítása. A megerősítéshez kétszer kell megnyomni a Vissza gombot.</string>
     <string name="confirm_exit_toast">A kilépéshez nyomd meg újra a Vissza gombot</string>
     <string name="settings_debug">Hibakeresés</string>
-    <string name="settings_plugins_section_subtitle">Tárolók, szolgáltatók és bővítményállapotok kezelése</string>
     <string name="settings_account_section_subtitle">Fiók- és szinkronizálási állapot</string>
     <string name="account_stat_addons">kiegészítő</string>
     <string name="account_stat_plugins">bővítmény</string>
@@ -668,18 +645,6 @@
     <string name="action_back">Vissza</string>
     <string name="action_close">Bezárás</string>
 
-    <string name="supporters_contributors_title">Nuvio támogatása</string>
-    <string name="supporters_contributors_subtitle">A Nuvio támogatói, valamint a TV-s és mobil platformokon dolgozó közreműködők.</string>
-    <string name="supporters_contributors_supporters_copy">A támogatók és az adományozók segítenek a projekt fenntartásában, az infrastruktúra finanszírozásában és az ambiciózus funkciók megvalósításában.</string>
-    <string name="supporters_contributors_donate_copy">A Nuvio ingyenes és nyílt forráskódú marad. Ha szeretnéd támogatni a projektet, segíthetsz a ráfordított idő és az infrastruktúra költségeinek fedezésében.</string>
-    <string name="supporters_contributors_donation_progress_title">E hónap szerver- és üzemeltetési költsége</string>
-    <string name="supporters_contributors_donation_progress_complete">Fedezve. A további támogatás mostantól a fejlesztésre jut.</string>
-    <string name="supporters_contributors_donation_progress_remaining">A 100% elérése után a további támogatás a fejlesztésre jut.</string>
-    <string name="supporters_contributors_loading_donation_progress">A gyűjtés állásának betöltése...</string>
-    <string name="supporters_contributors_donate_button">Nuvio támogatása</string>
-    <string name="supporters_contributors_qr_title">Beolvasás a támogatáshoz</string>
-    <string name="supporters_contributors_qr_subtitle">Nyisd meg a linket a telefonodon, és támogasd a Nuviót.</string>
-    <string name="supporters_contributors_qr_hint">Irányítsd a kamerád a QR-kódra, vagy használd az alábbi gombot.</string>
     <string name="supporters_contributors_back_button">Vissza a részletekhez</string>
     <string name="supporter_membership_title">Nuvio-támogatói tagság</string>
     <string name="supporter_membership_description">A Nuvio támogatása segít fedezni az infrastruktúra és a folyamatos fejlesztés költségeit, miközben az alapfunkciók mindenki számára ingyenesek maradnak.</string>
@@ -707,7 +672,6 @@
     <string name="supporters_loading">Támogatók betöltése\u2026</string>
     <string name="supporters_empty">Még nincsenek támogatók.</string>
     <string name="supporters_error_title">A támogatók betöltése sikertelen</string>
-    <string name="supporters_no_message">Nem érkezett üzenet.</string>
     <string name="supporters_level_supporter">Támogató</string>
     <string name="supporters_level_supporter_plus">Támogató+</string>
     <string name="supporters_since">A Nuvio támogatója %1$s óta</string>
@@ -722,7 +686,6 @@
     <string name="contributors_loading">GitHub közreműködők betöltése\u2026</string>
     <string name="contributors_empty">Még nincsenek közreműködők.</string>
     <string name="contributors_error_title">A közreműködők betöltése sikertelen</string>
-    <string name="contributors_total_contributions">Összesen %1$d hozzájárulás</string>
     <string name="contributors_open_github">GitHub profil megnyitása</string>
     <string name="contributors_show_kofi_qr">Ko-fi QR-kód megjelenítése</string>
     <string name="contributors_hide_kofi_qr">Ko-fi QR-kód elrejtése</string>
@@ -828,7 +791,6 @@
     <string name="playback_exo_chapters_sub">Az MKV-fájlok fejezeteinek beolvasása, hogy megjelenjenek a folyamatjelzőn, és lehessen köztük lépkedni.</string>
     <string name="playback_chapter_title_title">Fejezetcím megjelenítése</string>
     <string name="playback_chapter_title_sub">Az aktuális fejezet nevének megjelenítése az idősáv felett.</string>
-    <string name="audio_trailer_section">Előzetes</string>
     <string name="audio_autoplay_trailers">Előzetesek automatikus lejátszása</string>
     <string name="audio_autoplay_trailers_sub">Előzetesek automatikus lejátszása az adatlapon és a lejátszás utáni képernyőn</string>
     <string name="audio_trailer_delay">Előzetes késleltetése</string>
@@ -919,7 +881,6 @@
     <string name="audio_decoder_prefer_app_desc">FFmpeg dekóderek használata, ha elérhetőek. Jobb formátumtámogatás, de magasabb CPU-használat.</string>
     <string name="audio_decoder_controls">Meghatározza, hogy hardveres vagy szoftveres (FFmpeg) dekódereket használjon-e a rendszer a hanghoz és videóhoz</string>
 
-    <string name="sub_section">Feliratok</string>
     <string name="sub_not_set">Nincs beállítva</string>
     <string name="sub_forced_lang">Kényszerített (forced)</string>
     <string name="sub_preferred_lang">Előnyben részesített feliratnyelv</string>
@@ -930,7 +891,6 @@
     <string name="sub_show_only_preferred_languages_desc">Elrejti a többi feliratnyelvet a kiválasztó listából</string>
     <string name="sub_strip_sdh">SDH-feliratok tisztítása</string>
     <string name="sub_strip_sdh_desc">A hanghatások leírásának és a beszélők nevének elrejtése a szöveges feliratokban</string>
-    <string name="sub_organization">Feliratok rendezése</string>
     <string name="sub_size">Méret</string>
     <string name="sub_vertical_offset">Függőleges eltolás</string>
     <string name="sub_bold">Félkövér</string>
@@ -972,7 +932,6 @@
     <string name="sub_advanced_section">Speciális felirat-megjelenítés</string>
     <string name="sub_libass">A libass használata ASS/SSA feliratokhoz</string>
     <string name="sub_libass_sub">Fejlett ASS/SSA megjelenítés (stílusok, pozicionálás, animációk)</string>
-    <string name="sub_libass_mode">Libass-renderelési mód</string>
     <string name="sub_libass_render_scale">Feliratok renderelési felbontása</string>
     <string name="sub_libass_render_scale_sub">Az alacsonyabb felbontás javítja a teljesítményt az erősen formázott (typesetting) feliratoknál, a képélesség rovására</string>
     <string name="sub_libass_render_mode">ASS-renderelési mód</string>
@@ -982,12 +941,6 @@
     <string name="sub_libass_render_mode_video_effect_sub">A feliratokat közvetlenül az egyes videóképkockákra rajzolja. Képkockapontos időzítés minden hardveren. A HDR-tartalom SDR-re tónusleképezve jelenik meg.</string>
     <string name="sub_libass_render_mode_overlay">Külön réteg</string>
     <string name="sub_libass_render_mode_overlay_sub">A feliratokat egy külön felületrétegen jeleníti meg. Megőrzi a HDR-kimenetet. Egyes eszközökön a feliratok időzítése nem feltétlenül tökéletesen pontos.</string>
-    <string name="sub_org_none">Nincs (alapértelmezett sorrend)</string>
-    <string name="sub_org_by_lang">Nyelv szerint</string>
-    <string name="sub_org_by_addon">Kiegészítő szerint</string>
-    <string name="sub_org_none_desc">A kiegészítők által küldött eredeti sorrend használata.</string>
-    <string name="sub_org_by_lang_desc">Feliratok csoportosítása nyelv szerint.</string>
-    <string name="sub_org_by_addon_desc">Feliratok csoportosítása forrás (kiegészítő) szerint.</string>
     <string name="autoplay_preload_next_episode">Következő epizód forrásainak előtöltése</string>
     <string name="autoplay_preload_next_episode_sub">Források keresése a háttérben még a „Következő epizód” gomb megjelenése előtt.</string>
 
@@ -1021,7 +974,6 @@
     <string name="autoplay_threshold_pct_title">Küszöbérték (%)</string>
     <string name="autoplay_threshold_pct_sub">Tartalék megoldás, ha nincs outró időbélyeg.</string>
     <string name="autoplay_threshold_min_title">Küszöbérték (perc)</string>
-    <string name="autoplay_threshold_min_sub">Tartalék megoldás, ha nincs outró időbélyeg.</string>
     <string name="autoplay_scope_all">Minden forrás</string>
     <string name="autoplay_scope_addons">Csak telepített kiegészítők</string>
     <string name="autoplay_scope_plugins">Csak engedélyezett bővítmények</string>
@@ -1061,8 +1013,6 @@
     <string name="layout_section_home_desc">Válaszd ki a felépítést és a kiemelt tartalom forrását.</string>
     <string name="layout_landscape_posters">Fekvő poszterek</string>
     <string name="layout_landscape_posters_sub">Fekvő kártyák használata mindenütt.</string>
-    <string name="layout_preview_row">Előnézeti sor megjelenítése</string>
-    <string name="layout_preview_row_sub">A következő sor részleges előnézete Modern elrendezésben.</string>
     <string name="layout_hero_catalogs">Kiemelt katalógusok</string>
     <string name="layout_hero_catalogs_sub">Válassz egy vagy több katalógust a kiemelt tartalomhoz.</string>
     <string name="layout_section_content">Kezdőlap tartalma</string>
@@ -1231,8 +1181,6 @@
     <string name="layout_preset_balanced">Kiegyensúlyozott</string>
     <string name="layout_preset_comfort">Kényelmes</string>
     <string name="layout_preset_large">Nagy</string>
-    <string name="layout_memory_only_scroll">Csak memóriás függőleges görgetés</string>
-    <string name="layout_memory_only_scroll_sub">Ne töltsön be új képeket függőleges görgetés közben.</string>
     <string name="layout_preset_sharp">Szögletes</string>
     <string name="layout_preset_subtle">Finom</string>
     <string name="layout_preset_classic">Klasszikus</string>
@@ -1309,32 +1257,13 @@
     <string name="mdblist_enable_title">MDBList-értékelések engedélyezése</string>
     <string name="mdblist_enable_subtitle">Külső szolgáltatóktól származó értékelések megjelenítése az adatlapon</string>
     <string name="mdblist_api_key_title">API-kulcs</string>
-    <string name="mdblist_api_key_subtitle">Szükséges az értékelések lekéréséhez az MDBListről</string>
     <string name="mdblist_ratings_credentials_subtitle">Használd a Követés menüben csatlakoztatott MDBList-fiókodat, vagy adj meg külön API-kulcsot az értékelésekhez.</string>
     <string name="mdblist_ratings_connected_account">Csatlakoztatott fiók használata</string>
     <string name="mdblist_ratings_key_override_subtitle">Az értékelések lekéréséhez a megadott API-kulcsot használja a csatlakoztatott fiók helyett. Töröld a kulcsot, ha ismét a fiókot szeretnéd használni.</string>
-    <string name="mdblist_trakt_title">Trakt</string>
-    <string name="mdblist_trakt_subtitle">Trakt értékelés megjelenítése</string>
-    <string name="mdblist_imdb_title">IMDb</string>
-    <string name="mdblist_imdb_subtitle">IMDb értékelés megjelenítése (és az alapértelmezett IMDb sor elrejtése, ha elérhető)</string>
-    <string name="mdblist_tmdb_title">TMDB</string>
-    <string name="mdblist_tmdb_subtitle">TMDB értékelés megjelenítése</string>
-    <string name="mdblist_letterboxd_title">Letterboxd</string>
-    <string name="mdblist_letterboxd_subtitle">Letterboxd értékelés megjelenítése</string>
-    <string name="mdblist_tomatoes_title">Rotten Tomatoes</string>
-    <string name="mdblist_tomatoes_subtitle">Kritikusi értékelés megjelenítése</string>
-    <string name="mdblist_audience_title">Közönségpontszám</string>
-    <string name="mdblist_audience_subtitle">Közönségértékelések megjelenítése</string>
-    <string name="mdblist_metacritic_title">Metacritic</string>
-    <string name="mdblist_metacritic_subtitle">Metacritic értékelés megjelenítése</string>
-    <string name="mdblist_mal_title">MyAnimeList</string>
-    <string name="mdblist_mal_subtitle">MyAnimeList értékelés megjelenítése</string>
     <string name="mdblist_show_on_hero_title">Értékelések a kiemelt részen</string>
     <string name="mdblist_show_on_hero_subtitle">MDBList-értékelések megjelenítése a kiemelt tartalmak modern és klasszikus/rácsos nézetében</string>
-    <string name="mdblist_rating_order_title">Értékelések sorrendje</string>
     <string name="mdblist_rating_order_subtitle">A modern kiemelt részen az első 3 bekapcsolt és elérhető értékelés jelenik meg. A sorrendet az átrendezés gombbal módosíthatod.</string>
     <string name="mdblist_dialog_title">MDBList API-kulcs</string>
-    <string name="mdblist_dialog_subtitle">Add meg az API-kulcsot a külső értékelések lekéréséhez</string>
     <string name="mdblist_dialog_placeholder">MDBList API-kulcs megadása</string>
     <string name="mdblist_not_set">Nincs beállítva</string>
     <string name="mdblist_invalid_api_key">Érvénytelen MDBList API-kulcs</string>
@@ -1359,25 +1288,11 @@
     <string name="debrid_section_instant_playback">Linkek előkészítése</string>
     <string name="debrid_section_filters">Szűrők és rendezés</string>
     <string name="debrid_section_formatting">Formázás</string>
-    <string name="debrid_provider_title">Szolgáltató</string>
-    <string name="debrid_provider_subtitle">További szolgáltatók később kerülnek hozzáadásra</string>
-    <string name="debrid_provider_torbox">TorBox</string>
-    <string name="debrid_provider_available">TorBox</string>
-    <string name="debrid_api_key_title">TorBox</string>
-    <string name="debrid_api_key_subtitle">Csatlakoztasd a Torbox-fiókodat.</string>
     <string name="debrid_provider_description">Csatlakoztasd a(z) %1$s-fiókodat.</string>
     <string name="debrid_provider_device_description">Kapcsold össze a(z) %1$s-fiókodat a böngészőben.</string>
     <string name="debrid_api_key_dialog_title">%1$s API-kulcs</string>
     <string name="debrid_api_key_dialog_subtitle">Add meg a(z) %1$s API-kulcsodat.</string>
     <string name="debrid_api_key_dialog_placeholder">Írd be a(z) %1$s API-kulcsot</string>
-    <string name="debrid_dialog_title">Torbox API-kulcs</string>
-    <string name="debrid_dialog_subtitle">Add meg a Torbox API-kulcsodat.</string>
-    <string name="debrid_dialog_placeholder">Add meg a Torbox API-kulcsot</string>
-    <string name="debrid_real_debrid_api_key_title">Real-Debrid API Token</string>
-    <string name="debrid_real_debrid_api_key_subtitle">Szükséges a helyi Real-Debrid link feloldáshoz</string>
-    <string name="debrid_real_debrid_dialog_title">Real-Debrid API Token</string>
-    <string name="debrid_real_debrid_dialog_subtitle">Add meg a Real-Debrid API tokened a Direct Debrid-hez</string>
-    <string name="debrid_real_debrid_dialog_placeholder">Add meg a Real-Debrid API tokent</string>
     <string name="debrid_not_set">Nincs beállítva</string>
     <string name="debrid_connected">Csatlakozva</string>
     <string name="debrid_connect_provider">%1$s csatlakoztatása</string>
@@ -1386,14 +1301,11 @@
     <string name="debrid_device_auth_connected">A(z) %1$s csatlakoztatva van ezen az eszközön.</string>
     <string name="debrid_device_auth_starting">Biztonságos bejelentkezés indítása...</string>
     <string name="debrid_device_auth_instructions">Olvasd be a QR-kódot, és írd be ezt a kódot a Nuvio jóváhagyásához.</string>
-    <string name="debrid_device_auth_code_copied">Kód másolva.</string>
     <string name="debrid_device_auth_waiting">Várakozás a jóváhagyásra...</string>
     <string name="debrid_device_auth_failed">Nem sikerült elindítani a bejelentkezést.</string>
     <string name="debrid_device_auth_missing_configuration">Ez a bejelentkezési mód nincs konfigurálva ebben a verzióban.</string>
     <string name="debrid_device_auth_expired">Ez a kód lejárt. Próbáld újra.</string>
     <string name="debrid_key_invalid">Az API-kulcs ellenőrzése sikertelen.</string>
-    <string name="debrid_invalid_torbox_api_key">Az API-kulcs ellenőrzése sikertelen.</string>
-    <string name="debrid_invalid_real_debrid_api_key">Az API-kulcs ellenőrzése sikertelen.</string>
     <string name="debrid_prepare_instant_playback">Linkek előkészítése</string>
     <string name="debrid_prepare_instant_playback_description">Lejátszható linkek feloldása a lejátszás indítása előtt.</string>
     <string name="debrid_prepare_stream_count">Előkészítendő linkek száma</string>
@@ -1412,29 +1324,6 @@
     <string name="debrid_stream_sort_smallest">Legkisebb elöl</string>
     <string name="debrid_stream_sort_best_audio">Legjobb hang elöl</string>
     <string name="debrid_stream_sort_language">Nyelv elöl</string>
-    <string name="debrid_stream_sort_default">Eredeti sorrend</string>
-    <string name="debrid_stream_sort_quality">Legjobb minőség elöl</string>
-    <string name="debrid_stream_sort_size_desc">Legnagyobb elöl</string>
-    <string name="debrid_stream_sort_size_asc">Legkisebb elöl</string>
-    <string name="debrid_stream_min_quality_title">Minimális minőség</string>
-    <string name="debrid_stream_min_quality_subtitle">A kiválasztott felbontás alatti források elrejtése.</string>
-    <string name="debrid_stream_min_quality_any">Bármilyen minőség</string>
-    <string name="debrid_stream_min_quality_720">720p és afelett</string>
-    <string name="debrid_stream_min_quality_1080">1080p és afelett</string>
-    <string name="debrid_stream_min_quality_2160">Csak 4K</string>
-    <string name="debrid_stream_dolby_vision_title">Dolby Vision</string>
-    <string name="debrid_stream_dolby_vision_subtitle">Dolby Vision források megjelenítése, elrejtése vagy megkövetelése.</string>
-    <string name="debrid_stream_hdr_title">HDR</string>
-    <string name="debrid_stream_hdr_subtitle">HDR források megjelenítése, elrejtése vagy megkövetelése.</string>
-    <string name="debrid_stream_feature_any">Bármelyik</string>
-    <string name="debrid_stream_feature_exclude">Elrejtés</string>
-    <string name="debrid_stream_feature_only">Csak</string>
-    <string name="debrid_stream_codec_title">Kódek</string>
-    <string name="debrid_stream_codec_subtitle">Források szűrése videokodek szerint.</string>
-    <string name="debrid_stream_codec_any">Bármilyen kodek</string>
-    <string name="debrid_stream_codec_h264">H.264 / AVC</string>
-    <string name="debrid_stream_codec_hevc">HEVC / H.265</string>
-    <string name="debrid_stream_codec_av1">AV1</string>
 
     <!-- Debrid stream filter dialogs (per-resolution / quality / size / multi-choice pickers) -->
     <string name="debrid_stream_per_resolution_limit_title">Felbontásonkénti korlát</string>
@@ -1493,11 +1382,9 @@
     <string name="settings_stream_badge_position_bottom">Alul</string>
     <string name="settings_stream_badge_urls_title">Fusion-jelvény-URL-ek</string>
     <string name="settings_stream_badge_urls_description">Importálj legfeljebb %1$d Fusion-stílusú streamjelvény-JSON-URL-t. Minden URL külön frissíthető vagy törölhető.</string>
-    <string name="settings_stream_badge_urls_search_description">Az importált Fusion-stílusú streamjelvény-JSON-URL-ek kezelése.</string>
     <string name="settings_fusion_badges_summary">%1$d/%2$d URL, %3$d aktív Fusion-jelvény</string>
     <string name="settings_fusion_badges_empty">Nincsenek importálva Fusion-jelvény-URL-ek.</string>
     <string name="settings_fusion_badge_url_label">Fusion-jelvény JSON-URL</string>
-    <string name="settings_fusion_badge_urls_imported">%1$d/%2$d Fusion URL importálva</string>
     <string name="settings_fusion_badge_url_active">Aktív</string>
     <string name="settings_fusion_badge_url_inactive">Inaktív</string>
     <string name="settings_fusion_badge_url_status_summary">%1$s, %2$d engedélyezett jelvény, %3$d csoport</string>
@@ -1562,14 +1449,12 @@
 
     <string name="trakt_description">Szinkronizáld a megnézendőket, a megtekintési előrehaladást, a Nézés folytatását, a scrobble-öket és a személyes listáidat a Trakttal.</string>
     <string name="trakt_connected_as">Csatlakoztatva %1$s néven</string>
-    <string name="trakt_account_login">Fiókbejelentkezés</string>
     <string name="trakt_awaiting_instruction">Látogass el a trakt.tv/activate oldalra, és írd be ezt a kódot:</string>
     <string name="trakt_waiting_approval">Várakozás a jóváhagyásra…</string>
     <string name="qr_login_approved">Sikeres jóváhagyás. Bejelentkezés befejezése\u2026</string>
     <string name="qr_login_pending">Várakozás a telefonos jóváhagyásra\u2026</string>
     <string name="qr_login_expired">A QR-kód lejárt. Kérj új kódot.</string>
     <string name="qr_login_preparing">QR bejelentkezés előkészítése...</string>
-    <string name="qr_login_device_auth_failed">Nem sikerült az eszköz hitelesítése</string>
     <string name="qr_login_scan_prompt">Szkenneld be a QR-kódot és jelentkezz be a telefonodon</string>
     <string name="qr_login_start_failed">A QR bejelentkezés indítása sikertelen</string>
     <string name="qr_login_signing_in">Bejelentkezés…</string>
@@ -1577,38 +1462,20 @@
     <string name="qr_login_exchange_failed">Nem sikerült befejezni a QR-kódos bejelentkezést</string>
     <string name="trakt_code_expires">A kód %1$s múlva lejár</string>
     <string name="trakt_token_refreshes">A Trakt hozzáférési token %1$s múlva frissül</string>
-    <string name="trakt_login_instruction">Nyomd meg a Bejelentkezés gombot a Trakt hitelesítéshez. Egy QR-kód fog megjelenni.</string>
     <string name="trakt_missing_credentials">Hiányzó Trakt-hitelesítési adatok a local.properties fájlban (TRAKT_CLIENT_ID / TRAKT_CLIENT_SECRET).</string>
     <string name="trakt_watch_progress_title">Megtekintési előrehaladás</string>
     <string name="trakt_watch_progress_subtitle">Válaszd ki, melyik forrás vezérelje a lejátszás folytatását és a Nézés folytatása sort</string>
     <string name="trakt_watch_progress_dialog_title">Megtekintési előrehaladás</string>
-    <string name="trakt_watch_progress_dialog_subtitle">Válaszd ki, hogy a lejátszás folytatásához és a Nézés folytatása sorhoz a Trakt vagy a Nuvio Sync adatait használja-e az alkalmazás. A Trakt-scrobbling (lejátszáskövetés) eközben aktív marad.</string>
-    <string name="trakt_watch_progress_source_trakt">Trakt</string>
     <string name="trakt_watch_progress_source_nuvio">Nuvio Sync</string>
     <string name="trakt_library_source_title">Könyvtár forrása</string>
     <string name="trakt_library_source_subtitle">Válaszd ki, melyik forrásból olvassa a Nuvio a Könyvtáradat</string>
     <string name="trakt_library_source_dialog_title">Könyvtár forrása</string>
-    <string name="trakt_library_source_dialog_subtitle">Válaszd ki, hol szeretnéd menteni és kezelni a könyvtárelemeidet</string>
-    <string name="trakt_library_source_trakt">Trakt</string>
     <string name="trakt_library_source_nuvio">Nuvio-könyvtár</string>
-    <string name="trakt_library_source_trakt_selected">Trakt-könyvtár kiválasztva</string>
-    <string name="trakt_library_source_nuvio_selected">Nuvio-könyvtár kiválasztva</string>
-    <string name="trakt_setting_on">Be</string>
     <string name="trakt_setting_off">Ki</string>
-    <string name="trakt_watch_progress_trakt_selected">Megtekintési előrehaladás forrása: Trakt</string>
-    <string name="trakt_watch_progress_nuvio_selected">Megtekintési előrehaladás forrása: Nuvio Sync</string>
     <string name="trakt_continue_watching_window">Nézés folytatása időablak</string>
     <string name="trakt_continue_watching_subtitle">A Nézés folytatása sorhoz figyelembe vett Trakt-előzmények</string>
-    <string name="trakt_unaired_next_up">Még adásba nem került epizódok</string>
-    <string name="trakt_unaired_next_up_subtitle">Közelgő epizódok megjelenítése az adásba kerülésük előtt</string>
-    <string name="trakt_unaired_shown">Látható</string>
-    <string name="trakt_unaired_hidden">Rejtett</string>
-    <string name="trakt_unaired_now_shown">A még adásba nem került következő epizódok mostantól láthatók</string>
-    <string name="trakt_unaired_now_hidden">A még adásba nem került következő epizódok mostantól rejtettek</string>
     <string name="trakt_comments_title">Hozzászólások</string>
     <string name="trakt_comments_subtitle">Trakt-kritikák megjelenítése az adatlapon</string>
-    <string name="trakt_comments_dialog_title">Hozzászólások</string>
-    <string name="trakt_comments_dialog_subtitle">Válaszd ki, hogy az adatlap megjelenítse-e a Trakt-kritikákat, ha csatlakozva vagy.</string>
     <string name="trakt_comments_now_shown">A Trakt-kritikák mostantól láthatóak</string>
     <string name="trakt_comments_now_hidden">A Trakt-kritikák mostantól rejtettek</string>
     <string name="trakt_more_like_this_source_title">„Hasonló tartalmak” forrása</string>
@@ -1626,15 +1493,8 @@
     <string name="trakt_disconnect">Leválasztás</string>
     <string name="trakt_disconnect_title">Leválasztod a Traktot?</string>
     <string name="trakt_disconnect_subtitle">Ez leválasztja a Trakt-fiókodat a Nuvióról.</string>
-    <string name="trakt_login">Bejelentkezés</string>
-    <string name="trakt_retry">Újra</string>
-    <string name="trakt_back">Vissza</string>
     <string name="trakt_cw_window_title">Nézés folytatása időablak</string>
     <string name="trakt_cw_window_subtitle">Válaszd ki, mennyi Trakt-aktivitás jelenjen meg a Nézés folytatása sorban.</string>
-    <string name="trakt_unaired_dialog_title">Még adásba nem került epizódok</string>
-    <string name="trakt_unaired_dialog_subtitle">Válaszd ki, hogy a Nézés folytatása sor tartalmazza-e a még adásba nem került epizódokat.</string>
-    <string name="trakt_show_unaired">Még adásba nem került epizódok megjelenítése</string>
-    <string name="trakt_hide_unaired">Még adásba nem került epizódok elrejtése</string>
     <string name="trakt_all_history">Teljes előzmény</string>
     <string name="trakt_days_format">%1$d nap</string>
 
@@ -1684,23 +1544,13 @@
     <string name="profile_manage_title">Profilok kezelése</string>
     <string name="profile_manage_subtitle">Válassz ki egy profilt szerkesztéshez, váltáshoz vagy új létrehozásához</string>
     <string name="profile_manage_hint">Válassz ki egy kezelni kívánt profilt</string>
-    <string name="profile_primary_label">Elsődleges</string>
-    <string name="profile_shares_primary">Osztozik az elsődleges profil %1$s beállításain</string>
     <string name="profile_edit_label">Szerkesztés</string>
     <string name="profile_edit_header">Profil szerkesztése</string>
-    <string name="profile_add">Profil hozzáadása</string>
     <string name="profile_create_title">Profil létrehozása</string>
-    <string name="profile_edit_title">%1$s profil szerkesztése</string>
     <string name="profile_name_placeholder">Profil neve</string>
-    <string name="profile_avatar_color">Avatar színe</string>
-    <string name="profile_use_primary_addons">Elsődleges profil kiegészítőinek használata</string>
-    <string name="profile_use_primary_plugins">Elsődleges profil bővítményeinek használata</string>
     <string name="profile_creating">Létrehozás\u2026</string>
     <string name="profile_create_btn">Létrehozás</string>
-    <string name="profile_confirm">Megerősítés</string>
     <string name="profile_delete">Törlés</string>
-    <string name="profile_addons">kiegészítők</string>
-    <string name="profile_plugins">bővítmények</string>
     <string name="profile_choose_avatar">Avatar választása</string>
     <string name="profile_custom_avatar_web_panel_note">Az egyedi avatar URL-ek a Nuvio webes felületén konfigurálhatók.</string>
     <string name="profile_editor_tab_avatar">Avatar</string>
@@ -1709,7 +1559,6 @@
     <string name="profile_background_member_note">Az egyéni háttér-URL-ek a Nuvio webes felületén konfigurálhatók.</string>
     <string name="profile_background_normal">Normál</string>
     <string name="profile_background_custom">Egyéni</string>
-    <string name="profile_avatar_none_selected">Nincs avatar kiválasztva</string>
     <string name="profile_avatar_focus_hint">Jelölj ki egy avatart a név megjelenítéséhez</string>
     <string name="profile_avatar_category_all">Összes</string>
     <string name="profile_avatar_category_supporter">Támogató</string>
@@ -1743,30 +1592,18 @@
     <string name="profile_copy_settings_created_success">A profil létrejött. A beállítások forrása: %1$s.</string>
     <string name="profile_copy_settings_created_error">A profil létrejött, de a beállításokat nem sikerült átmásolni. A Profilbeállításoknál újra megpróbálhatod.</string>
     <string name="profile_create_error">Nem sikerült létrehozni a profilt. Próbáld újra.</string>
-    <string name="profile_pin_title">Profil PIN-zár</string>
-    <string name="profile_pin_enabled_subtitle">Ez a profil 4 jegyű PIN-kódot igényel a váltáshoz.</string>
-    <string name="profile_pin_disabled_subtitle">Állíts be egy 4 jegyű PIN-kódot a profil zárolásához.</string>
     <string name="profile_pin_set">PIN beállítása</string>
     <string name="profile_pin_change">PIN módosítása</string>
     <string name="profile_pin_remove">PIN eltávolítása</string>
-    <string name="profile_pin_set_title">Profil PIN beállítása</string>
-    <string name="profile_pin_set_subtitle">Adj meg egy 4 jegyű PIN-kódot, majd erősítsd meg.</string>
     <string name="profile_pin_enter">4 jegyű PIN megadása</string>
-    <string name="profile_pin_confirm">4 jegyű PIN megerősítése</string>
-    <string name="profile_pin_mismatch">A PIN-kódok nem egyeznek.</string>
-    <string name="profile_pin_save">PIN mentése</string>
     <string name="profile_pin_unlock_title">%1$s feloldása</string>
-    <string name="profile_pin_unlock_subtitle">A folytatáshoz add meg a 4 jegyű PIN-kódot.</string>
     <string name="profile_pin_verifying">Ellenőrzés\u2026</string>
-    <string name="profile_pin_unlock_action">Feloldás</string>
     <string name="profile_pin_overlay_unlock_heading">Add meg a PIN-kódot a belépéshez (%1$s).</string>
     <string name="profile_pin_overlay_set_heading">Hozz létre egy 4 jegyű PIN-kódot a következőhöz: %1$s.</string>
     <string name="profile_pin_overlay_confirm_heading">Erősítsd meg az új PIN-kódot.</string>
     <string name="profile_pin_overlay_unlock_support">Használd a távirányítót vagy a billentyűzetet a 4 számjegy megadásához.</string>
-    <string name="profile_pin_overlay_change_verify_kicker">Biztonsági ellenőrzés szükséges.</string>
     <string name="profile_pin_overlay_change_verify_heading">Add meg a jelenlegi PIN-kódot a módosításhoz (%1$s).</string>
     <string name="profile_pin_overlay_change_verify_support">Az új PIN beállítása előtt add meg a jelenlegi 4 jegyű kódot.</string>
-    <string name="profile_pin_overlay_remove_verify_kicker">Biztonsági ellenőrzés szükséges.</string>
     <string name="profile_pin_overlay_remove_verify_heading">Add meg a jelenlegi PIN-kódot a zár eltávolításához (%1$s).</string>
     <string name="profile_pin_overlay_remove_verify_support">A zár eltávolításához add meg a jelenlegi 4 jegyű PIN-kódot.</string>
     <string name="profile_pin_overlay_delete_verify_heading">Add meg a jelenlegi PIN-t a(z) %1$s törléséhez.</string>
@@ -1805,7 +1642,6 @@
     <string name="addon_error_invalid_scheme">A kiegészítő URL-jének http-vel vagy https-sel kell kezdődnie</string>
     <string name="addon_installed_section">Telepítve</string>
     <string name="addon_empty">Nincsenek telepített kiegészítők. A kezdéshez adj hozzá egyet.</string>
-    <string name="addon_remove">Eltávolítás</string>
     <string name="addon_delete_confirm_title">Kiegészítő törlése?</string>
     <string name="addon_delete_confirm_message">Biztosan törölni szeretnéd?</string>
     <string name="addon_delete_no">Nem</string>
@@ -1864,8 +1700,6 @@
     <string name="debrid_resolution_failed">Nem sikerült feloldani ezt a Debrid streamet.</string>
     <string name="youtube_resolving_stream">YouTube-videó betöltése</string>
     <string name="youtube_resolution_failed">Nem sikerült betölteni ezt a YouTube-videót.</string>
-    <string name="stream_type_torrent">Torrent</string>
-    <string name="stream_type_youtube">YouTube</string>
     <string name="p2p_consent_title">P2P-streamelés</string>
     <string name="p2p_consent_body">Ez a stream peer-to-peer (P2P) technológiát használ. A P2P engedélyezésével tudomásul veszed és elfogadod, hogy:\n\n\u2022 Az IP címed látható lesz a hálózat más résztvevői számára\n\u2022 Kizárólag te vagy a felelős a megtekintett tartalomért\n\u2022 Megerősíted, hogy jogod van streamelni ezt a tartalmat a te joghatóságodban\n\u2022 A Nuvio nem tárol, terjeszt és nem is felügyel semmilyen P2P tartalmat\n\u2022 A Nuvio nem vállal felelősséget a P2P streamelésből eredő jogi következményekért\n\nEzt a funkciót kizárólag a saját felelősségedre használod. A P2P bármikor kikapcsolható a Beállításokban.</string>
     <string name="p2p_consent_enable">P2P engedélyezése</string>
@@ -1894,9 +1728,6 @@
     <string name="settings_p2p_clear_cache_playback_active">A gyorsítótár törlése előtt állítsd le a P2P-lejátszást</string>
     <string name="settings_p2p_clear_cache_done">%1$s inaktív torrentadat törölve</string>
     <string name="settings_p2p_clear_cache_failed">Nem sikerült törölni a torrent-gyorsítótárat</string>
-    <string name="p2p_download_title">A P2P motor letöltése</string>
-    <string name="p2p_download_subtitle">Ez egy egyszeri letöltés, amely a P2P streameléshez szükséges.</string>
-    <string name="stream_type_external">Külső</string>
     <string name="stream_player_picker_title">Melyik lejátszót használjuk?</string>
     <string name="stream_player_internal">Belső</string>
     <string name="stream_player_external">Külső</string>
@@ -1907,15 +1738,12 @@
     <string name="player_loading_preparing">Stream előkészítése…</string>
     <string name="player_loading_detecting_format">Stream formátumának észlelése…</string>
     <string name="external_player_loading_skip_segments">Átugrandó szakaszok betöltése…</string>
-    <string name="player_loading_subtitles">Feliratok lekérése…</string>
     <string name="player_loading_subtitles_from">Feliratok lekérése %1$d kiegészítőből…</string>
     <string name="player_loading_subtitles_progress">Feliratok lekérése… (%1$d / %2$d)</string>
     <string name="player_loading_subtitles_addon">Feliratok: %1$s (%2$d / %3$d)</string>
     <string name="player_loading_building">Lejátszó előkészítése…</string>
     <string name="player_loading_starting">Stream indítása…</string>
     <string name="player_loading_buffering">Pufferelés…</string>
-    <string name="player_loading_fallback_pcm_audio">Hangsáv inicializálása sikertelen - váltás PCM hangra…</string>
-    <string name="player_loading_fallback_hevc_decoder">Dekóder inicializálása sikertelen - váltás HEVC dekódolóra…</string>
     <string name="player_engine_switching_title">Lejátszó motor váltása</string>
     <string name="player_engine_switching_message">Sikertelen indítás. Váltás erre: %1$s…</string>
     <string name="player_engine_switching_manual_message">Váltás erre: %1$s...</string>
@@ -1994,14 +1822,12 @@
     <string name="stream_info_player_engine">Lejátszómotor</string>
 
     <string name="sources_title">Források</string>
-    <string name="sources_reload">Újratöltés</string>
     <string name="sources_close">Bezárás</string>
     <string name="sources_playing">Lejátszás folyamatban</string>
     <string name="sources_no_streams">Nem találhatók streamek</string>
 
     <string name="episodes_panel_close">Bezárás</string>
     <string name="episodes_panel_back">Vissza</string>
-    <string name="episodes_panel_reload">Újratöltés</string>
     <string name="episodes_panel_no_streams">Nem találhatók streamek</string>
     <string name="episodes_panel_no_episodes">Nincsenek elérhető epizódok</string>
     <string name="episodes_panel_title">Epizódok</string>
@@ -2017,8 +1843,6 @@
     <string name="player_aspect_mode_cinema_zoom">Mozi zoom</string>
 
     <string name="audio_dialog_title">Hang</string>
-    <string name="audio_dialog_tab_tracks">Hang</string>
-    <string name="audio_dialog_tab_mix">Keverés</string>
     <string name="audio_delay_label">Hangkésleltetés</string>
     <string name="audio_delay_range">Tartomány: %1$.2f mp - %2$.2f mp</string>
     <string name="audio_mix_label">Erősítés (PCM)</string>
@@ -2042,31 +1866,18 @@
     <string name="audio_downmix_lfe_level_half">50%</string>
     <string name="audio_downmix_lfe_level_full">100%</string>
     <string name="subtitle_dialog_title">Feliratok</string>
-    <string name="subtitle_no_builtin">Nincs elérhető beépített felirat</string>
     <string name="subtitle_loading_addon">Feliratok betöltése a kiegészítőkből…</string>
     <string name="subtitle_no_addon">Nincs elérhető felirat a kiegészítőkből</string>
     <string name="subtitle_text_color">Szöveg színe</string>
     <string name="subtitle_outline_color">Körvonal színe</string>
     <string name="subtitle_reset_defaults">Alapértelmezések visszaállítása</string>
-    <string name="subtitle_tab_builtin">Beépített</string>
-    <string name="subtitle_tab_addons">Kiegészítők</string>
     <string name="subtitle_tab_languages">Nyelvek</string>
-    <string name="subtitle_tab_style">Stílus</string>
     <string name="subtitle_tab_delay">Késleltetés</string>
     <string name="subtitle_delay_reset">Visszaállítás</string>
     <string name="subtitle_none">Nincs</string>
     <string name="subtitle_built_in">Beépített</string>
-    <string name="subtitle_all">Összes</string>
-    <string name="subtitle_section_core">Alapvető</string>
-    <string name="subtitle_section_advanced">Haladó</string>
-    <string name="subtitle_font_size">Betűméret</string>
     <string name="subtitle_bold">Félkövér</string>
-    <string name="subtitle_outline">Körvonal</string>
-    <string name="subtitle_bottom_offset">Alsó eltolás</string>
-    <string name="subtitle_on">Be</string>
-    <string name="subtitle_off">Ki</string>
     <string name="subtitle_style_title">Felirat stílusa</string>
-    <string name="subtitle_style_customize">Testreszabás</string>
     <string name="subtitle_style_customize_ass">ASS/SSA formázás testreszabása</string>
     <string name="subtitle_style_color">Szín</string>
     <string name="subtitle_style_reset">Visszaállítás</string>
@@ -2083,8 +1894,6 @@
     <string name="subtitle_style_on">Be</string>
     <string name="subtitle_style_off">Ki</string>
     <string name="subtitle_style_weight">Vastagság</string>
-    <string name="panel_failed_load_streams">Nem sikerült betölteni a streameket</string>
-    <string name="panel_failed_load_episodes">Nem sikerült betölteni az epizódokat</string>
 
     <string name="pause_you_are_watching">Ezt nézed</string>
     <string name="pause_cast_label">Szereplők</string>
@@ -2127,7 +1936,6 @@
     <string name="display_mode_resolution">Felbontás</string>
 
 
-    <string name="search_keyboard_hint">A kereséshez nyomd meg a Kész gombot a billentyűzeten</string>
     <string name="search_placeholder">Filmek és sorozatok keresése</string>
     <string name="search_start_title">Kezdj el keresni</string>
     <string name="search_start_subtitle">Adj meg legalább 2 karaktert</string>
@@ -2143,7 +1951,6 @@
     <string name="search_no_results_subtitle">Próbálkozz más kulcsszavakkal</string>
     <string name="search_error_no_catalogs">Nincsenek kereshető katalógusok a telepített kiegészítőkben</string>
 
-    <string name="library_syncing">Trakt könyvtár szinkronizálása\u2026</string>
     <string name="library_title">Könyvtár</string>
     <string name="library_filter_list">Lista</string>
     <string name="library_filter_type">Típus</string>
@@ -2196,7 +2003,6 @@
     <string name="genre_sporting_event">Sportesemény</string>
     <string name="genre_superhero">Szuperhős</string>
     <string name="genre_suspense">Feszültségkeltő</string>
-    <string name="library_sort_trakt_order">Trakt sorrend</string>
     <string name="library_sort_provider_order">Szolgáltató szerinti sorrend</string>
     <string name="library_sort_added_desc">Hozzáadva ↓</string>
     <string name="library_sort_added_asc">Hozzáadva ↑</string>
@@ -2206,7 +2012,6 @@
     <string name="library_sort_title_desc">Cím Z-A</string>
     <string name="library_error_sort_failed">Nem sikerült betölteni a rendezési sorrendet. A szolgáltatói sorrend látható.</string>
     <string name="library_manage_lists">Listák kezelése</string>
-    <string name="library_manage_trakt_lists">Trakt listák kezelése</string>
     <string name="library_no_lists">Még nincsenek saját listák.</string>
     <string name="library_list_create">Létrehozás</string>
     <string name="library_list_edit">Szerkesztés</string>
@@ -2220,10 +2025,7 @@
     <string name="library_list_privacy">Adatvédelem</string>
     <string name="library_delete_title">Törlöd ezt a listát?</string>
     <string name="library_delete_subtitle">Ez eltávolítja a listát és annak minden elemét a Traktról.</string>
-    <string name="library_delete_confirm">Törlés</string>
     <string name="library_source_local">HELYI</string>
-    <string name="library_source_nuvio">NUVIO</string>
-    <string name="library_source_trakt">TRAKT</string>
     <string name="library_source_saved">Mentett</string>
     <string name="library_source_cloud">Felhő</string>
     <string name="library_watchlist">Megnézendők</string>
@@ -2246,18 +2048,13 @@
     <string name="library_list_edit_dialog_title">Lista szerkesztése</string>
     <string name="library_sync_btn">Szinkronizálás</string>
     <string name="library_syncing_btn">Szinkronizálás\u2026</string>
-    <string name="cloud_library_connect_action">Fiók csatlakoztatása</string>
     <string name="cloud_library_connect_message">Csatlakoztass egy fiókot a Csatlakoztatott szolgáltatások beállításainál, hogy böngészhesd a felhőkönyvtáradban lévő lejátszható fájlokat.</string>
     <string name="cloud_library_connect_title">Nincs csatlakoztatott felhőtárhely-fiók</string>
-    <string name="cloud_library_disabled_action">Csatlakoztatott szolgáltatások megnyitása</string>
     <string name="cloud_library_disabled_message">Kapcsold be a Felhőkönyvtárat a Csatlakoztatott szolgáltatások beállításainál a fájlok böngészéséhez.</string>
     <string name="cloud_library_disabled_title">A Felhőkönyvtár ki van kapcsolva</string>
     <string name="cloud_library_empty_message">Egyetlen lejátszható felhőfájl sem felel meg a jelenlegi szűrőknek.</string>
     <string name="cloud_library_empty_title">Még nincs itt semmi</string>
     <string name="cloud_library_file_picker_title">Válassz ki egy fájlt a lejátszáshoz</string>
-    <string name="cloud_library_load_failed">Nem sikerült betölteni a(z) %1$s felhőkönyvtárat</string>
-    <string name="cloud_library_no_files_message">Ez az elem nem tartalmaz lejátszható videofájlt.</string>
-    <string name="cloud_library_no_files_title">Nincsenek lejátszható fájlok</string>
     <string name="cloud_library_no_playable_files">Nincsenek lejátszható fájlok</string>
     <string name="cloud_library_one_playable_file">1 lejátszható fájl</string>
     <string name="cloud_library_opening">Megnyitás…</string>
@@ -2354,13 +2151,10 @@
     <string name="custom_server_session_clear_failed">Nem sikerült biztonságosan törölni a jelenlegi munkamenetet. A szerver nem változott.</string>
     <string name="custom_server_restart_failed">A szerver elmentve, de az alkalmazást nem sikerült automatikusan újraindítani. Indítsd újra manuálisan.</string>
 
-    <string name="auth_qr_title">Bejelentkezés QR-kóddal</string>
     <string name="auth_qr_tagline">Nézd a könyvtáradat bárhol</string>
     <string name="auth_qr_finishing">Bejelentkezés befejezése\u2026</string>
-    <string name="auth_qr_code_label">Kód: %1$s</string>
     <string name="auth_qr_expires">%1$s múlva lejár</string>
     <string name="auth_qr_scan_instruction">Olvasd be a QR-kódot, vagy add meg a rövid kódot a böngészőben.</string>
-    <string name="auth_qr_code_display">Kód: %1$s</string>
     <string name="auth_qr_manual_instruction">Vagy nyisd meg ezt a címet: %1$s, és írd be a kódot</string>
     <string name="auth_qr_refresh">QR-kód frissítése</string>
     <string name="auth_qr_continue_without_account">Folytatás fiók nélkül</string>
@@ -2398,7 +2192,6 @@
     <string name="plugin_repositories_section">Tárolók (%1$d)</string>
     <string name="plugin_providers_section">Szolgáltatók (%1$d)</string>
     <string name="plugin_title">Bővítmények</string>
-    <string name="plugin_subtitle">Helyi adatgyűjtők (scrapers) és szolgáltatók kezelése</string>
     <string name="plugin_enable_plugins_title">Szolgáltatói bővítmények globális engedélyezése</string>
     <string name="plugin_enable_plugins_subtitle">Szolgáltatói bővítmények használata a streamek felfedezése során</string>
     <string name="plugin_group_by_repository_title">Bővítmények csoportosítása tároló szerint</string>
@@ -2429,8 +2222,6 @@
     <string name="plugin_test_results">Teszteredmények (%1$d forrás)</string>
     <string name="plugin_and_more">\u2026 és még %1$d</string>
     <string name="plugin_providers_count">%1$d szolgáltató</string>
-    <string name="plugin_enabled">Engedélyezve</string>
-    <string name="plugin_disabled">Letiltva</string>
     <string name="plugin_no_repos">Nincsenek hozzáadott tárolók.\nAdj hozzá egyet a kezdéshez.</string>
     <string name="plugin_error_invalid_url">Kérlek, adj meg egy érvényes URL-t</string>
     <string name="plugin_error_add_repo">Nem sikerült hozzáadni a tárolót: %1$s</string>
@@ -2469,7 +2260,6 @@
 
     <string name="update_title">Alkalmazásfrissítés</string>
     <string name="update_available">Frissítés elérhető</string>
-    <string name="update_downloading">Frissítés letöltése</string>
     <string name="update_download">Letöltés</string>
     <string name="update_downloading_ellipsis">Letöltés\u2026</string>
     <string name="update_downloading_progress">Letöltés %1$d%%</string>
@@ -2512,37 +2302,27 @@
     <!-- PluginScreen -->
 
     <!-- ProfileSettingsContent -->
-    <string name="profile_edit_title_id">%1$d. profil szerkesztése</string>
 
     <!-- PlaybackAudioSettings -->
     <string name="audio_passthrough_info">A hangátvitel (passthrough – TrueHD, DTS, AC-3 stb.) automatikus. Kompatibilis erősítőhöz vagy soundbarhoz HDMI-n csatlakozva a veszteségmentes hang dekódolás nélkül továbbítódik.</string>
-    <string name="audio_dv_title">DV7 → HEVC-tartalék</string>
-    <string name="audio_dv_sub">Dolby Vision Profile 7 leképzése szabványos HEVC-re a DV-t nem támogató eszközökön</string>
 
     <!-- SidebarNavigation / MainActivity -->
     <string name="nav_home">Kezdőlap</string>
     <string name="nav_discover">Felfedezés</string>
     <string name="nav_search">Keresés</string>
     <string name="nav_library">Könyvtár</string>
-    <string name="nav_addons">Kiegészítők</string>
-    <string name="nav_movies">Filmek</string>
-    <string name="nav_series">Sorozatok</string>
     <string name="nav_settings">Beállítások</string>
     <string name="action_select">Kiválasztás</string>
     <string name="settings_rounded_ui">Lekerekített felület</string>
-    <string name="cd_expand_sidebar">Oldalsáv kibontása</string>
 
-    <string name="update_checking">Frissítések keresése\u2026</string>
     <string name="update_waiting_for_stable">Amint megjelenik a következő stabil kiadás, megkapod</string>
     <string name="update_download_complete">A letöltés befejeződött. Telepítésre kész.</string>
     <string name="update_ready_closes">A letöltés befejeződött. Az alkalmazás bezárul, amíg a frissítés települ, ez egy percig is tarthat. Utána nyisd meg újra.</string>
     <string name="update_ready_closes_and_reopens">A letöltés befejeződött. Az alkalmazás bezárul, amíg a frissítés települ, majd magától újra megnyílik. Ez egy percig is tarthat.</string>
     <string name="update_installed_automatically">Automatikusan frissítve, amíg az eszköz tétlen volt</string>
-    <string name="update_up_to_date">A rendszer naprakész. Legújabb változások:</string>
     <string name="update_close">Bezárás</string>
     <string name="update_open_settings">Beállítások megnyitása</string>
     <string name="update_install">Telepítés</string>
-    <string name="update_ignore">Kihagyás</string>
 
     <!-- Update flow errors -->
     <string name="update_error_check_failed">Frissítés ellenőrzése sikertelen</string>
@@ -2614,7 +2394,6 @@
     <!-- Search errors -->
 
     <!-- Home errors -->
-    <string name="home_error_no_addons">Nincsenek telepített kiegészítők</string>
     <string name="home_error_no_catalog_addons">Nincsenek telepített katalóguskiegészítők</string>
 
     <!-- Player errors -->
@@ -2642,7 +2421,6 @@
     <string name="cd_stream_info">Streaminformációk</string>
     <string name="cd_more_actions">További műveletek</string>
     <string name="cd_close_more_actions">További műveletek bezárása</string>
-    <string name="cd_back">Vissza</string>
     <string name="cd_next_episode_thumbnail">Következő epizód bélyegképe</string>
     <string name="cd_current">Aktuális</string>
     <string name="cd_loading_backdrop">Háttérkép betöltése</string>
@@ -2672,7 +2450,6 @@
     <string name="cd_open_discover">Felfedezés megnyitása</string>
     <string name="cd_clear_search">Keresés törlése</string>
     <string name="cd_voice_search">Hangalapú keresés</string>
-    <string name="cd_donation_qr">Támogatási QR-kód</string>
     <string name="cd_contributor_qr">Közreműködői támogatási QR-kód</string>
     <string name="cd_expand">Kibontás: %1$s</string>
     <string name="cd_collapse">Összecsukás: %1$s</string>
@@ -2766,7 +2543,6 @@
     <string name="collections_editor_choose_emoji">Hangulatjel kiválasztása</string>
     <string name="collections_editor_back">Vissza</string>
     <string name="collections_editor_edit_collection">Gyűjtemény szerkesztése</string>
-    <string name="collections_editor_catalog_count">%1$d katalógus</string>
     <string name="collections_editor_source_count">%1$d forrás</string>
     <string name="collections_editor_sources">Források</string>
     <string name="collections_editor_source">Forrás</string>
@@ -2797,7 +2573,6 @@
     <string name="collections_editor_tmdb_collection_id">Gyűjteményazonosító (ID)</string>
     <string name="collections_editor_tmdb_company_search">Gyártócég neve, azonosítója vagy URL-je</string>
     <string name="collections_editor_tmdb_display_title">Megjelenítendő név</string>
-    <string name="collections_editor_tmdb_title_optional">Cím (opcionális)</string>
     <string name="collections_editor_tmdb_search">Keresés</string>
     <string name="collections_editor_add_source">Forrás hozzáadása</string>
     <string name="collections_editor_save_source">Forrás mentése</string>
@@ -2945,7 +2720,6 @@
     <string name="collections_card_subtitle">Csoportosítsd a katalógusaid mappákba a kezdőlapodon</string>
     <string name="collections_tab_all">Összes</string>
     <string name="collections_tab_combined">Egyesített</string>
-    <string name="collection_editor_remove_cd">Eltávolítás</string>
     <string name="collection_editor_choice_both">Mindkettő</string>
     <string name="collection_editor_resolved_trakt_list">Megtalált Trakt-lista</string>
     <string name="collection_editor_trakt_search_placeholder">Keresés cím, Trakt-URL vagy listaazonosító alapján</string>
@@ -3035,7 +2809,6 @@
     <string name="player_error_stream_rate_limited">\n\nTúl sok kérés a stream forráshoz. Várj egy pillanatot, és próbáld újra.</string>
     <string name="player_error_stream_unavailable">\n\nA stream szerver jelenleg nem elérhető. Próbálj meg egy másik forrást.</string>
     <string name="player_error_source_invalid_content">Forráshiba: a streamforrás érvénytelen vagy lejátszhatatlan tartalmat adott vissza. Lehet, hogy a link lejárt, vagy a szerver videó helyett hibaoldalt küldött.\n\nPróbálj meg egy másik forrást. [%1$s]</string>
-    <string name="player_error_decoder">Dekóder hiba</string>
     <string name="player_error_unsupported_format">Ez a stream olyan formátumot használ, amelyet az eszközöd esetleg nem támogat. Próbálj meg egy másik forrást. [%1$s]</string>
     <string name="player_error_initialize_failed">A lejátszó inicializálása sikertelen</string>
     <string name="player_error_mpv_surface_failed">A libmpv felület inicializálása sikertelen</string>
@@ -3070,7 +2843,6 @@
     <string name="library_synced">Könyvtár szinkronizálva</string>
     <string name="library_error_refresh_failed">A könyvtár frissítése sikertelen</string>
     <string name="library_list_created">Lista létrehozva</string>
-    <string name="library_error_invalid_list">Érvénytelen lista</string>
     <string name="library_list_updated">Lista frissítve</string>
     <string name="library_error_save_list_failed">Nem sikerült elmenteni a listát</string>
     <string name="library_list_deleted">Lista törölve</string>
@@ -3079,13 +2851,8 @@
     <string name="library_error_reorder_lists_failed">A listák átrendezése sikertelen</string>
     <string name="library_list_fallback_title">Lista</string>
     <!-- Library privacy display labels (mapped from API value, not used as a key) -->
-    <string name="library_privacy_private">Privát</string>
-    <string name="library_privacy_link">Hivatkozással rendelkező bárki</string>
-    <string name="library_privacy_friends">Ismerősök</string>
-    <string name="library_privacy_public">Nyilvános</string>
 
     <!-- Trakt errors -->
-    <string name="trakt_error_auth_required">Trakt hitelesítés szükséges</string>
     <string name="trakt_library_error_request_failed">A Trakt-kérés meghiúsult</string>
     <string name="trakt_library_error_create_list_failed">A lista létrehozása sikertelen</string>
     <string name="trakt_library_error_update_list_failed">A lista frissítése sikertelen</string>
@@ -3102,18 +2869,13 @@
     <string name="trakt_library_error_auth_expired">A Trakt hitelesítés lejárt</string>
     <string name="trakt_library_error_list_not_found">A Trakt-lista nem található</string>
     <string name="trakt_library_error_list_limit_reached">Elérted a Trakt-listák korlátját. Ehhez magasabb előfizetés szükséges.</string>
-    <string name="trakt_error_insufficient_ids_mark_watched">Nincs elegendő Trakt azonosító a megtekintettként való megjelöléshez</string>
     <string name="trakt_error_request_failed">A Trakt-kérés meghiúsult</string>
-    <string name="simkl_account_title">Simkl fiók</string>
     <string name="simkl_description">Csatlakoztasd a Simklt a listák, megtekintési előzmények, lejátszási előrehaladás és scrobble-ök szinkronizálásához.</string>
-    <string name="simkl_connect">Simkl csatlakoztatása</string>
-    <string name="simkl_disconnect">Simkl leválasztása</string>
     <string name="simkl_disconnect_title">Leválasztod a Simklt?</string>
     <string name="simkl_disconnect_subtitle">Ez eltávolítja a Simkl-fiókot és a gyorsítótárazott Simkl-adatokat erről a profilról.</string>
     <string name="simkl_connected_as">Csatlakoztatva %1$s néven</string>
     <string name="simkl_user_fallback">Simkl-felhasználó</string>
     <string name="simkl_awaiting_instruction">Nyisd meg a Simkl ellenőrző oldalát, és írd be ezt a kódot.</string>
-    <string name="simkl_code_expires">A kód %1$s múlva lejár</string>
     <string name="simkl_sync_now">Szinkronizálás most</string>
     <string name="simkl_visit">Simkl megnyitása</string>
     <string name="simkl_sync_info_action">Hogyan működik a szinkronizálás</string>
@@ -3131,8 +2893,6 @@
     <string name="simkl_status_disconnected">Leválasztva a Simklről</string>
     <string name="simkl_status_syncing">Simkl szinkronizálása…</string>
     <string name="simkl_status_synced">A Simkl szinkronizálás befejeződött</string>
-    <string name="simkl_watch_progress_selected">A Nézés folytatásához a Simkl van kiválasztva</string>
-    <string name="simkl_library_source_selected">A Könyvtárhoz a Simkl van kiválasztva</string>
     <string name="simkl_error_code_expired">A Simkl-kód lejárt. Kezdd újra.</string>
     <string name="simkl_error_authorization_revoked">A Simkl visszavonta az engedélyt. Csatlakoztasd újra.</string>
     <string name="simkl_error_network">A Simkl nem érhető el. Próbáld újra.</string>
@@ -3164,14 +2924,11 @@
     <string name="stream_embedded_group">Beágyazott streamek</string>
     <string name="stream_embedded_fallback_name">Beágyazott stream</string>
     <string name="stream_quality_unknown">Ismeretlen</string>
-    <string name="stream_addon_unknown">Ismeretlen</string>
-    <string name="tmdb_unknown_entity">Ismeretlen</string>
     <string name="web_tmdb_company_fallback">TMDB-cég: %1$d</string>
     <string name="web_tmdb_collection_fallback">TMDB-gyűjtemény (%1$d)</string>
     <string name="web_error_invalid_request_body">Érvénytelen kéréstörzs</string>
 
     <!-- Subtitle preferred language fallback -->
-    <string name="language_english">Angol</string>
 
     <!-- Supporters / contributors / sponsors errors -->
     <string name="supporters_error_load">A támogatók betöltése sikertelen.</string>
@@ -3180,7 +2937,6 @@
     <string name="contributors_error_api_not_configured">A közreműködők API nincs konfigurálva.</string>
     <string name="contributors_error_api_http">Közreműködők API hiba: %1$d</string>
     <string name="supporters_error_api_http">Adományok API hiba: %1$d</string>
-    <string name="sponsors_error_api_http">Szponzorok API hiba: %1$d</string>
 
     <!-- Contributor role badges -->
     <string name="contributor_role_translator">Fordító</string>
@@ -3199,7 +2955,6 @@
 
     <!-- Player runtime: stream / external link errors -->
     <string name="player_torrent_starting_engine">P2P-motor indítása…</string>
-    <string name="player_torrent_rebuffer_status">%1$s pufferelve</string>
     <string name="player_stream_error_invalid_external_url">Érvénytelen külső URL</string>
     <string name="player_stream_error_open_external_link_failed">Nem sikerült megnyitni a külső linket</string>
     <string name="player_stream_error_invalid_url">Érvénytelen stream URL</string>
@@ -3207,11 +2962,6 @@
 
     <!-- Meta repository: addon detail error fragments -->
     <string name="meta_error_detail_no_metadata_for_id">nem adott vissza metaadatot ehhez az azonosítóhoz</string>
-    <string name="meta_error_detail_addon_unreachable">nem sikerült elérni a kiegészítő szerverét</string>
-    <string name="meta_error_detail_addon_connection_failed">a csatlakozás a kiegészítőhöz sikertelen</string>
-    <string name="meta_error_detail_addon_timeout">a kiegészítő kérés időtúllépés miatt megszakadt</string>
-    <string name="meta_error_detail_addon_cleartext_blocked">a kiegészítő nem biztonságos HTTP kapcsolatot használ, amelyet az Android blokkol</string>
-    <string name="meta_error_detail_addon_request_failed">a kiegészítő kérés sikertelen</string>
 
     <!-- Stream repository: addon detail error fragments + fetch -->
     <string name="stream_error_detail_no_streams_for_id">nem adott vissza streamet ehhez az azonosítóhoz</string>
@@ -3238,8 +2988,6 @@
     <string name="trakt_comments_error_request_failed">A Trakt-kritikák kérése sikertelen</string>
     <string name="trakt_library_error_fetch_list_items">A listaelemek lekérése sikertelen</string>
 
-    <string name="watchlist_removed">Eltávolítva a megnézendők közül</string>
-    <string name="watchlist_added">Hozzáadva a megnézendőkhöz</string>
 
     <!-- Debrid: filter rule rows (title + subtitle pairs) -->
     <string name="debrid_picker_preferred_resolutions_title">Preferált felbontások</string>
@@ -3447,13 +3195,11 @@
     <string name="stream_test_card_title">Sebességteszt futtatása a legutóbb lejátszott streamen</string>
     <string name="stream_test_server_label">Szerver: %1$s</string>
     <string name="stream_test_no_stream">Még nincs adat korábbi lejátszásról. Indíts el egy videót, hogy tesztelhesd a kiszolgálóját.</string>
-    <string name="stream_test_btn_start">Teszt indítása</string>
     <string name="stream_test_btn_measuring_baseline">Alapérték mérése...</string>
     <string name="stream_test_btn_measuring_parallel1">Párhuzamos mérés (1 kapcsolat)...</string>
     <string name="stream_test_btn_measuring_parallel4">Párhuzamos mérés (4 kapcsolat)...</string>
     <string name="stream_test_btn_measuring_parallel8">Párhuzamos mérés (8 kapcsolat)...</string>
     <string name="stream_test_btn_measuring_parallel16">Párhuzamos mérés (16 kapcsolat)...</string>
-    <string name="stream_test_btn_run_again">Újrafuttatás</string>
     <string name="stream_test_btn_running">Fut...</string>
     <string name="stream_test_label_baseline">Egyetlen kapcsolat (alapérték)</string>
     <string name="stream_test_label_parallel1">Párhuzamos kapcsolatok (1 kapcsolat)</string>

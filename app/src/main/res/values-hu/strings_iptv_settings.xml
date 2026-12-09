@@ -13,7 +13,6 @@
     <string name="iptv_group_duplicate_channels_hint">Csatornánként egy sor. A kijelölt csatorna többi adását ellenőrzi és a tartalékok között tartja.</string>
     <string name="iptv_dvr_status_title">Reklámok</string>
     <string name="iptv_dvr_status_waiting">Reklámkeresésre vár</string>
-    <string name="iptv_dvr_status_checking">Reklámok keresése…</string>
     <string name="iptv_dvr_status_checking_percent">Reklámok keresése… %1$d%%</string>
     <string name="iptv_dvr_status_logo">A csatornalogó felismerése… %1$d:%2$02d</string>
     <string name="iptv_dvr_status_logo_paused">A logófelismerés szünetel</string>

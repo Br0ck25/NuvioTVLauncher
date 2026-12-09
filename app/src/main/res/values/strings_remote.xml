@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="remote_guide_title">Your remote</string>
     <string name="remote_guide_find_button">Find a button</string>
     <string name="remote_guide_find_prompt">Press a button on your remote</string>
     <string name="remote_guide_find_safe">See what the button does without changing your settings. Press Back to cancel.</string>
@@ -8,9 +7,6 @@
     <string name="remote_guide_find_confirm_title">Add %1$s to your guide?</string>
     <string name="remote_guide_find_confirm_message">This button is not in your guide yet. Add it to see its options. Its action will stay as it is until you choose and save a change.</string>
     <string name="remote_guide_find_add">Add to your guide</string>
-    <string name="remote_guide_entry_subtitle">Learn what each button does, or change it for this TV</string>
-    <string name="remote_guide_subtitle">Choose a button. Press OK to use its options on the right.</string>
-    <string name="remote_guide_close">Back to Live TV settings</string>
     <string name="remote_guide_context">When using</string>
     <string name="remote_screen_live_tv">Watching Live TV</string>
     <string name="remote_screen_tv_guide">TV Guide</string>
@@ -19,22 +15,10 @@
     <string name="remote_screen_movie">Watching a movie</string>
     <string name="remote_press_once">Press once</string>
     <string name="remote_press_hold">Press and hold</string>
-    <string name="remote_guide_picture_hint">Your remote may look different.</string>
     <string name="remote_guide_physical_button">On your remote: %1$s</string>
     <string name="remote_guide_choose_another_button">Choose another button</string>
-    <string name="remote_button_channel_down_short">CH −</string>
-    <string name="remote_button_channel_up_short">CH +</string>
-    <string name="remote_guide_original">Original setting</string>
-    <string name="remote_guide_changed">Changed</string>
-    <string name="remote_guide_original_action">Originally: %1$s</string>
-    <string name="remote_guide_how_to">How to use it</string>
-    <string name="remote_guide_change">Change what this button does</string>
-    <string name="remote_guide_read_only">Looking here will not change your buttons.</string>
-    <string name="remote_guide_extra_buttons">Your extra buttons</string>
-    <string name="remote_guide_add_button">Add another button</string>
     <string name="remote_guide_add_prompt">Press the extra button once</string>
     <string name="remote_action_movie_play_pause_help">Pause the movie or episode, or resume it.</string>
-    <string name="remote_guide_add_back_hint">Press Back to cancel.</string>
     <string name="remote_guide_add_still_listening">Still listening. Press Back to cancel.</string>
     <string name="remote_guide_add_hint">Press it on your remote, not on the picture. Back cancels.</string>
     <string name="remote_guide_add_timeout">No button detected. Try again, or choose Cancel.</string>
@@ -53,8 +37,6 @@
     <string name="remote_guide_reset_title">Put all buttons back to normal?</string>
     <string name="remote_guide_reset_message">This removes the changes to button actions on this TV. Your extra buttons stay in the guide. Other settings are kept.</string>
     <string name="remote_guide_reset_done">Button actions restored to their original settings.</string>
-    <string name="remote_guide_restore_button">Use the original action for this press</string>
-    <string name="remote_guide_restore_done">Original actions restored for this button.</string>
     <string name="remote_guide_check_buttons">Check buttons and shortcuts</string>
     <string name="remote_guide_unassigned_title">Buttons with nothing set</string>
     <string name="remote_guide_unassigned_hint">These presses on your checked buttons are set to do nothing in this screen.</string>
@@ -62,7 +44,6 @@
     <string name="remote_guide_missing_hint">These features have no shortcut on your checked buttons. Add another button to check more of your remote.</string>
     <string name="remote_guide_none_unassigned">None of your checked button presses are set to do nothing.</string>
     <string name="remote_guide_none_missing">All described features have a shortcut on your checked buttons.</string>
-    <string name="remote_guide_check_unknown">Some extra buttons use their original behavior, which this guide cannot describe.</string>
     <string name="remote_guide_choose_action">What should %1$s do?</string>
     <string name="remote_guide_keep_original">Put back to normal</string>
     <string name="remote_guide_review_title">Change %1$s?</string>
@@ -85,16 +66,11 @@
     <string name="remote_guide_invalid">This change is not supported in this screen. Choose another action.</string>
     <string name="remote_guide_wait">Reading saved buttons…</string>
     <string name="remote_guide_saving">Saving…</string>
-    <string name="remote_guide_hold_original_title">Uses its usual button behavior</string>
-    <string name="remote_guide_hold_original_help">No separate action is described for holding this button. Its original behavior is kept.</string>
     <string name="remote_action_unavailable">This action is not available right now.</string>
     <string name="remote_no_previous_channel">Watch another channel first.</string>
     <string name="remote_guide_not_described_title">Original actions not described</string>
     <string name="remote_guide_not_described_hint">These presses have not been changed. Their original behavior is kept.</string>
     <string name="remote_guide_unknown_title">Original behavior</string>
-    <string name="remote_guide_unknown_help">This button has not been changed. This guide does not have a description of its original action.</string>
-    <string name="remote_guide_protected">This button keeps its usual navigation in this screen.</string>
-    <string name="remote_guide_button_selected">Selected button</string>
     <string name="remote_guide_cancel">Cancel</string>
     <string name="remote_guide_done">Done</string>
     <string name="remote_guide_name_save">Save name</string>
@@ -215,7 +191,6 @@
     <string name="remote_buttons_fixed">Fixed</string>
     <string name="remote_buttons_normal">Normal</string>
     <string name="remote_buttons_add_title">Add another button</string>
-    <string name="remote_buttons_add_detail">Colour, number and app buttons (Netflix, YouTube, music…)</string>
     <string name="remote_buttons_saved">Saved. %1$s now: %2$s</string>
     <string name="remote_buttons_saved_more">Saved on %1$d screens. %2$s now: %3$s</string>
     <string name="remote_buttons_restored">%1$s is back to normal.</string>

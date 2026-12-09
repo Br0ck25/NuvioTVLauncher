@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_drive_folder_choose">"اختيار مجلد على وحدة تخزين…"</string>
-    <string name="iptv_drive_folder_forget">"إيقاف استخدام مجلد…"</string>
     <string name="iptv_drive_folder_title">"اختيار مجلد"</string>
     <string name="iptv_drive_folder_pick_drive">"اختر وحدة التخزين، ثم المجلد الذي تُحفظ فيه التسجيلات."</string>
     <string name="iptv_drive_folder_no_drives">"لم يتم العثور على وحدات تخزين. تأكد من توصيل وحدة التخزين وظهورها في إعدادات التخزين الخاصة بالجهاز."</string>

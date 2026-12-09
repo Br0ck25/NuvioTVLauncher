@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_drive_folder_choose">"Scegli una cartella su un’unità…"</string>
-    <string name="iptv_drive_folder_forget">"Smetti di usare una cartella…"</string>
     <string name="iptv_drive_folder_title">"Scegli una cartella"</string>
     <string name="iptv_drive_folder_pick_drive">"Scegli l’unità, poi la cartella in cui mettere le registrazioni."</string>
     <string name="iptv_drive_folder_no_drives">"Nessuna unità trovata. Controlla che l’unità sia collegata e compaia nelle impostazioni Memoria del box."</string>

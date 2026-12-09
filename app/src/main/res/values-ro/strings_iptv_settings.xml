@@ -13,7 +13,6 @@
     <string name="iptv_group_duplicate_channels_hint">Un rând pe post. Celelalte fluxuri ale postului evidențiat sunt verificate și păstrate la rezerve.</string>
     <string name="iptv_dvr_status_title">Reclame</string>
     <string name="iptv_dvr_status_waiting">Se așteaptă căutarea reclamelor</string>
-    <string name="iptv_dvr_status_checking">Se caută reclame…</string>
     <string name="iptv_dvr_status_checking_percent">Se caută reclame… %1$d%%</string>
     <string name="iptv_dvr_status_logo">Se identifică sigla canalului… %1$d:%2$02d</string>
     <string name="iptv_dvr_status_logo_paused">Identificarea siglei este întreruptă</string>

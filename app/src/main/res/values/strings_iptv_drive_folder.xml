@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_drive_folder_choose">Choose a Folder on a Drive…</string>
-    <string name="iptv_drive_folder_forget">Stop Using a Folder…</string>
     <string name="iptv_drive_folder_title">Choose a Folder</string>
     <string name="iptv_drive_folder_pick_drive">Pick the drive, then the folder recordings should go in.</string>
     <string name="iptv_drive_folder_no_drives">No drives found. Check the drive is plugged in and shows in the box\'s own Storage settings.</string>

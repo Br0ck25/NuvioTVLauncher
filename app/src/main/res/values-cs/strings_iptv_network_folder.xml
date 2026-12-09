@@ -2,8 +2,6 @@
 <resources>
     <string name="iptv_storage_network_folder">"Síťová složka (%1$s)"</string>
     <string name="iptv_settings_network_folder">"Síťová složka"</string>
-    <string name="iptv_settings_network_folder_set_up">"Síťová složka (NAS nebo počítač)…"</string>
-    <string name="iptv_settings_network_folder_change">"Změnit síťovou složku…"</string>
     <string name="iptv_settings_network_folder_row_subtitle">"Každá nahrávka se nejprve uloží sem; každá hotová část se zkopíruje do síťové složky, zkontroluje a pak se z tohoto zařízení odstraní."</string>
     <string name="iptv_settings_network_space">"Místo k využití v tomto zařízení"</string>
     <string name="iptv_settings_network_space_subtitle">"Nejnovější část každé nahrávky zde čeká na zkopírování. Když síťová složka chvíli není dostupná, nahrávka se po zaplnění tohoto místa čistě zastaví a ponechá si, co má."</string>

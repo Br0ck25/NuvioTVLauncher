@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_drive_folder_choose">"Escolher uma pasta em uma unidade…"</string>
-    <string name="iptv_drive_folder_forget">"Deixar de usar uma pasta…"</string>
     <string name="iptv_drive_folder_title">"Escolher uma pasta"</string>
     <string name="iptv_drive_folder_pick_drive">"Escolha a unidade e depois a pasta onde as gravações vão ficar."</string>
     <string name="iptv_drive_folder_no_drives">"Nenhuma unidade encontrada. Verifique se a unidade está conectada e aparece nas configurações de Armazenamento do aparelho."</string>

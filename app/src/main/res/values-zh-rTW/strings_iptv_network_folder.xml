@@ -2,8 +2,6 @@
 <resources>
     <string name="iptv_storage_network_folder">"網路資料夾（%1$s）"</string>
     <string name="iptv_settings_network_folder">"網路資料夾"</string>
-    <string name="iptv_settings_network_folder_set_up">"網路資料夾（NAS 或電腦）…"</string>
-    <string name="iptv_settings_network_folder_change">"更改網路資料夾…"</string>
     <string name="iptv_settings_network_folder_row_subtitle">"每段錄製先儲存在這裡；每個完成的部分會複製到網路資料夾、校驗，然後從本裝置刪除。"</string>
     <string name="iptv_settings_network_space">"本裝置上使用的空間"</string>
     <string name="iptv_settings_network_space_subtitle">"每段錄製最新的部分會在這裡等待複製。如果網路資料夾一段時間無法存取，空間用滿後錄製會乾淨地停止，並保留已錄內容。"</string>

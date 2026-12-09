@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_drive_folder_choose">"Bir sürücüde klasör seç…"</string>
-    <string name="iptv_drive_folder_forget">"Bir klasörü kullanmayı bırak…"</string>
     <string name="iptv_drive_folder_title">"Klasör seç"</string>
     <string name="iptv_drive_folder_pick_drive">"Sürücüyü, sonra kayıtların gideceği klasörü seç."</string>
     <string name="iptv_drive_folder_no_drives">"Sürücü bulunamadı. Sürücünün takılı olduğunu ve kutunun Depolama ayarlarında göründüğünü kontrol et."</string>
