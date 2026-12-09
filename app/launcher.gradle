@@ -129,3 +129,10 @@ if ((project.findProperty("includeVlc") as String)?.toBoolean() != true) {
 def isSherpaAar = { dep -> dep instanceof FileCollectionDependency && dep.files.files.any { it.name.startsWith("sherpa-onnx") } }
 configurations.named("implementation").configure { conf -> conf.dependencies.removeAll(conf.dependencies.findAll(isSherpaAar)) }
 tasks.matching { it.name == "downloadAudioSyncRuntime" }.configureEach { enabled = false }
+
+// ---- Build speed (CLEANUP_PLAN Step 8). ----
+// Debug builds aren't debuggable unless -Pdebuggable=true, so Android runs release lint (lint-vital) on them too: 2.7 of
+// a one-line change's 3.3 minutes. Local and cloud debug builds skip it; CI (the PR build) and release builds keep it.
+if (providers.environmentVariable("CI").orNull != "true") {
+    tasks.matching { it.name.startsWith("lintVital") && it.name.endsWith("Debug") }.configureEach { enabled = false }
+}
