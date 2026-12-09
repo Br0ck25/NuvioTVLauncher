@@ -347,7 +347,7 @@ fun SportsSettingsContent(
         }
 
         "region" -> SettingsSingleChoiceDialog(
-            title = "Your region",
+            title = "Your Region",
             options = listOf(SettingsPickerOption("", "Same as this TV (${SportsCatalog.regionName(SportsCatalog.deviceRegion())})")) +
                 SportsCatalog.regions.map { SettingsPickerOption(it.first, it.second) },
             selectedValue = s.region,
@@ -355,7 +355,7 @@ fun SportsSettingsContent(
             onDismiss = close
         )
         "channelRegion" -> SettingsSingleChoiceDialog(
-            title = "Channels from",
+            title = "Channels From",
             options = ChannelRegions.all.map { SettingsPickerOption(it.first, it.second) },
             selectedValue = s.channelRegion,
             onOptionSelected = { v -> update { it.copy(channelRegion = v) }; close() },
@@ -369,7 +369,7 @@ fun SportsSettingsContent(
             onDismiss = close
         )
         "remind" -> SettingsSingleChoiceDialog(
-            title = "Remind me",
+            title = "Remind Me",
             options = REMIND_TIMES.map { SettingsPickerOption(it, remindLabel(it)) },
             selectedValue = s.remindMinutes,
             onOptionSelected = { v -> update { it.copy(remindMinutes = v) }; close() },

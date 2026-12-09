@@ -56,7 +56,7 @@
     
 <string name="appearance_icon_pack_dialog_subtitle">Choose an installed Android TV or Projectivy icon pack</string>
     
-<string name="appearance_icon_pack_dialog_title">Select icon pack</string>
+<string name="appearance_icon_pack_dialog_title">Select Icon Pack</string>
     
 <string name="appearance_icon_pack_empty">No icon packs found on this device. Install an Android TV or Projectivy compatible icon pack to use it here.</string>
     
@@ -143,9 +143,9 @@
 <string name="self_setup_step_notifications">Allowing notifications…</string>
 <string name="self_setup_needs_code">Enter the pairing code on your phone.</string>
 <string name="self_setup_done">Done. Press Home to try it.</string>
-<string name="self_setup_run_again">Run setup again</string>
+<string name="self_setup_run_again">Run Setup Again</string>
     
-<string name="self_setup_dialog_title">Set up with your phone</string>
+<string name="self_setup_dialog_title">Set Up with Your Phone</string>
     
 <string name="self_setup_failed">Setup failed: %1$s</string>
     
@@ -173,7 +173,7 @@
     
     
     
-<string name="settings_open_home_settings">System Home settings</string>
+<string name="settings_open_home_settings">System Home Settings</string>
     
     
 <string name="settings_remote_buttons">Remote &amp; Buttons</string>
@@ -271,7 +271,7 @@
     <string name="appearance_app_tile_shape_rounded_square">Rounded square</string>
     <string name="appearance_app_tile_shape_circle">Circle</string>
     <string name="appearance_app_tile_shape_square">Square</string>
-    <string name="appearance_icon_pack_row_title">Icon pack</string>
+    <string name="appearance_icon_pack_row_title">Icon Pack</string>
     <string name="launcher_accessibility_service_description">Allows Nuvio to detect the Home button and act as your default launcher.</string>
     <string name="licenses_attributions_nuvio_one_title">Nuvio One</string>
     <string name="iptv_gear_manual_zoom">Manual zoom</string>
@@ -287,15 +287,15 @@
     <string name="update_banner_updated_to">Updated to %1$s</string>
     <string name="update_banner_see_notes">Open Release notes to see what\'s new.</string>
     <string name="licenses_attributions_nuvio_one_body">This app is a fork of Nuvio One by zoga2o3 (GPL-3.0): OneTube, Music, the Live TV guide, Sports hub and the sync and sports data services all come from it. Not affiliated with or endorsed by Nuvio One.</string>
-    <string name="apps_row_wallpaper_title">Apps row background</string>
+    <string name="apps_row_wallpaper_title">Apps Row Background</string>
     <string name="picture_browser_subtitle">Pictures on this device and any USB drive. Pick one with the remote</string>
     <string name="picture_browser_asking">Allow Nuvio to read your pictures to choose one…</string>
     <string name="picture_browser_denied">Nuvio needs permission to read pictures on this device.</string>
-    <string name="picture_browser_allow">Allow access</string>
+    <string name="picture_browser_allow">Allow Access</string>
     <string name="picture_browser_loading">Looking for pictures…</string>
     <string name="picture_browser_empty">No pictures found. Copy a picture to the Pictures or Download folder, or plug in a USB drive that has one, then try again.</string>
     <string name="apps_row_wallpaper_failed">That picture could not be used.</string>
-    <string name="profile_idle_title">Return to profile picker after</string>
+    <string name="profile_idle_title">Return to Profile Picker After</string>
     <string name="profile_idle_subtitle">Go back to the profile picker when the remote has not been used for a while</string>
     <string name="profile_idle_dialog_subtitle">Does not apply while video or music is playing</string>
     <string name="profile_idle_never">Off</string>
@@ -309,21 +309,21 @@
     </plurals>
 
     <string name="launcher_settings_subtitle">The Home button, app tiles and Now Playing.</string>
-<string name="launcher_settings_section_home">Home button</string>
-<string name="launcher_settings_home_button">Home button</string>
+<string name="launcher_settings_section_home">Home Button</string>
+<string name="launcher_settings_home_button">Home Button</string>
 <string name="launcher_settings_home_works">Opens Nuvio</string>
 <string name="launcher_settings_home_not_set">Not set up</string>
-<string name="launcher_settings_section_apps">App tiles</string>
+<string name="launcher_settings_section_apps">App Tiles</string>
 <string name="launcher_settings_apps_row_shown">Show on Home</string>
-<string name="launcher_settings_tile_style">Home row style</string>
+<string name="launcher_settings_tile_style">Home Row Style</string>
 <string name="launcher_settings_tile_pill">Pill</string>
-<string name="launcher_settings_app_names">App names</string>
+<string name="launcher_settings_app_names">App Names</string>
 <string name="launcher_settings_names_focused">When focused</string>
 <string name="launcher_settings_names_always">Always</string>
-<string name="launcher_settings_app_background">App background</string>
+<string name="launcher_settings_app_background">App Background</string>
 <string name="launcher_settings_background_glow">Glow</string>
 <string name="launcher_settings_background_artwork">App artwork</string>
-<string name="launcher_settings_wallpaper">Custom picture</string>
+<string name="launcher_settings_wallpaper">Custom Picture</string>
 <string name="launcher_settings_change">Change</string>
 <string name="launcher_settings_none">None</string>
 <string name="launcher_settings_home_desc_works">Home on your remote opens Nuvio. Select to run the phone setup again.</string>
@@ -331,7 +331,7 @@
 <string name="launcher_settings_home_desc_plain">Makes Home on your remote open Nuvio.</string>
 <string name="launcher_settings_apps_row_shown_desc">The row of your apps on Home, for this profile.</string>
 <string name="launcher_settings_tile_style_desc">How apps look on Home\'s Apps row.</string>
-<string name="launcher_settings_menu_tile_style">Apps menu style</string>
+<string name="launcher_settings_menu_tile_style">Apps Menu Style</string>
 <string name="launcher_settings_menu_tile_style_desc">How apps look on the Apps page and in the gear panel.</string>
 <string name="launcher_settings_app_names_desc">When names show under the apps on Home.</string>
 <string name="launcher_settings_row_size">Apps Row Card Width</string>
@@ -351,26 +351,26 @@
 <string name="launcher_settings_open_home_settings_desc">Android\'s own page for choosing the Home app.</string>
 <string name="launcher_settings_override_desc">Catches Home on TVs that ignore the Home app choice (Shield, Google TV).</string>
 <string name="launcher_settings_keep_override_desc">Turns the override back on if Android switches it off.</string>
-<string name="launcher_settings_smooth_volume">Smooth volume buttons</string>
+<string name="launcher_settings_smooth_volume">Smooth Volume Buttons</string>
 <string name="launcher_settings_smooth_volume_desc">Holding volume changes it smoothly while the override is on. Leave off with a soundbar or receiver: it changes the box\'s own volume too.</string>
-<string name="launcher_settings_section_now_playing">Now playing</string>
+<string name="launcher_settings_section_now_playing">Now Playing</string>
 <string name="launcher_settings_now_playing_card">Now Playing on Home</string>
-<string name="launcher_settings_sports_scores">Sports scores on Home</string>
+<string name="launcher_settings_sports_scores">Sports Scores on Home</string>
 <string name="launcher_settings_sports_scores_desc">Your followed teams\' games and scores in the notification bar.</string>
 <string name="launcher_home_sports_live">Live</string>
 <string name="launcher_home_sports_final">Final</string>
 <string name="launcher_home_sports_team_scores">%1$s SCORE!</string>
-<string name="launcher_settings_playing_dots">Playing dots</string>
-<string name="launcher_settings_playing_in_menu">Playing app in side menu</string>
+<string name="launcher_settings_playing_dots">Playing Dots</string>
+<string name="launcher_settings_playing_in_menu">Playing App in Side Menu</string>
 <string name="launcher_settings_section_troubleshooting">Troubleshooting</string>
-<string name="launcher_settings_troubleshooting">Home button tools</string>
+<string name="launcher_settings_troubleshooting">Home Button Tools</string>
 <string name="launcher_settings_show">Show</string>
 <string name="launcher_settings_hide">Hide</string>
-<string name="launcher_settings_home_choice">Android\'s Home app</string>
+<string name="launcher_settings_home_choice">Android\'s Home App</string>
 <string name="launcher_settings_nuvio">Nuvio</string>
 <string name="launcher_settings_other">Other</string>
-<string name="launcher_settings_override">Home button override</string>
-<string name="launcher_settings_keep_override">Keep override on</string>
+<string name="launcher_settings_override">Home Button Override</string>
+<string name="launcher_settings_keep_override">Keep Override On</string>
 <string name="launcher_settings_on">On</string>
 <string name="launcher_settings_off">Off</string>
 <string name="launcher_settings_starting">Starting</string>
