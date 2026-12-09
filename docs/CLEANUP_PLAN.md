@@ -112,7 +112,7 @@ Paste this as the first message of a new AI coding session on this repo:
   commits on `1.2.5` are good templates for the same files: `c8ae7c0` (LiveTvRepository), `4f8a1be`
   (SportsRepository), `36049a0` (Home's Continue Watching), `0c2d758` (details screen). Read them with
   `git show <hash>`; don't cherry-pick, the code under them changed.
-- Unit tests: 5,214 run, 21 fail every time (Search 1, On Demand 11, AutoSync 7, Trakt 2) and 2 are timing flakes. All are listed under "Found along the way";
+- Unit tests: 5,214 run, 20 fail every time (On Demand 11, AutoSync 7, Trakt 2) and 2 are timing flakes. All are listed under "Found along the way";
   none comes from the clean-up. A split must not add to them.
 - Needs a TV or a 1080p Android TV emulator (the cloud machines have no KVM): cold start, scroll frames, memory,
   the screenshot set, the StrictMode report (Step 3), and the splits that wait for a device check (Step 5).
@@ -741,11 +741,10 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       (1, possession now shows only while the game reads "In Progress", `d0d44a4`), `SubtitleCredentialScopeTest` (1,
       `executeSubtitleRequest` goes through `VpnHttpClient.wrap`, stubbed as in `EmbeddedSubtitleTimelineLoaderTest`,
       `0985d6e`).
-- [ ] `SearchViewModelSuggestionsTest` (1, "clearing the field retires the suggestions and the submitted query"):
-      NuvioPlusIPTV's code, not the test. `SearchViewModel.onQueryChanged` treats any change to an empty query as a
-      "recomposition artifact" (focus moving away re-sends ""), so clearing the field keeps the old results and
-      suggestions. Brock to decide: tell a real clear apart (for example, the clear button sends its own event) or
-      accept it and change the test.
+- [x] `SearchViewModelSuggestionsTest` (1, "clearing the field retires the suggestions and the submitted query"):
+      NuvioPlusIPTV's code, not the test. `SearchViewModel.onQueryChanged` took any change to an empty query for a
+      recomposition artifact, so the Clear button emptied the text but kept the old results. `QueryChanged` now
+      carries `cleared`, set only by the Clear button (`8f033d3`).
 - [ ] Fail in NuvioPlusIPTV 1.2.0-beta.4.3's own code too, left for the handoff: `OnDemandHomeViewModelTest` (11 time
       out, also with NuvioPlusIPTV's On Demand files), `AutoSyncReliabilityAndEdgeCasesTest` (7).
 - [ ] Robolectric tests (`BadStreamLinksAutoPlayTest`, `PlaybackLinkCheckTest`, `PlaybackImageCacheTest`) need its Android jars from Maven Central; on a throttled machine they fail before running. Cache them in CI.
