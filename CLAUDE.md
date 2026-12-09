@@ -18,6 +18,7 @@ Read `docs/INDEX.md` (task → files, packages) and `docs/MAP.md` (the launcher'
 - Do the simplest thing that meets the request. Add no speculative features, options or abstractions.
 - Make surgical changes. Touch only what the task needs: no drive-by reformatting, renaming or refactoring.
 - Define what "done" means and verify it (build, test, or reason through the exact code path) before claiming it.
+- Settings titles, labels and section headers are Title Case ("Return to Profile Picker After"); descriptions are sentences.
 
 ## Keep the code small
 - Look for an existing helper or component before writing a new one.
