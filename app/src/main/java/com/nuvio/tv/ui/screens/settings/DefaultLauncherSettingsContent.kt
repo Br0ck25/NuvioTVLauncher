@@ -436,9 +436,12 @@ private fun AppsBackdropMode.label(): String = stringResource(
 @Composable
 private fun AppsRowSize.label(): String = stringResource(
     when (this) {
-        AppsRowSize.SMALL -> R.string.launcher_settings_size_small
-        AppsRowSize.MEDIUM -> R.string.launcher_settings_size_medium
-        AppsRowSize.LARGE -> R.string.launcher_settings_size_large
+        AppsRowSize.COMPACT -> R.string.layout_preset_compact
+        AppsRowSize.DENSE -> R.string.layout_preset_dense
+        AppsRowSize.STANDARD -> R.string.layout_preset_standard
+        AppsRowSize.BALANCED -> R.string.layout_preset_balanced
+        AppsRowSize.COMFORT -> R.string.layout_preset_comfort
+        AppsRowSize.LARGE -> R.string.layout_preset_large
     }
 )
 

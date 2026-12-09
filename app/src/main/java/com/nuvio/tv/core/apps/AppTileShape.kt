@@ -85,25 +85,33 @@ object AppTileShapeStore {
     }
 }
 
-/** How big the Home Apps row's tiles are, against the size of the poster rows. */
-enum class AppsRowSize(val key: String, val scale: Float) {
-    SMALL("small", 0.4f), // half of Medium
-    MEDIUM("medium", 0.8f),
-    /** The size before there was a setting (the poster rows' size). */
-    LARGE("large", 1f);
+/**
+ * How wide the Home Apps row's tiles are: the same six widths, and names, as Layout's poster card widths
+ * (LayoutPosterCardSection).
+ */
+enum class AppsRowSize(val key: String, val widthDp: Int) {
+    COMPACT("compact", 104),
+    DENSE("dense", 112),
+    STANDARD("standard", 120),
+    BALANCED("balanced", 126),
+    COMFORT("comfort", 134),
+    LARGE("large", 140);
 
     companion object {
         private const val PREFS = "launcher_app_tile_shape"
         private const val KEY = "row_size_v2" // sizes changed: earlier choices start again from the default
-        private val _size = MutableStateFlow(MEDIUM)
+        private val _size = MutableStateFlow(BALANCED)
         val size: StateFlow<AppsRowSize> = _size.asStateFlow()
         @Volatile private var loaded = false
 
         fun ensureLoaded(context: Context) {
             if (loaded) return
-            _size.value = values().firstOrNull {
-                it.key == context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null)
-            } ?: MEDIUM
+            val saved = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null)
+            // The earlier three sizes: Small (64dp), Medium (128dp) and Large (160dp).
+            _size.value = values().firstOrNull { it.key == saved } ?: when (saved) {
+                "small" -> COMPACT
+                else -> BALANCED
+            }
             loaded = true
         }
 

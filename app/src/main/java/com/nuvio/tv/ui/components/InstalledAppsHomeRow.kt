@@ -118,7 +118,7 @@ fun InstalledAppsHomeRow(
                         onLongClick = { actionsFor = app },
                         modifier = Modifier.focusRequester(requesters.getOrPut(app.packageName) { androidx.compose.ui.focus.FocusRequester() })
                             .reportAppsRowFocus(app) { viewModel.image(it) },
-                        width = 160.dp * com.nuvio.tv.core.apps.rememberAppsRowSize().scale,
+                        width = com.nuvio.tv.core.apps.rememberAppsRowSize().widthDp.dp,
                         showLabel = false,
                         moving = move.carrying == app.packageName
                     )
