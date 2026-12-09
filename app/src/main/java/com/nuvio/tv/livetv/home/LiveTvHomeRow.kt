@@ -2,6 +2,8 @@ package com.nuvio.tv.livetv.home
 
 
 import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 
 
 import androidx.compose.material.icons.filled.KeyboardArrowUp
@@ -283,6 +285,8 @@ private fun LiveTvHomeRowContent(
     // first channel, so the page doesn't lurch while the row is still growing.
     var catcherFocused by remember { mutableStateOf(false) }
     var rowHasFocus by remember { mutableStateOf(false) }
+    // Up from the row leaves it for the top bar: the row stays open, so Down comes back to it.
+    var leavingUp by remember { mutableStateOf(false) }
     val catcherRequester = remember { androidx.compose.ui.focus.FocusRequester() }
     androidx.compose.runtime.DisposableEffect(catcherRequester) {
         LiveTvHomeReveal.catcher = catcherRequester
@@ -327,12 +331,19 @@ private fun LiveTvHomeRowContent(
                 .fillMaxWidth()
                 // Up leaves the row for what is above it: the update banner, or the TV inputs,
                 // Notifications and Settings buttons (see the spot above). Same in every layout.
+                .onPreviewKeyEvent {
+                    if (it.type == androidx.compose.ui.input.key.KeyEventType.KeyDown) {
+                        leavingUp = it.key == androidx.compose.ui.input.key.Key.DirectionUp
+                    }
+                    false
+                }
                 .onFocusChanged {
                     if (rowHasFocus && !it.hasFocus) {
                         LiveTvHomeFocus.lostAt = android.os.SystemClock.uptimeMillis()
-                        // Highlight gone back into your rows (or anywhere else): tuck the row away.
-                        LiveTvHomeReveal.open.value = false
+                        // Highlight gone back into your rows (or anywhere else but up): tuck the row away.
+                        if (!leavingUp) LiveTvHomeReveal.open.value = false
                     }
+                    if (it.hasFocus) leavingUp = false
                     rowHasFocus = it.hasFocus
                     LiveTvHomeFocus.rowHasFocus = it.hasFocus
                 }
