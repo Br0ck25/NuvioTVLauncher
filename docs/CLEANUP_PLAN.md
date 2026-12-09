@@ -79,7 +79,7 @@ what's left to do on the new base.
 - [ ] Step 5: large files split again, 149 files over about 800 lines. Next; see "Files to split next" in the
       Handoff section.
 - [ ] Steps 6 to 9 as written below, against the new code.
-- [ ] Unit tests: get the full run back to green (failures from before the move are listed below).
+- [x] Unit tests: get the full run back to green (failures from before the move are listed below). Dec 9: 5,214 run, all pass, 1 skipped.
 
 ## Handoff: picking up from here (Dec 9)
 
@@ -112,8 +112,8 @@ Paste this as the first message of a new AI coding session on this repo:
   commits on `1.2.5` are good templates for the same files: `c8ae7c0` (LiveTvRepository), `4f8a1be`
   (SportsRepository), `36049a0` (Home's Continue Watching), `0c2d758` (details screen). Read them with
   `git show <hash>`; don't cherry-pick, the code under them changed.
-- Unit tests: 5,214 run, 20 fail every time (On Demand 11, AutoSync 7, Trakt 2) and 2 are timing flakes. All are listed under "Found along the way";
-  none comes from the clean-up. A split must not add to them.
+- Unit tests: 5,214 run and all pass (Dec 9); `StalkerMimeProbeTest` and `RecordingOptimizationPreferencesTest`
+  sometimes fail under load and pass on a rerun. A split must keep the run green.
 - Needs a TV or a 1080p Android TV emulator (the cloud machines have no KVM): cold start, scroll frames, memory,
   the screenshot set, the StrictMode report (Step 3), and the splits that wait for a device check (Step 5).
 
@@ -220,7 +220,7 @@ python3 scripts/gen_map.py      # after adding or removing a file; CI fails if d
 
 - Two OkHttp versions: the `full` flavor gets OkHttp 5 (through NiceHttp), `playstore` OkHttp 4, where
   `Response.body` is nullable. Code both compile must work with both (`checkNotNull(response.body)`).
-- The full test run's failures are listed under "Found along the way"; compare against that list, not zero.
+- The full test run is green (Dec 9); a failure after a split comes from the split, unless it is one of the two load flakes below.
   `StalkerMimeProbeTest` and `RecordingOptimizationPreferencesTest` fail now and then under load and pass alone.
 - `LiveTvRepository.channels` and `programs` add the list channels through `stateIn` on the IO scope, so their
   `value` lags a moment behind `_channels`; keep that in mind if a split touches them.
@@ -277,8 +277,7 @@ Record before Step 4 starts. Every later change is compared against these number
 
 - [x] Both flavors build (`assembleFullRelease`, `assemblePlaystoreRelease`). The full release needs more than
       15 GB of RAM with an 8 GB Gradle heap; with the release workflow's 5 GB heap it builds.
-- [ ] All unit tests pass: `./gradlew testFullDebugUnitTest` (count recorded below; the 27 failures are listed
-      under "Found along the way" and are fixed in the step that owns their package).
+- [x] All unit tests pass: `./gradlew testFullDebugUnitTest` (Dec 9: 5,214 run, all pass, 1 skipped).
 - [x] APK size per ABI (`scripts/check-apk-size.sh`): all six release APKs pass the guard.
 - [x] Build times: clean `assembleFullDebug`, and incremental after a one-line change, with the machine's core count.
 
