@@ -67,25 +67,9 @@ jobs:
             exit 1
           fi
 
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: "17"
-          cache: gradle
-      # The native code needs these. The DV7 bridge and the VPN HTTP tunnel (vpn-android) are built with the Android NDK,
-      # and the tunnel is Go compiled with CGO. Install the exact versions the build asks for instead of relying on the runner image.
-      - name: Set up Android NDK
-        run: |
-          SDKMANAGER="${ANDROID_HOME:-$ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager"
-          yes | "$SDKMANAGER" --licenses > /dev/null || true
-          "$SDKMANAGER" "ndk;29.0.14206865" "cmake;3.22.1"
-
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: vpn-android/native/go.mod
-          # Keeps Go's downloaded modules and compiled packages between runs (the tunnel is built for four CPU types).
-          cache: true
-          cache-dependency-path: vpn-android/native/go.sum
+      # Java, Gradle, the NDK, CMake and Go, with their downloads and Gradle's build cache kept between runs.
+      - name: Set up the Android build
+        uses: ./.github/actions/android-setup
 
       # The app's keys. Starts from the LOCAL_PROPERTIES_BASE64 secret (a base64 copy of local.properties:
       # the Nuvio sign-in server and the other service keys), then any individual secret below replaces

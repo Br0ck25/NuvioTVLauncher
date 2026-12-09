@@ -700,7 +700,12 @@ split comes after Step 5, whose file splits show where the module boundaries are
       sources, ran git in the empty folder, reached this repository and failed.
 - [ ] A fast developer variant: arm64-v8a only, no minify or resource shrinking, no baseline profile. Documented as the one to build while working.
 - [ ] Native libraries (DVR, Usenet, OpenVPN and its Go engine, FFmpeg downmix, J2V8, libdovi): build once per version and reuse the `.so` files, instead of rebuilding them in every build.
-- [ ] CI: cache the NDK and CMake, Gradle's build cache and Robolectric's Android jars between runs; review the release build's `--no-daemon` and `--max-workers=2`.
+- [x] CI: cache the NDK and CMake, Gradle's build cache and Robolectric's Android jars between runs; review the release build's `--no-daemon` and `--max-workers=2`.
+      The build workflows share `.github/actions/android-setup`: Java, `setup-gradle` (downloads and the build cache;
+      every run but a pull request saves it, since builds run from branches other than dev), Go with its module cache
+      (only `release.yml` had it), and the NDK and CMake kept with `actions/cache`, so sdkmanager runs on a miss only.
+      Robolectric's jars need no cache: CI runs only the updater tests, and none of them uses Robolectric. The release
+      build keeps `--no-daemon` and `--max-workers=2`: they hold its memory to the runner's (the 5 GB heap and swap step).
 - [ ] Turn off Android build features nothing uses (AIDL, RenderScript, shaders, BuildConfig in modules that don't read it).
 - [ ] Feature modules: split `app` into modules (`livetv`, `player`, `music`, `youtube`, `launcher`, shared `core` and `ui`), so a change recompiles only its module and modules compile in parallel.
 
