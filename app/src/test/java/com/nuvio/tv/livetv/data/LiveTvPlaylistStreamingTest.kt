@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.data
 
+import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.livetv.model.PlaylistGroupOrder
 import com.nuvio.tv.livetv.model.PlaylistSource
@@ -8,7 +9,10 @@ import io.mockk.mockk
 import java.io.File
 import java.util.UUID
 import kotlin.coroutines.intrinsics.suspendCoroutineUninterceptedOrReturn
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Test
@@ -53,6 +57,14 @@ class LiveTvPlaylistStreamingTest {
             .invoke(repo, "fixture", continuation)
     }
 
+    /** The built rows, once [LiveTvRepository.channels] (which adds the viewer's list channels on its IO scope) has caught up. */
+    @Suppress("UNCHECKED_CAST")
+    private suspend fun rows(repo: LiveTvRepository): List<LiveChannel> {
+        val built = (LiveTvRepository::class.java.getDeclaredField("_channels").apply { isAccessible = true }
+            .get(repo) as StateFlow<List<LiveChannel>>).value
+        return withTimeout(5_000) { repo.channels.first { it == built } }
+    }
+
     private fun markedPlaylist(live: Int = 50, vod: Int = 50): String = buildString {
         appendLine("#EXTM3U url-tvg=\"http://fixture.test/guide.xml\" catchup=\"append\" catchup-days=\"7\" tvg-shift=\"+1.5\"")
         // Removed only after the full marked/unmarked ratio is known. Its explicit number and
@@ -86,7 +98,7 @@ class LiveTvPlaylistStreamingTest {
         playlists = listOf(first, second)
         val repo = repository()
         build(repo)
-        val rows = repo.channels.value
+        val rows = rows(repo)
         assertEquals(53, rows.size)
         assertEquals((1..50).toList() + listOf(51, 7, 53), rows.map { it.number })
         assertEquals("${first.id}|same|Show S01E02", rows[0].key)
@@ -114,7 +126,7 @@ class LiveTvPlaylistStreamingTest {
             playlists = listOf(source)
             val repo = repository(settings)
             build(repo)
-            val rows = repo.channels.value
+            val rows = rows(repo)
             assertEquals(500, rows[0].number)
             assertEquals(501, rows[1].number)
             assertEquals("${source.id}|same|Show S01E02", rows[0].key)
@@ -137,7 +149,7 @@ class LiveTvPlaylistStreamingTest {
         playlists = listOf(broken, good)
         val repo = repository()
         build(repo)
-        val row = repo.channels.value.single()
+        val row = rows(repo).single()
         assertEquals("Good", row.name)
         assertEquals(1, row.number)
         assertEquals(good.id, row.sourceId)
