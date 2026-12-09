@@ -763,6 +763,14 @@ Files allowed over 800 lines, and dead-code reports deliberately kept, with the 
 
 Problems noticed while working on another item. Add a line; whoever takes it moves it into the right step.
 
+**Seen on a device, cause not found yet** (Dec 9; need a logcat of the repro):
+
+- [ ] Sports → game → full player: Back to hide the info bar, then Back again, returns to the game page with
+      the side menu open (a further Back reaches Sports with it still open). Waiting for the bar to go away
+      first, then Back, works. Ruled out: the player's Back branches all set `longPressBackHeld`, and the
+      route change collapses a menu already open, so something opens it after Sports is back.
+- [ ] Same path: the game page's mini player stays black after coming back from the full player.
+
 **Unit tests that already fail** (on `dev` and `1.2.5` before the merge too):
 
 - [x] `CatalogOrderViewModelTest` (5): positions off by one since the Apps row is listed among the collections. Fixed on `1.3.0-npi`.
