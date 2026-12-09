@@ -293,19 +293,23 @@ Still to do, on a TV or a 1080p Android TV emulator (the cloud build machine has
 - [ ] Turn on StrictMode in debug builds (disk and network on the main thread), and list what it reports under "Found along the way".
       On since `afc1649` (`NuvioApplication.onCreate`, logcat tag `StrictMode`); the report still needs a device run.
 
-| Measure | Baseline | Now |
-|---|---|---|
-| APK size, arm64-v8a (full / playstore) | 91 / 87 MB | |
-| APK size, armeabi-v7a (full / playstore) | 87 / 83 MB | |
-| APK size, universal (full / playstore) | 133 / 128 MB | |
-| Cold start (median) | | |
-| Home scroll, dropped frames | | |
-| Guide scroll, dropped frames | | |
-| Memory on Home after 5 min | | |
-| Kotlin compile, full debug (min) | 9.5 (4 cores, 2 workers; Dec 8) | |
-| Clean debug APK build (min) | 20.2 (`clean`, no build cache, 4 cores, 2 workers) | |
-| Incremental debug build, one-line change (min) | 3.7 (8 GB Gradle heap; fails at the repo's 6 GB) | |
-| Unit tests (passed / total) | 4,586 / 4,615 (27 failed, 2 skipped; 2026-12-08) | |
+| Measure | Baseline (1.2.5, Dec 8) | 1.3.0 baseline (Dec 9) | Now |
+|---|---|---|---|
+| APK size, arm64-v8a (full / playstore) | 91 / 87 MB | 92 / 88 MB | |
+| APK size, armeabi-v7a (full / playstore) | 87 / 83 MB | 88 / 85 MB | |
+| APK size, universal (full / playstore) | 133 / 128 MB | 138 / 133 MB | |
+| Cold start (median) | | | |
+| Home scroll, dropped frames | | | |
+| Guide scroll, dropped frames | | | |
+| Memory on Home after 5 min | | | |
+| Kotlin compile, full debug (min) | 9.5 (4 cores, 2 workers; Dec 8) | 6.7 | |
+| Clean debug APK build (min) | 20.2 (`clean`, no build cache, 4 cores, 2 workers) | 18.2 | |
+| Incremental debug build, one-line change (min) | 3.7 (8 GB Gradle heap; fails at the repo's 6 GB) | 3.5 (8 GB heap) | |
+| Unit tests (passed / total) | 4,586 / 4,615 (27 failed, 2 skipped; 2026-12-08) | 5,181 / 5,214 (32 failed, 2 of them flaky; 1 skipped) | |
+| Release build, full / playstore (min) | 13.6 / 19.0 | 32.5 / 19.4 (5 GB Gradle heap) | |
+
+The 1.3.0 APK sizes and release build times are from `5758a88`, before the Step 4 redo; the debug build times and
+test count from `f0a2471`, after it.
 
 ## Step 4: Dead code (whole repo, no features removed)
 
