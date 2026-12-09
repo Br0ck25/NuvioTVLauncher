@@ -1016,6 +1016,16 @@ private fun WideCardContent(
                             color = NuvioTheme.colors.TextPrimary
                         )
                     }
+                    // The episode (S1E10) on the show's line, as on the poster cards.
+                    if (episodeStr != null) {
+                        Text(
+                            text = episodeStr,
+                            modifier = Modifier.padding(start = NuvioTheme.spacing.xs),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = NuvioTheme.extendedColors.textSecondary,
+                            maxLines = 1
+                        )
+                    }
                     if (showBadge) {
                         Box(
                             modifier = Modifier
@@ -1035,15 +1045,6 @@ private fun WideCardContent(
                         }
                     }
                 }
-                // Both lines are always laid out so a movie with no episode data keeps the same shape as a show.
-                Text(
-                    text = episodeStr.orEmpty(),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = NuvioTheme.extendedColors.textSecondary,
-                    maxLines = 1,
-                    minLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
                 Box(modifier = Modifier.fillMaxWidth()) {
                     FocusMarqueeText(
                         text = episodeTitle.orEmpty(),
@@ -1097,20 +1098,26 @@ private fun ContinueWatchingCardText(
     titleMarqueeActive: Boolean,
     episodeTitle: String?
 ) {
-    if (episodeStr != null) {
-        Text(
-            text = episodeStr,
-            style = MaterialTheme.typography.labelMedium,
-            color = NuvioTheme.colors.TextPrimary
-        )
+    // The episode (S1E10) on the show's line, as on the poster cards.
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.weight(1f, fill = false)) {
+            FocusMarqueeText(
+                text = titleText,
+                focused = titleMarqueeActive,
+                style = titleStyle,
+                color = NuvioTheme.colors.TextPrimary
+            )
+        }
+        if (episodeStr != null) {
+            Text(
+                text = episodeStr,
+                modifier = Modifier.padding(start = NuvioTheme.spacing.xs),
+                style = MaterialTheme.typography.labelMedium,
+                color = NuvioTheme.colors.TextPrimary,
+                maxLines = 1
+            )
+        }
     }
-
-    FocusMarqueeText(
-        text = titleText,
-        focused = titleMarqueeActive,
-        style = titleStyle,
-        color = NuvioTheme.colors.TextPrimary
-    )
 
     episodeTitle?.let { title ->
         Text(
