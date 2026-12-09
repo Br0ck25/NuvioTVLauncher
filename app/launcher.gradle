@@ -136,3 +136,8 @@ tasks.matching { it.name == "downloadAudioSyncRuntime" }.configureEach { enabled
 if (providers.environmentVariable("CI").orNull != "true") {
     tasks.matching { it.name.startsWith("lintVital") && it.name.endsWith("Debug") }.configureEach { enabled = false }
 }
+// vpn-android keeps its CMake state in .cxx but its fetched OpenVPN sources under build/, which clean deletes. CMake
+// then took the sources as fetched and ran git in an empty folder, reaching this repository: the next build failed.
+rootProject.findProject(":vpn-android")?.tasks?.matching { it.name == "clean" }?.configureEach {
+    delete(rootProject.file("vpn-android/.cxx"))
+}
