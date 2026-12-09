@@ -6,7 +6,6 @@ plugins {
 android {
     namespace = "com.liskovsoft.youtubeapi"
     compileSdk = 36
-    buildFeatures { buildConfig = true }
     defaultConfig { minSdk = 24 }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_1_8

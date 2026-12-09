@@ -706,7 +706,9 @@ split comes after Step 5, whose file splits show where the module boundaries are
       (only `release.yml` had it), and the NDK and CMake kept with `actions/cache`, so sdkmanager runs on a miss only.
       Robolectric's jars need no cache: CI runs only the updater tests, and none of them uses Robolectric. The release
       build keeps `--no-daemon` and `--max-workers=2`: they hold its memory to the runner's (the 5 GB heap and swap step).
-- [ ] Turn off Android build features nothing uses (AIDL, RenderScript, shaders, BuildConfig in modules that don't read it).
+- [x] Turn off Android build features nothing uses (AIDL, RenderScript, shaders, BuildConfig in modules that don't read it).
+      BuildConfig is off in `youtubeapi` and `mediaserviceinterfaces`, which never read it (`sharedutils` does, and
+      keeps it). AIDL, RenderScript and shaders were already off: Android Gradle Plugin 8 turns them off by default.
 - [ ] Feature modules: split `app` into modules (`livetv`, `player`, `music`, `youtube`, `launcher`, shared `core` and `ui`), so a change recompiles only its module and modules compile in parallel.
 
 ## Step 9: Finding and reusing code
