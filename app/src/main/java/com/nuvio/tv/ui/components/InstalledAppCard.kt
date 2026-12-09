@@ -28,6 +28,8 @@ import androidx.tv.material3.Icon
 import com.nuvio.tv.R
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -114,6 +116,8 @@ fun InstalledAppCard(
         modifier = rootModifier.width(com.nuvio.tv.core.apps.AppTileShapeStore.widthFor(width, tileShape)),
         horizontalAlignment = if (tileShape.usesIcon) Alignment.CenterHorizontally else Alignment.Start
     ) {
+        // A pill's rounded end would cut its hidden badges off: they sit over its corner instead, outside the tile.
+        Box(Modifier.fillMaxWidth()) {
         Card(
             onClick = onClick,
             onLongClick = onLongClick,
@@ -181,16 +185,10 @@ fun InstalledAppCard(
                         )
                     }
                 }
-                if (showHiddenBadges && (app.hidden || app.hiddenOnPage)) {
-                    Row(
-                        modifier = Modifier.align(Alignment.BottomEnd).padding(6.dp),
-                        horizontalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        if (app.hidden) HiddenBadge(Icons.Default.Home, stringResource(R.string.app_badge_hidden_home))
-                        if (app.hiddenOnPage) HiddenBadge(Icons.Default.Apps, stringResource(R.string.app_badge_hidden_page))
-                    }
-                }
+                if (!isPill) HiddenBadges(app, showHiddenBadges, Modifier.align(Alignment.BottomEnd).padding(6.dp))
             }
+        }
+        if (isPill) HiddenBadges(app, showHiddenBadges, Modifier.align(Alignment.BottomEnd).offset(x = 4.dp, y = 4.dp))
         }
         // On Home, a name shown only for the highlighted icon tile may be wider than the tile (only one shows
         // at a time), so it isn't cut down to a few letters; names always shown stay within their tile, on two lines.
@@ -207,6 +205,16 @@ fun InstalledAppCard(
                 .padding(top = 8.dp, start = 2.dp, end = 2.dp)
                 .alpha(if (nameShown) 1f else 0f)
         )
+    }
+}
+
+/** Where the app is hidden (Home row, Apps page), when the screen shows it. */
+@Composable
+private fun HiddenBadges(app: com.nuvio.tv.core.apps.InstalledApp, show: Boolean, modifier: Modifier) {
+    if (!show || !(app.hidden || app.hiddenOnPage)) return
+    Row(modifier = modifier, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        if (app.hidden) HiddenBadge(Icons.Default.Home, stringResource(R.string.app_badge_hidden_home))
+        if (app.hiddenOnPage) HiddenBadge(Icons.Default.Apps, stringResource(R.string.app_badge_hidden_page))
     }
 }
 
