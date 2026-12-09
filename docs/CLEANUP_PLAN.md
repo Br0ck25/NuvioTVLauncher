@@ -404,7 +404,11 @@ Fix what the profiler and StrictMode show first. Then make the structure easier 
       `requiredDuringPlayback` and `runMatch` stay members (tests mock or call them); two tests that reached the last
       two by reflection now call them directly, and one mock names its fixture's `videos` explicitly, since the
       repository's own `videos` is visible to it now.
-- [ ] `core/server/AddonWebPage.kt` (3,468)
+- [x] `core/server/AddonWebPage.kt` (3,468)
+      Done: 257 lines. Its styles (two files) and script (four files, by part of the page) moved word for word
+      into constants and `AddonWebPageValues` extensions beside it; the script's values (strings, the three
+      "allow" flags, tabs) come from that class under the same names. The page it builds is unchanged: the
+      parts put back into the template give the old template text exactly.
 - [ ] `MainActivity.kt` (3,347)
 - [ ] `ui/screens/detail/MetaDetailsViewModel.kt` (3,290)
 - [ ] `livetv/player/LiveTvPlaybackController.kt` (3,274)
@@ -671,7 +675,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-09 | 5 | Bug: Back from full screen to a Sports game page no longer opens the side menu | this commit |
+| 2026-12-09 | 5 | Large files: AddonWebPage's styles and script moved into six files | this commit |
+| 2026-12-09 | 5 | Bug: Back from full screen to a Sports game page no longer opens the side menu | 94d3e8a |
 | 2026-12-09 | 5 | Bug: holding OK on a Sports tile no longer also presses the game page's first item | 2c79e26 |
 | 2026-12-09 | 5 | Large files: SportsRepository split into eight files by responsibility | 4f8a1be |
 | 2026-12-08 | 5 | Large files: Continue Watching split into Next Up, enrichment, metadata and pipeline | 36049a0 |
