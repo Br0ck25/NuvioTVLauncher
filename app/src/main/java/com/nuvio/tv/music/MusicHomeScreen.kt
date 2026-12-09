@@ -324,7 +324,9 @@ internal fun MusicCuratedSongsRow(
     Column(Modifier.fillMaxWidth()) {
         MusicSectionHeader(title = title, subtitle = subtitle)
         Spacer(Modifier.height(10.dp))
+        val first = remember { androidx.compose.ui.focus.FocusRequester() }
         LazyRow(
+            modifier = Modifier.musicRowEntry(first),
             contentPadding = PaddingValues(horizontal = 27.dp),
             horizontalArrangement = Arrangement.spacedBy(14.dp)
         ) {
@@ -334,6 +336,7 @@ internal fun MusicCuratedSongsRow(
             ) { index, song ->
                 MusicCard(
                     item = song.toCuratedShelfItem(),
+                    modifier = Modifier.musicFirstTile(first, index),
                     onClick = { onPlay(songs, index) }
                 )
             }
@@ -352,13 +355,16 @@ private fun MusicCuratedMixesRow(
     Column(Modifier.fillMaxWidth()) {
         MusicSectionHeader(title = title, subtitle = subtitle)
         Spacer(Modifier.height(10.dp))
+        val first = remember { androidx.compose.ui.focus.FocusRequester() }
         LazyRow(
+            modifier = Modifier.musicRowEntry(first),
             contentPadding = PaddingValues(horizontal = 27.dp),
             horizontalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            itemsIndexed(mixes, key = { _, mix -> mix.id }) { _, mix ->
+            itemsIndexed(mixes, key = { _, mix -> mix.id }) { index, mix ->
                 val cover = mix.tracks.firstOrNull()
                 MusicCard(
+                    modifier = Modifier.musicFirstTile(first, index),
                     item = ShelfItem(
                         title = mix.name,
                         subtitle = mix.artists.joinToString(" · "),
@@ -383,12 +389,15 @@ private fun MusicCuratedPlaylistsRow(
     Column(Modifier.fillMaxWidth()) {
         MusicSectionHeader(title = stringResource(R.string.music_home_your_playlists))
         Spacer(Modifier.height(10.dp))
+        val first = remember { androidx.compose.ui.focus.FocusRequester() }
         LazyRow(
+            modifier = Modifier.musicRowEntry(first),
             contentPadding = PaddingValues(horizontal = 27.dp),
             horizontalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            itemsIndexed(playlists, key = { _, playlist -> playlist.id }) { _, playlist ->
+            itemsIndexed(playlists, key = { _, playlist -> playlist.id }) { index, playlist ->
                 MusicCard(
+                    modifier = Modifier.musicFirstTile(first, index),
                     item = ShelfItem(
                         title = playlist.name,
                         subtitle = if (playlist.songs.size == 1) "1 song" else "${playlist.songs.size} songs",
@@ -413,12 +422,15 @@ private fun MusicCuratedAccountPlaylistsRow(
     Column(Modifier.fillMaxWidth()) {
         MusicSectionHeader(title = stringResource(R.string.music_home_from_account))
         Spacer(Modifier.height(10.dp))
+        val first = remember { androidx.compose.ui.focus.FocusRequester() }
         LazyRow(
+            modifier = Modifier.musicRowEntry(first),
             contentPadding = PaddingValues(horizontal = 27.dp),
             horizontalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            itemsIndexed(playlists, key = { _, playlist -> playlist.id }) { _, playlist ->
+            itemsIndexed(playlists, key = { _, playlist -> playlist.id }) { index, playlist ->
                 MusicCard(
+                    modifier = Modifier.musicFirstTile(first, index),
                     item = ShelfItem(
                         title = playlist.title,
                         subtitle = playlist.count?.let { count ->
