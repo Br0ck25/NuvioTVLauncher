@@ -730,7 +730,7 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 - [x] `LauncherManifestTest` (3): reads only `src/main/AndroidManifest.xml`; the HOME filter and accessibility service are in `src/launcher/AndroidManifest.xml`. Fixed on `1.3.0-npi`.
 - [x] `SettingsCatalogTest` (1): doesn't expect the Curio settings category Nuvio One added in beta.5.1. Fixed on `1.3.0-npi`.
 - [x] `LiveTvImportProgressPreferencesTest` (3), `MdbListLibraryServiceTest` (2), `RecordingNameTest` (1): pass after the move.
-- [ ] `TraktAuthServiceTest` (2): the refresh tests need `TRAKT_CLIENT_ID` (Trakt's public app ID) set at build time; without it the service skips the refresh. Sign-in uses PKCE, so no client secret is needed; the release workflow no longer requires one (`8165c5a`).
+- [x] `TraktAuthServiceTest` (2): the refresh tests need `TRAKT_CLIENT_ID` (Trakt's public app ID) set at build time; without it the service skips the refresh. The tests now spy the service and report the credentials as present (`9ba5205`). Sign-in uses PKCE, so no client secret is needed; the release workflow no longer requires one (`8165c5a`).
 - [x] `LiveTvPlaylistStreamingTest` (1): `LiveTvRepository.channels` adds the list channels through `stateIn` on the IO
       scope, so `channels.value` lags a moment behind a rebuild. The test now waits until it equals the built rows
       (`df94c69`). The code is fine: every other reader of `channels.value` acts on a user action or a timer.
@@ -745,8 +745,11 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       NuvioPlusIPTV's code, not the test. `SearchViewModel.onQueryChanged` took any change to an empty query for a
       recomposition artifact, so the Clear button emptied the text but kept the old results. `QueryChanged` now
       carries `cleared`, set only by the Clear button (`8f033d3`).
-- [ ] Fail in NuvioPlusIPTV 1.2.0-beta.4.3's own code too, left for the handoff: `OnDemandHomeViewModelTest` (11 time
-      out, also with NuvioPlusIPTV's On Demand files), `AutoSyncReliabilityAndEdgeCasesTest` (7).
+- [x] Failed in NuvioPlusIPTV 1.2.0-beta.4.3's own code too, fixed in the tests: `OnDemandHomeViewModelTest` (11
+      timed out: unit tests run without the app's resources, so the playlist chooser's `getString` threw and Home never
+      published; the fixture's Application now answers it, `5e50c84`), `AutoSyncReliabilityAndEdgeCasesTest` (7: subtitle
+      loads go through `VpnHttpClient.wrap`, which refuses calls without the VPN layer; the shared `VpnPassThroughRule`
+      hands them straight through, `faed959`).
 - [ ] Robolectric tests (`BadStreamLinksAutoPlayTest`, `PlaybackLinkCheckTest`, `PlaybackImageCacheTest`) need its Android jars from Maven Central; on a throttled machine they fail before running. Cache them in CI.
 
 **Build** (for Step 8):
