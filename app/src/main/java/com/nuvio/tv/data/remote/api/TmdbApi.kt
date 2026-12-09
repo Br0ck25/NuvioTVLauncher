@@ -56,7 +56,7 @@ interface TmdbApi {
         @Query("language") language: String? = null
     ): Response<TmdbDetailsResponse>
 
-    /** Live TV fork: On Demand titles looked up by name (their artwork and original language). */
+    /** On Demand titles looked up by name (their artwork and original language). */
     @GET("search/movie")
     suspend fun searchMovies(
         @Query("api_key") apiKey: String,
@@ -177,7 +177,7 @@ interface TmdbApi {
         @Query("api_key") apiKey: String
     ): Response<TmdbNetworkDetailsResponse>
 
-    /** Live TV fork: TMDB's trending movies or shows ([mediaType] "movie" or "tv") this week. */
+    /** TMDB's trending movies or shows ([mediaType] "movie" or "tv") this week. */
     @GET("trending/{media_type}/week")
     suspend fun getTrending(
         @Path("media_type") mediaType: String,
@@ -185,7 +185,7 @@ interface TmdbApi {
         @Query("page") page: Int = 1
     ): Response<TmdbDiscoverResponse>
 
-    /** Live TV fork: TMDB's popular or top rated movies or shows ([list] "popular" or "top_rated"). */
+    /** TMDB's popular or top rated movies or shows ([list] "popular" or "top_rated"). */
     @GET("{media_type}/{list}")
     suspend fun getTitleList(
         @Path("media_type") mediaType: String,

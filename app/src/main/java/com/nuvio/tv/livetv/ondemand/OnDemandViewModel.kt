@@ -150,7 +150,7 @@ class OnDemandViewModel @Inject constructor(
         val show = if (item.kind == VodKind.SERIES) clean.replace(SEASON_TAIL, "").trim().takeIf { it.length >= 2 && it != clean } else null
         // A year at the end with just a space ("Troll 2 2025"): the name without it, after the full one.
         val noYear = OnDemandDatabase.withoutTrailingYear(clean)
-        // Fork: words in parentheses are searched with (they are part of the title), then without.
+        // Words in parentheses are searched with (they are part of the title), then without.
         return listOfNotNull(clean, noYear, VodTitleMatch.withoutParens(clean), show, after?.takeIf { it.length >= 2 }).distinct()
     }
 

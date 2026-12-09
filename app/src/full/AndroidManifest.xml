@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Live TV fork: on-screen crash reports. -->
+<!-- On-screen crash reports. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
@@ -30,7 +30,7 @@
             </intent-filter>
         </receiver>
 
-        <!-- Live TV fork: lets app buttons (Netflix, YouTube, music…) be used in Nuvio when the user turns it on. -->
+        <!-- Lets app buttons (Netflix, YouTube, music…) be used in Nuvio when the user turns it on. -->
         <service
             android:name="com.nuvio.tv.remote.helper.AppButtonHelperService"
             android:exported="false"
@@ -56,7 +56,7 @@
             android:excludeFromRecents="true"
             android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen" />
 
-        <!-- Live TV fork: Live TV icons (one per icon color). Fork: the Nuvio TV Launcher icon (the
+        <!-- Live TV icons (one per icon color). The Nuvio TV Launcher icon (the
              AppIconDefault alias in the main manifest) is the one enabled by default; these are the optional
              "Live TV badge on the icon" versions (Settings > Appearance > App icon). Don't disable the main
              alias with an <activity> element of the same name: the manifest merger cannot match it to an

@@ -245,7 +245,7 @@ fun YouTubeScreen(
             viewModel.selectTab(state.tab)
         }
     }
-    com.nuvio.tv.launcher.OneTubeAutoSignIn( // Fork: signed out, the sign-in card shows straight away
+    com.nuvio.tv.launcher.OneTubeAutoSignIn( // Signed out, the sign-in card shows straight away
         needed = account.checked && !account.signedIn && !state.signedIn && !state.loading && state.subTitle == null &&
             account.code == null && (state.tab.needsSignIn || (state.tab == YtTab.HOME && state.isEmpty)),
         code = account.code, failed = account.error != null
@@ -343,13 +343,13 @@ fun YouTubeScreen(
             Column {
                 Box(Modifier.fillMaxWidth().height(64.dp)) {
                     // Clock on the far left, when it's on in Settings.
-                    if (YouTubeSettings.showClock(appContext) && !com.nuvio.tv.mobile.rememberIsMobileView()) { // Fork: no clock on a phone
+                    if (YouTubeSettings.showClock(appContext) && !com.nuvio.tv.mobile.rememberIsMobileView()) { // No clock on a phone
                         HeaderClock(Modifier.align(Alignment.CenterStart))
                     }
                     // The OneTube tile and page name sit dead centre, whatever is either side.
                     Row(
                         Modifier
-                            .align(if (com.nuvio.tv.mobile.rememberIsMobileView()) Alignment.CenterStart else Alignment.Center) // Fork: the mark at the start on a phone
+                            .align(if (com.nuvio.tv.mobile.rememberIsMobileView()) Alignment.CenterStart else Alignment.Center) // The mark at the start on a phone
                             .widthIn(max = if (searchExpanded) 220.dp else 320.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -359,7 +359,7 @@ fun YouTubeScreen(
                             contentDescription = null,
                             modifier = Modifier.size(36.dp)
                         )
-                        if (!com.nuvio.tv.mobile.rememberIsMobileView() || state.subTitle != null) Text( // Fork: just the mark on a phone
+                        if (!com.nuvio.tv.mobile.rememberIsMobileView() || state.subTitle != null) Text( // Just the mark on a phone
                             state.subTitle ?: "OneTube",
                             color = Color.White,
                             fontSize = 26.sp,
@@ -609,7 +609,7 @@ fun YouTubeScreen(
                         }
                         // With every tab switched on the strip can be wider than the TV; the
                         // chevrons say there are more tabs that way instead of leaving them hidden.
-                        if (tabScrollState.value > 0 && !com.nuvio.tv.mobile.rememberIsMobileView()) { // Fork: no arrows on a phone
+                        if (tabScrollState.value > 0 && !com.nuvio.tv.mobile.rememberIsMobileView()) { // No arrows on a phone
                             RowScrollCue(Alignment.CenterStart, Icons.AutoMirrored.Filled.KeyboardArrowLeft)
                         }
                         if (tabScrollState.value < tabScrollState.maxValue && !com.nuvio.tv.mobile.rememberIsMobileView()) {
@@ -836,7 +836,7 @@ private fun Content(
 
         showAccounts -> AccountsPanel(account, onSelectAccount, onAddAccount, onSignOut)
 
-        state.loading || com.nuvio.tv.launcher.OneTubeAutoSignInState.covering -> // Fork: spinner until the sign-in card
+        state.loading || com.nuvio.tv.launcher.OneTubeAutoSignInState.covering -> // Spinner until the sign-in card
             Box(Modifier.fillMaxSize(), Alignment.Center) { CircularProgressIndicator(color = YtRed) }
 
         !account.checked && !state.signedIn && state.subTitle == null && (state.tab.needsSignIn || state.tab == YtTab.HOME) ->
@@ -1168,7 +1168,7 @@ private fun SignInPanel(account: YouTubeAccountState, onCancel: () -> Unit) {
             runCatching { QrCodeGenerator.generate(link, 480, margin = 1).asImageBitmap() }.getOrNull()
         }
     }
-    if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Fork: code boxes and a tappable link on a phone, no QR
+    if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Code boxes and a tappable link on a phone, no QR
         Box(Modifier.fillMaxSize(), Alignment.Center) {
             com.nuvio.tv.mobile.MobileSignIn(stringResource(R.string.onetube_sign_in_title), stringResource(R.string.onetube_phone_code_hint, account.url), account.url, account.activateLink, account.code.orEmpty(), stringResource(R.string.onetube_waiting_approval), stringResource(R.string.action_cancel), onCancel)
         }
@@ -1691,7 +1691,7 @@ private fun looksLikeYouTubeTime(value: String): Boolean =
 /** Small edge chevrons, so a row with more cards off-screen says so without a stringResource(R.string.onetube_see_all) button. */
 @Composable
 private fun BoxScope.RowScrollCues(state: LazyListState) {
-    if (com.nuvio.tv.mobile.rememberIsMobileView()) return // Fork: swipe instead of arrows on a phone
+    if (com.nuvio.tv.mobile.rememberIsMobileView()) return // Swipe instead of arrows on a phone
     if (state.canScrollBackward) RowScrollCue(Alignment.CenterStart, Icons.AutoMirrored.Filled.KeyboardArrowLeft)
     if (state.canScrollForward) RowScrollCue(Alignment.CenterEnd, Icons.AutoMirrored.Filled.KeyboardArrowRight)
 }

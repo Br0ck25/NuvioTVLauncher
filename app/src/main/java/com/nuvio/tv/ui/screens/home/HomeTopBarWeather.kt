@@ -37,7 +37,7 @@ import java.net.URL
 import java.util.Locale
 
 /**
- * Launcher: the temperature under the clock, as beacon shows it. Android has no weather for apps to read, so this
+ * The temperature under the clock, as beacon shows it. Android has no weather for apps to read, so this
  * asks two free services with no account or key, using only Android's own networking and JSON: the TV's rough
  * location from its IP address once (ipapi.co, ipwho.is as a fallback; kept), then the current temperature every
  * 30 minutes (Open-Meteo). °C or °F follows the country that lookup finds (TVs are often left on English (US) anywhere). Nothing shows until it has an answer, and nothing at

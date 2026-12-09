@@ -193,7 +193,7 @@ data class PageState(
     val collections: List<CollectionInfo> = emptyList(),
     val disabledCollectionKeys: List<String> = emptyList(),
     val followAddonsOrder: Boolean = false,
-    /** Live TV fork: the Live TV, Sports and On Demand rows (null when Live TV rows can't be set up here). */
+    /** The Live TV, Sports and On Demand rows (null when Live TV rows can't be set up here). */
     val liveRows: List<LiveRowInfo>? = null,
     val liveRowChoices: LiveRowChoicesInfo? = null
 )
@@ -207,7 +207,7 @@ data class PendingAddonChange(
     val proposedDisabledCollectionKeys: List<String> = emptyList(),
     val proposedFollowAddonsOrder: Boolean? = null,
     val trackingConsentUrls: List<String> = emptyList(),
-    /** Live TV fork: the whole list of Live TV, Sports and On Demand rows as JSON (null = unchanged). */
+    /** The whole list of Live TV, Sports and On Demand rows as JSON (null = unchanged). */
     val proposedLiveRowsJson: String? = null,
     var status: AddonChangeStatus = AddonChangeStatus.PENDING
 )

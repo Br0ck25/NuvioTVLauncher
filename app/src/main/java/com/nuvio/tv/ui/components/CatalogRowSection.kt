@@ -304,7 +304,7 @@ fun CatalogRowSection(
                         maxLines = 3,
                         overflow = TextOverflow.Clip
                     )
-                    // Live TV fork: "Live TV ▲" hint when this is the top row.
+                    // "Live TV ▲" hint when this is the top row.
                     com.nuvio.tv.livetv.home.LiveTvHomeHint()
                 }
                 if (showAddonName) {

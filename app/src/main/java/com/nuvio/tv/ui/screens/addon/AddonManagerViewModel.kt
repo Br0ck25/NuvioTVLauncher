@@ -126,7 +126,7 @@ class AddonManagerViewModel @Inject constructor(
     private var disabledHomeCatalogKeys: Set<String> = emptySet()
     private var followAddonsOrderEnabled: Boolean = false
     private var currentCollections: List<Collection> = emptyList()
-    // Live TV fork: the Live TV, Sports and On Demand rows, and what new ones can show (phone page).
+    // The Live TV, Sports and On Demand rows, and what new ones can show (phone page).
     @Volatile private var liveRows: List<HomeLiveRow> = emptyList()
     @Volatile private var liveNames: Map<String, String> = emptyMap()
     @Volatile private var liveChoices: LiveRowChoicesInfo = LiveRowChoicesInfo()
@@ -543,7 +543,7 @@ class AddonManagerViewModel @Inject constructor(
         )
     }
 
-    /** Live TV fork: each Live TV, Sports and On Demand row, placed and turned on/off like a collection. */
+    /** Each Live TV, Sports and On Demand row, placed and turned on/off like a collection. */
     private fun liveCatalogInfos(): List<CatalogInfo> = liveRows.map { r ->
         CatalogInfo(
             key = r.key,
@@ -700,7 +700,7 @@ class AddonManagerViewModel @Inject constructor(
         )
         val availableCatalogKeys = currentCatalogEntries.map { it.key }.toSet()
         val collectionKeysSet = currentCollections.map { "collection_${it.id}" }.toSet()
-        // Live TV fork: the rows the phone sent back (or today's when it sent none).
+        // The rows the phone sent back (or today's when it sent none).
         val currentLive = liveRows
         val proposedLive = change.proposedLiveRowsJson?.let { HomeLiveRow.decode(it) }
         val finalLive = proposedLive ?: currentLive
@@ -880,7 +880,7 @@ class AddonManagerViewModel @Inject constructor(
             }
             if (!isCurrentPendingChange(pending.changeId)) return@launch
             addonRepository.setAddonOrder(pending.proposedUrls)
-            // Live TV fork: the rows first, so their keys count as valid in Home's row order.
+            // The rows first, so their keys count as valid in Home's row order.
             pending.proposedLiveRowsJson?.let { json ->
                 val rows = HomeLiveRow.decode(json)
                 homeLiveRows.setAll(rows)
@@ -951,7 +951,7 @@ class AddonManagerViewModel @Inject constructor(
         val availableDisableKeys = availableCatalogEntries.map { it.disableKey }.toSet()
         // Collection keys are also valid in the ordering
         val collectionKeys = currentCollections.map { "collection_${it.id}" }.toSet()
-        // Live TV fork: Live TV, Sports and On Demand rows keep their place and on/off state.
+        // Live TV, Sports and On Demand rows keep their place and on/off state.
         val liveKeys = liveRows.map { it.key }.toSet()
         val allValidOrderKeys = availableCatalogKeys + collectionKeys + liveKeys
 

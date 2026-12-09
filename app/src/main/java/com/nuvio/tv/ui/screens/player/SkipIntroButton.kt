@@ -166,7 +166,7 @@ fun SkipIntroButton(
                     alpha = contentAlpha
                     compositingStrategy = CompositingStrategy.ModulateAlpha
                 }
-                .mobileTap(onClick = onSkip) // Fork: a finger tap in the mobile view
+                .mobileTap(onClick = onSkip) // A finger tap in the mobile view
                 .focusRequester(activeFocusRequester)
                 .focusProperties {
                     this.canFocus = canFocus

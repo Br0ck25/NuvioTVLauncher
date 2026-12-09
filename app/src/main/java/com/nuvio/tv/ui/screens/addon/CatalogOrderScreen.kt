@@ -78,7 +78,7 @@ fun CatalogOrderScreen(
     onBackPress: () -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsState()
-    // Live TV fork: adding and changing Live TV / Sports rows.
+    // Adding and changing Live TV / Sports rows.
     val rowsSetup: com.nuvio.tv.livetv.home.HomeRowsSetupViewModel = hiltViewModel()
     var addingRow by remember { mutableStateOf(false) }
     var editingRowId by remember { mutableStateOf<String?>(null) }
@@ -93,7 +93,7 @@ fun CatalogOrderScreen(
         if (row == null) editingRowId = null
         else com.nuvio.tv.livetv.home.HomeRowOptionsDialog(row = row, viewModel = rowsSetup, onDismiss = { editingRowId = null })
     }
-    // Live TV fork: Add a row, and naming rows with their playlist, under the header.
+    // Add a row, and naming rows with their playlist, under the header.
     val liveRowHeaderExtras: @Composable () -> Unit = {
         AddLiveRowCard(onClick = { addingRow = true })
         Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
@@ -357,7 +357,7 @@ private fun CatalogOrderCard(
     onToggleEnabled: () -> Unit,
     actionsEnabled: Boolean,
     onEdit: (() -> Unit)? = null,
-    /** Live TV fork: a row left off Home for now, having nothing to show. */
+    /** A row left off Home for now, having nothing to show. */
     hiddenEmpty: Boolean = false,
 ) {
     val cardColor by animateColorAsState(
@@ -456,7 +456,7 @@ private fun CatalogOrderCard(
                 horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                // Live TV fork: a Live TV or Sports row's options.
+                // A Live TV or Sports row's options.
                 if (onEdit != null) {
                     Button(
                         onClick = onEdit,
@@ -583,7 +583,7 @@ private fun CatalogOrderCard(
     }
 }
 
-/** Live TV fork: the Add a row button at the top of the list. */
+/** The Add a row button at the top of the list. */
 @Composable
 private fun AddLiveRowCard(onClick: () -> Unit) {
     androidx.tv.material3.Card(

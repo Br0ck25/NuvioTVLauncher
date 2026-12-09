@@ -69,7 +69,7 @@ data class CachedInProgressItem(
 )
 
 /**
- * Live TV fork: whether a cached item read back with every required value. Gson fills a missing
+ * Whether a cached item read back with every required value. Gson fills a missing
  * value with null even where Kotlin says it can't be, which crashed the app at start-up after an
  * update (the update kept the real field names; the old cache had the shortened ones).
  */
@@ -123,7 +123,7 @@ class ContinueWatchingEnrichmentCache @Inject constructor(
                 val items: List<CachedNextUpItem> =
                     gson.fromJson(file.readText(), object : TypeToken<List<CachedNextUpItem>>() {}.type)
                         ?: emptyList()
-                // Live TV fork: a cache written by another build of the app (its field names
+                // A cache written by another build of the app (its field names
                 // differ) reads back with missing values; drop it, it's rebuilt straight away.
                 if (items.all { it.intact() }) items else { file.delete(); emptyList() }
             } catch (e: Exception) {
@@ -137,7 +137,7 @@ class ContinueWatchingEnrichmentCache @Inject constructor(
      * @param force bypass throttle and content-change check (use at end of pipeline or for clears)
      */
     suspend fun saveNextUpSnapshot(allItems: List<CachedNextUpItem>, force: Boolean = false) = withContext(Dispatchers.IO) {
-        // Live TV fork: the Calendar's cards aren't kept (the Calendar puts them in again).
+        // The Calendar's cards aren't kept (the Calendar puts them in again).
         val items = allItems.filterNot { com.nuvio.tv.livetv.calendar.CalendarHomeFeed.isInjected(it.contentId, it.videoId) }
         val contentHash = items.hashCode()
         if (!force) {
@@ -175,7 +175,7 @@ class ContinueWatchingEnrichmentCache @Inject constructor(
                 val items: List<CachedInProgressItem> =
                     gson.fromJson(file.readText(), object : TypeToken<List<CachedInProgressItem>>() {}.type)
                         ?: emptyList()
-                // Live TV fork: see getNextUpSnapshot.
+                // See getNextUpSnapshot.
                 if (items.all { it.intact() }) items else { file.delete(); emptyList() }
             } catch (e: Exception) {
                 Log.w(TAG, "Failed to read in-progress cache: ${e.message}")
@@ -188,7 +188,7 @@ class ContinueWatchingEnrichmentCache @Inject constructor(
      * @param force bypass throttle and content-change check (use at end of pipeline or for clears)
      */
     suspend fun saveInProgressSnapshot(allItems: List<CachedInProgressItem>, force: Boolean = false) = withContext(Dispatchers.IO) {
-        // Live TV fork: the Calendar's movie cards aren't kept (the Calendar puts them in again).
+        // The Calendar's movie cards aren't kept (the Calendar puts them in again).
         val items = allItems.filterNot { com.nuvio.tv.livetv.calendar.CalendarHomeFeed.isInjectedMovie(it.contentId) }
         val contentHash = items.hashCode()
         if (!force) {

@@ -32,7 +32,7 @@ internal const val MODERN_TRAILER_OVERSCAN_ZOOM = 1.35f
 internal const val MODERN_HERO_FOCUS_DEBOUNCE_MS = 450L
 internal val MODERN_ROW_HEADER_FOCUS_INSET = 40.dp
 internal const val MODERN_CONTINUE_WATCHING_ROW_KEY = "continue_watching"
-/** YouTube fork: videos started on the YouTube page, in their own row. */
+/** Videos started on the YouTube page, in their own row. */
 internal const val MODERN_YOUTUBE_ROW_KEY = "youtube_continue_watching"
 internal const val MODERN_UPCOMING_ROW_KEY = "upcoming_section"
 internal val MODERN_LANDSCAPE_LOGO_GRADIENT = Brush.verticalGradient(
@@ -75,7 +75,7 @@ data class HeroPreview(
 @Immutable
 sealed class ModernPayload {
     data class ContinueWatching(val item: ContinueWatchingItem) : ModernPayload()
-    /** Launcher: one app in the Apps row. */
+    /** One app in the Apps row. */
     data class InstalledApp(val app: com.nuvio.tv.core.apps.InstalledApp) : ModernPayload()
     data class Catalog(
         val focusKey: String,

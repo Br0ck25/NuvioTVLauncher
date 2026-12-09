@@ -1911,7 +1911,7 @@ internal fun splitUpcomingItems(
     mode: ContinueWatchingSortMode
 ): Pair<List<ContinueWatchingItem>, List<ContinueWatchingItem>> {
     if (mode != ContinueWatchingSortMode.SPLIT_UPCOMING) {
-        // Live TV fork: the Calendar's cards (new episodes of shows whose bell is rung, and the
+        // The Calendar's cards (new episodes of shows whose bell is rung, and the
         // Upcoming row) go in here, where every update of Continue Watching passes.
         return com.nuvio.tv.livetv.calendar.CalendarHomeFeed.apply(items, emptyList())
     }

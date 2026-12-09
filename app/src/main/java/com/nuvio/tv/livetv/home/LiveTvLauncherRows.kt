@@ -90,7 +90,7 @@ object LiveTvLauncherRows {
     )
 
     private suspend fun doRefresh(context: Context) {
-        if (!com.nuvio.tv.core.launcher.LauncherHomeChannels.publish()) return // Fork: no TV Home rows from a launcher
+        if (!com.nuvio.tv.core.launcher.LauncherHomeChannels.publish()) return // No TV Home rows from a launcher
         // Phones and tablets (and some boxes) have no home-screen channel service: nothing to do
         // there, said once instead of an error per row every time.
         val hasTvProvider = runCatching {

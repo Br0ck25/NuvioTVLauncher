@@ -263,7 +263,7 @@ class DebridSettingsViewModel @Inject constructor(
             DebridProviders.PREMIUMIZE_ID -> {
                 val clientId = premiumizeClientIdOrThrow()
                 val response = premiumizeApi.startDeviceAuthorization(clientId = clientId)
-                // Live TV fork: say what Premiumize answered instead of a generic failure.
+                // Say what Premiumize answered instead of a generic failure.
                 val data = response.body()?.takeIf { response.isSuccessful }
                     ?: throw IllegalStateException(
                         "Premiumize said: " + (runCatching { response.errorBody()?.string() }.getOrNull()

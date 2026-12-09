@@ -70,7 +70,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.launch
 
 /**
- * Launcher: Settings → Launcher. Everything the launcher adds, in one place and in Nuvio's own settings look, each row with a
+ * Settings → Launcher. Everything the launcher adds, in one place and in Nuvio's own settings look, each row with a
  * line saying what it does: whether the Home button opens Nuvio (selecting it runs the phone setup that makes it),
  * the app tiles' look, Now Playing, and, folded away,
  * the Home-button troubleshooting tools. Settings → Appearance and Menu & Features no longer carry launcher cards.

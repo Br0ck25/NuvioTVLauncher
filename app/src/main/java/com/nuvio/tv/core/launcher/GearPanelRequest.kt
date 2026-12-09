@@ -5,7 +5,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /**
- * Launcher: a remote button mapped to "Open Apps" opens the gear panel straight to its installed apps, over Home.
+ * A remote button mapped to "Open Apps" opens the gear panel straight to its installed apps, over Home.
  * LauncherHost asks here; Home's overlays open the panel when they see it (also when Home is only now opening).
  */
 object GearPanelRequest {

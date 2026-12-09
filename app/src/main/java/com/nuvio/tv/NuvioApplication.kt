@@ -111,7 +111,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         com.nuvio.tv.core.launcher.StartupTiming.mark(this, "dependency graph ready (super.onCreate)")
         registerActivityLifecycleCallbacks(com.nuvio.tv.core.usenet.UsenetAppLifecycle())
         PluginRuntimeHooks.onApplicationCreate(this)
-        // Live TV fork: VPN progress lines go into the start-up report.
+        // VPN progress lines go into the start-up report.
         com.nuvio.vpn.android.VpnPlaybackProtection.diagnostics =
             java.util.function.Consumer { line -> com.nuvio.tv.livetv.model.LiveTvLoadReport.add(line) }
         // ...and whether it's on and which profile (at start and whenever it changes).
@@ -120,7 +120,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         com.nuvio.tv.livetv.data.VpnPlaybackSignal.start()
         // The DNS setting (Live TV settings), before any Live TV or player request.
         com.nuvio.tv.livetv.data.ForkDns.init(this)
-        // Live TV fork: adult On Demand titles never stay in Continue watching.
+        // Adult On Demand titles never stay in Continue watching.
         onDemandAdultGuard.get().start()
         // Load locale synchronously so it's available before Activity.attachBaseContext.
         // SharedPreferences reads are fast (cached in memory after first access).
@@ -140,10 +140,10 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
             runCatching { simklAnimeIdPreferenceHolder.get() }
             runCatching { androidTvChannelSyncService.get().start() }
             runCatching { serverUserStateProjection.get().start() }
-            // Launcher: keeps this app's own accessibility service switched on once the phone setup has
+            // Keeps this app's own accessibility service switched on once the phone setup has
             // granted the permission. Reads system settings, so it runs off the main thread.
             runCatching { com.nuvio.tv.core.launcher.AccessibilityWatchdog.start(this) }
-            runCatching { com.nuvio.tv.core.launcher.LauncherIdleCompile.arm(this) } // Launcher: speed-up compile at standby
+            runCatching { com.nuvio.tv.core.launcher.LauncherIdleCompile.arm(this) } // Speed-up compile at standby
         }
     }
 
@@ -164,7 +164,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
                 .addInterceptor(PlexArtworkInterceptor { if (::plexArtworkSigner.isInitialized) plexArtworkSigner.get() else null })
                 .addNetworkInterceptor(PlexArtworkInterceptor.Token { if (::plexArtworkSigner.isInitialized) plexArtworkSigner.get() else null })
                 .addInterceptor(SiloArtworkInterceptor({ if (::siloArtworkRefresher.isInitialized) siloArtworkRefresher.get() else null }))
-                // Live TV fork: pictures asked for in the app's name. Some sites (Wikimedia, where many
+                // Pictures asked for in the app's name. Some sites (Wikimedia, where many
                 // playlists and guides take channel logos) answer 403 to OkHttp's own user agent.
                 .addInterceptor { chain ->
                     val request = chain.request()
@@ -242,7 +242,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
                     .maxSizeBytes(200L * 1024 * 1024)
                     .build()
             }
-            .let { com.nuvio.tv.core.launcher.LauncherImageLimits.capToScreen(it, this) } // Launcher: no decode larger than the screen
+            .let { com.nuvio.tv.core.launcher.LauncherImageLimits.capToScreen(it, this) } // No decode larger than the screen
             .crossfade(false)
             .precision(coil3.size.Precision.INEXACT)
             .allowHardware(false)

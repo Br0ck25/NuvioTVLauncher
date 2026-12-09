@@ -113,7 +113,7 @@ internal fun StreamItem(
 
     Card(
         onClick = onClick,
-        modifier = Modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
+        modifier = Modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
             .fillMaxWidth()
             .then(if (focusRequester != null && requestInitialFocus) Modifier.focusRequester(focusRequester) else Modifier)
             .onFocusChanged {

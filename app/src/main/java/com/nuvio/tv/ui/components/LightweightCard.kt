@@ -120,7 +120,7 @@ fun LightweightCard(
                     true
                 }
                 .focusable(interactionSource = interactionSource)
-                .mobileTap(onClick) // Fork: a finger tap on a phone
+                .mobileTap(onClick) // A finger tap on a phone
                 .semantics(mergeDescendants = true) {
                     onClick {
                         onClick()

@@ -541,7 +541,7 @@ class PlayerRuntimeController(
 
     internal var playbackStartedForParentalGuide = false
     internal var hasRenderedFirstFrame = false
-    /** YouTube fork: SponsorBlock for the video playing, and whether your default quality is applied yet. */
+    /** SponsorBlock for the video playing, and whether your default quality is applied yet. */
     internal var sponsorSession: com.nuvio.tv.youtube.SponsorBlockSession? = null
     internal var youtubeQualityApplied = false
     internal var youtubeSubtitleStartApplied = false

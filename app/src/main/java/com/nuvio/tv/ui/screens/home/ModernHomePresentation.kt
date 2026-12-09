@@ -91,7 +91,7 @@ internal fun buildModernHomePresentation(
             cache.continueWatchingRow = null
         }
 
-        // YouTube fork: videos started on the YouTube page, in their own row.
+        // Videos started on the YouTube page, in their own row.
         val strYouTubeContinueWatching = localizedContext.getString(R.string.youtube_continue_watching)
         if (input.youtubeItems.isNotEmpty()) {
             val reuseYouTubeRow =
@@ -384,7 +384,7 @@ internal fun buildModernHomePresentation(
                     add(placeholderRow)
                 }
 
-                // Live TV fork: drawn by the Live TV row itself (no poster items here).
+                // Drawn by the Live TV row itself (no poster items here).
                 is HomeRow.LiveRow -> add(
                     HeroCarouselRow(
                         key = homeRow.key,

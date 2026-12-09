@@ -115,7 +115,7 @@ fun ClassicHomeContent(
     scrollToTopTrigger: Int = 0,
     onRequestLazyCatalogLoad: (String) -> Unit = {}
 ) {
-    // Live TV fork: where the Live TV row goes (null = hidden).
+    // Where the Live TV row goes (null = hidden).
     val liveTvRowAbove = com.nuvio.tv.livetv.home.rememberLiveTvHomeRowPosition()
     val defaultBringIntoViewSpec = LocalBringIntoViewSpec.current
     val density = LocalDensity.current
@@ -676,7 +676,7 @@ fun ClassicHomeContent(
             }
         }
 
-        // Live TV fork: the Live TV row, above Continue watching (when set so).
+        // The Live TV row, above Continue watching (when set so).
         if (liveTvRowAbove == true) item(key = "live_tv_home_above", contentType = "live_tv_home") {
             com.nuvio.tv.livetv.home.LiveTvHomeRow(above = true, startPadding = NuvioTheme.spacing.xxxl, titleStyle = MaterialTheme.typography.headlineMedium)
         }
@@ -769,7 +769,7 @@ fun ClassicHomeContent(
 }
         }
 
-        // YouTube fork: videos started on the YouTube page, in their own row.
+        // Videos started on the YouTube page, in their own row.
         if (uiState.continueWatchingEnabled && uiState.youtubeContinueWatchingItems.isNotEmpty()) {
             item(key = "youtube_continue_watching", contentType = "youtube_continue_watching") {
                 val youtubeRowContext = androidx.compose.ui.platform.LocalContext.current
@@ -803,7 +803,7 @@ fun ClassicHomeContent(
                 )
             }
         }
-        // Live TV fork: the Live TV row, below Continue watching (the default).
+        // The Live TV row, below Continue watching (the default).
         if (liveTvRowAbove == false) item(key = "live_tv_home_below", contentType = "live_tv_home") {
             com.nuvio.tv.livetv.home.LiveTvHomeRow(above = false, startPadding = NuvioTheme.spacing.xxxl, titleStyle = MaterialTheme.typography.headlineMedium)
         }
@@ -935,7 +935,7 @@ fun ClassicHomeContent(
                             !heroVisible &&
                             (!uiState.continueWatchingEnabled || uiState.continueWatchingItems.isEmpty()) &&
                             uiState.youtubeContinueWatchingItems.isEmpty() &&
-                            // Live TV fork: the first poster row (a Live TV row may be above it).
+                            // The first poster row (a Live TV row may be above it).
                             index == visibleHomeRows.indexOfFirst { it is HomeRow.Catalog }
                     val focusedItemIndex = when {
                         shouldRestoreFocus -> focusState.focusedItemIndex
@@ -1040,13 +1040,13 @@ fun ClassicHomeContent(
                 }
 
                 is HomeRow.InstalledApps -> {
-                    // Launcher: the installed apps, placed like any other row.
+                    // The installed apps, placed like any other row.
                     com.nuvio.tv.ui.components.InstalledAppsHomeRow(startPadding = NuvioTheme.spacing.xxxl, titleStyle = MaterialTheme.typography.headlineMedium)
                 }
 
                 is HomeRow.PlaceholderCatalog -> { }
 
-                // Live TV fork: a Live TV or Sports row, sized like this layout's posters.
+                // A Live TV or Sports row, sized like this layout's posters.
                 is HomeRow.LiveRow -> {
                     com.nuvio.tv.livetv.home.HomeLiveRowSection(
                         rowKey = homeRow.key,

@@ -148,16 +148,16 @@ sealed class Screen(val route: String) {
     data object Search : Screen("search")
     data object Discover : Screen("discover")
     data object Library : Screen("library")
-    /** YouTube fork: its own section, kept off Home. */
+    /** Its own section, kept off Home. */
     data object YouTube : Screen("youtube")
-    /** Music fork: YouTube Music browsing and the audio-first player. */
+    /** YouTube Music browsing and the audio-first player. */
     data object Music : Screen("music")
-    /** Launcher: installed apps. */
+    /** Installed apps. */
     data object Apps : Screen("apps")
     data object PlaylistDownloads : Screen("playlist_downloads") {
         const val CONTENT_TYPE = "playlist_download"
     }
-    /** Live TV fork: the same Downloads page, opened from the side menu (a menu page). */
+    /** The same Downloads page, opened from the side menu (a menu page). */
     data object DownloadsPage : Screen("downloads")
     data object Settings : Screen("settings")
     data object LiveTv : Screen("live_tv")
@@ -166,15 +166,15 @@ sealed class Screen(val route: String) {
     data object SportsMultiview : Screen("sports_multiview")
     data object LiveTvSettings : Screen("live_tv_settings")
     data object OnDemand : Screen("on_demand")
-    /** Live TV fork: recorded shows. */
+    /** Recorded shows. */
     data object Recordings : Screen("recordings")
-    /** Live TV fork: Recordings opened from a Home row card (Back returns to Home). */
+    /** Recordings opened from a Home row card (Back returns to Home). */
     data object RecordingsOpened : Screen("recordings_opened")
-    /** Live TV fork: Recordings settings on their own, from the gear on Recordings. */
+    /** Recordings settings on their own, from the gear on Recordings. */
     data object RecordingSettings : Screen("recording_settings")
-    /** Live TV fork: release dates of your shows and movies. */
+    /** Release dates of your shows and movies. */
     data object Calendar : Screen("calendar")
-    /** Live TV fork: scores, schedules and where to watch. */
+    /** Scores, schedules and where to watch. */
     data object Sports : Screen("sports")
     data object Tracking : Screen("trakt")
     data object WatchParty : Screen("watch_party?code={code}") {

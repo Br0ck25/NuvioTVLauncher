@@ -167,7 +167,7 @@ private fun SyncPromptPanel(
 
         Card(
             onClick = onCaptureNow,
-            modifier = Modifier.mobileTap(onClick = { onCaptureNow() }) // Fork: a finger tap in the mobile view
+            modifier = Modifier.mobileTap(onClick = { onCaptureNow() }) // A finger tap in the mobile view
                 .focusRequester(focusRequester),
             colors = CardDefaults.colors(
                 containerColor = Color.White.copy(alpha = 0.14f),
@@ -343,7 +343,7 @@ private fun CueRow(
 
     Card(
         onClick = onClick,
-        modifier = Modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
+        modifier = Modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
             .fillMaxWidth()
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .onFocusChanged { isFocused = it.isFocused },

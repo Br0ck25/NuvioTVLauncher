@@ -144,11 +144,11 @@ fun HomeTopBarHeader(
 
     Row(
         modifier = modifier
-            .padding(end = com.nuvio.tv.mobile.mobileHomeRowPadding(48.dp), top = 28.dp), // Fork: phone edge
+            .padding(end = com.nuvio.tv.mobile.mobileHomeRowPadding(48.dp), top = 28.dp), // Phone edge
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        // Launcher: what Spotify (or any other app) is playing, like the stock home's Now playing card.
+        // What Spotify (or any other app) is playing, like the stock home's Now playing card.
         HomeTopBarPlayingSlot() // Now Playing, and your teams' score (HomeSportsCard)
         HomeVpnChip()
         // Downloads Button

@@ -140,7 +140,7 @@ fun SearchScreen(
     onNavigateToSeeAll: (catalogId: String, addonId: String, type: String) -> Unit = { _, _, _ -> },
     onOpenDiscover: () -> Unit = {},
     onOpenLiveTv: () -> Unit = {},
-    // Live TV fork: your provider's On Demand titles (the On Demand row).
+    // Your provider's On Demand titles (the On Demand row).
     onOpenOnDemand: (itemId: String, itemType: String, addonBaseUrl: String?, onDemandUid: String) -> Unit = { _, _, _, _ -> },
     onPlayOnDemand: (url: String, title: String, type: String, poster: String?, contentId: String, contentName: String, season: Int?, episode: Int?, episodeName: String?) -> Unit = { _, _, _, _, _, _, _, _, _ -> }
 ) {
@@ -328,10 +328,10 @@ fun SearchScreen(
 
     val trimmedQuery = remember(uiState.query) { uiState.query.trim() }
     val trimmedSubmittedQuery = remember(uiState.submittedQuery) { uiState.submittedQuery.trim() }
-    // Live TV fork: what this search shows (by where it was opened from: the guide and On Demand
+    // What this search shows (by where it was opened from: the guide and On Demand
     // as set in Live TV settings; from anywhere else, everything).
     val searchScope = com.nuvio.tv.livetv.ui.rememberSearchScope()
-    // Live TV fork: matching IPTV channels and programmes.
+    // Matching IPTV channels and programmes.
     val liveTvResults = com.nuvio.tv.livetv.ui.rememberLiveTvSearchResults(
         query = trimmedSubmittedQuery,
         onOpened = onOpenLiveTv,
@@ -339,7 +339,7 @@ fun SearchScreen(
     )
     val liveTvRowFocusRequester = remember { FocusRequester() }
     val hasLiveTvResults = trimmedSubmittedQuery.length >= MIN_SEARCH_QUERY_LENGTH && liveTvResults.hits.isNotEmpty()
-    // Live TV fork: your provider's own movies and series (also ones none of your addons have).
+    // Your provider's own movies and series (also ones none of your addons have).
     val onDemandResults = com.nuvio.tv.livetv.ondemand.rememberOnDemandSearchResults(
         query = trimmedSubmittedQuery,
         enabled = searchScope.onDemand
@@ -383,7 +383,7 @@ fun SearchScreen(
     }
     // Stable list of non-empty catalog rows — mirrors ClassicHomeContent's
     // visibleHomeRows pattern so the LazyColumn receives a remember'd list.
-    // Live TV fork: every search shows everything (Live TV, movies and series), wherever it
+    // Every search shows everything (Live TV, movies and series), wherever it
     // was opened from, unless set otherwise for the guide and On Demand in Live TV settings.
     // Back to "everything" once this search is closed for good (not while a details page it
     // opened is on top, so coming back keeps the same results).
@@ -399,7 +399,7 @@ fun SearchScreen(
     val visibleCatalogRows = remember(uiState.catalogRows, searchScope.catalog) {
         if (!searchScope.catalog) emptyList() else uiState.catalogRows.filter { it.items.isNotEmpty() }
     }
-    // Live TV fork: the sections in the order set in Live TV settings (Search & Streams), only
+    // The sections in the order set in Live TV settings (Search & Streams), only
     // the ones with results. Down from the field goes to the first; Up from each to the one above.
     val presentSections = searchScope.order.filter { kind ->
         when (kind) {
@@ -430,7 +430,7 @@ fun SearchScreen(
         searchRowFocusedItemIndex.keys.retainAll(visibleRowKeys)
     }
 
-    val mobileView = com.nuvio.tv.mobile.rememberIsMobileView() // Fork: Discover sits under the search field on the phone
+    val mobileView = com.nuvio.tv.mobile.rememberIsMobileView() // Discover sits under the search field on the phone
     val isDiscoverMode = remember(uiState.discoverLocation, trimmedQuery, trimmedSubmittedQuery) {
         shouldShowDiscoverInSearch(
             discoverLocation = uiState.discoverLocation,
@@ -483,7 +483,7 @@ fun SearchScreen(
             pendingFocusMoveHadExistingSearchRows = false
         }
     }
-    // Live TV fork: a programme sent from the TV guide ("Find & stream in Nuvio").
+    // A programme sent from the TV guide ("Find & stream in Nuvio").
     LaunchedEffect(Unit) {
         com.nuvio.tv.livetv.ui.LiveTvSearchBridge.pending.collect { title ->
             if (title == null) return@collect
@@ -645,7 +645,7 @@ fun SearchScreen(
             .background(NuvioTheme.colors.Background),
         contentAlignment = Alignment.TopCenter
     ) {
-        // Live TV fork: a channel picked in the results plays behind them (TiviMate style).
+        // A channel picked in the results plays behind them (TiviMate style).
         com.nuvio.tv.livetv.ui.LiveTvSearchPreview(liveTvResults, Modifier.matchParentSize())
         val listState = rememberLazyListState()
 
@@ -730,7 +730,7 @@ fun SearchScreen(
                         // D-pad down from the text field is the user's confirmation that the
                         // live-search results are useful, even before a particular card opens.
                         viewModel.onEvent(SearchEvent.RememberSearchFromTextInput)
-                        // Live TV fork: to the first section in the set order (Live TV or On Demand
+                        // To the first section in the set order (Live TV or On Demand
                         // when they come first; otherwise the addon rows, as usual).
                         val firstEntry = presentSections.firstOrNull()?.let { sectionEntry(it) }
                         if (firstEntry != null && runCatching { firstEntry.requestFocus() }.isSuccess) {
@@ -746,7 +746,7 @@ fun SearchScreen(
                         onOpenDiscover()
                     },
                     discoverFocusRequester = discoverButtonFocusRequester,
-                    showDiscoverButton = uiState.discoverLocation == DiscoverLocation.IN_SEARCH && !mobileView, // Fork: no separate Discover page on the phone
+                    showDiscoverButton = uiState.discoverLocation == DiscoverLocation.IN_SEARCH && !mobileView, // No separate Discover page on the phone
                     keyboardController = keyboardController,
                     clearHistoryFocusRequester = if (showRecentSearches) recentClearHistoryFocusRequester else null,
                     isScreenActive = isScreenActive
@@ -771,7 +771,7 @@ fun SearchScreen(
                             modifier = Modifier.padding(horizontal = 52.dp)
                         )
                     }
-                } else if (mobileView) { // Fork: Discover inline on the phone (mobile/MobileDiscoverInline.kt)
+                } else if (mobileView) { // Discover inline on the phone (mobile/MobileDiscoverInline.kt)
                     item(key = "mobile_discover") {
                         androidx.compose.foundation.layout.Box(Modifier.fillParentMaxHeight()) {
                             com.nuvio.tv.mobile.MobileDiscoverInline(viewModel = viewModel, onNavigateToDetail = onNavigateToDetail)
@@ -791,7 +791,7 @@ fun SearchScreen(
                 // instruction is wrong, and it was re-appearing on every keystroke. Neither the
                 // mobile nor the desktop client shows an equivalent message.
 
-                // Live TV fork: the Live TV and On Demand rows, above or below the addon rows as
+                // The Live TV and On Demand rows, above or below the addon rows as
                 // set in Live TV settings (Search & Streams).
                 fun androidx.compose.foundation.lazy.LazyListScope.forkSection(kind: String) {
                     when (kind) {
@@ -907,7 +907,7 @@ fun SearchScreen(
                         }
                     }
 
-                    // Live TV fork: On Demand is still looking (big providers take a few seconds):
+                    // On Demand is still looking (big providers take a few seconds):
                     // say so, instead of "no results" until its row turns up.
                     (!searchScope.catalog || (!uiState.isSearching && !hasPendingUnsubmittedQuery)) &&
                         visibleCatalogRows.isEmpty() &&
@@ -1075,7 +1075,7 @@ fun SearchScreen(
                         }
                     }
                 }
-                // Live TV fork: sections set to come after the addon rows.
+                // Sections set to come after the addon rows.
                 forkAfterCatalog.forEach { forkSection(it) }
             }
         }

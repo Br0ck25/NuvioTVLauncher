@@ -139,7 +139,7 @@ internal fun PlayerRuntimeController.clearChapterSkipState() {
     skipChaptersComputedForDuration = 0L
 }
 
-/** YouTube fork: gives the player a YouTube video's chapters, which don't come with the stream. */
+/** Gives the player a YouTube video's chapters, which don't come with the stream. */
 internal fun PlayerRuntimeController.setExternalChapters(chapters: List<PlayerChapter>) {
     val normalized = PlayerChapters.normalize(chapters)
     if (normalized.isEmpty() || _uiState.value.chapters == normalized) return

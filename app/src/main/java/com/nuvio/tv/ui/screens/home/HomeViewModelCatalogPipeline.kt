@@ -66,7 +66,7 @@ private data class LiveRowsInput(
     val vod: Map<String, CatalogRow>
 )
 
-/** Live TV fork: Live TV, Sports and On Demand rows added from Reorder Home Catalogs. */
+/** Live TV, Sports and On Demand rows added from Reorder Home Catalogs. */
 @OptIn(FlowPreview::class)
 internal fun HomeViewModel.observeLiveRowsPipeline() {
     homeLiveRows.keepPlaces()
@@ -559,7 +559,7 @@ internal fun HomeViewModel.loadCatalogPipeline(
 }
 
 internal fun HomeViewModel.loadMoreCatalogItemsPipeline(catalogId: String, addonId: String, type: String) {
-    // Live TV fork: an On Demand row set to show all its titles pages in from On Demand itself.
+    // An On Demand row set to show all its titles pages in from On Demand itself.
     if (addonId == com.nuvio.tv.livetv.ondemand.VodHomeIds.ADDON_ID) {
         com.nuvio.tv.livetv.ondemand.VodHomeIds.loadMore(catalogId)
         return
@@ -786,7 +786,7 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
         val emptySnapshot = emptyLiveRowKeys
         for (key in orderedKeys) {
             if (key in disabledHomeCatalogKeys) continue
-            if (key == com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY) { // Launcher: the Apps row
+            if (key == com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY) { // The Apps row
                 installedAppsCache.takeIf { it.isNotEmpty() }?.let { add(HomeRow.InstalledApps(it)) }
                 continue
             }

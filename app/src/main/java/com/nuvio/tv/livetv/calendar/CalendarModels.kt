@@ -310,7 +310,7 @@ object SideMenuPages {
     const val DOWNLOADS = "downloads"
     const val YOUTUBE = "youtube"
     const val MUSIC = "music"
-    /** Launcher: every installed app (and the Apps row on Home). */
+    /** Every installed app (and the Apps row on Home). */
     const val APPS = "apps"
     /** Settings is always at the bottom of the menu (not in the order); this only lets it be taken off the menu. */
     const val SETTINGS = "settings"

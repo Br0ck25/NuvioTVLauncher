@@ -329,7 +329,7 @@ android {
 
     splits {
         abi {
-            // Live TV fork: test builds are one APK for every device (no per-processor copies),
+            // Test builds are one APK for every device (no per-processor copies),
             // which is all a test needs and builds quicker.
             isEnable = !buildingAppBundle &&
                 (findProperty("livetvTestBuild") as String?)?.toBoolean() != true

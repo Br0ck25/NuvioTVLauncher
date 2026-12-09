@@ -872,7 +872,7 @@ private fun MusicTopNavigation(
                 onOpenNuvioMenu = onOpenNuvioMenu,
                 initialFocus = initialFocus,
                 // Nudge left so the right-hand controls and Now Playing pill fit without overlap.
-                modifier = if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.align(Alignment.CenterStart).padding(end = 104.dp) else Modifier.align(Alignment.Center).offset(x = (-12).dp) // Fork: the tabs scroll beside the buttons on a phone
+                modifier = if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.align(Alignment.CenterStart).padding(end = 104.dp) else Modifier.align(Alignment.Center).offset(x = (-12).dp) // The tabs scroll beside the buttons on a phone
             )
             Column(
                 modifier = Modifier.align(Alignment.CenterEnd),

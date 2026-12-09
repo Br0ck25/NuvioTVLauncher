@@ -90,7 +90,7 @@ class LiveTvPreferences @Inject constructor(
         val remoteButtons = stringPreferencesKey("remote_buttons_v1")
         val playlists = stringPreferencesKey("playlists")
         val epgs = stringPreferencesKey("epg_sources")
-        val listChannels = stringPreferencesKey("list_channels") // Fork: our own channel lists
+        val listChannels = stringPreferencesKey("list_channels") // Our own channel lists
 
         val showInSidebar = booleanPreferencesKey("show_in_sidebar")
         val showImportProgress = booleanPreferencesKey("show_import_progress")

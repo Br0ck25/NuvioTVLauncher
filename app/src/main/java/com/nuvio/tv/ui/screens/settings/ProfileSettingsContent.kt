@@ -41,6 +41,6 @@ internal fun ProfileSettingsContent(
                 }
             )
         }
-        if (!com.nuvio.tv.mobile.rememberIsMobileView()) ProfileIdleSettingsSection() // Fork: not on a phone
+        if (!com.nuvio.tv.mobile.rememberIsMobileView()) ProfileIdleSettingsSection() // Not on a phone
     }
 }

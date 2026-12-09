@@ -398,7 +398,7 @@ fun SportsScreen(
     var root by remember { mutableStateOf<Rect?>(null) }
     val videoSlot: @Composable (Modifier) -> Unit = { m -> VideoSlot(m) { slot = it } }
 
-    // Fork: a phone's Sports page starts with nothing playing (not what Live TV had on)
+    // A phone's Sports page starts with nothing playing (not what Live TV had on)
     LaunchedEffect(Unit) { if (com.nuvio.tv.mobile.MobileMode.scaffoldShown && !rowsReturning && SportsLaunch.peekFocusEvent() == null) viewModel.stopPlayback() }
     DisposableEffect(Unit) {
         viewModel.repo.setViewing(true)
@@ -1113,8 +1113,8 @@ private fun SportsHub(
                 SportsScoresToggle(settings.hideScores, labelPadding = labelPadding) {
                     viewModel.repo.updateSettings { it.copy(hideScores = !it.hideScores) }
                 }
-                if (!com.nuvio.tv.mobile.MobileMode.scaffoldShown) FilterIcon("", "Multiview", false, labelPadding = labelPadding, vector = Icons.Outlined.GridView, labelOnFocus = true, onClick = onOpenMultiview) // Fork: no multiview on a phone
-                if (rowsPage || com.nuvio.tv.mobile.MobileMode.scaffoldShown) { // Fork: on a phone Follow Teams is always in the bar
+                if (!com.nuvio.tv.mobile.MobileMode.scaffoldShown) FilterIcon("", "Multiview", false, labelPadding = labelPadding, vector = Icons.Outlined.GridView, labelOnFocus = true, onClick = onOpenMultiview) // No multiview on a phone
+                if (rowsPage || com.nuvio.tv.mobile.MobileMode.scaffoldShown) { // On a phone Follow Teams is always in the bar
                     FilterIcon("", "Follow Teams & Leagues", false, labelPadding = labelPadding, vector = Icons.Outlined.Edit, labelOnFocus = true, onClick = onPick)
                 }
             }
@@ -1158,7 +1158,7 @@ private fun SportsHub(
             anyToday = dayEvents.isNotEmpty(),
             onShowAll = { onChip(CHIP_ALL) },
             onPick = onPick,
-            // Fork: a tap on a phone plays the game in the window
+            // A tap on a phone plays the game in the window
             onOpen = onOpen,
             onQuickWatch = onQuickWatch,
             leaguesLine = if (effectiveChip == CHIP_ALL && leagueView == null) leaguesLine else null,
@@ -1255,7 +1255,7 @@ private fun SportsHub(
     }
 
     Box(Modifier.fillMaxSize()) {
-    if (videoOn && !com.nuvio.tv.mobile.MobileMode.scaffoldShown) { // Fork: a phone stacks the player instead
+    if (videoOn && !com.nuvio.tv.mobile.MobileMode.scaffoldShown) { // A phone stacks the player instead
         // The same top bar as every Sports page, then the list with the video window beside it.
         // Stops above the hint line at the bottom, so no game sits behind it.
         Column(Modifier.fillMaxSize().padding(start = com.nuvio.tv.mobile.mobileDp(56.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(28.dp, 12.dp), top = 20.dp, bottom = SportsSpace.Bottom)) {
@@ -1298,7 +1298,7 @@ private fun SportsHub(
             dayBar(Modifier.fillMaxWidth())
             sportBar()
             Spacer(Modifier.height(SportsSpace.RowGap))
-            if (videoOn) { videoSlot(Modifier.fillMaxWidth().aspectRatio(16f / 9f)); Spacer(Modifier.height(8.dp)) } // Fork: phone player under the bars
+            if (videoOn) { videoSlot(Modifier.fillMaxWidth().aspectRatio(16f / 9f)); Spacer(Modifier.height(8.dp)) } // Phone player under the bars
             list(Modifier.weight(1f))
         }
     }
@@ -2362,7 +2362,7 @@ private fun GamePage(
     // Something playing: the two teams' colours wash across the top of the page and fade into it.
     Box(Modifier.fillMaxSize().swallowPressFromBefore(ev.id)) {
     if (showVideo && sides.size == 2) TeamColourWash(sides, Modifier.fillMaxWidth().height(TEAM_WASH_HEIGHT))
-    if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) { // Fork: one scrolling column on a phone
+    if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) { // One scrolling column on a phone
         Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 32.dp)) {
             top()
             Spacer(Modifier.height(8.dp))

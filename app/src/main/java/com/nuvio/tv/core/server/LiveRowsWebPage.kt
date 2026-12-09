@@ -5,7 +5,7 @@ import com.nuvio.tv.R
 import org.json.JSONObject
 
 /**
- * Live TV fork: the Live TV, Sports and On Demand rows on the add-ons phone page (Home layout tab).
+ * The Live TV, Sports and On Demand rows on the add-ons phone page (Home layout tab).
  * Add a row (the same choices as the TV), Edit (name, what it shows, and the same options as the
  * TV's row options) and Remove; moving and turning rows on/off is the page's own catalog list.
  */

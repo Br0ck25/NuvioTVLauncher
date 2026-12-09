@@ -265,7 +265,7 @@ object RecordingResume {
     private const val PREFIX = "rec:"
 
     fun contentIdFor(recordingId: String) = PREFIX + recordingId
-    /** YouTube fork: YouTube videos use the same path: own resume point, never Continue Watching, history or Trakt. */
+    /** YouTube videos use the same path: own resume point, never Continue Watching, history or Trakt. */
     const val YOUTUBE_CONTENT_TYPE = "youtube"
 
     fun isRecording(contentType: String?) =

@@ -2458,7 +2458,7 @@ class StreamScreenViewModel @Inject constructor(
                 // The external player cannot close the Usenet session; stopExternalPlayerTracking does.
                 pendingUsenetPlayback.handoffExternal(playbackInfo.url)
             }
-            if (launched && playbackInfo.isServerStream) com.nuvio.tv.data.mediaserver.ServerExternalPlayback.get(context).launched(playUrl) // Fork: media-server item in an external player
+            if (launched && playbackInfo.isServerStream) com.nuvio.tv.data.mediaserver.ServerExternalPlayback.get(context).launched(playUrl) // Media-server item in an external player
         } finally {
             if (!launched) {
                 pendingUsenetPlayback.release(playbackInfo.url)

@@ -60,10 +60,10 @@ fun PosterOptionsDialog(
     onDetails: () -> Unit,
     onToggleLibrary: () -> Unit,
     onToggleWatched: () -> Unit,
-    /** Live TV fork: the Calendar's bell for a show ("Ring the bell…"), when offered. */
+    /** The Calendar's bell for a show ("Ring the bell…"), when offered. */
     bellLabel: String? = null,
     onBell: () -> Unit = {},
-    /** Live TV fork: one more option (On Demand's "Fix Match"), when offered. */
+    /** One more option (On Demand's "Fix Match"), when offered. */
     extraLabel: String? = null,
     onExtra: () -> Unit = {}
 ) {
@@ -259,9 +259,9 @@ fun PosterOptionsHost(
     state: PosterOptionsState,
     controller: PosterOptionsController,
     onNavigateToDetail: (id: String, type: String, addonBaseUrl: String) -> Unit,
-    /** Live TV fork: offer the Calendar's bell for shows (Search). */
+    /** Offer the Calendar's bell for shows (Search). */
     calendarBell: Boolean = false,
-    /** Live TV fork: one more option at the end (On Demand's "Fix Match"). */
+    /** One more option at the end (On Demand's "Fix Match"). */
     extraLabel: String? = null,
     onExtra: () -> Unit = {}
 ) {

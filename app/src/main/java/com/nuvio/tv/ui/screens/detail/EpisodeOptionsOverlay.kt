@@ -132,7 +132,7 @@ internal fun EpisodeOptionsOverlay(
     isCurrentlyPlaying: Boolean = false,
     onNavigateEpisode: ((Int) -> Unit)? = null,
     ratingMedia: TrackingMediaReference? = null,
-    /** Live TV fork: more lines after Play (Record on your channel, Live TV options). */
+    /** More lines after Play (Record on your channel, Live TV options). */
     extraActions: List<Pair<String, () -> Unit>> = emptyList()
 ) {
     val context = LocalContext.current

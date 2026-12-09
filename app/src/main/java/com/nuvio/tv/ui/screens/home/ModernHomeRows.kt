@@ -551,7 +551,7 @@ internal fun ModernRowSection(
         }
         val rowTitle = row.title
         val textColor = NuvioTheme.colors.TextPrimary
-        val titleStart = com.nuvio.tv.mobile.mobileHomeRowPadding(52.dp) // Fork: narrower on a phone
+        val titleStart = com.nuvio.tv.mobile.mobileHomeRowPadding(52.dp) // Narrower on a phone
         val textModifier = remember(rowTitleBottom, titleStart) {
             Modifier.padding(start = titleStart, bottom = rowTitleBottom)
         }
@@ -561,8 +561,8 @@ internal fun ModernRowSection(
                 style = rowTitleStyle.copy(textDirection = rowTitle.contentTextDirection()),
                 color = textColor
             )
-            com.nuvio.tv.mobile.MobileRowArrow(row.catalogId, row.addonId, row.apiType) // Fork: ">" opens the list as a grid on a phone
-            // Live TV fork: "Live TV ▲" hint when this is the top row.
+            com.nuvio.tv.mobile.MobileRowArrow(row.catalogId, row.addonId, row.apiType) // ">" opens the list as a grid on a phone
+            // "Live TV ▲" hint when this is the top row.
             com.nuvio.tv.livetv.home.LiveTvHomeHint()
         }
 
@@ -579,7 +579,7 @@ internal fun ModernRowSection(
         }
 
         val firstItemKey = row.items.list.firstOrNull()?.key
-        LauncherKeepRowAtStart(rowListState, firstItemKey, isActiveRow) // Fork: a row that was at its start stays there when items are added in front
+        LauncherKeepRowAtStart(rowListState, firstItemKey, isActiveRow) // A row that was at its start stays there when items are added in front
 
         // When placeholder items are replaced by real data and this row
         // is the active row, re-request focus on the first real item.
@@ -918,7 +918,7 @@ internal fun ModernRowSection(
                 }
         }
 
-        CompositionLocalProvider(LocalBringIntoViewSpec provides rememberRowEndEase(horizontalBringIntoViewSpec, rowListState)) { // Fork: ease into a row's end
+        CompositionLocalProvider(LocalBringIntoViewSpec provides rememberRowEndEase(horizontalBringIntoViewSpec, rowListState)) { // Ease into a row's end
             val usesPlaceholderShimmer = row.showsPlaceholderShimmer()
             val placeholderShimmerOffsetState = if (usesPlaceholderShimmer) {
                 sharedPlaceholderShimmerOffsetState
@@ -1219,7 +1219,7 @@ private fun ModernCarouselCard(
         else -> baseImageUrl
     }
     // GIF overlay: shown on top of the base image only when focused and loaded
-    val gifFocus = rememberSettledFocus(isFocused) // Fork: GIF only on the card focus stops on
+    val gifFocus = rememberSettledFocus(isFocused) // GIF only on the card focus stops on
     val focusGifUrl = when {
         payload == null -> null
         !payload.focusGifEnabled -> null
@@ -1325,7 +1325,7 @@ private fun ModernCarouselCard(
             shape = cardShape
         )
     }
-    val effectiveFocusedBorder = if (isFastScrolling || com.nuvio.tv.mobile.rememberIsMobileView()) transparentFocusBorder else focusedBorder // Fork: nothing is highlighted on a phone
+    val effectiveFocusedBorder = if (isFastScrolling || com.nuvio.tv.mobile.rememberIsMobileView()) transparentFocusBorder else focusedBorder // Nothing is highlighted on a phone
     val loadedCover = if (isCollectionFolder) {
         remember(imageModel) { mutableStateOf<Image?>(null) }
     } else {
@@ -1340,7 +1340,7 @@ private fun ModernCarouselCard(
         )
         else -> Glow.None
     }
-    val effectiveFocusGlow = if (isFastScrolling || com.nuvio.tv.mobile.rememberIsMobileView()) Glow.None else cardFocusGlow // Fork: no glow on a phone
+    val effectiveFocusGlow = if (isFastScrolling || com.nuvio.tv.mobile.rememberIsMobileView()) Glow.None else cardFocusGlow // No glow on a phone
     val titleStyle = remember(titleMedium) {
         titleMedium.copy(fontWeight = FontWeight.Medium)
     }

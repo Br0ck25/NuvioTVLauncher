@@ -40,7 +40,7 @@ class CatalogOrderViewModel @Inject constructor(
     private val layoutPreferenceDataStore: LayoutPreferenceDataStore,
     private val homeCatalogSettingsSyncService: HomeCatalogSettingsSyncService,
     private val serverCatalog: ServerCatalog,
-    // Live TV fork: Live TV and Sports rows sit in this list too.
+    // Live TV and Sports rows sit in this list too.
     private val homeLiveRows: com.nuvio.tv.livetv.home.HomeLiveRows
 ) : ViewModel() {
 
@@ -455,7 +455,7 @@ class CatalogOrderViewModel @Inject constructor(
         liveNames: Map<String, String> = emptyMap()
     ): List<CatalogOrderItem> {
         val defaultEntries = buildDefaultCatalogEntries(addons)
-        // Launcher: the Apps row is listed like a collection, so it can be moved and turned off here.
+        // The Apps row is listed like a collection, so it can be moved and turned off here.
         val appsEntry = CatalogOrderEntry(
             key = com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY,
             disableKey = com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY,
@@ -473,7 +473,7 @@ class CatalogOrderViewModel @Inject constructor(
                 isPinnedToTop = collection.pinToTop
             )
         }
-        // Live TV fork: each Live TV / Sports row (moves like a collection, never pinned).
+        // Each Live TV / Sports row (moves like a collection, never pinned).
         val liveEntries = liveRows.map { row ->
             CatalogOrderEntry(
                 key = row.key,
@@ -520,7 +520,7 @@ class CatalogOrderViewModel @Inject constructor(
             val missing = unpinnedDefaultOrderKeys.filterNot { it in savedKeySet }
             unpinnedEffectiveOrder = savedValidUnpinned + missing
         }
-        // Launcher: until the user has placed the Apps row, Home shows it first; show it first here too.
+        // Until the user has placed the Apps row, Home shows it first; show it first here too.
         val appsKey = com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY
         val orderedUnpinned = if (appsKey !in savedOrderKeys && appsKey in unpinnedEffectiveOrder) {
             listOf(appsKey) + unpinnedEffectiveOrder.filterNot { it == appsKey }
@@ -745,7 +745,7 @@ data class CatalogOrderItem(
     val canMoveUp: Boolean,
     val canMoveDown: Boolean,
     val canMove: Boolean,
-    /** Live TV fork: set for a Live TV or Sports row (it gets an Edit button). */
+    /** Set for a Live TV or Sports row (it gets an Edit button). */
     val liveRow: com.nuvio.tv.livetv.home.HomeLiveRow? = null,
 )
 
@@ -761,6 +761,6 @@ private data class CatalogOrderEntry(
     val liveRow: com.nuvio.tv.livetv.home.HomeLiveRow? = null
 )
 
-/** Live TV fork: collections, Live TV rows and Sports rows move between addons' catalogs. */
+/** Collections, Live TV rows and Sports rows move between addons' catalogs. */
 private fun String.isMovableKey(): Boolean =
     startsWith("collection_") || com.nuvio.tv.livetv.home.isLiveHomeRowKey(this)

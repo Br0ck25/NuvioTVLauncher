@@ -16,7 +16,7 @@ data class AppIconSettingsState(
     val selected: AppIconOption = AppIconOption.ORIGINAL,
     val pending: AppIconOption? = null,
     val changeFailed: Boolean = false,
-    /** Live TV fork: show the Nuvio One Live TV badge on the icon and banner (off, the default: the Nuvio TV Launcher icons). */
+    /** Show the Nuvio One Live TV badge on the icon and banner (off, the default: the Nuvio TV Launcher icons). */
     val iptvBranding: Boolean = false
 )
 
@@ -33,7 +33,7 @@ class AppIconManager @Inject constructor(
         AppIconOption.GRAPHITE to "com.nuvio.tv.launcher.AppIconGraphite"
     )
 
-    // Live TV fork: the same colors with "+ IPTV" on the icon and banner.
+    // The same colors with "+ IPTV" on the icon and banner.
     private val iptvClasses = mapOf(
         AppIconOption.ORIGINAL to "com.nuvio.tv.livetv.branding.IptvIconDefault",
         AppIconOption.ARCTIC_BLUE to "com.nuvio.tv.livetv.branding.IptvIconArcticBlue",
@@ -56,7 +56,7 @@ class AppIconManager @Inject constructor(
         _state.value = AppIconSettingsState(selected = currentOption(), iptvBranding = iptvBranding())
     }
 
-    /** Live TV fork: "+ IPTV" on the icon on or off, keeping the chosen color. */
+    /** "+ IPTV" on the icon on or off, keeping the chosen color. */
     fun setIptvBranding(enabled: Boolean): Boolean {
         val current = _state.value
         if (current.pending != null || current.iptvBranding == enabled) return false

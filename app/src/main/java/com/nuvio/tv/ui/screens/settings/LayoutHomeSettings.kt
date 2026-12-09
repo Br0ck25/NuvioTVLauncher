@@ -245,7 +245,7 @@ internal fun LayoutSidebarSection(
             onToggle = { onEvent(LayoutSettingsEvent.SetSidebarCollapsed(!uiState.sidebarCollapsedByDefault)) }
         )
     }
-    // Live TV fork: where Discover goes is set in Settings → Menu & Features (with the rest of the menu).
+    // Where Discover goes is set in Settings → Menu & Features (with the rest of the menu).
 }
 
 @Composable
@@ -260,7 +260,7 @@ private fun LayoutCard(
 
     Card(
         onClick = onClick,
-        modifier = modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
+        modifier = modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
             .onFocusChanged { state ->
                 val nowFocused = state.isFocused
                 if (isFocused != nowFocused) {

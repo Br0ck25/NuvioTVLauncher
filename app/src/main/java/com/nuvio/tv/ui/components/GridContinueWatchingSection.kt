@@ -111,7 +111,7 @@ fun GridContinueWatchingSection(
                         style = MaterialTheme.typography.headlineMedium,
                         color = NuvioTheme.colors.TextPrimary
                     )
-                    // Live TV fork: "Live TV ▲" hint when this is the top row.
+                    // "Live TV ▲" hint when this is the top row.
                     if (showLiveTvHint) com.nuvio.tv.livetv.home.LiveTvHomeHint()
                 }
             }

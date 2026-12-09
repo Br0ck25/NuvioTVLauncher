@@ -62,7 +62,7 @@ fun LiveTvLoadingHost(navController: NavController) {
     val entry = remember {
         runCatching { EntryPointAccessors.fromApplication(context.applicationContext, LoadingEntryPoint::class.java) }.getOrNull()
     } ?: return
-    // Live TV fork: stop Live TV's sound whenever the app leaves the front, from any screen.
+    // Stop Live TV's sound whenever the app leaves the front, from any screen.
     PauseLiveTvInBackground(entry.liveTvPlayback())
     val convertingRecording by com.nuvio.tv.livetv.data.BackgroundWork.recordingConversionActive.collectAsState()
     if (convertingRecording) {

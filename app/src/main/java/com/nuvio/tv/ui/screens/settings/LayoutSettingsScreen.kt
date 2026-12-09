@@ -61,7 +61,7 @@ fun LayoutSettingsContent(
     val sections = visibleLayoutSections(
         essentialMode = essentialMode,
         focusedPosterHasOptions = uiState.focusedPosterHasOptions()
-    ).let { l -> if (com.nuvio.tv.mobile.rememberIsMobileView()) l.filter { it != LayoutSection.SIDEBAR } else l } // Fork: a phone has no sidebar
+    ).let { l -> if (com.nuvio.tv.mobile.rememberIsMobileView()) l.filter { it != LayoutSection.SIDEBAR } else l } // A phone has no sidebar
     var expandedSections by rememberSaveable(essentialMode) {
         mutableStateOf(if (essentialMode) listOf(LayoutSection.HOME_LAYOUT.name) else emptyList())
     }

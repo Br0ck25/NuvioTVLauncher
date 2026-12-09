@@ -49,7 +49,7 @@ private fun idleLabel(minutes: Int): String = when {
 }
 
 /**
- * Launcher: "Return to profile picker after" in Settings -> Profile. Own file; ProfileSettingsContent makes the one
+ * "Return to profile picker after" in Settings -> Profile. Own file; ProfileSettingsContent makes the one
  * call. The limit itself is read by ProfileIdleReturn.
  */
 @Composable

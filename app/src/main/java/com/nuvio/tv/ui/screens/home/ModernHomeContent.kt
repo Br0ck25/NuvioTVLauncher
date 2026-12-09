@@ -159,9 +159,9 @@ fun ModernHomeContent(
     val sidebarExpanded = LocalSidebarExpanded.current
     val isSidebarExpanded = remember(sidebarExpanded) { derivedStateOf { sidebarExpanded } }
     val lifecycleOwner = LocalLifecycleOwner.current
-    val useLandscapePosters = uiState.modernLandscapePostersEnabled && !com.nuvio.tv.mobile.rememberIsMobileView() // Fork: vertical posters on a phone
+    val useLandscapePosters = uiState.modernLandscapePostersEnabled && !com.nuvio.tv.mobile.rememberIsMobileView() // Vertical posters on a phone
     val alwaysShowLandscapeClearlogo = uiState.alwaysShowLandscapeClearlogo
-    val fullScreenBackdrop = uiState.modernHeroFullScreenBackdropEnabled || com.nuvio.tv.mobile.rememberIsMobileView() // Fork: the hero picture fills the phone's width
+    val fullScreenBackdrop = uiState.modernHeroFullScreenBackdropEnabled || com.nuvio.tv.mobile.rememberIsMobileView() // The hero picture fills the phone's width
     val trailerPlaybackTarget = uiState.focusedPosterBackdropTrailerPlaybackTarget
     val effectiveAutoplayEnabled =
         uiState.focusedPosterBackdropTrailerEnabled &&
@@ -171,7 +171,7 @@ fun ModernHomeContent(
             effectiveAutoplayEnabled &&
             trailerPlaybackTarget == FocusedPosterTrailerPlaybackTarget.EXPANDED_CARD
     val effectiveExpandEnabled =
-        (uiState.focusedPosterBackdropExpandEnabled && !useLandscapePosters && !com.nuvio.tv.mobile.rememberIsMobileView()) || // Fork: a touched card does not grow on a phone
+        (uiState.focusedPosterBackdropExpandEnabled && !useLandscapePosters && !com.nuvio.tv.mobile.rememberIsMobileView()) || // A touched card does not grow on a phone
             landscapeExpandedCardMode
     val shouldActivateFocusedPosterFlow =
         effectiveExpandEnabled ||
@@ -546,14 +546,14 @@ fun ModernHomeContent(
 
         val hadActiveRow = focusHolder.activeRowKey != null
         val existingActive = focusHolder.activeRowKey?.let { rowByKey[it] }
-        // Live TV fork: start on the first poster row, not on a Live TV row (it has no posters).
+        // Start on the first poster row, not on a Live TV row (it has no posters).
         val firstRow = carouselRows.list.firstOrNull { !com.nuvio.tv.livetv.home.isLiveHomeRowKey(it.key) }
             ?: carouselRows.list.firstOrNull()
 
         val resolvedActive = when {
             existingActive != null -> existingActive
             hadActiveRow -> null // Wait for data to reappear
-            else -> firstRow.let { first -> if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) carouselRows.list.firstOrNull { r -> r.items.list.firstOrNull()?.payload is ModernPayload.Catalog } ?: first else first } // Fork: the phone's hero is the first catalog title, not Continue Watching
+            else -> firstRow.let { first -> if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) carouselRows.list.firstOrNull { r -> r.items.list.firstOrNull()?.payload is ModernPayload.Catalog } ?: first else first } // The phone's hero is the first catalog title, not Continue Watching
         }
 
         if (resolvedActive != null) {
@@ -764,7 +764,7 @@ fun ModernHomeContent(
 
     val backgroundTrailerController = LocalBackgroundTrailerController.current
     val rootBackgroundColor = NuvioTheme.colors.Background
-    var phoneHeroIdx by remember { mutableIntStateOf(0) } // Fork: which title the phone's hero shows (swipe to change)
+    var phoneHeroIdx by remember { mutableIntStateOf(0) } // Which title the phone's hero shows (swipe to change)
     var phoneHeroCount by remember { mutableIntStateOf(0) }
     val phoneHeroSwipe = com.nuvio.tv.mobile.rememberIsMobileView() && !com.nuvio.tv.mobile.LocalMobileNoHero.current
     val heroTouchHeightPx = with(androidx.compose.ui.platform.LocalDensity.current) { (screenHeight * (1f - 0.36f)).toPx() }
@@ -793,12 +793,12 @@ fun ModernHomeContent(
             }
     ) {
             val posterCardCornerRadius = remember(uiState.posterCardCornerRadiusDp) { uiState.posterCardCornerRadiusDp.dp }
-            val rowHorizontalPadding = com.nuvio.tv.mobile.mobileHomeRowPadding(52.dp) // Fork: narrower on a phone
+            val rowHorizontalPadding = com.nuvio.tv.mobile.mobileHomeRowPadding(52.dp) // Narrower on a phone
 
             val activeCarouselItemState = remember(carouselRows, rowByKey) {
                 derivedStateOf {
                     val activeKey = activeRowKey.value
-                    val phoneHeroRow = if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) carouselRows.list.firstOrNull { r -> r.items.list.firstOrNull()?.payload is ModernPayload.Catalog } else null // Fork: the phone's hero is static: the first catalog row
+                    val phoneHeroRow = if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) carouselRows.list.firstOrNull { r -> r.items.list.firstOrNull()?.payload is ModernPayload.Catalog } else null // The phone's hero is static: the first catalog row
                     val row = if (phoneHeroRow != null) phoneHeroRow else if (activeKey == null) null
                     else rowByKey[activeKey]
                     
@@ -810,7 +810,7 @@ fun ModernHomeContent(
                 }
             }
 
-            // Live TV fork: a highlighted Live TV or Sports card's own hero (see LiveHomeHero).
+            // A highlighted Live TV or Sports card's own hero (see LiveHomeHero).
             val liveRowHeroState = com.nuvio.tv.livetv.home.LiveHomeHero.hero.collectAsStateWithLifecycle()
             val resolvedHeroState = remember(activeCarouselItemState, enrichedPreviews, enrichingItemId, heroItem, uiState.heroEnrichmentEnabled, uiState.homeImdbRatingsVisibility, failedEnrichmentIds) {
                 derivedStateOf {
@@ -1130,7 +1130,7 @@ fun ModernHomeContent(
             }
 
             val localDensity = LocalDensity.current
-            val rowsViewportHeightFraction = com.nuvio.tv.mobile.mobileHomeRowsFraction(if (useLandscapePosters) 0.49f else 0.52f) // Fork: phone pushes the rows down to show the hero
+            val rowsViewportHeightFraction = com.nuvio.tv.mobile.mobileHomeRowsFraction(if (useLandscapePosters) 0.49f else 0.52f) // Phone pushes the rows down to show the hero
             val rowsViewportHeight = remember(screenHeight, rowsViewportHeightFraction) { screenHeight * rowsViewportHeightFraction }
             val rowTitleLineHeight = MaterialTheme.typography.titleMedium.lineHeight
             val rowTitleHeight = remember(rowTitleLineHeight, localDensity) {
@@ -1146,7 +1146,7 @@ fun ModernHomeContent(
                 object : BringIntoViewSpec {
                     override val scrollAnimationSpec: AnimationSpec<Float> = defaultBringIntoViewSpec.scrollAnimationSpec
                     override fun calculateScrollDistance(offset: Float, size: Float, containerSize: Float): Float {
-                        if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) return 0f // Fork: touch scrolling only; a focus request must not move the phone's list
+                        if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) return 0f // Touch scrolling only; a focus request must not move the phone's list
                         val currentLeadingEdge = offset
                         if (abs(currentLeadingEdge - topInsetPx) < 1f) return 0f
                         val distance = currentLeadingEdge - topInsetPx
@@ -1211,7 +1211,7 @@ fun ModernHomeContent(
             }
 
             val phoneNoHero = com.nuvio.tv.mobile.LocalMobileNoHero.current // Fork
-            if (!phoneNoHero) Box(Modifier.fillMaxSize().graphicsLayer { if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) translationY = (verticalRowListState.layoutInfo.visibleItemsInfo.firstOrNull { it.index == 0 }?.offset?.toFloat() ?: -100000f) }) { // Fork: the phone's hero scrolls up and away with the rows
+            if (!phoneNoHero) Box(Modifier.fillMaxSize().graphicsLayer { if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) translationY = (verticalRowListState.layoutInfo.visibleItemsInfo.firstOrNull { it.index == 0 }?.offset?.toFloat() ?: -100000f) }) { // The phone's hero scrolls up and away with the rows
             ModernHeroSection(
                 heroSceneState = heroSceneStateLambda,
                 isFullScreen = isFullScreenLambda,
@@ -1221,7 +1221,7 @@ fun ModernHomeContent(
                 onTrailerEnded = onTrailerEndedLambda,
                 onFirstFrameRendered = onFirstFrameRenderedLambda
             )
-            // Launcher: a highlighted Apps-row app replaces the hero picture with its own artwork.
+            // A highlighted Apps-row app replaces the hero picture with its own artwork.
             val appsRowShowing = AppsRowBackdrop(coverHero = true)
 
             val mobileHeroExtra = com.nuvio.tv.mobile.mobileDp(0.dp, 44.dp) // Fork
@@ -1230,11 +1230,11 @@ fun ModernHomeContent(
             val heroMetadataModifier = remember(rowHorizontalPadding, rowsViewportHeight, mobileHeroExtra, mobileHeroEnd, mobileHeroWidth) {
                 Modifier
                     .align(Alignment.BottomStart)
-                    .padding(start = rowHorizontalPadding, end = mobileHeroEnd, bottom = NuvioTheme.spacing.none + rowsViewportHeight + NuvioTheme.spacing.lg + mobileHeroExtra) // Fork: room for View Details on a phone
-                    .fillMaxWidth(mobileHeroWidth) // Fork: full width, centred, on a phone
+                    .padding(start = rowHorizontalPadding, end = mobileHeroEnd, bottom = NuvioTheme.spacing.none + rowsViewportHeight + NuvioTheme.spacing.lg + mobileHeroExtra) // Room for View Details on a phone
+                    .fillMaxWidth(mobileHeroWidth) // Full width, centred, on a phone
             }
 
-            // Live TV fork: a highlighted Live TV or Sports card gets its own text block (LiveHeroTitle).
+            // A highlighted Live TV or Sports card gets its own text block (LiveHeroTitle).
             val liveHeroShownState = remember {
                 derivedStateOf {
                     val liveKey = activeRowKey.value?.takeIf { com.nuvio.tv.livetv.home.isLiveHomeRowKey(it) }
@@ -1244,7 +1244,7 @@ fun ModernHomeContent(
             IsolatedReadScope {
                 liveHeroShownState.value?.let { com.nuvio.tv.livetv.home.LiveHeroTitle(it, heroMetadataModifier) }
             }
-            if (!appsRowShowing) HeroTitleBlock( // Launcher: the Apps row shows no title
+            if (!appsRowShowing) HeroTitleBlock( // The Apps row shows no title
                 previewProvider = {
                     val state = heroSceneStateLambda()
                     if (isRapidHorizontalNav.value || state.enrichmentActive || liveHeroShownState.value != null) null
@@ -1264,12 +1264,12 @@ fun ModernHomeContent(
                 modifier = heroMetadataModifier
             )
 
-            } // Fork: end of the hero Box
+            } // End of the hero Box
 
             val latestOnFocusedRowKeyChanged by rememberUpdatedState(onFocusedRowKeyChanged)
             val onActiveRowKeyChangeLambda = remember {
                 { key: String? ->
-                    // Live TV fork: Live TV and Sports cards aren't movies, so the last movie
+                    // Live TV and Sports cards aren't movies, so the last movie
                     // highlighted (and its trailer) lets go when you move onto one of their rows.
                     if (key != null && com.nuvio.tv.livetv.home.isLiveHomeRowKey(key)) {
                         focusedCatalogSelection.value = null
@@ -1393,11 +1393,11 @@ fun ModernHomeContent(
                     .onFocusChanged { contentHasFocus.value = it.hasFocus }
             )
 
-            if (com.nuvio.tv.mobile.rememberIsMobileView() && !phoneNoHero) { // Fork: View Details and the page dots, phone only
+            if (com.nuvio.tv.mobile.rememberIsMobileView() && !phoneNoHero) { // View Details and the page dots, phone only
                 val heroRow = carouselRows.list.firstOrNull { r -> r.items.list.firstOrNull()?.payload is ModernPayload.Catalog } ?: carouselRows.list.firstOrNull { it.key == activeRowKey.value }
                 val heroItem = heroRow?.items?.list?.getOrNull(phoneHeroIdx)
                 phoneHeroCount = minOf(heroRow?.items?.list?.size ?: 0, 6)
-                LaunchedEffect(phoneHeroIdx, phoneHeroCount) { // Fork: the phone's hero moves on by itself, like Nuvio's (a swipe restarts the wait)
+                LaunchedEffect(phoneHeroIdx, phoneHeroCount) { // The phone's hero moves on by itself, like Nuvio's (a swipe restarts the wait)
                     if (phoneHeroCount > 1) {
                         kotlinx.coroutines.delay(5_000L)
                         phoneHeroIdx = (phoneHeroIdx + 1) % phoneHeroCount
@@ -1405,7 +1405,7 @@ fun ModernHomeContent(
                 }
                 val catalogPayload = heroItem?.payload as? ModernPayload.Catalog
                 val cwPayload = heroItem?.payload as? ModernPayload.ContinueWatching
-                LaunchedEffect(heroItem?.metaPreview?.id) { heroItem?.metaPreview?.let { onItemFocus(it) } } // Fork: nothing is focused by touch, so ask for the hero's artwork and logo
+                LaunchedEffect(heroItem?.metaPreview?.id) { heroItem?.metaPreview?.let { onItemFocus(it) } } // Nothing is focused by touch, so ask for the hero's artwork and logo
                 com.nuvio.tv.mobile.MobileHomeHeroActions(
                     canOpen = catalogPayload != null || cwPayload != null,
                     onOpen = { catalogPayload?.let { onNavigateToDetail(it.itemId, it.itemType, it.addonBaseUrl) } ?: cwPayload?.let { onNavigateToDetail(it.item.contentId(), it.item.contentType(), "") } },

@@ -562,7 +562,7 @@ class FolderDetailViewModel @Inject constructor(
                         catalogRows = allRows,
                         continueWatchingItems = emptyList(),
                         upcomingItems = emptyList(),
-                        useLandscapePosters = state.modernLandscapePostersEnabled && !com.nuvio.tv.mobile.MobileMode.scaffoldShown, // Fork: vertical posters on a phone
+                        useLandscapePosters = state.modernLandscapePostersEnabled && !com.nuvio.tv.mobile.MobileMode.scaffoldShown, // Vertical posters on a phone
                         showCatalogTypeSuffix = state.catalogTypeSuffixEnabled,
                         showFullReleaseDate = state.showFullReleaseDate,
                         showImdbRatings = state.homeImdbRatingsVisibility.showRatings,

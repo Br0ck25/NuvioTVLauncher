@@ -195,7 +195,7 @@ fun HeroContentSection(
     val screenHeight = LocalConfiguration.current.screenHeightDp.dp
     val mobileHero = com.nuvio.tv.mobile.rememberIsMobileView() // Fork
     val heroHeight by animateDpAsState(
-        targetValue = if (isTrailerPlaying) maxOf(540.dp, screenHeight) else if (mobileHero) screenHeight * 0.92f else 540.dp, // Fork: the phone's picture fills the top of the page
+        targetValue = if (isTrailerPlaying) maxOf(540.dp, screenHeight) else if (mobileHero) screenHeight * 0.92f else 540.dp, // The phone's picture fills the top of the page
         animationSpec = tween(600),
         label = "heroHeight"
     )
@@ -213,7 +213,7 @@ fun HeroContentSection(
                 )
                 .padding(start = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp), end = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp), bottom = NuvioTheme.spacing.lg),
             verticalArrangement = Arrangement.Bottom,
-            horizontalAlignment = if (mobileHero) Alignment.CenterHorizontally else Alignment.Start // Fork: logo and genres centred on a phone
+            horizontalAlignment = if (mobileHero) Alignment.CenterHorizontally else Alignment.Start // Logo and genres centred on a phone
         ) {
             // Logo/Title — always visible during trailer, animates size
             if (shouldShowLogo) {
@@ -266,7 +266,7 @@ fun HeroContentSection(
                 exit = fadeOut(tween(NuvioMotion.tokens.durations.overlay))
             ) {
                 Column {
-                    if (mobileHero && meta.genres.isNotEmpty()) { // Fork: genres sit centred under the logo
+                    if (mobileHero && meta.genres.isNotEmpty()) { // Genres sit centred under the logo
                         Text(
                             text = meta.genres.take(MAX_VISIBLE_HERO_GENRES).joinToString(" • ") { localizedGenreLabel(context, it) },
                             style = MaterialTheme.typography.bodyLarge,
@@ -275,7 +275,7 @@ fun HeroContentSection(
                             modifier = Modifier.fillMaxWidth().padding(bottom = NuvioTheme.spacing.md)
                         )
                     }
-                    com.nuvio.tv.mobile.MobileActionRow( // Fork: Play takes a whole line on a phone
+                    com.nuvio.tv.mobile.MobileActionRow( // Play takes a whole line on a phone
                         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -315,7 +315,7 @@ fun HeroContentSection(
                             onFocused = onHeroActionFocused
                         )
 
-                        // Live TV fork: the bell puts it on your Calendar (new episodes on Home).
+                        // The bell puts it on your Calendar (new episodes on Home).
                         com.nuvio.tv.livetv.calendar.rememberCalendarBell(meta)?.let { bell ->
                             ActionIconButton(
                                 icon = if (bell.on) Icons.Default.NotificationsActive
@@ -383,12 +383,12 @@ fun HeroContentSection(
 
                     Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
 
-                    if (mobileHero) { // Fork: year, runtime and rating come right after the buttons, like the official app
+                    if (mobileHero) { // Year, runtime and rating come right after the buttons, like the official app
                         MetaInfoRow(meta = meta, hideImdbRating = hideMetaInfoImdb, showFullReleaseDate = showFullReleaseDate, tmdbRating = tmdbRating, hideGenres = true)
                         Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
                     }
 
-                    // Live TV fork: when the next episode airs (and Record, when it's in your guide).
+                    // When the next episode airs (and Record, when it's in your guide).
                     com.nuvio.tv.livetv.calendar.CalendarNextLine(meta = meta, onFocused = onHeroActionFocused)
 
                     // Director/Writer line above description
@@ -469,7 +469,7 @@ internal fun PlayButton(
             }
         },
         modifier = modifier
-            .mobileTap(onClick = { if (enabled) onClick() }, onLongPress = onLongPress) // Fork: a finger tap in the mobile view
+            .mobileTap(onClick = { if (enabled) onClick() }, onLongPress = onLongPress) // A finger tap in the mobile view
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .onFocusChanged {
                 if (it.isFocused) {
@@ -531,7 +531,7 @@ internal fun PlayButton(
                 shape = RoundedCornerShape(NuvioTheme.spacing.xxl)
             )
         ),
-        scale = ButtonDefaults.scale(focusedScale = if (com.nuvio.tv.mobile.rememberIsMobileView()) 1f else 1.1f), // Fork: no grow past the screen on a phone
+        scale = ButtonDefaults.scale(focusedScale = if (com.nuvio.tv.mobile.rememberIsMobileView()) 1f else 1.1f), // No grow past the screen on a phone
         contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.xl, vertical = 14.dp)
     ) {
         Row(
@@ -577,7 +577,7 @@ private fun ActionIconButtonPainter(
         enabled = enabled,
         modifier = Modifier
             .size(NuvioTheme.spacing.xxxl)
-            .mobileTap(onClick = { if (enabled) onClick() }) // Fork: a finger tap in the mobile view
+            .mobileTap(onClick = { if (enabled) onClick() }) // A finger tap in the mobile view
             .onFocusChanged { state ->
                 if (state.isFocused) onFocused()
             }
@@ -639,7 +639,7 @@ private fun ActionIconButton(
         modifier = Modifier
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .size(NuvioTheme.spacing.xxxl)
-            .mobileTap(onClick = { if (enabled) onClick() }, onLongPress = onLongPress) // Fork: a finger tap in the mobile view
+            .mobileTap(onClick = { if (enabled) onClick() }, onLongPress = onLongPress) // A finger tap in the mobile view
             .onFocusChanged { state ->
                 if (state.isFocused) onFocused()
             }
@@ -720,7 +720,7 @@ private fun MetaInfoRow(
     hideImdbRating: Boolean,
     showFullReleaseDate: Boolean = true,
     tmdbRating: Float? = null,
-    hideGenres: Boolean = false // Fork: the phone shows the genres under the logo instead
+    hideGenres: Boolean = false // The phone shows the genres under the logo instead
 ) {
     val context = LocalContext.current
     val genresText = remember(meta.genres) {

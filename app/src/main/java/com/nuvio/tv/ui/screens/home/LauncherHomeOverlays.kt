@@ -14,7 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 
 /**
- * Launcher: settings, notifications and TV inputs at the top right of Home, and the two panels they open.
+ * Settings, notifications and TV inputs at the top right of Home, and the two panels they open.
  * `HomeScreen` makes one call to this from inside its content `Box`; the state lives here, not in `HomeScreen`.
  * Downloads is no longer here: Nuvio One moved it into Library. Home (the Home key, [scrollToTopTrigger]) closes the panels.
  */
@@ -48,7 +48,7 @@ fun BoxScope.LauncherHomeOverlays(
         }
     }
 
-    if (!showHomeLoader && !com.nuvio.tv.mobile.rememberIsMobileView()) { // Fork: no top bar in the mobile view
+    if (!showHomeLoader && !com.nuvio.tv.mobile.rememberIsMobileView()) { // No top bar in the mobile view
         HomeTopBarHeader(
             onNotificationsClick = { showNotificationsDrawer = true },
             onSettingsClick = { settingsDrawerInApps = false; showSettingsDrawer = true },

@@ -54,7 +54,7 @@ class AndroidTvChannelSyncService @Inject constructor(
 
     @OptIn(FlowPreview::class)
     fun start() {
-        if (!com.nuvio.tv.core.launcher.LauncherHomeChannels.publish()) return // Fork: no TV Home rows from a launcher
+        if (!com.nuvio.tv.core.launcher.LauncherHomeChannels.publish()) return // No TV Home rows from a launcher
         if (!manager.isSupported()) {
             Log.d(TAG, "Non-leanback device; channel sync skipped")
             return

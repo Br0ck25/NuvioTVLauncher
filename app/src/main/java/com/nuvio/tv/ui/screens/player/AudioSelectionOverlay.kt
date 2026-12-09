@@ -312,7 +312,7 @@ private fun AudioTrackCard(
 
     Card(
         onClick = onClick,
-        modifier = Modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
+        modifier = Modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
             .fillMaxWidth()
             .semantics {
                 role = Role.RadioButton
@@ -667,7 +667,7 @@ private fun AudioControlsContent(
 
             Card(
                 onClick = { onPersistAmplificationChange(!persistAmplification) },
-                modifier = Modifier.mobileTap(onClick = { onPersistAmplificationChange(!persistAmplification) }) // Fork: a finger tap in the mobile view
+                modifier = Modifier.mobileTap(onClick = { onPersistAmplificationChange(!persistAmplification) }) // A finger tap in the mobile view
                     .fillMaxWidth()
                     .focusRequester(persistFocusRequester)
                     .semantics {

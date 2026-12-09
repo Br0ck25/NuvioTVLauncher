@@ -40,7 +40,7 @@ class ProfileManager @Inject constructor(
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
-    // Launcher: code that has only a Context (the apps row) reads the profile in use from ActiveProfile.
+    // Code that has only a Context (the apps row) reads the profile in use from ActiveProfile.
     val activeProfileId: StateFlow<Int> = profileDataStore.activeProfileId
         .onEach {
             ActiveProfile.id = it

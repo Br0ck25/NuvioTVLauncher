@@ -89,7 +89,7 @@ internal fun ModernHomeRowsList(
     onFastScrollingChanged: (Boolean) -> Unit,
     contentFocusRequester: FocusRequester,
     rowsViewportHeight: Dp,
-    mobileHeroSpace: Dp = 0.dp, // Fork: on a phone the hero scrolls away with the rows
+    mobileHeroSpace: Dp = 0.dp, // On a phone the hero scrolls away with the rows
     catalogBottomPadding: Dp,
     verticalRowBringIntoViewSpec: BringIntoViewSpec,
     onRowItemFocusedInternal: (String, Int, Boolean) -> Unit,
@@ -150,7 +150,7 @@ internal fun ModernHomeRowsList(
     blockLeftOnFirstExpandedItem: Boolean = false,
     modifier: Modifier = Modifier
 ) {
-    // Live TV fork: where the Live TV row goes (null = hidden).
+    // Where the Live TV row goes (null = hidden).
     val liveTvRowAbove = com.nuvio.tv.livetv.home.rememberLiveTvHomeRowPosition()
     val focusManager = LocalFocusManager.current
     // Unwrap StableRef wrappers for internal use (not passed to child composables)
@@ -303,7 +303,7 @@ internal fun ModernHomeRowsList(
                     val liveTvOnTop = com.nuvio.tv.launcher.liveTvOnTopRow(liveTvRowAbove, carouselRows.list.map { it.key }) // Launcher
                     val liveTvAbove = liveTvOnTop &&
                         com.nuvio.tv.livetv.home.LiveTvHomeReveal.available.value
-                    // Live TV fork: not when the Live TV row is waiting above the top row (with no
+                    // Not when the Live TV row is waiting above the top row (with no
                     // Continue watching, the top row is a catalog whose card expands, and this
                     // swallowed Up, so the Live TV row could never be opened).
                     if (event.type == KeyEventType.KeyDown &&
@@ -327,7 +327,7 @@ internal fun ModernHomeRowsList(
                         event.key == Key.DirectionUp &&
                         activeRowKey.value == firstRowKey
                     ) {
-                        // Launcher: open the Live TV row directly first; a plain "move Up" can reach the
+                        // Open the Live TV row directly first; a plain "move Up" can reach the
                         // launcher's top-right buttons instead when the row's reveal spot is out of reach.
                         if (liveTvOnTop &&
                             (com.nuvio.tv.livetv.home.LiveTvHomeReveal.revealFromBelow() || focusManager.moveFocus(FocusDirection.Up))
@@ -384,7 +384,7 @@ internal fun ModernHomeRowsList(
                                     ?: visibleItems.firstOrNull()?.index
                                     ?: verticalRowListState.firstVisibleItemIndex
                         }
-                        // Live TV fork: land on the next poster row, not on a Live TV row.
+                        // Land on the next poster row, not on a Live TV row.
                         val targetRow = carouselRows.list.getOrNull(targetRowIndex)?.let { r ->
                             if (!com.nuvio.tv.livetv.home.isLiveHomeRowKey(r.key)) r
                             else (if (sign < 0) carouselRows.list.subList(0, targetRowIndex).lastOrNull { !com.nuvio.tv.livetv.home.isLiveHomeRowKey(it.key) }
@@ -404,7 +404,7 @@ internal fun ModernHomeRowsList(
                         }
                     },
                 ),
-            contentPadding = PaddingValues(top = mobileHeroSpace, bottom = com.nuvio.tv.mobile.mobileDp(rowsViewportHeight, 40.dp)), // Fork: no blank scroll past the last row on a phone
+            contentPadding = PaddingValues(top = mobileHeroSpace, bottom = com.nuvio.tv.mobile.mobileDp(rowsViewportHeight, 40.dp)), // No blank scroll past the last row on a phone
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xl)
         ) {
             itemsIndexed(
@@ -412,7 +412,7 @@ internal fun ModernHomeRowsList(
                 key = { index, row -> "${row.key}_$index" },
                 contentType = { _, row -> row.apiType ?: "modern_home_row" }
             ) { rowIndex, row ->
-                // Live TV fork: the Live TV row sits with Continue watching (above or below it),
+                // The Live TV row sits with Continue watching (above or below it),
                 // or above the first row when there's no Continue watching.
                 val hasContinueWatching = carouselRows.list.any { it.key == MODERN_CONTINUE_WATCHING_ROW_KEY }
                 val liveTvHere = liveTvRowAbove != null &&
@@ -479,7 +479,7 @@ internal fun ModernHomeRowsList(
                     com.nuvio.tv.livetv.home.LiveTvHomeRow(hideUnlessFocused = true, above = liveTvRowAbove == true, startPadding = com.nuvio.tv.mobile.mobileHomeRowPadding(52.dp), titleStyle = androidx.tv.material3.MaterialTheme.typography.titleMedium.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold))
                 }
                 androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.livetv.home.LocalLiveTvHintHere provides (liveTvHere && liveTvRowAbove == true)) {
-                // Live TV fork: a Live TV or Sports row, sized like this layout's cards.
+                // A Live TV or Sports row, sized like this layout's cards.
                 if (com.nuvio.tv.livetv.home.isLiveHomeRowKey(row.key)) {
                     com.nuvio.tv.livetv.home.HomeLiveRowSection(
                         rowKey = row.key,

@@ -729,7 +729,7 @@ private fun EpisodesSeasonTabs(
 
             Card(
                 onClick = { onSeasonSelected(season) },
-                modifier = Modifier.mobileTap(onClick = { onSeasonSelected(season) }) // Fork: a finger tap in the mobile view
+                modifier = Modifier.mobileTap(onClick = { onSeasonSelected(season) }) // A finger tap in the mobile view
                     .then(if (index == focusEntryIndex) Modifier.focusRequester(selectedTabFocusRequester) else Modifier)
                     .semantics {
                         role = Role.Tab
@@ -811,7 +811,7 @@ private fun EpisodeItem(
     Card(
         onClick = onClick,
         onLongClick = onLongClick,
-        modifier = Modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
+        modifier = Modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
             .fillMaxWidth()
             .then(if (requestInitialFocus) Modifier.focusRequester(focusRequester) else Modifier)
             .onFocusChanged { isFocused = it.isFocused }

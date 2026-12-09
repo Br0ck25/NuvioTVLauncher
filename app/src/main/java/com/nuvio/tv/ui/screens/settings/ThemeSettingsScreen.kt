@@ -263,7 +263,7 @@ fun ThemeSettingsContent(
                 }
             }
 
-            if (!com.nuvio.tv.mobile.rememberIsMobileView()) // Fork: a phone has one settings look
+            if (!com.nuvio.tv.mobile.rememberIsMobileView()) // A phone has one settings look
             SettingsGroupCard(
                 modifier = Modifier.fillMaxWidth(),
                 title = stringResource(R.string.appearance_settings_style),
@@ -271,7 +271,7 @@ fun ThemeSettingsContent(
             ) {
                 val firstAvailableStyle = uiState.availableSettingsUiStyles.firstOrNull()
                     ?: SettingsUiStyle.entries.first()
-                if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Fork: stacked in the mobile view
+                if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Stacked in the mobile view
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -461,7 +461,7 @@ private fun ThemeSwatchChip(
 
     Card(
         onClick = onClick,
-        modifier = modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
+        modifier = modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
             .width(96.dp)
             .onFocusChanged { state ->
                 val nowFocused = state.isFocused
@@ -535,7 +535,7 @@ private fun SettingsStyleOptionCard(
 
     Card(
         onClick = onClick,
-        modifier = modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
+        modifier = modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
             .onFocusChanged { state ->
                 val nowFocused = state.isFocused
                 if (isFocused != nowFocused) {

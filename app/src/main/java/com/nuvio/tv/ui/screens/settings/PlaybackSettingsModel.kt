@@ -26,7 +26,7 @@ internal enum class PlaybackSection(
     @param:StringRes val description: Int,
     val icon: ImageVector
 ) {
-    // Live TV fork: checks this TV and suggests settings (own version of Nuvio Arc's device assessment).
+    // Checks this TV and suggests settings (own version of Nuvio Arc's device assessment).
     TV_SETUP(R.string.tv_setup_title, R.string.tv_setup_desc, Icons.Default.Tv),
     PLAYER(R.string.playback_section_player_title, R.string.playback_section_player_title_desc, Icons.Default.SmartDisplay),
     STREAM_SELECTION(R.string.playback_section_stream_selection, R.string.playback_section_stream_selection_desc, Icons.AutoMirrored.Filled.PlaylistPlay),

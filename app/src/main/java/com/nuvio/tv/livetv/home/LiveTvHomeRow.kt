@@ -118,11 +118,11 @@ object LiveTvHomeReveal {
     val open = kotlinx.coroutines.flow.MutableStateFlow(false)
     val available = kotlinx.coroutines.flow.MutableStateFlow(false)
 
-    /** Launcher: the one-pixel reveal spot above the top row, while it is on screen. */
+    /** The one-pixel reveal spot above the top row, while it is on screen. */
     @Volatile internal var catcher: androidx.compose.ui.focus.FocusRequester? = null
 
     /**
-     * Launcher: opens the tucked-away row by giving its reveal spot the highlight directly. A plain "move Up" from
+     * Opens the tucked-away row by giving its reveal spot the highlight directly. A plain "move Up" from
      * the top row could land on the launcher's top-right buttons instead whenever the spot was out of reach (just
      * after the row was put back on screen), which skipped the Live TV row. True when the row was opened.
      */
@@ -461,7 +461,7 @@ private fun HomeCard(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(modifier = Modifier.width(if (compact) 40.dp else 48.dp), contentAlignment = Alignment.Center) {
-            // Fork: a channel made from a Home list has no logo of its own: show the artwork of what's on it now.
+            // A channel made from a Home list has no logo of its own: show the artwork of what's on it now.
             val art = p?.icon?.takeIf { it.isNotBlank() }
             if (entry.channel.logo.isNullOrBlank() && entry.channel.logoBackup.isNullOrBlank() && art != null) {
                 coil3.compose.AsyncImage(

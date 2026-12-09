@@ -224,9 +224,9 @@ internal fun HomeViewModel.removeTruncatedRowCacheEntry(key: String) {
 
 internal fun HomeViewModel.rebuildCatalogOrder(addons: List<Addon>) {
     val defaultOrder = buildDefaultCatalogOrder(addons)
-    // Live TV fork: Live TV and Sports rows move between addons like collections.
+    // Live TV and Sports rows move between addons like collections.
     val collectionKeys = collectionsCache.map { "collection_${it.id}" } + liveRowsCache.map { it.first } +
-        com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY // Launcher: the Apps row
+        com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY // The Apps row
     val allAvailable = (defaultOrder + collectionKeys).toSet()
 
     if (followAddonsOrderEnabled) {
@@ -309,7 +309,7 @@ internal fun HomeViewModel.rebuildCatalogOrder(addons: List<Addon>) {
         }
     }
 
-    // Launcher: until the user has put the Apps row somewhere, it goes first, right under Continue Watching.
+    // Until the user has put the Apps row somewhere, it goes first, right under Continue Watching.
     synchronized(catalogStateLock) {
         val appsKey = com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY
         if (appsKey !in homeCatalogOrderKeys && catalogOrder.remove(appsKey)) catalogOrder.add(0, appsKey)
@@ -443,6 +443,6 @@ private fun findOwnerAfter(order: List<String>, index: Int, owners: Map<String, 
     return null
 }
 
-/** Live TV fork: collections, Live TV rows and Sports rows sit between addons' catalogs. */
+/** Collections, Live TV rows and Sports rows sit between addons' catalogs. */
 private fun String.isMovableHomeKey(): Boolean =
     startsWith("collection_") || com.nuvio.tv.livetv.home.isLiveHomeRowKey(this)
