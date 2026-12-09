@@ -101,6 +101,10 @@ if (launcherTestAbi != "x86_64") {
 if (launcherTestAbi != "x86_64") {
     rootProject.findProject(":vpn-android")?.tasks?.matching { it.name in ["compileHttpTunnelAmd64", "compileHttpTunnel386"] }
         ?.configureEach { enabled = false }
+    // Its OpenVPN library (CMake) likewise: build it for the two ARM ABIs only.
+    rootProject.findProject(":vpn-android")?.plugins?.withId("com.android.library") {
+        rootProject.project(":vpn-android").android.defaultConfig.externalNativeBuild.cmake.abiFilters("armeabi-v7a", "arm64-v8a")
+    }
 }
 // The same for the recording tool's commercial finder (Comskip), compiled for four ABIs by native/dvr.
 if (launcherTestAbi != "x86_64") {
