@@ -195,6 +195,8 @@ fun PictureBrowserDialog(
                         if (target != from) focusPicture(target)
                         true
                     },
+                // Room for a highlighted picture to grow without the grid's edge cutting it off.
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(12.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
