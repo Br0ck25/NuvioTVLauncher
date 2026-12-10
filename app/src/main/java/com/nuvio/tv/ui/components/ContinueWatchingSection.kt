@@ -1040,16 +1040,6 @@ private fun WideCardContent(
                             color = NuvioTheme.colors.TextPrimary
                         )
                     }
-                    // The episode (S1E10) on the show's line, as on the poster cards.
-                    if (episodeStr != null) {
-                        Text(
-                            text = episodeStr,
-                            modifier = Modifier.padding(start = NuvioTheme.spacing.xs),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = NuvioTheme.extendedColors.textSecondary,
-                            maxLines = 1
-                        )
-                    }
                     if (showBadge) {
                         Box(
                             modifier = Modifier
@@ -1070,8 +1060,9 @@ private fun WideCardContent(
                     }
                 }
                 Box(modifier = Modifier.fillMaxWidth()) {
+                    // The episode (S1E10) leads the episode's line.
                     FocusMarqueeText(
-                        text = episodeTitle.orEmpty(),
+                        text = episodeLine(episodeStr, episodeTitle),
                         focused = titleMarqueeActive,
                         style = MaterialTheme.typography.bodySmall,
                         color = NuvioTheme.extendedColors.textSecondary
@@ -1122,28 +1113,15 @@ private fun ContinueWatchingCardText(
     titleMarqueeActive: Boolean,
     episodeTitle: String?
 ) {
-    // The episode (S1E10) on the show's line, as on the poster cards.
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.weight(1f, fill = false)) {
-            FocusMarqueeText(
-                text = titleText,
-                focused = titleMarqueeActive,
-                style = titleStyle,
-                color = NuvioTheme.colors.TextPrimary
-            )
-        }
-        if (episodeStr != null) {
-            Text(
-                text = episodeStr,
-                modifier = Modifier.padding(start = NuvioTheme.spacing.xs),
-                style = MaterialTheme.typography.labelMedium,
-                color = NuvioTheme.colors.TextPrimary,
-                maxLines = 1
-            )
-        }
-    }
+    FocusMarqueeText(
+        text = titleText,
+        focused = titleMarqueeActive,
+        style = titleStyle,
+        color = NuvioTheme.colors.TextPrimary
+    )
 
-    episodeTitle?.let { title ->
+    // The episode (S1E10) leads the episode's line.
+    episodeLine(episodeStr, episodeTitle).takeIf { it.isNotEmpty() }?.let { title ->
         Text(
             text = title,
             style = MaterialTheme.typography.bodySmall,
@@ -1323,3 +1301,7 @@ internal fun formatRemainingTime(
         else -> strAlmostDone
     }
 }
+
+/** The episode's line: "S1E10 · Title", or whichever of the two there is. */
+private fun episodeLine(episodeStr: String?, episodeTitle: String?): String =
+    listOfNotNull(episodeStr, episodeTitle?.takeIf { it.isNotBlank() }).joinToString(" · ")
