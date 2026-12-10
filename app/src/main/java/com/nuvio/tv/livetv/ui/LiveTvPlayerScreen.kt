@@ -1920,7 +1920,10 @@ fun LiveTvPlayerScreen(
                     zap(1)
                 },
                 onSettings = { dialog = PlayerDialog.NONE; onOpenSettings() },
-                onManualZoom = { dialog = PlayerDialog.MANUAL_ZOOM },
+                onManualZoom = {},
+                zoom = videoZoom,
+                onZoomAdjust = zoomVm::adjust,
+                onZoomReset = zoomVm::reset,
                 onDismiss = { dialog = PlayerDialog.NONE; scope.launch { delay(60); runCatching { rootFocus.requestFocus() } } }
             )
         } ?: run { dialog = PlayerDialog.NONE }

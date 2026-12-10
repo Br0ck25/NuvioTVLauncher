@@ -50,6 +50,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.apps.AppNameMode
@@ -197,14 +198,17 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
                 onSelect = { AppNameModeStore.set(context, it) }
             )
         }
-        PageChoice(
-            label = stringResource(R.string.launcher_settings_row_size),
-            icon = Icons.Default.PhotoSizeSelectLarge,
-            description = stringResource(R.string.launcher_settings_row_size_desc),
-            options = AppsRowSize.values().toList(),
-            selected = rowSize,
-            optionLabel = { it.label() },
-            onSelect = { AppsRowSize.set(context, it) }
+        // The same chips as the poster card's Width (the sizes are the same too), not a cycling row.
+        Text(
+            text = stringResource(R.string.launcher_settings_row_size_desc),
+            style = MaterialTheme.typography.bodySmall,
+            color = NuvioTheme.colors.TextSecondary
+        )
+        OptionRow(
+            title = stringResource(R.string.launcher_settings_row_size),
+            selectedValue = rowSize.widthDp,
+            options = AppsRowSize.values().map { PresetOption(it.label(), it.widthDp) },
+            onSelected = { width -> AppsRowSize.values().firstOrNull { it.widthDp == width }?.let { AppsRowSize.set(context, it) } }
         )
         PageChoice(
             label = stringResource(R.string.launcher_settings_app_background),
