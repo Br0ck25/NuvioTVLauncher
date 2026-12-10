@@ -319,8 +319,9 @@ private val CLOCK_PULL = 6.dp
 /** How far the weather may reach into the bar's 48 dp end padding, keeping 8 dp from the screen's edge. */
 private val WEATHER_OVERHANG = 40.dp
 
+/** Home's clock and weather (also shown on the screensaver). */
 @Composable
-private fun ClockWithWeather(modifier: Modifier = Modifier) {
+internal fun ClockWithWeather(modifier: Modifier = Modifier) {
     androidx.compose.ui.layout.Layout(
         modifier = modifier,
         content = {

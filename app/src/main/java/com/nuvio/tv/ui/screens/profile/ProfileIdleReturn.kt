@@ -6,7 +6,9 @@ import android.os.SystemClock
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.platform.LocalContext
@@ -69,7 +71,7 @@ object ProfileIdleStore {
  * posters used to count as idle and drop them on the picker.
  */
 @Composable
-fun ProfileIdleReturn(enabled: Boolean, onIdle: () -> Unit) {
+fun ProfileIdleReturn(enabled: Boolean, screensaverShowing: Boolean = false, onIdle: () -> Unit) {
     val context = LocalContext.current
     val rememberLastProfile by remember {
         dagger.hilt.android.EntryPointAccessors.fromApplication(
@@ -79,6 +81,16 @@ fun ProfileIdleReturn(enabled: Boolean, onIdle: () -> Unit) {
     if (!enabled || rememberLastProfile) return
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val onIdleNow by rememberUpdatedState(onIdle)
+    // The screensaver isn't interrupted by the picker: time up while it shows means the picker comes when it's woken.
+    val saverShowing by rememberUpdatedState(screensaverShowing)
+    var dueAfterSaver by remember { mutableStateOf(false) }
+    LaunchedEffect(screensaverShowing) {
+        if (!screensaverShowing && dueAfterSaver) {
+            dueAfterSaver = false
+            ProfileIdle.touch()
+            onIdleNow()
+        }
+    }
     LaunchedEffect(lifecycle) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             ProfileIdle.touch()
@@ -89,7 +101,9 @@ fun ProfileIdleReturn(enabled: Boolean, onIdle: () -> Unit) {
                     ProfileIdle.touch()
                 } else {
                     val limitMinutes = ProfileIdleStore.get(context)
-                    if (limitMinutes > 0 && ProfileIdle.idleFor() >= limitMinutes * 60_000L) {
+                    if (saverShowing) {
+                        if (limitMinutes > 0 && ProfileIdle.idleFor() >= limitMinutes * 60_000L) dueAfterSaver = true
+                    } else if (limitMinutes > 0 && ProfileIdle.idleFor() >= limitMinutes * 60_000L) {
                         ProfileIdle.touch()
                         onIdleNow()
                     }

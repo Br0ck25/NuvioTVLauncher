@@ -1495,8 +1495,10 @@ open class MainActivity : ComponentActivity() {
                             if (profiles.size > 1 || activeProfileHasPin) handleSwitchProfile()
                         }
                         androidx.compose.runtime.SideEffect { com.nuvio.tv.mobile.MobileMode.switchProfile = if (profiles.size > 1 || activeProfileHasPin) handleSwitchProfile else null } // Settings "Switch profile" on a phone
+                        val screensaverShowing by ambientIdleController.isShowing.collectAsState()
                         com.nuvio.tv.ui.screens.profile.ProfileIdleReturn(
                             enabled = (profiles.size > 1 || activeProfileHasPin) && !com.nuvio.tv.mobile.rememberIsMobileView(), // No idle return on a phone
+                            screensaverShowing = screensaverShowing,
                             onIdle = handleSwitchProfile
                         )
                         Box(modifier = Modifier.fillMaxSize()) {
