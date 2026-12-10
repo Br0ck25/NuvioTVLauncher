@@ -93,6 +93,7 @@ internal fun LocalAdbSetupDialog(
         onDismiss = { if (!running) onDismiss() },
         title = "",
         width = 820.dp, // Wide enough for the QR code and the steps beside it without squeezing them
+        usePlatformDefaultWidth = false, // Or Android caps the width and the steps wrap off the bottom
         contentPadding = 28.dp,
         contentSpacing = 20.dp
     ) {
