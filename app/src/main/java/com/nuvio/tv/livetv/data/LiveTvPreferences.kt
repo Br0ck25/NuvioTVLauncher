@@ -300,6 +300,9 @@ class LiveTvPreferences @Inject internal constructor(
         val hiddenGroups = stringSetPreferencesKey("hidden_groups")
         /** Playlists (their ids) a profile doesn't show; the playlists themselves stay shared. */
         val hiddenPlaylists = stringSetPreferencesKey("hidden_playlists")
+        /** Launcher 1.2.5's per-profile playlists are on (see mergeProfilePlaylistsOnce), and done merging. */
+        val sourcesPerProfile = booleanPreferencesKey("sources_per_profile")
+        val profilePlaylistsMerged = booleanPreferencesKey("profile_playlists_merged")
         val favorites = stringPreferencesKey("favorites")
         val recent = stringPreferencesKey("recent")
         /** Recently watched channel -> the group it was opened from, as JSON. */
@@ -650,6 +653,9 @@ class LiveTvPreferences @Inject internal constructor(
             runCatching { turnOnPlaylistGroupsOnce() }
         }
         CoroutineScope(Dispatchers.IO + SupervisorJob()).launch {
+            runCatching { mergeProfilePlaylistsOnce() }
+        }
+        CoroutineScope(Dispatchers.IO + SupervisorJob()).launch {
             profileManager.activeProfileId.collect { id -> runCatching { seedProfile(id) } }
         }
         // Keeps the matched-profiles list current (it also arrives with a cloud restore).
@@ -663,6 +669,37 @@ class LiveTvPreferences @Inject internal constructor(
      * where it was): the first time this version starts on a TV. Turned off after that, it stays
      * off: this TV remembers it's been done (kept per TV, not synced) and never does it again.
      */
+    /**
+     * Launcher 1.2.5 gave each profile its own playlists and guides ("playlists_p2", "epgs_p2"...),
+     * which this version doesn't read: it has one list for the TV and hides playlists per profile.
+     * Once, on a TV coming from 1.2.5: every profile's playlists and guides go into the one list,
+     * and each profile hides the playlists it didn't have (or had switched off), so every profile
+     * sees what it saw before. The old per-profile copies are left where they are.
+     */
+    private suspend fun mergeProfilePlaylistsOnce() {
+        val raw = rawStore.data.first()
+        if (raw[Keys.sourcesPerProfile] != true || raw[Keys.profilePlaylistsMerged] == true) return
+        val ids = (kotlinx.coroutines.withTimeoutOrNull(30_000) { profileManager.profiles.first { it.isNotEmpty() } } ?: return)
+            .map { it.id }.filter { it > 1 }
+        store.edit { p ->
+            val base = decodePlaylists(p[Keys.playlists])
+            val own = ids.associateWith { id -> decodePlaylists(raw[stringPreferencesKey("${Keys.playlists.name}_p$id")]) }
+            val all = (base + own.values.flatten().map { it.copy(enabled = true) }).distinctBy { it.id }
+            if (all.size > base.size) p[Keys.playlists] = encodePlaylists(all)
+            val guides = (decodeEpgs(p[Keys.epgs]) +
+                ids.flatMap { id -> decodeEpgs(raw[stringPreferencesKey("${Keys.epgs.name}_p$id")]) }).distinctBy { it.id }
+            if (guides.isNotEmpty()) p[Keys.epgs] = encodeEpgs(guides)
+            val baseIds = base.map { it.id }.toSet()
+            val hideOn = mapOf(1 to all.map { it.id }.toSet() - baseIds) +
+                own.mapValues { (_, list) -> all.map { it.id }.toSet() - list.filter { it.enabled }.map { it.id }.toSet() }
+            hideOn.forEach { (id, hide) ->
+                if (hide.isEmpty()) return@forEach
+                p[my(Keys.hiddenPlaylists, id)] = (profileView(p, id)[Keys.hiddenPlaylists] ?: emptySet()) + hide
+            }
+        }
+        rawStore.edit { it[Keys.profilePlaylistsMerged] = true }
+    }
+
     private suspend fun turnOnPlaylistGroupsOnce() {
         if (deviceStore.data.first()[Keys.groupPlaylistTurnedOn] == true) return
         store.edit { it[Keys.groupPlaylistHeadings] = true }
