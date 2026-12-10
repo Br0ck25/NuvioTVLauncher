@@ -130,6 +130,8 @@ internal fun HomeQuickSettingsPanel(
         val tiles = listOf(
             QuickTile(Icons.Default.Apps, stringResource(R.string.apps_title), null, onOpenApps),
             QuickTile(Icons.Default.Home, stringResource(R.string.home_drawer_nuvio_settings), null) {
+                // Opens Settings on its Launcher section.
+                com.nuvio.tv.launcher.SettingsCategoryLaunch.pending.value = com.nuvio.tv.ui.screens.settings.SettingsCategory.DEFAULT_LAUNCHER
                 onDismiss(); onOpenNuvioSettings()
             },
             QuickTile(Icons.Default.VideoLibrary, stringResource(R.string.quick_settings_library), null) {

@@ -251,9 +251,15 @@ fun SettingsScreen(
 
     val isRtl = isRtlLayout()
     val isHorizonStyle = NuvioTheme.settingsUiStyle == SettingsUiStyle.HORIZON || com.nuvio.tv.mobile.rememberIsMobileView() // Phone uses the top tab rail
+    // A page that sent the user here for one section (OneTube's gear, Home's Launcher settings) opens on it
+    // from the first frame, rather than showing the first section and then moving.
+    val launchCategory = remember {
+        com.nuvio.tv.launcher.SettingsCategoryLaunch.pending.value?.takeIf { wanted -> visibleSections.any { it.category == wanted } }
+    }
     var selectedCategory by rememberSaveable {
         mutableStateOf(
-            visibleSections.firstOrNull { it.category != SettingsCategory.SEARCH }?.category ?: SettingsCategory.APPEARANCE
+            launchCategory
+                ?: visibleSections.firstOrNull { it.category != SettingsCategory.SEARCH }?.category ?: SettingsCategory.APPEARANCE
         )
     }
     var mobileDetailOpen by rememberSaveable { mutableStateOf(false) } // Phone shows a list first
@@ -340,7 +346,10 @@ fun SettingsScreen(
         // to. Restoring to it would spend the whole retry window on an item that is not there.
         ?.takeIf { category -> visibleSections.any { it.category == category } }
         ?: selectedCategory
-    val railListState = rememberLazyListState()
+    // Already scrolled to that section's place in the list, so nothing scrolls on the way in.
+    val railListState = rememberLazyListState(
+        initialFirstVisibleItemIndex = launchCategory?.let { c -> (visibleSections.indexOfFirst { it.category == c } - 3).coerceAtLeast(0) } ?: 0
+    )
     val railScope = rememberCoroutineScope()
 
     // The rail is a lazy list, so an item that has scrolled out of view has no attached requester
