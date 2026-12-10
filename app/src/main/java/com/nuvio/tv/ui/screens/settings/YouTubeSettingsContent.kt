@@ -24,7 +24,6 @@ import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.nuvio.tv.youtube.YouTubeContentRegion
 import com.nuvio.tv.youtube.YouTubeSettings
-import com.nuvio.tv.youtube.YtTab
 import java.util.Locale
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Login
@@ -67,6 +66,8 @@ internal fun YouTubeSettingsContent(
     var deTitles by remember { mutableStateOf(YouTubeSettings.deArrowTitles(context)) }
     var tabOrder by remember { mutableStateOf(YouTubeSettings.tabOrder(context)) }
     var reordering by remember { mutableStateOf(false) }
+    var pickingTabs by remember { mutableStateOf(false) }
+    var pickingSkips by remember { mutableStateOf(false) }
     var rememberTab by remember { mutableStateOf(YouTubeSettings.rememberLastTab(context)) }
     var deThumbs by remember { mutableStateOf(YouTubeSettings.deArrowThumbnails(context)) }
     var hiddenWords by remember { mutableStateOf(YouTubeSettings.hiddenKeywords(context)) }
@@ -460,23 +461,12 @@ internal fun YouTubeSettingsContent(
                     onDone = { reordering = false }
                 )
             }
-            // The switches show in your order, except while you're moving tabs around.
-            tabOrder.filter { !reordering }.forEach { tab ->
-                val shown = tab.name !in hiddenTabs
-                val onlyOneLeft = shown && YtTab.entries.count { it.name !in hiddenTabs } <= 1
-                SettingsToggleRow(
-                    title = stringResource(tab.titleRes),
-                    subtitle = when {
-                        onlyOneLeft -> "At least one tab has to stay on"
-                        tab.needsSignIn -> "Needs a signed-in account"
-                        else -> null
-                    },
-                    checked = shown,
-                    enabled = !onlyOneLeft,
-                    onToggle = {
-                        YouTubeSettings.setTabVisible(context, tab, !shown)
-                        hiddenTabs = YouTubeSettings.hiddenTabs(context)
-                    }
+            if (!reordering) {
+                SettingsActionRow(
+                    title = "Shown Tabs",
+                    subtitle = "Pick which tabs show along the top",
+                    value = "${tabOrder.count { it.name !in hiddenTabs }} of ${tabOrder.size}",
+                    onClick = { pickingTabs = true }
                 )
             }
         }
@@ -515,20 +505,47 @@ internal fun YouTubeSettingsContent(
                 )
             }
             if (sponsorOn) {
-                YouTubeSettings.sponsorCategories.forEach { (key, label) ->
-                    SettingsToggleRow(
-                        title = label,
-                        subtitle = null,
-                        checked = key in categories,
-                        onToggle = {
-                            val on = key !in categories
-                            YouTubeSettings.setSponsorCategory(context, key, on)
-                            categories = YouTubeSettings.sponsorCategoriesOn(context)
-                        }
-                    )
-                }
+                SettingsActionRow(
+                    title = "What to Skip",
+                    subtitle = "Pick which kinds of marked segments are skipped",
+                    value = "${YouTubeSettings.sponsorCategories.count { it.first in categories }} of ${YouTubeSettings.sponsorCategories.size}",
+                    onClick = { pickingSkips = true }
+                )
             }
         }
+    }
+
+    if (pickingTabs) {
+        SettingsMultiChoiceDialog(
+            title = "Shown Tabs",
+            subtitle = "At least one tab has to stay on",
+            options = tabOrder.map { tab ->
+                SettingsPickerOption(tab, stringResource(tab.titleRes), description = if (tab.needsSignIn) "Needs a signed-in account" else null)
+            },
+            selectedValues = tabOrder.filter { it.name !in hiddenTabs },
+            onValuesSelected = { shown ->
+                if (shown.isNotEmpty()) {
+                    tabOrder.forEach { YouTubeSettings.setTabVisible(context, it, it in shown) }
+                    hiddenTabs = YouTubeSettings.hiddenTabs(context)
+                }
+                pickingTabs = false
+            },
+            onDismiss = { pickingTabs = false }
+        )
+    }
+
+    if (pickingSkips) {
+        SettingsMultiChoiceDialog(
+            title = "What to Skip",
+            options = YouTubeSettings.sponsorCategories.map { (key, label) -> SettingsPickerOption(key, label) },
+            selectedValues = YouTubeSettings.sponsorCategories.map { it.first }.filter { it in categories },
+            onValuesSelected = { keys ->
+                YouTubeSettings.sponsorCategories.forEach { (key, _) -> YouTubeSettings.setSponsorCategory(context, key, key in keys) }
+                categories = YouTubeSettings.sponsorCategoriesOn(context)
+                pickingSkips = false
+            },
+            onDismiss = { pickingSkips = false }
+        )
     }
 
     if (showContentRegion) {
