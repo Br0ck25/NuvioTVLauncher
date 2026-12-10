@@ -144,6 +144,8 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         com.nuvio.tv.livetv.data.VpnReportLines.start()
         // ...and whether video is playing (the VPN only checks for a stall while something plays).
         com.nuvio.tv.livetv.data.VpnPlaybackSignal.start()
+        // Live TV fork: let go of guide hours and pictures not on screen when memory runs short.
+        com.nuvio.tv.livetv.data.MemoryPressure.start(this)
         // The DNS setting (Live TV settings), before any Live TV or player request.
         com.nuvio.tv.livetv.data.ForkDns.init(this)
         // Adult On Demand titles never stay in Continue watching.

@@ -20,7 +20,7 @@ on a Nuvio One base; since 1.3.0 the base is NuvioPlusIPTV (Step 0) and the clea
 | Decision | Choice |
 |---|---|
 | Relationship with Nuvio One | **Hard fork.** We stop merging Nuvio One releases. All code is ours to change. Wanted upstream fixes are copied over by hand, with their tag named in the commit message. |
-| Base (1.3.0) | **NuvioPlusIPTV 1.2.0-beta.5.1** (`UPSTREAM_BASE`; 1.2.0-beta.4.3 until Dec 9), the app Nuvio One is built on. Kept from ours: the launcher and apps, the phone layout, Live TV lists, the setup screens, our Home and Settings additions and our bug fixes. Kept from Nuvio One: OneTube and Music. Dropped: Curio, AniList, WeTrakr, Nuvio One's Downloads (NuvioPlusIPTV has its own), VLC, our seek previews (NuvioPlusIPTV has its own seek thumbnails). Still a hard fork: fixes are copied by hand. |
+| Base (1.3.0) | **NuvioPlusIPTV 1.2.0-beta.6.2** (`UPSTREAM_BASE`; 1.2.0-beta.4.3 until Dec 9, 1.2.0-beta.5.1 until Dec 10), the app Nuvio One is built on. Kept from ours: the launcher and apps, the phone layout, Live TV lists, the setup screens, our Home and Settings additions and our bug fixes. Kept from Nuvio One: OneTube and Music. Dropped: Curio, AniList, WeTrakr, Nuvio One's Downloads (NuvioPlusIPTV has its own), VLC, our seek previews (NuvioPlusIPTV has its own seek thumbnails). Still a hard fork: fixes are copied by hand. |
 | Features | **Keep every feature.** This clean-up removes dead code and fixes problems. It doesn't take features out. |
 | Branch | **`1.2.5`**, with `dev`'s work merged in. The clean-up lands here, not on `dev`. |
 
@@ -106,7 +106,7 @@ Paste this as the first message of a new AI coding session on this repo:
 
 ### Where things stand
 
-- Branch `1.3.0-npi` is the work branch (pushed). Base: NuvioPlusIPTV 1.2.0-beta.5.1 (`UPSTREAM_BASE`; was 1.2.0-beta.4.3), with our
+- Branch `1.3.0-npi` is the work branch (pushed). Base: NuvioPlusIPTV 1.2.0-beta.6.2 (`UPSTREAM_BASE`; was 1.2.0-beta.4.3, then 1.2.0-beta.5.1), with our
   launcher layer, OneTube and Music on top. `dev` and `1.2.5` are the old Nuvio One-based line; don't build on them.
 - Done: Step 0 (the move), the cloud part of the Step 3 baseline (table in Step 3), and Step 4's whole-repo passes
   on the new base (unused files, markers, resources, imports). Step 4's per-package leftovers (detekt's unused

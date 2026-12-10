@@ -2737,7 +2737,7 @@ internal fun LiveTvSettingsContent(
                 SettingsPickerOption(ChannelSort.NAME, context.getString(R.string.iptv_settings_name_a_z))
             ),
             selectedValue = s.channelSort,
-            onOptionSelected = { v -> update { it.copy(channelSort = v) }; close() },
+            onOptionSelected = { v -> viewModel.setChannelSort(v); close() },
             onDismiss = close
         )
         LiveDialog.ListChannels -> ListChannelsDialog(onDismiss = close)
