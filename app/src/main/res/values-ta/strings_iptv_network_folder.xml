@@ -2,8 +2,6 @@
 <resources>
     <string name="iptv_storage_network_folder">நெட்வொர்க் கோப்புறை (%1$s)</string>
     <string name="iptv_settings_network_folder">நெட்வொர்க் கோப்புறை</string>
-    <string name="iptv_settings_network_folder_set_up">நெட்வொர்க் கோப்புறை (NAS அல்லது கணினி)…</string>
-    <string name="iptv_settings_network_folder_change">நெட்வொர்க் கோப்புறையை மாற்றவும்…</string>
     <string name="iptv_settings_network_folder_row_subtitle">ஒவ்வொரு பதிவும் முதலில் இங்கே சேமிக்கப்படும்; முடிந்த ஒவ்வொரு பகுதியும் நெட்வொர்க் கோப்புறைக்கு நகலெடுக்கப்பட்டு, சரிபார்க்கப்பட்டு, பின்னர் இந்த சாதனத்திலிருந்து அகற்றப்படும்.</string>
     <string name="iptv_settings_network_space">இந்த சாதனத்தில் பயன்படுத்த வேண்டிய இடம்</string>
     <string name="iptv_settings_network_space_subtitle">ஒவ்வொரு பதிவின் புதிய பகுதி நகலெடுக்கப்படும் வரை இங்கே காத்திருக்கும். நெட்வொர்க் கோப்புறையை சிறிது நேரம் அடைய முடியாவிட்டால், இது நிரம்பியதும் பதிவு சீராக நிற்கும், உள்ளதை வைத்திருக்கும்.</string>

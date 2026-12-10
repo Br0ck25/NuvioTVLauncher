@@ -528,8 +528,6 @@
   <string name="advanced_rgb565_subtitle">Χρήση 16-bit χρώματος με χαμηλότερη κατανάλωση μνήμης για κατάλληλες αδιαφανείς εικόνες. Η αλλαγή επανεκκινεί την εφαρμογή.</string>
   <string name="advanced_hardware_bitmaps">Αποκωδικοποίηση εικόνων με υλικό</string>
   <string name="advanced_hardware_bitmaps_subtitle">Διατήρηση των αποκωδικοποιημένων εικόνων μόνο στη μνήμη γραφικών. Χρησιμοποιεί λιγότερη μνήμη RAM, αλλά η φόρτωση νέων εικόνων μπορεί να κολλάει σε πιο αδύναμες GPU.</string>
-  <string name="advanced_memory_only_vertical_scroll">Κάθετη κύλιση μόνο από μνήμη</string>
-  <string name="advanced_memory_only_vertical_scroll_subtitle">Παράλειψη αιτημάτων εικόνων από δίσκο και δίκτυο κατά την κάθετη κύλιση των σειρών αρχικής.</string>
   <string name="advanced_compose_highlighter">Επισήμανση Compose</string>
   <string name="advanced_compose_highlighter_subtitle">Αναβόσβημα περιγραμμάτων γύρω από στοιχεία UI που επανασυντίθενται για αποσφαλμάτωση απόδοσης.</string>
   <string name="advanced_clear_cw_cache">Καθαρισμός προσωρινής μνήμης Συνέχεια παρακολούθησης</string>
@@ -707,7 +705,6 @@
   <string name="playback_exo_chapters_sub">Ανάγνωση των κεφαλαίων των αρχείων MKV για σήμανσή τους στη γραμμή προόδου και μετάβαση μεταξύ τους.</string>
   <string name="playback_chapter_title_title">Εμφάνιση τίτλου κεφαλαίου</string>
   <string name="playback_chapter_title_sub">Εμφάνιση του ονόματος του τρέχοντος κεφαλαίου πάνω από τη γραμμή προόδου.</string>
-  <string name="audio_trailer_section">Τρέιλερ</string>
   <string name="audio_autoplay_trailers">Αυτόματη αναπαραγωγή τρέιλερ</string>
   <string name="audio_autoplay_trailers_sub">Αυτόματη αναπαραγωγή τρέιλερ στην οθόνη λεπτομερειών μετά από περίοδο αδράνειας</string>
   <string name="audio_trailer_delay">Καθυστέρηση τρέιλερ</string>
@@ -1142,7 +1139,6 @@
   <string name="mdblist_ratings_key_override_subtitle">Ένα κλειδί API υπερισχύει του συνδεδεμένου λογαριασμού για τις βαθμολογίες. Καθαρίστε το για να χρησιμοποιηθεί ξανά ο συνδεδεμένος λογαριασμός.</string>
   <string name="mdblist_show_on_hero_title">Χρήση βαθμολογιών στην ηρωική ενότητα</string>
   <string name="mdblist_show_on_hero_subtitle">Εμφάνιση βαθμολογιών MDBList στο καρουζέλ της ηρωικής ενότητας (μοντέρνα και κλασική προβολή/πλέγμα)</string>
-  <string name="mdblist_rating_order_title">Σειρά βαθμολογιών</string>
   <string name="mdblist_rating_order_subtitle">Οι πρώτες 3 ενεργές και διαθέσιμες βαθμολογίες εμφανίζονται στη σύγχρονη ηρωική ενότητα. Χρησιμοποιήστε το κουμπί αναδιάταξης για να αλλάξετε τη σειρά τους.</string>
   <string name="mdblist_dialog_title">Κλειδί API MDBList</string>
   <string name="mdblist_dialog_placeholder">Εισάγετε κλειδί API MDBList</string>
@@ -1737,7 +1733,6 @@
   <string name="subtitle_built_in">Ενσωματωμένο</string>
   <string name="subtitle_bold">Έντονα</string>
   <string name="subtitle_style_title">Στυλ υποτίτλων</string>
-  <string name="subtitle_style_customize">Προσαρμογή</string>
   <string name="subtitle_style_customize_ass">Προσαρμογή στυλ ASS/SSA</string>
   <string name="subtitle_style_color">Χρώμα</string>
   <string name="subtitle_style_reset">Επαναφορά</string>

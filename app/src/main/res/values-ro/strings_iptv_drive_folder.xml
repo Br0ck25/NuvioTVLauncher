@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_drive_folder_choose">Alege un dosar pe o unitate…</string>
-    <string name="iptv_drive_folder_forget">Nu mai folosi un dosar…</string>
     <string name="iptv_drive_folder_title">Alege un dosar</string>
     <string name="iptv_drive_folder_pick_drive">Alege unitatea, apoi dosarul în care să ajungă înregistrările.</string>
     <string name="iptv_drive_folder_no_drives">Nicio unitate găsită. Verifică dacă unitatea e conectată și apare în setările de stocare ale dispozitivului.</string>

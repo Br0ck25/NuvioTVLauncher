@@ -2,8 +2,6 @@
 <resources>
     <string name="iptv_storage_network_folder">Mrežni folder (%1$s)</string>
     <string name="iptv_settings_network_folder">Mrežni folder</string>
-    <string name="iptv_settings_network_folder_set_up">Mrežni folder (NAS ili računar)…</string>
-    <string name="iptv_settings_network_folder_change">Promijeni mrežni folder…</string>
     <string name="iptv_settings_network_folder_row_subtitle">Svaki snimak se prvo sprema ovdje; svaki završeni dio kopira se u mrežni folder, provjerava se, a zatim uklanja s ovog uređaja.</string>
     <string name="iptv_settings_network_space">Prostor za korištenje na ovom uređaju</string>
     <string name="iptv_settings_network_space_subtitle">Najnoviji dio svakog snimka čeka ovdje dok se ne kopira. Ako se mrežnom folderu ne može pristupiti neko vrijeme, snimanje se uredno zaustavlja kada se ovo popuni, zadržavajući ono što ima.</string>

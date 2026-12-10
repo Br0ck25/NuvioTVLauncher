@@ -148,7 +148,6 @@
     <string name="cw_percent_watched">%1$d%% vizionat</string>
     <string name="cw_hours_min_left">%1$dh %2$dm rămase</string>
     <string name="cw_min_left">%1$dm rămase</string>
-    <string name="cw_almost_done">Aproape gata</string>
     <string name="cw_airs_date">Apare %1$s</string>
     <string name="cw_airs_today">Apare azi</string>
     <string name="cw_airs_tomorrow">Apare mâine</string>
@@ -188,7 +187,6 @@
     <string name="hero_press_back_trailer">Apasă Înapoi pentru a ieși din trailer</string>
     <string name="hero_synopsis_read_more">Citește mai mult</string>
     <string name="hero_synopsis_dismiss_hint">Apasă Înapoi pentru a închide</string>
-    <string name="cd_rating">Notă</string>
 
     <string name="episodes_season">Sezonul %1$d</string>
     <string name="episodes_specials">Speciale</string>
@@ -257,10 +255,8 @@
     <string name="detail_section_production">Producție</string>
     <string name="detail_comments_empty">Nu există încă recenzii pe Trakt.</string>
     <string name="detail_comments_error">Nu s-au putut încărca recenziile de pe Trakt acum.</string>
-    <string name="detail_trailer_loading">Se încarcă trailerul...</string>
     <string name="detail_trailer_error">Nu s-a putut încărca trailerul acum.</string>
     <string name="detail_comments_spoiler_hidden">Recenzie cu spoiler. Apasă OK pentru a dezvălui.</string>
-    <string name="detail_comments_reveal_spoiler">Dezvăluie spoilerul</string>
     <string name="detail_comments_reveal_spoiler_hint">Apasă OK pentru a dezvălui spoilerul.</string>
     <string name="detail_comments_back_hint">Apasă Înapoi pentru a închide</string>
     <string name="detail_comments_badge_review">Recenzie</string>
@@ -441,7 +437,6 @@
     <string name="about_privacy_policy">Politica de confidențialitate</string>
     <string name="about_privacy_policy_subtitle">Vezi politica noastră de confidențialitate</string>
     <string name="support_nuvio_name">Susține Nuvio</string>
-    <string name="about_supporters_contributors">Susține Nuvio</string>
     <string name="about_supporters_contributors_subtitle">Susține proiectul și vezi contribuitorii comunității</string>
     <string name="about_licenses_attributions">Licențe &amp; Atribuiri</string>
     <string name="about_licenses_attributions_subtitle">Surse de date, mulțumiri și licențe Android</string>
@@ -485,11 +480,8 @@
     <string name="settings_content_discovery_subtitle">Addon-uri, plugin-uri, cataloage și surse de descoperire</string>
     <string name="settings_content_discovery_addons_subtitle">Gestionează addon-uri, ordinea cataloagelor și colecțiile</string>
     <string name="settings_content_discovery_plugins_subtitle">Gestionează repository-uri și furnizori de stream-uri</string>
-    <string name="settings_plugins">Plugin-uri</string>
-    <string name="settings_plugins_subtitle">Repository-uri și furnizori</string>
     <string name="settings_integration">Integrări</string>
     <string name="settings_playback">Redare</string>
-    <string name="settings_trakt_subtitle">Deschide ecranul de conectare Trakt</string>
     <string name="settings_tracking_title">Urmărire</string>
     <string name="settings_tracking_description">Conectează servicii de urmărire și alege care dintre ele alimentează Biblioteca și Continuă vizionarea.</string>
     <string name="tracking_accounts_title">Conturi</string>
@@ -538,8 +530,6 @@
     <string name="tracking_trakt_progress_required">Disponibil când Trakt este sursa pentru progresul de vizionare</string>
     <string name="trakt_name">Trakt</string>
     <string name="simkl_name">Simkl</string>
-    <string name="settings_network">Viteză rețea</string>
-    <string name="settings_network_subtitle">Diagnosticare latență și descărcare</string>
     <string name="settings_advanced">Avansat</string>
     <string name="settings_advanced_subtitle">Performanță, navigare, cache și diagnosticare</string>
     <string name="experience_mode_essential">Esențial</string>
@@ -646,21 +636,12 @@
     <string name="advanced_section_network_tests">Teste de rețea</string>
     <string name="advanced_fast_horizontal_navigation">Navigare orizontală rapidă</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Crește viteza de repetare a tastelor D-pad în rânduri, păstrând limitarea activă.</string>
-    <string name="advanced_nuvio_performance_mode">Memorie nativă ExoPlayer</string>
-    <string name="advanced_nuvio_performance_mode_subtitle">Activează alocatorul nativ de mare performanță, memoria off-heap și optimizările de rețea pentru o redare mai fluidă</string>
-    <string name="buffer_device_ram_info">RAM dispozitiv: %s</string>
-    <string name="buffer_safe_limit_info">Limită sigură recomandată: %d MB</string>
-    <string name="buffer_safe_status">Sigur: în limita recomandată pentru dispozitivul tău.</string>
-    <string name="buffer_unsafe_warning">Atenție: depășește limita sigură recomandată (%1$d MB) pentru dispozitivul tău %2$s. Poate provoca blocarea aplicației.</string>
-    <string name="buffer_auto_limit_active">Limită sigură ajustată automat: %d MB</string>
     <string name="advanced_nuvio_focus_scroll">Derulare focus Nuvio</string>
     <string name="advanced_nuvio_focus_scroll_subtitle">Folosește animația și poziționarea personalizată Nuvio pentru derularea focusului.</string>
     <string name="advanced_rgb565">Decodare imagini RGB565</string>
     <string name="advanced_rgb565_subtitle">Folosește culori pe 16 biți cu consum redus de memorie pentru imaginile opace eligibile. Modificarea repornește aplicația.</string>
     <string name="advanced_hardware_bitmaps">Decodare hardware a imaginilor</string>
     <string name="advanced_hardware_bitmaps_subtitle">Păstrează imaginile decodate doar în memoria grafică. Consumă mai puțin RAM, dar încărcarea imaginilor noi poate sacada pe GPU-uri mai slabe.</string>
-    <string name="advanced_memory_only_vertical_scroll">Derulare verticală doar din memorie</string>
-    <string name="advanced_memory_only_vertical_scroll_subtitle">Evită cererile de imagini de pe disc și rețea în timp ce derulezi vertical rândurile din Acasă.</string>
     <string name="advanced_compose_highlighter">Evidențiere Compose</string>
     <string name="advanced_compose_highlighter_subtitle">Afișează contururi intermitente în jurul elementelor UI care se recompun, pentru depanarea performanței.</string>
     <string name="advanced_clear_cw_cache">Golește cache-ul Continuă vizionarea</string>
@@ -668,11 +649,8 @@
     <string name="advanced_clear_cw_cache_done">Cache golit</string>
     <string name="advanced_remember_last_profile">Ține minte ultimul profil</string>
     <string name="advanced_remember_last_profile_subtitle">Selectează automat ultimul profil folosit la pornire</string>
-    <string name="advanced_confirm_exit">Ieșire completă la închidere</string>
-    <string name="advanced_confirm_exit_subtitle">Închide complet aplicația și eliberează memoria la ieșire. Necesită apăsarea de două ori pe Înapoi pentru confirmare.</string>
     <string name="confirm_exit_toast">Apasă din nou Înapoi pentru a ieși</string>
     <string name="settings_debug">Depanare</string>
-    <string name="settings_plugins_section_subtitle">Administrează sursele, furnizorii și starea plugin-urilor</string>
     <string name="settings_account_section_subtitle">Starea contului și a sincronizării</string>
     <string name="account_stat_addons">addon-uri</string>
     <string name="account_stat_plugins">plugin-uri</string>
@@ -699,18 +677,6 @@
     <string name="action_back">Înapoi</string>
     <string name="action_close">Închide</string>
 
-    <string name="supporters_contributors_title">Susține Nuvio</string>
-    <string name="supporters_contributors_subtitle">Oamenii care susțin Nuvio și contribuitorii care îl dezvoltă pentru TV și mobil.</string>
-    <string name="supporters_contributors_supporters_copy">Susținătorii și donatorii ajută proiectul să meargă mai departe, acoperă infrastructura și fac loc funcțiilor ambițioase.</string>
-    <string name="supporters_contributors_donate_copy">Nuvio va rămâne gratuit și open source. Dacă vrei să susții proiectul, poți ajuta la acoperirea timpului și infrastructurii din spatele lui.</string>
-    <string name="supporters_contributors_donation_progress_title">Servere și mentenanță luna aceasta</string>
-    <string name="supporters_contributors_donation_progress_complete">Acoperit. Susținerea suplimentară merge acum către dezvoltare.</string>
-    <string name="supporters_contributors_donation_progress_remaining">După 100%, susținerea suplimentară merge către dezvoltare.</string>
-    <string name="supporters_contributors_loading_donation_progress">Se încarcă progresul finanțării...</string>
-    <string name="supporters_contributors_donate_button">Susține Nuvio</string>
-    <string name="supporters_contributors_qr_title">Scanează pentru a susține</string>
-    <string name="supporters_contributors_qr_subtitle">Deschide linkul pe telefon pentru a susține Nuvio.</string>
-    <string name="supporters_contributors_qr_hint">Îndreaptă camera spre codul QR sau folosește butonul de mai jos.</string>
     <string name="supporters_contributors_back_button">Înapoi la detalii</string>
     <string name="supporter_membership_title">Abonament de susținător Nuvio</string>
     <string name="supporter_membership_description">Susținerea Nuvio ajută la acoperirea infrastructurii și dezvoltării continue, păstrând experiența de bază gratuită pentru toată lumea.</string>
@@ -738,7 +704,6 @@
     <string name="supporters_loading">Se încarcă susținătorii…</string>
     <string name="supporters_empty">Nu s-au găsit susținători încă.</string>
     <string name="supporters_error_title">Nu s-au putut încărca susținătorii</string>
-    <string name="supporters_no_message">Niciun mesaj lăsat.</string>
     <string name="supporters_level_supporter">Susținător</string>
     <string name="supporters_level_supporter_plus">Supporter+</string>
     <string name="supporters_since">Susține Nuvio din %1$s</string>
@@ -753,7 +718,6 @@
     <string name="contributors_loading">Se încarcă contribuitorii GitHub…</string>
     <string name="contributors_empty">Nu s-au găsit contribuitori încă.</string>
     <string name="contributors_error_title">Nu s-au putut încărca contribuitorii</string>
-    <string name="contributors_total_contributions">%1$d contribuții în total</string>
     <string name="contributors_open_github">Deschide profilul GitHub</string>
     <string name="contributors_show_kofi_qr">Arată codul QR Ko-fi</string>
     <string name="contributors_hide_kofi_qr">Ascunde codul QR Ko-fi</string>
@@ -859,7 +823,6 @@
     <string name="playback_exo_chapters_sub">Citește capitolele fișierelor MKV pentru a le marca pe bara de progres și a sări între ele.</string>
     <string name="playback_chapter_title_title">Afișează titlul capitolului</string>
     <string name="playback_chapter_title_sub">Afișează numele capitolului curent deasupra barei de progres.</string>
-    <string name="audio_trailer_section">Trailer</string>
     <string name="audio_autoplay_trailers">Redare automată trailere</string>
     <string name="audio_autoplay_trailers_sub">Redă automat trailerele pe ecranele de detalii și după redare</string>
     <string name="audio_trailer_delay">Întârziere trailer</string>
@@ -938,7 +901,6 @@
     <string name="audio_decoder_prefer_app_desc">Folosește decodoarele FFmpeg când sunt disponibile. Suport mai bun pentru formate, dar consum mai mare de CPU.</string>
     <string name="audio_decoder_controls">Controlează dacă sunt folosite decodoare hardware sau software (FFmpeg) pentru audio și video</string>
 
-    <string name="sub_section">Subtitrări</string>
     <string name="sub_not_set">Nesetat</string>
     <string name="sub_forced_lang">Forțate</string>
     <string name="sub_preferred_lang">Limbă preferată</string>
@@ -949,7 +911,6 @@
     <string name="sub_show_only_preferred_languages_desc">Ascunde toate celelalte limbi de subtitrare din lista de selecție</string>
     <string name="sub_strip_sdh">Curăță subtitrările SDH</string>
     <string name="sub_strip_sdh_desc">Ascunde descrierile de sunete și numele vorbitorilor din subtitrările text</string>
-    <string name="sub_organization">Organizare subtitrări</string>
     <string name="sub_size">Dimensiune</string>
     <string name="sub_vertical_offset">Poziție verticală</string>
     <string name="sub_bold">Îngroșat</string>
@@ -1001,12 +962,6 @@
     <string name="sub_libass_render_mode_video_effect_sub">Desenează subtitrările direct pe fiecare cadru video. Sincronizare exactă pe orice hardware. Conținutul HDR este convertit la SDR.</string>
     <string name="sub_libass_render_mode_overlay">Overlay</string>
     <string name="sub_libass_render_mode_overlay_sub">Randează subtitrările pe un strat separat. Păstrează ieșirea HDR. Sincronizarea subtitrărilor poate să nu fie perfectă pe unele dispozitive.</string>
-    <string name="sub_org_none">Fără (ordinea implicită)</string>
-    <string name="sub_org_by_lang">După limbă</string>
-    <string name="sub_org_by_addon">După addon</string>
-    <string name="sub_org_none_desc">Afișează subtitrările în ordinea implicită a rezultatelor din addon-uri.</string>
-    <string name="sub_org_by_lang_desc">Grupează subtitrările după limbă.</string>
-    <string name="sub_org_by_addon_desc">Grupează subtitrările după addon-ul sursă.</string>
 
     <string name="autoplay_preload_next_episode">Preîncarcă sursele episodului următor</string>
     <string name="autoplay_preload_next_episode_sub">Începe căutarea surselor în fundal înainte să apară butonul pentru episodul următor.</string>
@@ -1041,7 +996,6 @@
     <string name="autoplay_threshold_pct_title">Prag procentual</string>
     <string name="autoplay_threshold_pct_sub">Folosit ca rezervă când nu există marcaj de outro.</string>
     <string name="autoplay_threshold_min_title">Prag în minute</string>
-    <string name="autoplay_threshold_min_sub">Folosit ca rezervă când nu există marcaj de outro.</string>
     <string name="autoplay_scope_all">Toate sursele</string>
     <string name="autoplay_scope_addons">Doar addon-urile instalate</string>
     <string name="autoplay_scope_plugins">Doar plugin-urile activate</string>
@@ -1081,8 +1035,6 @@
     <string name="layout_section_home_desc">Alege structura și sursa secțiunii principale.</string>
     <string name="layout_landscape_posters">Mod postere orizontale</string>
     <string name="layout_landscape_posters_sub">Folosește carduri orizontale peste tot.</string>
-    <string name="layout_preview_row">Afișează rând de previzualizare</string>
-    <string name="layout_preview_row_sub">Afișează parțial rândul următor în aranjamentul modern al paginii Acasă.</string>
     <string name="layout_hero_catalogs">Cataloage secțiune principală</string>
     <string name="layout_hero_catalogs_sub">Selectează unul sau mai multe cataloage pentru secțiunea principală.</string>
     <string name="layout_section_content">Conținut Acasă</string>
@@ -1252,8 +1204,6 @@
     <string name="layout_preset_balanced">Echilibrat</string>
     <string name="layout_preset_comfort">Confort</string>
     <string name="layout_preset_large">Mare</string>
-    <string name="layout_memory_only_scroll">Derulare verticală doar din memorie</string>
-    <string name="layout_memory_only_scroll_sub">Nu încărca imagini noi în timp ce derulezi vertical.</string>
     <string name="layout_preset_sharp">Ascuțit</string>
     <string name="layout_preset_subtle">Subtil</string>
     <string name="layout_preset_classic">Clasic</string>
@@ -1336,32 +1286,13 @@
     <string name="mdblist_enable_title">Activează notele MDBList</string>
     <string name="mdblist_enable_subtitle">Preia note de la furnizori externi în pagina de detalii</string>
     <string name="mdblist_api_key_title">Cheie API</string>
-    <string name="mdblist_api_key_subtitle">Necesară pentru a prelua note de la MDBList</string>
     <string name="mdblist_ratings_credentials_subtitle">Folosește contul MDBList conectat la Urmărire sau introdu o cheie API separată pentru note.</string>
     <string name="mdblist_ratings_connected_account">Folosește contul conectat</string>
     <string name="mdblist_ratings_key_override_subtitle">O cheie API înlocuiește contul conectat pentru note. Șterge-o pentru a folosi din nou contul conectat.</string>
-    <string name="mdblist_trakt_title">Trakt</string>
-    <string name="mdblist_trakt_subtitle">Afișează nota Trakt</string>
-    <string name="mdblist_imdb_title">IMDb</string>
-    <string name="mdblist_imdb_subtitle">Afișează nota IMDb (și ascunde linia IMDb implicită când este disponibilă)</string>
-    <string name="mdblist_tmdb_title">TMDB</string>
-    <string name="mdblist_tmdb_subtitle">Afișează nota TMDB</string>
-    <string name="mdblist_letterboxd_title">Letterboxd</string>
-    <string name="mdblist_letterboxd_subtitle">Afișează nota Letterboxd</string>
-    <string name="mdblist_tomatoes_title">Rotten Tomatoes</string>
-    <string name="mdblist_tomatoes_subtitle">Afișează scorul criticilor</string>
-    <string name="mdblist_audience_title">Scorul publicului</string>
-    <string name="mdblist_audience_subtitle">Afișează scorul publicului</string>
-    <string name="mdblist_metacritic_title">Metacritic</string>
-    <string name="mdblist_metacritic_subtitle">Afișează scorul Metacritic</string>
-    <string name="mdblist_mal_title">MyAnimeList</string>
-    <string name="mdblist_mal_subtitle">Afișează nota MyAnimeList</string>
     <string name="mdblist_show_on_hero_title">Afișează notele pe Hero</string>
     <string name="mdblist_show_on_hero_subtitle">Afișează notele MDBList în caruselul principal (modern și clasic/grilă)</string>
-    <string name="mdblist_rating_order_title">Ordinea notelor</string>
     <string name="mdblist_rating_order_subtitle">Primele 3 note activate și disponibile apar pe ecranul principal modern. Folosește butonul de reordonare pentru a le schimba ordinea.</string>
     <string name="mdblist_dialog_title">Cheie API MDBList</string>
-    <string name="mdblist_dialog_subtitle">Introdu cheia ta API pentru a prelua note externe</string>
     <string name="mdblist_dialog_placeholder">Introdu cheia API MDBList</string>
     <string name="mdblist_not_set">Nesetată</string>
     <string name="mdblist_invalid_api_key">Cheie API MDBList invalidă</string>
@@ -1386,25 +1317,12 @@
     <string name="debrid_section_instant_playback">Pregătire linkuri</string>
     <string name="debrid_section_filters">Filtre și sortare</string>
     <string name="debrid_section_formatting">Formatare</string>
-    <string name="debrid_provider_title">Furnizor</string>
-    <string name="debrid_provider_subtitle">Alți furnizori vor fi adăugați ulterior</string>
-    <string name="debrid_provider_torbox">Torbox</string>
-    <string name="debrid_provider_available">Torbox</string>
-    <string name="debrid_api_key_title">Torbox</string>
-    <string name="debrid_api_key_subtitle">Conectează-ți contul Torbox.</string>
     <string name="debrid_provider_description">Conectează-ți contul %1$s.</string>
     <string name="debrid_provider_device_description">Asociază-ți contul %1$s din browser.</string>
     <string name="debrid_api_key_dialog_title">Cheie API %1$s</string>
     <string name="debrid_api_key_dialog_subtitle">Introdu cheia ta API %1$s.</string>
     <string name="debrid_api_key_dialog_placeholder">Introdu cheia API %1$s</string>
     <string name="debrid_dialog_title">Cheie API Torbox</string>
-    <string name="debrid_dialog_subtitle">Introdu cheia ta API Torbox.</string>
-    <string name="debrid_dialog_placeholder">Introdu cheia API Torbox</string>
-    <string name="debrid_real_debrid_api_key_title">Token API Real-Debrid</string>
-    <string name="debrid_real_debrid_api_key_subtitle">Necesar pentru rezolvarea locală a linkurilor Real-Debrid</string>
-    <string name="debrid_real_debrid_dialog_title">Token API Real-Debrid</string>
-    <string name="debrid_real_debrid_dialog_subtitle">Introdu tokenul tău API Real-Debrid pentru Direct Debrid</string>
-    <string name="debrid_real_debrid_dialog_placeholder">Introdu tokenul API Real-Debrid</string>
     <string name="debrid_not_set">Nesetat</string>
     <string name="debrid_connected">Conectat</string>
     <string name="debrid_connect_provider">Conectează %1$s</string>
@@ -1413,14 +1331,11 @@
     <string name="debrid_device_auth_connected">%1$s este conectat pe acest dispozitiv.</string>
     <string name="debrid_device_auth_starting">Se pornește conectarea securizată...</string>
     <string name="debrid_device_auth_instructions">Scanează codul QR și introdu acest cod pentru a aproba Nuvio.</string>
-    <string name="debrid_device_auth_code_copied">Cod copiat.</string>
     <string name="debrid_device_auth_waiting">Se așteaptă aprobarea...</string>
     <string name="debrid_device_auth_failed">Nu s-a putut porni conectarea.</string>
     <string name="debrid_device_auth_missing_configuration">Această metodă de conectare nu este configurată în această versiune.</string>
     <string name="debrid_device_auth_expired">Acest cod a expirat. Încearcă din nou.</string>
     <string name="debrid_key_invalid">Nu s-a putut valida această cheie API.</string>
-    <string name="debrid_invalid_torbox_api_key">Nu s-a putut valida această cheie API.</string>
-    <string name="debrid_invalid_real_debrid_api_key">Nu s-a putut valida această cheie API.</string>
     <string name="debrid_prepare_instant_playback">Pregătește linkuri</string>
     <string name="debrid_prepare_instant_playback_description">Rezolvă linkurile redabile înainte de începerea redării.</string>
     <string name="debrid_prepare_stream_count">Linkuri de pregătit</string>
@@ -1439,29 +1354,7 @@
     <string name="debrid_stream_sort_smallest">Cele mai mici primele</string>
     <string name="debrid_stream_sort_best_audio">Cel mai bun audio primul</string>
     <string name="debrid_stream_sort_language">După limbă prima dată</string>
-    <string name="debrid_stream_sort_default">Ordinea originală</string>
-    <string name="debrid_stream_sort_quality">Cea mai bună calitate prima</string>
-    <string name="debrid_stream_sort_size_desc">Cele mai mari primele</string>
-    <string name="debrid_stream_sort_size_asc">Cele mai mici primele</string>
     <string name="debrid_stream_min_quality_title">Calitate minimă</string>
-    <string name="debrid_stream_min_quality_subtitle">Ascunde sursele sub rezoluția selectată.</string>
-    <string name="debrid_stream_min_quality_any">Orice calitate</string>
-    <string name="debrid_stream_min_quality_720">720p și mai sus</string>
-    <string name="debrid_stream_min_quality_1080">1080p și mai sus</string>
-    <string name="debrid_stream_min_quality_2160">Doar 4K</string>
-    <string name="debrid_stream_dolby_vision_title">Dolby Vision</string>
-    <string name="debrid_stream_dolby_vision_subtitle">Afișează, ascunde sau impune surse Dolby Vision.</string>
-    <string name="debrid_stream_hdr_title">HDR</string>
-    <string name="debrid_stream_hdr_subtitle">Afișează, ascunde sau impune surse HDR.</string>
-    <string name="debrid_stream_feature_any">Oricare</string>
-    <string name="debrid_stream_feature_exclude">Ascunde</string>
-    <string name="debrid_stream_feature_only">Doar</string>
-    <string name="debrid_stream_codec_title">Codec</string>
-    <string name="debrid_stream_codec_subtitle">Filtrează sursele după codecul video.</string>
-    <string name="debrid_stream_codec_any">Orice codec</string>
-    <string name="debrid_stream_codec_h264">H.264 / AVC</string>
-    <string name="debrid_stream_codec_hevc">HEVC / H.265</string>
-    <string name="debrid_stream_codec_av1">AV1</string>
 
     <!-- Debrid stream filter dialogs (per-resolution / quality / size / multi-choice pickers) -->
     <string name="debrid_stream_per_resolution_limit_title">Limită per rezoluție</string>
@@ -1520,11 +1413,9 @@
     <string name="settings_stream_badge_position_bottom">Jos</string>
     <string name="settings_stream_badge_urls_title">URL-uri insigne Fusion</string>
     <string name="settings_stream_badge_urls_description">Importă până la %1$d URL-uri JSON cu insigne stil Fusion. Fiecare URL poate fi actualizat sau șters separat.</string>
-    <string name="settings_stream_badge_urls_search_description">Gestionează URL-urile JSON importate cu insigne stil Fusion.</string>
     <string name="settings_fusion_badges_summary">%1$d/%2$d URL-uri, %3$d insigne Fusion active</string>
     <string name="settings_fusion_badges_empty">Nu există URL-uri de insigne Fusion importate.</string>
     <string name="settings_fusion_badge_url_label">URL JSON insigne Fusion</string>
-    <string name="settings_fusion_badge_urls_imported">%1$d/%2$d URL-uri Fusion importate</string>
     <string name="settings_fusion_badge_url_active">Activ</string>
     <string name="settings_fusion_badge_url_inactive">Inactiv</string>
     <string name="settings_fusion_badge_url_status_summary">%1$s, %2$d insigne activate, %3$d grupuri</string>
@@ -1589,14 +1480,12 @@
 
     <string name="trakt_description">Sincronizează lista de vizionare, progresul, Continuă vizionarea, scrobble-urile și listele personale cu Trakt.</string>
     <string name="trakt_connected_as">Conectat ca %1$s</string>
-    <string name="trakt_account_login">Conectare cont</string>
     <string name="trakt_awaiting_instruction">Intră pe trakt.tv/activate și introdu acest cod:</string>
     <string name="trakt_waiting_approval">Se așteaptă aprobarea…</string>
     <string name="qr_login_approved">Conectare aprobată. Se finalizează…</string>
     <string name="qr_login_pending">Se așteaptă aprobarea pe telefon…</string>
     <string name="qr_login_expired">Conectarea QR a expirat. Generează un cod nou.</string>
     <string name="qr_login_preparing">Se pregătește conectarea QR...</string>
-    <string name="qr_login_device_auth_failed">Autentificarea dispozitivului a eșuat</string>
     <string name="qr_login_scan_prompt">Scanează codul QR și conectează-te de pe telefon</string>
     <string name="qr_login_start_failed">Nu s-a putut porni conectarea QR</string>
     <string name="qr_login_signing_in">Se conectează…</string>
@@ -1604,38 +1493,20 @@
     <string name="qr_login_exchange_failed">Nu s-a putut finaliza conectarea QR</string>
     <string name="trakt_code_expires">Codul expiră în %1$s</string>
     <string name="trakt_token_refreshes">Tokenul de acces Trakt se reînnoiește în %1$s</string>
-    <string name="trakt_login_instruction">Apasă Conectare pentru a începe autentificarea dispozitivului Trakt. Un cod QR va apărea aici.</string>
     <string name="trakt_missing_credentials">Lipsesc TRAKT_CLIENT_ID / TRAKT_CLIENT_SECRET din local.properties.</string>
     <string name="trakt_watch_progress_title">Progres vizionare</string>
     <string name="trakt_watch_progress_subtitle">Alege ce sursă de progres folosesc Continuă și Continuă vizionarea</string>
     <string name="trakt_watch_progress_dialog_title">Progres vizionare</string>
-    <string name="trakt_watch_progress_dialog_subtitle">Alege dacă reluarea și Continuă vizionarea folosesc Trakt sau Nuvio Sync în timp ce scrobbling-ul Trakt rămâne activ.</string>
-    <string name="trakt_watch_progress_source_trakt">Trakt</string>
     <string name="trakt_watch_progress_source_nuvio">Nuvio Sync</string>
     <string name="trakt_library_source_title">Sursă Bibliotecă</string>
     <string name="trakt_library_source_subtitle">Alege ce sursă citește Nuvio pentru Biblioteca ta</string>
     <string name="trakt_library_source_dialog_title">Sursă Bibliotecă</string>
-    <string name="trakt_library_source_dialog_subtitle">Alege unde să salvezi și să gestionezi elementele din bibliotecă</string>
-    <string name="trakt_library_source_trakt">Trakt</string>
     <string name="trakt_library_source_nuvio">Biblioteca Nuvio</string>
-    <string name="trakt_library_source_trakt_selected">Biblioteca Trakt selectată</string>
-    <string name="trakt_library_source_nuvio_selected">Biblioteca Nuvio selectată</string>
-    <string name="trakt_setting_on">Pornit</string>
     <string name="trakt_setting_off">Oprit</string>
-    <string name="trakt_watch_progress_trakt_selected">Sursa de progres a fost setată la Trakt</string>
-    <string name="trakt_watch_progress_nuvio_selected">Sursa de progres a fost setată la Nuvio Sync</string>
     <string name="trakt_continue_watching_window">Interval Continuă vizionarea</string>
     <string name="trakt_continue_watching_subtitle">Istoricul Trakt luat în calcul pentru Continuă vizionarea</string>
-    <string name="trakt_unaired_next_up">Episoade următoare nelansate</string>
-    <string name="trakt_unaired_next_up_subtitle">Afișează episoadele viitoare înainte de difuzare</string>
-    <string name="trakt_unaired_shown">Afișate</string>
-    <string name="trakt_unaired_hidden">Ascunse</string>
-    <string name="trakt_unaired_now_shown">Episoadele următoare nelansate sunt acum afișate</string>
-    <string name="trakt_unaired_now_hidden">Episoadele următoare nelansate sunt acum ascunse</string>
     <string name="trakt_comments_title">Comentarii</string>
     <string name="trakt_comments_subtitle">Afișează recenziile Trakt pe paginile de detalii</string>
-    <string name="trakt_comments_dialog_title">Comentarii</string>
-    <string name="trakt_comments_dialog_subtitle">Alege dacă paginile de detalii afișează recenziile Trakt atunci când contul tău este conectat.</string>
     <string name="trakt_comments_now_shown">Recenziile Trakt sunt acum afișate pe paginile de detalii</string>
     <string name="trakt_comments_now_hidden">Recenziile Trakt sunt acum ascunse pe paginile de detalii</string>
     <string name="trakt_more_like_this_source_title">Sursă Similar cu acesta</string>
@@ -1653,15 +1524,8 @@
     <string name="trakt_disconnect">Deconectează</string>
     <string name="trakt_disconnect_title">Deconectezi Trakt?</string>
     <string name="trakt_disconnect_subtitle">Aceasta va deconecta contul tău Trakt de la Nuvio.</string>
-    <string name="trakt_login">Conectare</string>
-    <string name="trakt_retry">Reîncearcă</string>
-    <string name="trakt_back">Înapoi</string>
     <string name="trakt_cw_window_title">Interval Continuă vizionarea</string>
     <string name="trakt_cw_window_subtitle">Alege cât din activitatea Trakt să apară în Continuă vizionarea.</string>
-    <string name="trakt_unaired_dialog_title">Episoade următoare nelansate</string>
-    <string name="trakt_unaired_dialog_subtitle">Alege dacă Continuă vizionarea include episoadele viitoare înainte de lansare.</string>
-    <string name="trakt_show_unaired">Afișează episoadele nelansate</string>
-    <string name="trakt_hide_unaired">Ascunde episoadele nelansate</string>
     <string name="trakt_all_history">Tot istoricul</string>
     <string name="trakt_days_format">%1$d zile</string>
 
@@ -1711,21 +1575,13 @@
     <string name="profile_manage_title">Gestionează profiluri</string>
     <string name="profile_manage_subtitle">Selectează un profil pentru a-l edita, schimba sau creează unul nou</string>
     <string name="profile_manage_hint">Selectează un profil de gestionat</string>
-    <string name="profile_primary_label">Principal</string>
-    <string name="profile_shares_primary">Folosește aceleași %1$s ca profilul principal</string>
     <string name="profile_edit_label">Editează</string>
     <string name="profile_edit_header">Editează profilul</string>
-    <string name="profile_add">Adaugă profil</string>
     <string name="profile_create_title">Creează profil</string>
     <string name="profile_name_placeholder">Nume profil</string>
-    <string name="profile_avatar_color">Culoare avatar</string>
-    <string name="profile_use_primary_addons">Folosește addon-urile profilului principal</string>
-    <string name="profile_use_primary_plugins">Folosește plugin-urile profilului principal</string>
     <string name="profile_creating">Se creează\u2026</string>
     <string name="profile_create_btn">Creează</string>
     <string name="profile_delete">Șterge</string>
-    <string name="profile_addons">addon-uri</string>
-    <string name="profile_plugins">plugin-uri</string>
     <string name="profile_choose_avatar">Alege avatarul</string>
     <string name="profile_custom_avatar_web_panel_note">URL-urile pentru avatare personalizate pot fi configurate din panoul web Nuvio.</string>
     <string name="profile_editor_tab_avatar">Avatar</string>
@@ -1734,7 +1590,6 @@
     <string name="profile_background_member_note">URL-urile pentru fundaluri personalizate pot fi configurate din panoul web Nuvio.</string>
     <string name="profile_background_normal">Normal</string>
     <string name="profile_background_custom">Personalizat</string>
-    <string name="profile_avatar_none_selected">Niciun avatar selectat</string>
     <string name="profile_avatar_focus_hint">Selectează un avatar pentru a-i vedea numele</string>
     <string name="profile_avatar_category_all">Toate</string>
     <string name="profile_avatar_category_supporter">Supporter</string>
@@ -1768,30 +1623,18 @@
     <string name="profile_copy_settings_created_success">Profil creat cu setările din %1$s.</string>
     <string name="profile_copy_settings_created_error">Profilul a fost creat, dar setările nu au putut fi copiate. Poți încerca din nou din Opțiuni profil.</string>
     <string name="profile_create_error">Nu s-a putut crea profilul. Încearcă din nou.</string>
-    <string name="profile_pin_title">Blocare profil cu PIN</string>
-    <string name="profile_pin_enabled_subtitle">Acest profil necesită un PIN din 4 cifre înainte de comutare.</string>
-    <string name="profile_pin_disabled_subtitle">Setează un PIN din 4 cifre pentru a bloca acest profil.</string>
     <string name="profile_pin_set">Setează PIN</string>
     <string name="profile_pin_change">Schimbă PIN</string>
     <string name="profile_pin_remove">Elimină PIN-ul</string>
-    <string name="profile_pin_set_title">Setează PIN-ul profilului</string>
-    <string name="profile_pin_set_subtitle">Introdu un PIN de 4 cifre și confirmă-l.</string>
     <string name="profile_pin_enter">Introdu PIN-ul de 4 cifre</string>
-    <string name="profile_pin_confirm">Confirmă PIN-ul de 4 cifre</string>
-    <string name="profile_pin_mismatch">PIN-urile nu coincid.</string>
-    <string name="profile_pin_save">Salvează PIN-ul</string>
     <string name="profile_pin_unlock_title">Deblochează %1$s</string>
-    <string name="profile_pin_unlock_subtitle">Introdu PIN-ul de 4 cifre pentru a continua.</string>
     <string name="profile_pin_verifying">Se verifică…</string>
-    <string name="profile_pin_unlock_action">Deblochează</string>
     <string name="profile_pin_overlay_unlock_heading">Introdu PIN-ul pentru a accesa %1$s.</string>
     <string name="profile_pin_overlay_set_heading">Creează un PIN de 4 cifre pentru %1$s.</string>
     <string name="profile_pin_overlay_confirm_heading">Confirmă noul PIN.</string>
     <string name="profile_pin_overlay_unlock_support">Folosește telecomanda sau tastatura pentru a introduce 4 cifre.</string>
-    <string name="profile_pin_overlay_change_verify_kicker">Este necesară verificarea de securitate.</string>
     <string name="profile_pin_overlay_change_verify_heading">Introdu PIN-ul actual pentru a schimba PIN-ul profilului %1$s.</string>
     <string name="profile_pin_overlay_change_verify_support">Introdu PIN-ul actual de 4 cifre înainte de a seta unul nou.</string>
-    <string name="profile_pin_overlay_remove_verify_kicker">Este necesară verificarea de securitate.</string>
     <string name="profile_pin_overlay_remove_verify_heading">Introdu PIN-ul actual pentru a elimina blocarea profilului %1$s.</string>
     <string name="profile_pin_overlay_remove_verify_support">Introdu PIN-ul actual de 4 cifre pentru a elimina această blocare.</string>
     <string name="profile_pin_overlay_delete_verify_heading">Introdu PIN-ul actual pentru a șterge %1$s.</string>
@@ -1830,7 +1673,6 @@
     <string name="addon_error_invalid_scheme">URL-ul addon-ului trebuie să înceapă cu http sau https</string>
     <string name="addon_installed_section">Instalate</string>
     <string name="addon_empty">Niciun addon instalat. Adaugă unul ca să începi.</string>
-    <string name="addon_remove">Elimină</string>
     <string name="addon_delete_confirm_title">Ștergi addon-ul?</string>
     <string name="addon_delete_confirm_message">Sigur vrei să îl ștergi?</string>
     <string name="addon_delete_no">Nu</string>
@@ -1889,8 +1731,6 @@
     <string name="debrid_resolution_failed">Nu s-a putut rezolva acest stream Debrid.</string>
     <string name="youtube_resolving_stream">Se încarcă videoclipul YouTube</string>
     <string name="youtube_resolution_failed">Nu s-a putut încărca acest videoclip YouTube.</string>
-    <string name="stream_type_torrent">Torrent</string>
-    <string name="stream_type_youtube">YouTube</string>
     <string name="p2p_consent_title">Streaming P2P</string>
     <string name="p2p_consent_body">Acest stream folosește tehnologie peer-to-peer (P2P). Activând P2P, confirmi și ești de acord că:\n\n\u2022 Adresa ta IP va fi vizibilă pentru ceilalți utilizatori din rețea\n\u2022 Ești singurul responsabil pentru conținutul pe care îl accesezi\n\u2022 Confirmi că ai dreptul legal de a reda acest conținut în jurisdicția ta\n\u2022 Nuvio nu găzduiește, nu distribuie și nu controlează conținut P2P\n\u2022 Nuvio nu își asumă nicio răspundere pentru consecințele legale rezultate din folosirea streaming-ului P2P\n\nFolosești această funcție pe propriul risc. P2P poate fi dezactivat oricând din Setări.</string>
     <string name="p2p_consent_enable">Activează P2P</string>
@@ -1921,9 +1761,6 @@
     <string name="settings_p2p_clear_cache_playback_active">Oprește redarea P2P înainte de a goli cache-ul</string>
     <string name="settings_p2p_clear_cache_done">S-au eliberat %1$s de date torrent inactive</string>
     <string name="settings_p2p_clear_cache_failed">Nu s-a putut goli cache-ul torrent</string>
-    <string name="p2p_download_title">Se descarcă motorul P2P</string>
-    <string name="p2p_download_subtitle">Aceasta este o descărcare unică, necesară pentru streaming-ul P2P.</string>
-    <string name="stream_type_external">Extern</string>
     <string name="stream_player_picker_title">Ce player vrei să folosești?</string>
     <string name="stream_player_internal">Intern</string>
     <string name="stream_player_external">Extern</string>
@@ -1934,15 +1771,12 @@
     <string name="player_loading_preparing">Se pregătește stream-ul…</string>
     <string name="player_loading_detecting_format">Se detectează formatul stream-ului…</string>
     <string name="external_player_loading_skip_segments">Se încarcă segmentele de intro/outro…</string>
-    <string name="player_loading_subtitles">Se preiau subtitrările…</string>
     <string name="player_loading_subtitles_from">Se preiau subtitrările din %1$d addon-uri…</string>
     <string name="player_loading_subtitles_progress">Se preiau subtitrările… (%1$d / %2$d)</string>
     <string name="player_loading_subtitles_addon">Subtitrări: %1$s (%2$d / %3$d)</string>
     <string name="player_loading_building">Se pregătește playerul…</string>
     <string name="player_loading_starting">Se pornește stream-ul…</string>
     <string name="player_loading_buffering">Se încarcă…</string>
-    <string name="player_loading_fallback_pcm_audio">Sunetul nu a pornit – se trece la audio PCM…</string>
-    <string name="player_loading_fallback_hevc_decoder">Decodorul nu a pornit – se trece la HEVC…</string>
     <string name="player_engine_switching_title">Se schimbă motorul de redare</string>
     <string name="player_engine_switching_message">Pornirea a eșuat. Se trece la %1$s…</string>
     <string name="player_engine_switching_manual_message">Se trece la %1$s...</string>
@@ -2028,7 +1862,6 @@
 
     <string name="episodes_panel_close">Închide</string>
     <string name="episodes_panel_back">Înapoi</string>
-    <string name="episodes_panel_reload">Reîncarcă</string>
     <string name="episodes_panel_no_streams">Nu s-au găsit stream-uri</string>
     <string name="episodes_panel_no_episodes">Nu există episoade disponibile</string>
     <string name="episodes_panel_title">Episoade</string>
@@ -2044,8 +1877,6 @@
     <string name="player_aspect_mode_cinema_zoom">Zoom cinema</string>
 
     <string name="audio_dialog_title">Audio</string>
-    <string name="audio_dialog_tab_tracks">Audio</string>
-    <string name="audio_dialog_tab_mix">Mix</string>
     <string name="audio_delay_label">Întârziere audio</string>
     <string name="audio_delay_range">Interval: de la %1$.2fs la %2$.2fs</string>
     <string name="audio_mix_label">Amplificare (PCM)</string>
@@ -2069,29 +1900,17 @@
     <string name="audio_downmix_lfe_level_full">100%</string>
 
     <string name="subtitle_dialog_title">Subtitrări</string>
-    <string name="subtitle_no_builtin">Nu există subtitrări încorporate</string>
     <string name="subtitle_loading_addon">Se încarcă subtitrările din addon-uri\u2026</string>
     <string name="subtitle_text_color">Culoare text</string>
     <string name="subtitle_outline_color">Culoare contur</string>
     <string name="subtitle_reset_defaults">Resetează valorile implicite</string>
-    <string name="subtitle_tab_builtin">Încorporate</string>
-    <string name="subtitle_tab_addons">Addon-uri</string>
     <string name="subtitle_tab_languages">Limbi</string>
     <string name="subtitle_tab_delay">Întârziere</string>
     <string name="subtitle_delay_reset">Resetează</string>
     <string name="subtitle_none">Niciuna</string>
     <string name="subtitle_built_in">Încorporată</string>
-    <string name="subtitle_all">Toate</string>
-    <string name="subtitle_section_core">De bază</string>
-    <string name="subtitle_section_advanced">Avansat</string>
-    <string name="subtitle_font_size">Dimensiune font</string>
     <string name="subtitle_bold">Aldin</string>
-    <string name="subtitle_outline">Contur</string>
-    <string name="subtitle_bottom_offset">Distanță de jos</string>
-    <string name="subtitle_on">Pornit</string>
-    <string name="subtitle_off">Oprit</string>
     <string name="subtitle_style_title">Stil subtitrări</string>
-    <string name="subtitle_style_customize">Personalizează</string>
     <string name="subtitle_style_customize_ass">Personalizează stilul ASS/SSA</string>
     <string name="subtitle_style_color">Culoare</string>
     <string name="subtitle_style_reset">Resetează</string>
@@ -2108,8 +1927,6 @@
     <string name="subtitle_style_on">Pornit</string>
     <string name="subtitle_style_off">Oprit</string>
     <string name="subtitle_style_weight">Grosime</string>
-    <string name="panel_failed_load_streams">Nu s-au putut încărca stream-urile</string>
-    <string name="panel_failed_load_episodes">Nu s-au putut încărca episoadele</string>
 
     <string name="pause_you_are_watching">Vizionezi</string>
     <string name="pause_cast_label">Distribuție</string>
@@ -2152,7 +1969,6 @@
     <string name="display_mode_resolution">Rezoluție</string>
 
 
-    <string name="search_keyboard_hint">Apasă Gata pe tastatură pentru a căuta</string>
     <string name="search_placeholder">Caută filme și seriale</string>
     <string name="search_start_title">Începe căutarea</string>
     <string name="search_start_subtitle">Introdu cel puțin 2 caractere</string>
@@ -2168,7 +1984,6 @@
     <string name="search_no_results_subtitle">Încearcă să cauți cu alte cuvinte cheie</string>
     <string name="search_error_no_catalogs">Nu s-au găsit cataloage în care se poate căuta în addon-urile instalate</string>
 
-    <string name="library_syncing">Se sincronizează biblioteca Trakt\u2026</string>
     <string name="library_title">Bibliotecă</string>
     <string name="library_filter_list">Listă</string>
     <string name="library_filter_type">Tip</string>
@@ -2221,7 +2036,6 @@
     <string name="genre_sporting_event">Eveniment sportiv</string>
     <string name="genre_superhero">Supereroi</string>
     <string name="genre_suspense">Suspans</string>
-    <string name="library_sort_trakt_order">Ordine Trakt</string>
     <string name="library_sort_provider_order">Ordine furnizor</string>
     <string name="library_sort_added_desc">Adăugate ↓</string>
     <string name="library_sort_added_asc">Adăugate ↑</string>
@@ -2231,7 +2045,6 @@
     <string name="library_sort_title_desc">Titlu Z-A</string>
     <string name="library_error_sort_failed">Nu s-a putut încărca ordinea de sortare. Se afișează ordinea furnizorului.</string>
     <string name="library_manage_lists">Gestionează listele</string>
-    <string name="library_manage_trakt_lists">Gestionează listele Trakt</string>
     <string name="library_no_lists">Nu ai încă liste personale.</string>
     <string name="library_list_create">Creează</string>
     <string name="library_list_edit">Editează</string>
@@ -2245,10 +2058,7 @@
     <string name="library_list_privacy">Confidențialitate</string>
     <string name="library_delete_title">Ștergi această listă?</string>
     <string name="library_delete_subtitle">Aceasta elimină lista și toate elementele din ea de pe Trakt.</string>
-    <string name="library_delete_confirm">Șterge</string>
     <string name="library_source_local">LOCAL</string>
-    <string name="library_source_nuvio">NUVIO</string>
-    <string name="library_source_trakt">TRAKT</string>
     <string name="library_source_saved">Salvate</string>
     <string name="library_source_cloud">Cloud</string>
     <string name="library_watchlist">De vizionat</string>
@@ -2271,18 +2081,13 @@
     <string name="library_list_edit_dialog_title">Editează lista</string>
     <string name="library_sync_btn">Sincronizează</string>
     <string name="library_syncing_btn">Se sincronizează\u2026</string>
-    <string name="cloud_library_connect_action">Conectează contul</string>
     <string name="cloud_library_connect_message">Conectează un cont în setările Servicii conectate pentru a răsfoi fișierele redabile din biblioteca cloud.</string>
     <string name="cloud_library_connect_title">Niciun cont cloud conectat</string>
-    <string name="cloud_library_disabled_action">Deschide Servicii conectate</string>
     <string name="cloud_library_disabled_message">Activează Biblioteca cloud în setările Servicii conectate pentru a răsfoi fișierele din conturile conectate.</string>
     <string name="cloud_library_disabled_title">Biblioteca cloud este oprită</string>
     <string name="cloud_library_empty_message">Niciun fișier cloud redabil nu corespunde filtrelor actuale.</string>
     <string name="cloud_library_empty_title">Nimic aici încă</string>
     <string name="cloud_library_file_picker_title">Alege un fișier pentru redare</string>
-    <string name="cloud_library_load_failed">Nu s-a putut încărca biblioteca cloud %1$s</string>
-    <string name="cloud_library_no_files_message">Acest element nu conține un fișier video redabil.</string>
-    <string name="cloud_library_no_files_title">Niciun fișier redabil</string>
     <string name="cloud_library_no_playable_files">Niciun fișier redabil</string>
     <string name="cloud_library_one_playable_file">1 fișier redabil</string>
     <string name="cloud_library_opening">Se deschide\u2026</string>
@@ -2378,13 +2183,10 @@
     <string name="custom_server_save_failed">Nu s-a putut salva configurația serverului.</string>
     <string name="custom_server_session_clear_failed">Nu s-a putut șterge în siguranță sesiunea curentă. Serverul nu a fost schimbat.</string>
     <string name="custom_server_restart_failed">Serverul a fost salvat, dar aplicația nu a putut reporni automat. Repornește-o manual.</string>
-    <string name="auth_qr_title">Conectare cu QR</string>
     <string name="auth_qr_tagline">Urmărește biblioteca ta, oriunde</string>
     <string name="auth_qr_finishing">Se finalizează conectarea\u2026</string>
-    <string name="auth_qr_code_label">Cod: %1$s</string>
     <string name="auth_qr_expires">Expiră în %1$s</string>
     <string name="auth_qr_scan_instruction">Scanează codul QR sau introdu codul scurt în browser.</string>
-    <string name="auth_qr_code_display">Cod: %1$s</string>
     <string name="auth_qr_manual_instruction">Sau accesează %1$s și introdu</string>
     <string name="auth_qr_refresh">Generează alt cod QR</string>
     <string name="auth_qr_continue_without_account">Continuă fără cont</string>
@@ -2422,7 +2224,6 @@
     <string name="plugin_repositories_section">Repository-uri (%1$d)</string>
     <string name="plugin_providers_section">Furnizori (%1$d)</string>
     <string name="plugin_title">Plugin-uri</string>
-    <string name="plugin_subtitle">Gestionează scraper-ele și furnizorii locali</string>
     <string name="plugin_enable_plugins_title">Activează furnizorii de plugin-uri global</string>
     <string name="plugin_enable_plugins_subtitle">Folosește furnizorii de plugin-uri la căutarea stream-urilor</string>
     <string name="plugin_group_by_repository_title">Grupează furnizorii de plugin-uri după repository</string>
@@ -2453,8 +2254,6 @@
     <string name="plugin_test_results">Rezultate test (%1$d stream-uri)</string>
     <string name="plugin_and_more">... și încă %1$d</string>
     <string name="plugin_providers_count">%1$d furnizori</string>
-    <string name="plugin_enabled">Activat</string>
-    <string name="plugin_disabled">Dezactivat</string>
     <string name="plugin_no_repos">Nu există repository-uri adăugate încă.\nAdaugă un repository pentru a începe.</string>
     <string name="plugin_error_invalid_url">Introdu un URL valid</string>
     <string name="plugin_error_add_repo">Nu s-a putut adăuga repository-ul: %1$s</string>
@@ -2493,7 +2292,6 @@
 
     <string name="update_title">Actualizare aplicație</string>
     <string name="update_available">Actualizare disponibilă</string>
-    <string name="update_downloading">Se descarcă actualizarea</string>
     <string name="update_download">Descarcă</string>
     <string name="update_downloading_ellipsis">Se descarcă…</string>
     <string name="update_downloading_progress">Se descarcă %1$d%%</string>
@@ -2536,12 +2334,9 @@
     <!-- PluginScreen -->
 
     <!-- ProfileSettingsContent -->
-    <string name="profile_edit_title_id">Editează profilul %1$d</string>
 
     <!-- PlaybackAudioSettings -->
     <string name="audio_passthrough_info">Audio passthrough (TrueHD, DTS, AC-3 etc.) este automat. Când ești conectat la un receiver AV sau soundbar compatibil prin HDMI, sunetul lossless este trimis ca atare, fără decodare.</string>
-    <string name="audio_dv_title">DV7 - Fallback HEVC</string>
-    <string name="audio_dv_sub">Mapează Dolby Vision Profile 7 la HEVC standard pentru dispozitive fără suport hardware DV</string>
 
     <!-- SidebarNavigation / MainActivity -->
     <string name="nav_home">Acasă</string>
@@ -2554,15 +2349,12 @@
     <string name="nav_settings">Setări</string>
     <string name="action_select">Selectează</string>
     <string name="settings_rounded_ui">Interfață rotunjită</string>
-    <string name="cd_expand_sidebar">Extinde bara laterală</string>
 
-    <string name="update_checking">Se verifică actualizările…</string>
     <string name="update_waiting_for_stable">Vei primi următoarea versiune stabilă când va fi disponibilă</string>
     <string name="update_download_complete">Descărcare completă. Gata de instalare.</string>
     <string name="update_ready_closes">Descărcare completă. Aplicația se închide în timp ce se instalează actualizarea, ceea ce poate dura un minut. Deschide-o din nou după aceea.</string>
     <string name="update_ready_closes_and_reopens">Descărcare completă. Aplicația se închide în timp ce se instalează actualizarea și se redeschide singură, ceea ce poate dura un minut.</string>
     <string name="update_installed_automatically">Actualizat automat în timp ce dispozitivul era inactiv</string>
-    <string name="update_up_to_date">Aplicația este la zi. Ultimele modificări:</string>
     <string name="update_close">Închide</string>
     <string name="update_open_settings">Deschide Setările</string>
     <string name="update_install">Instalează</string>
@@ -2640,7 +2432,6 @@
     <!-- Search errors -->
 
     <!-- Home errors -->
-    <string name="home_error_no_addons">Niciun addon instalat</string>
     <string name="home_error_no_catalog_addons">Niciun addon de catalog instalat</string>
 
     <!-- Player errors -->
@@ -2668,7 +2459,6 @@
     <string name="cd_stream_info">Informații stream</string>
     <string name="cd_more_actions">Mai multe acțiuni</string>
     <string name="cd_close_more_actions">Închide mai multe acțiuni</string>
-    <string name="cd_back">Înapoi</string>
     <string name="cd_next_episode_thumbnail">Miniatura episodului următor</string>
     <string name="cd_current">Curent</string>
     <string name="cd_loading_backdrop">Se încarcă fundalul</string>
@@ -2698,7 +2488,6 @@
     <string name="cd_open_discover">Deschide Descoperă</string>
     <string name="cd_clear_search">Șterge căutarea</string>
     <string name="cd_voice_search">Căutare vocală</string>
-    <string name="cd_donation_qr">Cod QR donație</string>
     <string name="cd_contributor_qr">Cod QR sprijin contribuitori</string>
     <string name="cd_expand">Extinde %1$s</string>
     <string name="cd_collapse">Restrânge %1$s</string>
@@ -2792,7 +2581,6 @@
     <string name="collections_editor_choose_emoji">Alege emoji</string>
     <string name="collections_editor_back">Înapoi</string>
     <string name="collections_editor_edit_collection">Editează colecția</string>
-    <string name="collections_editor_catalog_count">%1$d catalog(oage)</string>
     <string name="collections_editor_source_count">%1$d sursă(e)</string>
     <string name="collections_editor_sources">Surse</string>
     <string name="collections_editor_source">Sursă</string>
@@ -2823,7 +2611,6 @@
     <string name="collections_editor_tmdb_collection_id">ID colecție</string>
     <string name="collections_editor_tmdb_company_search">Nume studio de producție, ID sau URL</string>
     <string name="collections_editor_tmdb_display_title">Titlu afișat</string>
-    <string name="collections_editor_tmdb_title_optional">Titlu (opțional)</string>
     <string name="collections_editor_tmdb_search">Caută</string>
     <string name="collections_editor_add_source">Adaugă sursă</string>
     <string name="collections_editor_save_source">Salvează sursa</string>
@@ -2971,7 +2758,6 @@
     <string name="collections_card_subtitle">Grupează cataloagele în foldere pe ecranul principal</string>
     <string name="collections_tab_all">Toate</string>
     <string name="collections_tab_combined">Combinate</string>
-    <string name="collection_editor_remove_cd">Elimină</string>
     <string name="collection_editor_choice_both">Ambele</string>
     <string name="collection_editor_resolved_trakt_list">Listă Trakt identificată</string>
     <string name="collection_editor_trakt_search_placeholder">Caută titlu, URL Trakt sau ID de listă</string>
@@ -3061,7 +2847,6 @@
     <string name="player_error_stream_rate_limited">\n\nPrea multe cereri către sursa stream-ului. Așteaptă puțin și încearcă din nou.</string>
     <string name="player_error_stream_unavailable">\n\nServerul stream-ului este indisponibil momentan. Încearcă o altă sursă.</string>
     <string name="player_error_source_invalid_content">Eroare de sursă: Sursa stream-ului a returnat conținut invalid sau care nu poate fi redat. Link-ul ar putea fi expirat sau serverul a returnat o pagină de eroare în loc de video.\n\nÎncearcă o altă sursă. [%1$s]</string>
-    <string name="player_error_decoder">Eroare decodor</string>
     <string name="player_error_unsupported_format">Acest stream folosește un format pe care dispozitivul tău s-ar putea să nu îl suporte. Încearcă o altă sursă. [%1$s]</string>
     <string name="player_error_initialize_failed">Nu s-a putut porni playerul</string>
     <string name="player_error_mpv_surface_failed">Nu s-a putut pregăti ecranul video libmpv</string>
@@ -3096,7 +2881,6 @@
     <string name="library_synced">Bibliotecă sincronizată</string>
     <string name="library_error_refresh_failed">Nu s-a putut actualiza biblioteca</string>
     <string name="library_list_created">Listă creată</string>
-    <string name="library_error_invalid_list">Listă invalidă</string>
     <string name="library_list_updated">Listă actualizată</string>
     <string name="library_error_save_list_failed">Nu s-a putut salva lista</string>
     <string name="library_list_deleted">Listă ștearsă</string>
@@ -3105,13 +2889,8 @@
     <string name="library_error_reorder_lists_failed">Nu s-au putut reordona listele</string>
     <string name="library_list_fallback_title">Listă</string>
     <!-- Library privacy display labels (mapped from API value, not used as a key) -->
-    <string name="library_privacy_private">Privată</string>
-    <string name="library_privacy_link">Prin link</string>
-    <string name="library_privacy_friends">Prieteni</string>
-    <string name="library_privacy_public">Publică</string>
 
     <!-- Trakt errors -->
-    <string name="trakt_error_auth_required">Este necesară autentificarea Trakt</string>
     <string name="trakt_library_error_request_failed">Cererea Trakt a eșuat</string>
     <string name="trakt_library_error_create_list_failed">Nu s-a putut crea lista</string>
     <string name="trakt_library_error_update_list_failed">Nu s-a putut actualiza lista</string>
@@ -3128,18 +2907,13 @@
     <string name="trakt_library_error_auth_expired">Autentificarea Trakt a expirat</string>
     <string name="trakt_library_error_list_not_found">Lista Trakt nu a fost găsită</string>
     <string name="trakt_library_error_list_limit_reached">Limita de liste Trakt a fost atinsă. Este necesar un upgrade.</string>
-    <string name="trakt_error_insufficient_ids_mark_watched">ID-uri Trakt insuficiente pentru a marca ca vizionat</string>
     <string name="trakt_error_request_failed">Cererea Trakt a eșuat</string>
-    <string name="simkl_account_title">Cont Simkl</string>
     <string name="simkl_description">Conectează Simkl pentru a sincroniza listele, istoricul de vizionare, progresul redării și scrobble-urile.</string>
-    <string name="simkl_connect">Conectează Simkl</string>
-    <string name="simkl_disconnect">Deconectează Simkl</string>
     <string name="simkl_disconnect_title">Deconectezi Simkl?</string>
     <string name="simkl_disconnect_subtitle">Această acțiune elimină contul Simkl și datele Simkl salvate local din acest profil.</string>
     <string name="simkl_connected_as">Conectat ca %1$s</string>
     <string name="simkl_user_fallback">Utilizator Simkl</string>
     <string name="simkl_awaiting_instruction">Deschide pagina de verificare Simkl și introdu acest cod.</string>
-    <string name="simkl_code_expires">Codul expiră în %1$s</string>
     <string name="simkl_sync_now">Sincronizează acum</string>
     <string name="simkl_visit">Vizitează Simkl</string>
     <string name="simkl_sync_info_action">Cum funcționează sincronizarea</string>
@@ -3157,8 +2931,6 @@
     <string name="simkl_status_disconnected">Deconectat de la Simkl</string>
     <string name="simkl_status_syncing">Se sincronizează Simkl…</string>
     <string name="simkl_status_synced">Sincronizarea Simkl s-a încheiat</string>
-    <string name="simkl_watch_progress_selected">Simkl a fost ales pentru Continuă vizionarea</string>
-    <string name="simkl_library_source_selected">Simkl a fost ales pentru Bibliotecă</string>
     <string name="simkl_error_code_expired">Codul Simkl a expirat. Începe din nou.</string>
     <string name="simkl_error_authorization_revoked">Autorizarea Simkl a fost revocată. Conectează-te din nou.</string>
     <string name="simkl_error_network">Nu s-a putut contacta Simkl. Încearcă din nou.</string>
@@ -3190,14 +2962,11 @@
     <string name="stream_embedded_group">Stream-uri integrate</string>
     <string name="stream_embedded_fallback_name">Stream integrat</string>
     <string name="stream_quality_unknown">Necunoscută</string>
-    <string name="stream_addon_unknown">Necunoscut</string>
-    <string name="tmdb_unknown_entity">Necunoscut</string>
     <string name="web_tmdb_company_fallback">Companie TMDB %1$d</string>
     <string name="web_tmdb_collection_fallback">Colecție TMDB %1$d</string>
     <string name="web_error_invalid_request_body">Conținutul cererii este invalid</string>
 
     <!-- Subtitle preferred language fallback -->
-    <string name="language_english">Engleză</string>
 
     <!-- Supporters / contributors / sponsors errors -->
     <string name="supporters_error_load">Nu s-au putut încărca susținătorii.</string>
@@ -3206,7 +2975,6 @@
     <string name="contributors_error_api_not_configured">API-ul pentru contribuitori nu este configurat.</string>
     <string name="contributors_error_api_http">Eroare API contribuitori: %1$d</string>
     <string name="supporters_error_api_http">Eroare API donații: %1$d</string>
-    <string name="sponsors_error_api_http">Eroare API sponsori: %1$d</string>
 
     <!-- Contributor role badges -->
     <string name="contributor_role_translator">Traducător</string>
@@ -3225,7 +2993,6 @@
 
     <!-- Player runtime: stream / external link errors -->
     <string name="player_torrent_starting_engine">Se pornește motorul P2P…</string>
-    <string name="player_torrent_rebuffer_status">%1$s în buffer</string>
     <string name="player_stream_error_invalid_external_url">URL extern invalid</string>
     <string name="player_stream_error_open_external_link_failed">Nu s-a putut deschide link-ul extern</string>
     <string name="player_stream_error_invalid_url">URL de stream invalid</string>
@@ -3233,11 +3000,6 @@
 
     <!-- Meta repository: addon detail error fragments -->
     <string name="meta_error_detail_no_metadata_for_id">nu a returnat metadate pentru acest ID</string>
-    <string name="meta_error_detail_addon_unreachable">nu a putut contacta serverul addon-ului</string>
-    <string name="meta_error_detail_addon_connection_failed">conexiunea la addon a eșuat</string>
-    <string name="meta_error_detail_addon_timeout">cererea către addon a expirat</string>
-    <string name="meta_error_detail_addon_cleartext_blocked">addon-ul folosește o conexiune HTTP nesigură, blocată de Android</string>
-    <string name="meta_error_detail_addon_request_failed">cererea către addon a eșuat</string>
 
     <!-- Stream repository: addon detail error fragments + fetch -->
     <string name="stream_error_detail_no_streams_for_id">nu a returnat stream-uri pentru acest ID</string>
@@ -3264,8 +3026,6 @@
     <string name="trakt_comments_error_request_failed">Cererea Trakt pentru comentarii a eșuat</string>
     <string name="trakt_library_error_fetch_list_items">Nu s-au putut prelua elementele din listă</string>
 
-    <string name="watchlist_removed">Eliminat din lista de vizionare</string>
-    <string name="watchlist_added">Adăugat în lista de vizionare</string>
 
     <!-- Debrid: filter rule rows (title + subtitle pairs) -->
     <string name="debrid_picker_preferred_resolutions_title">Rezoluții preferate</string>
@@ -3492,13 +3252,11 @@
     <string name="stream_test_card_title">Rulează testul de viteză pe ultimul stream redat</string>
     <string name="stream_test_server_label">Server: %1$s</string>
     <string name="stream_test_no_stream">Nicio redare înregistrată. Redă un videoclip pentru a rula teste de diagnostic pe serverul lui.</string>
-    <string name="stream_test_btn_start">Pornește testul</string>
     <string name="stream_test_btn_measuring_baseline">Se măsoară viteza de bază...</string>
     <string name="stream_test_btn_measuring_parallel1">Se măsoară paralel (1 conexiune)...</string>
     <string name="stream_test_btn_measuring_parallel4">Se măsoară paralel (4 conexiuni)...</string>
     <string name="stream_test_btn_measuring_parallel8">Se măsoară paralel (8 conexiuni)...</string>
     <string name="stream_test_btn_measuring_parallel16">Se măsoară paralel (16 conexiuni)...</string>
-    <string name="stream_test_btn_run_again">Rulează din nou</string>
     <string name="stream_test_btn_running">Se rulează...</string>
     <string name="stream_test_label_baseline">Conexiune unică standard (Bază)</string>
     <string name="stream_test_label_parallel1">Conexiune paralelă (1 conexiune)</string>

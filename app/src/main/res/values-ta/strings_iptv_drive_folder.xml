@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_drive_folder_choose">டிரைவில் ஒரு கோப்புறையைத் தேர்ந்தெடுக்கவும்…</string>
-    <string name="iptv_drive_folder_forget">ஒரு கோப்புறையைப் பயன்படுத்துவதை நிறுத்தவும்…</string>
     <string name="iptv_drive_folder_title">ஒரு கோப்புறையைத் தேர்ந்தெடுக்கவும்</string>
     <string name="iptv_drive_folder_pick_drive">டிரைவைத் தேர்ந்தெடுக்கவும், பின்னர் பதிவுகள் செல்ல வேண்டிய கோப்புறையைத் தேர்ந்தெடுக்கவும்.</string>
     <string name="iptv_drive_folder_no_drives">டிரைவ்கள் எதுவும் கிடைக்கவில்லை. டிரைவ் இணைக்கப்பட்டுள்ளதா என்பதையும், பாக்ஸின் சொந்த சேமிப்பக அமைப்புகளில் தோன்றுகிறதா என்பதையும் சரிபார்க்கவும்.</string>

@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_drive_folder_choose">Zgjidh një dosje në një disk…</string>
-    <string name="iptv_drive_folder_forget">Ndalo përdorimin e një dosjeje…</string>
     <string name="iptv_drive_folder_title">Zgjidh një dosje</string>
     <string name="iptv_drive_folder_pick_drive">Zgjidh diskun, pastaj dosjen ku duhet të shkojnë regjistrimet.</string>
     <string name="iptv_drive_folder_no_drives">Nuk u gjet asnjë disk. Kontrollo nëse disku është i lidhur dhe shfaqet në cilësimet e ruajtjes të vetë kutisë.</string>

@@ -34,7 +34,6 @@
     <string name="iptv_settings_setup">\"Konfigurimi\"</string>
     <string name="iptv_settings_how_the_guide_looks_and_behaves_while_you">\"Si duket dhe sillet udhëzuesi ndërsa shfleton\"</string>
     <string name="iptv_settings_guide">\"Udhëzuesi\"</string>
-    <string name="iptv_settings_picture_sound_pausing_and_recording">\"Pamja, zëri, pauzimi dhe regjistrimi\"</string>
     <string name="iptv_settings_playback">\"Luajtja\"</string>
     <string name="iptv_settings_on_demand">\"On Demand\"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">\"Filma dhe shfaqje nga ofruesi yt\"</string>
@@ -408,8 +407,6 @@
     <string name="iptv_settings_row_order">\"Renditja e rreshtit\"</string>
     <string name="iptv_settings_your_order_channel_number_or_the_shows_ending">\"Renditja jote, numri i kanalit, ose emisionet që mbarojnë më shpejt të parat\"</string>
     <string name="iptv_settings_ending_soonest">\"Që mbarojnë më shpejt\"</string>
-    <string name="iptv_settings_how_many_channels_the_row_shows">\"Sa kanale tregon rreshti\"</string>
-    <string name="iptv_settings_all">\"Të gjitha\"</string>
     <string name="iptv_settings_hide_channels_with_no_listings">\"Fshih kanalet pa program\"</string>
     <string name="iptv_settings_leaves_out_channels_showing_only_programming_or_no">\"Lë jashtë kanalet që tregojnë vetëm \\\"Programming\\\" ose asnjë informacion\"</string>
     <string name="iptv_settings_ok_opens_the_guide">\"OK hap udhëzuesin\"</string>
@@ -473,7 +470,6 @@
     <string name="iptv_settings_stop_recording">\"Ndalo regjistrimin\"</string>
     <string name="iptv_settings_delete_old_recordings">\"Të fshihen regjistrimet e vjetra?\"</string>
     <string name="iptv_settings_when_space_runs_low_the_oldest_recordings_on">\"Kur hapësira po mbaron, regjistrimet më të vjetra në atë disk do të fshihen për të bërë vend për të rejat.\"</string>
-    <string name="iptv_settings_1_s_can_t_be_used">\"%1$s · Nuk mund të përdoret\"</string>
     <string name="iptv_settings_1_s_can_t_be_used_2">\"%1$s nuk mund të përdoret\"</string>
     <string name="iptv_settings_drive_not_listed">\"Disku nuk shfaqet në listë?\"</string>
     <string name="iptv_settings_help">\"Ndihmë\"</string>
@@ -737,7 +733,6 @@
     <string name="iptv_settings_hide_stray_entries_desc">\"Lë jashtë mbetjet e çuditshme që disa ofrues shtojnë në listat e tyre të kanaleve, si një episod emisioni në grupin e vet me një element. Kanalet e vërteta nuk fshihen kurrë\"</string>
     <string name="iptv_settings_hide_non_english_titles">\"Fshih titujt joanglisht\"</string>
     <string name="iptv_settings_hide_non_english_titles_sub">\"Lë jashtë filmat dhe serialet e bërë në një gjuhë tjetër (kontrollohet me TMDB, plus grupet dhe etiketat e gjuhës të ofruesit tënd). Titujt e fshehur nuk ngarkohen dhe nuk kërkohen kurrë.\"</string>
-    <string name="iptv_settings_number_of_channels">\"Numri i kanaleve\"</string>
     <string name="iptv_settings_lock_playlist_logins">\"Blloko hyrjet e listës së kanaleve\"</string>
     <string name="iptv_settings_lock_playlist_logins_description">\"Ndryshimi i listave të kanaleve, udhëzuesve dhe dosjes së rrjetit, dhe krijimi i rezervave, kërkojnë PIN-in. Fjalëkalimet shfaqen si pika.\"</string>
     <string name="iptv_settings_enter_pin_for_logins">\"Fut PIN-in tënd për të parë hyrjet e listës së kanaleve\"</string>

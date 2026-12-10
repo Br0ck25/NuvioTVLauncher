@@ -12,7 +12,6 @@
     <string name="home_rows_hidden_empty">Most nincs mit mutatni – elrejtve a kezdőlapon</string>
     <string name="home_rows_add_title">Sor hozzáadása</string>
     <string name="home_rows_add_subtitle">A kezdőlap tetejére kerül. Mozgasd ebből a listából, mint bármelyik másik sort.</string>
-    <string name="home_rows_add_hint">Válaszd ki, mit mutat a sor.</string>
     <string name="home_rows_section_live">Live TV</string>
     <string name="home_rows_section_sports">Sport</string>
     <string name="home_rows_pick_favorites">Kedvencek</string>
@@ -25,7 +24,6 @@
     <string name="home_rows_pick_my_group_title">Válassz egyet a csoportjaid közül</string>
     <string name="home_rows_pick_sports_all">Élőben most: minden sport</string>
     <string name="home_rows_pick_sports_all_hint">Most megy, majd hamarosan kezdődik</string>
-    <string name="home_rows_pick_sports_all_detail">A most zajló, csatornával rendelkező meccsek, majd a hamarosan kezdődők. Ha semmi nem megy, a következő meccsek. Ugyanazok a kártyák, mint a Sport oldalon.</string>
     <string name="home_rows_pick_sports_one">Élőben most: egy liga vagy sportág</string>
     <string name="home_rows_pick_sports_one_title">Válassz sportágat vagy ligát</string>
     <string name="home_rows_sports_heading">Sport</string>
@@ -84,7 +82,6 @@
     <string name="home_rows_shape_landscape">Fekvő</string>
     <string name="home_rows_option_remove">Sor eltávolítása</string>
     <string name="home_rows_vod_continue_title">On Demand nézés folytatása</string>
-    <string name="home_rows_vod_continue_hint">A szolgáltatódtól származó filmek és epizódok, amelyeket elkezdtél, de nem fejeztél be, legutóbb nézett elöl. Az OK ott folytatja, ahol abbahagytad</string>
     <string name="home_rows_add_pick_subtitle">Válassz egyet. Saját sora lesz a kezdőlapon.</string>
     <string name="home_rows_add_position">%1$d / %2$d</string>
     <string name="home_rows_add_keys_main">OK: választás · Vissza: bezárás</string>
@@ -108,7 +105,6 @@
     <string name="home_rows_until">\"%1$s-ig\"</string>
     <string name="home_rows_playlist_names">\"Lejátszási lista neve a sorcímekben\"</string>
     <string name="home_rows_playlist_names_hint">\"A lejátszási lista csoportjából származó Live TV és On Demand sorok mutatják, melyik lejátszási listáról van szó (UK: Entertainment - HBStrong).\"</string>
-    <string name="home_rows_limit_all">\"Mind\"</string>
     <string name="home_hero_live">ÉLŐ</string>
     <string name="home_hero_min_left">%1$d perc van hátra</string>
     <string name="home_hero_starting">Most kezdődik</string>

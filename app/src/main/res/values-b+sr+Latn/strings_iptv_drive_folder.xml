@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_drive_folder_choose">Izaberite fasciklu na disku…</string>
-    <string name="iptv_drive_folder_forget">Prestanite da koristite fasciklu…</string>
     <string name="iptv_drive_folder_title">Izaberite fasciklu</string>
     <string name="iptv_drive_folder_pick_drive">Izaberite disk, zatim fasciklu u koju snimci treba da idu.</string>
     <string name="iptv_drive_folder_no_drives">Nisu pronađeni diskovi. Proverite da li je disk priključen i da li se prikazuje u Podešavanjima skladišta samog uređaja.</string>

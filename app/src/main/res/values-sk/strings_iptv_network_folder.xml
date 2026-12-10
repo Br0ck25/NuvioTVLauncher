@@ -2,8 +2,6 @@
 <resources>
     <string name="iptv_storage_network_folder">Sieťový priečinok (%1$s)</string>
     <string name="iptv_settings_network_folder">Sieťový priečinok</string>
-    <string name="iptv_settings_network_folder_set_up">Sieťový priečinok (NAS alebo počítač)…</string>
-    <string name="iptv_settings_network_folder_change">Zmeniť sieťový priečinok…</string>
     <string name="iptv_settings_network_folder_row_subtitle">Každá nahrávka sa najprv uloží sem; každá dokončená časť sa skopíruje do sieťového priečinka, skontroluje a potom odstráni z tohto zariadenia.</string>
     <string name="iptv_settings_network_space">Miesto na použitie v tomto zariadení</string>
     <string name="iptv_settings_network_space_subtitle">Najnovšia časť každej nahrávky tu čaká, kým sa neskopíruje. Ak sa sieťový priečinok nedá istý čas dosiahnuť, nahrávanie sa po zaplnení tohto miesta riadne zastaví a ponechá si, čo má.</string>

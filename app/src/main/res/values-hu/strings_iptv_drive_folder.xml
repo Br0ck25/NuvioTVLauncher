@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_drive_folder_choose">Mappa választása meghajtón…</string>
-    <string name="iptv_drive_folder_forget">Mappa használatának leállítása…</string>
     <string name="iptv_drive_folder_title">Mappa választása</string>
     <string name="iptv_drive_folder_pick_drive">Válaszd ki a meghajtót, majd a mappát, ahová a felvételek kerülnek.</string>
     <string name="iptv_drive_folder_no_drives">Nem található meghajtó. Ellenőrizd, hogy a meghajtó be van dugva, és megjelenik a doboz saját Tárhely beállításaiban.</string>

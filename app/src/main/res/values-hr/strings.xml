@@ -642,8 +642,6 @@
     <string name="advanced_rgb565_subtitle">Koristi 16-bitne boje s manjom potrošnjom memorije za prikladne neprozirne slike. Promjena ponovno pokreće aplikaciju.</string>
     <string name="advanced_hardware_bitmaps">Hardversko dekodiranje slika</string>
     <string name="advanced_hardware_bitmaps_subtitle">Drži dekodirane slike samo u grafičkoj memoriji. Koristi manje RAM-a, ali učitavanje novih slika može zastajkivati na slabijim GPU-ovima.</string>
-    <string name="advanced_memory_only_vertical_scroll">Okomito pomicanje samo iz memorije</string>
-    <string name="advanced_memory_only_vertical_scroll_subtitle">Preskoči zahtjeve za slikama s diska i mreže tijekom okomitog pomicanja redova na početnom zaslonu.</string>
     <string name="advanced_compose_highlighter">Compose Highlighter</string>
     <string name="advanced_compose_highlighter_subtitle">Treperi obrubima oko UI elemenata koji se ponovno iscrtavaju radi otklanjanja problema s performansama.</string>
     <string name="advanced_clear_cw_cache">Očisti predmemoriju Nastavi gledati</string>
@@ -825,7 +823,6 @@
     <string name="playback_exo_chapters_sub">Čitaj poglavlja MKV datoteka kako bi se označila na traci napretka i omogućilo preskakanje između njih.</string>
     <string name="playback_chapter_title_title">Prikaži naslov poglavlja</string>
     <string name="playback_chapter_title_sub">Prikaži naziv trenutnog poglavlja iznad trake napretka.</string>
-    <string name="audio_trailer_section">Trailer</string>
     <string name="audio_autoplay_trailers">Automatski reproduciraj trailere</string>
     <string name="audio_autoplay_trailers_sub">Automatski reproduciraj trailere na zaslonima detalja i nakon gledanja</string>
     <string name="audio_trailer_delay">Odgoda trailera</string>
@@ -963,12 +960,6 @@
     <string name="sub_libass_render_mode_video_effect_sub">Iscrtava titlove izravno na svaki video okvir. Precizno vrijeme na razini okvira na svom hardveru. HDR sadržaj se tonski mapira u SDR.</string>
     <string name="sub_libass_render_mode_overlay">Preklapanje</string>
     <string name="sub_libass_render_mode_overlay_sub">Iscrtava titlove na zasebnom sloju površine. Zadržava HDR izlaz. Vrijeme prikaza titlova možda neće biti savršeno precizno na nekim uređajima.</string>
-    <string name="sub_org_none">Ništa (zadani redoslijed)</string>
-    <string name="sub_org_by_lang">Po jeziku</string>
-    <string name="sub_org_by_addon">Po dodatku</string>
-    <string name="sub_org_none_desc">Prikaži titlove zadanim redoslijedom rezultata dodataka.</string>
-    <string name="sub_org_by_lang_desc">Grupiraj titlove po jeziku.</string>
-    <string name="sub_org_by_addon_desc">Grupiraj titlove po izvornom dodatku.</string>
     <string name="autoplay_preload_next_episode">Unaprijed učitaj izvore sljedeće epizode</string>
     <string name="autoplay_preload_next_episode_sub">Počni tražiti izvore u pozadini prije nego što se pojavi gumb za sljedeću epizodu.</string>
 
@@ -1296,7 +1287,6 @@
     <string name="mdblist_ratings_key_override_subtitle">API ključ ima prednost pred povezanim računom za ocjene. Očisti ga kako bi se ponovno koristio povezani račun.</string>
     <string name="mdblist_show_on_hero_title">Koristi ocjene u istaknutom odjeljku</string>
     <string name="mdblist_show_on_hero_subtitle">Prikaži MDBList ocjene u istaknutom karuselu (moderni i klasični/mrežni)</string>
-    <string name="mdblist_rating_order_title">Redoslijed ocjena</string>
     <string name="mdblist_rating_order_subtitle">Prve 3 omogućene i dostupne ocjene prikazuju se u modernom istaknutom dijelu. Koristi gumb za promjenu redoslijeda.</string>
     <string name="mdblist_dialog_title">MDBList API ključ</string>
     <string name="mdblist_dialog_placeholder">Unesi MDBList API ključ</string>
@@ -1913,7 +1903,6 @@
     <string name="subtitle_built_in">Ugrađeno</string>
     <string name="subtitle_bold">Podebljano</string>
     <string name="subtitle_style_title">Stil titlova</string>
-    <string name="subtitle_style_customize">Prilagodi</string>
     <string name="subtitle_style_customize_ass">Prilagodi stil ASS/SSA titlova</string>
     <string name="subtitle_style_color">Boja</string>
     <string name="subtitle_style_reset">Poništi</string>
@@ -2352,7 +2341,6 @@
     <string name="update_ready_closes">Preuzimanje dovršeno. Aplikacija se zatvara dok se ažuriranje instalira, što može potrajati minutu. Nakon toga je ponovno otvori.</string>
     <string name="update_ready_closes_and_reopens">Preuzimanje dovršeno. Aplikacija se zatvara dok se ažuriranje instalira i sama se ponovno otvara, što može potrajati minutu.</string>
     <string name="update_installed_automatically">Automatski ažurirano dok je uređaj mirovao</string>
-    <string name="update_up_to_date">Sustav je ažuran. Najnovije promjene:</string>
     <string name="update_close">Zatvori</string>
     <string name="update_open_settings">Otvori postavke</string>
     <string name="update_install">Instaliraj</string>

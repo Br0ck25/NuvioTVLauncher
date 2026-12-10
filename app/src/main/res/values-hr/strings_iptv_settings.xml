@@ -34,7 +34,6 @@
     <string name="iptv_settings_setup">\"Postavljanje\"</string>
     <string name="iptv_settings_how_the_guide_looks_and_behaves_while_you">\"Kako vodič izgleda i ponaša se dok pregledavaš\"</string>
     <string name="iptv_settings_guide">\"Vodič\"</string>
-    <string name="iptv_settings_picture_sound_pausing_and_recording">\"Slika, zvuk, pauziranje i snimanje\"</string>
     <string name="iptv_settings_playback">\"Reprodukcija\"</string>
     <string name="iptv_settings_on_demand">\"On Demand\"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">\"Filmovi i emisije tvog pružatelja\"</string>
@@ -408,8 +407,6 @@
     <string name="iptv_settings_row_order">\"Redoslijed retka\"</string>
     <string name="iptv_settings_your_order_channel_number_or_the_shows_ending">\"Tvoj redoslijed, broj kanala ili emisije koje najprije završavaju\"</string>
     <string name="iptv_settings_ending_soonest">\"Najprije završava\"</string>
-    <string name="iptv_settings_how_many_channels_the_row_shows">\"Koliko kanala redak prikazuje\"</string>
-    <string name="iptv_settings_all">\"Sve\"</string>
     <string name="iptv_settings_hide_channels_with_no_listings">\"Sakrij kanale bez programa\"</string>
     <string name="iptv_settings_leaves_out_channels_showing_only_programming_or_no">\"Izbacuje kanale koji prikazuju samo \\\"Program\\\" ili nikakve informacije\"</string>
     <string name="iptv_settings_ok_opens_the_guide">\"OK otvara vodič\"</string>
@@ -473,7 +470,6 @@
     <string name="iptv_settings_stop_recording">\"Zaustavi snimanje\"</string>
     <string name="iptv_settings_delete_old_recordings">\"Izbrisati stare snimke?\"</string>
     <string name="iptv_settings_when_space_runs_low_the_oldest_recordings_on">\"Kad prostora ponestane, najstarije snimke na tom pogonu bit će izbrisane da se oslobodi mjesto za nove.\"</string>
-    <string name="iptv_settings_1_s_can_t_be_used">\"%1$s · Ne može se koristiti\"</string>
     <string name="iptv_settings_1_s_can_t_be_used_2">\"%1$s ne može se koristiti\"</string>
     <string name="iptv_settings_drive_not_listed">\"Pogon nije naveden?\"</string>
     <string name="iptv_settings_help">\"Pomoć\"</string>
@@ -737,7 +733,6 @@
     <string name="iptv_settings_hide_stray_entries_desc">\"Izbacuje čudne ostatke koje neki davatelji dodaju na popise, poput epizode emisije u vlastitoj grupi s jednom stavkom. Pravi kanali nikad se ne skrivaju\"</string>
     <string name="iptv_settings_hide_non_english_titles">\"Sakrij naslove koji nisu na engleskom\"</string>
     <string name="iptv_settings_hide_non_english_titles_sub">\"Izbacuje filmove i serije na drugom jeziku (provjereno s TMDB-om, uz jezične grupe i oznake tvog davatelja). Skriveni naslovi nikad se ne učitavaju niti traže.\"</string>
-    <string name="iptv_settings_number_of_channels">\"Broj kanala\"</string>
     <string name="iptv_settings_lock_playlist_logins">\"Zaključaj prijave na popise\"</string>
     <string name="iptv_settings_lock_playlist_logins_description">\"Za uređivanje popisa, vodiča i mrežne mape te izradu sigurnosnih kopija potreban je PIN. Lozinke se prikazuju kao točkice.\"</string>
     <string name="iptv_settings_enter_pin_for_logins">\"Unesi PIN za prikaz prijava na popise\"</string>

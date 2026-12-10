@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_drive_folder_choose">Izberite mapo na pogonu…</string>
-    <string name="iptv_drive_folder_forget">Prenehajte uporabljati mapo…</string>
     <string name="iptv_drive_folder_title">Izberite mapo</string>
     <string name="iptv_drive_folder_pick_drive">Izberite pogon, nato mapo, v katero naj se shranjujejo posnetki.</string>
     <string name="iptv_drive_folder_no_drives">Ni najdenih pogonov. Preverite, ali je pogon priključen in viden v nastavitvah pomnilnika naprave.</string>

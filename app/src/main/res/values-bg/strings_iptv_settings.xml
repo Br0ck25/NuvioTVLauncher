@@ -34,7 +34,6 @@
     <string name="iptv_settings_setup">\"Настройка\"</string>
     <string name="iptv_settings_how_the_guide_looks_and_behaves_while_you">\"Как изглежда и се държи програмният водач, докато разглеждате\"</string>
     <string name="iptv_settings_guide">\"Програмен водач\"</string>
-    <string name="iptv_settings_picture_sound_pausing_and_recording">\"Картина, звук, пауза и запис\"</string>
     <string name="iptv_settings_playback">\"Възпроизвеждане\"</string>
     <string name="iptv_settings_on_demand">\"On Demand\"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">\"Филми и сериали от вашия доставчик\"</string>
@@ -408,8 +407,6 @@
     <string name="iptv_settings_row_order">\"Подреждане в реда\"</string>
     <string name="iptv_settings_your_order_channel_number_or_the_shows_ending">\"Вашето подреждане, номер на канала или предаванията, които свършват най-скоро, първи\"</string>
     <string name="iptv_settings_ending_soonest">\"Свършващи най-скоро\"</string>
-    <string name="iptv_settings_how_many_channels_the_row_shows">\"Колко канала показва редът\"</string>
-    <string name="iptv_settings_all">\"Всички\"</string>
     <string name="iptv_settings_hide_channels_with_no_listings">\"Скриване на канали без програма\"</string>
     <string name="iptv_settings_leaves_out_channels_showing_only_programming_or_no">\"Пропуска канали, показващи само „Programming“ или без информация\"</string>
     <string name="iptv_settings_ok_opens_the_guide">\"OK отваря водача\"</string>
@@ -473,7 +470,6 @@
     <string name="iptv_settings_stop_recording">\"Спиране на записа\"</string>
     <string name="iptv_settings_delete_old_recordings">\"Изтриване на старите записи?\"</string>
     <string name="iptv_settings_when_space_runs_low_the_oldest_recordings_on">\"Когато мястото свършва, най-старите записи на този диск ще бъдат изтрити, за да се освободи място за нови.\"</string>
-    <string name="iptv_settings_1_s_can_t_be_used">\"%1$s · Не може да се използва\"</string>
     <string name="iptv_settings_1_s_can_t_be_used_2">\"%1$s не може да се използва\"</string>
     <string name="iptv_settings_drive_not_listed">\"Дискът не е в списъка?\"</string>
     <string name="iptv_settings_help">\"Помощ\"</string>
@@ -737,7 +733,6 @@
     <string name="iptv_settings_hide_stray_entries_desc">\"Пропуска странни остатъци, които някои доставчици добавят в плейлистите си, като епизод на сериал в собствена група само с един елемент. Истинските канали никога не се скриват\"</string>
     <string name="iptv_settings_hide_non_english_titles">\"Скриване на заглавия не на английски\"</string>
     <string name="iptv_settings_hide_non_english_titles_sub">\"Пропуска филми и сериали, създадени на друг език (проверява се с TMDB, както и със собствените езикови групи и етикети на доставчика ви). Скритите заглавия никога не се зареждат и не се търсят.\"</string>
-    <string name="iptv_settings_number_of_channels">\"Брой канали\"</string>
     <string name="iptv_settings_lock_playlist_logins">\"Заключване на данните за вход в плейлисти\"</string>
     <string name="iptv_settings_lock_playlist_logins_description">\"Редактирането на плейлисти, програмни водачи и мрежовата папка, както и създаването на резервни копия, изискват PIN кода. Паролите се показват като точки.\"</string>
     <string name="iptv_settings_enter_pin_for_logins">\"Въведете PIN кода си, за да видите данните за вход в плейлисти\"</string>

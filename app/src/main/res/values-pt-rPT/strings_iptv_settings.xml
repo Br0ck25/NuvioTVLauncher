@@ -34,7 +34,6 @@
     <string name="iptv_settings_setup">\"Configuração\"</string>
     <string name="iptv_settings_how_the_guide_looks_and_behaves_while_you">\"Como o guia se apresenta e se comporta enquanto navega\"</string>
     <string name="iptv_settings_guide">\"Guia\"</string>
-    <string name="iptv_settings_picture_sound_pausing_and_recording">\"Imagem, som, pausa e gravação\"</string>
     <string name="iptv_settings_playback">\"Reprodução\"</string>
     <string name="iptv_settings_on_demand">\"On Demand\"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">\"Filmes e séries do seu fornecedor\"</string>
@@ -408,8 +407,6 @@
     <string name="iptv_settings_row_order">\"Ordem da Linha\"</string>
     <string name="iptv_settings_your_order_channel_number_or_the_shows_ending">\"A sua ordem, número do canal ou os programas que terminam mais cedo primeiro\"</string>
     <string name="iptv_settings_ending_soonest">\"A terminar mais cedo\"</string>
-    <string name="iptv_settings_how_many_channels_the_row_shows">\"Quantos canais a linha mostra\"</string>
-    <string name="iptv_settings_all">\"Tudo\"</string>
     <string name="iptv_settings_hide_channels_with_no_listings">\"Ocultar Canais Sem Listagens\"</string>
     <string name="iptv_settings_leaves_out_channels_showing_only_programming_or_no">\"Exclui canais que mostram apenas \\\"Programming\\\" ou nenhuma informação\"</string>
     <string name="iptv_settings_ok_opens_the_guide">\"OK Abre o Guia\"</string>
@@ -473,7 +470,6 @@
     <string name="iptv_settings_stop_recording">\"Parar a Gravação\"</string>
     <string name="iptv_settings_delete_old_recordings">\"Eliminar Gravações Antigas?\"</string>
     <string name="iptv_settings_when_space_runs_low_the_oldest_recordings_on">\"Quando o espaço ficar baixo, as gravações mais antigas nesse disco serão eliminadas para dar lugar a novas.\"</string>
-    <string name="iptv_settings_1_s_can_t_be_used">\"%1$s · Não pode ser usado\"</string>
     <string name="iptv_settings_1_s_can_t_be_used_2">\"%1$s Não Pode Ser Usado\"</string>
     <string name="iptv_settings_drive_not_listed">\"Disco Não Listado?\"</string>
     <string name="iptv_settings_help">\"Ajuda\"</string>
@@ -737,7 +733,6 @@
     <string name="iptv_settings_hide_stray_entries_desc">\"Deixa de fora restos estranhos que alguns fornecedores adicionam às suas playlists, como um episódio de um programa num grupo só com um item. Os canais verdadeiros nunca são ocultados\"</string>
     <string name="iptv_settings_hide_non_english_titles">\"Ocultar Títulos Que Não São em Inglês\"</string>
     <string name="iptv_settings_hide_non_english_titles_sub">\"Deixa de fora filmes e séries feitos noutra língua (verificado com o TMDB, além dos grupos e rótulos de língua do seu próprio fornecedor). Os títulos ocultos nunca são carregados nem consultados.\"</string>
-    <string name="iptv_settings_number_of_channels">\"Número de canais\"</string>
     <string name="iptv_settings_lock_playlist_logins">\"Bloquear Inícios de Sessão de Playlists\"</string>
     <string name="iptv_settings_lock_playlist_logins_description">\"Editar playlists, guias e a pasta de rede, e fazer cópias de segurança, precisa do PIN. As palavras-passe aparecem como pontos.\"</string>
     <string name="iptv_settings_enter_pin_for_logins">\"Introduza o seu PIN para ver os inícios de sessão das playlists\"</string>

@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_drive_folder_choose">Pasirinkite aplanką diske…</string>
-    <string name="iptv_drive_folder_forget">Nebenaudoti aplanko…</string>
     <string name="iptv_drive_folder_title">Pasirinkite aplanką</string>
     <string name="iptv_drive_folder_pick_drive">Pasirinkite diską, tada aplanką, į kurį bus įrašomi įrašai.</string>
     <string name="iptv_drive_folder_no_drives">Diskų nerasta. Patikrinkite, ar diskas prijungtas ir rodomas įrenginio atminties nustatymuose.</string>

@@ -12,7 +12,6 @@
     <string name="home_rows_hidden_empty">Trenutno nema ničega za prikaz – sakriveno na početnoj</string>
     <string name="home_rows_add_title">Dodaj red</string>
     <string name="home_rows_add_subtitle">Ide na vrh početne. Premjestite ga s ove liste kao bilo koji drugi red.</string>
-    <string name="home_rows_add_hint">Odaberite šta red prikazuje.</string>
     <string name="home_rows_section_live">Live TV</string>
     <string name="home_rows_section_sports">Sport</string>
     <string name="home_rows_pick_favorites">Omiljeni</string>
@@ -25,7 +24,6 @@
     <string name="home_rows_pick_my_group_title">Odaberite jednu od Vaših grupa</string>
     <string name="home_rows_pick_sports_all">Uživo sada: svi sportovi</string>
     <string name="home_rows_pick_sports_all_hint">Sada na programu, zatim uskoro počinje</string>
-    <string name="home_rows_pick_sports_all_detail">Utakmice koje su trenutno na programu i imaju kanal, zatim utakmice koje uskoro počinju. Kada ništa nije na programu, sljedeće utakmice koje dolaze. Iste kartice kao na stranici Sport.</string>
     <string name="home_rows_pick_sports_one">Uživo sada: jedna liga ili sport</string>
     <string name="home_rows_pick_sports_one_title">Odaberite sport ili ligu</string>
     <string name="home_rows_sports_heading">Sport</string>
@@ -85,7 +83,6 @@
     <string name="home_rows_shape_landscape">Vodoravno</string>
     <string name="home_rows_option_remove">Ukloni ovaj red</string>
     <string name="home_rows_vod_continue_title">Nastavi gledanje – On Demand</string>
-    <string name="home_rows_vod_continue_hint">Filmovi i epizode od Vašeg provajdera koje ste počeli i niste završili, zadnje gledano prvo. OK nastavlja gdje ste stali</string>
     <string name="home_rows_add_pick_subtitle">Odaberite jedno. Postaje vlastiti red na početnoj.</string>
     <string name="home_rows_add_position">%1$d od %2$d</string>
     <string name="home_rows_add_keys_main">OK za odabir · Nazad za zatvaranje</string>
@@ -109,7 +106,6 @@
     <string name="home_rows_until">\"Do %1$s\"</string>
     <string name="home_rows_playlist_names">\"Naziv plejliste u naslovima redova\"</string>
     <string name="home_rows_playlist_names_hint">\"Live TV i On Demand redovi iz grupe plejliste prikazuju koja je plejlista (UK: Entertainment - HBStrong).\"</string>
-    <string name="home_rows_limit_all">\"Sve\"</string>
     <string name="home_hero_live">UŽIVO</string>
     <string name="home_hero_min_left">Preostalo %1$d min</string>
     <string name="home_hero_starting">Počinje sada</string>

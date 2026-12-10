@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_drive_folder_choose">Vælg en mappe på et drev…</string>
-    <string name="iptv_drive_folder_forget">Stop med at bruge en mappe…</string>
     <string name="iptv_drive_folder_title">Vælg en mappe</string>
     <string name="iptv_drive_folder_pick_drive">Vælg drevet og derefter mappen, optagelser skal ligge i.</string>
     <string name="iptv_drive_folder_no_drives">Ingen drev fundet. Tjek, at drevet er tilsluttet og vises i boksens egne indstillinger for Lagring.</string>

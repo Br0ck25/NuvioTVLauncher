@@ -34,7 +34,6 @@
     <string name="iptv_settings_setup">\"Nastavenie\"</string>
     <string name="iptv_settings_how_the_guide_looks_and_behaves_while_you">\"Ako sprievodca vyzerá a správa sa pri prehliadaní\"</string>
     <string name="iptv_settings_guide">\"Sprievodca\"</string>
-    <string name="iptv_settings_picture_sound_pausing_and_recording">\"Obraz, zvuk, pozastavenie a nahrávanie\"</string>
     <string name="iptv_settings_playback">\"Prehrávanie\"</string>
     <string name="iptv_settings_on_demand">\"On Demand\"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">\"Filmy a seriály od vášho poskytovateľa\"</string>
@@ -408,8 +407,6 @@
     <string name="iptv_settings_row_order">\"Poradie riadku\"</string>
     <string name="iptv_settings_your_order_channel_number_or_the_shows_ending">\"Vaše poradie, číslo kanála alebo najskôr končiace relácie ako prvé\"</string>
     <string name="iptv_settings_ending_soonest">\"Končiace najskôr\"</string>
-    <string name="iptv_settings_how_many_channels_the_row_shows">\"Koľko kanálov riadok zobrazuje\"</string>
-    <string name="iptv_settings_all">\"Všetko\"</string>
     <string name="iptv_settings_hide_channels_with_no_listings">\"Skryť kanály bez programu\"</string>
     <string name="iptv_settings_leaves_out_channels_showing_only_programming_or_no">\"Vynechá kanály, ktoré zobrazujú len \"Programming\" alebo žiadne informácie\"</string>
     <string name="iptv_settings_ok_opens_the_guide">\"OK otvorí sprievodcu\"</string>
@@ -473,7 +470,6 @@
     <string name="iptv_settings_stop_recording">\"Zastaviť nahrávanie\"</string>
     <string name="iptv_settings_delete_old_recordings">\"Vymazať staré nahrávky?\"</string>
     <string name="iptv_settings_when_space_runs_low_the_oldest_recordings_on">\"Keď bude dochádzať miesto, najstaršie nahrávky na tomto disku sa vymažú, aby sa uvoľnilo miesto pre nové.\"</string>
-    <string name="iptv_settings_1_s_can_t_be_used">\"%1$s · Nedá sa použiť\"</string>
     <string name="iptv_settings_1_s_can_t_be_used_2">\"%1$s sa nedá použiť\"</string>
     <string name="iptv_settings_drive_not_listed">\"Disk nie je v zozname?\"</string>
     <string name="iptv_settings_help">\"Pomoc\"</string>
@@ -737,7 +733,6 @@
     <string name="iptv_settings_hide_stray_entries_desc">\"Vynechá zvláštne zvyšky, ktoré niektorí poskytovatelia pridávajú do svojich playlistov, napríklad diel seriálu v samostatnej jednočlennej skupine. Skutočné kanály sa nikdy neskrývajú\"</string>
     <string name="iptv_settings_hide_non_english_titles">\"Skryť neanglické tituly\"</string>
     <string name="iptv_settings_hide_non_english_titles_sub">\"Vynechá filmy a seriály vytvorené v inom jazyku (skontrolované cez TMDB, plus vlastné jazykové skupiny a štítky vášho poskytovateľa). Skryté tituly sa nikdy nenačítavajú ani nevyhľadávajú.\"</string>
-    <string name="iptv_settings_number_of_channels">\"Počet kanálov\"</string>
     <string name="iptv_settings_lock_playlist_logins">\"Zamknúť prihlasovacie údaje playlistov\"</string>
     <string name="iptv_settings_lock_playlist_logins_description">\"Úprava playlistov, sprievodcov a sieťového priečinka a vytváranie záloh vyžadujú PIN. Heslá sa zobrazujú ako bodky.\"</string>
     <string name="iptv_settings_enter_pin_for_logins">\"Zadajte PIN, aby ste videli prihlasovacie údaje playlistov\"</string>

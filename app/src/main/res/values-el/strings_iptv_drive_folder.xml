@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_drive_folder_choose">Επιλογή φακέλου σε μονάδα δίσκου…</string>
-    <string name="iptv_drive_folder_forget">Διακοπή χρήσης φακέλου…</string>
     <string name="iptv_drive_folder_title">Επιλογή φακέλου</string>
     <string name="iptv_drive_folder_pick_drive">Επιλέξτε τη μονάδα και μετά τον φάκελο όπου θα πηγαίνουν οι εγγραφές.</string>
     <string name="iptv_drive_folder_no_drives">Δεν βρέθηκαν μονάδες δίσκου. Ελέγξτε ότι η μονάδα είναι συνδεδεμένη και εμφανίζεται στις ρυθμίσεις Αποθήκευσης της συσκευής.</string>

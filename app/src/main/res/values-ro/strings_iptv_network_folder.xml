@@ -2,8 +2,6 @@
 <resources>
     <string name="iptv_storage_network_folder">Dosar în rețea (%1$s)</string>
     <string name="iptv_settings_network_folder">Dosar în rețea</string>
-    <string name="iptv_settings_network_folder_set_up">Dosar în rețea (NAS sau calculator)…</string>
-    <string name="iptv_settings_network_folder_change">Schimbă dosarul în rețea…</string>
     <string name="iptv_settings_network_folder_row_subtitle">Fiecare înregistrare se salvează mai întâi aici; fiecare parte terminată este copiată în dosarul din rețea, verificată și apoi eliminată de pe acest dispozitiv.</string>
     <string name="iptv_settings_network_space">Spațiu de folosit pe acest dispozitiv</string>
     <string name="iptv_settings_network_space_subtitle">Cea mai nouă parte a fiecărei înregistrări așteaptă aici până e copiată. Dacă dosarul din rețea nu poate fi accesat o vreme, o înregistrare se oprește curat când acesta se umple, păstrând ce are.</string>

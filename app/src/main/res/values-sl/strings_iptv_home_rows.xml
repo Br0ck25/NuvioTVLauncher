@@ -12,7 +12,6 @@
     <string name="home_rows_hidden_empty">Trenutno ni ničesar za prikaz – skrito na začetnem zaslonu</string>
     <string name="home_rows_add_title">Dodajte vrstico</string>
     <string name="home_rows_add_subtitle">Postavi se na vrh začetnega zaslona. Premaknite jo s tega seznama kot katero koli drugo vrstico.</string>
-    <string name="home_rows_add_hint">Izberite, kaj vrstica prikazuje.</string>
     <string name="home_rows_section_live">Live TV</string>
     <string name="home_rows_section_sports">Šport</string>
     <string name="home_rows_pick_favorites">Priljubljene</string>
@@ -25,7 +24,6 @@
     <string name="home_rows_pick_my_group_title">Izberite eno od svojih skupin</string>
     <string name="home_rows_pick_sports_all">V živo zdaj: vsi športi</string>
     <string name="home_rows_pick_sports_all_hint">Zdaj na sporedu, nato kmalu začnejo</string>
-    <string name="home_rows_pick_sports_all_detail">Tekme, ki so trenutno na sporedu in imajo kanal, nato tekme, ki se bodo kmalu začele. Ko ni ničesar na sporedu, naslednje prihajajoče tekme. Iste kartice kot na strani Šport.</string>
     <string name="home_rows_pick_sports_one">V živo zdaj: ena liga ali šport</string>
     <string name="home_rows_pick_sports_one_title">Izberite šport ali ligo</string>
     <string name="home_rows_sports_heading">Šport</string>
@@ -86,7 +84,6 @@
     <string name="home_rows_shape_landscape">Ležeče</string>
     <string name="home_rows_option_remove">Odstranite to vrstico</string>
     <string name="home_rows_vod_continue_title">Nadaljuj z ogledom On Demand</string>
-    <string name="home_rows_vod_continue_hint">Filmi in epizode vašega ponudnika, ki ste jih začeli in še niste končali, nazadnje gledano najprej. OK nadaljuje tam, kjer ste končali</string>
     <string name="home_rows_add_pick_subtitle">Izberite eno. Postala bo svoja vrstica na začetnem zaslonu.</string>
     <string name="home_rows_add_position">%1$d od %2$d</string>
     <string name="home_rows_add_keys_main">OK za izbiro · Nazaj za zapiranje</string>
@@ -110,7 +107,6 @@
     <string name="home_rows_until">\"Do %1$s\"</string>
     <string name="home_rows_playlist_names">\"Ime seznama predvajanja v naslovih vrstic\"</string>
     <string name="home_rows_playlist_names_hint">\"Vrstice Live TV in On Demand iz skupine seznama predvajanja pokažejo, kateri seznam predvajanja je (UK: Entertainment - HBStrong).\"</string>
-    <string name="home_rows_limit_all">\"Vse\"</string>
     <string name="home_hero_live">V ŽIVO</string>
     <string name="home_hero_min_left">Še %1$d min</string>
     <string name="home_hero_starting">Začenja se zdaj</string>

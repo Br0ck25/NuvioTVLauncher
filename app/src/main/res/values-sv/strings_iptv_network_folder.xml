@@ -2,8 +2,6 @@
 <resources>
     <string name="iptv_storage_network_folder">Nätverksmapp (%1$s)</string>
     <string name="iptv_settings_network_folder">Nätverksmapp</string>
-    <string name="iptv_settings_network_folder_set_up">Nätverksmapp (NAS eller dator)…</string>
-    <string name="iptv_settings_network_folder_change">Byt nätverksmapp…</string>
     <string name="iptv_settings_network_folder_row_subtitle">Varje inspelning sparas här först; varje färdig del kopieras till nätverksmappen, kontrolleras och tas sedan bort från den här enheten.</string>
     <string name="iptv_settings_network_space">Utrymme att använda på den här enheten</string>
     <string name="iptv_settings_network_space_subtitle">Den nyaste delen av varje inspelning väntar här tills den har kopierats. Om nätverksmappen inte kan nås på ett tag stoppar en inspelning snyggt när det här blir fullt, och behåller det den har.</string>

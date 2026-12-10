@@ -794,7 +794,6 @@
     <string name="sub_show_only_preferred_languages">إظهار اللغات المفضلة فقط</string>
     <string name="sub_show_only_preferred_languages_desc">إخفاء جميع لغات الترجمة الأخرى من قائمة الاختيار</string>
     <string name="sub_show_only_preferred_languages_needs_language">اختر أولًا لغة الترجمة المفضلة أو الثانوية</string>
-    <string name="sub_organization">تنظيم الترجمة</string>
     <string name="sub_size">الحجم</string>
     <string name="sub_vertical_offset">الإزاحة العمودية</string>
     <string name="sub_bold">خط عريض</string>
@@ -1711,7 +1710,6 @@
     <string name="subtitle_built_in">مدمجة</string>
     <string name="subtitle_bold">عريض</string>
     <string name="subtitle_style_title">نمط الترجمة</string>
-    <string name="subtitle_style_customize">تخصيص</string>
     <string name="subtitle_style_customize_ass">تخصيص تنسيق ASS/SSA</string>
     <string name="subtitle_style_color">اللون</string>
     <string name="subtitle_style_reset">إعادة ضبط</string>

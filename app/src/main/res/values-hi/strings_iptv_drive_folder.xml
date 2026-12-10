@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_drive_folder_choose">ड्राइव पर फ़ोल्डर चुनें…</string>
-    <string name="iptv_drive_folder_forget">फ़ोल्डर का उपयोग बंद करें…</string>
     <string name="iptv_drive_folder_title">फ़ोल्डर चुनें</string>
     <string name="iptv_drive_folder_pick_drive">ड्राइव चुनें, फिर वह फ़ोल्डर चुनें जिसमें रिकॉर्डिंग जानी चाहिए।</string>
     <string name="iptv_drive_folder_no_drives">कोई ड्राइव नहीं मिली। जाँचें कि ड्राइव लगी हुई है और बॉक्स की अपनी Storage सेटिंग्स में दिखती है।</string>

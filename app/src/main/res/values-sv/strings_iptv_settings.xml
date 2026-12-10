@@ -34,7 +34,6 @@
     <string name="iptv_settings_setup">\"Installation\"</string>
     <string name="iptv_settings_how_the_guide_looks_and_behaves_while_you">\"Hur TV-guiden ser ut och beter sig medan du bläddrar\"</string>
     <string name="iptv_settings_guide">\"TV-guide\"</string>
-    <string name="iptv_settings_picture_sound_pausing_and_recording">\"Bild, ljud, paus och inspelning\"</string>
     <string name="iptv_settings_playback">\"Uppspelning\"</string>
     <string name="iptv_settings_on_demand">\"On Demand\"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">\"Filmer och serier från din leverantör\"</string>
@@ -408,8 +407,6 @@
     <string name="iptv_settings_row_order">\"Radordning\"</string>
     <string name="iptv_settings_your_order_channel_number_or_the_shows_ending">\"Din ordning, kanalnummer, eller program som slutar snart först\"</string>
     <string name="iptv_settings_ending_soonest">\"Slutar snart\"</string>
-    <string name="iptv_settings_how_many_channels_the_row_shows">\"Hur många kanaler raden visar\"</string>
-    <string name="iptv_settings_all">\"Alla\"</string>
     <string name="iptv_settings_hide_channels_with_no_listings">\"Dölj kanaler utan tablå\"</string>
     <string name="iptv_settings_leaves_out_channels_showing_only_programming_or_no">\"Lämnar ute kanaler som bara visar \\\"Programming\\\" eller ingen information\"</string>
     <string name="iptv_settings_ok_opens_the_guide">\"OK öppnar guiden\"</string>
@@ -473,7 +470,6 @@
     <string name="iptv_settings_stop_recording">\"Stoppa inspelning\"</string>
     <string name="iptv_settings_delete_old_recordings">\"Radera gamla inspelningar?\"</string>
     <string name="iptv_settings_when_space_runs_low_the_oldest_recordings_on">\"När utrymmet börjar ta slut raderas de äldsta inspelningarna på den disken för att göra plats för nya.\"</string>
-    <string name="iptv_settings_1_s_can_t_be_used">\"%1$s · Kan inte användas\"</string>
     <string name="iptv_settings_1_s_can_t_be_used_2">\"%1$s kan inte användas\"</string>
     <string name="iptv_settings_drive_not_listed">\"Saknas disken i listan?\"</string>
     <string name="iptv_settings_help">\"Hjälp\"</string>
@@ -737,7 +733,6 @@
     <string name="iptv_settings_hide_stray_entries_desc">\"Utelämnar udda rester som vissa leverantörer lägger till i sina spellistor, som ett serieavsnitt i en egen grupp med en enda post. Riktiga kanaler döljs aldrig\"</string>
     <string name="iptv_settings_hide_non_english_titles">\"Dölj icke-engelska titlar\"</string>
     <string name="iptv_settings_hide_non_english_titles_sub">\"Utelämnar filmer och serier gjorda på ett annat språk (kontrolleras med TMDB, plus din leverantörs egna språkgrupper och etiketter). Dolda titlar laddas eller slås aldrig upp.\"</string>
-    <string name="iptv_settings_number_of_channels">\"Antal kanaler\"</string>
     <string name="iptv_settings_lock_playlist_logins">\"Lås spellistinloggningar\"</string>
     <string name="iptv_settings_lock_playlist_logins_description">\"Att redigera spellistor, guider och nätverksmappen, samt göra säkerhetskopior, kräver PIN. Lösenord visas som punkter.\"</string>
     <string name="iptv_settings_enter_pin_for_logins">\"Ange din PIN för att se spellistinloggningar\"</string>

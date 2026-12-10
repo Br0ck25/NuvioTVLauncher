@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_drive_folder_choose">Vyberte priečinok na disku…</string>
-    <string name="iptv_drive_folder_forget">Prestať používať priečinok…</string>
     <string name="iptv_drive_folder_title">Vyberte priečinok</string>
     <string name="iptv_drive_folder_pick_drive">Vyberte disk a potom priečinok, do ktorého sa majú nahrávky ukladať.</string>
     <string name="iptv_drive_folder_no_drives">Nenašli sa žiadne disky. Skontrolujte, či je disk pripojený a zobrazuje sa vo vlastných nastaveniach úložiska zariadenia.</string>

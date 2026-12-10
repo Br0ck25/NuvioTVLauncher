@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_drive_folder_choose">ড্রাইভে একটি ফোল্ডার বেছে নিন…</string>
-    <string name="iptv_drive_folder_forget">একটি ফোল্ডার ব্যবহার বন্ধ করুন…</string>
     <string name="iptv_drive_folder_title">একটি ফোল্ডার বেছে নিন</string>
     <string name="iptv_drive_folder_pick_drive">ড্রাইভ বেছে নিন, তারপর রেকর্ডিং যে ফোল্ডারে যাবে তা বেছে নিন।</string>
     <string name="iptv_drive_folder_no_drives">কোনো ড্রাইভ পাওয়া যায়নি। ড্রাইভটি লাগানো আছে কিনা এবং বক্স\'এর নিজের স্টোরেজ সেটিংসে দেখায় কিনা চেক করুন।</string>

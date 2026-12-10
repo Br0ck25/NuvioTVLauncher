@@ -12,7 +12,6 @@
     <string name="home_rows_hidden_empty">Šiuo metu nėra ką rodyti – paslėpta pagrindiniame ekrane</string>
     <string name="home_rows_add_title">Pridėti eilutę</string>
     <string name="home_rows_add_subtitle">Ji bus pagrindinio ekrano viršuje. Perkelkite ją iš šio sąrašo kaip bet kurią kitą eilutę.</string>
-    <string name="home_rows_add_hint">Pasirinkite, ką rodys eilutė.</string>
     <string name="home_rows_section_live">Live TV</string>
     <string name="home_rows_section_sports">Sportas</string>
     <string name="home_rows_pick_favorites">Mėgstami</string>
@@ -25,7 +24,6 @@
     <string name="home_rows_pick_my_group_title">Pasirinkite vieną iš savo grupių</string>
     <string name="home_rows_pick_sports_all">Tiesiogiai dabar: visas sportas</string>
     <string name="home_rows_pick_sports_all_hint">Rodoma dabar, tada netrukus prasidėsiančios</string>
-    <string name="home_rows_pick_sports_all_detail">Šiuo metu vykstančios rungtynės, turinčios kanalą, tada netrukus prasidėsiančios rungtynės. Kai niekas nevyksta – artimiausios rungtynės. Tos pačios kortelės kaip sporto puslapyje.</string>
     <string name="home_rows_pick_sports_one">Tiesiogiai dabar: viena lyga arba sporto šaka</string>
     <string name="home_rows_pick_sports_one_title">Pasirinkite sporto šaką arba lygą</string>
     <string name="home_rows_sports_heading">Sportas</string>
@@ -86,7 +84,6 @@
     <string name="home_rows_shape_landscape">Horizontali</string>
     <string name="home_rows_option_remove">Pašalinti šią eilutę</string>
     <string name="home_rows_vod_continue_title">Tęsti žiūrėjimą (On Demand)</string>
-    <string name="home_rows_vod_continue_hint">Jūsų tiekėjo filmai ir serijos, kuriuos pradėjote ir nebaigėte, paskutiniai žiūrėti pirmi. OK tęsia nuo ten, kur sustojote</string>
     <string name="home_rows_add_pick_subtitle">Pasirinkite vieną. Ji taps atskira eilute pagrindiniame ekrane.</string>
     <string name="home_rows_add_position">%1$d iš %2$d</string>
     <string name="home_rows_add_keys_main">OK – pasirinkti · Atgal – uždaryti</string>
@@ -110,7 +107,6 @@
     <string name="home_rows_until">\"Iki %1$s\"</string>
     <string name="home_rows_playlist_names">\"Grojaraščio pavadinimas eilučių antraštėse\"</string>
     <string name="home_rows_playlist_names_hint">\"Live TV ir On Demand eilutės iš grojaraščio grupės rodo, kuris tai grojaraštis (UK: Entertainment - HBStrong).\"</string>
-    <string name="home_rows_limit_all">\"Visi\"</string>
     <string name="home_hero_live">TIESIOGIAI</string>
     <string name="home_hero_min_left">Liko %1$d min.</string>
     <string name="home_hero_starting">Prasideda dabar</string>

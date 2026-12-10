@@ -34,7 +34,6 @@
     <string name="iptv_settings_setup">\"Configurare\"</string>
     <string name="iptv_settings_how_the_guide_looks_and_behaves_while_you">\"Cum arată și se comportă ghidul în timp ce răsfoiești\"</string>
     <string name="iptv_settings_guide">\"Ghid\"</string>
-    <string name="iptv_settings_picture_sound_pausing_and_recording">\"Imagine, sunet, pauză și înregistrare\"</string>
     <string name="iptv_settings_playback">\"Redare\"</string>
     <string name="iptv_settings_on_demand">\"On Demand\"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">\"Filme și emisiuni de la furnizorul tău\"</string>
@@ -408,8 +407,6 @@
     <string name="iptv_settings_row_order">\"Ordinea rândului\"</string>
     <string name="iptv_settings_your_order_channel_number_or_the_shows_ending">\"Ordinea ta, numărul canalului sau emisiunile care se termină cel mai curând primele\"</string>
     <string name="iptv_settings_ending_soonest">\"Se termină cel mai curând\"</string>
-    <string name="iptv_settings_how_many_channels_the_row_shows">\"Câte canale afișează rândul\"</string>
-    <string name="iptv_settings_all">\"Toate\"</string>
     <string name="iptv_settings_hide_channels_with_no_listings">\"Ascunde canalele fără program\"</string>
     <string name="iptv_settings_leaves_out_channels_showing_only_programming_or_no">\"Lasă afară canalele care afișează doar \\\"Programare\\\" sau nicio informație\"</string>
     <string name="iptv_settings_ok_opens_the_guide">\"OK deschide ghidul\"</string>
@@ -473,7 +470,6 @@
     <string name="iptv_settings_stop_recording">\"Oprește înregistrarea\"</string>
     <string name="iptv_settings_delete_old_recordings">\"Ștergi înregistrările vechi?\"</string>
     <string name="iptv_settings_when_space_runs_low_the_oldest_recordings_on">\"Când spațiul se termină, cele mai vechi înregistrări de pe acea unitate vor fi șterse ca să facă loc pentru unele noi.\"</string>
-    <string name="iptv_settings_1_s_can_t_be_used">\"%1$s · Nu poate fi folosită\"</string>
     <string name="iptv_settings_1_s_can_t_be_used_2">\"%1$s nu poate fi folosită\"</string>
     <string name="iptv_settings_drive_not_listed">\"Unitatea nu apare în listă?\"</string>
     <string name="iptv_settings_help">\"Ajutor\"</string>
@@ -737,7 +733,6 @@
     <string name="iptv_settings_hide_stray_entries_desc">\"Omite resturile ciudate pe care unii furnizori le adaugă în playlisturi, precum un episod de emisiune aflat singur în grupul său cu un singur element. Canalele reale nu sunt niciodată ascunse\"</string>
     <string name="iptv_settings_hide_non_english_titles">\"Ascunde titlurile non-engleze\"</string>
     <string name="iptv_settings_hide_non_english_titles_sub">\"Omite filmele și serialele făcute în altă limbă (verificat cu TMDB, plus grupurile de limbă și etichetele proprii ale furnizorului tău). Titlurile ascunse nu sunt niciodată încărcate sau căutate.\"</string>
-    <string name="iptv_settings_number_of_channels">\"Număr de canale\"</string>
     <string name="iptv_settings_lock_playlist_logins">\"Blochează autentificările playlisturilor\"</string>
     <string name="iptv_settings_lock_playlist_logins_description">\"Editarea playlisturilor, ghidurilor și folderului de rețea și realizarea backupurilor necesită PIN-ul. Parolele apar ca puncte.\"</string>
     <string name="iptv_settings_enter_pin_for_logins">\"Introdu PIN-ul ca să vezi autentificările playlisturilor\"</string>

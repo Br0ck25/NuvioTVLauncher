@@ -1918,7 +1918,6 @@
     <string name="subtitle_built_in">כתוביות מובנות</string>
     <string name="subtitle_bold">מודגש</string>
     <string name="subtitle_style_title">סגנון כתוביות</string>
-    <string name="subtitle_style_customize">התאמה אישית</string>
     <string name="subtitle_style_customize_ass">התאמה אישית של עיצוב ASS/SSA</string>
     <string name="subtitle_style_color">צבע</string>
     <string name="subtitle_style_reset">איפוס</string>
@@ -3259,7 +3258,6 @@
     <string name="stream_test_btn_measuring_parallel4">מודד מקבילי (&#x200E;4 חיבורים)…</string>
     <string name="stream_test_btn_measuring_parallel8">מודד מקבילי (&#x200E;8 חיבורים)…</string>
     <string name="stream_test_btn_measuring_parallel16">מודד מקבילי (&#x200E;16 חיבורים)…</string>
-    <string name="stream_test_btn_run_again">הרצה חוזרת</string>
     <string name="stream_test_btn_running">פועל…</string>
     <string name="stream_test_label_baseline">חיבור בודד סטנדרטי (קו בסיס)</string>
     <string name="stream_test_label_parallel1">חיבור מקבילי (&#x200E;1 חיבור)</string>

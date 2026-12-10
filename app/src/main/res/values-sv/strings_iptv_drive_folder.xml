@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_drive_folder_choose">Välj en mapp på en enhet…</string>
-    <string name="iptv_drive_folder_forget">Sluta använda en mapp…</string>
     <string name="iptv_drive_folder_title">Välj en mapp</string>
     <string name="iptv_drive_folder_pick_drive">Välj enheten, sedan mappen som inspelningar ska ligga i.</string>
     <string name="iptv_drive_folder_no_drives">Inga enheter hittades. Kontrollera att enheten är inkopplad och visas i boxens egna lagringsinställningar.</string>

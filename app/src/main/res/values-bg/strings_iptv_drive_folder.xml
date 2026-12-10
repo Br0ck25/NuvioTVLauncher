@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_drive_folder_choose">Избор на папка на диск…</string>
-    <string name="iptv_drive_folder_forget">Спиране на използването на папка…</string>
     <string name="iptv_drive_folder_title">Избор на папка</string>
     <string name="iptv_drive_folder_pick_drive">Изберете диска, след това папката, в която да отиват записите.</string>
     <string name="iptv_drive_folder_no_drives">Не са открити дискове. Проверете дали дискът е свързан и се показва в настройките за памет на устройството.</string>

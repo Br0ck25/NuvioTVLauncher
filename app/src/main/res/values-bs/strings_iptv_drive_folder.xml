@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_drive_folder_choose">Odaberite folder na disku…</string>
-    <string name="iptv_drive_folder_forget">Prestanite koristiti folder…</string>
     <string name="iptv_drive_folder_title">Odaberite folder</string>
     <string name="iptv_drive_folder_pick_drive">Odaberite disk, zatim folder u koji će ići snimci.</string>
     <string name="iptv_drive_folder_no_drives">Nije pronađen nijedan disk. Provjerite je li disk priključen i prikazuje li se u vlastitim postavkama pohrane uređaja.</string>

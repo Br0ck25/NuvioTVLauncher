@@ -2,8 +2,6 @@
 <resources>
     <string name="iptv_storage_network_folder">নেটওয়ার্ক ফোল্ডার (%1$s)</string>
     <string name="iptv_settings_network_folder">নেটওয়ার্ক ফোল্ডার</string>
-    <string name="iptv_settings_network_folder_set_up">নেটওয়ার্ক ফোল্ডার (NAS বা কম্পিউটার)…</string>
-    <string name="iptv_settings_network_folder_change">নেটওয়ার্ক ফোল্ডার বদলান…</string>
     <string name="iptv_settings_network_folder_row_subtitle">প্রতিটি রেকর্ডিং প্রথমে এখানে সেভ হয়; প্রতিটি শেষ হওয়া অংশ নেটওয়ার্ক ফোল্ডারে কপি করা হয়, যাচাই করা হয়, তারপর এই ডিভাইস থেকে সরানো হয়।</string>
     <string name="iptv_settings_network_space">এই ডিভাইসে ব্যবহারের জায়গা</string>
     <string name="iptv_settings_network_space_subtitle">প্রতিটি রেকর্ডিংয়ের সবচেয়ে নতুন অংশ কপি না হওয়া পর্যন্ত এখানে অপেক্ষা করে। কিছুক্ষণ নেটওয়ার্ক ফোল্ডারে পৌঁছানো না গেলে, এটি ভরে গেলে একটি রেকর্ডিং পরিষ্কারভাবে বন্ধ হয়ে যায়, যা আছে তা রেখে।</string>

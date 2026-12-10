@@ -2,8 +2,6 @@
 <resources>
     <string name="iptv_storage_network_folder">Mrežna fascikla (%1$s)</string>
     <string name="iptv_settings_network_folder">Mrežna fascikla</string>
-    <string name="iptv_settings_network_folder_set_up">Mrežna fascikla (NAS ili računar)…</string>
-    <string name="iptv_settings_network_folder_change">Promenite mrežnu fasciklu…</string>
     <string name="iptv_settings_network_folder_row_subtitle">Svaki snimak se prvo čuva ovde; svaki završeni deo se kopira u mrežnu fasciklu, proverava, a zatim uklanja sa ovog uređaja.</string>
     <string name="iptv_settings_network_space">Prostor za korišćenje na ovom uređaju</string>
     <string name="iptv_settings_network_space_subtitle">Najnoviji deo svakog snimka čeka ovde dok se ne kopira. Ako mrežna fascikla ne može da se dostigne neko vreme, snimak se uredno zaustavlja kada se ovo popuni, zadržavajući ono što ima.</string>

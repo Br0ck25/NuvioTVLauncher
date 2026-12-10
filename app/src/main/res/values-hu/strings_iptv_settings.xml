@@ -34,7 +34,6 @@
     <string name="iptv_settings_setup">\"Beállítás\"</string>
     <string name="iptv_settings_how_the_guide_looks_and_behaves_while_you">\"Hogyan néz ki és viselkedik a műsorújság böngészés közben\"</string>
     <string name="iptv_settings_guide">\"Műsorújság\"</string>
-    <string name="iptv_settings_picture_sound_pausing_and_recording">\"Kép, hang, szüneteltetés és felvétel\"</string>
     <string name="iptv_settings_playback">\"Lejátszás\"</string>
     <string name="iptv_settings_on_demand">\"On Demand\"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">\"Filmek és sorozatok a szolgáltatódtól\"</string>
@@ -408,8 +407,6 @@
     <string name="iptv_settings_row_order">\"Sor sorrendje\"</string>
     <string name="iptv_settings_your_order_channel_number_or_the_shows_ending">\"Saját sorrended, csatornaszám, vagy a leghamarabb véget érő műsorok elöl\"</string>
     <string name="iptv_settings_ending_soonest">\"Leghamarabb véget érő\"</string>
-    <string name="iptv_settings_how_many_channels_the_row_shows">\"Hány csatornát mutat a sor\"</string>
-    <string name="iptv_settings_all">\"Mind\"</string>
     <string name="iptv_settings_hide_channels_with_no_listings">\"Listázás nélküli csatornák elrejtése\"</string>
     <string name="iptv_settings_leaves_out_channels_showing_only_programming_or_no">\"Kihagyja azokat a csatornákat, amelyek csak \"Programming\"-ot vagy semmilyen információt nem mutatnak\"</string>
     <string name="iptv_settings_ok_opens_the_guide">\"OK megnyitja a műsorújságot\"</string>
@@ -473,7 +470,6 @@
     <string name="iptv_settings_stop_recording">\"Felvétel leállítása\"</string>
     <string name="iptv_settings_delete_old_recordings">\"Törlöd a régi felvételeket?\"</string>
     <string name="iptv_settings_when_space_runs_low_the_oldest_recordings_on">\"Amikor a hely megtelik, a legrégebbi felvételek azon a meghajtón törlődnek, hogy helyet csináljanak az újaknak.\"</string>
-    <string name="iptv_settings_1_s_can_t_be_used">\"%1$s · Nem használható\"</string>
     <string name="iptv_settings_1_s_can_t_be_used_2">\"%1$s nem használható\"</string>
     <string name="iptv_settings_drive_not_listed">\"Nem szerepel a meghajtó?\"</string>
     <string name="iptv_settings_help">\"Súgó\"</string>
@@ -737,7 +733,6 @@
     <string name="iptv_settings_hide_stray_entries_desc">\"Kihagyja a furcsa maradványokat, amiket egyes szolgáltatók a lejátszási listáikhoz adnak, például egy sorozatepizódot a saját egyelemes csoportjában. A valódi csatornák soha nincsenek elrejtve\"</string>
     <string name="iptv_settings_hide_non_english_titles">\"Nem angol címek elrejtése\"</string>
     <string name="iptv_settings_hide_non_english_titles_sub">\"Kihagyja a másik nyelven készült filmeket és sorozatokat (TMDB-vel ellenőrizve, plusz a szolgáltatód saját nyelvcsoportjai és címkéi). A rejtett címek soha nem töltődnek be és nem keresődnek.\"</string>
-    <string name="iptv_settings_number_of_channels">\"Csatornák száma\"</string>
     <string name="iptv_settings_lock_playlist_logins">\"Lejátszási lista bejelentkezéseinek zárolása\"</string>
     <string name="iptv_settings_lock_playlist_logins_description">\"A lejátszási listák, műsorújságok és a hálózati mappa szerkesztéséhez, valamint a mentések készítéséhez PIN kell. A jelszavak pontokként jelennek meg.\"</string>
     <string name="iptv_settings_enter_pin_for_logins">\"Add meg a PIN-kódodat a lejátszási lista bejelentkezéseinek megtekintéséhez\"</string>

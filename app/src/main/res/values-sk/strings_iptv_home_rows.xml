@@ -12,7 +12,6 @@
     <string name="home_rows_hidden_empty">Momentálne nie je čo zobraziť – skryté v sekcii Domov</string>
     <string name="home_rows_add_title">Pridať riadok</string>
     <string name="home_rows_add_subtitle">Umiestni sa navrch sekcie Domov. Presuňte ho z tohto zoznamu ako ktorýkoľvek iný riadok.</string>
-    <string name="home_rows_add_hint">Vyberte, čo má riadok zobrazovať.</string>
     <string name="home_rows_section_live">Live TV</string>
     <string name="home_rows_section_sports">Športy</string>
     <string name="home_rows_pick_favorites">Obľúbené</string>
@@ -25,7 +24,6 @@
     <string name="home_rows_pick_my_group_title">Vyberte jednu zo svojich skupín</string>
     <string name="home_rows_pick_sports_all">Práve naživo: všetky športy</string>
     <string name="home_rows_pick_sports_all_hint">Práve teraz, potom čoskoro začínajúce</string>
-    <string name="home_rows_pick_sports_all_detail">Zápasy, ktoré práve prebiehajú a majú kanál, potom zápasy, ktoré sa čoskoro začnú. Keď nič neprebieha, ďalšie nadchádzajúce zápasy. Rovnaké karty ako na stránke Šport.</string>
     <string name="home_rows_pick_sports_one">Práve naživo: jedna liga alebo šport</string>
     <string name="home_rows_pick_sports_one_title">Vyberte šport alebo ligu</string>
     <string name="home_rows_sports_heading">Športy</string>
@@ -86,7 +84,6 @@
     <string name="home_rows_shape_landscape">Na šírku</string>
     <string name="home_rows_option_remove">Odstrániť tento riadok</string>
     <string name="home_rows_vod_continue_title">Pokračovať v pozeraní On Demand</string>
-    <string name="home_rows_vod_continue_hint">Filmy a diely od vášho poskytovateľa, ktoré ste začali a nedokončili, naposledy sledované ako prvé. OK pokračuje tam, kde ste skončili</string>
     <string name="home_rows_add_pick_subtitle">Vyberte jednu možnosť. Stane sa vlastným riadkom v sekcii Domov.</string>
     <string name="home_rows_add_position">%1$d z %2$d</string>
     <string name="home_rows_add_keys_main">OK na výber · Späť na zatvorenie</string>
@@ -110,7 +107,6 @@
     <string name="home_rows_until">\"Do %1$s\"</string>
     <string name="home_rows_playlist_names">\"Názov playlistu v tituloch riadkov\"</string>
     <string name="home_rows_playlist_names_hint">\"Riadky Live TV a On Demand zo skupiny playlistu zobrazujú, o ktorý playlist ide (UK: Entertainment - HBStrong).\"</string>
-    <string name="home_rows_limit_all">\"Všetko\"</string>
     <string name="home_hero_live">NAŽIVO</string>
     <string name="home_hero_min_left">Zostáva %1$d min</string>
     <string name="home_hero_starting">Práve začína</string>

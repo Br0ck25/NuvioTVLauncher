@@ -638,8 +638,6 @@
     <string name="advanced_rgb565_subtitle">Gebruik 16-bits kleur met minder geheugengebruik voor geschikte ondoorzichtige afbeeldingen. Bij wijziging wordt de app opnieuw gestart.</string>
     <string name="advanced_hardware_bitmaps">Hardwarematige afbeeldingsdecodering</string>
     <string name="advanced_hardware_bitmaps_subtitle">Bewaar gedecodeerde afbeeldingen alleen in het grafische geheugen. Gebruikt minder RAM, maar het laden van nieuwe afbeeldingen kan haperen op minder krachtige GPU\'s.</string>
-    <string name="advanced_memory_only_vertical_scroll">Verticaal scrollen alleen uit geheugen</string>
-    <string name="advanced_memory_only_vertical_scroll_subtitle">Sla schijf- en netwerkverzoeken voor afbeeldingen over tijdens verticaal scrollen door startrijen.</string>
     <string name="advanced_compose_highlighter">Compose-highlighter</string>
     <string name="advanced_compose_highlighter_subtitle">Laat randen knipperen rond UI-elementen die opnieuw worden samengesteld, voor prestatiedebugging.</string>
     <string name="advanced_clear_cw_cache">Cache van Verder kijken wissen</string>
@@ -821,7 +819,6 @@
     <string name="playback_exo_chapters_sub">Leest hoofdstukken uit MKV-bestanden om ze op de voortgangsbalk te markeren en ertussen te springen.</string>
     <string name="playback_chapter_title_title">Hoofdstuktitel tonen</string>
     <string name="playback_chapter_title_sub">Toon de naam van het huidige hoofdstuk boven de voortgangsbalk.</string>
-    <string name="audio_trailer_section">Trailer</string>
     <string name="audio_autoplay_trailers">Trailers automatisch afspelen</string>
     <string name="audio_autoplay_trailers_sub">Speel trailers automatisch af op het detailscherm en na afloop van een film of aflevering</string>
     <string name="audio_trailer_delay">Trailervertraging</string>
@@ -1283,7 +1280,6 @@
     <string name="mdblist_ratings_key_override_subtitle">Voor beoordelingen heeft een API-sleutel voorrang op je verbonden account. Wis de sleutel om het verbonden account weer te gebruiken.</string>
     <string name="mdblist_show_on_hero_title">Beoordelingen in hero gebruiken</string>
     <string name="mdblist_show_on_hero_subtitle">Toon MDBList-beoordelingen in de hero-carrousel (modern en klassiek/raster)</string>
-    <string name="mdblist_rating_order_title">Volgorde van beoordelingen</string>
     <string name="mdblist_rating_order_subtitle">De eerste 3 ingeschakelde en beschikbare beoordelingen worden in de moderne hero getoond. Gebruik de knop Herschikken om de volgorde te wijzigen.</string>
     <string name="mdblist_dialog_title">MDBList API-sleutel</string>
     <string name="mdblist_dialog_placeholder">Voer MDBList API-sleutel in</string>
@@ -1902,7 +1898,6 @@
     <string name="subtitle_built_in">Ingebouwd</string>
     <string name="subtitle_bold">Vet</string>
     <string name="subtitle_style_title">Ondertitelstijl</string>
-    <string name="subtitle_style_customize">Aanpassen</string>
     <string name="subtitle_style_customize_ass">ASS/SSA-opmaak aanpassen</string>
     <string name="subtitle_style_color">Kleur</string>
     <string name="subtitle_style_reset">Herstellen</string>

@@ -34,7 +34,6 @@
     <string name="iptv_settings_setup">\"Ρύθμιση\"</string>
     <string name="iptv_settings_how_the_guide_looks_and_behaves_while_you">\"Πώς φαίνεται και συμπεριφέρεται ο οδηγός όσο περιηγείστε\"</string>
     <string name="iptv_settings_guide">\"Οδηγός\"</string>
-    <string name="iptv_settings_picture_sound_pausing_and_recording">\"Εικόνα, ήχος, παύση και εγγραφή\"</string>
     <string name="iptv_settings_playback">\"Αναπαραγωγή\"</string>
     <string name="iptv_settings_on_demand">\"On Demand\"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">\"Ταινίες και εκπομπές από τον πάροχό σας\"</string>
@@ -408,8 +407,6 @@
     <string name="iptv_settings_row_order">\"Σειρά σειρών\"</string>
     <string name="iptv_settings_your_order_channel_number_or_the_shows_ending">\"Η σειρά σας, αριθμός καναλιού ή οι εκπομπές που τελειώνουν συντομότερα πρώτα\"</string>
     <string name="iptv_settings_ending_soonest">\"Τελειώνει νωρίτερα\"</string>
-    <string name="iptv_settings_how_many_channels_the_row_shows">\"Πόσα κανάλια εμφανίζει η σειρά\"</string>
-    <string name="iptv_settings_all">\"Όλα\"</string>
     <string name="iptv_settings_hide_channels_with_no_listings">\"Απόκρυψη καναλιών χωρίς καταχωρίσεις\"</string>
     <string name="iptv_settings_leaves_out_channels_showing_only_programming_or_no">\"Παραλείπει κανάλια που δείχνουν μόνο \"Programming\" ή καμία πληροφορία\"</string>
     <string name="iptv_settings_ok_opens_the_guide">\"Το OK ανοίγει τον οδηγό\"</string>
@@ -473,7 +470,6 @@
     <string name="iptv_settings_stop_recording">\"Διακοπή εγγραφής\"</string>
     <string name="iptv_settings_delete_old_recordings">\"Διαγραφή παλιών εγγραφών;\"</string>
     <string name="iptv_settings_when_space_runs_low_the_oldest_recordings_on">\"Όταν ο χώρος είναι χαμηλός, οι παλαιότερες εγγραφές σε αυτή τη μονάδα θα διαγραφούν για να δημιουργηθεί χώρος για νέες.\"</string>
-    <string name="iptv_settings_1_s_can_t_be_used">\"%1$s · Δεν μπορεί να χρησιμοποιηθεί\"</string>
     <string name="iptv_settings_1_s_can_t_be_used_2">\"Το %1$s δεν μπορεί να χρησιμοποιηθεί\"</string>
     <string name="iptv_settings_drive_not_listed">\"Η μονάδα δεν εμφανίζεται;\"</string>
     <string name="iptv_settings_help">\"Βοήθεια\"</string>
@@ -737,7 +733,6 @@
     <string name="iptv_settings_hide_stray_entries_desc">\"Παραλείπει παράξενα υπολείμματα που προσθέτουν ορισμένοι πάροχοι στις λίστες αναπαραγωγής τους, όπως ένα επεισόδιο εκπομπής στη δική του ομάδα ενός στοιχείου. Τα πραγματικά κανάλια δεν κρύβονται ποτέ\"</string>
     <string name="iptv_settings_hide_non_english_titles">\"Απόκρυψη μη αγγλικών τίτλων\"</string>
     <string name="iptv_settings_hide_non_english_titles_sub">\"Παραλείπει ταινίες και σειρές φτιαγμένες σε άλλη γλώσσα (ελέγχεται με το TMDB, συν τις ομάδες γλωσσών και τις ετικέτες του παρόχου σας). Οι κρυφοί τίτλοι δεν φορτώνονται ούτε αναζητούνται ποτέ.\"</string>
-    <string name="iptv_settings_number_of_channels">\"Αριθμός καναλιών\"</string>
     <string name="iptv_settings_lock_playlist_logins">\"Κλείδωμα συνδέσεων λιστών αναπαραγωγής\"</string>
     <string name="iptv_settings_lock_playlist_logins_description">\"Η επεξεργασία λιστών αναπαραγωγής, οδηγών και φακέλου δικτύου, καθώς και η δημιουργία αντιγράφων ασφαλείας, χρειάζονται το PIN. Οι κωδικοί πρόσβασης εμφανίζονται ως κουκκίδες.\"</string>
     <string name="iptv_settings_enter_pin_for_logins">\"Εισάγετε το PIN σας για να δείτε τις συνδέσεις λιστών αναπαραγωγής\"</string>

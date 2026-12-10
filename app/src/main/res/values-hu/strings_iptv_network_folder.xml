@@ -2,8 +2,6 @@
 <resources>
     <string name="iptv_storage_network_folder">Hálózati mappa (%1$s)</string>
     <string name="iptv_settings_network_folder">Hálózati mappa</string>
-    <string name="iptv_settings_network_folder_set_up">Hálózati mappa (NAS vagy számítógép)…</string>
-    <string name="iptv_settings_network_folder_change">Hálózati mappa módosítása…</string>
     <string name="iptv_settings_network_folder_row_subtitle">Minden felvétel először ide kerül; minden elkészült rész átmásolódik a hálózati mappába, ellenőrzésre kerül, majd törlődik erről az eszközről.</string>
     <string name="iptv_settings_network_space">Használható hely ezen az eszközön</string>
     <string name="iptv_settings_network_space_subtitle">Minden felvétel legújabb része itt vár, amíg át nem másolódik. Ha a hálózati mappa egy ideig nem érhető el, a felvétel tisztán leáll, amint ez betelik, és megőrzi, ami megvan.</string>

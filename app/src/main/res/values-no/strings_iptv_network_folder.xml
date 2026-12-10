@@ -2,8 +2,6 @@
 <resources>
     <string name="iptv_storage_network_folder">Nettverksmappe (%1$s)</string>
     <string name="iptv_settings_network_folder">Nettverksmappe</string>
-    <string name="iptv_settings_network_folder_set_up">Nettverksmappe (NAS eller datamaskin)…</string>
-    <string name="iptv_settings_network_folder_change">Endre nettverksmappe…</string>
     <string name="iptv_settings_network_folder_row_subtitle">Hvert opptak lagres her først; hver ferdige del kopieres til nettverksmappen, sjekkes, og fjernes så fra denne enheten.</string>
     <string name="iptv_settings_network_space">Plass som skal brukes på denne enheten</string>
     <string name="iptv_settings_network_space_subtitle">Den nyeste delen av hvert opptak venter her til den er kopiert. Hvis nettverksmappen ikke kan nås på en stund, stopper et opptak pent når dette er fullt, og beholder det det har.</string>

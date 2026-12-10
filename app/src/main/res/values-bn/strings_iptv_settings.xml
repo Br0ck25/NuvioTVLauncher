@@ -34,7 +34,6 @@
     <string name="iptv_settings_setup">\"সেটআপ\"</string>
     <string name="iptv_settings_how_the_guide_looks_and_behaves_while_you">\"ব্রাউজ করার সময় গাইডটি কেমন দেখায় ও কেমন আচরণ করে\"</string>
     <string name="iptv_settings_guide">\"গাইড\"</string>
-    <string name="iptv_settings_picture_sound_pausing_and_recording">\"ছবি, শব্দ, পজ করা ও রেকর্ডিং\"</string>
     <string name="iptv_settings_playback">\"প্লেব্যাক\"</string>
     <string name="iptv_settings_on_demand">\"On Demand\"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">\"আপনার প্রোভাইডারের মুভি ও শো\"</string>
@@ -408,8 +407,6 @@
     <string name="iptv_settings_row_order">\"সারির ক্রম\"</string>
     <string name="iptv_settings_your_order_channel_number_or_the_shows_ending">\"আপনার ক্রম, চ্যানেল নম্বর, বা সবার আগে শেষ হওয়া শো প্রথমে\"</string>
     <string name="iptv_settings_ending_soonest">\"সবার আগে শেষ হচ্ছে\"</string>
-    <string name="iptv_settings_how_many_channels_the_row_shows">\"সারি কতগুলো চ্যানেল দেখায়\"</string>
-    <string name="iptv_settings_all">\"সব\"</string>
     <string name="iptv_settings_hide_channels_with_no_listings">\"তালিকা ছাড়া চ্যানেল লুকান\"</string>
     <string name="iptv_settings_leaves_out_channels_showing_only_programming_or_no">\"শুধু \\\"Programming\\\" বা কোনো তথ্য না দেখানো চ্যানেল বাদ দেয়\"</string>
     <string name="iptv_settings_ok_opens_the_guide">\"OK গাইড খোলে\"</string>
@@ -473,7 +470,6 @@
     <string name="iptv_settings_stop_recording">\"রেকর্ডিং বন্ধ করুন\"</string>
     <string name="iptv_settings_delete_old_recordings">\"পুরনো রেকর্ডিং মুছবেন?\"</string>
     <string name="iptv_settings_when_space_runs_low_the_oldest_recordings_on">\"জায়গা কম হলে, নতুনগুলোর জন্য জায়গা করতে সেই ড্রাইভের সবচেয়ে পুরনো রেকর্ডিং মুছে ফেলা হবে।\"</string>
-    <string name="iptv_settings_1_s_can_t_be_used">\"%1$s · ব্যবহার করা যায় না\"</string>
     <string name="iptv_settings_1_s_can_t_be_used_2">\"%1$s ব্যবহার করা যায় না\"</string>
     <string name="iptv_settings_drive_not_listed">\"ড্রাইভ তালিকায় নেই?\"</string>
     <string name="iptv_settings_help">\"সাহায্য\"</string>
@@ -737,7 +733,6 @@
     <string name="iptv_settings_hide_stray_entries_desc">\"কিছু প্রোভাইডার তাদের প্লেলিস্টে যোগ করা অদ্ভুত অবশিষ্টাংশ বাদ দেয়, যেমন নিজের এক-আইটেমের গ্রুপে থাকা একটি শো পর্ব। আসল চ্যানেল কখনো লুকানো হয় না\"</string>
     <string name="iptv_settings_hide_non_english_titles">\"অ-ইংরেজি টাইটেল লুকান\"</string>
     <string name="iptv_settings_hide_non_english_titles_sub">\"অন্য ভাষায় তৈরি মুভি ও সিরিজ বাদ দেয় (TMDB দিয়ে যাচাই করা, সঙ্গে আপনার প্রোভাইডারের নিজের ভাষার গ্রুপ ও লেবেল)। লুকানো টাইটেল কখনো লোড বা খোঁজা হয় না।\"</string>
-    <string name="iptv_settings_number_of_channels">\"চ্যানেলের সংখ্যা\"</string>
     <string name="iptv_settings_lock_playlist_logins">\"প্লেলিস্ট লগিন লক করুন\"</string>
     <string name="iptv_settings_lock_playlist_logins_description">\"প্লেলিস্ট, গাইড ও নেটওয়ার্ক ফোল্ডার এডিট করা এবং ব্যাকআপ বানাতে PIN লাগে। পাসওয়ার্ড ডট হিসেবে দেখায়।\"</string>
     <string name="iptv_settings_enter_pin_for_logins">\"প্লেলিস্ট লগিন দেখতে আপনার PIN লিখুন\"</string>

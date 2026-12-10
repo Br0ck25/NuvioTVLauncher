@@ -34,7 +34,6 @@
     <string name="iptv_settings_setup">\"Sąranka\"</string>
     <string name="iptv_settings_how_the_guide_looks_and_behaves_while_you">\"Kaip gidas atrodo ir veikia naršant\"</string>
     <string name="iptv_settings_guide">\"Gidas\"</string>
-    <string name="iptv_settings_picture_sound_pausing_and_recording">\"Vaizdas, garsas, pristabdymas ir įrašymas\"</string>
     <string name="iptv_settings_playback">\"Atkūrimas\"</string>
     <string name="iptv_settings_on_demand">\"On Demand\"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">\"Filmai ir serialai iš jūsų tiekėjo\"</string>
@@ -408,8 +407,6 @@
     <string name="iptv_settings_row_order">\"Eilutės tvarka\"</string>
     <string name="iptv_settings_your_order_channel_number_or_the_shows_ending">\"Jūsų tvarka, kanalo numeris arba anksčiausiai pasibaigiančios laidos pirmiausia\"</string>
     <string name="iptv_settings_ending_soonest">\"Anksčiausiai pasibaigiančios\"</string>
-    <string name="iptv_settings_how_many_channels_the_row_shows">\"Kiek kanalų rodo eilutė\"</string>
-    <string name="iptv_settings_all">\"Visi\"</string>
     <string name="iptv_settings_hide_channels_with_no_listings">\"Slėpti kanalus be programos\"</string>
     <string name="iptv_settings_leaves_out_channels_showing_only_programming_or_no">\"Nerodo kanalų, kuriuose rodoma tik „Programa“ arba nėra informacijos\"</string>
     <string name="iptv_settings_ok_opens_the_guide">\"OK atidaro gidą\"</string>
@@ -473,7 +470,6 @@
     <string name="iptv_settings_stop_recording">\"Stabdyti įrašymą\"</string>
     <string name="iptv_settings_delete_old_recordings">\"Ištrinti senus įrašus?\"</string>
     <string name="iptv_settings_when_space_runs_low_the_oldest_recordings_on">\"Kai pritrūks vietos, seniausi įrašai tame diske bus ištrinti, kad atlaisvintų vietos naujiems.\"</string>
-    <string name="iptv_settings_1_s_can_t_be_used">\"%1$s · Negalima naudoti\"</string>
     <string name="iptv_settings_1_s_can_t_be_used_2">\"%1$s negalima naudoti\"</string>
     <string name="iptv_settings_drive_not_listed">\"Diskas nerodomas?\"</string>
     <string name="iptv_settings_help">\"Pagalba\"</string>
@@ -737,7 +733,6 @@
     <string name="iptv_settings_hide_stray_entries_desc">\"Praleidžia keistus likučius, kuriuos kai kurie tiekėjai prideda į grojaraščius, pvz., serialo seriją atskiroje vieno elemento grupėje. Tikri kanalai niekada neslepiami\"</string>
     <string name="iptv_settings_hide_non_english_titles">\"Slėpti neangliškus pavadinimus\"</string>
     <string name="iptv_settings_hide_non_english_titles_sub">\"Praleidžia kita kalba sukurtus filmus ir serialus (tikrinama pagal TMDB bei Jūsų tiekėjo kalbos grupes ir etiketes). Paslėpti pavadinimai niekada neįkeliami ir jų neieškoma.\"</string>
-    <string name="iptv_settings_number_of_channels">\"Kanalų skaičius\"</string>
     <string name="iptv_settings_lock_playlist_logins">\"Užrakinti grojaraščių prisijungimus\"</string>
     <string name="iptv_settings_lock_playlist_logins_description">\"Grojaraščių, gidų ir tinklo aplanko redagavimui bei atsarginių kopijų kūrimui reikia PIN. Slaptažodžiai rodomi taškais.\"</string>
     <string name="iptv_settings_enter_pin_for_logins">\"Įveskite PIN, kad matytumėte grojaraščių prisijungimus\"</string>

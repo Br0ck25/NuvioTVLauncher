@@ -639,8 +639,6 @@
     <string name="advanced_rgb565_subtitle">Usa colores de 16 bits que requieren menos memoria para las imágenes opacas compatibles. Cambiar esta opción reiniciará la aplicación.</string>
     <string name="advanced_hardware_bitmaps">Decodificación de imágenes por hardware</string>
     <string name="advanced_hardware_bitmaps_subtitle">Mantiene las imágenes decodificadas solo en la memoria gráfica. Usa menos RAM, pero puede hacer que la carga de imágenes se entrecorte en GPU menos potentes.</string>
-    <string name="advanced_memory_only_vertical_scroll">Desplazamiento vertical solo en memoria</string>
-    <string name="advanced_memory_only_vertical_scroll_subtitle">Omite solicitudes de imágenes desde disco y red al desplazarte verticalmente por las filas de inicio.</string>
     <string name="advanced_compose_highlighter">Resaltador de Compose</string>
     <string name="advanced_compose_highlighter_subtitle">Muestra bordes parpadeantes alrededor de elementos recompuestos para depuración de rendimiento.</string>
     <string name="advanced_clear_cw_cache">Limpiar caché de Seguir viendo</string>
@@ -822,7 +820,6 @@
     <string name="playback_exo_chapters_sub">Lee los capítulos de los archivos MKV para mostrarlos en la barra de progreso y permitir avanzar entre ellos.</string>
     <string name="playback_chapter_title_title">Mostrar título del capítulo</string>
     <string name="playback_chapter_title_sub">Muestra el nombre del capítulo actual sobre la barra de progreso.</string>
-    <string name="audio_trailer_section">Tráiler</string>
     <string name="audio_autoplay_trailers">Auto-reproducir Tráileres</string>
     <string name="audio_autoplay_trailers_sub">Reproducir automáticamente los tráileres en la pantalla de detalles tras un periodo de inactividad</string>
     <string name="audio_trailer_delay">Retraso del Tráiler</string>
@@ -1304,7 +1301,6 @@
     <string name="mdblist_ratings_key_override_subtitle">Una clave de API reemplaza tu cuenta conectada para las calificaciones. Bórrala para volver a usar la cuenta conectada.</string>
     <string name="mdblist_show_on_hero_title">Usar calificaciones en el hero</string>
     <string name="mdblist_show_on_hero_subtitle">Mostrar las calificaciones de MDBList en el carrusel del hero (moderno y clásico/cuadrícula)</string>
-    <string name="mdblist_rating_order_title">Orden de calificaciones</string>
     <string name="mdblist_rating_order_subtitle">En la imagen principal moderna se muestran las primeras 3 calificaciones habilitadas y disponibles. Usa el botón de reordenar para cambiar su orden.</string>
     <string name="mdblist_dialog_title">Clave API de MDBList</string>
     <string name="mdblist_dialog_placeholder">Ingresa la clave API de MDBList</string>
@@ -1922,7 +1918,6 @@
     <string name="subtitle_built_in">Integrado</string>
     <string name="subtitle_bold">Negrita</string>
     <string name="subtitle_style_title">Estilo de Subtítulos</string>
-    <string name="subtitle_style_customize">Personalizar</string>
     <string name="subtitle_style_customize_ass">Personalizar estilos ASS/SSA</string>
     <string name="subtitle_style_color">Color</string>
     <string name="subtitle_style_reset">Restablecer</string>

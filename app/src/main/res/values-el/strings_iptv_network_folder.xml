@@ -2,8 +2,6 @@
 <resources>
     <string name="iptv_storage_network_folder">Φάκελος δικτύου (%1$s)</string>
     <string name="iptv_settings_network_folder">Φάκελος δικτύου</string>
-    <string name="iptv_settings_network_folder_set_up">Φάκελος δικτύου (NAS ή υπολογιστής)…</string>
-    <string name="iptv_settings_network_folder_change">Αλλαγή φακέλου δικτύου…</string>
     <string name="iptv_settings_network_folder_row_subtitle">Κάθε εγγραφή αποθηκεύεται πρώτα εδώ· κάθε ολοκληρωμένο μέρος αντιγράφεται στον φάκελο δικτύου, ελέγχεται και μετά αφαιρείται από αυτή τη συσκευή.</string>
     <string name="iptv_settings_network_space">Χώρος για χρήση σε αυτή τη συσκευή</string>
     <string name="iptv_settings_network_space_subtitle">Το νεότερο τμήμα κάθε εγγραφής περιμένει εδώ μέχρι να αντιγραφεί. Αν ο φάκελος δικτύου δεν είναι προσβάσιμος για λίγο, μια εγγραφή σταματά ομαλά μόλις αυτό γεμίσει, κρατώντας ό,τι έχει.</string>

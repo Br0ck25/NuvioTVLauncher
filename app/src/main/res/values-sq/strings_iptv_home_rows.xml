@@ -12,7 +12,6 @@
     <string name="home_rows_hidden_empty">Asgjë për të shfaqur tani – e fshehur në faqen kryesore</string>
     <string name="home_rows_add_title">Shto një rresht</string>
     <string name="home_rows_add_subtitle">Shkon në krye të faqes kryesore. Zhvendose nga kjo listë si çdo rresht tjetër.</string>
-    <string name="home_rows_add_hint">Zgjidh çfarë shfaq rreshti.</string>
     <string name="home_rows_section_live">Live TV</string>
     <string name="home_rows_section_sports">Sport</string>
     <string name="home_rows_pick_favorites">Të preferuarat</string>
@@ -25,7 +24,6 @@
     <string name="home_rows_pick_my_group_title">Zgjidh një nga grupet e tua</string>
     <string name="home_rows_pick_sports_all">Live tani: të gjitha sportet</string>
     <string name="home_rows_pick_sports_all_hint">Tani, pastaj ato që fillojnë së shpejti</string>
-    <string name="home_rows_pick_sports_all_detail">Ndeshjet që po zhvillohen tani dhe kanë një kanal, pastaj ndeshjet që janë gati të fillojnë. Kur nuk ka asgjë, ndeshjet e ardhshme. Të njëjtat karta si faqja Sports.</string>
     <string name="home_rows_pick_sports_one">Live tani: një ligë ose sport</string>
     <string name="home_rows_pick_sports_one_title">Zgjidh një sport ose ligë</string>
     <string name="home_rows_sports_heading">Sport</string>
@@ -84,7 +82,6 @@
     <string name="home_rows_shape_landscape">Horizontale</string>
     <string name="home_rows_option_remove">Hiq këtë rresht</string>
     <string name="home_rows_vod_continue_title">Vazhdo shikimin On Demand</string>
-    <string name="home_rows_vod_continue_hint">Filmat dhe episodet nga ofruesi yt që i ke nisur dhe nuk i ke përfunduar, të shikuarat e fundit të parat. OK vazhdon aty ku e le</string>
     <string name="home_rows_add_pick_subtitle">Zgjidh një. Bëhet rreshti i vet në faqen kryesore.</string>
     <string name="home_rows_add_position">%1$d nga %2$d</string>
     <string name="home_rows_add_keys_main">OK për të zgjedhur · Kthehu për ta mbyllur</string>
@@ -108,7 +105,6 @@
     <string name="home_rows_until">\"Deri në %1$s\"</string>
     <string name="home_rows_playlist_names">\"Emri i listës së kanaleve në titujt e rreshtave\"</string>
     <string name="home_rows_playlist_names_hint">\"Rreshtat Live TV dhe On Demand nga grupi i një liste kanalesh tregojnë se cila listë është (UK: Entertainment - HBStrong).\"</string>
-    <string name="home_rows_limit_all">\"Të gjitha\"</string>
     <string name="home_hero_live">LIVE</string>
     <string name="home_hero_min_left">kanë mbetur %1$d min</string>
     <string name="home_hero_starting">Fillon tani</string>

@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_drive_folder_choose">Velg en mappe på en stasjon…</string>
-    <string name="iptv_drive_folder_forget">Slutt å bruke en mappe…</string>
     <string name="iptv_drive_folder_title">Velg en mappe</string>
     <string name="iptv_drive_folder_pick_drive">Velg stasjonen, deretter mappen opptak skal legges i.</string>
     <string name="iptv_drive_folder_no_drives">Ingen stasjoner funnet. Sjekk at stasjonen er koblet til og vises i boksens egne lagringsinnstillinger.</string>

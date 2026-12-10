@@ -34,7 +34,6 @@
     <string name="iptv_settings_setup">\"அமைப்பு\"</string>
     <string name="iptv_settings_how_the_guide_looks_and_behaves_while_you">\"நீங்கள் உலாவும்போது வழிகாட்டி எப்படி தோன்றுகிறது மற்றும் செயல்படுகிறது\"</string>
     <string name="iptv_settings_guide">\"வழிகாட்டி\"</string>
-    <string name="iptv_settings_picture_sound_pausing_and_recording">\"படம், ஒலி, இடைநிறுத்துதல் மற்றும் பதிவு\"</string>
     <string name="iptv_settings_playback">\"இயக்கம்\"</string>
     <string name="iptv_settings_on_demand">\"On Demand\"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">\"உங்கள் வழங்குநரிடமிருந்து திரைப்படங்கள் மற்றும் நிகழ்ச்சிகள்\"</string>
@@ -408,8 +407,6 @@
     <string name="iptv_settings_row_order">\"வரிசை வரிசைமுறை\"</string>
     <string name="iptv_settings_your_order_channel_number_or_the_shows_ending">\"உங்கள் வரிசை, சேனல் எண், அல்லது மிக விரைவில் முடியும் நிகழ்ச்சிகள் முதலில்\"</string>
     <string name="iptv_settings_ending_soonest">\"மிக விரைவில் முடிவது\"</string>
-    <string name="iptv_settings_how_many_channels_the_row_shows">\"வரிசை எத்தனை சேனல்களைக் காட்டுகிறது\"</string>
-    <string name="iptv_settings_all">\"அனைத்தும்\"</string>
     <string name="iptv_settings_hide_channels_with_no_listings">\"பட்டியல் இல்லாத சேனல்களை மறைக்கவும்\"</string>
     <string name="iptv_settings_leaves_out_channels_showing_only_programming_or_no">\"\\\"நிகழ்ச்சி\\\" மட்டும் அல்லது தகவல் எதுவும் காட்டாத சேனல்களை விட்டுவிடுகிறது\"</string>
     <string name="iptv_settings_ok_opens_the_guide">\"OK வழிகாட்டியைத் திறக்கிறது\"</string>
@@ -473,7 +470,6 @@
     <string name="iptv_settings_stop_recording">\"பதிவை நிறுத்தவும்\"</string>
     <string name="iptv_settings_delete_old_recordings">\"பழைய பதிவுகளை நீக்கவா?\"</string>
     <string name="iptv_settings_when_space_runs_low_the_oldest_recordings_on">\"இடம் குறையும் போது, புதியவற்றிற்கு இடம் உருவாக்க அந்த டிரைவில் உள்ள பழமையான பதிவுகள் நீக்கப்படும்.\"</string>
-    <string name="iptv_settings_1_s_can_t_be_used">\"%1$s · பயன்படுத்த முடியாது\"</string>
     <string name="iptv_settings_1_s_can_t_be_used_2">\"%1$s பயன்படுத்த முடியாது\"</string>
     <string name="iptv_settings_drive_not_listed">\"டிரைவ் பட்டியலில் இல்லையா?\"</string>
     <string name="iptv_settings_help">\"உதவி\"</string>
@@ -737,7 +733,6 @@
     <string name="iptv_settings_hide_stray_entries_desc">\"சில வழங்குநர்கள் தங்கள் பிளேலிஸ்ட்டுகளில் சேர்க்கும் விசித்திரமான மீதிகளை விட்டுவிடும், தனது சொந்த ஒரு-உருப்படி குழுவில் இருக்கும் நிகழ்ச்சி அத்தியாயம் போன்றவை. உண்மையான சேனல்கள் ஒருபோதும் மறைக்கப்படாது\"</string>
     <string name="iptv_settings_hide_non_english_titles">\"ஆங்கிலம் அல்லாத தலைப்புகளை மறைக்கவும்\"</string>
     <string name="iptv_settings_hide_non_english_titles_sub">\"வேறு மொழியில் உருவாக்கப்பட்ட திரைப்படங்கள் மற்றும் தொடர்களை விட்டுவிடும் (TMDB உடன் சரிபார்க்கப்பட்டது, மேலும் உங்கள் வழங்குநரின் சொந்த மொழிக் குழுக்கள் மற்றும் லேபிள்கள்). மறைக்கப்பட்ட தலைப்புகள் ஒருபோதும் ஏற்றப்படாது அல்லது தேடப்படாது.\"</string>
-    <string name="iptv_settings_number_of_channels">\"சேனல்களின் எண்ணிக்கை\"</string>
     <string name="iptv_settings_lock_playlist_logins">\"பிளேலிஸ்ட் உள்நுழைவுகளைப் பூட்டவும்\"</string>
     <string name="iptv_settings_lock_playlist_logins_description">\"பிளேலிஸ்ட்டுகள், வழிகாட்டிகள் மற்றும் நெட்வொர்க் கோப்புறையைத் திருத்துவதற்கும், காப்புப்பிரதிகளை உருவாக்குவதற்கும் PIN தேவை. கடவுச்சொற்கள் புள்ளிகளாகக் காட்டப்படும்.\"</string>
     <string name="iptv_settings_enter_pin_for_logins">\"பிளேலிஸ்ட் உள்நுழைவுகளைக் காண உங்கள் PIN-ஐ உள்ளிடவும்\"</string>

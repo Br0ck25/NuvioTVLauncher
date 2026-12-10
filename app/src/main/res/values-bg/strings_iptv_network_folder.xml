@@ -2,8 +2,6 @@
 <resources>
     <string name="iptv_storage_network_folder">Мрежова папка (%1$s)</string>
     <string name="iptv_settings_network_folder">Мрежова папка</string>
-    <string name="iptv_settings_network_folder_set_up">Мрежова папка (NAS или компютър)…</string>
-    <string name="iptv_settings_network_folder_change">Промяна на мрежовата папка…</string>
     <string name="iptv_settings_network_folder_row_subtitle">Всеки запис първо се запазва тук; всяка завършена част се копира в мрежовата папка, проверява се и след това се премахва от това устройство.</string>
     <string name="iptv_settings_network_space">Място за използване на това устройство</string>
     <string name="iptv_settings_network_space_subtitle">Най-новата част от всеки запис изчаква тук, докато бъде копирана. Ако мрежовата папка е недостъпна за известно време, записът спира коректно, щом това се запълни, като запазва записаното дотогава.</string>

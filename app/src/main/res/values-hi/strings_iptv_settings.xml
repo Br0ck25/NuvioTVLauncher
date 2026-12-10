@@ -34,7 +34,6 @@
     <string name="iptv_settings_setup">\"सेटअप\"</string>
     <string name="iptv_settings_how_the_guide_looks_and_behaves_while_you">\"जब आप ब्राउज़ कर रहे हों तो गाइड कैसा दिखता है और कैसे काम करता है\"</string>
     <string name="iptv_settings_guide">\"गाइड\"</string>
-    <string name="iptv_settings_picture_sound_pausing_and_recording">\"चित्र, ध्वनि, रोकना और रिकॉर्डिंग\"</string>
     <string name="iptv_settings_playback">\"प्लेबैक\"</string>
     <string name="iptv_settings_on_demand">\"On Demand\"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">\"आपके प्रदाता की फ़िल्में और शो\"</string>
@@ -408,8 +407,6 @@
     <string name="iptv_settings_row_order">\"रो क्रम\"</string>
     <string name="iptv_settings_your_order_channel_number_or_the_shows_ending">\"आपका क्रम, चैनल नंबर, या सबसे जल्दी समाप्त होने वाले शो पहले\"</string>
     <string name="iptv_settings_ending_soonest">\"सबसे जल्दी ख़त्म होने वाला\"</string>
-    <string name="iptv_settings_how_many_channels_the_row_shows">\"रो कितने चैनल दिखाती है\"</string>
-    <string name="iptv_settings_all">\"सभी\"</string>
     <string name="iptv_settings_hide_channels_with_no_listings">\"बिना लिस्टिंग वाले चैनल छिपाएँ\"</string>
     <string name="iptv_settings_leaves_out_channels_showing_only_programming_or_no">\"केवल \\\"Programming\\\" दिखाने वाले या बिना जानकारी वाले चैनल छोड़ देता है\"</string>
     <string name="iptv_settings_ok_opens_the_guide">\"OK गाइड खोलता है\"</string>
@@ -473,7 +470,6 @@
     <string name="iptv_settings_stop_recording">\"रिकॉर्डिंग रोकें\"</string>
     <string name="iptv_settings_delete_old_recordings">\"पुरानी रिकॉर्डिंग हटाएँ?\"</string>
     <string name="iptv_settings_when_space_runs_low_the_oldest_recordings_on">\"जब जगह कम हो जाती है, तो नई रिकॉर्डिंग के लिए जगह बनाने हेतु उस ड्राइव पर सबसे पुरानी रिकॉर्डिंग हटा दी जाएँगी।\"</string>
-    <string name="iptv_settings_1_s_can_t_be_used">\"%1$s · इस्तेमाल नहीं किया जा सकता\"</string>
     <string name="iptv_settings_1_s_can_t_be_used_2">\"%1$s इस्तेमाल नहीं किया जा सकता\"</string>
     <string name="iptv_settings_drive_not_listed">\"ड्राइव सूचीबद्ध नहीं है?\"</string>
     <string name="iptv_settings_help">\"सहायता\"</string>
@@ -737,7 +733,6 @@
     <string name="iptv_settings_hide_stray_entries_desc">\"कुछ प्रदाता अपनी प्लेलिस्ट में जो अजीब बचे-खुचे आइटम जोड़ते हैं, उन्हें छोड़ देता है, जैसे किसी शो का एपिसोड अपने ही एक-आइटम ग्रुप में बैठा हो। असली चैनल कभी नहीं छिपाए जाते\"</string>
     <string name="iptv_settings_hide_non_english_titles">\"गैर-अंग्रेज़ी टाइटल छिपाएँ\"</string>
     <string name="iptv_settings_hide_non_english_titles_sub">\"दूसरी भाषा में बनी फ़िल्में और सीरीज़ छोड़ देता है (TMDB से जाँचा गया, साथ में आपके प्रदाता के अपने भाषा ग्रुप और लेबल)। छिपे टाइटल कभी लोड या खोजे नहीं जाते।\"</string>
-    <string name="iptv_settings_number_of_channels">\"चैनलों की संख्या\"</string>
     <string name="iptv_settings_lock_playlist_logins">\"प्लेलिस्ट लॉगिन लॉक करें\"</string>
     <string name="iptv_settings_lock_playlist_logins_description">\"प्लेलिस्ट, गाइड और नेटवर्क फ़ोल्डर संपादित करने और बैकअप बनाने के लिए पिन ज़रूरी है। पासवर्ड बिंदुओं के रूप में दिखते हैं।\"</string>
     <string name="iptv_settings_enter_pin_for_logins">\"प्लेलिस्ट लॉगिन देखने के लिए अपना पिन डालें\"</string>

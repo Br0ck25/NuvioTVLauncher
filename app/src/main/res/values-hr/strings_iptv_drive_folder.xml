@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_drive_folder_choose">Odaberi mapu na pogonu…</string>
-    <string name="iptv_drive_folder_forget">Prestani koristiti mapu…</string>
     <string name="iptv_drive_folder_title">Odaberi mapu</string>
     <string name="iptv_drive_folder_pick_drive">Odaberi pogon, zatim mapu u koju snimke trebaju ići.</string>
     <string name="iptv_drive_folder_no_drives">Nema pronađenih pogona. Provjeri je li pogon uključen i prikazuje li se u postavkama pohrane uređaja.</string>
