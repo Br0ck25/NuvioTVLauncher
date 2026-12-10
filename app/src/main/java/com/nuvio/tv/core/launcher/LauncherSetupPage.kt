@@ -176,7 +176,7 @@ pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-si
 </details>
 </div>
 <script>
-var started=false,asked=false,toolRun=false,toolOut='toolmsg',setupDone=false,doneMsg='',signinDone=false,signSince=0,steps=['connect','home','notifications','checks'];
+var started=false,asked=false,toolRun=false,toolOut='toolmsg',setupDone=false,doneMsg='',signinDone=false,signSince=0,last='',steps=['connect','home','notifications','checks'];
 function el(i){return document.getElementById(i)}
 function show(id){['welcome','dev','debug','pair','work','signin','done','fail'].forEach(function(s){el(s).classList.toggle('hide',s!==id)})}
 function post(url,body){return fetch(url,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body||''}).then(function(r){return r.json()})}
@@ -185,6 +185,7 @@ function ticks(step){var i=steps.indexOf(step==='allow'?'connect':step);
  document.querySelectorAll('.step').forEach(function(row,n){row.className='step'+(n<i?' ok':(n===i?' now':''))});
  el('allow').classList.toggle('hide',step!=='allow')}
 function render(d){
+ last=d.state==='working'?(d.step||'connect'):d.state;
  el('gtv').classList.toggle('hide',!d.stockTools);
  if(toolRun){if(d.state==='working')return;toolRun=false;el(toolOut).style.display='block';el(toolOut).textContent=d.message||'Done.';return}
  if(d.tool){if(setupDone){afterDone(d);return}d.state='idle'}
@@ -206,9 +207,13 @@ function afterDone(d){
  show('done');el('doneMsg').textContent=doneMsg}
 // The TV stopped answering while a tool ran: say so instead of "Working…" for good.
 function lost(){if(!toolRun)return false;toolRun=false;el(toolOut).textContent='Lost the connection to the TV. Make sure Nuvio is open on the TV, then try again.';return true}
+// The TV not answering means it finished only once the setup was past Home (that step can restart Nuvio). Before
+// that (waiting for a code while you're in the TV's Settings, or connecting) it's only out of reach: keep asking.
 function poll(){fetch('/api/status').then(function(r){return r.json()}).then(render).catch(function(){
  if(lost()||setupDone||!started)return;
- if(document.querySelector('.step.now')){show('done');el('doneMsg').textContent='The TV has finished. Press Home on your remote to open Nuvio.';setupDone=true}})
+ if(last==='notifications'||last==='checks'){show('done');el('doneMsg').textContent='The TV has finished. Press Home on your remote to open Nuvio.';setupDone=true;return}
+ if(last==='needs_code')el('pairHint').innerHTML='Can\'t reach the TV right now. Keep this page open: once the TV shows the code, type it here.';
+ else{show('fail');el('failMsg').textContent='Can\'t reach the TV right now. Keep this page open, with Nuvio open on the TV: it carries on when the TV answers.'}})
  .then(function(){setTimeout(poll,1000)})}
 el('signSkip').onclick=function(){signinDone=true;post('/api/skip-signin');show('done');el('doneMsg').textContent=doneMsg};
 el('start').onclick=function(){started=true;el('welcome').classList.add('hide')};
