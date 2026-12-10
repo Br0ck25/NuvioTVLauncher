@@ -173,6 +173,18 @@ jobs:
           # GitHub user).
           retention-days: 1
 
+      # Which composables can skip a redraw (Home rows, cards): the Compose compiler writes these on every build.
+      - name: Upload Compose redraw reports
+        if: ${{ inputs.test_build }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: compose-reports
+          path: |
+            app/build/compose_reports
+            app/build/compose_metrics
+          if-no-files-found: warn
+          retention-days: 1
+
       - name: Upload OpenVPN 2 corresponding source
         if: ${{ inputs.test_build }}
         uses: actions/upload-artifact@v7

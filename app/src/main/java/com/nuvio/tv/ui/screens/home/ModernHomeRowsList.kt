@@ -472,7 +472,10 @@ internal fun ModernHomeRowsList(
                 }
                 androidx.compose.foundation.layout.Column {
                 if (liveTvHere && (liveTvRowAbove == true || !hasContinueWatching)) {
+                    // The page's list: closing the row gives its height back without the rows below jumping.
+                    androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.livetv.home.LocalLiveTvPageListState provides verticalRowListState) {
                     com.nuvio.tv.livetv.home.LiveTvHomeRow(hideUnlessFocused = true, above = liveTvRowAbove == true, startPadding = com.nuvio.tv.mobile.mobileHomeRowPadding(52.dp), titleStyle = androidx.tv.material3.MaterialTheme.typography.titleMedium.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold))
+                    }
                 }
                 androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.livetv.home.LocalLiveTvHintHere provides (liveTvHere && liveTvRowAbove == true)) {
                 // A Live TV or Sports row, sized like this layout's cards.
@@ -556,7 +559,10 @@ internal fun ModernHomeRowsList(
                 )
                 }
                 if (liveTvHere && liveTvRowAbove == false && hasContinueWatching) {
+                    // The page's list: closing the row gives its height back without the rows below jumping.
+                    androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.livetv.home.LocalLiveTvPageListState provides verticalRowListState) {
                     com.nuvio.tv.livetv.home.LiveTvHomeRow(hideUnlessFocused = true, above = false, startPadding = com.nuvio.tv.mobile.mobileHomeRowPadding(52.dp), titleStyle = androidx.tv.material3.MaterialTheme.typography.titleMedium.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold))
+                    }
                 }
                 }
             }
