@@ -10,6 +10,8 @@
         </intent>
         <!-- Google TV's Google Home panel, for the gear panel's Google Home tile. -->
         <package android:name="com.google.android.apps.tv.dreamx" />
+        <!-- The TV's audio output picker, for the gear panel's Audio Output tile. -->
+        <package android:name="com.android.systemui" />
     </queries>
 
     <uses-permission android:name="android.permission.INTERNET" />

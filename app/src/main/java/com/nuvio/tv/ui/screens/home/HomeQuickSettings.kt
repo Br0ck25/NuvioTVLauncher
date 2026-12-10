@@ -111,6 +111,7 @@ internal fun HomeQuickSettingsPanel(
     val dateText = remember(now) { SimpleDateFormat("EEE, MMM d", Locale.getDefault()).format(Date(now)) }
     val audioOutput = remember(now) { activeAudioOutputName(context) }
     val googleHomePanel = remember { googleHomePanelIntent(context) }
+    val audioOutputPicker = remember { audioOutputPickerIntent(context) }
 
     Column(modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -152,7 +153,12 @@ internal fun HomeQuickSettingsPanel(
             QuickTile(Icons.Default.SettingsEthernet, stringResource(R.string.quick_settings_network), null) { openSystem(Settings.ACTION_WIFI_SETTINGS) },
             QuickTile(Icons.Default.Bluetooth, stringResource(R.string.quick_settings_bluetooth), null) { openSystem(Settings.ACTION_BLUETOOTH_SETTINGS) },
             QuickTile(Icons.Default.Tv, stringResource(R.string.quick_settings_display), null) { openSystem(Settings.ACTION_DISPLAY_SETTINGS) },
-            QuickTile(Icons.Default.VolumeUp, stringResource(R.string.quick_settings_audio_output), audioOutput) { openSystem(Settings.ACTION_SOUND_SETTINGS) },
+            // The TV's own output picker (speakers, HDMI, Bluetooth headphones) where it has one, else Display & Sound.
+            QuickTile(Icons.Default.VolumeUp, stringResource(R.string.quick_settings_audio_output), audioOutput) {
+                val picker = audioOutputPicker
+                if (picker != null && runCatching { context.startActivity(picker) }.isSuccess) onDismiss()
+                else openSystem(Settings.ACTION_SOUND_SETTINGS)
+            },
             QuickTile(Icons.Default.Accessibility, stringResource(R.string.quick_settings_accessibility), null) { openSystem(Settings.ACTION_ACCESSIBILITY_SETTINGS) },
             // Google TV's own Google Home panel (smart home devices), where the TV has one; as Projectivy does.
             googleHomePanel?.let { panel ->
@@ -230,6 +236,13 @@ private fun formatQuickSettingsTime(context: Context, millis: Long): String {
     val pattern = if (LauncherClockFormat.is24(context)) "HH:mm" else "h:mm a"
     return SimpleDateFormat(pattern, Locale.getDefault()).format(Date(millis))
 }
+
+/** Android TV's audio output picker (TV system UI, Android 12+), or null where the TV doesn't have it. */
+private fun audioOutputPickerIntent(context: Context): Intent? = runCatching {
+    Intent().setClassName("com.android.systemui", "com.android.systemui.media.dialog.tv.TvMediaOutputDialogActivity")
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        .takeIf { context.packageManager.resolveActivity(it, 0) != null }
+}.getOrNull()
 
 /** Google TV's Google Home panel, or null where the TV doesn't have it. */
 private fun googleHomePanelIntent(context: Context): Intent? = runCatching {
