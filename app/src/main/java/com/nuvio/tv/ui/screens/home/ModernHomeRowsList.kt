@@ -33,8 +33,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.focus.focusRestorer
-import androidx.compose.ui.focus.FocusDirection
-import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -150,7 +148,6 @@ internal fun ModernHomeRowsList(
 ) {
     // Where the Live TV row goes (null = hidden).
     val liveTvRowAbove = com.nuvio.tv.livetv.home.rememberLiveTvHomeRowPosition()
-    val focusManager = LocalFocusManager.current
     // Unwrap StableRef wrappers for internal use (not passed to child composables)
     val focusedItemByRowMap = focusedItemByRow.value
     val rowListStatesMap = rowListStates.value
@@ -295,6 +292,9 @@ internal fun ModernHomeRowsList(
                 .focusRequester(contentFocusRequester)
                 .focusRestorer { focusRestorerRequester() }
                 .onPreviewKeyEvent { event ->
+                    // The Live TV row has the highlight: its own keys (Up leaves it for the top bar and keeps it open).
+                    // Handling Up here as well moved the highlight without the row knowing, so it closed.
+                    if (com.nuvio.tv.livetv.home.LiveTvHomeFocus.rowHasFocus) return@onPreviewKeyEvent false
                     val firstRowKey = carouselRows.list.firstOrNull()?.key
                     val lastRowKey = carouselRows.list.lastOrNull()?.key
                     // The Live TV Favorites row is tucked above the first carousel row.
@@ -325,11 +325,9 @@ internal fun ModernHomeRowsList(
                         event.key == Key.DirectionUp &&
                         activeRowKey.value == firstRowKey
                     ) {
-                        // Open the Live TV row directly first; a plain "move Up" can reach the
-                        // launcher's top-right buttons instead when the row's reveal spot is out of reach.
-                        if (liveTvOnTop &&
-                            (com.nuvio.tv.livetv.home.LiveTvHomeReveal.revealFromBelow() || focusManager.moveFocus(FocusDirection.Up))
-                        ) {
+                        // Open the Live TV row directly; a plain "move Up" can reach the launcher's
+                        // top-right buttons instead when the row's reveal spot is out of reach.
+                        if (liveTvOnTop && com.nuvio.tv.livetv.home.LiveTvHomeReveal.revealFromBelow()) {
                             return@onPreviewKeyEvent true
                         }
                     }

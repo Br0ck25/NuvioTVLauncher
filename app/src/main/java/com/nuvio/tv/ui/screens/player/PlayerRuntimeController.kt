@@ -238,6 +238,8 @@ class PlayerRuntimeController(
     internal var currentFilename: String? = navigationArgs.filename
         ?: streamFilenameFromUrl(initialStreamUrl)
     internal var currentAddonName: String? = navigationArgs.addonName
+    /** The ExoPlayer bandwidth meter for this playback, sampled into [com.nuvio.tv.core.player.StreamThroughputStore]. */
+    internal var throughputMeter: androidx.media3.exoplayer.upstream.BandwidthMeter? = null
     internal var currentAddonLogo: String? = navigationArgs.addonLogo
     internal var currentStreamDescription: String? = navigationArgs.streamDescription
     internal var contentLanguage: String? = navigationArgs.contentLanguage

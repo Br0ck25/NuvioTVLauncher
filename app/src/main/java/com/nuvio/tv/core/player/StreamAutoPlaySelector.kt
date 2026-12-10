@@ -96,7 +96,8 @@ object StreamAutoPlaySelector {
      */
     fun selectEarlyBingeGroupMatch(streams: List<Stream>, targetBingeGroup: String): Stream? {
         if (targetBingeGroup.isBlank()) return null
-        val visible = streams.filter { !it.isExternal() }
+        // Links marked as not working on this TV are never picked, not even to carry on a binge group.
+        val visible = streams.filter { !it.isExternal() && !com.nuvio.tv.data.local.BadStreamLinks.isBad(it) }
         val exact = visible.firstOrNull { it.behaviorHints?.bingeGroup == targetBingeGroup }
         if (exact != null) return exact
         if (scraperIdFromPluginBingeGroup(targetBingeGroup) == null) return null
@@ -132,7 +133,7 @@ object StreamAutoPlaySelector {
             StreamAutoPlaySource.ALL_SOURCES -> streams
             StreamAutoPlaySource.INSTALLED_ADDONS_ONLY -> streams.filter { it.serverTarget != null || isAddonStream(it) }
             StreamAutoPlaySource.ENABLED_PLUGINS_ONLY -> streams.filter { !isAddonStream(it) }
-        }.filterNot {
+        }.filterNot { com.nuvio.tv.data.local.BadStreamLinks.isBad(it) }.filterNot {
             // Provider copies (📡 On Demand) aren't picked automatically, except to
             // carry on a show you're already watching from your provider (same binge group), or
             // when set to be allowed in Live TV settings (with On Demand as the first tab).

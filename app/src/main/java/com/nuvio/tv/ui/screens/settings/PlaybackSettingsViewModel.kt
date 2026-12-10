@@ -630,6 +630,10 @@ class PlaybackSettingsViewModel @Inject constructor(
         playerSettingsDataStore.setPreloadNextEpisodeSources(enabled)
     }
 
+    suspend fun setSearchSourcesBeforePlay(enabled: Boolean) {
+        playerSettingsDataStore.setSearchSourcesBeforePlay(enabled)
+    }
+
     suspend fun setStillWatchingEnabled(enabled: Boolean) {
         playerSettingsDataStore.setStillWatchingEnabled(enabled)
     }

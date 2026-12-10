@@ -196,6 +196,8 @@ data class PlayerUiState(
     val partyBehind: Boolean = false,
     val partyBehindMs: Long? = null,
     // Stream sources side panel (for switching streams during playback)
+    /** The link that is playing stopped like a placeholder: the card offers the next best source. */
+    val deadLinkCardVisible: Boolean = false,
     val showSourcesPanel: Boolean = false,
     val isLoadingSourceStreams: Boolean = false,
     val sourceStreamsError: String? = null,
@@ -425,6 +427,12 @@ sealed class PlayerEvent {
     data object OnShowPartyPanel : PlayerEvent()
     data object OnDismissPartyPanel : PlayerEvent()
     data object OnReloadSourceStreams : PlayerEvent()
+    /** Mark the link that is playing now as dead (the player's Mark as Dead Link button). */
+    data object OnCurrentLinkMarkedNotWorking : PlayerEvent()
+    /** Dead-link card: play the next best source instead of the link that stopped. */
+    data object OnDeadLinkPlayNextBest : PlayerEvent()
+    /** Dead-link card: keep the current link playing (it stays marked). */
+    data object OnDeadLinkKeepWatching : PlayerEvent()
     data class OnSourceAddonFilterSelected(val addonName: String?) : PlayerEvent()
     data class OnSourceStreamSelected(val stream: Stream) : PlayerEvent()
     data object OnDismissTransientOverlay : PlayerEvent()

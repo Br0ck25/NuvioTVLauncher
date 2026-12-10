@@ -915,13 +915,22 @@ private fun PlayerRuntimeController.openExternalStreamInBrowser(
 @androidx.annotation.OptIn(UnstableApi::class)
 internal fun PlayerRuntimeController.switchToSourceStream(
     stream: Stream,
-    recoveringPlayback: Boolean = false
+    recoveringPlayback: Boolean = false,
+    // The key the stream list uses for this link, before any debrid resolve. Keeps Mark as Dead and
+    // Best quality on the same key; the resolved address changes, so it can't be used.
+    listedKey: String? = null
 ) {
     if (resolveUsenetForSwitch(stream, fromEpisodePanel = false, recoveringPlayback = recoveringPlayback)) return
     sourceStreamsScope?.cancel()
     sourceStreamsScope = null
     sourceStreamsJob = null
     streamRepository.setLocalPluginSearchPaused(true)
+    // Arm the placeholder check for whichever link actually plays (covers the sources panel, fallback and refresh).
+    val key = listedKey ?: com.nuvio.tv.data.local.BadStreamLinks.keyOf(stream)
+    val keys = (listOf(key) + com.nuvio.tv.data.local.BadStreamLinks.identityKeys(stream)).distinct()
+    com.nuvio.tv.core.player.PlaybackLinkCheck.armKeys(keys, null)
+    // A new link replaces the one the dead-link card was about.
+    dismissDeadLinkCard()
     if (openExternalStreamInBrowser(stream = stream, fromEpisodePanel = false)) {
         return
     }
@@ -1622,12 +1631,13 @@ private fun PlayerRuntimeController.replacePreparedFlatStreams(
     ).firstOrNull()?.streams ?: streams
 }
 
+// Links marked dead on this TV leave the sources panel too.
 private fun List<Stream>.filterByAddon(addonName: String?): List<Stream> =
-    if (addonName == null) {
+    (if (addonName == null) {
         this
     } else {
         filter { it.addonName == addonName }
-    }
+    }).filterNot { com.nuvio.tv.data.local.BadStreamLinks.isBad(it) }
 
 internal fun PlayerRuntimeController.reloadEpisodeStreams() {
     val state = _uiState.value

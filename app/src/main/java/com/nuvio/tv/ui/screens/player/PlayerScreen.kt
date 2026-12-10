@@ -78,6 +78,7 @@ import androidx.compose.material.icons.filled.AspectRatio
 import androidx.compose.material.icons.filled.ZoomIn
 import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ClosedCaption
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Pause
@@ -1622,6 +1623,17 @@ fun PlayerScreen(
             modifier = playerControlsDim
         )
 
+        // Dead-link card: the link that is playing stopped like a placeholder.
+        DeadLinkOverlay(
+            visible = uiState.deadLinkCardVisible && uiState.error == null,
+            onPlayNextBest = { viewModel.onEvent(PlayerEvent.OnDeadLinkPlayNextBest) },
+            onKeepWatching = { viewModel.onEvent(PlayerEvent.OnDeadLinkKeepWatching) },
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(end = 26.dp, bottom = if (uiState.showControls) 122.dp else 30.dp)
+                .zIndex(2.1f)
+        )
+
         // Error state
         if (uiState.error != null) {
             ErrorOverlay(
@@ -3074,6 +3086,7 @@ private fun PlayerControlsOverlay(
     onSubtitleClearanceChanged: (Float) -> Unit = {},
     onSubtitleTitleBoundsChanged: (Float, Float) -> Unit = { _, _ -> }
 ) {
+    var showMarkDeadLinkConfirm by remember { mutableStateOf(false) }
     val density = LocalDensity.current
     val clearanceOffsetPx = with(density) { (NuvioTheme.spacing.xl - SUBTITLE_CONTROLS_GAP).toPx() }
     val subtitleGapPx = with(density) { SUBTITLE_CONTROLS_GAP.toPx() }
@@ -3607,6 +3620,17 @@ private fun PlayerControlsOverlay(
                                 onDownKey = onHideControls,
                                 onFocused = onResetHideTimer
                             )
+                            if (!uiState.isServerStream && uiState.currentStreamUrl != null) {
+                                ControlButton(
+                                    icon = Icons.Default.Close,
+                                    contentDescription = stringResource(R.string.player_mark_link_not_working),
+                                    // Asks first, so a stray press can't drop a working link.
+                                    onClick = { showMarkDeadLinkConfirm = true },
+                                    upFocusRequester = progressUpTarget,
+                                    onDownKey = onHideControls,
+                                    onFocused = onResetHideTimer
+                                )
+                            }
                             if (uiState.playbackIssueReportsEnabled) {
                                 ReportControlButton(
                                     reportId = uiState.playbackIssueReportId,
@@ -3658,6 +3682,19 @@ private fun PlayerControlsOverlay(
                 onSwitchPlayerEngine()
             },
             onDismiss = { showEngineSwitchConfirm = false }
+        )
+    }
+
+    if (showMarkDeadLinkConfirm) {
+        com.nuvio.tv.ui.screens.party.ConfirmDialog(
+            title = stringResource(R.string.player_mark_dead_title),
+            message = stringResource(R.string.player_mark_dead_message),
+            confirmLabel = stringResource(R.string.player_mark_dead_confirm),
+            onConfirm = {
+                showMarkDeadLinkConfirm = false
+                viewModel.onEvent(PlayerEvent.OnCurrentLinkMarkedNotWorking)
+            },
+            onDismiss = { showMarkDeadLinkConfirm = false }
         )
     }
 }

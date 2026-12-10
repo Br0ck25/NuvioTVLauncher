@@ -2384,6 +2384,24 @@ fun PlayerRuntimeController.onEvent(
         PlayerEvent.OnReloadSourceStreams -> {
             loadSourceStreams(forceRefresh = true)
         }
+        PlayerEvent.OnCurrentLinkMarkedNotWorking -> {
+            // Every identity of the link the list or panel started, plus the address it plays from now.
+            val playingUrlKey = currentStreamUrl.takeIf { it.isNotBlank() }?.let {
+                com.nuvio.tv.data.local.BadStreamLinks.keyForUrl(currentAddonName, it)
+            }
+            val keys = (com.nuvio.tv.core.player.PlaybackLinkCheck.lastArmedKeys() + listOfNotNull(playingUrlKey)).distinct()
+            if (keys.isNotEmpty()) {
+                com.nuvio.tv.data.local.BadStreamLinks.markKeys(keys)
+                _uiState.update { s ->
+                    s.copy(
+                        sourceAllStreams = s.sourceAllStreams.filterNot { com.nuvio.tv.data.local.BadStreamLinks.isBad(it) },
+                        sourceFilteredStreams = s.sourceFilteredStreams.filterNot { com.nuvio.tv.data.local.BadStreamLinks.isBad(it) }
+                    )
+                }
+            }
+        }
+        PlayerEvent.OnDeadLinkPlayNextBest -> playNextBestMatchAfterDeadLink()
+        PlayerEvent.OnDeadLinkKeepWatching -> dismissDeadLinkCard()
         is PlayerEvent.OnSourceAddonFilterSelected -> {
             filterSourceStreamsByAddon(event.addonName)
         }

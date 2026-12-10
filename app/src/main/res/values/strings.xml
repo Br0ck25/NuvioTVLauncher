@@ -990,6 +990,8 @@
 
     <string name="autoplay_preload_next_episode">Preload Next Episode Sources</string>
     <string name="autoplay_preload_next_episode_sub">Start searching for sources in the background before the next episode button appears.</string>
+    <string name="autoplay_search_before_play">Search Sources Before Play</string>
+    <string name="autoplay_search_before_play_sub">Start searching for sources when a title\'s page opens, so they are ready when you press Play. Turn this off if an addon adds or grabs content when it is searched.</string>
 
     <string name="autoplay_reuse_last_link">Reuse Last Link</string>
     <string name="autoplay_reuse_last_link_sub">Auto-play your last working stream for this same movie/episode when cache is still valid</string>
@@ -3445,4 +3447,13 @@
     <string name="sub_libass_mode">Libass Render Mode</string>
     <string name="debrid_dialog_title">Torbox API Key</string>
     <string name="debrid_stream_min_quality_title">Minimum Quality</string>
+    <!-- Dead links (Best quality auto-play skips links marked here) -->
+    <string name="player_mark_link_not_working">Mark as Dead Link</string>
+    <string name="player_mark_dead_title">Mark as a Dead Link?</string>
+    <string name="player_mark_dead_message">This link will be marked as dead on this TV. It leaves the source list, and Best quality auto-play skips it from now on. This can\'t be undone on this TV.</string>
+    <string name="player_mark_dead_confirm">Mark as Dead</string>
+    <string name="dead_link_title">This Link Isn\'t Working</string>
+    <string name="dead_link_body">It stopped after a few minutes, so it looks like a placeholder. It won\'t be picked again.</string>
+    <string name="dead_link_play_next_best">Play Next Best Match</string>
+    <string name="dead_link_keep_watching">Keep Watching</string>
 </resources>

@@ -405,6 +405,7 @@ data class PlayerSettings(
     val streamAutoPlayReuseBingeGroup: Boolean = false,
     val streamAutoPlayTimeoutSeconds: Int = 10,
     val preloadNextEpisodeSources: Boolean = false,
+    val searchSourcesBeforePlay: Boolean = true,
     val stillWatchingEnabled: Boolean = false,
     val stillWatchingEpisodeThreshold: Int = DEFAULT_STILL_WATCHING_EPISODE_THRESHOLD,
     val nextEpisodeThresholdMode: NextEpisodeThresholdMode = NextEpisodeThresholdMode.PERCENTAGE,
@@ -764,6 +765,7 @@ class PlayerSettingsDataStore @Inject constructor(
     private val streamAutoPlayReuseBingeGroupKey = booleanPreferencesKey("stream_auto_play_reuse_binge_group")
     private val streamAutoPlayTimeoutSecondsKey = intPreferencesKey("stream_auto_play_timeout_seconds")
     private val preloadNextEpisodeSourcesKey = booleanPreferencesKey("preload_next_episode_sources")
+    private val searchSourcesBeforePlayKey = booleanPreferencesKey("search_sources_before_play")
     private val stillWatchingEnabledKey = booleanPreferencesKey("still_watching_enabled")
     private val stillWatchingEpisodeThresholdKey = intPreferencesKey("still_watching_episode_threshold")
     private val nextEpisodeThresholdModeKey = stringPreferencesKey("next_episode_threshold_mode")
@@ -1215,6 +1217,7 @@ class PlayerSettingsDataStore @Inject constructor(
                     prefs[streamAutoPlayTimeoutSecondsKey]
                 ),
                 preloadNextEpisodeSources = prefs[preloadNextEpisodeSourcesKey] ?: false,
+                searchSourcesBeforePlay = prefs[searchSourcesBeforePlayKey] ?: true,
                 stillWatchingEnabled = prefs[stillWatchingEnabledKey] ?: false,
                 stillWatchingEpisodeThreshold = prefs[stillWatchingEpisodeThresholdKey]
                     ?.coerceIn(
@@ -1694,6 +1697,10 @@ class PlayerSettingsDataStore @Inject constructor(
         store().edit { prefs ->
             prefs[preloadNextEpisodeSourcesKey] = enabled
         }
+    }
+
+    suspend fun setSearchSourcesBeforePlay(enabled: Boolean) {
+        store().edit { prefs -> prefs[searchSourcesBeforePlayKey] = enabled }
     }
 
     suspend fun setStillWatchingEnabled(enabled: Boolean) {

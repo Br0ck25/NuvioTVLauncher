@@ -118,16 +118,19 @@ object LiveTvHomeReveal {
     /** The one-pixel reveal spot above the top row, while it is on screen. */
     @Volatile internal var catcher: androidx.compose.ui.focus.FocusRequester? = null
 
+    /** Asks the row to open (if it isn't) and take the highlight on its first channel. */
+    internal val revealRequests = kotlinx.coroutines.flow.MutableStateFlow(0)
+
     /**
-     * Opens the tucked-away row by giving its reveal spot the highlight directly. A plain "move Up" from
-     * the top row could land on the launcher's top-right buttons instead whenever the spot was out of reach (just
-     * after the row was put back on screen), which skipped the Live TV row. True when the row was opened.
+     * Up from the top row: opens the row and moves the highlight onto it. It doesn't go through the reveal spot,
+     * because a "move Up" (or a focus request on the spot) can't reach it when the page has scrolled it out of
+     * view, and Up then skipped the row for the top-right buttons. True when the row takes the press.
      */
     fun revealFromBelow(): Boolean {
-        if (open.value || !available.value) return false
-        val spot = catcher ?: return false
-        // The spot opens the row as soon as it has the highlight (its onFocusChanged).
-        return runCatching { spot.requestFocus() }.isSuccess
+        if (!available.value || LiveTvHomeFocus.rowHasFocus) return false
+        open.value = true
+        revealRequests.value++
+        return true
     }
     /** Nuvio's update banner is showing above the page (set by MainActivity). */
     val updateBannerShown = kotlinx.coroutines.flow.MutableStateFlow(false)
@@ -306,8 +309,11 @@ private fun LiveTvHomeRowContent(
             }
             .focusable()
     )
-    androidx.compose.runtime.LaunchedEffect(open, catcherFocused) {
-        if (!open || !catcherFocused) return@LaunchedEffect
+    val revealRequest by LiveTvHomeReveal.revealRequests.collectAsStateWithLifecycle()
+    var revealHandled by remember { mutableStateOf(LiveTvHomeReveal.revealRequests.value) }
+    androidx.compose.runtime.LaunchedEffect(open, catcherFocused, revealRequest) {
+        if (!open || (!catcherFocused && revealRequest == revealHandled)) return@LaunchedEffect
+        revealHandled = revealRequest
         kotlinx.coroutines.delay(OPEN_MS.toLong())
         runCatching { listState.scrollToItem(0) }
         runCatching { firstCard.requestFocus() }

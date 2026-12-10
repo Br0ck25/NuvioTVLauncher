@@ -613,6 +613,7 @@ internal fun PlayerRuntimeController.initializePlayer(
                     .setInitialBitrateEstimate(ADAPTIVE_INITIAL_BITRATE_ESTIMATE_BPS)
                     .build()
             }
+            throughputMeter = rawBandwidthMeter
             val bandwidthMeter = SafeBandwidthMeter(rawBandwidthMeter, isHls)
 
             val resolvedStreamMime = currentStreamMimeType ?: PlayerMediaSourceFactory.inferMimeType(

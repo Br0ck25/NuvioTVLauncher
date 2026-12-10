@@ -393,6 +393,8 @@ fun AdvancedSettingsContent(
                     }
                 }
                 downloadMbps = if (elapsed > 0) (totalBytes * 8.0) / (elapsed * 1000.0) else 0.0
+                // Best quality's line speed for sources not played yet (StreamThroughputStore, DeviceMatchScore).
+                downloadMbps?.takeIf { it > 0.0 }?.let { com.nuvio.tv.core.player.StreamThroughputStore.saveBaseline(it) }
                 testState = NetworkTestState.Done
 
             } catch (e: Exception) {

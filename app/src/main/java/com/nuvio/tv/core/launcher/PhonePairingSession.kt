@@ -95,8 +95,13 @@ internal class PhonePairingSession(
             val result = guarded {
                 setup.setUp(watcher.pairingPort, pairingCode, null) { step -> mutableState.value = State.Working(step) }
             }
+            // After Home and notifications: what the TV plays and the line speed, about 10 seconds, never failing the setup.
+            val checks = if (result.isSuccess) {
+                mutableState.value = State.Working(SetupStep.CHECKS)
+                PhoneSetupChecks.afterSetup(appContext)
+            } else ""
             mutableState.value = result.fold(
-                onSuccess = { State.Done(completionMessage()) },
+                onSuccess = { State.Done(listOf(completionMessage(), checks).filter { it.isNotEmpty() }.joinToString("\n\n")) },
                 onFailure = { if (it is PairingCodeNeededException) State.NeedsCode else State.Failed(friendlyError(it)) }
             )
         }

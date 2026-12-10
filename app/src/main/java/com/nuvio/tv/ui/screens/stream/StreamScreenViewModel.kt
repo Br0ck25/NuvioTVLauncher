@@ -1533,7 +1533,8 @@ class StreamScreenViewModel @Inject constructor(
      * out for every link; while that order is being worked out (off the main thread), links keep their source order.
      */
     private fun viewOf(all: List<Stream>, addonName: String?): List<Stream> {
-        val chosen = if (addonName == null) all else all.filter { it.addonName == addonName }
+        val chosen = (if (addonName == null) all else all.filter { it.addonName == addonName })
+            .filterNot { com.nuvio.tv.data.local.BadStreamLinks.isBad(it) }
         if (!listSortBestFirst || all.isEmpty()) return groupStreamsByProvider(chosen)
         val order = listOrder
         if (order == null || !order.covers(all)) scheduleListOrder(all)
@@ -1551,8 +1552,8 @@ class StreamScreenViewModel @Inject constructor(
                 updateUiStateIfChanged { state ->
                     if (!order.covers(state.allStreams)) return@updateUiStateIfChanged state
                     val full = order.apply(
-                        state.selectedAddonFilter?.let { name -> state.allStreams.filter { it.addonName == name } }
-                            ?: state.allStreams
+                        (state.selectedAddonFilter?.let { name -> state.allStreams.filter { it.addonName == name } }
+                            ?: state.allStreams).filterNot { com.nuvio.tv.data.local.BadStreamLinks.isBad(it) }
                     )
                     streamFilterFullList = full
                     val pageEnd = state.filteredStreams.size
@@ -1591,6 +1592,10 @@ class StreamScreenViewModel @Inject constructor(
         usenetPlayerLaunchJob?.cancel()
         usenetPlayerLaunchJob = null
         abandonPendingUsenetPlayback()
+        com.nuvio.tv.core.player.PlaybackLinkCheck.armKeys(
+            com.nuvio.tv.data.local.BadStreamLinks.identityKeys(stream),
+            runtime
+        )
         // The question is part of choosing a source, not of resolving it. Ask for every source
         // that will play in Nuvio, before the resolver can put a loading overlay on screen.
         if (!stream.isExternal()) {
