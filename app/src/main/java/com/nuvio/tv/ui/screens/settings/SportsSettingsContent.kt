@@ -209,7 +209,7 @@ fun SportsSettingsContent(
                         { update { it.copy(pinnedScores = !it.pinnedScores) } }
                     )
                     SettingsToggleRow(
-                        "Goal Pop-ups While Watching",
+                        "Score Pop-ups While Watching",
                         "When the game you're watching full screen scores, a card shows the new score and where the team now sits in the live table. OK on it opens the game panel",
                         s.goalPopups,
                         { update { it.copy(goalPopups = !it.goalPopups) } }
