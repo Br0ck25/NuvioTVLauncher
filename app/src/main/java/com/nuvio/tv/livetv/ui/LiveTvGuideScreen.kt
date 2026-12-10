@@ -444,6 +444,8 @@ private fun LiveTvGuideScreenBody(
     // Right steps into its shows, Left opens the groups).
     var nameFocus by remember { mutableStateOf(false) }
     var focusGroupsOnOpen by remember { mutableStateOf(false) }
+    /** Hold Left for Groups: the held Left that opened the groups is ignored until it's let go. */
+    var swallowHeldLeft by remember { mutableStateOf(false) }
     // Manage visibility (TiviMate style): every channel in the group, hidden ones included.
     var visibilityMode by remember { mutableStateOf(false) }
     // Reorder channels: on while reordering (several channels can be moved one after another);
@@ -749,6 +751,16 @@ private fun LiveTvGuideScreenBody(
             }
         }
     }
+    /**
+     * Where Live TV lands when it opens, and when you come back to it: the group list, or with
+     * Hold Left for Groups on, the guide itself (the group list then opens only on a held Left).
+     */
+    fun focusGuideOrGroups() {
+        if (!settings.groupsOnHoldLeft) { focusGroups(); return }
+        groupsOpen = false
+        nameFocus = settings.browseByChannelName
+        scope.launch { delay(60); runCatching { gridFocus.requestFocus() } }
+    }
 
     // The group tiles line up with the channel rows because both lists only ever move a whole
     // row at a time (the group list does it in `stepGroup`, like the channel list's `moveRow`).
@@ -838,7 +850,7 @@ private fun LiveTvGuideScreenBody(
     LaunchedEffect(focusGroupsOnOpen) {
         if (focusGroupsOnOpen) {
             focusGroupsOnOpen = false
-            focusGroups()
+            focusGuideOrGroups()
         }
     }
 
@@ -911,7 +923,7 @@ private fun LiveTvGuideScreenBody(
         if (sidebarExpanded) sidebarWasOpen = true
         else if (sidebarWasOpen) {
             sidebarWasOpen = false
-            if (!fullscreen) focusGroups()
+            if (!fullscreen) focusGuideOrGroups()
         }
     }
     BackHandler(enabled = !sidebarExpanded) {
@@ -933,7 +945,7 @@ private fun LiveTvGuideScreenBody(
                 scope.launch { delay(60); runCatching { gridFocus.requestFocus() } }
             }
             // Back from the channels: the group list, with the group you're in highlighted.
-            !groupsOpen -> focusGroups()
+            !groupsOpen && !settings.groupsOnHoldLeft -> focusGroups()
             else -> openSidebar()
         }
     }
@@ -1138,10 +1150,19 @@ private fun LiveTvGuideScreenBody(
      * catch-up channel goes back into earlier shows; once you're there, each Left steps back.
      */
     fun moveLeft(held: Boolean = false) {
+        // Hold Left for Groups: a tap leaves for the menu, a hold opens the groups (once).
+        fun leaveLeft() {
+            when {
+                !settings.groupsOnHoldLeft -> if (settings.browseByChannelName) nameFocus = true else focusGroups()
+                held -> if (!groupsOpen) { swallowHeldLeft = true; focusGroups() }
+                settings.browseByChannelName && !nameFocus -> nameFocus = true
+                else -> openSidebar()
+            }
+        }
         val ch = focusedChannel ?: run {
             // An empty group (Favorites with nothing in it, a search with no results): the
             // screen says "Press left to pick another group", so Left has to open the groups.
-            if (!held) { if (settings.browseByChannelName) nameFocus = true else focusGroups() }
+            if (!held || settings.groupsOnHoldLeft) leaveLeft()
             return
         }
         val from = if (column == GuideColumn.CHANNEL) now else cursorMs
@@ -1150,17 +1171,17 @@ private fun LiveTvGuideScreenBody(
         val earliest = if (ch.catchup != null) {
             floorSlot(now - (ch.catchup.days.coerceAtMost(14) * 24L * 60 * 60 * 1000).coerceAtMost(settings.epgPastHours * 60L * 60 * 1000))
         } else floorSlot(now)
-        if (atNow && !held) {
+        if (atNow && (!held || settings.groupsOnHoldLeft)) {
             resetToNow()
-            if (settings.browseByChannelName) nameFocus = true else focusGroups()
+            leaveLeft()
             return
         }
         // At the oldest show (or no catch-up on this channel): a tap opens the groups; holding
         // just stays put.
         if (block.startMs <= earliest || (ch.catchup == null && block.startMs <= now)) {
-            if (!held) {
+            if (!held || settings.groupsOnHoldLeft) {
                 resetToNow()
-                if (settings.browseByChannelName) nameFocus = true else focusGroups()
+                leaveLeft()
             }
             return
         }
@@ -1241,6 +1262,11 @@ private fun LiveTvGuideScreenBody(
                 lastKeyAt = System.currentTimeMillis()
                 // Full screen handles its own keys.
                 if (fullscreen) return@onPreviewKeyEvent false
+                // The rest of a held Left that opened the groups: let go first, or it would carry on into the menu.
+                if (swallowHeldLeft && e.key == Key.DirectionLeft) {
+                    if (e.type == KeyEventType.KeyUp) swallowHeldLeft = false
+                    return@onPreviewKeyEvent true
+                }
                 val playingNow = playback.channelKey != null
                 // Play/Pause on the remote: straight to full screen on what's playing. Works on
                 // every remote, including ones that can't report a held Back button.
@@ -1751,6 +1777,19 @@ private fun LiveTvGuideScreenBody(
                                 // Left, TiviMate style: a tap on what's on now opens the groups; holding
                                 // Left goes back into earlier shows (catch-up). The tap is acted on
                                 // when the button is let go, so a hold never opens the groups first.
+                                // Hold Left for Groups: from the channel name too, a tap is the menu (on letting go) and a hold the groups.
+                                if (nameFocus && event.key == Key.DirectionLeft && settings.groupsOnHoldLeft) {
+                                    val heldName = event.nativeKeyEvent.repeatCount >= 1 || event.nativeKeyEvent.isLongPress
+                                    when {
+                                        event.type == KeyEventType.KeyDown && !heldName -> leftTapPending = true
+                                        event.type == KeyEventType.KeyDown -> {
+                                            leftTapPending = false
+                                            if (!groupsOpen) { swallowHeldLeft = true; focusGroups() }
+                                        }
+                                        event.type == KeyEventType.KeyUp && leftTapPending -> { leftTapPending = false; openSidebar() }
+                                    }
+                                    return@onPreviewKeyEvent true
+                                }
                                 if (nameFocus && (event.key == Key.DirectionLeft || event.key == Key.DirectionRight)) {
                                     if (event.type == KeyEventType.KeyDown && event.nativeKeyEvent.repeatCount == 0) {
                                         if (event.key == Key.DirectionLeft) focusGroups()
@@ -2866,7 +2905,7 @@ private fun LiveTvGuideScreenBody(
                     else stopIfNoPreview()
                     fullscreenShown = false; exitFullscreenTick++
                 },
-                onBackToGroups = { com.nuvio.tv.livetv.record.RecordingLaunch.clearReturn(); com.nuvio.tv.livetv.sports.SportsLaunch.clearReturn(); fullscreenComing = false; stopIfNoPreview(); fullscreenShown = false; savedSpot = null; exitFullscreenTick++; focusGroups() },
+                onBackToGroups = { com.nuvio.tv.livetv.record.RecordingLaunch.clearReturn(); com.nuvio.tv.livetv.sports.SportsLaunch.clearReturn(); fullscreenComing = false; stopIfNoPreview(); fullscreenShown = false; savedSpot = null; exitFullscreenTick++; focusGuideOrGroups() },
                 embedded = true,
                 onOpenSettings = onOpenSettings,
                 onOpenSportsMultiview = { panes -> onOpenSportsMultiview(panes, playback.channelKey) },

@@ -85,6 +85,7 @@ internal fun settingsSearchCatalogue(
         row(R.string.iptv_settings_show_all_channels, R.string.iptv_settings_the_group_with_every_channel_in_it)
         row(R.string.iptv_settings_group_by_playlist, R.string.iptv_settings_with_more_than_one_playlist_each_playlist_s)
         row(R.string.iptv_settings_show_channel_counts, R.string.iptv_settings_the_number_of_channels_next_to_each_group)
+        row(R.string.iptv_settings_groups_on_hold_left, R.string.iptv_settings_groups_on_hold_left_hint)
         row(R.string.iptv_settings_group_order, R.string.iptv_settings_how_the_group_list_is_sorted_your_order)
         row(R.string.iptv_group_duplicate_channels, R.string.iptv_group_duplicate_channels_hint)
         row(R.string.iptv_settings_channel_order, R.string.iptv_settings_how_channels_are_sorted_in_every_group_favorites)

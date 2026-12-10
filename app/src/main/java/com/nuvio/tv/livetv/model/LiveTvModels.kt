@@ -579,6 +579,8 @@ data class LiveTvSettings(
     val resumeLastInPreview: Boolean = true,
     /** Show how many channels each group has in the guide's group list. */
     val showGroupCounts: Boolean = true,
+    /** Left from the guide goes straight to Nuvio's menu; holding Left opens the group list. */
+    val groupsOnHoldLeft: Boolean = false,
     /** Smaller info panel and preview at the top of the guide, so more channels fit. */
     val smallHeader: Boolean = false,
     /** Full-screen picture size, using Nuvio's own modes (Fit, Crop, Stretch, Cinema Zoom, …). */
