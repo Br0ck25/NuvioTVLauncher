@@ -245,6 +245,8 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
             }
         )
 
+        LauncherClockWeatherSettings()
+
         SettingsSectionLabel(stringResource(R.string.launcher_settings_section_now_playing))
         PageToggle(
             label = stringResource(R.string.launcher_settings_now_playing_card),
@@ -449,7 +451,7 @@ private fun AppsRowSize.label(): String = stringResource(
 // Rows in Nuvio's own settings style, keeping this page's simple call sites.
 
 @Composable
-private fun PageRow(
+internal fun PageRow(
     label: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -479,7 +481,7 @@ private fun PageToggle(
 
 /** A setting with a few choices: OK or Right steps forward, Left steps back. */
 @Composable
-private fun <T> PageChoice(
+internal fun <T> PageChoice(
     label: String,
     options: List<T>,
     selected: T,

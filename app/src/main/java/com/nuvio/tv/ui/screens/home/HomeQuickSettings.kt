@@ -26,6 +26,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Accessibility
 import androidx.compose.material.icons.filled.Apps
+import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.Bluetooth
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Settings
@@ -78,6 +79,7 @@ internal fun HomeQuickSettingsPanel(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
+    val ambient = com.nuvio.tv.ui.screens.ambient.LocalAmbientIdleController.current
     // Android TV has no public page for some of these (Bluetooth, Screensaver), and where two apps answer one
     // (Sound, Display) a chooser would pop up: try the TV Settings app first, then any app, then the main Settings
     // page, so a tile always leads somewhere.
@@ -108,6 +110,7 @@ internal fun HomeQuickSettingsPanel(
     val timeText = remember(now) { formatQuickSettingsTime(context, now) }
     val dateText = remember(now) { SimpleDateFormat("EEE, MMM d", Locale.getDefault()).format(Date(now)) }
     val audioOutput = remember(now) { activeAudioOutputName(context) }
+    val googleHomePanel = remember { googleHomePanelIntent(context) }
 
     Column(modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -137,13 +140,28 @@ internal fun HomeQuickSettingsPanel(
             QuickTile(Icons.Default.VideoLibrary, stringResource(R.string.quick_settings_library), null) {
                 onDismiss(); onOpenLibrary()
             },
-            QuickTile(Icons.Default.Wallpaper, stringResource(R.string.quick_settings_screensaver), null) { openSystem(Settings.ACTION_DREAM_SETTINGS) },
+            // Starts Nuvio's own screensaver (the artwork one); with it switched off, opens its settings instead.
+            QuickTile(Icons.Default.Wallpaper, stringResource(R.string.quick_settings_screensaver), null) {
+                val saver = ambient
+                onDismiss()
+                if (saver != null && saver.enabled) saver.show() else {
+                    com.nuvio.tv.launcher.SettingsCategoryLaunch.pending.value = com.nuvio.tv.ui.screens.settings.SettingsCategory.APPEARANCE
+                    onOpenNuvioSettings()
+                }
+            },
             QuickTile(Icons.Default.SettingsEthernet, stringResource(R.string.quick_settings_network), null) { openSystem(Settings.ACTION_WIFI_SETTINGS) },
             QuickTile(Icons.Default.Bluetooth, stringResource(R.string.quick_settings_bluetooth), null) { openSystem(Settings.ACTION_BLUETOOTH_SETTINGS) },
             QuickTile(Icons.Default.Tv, stringResource(R.string.quick_settings_display), null) { openSystem(Settings.ACTION_DISPLAY_SETTINGS) },
             QuickTile(Icons.Default.VolumeUp, stringResource(R.string.quick_settings_audio_output), audioOutput) { openSystem(Settings.ACTION_SOUND_SETTINGS) },
             QuickTile(Icons.Default.Accessibility, stringResource(R.string.quick_settings_accessibility), null) { openSystem(Settings.ACTION_ACCESSIBILITY_SETTINGS) },
-        )
+            // Google TV's own Google Home panel (smart home devices), where the TV has one; as Projectivy does.
+            googleHomePanel?.let { panel ->
+                QuickTile(Icons.Default.Lightbulb, stringResource(R.string.quick_settings_google_home), null) {
+                    runCatching { context.startActivity(panel) }
+                    onDismiss()
+                }
+            },
+        ).filterNotNull()
         tiles.chunked(2).forEachIndexed { rowIndex, pair ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 pair.forEachIndexed { colIndex, tile ->
@@ -209,9 +227,16 @@ private fun QuickSettingsAllButton(onClick: () -> Unit) {
 }
 
 private fun formatQuickSettingsTime(context: Context, millis: Long): String {
-    val pattern = if (android.text.format.DateFormat.is24HourFormat(context)) "HH:mm" else "h:mm a"
+    val pattern = if (LauncherClockFormat.is24(context)) "HH:mm" else "h:mm a"
     return SimpleDateFormat(pattern, Locale.getDefault()).format(Date(millis))
 }
+
+/** Google TV's Google Home panel, or null where the TV doesn't have it. */
+private fun googleHomePanelIntent(context: Context): Intent? = runCatching {
+    Intent().setClassName("com.google.android.apps.tv.dreamx", "com.google.android.libraries.tv.smarthome.core.SmartHomeMainActivity")
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        .takeIf { context.packageManager.resolveActivity(it, 0) != null }
+}.getOrNull()
 
 /** What the sound is going to now ("HDMI", a Bluetooth speaker's name…), or null for the TV's own speakers. */
 internal fun activeAudioOutputName(context: Context): String? = runCatching {

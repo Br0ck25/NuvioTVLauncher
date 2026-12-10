@@ -8,6 +8,8 @@
         <intent>
             <action android:name="android.speech.RecognitionService" />
         </intent>
+        <!-- Google TV's Google Home panel, for the gear panel's Google Home tile. -->
+        <package android:name="com.google.android.apps.tv.dreamx" />
     </queries>
 
     <uses-permission android:name="android.permission.INTERNET" />

@@ -69,8 +69,12 @@ internal object HomeWeather {
                     country = loc.optString("country_code")
                     prefs.edit().putString("lat", lat.toString()).putString("lon", lon.toString()).putString("country", country).apply()
                 }
-                // Where the TV actually is decides °C/°F: TVs are often left on English (US) everywhere.
-                val unit = if ((country ?: "").ifBlank { Locale.getDefault().country }.uppercase() in FAHRENHEIT_COUNTRIES) "fahrenheit" else "celsius"
+                // Where the TV actually is decides °C/°F (TVs are often left on English (US) everywhere), unless set.
+                val unit = when (prefs.getString(KEY_UNITS, null)) {
+                    "c" -> "celsius"
+                    "f" -> "fahrenheit"
+                    else -> if ((country ?: "").ifBlank { Locale.getDefault().country }.uppercase() in FAHRENHEIT_COUNTRIES) "fahrenheit" else "celsius"
+                }
                 val current = JSONObject(
                     get("https://api.open-meteo.com/v1/forecast?latitude=$lat&longitude=$lon&current=temperature_2m,weather_code,is_day&temperature_unit=$unit")
                 ).getJSONObject("current")
@@ -88,6 +92,47 @@ internal object HomeWeather {
                 fetchedAt = System.currentTimeMillis()
             }
         }
+    }
+
+    private const val KEY_UNITS = "units"
+    private const val KEY_CITY = "city"
+
+    private fun prefs(context: Context) = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+
+    /** "auto", "c" or "f" (Settings → Launcher → Weather Units). */
+    fun units(context: Context): String = prefs(context).getString(KEY_UNITS, null) ?: "auto"
+
+    fun setUnits(context: Context, units: String) {
+        prefs(context).edit().putString(KEY_UNITS, units).apply()
+        fetchedAt = 0L
+    }
+
+    /** The city typed in Settings, or null when the location is found automatically. */
+    fun city(context: Context): String? = prefs(context).getString(KEY_CITY, null)
+
+    /**
+     * Sets the weather to [name] (looked up with Open-Meteo's free place search), or, with a blank [name], goes back to
+     * finding the TV's location from its internet connection (looked up afresh). False when no such place is found.
+     */
+    suspend fun setCity(context: Context, name: String): Boolean = withContext(Dispatchers.IO) {
+        val p = prefs(context)
+        if (name.isBlank()) {
+            p.edit().remove("lat").remove("lon").remove("country").remove(KEY_CITY).apply()
+        } else {
+            val place = runCatching {
+                JSONObject(get("https://geocoding-api.open-meteo.com/v1/search?count=1&name=" + java.net.URLEncoder.encode(name.trim(), "UTF-8")))
+                    .optJSONArray("results")?.optJSONObject(0)
+            }.getOrNull() ?: return@withContext false
+            p.edit()
+                .putString("lat", place.getDouble("latitude").toString())
+                .putString("lon", place.getDouble("longitude").toString())
+                .putString("country", place.optString("country_code"))
+                .putString(KEY_CITY, place.optString("name", name.trim()))
+                .apply()
+        }
+        fetchedAt = 0L
+        refresh(context)
+        true
     }
 
     private fun get(url: String): String {

@@ -42,6 +42,7 @@ import androidx.compose.runtime.Composable
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -347,7 +348,8 @@ internal fun ClockWithWeather(modifier: Modifier = Modifier) {
 @Composable
 private fun HomeTopBarClock() {
     val context = LocalContext.current
-    val time by produceState(initialValue = formatClock(context)) {
+    val clockMode by LauncherClockFormat.mode.collectAsState()
+    val time by produceState(initialValue = formatClock(context), clockMode) {
         while (true) {
             value = formatClock(context)
             val now = System.currentTimeMillis()
@@ -414,10 +416,33 @@ internal fun topBarTextStyle() = MaterialTheme.typography.titleMedium.copy(
     )
 )
 
+/** 12 or 24-hour for the launcher's clocks (Home, the gear panel, the screensaver): the TV's setting unless changed. */
+internal object LauncherClockFormat {
+    enum class Mode { AUTO, H12, H24 }
+    private const val PREFS = "launcher_clock"
+    private val _mode = kotlinx.coroutines.flow.MutableStateFlow<Mode?>(null)
+    val mode: kotlinx.coroutines.flow.StateFlow<Mode?> = _mode
+
+    fun get(context: Context): Mode = _mode.value ?: runCatching {
+        Mode.valueOf(context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("mode", null) ?: "AUTO")
+    }.getOrDefault(Mode.AUTO).also { _mode.value = it }
+
+    fun set(context: Context, mode: Mode) {
+        context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("mode", mode.name).apply()
+        _mode.value = mode
+    }
+
+    fun is24(context: Context): Boolean = when (get(context)) {
+        Mode.AUTO -> DateFormat.is24HourFormat(context)
+        Mode.H12 -> false
+        Mode.H24 -> true
+    }
+}
+
 private fun formatClock(context: Context): String {
     val pattern = DateFormat.getBestDateTimePattern(
         Locale.getDefault(),
-        if (DateFormat.is24HourFormat(context)) "Hm" else "hmm"
+        if (LauncherClockFormat.is24(context)) "Hm" else "hmm"
     )
     return SimpleDateFormat(pattern, Locale.getDefault()).format(Date())
 }

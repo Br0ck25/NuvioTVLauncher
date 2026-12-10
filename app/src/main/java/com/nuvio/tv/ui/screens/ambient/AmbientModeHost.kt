@@ -44,6 +44,7 @@ fun AmbientModeHost(
         !(musicActive && !settings.showDuringMusic) &&
         lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
     val timeoutMs = settings.timeoutMinutes * 60_000L
+    androidx.compose.runtime.SideEffect { controller.enabled = settings.enabled }
 
     LaunchedEffect(active, timeoutMs) {
         if (!active) {
