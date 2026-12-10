@@ -262,6 +262,9 @@ fun SettingsScreen(
                 ?: visibleSections.firstOrNull { it.category != SettingsCategory.SEARCH }?.category ?: SettingsCategory.APPEARANCE
         )
     }
+    // Settings kept from an earlier visit (the section last open) would win over the requested one for the first
+    // frames: put the requested one in before anything is drawn.
+    remember(launchCategory) { if (launchCategory != null) selectedCategory = launchCategory }
     var mobileDetailOpen by rememberSaveable { mutableStateOf(false) } // Phone shows a list first
     val railFocusRequesters = remember(visibleSections) {
         visibleSections.associate { it.category to FocusRequester() }
@@ -351,6 +354,10 @@ fun SettingsScreen(
         initialFirstVisibleItemIndex = launchCategory?.let { c -> (visibleSections.indexOfFirst { it.category == c } - 3).coerceAtLeast(0) } ?: 0
     )
     val railScope = rememberCoroutineScope()
+    // Same for the side list's kept scroll position.
+    remember(launchCategory) {
+        launchCategory?.let { c -> railListState.requestScrollToItem((visibleSections.indexOfFirst { it.category == c } - 3).coerceAtLeast(0)) }
+    }
 
     // The rail is a lazy list, so an item that has scrolled out of view has no attached requester
     // and cannot take focus. Bring it back into view first, then ask, retrying while it composes.
