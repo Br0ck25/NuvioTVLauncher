@@ -61,6 +61,7 @@ internal fun YouTubeSettingsContent(
     var autoplay by remember { mutableStateOf(YouTubeSettings.autoplayNext(context)) }
     var autoSubtitles by remember { mutableStateOf(YouTubeSettings.autoSubtitles(context)) }
     var videoPreviews by remember { mutableStateOf(YouTubeSettings.videoPreviews(context)) }
+    var previewSound by remember { mutableStateOf(YouTubeSettings.previewSound(context)) }
     var sponsorAsk by remember { mutableStateOf(YouTubeSettings.sponsorAsk(context)) }
     var sponsorNotice by remember { mutableStateOf(YouTubeSettings.sponsorNotice(context)) }
     var deTitles by remember { mutableStateOf(YouTubeSettings.deArrowTitles(context)) }
@@ -165,7 +166,7 @@ internal fun YouTubeSettingsContent(
 
         SettingsGroupCard(title = stringResource(R.string.onetube_settings_playback)) {
             SettingsToggleRow(
-                title = "Thumbnail Previews with Sound",
+                title = "Thumbnail Previews",
                 subtitle = "Play a preview when you pause on a OneTube video",
                 checked = videoPreviews,
                 onToggle = {
@@ -173,6 +174,17 @@ internal fun YouTubeSettingsContent(
                     YouTubeSettings.setVideoPreviews(context, videoPreviews)
                 }
             )
+            if (videoPreviews) {
+                SettingsToggleRow(
+                    title = "Preview Sound",
+                    subtitle = "Off plays previews muted",
+                    checked = previewSound,
+                    onToggle = {
+                        previewSound = !previewSound
+                        YouTubeSettings.setPreviewSound(context, previewSound)
+                    }
+                )
+            }
             SettingsToggleRow(
                 title = "Automatically Select Subtitles",
                 subtitle = "Start OneTube videos with your preferred subtitles when available",

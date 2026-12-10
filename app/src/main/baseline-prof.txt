@@ -37805,3 +37805,9 @@ Lcom/nuvio/tv/ui/screens/settings/Sports*;
 HSPLcom/nuvio/tv/ui/screens/settings/Sports*;->**(**)**
 Lcom/nuvio/tv/core/player/**;
 HSPLcom/nuvio/tv/core/player/**;->**(**)**
+Lcom/nuvio/tv/launcher/**;
+HSPLcom/nuvio/tv/launcher/**;->**(**)**
+Lcom/nuvio/tv/ui/screens/home/**;
+HSPLcom/nuvio/tv/ui/screens/home/**;->**(**)**
+Lcom/nuvio/tv/youtube/**;
+HSPLcom/nuvio/tv/youtube/**;->**(**)**

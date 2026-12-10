@@ -118,6 +118,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.ui.components.NuvioDialog
 import java.util.Date
 import kotlin.math.abs
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import coil3.compose.AsyncImage
@@ -902,6 +903,26 @@ private fun Content(
               }.collect { (index, offset) -> onScrollPosition(index, offset) }
           }
           val feedRowKeys = remember(state.rows) { rowKeys(state.rows) }
+          // The next two rows' on-screen thumbnails, so moving down quickly finds them on the TV already.
+          val prefetchContext = LocalContext.current
+          val prefetchDensity = LocalDensity.current
+          val latestRows = rememberUpdatedState(state.rows)
+          LaunchedEffect(rowsState, rowCardWidth) {
+              val loader = coil3.SingletonImageLoader.get(prefetchContext)
+              val widthPx = with(prefetchDensity) { rowCardWidth.roundToPx() }.coerceAtLeast(1)
+              val perRow = (prefetchContext.resources.displayMetrics.widthPixels / widthPx + 1).coerceIn(1, 10)
+              snapshotFlow { rowsState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: -1 }
+                  .distinctUntilChanged()
+                  .collect { last ->
+                      if (last < 0) return@collect
+                      for (r in last + 1..last + 2) {
+                          latestRows.value.getOrNull(r)?.items?.take(perRow)?.forEach { v ->
+                              val url = v.thumbnail?.takeIf { it.isNotBlank() } ?: return@forEach
+                              loader.enqueue(coil3.request.ImageRequest.Builder(prefetchContext).data(url).size(widthPx, widthPx * 9 / 16).build())
+                          }
+                      }
+                  }
+          }
           LazyColumn(
               Modifier.fillMaxSize(),
               state = rowsState,

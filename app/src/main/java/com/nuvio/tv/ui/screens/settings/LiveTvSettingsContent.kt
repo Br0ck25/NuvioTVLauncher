@@ -699,12 +699,6 @@ internal fun LiveTvSettingsContent(
                     open = "groups" in open,
                     onToggle = { toggle("groups") }
                 ) {
-                    SettingsToggleRow(
-                        context.getString(R.string.iptv_settings_groups_on_hold_left),
-                        context.getString(R.string.iptv_settings_groups_on_hold_left_hint),
-                        s.groupsOnHoldLeft,
-                        { update { it.copy(groupsOnHoldLeft = !it.groupsOnHoldLeft) } }
-                    )
                     SubHeading(context.getString(R.string.iptv_settings_built_in_groups))
                     SettingsToggleRow(
                         context.getString(R.string.iptv_settings_show_favorites),
@@ -1163,6 +1157,12 @@ internal fun LiveTvSettingsContent(
                         context.getString(R.string.iptv_settings_picking_a_group_lands_on_the_channel_names),
                         s.browseByChannelName,
                         { update { it.copy(browseByChannelName = !it.browseByChannelName) } }
+                    )
+                    SettingsToggleRow(
+                        context.getString(R.string.iptv_settings_groups_on_hold_left),
+                        context.getString(R.string.iptv_settings_groups_on_hold_left_hint),
+                        s.groupsOnHoldLeft,
+                        { update { it.copy(groupsOnHoldLeft = !it.groupsOnHoldLeft) } }
                     )
                     SettingsToggleRow(
                         context.getString(R.string.iptv_settings_overlay_mode),

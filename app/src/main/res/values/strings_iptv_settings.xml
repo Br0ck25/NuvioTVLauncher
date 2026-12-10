@@ -144,7 +144,7 @@
     <string name="iptv_settings_groups">"Groups"</string>
     <string name="iptv_settings_the_group_list_on_the_left_of_the">"The group list on the left of the guide"</string>
     <string name="iptv_settings_groups_on_hold_left">"Hold Left for Groups"</string>
-    <string name="iptv_settings_groups_on_hold_left_hint">"Live TV opens on the guide, and Left goes straight to the menu. Hold Left on the guide to open the group list, with Favorites and Recently Watched."</string>
+    <string name="iptv_settings_groups_on_hold_left_hint">"Left from the guide goes straight to the side menu and Search. Hold Left to open the groups."</string>
     <string name="iptv_settings_built_in_groups">"Built-In Groups"</string>
     <string name="iptv_settings_show_favorites">"Show Favorites"</string>
     <string name="iptv_settings_the_group_of_channels_you_ve_marked_as">"The group of channels you\'ve marked as favorites"</string>
