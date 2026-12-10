@@ -38,6 +38,13 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 fun InstalledAppsHomeRow(
     startPadding: Dp,
     titleStyle: TextStyle? = null,
+    /**
+     * How much wider than the Apps Row Card Width number this layout draws a poster of the same-named poster Width
+     * setting, so Large apps are as wide as Large posters (each layout scales its posters differently).
+     */
+    widthScale: Float = 1f,
+    /** Width over height of this layout's posters (portrait mode), so banner tiles are as tall as the posters. Null: 16:9. */
+    tileAspect: Float? = null,
     viewModel: InstalledAppsViewModel = hiltViewModel()
 ) {
     // Folder pages and other screens reuse the home rows' layout; the Apps row is only for Home itself.
@@ -118,8 +125,9 @@ fun InstalledAppsHomeRow(
                         onLongClick = { actionsFor = app },
                         modifier = Modifier.focusRequester(requesters.getOrPut(app.packageName) { androidx.compose.ui.focus.FocusRequester() })
                             .reportAppsRowFocus(app) { viewModel.image(it) },
-                        width = com.nuvio.tv.core.apps.rememberAppsRowSize().widthDp.dp,
+                        width = com.nuvio.tv.core.apps.rememberAppsRowSize().widthDp.dp * widthScale,
                         showLabel = false,
+                        bannerAspect = tileAspect,
                         moving = move.carrying == app.packageName
                     )
                 }

@@ -459,6 +459,21 @@ fun SettingsScreen(
         }
     }
 
+    // A page that sent the user here for one section (OneTube's gear): open on it.
+    val requestedCategory by com.nuvio.tv.launcher.SettingsCategoryLaunch.pending.collectAsStateWithLifecycle()
+    LaunchedEffect(requestedCategory, visibleSections) {
+        val wanted = requestedCategory ?: return@LaunchedEffect
+        if (visibleSections.any { it.category == wanted }) {
+            searchJump = null
+            returnToSearch = false
+            allowDetailAutofocus = true
+            selectedCategory = wanted
+            pendingContentFocusCategory = wanted
+            pendingContentFocusRequestId += 1L
+        }
+        com.nuvio.tv.launcher.SettingsCategoryLaunch.pending.value = null
+    }
+
     // A VPN file opened from a file manager: show the VPN page, which imports it.
     val openedVpnFile by VpnOpenedFile.pending.collectAsStateWithLifecycle()
     LaunchedEffect(openedVpnFile) {

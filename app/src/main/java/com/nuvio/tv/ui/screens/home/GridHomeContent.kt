@@ -937,7 +937,13 @@ fun GridHomeContent(
 
                     is GridItem.InstalledAppsRow -> {
                         // The installed apps, placed like any other row.
-                        com.nuvio.tv.ui.components.InstalledAppsHomeRow(startPadding = 0.dp, titleStyle = MaterialTheme.typography.headlineMedium)
+                        com.nuvio.tv.ui.components.InstalledAppsHomeRow(
+                            startPadding = 0.dp,
+                            titleStyle = MaterialTheme.typography.headlineMedium,
+                            // The grid draws a portrait poster at the setting's width, a landscape one at the portrait height.
+                            widthScale = if (globalLandscape) posterCardStyle.height / posterCardStyle.width else 1f,
+                            tileAspect = if (globalLandscape) null else posterCardStyle.width / posterCardStyle.height
+                        )
                     }
                     // A Live TV or Sports row across the grid, sized like its posters.
                     is GridItem.LiveRow -> {

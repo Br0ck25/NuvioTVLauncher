@@ -2107,7 +2107,10 @@ private fun PlaybackNavHost(
         composable(Screen.YouTube.route) {
             // Browse and search, played in Nuvio's own player.
             com.nuvio.tv.youtube.YouTubeScreen(
-                onOpenSettings = { navController.navigate(Screen.Settings.route) { launchSingleTop = true } },
+                onOpenSettings = {
+                    com.nuvio.tv.launcher.SettingsCategoryLaunch.pending.value = com.nuvio.tv.ui.screens.settings.SettingsCategory.YOUTUBE
+                    navController.navigate(Screen.Settings.route) { launchSingleTop = true }
+                },
                 onPlay = { v -> navController.navigate(youtubePlayerRoute(v)) }
             )
         }

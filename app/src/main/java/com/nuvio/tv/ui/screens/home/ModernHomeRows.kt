@@ -974,7 +974,14 @@ internal fun ModernRowSection(
                     }
 
                     when (val payload = item.payload) {
-                        is ModernPayload.InstalledApp -> ModernAppsRowTile(appsRow, payload, isTargetItem, requester, onFocused, posterCardCornerRadius)
+                        is ModernPayload.InstalledApp -> {
+                            // Apps row Compact..Large = the poster card Width's Compact..Large: the same scale this layout
+                            // gives a catalog poster (portrait, or landscape when those are on).
+                            val appsRowWidth = com.nuvio.tv.core.apps.rememberAppsRowSize().widthDp.dp
+                            val tileWidth = appsRowWidth * (if (useLandscapePosters) 1.24f * 1.34f else 0.84f * 1.08f)
+                            ModernAppsRowTile(appsRow, payload, isTargetItem, requester, onFocused, posterCardCornerRadius, tileWidth,
+                                tileAspect = if (useLandscapePosters) null else portraitCatalogCardWidth / portraitCatalogCardHeight)
+                        }
                         is ModernPayload.ContinueWatching -> {
                             ModernContinueWatchingRowItem(
                                 payload = payload,

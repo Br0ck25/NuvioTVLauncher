@@ -154,6 +154,10 @@ internal fun LazyItemScope.ModernAppsRowTile(
     requester: FocusRequester,
     onFocused: () -> Unit,
     posterCardCornerRadius: Dp,
+    /** The tile's width: what the poster cards' width setting of the same name makes a poster (see ModernHomeRows). */
+    tileWidth: Dp,
+    /** Width over height of a poster in this layout (portrait posters), so banner tiles are as tall as the posters. */
+    tileAspect: Float? = null,
 ) {
     val appMove = apps.move
     // While an app is carried only that app takes the focus: the row's own focus index changes
@@ -177,7 +181,8 @@ internal fun LazyItemScope.ModernAppsRowTile(
                 .focusRequester(requester)
                 .onFocusChanged { if (it.isFocused) onFocused() }
                 .reportAppsRowFocus(payload.app) { appsVm.image(it) },
-            width = com.nuvio.tv.core.apps.rememberAppsRowSize().widthDp.dp,
+            width = tileWidth,
+            bannerAspect = tileAspect,
             showLabel = false,
             // The same corner as the poster cards in this row (the setting), so the tiles match.
             cornerRadius = posterCardCornerRadius,

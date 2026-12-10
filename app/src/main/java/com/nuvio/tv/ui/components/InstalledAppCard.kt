@@ -91,7 +91,9 @@ fun InstalledAppCard(
     focusedBorderWidth: Dp = PosterCardDefaults.Style.focusedBorderWidth,
     focusedScale: Float = PosterCardDefaults.Style.focusedScale,
     /** The Apps page and gear panel: their own tile shape (Settings → Launcher), not the Home row's. */
-    menu: Boolean = false
+    menu: Boolean = false,
+    /** Width over height for a banner tile, when the row should be as tall as the poster cards (null: 16:9). */
+    bannerAspect: Float? = null
 ) {
     val tileShape = com.nuvio.tv.core.apps.rememberAppTileShape(menu)
     val nameMode = com.nuvio.tv.core.apps.rememberAppNameMode()
@@ -128,7 +130,7 @@ fun InstalledAppCard(
                     when {
                         isPill -> 2.9f
                         tileShape.usesIcon -> 1f
-                        else -> 16f / 9f
+                        else -> bannerAspect ?: (16f / 9f)
                     }
                 ),
             shape = CardDefaults.shape(cardShape),

@@ -1039,7 +1039,13 @@ fun ClassicHomeContent(
 
                 is HomeRow.InstalledApps -> {
                     // The installed apps, placed like any other row.
-                    com.nuvio.tv.ui.components.InstalledAppsHomeRow(startPadding = NuvioTheme.spacing.xxxl, titleStyle = MaterialTheme.typography.headlineMedium)
+                    com.nuvio.tv.ui.components.InstalledAppsHomeRow(
+                        startPadding = NuvioTheme.spacing.xxxl,
+                        titleStyle = MaterialTheme.typography.headlineMedium,
+                        // The width a poster of this size setting is drawn at in this layout (landscape or portrait).
+                        widthScale = (if (globalLandscape) classicLandscapeCatalogWidth else classicCatalogPosterCardStyle.width) / posterCardStyle.width,
+                        tileAspect = if (globalLandscape) null else classicCatalogPosterCardStyle.width / classicCatalogPosterCardStyle.height
+                    )
                 }
 
                 is HomeRow.PlaceholderCatalog -> { }
