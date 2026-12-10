@@ -177,7 +177,7 @@ internal fun LazyItemScope.ModernAppsRowTile(
                 .focusRequester(requester)
                 .onFocusChanged { if (it.isFocused) onFocused() }
                 .reportAppsRowFocus(payload.app) { appsVm.image(it) },
-            width = 160.dp * com.nuvio.tv.core.apps.rememberAppsRowSize().scale,
+            width = com.nuvio.tv.core.apps.rememberAppsRowSize().widthDp.dp,
             showLabel = false,
             // The same corner as the poster cards in this row (the setting), so the tiles match.
             cornerRadius = posterCardCornerRadius,
