@@ -101,17 +101,7 @@ internal fun LocalAdbSetupDialog(
         session.phoneUrl?.let { url ->
             val qr = remember(url) { runCatching { com.nuvio.tv.core.qr.QrCodeGenerator.generate(url, 480, margin = 1) }.getOrNull() }
             Row(horizontalArrangement = Arrangement.spacedBy(24.dp), verticalAlignment = Alignment.CenterVertically) {
-                qr?.let {
-                    Image(
-                        bitmap = it.asImageBitmap(),
-                        contentDescription = stringResource(R.string.self_setup_scan_phone),
-                        modifier = Modifier
-                            .size(190.dp)
-                            .clip(RoundedCornerShape(16.dp))
-                            .background(Color.White)
-                            .padding(10.dp)
-                    )
-                }
+                // Steps first, then the code: read left to right.
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                     SetupTip(1, stringResource(R.string.self_setup_tip_scan))
                     SetupTip(2, stringResource(R.string.self_setup_tip_follow))
@@ -131,6 +121,17 @@ internal fun LocalAdbSetupDialog(
                             fontWeight = FontWeight.SemiBold
                         )
                     }
+                }
+                qr?.let {
+                    Image(
+                        bitmap = it.asImageBitmap(),
+                        contentDescription = stringResource(R.string.self_setup_scan_phone),
+                        modifier = Modifier
+                            .size(190.dp)
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(Color.White)
+                            .padding(10.dp)
+                    )
                 }
             }
         }
