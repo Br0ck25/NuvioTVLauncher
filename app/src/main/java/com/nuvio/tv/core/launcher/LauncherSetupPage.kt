@@ -144,9 +144,7 @@ pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-si
 <div id="signin" class="hide">
 <p class="small">Last step, optional</p><h1>Sign in to Nuvio</h1>
 <p>Brings your add-ons, library and watch progress to this TV. You can also do it later in the TV's Settings.</p>
-<div class="wait" id="signWait"><div class="spin"></div>Getting sign-in ready on the TV</div>
-<p class="warn hide" id="signNone">Sign-in isn't ready on the TV. You can sign in later from the TV's Settings.</p>
-<a class="primary hide" id="signBtn" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Sign in</a>
+<a class="primary" id="signBtn" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;opacity:.5;pointer-events:none">Sign in</a>
 <button class="tool" id="signSkip" style="text-align:center"><b>Skip for now</b></button>
 </div>
 
@@ -202,8 +200,9 @@ function afterDone(d){
  if(d.firstRun&&!signinDone){
   if(d.signedIn){signinDone=true}else{
    if(!signSince)signSince=Date.now();show('signin');var u=d.signInUrl;
-   el('signWait').classList.toggle('hide',!!u||Date.now()-signSince>25000);el('signNone').classList.toggle('hide',!!u||Date.now()-signSince<=25000);
-   el('signBtn').classList.toggle('hide',!u);if(u)el('signBtn').href=u;return}}
+   // The button stays where it is (greyed out until the sign-in link arrives), so nothing moves under your finger.
+   var b=el('signBtn');b.style.opacity=u?'1':'.5';b.style.pointerEvents=u?'auto':'none';if(u)b.href=u;
+   b.textContent=u?'Sign in':(Date.now()-signSince>25000?'Sign in later in the TV\'s Settings':'Sign in');return}}
  show('done');el('doneMsg').textContent=doneMsg}
 // The TV stopped answering while a tool ran: say so instead of "Working…" for good.
 function lost(){if(!toolRun)return false;toolRun=false;el(toolOut).textContent='Lost the connection to the TV. Make sure Nuvio is open on the TV, then try again.';return true}
