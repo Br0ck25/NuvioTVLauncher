@@ -359,18 +359,34 @@ internal fun ScreensaverClock(modifier: Modifier = Modifier) {
     val date = remember(time) { java.text.SimpleDateFormat("EEE d MMM", Locale.getDefault()).format(java.util.Date()) }
     val shadow = androidx.compose.ui.graphics.Shadow(Color.Black.copy(alpha = 0.5f), androidx.compose.ui.geometry.Offset(0f, 2f), 8f)
     val line = androidx.compose.ui.text.TextStyle(fontSize = 16.sp, shadow = shadow)
-    androidx.compose.foundation.layout.Column(modifier, horizontalAlignment = Alignment.End) {
-        // Home's clock face, so the AM/PM sits small and centred on the digits as it does there.
-        Text(
-            withSmallAmPm(time), color = Color.White, maxLines = 1,
-            style = androidx.compose.ui.text.TextStyle(fontFamily = ClockFamily, fontWeight = FontWeight.Light, fontSize = 44.sp, lineHeight = 44.sp, shadow = shadow)
-        )
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(date, color = Color.White.copy(alpha = 0.8f), style = line)
+    val dim = Color.White.copy(alpha = 0.8f)
+    // The AM/PM is its own smaller text, centred on the digits (as a span on the light face it went missing). The date
+    // and weather sit centred under the time, split by a faint line as in the gear panel.
+    val marker = remember(time) {
+        java.text.DateFormatSymbols.getInstance(Locale.getDefault()).amPmStrings.firstOrNull { it.isNotBlank() && time.contains(it) }
+    }
+    val digits = marker?.let { time.replace(it, "").trim() } ?: time
+    val markerFirst = marker != null && time.trimStart().startsWith(marker)
+    androidx.compose.foundation.layout.Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            val amPm: @Composable () -> Unit = {
+                if (marker != null) Text(marker, color = Color.White, maxLines = 1, style = androidx.compose.ui.text.TextStyle(fontSize = 20.sp, shadow = shadow))
+            }
+            if (markerFirst) amPm()
+            Text(
+                digits, color = Color.White, maxLines = 1,
+                style = androidx.compose.ui.text.TextStyle(fontFamily = ClockFamily, fontWeight = FontWeight.Light, fontSize = 44.sp, lineHeight = 44.sp, shadow = shadow)
+            )
+            if (!markerFirst) amPm()
+        }
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(date, color = dim, style = line)
             HomeWeather.now.collectAsState().value?.let { weather ->
-                androidx.compose.foundation.layout.Spacer(Modifier.width(4.dp))
-                Icon(weather.icon, contentDescription = null, tint = Color.White.copy(alpha = 0.8f), modifier = Modifier.size(16.dp))
-                Text("${weather.degrees}°", color = Color.White.copy(alpha = 0.8f), style = line)
+                Box(Modifier.width(1.dp).height(14.dp).background(Color.White.copy(alpha = 0.35f)))
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Icon(weather.icon, contentDescription = null, tint = dim, modifier = Modifier.size(16.dp))
+                    Text("${weather.degrees}°", color = dim, style = line)
+                }
             }
         }
     }
