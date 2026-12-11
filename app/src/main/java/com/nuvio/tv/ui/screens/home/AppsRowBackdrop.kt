@@ -107,7 +107,8 @@ private fun AppsRowBackdropLayer(coverHero: Boolean) {
     // The fade is read only while drawing (graphicsLayer), so it doesn't recompose anything.
     val alpha = animateFloatAsState(
         targetValue = if (active) 1f else 0f,
-        animationSpec = tween(durationMillis = 450),
+        // Quick in, so the last show's picture is barely seen on the way into the row; slower out.
+        animationSpec = tween(durationMillis = if (active) 200 else 450),
         label = "appsRowBackdrop"
     )
     val focus by AppsRowFocus.current.collectAsState()

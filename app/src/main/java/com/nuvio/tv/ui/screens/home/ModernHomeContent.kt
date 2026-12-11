@@ -595,6 +595,7 @@ fun ModernHomeContent(
     val lastRapidNavRowKey = remember { mutableStateOf<String?>(null) }
     // Written from the scope below the same way rememberUpdatedState would be, for the dispose save.
     val latestActiveRowHolder = remember { mutableStateOf<HeroCarouselRow?>(null) }
+    val heroRowBeforeKey = remember { mutableStateOf<String?>(null) }
 
     IsolatedReadScope {
         val activeRow = activeRowState.value
@@ -628,6 +629,15 @@ fun ModernHomeContent(
         val latestHeroRow by rememberUpdatedState(activeRow)
         val latestHeroIndex by rememberUpdatedState(clampedActiveItemIndex)
         LaunchedEffect(activeHeroItemKey, verticalRowListState) {
+            // Off the Apps row, the hero changes at once: its picture (fading away) and the app's lack of a title
+            // hid the hero, so the settle delay below showed the row before the Apps row for half a second.
+            val fromApps = heroRowBeforeKey.value == com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY
+            heroRowBeforeKey.value = latestHeroRow?.key
+            if (fromApps && latestHeroRow?.key != com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY) {
+                latestHeroRow?.let { row -> (row.items.getOrNull(latestHeroIndex) ?: row.items.firstOrNull())?.heroPreview }
+                    ?.let { if (heroItem.value != it) heroItem.value = it }
+                return@LaunchedEffect
+            }
             if (verticalRowListState.isScrollInProgress) return@LaunchedEffect
             val targetHeroKey = activeHeroItemKey ?: return@LaunchedEffect
             val settleDelayMs = heroFocusSettleDelayMs.longValue
