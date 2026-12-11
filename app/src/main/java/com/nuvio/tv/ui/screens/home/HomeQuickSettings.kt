@@ -64,6 +64,9 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import androidx.lifecycle.lifecycleScope
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -92,9 +95,33 @@ internal fun HomeQuickSettingsPanel(
         // Google TV's stand-ins (frameworkpackagestubs) answer some actions on boxes without that page (Shield's
         // Accessibility) and close at once, so they count as no page.
         if (target != null && (target.name.endsWith("ResolverActivity") || target.packageName == STUB_PACKAGE ||
-                (!mainIsFine && target.name == mainSettings))) false
-        else { context.startActivity(intent); onDismiss(); true }
+                target.name in PagesThatDontOpen.names || (!mainIsFine && target.name == mainSettings))) false
+        else { context.startActivity(intent); PagesThatDontOpen.last = target?.name; onDismiss(); true }
     } catch (_: ActivityNotFoundException) { false } catch (_: SecurityException) { false }
+
+    // A page can be listed and still not open: Shield lists Display & Sound (the Sound page) but the TV's Settings app
+    // hasn't got it and crashes, so the tile did nothing. Opening a page pauses Nuvio; if Nuvio never pauses, or is
+    // back within a moment, the page didn't stay: try the next way.
+    val activity = remember(context) {
+        generateSequence(context) { (it as? android.content.ContextWrapper)?.baseContext }
+            .firstNotNullOfOrNull { it as? androidx.activity.ComponentActivity }
+    }
+    fun startFirstThatStays(attempts: List<() -> Boolean>, from: Int = 0) {
+        var i = from
+        while (i < attempts.size && !attempts[i]()) i++
+        if (i >= attempts.lastIndex || activity == null) return
+        activity.lifecycleScope.launch {
+            val state = activity.lifecycle.currentStateFlow
+            val resumed = androidx.lifecycle.Lifecycle.State.RESUMED
+            val left = kotlinx.coroutines.withTimeoutOrNull(1_000) { state.first { !it.isAtLeast(resumed) } } != null
+            val bounced = left && kotlinx.coroutines.withTimeoutOrNull(1_500) { state.first { it.isAtLeast(resumed) } } != null
+            if (!left || bounced) {
+                // Skipped from now on (this run of the app), so the next ways to it aren't tried and failed too.
+                PagesThatDontOpen.last?.let { PagesThatDontOpen.names += it }
+                startFirstThatStays(attempts, i + 1)
+            }
+        }
+    }
 
     // Android TV has no public page for some of these, and boxes name theirs differently (Shield's "Remotes &
     // accessories", Fire TV's "Controllers & Bluetooth"). Each tile tries, in order: its own page in the TV's
@@ -102,18 +129,14 @@ internal fun HomeQuickSettingsPanel(
     // Display don't pop up a chooser), its page by name, and last the main Settings page, so it always leads somewhere.
     fun openSystem(action: String, pageNames: List<String> = emptyList(), namedFirst: Boolean = false) {
         val named = { settingsPageByName(context, pageNames)?.let { start(it) } == true }
-        if (namedFirst && named()) return
-        for (pkg in listOf(TV_SETTINGS_PACKAGE, null)) {
-            val intent = Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            if (pkg != null) intent.setPackage(pkg)
-            if (start(intent)) return
+        val standard = listOf(TV_SETTINGS_PACKAGE, null).map { pkg ->
+            { start(Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).also { if (pkg != null) it.setPackage(pkg) }) }
         }
-        if (!namedFirst && named()) return
-        for (pkg in listOf(TV_SETTINGS_PACKAGE, null)) {
-            val intent = Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            if (pkg != null) intent.setPackage(pkg)
-            if (start(intent, mainIsFine = true)) return
+        val main = listOf(TV_SETTINGS_PACKAGE, null).map { pkg ->
+            { start(Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).also { if (pkg != null) it.setPackage(pkg) }, mainIsFine = true) }
         }
+        val attempts = if (namedFirst) listOf(named) + standard + main else standard + listOf(named) + main
+        startFirstThatStays(attempts)
     }
 
     // The clock moves on while the panel is open.
@@ -222,7 +245,13 @@ private val ACCESSIBILITY_PAGES = listOf("AccessibilitySettings", "Accessibility
 private const val STUB_PACKAGE = "com.google.android.tv.frameworkpackagestubs"
 private val SOUND_PAGES = listOf("DisplaySound", "SoundSettings", "SoundActivity", "AudioSettings", "Sound", "Audio")
 // Pages that need something passed in, or are a pop-up step rather than a menu.
-private val NOT_A_MENU = listOf("Pair", "Dialog", "Request", "Receiver", "Confirm", "Add", "Rename", "Unpair")
+private val NOT_A_MENU = listOf("Pair", "Dialog", "Request", "Receiver", "Confirm", "Add", "Rename", "Unpair", "Picker")
+
+/** Settings pages that were listed but didn't stay open when started (see startFirstThatStays). */
+private object PagesThatDontOpen {
+    val names = mutableSetOf<String>()
+    var last: String? = null
+}
 
 /** The TV Settings app's page whose name has one of [names] (the first name that matches wins), or null. */
 private fun settingsPageByName(context: Context, names: List<String>): Intent? = runCatching {
