@@ -271,13 +271,13 @@ private fun QuickSettingsTile(tile: QuickTile, modifier: Modifier = Modifier) {
     }
 }
 
-/** The Screensaver tile's picture, as on Google TV: a moon at the right and low hills along the bottom, clear of the label. */
+/** The Screensaver tile's picture, as on Google TV: soft hills rising behind the label and a moon to the right of it, both faded so they read as background. */
 @Composable
 private fun ScreensaverTileArt(modifier: Modifier) {
     androidx.compose.foundation.Canvas(modifier) {
         val w = size.width
         val h = size.height
-        drawCircle(Color.White.copy(alpha = 0.45f), radius = h * 0.13f, center = androidx.compose.ui.geometry.Offset(w * 0.86f, h * 0.38f))
+        drawCircle(Color.White.copy(alpha = 0.22f), radius = h * 0.15f, center = androidx.compose.ui.geometry.Offset(w * 0.80f, h * 0.36f))
         fun hills(top: Float, phase: Float, color: Color) {
             val path = androidx.compose.ui.graphics.Path().apply {
                 moveTo(0f, h)
@@ -285,7 +285,7 @@ private fun ScreensaverTileArt(modifier: Modifier) {
                 val steps = 24
                 for (i in 0..steps) {
                     val x = w * i / steps
-                    val y = h * top + h * 0.05f * kotlin.math.sin((i.toFloat() / steps) * 6.28f * 1.5f + phase)
+                    val y = h * top + h * 0.07f * kotlin.math.sin((i.toFloat() / steps) * 6.28f * 1.5f + phase)
                     lineTo(x, y)
                 }
                 lineTo(w, h)
@@ -293,8 +293,8 @@ private fun ScreensaverTileArt(modifier: Modifier) {
             }
             drawPath(path, color)
         }
-        hills(0.86f, 0f, Color(0xFF6FB6E0).copy(alpha = 0.5f))
-        hills(0.92f, 2f, Color(0xFF9AD0F0).copy(alpha = 0.55f))
+        hills(0.55f, 0f, Color(0xFF6FB6E0).copy(alpha = 0.18f))
+        hills(0.70f, 2f, Color(0xFF9AD0F0).copy(alpha = 0.22f))
     }
 }
 
