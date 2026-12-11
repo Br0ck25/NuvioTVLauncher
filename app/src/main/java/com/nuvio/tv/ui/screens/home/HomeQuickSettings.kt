@@ -291,13 +291,14 @@ private fun QuickSettingsTile(tile: QuickTile, modifier: Modifier = Modifier) {
         Box(Modifier.fillMaxWidth().height(60.dp)) {
             if (tile.art) ScreensaverTileArt(Modifier.matchParentSize())
             Row(
-                Modifier.matchParentSize().padding(horizontal = 14.dp, vertical = 6.dp),
+                Modifier.matchParentSize().padding(horizontal = 12.dp, vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Icon(tile.icon, contentDescription = null, tint = LocalContentColor.current, modifier = Modifier.size(20.dp))
                 Column(Modifier.weight(1f)) {
-                    Text(tile.label, style = MaterialTheme.typography.titleSmall, color = LocalContentColor.current, maxLines = if (tile.value == null) 2 else 1)
+                    // One line: the padding is set so the longest label ("Launcher Settings") fits the 440dp panel's tiles.
+                    Text(tile.label, style = MaterialTheme.typography.titleSmall, color = LocalContentColor.current, maxLines = 1, softWrap = false)
                     tile.value?.let {
                         Text(it, style = MaterialTheme.typography.labelSmall, color = LocalContentColor.current.copy(alpha = 0.7f), maxLines = 1)
                     }

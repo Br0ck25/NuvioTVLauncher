@@ -17,7 +17,7 @@
 <string name="now_playing_next">Next</string>
 <string name="launcher_app_open_failed">That app can\'t be opened</string>
     
-<string name="app_action_info">App Details</string>
+<string name="app_action_info">App Details (Uninstall)</string>
     
 <string name="app_action_move">Move</string>
     
@@ -110,7 +110,7 @@
 <string name="button_mapper_title">Button Mapper</string>
     
     
-<string name="home_drawer_nuvio_settings">Launcher settings</string>
+<string name="home_drawer_nuvio_settings">Launcher Settings</string>
     
     
 <string name="notification_access_prompt">Notification access is required in order to:\n• Display the notifications panel\n• Display the apps notifications counter</string>
@@ -274,12 +274,12 @@
     <string name="launcher_accessibility_service_description">Allows Nuvio to detect the Home button and act as your default launcher.</string>
     <string name="licenses_attributions_nuvio_one_title">Nuvio One</string>
     <string name="iptv_gear_manual_zoom">Manual zoom</string>
-    <string name="quick_settings_all_settings">All settings</string>
+    <string name="quick_settings_all_settings">All Settings</string>
     <string name="quick_settings_screensaver">Screensaver</string>
     <string name="quick_settings_network">Network</string>
     <string name="quick_settings_bluetooth">Bluetooth</string>
     <string name="quick_settings_display">Display</string>
-    <string name="quick_settings_audio_output">Audio output</string>
+    <string name="quick_settings_audio_output">Audio Output</string>
     <string name="quick_settings_accessibility">Accessibility</string>
     <string name="quick_settings_google_home">Google Home</string>
     <string name="launcher_settings_section_clock_weather">Clock &amp; Weather</string>
