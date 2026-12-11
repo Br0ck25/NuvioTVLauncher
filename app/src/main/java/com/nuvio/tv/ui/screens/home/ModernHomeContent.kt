@@ -187,7 +187,15 @@ fun ModernHomeContent(
     val activeRowKeys = carouselLookups.activeRowKeys
     val activeCatalogItemIds = carouselLookups.activeCatalogItemIds
 
+    // Rows half a screen above and below are kept built. Without it the page built the next row only once it was
+    // already scrolling: at the top of Home nothing had scrolled yet, so going down from Continue Watching to the
+    // Apps row built the whole row below it (posters and all) in the frame the scroll started, every time: the
+    // pause there. Further down, rows were already being built ahead, so the same move was quick.
+    val verticalRowCacheWindow = remember {
+        androidx.compose.foundation.lazy.layout.LazyLayoutCacheWindow(aheadFraction = 0.5f, behindFraction = 0.5f)
+    }
     val verticalRowListState = rememberLazyListState(
+        cacheWindow = verticalRowCacheWindow,
         initialFirstVisibleItemIndex = focusState.verticalScrollIndex,
         initialFirstVisibleItemScrollOffset = focusState.verticalScrollOffset
     )
