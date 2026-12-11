@@ -157,12 +157,11 @@ private const val SETTINGS_DETAIL_ANIM_IN_DURATION_MS = 200
 private const val SETTINGS_DETAIL_ANIM_OUT_DURATION_MS = 180
 
 // The focus window has two parts: SETTINGS_DETAIL_FOCUS_DELAY_MS before the first request, then
-// this long retrying once per frame, so a category has both added together before focus falls
-// back to a directional move. This part is taken from the enter animation so the two cannot
-// drift apart, and is timed rather than counted in frames since a frame count assumes a
-// refresh rate. The worst case wait before the fallback is SETTINGS_DETAIL_FOCUS_DELAY_MS plus
-// this window, not this window alone.
-private const val SETTINGS_DETAIL_FOCUS_RETRY_WINDOW_MS = SETTINGS_DETAIL_ANIM_IN_DURATION_MS
+// this long retrying once per frame (stopping as soon as it lands), before focus falls back to a
+// directional move. At least the enter animation, and long enough for a page's first opening
+// (OneTube, Launcher), which can take longer than that to lay out: the fallback move then landed
+// on the rail's next section. Timed rather than counted in frames since that assumes a refresh rate.
+private const val SETTINGS_DETAIL_FOCUS_RETRY_WINDOW_MS = 1000 // well past SETTINGS_DETAIL_ANIM_IN_DURATION_MS
 private const val SETTINGS_SEARCH_JUMP_TIMEOUT_MS = 2500L
 
 private sealed interface ExperienceModeLoadState {
@@ -266,9 +265,9 @@ fun SettingsScreen(
     // frames: put the requested one in before anything is drawn.
     remember(launchCategory) { if (launchCategory != null) selectedCategory = launchCategory }
     var mobileDetailOpen by rememberSaveable { mutableStateOf(false) } // Phone shows a list first
-    val railFocusRequesters = remember(visibleSections) {
-        visibleSections.associate { it.category to FocusRequester() }
-    }
+    // One per section for the screen's life: made again when a section appeared late (Watch Party, on the first
+    // visit), a focus attempt still holding the old ones missed and the rail stepped on to the section below.
+    val railFocusRequesters = remember { SettingsCategory.entries.associateWith { FocusRequester() } }
     val contentFocusRequesters = remember {
         mapOf(
             SettingsCategory.SEARCH to FocusRequester(),
