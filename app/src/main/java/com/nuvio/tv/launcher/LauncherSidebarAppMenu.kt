@@ -36,8 +36,8 @@ fun LauncherSidebarAppMenu() {
         onAppInfo = { viewModel.openAppInfo(app) },
         onRename = { viewModel.rename(app, it) },
         iconChooser = viewModel.iconChooser(app),
-        onSetHidden = { viewModel.setHidden(app, it) },
-        onSetHiddenOnPage = { viewModel.setHiddenOnPage(app, it) },
+        onSetHidden = null, // in the side menu, Unpin is the way to take it off
+        onSetHiddenOnPage = null,
         onSetPinned = { viewModel.setPinned(app, it); if (!it) LauncherSidebarAppMenuRequest.close() },
         onDismiss = { LauncherSidebarAppMenuRequest.close() }
     )

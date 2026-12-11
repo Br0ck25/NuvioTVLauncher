@@ -148,7 +148,7 @@ fun InstalledAppsHomeRow(
             onRename = { viewModel.rename(app, it) },
             iconChooser = viewModel.iconChooser(app),
             onSetHidden = { viewModel.setHidden(app, it) },
-            onSetHiddenOnPage = { viewModel.setHiddenOnPage(app, it) },
+            onSetHiddenOnPage = null, // on Home, Hide means from Home
             onSetPinned = { viewModel.setPinned(app, it) },
             onDismiss = { actionsFor = null }
         )

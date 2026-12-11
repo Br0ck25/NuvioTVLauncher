@@ -3,7 +3,6 @@
 package com.nuvio.tv.ui.components
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Image
@@ -60,7 +59,11 @@ fun InstalledAppActionsDialog(
     onRename: (String?) -> Unit,
     /** When given, a "Change icon" button opens the icon picker for this app. */
     iconChooser: com.nuvio.tv.core.apps.AppIconChooser? = null,
-    /** When given, a button hides this app from the Home row (or shows it there again, when it is hidden). */
+    /**
+     * When given, a button hides this app from the Home row (or shows it there again, when it is hidden). Callers pass
+     * only the hide that fits where the menu was opened: Home's row hides from Home, the Apps page from the Apps page,
+     * and the gear panel's Apps (where hidden apps are brought back) offers both.
+     */
     onSetHidden: ((Boolean) -> Unit)? = null,
     /** When given, a button hides this app from the Apps page (or shows it there again). It stays in the gear panel's Apps. */
     onSetHiddenOnPage: ((Boolean) -> Unit)? = null,
@@ -102,11 +105,6 @@ fun InstalledAppActionsDialog(
         ) {
             LauncherRow(stringResource(R.string.app_action_open), icon = Icons.Default.PlayArrow, onClick = { onDismiss(); onOpen() }, modifier = Modifier.focusRequester(first))
             if (onMove != null) LauncherRow(stringResource(R.string.app_action_move), icon = Icons.Default.OpenWith, enabled = canMove, onClick = { onDismiss(); onMove() })
-            LauncherRow(stringResource(R.string.app_action_rename), icon = Icons.Default.Edit, onClick = { renaming = true })
-            if (iconChooser != null) {
-                LauncherRow(stringResource(R.string.app_action_change_icon), icon = Icons.Default.Image, chevron = true, onClick = { choosingIcon = true })
-                LauncherRow(stringResource(R.string.app_action_change_background), icon = Icons.Default.Wallpaper, chevron = true, onClick = { choosingBackground = true })
-            }
             if (onSetHidden != null) {
                 LauncherRow(
                     stringResource(if (app.hidden) R.string.app_action_show_on_home else R.string.app_action_hide_from_home),
@@ -117,7 +115,7 @@ fun InstalledAppActionsDialog(
             if (onSetHiddenOnPage != null) {
                 LauncherRow(
                     stringResource(if (app.hiddenOnPage) R.string.app_action_show_on_page else R.string.app_action_hide_from_page),
-                    icon = Icons.Default.Apps,
+                    icon = if (app.hiddenOnPage) Icons.Default.Visibility else Icons.Default.VisibilityOff,
                     onClick = { onDismiss(); onSetHiddenOnPage(!app.hiddenOnPage) }
                 )
             }
@@ -128,7 +126,12 @@ fun InstalledAppActionsDialog(
                     onClick = { onDismiss(); onSetPinned(!app.pinned) }
                 )
             }
+            LauncherRow(stringResource(R.string.app_action_rename), icon = Icons.Default.Edit, onClick = { renaming = true })
             LauncherRow(stringResource(R.string.app_action_info), icon = Icons.Default.Info, onClick = { onDismiss(); onAppInfo() })
+            if (iconChooser != null) {
+                LauncherRow(stringResource(R.string.app_action_change_icon), icon = Icons.Default.Image, chevron = true, onClick = { choosingIcon = true })
+                LauncherRow(stringResource(R.string.app_action_change_background), icon = Icons.Default.Wallpaper, chevron = true, onClick = { choosingBackground = true })
+            }
         }
     }
 }

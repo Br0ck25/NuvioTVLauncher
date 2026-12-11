@@ -169,7 +169,8 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
             onAppInfo = { viewModel.openAppInfo(app) },
             onRename = { viewModel.rename(app, it) },
             iconChooser = viewModel.iconChooser(app),
-            onSetHidden = { viewModel.setHidden(app, it) },
+            // On the Apps page, Hide means from this page; Show on Home only for an app hidden from Home.
+            onSetHidden = if (app.hidden) { { viewModel.setHidden(app, it) } } else null,
             onSetHiddenOnPage = { viewModel.setHiddenOnPage(app, it); if (it) refocus++ },
             onSetPinned = { viewModel.setPinned(app, it) },
             onDismiss = { actionsFor = null }

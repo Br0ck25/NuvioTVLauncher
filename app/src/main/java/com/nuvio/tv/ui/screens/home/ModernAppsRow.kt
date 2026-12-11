@@ -90,7 +90,7 @@ internal fun rememberModernAppsRow(row: HeroCarouselRow): ModernAppsRowState {
             onRename = { appsViewModel.rename(app, it) },
             iconChooser = appsViewModel.iconChooser(app),
             onSetHidden = { appsViewModel.setHidden(app, it) },
-            onSetHiddenOnPage = { appsViewModel.setHiddenOnPage(app, it) },
+            onSetHiddenOnPage = null, // on Home, Hide means from Home
             onSetPinned = { appsViewModel.setPinned(app, it) },
             onDismiss = { contextMenuApp.value = null }
         )
