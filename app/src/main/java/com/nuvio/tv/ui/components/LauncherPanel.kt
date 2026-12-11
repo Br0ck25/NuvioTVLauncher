@@ -26,6 +26,7 @@ import android.view.KeyEvent as AndroidKeyEvent
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -47,8 +48,11 @@ import com.nuvio.tv.ui.theme.NuvioTheme
  */
 
 private val RowShape = RoundedCornerShape(14.dp)
-private val RowFill = Color.White.copy(alpha = 0.05f)
-private val RowEdge = Color.White.copy(alpha = 0.07f)
+// The glass's colour, solid. Rows are painted solid on it (only the window is see-through), in the tints they had.
+private val GlassBase = Color(0xFF16191E)
+private val RowFill = Color.White.copy(alpha = 0.05f).compositeOver(GlassBase)
+private val RowEdge = Color.White.copy(alpha = 0.07f).compositeOver(GlassBase)
+private val IconFill = Color.White.copy(alpha = 0.08f).compositeOver(RowFill)
 private val ValueColor = Color(0xFFAEB7C3)
 private val OverlineColor = Color(0xFF8D97A4)
 
@@ -67,7 +71,7 @@ fun LauncherPanelHeader(title: String, overline: String? = null, leading: (@Comp
 }
 
 /** The gear panel's dark glass: near-black grey, slightly see-through. Long-hold menus use it too. */
-val LauncherGlass = Color(0xFF16191E).copy(alpha = 0.90f)
+val LauncherGlass = GlassBase.copy(alpha = 0.90f)
 
 /**
  * A long-hold menu: the item's name, then one [LauncherRow] per action, scrolling (focus carries it) when there are
@@ -142,9 +146,9 @@ fun LauncherRow(
         colors = ClickableSurfaceDefaults.colors(
             containerColor = RowFill,
             contentColor = NuvioTheme.colors.TextPrimary,
-            focusedContainerColor = NuvioTheme.colors.FocusRing.copy(alpha = 0.14f),
+            focusedContainerColor = NuvioTheme.colors.FocusRing.copy(alpha = 0.14f).compositeOver(GlassBase),
             focusedContentColor = Color.White,
-            disabledContainerColor = RowFill.copy(alpha = 0.025f)
+            disabledContainerColor = GlassBase
         ),
         border = ClickableSurfaceDefaults.border(
             border = Border(BorderStroke(1.dp, RowEdge), shape = RowShape),
@@ -159,7 +163,7 @@ fun LauncherRow(
         ) {
             if (icon != null) {
                 Box(
-                    Modifier.size(32.dp).background(Color.White.copy(alpha = 0.08f), RoundedCornerShape(10.dp)),
+                    Modifier.size(32.dp).background(IconFill, RoundedCornerShape(10.dp)),
                     contentAlignment = Alignment.Center
                 ) { Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp)) }
             } else {
