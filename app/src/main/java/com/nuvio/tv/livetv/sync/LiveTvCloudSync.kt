@@ -114,6 +114,8 @@ class LiveTvCloudSync @Inject constructor(
 
     @Volatile private var started = false
     @Volatile private var userId: String? = null
+    /** Signed out at some point since Nuvio started: the next sign-in is happening now, not at start-up. */
+    @Volatile private var signedInSinceStart = false
     /** True while a saved setup is being written here, so it isn't saved straight back. */
     @Volatile private var applying = false
 
@@ -151,11 +153,14 @@ class LiveTvCloudSync @Inject constructor(
     private suspend fun onAuthState(authState: AuthState) {
         when (authState) {
             is AuthState.FullAccount -> {
-                // Kept out of start-up's way: Home drawn and settled for 15 s (45 s after start when it's never drawn),
-                // and nothing playing ("Start in Full Screen" included), before any syncing or switching on.
-                com.nuvio.tv.livetv.startup.AppSettled.awaitDrawn(60_000L)
-                while (!com.nuvio.tv.livetv.startup.AppSettled.settledFor(15_000L, 45_000L)) delay(1_000L)
-                com.nuvio.tv.livetv.data.BackgroundWork.awaitIdle()
+                // Signed in when Nuvio started: kept out of start-up's way (Home drawn and settled for 15 s, or 45 s
+                // after start when it's never drawn, and nothing playing). A sign-in just now (the first-run setup, or
+                // Settings) syncs straight away, in the background while the setup carries on.
+                if (!signedInSinceStart) {
+                    com.nuvio.tv.livetv.startup.AppSettled.awaitDrawn(60_000L)
+                    while (!com.nuvio.tv.livetv.startup.AppSettled.settledFor(15_000L, 45_000L)) delay(1_000L)
+                    com.nuvio.tv.livetv.data.BackgroundWork.awaitIdle()
+                }
                 if (tokenFor(authState.userId) == null) return
                 val switched = userId != authState.userId
                 userId = authState.userId
@@ -170,6 +175,7 @@ class LiveTvCloudSync @Inject constructor(
                 }
             }
             AuthState.SignedOut -> {
+                signedInSinceStart = true
                 userId = null
                 // This TV keeps its setup; it just stops syncing until someone signs in again.
                 _state.value = _state.value.copy(signedIn = false, email = null, enabled = false, prompt = null, busy = false, message = null)
