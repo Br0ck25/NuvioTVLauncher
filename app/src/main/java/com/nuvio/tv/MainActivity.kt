@@ -3148,6 +3148,7 @@ private fun navigateToDrawerRoute(
         }
         return
     }
+    com.nuvio.tv.launcher.SettingsCategoryLaunch.leaveSettingsOpenedOverPage(navController)
     try {
         navController.navigate(targetRoute) {
             popUpTo(navController.graph.startDestinationId) {

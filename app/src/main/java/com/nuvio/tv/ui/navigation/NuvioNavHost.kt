@@ -533,7 +533,7 @@ private fun PlaybackNavHost(
                         restoreState = true
                     }
                 },
-                onNavigateToSettings = { navController.navigate(Screen.Settings.route) { launchSingleTop = true } },
+                onNavigateToSettings = { com.nuvio.tv.launcher.SettingsCategoryLaunch.openOver(navController, null) },
                 // The gear panel's Library button, opened like the side menu opens it.
                 onOpenLibrary = {
                     navController.navigate(Screen.Library.route) {
@@ -2125,8 +2125,7 @@ private fun PlaybackNavHost(
             // Browse and search, played in Nuvio's own player.
             com.nuvio.tv.youtube.YouTubeScreen(
                 onOpenSettings = {
-                    com.nuvio.tv.launcher.SettingsCategoryLaunch.pending.value = com.nuvio.tv.ui.screens.settings.SettingsCategory.YOUTUBE
-                    navController.navigate(Screen.Settings.route) { launchSingleTop = true }
+                    com.nuvio.tv.launcher.SettingsCategoryLaunch.openOver(navController, com.nuvio.tv.ui.screens.settings.SettingsCategory.YOUTUBE)
                 },
                 onPlay = { v -> navController.navigate(youtubePlayerRoute(v)) }
             )
