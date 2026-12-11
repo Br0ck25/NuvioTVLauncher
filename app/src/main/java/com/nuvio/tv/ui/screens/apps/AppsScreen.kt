@@ -50,7 +50,11 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
     var actionsFor by remember { mutableStateOf<com.nuvio.tv.core.apps.InstalledApp?>(null) }
     val move = rememberAppMoveState()
     val gridState = rememberLazyGridState()
-    val tileWidth = 176.dp
+    // The Home Apps row's size (Settings → Launcher), which follows the poster cards: as wide as a poster and, in portrait
+    // posters, as tall as one, so the tiles here match Library's and Home's rather than being small banners.
+    val landscape = com.nuvio.tv.ui.components.LocalLandscapePosterMode.current
+    val tileWidth = com.nuvio.tv.core.apps.rememberAppsRowSize().widthDp.dp * (if (landscape) 1.5f else 1f)
+    val tileAspect = if (landscape) null else 2f / 3f
     val gridCellWidth = com.nuvio.tv.core.apps.AppTileShapeStore.widthFor(tileWidth, com.nuvio.tv.core.apps.rememberAppTileShape(menu = true))
     val context = LocalContext.current
     LaunchedEffect(apps.isNotEmpty()) {
@@ -150,7 +154,8 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
                             // Hidden from the Home row: still here so it can be shown again.
                             .alpha(if (app.hidden) 0.45f else 1f),
                         width = tileWidth,
-                        menu = true
+                        menu = true,
+                        bannerAspect = tileAspect
                     )
                 }
             }
