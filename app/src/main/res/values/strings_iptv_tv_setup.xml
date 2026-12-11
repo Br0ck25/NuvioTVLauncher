@@ -38,7 +38,6 @@
     <string name="tv_setup_afr_already">Already on. This screen can switch refresh rate (%1$s Hz).</string>
     <string name="tv_setup_afr_single">This screen offers only %1$s Hz, so switching does nothing but can blank the picture.</string>
     <string name="tv_setup_live_afr_title">Frame rate matching (Live TV)</string>
-    <string name="tv_setup_live_afr_on_reason">This screen can switch refresh rate, so 50 Hz and 60 Hz channels play smoothly.</string>
     <string name="tv_setup_res_title">Resolution matching</string>
     <string name="tv_setup_res_choice">Decides whether the TV or this box upscales lower resolutions. Which looks better depends on your TV, so it\'s up to you.</string>
     <string name="tv_setup_res_inert">This screen has one resolution, so this does nothing.</string>

@@ -164,15 +164,15 @@ object TvSetup {
                 "START_STOP" -> s(R.string.playback_afr_on_start_stop)
                 else -> off
             }
-            items += when {
-                facts.frameRateSwitching && live.frameRateMode == "OFF" ->
-                    Item("live_afr", liveTitle, off, s(R.string.playback_afr_on_start_stop), s(R.string.tv_setup_live_afr_on_reason),
-                        Change.LiveFrameRate("START_STOP"))
+            // Not switched on for you: with it on, going between the guide's preview and full screen blanks the picture
+            // while the TV changes refresh rate, every time. Left as it is (Live TV settings has it).
+            when {
+                facts.frameRateSwitching && live.frameRateMode == "OFF" -> null
                 facts.frameRateSwitching -> Item("live_afr", liveTitle, liveNow, liveNow, s(R.string.tv_setup_afr_already, rates), null)
                 live.frameRateMode != "OFF" ->
                     Item("live_afr", liveTitle, liveNow, off, s(R.string.tv_setup_afr_single, rates), Change.LiveFrameRate("OFF"))
                 else -> Item("live_afr", liveTitle, off, off, s(R.string.tv_setup_afr_single, rates), null)
-            }
+            }?.let { items += it }
         }
 
         // Resolution matching is taste (which one upscales: the TV or the box), so it's only explained.
