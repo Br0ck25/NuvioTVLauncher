@@ -117,7 +117,8 @@ fun HomeSettingsDrawer(
                 modifier = Modifier
                     .align(Alignment.CenterEnd)
                     .fillMaxHeight()
-                    .width(500.dp)
+                    // Narrow enough that the tiles hug their labels ("Launcher settings" on one line or two).
+                    .width(440.dp)
                     .padding(24.dp)
                     .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { },
                 shape = RoundedCornerShape(24.dp),
