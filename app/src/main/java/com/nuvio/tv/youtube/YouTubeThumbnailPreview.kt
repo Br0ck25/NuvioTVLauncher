@@ -62,7 +62,12 @@ internal fun YouTubeThumbnailPreview(item: YtItem, viewModel: YouTubeViewModel) 
     val video = playable ?: return
     if (!resumed) return
     var ready by remember(video.url) { mutableStateOf(false) }
-    val sound = remember { YouTubeSettings.previewSound(context) }
+    // Music already playing (Nuvio Music or another app) keeps playing while you browse: the preview stays silent
+    // and leaves the audio alone. Opening a video is what stops it.
+    val sound = remember {
+        YouTubeSettings.previewSound(context) && !com.nuvio.tv.music.MusicPlayer.isPlayingNow &&
+            !(PreviewSound.live == 0 && (context.getSystemService(android.media.AudioManager::class.java)?.isMusicActive == true))
+    }
     val player = remember(video.url) {
         val http = DefaultHttpDataSource.Factory().setDefaultRequestProperties(video.headers)
         ExoPlayer.Builder(context)
@@ -77,6 +82,10 @@ internal fun YouTubeThumbnailPreview(item: YtItem, viewModel: YouTubeViewModel) 
                 prepare()
                 playWhenReady = true
             }
+    }
+    if (sound) DisposableEffect(player) {
+        PreviewSound.live++
+        onDispose { PreviewSound.live-- }
     }
     // A preview that is left in view should not keep streaming (or playing sound) forever.
     LaunchedEffect(player) {
@@ -129,4 +138,9 @@ internal fun YouTubeThumbnailPreview(item: YtItem, viewModel: YouTubeViewModel) 
         update = { it.player = player },
         onRelease = { it.player = null }
     )
+}
+
+/** Previews playing with sound now: while one is, the audio playing is a preview's, not music to leave alone. */
+private object PreviewSound {
+    @Volatile var live = 0
 }
