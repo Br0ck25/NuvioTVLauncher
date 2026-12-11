@@ -38,7 +38,6 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
@@ -103,7 +102,6 @@ class SearchBeforePlayViewModel @Inject constructor(
         job?.cancel()
         _line.value = null
         job = viewModelScope.launch {
-            delay(SETTLE_MS) // A details page opened in passing (or a season being browsed) searches nothing.
             val settings = playerSettingsDataStore.playerSettings.first()
             if (!settings.searchSourcesBeforePlay) return@launch
             // The line shows auto-play's pick, so only when auto-play makes one.
@@ -138,11 +136,11 @@ class SearchBeforePlayViewModel @Inject constructor(
      * Gets the pick's link ready while the title page is open, so Play skips that step: Nuvio's own debrid
      * resolves it (kept in the resolver's cache, which Play uses); an addon link (Torrentio, Comet…) is opened
      * for its first byte, which has the addon and the debrid service turn it into the video link, so Play's
-     * own request is answered straight away. Only on this page: leaving it cancels the wait. A link the
-     * source says isn't cached is left alone, so nothing starts downloading to the debrid account.
+     * own request is answered straight away, at the moment the source line shows the pick: opening a title is
+     * taken as meaning to watch it. Only on this page, never on Home. A link the source says isn't cached is
+     * left alone, so nothing starts downloading to the debrid account.
      */
     private suspend fun warm(stream: Stream, season: Int?, episode: Int?) {
-        delay(WARM_AFTER_MS)
         if (stream.clientResolve?.isCached == false) return
         runCatching {
             if (directDebridResolver.shouldResolveToPlayableStream(stream)) {
@@ -158,10 +156,6 @@ class SearchBeforePlayViewModel @Inject constructor(
         }
     }
 
-    private companion object {
-        const val SETTLE_MS = 800L
-        const val WARM_AFTER_MS = 1_500L // On top of the search: a page opened and left again warms nothing.
-    }
 }
 
 /** "2160p · HDR10 · HEVC · 18.2 GB · Torrentio": from the same parsing Best quality ranks with. */
