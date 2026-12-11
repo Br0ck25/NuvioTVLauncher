@@ -89,7 +89,10 @@ internal fun HomeQuickSettingsPanel(
     val mainSettings = remember { context.packageManager.resolveActivity(Intent(Settings.ACTION_SETTINGS), 0)?.activityInfo?.name }
     fun start(intent: Intent, mainIsFine: Boolean = false): Boolean = try {
         val target = context.packageManager.resolveActivity(intent, 0)?.activityInfo
-        if (target != null && (target.name.endsWith("ResolverActivity") || (!mainIsFine && target.name == mainSettings))) false
+        // Google TV's stand-ins (frameworkpackagestubs) answer some actions on boxes without that page (Shield's
+        // Accessibility) and close at once, so they count as no page.
+        if (target != null && (target.name.endsWith("ResolverActivity") || target.packageName == STUB_PACKAGE ||
+                (!mainIsFine && target.name == mainSettings))) false
         else { context.startActivity(intent); onDismiss(); true }
     } catch (_: ActivityNotFoundException) { false } catch (_: SecurityException) { false }
 
@@ -178,13 +181,13 @@ internal fun HomeQuickSettingsPanel(
             },
             QuickTile(Icons.Default.SettingsEthernet, stringResource(R.string.quick_settings_network), null) { openSystem(Settings.ACTION_WIFI_SETTINGS) },
             QuickTile(Icons.Default.Bluetooth, stringResource(R.string.quick_settings_bluetooth), null) { openSystem(Settings.ACTION_BLUETOOTH_SETTINGS, BLUETOOTH_PAGES) },
-            QuickTile(Icons.Default.Tv, stringResource(R.string.quick_settings_display), null) { openSystem(Settings.ACTION_DISPLAY_SETTINGS) },
+            QuickTile(Icons.Default.Tv, stringResource(R.string.quick_settings_display), null) { openSystem(Settings.ACTION_DISPLAY_SETTINGS, DISPLAY_PAGES) },
             // The TV's own output picker (speakers, HDMI, Bluetooth headphones) where it has one, else Display & Sound.
             QuickTile(Icons.Default.VolumeUp, stringResource(R.string.quick_settings_audio_output), audioOutput) {
                 // Shield answers the standard Sound page with nothing at all, so its own page comes first.
                 if (audioOutputPicker?.let { start(it) } != true) openSystem(Settings.ACTION_SOUND_SETTINGS, SOUND_PAGES, namedFirst = true)
             },
-            QuickTile(Icons.Default.Accessibility, stringResource(R.string.quick_settings_accessibility), null) { openSystem(Settings.ACTION_ACCESSIBILITY_SETTINGS) },
+            QuickTile(Icons.Default.Accessibility, stringResource(R.string.quick_settings_accessibility), null) { openSystem(Settings.ACTION_ACCESSIBILITY_SETTINGS, ACCESSIBILITY_PAGES) },
             // Google TV's own Google Home panel (smart home devices), where the TV has one; as Projectivy does.
             googleHomePanel?.let { panel ->
                 QuickTile(Icons.Default.Lightbulb, stringResource(R.string.quick_settings_google_home), null) {
@@ -213,6 +216,10 @@ private const val TV_SETTINGS_PACKAGE = "com.android.tv.settings"
 private val SETTINGS_PACKAGES = listOf(TV_SETTINGS_PACKAGE, "com.amazon.tv.settings.v2", "com.amazon.tv.settings")
 // Page names, best first: Shield and Android TV's "Remotes & accessories", Fire TV's "Controllers & Bluetooth".
 private val BLUETOOTH_PAGES = listOf("Accessories", "ConnectedDevices", "BluetoothSettings", "Bluetooth", "Controllers", "Remotes")
+// Shield has no Display page of its own: Display & Sound (DisplaySoundActivity) is it.
+private val DISPLAY_PAGES = listOf("DisplaySound", "DisplaySettings", "Display")
+private val ACCESSIBILITY_PAGES = listOf("AccessibilitySettings", "Accessibility")
+private const val STUB_PACKAGE = "com.google.android.tv.frameworkpackagestubs"
 private val SOUND_PAGES = listOf("DisplaySound", "SoundSettings", "SoundActivity", "AudioSettings", "Sound", "Audio")
 // Pages that need something passed in, or are a pop-up step rather than a menu.
 private val NOT_A_MENU = listOf("Pair", "Dialog", "Request", "Receiver", "Confirm", "Add", "Rename", "Unpair")
