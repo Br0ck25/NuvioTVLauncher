@@ -121,7 +121,7 @@ fun HomeSettingsDrawer(
                     .padding(24.dp)
                     .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { },
                 shape = RoundedCornerShape(24.dp),
-                colors = SurfaceDefaults.colors(containerColor = Color(0xFF16191E).copy(alpha = 0.96f)),
+                colors = SurfaceDefaults.colors(containerColor = Color(0xFF16191E).copy(alpha = 0.90f)),
                 border = Border(BorderStroke(1.dp, Color.White.copy(alpha = 0.12f)))
             ) {
                 when (mode) {
