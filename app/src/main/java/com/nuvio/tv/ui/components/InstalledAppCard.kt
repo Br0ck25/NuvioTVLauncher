@@ -6,6 +6,7 @@ import android.graphics.Bitmap
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -93,7 +94,9 @@ fun InstalledAppCard(
     /** The Apps page and gear panel: their own tile shape (Settings → Launcher), not the Home row's. */
     menu: Boolean = false,
     /** Width over height for a banner tile, when the row should be as tall as the poster cards (null: 16:9). */
-    bannerAspect: Float? = null
+    bannerAspect: Float? = null,
+    /** A pill this tall, however wide (the Apps page sizes pills to the longest name); null: the pill's own shape. */
+    pillHeight: Dp? = null
 ) {
     val tileShape = com.nuvio.tv.core.apps.rememberAppTileShape(menu)
     val nameMode = com.nuvio.tv.core.apps.rememberAppNameMode()
@@ -126,13 +129,13 @@ fun InstalledAppCard(
             modifier = modifier
                 .onFocusChanged { focused = it.isFocused }
                 .fillMaxSize()
-                .aspectRatio(
+                .then(if (isPill && pillHeight != null) Modifier.height(pillHeight) else Modifier.aspectRatio(
                     when {
                         isPill -> 2.9f
                         tileShape.usesIcon -> 1f
                         else -> bannerAspect ?: (16f / 9f)
                     }
-                ),
+                )),
             shape = CardDefaults.shape(cardShape),
             // The square shapes have no card colour behind the icon: it fills the shape itself. A pill is a glass capsule.
             colors = CardDefaults.colors(
