@@ -151,8 +151,11 @@ class LiveTvCloudSync @Inject constructor(
     private suspend fun onAuthState(authState: AuthState) {
         when (authState) {
             is AuthState.FullAccount -> {
-                // "Start in Full Screen": the start-up check waits until the channel is playing.
-                kotlinx.coroutines.withTimeoutOrNull(60_000L) { com.nuvio.tv.livetv.data.BackgroundWork.awaitLiveHold() }
+                // Kept out of start-up's way: Home drawn and settled for 15 s (45 s after start when it's never drawn),
+                // and nothing playing ("Start in Full Screen" included), before any syncing or switching on.
+                com.nuvio.tv.livetv.startup.AppSettled.awaitDrawn(60_000L)
+                while (!com.nuvio.tv.livetv.startup.AppSettled.settledFor(15_000L, 45_000L)) delay(1_000L)
+                com.nuvio.tv.livetv.data.BackgroundWork.awaitIdle()
                 if (tokenFor(authState.userId) == null) return
                 val switched = userId != authState.userId
                 userId = authState.userId
