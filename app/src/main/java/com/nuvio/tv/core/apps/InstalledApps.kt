@@ -67,6 +67,20 @@ data class InstalledApp(
  * Updates itself when an app is installed, updated or removed.
  */
 @Singleton
+/**
+ * The app tiles' pictures, by app and tile shape. Sized by memory (24 MB), not count: Home's row, the Apps page and
+ * the gear panel each use their own shape, and 48 pictures in all kept pushing each other out, so the Apps row loaded
+ * its pictures again every time it was reached (blank logos, and the lag on the way to it). A tile shows what's here
+ * in its first frame ([peek]) rather than a blank one while it asks.
+ */
+object AppTileImages {
+    val cache = object : LruCache<String, Bitmap>(24 * 1024 * 1024) {
+        override fun sizeOf(key: String, value: Bitmap) = value.allocationByteCount
+    }
+    fun key(app: InstalledApp, shape: AppTileShape) = app.packageName + "|" + app.iconKey + "|" + shape.key
+    fun peek(app: InstalledApp, shape: AppTileShape): Bitmap? = cache.get(key(app, shape))
+}
+
 class InstalledAppsRepository @Inject constructor(
     @ApplicationContext private val context: Context,
     private val iconPackManager: IconPackManager,
@@ -74,8 +88,7 @@ class InstalledAppsRepository @Inject constructor(
 ) {
     private val pm: PackageManager get() = context.packageManager
 
-    // Banners are 320x180, icons much smaller; 48 entries covers a home row + the Apps grid.
-    private val images = LruCache<String, Bitmap>(48)
+    private val images = AppTileImages.cache
     // Side-menu logos (pinned apps and the app playing), by package.
     private val menuIcons = LruCache<String, MenuIcon>(16)
 
@@ -318,7 +331,7 @@ class InstalledAppsRepository @Inject constructor(
 
     /** The app's banner (TV apps) or icon for [tileShape], from the icon pack if one applies, loaded off the main thread and remembered. */
     suspend fun image(app: InstalledApp, tileShape: AppTileShape = AppTileShapeStore.shape.value): Bitmap? {
-        val cacheKey = app.packageName + "|" + app.iconKey + "|" + tileShape.key
+        val cacheKey = AppTileImages.key(app, tileShape)
         images.get(cacheKey)?.let { return it }
         return withContext(Dispatchers.IO) {
             val choice = savedIcons.value[app.packageName]

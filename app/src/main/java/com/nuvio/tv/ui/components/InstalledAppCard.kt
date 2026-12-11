@@ -100,7 +100,9 @@ fun InstalledAppCard(
 ) {
     val tileShape = com.nuvio.tv.core.apps.rememberAppTileShape(menu)
     val nameMode = com.nuvio.tv.core.apps.rememberAppNameMode()
-    val image by produceState<Bitmap?>(initialValue = null, app.packageName, app.iconKey, tileShape) { value = loadImage(app, tileShape) }
+    val image by produceState(com.nuvio.tv.core.apps.AppTileImages.peek(app, tileShape), app.packageName, app.iconKey, tileShape) {
+        value = loadImage(app, tileShape)
+    }
     var focused by remember { mutableStateOf(false) }
     val isPill = tileShape == com.nuvio.tv.core.apps.AppTileShape.PILL
     // The tile shape setting. Banners keep the original tile; pills are a capsule as wide as a banner; the
