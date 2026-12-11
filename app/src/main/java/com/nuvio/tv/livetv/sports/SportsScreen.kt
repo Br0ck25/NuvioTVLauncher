@@ -319,7 +319,6 @@ fun SportsScreen(
     // The top bar's first button (My Sports): where Back goes if the page's own button can't take it.
     val sportsFirstChip = remember { FocusRequester() }
     val hubFocusManager = androidx.compose.ui.platform.LocalFocusManager.current
-    val openSidebar = com.nuvio.tv.LocalOpenSidebar.current
     // The button of the page you're on (Back takes the highlight up to it).
     val sportsPageChip = remember { FocusRequester() }
     var topBarFocused by remember { mutableStateOf(false) }
