@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.collectAsState
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -55,6 +56,7 @@ import androidx.tv.material3.Border
 import androidx.tv.material3.Card
 import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.Icon
+import androidx.tv.material3.LocalContentColor
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
@@ -89,6 +91,10 @@ internal fun HomeQuickSettingsPanel(
                 try {
                     val intent = Intent(candidate).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                     if (pkg != null) intent.setPackage(pkg)
+                    // Some TVs (Shield) answer a page they don't have with Android's "Can't find an app" box
+                    // instead of an error: treat that as not there, and try the next way.
+                    val target = context.packageManager.resolveActivity(intent, 0)?.activityInfo
+                    if (target != null && target.name.endsWith("ResolverActivity")) continue
                     context.startActivity(intent)
                     onDismiss()
                     return
@@ -125,9 +131,12 @@ internal fun HomeQuickSettingsPanel(
                     }
                     HomeWeatherInline()
                 }
-                Text(timeText, style = MaterialTheme.typography.headlineMedium, color = NuvioTheme.colors.TextPrimary)
+                Text(timeText, style = MaterialTheme.typography.displaySmall, color = NuvioTheme.colors.TextPrimary)
             }
-            QuickSettingsAllButton(onClick = { openSystem(Settings.ACTION_SETTINGS) })
+            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                QuickSettingsAllButton(onClick = { openSystem(Settings.ACTION_SETTINGS) })
+                Text(stringResource(R.string.quick_settings_all_settings), style = MaterialTheme.typography.labelMedium, color = NuvioTheme.colors.TextSecondary, maxLines = 1)
+            }
         }
         Spacer(Modifier.height(4.dp))
 
@@ -142,7 +151,7 @@ internal fun HomeQuickSettingsPanel(
                 onDismiss(); onOpenLibrary()
             },
             // Starts Nuvio's own screensaver (the artwork one); with it switched off, opens its settings instead.
-            QuickTile(Icons.Default.Wallpaper, stringResource(R.string.quick_settings_screensaver), null) {
+            QuickTile(Icons.Default.Wallpaper, stringResource(R.string.quick_settings_screensaver), null, art = true) {
                 val saver = ambient
                 onDismiss()
                 if (saver != null && saver.enabled) saver.show() else {
@@ -169,7 +178,7 @@ internal fun HomeQuickSettingsPanel(
             },
         ).filterNotNull()
         tiles.chunked(2).forEachIndexed { rowIndex, pair ->
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 pair.forEachIndexed { colIndex, tile ->
                     QuickSettingsTile(
                         tile,
@@ -184,31 +193,68 @@ internal fun HomeQuickSettingsPanel(
 
 private const val TV_SETTINGS_PACKAGE = "com.android.tv.settings"
 
-private class QuickTile(val icon: ImageVector, val label: String, val value: String?, val onClick: () -> Unit)
+private class QuickTile(val icon: ImageVector, val label: String, val value: String?, val art: Boolean = false, val onClick: () -> Unit)
 
+/** Google TV's Quick Settings look: big rounded frosted tiles that turn white with dark text when focused. */
 @Composable
 private fun QuickSettingsTile(tile: QuickTile, modifier: Modifier = Modifier) {
+    val shape = RoundedCornerShape(26.dp)
     Card(
         onClick = tile.onClick,
         modifier = modifier,
-        shape = CardDefaults.shape(RoundedCornerShape(16.dp)),
-        colors = CardDefaults.colors(containerColor = Color.White.copy(alpha = 0.07f), focusedContainerColor = NuvioTheme.colors.FocusBackground),
-        border = CardDefaults.border(focusedBorder = Border(BorderStroke(2.dp, NuvioTheme.colors.FocusRing), shape = RoundedCornerShape(16.dp))),
-        scale = CardDefaults.scale(focusedScale = 1f)
+        shape = CardDefaults.shape(shape),
+        colors = CardDefaults.colors(
+            containerColor = Color.White.copy(alpha = 0.10f),
+            contentColor = Color.White,
+            focusedContainerColor = Color.White,
+            focusedContentColor = Color(0xFF0E2433)
+        ),
+        border = CardDefaults.border(focusedBorder = Border.None),
+        scale = CardDefaults.scale(focusedScale = 1.03f)
     ) {
-        Row(
-            Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            Icon(tile.icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(24.dp))
-            Column(Modifier.weight(1f)) {
-                Text(tile.label, style = MaterialTheme.typography.titleSmall, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                tile.value?.let {
-                    Text(it, style = MaterialTheme.typography.bodySmall, color = Color.White.copy(alpha = 0.65f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Box(Modifier.fillMaxWidth().height(76.dp)) {
+            if (tile.art) ScreensaverTileArt(Modifier.matchParentSize())
+            Row(
+                Modifier.fillMaxSize().padding(horizontal = 18.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                if (!tile.art) Icon(tile.icon, contentDescription = null, tint = LocalContentColor.current, modifier = Modifier.size(24.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(tile.label, style = MaterialTheme.typography.titleMedium, color = LocalContentColor.current, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    tile.value?.let {
+                        Text(it, style = MaterialTheme.typography.bodySmall, color = LocalContentColor.current.copy(alpha = 0.7f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
                 }
             }
         }
+    }
+}
+
+/** The Screensaver tile's picture, as on Google TV: a moon and soft hills along the bottom. */
+@Composable
+private fun ScreensaverTileArt(modifier: Modifier) {
+    androidx.compose.foundation.Canvas(modifier) {
+        val w = size.width
+        val h = size.height
+        drawCircle(Color.White.copy(alpha = 0.45f), radius = h * 0.17f, center = androidx.compose.ui.geometry.Offset(w * 0.09f, h * 0.58f))
+        fun hills(top: Float, phase: Float, color: Color) {
+            val path = androidx.compose.ui.graphics.Path().apply {
+                moveTo(0f, h)
+                lineTo(0f, h * top)
+                val steps = 24
+                for (i in 0..steps) {
+                    val x = w * i / steps
+                    val y = h * top + h * 0.08f * kotlin.math.sin((i.toFloat() / steps) * 6.28f * 1.5f + phase)
+                    lineTo(x, y)
+                }
+                lineTo(w, h)
+                close()
+            }
+            drawPath(path, color)
+        }
+        hills(0.80f, 0f, Color(0xFF6FB6E0).copy(alpha = 0.55f))
+        hills(0.88f, 2f, Color(0xFF9AD0F0).copy(alpha = 0.6f))
     }
 }
 
@@ -217,17 +263,22 @@ private fun QuickSettingsAllButton(onClick: () -> Unit) {
     Card(
         onClick = onClick,
         shape = CardDefaults.shape(CircleShape),
-        colors = CardDefaults.colors(containerColor = Color.White.copy(alpha = 0.07f), focusedContainerColor = NuvioTheme.colors.FocusBackground),
-        border = CardDefaults.border(focusedBorder = Border(BorderStroke(2.dp, NuvioTheme.colors.FocusRing), shape = CircleShape)),
-        scale = CardDefaults.scale(focusedScale = 1f)
+        colors = CardDefaults.colors(
+            containerColor = Color.White.copy(alpha = 0.10f),
+            contentColor = Color.White,
+            focusedContainerColor = Color.White,
+            focusedContentColor = Color(0xFF0E2433)
+        ),
+        border = CardDefaults.border(focusedBorder = Border.None),
+        scale = CardDefaults.scale(focusedScale = 1.05f)
     ) {
-        Row(
-            Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            Icon(Icons.Default.Settings, contentDescription = null, tint = Color.White, modifier = Modifier.size(22.dp))
-            Text(stringResource(R.string.quick_settings_all_settings), style = MaterialTheme.typography.titleSmall, color = Color.White, maxLines = 1)
+        Box(Modifier.size(56.dp), contentAlignment = Alignment.Center) {
+            Icon(
+                Icons.Default.Settings,
+                contentDescription = stringResource(R.string.quick_settings_all_settings),
+                tint = LocalContentColor.current,
+                modifier = Modifier.size(26.dp)
+            )
         }
     }
 }
