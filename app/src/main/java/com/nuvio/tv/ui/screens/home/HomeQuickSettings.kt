@@ -40,12 +40,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -119,7 +122,7 @@ internal fun HomeQuickSettingsPanel(
     val googleHomePanel = remember { googleHomePanelIntent(context) }
     val audioOutputPicker = remember { audioOutputPickerIntent(context) }
 
-    Column(modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 // The weather to the right of the date (the same reading as under Home's clock).
@@ -131,15 +134,24 @@ internal fun HomeQuickSettingsPanel(
                     }
                     HomeWeatherInline()
                 }
-                Text(timeText, style = MaterialTheme.typography.displaySmall, color = NuvioTheme.colors.TextPrimary)
+                Text(timeText, style = MaterialTheme.typography.headlineMedium, color = NuvioTheme.colors.TextPrimary)
             }
-            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                QuickSettingsAllButton(onClick = { openSystem(Settings.ACTION_SETTINGS) })
-                Text(stringResource(R.string.quick_settings_all_settings), style = MaterialTheme.typography.labelMedium, color = NuvioTheme.colors.TextSecondary, maxLines = 1)
+            // "All settings" shows only while the gear has the highlight, as on Google TV.
+            var gearFocused by remember { mutableStateOf(false) }
+            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                QuickSettingsAllButton(
+                    modifier = Modifier.onFocusChanged { gearFocused = it.hasFocus },
+                    onClick = { openSystem(Settings.ACTION_SETTINGS) }
+                )
+                Text(
+                    stringResource(R.string.quick_settings_all_settings),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = NuvioTheme.colors.TextSecondary,
+                    maxLines = 1,
+                    modifier = Modifier.alpha(if (gearFocused) 1f else 0f)
+                )
             }
         }
-        Spacer(Modifier.height(4.dp))
-
         val tiles = listOf(
             QuickTile(Icons.Default.Apps, stringResource(R.string.apps_title), null, onClick = onOpenApps),
             QuickTile(Icons.Default.Home, stringResource(R.string.home_drawer_nuvio_settings), null) {
@@ -178,7 +190,7 @@ internal fun HomeQuickSettingsPanel(
             },
         ).filterNotNull()
         tiles.chunked(2).forEachIndexed { rowIndex, pair ->
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 pair.forEachIndexed { colIndex, tile ->
                     QuickSettingsTile(
                         tile,
@@ -195,10 +207,10 @@ private const val TV_SETTINGS_PACKAGE = "com.android.tv.settings"
 
 private class QuickTile(val icon: ImageVector, val label: String, val value: String?, val art: Boolean = false, val onClick: () -> Unit)
 
-/** Google TV's Quick Settings look: big rounded frosted tiles that turn white with dark text when focused. */
+/** Google TV's Quick Settings look: rounded frosted tiles that turn white with dark text when focused. */
 @Composable
 private fun QuickSettingsTile(tile: QuickTile, modifier: Modifier = Modifier) {
-    val shape = RoundedCornerShape(26.dp)
+    val shape = RoundedCornerShape(18.dp)
     Card(
         onClick = tile.onClick,
         modifier = modifier,
@@ -212,18 +224,18 @@ private fun QuickSettingsTile(tile: QuickTile, modifier: Modifier = Modifier) {
         border = CardDefaults.border(focusedBorder = Border.None),
         scale = CardDefaults.scale(focusedScale = 1.03f)
     ) {
-        Box(Modifier.fillMaxWidth().height(76.dp)) {
+        Box(Modifier.fillMaxWidth().height(52.dp)) {
             if (tile.art) ScreensaverTileArt(Modifier.matchParentSize())
             Row(
-                Modifier.fillMaxSize().padding(horizontal = 18.dp),
+                Modifier.fillMaxSize().padding(horizontal = 14.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(14.dp)
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                if (!tile.art) Icon(tile.icon, contentDescription = null, tint = LocalContentColor.current, modifier = Modifier.size(24.dp))
+                Icon(tile.icon, contentDescription = null, tint = LocalContentColor.current, modifier = Modifier.size(20.dp))
                 Column(Modifier.weight(1f)) {
-                    Text(tile.label, style = MaterialTheme.typography.titleMedium, color = LocalContentColor.current, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(tile.label, style = MaterialTheme.typography.titleSmall, color = LocalContentColor.current, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     tile.value?.let {
-                        Text(it, style = MaterialTheme.typography.bodySmall, color = LocalContentColor.current.copy(alpha = 0.7f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(it, style = MaterialTheme.typography.labelSmall, color = LocalContentColor.current.copy(alpha = 0.7f), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }
             }
@@ -231,13 +243,13 @@ private fun QuickSettingsTile(tile: QuickTile, modifier: Modifier = Modifier) {
     }
 }
 
-/** The Screensaver tile's picture, as on Google TV: a moon and soft hills along the bottom. */
+/** The Screensaver tile's picture, as on Google TV: a moon at the right and low hills along the bottom, clear of the label. */
 @Composable
 private fun ScreensaverTileArt(modifier: Modifier) {
     androidx.compose.foundation.Canvas(modifier) {
         val w = size.width
         val h = size.height
-        drawCircle(Color.White.copy(alpha = 0.45f), radius = h * 0.17f, center = androidx.compose.ui.geometry.Offset(w * 0.09f, h * 0.58f))
+        drawCircle(Color.White.copy(alpha = 0.45f), radius = h * 0.13f, center = androidx.compose.ui.geometry.Offset(w * 0.86f, h * 0.38f))
         fun hills(top: Float, phase: Float, color: Color) {
             val path = androidx.compose.ui.graphics.Path().apply {
                 moveTo(0f, h)
@@ -245,7 +257,7 @@ private fun ScreensaverTileArt(modifier: Modifier) {
                 val steps = 24
                 for (i in 0..steps) {
                     val x = w * i / steps
-                    val y = h * top + h * 0.08f * kotlin.math.sin((i.toFloat() / steps) * 6.28f * 1.5f + phase)
+                    val y = h * top + h * 0.05f * kotlin.math.sin((i.toFloat() / steps) * 6.28f * 1.5f + phase)
                     lineTo(x, y)
                 }
                 lineTo(w, h)
@@ -253,15 +265,16 @@ private fun ScreensaverTileArt(modifier: Modifier) {
             }
             drawPath(path, color)
         }
-        hills(0.80f, 0f, Color(0xFF6FB6E0).copy(alpha = 0.55f))
-        hills(0.88f, 2f, Color(0xFF9AD0F0).copy(alpha = 0.6f))
+        hills(0.86f, 0f, Color(0xFF6FB6E0).copy(alpha = 0.5f))
+        hills(0.92f, 2f, Color(0xFF9AD0F0).copy(alpha = 0.55f))
     }
 }
 
 @Composable
-private fun QuickSettingsAllButton(onClick: () -> Unit) {
+private fun QuickSettingsAllButton(modifier: Modifier = Modifier, onClick: () -> Unit) {
     Card(
         onClick = onClick,
+        modifier = modifier,
         shape = CardDefaults.shape(CircleShape),
         colors = CardDefaults.colors(
             containerColor = Color.White.copy(alpha = 0.10f),
@@ -272,12 +285,12 @@ private fun QuickSettingsAllButton(onClick: () -> Unit) {
         border = CardDefaults.border(focusedBorder = Border.None),
         scale = CardDefaults.scale(focusedScale = 1.05f)
     ) {
-        Box(Modifier.size(56.dp), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) {
             Icon(
                 Icons.Default.Settings,
                 contentDescription = stringResource(R.string.quick_settings_all_settings),
                 tint = LocalContentColor.current,
-                modifier = Modifier.size(26.dp)
+                modifier = Modifier.size(22.dp)
             )
         }
     }
