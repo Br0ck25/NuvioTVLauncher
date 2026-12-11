@@ -136,6 +136,8 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 
 private const val MODERN_HORIZONTAL_FOCUS_DEBOUNCE_MS = 140L
 private const val POSTER_PREFETCH_DISTANCE = 1
+/** About a screen of posters across at the default poster size. */
+private const val ROW_FIRST_SCREEN_PREFETCH = 9
 private const val NESTED_PREFETCH_COUNT = 2
 
 internal val LocalVerticalRowsScrolling = compositionLocalOf<State<Boolean>> { mutableStateOf(false) }
@@ -751,10 +753,12 @@ internal fun ModernRowSection(
                         .build()
                 )
             }
-            // Prefetch initial visible + ahead items immediately when row appears
+            // When a row is built (the page list builds the next row just before it scrolls in), fetch its whole first
+            // screen of pictures, not just the first: scrolling down fast reached rows whose other posters only
+            // started loading as they came on screen, and the pictures arriving mid-scroll made it jitter.
             val items = currentRowState.value.items.list
             withContext(Dispatchers.IO) {
-                for (i in 0 until minOf(POSTER_PREFETCH_DISTANCE, items.size)) {
+                for (i in 0 until minOf(ROW_FIRST_SCREEN_PREFETCH, items.size)) {
                     val item = items.getOrNull(i) ?: continue
                     val (wPx, hPx) = when (item.payload) {
                         is ModernPayload.InstalledApp -> 0 to 0
