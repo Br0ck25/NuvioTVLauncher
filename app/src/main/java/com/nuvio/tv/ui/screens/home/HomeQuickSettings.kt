@@ -313,7 +313,7 @@ private fun ScreensaverTileArt(modifier: Modifier) {
     androidx.compose.foundation.Canvas(modifier) {
         val w = size.width
         val h = size.height
-        drawCircle(Color.White.copy(alpha = 0.10f), radius = h * 0.15f, center = androidx.compose.ui.geometry.Offset(w * 0.80f, h * 0.36f))
+        drawCircle(Color.White.copy(alpha = 0.18f), radius = h * 0.15f, center = androidx.compose.ui.geometry.Offset(w * 0.80f, h * 0.36f))
         fun hills(top: Float, phase: Float, color: Color) {
             val path = androidx.compose.ui.graphics.Path().apply {
                 moveTo(0f, h)
