@@ -344,6 +344,9 @@ fun SettingsScreen(
     // The rail's item kept from the last visit (Remotes & Buttons, say) would otherwise be the one focus goes back
     // to, and focusing it opens it: the requested section is the rail's item too.
     remember(launchCategory) { if (launchCategory != null) railFocusCategoryName = launchCategory.name }
+    // A section asked for by another page is held, by name, until the user presses a key: until then focus landing on
+    // another rail item (however it gets there) can't open that item, and is sent back to the asked-for one.
+    var launchHold by remember { mutableStateOf(launchCategory) }
     val railFocusCategory = railFocusCategoryName
         ?.let { name -> SettingsCategory.entries.firstOrNull { it.name == name } }
         // The name surviving is not enough. Which categories the rail shows depends on the profile
@@ -487,6 +490,7 @@ fun SettingsScreen(
             allowDetailAutofocus = true
             selectedCategory = wanted
             railFocusCategoryName = wanted.name
+            launchHold = wanted
             pendingContentFocusCategory = wanted
             pendingContentFocusRequestId += 1L
         }
@@ -568,6 +572,7 @@ fun SettingsScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
+            .onPreviewKeyEvent { if (it.type == KeyEventType.KeyDown) launchHold = null; false }
             .background(NuvioTheme.colors.Background)
             .padding(
                 start = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxl, 0.dp), // Full width on the phone
@@ -610,7 +615,10 @@ fun SettingsScreen(
             var focusedTabCategory by remember { mutableStateOf<SettingsCategory?>(null) }
             var lastRailFocusChangeMs by remember { mutableLongStateOf(0L) }
             val selectFocusedTab: (SettingsCategory) -> Unit = { category ->
-                if (selectedCategory != category) {
+                val held = launchHold
+                if (held != null && category != held) {
+                    runCatching { railFocusRequesters[held]?.requestFocus() }
+                } else if (selectedCategory != category) {
                     searchJump = null
                     returnToSearch = false
                     if (category == SettingsCategory.INTEGRATION) {
