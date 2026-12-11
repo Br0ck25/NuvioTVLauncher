@@ -360,7 +360,11 @@ internal fun ScreensaverClock(modifier: Modifier = Modifier) {
     val shadow = androidx.compose.ui.graphics.Shadow(Color.Black.copy(alpha = 0.5f), androidx.compose.ui.geometry.Offset(0f, 2f), 8f)
     val line = androidx.compose.ui.text.TextStyle(fontSize = 16.sp, shadow = shadow)
     androidx.compose.foundation.layout.Column(modifier, horizontalAlignment = Alignment.End) {
-        Text(withSmallAmPm(time), color = Color.White, style = androidx.compose.ui.text.TextStyle(fontSize = 44.sp, fontWeight = FontWeight.Normal, shadow = shadow))
+        // Home's clock face, so the AM/PM sits small and centred on the digits as it does there.
+        Text(
+            withSmallAmPm(time), color = Color.White, maxLines = 1,
+            style = androidx.compose.ui.text.TextStyle(fontFamily = ClockFamily, fontWeight = FontWeight.Light, fontSize = 44.sp, lineHeight = 44.sp, shadow = shadow)
+        )
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(date, color = Color.White.copy(alpha = 0.8f), style = line)
             HomeWeather.now.collectAsState().value?.let { weather ->
