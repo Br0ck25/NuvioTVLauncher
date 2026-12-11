@@ -69,6 +69,7 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
@@ -2233,14 +2234,19 @@ private fun LegacySidebarScaffold(
             animationSpec = tween(NuvioMotion.tokens.durations.medium),
             label = "rootContentInset"
         )
-        // Live TV fork pages keep the old rule: room for the menu only while it's showing.
+        // Live TV fork pages keep the old rule: room for the menu only while it's showing. It slides only when the
+        // collapse setting changes. Coming back from full screen it is there at once: sliding in then made the guide
+        // and the Sports video box grow and shrink to fit over a third of a second, the video lagging behind its box.
+        val collapseChanged = remember { mutableStateOf(sidebarCollapsed) }.let { last ->
+            (last.value != sidebarCollapsed).also { SideEffect { last.value = sidebarCollapsed } }
+        }
         val forkPageInset by animateDpAsState(
             targetValue = if (showSidebar && !sidebarCollapsed) {
                 NuvioLayout.tokens.sidebarContentOffset
             } else {
                 NuvioTheme.spacing.none
             },
-            animationSpec = tween(NuvioMotion.tokens.durations.medium),
+            animationSpec = if (collapseChanged) tween(NuvioMotion.tokens.durations.medium) else androidx.compose.animation.core.snap(),
             label = "forkPageInset"
         )
         Box(
