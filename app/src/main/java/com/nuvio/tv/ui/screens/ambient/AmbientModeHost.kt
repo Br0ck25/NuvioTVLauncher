@@ -14,6 +14,8 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalView
@@ -87,8 +89,12 @@ fun AmbientModeHost(
                     .fillMaxSize()
                     .pointerInput(Unit) { detectTapGestures { controller.dismiss() } }
             )
-            // A large clock with the weather under it, in the middle of the screen.
-            com.nuvio.tv.ui.screens.home.ScreensaverClock(Modifier.align(androidx.compose.ui.Alignment.Center))
+            // A large clock with the date and weather under it, top right where Home's clock is.
+            com.nuvio.tv.ui.screens.home.ScreensaverClock(
+                Modifier
+                    .align(androidx.compose.ui.Alignment.TopEnd)
+                    .padding(top = 28.dp, end = 48.dp) // Home bar spacing
+            )
         }
     }
 }
