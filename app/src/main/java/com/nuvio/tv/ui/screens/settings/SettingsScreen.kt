@@ -341,6 +341,9 @@ fun SettingsScreen(
     // opening anything does not change it either. Saveable so returning from the sidebar, or from
     // a screen a category opened, comes back to the item the user left from.
     var railFocusCategoryName by rememberSaveable { mutableStateOf<String?>(null) }
+    // The rail's item kept from the last visit (Remotes & Buttons, say) would otherwise be the one focus goes back
+    // to, and focusing it opens it: the requested section is the rail's item too.
+    remember(launchCategory) { if (launchCategory != null) railFocusCategoryName = launchCategory.name }
     val railFocusCategory = railFocusCategoryName
         ?.let { name -> SettingsCategory.entries.firstOrNull { it.name == name } }
         // The name surviving is not enough. Which categories the rail shows depends on the profile
@@ -483,6 +486,7 @@ fun SettingsScreen(
             returnToSearch = false
             allowDetailAutofocus = true
             selectedCategory = wanted
+            railFocusCategoryName = wanted.name
             pendingContentFocusCategory = wanted
             pendingContentFocusRequestId += 1L
         }
