@@ -74,11 +74,13 @@ fun LauncherPanelHeader(title: String, overline: String? = null, leading: (@Comp
 fun LauncherMenuDialog(
     title: String,
     onDismiss: () -> Unit,
+    /** A small line under the name (what Play would do: "Resume S1E3"). */
+    subtitle: String? = null,
     onHome: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
     NuvioDialog(onDismiss = onDismiss, title = "", width = 420.dp) {
-        LauncherPanelHeader(title = title)
+        LauncherPanelHeader(title = title, overline = subtitle)
         Column(
             modifier = Modifier
                 .weight(1f, fill = false)
