@@ -344,7 +344,7 @@ private fun ClockWithWeather(modifier: Modifier = Modifier) {
 }
 
 /** The time, to the right of Settings. Follows the TV's 12/24-hour setting and updates on the minute. */
-/** The screensaver's clock, top right: the time large, then the date and the weather, with a soft shadow over the art. */
+/** The screensaver's clock, top right and kept small (Google TV's style): the time, then the date and weather on one line. */
 @Composable
 internal fun ScreensaverClock(modifier: Modifier = Modifier) {
     val context = LocalContext.current
@@ -356,19 +356,17 @@ internal fun ScreensaverClock(modifier: Modifier = Modifier) {
             kotlinx.coroutines.delay(60_000L - now % 60_000L)
         }
     }
-    val date = remember(time) { java.text.SimpleDateFormat("EEEE, MMMM d", Locale.getDefault()).format(java.util.Date()) }
-    val shadow = androidx.compose.ui.graphics.Shadow(Color.Black.copy(alpha = 0.6f), androidx.compose.ui.geometry.Offset(0f, 3f), 14f)
+    val date = remember(time) { java.text.SimpleDateFormat("EEE d MMM", Locale.getDefault()).format(java.util.Date()) }
+    val shadow = androidx.compose.ui.graphics.Shadow(Color.Black.copy(alpha = 0.5f), androidx.compose.ui.geometry.Offset(0f, 2f), 8f)
+    val line = androidx.compose.ui.text.TextStyle(fontSize = 16.sp, shadow = shadow)
     androidx.compose.foundation.layout.Column(modifier, horizontalAlignment = Alignment.End) {
-        Text(time, color = Color.White, style = androidx.compose.ui.text.TextStyle(fontSize = 96.sp, fontWeight = FontWeight.Light, shadow = shadow))
-        Text(date, color = Color.White.copy(alpha = 0.85f), style = androidx.compose.ui.text.TextStyle(fontSize = 26.sp, shadow = shadow))
-        HomeWeather.now.collectAsState().value?.let { weather ->
-            Row(
-                Modifier.padding(top = 6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                Icon(weather.icon, contentDescription = null, tint = Color.White.copy(alpha = 0.9f), modifier = Modifier.size(32.dp))
-                Text("${weather.degrees}°", color = Color.White.copy(alpha = 0.9f), style = androidx.compose.ui.text.TextStyle(fontSize = 30.sp, shadow = shadow))
+        Text(withSmallAmPm(time), color = Color.White, style = androidx.compose.ui.text.TextStyle(fontSize = 44.sp, fontWeight = FontWeight.Normal, shadow = shadow))
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(date, color = Color.White.copy(alpha = 0.8f), style = line)
+            HomeWeather.now.collectAsState().value?.let { weather ->
+                androidx.compose.foundation.layout.Spacer(Modifier.width(4.dp))
+                Icon(weather.icon, contentDescription = null, tint = Color.White.copy(alpha = 0.8f), modifier = Modifier.size(16.dp))
+                Text("${weather.degrees}°", color = Color.White.copy(alpha = 0.8f), style = line)
             }
         }
     }
