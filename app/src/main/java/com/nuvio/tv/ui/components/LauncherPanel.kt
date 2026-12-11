@@ -65,6 +65,9 @@ fun LauncherPanelHeader(title: String, overline: String? = null, leading: (@Comp
     }
 }
 
+/** The gear panel's dark glass: near-black grey, slightly see-through. Long-hold menus use it too. */
+val LauncherGlass = Color(0xFF16191E).copy(alpha = 0.90f)
+
 /**
  * A long-hold menu: the item's name, then one [LauncherRow] per action, scrolling (focus carries it) when there are
  * more than fit. Every long-hold menu uses it (apps, posters, Continue Watching, episodes, Live TV), so they all look
@@ -79,7 +82,11 @@ fun LauncherMenuDialog(
     onHome: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    NuvioDialog(onDismiss = onDismiss, title = "", width = 420.dp) {
+    NuvioDialog(
+        onDismiss = onDismiss, title = "", width = 420.dp,
+        containerBrush = androidx.compose.ui.graphics.SolidColor(LauncherGlass),
+        containerBorderColor = Color.White.copy(alpha = 0.12f)
+    ) {
         LauncherPanelHeader(title = title, overline = subtitle)
         Column(
             modifier = Modifier
