@@ -50,7 +50,13 @@ class StreamBestPickViewModel @Inject constructor(playerSettingsDataStore: Playe
  * is. Select it to play that link. Nothing when auto-play is set to anything other than Best quality.
  */
 @Composable
-internal fun StreamBestPickCard(streams: List<Stream>, onPlay: (Stream) -> Unit, modifier: Modifier = Modifier) {
+internal fun StreamBestPickCard(
+    streams: List<Stream>,
+    onPlay: (Stream) -> Unit,
+    modifier: Modifier = Modifier,
+    /** Whether the card is on screen, so the source chips above can send Down to it. */
+    onShown: (Boolean) -> Unit = {}
+) {
     val viewModel: StreamBestPickViewModel = hiltViewModel()
     val settings by viewModel.settings.collectAsState(initial = null)
     val current = settings?.takeIf { it.streamAutoPlayMode == StreamAutoPlayMode.QUALITY_RANK } ?: return
@@ -59,6 +65,10 @@ internal fun StreamBestPickCard(streams: List<Stream>, onPlay: (Stream) -> Unit,
         value = withContext(Dispatchers.Default) { bestPick(streams, current) }
     }
     val stream = pick ?: return
+    androidx.compose.runtime.DisposableEffect(Unit) {
+        onShown(true)
+        onDispose { onShown(false) }
+    }
     Card(
         onClick = { onPlay(stream) },
         modifier = modifier.fillMaxWidth().padding(bottom = 8.dp),

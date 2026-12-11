@@ -46,6 +46,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
@@ -874,6 +875,8 @@ private fun RightStreamSection(
         }
     }
     val chipListState = rememberLazyListState()
+    val bestPickFocus = remember { FocusRequester() }
+    var bestPickShown by remember { mutableStateOf(false) }
     fun onAddonFilterSelectedGuarded(addon: String?) {
         userMovedFromFirstResult = true
         val targetRequester = if (addon == null) {
@@ -990,8 +993,11 @@ private fun RightStreamSection(
                     }
                 }
 
-                // Addon filter chips
-                Box(modifier = Modifier.height(NuvioTheme.spacing.huge)) {
+                // Addon filter chips. Down goes to the Play best box when it's there: on its own, the search from a
+                // chip passed it by and landed in the source list.
+                Box(modifier = Modifier.height(NuvioTheme.spacing.huge).focusProperties {
+                    if (bestPickShown) down = bestPickFocus
+                }) {
                     androidx.compose.animation.AnimatedVisibility(
                         visible = downloadMode || sourceChips.isNotEmpty() || (!isLoading && availableAddons.isNotEmpty()),
                         enter = fadeIn(animationSpec = tween(300)),
@@ -1017,7 +1023,9 @@ private fun RightStreamSection(
                 }
 
                 // Best quality's pick for this TV, and why (Nuvio One's Play best box).
-                if (!downloadMode && sharedStream == null && streams.isNotEmpty()) StreamBestPickCard(streams, onStreamSelected)
+                if (!downloadMode && sharedStream == null && streams.isNotEmpty()) {
+                    StreamBestPickCard(streams, onStreamSelected, Modifier.focusRequester(bestPickFocus), onShown = { bestPickShown = it })
+                }
 
                 if (sourceNotice != null) {
                     Text(
