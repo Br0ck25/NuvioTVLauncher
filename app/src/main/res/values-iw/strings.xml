@@ -176,8 +176,6 @@
     <string name="cw_action_go_to_details">מעבר לפרטים</string>
     <string name="cw_action_start_from_beginning">צפייה מההתחלה</string>
     <string name="cw_action_remove">הסרה</string>
-    <string name="cw_dialog_subtitle">מה לעשות עם הפריט הזה?</string>
-    <string name="home_poster_dialog_subtitle">פעולות עבור הכותרת הזו</string>
 
     <string name="catalog_from_addon">מ-%1$s</string>
     <string name="action_see_all">הצגת הכול</string>
@@ -213,7 +211,6 @@
     <string name="episodes_play">הפעלה</string>
     <string name="episodes_open_comments">פתיחת תגובות לפרק</string>
     <string name="play_manually">הפעלה ידנית</string>
-    <string name="episodes_season_actions">פעולות עבור העונה הזו</string>
 
     <string name="detail_added_to_library">התווסף לספרייה</string>
     <string name="detail_removed_from_library">הוסר מהספרייה</string>

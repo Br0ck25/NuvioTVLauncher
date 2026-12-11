@@ -14,10 +14,6 @@ import androidx.compose.material.icons.filled.Restore
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.Wallpaper
 import androidx.compose.material.icons.filled.VisibilityOff
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -29,8 +25,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.input.key.onPreviewKeyEvent
-import android.view.KeyEvent as AndroidKeyEvent
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
@@ -83,55 +77,35 @@ fun InstalledAppActionsDialog(
         AppIconChoiceDialog(app = app, chooser = iconChooser, onDismiss = { choosingIcon = false })
     }
     if (choosingBackground) AppBackgroundDialog(app = app, onDismiss = { choosingBackground = false })
-    // The app's own menu look (NuvioDialog, like a poster's options). It also ignores the select key
-    // that is still down from the long-press, so letting go doesn't pick the first option.
-    NuvioDialog(onDismiss = onDismiss, title = "", width = 420.dp) {
-        LauncherPanelHeader(title = app.label)
-        // Up to ten buttons: more than fits under the title on a TV, so the list takes what room the dialog has
-        // and scrolls (focus carries it) instead of cutting the last buttons off.
-        Column(
-            modifier = Modifier
-                .weight(1f, fill = false)
-                .verticalScroll(rememberScrollState())
-                .onPreviewKeyEvent { event ->
-                val native = event.nativeKeyEvent
-                if (native.keyCode == AndroidKeyEvent.KEYCODE_HOME) {
-                    if (native.action == AndroidKeyEvent.ACTION_UP) onHome()
-                    return@onPreviewKeyEvent true
-                }
-                false
-            },
-            verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
-        ) {
-            LauncherRow(stringResource(R.string.app_action_open), icon = Icons.Default.PlayArrow, onClick = { onDismiss(); onOpen() }, modifier = Modifier.focusRequester(first))
-            if (onMove != null) LauncherRow(stringResource(R.string.app_action_move), icon = Icons.Default.OpenWith, enabled = canMove, onClick = { onDismiss(); onMove() })
-            if (onSetHidden != null) {
-                LauncherRow(
-                    stringResource(if (app.hidden) R.string.app_action_show_on_home else R.string.app_action_hide_from_home),
-                    icon = if (app.hidden) Icons.Default.Visibility else Icons.Default.VisibilityOff,
-                    onClick = { onDismiss(); onSetHidden(!app.hidden) }
-                )
-            }
-            if (onSetHiddenOnPage != null) {
-                LauncherRow(
-                    stringResource(if (app.hiddenOnPage) R.string.app_action_show_on_page else R.string.app_action_hide_from_page),
-                    icon = if (app.hiddenOnPage) Icons.Default.Visibility else Icons.Default.VisibilityOff,
-                    onClick = { onDismiss(); onSetHiddenOnPage(!app.hiddenOnPage) }
-                )
-            }
-            if (onSetPinned != null) {
-                LauncherRow(
-                    stringResource(if (app.pinned) R.string.app_action_unpin_from_menu else R.string.app_action_pin_to_menu),
-                    icon = Icons.Default.PushPin,
-                    onClick = { onDismiss(); onSetPinned(!app.pinned) }
-                )
-            }
-            LauncherRow(stringResource(R.string.app_action_rename), icon = Icons.Default.Edit, onClick = { renaming = true })
-            LauncherRow(stringResource(R.string.app_action_info), icon = Icons.Default.Info, onClick = { onDismiss(); onAppInfo() })
-            if (iconChooser != null) {
-                LauncherRow(stringResource(R.string.app_action_change_icon), icon = Icons.Default.Image, chevron = true, onClick = { choosingIcon = true })
-                LauncherRow(stringResource(R.string.app_action_change_background), icon = Icons.Default.Wallpaper, chevron = true, onClick = { choosingBackground = true })
-            }
+    LauncherMenuDialog(title = app.label, onDismiss = onDismiss, onHome = onHome) {
+        LauncherRow(stringResource(R.string.app_action_open), icon = Icons.Default.PlayArrow, onClick = { onDismiss(); onOpen() }, modifier = Modifier.focusRequester(first))
+        if (onMove != null) LauncherRow(stringResource(R.string.app_action_move), icon = Icons.Default.OpenWith, enabled = canMove, onClick = { onDismiss(); onMove() })
+        if (onSetHidden != null) {
+            LauncherRow(
+                stringResource(if (app.hidden) R.string.app_action_show_on_home else R.string.app_action_hide_from_home),
+                icon = if (app.hidden) Icons.Default.Visibility else Icons.Default.VisibilityOff,
+                onClick = { onDismiss(); onSetHidden(!app.hidden) }
+            )
+        }
+        if (onSetHiddenOnPage != null) {
+            LauncherRow(
+                stringResource(if (app.hiddenOnPage) R.string.app_action_show_on_page else R.string.app_action_hide_from_page),
+                icon = if (app.hiddenOnPage) Icons.Default.Visibility else Icons.Default.VisibilityOff,
+                onClick = { onDismiss(); onSetHiddenOnPage(!app.hiddenOnPage) }
+            )
+        }
+        if (onSetPinned != null) {
+            LauncherRow(
+                stringResource(if (app.pinned) R.string.app_action_unpin_from_menu else R.string.app_action_pin_to_menu),
+                icon = Icons.Default.PushPin,
+                onClick = { onDismiss(); onSetPinned(!app.pinned) }
+            )
+        }
+        LauncherRow(stringResource(R.string.app_action_rename), icon = Icons.Default.Edit, onClick = { renaming = true })
+        LauncherRow(stringResource(R.string.app_action_info), icon = Icons.Default.Info, onClick = { onDismiss(); onAppInfo() })
+        if (iconChooser != null) {
+            LauncherRow(stringResource(R.string.app_action_change_icon), icon = Icons.Default.Image, chevron = true, onClick = { choosingIcon = true })
+            LauncherRow(stringResource(R.string.app_action_change_background), icon = Icons.Default.Wallpaper, chevron = true, onClick = { choosingBackground = true })
         }
     }
 }

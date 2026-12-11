@@ -169,8 +169,6 @@
     <string name="cw_action_go_to_details">Přejít na podrobnosti</string>
     <string name="cw_action_start_from_beginning">Přehrát od začátku</string>
     <string name="cw_action_remove">Odebrat</string>
-    <string name="cw_dialog_subtitle">Vyberte, co chcete s touto položkou udělat.</string>
-    <string name="home_poster_dialog_subtitle">Akce titulu</string>
 
     <string name="catalog_from_addon">od %1$s</string>
     <string name="action_see_all">Zobrazit vše</string>
@@ -203,7 +201,6 @@
     <string name="episodes_play">Přehrát</string>
     <string name="episodes_open_comments">Otevřít komentáře k epizodě</string>
     <string name="play_manually">Přehrát ručně</string>
-    <string name="episodes_season_actions">Akce sezóny</string>
 
     <string name="detail_added_to_library">Přidáno do knihovny</string>
     <string name="detail_removed_from_library">Odebráno z knihovny</string>

@@ -124,8 +124,6 @@
     <string name="cw_action_go_to_details">Idi na detalje</string>
     <string name="cw_action_start_from_beginning">Počni ispočetka</string>
     <string name="cw_action_remove">Ukloni</string>
-    <string name="cw_dialog_subtitle">Odaberi šta želiš uraditi s ovom stavkom.</string>
-    <string name="home_poster_dialog_subtitle">Akcije za naslov</string>
 
     <!-- CatalogRowSection -->
     <string name="catalog_from_addon">od %1$s</string>
@@ -157,7 +155,6 @@
     <string name="episodes_mark_previous_watched">Označi prethodne u ovoj sezoni kao odgledane</string>
     <string name="episodes_play">Pusti</string>
     <string name="play_manually">Pusti ručno</string>
-    <string name="episodes_season_actions">Akcije za sezonu</string>
 
     <!-- MetaDetailsViewModel -->
     <string name="detail_added_to_library">Dodano u biblioteku</string>

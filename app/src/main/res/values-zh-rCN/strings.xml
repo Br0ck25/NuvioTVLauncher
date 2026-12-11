@@ -165,8 +165,6 @@
     <string name="cw_action_go_to_details">前往详情</string>
     <string name="cw_action_start_from_beginning">从头播放</string>
     <string name="cw_action_remove">移除</string>
-    <string name="cw_dialog_subtitle">选择您要对此项目进行的操作。</string>
-    <string name="home_poster_dialog_subtitle">标题操作</string>
 
     <string name="catalog_from_addon">来自 %1$s</string>
     <string name="action_see_all">查看全部</string>
@@ -199,7 +197,6 @@
     <string name="episodes_play">播放</string>
     <string name="episodes_open_comments">打开剧集评论</string>
     <string name="play_manually">手动播放</string>
-    <string name="episodes_season_actions">季操作</string>
 
     <string name="detail_added_to_library">已加入媒体库</string>
     <string name="detail_removed_from_library">已从媒体库移除</string>

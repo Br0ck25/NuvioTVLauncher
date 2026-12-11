@@ -165,8 +165,6 @@
     <string name="cw_action_go_to_details">詳細へ</string>
     <string name="cw_action_start_from_beginning">最初から再生</string>
     <string name="cw_action_remove">削除</string>
-    <string name="cw_dialog_subtitle">このアイテムに対する操作を選択してください</string>
-    <string name="home_poster_dialog_subtitle">タイトルの操作</string>
 
     <string name="catalog_from_addon">%1$s から</string>
     <string name="action_see_all">すべて表示</string>
@@ -199,7 +197,6 @@
     <string name="episodes_play">再生</string>
     <string name="episodes_open_comments">エピソードコメントを開く</string>
     <string name="play_manually">手動で再生</string>
-    <string name="episodes_season_actions">シーズンの操作</string>
 
     <string name="detail_added_to_library">ライブラリに追加しました</string>
     <string name="detail_removed_from_library">ライブラリから削除しました</string>

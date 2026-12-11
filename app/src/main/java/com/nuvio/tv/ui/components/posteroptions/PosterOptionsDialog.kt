@@ -7,6 +7,15 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Bookmarks
+import androidx.compose.material.icons.filled.BookmarkRemove
+import androidx.compose.material.icons.filled.BookmarkAdd
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.RemoveDone
+import androidx.compose.material.icons.filled.CheckCircle
+import com.nuvio.tv.ui.components.LauncherRow
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -73,89 +82,30 @@ fun PosterOptionsDialog(
         primaryFocusRequester.requestFocus()
     }
 
-    NuvioDialog(
-        onDismiss = onDismiss,
-        title = title,
-        subtitle = stringResource(R.string.home_poster_dialog_subtitle)
-    ) {
-        Button(
-            onClick = onDetails,
-            modifier = Modifier
-                .fillMaxWidth()
-                .focusRequester(primaryFocusRequester),
-            colors = ButtonDefaults.colors(
-                containerColor = NuvioTheme.colors.BackgroundCard,
-                contentColor = NuvioTheme.colors.TextPrimary
-            )
-        ) {
-            Text(stringResource(R.string.cw_action_go_to_details))
-        }
-
-        Button(
-            onClick = onToggleLibrary,
+    com.nuvio.tv.ui.components.LauncherMenuDialog(title = title, onDismiss = onDismiss) {
+        LauncherRow(stringResource(R.string.cw_action_go_to_details), icon = Icons.Default.Info, onClick = onDetails, modifier = Modifier.focusRequester(primaryFocusRequester))
+        LauncherRow(
+            when {
+                showManageLists -> stringResource(R.string.library_manage_lists)
+                isInLibrary -> stringResource(R.string.hero_remove_from_library)
+                else -> stringResource(R.string.hero_add_to_library)
+            },
+            icon = when {
+                showManageLists -> Icons.Default.Bookmarks
+                isInLibrary -> Icons.Default.BookmarkRemove
+                else -> Icons.Default.BookmarkAdd
+            },
             enabled = !isLibraryPending,
-            modifier = Modifier.fillMaxWidth(),
-            colors = ButtonDefaults.colors(
-                containerColor = NuvioTheme.colors.BackgroundCard,
-                contentColor = NuvioTheme.colors.TextPrimary
-            )
-        ) {
-            Text(
-                if (showManageLists) {
-                    stringResource(R.string.library_manage_lists)
-                } else {
-                    if (isInLibrary) {
-                        stringResource(R.string.hero_remove_from_library)
-                    } else {
-                        stringResource(R.string.hero_add_to_library)
-                    }
-                }
-            )
-        }
-
-        if (bellLabel != null) {
-            Button(
-                onClick = onBell,
-                modifier = Modifier.fillMaxWidth(),
-                colors = ButtonDefaults.colors(
-                    containerColor = NuvioTheme.colors.BackgroundCard,
-                    contentColor = NuvioTheme.colors.TextPrimary
-                )
-            ) {
-                Text(bellLabel)
-            }
-        }
-
-        if (extraLabel != null) {
-            Button(
-                onClick = onExtra,
-                modifier = Modifier.fillMaxWidth(),
-                colors = ButtonDefaults.colors(
-                    containerColor = NuvioTheme.colors.BackgroundCard,
-                    contentColor = NuvioTheme.colors.TextPrimary
-                )
-            ) {
-                Text(extraLabel)
-            }
-        }
-
-        Button(
-            onClick = onToggleWatched,
+            onClick = onToggleLibrary
+        )
+        if (bellLabel != null) LauncherRow(bellLabel, icon = Icons.Default.Notifications, onClick = onBell)
+        if (extraLabel != null) LauncherRow(extraLabel, icon = Icons.Default.Edit, onClick = onExtra)
+        LauncherRow(
+            stringResource(if (isWatched) R.string.hero_mark_unwatched else R.string.hero_mark_watched),
+            icon = if (isWatched) Icons.Default.RemoveDone else Icons.Default.CheckCircle,
             enabled = !isWatchedPending,
-            modifier = Modifier.fillMaxWidth(),
-            colors = ButtonDefaults.colors(
-                containerColor = NuvioTheme.colors.BackgroundCard,
-                contentColor = NuvioTheme.colors.TextPrimary
-            )
-        ) {
-            Text(
-                if (isWatched) {
-                    stringResource(R.string.hero_mark_unwatched)
-                } else {
-                    stringResource(R.string.hero_mark_watched)
-                }
-            )
-        }
+            onClick = onToggleWatched
+        )
     }
 }
 
@@ -301,7 +251,7 @@ fun PosterOptionsHost(
                 }
                 controller.dismiss()
             },
-            bellLabel = bell?.let { if (it.on) "Turn off the bell" else "Ring the bell (new episodes on your Calendar)" },
+            bellLabel = bell?.let { if (it.on) "Turn Off the Bell" else "Ring the Bell for New Episodes" },
             onBell = {
                 bell?.toggle?.invoke()
                 controller.dismiss()

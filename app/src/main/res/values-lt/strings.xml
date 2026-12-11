@@ -60,8 +60,6 @@
     <string name="cw_action_go_to_details">Eiti į informaciją</string>
     <string name="cw_action_start_from_beginning">Pradėti iš pradžių</string>
     <string name="cw_action_remove">Pašalinti</string>
-    <string name="cw_dialog_subtitle">Pasirinkite, ką norite daryti su šiuo elementu.</string>
-    <string name="home_poster_dialog_subtitle">Pavadinimo veiksmai</string>
 
     <!-- CatalogRowSection -->
     <string name="catalog_from_addon">iš %1$s</string>
@@ -92,7 +90,6 @@
     <string name="episodes_mark_previous_watched">Pažymėti ankstesnes šio sezono serijas kaip žiūrėtas</string>
     <string name="episodes_play">Leisti</string>
     <string name="play_manually">Leisti rankiniu būdu</string>
-    <string name="episodes_season_actions">Sezono veiksmai</string>
 
     <!-- MetaDetailsViewModel -->
     <string name="detail_added_to_library">Pridėta į biblioteką</string>

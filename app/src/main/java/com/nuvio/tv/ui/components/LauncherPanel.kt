@@ -4,6 +4,9 @@ package com.nuvio.tv.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,6 +21,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import android.view.KeyEvent as AndroidKeyEvent
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -57,6 +62,36 @@ fun LauncherPanelHeader(title: String, overline: String? = null, leading: (@Comp
                 Text(overline.uppercase(), color = OverlineColor, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 1.2.sp)
             }
         }
+    }
+}
+
+/**
+ * A long-hold menu: the item's name, then one [LauncherRow] per action, scrolling (focus carries it) when there are
+ * more than fit. Every long-hold menu uses it (apps, posters, Continue Watching, episodes, Live TV), so they all look
+ * alike. NuvioDialog underneath ignores the select key still down from the long-press. [onHome]: Home was pressed.
+ */
+@Composable
+fun LauncherMenuDialog(
+    title: String,
+    onDismiss: () -> Unit,
+    onHome: (() -> Unit)? = null,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    NuvioDialog(onDismiss = onDismiss, title = "", width = 420.dp) {
+        LauncherPanelHeader(title = title)
+        Column(
+            modifier = Modifier
+                .weight(1f, fill = false)
+                .verticalScroll(rememberScrollState())
+                .onPreviewKeyEvent { event ->
+                    val native = event.nativeKeyEvent
+                    if (onHome == null || native.keyCode != AndroidKeyEvent.KEYCODE_HOME) return@onPreviewKeyEvent false
+                    if (native.action == AndroidKeyEvent.ACTION_UP) onHome()
+                    true
+                },
+            verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
+            content = content
+        )
     }
 }
 

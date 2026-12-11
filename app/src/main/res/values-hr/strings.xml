@@ -177,8 +177,6 @@
     <string name="cw_action_go_to_details">Idi na detalje</string>
     <string name="cw_action_start_from_beginning">Kreni od početka</string>
     <string name="cw_action_remove">Ukloni</string>
-    <string name="cw_dialog_subtitle">Odaberi što želiš napraviti s ovom stavkom.</string>
-    <string name="home_poster_dialog_subtitle">Radnje za naslov</string>
 
     <string name="catalog_from_addon">iz %1$s</string>
     <string name="action_see_all">Prikaži sve</string>
@@ -214,7 +212,6 @@
     <string name="episodes_play">Reproduciraj</string>
     <string name="episodes_open_comments">Otvori komentare epizode</string>
     <string name="play_manually">Reproduciraj ručno</string>
-    <string name="episodes_season_actions">Radnje za sezonu</string>
 
     <string name="detail_added_to_library">Dodano u biblioteku</string>
     <string name="detail_removed_from_library">Uklonjeno iz biblioteke</string>

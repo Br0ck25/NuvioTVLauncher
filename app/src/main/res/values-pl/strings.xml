@@ -41,8 +41,6 @@
     </plurals>
     <string name="cw_action_go_to_details">Przejdź do szczegółów</string>
     <string name="cw_action_remove">Usuń</string>
-    <string name="cw_dialog_subtitle">Wybierz co chcesz zrobić z tym elementem.</string>
-    <string name="home_poster_dialog_subtitle">Akcje tytułu</string>
 
     <!-- CatalogRowSection -->
     <string name="catalog_from_addon">z %1$s</string>
@@ -73,7 +71,6 @@
     <string name="episodes_mark_previous_watched">Oznacz poprzednie w tym sezonie jako obejrzane</string>
     <string name="episodes_play">Odtwórz</string>
     <string name="play_manually">Odtwórz ręcznie</string>
-    <string name="episodes_season_actions">Akcje sezonu</string>
 
     <!-- MetaDetailsViewModel -->
     <string name="detail_added_to_library">Dodano do biblioteki</string>

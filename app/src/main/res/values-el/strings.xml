@@ -173,8 +173,6 @@
   <string name="cw_action_go_to_details">Μετάβαση σε λεπτομέρειες</string>
   <string name="cw_action_start_from_beginning">Έναρξη από την αρχή</string>
   <string name="cw_action_remove">Αφαίρεση</string>
-  <string name="cw_dialog_subtitle">Επιλέξτε τι θέλετε να κάνετε με αυτό το στοιχείο.</string>
-  <string name="home_poster_dialog_subtitle">Ενέργειες τίτλου</string>
   <!-- CatalogRowSection -->
   <string name="catalog_from_addon">από %1$s</string>
   <string name="action_see_all">Προβολή όλων</string>
@@ -208,7 +206,6 @@
   <string name="episodes_play">Αναπαραγωγή</string>
   <string name="episodes_open_comments">Άνοιγμα σχολίων επεισοδίου</string>
   <string name="play_manually">Αναπαραγωγή χειροκίνητα</string>
-  <string name="episodes_season_actions">Ενέργειες σεζόν</string>
   <!-- MetaDetailsViewModel -->
   <string name="detail_added_to_library">Προστέθηκε στη βιβλιοθήκη</string>
   <string name="detail_removed_from_library">Αφαιρέθηκε από τη βιβλιοθήκη</string>

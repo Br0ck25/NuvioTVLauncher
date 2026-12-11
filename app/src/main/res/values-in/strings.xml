@@ -169,8 +169,6 @@
     <string name="cw_action_go_to_details">Lihat detail</string>
     <string name="cw_action_start_from_beginning">Mulai dari awal</string>
     <string name="cw_action_remove">Hapus</string>
-    <string name="cw_dialog_subtitle">Pilih apa yang ingin Anda lakukan dengan item ini.</string>
-    <string name="home_poster_dialog_subtitle">Aksi judul</string>
 
     <!-- CatalogRowSection -->
     <string name="catalog_from_addon">dari %1$s</string>
@@ -204,7 +202,6 @@
     <string name="episodes_play">Putar</string>
     <string name="episodes_open_comments">Buka komentar episode</string>
     <string name="play_manually">Putar secara manual</string>
-    <string name="episodes_season_actions">Aksi musim</string>
 
     <!-- MetaDetailsViewModel -->
     <string name="detail_added_to_library">Ditambahkan ke pustaka</string>

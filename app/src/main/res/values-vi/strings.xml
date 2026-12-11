@@ -173,8 +173,6 @@
     <string name="cw_action_go_to_details">Xem chi tiết</string>
     <string name="cw_action_start_from_beginning">Xem từ đầu</string>
     <string name="cw_action_remove">Xóa</string>
-    <string name="cw_dialog_subtitle">Chọn thao tác cho mục này.</string>
-    <string name="home_poster_dialog_subtitle">Thao tác trên thanh tiêu đề</string>
 
     <string name="catalog_from_addon">từ %1$s</string>
     <string name="action_see_all">Xem tất cả</string>
@@ -210,7 +208,6 @@
     <string name="episodes_play">Phát</string>
     <string name="episodes_open_comments">Mở bình luận tập phim</string>
     <string name="play_manually">Chọn nguồn phát</string>
-    <string name="episodes_season_actions">Thao tác với mùa phim</string>
 
     <string name="detail_added_to_library">Đã thêm vào thư viện</string>
     <string name="detail_removed_from_library">Đã xóa khỏi thư viện</string>

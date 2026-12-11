@@ -153,8 +153,6 @@
     <string name="cw_action_go_to_details">বিস্তারিত দেখুন</string>
     <string name="cw_action_start_from_beginning">শুরু থেকে শুরু করুন</string>
     <string name="cw_action_remove">সরান</string>
-    <string name="cw_dialog_subtitle">এই আইটেমটি নিয়ে আপনি কী করতে চান তা বেছে নিন।</string>
-    <string name="home_poster_dialog_subtitle">টাইটেল অ্যাকশন</string>
     <string name="catalog_from_addon">%1$s থেকে</string>
     <string name="action_see_all">সবগুলো দেখুন</string>
     <string name="action_load_more">আরও লোড করুন</string>
@@ -184,7 +182,6 @@
     <string name="episodes_play">প্লে</string>
     <string name="episodes_open_comments">এপিসোডের কমেন্ট ওপেন করুন</string>
     <string name="play_manually">ম্যানুয়ালি প্লে করুন</string>
-    <string name="episodes_season_actions">সিজন অ্যাকশন</string>
     <string name="detail_added_to_library">লাইব্রেরিতে যোগ করা হয়েছে</string>
     <string name="detail_removed_from_library">লাইব্রেরি থেকে সরিয়ে নেওয়া হয়েছে</string>
     <string name="detail_episode_marked_watched">এপিসোডটি দেখা হয়েছে হিসেবে মার্ক করা হয়েছে</string>

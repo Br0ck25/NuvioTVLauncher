@@ -186,8 +186,6 @@
     <string name="cw_action_go_to_details">التفاصيل</string>
     <string name="cw_action_start_from_beginning">البدء من البداية</string>
     <string name="cw_action_remove">إزالة</string>
-    <string name="cw_dialog_subtitle">اختر الإجراء المطلوب.</string>
-    <string name="home_poster_dialog_subtitle">خيارات العنوان</string>
 
     <!-- CatalogRowSection -->
     <string name="catalog_from_addon">من %1$s</string>
@@ -224,7 +222,6 @@
     <string name="episodes_play">تشغيل</string>
     <string name="episodes_open_comments">فتح تعليقات الحلقة</string>
     <string name="play_manually">تشغيل يدوي</string>
-    <string name="episodes_season_actions">إجراءات الموسم</string>
 
     <!-- MetaDetailsViewModel -->
     <string name="detail_added_to_library">تمت الإضافة للمكتبة</string>

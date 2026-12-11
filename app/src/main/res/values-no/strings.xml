@@ -76,8 +76,6 @@
     <string name="cw_action_go_to_details">Gå til detaljer</string>
     <string name="cw_action_start_from_beginning">Start fra begynnelsen</string>
     <string name="cw_action_remove">Fjern</string>
-    <string name="cw_dialog_subtitle">Velg hva du vil gjøre med denne gjenstanden.</string>
-    <string name="home_poster_dialog_subtitle">Tittelhandlinger</string>
 
     <!-- CatalogRowSection -->
     <string name="catalog_from_addon">fra %1$s</string>
@@ -108,7 +106,6 @@
     <string name="episodes_mark_previous_watched">Merk tidligere i denne sesongen som sett</string>
     <string name="episodes_play">Spill av</string>
     <string name="play_manually">Spill av manuelt</string>
-    <string name="episodes_season_actions">Sesonghandlinger</string>
 
     <!-- MetaDetailsViewModel -->
     <string name="detail_added_to_library">Lagt til i biblioteket</string>

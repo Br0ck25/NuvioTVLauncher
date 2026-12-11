@@ -169,8 +169,6 @@
     <string name="cw_action_go_to_details">Zu den Details gehen</string>
     <string name="cw_action_start_from_beginning">Von Anfang an starten</string>
     <string name="cw_action_remove">Entfernen</string>
-    <string name="cw_dialog_subtitle">Wählen Sie aus, was Sie mit diesem Element tun möchten.</string>
-    <string name="home_poster_dialog_subtitle">Titelaktionen</string>
 
     <!-- CatalogRowSection -->
     <string name="catalog_from_addon">aus %1$s</string>
@@ -204,7 +202,6 @@
     <string name="episodes_play">Abspielen</string>
     <string name="episodes_open_comments">Episoden-Kommentare öffnen</string>
     <string name="play_manually">Manuell abspielen</string>
-    <string name="episodes_season_actions">Aktionen für Staffel</string>
 
     <!-- MetaDetailsViewModel -->
     <string name="detail_added_to_library">Zur Bibliothek hinzugefügt</string>

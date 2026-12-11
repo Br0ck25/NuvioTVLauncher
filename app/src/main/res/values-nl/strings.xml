@@ -165,8 +165,6 @@
     <string name="cw_action_go_to_details">Naar details gaan</string>
     <string name="cw_action_start_from_beginning">Vanaf het begin starten</string>
     <string name="cw_action_remove">Verwijderen</string>
-    <string name="cw_dialog_subtitle">Kies wat je wilt doen met dit item.</string>
-    <string name="home_poster_dialog_subtitle">Titelacties</string>
 
     <string name="catalog_from_addon">van %1$s</string>
     <string name="action_see_all">Alles bekijken</string>
@@ -202,7 +200,6 @@
     <string name="episodes_play">Afspelen</string>
     <string name="episodes_open_comments">Reacties op aflevering openen</string>
     <string name="play_manually">Handmatig afspelen</string>
-    <string name="episodes_season_actions">Seizoensacties</string>
 
     <string name="detail_added_to_library">Toegevoegd aan bibliotheek</string>
     <string name="detail_removed_from_library">Verwijderd uit bibliotheek</string>

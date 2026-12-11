@@ -169,8 +169,6 @@
     <string name="cw_action_go_to_details">Detaylara git</string>
     <string name="cw_action_start_from_beginning">Baştan başla</string>
     <string name="cw_action_remove">Kaldır</string>
-    <string name="cw_dialog_subtitle">Bu öğe ile ne yapmak istediğinizi seçin.</string>
-    <string name="home_poster_dialog_subtitle">İçerik işlemleri</string>
 
     <!-- CatalogRowSection -->
     <string name="catalog_from_addon">Kaynak: %1$s</string>
@@ -206,7 +204,6 @@
     <string name="episodes_play">Oynat</string>
     <string name="episodes_open_comments">Yorumları Aç</string>
     <string name="play_manually">Manuel oynat</string>
-    <string name="episodes_season_actions">Sezon ayarları</string>
 
     <!-- MetaDetailsViewModel -->
     <string name="detail_added_to_library">Kütüphaneye eklendi</string>

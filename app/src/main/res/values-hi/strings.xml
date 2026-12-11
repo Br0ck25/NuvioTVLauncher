@@ -69,8 +69,6 @@
     <string name="cw_action_go_to_details">विवरण देखें</string>
     <string name="cw_action_start_from_beginning">शुरुआत से चलाएँ</string>
     <string name="cw_action_remove">हटाएँ</string>
-    <string name="cw_dialog_subtitle">इस आइटम के साथ क्या करना है चुनें।</string>
-    <string name="home_poster_dialog_subtitle">टाइटल एक्शन</string>
 
     <!-- CatalogRowSection -->
     <string name="catalog_from_addon">%1$s से</string>
@@ -101,7 +99,6 @@
     <string name="episodes_mark_previous_watched">इस सीज़न के पिछले एपिसोड को देखा हुआ मार्क करें</string>
     <string name="episodes_play">चलाएँ</string>
     <string name="play_manually">मैन्युअली चलाएँ</string>
-    <string name="episodes_season_actions">सीज़न एक्शन</string>
 
     <!-- MetaDetailsViewModel -->
     <string name="detail_added_to_library">लाइब्रेरी में जोड़ा गया</string>

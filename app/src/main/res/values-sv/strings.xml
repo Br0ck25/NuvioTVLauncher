@@ -81,8 +81,6 @@
     <string name="cw_action_go_to_details">Gå till detaljer</string>
     <string name="cw_action_start_from_beginning">Börja om från början</string>
     <string name="cw_action_remove">Ta bort</string>
-    <string name="cw_dialog_subtitle">Välj vad du vill göra med detta objekt.</string>
-    <string name="home_poster_dialog_subtitle">Åtgärder för titeln</string>
 
     <!-- CatalogRowSection -->
     <string name="catalog_from_addon">Från %1$s</string>
@@ -120,7 +118,6 @@
     <string name="episodes_play">Spela upp</string>
     <string name="episodes_open_comments">Öppna avsnittets kommentarer</string>
     <string name="play_manually">Spela upp manuellt</string>
-    <string name="episodes_season_actions">Säsongsåtgärder</string>
 
     <!-- MetaDetailsViewModel -->
     <string name="detail_added_to_library">Tillagd i biblioteket</string>

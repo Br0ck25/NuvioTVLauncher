@@ -173,8 +173,6 @@
     <string name="cw_action_go_to_details">Voir les détails</string>
     <string name="cw_action_start_from_beginning">Recommencer depuis le début</string>
     <string name="cw_action_remove">Retirer</string>
-    <string name="cw_dialog_subtitle">Choisissez l’action à effectuer pour cet élément.</string>
-    <string name="home_poster_dialog_subtitle">Actions sur le titre</string>
 
     <string name="catalog_from_addon">depuis %1$s</string>
     <string name="action_see_all">Voir tout</string>
@@ -210,7 +208,6 @@
     <string name="episodes_play">Regarder</string>
     <string name="episodes_open_comments">Ouvrir les commentaires de l’épisode</string>
     <string name="play_manually">Regarder manuellement</string>
-    <string name="episodes_season_actions">Actions sur la saison</string>
 
     <string name="detail_added_to_library">Ajouté à la bibliothèque.</string>
     <string name="cd_in_library">Dans la bibliothèque</string>

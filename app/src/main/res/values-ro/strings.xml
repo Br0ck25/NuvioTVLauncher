@@ -168,8 +168,6 @@
     <string name="cw_action_go_to_details">Mergi la detalii</string>
     <string name="cw_action_start_from_beginning">Începe de la început</string>
     <string name="cw_action_remove">Elimină</string>
-    <string name="cw_dialog_subtitle">Alege ce vrei să faci cu acest titlu.</string>
-    <string name="home_poster_dialog_subtitle">Acțiuni titlu</string>
 
     <string name="catalog_from_addon">de la %1$s</string>
     <string name="action_see_all">Vezi tot</string>
@@ -205,7 +203,6 @@
     <string name="episodes_play">Redă</string>
     <string name="episodes_open_comments">Deschide comentariile episodului</string>
     <string name="play_manually">Redă manual</string>
-    <string name="episodes_season_actions">Acțiuni sezon</string>
 
     <string name="detail_added_to_library">Adăugat în bibliotecă</string>
     <string name="detail_removed_from_library">Eliminat din bibliotecă</string>

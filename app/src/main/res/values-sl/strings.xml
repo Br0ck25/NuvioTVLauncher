@@ -158,8 +158,6 @@
     <string name="cw_action_go_to_details">Pojdi na podrobnosti</string>
     <string name="cw_action_start_from_beginning">Začni od začetka</string>											   
 	<string name="cw_action_remove">Odstrani</string>											   
-    <string name="cw_dialog_subtitle">Izberite, kaj želite storiti s tem elementom.</string>
-	<string name="home_poster_dialog_subtitle">Dejanja naslova</string>																 
     <!-- CatalogRowSection -->
     <string name="catalog_from_addon">od %1$s</string>
     <string name="action_see_all">Prikaži vse</string>
@@ -190,7 +188,6 @@
     <string name="episodes_play">Predvajaj</string>
     <string name="episodes_open_comments">Odpri komentarje epizode</string>
 	<string name="play_manually">Ročna izbira vira</string>															  
-    <string name="episodes_season_actions">Upravljanje sezone</string>
 	<!-- MetaDetailsViewModel -->																
 	<string name="detail_added_to_library">Dodano v knjižnico</string>
     <string name="detail_removed_from_library">Odstranjeno iz knjižnice</string>

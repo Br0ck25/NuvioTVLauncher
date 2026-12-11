@@ -1,14 +1,9 @@
 package com.nuvio.tv.ui.components
 
-import com.nuvio.tv.domain.model.isSeriesLikeType
-import com.nuvio.tv.ui.screens.home.LocalHomeContinueWatchingDownload
-import com.nuvio.tv.ui.screens.home.contentType
 import com.nuvio.tv.ui.screens.home.continueWatchingItemKey
 
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.compose.foundation.background
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -24,10 +19,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.MutableIntState
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
@@ -69,11 +64,8 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.tv.material3.Border
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
-import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.Text
 import com.nuvio.tv.ui.screens.home.ContinueWatchingItem
-import com.nuvio.tv.ui.screens.home.canMarkWatched
 import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.ui.platform.LocalContext
 import coil3.compose.AsyncImage
@@ -1129,149 +1121,6 @@ private fun ContinueWatchingCardText(
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
-    }
-}
-
-@OptIn(ExperimentalTvMaterial3Api::class)
-@Composable
-fun ContinueWatchingOptionsDialog(
-    item: ContinueWatchingItem,
-    onDismiss: () -> Unit,
-    onRemove: () -> Unit,
-    onDetails: () -> Unit,
-    onStartFromBeginning: () -> Unit = {},
-    showPlayManually: Boolean = false,
-    onPlayManually: () -> Unit = {},
-    onMarkWatched: () -> Unit = {},
-    /** False for a card with no details page (a YouTube video): no "Go to details" button. */
-    showDetails: Boolean = true
-) {
-    val isPlayEnabled = LocalPlaybackAvailability.current.canStream(item)
-    val download = LocalHomeContinueWatchingDownload.current(item)
-    // The first button takes the focus: Go to details, else Start from beginning, else Remove.
-    val startVisible = item is ContinueWatchingItem.InProgress && isPlayEnabled
-    val title = when (item) {
-        is ContinueWatchingItem.InProgress -> item.progress.name
-        is ContinueWatchingItem.NextUp -> item.info.name
-    }
-
-    val detailsFocusRequester = remember { FocusRequester() }
-
-    LaunchedEffect(Unit) {
-        runCatching { detailsFocusRequester.requestFocus() }
-    }
-
-    NuvioDialog(
-        onDismiss = onDismiss,
-        title = title,
-        subtitle = stringResource(R.string.cw_dialog_subtitle)
-    ) {
-        Column(
-            modifier = if (download == null) Modifier else Modifier.verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
-        ) {
-            if (showDetails) Button(
-                onClick = onDetails,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .focusRequester(detailsFocusRequester),
-                colors = ButtonDefaults.colors(
-                    containerColor = NuvioTheme.colors.BackgroundCard,
-                    contentColor = NuvioTheme.colors.TextPrimary
-                )
-            ) {
-                Text(stringResource(R.string.cw_action_go_to_details))
-            }
-
-            download?.let { action ->
-                Button(
-                    onClick = {
-                        onDismiss()
-                        action()
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = ButtonDefaults.colors(
-                        containerColor = NuvioTheme.colors.BackgroundCard,
-                        contentColor = NuvioTheme.colors.TextPrimary
-                    )
-                ) {
-                    val label = if (isSeriesLikeType(item.contentType())) R.string.home_action_download_episode
-                        else R.string.home_action_download_movie
-                    Text(stringResource(label))
-                }
-            }
-
-            // A Calendar "new episode" card can be put off until tomorrow.
-            if (item is ContinueWatchingItem.NextUp && item.info.fromCalendar && item.info.isReleaseAlert) {
-                Button(
-                    onClick = {
-                        com.nuvio.tv.livetv.calendar.CalendarHomeFeed.snooze(item.info.contentId, item.info.season, item.info.episode)
-                        onDismiss()
-                    },
-                    colors = ButtonDefaults.colors(
-                        containerColor = NuvioTheme.colors.BackgroundCard,
-                        contentColor = NuvioTheme.colors.TextPrimary
-                    ),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text("Not today (back on Home tomorrow)")
-                }
-            }
-
-            if (showPlayManually && isPlayEnabled) {
-                Button(
-                    onClick = onPlayManually,
-                    colors = ButtonDefaults.colors(
-                        containerColor = NuvioTheme.colors.BackgroundCard,
-                        contentColor = NuvioTheme.colors.TextPrimary
-                    ),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text(stringResource(R.string.play_manually))
-                }
-            }
-
-            if (item is ContinueWatchingItem.InProgress && isPlayEnabled) {
-                Button(
-                    onClick = onStartFromBeginning,
-                    colors = ButtonDefaults.colors(
-                        containerColor = NuvioTheme.colors.BackgroundCard,
-                        contentColor = NuvioTheme.colors.TextPrimary
-                    ),
-                    modifier = Modifier.fillMaxWidth().then(
-                        if (!showDetails) Modifier.focusRequester(detailsFocusRequester) else Modifier
-                    )
-                ) {
-                    Text(stringResource(R.string.cw_action_start_from_beginning))
-                }
-            }
-
-            if (item.canMarkWatched()) {
-                Button(
-                    onClick = onMarkWatched,
-                    colors = ButtonDefaults.colors(
-                        containerColor = NuvioTheme.colors.BackgroundCard,
-                        contentColor = NuvioTheme.colors.TextPrimary
-                    ),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text(stringResource(R.string.hero_mark_watched))
-                }
-            }
-
-            Button(
-                onClick = onRemove,
-                colors = ButtonDefaults.colors(
-                    containerColor = NuvioTheme.colors.BackgroundCard,
-                    contentColor = NuvioTheme.colors.TextPrimary
-                ),
-                modifier = Modifier.fillMaxWidth().then(
-                    if (!showDetails && !startVisible) Modifier.focusRequester(detailsFocusRequester) else Modifier
-                )
-            ) {
-                Text(stringResource(R.string.cw_action_remove))
-            }
-        }
     }
 }
 

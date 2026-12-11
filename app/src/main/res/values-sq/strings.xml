@@ -161,8 +161,6 @@
     <string name="cw_action_go_to_details">Shko te detajet</string>
     <string name="cw_action_start_from_beginning">Fillo nga fillimi</string>
     <string name="cw_action_remove">Hiq</string>
-    <string name="cw_dialog_subtitle">Zgjidh çfarë dëshiron të bësh me këtë artikull.</string>
-    <string name="home_poster_dialog_subtitle">Veprimet e titullit</string>
     <string name="catalog_from_addon">nga %1$s</string>
     <string name="action_see_all">Shfaq të gjitha</string>
     <string name="action_load_more">Ngarko më shumë</string>
@@ -192,7 +190,6 @@
     <string name="episodes_play">Luaj</string>
     <string name="episodes_open_comments">Hap komentet e episodit</string>
     <string name="play_manually">Luaj manualisht</string>
-    <string name="episodes_season_actions">Veprimet e sezonit</string>
     <string name="detail_added_to_library">U shtua në bibliotekë</string>
     <string name="detail_removed_from_library">U hoq nga biblioteka</string>
     <string name="detail_episode_marked_watched">Episodi u shënua si i shikuar</string>

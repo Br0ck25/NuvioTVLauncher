@@ -153,8 +153,6 @@
     <string name="cw_action_go_to_details">விவரங்களுக்கு செல்</string>
     <string name="cw_action_start_from_beginning">தொடக்கத்திலிருந்து தொடங்கு</string>
     <string name="cw_action_remove">நீக்கு</string>
-    <string name="cw_dialog_subtitle">இந்த உருப்படிக்கு என்ன செய்ய வேண்டும் என்பதை தேர்வு செய்யவும்.</string>
-    <string name="home_poster_dialog_subtitle">தலைப்பு செயல்கள்</string>
 
     <!-- CatalogRowSection -->
     <string name="catalog_from_addon">%1$s இலிருந்து</string>
@@ -188,7 +186,6 @@
     <string name="episodes_play">இயக்கு</string>
     <string name="episodes_open_comments">அத்தியாய கருத்துகளை திற</string>
     <string name="play_manually">கைமுறையாக இயக்கு</string>
-    <string name="episodes_season_actions">சீசன் செயல்கள்</string>
 
     <!-- MetaDetailsViewModel -->
     <string name="detail_added_to_library">நூலகத்தில் சேர்க்கப்பட்டது</string>

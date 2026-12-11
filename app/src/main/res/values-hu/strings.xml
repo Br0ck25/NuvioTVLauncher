@@ -172,8 +172,6 @@
     <string name="cw_action_go_to_details">Ugrás a részletekhez</string>
     <string name="cw_action_start_from_beginning">Indítás az elejétől</string>
     <string name="cw_action_remove">Eltávolítás</string>
-    <string name="cw_dialog_subtitle">Válaszd ki a műveletet.</string>
-    <string name="home_poster_dialog_subtitle">Műveletek</string>
 
     <string name="catalog_from_addon">forrás: %1$s</string>
     <string name="action_see_all">Összes megtekintése</string>
@@ -209,7 +207,6 @@
     <string name="episodes_play">Lejátszás</string>
     <string name="episodes_open_comments">Epizódkritikák megnyitása</string>
     <string name="play_manually">Lejátszás forrásválasztással</string>
-    <string name="episodes_season_actions">Évadműveletek</string>
 
     <string name="detail_added_to_library">Hozzáadva a könyvtárhoz</string>
     <string name="cd_in_library">A könyvtárban</string>

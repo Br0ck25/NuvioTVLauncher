@@ -161,8 +161,6 @@
     <string name="cw_action_go_to_details">Prejsť na detaily</string>
     <string name="cw_action_start_from_beginning">Začať od začiatku</string>
     <string name="cw_action_remove">Odobrať</string>
-    <string name="cw_dialog_subtitle">Vyberte, čo chcete s touto položkou urobiť.</string>
-    <string name="home_poster_dialog_subtitle">Možnosti titulu</string>
 
     
     <string name="cw_next_up_short">Ďalšie</string>
@@ -212,7 +210,6 @@
     <string name="episodes_play">Prehrať</string>
     <string name="episodes_open_comments">Otvoriť komentáre k epizóde</string>
     <string name="play_manually">Prehrať manuálne</string>
-    <string name="episodes_season_actions">Akcie série</string>
 
     
     <string name="detail_added_to_library">Pridané do knižnice</string>
