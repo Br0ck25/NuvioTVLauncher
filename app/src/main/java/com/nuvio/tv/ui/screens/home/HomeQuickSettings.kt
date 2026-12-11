@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.runtime.collectAsState
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.Box
@@ -252,18 +251,19 @@ private fun QuickSettingsTile(tile: QuickTile, modifier: Modifier = Modifier) {
         border = CardDefaults.border(focusedBorder = Border.None),
         scale = CardDefaults.scale(focusedScale = 1.03f)
     ) {
-        Box(Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+        // Every tile the same height, with room for a label on two lines (or a label and its value).
+        Box(Modifier.fillMaxWidth().height(60.dp)) {
             if (tile.art) ScreensaverTileArt(Modifier.matchParentSize())
             Row(
-                Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(horizontal = 14.dp, vertical = 8.dp),
+                Modifier.matchParentSize().padding(horizontal = 14.dp, vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Icon(tile.icon, contentDescription = null, tint = LocalContentColor.current, modifier = Modifier.size(20.dp))
                 Column(Modifier.weight(1f)) {
-                    Text(tile.label, style = MaterialTheme.typography.titleSmall, color = LocalContentColor.current)
+                    Text(tile.label, style = MaterialTheme.typography.titleSmall, color = LocalContentColor.current, maxLines = if (tile.value == null) 2 else 1)
                     tile.value?.let {
-                        Text(it, style = MaterialTheme.typography.labelSmall, color = LocalContentColor.current.copy(alpha = 0.7f))
+                        Text(it, style = MaterialTheme.typography.labelSmall, color = LocalContentColor.current.copy(alpha = 0.7f), maxLines = 1)
                     }
                 }
             }
