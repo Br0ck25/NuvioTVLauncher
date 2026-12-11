@@ -133,9 +133,7 @@
     
     
 <string name="self_setup_no_camera">Can\'t scan? Type this into a browser on any phone or computer on the same Wi-Fi:</string>
-<string name="self_setup_tip_scan">Scan the code with your phone</string>
-<string name="self_setup_tip_follow">Switch on what your phone asks for</string>
-<string name="self_setup_tip_rest">The rest happens by itself</string>
+<string name="self_setup_or_browser">No camera? Open %1$s in a browser on the same Wi-Fi.</string>
 <string name="self_setup_waiting">Waiting for your phone</string>
 <string name="self_setup_step_connect">Connecting to the TV…</string>
 <string name="self_setup_step_allow">On the TV, tick Always allow, then choose Allow.</string>

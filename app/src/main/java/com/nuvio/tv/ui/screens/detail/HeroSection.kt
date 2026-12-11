@@ -104,6 +104,7 @@ private const val MAX_VISIBLE_HERO_GENRES = 6
 @Composable
 fun HeroContentSection(
     meta: Meta,
+    sourceLine: SourceLine? = null,
     nextEpisode: Video?,
     nextToWatch: NextToWatch?,
     onPlayClick: () -> Unit,
@@ -412,6 +413,9 @@ fun HeroContentSection(
                         MDBListRatingsRow(ratings = mdbListRatings, order = mdbListRatingOrder)
                         Spacer(modifier = Modifier.height(14.dp))
                     }
+
+                    // Search before Play's pick (Arc's source line), above the description.
+                    sourceLine?.let { SourceLineRow(it) }
 
                     meta.description?.let { description ->
                         SynopsisDescription(
