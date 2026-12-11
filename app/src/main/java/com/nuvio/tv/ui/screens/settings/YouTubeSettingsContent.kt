@@ -177,7 +177,7 @@ internal fun YouTubeSettingsContent(
             )
             if (videoPreviews) {
                 SettingsToggleRow(
-                    title = "Preview Sound",
+                    title = "Thumbnail Previews Play with Sound",
                     subtitle = "Off plays previews muted",
                     checked = previewSound,
                     onToggle = {

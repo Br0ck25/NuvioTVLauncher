@@ -329,7 +329,7 @@
 <string name="launcher_settings_home_not_set">Not set up</string>
 <string name="launcher_settings_section_apps">App Tiles</string>
 <string name="launcher_settings_apps_row_shown">Show Apps Row on Home</string>
-<string name="launcher_settings_tile_style">Apps Style in Home Row</string>
+<string name="launcher_settings_tile_style">Apps Home Row Style</string>
 <string name="launcher_settings_tile_pill">Pill</string>
 <string name="launcher_settings_app_names">App Names</string>
 <string name="launcher_settings_names_focused">When focused</string>
@@ -345,7 +345,7 @@
 <string name="launcher_settings_home_desc_plain">Makes Home on your remote open Nuvio.</string>
 <string name="launcher_settings_apps_row_shown_desc">The row of your apps on Home, for this profile.</string>
 <string name="launcher_settings_tile_style_desc">How apps look on Home\'s Apps row.</string>
-<string name="launcher_settings_menu_tile_style">Apps Style in Menus</string>
+<string name="launcher_settings_menu_tile_style">Apps Menu Style</string>
 <string name="launcher_settings_menu_tile_style_desc">How apps look on the Apps page and in the gear panel.</string>
 <string name="launcher_settings_app_names_desc">When names show under the apps on Home.</string>
 <string name="launcher_settings_row_size">Apps Row Card Size</string>
