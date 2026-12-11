@@ -141,7 +141,7 @@ internal fun HomeQuickSettingsPanel(
         Spacer(Modifier.height(4.dp))
 
         val tiles = listOf(
-            QuickTile(Icons.Default.Apps, stringResource(R.string.apps_title), null, onOpenApps),
+            QuickTile(Icons.Default.Apps, stringResource(R.string.apps_title), null, onClick = onOpenApps),
             QuickTile(Icons.Default.Home, stringResource(R.string.home_drawer_nuvio_settings), null) {
                 // Opens Settings on its Launcher section.
                 com.nuvio.tv.launcher.SettingsCategoryLaunch.pending.value = com.nuvio.tv.ui.screens.settings.SettingsCategory.DEFAULT_LAUNCHER

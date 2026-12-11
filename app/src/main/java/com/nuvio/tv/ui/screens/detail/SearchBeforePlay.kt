@@ -58,7 +58,7 @@ internal fun SearchBeforePlay(type: String, videoId: String, season: Int?, episo
 }
 
 /** The line under the title: still searching, or the source auto-play will pick (its details joined by " · "). */
-internal data class SourceLine(val searching: Boolean, val text: String = "")
+data class SourceLine(val searching: Boolean, val text: String = "")
 
 /** Arc's source line: a spinner while searching, then a tick and the picked source. */
 @Composable
