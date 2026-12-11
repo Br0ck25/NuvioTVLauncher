@@ -24,6 +24,8 @@ class BackgroundTrailerRequest(
     val isPlaying: Boolean = true,
     val isPaused: Boolean = false,
     val muted: Boolean = false,
+    /** The details page's trailer, which takes the audio from background music (see TrailerPlayer). */
+    val takesSound: Boolean = false,
     val cropToFill: Boolean = true,
     val autoCropLetterbox: Boolean = true,
     val seekRequestToken: Int = 0,
@@ -42,6 +44,7 @@ class BackgroundTrailerRequest(
         isPlaying = isPlaying,
         isPaused = true,
         muted = muted,
+        takesSound = takesSound,
         cropToFill = cropToFill,
         autoCropLetterbox = autoCropLetterbox,
         seekRequestToken = seekRequestToken,

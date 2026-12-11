@@ -90,6 +90,11 @@ fun TrailerPlayer(
     onError: () -> Unit = {},
     onFirstFrameRendered: () -> Unit = {},
     muted: Boolean = false,
+    /**
+     * The details page's trailer: with sound it takes the audio, so music playing in the background (Nuvio Music or
+     * another app) stops for it. Elsewhere (Home's trailers) the trailer leaves whatever is playing alone.
+     */
+    takesSound: Boolean = false,
     seekRequestToken: Int = 0,
     seekDeltaMs: Long = 0L,
     onProgressChanged: (positionMs: Long, durationMs: Long) -> Unit = { _, _ -> },
@@ -158,9 +163,14 @@ fun TrailerPlayer(
     }
 
     // Configure player settings when acquired
-    LaunchedEffect(trailerPlayer, muted, cropToFill) {
+    LaunchedEffect(trailerPlayer, muted, cropToFill, takesSound) {
         val player = trailerPlayer ?: return@LaunchedEffect
         player.volume = if (muted) 0f else 1f
+        // The player is shared: every trailer says whether it takes the audio.
+        player.setAudioAttributes(
+            androidx.media3.common.AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MOVIE).build(),
+            takesSound && !muted
+        )
         player.videoScalingMode = if (cropToFill) {
             C.VIDEO_SCALING_MODE_SCALE_TO_FIT_WITH_CROPPING
         } else {

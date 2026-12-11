@@ -704,6 +704,7 @@ fun MetaDetailsScreen(
                                 videoUrl = url,
                                 audioUrl = uiState.trailerAudioUrl,
                                 isPaused = isTrailerPaused,
+                                takesSound = true,
                                 cropToFill = uiState.isBackgroundTrailerPlaying,
                                 autoCropLetterbox = uiState.isBackgroundTrailerPlaying,
                                 onEnded = { viewModel.onEvent(MetaDetailsEvent.OnTrailerEnded) }
@@ -3642,6 +3643,7 @@ private fun BackdropLayer(
                     videoUrl = trailerUrl,
                     audioUrl = trailerAudioUrl,
                     isPaused = isTrailerPlaybackPaused,
+                    takesSound = true,
                     cropToFill = isBackgroundTrailerPlaying,
                     autoCropLetterbox = isBackgroundTrailerPlaying,
                     seekRequestToken = if (showTrailerControls) trailerSeekToken else 0,
@@ -3666,6 +3668,7 @@ private fun BackdropLayer(
                 trailerAudioUrl = trailerAudioUrl,
                 isPlaying = isTrailerPlaying || isBackgroundTrailerPlaying,
                 isPaused = isTrailerPlaybackPaused,
+                takesSound = true,
                 seekRequestToken = if (showTrailerControls) trailerSeekToken else 0,
                 seekDeltaMs = if (showTrailerControls) trailerSeekDeltaMs else 0L,
                 onRemoteKey = onTrailerControlKey,
