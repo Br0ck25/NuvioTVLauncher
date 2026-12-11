@@ -47,7 +47,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.layout.layout
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -527,18 +526,17 @@ private fun HomeCard(
 
 /** How long the Live TV row takes to slide open / closed on the home screen. */
 /**
- * Modern layout: the page's vertical list, so closing the row (the highlight goes down to Continue Watching) can keep the
- * rows below it still on screen while the row gives its space back. Null in the other layouts.
+ * Modern layout: the page's vertical list. Its being there marks Modern, where the row stays built while closed (see
+ * LiveTvRowVisibility). Null in the other layouts.
  */
 val LocalLiveTvPageListState = androidx.compose.runtime.staticCompositionLocalOf<androidx.compose.foundation.lazy.LazyListState?> { null }
 
 /**
  * Shows [content] while [open], fading in and out. With the page's list available (Modern), the row stays built while
- * closed, with no height, invisible and its cards not reachable by the remote, so opening doesn't build every card and picture in
- * the frame Up is pressed (the stutter on the way up). Closing fades it out at full height while the page scrolls to
- * the new highlight, then takes its height away in one step with the list scrolled back by the same amount in that
- * frame, so nothing on screen moves. (It used to shrink over another 220 ms, laying the whole page out again every
- * frame: the lag on the way down.)
+ * closed, with no height, invisible and its cards not reachable by the remote, so opening doesn't build every card and
+ * picture in the frame Up is pressed (the stutter on the way up). Closing shrinks it as it fades: taking its height away
+ * in one step, with the list scrolled back to match, jumped whenever the list was already at the top (nothing to scroll
+ * back), then sprang back as the highlight settled.
  */
 @Composable
 private fun LiveTvRowVisibility(
@@ -554,37 +552,21 @@ private fun LiveTvRowVisibility(
         ) { content() }
         return
     }
-    var fullHeightPx by remember { androidx.compose.runtime.mutableIntStateOf(0) }
-    var collapsed by remember { mutableStateOf(!open) }
-    val fade by androidx.compose.animation.core.animateFloatAsState(
-        targetValue = if (open) 1f else 0f,
-        animationSpec = androidx.compose.animation.core.tween(if (open) OPEN_MS else CLOSE_MS),
-        label = "liveRowFade"
-    )
+    // Opening is instant (the row is already built); closing fades and shrinks together. The height is read only
+    // while laying out, so the shrink re-places the page each frame without recomposing anything.
+    val shown = remember { androidx.compose.animation.core.Animatable(if (open) 1f else 0f) }
     androidx.compose.runtime.LaunchedEffect(open) {
-        if (open) {
-            collapsed = false
-        } else if (!collapsed) {
-            kotlinx.coroutines.delay(CLOSE_MS.toLong())
-            // The rows below move up by the row's height; scroll the list back by the same so they stay put.
-            // (Measured on a TiVo: the opposite sign doubled the jump and pushed Continue Watching off the top.)
-            pageList.dispatchRawDelta(-fullHeightPx.toFloat())
-            collapsed = true
-        }
+        if (open) shown.snapTo(1f) else shown.animateTo(0f, androidx.compose.animation.core.tween(CLOSE_MS))
     }
     Box(
         modifier = Modifier
             .clipToBounds()
             .layout { measurable, constraints ->
                 val placeable = measurable.measure(constraints)
-                layout(placeable.width, if (collapsed) 0 else placeable.height) { placeable.place(0, 0) }
+                layout(placeable.width, (placeable.height * shown.value).toInt()) { placeable.place(0, 0) }
             }
     ) {
-        Box(
-            modifier = Modifier
-                .onSizeChanged { fullHeightPx = it.height }
-                .graphicsLayer { alpha = fade }
-        ) { content() }
+        Box(Modifier.graphicsLayer { alpha = shown.value }) { content() }
     }
 }
 
