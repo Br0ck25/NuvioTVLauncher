@@ -1,7 +1,6 @@
 package com.nuvio.tv.ui.screens.home
 
 import android.graphics.Bitmap
-import android.os.Build
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
@@ -18,15 +17,12 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.unit.dp
 import com.nuvio.tv.core.apps.AppBackgroundStore
 import com.nuvio.tv.core.apps.AppsRowBackdropStore
 import com.nuvio.tv.core.apps.InstalledApp
@@ -153,24 +149,26 @@ private fun AppsRowBackdropLayer(coverHero: Boolean) {
     val bitmap by produceState<Bitmap?>(initialValue = null, current?.app?.packageName, current?.app?.iconKey, showIcon, ownName) {
         value = if (current != null && showIcon && ownName == null) current.loadImage(current.app) else null
     }
-    // A picture (the app's own, or the Apps row's) replaces the app's artwork; it is not blurred.
+    // A picture (the app's own, or the Apps row's) replaces the app's artwork.
     val art = picture ?: bitmap ?: return
-    val isPicture = picture != null
+    // No blur and no layers: on Android 12+ (Google TV) a full-screen blur, inside two full-screen alpha buffers, was
+    // redrawn every frame of the fade and of the page's scroll on and off the row, which the Onn's GPU can't keep up
+    // with (the slow move to and from the row). The enlarged artwork is soft already, as it always was on Android 11.
     Box(
         Modifier
             .fillMaxSize()
-            .graphicsLayer { this.alpha = alpha.value }
+            .graphicsLayer {
+                this.alpha = alpha.value
+                compositingStrategy = CompositingStrategy.ModulateAlpha
+            }
             .then(if (coverHero) Modifier.background(Color.Black) else Modifier)
     ) {
         Image(
             bitmap = art.asImageBitmap(),
             contentDescription = null,
             contentScale = ContentScale.Crop,
-            // Blur works on Android 12 and up; older versions just show the enlarged, soft picture.
-            modifier = Modifier
-                .fillMaxSize()
-                .then(if (!isPicture && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) Modifier.blur(5.dp) else Modifier)
-                .alpha(0.85f)
+            alpha = 0.85f,
+            modifier = Modifier.fillMaxSize()
         )
         // Darker toward the bottom, where the rows and their names are.
         Box(
