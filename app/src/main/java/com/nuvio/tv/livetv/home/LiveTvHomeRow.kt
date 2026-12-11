@@ -330,7 +330,7 @@ private fun LiveTvHomeRowContent(
     val alpha by androidx.compose.animation.core.animateFloatAsState(
         1f, label = "liveRowAlpha"
     )
-    LiveTvRowVisibility(open = open, pageList = LocalLiveTvPageListState.current) {
+    LiveTvRowVisibility(open = open, pageList = LocalLiveTvPageListState.current, above = above) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -532,16 +532,29 @@ private fun HomeCard(
 val LocalLiveTvPageListState = androidx.compose.runtime.staticCompositionLocalOf<androidx.compose.foundation.lazy.LazyListState?> { null }
 
 /**
+ * Modern Home, the row above Continue Watching closing: the page's own layout lets the row's space go at once, so the
+ * highlight's scroll is worked out on the final layout, and the page's rows are drawn [offset] lower, easing to 0, so
+ * they glide up into the space. Shrinking the row a little each frame instead fought that scroll: a hard close, then
+ * the rows overshot and sprang back.
+ */
+internal object LiveTvRowSlide {
+    var fromPx by androidx.compose.runtime.mutableFloatStateOf(0f)
+    val progress = androidx.compose.animation.core.Animatable(1f)
+    /** Read while drawing (graphicsLayer), so the glide only redraws the page. */
+    fun offset() = fromPx * progress.value
+}
+
+/**
  * Shows [content] while [open], fading in and out. With the page's list available (Modern), the row stays built while
  * closed, with no height, invisible and its cards not reachable by the remote, so opening doesn't build every card and
- * picture in the frame Up is pressed (the stutter on the way up). Closing shrinks it as it fades: taking its height away
- * in one step, with the list scrolled back to match, jumped whenever the list was already at the top (nothing to scroll
- * back), then sprang back as the highlight settled.
+ * picture in the frame Up is pressed (the stutter on the way up). Opening is instant. Closing [above] Continue Watching
+ * glides the page up into the row's space (LiveTvRowSlide); below it, the row shrinks as it fades.
  */
 @Composable
 private fun LiveTvRowVisibility(
     open: Boolean,
     pageList: androidx.compose.foundation.lazy.LazyListState?,
+    above: Boolean,
     content: @Composable () -> Unit
 ) {
     if (pageList == null) {
@@ -550,6 +563,26 @@ private fun LiveTvRowVisibility(
             enter = androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(OPEN_MS)),
             exit = androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(CLOSE_MS))
         ) { content() }
+        return
+    }
+    if (above) {
+        // The row's height while open, kept without recomposing (read in layout, used when it closes).
+        val openHeight = remember { IntArray(1) }
+        androidx.compose.runtime.SideEffect { LiveTvRowSlide.fromPx = if (open) 0f else openHeight[0].toFloat() }
+        androidx.compose.runtime.LaunchedEffect(open) {
+            if (open) LiveTvRowSlide.progress.snapTo(1f)
+            else LiveTvRowSlide.progress.animateTo(0f, androidx.compose.animation.core.tween(CLOSE_MS))
+        }
+        Box(
+            modifier = Modifier.layout { measurable, constraints ->
+                val placeable = measurable.measure(constraints)
+                if (open) openHeight[0] = placeable.height
+                // Closed: no height, drawn just above where it was (the page is drawn lower while it glides).
+                layout(placeable.width, if (open) placeable.height else 0) { placeable.place(0, if (open) 0 else -placeable.height) }
+            }
+        ) {
+            Box(Modifier.graphicsLayer { alpha = if (open) 1f else LiveTvRowSlide.progress.value }) { content() }
+        }
         return
     }
     // Opening is instant (the row is already built); closing fades and shrinks together. The height is read only

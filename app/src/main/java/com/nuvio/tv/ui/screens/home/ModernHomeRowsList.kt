@@ -25,6 +25,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.runtime.snapshotFlow
 import kotlinx.coroutines.flow.collectLatest
 import androidx.compose.ui.Modifier
@@ -294,6 +295,8 @@ internal fun ModernHomeRowsList(
                 .then(if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.fillMaxHeight() else Modifier.height(rowsViewportHeight)) // Fork
                 .padding(bottom = catalogBottomPadding)
                 .clipToBounds()
+                // The Live TV row above Continue Watching closing: the rows glide up into its space.
+                .graphicsLayer { translationY = com.nuvio.tv.livetv.home.LiveTvRowSlide.offset() }
                 .focusRequester(contentFocusRequester)
                 .focusRestorer { focusRestorerRequester() }
                 .onPreviewKeyEvent { event ->
