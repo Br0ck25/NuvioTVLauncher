@@ -24,6 +24,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
+import com.nuvio.tv.core.debrid.DirectDebridResolver
 import com.nuvio.tv.core.debrid.DirectDebridStreamFilter
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.player.StreamAutoPlaySelector
@@ -35,18 +36,24 @@ import com.nuvio.tv.domain.repository.StreamRepository
 import com.nuvio.tv.ui.theme.NuvioTheme
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
+import okhttp3.OkHttpClient
+import okhttp3.Request
 
 /**
  * Search before Play (from Nuvio Arc): the details page starts the source search for what Play would play, so
  * the sources (and Best quality's pick) are ready when Play is pressed. The search is the shared one the stream
  * screen joins, so nothing is searched twice. Off in settings for addons that grab content when searched.
  * Returns Arc's source line for the page: the source auto-play will pick, shown under the title.
+ * While the page stays open it also gets the pick's link ready (see [SearchBeforePlayViewModel.warm]).
  */
 @Composable
 internal fun SearchBeforePlay(type: String, videoId: String, season: Int?, episode: Int?): State<SourceLine?> {
@@ -84,7 +91,9 @@ internal fun SourceLineRow(line: SourceLine) {
 @HiltViewModel
 class SearchBeforePlayViewModel @Inject constructor(
     private val streamRepository: StreamRepository,
-    private val playerSettingsDataStore: PlayerSettingsDataStore
+    private val playerSettingsDataStore: PlayerSettingsDataStore,
+    private val directDebridResolver: DirectDebridResolver,
+    private val okHttpClient: OkHttpClient
 ) : ViewModel() {
     private var job: Job? = null
     private val _line = MutableStateFlow<SourceLine?>(null)
@@ -121,11 +130,37 @@ class SearchBeforePlayViewModel @Inject constructor(
                     }
             }
             if (showLine) _line.value = pick?.let { SourceLine(searching = false, text = describeSource(it, settings.streamQualityRules)) }
+            pick?.let { warm(it, season, episode) }
+        }
+    }
+
+    /**
+     * Gets the pick's link ready while the title page is open, so Play skips that step: Nuvio's own debrid
+     * resolves it (kept in the resolver's cache, which Play uses); an addon link (Torrentio, Comet…) is opened
+     * for its first byte, which has the addon and the debrid service turn it into the video link, so Play's
+     * own request is answered straight away. Only on this page: leaving it cancels the wait. A link the
+     * source says isn't cached is left alone, so nothing starts downloading to the debrid account.
+     */
+    private suspend fun warm(stream: Stream, season: Int?, episode: Int?) {
+        delay(WARM_AFTER_MS)
+        if (stream.clientResolve?.isCached == false) return
+        runCatching {
+            if (directDebridResolver.shouldResolveToPlayableStream(stream)) {
+                directDebridResolver.resolveToPlayableStream(stream, season, episode)
+                return
+            }
+            val url = stream.getStreamUrl()?.takeIf { it.startsWith("http") }?.toHttpUrlOrNull() ?: return
+            if (url.host == "localhost" || url.host == "127.0.0.1") return // The built-in Usenet server
+            val request = Request.Builder().url(url).header("Range", "bytes=0-0").apply {
+                stream.behaviorHints?.proxyHeaders?.request?.forEach { (name, value) -> header(name, value) }
+            }.build()
+            withContext(Dispatchers.IO) { okHttpClient.newCall(request).execute().close() }
         }
     }
 
     private companion object {
         const val SETTLE_MS = 800L
+        const val WARM_AFTER_MS = 1_500L // On top of the search: a page opened and left again warms nothing.
     }
 }
 
