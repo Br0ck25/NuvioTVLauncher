@@ -12,6 +12,13 @@
         <package android:name="com.google.android.apps.tv.dreamx" />
         <!-- The TV's audio output picker, for the gear panel's Audio Output tile. -->
         <package android:name="com.android.systemui" />
+        <!-- The TV's Settings app, so the gear panel's tiles can find its Bluetooth and Sound pages by name. -->
+        <package android:name="com.android.tv.settings" />
+        <package android:name="com.amazon.tv.settings.v2" />
+        <package android:name="com.amazon.tv.settings" />
+        <intent>
+            <action android:name="android.settings.SETTINGS" />
+        </intent>
     </queries>
 
     <uses-permission android:name="android.permission.INTERNET" />

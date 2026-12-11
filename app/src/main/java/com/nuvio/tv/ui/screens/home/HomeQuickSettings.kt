@@ -5,6 +5,7 @@ package com.nuvio.tv.ui.screens.home
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.media.AudioDeviceInfo
 import android.media.AudioManager
 import android.provider.Settings
@@ -15,10 +16,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.runtime.collectAsState
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -53,7 +54,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Border
 import androidx.tv.material3.Card
@@ -85,26 +85,32 @@ internal fun HomeQuickSettingsPanel(
 ) {
     val context = LocalContext.current
     val ambient = com.nuvio.tv.ui.screens.ambient.LocalAmbientIdleController.current
-    // Android TV has no public page for some of these (Bluetooth, Screensaver), and where two apps answer one
-    // (Sound, Display) a chooser would pop up: try the TV Settings app first, then any app, then the main Settings
-    // page, so a tile always leads somewhere.
-    fun openSystem(action: String) {
-        for (candidate in listOf(action, Settings.ACTION_SETTINGS)) {
-            for (pkg in listOf(TV_SETTINGS_PACKAGE, null)) {
-                try {
-                    val intent = Intent(candidate).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                    if (pkg != null) intent.setPackage(pkg)
-                    // Some TVs (Shield) answer a page they don't have with Android's "Can't find an app" box
-                    // instead of an error: treat that as not there, and try the next way.
-                    val target = context.packageManager.resolveActivity(intent, 0)?.activityInfo
-                    if (target != null && target.name.endsWith("ResolverActivity")) continue
-                    context.startActivity(intent)
-                    onDismiss()
-                    return
-                } catch (_: ActivityNotFoundException) {
-                } catch (_: SecurityException) {
-                }
-            }
+    // Some TVs answer a page they don't have with Android's "Can't find an app" box (Shield), or with the main
+    // Settings page itself: treat either as not there unless the main page is what's wanted, and try the next way.
+    val mainSettings = remember { context.packageManager.resolveActivity(Intent(Settings.ACTION_SETTINGS), 0)?.activityInfo?.name }
+    fun start(intent: Intent, mainIsFine: Boolean = false): Boolean = try {
+        val target = context.packageManager.resolveActivity(intent, 0)?.activityInfo
+        if (target != null && (target.name.endsWith("ResolverActivity") || (!mainIsFine && target.name == mainSettings))) false
+        else { context.startActivity(intent); onDismiss(); true }
+    } catch (_: ActivityNotFoundException) { false } catch (_: SecurityException) { false }
+
+    // Android TV has no public page for some of these, and boxes name theirs differently (Shield's "Remotes &
+    // accessories", Fire TV's "Controllers & Bluetooth"). Each tile tries, in order: its own page in the TV's
+    // Settings app found by [pageNames] (when [namedFirst]), the standard page (TV Settings first, so Sound and
+    // Display don't pop up a chooser), its page by name, and last the main Settings page, so it always leads somewhere.
+    fun openSystem(action: String, pageNames: List<String> = emptyList(), namedFirst: Boolean = false) {
+        val named = { settingsPageByName(context, pageNames)?.let { start(it) } == true }
+        if (namedFirst && named()) return
+        for (pkg in listOf(TV_SETTINGS_PACKAGE, null)) {
+            val intent = Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            if (pkg != null) intent.setPackage(pkg)
+            if (start(intent)) return
+        }
+        if (!namedFirst && named()) return
+        for (pkg in listOf(TV_SETTINGS_PACKAGE, null)) {
+            val intent = Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            if (pkg != null) intent.setPackage(pkg)
+            if (start(intent, mainIsFine = true)) return
         }
     }
 
@@ -172,13 +178,12 @@ internal fun HomeQuickSettingsPanel(
                 }
             },
             QuickTile(Icons.Default.SettingsEthernet, stringResource(R.string.quick_settings_network), null) { openSystem(Settings.ACTION_WIFI_SETTINGS) },
-            QuickTile(Icons.Default.Bluetooth, stringResource(R.string.quick_settings_bluetooth), null) { openSystem(Settings.ACTION_BLUETOOTH_SETTINGS) },
+            QuickTile(Icons.Default.Bluetooth, stringResource(R.string.quick_settings_bluetooth), null) { openSystem(Settings.ACTION_BLUETOOTH_SETTINGS, BLUETOOTH_PAGES) },
             QuickTile(Icons.Default.Tv, stringResource(R.string.quick_settings_display), null) { openSystem(Settings.ACTION_DISPLAY_SETTINGS) },
             // The TV's own output picker (speakers, HDMI, Bluetooth headphones) where it has one, else Display & Sound.
             QuickTile(Icons.Default.VolumeUp, stringResource(R.string.quick_settings_audio_output), audioOutput) {
-                val picker = audioOutputPicker
-                if (picker != null && runCatching { context.startActivity(picker) }.isSuccess) onDismiss()
-                else openSystem(Settings.ACTION_SOUND_SETTINGS)
+                // Shield answers the standard Sound page with nothing at all, so its own page comes first.
+                if (audioOutputPicker?.let { start(it) } != true) openSystem(Settings.ACTION_SOUND_SETTINGS, SOUND_PAGES, namedFirst = true)
             },
             QuickTile(Icons.Default.Accessibility, stringResource(R.string.quick_settings_accessibility), null) { openSystem(Settings.ACTION_ACCESSIBILITY_SETTINGS) },
             // Google TV's own Google Home panel (smart home devices), where the TV has one; as Projectivy does.
@@ -205,6 +210,29 @@ internal fun HomeQuickSettingsPanel(
 
 private const val TV_SETTINGS_PACKAGE = "com.android.tv.settings"
 
+// Settings apps to look in for a page by name, besides whichever answers the main Settings page.
+private val SETTINGS_PACKAGES = listOf(TV_SETTINGS_PACKAGE, "com.amazon.tv.settings.v2", "com.amazon.tv.settings")
+// Page names, best first: Shield and Android TV's "Remotes & accessories", Fire TV's "Controllers & Bluetooth".
+private val BLUETOOTH_PAGES = listOf("Accessories", "ConnectedDevices", "BluetoothSettings", "Bluetooth", "Controllers", "Remotes")
+private val SOUND_PAGES = listOf("DisplaySound", "SoundSettings", "SoundActivity", "AudioSettings", "Sound", "Audio")
+// Pages that need something passed in, or are a pop-up step rather than a menu.
+private val NOT_A_MENU = listOf("Pair", "Dialog", "Request", "Receiver", "Confirm", "Add", "Rename", "Unpair")
+
+/** The TV Settings app's page whose name has one of [names] (the first name that matches wins), or null. */
+private fun settingsPageByName(context: Context, names: List<String>): Intent? = runCatching {
+    if (names.isEmpty()) return@runCatching null
+    val pm = context.packageManager
+    val main = pm.resolveActivity(Intent(Settings.ACTION_SETTINGS), 0)?.activityInfo?.packageName
+    val pages = (listOfNotNull(main) + SETTINGS_PACKAGES).distinct().flatMap { pkg ->
+        runCatching { pm.getPackageInfo(pkg, PackageManager.GET_ACTIVITIES).activities?.toList() }.getOrNull().orEmpty()
+    }.filter { page ->
+        val name = page.name.substringAfterLast('.')
+        page.exported && page.permission == null && NOT_A_MENU.none { name.contains(it, ignoreCase = true) }
+    }
+    names.firstNotNullOfOrNull { wanted -> pages.firstOrNull { it.name.substringAfterLast('.').contains(wanted, ignoreCase = true) } }
+        ?.let { Intent().setClassName(it.packageName, it.name).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
+}.getOrNull()
+
 private class QuickTile(val icon: ImageVector, val label: String, val value: String?, val art: Boolean = false, val onClick: () -> Unit)
 
 /** Google TV's Quick Settings look: rounded frosted tiles that turn white with dark text when focused. */
@@ -224,18 +252,18 @@ private fun QuickSettingsTile(tile: QuickTile, modifier: Modifier = Modifier) {
         border = CardDefaults.border(focusedBorder = Border.None),
         scale = CardDefaults.scale(focusedScale = 1.03f)
     ) {
-        Box(Modifier.fillMaxWidth().height(52.dp)) {
+        Box(Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
             if (tile.art) ScreensaverTileArt(Modifier.matchParentSize())
             Row(
-                Modifier.fillMaxSize().padding(horizontal = 14.dp),
+                Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(horizontal = 14.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Icon(tile.icon, contentDescription = null, tint = LocalContentColor.current, modifier = Modifier.size(20.dp))
                 Column(Modifier.weight(1f)) {
-                    Text(tile.label, style = MaterialTheme.typography.titleSmall, color = LocalContentColor.current, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(tile.label, style = MaterialTheme.typography.titleSmall, color = LocalContentColor.current)
                     tile.value?.let {
-                        Text(it, style = MaterialTheme.typography.labelSmall, color = LocalContentColor.current.copy(alpha = 0.7f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(it, style = MaterialTheme.typography.labelSmall, color = LocalContentColor.current.copy(alpha = 0.7f))
                     }
                 }
             }
@@ -303,6 +331,7 @@ private fun formatQuickSettingsTime(context: Context, millis: Long): String {
 
 /** Android TV's audio output picker (TV system UI, Android 12+), or null where the TV doesn't have it. */
 private fun audioOutputPickerIntent(context: Context): Intent? = runCatching {
+    if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.S) return@runCatching null
     Intent().setClassName("com.android.systemui", "com.android.systemui.media.dialog.tv.TvMediaOutputDialogActivity")
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         .takeIf { context.packageManager.resolveActivity(it, 0) != null }
