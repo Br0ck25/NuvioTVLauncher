@@ -320,9 +320,8 @@ private val CLOCK_PULL = 6.dp
 /** How far the weather may reach into the bar's 48 dp end padding, keeping 8 dp from the screen's edge. */
 private val WEATHER_OVERHANG = 40.dp
 
-/** Home's clock and weather (also shown on the screensaver). */
 @Composable
-internal fun ClockWithWeather(modifier: Modifier = Modifier) {
+private fun ClockWithWeather(modifier: Modifier = Modifier) {
     androidx.compose.ui.layout.Layout(
         modifier = modifier,
         content = {
@@ -345,6 +344,30 @@ internal fun ClockWithWeather(modifier: Modifier = Modifier) {
 }
 
 /** The time, to the right of Settings. Follows the TV's 12/24-hour setting and updates on the minute. */
+/** The screensaver's clock: the time large, the weather under it, both centred, with a soft shadow over the art. */
+@Composable
+internal fun ScreensaverClock(modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val clockMode by LauncherClockFormat.mode.collectAsState()
+    val time by produceState(initialValue = formatClock(context), clockMode) {
+        while (true) {
+            value = formatClock(context)
+            val now = System.currentTimeMillis()
+            kotlinx.coroutines.delay(60_000L - now % 60_000L)
+        }
+    }
+    val shadow = androidx.compose.ui.graphics.Shadow(Color.Black.copy(alpha = 0.6f), androidx.compose.ui.geometry.Offset(0f, 3f), 14f)
+    androidx.compose.foundation.layout.Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(time, color = Color.White, style = androidx.compose.ui.text.TextStyle(fontSize = 120.sp, fontWeight = FontWeight.Light, shadow = shadow))
+        HomeWeather.now.collectAsState().value?.let { weather ->
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Icon(weather.icon, contentDescription = null, tint = Color.White.copy(alpha = 0.9f), modifier = Modifier.size(40.dp))
+                Text("${weather.degrees}°", color = Color.White.copy(alpha = 0.9f), style = androidx.compose.ui.text.TextStyle(fontSize = 40.sp, shadow = shadow))
+            }
+        }
+    }
+}
+
 @Composable
 private fun HomeTopBarClock() {
     val context = LocalContext.current
