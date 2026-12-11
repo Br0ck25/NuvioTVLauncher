@@ -302,9 +302,8 @@ fun ProfileSelectionScreen(
         stringResource(R.string.profile_selection_hint)
     }
 
-    if (onBackPress != null) {
-        BackHandler(onBack = onBackPress)
-    }
+    // Nothing is behind the start-up picker (Nuvio is Home): Back there left for the TV's own launcher for a moment.
+    BackHandler { onBackPress?.invoke() }
 
     LaunchedEffect(profiles, activeProfileId) {
         val targetProfile = profiles.firstOrNull { it.id == focusedProfileId }
