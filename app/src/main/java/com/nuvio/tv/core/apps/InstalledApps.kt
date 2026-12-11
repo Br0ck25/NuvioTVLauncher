@@ -118,19 +118,28 @@ class InstalledAppsRepository @Inject constructor(
         kotlinx.coroutines.CoroutineScope(Dispatchers.IO + kotlinx.coroutines.SupervisorJob()).launch {
             com.nuvio.tv.core.profile.ActiveProfile.baselineReady.await()
             profileManager.activeProfileId.collect { id ->
-                val next = prefsFor(id)
                 // Always read again: a profile that existed before gets its one-time copy only now (see ActiveProfile).
-                prefs = next
-                images.evictAll()
-                savedOrder.value = AppOrder.decode(next.getString(KEY_ORDER, null))
-                savedLabels.value = AppLabels.decode(next.getString(KEY_LABELS, null))
-                savedPack.value = next.getString(KEY_ICON_PACK, null)?.takeIf { it.isNotBlank() }
-                savedIcons.value = AppLabels.decode(next.getString(KEY_ICONS, null))
-                savedHidden.value = AppHidden.decode(next.getString(KEY_HIDDEN, null))
-                savedHiddenPage.value = AppHidden.decode(next.getString(KEY_HIDDEN_PAGE, null))
-                savedPinned.value = AppOrder.decode(next.getString(KEY_PINNED, null))
+                readSaved(prefsFor(id))
             }
         }
+        kotlinx.coroutines.CoroutineScope(Dispatchers.IO + kotlinx.coroutines.SupervisorJob()).launch {
+            settingsRestored.collect { if (it > 0) reload() }
+        }
+    }
+
+    /** Settings Sync wrote this profile's arrangement from another TV: read it again. */
+    fun reload() = readSaved(prefsFor(com.nuvio.tv.core.profile.ActiveProfile.id))
+
+    private fun readSaved(next: android.content.SharedPreferences) {
+        prefs = next
+        images.evictAll()
+        savedOrder.value = AppOrder.decode(next.getString(KEY_ORDER, null))
+        savedLabels.value = AppLabels.decode(next.getString(KEY_LABELS, null))
+        savedPack.value = next.getString(KEY_ICON_PACK, null)?.takeIf { it.isNotBlank() }
+        savedIcons.value = AppLabels.decode(next.getString(KEY_ICONS, null))
+        savedHidden.value = AppHidden.decode(next.getString(KEY_HIDDEN, null))
+        savedHiddenPage.value = AppHidden.decode(next.getString(KEY_HIDDEN_PAGE, null))
+        savedPinned.value = AppOrder.decode(next.getString(KEY_PINNED, null))
     }
     val order: StateFlow<List<String>> = savedOrder.asStateFlow()
     val selectedIconPack: StateFlow<String?> = savedPack.asStateFlow()
@@ -298,14 +307,17 @@ class InstalledAppsRepository @Inject constructor(
         awaitClose { runCatching { context.unregisterReceiver(receiver) } }
     }.refreshSafely(fallback = emptyList()) { query() }.flowOn(Dispatchers.IO)
 
-    private companion object {
-        const val KEY_ORDER = "order"
-        const val KEY_LABELS = "labels"
-        const val KEY_ICON_PACK = "icon_pack"
-        const val KEY_ICONS = "icons"
-        const val KEY_HIDDEN = "hidden"
-        const val KEY_HIDDEN_PAGE = "hidden_page"
-        const val KEY_PINNED = "pinned_menu"
+    companion object {
+        private const val KEY_ORDER = "order"
+        private const val KEY_LABELS = "labels"
+        private const val KEY_ICON_PACK = "icon_pack"
+        private const val KEY_ICONS = "icons"
+        private const val KEY_HIDDEN = "hidden"
+        private const val KEY_HIDDEN_PAGE = "hidden_page"
+        private const val KEY_PINNED = "pinned_menu"
+
+        /** Ticks when Settings Sync wrote this TV's app arrangement from another TV (LauncherSettingsSync). */
+        val settingsRestored = MutableStateFlow(0)
     }
 
     private fun query(): List<InstalledApp> {

@@ -58,6 +58,9 @@ object AppsRowBackdropStore {
         }
     }
 
+    /** Settings Sync wrote this from another TV: read it again. */
+    fun reload(context: Context) { loaded = false; ensureLoaded(context) }
+
     fun setMode(context: Context, mode: AppsBackdropMode) {
         ensureLoaded(context)
         context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY_MODE, mode.key).apply()

@@ -48,6 +48,7 @@ class TvSharedSettingsSync @Inject constructor(
         }
         // Some values constrain each other. A user's validated configuration is one merge unit.
         if (config.length() > 0) data.put(USENET_WIRE, JSONObject().put("t", "str").put("v", config.toString()))
+        LauncherSettingsSync.exportInto(context, data)
 
     }
 
@@ -60,7 +61,11 @@ class TvSharedSettingsSync @Inject constructor(
             store.registerOnSharedPreferenceChangeListener(listener)
             store to listener
         }
-        return AutoCloseable { registrations.forEach { (store, listener) -> store.unregisterOnSharedPreferenceChangeListener(listener) } }
+        val launcher = LauncherSettingsSync.observeChanges(context, onChange)
+        return AutoCloseable {
+            registrations.forEach { (store, listener) -> store.unregisterOnSharedPreferenceChangeListener(listener) }
+            launcher.close()
+        }
     }
 
     /** Effective defaults are exported too, so restoring an untouched option resets an older custom choice. */
@@ -103,6 +108,7 @@ class TvSharedSettingsSync @Inject constructor(
     }
 
     fun validate(data: JSONObject) {
+        LauncherSettingsSync.validate(data)
         for ((file, keys) in stores) for ((key, type) in keys) {
             if (file == USENET) continue
             val name = wire(file, key)
@@ -128,6 +134,7 @@ class TvSharedSettingsSync @Inject constructor(
     }
 
     fun restoreFrom(data: JSONObject) {
+        LauncherSettingsSync.restoreFrom(context, data)
         val choices = playbackChoices(data)
         if (choices.length() > 0) playback.restoreDeviceSettings(choices)
         fun value(file: String, key: String): Any? = data.optJSONObject(wire(file, key))?.opt("v")

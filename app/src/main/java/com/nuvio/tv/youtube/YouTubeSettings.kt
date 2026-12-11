@@ -49,6 +49,9 @@ object YouTubeSettings {
     val homeRowChanges: kotlinx.coroutines.flow.StateFlow<Int> = _homeRowChanges
 
     /** Show the videos you started on the YouTube page in their own row on Home. */
+    /** Settings Sync wrote this from another TV: Home's OneTube row is built again (the rest is read fresh each time). */
+    fun reload() { _homeRowChanges.value = _homeRowChanges.value + 1 }
+
     fun continueWatchingOnHome(context: Context) =
         prefs(context).getBoolean(KEY_CONTINUE_WATCHING_HOME, false)
 

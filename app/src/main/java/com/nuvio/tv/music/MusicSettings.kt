@@ -124,6 +124,9 @@ object MusicSettings {
         _downloadFolderUri.value = store.getString(KEY_DOWNLOAD_FOLDER, null)
     }
 
+    /** Settings Sync wrote this from another TV: read it again. */
+    fun reload(context: Context) { prefs = null; init(context) }
+
     fun setDownloadFolderUri(value: String?) {
         _downloadFolderUri.value = value
         edit { if (value == null) remove(KEY_DOWNLOAD_FOLDER) else putString(KEY_DOWNLOAD_FOLDER, value) }

@@ -66,6 +66,9 @@ object AppTileShapeStore {
         }
     }
 
+    /** Settings Sync wrote this from another TV: read it again. */
+    fun reload(context: Context) { loaded = false; ensureLoaded(context) }
+
     fun set(context: Context, value: AppTileShape, menu: Boolean = false) {
         ensureLoaded(context)
         val prefs = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -115,6 +118,9 @@ enum class AppsRowSize(val key: String, val widthDp: Int) {
             loaded = true
         }
 
+        /** Settings Sync wrote this from another TV: read it again. */
+        fun reload(context: Context) { loaded = false; ensureLoaded(context) }
+
         fun set(context: Context, value: AppsRowSize) {
             ensureLoaded(context)
             context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, value.key).apply()
@@ -161,6 +167,9 @@ object AppNameModeStore {
             loaded = true
         }
     }
+
+    /** Settings Sync wrote this from another TV: read it again. */
+    fun reload(context: Context) { loaded = false; ensureLoaded(context) }
 
     fun set(context: Context, value: AppNameMode) {
         ensureLoaded(context)

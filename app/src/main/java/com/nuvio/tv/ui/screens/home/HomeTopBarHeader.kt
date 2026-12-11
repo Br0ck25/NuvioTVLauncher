@@ -479,6 +479,9 @@ internal object LauncherClockFormat {
         _mode.value = mode
     }
 
+    /** Settings Sync wrote this from another TV: read it again. */
+    fun reload(context: Context) { _mode.value = null; get(context) }
+
     fun is24(context: Context): Boolean = when (get(context)) {
         Mode.AUTO -> DateFormat.is24HourFormat(context)
         Mode.H12 -> false

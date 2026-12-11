@@ -73,6 +73,9 @@ object LauncherNowPlayingSettings {
         }
     }
 
+    /** Settings Sync wrote this from another TV: read it again. */
+    fun reload(context: Context) { loaded = false; load(context) }
+
     /** Another app playing in the background shows in the side menu. */
     fun playingAppInMenu(context: Context): StateFlow<Boolean> { load(context); return _inMenu.asStateFlow() }
 

@@ -160,7 +160,10 @@ class LiveTvCloudSync @Inject constructor(
                 if (switched) _state.value = _state.value.copy(busy = false, prompt = null, message = null)
                 _state.value = _state.value.copy(signedIn = true, email = authState.email, enabled = on)
                 mutex.withLock {
-                    if (on) reconcileAndReport(authState.userId) else decideFirstTime(authState.userId, explicit = false)
+                    // Signed in, Setup Sync switches itself on (it asks only when this TV and the saved copy both
+                    // have a setup), unless it was turned off on this TV.
+                    val declined = store.getBoolean(KEY_DECLINED + authState.userId, false)
+                    if (on) reconcileAndReport(authState.userId) else decideFirstTime(authState.userId, explicit = !declined)
                 }
             }
             AuthState.SignedOut -> {

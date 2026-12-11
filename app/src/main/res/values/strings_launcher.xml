@@ -388,4 +388,6 @@
 <string name="launcher_settings_on">On</string>
 <string name="launcher_settings_off">Off</string>
 <string name="launcher_settings_starting">Starting</string>
+    <string name="launcher_settings_sync_part">Launcher, OneTube and Music</string>
+    <string name="launcher_settings_sync_part_description">App tiles and their order, hidden and renamed apps, the clock, side menu and Home cards, and OneTube\'s and Music\'s settings. Sign-ins stay on each TV.</string>
 </resources>

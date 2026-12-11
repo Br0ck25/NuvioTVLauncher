@@ -59,6 +59,9 @@ object ProfileIdleStore {
         return _minutes.value
     }
 
+    /** Settings Sync wrote this from another TV: read it again. */
+    fun reload(context: Context) { _minutes.value = -1; get(context) }
+
     fun set(context: Context, minutes: Int) {
         context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt(KEY, minutes).apply()
         _minutes.value = minutes

@@ -53,6 +53,9 @@ object LauncherMenuNames {
 
     private fun prefs(context: Context) = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
+    /** Settings Sync wrote this from another TV: read it again. */
+    fun reload(context: Context) { loaded = false; names(context) }
+
     /** Package name to its menu name. */
     fun names(context: Context): StateFlow<Map<String, String>> {
         if (!loaded) synchronized(this) {

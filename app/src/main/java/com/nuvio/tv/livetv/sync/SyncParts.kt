@@ -13,7 +13,8 @@ enum class SyncPart(val label: String, val description: String, val defaultOn: B
     SPORTS("Sports", "Followed teams and leagues, and your league list.", true),
     CALENDAR("Calendar", "Followed and hidden shows.", true),
     BEHAVIOR("Behavior and options", "Playback and seek preview settings, guide refresh, recording, sorting, search and Calendar. Compatible options are shared with your phone.", true),
-    LOOK("Look and layout", "Themes, menu, card styles and other visual options, kept the same on your TVs. Turn off to keep each TV its own.", true)
+    LOOK("Look and layout", "Themes, menu, card styles and other visual options, kept the same on your TVs. Turn off to keep each TV its own.", true),
+    LAUNCHER("Launcher, OneTube and Music", "App tiles and their order, hidden and renamed apps, the clock, side menu and Home cards, and OneTube's and Music's settings. Sign-ins stay on each TV.", true)
 }
 
 /**
@@ -173,6 +174,7 @@ internal class SyncParts(private val store: SharedPreferences) {
             val base = key.replace(PROFILE_SUFFIX, "")
             return when {
                 DeviceSettingsBackup.isRecordingOptimization(key) -> null
+                LauncherSettingsSync.isKey(key) -> SyncPart.LAUNCHER
                 base == "vpn_profiles_v1" -> SyncPart.VPN
                 base in ALWAYS_KEYS -> null
                 base in LOGIN_KEYS -> SyncPart.LOGINS

@@ -97,6 +97,9 @@ object HomeSportsScores {
         }
     }
 
+    /** Settings Sync wrote this from another TV: read it again. */
+    fun reload(context: Context) { loaded = false; load(context) }
+
     fun enabled(context: Context): StateFlow<Boolean> { load(context); return _on.asStateFlow() }
 
     fun setEnabled(context: Context, on: Boolean) {
