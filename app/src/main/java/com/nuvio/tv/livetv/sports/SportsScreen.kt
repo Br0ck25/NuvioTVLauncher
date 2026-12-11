@@ -319,6 +319,7 @@ fun SportsScreen(
     // The top bar's first button (My Sports): where Back goes if the page's own button can't take it.
     val sportsFirstChip = remember { FocusRequester() }
     val hubFocusManager = androidx.compose.ui.platform.LocalFocusManager.current
+    val openSidebar = com.nuvio.tv.LocalOpenSidebar.current
     // The button of the page you're on (Back takes the highlight up to it).
     val sportsPageChip = remember { FocusRequester() }
     var topBarFocused by remember { mutableStateOf(false) }
@@ -671,15 +672,14 @@ fun SportsScreen(
                     }
                 }
             )
-            // Left at the start of a row stays put (Back is the way up to the top), so paging back
-            // through past games doesn't throw you up to the top bar or open the menu. From the top
-            // bar, Left still opens Nuvio's menu.
+            // Left moves along the row and never up to the top bar; once there's nowhere further left, it opens
+            // Nuvio's menu, as on every other page. From the top bar, Left opens the menu as before.
             else -> Box(
                 Modifier.fillMaxSize().onKeyEvent { e ->
                     if (e.key != Key.DirectionLeft || e.type != KeyEventType.KeyDown || topBarFocused) {
                         return@onKeyEvent false
                     }
-                    hubFocusManager.moveFocus(FocusDirection.Left)
+                    if (!hubFocusManager.moveFocus(FocusDirection.Left)) openSidebar()
                     true
                 }
             ) { SportsHub(
