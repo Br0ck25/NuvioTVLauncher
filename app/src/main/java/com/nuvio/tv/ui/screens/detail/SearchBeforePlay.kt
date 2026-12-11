@@ -120,23 +120,23 @@ class SearchBeforePlayViewModel @Inject constructor(
                         )
                     }
             }
-            if (showLine) _line.value = pick?.let { SourceLine(searching = false, text = describe(it, settings.streamQualityRules)) }
+            if (showLine) _line.value = pick?.let { SourceLine(searching = false, text = describeSource(it, settings.streamQualityRules)) }
         }
-    }
-
-    /** "2160p · HDR10 · HEVC · 18.2 GB · Torrentio": from the same parsing Best quality ranks with. */
-    private fun describe(stream: Stream, rules: DebridStreamPreferences): String {
-        val facts = runCatching { DirectDebridStreamFilter.factsFor(stream, rules) }.getOrNull()
-        return buildList {
-            facts?.resolution?.label?.takeIf { it != "Unknown" }?.let(::add)
-            facts?.visualTags?.firstOrNull()?.label?.takeIf { it != "Unknown" && it != "SDR" }?.let(::add)
-            facts?.encode?.label?.takeIf { it != "Unknown" }?.let(::add)
-            facts?.size?.takeIf { it > 0 }?.let { add("%.1f GB".format(it / 1_000_000_000.0)) }
-            stream.addonName.takeIf { it.isNotBlank() }?.let(::add)
-        }.joinToString(" · ")
     }
 
     private companion object {
         const val SETTLE_MS = 800L
     }
+}
+
+/** "2160p · HDR10 · HEVC · 18.2 GB · Torrentio": from the same parsing Best quality ranks with. */
+internal fun describeSource(stream: Stream, rules: DebridStreamPreferences?): String {
+    val facts = rules?.let { runCatching { DirectDebridStreamFilter.factsFor(stream, it) }.getOrNull() }
+    return buildList {
+        facts?.resolution?.label?.takeIf { it != "Unknown" }?.let(::add)
+        facts?.visualTags?.firstOrNull()?.label?.takeIf { it != "Unknown" && it != "SDR" }?.let(::add)
+        facts?.encode?.label?.takeIf { it != "Unknown" }?.let(::add)
+        facts?.size?.takeIf { it > 0 }?.let { add("%.1f GB".format(it / 1_000_000_000.0)) }
+        stream.addonName.takeIf { it.isNotBlank() }?.let(::add)
+    }.joinToString(" · ")
 }

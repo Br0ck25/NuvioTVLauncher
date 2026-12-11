@@ -1016,6 +1016,9 @@ private fun RightStreamSection(
                     }
                 }
 
+                // Best quality's pick for this TV, and why (Nuvio One's Play best box).
+                if (!downloadMode && sharedStream == null && streams.isNotEmpty()) StreamBestPickCard(streams, onStreamSelected)
+
                 if (sourceNotice != null) {
                     Text(
                         text = stringResource(sourceNotice),
