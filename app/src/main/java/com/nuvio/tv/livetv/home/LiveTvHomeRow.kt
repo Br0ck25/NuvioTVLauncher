@@ -284,8 +284,7 @@ private fun LiveTvHomeRowContent(
     if (entries.isEmpty()) return
     val open by LiveTvHomeReveal.open.collectAsStateWithLifecycle()
     // A one-pixel spot above the top row (always there): Up from the top row lands here, which
-    // opens the row. The highlight stays here while the row slides open, then moves onto the
-    // first channel, so the page doesn't lurch while the row is still growing.
+    // opens the row, and the highlight moves straight onto the first channel.
     var catcherFocused by remember { mutableStateOf(false) }
     var rowHasFocus by remember { mutableStateOf(false) }
     // Up from the row leaves it for the top bar: the row stays open, so Down comes back to it.
@@ -314,7 +313,8 @@ private fun LiveTvHomeRowContent(
     androidx.compose.runtime.LaunchedEffect(open, catcherFocused, revealRequest) {
         if (!open || (!catcherFocused && revealRequest == revealHandled)) return@LaunchedEffect
         revealHandled = revealRequest
-        kotlinx.coroutines.delay(OPEN_MS.toLong())
+        // No wait for the fade: the row is already built at full size (see LiveTvRowVisibility), so the page's one
+        // scroll to the first channel happens as it fades in. The old 280 ms pause was the delay on the way up.
         runCatching { listState.scrollToItem(0) }
         runCatching { firstCard.requestFocus() }
     }
@@ -389,7 +389,9 @@ private fun LiveTvHomeRowContent(
                 itemsIndexed(entries, key = { _, it -> it.channel.key }) { index, e ->
                     val requester = cardFocus.getOrPut(e.channel.key) { androidx.compose.ui.focus.FocusRequester() }
                     HomeCard(
-                        modifier = (if (index == 0) Modifier.focusRequester(firstCard) else Modifier).focusRequester(requester),
+                        // A closed row stays built in Modern (see LiveTvRowVisibility): the remote can't reach its cards then.
+                        modifier = (if (index == 0) Modifier.focusRequester(firstCard) else Modifier).focusRequester(requester)
+                            .focusProperties { canFocus = open },
                         // Keep the highlighted card fully on screen, and the very start of the row
                         // in view at the first card.
                         onFocused = {
@@ -531,11 +533,12 @@ private fun HomeCard(
 val LocalLiveTvPageListState = androidx.compose.runtime.staticCompositionLocalOf<androidx.compose.foundation.lazy.LazyListState?> { null }
 
 /**
- * Shows [content] while [open]. Opening fades in at full height. Closing used to fade and then drop the row's height in
- * one step: the page had already scrolled to the new highlight with the row at full height, so everything below jumped up
- * and then scrolled back. With the page's list available, the row now fades out at full height (the page scrolls to the
- * new highlight meanwhile), then gives its height back gradually while the list is scrolled the other way by the same
- * amount each frame, so nothing on screen moves.
+ * Shows [content] while [open], fading in and out. With the page's list available (Modern), the row stays built while
+ * closed, with no height, invisible and its cards not reachable by the remote, so opening doesn't build every card and picture in
+ * the frame Up is pressed (the stutter on the way up). Closing fades it out at full height while the page scrolls to
+ * the new highlight, then takes its height away in one step with the list scrolled back by the same amount in that
+ * frame, so nothing on screen moves. (It used to shrink over another 220 ms, laying the whole page out again every
+ * frame: the lag on the way down.)
  */
 @Composable
 private fun LiveTvRowVisibility(
@@ -551,9 +554,8 @@ private fun LiveTvRowVisibility(
         ) { content() }
         return
     }
-    var present by remember { mutableStateOf(open) }
     var fullHeightPx by remember { androidx.compose.runtime.mutableIntStateOf(0) }
-    var shrink by remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
+    var collapsed by remember { mutableStateOf(!open) }
     val fade by androidx.compose.animation.core.animateFloatAsState(
         targetValue = if (open) 1f else 0f,
         animationSpec = androidx.compose.animation.core.tween(if (open) OPEN_MS else CLOSE_MS),
@@ -561,44 +563,28 @@ private fun LiveTvRowVisibility(
     )
     androidx.compose.runtime.LaunchedEffect(open) {
         if (open) {
-            shrink = 0f
-            present = true
-        } else if (present) {
-            // Faded out; the page scrolls to the new highlight meanwhile with the row still at full height.
+            collapsed = false
+        } else if (!collapsed) {
             kotlinx.coroutines.delay(CLOSE_MS.toLong())
-            val total = fullHeightPx.toFloat()
-            var done = 0f
-            androidx.compose.animation.core.animate(
-                initialValue = 0f,
-                targetValue = 1f,
-                animationSpec = androidx.compose.animation.core.tween(CLOSE_MS)
-            ) { value, _ ->
-                shrink = value
-                val step = (value - done) * total
-                done = value
-                // The rows below move up by what the row gives back; scroll the list back by the same so they stay put.
-                // (Measured on a TiVo: the opposite sign doubled the jump and pushed Continue Watching off the top.)
-                if (step != 0f) pageList.dispatchRawDelta(-step)
-            }
-            present = false
+            // The rows below move up by the row's height; scroll the list back by the same so they stay put.
+            // (Measured on a TiVo: the opposite sign doubled the jump and pushed Continue Watching off the top.)
+            pageList.dispatchRawDelta(-fullHeightPx.toFloat())
+            collapsed = true
         }
     }
-    if (present) {
+    Box(
+        modifier = Modifier
+            .clipToBounds()
+            .layout { measurable, constraints ->
+                val placeable = measurable.measure(constraints)
+                layout(placeable.width, if (collapsed) 0 else placeable.height) { placeable.place(0, 0) }
+            }
+    ) {
         Box(
             modifier = Modifier
-                .clipToBounds()
-                .layout { measurable, constraints ->
-                    val placeable = measurable.measure(constraints)
-                    val h = (placeable.height * (1f - shrink)).toInt()
-                    layout(placeable.width, h) { placeable.place(0, 0) }
-                }
-        ) {
-            Box(
-                modifier = Modifier
-                    .onSizeChanged { if (shrink == 0f) fullHeightPx = it.height }
-                    .graphicsLayer { alpha = fade }
-            ) { content() }
-        }
+                .onSizeChanged { fullHeightPx = it.height }
+                .graphicsLayer { alpha = fade }
+        ) { content() }
     }
 }
 
