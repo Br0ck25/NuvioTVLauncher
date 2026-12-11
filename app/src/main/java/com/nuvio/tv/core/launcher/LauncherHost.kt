@@ -61,6 +61,9 @@ class LauncherHost(
     /** Bumped when the remote's Apps button (or an ALL_APPS intent) asks for the Apps page. */
     internal val pendingOpenAppsNonce = MutableStateFlow(0)
 
+    /** Bumped when the remote's Settings button asks for the gear panel (opened once Home is showing). */
+    internal val pendingQuickSettingsNonce = MutableStateFlow(0)
+
     /** Single vs. double tap detection for Home pressed while the launcher is in front. */
     private val homeKeyGesture = HomeKeyGesture()
 
@@ -274,6 +277,10 @@ class LauncherHost(
         if (LauncherHomeRequest.isAppsRequest(intent)) {
             ambient().dismiss()
             pendingOpenAppsNonce.value += 1
+        }
+        if (intent?.getBooleanExtra(LauncherHomeRequest.EXTRA_OPEN_QUICK_SETTINGS, false) == true) {
+            ambient().dismiss()
+            pendingQuickSettingsNonce.value += 1
         }
     }
 

@@ -29,12 +29,12 @@ fun BoxScope.LauncherHomeOverlays(
     var showNotificationsDrawer by rememberSaveable { mutableStateOf(false) }
     var settingsDrawerInApps by remember { mutableStateOf(false) }
     // A remote button mapped to "Open Apps": the panel opens on its apps list.
-    val gearAppsRequested by com.nuvio.tv.core.launcher.GearPanelRequest.pending.collectAsState()
-    LaunchedEffect(gearAppsRequested) {
-        if (!gearAppsRequested) return@LaunchedEffect
+    val gearRequested by com.nuvio.tv.core.launcher.GearPanelRequest.pending.collectAsState()
+    LaunchedEffect(gearRequested) {
+        val opens = gearRequested ?: return@LaunchedEffect
         com.nuvio.tv.core.launcher.GearPanelRequest.consume()
         showNotificationsDrawer = false
-        settingsDrawerInApps = true
+        settingsDrawerInApps = opens == com.nuvio.tv.core.launcher.GearPanelRequest.Opens.APPS
         showSettingsDrawer = true
     }
 

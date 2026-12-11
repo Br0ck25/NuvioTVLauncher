@@ -92,6 +92,21 @@ fun LauncherNavigationEffects(
             restoreState = true
         }
     }
+    // The remote's Settings button: Home (as it was, not scrolled back) with the gear panel open over it.
+    val quickSettingsNonce by host.pendingQuickSettingsNonce.collectAsStateWithLifecycle()
+    LaunchedEffect(quickSettingsNonce, layoutChosen) {
+        if (quickSettingsNonce == 0 || layoutChosen != true) return@LaunchedEffect
+        if (navController.currentDestination?.route != Screen.Home.route &&
+            !navController.popBackStack(Screen.Home.route, inclusive = false)
+        ) {
+            navController.navigate(Screen.Home.route) {
+                popUpTo(navController.graph.startDestinationId) { saveState = true }
+                launchSingleTop = true
+                restoreState = true
+            }
+        }
+        com.nuvio.tv.core.launcher.GearPanelRequest.openMenu()
+    }
     val mappedRoute by host.pendingMappedRouteRequest.collectAsStateWithLifecycle()
     val mappedRouteNonce by host.pendingMappedRouteNonce.collectAsStateWithLifecycle()
     LaunchedEffect(mappedRoute, mappedRouteNonce, layoutChosen) {

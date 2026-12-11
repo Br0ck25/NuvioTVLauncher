@@ -9,9 +9,12 @@ import kotlinx.coroutines.flow.asStateFlow
  * LauncherHost asks here; Home's overlays open the panel when they see it (also when Home is only now opening).
  */
 object GearPanelRequest {
-    private val _pending = MutableStateFlow(false)
-    val pending: StateFlow<Boolean> = _pending.asStateFlow()
+    enum class Opens { MENU, APPS }
+    private val _pending = MutableStateFlow<Opens?>(null)
+    val pending: StateFlow<Opens?> = _pending.asStateFlow()
 
-    fun openApps() { _pending.value = true }
-    fun consume() { _pending.value = false }
+    fun openApps() { _pending.value = Opens.APPS }
+    /** The remote's Settings button (see LauncherAccessibilityService): the panel itself, as Google TV's quick settings. */
+    fun openMenu() { _pending.value = Opens.MENU }
+    fun consume() { _pending.value = null }
 }
