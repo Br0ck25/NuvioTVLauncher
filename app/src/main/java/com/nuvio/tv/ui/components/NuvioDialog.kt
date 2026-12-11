@@ -31,6 +31,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -75,7 +76,11 @@ fun NuvioDialog(
         Box(
             modifier = Modifier
                 .mobileSemanticTapFork()
-                .width(width)
+                // Unspecified: as wide as the content (a menu's longest row), within reason.
+                .then(
+                    if (width != Dp.Unspecified) Modifier.width(width)
+                    else Modifier.widthIn(min = 280.dp, max = 460.dp).width(androidx.compose.foundation.layout.IntrinsicSize.Max)
+                )
                 .heightIn(max = maxDialogHeight)
                 .clip(containerShape)
                 .then(backgroundModifier)

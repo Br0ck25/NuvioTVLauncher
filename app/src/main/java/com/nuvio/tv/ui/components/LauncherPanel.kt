@@ -29,6 +29,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Border
@@ -83,7 +84,7 @@ fun LauncherMenuDialog(
     content: @Composable ColumnScope.() -> Unit
 ) {
     NuvioDialog(
-        onDismiss = onDismiss, title = "", width = 420.dp,
+        onDismiss = onDismiss, title = "", width = Dp.Unspecified, // as wide as its longest row
         containerBrush = androidx.compose.ui.graphics.SolidColor(LauncherGlass),
         containerBorderColor = Color.White.copy(alpha = 0.12f)
     ) {
