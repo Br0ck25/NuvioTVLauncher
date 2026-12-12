@@ -299,8 +299,8 @@ private fun ChannelCard(
         else CardSpec.Show(entry.channel.logo, entry.channel.name, text.title, text.detail, line, emptyList())
     }
     val shape = if (landscape) CardShape.WIDE else CardShape.TALL
-    val picture by androidx.compose.runtime.produceState<android.net.Uri?>(null, spec.signature(), shape) {
-        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { LauncherImages.cardUri(context, spec, shape) }
+    val picture by androidx.compose.runtime.produceState<java.io.File?>(null, spec.signature(), shape) {
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { LauncherImages.cardFile(context, spec, shape) }
     }
     Box(
         modifier = Modifier
@@ -553,10 +553,10 @@ private fun DrawnGameCard(
     }
     val shape = if (landscape) CardShape.WIDE else CardShape.TALL
     // The last picture stays up while a new score is drawn (no blank flash on every goal).
-    var picture by remember(ev.id, shape) { mutableStateOf<android.net.Uri?>(null) }
-    var previous by remember(ev.id, shape) { mutableStateOf<android.net.Uri?>(null) }
+    var picture by remember(ev.id, shape) { mutableStateOf<java.io.File?>(null) }
+    var previous by remember(ev.id, shape) { mutableStateOf<java.io.File?>(null) }
     androidx.compose.runtime.LaunchedEffect(spec.signature(), shape) {
-        val drawn = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { LauncherImages.cardUri(context, spec, shape) }
+        val drawn = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { LauncherImages.cardFile(context, spec, shape) }
         if (drawn != null && drawn != picture) { previous = picture; picture = drawn }
     }
     var focused by remember { mutableStateOf(false) }
