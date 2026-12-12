@@ -30,7 +30,7 @@ import kotlinx.coroutines.flow.asStateFlow
  */
 @Singleton
 class EpgDatabase @Inject constructor(@ApplicationContext context: Context) :
-    SQLiteOpenHelper(context, "livetv_guide2.db", null, 4) {
+    SQLiteOpenHelper(context, "livetv_guide2.db", null, 5) {
 
     /**
      * Goes up whenever listings are written or removed: things worked out from the guide (Sports'
@@ -96,6 +96,21 @@ class EpgDatabase @Inject constructor(@ApplicationContext context: Context) :
             // Keep the guide live while each retained XMLTV file is read again for its other titles.
             db.execSQL("UPDATE guide_src SET stamp = ''")
         }
+        // Version 5, as 1.2.5 beta 9 stored it: Android won't open a newer database, so updates from it would lose the
+        // guide. Adds the English-title columns where missing (rows keep their values) and reads the saved XMLTV again.
+        if (oldVersion < 5) {
+            addColumnIfMissing(db, "listings", "english_title", "TEXT")
+            addColumnIfMissing(db, "listings", "only_non_english", "INTEGER NOT NULL DEFAULT 0")
+            db.execSQL("UPDATE guide_src SET stamp = ''")
+        }
+    }
+
+    private fun addColumnIfMissing(db: SQLiteDatabase, table: String, column: String, definition: String) {
+        val present = db.rawQuery("PRAGMA table_info($table)", null).use { c ->
+            val nameIdx = c.getColumnIndexOrThrow("name")
+            generateSequence { if (c.moveToNext()) c.getString(nameIdx) else null }.any { it == column }
+        }
+        if (!present) db.execSQL("ALTER TABLE $table ADD COLUMN $column $definition")
     }
 
     /** A playlist channel's guide: a guide file ([sourceId]), a channel in it, and how far its times are moved. */
