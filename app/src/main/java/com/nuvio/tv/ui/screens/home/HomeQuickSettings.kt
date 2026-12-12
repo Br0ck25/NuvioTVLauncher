@@ -110,19 +110,25 @@ internal fun HomeQuickSettingsPanel(
         var i = from
         while (i < attempts.size && !attempts[i]()) i++
         if (i >= attempts.lastIndex || activity == null) return
+        val page = PagesThatDontOpen.last
         activity.lifecycleScope.launch {
             val state = activity.lifecycle.currentStateFlow
             val resumed = androidx.lifecycle.Lifecycle.State.RESUMED
             val left = kotlinx.coroutines.withTimeoutOrNull(1_000) { state.first { !it.isAtLeast(resumed) } } != null
             // Within a second: no one opens a page and backs out that fast. At 1.5 s, a quick Back counted as a failed page.
             val bounced = left && kotlinx.coroutines.withTimeoutOrNull(1_000) { state.first { it.isAtLeast(resumed) } } != null
-            if (!left || bounced) {
-                // Skipped from now on (this run of the app), so the next ways to it aren't tried and failed too.
-                // Never the main Settings page: every tile's last resort, so skipping it left All Settings and
-                // Bluetooth doing nothing until the app restarted.
-                PagesThatDontOpen.last?.takeIf { it != mainSettings }?.let { PagesThatDontOpen.names += it }
-                startFirstThatStays(attempts, i + 1)
+            if (left && !bounced) {
+                // It stayed open: it works on this TV, whatever a later check makes of it.
+                page?.let { PagesThatDontOpen.opened += it }
+                return@launch
             }
+            // A page that has opened before isn't skipped, nor followed by the next way to it: a later check could
+            // be fooled (a quick Back, Google TV not pausing Nuvio in time), and every tile then fell back to the main
+            // Settings page until the app restarted. Nor is the main Settings page, every tile's last resort.
+            if (page != null && (page in PagesThatDontOpen.opened || page == mainSettings)) return@launch
+            // Skipped from now on (this run of the app), so the next ways to it aren't tried and failed too.
+            page?.let { PagesThatDontOpen.names += it }
+            startFirstThatStays(attempts, i + 1)
         }
     }
 
@@ -253,6 +259,8 @@ private val NOT_A_MENU = listOf("Pair", "Dialog", "Request", "Receiver", "Confir
 /** Settings pages that were listed but didn't stay open when started (see startFirstThatStays). */
 private object PagesThatDontOpen {
     val names = mutableSetOf<String>()
+    /** Pages seen to open and stay on this TV: never skipped. */
+    val opened = mutableSetOf<String>()
     var last: String? = null
 }
 
