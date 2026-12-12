@@ -119,11 +119,16 @@ internal class SyncParts(private val store: SharedPreferences) {
     private fun combinedRows(local: Any?, remote: Any?): JSONObject? = runCatching {
         val l = JSONArray((local as JSONObject).getString("v"))
         val r = JSONArray((remote as JSONObject).getString("v"))
-        val ids = (0 until r.length()).mapNotNull { r.optJSONObject(it)?.optString("id") }.toSet()
+        val ids = (0 until r.length()).mapNotNull { r.optJSONObject(it)?.optString("id") }.toMutableSet()
+        // Rows get a random id when added, so the same row added on two TVs (Favorite Channels on each) has two:
+        // it counts as the same row when it shows the same thing.
+        fun same(o: JSONObject) = listOf(o.optString("kind"), o.optString("source"), o.optString("title"))
+        val shown = (0 until r.length()).mapNotNull { r.optJSONObject(it)?.let(::same) }.toMutableSet()
         var added = false
         for (i in 0 until l.length()) {
             val row = l.optJSONObject(i) ?: continue
-            if (row.optString("id") !in ids) { r.put(row); added = true }
+            if (row.optString("id") in ids || same(row) in shown) continue
+            r.put(row); ids += row.optString("id"); shown += same(row); added = true
         }
         if (!added) null else JSONObject(remote.toString()).put("v", r.toString())
     }.getOrNull()
