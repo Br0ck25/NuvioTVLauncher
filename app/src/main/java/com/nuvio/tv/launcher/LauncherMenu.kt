@@ -185,10 +185,12 @@ fun rememberLauncherMenu(): LauncherMenu {
         else -> null
     }
     val packages = remember(pinned, playingApp) { (pinned + listOfNotNull(playingApp)).distinct() }
-    // Loaded again when an app is renamed (in Apps, or just for the menu).
+    // Loaded again when an app is renamed (in Apps, or just for the menu), or its icon changed in Apps.
     val labels by repo.labels.collectAsState()
+    val iconPicks by repo.iconPicks.collectAsState()
+    val iconPack by repo.selectedIconPack.collectAsState()
     val menuNames by remember { LauncherMenuNames.names(context) }.collectAsState()
-    val apps by produceState(initialValue = emptyList<Pair<MenuApp, ImageBitmap?>>(), packages, labels) {
+    val apps by produceState(initialValue = emptyList<Pair<MenuApp, ImageBitmap?>>(), packages, labels, iconPicks, iconPack) {
         value = packages.mapNotNull { pkg -> repo.menuApp(pkg)?.let { it to it.icon?.asImageBitmap() } }
     }
     return remember(pinned, apps, menuNames, playingApp, playingLeaving, dotApp, playingPage) {

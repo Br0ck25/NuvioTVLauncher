@@ -190,6 +190,9 @@ class InstalledAppsRepository @Inject constructor(
     /** The apps pinned to the side menu (package names, in the order pinned), for the profile in use. Where they sit in the menu is part of the page order (SideMenuPages.orderWithApps). */
     val pinned: StateFlow<List<String>> = savedPinned.asStateFlow()
 
+    /** Icons picked for single apps (package to choice), so the side menu follows a change. */
+    val iconPicks: StateFlow<Map<String, String>> = savedIcons.asStateFlow()
+
     /** The names the user gave apps (package to name), so the side menu follows a rename. */
     val labels: StateFlow<Map<String, String>> = savedLabels.asStateFlow()
 
@@ -346,29 +349,8 @@ class InstalledAppsRepository @Inject constructor(
         val cacheKey = AppTileImages.key(app, tileShape)
         images.get(cacheKey)?.let { return it }
         return withContext(Dispatchers.IO) {
-            val choice = savedIcons.value[app.packageName]
-            val pack = savedPack.value
-            // An image the user picked from a file manager.
-            IconChoice.fileName(choice)?.let { name ->
-                val custom = runCatching { BitmapFactory.decodeFile(File(customIconDir(), name).path) }.getOrNull()
-                if (custom != null) {
-                    val art = if (tileShape.usesIcon) AppTileArt.prepare(custom, tileShape.round) else custom
-                    images.put(cacheKey, art)
-                    return@withContext art
-                }
-            }
-            val fromPack = runCatching {
-                when {
-                    choice == IconChoice.SYSTEM -> null
-                    choice != null -> IconChoice.parse(choice)?.let { (packPackage, drawable) ->
-                        iconPackManager.loadSpecificIcon(packPackage, drawable)
-                    }
-                    pack != null -> iconPackManager.loadIconForApp(app.packageName, app.componentName, pack)
-                    else -> null
-                }?.asAndroidBitmap()
-            }.getOrNull()
-            if (fromPack != null) {
-                val art = if (tileShape.usesIcon) AppTileArt.prepare(fromPack, tileShape.round) else fromPack
+            chosenIcon(app.packageName, app.componentName)?.let { picked ->
+                val art = if (tileShape.usesIcon) AppTileArt.prepare(picked, tileShape.round) else picked
                 images.put(cacheKey, art)
                 return@withContext art
             }
@@ -386,6 +368,28 @@ class InstalledAppsRepository @Inject constructor(
                 }
             }.getOrNull()?.also { images.put(cacheKey, it) }
         }
+    }
+
+    /**
+     * The icon the user chose for [packageName] in Apps: an image picked from a file, an icon picked from a pack, or
+     * the icon pack's icon for it. Null for the app's own icon. Call off the main thread.
+     */
+    private suspend fun chosenIcon(packageName: String, component: android.content.ComponentName?): Bitmap? {
+        val choice = savedIcons.value[packageName]
+        val pack = savedPack.value
+        IconChoice.fileName(choice)?.let { name ->
+            runCatching { BitmapFactory.decodeFile(File(customIconDir(), name).path) }.getOrNull()?.let { return it }
+        }
+        return runCatching {
+            when {
+                choice == IconChoice.SYSTEM -> null
+                choice != null -> IconChoice.parse(choice)?.let { (packPackage, drawable) ->
+                    iconPackManager.loadSpecificIcon(packPackage, drawable)
+                }
+                pack != null -> iconPackManager.loadIconForApp(packageName, component, pack)
+                else -> null
+            }?.asAndroidBitmap()
+        }.getOrNull()
     }
 
     /** Opens the app. False when it has nothing to open (for example it was just removed). */
@@ -408,8 +412,12 @@ class InstalledAppsRepository @Inject constructor(
     suspend fun menuApp(packageName: String): MenuApp? = withContext(Dispatchers.IO) {
         val info = runCatching { pm.getApplicationInfo(packageName, 0) }.getOrNull() ?: return@withContext null
         val label = savedLabels.value[packageName] ?: pm.getApplicationLabel(info).toString()
-        val icon = menuIcons.get(packageName)
-            ?: runCatching { MenuIcons.load(context, pm, packageName) }.getOrNull()?.also { menuIcons.put(packageName, it) }
+        // Kept by the icon chosen in Apps too, so a new choice is loaded.
+        val key = packageName + "|" + IconChoice.key(savedPack.value, savedIcons.value[packageName])
+        val icon = menuIcons.get(key) ?: runCatching {
+            val component = (pm.getLeanbackLaunchIntentForPackage(packageName) ?: pm.getLaunchIntentForPackage(packageName))?.component
+            MenuIcons.load(context, pm, packageName, chosenIcon(packageName, component))
+        }.getOrNull()?.also { menuIcons.put(key, it) }
         MenuApp(packageName, label, icon?.bitmap, icon?.glyph == true)
     }
 
