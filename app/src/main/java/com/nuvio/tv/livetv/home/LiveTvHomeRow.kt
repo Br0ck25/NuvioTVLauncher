@@ -45,7 +45,6 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -330,7 +329,7 @@ private fun LiveTvHomeRowContent(
     val alpha by androidx.compose.animation.core.animateFloatAsState(
         1f, label = "liveRowAlpha"
     )
-    LiveTvRowVisibility(open = open, pageList = LocalLiveTvPageListState.current, above = above) {
+    LiveTvRowVisibility(open = open, pageList = LocalLiveTvPageListState.current) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -547,14 +546,13 @@ internal object LiveTvRowSlide {
 /**
  * Shows [content] while [open], fading in and out. With the page's list available (Modern), the row stays built while
  * closed, with no height, invisible and its cards not reachable by the remote, so opening doesn't build every card and
- * picture in the frame Up is pressed (the stutter on the way up). Opening is instant. Closing [above] Continue Watching
- * glides the page up into the row's space (LiveTvRowSlide); below it, the row shrinks as it fades.
+ * picture in the frame Up is pressed (the stutter on the way up). Opening is instant; closing glides the page up into
+ * the row's space (LiveTvRowSlide). The row is only ever above Continue Watching (see LiveTvHomeRow).
  */
 @Composable
 private fun LiveTvRowVisibility(
     open: Boolean,
     pageList: androidx.compose.foundation.lazy.LazyListState?,
-    above: Boolean,
     content: @Composable () -> Unit
 ) {
     if (pageList == null) {
@@ -565,41 +563,22 @@ private fun LiveTvRowVisibility(
         ) { content() }
         return
     }
-    if (above) {
-        // The row's height while open, kept without recomposing (read in layout, used when it closes).
-        val openHeight = remember { IntArray(1) }
-        androidx.compose.runtime.SideEffect { LiveTvRowSlide.fromPx = if (open) 0f else openHeight[0].toFloat() }
-        androidx.compose.runtime.LaunchedEffect(open) {
-            if (open) LiveTvRowSlide.progress.snapTo(1f)
-            else LiveTvRowSlide.progress.animateTo(0f, androidx.compose.animation.core.tween(CLOSE_MS))
-        }
-        Box(
-            modifier = Modifier.layout { measurable, constraints ->
-                val placeable = measurable.measure(constraints)
-                if (open) openHeight[0] = placeable.height
-                // Closed: no height, drawn just above where it was (the page is drawn lower while it glides).
-                layout(placeable.width, if (open) placeable.height else 0) { placeable.place(0, if (open) 0 else -placeable.height) }
-            }
-        ) {
-            Box(Modifier.graphicsLayer { alpha = if (open) 1f else LiveTvRowSlide.progress.value }) { content() }
-        }
-        return
-    }
-    // Opening is instant (the row is already built); closing fades and shrinks together. The height is read only
-    // while laying out, so the shrink re-places the page each frame without recomposing anything.
-    val shown = remember { androidx.compose.animation.core.Animatable(if (open) 1f else 0f) }
+    // The row's height while open, kept without recomposing (read in layout, used when it closes).
+    val openHeight = remember { IntArray(1) }
+    androidx.compose.runtime.SideEffect { LiveTvRowSlide.fromPx = if (open) 0f else openHeight[0].toFloat() }
     androidx.compose.runtime.LaunchedEffect(open) {
-        if (open) shown.snapTo(1f) else shown.animateTo(0f, androidx.compose.animation.core.tween(CLOSE_MS))
+        if (open) LiveTvRowSlide.progress.snapTo(1f)
+        else LiveTvRowSlide.progress.animateTo(0f, androidx.compose.animation.core.tween(CLOSE_MS))
     }
     Box(
-        modifier = Modifier
-            .clipToBounds()
-            .layout { measurable, constraints ->
-                val placeable = measurable.measure(constraints)
-                layout(placeable.width, (placeable.height * shown.value).toInt()) { placeable.place(0, 0) }
-            }
+        modifier = Modifier.layout { measurable, constraints ->
+            val placeable = measurable.measure(constraints)
+            if (open) openHeight[0] = placeable.height
+            // Closed: no height, drawn just above where it was (the page is drawn lower while it glides).
+            layout(placeable.width, if (open) placeable.height else 0) { placeable.place(0, if (open) 0 else -placeable.height) }
+        }
     ) {
-        Box(Modifier.graphicsLayer { alpha = shown.value }) { content() }
+        Box(Modifier.graphicsLayer { alpha = if (open) 1f else LiveTvRowSlide.progress.value }) { content() }
     }
 }
 
