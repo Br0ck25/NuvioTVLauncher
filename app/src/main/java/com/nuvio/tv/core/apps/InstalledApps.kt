@@ -62,12 +62,6 @@ data class InstalledApp(
 )
 
 /**
- * The apps on this device, the way FLauncher / ArcLauncher list them: everything with a
- * LEANBACK_LAUNCHER entry, plus (for phones and apps with only a normal icon) LAUNCHER entries.
- * Updates itself when an app is installed, updated or removed.
- */
-@Singleton
-/**
  * The app tiles' pictures, by app and tile shape. Sized by memory (24 MB), not count: Home's row, the Apps page and
  * the gear panel each use their own shape, and 48 pictures in all kept pushing each other out, so the Apps row loaded
  * its pictures again every time it was reached (blank logos, and the lag on the way to it). A tile shows what's here
@@ -81,6 +75,12 @@ object AppTileImages {
     fun peek(app: InstalledApp, shape: AppTileShape): Bitmap? = cache.get(key(app, shape))
 }
 
+/**
+ * The apps on this device, the way FLauncher / ArcLauncher list them: everything with a
+ * LEANBACK_LAUNCHER entry, plus (for phones and apps with only a normal icon) LAUNCHER entries.
+ * Updates itself when an app is installed, updated or removed.
+ */
+@Singleton
 class InstalledAppsRepository @Inject constructor(
     @ApplicationContext private val context: Context,
     private val iconPackManager: IconPackManager,
