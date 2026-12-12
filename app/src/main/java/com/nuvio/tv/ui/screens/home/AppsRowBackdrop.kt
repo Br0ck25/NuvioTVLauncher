@@ -28,8 +28,14 @@ import com.nuvio.tv.core.apps.AppsRowBackdropStore
 import com.nuvio.tv.core.apps.InstalledApp
 import com.nuvio.tv.livetv.ui.drawGuideBackdrop
 import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Canvas
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
+import androidx.compose.ui.unit.IntSize
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -56,6 +62,10 @@ object AppsRowFocus {
         _active.value = true
     }
 
+    /** The backdrop is fully faded in and opaque, so what's under it needn't be drawn. Read only while drawing. */
+    var covering by mutableStateOf(false)
+        internal set
+
     /** Clears the focus, but only if it is still [packageName]'s (the next tile may already have taken it). */
     fun clearIf(packageName: String) {
         if (_current.value?.app?.packageName == packageName) {
@@ -74,6 +84,18 @@ fun Modifier.reportAppsRowFocus(app: InstalledApp, loadImage: suspend (Installed
     return this.onFocusChanged { state ->
         if (state.hasFocus) AppsRowFocus.set(AppsRowFocus.Focus(app, loadImage)) else AppsRowFocus.clearIf(app.packageName)
     }
+}
+
+/** Skips drawing this (Modern Home's hero) while the Apps-row backdrop fully covers it. */
+fun Modifier.hiddenUnderAppsRowBackdrop(): Modifier = drawWithContent { if (!AppsRowFocus.covering) drawContent() }
+
+/** Put in a branch that draws an opaque backdrop: reports [AppsRowFocus.covering] once [alpha] is full. */
+@Composable
+private fun ReportCovering(alpha: androidx.compose.runtime.State<Float>) {
+    LaunchedEffect(alpha) {
+        androidx.compose.runtime.snapshotFlow { alpha.value >= 1f }.collect { AppsRowFocus.covering = it }
+    }
+    DisposableEffect(Unit) { onDispose { AppsRowFocus.covering = false } }
 }
 
 /**
@@ -121,12 +143,13 @@ private fun AppsRowBackdropLayer(coverHero: Boolean) {
     val ownName = current?.app?.packageName?.let { ownBackgrounds[it] }
     if (ownName == null && !showIcon && wallpaperName == null) {
         // Neither the app's artwork nor a picture: a dim version of the Live TV guide's glow in the theme's colours,
-        // instead of leaving the last show's picture behind the apps. Drawn by the GPU straight from its gradients (no
-        // picture painted on the main thread each time the row is reached), dimmed toward Nuvio's black, and faded
-        // per draw so the fade needs no full-screen buffer.
+        // instead of leaving the last show's picture behind the apps. Painted once into a half-size picture (as the
+        // guide does), then only copied: drawn straight from its six full-screen gradients every frame, it took about
+        // 100 ms a frame on the Onn (gfxinfo). Faded per draw so the fade needs no full-screen buffer.
         // Built here, not with the guide's resolveBackdrop: that turns plain black on black themes.
         val colors = com.nuvio.tv.ui.theme.NuvioTheme.colors
         val style = remember(colors.Secondary, colors.SecondaryVariant) { glowStyle(colors.Secondary, colors.SecondaryVariant) }
+        ReportCovering(alpha) // The glow's base colour is opaque
         Box(
             Modifier
                 .fillMaxSize()
@@ -135,10 +158,16 @@ private fun AppsRowBackdropLayer(coverHero: Boolean) {
                     compositingStrategy = CompositingStrategy.ModulateAlpha
                 }
                 .drawWithCache {
-                    onDrawBehind {
-                        drawGuideBackdrop(style, size.width, size.height)
+                    val w = size.width.toInt().coerceAtLeast(1)
+                    val h = size.height.toInt().coerceAtLeast(1)
+                    val bw = (w / 2).coerceAtLeast(1)
+                    val bh = (h / 2).coerceAtLeast(1)
+                    val glow = ImageBitmap(bw, bh)
+                    CanvasDrawScope().draw(this, layoutDirection, Canvas(glow), Size(bw.toFloat(), bh.toFloat())) {
+                        drawGuideBackdrop(style, bw.toFloat(), bh.toFloat())
                         drawRect(Color.Black.copy(alpha = GLOW_DIM))
                     }
+                    onDrawBehind { drawImage(glow, dstSize = IntSize(w, h)) }
                 }
         )
         return
@@ -151,6 +180,7 @@ private fun AppsRowBackdropLayer(coverHero: Boolean) {
     }
     // A picture (the app's own, or the Apps row's) replaces the app's artwork.
     val art = picture ?: bitmap ?: return
+    if (coverHero) ReportCovering(alpha) // Opaque only over its black base
     // No blur and no layers: on Android 12+ (Google TV) a full-screen blur, inside two full-screen alpha buffers, was
     // redrawn every frame of the fade and of the page's scroll on and off the row, which the Onn's GPU can't keep up
     // with (the slow move to and from the row). The enlarged artwork is soft already, as it always was on Android 11.
