@@ -114,10 +114,13 @@ internal fun HomeQuickSettingsPanel(
             val state = activity.lifecycle.currentStateFlow
             val resumed = androidx.lifecycle.Lifecycle.State.RESUMED
             val left = kotlinx.coroutines.withTimeoutOrNull(1_000) { state.first { !it.isAtLeast(resumed) } } != null
-            val bounced = left && kotlinx.coroutines.withTimeoutOrNull(1_500) { state.first { it.isAtLeast(resumed) } } != null
+            // Within a second: no one opens a page and backs out that fast. At 1.5 s, a quick Back counted as a failed page.
+            val bounced = left && kotlinx.coroutines.withTimeoutOrNull(1_000) { state.first { it.isAtLeast(resumed) } } != null
             if (!left || bounced) {
                 // Skipped from now on (this run of the app), so the next ways to it aren't tried and failed too.
-                PagesThatDontOpen.last?.let { PagesThatDontOpen.names += it }
+                // Never the main Settings page: every tile's last resort, so skipping it left All Settings and
+                // Bluetooth doing nothing until the app restarted.
+                PagesThatDontOpen.last?.takeIf { it != mainSettings }?.let { PagesThatDontOpen.names += it }
                 startFirstThatStays(attempts, i + 1)
             }
         }
