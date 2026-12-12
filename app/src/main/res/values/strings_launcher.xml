@@ -376,6 +376,12 @@
 <string name="launcher_home_sports_team_scores">%1$s SCORE!</string>
 <string name="launcher_settings_playing_dots">Show a Dot on the App Playing Audio</string>
 <string name="launcher_settings_playing_in_menu">Playing App in Side Menu</string>
+<string name="launcher_safe_mode_title">Nuvio Safe Mode</string>
+<string name="launcher_safe_mode_body">Nuvio closed several times right after opening, so it has stopped here instead. Try again, or clear the Live TV guide (it downloads again) and try again. The crash report shows what went wrong.</string>
+<string name="launcher_safe_mode_try_again">Try Again</string>
+<string name="launcher_safe_mode_clear_guide">Clear Live TV Guide and Try Again</string>
+<string name="launcher_safe_mode_crash_report">Show Crash Report</string>
+<string name="launcher_safe_mode_tv_settings">Open TV Settings</string>
 <string name="launcher_settings_section_troubleshooting">Troubleshooting</string>
 <string name="launcher_settings_troubleshooting">Home Button Tools</string>
 <string name="launcher_settings_show">Show</string>

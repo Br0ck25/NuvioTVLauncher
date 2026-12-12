@@ -120,6 +120,12 @@
             </intent-filter>
         </service>
 
+        <!-- Opened by Home instead of the app after a start-up crash loop (core/launcher/LauncherSafeMode.kt). -->
+        <activity
+            android:name=".core.launcher.LauncherSafeModeActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.Material.NoActionBar" />
+
         <activity android:name=".MainActivity">
             <!-- Makes the app selectable as the device's Home app (same as FLauncher / ArcLauncher). -->
             <intent-filter>

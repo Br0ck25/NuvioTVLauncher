@@ -118,6 +118,7 @@ class LauncherHost(
     }
 
     fun onPause() {
+        LauncherSafeMode.started(activity) // Home was used: this start went fine
         HomeForegroundDelivery.detach(this)
         detachMapper()
     }
