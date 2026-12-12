@@ -174,8 +174,8 @@ internal object TvSettingsFields {
             booleans = "transparent_letterbox player_stats_hud_enabled player_stats_hud_active",
         ),
         "torrent" to fields(booleans = "p2p_enabled enable_upload hide_torrent_stats", strings = "torrent_profile"),
-        "updates" to fields(booleans = "update_banner_enabled auto_install_enabled auto_install_notice_enabled optimize_during_install",
-            strings = "update_channel ignored_release_tag"),
+        // The update channel and automatic installs stay on each TV: a phone or TV on Beta switched every TV to Beta.
+        "updates" to fields(booleans = "update_banner_enabled auto_install_notice_enabled optimize_during_install"),
         "profile_preferences" to fields(booleans = "remember_last_profile_enabled confirm_exit_enabled startup_splash_enabled"),
         "diagnostic_preferences" to fields(booleans = "account_tab_enabled sync_code_features_enabled"),
         "sentry" to fields(booleans = "enabled"),
