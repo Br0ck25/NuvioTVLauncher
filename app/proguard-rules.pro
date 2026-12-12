@@ -37,6 +37,13 @@
 -dontwarn org.bouncycastle.**
 -dontwarn org.openjsse.**
 
+# ── Phone setup: on-device ADB (libadb-android) ───────────────────────────────
+# Wireless-debugging pairing runs on libadb's PairingAuthCtx, built on BouncyCastle's crypto (AES-GCM, HKDF,
+# SHA-256). Beta 9 kept all of org.bouncycastle.crypto by chance, through Nuvio One's SMB rules; the Nuvio+IPTV
+# base dropped those, and pairing stopped at the code (Chromecast, beta 13). Kept as beta 9 had them.
+-keep class io.github.muntashirakon.** { *; }
+-keep class org.bouncycastle.crypto.** { *; }
+
 # ── Data classes (DTOs) ────────────────────────────────────────────────────────
 # Keep all DTO classes used with Moshi/Retrofit
 -keep class com.nuvio.tv.data.remote.dto.** { *; }
