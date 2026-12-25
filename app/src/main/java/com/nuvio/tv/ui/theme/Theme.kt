@@ -16,6 +16,7 @@ import com.nuvio.tv.domain.model.AppSkin
 import com.nuvio.tv.domain.model.AppTheme
 import com.nuvio.tv.domain.model.CustomThemeColors
 import com.nuvio.tv.domain.model.SettingsUiStyle
+import com.nuvio.tv.domain.model.ThemeChoice
 
 data class NuvioExtendedColors(
     val backgroundElevated: Color,
@@ -98,8 +99,8 @@ fun NuvioTheme(
     amoledSurfacesMode: Boolean = false,
     settingsUiStyle: SettingsUiStyle = SettingsUiStyle.CLASSIC,
     customThemeColors: CustomThemeColors = CustomThemeColors.Default,
-    launcherSkin: AppSkin = AppSkin.CLASSIC,
-    settingsSkin: AppSkin = launcherSkin,
+    launcherSkin: ThemeChoice = AppSkin.CLASSIC,
+    settingsSkin: ThemeChoice = launcherSkin,
     content: @Composable () -> Unit
 ) {
     val palette = remember(appTheme, customThemeColors) { ThemeColors.getColorPalette(appTheme, customThemeColors) }
@@ -135,9 +136,17 @@ fun SettingsTheme(content: @Composable () -> Unit) {
 
 /** [content] in the theme [spec] with the accent in use, whatever theme is on: for the sample page. Pure Black is left out. */
 @Composable
-internal fun SkinPreview(id: AppSkin, spec: SkinSpec = NuvioSkins.spec(id), content: @Composable () -> Unit) {
+internal fun SkinPreview(id: AppSkin, spec: SkinSpec, content: @Composable () -> Unit) {
     val palette = LocalPlainPalette.current
     val colors = remember(palette, id, spec) { SkinColors(palette, amoledMode = false, amoledSurfacesMode = false, NuvioSkins.resolve(id, spec, palette)) }
+    ProvideSkinColors(colors, content)
+}
+
+/** [content] in the theme [choice], whatever theme is on. */
+@Composable
+internal fun SkinPreview(choice: ThemeChoice, content: @Composable () -> Unit) {
+    val palette = LocalPlainPalette.current
+    val colors = remember(palette, choice) { SkinColors(palette, amoledMode = false, amoledSurfacesMode = false, NuvioSkins.of(choice, palette)) }
     ProvideSkinColors(colors, content)
 }
 

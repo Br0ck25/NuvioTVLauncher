@@ -537,13 +537,16 @@ to change a line, change the KDoc.
   - `NuvioFocusTokens`
   - `NuvioMotion`
   - `NuvioFocus`
+- `MyThemes.kt`
+  - `MyTheme`: A theme someone made (docs/THEME_FILES.md), added to this profile.
+  - `MyThemes`: A profile's added themes as one saved text, which syncs with the rest of its appearance settings.
 - `NuvioButtonColors.kt`
   - `NuvioButtonColors`: Fork: the colours of a Nuvio button (docs/THEME.md section 2): the card colour at rest, white with dark text when focused.
 - `NuvioSkin.kt`
   - `SkinPanel`: What a floating panel (dialog, menu, drawer, side menu) is made of; null in a [NuvioSkin] = the plain card.
   - `SkinNavEntry`: Fill and ink of a highlighted entry whose text changes colour with it (menus, the side menu).
   - `SkinPageColors`: The redesigned Live TV pages' greys ([com.nuvio.tv.livetv.mui.Mui]).
-  - `SkinParts`: Corners, rings and growth of the shared parts (ui/components/Nuvio*.kt).
+  - `SkinParts`: Corners, rings, growth and inner room of the shared parts (ui/components/Nuvio*.kt).
   - `NuvioSkin`: One theme, worked out for one colour theme.
   - `SkinFont`: A font a theme can put on its headings, by name: the ones in the app.
   - `SkinPaletteSpec`: The colours a theme puts in place of the colour theme's; null keeps its own.
@@ -571,6 +574,11 @@ to change a line, change the KDoc.
   - `NuvioSettingsSizes`
   - `NuvioSizeTokens`
   - `NuvioSizes`
+- `SkinReadable.kt`
+  - `contrast()`: How well [a] is told apart from [b], 1 to 21.
+  - `asSurface()`: This colour as a surface over [page], darkened until white text on it can be read; as see-through as it was.
+  - `readable()`
+  - `ReadableOn`: The colours beside the palette that have to be read on it.
 - `SkinTone.kt`
   - `SkinTone`: One colour of a theme.
   - `SkinPaint`: A colour, or several running into each other: from the top down, or from corner to corner ([diagonal]).
@@ -607,11 +615,16 @@ to change a line, change the KDoc.
   - `LocalNuvioFocusRingStyle`
   - `NuvioTheme()`
   - `SettingsTheme()`: Settings pages and everything that opens from them use the theme picked for Settings (docs/THEMES.md).
-  - `SkinPreview()`: [content] in the theme [spec] with the accent in use, whatever theme is on: for the sample page.
+  - `SkinPreview()`: [content] in the theme [choice], whatever theme is on.
   - `NuvioTheme`
 - `ThemeColors.kt`
   - `ThemeColorPalette`
   - `ThemeColors`
+- `ThemeFile.kt`
+  - `UserTheme`: A theme someone made.
+  - `ReadTheme`: What reading a file gave: the [theme], and the settings in it that were left out or pulled into range.
+  - `ThemeFile`
+  - `ToneWords`: Colours as words: `#RRGGBB`, `#AARRGGBB`, `accent`, `ring`, `hue(90, 82)`, `mix(#000000, accent, 60)`, `clear(accent, 30)`.
 - `Type.kt`
   - `DMSansFamily`
   - `InterFamily`

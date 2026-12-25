@@ -32,8 +32,11 @@ Screens never ask which theme is on. They read `NuvioTheme.colors` and draw with
 3. Name and describe it: `theme_<name>` and `theme_<name>_desc` in `strings_launcher.xml`, used in
    `ThemePickerSettings.kt`. The compiler points at the places.
 4. Look at Settings › Debug › Theme samples on a TV and a phone, then walk through `docs/THEME_SURFACES.md`.
+5. Give it a picture: a line in `ThemePicturesTest`, which draws that page in every theme and compares it with the saved picture
+   in `app/src/test/resources/theme-pictures`. It fails when a shared part looks different. Meant to? Delete the picture, run the
+   test to save a new one, look at it and commit it with the change.
 
-A `SkinSpec` holds values only, never code, so a theme can later be read from a file:
+A `SkinSpec` holds values only, never code, so a theme someone made is read from a file (`docs/THEME_FILES.md`), and is a `MyTheme` beside the built-in `AppSkin`s:
 
 - **Colours** are a `SkinTone`: typed in (`Fixed`), the accent (`Accent`) or its ring (`Ring`), a tone of its hue
   (`Hue`), a mix of two (`Mix`), or one of these at another strength (`Clear`). A panel's fill is a `SkinPaint`: one
@@ -43,8 +46,8 @@ A `SkinSpec` holds values only, never code, so a theme can later be read from a 
   different.
 - **The page's light** is a `SkinPageLight`, and its heading font a `SkinFont`, one of the fonts in the app.
 
-Not a theme's to choose yet: the heights of tabs and buttons, and spacing (`NuvioTheme.spacing`), which pages are laid
-out around.
+`SkinParts` also has the room inside dialogs and menus (`panelRoom`, `menuGap`). Not a theme's to choose, so that nothing on a
+page moves with it: the heights of tabs and buttons, and the pages' own spacing (`NuvioTheme.spacing`).
 
 Every surface in that list changes with it. If the new theme needs something no theme has changed before, add a value to
 `SkinSpec` and `NuvioSkin` with Classic's look as its default, and read it in the shared part that draws it.

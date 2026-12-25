@@ -68,7 +68,6 @@ Menu rules:
   (`ui/screens/settings/PageSettingsPanels.kt`); never send the button straight to Settings.
   It drops down from the button (`rememberSettingsButton` on the button, `NuvioSettingsDropDown` for the panel; nuTube's
   profile picture: `NuvioMenuDropDown`), with five or six short rows and no descriptions, so it fits without scrolling.
-  Music's ⚙ drops down round its whole row of buttons: `NuvioMenuDropDown`, given the row (`MenuBar`).
 - A menu that opens from a button on the page is a drop-down (below). One that opens by holding OK stays in the middle.
 - More under the menu's name (a time, badges) goes in `NuvioMenuDialog(details = { ... })`.
 - Missing something? Add a parameter to `NuvioMenuRow` (it has `value`, `description`, `enabled`, `onLongClick`).
@@ -271,7 +270,8 @@ Run it before committing a UI change: `python scripts/check_hardcoded.py`.
 
 **Home-made parts** are checked the same way by `python scripts/check_shared_parts.py`, over the whole app with Music and
 Nuvio's own screens: a highlight drawn by hand, a TV `Button`, `Card` or `Surface` used as it comes, a corner typed in, a font
-picked in a page, a shared tab or button given a height or size of its own, and anything the remote can stand on
+picked in a page, a shared tab or button given a height or size of its own, a tile or card with a width or
+height typed in (section 8), and anything the remote can stand on
 (`.focusable()`) that a finger can't use. The counts of today are `scripts/shared_parts_baseline.txt` and only go down; a new file gets none. It
 names the file and the shared part to use. After moving a page to the shared parts, lower it with `--update`. `scripts/` is
 ignored by git: add a new script with `git add -f`.

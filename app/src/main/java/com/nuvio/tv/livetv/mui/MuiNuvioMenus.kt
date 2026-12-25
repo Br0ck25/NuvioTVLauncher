@@ -170,14 +170,14 @@ internal fun MuiMenu(
     }
     if (!listed) {
         NuvioMenuDialog(title = title, subtitle = subtitle, onDismiss = onClose) {
-            Column(sideKeys, verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
+            Column(sideKeys, verticalArrangement = Arrangement.spacedBy(NuvioTheme.skin.parts.menuGap)) {
                 items.forEachIndexed { i, item -> row(i, item) }
             }
         }
         return
     }
     NuvioLongMenu(
-        title, onClose, listState, subtitle, width = if (wide) 560.dp else 460.dp, modifier = sideKeys,
+        title, onClose, listState, subtitle, modifier = sideKeys,
         header = {
             if (top != null) DesignBody(top)
             if (header != null) DesignBody(header)
