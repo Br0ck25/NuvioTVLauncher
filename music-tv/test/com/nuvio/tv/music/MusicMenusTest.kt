@@ -8,6 +8,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
@@ -100,6 +101,18 @@ open class MusicMenusTest {
         RadioSongLike.noteOnAir(song.videoId, "The Satellites - $long")
         page.show { MusicTextTheme { Box(Modifier.padding(top = 80.dp)) { RadioActionBar("GB", station, {}) } } }
         page.check(app.getString(R.string.music_p2_add_to_playlist), "$language radio playlist")
+    }
+
+    @Test
+    fun `quick settings, round the top buttons`() {
+        var open by mutableStateOf(false)
+        page.show { MusicTextTheme { Box(Modifier.padding(8.dp)) {
+            MusicTopNavigation(
+                MusicTab.HOME, {}, MusicPlayerStore.State(), "Someone", null, false, {}, {}, {}, { open = true }, {}, {}, MusicBarButtons(),
+                remember { FocusRequester() }, settings = if (open) { { bar -> MusicSettingsScreen(bar, { open = false }, {}) } } else null
+            )
+        } } }
+        page.check(app.getString(R.string.music_settings_content_description), "$language music settings")
     }
 
     @Test
