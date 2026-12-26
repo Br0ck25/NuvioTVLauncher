@@ -631,7 +631,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileSourcesLayout.kt`: MobileSourcesLayout(), mobileSourcesPadding()
 - `MobileStatusBar.kt`: rememberStatusBarShown(), KeepStatusBar()
 - `MobileStatusBarRoom.kt`: LocalStatusBarRoom, behindStatusBar(), pageBackground()
-- `MobileTabSwipe.kt`: tabStep(), mobileTabSwipe()
+- `MobileTabSwipe.kt`: tabStep(), TabPull, mobileTabSwipe()
 - `MobileThemeMaker.kt`: MobileThemeMaker()
 - `MobileTopLine.kt`: MobileTopLine()
 - `MobileTouchDialog.kt`: MobileTouchDialog(), MobileTouchArea(), mobileDialogScroll(), mobileDialogMargin()
