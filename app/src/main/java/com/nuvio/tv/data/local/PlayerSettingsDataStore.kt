@@ -223,6 +223,7 @@ class PlayerSettingsDataStore @Inject constructor(
     private val migrationLoadControlDefaultsRetunedDoneKey = booleanPreferencesKey("migration_load_control_defaults_retuned_done")
     private val migrationLoadControlMinBufferRetunedDoneKey = booleanPreferencesKey("migration_load_control_min_buffer_retuned_done")
     private val migrationVodCacheSplitDoneKey = booleanPreferencesKey("migration_vod_cache_split_done")
+    private val migrationQuickerStartDoneKey = booleanPreferencesKey("migration_quicker_start_done")
     private val migrationBackBufferDurationBumpedDoneKey = booleanPreferencesKey("migration_back_buffer_duration_bumped_done")
     private val migrationMaxBufferBumpedDoneKey = booleanPreferencesKey("migration_max_buffer_bumped_done")
     private val migrationTargetBufferSizeBumpedDoneKey = booleanPreferencesKey("migration_target_buffer_size_bumped_done")
@@ -303,6 +304,12 @@ class PlayerSettingsDataStore @Inject constructor(
 
                     if (previousRetunedDefaultsDetected) prefs[minBufferMsKey] = BufferSettings.DEFAULT_MIN_BUFFER_MS
                     prefs[migrationLoadControlMinBufferRetunedDoneKey] = true
+                }
+
+                // Fork: a saved start buffer of 5 seconds is the old default, written by the steps above.
+                if (prefs[migrationQuickerStartDoneKey] != true) {
+                    if (prefs[bufferForPlaybackMsKey] == 5_000) prefs[bufferForPlaybackMsKey] = BufferSettings.DEFAULT_BUFFER_FOR_PLAYBACK_MS
+                    prefs[migrationQuickerStartDoneKey] = true
                 }
 
                 // VOD cache split: previously the disk cache was implicitly on with the
