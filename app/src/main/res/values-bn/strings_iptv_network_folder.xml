@@ -30,7 +30,7 @@
     <string name="iptv_network_find_searching">আপনার হোম নেটওয়ার্ক খুঁজছে…</string>
     <string name="iptv_network_find_pick">রেকর্ডিং সেভ করার জন্য কম্পিউটার বা NAS বেছে নিন।</string>
     <string name="iptv_network_find_none">কিছুই পাওয়া যায়নি। কম্পিউটার বা NAS চালু আছে কিনা, একই নেটওয়ার্কে আছে কিনা এবং ফাইল শেয়ারিং চালু আছে কিনা যাচাই করুন, তারপর আবার খুঁজুন। অথবা এর ঠিকানা লিখুন।</string>
-    <string name="iptv_network_find_no_network">এই টিভি কোনো হোম নেটওয়ার্কে (Wi-Fi বা ইথারনেট) নেই, তাই খোঁজার কিছু নেই।</string>
+    <string name="iptv_network_find_no_network">এই ডিভাইস কোনো হোম নেটওয়ার্কে (Wi-Fi বা ইথারনেট) নেই, তাই খোঁজার কিছু নেই।</string>
     <string name="iptv_network_find_vpn">এই বক্সের VPN চালু আছে, তাই কিছু কম্পিউটার নাও দেখাতে পারে। আপনারটি তালিকায় না থাকলে, এর বদলে এর ঠিকানা লিখুন।</string>
     <string name="iptv_network_find_again">আবার খুঁজুন</string>
     <string name="iptv_network_find_back">পিছনে</string>

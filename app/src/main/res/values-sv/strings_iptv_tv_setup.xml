@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">Ställ in för den här TV:n</string>
+    <string name="tv_setup_title">Ställ in för den här enheten</string>
     <string name="tv_setup_desc">Kontrollerar den här boxen, skärmen och ljudsystemet och föreslår inställningar.</string>
     <string name="tv_setup_intro">Läser vad den här boxen, skärmen och ljudsystemet stödjer och föreslår inställningar, var och en med skälet. Bara förslag baserade på vad den kunde läsa tillämpas. Ångra återställer allt.</string>
-    <string name="tv_setup_checking">Kontrollerar den här TV:n…</string>
+    <string name="tv_setup_checking">Kontrollerar den här enheten…</string>
     <string name="tv_setup_fact_memory">Minne: %1$s GB</string>
     <string name="tv_setup_fact_screen">Skärm: %1$s, %2$s Hz</string>
     <string name="tv_setup_fact_hdr">HDR: %1$s</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">Ditt val</string>
     <string name="tv_setup_check_yourself">Kontrollera själv</string>
     <string name="tv_setup_apply_title">Tillämpa alla förslag</string>
-    <string name="tv_setup_apply_none">Allt matchar redan den här TV:n.</string>
+    <string name="tv_setup_apply_none">Allt matchar redan den här enheten.</string>
     <string name="tv_setup_undo_title">Ångra</string>
     <string name="tv_setup_undo_subtitle">Återställer inställningarna som senaste Tillämpa alla ändrade.</string>
     <string name="tv_setup_recheck_title">Kontrollera igen</string>
@@ -71,5 +71,5 @@
         <item quantity="other">%d ändrade</item>
     </plurals>
     <string name="best_match_title">"Bästa matchning"</string>
-    <string name="best_match_sub">"Söker efter källor så fort en titels sida öppnas och väljer den bästa för den här TV:n, så att den är redo när du trycker på Spela. Valet visas under titeln och som Spela bästa överst i källistan. Stäng av om ett tillägg lägger till eller hämtar innehåll när det genomsöks."</string>
+    <string name="best_match_sub">"Söker efter källor så fort en titels sida öppnas och väljer den bästa för den här enheten, så att den är redo när du trycker på Spela. Valet visas under titeln och som Spela bästa överst i källistan. Stäng av om ett tillägg lägger till eller hämtar innehåll när det genomsöks."</string>
 </resources>

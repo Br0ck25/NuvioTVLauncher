@@ -193,13 +193,13 @@
     <string name="nutube_settings_nutube">"nuTube"</string>
     <string name="nutube_settings_sign_in_to_see_your_subscriptions_and_watch">"Collega un account YouTube per iscrizioni, playlist e cronologia. Musica usa lo stesso account."</string>
     <string name="nutube_settings_waiting_for_you_to_approve_on_your_other">"Approva l\'accesso sul telefono o computer per finire"</string>
-    <string name="nutube_settings_removes_the_account_from_this_device">"Scollega questo account solo su questa TV"</string>
+    <string name="nutube_settings_removes_the_account_from_this_device">"Scollega questo account solo su questo dispositivo"</string>
     <string name="nutube_settings_thumbnail_previews">"Anteprima all\'evidenziazione"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"Sulla scheda su cui ti fermi parte una breve clip"</string>
     <string name="nutube_settings_automatically_select_subtitles">"Sottotitoli attivi per impostazione predefinita"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"Attiva i sottotitoli nella tua lingua quando un video li ha"</string>
     <string name="nutube_settings_content_region">"Paese dei video"</string>
-    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">"Imposta il paese delle schede Notizie e In diretta. Automatico usa la regione di questa TV."</string>
+    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">"Imposta il paese delle schede Notizie e In diretta. Automatico usa la regione di questo dispositivo."</string>
     <string name="nutube_settings_autoplay_next_video">"Continua a riprodurre"</string>
     <string name="nutube_settings_when_a_video_ends_play_a_related_video">"Alla fine di un video passa al successivo (o a uno suggerito)"</string>
     <string name="nutube_settings_device_compatibility">"Compatibilità di riproduzione"</string>

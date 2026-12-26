@@ -30,7 +30,7 @@
     <string name="iptv_network_find_searching">"Mencari di jaringan rumahmu…"</string>
     <string name="iptv_network_find_pick">"Pilih komputer atau NAS untuk menyimpan rekaman."</string>
     <string name="iptv_network_find_none">"Tidak ditemukan. Pastikan komputer atau NAS menyala, di jaringan yang sama, dan berbagi file aktif, lalu cari lagi. Atau ketik alamatnya."</string>
-    <string name="iptv_network_find_no_network">"TV ini tidak terhubung ke jaringan rumah (Wi-Fi atau Ethernet), jadi tidak ada yang bisa dicari."</string>
+    <string name="iptv_network_find_no_network">"Perangkat ini tidak terhubung ke jaringan rumah (Wi-Fi atau Ethernet), jadi tidak ada yang bisa dicari."</string>
     <string name="iptv_network_find_vpn">"VPN box ini aktif, jadi beberapa komputer mungkin tidak muncul. Jika milikmu tidak ada, ketik alamatnya."</string>
     <string name="iptv_network_find_again">"Cari Lagi"</string>
     <string name="iptv_network_find_back">"Kembali"</string>

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">"Nastavit pro tuto TV"</string>
+    <string name="tv_setup_title">"Nastavit pro toto zařízení"</string>
     <string name="tv_setup_desc">"Zkontroluje tento box, obrazovku a zvukový systém a navrhne nastavení."</string>
     <string name="tv_setup_intro">"Zjistí, co tento box, obrazovka a zvukový systém podporují, a navrhne nastavení, každé s důvodem. Použijí se jen návrhy založené na tom, co se podařilo zjistit. Zpět vrátí vše."</string>
-    <string name="tv_setup_checking">"Kontrola této TV…"</string>
+    <string name="tv_setup_checking">"Kontrola tohoto zařízení…"</string>
     <string name="tv_setup_fact_memory">"Paměť: %1$s GB"</string>
     <string name="tv_setup_fact_screen">"Obrazovka: %1$s, %2$s Hz"</string>
     <string name="tv_setup_fact_hdr">"HDR: %1$s"</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">"Vaše volba"</string>
     <string name="tv_setup_check_yourself">"Zkontrolujte sami"</string>
     <string name="tv_setup_apply_title">"Použít všechny návrhy"</string>
-    <string name="tv_setup_apply_none">"Vše už této TV odpovídá."</string>
+    <string name="tv_setup_apply_none">"Vše už tohoto zařízení odpovídá."</string>
     <string name="tv_setup_undo_title">"Zpět"</string>
     <string name="tv_setup_undo_subtitle">"Vrátí nastavení, která změnilo poslední Použít vše."</string>
     <string name="tv_setup_recheck_title">"Zkontrolovat znovu"</string>
@@ -75,5 +75,5 @@
         <item quantity="other">"%d změněno"</item>
     </plurals>
     <string name="best_match_title">"Nejlepší shoda"</string>
-    <string name="best_match_sub">"Hledá zdroje hned po otevření stránky titulu a vybere nejlepší pro tuto TV, takže je připravený, když stisknete Přehrát. Výběr se ukáže pod názvem a jako Přehrát nejlepší nahoře v seznamu zdrojů. Vypněte to, pokud některý doplněk při hledání přidává nebo stahuje obsah."</string>
+    <string name="best_match_sub">"Hledá zdroje hned po otevření stránky titulu a vybere nejlepší pro toto zařízení, takže je připravený, když stisknete Přehrát. Výběr se ukáže pod názvem a jako Přehrát nejlepší nahoře v seznamu zdrojů. Vypněte to, pokud některý doplněk při hledání přidává nebo stahuje obsah."</string>
 </resources>

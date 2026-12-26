@@ -69,13 +69,13 @@
     <string name="nutube_settings_nutube">"nuTube"</string>
     <string name="nutube_settings_sign_in_to_see_your_subscriptions_and_watch">"Lidh një llogari YouTube për abonimet, listat dhe historikun. Muzika përdor të njëjtën llogari."</string>
     <string name="nutube_settings_waiting_for_you_to_approve_on_your_other">"Mirato hyrjen në telefon ose kompjuter për ta përfunduar"</string>
-    <string name="nutube_settings_removes_the_account_from_this_device">"E shkëput këtë llogari vetëm në këtë televizor"</string>
+    <string name="nutube_settings_removes_the_account_from_this_device">"E shkëput këtë llogari vetëm në këtë pajisje"</string>
     <string name="nutube_settings_thumbnail_previews">"Parapamja kur theksohet"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"Një klip i shkurtër luhet te karta ku ndalesh"</string>
     <string name="nutube_settings_automatically_select_subtitles">"Titrat aktive si parazgjedhje"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"Aktivizon titrat në gjuhën tënde sa herë videoja i ka"</string>
     <string name="nutube_settings_content_region">"Vendi për videot"</string>
-    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">"Cakton vendin për skedat Lajme dhe Drejtpërdrejt. Automatike përdor rajonin e këtij televizori."</string>
+    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">"Cakton vendin për skedat Lajme dhe Drejtpërdrejt. Automatike përdor rajonin e kësaj pajisjeje."</string>
     <string name="nutube_settings_autoplay_next_video">"Vazhdo luajtjen"</string>
     <string name="nutube_settings_when_a_video_ends_play_a_related_video">"Në fund të videos, vazhdo me tjetrën (ose me një të sugjeruar)"</string>
     <string name="nutube_settings_device_compatibility">"Përputhshmëria e luajtjes"</string>

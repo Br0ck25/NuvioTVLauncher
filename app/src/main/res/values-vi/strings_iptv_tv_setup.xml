@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">"Thiết lập cho TV này"</string>
+    <string name="tv_setup_title">"Thiết lập cho thiết bị này"</string>
     <string name="tv_setup_desc">"Kiểm tra hộp, màn hình và hệ thống âm thanh rồi đề xuất cài đặt."</string>
     <string name="tv_setup_intro">"Đọc những gì hộp, màn hình và hệ thống âm thanh hỗ trợ rồi đề xuất cài đặt, mỗi mục kèm lý do. Chỉ áp dụng đề xuất dựa trên thông tin đọc được. Hoàn tác đưa mọi thứ về như cũ."</string>
-    <string name="tv_setup_checking">"Đang kiểm tra TV này…"</string>
+    <string name="tv_setup_checking">"Đang kiểm tra thiết bị này…"</string>
     <string name="tv_setup_fact_memory">"Bộ nhớ: %1$s GB"</string>
     <string name="tv_setup_fact_screen">"Màn hình: %1$s, %2$s Hz"</string>
     <string name="tv_setup_fact_hdr">"HDR: %1$s"</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">"Tùy bạn"</string>
     <string name="tv_setup_check_yourself">"Tự kiểm tra"</string>
     <string name="tv_setup_apply_title">"Áp dụng mọi đề xuất"</string>
-    <string name="tv_setup_apply_none">"Mọi thứ đã khớp với TV này."</string>
+    <string name="tv_setup_apply_none">"Mọi thứ đã khớp với thiết bị này."</string>
     <string name="tv_setup_undo_title">"Hoàn tác"</string>
     <string name="tv_setup_undo_subtitle">"Đưa lại các cài đặt mà lần Áp dụng tất cả gần nhất đã đổi."</string>
     <string name="tv_setup_recheck_title">"Kiểm tra lại"</string>
@@ -69,5 +69,5 @@
         <item quantity="other">"Đã đổi %d"</item>
     </plurals>
     <string name="best_match_title">"Khớp nhất"</string>
-    <string name="best_match_sub">"Tìm nguồn ngay khi mở trang của một tựa và chọn nguồn tốt nhất cho TV này, để sẵn sàng khi bạn nhấn Phát. Nguồn được chọn hiện dưới tên và là Phát bản tốt nhất ở đầu danh sách nguồn. Hãy tắt nếu có tiện ích tự thêm hoặc tải nội dung khi được tìm kiếm."</string>
+    <string name="best_match_sub">"Tìm nguồn ngay khi mở trang của một tựa và chọn nguồn tốt nhất cho thiết bị này, để sẵn sàng khi bạn nhấn Phát. Nguồn được chọn hiện dưới tên và là Phát bản tốt nhất ở đầu danh sách nguồn. Hãy tắt nếu có tiện ích tự thêm hoặc tải nội dung khi được tìm kiếm."</string>
 </resources>

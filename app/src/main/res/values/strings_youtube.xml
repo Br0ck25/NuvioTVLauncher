@@ -180,7 +180,7 @@
     <string name="nutube_settings_waiting_for_you_to_approve_on_your_other">Approve the sign-in on your phone or computer to finish</string>
     <string name="nutube_settings_signed_in">Account</string>
     <string name="nutube_settings_sign_out">"Sign Out"</string>
-    <string name="nutube_settings_removes_the_account_from_this_device">Unlinks this account on this TV only</string>
+    <string name="nutube_settings_removes_the_account_from_this_device">Unlinks this account on this device only</string>
     <string name="nutube_settings_sign_in">"Sign In"</string>
     <string name="nutube_settings_thumbnail_previews">Preview on Highlight</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">A short clip plays on the card you stop on</string>
@@ -189,7 +189,7 @@
     <string name="nutube_settings_automatically_select_subtitles">Subtitles On by Default</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">Turns on your subtitle language whenever a video has it</string>
     <string name="nutube_settings_content_region">Country for Videos</string>
-    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">Sets the country behind the News and Live tabs. Automatic uses this TV\'s region.</string>
+    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">Sets the country behind the News and Live tabs. Automatic uses this device\'s region.</string>
     <string name="nutube_settings_autoplay_next_video">Keep Playing</string>
     <string name="nutube_settings_when_a_video_ends_play_a_related_video">At the end of a video, go on to the next one (or a suggested one)</string>
     <string name="nutube_settings_device_compatibility">Playback Compatibility</string>

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">"为这台电视设置"</string>
+    <string name="tv_setup_title">"为此设备设置"</string>
     <string name="tv_setup_desc">"检查这台盒子、屏幕和音响系统，并建议设置。"</string>
     <string name="tv_setup_intro">"读取这台盒子、屏幕和音响系统支持的功能并建议设置，每项都附带原因。只应用基于已读取信息的建议。“撤销”会把一切恢复原样。"</string>
-    <string name="tv_setup_checking">"正在检查这台电视…"</string>
+    <string name="tv_setup_checking">"正在检查此设备…"</string>
     <string name="tv_setup_fact_memory">"内存：%1$s GB"</string>
     <string name="tv_setup_fact_screen">"屏幕：%1$s，%2$s Hz"</string>
     <string name="tv_setup_fact_hdr">"HDR：%1$s"</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">"由你决定"</string>
     <string name="tv_setup_check_yourself">"请自行检查"</string>
     <string name="tv_setup_apply_title">"应用所有建议"</string>
-    <string name="tv_setup_apply_none">"一切都已适合这台电视。"</string>
+    <string name="tv_setup_apply_none">"一切都已适合此设备。"</string>
     <string name="tv_setup_undo_title">"撤销"</string>
     <string name="tv_setup_undo_subtitle">"恢复上次“全部应用”更改的设置。"</string>
     <string name="tv_setup_recheck_title">"重新检查"</string>
@@ -69,5 +69,5 @@
         <item quantity="other">"已更改 %d 项"</item>
     </plurals>
     <string name="best_match_title">"最佳匹配"</string>
-    <string name="best_match_sub">"影片页面一打开就搜索来源，并为此电视挑选最佳来源，按播放时即可就绪。所选来源显示在标题下方，并以“播放最佳”显示在来源列表顶部。如果某个扩展在被搜索时会添加或抓取内容，请关闭此项。"</string>
+    <string name="best_match_sub">"影片页面一打开就搜索来源，并为此设备挑选最佳来源，按播放时即可就绪。所选来源显示在标题下方，并以“播放最佳”显示在来源列表顶部。如果某个扩展在被搜索时会添加或抓取内容，请关闭此项。"</string>
 </resources>

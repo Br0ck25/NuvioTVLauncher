@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">"Configura per questa TV"</string>
+    <string name="tv_setup_title">"Configura per questo dispositivo"</string>
     <string name="tv_setup_desc">"Controlla questo box, lo schermo e l’impianto audio e suggerisce le impostazioni."</string>
     <string name="tv_setup_intro">"Legge cosa supportano questo box, lo schermo e l’impianto audio e suggerisce impostazioni, ognuna con il motivo. Vengono applicati solo i suggerimenti basati su ciò che è riuscito a leggere. Annulla rimette tutto com’era."</string>
-    <string name="tv_setup_checking">"Controllo di questa TV…"</string>
+    <string name="tv_setup_checking">"Controllo di questo dispositivo…"</string>
     <string name="tv_setup_fact_memory">"Memoria: %1$s GB"</string>
     <string name="tv_setup_fact_screen">"Schermo: %1$s, %2$s Hz"</string>
     <string name="tv_setup_fact_hdr">"HDR: %1$s"</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">"A tua scelta"</string>
     <string name="tv_setup_check_yourself">"Controlla tu"</string>
     <string name="tv_setup_apply_title">"Applica tutti i suggerimenti"</string>
-    <string name="tv_setup_apply_none">"Tutto corrisponde già a questa TV."</string>
+    <string name="tv_setup_apply_none">"Tutto corrisponde già a questo dispositivo."</string>
     <string name="tv_setup_undo_title">"Annulla"</string>
     <string name="tv_setup_undo_subtitle">"Rimette le impostazioni cambiate dall’ultimo Applica tutto."</string>
     <string name="tv_setup_recheck_title">"Controlla di nuovo"</string>
@@ -73,5 +73,5 @@
         <item quantity="other">"%d cambiate"</item>
     </plurals>
     <string name="best_match_title">"Scelta migliore"</string>
-    <string name="best_match_sub">"Cerca le sorgenti appena si apre la pagina di un titolo e sceglie la migliore per questa TV, così è pronta quando premi Riproduci. La scelta appare sotto il titolo e come Riproduci la migliore in cima all\'elenco delle sorgenti. Disattivala se un componente aggiuntivo aggiunge o scarica contenuti durante la ricerca."</string>
+    <string name="best_match_sub">"Cerca le sorgenti appena si apre la pagina di un titolo e sceglie la migliore per questo dispositivo, così è pronta quando premi Riproduci. La scelta appare sotto il titolo e come Riproduci la migliore in cima all\'elenco delle sorgenti. Disattivala se un componente aggiuntivo aggiunge o scarica contenuti durante la ricerca."</string>
 </resources>

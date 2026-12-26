@@ -197,13 +197,13 @@
     <string name="nutube_settings_nutube">"nuTube"</string>
     <string name="nutube_settings_sign_in_to_see_your_subscriptions_and_watch">"اربط حساب YouTube للوصول إلى اشتراكاتك وقوائم التشغيل والسجل. تستخدم الموسيقى الحساب نفسه."</string>
     <string name="nutube_settings_waiting_for_you_to_approve_on_your_other">"وافق على تسجيل الدخول من هاتفك أو الكمبيوتر للإنهاء"</string>
-    <string name="nutube_settings_removes_the_account_from_this_device">"يلغي ربط هذا الحساب على هذا التلفزيون فقط"</string>
+    <string name="nutube_settings_removes_the_account_from_this_device">"يلغي ربط هذا الحساب على هذا الجهاز فقط"</string>
     <string name="nutube_settings_thumbnail_previews">"معاينة عند التحديد"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"يُشغَّل مقطع قصير على البطاقة التي تتوقف عندها"</string>
     <string name="nutube_settings_automatically_select_subtitles">"تشغيل الترجمة افتراضيًا"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"يشغّل الترجمة بلغتك كلما توفرت في الفيديو"</string>
     <string name="nutube_settings_content_region">"بلد الفيديوهات"</string>
-    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">"يحدد بلد تبويبي الأخبار والبث المباشر. يستخدم الخيار التلقائي منطقة هذا التلفزيون."</string>
+    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">"يحدد بلد تبويبي الأخبار والبث المباشر. يستخدم الخيار التلقائي منطقة هذا الجهاز."</string>
     <string name="nutube_settings_autoplay_next_video">"متابعة التشغيل"</string>
     <string name="nutube_settings_when_a_video_ends_play_a_related_video">"عند نهاية الفيديو، انتقل إلى التالي (أو إلى فيديو مقترح)"</string>
     <string name="nutube_settings_device_compatibility">"توافق التشغيل"</string>

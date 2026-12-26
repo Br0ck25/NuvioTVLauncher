@@ -30,7 +30,7 @@
     <string name="iptv_network_find_searching">"Поиск в домашней сети…"</string>
     <string name="iptv_network_find_pick">"Выберите компьютер или NAS для записей."</string>
     <string name="iptv_network_find_none">"Ничего не найдено. Проверьте, что компьютер или NAS включён, в той же сети и с включённым общим доступом к файлам, и повторите поиск. Или введите адрес."</string>
-    <string name="iptv_network_find_no_network">"Этот телевизор не подключён к домашней сети (Wi-Fi или Ethernet), поэтому искать негде."</string>
+    <string name="iptv_network_find_no_network">"Это устройство не подключено к домашней сети (Wi-Fi или Ethernet), поэтому искать негде."</string>
     <string name="iptv_network_find_vpn">"На приставке включён VPN, поэтому некоторые компьютеры могут не появиться. Если вашего нет, введите его адрес."</string>
     <string name="iptv_network_find_again">"Искать снова"</string>
     <string name="iptv_network_find_back">"Назад"</string>

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">இந்த TV-க்கு அமைக்கவும்</string>
+    <string name="tv_setup_title">இந்த சாதனம்-க்கு அமைக்கவும்</string>
     <string name="tv_setup_desc">இந்தப் பெட்டி, திரை மற்றும் ஒலி அமைப்பைச் சரிபார்த்து அமைப்புகளைப் பரிந்துரைக்கும்.</string>
     <string name="tv_setup_intro">இந்தப் பெட்டி, திரை மற்றும் ஒலி அமைப்பு எதை ஆதரிக்கின்றன என்பதைப் படித்து அமைப்புகளைப் பரிந்துரைக்கும், ஒவ்வொன்றும் காரணத்துடன். அது படிக்க முடிந்ததை அடிப்படையாகக் கொண்ட பரிந்துரைகள் மட்டுமே பயன்படுத்தப்படும். செயல்தவிர்ப்பு அனைத்தையும் மீண்டும் வைக்கும்.</string>
-    <string name="tv_setup_checking">இந்த TV-ஐச் சரிபார்க்கிறது…</string>
+    <string name="tv_setup_checking">இந்த சாதனம்-ஐச் சரிபார்க்கிறது…</string>
     <string name="tv_setup_fact_memory">நினைவகம்: %1$s GB</string>
     <string name="tv_setup_fact_screen">திரை: %1$s, %2$s Hz</string>
     <string name="tv_setup_fact_hdr">HDR: %1$s</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">உங்கள் தேர்வு</string>
     <string name="tv_setup_check_yourself">நீங்களே சரிபார்க்கவும்</string>
     <string name="tv_setup_apply_title">அனைத்து பரிந்துரைகளையும் பயன்படுத்தவும்</string>
-    <string name="tv_setup_apply_none">அனைத்தும் ஏற்கனவே இந்த TV-உடன் பொருந்துகிறது.</string>
+    <string name="tv_setup_apply_none">அனைத்தும் ஏற்கனவே இந்த சாதனம்-உடன் பொருந்துகிறது.</string>
     <string name="tv_setup_undo_title">செயல்தவிர்க்கவும்</string>
     <string name="tv_setup_undo_subtitle">கடைசி அனைத்தையும் பயன்படுத்துதல் மாற்றிய அமைப்புகளை மீண்டும் வைக்கும்.</string>
     <string name="tv_setup_recheck_title">மீண்டும் சரிபார்க்கவும்</string>
@@ -71,5 +71,5 @@
         <item quantity="other">%d மாற்றப்பட்டன</item>
     </plurals>
     <string name="best_match_title">"சிறந்த பொருத்தம்"</string>
-    <string name="best_match_sub">"பக்கம் திறந்ததுமே மூலங்களைத் தேடி இந்த டிவிக்குச் சிறந்ததைத் தேர்ந்தெடுக்கும்; \"இயக்கு\" அழுத்தும்போது அது தயாராக இருக்கும். தேர்வு தலைப்பின் கீழும், மூலப் பட்டியலின் மேலே \"சிறந்ததை இயக்கு\" எனவும் காட்டப்படும். தேடும்போது ஏதேனும் ஆடான் உள்ளடக்கத்தைச் சேர்த்தால் அல்லது பதிவிறக்கினால் இதை முடக்கவும்."</string>
+    <string name="best_match_sub">"பக்கம் திறந்ததுமே மூலங்களைத் தேடி இந்த சாதனத்திற்குச் சிறந்ததைத் தேர்ந்தெடுக்கும்; \"இயக்கு\" அழுத்தும்போது அது தயாராக இருக்கும். தேர்வு தலைப்பின் கீழும், மூலப் பட்டியலின் மேலே \"சிறந்ததை இயக்கு\" எனவும் காட்டப்படும். தேடும்போது ஏதேனும் ஆடான் உள்ளடக்கத்தைச் சேர்த்தால் அல்லது பதிவிறக்கினால் இதை முடக்கவும்."</string>
 </resources>

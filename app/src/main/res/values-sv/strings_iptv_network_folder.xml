@@ -30,7 +30,7 @@
     <string name="iptv_network_find_searching">Söker i ditt hemnätverk…</string>
     <string name="iptv_network_find_pick">Välj datorn eller NAS:en som inspelningar ska sparas på.</string>
     <string name="iptv_network_find_none">Ingenting hittades. Kontrollera att datorn eller NAS:en är påslagen, på samma nätverk och har fildelning aktiverad, och sök sedan igen. Eller skriv dess adress.</string>
-    <string name="iptv_network_find_no_network">Den här TV:n är inte på ett hemnätverk (Wi-Fi eller Ethernet), så det finns ingenting att söka efter.</string>
+    <string name="iptv_network_find_no_network">Den här enheten är inte på ett hemnätverk (Wi-Fi eller Ethernet), så det finns ingenting att söka efter.</string>
     <string name="iptv_network_find_vpn">Den här boxens VPN är på, så vissa datorer kanske inte visas. Om din inte finns med i listan skriver du dess adress i stället.</string>
     <string name="iptv_network_find_again">Sök igen</string>
     <string name="iptv_network_find_back">Tillbaka</string>

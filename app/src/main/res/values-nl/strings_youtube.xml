@@ -195,13 +195,13 @@
     <string name="nutube_settings_nutube">"nuTube"</string>
     <string name="nutube_settings_sign_in_to_see_your_subscriptions_and_watch">"Koppel een YouTube-account voor je abonnementen, playlists en geschiedenis. Muziek gebruikt hetzelfde account."</string>
     <string name="nutube_settings_waiting_for_you_to_approve_on_your_other">"Keur de aanmelding goed op je telefoon of computer om af te ronden"</string>
-    <string name="nutube_settings_removes_the_account_from_this_device">"Ontkoppelt dit account alleen op deze tv"</string>
+    <string name="nutube_settings_removes_the_account_from_this_device">"Ontkoppelt dit account alleen op dit apparaat"</string>
     <string name="nutube_settings_thumbnail_previews">"Voorbeeld bij markeren"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"Op de kaart waar je stopt, speelt een korte clip"</string>
     <string name="nutube_settings_automatically_select_subtitles">"Ondertiteling standaard aan"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"Zet ondertiteling in jouw taal aan als een video die heeft"</string>
     <string name="nutube_settings_content_region">"Land voor video\'s"</string>
-    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">"Stelt het land in voor de tabbladen Nieuws en Live. Automatisch gebruikt de regio van deze tv."</string>
+    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">"Stelt het land in voor de tabbladen Nieuws en Live. Automatisch gebruikt de regio van dit apparaat."</string>
     <string name="nutube_settings_autoplay_next_video">"Doorspelen"</string>
     <string name="nutube_settings_when_a_video_ends_play_a_related_video">"Aan het eind van een video doorgaan met de volgende (of een voorgestelde)"</string>
     <string name="nutube_settings_device_compatibility">"Afspeelcompatibiliteit"</string>

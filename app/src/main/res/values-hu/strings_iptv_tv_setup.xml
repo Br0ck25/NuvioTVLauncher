@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">Beállítás ehhez a TV-hez</string>
+    <string name="tv_setup_title">Beállítás ehhez az eszközhöz</string>
     <string name="tv_setup_desc">Ellenőrzi ezt a boxot, képernyőt és hangrendszert, és beállításokat javasol.</string>
     <string name="tv_setup_intro">Beolvassa, mit támogat ez a box, képernyő és hangrendszer, és beállításokat javasol, mindegyikhez indoklással. Csak a beolvasható adatokon alapuló javaslatok kerülnek alkalmazásra. A Visszavonás mindent visszaállít.</string>
-    <string name="tv_setup_checking">TV ellenőrzése…</string>
+    <string name="tv_setup_checking">Eszköz ellenőrzése…</string>
     <string name="tv_setup_fact_memory">Memória: %1$s GB</string>
     <string name="tv_setup_fact_screen">Képernyő: %1$s, %2$s Hz</string>
     <string name="tv_setup_fact_hdr">HDR: %1$s</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">A te döntésed</string>
     <string name="tv_setup_check_yourself">Ellenőrizd magad</string>
     <string name="tv_setup_apply_title">Összes javaslat alkalmazása</string>
-    <string name="tv_setup_apply_none">Minden már megfelel ennek a TV-nek.</string>
+    <string name="tv_setup_apply_none">Minden már megfelel ennek az eszköznek.</string>
     <string name="tv_setup_undo_title">Visszavonás</string>
     <string name="tv_setup_undo_subtitle">Visszaállítja az utolsó Összes alkalmazása által módosított beállításokat.</string>
     <string name="tv_setup_recheck_title">Újraellenőrzés</string>
@@ -71,5 +71,5 @@
         <item quantity="other">%d módosítva</item>
     </plurals>
     <string name="best_match_title">"Legjobb találat"</string>
-    <string name="best_match_sub">"Egy cím oldalának megnyitásakor rögtön forrásokat keres, és kiválasztja a legjobbat ehhez a TV-hez, hogy a Lejátszásnál kész legyen. A választás a cím alatt látszik, és a forráslista tetején Legjobb lejátszása néven. Kapcsold ki, ha egy kiegészítő kereséskor tartalmat ad hozzá vagy tölt le."</string>
+    <string name="best_match_sub">"Egy cím oldalának megnyitásakor rögtön forrásokat keres, és kiválasztja a legjobbat ehhez az eszközhöz, hogy a Lejátszásnál kész legyen. A választás a cím alatt látszik, és a forráslista tetején Legjobb lejátszása néven. Kapcsold ki, ha egy kiegészítő kereséskor tartalmat ad hozzá vagy tölt le."</string>
 </resources>

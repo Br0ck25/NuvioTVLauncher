@@ -62,13 +62,13 @@
     <string name="nutube_settings_nutube">"nuTube"</string>
     <string name="nutube_settings_sign_in_to_see_your_subscriptions_and_watch">"Koble til en YouTube-konto for abonnementer, spillelister og logg. Musikk bruker samme konto."</string>
     <string name="nutube_settings_waiting_for_you_to_approve_on_your_other">"Godkjenn påloggingen på telefonen eller datamaskinen for å fullføre"</string>
-    <string name="nutube_settings_removes_the_account_from_this_device">"Kobler fra kontoen bare på denne TV-en"</string>
+    <string name="nutube_settings_removes_the_account_from_this_device">"Kobler fra kontoen bare på denne enheten"</string>
     <string name="nutube_settings_thumbnail_previews">"Forhåndsvisning ved utheving"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"Et kort klipp spilles på kortet du stopper på"</string>
     <string name="nutube_settings_automatically_select_subtitles">"Undertekster på som standard"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"Slår på undertekstspråket ditt når en video har det"</string>
     <string name="nutube_settings_content_region">"Land for videoer"</string>
-    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">"Bestemmer landet for fanene Nyheter og Direkte. Automatisk bruker TV-ens region."</string>
+    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">"Bestemmer landet for fanene Nyheter og Direkte. Automatisk bruker enhetens region."</string>
     <string name="nutube_settings_autoplay_next_video">"Fortsett avspilling"</string>
     <string name="nutube_settings_when_a_video_ends_play_a_related_video">"Når en video er slutt, går det videre til neste (eller en foreslått)"</string>
     <string name="nutube_settings_device_compatibility">"Avspillingskompatibilitet"</string>

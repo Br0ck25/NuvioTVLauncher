@@ -30,7 +30,7 @@
     <string name="iptv_network_find_searching">"正在搜索家庭网络…"</string>
     <string name="iptv_network_find_pick">"选择用于保存录制的电脑或 NAS。"</string>
     <string name="iptv_network_find_none">"什么也没找到。请检查电脑或 NAS 已开机、在同一网络中且已开启文件共享，然后重新搜索。或者输入它的地址。"</string>
-    <string name="iptv_network_find_no_network">"这台电视不在家庭网络中（Wi-Fi 或以太网），因此没有可搜索的内容。"</string>
+    <string name="iptv_network_find_no_network">"此设备不在家庭网络中（Wi-Fi 或以太网），因此没有可搜索的内容。"</string>
     <string name="iptv_network_find_vpn">"这台盒子开着 VPN，因此有些电脑可能不会显示。如果你的电脑不在列表中，请输入它的地址。"</string>
     <string name="iptv_network_find_again">"重新搜索"</string>
     <string name="iptv_network_find_back">"返回"</string>

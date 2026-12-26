@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">"Atur untuk TV ini"</string>
+    <string name="tv_setup_title">"Atur untuk perangkat ini"</string>
     <string name="tv_setup_desc">"Memeriksa box, layar, dan sistem suara ini lalu menyarankan pengaturan."</string>
     <string name="tv_setup_intro">"Membaca apa yang didukung box, layar, dan sistem suara ini lalu menyarankan pengaturan, masing-masing dengan alasannya. Hanya saran yang berdasar pada data yang terbaca yang diterapkan. Urungkan mengembalikan semuanya."</string>
-    <string name="tv_setup_checking">"Memeriksa TV ini…"</string>
+    <string name="tv_setup_checking">"Memeriksa perangkat ini…"</string>
     <string name="tv_setup_fact_memory">"Memori: %1$s GB"</string>
     <string name="tv_setup_fact_screen">"Layar: %1$s, %2$s Hz"</string>
     <string name="tv_setup_fact_hdr">"HDR: %1$s"</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">"Pilihanmu"</string>
     <string name="tv_setup_check_yourself">"Periksa sendiri"</string>
     <string name="tv_setup_apply_title">"Terapkan semua saran"</string>
-    <string name="tv_setup_apply_none">"Semuanya sudah cocok dengan TV ini."</string>
+    <string name="tv_setup_apply_none">"Semuanya sudah cocok dengan perangkat ini."</string>
     <string name="tv_setup_undo_title">"Urungkan"</string>
     <string name="tv_setup_undo_subtitle">"Mengembalikan pengaturan yang diubah Terapkan semua terakhir."</string>
     <string name="tv_setup_recheck_title">"Periksa lagi"</string>
@@ -69,5 +69,5 @@
         <item quantity="other">"%d diubah"</item>
     </plurals>
     <string name="best_match_title">"Paling Cocok"</string>
-    <string name="best_match_sub">"Mencari sumber begitu halaman judul terbuka dan memilih yang terbaik untuk TV ini, sehingga siap saat Anda menekan Putar. Pilihannya tampil di bawah judul dan sebagai Putar Terbaik di atas daftar sumber. Matikan jika ada addon yang menambah atau mengambil konten saat dicari."</string>
+    <string name="best_match_sub">"Mencari sumber begitu halaman judul terbuka dan memilih yang terbaik untuk perangkat ini, sehingga siap saat Anda menekan Putar. Pilihannya tampil di bawah judul dan sebagai Putar Terbaik di atas daftar sumber. Matikan jika ada addon yang menambah atau mengambil konten saat dicari."</string>
 </resources>

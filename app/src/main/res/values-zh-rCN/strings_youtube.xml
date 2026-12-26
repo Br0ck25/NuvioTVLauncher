@@ -71,13 +71,13 @@
     <string name="nutube_settings_nutube">"nuTube"</string>
     <string name="nutube_settings_sign_in_to_see_your_subscriptions_and_watch">"关联 YouTube 账户以获取你的订阅、播放列表和历史记录。“音乐”使用同一账户。"</string>
     <string name="nutube_settings_waiting_for_you_to_approve_on_your_other">"在手机或电脑上批准登录即可完成"</string>
-    <string name="nutube_settings_removes_the_account_from_this_device">"仅在此电视上取消关联此账户"</string>
+    <string name="nutube_settings_removes_the_account_from_this_device">"仅在此设备上取消关联此账户"</string>
     <string name="nutube_settings_thumbnail_previews">"高亮时预览"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"停留在卡片上时播放一小段视频"</string>
     <string name="nutube_settings_automatically_select_subtitles">"默认开启字幕"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"只要视频有你的字幕语言就会开启"</string>
     <string name="nutube_settings_content_region">"视频的国家/地区"</string>
-    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">"设置“新闻”和“直播”标签所用的国家/地区。“自动”使用此电视的地区。"</string>
+    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">"设置“新闻”和“直播”标签所用的国家/地区。“自动”使用此设备的地区。"</string>
     <string name="nutube_settings_autoplay_next_video">"连续播放"</string>
     <string name="nutube_settings_when_a_video_ends_play_a_related_video">"视频结束时继续播放下一个（或推荐的视频）"</string>
     <string name="nutube_settings_device_compatibility">"播放兼容性"</string>

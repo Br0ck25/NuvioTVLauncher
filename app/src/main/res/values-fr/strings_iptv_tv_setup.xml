@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">"Configurer pour ce téléviseur"</string>
+    <string name="tv_setup_title">"Configurer pour cet appareil"</string>
     <string name="tv_setup_desc">"Vérifie ce boîtier, l’écran et le système audio, et suggère des réglages."</string>
     <string name="tv_setup_intro">"Lit ce que ce boîtier, l’écran et le système audio prennent en charge et suggère des réglages, chacun avec sa raison. Seules les suggestions fondées sur ce qui a pu être lu sont appliquées. Annuler remet tout comme avant."</string>
-    <string name="tv_setup_checking">"Vérification de ce téléviseur…"</string>
+    <string name="tv_setup_checking">"Vérification de cet appareil…"</string>
     <string name="tv_setup_fact_memory">"Mémoire : %1$s Go"</string>
     <string name="tv_setup_fact_screen">"Écran : %1$s, %2$s Hz"</string>
     <string name="tv_setup_fact_hdr">"HDR : %1$s"</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">"Votre choix"</string>
     <string name="tv_setup_check_yourself">"À vérifier vous-même"</string>
     <string name="tv_setup_apply_title">"Appliquer toutes les suggestions"</string>
-    <string name="tv_setup_apply_none">"Tout correspond déjà à ce téléviseur."</string>
+    <string name="tv_setup_apply_none">"Tout correspond déjà à cet appareil."</string>
     <string name="tv_setup_undo_title">"Annuler"</string>
     <string name="tv_setup_undo_subtitle">"Remet les réglages modifiés par le dernier Tout appliquer."</string>
     <string name="tv_setup_recheck_title">"Vérifier à nouveau"</string>
@@ -73,5 +73,5 @@
         <item quantity="other">"%d modifiés"</item>
     </plurals>
     <string name="best_match_title">"Meilleur choix"</string>
-    <string name="best_match_sub">"Cherche des sources dès l\'ouverture de la page d\'un titre et choisit la meilleure pour cette TV, prête quand vous appuyez sur Lecture. Le choix s\'affiche sous le titre et comme Lire la meilleure en haut de la liste des sources. Désactivez-le si une extension ajoute ou récupère du contenu lors d\'une recherche."</string>
+    <string name="best_match_sub">"Cherche des sources dès l\'ouverture de la page d\'un titre et choisit la meilleure pour cet appareil, prête quand vous appuyez sur Lecture. Le choix s\'affiche sous le titre et comme Lire la meilleure en haut de la liste des sources. Désactivez-le si une extension ajoute ou récupère du contenu lors d\'une recherche."</string>
 </resources>

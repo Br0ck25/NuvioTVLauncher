@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">Konfiguro për këtë televizor</string>
+    <string name="tv_setup_title">Konfiguro për këtë pajisje</string>
     <string name="tv_setup_desc">Kontrollon këtë kuti, ekranin dhe sistemin e zërit dhe sugjeron cilësime.</string>
     <string name="tv_setup_intro">Lexon çfarë mbështesin kjo kuti, ekrani dhe sistemi i zërit dhe sugjeron cilësime, secilën me arsyen. Zbatohen vetëm sugjerimet bazuar në atë që mundi të lexonte. Zhbëj i kthen të gjitha mbrapsht.</string>
-    <string name="tv_setup_checking">Po kontrollohet ky televizor…</string>
+    <string name="tv_setup_checking">Po kontrollohet kjo pajisje…</string>
     <string name="tv_setup_fact_memory">Memoria: %1$s GB</string>
     <string name="tv_setup_fact_screen">Ekrani: %1$s, %2$s Hz</string>
     <string name="tv_setup_fact_hdr">HDR: %1$s</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">Zgjedhja jote</string>
     <string name="tv_setup_check_yourself">Kontrolloje vetë</string>
     <string name="tv_setup_apply_title">Zbato të gjitha sugjerimet</string>
-    <string name="tv_setup_apply_none">Gjithçka përputhet tashmë me këtë televizor.</string>
+    <string name="tv_setup_apply_none">Gjithçka përputhet tashmë me këtë pajisje.</string>
     <string name="tv_setup_undo_title">Zhbëj</string>
     <string name="tv_setup_undo_subtitle">Kthen cilësimet që ndryshoi Zbato të gjitha i fundit.</string>
     <string name="tv_setup_recheck_title">Kontrollo përsëri</string>
@@ -71,5 +71,5 @@
         <item quantity="other">%d u ndryshuan</item>
     </plurals>
     <string name="best_match_title">"Përputhja më e mirë"</string>
-    <string name="best_match_sub">"Kërkon burime sapo hapet faqja e një titulli dhe zgjedh më të mirin për këtë televizor, që të jetë gati kur shtyp Luaj. Zgjedhja shfaqet nën titull dhe si Luaj më të mirin në krye të listës së burimeve. Çaktivizoje nëse një shtesë shton ose shkarkon përmbajtje kur kërkohet."</string>
+    <string name="best_match_sub">"Kërkon burime sapo hapet faqja e një titulli dhe zgjedh më të mirin për këtë pajisje, që të jetë gati kur shtyp Luaj. Zgjedhja shfaqet nën titull dhe si Luaj më të mirin në krye të listës së burimeve. Çaktivizoje nëse një shtesë shton ose shkarkon përmbajtje kur kërkohet."</string>
 </resources>

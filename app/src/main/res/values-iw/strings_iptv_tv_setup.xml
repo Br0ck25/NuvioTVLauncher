@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">"הגדרה לטלוויזיה הזו"</string>
+    <string name="tv_setup_title">"הגדרה למכשיר הזה"</string>
     <string name="tv_setup_desc">"בודק את הממיר, המסך ומערכת השמע ומציע הגדרות."</string>
     <string name="tv_setup_intro">"קורא במה תומכים הממיר, המסך ומערכת השמע ומציע הגדרות, כל אחת עם הסיבה. רק הצעות שמבוססות על מה שנקרא מוחלות. ביטול מחזיר הכול."</string>
-    <string name="tv_setup_checking">"בודק את הטלוויזיה…"</string>
+    <string name="tv_setup_checking">"בודק את המכשיר…"</string>
     <string name="tv_setup_fact_memory">"זיכרון: %1$s GB"</string>
     <string name="tv_setup_fact_screen">"מסך: %1$s, %2$s Hz"</string>
     <string name="tv_setup_fact_hdr">"HDR: %1$s"</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">"לבחירתך"</string>
     <string name="tv_setup_check_yourself">"כדאי לבדוק בעצמך"</string>
     <string name="tv_setup_apply_title">"החלת כל ההצעות"</string>
-    <string name="tv_setup_apply_none">"הכול כבר מתאים לטלוויזיה הזו."</string>
+    <string name="tv_setup_apply_none">"הכול כבר מתאים למכשיר הזה."</string>
     <string name="tv_setup_undo_title">"ביטול"</string>
     <string name="tv_setup_undo_subtitle">"מחזיר את ההגדרות שהחלת הכול האחרונה שינתה."</string>
     <string name="tv_setup_recheck_title">"בדיקה שוב"</string>
@@ -73,5 +73,5 @@
         <item quantity="other">"שונו %d"</item>
     </plurals>
     <string name="best_match_title">"ההתאמה הטובה ביותר"</string>
-    <string name="best_match_sub">"מחפש מקורות ברגע שעמוד הכותר נפתח ובוחר את הטוב ביותר לטלוויזיה הזו, כדי שיהיה מוכן כשתלחצו על ניגון. הבחירה מוצגת מתחת לכותר וגם כ\"ניגון הטוב ביותר\" בראש רשימת המקורות. כבו אם תוסף כלשהו מוסיף או מוריד תוכן בזמן חיפוש."</string>
+    <string name="best_match_sub">"מחפש מקורות ברגע שעמוד הכותר נפתח ובוחר את הטוב ביותר למכשיר הזה, כדי שיהיה מוכן כשתלחצו על ניגון. הבחירה מוצגת מתחת לכותר וגם כ\"ניגון הטוב ביותר\" בראש רשימת המקורות. כבו אם תוסף כלשהו מוסיף או מוריד תוכן בזמן חיפוש."</string>
 </resources>

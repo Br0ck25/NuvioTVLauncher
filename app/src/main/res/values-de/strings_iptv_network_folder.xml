@@ -30,7 +30,7 @@
     <string name="iptv_network_find_searching">"Heimnetz wird durchsucht…"</string>
     <string name="iptv_network_find_pick">"Wähle den Computer oder das NAS für die Aufnahmen."</string>
     <string name="iptv_network_find_none">"Nichts gefunden. Prüfe, ob Computer oder NAS eingeschaltet, im selben Netz und die Dateifreigabe an ist, und suche erneut. Oder gib die Adresse ein."</string>
-    <string name="iptv_network_find_no_network">"Dieser Fernseher ist in keinem Heimnetz (WLAN oder Ethernet), daher gibt es nichts zu durchsuchen."</string>
+    <string name="iptv_network_find_no_network">"Dieses Gerät ist in keinem Heimnetz (WLAN oder Ethernet), daher gibt es nichts zu durchsuchen."</string>
     <string name="iptv_network_find_vpn">"Das VPN dieser Box ist an, daher erscheinen manche Computer eventuell nicht. Fehlt deiner, gib seine Adresse ein."</string>
     <string name="iptv_network_find_again">"Erneut suchen"</string>
     <string name="iptv_network_find_back">"Zurück"</string>

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">Sett opp for denne TV-en</string>
+    <string name="tv_setup_title">Sett opp for denne enheten</string>
     <string name="tv_setup_desc">Sjekker denne boksen, skjermen og lydsystemet og foreslår innstillinger.</string>
     <string name="tv_setup_intro">Leser hva denne boksen, skjermen og lydsystemet støtter og foreslår innstillinger, hver med begrunnelsen. Bare forslag basert på det den kunne lese, brukes. Angre setter alt tilbake.</string>
-    <string name="tv_setup_checking">Sjekker denne TV-en…</string>
+    <string name="tv_setup_checking">Sjekker denne enheten…</string>
     <string name="tv_setup_fact_memory">Minne: %1$s GB</string>
     <string name="tv_setup_fact_screen">Skjerm: %1$s, %2$s Hz</string>
     <string name="tv_setup_fact_hdr">HDR: %1$s</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">Ditt valg</string>
     <string name="tv_setup_check_yourself">Sjekk det selv</string>
     <string name="tv_setup_apply_title">Bruk alle forslag</string>
-    <string name="tv_setup_apply_none">Alt stemmer allerede med denne TV-en.</string>
+    <string name="tv_setup_apply_none">Alt stemmer allerede med denne enheten.</string>
     <string name="tv_setup_undo_title">Angre</string>
     <string name="tv_setup_undo_subtitle">Setter tilbake innstillingene den siste Bruk alle endret.</string>
     <string name="tv_setup_recheck_title">Sjekk igjen</string>
@@ -71,5 +71,5 @@
         <item quantity="other">%d endret</item>
     </plurals>
     <string name="best_match_title">"Beste treff"</string>
-    <string name="best_match_sub">"Søker etter kilder så snart en tittels side åpnes, og velger den beste for denne TV-en, slik at den er klar når du trykker på Spill av. Valget vises under tittelen og som Spill beste øverst i kildelisten. Slå dette av hvis et tillegg legger til eller henter innhold når det søkes i."</string>
+    <string name="best_match_sub">"Søker etter kilder så snart en tittels side åpnes, og velger den beste for denne enheten, slik at den er klar når du trykker på Spill av. Valget vises under tittelen og som Spill beste øverst i kildelisten. Slå dette av hvis et tillegg legger til eller henter innhold når det søkes i."</string>
 </resources>

@@ -30,7 +30,7 @@
     <string name="iptv_network_find_searching">Søger på dit hjemmenetværk…</string>
     <string name="iptv_network_find_pick">Vælg computeren eller NAS\'en, som optagelser skal gemmes på.</string>
     <string name="iptv_network_find_none">Intet fundet. Tjek, at computeren eller NAS\'en er tændt, på samme netværk og har fildeling slået til, og søg derefter igen. Eller skriv dens adresse.</string>
-    <string name="iptv_network_find_no_network">Dette TV er ikke på et hjemmenetværk (Wi-Fi eller Ethernet), så der er intet at søge på.</string>
+    <string name="iptv_network_find_no_network">Denne enhed er ikke på et hjemmenetværk (Wi-Fi eller Ethernet), så der er intet at søge på.</string>
     <string name="iptv_network_find_vpn">VPN på denne boks er slået til, så nogle computere vises muligvis ikke. Er din ikke på listen, så skriv dens adresse i stedet.</string>
     <string name="iptv_network_find_again">Søg igen</string>
     <string name="iptv_network_find_back">Tilbage</string>

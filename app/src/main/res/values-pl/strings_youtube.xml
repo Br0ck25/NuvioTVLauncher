@@ -197,13 +197,13 @@
     <string name="nutube_settings_nutube">"nuTube"</string>
     <string name="nutube_settings_sign_in_to_see_your_subscriptions_and_watch">"Połącz konto YouTube, aby mieć subskrypcje, playlisty i historię. Muzyka używa tego samego konta."</string>
     <string name="nutube_settings_waiting_for_you_to_approve_on_your_other">"Zatwierdź logowanie na telefonie lub komputerze, aby zakończyć"</string>
-    <string name="nutube_settings_removes_the_account_from_this_device">"Odłącza to konto tylko na tym telewizorze"</string>
+    <string name="nutube_settings_removes_the_account_from_this_device">"Odłącza to konto tylko na tym urządzeniu"</string>
     <string name="nutube_settings_thumbnail_previews">"Podgląd po podświetleniu"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"Na karcie, na której się zatrzymasz, gra krótki klip"</string>
     <string name="nutube_settings_automatically_select_subtitles">"Napisy domyślnie włączone"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"Włącza napisy w twoim języku, gdy film je ma"</string>
     <string name="nutube_settings_content_region">"Kraj filmów"</string>
-    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">"Ustawia kraj dla kart Wiadomości i Na żywo. Automatycznie używa regionu tego telewizora."</string>
+    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">"Ustawia kraj dla kart Wiadomości i Na żywo. Automatycznie używa regionu tego urządzenia."</string>
     <string name="nutube_settings_autoplay_next_video">"Odtwarzaj dalej"</string>
     <string name="nutube_settings_when_a_video_ends_play_a_related_video">"Po zakończeniu filmu przejdź do następnego (lub polecanego)"</string>
     <string name="nutube_settings_device_compatibility">"Zgodność odtwarzania"</string>

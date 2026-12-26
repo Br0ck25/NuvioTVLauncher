@@ -30,7 +30,7 @@
     <string name="iptv_network_find_searching">A procurar na sua rede doméstica…</string>
     <string name="iptv_network_find_pick">Escolha o computador ou NAS onde guardar as gravações.</string>
     <string name="iptv_network_find_none">Nada encontrado. Verifique se o computador ou NAS está ligado, na mesma rede e com a partilha de ficheiros ativada, depois procure novamente. Ou escreva o endereço.</string>
-    <string name="iptv_network_find_no_network">Esta TV não está numa rede doméstica (Wi-Fi ou Ethernet), por isso não há nada para procurar.</string>
+    <string name="iptv_network_find_no_network">Este dispositivo não está numa rede doméstica (Wi-Fi ou Ethernet), por isso não há nada para procurar.</string>
     <string name="iptv_network_find_vpn">A VPN desta box está ligada, por isso alguns computadores podem não aparecer. Se o seu não estiver na lista, escreva o endereço em vez disso.</string>
     <string name="iptv_network_find_again">Procurar novamente</string>
     <string name="iptv_network_find_back">Voltar</string>

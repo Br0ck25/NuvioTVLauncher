@@ -76,12 +76,12 @@
     <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"गाइड, होम पर उसकी रो और Live TV का बाकी सब बंद है। यह सेटिंग्स → साइडबार में चालू और बंद होता है।"</string>
     <string name="iptv_settings_turn_on">"चालू करें"</string>
     <string name="iptv_settings_restore_the_earlier_copy">"पहली वाली कॉपी बहाल करें?"</string>
-    <string name="iptv_settings_this_tv_s_setup_is_replaced_with_the">"इस टीवी का सेटअप आख़िरी सहेजने से पहले सहेजी गई कॉपी से बदल दिया जाता है।"</string>
+    <string name="iptv_settings_this_tv_s_setup_is_replaced_with_the">"इस डिवाइस का सेटअप आख़िरी सहेजने से पहले सहेजी गई कॉपी से बदल दिया जाता है।"</string>
     <string name="iptv_settings_restore">"बहाल करें"</string>
     <string name="iptv_settings_delete_the_saved_setup">"सहेजा गया सेटअप हटाएँ?"</string>
-    <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"सहेजी गई कॉपी हटा दी जाती है और यह टीवी सिंक करना बंद कर देता है। यह टीवी अपना सेटअप रखता है।"</string>
+    <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"सहेजी गई कॉपी हटा दी जाती है और यह डिवाइस सिंक करना बंद कर देता है। यह डिवाइस अपना सेटअप रखता है।"</string>
     <string name="iptv_settings_disconnect_google_drive">"Google Drive डिस्कनेक्ट करें?"</string>
-    <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"यह टीवी सिंक करना बंद कर देता है। आपका बैकअप आपके Google Drive में रहता है।"</string>
+    <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"यह डिवाइस सिंक करना बंद कर देता है। आपका बैकअप आपके Google Drive में रहता है।"</string>
     <string name="iptv_settings_disconnect">"डिस्कनेक्ट करें"</string>
     <string name="iptv_settings_playlists_guides">"प्लेलिस्ट और गाइड"</string>
     <string name="iptv_settings_playlists">"प्लेलिस्ट"</string>
@@ -574,10 +574,10 @@
     <string name="iptv_settings_account_2">"अकाउंट"</string>
     <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"वह Google अकाउंट जिसमें आपका Live TV सेटअप सहेजा जाता है"</string>
     <string name="iptv_settings_connected">"कनेक्ट किया गया"</string>
-    <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"इस टीवी पर सिंक करना बंद करें (आपका बैकअप Drive में रहता है)"</string>
+    <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"इस डिवाइस पर सिंक करना बंद करें (आपका बैकअप Drive में रहता है)"</string>
     <string name="iptv_settings_setup_sync">"सिंक सेटअप"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"आपकी प्लेलिस्ट (उनके लॉगिन सहित), गाइड, पसंदीदा, स्पोर्ट्स और कैलेंडर विकल्प और Live TV सेटिंग्स सहेजी जाती हैं और हर डिवाइस पर एक जैसी रखी जाती हैं जहाँ आप साइन इन करते हैं। चालू होने पर, आप चुनते हैं कि क्या शामिल है।"</string>
-    <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"इस टीवी का सेटअप सहेजें और हर डिवाइस को एक जैसा रखें"</string>
+    <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"इस डिवाइस का सेटअप सहेजें और हर डिवाइस को एक जैसा रखें"</string>
     <string name="iptv_settings_keeps_your_playlists_and_settings_the_same_on">"आपकी प्लेलिस्ट और सेटिंग्स हर डिवाइस पर एक जैसी रखता है जहाँ आप साइन इन करते हैं।"</string>
     <string name="iptv_settings_what_to_sync">"क्या सिंक करें"</string>
     <string name="iptv_settings_sync_now">"अभी सिंक करें"</string>
@@ -982,7 +982,7 @@
     <string name="iptv_settings_setup_sync_save_my_setup">"मेरा सेटअप सहेजें"</string>
     <string name="iptv_settings_setup_sync_not_now">"अभी नहीं"</string>
     <string name="iptv_settings_setup_sync_saved_title">"आपका सहेजा हुआ Live TV सेटअप है"</string>
-    <string name="iptv_settings_setup_sync_saved_body">"इस टीवी का अपना सेटअप भी है। दोनों मिलाने से दोनों की प्लेलिस्ट और गाइड रहते हैं। सहेजा हुआ सेटअप इस्तेमाल करने से इस टीवी पर जो है वह बदल जाता है।"</string>
+    <string name="iptv_settings_setup_sync_saved_body">"इस डिवाइस का अपना सेटअप भी है। दोनों मिलाने से दोनों की प्लेलिस्ट और गाइड रहते हैं। सहेजा हुआ सेटअप इस्तेमाल करने से इस डिवाइस पर जो है वह बदल जाता है।"</string>
     <string name="iptv_settings_setup_sync_combine_both">"दोनों मिलाएँ"</string>
     <string name="iptv_settings_setup_sync_use_saved">"सहेजा हुआ सेटअप इस्तेमाल करें"</string>
     <string name="iptv_sharing_copy_summary">%1$s। %2$s</string>

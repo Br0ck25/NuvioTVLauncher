@@ -30,7 +30,7 @@
     <string name="iptv_network_find_searching">Duke kërkuar në rrjetin tënd shtëpiak…</string>
     <string name="iptv_network_find_pick">Zgjidh kompjuterin ose NAS-in ku të ruash regjistrimet.</string>
     <string name="iptv_network_find_none">Nuk u gjet asgjë. Kontrollo që kompjuteri ose NAS-i është i ndezur, në të njëjtin rrjet dhe ka ndarjen e skedarëve të ndezur, pastaj kërko përsëri. Ose shkruaj adresën e tij.</string>
-    <string name="iptv_network_find_no_network">Ky televizor nuk është në një rrjet shtëpiak (Wi-Fi ose Ethernet), kështu që nuk ka asgjë për të kërkuar.</string>
+    <string name="iptv_network_find_no_network">Kjo pajisje nuk është në një rrjet shtëpiak (Wi-Fi ose Ethernet), kështu që nuk ka asgjë për të kërkuar.</string>
     <string name="iptv_network_find_vpn">VPN-ja e kësaj kutie është e ndezur, kështu që disa kompjuterë mund të mos shfaqen. Nëse yti nuk është në listë, shkruaj adresën e tij në vend të kësaj.</string>
     <string name="iptv_network_find_again">Kërko përsëri</string>
     <string name="iptv_network_find_back">Kthehu</string>

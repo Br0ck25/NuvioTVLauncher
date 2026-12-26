@@ -68,13 +68,13 @@
     <string name="nutube_settings_nutube">"nuTube"</string>
     <string name="nutube_settings_sign_in_to_see_your_subscriptions_and_watch">"Asociază un cont YouTube pentru abonamente, playlisturi și istoric. Muzică folosește același cont."</string>
     <string name="nutube_settings_waiting_for_you_to_approve_on_your_other">"Aprobă conectarea pe telefon sau calculator ca să termini"</string>
-    <string name="nutube_settings_removes_the_account_from_this_device">"Deconectează acest cont doar pe acest TV"</string>
+    <string name="nutube_settings_removes_the_account_from_this_device">"Deconectează acest cont doar pe acest dispozitiv"</string>
     <string name="nutube_settings_thumbnail_previews">"Previzualizare la selectare"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"Un clip scurt rulează pe cardul la care te oprești"</string>
     <string name="nutube_settings_automatically_select_subtitles">"Subtitrări pornite implicit"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"Activează subtitrarea în limba ta ori de câte ori videoclipul o are"</string>
     <string name="nutube_settings_content_region">"Țara pentru videoclipuri"</string>
-    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">"Stabilește țara pentru filele Știri și În direct. Automat folosește regiunea acestui TV."</string>
+    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">"Stabilește țara pentru filele Știri și În direct. Automat folosește regiunea acestui dispozitiv."</string>
     <string name="nutube_settings_autoplay_next_video">"Redare continuă"</string>
     <string name="nutube_settings_when_a_video_ends_play_a_related_video">"La finalul unui videoclip, treci la următorul (sau la unul sugerat)"</string>
     <string name="nutube_settings_device_compatibility">"Compatibilitatea redării"</string>

@@ -30,7 +30,7 @@
     <string name="iptv_network_find_searching">Търсене във вашата домашна мрежа…</string>
     <string name="iptv_network_find_pick">Изберете компютъра или NAS устройството, на което да се запазват записите.</string>
     <string name="iptv_network_find_none">Нищо не е намерено. Проверете дали компютърът или NAS устройството е включено, в същата мрежа и със включено споделяне на файлове, след което потърсете отново. Или въведете адреса му.</string>
-    <string name="iptv_network_find_no_network">Този телевизор не е в домашна мрежа (Wi-Fi или Ethernet), така че няма какво да се търси.</string>
+    <string name="iptv_network_find_no_network">Това устройство не е в домашна мрежа (Wi-Fi или Ethernet), така че няма какво да се търси.</string>
     <string name="iptv_network_find_vpn">VPN на тази кутия е включен, така че някои компютри може да не се покажат. Ако вашият не е в списъка, въведете адреса му вместо това.</string>
     <string name="iptv_network_find_again">Търсене отново</string>
     <string name="iptv_network_find_back">Назад</string>

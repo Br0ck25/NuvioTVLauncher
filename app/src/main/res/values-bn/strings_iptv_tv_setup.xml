@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">এই টিভির জন্য সেট আপ করুন</string>
+    <string name="tv_setup_title">এই ডিভাইসের জন্য সেট আপ করুন</string>
     <string name="tv_setup_desc">এই বক্স, স্ক্রিন এবং সাউন্ড সিস্টেম পরীক্ষা করে সেটিংসের পরামর্শ দেয়।</string>
     <string name="tv_setup_intro">এই বক্স, স্ক্রিন এবং সাউন্ড সিস্টেম কী সমর্থন করে তা পড়ে এবং কারণসহ সেটিংসের পরামর্শ দেয়। শুধু যা পড়তে পেরেছে তার ভিত্তিতে দেওয়া পরামর্শই প্রয়োগ করা হয়। আনডু সবকিছু আগের অবস্থায় ফিরিয়ে দেয়।</string>
-    <string name="tv_setup_checking">এই টিভি পরীক্ষা করা হচ্ছে…</string>
+    <string name="tv_setup_checking">এই ডিভাইস পরীক্ষা করা হচ্ছে…</string>
     <string name="tv_setup_fact_memory">মেমরি: %1$s GB</string>
     <string name="tv_setup_fact_screen">স্ক্রিন: %1$s, %2$s Hz</string>
     <string name="tv_setup_fact_hdr">HDR: %1$s</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">আপনার পছন্দ</string>
     <string name="tv_setup_check_yourself">নিজে পরীক্ষা করুন</string>
     <string name="tv_setup_apply_title">সব পরামর্শ প্রয়োগ করুন</string>
-    <string name="tv_setup_apply_none">সবকিছু ইতিমধ্যেই এই টিভির সঙ্গে মিলে গেছে।</string>
+    <string name="tv_setup_apply_none">সবকিছু ইতিমধ্যেই এই ডিভাইসের সঙ্গে মিলে গেছে।</string>
     <string name="tv_setup_undo_title">আনডু</string>
     <string name="tv_setup_undo_subtitle">সর্বশেষ সব প্রয়োগ করুন যে সেটিংসগুলো বদলেছিল সেগুলো ফিরিয়ে দেয়।</string>
     <string name="tv_setup_recheck_title">আবার পরীক্ষা করুন</string>
@@ -71,5 +71,5 @@
         <item quantity="other">%dটি পরিবর্তিত</item>
     </plurals>
     <string name="best_match_title">"সেরা মিল"</string>
-    <string name="best_match_sub">"শিরোনামের পেজ খোলামাত্র সোর্স খোঁজে এবং এই টিভির জন্য সেরাটি বাছে, যাতে চালান চাপলেই তা তৈরি থাকে। বাছাইটি শিরোনামের নিচে এবং সোর্স তালিকার উপরে \"সেরাটি চালান\" হিসেবে দেখায়। কোনো অ্যাডন খোঁজার সময় কনটেন্ট যোগ বা ডাউনলোড করলে এটি বন্ধ করুন।"</string>
+    <string name="best_match_sub">"শিরোনামের পেজ খোলামাত্র সোর্স খোঁজে এবং এই ডিভাইসের জন্য সেরাটি বাছে, যাতে চালান চাপলেই তা তৈরি থাকে। বাছাইটি শিরোনামের নিচে এবং সোর্স তালিকার উপরে \"সেরাটি চালান\" হিসেবে দেখায়। কোনো অ্যাডন খোঁজার সময় কনটেন্ট যোগ বা ডাউনলোড করলে এটি বন্ধ করুন।"</string>
 </resources>

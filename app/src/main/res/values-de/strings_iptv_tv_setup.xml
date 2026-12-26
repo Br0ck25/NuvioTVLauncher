@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">"Für diesen Fernseher einrichten"</string>
+    <string name="tv_setup_title">"Für dieses Gerät einrichten"</string>
     <string name="tv_setup_desc">"Prüft diese Box, den Bildschirm und das Soundsystem und schlägt Einstellungen vor."</string>
     <string name="tv_setup_intro">"Liest aus, was diese Box, der Bildschirm und das Soundsystem unterstützen, und schlägt Einstellungen vor, jeweils mit Begründung. Nur Vorschläge, die auf Ausgelesenem beruhen, werden übernommen. Rückgängig stellt alles wieder her."</string>
-    <string name="tv_setup_checking">"Fernseher wird geprüft…"</string>
+    <string name="tv_setup_checking">"Gerät wird geprüft…"</string>
     <string name="tv_setup_fact_memory">"Arbeitsspeicher: %1$s GB"</string>
     <string name="tv_setup_fact_screen">"Bildschirm: %1$s, %2$s Hz"</string>
     <string name="tv_setup_fact_hdr">"HDR: %1$s"</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">"Deine Wahl"</string>
     <string name="tv_setup_check_yourself">"Selbst prüfen"</string>
     <string name="tv_setup_apply_title">"Alle Vorschläge übernehmen"</string>
-    <string name="tv_setup_apply_none">"Alles passt bereits zu diesem Fernseher."</string>
+    <string name="tv_setup_apply_none">"Alles passt bereits zu diesem Gerät."</string>
     <string name="tv_setup_undo_title">"Rückgängig"</string>
     <string name="tv_setup_undo_subtitle">"Stellt die Einstellungen wieder her, die das letzte „Alle übernehmen“ geändert hat."</string>
     <string name="tv_setup_recheck_title">"Erneut prüfen"</string>
@@ -71,5 +71,5 @@
         <item quantity="other">"%d geändert"</item>
     </plurals>
     <string name="best_match_title">"Beste Wahl"</string>
-    <string name="best_match_sub">"Sucht nach Quellen, sobald die Seite eines Titels geöffnet wird, und wählt die beste für diesen Fernseher, damit sie beim Drücken auf Abspielen bereit ist. Die Wahl steht unter dem Titel und als Beste abspielen oben in der Quellenliste. Schalte das aus, wenn ein Add-on beim Suchen Inhalte hinzufügt oder herunterlädt."</string>
+    <string name="best_match_sub">"Sucht nach Quellen, sobald die Seite eines Titels geöffnet wird, und wählt die beste für dieses Gerät, damit sie beim Drücken auf Abspielen bereit ist. Die Wahl steht unter dem Titel und als Beste abspielen oben in der Quellenliste. Schalte das aus, wenn ein Add-on beim Suchen Inhalte hinzufügt oder herunterlädt."</string>
 </resources>

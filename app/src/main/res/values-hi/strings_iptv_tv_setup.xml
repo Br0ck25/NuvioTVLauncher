@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">इस टीवी के लिए सेटअप करें</string>
+    <string name="tv_setup_title">इस डिवाइस के लिए सेटअप करें</string>
     <string name="tv_setup_desc">इस बॉक्स, स्क्रीन और ध्वनि प्रणाली की जाँच करता है और सेटिंग्स सुझाता है।</string>
     <string name="tv_setup_intro">यह पढ़ता है कि यह बॉक्स, स्क्रीन और साउंड सिस्टम क्या समर्थित करते हैं और सेटिंग्स सुझाता है, हर एक के कारण के साथ। केवल वे सुझाव लागू होते हैं जो इसके पढ़े हुए पर आधारित हैं। Undo सब कुछ वापस कर देता है।</string>
-    <string name="tv_setup_checking">इस टीवी की जाँच हो रही है…</string>
+    <string name="tv_setup_checking">इस डिवाइस की जाँच हो रही है…</string>
     <string name="tv_setup_fact_memory">मेमोरी: %1$s GB</string>
     <string name="tv_setup_fact_screen">स्क्रीन: %1$s, %2$s Hz</string>
     <string name="tv_setup_fact_hdr">HDR: %1$s</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">आपकी पसंद</string>
     <string name="tv_setup_check_yourself">इसे खुद जाँचें</string>
     <string name="tv_setup_apply_title">सभी सुझाव लागू करें</string>
-    <string name="tv_setup_apply_none">सब कुछ पहले से ही इस टीवी से मेल खाता है।</string>
+    <string name="tv_setup_apply_none">सब कुछ पहले से ही इस डिवाइस से मेल खाता है।</string>
     <string name="tv_setup_undo_title">पूर्ववत करें</string>
     <string name="tv_setup_undo_subtitle">पिछले Apply all द्वारा बदली गई सेटिंग्स वापस रखता है।</string>
     <string name="tv_setup_recheck_title">फिर से जाँचें</string>
@@ -71,5 +71,5 @@
         <item quantity="other">%d बदली गईं</item>
     </plurals>
     <string name="best_match_title">"सबसे अच्छा मिलान"</string>
-    <string name="best_match_sub">"टाइटल का पेज खुलते ही सोर्स खोजता है और इस टीवी के लिए सबसे अच्छा चुनता है, ताकि चलाएँ दबाने पर वह तैयार हो। चुना गया सोर्स टाइटल के नीचे और सोर्स सूची में सबसे ऊपर \"सबसे अच्छा चलाएँ\" के रूप में दिखता है। अगर कोई ऐड-ऑन खोजने पर कंटेंट जोड़ता या डाउनलोड करता है तो इसे बंद करें।"</string>
+    <string name="best_match_sub">"टाइटल का पेज खुलते ही सोर्स खोजता है और इस डिवाइस के लिए सबसे अच्छा चुनता है, ताकि चलाएँ दबाने पर वह तैयार हो। चुना गया सोर्स टाइटल के नीचे और सोर्स सूची में सबसे ऊपर \"सबसे अच्छा चलाएँ\" के रूप में दिखता है। अगर कोई ऐड-ऑन खोजने पर कंटेंट जोड़ता या डाउनलोड करता है तो इसे बंद करें।"</string>
 </resources>

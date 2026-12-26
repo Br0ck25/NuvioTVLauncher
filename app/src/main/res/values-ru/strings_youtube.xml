@@ -196,13 +196,13 @@
     <string name="nutube_settings_nutube">"nuTube"</string>
     <string name="nutube_settings_sign_in_to_see_your_subscriptions_and_watch">"Привяжите аккаунт YouTube для подписок, плейлистов и истории. Музыка использует тот же аккаунт."</string>
     <string name="nutube_settings_waiting_for_you_to_approve_on_your_other">"Подтвердите вход на телефоне или компьютере, чтобы закончить"</string>
-    <string name="nutube_settings_removes_the_account_from_this_device">"Отвязывает аккаунт только на этом телевизоре"</string>
+    <string name="nutube_settings_removes_the_account_from_this_device">"Отвязывает аккаунт только на этом устройстве"</string>
     <string name="nutube_settings_thumbnail_previews">"Предпросмотр при выделении"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"На выделенной карточке играет короткий ролик"</string>
     <string name="nutube_settings_automatically_select_subtitles">"Субтитры по умолчанию"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"Включает субтитры на вашем языке, если они есть у видео"</string>
     <string name="nutube_settings_content_region">"Страна для видео"</string>
-    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">"Страна для вкладок «Новости» и «В эфире». «Автоматически» — регион этого телевизора."</string>
+    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">"Страна для вкладок «Новости» и «В эфире». «Автоматически» — регион этого устройства."</string>
     <string name="nutube_settings_autoplay_next_video">"Продолжать воспроизведение"</string>
     <string name="nutube_settings_when_a_video_ends_play_a_related_video">"В конце видео переходить к следующему (или рекомендованному)"</string>
     <string name="nutube_settings_device_compatibility">"Совместимость воспроизведения"</string>

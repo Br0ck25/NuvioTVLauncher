@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">"Настроить для этого телевизора"</string>
+    <string name="tv_setup_title">"Настроить для этого устройства"</string>
     <string name="tv_setup_desc">"Проверяет приставку, экран и звуковую систему и предлагает настройки."</string>
     <string name="tv_setup_intro">"Считывает, что поддерживают приставка, экран и звуковая система, и предлагает настройки, каждую с причиной. Применяются только предложения на основе считанных данных. «Отменить» возвращает всё как было."</string>
-    <string name="tv_setup_checking">"Проверка телевизора…"</string>
+    <string name="tv_setup_checking">"Проверка устройства…"</string>
     <string name="tv_setup_fact_memory">"Память: %1$s ГБ"</string>
     <string name="tv_setup_fact_screen">"Экран: %1$s, %2$s Гц"</string>
     <string name="tv_setup_fact_hdr">"HDR: %1$s"</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">"На ваш выбор"</string>
     <string name="tv_setup_check_yourself">"Проверьте сами"</string>
     <string name="tv_setup_apply_title">"Применить все предложения"</string>
-    <string name="tv_setup_apply_none">"Всё уже подходит этому телевизору."</string>
+    <string name="tv_setup_apply_none">"Всё уже подходит этому устройству."</string>
     <string name="tv_setup_undo_title">"Отменить"</string>
     <string name="tv_setup_undo_subtitle">"Возвращает настройки, изменённые последним «Применить все»."</string>
     <string name="tv_setup_recheck_title">"Проверить снова"</string>
@@ -75,5 +75,5 @@
         <item quantity="other">"Изменено %d"</item>
     </plurals>
     <string name="best_match_title">"Лучшее совпадение"</string>
-    <string name="best_match_sub">"Ищет источники сразу при открытии страницы и выбирает лучший для этого телевизора, чтобы он был готов, когда вы нажмёте «Смотреть». Выбор показан под названием и как «Включить лучший» вверху списка источников. Выключите, если какой-то аддон добавляет или скачивает контент при поиске."</string>
+    <string name="best_match_sub">"Ищет источники сразу при открытии страницы и выбирает лучший для этого устройства, чтобы он был готов, когда вы нажмёте «Смотреть». Выбор показан под названием и как «Включить лучший» вверху списка источников. Выключите, если какой-то аддон добавляет или скачивает контент при поиске."</string>
 </resources>

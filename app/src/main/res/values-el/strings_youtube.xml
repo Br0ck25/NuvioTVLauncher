@@ -70,13 +70,13 @@
     <string name="nutube_settings_nutube">"nuTube"</string>
     <string name="nutube_settings_sign_in_to_see_your_subscriptions_and_watch">"Συνδέστε λογαριασμό YouTube για εγγραφές, λίστες και ιστορικό. Η Μουσική χρησιμοποιεί τον ίδιο λογαριασμό."</string>
     <string name="nutube_settings_waiting_for_you_to_approve_on_your_other">"Εγκρίνετε τη σύνδεση στο κινητό ή τον υπολογιστή για να ολοκληρωθεί"</string>
-    <string name="nutube_settings_removes_the_account_from_this_device">"Αποσυνδέει τον λογαριασμό μόνο σε αυτή την τηλεόραση"</string>
+    <string name="nutube_settings_removes_the_account_from_this_device">"Αποσυνδέει τον λογαριασμό μόνο σε αυτή τη συσκευή"</string>
     <string name="nutube_settings_thumbnail_previews">"Προεπισκόπηση στην επιλογή"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"Ένα σύντομο κλιπ παίζει στην κάρτα όπου σταματάτε"</string>
     <string name="nutube_settings_automatically_select_subtitles">"Υπότιτλοι ενεργοί από προεπιλογή"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"Ενεργοποιεί υπότιτλους στη γλώσσα σας όποτε υπάρχουν στο βίντεο"</string>
     <string name="nutube_settings_content_region">"Χώρα για βίντεο"</string>
-    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">"Ορίζει τη χώρα για τις καρτέλες Ειδήσεις και Ζωντανά. Το Αυτόματο χρησιμοποιεί την περιοχή αυτής της τηλεόρασης."</string>
+    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">"Ορίζει τη χώρα για τις καρτέλες Ειδήσεις και Ζωντανά. Το Αυτόματο χρησιμοποιεί την περιοχή αυτής της συσκευής."</string>
     <string name="nutube_settings_autoplay_next_video">"Συνεχής αναπαραγωγή"</string>
     <string name="nutube_settings_when_a_video_ends_play_a_related_video">"Στο τέλος ενός βίντεο, συνέχεια στο επόμενο (ή σε προτεινόμενο)"</string>
     <string name="nutube_settings_device_compatibility">"Συμβατότητα αναπαραγωγής"</string>

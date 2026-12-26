@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">Nustatyti šiam TV</string>
+    <string name="tv_setup_title">Nustatyti šiame įrenginyje</string>
     <string name="tv_setup_desc">Tikrina šį priedėlį, ekraną ir garso sistemą ir siūlo nustatymus.</string>
     <string name="tv_setup_intro">Nuskaito, ką palaiko šis priedėlis, ekranas ir garso sistema, ir siūlo nustatymus, kiekvieną su priežastimi. Taikomi tik pasiūlymai, pagrįsti tuo, ką pavyko nuskaityti. Anuliavimas viską grąžina.</string>
-    <string name="tv_setup_checking">Tikrinamas šis TV…</string>
+    <string name="tv_setup_checking">Tikrinamas šis įrenginys…</string>
     <string name="tv_setup_fact_memory">Atmintis: %1$s GB</string>
     <string name="tv_setup_fact_screen">Ekranas: %1$s, %2$s Hz</string>
     <string name="tv_setup_fact_hdr">HDR: %1$s</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">Jūsų pasirinkimas</string>
     <string name="tv_setup_check_yourself">Patikrinkite patys</string>
     <string name="tv_setup_apply_title">Taikyti visus pasiūlymus</string>
-    <string name="tv_setup_apply_none">Viskas jau atitinka šį TV.</string>
+    <string name="tv_setup_apply_none">Viskas jau atitinka šį įrenginį.</string>
     <string name="tv_setup_undo_title">Anuliuoti</string>
     <string name="tv_setup_undo_subtitle">Grąžina nustatymus, kuriuos pakeitė paskutinis Taikyti visus.</string>
     <string name="tv_setup_recheck_title">Tikrinti vėl</string>
@@ -75,5 +75,5 @@
         <item quantity="other">%d pakeista</item>
     </plurals>
     <string name="best_match_title">"Geriausias atitikmuo"</string>
-    <string name="best_match_sub">"Ieško šaltinių vos atidarius kūrinio puslapį ir parenka geriausią šiam TV, kad būtų paruoštas, kai paspausite Leisti. Pasirinkimas rodomas po pavadinimu ir kaip „Leisti geriausią“ šaltinių sąrašo viršuje. Išjunkite, jei koks nors priedas ieškant prideda ar siunčia turinį."</string>
+    <string name="best_match_sub">"Ieško šaltinių vos atidarius kūrinio puslapį ir parenka geriausią šiame įrenginyje, kad būtų paruoštas, kai paspausite Leisti. Pasirinkimas rodomas po pavadinimu ir kaip „Leisti geriausią“ šaltinių sąrašo viršuje. Išjunkite, jei koks nors priedas ieškant prideda ar siunčia turinį."</string>
 </resources>

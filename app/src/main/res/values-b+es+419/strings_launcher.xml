@@ -409,7 +409,7 @@
     <string name="launcher_settings_starting">"Empezando"</string>
     <string name="button_mapper_previous">"Anterior"</string>
     <string name="preflight_checking">Verificando %1$s…</string>
-    <string name="setup_sync_not_done_body">No se pudo confirmar que tu configuración llegara a esta TV. Verifica la conexión a Internet de la TV y vuelve a intentarlo.</string>
+    <string name="setup_sync_not_done_body">No se pudo confirmar que tu configuración llegara a este dispositivo. Verifica la conexión a Internet del dispositivo y vuelve a intentarlo.</string>
     <string name="launcher_settings_top_bar_order_desc">"Elige qué se muestra arriba a la derecha de Inicio y en qué orden."</string>
     <string name="home_top_bar_weather">Clima</string>
     <string name="cameras_empty">Mira aquí las cámaras de tu casa, a pantalla completa o en una ventana pequeña sobre lo que estés viendo.</string>
@@ -417,7 +417,7 @@
     <string name="camera_cannot_reach">No se puede conectar con la cámara. Verifica que esté encendida y en la misma red.</string>
     <string name="camera_add">Agregar</string>
     <string name="camera_added">Agregada</string>
-    <string name="cameras_none_found">Ninguna cámara respondió. Verifica que estén en la misma red que la TV y que ONVIF esté activado en la app de la cámara, y busca de nuevo.</string>
+    <string name="cameras_none_found">Ninguna cámara respondió. Verifica que estén en la misma red que el dispositivo y que ONVIF esté activado en la app de la cámara, y busca de nuevo.</string>
     <string name="camera_no_stream">La cámara respondió, pero no envió video. Verifica que ONVIF y RTSP estén activados en su app.</string>
     <string name="camera_checking">Verificando…</string>
     <string name="camera_phone_title">Agregar cámaras desde el teléfono</string>

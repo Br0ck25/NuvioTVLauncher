@@ -70,13 +70,13 @@
     <string name="nutube_settings_nutube">"nuTube"</string>
     <string name="nutube_settings_sign_in_to_see_your_subscriptions_and_watch">"Kapcsolj össze egy YouTube-fiókot a feliratkozásaidhoz, listáidhoz és előzményeidhez. A Zene ugyanezt a fiókot használja."</string>
     <string name="nutube_settings_waiting_for_you_to_approve_on_your_other">"A befejezéshez hagyd jóvá a bejelentkezést a telefonodon vagy számítógépeden"</string>
-    <string name="nutube_settings_removes_the_account_from_this_device">"Csak ezen a TV-n választja le ezt a fiókot"</string>
+    <string name="nutube_settings_removes_the_account_from_this_device">"Csak ezen az eszközön választja le ezt a fiókot"</string>
     <string name="nutube_settings_thumbnail_previews">"Előnézet kijelöléskor"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"Rövid klip indul azon a kártyán, amelyiken megállsz"</string>
     <string name="nutube_settings_automatically_select_subtitles">"Feliratok alapból bekapcsolva"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"Bekapcsolja a feliratnyelvedet, ha van a videóhoz"</string>
     <string name="nutube_settings_content_region">"Videók országa"</string>
-    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">"A Hírek és az Élő lap országa. Az Automatikus a TV régióját használja."</string>
+    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">"A Hírek és az Élő lap országa. Az Automatikus az eszköz régióját használja."</string>
     <string name="nutube_settings_autoplay_next_video">"Folyamatos lejátszás"</string>
     <string name="nutube_settings_when_a_video_ends_play_a_related_video">"A videó végén jöjjön a következő (vagy egy ajánlott)"</string>
     <string name="nutube_settings_device_compatibility">"Lejátszási kompatibilitás"</string>
