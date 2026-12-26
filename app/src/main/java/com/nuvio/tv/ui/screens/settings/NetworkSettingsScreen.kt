@@ -461,30 +461,32 @@ fun AdvancedSettingsContent(
                 title = stringResource(R.string.advanced_section_performance)
             ) {
                 PerformanceModeRow()
-                SettingsToggleRow(
-                    title = stringResource(R.string.advanced_fast_horizontal_navigation),
-                    subtitle = stringResource(R.string.advanced_fast_horizontal_navigation_subtitle),
-                    checked = uiState.fastHorizontalNavigationEnabled,
-                    onToggle = {
-                        viewModel.onEvent(
-                            AdvancedSettingsEvent.SetFastHorizontalNavigationEnabled(
-                                !uiState.fastHorizontalNavigationEnabled
+                if (!com.nuvio.tv.mobile.rememberIsPhoneDevice()) { // Both are about moving with a remote
+                    SettingsToggleRow(
+                        title = stringResource(R.string.advanced_fast_horizontal_navigation),
+                        subtitle = stringResource(R.string.advanced_fast_horizontal_navigation_subtitle),
+                        checked = uiState.fastHorizontalNavigationEnabled,
+                        onToggle = {
+                            viewModel.onEvent(
+                                AdvancedSettingsEvent.SetFastHorizontalNavigationEnabled(
+                                    !uiState.fastHorizontalNavigationEnabled
+                                )
                             )
-                        )
-                    }
-                )
-                SettingsToggleRow(
-                    title = stringResource(R.string.advanced_nuvio_focus_scroll),
-                    subtitle = stringResource(R.string.advanced_nuvio_focus_scroll_subtitle),
-                    checked = uiState.smoothBringIntoViewEnabled,
-                    onToggle = {
-                        viewModel.onEvent(
-                            AdvancedSettingsEvent.SetSmoothBringIntoViewEnabled(
-                                !uiState.smoothBringIntoViewEnabled
+                        }
+                    )
+                    SettingsToggleRow(
+                        title = stringResource(R.string.advanced_nuvio_focus_scroll),
+                        subtitle = stringResource(R.string.advanced_nuvio_focus_scroll_subtitle),
+                        checked = uiState.smoothBringIntoViewEnabled,
+                        onToggle = {
+                            viewModel.onEvent(
+                                AdvancedSettingsEvent.SetSmoothBringIntoViewEnabled(
+                                    !uiState.smoothBringIntoViewEnabled
+                                )
                             )
-                        )
-                    }
-                )
+                        }
+                    )
+                }
                 SettingsToggleRow(
                     title = stringResource(R.string.advanced_rgb565),
                     subtitle = stringResource(R.string.advanced_rgb565_subtitle),

@@ -252,6 +252,7 @@ fun SettingsScreen(
     remember(launchCategory) { if (launchCategory != null) selectedCategory = launchCategory }
     var mobileDetailOpen by rememberSaveable { mutableStateOf(false) } // Phone shows a list first, or the section it was sent to
     remember(launchCategory) { if (launchCategory != null) mobileDetailOpen = true }
+    val mobileListState = androidx.compose.foundation.lazy.rememberLazyListState() // Back from a section finds the list where it was
     // One per section for the screen's life: made again when a section appeared late (Watch Party, on the first
     // visit), a focus attempt still holding the old ones missed and the rail stepped on to the section below.
     val railFocusRequesters = remember { SettingsCategory.entries.associateWith { FocusRequester() } }
@@ -313,8 +314,9 @@ fun SettingsScreen(
     }
     val searchCategories = visibleSections.filter { it.category != SettingsCategory.SEARCH }.associate { it.category to it.title }
     val context = LocalContext.current
-    val searchCatalogue = remember(context, searchCategories, isEssentialMode) {
-        lazy { settingsSearchCatalogue(searchCategories, isEssentialMode, context::getString) }
+    val onPhone = com.nuvio.tv.mobile.rememberIsPhoneDevice()
+    val searchCatalogue = remember(context, searchCategories, isEssentialMode, onPhone) {
+        lazy { settingsSearchCatalogue(searchCategories, isEssentialMode, onPhone, context::getString) }
     }
     val searchResults = remember(searchCatalogue, settingsQuery) {
         if (settingsQuery.isBlank()) emptyList() else findSettings(searchCatalogue.value, settingsQuery)
@@ -675,6 +677,7 @@ fun SettingsScreen(
 
             if (com.nuvio.tv.mobile.rememberIsMobileView() && !mobileDetailOpen) { // The phone's Settings list (mobile/MobileSettingsList.kt)
                 com.nuvio.tv.mobile.MobileSettingsList(
+                    state = mobileListState,
                     entries = visibleSections.mapIndexed { index, section ->
                         com.nuvio.tv.mobile.MobileSettingsEntry(
                             title = section.title, icon = section.icon, rawIconRes = section.rawIconRes,

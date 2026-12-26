@@ -83,6 +83,13 @@ Everything since 1.3.0-beta.1.
 - First-time setup: one Google sign-in on your phone connects nuTube and Music together, for your main profile.
 - Setup Sync is only offered to people signed in to Nuvio. Skip both the launcher setup and the Nuvio sign-in, and you go straight to Home.
 - First-time setup: in languages with long texts, the buttons under the QR code are no longer squashed.
+- Phones: Settings, backups and messages say "this device" instead of "this TV".
+- Backups: the note under Backup File says everything a backup holds, including Discover, nuTube, VPN profiles and the launcher's settings.
+- Music: the picture at the top of Home keeps its shape, so words in it are no longer cut off.
+- Phones, and tablets held upright: Settings opens where you left it when you come back from a page.
+- Phones, and tablets held upright: a setting's long value is under its text instead of squeezing it, and Layout and Playback show their name once.
+- Phones and tablets: settings that only work with a remote (Focused Poster, Fast Horizontal Navigation, Nuvio Focus Scrolling, nuTube's Preview on Highlight) and backing up by scanning a code with your phone are no longer shown.
+- Phones, and tablets held upright: the message about a guide that couldn't update is at the bottom, so it no longer covers Live TV's buttons.
 
 ## 1.3.0-beta.1
 

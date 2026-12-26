@@ -8,6 +8,7 @@ import com.nuvio.vpn.android.R as VpnR
 internal fun settingsSearchCatalogue(
     categories: Map<SettingsCategory, String>,
     essentialMode: Boolean,
+    phone: Boolean = false,
     string: (Int) -> String,
 ): List<SettingsSearchResult> = buildList {
     categories.forEach { (category, title) ->
@@ -54,7 +55,7 @@ internal fun settingsSearchCatalogue(
     group(SettingsCategory.SHARING, SharingSections.BACKUPS, string(R.string.sharing_section_backups)) {
         row(R.string.iptv_backup_save_on_tv, R.string.iptv_backup_save_on_tv_description)
         row(R.string.iptv_backup_restore_on_tv, R.string.iptv_backup_restore_on_tv_description)
-        row(R.string.iptv_backup_with_phone, R.string.iptv_backup_with_phone_description)
+        if (!phone) row(R.string.iptv_backup_with_phone, R.string.iptv_backup_with_phone_description)
     }
     group(SettingsCategory.SHARING, SharingSections.CHOICES, string(R.string.sharing_section_choices)) {
         row(R.string.sharing_section_choices, R.string.sharing_section_choices_summary)
