@@ -292,4 +292,15 @@
     <string name="nutube_label_like">"লাইক"</string>
     <string name="nutube_label_subscribe">"সাবস্ক্রাইব"</string>
     <string name="nutube_label_background_audio">ব্যাকগ্রাউন্ডে অডিও চালান</string>
+    <string name="nutube_more_replies">আরও উত্তর</string>
+    <string name="nutube_hide_replies">উত্তর লুকান</string>
+    <string name="nutube_comment_reply">উত্তর দিন</string>
+    <string name="nutube_comment_replying">%1$s-কে উত্তর দেওয়া হচ্ছে</string>
+    <string name="nutube_comment_write">মন্তব্য…</string>
+    <string name="nutube_comment_send">পোস্ট করুন</string>
+    <string name="nutube_comment_copy">লেখা কপি করুন</string>
+    <string name="nutube_comment_posted">মন্তব্য পোস্ট হয়েছে।</string>
+    <string name="nutube_comment_post_failed">YouTube আপনার মন্তব্য নিশ্চিত করেনি। আবার চেষ্টা করুন।</string>
+    <string name="nutube_tab_posts">পোস্ট</string>
+    <string name="nutube_channel_verified">যাচাই করা</string>
 </resources>

@@ -292,4 +292,15 @@
     <string name="nutube_press_ok">"Pritisnite OK"</string>
     <string name="nutube_quality_auto">"Samodejno"</string>
     <string name="nutube_label_background_audio">Predvajaj zvok v ozadju</string>
+    <string name="nutube_more_replies">Več odgovorov</string>
+    <string name="nutube_hide_replies">Skrij odgovore</string>
+    <string name="nutube_comment_reply">Odgovori</string>
+    <string name="nutube_comment_replying">Odgovor za %1$s</string>
+    <string name="nutube_comment_write">Komentar…</string>
+    <string name="nutube_comment_send">Objavi</string>
+    <string name="nutube_comment_copy">Kopiraj besedilo</string>
+    <string name="nutube_comment_posted">Komentar je objavljen.</string>
+    <string name="nutube_comment_post_failed">YouTube komentarja ni potrdil. Poskusite znova.</string>
+    <string name="nutube_tab_posts">Objave</string>
+    <string name="nutube_channel_verified">Preverjeno</string>
 </resources>

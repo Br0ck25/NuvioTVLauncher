@@ -2,6 +2,35 @@
 
 One plain line per change, added in the commit that makes it. This is the source for each beta's "Everything new" page.
 
+## 1.3.0-beta.3
+
+Everything since 1.3.0-beta.2.
+
+- Setup Sync: its messages say your setup is encrypted, instead of "locked".
+- Films and shows: auto-play starts as soon as a good source is ready, instead of waiting for every source or the full auto-play wait.
+- Films and shows: with Custom Buffer or Nuvio Performance Mode on, a video starts after 1.5 seconds of loading instead of 5 or 3. A buffer time you chose yourself stays.
+- nuTube: while a video plays, Down from the player's buttons goes to a row of other videos, and the video plays on.
+- nuTube: a channel's page shows the channel's own banner, its handle, how many videos it has and what it says about itself.
+- nuTube: Shorts are bigger, with larger titles beside them, and a row of Shorts has upright cards.
+- Phones, and tablets held upright: Landscape Poster Mode (Settings › Layout) now works there too, on Home, in folders, See All and Library. It follows the launcher's setting.
+- nuTube on phones: swipe left or right to go to the next tab.
+- nuTube on phones: comments slide up from the bottom, with replies under each comment. Like, dislike, copy or reply, and write your own.
+- nuTube on phones: the top comments show under the video.
+- nuTube on phones: with comments open, a tap on the video shows play and pause.
+- nuTube on phones: swipe up or down anywhere on a Short for the next or the one before, and a tall Short fills the screen up to the top.
+- nuTube on phones: the Back arrow is in the same place on every page, in Shorts and on a video, on the same line as search and your picture.
+- nuTube on phones: a channel's page has its banner across the whole top and its description, and tabs for its videos, Shorts, live videos, playlists and posts.
+- nuTube: a channel opened from Subscriptions is always the right one, and has its picture, Subscribe and Pin at the top.
+- Phones: pulling a nuTube video down shows the page behind it, and the video goes to the small window and back to the top without disappearing in between.
+- Phones and tablets: drag the small window off the bottom of the screen to close it, from wherever it is.
+- Phones: Settings, backups and messages say "this device" instead of "this TV".
+- Backups: the note under Backup File says everything a backup holds, including Discover, nuTube, VPN profiles and the launcher's settings.
+- Music: the picture at the top of Home keeps its shape, so words in it are no longer cut off.
+- Phones, and tablets held upright: Settings opens where you left it when you come back from a page.
+- Phones, and tablets held upright: a setting's long value is under its text instead of squeezing it, and Layout and Playback show their name once.
+- Phones and tablets: settings that only work with a remote (Focused Poster, Fast Horizontal Navigation, Nuvio Focus Scrolling, nuTube's Preview on Highlight) and backing up by scanning a code with your phone are no longer shown.
+- Phones, and tablets held upright: the message about a guide that couldn't update is at the bottom, so it no longer covers Live TV's buttons.
+
 ## 1.3.0-beta.2
 
 Everything since 1.3.0-beta.1.
@@ -83,13 +112,6 @@ Everything since 1.3.0-beta.1.
 - First-time setup: one Google sign-in on your phone connects nuTube and Music together, for your main profile.
 - Setup Sync is only offered to people signed in to Nuvio. Skip both the launcher setup and the Nuvio sign-in, and you go straight to Home.
 - First-time setup: in languages with long texts, the buttons under the QR code are no longer squashed.
-- Phones: Settings, backups and messages say "this device" instead of "this TV".
-- Backups: the note under Backup File says everything a backup holds, including Discover, nuTube, VPN profiles and the launcher's settings.
-- Music: the picture at the top of Home keeps its shape, so words in it are no longer cut off.
-- Phones, and tablets held upright: Settings opens where you left it when you come back from a page.
-- Phones, and tablets held upright: a setting's long value is under its text instead of squeezing it, and Layout and Playback show their name once.
-- Phones and tablets: settings that only work with a remote (Focused Poster, Fast Horizontal Navigation, Nuvio Focus Scrolling, nuTube's Preview on Highlight) and backing up by scanning a code with your phone are no longer shown.
-- Phones, and tablets held upright: the message about a guide that couldn't update is at the bottom, so it no longer covers Live TV's buttons.
 
 ## 1.3.0-beta.1
 

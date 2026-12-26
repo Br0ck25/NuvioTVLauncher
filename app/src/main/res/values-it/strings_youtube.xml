@@ -292,4 +292,15 @@
     <string name="nutube_settings_in_use">"In uso"</string>
     <string name="nutube_compat_off">"Off"</string>
     <string name="nutube_label_background_audio">Riproduci audio in background</string>
+    <string name="nutube_more_replies">Altre risposte</string>
+    <string name="nutube_hide_replies">Nascondi risposte</string>
+    <string name="nutube_comment_reply">Rispondi</string>
+    <string name="nutube_comment_replying">Risposta a %1$s</string>
+    <string name="nutube_comment_write">Commenta…</string>
+    <string name="nutube_comment_send">Pubblica</string>
+    <string name="nutube_comment_copy">Copia testo</string>
+    <string name="nutube_comment_posted">Commento pubblicato.</string>
+    <string name="nutube_comment_post_failed">YouTube non ha confermato il commento. Riprova.</string>
+    <string name="nutube_tab_posts">Post</string>
+    <string name="nutube_channel_verified">Verificato</string>
 </resources>

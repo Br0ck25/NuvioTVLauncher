@@ -292,4 +292,15 @@
     <string name="nutube_skip_prompt">"Hoppe over %1$s?"</string>
     <string name="nutube_press_ok">"Trykk OK"</string>
     <string name="nutube_label_background_audio">Spill av lyd i bakgrunnen</string>
+    <string name="nutube_more_replies">Flere svar</string>
+    <string name="nutube_hide_replies">Skjul svar</string>
+    <string name="nutube_comment_reply">Svar</string>
+    <string name="nutube_comment_replying">Svarer %1$s</string>
+    <string name="nutube_comment_write">Kommentar…</string>
+    <string name="nutube_comment_send">Publiser</string>
+    <string name="nutube_comment_copy">Kopier tekst</string>
+    <string name="nutube_comment_posted">Kommentaren er publisert.</string>
+    <string name="nutube_comment_post_failed">YouTube bekreftet ikke kommentaren. Prøv igjen.</string>
+    <string name="nutube_tab_posts">Innlegg</string>
+    <string name="nutube_channel_verified">Bekreftet</string>
 </resources>

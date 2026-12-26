@@ -292,4 +292,15 @@
     <string name="nutube_label_like">"Páči sa mi"</string>
     <string name="nutube_label_subscribe">"Odoberať"</string>
     <string name="nutube_label_background_audio">Prehrávať zvuk na pozadí</string>
+    <string name="nutube_more_replies">Ďalšie odpovede</string>
+    <string name="nutube_hide_replies">Skryť odpovede</string>
+    <string name="nutube_comment_reply">Odpovedať</string>
+    <string name="nutube_comment_replying">Odpoveď pre %1$s</string>
+    <string name="nutube_comment_write">Komentár…</string>
+    <string name="nutube_comment_send">Zverejniť</string>
+    <string name="nutube_comment_copy">Kopírovať text</string>
+    <string name="nutube_comment_posted">Komentár bol zverejnený.</string>
+    <string name="nutube_comment_post_failed">YouTube komentár nepotvrdil. Skúste to znova.</string>
+    <string name="nutube_tab_posts">Príspevky</string>
+    <string name="nutube_channel_verified">Overené</string>
 </resources>

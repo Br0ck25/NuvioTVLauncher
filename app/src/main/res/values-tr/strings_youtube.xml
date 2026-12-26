@@ -292,4 +292,15 @@
     <string name="nutube_needs_account">"Giriş yapılmış bir hesap gerekir"</string>
     <string name="nutube_settings_in_use">"Kullanımda"</string>
     <string name="nutube_label_background_audio">Sesi arka planda çal</string>
+    <string name="nutube_more_replies">Diğer yanıtlar</string>
+    <string name="nutube_hide_replies">Yanıtları gizle</string>
+    <string name="nutube_comment_reply">Yanıtla</string>
+    <string name="nutube_comment_replying">Yanıtlanan: %1$s</string>
+    <string name="nutube_comment_write">Yorum yap…</string>
+    <string name="nutube_comment_send">Paylaş</string>
+    <string name="nutube_comment_copy">Metni kopyala</string>
+    <string name="nutube_comment_posted">Yorum paylaşıldı.</string>
+    <string name="nutube_comment_post_failed">YouTube yorumunu onaylamadı. Tekrar dene.</string>
+    <string name="nutube_tab_posts">Gönderiler</string>
+    <string name="nutube_channel_verified">Doğrulanmış</string>
 </resources>

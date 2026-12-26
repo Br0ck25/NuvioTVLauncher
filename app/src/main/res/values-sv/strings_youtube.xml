@@ -292,4 +292,15 @@
     <string name="nutube_label_like">"Gilla"</string>
     <string name="nutube_label_subscribe">"Prenumerera"</string>
     <string name="nutube_label_background_audio">Spela upp ljud i bakgrunden</string>
+    <string name="nutube_more_replies">Fler svar</string>
+    <string name="nutube_hide_replies">Dölj svar</string>
+    <string name="nutube_comment_reply">Svara</string>
+    <string name="nutube_comment_replying">Svarar %1$s</string>
+    <string name="nutube_comment_write">Kommentera…</string>
+    <string name="nutube_comment_send">Publicera</string>
+    <string name="nutube_comment_copy">Kopiera text</string>
+    <string name="nutube_comment_posted">Kommentaren har publicerats.</string>
+    <string name="nutube_comment_post_failed">YouTube bekräftade inte kommentaren. Försök igen.</string>
+    <string name="nutube_tab_posts">Inlägg</string>
+    <string name="nutube_channel_verified">Verifierad</string>
 </resources>

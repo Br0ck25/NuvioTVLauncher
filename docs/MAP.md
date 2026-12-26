@@ -247,6 +247,7 @@ shared helpers: `docs/HELPERS.md`.
 - `BorrowedSound.kt`: PreviewAudioAttributes, rememberBorrowedSound()
 - `DeviceMatchScore.kt`: DeviceMatchScore
 - `DiscoverMixSession.kt`: DiscoverMixReturn, DiscoverMixUpNext, DiscoverMixSession
+- `EarlyAutoPlay.kt`: EarlyAutoPlay
 - `ExternalPlaybackAutoNext.kt`: startNextEpisodePrefetch(), resolveNextEpisodeSnapshot(), isPlaybackCompleted(), maybeTriggerAutoNextEpisode(), maybeTriggerCloudAutoNext(), dismissAutoNextOverlay(), releaseAutoNextOverlay(), updateAutoNextOverlayStatus(), onExternalPlayerCoveredApp(), isAutoNextContinuationAborted(), +7
 - `ExternalPlaybackLaunch.kt`: launchPlayer(), resolveSkipSegmentsJson(), doLaunch()
 - `ExternalPlaybackPersist.kt`: persistMetadata(), persistStartPosition(), loadPersistedCloudSessionToken(), persistAutoNextState(), loadPersistedAutoNextEnabled(), loadPersistedNextEpisodeSnapshot(), loadPersistedMetadata(), clearPersistedMetadata()
@@ -588,7 +589,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `BackdropFaces.kt`: BackdropFace, findBackdropFaces(), withFaces(), wellInside()
 - `BackdropFocus.kt`: BackdropFocusProfile, SampledPixels, downsampleArgb(), BackdropFocusSampleWidth, analyzeBackdropFocus(), BackdropFocusCache, BackdropFocusState, rememberBackdropFocusState(), focusedAlignment(), revealAlpha
-- `MobileBackRow.kt`: LocalPhoneNav, MobileInnerPages, LocalMobileInnerPages, MobileInnerPage(), MobileFillsPage(), routesWithoutBackRow, needsBackButton(), pillShowsOn(), rememberPillShows(), rememberOpenedFromPage(), +1
+- `MobileBackRow.kt`: LocalPhoneNav, MobileInnerPages, LocalMobileInnerPages, MobileInnerPage(), LocalBackInTopLine, BACK_IN_LINE, MobileFillsPage(), routesWithoutBackRow, needsBackButton(), pillShowsOn(), +3
 - `MobileBarRoom.kt`: MOBILE_BACK_ROW, baseOf(), hasBottomBar(), MobileBarRoom, LocalMobileBarRoom, mobilePage()
 - `MobileCameras.kt`: MobileCameras, MobileCamerasHost(), MobileCamerasDialog(), mobileSwipeAcross()
 - `MobileDetailHero.kt`: MobileAction, MobileDetailHero(), mobileActions()
@@ -606,12 +607,13 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileMenuPill.kt`: rememberMenuPillAlways(), LocalPageHasPill, LocalBackBesidePill, backBesidePill(), besideMenuPill(), underMenuPill(), menuLook(), besideSystemButtons(), systemButtonsHeight()
 - `MobileMode.kt`: MobileMode, rememberIsMobileView(), rememberIsCompact(), rememberMultiviewOffered(), TABLET_DP, rememberIsPhoneDevice()
 - `MobileNoHighlight.kt`: noTouchHighlight(), mayKeepFocus()
-- `MobileNuTubeCards.kt`: LargeVideo(), SmallVideo(), ShortCard(), ChannelLine(), ChannelCircle(), MobileNuTubeChannel(), PageWideButton()
+- `MobileNuTubeCards.kt`: LargeVideo(), SmallVideo(), ShortCard(), ChannelLine(), ChannelCircle(), PageWideButton(), ChannelPicture(), Facts(), DOT
+- `MobileNuTubeChannel.kt`: MobileNuTubeChannel(), ChannelTabNote(), ChannelPostCard(), ChannelPictureScroll, LocalChannelPictureScroll, MobileChannelPicture()
 - `MobileNuTubeFeed.kt`: MobileNuTubePages(), NUTUBE_EDGE
 - `MobileOverlayList.kt`: OverlayTouch, MobileOverlayTouch(), overlayTap(), mobileTapBeside(), mobileTapWithin(), MobileMenuBackdrop()
 - `MobilePip.kt`: mobilePipFraction(), mobilePipDrag()
 - `MobilePlayBar.kt`: PlayBarTouch, MobilePressable()
-- `MobilePlayer.kt`: rememberMobilePictureInPicture(), MobilePlayerButtons()
+- `MobilePlayer.kt`: rememberMobilePictureInPicture(), MobilePlayerButtons(), MobilePlayerButton()
 - `MobileRedesign.kt`: redesignedPage(), rememberUprightLayout(), RedesignedPage(), SportsPageHolder(), hiddenWhileTurning(), mobileMuiFactor(), MobileSportsTurn
 - `MobileRowDrag.kt`: MobileRowDrag, LocalRowDragHandle, rowDragHandle(), mobileRowDrag()
 - `MobileRowStart.kt`: MobileRowShowsNewFirst()
@@ -625,11 +627,12 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileSourcesLayout.kt`: MobileSourcesLayout(), mobileSourcesPadding()
 - `MobileStatusBar.kt`: rememberStatusBarShown(), KeepStatusBar()
 - `MobileStatusBarRoom.kt`: LocalStatusBarRoom, behindStatusBar(), pageBackground()
+- `MobileTabSwipe.kt`: tabStep(), mobileTabSwipe()
 - `MobileThemeMaker.kt`: MobileThemeMaker()
 - `MobileTopLine.kt`: MobileTopLine()
 - `MobileTouchDialog.kt`: MobileTouchDialog(), MobileTouchArea(), mobileDialogScroll(), mobileDialogMargin()
 - `MobileTouchHints.kt`: touchHint(), keyHintsShown, touchDescription(), firstSentence(), afterFirstSentence()
-- `MobileTuning.kt`: mobileHomeRowPadding(), mobileHeroLogoHeight(), mobileHomeRowsFraction(), mobileTap(), mobileScrollX(), mobileRowScroll(), mobileSeek(), mobileTitleLineHeight(), MobileWrapRow(), MobileActionRow(), +9
+- `MobileTuning.kt`: mobileHomeRowPadding(), mobileHeroLogoHeight(), mobileHomeRowsFraction(), mobileTap(), mobileScrollX(), mobileRowScroll(), mobileSeek(), mobileTitleLineHeight(), MobileWrapRow(), MobileActionRow(), +10
 - `MobileWelcome.kt`: MobileWelcome(), MobilePromoPage(), WideTouchButton()
 - `PhoneOwnMenu.kt`: OwnMenu, PhoneOwnMenu
 - `SameMenuRow.kt`: SameMenuRow()
@@ -1077,17 +1080,21 @@ shared helpers: `docs/HELPERS.md`.
 
 - `NuTubeBackground.kt`: NuTubeBackground, NuTubeBackgroundPlayerHooks()
 - `NuTubeCardSize.kt`: CARD_PADDING, FOCUS_ROOM, ROW_TOP_INSET, CARD_GAP, CARD_EDGE, rememberNuTubeCardWidth(), nuTubeGridColumns(), nuTubeGridCells()
-- `NuTubeChannelPage.kt`: NuTubeChannel, loadChannelDetails(), channelNewestVideo(), toggleChannelSubscribe(), channelRows(), NuTubeChannelBackdrop(), NuTubeChannelHeader(), toggleChannelPin()
+- `NuTubeChannelPage.kt`: NuTubeChannel, wideBanner(), loadChannelDetails(), channelNewestVideo(), toggleChannelSubscribe(), channelRows(), NuTubeChannelBackdrop(), NuTubeChannelHeader(), toggleChannelPin()
 - `NuTubeChannelPictures.kt`: NuTubeChannelPictures
+- `NuTubeChannelTabs.kt`: nameRes(), allTabs, onChannelTab(), selectChannelTab()
 - `NuTubeColors.kt`: NuTubeColors
-- `NuTubeComments.kt`: CommentsBackground, CommentRow, CommentItemRow(), CommentsSortBar()
+- `NuTubeComments.kt`: CommentsBackground, CommentRow, CommentTaps, CommentItemRow(), MoreRepliesRow(), CommentsSortBar()
+- `NuTubeCommentsSheet.kt`: SheetLine, sheetLines(), NuTubeCommentsSheet(), NuTubeCommentsCard()
 - `NuTubeFullScreenDrag.kt`: NuTubeShrink, nuTubeBackdrop(), nuTubeFullScreenDrag()
+- `NuTubeHandoff.kt`: NuTubeHandoff, nuTubePageUnder(), NuTubePageCopy()
 - `NuTubeHomeFeed.kt`: NuTubeHomeVideo, NuTubeHomeFeed
 - `NuTubeLinks.kt`: NuTubeLinks, openLink()
 - `NuTubeOldNames.kt`: NuTubeOldNames
 - `NuTubePhoneFeed.kt`: PhoneEntry, PhoneFeed, PHONE_SECTION, phoneFeed()
 - `NuTubePinnedLine.kt`: NuTubePinnedLine()
 - `NuTubePins.kt`: NuTubePinnedChannels, NuTubeHiddenRows, menuHideRow()
+- `NuTubePlayerRow.kt`: NuTubePlayerRowSource, LocalNuTubePlayerRow, playerRowVideos(), NuTubePlayerRow()
 - `NuTubeQueue.kt`: NuTubeQueue, rememberNuTubeQueue(), withQueue(), rememberWithQueue(), NuTubeQueueTitle(), KeepQueueFocus(), ShowNewQueue(), NuTubeQueueRows(), NuTubeQueueMenu(), nuTubeHoldOk()
 - `NuTubeRepeat.kt`: NuTubeRepeat
 - `NuTubeRowScroll.kt`: rememberNuTubeRowScroll(), nuTubeRowEndFade()
@@ -1100,18 +1107,21 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeStartupBufferPolicy.kt`: NuTubeStartupBufferPolicy
 - `NuTubeStillWatching.kt`: NuTubeStillWatching, NuTubeStillWatchingDialog()
 - `NuTubeStreamRefresh.kt`: NuTubeStreamRefresh
-- `NuTubeSubscriptions.kt`: NuTubeSubscriptions()
+- `NuTubeSubscribedChannel.kt`: sameChannelName(), channelIdFromVideos(), openSubscribedChannel()
+- `NuTubeSubscriptions.kt`: SHORT_CARD_SHARE, NuTubeSubscriptions()
 - `NuTubeTimes.kt`: firstTime(), withTappableTimes(), DescriptionPart, descriptionParts()
 - `NuTubeTitleCase.kt`: nuTubeTitleCase()
 - `NuTubeTouch.kt`: NuTubeTouch, rememberNuTubeTouch(), nuTubeTouch(), NuTubeTouchHints()
-- `NuTubeUpright.kt`: NuTubeUpright, NuTubeUprightSettingRow(), LocalNuTubeUpright, NuTubeUprightFrame(), NuTubeUprightPanelRoom()
+- `NuTubeUpright.kt`: NuTubeUpright, NuTubeUprightSettingRow(), LocalNuTubeUpright, NuTubeUprightFrame(), NuTubePanelPlayButton(), NuTubeUprightPanelRoom()
 - `NuTubeUprightPage.kt`: NuTubeUprightActions, NuTubeUprightPage()
 - `NuTubeWatchSettingRows.kt`: NuTubeSponsorChoiceRows(), NuTubeStillWatchingSettingRow(), NuTubeHiddenRowsSettingRow()
-- `NuTubeWindowPicture.kt`: NuTubeWindowPicture()
+- `NuTubeWindowPicture.kt`: PictureStep, FIRST_LEAD_MS, MOST_LEAD_MS, nextLead(), pictureStep(), NuTubeWindowPicture()
+- `RefusedLinksPolicy.kt`: RefusedLinksPolicy
 - `YouTubeAccountScopes.kt`: AccountScope, YouTubeAccountScopes
 - `YouTubeAfterWatching.kt`: tabCacheMaxAge(), noteWatched(), refreshAfterWatching()
 - `YouTubeCardRefocus.kt`: refocusAfterRemoving(), refocusDone()
 - `YouTubeChatSettings.kt`: ChatAppearance, loadChatAppearance(), saveChatAppearance(), chatPositionLabel(), chatSizeLabel(), chatColorLabel(), YouTubeChatSettingsPanel()
+- `YouTubeCommentThreads.kt`: YtThread, changeComment(), threadId(), replyStart(), toggleThread(), loadMoreOfThread(), toggleCommentDislike(), postComment(), withMine()
 - `YouTubeContentRegion.kt`: YouTubeContentRegion
 - `YouTubeFeedNavigation.kt`: FeedNavigation, rememberFeedNavigation(), pageNeedsSignIn(), focusSoon(), FeedRowsBack(), FeedGridBack(), feedRowsKeys(), feedRow()
 - `YouTubeLiveBadge.kt`: YouTubeLiveBadge()
@@ -1119,7 +1129,7 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeNotInterested.kt`: YouTubeNotInterested
 - `YouTubePlayGate.kt`: YouTubePlayGate
 - `YouTubePlaybackEntryPoint.kt`: YouTubePlaybackEntryPoint
-- `YouTubePlayerPanel.kt`: focusBorder(), YouTubePlayerPanel(), formatChapterTime()
+- `YouTubePlayerPanel.kt`: focusBorder(), YouTubePlayerPanel(), RecommendationCard(), formatChapterTime()
 - `YouTubeProfileData.kt`: YouTubeProfileData, YouTubeProfileDataModule
 - `YouTubeProgress.kt`: YouTubeHistoryItem, YouTubeProgress
 - `YouTubeScreen.kt`: YtRed, CardBg, HEADER_LINE, HEADER_TOP, HEADER_GAP, HEADER_LINE_SLACK, YouTubeScreen()
@@ -1135,7 +1145,7 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeTabMenu.kt`: YouTubeTabMenu(), youTubeTabCarried()
 - `YouTubeUpNext.kt`: YouTubeUpNext()
 - `YouTubeViewModel.kt`: YtKind, YtItem, YtRow, YtTab, YtSearchFilter, YtSearch, YtSubsPage, YtUiState, YtItemMenu, YtPlayable, +3
-- `YouTubeViewModelBrowse.kt`: text(), selectTab(), refreshIfStale(), ensureLoaded(), refreshNow(), search(), setSearchFilter(), searchRows(), open(), openChannel(), +8
+- `YouTubeViewModelBrowse.kt`: text(), selectTab(), refreshIfStale(), ensureLoaded(), refreshNow(), search(), setSearchFilter(), searchRows(), open(), openChannel(), +7
 - `YouTubeViewModelItems.kt`: toItems(), itemsOf(), allowed(), toItem(), resolveBlocking(), downloadChoices(), lookup(), lookupById()
 - `YouTubeViewModelMenu.kt`: openMenu(), loadMenuPlaylists(), menuCreatePlaylist(), menuDeletePlaylist(), closeMenu(), menuToggleSubscribe(), menuTogglePlaylist(), menuRemoveFromThisPlaylist(), menuTogglePinned(), menuBlockChannel(), +1
 - `YouTubeViewModelPlayback.kt`: previewVideo(), prefetchFirstContinueWatching(), prefetchFirstFeedVideo(), playById(), prefetch(), cancelPrefetchLookup(), cancelPreview(), prepareNext(), queuedAfter(), playsFromPlaylist(), +18
@@ -1259,6 +1269,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/core/player
 
 - `DiscoverMixSessionTest.kt`: DiscoverMixSessionTest
+- `EarlyAutoPlayTest.kt`: EarlyAutoPlayTest
 
 ## app/src/test/java/com/nuvio/tv/core/server
 
@@ -1388,10 +1399,12 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileSharedPagesTest.kt`: MobileSharedPagesTest
 - `MobileStatusBarRoomTest.kt`: MobileStatusBarRoomTest
 - `MobileStatusBarTest.kt`: MobileStatusBarTest
+- `MobileTabSwipeTest.kt`: MobileTabSwipeTest
 - `MobileWelcomeTest.kt`: MobileWelcomeTest
 - `PhoneMenuPageTest.kt`: MenuPageTestApp, PhoneMenuPageTest
 - `PhonePagesLeaveRoomTest.kt`: PhonePagesLeaveRoomTest
 - `PhoneRowsFitTest.kt`: PhoneRowsFitTest
+- `PipDragTest.kt`: PipDragTest
 - `RowDragTest.kt`: RowDragTest
 - `TabletSizesTest.kt`: TabletSizesTest
 - `TabletTouchTest.kt`: TabletTouchTest
@@ -1537,8 +1550,11 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/youtube
 
+- `NuTubeCardLinesTest.kt`: NuTubeCardLinesTest
 - `NuTubeChannelRowsTest.kt`: NuTubeChannelRowsTest
+- `NuTubeChannelTabsTest.kt`: NuTubeChannelTabsTest
 - `NuTubeChannelsTabTest.kt`: NuTubeChannelsTabTest
+- `NuTubeCommentThreadsTest.kt`: NuTubeCommentThreadsTest
 - `NuTubeCommentsTest.kt`: NuTubeCommentsTest
 - `NuTubeHeaderRowsTest.kt`: NuTubeHeaderRowsTest
 - `NuTubeOldNamesTest.kt`: NuTubeOldNamesTest
@@ -1546,12 +1562,15 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubePlaylistTest.kt`: NuTubePlaylistTest
 - `NuTubeQueueRowTest.kt`: NuTubeQueueRowTest
 - `NuTubeQueueTest.kt`: NuTubeQueueTest
+- `NuTubeRefusedLinksTest.kt`: NuTubeRefusedLinksTest
 - `NuTubeRemoteKeysTest.kt`: NuTubeRemoteKeysTest
 - `NuTubeStartTest.kt`: NuTubeStartTest
 - `NuTubeStartupBufferPolicyTest.kt`: NuTubeStartupBufferPolicyTest
 - `NuTubeStreamRefreshTest.kt`: NuTubeStreamRefreshTest
+- `NuTubeSubscribedChannelTest.kt`: NuTubeSubscribedChannelTest
 - `NuTubeTimesTest.kt`: NuTubeTimesTest
 - `NuTubeTouchTest.kt`: NuTubeTouchTest
+- `NuTubeWindowPictureTest.kt`: NuTubeWindowPictureTest
 - `YouTubeContentRegionTest.kt`: YouTubeContentRegionTest
 - `YouTubeContinueWatchingSelectionTest.kt`: YouTubeContinueWatchingSelectionTest
 - `YouTubeFeedKeyTest.kt`: YouTubeFeedKeyTest
@@ -1666,6 +1685,11 @@ shared helpers: `docs/HELPERS.md`.
 
 - `ItemWrapper.java`: ItemWrapper
 
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/community
+
+- `CommunityApi.kt`: CommunityApi, CommentPosted, ChannelPage
+- `YouTubeCommunity.kt`: ChannelAbout, ChannelTab, ChannelPost, YouTubeCommunity
+
 ## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/formatbuilders/mpdbuilder
 
 - `YouTubeMPDBuilder.java`: YouTubeMPDBuilder
@@ -1684,7 +1708,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/next/v2/gen
 
-- `WatchNextHelper.kt`: isSubscribed(), getChannelId(), getThumbnails(), getParams(), getNotificationPreference(), getSubscriberCount(), getShortSubscriberCount(), getSuggestedSections(), getVideoMetadata(), getNextVideoItem(), +60
+- `WatchNextHelper.kt`: isSubscribed(), getChannelId(), getThumbnails(), getParams(), getNotificationPreference(), getSubscriberCount(), getShortSubscriberCount(), getSuggestedSections(), getVideoMetadata(), getNextVideoItem(), +61
 
 ## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/next/v2/impl
 

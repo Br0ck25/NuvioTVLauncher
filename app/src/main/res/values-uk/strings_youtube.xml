@@ -292,4 +292,15 @@
     <string name="nutube_label_like">"Подобається"</string>
     <string name="nutube_label_subscribe">"Підписатися"</string>
     <string name="nutube_label_background_audio">Відтворювати звук у фоні</string>
+    <string name="nutube_more_replies">Більше відповідей</string>
+    <string name="nutube_hide_replies">Сховати відповіді</string>
+    <string name="nutube_comment_reply">Відповісти</string>
+    <string name="nutube_comment_replying">Відповідь для %1$s</string>
+    <string name="nutube_comment_write">Коментар…</string>
+    <string name="nutube_comment_send">Опублікувати</string>
+    <string name="nutube_comment_copy">Копіювати текст</string>
+    <string name="nutube_comment_posted">Коментар опубліковано.</string>
+    <string name="nutube_comment_post_failed">YouTube не підтвердив коментар. Спробуйте ще раз.</string>
+    <string name="nutube_tab_posts">Дописи</string>
+    <string name="nutube_channel_verified">Підтверджено</string>
 </resources>

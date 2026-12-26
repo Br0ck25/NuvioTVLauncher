@@ -2,6 +2,7 @@ package com.nuvio.tv.youtube
 
 import com.nuvio.tv.mobile.MobileNuTubeChannel
 import com.nuvio.tv.mobile.besideMenuPill
+import com.nuvio.tv.mobile.mobileTabSwipe
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.components.NUVIO_TAB_ROUND
 import androidx.compose.ui.platform.LocalConfiguration
@@ -297,7 +298,8 @@ fun YouTubeScreen(
 
     // Back goes up from a channel, playlist or search before it leaves the page.
     BackHandler(enabled = state.subTitle == null && !search.suggestionsOpen && !search.expanded && !sidebarExpanded) { openNuvioSidebar() }
-    com.nuvio.tv.mobile.MobileInnerPage(state.subTitle != null)
+    com.nuvio.tv.mobile.MobileInnerPage(state.subTitle != null, beside = upright)
+    val lineStart = if (com.nuvio.tv.mobile.LocalBackInTopLine.current) com.nuvio.tv.mobile.BACK_IN_LINE else CARD_EDGE - CHIP_FOCUS_GAP
     BackHandler(enabled = state.subTitle != null) {
         viewModel.back()
         // Back onto the card that opened the page (it's highlighted by the feed); otherwise put focus back on the tab
@@ -332,21 +334,23 @@ fun YouTubeScreen(
 
     // Fork: a channel's page opens at its top, wherever the row it was opened from was.
     LaunchedEffect(state.channel?.id) { if (state.channel != null) scrolledDown = false }
-    CompositionLocalProvider(LocalDensity provides contentDensity) {
+    val channelPicture = remember(state.channel?.id) { com.nuvio.tv.mobile.ChannelPictureScroll() }
+    CompositionLocalProvider(LocalDensity provides contentDensity, com.nuvio.tv.mobile.LocalChannelPictureScroll provides channelPicture) {
     Box(Modifier.fillMaxSize()) {
+    if (upright && !search.expanded && !search.shown) com.nuvio.tv.mobile.MobileChannelPicture(state, channelPicture) // Recent searches show there
     // Fork: a channel's picture, behind the whole top of its page (NuTubeChannelPage.kt).
     if (state.channel != null && !upright) NuTubeChannelBackdrop(state, shown = !scrolledDown, height = CHANNEL_BACKDROP_HEIGHT)
     Column(Modifier.fillMaxSize().stopHeldLeft().padding(start = pageStartInset, end = pageEndInset, top = if (upright) CHIP_FOCUS_GAP else HEADER_TOP)) {
         Column(Modifier.padding(bottom = HEADER_GAP).onFocusChanged { if (it.hasFocus) scrolledDown = false }) {
             // One line: Search, the tabs (only they scroll), then your YouTube profile on the far right.
             Row(
-                Modifier.fillMaxWidth().besideMenuPill(HEADER_TOP).height(HEADER_LINE).padding(horizontal = CARD_EDGE - CHIP_FOCUS_GAP),
+                Modifier.fillMaxWidth().besideMenuPill(HEADER_TOP).height(HEADER_LINE).padding(start = lineStart, end = CARD_EDGE - CHIP_FOCUS_GAP),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End)
             ) {
                 val searchBox = @Composable {
                     // Upright it opens over the whole line, with room for the microphone.
-                    val width = if (upright) LocalConfiguration.current.screenWidthDp.dp - CARD_EDGE * 2 - NUVIO_TAB_ROUND - 12.dp else SEARCH_WIDTH
+                    val width = if (upright) LocalConfiguration.current.screenWidthDp.dp - lineStart - CARD_EDGE - CHIP_FOCUS_GAP - NUVIO_TAB_ROUND - 12.dp else SEARCH_WIDTH
                     NuTubeSearchBox(search, suggestions, headerDownFocus, viewModel::suggest, viewModel::search, openWidth = width)
                 }
                 // Upright, as in the YouTube app: the tabs first, then Search and your profile, which make way for the search box.
@@ -459,7 +463,11 @@ fun YouTubeScreen(
             Text(it, color = com.nuvio.tv.ui.theme.NuvioTheme.colors.Error, modifier = Modifier.padding(start = CARD_EDGE, bottom = 8.dp))
         }
 
-        Content(
+        // Phone: a swipe sideways goes to the tab beside this one, also on a channel's page.
+        val channelTabs = state.channel?.allTabs.orEmpty()
+        val swipe = if (state.subTitle == null) Modifier.mobileTabSwipe(tabs.indexOf(state.tab), tabs.size) { collapseSearch(); viewModel.selectTab(tabs[it]) }
+            else Modifier.mobileTabSwipe(channelTabs.indexOf(state.channel?.tab), channelTabs.size) { viewModel.selectChannelTab(channelTabs[it]) }
+        Box(Modifier.fillMaxSize().then(swipe)) { Content(
             page = state,
             account = account,
             viewModel = viewModel,
@@ -497,7 +505,7 @@ fun YouTubeScreen(
                     }
                 }
             }
-        )
+        ) }
     }
     } // Box (channel backdrop)
     }

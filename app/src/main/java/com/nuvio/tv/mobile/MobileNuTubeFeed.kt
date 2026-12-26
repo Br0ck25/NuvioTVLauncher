@@ -1,5 +1,8 @@
 package com.nuvio.tv.mobile
 
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.gestures.BringIntoViewSpec
+import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,7 +20,9 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -58,6 +63,10 @@ import com.nuvio.tv.youtube.phoneFeed
 import com.nuvio.tv.youtube.refocusDone
 import com.nuvio.tv.youtube.rememberNuTubeCardWidth
 
+/** Scrolls only as far as it takes to see something hidden. */
+@OptIn(ExperimentalFoundationApi::class)
+private object OnlyIfHidden : BringIntoViewSpec
+
 /** This many entries from the end, the next videos are asked for. */
 private const val NEAR_END = 6
 
@@ -65,6 +74,7 @@ private const val NEAR_END = 6
  * nuTube's pages on an upright phone, each remembering how far down it was: Back from a channel, a playlist or a
  * search returns to the same place, and a page opened again starts at its top.
  */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun MobileNuTubePages(
     pages: SaveableStateHolder,
@@ -84,7 +94,10 @@ internal fun MobileNuTubePages(
         left.forEach(pages::removeState)
         open = (open - left.toSet() + key).distinct()
     }
-    pages.SaveableStateProvider(key) { MobileNuTubeFeed(page, queue, viewModel, onPlay, toTopTick, header) }
+    // The TV's way of bringing the highlighted button to a set height opened a channel's page a little way down.
+    CompositionLocalProvider(LocalBringIntoViewSpec provides OnlyIfHidden) {
+        pages.SaveableStateProvider(key) { MobileNuTubeFeed(page, queue, viewModel, onPlay, toTopTick, header) }
+    }
 }
 
 /**
@@ -109,6 +122,8 @@ private fun MobileNuTubeFeed(
     val across = if (LocalConfiguration.current.screenWidthDp >= TABLET_DP) 2 else 1
     val wide = across == 1 // Pictures reach both edges of a phone
 
+    val picture = LocalChannelPictureScroll.current
+    if (page.channel != null) SideEffect { picture?.grid = grid }
     // Nothing is highlighted here, so there is no card to give the highlight back to.
     val refocus by viewModel.refocusKey.collectAsState()
     LaunchedEffect(refocus) { if (refocus != null) viewModel.refocusDone() }
@@ -135,6 +150,10 @@ private fun MobileNuTubeFeed(
         horizontalArrangement = Arrangement.spacedBy(if (wide) 0.dp else NUTUBE_EDGE),
     ) {
         if (header != null) item("header", { GridItemSpan(maxLineSpan) }) { header() }
+        page.channel?.takeIf { it.homeRows != null }?.let { channel ->
+            if (page.isEmpty && channel.posts.isEmpty()) item("note", { GridItemSpan(maxLineSpan) }) { ChannelTabNote(page, viewModel) }
+            items(channel.posts, key = { "post ${it.id}" }, span = { GridItemSpan(maxLineSpan) }) { ChannelPostCard(it, channel) }
+        }
         if (queue != null) item("queue", { GridItemSpan(maxLineSpan) }) { QueueRow(queue, viewModel, onPlay) }
         items(
             feed.entries, key = { it.key },
@@ -154,7 +173,7 @@ private fun MobileNuTubeFeed(
                 is PhoneEntry.Heading -> NuvioSectionHeading(nuTubeTitleCase(entry.title), side.padding(top = NuvioTheme.spacing.md, bottom = NuvioTheme.spacing.md))
                 is PhoneEntry.Video ->
                     if (entry.small) SmallVideo(entry.item, side, { play(entry.item, entry.from) }, { menu(entry.item) })
-                    else LargeVideo(entry.item, viewModel, wide, { play(entry.item, entry.from) }, { menu(entry.item) })
+                    else LargeVideo(entry.item, viewModel, wide, page.channel != null, { play(entry.item, entry.from) }, { menu(entry.item) })
                 is PhoneEntry.Short -> ShortCard(
                     entry.item, Modifier.fillMaxWidth().padding(NuvioTheme.spacing.xs), { play(entry.item, entry.from) }, { menu(entry.item) }
                 )

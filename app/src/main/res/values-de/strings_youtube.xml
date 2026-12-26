@@ -292,4 +292,15 @@
     <string name="nutube_quality_auto">"Auto"</string>
     <string name="nutube_settings_in_use">"Aktiv"</string>
     <string name="nutube_label_background_audio">Ton im Hintergrund abspielen</string>
+    <string name="nutube_more_replies">Weitere Antworten</string>
+    <string name="nutube_hide_replies">Antworten ausblenden</string>
+    <string name="nutube_comment_reply">Antworten</string>
+    <string name="nutube_comment_replying">Antwort an %1$s</string>
+    <string name="nutube_comment_write">Kommentieren…</string>
+    <string name="nutube_comment_send">Posten</string>
+    <string name="nutube_comment_copy">Text kopieren</string>
+    <string name="nutube_comment_posted">Kommentar gepostet.</string>
+    <string name="nutube_comment_post_failed">YouTube hat deinen Kommentar nicht bestätigt. Versuche es noch einmal.</string>
+    <string name="nutube_tab_posts">Beiträge</string>
+    <string name="nutube_channel_verified">Verifiziert</string>
 </resources>

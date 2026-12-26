@@ -292,4 +292,15 @@
     <string name="nutube_needs_account">"يتطلب حسابًا مسجّل الدخول"</string>
     <string name="nutube_settings_in_use">"قيد الاستخدام"</string>
     <string name="nutube_label_background_audio">تشغيل الصوت في الخلفية</string>
+    <string name="nutube_more_replies">ردود أخرى</string>
+    <string name="nutube_hide_replies">إخفاء الردود</string>
+    <string name="nutube_comment_reply">رد</string>
+    <string name="nutube_comment_replying">الرد على %1$s</string>
+    <string name="nutube_comment_write">تعليق…</string>
+    <string name="nutube_comment_send">نشر</string>
+    <string name="nutube_comment_copy">نسخ النص</string>
+    <string name="nutube_comment_posted">تم نشر التعليق.</string>
+    <string name="nutube_comment_post_failed">لم يؤكد YouTube تعليقك. حاول مرة أخرى.</string>
+    <string name="nutube_tab_posts">المنشورات</string>
+    <string name="nutube_channel_verified">تم التحقق منها</string>
 </resources>

@@ -292,4 +292,15 @@
     <string name="nutube_needs_account">"Necesita una cuenta con sesión iniciada"</string>
     <string name="nutube_settings_in_use">"En uso"</string>
     <string name="nutube_label_background_audio">Reproducir audio en segundo plano</string>
+    <string name="nutube_more_replies">Más respuestas</string>
+    <string name="nutube_hide_replies">Ocultar respuestas</string>
+    <string name="nutube_comment_reply">Responder</string>
+    <string name="nutube_comment_replying">Respondiendo a %1$s</string>
+    <string name="nutube_comment_write">Comentar…</string>
+    <string name="nutube_comment_send">Publicar</string>
+    <string name="nutube_comment_copy">Copiar texto</string>
+    <string name="nutube_comment_posted">Comentario publicado.</string>
+    <string name="nutube_comment_post_failed">YouTube no ha confirmado tu comentario. Inténtalo de nuevo.</string>
+    <string name="nutube_tab_posts">Publicaciones</string>
+    <string name="nutube_channel_verified">Verificado</string>
 </resources>

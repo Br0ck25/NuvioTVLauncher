@@ -86,7 +86,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 307 in 182 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 308 in 183 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -282,6 +282,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `SetupComputerSteps.kt`
   - `SetupHelpDialog.kt`
 - `youtube/`
+  - `NuTubeCommentsSheet.kt`
   - `NuTubeQueue.kt`
   - `NuTubeSheet.kt`
   - `NuTubeStillWatching.kt`
@@ -305,7 +306,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 197 in 52 files.
+`NuvioMenuRow`. 199 in 53 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
@@ -370,6 +371,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `ui/screens/setup/`
   - `HomeProblemDialog.kt` ×4
 - `youtube/`
+  - `NuTubeCommentsSheet.kt` ×2
   - `NuTubeQueue.kt` ×3
   - `NuTubeSheet.kt`
   - `NuTubeWatchSettingRows.kt`
@@ -504,7 +506,7 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
 
 ## Cards
 
-A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 110 in 58 files.
+A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 115 in 60 files.
 
 - `launcher/`
   - `LauncherMenuNames.kt`
@@ -541,6 +543,7 @@ A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 1
   - `LiveTvOverlayMode.kt`
 - `mobile/`
   - `MobileNuTubeCards.kt` ×3
+  - `MobileNuTubeChannel.kt` ×2
   - `MobileSettingsList.kt` ×2
 - `ui/components/`
   - `ContinueWatchingSection.kt`
@@ -578,6 +581,7 @@ A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 1
 - `youtube/`
   - `NuTubeChannelPage.kt`
   - `NuTubeComments.kt`
+  - `NuTubeCommentsSheet.kt` ×3
   - `NuTubeSubscriptions.kt`
   - `NuTubeUprightPage.kt` ×2
   - `YouTubePlayerPanel.kt`

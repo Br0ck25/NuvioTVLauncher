@@ -292,4 +292,15 @@
     <string name="nutube_label_like">"Μου αρέσει"</string>
     <string name="nutube_label_subscribe">"Εγγραφή"</string>
     <string name="nutube_label_background_audio">Αναπαραγωγή ήχου στο παρασκήνιο</string>
+    <string name="nutube_more_replies">Περισσότερες απαντήσεις</string>
+    <string name="nutube_hide_replies">Απόκρυψη απαντήσεων</string>
+    <string name="nutube_comment_reply">Απάντηση</string>
+    <string name="nutube_comment_replying">Απάντηση σε %1$s</string>
+    <string name="nutube_comment_write">Σχόλιο…</string>
+    <string name="nutube_comment_send">Δημοσίευση</string>
+    <string name="nutube_comment_copy">Αντιγραφή κειμένου</string>
+    <string name="nutube_comment_posted">Το σχόλιο δημοσιεύτηκε.</string>
+    <string name="nutube_comment_post_failed">Το YouTube δεν επιβεβαίωσε το σχόλιό σας. Δοκιμάστε ξανά.</string>
+    <string name="nutube_tab_posts">Αναρτήσεις</string>
+    <string name="nutube_channel_verified">Επαληθευμένο</string>
 </resources>

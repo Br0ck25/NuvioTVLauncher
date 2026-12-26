@@ -43,22 +43,25 @@ fun Modifier.nuTubeBackdrop(): Modifier = drawBehind { if (NuTubeShrink.amount =
 /**
  * Phone, as in the YouTube app. On an upright nuTube video: drag up for full screen, or down to send it to the small
  * window at the bottom right ([onSmall], only when [canShrink]); it follows the finger there and springs back if it's
- * let go too soon. On a full-screen one: drag down to leave full screen. Works with the finger resting on the video
+ * let go too soon ([onReady] as such a drag starts). On a full-screen one: drag down to leave full screen. Works with the finger resting on the video
  * first ([onDrag] ends what the resting did). Goes after the player's tap handling, so a drag is seen before a hold.
  */
 @Composable
-fun Modifier.nuTubeFullScreenDrag(enabled: Boolean, upright: Boolean, canShrink: () -> Boolean, onDrag: () -> Unit, onSmall: () -> Unit): Modifier {
+fun Modifier.nuTubeFullScreenDrag(enabled: Boolean, upright: Boolean, canShrink: () -> Boolean, onDrag: () -> Unit, onReady: () -> Unit = {}, onSmall: () -> Unit): Modifier {
     DisposableEffect(Unit) { onDispose { NuTubeShrink.amount = 0f } }
     if (!enabled) return this
     val uprightNow = rememberUpdatedState(upright)
     val shrinks by rememberUpdatedState(canShrink)
     val dragged by rememberUpdatedState(onDrag)
     val small by rememberUpdatedState(onSmall)
+    val readying by rememberUpdatedState(onReady)
     val scope = rememberCoroutineScope()
     val shift = remember { Animatable(0f) } // 0 at rest, 1 when letting go switches
     val density = LocalDensity.current
-    val fraction = mobilePipFraction(PipWindow.size.fraction)
     val edge = with(density) { NuvioTheme.spacing.xl.toPx() }
+    // The window's width is a share of the page inside its margins: the video ends exactly as wide.
+    val wide = LocalWindowInfo.current.containerSize.width.toFloat().coerceAtLeast(1f)
+    val fraction = mobilePipFraction(PipWindow.size.fraction) * (wide - 2 * edge) / wide
     val bar = with(density) { (LocalMobileBarRoom.current?.height ?: 0.dp).toPx() }
     // The page under the status bar, down to where the window's room ends.
     val page = LocalWindowInfo.current.containerSize.height - WindowInsets.statusBars.getTop(density) -
@@ -91,6 +94,7 @@ fun Modifier.nuTubeFullScreenDrag(enabled: Boolean, upright: Boolean, canShrink:
                     settling?.cancel()
                     fromEdge = !uprightNow.value && (at.y < screenEdge || at.y > size.height - screenEdge)
                     mayShrink = uprightNow.value && shrinks()
+                    if (mayShrink) readying()
                     dragged()
                 },
                 onDragEnd = {

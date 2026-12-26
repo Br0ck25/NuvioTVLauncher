@@ -30,7 +30,7 @@ anything a finger does. On a TV every hook below does nothing. All mobile code l
 | `MobileHeroSwipe.kt` | `mobileHeroSwipe`: a swipe turns Home's hero (sideways); `rememberTouchHome`: Home's hero and rows scroll as one page |
 | `MobileRowStart.kt` | `MobileRowShowsNewFirst`: Continue Watching goes to its start when a new card is first |
 | `MobileBarRoom.kt` | The room pages keep for the bottom bar (`LocalMobileBarRoom`) and the clock |
-| `MobileBackRow.kt` | The Back button above every page opened from another one, and above a page inside a page (`MobileInnerPage()`, one line in it); beside the menu's pill where that shows. Upright, Discover has none (`routesWithoutBackRow`) |
+| `MobileBackRow.kt` | The Back button above every page opened from another one, and above a page inside a page (`MobileInnerPage()`, one line in it); beside the menu's pill where that shows, and in nuTube's own top line (`beside = true`), where the video and Shorts have it too. Upright, Discover has none (`routesWithoutBackRow`) |
 | `MobileTopLine.kt` | The top of every page upright: tabs that slide, the page's buttons fixed at the end, no page name |
 | `MobileStatusBarRoom.kt` | `behindStatusBar()` and `pageBackground()`: a page's picture and colours reach up behind the clock |
 | `MobileDetailPicture.kt` | The title page's picture upright, across the top and framed on its subject, and its shading, also while it loads (`mobileDetailPictureHeight`) |
@@ -82,7 +82,7 @@ One app, three layouts. Only `MobileMode.kt` decides which, so no screen works i
 | `ui/screens/profile/ProfileSelectionScreen.kt`, `ProfileSelectionGrid.kt`, `ProfileSelectionEditor.kt`, `ProfileSelectionPin.kt` | `mobileTitleLineHeight` on the "Who's watching?" title so it does not overlap when it wraps; `MobileWrapRow` in place of the tiles' `Row` so all profiles and the + tile show (two per line) |
 | `ui/screens/account/AccountSettingsContent.kt` | `mobileDp` narrows the name columns of the sync overview so the stat labels fit; labels never wrap |
 | `ui/screens/home/ModernHomeContent.kt` (hero) | Upright: `PhoneHero` in place of the TV's hero, and the rows pushed down under it |
-| `ui/screens/CatalogSeeAllScreen.kt`, `home/HomeScreen.kt`, `ModernHomeRows.kt`, `HomeViewModelPresentationPipeline.kt`, `collection/FolderDetailViewModel.kt` | phone: ">" after a row title opens the See-all grid (3 across, back arrow, no highlight); posters always vertical; touched card does not expand |
+| `ui/screens/CatalogSeeAllScreen.kt`, `home/HomeScreen.kt`, `ModernHomeRows.kt`, `HomeViewModelPresentationPipeline.kt`, `collection/FolderDetailViewModel.kt` | phone: ">" after a row title opens the See-all grid (3 across, 2 with Landscape Poster Mode, back arrow, no highlight); touched card does not expand |
 | `ui/screens/collection/CollectionEditorControls.kt` (`NuvioTextField`) | a finger tap starts typing (Settings search and other TV text fields) |
 | `ui/screens/detail/HeroSection.kt` | `mobileTap` on the Play button and the action icon buttons (library, notify, watched, trailer, shuffle); `RatingActionButton.kt` the same for the rate button |
 | `ui/screens/player/` (`AudioSelectionOverlay`, `SubtitleSelectionOverlay` (+ `SubtitleSelection*`), `SubtitleStyle*`, `SubtitleTimingDialog`, `VideoZoomDialog`, `ChaptersSidePanel`, `EpisodesSidePanel`, `StreamComponents`, `StreamInfoOverlay`, `PostPlayRecommendationOverlay`, `VodDownloadDialog`) | `mobileTap` on their cards and buttons; the audio and subtitle panels get narrower rails (`mobileDp`) and scroll sideways (`mobileScrollX`) |
@@ -92,10 +92,9 @@ One app, three layouts. Only `MobileMode.kt` decides which, so no screen works i
 | `ui/screens/settings/ThemeSettingsScreen.kt`, `SectionScalingSettingsCard.kt` | Settings Style cards and Section scaling controls/preview stack vertically in mobile |
 | `ui/screens/account/InputField.kt` | focus sets editing so the cursor shows after a finger tap |
 | `ui/screens/addon/AddonManagerEntryCards.kt` (`ManageFromPhoneCard`), `ui/screens/plugin/PluginCards.kt` (`ManageFromPhoneCard`) | "Manage from phone" QR card renders nothing in mobile |
-| `MainActivity.kt` (third hook) | `LocalLandscapePosterMode` is forced off on the phone, so posters are always vertical |
 | `MainActivity.kt` (second hook) | passes the active profile to `MobileScaffold` for the bar avatar |
 | `ui/screens/settings/SettingsDesignSystem.kt` (`SettingsWorkspaceSurface`) | no rounded frame on the phone; `SettingsScreen` outer padding is zero there |
-| `ui/screens/CatalogSeeAllScreen.kt`, `home/HomeScreen.kt`, `ModernHomeRows.kt`, `HomeViewModelPresentationPipeline.kt`, `collection/FolderDetailViewModel.kt` | phone: ">" after a row title opens the See-all grid (3 across, back arrow, no highlight); posters always vertical; touched card does not expand |
+| `ui/screens/CatalogSeeAllScreen.kt`, `home/HomeScreen.kt`, `ModernHomeRows.kt`, `HomeViewModelPresentationPipeline.kt`, `collection/FolderDetailViewModel.kt` | phone: ">" after a row title opens the See-all grid (3 across, 2 with Landscape Poster Mode, back arrow, no highlight); touched card does not expand |
 | `ui/screens/collection/CollectionEditorControls.kt` (`NuvioTextField`) | a finger tap starts typing (Settings search and other TV text fields) |
 | `ui/screens/detail/HeroSection.kt`, `MetaDetailsScreen.kt` | phone detail page: tall picture, centred logo, then `MobileDetailHero`; back arrow (`MobileBackArrow`) |
 | `livetv/calendar/CalendarScreen.kt` (+ `MuiCalendar`), `livetv/sports/SportsHub.kt`, `livetv/sports/SportsGamePage.kt`, `livetv/sports/SportsMyTeams.kt`, `livetv/ui/LiveTvGuideScreen.kt`, `livetv/ui/LiveTvGuideGrid.kt` | the TV side margins (`start = 56..64.dp` etc.) use `mobileDp` (12dp on the phone) |

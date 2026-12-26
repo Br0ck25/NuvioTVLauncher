@@ -292,4 +292,15 @@
     <string name="nutube_press_ok">"Tryk OK"</string>
     <string name="nutube_settings_video_format">"Codec"</string>
     <string name="nutube_label_background_audio">Afspil lyd i baggrunden</string>
+    <string name="nutube_more_replies">Flere svar</string>
+    <string name="nutube_hide_replies">Skjul svar</string>
+    <string name="nutube_comment_reply">Svar</string>
+    <string name="nutube_comment_replying">Svarer %1$s</string>
+    <string name="nutube_comment_write">Kommentar…</string>
+    <string name="nutube_comment_send">Slå op</string>
+    <string name="nutube_comment_copy">Kopiér tekst</string>
+    <string name="nutube_comment_posted">Kommentaren er slået op.</string>
+    <string name="nutube_comment_post_failed">YouTube bekræftede ikke din kommentar. Prøv igen.</string>
+    <string name="nutube_tab_posts">Opslag</string>
+    <string name="nutube_channel_verified">Verificeret</string>
 </resources>

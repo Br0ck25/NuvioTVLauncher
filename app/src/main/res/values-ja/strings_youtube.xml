@@ -292,4 +292,15 @@
     <string name="nutube_label_like">"高評価"</string>
     <string name="nutube_label_subscribe">"登録"</string>
     <string name="nutube_label_background_audio">バックグラウンドで音声を再生</string>
+    <string name="nutube_more_replies">返信をさらに表示</string>
+    <string name="nutube_hide_replies">返信を隠す</string>
+    <string name="nutube_comment_reply">返信</string>
+    <string name="nutube_comment_replying">%1$s に返信中</string>
+    <string name="nutube_comment_write">コメント…</string>
+    <string name="nutube_comment_send">投稿</string>
+    <string name="nutube_comment_copy">テキストをコピー</string>
+    <string name="nutube_comment_posted">コメントを投稿しました。</string>
+    <string name="nutube_comment_post_failed">YouTubeでコメントを確認できませんでした。もう一度お試しください。</string>
+    <string name="nutube_tab_posts">投稿</string>
+    <string name="nutube_channel_verified">確認済み</string>
 </resources>

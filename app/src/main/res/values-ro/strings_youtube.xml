@@ -292,4 +292,15 @@
     <string name="nutube_label_like">"Apreciază"</string>
     <string name="nutube_label_subscribe">"Abonează-te"</string>
     <string name="nutube_label_background_audio">Redă audio în fundal</string>
+    <string name="nutube_more_replies">Mai multe răspunsuri</string>
+    <string name="nutube_hide_replies">Ascunde răspunsurile</string>
+    <string name="nutube_comment_reply">Răspunde</string>
+    <string name="nutube_comment_replying">Răspuns pentru %1$s</string>
+    <string name="nutube_comment_write">Comentariu…</string>
+    <string name="nutube_comment_send">Postează</string>
+    <string name="nutube_comment_copy">Copiază textul</string>
+    <string name="nutube_comment_posted">Comentariul a fost postat.</string>
+    <string name="nutube_comment_post_failed">YouTube nu a confirmat comentariul. Încearcă din nou.</string>
+    <string name="nutube_tab_posts">Postări</string>
+    <string name="nutube_channel_verified">Verificat</string>
 </resources>

@@ -292,4 +292,15 @@
     <string name="nutube_settings_skip_marked_segments">"Пропуск фрагментов"</string>
     <string name="nutube_settings_in_use">"Используется"</string>
     <string name="nutube_label_background_audio">Играть звук в фоне</string>
+    <string name="nutube_more_replies">Ещё ответы</string>
+    <string name="nutube_hide_replies">Скрыть ответы</string>
+    <string name="nutube_comment_reply">Ответить</string>
+    <string name="nutube_comment_replying">Ответ для %1$s</string>
+    <string name="nutube_comment_write">Комментарий…</string>
+    <string name="nutube_comment_send">Отправить</string>
+    <string name="nutube_comment_copy">Скопировать текст</string>
+    <string name="nutube_comment_posted">Комментарий опубликован.</string>
+    <string name="nutube_comment_post_failed">YouTube не подтвердил комментарий. Попробуйте ещё раз.</string>
+    <string name="nutube_tab_posts">Записи</string>
+    <string name="nutube_channel_verified">Подтверждено</string>
 </resources>

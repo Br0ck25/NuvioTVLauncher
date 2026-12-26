@@ -292,4 +292,15 @@
     <string name="nutube_tab_gaming">"Igre"</string>
     <string name="nutube_settings_sign_in">"Prijava"</string>
     <string name="nutube_label_background_audio">Reproduciraj zvuk u pozadini</string>
+    <string name="nutube_more_replies">Još odgovora</string>
+    <string name="nutube_hide_replies">Sakrij odgovore</string>
+    <string name="nutube_comment_reply">Odgovori</string>
+    <string name="nutube_comment_replying">Odgovor za %1$s</string>
+    <string name="nutube_comment_write">Komentar…</string>
+    <string name="nutube_comment_send">Objavi</string>
+    <string name="nutube_comment_copy">Kopiraj tekst</string>
+    <string name="nutube_comment_posted">Komentar je objavljen.</string>
+    <string name="nutube_comment_post_failed">YouTube nije potvrdio komentar. Pokušajte ponovno.</string>
+    <string name="nutube_tab_posts">Objave</string>
+    <string name="nutube_channel_verified">Potvrđeno</string>
 </resources>

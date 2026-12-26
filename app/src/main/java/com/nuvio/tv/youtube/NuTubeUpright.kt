@@ -5,14 +5,22 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalConfiguration
@@ -20,8 +28,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
+import com.nuvio.tv.mobile.MobilePlayerButton
+import com.nuvio.tv.ui.screens.player.PlayerEvent
+import com.nuvio.tv.ui.screens.player.PlayerUiState
 import com.nuvio.tv.ui.screens.settings.SettingsToggleRow
 import com.nuvio.tv.ui.theme.NuvioTheme
+import kotlinx.coroutines.delay
 
 /**
  * Phone only: nuTube videos play upright, as in the YouTube app: the video at the top, its title and channel under
@@ -92,13 +104,35 @@ fun NuTubeUprightFrame(enabled: Boolean, upright: Boolean, details: @Composable 
     }
     Column(
         Modifier.fillMaxSize()
-            .then(if (upright) Modifier.background(NuvioTheme.colors.Background) else Modifier)
+            .then(if (upright) Modifier.background(NuvioTheme.colors.Background).nuTubePageUnder() else Modifier)
             // Under the status bar: behind it, the clock was on the video and Back on the buttons.
             .then(if (upright) Modifier.statusBarsPadding() else Modifier)
     ) {
         androidx.compose.runtime.CompositionLocalProvider(LocalNuTubeUpright provides upright) { content() }
         // Fades away as the video is pulled down to the small window.
         if (upright) Box(Modifier.graphicsLayer { alpha = (1f - NuTubeShrink.amount * 1.5f).coerceAtLeast(0f) }) { details() }
+    }
+}
+
+/**
+ * Play and pause on an upright video while its comments or a playlist are open under it, when the player's own buttons
+ * are away. A tap on the video shows it; it goes by itself.
+ */
+@Composable
+fun NuTubePanelPlayButton(state: PlayerUiState, onEvent: (PlayerEvent) -> Unit, modifier: Modifier) {
+    val visible = state.showYouTubePanel && state.showControls && !state.showLoadingOverlay && state.error == null
+    val playing = state.isPlaying
+    val hide by rememberUpdatedState { onEvent(PlayerEvent.OnToggleControls) }
+    LaunchedEffect(visible, playing) {
+        if (!visible || !playing) return@LaunchedEffect
+        delay(3_000L)
+        hide()
+    }
+    if (visible) Box(modifier.fillMaxWidth().aspectRatio(16f / 9f), Alignment.Center) {
+        MobilePlayerButton(
+            if (playing) Icons.Default.Pause else Icons.Default.PlayArrow, stringResource(if (playing) R.string.cd_pause else R.string.cd_play),
+            { onEvent(PlayerEvent.OnPlayPause) }, Modifier, size = 64.dp
+        )
     }
 }
 

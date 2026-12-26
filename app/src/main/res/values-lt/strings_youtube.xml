@@ -292,4 +292,15 @@
     <string name="nutube_label_like">"Patinka"</string>
     <string name="nutube_label_subscribe">"Prenumeruoti"</string>
     <string name="nutube_label_background_audio">Leisti garsą fone</string>
+    <string name="nutube_more_replies">Daugiau atsakymų</string>
+    <string name="nutube_hide_replies">Slėpti atsakymus</string>
+    <string name="nutube_comment_reply">Atsakyti</string>
+    <string name="nutube_comment_replying">Atsakoma: %1$s</string>
+    <string name="nutube_comment_write">Komentaras…</string>
+    <string name="nutube_comment_send">Skelbti</string>
+    <string name="nutube_comment_copy">Kopijuoti tekstą</string>
+    <string name="nutube_comment_posted">Komentaras paskelbtas.</string>
+    <string name="nutube_comment_post_failed">„YouTube“ nepatvirtino komentaro. Bandykite dar kartą.</string>
+    <string name="nutube_tab_posts">Įrašai</string>
+    <string name="nutube_channel_verified">Patvirtinta</string>
 </resources>

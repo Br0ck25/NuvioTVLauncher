@@ -292,4 +292,15 @@
     <string name="nutube_press_ok">"OK அழுத்தவும்"</string>
     <string name="nutube_quality_auto">"தானியங்கி"</string>
     <string name="nutube_label_background_audio">பின்னணியில் ஆடியோவை இயக்கு</string>
+    <string name="nutube_more_replies">மேலும் பதில்கள்</string>
+    <string name="nutube_hide_replies">பதில்களை மறை</string>
+    <string name="nutube_comment_reply">பதிலளி</string>
+    <string name="nutube_comment_replying">%1$s க்கு பதில்</string>
+    <string name="nutube_comment_write">கருத்து…</string>
+    <string name="nutube_comment_send">இடுகையிடு</string>
+    <string name="nutube_comment_copy">உரையை நகலெடு</string>
+    <string name="nutube_comment_posted">கருத்து இடப்பட்டது.</string>
+    <string name="nutube_comment_post_failed">YouTube உங்கள் கருத்தை உறுதிப்படுத்தவில்லை. மீண்டும் முயலவும்.</string>
+    <string name="nutube_tab_posts">இடுகைகள்</string>
+    <string name="nutube_channel_verified">சரிபார்க்கப்பட்டது</string>
 </resources>

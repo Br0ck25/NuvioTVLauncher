@@ -19,7 +19,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -65,6 +66,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.fromHtml
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
@@ -84,13 +86,17 @@ import com.nuvio.tv.livetv.ui.spokenTap
 import com.nuvio.tv.mobile.keyHintsShown
 import com.nuvio.tv.mobile.mobilePipDrag
 import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.music.InAppMusic
 import com.nuvio.tv.ui.screens.settings.SettingsActionRow
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.youtube.NuTubeWindowPicture
 import com.nuvio.tv.youtube.NuTubeBackground
+import com.nuvio.tv.youtube.NuTubeHandoff
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
+import androidx.compose.ui.util.lerp
+import androidx.compose.runtime.derivedStateOf
 
 /**
  * The picture-in-picture window, drawn once over Nuvio's pages (NuvioNavHost): a nuTube video or a Live TV channel
@@ -105,7 +111,10 @@ fun BoxScope.PipWindowHost() {
     val route by NuTubeBackground.route.collectAsState()
     // Out of the way over a player: the video opening full screen again, say.
     val overPlayer = route?.startsWith("player") == true
-    val videoId = carried?.takeIf { NuTubeBackground.inWindow && live == null && !overPlayer }
+    // On a phone the window is there before the player has gone, and until it plays again (NuTubeHandoff).
+    val arriving = NuTubeHandoff.shrinking
+    val growing = NuTubeHandoff.growing != null && rememberIsMobileView()
+    val videoId = arriving ?: carried?.takeIf { NuTubeBackground.inWindow && live == null && (!overPlayer || growing) }
     val camera = rememberCameraPlayer(filmPlaying = overPlayer)
     val closeOther = {
         if (live != null) live.close() else if (videoId != null) {
@@ -133,7 +142,7 @@ fun BoxScope.PipWindowHost() {
             PipControl.PLAY_PAUSE -> if (camera != null) { if (playing) camera.pause() else camera.start() } else if (live != null) live.togglePause() else InAppMusic.toggle()
             PipControl.EXPAND -> {
                 PipWindow.leave()
-                if (camera != null) CameraView.toFullScreen() else if (videoId != null) NuTubeBackground.requestReopen(videoId) else CalendarNav.openLiveTv()
+                if (camera != null) CameraView.toFullScreen() else if (videoId != null) { NuTubeHandoff.grow(context, videoId); NuTubeBackground.requestReopen(videoId) } else CalendarNav.openLiveTv()
             }
             PipControl.CLOSE -> if (camera != null) CameraView.close() else closeOther()
             PipControl.MOVE -> Unit
@@ -152,7 +161,7 @@ fun BoxScope.PipWindowHost() {
     if (PipWindow.focused) BackHandler { if (!keyHintsShown) PipWindow.leave() } // A swipe back isn't a key
     LaunchedEffect(PipWindow.spot) { PipWindow.saveSpot(context) }
 
-    PipFrame(playing, com.nuvio.tv.classicSidebarRoom()) {
+    PipFrame(playing, com.nuvio.tv.classicSidebarRoom(), grown = growing && videoId != null) {
         if (camera != null) {
             CameraPicture(camera)
         } else if (live != null) {
@@ -166,10 +175,11 @@ fun BoxScope.PipWindowHost() {
 
 /**
  * The window itself, at its spot: [picture] with the ring, buttons and arrows over it. It keeps clear of [startRoom],
- * the classic side menu, which is drawn over the page.
+ * the classic side menu, which is drawn over the page. [grown]: it goes to an upright video's place at the top instead,
+ * the screen's full width, and lets touches through.
  */
 @Composable
-internal fun BoxScope.PipFrame(playing: Boolean, startRoom: Dp = 0.dp, picture: @Composable () -> Unit) {
+internal fun BoxScope.PipFrame(playing: Boolean, startRoom: Dp = 0.dp, grown: Boolean = false, picture: @Composable () -> Unit) {
     val focused = PipWindow.focused
     val moving = PipWindow.moving
     // The page dims while the window has the highlight, so it's clear where the remote is.
@@ -182,7 +192,14 @@ internal fun BoxScope.PipFrame(playing: Boolean, startRoom: Dp = 0.dp, picture: 
     val across = animateFloatAsState(PipWindow.spot.column / 2f, slide)
     val down = animateFloatAsState(PipWindow.spot.row / 2f, slide)
     val ring by animateColorAsState(if (focused) NuvioTheme.colors.FocusRing else NuvioTheme.colors.Border)
-    val shape = RoundedCornerShape(NuvioTheme.radii.lg)
+    val growth = animateFloatAsState(if (grown) 1f else 0f, tween(GROW_MS))
+    val inUpright by remember { derivedStateOf { growth.value > 0f } }
+    val shape = if (inUpright) RoundedCornerShape(NuvioTheme.radii.lg * (1f - growth.value)) else RoundedCornerShape(NuvioTheme.radii.lg)
+    val share = com.nuvio.tv.mobile.mobilePipFraction(PipWindow.size.fraction)
+    val margin = NuvioTheme.spacing.xl
+    val barRoom = com.nuvio.tv.mobile.LocalMobileBarRoom.current?.height ?: 0.dp
+    val statusBar = WindowInsets.statusBars
+    val below = remember { intArrayOf(0) } // From its place down to the lowest one
     // How to get to the window, for its first seconds, or until it's been done.
     var hint by remember { mutableStateOf(keyHintsShown) }
     LaunchedEffect(focused) {
@@ -190,26 +207,30 @@ internal fun BoxScope.PipFrame(playing: Boolean, startRoom: Dp = 0.dp, picture: 
         hint = false
     }
     val windowName = stringResource(R.string.camera_picture_in_picture)
-    Box(Modifier.matchParentSize().padding(start = startRoom, bottom = com.nuvio.tv.mobile.LocalMobileBarRoom.current?.height ?: 0.dp).padding(NuvioTheme.spacing.xl)) {
+    Box(Modifier.matchParentSize().padding(start = startRoom, bottom = barRoom).padding(margin)) {
         Box(
             Modifier
                 // Read while placing only: a slide moves the picture without drawing anything again.
                 .layout { measurable, constraints ->
-                    val window = measurable.measure(constraints.copy(minWidth = 0, minHeight = 0))
+                    val g = growth.value
+                    val top = statusBar.getTop(this) - margin.toPx()
+                    val start = (startRoom + margin).roundToPx()
+                    val width = lerp(constraints.maxWidth * share, (constraints.maxWidth + start + margin.roundToPx()).toFloat(), g)
+                    val window = measurable.measure(Constraints.fixed(width.roundToInt(), (width * 9f / 16f).roundToInt()))
                     layout(constraints.maxWidth, constraints.maxHeight) {
+                        val room = constraints.maxHeight - window.height
+                        below[0] = (room * (1f - down.value)).roundToInt()
                         window.place(
-                            ((constraints.maxWidth - window.width) * across.value).roundToInt(),
-                            ((constraints.maxHeight - window.height) * down.value).roundToInt()
+                            lerp((constraints.maxWidth - window.width) * across.value, -start.toFloat(), g).roundToInt(),
+                            lerp(room * down.value, top, g).roundToInt()
                         )
                     }
                 }
-                .fillMaxWidth(com.nuvio.tv.mobile.mobilePipFraction(PipWindow.size.fraction))
-                .aspectRatio(16f / 9f)
-                .mobilePipDrag(PipWindow.spot.column, PipWindow.spot.row, close = { PipWindow.press(PipControl.CLOSE) }, move = PipWindow::move)
+                .mobilePipDrag(PipWindow.spot.column, PipWindow.spot.row, below = { below[0] }, enabled = !grown, close = { PipWindow.press(PipControl.CLOSE) }, move = PipWindow::move)
                 .clip(shape)
                 .background(NuvioTheme.colors.Background)
-                .mobileTap(onClick = { if (PipWindow.focused) PipWindow.leave() else PipWindow.focus() })
-                .then(if (focused || !com.nuvio.tv.mobile.rememberIsPhoneDevice()) Modifier else Modifier.semantics { contentDescription = windowName }.spokenTap(Role.Button) { PipWindow.focus() })
+                .then(if (grown) Modifier else Modifier.mobileTap(onClick = { if (PipWindow.focused) PipWindow.leave() else PipWindow.focus() }))
+                .then(if (grown || focused || !com.nuvio.tv.mobile.rememberIsPhoneDevice()) Modifier else Modifier.semantics { contentDescription = windowName }.spokenTap(Role.Button) { PipWindow.focus() })
         ) {
             picture()
             AnimatedVisibility(hint && !focused, Modifier.align(Alignment.BottomCenter), enter = fadeIn(), exit = fadeOut(tween(if (focused) HINT_CUT_MS else HINT_FADE_MS, easing = LinearEasing))) {
@@ -237,7 +258,7 @@ internal fun BoxScope.PipFrame(playing: Boolean, startRoom: Dp = 0.dp, picture: 
                 PipArrows()
             }
             // Over the picture, so its corners can't cover the outline.
-            Box(
+            if (!grown) Box(
                 Modifier
                     .matchParentSize()
                     .border(if (focused) RING_WIDTH else NuvioTheme.spacing.hairline, ring, shape)
@@ -249,6 +270,9 @@ internal fun BoxScope.PipFrame(playing: Boolean, startRoom: Dp = 0.dp, picture: 
 /** Between Compose's "medium low" and "medium": about a quarter of a second. */
 private const val SLIDE_STIFFNESS = 600f
 private val RING_WIDTH = 3.dp
+
+/** From the window to the upright video's place. */
+private const val GROW_MS = 260
 
 /** How long the window says how to get to it. */
 private const val HINT_MS = 10_000L

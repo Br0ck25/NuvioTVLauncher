@@ -31,6 +31,17 @@ fun LauncherNavEffects(navController: NavHostController) {
 
     // Which screen is showing (NuTubeBackground checks whether another video took the player's place), and whether
     // Nuvio's own player is up, full screen Live TV included (the Now playing card makes way for it).
+    // Told as the page changes, not a frame later: the old page is still what the screen shows.
+    DisposableEffect(navController) {
+        var before: String? = null
+        val listener = androidx.navigation.NavController.OnDestinationChangedListener { _, destination, arguments ->
+            val nuTube = arguments?.getString("contentId")?.startsWith(YouTubeProgress.ID_PREFIX) == true
+            com.nuvio.tv.youtube.NuTubeHandoff.onRoute(context, before, destination.route, nuTube)
+            before = destination.route
+        }
+        navController.addOnDestinationChangedListener(listener)
+        onDispose { navController.removeOnDestinationChangedListener(listener) }
+    }
     LaunchedEffect(navController) {
         kotlinx.coroutines.flow.combine(
             navController.currentBackStackEntryFlow,
@@ -90,6 +101,12 @@ fun LauncherNavEffects(navController: NavHostController) {
     }
     LaunchedEffect(navController) {
         NuTubeBackground.reopenRequests.collect { req ->
+            // A phone's window has grown to the video's place: its player opens under it at once, over the same page.
+            if (com.nuvio.tv.youtube.NuTubeHandoff.growing == req.videoId) {
+                val song = InAppMusic.state.value.song?.takeIf { it.videoId == req.videoId }
+                navController.navigate(com.nuvio.tv.ui.navigation.youtubeStartRoute(req.videoId, song?.title?.takeIf { it.isNotBlank() } ?: "nuTube", song?.thumbnailUrl))
+                return@collect
+            }
             // From the side menu: the nuTube page first, so Back from the video goes there.
             if (req.fromNuTube) navController.openMenuPage(Screen.YouTube.route)
             val url = extractor?.let {

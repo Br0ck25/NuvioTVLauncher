@@ -292,4 +292,15 @@
     <string name="nutube_press_ok">"OK दबाएँ"</string>
     <string name="nutube_quality_auto">"ऑटो"</string>
     <string name="nutube_label_background_audio">बैकग्राउंड में ऑडियो चलाएँ</string>
+    <string name="nutube_more_replies">और जवाब</string>
+    <string name="nutube_hide_replies">जवाब छिपाएँ</string>
+    <string name="nutube_comment_reply">जवाब दें</string>
+    <string name="nutube_comment_replying">%1$s को जवाब</string>
+    <string name="nutube_comment_write">टिप्पणी…</string>
+    <string name="nutube_comment_send">पोस्ट करें</string>
+    <string name="nutube_comment_copy">टेक्स्ट कॉपी करें</string>
+    <string name="nutube_comment_posted">टिप्पणी पोस्ट हो गई।</string>
+    <string name="nutube_comment_post_failed">YouTube ने आपकी टिप्पणी की पुष्टि नहीं की। फिर कोशिश करें।</string>
+    <string name="nutube_tab_posts">पोस्ट</string>
+    <string name="nutube_channel_verified">सत्यापित</string>
 </resources>

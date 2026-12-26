@@ -292,4 +292,15 @@
     <string name="nutube_label_like">"喜歡"</string>
     <string name="nutube_label_subscribe">"訂閱"</string>
     <string name="nutube_label_background_audio">背景播放音訊</string>
+    <string name="nutube_more_replies">更多回覆</string>
+    <string name="nutube_hide_replies">隱藏回覆</string>
+    <string name="nutube_comment_reply">回覆</string>
+    <string name="nutube_comment_replying">正在回覆 %1$s</string>
+    <string name="nutube_comment_write">評論…</string>
+    <string name="nutube_comment_send">發布</string>
+    <string name="nutube_comment_copy">複製文字</string>
+    <string name="nutube_comment_posted">評論已發布。</string>
+    <string name="nutube_comment_post_failed">YouTube 未確認你的評論。請再試一次。</string>
+    <string name="nutube_tab_posts">貼文</string>
+    <string name="nutube_channel_verified">已驗證</string>
 </resources>

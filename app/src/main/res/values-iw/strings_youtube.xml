@@ -292,4 +292,15 @@
     <string name="nutube_label_like">"לייק"</string>
     <string name="nutube_label_subscribe">"הרשמה"</string>
     <string name="nutube_label_background_audio">ניגון שמע ברקע</string>
+    <string name="nutube_more_replies">תגובות נוספות</string>
+    <string name="nutube_hide_replies">הסתרת התגובות</string>
+    <string name="nutube_comment_reply">תגובה</string>
+    <string name="nutube_comment_replying">בתגובה אל %1$s</string>
+    <string name="nutube_comment_write">תגובה…</string>
+    <string name="nutube_comment_send">פרסום</string>
+    <string name="nutube_comment_copy">העתקת הטקסט</string>
+    <string name="nutube_comment_posted">התגובה פורסמה.</string>
+    <string name="nutube_comment_post_failed">YouTube לא אישר את התגובה. כדאי לנסות שוב.</string>
+    <string name="nutube_tab_posts">פוסטים</string>
+    <string name="nutube_channel_verified">מאומת</string>
 </resources>

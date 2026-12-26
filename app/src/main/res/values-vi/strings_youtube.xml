@@ -292,4 +292,15 @@
     <string name="nutube_label_like">"Thích"</string>
     <string name="nutube_label_subscribe">"Đăng ký"</string>
     <string name="nutube_label_background_audio">Phát âm thanh trong nền</string>
+    <string name="nutube_more_replies">Thêm câu trả lời</string>
+    <string name="nutube_hide_replies">Ẩn câu trả lời</string>
+    <string name="nutube_comment_reply">Trả lời</string>
+    <string name="nutube_comment_replying">Đang trả lời %1$s</string>
+    <string name="nutube_comment_write">Bình luận…</string>
+    <string name="nutube_comment_send">Đăng</string>
+    <string name="nutube_comment_copy">Sao chép văn bản</string>
+    <string name="nutube_comment_posted">Đã đăng bình luận.</string>
+    <string name="nutube_comment_post_failed">YouTube chưa xác nhận bình luận của bạn. Hãy thử lại.</string>
+    <string name="nutube_tab_posts">Bài đăng</string>
+    <string name="nutube_channel_verified">Đã xác minh</string>
 </resources>

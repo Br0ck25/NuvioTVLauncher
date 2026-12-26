@@ -98,7 +98,7 @@ private fun MutableList<PhoneEntry>.section(key: String, items: List<YtItem>, li
 
 /** A page that is one long list: Subscriptions (with its channels, Most Relevant and Shorts over it), History, a playlist. */
 private fun phoneGrid(page: YtUiState, shown: Map<String, Int>, shortsTitle: String, relevantTitle: String, latestTitle: String): PhoneFeed {
-    val small = page.isPlaylist || (page.subTitle == null && (page.tab == YtTab.HISTORY || page.tab == YtTab.PLAYLISTS))
+    val small = page.isPlaylist || page.channel?.tab != null || (page.subTitle == null && (page.tab == YtTab.HISTORY || page.tab == YtTab.PLAYLISTS))
     return PhoneFeed(buildList {
         page.subs?.let { subs ->
             val channels = (subs.topChannels + subs.channels).distinctBy { it.uniqueKey() }

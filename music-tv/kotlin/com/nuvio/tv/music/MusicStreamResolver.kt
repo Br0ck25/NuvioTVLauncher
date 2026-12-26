@@ -44,6 +44,8 @@ data class ResolvedMusicStream(
 class MusicStreamResolverStore internal constructor(private val library: MusicRuntime) {
     private val TAG = "MusicStream"
     private val MAX_CLIENT_SWITCHES = 5
+    /** Added to a video's id for the links Music looked up itself. */
+    private val OWN_LINKS = "~music"
     /** Addon URLs are signed by their server; assume a shorter life than YouTube's. */
     private val ADDON_STREAM_TTL_MS = 4 * 60 * 1000L
 
@@ -90,6 +92,17 @@ class MusicStreamResolverStore internal constructor(private val library: MusicRu
             }
             SystemClock.elapsedRealtime() - stream.lookedUpAt < ttl
         }
+
+    /**
+     * Takes the links nuTube is already playing [videoId] from, so its sound carries on without another lookup. They
+     * replace any kept from before: YouTube refuses links that are a minute or so old, and nuTube has newer ones then.
+     */
+    fun adopt(videoId: String, url: String, headers: Map<String, String>) {
+        val hls = url.contains(".m3u8", ignoreCase = true)
+        // Its own address for the media cache, which keys generated MPDs by it (see resolveYouTube).
+        val address = if (url.startsWith("http://127.0.0.1:")) "$url?refresh=${SystemClock.elapsedRealtime()}" else url
+        cache[videoId] = ResolvedMusicStream(videoId, address, headers, if (hls) "application/x-mpegURL" else "application/dash+xml", refreshable = true)
+    }
 
     /** Blocking; call from an IO dispatcher. */
     fun resolve(videoId: String): ResolvedMusicStream {
@@ -250,7 +263,9 @@ class MusicStreamResolverStore internal constructor(private val library: MusicRu
         // A dynamic manifest needs an availability time the DASH engine doesn't get; leave live
         // audio to HLS.
         if (mpd.toString(Charsets.UTF_8).contains("type=\"dynamic\"")) return null
-        return runCatching { YouTubeMpdServer.publish(videoId, mpd, info.visitorCookie) }.getOrNull()
+        // Under a name of its own: at nuTube's address it would swap the links under nuTube's player, which asks for
+        // them as another client and is then refused (HTTP 403).
+        return runCatching { YouTubeMpdServer.publish("$videoId$OWN_LINKS", mpd, info.visitorCookie) }.getOrNull()
     }
 
     private fun friendlyReason(reason: String?): String {

@@ -291,4 +291,15 @@
     <string name="nutube_sign_in_watch">"nuTube necesita que inicies sesión para ver este."</string>
     <string name="nutube_hidden">"Bloqueado: %1$s. Desbloquéalo en los ajustes de nuTube."</string>
     <string name="nutube_comments_newest_off">"Ordenar por más recientes no está disponible para este video."</string>
+    <string name="nutube_more_replies">Más respuestas</string>
+    <string name="nutube_hide_replies">Ocultar respuestas</string>
+    <string name="nutube_comment_reply">Responder</string>
+    <string name="nutube_comment_replying">Respondiendo a %1$s</string>
+    <string name="nutube_comment_write">Comentar…</string>
+    <string name="nutube_comment_send">Publicar</string>
+    <string name="nutube_comment_copy">Copiar texto</string>
+    <string name="nutube_comment_posted">Comentario publicado.</string>
+    <string name="nutube_comment_post_failed">YouTube no confirmó tu comentario. Inténtalo de nuevo.</string>
+    <string name="nutube_tab_posts">Publicaciones</string>
+    <string name="nutube_channel_verified">Verificado</string>
 </resources>

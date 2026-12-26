@@ -296,4 +296,15 @@
     <string name="nutube_compat_back_auto">"Compatibility mode back on Automatic"</string>
     <string name="nutube_skip_notice_sub">"A short message such as \"Skipped: Sponsor\""</string>
     <string name="nutube_needs_account">"Needs a signed-in account"</string>
+    <string name="nutube_more_replies">More replies</string>
+    <string name="nutube_hide_replies">Hide replies</string>
+    <string name="nutube_comment_reply">Reply</string>
+    <string name="nutube_comment_replying">Replying to %1$s</string>
+    <string name="nutube_comment_write">Comment…</string>
+    <string name="nutube_comment_send">Post</string>
+    <string name="nutube_comment_copy">Copy text</string>
+    <string name="nutube_comment_posted">Comment posted.</string>
+    <string name="nutube_comment_post_failed">YouTube didn\'t confirm your comment. Try again.</string>
+    <string name="nutube_tab_posts">Posts</string>
+    <string name="nutube_channel_verified">Verified</string>
 </resources>

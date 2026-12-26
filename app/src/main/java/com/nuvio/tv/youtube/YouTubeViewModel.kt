@@ -123,7 +123,8 @@ data class YtUiState(
         (subs == null || (subs.relevant.isEmpty() && subs.shorts.isEmpty() && subs.channels.isEmpty()))
 
     /** Everything in the page's grid is a Short, whatever the engine marks it as. */
-    internal val shortsOnly get() = search?.filter == YtSearchFilter.SHORTS || (search == null && subTitle == null && tab == YtTab.SHORTS)
+    internal val shortsOnly get() = search?.filter == YtSearchFilter.SHORTS || (search == null && subTitle == null && tab == YtTab.SHORTS) ||
+        channel?.tab?.kind == com.liskovsoft.youtubeapi.community.ChannelTab.Kind.SHORTS
 }
 
 /** A card's long-press menu: what it is, and what the menu has found out about it. */

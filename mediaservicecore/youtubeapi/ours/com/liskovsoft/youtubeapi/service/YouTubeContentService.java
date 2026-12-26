@@ -230,6 +230,11 @@ class YouTubeContentService implements ContentService {
     }
 
     @Override
+    public MediaGroup getChannelTab(String channelId, String params) {
+        return getBrowseService2().getChannelTab(channelId, params);
+    }
+
+    @Override
     public MediaGroup getGroup(MediaItem mediaItem) {
         return mediaItem.getReloadPageKey() != null ?
                 getBrowseService2().getGroup(mediaItem.getReloadPageKey(), mediaItem.getType(), mediaItem.getTitle()) :

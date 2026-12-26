@@ -210,18 +210,12 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
                             com.nuvio.tv.youtube.VideoSource(headerAwareFactory.createDataSource(), allowLocalMusic = true)
                         }
                     )
-                )
+                ).setLoadErrorHandlingPolicy(com.nuvio.tv.youtube.RefusedLinksPolicy)
             )
             .build()
             .apply {
                 setAudioSessionId(audioSessionId)
-                setAudioAttributes(
-                    AudioAttributes.Builder()
-                        .setUsage(C.USAGE_MEDIA)
-                        .setContentType(C.AUDIO_CONTENT_TYPE_MUSIC)
-                        .build(),
-                    true
-                )
+                setAudioAttributes(soundKind, true)
                 setHandleAudioBecomingNoisy(true)
                 setWakeMode(C.WAKE_MODE_NETWORK)
                 setSkipSilenceEnabled(MusicSettings.skipSilence.value)
@@ -278,6 +272,11 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         resumePositionMs = positionMs.coerceAtLeast(0L)
         playCurrent()
     }
+
+    private val soundKind = AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MUSIC).build()
+
+    /** [on]: another player starting doesn't pause this one (nuTube's video taking over from its own sound). */
+    fun playAlongside(on: Boolean) { player?.setAudioAttributes(soundKind, !on) }
 
     /** The playhead right now; the state's position only follows a few times a second. */
     fun currentPositionMs(): Long = player?.currentPosition?.coerceAtLeast(0L) ?: 0L

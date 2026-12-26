@@ -292,4 +292,15 @@
     <string name="nutube_needs_account">"Wymaga zalogowanego konta"</string>
     <string name="nutube_quality_auto">"Auto"</string>
     <string name="nutube_label_background_audio">Odtwarzaj dźwięk w tle</string>
+    <string name="nutube_more_replies">Więcej odpowiedzi</string>
+    <string name="nutube_hide_replies">Ukryj odpowiedzi</string>
+    <string name="nutube_comment_reply">Odpowiedz</string>
+    <string name="nutube_comment_replying">Odpowiedź dla %1$s</string>
+    <string name="nutube_comment_write">Komentarz…</string>
+    <string name="nutube_comment_send">Opublikuj</string>
+    <string name="nutube_comment_copy">Kopiuj tekst</string>
+    <string name="nutube_comment_posted">Komentarz opublikowany.</string>
+    <string name="nutube_comment_post_failed">YouTube nie potwierdził komentarza. Spróbuj ponownie.</string>
+    <string name="nutube_tab_posts">Posty</string>
+    <string name="nutube_channel_verified">Zweryfikowany</string>
 </resources>
