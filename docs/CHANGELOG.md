@@ -7,6 +7,7 @@ One plain line per change, added in the commit that makes it. This is the source
 Everything since 1.3.0-beta.2.
 
 - Setup Sync: its messages say your setup is encrypted, instead of "locked".
+- Films and shows: Best quality no longer picks a link your debrid service still has to download, which played a "downloading" clip, while there is one that is ready. Opening a title's page no longer starts such a download either.
 - Films and shows: the first seconds of the video load while its title page is open, so it starts sooner when you press Play. Never on mobile data. Turn it off with Load Before Play (Settings › Playback › Stream Selection).
 - Films and shows: auto-play starts as soon as a good source is ready, instead of waiting for every source or the full auto-play wait.
 - Films and shows: with Custom Buffer or Nuvio Performance Mode on, a video starts after 1.5 seconds of loading instead of 5 or 3. A buffer time you chose yourself stays.

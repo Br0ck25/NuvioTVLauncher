@@ -248,6 +248,8 @@ shared helpers: `docs/HELPERS.md`.
 - `DeviceMatchScore.kt`: DeviceMatchScore
 - `DiscoverMixSession.kt`: DiscoverMixReturn, DiscoverMixUpNext, DiscoverMixSession
 - `EarlyAutoPlay.kt`: EarlyAutoPlay
+- `EarlyVideo.kt`: EarlyVideo
+- `EarlyVideoSource.kt`: EarlyVideoBytes, EarlyVideoRecorder, EarlyVideoSource
 - `ExternalPlaybackAutoNext.kt`: startNextEpisodePrefetch(), resolveNextEpisodeSnapshot(), isPlaybackCompleted(), maybeTriggerAutoNextEpisode(), maybeTriggerCloudAutoNext(), dismissAutoNextOverlay(), releaseAutoNextOverlay(), updateAutoNextOverlayStatus(), onExternalPlayerCoveredApp(), isAutoNextContinuationAborted(), +7
 - `ExternalPlaybackLaunch.kt`: launchPlayer(), resolveSkipSegmentsJson(), doLaunch()
 - `ExternalPlaybackPersist.kt`: persistMetadata(), persistStartPosition(), loadPersistedCloudSessionToken(), persistAutoNextState(), loadPersistedAutoNextEnabled(), loadPersistedNextEpisodeSnapshot(), loadPersistedMetadata(), clearPersistedMetadata()
@@ -1270,6 +1272,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `DiscoverMixSessionTest.kt`: DiscoverMixSessionTest
 - `EarlyAutoPlayTest.kt`: EarlyAutoPlayTest
+- `EarlyVideoTest.kt`: EarlyVideoTest
 
 ## app/src/test/java/com/nuvio/tv/core/server
 

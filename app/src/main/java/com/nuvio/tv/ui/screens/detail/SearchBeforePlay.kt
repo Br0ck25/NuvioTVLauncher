@@ -186,7 +186,7 @@ class SearchBeforePlayViewModel @Inject constructor(
      * With [early], returns what [EarlyVideo] can read from: only a link that says it is ready, opened there instead.
      */
     private suspend fun warm(stream: Stream, season: Int?, episode: Int?, early: Boolean): Stream? {
-        if (stream.clientResolve?.isCached == false) return null
+        if (EarlyAutoPlay.saysNotReady(stream)) return null
         runCatching {
             if (directDebridResolver.shouldResolveToPlayableStream(stream)) {
                 val resolved = directDebridResolver.resolveToPlayableStream(stream, season, episode)

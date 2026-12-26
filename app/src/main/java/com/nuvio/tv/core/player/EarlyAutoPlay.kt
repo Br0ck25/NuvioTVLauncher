@@ -79,6 +79,10 @@ object EarlyAutoPlay {
             (stream.getStreamUrl() != null && READY.containsMatchIn(label(stream)))
     }
 
+    /** Its own name says the debrid service doesn't have it yet: opening it plays a "downloading" clip and starts that download. */
+    fun saysNotReady(stream: Stream): Boolean =
+        stream.clientResolve?.isCached == false || WAITING.containsMatchIn(stream.name.orEmpty())
+
     private fun isWaiting(stream: Stream): Boolean =
         stream.clientResolve?.isCached == false || WAITING.containsMatchIn(label(stream))
 
