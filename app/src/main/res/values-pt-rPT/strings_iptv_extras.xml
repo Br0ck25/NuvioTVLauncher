@@ -766,7 +766,7 @@
     <string name="iptv_rec_move_copy_finish_failed">não foi possível terminar a cópia para %1$s</string>
     <string name="iptv_rec_problem_no_space">Não há espaço de armazenamento suficiente para gravar</string>
     <string name="iptv_rec_problem_stopped_before_anything">Parado antes de se gravar alguma coisa</string>
-    <string name="iptv_rec_problem_while_watching_same_provider">%1$s enquanto esta box estava a reproduzir outro canal do mesmo fornecedor (muitas contas permitem só uma ligação de cada vez)</string>
+    <string name="iptv_rec_problem_while_watching_same_provider">%1$s enquanto este dispositivo estava a reproduzir outro canal do mesmo fornecedor (muitas contas permitem só uma ligação de cada vez)</string>
     <string name="iptv_rec_problem_portal_format_changed">O portal mudou o formato da transmissão durante a gravação. Inicie uma nova gravação.</string>
     <string name="iptv_rec_problem_http">O fornecedor respondeu HTTP %1$d</string>
     <string name="iptv_rec_problem_storage_ran_out">O armazenamento acabou, por isso parou mais cedo</string>
@@ -1035,7 +1035,7 @@
     <string name="iptv_rec_recording_new_episodes_on">A gravar episódios novos de \"%1$s\" em %2$s</string>
     <string name="iptv_rec_recording_every_on">A gravar todos os \"%1$s\" em %2$s</string>
     <string name="iptv_rec_manual_recording">A gravar \"%1$s\" %2$s às %3$s</string>
-    <string name="iptv_rec_missed_off">\"%1$s\" foi perdido (a box estava desligada ou em suspensão)</string>
+    <string name="iptv_rec_missed_off">\"%1$s\" foi perdido (o dispositivo estava desligado ou em suspensão)</string>
     <string name="iptv_rec_missed">\"%1$s\" foi perdido</string>
     <string name="iptv_rec_couldnt_save_portal_changed">\"%1$s\" não foi possível guardar: a identidade do portal mudou</string>
     <string name="iptv_rec_couldnt_save_archive_id">\"%1$s\" não foi possível guardar: o identificador do arquivo do portal não está disponível</string>

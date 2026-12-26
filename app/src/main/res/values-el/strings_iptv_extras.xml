@@ -766,7 +766,7 @@
     <string name="iptv_rec_move_copy_finish_failed">δεν ολοκληρώθηκε η αντιγραφή στο %1$s</string>
     <string name="iptv_rec_problem_no_space">Δεν υπάρχει αρκετός χώρος αποθήκευσης για εγγραφή</string>
     <string name="iptv_rec_problem_stopped_before_anything">Σταμάτησε πριν εγγραφεί οτιδήποτε</string>
-    <string name="iptv_rec_problem_while_watching_same_provider">%1$s ενώ αυτό το κουτί έπαιζε άλλο κανάλι από τον ίδιο πάροχο (πολλοί λογαριασμοί επιτρέπουν μόνο μία σύνδεση τη φορά)</string>
+    <string name="iptv_rec_problem_while_watching_same_provider">%1$s ενώ αυτή η συσκευή έπαιζε άλλο κανάλι από τον ίδιο πάροχο (πολλοί λογαριασμοί επιτρέπουν μόνο μία σύνδεση τη φορά)</string>
     <string name="iptv_rec_problem_portal_format_changed">Η πύλη άλλαξε μορφή ροής κατά την εγγραφή. Ξεκινήστε μια νέα εγγραφή.</string>
     <string name="iptv_rec_problem_http">Ο πάροχος απάντησε HTTP %1$d</string>
     <string name="iptv_rec_problem_storage_ran_out">Ο χώρος αποθήκευσης τελείωσε, οπότε σταμάτησε νωρίς</string>
@@ -1035,7 +1035,7 @@
     <string name="iptv_rec_recording_new_episodes_on">Εγγραφή νέων επεισοδίων του \"%1$s\" στο %2$s</string>
     <string name="iptv_rec_recording_every_on">Εγγραφή κάθε \"%1$s\" στο %2$s</string>
     <string name="iptv_rec_manual_recording">Εγγραφή του \"%1$s\" %2$s στις %3$s</string>
-    <string name="iptv_rec_missed_off">Το \"%1$s\" χάθηκε (το κουτί ήταν κλειστό ή σε αναστολή)</string>
+    <string name="iptv_rec_missed_off">Το \"%1$s\" χάθηκε (η συσκευή ήταν κλειστή ή σε αναστολή)</string>
     <string name="iptv_rec_missed">Το \"%1$s\" χάθηκε</string>
     <string name="iptv_rec_couldnt_save_portal_changed">Το \"%1$s\" δεν μπόρεσε να αποθηκευτεί: η ταυτότητα πύλης του άλλαξε</string>
     <string name="iptv_rec_couldnt_save_archive_id">Το \"%1$s\" δεν μπόρεσε να αποθηκευτεί: το αναγνωριστικό αρχείου πύλης του δεν είναι διαθέσιμο</string>

@@ -766,7 +766,7 @@
     <string name="iptv_rec_move_copy_finish_failed">%1$s-க்கு நகலெடுப்பதை முடிக்க முடியவில்லை</string>
     <string name="iptv_rec_problem_no_space">பதிவு செய்ய போதுமான சேமிப்பு இடம் இல்லை</string>
     <string name="iptv_rec_problem_stopped_before_anything">எதுவும் பதிவாகும் முன் நிறுத்தப்பட்டது</string>
-    <string name="iptv_rec_problem_while_watching_same_provider">இந்தப் பெட்டி அதே வழங்குநரிடமிருந்து வேறு சேனலை இயக்கிக்கொண்டிருந்தபோது %1$s (பல கணக்குகள் ஒரு நேரத்தில் ஒரே ஒரு இணைப்பை மட்டுமே அனுமதிக்கின்றன)</string>
+    <string name="iptv_rec_problem_while_watching_same_provider">இந்தச் சாதனம் அதே வழங்குநரிடமிருந்து வேறு சேனலை இயக்கிக்கொண்டிருந்தபோது %1$s (பல கணக்குகள் ஒரு நேரத்தில் ஒரே ஒரு இணைப்பை மட்டுமே அனுமதிக்கின்றன)</string>
     <string name="iptv_rec_problem_portal_format_changed">பதிவின்போது போர்ட்டல் ஸ்ட்ரீம் வடிவத்தை மாற்றியது. புதிய பதிவைத் தொடங்கவும்.</string>
     <string name="iptv_rec_problem_http">வழங்குநர் HTTP %1$d எனப் பதிலளித்தார்</string>
     <string name="iptv_rec_problem_storage_ran_out">சேமிப்பு தீர்ந்துவிட்டது, எனவே முன்கூட்டியே நின்றது</string>
@@ -1035,7 +1035,7 @@
     <string name="iptv_rec_recording_new_episodes_on">%2$s-இல் \"%1$s\"-இன் புதிய அத்தியாயங்களைப் பதிவு செய்கிறது</string>
     <string name="iptv_rec_recording_every_on">%2$s-இல் ஒவ்வொரு \"%1$s\"-ஐயும் பதிவு செய்கிறது</string>
     <string name="iptv_rec_manual_recording">\"%1$s\"-ஐ %3$s-இல் %2$s பதிவு செய்கிறது</string>
-    <string name="iptv_rec_missed_off">\"%1$s\" தவறவிடப்பட்டது (பெட்டி அணைக்கப்பட்டிருந்தது அல்லது உறக்கத்தில் இருந்தது)</string>
+    <string name="iptv_rec_missed_off">\"%1$s\" தவறவிடப்பட்டது (சாதனம் அணைக்கப்பட்டிருந்தது அல்லது உறக்கத்தில் இருந்தது)</string>
     <string name="iptv_rec_missed">\"%1$s\" தவறவிடப்பட்டது</string>
     <string name="iptv_rec_couldnt_save_portal_changed">\"%1$s\"-ஐச் சேமிக்க முடியவில்லை: அதன் போர்ட்டல் அடையாளம் மாறியது</string>
     <string name="iptv_rec_couldnt_save_archive_id">\"%1$s\"-ஐச் சேமிக்க முடியவில்லை: அதன் போர்ட்டல் காப்பக அடையாளம் கிடைக்கவில்லை</string>

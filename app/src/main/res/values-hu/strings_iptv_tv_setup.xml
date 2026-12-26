@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="tv_setup_title">Beállítás ehhez az eszközhöz</string>
-    <string name="tv_setup_desc">Ellenőrzi ezt a boxot, képernyőt és hangrendszert, és beállításokat javasol.</string>
-    <string name="tv_setup_intro">Beolvassa, mit támogat ez a box, képernyő és hangrendszer, és beállításokat javasol, mindegyikhez indoklással. Csak a beolvasható adatokon alapuló javaslatok kerülnek alkalmazásra. A Visszavonás mindent visszaállít.</string>
+    <string name="tv_setup_desc">Ellenőrzi ezt az eszközt, képernyőt és hangrendszert, és beállításokat javasol.</string>
+    <string name="tv_setup_intro">Beolvassa, mit támogat ez az eszköz, képernyő és hangrendszer, és beállításokat javasol, mindegyikhez indoklással. Csak a beolvasható adatokon alapuló javaslatok kerülnek alkalmazásra. A Visszavonás mindent visszaállít.</string>
     <string name="tv_setup_checking">Eszköz ellenőrzése…</string>
     <string name="tv_setup_fact_memory">Memória: %1$s GB</string>
     <string name="tv_setup_fact_screen">Képernyő: %1$s, %2$s Hz</string>
@@ -39,7 +39,7 @@
     <string name="tv_setup_afr_single">Ez a képernyő csak %1$s Hz-et kínál, így a váltás nem tesz semmit, de elsötétítheti a képet.</string>
     <string name="tv_setup_live_afr_title">Képkockasebesség illesztése (Live TV)</string>
     <string name="tv_setup_res_title">Felbontás egyeztetése</string>
-    <string name="tv_setup_res_choice">Eldönti, hogy a TV vagy ez a box skálázza fel az alacsonyabb felbontásokat. Hogy melyik néz ki jobban, a TV-den múlik, így rajtad áll.</string>
+    <string name="tv_setup_res_choice">Eldönti, hogy a TV vagy ez az eszköz skálázza fel az alacsonyabb felbontásokat. Hogy melyik néz ki jobban, a TV-den múlik, így rajtad áll.</string>
     <string name="tv_setup_res_inert">Ennek a képernyőnek egy felbontása van, így ez nem tesz semmit.</string>
     <string name="tv_setup_dv7_title">Dolby Vision Profile 7</string>
     <string name="tv_setup_dv7_dv_screen">Ez a képernyő mutat Dolby Visiont: az Automatikus átalakítja a Profile 7-et, hogy Dolby Visionként játsszon le.</string>
@@ -56,10 +56,10 @@
     <string name="tv_setup_ac3_hdmi">A hang %1$s-en megy, ami hordozza az eredeti formátumokat. A Dolby Digital kényszerítése csak rontja a minőséget.</string>
     <string name="tv_setup_ac3_unknown">A hang nem HDMI-n megy (vagy nem olvasható be). Csak akkor tartsd bekapcsolva, ha optikai kábelt használsz.</string>
     <string name="tv_setup_managed_title">Az alkalmazás méretezze a puffert</string>
-    <string name="tv_setup_managed_reason">Ennek a boxnak a %1$s GB memóriájából méretezve, így sosem fogy el.</string>
+    <string name="tv_setup_managed_reason">Ennek az eszköznek a %1$s GB memóriájából méretezve, így sosem fogy el.</string>
     <string name="tv_setup_large_title">Nagy puffer engedélyezése</string>
-    <string name="tv_setup_large_small_box">Ennek a boxnak %1$s GB memóriája van, túl kevés egy nagy pufferhez.</string>
-    <string name="tv_setup_large_ok">Ennek a boxnak %1$s GB memóriája van, mindkét esetben elég.</string>
+    <string name="tv_setup_large_small_box">Ennek az eszköznek %1$s GB memóriája van, túl kevés egy nagy pufferhez.</string>
+    <string name="tv_setup_large_ok">Ennek az eszköznek %1$s GB memóriája van, mindkét esetben elég.</string>
     <string name="tv_setup_tunneling_title">Alagutas lejátszás</string>
     <string name="tv_setup_tunneling_reason">Egyes boxoknak tekerési vagy hangszinkron problémájuk van vele, és ez előre nem olvasható be. Kapcsold ki, ha ilyet látsz.</string>
     <plurals name="tv_setup_apply_count">

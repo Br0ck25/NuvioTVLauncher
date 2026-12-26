@@ -643,6 +643,7 @@ shared helpers: `docs/HELPERS.md`.
 - `BrandGradientBackground.kt`: brandGradientBackground(), promoGlowBackground()
 - `CardFit.kt`: fittedCardWidth(), fittedTo()
 - `ContinueWatchingOptionsDialog.kt`: ContinueWatchingOptionsDialog()
+- `FocusFromStart.kt`: FocusFromStart, rememberFocusFromStart()
 - `InstalledAppActionsDialog.kt`: InstalledAppActionsDialog(), appMenuButtonColors()
 - `InstalledAppCard.kt`: InstalledAppCard()
 - `InstalledAppsHomeRow.kt`: InstalledAppsHomeRow()
@@ -1410,6 +1411,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `CardFitTest.kt`: CardFitTest
 - `DropDownMenusTest.kt`: DropDownMenusTest, picture()
+- `FocusFromStartTest.kt`: FocusFromStartTest
 - `InstalledAppMenuTest.kt`: InstalledAppMenuTest
 - `NuvioButtonsTest.kt`: NuvioButtonsTest
 - `NuvioMenuRowTest.kt`: NuvioMenuRowTest

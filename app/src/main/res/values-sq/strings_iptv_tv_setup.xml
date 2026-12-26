@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="tv_setup_title">Konfiguro për këtë pajisje</string>
-    <string name="tv_setup_desc">Kontrollon këtë kuti, ekranin dhe sistemin e zërit dhe sugjeron cilësime.</string>
-    <string name="tv_setup_intro">Lexon çfarë mbështesin kjo kuti, ekrani dhe sistemi i zërit dhe sugjeron cilësime, secilën me arsyen. Zbatohen vetëm sugjerimet bazuar në atë që mundi të lexonte. Zhbëj i kthen të gjitha mbrapsht.</string>
+    <string name="tv_setup_desc">Kontrollon këtë pajisje, ekranin dhe sistemin e zërit dhe sugjeron cilësime.</string>
+    <string name="tv_setup_intro">Lexon çfarë mbështesin kjo pajisje, ekrani dhe sistemi i zërit dhe sugjeron cilësime, secilën me arsyen. Zbatohen vetëm sugjerimet bazuar në atë që mundi të lexonte. Zhbëj i kthen të gjitha mbrapsht.</string>
     <string name="tv_setup_checking">Po kontrollohet kjo pajisje…</string>
     <string name="tv_setup_fact_memory">Memoria: %1$s GB</string>
     <string name="tv_setup_fact_screen">Ekrani: %1$s, %2$s Hz</string>
@@ -39,7 +39,7 @@
     <string name="tv_setup_afr_single">Ky ekran ofron vetëm %1$s Hz, ndaj ndërrimi nuk bën asgjë, por mund ta zbehë foton.</string>
     <string name="tv_setup_live_afr_title">Përputhja e ritmit të kuadrove (Live TV)</string>
     <string name="tv_setup_res_title">Përputhja e rezolucionit</string>
-    <string name="tv_setup_res_choice">Vendos nëse televizori apo kjo kuti i rrit rezolucionet më të ulëta. Cila duket më mirë varet nga televizori yt, ndaj është zgjedhja jote.</string>
+    <string name="tv_setup_res_choice">Vendos nëse televizori apo kjo pajisje i rrit rezolucionet më të ulëta. Cila duket më mirë varet nga televizori yt, ndaj është zgjedhja jote.</string>
     <string name="tv_setup_res_inert">Ky ekran ka një rezolucion, ndaj kjo nuk bën asgjë.</string>
     <string name="tv_setup_dv7_title">Dolby Vision Profile 7</string>
     <string name="tv_setup_dv7_dv_screen">Ky ekran shfaq Dolby Vision: Automatik e konverton Profile 7 që të luhet si Dolby Vision.</string>
@@ -56,10 +56,10 @@
     <string name="tv_setup_ac3_hdmi">Tingulli kalon nëpër %1$s, që mbart formatet origjinale. Detyrimi i Dolby Digital vetëm e ul cilësinë.</string>
     <string name="tv_setup_ac3_unknown">Tingulli nuk kalon nëpër HDMI (ose nuk lexohet dot). Mbaje aktiv vetëm nëse përdor kabllo optike.</string>
     <string name="tv_setup_managed_title">Lëre aplikacionin të përcaktojë madhësinë e buferit</string>
-    <string name="tv_setup_managed_reason">Madhësia nga %1$s GB memorie e kësaj kutie, ndaj nuk mbaron kurrë.</string>
+    <string name="tv_setup_managed_reason">Madhësia nga %1$s GB memorie e kësaj pajisjeje, ndaj nuk mbaron kurrë.</string>
     <string name="tv_setup_large_title">Lejo bufer të madh</string>
-    <string name="tv_setup_large_small_box">Kjo kuti ka %1$s GB memorie, shumë pak për bufer të madh.</string>
-    <string name="tv_setup_large_ok">Kjo kuti ka %1$s GB memorie, mjaftueshëm në çdo rast.</string>
+    <string name="tv_setup_large_small_box">Kjo pajisje ka %1$s GB memorie, shumë pak për bufer të madh.</string>
+    <string name="tv_setup_large_ok">Kjo pajisje ka %1$s GB memorie, mjaftueshëm në çdo rast.</string>
     <string name="tv_setup_tunneling_title">Luajtja tunneled</string>
     <string name="tv_setup_tunneling_reason">Disa kuti kanë probleme kërkimi ose sinkronizimi të tingullit me të, dhe kjo nuk lexohet dot paraprakisht. Çaktivizoje nëse i sheh.</string>
     <plurals name="tv_setup_apply_count">

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="tv_setup_title">"Настроить для этого устройства"</string>
-    <string name="tv_setup_desc">"Проверяет приставку, экран и звуковую систему и предлагает настройки."</string>
-    <string name="tv_setup_intro">"Считывает, что поддерживают приставка, экран и звуковая система, и предлагает настройки, каждую с причиной. Применяются только предложения на основе считанных данных. «Отменить» возвращает всё как было."</string>
+    <string name="tv_setup_desc">"Проверяет устройство, экран и звуковую систему и предлагает настройки."</string>
+    <string name="tv_setup_intro">"Считывает, что поддерживают устройство, экран и звуковая система, и предлагает настройки, каждую с причиной. Применяются только предложения на основе считанных данных. «Отменить» возвращает всё как было."</string>
     <string name="tv_setup_checking">"Проверка устройства…"</string>
     <string name="tv_setup_fact_memory">"Память: %1$s ГБ"</string>
     <string name="tv_setup_fact_screen">"Экран: %1$s, %2$s Гц"</string>
@@ -39,7 +39,7 @@
     <string name="tv_setup_afr_single">"Этот экран поддерживает только %1$s Гц, поэтому переключение ничего не даёт, но может затемнить картинку."</string>
     <string name="tv_setup_live_afr_title">"Подстройка частоты кадров (Live TV)"</string>
     <string name="tv_setup_res_title">"Подстройка разрешения"</string>
-    <string name="tv_setup_res_choice">"Определяет, кто масштабирует низкие разрешения: телевизор или приставка. Что выглядит лучше, зависит от телевизора, так что решать вам."</string>
+    <string name="tv_setup_res_choice">"Определяет, кто масштабирует низкие разрешения: телевизор или устройство. Что выглядит лучше, зависит от телевизора, так что решать вам."</string>
     <string name="tv_setup_res_inert">"У этого экрана одно разрешение, поэтому это ничего не делает."</string>
     <string name="tv_setup_dv7_title">"Dolby Vision профиль 7"</string>
     <string name="tv_setup_dv7_dv_screen">"Этот экран показывает Dolby Vision: «Авто» преобразует профиль 7, чтобы он шёл как Dolby Vision."</string>
@@ -56,10 +56,10 @@
     <string name="tv_setup_ac3_hdmi">"Звук идёт через %1$s, который передаёт исходные форматы. Принудительный Dolby Digital только снижает качество."</string>
     <string name="tv_setup_ac3_unknown">"Звук идёт не через HDMI (или это не считывается). Оставьте включённым, только если используете оптический кабель."</string>
     <string name="tv_setup_managed_title">"Пусть приложение выберет буфер"</string>
-    <string name="tv_setup_managed_reason">"Подобран под %1$s ГБ памяти приставки, чтобы её всегда хватало."</string>
+    <string name="tv_setup_managed_reason">"Подобран под %1$s ГБ памяти устройства, чтобы её всегда хватало."</string>
     <string name="tv_setup_large_title">"Разрешить большой буфер"</string>
-    <string name="tv_setup_large_small_box">"У приставки %1$s ГБ памяти, слишком мало для большого буфера."</string>
-    <string name="tv_setup_large_ok">"У приставки %1$s ГБ памяти, хватает в любом случае."</string>
+    <string name="tv_setup_large_small_box">"У устройства %1$s ГБ памяти, слишком мало для большого буфера."</string>
+    <string name="tv_setup_large_ok">"У устройства %1$s ГБ памяти, хватает в любом случае."</string>
     <string name="tv_setup_tunneling_title">"Туннельное воспроизведение"</string>
     <string name="tv_setup_tunneling_reason">"На некоторых приставках с ним бывают проблемы с перемоткой или синхронизацией звука, и заранее это не узнать. Выключите, если заметите."</string>
     <plurals name="tv_setup_apply_count">

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="tv_setup_title">"为此设备设置"</string>
-    <string name="tv_setup_desc">"检查这台盒子、屏幕和音响系统，并建议设置。"</string>
-    <string name="tv_setup_intro">"读取这台盒子、屏幕和音响系统支持的功能并建议设置，每项都附带原因。只应用基于已读取信息的建议。“撤销”会把一切恢复原样。"</string>
+    <string name="tv_setup_desc">"检查这台设备、屏幕和音响系统，并建议设置。"</string>
+    <string name="tv_setup_intro">"读取这台设备、屏幕和音响系统支持的功能并建议设置，每项都附带原因。只应用基于已读取信息的建议。“撤销”会把一切恢复原样。"</string>
     <string name="tv_setup_checking">"正在检查此设备…"</string>
     <string name="tv_setup_fact_memory">"内存：%1$s GB"</string>
     <string name="tv_setup_fact_screen">"屏幕：%1$s，%2$s Hz"</string>
@@ -39,7 +39,7 @@
     <string name="tv_setup_afr_single">"此屏幕只提供 %1$s Hz，切换没有作用，反而可能黑屏。"</string>
     <string name="tv_setup_live_afr_title">"帧率匹配（Live TV）"</string>
     <string name="tv_setup_res_title">"分辨率匹配"</string>
-    <string name="tv_setup_res_choice">"决定由电视还是这台盒子放大较低分辨率。哪个效果更好取决于你的电视，所以由你决定。"</string>
+    <string name="tv_setup_res_choice">"决定由电视还是这台设备放大较低分辨率。哪个效果更好取决于你的电视，所以由你决定。"</string>
     <string name="tv_setup_res_inert">"此屏幕只有一种分辨率，因此这项不起作用。"</string>
     <string name="tv_setup_dv7_title">"杜比视界 Profile 7"</string>
     <string name="tv_setup_dv7_dv_screen">"此屏幕支持杜比视界：“自动”会转换 Profile 7，使其以杜比视界播放。"</string>
@@ -56,10 +56,10 @@
     <string name="tv_setup_ac3_hdmi">"声音通过 %1$s 输出，可传输原始格式。强制杜比数字只会降低音质。"</string>
     <string name="tv_setup_ac3_unknown">"声音不通过 HDMI 输出（或无法读取）。只有使用光纤线时才保持开启。"</string>
     <string name="tv_setup_managed_title">"让应用决定缓冲区大小"</string>
-    <string name="tv_setup_managed_reason">"根据这台盒子的 %1$s GB 内存设定，永远不会用尽。"</string>
+    <string name="tv_setup_managed_reason">"根据这台设备的 %1$s GB 内存设定，永远不会用尽。"</string>
     <string name="tv_setup_large_title">"允许大缓冲区"</string>
-    <string name="tv_setup_large_small_box">"这台盒子只有 %1$s GB 内存，不够用于大缓冲区。"</string>
-    <string name="tv_setup_large_ok">"这台盒子有 %1$s GB 内存，两种都够用。"</string>
+    <string name="tv_setup_large_small_box">"这台设备只有 %1$s GB 内存，不够用于大缓冲区。"</string>
+    <string name="tv_setup_large_ok">"这台设备有 %1$s GB 内存，两种都够用。"</string>
     <string name="tv_setup_tunneling_title">"隧道播放"</string>
     <string name="tv_setup_tunneling_reason">"有些盒子开启后会出现快进或音画同步问题，且无法提前读取。如果遇到，请关闭。"</string>
     <plurals name="tv_setup_apply_count">

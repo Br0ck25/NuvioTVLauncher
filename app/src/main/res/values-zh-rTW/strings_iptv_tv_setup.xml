@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="tv_setup_title">"為此裝置設定"</string>
-    <string name="tv_setup_desc">"檢查這台盒子、螢幕和音響系統，並建議設定。"</string>
-    <string name="tv_setup_intro">"讀取這台盒子、螢幕和音響系統支援的功能並建議設定，每項都附帶原因。只套用基於已讀取資訊的建議。“撤銷”會把一切恢復原樣。"</string>
+    <string name="tv_setup_desc">"檢查這台裝置、螢幕和音響系統，並建議設定。"</string>
+    <string name="tv_setup_intro">"讀取這台裝置、螢幕和音響系統支援的功能並建議設定，每項都附帶原因。只套用基於已讀取資訊的建議。“撤銷”會把一切恢復原樣。"</string>
     <string name="tv_setup_checking">"正在檢查此裝置…"</string>
     <string name="tv_setup_fact_memory">"記憶體：%1$s GB"</string>
     <string name="tv_setup_fact_screen">"螢幕：%1$s，%2$s Hz"</string>
@@ -39,7 +39,7 @@
     <string name="tv_setup_afr_single">"此螢幕只提供 %1$s Hz，切換沒有作用，反而可能黑屏。"</string>
     <string name="tv_setup_live_afr_title">"幀率匹配（Live TV）"</string>
     <string name="tv_setup_res_title">"解析度匹配"</string>
-    <string name="tv_setup_res_choice">"決定由電視還是這台盒子放大較低解析度。哪個效果更好取決於你的電視，所以由你決定。"</string>
+    <string name="tv_setup_res_choice">"決定由電視還是這台裝置放大較低解析度。哪個效果更好取決於你的電視，所以由你決定。"</string>
     <string name="tv_setup_res_inert">"此螢幕只有一種解析度，因此這項不起作用。"</string>
     <string name="tv_setup_dv7_title">"杜比視界 Profile 7"</string>
     <string name="tv_setup_dv7_dv_screen">"此螢幕支援杜比視界：“自動”會轉換 Profile 7，使其以杜比視界播放。"</string>
@@ -56,10 +56,10 @@
     <string name="tv_setup_ac3_hdmi">"聲音透過 %1$s 輸出，可傳輸原始格式。強制杜比數字只會降低音質。"</string>
     <string name="tv_setup_ac3_unknown">"聲音不透過 HDMI 輸出（或無法讀取）。只有使用光纖線時才保持開啟。"</string>
     <string name="tv_setup_managed_title">"讓應用程式決定緩衝區大小"</string>
-    <string name="tv_setup_managed_reason">"根據這台盒子的 %1$s GB 記憶體設定，永遠不會用盡。"</string>
+    <string name="tv_setup_managed_reason">"根據這台裝置的 %1$s GB 記憶體設定，永遠不會用盡。"</string>
     <string name="tv_setup_large_title">"允許大緩衝區"</string>
-    <string name="tv_setup_large_small_box">"這台盒子只有 %1$s GB 記憶體，不夠用於大緩衝區。"</string>
-    <string name="tv_setup_large_ok">"這台盒子有 %1$s GB 記憶體，兩種都夠用。"</string>
+    <string name="tv_setup_large_small_box">"這台裝置只有 %1$s GB 記憶體，不夠用於大緩衝區。"</string>
+    <string name="tv_setup_large_ok">"這台裝置有 %1$s GB 記憶體，兩種都夠用。"</string>
     <string name="tv_setup_tunneling_title">"隧道播放"</string>
     <string name="tv_setup_tunneling_reason">"有些盒子開啟後會出現快進或音畫同步問題，且無法提前讀取。如果遇到，請關閉。"</string>
     <plurals name="tv_setup_apply_count">

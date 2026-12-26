@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="tv_setup_title">Sæt op til denne enhed</string>
-    <string name="tv_setup_desc">Tjekker denne boks, skærm og lydsystem og foreslår indstillinger.</string>
-    <string name="tv_setup_intro">Læser, hvad denne boks, skærm og lydsystem understøtter, og foreslår indstillinger, hver med begrundelsen. Kun forslag baseret på det, den kunne læse, anvendes. Fortryd sætter alt tilbage.</string>
+    <string name="tv_setup_desc">Tjekker denne enhed, skærm og lydsystem og foreslår indstillinger.</string>
+    <string name="tv_setup_intro">Læser, hvad denne enhed, skærm og lydsystem understøtter, og foreslår indstillinger, hver med begrundelsen. Kun forslag baseret på det, den kunne læse, anvendes. Fortryd sætter alt tilbage.</string>
     <string name="tv_setup_checking">Tjekker denne enhed…</string>
     <string name="tv_setup_fact_memory">Hukommelse: %1$s GB</string>
     <string name="tv_setup_fact_screen">Skærm: %1$s, %2$s Hz</string>
@@ -39,7 +39,7 @@
     <string name="tv_setup_afr_single">Denne skærm tilbyder kun %1$s Hz, så skift gør intet, men kan gøre billedet sort.</string>
     <string name="tv_setup_live_afr_title">Matchning af billedhastighed (Live TV)</string>
     <string name="tv_setup_res_title">Opløsningstilpasning</string>
-    <string name="tv_setup_res_choice">Afgør, om tv eller denne boks opskalerer lavere opløsninger. Hvad der ser bedst ud, afhænger af dit tv, så det er op til dig.</string>
+    <string name="tv_setup_res_choice">Afgør, om tv eller denne enhed opskalerer lavere opløsninger. Hvad der ser bedst ud, afhænger af dit tv, så det er op til dig.</string>
     <string name="tv_setup_res_inert">Denne skærm har én opløsning, så dette gør intet.</string>
     <string name="tv_setup_dv7_title">Dolby Vision Profile 7</string>
     <string name="tv_setup_dv7_dv_screen">Denne skærm viser Dolby Vision: Auto konverterer Profile 7, så den spiller som Dolby Vision.</string>
@@ -56,10 +56,10 @@
     <string name="tv_setup_ac3_hdmi">Lyd går over %1$s, som bærer de originale formater. At tvinge Dolby Digital sænker kun kvaliteten.</string>
     <string name="tv_setup_ac3_unknown">Lyd går ikke over HDMI (eller kan ikke læses). Behold det kun slået til, hvis du bruger et optisk kabel.</string>
     <string name="tv_setup_managed_title">Lad appen bestemme bufferstørrelsen</string>
-    <string name="tv_setup_managed_reason">Dimensioneret ud fra de %1$s GB hukommelse i denne boks, så den aldrig løber tør.</string>
+    <string name="tv_setup_managed_reason">Dimensioneret ud fra de %1$s GB hukommelse i denne enhed, så den aldrig løber tør.</string>
     <string name="tv_setup_large_title">Tillad en stor buffer</string>
-    <string name="tv_setup_large_small_box">Denne boks har %1$s GB hukommelse, for lidt til en stor buffer.</string>
-    <string name="tv_setup_large_ok">Denne boks har %1$s GB hukommelse, nok uanset hvad.</string>
+    <string name="tv_setup_large_small_box">Denne enhed har %1$s GB hukommelse, for lidt til en stor buffer.</string>
+    <string name="tv_setup_large_ok">Denne enhed har %1$s GB hukommelse, nok uanset hvad.</string>
     <string name="tv_setup_tunneling_title">Tunnelet afspilning</string>
     <string name="tv_setup_tunneling_reason">Nogle bokse har problemer med søgning eller lydsynkronisering med det, og det kan ikke læses på forhånd. Slå det fra, hvis du ser dem.</string>
     <plurals name="tv_setup_apply_count">

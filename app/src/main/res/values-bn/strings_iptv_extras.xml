@@ -766,7 +766,7 @@
     <string name="iptv_rec_move_copy_finish_failed">%1$s-এ কপি শেষ করা যায়নি</string>
     <string name="iptv_rec_problem_no_space">রেকর্ড করতে যথেষ্ট স্টোরেজ নেই</string>
     <string name="iptv_rec_problem_stopped_before_anything">কিছু রেকর্ড হওয়ার আগেই থেমে গেছে</string>
-    <string name="iptv_rec_problem_while_watching_same_provider">%1$s, যখন এই বক্সটি একই প্রোভাইডারের আরেকটি চ্যানেল চালাচ্ছিল (অনেক অ্যাকাউন্টে একবারে একটি সংযোগই চলে)</string>
+    <string name="iptv_rec_problem_while_watching_same_provider">%1$s, যখন এই ডিভাইসটি একই প্রোভাইডারের আরেকটি চ্যানেল চালাচ্ছিল (অনেক অ্যাকাউন্টে একবারে একটি সংযোগই চলে)</string>
     <string name="iptv_rec_problem_portal_format_changed">রেকর্ডিংয়ের সময় পোর্টাল স্ট্রিমের ফরম্যাট বদলে দিয়েছে। নতুন রেকর্ডিং শুরু করুন।</string>
     <string name="iptv_rec_problem_http">প্রোভাইডার HTTP %1$d উত্তর দিয়েছে</string>
     <string name="iptv_rec_problem_storage_ran_out">স্টোরেজ শেষ হয়ে গেছে, তাই আগেই থেমে গেছে</string>
@@ -1035,7 +1035,7 @@
     <string name="iptv_rec_recording_new_episodes_on">%2$s-এ \"%1$s\"-এর নতুন পর্ব রেকর্ড হচ্ছে</string>
     <string name="iptv_rec_recording_every_on">%2$s-এ \"%1$s\"-এর সব রেকর্ড হচ্ছে</string>
     <string name="iptv_rec_manual_recording">\"%1$s\" রেকর্ড হচ্ছে %2$s, %3$s-এ</string>
-    <string name="iptv_rec_missed_off">\"%1$s\" মিস হয়েছে (বক্স বন্ধ বা ঘুমন্ত ছিল)</string>
+    <string name="iptv_rec_missed_off">\"%1$s\" মিস হয়েছে (ডিভাইস বন্ধ বা ঘুমন্ত ছিল)</string>
     <string name="iptv_rec_missed">\"%1$s\" মিস হয়েছে</string>
     <string name="iptv_rec_couldnt_save_portal_changed">\"%1$s\" সেভ করা যায়নি: এর পোর্টাল পরিচয় বদলে গেছে</string>
     <string name="iptv_rec_couldnt_save_archive_id">\"%1$s\" সেভ করা যায়নি: এর পোর্টাল আর্কাইভ শনাক্তকারী নেই</string>

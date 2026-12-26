@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="tv_setup_title">"Nastavit pro toto zařízení"</string>
-    <string name="tv_setup_desc">"Zkontroluje tento box, obrazovku a zvukový systém a navrhne nastavení."</string>
-    <string name="tv_setup_intro">"Zjistí, co tento box, obrazovka a zvukový systém podporují, a navrhne nastavení, každé s důvodem. Použijí se jen návrhy založené na tom, co se podařilo zjistit. Zpět vrátí vše."</string>
+    <string name="tv_setup_desc">"Zkontroluje toto zařízení, obrazovku a zvukový systém a navrhne nastavení."</string>
+    <string name="tv_setup_intro">"Zjistí, co toto zařízení, obrazovka a zvukový systém podporují, a navrhne nastavení, každé s důvodem. Použijí se jen návrhy založené na tom, co se podařilo zjistit. Zpět vrátí vše."</string>
     <string name="tv_setup_checking">"Kontrola tohoto zařízení…"</string>
     <string name="tv_setup_fact_memory">"Paměť: %1$s GB"</string>
     <string name="tv_setup_fact_screen">"Obrazovka: %1$s, %2$s Hz"</string>
@@ -39,7 +39,7 @@
     <string name="tv_setup_afr_single">"Tato obrazovka nabízí jen %1$s Hz, takže přepínání nic nedělá, ale může obraz zatemnit."</string>
     <string name="tv_setup_live_afr_title">"Přizpůsobení snímkové frekvence (Live TV)"</string>
     <string name="tv_setup_res_title">"Přizpůsobení rozlišení"</string>
-    <string name="tv_setup_res_choice">"Rozhoduje, zda nižší rozlišení zvětšuje TV, nebo tento box. Co vypadá lépe, záleží na vaší TV, takže je to na vás."</string>
+    <string name="tv_setup_res_choice">"Rozhoduje, zda nižší rozlišení zvětšuje TV, nebo toto zařízení. Co vypadá lépe, záleží na vaší TV, takže je to na vás."</string>
     <string name="tv_setup_res_inert">"Tato obrazovka má jedno rozlišení, takže to nic nedělá."</string>
     <string name="tv_setup_dv7_title">"Dolby Vision profil 7"</string>
     <string name="tv_setup_dv7_dv_screen">"Tato obrazovka zobrazuje Dolby Vision: Auto převede profil 7, aby hrál jako Dolby Vision."</string>
@@ -56,10 +56,10 @@
     <string name="tv_setup_ac3_hdmi">"Zvuk jde přes %1$s, které přenáší původní formáty. Vynucení Dolby Digital jen sníží kvalitu."</string>
     <string name="tv_setup_ac3_unknown">"Zvuk nejde přes HDMI (nebo to nelze zjistit). Nechte zapnuté, jen pokud používáte optický kabel."</string>
     <string name="tv_setup_managed_title">"Nechat velikost vyrovnávací paměti na aplikaci"</string>
-    <string name="tv_setup_managed_reason">"Určeno podle %1$s GB paměti tohoto boxu, aby nikdy nedošla."</string>
+    <string name="tv_setup_managed_reason">"Určeno podle %1$s GB paměti tohoto zařízení, aby nikdy nedošla."</string>
     <string name="tv_setup_large_title">"Povolit velkou vyrovnávací paměť"</string>
-    <string name="tv_setup_large_small_box">"Tento box má %1$s GB paměti, příliš málo na velkou vyrovnávací paměť."</string>
-    <string name="tv_setup_large_ok">"Tento box má %1$s GB paměti, dost pro obojí."</string>
+    <string name="tv_setup_large_small_box">"Toto zařízení má %1$s GB paměti, příliš málo na velkou vyrovnávací paměť."</string>
+    <string name="tv_setup_large_ok">"Toto zařízení má %1$s GB paměti, dost pro obojí."</string>
     <string name="tv_setup_tunneling_title">"Tunelované přehrávání"</string>
     <string name="tv_setup_tunneling_reason">"Některé boxy s ním mají problémy s posouváním nebo synchronizací zvuku a to nelze předem zjistit. Pokud je zaznamenáte, vypněte jej."</string>
     <plurals name="tv_setup_apply_count">

@@ -766,7 +766,7 @@
     <string name="iptv_rec_move_copy_finish_failed">không thể sao chép xong tới %1$s</string>
     <string name="iptv_rec_problem_no_space">Không đủ dung lượng để ghi</string>
     <string name="iptv_rec_problem_stopped_before_anything">Đã dừng trước khi ghi được gì</string>
-    <string name="iptv_rec_problem_while_watching_same_provider">%1$s trong lúc hộp này đang phát một kênh khác từ cùng nhà cung cấp (nhiều tài khoản chỉ cho phép một kết nối cùng lúc)</string>
+    <string name="iptv_rec_problem_while_watching_same_provider">%1$s trong lúc thiết bị này đang phát một kênh khác từ cùng nhà cung cấp (nhiều tài khoản chỉ cho phép một kết nối cùng lúc)</string>
     <string name="iptv_rec_problem_portal_format_changed">Cổng đã đổi định dạng luồng trong lúc ghi. Hãy bắt đầu bản ghi mới.</string>
     <string name="iptv_rec_problem_http">Nhà cung cấp trả về HTTP %1$d</string>
     <string name="iptv_rec_problem_storage_ran_out">Hết dung lượng nên dừng sớm</string>
@@ -1035,7 +1035,7 @@
     <string name="iptv_rec_recording_new_episodes_on">Đang ghi các tập mới của \"%1$s\" trên %2$s</string>
     <string name="iptv_rec_recording_every_on">Đang ghi mọi tập \"%1$s\" trên %2$s</string>
     <string name="iptv_rec_manual_recording">Đang ghi \"%1$s\" %2$s lúc %3$s</string>
-    <string name="iptv_rec_missed_off">\"%1$s\" đã bị bỏ lỡ (hộp đã tắt hoặc đang ngủ)</string>
+    <string name="iptv_rec_missed_off">\"%1$s\" đã bị bỏ lỡ (thiết bị đã tắt hoặc đang ngủ)</string>
     <string name="iptv_rec_missed">\"%1$s\" đã bị bỏ lỡ</string>
     <string name="iptv_rec_couldnt_save_portal_changed">\"%1$s\" không thể lưu được: danh tính cổng của chương trình đã thay đổi</string>
     <string name="iptv_rec_couldnt_save_archive_id">\"%1$s\" không thể lưu được: mã kho lưu trữ của cổng không khả dụng</string>

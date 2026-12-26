@@ -766,7 +766,7 @@
     <string name="iptv_rec_move_copy_finish_failed">%1$sへのコピーを完了できませんでした</string>
     <string name="iptv_rec_problem_no_space">録画する十分な空き容量がありません</string>
     <string name="iptv_rec_problem_stopped_before_anything">何も録画される前に停止しました</string>
-    <string name="iptv_rec_problem_while_watching_same_provider">このボックスが同じプロバイダーの別のチャンネルを再生していたため、%1$s（多くのアカウントでは一度に1つの接続しか許可されません）</string>
+    <string name="iptv_rec_problem_while_watching_same_provider">このデバイスが同じプロバイダーの別のチャンネルを再生していたため、%1$s（多くのアカウントでは一度に1つの接続しか許可されません）</string>
     <string name="iptv_rec_problem_portal_format_changed">録画中にポータルがストリーム形式を変更しました。新しい録画を開始してください。</string>
     <string name="iptv_rec_problem_http">プロバイダーがHTTP %1$dで応答しました</string>
     <string name="iptv_rec_problem_storage_ran_out">空き容量がなくなり、途中で停止しました</string>
@@ -1035,7 +1035,7 @@
     <string name="iptv_rec_recording_new_episodes_on">%2$sで「%1$s」の新しいエピソードを録画しています</string>
     <string name="iptv_rec_recording_every_on">%2$sで「%1$s」のすべてを録画しています</string>
     <string name="iptv_rec_manual_recording">「%1$s」を%2$s %3$sに録画しています</string>
-    <string name="iptv_rec_missed_off">「%1$s」は見逃しました（ボックスの電源がオフまたはスリープ状態でした）</string>
+    <string name="iptv_rec_missed_off">「%1$s」は見逃しました（デバイスの電源がオフまたはスリープ状態でした）</string>
     <string name="iptv_rec_missed">「%1$s」は見逃しました</string>
     <string name="iptv_rec_couldnt_save_portal_changed">「%1$s」を保存できませんでした：ポータルのIDが変わりました</string>
     <string name="iptv_rec_couldnt_save_archive_id">「%1$s」を保存できませんでした：ポータルのアーカイブIDが利用できません</string>

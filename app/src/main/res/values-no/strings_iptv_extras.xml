@@ -766,7 +766,7 @@
     <string name="iptv_rec_move_copy_finish_failed">kunne ikke fullføre kopieringen til %1$s</string>
     <string name="iptv_rec_problem_no_space">Ikke nok lagringsplass til å ta opp</string>
     <string name="iptv_rec_problem_stopped_before_anything">Stoppet før noe ble tatt opp</string>
-    <string name="iptv_rec_problem_while_watching_same_provider">%1$s mens denne boksen spilte en annen kanal fra samme leverandør (mange kontoer tillater bare én tilkobling om gangen)</string>
+    <string name="iptv_rec_problem_while_watching_same_provider">%1$s mens denne enheten spilte en annen kanal fra samme leverandør (mange kontoer tillater bare én tilkobling om gangen)</string>
     <string name="iptv_rec_problem_portal_format_changed">Portalen byttet strømformat under opptaket. Start et nytt opptak.</string>
     <string name="iptv_rec_problem_http">Leverandøren svarte HTTP %1$d</string>
     <string name="iptv_rec_problem_storage_ran_out">Lagringen tok slutt, så det stoppet tidlig</string>
@@ -1035,7 +1035,7 @@
     <string name="iptv_rec_recording_new_episodes_on">Tar opp nye episoder av «%1$s» på %2$s</string>
     <string name="iptv_rec_recording_every_on">Tar opp alle «%1$s» på %2$s</string>
     <string name="iptv_rec_manual_recording">Tar opp «%1$s» %2$s kl. %3$s</string>
-    <string name="iptv_rec_missed_off">«%1$s» ble gått glipp av (boksen var av eller sov)</string>
+    <string name="iptv_rec_missed_off">«%1$s» ble gått glipp av (enheten var av eller sov)</string>
     <string name="iptv_rec_missed">«%1$s» ble gått glipp av</string>
     <string name="iptv_rec_couldnt_save_portal_changed">«%1$s» kunne ikke lagres: portalidentiteten dens endret seg</string>
     <string name="iptv_rec_couldnt_save_archive_id">«%1$s» kunne ikke lagres: portalarkividentifikatoren dens er utilgjengelig</string>

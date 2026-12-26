@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="tv_setup_title">"Thiết lập cho thiết bị này"</string>
-    <string name="tv_setup_desc">"Kiểm tra hộp, màn hình và hệ thống âm thanh rồi đề xuất cài đặt."</string>
-    <string name="tv_setup_intro">"Đọc những gì hộp, màn hình và hệ thống âm thanh hỗ trợ rồi đề xuất cài đặt, mỗi mục kèm lý do. Chỉ áp dụng đề xuất dựa trên thông tin đọc được. Hoàn tác đưa mọi thứ về như cũ."</string>
+    <string name="tv_setup_desc">"Kiểm tra thiết bị, màn hình và hệ thống âm thanh rồi đề xuất cài đặt."</string>
+    <string name="tv_setup_intro">"Đọc những gì thiết bị, màn hình và hệ thống âm thanh hỗ trợ rồi đề xuất cài đặt, mỗi mục kèm lý do. Chỉ áp dụng đề xuất dựa trên thông tin đọc được. Hoàn tác đưa mọi thứ về như cũ."</string>
     <string name="tv_setup_checking">"Đang kiểm tra thiết bị này…"</string>
     <string name="tv_setup_fact_memory">"Bộ nhớ: %1$s GB"</string>
     <string name="tv_setup_fact_screen">"Màn hình: %1$s, %2$s Hz"</string>
@@ -39,7 +39,7 @@
     <string name="tv_setup_afr_single">"Màn hình này chỉ có %1$s Hz, nên chuyển đổi không có tác dụng mà có thể làm tối hình."</string>
     <string name="tv_setup_live_afr_title">"Khớp tốc độ khung hình (Live TV)"</string>
     <string name="tv_setup_res_title">"Khớp độ phân giải"</string>
-    <string name="tv_setup_res_choice">"Quyết định TV hay hộp này phóng to độ phân giải thấp. Cái nào đẹp hơn tùy TV của bạn, nên bạn tự chọn."</string>
+    <string name="tv_setup_res_choice">"Quyết định TV hay thiết bị này phóng to độ phân giải thấp. Cái nào đẹp hơn tùy TV của bạn, nên bạn tự chọn."</string>
     <string name="tv_setup_res_inert">"Màn hình này chỉ có một độ phân giải, nên mục này không có tác dụng."</string>
     <string name="tv_setup_dv7_title">"Dolby Vision Profile 7"</string>
     <string name="tv_setup_dv7_dv_screen">"Màn hình này hiển thị Dolby Vision: Tự động chuyển đổi Profile 7 để phát dưới dạng Dolby Vision."</string>
@@ -56,10 +56,10 @@
     <string name="tv_setup_ac3_hdmi">"Âm thanh đi qua %1$s, vốn mang được định dạng gốc. Ép Dolby Digital chỉ làm giảm chất lượng."</string>
     <string name="tv_setup_ac3_unknown">"Âm thanh không đi qua HDMI (hoặc không đọc được). Chỉ bật nếu bạn dùng cáp quang."</string>
     <string name="tv_setup_managed_title">"Để ứng dụng chọn bộ đệm"</string>
-    <string name="tv_setup_managed_reason">"Tính theo %1$s GB bộ nhớ của hộp này, nên không bao giờ bị thiếu."</string>
+    <string name="tv_setup_managed_reason">"Tính theo %1$s GB bộ nhớ của thiết bị này, nên không bao giờ bị thiếu."</string>
     <string name="tv_setup_large_title">"Cho phép bộ đệm lớn"</string>
-    <string name="tv_setup_large_small_box">"Hộp này có %1$s GB bộ nhớ, quá ít cho bộ đệm lớn."</string>
-    <string name="tv_setup_large_ok">"Hộp này có %1$s GB bộ nhớ, đủ cho cả hai."</string>
+    <string name="tv_setup_large_small_box">"Thiết bị này có %1$s GB bộ nhớ, quá ít cho bộ đệm lớn."</string>
+    <string name="tv_setup_large_ok">"Thiết bị này có %1$s GB bộ nhớ, đủ cho cả hai."</string>
     <string name="tv_setup_tunneling_title">"Phát qua tunnel"</string>
     <string name="tv_setup_tunneling_reason">"Một số hộp gặp lỗi tua hoặc lệch tiếng với tính năng này, và không thể đọc trước được. Hãy tắt nếu bạn gặp."</string>
     <plurals name="tv_setup_apply_count">
