@@ -45,7 +45,6 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.youtube.FOCUS_ROOM
 import com.nuvio.tv.youtube.ItemCard
 import com.nuvio.tv.youtube.NuTubeQueueTitle
-import com.nuvio.tv.youtube.PHONE_SECTION
 import com.nuvio.tv.youtube.PhoneEntry
 import com.nuvio.tv.youtube.ShowNewQueue
 import com.nuvio.tv.youtube.YouTubeViewModel
@@ -114,11 +113,11 @@ private fun MobileNuTubeFeed(
     header: (@Composable () -> Unit)?,
     grid: LazyGridState = rememberLazyGridState(),
 ) {
-    var shown by rememberSaveable { mutableStateOf(mapOf<String, Int>()) }
     val shortsTitle = stringResource(R.string.nutube_tab_shorts)
     val relevantTitle = stringResource(R.string.nutube_subs_most_relevant)
     val latestTitle = stringResource(R.string.nutube_subs_latest)
-    val feed = remember(page, shown) { phoneFeed(page, shown, shortsTitle, relevantTitle, latestTitle) }
+    val moreTitle = stringResource(R.string.nutube_related_suggestions)
+    val feed = remember(page) { phoneFeed(page, shortsTitle, relevantTitle, latestTitle, moreTitle) }
     val across = if (LocalConfiguration.current.screenWidthDp >= TABLET_DP) 2 else 1
     val wide = across == 1 // Pictures reach both edges of a phone
 
@@ -134,7 +133,8 @@ private fun MobileNuTubeFeed(
         if (page.rows.isEmpty()) viewModel.loadMore() else feed.endless?.let(viewModel::loadMoreRow)
     }
     val more = if (page.rows.isEmpty()) page.canLoadMore else feed.endless != null
-    LaunchedEffect(grid, feed.entries.size, more) {
+    // What came may all be on the page already: the next is asked for all the same.
+    LaunchedEffect(grid, page.grid, page.rows, more) {
         if (more) snapshotFlow {
             grid.layoutInfo.let { (it.visibleItemsInfo.lastOrNull()?.index ?: 0) >= it.totalItemsCount - NEAR_END }
         }.collect { near -> if (near) loadNext() }
@@ -198,16 +198,6 @@ private fun MobileNuTubeFeed(
                             { menu(channel) }
                         )
                     }
-                }
-                is PhoneEntry.More -> Box(side.fillMaxWidth().padding(bottom = NuvioTheme.spacing.xl)) {
-                    PageWideButton(
-                        stringResource(R.string.iptv_mx_show_more, entry.count),
-                        {
-                            entry.row?.let(viewModel::loadMoreRow)
-                            shown = shown + (entry.section to (shown[entry.section] ?: PHONE_SECTION) + PHONE_SECTION)
-                        },
-                        Modifier.fillMaxWidth()
-                    )
                 }
             }
         }

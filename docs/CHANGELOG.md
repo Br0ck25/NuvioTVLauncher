@@ -11,6 +11,7 @@ Everything since 1.3.0-beta.2.
 - nuTube on a phone: a cleaner player. Play is in the middle, the seek bar runs along the bottom, and everything used less is behind the gear. A thin line shows how far the video is while the buttons are away.
 - Small window on a phone: a large Play button, full screen and close, with a line for how far the video is.
 - nuTube on a phone: pull any page down to refresh it.
+- nuTube on a phone: every page goes on loading as you scroll, with no Show More button.
 - nuTube: a live video keeps playing in the small window instead of closing.
 - Films and shows: Best quality no longer picks a link your debrid service still has to download, which played a "downloading" clip, while there is one that is ready. Opening a title's page no longer starts such a download either.
 - Films and shows: the first seconds of the video load while its title page is open, so it starts sooner when you press Play. Never on mobile data. Turn it off with Load Before Play (Settings › Playback › Stream Selection).

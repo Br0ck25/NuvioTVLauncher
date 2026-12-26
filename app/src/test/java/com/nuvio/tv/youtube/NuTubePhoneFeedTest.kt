@@ -17,7 +17,7 @@ class NuTubePhoneFeedTest {
     private val shorts = YtRow("Shorts", List(3) { item("s$it", short = true) })
     private val channels = YtRow("Channels", List(5) { item("c$it", kind = YtKind.CHANNEL) })
 
-    private fun feed(page: YtUiState, shown: Map<String, Int> = emptyMap()) = phoneFeed(page, shown, "Shorts", "Most relevant", "Latest")
+    private fun feed(page: YtUiState) = phoneFeed(page, "Shorts", "Most relevant", "Latest", "More")
 
     private fun PhoneFeed.names() = entries.map {
         when (it) {
@@ -27,7 +27,6 @@ class NuTubePhoneFeedTest {
             is PhoneEntry.Shorts -> "shorts ${it.items.size}"
             is PhoneEntry.Channel -> "channel ${it.item.title}"
             is PhoneEntry.Channels -> "channels ${it.items.size}"
-            is PhoneEntry.More -> "more ${it.count}"
         }
     }
 
@@ -53,14 +52,26 @@ class NuTubePhoneFeedTest {
     }
 
     @Test
-    fun `other pages show the first videos of each row, and more when asked`() {
-        val page = YtUiState(tab = YtTab.GAMING, rows = listOf(row("a", 6), row("b", 2), shorts, row("d", 4, more = true)))
+    fun `other pages show the first videos of each row, then the rest as one endless list`() {
+        val again = YtRow("b", listOf(item("b0"), item("a1")))
+        val feed = feed(YtUiState(tab = YtTab.GAMING, rows = listOf(row("a", 6), again, shorts, row("d", 5, more = true), row("e", 5))))
         assertEquals(
-            listOf("# a", "a0", "a1", "a2", "a3", "more 2", "# b", "b0", "b1", "# Shorts", "shorts 3", "# d", "d0", "d1", "d2", "d3", "more 4"),
-            feed(page).names()
+            listOf(
+                "# a", "a0", "a1", "a2", "a3", "# b", "b0", "a1", "# Shorts", "shorts 3", "# d", "d0", "d1", "d2", "d3", "# e", "e0", "e1", "e2", "e3",
+                "# More", "a4", "a5", "d4"
+            ),
+            feed.names()
         )
-        assertNull(feed(page).endless)
-        assertEquals(listOf("# a", "a0", "a1", "a2", "a3", "a4", "a5", "# b"), feed(page, mapOf("a" to 8)).names().take(8))
+        assertEquals(3, feed.endless)
+    }
+
+    @Test
+    fun `what loads comes at the end`() {
+        fun page(count: Int, more: Boolean) = feed(YtUiState(tab = YtTab.NEWS, rows = listOf(row("a", count, more), row("b", 6)))).names()
+        val before = page(5, true)
+        assertEquals(before, page(9, true).take(before.size))
+        assertEquals(before, page(9, false).take(before.size))
+        assertEquals("b5", page(9, false).last())
     }
 
     @Test
