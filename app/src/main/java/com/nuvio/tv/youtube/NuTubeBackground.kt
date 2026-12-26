@@ -135,8 +135,9 @@ object NuTubeBackground {
 
     private fun startAfterLeaving(context: Context, last: Snapshot, mode: CarryOn, settle: Long) {
         val app = context.applicationContext
-        if (last.live) return
-        if (last.durationMs > 0 && last.positionMs >= last.durationMs - END_MARGIN_MS) return
+        // A live one only in the window, which plays it itself (NuTubeLiveWindow).
+        if (last.live && mode != CarryOn.WINDOW) return
+        if (!last.live && last.durationMs > 0 && last.positionMs >= last.durationMs - END_MARGIN_MS) return
         main.postDelayed({
             // Another video (up next, previous, a related pick) took its place, or the app is closing: nothing to carry on.
             if (currentRoute?.startsWith("player") == true || !appVisible) return@postDelayed
@@ -154,6 +155,13 @@ object NuTubeBackground {
         Log.i(TAG, "carrying on ${s.videoId} as $mode from ${s.positionMs / 1000}s")
         appContext = context
         inWindow = mode == CarryOn.WINDOW
+        if (s.live) {
+            InAppMusic.pause()
+            NuTubeLiveWindow.open(s.videoId, plays = !stayPaused)
+            stayPaused = false
+            _videoId.value = s.videoId
+            return
+        }
         _videoId.value = s.videoId
         val song = Song(
             videoId = s.videoId,
@@ -248,7 +256,7 @@ object NuTubeBackground {
         // Keep the exact spot, in case this wasn't the same video and it is opened again later.
         val s = current
         val ctx = appContext
-        if (s != null && ctx != null && s.videoId == id) {
+        if (s != null && ctx != null && s.videoId == id && !s.live) {
             save(ctx, s, InAppMusic.currentPositionMs(), InAppMusic.state.value.durationMs.takeIf { it > 0 } ?: s.durationMs)
         }
         InAppMusic.pause()
@@ -281,6 +289,7 @@ object NuTubeBackground {
         idleJob?.cancel()
         idleJob = null
         _videoId.value = null
+        NuTubeLiveWindow.close()
         com.nuvio.tv.core.media.NowPlaying.forgetInApp()
     }
 
@@ -317,9 +326,11 @@ fun NuTubeBackgroundPlayerHooks(
         val id = videoId ?: return@LaunchedEffect
         kotlinx.coroutines.flow.combine(player.playbackTimeline, player.uiState) { t, ui -> t to ui.isPlaying }
             .collect { (t, playing) ->
-                if (t.duration <= 0) return@collect
-                MusicVideoSession.onProgress(id, t.currentPosition, t.duration, playing)
                 val i = info()
+                val live = t.isLive || i?.isLive == true || arguments?.getString("youtubeLive") == "true"
+                // A live video often has no length.
+                if (t.duration <= 0 && !live) return@collect
+                MusicVideoSession.onProgress(id, t.currentPosition, t.duration, playing)
                 snapshot[0] = NuTubeBackground.Snapshot(
                     videoId = id,
                     title = i?.title ?: arguments?.getString("title").orEmpty(),
@@ -328,7 +339,7 @@ fun NuTubeBackgroundPlayerHooks(
                     positionMs = t.currentPosition,
                     durationMs = t.duration,
                     playing = playing,
-                    live = t.isLive || i?.isLive == true || arguments?.getString("youtubeLive") == "true"
+                    live = live
                 )
             }
     }
@@ -339,7 +350,7 @@ fun NuTubeBackgroundPlayerHooks(
         player.uiState.collect { ui ->
             if (!ui.isPlaying) return@collect
             val carried = NuTubeBackground.videoId.value ?: return@collect
-            if (carried == videoId) {
+            if (carried == videoId && NuTubeLiveWindow.videoId != carried) {
                 val audioAt = InAppMusic.currentPositionMs()
                 // From the small window it starts about where the sound is: another jump would only make it load again.
                 val near = NuTubeHandoff.growing != null && kotlin.math.abs(player.playbackTimeline.value.currentPosition - audioAt) < NEAR_MS

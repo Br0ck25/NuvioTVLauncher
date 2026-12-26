@@ -200,6 +200,8 @@
     <string name="nutube_add_to_playlist">"Запазване в плейлист"</string>
     <string name="nutube_block_channel">"Никога не показвай канала"</string>
     <string name="nutube_not_interested">"Не ме интересува"</string>
+    <string name="nutube_remove_from_history">Премахване от историята на гледане</string>
+    <string name="nutube_history_not_removed">YouTube не го премахна. Опитайте отново след малко.</string>
     <string name="nutube_playlist_tag">"ПЛЕЙЛИСТ"</string>
     <string name="nutube_code_hint">"Ще получите код, който да въведете на %1$s."</string>
     <string name="nutube_scan_code_hint">"Сканирайте с телефона или отворете %1$s и въведете този код:"</string>

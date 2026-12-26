@@ -142,7 +142,9 @@ data class YtItemMenu(
     val pinned: Boolean = false,
     /** The playlist page this card was opened from, when it is one; lets the menu take the video back out. */
     val playlistId: String? = null,
-    val message: String? = null
+    val message: String? = null,
+    /** Opened on the History page (NuTubeHistoryMenu.kt). */
+    val onHistory: Boolean = false
 )
 
 /** What the player needs to start a video. */
@@ -251,7 +253,9 @@ class YouTubeViewModel @Inject constructor(
         val group: MediaGroup?,
         val channelBlockOn: Boolean,
         /** Fork: the card that opened the next page, highlighted again on the way back. */
-        val returnKey: String? = null
+        val returnKey: String? = null,
+        /** Loads this page again ([reloadPage]). */
+        val reload: (() -> Unit)? = null
     )
     /** Fork: the card being opened, for the page [pushPage] saves. */
     internal var pendingReturnKey: String? = null
@@ -264,6 +268,9 @@ class YouTubeViewModel @Inject constructor(
     internal var reloadPage: (() -> Unit)? = null
     /** When the feed last finished loading, used to refresh after the app has been away. */
     internal var lastFeedLoadedAt = 0L
+    /** The page was pulled down and loads again (NuTubePullRefresh.kt), and when that last brought new videos. */
+    internal val refreshing = MutableStateFlow(false)
+    internal val refreshedAt = MutableStateFlow(0L)
     /** The nuTube page has asked for its feed (see ensureLoaded). */
     internal var feedRequested = false
     /** A video was played since the page last loaded (YouTubeAfterWatching). */

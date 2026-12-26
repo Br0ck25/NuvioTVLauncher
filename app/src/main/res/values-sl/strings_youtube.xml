@@ -209,6 +209,8 @@
     <string name="nutube_save_to_playlist">"Shrani na seznam"</string>
     <string name="nutube_block_channel">"Nikoli ne prikaži tega kanala"</string>
     <string name="nutube_not_interested">"Ne zanima me"</string>
+    <string name="nutube_remove_from_history">Odstrani iz zgodovine ogledov</string>
+    <string name="nutube_history_not_removed">YouTube ga ni odstranil. Poskusite znova čez trenutek.</string>
     <string name="nutube_playlist_tag">"SEZNAM"</string>
     <string name="nutube_code_hint">"Prejeli boste kodo za vnos na %1$s."</string>
     <string name="nutube_scan_code_hint">"Skenirajte s telefonom ali obiščite %1$s in vnesite to kodo:"</string>

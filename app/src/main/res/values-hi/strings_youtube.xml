@@ -209,6 +209,8 @@
     <string name="nutube_save_to_playlist">"प्लेलिस्ट में सेव करें"</string>
     <string name="nutube_block_channel">"यह चैनल कभी न दिखाएँ"</string>
     <string name="nutube_not_interested">"दिलचस्पी नहीं"</string>
+    <string name="nutube_remove_from_history">देखने के इतिहास से हटाएँ</string>
+    <string name="nutube_history_not_removed">YouTube ने इसे नहीं हटाया। थोड़ी देर में फिर कोशिश करें।</string>
     <string name="nutube_playlist_tag">"प्लेलिस्ट"</string>
     <string name="nutube_code_hint">"आपको %1$s पर डालने के लिए कोड मिलेगा।"</string>
     <string name="nutube_scan_code_hint">"फ़ोन से स्कैन करें, या %1$s पर जाकर यह कोड लिखें:"</string>

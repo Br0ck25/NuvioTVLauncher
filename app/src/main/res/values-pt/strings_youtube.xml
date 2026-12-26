@@ -58,6 +58,8 @@
     <string name="nutube_add_to_playlist">"Guardar numa playlist"</string>
     <string name="nutube_block_channel">Bloquear este canal</string>
     <string name="nutube_not_interested">Não estou interessado</string>
+    <string name="nutube_remove_from_history">Remover do histórico de visualizações</string>
+    <string name="nutube_history_not_removed">O YouTube não o removeu. Tente novamente daqui a pouco.</string>
     <string name="nutube_see_all">Ver tudo</string>
     <string name="nutube_resume">Retomar</string>
     <string name="nutube_channel_tag">CANAL</string>

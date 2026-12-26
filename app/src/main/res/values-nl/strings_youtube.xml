@@ -58,6 +58,8 @@
     <string name="nutube_add_to_playlist">Toevoegen aan afspeellijst</string>
     <string name="nutube_block_channel">Blokkeer dit kanaal</string>
     <string name="nutube_not_interested">Niet geïnteresseerd</string>
+    <string name="nutube_remove_from_history">Verwijderen uit kijkgeschiedenis</string>
+    <string name="nutube_history_not_removed">YouTube heeft de video niet verwijderd. Probeer het zo opnieuw.</string>
     <string name="nutube_see_all">Bekijk alles</string>
     <string name="nutube_resume">Hervatten</string>
     <string name="nutube_channel_tag">KANAAL</string>

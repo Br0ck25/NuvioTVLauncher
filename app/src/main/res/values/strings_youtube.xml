@@ -65,6 +65,8 @@
     <string name="nutube_add_to_playlist">Save to a playlist</string>
     <string name="nutube_block_channel">Never show this channel</string>
     <string name="nutube_not_interested">Not interested</string>
+    <string name="nutube_remove_from_history">Remove from watch history</string>
+    <string name="nutube_history_not_removed">YouTube didn\'t remove it. Try again in a moment.</string>
     <string name="nutube_see_all">See all</string>
     <string name="nutube_resume">Resume</string>
     <string name="nutube_channel_tag">CHANNEL</string>

@@ -201,6 +201,8 @@
     <string name="nutube_add_to_playlist">"保存到播放列表"</string>
     <string name="nutube_block_channel">"不再显示此频道"</string>
     <string name="nutube_not_interested">"不感兴趣"</string>
+    <string name="nutube_remove_from_history">从观看记录中移除</string>
+    <string name="nutube_history_not_removed">YouTube 未能移除。请稍后再试。</string>
     <string name="nutube_playlist_tag">"播放列表"</string>
     <string name="nutube_code_hint">"你将获得一个代码，在 %1$s 输入。"</string>
     <string name="nutube_scan_code_hint">"用手机扫描，或访问 %1$s 并输入此代码："</string>

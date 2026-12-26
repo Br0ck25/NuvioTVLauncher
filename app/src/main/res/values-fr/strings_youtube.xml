@@ -58,6 +58,8 @@
     <string name="nutube_add_to_playlist">Ajouter à la playlist</string>
     <string name="nutube_block_channel">Bloquer cette chaîne</string>
     <string name="nutube_not_interested">Pas intéressé</string>
+    <string name="nutube_remove_from_history">Retirer de l\'historique des vidéos regardées</string>
+    <string name="nutube_history_not_removed">YouTube ne l\'a pas retirée. Réessayez dans un instant.</string>
     <string name="nutube_see_all">Voir tout</string>
     <string name="nutube_resume">Reprendre</string>
     <string name="nutube_channel_tag">CANAL</string>

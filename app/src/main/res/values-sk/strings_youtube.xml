@@ -200,6 +200,8 @@
     <string name="nutube_add_to_playlist">"Uložiť do playlistu"</string>
     <string name="nutube_block_channel">"Tento kanál už nezobrazovať"</string>
     <string name="nutube_not_interested">"Nemám záujem"</string>
+    <string name="nutube_remove_from_history">Odstrániť z histórie pozerania</string>
+    <string name="nutube_history_not_removed">YouTube ho neodstránil. Skúste to o chvíľu znova.</string>
     <string name="nutube_playlist_tag">"PLAYLIST"</string>
     <string name="nutube_code_hint">"Dostanete kód, ktorý zadáte na %1$s."</string>
     <string name="nutube_scan_code_hint">"Naskenujte telefónom alebo navštívte %1$s a zadajte tento kód:"</string>

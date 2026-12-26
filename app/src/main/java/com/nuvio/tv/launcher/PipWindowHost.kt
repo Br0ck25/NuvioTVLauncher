@@ -93,6 +93,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.youtube.NuTubeWindowPicture
 import com.nuvio.tv.youtube.NuTubeBackground
 import com.nuvio.tv.youtube.NuTubeHandoff
+import com.nuvio.tv.youtube.NuTubeLiveWindow
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 import androidx.compose.ui.util.lerp
@@ -116,10 +117,11 @@ fun BoxScope.PipWindowHost() {
     val growing = NuTubeHandoff.growing != null && rememberIsMobileView()
     val videoId = arriving ?: carried?.takeIf { NuTubeBackground.inWindow && live == null && (!overPlayer || growing) }
     val camera = rememberCameraPlayer(filmPlaying = overPlayer)
+    val liveVideo = videoId != null && videoId == NuTubeLiveWindow.videoId
     val closeOther = {
         if (live != null) live.close() else if (videoId != null) {
             NuTubeBackground.stop()
-            InAppMusic.stopAndClear(context)
+            if (!liveVideo) InAppMusic.stopAndClear(context)
         }
     }
     // One window: the one opened last has it.
@@ -135,11 +137,12 @@ fun BoxScope.PipWindowHost() {
     val playing = when {
         camera != null -> cameraState != CameraPlayer.State.PAUSED && cameraState != CameraPlayer.State.FAILED
         live != null -> !live.state.userPaused
+        liveVideo -> NuTubeLiveWindow.playing
         else -> sound.isPlaying || sound.isBuffering
     }
     val onControl by rememberUpdatedState<(PipControl) -> Unit> { control ->
         when (control) {
-            PipControl.PLAY_PAUSE -> if (camera != null) { if (playing) camera.pause() else camera.start() } else if (live != null) live.togglePause() else InAppMusic.toggle()
+            PipControl.PLAY_PAUSE -> if (camera != null) { if (playing) camera.pause() else camera.start() } else if (live != null) live.togglePause() else if (liveVideo) NuTubeLiveWindow.toggle() else InAppMusic.toggle()
             PipControl.EXPAND -> {
                 PipWindow.leave()
                 if (camera != null) CameraView.toFullScreen() else if (videoId != null) { NuTubeHandoff.grow(context, videoId); NuTubeBackground.requestReopen(videoId) } else CalendarNav.openLiveTv()
@@ -167,7 +170,7 @@ fun BoxScope.PipWindowHost() {
         } else if (live != null) {
             LiveTvPipPicture(live)
         } else if (videoId != null) {
-            KeepScreenAwake(sound.isPlaying)
+            KeepScreenAwake(playing)
             NuTubeWindowPicture(videoId)
         }
     }

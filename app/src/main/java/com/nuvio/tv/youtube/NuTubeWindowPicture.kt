@@ -79,6 +79,7 @@ private const val FRAME_MS = 60L
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 @Composable
 internal fun NuTubeWindowPicture(videoId: String) {
+    if (NuTubeLiveWindow.videoId == videoId) { NuTubeLivePicture(videoId); return }
     val context = LocalContext.current
     val player = remember(videoId) {
         ExoPlayer.Builder(context.applicationContext).build().apply {

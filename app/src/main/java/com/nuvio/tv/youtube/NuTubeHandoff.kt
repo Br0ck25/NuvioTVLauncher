@@ -151,7 +151,7 @@ object NuTubeHandoff {
 
     /** Where the player of [videoId] starts when it takes over from its window: a moment ahead, for the time it takes to load. */
     fun startOf(videoId: String?): Long? =
-        if (videoId == null || videoId != growing) null else InAppMusic.currentPositionMs().takeIf { it > 0L }?.plus(LOADING_MS)
+        if (videoId == null || videoId != growing || videoId == NuTubeLiveWindow.videoId) null else InAppMusic.currentPositionMs().takeIf { it > 0L }?.plus(LOADING_MS)
 
     private fun String?.isPlayer() = this?.startsWith("player") == true
 

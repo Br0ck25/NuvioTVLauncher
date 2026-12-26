@@ -58,6 +58,8 @@
     <string name="nutube_add_to_playlist">Добавить в плейлист</string>
     <string name="nutube_block_channel">Заблокировать этот канал</string>
     <string name="nutube_not_interested">Не интересно</string>
+    <string name="nutube_remove_from_history">Удалить из истории просмотра</string>
+    <string name="nutube_history_not_removed">YouTube не удалил видео. Попробуйте ещё раз чуть позже.</string>
     <string name="nutube_see_all">Посмотреть все</string>
     <string name="nutube_resume">Продолжить</string>
     <string name="nutube_channel_tag">КАНАЛ</string>

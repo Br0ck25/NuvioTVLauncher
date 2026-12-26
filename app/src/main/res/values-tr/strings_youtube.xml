@@ -58,6 +58,8 @@
     <string name="nutube_add_to_playlist">Çalma listesine ekle</string>
     <string name="nutube_block_channel">Bu kanalı engelle</string>
     <string name="nutube_not_interested">İlgilenmiyorum</string>
+    <string name="nutube_remove_from_history">İzleme geçmişinden kaldır</string>
+    <string name="nutube_history_not_removed">YouTube bunu kaldırmadı. Biraz sonra tekrar deneyin.</string>
     <string name="nutube_see_all">Tümünü gör</string>
     <string name="nutube_resume">Devam et</string>
     <string name="nutube_channel_tag">KANAL</string>

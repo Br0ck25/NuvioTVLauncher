@@ -199,6 +199,8 @@
     <string name="nutube_add_to_playlist">"প্লেলিস্টে সেভ"</string>
     <string name="nutube_block_channel">"এই চ্যানেল আর দেখাবেন না"</string>
     <string name="nutube_not_interested">"আগ্রহী নই"</string>
+    <string name="nutube_remove_from_history">দেখার ইতিহাস থেকে সরান</string>
+    <string name="nutube_history_not_removed">YouTube এটি সরায়নি। একটু পরে আবার চেষ্টা করুন।</string>
     <string name="nutube_playlist_tag">"প্লেলিস্ট"</string>
     <string name="nutube_code_hint">"%1$s-এ লেখার জন্য একটি কোড পাবেন।"</string>
     <string name="nutube_scan_code_hint">"ফোন দিয়ে স্ক্যান করুন, অথবা %1$s-এ গিয়ে এই কোড লিখুন:"</string>

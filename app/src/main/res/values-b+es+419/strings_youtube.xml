@@ -193,6 +193,8 @@
     <string name="nutube_add_to_playlist">"Agregar a la playlist"</string>
     <string name="nutube_block_channel">"Bloquear este canal"</string>
     <string name="nutube_not_interested">"No interesado"</string>
+    <string name="nutube_remove_from_history">Quitar del historial de reproducciones</string>
+    <string name="nutube_history_not_removed">YouTube no lo quitó. Vuelve a intentarlo en un momento.</string>
     <string name="nutube_channel_tag">"CANAL"</string>
     <string name="nutube_playlist_tag">"LISTA DE REPRODUCCIÓN"</string>
     <string name="nutube_code_hint">"Recibirás un código para ingresar en %1$s."</string>

@@ -20,7 +20,7 @@ import com.nuvio.tv.youtube.YouTubeViewModel.Companion.TAG
 
 internal fun YouTubeViewModel.text(@StringRes id: Int, vararg args: Any): String =
     context.withAppLocale().getString(id, *args)
-fun YouTubeViewModel.selectTab(tab: YtTab) {
+fun YouTubeViewModel.selectTab(tab: YtTab, keepShowing: Boolean = false) {
     _error.value = null
     YouTubeContentRegion.apply(context)
     // Remember the page being left, if it finished loading.
@@ -40,7 +40,7 @@ fun YouTubeViewModel.selectTab(tab: YtTab) {
         _state.value = cached.first.copy(signedIn = _state.value.signedIn)
         return
     }
-    _state.update { YtUiState(tab = tab, signedIn = it.signedIn, loading = true) }
+    if (!keepShowing) _state.update { YtUiState(tab = tab, signedIn = it.signedIn, loading = true) }
     val rowsSource: (() -> io.reactivex.Observable<List<MediaGroup>>)? = when (tab) {
         YtTab.HOME -> { { content.homeObserve } }
         YtTab.LIVE -> { { content.liveObserve } }
@@ -310,7 +310,7 @@ internal fun YouTubeViewModel.pushPage() {
     val returnKey = pendingReturnKey.also { pendingReturnKey = null } ?: lastPlayedCard()
     // The new page opens at its top, also when the video played last is on it (a channel opened from its video).
     lastPlayedVideoId = null
-    if (!_state.value.loading) backStack.addLast(Page(_state.value, currentGroup, channelBlockOn, returnKey))
+    if (!_state.value.loading) backStack.addLast(Page(_state.value, currentGroup, channelBlockOn, returnKey, reloadPage))
     // A channel's header, the Subscriptions rows and the search chips are their page's alone.
     _state.update { it.copy(channel = null, subs = null, search = null, isPlaylist = false) }
 }
@@ -326,7 +326,7 @@ fun YouTubeViewModel.back(): Boolean {
     openedPlaylistId = null
     val page = backStack.removeLastOrNull() ?: return false
     loadJob?.cancel()
-    reloadPage = null
+    reloadPage = page.reload
     currentGroup = page.group
     channelBlockOn = page.channelBlockOn
     _state.value = page.state.copy(loading = false)

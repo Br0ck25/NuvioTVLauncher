@@ -2,6 +2,7 @@ package com.nuvio.tv.youtube
 
 import com.nuvio.tv.mobile.MobileNuTubeChannel
 import com.nuvio.tv.mobile.besideMenuPill
+import com.nuvio.tv.mobile.MobilePullRefresh
 import com.nuvio.tv.mobile.mobileTabSwipe
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.components.NUVIO_TAB_ROUND
@@ -48,6 +49,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import kotlinx.coroutines.flow.drop
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -288,6 +290,8 @@ fun YouTubeScreen(
     val pageStartInset = if (upright) 0.dp else com.nuvio.tv.LocalForkPageInset.current + YouTubeEdgeInset
     val pageEndInset = if (upright) 0.dp else YouTubeEdgeInset
     var phoneTopTick by remember { mutableIntStateOf(0) }
+    // New videos after a pull: the page shows them, not the one it stood at.
+    LaunchedEffect(viewModel) { viewModel.refreshedAt.drop(1).collect { phoneTopTick++ } }
 
     // Leaving the search behind (another tab, a card, settings) should put the magnifier back,
     // not leave a text box sitting in the header of the next page.
@@ -467,7 +471,8 @@ fun YouTubeScreen(
         val channelTabs = state.channel?.allTabs.orEmpty()
         val swipe = if (state.subTitle == null) Modifier.mobileTabSwipe(tabs.indexOf(state.tab), tabs.size) { collapseSearch(); viewModel.selectTab(tabs[it]) }
             else Modifier.mobileTabSwipe(channelTabs.indexOf(state.channel?.tab), channelTabs.size) { viewModel.selectChannelTab(channelTabs[it]) }
-        Box(Modifier.fillMaxSize().then(swipe)) { Content(
+        val refreshing by viewModel.refreshing.collectAsState()
+        MobilePullRefresh(refreshing, viewModel::pullRefresh, Modifier.fillMaxSize().then(swipe)) { Content(
             page = state,
             account = account,
             viewModel = viewModel,

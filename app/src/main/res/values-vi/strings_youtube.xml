@@ -199,6 +199,8 @@
     <string name="nutube_add_to_playlist">"Lưu vào danh sách phát"</string>
     <string name="nutube_block_channel">"Không bao giờ hiện kênh này"</string>
     <string name="nutube_not_interested">"Không quan tâm"</string>
+    <string name="nutube_remove_from_history">Xóa khỏi danh sách video đã xem</string>
+    <string name="nutube_history_not_removed">YouTube chưa xóa video này. Hãy thử lại sau giây lát.</string>
     <string name="nutube_playlist_tag">"DANH SÁCH PHÁT"</string>
     <string name="nutube_code_hint">"Bạn sẽ nhận được mã để nhập tại %1$s."</string>
     <string name="nutube_scan_code_hint">"Quét bằng điện thoại, hoặc truy cập %1$s và nhập mã này:"</string>

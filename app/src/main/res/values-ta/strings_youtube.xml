@@ -209,6 +209,8 @@
     <string name="nutube_save_to_playlist">"பிளேலிஸ்ட்டில் சேமி"</string>
     <string name="nutube_block_channel">"இந்தச் சேனலை ஒருபோதும் காட்டாதே"</string>
     <string name="nutube_not_interested">"ஆர்வமில்லை"</string>
+    <string name="nutube_remove_from_history">பார்த்த வரலாற்றிலிருந்து அகற்று</string>
+    <string name="nutube_history_not_removed">YouTube இதை அகற்றவில்லை. சிறிது நேரத்தில் மீண்டும் முயற்சிக்கவும்.</string>
     <string name="nutube_playlist_tag">"பிளேலிஸ்ட்"</string>
     <string name="nutube_code_hint">"%1$s இல் உள்ளிட வேண்டிய குறியீடு கிடைக்கும்."</string>
     <string name="nutube_scan_code_hint">"ஃபோனால் ஸ்கேன் செய்யவும், அல்லது %1$s க்குச் சென்று இந்தக் குறியீட்டைத் தட்டச்சு செய்யவும்:"</string>

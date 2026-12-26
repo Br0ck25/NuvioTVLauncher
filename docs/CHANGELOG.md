@@ -7,6 +7,9 @@ One plain line per change, added in the commit that makes it. This is the source
 Everything since 1.3.0-beta.2.
 
 - Setup Sync: its messages say your setup is encrypted, instead of "locked".
+- nuTube: hold a video on the History tab to remove it from your watch history.
+- nuTube on a phone: pull any page down to refresh it.
+- nuTube: a live video keeps playing in the small window instead of closing.
 - Films and shows: Best quality no longer picks a link your debrid service still has to download, which played a "downloading" clip, while there is one that is ready. Opening a title's page no longer starts such a download either.
 - Films and shows: the first seconds of the video load while its title page is open, so it starts sooner when you press Play. Never on mobile data. Turn it off with Load Before Play (Settings › Playback › Stream Selection).
 - Films and shows: auto-play starts as soon as a good source is ready, instead of waiting for every source or the full auto-play wait.

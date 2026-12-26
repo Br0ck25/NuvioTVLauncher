@@ -198,6 +198,8 @@
     <string name="nutube_add_to_playlist">"Spremi na popis"</string>
     <string name="nutube_block_channel">"Više ne prikazuj ovaj kanal"</string>
     <string name="nutube_not_interested">"Ne zanima me"</string>
+    <string name="nutube_remove_from_history">Ukloni iz povijesti gledanja</string>
+    <string name="nutube_history_not_removed">YouTube ga nije uklonio. Pokušaj ponovno za koji trenutak.</string>
     <string name="nutube_playlist_tag">"POPIS"</string>
     <string name="nutube_code_hint">"Dobit ćeš kod koji upisuješ na %1$s."</string>
     <string name="nutube_scan_code_hint">"Skeniraj mobitelom ili posjeti %1$s i upiši ovaj kod:"</string>

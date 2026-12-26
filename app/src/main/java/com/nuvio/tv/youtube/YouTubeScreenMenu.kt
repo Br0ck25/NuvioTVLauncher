@@ -31,6 +31,7 @@ internal fun YouTubeItemMenuDialog(
     onTogglePinned: () -> Unit,
     onDeletePlaylist: () -> Unit,
     onNotInterested: () -> Unit,
+    onRemoveFromHistory: () -> Unit,
     onBlockChannel: () -> Unit,
     onRemoveFromPlaylist: () -> Unit,
     onDownload: () -> Unit,
@@ -161,7 +162,9 @@ internal fun YouTubeItemMenuDialog(
                 if (isVideo && menu.playlistId != null && menu.signedIn) {
                     NuvioMenuRow(stringResource(R.string.nutube_remove_from_this_playlist), onClick = onRemoveFromPlaylist, enabled = !menu.busy)
                 }
-                if (isVideo) {
+                if (isVideo && menu.onHistory) {
+                    NuvioMenuRow(stringResource(R.string.nutube_remove_from_history), onClick = onRemoveFromHistory, enabled = !menu.busy)
+                } else if (isVideo) {
                     NuvioMenuRow(stringResource(R.string.nutube_not_interested), onClick = onNotInterested, enabled = !menu.busy)
                 }
                 if (rowTitle != null) {
