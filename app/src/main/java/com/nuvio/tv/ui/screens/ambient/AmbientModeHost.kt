@@ -13,6 +13,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import com.nuvio.tv.ui.screens.home.ContinueWatchingItem
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.unit.dp
@@ -33,11 +35,14 @@ fun AmbientModeHost(
     allowed: Boolean,
     musicActive: Boolean = false,
     onShown: () -> Unit,
+    homeContinueWatching: () -> List<ContinueWatchingItem>? = { null },
     viewModel: AmbientModeViewModel = hiltViewModel()
 ) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val isShowing by controller.isShowing.collectAsStateWithLifecycle()
-    val slides by viewModel.slides.collectAsStateWithLifecycle()
+    val profileSlides by viewModel.slides.collectAsStateWithLifecycle()
+    val profileId by viewModel.profileId.collectAsStateWithLifecycle()
+    val slides = if (profileSlides.profileId == profileId) profileSlides.items else emptyList()
     val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     // Music playing in the background blocks the screensaver unless the viewer has allowed it.
     val active = settings.enabled && allowed &&
@@ -65,15 +70,16 @@ fun AmbientModeHost(
             (localView.context.getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager)
                 ?.hideSoftInputFromWindow(localView.windowToken, 0)
             onShown()
-            viewModel.onShown()
+            viewModel.onShown(homeContinueWatching)
         }
     }
 
     if (isShowing) {
         val view = LocalView.current
-        DisposableEffect(view) {
-            view.keepScreenOn = true
-            onDispose { view.keepScreenOn = false }
+        DisposableEffect(view, settings.allowTvSleep) {
+            val previous = view.keepScreenOn
+            view.keepScreenOn = !settings.allowTvSleep
+            onDispose { view.keepScreenOn = previous }
         }
     }
 
@@ -83,12 +89,15 @@ fun AmbientModeHost(
         exit = fadeOut(tween(400))
     ) {
         androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
-            AmbientSlideshow(
-                slides = slides,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .pointerInput(Unit) { detectTapGestures { controller.dismiss() } }
-            )
+            key(profileId) {
+                AmbientSlideshow(
+                    slides = slides,
+                    slideHoldSeconds = settings.slideHoldSeconds,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .pointerInput(Unit) { detectTapGestures { controller.dismiss() } }
+                )
+            }
             // A large clock with the date and weather under it, top right where Home's clock is.
             com.nuvio.tv.ui.screens.home.ScreensaverClock(
                 Modifier
