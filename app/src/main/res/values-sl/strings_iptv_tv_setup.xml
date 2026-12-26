@@ -76,4 +76,6 @@
     </plurals>
     <string name="best_match_title">"Najboljše ujemanje"</string>
     <string name="best_match_sub">"Vire išče takoj, ko se odpre stran naslova, in izbere najboljšega za to napravo, da je pripravljen, ko pritisnete Predvajaj. Izbira je prikazana pod naslovom in kot Predvajaj najboljše na vrhu seznama virov. Izklopite, če kateri dodatek ob iskanju dodaja ali prenaša vsebino."</string>
+    <string name="load_before_play_title">Naloži pred predvajanjem</string>
+    <string name="load_before_play_sub">Naloži prve sekunde izbranega videa, ko je stran naslova odprta, da se po pritisku na Predvajaj začne hitreje. Porabi nekaj podatkov, tudi če ga ne predvajate. Nikoli prek mobilnih podatkov.</string>
 </resources>

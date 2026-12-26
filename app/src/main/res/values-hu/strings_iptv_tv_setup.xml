@@ -72,4 +72,6 @@
     </plurals>
     <string name="best_match_title">"Legjobb találat"</string>
     <string name="best_match_sub">"Egy cím oldalának megnyitásakor rögtön forrásokat keres, és kiválasztja a legjobbat ehhez az eszközhöz, hogy a Lejátszásnál kész legyen. A választás a cím alatt látszik, és a forráslista tetején Legjobb lejátszása néven. Kapcsold ki, ha egy kiegészítő kereséskor tartalmat ad hozzá vagy tölt le."</string>
+    <string name="load_before_play_title">Betöltés lejátszás előtt</string>
+    <string name="load_before_play_sub">Betölti a kiválasztott videó első másodperceit, amíg a cím oldala nyitva van, így gyorsabban indul, amikor megnyomod a Lejátszást. Akkor is használ némi adatot, ha nem játszod le. Mobiladaton soha.</string>
 </resources>

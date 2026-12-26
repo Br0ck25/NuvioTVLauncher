@@ -72,4 +72,6 @@
     </plurals>
     <string name="best_match_title">"Përputhja më e mirë"</string>
     <string name="best_match_sub">"Kërkon burime sapo hapet faqja e një titulli dhe zgjedh më të mirin për këtë pajisje, që të jetë gati kur shtyp Luaj. Zgjedhja shfaqet nën titull dhe si Luaj më të mirin në krye të listës së burimeve. Çaktivizoje nëse një shtesë shton ose shkarkon përmbajtje kur kërkohet."</string>
+    <string name="load_before_play_title">Ngarko para luajtjes</string>
+    <string name="load_before_play_sub">Ngarkon sekondat e para të videos së zgjedhur ndërsa faqja e titullit është e hapur, që të nisë më shpejt kur shtypni Luaj. Përdor pak të dhëna edhe nëse nuk e luani. Kurrë me të dhëna celulare.</string>
 </resources>

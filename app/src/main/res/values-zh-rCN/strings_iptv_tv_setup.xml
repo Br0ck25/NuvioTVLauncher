@@ -70,4 +70,6 @@
     </plurals>
     <string name="best_match_title">"最佳匹配"</string>
     <string name="best_match_sub">"影片页面一打开就搜索来源，并为此设备挑选最佳来源，按播放时即可就绪。所选来源显示在标题下方，并以“播放最佳”显示在来源列表顶部。如果某个扩展在被搜索时会添加或抓取内容，请关闭此项。"</string>
+    <string name="load_before_play_title">播放前加载</string>
+    <string name="load_before_play_sub">打开影片页面时先加载所选视频的前几秒，按下播放后能更快开始。即使不播放也会用掉一些流量。从不使用移动数据。</string>
 </resources>

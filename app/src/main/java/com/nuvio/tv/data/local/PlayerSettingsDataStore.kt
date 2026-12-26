@@ -135,6 +135,7 @@ class PlayerSettingsDataStore @Inject constructor(
     internal val preloadNextEpisodeSourcesKey = booleanPreferencesKey("preload_next_episode_sources")
     // Best Match replaced "Search Sources Before Play"; the old key is read so an earlier "off" carries over.
     internal val bestMatchKey = booleanPreferencesKey("best_match")
+    internal val loadBeforePlayKey = booleanPreferencesKey("load_before_play")
     private val searchSourcesBeforePlayLegacyKey = booleanPreferencesKey("search_sources_before_play")
     private val migrationAutoPlayBestQualityDefaultDoneKey = booleanPreferencesKey("migration_auto_play_best_quality_default_done")
     internal val stillWatchingEnabledKey = booleanPreferencesKey("still_watching_enabled")
@@ -611,6 +612,7 @@ class PlayerSettingsDataStore @Inject constructor(
                     prefs[streamAutoPlayTimeoutSecondsKey]
                 ),
                 preloadNextEpisodeSources = prefs[preloadNextEpisodeSourcesKey] ?: false,
+                loadBeforePlay = prefs[loadBeforePlayKey] ?: true,
                 bestMatch = prefs[bestMatchKey] ?: prefs[searchSourcesBeforePlayLegacyKey] ?: true,
                 stillWatchingEnabled = prefs[stillWatchingEnabledKey] ?: false,
                 stillWatchingEpisodeThreshold = prefs[stillWatchingEpisodeThresholdKey]

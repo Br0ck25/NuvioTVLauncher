@@ -72,4 +72,6 @@
     </plurals>
     <string name="best_match_title">"Beste treff"</string>
     <string name="best_match_sub">"Søker etter kilder så snart en tittels side åpnes, og velger den beste for denne enheten, slik at den er klar når du trykker på Spill av. Valget vises under tittelen og som Spill beste øverst i kildelisten. Slå dette av hvis et tillegg legger til eller henter innhold når det søkes i."</string>
+    <string name="load_before_play_title">Last inn før avspilling</string>
+    <string name="load_before_play_sub">Laster inn de første sekundene av den valgte videoen mens tittelsiden er åpen, så den starter raskere når du trykker på Spill av. Bruker litt data selv om du ikke spiller den av. Aldri på mobildata.</string>
 </resources>

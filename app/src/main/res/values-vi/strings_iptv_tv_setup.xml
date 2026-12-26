@@ -70,4 +70,6 @@
     </plurals>
     <string name="best_match_title">"Khớp nhất"</string>
     <string name="best_match_sub">"Tìm nguồn ngay khi mở trang của một tựa và chọn nguồn tốt nhất cho thiết bị này, để sẵn sàng khi bạn nhấn Phát. Nguồn được chọn hiện dưới tên và là Phát bản tốt nhất ở đầu danh sách nguồn. Hãy tắt nếu có tiện ích tự thêm hoặc tải nội dung khi được tìm kiếm."</string>
+    <string name="load_before_play_title">Tải trước khi phát</string>
+    <string name="load_before_play_sub">Tải vài giây đầu của video đã chọn trong khi trang tiêu đề đang mở, để bắt đầu nhanh hơn khi bạn nhấn Phát. Dùng một ít dữ liệu ngay cả khi bạn không phát. Không bao giờ dùng dữ liệu di động.</string>
 </resources>

@@ -76,4 +76,6 @@
     </plurals>
     <string name="best_match_title">"Najlepszy wybór"</string>
     <string name="best_match_sub">"Szuka źródeł od razu po otwarciu strony tytułu i wybiera najlepsze dla tego urządzenia, by było gotowe, gdy naciśniesz Odtwórz. Wybór widać pod tytułem i jako Odtwórz najlepsze na górze listy źródeł. Wyłącz, jeśli dodatek przy wyszukiwaniu dodaje lub pobiera treści."</string>
+    <string name="load_before_play_title">Wczytaj przed odtworzeniem</string>
+    <string name="load_before_play_sub">Wczytuje pierwsze sekundy wybranego filmu, gdy strona tytułu jest otwarta, aby szybciej ruszył po naciśnięciu Odtwórz. Zużywa trochę danych, nawet jeśli go nie odtworzysz. Nigdy przez dane komórkowe.</string>
 </resources>

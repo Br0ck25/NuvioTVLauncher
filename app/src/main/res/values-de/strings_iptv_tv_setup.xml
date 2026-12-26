@@ -72,4 +72,6 @@
     </plurals>
     <string name="best_match_title">"Beste Wahl"</string>
     <string name="best_match_sub">"Sucht nach Quellen, sobald die Seite eines Titels geöffnet wird, und wählt die beste für dieses Gerät, damit sie beim Drücken auf Abspielen bereit ist. Die Wahl steht unter dem Titel und als Beste abspielen oben in der Quellenliste. Schalte das aus, wenn ein Add-on beim Suchen Inhalte hinzufügt oder herunterlädt."</string>
+    <string name="load_before_play_title">Vor dem Abspielen laden</string>
+    <string name="load_before_play_sub">Lädt die ersten Sekunden des gewählten Videos, während die Titelseite offen ist, damit es beim Drücken von Abspielen schneller startet. Verbraucht etwas Daten, auch wenn du es nicht abspielst. Nie über mobile Daten.</string>
 </resources>

@@ -76,4 +76,6 @@
     </plurals>
     <string name="best_match_title">"Geriausias atitikmuo"</string>
     <string name="best_match_sub">"Ieško šaltinių vos atidarius kūrinio puslapį ir parenka geriausią šiame įrenginyje, kad būtų paruoštas, kai paspausite Leisti. Pasirinkimas rodomas po pavadinimu ir kaip „Leisti geriausią“ šaltinių sąrašo viršuje. Išjunkite, jei koks nors priedas ieškant prideda ar siunčia turinį."</string>
+    <string name="load_before_play_title">Įkelti prieš paleidžiant</string>
+    <string name="load_before_play_sub">Įkelia pirmąsias parinkto vaizdo įrašo sekundes, kol atidarytas kūrinio puslapis, kad paspaudus Leisti jis prasidėtų greičiau. Naudoja šiek tiek duomenų, net jei nepaleidžiate. Niekada per mobiliuosius duomenis.</string>
 </resources>

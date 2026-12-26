@@ -72,4 +72,6 @@
     </plurals>
     <string name="best_match_title">"Bästa matchning"</string>
     <string name="best_match_sub">"Söker efter källor så fort en titels sida öppnas och väljer den bästa för den här enheten, så att den är redo när du trycker på Spela. Valet visas under titeln och som Spela bästa överst i källistan. Stäng av om ett tillägg lägger till eller hämtar innehåll när det genomsöks."</string>
+    <string name="load_before_play_title">Ladda före uppspelning</string>
+    <string name="load_before_play_sub">Laddar de första sekunderna av den valda videon medan titelsidan är öppen, så att den startar snabbare när du trycker på Spela upp. Använder lite data även om du inte spelar upp den. Aldrig via mobildata.</string>
 </resources>

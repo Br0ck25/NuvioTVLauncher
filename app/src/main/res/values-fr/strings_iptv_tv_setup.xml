@@ -74,4 +74,6 @@
     </plurals>
     <string name="best_match_title">"Meilleur choix"</string>
     <string name="best_match_sub">"Cherche des sources dès l\'ouverture de la page d\'un titre et choisit la meilleure pour cet appareil, prête quand vous appuyez sur Lecture. Le choix s\'affiche sous le titre et comme Lire la meilleure en haut de la liste des sources. Désactivez-le si une extension ajoute ou récupère du contenu lors d\'une recherche."</string>
+    <string name="load_before_play_title">Charger avant la lecture</string>
+    <string name="load_before_play_sub">Charge les premières secondes de la vidéo choisie pendant que la page du titre est ouverte, pour qu’elle démarre plus vite quand vous appuyez sur Lecture. Utilise un peu de données même si vous ne la lisez pas. Jamais en données mobiles.</string>
 </resources>

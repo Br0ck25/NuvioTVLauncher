@@ -76,4 +76,6 @@
     </plurals>
     <string name="best_match_title">"Nejlepší shoda"</string>
     <string name="best_match_sub">"Hledá zdroje hned po otevření stránky titulu a vybere nejlepší pro toto zařízení, takže je připravený, když stisknete Přehrát. Výběr se ukáže pod názvem a jako Přehrát nejlepší nahoře v seznamu zdrojů. Vypněte to, pokud některý doplněk při hledání přidává nebo stahuje obsah."</string>
+    <string name="load_before_play_title">Načíst před přehráním</string>
+    <string name="load_before_play_sub">Načte první sekundy vybraného videa, když je otevřená stránka titulu, takže po stisknutí Přehrát začne dřív. Spotřebuje trochu dat, i když ho nepřehrajete. Nikdy přes mobilní data.</string>
 </resources>

@@ -74,4 +74,6 @@
     </plurals>
     <string name="best_match_title">"Najbolji izbor"</string>
     <string name="best_match_sub">"Traži izvore čim se otvori stranica naslova i bira najbolji za ovaj uređaj, da bude spreman kad pritisneš Pusti. Izbor se prikazuje ispod naslova i kao Pusti najbolji na vrhu liste izvora. Isključi ovo ako neki dodatak pri pretrazi dodaje ili preuzima sadržaj."</string>
+    <string name="load_before_play_title">Učitaj pre puštanja</string>
+    <string name="load_before_play_sub">Učitava prve sekunde izabranog videa dok je stranica naslova otvorena, pa počinje brže kad pritisnete Pusti. Troši nešto podataka i ako ga ne pustite. Nikad na mobilnim podacima.</string>
 </resources>

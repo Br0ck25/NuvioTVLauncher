@@ -3,6 +3,8 @@
     <string name="tv_setup_title">Set up for this device</string>
     <string name="best_match_title">Best Match</string>
     <string name="best_match_sub">Searches for sources as soon as a title\'s page opens and picks the best one for this device, so it is ready when you press Play. The pick shows under the title and as Play Best at the top of the source list. Turn this off if an addon adds or grabs content when it is searched.</string>
+    <string name="load_before_play_title">Load Before Play</string>
+    <string name="load_before_play_sub">Loads the first seconds of the picked video while its title page is open, so it starts sooner when you press Play. Uses some data even if you don\'t play it. Never on mobile data.</string>
     <string name="tv_setup_desc">Checks this device, screen and sound system and suggests settings.</string>
     <string name="tv_setup_intro">Reads what this device, screen and sound system support and suggests settings, each with the reason. Only suggestions based on what it could read are applied. Undo puts everything back.</string>
     <string name="tv_setup_checking">Checking this device…</string>
