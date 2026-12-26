@@ -59,6 +59,8 @@ internal fun YouTubePageOverlays(viewModel: YouTubeViewModel, onPlay: (YtItem) -
     }
     downloading?.let { target -> NuTubeDownloadSheet(target, viewModel) { downloading = null } }
 
+    NuTubeFeedComments(viewModel, onPlay)
+
     val short by viewModel.short.collectAsState()
     short?.let { playing ->
         val details: YouTubePlayerViewModel = hiltViewModel()

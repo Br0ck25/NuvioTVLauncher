@@ -613,6 +613,8 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileNuTubeChannel.kt`: MobileNuTubeChannel(), ChannelTabNote(), ChannelPostCard(), ChannelPictureScroll, LocalChannelPictureScroll, MobileChannelPicture()
 - `MobileNuTubeControls.kt`: MobilePlayerMenuItem, MobileNuTubeActions, MobileNuTubeControls(), nuTubeMenu(), MobileThinProgress(), MobilePipControls(), MobilePipProgress()
 - `MobileNuTubeFeed.kt`: MobileNuTubePages(), NUTUBE_EDGE
+- `MobileNuTubePreviews.kt`: NuTubePhonePreviews, NuTubePhonePreviewsRow(), NuTubePhonePreviewsSwitch(), PreviewSpot, previewPick(), rememberPreviewKey()
+- `MobileNuTubeYou.kt`: MobileNuTubeYou(), YouHeading(), YouCards(), NuTubeBellButton(), QuickButtons()
 - `MobileOverlayList.kt`: OverlayTouch, MobileOverlayTouch(), overlayTap(), mobileTapBeside(), mobileTapWithin(), MobileMenuBackdrop()
 - `MobilePip.kt`: mobilePipFraction(), mobilePipDrag()
 - `MobilePlayBar.kt`: PlayBarTouch, MobilePressable()
@@ -1103,6 +1105,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubePlayerRow.kt`: NuTubePlayerRowSource, LocalNuTubePlayerRow, playerRowVideos(), NuTubePlayerRow()
 - `NuTubePullRefresh.kt`: pullRefresh(), samePage()
 - `NuTubeQueue.kt`: NuTubeQueue, rememberNuTubeQueue(), withQueue(), rememberWithQueue(), NuTubeQueueTitle(), KeepQueueFocus(), ShowNewQueue(), NuTubeQueueRows(), NuTubeQueueMenu(), nuTubeHoldOk()
+- `NuTubeQuickActions.kt`: QuickLikes, quickLike(), quickSave(), NuTubeFeedComments()
 - `NuTubeRepeat.kt`: NuTubeRepeat
 - `NuTubeRowScroll.kt`: rememberNuTubeRowScroll(), nuTubeRowEndFade()
 - `NuTubeSearch.java`
@@ -1123,6 +1126,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeUprightPage.kt`: NuTubeUprightActions, NuTubeUprightPage()
 - `NuTubeWatchSettingRows.kt`: NuTubeSponsorChoiceRows(), NuTubeStillWatchingSettingRow(), NuTubeHiddenRowsSettingRow()
 - `NuTubeWindowPicture.kt`: PictureStep, FIRST_LEAD_MS, MOST_LEAD_MS, nextLead(), pictureStep(), NuTubeWindowPicture()
+- `NuTubeYours.kt`: YtYours, isFiltered, openYours(), checkBell(), bellHasNew()
 - `RefusedLinksPolicy.kt`: RefusedLinksPolicy
 - `YouTubeAccountScopes.kt`: AccountScope, YouTubeAccountScopes
 - `YouTubeAfterWatching.kt`: tabCacheMaxAge(), noteWatched(), refreshAfterWatching()
@@ -1567,6 +1571,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeHeaderRowsTest.kt`: NuTubeHeaderRowsTest
 - `NuTubeLiveWindowTest.kt`: NuTubeLiveWindowTest
 - `NuTubeOldNamesTest.kt`: NuTubeOldNamesTest
+- `NuTubePhoneExtrasTest.kt`: NuTubePhoneExtrasTest
 - `NuTubePhoneFeedTest.kt`: NuTubePhoneFeedTest
 - `NuTubePlaylistTest.kt`: NuTubePlaylistTest
 - `NuTubeQueueRowTest.kt`: NuTubeQueueRowTest

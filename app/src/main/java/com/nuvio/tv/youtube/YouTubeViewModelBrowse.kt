@@ -312,7 +312,7 @@ internal fun YouTubeViewModel.pushPage() {
     lastPlayedVideoId = null
     if (!_state.value.loading) backStack.addLast(Page(_state.value, currentGroup, channelBlockOn, returnKey, reloadPage))
     // A channel's header, the Subscriptions rows and the search chips are their page's alone.
-    _state.update { it.copy(channel = null, subs = null, search = null, isPlaylist = false) }
+    _state.update { it.copy(channel = null, subs = null, search = null, isPlaylist = false, yours = null) }
 }
 /** The card on this page of the video played last: a page opened from the player goes back to it. */
 private fun YouTubeViewModel.lastPlayedCard(): String? {
@@ -324,12 +324,18 @@ private fun YouTubeViewModel.lastPlayedCard(): String? {
 fun YouTubeViewModel.back(): Boolean {
     _error.value = null
     openedPlaylistId = null
-    val page = backStack.removeLastOrNull() ?: return false
+    val page = backStack.removeLastOrNull() ?: run {
+        if (_state.value.subTitle == null) return false
+        // Opened while its tab was still loading, which left nothing to come back to.
+        selectTab(_state.value.tab)
+        return true
+    }
     loadJob?.cancel()
     reloadPage = page.reload
     currentGroup = page.group
     channelBlockOn = page.channelBlockOn
     _state.value = page.state.copy(loading = false)
+    filtersOn = _state.value.isFiltered
     refocusKey.value = page.returnKey // Fork: back onto the card that opened the page
     return true
 }

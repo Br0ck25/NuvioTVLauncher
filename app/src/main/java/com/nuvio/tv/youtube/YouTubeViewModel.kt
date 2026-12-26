@@ -53,6 +53,8 @@ data class YtRow(
     /** Where this row's next page comes from, so scrolling to its end can load more. */
     internal val group: MediaGroup? = null,
     val canLoadMore: Boolean = false,
+    /** On the You page: the list of yours this is the start of. */
+    val all: YtYours? = null
 )
 
 /** The feeds along the top. Grid feeds are one long list; the others are rows of videos. */
@@ -117,7 +119,9 @@ data class YtUiState(
     /** What was searched and which filter chip is picked, while the page is a search. */
     val search: YtSearch? = null,
     /** The page is an opened playlist: a video started from it plays on through it. */
-    val isPlaylist: Boolean = false
+    val isPlaylist: Boolean = false,
+    /** A page of your own, opened from your picture or the bell (NuTubeYours.kt). */
+    val yours: YtYours? = null
 ) {
     val isEmpty get() = rows.isEmpty() && grid.isEmpty() &&
         (subs == null || (subs.relevant.isEmpty() && subs.shorts.isEmpty() && subs.channels.isEmpty()))
@@ -144,7 +148,9 @@ data class YtItemMenu(
     val playlistId: String? = null,
     val message: String? = null,
     /** Opened on the History page (NuTubeHistoryMenu.kt). */
-    val onHistory: Boolean = false
+    val onHistory: Boolean = false,
+    /** Opened with Save under a video: only your playlists. */
+    val saving: Boolean = false
 )
 
 /** What the player needs to start a video. */
@@ -262,6 +268,12 @@ class YouTubeViewModel @Inject constructor(
     /** The Home row of the card whose menu is open, for its Hide this row (NuTubePins.kt); null elsewhere. */
     internal var menuRowTitle: String? = null
     internal val backStack = ArrayDeque<Page>()
+    /** The buttons under a phone's videos (NuTubeQuickActions.kt): what was liked, and whose comments are open. */
+    internal val likes = QuickLikes()
+    internal val commentsOf = MutableStateFlow<YtItem?>(null)
+    /** The bell has something new (NuTubeYours.kt), and when it was last looked for. */
+    internal val bellNew = MutableStateFlow(false)
+    internal var bellCheckedAt = 0L
     internal var currentGroup: MediaGroup? = null
     internal var loadJob: Job? = null
     /** Loads the page being shown again, for its Try again; null after going back to an earlier page. */

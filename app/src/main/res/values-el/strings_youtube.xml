@@ -203,6 +203,12 @@
     <string name="nutube_remove_from_history">Κατάργηση από το ιστορικό παρακολούθησης</string>
     <string name="nutube_history_not_removed">Το YouTube δεν το κατάργησε. Δοκιμάστε ξανά σε λίγο.</string>
     <string name="nutube_when_it_ends">Όταν τελειώσει</string>
+    <string name="nutube_you">Εσείς</string>
+    <string name="nutube_watch_later">Παρακολούθηση αργότερα</string>
+    <string name="nutube_liked_videos">Βίντεο που σας αρέσουν</string>
+    <string name="nutube_new_videos">Νέα βίντεο</string>
+    <string name="nutube_phone_previews">Προεπισκόπηση κατά την κύλιση</string>
+    <string name="nutube_phone_previews_sub">Το βίντεο που φαίνεται παίζει χωρίς ήχο. Ποτέ με δεδομένα κινητής.</string>
     <string name="nutube_playlist_tag">"ΛΙΣΤΑ"</string>
     <string name="nutube_code_hint">"Θα λάβετε κωδικό για εισαγωγή στο %1$s."</string>
     <string name="nutube_scan_code_hint">"Σαρώστε με το τηλέφωνο ή επισκεφθείτε το %1$s και πληκτρολογήστε τον κωδικό:"</string>

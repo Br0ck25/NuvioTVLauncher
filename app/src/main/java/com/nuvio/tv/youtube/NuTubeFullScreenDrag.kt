@@ -35,6 +35,9 @@ import kotlinx.coroutines.launch
 object NuTubeShrink {
     var amount by mutableFloatStateOf(0f)
         internal set
+
+    /** Back on the video, while a player that can do something with it is on screen; true when it did. */
+    internal var onBack: (() -> Boolean)? = null
 }
 
 /** Black behind the video; gone while it is pulled away, so no black hole stays behind. */
@@ -44,7 +47,7 @@ fun Modifier.nuTubeBackdrop(): Modifier = drawBehind { if (NuTubeShrink.amount =
  * Phone, as in the YouTube app. On an upright nuTube video: drag up for full screen, or down to send it to the small
  * window at the bottom right ([onSmall], only when [canShrink]); it follows the finger there and springs back if it's
  * let go too soon ([onReady] as such a drag starts). On a full-screen one: drag down to leave full screen. Works with the finger resting on the video
- * first ([onDrag] ends what the resting did). Goes after the player's tap handling, so a drag is seen before a hold.
+ * first ([onDrag] ends what the resting did). Back does the same as the drag down. Goes after the player's tap handling, so a drag is seen before a hold.
  */
 @Composable
 fun Modifier.nuTubeFullScreenDrag(enabled: Boolean, upright: Boolean, canShrink: () -> Boolean, onDrag: () -> Unit, onReady: () -> Unit = {}, onSmall: () -> Unit): Modifier {
@@ -68,6 +71,27 @@ fun Modifier.nuTubeFullScreenDrag(enabled: Boolean, upright: Boolean, canShrink:
         maxOf(bar, WindowInsets.navigationBars.getBottom(density).toFloat()) - edge
     /** From the middle of the video in its place to the middle of the window. */
     val room by rememberUpdatedState { height: Float -> (page - fraction * height / 2 - height / 2).coerceAtLeast(1f) }
+    DisposableEffect(Unit) {
+        val back = {
+            when {
+                !uprightNow.value -> { NuTubeUpright.toggleFullScreen(false); true }
+                NuTubeShrink.amount > 0f -> true // on its way there
+                !shrinks() -> false
+                else -> {
+                    readying()
+                    dragged()
+                    scope.launch {
+                        animate(0f, 1f) { value, _ -> NuTubeShrink.amount = value.coerceIn(0f, 1f) }
+                        small()
+                    }
+                    true
+                }
+            }
+        }
+        NuTubeShrink.onBack = back
+        // The next video's player can be there before this one goes.
+        onDispose { if (NuTubeShrink.onBack === back) NuTubeShrink.onBack = null }
+    }
     return this
         // Before the layer, so the finger is read on the screen and not on the moving video.
         .pointerInput(Unit) {

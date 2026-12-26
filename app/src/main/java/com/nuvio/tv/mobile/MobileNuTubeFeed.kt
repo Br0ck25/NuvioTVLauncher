@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
@@ -142,6 +144,7 @@ private fun MobileNuTubeFeed(
 
     fun play(item: YtItem, from: List<YtItem>) = viewModel.openCard(item, from, onPlay)
     fun menu(item: YtItem) = viewModel.openMenu(item)
+    val previews by rememberPreviewKey(grid, feed.entries, viewModel)
     LazyVerticalGrid(
         columns = GridCells.Fixed(across * SHORTS_ACROSS),
         state = grid,
@@ -170,22 +173,15 @@ private fun MobileNuTubeFeed(
         ) { entry ->
             val side = Modifier.padding(horizontal = if (wide) NUTUBE_EDGE else 0.dp)
             when (entry) {
-                is PhoneEntry.Heading -> NuvioSectionHeading(nuTubeTitleCase(entry.title), side.padding(top = NuvioTheme.spacing.md, bottom = NuvioTheme.spacing.md))
+                is PhoneEntry.Heading -> if (entry.all != null) YouHeading(entry.title, entry.all, viewModel, side) else NuvioSectionHeading(nuTubeTitleCase(entry.title), side.padding(top = NuvioTheme.spacing.md, bottom = NuvioTheme.spacing.md))
                 is PhoneEntry.Video ->
                     if (entry.small) SmallVideo(entry.item, side, { play(entry.item, entry.from) }, { menu(entry.item) })
-                    else LargeVideo(entry.item, viewModel, wide, page.channel != null, { play(entry.item, entry.from) }, { menu(entry.item) })
+                    else LargeVideo(entry.item, viewModel, wide, page.channel != null, previews == entry.key, { play(entry.item, entry.from) }, { menu(entry.item) })
                 is PhoneEntry.Short -> ShortCard(
                     entry.item, Modifier.fillMaxWidth().padding(NuvioTheme.spacing.xs), { play(entry.item, entry.from) }, { menu(entry.item) }
                 )
-                is PhoneEntry.Shorts -> LazyRow(
-                    Modifier.padding(bottom = NuvioTheme.spacing.xl),
-                    contentPadding = PaddingValues(horizontal = if (wide) NUTUBE_EDGE else 0.dp),
-                    horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
-                ) {
-                    items(entry.items, key = { it.videoId ?: it.title }) { short ->
-                        ShortCard(short, Modifier.width(SHORT_WIDTH), { play(short, entry.items) }, { menu(short) })
-                    }
-                }
+                is PhoneEntry.Gap -> Spacer(Modifier.height(NuvioTheme.spacing.xl))
+                is PhoneEntry.Cards -> YouCards(entry.items, viewModel) { play(it, entry.items) }
                 is PhoneEntry.Channel -> ChannelLine(entry.item, side, { play(entry.item, listOf(entry.item)) }, { menu(entry.item) })
                 is PhoneEntry.Channels -> LazyRow(
                     Modifier.padding(bottom = NuvioTheme.spacing.md),
@@ -228,8 +224,6 @@ private fun QueueRow(queue: YtRow, viewModel: YouTubeViewModel, onPlay: (YtItem)
 
 /** The room at the page's sides. */
 internal val NUTUBE_EDGE = 16.dp
-
-private val SHORT_WIDTH = 168.dp
 
 /** Shorts beside each other in the room of one video. */
 private const val SHORTS_ACROSS = 2

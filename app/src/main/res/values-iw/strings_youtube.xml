@@ -205,6 +205,12 @@
     <string name="nutube_remove_from_history">הסרה מהיסטוריית הצפייה</string>
     <string name="nutube_history_not_removed">YouTube לא הסיר אותו. נסו שוב בעוד רגע.</string>
     <string name="nutube_when_it_ends">כשהסרטון מסתיים</string>
+    <string name="nutube_you">אזור אישי</string>
+    <string name="nutube_watch_later">לצפייה בהמשך</string>
+    <string name="nutube_liked_videos">סרטונים שאהבתי</string>
+    <string name="nutube_new_videos">סרטונים חדשים</string>
+    <string name="nutube_phone_previews">תצוגה מקדימה בזמן גלילה</string>
+    <string name="nutube_phone_previews_sub">הסרטון שמוצג במסך פועל בלי קול. אף פעם לא בנתונים ניידים.</string>
     <string name="nutube_playlist_tag">"רשימת השמעה"</string>
     <string name="nutube_code_hint">"תקבלו קוד להזנה ב-%1$s."</string>
     <string name="nutube_scan_code_hint">"סרקו בטלפון, או היכנסו אל %1$s והקלידו את הקוד:"</string>

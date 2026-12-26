@@ -194,6 +194,12 @@
     <string name="nutube_remove_from_history">Remover do histórico de exibição</string>
     <string name="nutube_history_not_removed">O YouTube não removeu. Tente de novo em instantes.</string>
     <string name="nutube_when_it_ends">Quando terminar</string>
+    <string name="nutube_you">Você</string>
+    <string name="nutube_watch_later">Assistir mais tarde</string>
+    <string name="nutube_liked_videos">Vídeos curtidos</string>
+    <string name="nutube_new_videos">Vídeos novos</string>
+    <string name="nutube_phone_previews">Prévia ao rolar</string>
+    <string name="nutube_phone_previews_sub">O vídeo que está na tela toca sem som. Nunca com dados móveis.</string>
     <string name="nutube_channel_tag">"CANAL"</string>
     <string name="nutube_playlist_tag">"PLAYLIST"</string>
     <string name="nutube_code_hint">"Você receberá um código para inserir em %1$s."</string>

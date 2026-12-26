@@ -61,6 +61,12 @@
     <string name="nutube_remove_from_history">Retirer de l\'historique des vidéos regardées</string>
     <string name="nutube_history_not_removed">YouTube ne l\'a pas retirée. Réessayez dans un instant.</string>
     <string name="nutube_when_it_ends">À la fin</string>
+    <string name="nutube_you">Vous</string>
+    <string name="nutube_watch_later">À regarder plus tard</string>
+    <string name="nutube_liked_videos">Vidéos « J\'aime »</string>
+    <string name="nutube_new_videos">Nouvelles vidéos</string>
+    <string name="nutube_phone_previews">Aperçu pendant le défilement</string>
+    <string name="nutube_phone_previews_sub">La vidéo affichée est lue sans le son. Jamais avec les données mobiles.</string>
     <string name="nutube_see_all">Voir tout</string>
     <string name="nutube_resume">Reprendre</string>
     <string name="nutube_channel_tag">CANAL</string>

@@ -210,6 +210,12 @@
     <string name="nutube_remove_from_history">Ukloni iz historije gledanja</string>
     <string name="nutube_history_not_removed">YouTube ga nije uklonio. Pokušajte ponovo za koji trenutak.</string>
     <string name="nutube_when_it_ends">Kada se završi</string>
+    <string name="nutube_you">Vi</string>
+    <string name="nutube_watch_later">Gledaj kasnije</string>
+    <string name="nutube_liked_videos">Videozapisi koji vam se sviđaju</string>
+    <string name="nutube_new_videos">Novi videozapisi</string>
+    <string name="nutube_phone_previews">Pregled tokom listanja</string>
+    <string name="nutube_phone_previews_sub">Video koji je na ekranu pušta se bez zvuka. Nikad preko mobilnih podataka.</string>
     <string name="nutube_playlist_tag">"PLEJLISTA"</string>
     <string name="nutube_code_hint">"Dobit ćeš kôd koji upisuješ na %1$s."</string>
     <string name="nutube_scan_code_hint">"Skeniraj telefonom ili posjeti %1$s i upiši ovaj kôd:"</string>

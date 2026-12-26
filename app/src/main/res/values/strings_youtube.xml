@@ -68,6 +68,12 @@
     <string name="nutube_remove_from_history">Remove from watch history</string>
     <string name="nutube_history_not_removed">YouTube didn\'t remove it. Try again in a moment.</string>
     <string name="nutube_when_it_ends">When It Ends</string>
+    <string name="nutube_you">You</string>
+    <string name="nutube_watch_later">Watch Later</string>
+    <string name="nutube_liked_videos">Liked Videos</string>
+    <string name="nutube_new_videos">New Videos</string>
+    <string name="nutube_phone_previews">Preview While Scrolling</string>
+    <string name="nutube_phone_previews_sub">The video in view plays without sound. Never on mobile data.</string>
     <string name="nutube_see_all">See all</string>
     <string name="nutube_resume">Resume</string>
     <string name="nutube_channel_tag">CHANNEL</string>

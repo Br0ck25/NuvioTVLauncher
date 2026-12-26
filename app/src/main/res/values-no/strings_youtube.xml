@@ -213,6 +213,12 @@
     <string name="nutube_remove_from_history">Fjern fra seerhistorikken</string>
     <string name="nutube_history_not_removed">YouTube fjernet den ikke. Prøv igjen om litt.</string>
     <string name="nutube_when_it_ends">Når den er ferdig</string>
+    <string name="nutube_you">Du</string>
+    <string name="nutube_watch_later">Se senere</string>
+    <string name="nutube_liked_videos">Videoer du liker</string>
+    <string name="nutube_new_videos">Nye videoer</string>
+    <string name="nutube_phone_previews">Forhåndsvisning ved rulling</string>
+    <string name="nutube_phone_previews_sub">Videoen på skjermen spilles av uten lyd. Aldri med mobildata.</string>
     <string name="nutube_playlist_tag">"SPILLELISTE"</string>
     <string name="nutube_code_hint">"Du får en kode du skriver inn på %1$s."</string>
     <string name="nutube_scan_code_hint">"Skann med telefonen, eller gå til %1$s og skriv inn koden:"</string>

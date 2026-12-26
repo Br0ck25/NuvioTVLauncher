@@ -61,6 +61,12 @@
     <string name="nutube_remove_from_history">Rimuovi dalla cronologia visualizzazioni</string>
     <string name="nutube_history_not_removed">YouTube non lo ha rimosso. Riprova tra un momento.</string>
     <string name="nutube_when_it_ends">Quando finisce</string>
+    <string name="nutube_you">Tu</string>
+    <string name="nutube_watch_later">Guarda più tardi</string>
+    <string name="nutube_liked_videos">Video piaciuti</string>
+    <string name="nutube_new_videos">Nuovi video</string>
+    <string name="nutube_phone_previews">Anteprima durante lo scorrimento</string>
+    <string name="nutube_phone_previews_sub">Il video visibile viene riprodotto senza audio. Mai con i dati mobili.</string>
     <string name="nutube_see_all">Vedi tutto</string>
     <string name="nutube_resume">Riprendi</string>
     <string name="nutube_channel_tag">CANALE</string>

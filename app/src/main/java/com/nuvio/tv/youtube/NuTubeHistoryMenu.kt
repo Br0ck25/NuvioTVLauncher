@@ -10,7 +10,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** The page is your own watch history, where a video's menu takes it out instead of "Not interested". */
-internal val YtUiState.isHistory: Boolean get() = tab == YtTab.HISTORY && subTitle == null
+internal val YtUiState.isHistory: Boolean get() = yours == YtYours.HISTORY || (tab == YtTab.HISTORY && subTitle == null)
 
 /**
  * Remove From Watch History: YouTube takes the video out of the account's history (the token on a history card is for

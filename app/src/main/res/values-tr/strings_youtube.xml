@@ -61,6 +61,12 @@
     <string name="nutube_remove_from_history">İzleme geçmişinden kaldır</string>
     <string name="nutube_history_not_removed">YouTube bunu kaldırmadı. Biraz sonra tekrar deneyin.</string>
     <string name="nutube_when_it_ends">Bittiğinde</string>
+    <string name="nutube_you">Siz</string>
+    <string name="nutube_watch_later">Daha Sonra İzle</string>
+    <string name="nutube_liked_videos">Beğenilen Videolar</string>
+    <string name="nutube_new_videos">Yeni Videolar</string>
+    <string name="nutube_phone_previews">Kaydırırken Önizleme</string>
+    <string name="nutube_phone_previews_sub">Ekrandaki video sessiz oynar. Mobil veride asla oynamaz.</string>
     <string name="nutube_see_all">Tümünü gör</string>
     <string name="nutube_resume">Devam et</string>
     <string name="nutube_channel_tag">KANAL</string>

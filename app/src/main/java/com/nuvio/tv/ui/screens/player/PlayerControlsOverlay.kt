@@ -215,7 +215,10 @@ internal fun PlayerControlsOverlay(
             uiState, viewModel, isLivePlayback, youtubeChannelName, youtubeLiked, youtubeDisliked, youtubeChatOn,
             com.nuvio.tv.mobile.MobileNuTubeActions(
                 onPlayPause, onYouTubePrevious, onYouTubeNext, onShowSubtitleDialog.takeIf { uiState.subtitleTracks.isNotEmpty() || uiState.addonSubtitles.isNotEmpty() },
-                onShowChaptersPanel, onYouTubeLike, onYouTubeDislike, onYouTubeComments, onYouTubeSavePlaylist, onYouTubeChat, onResetHideTimer
+                onShowChaptersPanel, onYouTubeLike, onYouTubeDislike, onYouTubeComments, onYouTubeSavePlaylist, onYouTubeChat,
+                autoplay = youtubeRepeat == com.nuvio.tv.youtube.NuTubeRepeat.NEXT,
+                onAutoplay = onYouTubeLoop?.takeIf { !isLivePlayback }?.let { press -> { repeat(youtubeRepeat.pressesToAutoplay()) { press() } } },
+                onStay = onResetHideTimer
             ),
             com.nuvio.tv.mobile.nuTubeMenu(
                 uiState, isLivePlayback, upright, youtubeChannelHidden, youtubeRepeat,

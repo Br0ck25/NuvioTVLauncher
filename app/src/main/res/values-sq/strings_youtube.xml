@@ -202,6 +202,12 @@
     <string name="nutube_remove_from_history">Hiq nga historiku i shikimeve</string>
     <string name="nutube_history_not_removed">YouTube nuk e hoqi. Provoni përsëri pas pak.</string>
     <string name="nutube_when_it_ends">Kur të mbarojë</string>
+    <string name="nutube_you">Ju</string>
+    <string name="nutube_watch_later">Shiko më vonë</string>
+    <string name="nutube_liked_videos">Videot e pëlqyera</string>
+    <string name="nutube_new_videos">Video të reja</string>
+    <string name="nutube_phone_previews">Pamje paraprake gjatë lëvizjes</string>
+    <string name="nutube_phone_previews_sub">Videoja në ekran luhet pa zë. Asnjëherë me të dhëna celulare.</string>
     <string name="nutube_playlist_tag">"LISTË"</string>
     <string name="nutube_code_hint">"Do të marrësh një kod për ta futur te %1$s."</string>
     <string name="nutube_scan_code_hint">"Skano me telefon, ose hap %1$s dhe shkruaj këtë kod:"</string>

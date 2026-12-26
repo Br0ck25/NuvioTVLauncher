@@ -61,6 +61,12 @@
     <string name="nutube_remove_from_history">Verwijderen uit kijkgeschiedenis</string>
     <string name="nutube_history_not_removed">YouTube heeft de video niet verwijderd. Probeer het zo opnieuw.</string>
     <string name="nutube_when_it_ends">Na afloop</string>
+    <string name="nutube_you">Jij</string>
+    <string name="nutube_watch_later">Later bekijken</string>
+    <string name="nutube_liked_videos">Leuk gevonden video\'s</string>
+    <string name="nutube_new_videos">Nieuwe video\'s</string>
+    <string name="nutube_phone_previews">Voorbeeld tijdens scrollen</string>
+    <string name="nutube_phone_previews_sub">De video in beeld speelt zonder geluid. Nooit via mobiele data.</string>
     <string name="nutube_see_all">Bekijk alles</string>
     <string name="nutube_resume">Hervatten</string>
     <string name="nutube_channel_tag">KANAAL</string>

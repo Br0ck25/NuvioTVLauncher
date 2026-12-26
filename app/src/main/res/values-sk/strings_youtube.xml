@@ -203,6 +203,12 @@
     <string name="nutube_remove_from_history">Odstrániť z histórie pozerania</string>
     <string name="nutube_history_not_removed">YouTube ho neodstránil. Skúste to o chvíľu znova.</string>
     <string name="nutube_when_it_ends">Keď skončí</string>
+    <string name="nutube_you">Vy</string>
+    <string name="nutube_watch_later">Pozrieť neskôr</string>
+    <string name="nutube_liked_videos">Videá, ktoré sa vám páčia</string>
+    <string name="nutube_new_videos">Nové videá</string>
+    <string name="nutube_phone_previews">Ukážka pri posúvaní</string>
+    <string name="nutube_phone_previews_sub">Video na obrazovke sa prehráva bez zvuku. Nikdy cez mobilné dáta.</string>
     <string name="nutube_playlist_tag">"PLAYLIST"</string>
     <string name="nutube_code_hint">"Dostanete kód, ktorý zadáte na %1$s."</string>
     <string name="nutube_scan_code_hint">"Naskenujte telefónom alebo navštívte %1$s a zadajte tento kód:"</string>

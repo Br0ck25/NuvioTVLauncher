@@ -166,7 +166,7 @@ internal fun NuTubePanel(
         if (!com.nuvio.tv.mobile.rememberIsPhoneDevice()) NuvioMenuRow(
             stringResource(R.string.nutube_settings_thumbnail_previews), value = stringResource(preview.labelRes),
             onClick = { preview = preview.next(); YouTubeSettings.setPreviewMode(context, preview) },
-        )
+        ) else com.nuvio.tv.mobile.NuTubePhonePreviewsSwitch()
         PanelSwitch(stringResource(R.string.nutube_settings_autoplay_next_video), autoplay) {
             autoplay = !autoplay; YouTubeSettings.setAutoplayNext(context, autoplay)
         }

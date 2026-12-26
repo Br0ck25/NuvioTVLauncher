@@ -203,6 +203,12 @@
     <string name="nutube_remove_from_history">Pašalinti iš žiūrėjimo istorijos</string>
     <string name="nutube_history_not_removed">„YouTube“ jo nepašalino. Po akimirkos bandykite dar kartą.</string>
     <string name="nutube_when_it_ends">Kai baigsis</string>
+    <string name="nutube_you">Jūs</string>
+    <string name="nutube_watch_later">Žiūrėti vėliau</string>
+    <string name="nutube_liked_videos">Patikę vaizdo įrašai</string>
+    <string name="nutube_new_videos">Nauji vaizdo įrašai</string>
+    <string name="nutube_phone_previews">Peržiūra slenkant</string>
+    <string name="nutube_phone_previews_sub">Ekrane esantis vaizdo įrašas leidžiamas be garso. Niekada naudojant mobiliuosius duomenis.</string>
     <string name="nutube_playlist_tag">"GROJARAŠTIS"</string>
     <string name="nutube_code_hint">"Gausite kodą, kurį reikės įvesti %1$s."</string>
     <string name="nutube_scan_code_hint">"Nuskaitykite telefonu arba apsilankykite %1$s ir įveskite šį kodą:"</string>

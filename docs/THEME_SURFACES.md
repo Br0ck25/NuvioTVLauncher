@@ -308,7 +308,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 201 in 54 files.
+`NuvioMenuRow`. 204 in 54 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
@@ -381,7 +381,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `NuTubeWatchSettingRows.kt`
   - `YouTubeChatSettings.kt`
   - `YouTubeScreen.kt`
-  - `YouTubeScreenMenu.kt` ×19
+  - `YouTubeScreenMenu.kt` ×22
   - `YouTubeTabMenu.kt` ×2
 - `music/`
   - `MusicSettingsScreen.kt` ×3

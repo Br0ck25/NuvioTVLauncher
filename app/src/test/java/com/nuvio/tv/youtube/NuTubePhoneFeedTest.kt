@@ -24,7 +24,8 @@ class NuTubePhoneFeedTest {
             is PhoneEntry.Heading -> "# ${it.title}"
             is PhoneEntry.Video -> if (it.small) "small ${it.item.title}" else it.item.title
             is PhoneEntry.Short -> "short ${it.item.title}"
-            is PhoneEntry.Shorts -> "shorts ${it.items.size}"
+            is PhoneEntry.Gap -> "gap"
+            is PhoneEntry.Cards -> "cards ${it.items.size}"
             is PhoneEntry.Channel -> "channel ${it.item.title}"
             is PhoneEntry.Channels -> "channels ${it.items.size}"
         }
@@ -33,7 +34,7 @@ class NuTubePhoneFeedTest {
     @Test
     fun `Home is the recommendations, with Shorts after the second video, while there are more of them`() {
         val feed = feed(YtUiState(rows = listOf(row("r", 4, more = true), row("new", 3), shorts)))
-        assertEquals(listOf("r0", "r1", "# Shorts", "shorts 3", "r2", "r3"), feed.names())
+        assertEquals(listOf("r0", "r1", "# Shorts", "short s0", "short s1", "gap", "r2", "r3"), feed.names())
         assertEquals(0, feed.endless)
     }
 
@@ -48,7 +49,7 @@ class NuTubePhoneFeedTest {
     @Test
     fun `a search has two channels, then its videos`() {
         val feed = feed(YtUiState(subTitle = "Results", search = YtSearch("a"), rows = listOf(row("v", 3, more = true), channels, shorts)))
-        assertEquals(listOf("channel c0", "channel c1", "v0", "v1", "# Shorts", "shorts 3", "v2"), feed.names())
+        assertEquals(listOf("channel c0", "channel c1", "v0", "v1", "# Shorts", "short s0", "short s1", "gap", "v2"), feed.names())
     }
 
     @Test
@@ -57,7 +58,7 @@ class NuTubePhoneFeedTest {
         val feed = feed(YtUiState(tab = YtTab.GAMING, rows = listOf(row("a", 6), again, shorts, row("d", 5, more = true), row("e", 5))))
         assertEquals(
             listOf(
-                "# a", "a0", "a1", "a2", "a3", "# b", "b0", "a1", "# Shorts", "shorts 3", "# d", "d0", "d1", "d2", "d3", "# e", "e0", "e1", "e2", "e3",
+                "# a", "a0", "a1", "a2", "a3", "# b", "b0", "a1", "# Shorts", "short s0", "short s1", "gap", "# d", "d0", "d1", "d2", "d3", "# e", "e0", "e1", "e2", "e3",
                 "# More", "a4", "a5", "d4"
             ),
             feed.names()
@@ -85,11 +86,27 @@ class NuTubePhoneFeedTest {
     fun `Subscriptions has its channels first, and History small videos`() {
         val subs = YtSubsPage(relevant = row("rel", 1).items, shorts = shorts.items, channels = channels.items)
         assertEquals(
-            listOf("channels 5", "# Most relevant", "rel0", "# Shorts", "shorts 3", "# Latest", "n0"),
+            listOf("channels 5", "# Most relevant", "rel0", "# Shorts", "short s0", "short s1", "gap", "# Latest", "n0"),
             feed(YtUiState(tab = YtTab.SUBSCRIPTIONS, subs = subs, grid = row("n", 1).items)).names()
         )
         assertEquals(listOf("small h0"), feed(YtUiState(tab = YtTab.HISTORY, grid = row("h", 1).items)).names())
         assertEquals(listOf("short s0", "short s1", "short s2"), feed(YtUiState(tab = YtTab.SHORTS, grid = shorts.items)).names())
+    }
+
+    @Test
+    fun `four Shorts show, and each goes through them all`() {
+        val many = YtRow("Shorts", List(9) { item("s$it", short = true) })
+        val cards = feed(YtUiState(rows = listOf(row("r", 4), many))).entries.filterIsInstance<PhoneEntry.Short>()
+        assertEquals(listOf("s0", "s1", "s2", "s3"), cards.map { it.item.title })
+        assertEquals(9, cards[2].from.size)
+    }
+
+    @Test
+    fun `the You page is a row of cards for each list, which See All opens`() {
+        val rows = listOf(row("History", 3).copy(all = YtYours.HISTORY), row("Liked", 2).copy(all = YtYours.LIKED))
+        val feed = feed(YtUiState(subTitle = "You", yours = YtYours.YOU, rows = rows))
+        assertEquals(listOf("# History", "cards 3", "# Liked", "cards 2"), feed.names())
+        assertEquals(listOf(YtYours.HISTORY, YtYours.LIKED), feed.entries.filterIsInstance<PhoneEntry.Heading>().map { it.all })
     }
 
     @Test

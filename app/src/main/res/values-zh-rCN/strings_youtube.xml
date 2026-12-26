@@ -204,6 +204,12 @@
     <string name="nutube_remove_from_history">从观看记录中移除</string>
     <string name="nutube_history_not_removed">YouTube 未能移除。请稍后再试。</string>
     <string name="nutube_when_it_ends">播放结束后</string>
+    <string name="nutube_you">我</string>
+    <string name="nutube_watch_later">稍后观看</string>
+    <string name="nutube_liked_videos">赞过的视频</string>
+    <string name="nutube_new_videos">新视频</string>
+    <string name="nutube_phone_previews">滚动时预览</string>
+    <string name="nutube_phone_previews_sub">屏幕上的视频会静音播放。使用移动数据时不会播放。</string>
     <string name="nutube_playlist_tag">"播放列表"</string>
     <string name="nutube_code_hint">"你将获得一个代码，在 %1$s 输入。"</string>
     <string name="nutube_scan_code_hint">"用手机扫描，或访问 %1$s 并输入此代码："</string>

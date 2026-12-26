@@ -212,6 +212,12 @@
     <string name="nutube_remove_from_history">देखने के इतिहास से हटाएँ</string>
     <string name="nutube_history_not_removed">YouTube ने इसे नहीं हटाया। थोड़ी देर में फिर कोशिश करें।</string>
     <string name="nutube_when_it_ends">खत्म होने पर</string>
+    <string name="nutube_you">आप</string>
+    <string name="nutube_watch_later">बाद में देखें</string>
+    <string name="nutube_liked_videos">पसंद किए गए वीडियो</string>
+    <string name="nutube_new_videos">नए वीडियो</string>
+    <string name="nutube_phone_previews">स्क्रॉल करते समय प्रीव्यू</string>
+    <string name="nutube_phone_previews_sub">स्क्रीन पर दिख रहा वीडियो बिना आवाज़ के चलता है। मोबाइल डेटा पर कभी नहीं।</string>
     <string name="nutube_playlist_tag">"प्लेलिस्ट"</string>
     <string name="nutube_code_hint">"आपको %1$s पर डालने के लिए कोड मिलेगा।"</string>
     <string name="nutube_scan_code_hint">"फ़ोन से स्कैन करें, या %1$s पर जाकर यह कोड लिखें:"</string>

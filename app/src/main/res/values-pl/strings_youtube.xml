@@ -61,6 +61,12 @@
     <string name="nutube_remove_from_history">Usuń z historii oglądania</string>
     <string name="nutube_history_not_removed">YouTube go nie usunął. Spróbuj ponownie za chwilę.</string>
     <string name="nutube_when_it_ends">Po zakończeniu</string>
+    <string name="nutube_you">Ty</string>
+    <string name="nutube_watch_later">Do obejrzenia</string>
+    <string name="nutube_liked_videos">Polubione filmy</string>
+    <string name="nutube_new_videos">Nowe filmy</string>
+    <string name="nutube_phone_previews">Podgląd podczas przewijania</string>
+    <string name="nutube_phone_previews_sub">Widoczny film jest odtwarzany bez dźwięku. Nigdy przez komórkową transmisję danych.</string>
     <string name="nutube_see_all">Zobacz wszystko</string>
     <string name="nutube_resume">Wznów</string>
     <string name="nutube_channel_tag">KANAŁ</string>

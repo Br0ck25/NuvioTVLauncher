@@ -1,5 +1,6 @@
 package com.nuvio.tv.mobile
 
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -12,9 +13,11 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
@@ -51,6 +54,8 @@ import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -86,13 +91,16 @@ internal class MobileNuTubeActions(
     val onComments: (() -> Unit)?,
     val onSave: (() -> Unit)?,
     val onChat: (() -> Unit)?,
+    /** The next video plays by itself; [onAutoplay] turns that on or off. */
+    val autoplay: Boolean,
+    val onAutoplay: (() -> Unit)?,
     /** Something was touched: the buttons stay a while longer. */
     val onStay: () -> Unit,
 )
 
 /**
  * The buttons over a nuTube video on a phone, as the YouTube app has them: Play in the middle with Previous and Next
- * beside it, subtitles and the gear at the top, the time and full screen over the seek bar at the bottom. Everything
+ * beside it, Autoplay, subtitles and the gear at the top, the time and full screen over the seek bar at the bottom. Everything
  * else is in the gear's menu. Sideways also the title, and Like, Dislike, Comments and Save under the bar; upright the
  * page under the video has those. The TV keeps its own rows (PlayerControlsOverlay).
  */
@@ -138,6 +146,7 @@ internal fun MobileNuTubeControls(
                     if (!channel.isNullOrBlank()) Text(channel, style = MaterialTheme.typography.bodySmall, color = Color.White.copy(alpha = 0.8f), maxLines = 1, overflow = TextOverflow.Ellipsis) // theme-check: ok: white over video
                 }
             }
+            actions.onAutoplay?.let { AutoplaySwitch(actions.autoplay) { it(); actions.onStay() } }
             actions.onChat?.let {
                 OverButton(Icons.Default.Forum, stringResource(if (chatOn) R.string.nutube_label_chat_hide else R.string.nutube_label_chat_show), it, on = chatOn)
             }
@@ -275,6 +284,24 @@ internal fun BoxScope.MobilePipProgress(share: Float?) {
     if (share != null) ThinLine(share.coerceIn(0f, 1f), Modifier.align(Alignment.BottomStart))
 }
 
+/** Autoplay, as the YouTube app has it: a small switch whose knob shows Play or Pause. */
+@Composable
+private fun AutoplaySwitch(on: Boolean, onToggle: () -> Unit) {
+    val name = stringResource(R.string.nutube_settings_autoplay_next_video)
+    val knob by animateDpAsState(if (on) SWITCH_WIDTH - SWITCH_KNOB else 0.dp, label = "autoplay") // theme-check: ok: not shown
+    Box(
+        Modifier.size(NuvioTheme.spacing.xxxl).clip(CircleShape).toggleable(on, role = Role.Switch) { onToggle() }.semantics { contentDescription = name },
+        Alignment.Center
+    ) {
+        Box(Modifier.size(SWITCH_WIDTH, SWITCH_KNOB), Alignment.CenterStart) {
+            Box(Modifier.fillMaxWidth().height(SWITCH_KNOB * 0.7f).background(Color.White.copy(alpha = if (on) 0.6f else 0.35f), CircleShape)) // theme-check: ok: white over video
+            Box(Modifier.offset(x = knob).size(SWITCH_KNOB).background(if (on) Color.White else Color.LightGray, CircleShape), Alignment.Center) { // theme-check: ok: white over video
+                Icon(if (on) Icons.Default.PlayArrow else Icons.Default.Pause, contentDescription = null, tint = Color.Black, modifier = Modifier.size(SWITCH_KNOB * 0.7f)) // theme-check: ok: on the white knob
+            }
+        }
+    }
+}
+
 @Composable
 private fun SkipPlace(button: @Composable () -> Unit) = Box(Modifier.size(NuvioTheme.spacing.xxxl), Alignment.Center) { button() }
 
@@ -287,6 +314,8 @@ private fun OverButton(icon: ImageVector, label: String, onClick: () -> Unit, mo
 }
 
 private val PLAY_SIZE = 64.dp
+private val SWITCH_WIDTH = 34.dp
+private val SWITCH_KNOB = 20.dp
 /** Beside Back's arrow (MobilePlayerButtons), and level with it. */
 private val BACK_ROOM = 66.dp
 private val TOP_EDGE = 6.dp

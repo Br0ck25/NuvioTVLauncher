@@ -141,7 +141,7 @@ class MobileNuTubeTest {
             NuvioTheme {
                 CompositionLocalProvider(LocalViewModelStoreOwner provides owner) {
                     Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background).mobileSemanticTap()) {
-                        YouTubeScreen(onPlay = { played = it.videoId }, onPlayId = { _, _, _ -> }, viewModel = viewModel)
+                        YouTubeScreen(onPlay = { played = it.videoId }, onPlayId = { _, _, _ -> }, onDownloads = {}, viewModel = viewModel)
                     }
                 }
             }
@@ -256,7 +256,7 @@ class MobileNuTubeTest {
     fun `Back from a page returns to the same place`() {
         show(home())
         swipeUp(1500f)
-        val name = "Video 3"
+        val name = "Video 2"
         val before = compose.onNodeWithText(name, substring = true).getUnclippedBoundsInRoot().top
         val page = viewModel._state.value
         viewModel.backStack.addLast(YouTubeViewModel.Page(page, null, true))

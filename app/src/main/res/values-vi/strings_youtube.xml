@@ -202,6 +202,12 @@
     <string name="nutube_remove_from_history">Xóa khỏi danh sách video đã xem</string>
     <string name="nutube_history_not_removed">YouTube chưa xóa video này. Hãy thử lại sau giây lát.</string>
     <string name="nutube_when_it_ends">Khi kết thúc</string>
+    <string name="nutube_you">Bạn</string>
+    <string name="nutube_watch_later">Xem sau</string>
+    <string name="nutube_liked_videos">Video đã thích</string>
+    <string name="nutube_new_videos">Video mới</string>
+    <string name="nutube_phone_previews">Xem trước khi cuộn</string>
+    <string name="nutube_phone_previews_sub">Video đang hiển thị sẽ phát không có tiếng. Không bao giờ dùng dữ liệu di động.</string>
     <string name="nutube_playlist_tag">"DANH SÁCH PHÁT"</string>
     <string name="nutube_code_hint">"Bạn sẽ nhận được mã để nhập tại %1$s."</string>
     <string name="nutube_scan_code_hint">"Quét bằng điện thoại, hoặc truy cập %1$s và nhập mã này:"</string>

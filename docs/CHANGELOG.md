@@ -10,6 +10,13 @@ Everything since 1.3.0-beta.2.
 - nuTube: hold a video on the History tab to remove it from your watch history.
 - nuTube on a phone: a cleaner player. Play is in the middle, the seek bar runs along the bottom, and everything used less is behind the gear. A thin line shows how far the video is while the buttons are away.
 - Small window on a phone: a large Play button, full screen and close, with a line for how far the video is.
+- nuTube on a phone: Back shrinks the video to the small window and it keeps playing, instead of stopping it.
+- nuTube on a phone: your picture opens a You page with your history, playlists, Watch Later, liked videos and downloads. nuTube's settings are behind the gear there.
+- nuTube on a phone: a bell lists the newest videos from your subscriptions, with a dot when there are new ones.
+- nuTube on a phone: the video in view plays without sound as you scroll. Never on mobile data. Turn it off with Preview While Scrolling (Settings › nuTube).
+- nuTube on a phone: Like, Comments and Save are under each video, without opening it.
+- nuTube on a phone: a switch on the player turns playing the next video on or off.
+- nuTube on a phone: Shorts in a list are two big cards across instead of a small row.
 - nuTube on a phone: pull any page down to refresh it.
 - nuTube on a phone: every page goes on loading as you scroll, with no Show More button.
 - nuTube: a live video keeps playing in the small window instead of closing.

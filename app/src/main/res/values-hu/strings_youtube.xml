@@ -203,6 +203,12 @@
     <string name="nutube_remove_from_history">Eltávolítás a megtekintési előzményekből</string>
     <string name="nutube_history_not_removed">A YouTube nem távolította el. Próbáld újra egy kicsit később.</string>
     <string name="nutube_when_it_ends">Amikor véget ér</string>
+    <string name="nutube_you">Te</string>
+    <string name="nutube_watch_later">Megnézendő videók</string>
+    <string name="nutube_liked_videos">Kedvelt videók</string>
+    <string name="nutube_new_videos">Új videók</string>
+    <string name="nutube_phone_previews">Előnézet görgetés közben</string>
+    <string name="nutube_phone_previews_sub">A képernyőn lévő videó hang nélkül megy. Mobiladat-kapcsolaton soha.</string>
     <string name="nutube_playlist_tag">"LEJÁTSZÁSI LISTA"</string>
     <string name="nutube_code_hint">"Kapsz egy kódot, amelyet itt kell beírnod: %1$s."</string>
     <string name="nutube_scan_code_hint">"Olvasd be telefonnal, vagy nyisd meg a(z) %1$s címet, és írd be ezt a kódot:"</string>

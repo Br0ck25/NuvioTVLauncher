@@ -173,7 +173,7 @@ internal fun YouTubeSettingsContent(
                         YouTubeSettings.setPreviewMode(context, preview)
                     }
                 )
-            }
+            } else com.nuvio.tv.mobile.NuTubePhonePreviewsRow()
             SettingsToggleRow(
                 title = stringResource(R.string.nutube_settings_automatically_select_subtitles),
                 subtitle = stringResource(R.string.nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when),

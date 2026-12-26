@@ -420,7 +420,7 @@ fun PlayerScreen(
             viewModel.onEvent(PlayerEvent.OnDismissSkipIntro)
         } else if (uiState.postPlayMode is PostPlayMode.StillWatching) {
             viewModel.onEvent(PlayerEvent.OnDismissStillWatchingPrompt)
-        } else if (com.nuvio.tv.youtube.NuTubeUpright.leaveFullScreen()) { // Fork: a phone's nuTube full screen goes back to upright
+        } else if (com.nuvio.tv.youtube.NuTubeUpright.back()) { // Fork: a phone's nuTube video leaves full screen, then goes on in the small window
             viewModel.hideControls()
         } else if (uiState.showControls) {
             viewModel.hideControls()
@@ -679,7 +679,7 @@ fun PlayerScreen(
             .then(if (nuTubeTouch != null) Modifier else Modifier.mobilePlayerTap(onTap = { viewModel.onEvent(PlayerEvent.OnToggleControls) }, onSkip = { fwd -> viewModel.onEvent(PlayerEvent.OnSeekBy(if (fwd) 10_000L else -10_000L)) })) // Tap shows or hides the controls, double-tap skips 10s on a phone
             .nuTubeFullScreenDrag( // Fork: drag up for full screen, down to leave it or for the small window
                 enabled = uprightSetting && !playerPanelOpen, upright = uprightNow,
-                canShrink = { onYouTubeCarryOn != null && viewModel.playbackTimeline.value.let { it.duration > 0 && !it.isLive } },
+                canShrink = { onYouTubeCarryOn != null && viewModel.playbackTimeline.value.duration > 0 },
                 onDrag = { nuTubeTouch?.slowDown() }, onReady = { com.nuvio.tv.youtube.NuTubeBackground.getReady(context, viewModel.youtubeVideoId()) },
                 onSmall = { com.nuvio.tv.youtube.NuTubeHandoff.toWindow(context, activity, viewModel.youtubeVideoId(), uiState.isPlaying, onYouTubeCarryOn) }
             )
@@ -1407,7 +1407,7 @@ fun PlayerScreen(
         if (nuTubeTouch != null && !inPip) NuTubeTouchHints(nuTubeTouch)
         if (uprightNow && !inPip) com.nuvio.tv.youtube.NuTubeUprightOver(uiState, viewModel, Modifier.align(Alignment.TopCenter).zIndex(2.8f))
         if (phoneDevice && uiState.showControls && !inPip) MobilePlayerButtons( // Back, and nuTube's full screen, on a phone
-            onBack = { if (playerPanelOpen) handleBackPress() else if (!com.nuvio.tv.youtube.NuTubeUpright.leaveFullScreen()) exitPlayer() },
+            onBack = { if (playerPanelOpen) handleBackPress() else if (!com.nuvio.tv.youtube.NuTubeUpright.back()) exitPlayer() },
             upright = uprightNow,
             onFullScreen = if (!uprightSetting || playerPanelOpen || playerControlsVisible) null else ({ com.nuvio.tv.youtube.NuTubeUpright.toggleFullScreen(uprightNow) })
         )

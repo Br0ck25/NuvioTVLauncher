@@ -203,6 +203,12 @@
     <string name="nutube_remove_from_history">Премахване от историята на гледане</string>
     <string name="nutube_history_not_removed">YouTube не го премахна. Опитайте отново след малко.</string>
     <string name="nutube_when_it_ends">Когато свърши</string>
+    <string name="nutube_you">Вие</string>
+    <string name="nutube_watch_later">За гледане по-късно</string>
+    <string name="nutube_liked_videos">Харесани видеоклипове</string>
+    <string name="nutube_new_videos">Нови видеоклипове</string>
+    <string name="nutube_phone_previews">Визуализация при превъртане</string>
+    <string name="nutube_phone_previews_sub">Видеото на екрана се пуска без звук. Никога през мобилни данни.</string>
     <string name="nutube_playlist_tag">"ПЛЕЙЛИСТ"</string>
     <string name="nutube_code_hint">"Ще получите код, който да въведете на %1$s."</string>
     <string name="nutube_scan_code_hint">"Сканирайте с телефона или отворете %1$s и въведете този код:"</string>

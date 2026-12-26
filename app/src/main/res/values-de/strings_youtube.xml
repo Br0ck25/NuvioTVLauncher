@@ -61,6 +61,12 @@
     <string name="nutube_remove_from_history">Aus dem Wiedergabeverlauf entfernen</string>
     <string name="nutube_history_not_removed">YouTube hat es nicht entfernt. Versuche es gleich noch einmal.</string>
     <string name="nutube_when_it_ends">Wenn es endet</string>
+    <string name="nutube_you">Du</string>
+    <string name="nutube_watch_later">Später ansehen</string>
+    <string name="nutube_liked_videos">Videos, die ich mag</string>
+    <string name="nutube_new_videos">Neue Videos</string>
+    <string name="nutube_phone_previews">Vorschau beim Scrollen</string>
+    <string name="nutube_phone_previews_sub">Das sichtbare Video läuft ohne Ton. Nie über mobile Daten.</string>
     <string name="nutube_see_all">Alle anzeigen</string>
     <string name="nutube_resume">Fortsetzen</string>
     <string name="nutube_channel_tag">KANAL</string>

@@ -212,6 +212,12 @@
     <string name="nutube_remove_from_history">பார்த்த வரலாற்றிலிருந்து அகற்று</string>
     <string name="nutube_history_not_removed">YouTube இதை அகற்றவில்லை. சிறிது நேரத்தில் மீண்டும் முயற்சிக்கவும்.</string>
     <string name="nutube_when_it_ends">முடிந்ததும்</string>
+    <string name="nutube_you">நீங்கள்</string>
+    <string name="nutube_watch_later">பின்னர் பார்க்க</string>
+    <string name="nutube_liked_videos">விரும்பிய வீடியோக்கள்</string>
+    <string name="nutube_new_videos">புதிய வீடியோக்கள்</string>
+    <string name="nutube_phone_previews">உருட்டும்போது முன்னோட்டம்</string>
+    <string name="nutube_phone_previews_sub">திரையில் தெரியும் வீடியோ ஒலியின்றி இயங்கும். மொபைல் டேட்டாவில் ஒருபோதும் இயங்காது.</string>
     <string name="nutube_playlist_tag">"பிளேலிஸ்ட்"</string>
     <string name="nutube_code_hint">"%1$s இல் உள்ளிட வேண்டிய குறியீடு கிடைக்கும்."</string>
     <string name="nutube_scan_code_hint">"ஃபோனால் ஸ்கேன் செய்யவும், அல்லது %1$s க்குச் சென்று இந்தக் குறியீட்டைத் தட்டச்சு செய்யவும்:"</string>

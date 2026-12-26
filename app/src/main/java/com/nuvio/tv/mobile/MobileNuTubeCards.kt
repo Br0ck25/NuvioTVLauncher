@@ -48,6 +48,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.youtube.CardMarks
 import com.nuvio.tv.youtube.NuTubeChannelPictures
 import com.nuvio.tv.youtube.NuTubeColors
+import com.nuvio.tv.youtube.YouTubeThumbnailPreview
 import com.nuvio.tv.youtube.YouTubeViewModel
 import com.nuvio.tv.youtube.YtItem
 import com.nuvio.tv.youtube.YtKind
@@ -59,14 +60,16 @@ import com.nuvio.tv.youtube.openChannel
  * opens, press and hold or the three dots open its menu.
  */
 
-/** A video across the page: its picture, then the channel's picture (not on the channel's [ownPage]) beside the name, the channel, views and time. */
+/** A video across the page: its picture, then the channel's picture (not on the channel's [ownPage]) beside the name, the channel, views and time, and under those Like, Comments and Save. [preview]: it plays without sound. */
 @Composable
-internal fun LargeVideo(item: YtItem, viewModel: YouTubeViewModel, wide: Boolean, ownPage: Boolean, onPlay: () -> Unit, onMenu: () -> Unit) {
+internal fun LargeVideo(item: YtItem, viewModel: YouTubeViewModel, wide: Boolean, ownPage: Boolean, preview: Boolean, onPlay: () -> Unit, onMenu: () -> Unit) {
     val (channel, facts) = remember(item) { cardInfoLines(item) }
     Column(Modifier.fillMaxWidth().mobileHold(onMenu).clickable(role = Role.Button, onClick = onPlay)) {
-        VideoPicture(item, Modifier.fillMaxWidth(), if (wide) null else RoundedCornerShape(NuvioTheme.radii.lg), large = true)
+        VideoPicture(item, Modifier.fillMaxWidth(), if (wide) null else RoundedCornerShape(NuvioTheme.radii.lg), large = true) {
+            if (preview) YouTubeThumbnailPreview(item, viewModel, silent = true)
+        }
         Row(
-            Modifier.fillMaxWidth().padding(start = if (wide) NUTUBE_EDGE else 0.dp, top = NuvioTheme.spacing.md, bottom = NuvioTheme.spacing.xl),
+            Modifier.fillMaxWidth().padding(start = if (wide) NUTUBE_EDGE else 0.dp, top = NuvioTheme.spacing.md, bottom = if (item.kind == YtKind.VIDEO) NuvioTheme.spacing.sm else NuvioTheme.spacing.xl),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
         ) {
             if (channel != null && item.kind == YtKind.VIDEO && !ownPage) {
@@ -85,6 +88,7 @@ internal fun LargeVideo(item: YtItem, viewModel: YouTubeViewModel, wide: Boolean
                     if (channel != null) Facts(channel, 1, Modifier.weight(1f, fill = false))
                     if (facts.isNotBlank()) Facts(if (channel != null) DOT + facts else facts, 1)
                 }
+                if (item.kind == YtKind.VIDEO) QuickButtons(item, viewModel)
             }
             MenuDots(onMenu)
         }
@@ -171,9 +175,9 @@ internal fun ChannelPicture(url: String?, name: String, size: Dp, modifier: Modi
         else AsyncImage(url, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
     }
 
-/** A video's 16:9 picture; [shape] null: edge to edge. */
+/** A video's 16:9 picture; [shape] null: edge to edge. [over] is drawn on it, under its marks. */
 @Composable
-private fun VideoPicture(item: YtItem, modifier: Modifier, shape: Shape?, large: Boolean = false) =
+private fun VideoPicture(item: YtItem, modifier: Modifier, shape: Shape?, large: Boolean = false, over: @Composable () -> Unit = {}) =
     Box(modifier.aspectRatio(16f / 9f).let { if (shape != null) it.skinCard(shape, NuvioTheme.colors.BackgroundCard) else it.background(NuvioTheme.colors.BackgroundCard) }) {
         // A card's own picture is a TV card's size; across a phone YouTube's larger one is sharper. Old videos have none.
         val usual = item.thumbnail
@@ -185,6 +189,7 @@ private fun VideoPicture(item: YtItem, modifier: Modifier, shape: Shape?, large:
             onError = { if (sharper != null) missing = true },
             modifier = Modifier.fillMaxSize()
         )
+        over()
         CardMarks(item)
     }
 

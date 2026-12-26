@@ -2,7 +2,9 @@ package com.nuvio.tv.youtube
 
 import com.nuvio.tv.mobile.MobileNuTubeChannel
 import com.nuvio.tv.mobile.besideMenuPill
+import com.nuvio.tv.mobile.MobileNuTubeYou
 import com.nuvio.tv.mobile.MobilePullRefresh
+import com.nuvio.tv.mobile.NuTubeBellButton
 import com.nuvio.tv.mobile.mobileTabSwipe
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.components.NUVIO_TAB_ROUND
@@ -117,6 +119,7 @@ private val CHANNEL_BACKDROP_HEIGHT = 340.dp
 fun YouTubeScreen(
     onPlay: (YtItem) -> Unit,
     onPlayId: (videoId: String, title: String, picture: String?) -> Unit,
+    onDownloads: () -> Unit,
     viewModel: YouTubeViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsState()
@@ -416,20 +419,24 @@ fun YouTubeScreen(
                     }
                 }
                 if (upright) searchBox()
+                if (upright && !searching && account.signedIn && state.subTitle == null) NuTubeBellButton(viewModel, ::collapseSearch)
                 // Your YouTube profile picture shows who is signed in; the quick settings open round it.
                 val profilePicture = account.accounts.firstOrNull { it.selected }?.avatar?.takeIf { it.isNotBlank() }
+                // Upright it opens the You page, whose line has the gear for the settings.
+                val opensYou = upright && account.signedIn && state.yours != YtYours.YOU
+                LaunchedEffect(account.accountName) { viewModel.likes.use(account.accountName) }
                 var settingsOpen by remember { mutableStateOf(false) }
                 var profileBounds by remember { mutableStateOf(Rect.Zero) }
                 val ringRoom = with(contentDensity) { CHIP_FOCUS_GAP.toPx() }
                 if (!searching) IconChip(
                     Icons.Default.Settings,
-                    stringResource(R.string.nutube_settings_title),
+                    stringResource(if (opensYou) R.string.nutube_you else R.string.nutube_settings_title),
                     downFocusRequester = searchDownFocus,
-                    pictureUrl = profilePicture,
+                    pictureUrl = profilePicture.takeIf { state.yours != YtYours.YOU },
                     modifier = Modifier.onGloballyPositioned { profileBounds = Rect(it.positionOnScreen(), it.size.toSize()).deflate(ringRoom) }
                 ) {
                     collapseSearch()
-                    settingsOpen = true
+                    if (opensYou) viewModel.openYours(YtYours.YOU) else settingsOpen = true
                 }
                 if (settingsOpen) NuTubePanel(profileBounds, profilePicture, accountViewModel, viewModel) { settingsOpen = false }
             }
@@ -502,7 +509,9 @@ fun YouTubeScreen(
             onFeedRowFocused = { row -> scrolledDown = row > 0 },
             // Fork: a channel's header is the first thing in its list, so it scrolls with the rows.
             phoneTopTick = phoneTopTick,
-            header = if (upright) state.channel?.let { { MobileNuTubeChannel(it, viewModel) } } ?: pinnedLine.takeIf { pinnedShown } else state.channel?.let { channel ->
+            header = if (upright && state.yours == YtYours.YOU) {
+                { MobileNuTubeYou(account.accounts.firstOrNull { it.selected }?.avatar, account.accountName, onDownloads) }
+            } else if (upright) state.channel?.let { { MobileNuTubeChannel(it, viewModel) } } ?: pinnedLine.takeIf { pinnedShown } else state.channel?.let { channel ->
                 {
                     // Up from its buttons goes to Search, as from the tabs: the list keeps the focus otherwise.
                     Box(Modifier.focusProperties { up = search.iconFocus }) {
