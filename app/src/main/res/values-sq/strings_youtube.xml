@@ -201,6 +201,7 @@
     <string name="nutube_not_interested">"Nuk më intereson"</string>
     <string name="nutube_remove_from_history">Hiq nga historiku i shikimeve</string>
     <string name="nutube_history_not_removed">YouTube nuk e hoqi. Provoni përsëri pas pak.</string>
+    <string name="nutube_when_it_ends">Kur të mbarojë</string>
     <string name="nutube_playlist_tag">"LISTË"</string>
     <string name="nutube_code_hint">"Do të marrësh një kod për ta futur te %1$s."</string>
     <string name="nutube_scan_code_hint">"Skano me telefon, ose hap %1$s dhe shkruaj këtë kod:"</string>

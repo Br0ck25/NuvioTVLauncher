@@ -209,6 +209,27 @@ internal fun PlayerControlsOverlay(
         progressBarFocusRequester
     }
 
+    if (showYouTubeButton && rememberIsPhoneDevice()) { // Fork: a phone has its own (MobileNuTubeControls.kt)
+        val upright = com.nuvio.tv.youtube.LocalNuTubeUpright.current
+        com.nuvio.tv.mobile.MobileNuTubeControls(
+            uiState, viewModel, isLivePlayback, youtubeChannelName, youtubeLiked, youtubeDisliked, youtubeChatOn,
+            com.nuvio.tv.mobile.MobileNuTubeActions(
+                onPlayPause, onYouTubePrevious, onYouTubeNext, onShowSubtitleDialog.takeIf { uiState.subtitleTracks.isNotEmpty() || uiState.addonSubtitles.isNotEmpty() },
+                onShowChaptersPanel, onYouTubeLike, onYouTubeDislike, onYouTubeComments, onYouTubeSavePlaylist, onYouTubeChat, onResetHideTimer
+            ),
+            com.nuvio.tv.mobile.nuTubeMenu(
+                uiState, isLivePlayback, upright, youtubeChannelHidden, youtubeRepeat,
+                onYouTubeQuality, onShowSpeedDialog, onShowAudioDialog, onShowChaptersPanel, onYouTubeLoop,
+                onYouTubeCarryOn?.takeIf { !isLivePlayback }?.let { go -> { go(com.nuvio.tv.youtube.NuTubeBackground.CarryOn.AUDIO) } },
+                onYouTubeCarryOn?.let { go -> { go(com.nuvio.tv.youtube.NuTubeBackground.CarryOn.WINDOW) } },
+                onShowYouTubeDescription, onYouTubeDownload, onYouTubeChannel, onToggleAspectRatio, onShowZoomDialog,
+                onYouTubeHideChannel, onOpenInExternalPlayer, onShowStreamInfo, onReportPlaybackIssue
+            ),
+            playPauseFocusRequester, progressBarFocusRequester, onClearance = { if (it > 0f) controlsClearancePx = it }
+        )
+        return
+    }
+
     // nuTube on the TV: Down from the buttons goes to the row of other videos under them (NuTubePlayerRow.kt).
     val moreVideos = com.nuvio.tv.youtube.LocalNuTubePlayerRow.current.takeIf { showYouTubeButton && !rememberIsPhoneDevice() }
     val moreVideosFocus = remember { FocusRequester() }

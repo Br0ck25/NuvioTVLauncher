@@ -202,6 +202,7 @@
     <string name="nutube_not_interested">"Inte intresserad"</string>
     <string name="nutube_remove_from_history">Ta bort från visningshistoriken</string>
     <string name="nutube_history_not_removed">YouTube tog inte bort den. Försök igen om en stund.</string>
+    <string name="nutube_when_it_ends">När den är slut</string>
     <string name="nutube_playlist_tag">"SPELLISTA"</string>
     <string name="nutube_code_hint">"Du får en kod att ange på %1$s."</string>
     <string name="nutube_scan_code_hint">"Skanna med telefonen, eller gå till %1$s och skriv in koden:"</string>

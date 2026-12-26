@@ -1405,11 +1405,11 @@ fun PlayerScreen(
                 .then(playerControlsDim)
         )
         if (nuTubeTouch != null && !inPip) NuTubeTouchHints(nuTubeTouch)
-        if (uprightNow && !inPip) com.nuvio.tv.youtube.NuTubePanelPlayButton(uiState, viewModel::onEvent, Modifier.align(Alignment.TopCenter).zIndex(2.8f))
+        if (uprightNow && !inPip) com.nuvio.tv.youtube.NuTubeUprightOver(uiState, viewModel, Modifier.align(Alignment.TopCenter).zIndex(2.8f))
         if (phoneDevice && uiState.showControls && !inPip) MobilePlayerButtons( // Back, and nuTube's full screen, on a phone
             onBack = { if (playerPanelOpen) handleBackPress() else if (!com.nuvio.tv.youtube.NuTubeUpright.leaveFullScreen()) exitPlayer() },
             upright = uprightNow,
-            onFullScreen = if (!uprightSetting || playerPanelOpen) null else ({ com.nuvio.tv.youtube.NuTubeUpright.toggleFullScreen(uprightNow) })
+            onFullScreen = if (!uprightSetting || playerPanelOpen || playerControlsVisible) null else ({ com.nuvio.tv.youtube.NuTubeUpright.toggleFullScreen(uprightNow) })
         )
 
         if (uiState.playerStatsHudEnabled && uiState.playerStatsHudButtonAvailable && uiState.error == null) {
@@ -1588,7 +1588,7 @@ fun PlayerScreen(
                 .then(playerControlsDim)
         )
 
-        val showClockOverlay = uiState.showControls && !uprightNow && // Fork: no room in the upright nuTube video
+        val showClockOverlay = uiState.showControls && !uprightNow && !(phoneDevice && showYouTubeButton) && // Fork: no room in the upright nuTube video, nor beside a phone's buttons
             uiState.osdClockEnabled &&
             uiState.error == null &&
             !uiState.showLoadingOverlay &&

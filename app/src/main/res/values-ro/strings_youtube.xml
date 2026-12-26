@@ -201,6 +201,7 @@
     <string name="nutube_not_interested">"Nu mă interesează"</string>
     <string name="nutube_remove_from_history">Elimină din istoricul de vizionare</string>
     <string name="nutube_history_not_removed">YouTube nu l-a eliminat. Încearcă din nou peste puțin timp.</string>
+    <string name="nutube_when_it_ends">Când se termină</string>
     <string name="nutube_playlist_tag">"PLAYLIST"</string>
     <string name="nutube_code_hint">"Vei primi un cod de introdus la %1$s."</string>
     <string name="nutube_scan_code_hint">"Scanează cu telefonul sau accesează %1$s și scrie acest cod:"</string>

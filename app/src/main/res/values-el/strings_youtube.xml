@@ -202,6 +202,7 @@
     <string name="nutube_not_interested">"Δεν ενδιαφέρομαι"</string>
     <string name="nutube_remove_from_history">Κατάργηση από το ιστορικό παρακολούθησης</string>
     <string name="nutube_history_not_removed">Το YouTube δεν το κατάργησε. Δοκιμάστε ξανά σε λίγο.</string>
+    <string name="nutube_when_it_ends">Όταν τελειώσει</string>
     <string name="nutube_playlist_tag">"ΛΙΣΤΑ"</string>
     <string name="nutube_code_hint">"Θα λάβετε κωδικό για εισαγωγή στο %1$s."</string>
     <string name="nutube_scan_code_hint">"Σαρώστε με το τηλέφωνο ή επισκεφθείτε το %1$s και πληκτρολογήστε τον κωδικό:"</string>

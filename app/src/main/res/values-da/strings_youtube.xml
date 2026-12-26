@@ -211,6 +211,7 @@
     <string name="nutube_not_interested">"Ikke interesseret"</string>
     <string name="nutube_remove_from_history">Fjern fra visningshistorik</string>
     <string name="nutube_history_not_removed">YouTube fjernede den ikke. Prøv igen om lidt.</string>
+    <string name="nutube_when_it_ends">Når den slutter</string>
     <string name="nutube_playlist_tag">"PLAYLISTE"</string>
     <string name="nutube_code_hint">"Du får en kode, der skal indtastes på %1$s."</string>
     <string name="nutube_scan_code_hint">"Scan med din telefon, eller besøg %1$s, og indtast denne kode:"</string>

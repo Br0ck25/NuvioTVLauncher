@@ -202,6 +202,7 @@
     <string name="nutube_not_interested">"Не цікаво"</string>
     <string name="nutube_remove_from_history">Видалити з історії переглядів</string>
     <string name="nutube_history_not_removed">YouTube не видалив відео. Спробуйте ще раз трохи згодом.</string>
+    <string name="nutube_when_it_ends">Коли закінчиться</string>
     <string name="nutube_playlist_tag">"ПЛЕЙЛИСТ"</string>
     <string name="nutube_code_hint">"Ви отримаєте код, який треба ввести на %1$s."</string>
     <string name="nutube_scan_code_hint">"Скануйте телефоном або відкрийте %1$s і введіть цей код:"</string>

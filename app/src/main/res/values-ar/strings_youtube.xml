@@ -60,6 +60,7 @@
     <string name="nutube_not_interested">غير مهتم</string>
     <string name="nutube_remove_from_history">إزالة من سجل المشاهدة</string>
     <string name="nutube_history_not_removed">لم يُزله YouTube. حاول مرة أخرى بعد قليل.</string>
+    <string name="nutube_when_it_ends">عند انتهائه</string>
     <string name="nutube_see_all">عرض الكل</string>
     <string name="nutube_resume">متابعة</string>
     <string name="nutube_channel_tag">قناة</string>

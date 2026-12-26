@@ -29,8 +29,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
 import com.nuvio.tv.mobile.MobilePlayerButton
+import com.nuvio.tv.mobile.MobileThinProgress
 import com.nuvio.tv.ui.screens.player.PlayerEvent
 import com.nuvio.tv.ui.screens.player.PlayerUiState
+import com.nuvio.tv.ui.screens.player.PlayerViewModel
 import com.nuvio.tv.ui.screens.settings.SettingsToggleRow
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
@@ -112,6 +114,15 @@ fun NuTubeUprightFrame(enabled: Boolean, upright: Boolean, details: @Composable 
         // Fades away as the video is pulled down to the small window.
         if (upright) Box(Modifier.graphicsLayer { alpha = (1f - NuTubeShrink.amount * 1.5f).coerceAtLeast(0f) }) { details() }
     }
+}
+
+/** Over an upright video: how far it is while its buttons are away, and Play while a panel is open under it. */
+@Composable
+fun NuTubeUprightOver(state: PlayerUiState, player: PlayerViewModel, modifier: Modifier) {
+    if (!state.showControls && !state.showLoadingOverlay && state.error == null) Box(modifier.fillMaxWidth().aspectRatio(16f / 9f), Alignment.BottomStart) {
+        MobileThinProgress(player, Modifier)
+    }
+    NuTubePanelPlayButton(state, player::onEvent, modifier)
 }
 
 /**

@@ -60,6 +60,7 @@
     <string name="nutube_not_interested">No interesado</string>
     <string name="nutube_remove_from_history">Quitar del historial de reproducciones</string>
     <string name="nutube_history_not_removed">YouTube no lo ha quitado. Inténtalo de nuevo en un momento.</string>
+    <string name="nutube_when_it_ends">Cuando termine</string>
     <string name="nutube_see_all">Ver todo</string>
     <string name="nutube_resume">Reanudar</string>
     <string name="nutube_channel_tag">CANAL</string>
