@@ -14,7 +14,11 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.lifecycle.ViewModelProvider
+import androidx.navigation.NavController
+import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.ui.screens.home.ContinueWatchingItem
+import com.nuvio.tv.ui.screens.home.HomeViewModel
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.unit.dp
@@ -35,7 +39,7 @@ fun AmbientModeHost(
     allowed: Boolean,
     musicActive: Boolean = false,
     onShown: () -> Unit,
-    homeContinueWatching: () -> List<ContinueWatchingItem>? = { null },
+    homeNavController: NavController? = null,
     viewModel: AmbientModeViewModel = hiltViewModel()
 ) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
@@ -76,7 +80,7 @@ fun AmbientModeHost(
             (localView.context.getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager)
                 ?.hideSoftInputFromWindow(localView.windowToken, 0)
             onShown()
-            viewModel.onShown(homeContinueWatching)
+            viewModel.onShown { homeNavController?.let(::ambientHomeItems) }
         }
     }
 
@@ -113,3 +117,11 @@ fun AmbientModeHost(
         }
     }
 }
+
+/** Reuse Home's resolved next-up items without starting a second progress pipeline. */
+private fun ambientHomeItems(navController: NavController): List<ContinueWatchingItem>? =
+    runCatching {
+        val entry = navController.getBackStackEntry(Screen.Home.route)
+        ViewModelProvider(entry)[HomeViewModel::class.java]
+            .uiState.value.continueWatchingItems.takeIf { it.isNotEmpty() }
+    }.getOrNull()

@@ -1559,19 +1559,8 @@ open class MainActivity : ComponentActivity() {
                                     autoNextOverlay == null &&
                                     !isTrailerPlaying &&
                                     liveTvPlaying == null && mediaWatching == 0 && !com.nuvio.tv.launcher.PipWindow.showing && com.nuvio.tv.cameras.CameraView.camera == null,
-                                musicActive = musicActive,
-                                onShown = { trailerPlayerPool.stop() },
-                                homeContinueWatching = {
-                                    // Reuse Home's already resolved next-up episodes when Home is on the stack.
-                                    // If it is not, Ambient uses the profile's progress repository instead.
-                                    runCatching {
-                                        val entry = navController.getBackStackEntry(Screen.Home.route)
-                                        val home = androidx.lifecycle.ViewModelProvider(entry)[
-                                            com.nuvio.tv.ui.screens.home.HomeViewModel::class.java
-                                        ]
-                                        home.uiState.value.continueWatchingItems.takeIf { it.isNotEmpty() }
-                                    }.getOrNull()
-                                }
+                                musicActive = musicActive, homeNavController = navController,
+                                onShown = { trailerPlayerPool.stop() }
                             )
                         }
                     }

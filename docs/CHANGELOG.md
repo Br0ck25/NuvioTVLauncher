@@ -6,6 +6,8 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.2.
 
+- Ambient Mode: choose artwork from catalogs, Continue Watching, Watchlist or TMDB trending movies and shows; adjust background duration, see release years and genres, and optionally let the TV use its normal standby timers.
+
 - nuTube: downloading a video or a song works again. It stopped at once when YouTube sent the download on to another of its servers. If YouTube refuses a video's links partway, it gets new ones and goes on.
 - nuTube and Music: a video or song no longer stops after some seconds, with a long pause or an error, because YouTube refuses its links.
 - Switch Sources That Keep Stopping (Settings › Playback): when a source loads too slowly or stands still, Nuvio tests other sources and goes on with a faster one from the same place, often before the picture stops. For a source you picked yourself, it asks first.

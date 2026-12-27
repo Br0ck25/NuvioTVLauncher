@@ -736,6 +736,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/ambient
 
 - `AmbientPhotos.kt`: AmbientPhotoAlbum, AmbientPhoto, AmbientPhotos, isUpright(), ambientPhotoSlides()
+- `AmbientTmdbGenres.kt`: ambientTmdbGenreNames()
 
 ## tv/ui/screens/apps
 
@@ -1507,6 +1508,8 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/ui/screens/ambient
 
 - `AmbientPhotosTest.kt`: AmbientPhotosTest
+- `AmbientSlideTest.kt`: AmbientSlideTest
+- `AmbientTmdbGenresTest.kt`: AmbientTmdbGenresTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/discover
 
@@ -2729,7 +2732,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/domain/model
 
 - `Addon.kt`: Addon, enabledAddons(), CatalogDescriptor, CatalogExtra, AddonResource, AddonBehaviorHints, StremioAddonsConfig
-- `AmbientModeSettings.kt`: AmbientModeSettings
+- `AmbientModeSettings.kt`: AmbientModeSettings, AmbientArtworkSources, AmbientTrendingPeriod
 - `AppFont.kt`: AppFont
 - `AppIconOption.kt`: AppIconOption
 - `AppTheme.kt`: AppTheme
@@ -3471,7 +3474,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AmbientDialogEffect.kt`: LocalAmbientIdleController, AmbientDialogEffect()
 - `AmbientIdleController.kt`: AmbientIdleController
 - `AmbientModeHost.kt`: AmbientModeHost()
-- `AmbientModeViewModel.kt`: AmbientModeViewModel
+- `AmbientModeViewModel.kt`: AmbientProfileSlides, AmbientModeViewModel
 - `AmbientMotion.kt`: AmbientMotion, ambientMotions, nextAmbientMotion(), applyAmbientMotion()
 - `AmbientSlide.kt`: AmbientSlide
 - `AmbientSlideLoader.kt`: AmbientSlideLoader
