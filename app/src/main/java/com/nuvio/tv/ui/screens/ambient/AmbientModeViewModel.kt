@@ -32,14 +32,23 @@ data class AmbientProfileSlides(val profileId: Int?, val items: List<AmbientSlid
 private data class ArtworkKey(
     val profileId: Int,
     val catalogKeys: List<String>,
-    val sources: AmbientArtworkSources
-)
+    val sources: AmbientArtworkSources,
+    val usePhotos: Boolean,
+    val photoAlbumId: String?
+) {
+    val hasPersonalSources: Boolean
+        get() = !usePhotos && sources.hasPersonalSources
+}
+
+private fun AmbientModeSettings.artworkKey(profileId: Int) =
+    ArtworkKey(profileId, catalogKeys, artwork, usePhotos, photoAlbumId)
 
 @HiltViewModel
 class AmbientModeViewModel @Inject constructor(
     dataStore: AmbientModeDataStore,
     private val loader: AmbientSlideLoader,
-    private val profileManager: ProfileManager
+    private val profileManager: ProfileManager,
+    private val photos: AmbientPhotos
 ) : ViewModel() {
 
     val profileId = profileManager.activeProfileId
@@ -64,7 +73,7 @@ class AmbientModeViewModel @Inject constructor(
         viewModelScope.launch {
             scopedSettings.map { scoped ->
                 scoped?.takeIf { it.second.enabled }?.let { (id, settings) ->
-                    ArtworkKey(id, settings.catalogKeys, settings.artwork)
+                    settings.artworkKey(id)
                 }
             }.distinctUntilChanged().collectLatest { key ->
                 if (key != loadedKey || key == null) {
@@ -85,11 +94,12 @@ class AmbientModeViewModel @Inject constructor(
     fun onShown(homeContinueWatching: () -> List<ContinueWatchingItem>?) {
         val (id, current) = scopedSettings.value ?: return
         if (!current.enabled || id != profileId.value) return
-        val key = ArtworkKey(id, current.catalogKeys, current.artwork)
+        val key = current.artworkKey(id)
         val stale = SystemClock.elapsedRealtime() - loadedAt > REFRESH_INTERVAL_MS
-        if (key != loadedKey || stale || _slides.value.items.isEmpty() || key.sources.hasPersonalSources) {
-            val homeItems = if (key.sources.continueWatchingCount > 0) homeContinueWatching() else null
-            refresh(key, current, homeItems, force = key.sources.hasPersonalSources)
+        // USB drives can come or go; reread photos each time, as in dev.
+        if (key != loadedKey || stale || _slides.value.items.isEmpty() || key.hasPersonalSources || key.usePhotos) {
+            val homeItems = if (!key.usePhotos && key.sources.continueWatchingCount > 0) homeContinueWatching() else null
+            refresh(key, current, homeItems, force = key.hasPersonalSources || key.usePhotos)
         } else {
             _slides.value = _slides.value.copy(items = _slides.value.items.shuffled())
         }
@@ -107,7 +117,11 @@ class AmbientModeViewModel @Inject constructor(
         loadingKey = key
         loadJob = viewModelScope.launch {
             val result = try {
-                loader.load(settings, homeItems)
+                if (settings.usePhotos) {
+                    photos.slides(settings.photoAlbumId).ifEmpty { loader.load(settings.catalogKeys) }
+                } else {
+                    loader.load(settings, homeItems)
+                }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -115,9 +129,9 @@ class AmbientModeViewModel @Inject constructor(
             }
             val current = scopedSettings.value
             if (current == null || !current.second.enabled || key.profileId != profileId.value ||
-                key != ArtworkKey(current.first, current.second.catalogKeys, current.second.artwork)) return@launch
+                key != current.second.artworkKey(current.first)) return@launch
             // Personal sources may now be empty (e.g. a finished show); do not keep old personal artwork.
-            if (result.isNotEmpty() || key != loadedKey || key.sources.hasPersonalSources) {
+            if (result.isNotEmpty() || key != loadedKey || key.hasPersonalSources || key.usePhotos) {
                 _slides.value = AmbientProfileSlides(key.profileId, result)
             }
             loadedKey = key

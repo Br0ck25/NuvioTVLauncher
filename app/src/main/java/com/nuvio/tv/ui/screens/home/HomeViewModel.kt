@@ -42,10 +42,18 @@ import com.nuvio.tv.domain.repository.MetaRepository
 import com.nuvio.tv.domain.repository.WatchProgressRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
@@ -97,20 +105,21 @@ class HomeViewModel @Inject constructor(
     internal val installedAppsRepository: com.nuvio.tv.core.apps.InstalledAppsRepository? = null,
     internal val trailerPlayerPool: com.nuvio.tv.core.player.TrailerPlayerPool,
     internal val backgroundTrailerController: com.nuvio.tv.core.player.BackgroundTrailerController,
+    internal val openingCatalogCache: HomeOpeningCatalogCache? = null,
     internal val metaPreviewEnricher: MetaPreviewEnricher = MetaPreviewEnricher(
         tmdbService,
         tmdbMetadataService,
         mdbListRepository
-    )
+    ),
+    // Discover's rows.
+    internal val builtInCatalogs: com.nuvio.tv.core.catalog.BuiltInCatalogs = com.nuvio.tv.core.catalog.BuiltInCatalogs.None
 ) : ViewModel() {
     companion object {
         internal const val TAG = "HomeViewModel"
         internal const val STARTUP_GRACE_PERIOD_MS = 1_500L
         internal const val CONTINUE_WATCHING_ENRICHMENT_GRACE_PERIOD_MS = 1_000L
-        private const val CONTINUE_WATCHING_WINDOW_MS = 30L * 24 * 60 * 60 * 1000
-        private const val MAX_RECENT_PROGRESS_ITEMS = 300
-        private const val MAX_NEXT_UP_LOOKUPS = 24
-        private const val MAX_NEXT_UP_CONCURRENCY = 4
+        internal const val STARTUP_FLUSH_DEADLINE_MS = 800L
+        internal const val STARTUP_FLUSH_FIRST_SUCCESS_WINDOW_MS = 250L
         private const val MAX_CATALOG_LOAD_CONCURRENCY = 3
 
         /** How long a home catalog is left alone before a return to Home re-requests it. */
@@ -140,6 +149,12 @@ class HomeViewModel @Inject constructor(
 
     internal val _modernHomePresentation = MutableStateFlow(ModernHomePresentationState())
     val modernHomePresentation: StateFlow<ModernHomePresentationState> = _modernHomePresentation.asStateFlow()
+    val hasModernPresentationRows: StateFlow<Boolean> = _modernHomePresentation
+        .map { it.rows.list.isNotEmpty() }
+        .distinctUntilChanged()
+        .stateIn(viewModelScope, SharingStarted.Eagerly, false)
+    @Volatile
+    internal var hasPublishedInitialModernPresentation: Boolean = false
 
     internal val _movieWatchedStatus = MutableStateFlow<Map<String, Boolean>>(emptyMap())
     val movieWatchedStatus: StateFlow<Map<String, Boolean>> = _movieWatchedStatus.asStateFlow()
@@ -149,9 +164,10 @@ class HomeViewModel @Inject constructor(
     /** True once the CW pipeline has completed its first emission (items or empty). */
     internal val _initialCwResolved = MutableStateFlow(false)
     val initialCwResolved: StateFlow<Boolean> = _initialCwResolved.asStateFlow()
-    val effectiveAutoplayEnabled = playerSettingsDataStore.playerSettings
+    val effectiveAutoplayEnabled: StateFlow<Boolean> = playerSettingsDataStore.playerSettings
         .map(StreamAutoPlayPolicy::isEffectivelyEnabled)
         .distinctUntilChanged()
+        .stateIn(viewModelScope, SharingStarted.Eagerly, false)
     internal val _fullCatalogRows = MutableStateFlow<List<CatalogRow>>(emptyList())
     val fullCatalogRows: StateFlow<List<CatalogRow>> = _fullCatalogRows.asStateFlow()
 
@@ -253,17 +269,36 @@ class HomeViewModel @Inject constructor(
     internal var currentHeroCatalogKeys: List<String> = emptyList()
     internal var catalogUpdateJob: Job? = null
     internal var hasRenderedFirstCatalog = false
+    internal var openingCatalogLoad: OpeningCatalogLoad? = null
+    internal var openingCatalogJob: Job? = null
+    internal var openingCatalogWriteJob: Job? = null
+    internal var firstCatalogRenderPending = false
+    internal var catalogUpdateComputing = false
+    internal var catalogUpdateDirty = false
+    internal var catalogUpdateDirtyImmediate = false
+    internal var catalogUpdateDeadlineMs = 0L
+    internal var catalogUpdateClockMs: () -> Long = { android.os.SystemClock.elapsedRealtime() }
+    internal var catalogUpdateComputeDispatcher: CoroutineDispatcher = Dispatchers.Default
+    internal var shuffleComputeDispatcher: CoroutineDispatcher = Dispatchers.Default
+    internal val inFlightCatalogLoadJobsByKey = mutableMapOf<String, MutableSet<Job>>()
+    @Volatile
+    internal var startupFlushHold: Boolean = false
+    internal var startupFlushDeadlineJob: Job? = null
+    internal var startupFirstSuccessFlushJob: Job? = null
     internal val catalogLoadSemaphore = Semaphore(MAX_CATALOG_LOAD_CONCURRENCY)
     internal var pendingCatalogLoads = 0
     internal val activeCatalogLoadJobs = mutableSetOf<Job>()
     internal var activeCatalogLoadSignature: String? = null
     internal var catalogLoadGeneration: Long = 0L
     internal var catalogsLoadInProgress: Boolean = false
+    /** Why no catalog could be loaded, while Home has nothing from any of them. */
+    val catalogsFailure = MutableStateFlow<String?>(null)
     internal data class TruncatedRowCacheEntry(
         val sourceRow: CatalogRow,
         val truncatedRow: CatalogRow
     )
     internal val truncatedRowCache = mutableMapOf<String, TruncatedRowCacheEntry>()
+    internal val shortRows = HomeShortRows(com.nuvio.tv.core.performance.PerformanceMode.active.value)
     internal val trailerPreviewLoadingIds = mutableSetOf<String>()
     internal val trailerPreviewNegativeCache = mutableSetOf<String>()
     internal val trailerPreviewUrlsState = mutableStateMapOf<String, String>()
@@ -291,6 +326,7 @@ class HomeViewModel @Inject constructor(
     internal val enrichmentMergedIds: MutableSet<String> = Collections.newSetFromMap(createLruMap(MAX_PREFETCH_CACHE_SIZE))
 
     internal val mdbBatchNegativeIds: MutableSet<String> = ConcurrentHashMap.newKeySet()
+    internal val mdbBatchInFlightOwners = ConcurrentHashMap<String, Any>()
     internal var mdbBatchRowFocusJob: Job? = null
     @Volatile internal var mdbBatchHasFired: Boolean = false
     internal val cwMetaCache: MutableMap<String, CwMetaSummary?> = createLruMap(MAX_CW_CACHE_SIZE)
@@ -341,6 +377,9 @@ class HomeViewModel @Inject constructor(
     internal var lastLibraryPremiereRefreshAtMs = 0L
     /** Tracks the active CW pipeline coroutine so it can be cancelled on profile switch. */
     internal var cwPipelineJob: Job? = null
+    internal var cwSnapshotRestoreJob: Job? = null
+    internal var initialWatchedSeriesLoadJob: Job? = null
+    internal val cwInitialZeroDebounceConsumed = java.util.concurrent.atomic.AtomicBoolean(false)
     internal val fullyWatchedSeriesIds get() = watchedSeriesStateHolder
     internal var tmdbEnrichFocusJob: Job? = null
     /** Waiting for a highlighted On Demand card's match (see onItemFocusPipeline). */
@@ -353,10 +392,12 @@ class HomeViewModel @Inject constructor(
     internal val movieWatchedObserverJobs = mutableMapOf<String, Job>()
     internal var movieWatchedBatchJob: Job? = null
     internal var lastMovieWatchedItemKeys: Set<String> = emptySet()
+    internal var lastSeriesWatchedItemKeys: Set<String> = emptySet()
     internal var seriesWatchedObserverJob: Job? = null
     internal var libraryTabsObserverJob: Job? = null
     internal var activePosterListPickerInput: LibraryEntryInput? = null
     internal var pendingPosterListPickerChanges: ListMembershipChanges? = null
+    internal var pendingPosterLibraryToggle: LibraryEntryInput? = null
     @Volatile
     internal var externalMetaPrefetchEnabled: Boolean = false
     @Volatile
@@ -367,7 +408,6 @@ class HomeViewModel @Inject constructor(
     internal var startupAuthNoticeJob: Job? = null
 
     // Lazy catalog loading
-    internal val eagerCatalogLoadCount: Int = 4
     internal val lazyLoadRequestedKeys: MutableSet<String> = ConcurrentHashMap.newKeySet()
     internal val pendingLazyCatalogs = linkedMapOf<String, Pair<Addon, CatalogDescriptor>>()
     /** All placeholder descriptors for homeRow construction. */
@@ -388,6 +428,22 @@ class HomeViewModel @Inject constructor(
         get() = trailerPreviewAudioUrlsState
 
     init {
+        viewModelScope.launch {
+            com.nuvio.tv.livetv.data.PlaybackMemory.compact.collect { compact ->
+                if (compact) kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+                    synchronized(catalogStateLock) { truncatedRowCache.clear() }
+                    modernCarouselRowBuildCache.apply {
+                        catalogItemCache.clear()
+                        catalogRows.clear()
+                        collectionRows.clear()
+                    }
+                }
+            }
+        }
+        // Each Home session, including the one a profile switch starts, begins without the
+        // previous session's hero backdrop (the nav session end resets it too). Home -> Details ->
+        // Back keeps this ViewModel, and the seed.
+        HeroBackdropState.reset()
         viewModelScope.launch {
             layoutPreferenceDataStore.focusedPosterTrailerContinueInDetails.collect { enabled ->
                 continueTrailerInDetails = enabled
@@ -425,11 +481,14 @@ class HomeViewModel @Inject constructor(
             profileManager.activeProfileReady.first { it }
             observeLayoutPreferences()
             observeModernHomePresentation()
-            loadContinueWatching()
+            loadContinueWatching(allowZeroInitialDebounce = true)
             observeYouTubeContinueWatching()
             observeContinueWatchingReleases()
             observeLibraryPremiereRefresh()
-            watchedSeriesStateHolder.loadFromDisk()
+            val initialProfileId = profileManager.activeProfileId.value
+            initialWatchedSeriesLoadJob = viewModelScope.launch {
+                watchedSeriesStateHolder.loadFromDisk(profileId = initialProfileId)
+            }
             observeExternalMetaPrefetchPreference()
             observeContinueWatchingSortMode()
             observeRewatchRuns()
@@ -438,6 +497,7 @@ class HomeViewModel @Inject constructor(
             loadDisabledHomeCatalogPreference()
             loadCustomCatalogTitles()
             observeInstalledAppsRowPipeline()
+            observeBuiltInRowChangesPipeline()
             observeLibraryState()
             observeTmdbSettings()
             observeMdbListSettings()
@@ -448,13 +508,22 @@ class HomeViewModel @Inject constructor(
             observeManualAddonRefresh()
 
             // Clear CW state when profile changes so items don't leak between profiles.
-            var previousProfileId = profileManager.activeProfileId.value
+            var previousProfileId = initialProfileId
             profileManager.activeProfileId.collect { newId ->
                 if (newId != previousProfileId) {
                     previousProfileId = newId
-                    // Cancel old pipeline — prevents racing writes from stale coroutines.
+                    discardOpeningCatalogLoad()
+                    scheduleUpdateCatalogRows()
+                    // Backstop only: a profile switch ends the nav session, which resets the seed and
+                    // tears this Home down. This covers a profile change while this ViewModel lives.
+                    HeroBackdropState.reset()
+                    // Cancel old pipelines — prevents racing writes from stale coroutines.
                     cwPipelineJob?.cancel()
                     cwPipelineJob = null
+                    cwSnapshotRestoreJob?.cancel()
+                    cwSnapshotRestoreJob = null
+                    initialWatchedSeriesLoadJob?.cancel()
+                    initialWatchedSeriesLoadJob = null
                     // Clear all in-memory CW caches so data from the previous
                     // profile doesn't leak into the new one.
                     cwMetaCache.clear()
@@ -479,19 +548,60 @@ class HomeViewModel @Inject constructor(
                     cwPendingRewatchCloseContentIds.clear()
                     cwOptimisticRewatchRuns.value = emptyMap()
                     _uiState.update {
-                        it.copy(layoutPreferencesReady = false, continueWatchingItems = emptyList())
+                        it.copy(
+                            layoutPreferencesReady = false,
+                            continueWatchingItems = emptyList(),
+                            upcomingItems = emptyList()
+                        )
                     }
                     clearFocusState()
                     _gridFocusState.value = HomeScreenFocusState()
                     // Reset so the new profile's pipeline signals first completion correctly.
                     _initialCwResolved.value = false
-                    loadContinueWatching()
-                    // Clear watched badges so they don't leak between profiles.
-                    watchedSeriesStateHolder.clearInMemory()
-                    watchedSeriesStateHolder.loadFromDisk(profileId = newId)
+                    val hadPendingCatalogUpdate = catalogUpdateJob?.isActive == true
+                    val wasHolding = startupFlushHold
+                    startupFlushHold = false
+                    startupFlushDeadlineJob?.cancel()
+                    startupFlushDeadlineJob = null
+                    startupFirstSuccessFlushJob?.cancel()
+                    startupFirstSuccessFlushJob = null
+                    hasRenderedFirstCatalog = false
+                    cancelPendingCatalogUpdate()
+                    catalogRepository.clearPrefetchedCatalogs()
+                    hasPublishedInitialModernPresentation = false
+                    // Stop old watched badge observers before clearing and reloading the new profile.
+                    posterStatusReconcileJob?.cancel()
+                    posterStatusReconcileJob = null
+                    movieWatchedObserverJobs.values.forEach { it.cancel() }
+                    movieWatchedObserverJobs.clear()
+                    movieWatchedBatchJob?.cancel()
+                    movieWatchedBatchJob = null
+                    lastMovieWatchedItemKeys = emptySet()
+                    seriesWatchedObserverJob?.cancel()
+                    seriesWatchedObserverJob = null
+                    lastSeriesWatchedItemKeys = emptySet()
                     _movieWatchedStatus.value = emptyMap()
                     _pendingWatchedBatch.value = emptyMap()
                     _uiState.update { it.copy(movieWatchedStatus = emptyMap()) }
+                    // Clear watched badges so they don't leak between profiles; reload disk cache asynchronously
+                    // so loadContinueWatching() and catalog reschedule don't block on DataStore IO.
+                    watchedSeriesStateHolder.clearInMemory()
+                    initialWatchedSeriesLoadJob = viewModelScope.launch {
+                        watchedSeriesStateHolder.loadFromDisk(profileId = newId)
+                    }
+                    loadContinueWatching()
+                    reconcilePosterStatusObserversPipeline(_uiState.value.catalogRows)
+                    if (hasAnyCatalogRows() || hadPendingCatalogUpdate) {
+                        scheduleUpdateCatalogRows()
+                    } else if (wasHolding && pendingCatalogLoads > 0) {
+                        val generation = catalogLoadGeneration
+                        startupFlushHold = true
+                        startupFlushDeadlineJob = viewModelScope.launch {
+                            delay(STARTUP_FLUSH_DEADLINE_MS)
+                            if (generation != catalogLoadGeneration) return@launch
+                            releaseStartupFlushHoldAndFlush(reason = "safety deadline", fromDeadline = true)
+                        }
+                    }
                 }
             }
         }
@@ -802,8 +912,8 @@ class HomeViewModel @Inject constructor(
                         cwLastProcessedNextUpContentIds.clear()
                         // Clear disk cache for current profile.
                         viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
-                            runCatching { cwEnrichmentCache.saveNextUpSnapshot(emptyList(), force = true) }
-                            runCatching { cwEnrichmentCache.saveInProgressSnapshot(emptyList(), force = true) }
+                            runCatching { cwEnrichmentCache.saveNextUpSnapshot(emptyList(), force = true, profileId = currentProfileId) }
+                            runCatching { cwEnrichmentCache.saveInProgressSnapshot(emptyList(), force = true, profileId = currentProfileId) }
                         }
                         // Reload CW from fresh source.
                         loadContinueWatching()
@@ -861,12 +971,27 @@ class HomeViewModel @Inject constructor(
         }
     }
 
-    private fun loadContinueWatching() {
+    private fun loadContinueWatching(allowZeroInitialDebounce: Boolean = false) {
         // Immediately restore last known CW from disk cache for instant display.
-        viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
-            val cachedInProgress = runCatching { cwEnrichmentCache.getInProgressSnapshot() }.getOrDefault(emptyList())
-            val cachedNextUp = runCatching { cwEnrichmentCache.getNextUpSnapshot() }.getOrDefault(emptyList())
+        val targetProfileId = profileManager.activeProfileId.value
+        cwSnapshotRestoreJob?.cancel()
+        cwSnapshotRestoreJob = viewModelScope.launch(Dispatchers.IO) {
+            val cachedInProgress = try {
+                cwEnrichmentCache.getInProgressSnapshot(targetProfileId)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                emptyList()
+            }
+            val cachedNextUp = try {
+                cwEnrichmentCache.getNextUpSnapshot(targetProfileId)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                emptyList()
+            }.map { it.withCurrentRelease() }
             if (cachedInProgress.isEmpty() && cachedNextUp.isEmpty()) return@launch
+            if (profileManager.activeProfileId.value != targetProfileId) return@launch
             val dismissedNextUp = traktSettingsDataStore.dismissedNextUpKeys.first()
             // Render cached items immediately — don't wait for Trakt/allProgress.
             // The pipeline will replace these with live data once it completes.
@@ -897,7 +1022,9 @@ class HomeViewModel @Inject constructor(
                         releaseInfo = cached.releaseInfo
                     )
                 }
+            val showUnaired = layoutPreferenceDataStore.showUnairedNextUp.first()
             val nextUpItems = cachedNextUp
+                .filter { showUnaired || it.hasAired }
                 .filter { !watchProgressRepository.isDroppedShow(it.contentId) }
                 .filter { nextUpDismissKey(it.contentId, it.seedSeason, it.seedEpisode) !in dismissedNextUp }
                 .map { cached ->
@@ -941,11 +1068,15 @@ class HomeViewModel @Inject constructor(
             )
             if (items.isNotEmpty()) {
                 val (mainItems, upcomingOnly) = splitUpcomingItems(items, sortMode)
-                _uiState.update { it.copy(continueWatchingItems = mainItems, upcomingItems = upcomingOnly) }
-                _initialCwResolved.value = true
+                withContext(Dispatchers.Main.immediate) {
+                    if (profileManager.activeProfileId.value == targetProfileId) {
+                        _uiState.update { it.copy(continueWatchingItems = mainItems, upcomingItems = upcomingOnly) }
+                        _initialCwResolved.value = true
+                    }
+                }
             }
         }
-        loadContinueWatchingPipeline()
+        loadContinueWatchingPipeline(allowZeroInitialDebounce = allowZeroInitialDebounce)
     }
 
     private fun removeContinueWatching(
@@ -1095,32 +1226,110 @@ class HomeViewModel @Inject constructor(
     private suspend fun loadAllCatalogs(addons: List<Addon>, forceReload: Boolean = false) =
         loadAllCatalogsPipeline(addons, forceReload)
 
-    private fun loadCatalog(addon: Addon, catalog: CatalogDescriptor, generation: Long) =
-        loadCatalogPipeline(addon, catalog, generation)
-
     private fun loadMoreCatalogItems(catalogId: String, addonId: String, type: String) =
         loadMoreCatalogItemsPipeline(catalogId, addonId, type)
 
-    internal fun scheduleUpdateCatalogRows() {
-        catalogUpdateJob?.cancel()
-        catalogUpdateJob = viewModelScope.launch {
-            val debounceMs = when {
-                // First render: use a moderate debounce so near-simultaneous
-                // catalog arrivals are batched into a single heavy update pass.
-                !hasRenderedFirstCatalog && hasAnyCatalogRows() -> {
-                    hasRenderedFirstCatalog = true
-                    150L
+    internal fun cancelPendingCatalogUpdate() {
+        val jobToCancel = catalogUpdateJob
+        catalogUpdateJob = null
+        firstCatalogRenderPending = false
+        catalogUpdateComputing = false
+        catalogUpdateDirty = false
+        catalogUpdateDirtyImmediate = false
+        catalogUpdateDeadlineMs = 0L
+        jobToCancel?.cancel()
+    }
+
+    internal fun scheduleUpdateCatalogRows(
+        immediate: Boolean = false,
+        fromFollowUp: Boolean = false
+    ) {
+        if (startupFlushHold && pendingCatalogLoads > 0) return
+        val activeJob = catalogUpdateJob
+        var preEmptPlaceholderForFirstRender = false
+        var previousDeadlineMs = 0L
+        if (!fromFollowUp && activeJob?.isActive == true) {
+            if (catalogUpdateComputing) {
+                catalogUpdateDirty = true
+                if (immediate || pendingCatalogLoads == 0) {
+                    catalogUpdateDirtyImmediate = true
                 }
-                // During bulk loading, batch aggressively — placeholders are
-                // already visible so the user won't notice the delay.
-                pendingCatalogLoads > 8 -> 300L
-                pendingCatalogLoads > 3 -> 250L
-                pendingCatalogLoads > 0 -> 200L
-                else -> 80L
+                return
             }
-            delay(debounceMs)
-            updateCatalogRows()
+            preEmptPlaceholderForFirstRender = !hasRenderedFirstCatalog && hasRenderableCatalogRows()
+            if (!immediate && pendingCatalogLoads > 0 && !preEmptPlaceholderForFirstRender) {
+                return
+            }
+            previousDeadlineMs = catalogUpdateDeadlineMs
         }
+        val wasFirstCatalogRenderPending = firstCatalogRenderPending
+        if (!fromFollowUp) {
+            catalogUpdateJob?.cancel()
+        }
+        val marksFirstCatalog = hasRenderableCatalogRows()
+        val isFirstCatalogRender = (!hasRenderedFirstCatalog || wasFirstCatalogRenderPending) && marksFirstCatalog
+        val rawDebounceMs = when {
+            immediate -> 0L
+            // All eager catalogs finished while Home is still behind the startup loader:
+            // publish immediately without an extra post-completion wait.
+            pendingCatalogLoads == 0 && (_uiState.value.isLoading || isFirstCatalogRender) && marksFirstCatalog -> 0L
+            // First render: use a moderate debounce so near-simultaneous
+            // catalog arrivals are batched into a single heavy update pass.
+            isFirstCatalogRender -> 150L
+            // During bulk loading, batch aggressively — placeholders are
+            // already visible so the user won't notice the delay.
+            pendingCatalogLoads > 8 -> 300L
+            pendingCatalogLoads > 3 -> 250L
+            pendingCatalogLoads > 0 -> 200L
+            else -> 80L
+        }
+        val nowMs = catalogUpdateClockMs()
+        val debounceMs = if (preEmptPlaceholderForFirstRender && previousDeadlineMs > 0L) {
+            val remainingMs = (previousDeadlineMs - nowMs).coerceAtLeast(0L)
+            minOf(remainingMs, rawDebounceMs)
+        } else {
+            rawDebounceMs
+        }
+        catalogUpdateDeadlineMs = if (debounceMs > 0L) nowMs + debounceMs else 0L
+        if (isFirstCatalogRender) {
+            hasRenderedFirstCatalog = true
+            firstCatalogRenderPending = debounceMs > 0L
+        } else {
+            firstCatalogRenderPending = false
+        }
+        val job = viewModelScope.launch(start = CoroutineStart.LAZY) {
+            if (debounceMs > 0L) {
+                delay(debounceMs)
+            }
+            if (hasRenderableCatalogRows()) {
+                hasRenderedFirstCatalog = true
+            }
+            catalogUpdateDeadlineMs = 0L
+            catalogUpdateComputing = true
+            catalogUpdateDirty = false
+            catalogUpdateDirtyImmediate = false
+            var runFollowUp = false
+            var followUpImmediate = false
+            try {
+                updateCatalogRows()
+            } finally {
+                if (catalogUpdateJob === coroutineContext[Job]) {
+                    catalogUpdateComputing = false
+                    firstCatalogRenderPending = false
+                    if (catalogUpdateDirty && coroutineContext.isActive) {
+                        runFollowUp = true
+                        followUpImmediate = catalogUpdateDirtyImmediate
+                    }
+                    catalogUpdateDirty = false
+                    catalogUpdateDirtyImmediate = false
+                }
+            }
+            if (runFollowUp) {
+                scheduleUpdateCatalogRows(immediate = followUpImmediate, fromFollowUp = true)
+            }
+        }
+        catalogUpdateJob = job
+        job.start()
     }
 
     /**
@@ -1170,28 +1379,9 @@ class HomeViewModel @Inject constructor(
 
     internal var posterStatusReconcileJob: Job? = null
 
-    private fun schedulePosterStatusReconcile(rows: List<CatalogRow>) =
-        schedulePosterStatusReconcilePipeline(rows)
-
-    private fun reconcilePosterStatusObservers(rows: List<CatalogRow>) =
-        reconcilePosterStatusObserversPipeline(rows)
-
     private fun navigateToDetail(itemId: String, itemType: String) {
         _uiState.update { it.copy(selectedItemId = itemId) }
     }
-
-    private suspend fun enrichHeroItems(
-        items: List<MetaPreview>,
-        settings: TmdbSettings
-    ): List<MetaPreview> = enrichHeroItemsPipeline(items, settings)
-
-    private fun replaceGridHeroItems(
-        gridItems: List<GridItem>,
-        heroItems: List<MetaPreview>
-    ): List<GridItem> = replaceGridHeroItemsPipeline(gridItems, heroItems)
-
-    private fun heroEnrichmentSignature(items: List<MetaPreview>, settings: TmdbSettings): String =
-        heroEnrichmentSignaturePipeline(items, settings)
 
     /**
      * Saves the current focus and scroll state for restoration when returning to this screen.
@@ -1280,9 +1470,15 @@ class HomeViewModel @Inject constructor(
 
     override fun onCleared() {
         startupAuthNoticeJob?.cancel()
+        startupFlushDeadlineJob?.cancel()
+        startupFirstSuccessFlushJob?.cancel()
+        cancelPendingCatalogUpdate()
+        cwSnapshotRestoreJob?.cancel()
+        initialWatchedSeriesLoadJob?.cancel()
         posterStatusReconcileJob?.cancel()
         movieWatchedBatchJob?.cancel()
         seriesWatchedObserverJob?.cancel()
+        catalogLoadGeneration += 1
         cancelInFlightCatalogLoads()
         movieWatchedObserverJobs.values.forEach { it.cancel() }
         movieWatchedObserverJobs.clear()

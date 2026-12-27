@@ -32,19 +32,51 @@ public final class VpnHttpClient implements Call.Factory {
             new Proxy(Proxy.Type.HTTP, new InetSocketAddress("127.0.0.1", 1)));
     private final OkHttpClient baseline;
     private final boolean refresh;
+    /** Fork: an IPTV client (Live TV, On Demand, catch-up): its servers can skip the VPN (VpnIptvBypass). */
+    private final boolean iptv;
+    private final okhttp3.Interceptor requestRouting;
     private OkHttpClient current;
     private String currentKey;
 
-    public VpnHttpClient(OkHttpClient baseline) { this(baseline, false); }
+    public VpnHttpClient(OkHttpClient baseline) { this(baseline, false, false); }
 
-    private VpnHttpClient(OkHttpClient baseline, boolean refresh) {
+    private VpnHttpClient(OkHttpClient baseline, boolean refresh, boolean iptv) {
+        this(baseline, refresh, iptv, null);
+    }
+
+    private VpnHttpClient(OkHttpClient baseline, boolean refresh, boolean iptv, okhttp3.Interceptor requestRouting) {
         this.baseline = baseline;
         this.refresh = refresh;
+        this.iptv = iptv;
+        this.requestRouting = requestRouting;
     }
 
     /** Retain this factory with the playlist or guide client. Allows slow plaintext refresh responses. */
     public static VpnHttpClient wrapForRefresh(OkHttpClient baseline) {
-        return new VpnHttpClient(baseline, true);
+        // Fork: only the Live TV, On Demand and channel add-on refreshes use this, so it counts as IPTV.
+        return new VpnHttpClient(baseline, true, true);
+    }
+
+    private static final java.util.LinkedHashMap<OkHttpClient, VpnHttpClient> iptvFactories =
+            new java.util.LinkedHashMap<>(16, 0.75f, true);
+
+    /** Fork: like {@link #wrap}, for the IPTV provider's requests (see VpnIptvBypass). */
+    public static synchronized VpnHttpClient wrapIptv(OkHttpClient baseline) {
+        VpnHttpClient factory = iptvFactories.get(baseline);
+        if (factory != null) return factory;
+        factory = new VpnHttpClient(baseline, false, true);
+        iptvFactories.put(baseline, factory);
+        if (iptvFactories.size() > 32) {
+            java.util.Iterator<VpnHttpClient> oldest = iptvFactories.values().iterator();
+            VpnHttpClient retired = oldest.next(); oldest.remove();
+            synchronized (retired) { if (retired.current != null) retired.current.connectionPool().evictAll(); }
+        }
+        return factory;
+    }
+
+    /** Route before the VPN guard so every alternate destination is checked independently. */
+    public static VpnHttpClient wrapForRefresh(OkHttpClient baseline, okhttp3.Interceptor requestRouting) {
+        return new VpnHttpClient(baseline, true, true, requestRouting);
     }
 
     // Small shared cache keeps range/subtitle/probe callers from creating a pool per request.
@@ -70,6 +102,9 @@ public final class VpnHttpClient implements Call.Factory {
     }
 
     @Override public Call newCall(Request request) {
+        // Fork: the IPTV provider's servers connect directly when "Live TV outside the VPN" is on.
+        if (iptv) VpnIptvBypass.register(request.url().host());
+        if (VpnIptvBypass.covers(request.url().host())) return VpnIptvBypass.outside(baseline).newCall(request);
         try { return routedClient().newCall(request); }
         catch (IOException unavailable) {
             OkHttpClient.Builder blocked = baseline.newBuilder();
@@ -127,6 +162,7 @@ public final class VpnHttpClient implements Call.Factory {
                 return baseline.proxyAuthenticator().authenticate(route, response);
             });
         }
+        if (requestRouting != null) builder.interceptors().add(0, requestRouting);
         current = builder.build();
         currentKey = key;
         synchronized (liveClients) {
@@ -154,6 +190,7 @@ public final class VpnHttpClient implements Call.Factory {
             }
         }
         for (OkHttpClient client : active) { client.dispatcher().cancelAll(); client.connectionPool().evictAll(); }
+        VpnIptvBypass.invalidate();
     }
 
     /** Use the original URLConnection except where HTTP-only routing needs an explicit proxy. */
@@ -161,6 +198,7 @@ public final class VpnHttpClient implements Call.Factory {
         return openConnection(address, Connections.baseline);
     }
     public static HttpURLConnection openConnection(URL address, OkHttpClient baseline) throws IOException {
+        if (VpnIptvBypass.covers(address.getHost())) return outsideConnection(address, baseline);
         VpnPlaybackProtection.beforeRequest(address.toString());
         VpnPreferences settings = VpnPlaybackProtection.settings();
         if (!settings.getMode().isPlaybackScoped())
@@ -174,11 +212,18 @@ public final class VpnHttpClient implements Call.Factory {
      * so its own settings (e.g. its address lookup) apply with the VPN off too.
      */
     public static HttpURLConnection openConnectionWith(URL address, OkHttpClient client) throws IOException {
+        if (VpnIptvBypass.covers(address.getHost())) return outsideConnection(address, client);
         VpnPlaybackProtection.beforeRequest(address.toString());
         OkHttpClient routed = wrap(client).client(VpnPlaybackProtection.settings());
         if ("https".equalsIgnoreCase(address.getProtocol()))
             return new PlaybackHttpsURLConnection(address, routed);
         return new PlaybackHttpURLConnection(address, routed);
+    }
+    /** Fork: an IPTV address with "Live TV outside the VPN" on: connect directly (VpnIptvBypass). */
+    private static HttpURLConnection outsideConnection(URL address, OkHttpClient baseline) {
+        OkHttpClient outside = VpnIptvBypass.outside(baseline);
+        if ("https".equalsIgnoreCase(address.getProtocol())) return new PlaybackHttpsURLConnection(address, outside);
+        return new PlaybackHttpURLConnection(address, outside);
     }
     private static final class Connections {
         static final OkHttpClient baseline = new OkHttpClient();

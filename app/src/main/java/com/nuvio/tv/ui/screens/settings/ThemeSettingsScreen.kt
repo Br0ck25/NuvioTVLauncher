@@ -2,7 +2,6 @@
 
 package com.nuvio.tv.ui.screens.settings
 
-import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import android.app.Activity
@@ -53,14 +52,10 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import android.widget.Toast
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.tv.material3.Border
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
@@ -77,6 +72,8 @@ import com.nuvio.tv.ui.theme.accentBrush
 import com.nuvio.tv.ui.theme.getFontFamily
 import kotlinx.coroutines.delay
 import java.util.Locale
+import com.nuvio.tv.ui.components.NuvioRowCard
+import com.nuvio.tv.ui.components.skinFocusFill
 
 @Composable
 fun ThemeSettingsScreen(
@@ -101,6 +98,7 @@ fun ThemeSettingsContent(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val appIconState by viewModel.appIconState.collectAsStateWithLifecycle()
     var showFontDialog by remember { mutableStateOf(false) }
+    var showMyThemes by remember { mutableStateOf(false) }
     var showLanguageDialog by remember { mutableStateOf(false) }
     var showAppIconDialog by remember { mutableStateOf(false) }
     var showCustomThemeDialog by remember(uiState.customThemeGradientEnabled) { mutableStateOf(false) }
@@ -176,6 +174,7 @@ fun ThemeSettingsContent(
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .settingsArrowRoom(themeScrollState)
                 .verticalScroll(themeScrollState),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
@@ -194,7 +193,8 @@ fun ThemeSettingsContent(
                         state = themeRowState,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .settingsOptionRow(firstThemeFocusRequester),
+                            .settingsOptionRow(firstThemeFocusRequester)
+                            .settingsRowArrowRoom(themeRowState),
                         contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.xs, vertical = NuvioTheme.spacing.xs),
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
@@ -259,54 +259,67 @@ fun ThemeSettingsContent(
                 }
             }
 
-            if (!com.nuvio.tv.mobile.rememberIsMobileView()) // A phone has one settings look
             SettingsGroupCard(
                 modifier = Modifier.fillMaxWidth(),
-                title = stringResource(R.string.appearance_settings_style),
-                subtitle = stringResource(R.string.appearance_settings_style_subtitle)
+                title = stringResource(R.string.appearance_launcher_theme),
+                subtitle = stringResource(R.string.appearance_launcher_theme_subtitle)
             ) {
-                val firstAvailableStyle = uiState.availableSettingsUiStyles.firstOrNull()
-                    ?: SettingsUiStyle.entries.first()
-                if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Stacked in the mobile view
-                    Column(
+                SkinPickerRow(
+                    title = stringResource(R.string.appearance_launcher_theme),
+                    selected = uiState.launcherSkin,
+                    mine = uiState.myThemes,
+                    onSelect = { viewModel.onEvent(ThemeSettingsEvent.SelectLauncherSkin(it)) }
+                )
+                SettingsActionRow(
+                    title = stringResource(R.string.my_themes),
+                    subtitle = stringResource(R.string.my_themes_about),
+                    value = uiState.myThemes.size.takeIf { it > 0 }?.toString(),
+                    onClick = { showMyThemes = true }
+                )
+            }
+
+            val phone = com.nuvio.tv.mobile.rememberIsMobileView() // A phone has one settings style, so only the theme
+            SettingsGroupCard(
+                modifier = Modifier.fillMaxWidth(),
+                title = stringResource(if (phone) R.string.appearance_settings_theme else R.string.appearance_settings_style),
+                subtitle = stringResource(if (phone) R.string.appearance_settings_theme_subtitle else R.string.appearance_settings_style_subtitle)
+            ) {
+                if (!phone) {
+                    val firstAvailableStyle = uiState.availableSettingsUiStyles.firstOrNull()
+                        ?: SettingsUiStyle.entries.first()
+                    Row(
                         modifier = Modifier
                             .fillMaxWidth()
+                            .height(IntrinsicSize.Min)
                             .padding(horizontal = NuvioTheme.spacing.xs, vertical = NuvioTheme.spacing.xs)
+                            .settingsSearchTarget(stringResource(R.string.appearance_settings_style), enabled = true)
                             .settingsOptionRow(styleFocusRequesters.getValue(firstAvailableStyle)),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         uiState.availableSettingsUiStyles.forEach { style ->
-                            SettingsStyleOptionCard(
-                                style = style,
+                            SettingsOptionCard(
+                                title = style.localizedName(),
+                                description = style.localizedDescription(),
                                 isSelected = style == uiState.settingsUiStyle,
                                 onClick = { viewModel.onEvent(ThemeSettingsEvent.SelectSettingsUiStyle(style)) },
                                 modifier = Modifier
-                                    .fillMaxWidth()
+                                    .weight(1f)
+                                    .fillMaxHeight()
                                     .focusRequester(styleFocusRequesters.getValue(style))
                             )
                         }
                     }
-                } else
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(IntrinsicSize.Min)
-                        .padding(horizontal = NuvioTheme.spacing.xs, vertical = NuvioTheme.spacing.xs)
-                        .settingsOptionRow(styleFocusRequesters.getValue(firstAvailableStyle)),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    uiState.availableSettingsUiStyles.forEach { style ->
-                        SettingsStyleOptionCard(
-                            style = style,
-                            isSelected = style == uiState.settingsUiStyle,
-                            onClick = { viewModel.onEvent(ThemeSettingsEvent.SelectSettingsUiStyle(style)) },
-                            modifier = Modifier
-                                .weight(1f)
-                                .fillMaxHeight()
-                                .focusRequester(styleFocusRequesters.getValue(style))
-                        )
-                    }
+                    SettingsSectionLabel(
+                        text = stringResource(R.string.appearance_settings_theme),
+                        description = stringResource(R.string.appearance_settings_theme_subtitle)
+                    )
                 }
+                SkinPickerRow(
+                    title = stringResource(R.string.appearance_settings_theme),
+                    selected = uiState.settingsSkin,
+                    mine = uiState.myThemes,
+                    onSelect = { viewModel.onEvent(ThemeSettingsEvent.SelectSettingsSkin(it)) }
+                )
             }
 
             SettingsGroupCard(
@@ -362,6 +375,7 @@ fun ThemeSettingsContent(
         )
     }
 
+    if (showMyThemes) MyThemesDialog(onDismiss = { showMyThemes = false })
     if (showFontDialog) {
         SettingsSingleChoiceDialog(
             title = stringResource(R.string.appearance_font_dialog_title),
@@ -374,7 +388,6 @@ fun ThemeSettingsContent(
                 showFontDialog = false
             },
             onDismiss = { showFontDialog = false },
-            width = 400.dp,
             maxHeight = 280.dp
         )
     }
@@ -399,7 +412,6 @@ fun ThemeSettingsContent(
                 }
             },
             onDismiss = { showLanguageDialog = false },
-            width = 400.dp,
             maxHeight = 280.dp
         )
     }
@@ -417,7 +429,7 @@ fun ThemeSettingsContent(
                 viewModel.onEvent(ThemeSettingsEvent.DismissAppIconFailure)
                 showAppIconDialog = false
             },
-            onToggleIptv = { viewModel.setIptvBranding(it) }
+            onToggleLauncherColour = { viewModel.setLauncherFollowsColour(it) }
         )
     }
 
@@ -452,12 +464,11 @@ private fun ThemeSwatchChip(
 ) {
     var isFocused by remember { mutableStateOf(false) }
     val palette = remember(theme, customColors) { ThemeColors.getColorPalette(theme, customColors) }
-    val chipShape = RoundedCornerShape(18.dp)
     val label = theme.localizedName()
 
-    Card(
+    NuvioRowCard(
         onClick = onClick,
-        modifier = modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
+        modifier = modifier
             .width(96.dp)
             .onFocusChanged { state ->
                 val nowFocused = state.isFocused
@@ -465,19 +476,9 @@ private fun ThemeSwatchChip(
                     isFocused = nowFocused
                 }
             },
-        colors = CardDefaults.colors(
-            containerColor = NuvioTheme.colors.Background,
-            focusedContainerColor = NuvioTheme.colors.Background
-        ),
-        border = CardDefaults.border(
-            border = Border.None,
-            focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                shape = chipShape
-            )
-        ),
-        shape = CardDefaults.shape(chipShape),
-        scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f)
+        shape = RoundedCornerShape(SettingsSecondaryCardRadius),
+        fill = NuvioTheme.colors.Inset,
+        focusFill = skinFocusFill(NuvioTheme.colors.Inset) // theme-check: ok: Classic gains the ring only
     ) {
         Column(
             modifier = Modifier
@@ -514,83 +515,6 @@ private fun ThemeSwatchChip(
                 style = MaterialTheme.typography.labelMedium,
                 color = if (isFocused || isSelected) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary,
                 maxLines = 1
-            )
-        }
-    }
-}
-
-@Composable
-private fun SettingsStyleOptionCard(
-    style: SettingsUiStyle,
-    isSelected: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    var isFocused by remember { mutableStateOf(false) }
-    val cardShape = RoundedCornerShape(18.dp)
-
-    Card(
-        onClick = onClick,
-        modifier = modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
-            .onFocusChanged { state ->
-                val nowFocused = state.isFocused
-                if (isFocused != nowFocused) {
-                    isFocused = nowFocused
-                }
-            }
-            .semantics {
-                role = Role.RadioButton
-                this.selected = isSelected
-            },
-        colors = CardDefaults.colors(
-            containerColor = NuvioTheme.colors.Background,
-            focusedContainerColor = NuvioTheme.colors.Background
-        ),
-        border = CardDefaults.border(
-            border = if (isSelected) Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.hairline),
-                shape = cardShape
-            ) else Border.None,
-            focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                shape = cardShape
-            )
-        ),
-        shape = CardDefaults.shape(cardShape),
-        scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f)
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(NuvioTheme.spacing.md)
-        ) {
-            Box(modifier = Modifier.fillMaxWidth()) {
-                Text(
-                    text = style.localizedName(),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = if (isFocused || isSelected) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary,
-                    maxLines = 1,
-                    modifier = Modifier.align(Alignment.CenterStart)
-                )
-                if (isSelected) {
-                    Icon(
-                        imageVector = Icons.Default.Check,
-                        contentDescription = null,
-                        tint = NuvioTheme.colors.Secondary,
-                        modifier = Modifier
-                            .size(16.dp)
-                            .align(Alignment.CenterEnd)
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(NuvioTheme.spacing.xxs))
-
-            Text(
-                text = style.localizedDescription(),
-                style = MaterialTheme.typography.bodySmall,
-                color = NuvioTheme.colors.TextTertiary,
-                maxLines = 2
             )
         }
     }

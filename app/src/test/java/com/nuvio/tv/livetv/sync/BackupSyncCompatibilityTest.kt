@@ -7,6 +7,7 @@ import com.nuvio.tv.domain.model.UserProfile
 import com.nuvio.tv.livetv.data.LiveTvPreferences
 import com.nuvio.tv.livetv.data.LiveTvRepository
 import com.nuvio.tv.livetv.model.LiveTvLoadReport
+import com.nuvio.tv.settings.sharing.SharingPolicy
 import com.nuvio.vpn.android.VpnBackup
 import io.mockk.Runs
 import io.mockk.every
@@ -21,6 +22,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
 import org.json.JSONObject
 import org.junit.Assert.*
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -30,7 +32,39 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [28])
 class BackupSyncCompatibilityTest {
+
+    @Before fun sharing() {
+        // As the app does at start: sharing choices saved in memory for the test.
+        com.nuvio.tv.settings.sharing.SharingPolicy.install(null) { true }
+    }
     private fun entry(value: String) = JSONObject().put("t", "str").put("v", value)
+
+    @Test fun `older playlist records retain a curated lineup without blocking an explicit clear`() {
+        val drive = LiveTvDriveSync(RuntimeEnvironment.getApplication(), mockk(), mockk())
+        val url = "https://lineup.example/playlist.m3u"
+        fun setup(name: String, lineup: String?, user: String = "test"): JSONObject {
+            val row = JSONObject().put("id", "account").put("name", name)
+                .put("xtreamServer", "https://provider.example").put("xtreamUsername", user)
+                .put("xtreamPassword", "fixture")
+            lineup?.let { row.put("lineupM3uUrl", it) }
+            return JSONObject().put("playlists", entry(org.json.JSONArray().put(row).toString()))
+        }
+        fun playlist(data: JSONObject): JSONObject =
+            org.json.JSONArray(data.getJSONObject("playlists").getString("v")).getJSONObject(0)
+
+        val configured = setup("Provider", url)
+        val legacy = setup("Renamed", null)
+        for (base in listOf(null, configured)) {
+            val merged = playlist(drive.merge(base, configured, legacy, false, emptySet()))
+            assertEquals("Renamed", merged.getString("name"))
+            assertEquals(url, merged.getString("lineupM3uUrl"))
+        }
+        val cleared = playlist(drive.merge(configured, configured, setup("Provider", ""), false, emptySet()))
+        assertEquals("", cleared.getString("lineupM3uUrl"))
+        val changedLogin = playlist(drive.merge(null, configured, setup("Replacement", null, "new"), false, emptySet()))
+        assertFalse(changedLogin.has("lineupM3uUrl"))
+        assertEquals(SyncPart.LOGINS, SyncParts.partOf("playlists"))
+    }
 
     @Test fun `TV reads existing Mobile backup envelopes without accepting unknown native file versions`() {
         val data = JSONObject().put("backup_source_order", entry("provider-b,provider-a"))
@@ -147,6 +181,8 @@ class BackupSyncCompatibilityTest {
         mockkStatic(VpnBackup::class)
         every { VpnBackup.prepareExport(any<Context>(), null) } returns "{\"version\":1,\"profiles\":[]}"
         every { VpnBackup.restoreSetup(any<Context>(), any<String>()) } just Runs
+        // The mocked SharingNative does not install its normal settings writer.
+        SharingPolicy.install(null) { true }
         try {
             // Keep portable choices stable so this restore changes compression alone.
             preferences.updateSettings { it }
@@ -163,6 +199,7 @@ class BackupSyncCompatibilityTest {
             verify(exactly = 1) { repository.reloadAfterSync(any()) }
             assertTrue(LiveTvLoadReport.lines.value.last().contains("nothing to reload"))
         } finally {
+            preferences.close() // Stop its stores and jobs before the folder goes
             unmockkStatic(VpnBackup::class)
             directory.deleteRecursively()
         }

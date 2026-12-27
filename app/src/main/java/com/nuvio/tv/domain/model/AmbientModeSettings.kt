@@ -9,7 +9,11 @@ data class AmbientModeSettings(
     val artwork: AmbientArtworkSources = AmbientArtworkSources(),
     val slideHoldSeconds: Int = DEFAULT_SLIDE_HOLD_SECONDS,
     /** Opt in to normal system screen timeout and standby instead of holding the display awake. */
-    val allowTvSleep: Boolean = false
+    val allowTvSleep: Boolean = false,
+    /** Show the device's own pictures instead of catalog artwork. */
+    val usePhotos: Boolean = false,
+    /** The picture folder to show, or null for every picture on the device. */
+    val photoAlbumId: String? = null
 ) {
     companion object {
         const val DEFAULT_TIMEOUT_MINUTES = 5

@@ -48,6 +48,8 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import javax.inject.Inject
+import com.nuvio.tv.core.player.launchPlayer
+import com.nuvio.tv.core.player.resolveNextEpisodeSnapshot
 
 @HiltViewModel
 class PlayerViewModel @Inject constructor(
@@ -113,6 +115,8 @@ class PlayerViewModel @Inject constructor(
         // Release trailer player codec resources so the full-screen player can
         // claim hardware decoders without contention (prevents black screen).
         trailerPlayerPool.yield()
+        // Its details page shouldn't autoplay the trailer on the way back.
+        trailerPlayerPool.watchedItemId = savedStateHandle.get<String>("contentId")
     }
 
     /** Chapters for the video playing, and repeating it. */
@@ -121,6 +125,8 @@ class PlayerViewModel @Inject constructor(
         controller._exoPlayer?.repeatMode =
             if (enabled) androidx.media3.common.Player.REPEAT_MODE_ONE else androidx.media3.common.Player.REPEAT_MODE_OFF
     }
+
+    val discoverContentId: String? get() = controller.contentId
 
     internal val controller = PlayerRuntimeController(
         context = context,
@@ -236,7 +242,7 @@ class PlayerViewModel @Inject constructor(
     fun getCurrentStreamUrl(): String = controller.getCurrentStreamUrl()
     fun isYouTubePlayback(): Boolean = com.nuvio.tv.youtube.YouTubeProgress.isYouTubeId(controller.contentId)
 
-    /** The YouTube video id behind this playback, if it is a OneTube video. */
+    /** The YouTube video id behind this playback, if it is a nuTube video. */
     fun youtubeVideoId(): String? = controller.contentId
         ?.takeIf { com.nuvio.tv.youtube.YouTubeProgress.isYouTubeId(it) }
         ?.removePrefix(com.nuvio.tv.youtube.YouTubeProgress.ID_PREFIX)
@@ -250,6 +256,9 @@ class PlayerViewModel @Inject constructor(
 
     internal fun getPlaybackMemorySnapshot(): PlaybackMemorySnapshot =
         controller.capturePlaybackMemorySnapshot()
+
+    @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+    internal fun getConnectionMeter(): ParallelConnectionMeter? = controller.mediaSourceFactory.connectionMeter
 
     fun stopAndRelease() {
         postPlayRecommendationController.stop()
@@ -309,6 +318,10 @@ class PlayerViewModel @Inject constructor(
 
     fun releaseForBackground() {
         controller.releaseForBackground()
+    }
+
+    fun stopScrobbleForBackground() {
+        controller.emitBackgroundStopScrobble()
     }
 
     fun resumeForLifecycle() {
@@ -375,7 +388,7 @@ class PlayerViewModel @Inject constructor(
         val url = controller.getCurrentStreamUrl()
         if (com.nuvio.tv.core.player.isStalkerPlaybackAddress(url)) {
             android.widget.Toast.makeText(activityContext,
-                com.nuvio.tv.core.player.STALKER_EXTERNAL_PLAYBACK_UNAVAILABLE,
+                activityContext.getString(com.nuvio.tv.R.string.iptv_stalker_external_unavailable),
                 android.widget.Toast.LENGTH_LONG).show()
             onResult(false)
             return

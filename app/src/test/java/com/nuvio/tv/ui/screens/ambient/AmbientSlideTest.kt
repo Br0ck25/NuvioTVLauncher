@@ -6,7 +6,7 @@ import org.junit.Test
 class AmbientSlideTest {
     private fun slide(year: String?, genres: List<String>) = AmbientSlide(
         id = "movie:test", title = "Test", backdropUrl = "test", logoUrl = null,
-        genres = genres, releaseYear = year
+        genres = genres, year = year
     )
 
     @Test

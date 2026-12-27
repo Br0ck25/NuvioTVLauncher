@@ -13,7 +13,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 
 /**
- * Settings, notifications and TV inputs at the top right of Home, and the two panels they open.
+ * Settings, notifications and TV inputs at the top right of Home, and the panels they open (with the bell hidden, the gear panel holds the notifications).
  * `HomeScreen` makes one call to this from inside its content `Box`; the state lives here, not in `HomeScreen`.
  * Downloads is no longer here: Nuvio One moved it into Library. Home (the Home key, [scrollToTopTrigger]) closes the panels.
  */
@@ -24,6 +24,7 @@ fun BoxScope.LauncherHomeOverlays(
     onNavigateToSettings: () -> Unit,
     onOpenMusic: () -> Unit = {},
     onOpenLibrary: () -> Unit = {},
+    onOpenWatchParty: (com.nuvio.tv.core.party.ActiveParty) -> Unit = {},
 ) {
     var showSettingsDrawer by rememberSaveable { mutableStateOf(false) }
     var showNotificationsDrawer by rememberSaveable { mutableStateOf(false) }
@@ -55,15 +56,19 @@ fun BoxScope.LauncherHomeOverlays(
         )
     }
     if (!showHomeLoader) HomeMusicPill(onOpenMusic)
+    if (!showHomeLoader && !showSettingsDrawer) WarmGearPins()
     if (showSettingsDrawer) {
         HomeSettingsDrawer(
             onDismiss = { showSettingsDrawer = false; settingsDrawerInApps = false },
             startInApps = settingsDrawerInApps,
             onOpenNuvioSettings = onNavigateToSettings,
-            onOpenLibrary = onOpenLibrary
+            onOpenLibrary = onOpenLibrary,
+            onOpenWatchParty = onOpenWatchParty,
+            onHome = true
         )
     }
     if (showNotificationsDrawer) {
         NotificationsDrawer(onDismiss = { showNotificationsDrawer = false })
     }
+    SetupCompileCover()
 }

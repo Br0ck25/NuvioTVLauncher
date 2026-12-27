@@ -18,6 +18,7 @@ import androidx.media3.exoplayer.source.MediaPeriod
 import androidx.media3.exoplayer.source.MediaSource
 import androidx.media3.exoplayer.source.ProgressiveMediaExtractor
 import androidx.media3.exoplayer.source.ProgressiveMediaSource
+import androidx.media3.exoplayer.source.WrappingMediaSource
 import androidx.media3.exoplayer.upstream.DefaultAllocator
 import androidx.media3.extractor.DummyTrackOutput
 import androidx.media3.extractor.Extractor
@@ -59,6 +60,7 @@ import java.io.IOException
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.TimeUnit
 import java.util.zip.GZIPInputStream
+import com.nuvio.tv.livetv.declaredKotlinMethod
 
 @UnstableApi
 @RunWith(RobolectricTestRunner::class)
@@ -209,17 +211,23 @@ class ContinuousTsMediaSourceTest {
             // The start guard and the per-channel audio delay (ChannelAudioSync) keep their settings here.
             every { getSharedPreferences(any(), Context.MODE_PRIVATE) } returns preferences
         }
+        every { context.applicationContext } returns context
+        every { context.getSharedPreferences("livetv_audio_sync", Context.MODE_PRIVATE) } returns preferences
         val controller = LiveTvPlaybackController(context, mockk(relaxed = true))
         try {
             val url = server.url("/live/synthetic.ts").toString()
-            val build = controller.javaClass.getDeclaredMethod("buildMediaSource", String::class.java, Map::class.java, Boolean::class.javaPrimitiveType).apply { isAccessible = true }
+            val build = controller.javaClass.declaredKotlinMethod("buildMediaSource", String::class.java, Map::class.java, Boolean::class.javaPrimitiveType).apply { isAccessible = true }
             for (sourceId in listOf("synthetic-xtream", SportsAddonSource.SOURCE_ID, SportsVideos.SOURCE_ID)) {
                 val channel = LiveChannel("synthetic", sourceId, "Synthetic", "Synthetic", null, null, null, "group", "Group", 1, url)
                 controller.javaClass.getDeclaredField("currentChannel").apply { isAccessible = true }.set(controller, channel)
                 @Suppress("UNCHECKED_CAST") val state = field(controller, "_state") as MutableStateFlow<LivePlaybackState>
                 for (catchup in listOf(false, true)) {
                     state.value = state.value.copy(catchupTitle = if (catchup) "Earlier programme" else null)
-                    val source = unwrap(build.invoke(controller, url, emptyMap<String, String>(), !catchup)) as ProgressiveMediaSource
+                    // The controller wraps transport in per-channel audio delay. Inspect the actual
+                    // child used for playback so the test still exercises the controller's TS policy.
+                    val wrapped = build.invoke(controller, url, emptyMap<String, String>(), !catchup) as WrappingMediaSource
+                    val source = WrappingMediaSource::class.java.getDeclaredField("mediaSource")
+                        .apply { isAccessible = true }.get(wrapped) as ProgressiveMediaSource
                     val transport = dataSourceFactory(source).createDataSource()
                     try {
                         val length = transport.open(DataSpec(source.mediaItem.localConfiguration!!.uri))

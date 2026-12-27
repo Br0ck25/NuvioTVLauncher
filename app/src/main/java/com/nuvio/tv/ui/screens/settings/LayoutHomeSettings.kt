@@ -2,7 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
-import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.foundation.layout.Arrangement
@@ -30,26 +30,25 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.platform.LocalContext
+import com.nuvio.tv.ui.screens.home.HomeSize
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Border
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
-import com.nuvio.tv.domain.model.DiscoverLocation
 import com.nuvio.tv.domain.model.HomeImdbRatingsVisibility
 import com.nuvio.tv.domain.model.HomeLayout
 import com.nuvio.tv.ui.components.ClassicLayoutPreview
 import com.nuvio.tv.ui.components.GridLayoutPreview
 import com.nuvio.tv.ui.components.ModernLayoutPreview
+import com.nuvio.tv.ui.components.NuvioRowCard
 
 @Composable
 internal fun LayoutHomeLayoutSection(
@@ -75,7 +74,22 @@ internal fun LayoutHomeLayoutSection(
         }
     }
 
+    // The phone has its own layout, which isn't scaled.
+    if (!com.nuvio.tv.mobile.rememberIsMobileView()) HomeSizeRows()
+
     if (uiState.selectedLayout == HomeLayout.MODERN) {
+        SettingsToggleRow(
+            title = stringResource(R.string.layout_hero_landing),
+            subtitle = stringResource(R.string.layout_hero_landing_sub),
+            checked = uiState.modernHeroLandingEnabled,
+            onToggle = { onEvent(LayoutSettingsEvent.SetModernHeroLandingEnabled(!uiState.modernHeroLandingEnabled)) }
+        )
+        if (uiState.modernHeroLandingEnabled) SettingsToggleRow(
+            title = stringResource(R.string.layout_hero_landing_centred_row),
+            subtitle = stringResource(R.string.layout_hero_landing_centred_row_sub),
+            checked = uiState.heroLandingCentredRowEnabled,
+            onToggle = { onEvent(LayoutSettingsEvent.SetHeroLandingCentredRowEnabled(!uiState.heroLandingCentredRowEnabled)) }
+        )
         SettingsToggleRow(
             title = stringResource(R.string.layout_fullscreen_hero_backdrop),
             subtitle = stringResource(R.string.layout_fullscreen_hero_backdrop_sub),
@@ -141,6 +155,48 @@ internal fun LayoutHomeLayoutSection(
     }
 }
 
+/** Whether catalog rows' names also say the add-on and the type. Also on Reorder Home Catalogs. */
+@Composable
+internal fun LayoutRowNamesSection(uiState: LayoutSettingsUiState, onEvent: (LayoutSettingsEvent) -> Unit) {
+    if (uiState.selectedLayout != HomeLayout.MODERN) {
+        SettingsToggleRow(
+            title = stringResource(R.string.layout_addon_name),
+            subtitle = stringResource(R.string.layout_addon_name_sub),
+            checked = uiState.catalogAddonNameEnabled,
+            onToggle = { onEvent(LayoutSettingsEvent.SetCatalogAddonNameEnabled(!uiState.catalogAddonNameEnabled)) }
+        )
+    }
+    SettingsToggleRow(
+        title = stringResource(R.string.layout_catalog_type),
+        subtitle = stringResource(R.string.layout_catalog_type_sub),
+        checked = uiState.catalogTypeSuffixEnabled,
+        onToggle = { onEvent(LayoutSettingsEvent.SetCatalogTypeSuffixEnabled(!uiState.catalogTypeSuffixEnabled)) }
+    )
+}
+
+/** How big Home and its text are. */
+@Composable
+private fun HomeSizeRows() {
+    val context = LocalContext.current
+    val size = HomeSize.remembered()
+    SliderSettingsItem(
+        title = stringResource(R.string.launcher_settings_interface_size),
+        subtitle = stringResource(R.string.launcher_settings_interface_size_desc),
+        values = HomeSize.OPTIONS,
+        selected = size.interfacePercent,
+        valueText = stringResource(R.string.launcher_settings_percent, size.interfacePercent),
+        onValueChange = { HomeSize.set(context, size.copy(interfacePercent = it)) }
+    )
+    SliderSettingsItem(
+        title = stringResource(R.string.launcher_settings_text_size),
+        subtitle = stringResource(R.string.launcher_settings_text_size_desc),
+        values = HomeSize.OPTIONS,
+        selected = size.textPercent,
+        valueText = stringResource(R.string.launcher_settings_percent, size.textPercent),
+        onValueChange = { HomeSize.set(context, size.copy(textPercent = it)) }
+    )
+}
+
 @Composable
 internal fun LayoutHomeContentSection(
     uiState: LayoutSettingsUiState,
@@ -161,19 +217,8 @@ internal fun LayoutHomeContentSection(
             checked = uiState.posterLabelsEnabled,
             onToggle = { onEvent(LayoutSettingsEvent.SetPosterLabelsEnabled(!uiState.posterLabelsEnabled)) }
         )
-        SettingsToggleRow(
-            title = stringResource(R.string.layout_addon_name),
-            subtitle = stringResource(R.string.layout_addon_name_sub),
-            checked = uiState.catalogAddonNameEnabled,
-            onToggle = { onEvent(LayoutSettingsEvent.SetCatalogAddonNameEnabled(!uiState.catalogAddonNameEnabled)) }
-        )
     }
-    SettingsToggleRow(
-        title = stringResource(R.string.layout_catalog_type),
-        subtitle = stringResource(R.string.layout_catalog_type_sub),
-        checked = uiState.catalogTypeSuffixEnabled,
-        onToggle = { onEvent(LayoutSettingsEvent.SetCatalogTypeSuffixEnabled(!uiState.catalogTypeSuffixEnabled)) }
-    )
+    LayoutRowNamesSection(uiState, onEvent)
     SettingsToggleRow(
         title = stringResource(R.string.layout_hide_unreleased),
         subtitle = stringResource(R.string.layout_hide_unreleased_sub),
@@ -221,14 +266,15 @@ internal fun LayoutSidebarSection(
     uiState: LayoutSettingsUiState,
     onEvent: (LayoutSettingsEvent) -> Unit
 ) {
-    SettingsToggleRow(
+    val touch = com.nuvio.tv.mobile.rememberIsPhoneDevice() // Always the modern menu with its pill there
+    if (!touch) SettingsToggleRow(
         title = stringResource(R.string.layout_modern_sidebar),
         subtitle = stringResource(R.string.layout_modern_sidebar_sub),
         checked = uiState.modernSidebarEnabled,
         onToggle = { onEvent(LayoutSettingsEvent.SetModernSidebarEnabled(!uiState.modernSidebarEnabled)) }
     )
-    if (uiState.modernSidebarEnabled) {
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
+    if (uiState.modernSidebarEnabled || touch) {
+        if (!touch && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
             SettingsToggleRow(
                 title = stringResource(R.string.layout_modern_sidebar_blur),
                 subtitle = stringResource(R.string.layout_modern_sidebar_blur_sub),
@@ -236,18 +282,11 @@ internal fun LayoutSidebarSection(
                 onToggle = { onEvent(LayoutSettingsEvent.SetModernSidebarBlurEnabled(!uiState.modernSidebarBlurEnabled)) }
             )
         }
-        SettingsToggleRow(
+        if (!touch) SettingsToggleRow(
             title = stringResource(R.string.layout_hide_floating_pill),
             subtitle = stringResource(R.string.layout_hide_floating_pill_sub),
             checked = uiState.sidebarCollapsedByDefault,
             onToggle = { onEvent(LayoutSettingsEvent.SetSidebarCollapsed(!uiState.sidebarCollapsedByDefault)) }
-        )
-        // One pill, one job: the page's name, or the profile. Needs more than one profile to show anything.
-        SettingsToggleRow(
-            title = stringResource(R.string.layout_pill_shows_profile),
-            subtitle = stringResource(R.string.layout_pill_shows_profile_sub),
-            checked = uiState.floatingPillShowsProfile,
-            onToggle = { onEvent(LayoutSettingsEvent.SetFloatingPillShowsProfile(!uiState.floatingPillShowsProfile)) }
         )
     } else {
         SettingsToggleRow(
@@ -257,8 +296,6 @@ internal fun LayoutSidebarSection(
             onToggle = { onEvent(LayoutSettingsEvent.SetSidebarCollapsed(!uiState.sidebarCollapsedByDefault)) }
         )
     }
-    // Where Discover goes, and whether the Calendar is in the menu, are set in
-    // Settings → Menu & Features (with the rest of the menu).
 }
 
 @Composable
@@ -271,9 +308,9 @@ private fun LayoutCard(
     var isFocused by remember { mutableStateOf(false) }
     val animatePreview = isSelected || isFocused
 
-    Card(
+    NuvioRowCard(
         onClick = onClick,
-        modifier = modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
+        modifier = modifier
             .onFocusChanged { state ->
                 val nowFocused = state.isFocused
                 if (isFocused != nowFocused) {
@@ -284,22 +321,10 @@ private fun LayoutCard(
                 role = Role.RadioButton
                 this.selected = isSelected
             },
-        colors = CardDefaults.colors(
-            containerColor = NuvioTheme.colors.Background,
-            focusedContainerColor = NuvioTheme.colors.Background
-        ),
-        border = CardDefaults.border(
-            border = if (isSelected) Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.hairline),
-                shape = RoundedCornerShape(SettingsSecondaryCardRadius)
-            ) else Border.None,
-            focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                shape = RoundedCornerShape(SettingsSecondaryCardRadius)
-            )
-        ),
-        shape = CardDefaults.shape(RoundedCornerShape(SettingsSecondaryCardRadius)),
-        scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f)
+        shape = RoundedCornerShape(SettingsSecondaryCardRadius),
+        fill = NuvioTheme.colors.Inset,
+        focusFill = skinFocusFill(NuvioTheme.colors.Inset), // theme-check: ok: Classic gains the ring only
+        edge = if (isSelected) NuvioTheme.focusRing.border(NuvioTheme.spacing.hairline) else null // theme-check: ok: the choice in use, not the highlight
     ) {
         Column(
             modifier = Modifier
@@ -371,91 +396,5 @@ private fun CatalogChip(
         selected = isSelected,
         onClick = onClick,
         multiSelect = true
-    )
-}
-
-@Composable
-private fun DiscoverLocationRow(
-    selectedLocation: DiscoverLocation,
-    rememberedLocation: DiscoverLocation,
-    onLocationSelected: (DiscoverLocation) -> Unit
-) {
-    val sectionEnabled = selectedLocation != DiscoverLocation.OFF
-    var dialogOpen by remember { mutableStateOf(false) }
-
-    SettingsToggleRow(
-        title = stringResource(R.string.layout_show_discover),
-        subtitle = stringResource(R.string.layout_show_discover_sub),
-        checked = sectionEnabled,
-        onToggle = {
-            onLocationSelected(
-                when (selectedLocation) {
-                    DiscoverLocation.OFF -> rememberedLocation
-                    DiscoverLocation.IN_SEARCH,
-                    DiscoverLocation.IN_SIDEBAR -> DiscoverLocation.OFF
-                }
-            )
-        }
-    )
-    if (sectionEnabled) {
-        val currentLabel = when (selectedLocation) {
-            DiscoverLocation.IN_SIDEBAR -> stringResource(R.string.layout_discover_location_in_sidebar)
-            DiscoverLocation.IN_SEARCH -> stringResource(R.string.layout_discover_location_in_search)
-            DiscoverLocation.OFF -> ""
-        }
-        SettingsActionRow(
-            title = stringResource(R.string.layout_discover_location_action),
-            subtitle = null,
-            value = currentLabel,
-            onClick = { dialogOpen = true }
-        )
-    }
-
-    if (dialogOpen) {
-        DiscoverLocationDialog(
-            selectedLocation = selectedLocation,
-            onLocationSelected = { location ->
-                onLocationSelected(location)
-                dialogOpen = false
-            },
-            onDismiss = { dialogOpen = false }
-        )
-    }
-}
-
-@OptIn(ExperimentalTvMaterial3Api::class)
-@Composable
-private fun DiscoverLocationDialog(
-    selectedLocation: DiscoverLocation,
-    onLocationSelected: (DiscoverLocation) -> Unit,
-    onDismiss: () -> Unit
-) {
-    val options = listOf(
-        SettingsPickerOption(
-            DiscoverLocation.IN_SEARCH,
-            stringResource(R.string.layout_discover_location_in_search),
-            stringResource(R.string.layout_discover_location_in_search_desc)
-        ),
-        SettingsPickerOption(
-            DiscoverLocation.IN_SIDEBAR,
-            stringResource(R.string.layout_discover_location_in_sidebar),
-            stringResource(R.string.layout_discover_location_in_sidebar_desc)
-        )
-    )
-
-    val effectiveSelected = if (selectedLocation == DiscoverLocation.OFF) {
-        DiscoverLocation.IN_SEARCH
-    } else {
-        selectedLocation
-    }
-
-    SettingsSingleChoiceDialog(
-        title = stringResource(R.string.layout_discover_location_dialog_title),
-        options = options,
-        selectedValue = effectiveSelected,
-        onOptionSelected = onLocationSelected,
-        onDismiss = onDismiss,
-        width = 460.dp,
-        maxHeight = 320.dp
     )
 }

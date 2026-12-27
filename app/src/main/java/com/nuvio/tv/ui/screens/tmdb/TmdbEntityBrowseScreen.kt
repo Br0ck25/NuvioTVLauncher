@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.tmdb
 
+import com.nuvio.tv.mobile.behindStatusBar
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.activity.compose.BackHandler
@@ -85,6 +86,7 @@ import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.PosterCardDefaults
 import com.nuvio.tv.ui.components.PosterCardStyle
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.flow.distinctUntilChanged
 
 @Composable
@@ -124,7 +126,8 @@ fun TmdbEntityBrowseScreen(
                     val errorState = uiState as? TmdbEntityBrowseUiState.Error
                     ErrorState(
                         message = errorState?.message ?: stringResource(R.string.tmdb_entity_error_load),
-                        onRetry = { viewModel.retry() }
+                        onRetry = { viewModel.retry() },
+                        focusRetry = true
                     )
                 }
 
@@ -222,7 +225,7 @@ private fun TmdbEntityBrowseContent(
             AsyncImage(
                 model = backgroundRequest,
                 contentDescription = null,
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxSize().behindStatusBar(),
                 contentScale = ContentScale.Crop,
                 alpha = 0.14f
             )
@@ -385,7 +388,8 @@ private fun TmdbEntityHero(
                 ),
                 color = NuvioTheme.colors.TextPrimary,
                 maxLines = 2,
-                overflow = TextOverflow.Ellipsis
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.spokenHeading()
             )
             val metaLine = listOfNotNull(
                 data.header.originCountry?.takeIf { it.isNotBlank() },
@@ -539,7 +543,7 @@ private fun EntityRailRow(
                 fontWeight = FontWeight.SemiBold
             ),
             color = NuvioTheme.colors.TextPrimary,
-            modifier = Modifier.padding(horizontal = NuvioTheme.spacing.xxxl)
+            modifier = Modifier.spokenHeading().padding(horizontal = NuvioTheme.spacing.xxxl)
         )
         Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
         val defaultBringIntoViewSpec = LocalBringIntoViewSpec.current

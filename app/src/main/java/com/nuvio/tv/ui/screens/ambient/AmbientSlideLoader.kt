@@ -37,6 +37,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.firstOrNull
 import java.time.LocalDate
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -59,14 +60,30 @@ class AmbientSlideLoader @Inject constructor(
     private val tmdbApi: TmdbApi,
     private val metaRepository: MetaRepository
 ) {
+    /** Catalog-only loading for the Home hero carousel, retaining dev's catalogue labels and item actions. */
+    suspend fun load(selectedKeys: List<String>): List<AmbientSlide> {
+        val catalogs = loadCatalogArtwork(selectedKeys)
+        return toSlides(catalogs.items, catalogs.names)
+    }
+
+    /** Ambient can mix catalog artwork with the opted-in personal and trending sources. */
     suspend fun load(
         settings: AmbientModeSettings,
         homeContinueWatching: List<ContinueWatchingItem>? = null
     ): List<AmbientSlide> = coroutineScope {
         val sources = settings.artwork
-        val tmdbSettings = tmdbSettingsDataStore.settings.value
+        val language = tmdbSettingsDataStore.settings.value.language
+        val catalogTask = if (sources.includeCatalogs) async {
+            try {
+                withTimeoutOrNull(15_000L) { loadCatalogArtwork(settings.catalogKeys, isolateFailures = true) }
+                    ?: CatalogArtwork()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                CatalogArtwork()
+            }
+        } else null
         val rows = buildList {
-            if (sources.includeCatalogs) add(async { safely { loadCatalogItems(settings.catalogKeys) } })
             if (sources.continueWatchingCount > 0) add(async {
                 fillMissingMetadata(safely { loadContinueWatching(homeContinueWatching, sources.continueWatchingCount) })
             })
@@ -74,20 +91,25 @@ class AmbientSlideLoader @Inject constructor(
                 fillMissingMetadata(safely { loadWatchlist(sources.watchlistCount) })
             })
             if (sources.trendingMovieCount > 0) add(async {
-                safely { loadTrending("movie", sources.trendingPeriod.apiValue, sources.trendingMovieCount, tmdbSettings.language) }
+                safely { loadTrending("movie", sources.trendingPeriod.apiValue, sources.trendingMovieCount, language) }
             })
             if (sources.trendingTvCount > 0) add(async {
-                safely { loadTrending("tv", sources.trendingPeriod.apiValue, sources.trendingTvCount, tmdbSettings.language) }
+                safely { loadTrending("tv", sources.trendingPeriod.apiValue, sources.trendingTvCount, language) }
             })
         }.awaitAll()
-        val items = rows.interleave().distinctBy { "${it.apiType}:${it.id}" }.take(MAX_SLIDES)
-        val useTmdb = tmdbSettings.enabled &&
-            (tmdbSettings.useArtwork || tmdbSettings.useBasicInfo || tmdbSettings.useDetails)
-        val enriched = if (useTmdb) metaPreviewEnricher.enrich(items, tmdbSettings) else items
-        enriched.mapNotNull { it.toSlide() }.shuffled()
+        val catalogs = catalogTask?.await() ?: CatalogArtwork()
+        toSlides((listOf(catalogs.items) + rows).interleave(), catalogs.names)
     }
 
-    private suspend fun loadCatalogItems(selectedKeys: List<String>): List<MetaPreview> = coroutineScope {
+    private data class CatalogArtwork(
+        val items: List<MetaPreview> = emptyList(),
+        val names: Map<String, String> = emptyMap()
+    )
+
+    private suspend fun loadCatalogArtwork(
+        selectedKeys: List<String>,
+        isolateFailures: Boolean = false
+    ): CatalogArtwork = coroutineScope {
         val addons = addonRepository.getInstalledAddons().first().enabledAddons() +
             serverCatalog.addons.first()
         val catalogs = addons.ambientCatalogs()
@@ -97,9 +119,26 @@ class AmbientSlideLoader @Inject constructor(
             .ifEmpty { catalogs.filter { it.catalog.shouldShowOnHome() }.take(1) }
             .take(AmbientModeSettings.MAX_CATALOGS)
         val hideUnreleased = layoutPreferenceDataStore.hideUnreleasedContent.first()
+        val rows = chosen.map { entry ->
+            async {
+                if (isolateFailures) safely { fetchItems(entry, hideUnreleased) }
+                else fetchItems(entry, hideUnreleased)
+            }
+        }.awaitAll()
+        val names = HashMap<String, String>()
+        rows.forEachIndexed { i, row ->
+            row.forEach { names.putIfAbsent(it.slideKey(), chosen[i].catalog.name) }
+        }
+        CatalogArtwork(rows.interleave(), names)
+    }
 
-        chosen.map { entry -> async { safely { fetchItems(entry, hideUnreleased) } } }
-            .awaitAll().interleave()
+    private suspend fun toSlides(items: List<MetaPreview>, catalogNames: Map<String, String>): List<AmbientSlide> {
+        val distinctItems = items.distinctBy { it.slideKey() }.take(MAX_SLIDES)
+        val tmdbSettings = tmdbSettingsDataStore.settings.value
+        val useTmdb = tmdbSettings.enabled &&
+            (tmdbSettings.useArtwork || tmdbSettings.useBasicInfo || tmdbSettings.useDetails)
+        val enriched = if (useTmdb) metaPreviewEnricher.enrich(distinctItems, tmdbSettings) else distinctItems
+        return enriched.mapNotNull { it.toSlide(catalogNames[it.slideKey()]) }.shuffled()
     }
 
     private suspend fun loadContinueWatching(
@@ -247,7 +286,7 @@ class AmbientSlideLoader @Inject constructor(
             skip = 0,
             skipStep = entry.catalog.skipStep(),
             supportsSkip = entry.catalog.supportsExtra("skip")
-        ).first { it !is NetworkResult.Loading }
+        ).firstOrNull { it !is NetworkResult.Loading }
         val row = (result as? NetworkResult.Success)?.data ?: return emptyList()
         val visible = if (hideUnreleased) row.filterReleasedItems(LocalDate.now()) else row
         return visible.items.take(ITEMS_PER_CATALOG)
@@ -258,17 +297,24 @@ class AmbientSlideLoader @Inject constructor(
         return (0 until longest).flatMap { index -> mapNotNull { it.getOrNull(index) } }
     }
 
-    private fun MetaPreview.toSlide(): AmbientSlide? {
+    private fun MetaPreview.slideKey() = "$apiType:$id"
+
+    private fun MetaPreview.toSlide(catalogName: String?): AmbientSlide? {
         val backdrop = background?.takeIf { it.isNotBlank() }
             ?: landscapePoster?.takeIf { it.isNotBlank() }
             ?: return null
         return AmbientSlide(
-            id = "$apiType:$id",
+            id = slideKey(),
             title = name,
             backdropUrl = backdrop,
             logoUrl = logo?.takeIf { it.isNotBlank() },
             genres = genres.take(MAX_GENRES).map { localizedGenreLabel(context, it) },
-            releaseYear = ambientReleaseYear()
+            itemId = id,
+            apiType = apiType,
+            rating = imdbRating?.let { String.format("%.1f", it) },
+            year = ambientReleaseYear(),
+            catalogName = catalogName?.takeIf { it.isNotBlank() },
+            item = this
         )
     }
 }

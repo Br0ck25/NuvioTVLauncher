@@ -15,6 +15,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import com.nuvio.tv.core.tmdb.fetchEpisodeEnrichment
 
 internal fun PlayerRuntimeController.fetchMetaDetails(id: String?, type: String?) {
     if (id.isNullOrBlank() || type.isNullOrBlank()) return
@@ -220,6 +221,10 @@ private suspend fun PlayerRuntimeController.enrichDescriptionFromTmdb(id: String
 }
 
 internal fun PlayerRuntimeController.recomputeNextEpisode(resetVisibility: Boolean) {
+    if (isInMix()) {
+        recomputeMixNextEpisode(resetVisibility)
+        return
+    }
     val normalizedType = contentType?.lowercase()
     if (normalizedType !in listOf("series", "tv", "other", "cloud")) {
         nextEpisodeVideo = null
@@ -294,7 +299,7 @@ internal fun PlayerRuntimeController.recomputeNextEpisode(resetVisibility: Boole
     applyRecomputedNextEpisode(nextInfo, resetVisibility)
 }
 
-private fun PlayerRuntimeController.clearNextEpisodeAndCancelPostPlay() {
+internal fun PlayerRuntimeController.clearNextEpisodeAndCancelPostPlay() {
     val mode = _uiState.value.postPlayMode
     if (mode != null) {
         resetPostPlayOverlayState(clearEpisode = true)
@@ -308,7 +313,7 @@ private fun PlayerRuntimeController.clearNextEpisodeAndCancelPostPlay() {
     }
 }
 
-private fun PlayerRuntimeController.applyRecomputedNextEpisode(
+internal fun PlayerRuntimeController.applyRecomputedNextEpisode(
     nextInfo: NextEpisodeInfo,
     resetVisibility: Boolean,
 ) {
@@ -376,8 +381,8 @@ private fun PlayerRuntimeController.sampleThroughput() {
 internal fun PlayerRuntimeController.evaluatePostPlayOverlayVisibility(positionMs: Long, durationMs: Long) {
     if (_playbackTimeline.value.isLive) return
     // A link far shorter than its title is a placeholder: it's marked so Best quality skips it next time,
-    // and the card offers the next best source.
-    if (com.nuvio.tv.core.player.PlaybackLinkCheck.onDuration(durationMs)) showDeadLinkCard()
+    // and the card offers the next best source. A nuTube video is as long as it is.
+    if (nuTubeVideoId() == null && com.nuvio.tv.core.player.PlaybackLinkCheck.onDuration(durationMs)) showDeadLinkCard()
     sampleThroughput()
     if (!hasRenderedFirstFrame) return
     // Short debrid/error clips must never arm next-episode auto-play (see #2819).
@@ -400,6 +405,10 @@ internal fun PlayerRuntimeController.evaluatePostPlayOverlayVisibility(positionM
     if (!_uiState.value.error.isNullOrBlank()) return
     // The end of a disc extra is not the episode's.
     if (isPlayingDiscExtra()) return
+    if (isInMix()) {
+        evaluateMixNextCard(positionMs, effectiveDurationEarly)
+        return
+    }
 
     val state = _uiState.value
     if (state.nextEpisode == null || nextEpisodeVideo == null) {

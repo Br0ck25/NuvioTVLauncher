@@ -50,6 +50,10 @@ scripts/*
 !scripts/release_beta.py
 !scripts/tests/
 !scripts/tests/*.py
+!scripts/check_hardcoded.py
+!scripts/check_clipping.py
+!scripts/hardcoded_baseline.txt
+!scripts/gen_theme_surfaces.py
 /supabase
 /SUPPORTER_COSMETICS.md
 tv-samples
@@ -59,7 +63,5 @@ bugs/
 avatars/
 local-assets/supporter-profile-backgrounds/
 logs
-AGENTS.md
 /PR.md
-docs/
 status-page/

@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.cast
 
+import com.nuvio.tv.mobile.behindStatusBar
 import com.nuvio.tv.ui.util.isRtlLayout
 import androidx.compose.ui.graphics.graphicsLayer
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -97,14 +98,19 @@ import com.nuvio.tv.ui.components.PosterCardDefaults
 import com.nuvio.tv.ui.components.LocalLandscapePosterMode
 import com.nuvio.tv.ui.components.rememberShimmerBrush
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
+import com.nuvio.tv.ui.util.tryRequestFocus
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.collapse
+import androidx.compose.ui.semantics.expand
+import androidx.compose.ui.semantics.semantics
 import com.nuvio.tv.R
 import kotlinx.coroutines.launch
 import com.nuvio.tv.core.util.firstGraphemeOrNull
+import com.nuvio.tv.ui.util.spokenHeading
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
@@ -275,6 +281,7 @@ private fun CastDetailContent(
         Box(
             modifier = Modifier
                 .fillMaxSize()
+                .behindStatusBar()
                 .then(if (isRtlLayout()) Modifier.graphicsLayer { scaleX = -1f } else Modifier)
                 .background(accentGradient)
         )
@@ -289,6 +296,7 @@ private fun CastDetailContent(
                     person = person,
                     isBiographyExpanded = isBiographyExpanded,
                     isBiographyTruncated = isBiographyTruncated,
+                    portraitFocusBlocked = pendingRestoreItemId != null && !isBiographyExpanded,
                     onBiographyTruncationChanged = { isBiographyTruncated = it },
                     onPortraitClick = {
                         if (isBiographyExpanded || isBiographyTruncated) {
@@ -364,7 +372,8 @@ private fun HeroSection(
     isBiographyTruncated: Boolean,
     onBiographyTruncationChanged: (Boolean) -> Unit,
     onPortraitClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    portraitFocusBlocked: Boolean = false
 ) {
     val portraitFocusRequester = remember { FocusRequester() }
     val biographyScrollState = rememberScrollState()
@@ -391,7 +400,11 @@ private fun HeroSection(
                 .height(240.dp)
                 .focusRequester(portraitFocusRequester)
                 .focusProperties {
-                    canFocus = isBiographyExpanded || isBiographyTruncated
+                    canFocus = !portraitFocusBlocked && (isBiographyExpanded || isBiographyTruncated)
+                }
+                .semantics { // The photo opens and closes the life story beside it
+                    if (isBiographyExpanded) collapse { onPortraitClick(); true }
+                    else if (isBiographyTruncated) expand { onPortraitClick(); true }
                 }
                 .onPreviewKeyEvent { event ->
                     if (!isBiographyExpanded || event.type != KeyEventType.KeyDown) {
@@ -492,7 +505,8 @@ private fun HeroSection(
                 ),
                 color = NuvioTheme.colors.TextPrimary,
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.spokenHeading()
             )
 
             Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
@@ -597,7 +611,8 @@ private fun SectionHeader(
             style = MaterialTheme.typography.titleLarge.copy(
                 fontWeight = FontWeight.SemiBold
             ),
-            color = NuvioTheme.colors.TextPrimary
+            color = NuvioTheme.colors.TextPrimary,
+            modifier = Modifier.spokenHeading()
         )
         Spacer(modifier = Modifier.width(NuvioTheme.spacing.md))
         Text(
@@ -681,6 +696,7 @@ private fun FilmographyRow(
         val targetIndex = credits.indexOfFirst { it.id == restoreItemId }
         if (targetIndex < 0) {
             restorePending = false
+            onRestoreFocusHandled()
             return@LaunchedEffect
         }
         restorePending = true
@@ -765,6 +781,7 @@ private fun CastDetailSkeleton(personName: String) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
+                .behindStatusBar()
                 .then(if (isRtlLayout()) Modifier.graphicsLayer { scaleX = -1f } else Modifier)
                 .background(accentGradient)
         )
@@ -797,7 +814,8 @@ private fun CastDetailSkeleton(personName: String) {
                         style = MaterialTheme.typography.headlineLarge.copy(fontWeight = FontWeight.Bold),
                         color = NuvioTheme.colors.TextPrimary,
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.spokenHeading()
                     )
 
                     Spacer(modifier = Modifier.height(18.dp))
@@ -903,8 +921,14 @@ private fun CastDetailError(
                 color = NuvioTheme.colors.TextSecondary
             )
             Spacer(modifier = Modifier.height(NuvioTheme.spacing.xl))
+            val retryFocus = remember { androidx.compose.ui.focus.FocusRequester() }
+            LaunchedEffect(Unit) {
+                androidx.compose.runtime.withFrameNanos { }
+                retryFocus.tryRequestFocus()
+            }
             Button(
                 onClick = onRetry,
+                modifier = Modifier.focusRequester(retryFocus),
                 colors = ButtonDefaults.colors(
                     containerColor = NuvioTheme.colors.Secondary,
                     contentColor = NuvioTheme.colors.OnSecondary,
