@@ -42,8 +42,8 @@ object NuTubeShrink {
     var amount by mutableFloatStateOf(0f)
         internal set
 
-    /** Back on the video, while a player that can do something with it is on screen; true when it did. */
-    internal var onBack: (() -> Boolean)? = null
+    /** Back on the video, while a player that can do something with it is on screen; true when it did. True passed: its arrow down or the bar was tapped, which the "Button Only" setting allows too. */
+    internal var onBack: ((Boolean) -> Boolean)? = null
 }
 
 /** Black behind the video; gone while it is pulled away, so no black hole stays behind. */
@@ -84,12 +84,12 @@ fun Modifier.nuTubeFullScreenDrag(enabled: Boolean, upright: Boolean, canShrink:
     /** From the middle of the video in its place to the middle of the window. */
     val room by rememberUpdatedState { height: Float -> (page - fraction * height / 2 - height / 2).coerceAtLeast(1f) }
     DisposableEffect(Unit) {
-        val back = {
+        val back = { asked: Boolean ->
             when {
                 // Held sideways, a tablet has no upright page to go back to, and in a window of its own nothing turns: Back leaves the video.
                 !uprightNow.value -> (!staysSideways).also { if (it) NuTubeUpright.toggleFullScreen(false) }
                 NuTubeShrink.amount > 0f -> true // on its way there
-                !shrinks() || !PhonePip.onLeaving(context) -> false
+                !shrinks() || !(if (asked) PhonePip.button(context) else PhonePip.onLeaving(context)) -> false
                 else -> {
                     readying()
                     dragged()

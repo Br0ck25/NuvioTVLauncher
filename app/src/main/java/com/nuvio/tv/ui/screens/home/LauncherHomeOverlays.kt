@@ -48,7 +48,9 @@ fun BoxScope.LauncherHomeOverlays(
         }
     }
 
-    if (!showHomeLoader && !com.nuvio.tv.mobile.rememberIsMobileView()) { // No top bar in the mobile view
+    if (com.nuvio.tv.mobile.rememberIsMobileView()) { // A phone's own line, as on nuTube and Music
+        if (!showHomeLoader) com.nuvio.tv.mobile.MobileHomeTop(onNavigateToSettings, Modifier.align(Alignment.TopCenter))
+    } else if (!showHomeLoader) {
         HomeTopBarHeader(
             onNotificationsClick = { showNotificationsDrawer = true },
             onSettingsClick = { settingsDrawerInApps = false; showSettingsDrawer = true },

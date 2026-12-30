@@ -15,6 +15,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Fullscreen
 import androidx.compose.material.icons.filled.FullscreenExit
+import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -60,14 +61,14 @@ fun rememberMobilePictureInPicture(activity: Activity?, playing: Boolean): Boole
 
 /**
  * The buttons over the video on a phone: Back, and full screen on or off when the video can also play upright
- * ([onFullScreen], null when it can't). [upright] is how it is playing now.
+ * ([onFullScreen], null when it can't). [upright] is how it is playing now. [down]: Back sends it to the small window, as its arrow says.
  */
 @Composable
-fun BoxScope.MobilePlayerButtons(onBack: () -> Unit, upright: Boolean, onFullScreen: (() -> Unit)?) {
+fun BoxScope.MobilePlayerButtons(onBack: () -> Unit, upright: Boolean, onFullScreen: (() -> Unit)?, down: Boolean = false) {
     val edge = NuvioTheme.spacing.sm
     MobilePlayerButton(
-        Icons.AutoMirrored.Filled.ArrowBack,
-        stringResource(R.string.action_back),
+        if (down) Icons.Default.KeyboardArrowDown else Icons.AutoMirrored.Filled.ArrowBack,
+        stringResource(if (down) R.string.pip_title else R.string.action_back),
         onBack,
         Modifier.align(Alignment.TopStart).zIndex(BUTTONS_Z).statusBarsPadding().padding(start = BACK_EDGE, top = BACK_EDGE),
     )

@@ -6,6 +6,11 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Phones: under an upright nuTube video there is now the menu bar. Its buttons send the video to the small window and open their page.
+- Phones: the arrow on an upright nuTube video points down, and sends the video to the small window.
+- Phones: Home, nuTube and Music have the same line at the top: the name, your picture and the settings.
+- Phones: with a floating Navigation Bar, every page now scrolls on behind it, not only Home and Library.
+- Phones: a nuTube video you paused before leaving Nuvio is loaded again when you come back after a while, so it can't play on black and silent.
 - Settings: Modern Sidebar Blur now lets you pick Dark Glass, Light Glass or None. Dark Glass is what you had.
 - Trailers: open a title while its trailer plays on Home or in a folder, and the trailer grows to fill the title page without stopping.
 - Settings: Background Mode, for Home and for title pages, colors the page from the artwork: Cinematic (soft and blurred) or Dominant Color. Normal stays the default. Home's big picture also stays up until the next one has loaded.

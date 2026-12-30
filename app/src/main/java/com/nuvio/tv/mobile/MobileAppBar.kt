@@ -7,6 +7,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.GridView
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -22,6 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.tv.material3.Icon
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.ui.screens.settings.SettingsToggleRow
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -38,6 +40,13 @@ internal data class AppPages(val route: String, val look: AppBarLook, val pages:
 internal object MobileAppBar {
     /** What the page that is open put in the bar. */
     var app by mutableStateOf<AppPages?>(null)
+
+    /** nuTube's pages as they last were, for the bar under a video ([MobileVideoBar]). */
+    var nuTube: AppPages? = null
+        internal set
+
+    /** The page to open, by its place, once the app is back on screen. */
+    var opens by mutableStateOf<Int?>(null)
 
     private var changes by mutableIntStateOf(0)
     private fun store(context: Context) = context.getSharedPreferences("mobile_app_bar", Context.MODE_PRIVATE) // sync-check: ok: LauncherSettingsSync carries it
@@ -78,7 +87,8 @@ internal fun rememberAppBarOn(): Boolean = rememberIsMobileView() && rememberIsP
 internal fun AppBarPages(route: String, look: AppBarLook, pages: List<AppPage>, onOpen: (Int) -> Unit) {
     val latest by rememberUpdatedState(onOpen)
     val open = remember { { place: Int -> latest(place) } }
-    SideEffect { MobileAppBar.app = AppPages(route, look, pages, open) }
+    SideEffect { MobileAppBar.app = AppPages(route, look, pages, open).also { if (route == Screen.YouTube.route) MobileAppBar.nuTube = it } }
+    LaunchedEffect(MobileAppBar.opens) { if (route == Screen.YouTube.route) MobileAppBar.opens?.let { MobileAppBar.opens = null; latest(it) } }
     DisposableEffect(open) { onDispose { if (MobileAppBar.app?.open === open) MobileAppBar.app = null } }
 }
 

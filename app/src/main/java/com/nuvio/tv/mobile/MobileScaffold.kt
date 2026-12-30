@@ -81,6 +81,10 @@ fun MobileScaffold(
     onSelect: (DrawerItem) -> Unit,
     activeProfile: com.nuvio.tv.domain.model.UserProfile? = null,
 ) {
+    // Under a nuTube video the bar's buttons leave the video first.
+    val overVideo = MobileVideoBar.shown && currentRoute?.let(::baseOf) == "player"
+    val afterVideo: (() -> Unit) -> Unit = { then -> if (overVideo) MobileVideoBar.leave({ navController.popBackStack() }, then) else then() }
+    MobileVideoBarArrives(currentRoute)
     // The mobile view hides the Apps row; tell Home to re-read it when this view comes and goes (rotation).
     androidx.compose.runtime.DisposableEffect(Unit) {
         MobileMode.scaffoldShown = true
@@ -123,7 +127,12 @@ fun MobileScaffold(
     val pages = pageItems(items)
     val searchNuvio = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.phone_search_nuvio)
     // nuTube and Music have their own pages in the bar; Nuvio's are then all in More, its Home and Search first.
-    val app = MobileAppBar.app?.takeIf { rememberAppBarOn() && it.route == currentRoute?.substringBefore('?') }
+    val app = if (overVideo) MobileAppBar.nuTube?.takeIf { rememberAppBarOn() }?.let { last ->
+        last.copy(open = { place -> afterVideo {
+            MobileAppBar.opens = place
+            if (navController.currentDestination?.route != last.route) navController.navigate(last.route) { launchSingleTop = true }
+        } })
+    } else MobileAppBar.app?.takeIf { rememberAppBarOn() && it.route == currentRoute?.substringBefore('?') }
     val more = if (app == null) morePages(pages, ownOrder) else nuvioPagesInMore(pages, searchNuvio)
     val settingsItem = items.firstOrNull { it.route == com.nuvio.tv.ui.navigation.Screen.Settings.route }
     if (showMore) {
@@ -132,7 +141,7 @@ fun MobileScaffold(
             settings = settingsItem,
             profile = activeProfile,
             selectedRoute = litRoute,
-            onSelect = { showMore = false; onSelect(it) },
+            onSelect = { showMore = false; afterVideo { onSelect(it) } },
             onDismiss = { showMore = false },
             title = if (app == null) null else androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.app_name),
         )
@@ -161,7 +170,7 @@ fun MobileScaffold(
                 )
             }
             // A title's page and Home are drawn behind the clock and scroll under it: a dark fade keeps the two apart.
-            val underClock = baseRoute?.substringBefore('/') == "detail" || baseRoute == "home" && com.nuvio.tv.ui.screens.home.HomeTopBarScroll.contentScrolled || look.lifted
+            val underClock = baseRoute?.substringBefore('/') == "detail" || look.lifted && baseRoute != "home" // Home's own line has it (MobileHomeTop)
             if (underClock && !liveFullNow && !PhoneSmallWindow.outside) Box(
                 Modifier.fillMaxWidth().height(topInset * 1.6f).background(
                     androidx.compose.ui.graphics.Brush.verticalGradient(com.nuvio.tv.ui.theme.NuvioTheme.colors.Background.let { listOf(it.copy(alpha = 0.9f), it.copy(alpha = 0.7f), it.copy(alpha = 0f)) })
@@ -169,7 +178,7 @@ fun MobileScaffold(
             )
         }
         if (!liveFullNow && !PhoneSmallWindow.outside) androidx.compose.animation.AnimatedVisibility(
-            visible = hasBottomBar(currentRoute),
+            visible = hasBottomBar(currentRoute) || overVideo,
             modifier = Modifier.align(Alignment.BottomCenter),
             enter = androidx.compose.animation.fadeIn(com.nuvio.tv.ui.theme.NuvioMotion.mediumTween()),
             exit = androidx.compose.animation.fadeOut(com.nuvio.tv.ui.theme.NuvioMotion.mediumTween()), // With the page it belongs to
@@ -181,7 +190,7 @@ fun MobileScaffold(
                 if (app != null) MobileAppPagesBar(app, onMore = { showMore = true })
                 else MobileBottomBar(
                     pages = barItems(pages, ownOrder), selectedRoute = litRoute, moreSelected = litRoute == settingsItem?.route || more.any { it.route == litRoute },
-                    onSelect = onSelect, onMore = { showMore = true }
+                    onSelect = { afterVideo { onSelect(it) } }, onMore = { showMore = true }
                 )
             } }
         }

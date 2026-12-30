@@ -580,7 +580,7 @@ internal fun NavGraphBuilder.playerDestination(
                         onDispose { chatUnder.value = false }
                     }
                     val chat = ytPlayerVm.chat.collectAsState()
-                    com.nuvio.tv.youtube.NuTubeUprightPage(
+                    com.nuvio.tv.mobile.OverMobileVideoBar { com.nuvio.tv.youtube.NuTubeUprightPage(
                         chat = { chat.value },
                         state = ytState,
                         fallbackTitle = playerUi.title,
@@ -607,7 +607,7 @@ internal fun NavGraphBuilder.playerDestination(
                             onOpenChannel = openChannel,
                             onFindPicture = { item, channel -> com.nuvio.tv.youtube.NuTubeChannelPictures.find(youtubeVm, item, channel) },
                         ),
-                    )
+                    ) }
                 }
             },
             extraOverlay = {

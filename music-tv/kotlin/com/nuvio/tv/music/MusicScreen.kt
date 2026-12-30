@@ -115,6 +115,7 @@ import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import com.nuvio.tv.livetv.mui.muiNavPillInset
+import com.nuvio.tv.mobile.footOverBar
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.mobile.rememberTvParty
@@ -788,7 +789,7 @@ fun MusicScreen(
                 } }
             }
             if (playback.song != null && rememberIsMobileView()) MusicMiniPlayer(
-                playback, onOpen = { showSettings = false; showNowPlaying = true }, onStopAndClear = { MusicPlaybackService.stopAndClear(context) }
+                playback, onOpen = { showSettings = false; showNowPlaying = true }, onStopAndClear = { MusicPlaybackService.stopAndClear(context) }, modifier = Modifier.footOverBar()
             )
         }
       }
@@ -1115,7 +1116,7 @@ internal fun MusicTopNavigation(
         // Party stays lit while a party is running. Upright it shows only then: Party and the account are in the gear's menu (MusicPartyAndAccount).
         val (partyOn, openParty) = rememberPartyButton(partyRunning, onOpenParty)
         if (!upright || partyOn) MusicRoundButton(Icons.Default.Groups, stringResource(R.string.music_sidebar_party), openParty, to(barButtons.party), active = partyOn)
-        if (!upright) MusicRoundButton(
+        if (!upright || accountAvatar != null) MusicRoundButton( // Upright your picture, as on nuTube
             Icons.Default.AccountCircle, accountName ?: stringResource(R.string.music_p2_sign_in_to_youtube_music),
             onOpenAccount, to(barButtons.account), picture = accountAvatar
         )

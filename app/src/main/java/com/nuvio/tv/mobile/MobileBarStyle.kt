@@ -32,6 +32,7 @@ import androidx.compose.material.icons.filled.VideoLibrary
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -128,35 +129,60 @@ internal class BarLook(val style: BarStyle) {
 private val standardLook = BarLook(BarStyle.STANDARD)
 internal val LocalBarLook = compositionLocalOf { standardLook }
 
-/** The pages that run on under a floating bar. The others, with a player or buttons at their foot, end above it. */
-private val routesUnderBar = setOf("home", "library", "search", "discover", "detail", "catalog_see_all", "folder_detail", "cast_detail", "on_demand")
+/** The pages that end above a floating bar: they have something to type in at their foot. Every other page runs on under it. */
+private val routesAboveBar = setOf("discover_ask", "discover_ask_question", "watch_party")
 
-internal fun runsUnderBar(route: String) = baseOf(route) in routesUnderBar
+internal fun runsUnderBar(route: String) = baseOf(route) !in routesAboveBar
+
+/** How far a page that runs on under the bar has moved up ([liftsOverBar]), and what stands at its foot over the bar ([footOverBar]). */
+internal class BarLift(val room: Float) {
+    var up by mutableFloatStateOf(0f)
+    /** The height of what is at the foot: the page moves up by that much more. */
+    var foot by mutableFloatStateOf(0f)
+    val most get() = room + foot
+}
+
+/** Null on a page that ends above the bar. */
+internal val LocalBarLift = compositionLocalOf<BarLift?> { null }
+
+/**
+ * For what stands at the foot of a page, last in its column (Music's player): over a floating bar it stays in place
+ * above the bar, and the page runs on behind it.
+ */
+@Composable
+internal fun Modifier.footOverBar(): Modifier {
+    val lift = LocalBarLift.current ?: return this
+    DisposableEffect(lift) { onDispose { lift.foot = 0f } }
+    return layout { foot, space ->
+        val shown = foot.measure(space.copy(minHeight = 0))
+        lift.foot = shown.height.toFloat()
+        layout(shown.width, 0) { shown.place(0, -shown.height - (lift.room - lift.up).roundToInt()) }
+    }
+}
 
 /**
  * A page that runs on under the floating bar: when it can't be scrolled further, it moves up by [room] (px), so that its
  * last rows stand clear of the bar. Done here and not as room at the end of each list, of which there are dozens.
  */
 @Composable
-internal fun Modifier.liftsOverBar(look: BarLook, room: Float): Modifier {
-    var up by remember { mutableFloatStateOf(0f) }
-    val scroll = remember(look, room) {
+internal fun Modifier.liftsOverBar(look: BarLook, room: Float, lift: BarLift = remember(room) { BarLift(room) }): Modifier {
+    val scroll = remember(look, lift) {
         object : NestedScrollConnection {
             private fun move(by: Float): Float {
-                val before = up
-                up = (up - by).coerceIn(0f, room)
-                look.lifted = up > 0f
-                return before - up
+                val before = lift.up
+                lift.up = (lift.up - by).coerceIn(0f, lift.most)
+                look.lifted = lift.up > 0f
+                return before - lift.up
             }
 
             override fun onPreScroll(available: Offset, source: NestedScrollSource) =
-                if (available.y > 0f && up > 0f) Offset(0f, move(available.y)) else Offset.Zero
+                if (available.y > 0f && lift.up > 0f) Offset(0f, move(available.y)) else Offset.Zero
 
             override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource) =
                 if (available.y < 0f) Offset(0f, move(available.y)) else Offset.Zero
         }
     }
-    return nestedScroll(scroll).offset { IntOffset(0, -up.coerceAtMost(room).roundToInt()) }
+    return nestedScroll(scroll).offset { IntOffset(0, -lift.up.coerceAtMost(lift.most).roundToInt()) }
 }
 
 /** The height of the bar's buttons. */

@@ -1392,8 +1392,8 @@ fun PlayerScreen(
         if (nuTubeTouch != null && !inPip) NuTubeTouchHints(nuTubeTouch)
         if (uprightNow && !inPip) com.nuvio.tv.youtube.NuTubeUprightOver(uiState, viewModel, Modifier.align(Alignment.TopCenter).zIndex(2.8f))
         if (phoneDevice && uiState.showControls && !inPip) MobilePlayerButtons( // Back, and nuTube's full screen, on a phone
-            onBack = { if (playerPanelOpen) handleBackPress() else if (!viewModel.isYouTubePlayback() || !com.nuvio.tv.youtube.NuTubeUpright.back()) exitPlayer() },
-            upright = uprightNow,
+            onBack = { if (playerPanelOpen) handleBackPress() else if (!viewModel.isYouTubePlayback() || !com.nuvio.tv.youtube.NuTubeUpright.back(asked = uprightNow)) exitPlayer() },
+            upright = uprightNow, down = uprightNow && !playerPanelOpen && viewModel.isYouTubePlayback() && onYouTubeCarryOn != null && com.nuvio.tv.mobile.PhonePip.button(context),
             onFullScreen = if (!uprightSetting || playerPanelOpen || (playerControlsVisible && (uprightNow || viewModel.isYouTubePlayback()))) null else ({ com.nuvio.tv.youtube.NuTubeUpright.toggleFullScreen(uprightNow) })
         )
 

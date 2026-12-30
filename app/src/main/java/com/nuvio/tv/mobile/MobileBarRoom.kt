@@ -92,6 +92,8 @@ internal fun NavGraphBuilder.mobilePage(
     val top = status + if (above) MOBILE_BACK_ROW else 0.dp
     val under = room?.floating?.takeIf { runsUnderBar(route) }
     val foot = if (under == null) room?.height ?: 0.dp else 0.dp
+    val roomPx = with(LocalDensity.current) { (room?.height ?: 0.dp).toPx() }
+    val lift = remember(roomPx) { BarLift(roomPx) }
     // Back from a page opened over another returns to that one; some menu pages opened the side menu instead.
     val menu = LocalOpenSidebar.current
     val leave: () -> Unit = if (opened && nav != null) { { nav.popBackStack() } } else menu
@@ -104,13 +106,13 @@ internal fun NavGraphBuilder.mobilePage(
             // Pages that keep clear by themselves (statusBarsPadding) don't do it twice.
             .then(if (clear && bar?.fullScreen == false) Modifier.consumeWindowInsets(WindowInsets.statusBars) else Modifier)
             .then(if (room != null) Modifier.consumeWindowInsets(PaddingValues(bottom = room.height)) else Modifier)
-            .then(if (under != null && room != null) Modifier.liftsOverBar(under, with(LocalDensity.current) { room.height.toPx() }) else Modifier),
+            .then(if (under != null && room != null) Modifier.liftsOverBar(under, roomPx, lift) else Modifier),
         propagateMinConstraints = room == null
     ) {
         Box(Modifier.padding(top = top - status), propagateMinConstraints = room == null) {
             CompositionLocalProvider(
                 LocalStatusBarRoom provides statusBarRoom, LocalMobileInnerPages provides inner, LocalOpenSidebar provides leave,
-                LocalBackBesidePill provides backEnd, LocalBackInTopLine provides inLine,
+                LocalBackBesidePill provides backEnd, LocalBackInTopLine provides inLine, LocalBarLift provides lift.takeIf { under != null },
                 LocalPageHasPill provides (pillPage && (pillAlways || route != "search")) // A TV has none on Search
             ) { page.content(entry) }
         }
