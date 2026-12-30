@@ -9,6 +9,7 @@ package com.nuvio.tv.music
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
+import androidx.annotation.StringRes
 import com.nuvio.tv.R
 import com.nuvio.tv.core.server.DeviceIpAddress
 import com.nuvio.tv.core.util.withAppLocale
@@ -22,10 +23,13 @@ import kotlinx.coroutines.runBlocking
 import org.json.JSONObject
 import java.util.UUID
 
-enum class MusicPhoneTarget(val label: String, val path: String) {
-    WEBDAV("WebDAV", "webdav"),
-    LASTFM("Last.fm", "lastfm"),
-    LISTENBRAINZ("ListenBrainz", "listenbrainz")
+enum class MusicPhoneTarget(@StringRes val label: Int, val path: String) {
+    WEBDAV(R.string.music_integrations_webdav, "webdav"),
+    LASTFM(R.string.music_integrations_lastfm, "lastfm"),
+    LISTENBRAINZ(R.string.music_listenbrainz, "listenbrainz"),
+    EMBY(R.string.music_emby_name, "emby"),
+    SOURCE(R.string.music_integrations_sources, "source"),
+    GEMINI(R.string.music_gemini_title, "gemini")
 }
 
 data class MusicPhoneSetupState(
@@ -38,7 +42,7 @@ data class MusicPhoneSetupState(
 )
 
 /**
- * The shared "link it on your phone" page used by WebDAV, Last.fm and ListenBrainz.
+ * The shared "link it on your phone" page used by every integration but Navidrome and Spotify.
  *
  * Navidrome keeps its own specialised page because it also has a token-auth client and a
  * different confirmation flow. This manager handles the simpler integrations with one form page.
@@ -66,6 +70,9 @@ class MusicPhoneSetupStore internal constructor() {
         appContext = app
         MusicWebDav.init(app)
         MusicScrobbler.init(app)
+        MusicEmby.init(app)
+        MusicAddonRegistry.init(app)
+        MusicGemini.init(app)
         val token = UUID.randomUUID().toString().replace("-", "").take(12)
         val candidate = PhoneSetupServer(app, token, target)
         runCatching {
@@ -129,12 +136,7 @@ class MusicPhoneSetupStore internal constructor() {
                     )
                 }
                 result.map {
-                    val url = MusicWebDav.config.value.url
-                    _state.update {
-                        it.copy(connected = true, message = app.withAppLocale().getString(R.string.music_phone_connected_to, url))
-                    }
-                    handler.postDelayed({ closeServer() }, 1_500L)
-                    app.withAppLocale().getString(R.string.music_phone_connected_to, url)
+                    linked(app.withAppLocale().getString(R.string.music_phone_connected_to, MusicWebDav.config.value.url))
                 }
             }
             MusicPhoneTarget.LASTFM -> {
@@ -145,23 +147,43 @@ class MusicPhoneSetupStore internal constructor() {
                         fields.optString("lastfmPassword")
                     )
                 }.map { account ->
-                    _state.update {
-                        it.copy(connected = true, message = app.withAppLocale().getString(R.string.music_phone_lastfm_signed_in, account))
-                    }
-                    handler.postDelayed({ closeServer() }, 1_500L)
-                    app.withAppLocale().getString(R.string.music_phone_lastfm_signed_in, account)
+                    linked(app.withAppLocale().getString(R.string.music_phone_lastfm_signed_in, account))
                 }
             }
             MusicPhoneTarget.LISTENBRAINZ -> {
                 runBlocking { MusicListenBrainz.link(app, fields.optString("server"), fields.optString("token")) }.map { account ->
-                    val message = app.withAppLocale().getString(R.string.music_integrations_scrobbling_as, account)
-                    _state.update { it.copy(connected = true, message = message) }
-                    handler.postDelayed({ closeServer() }, 1_500L)
-                    message
+                    linked(app.withAppLocale().getString(R.string.music_integrations_scrobbling_as, account))
                 }
+            }
+            MusicPhoneTarget.EMBY -> MusicEmby.connect(
+                app,
+                fields.optString("embyServer"),
+                fields.optString("embyUsername"),
+                fields.optString("embyPassword"),
+                fields.optString("embyKind") == "jellyfin"
+            ).map { linked(app.withAppLocale().getString(R.string.music_phone_connected_to, MusicEmby.config.value.server)) }
+            MusicPhoneTarget.SOURCE -> {
+                val url = fields.optString("sourceUrl")
+                if (url.isBlank()) refused(app, R.string.music_sources_paste_url_first)
+                else MusicAddonRegistry.add(url).map { linked(app.withAppLocale().getString(R.string.music_sources_added_name, it.name)) }
+            }
+            MusicPhoneTarget.GEMINI -> {
+                val key = fields.optString("geminiKey")
+                if (key.isBlank()) refused(app, R.string.music_gemini_paste_first)
+                else runCatching { MusicGemini.saveKey(key) }.map { linked(app.withAppLocale().getString(R.string.music_gemini_key_saved)) }
             }
         }
     }
+
+    /** Says [message] on the TV and on the phone, and closes the page. */
+    private fun linked(message: String): String {
+        _state.update { it.copy(connected = true, message = message) }
+        handler.postDelayed({ closeServer() }, 1_500L)
+        return message
+    }
+
+    private fun refused(app: Context, @StringRes why: Int): Result<String> =
+        Result.failure(IllegalArgumentException(app.withAppLocale().getString(why)))
 }
 
 private class PhoneSetupServer(

@@ -34,7 +34,7 @@
     <string name="music_integrations_title">Integrations</string>
     <string name="music_integrations_navidrome">Navidrome</string>
     <string name="music_integrations_lastfm">Last.fm</string>
-    <string name="music_integrations_sources">Music sources</string>
+    <string name="music_integrations_sources">Music Sources</string>
     <string name="music_integrations_webdav">WebDAV</string>
     <string name="music_account_sign_in">Sign in</string>
     <string name="music_account_sign_out">Sign Out</string>
@@ -332,7 +332,7 @@
     <string name="music_phone_wifi_help">"Only reachable on the same Wi-Fi. This link expires after five minutes."</string>
     <string name="music_done">"Done"</string>
     <string name="music_phone_scan_help">"Scan the code and fill the form on your phone. The TV keeps the typed form too."</string>
-    <string name="music_phone_link_target">"Link %1$s with phone"</string>
+    <string name="music_phone_link_target">"Link %1$s With Phone"</string>
     <string name="music_phone_qr">"Phone link QR code"</string>
     <string name="music_error_limiting">"YouTube Music is temporarily limiting requests. Wait a few minutes, then try again."</string>
     <string name="music_error_load">"Couldn't load your music."</string>

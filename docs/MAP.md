@@ -806,6 +806,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileHold.kt`: mobileHold(), HoldMoved, stopsAMovingList(), HOLD_MS
 - `MobileHomeHero.kt`: MobileHeroRatings, MobileHomeHero()
 - `MobileHomeRows.kt`: LocalMobileSeeAll, MobileRowArrow(), LocalMobileNoHero
+- `MobileHomeTop.kt`: MobileHomeTop(), underHomeTop()
 - `MobileLinkSignIn.kt`: MobileLinkSignIn()
 - `MobileMenuPill.kt`: rememberMenuPillAlways(), LocalPageHasPill, LocalBackBesidePill, backBesidePill(), PILL_GAP_DISCOVER, PILL_GAP_NUTUBE, besideMenuPill(), underMenuPill(), menuLook(), besideSystemButtons(), +1
 - `MobileMode.kt`: MobileMode, rememberIsMobileView(), rememberIsCompact(), rememberMultiviewOffered(), TABLET_DP, rememberIsPhoneDevice(), rememberMenuBlurs()
@@ -854,6 +855,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTvRemote.kt`: PhoneTvPages, rememberTvNearby(), rememberTvBarShown(), MobileTvRow(), rememberTvConnected(), rememberTvParty(), PhoneTvLinkEffect(), HomeTopBarTvButton(), rememberNewTv(), MobileTvFoundCard(), +8
 - `MobileTvTyping.kt`: TvTypingPage(), TvTextBox()
 - `MobileTvWatchParty.kt`: TvWatchPartyPage()
+- `MobileVideoBar.kt`: MobileVideoBar, OverMobileVideoBar(), NoMobileVideoBar(), MobileVideoBarArrives()
 - `MobileWelcome.kt`: MobileWelcome(), MobilePromoPage(), WideTouchButton()
 - `PhoneBoxLink.kt`: BoxControl, PhoneBoxLink
 - `PhoneEdge.kt`: PHONE_EDGE, phoneEdge(), unscaled()
@@ -1146,6 +1148,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ParallelRangeInFlight.kt`: materialisePendingContinuation(), releaseInFlightBuffer(), escalateReaderBlockedChunk(), awaitServeFromInFlight()
 - `ParallelRangeReads.kt`: readIntoChunk(), parseContentRangeTotal(), readBootstrapChunk(), acquireBuffer(), releaseBuffer(), resetLocalReadState()
 - `PassthroughWaterLevelPacer.kt`: PassthroughWaterLevelPacer
+- `PhonePausedAway.kt`: PAUSED_AWAY_MS, releaseWhenAway(), releaseIfWasAway()
 - `PlaybackSpeeds.kt`: PLAYBACK_SPEEDS, playbackSpeedLabel()
 - `PlayerControlsOverlay.kt`: OverVideoShadow, PlayerControlsOverlay()
 - `PlayerDialogs.kt`: LoadingIssueReportAction(), ErrorOverlay(), PlayerOverlayButton(), SpeedSelectionDialog(), DiscTitlesDialog(), DialogButton(), partyNoticeText()
@@ -1994,6 +1997,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTvCompanionTest.kt`: MobileTvCompanionTest
 - `MobileTvRemoteTest.kt`: MobileTvRemoteTest
 - `MobileTvWatchPartyTest.kt`: MobileTvWatchPartyTest
+- `MobileVideoBarTest.kt`: MobileVideoBarTest
 - `MobileWelcomeTest.kt`: MobileWelcomeTest
 - `OpensRemoteTest.kt`: OpensRemoteTest
 - `PhoneCleanUpsTest.kt`: PhoneCleanUpsTest
@@ -2169,6 +2173,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeStartFormatTest.kt`: NuTubeStartFormatTest
 - `NuTubeStartPositionTest.kt`: NuTubeStartPositionTest
 - `OmxDvPrimingAdapterTest.kt`: OmxDvPrimingAdapterTest
+- `PhonePausedAwayTest.kt`: PhonePausedAwayTest
 - `PlaybackReportLineTest.kt`: PlaybackReportLineTest
 - `PlayerFilmForPhoneTest.kt`: PlayerFilmForPhoneTest
 - `PlayerNuTubeActionsTest.kt`: PlayerNuTubeActionsTest
@@ -2518,7 +2523,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicCollectionPage.kt`: MusicPageArt, Show(), MusicPageBackdrop(), MusicCollectionHeader(), MusicCollectionCover(), musicSongRow(), MusicPlayButtons(), MusicShuffleButton(), MusicDownloadAllButton(), PlayingSong, +6
 - `MusicControls.kt`: MusicNuvioSize(), rememberMusicCoverSize(), rememberMusicVideoWidth(), MusicButton(), MusicRoundButton(), MusicBackButton(), NowPlayingChip(), MusicPlayerButton(), MusicSubTab(), musicHighlight(), +10
 - `MusicEmby.kt`: EmbyMusicConfig, EmbyAlbum, MusicEmbyStore
-- `MusicEmbyScreen.kt`: MusicEmbyScreen()
+- `MusicEmbyScreen.kt`: MusicEmbyScreen(), EmbySetupForm()
 - `MusicFilePicker.kt`: rememberMusicFilePicker()
 - `MusicFirstRun.kt`: MusicFirstRun, MusicWelcome()
 - `MusicGemini.kt`: MusicGeminiState, MusicGeminiStore

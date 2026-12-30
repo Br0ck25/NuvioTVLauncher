@@ -27,6 +27,7 @@ import androidx.compose.material.icons.filled.Cloud
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.QrCode2
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -44,6 +45,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.core.util.knownText
 import com.nuvio.tv.livetv.ui.plainError
@@ -72,6 +74,7 @@ internal fun MusicSourcesScreen(onClose: () -> Unit) {
     var testingId by remember { mutableStateOf<String?>(null) }
     var message by remember { mutableStateOf<String?>(null) }
     var messageIsError by remember { mutableStateOf(false) }
+    var showPhone by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         MusicAddonRegistry.init(context)
@@ -140,39 +143,42 @@ internal fun MusicSourcesScreen(onClose: () -> Unit) {
                         downFocus = addFocus
                     )
                     Spacer(Modifier.height(NuvioTheme.spacing.md))
-                    MusicButton(
-                        icon = Icons.Default.Add,
-                        label = if (working) stringResource(R.string.music_sources_checking)
-                        else stringResource(R.string.music_sources_test_add),
-                        modifier = Modifier.focusRequester(addFocus),
-                        enabled = !working,
-                        onClick = {
-                            if (url.isBlank()) {
-                                report(context.getString(R.string.music_sources_paste_url_first), error = true)
-                            } else if (!working) {
-                                working = true
-                                report("")
-                                scope.launch {
-                                    val result = withContext(Dispatchers.IO) {
-                                        MusicAddonRegistry.add(url)
-                                    }
-                                    result.fold(
-                                        onSuccess = { addon ->
-                                            url = ""
-                                            report(context.getString(R.string.music_sources_added_name, addon.name))
-                                        },
-                                        onFailure = { error ->
-                                            report(
-                                                plainError(context, error, context.getString(R.string.music_sources_add_failed)),
-                                                error = true
-                                            )
+                    MusicActions {
+                        MusicButton(
+                            icon = Icons.Default.Add,
+                            label = if (working) stringResource(R.string.music_sources_checking)
+                            else stringResource(R.string.music_sources_test_add),
+                            modifier = Modifier.focusRequester(addFocus),
+                            enabled = !working,
+                            onClick = {
+                                if (url.isBlank()) {
+                                    report(context.getString(R.string.music_sources_paste_url_first), error = true)
+                                } else if (!working) {
+                                    working = true
+                                    report("")
+                                    scope.launch {
+                                        val result = withContext(Dispatchers.IO) {
+                                            MusicAddonRegistry.add(url)
                                         }
-                                    )
-                                    working = false
+                                        result.fold(
+                                            onSuccess = { addon ->
+                                                url = ""
+                                                report(context.getString(R.string.music_sources_added_name, addon.name))
+                                            },
+                                            onFailure = { error ->
+                                                report(
+                                                    plainError(context, error, context.getString(R.string.music_sources_add_failed)),
+                                                    error = true
+                                                )
+                                            }
+                                        )
+                                        working = false
+                                    }
                                 }
                             }
-                        }
-                    )
+                        )
+                        if (!rememberIsPhoneDevice()) MusicButton(stringResource(R.string.music_link_with_phone), { showPhone = true }, icon = Icons.Default.QrCode2)
+                    }
                     Spacer(Modifier.height(8.dp))
                     Text(
                         text = stringResource(R.string.music_sources_protocol_help),
@@ -358,6 +364,7 @@ internal fun MusicSourcesScreen(onClose: () -> Unit) {
                 }
             }
         }
+        if (showPhone) MusicPhoneLinkPanel(MusicPhoneTarget.SOURCE, onClose = { showPhone = false })
     }
 }
 

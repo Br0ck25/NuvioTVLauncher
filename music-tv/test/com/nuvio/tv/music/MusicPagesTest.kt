@@ -2,6 +2,9 @@ package com.nuvio.tv.music
 
 import android.content.Context
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -18,6 +21,9 @@ import androidx.compose.ui.input.InputModeManager
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
@@ -274,6 +280,59 @@ class MusicPagesTest {
         compose.picture("tv integrations")
         unmockkAll()
     }
+
+    private fun withoutKeyStore() {
+        mockkObject(MusicSecurePreferencesStore.Companion)
+        every { MusicSecurePreferencesStore.create(any(), any()) } answers { ApplicationProvider.getApplicationContext<Context>().getSharedPreferences(secondArg(), Context.MODE_PRIVATE) }
+    }
+
+    @Test fun `music sources, with a phone's link`() {
+        withoutKeyStore()
+        check { MusicSourcesScreen {} }
+        compose.onAllNodes(hasClickAction() and hasText("Link With Phone", ignoreCase = true))[0].performSemanticsAction(SemanticsActions.RequestFocus)
+        settle()
+        compose.picture("tv music sources")
+        unmockkAll()
+    }
+
+    @Test fun `the Gemini card`() {
+        check { MusicGeminiCard {} }
+        compose.picture("tv gemini")
+    }
+
+    /** A pop-up, taken away before Music is closed. Only its buttons are checked. */
+    private fun checkPopUp(name: String, popUp: @Composable () -> Unit) {
+        withoutKeyStore()
+        var open by mutableStateOf(true)
+        asTelevision()
+        compose.mainClock.autoAdvance = false
+        compose.setContent { NuvioTheme { MusicTextTheme { CompositionLocalProvider(LocalInputModeManager provides remote) { if (open) popUp() } } } }
+        settle()
+        val buttons = compose.onAllNodes(hasClickAction() and !SemanticsMatcher.keyIsDefined(SemanticsProperties.EditableText)).fetchSemanticsNodes()
+            .flatMap { it.config.getOrNull(SemanticsProperties.Text).orEmpty() }.map { it.text }
+        assertTrue(buttons.size > 1)
+        compose.assertNothingCutOff(skip = { it !in buttons }) { settle() }
+        compose.picture(name)
+        open = false
+        settle()
+        unmockkAll()
+    }
+
+    /** Drawn without its pop-up: a text box in one never settles in a test. */
+    private fun embySignIn(picture: String) {
+        withoutKeyStore()
+        check {
+            Column(Modifier.width(620.dp).padding(NuvioTheme.skin.parts.panelRoom), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)) {
+                EmbySetupForm(EmbyMusicConfig("http://192.168.1.20:8096", true, "u", "t"), {}, {})
+            }
+        }
+        compose.picture(picture)
+        unmockkAll()
+    }
+    @Test fun `the Emby sign-in`() = embySignIn("tv emby")
+    @Test @Config(qualifiers = "de-w960dp-h540dp-land-television-xhdpi") fun `the Emby sign-in in German`() = embySignIn("tv emby de")
+
+    @Test fun `the code a phone scans`() = checkPopUp("tv emby phone") { MusicPhoneLinkPanel(MusicPhoneTarget.EMBY) {} }
 
     @Test fun `the ListenBrainz card`() {
         // Its own file needs Android's key store, which there is none of here.

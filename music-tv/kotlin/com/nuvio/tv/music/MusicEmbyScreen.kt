@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.QrCode2
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.runtime.Composable
@@ -29,6 +30,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -42,6 +44,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.util.knownText
 import com.nuvio.tv.livetv.ui.plainError
 import com.nuvio.tv.mobile.mobileDp
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.components.listTopFade
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -66,6 +69,7 @@ internal fun MusicEmbyScreen(onClose: () -> Unit, onPlay: (List<Song>, Int) -> U
     var songsError by remember { mutableStateOf<String?>(null) }
     var songsReload by remember { mutableIntStateOf(0) }
     var showSetup by remember { mutableStateOf(false) }
+    var showPhone by remember { mutableStateOf(false) }
     val backFocus = remember { FocusRequester() }
     val albumsError = stringResource(R.string.music_emby_albums_error)
     val albumError = stringResource(R.string.music_emby_album_error)
@@ -168,12 +172,30 @@ internal fun MusicEmbyScreen(onClose: () -> Unit, onPlay: (List<Song>, Int) -> U
             }
         }
     }
-    if (showSetup) EmbySetupDialog(config, onDismiss = { showSetup = false })
+    if (showSetup) EmbySetupDialog(
+        config,
+        onDismiss = { showSetup = false },
+        onLinkWithPhone = {
+            showSetup = false
+            showPhone = true
+        }
+    )
+    if (showPhone) MusicPhoneLinkPanel(MusicPhoneTarget.EMBY, onClose = { showPhone = false })
 }
 
 /** Signs in to the server. The password is used once; only the token the server gives back is kept. */
 @Composable
-private fun EmbySetupDialog(initial: EmbyMusicConfig, onDismiss: () -> Unit) {
+private fun EmbySetupDialog(initial: EmbyMusicConfig, onDismiss: () -> Unit, onLinkWithPhone: () -> Unit) = NuvioDialog(
+    onDismiss = onDismiss,
+    title = stringResource(R.string.music_mx_emby_title),
+    subtitle = stringResource(R.string.music_mx_emby_intro),
+    width = 620.dp,
+    suppressFirstKeyUp = false
+) { EmbySetupForm(initial, onDismiss, onLinkWithPhone) }
+
+/** What is in [EmbySetupDialog], one under the other. */
+@Composable
+internal fun EmbySetupForm(initial: EmbyMusicConfig, onDismiss: () -> Unit, onLinkWithPhone: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var server by remember { mutableStateOf(initial.server) }
@@ -200,38 +222,34 @@ private fun EmbySetupDialog(initial: EmbyMusicConfig, onDismiss: () -> Unit) {
         }
     }
 
-    NuvioDialog(
-        onDismiss = onDismiss,
-        title = stringResource(R.string.music_mx_emby_title),
-        subtitle = stringResource(R.string.music_mx_emby_intro),
-        width = 620.dp,
-        suppressFirstKeyUp = false
-    ) {
-        // The brand names are the same in every language.
-        Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
-            MusicSubTab("Emby", !jellyfin, { jellyfin = false }, Modifier.focusRequester(firstFocus))
-            MusicSubTab("Jellyfin", jellyfin, { jellyfin = true })
+    // The brand names are the same in every language.
+    Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md), verticalAlignment = Alignment.CenterVertically) {
+        MusicSubTab("Emby", !jellyfin, { jellyfin = false }, Modifier.focusRequester(firstFocus))
+        MusicSubTab("Jellyfin", jellyfin, { jellyfin = true })
+        if (!rememberIsPhoneDevice()) {
+            Spacer(Modifier.weight(1f))
+            MusicButton(stringResource(R.string.music_link_with_phone), onLinkWithPhone, icon = Icons.Default.QrCode2)
         }
-        MusicTextField(
-            label = stringResource(R.string.music_mx_emby_server), value = server, placeholder = "192.168.1.20:8096",
-            onValueChange = { server = it }, modifier = Modifier.fillMaxWidth()
-        )
-        MusicTextField(
-            label = stringResource(R.string.music_mx_emby_username), value = username, placeholder = "",
-            onValueChange = { username = it }, modifier = Modifier.fillMaxWidth()
-        )
-        MusicTextField(
-            label = stringResource(R.string.music_mx_emby_password), value = password, placeholder = "",
-            onValueChange = { password = it }, modifier = Modifier.fillMaxWidth(), password = true, onDone = ::connect
-        )
-        error?.let { Text(knownText(it), color = MusicPalette.error, fontSize = MusicType.Small) }
-        MusicActions {
-            MusicButton(stringResource(if (busy) R.string.music_mx_connecting else R.string.music_mx_connect), ::connect, enabled = !busy)
-            MusicButton(stringResource(R.string.music_mx_cancel), onDismiss)
-            if (initial.configured) MusicButton(stringResource(R.string.music_mx_disconnect), {
-                MusicEmby.disconnect(context)
-                onDismiss()
-            })
-        }
+    }
+    MusicTextField(
+        label = stringResource(R.string.music_mx_emby_server), value = server, placeholder = "192.168.1.20:8096",
+        onValueChange = { server = it }, modifier = Modifier.fillMaxWidth()
+    )
+    MusicTextField(
+        label = stringResource(R.string.music_mx_emby_username), value = username, placeholder = "",
+        onValueChange = { username = it }, modifier = Modifier.fillMaxWidth()
+    )
+    MusicTextField(
+        label = stringResource(R.string.music_mx_emby_password), value = password, placeholder = "",
+        onValueChange = { password = it }, modifier = Modifier.fillMaxWidth(), password = true, onDone = ::connect
+    )
+    error?.let { Text(knownText(it), color = MusicPalette.error, fontSize = MusicType.Small) }
+    MusicActions {
+        MusicButton(stringResource(if (busy) R.string.music_mx_connecting else R.string.music_mx_connect), ::connect, enabled = !busy)
+        MusicButton(stringResource(R.string.music_mx_cancel), onDismiss)
+        if (initial.configured) MusicButton(stringResource(R.string.music_mx_disconnect), {
+            MusicEmby.disconnect(context)
+            onDismiss()
+        })
     }
 }

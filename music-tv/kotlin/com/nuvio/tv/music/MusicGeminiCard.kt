@@ -8,6 +8,7 @@ import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.QrCode2
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.runtime.Composable
@@ -23,11 +24,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import com.nuvio.tv.R
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /** Integrations' Gemini card. Once saved, only that there is a key is shown, never the key. */
 @Composable
-internal fun MusicGeminiCard() {
+internal fun MusicGeminiCard(onLinkWithPhone: () -> Unit) {
     val context = LocalContext.current
     LaunchedEffect(Unit) { MusicGemini.init(context) }
     val state by MusicGemini.state.collectAsState()
@@ -75,6 +77,10 @@ internal fun MusicGeminiCard() {
                     key = ""
                     replacing = false
                 })
+                if (!rememberIsPhoneDevice()) MusicButton(stringResource(R.string.music_link_with_phone), {
+                    replacing = false
+                    onLinkWithPhone()
+                }, icon = Icons.Default.QrCode2)
             }
             if (!state.configured) CardLine(stringResource(R.string.music_gemini_no_key), MusicPalette.textMuted)
         }

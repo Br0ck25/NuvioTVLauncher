@@ -29,9 +29,9 @@
     h1{font-size:26px;line-height:1.15;margin:0 0 8px;letter-spacing:-.02em}
     .lead{color:var(--secondary);font-size:13px;line-height:1.5;margin:0 0 22px}
     label{display:block;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.12em;margin:0 0 6px}
-    input{width:100%;border:1px solid var(--border);background:#0f0c16;color:var(--text);
+    input,select{width:100%;border:1px solid var(--border);background:#0f0c16;color:var(--text);
       border-radius:13px;padding:13px 14px;font-size:16px;outline:none;margin-bottom:14px}
-    input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(167,139,250,.14)}
+    input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(167,139,250,.14)}
     button{appearance:none;border:0;cursor:pointer;font-family:inherit;width:100%;
       background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0b0812;
       font-weight:800;font-size:15px;border-radius:14px;min-height:50px;margin-top:6px}
@@ -84,6 +84,27 @@
         <input id="lb-server" type="url" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="optional">
       </div>
 
+      <div id="emby" class="target hidden">
+        <label for="em-kind">Server type</label>
+        <select id="em-kind"><option value="emby">Emby</option><option value="jellyfin">Jellyfin</option></select>
+        <label for="em-server">Server address</label>
+        <input id="em-server" type="text" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="192.168.1.20:8096">
+        <label for="em-user">Username</label>
+        <input id="em-user" type="text" autocomplete="username" autocapitalize="none" spellcheck="false">
+        <label for="em-pass">Password</label>
+        <input id="em-pass" type="password" autocomplete="current-password">
+      </div>
+
+      <div id="source" class="target hidden">
+        <label for="so-url">Addon URL</label>
+        <input id="so-url" type="text" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="https://">
+      </div>
+
+      <div id="gemini" class="target hidden">
+        <label for="ge-key">Gemini API key</label>
+        <input id="ge-key" type="password" autocomplete="off">
+      </div>
+
       <button id="connect" type="submit">Connect</button>
     </form>
 
@@ -103,7 +124,7 @@
 <script>
 (() => {
   const target = new URLSearchParams(location.search).get('target') || 'webdav';
-  if (target !== 'webdav' && target !== 'lastfm' && target !== 'listenbrainz') {
+  if (!['webdav', 'lastfm', 'listenbrainz', 'emby', 'source', 'gemini'].includes(target)) {
     document.getElementById('form').remove();
     document.getElementById('title').textContent = 'Invalid setup link';
     document.getElementById('lead').textContent = 'Open a new link from your TV.';
@@ -119,17 +140,26 @@
   const notes = {
     webdav: 'The TV tests the folder before saving. Credentials are stored on the TV for streaming.',
     lastfm: 'Sign in with your Last.fm account. The password is sent once to Last.fm and never stored; only the session key stays on the TV.',
-    listenbrainz: 'Your token is on listenbrainz.org under Settings. Leave Server empty unless you run your own.'
+    listenbrainz: 'Your token is on listenbrainz.org under Settings. Leave Server empty unless you run your own.',
+    emby: 'The password is sent once to your server and never stored; only the key it gives back stays on the TV.',
+    source: 'The TV tests the addon before adding it.',
+    gemini: 'You can make a free key at aistudio.google.com. It is stored on the TV.'
   };
   const titles = {
     webdav: 'Link WebDAV',
     lastfm: 'Link Last.fm',
-    listenbrainz: 'Link ListenBrainz'
+    listenbrainz: 'Link ListenBrainz',
+    emby: 'Link Emby or Jellyfin',
+    source: 'Add a Music Source',
+    gemini: 'Add a Gemini Key'
   };
   const leads = {
     webdav: 'Type the collection URL and credentials here instead of the TV remote.',
     lastfm: 'Type your Last.fm username and password here instead of the TV remote.',
-    listenbrainz: 'Paste your user token here instead of typing it with the TV remote.'
+    listenbrainz: 'Paste your user token here instead of typing it with the TV remote.',
+    emby: 'Type your server and login here instead of the TV remote.',
+    source: 'Paste the addon URL here instead of typing it with the TV remote.',
+    gemini: 'Paste your API key here instead of typing it with the TV remote.'
   };
   document.getElementById(target).classList.remove('hidden');
   document.getElementById('title').textContent = titles[target] || 'Link a service';
@@ -154,7 +184,13 @@
       lastfmUsername: document.getElementById('lf-user').value.trim(),
       token: document.getElementById('lb-token').value.trim(),
       server: document.getElementById('lb-server').value.trim(),
-      lastfmPassword: document.getElementById('lf-pass').value
+      lastfmPassword: document.getElementById('lf-pass').value,
+      embyKind: document.getElementById('em-kind').value,
+      embyServer: document.getElementById('em-server').value.trim(),
+      embyUsername: document.getElementById('em-user').value.trim(),
+      embyPassword: document.getElementById('em-pass').value,
+      sourceUrl: document.getElementById('so-url').value.trim(),
+      geminiKey: document.getElementById('ge-key').value.trim()
     };
   }
   form.addEventListener('submit', async (event) => {

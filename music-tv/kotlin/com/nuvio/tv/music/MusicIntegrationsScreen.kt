@@ -285,7 +285,7 @@ internal fun MusicIntegrationsScreen(
                     )
                 }
 
-                MusicGeminiCard()
+                MusicGeminiCard(onLinkWithPhone = { phoneTarget = MusicPhoneTarget.GEMINI })
 
                 MusicServiceCard(
                     icon = Icons.Default.Cloud,
