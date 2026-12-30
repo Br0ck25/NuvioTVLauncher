@@ -349,7 +349,13 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/core/sync
 
+- `AccountNote.kt`: AccountNote
 - `TrackingSourceSync.kt`: TrackingSourceSync
+
+## tv/core/timelimit
+
+- `TimeLimitStore.kt`: TimeLimitStore
+- `TimeLimits.kt`: LockedHours, TimeRules, ExtraTime, TimeState, TimeLimits, lockedUntil(), nextLock()
 
 ## tv/core/tmdb
 
@@ -1284,12 +1290,17 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/profile
 
+- `AdminPinPage.kt`: AdminPinPage()
 - `PrivatePin.kt`: PrivatePin, rememberPrivatePin(), PrivatePinKeys, PrivatePinPad(), PrivatePinDialog(), PrivatePinRow(), PinInputDialog(), NewPinDialog()
 - `ProfileEditorLayout.kt`: profileEditorPanel(), profileEditorGap(), profileEditorPictureSize(), profileAvatarsRoom(), ProfileEditorSides()
 - `ProfileIdleReturn.kt`: ProfileIdle, ProfileIdleStore, ProfileIdleReturn()
 - `ProfileSelectionEditor.kt`: KeyboardVisibilityState, CreateProfileOverlay(), rememberKeyboardVisibilityState(), EditProfileOverlay(), EditorSectionDivider(), OverlayButton()
 - `ProfileSelectionGrid.kt`: ProfileSelectionBackground(), ProfileSelectionMainContent(), ProfileGrid(), parseProfileColor()
 - `ProfileSelectionPin.kt`: isProfileSelectKey(), ProfileUnlockDialog(), ProfilePinOverlay()
+- `TimeLimitHost.kt`: TimeLimitHost()
+- `TimeLimitMenus.kt`: TimeLimitDialog(), TimeLimitMenus(), ExtraTimeMenu(), timeLimitsValue(), lengthLabel(), clockLabel()
+- `TimeLimitViewModel.kt`: TimeLimitViewModel
+- `TimeUpPage.kt`: TimeUpPage()
 
 ## tv/ui/screens/search
 
@@ -1687,6 +1698,11 @@ shared helpers: `docs/HELPERS.md`.
 - `AddonsNewToAccountTest.kt`: AddonsNewToAccountTest
 - `LauncherHomeCatalogSyncTest.kt`: LauncherHomeCatalogSyncTest
 - `TrackingSourceSyncTest.kt`: TrackingSourceSyncTest
+
+## app/src/test/java/com/nuvio/tv/core/timelimit
+
+- `TimeLimitStoreTest.kt`: TimeLimitStoreTest
+- `TimeLimitsTest.kt`: TimeLimitsTest
 
 ## app/src/test/java/com/nuvio/tv/core/tmdb
 
@@ -2212,6 +2228,8 @@ shared helpers: `docs/HELPERS.md`.
 
 - `PrivatePinTest.kt`: PrivatePinTest
 - `ProfileEditorPagesTest.kt`: ProfileEditorPagesTest
+- `TimeLimitHostTest.kt`: TimeLimitHostTest
+- `TimeLimitPagesTest.kt`: TimeLimitPagesTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/search
 

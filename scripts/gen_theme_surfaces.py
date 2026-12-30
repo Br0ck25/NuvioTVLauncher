@@ -45,6 +45,7 @@ ON_PURPOSE = {
     "ui/screens/detail/EpisodeOptionsOverlay.kt": "A full page over the episode's own artwork (docs/THEME.md); its buttons follow the theme.",
     "ui/screens/detail/SharedTrailerOverlay.kt": "A full-screen video.",
     "ui/screens/profile/ProfileSelectionPin.kt": "A full page in the profile's own colours.",
+    "ui/screens/profile/TimeLimitHost.kt": "A full page in the profile's own colours, over the whole app.",
     "ui/screens/settings/SettingsLockGate.kt": "The PIN page, full screen.",
     "youtube/NuTubeRelatedPage.kt": "A full page over the playing video, in the page's own colour.",
     "youtube/ShortsPlayer.kt": "A full-screen video.",

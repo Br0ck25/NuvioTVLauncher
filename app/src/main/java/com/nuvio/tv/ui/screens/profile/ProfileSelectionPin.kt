@@ -594,5 +594,7 @@ private fun adminPinSupport(purpose: AdminPinPurpose): String = stringResource(
         AdminPinPurpose.AddProfile -> R.string.profile_guard_pin_add_support
         AdminPinPurpose.Settings -> R.string.profile_guard_pin_settings_support
         AdminPinPurpose.ChangeLock -> R.string.profile_guard_pin_change_support
+        AdminPinPurpose.TimeLimits -> R.string.time_limits_pin_support
+        AdminPinPurpose.AddTime -> R.string.time_limits_up_pin_support
     }
 )

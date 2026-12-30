@@ -1,15 +1,9 @@
 package com.nuvio.tv.livetv.sync
 
 import com.nuvio.tv.BuildConfig
-import com.nuvio.tv.core.auth.AuthManager
-import com.nuvio.tv.core.sync.SyncClientIdentity
-import com.nuvio.tv.core.sync.putSyncOriginClientId
-import com.nuvio.tv.data.remote.supabase.SupabaseProfileSettingsBlob
-import io.github.jan.supabase.postgrest.Postgrest
-import io.github.jan.supabase.postgrest.rpc
+import com.nuvio.tv.core.sync.AccountNote
 import javax.inject.Inject
 import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonPrimitive
@@ -30,54 +24,18 @@ interface AccountKey {
 }
 
 /**
- * Keeps the key in the person's own Nuvio account, beside their profile settings and under a name of our own
- * ([PLATFORM]): Nuvio's apps replace the settings saved as "tv" and never look at these. Our server never sees it.
+ * Keeps the key in the person's own Nuvio account ([AccountNote]). Our server never sees it.
  */
-class NuvioAccountKey @Inject constructor(
-    private val auth: AuthManager,
-    private val postgrest: Postgrest,
-    private val identity: SyncClientIdentity
-) : AccountKey {
-    override suspend fun read(owner: String): SetupKey? = KeyPlaces.read(saved(owner), KeyPlaces.name(owner, SERVER))
+class NuvioAccountKey @Inject constructor(private val note: AccountNote) : AccountKey {
+    override suspend fun read(owner: String): SetupKey? = KeyPlaces.read(note.read(owner, PLATFORM), KeyPlaces.name(owner, SERVER))
 
-    override suspend fun older(owner: String): SetupKey? = KeyPlaces.read(saved(owner), owner)
+    override suspend fun older(owner: String): SetupKey? = KeyPlaces.read(note.read(owner, PLATFORM), owner)
 
-    override suspend fun write(owner: String, key: SetupKey?) {
-        val next = KeyPlaces.write(saved(owner), owner, SERVER, key)
-        ask(owner) {
-            postgrest.rpc("sync_push_profile_settings_blob", buildJsonObject {
-                put("p_profile_id", PROFILE)
-                put("p_settings_json", next)
-                put("p_platform", PLATFORM)
-                putSyncOriginClientId(identity)
-            })
-        }
-    }
-
-    private suspend fun saved(owner: String): JsonObject = ask(owner) {
-        postgrest.rpc("sync_pull_profile_settings_blob", buildJsonObject {
-            put("p_profile_id", PROFILE)
-            put("p_platform", JsonPrimitive(PLATFORM))
-        })
-    }.decodeList<SupabaseProfileSettingsBlob>().firstOrNull()?.settingsJson ?: JsonObject(emptyMap())
-
-    /** One request as [owner], with the login renewed once when it ran out. */
-    private suspend fun <T> ask(owner: String, request: suspend () -> T): T {
-        fun check() = check(auth.currentUserId == owner) { "Someone else signed in" }
-        check()
-        val answer = try {
-            request()
-        } catch (e: Exception) {
-            if (!auth.refreshSessionIfJwtExpired(e)) throw e
-            request()
-        }
-        check()
-        return answer
-    }
+    override suspend fun write(owner: String, key: SetupKey?) =
+        note.write(owner, PLATFORM, KeyPlaces.write(note.read(owner, PLATFORM), owner, SERVER, key))
 
     private companion object {
         const val PLATFORM = "nuvio_launcher_setup_sync"
-        const val PROFILE = 1
         val SERVER = BuildConfig.SETUP_SYNC_URL.toHttpUrlOrNull()?.host.orEmpty()
     }
 }
