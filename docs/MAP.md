@@ -2518,7 +2518,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicCollectionPage.kt`: MusicPageArt, Show(), MusicPageBackdrop(), MusicCollectionHeader(), MusicCollectionCover(), musicSongRow(), MusicPlayButtons(), MusicShuffleButton(), MusicDownloadAllButton(), PlayingSong, +6
 - `MusicControls.kt`: MusicNuvioSize(), rememberMusicCoverSize(), rememberMusicVideoWidth(), MusicButton(), MusicRoundButton(), MusicBackButton(), NowPlayingChip(), MusicPlayerButton(), MusicSubTab(), musicHighlight(), +10
 - `MusicEmby.kt`: EmbyMusicConfig, EmbyAlbum, MusicEmbyStore
-- `MusicEmbyScreen.kt`: MusicEmbyScreen()
+- `MusicEmbyScreen.kt`: MusicEmbyScreen(), EmbySetupForm()
 - `MusicFilePicker.kt`: rememberMusicFilePicker()
 - `MusicFirstRun.kt`: MusicFirstRun, MusicWelcome()
 - `MusicGemini.kt`: MusicGeminiState, MusicGeminiStore
@@ -2616,6 +2616,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicMenusTest.kt`: MusicMenusTest, MusicMenusGermanTest
 - `MusicNowPlayingWideTest.kt`: MusicNowPlayingWideTest
 - `MusicPagesTest.kt`: MusicPagesTest
+- `MusicPhoneSetupTest.kt`: MusicPhoneSetupTest
 - `MusicRadioHeartTest.kt`: MusicRadioHeartTest
 - `MusicRemoteTest.kt`: MusicRemoteTest
 - `MusicSavingTest.kt`: MusicSavingTest
@@ -2627,6 +2628,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicSpotifyPageTest.kt`: MusicSpotifyPageTest
 - `MusicSpotifySameSongTest.kt`: MusicSpotifySameSongTest
 - `MusicStreamRefreshTest.kt`: MusicStreamRefreshTest
+- `MusicTypingTest.kt`: MusicTypingTest
 - `MusicUprightTest.kt`: MusicUprightTest, MusicUprightSmallTest, MusicUprightTabletTest
 - `MusicVideoSessionTest.kt`: MusicVideoSessionTest
 - `SpotifyLibraryTest.kt`: SpotifyLibraryTest

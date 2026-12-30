@@ -73,7 +73,7 @@ internal fun MusicPhoneLinkPanel(
 
     NuvioDialog(
         onDismiss = onClose,
-        title = stringResource(R.string.music_phone_link_target, target.label),
+        title = stringResource(R.string.music_phone_link_target, stringResource(target.label)),
         subtitle = stringResource(R.string.music_phone_scan_help),
         suppressFirstKeyUp = false
     ) {

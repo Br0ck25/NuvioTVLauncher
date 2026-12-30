@@ -75,6 +75,13 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.key.KeyEvent
+import androidx.compose.ui.input.key.isCtrlPressed
+import androidx.compose.ui.input.key.isMetaPressed
+import androidx.compose.ui.input.key.utf16CodePoint
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -788,7 +795,8 @@ internal fun MusicPlayingIndicator(playing: Boolean, modifier: Modifier = Modifi
 
 /**
  * A TV text field that does not open the keyboard just because it received focus. The remote
- * lands on the field first, and Center starts editing; on a phone a tap does.
+ * lands on the field first, and Center starts editing; on a phone a tap does. Letters from a
+ * keyboard or a phone's remote app start it too.
  */
 @Composable
 internal fun MusicTextField(
@@ -807,6 +815,10 @@ internal fun MusicTextField(
     val focusManager = LocalFocusManager.current
     var focused by remember { mutableStateOf(false) }
     var editing by remember { mutableStateOf(false) }
+    // The box itself takes letters only once it is drawn as being edited: those before that are added here.
+    val takesKeys = editing
+    var written by remember { mutableStateOf(TextFieldValue(value, TextRange(value.length))) }
+    val shown = if (written.text == value) written else TextFieldValue(value, TextRange(value.length))
     val phone = rememberIsPhoneDevice()
     LaunchedEffect(editing) { if (editing && phone) keyboard?.show() }
 
@@ -830,8 +842,11 @@ internal fun MusicTextField(
                 .padding(horizontal = if (glass) 16.dp else 12.dp, vertical = 11.dp)
         ) {
             BasicTextField(
-                value = value,
-                onValueChange = onValueChange,
+                value = shown,
+                onValueChange = {
+                    written = it
+                    if (it.text != value) onValueChange(it.text)
+                },
                 singleLine = true,
                 readOnly = !editing,
                 textStyle = TextStyle(
@@ -845,7 +860,7 @@ internal fun MusicTextField(
                 } else {
                     VisualTransformation.None
                 },
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                keyboardOptions = KeyboardOptions(keyboardType = if (password) KeyboardType.Password else KeyboardType.Text, imeAction = ImeAction.Done),
                 keyboardActions = KeyboardActions(onDone = {
                     keyboard?.hide()
                     editing = false
@@ -867,6 +882,7 @@ internal fun MusicTextField(
                         }
                         when {
                             !editing && (event.key == Key.DirectionCenter || event.key == Key.Enter) -> {
+                                written = shown
                                 editing = true
                                 keyboard?.show()
                                 true
@@ -899,6 +915,13 @@ internal fun MusicTextField(
                                 keyboard?.hide()
                                 true
                             }
+                            !takesKeys && event.isLetter() -> {
+                                val words = (if (editing) written else shown).text + String(Character.toChars(event.utf16CodePoint))
+                                written = TextFieldValue(words, TextRange(words.length))
+                                editing = true
+                                onValueChange(words)
+                                true
+                            }
                             else -> false
                         }
                     }
@@ -917,3 +940,6 @@ internal fun MusicTextField(
         }
     }
 }
+
+/** A key that writes something, not a button of the remote or a shortcut. */
+private fun KeyEvent.isLetter() = utf16CodePoint != 0 && !Character.isISOControl(utf16CodePoint) && !isCtrlPressed && !isMetaPressed
