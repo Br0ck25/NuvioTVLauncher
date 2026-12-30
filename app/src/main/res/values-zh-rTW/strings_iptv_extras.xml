@@ -463,7 +463,7 @@
     <string name="iptv_sports_follow_more">" 還有 %1$d 個"</string>
     <string name="iptv_sports_arrange_my_sports">整理我的體育</string>
     <string name="iptv_sports_arrange_my_sports_hint">你的球隊和聯賽行在“我的體育”中的順序</string>
-    <string name="iptv_sports_your_region">你的地區</string>
+    <string name="iptv_sports_your_region">聯賽地區</string>
     <string name="iptv_sports_your_region_hint">“全部賽事”顯示你所在地區的聯賽，以及你關注的所有內容</string>
     <string name="iptv_sports_region_name_this_tv">%1$s（此裝置）</string>
     <string name="iptv_sports_hide_scores_hint">適用於回看或稍後觀看時。比賽會顯示對陣雙方和時間，但不顯示比分</string>
@@ -1455,4 +1455,6 @@
     <string name="iptv_sports_hint_autoplay">直播比賽  ·  OK：全螢幕觀看  ·  長按 OK：比賽資訊</string>
     <string name="iptv_sports_hint_autoplay_rows">直播比賽  ·  OK：全螢幕觀看  ·  長按 OK：比賽資訊  ·  OK：比賽資訊 · 按住 OK：觀看 · ◀ ▶ 瀏覽行</string>
     <string name="iptv_sports_hub_live_autoplay">OK：全螢幕觀看  ·  長按 OK：比賽資訊</string>
+    <string name="iptv_sports_spread">讓分</string>
+    <string name="iptv_sports_spread_hint">在比賽上顯示熱門球隊和讓分盤口，例如 KC -3.5。比賽進行中和結束後，✓ 表示熱門球隊贏盤，✗ 表示沒有。盤口來自 ESPN，部分聯賽和幾天之後的比賽沒有資料</string>
 </resources>

@@ -438,16 +438,12 @@ internal fun SharingSettingsContent(
     when (val d = dialog) {
         null -> Unit
         is SyncDialog.Confirm -> ConfirmDeleteDialog(title = d.title, message = d.message, onDismiss = close, onConfirm = { d.action(); close() }, confirmLabel = d.label)
-        is SyncDialog.LoginPin -> com.nuvio.tv.ui.screens.profile.PinInputDialog(
-            title = if (pinWrong) context.getString(R.string.iptv_settings_wrong_pin_try_again) else context.getString(R.string.iptv_settings_enter_pin_for_logins),
-            hint = context.getString(R.string.iptv_od_pin), confirmLabel = context.getString(R.string.iptv_settings_next), length = liveSettings.parentalPin.length, wrong = pinWrong,
-            onDismiss = close,
-            onConfirm = {
-                if (com.nuvio.tv.livetv.parental.ParentalControls.unlockLogins(it, liveSettings)) { pinWrong = false; close(); d.then() }
-                else pinWrong = true
-            }
-        )
-        is SyncDialog.ParentalPin -> ParentalPinDialog(liveSettings, context.getString(R.string.iptv_settings_next), close) { close(); d.then() }
+        is SyncDialog.LoginPin -> ParentalPinDialog(R.string.iptv_settings_enter_pin_for_logins, R.string.iptv_settings_next, liveSettings, pinWrong, close) {
+            if (com.nuvio.tv.livetv.parental.ParentalControls.unlockLogins(it, liveSettings)) { pinWrong = false; close(); d.then() } else pinWrong = true
+        }
+        is SyncDialog.ParentalPin -> ParentalPinDialog(R.string.iptv_settings_enter_your_current_pin, R.string.iptv_settings_next, liveSettings, pinWrong, close) {
+            if (com.nuvio.tv.livetv.parental.ParentalControls.checkPin(it, liveSettings)) { pinWrong = false; close(); d.then() } else pinWrong = true
+        }
         SyncDialog.BackupPhone -> BackupPhoneDialog(viewModel = live, onBackup = { b -> dialog = SyncDialog.RestoreBackup(b) }, onDismiss = close)
         SyncDialog.BackupsOnTv -> BackupsOnTvDialog(viewModel = live, onPick = { b -> dialog = SyncDialog.RestoreBackup(b) }, onDismiss = close)
         is SyncDialog.RestoreBackup -> {

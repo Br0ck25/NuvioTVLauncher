@@ -159,7 +159,6 @@
     <string name="music_p2_this_page_didn_t_list">На этой странице нет треков.</string>
     <string name="music_p2_tracks_you_play_will_appear">Здесь появятся воспроизводимые вами треки.</string>
     <string name="music_p2_transfer_to_a_computer">Перенос на компьютер</string>
-    <string name="music_p2_up_next">Далее</string>
     <string name="music_p2_upload">Загрузить</string>
     <string name="music_p2_upload_local_music">Загрузить локальную музыку</string>
     <string name="music_p2_uploads_local_tracks_to_a">Загружает локальные треки в папку «Nuvio Music» вашего собственного Drive.</string>

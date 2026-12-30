@@ -665,7 +665,6 @@
     <string name="layout_modern_sidebar">Moderna stranska vrstica</string>
     <string name="layout_modern_sidebar_sub">Omogoči lebdečo navigacijo v stranski vrstici.</string>
     <string name="layout_modern_sidebar_blur">Zameglitev moderne stranske vrstice</string>
-    <string name="layout_modern_sidebar_blur_sub">Vklopi/izklopi učinek zameglitve za moderne površine stranske vrstice.</string>
     <string name="layout_fullscreen_hero_backdrop">Celozaslonsko glavno ozadje</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Razširi glavno ozadje, da zapolni celoten zaslon.</string>
 	<string name="layout_classic_focus_gradient">Preliv označenega elementa</string>
@@ -2830,7 +2829,6 @@
     <string name="library_status_on_hold">"Zadržano"</string>
     <string name="library_status_completed">"Končano"</string>
     <string name="library_status_dropped">"Opuščeno"</string>
-    <string name="library_empty_title">"Ni elementov za prikaz"</string>
     <string name="library_empty_local_hint">"Spremenite filtre ali začnite shranjevati priljubljene, da se prikažejo tukaj"</string>
     <string name="library_empty_trakt_hint">"Spremenite filtre ali z gumbom + v podrobnostih dodajte elemente na seznam za ogled ali sezname"</string>
     <string name="library_empty_simkl_hint">"Spremenite filtre ali z gumbom + v podrobnostih dodajte elemente v stanje Simkl"</string>
@@ -3342,4 +3340,8 @@
     <string name="subtitle_on">Vklopljeno</string>
     <string name="livetv_guide_filter_unknown_help">V filtrih kanalov vklopite »Vključi neznane jezike«, da se prikažejo prenosi brez oznake jezika.</string>
     <string name="settings_integrations_subtitle">Vaši računi za sledenje in storitve, s katerimi deluje Nuvio</string>
+    <string name="playback_recognize_openings">Prepoznaj uvodne špice po zvoku</string>
+    <string name="playback_recognize_openings_sub">Najde uvodno špico po glasbi v datoteki, ki jo predvajate, s primerjavo epizod sezone med seboj in z odprto zbirko nuvio-openings na GitHubu. Zvok nikoli ne zapusti te naprave.</string>
+    <string name="playback_share_openings">Deli najdene špice</string>
+    <string name="playback_share_openings_sub">V to javno zbirko pošlje čase in odtis špice skupaj z epizodo ter velikostjo, dolžino in zgoščenim imenom datoteke. Ničesar o vas ali vaših dodatkih.</string>
 </resources>

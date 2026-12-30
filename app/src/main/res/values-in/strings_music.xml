@@ -32,7 +32,6 @@
     <string name="music_p2_shuffle">"Acak"</string>
     <string name="music_p2_stop">"Berhenti"</string>
     <string name="music_p2_this_device">"Perangkat ini"</string>
-    <string name="music_p2_up_next">"Berikutnya"</string>
     <string name="music_p2_waiting_for_approval">"Menunggu persetujuan…"</string>
     <string name="music_p2_downloading_pct">"Mengunduh · %1$d%%"</string>
     <string name="music_p2_connected_as">"Terhubung sebagai %1$s"</string>

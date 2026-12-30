@@ -339,7 +339,6 @@
     <string name="layout_modern_sidebar">मॉडर्न साइडबार</string>
     <string name="layout_modern_sidebar_sub">फ्लोटिंग साइडबार नेविगेशन सक्षम करें।</string>
     <string name="layout_modern_sidebar_blur">मॉडर्न साइडबार ब्लर</string>
-    <string name="layout_modern_sidebar_blur_sub">मॉडर्न साइडबार सतहों के लिए ब्लर प्रभाव टॉगल करें।</string>
     <string name="layout_show_hero">हीरो सेक्शन दिखाएँ</string>
     <string name="layout_show_hero_sub">होम के शीर्ष पर हीरो कैरोसेल दिखाएँ।</string>
     <string name="layout_show_discover">सर्च में डिस्कवर दिखाएँ</string>
@@ -2251,7 +2250,6 @@
     <string name="library_status_completed">"पूरे हुए"</string>
     <string name="library_status_dropped">"छोड़े हुए"</string>
     <string name="library_syncing_library">"लाइब्रेरी सिंक हो रही है\u2026"</string>
-    <string name="library_empty_title">"दिखाने के लिए कोई आइटम नहीं"</string>
     <string name="library_empty_local_hint">"फ़िल्टर बदलें या यहाँ देखने के लिए पसंदीदा सेव करना शुरू करें"</string>
     <string name="library_empty_trakt_hint">"फ़िल्टर बदलें या वॉचलिस्ट अथवा सूचियों में आइटम जोड़ने के लिए विवरण में + इस्तेमाल करें"</string>
     <string name="library_empty_simkl_hint">"फ़िल्टर बदलें या किसी Simkl स्थिति में आइटम जोड़ने के लिए विवरण में + इस्तेमाल करें"</string>
@@ -3229,4 +3227,8 @@
     <string name="subtitle_on">चालू</string>
     <string name="livetv_guide_filter_unknown_help">भाषा लेबल रहित फ़ीड दिखाने के लिए चैनल फ़िल्टर में \'अज्ञात भाषाएँ शामिल करें\' चालू करें।</string>
     <string name="settings_integrations_subtitle">आपके ट्रैकिंग खाते और वे सेवाएँ जिनके साथ Nuvio काम करता है</string>
+    <string name="playback_recognize_openings">आवाज़ से ओपनिंग पहचानें</string>
+    <string name="playback_recognize_openings_sub">आप जो फ़ाइल चलाते हैं उसमें संगीत से ओपनिंग ढूँढता है, सीज़न के एपिसोड की आपस में और GitHub के खुले डेटाबेस nuvio-openings से तुलना करके। आवाज़ इस डिवाइस से बाहर कभी नहीं जाती।</string>
+    <string name="playback_share_openings">मिली ओपनिंग शेयर करें</string>
+    <string name="playback_share_openings_sub">समय और ओपनिंग का फ़िंगरप्रिंट उस सार्वजनिक डेटाबेस को भेजता है, साथ में एपिसोड और फ़ाइल का आकार, अवधि और हैश किया हुआ नाम। आपके या आपके ऐड-ऑन के बारे में कुछ नहीं।</string>
 </resources>

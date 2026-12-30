@@ -894,7 +894,6 @@
     <string name="layout_modern_sidebar">মডার্ন সাইডবার</string>
     <string name="layout_modern_sidebar_sub">ফ্লোটিং সাইডবার নেভিগেশন চালু করুন।</string>
     <string name="layout_modern_sidebar_blur">মডার্ন সাইডবার ব্লার</string>
-    <string name="layout_modern_sidebar_blur_sub">মডার্ন সাইডবার সারফেসের জন্য ব্লার ইফেক্ট টগল করুন।</string>
     <string name="layout_fullscreen_hero_backdrop">ফুলস্ক্রিন হিরো ব্যাকড্রপ</string>
     <string name="layout_fullscreen_hero_backdrop_sub">পুরো স্ক্রিন জুড়ে হিরো ব্যাকড্রপ প্রসারিত করুন।</string>
     <string name="layout_classic_focus_gradient">ফোকাসড আইটেম গ্রেডিয়েন্ট</string>
@@ -3052,7 +3051,6 @@
         <item quantity="one">"%dটি পর্ব"</item>
         <item quantity="other">"%dটি পর্ব"</item>
     </plurals>
-    <string name="library_empty_title">"দেখানোর মতো কোনো আইটেম নেই"</string>
     <string name="library_empty_local_hint">"এখানে দেখতে ফিল্টার বদলান বা প্রিয়গুলো সেভ করা শুরু করুন"</string>
     <string name="library_empty_trakt_hint">"ফিল্টার বদলান বা বিস্তারিত পেজে + দিয়ে ওয়াচলিস্ট বা তালিকায় আইটেম যোগ করুন"</string>
     <string name="library_empty_simkl_hint">"ফিল্টার বদলান বা বিস্তারিত পেজে + দিয়ে কোনো Simkl স্ট্যাটাসে আইটেম যোগ করুন"</string>
@@ -3189,4 +3187,8 @@
     <string name="subtitle_on">চালু</string>
     <string name="livetv_guide_filter_unknown_help">ভাষার লেবেল ছাড়া ফিড দেখতে চ্যানেল ফিল্টারে \'অজানা ভাষা অন্তর্ভুক্ত করুন\' চালু করুন।</string>
     <string name="settings_integrations_subtitle">আপনার ট্র্যাকিং অ্যাকাউন্ট এবং যেসব পরিষেবার সাথে Nuvio কাজ করে</string>
+    <string name="playback_recognize_openings">শব্দ শুনে ওপেনিং চেনা</string>
+    <string name="playback_recognize_openings_sub">আপনি যে ফাইল চালাচ্ছেন তাতে সুর শুনে ওপেনিং খুঁজে বের করে, সিজনের পর্বগুলো একে অপরের সঙ্গে এবং GitHub-এর উন্মুক্ত ডেটাবেস nuvio-openings-এর সঙ্গে মিলিয়ে। শব্দ কখনও এই ডিভাইসের বাইরে যায় না।</string>
+    <string name="playback_share_openings">পাওয়া ওপেনিং শেয়ার করুন</string>
+    <string name="playback_share_openings_sub">সময় ও ওপেনিংয়ের ফিঙ্গারপ্রিন্ট সেই পাবলিক ডেটাবেসে পাঠায়, সঙ্গে পর্ব এবং ফাইলের আকার, দৈর্ঘ্য ও হ্যাশ করা নাম। আপনার বা আপনার অ্যাড-অনের কিছুই নয়।</string>
 </resources>

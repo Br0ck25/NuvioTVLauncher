@@ -28,7 +28,6 @@
     <string name="music_p2_shuffle">"Bland"</string>
     <string name="music_p2_stop">"Stopp"</string>
     <string name="music_p2_this_device">"Denne enheten"</string>
-    <string name="music_p2_up_next">"Neste"</string>
     <string name="music_p2_waiting_for_approval">"Venter på godkjenning…"</string>
     <string name="music_p2_downloading_pct">"Laster ned · %1$d%%"</string>
     <string name="music_p2_connected_as">"Tilkoblet som %1$s"</string>

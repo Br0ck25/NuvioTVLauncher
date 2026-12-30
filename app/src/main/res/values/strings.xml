@@ -471,6 +471,7 @@
     <string name="licenses_attributions_torbox_body">Nuvio connects to TorBox for account authentication, cloud library access, cache checks, and cloud playback features. Nuvio is not affiliated with or endorsed by TorBox.</string>
     <string name="licenses_attributions_mdblist_title">MDBList</string>
     <string name="licenses_attributions_mdblist_body">Nuvio uses MDBList for ratings, watched history and playback tracking. Nuvio is not affiliated with or endorsed by MDBList.</string>
+    <string name="licenses_attributions_openings_body">Openings are recognized by their sound with Olaf by Joren Six (AGPL-3.0) and the open database nuvio-openings by david325345. Nuvio is not affiliated with either.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio uses the IntroDB API for community-provided intro, recap, credits, and preview timestamps used by skip controls. Nuvio is not affiliated with or endorsed by IntroDB.</string>
     <string name="licenses_attributions_imdb_title">IMDb Non-Commercial Datasets</string>
@@ -758,6 +759,10 @@
     <string name="playback_osd_clock">OSD Clock</string>
     <string name="playback_skip_intro">Skip Intro</string>
     <string name="playback_skip_intro_sub">Use introdb.app to detect intros and recaps.</string>
+    <string name="playback_recognize_openings">Recognize Openings by Sound</string>
+    <string name="playback_recognize_openings_sub">Find the opening by its music in the file you play, by comparing a season\'s episodes with each other and with the open database nuvio-openings on GitHub. The sound never leaves this device.</string>
+    <string name="playback_share_openings">Share Found Openings</string>
+    <string name="playback_share_openings_sub">Send the times and the opening\'s fingerprint to that public database, with the episode and the file\'s size, length and hashed name. Nothing about you or your add-ons.</string>
     <string name="playback_parental_guide">Content Warnings</string>
     <string name="playback_parental_guide_sub">Show parental guidance overlay when playback starts.</string>
     <string name="playback_auto_skip_segments">Automatic Skipping</string>
@@ -1090,7 +1095,6 @@
     <string name="layout_modern_sidebar">Modern Sidebar</string>
     <string name="layout_modern_sidebar_sub">Enable floating sidebar navigation.</string>
     <string name="layout_modern_sidebar_blur">Modern Sidebar Blur</string>
-    <string name="layout_modern_sidebar_blur_sub">Toggle blur effect for modern sidebar surfaces.</string>
     <string name="layout_fullscreen_hero_backdrop">Fullscreen Hero Backdrop</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Expand the hero backdrop to fill the entire screen.</string>
     <string name="layout_classic_focus_gradient">Focused Item Gradient</string>
@@ -2111,7 +2115,6 @@
     <string name="library_status_dropped">Dropped</string>
     <string name="library_syncing_library">Syncing library\u2026</string>
     <string name="library_type_all">All</string>
-    <string name="library_empty_title">No items to display</string>
     <string name="library_empty_local_hint">Change your filters or start saving your favorites to see them here</string>
     <string name="library_empty_trakt_hint">Change your filters or use + in details to add items to watchlist or lists</string>
     <string name="library_empty_simkl_hint">Change your filters or use + in details to add items to a Simkl status</string>

@@ -900,7 +900,6 @@
     <string name="layout_modern_sidebar">現代側邊欄</string>
     <string name="layout_modern_sidebar_sub">啟用浮動式側邊欄導航。</string>
     <string name="layout_modern_sidebar_blur">現代側邊欄模糊</string>
-    <string name="layout_modern_sidebar_blur_sub">切換現代側邊欄表面的模糊效果。</string>
     <string name="layout_fullscreen_hero_backdrop">全螢幕焦點區塊背景</string>
     <string name="layout_fullscreen_hero_backdrop_sub">將焦點區塊背景延伸到整個螢幕。</string>
     <string name="layout_classic_focus_gradient">焦點項目漸層</string>
@@ -3228,7 +3227,6 @@
     <string name="library_sort_released_desc">"發行時間 ↓"</string>
     <string name="library_sort_released_asc">"發行時間 ↑"</string>
     <string name="library_error_sort_failed">"無法載入排序方式。依供應來源順序顯示。"</string>
-    <string name="library_empty_title">"沒有可顯示的項目"</string>
     <string name="library_empty_local_hint">"變更篩選條件，或開始收藏，內容就會顯示在這裡"</string>
     <string name="library_empty_trakt_hint">"變更篩選條件，或在詳情頁用 + 將項目加入觀看清單或其他清單"</string>
     <string name="library_empty_simkl_hint">"變更篩選條件，或在詳情頁用 + 將項目加入某個 Simkl 狀態"</string>
@@ -3398,4 +3396,8 @@
     <string name="subtitle_on">開</string>
     <string name="livetv_guide_filter_unknown_help">在頻道篩選中開啟「包含未知語言」，即可顯示沒有語言標記的訊號源。</string>
     <string name="settings_integrations_subtitle">您的追蹤帳戶，以及與 Nuvio 搭配使用的服務</string>
+    <string name="playback_recognize_openings">以聲音辨識片頭</string>
+    <string name="playback_recognize_openings_sub">在您播放的檔案中依音樂找出片頭：將同一季的各集互相比較，並與 GitHub 上的開放資料庫 nuvio-openings 比較。聲音絕不會離開此裝置。</string>
+    <string name="playback_share_openings">分享找到的片頭</string>
+    <string name="playback_share_openings_sub">將時間和片頭的指紋傳送到該公開資料庫，並附上集數以及檔案的大小、長度和雜湊後的名稱。不包含任何關於您或您的附加元件的資訊。</string>
 </resources>

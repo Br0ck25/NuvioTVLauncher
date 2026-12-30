@@ -6,6 +6,44 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Settings: Modern Sidebar Blur now lets you pick Dark Glass, Light Glass or None. Dark Glass is what you had.
+- Trailers: open a title while its trailer plays on Home or in a folder, and the trailer grows to fill the title page without stopping.
+- Settings: Background Mode, for Home and for title pages, colors the page from the artwork: Cinematic (soft and blurred) or Dominant Color. Normal stays the default. Home's big picture also stays up until the next one has loaded.
+- Classic layout: the color glow behind the highlighted poster follows you sooner, and waits only while you scroll fast.
+- Title pages: a trailer's card shows its description when the add-on sends one.
+- Player: Dolby Vision MKV files no longer get stuck when you resume or seek on devices with Dolby's own decoder.
+- Watch Party has a chat on the TV: messages pop up in a corner and fade, or stay in a small box. In the party's panel, Messages on This TV sets that, the corner, the text size and the background, or turns it off.
+- Watch Party: reactions such as 😂 and 🔥 float up the side of the picture on every TV with Nuvio Launcher.
+- Watch Party: anyone on your Wi-Fi can scan the code in the TV's party panel and chat from their phone's browser, with just a name. No app or account needed.
+- Watch Party: with No Spoilers, on by default, messages wait until you reach that moment in the movie. Quiet Mode keeps them off the TV.
+- The phone's remote has a Watch Party tab while a movie or show plays on the TV: start or join a party there, then chat, react, go back 10 seconds, pause, or ask for a break.
+- Watch Party chat is in all of the app's languages. Where the BRB button's word is too long for a small phone, it shows just its cup so the reactions keep their room.
+- Library on a TV: the list's name at the top left is smaller, the same size as the app's other headings.
+- Library on a TV: the list's name lights up when the page opens with the highlight on it.
+- Settings: clearer names for Live TV and Sports options, such as Starting Page, Starting Group, Channel List Over the Picture and Leagues From. Info Panel Artwork can now be switched in Settings too.
+- Skip Intro can recognize a show's opening by its sound, so the button fits the exact file you play. Turn on Recognize Openings by Sound in the Skip Segments settings. Sharing what it finds is a separate switch, also off.
+- Sports can show the point spread on game cards and game pages, like KC -3.5, and who is covering it. It is off until you turn on Point Spread in the Sports settings.
+- Sports: three more looks under Match Card Design, with the score on the card: Fade, Stacked and Tiles. Gradient stays the default.
+- Live TV: Reorder Channels and Reorder Groups, in the menu you get by holding OK, move several at once: hold OK to tick them, OK to pick them up, Up and Down to carry them, Back to save.
+- Player: VC-1 video (an older format) plays on the Xiaomi TV Box S (2nd Gen).
+- Trailers: trailers from your add-ons also play inside collection folders, and pressing buttons while a trailer plays stutters less.
+- nuTube and Music on a TV: in the search box, Back closes the keyboard and it stays closed, so you can press Down to your recent searches. Next with nothing typed takes you there too.
+- Trakt: when Trakt is busy, Nuvio waits as long as it asks before checking again.
+- Subtitles: a sync made by listening to the sound is remembered when the stream's link changes, and subtitles that are up to 7 minutes off can be fixed.
+- Player: DTS-HD and DTS:X sound in MKV files is recognized more reliably, also when the first bit of sound is empty or cut.
+- Player: with Frame Rate Matching on, interlaced movies and shows (1080i) now run at 50 or 60 Hz, so the TV no longer drops every second picture.
+- Sports: games are now found on channels and in guides written in Hebrew, Arabic, Russian, Greek, Chinese, Japanese, Korean and other alphabets.
+- Home, TV Guide and Sports scroll more smoothly: previews, tables and pictures further ahead wait until you stop, and the graphics chip is woken the moment you press a button.
+- Title pages and folders open more smoothly: the page before stays until the new one is there, without a dark flash or a jump in the shading.
+- Parental controls: restoring a backup and turning off the adult lock ask for the PIN first, and the PIN is hidden while you type it.
+- Google Drive backup: a copy of this device's setup is always saved before the first restore, and the restore stops if that copy can't be saved. Automatic backups are kept inside the app, the newest three.
+- The pages your phone opens from a QR code (add-ons, plugins, posters, badges, subtitle fonts, themes) now have a code in their address, so only someone who can see the TV can open them.
+- Home: holding OK on the Now Playing card to stop music or a radio station no longer opens Sports when a score takes its place.
+- Letting go of OK after a hold no longer presses something by accident: stopping the music on the Music page, removing a keyword in Filter & Sort, holding a game, Liked Songs, or a show in Recordings or Downloads, and recording from the Calendar's channel list.
+- Radio: the player on a TV, a tablet or a phone on its side has a card for the song on air, with Like and Playlist, and one for the station, with Favorite and Collections, so you can see what each button is for. The Info button that did nothing is gone.
+- Radio: the player no longer shows stray symbols after a song's name, or "(MP3)" after a station's.
+- Radio: ads that say they are one can't be liked or added to a playlist, and are not sent to Last.fm.
+- Search looks tidier: the filters and the search settings are now one menu at the end of the search box, and recent searches are plain lines under it, with an X to remove the highlighted one.
 - Phones: a video or channel in Nuvio's small window plays on in Android's small window when you leave Nuvio, as one in the player does, and is back in its corner when you return. Settings > nuTube > Picture-in-Picture turns it off.
 - Library and Watch Progress sources (Trakt, Simkl, MDBList, WeTrakr) no longer switch back to Nuvio by themselves. A device where the service isn't connected no longer changes your other devices, and a source that did fall back returns as soon as its service is connected.
 - Settings > Downloads: Show Download Buttons takes the download buttons off the title pages and menus (by HeliumMarcos).
@@ -44,16 +82,6 @@ Everything since 1.3.0-beta.3.
 - Phones: in Settings, a section's name lines up with its options, and each page in the menu settings is one panel with its own arrows.
 - Phones: Music's integrations no longer offer to link with a phone, and their buttons all start at the left.
 - Signing in to Spotify: the page says that Google sign-in doesn't work there, and to use your Spotify email.
-- Sports: games are now found on channels and in guides written in Hebrew, Arabic, Russian, Greek, Chinese, Japanese, Korean and other alphabets.
-- Home, TV Guide and Sports scroll more smoothly: previews, tables and pictures further ahead wait until you stop, and the graphics chip is woken the moment you press a button.
-- Title pages and folders open more smoothly: the page before stays until the new one is there, without a dark flash or a jump in the shading.
-- Parental controls: restoring a backup and turning off the adult lock ask for the PIN first, and the PIN is hidden while you type it.
-- Google Drive backup: a copy of this device's setup is always saved before the first restore, and the restore stops if that copy can't be saved. Automatic backups are kept inside the app, the newest three.
-- The pages your phone opens from a QR code (add-ons, plugins, posters, badges, subtitle fonts, themes) now have a code in their address, so only someone who can see the TV can open them.
-- Home: holding OK on the Now Playing card to stop music or a radio station no longer opens Sports when a score takes its place.
-- Radio: the player on a TV, a tablet or a phone on its side has a card for the song on air, with Like and Playlist, and one for the station, with Favorite and Collections, so you can see what each button is for. The Info button that did nothing is gone.
-- Radio: the player no longer shows stray symbols after a song's name, or "(MP3)" after a station's.
-- Radio: ads that say they are one can't be liked or added to a playlist, and are not sent to Last.fm.
 - Add From Your Phone: the page your phone opens now has the TV's options too: Backup Servers, Sports Hub Only, Load Built-In Guide and User Agent.
 - Add From Your Phone: playlists, logins, portals and guides already on your TV can be changed from your phone, under Edit Existing. Saved passwords, links and MAC addresses are not shown there; leave them empty to keep them.
 - Music's Library: Artists and Albums now show the artists and albums of your liked songs, also the ones from Spotify. Opening an artist shows the songs you like by them and the albums those are from, and a button opens the full artist or album page.
@@ -146,9 +174,9 @@ Everything since 1.3.0-beta.3.
 - Music's Discover no longer waits on one slow answer: it shows what has arrived within 25 seconds, and offers Try Again when nothing did. A failed try is no longer kept for hours.
 - Pictures on TV boxes with little memory: a site that doesn't answer no longer keeps every other picture in the app waiting.
 - Music's account button shows its icon, and the Now Playing button a music note, until their pictures have loaded.
-- Now Playing in Music has more room on a TV and a tablet held sideways: the song's name is under its cover, and the seek bar and all buttons share the bottom, so lyrics, Up Next and Info are taller and five lines of lyrics fit again.
+- Now Playing in Music has more room on a TV and a tablet held sideways: the song's name is under its cover, and the seek bar and all buttons share the bottom, so lyrics, Queue and Info are taller and five lines of lyrics fit again.
 - Now Playing on a TV and a tablet held sideways: the lyrics' source is small text right under the last line. OK on it goes to the next source, and the lyrics fade from one to the other.
-- Now Playing on a TV and a tablet held sideways: all the buttons are together on the left, starting with play, and the Lyrics, Up Next and Info tabs and the lyrics are lined up with the top and bottom of the cover.
+- Now Playing on a TV and a tablet held sideways: all the buttons are together on the left, starting with play, and the Lyrics, Queue and Info tabs and the lyrics are lined up with the top and bottom of the cover.
 - Music: songs can no longer be pinned, in Now Playing or in a song's menu. Songs you had pinned stay in Your Music until you take them off with hold OK. Albums, artists, playlists and radio stations can still be pinned.
 - Music: round buttons no longer stretch when they're highlighted. Each keeps its size and shows a small label under it, like on a movie's page.
 - Liked Songs and History on a TV: Down from the buttons goes to the first song, and Up from it goes to the sort menu, now a button at the end of the line over the songs.
@@ -158,7 +186,7 @@ Everything since 1.3.0-beta.3.
 - Music on a TV: Show All in search results can be reached with the remote, and an album, artist or playlist opens with its whole top showing.
 - The full screen button in Now Playing opens a Clean View: just the cover, the song, its lyrics and the seek bar. OK pauses, Back leaves.
 - Now Playing's Info shows the artist, the album and more releases at once, with nothing cut off.
-- Songs in Up Next and everything in Info are highlighted in frosted white with a faint outline in your theme's color, like the tabs above them.
+- Songs in the queue and everything in Info are highlighted in frosted white with a faint outline in your theme's color, like the tabs above them.
 - Closing a menu in Now Playing keeps the highlight on the button that opened it, and Right stops at the end of the buttons instead of jumping up to Info.
 - Library on a TV has a new look: one line at the top has the list's name (press it for your other lists, Cloud and Servers), Filters, Sort and the rest in a "…" menu, and the highlighted title's details (rating, year, length, genres and story) stand beside the posters.
 - Library: changing the list, the sort order or a filter gathers the posters into a pile and deals the new ones out like cards. Performance Mode leaves this out.
@@ -466,9 +494,22 @@ Everything since 1.3.0-beta.3.
 - Phones, and tablets held upright: while nuTube or Music is open, the bar at the bottom has that app's own Home, Search and pages, with Browse for the rest. Nuvio's pages are all under More. Settings › Menu Bar › Contextual Menu Bar turns this off.
 - Add or Make a Theme has a new look on the TV: your theme is shown on a small Home screen with artwork, cards, buttons and a menu, with its colors under it, instead of blank boxes.
 - The page on your phone or computer where you make a theme is redesigned: the small Home stays in view and changes as you pick, with big color tiles, pictures of the themes to start from, and sliders that show each corner.
+- Icon pack: Nuvio Launcher Icons has a banner, an icon and a menu picture for thousands of apps, drawn to match your theme. It is used by default once it is installed, and Icon Pack in Settings and Change Icon on an app offer to download it.
+- Now Playing in Music: Up Next is now called Queue. On a TV, holding OK on a song in it takes the song out straight away.
+- Now Playing in Music: Add Songs under the queue shows songs like the one that plays, with a search over them, in the same place. OK adds a song, OK again takes it out.
+- Now Playing in Music: a song without lyrics opens on its queue, and the Clean View button's icon is faint, as there is nothing to show in it.
+- Now Playing in Music: the play button no longer flickers between play and pause while you move along the seek bar.
+- Now Playing in Music: the settings close around the settings button, without the other buttons beside them.
+- Library on a TV: an empty Downloads page looks and reads like an empty Library.
+- Live TV: the Favorites group's star has the same color as the other groups' icons.
+- nuTube on a TV: a channel's picture in Subscriptions is in the middle of its highlight, and videos stand closer together.
+- nuTube: a video played from a playlist shows the rest of that playlist in the row under the buttons.
+- Shorts: OK on the channel's name opens the channel, and the "…" menu has the description.
+- Shorts on a phone: the channel's name is close under the title, and the play bar is just over the buttons instead of against the channel's name.
+- Phone: the card about a TV nearby has its buttons in line with its text.
 - While you make a theme on your phone or computer, the TV shows every change as you pick it. Nothing is kept until you press Add to Nuvio.
 - Phones, and tablets held upright: nuTube's name has its stylized "nu" at the top of its Home, in the bar at the bottom, in More and in the list of settings, as in the side menu.
-- nuTube's name has its stylized "nu" on the Search page too: on its tab, in the search box, above its results and in its settings.
+- nuTube's name has its stylized "nu" on the Search page too: in the filters, in the search box, above its results and in its settings.
 - Phones, and tablets held upright: while nuTube or Music has the bar at the bottom, Nuvio's own search in More is called Search Nuvio.
 - Phones, and tablets held upright: the top of Music's pages is tidier. The page's name opens the other pages, Party and your account are in the settings button's menu, and Library's sorting, list view and New Playlist and Local's Share and Drive are under More.
 - Phones, and tablets held upright: the bar at the bottom looks different in nuTube and Music. Home and Search carry a small play mark or music note, and the bar's gray leans to dark red or dark blue.

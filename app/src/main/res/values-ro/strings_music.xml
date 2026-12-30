@@ -32,7 +32,6 @@
     <string name="music_p2_shuffle">"Redare aleatorie"</string>
     <string name="music_p2_stop">"Oprește"</string>
     <string name="music_p2_this_device">"Acest dispozitiv"</string>
-    <string name="music_p2_up_next">"Urmează"</string>
     <string name="music_p2_waiting_for_approval">"Se așteaptă aprobarea…"</string>
     <string name="music_p2_downloading_pct">"Se descarcă · %1$d%%"</string>
     <string name="music_p2_connected_as">"Conectat ca %1$s"</string>

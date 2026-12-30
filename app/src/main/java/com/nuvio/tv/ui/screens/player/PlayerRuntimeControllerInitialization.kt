@@ -986,7 +986,7 @@ internal fun PlayerRuntimeController.initializePlayer(
             val codecSelector = if (forceSoftwareVideo) {
                 softwareVideoCodecSelector(createDolbyVisionFallbackCodecSelector(convertToDv81Active = convertToDv81Active))
             } else {
-                createDolbyVisionFallbackCodecSelector(convertToDv81Active = convertToDv81Active)
+                createDolbyVisionFallbackCodecSelector(convertToDv81Active = convertToDv81Active).withAmlogicVc1Fallback(Build.DEVICE)
             }
             scope.launch(kotlinx.coroutines.Dispatchers.Default) { softwareOnlyDecoderNames }
             // Bluetooth media sink (A2DP / LE Audio): Media3 only advertises PCM. Do not attempt
@@ -1111,11 +1111,7 @@ internal fun PlayerRuntimeController.initializePlayer(
                         delegate = extractorsFactory,
                         config = DolbyVisionConversionConfig(
                             active = isExperimentalDv7ToDv81ActiveForCurrentPlayback,
-                            forcedMode = when {
-                                libdoviModeOverrideActive -> libdoviModeOverride
-                                dv7Mode1Forced -> 1
-                                else -> -1
-                            },
+                            forcedMode = if (libdoviModeOverrideActive) libdoviModeOverride else if (dv7Mode1Forced) 1 else -1,
                             preserveMapping = playerSettings.dv7ToDv81PreserveMappingEnabled &&
                                     manualDv81Selected,
                             dv5Enabled = playerSettings.dv5ToDv81Enabled,
@@ -1127,6 +1123,7 @@ internal fun PlayerRuntimeController.initializePlayer(
                         inspectDolbyVisionRpu = DoviBridge.isInspectionAvailable(),
                         statsGeneration = dvStatsGeneration
                     ).let { if (isStalker) it else autoSyncExtractorsFactory(it, url, headers) } // AutoSync hook
+                        .let { if (com.nuvio.tv.ui.screens.player.openings.OpeningSound.isEnabled(playerSettings)) com.nuvio.tv.ui.screens.player.openings.OpeningSound.wrapExtractors(it) else it }
             configureBdavAutoSync() // AutoSync hook for Blu-ray clips
 
             setLoadingStatus(
@@ -1208,6 +1205,7 @@ internal fun PlayerRuntimeController.initializePlayer(
             } else {
                 buildDefaultPlayer()
             }
+            if (!isStalker) _exoPlayer?.let { com.nuvio.tv.ui.screens.player.openings.OpeningSound.start(this@initializePlayer, it, playerSettings) }
             _loadControl = loadControl
             activePlayerUsesLibass = useLibass
             libassPipelineSwitchInFlight = false

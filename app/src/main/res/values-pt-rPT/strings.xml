@@ -1008,7 +1008,6 @@
     <string name="layout_modern_sidebar">Barra lateral moderna</string>
     <string name="layout_modern_sidebar_sub">Ativar navegação por barra lateral flutuante.</string>
     <string name="layout_modern_sidebar_blur">Desfocagem da barra lateral moderna</string>
-    <string name="layout_modern_sidebar_blur_sub">Alternar o efeito de desfocagem nas superfícies da barra lateral moderna.</string>
     <string name="layout_fullscreen_hero_backdrop">Imagem de fundo em ecrã inteiro</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Expandir a imagem de fundo do destaque para preencher todo o ecrã.</string>
     <string name="layout_classic_focus_gradient">Gradiente do item focado</string>
@@ -1981,7 +1980,6 @@
     <string name="library_status_dropped">Abandonado</string>
     <string name="library_syncing_library">A sincronizar a biblioteca\u2026</string>
     <string name="library_type_all">Todos</string>
-    <string name="library_empty_title">Nenhum item para apresentar</string>
     <string name="library_empty_local_hint">Altere os seus filtros ou comece a guardar os seus favoritos para os ver aqui</string>
     <string name="library_empty_trakt_hint">Altere os seus filtros ou use o + nos detalhes para adicionar itens à lista de interesses ou a listas</string>
     <string name="library_empty_simkl_hint">Altere os seus filtros ou use o + nos detalhes para adicionar itens a um estado do Simkl</string>
@@ -3280,4 +3278,8 @@
     <string name="subtitle_on">Ligado</string>
     <string name="livetv_guide_filter_unknown_help">Ative Incluir idiomas desconhecidos nos filtros de canais para ver emissões sem idioma indicado.</string>
     <string name="settings_integrations_subtitle">As suas contas de acompanhamento e os serviços com que o Nuvio funciona</string>
+    <string name="playback_recognize_openings">Reconhecer genéricos pelo som</string>
+    <string name="playback_recognize_openings_sub">Encontra o genérico pela música no ficheiro que está a reproduzir, comparando os episódios da temporada entre si e com a base de dados aberta nuvio-openings no GitHub. O som nunca sai deste dispositivo.</string>
+    <string name="playback_share_openings">Partilhar genéricos encontrados</string>
+    <string name="playback_share_openings_sub">Envia os tempos e a impressão digital do genérico para essa base de dados pública, com o episódio e o tamanho, a duração e o nome em hash do ficheiro. Nada sobre si ou os seus suplementos.</string>
 </resources>

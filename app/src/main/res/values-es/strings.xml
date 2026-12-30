@@ -1059,7 +1059,6 @@
     <string name="layout_modern_sidebar">Barra lateral moderna</string>
     <string name="layout_modern_sidebar_sub">Habilita navegación de barra lateral flotante.</string>
     <string name="layout_modern_sidebar_blur">Desenfoque de barra lateral moderna</string>
-    <string name="layout_modern_sidebar_blur_sub">Cambia efecto de desenfoque para superficies de barra lateral moderna.</string>
     <string name="layout_fullscreen_hero_backdrop">Fondo destacado a pantalla completa</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Expande el fondo destacado para llenar toda la pantalla.</string>
     <string name="layout_classic_focus_gradient">Degradado de elemento enfocado</string>
@@ -2074,7 +2073,6 @@
     <string name="library_status_dropped">Abandonado</string>
     <string name="library_syncing_library">Sincronizando biblioteca\u2026</string>
     <string name="library_type_all">Todos</string>
-    <string name="library_empty_title">No hay elementos que mostrar</string>
     <string name="library_empty_local_hint">Cambia los filtros o empieza a guardar tus favoritos para verlos aquí</string>
     <string name="library_empty_trakt_hint">Cambia los filtros o usa + en los detalles para añadir elementos a la lista de seguimiento o a listas</string>
     <string name="library_empty_simkl_hint">Cambia los filtros o usa + en los detalles para añadir elementos a un estado de Simkl</string>
@@ -3287,4 +3285,8 @@
     <string name="subtitle_on">Activado</string>
     <string name="livetv_guide_filter_unknown_help">Activa «Incluir idiomas desconocidos» en los filtros de canales para ver las señales sin idioma indicado.</string>
     <string name="settings_integrations_subtitle">Tus cuentas de seguimiento y los servicios con los que funciona Nuvio</string>
+    <string name="playback_recognize_openings">Reconocer intros por el sonido</string>
+    <string name="playback_recognize_openings_sub">Encuentra la intro por su música en el archivo que reproduces, comparando los episodios de la temporada entre sí y con la base de datos abierta nuvio-openings en GitHub. El sonido nunca sale de este dispositivo.</string>
+    <string name="playback_share_openings">Compartir intros encontradas</string>
+    <string name="playback_share_openings_sub">Envía los tiempos y la huella de la intro a esa base de datos pública, con el episodio y el tamaño, la duración y el nombre cifrado (hash) del archivo. Nada sobre ti ni tus complementos.</string>
 </resources>

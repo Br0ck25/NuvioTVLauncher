@@ -933,7 +933,6 @@
     <string name="layout_modern_sidebar">شريط جانبي حديث</string>
     <string name="layout_modern_sidebar_sub">تفعيل التنقل عبر شريط جانبي عائم.</string>
     <string name="layout_modern_sidebar_blur">تمويه الشريط الجانبي الحديث</string>
-    <string name="layout_modern_sidebar_blur_sub">تفعيل تأثير التمويه على أسطح الشريط الجانبي الحديث.</string>
     <string name="layout_fullscreen_hero_backdrop">خلفية المحتوى المميز بملء الشاشة</string>
     <string name="layout_fullscreen_hero_backdrop_sub">توسيع خلفية المحتوى المميز لتملأ الشاشة بأكملها.</string>
     <string name="layout_classic_focus_gradient">تدرج لوني للعنصر المُركَّز عليه</string>
@@ -1892,7 +1891,6 @@
     <string name="library_type_all">الكل</string>
     <string name="library_empty_local_hint">غيّر الفلاتر أو ابدأ بحفظ مفضّلاتك لتظهر هنا</string>
     <string name="library_empty_simkl_hint">غيّر الفلاتر أو استخدم + في التفاصيل لإضافة عناصر إلى حالة Simkl</string>
-    <string name="library_empty_title">لا توجد عناصر للعرض</string>
     <string name="library_empty_trakt_hint">غيّر الفلاتر أو استخدم + في التفاصيل لإضافة عناصر إلى قائمة المشاهدة أو القوائم</string>
     <string name="library_empty_trakt_not_auth_title">حساب Trakt غير متصل</string>
     <string name="library_empty_trakt_not_auth_subtitle">اربط حساب Trakt في الإعدادات لعرض مكتبة Trakt</string>
@@ -3439,4 +3437,8 @@
     <string name="subtitle_on">تشغيل</string>
     <string name="livetv_guide_filter_unknown_help">فعّل «تضمين اللغات غير المعروفة» في مرشحات القنوات لعرض البث دون تسمية لغة.</string>
     <string name="settings_integrations_subtitle">حسابات التتبّع الخاصة بك والخدمات التي يعمل معها Nuvio</string>
+    <string name="playback_recognize_openings">التعرّف على المقدمات بالصوت</string>
+    <string name="playback_recognize_openings_sub">يعثر على المقدمة من موسيقاها في الملف الذي تشغّله، بمقارنة حلقات الموسم ببعضها ومع قاعدة البيانات المفتوحة nuvio-openings على GitHub. لا يغادر الصوت هذا الجهاز أبدًا.</string>
+    <string name="playback_share_openings">مشاركة المقدمات التي عُثر عليها</string>
+    <string name="playback_share_openings_sub">يرسل الأوقات وبصمة المقدمة إلى قاعدة البيانات العامة تلك، مع الحلقة وحجم الملف ومدته واسمه المشفّر. لا شيء عنك أو عن إضافاتك.</string>
 </resources>

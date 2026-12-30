@@ -32,7 +32,6 @@
     <string name="music_p2_shuffle">"シャッフル"</string>
     <string name="music_p2_stop">"停止"</string>
     <string name="music_p2_this_device">"この端末"</string>
-    <string name="music_p2_up_next">"次のエピソード"</string>
     <string name="music_p2_downloading_pct">"ダウンロード中 · %1$d%%"</string>
     <string name="music_p2_connected_as">"%1$s として接続中"</string>
     <string name="music_sources_on">"オン"</string>

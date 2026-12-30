@@ -31,7 +31,6 @@
     <string name="music_p2_shuffle">"Aleatório"</string>
     <string name="music_p2_stop">"Parar"</string>
     <string name="music_p2_this_device">"Este dispositivo"</string>
-    <string name="music_p2_up_next">"A seguir"</string>
     <string name="music_p2_waiting_for_approval">"A aguardar aprovação…"</string>
     <string name="music_p2_downloading_pct">"A transferir · %1$d%%"</string>
     <string name="music_p2_connected_as">"Ligado como %1$s"</string>

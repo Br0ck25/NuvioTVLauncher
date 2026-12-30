@@ -158,7 +158,7 @@ internal fun NowPlayingUpright(
                     }
                     onOpenVideo?.let { MusicPlayerButton(Icons.Outlined.Videocam, stringResource(R.string.music_p2_music_video), it, quiet = true) }
                     if (station != null) MusicPlayerButton(Icons.Outlined.Info, stringResource(R.string.music_p2_info), { toggle(NowPlayingTab.INFO) }, active = shown == NowPlayingTab.INFO, quiet = true)
-                    else MusicPlayerButton(Icons.AutoMirrored.Filled.QueueMusic, stringResource(R.string.music_p2_up_next), { toggle(NowPlayingTab.QUEUE) }, active = shown == NowPlayingTab.QUEUE, quiet = true)
+                    else MusicPlayerButton(Icons.AutoMirrored.Filled.QueueMusic, stringResource(R.string.iptv_od_queue), { toggle(NowPlayingTab.QUEUE) }, active = shown == NowPlayingTab.QUEUE, quiet = true)
                 }
                 Spacer(Modifier.height(12.dp))
             }

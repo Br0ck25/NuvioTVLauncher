@@ -32,7 +32,6 @@
     <string name="music_p2_shuffle">"এলোমেলো"</string>
     <string name="music_p2_stop">"থামান"</string>
     <string name="music_p2_this_device">"এই ডিভাইস"</string>
-    <string name="music_p2_up_next">"পরবর্তী পর্ব"</string>
     <string name="music_p2_waiting_for_approval">"অনুমোদনের অপেক্ষায়…"</string>
     <string name="music_p2_downloading_pct">"ডাউনলোড হচ্ছে · %1$d%%"</string>
     <string name="music_p2_connected_as">"%1$s হিসেবে সংযুক্ত"</string>

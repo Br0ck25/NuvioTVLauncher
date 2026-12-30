@@ -662,7 +662,6 @@
     <string name="layout_modern_sidebar">Modernt sidofält</string>
     <string name="layout_modern_sidebar_sub">Aktivera flytande sidofältsnavigering.</string>
     <string name="layout_modern_sidebar_blur">Suddigt modernt sidofält</string>
-    <string name="layout_modern_sidebar_blur_sub">Växla suddighetseffekt för moderna sidofältsytor.</string>
     <string name="layout_show_hero">Visa karusellsektion</string>
     <string name="layout_show_hero_sub">Visa karusell högst upp på hemskärmen.</string>
     <string name="layout_show_discover">Visa eller dölj Utforska</string>
@@ -1504,7 +1503,6 @@
     <string name="library_status_dropped">Slutat titta</string>
     <string name="library_syncing_library">Synkroniserar bibliotek\u2026</string>
     <string name="library_type_all">Alla</string>
-    <string name="library_empty_title">Inget att visa</string>
     <string name="library_empty_local_hint">Ändra filtren eller spara favoriter så visas de här.</string>
     <string name="library_empty_trakt_hint">Ändra filtren eller använd + på detaljsidan för att lägga till titlar i bevakningslistan eller i andra listor.</string>
     <string name="library_empty_simkl_hint">Ändra filtren eller använd + på detaljsidan för att ge titlar en status i Simkl.</string>
@@ -3532,7 +3530,6 @@
     <string name="silo_error_temporary_password">Ändra först ditt tillfälliga lösenord i Silos webbapp och logga sedan in igen.</string>
     <string name="silo_error_password_off">Lösenordsinloggning är avstängd på den här servern. Använd en kod.</string>
     <string name="silo_error_too_many_tries">För många försök. Vänta en stund och försök igen.</string>
-    <string name="party_phone_chat_note">Öppna Visningsgrupp med den här profilen på telefonen för att chatta.</string>
 
 
     <!-- audio_sync_strings.xml -->
@@ -4115,4 +4112,8 @@
     <string name="subtitle_on">På</string>
     <string name="livetv_guide_filter_unknown_help">Slå på Ta med okända språk i kanalfiltren för att visa strömmar utan språkmärkning.</string>
     <string name="settings_integrations_subtitle">Dina spårningskonton och tjänsterna som Nuvio fungerar med</string>
+    <string name="playback_recognize_openings">Känn igen intron på ljudet</string>
+    <string name="playback_recognize_openings_sub">Hittar introt på dess musik i filen du spelar, genom att jämföra säsongens avsnitt med varandra och med den öppna databasen nuvio-openings på GitHub. Ljudet lämnar aldrig den här enheten.</string>
+    <string name="playback_share_openings">Dela hittade intron</string>
+    <string name="playback_share_openings_sub">Skickar tiderna och introts fingeravtryck till den offentliga databasen, med avsnittet och filens storlek, längd och hashade namn. Inget om dig eller dina tillägg.</string>
 </resources>

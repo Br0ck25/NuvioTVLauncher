@@ -1077,7 +1077,6 @@
     <string name="layout_modern_sidebar">モダンサイドバー</string>
     <string name="layout_modern_sidebar_sub">フローティングサイドバーナビゲーションを有効にする</string>
     <string name="layout_modern_sidebar_blur">モダンサイドバーのぼかし</string>
-    <string name="layout_modern_sidebar_blur_sub">モダンサイドバーのぼかしエフェクトを切り替え</string>
     <string name="layout_fullscreen_hero_backdrop">フルスクリーンヒーローバックドロップ</string>
     <string name="layout_fullscreen_hero_backdrop_sub">ヒーローの背景画像を画面全体に広げます</string>
     <string name="layout_classic_focus_gradient">フォーカスアイテムのグラデーション</string>
@@ -2122,7 +2121,6 @@
     <string name="library_status_dropped">中断</string>
     <string name="library_syncing_library">ライブラリを同期中\u2026</string>
     <string name="library_type_all">すべて</string>
-    <string name="library_empty_title">表示するアイテムがありません</string>
     <string name="library_empty_local_hint">フィルターを変更するか、お気に入りを保存するとここに表示されます</string>
     <string name="library_empty_trakt_hint">フィルターを変更するか、詳細画面の + でウォッチリストやリストに追加してください</string>
     <string name="library_empty_simkl_hint">フィルターを変更するか、詳細画面の + で Simkl のステータスに追加してください</string>
@@ -3407,4 +3405,8 @@
     <string name="subtitle_on">オン</string>
     <string name="livetv_guide_filter_unknown_help">言語ラベルのない配信を表示するには、チャンネルフィルターで「不明な言語を含める」をオンにしてください。</string>
     <string name="settings_integrations_subtitle">視聴記録アカウントと、Nuvioが連携するサービス</string>
+    <string name="playback_recognize_openings">音でオープニングを認識</string>
+    <string name="playback_recognize_openings_sub">再生中のファイルのオープニングを音楽で見つけます。同じシーズンのエピソード同士と、GitHub の公開データベース nuvio-openings を照合します。音声がこのデバイスの外に出ることはありません。</string>
+    <string name="playback_share_openings">見つけたオープニングを共有</string>
+    <string name="playback_share_openings_sub">時間とオープニングのフィンガープリントを、エピソードと、ファイルのサイズ・長さ・ハッシュ化した名前とともに、その公開データベースに送信します。あなたやアドオンに関する情報は送りません。</string>
 </resources>

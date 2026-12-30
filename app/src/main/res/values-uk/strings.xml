@@ -732,7 +732,6 @@
     <string name="layout_modern_sidebar">Сучасна бічна панель</string>
     <string name="layout_modern_sidebar_sub">Увімкнути плаваючу бічну панель навігації.</string>
     <string name="layout_modern_sidebar_blur">Розмиття сучасної бічної панелі</string>
-    <string name="layout_modern_sidebar_blur_sub">Перемкнути ефект розмиття для сучасної бічної панелі.</string>
     <string name="layout_fullscreen_hero_backdrop">Повноекранний фон головного блоку</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Розтягувати фон головного блоку на весь екран.</string>
     <string name="layout_classic_focus_gradient">Градієнт сфокусованого елемента</string>
@@ -3097,7 +3096,6 @@
     <string name="library_status_on_hold">"Відкладено"</string>
     <string name="library_status_completed">"Завершено"</string>
     <string name="library_status_dropped">"Покинуто"</string>
-    <string name="library_empty_title">"Немає елементів"</string>
     <string name="library_empty_local_hint">"Змініть фільтри або зберігайте вподобане, щоб бачити його тут"</string>
     <string name="library_empty_trakt_hint">"Змініть фільтри або натисніть + у деталях, щоб додати в списки"</string>
     <string name="library_empty_simkl_hint">"Змініть фільтри або натисніть + у деталях, щоб додати в статус Simkl"</string>
@@ -3405,4 +3403,8 @@
     <string name="subtitle_on">Увімк.</string>
     <string name="livetv_guide_filter_unknown_help">Увімкніть «Показувати невідомі мови» у фільтрах каналів, щоб бачити потоки без позначки мови.</string>
     <string name="settings_integrations_subtitle">Ваші облікові записи відстеження та сервіси, з якими працює Nuvio</string>
+    <string name="playback_recognize_openings">Розпізнавати заставки за звуком</string>
+    <string name="playback_recognize_openings_sub">Знаходить заставку за музикою у файлі, який ви відтворюєте, порівнюючи серії сезону між собою та з відкритою базою nuvio-openings на GitHub. Звук ніколи не залишає цей пристрій.</string>
+    <string name="playback_share_openings">Ділитися знайденими заставками</string>
+    <string name="playback_share_openings_sub">Надсилає час і відбиток заставки до цієї публічної бази разом із серією, розміром, тривалістю та хешованою назвою файлу. Нічого про вас чи ваші доповнення.</string>
 </resources>

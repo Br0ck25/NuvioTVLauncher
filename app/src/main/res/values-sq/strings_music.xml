@@ -31,7 +31,6 @@
     <string name="music_p2_shuffle">"Përziej"</string>
     <string name="music_p2_stop">"Ndalo"</string>
     <string name="music_p2_this_device">"Kjo pajisje"</string>
-    <string name="music_p2_up_next">"Tjetra"</string>
     <string name="music_p2_waiting_for_approval">"Në pritje të miratimit…"</string>
     <string name="music_p2_downloading_pct">"Po shkarkohet · %1$d%%"</string>
     <string name="music_p2_connected_as">"Lidhur si %1$s"</string>

@@ -32,7 +32,6 @@
     <string name="music_p2_shuffle">"Náhodně"</string>
     <string name="music_p2_stop">"Zastavit"</string>
     <string name="music_p2_this_device">"Toto zařízení"</string>
-    <string name="music_p2_up_next">"Další"</string>
     <string name="music_p2_waiting_for_approval">"Čekání na schválení…"</string>
     <string name="music_p2_downloading_pct">"Stahování · %1$d%%"</string>
     <string name="music_p2_connected_as">"Připojeno jako %1$s"</string>

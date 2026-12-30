@@ -463,7 +463,7 @@
     <string name="iptv_sports_follow_more">" et %1$d de plus"</string>
     <string name="iptv_sports_arrange_my_sports">Organiser Mes Sports</string>
     <string name="iptv_sports_arrange_my_sports_hint">L\'ordre des rangées de vos équipes et ligues sur Mes Sports</string>
-    <string name="iptv_sports_your_region">Votre région</string>
+    <string name="iptv_sports_your_region">Ligues de</string>
     <string name="iptv_sports_your_region_hint">Tous les événements affiche les ligues de votre région, plus tout ce que vous suivez</string>
     <string name="iptv_sports_region_name_this_tv">%1$s (cet appareil)</string>
     <string name="iptv_sports_hide_scores_hint">Pour quand vous regardez en rattrapage ou plus tard. Les matchs montrent qui joue et quand, mais pas le score</string>
@@ -1457,4 +1457,6 @@
     <string name="iptv_sports_hint_autoplay">Matchs en direct : OK pour regarder en plein écran  ·  Maintenez OK pour les infos du match</string>
     <string name="iptv_sports_hint_autoplay_rows">Matchs en direct : OK pour regarder en plein écran  ·  Maintenez OK pour les infos du match  ·  ◀ ▶ dans une rangée</string>
     <string name="iptv_sports_hub_live_autoplay">OK pour regarder en plein écran  ·  Maintenez OK pour les infos du match</string>
+    <string name="iptv_sports_spread">Écart de points</string>
+    <string name="iptv_sports_spread_hint">Affiche le favori et la cote d’écart des matchs, par exemple KC -3.5. Pendant et après un match, ✓ signifie que le favori couvre l’écart et ✗ qu’il ne le couvre pas. Les écarts viennent d’ESPN, qui n’en a pas pour certaines ligues ni pour les matchs à plus de quelques jours</string>
 </resources>

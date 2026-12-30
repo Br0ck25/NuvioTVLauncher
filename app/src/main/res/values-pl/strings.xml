@@ -397,7 +397,6 @@
     <string name="layout_modern_sidebar">Nowoczesny pasek boczny</string>
     <string name="layout_modern_sidebar_sub">Włącz pływającą nawigację boczną.</string>
     <string name="layout_modern_sidebar_blur">Rozmycie nowoczesnego paska bocznego</string>
-    <string name="layout_modern_sidebar_blur_sub">Przełącz efekt rozmycia dla nowoczesnych powierzchni bocznych.</string>
     <string name="layout_show_hero">Pokaż sekcję hero</string>
     <string name="layout_show_hero_sub">Wyświetl karuzelę hero na górze strony głównej.</string>
     <string name="layout_show_discover">Pokaż Odkrywaj w wyszukiwarce</string>
@@ -899,7 +898,6 @@
     <string name="library_delete_subtitle">Spowoduje to usunięcie listy i wszystkich jej elementów z Trakt.</string>
     <string name="library_source_local">LOKALNA</string>
     <string name="library_type_all">Wszystkie</string>
-    <string name="library_empty_title">Brak elementów do wyświetlenia</string>
     <string name="library_empty_local_hint">Zmień filtry lub zacznij zapisywać ulubione, aby zobaczyć je tutaj</string>
     <string name="library_empty_trakt_hint">Zmień filtry lub użyj + w szczegółach, aby dodać pozycje do listy do obejrzenia lub innych list</string>
     <string name="library_empty_simkl_hint">Zmień filtry lub użyj + w szczegółach, aby nadać pozycjom status Simkl</string>
@@ -3559,4 +3557,8 @@
     <string name="discover_loading">Ladowanie...</string>
     <string name="livetv_guide_filter_unknown_help">Włącz „Uwzględniaj nieznane języki” w filtrach kanałów, aby widzieć strumienie bez oznaczenia języka.</string>
     <string name="settings_integrations_subtitle">Twoje konta śledzenia i usługi, z którymi działa Nuvio</string>
+    <string name="playback_recognize_openings">Rozpoznawaj czołówki po dźwięku</string>
+    <string name="playback_recognize_openings_sub">Znajduje czołówkę po muzyce w odtwarzanym pliku, porównując odcinki sezonu ze sobą i z otwartą bazą nuvio-openings w serwisie GitHub. Dźwięk nigdy nie opuszcza tego urządzenia.</string>
+    <string name="playback_share_openings">Udostępniaj znalezione czołówki</string>
+    <string name="playback_share_openings_sub">Wysyła czasy i odcisk czołówki do tej publicznej bazy wraz z odcinkiem oraz rozmiarem, długością i zahaszowaną nazwą pliku. Nic o tobie ani twoich dodatkach.</string>
 </resources>

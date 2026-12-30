@@ -32,7 +32,6 @@
     <string name="music_p2_shuffle">"Véletlen lejátszás"</string>
     <string name="music_p2_stop">"Leállítás"</string>
     <string name="music_p2_this_device">"Ez az eszköz"</string>
-    <string name="music_p2_up_next">"Következő"</string>
     <string name="music_p2_waiting_for_approval">"Várakozás a jóváhagyásra..."</string>
     <string name="music_p2_downloading_pct">"Letöltés · %1$d%%"</string>
     <string name="music_p2_connected_as">"Csatlakoztatva %1$s néven"</string>

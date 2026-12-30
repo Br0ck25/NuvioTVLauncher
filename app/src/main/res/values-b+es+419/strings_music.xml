@@ -27,7 +27,6 @@
     <string name="music_p2_retry_download">"Reintentar descarga"</string>
     <string name="music_p2_shuffle">"Aleatorio"</string>
     <string name="music_p2_stop">"Detener"</string>
-    <string name="music_p2_up_next">"A continuación"</string>
     <string name="music_p2_waiting_for_approval">"Esperando aprobación…"</string>
     <string name="music_p2_downloading_pct">"Descargando · %1$d%%"</string>
     <string name="music_p2_connected_as">"Conectado como %1$s"</string>

@@ -463,7 +463,7 @@
     <string name="iptv_sports_follow_more">" og %1$d til"</string>
     <string name="iptv_sports_arrange_my_sports">Ordne Min sports</string>
     <string name="iptv_sports_arrange_my_sports_hint">Rekkefølgen på lag- og ligaradene dine på Min sports</string>
-    <string name="iptv_sports_your_region">Din region</string>
+    <string name="iptv_sports_your_region">Ligaer fra</string>
     <string name="iptv_sports_your_region_hint">Alle arrangementer viser regionens ligaer, pluss alt du følger</string>
     <string name="iptv_sports_region_name_this_tv">%1$s (denne enheten)</string>
     <string name="iptv_sports_hide_scores_hint">For når du ser på catch-up eller senere. Kamper viser hvem som spiller og når, men ikke resultatet</string>
@@ -1456,4 +1456,6 @@
     <string name="iptv_sports_hint_autoplay">Direktekamper: OK for å se i fullskjerm  ·  Hold OK for kampinfo</string>
     <string name="iptv_sports_hint_autoplay_rows">Direktekamper: OK for å se i fullskjerm  ·  Hold OK for kampinfo  ·  ◀ ▶ gjennom en rad</string>
     <string name="iptv_sports_hub_live_autoplay">OK for å se i fullskjerm  ·  Hold OK for kampinfo</string>
+    <string name="iptv_sports_spread">Poenghandikap</string>
+    <string name="iptv_sports_spread_hint">Viser favoritten og oddslinjen på kamper, for eksempel KC -3.5. Under og etter en kamp betyr ✓ at favoritten dekker handikapet, og ✗ at den ikke gjør det. Linjene kommer fra ESPN, som ikke har dem for enkelte ligaer og for kamper mer enn noen få dager unna</string>
 </resources>

@@ -463,7 +463,7 @@
     <string name="iptv_sports_follow_more">" e altri %1$d"</string>
     <string name="iptv_sports_arrange_my_sports">Organizza Il mio Sport</string>
     <string name="iptv_sports_arrange_my_sports_hint">L\'ordine delle righe delle tue squadre e leghe in Il mio Sport</string>
-    <string name="iptv_sports_your_region">La tua regione</string>
+    <string name="iptv_sports_your_region">Campionati di</string>
     <string name="iptv_sports_your_region_hint">Tutti gli eventi mostra le leghe della tua regione, più tutto ciò che segui</string>
     <string name="iptv_sports_region_name_this_tv">%1$s (questo dispositivo)</string>
     <string name="iptv_sports_hide_scores_hint">Per quando guardi in catch-up o più tardi. Le partite mostrano chi gioca e quando, ma non il punteggio</string>
@@ -1457,4 +1457,6 @@
     <string name="iptv_sports_hint_autoplay">Partite in diretta: OK per guardare a schermo intero  ·  Tieni premuto OK per le info della partita</string>
     <string name="iptv_sports_hint_autoplay_rows">Partite in diretta: OK per guardare a schermo intero  ·  Tieni premuto OK per le info della partita  ·  ◀ ▶ nella riga</string>
     <string name="iptv_sports_hub_live_autoplay">OK per guardare a schermo intero  ·  Tieni premuto OK per le info della partita</string>
+    <string name="iptv_sports_spread">Handicap punti</string>
+    <string name="iptv_sports_spread_hint">Mostra la favorita e la linea delle scommesse sulle partite, ad esempio KC -3.5. Durante e dopo una partita, ✓ significa che la favorita copre l’handicap e ✗ che non lo copre. Le linee arrivano da ESPN, che non le ha per alcuni campionati e per le partite oltre qualche giorno</string>
 </resources>

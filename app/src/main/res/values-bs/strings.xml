@@ -471,7 +471,6 @@
     <string name="layout_modern_sidebar">Modern Sidebar</string>
     <string name="layout_modern_sidebar_sub">Omogući floating sidebar navigaciju.</string>
     <string name="layout_modern_sidebar_blur">Modern Sidebar Blur</string>
-    <string name="layout_modern_sidebar_blur_sub">Uključi/isključi blur efekt za površine u modernom sidebaru.</string>
     <string name="layout_fullscreen_hero_backdrop">Fullscreen Backdrop za Glavni Prikaz</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Proširi backdrop sliku da ispuni cijeli ekran.</string>
     <string name="layout_show_hero">Prikaži Glavnu Sekciju</string>
@@ -2468,7 +2467,6 @@
     <string name="library_status_on_hold">"Na čekanju"</string>
     <string name="library_status_completed">"Završeno"</string>
     <string name="library_status_dropped">"Odustajem"</string>
-    <string name="library_empty_title">"Nema stavki za prikaz"</string>
     <string name="library_empty_local_hint">"Promijeni filtere ili počni spremati omiljene da ih vidiš ovdje"</string>
     <string name="library_empty_trakt_hint">"Promijeni filtere ili u detaljima pomoću + dodaj stavke na listu za gledanje ili druge liste"</string>
     <string name="library_empty_simkl_hint">"Promijeni filtere ili u detaljima pomoću + dodaj stavke u Simkl status"</string>
@@ -3344,4 +3342,8 @@
     <string name="subtitle_on">Uključeno</string>
     <string name="livetv_guide_filter_unknown_help">Uključi „Uključi nepoznate jezike” u filtrima kanala za prikaz prijenosa bez oznake jezika.</string>
     <string name="settings_integrations_subtitle">Tvoji računi za praćenje i usluge s kojima Nuvio radi</string>
+    <string name="playback_recognize_openings">Prepoznaj uvodne špice po zvuku</string>
+    <string name="playback_recognize_openings_sub">Pronalazi uvodnu špicu po muzici u datoteci koju puštate, poređenjem epizoda sezone međusobno i s otvorenom bazom nuvio-openings na GitHubu. Zvuk nikada ne napušta ovaj uređaj.</string>
+    <string name="playback_share_openings">Dijeli pronađene špice</string>
+    <string name="playback_share_openings_sub">Šalje vremena i otisak špice u tu javnu bazu, uz epizodu i veličinu, trajanje i heširano ime datoteke. Ništa o vama ili vašim dodacima.</string>
 </resources>

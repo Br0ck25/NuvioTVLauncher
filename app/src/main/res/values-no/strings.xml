@@ -399,7 +399,6 @@
     <string name="layout_modern_sidebar">Moderne sidefeltet</string>
     <string name="layout_modern_sidebar_sub">Aktiver flytende navigasjonsstripe.</string>
     <string name="layout_modern_sidebar_blur">Moderne bluring av sidefeltet</string>
-    <string name="layout_modern_sidebar_blur_sub">Slå på/av blureffekt for moderne sidefeltsflater.</string>
     <string name="layout_fullscreen_hero_backdrop">Heltkran i fullskjerm</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Utvid heltbakgrunn til å fylle hele skjermen.</string>
     <string name="layout_show_hero">Vis heltseksjonen</string>
@@ -2317,7 +2316,6 @@
     <string name="library_status_completed">"Fullført"</string>
     <string name="library_status_dropped">"Droppet"</string>
     <string name="library_syncing_library">"Synkroniserer biblioteket\u2026"</string>
-    <string name="library_empty_title">"Ingenting å vise"</string>
     <string name="library_empty_local_hint">"Endre filtrene, eller lagre favoritter for å se dem her"</string>
     <string name="library_empty_trakt_hint">"Endre filtrene, eller bruk + i detaljer for å legge til i se senere-listen eller andre lister"</string>
     <string name="library_empty_simkl_hint">"Endre filtrene, eller bruk + i detaljer for å legge til i en Simkl-status"</string>
@@ -3293,4 +3291,8 @@
     <string name="subtitle_on">På</string>
     <string name="livetv_guide_filter_unknown_help">Slå på Ta med ukjente språk i kanalfiltrene for å vise strømmer uten språkmerking.</string>
     <string name="settings_integrations_subtitle">Sporingskontoene dine og tjenestene Nuvio fungerer med</string>
+    <string name="playback_recognize_openings">Gjenkjenn introer på lyden</string>
+    <string name="playback_recognize_openings_sub">Finner introen på musikken i filen du spiller av, ved å sammenligne sesongens episoder med hverandre og med den åpne databasen nuvio-openings på GitHub. Lyden forlater aldri denne enheten.</string>
+    <string name="playback_share_openings">Del introer som er funnet</string>
+    <string name="playback_share_openings_sub">Sender tidene og introens fingeravtrykk til den offentlige databasen, sammen med episoden og filens størrelse, lengde og hashede navn. Ingenting om deg eller tilleggene dine.</string>
 </resources>

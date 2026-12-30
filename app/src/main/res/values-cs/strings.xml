@@ -768,7 +768,6 @@
     <string name="layout_modern_sidebar">Moderní postranní panel</string>
     <string name="layout_modern_sidebar_sub">Povolit plovoucí navigaci postranního panelu.</string>
     <string name="layout_modern_sidebar_blur">Rozostření moderního postranního panelu</string>
-    <string name="layout_modern_sidebar_blur_sub">Přepnout efekt rozostření pro plochy moderního postranního panelu.</string>
     <string name="layout_fullscreen_hero_backdrop">Pozadí hrdiny přes celou obrazovku</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Rozšířit pozadí hrdiny, aby vyplnilo celou obrazovku.</string>
     <string name="layout_classic_focus_gradient">Přechod zaměřené položky</string>
@@ -3137,7 +3136,6 @@
     <string name="library_status_on_hold">"Pozastaveno"</string>
     <string name="library_status_completed">"Dokončeno"</string>
     <string name="library_status_dropped">"Opuštěno"</string>
-    <string name="library_empty_title">"Žádné položky k zobrazení"</string>
     <string name="library_empty_local_hint">"Změňte filtry nebo si začněte ukládat oblíbené a uvidíte je zde"</string>
     <string name="library_empty_trakt_hint">"Změňte filtry nebo pomocí + v detailech přidejte položky do watchlistu či seznamů"</string>
     <string name="library_empty_simkl_hint">"Změňte filtry nebo pomocí + v detailech přidejte položky do stavu Simkl"</string>
@@ -3414,4 +3412,8 @@
     <string name="subtitle_on">Zapnuto</string>
     <string name="livetv_guide_filter_unknown_help">Zapněte ve filtrech kanálů Zahrnout neznámé jazyky, aby se zobrazily streamy bez označení jazyka.</string>
     <string name="settings_integrations_subtitle">Vaše sledovací účty a služby, se kterými Nuvio spolupracuje</string>
+    <string name="playback_recognize_openings">Rozpoznávat úvodní znělky podle zvuku</string>
+    <string name="playback_recognize_openings_sub">Najde znělku podle hudby v přehrávaném souboru tak, že porovná díly řady mezi sebou a s otevřenou databází nuvio-openings na GitHubu. Zvuk nikdy neopustí toto zařízení.</string>
+    <string name="playback_share_openings">Sdílet nalezené znělky</string>
+    <string name="playback_share_openings_sub">Odešle časy a otisk znělky do této veřejné databáze spolu s dílem a velikostí, délkou a hashovaným názvem souboru. Nic o vás ani o vašich doplňcích.</string>
 </resources>

@@ -94,7 +94,9 @@ internal class SubtitleOffsetRenderersFactory(
         for (renderer in built) {
             if (renderer::class.java == MediaCodecVideoRenderer::class.java) {
                 val builder = MediaCodecVideoRenderer.Builder(context)
-                    .setCodecAdapterFactory(observeStartupVideoCodecFactory(getCodecAdapterFactory(), startupTrace))
+                    .setCodecAdapterFactory(
+                        OmxDvPrimingAdapter.factory(observeStartupVideoCodecFactory(getCodecAdapterFactory(), startupTrace))
+                    )
                     .setMediaCodecSelector(mediaCodecSelector)
                     .setAllowedJoiningTimeMs(allowedVideoJoiningTimeMs)
                     .setEnableDecoderFallback(enableDecoderFallback)
@@ -145,7 +147,7 @@ internal class SubtitleOffsetRenderersFactory(
         // unselected codecs keep native IEC/passthrough support.
         var speedAwareSink: PlaybackSpeedAwareAudioSink? = null
         val iecAudioSink = IecPassthroughAudioSink(
-            sink = AudioSyncTaps.wrapAudioSink(baseAudioSink),
+            sink = AudioSyncTaps.wrapAudioSink(com.nuvio.tv.ui.screens.player.openings.OpeningSound.wrapAudioSink(baseAudioSink)),
             hbrIecEnabled = !bluetoothForcePcm,
             outputRouteKey = { AudioOutputRouteDetector.detect(context)?.key },
             receiverTakes = IecReceiverReader(context)::takes,

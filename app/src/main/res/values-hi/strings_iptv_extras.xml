@@ -463,7 +463,7 @@
     <string name="iptv_sports_follow_more">" और %1$d और"</string>
     <string name="iptv_sports_arrange_my_sports">My Sports व्यवस्थित करें</string>
     <string name="iptv_sports_arrange_my_sports_hint">My Sports पर आपकी टीमों और लीग की पंक्तियों का क्रम</string>
-    <string name="iptv_sports_your_region">आपका क्षेत्र</string>
+    <string name="iptv_sports_your_region">लीग कहाँ की</string>
     <string name="iptv_sports_your_region_hint">All Events में आपके क्षेत्र की लीग दिखती हैं, साथ ही वह सब कुछ जिसे आप फ़ॉलो करते हैं</string>
     <string name="iptv_sports_region_name_this_tv">%1$s (यह डिवाइस)</string>
     <string name="iptv_sports_hide_scores_hint">जब आप कैच-अप पर या बाद में देख रहे हों। गेम दिखाते हैं कि कौन खेल रहा है और कब, पर स्कोर नहीं</string>
@@ -1456,4 +1456,6 @@
     <string name="iptv_sports_hint_autoplay">लाइव मैच: फ़ुल स्क्रीन में देखने के लिए OK  ·  मैच की जानकारी के लिए OK दबाए रखें</string>
     <string name="iptv_sports_hint_autoplay_rows">लाइव मैच: फ़ुल स्क्रीन में देखने के लिए OK  ·  मैच की जानकारी के लिए OK दबाए रखें  ·  ◀ ▶ पंक्ति में घूमें</string>
     <string name="iptv_sports_hub_live_autoplay">फ़ुल स्क्रीन में देखने के लिए OK  ·  मैच की जानकारी के लिए OK दबाए रखें</string>
+    <string name="iptv_sports_spread">पॉइंट स्प्रेड</string>
+    <string name="iptv_sports_spread_hint">मैचों पर पसंदीदा टीम और सट्टे की लाइन दिखाता है, जैसे KC -3.5. मैच के दौरान और बाद में ✓ का मतलब है कि पसंदीदा टीम स्प्रेड कवर कर रही है और ✗ का मतलब है कि नहीं. लाइनें ESPN से आती हैं, जिसके पास कुछ लीग और कुछ दिनों से ज़्यादा दूर के मैचों के लिए ये नहीं होतीं</string>
 </resources>

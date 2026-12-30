@@ -31,7 +31,6 @@
     <string name="music_p2_shuffle">"Náhodný výber"</string>
     <string name="music_p2_stop">"Zastaviť"</string>
     <string name="music_p2_this_device">"Toto zariadenie"</string>
-    <string name="music_p2_up_next">"Nasledujúca epizóda"</string>
     <string name="music_p2_waiting_for_approval">"Čaká sa na schválenie…"</string>
     <string name="music_p2_downloading_pct">"Sťahuje sa · %1$d%%"</string>
     <string name="music_p2_connected_as">"Pripojené ako %1$s"</string>

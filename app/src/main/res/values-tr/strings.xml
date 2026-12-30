@@ -1042,7 +1042,6 @@
     <string name="layout_modern_sidebar">Modern Yan Menü</string>
     <string name="layout_modern_sidebar_sub">Yüzen yan menü gezinmesini etkinleştir.</string>
     <string name="layout_modern_sidebar_blur">Modern Yan Menü Bulanıklığı</string>
-    <string name="layout_modern_sidebar_blur_sub">Modern yan menü yüzeyleri için bulanıklaştırma efektini değiştirin.</string>
     <string name="layout_fullscreen_hero_backdrop">Tam Ekran Hero Arka Planı</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Hero arka planını tüm ekrana yayacak şekilde genişlet.</string>
     <string name="layout_classic_focus_gradient">Odaklanılan Öğe Gradyanı</string>
@@ -2036,7 +2035,6 @@
     <string name="library_syncing_library">Kütüphane senkronize ediliyor\u2026</string>
     <string name="library_type_all">Tümü</string>
     <string name="library_empty_trakt_not_auth_title">Trakt bağlı değil</string>
-    <string name="library_empty_title">Görüntülenecek öğe yok</string>
     <string name="library_empty_local_hint">Filtrelerinizi değiştirin veya buradakileri görmek için favorilerinizi kaydetmeye başlayın</string>
     <string name="library_empty_trakt_hint">Filtrelerinizi değiştirin veya ayrıntılarda + kullanarak öğeleri izlenecekler listesine veya listelere ekleyin</string>
     <string name="library_empty_simkl_hint">Filtrelerinizi değiştirin veya ayrıntılarda + kullanarak öğeleri bir Simkl durumuna ekleyin</string>
@@ -3423,4 +3421,8 @@
     <string name="subtitle_on">Açık</string>
     <string name="livetv_guide_filter_unknown_help">Dil etiketi olmayan yayınları görmek için kanal filtrelerinde Bilinmeyen dilleri dahil et\'i açın.</string>
     <string name="settings_integrations_subtitle">Takip hesaplarınız ve Nuvio\'nun birlikte çalıştığı hizmetler</string>
+    <string name="playback_recognize_openings">Jenerikleri Sesinden Tanı</string>
+    <string name="playback_recognize_openings_sub">Oynattığınız dosyada jeneriği müziğinden bulur; sezonun bölümlerini birbiriyle ve GitHub\'daki açık nuvio-openings veritabanıyla karşılaştırır. Ses bu cihazdan asla çıkmaz.</string>
+    <string name="playback_share_openings">Bulunan Jenerikleri Paylaş</string>
+    <string name="playback_share_openings_sub">Süreleri ve jeneriğin parmak izini, bölümle ve dosyanın boyutu, uzunluğu ve karma adıyla birlikte o herkese açık veritabanına gönderir. Siz veya eklentileriniz hakkında hiçbir şey göndermez.</string>
 </resources>

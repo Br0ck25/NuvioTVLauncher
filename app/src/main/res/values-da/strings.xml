@@ -734,7 +734,6 @@
     <string name="layout_modern_sidebar">Moderne sidebjælke</string>
     <string name="layout_modern_sidebar_sub">Aktivér flydende sidebjælkenavigation.</string>
     <string name="layout_modern_sidebar_blur">Sløring af moderne sidebjælke</string>
-    <string name="layout_modern_sidebar_blur_sub">Slå sløreeffekt til/fra for den moderne sidebjælke.</string>
     <string name="layout_fullscreen_hero_backdrop">Fuldskærms hero-baggrund</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Udvid hero-baggrunden til at fylde hele skærmen.</string>
     <string name="layout_classic_focus_gradient">Gradient for fokuseret element</string>
@@ -3092,7 +3091,6 @@
     <string name="library_status_on_hold">"På pause"</string>
     <string name="library_status_completed">"Færdig"</string>
     <string name="library_status_dropped">"Droppet"</string>
-    <string name="library_empty_title">"Ingen elementer at vise"</string>
     <string name="library_empty_local_hint">"Skift filtre, eller begynd at gemme favoritter for at se dem her"</string>
     <string name="library_empty_trakt_hint">"Skift filtre, eller brug + på detaljesiden til at føje til seerlisten eller lister"</string>
     <string name="library_empty_simkl_hint">"Skift filtre, eller brug + på detaljesiden til at føje til en Simkl-status"</string>
@@ -3395,4 +3393,8 @@
     <string name="subtitle_on">Til</string>
     <string name="livetv_guide_filter_unknown_help">Slå Medtag ukendte sprog til i kanalfiltrene for at vise streams uden sprogmærke.</string>
     <string name="settings_integrations_subtitle">Dine trackingkonti og de tjenester, Nuvio arbejder med</string>
+    <string name="playback_recognize_openings">Genkend introer på lyden</string>
+    <string name="playback_recognize_openings_sub">Finder introen på dens musik i den fil, du afspiller, ved at sammenligne sæsonens afsnit med hinanden og med den åbne database nuvio-openings på GitHub. Lyden forlader aldrig denne enhed.</string>
+    <string name="playback_share_openings">Del fundne introer</string>
+    <string name="playback_share_openings_sub">Sender tiderne og introens fingeraftryk til den offentlige database sammen med afsnittet og filens størrelse, længde og hashede navn. Intet om dig eller dine tilføjelser.</string>
 </resources>

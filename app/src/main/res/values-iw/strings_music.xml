@@ -31,7 +31,6 @@
     <string name="music_p2_shuffle">"ערבוב"</string>
     <string name="music_p2_stop">"עצירה"</string>
     <string name="music_p2_this_device">"המכשיר הזה"</string>
-    <string name="music_p2_up_next">"הבא בתור"</string>
     <string name="music_p2_waiting_for_approval">"ממתין לאישור…"</string>
     <string name="music_p2_downloading_pct">"מוריד · %1$d%%"</string>
     <string name="music_p2_connected_as">"מחוברים בתור %1$s"</string>

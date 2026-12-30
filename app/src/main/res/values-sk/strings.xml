@@ -719,7 +719,6 @@
     <string name="layout_modern_sidebar">Moderný bočný panel</string>
     <string name="layout_modern_sidebar_sub">Povoliť plávajúcu bočnú navigáciu.</string>
     <string name="layout_modern_sidebar_blur">Rozmazanie bočného panelu</string>
-    <string name="layout_modern_sidebar_blur_sub">Prepínať efekt rozmazania pre moderný bočný panel.</string>
     <string name="layout_fullscreen_hero_backdrop">Celostránkové pozadie hero sekcie</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Rozšíriť pozadie hero sekcie na celú obrazovku.</string>
     <string name="layout_classic_focus_gradient">Gradient zameranej položky</string>
@@ -3207,7 +3206,6 @@
     <string name="addon_tracking_consent_unchecked">Nezačiarknuté</string>
     <string name="addon_tracking_consent_cancel">Zrušiť</string>
     <string name="addon_tracking_consent_install">Inštalovať</string>
-    <string name="library_empty_title">Žiadne položky na zobrazenie</string>
     <string name="library_empty_local_hint">Zmeňte filtre alebo si začnite ukladať obľúbené položky, aby sa tu zobrazili</string>
     <string name="library_empty_trakt_hint">Zmeňte filtre alebo použite tlačidlo + v detailoch na pridanie položiek do zoznamu sledovaných alebo iných zoznamov</string>
     <string name="library_empty_simkl_hint">Zmeňte filtre alebo použite tlačidlo + v detailoch na pridanie položiek do stavu v službe Simkl</string>
@@ -3450,4 +3448,8 @@
     <string name="subtitle_on">Zapnuté</string>
     <string name="livetv_guide_filter_unknown_help">Zapnite vo filtroch kanálov Zahrnúť neznáme jazyky, aby sa zobrazili streamy bez označenia jazyka.</string>
     <string name="settings_integrations_subtitle">Vaše účty na sledovanie a služby, s ktorými Nuvio pracuje</string>
+    <string name="playback_recognize_openings">Rozpoznávať úvodné zvučky podľa zvuku</string>
+    <string name="playback_recognize_openings_sub">Nájde zvučku podľa hudby v prehrávanom súbore tak, že porovná epizódy série medzi sebou a s otvorenou databázou nuvio-openings na GitHube. Zvuk nikdy neopustí toto zariadenie.</string>
+    <string name="playback_share_openings">Zdieľať nájdené zvučky</string>
+    <string name="playback_share_openings_sub">Odošle časy a odtlačok zvučky do tejto verejnej databázy spolu s epizódou a veľkosťou, dĺžkou a hašovaným názvom súboru. Nič o vás ani o vašich doplnkoch.</string>
 </resources>

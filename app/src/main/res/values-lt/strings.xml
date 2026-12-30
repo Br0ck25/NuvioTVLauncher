@@ -330,7 +330,6 @@
     <string name="layout_modern_sidebar">Moderni šoninė juosta</string>
     <string name="layout_modern_sidebar_sub">Įjungti plaukiojančią šoninę navigaciją.</string>
     <string name="layout_modern_sidebar_blur">Modernios šoninės juostos suliejimas</string>
-    <string name="layout_modern_sidebar_blur_sub">Perjungti suliejimo efektą modernios šoninės juostos paviršiams.</string>
     <string name="layout_show_hero">Rodyti pagrindinę (hero) dalį</string>
     <string name="layout_show_hero_sub">Rodyti pagrindinius elementus pradinio ekrano viršuje.</string>
     <string name="layout_show_discover">Rodyti arba slėpti „Atrasti“</string>
@@ -3113,7 +3112,6 @@
         <item quantity="many">"%d serijos"</item>
         <item quantity="other">"%d serijų"</item>
     </plurals>
-    <string name="library_empty_title">"Nėra ką rodyti"</string>
     <string name="library_empty_local_hint">"Pakeiskite filtrus arba išsaugokite mėgstamus, kad juos čia matytumėte"</string>
     <string name="library_empty_trakt_hint">"Pakeiskite filtrus arba informacijoje spauskite +, kad pridėtumėte į žiūrėjimo sąrašą ar kitus sąrašus"</string>
     <string name="library_empty_simkl_hint">"Pakeiskite filtrus arba informacijoje spauskite +, kad pridėtumėte prie Simkl būsenos"</string>
@@ -3252,4 +3250,8 @@
     <string name="subtitle_on">Įjungta</string>
     <string name="livetv_guide_filter_unknown_help">Kanalų filtruose įjunkite „Įtraukti nežinomas kalbas“, kad matytumėte srautus be kalbos žymės.</string>
     <string name="settings_integrations_subtitle">Jūsų sekimo paskyros ir paslaugos, su kuriomis veikia Nuvio</string>
+    <string name="playback_recognize_openings">Atpažinti įžangas iš garso</string>
+    <string name="playback_recognize_openings_sub">Randa įžangą pagal jos muziką leidžiamame faile, lygindama sezono serijas tarpusavyje ir su atvira duomenų baze nuvio-openings „GitHub“ svetainėje. Garsas niekada nepalieka šio įrenginio.</string>
+    <string name="playback_share_openings">Dalytis rastomis įžangomis</string>
+    <string name="playback_share_openings_sub">Siunčia laikus ir įžangos atspaudą į tą viešą duomenų bazę kartu su serija ir failo dydžiu, trukme bei maišos pavadinimu. Nieko apie jus ar jūsų priedus.</string>
 </resources>

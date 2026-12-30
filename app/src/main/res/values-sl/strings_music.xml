@@ -28,7 +28,6 @@
     <string name="music_p2_shuffle">"Naključno"</string>
     <string name="music_p2_stop">"Ustavi"</string>
     <string name="music_p2_this_device">"Ta naprava"</string>
-    <string name="music_p2_up_next">"Naprej"</string>
     <string name="music_p2_waiting_for_approval">"Čakanje na odobritev…"</string>
     <string name="music_p2_downloading_pct">"Prenašanje · %1$d%%"</string>
     <string name="music_p2_connected_as">"Povezan kot %1$s"</string>

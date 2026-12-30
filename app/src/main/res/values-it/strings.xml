@@ -857,7 +857,6 @@
     <string name="layout_modern_sidebar">Barra laterale Moderna</string>
     <string name="layout_modern_sidebar_sub">Abilita la navigazione con barra laterale fluttuante.</string>
     <string name="layout_modern_sidebar_blur">Sfocatura barra laterale Moderna</string>
-    <string name="layout_modern_sidebar_blur_sub">Attiva/disattiva l\'effetto sfocatura per le superfici della barra laterale moderna.</string>
     <string name="layout_fullscreen_hero_backdrop">Sfondo Hero a schermo intero</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Espandi lo sfondo hero per riempire tutto lo schermo.</string>
     <string name="layout_classic_focus_gradient">Sfumatura elemento selezionato</string>
@@ -3118,7 +3117,6 @@
     <string name="subtitle_style_text_color_hdr">Colore del testo (HDR)</string>
     <string name="subtitle_style_text_opacity_hdr">Opacità del testo (HDR)</string>
     <string name="subtitle_style_brightness_hdr">Luminosità (HDR)</string>
-    <string name="library_empty_title">Nessun elemento da mostrare</string>
     <string name="library_empty_local_hint">Cambia i filtri o inizia a salvare i tuoi preferiti per vederli qui</string>
     <string name="library_empty_trakt_hint">Cambia i filtri o usa il tasto + nei dettagli per aggiungere elementi alla lista da guardare o alle tue liste</string>
     <string name="library_empty_simkl_hint">Cambia i filtri o usa il tasto + nei dettagli per aggiungere elementi a uno stato Simkl</string>
@@ -3275,4 +3273,8 @@
     <string name="subtitle_on">Attivo</string>
     <string name="livetv_guide_filter_unknown_help">Attiva Includi lingue sconosciute nei filtri dei canali per vedere i flussi senza lingua indicata.</string>
     <string name="settings_integrations_subtitle">I tuoi account di tracciamento e i servizi con cui funziona Nuvio</string>
+    <string name="playback_recognize_openings">Riconosci le sigle dal suono</string>
+    <string name="playback_recognize_openings_sub">Trova la sigla dalla sua musica nel file che riproduci, confrontando gli episodi della stagione tra loro e con il database aperto nuvio-openings su GitHub. L\'audio non lascia mai questo dispositivo.</string>
+    <string name="playback_share_openings">Condividi le sigle trovate</string>
+    <string name="playback_share_openings_sub">Invia i tempi e l\'impronta della sigla a quel database pubblico, con l\'episodio e la dimensione, la durata e il nome cifrato (hash) del file. Nulla su di te o sui tuoi componenti aggiuntivi.</string>
 </resources>

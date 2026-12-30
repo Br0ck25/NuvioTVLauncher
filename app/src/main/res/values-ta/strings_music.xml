@@ -32,7 +32,6 @@
     <string name="music_p2_shuffle">"கலக்கி தேர்வு"</string>
     <string name="music_p2_stop">"நிறுத்து"</string>
     <string name="music_p2_this_device">"இந்தச் சாதனம்"</string>
-    <string name="music_p2_up_next">"அடுத்து"</string>
     <string name="music_p2_waiting_for_approval">"அனுமதிக்காக காத்திருக்கிறது…"</string>
     <string name="music_p2_downloading_pct">"பதிவிறக்குகிறது · %1$d%%"</string>
     <string name="music_p2_connected_as">"%1$s ஆக இணைக்கப்பட்டுள்ளது"</string>

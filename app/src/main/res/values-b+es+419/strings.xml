@@ -1039,7 +1039,6 @@
     <string name="layout_modern_sidebar">Barra Lateral Moderna</string>
     <string name="layout_modern_sidebar_sub">Habilitar la navegación de la barra lateral flotante.</string>
     <string name="layout_modern_sidebar_blur">Desenfocar Barra Lateral Moderna</string>
-    <string name="layout_modern_sidebar_blur_sub">Activar el efecto de desenfoque para las superficies de la barra lateral moderna.</string>
     <string name="layout_fullscreen_hero_backdrop">Fondo principal en pantalla completa</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Expande el fondo principal para que ocupe toda la pantalla.</string>
     <string name="layout_classic_focus_gradient">Degradado del elemento enfocado</string>
@@ -2016,7 +2015,6 @@
     <string name="library_status_dropped">Abandonado</string>
     <string name="library_syncing_library">Sincronizando biblioteca…</string>
     <string name="library_type_all">Todo</string>
-    <string name="library_empty_title">No hay elementos para mostrar</string>
     <string name="library_empty_local_hint">Cambia los filtros o guarda tus favoritos para verlos aquí.</string>
     <string name="library_empty_trakt_hint">Cambia los filtros o usa + en los detalles para agregar títulos a tu lista de seguimiento o a tus listas.</string>
     <string name="library_empty_simkl_hint">Cambia los filtros o usa + en los detalles para agregar títulos a un estado de Simkl.</string>

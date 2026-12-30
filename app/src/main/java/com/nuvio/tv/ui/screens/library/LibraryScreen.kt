@@ -83,6 +83,7 @@ import com.nuvio.tv.domain.model.LibraryEntry
 import com.nuvio.tv.ui.components.rememberCardDeal
 import com.nuvio.tv.ui.screens.collection.CollectionItemPreview
 import com.nuvio.tv.ui.screens.collection.withMissingFrom
+import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 
 private const val KEY_REPEAT_THROTTLE_MS = 80L
 
@@ -243,7 +244,7 @@ fun LibraryScreen(
                 focused = requestLibraryFocus { restoreRequester.requestFocus() }
             }
             if (!focused) {
-                requestLibraryFocus { primaryFocusRequester.requestFocus() }
+                primaryFocusRequester.requestFocusAfterFrames() // At once, the title has the focus but never lights up
             }
             pendingPrimaryFocus = false
         }
@@ -408,7 +409,7 @@ fun LibraryScreen(
                     val title = when {
                         uiState.sourceMode == LibrarySourceMode.TRAKT && !uiState.isSourceAvailable -> stringResource(R.string.library_empty_trakt_not_auth_title)
                         uiState.sourceMode == LibrarySourceMode.SIMKL && !uiState.isSourceAvailable -> stringResource(R.string.library_empty_simkl_not_auth_title)
-                        else -> stringResource(R.string.library_empty_title)
+                        else -> stringResource(R.string.cloud_library_empty_title)
                     }
                     val subtitle = when {
                         uiState.sourceMode == LibrarySourceMode.TRAKT && !uiState.isSourceAvailable -> stringResource(R.string.library_empty_trakt_not_auth_subtitle)

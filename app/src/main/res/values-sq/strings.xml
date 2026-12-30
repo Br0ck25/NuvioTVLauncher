@@ -791,7 +791,6 @@
     <string name="layout_modern_sidebar">Shiriti anësor modern</string>
     <string name="layout_modern_sidebar_sub">Aktivizo navigimin me shirit anësor lundrues.</string>
     <string name="layout_modern_sidebar_blur">Turbullimi i shiritit anësor modern</string>
-    <string name="layout_modern_sidebar_blur_sub">Aktivizo ose çaktivizo efektin e turbullimit për sipërfaqet e shiritit anësor modern.</string>
     <string name="layout_fullscreen_hero_backdrop">Sfond hero në ekran të plotë</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Zgjero sfondin e hero-s për të mbushur gjithë ekranin.</string>
     <string name="layout_classic_focus_gradient">Gradienti i artikullit të fokusuar</string>
@@ -3087,7 +3086,6 @@
     <string name="library_sort_released_desc">"Publikimi ↓"</string>
     <string name="library_sort_released_asc">"Publikimi ↑"</string>
     <string name="library_error_sort_failed">"Radha e renditjes nuk u ngarkua dot. Po shfaqet radha e ofruesit."</string>
-    <string name="library_empty_title">"S\'ka elemente për t\'u shfaqur"</string>
     <string name="library_empty_local_hint">"Ndrysho filtrat ose fillo të ruash të preferuarat për t\'i parë këtu"</string>
     <string name="library_empty_trakt_hint">"Ndrysho filtrat ose përdor + te detajet për të shtuar te lista e shikimit ose listat"</string>
     <string name="library_empty_simkl_hint">"Ndrysho filtrat ose përdor + te detajet për të shtuar te një status Simkl"</string>
@@ -3268,4 +3266,8 @@
     <string name="subtitle_on">Aktiv</string>
     <string name="livetv_guide_filter_unknown_help">Aktivizo “Përfshi gjuhët e panjohura” te filtrat e kanaleve për të parë transmetimet pa etiketë gjuhe.</string>
     <string name="settings_integrations_subtitle">Llogaritë e tua të ndjekjes dhe shërbimet me të cilat punon Nuvio</string>
+    <string name="playback_recognize_openings">Njih hyrjet nga tingulli</string>
+    <string name="playback_recognize_openings_sub">Gjen hyrjen nga muzika e saj në skedarin që luani, duke krahasuar episodet e sezonit me njëri-tjetrin dhe me bazën e hapur nuvio-openings në GitHub. Tingulli nuk del kurrë nga kjo pajisje.</string>
+    <string name="playback_share_openings">Ndaj hyrjet e gjetura</string>
+    <string name="playback_share_openings_sub">Dërgon kohët dhe gjurmën e hyrjes te ajo bazë publike, bashkë me episodin dhe madhësinë, kohëzgjatjen dhe emrin e hash-uar të skedarit. Asgjë për ju ose shtesat tuaja.</string>
 </resources>

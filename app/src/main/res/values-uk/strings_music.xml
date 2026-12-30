@@ -33,7 +33,6 @@
     <string name="music_p2_shuffle">"Перемішати"</string>
     <string name="music_p2_stop">"Стоп"</string>
     <string name="music_p2_this_device">"Цей пристрій"</string>
-    <string name="music_p2_up_next">"Далі"</string>
     <string name="music_p2_waiting_for_approval">"Очікування підтвердження…"</string>
     <string name="music_p2_downloading_pct">"Завантаження · %1$d%%"</string>
     <string name="music_p2_connected_as">"Підключено як %1$s"</string>

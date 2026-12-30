@@ -1055,7 +1055,6 @@
     <string name="layout_modern_sidebar">Thanh bên hiện đại</string>
     <string name="layout_modern_sidebar_sub">Bật thanh điều hướng nổi.</string>
     <string name="layout_modern_sidebar_blur">Làm mờ Thanh bên Hiện đại</string>
-    <string name="layout_modern_sidebar_blur_sub">Bật/tắt hiệu ứng làm mờ thanh bên trong giao diện Hiện đại.</string>
     <string name="layout_fullscreen_hero_backdrop">Phông nền Khu vực Nổi bật toàn màn hình</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Mở rộng phông nền Khu vực Nổi bật để lấp đầy toàn bộ màn hình.</string>
     <string name="layout_classic_focus_gradient">Dải màu chuyển tiếp mục đang chọn</string>
@@ -2068,7 +2067,6 @@
     <string name="library_status_dropped">Đã bỏ</string>
     <string name="library_syncing_library">Đang đồng bộ thư viện\u2026</string>
     <string name="library_type_all">Tất cả</string>
-    <string name="library_empty_title">Không có mục nào để hiển thị</string>
     <string name="library_empty_local_hint">Thay đổi bộ lọc hoặc bắt đầu lưu các mục yêu thích để xem tại đây</string>
     <string name="library_empty_trakt_hint">Thay đổi bộ lọc hoặc sử dụng dấu + trong chi tiết để thêm các mục vào danh sách theo dõi hoặc danh sách khác</string>
     <string name="library_empty_simkl_hint">Thay đổi bộ lọc hoặc sử dụng dấu + trong chi tiết để thêm các mục vào trạng thái Simkl</string>
@@ -3524,4 +3522,8 @@
     <string name="discover_loading">Đang tải...</string>
     <string name="livetv_guide_filter_unknown_help">Bật Gồm cả ngôn ngữ không xác định trong bộ lọc kênh để hiện các luồng không gắn nhãn ngôn ngữ.</string>
     <string name="settings_integrations_subtitle">Các tài khoản theo dõi của bạn và những dịch vụ Nuvio hoạt động cùng</string>
+    <string name="playback_recognize_openings">Nhận diện đoạn mở đầu qua âm thanh</string>
+    <string name="playback_recognize_openings_sub">Tìm đoạn mở đầu qua nhạc trong tệp bạn phát, bằng cách so sánh các tập trong mùa với nhau và với cơ sở dữ liệu mở nuvio-openings trên GitHub. Âm thanh không bao giờ rời khỏi thiết bị này.</string>
+    <string name="playback_share_openings">Chia sẻ đoạn mở đầu tìm được</string>
+    <string name="playback_share_openings_sub">Gửi thời điểm và dấu vân âm của đoạn mở đầu tới cơ sở dữ liệu công khai đó, kèm tập phim cùng kích thước, thời lượng và tên đã băm của tệp. Không có gì về bạn hay tiện ích của bạn.</string>
 </resources>

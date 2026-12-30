@@ -1055,7 +1055,6 @@
     <string name="layout_modern_sidebar">Barre latérale moderne</string>
     <string name="layout_modern_sidebar_sub">Activer la navigation par barre latérale flottante.</string>
     <string name="layout_modern_sidebar_blur">Flou de la barre latérale moderne</string>
-    <string name="layout_modern_sidebar_blur_sub">Activer ou désactiver l’effet de flou sur les surfaces de la barre latérale moderne.</string>
     <string name="layout_fullscreen_hero_backdrop">Arrière-plan du hero en plein écran</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Étendre l’arrière-plan du hero pour remplir tout l’écran.</string>
     <string name="layout_classic_focus_gradient">Dégradé de l’élément sélectionné</string>
@@ -2069,7 +2068,6 @@
     <string name="library_status_dropped">Abandonnés</string>
     <string name="library_syncing_library">Synchronisation de la bibliothèque…</string>
     <string name="library_type_all">Tout</string>
-    <string name="library_empty_title">Aucun élément à afficher</string>
     <string name="library_empty_local_hint">Modifiez vos filtres ou commencez à enregistrer vos favoris pour les voir ici.</string>
     <string name="library_empty_trakt_hint">Modifiez vos filtres ou utilisez + dans les détails pour ajouter des éléments à la liste de suivi ou à des listes.</string>
     <string name="library_empty_simkl_hint">Modifiez vos filtres ou utilisez + dans les détails pour ajouter des éléments à un statut Simkl.</string>
@@ -3278,4 +3276,8 @@
     <string name="subtitle_on">Activé</string>
     <string name="livetv_guide_filter_unknown_help">Activez « Inclure les langues inconnues » dans les filtres de chaînes pour afficher les flux sans langue indiquée.</string>
     <string name="settings_integrations_subtitle">Vos comptes de suivi et les services avec lesquels Nuvio fonctionne</string>
+    <string name="playback_recognize_openings">Reconnaître les génériques au son</string>
+    <string name="playback_recognize_openings_sub">Trouve le générique grâce à sa musique dans le fichier que vous lisez, en comparant les épisodes de la saison entre eux et avec la base ouverte nuvio-openings sur GitHub. Le son ne quitte jamais cet appareil.</string>
+    <string name="playback_share_openings">Partager les génériques trouvés</string>
+    <string name="playback_share_openings_sub">Envoie les temps et l\'empreinte du générique à cette base publique, avec l\'épisode ainsi que la taille, la durée et le nom haché du fichier. Rien sur vous ni sur vos extensions.</string>
 </resources>

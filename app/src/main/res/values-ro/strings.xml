@@ -1029,7 +1029,6 @@
     <string name="layout_modern_sidebar">Bară laterală modernă</string>
     <string name="layout_modern_sidebar_sub">Activează bara laterală plutitoare de navigare.</string>
     <string name="layout_modern_sidebar_blur">Estompare bară laterală modernă</string>
-    <string name="layout_modern_sidebar_blur_sub">Activează sau dezactivează efectul de blur pentru bara laterală modernă.</string>
     <string name="layout_fullscreen_hero_backdrop">Fundal principal pe tot ecranul</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Extinde imaginea de fundal a secțiunii principale pe tot ecranul.</string>
     <string name="layout_classic_focus_gradient">Gradient pentru elementul selectat</string>
@@ -2009,7 +2008,6 @@
     <string name="library_status_dropped">Abandonate</string>
     <string name="library_syncing_library">Se sincronizează Biblioteca\u2026</string>
     <string name="library_type_all">Toate</string>
-    <string name="library_empty_title">Nimic de afișat</string>
     <string name="library_empty_local_hint">Schimbă filtrele sau începe să salvezi titlurile preferate ca să apară aici</string>
     <string name="library_empty_trakt_hint">Schimbă filtrele sau folosește + în detalii pentru a adăuga titluri în lista de vizionat sau în alte liste</string>
     <string name="library_empty_simkl_hint">Schimbă filtrele sau folosește + în detalii pentru a adăuga titluri la un status Simkl</string>
@@ -3272,4 +3270,8 @@
     <string name="subtitle_on">Activat</string>
     <string name="livetv_guide_filter_unknown_help">Activează Include limbile necunoscute în filtrele de canale pentru a vedea fluxurile fără etichetă de limbă.</string>
     <string name="settings_integrations_subtitle">Conturile tale de urmărire și serviciile cu care funcționează Nuvio</string>
+    <string name="playback_recognize_openings">Recunoaște genericele după sunet</string>
+    <string name="playback_recognize_openings_sub">Găsește genericul după muzica lui în fișierul redat, comparând episoadele sezonului între ele și cu baza de date deschisă nuvio-openings de pe GitHub. Sunetul nu părăsește niciodată acest dispozitiv.</string>
+    <string name="playback_share_openings">Distribuie genericele găsite</string>
+    <string name="playback_share_openings_sub">Trimite timpii și amprenta genericului către acea bază de date publică, împreună cu episodul și dimensiunea, durata și numele cu hash al fișierului. Nimic despre tine sau suplimentele tale.</string>
 </resources>

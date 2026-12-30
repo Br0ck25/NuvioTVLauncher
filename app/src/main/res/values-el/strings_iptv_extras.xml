@@ -463,7 +463,7 @@
     <string name="iptv_sports_follow_more">" και %1$d ακόμα"</string>
     <string name="iptv_sports_arrange_my_sports">Τακτοποίηση των Αθλημάτων μου</string>
     <string name="iptv_sports_arrange_my_sports_hint">Η σειρά των σειρών των ομάδων και των λιγκών σας στα Αθλήματά μου</string>
-    <string name="iptv_sports_your_region">Η περιοχή σας</string>
+    <string name="iptv_sports_your_region">Πρωταθλήματα από</string>
     <string name="iptv_sports_your_region_hint">Το «Όλα τα γεγονότα» δείχνει τις λίγκες της περιοχής σας, συν ό,τι ακολουθείτε</string>
     <string name="iptv_sports_region_name_this_tv">%1$s (αυτή η συσκευή)</string>
     <string name="iptv_sports_hide_scores_hint">Για όταν παρακολουθείτε σε catch-up ή αργότερα. Οι αγώνες δείχνουν ποιοι παίζουν και πότε, αλλά όχι το σκορ</string>
@@ -1456,4 +1456,6 @@
     <string name="iptv_sports_hint_autoplay">Ζωντανοί αγώνες: OK για προβολή σε πλήρη οθόνη  ·  Κρατήστε πατημένο το OK για πληροφορίες αγώνα</string>
     <string name="iptv_sports_hint_autoplay_rows">Ζωντανοί αγώνες: OK για προβολή σε πλήρη οθόνη  ·  Κρατήστε πατημένο το OK για πληροφορίες αγώνα  ·  ◀ ▶ μέσα από μια σειρά</string>
     <string name="iptv_sports_hub_live_autoplay">OK για προβολή σε πλήρη οθόνη  ·  Κρατήστε πατημένο το OK για πληροφορίες αγώνα</string>
+    <string name="iptv_sports_spread">Χάντικαπ πόντων</string>
+    <string name="iptv_sports_spread_hint">Δείχνει το φαβορί και τη γραμμή στοιχήματος στους αγώνες, όπως KC -3.5. Κατά τη διάρκεια και μετά τον αγώνα, ✓ σημαίνει ότι το φαβορί καλύπτει το χάντικαπ και ✗ ότι δεν το καλύπτει. Οι γραμμές έρχονται από το ESPN, που δεν έχει για κάποιες λίγκες και για αγώνες μετά από λίγες μέρες</string>
 </resources>

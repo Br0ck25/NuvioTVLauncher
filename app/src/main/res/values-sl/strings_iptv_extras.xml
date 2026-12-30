@@ -463,7 +463,7 @@
     <string name="iptv_sports_follow_more">" in še %1$d"</string>
     <string name="iptv_sports_arrange_my_sports">Uredi Moj šport</string>
     <string name="iptv_sports_arrange_my_sports_hint">Vrstni red vrstic vaših ekip in lig na Mojem športu</string>
-    <string name="iptv_sports_your_region">Vaša regija</string>
+    <string name="iptv_sports_your_region">Lige iz</string>
     <string name="iptv_sports_your_region_hint">Vsi dogodki prikazujejo lige vaše regije in vse, kar spremljate</string>
     <string name="iptv_sports_region_name_this_tv">%1$s (ta naprava)</string>
     <string name="iptv_sports_hide_scores_hint">Za gledanje z zamikom ali pozneje. Tekme prikazujejo, kdo igra in kdaj, ne pa rezultata</string>
@@ -1456,4 +1456,6 @@
     <string name="iptv_sports_hint_autoplay">Tekme v živo: OK za ogled čez cel zaslon  ·  Pridržite OK za podatke o tekmi</string>
     <string name="iptv_sports_hint_autoplay_rows">Tekme v živo: OK za ogled čez cel zaslon  ·  Pridržite OK za podatke o tekmi  ·  ◀ ▶ po vrstici</string>
     <string name="iptv_sports_hub_live_autoplay">OK za ogled čez cel zaslon  ·  Pridržite OK za podatke o tekmi</string>
+    <string name="iptv_sports_spread">Točkovni hendikep</string>
+    <string name="iptv_sports_spread_hint">Pri tekmah pokaže favorita in stavno linijo, na primer KC -3.5. Med tekmo in po njej ✓ pomeni, da favorit pokriva hendikep, ✗ pa, da ga ne. Linije so iz ESPN-a, ki jih nima za nekatere lige in za tekme, oddaljene več kot nekaj dni</string>
 </resources>

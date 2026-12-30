@@ -124,6 +124,7 @@ internal fun settingsSearchCatalogue(
         row(R.string.iptv_settings_show_category, R.string.iptv_settings_like_drama_or_sports)
         row(R.string.iptv_settings_show_progress_bar, R.string.iptv_settings_how_far_into_the_show_you_are)
         row(R.string.iptv_settings_show_description, R.string.iptv_settings_the_text_about_the_show)
+        row(R.string.mui_disp_artwork, R.string.mui_disp_artwork_note)
         row(R.string.iptv_settings_show_channel_names, R.string.iptv_settings_off_just_numbers_and_logos_which_leaves_more)
         row(R.string.iptv_settings_two_line_channel_names, R.string.iptv_settings_two_line_channel_names_desc)
         row(R.string.iptv_settings_detailed_guide_rows, R.string.iptv_settings_detailed_guide_rows_desc)
@@ -151,6 +152,8 @@ internal fun settingsSearchCatalogue(
         row(R.string.iptv_settings_land_on_channel_names_like_a_cable_box, R.string.iptv_settings_picking_a_group_lands_on_the_channel_names)
         row(R.string.iptv_settings_groups_on_hold_left, R.string.iptv_settings_groups_on_hold_left_hint)
         row(R.string.iptv_settings_overlay_mode, R.string.iptv_settings_left_while_watching_shows_channels_and_schedules_over)
+        row(R.string.iptv_settings_overlay_keep_list_open_when_changing_channel, R.string.iptv_settings_ok_on_another_channel_switches_to_it_and)
+        row(R.string.iptv_settings_overlay_show_schedule_and_details_beside_the_list, R.string.iptv_settings_the_highlighted_channel_s_upcoming_shows_and_what)
         row(R.string.iptv_settings_channel_up_down_moves_within, R.string.iptv_settings_which_channels_up_and_down_or_ch_and)
         row(R.string.iptv_settings_channel_surfing_browse_before_switching, R.string.iptv_settings_up_down_and_ch_ch_show_what_s)
         row(R.string.iptv_settings_reverse_channel_up_down, R.string.iptv_settings_up_goes_to_the_previous_channel_instead_of)
@@ -291,6 +294,8 @@ internal fun settingsSearchCatalogue(
         row("Arrange My Sports", "The order of your teams' and leagues' rows on My Sports")
         row("Your Region", "All Events shows your region's leagues, plus anything you follow")
         row("Hide Scores", "For when you're watching on catch-up or later. Games show who's playing and when, but not the score")
+        row("Match Card Design", "The look of the game cards on the Sports page")
+        row("Point Spread", "Shows the favorite and the betting line on games, like KC -3.5")
         row("Score on the Info Bar", "Shows the live score on Live TV's info bar while you watch a game")
         row("Pinned Scoreboards", "Pin up to 3 live games (from the info bar or a game's page) and their scores stay in the top-left corner while you watch. Off: the pin button is hidden")
         row("Score Pop-ups While Watching", "When the game you're watching full screen scores, a card shows the new score and where the team now sits in the live table. OK on it opens the game panel")
@@ -354,7 +359,7 @@ internal fun settingsSearchCatalogue(
         fun look(title: Int, description: Int) = row(string(title), string(description) + before)
         if (!essentialMode) { // As LayoutSidebarSection
             if (!phone) look(R.string.layout_modern_sidebar, R.string.layout_modern_sidebar_sub)
-            if (menuBlurs) look(R.string.layout_modern_sidebar_blur, R.string.layout_modern_sidebar_blur_sub)
+            if (menuBlurs) look(R.string.layout_modern_sidebar_blur, R.string.layout_modern_sidebar_glass_sub)
             if (!phone) look(R.string.layout_hide_floating_pill, R.string.layout_hide_floating_pill_sub)
             if (!phone) look(R.string.layout_collapse_sidebar, R.string.layout_collapse_sidebar_sub)
         }
@@ -402,6 +407,8 @@ internal fun settingsSearchCatalogue(
         }
         playback(PlaybackSection.SKIP_SEGMENTS) {
             row(R.string.playback_skip_intro, R.string.playback_skip_intro_sub)
+            row(R.string.playback_recognize_openings, R.string.playback_recognize_openings_sub)
+            row(R.string.playback_share_openings, R.string.playback_share_openings_sub)
         }
         playback(PlaybackSection.PLAYER_INTERFACE) {
             row(R.string.playback_loading_overlay, R.string.playback_loading_overlay_sub)
@@ -495,6 +502,7 @@ internal fun settingsSearchCatalogue(
             row(R.string.launcher_settings_interface_size, R.string.launcher_settings_interface_size_desc)
             row(R.string.launcher_settings_text_size, R.string.launcher_settings_text_size_desc)
             row(R.string.layout_fullscreen_hero_backdrop, R.string.layout_fullscreen_hero_backdrop_sub)
+            if (!com.nuvio.tv.mobile.MobileMode.phoneDevice && !com.nuvio.tv.mobile.MobileMode.scaffoldShown) row(R.string.layout_background_mode, R.string.layout_background_mode_sub)
             row(R.string.layout_classic_focus_gradient, R.string.layout_classic_focus_gradient_sub)
             row(R.string.layout_show_hero, R.string.layout_show_hero_sub)
     }
@@ -520,6 +528,7 @@ internal fun settingsSearchCatalogue(
             row(R.string.layout_always_show_landscape_clearlogo, R.string.layout_always_show_landscape_clearlogo_sub)
     }
     if (!essentialMode) layout(LayoutSection.DETAIL_PAGE) {
+            if (!com.nuvio.tv.mobile.MobileMode.scaffoldShown) row(R.string.layout_background_mode, R.string.layout_background_mode_sub)
             row(R.string.layout_episode_options_overlay, R.string.layout_episode_options_overlay_sub)
             row(R.string.layout_season_posters, R.string.layout_season_posters_sub)
             row(R.string.layout_blur_unwatched, R.string.layout_blur_unwatched_sub)

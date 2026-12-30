@@ -1630,7 +1630,6 @@
     <string name="library_status_dropped">"Abandonado"</string>
     <string name="library_syncing_library">"A sincronizar a biblioteca\u2026"</string>
     <string name="library_type_all">"Todos"</string>
-    <string name="library_empty_title">"Nenhum item para apresentar"</string>
     <string name="library_empty_trakt_not_auth_title">"Trakt não ligado"</string>
     <string name="library_empty_simkl_not_auth_title">"Simkl não ligado"</string>
     <string name="library_list_create_dialog_title">"Criar lista"</string>
@@ -2797,7 +2796,6 @@
     <string name="layout_modern_desc">"Destaque fixo com uma única fila ativa para explorar mais depressa"</string>
     <string name="layout_hero_catalogs_sub">"Selecione um ou mais catálogos para o conteúdo em destaque."</string>
     <string name="layout_hide_floating_pill_sub">"Ocultar o indicador de navegação flutuante no ecrã principal."</string>
-    <string name="layout_modern_sidebar_blur_sub">"Ativar ou desativar o desfoque nas superfícies da barra lateral moderna."</string>
     <string name="layout_fullscreen_hero_backdrop_sub">"Expandir a imagem de destaque para preencher o ecrã inteiro."</string>
     <string name="layout_classic_focus_gradient_sub">"Misturar as cores das imagens no lado direito do ecrã principal Clássico."</string>
     <string name="layout_discover_location_in_sidebar_desc">"Descobrir tem o seu próprio item no painel lateral."</string>
@@ -3178,4 +3176,8 @@
     <string name="subtitle_on">Ligado</string>
     <string name="livetv_guide_filter_unknown_help">Ative Incluir idiomas desconhecidos nos filtros de canais para ver sinais sem idioma indicado.</string>
     <string name="settings_integrations_subtitle">Suas contas de rastreamento e os serviços com que o Nuvio funciona</string>
+    <string name="playback_recognize_openings">Reconhecer aberturas pelo som</string>
+    <string name="playback_recognize_openings_sub">Encontra a abertura pela música no arquivo que você reproduz, comparando os episódios da temporada entre si e com o banco de dados aberto nuvio-openings no GitHub. O som nunca sai deste dispositivo.</string>
+    <string name="playback_share_openings">Compartilhar aberturas encontradas</string>
+    <string name="playback_share_openings_sub">Envia os tempos e a impressão digital da abertura para esse banco de dados público, com o episódio e o tamanho, a duração e o nome em hash do arquivo. Nada sobre você ou seus complementos.</string>
 </resources>

@@ -685,7 +685,6 @@
     <string name="layout_modern_sidebar">நவீன பக்கப்பட்டி</string>
     <string name="layout_modern_sidebar_sub">மிதக்கும் பக்கப்பட்டி வழிசெலுத்தலை இயக்கு.</string>
     <string name="layout_modern_sidebar_blur">நவீன பக்கப்பட்டி மங்கல்</string>
-    <string name="layout_modern_sidebar_blur_sub">நவீன பக்கப்பட்டி மேற்பரப்புகளுக்கான மங்கல் விளைவை மாற்று.</string>
     <string name="layout_fullscreen_hero_backdrop">முழுத்திரை ஹீரோ பின்னணி</string>
     <string name="layout_fullscreen_hero_backdrop_sub">ஹீரோ பின்னணியை முழு திரைக்கும் விரிவாக்கு.</string>
     <string name="layout_classic_focus_gradient">கவனிக்கப்பட்ட உருப்படி கிரேடியன்ட்</string>
@@ -2891,7 +2890,6 @@
     <string name="library_status_on_hold">"நிறுத்தி வைத்தது"</string>
     <string name="library_status_completed">"முடித்தது"</string>
     <string name="library_status_dropped">"கைவிட்டது"</string>
-    <string name="library_empty_title">"காட்ட எதுவும் இல்லை"</string>
     <string name="library_empty_local_hint">"வடிகட்டிகளை மாற்றவும், அல்லது பிடித்தவற்றைச் சேமித்து இங்கே காணவும்"</string>
     <string name="library_empty_trakt_hint">"வடிகட்டிகளை மாற்றவும், அல்லது விவரங்களில் + மூலம் பார்க்க வேண்டிய பட்டியலிலோ பட்டியல்களிலோ சேர்க்கவும்"</string>
     <string name="library_empty_simkl_hint">"வடிகட்டிகளை மாற்றவும், அல்லது விவரங்களில் + மூலம் Simkl நிலையில் சேர்க்கவும்"</string>
@@ -3399,4 +3397,8 @@
     <string name="subtitle_on">இயக்கத்தில்</string>
     <string name="livetv_guide_filter_unknown_help">மொழிக் குறி இல்லாத ஊட்டங்களைக் காட்ட சேனல் வடிகட்டிகளில் \'தெரியாத மொழிகளையும் சேர்\' என்பதை இயக்கவும்.</string>
     <string name="settings_integrations_subtitle">உங்கள் கண்காணிப்புக் கணக்குகள் மற்றும் Nuvio இணைந்து செயல்படும் சேவைகள்</string>
+    <string name="playback_recognize_openings">ஒலியால் தொடக்க இசையை அறிதல்</string>
+    <string name="playback_recognize_openings_sub">நீங்கள் இயக்கும் கோப்பில் தொடக்கத்தை அதன் இசையால் கண்டறிகிறது; சீசனின் எபிசோடுகளை ஒன்றோடொன்றும் GitHub-இல் உள்ள nuvio-openings திறந்த தரவுத்தளத்துடனும் ஒப்பிடுகிறது. ஒலி இந்தச் சாதனத்தை விட்டு ஒருபோதும் வெளியேறாது.</string>
+    <string name="playback_share_openings">கண்டறிந்த தொடக்கங்களைப் பகிர்</string>
+    <string name="playback_share_openings_sub">நேரங்களையும் தொடக்கத்தின் கைரேகையையும் அந்தப் பொதுத் தரவுத்தளத்துக்கு அனுப்புகிறது, எபிசோடு மற்றும் கோப்பின் அளவு, நீளம், ஹாஷ் செய்த பெயருடன். உங்களைப் பற்றியோ உங்கள் துணை நிரல்களைப் பற்றியோ எதுவும் இல்லை.</string>
 </resources>
