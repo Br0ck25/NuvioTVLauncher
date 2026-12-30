@@ -42,6 +42,16 @@ Everything since 1.3.0-beta.3.
 - Phones: in Settings, a section's name lines up with its options, and each page in the menu settings is one panel with its own arrows.
 - Phones: Music's integrations no longer offer to link with a phone, and their buttons all start at the left.
 - Signing in to Spotify: the page says that Google sign-in doesn't work there, and to use your Spotify email.
+- Sports: games are now found on channels and in guides written in Hebrew, Arabic, Russian, Greek, Chinese, Japanese, Korean and other alphabets.
+- Home, TV Guide and Sports scroll more smoothly: previews, tables and pictures further ahead wait until you stop, and the graphics chip is woken the moment you press a button.
+- Title pages and folders open more smoothly: the page before stays until the new one is there, without a dark flash or a jump in the shading.
+- Parental controls: restoring a backup and turning off the adult lock ask for the PIN first, and the PIN is hidden while you type it.
+- Google Drive backup: a copy of this device's setup is always saved before the first restore, and the restore stops if that copy can't be saved. Automatic backups are kept inside the app, the newest three.
+- The pages your phone opens from a QR code (add-ons, plugins, posters, badges, subtitle fonts, themes) now have a code in their address, so only someone who can see the TV can open them.
+- Home: holding OK on the Now Playing card to stop music or a radio station no longer opens Sports when a score takes its place.
+- Radio: the player on a TV, a tablet or a phone on its side has a card for the song on air, with Like and Playlist, and one for the station, with Favorite and Collections, so you can see what each button is for. The Info button that did nothing is gone.
+- Radio: the player no longer shows stray symbols after a song's name, or "(MP3)" after a station's.
+- Radio: ads that say they are one can't be liked or added to a playlist, and are not sent to Last.fm.
 - Add From Your Phone: the page your phone opens now has the TV's options too: Backup Servers, Sports Hub Only, Load Built-In Guide and User Agent.
 - Add From Your Phone: playlists, logins, portals and guides already on your TV can be changed from your phone, under Edit Existing. Saved passwords, links and MAC addresses are not shown there; leave them empty to keep them.
 - Music's Library: Artists and Albums now show the artists and albums of your liked songs, also the ones from Spotify. Opening an artist shows the songs you like by them and the albums those are from, and a button opens the full artist or album page.
