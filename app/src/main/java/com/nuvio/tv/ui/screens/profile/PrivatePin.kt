@@ -211,7 +211,7 @@ internal fun PinInputDialog(
     step: Int = 0
 ) {
     if (rememberPrivatePin()) PrivatePinDialog(title, null, length, if (wrong) 1 else 0, onConfirm, onDismiss)
-    else key(step) { TextInputDialog(title = title, initial = "", hint = hint, confirmLabel = confirmLabel, numeric = true, maxLength = maxLength, onDismiss = onDismiss, onConfirm = onConfirm) }
+    else key(step) { TextInputDialog(title = title, initial = "", hint = hint, confirmLabel = confirmLabel, numeric = true, secret = true, maxLength = maxLength, onDismiss = onDismiss, onConfirm = onConfirm) }
 }
 
 /** Chooses a PIN of four digits, as a profile's: typed twice, and saved by [onSave] when both are the same. */
