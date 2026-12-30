@@ -25,6 +25,7 @@ import com.nuvio.tv.ui.screens.home.HomeGearPins
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.LocalContext
 import com.nuvio.tv.core.apps.InstalledApp
+import com.nuvio.tv.core.launcher.AppForceStop
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.textBoxKeys
 
@@ -111,6 +112,13 @@ fun InstalledAppActionsDialog(
         NuvioMenuRow(stringResource(R.string.app_action_rename), modifier = if (movable) Modifier else Modifier.focusRequester(first), onClick = { renaming = true })
         if (iconChooser != null) NuvioMenuRow(stringResource(R.string.app_action_change_icon), onClick = { choosingIcon = true })
         if (canChangeBackground) NuvioMenuRow(stringResource(R.string.app_action_change_background), onClick = { choosingBackground = true })
+        val canForceStop = remember(context, app.packageName) { AppForceStop.canShow(context, app.packageName) }
+        if (canForceStop) {
+            NuvioMenuRow(
+                stringResource(R.string.app_action_force_stop),
+                onClick = { onDismiss(); AppForceStop.launch(context, app, onFallbackAppInfo = onAppInfo) }
+            )
+        }
         NuvioMenuRow(stringResource(R.string.app_action_info), onClick = { onDismiss(); onAppInfo() })
     }
 }

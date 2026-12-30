@@ -54,6 +54,16 @@ object DeviceCommands {
      */
     val SETUP_FALLBACKS = listOf(GOOGLE_TV_SETUP_FALLBACK, "com.google.android.setupwraith")
     const val HOME_QUERY = "-c android.intent.category.HOME -a android.intent.action.MAIN"
+    private val PACKAGE_NAME = Regex("^[A-Za-z0-9._]+$")
+
+    /** Whether [pkg] is a safe Android package name (letters, digits, dots, underscores). */
+    fun isValidPackageName(pkg: String): Boolean = pkg.isNotEmpty() && PACKAGE_NAME.matches(pkg)
+
+    /** Stops [pkg] and all of its background processes (`am force-stop`), as the system App Info screen does. */
+    fun forceStop(pkg: String): String {
+        require(isValidPackageName(pkg)) { "Invalid package name: $pkg" }
+        return "am force-stop $pkg"
+    }
 
     fun setHome(component: String) = "cmd package set-home-activity $component"
     /** Grants the notification-listener access that normally needs a trip through Settings. */

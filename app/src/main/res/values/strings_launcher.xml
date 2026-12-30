@@ -17,6 +17,10 @@
 <string name="now_playing_next">Next</string>
 <string name="launcher_app_open_failed">That app can\'t be opened</string>
     
+<string name="app_action_force_stop">Force Stop</string>
+<string name="app_force_stop_done">Force stopped %1$s</string>
+<string name="app_force_stop_fallback">Couldn\'t force stop %1$s directly — opening App Details</string>
+    
 <string name="app_action_info">App Details (Uninstall)</string>
     
 <string name="app_action_move">Move</string>
