@@ -520,6 +520,10 @@ Everything since 1.3.0-beta.3.
 - Live TV: a channel's menu has Pick Favorites, to tick several of its category's channels at once.
 - Phones: Pick Favorites, Copy Several to a Group and Manage Visibility in Live TV's guide open a list to tap. They only worked with a remote.
 - Tablets with Android 16: a nuTube video goes to full screen and back again with a swipe, and Back or Esc closes it. The full-screen button and swipes did nothing there.
+- Profiles: Time Limits for a child's profile. Hold OK on the profile, choose Time Limits and enter the main profile's PIN to set how long it may watch each day.
+- Time Limits: Locked Hours close a profile at set times, such as 8 PM to 8 AM, with different hours for each day of the week if you like.
+- Time Limits: when time is up, playback pauses and a page covers the app. The main profile's PIN adds 15 minutes to 2 hours or the rest of the day, there or from any other device on the same account.
+- Time Limits: the limit, the time watched and any added time are shared between all your devices. Music and radio don't count.
 
 ## 1.3.0-beta.3
 

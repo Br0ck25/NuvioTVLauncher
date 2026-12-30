@@ -52,7 +52,7 @@ object SleepTimer {
     private var loaded = false
 
     private val _fired = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
-    /** The time is up: sent just before everything is paused. */
+    /** The time is up: sent just before everything is paused, also when a profile's time limit ends. */
     val fired: SharedFlow<Unit> = _fired.asSharedFlow()
 
     /** The timer now, or null when it's off. */
@@ -97,6 +97,11 @@ object SleepTimer {
         val late = SystemClock.elapsedRealtime() - timer.endsAt
         if (late > LATE_MS) return
         Log.i(TAG, "Time is up: pausing everything")
+        pauseEverything(context)
+    }
+
+    /** Stops whatever plays, as at the end of the timer: films and nuTube pause, Live TV closes, other apps are asked to. */
+    fun pauseEverything(context: Context) {
         _fired.tryEmit(Unit)
         NowPlaying.dropResume()
         InAppMusic.pauseForVideo()

@@ -93,7 +93,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 325 in 195 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 328 in 196 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -226,6 +226,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `PrivatePin.kt`
   - `ProfileSelectionScreen.kt` ×2
   - `ProfileSettingsCopyDialogs.kt` ×2
+  - `TimeLimitMenus.kt` ×3
 - `ui/screens/settings/`
   - `AnimeSkipSettingsScreen.kt`
   - `AppIconPicker.kt` ×2
@@ -327,7 +328,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 248 in 63 files.
+`NuvioMenuRow`. 259 in 64 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
@@ -388,7 +389,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `ui/screens/player/`
   - `PlayerNuTubeQuality.kt` ×2
 - `ui/screens/profile/`
-  - `ProfileSelectionScreen.kt` ×7
+  - `ProfileSelectionScreen.kt` ×8
+  - `TimeLimitMenus.kt` ×10
 - `ui/screens/settings/`
   - `HiddenAppsSettings.kt` ×5
   - `LauncherClockWeatherSettings.kt`
@@ -845,6 +847,7 @@ Windows that keep one look in every theme.
 | `ui/screens/detail/EpisodeOptionsOverlay.kt` | A full page over the episode's own artwork (docs/THEME.md); its buttons follow the theme. |
 | `ui/screens/detail/SharedTrailerOverlay.kt` | A full-screen video. |
 | `ui/screens/profile/ProfileSelectionPin.kt` | A full page in the profile's own colours. |
+| `ui/screens/profile/TimeLimitHost.kt` | A full page in the profile's own colours, over the whole app. |
 | `ui/screens/settings/SettingsLockGate.kt` | The PIN page, full screen. |
 | `youtube/NuTubeRelatedPage.kt` | A full page over the playing video, in the page's own colour. |
 | `youtube/ShortsPlayer.kt` | A full-screen video. |
