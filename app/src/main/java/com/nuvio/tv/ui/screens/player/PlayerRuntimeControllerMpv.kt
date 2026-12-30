@@ -302,7 +302,7 @@ internal fun PlayerRuntimeController.pauseForLifecycle() {
 internal fun PlayerRuntimeController.releaseForBackground() {
     if (isUsingMpvEngine() || pendingBackgroundCrashRecovery) return
     if (!releaseDecoderOnBackground) {
-        if (!com.nuvio.tv.mobile.MobileMode.isPhoneDevice(context)) releaseInStandby()
+        if (com.nuvio.tv.mobile.MobileMode.isPhoneDevice(context)) releaseWhenAway() else releaseInStandby()
         return
     }
     freePlayerUntilReturn()
@@ -323,7 +323,7 @@ internal fun PlayerRuntimeController.releaseInStandby(
     }
 }
 
-private fun PlayerRuntimeController.freePlayerUntilReturn() {
+internal fun PlayerRuntimeController.freePlayerUntilReturn() {
     val player = _exoPlayer ?: return
     if (currentStreamUrl.isEmpty()) return
     backgroundCrashSavedPositionMs = if (_uiState.value.isLive) 0L else player.currentPosition.coerceAtLeast(0L)
@@ -361,6 +361,7 @@ internal fun PlayerRuntimeController.takesOverFromLast() {
 internal fun PlayerRuntimeController.resumeForLifecycle() {
     isInBackground = false
     standbyReleaseJob?.cancel()
+    releaseIfWasAway()
     takesOverFromLast()
 
     // If the codec crashed while in background, the player was released to free

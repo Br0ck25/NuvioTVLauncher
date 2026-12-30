@@ -652,6 +652,8 @@ class PlayerRuntimeController(
     internal var releaseDecoderOnBackground: Boolean = false
     internal var pendingBackgroundCrashRecovery: Boolean = false
     internal var standbyReleaseJob: Job? = null
+    /** When a phone was left with this video paused ([releaseWhenAway]); 0 while in front. */
+    internal var leftPausedAtMs = 0L
     internal var backgroundCrashSavedPositionMs: Long = 0L
 
     internal var skipIntervals: List<SkipInterval> = emptyList()
