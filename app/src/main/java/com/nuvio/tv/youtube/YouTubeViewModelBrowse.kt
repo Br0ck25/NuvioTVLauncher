@@ -96,11 +96,12 @@ fun YouTubeViewModel.ensureLoaded() {
     if (feedRequested) return
     feedRequested = true
     selectTab(_state.value.tab)
-    warmUpTvAfterFeed()
+    if (wantsTvSound()) warmUpTv() else warmUpTvAfterFeed()
 }
 /**
  * [warmUpTv] once the feed is on screen and nobody is pressing keys: it starts Android's web engine, which holds the main thread
- * for 0.4 s on a weak box, just when the first cards would come. A video picked before then starts without it ([startsWithoutTv]).
+ * for 0.4 s on a weak box, just when the first cards would come. A video picked before then starts without it ([startsWithoutTv]);
+ * with 5.1 or Dolby sound preferred it can't, so [warmUpTv] is called at once then.
  */
 private fun YouTubeViewModel.warmUpTvAfterFeed() {
     viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
