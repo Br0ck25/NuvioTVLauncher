@@ -70,6 +70,9 @@ private val US_LEAGUE = Regex("(^|/)(nfl|nba|wnba|mlb|nhl|mls|college|womens-col
 /** Basketball and hockey outside the US, by league id. */
 private val ORIGINS_BY_ID = mapOf(
     "ours/shl" to LeagueOrigin("swe", "Sweden", "se"),
+    "ours/euroleague" to LeagueOrigin("uefa", "Europe", "eu"),
+    "ours/eurocup" to LeagueOrigin("uefa", "Europe", "eu"),
+    "ours/plk" to LeagueOrigin("pol", "Poland", "pl"),
     "basketball/nbl" to LeagueOrigin("aus", "Australia", "au"),
     "tsdb/4546" to LeagueOrigin("uefa", "Europe", "eu"), // EuroLeague
     "tsdb/4547" to LeagueOrigin("uefa", "Europe", "eu"), // EuroCup

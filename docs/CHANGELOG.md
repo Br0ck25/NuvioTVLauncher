@@ -15,6 +15,7 @@ Everything since 1.3.0-beta.3.
 - Music: Library and your playlists are there at once when you open Music again, instead of being read anew from YouTube Music each time, which took up to a minute.
 - Phones: Home, nuTube and Music have the same line at the top: the name, your picture and the settings.
 - Sports: the Swedish Hockey League (SHL) is here, with its games, results and teams to follow.
+- Sports: European basketball is here: the EuroLeague, the EuroCup and the Polish Basketball League, with their games, results and teams to follow.
 - Sports: the Football page shows the leagues you follow, move up or switch on yourself first, and every league with games that day, not only seven. In See All, leagues such as Ekstraklasa are listed under their country, with its flag.
 - Player: movies and shows no longer show "Chapter 2" and marks on the seek bar when the file only numbers its chapters. Real chapter names still show, and the Chapters list still has them all.
 - nuTube on phones: the menu bar stays while you watch a video upright. Pick a page there and the video goes on in the small window. Full screen still has no bar.

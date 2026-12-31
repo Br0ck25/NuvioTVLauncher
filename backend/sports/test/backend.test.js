@@ -132,3 +132,46 @@ test("the hockey site is asked again after 2 minutes with a game on and 30 witho
   env.COPIES.all.clear();
   assert.deepEqual(await asks(at + 90 * 60_000), [true, false]);
 });
+
+const euro = (n, start, played, home, away, more = {}) => ({ identifier: "E2026_" + n, utcDate: new Date(start).toISOString(), played, venue: { name: "Hall" },
+  local: { club: { code: "HOM", name: "Home Club", abbreviatedName: "Home", tvCode: "HCL" }, score: home, partials: { extraPeriods: {} } },
+  road: { club: { code: "AWA", name: "Away Club", abbreviatedName: "Away", tvCode: "ACL" }, score: away }, ...more });
+
+test("the EuroLeague's season is saved seldom, and live scores come without a save", async () => {
+  const at = Date.UTC(2027, 0, 6, 19);
+  const { season } = await import("../src/season.js");
+  const { euroleague } = await import("../src/euroleague.js");
+  const head = { Live: true, ScoreA: "41", ScoreB: "38", Quarter: "3", RemainingPartialTime: "04:12", GameTime: "25:48" };
+  web = (url) => new Response(JSON.stringify(url.includes("Header") ? head : { data: [
+    euro(1, at - 86_400_000, true, 80, 77, { local: { ...euro(1, at, true, 80).local, partials: { extraPeriods: { 1: 9 } } } }), euro(2, at + 3_600_000, false, 0, 0),
+    euro(3, at + 86_400_000 * 90, false, 0, 0, { road: { club: { code: "TBD", name: "TBD", isVirtual: true } } })] }));
+  let saves = 0;
+  const put = env.COPIES.put;
+  env.COPIES.put = (name, body, more) => { saves++; return put.call(env.COPIES, name, bytes(body), more); };
+  const read = async (now) => { asked = []; const f = await season(euroleague, env, now); return JSON.parse(typeof f.body === "string" ? f.body : new TextDecoder().decode(f.body)).events.map((e) => [e.id, e.status.type.state, e.status.type.shortDetail, ...e.competitions[0].competitors.map((c) => c.score)]); };
+  assert.deepEqual(await read(at), [["E2026_1", "post", "Final/OT", "80", "77"], ["E2026_2", "pre", "", "", ""]]);
+  assert.ok(asked[0].endsWith("/E/seasons/E2026/games"));
+  await read(at + 20 * 60_000);
+  assert.deepEqual([asked.length, saves], [0, 1]);
+  assert.deepEqual((await read(at + 100 * 60_000))[1], ["E2026_2", "in", "Q3 04:12", "41", "38"]);
+  assert.equal(saves, 2);
+  await read(at + 105 * 60_000);
+  assert.deepEqual([asked.map((u) => u.includes("Header")), saves], [[true], 2]);
+  Object.assign(head, { Live: false, ScoreA: "90", ScoreB: "88", GameTime: "45:00" });
+  assert.deepEqual((await read(at + 110 * 60_000))[1], ["E2026_2", "post", "Final/OT", "90", "88"]);
+  web = () => { throw new Error("blocked"); };
+  assert.equal((await read(at + 170 * 60_000)).length, 2);
+});
+
+test("the Polish league's games are read out of its pages, also one cut in two", async () => {
+  const { games } = await import("../src/plk.js");
+  const at = Date.UTC(2027, 0, 1, 17);
+  const one = (id, date, more) => JSON.stringify({ id, seasonId: "29", league: { id: 2 }, gameNo: "1", homeTeamName: "x", isFinished: false, date, ...more, playerIDs: [1],
+    homeTeam: { id: 110, name: "WKS Śląsk \"Wrocław", logoUrl: "https://l.test/110.png" }, guestTeam: { id: 11, name: "Legia Warszawa" }, tvBroadcasts: [{ id: "1" }] });
+  const data = JSON.stringify(`5:[${one("1", "2026-12-30T17:00:00.000Z", { isFinished: true, resultHome: 75, resultGuest: 72, overtime: ["9:6"] })},${one("2", "2027-01-01T16:30:00.000Z")},${one("3", "2027-01-02T16:30:00.000Z")}]`).slice(1, -1);
+  const cut = data.indexOf("Legia") + 2;
+  const html = `<script>self.__next_f.push([1,"${data.slice(0, cut)}"])</script><script>self.__next_f.push([1,"${data.slice(cut)}"])</script>`;
+  const found = games(html + html, at);
+  assert.deepEqual(found.map((e) => [e.id, e.status.type.state, e.status.type.shortDetail, e.competitions[0].competitors[0].score]), [["plk-1", "post", "Final/OT", "75"], ["plk-2", "in", "Live", ""], ["plk-3", "pre", "", ""]]);
+  assert.deepEqual(found[0].competitions[0].competitors.map((c) => [c.team.displayName, c.winner]), [["WKS Śląsk \"Wrocław", true], ["Legia Warszawa", false]]);
+});

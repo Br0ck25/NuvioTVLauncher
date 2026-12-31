@@ -1,6 +1,9 @@
 // The Nuvio Launcher's own sports backend: a spare for the public files the app reads first (see README.md).
 import { readCopy, refreshCopies, throughCopy } from "./copies.js";
 import { scoreboards } from "./espn.js";
+import { eurocup, euroleague } from "./euroleague.js";
+import { plk } from "./plk.js";
+import { season } from "./season.js";
 import { shl } from "./shl.js";
 import { tsdbCall, tsdbOn, tvListings, wrestling as tsdbWrestling } from "./sportsdb.js";
 import { mergeWrestling } from "./wrestling.js";
@@ -10,6 +13,8 @@ const json = (body, status = 200, seconds = 300, more = {}) =>
     status,
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": `public, max-age=${seconds}`, ...more },
   });
+/** The leagues read by season.js, by the name in their address. */
+const OWN = { euroleague, eurocup, plk };
 const missing = () => json({ error: "not here" }, 404, 3600);
 const down = () => json({ error: "no source answered" }, 503, 30);
 
@@ -32,6 +37,11 @@ async function answer(path, search, env, now) {
   }
   if (path === "v1/shl.json") {
     const file = await shl(env, now);
+    return file ? json(file.body, 200, file.seconds) : down();
+  }
+  const own = /^v1\/([a-z]+)\.json$/.exec(path)?.[1];
+  if (own && Object.hasOwn(OWN, own)) {
+    const file = await season(OWN[own], env, now);
     return file ? json(file.body, 200, file.seconds) : down();
   }
   if (path === "v1/sportsdb/tv.json") return tsdbOn(env) ? json(await tvListings(env, now), 200, 3600) : missing();

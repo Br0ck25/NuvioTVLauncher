@@ -328,6 +328,13 @@ object SportsCatalog {
         // ---- Swedish hockey (our own backend, from the league's site)
         League("ours/shl", Sport.HOCKEY, "Swedish Hockey League", "SHL", "ours/shl", guideWords = listOf("Swedish Hockey League", "SHL", "Svenska Hockeyligan"),
             regions = setOf("OTHER"), minutes = 150, color = 0xFF0B2A5B),
+        // ---- European basketball (our own backend, from the leagues' sites)
+        League("ours/euroleague", Sport.BASKETBALL, "EuroLeague", "EUROLEAGUE", "ours/euroleague", guideWords = listOf("EuroLeague", "Euroleague Basketball"),
+            regions = setOf("OTHER"), minutes = 125, color = 0xFFF05A28),
+        League("ours/eurocup", Sport.BASKETBALL, "EuroCup", "EUROCUP", "ours/eurocup", guideWords = listOf("EuroCup", "EuroCup Basketball"),
+            regions = setOf("OTHER"), minutes = 125, color = 0xFF0067B1),
+        League("ours/plk", Sport.BASKETBALL, "Polish Basketball League", "PLK", "ours/plk",
+            guideWords = listOf("Polish Basketball League", "Basket Liga", "Polska Liga Koszykówki", "PLK"), regions = setOf("OTHER"), minutes = 125, color = 0xFFD4213D),
         // ---- Minor League Baseball (MLB's own live scores)
         League("milb/11", Sport.BASEBALL, "Triple-A", "AAA", "milb/11", guideWords = listOf("Triple-A", "MiLB", "Minor League Baseball"),
             regions = emptySet(), minutes = 170, color = 0xFF0A2240),

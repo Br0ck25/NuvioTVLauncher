@@ -10,7 +10,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** The Swedish Hockey League, from our own backend's file. */
+/** The leagues from our own backend's files, with the Swedish Hockey League as the example. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = android.app.Application::class)
 class SportsOwnFeedsTest {
@@ -33,6 +33,16 @@ class SportsOwnFeedsTest {
         assertEquals(SportsScoreProvider.OURS, SportsScoreProvider.forPath(league.espnPath))
         OtherFeeds.scoreboard(path, "20261230", "20261230", ::read)
         assertTrue(asked.all { it == SportsBackend.URL + "shl.json" })
+    }
+
+    @Test fun `European basketball is asked for by its own names`() {
+        for (name in listOf("euroleague", "eurocup", "plk")) {
+            val league = checkNotNull(SportsCatalog.league("ours/$name"))
+            assertEquals(Sport.BASKETBALL, league.sport)
+            asked.clear()
+            OtherFeeds.scoreboard(checkNotNull(league.espnPath), "20261230", "20261230", ::read)
+            assertEquals(listOf(SportsBackend.URL + name + ".json"), asked)
+        }
     }
 
     @Test fun `days and months are cut out as ESPN counts them`() {
