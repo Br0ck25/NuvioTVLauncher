@@ -1578,6 +1578,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `CloudDebridLibraryTest.kt`: CloudDebridLibraryTest
 
+## app/src/test/java/com/nuvio/tv/core/debrid
+
+- `StreamTokenTest.kt`: StreamTokenTest
+
 ## app/src/test/java/com/nuvio/tv/core/deeplink
 
 - `AreaLinkTest.kt`: AreaLinkTest
@@ -2336,6 +2340,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeLiveChatTest.kt`: NuTubeLiveChatTest
 - `NuTubeLiveWindowTest.kt`: NuTubeLiveWindowTest
 - `NuTubeLookupLineTest.kt`: NuTubeLookupLineTest
+- `NuTubeNoScriptsTest.kt`: NuTubeNoScriptsTest
 - `NuTubeOldNamesTest.kt`: NuTubeOldNamesTest
 - `NuTubePhoneExtrasTest.kt`: NuTubePhoneExtrasTest
 - `NuTubePhoneFeedTest.kt`: NuTubePhoneFeedTest
@@ -2444,6 +2449,10 @@ shared helpers: `docs/HELPERS.md`.
 ## mediaservicecore/youtubeapi/ours/com/liskovsoft/googlecommon/common/locale
 
 - `LocaleManager.java`: LocaleManager
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/app
+
+- `AppService.java`: AppService
 
 ## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/app/nsigsolver/common
 
