@@ -949,7 +949,7 @@ class NuvioMpvSurfaceView @JvmOverloads constructor(
         if (count <= 0) return emptyList()
         return (0 until count).mapNotNull { i ->
             val seconds = mpv.getPropertyDouble("chapter-list/$i/time") ?: return@mapNotNull null
-            PlayerChapter(
+            PlayerChapters.fromFile(
                 startMs = (seconds * 1000.0).roundToLong(),
                 title = mpv.getPropertyString("chapter-list/$i/title")?.trim()?.takeIf { it.isNotBlank() }
             )
