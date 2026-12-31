@@ -11,6 +11,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -113,6 +114,7 @@ class HomeTopBarKeysTest {
 
     private fun settle(times: Int = 2) {
         compose.mainClock.autoAdvance = false
+        Snapshot.sendApplyNotifications() // After another page's test in the same run, nothing else tells Compose a state changed
         repeat(times) { compose.mainClock.advanceTimeBy(100); ShadowLooper.idleMainLooper() }
     }
 
