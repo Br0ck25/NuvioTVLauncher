@@ -6,8 +6,8 @@ on builds made with `second-tools/build.sh`.
 ## Where I am
 
 Areas 1 to 4 are done. Two numbers sit just outside their goal: scrolling the guide, 6% slow frames [5-7] (goal: under 5), and
-Settings, 95th 103 ms (goal: under 100). Next: the second round (title pages, nuTube, Music, idle work and storage, memory over
-hours, playback start).
+Settings, 95th 103 ms (goal: under 100). The second round is done too: what is left gains less than the
+noise between runs.
 
 ## How the numbers are made
 
@@ -34,6 +34,15 @@ hours, playback start).
 | Cold start to a full Home, the pick included | under 5 s | not measured | about 4.4 s: 2.6 s, then 1.8 s after OK |
 | Longest freeze while opening pages from the side menu | under 300 ms | nuTube 408 and 592 ms, guide 299 to 315 | 186 ms (nuTube); guide 179 |
 | Home key with the app alive, to its first picture | under 0.5 s | not measured | 0.09 s [0.09-0.21] |
+
+### The final build, measured again on 2026-12-31 (five runs each)
+
+- Home: middle 62 ms [59-69], 95th 82 [69-101]; 1% slow frames; arrow held 5% [2-6].
+- Settings: middle 68 [63-72], 95th 82 [74-138].
+- Guide: middle 88 [87-92], 95th 102 [98-107], 86% under 100 ms; Down held 6% slow frames [6-8]; opened from Home and filled in
+  409 ms [366-1061]. Slower than in the table, but not from a change: the build from before S-08 (r4), put back on the same morning,
+  gave 91 [89-94] and 104 [102-105], where it gave 77 and 100 the evening before. So the box itself moves these by about 10 ms from
+  one session to the next, and the guide is at its goal, not safely under it. The unchanged code wasn't measured again that morning.
 
 ## Causes
 
@@ -131,6 +140,31 @@ hours, playback start).
   starts without it, as it already did when the warm-up wasn't done
 - Before / after: longest frame while nuTube opens 408 and 592 ms / 130, 170 and 186
 
+### S-10 Play reads every source's name with patterns, on the page's thread
+- Status: fixed
+- Target it affects: the longest freeze, starting a film
+- Steps to see it: a title page, Play, with the sources already looked up
+- Evidence: the page's thread ran 508 of the 570 ms after the sources were known; 47% of its samples in the 2 s around Play were in
+  `DirectDebridStreamFilter.factsFor`, called by `StreamQualityRank.order`
+- Cause: `core/debrid/DirectDebridStreamFilter.kt`, `hasToken` and the language and resolution patterns: about a hundred regular
+  expressions per source
+- Change: a plain search for the word with nothing against it. Ranking and lists stay the same
+- Before / after: sources known to source picked 0.54 s [0.51-0.72] / 0.20 [0.19-0.25], the same source each time. The film itself
+  starts no sooner: video decoder at 2.06 s [1.96-2.55] / 2.08 [2.00-2.75]; the rest is the network and the player
+- Test: `StreamTokenTest` (20,000 made-up names against the old patterns)
+
+### Second round: looked at, nothing to fix
+- Title pages: texts 0.3 s after OK (0.5 the first time), longest frame 114 ms, a press shows in about 65 to 80 ms.
+- nuTube: press to picture 95th 73 ms, 2% slow frames. First video after a fresh start, on a card not looked up ahead, picked within
+  6.6 s of opening the page: decoder after 3.0, 3.9, 4.0 and 4.3 s before S-09, 2.0, 2.1, 2.4 and 3.0 after. Picked later (7.5 to 9 s):
+  2.6 to 2.9 s; not measured before S-09. The card already looked up: about 1 s. Once, with S-09, a lookup took over 13 s; it didn't
+  come back in the 14 timed starts after it, and wasn't explained.
+- Music: 95th 84 ms, 6% slow frames; one frame of 264 to 274 ms when it opens.
+- Idle: Home 13% of one core (the big picture changes by itself), the guide with a channel playing 10%, in the background 3%.
+- Storage: pictures and web answers can take 300 MB at most, in the cache folder that Android empties itself when space is short.
+- Memory: an hour of walking through nine pages: 284 to 366 MB after each round, no climb; one activity, 145 to 166 threads.
+- Live channels: the running decoder is used again, 0.35 s after OK (one switch, playlist on the PC).
+
 ### Not a problem
 - After picking a profile Home holds the page's thread for about 0.45 s. The launch animation plays over it on its own thread and
   surface, so nothing is seen to stop. Home is full 1.8 s after the pick.
@@ -145,6 +179,13 @@ hours, playback start).
 
 None yet.
 
+## Not tested
+
+- Discover's picks: this local build has no TMDB key (TMDB answers 401), so the page is empty on it.
+- Memory over days, and Android closing the app while another one is open: only one hour was run.
+- Home in the Classic and Grid layouts, and the plain Classic theme, were not measured.
+- `CollectionItemPreviewTest`: two of its tests fail in the full run and pass alone, on the unchanged code (155189b189) too.
+
 ## Needs James
 
-Nothing yet.
+Nothing.
