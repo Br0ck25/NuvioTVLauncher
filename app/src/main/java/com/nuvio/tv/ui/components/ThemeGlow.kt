@@ -21,9 +21,12 @@ import com.nuvio.tv.livetv.ui.drawGuideBackdrop
 /** How much the glow is darkened toward black: the guide's own glow is brighter than Nuvio's black pages. */
 private const val GLOW_DIM = 0.5f
 
+/** The picture's share of the screen each way. The processor paints it as the page opens, so it is kept small. */
+private const val GLOW_SHARE = 8
+
 /**
  * Home's Apps-row glow: a dim version of the Live TV guide's glow in colours [a] and [b]. Painted once into a
- * half-size picture (as the guide does), then only copied: drawn straight from its full-screen gradients every
+ * small picture (as the guide does), then only copied: drawn straight from its full-screen gradients every
  * frame, it took about 100 ms a frame on the Onn (gfxinfo).
  */
 @Composable
@@ -33,8 +36,8 @@ fun Modifier.dimGlow(a: Color, b: Color): Modifier = then(
         Modifier.drawWithCache {
             val w = size.width.toInt().coerceAtLeast(1)
             val h = size.height.toInt().coerceAtLeast(1)
-            val bw = (w / 2).coerceAtLeast(1)
-            val bh = (h / 2).coerceAtLeast(1)
+            val bw = (w / GLOW_SHARE).coerceAtLeast(1)
+            val bh = (h / GLOW_SHARE).coerceAtLeast(1)
             val glow = ImageBitmap(bw, bh)
             CanvasDrawScope().draw(this, layoutDirection, Canvas(glow), Size(bw.toFloat(), bh.toFloat())) {
                 drawGuideBackdrop(style, bw.toFloat(), bh.toFloat())
