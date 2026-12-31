@@ -391,7 +391,7 @@ internal fun ControlButton(
 }
 
 @Composable
-private fun ProgressBar(
+internal fun ProgressBar(
     currentPosition: Long,
     duration: Long,
     onSeekPreview: (Long) -> Unit,
@@ -404,7 +404,7 @@ private fun ProgressBar(
     onClick: (() -> Unit)? = null,
     /** Position (ms) up to which content is buffered. Pass 0 to skip the overlay. */
     bufferedPosition: Long = 0L,
-    /** Each chapter after the first gets a mark where it starts. */
+    /** Each named chapter after the start gets a mark where it starts. */
     chapters: List<PlayerChapter> = emptyList()
 ) {
     val accentBrush = NuvioTheme.palette.accentBrush()
@@ -569,6 +569,7 @@ private fun ProgressBar(
                     if (chapters.isNotEmpty() && duration > 0) {
                         val markWidth = 3.dp.toPx()
                         chapters.forEach { chapter ->
+                            if (!chapter.named) return@forEach
                             val fraction = chapter.startMs.toFloat() / duration.toFloat()
                             if (fraction <= 0f || fraction >= 1f) return@forEach
                             drawRect(
@@ -583,13 +584,12 @@ private fun ProgressBar(
     }
 }
 
-/** The name of the chapter at [positionMs], or "Chapter N" when the file gives it none. */
+/** The name of the chapter at [positionMs]; nothing when the file gives it none. */
 @Composable
-private fun ChapterTitle(chapters: List<PlayerChapter>, positionMs: Long) {
-    val index = PlayerChapters.indexAt(chapters, positionMs)
-    if (index < 0) return
+internal fun ChapterTitle(chapters: List<PlayerChapter>, positionMs: Long) {
+    val chapter = chapters.getOrNull(PlayerChapters.indexAt(chapters, positionMs))?.takeIf { it.named } ?: return
     Text(
-        text = chapters[index].title ?: stringResource(R.string.player_chapter_number, index + 1),
+        text = chapter.title.orEmpty(),
         style = MaterialTheme.typography.bodyMedium,
         color = Color.White.copy(alpha = 0.9f),
         maxLines = 1,
