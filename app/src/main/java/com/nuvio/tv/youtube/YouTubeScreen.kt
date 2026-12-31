@@ -456,17 +456,20 @@ fun YouTubeScreen(
                 var settingsOpen by remember { mutableStateOf(false) }
                 var profileBounds by remember { mutableStateOf(Rect.Zero) }
                 val ringRoom = with(contentDensity) { CHIP_FOCUS_GAP.toPx() }
-                if (!searching && opensYou) IconChip(
-                    Icons.Default.AccountCircle, stringResource(R.string.nutube_you), pictureFocus, downFocusRequester = searchDownFocus, pictureUrl = profilePicture
-                ) { collapseSearch(); viewModel.openYours(YtYours.YOU) }
-                if (!searching) IconChip(
-                    Icons.Default.Settings,
-                    stringResource(R.string.nutube_settings_title),
-                    downFocusRequester = searchDownFocus,
-                    modifier = Modifier.onGloballyPositioned { profileBounds = Rect(it.positionOnScreen(), it.size.toSize()).deflate(ringRoom) }
-                ) {
-                    collapseSearch()
-                    settingsOpen = true
+                // As far apart as Music's.
+                if (!searching) Row(horizontalArrangement = Arrangement.spacedBy(com.nuvio.tv.ui.theme.NuvioTheme.spacing.sm - CHIP_FOCUS_GAP * 2)) {
+                    if (opensYou) IconChip(
+                        Icons.Default.AccountCircle, stringResource(R.string.nutube_you), pictureFocus, downFocusRequester = searchDownFocus, pictureUrl = profilePicture
+                    ) { collapseSearch(); viewModel.openYours(YtYours.YOU) }
+                    IconChip(
+                        Icons.Default.Settings,
+                        stringResource(R.string.nutube_settings_title),
+                        downFocusRequester = searchDownFocus,
+                        modifier = Modifier.onGloballyPositioned { profileBounds = Rect(it.positionOnScreen(), it.size.toSize()).deflate(ringRoom) }
+                    ) {
+                        collapseSearch()
+                        settingsOpen = true
+                    }
                 }
                 if (settingsOpen) NuTubePanel(profileBounds, accountViewModel, viewModel) { settingsOpen = false }
             }

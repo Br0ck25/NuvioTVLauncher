@@ -227,11 +227,11 @@ class NuTubeRemoteKeysTest {
     }
 
     @Test
-    fun `search comes first, then the tabs, then the profile`() {
+    fun `search comes first, then the tabs, then the profile and the gear`() {
         show(YtUiState(rows = listOf(row("A"))))
         press(Key.DirectionUp)
         val search = compose.onNode(hasContentDescription("Search")).fetchSemanticsNode().boundsInRoot
-        val profile = compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.ContentDescription))
+        val gear = compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.ContentDescription))
             .fetchSemanticsNodes().maxBy { it.boundsInRoot.left }.boundsInRoot
         assertEquals("Home", focused())
         assertTrue(search.right <= focusedBounds().left)
@@ -240,14 +240,15 @@ class NuTubeRemoteKeysTest {
         press(Key.DirectionRight)
         assertEquals("Home", focused())
         val names = mutableListOf<String>()
-        repeat(YtTab.entries.size) {
+        repeat(YtTab.entries.size + 1) {
             press(Key.DirectionRight)
             names += focused()
         }
-        assertEquals("every tab, then the profile: $names", profile, focusedBounds())
-        assertEquals(YtTab.entries.size, names.distinct().size)
+        assertEquals("every tab, then the profile and the gear: $names", gear, focusedBounds())
+        assertEquals(listOf("You", "nuTube Settings"), names.takeLast(2))
+        assertEquals(YtTab.entries.size + 1, names.distinct().size)
         // And back, through the tabs that had scrolled out of sight.
-        press(Key.DirectionLeft, times = YtTab.entries.size + 1)
+        press(Key.DirectionLeft, times = YtTab.entries.size + 2)
         assertEquals("Search", focused())
     }
 
