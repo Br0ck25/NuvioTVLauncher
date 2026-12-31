@@ -10,7 +10,8 @@ Make the app feel quicker on James's **TiVo Stream 4K** without losing a feature
 - One cause per commit, with the numbers in the message. No clean-ups, renames, upgrades or redesigns.
 - Never give a number you didn't measure. Never loosen a test or raise a baseline.
 - **Tests:** only those of the packages you changed, plus the quick script checks. The full suite runs once, at the very end.
-- **Owner decisions, so don't do them:** a new setting, a changed default, a new effect that Performance Mode turns off, smaller playback buffers, anything a person would see on a fast box. Write them in the log with numbers and a recommendation, and go on.
+- **Decide for yourself** (James, 2026-12-30: "let it make decisions without me"). Don't stop to ask. A choice a person would notice (a new setting, a changed default, a lighter effect, a smaller playback buffer) gets a commit of its own, so James can leave it out, and a line under "Decisions" in the log: what, why, the numbers, how to undo it. Choose what changes least for people when the numbers are close. The other rules here still hold.
+- Only a sign-in or something else you can't do yourself needs James. Note it, and go on with other work.
 - Keep passwords, playlist addresses, account details and what was watched out of commits, notes and chat. Traces and pictures stay in `build/box-speed/`.
 
 ## 2. The box, the app and the tools
@@ -114,11 +115,11 @@ adb -s S shell cat /sdcard/Android/data/PKG/files/startup-timing.txt
 ```
 Never use a benchmark run that reinstalls the app on real data (see Traps); `dumpsys gfxinfo`, traces and the app's own logs are enough to start with.
 
-**After area 4, stop and report.** Title pages, nuTube, Music, memory over days, storage and playback are a second round, if James wants it.
+**After area 4, send James a short report and go on** with the second round, in this order: title pages, nuTube, Music, idle work and storage, memory over hours, playback start. Stop when what is left gains less than the noise, or needs James.
 
 ## 5. One log
 
-`docs/BOX_SPEED_LOG.md`, kept current so a new session can carry on: where you are and the next step; the goals with before and after; one entry per cause; questions for James.
+`docs/BOX_SPEED_LOG.md`, kept current so a new session can carry on: where you are and the next step; the goals with before and after; one entry per cause; decisions made, and anything that needs James.
 
 ```
 ### S-0x Short title
@@ -135,4 +136,4 @@ Never use a benchmark run that reinstalls the app on real data (see Traps); `dum
 
 ## 6. The end
 
-Run the quick checks and the full unit suite once, install the final build, go through Home, the guide, a title page, Sports, nuTube, Music and Settings on the TiVo, then give James a short summary: before and after, what mattered most, what didn't help, what needs their decision, what wasn't tested. Leave everything on the local branch.
+Run the quick checks and the full unit suite once, install the final build, go through Home, the guide, a title page, Sports, nuTube, Music and Settings on the TiVo, then give James a short summary: before and after, what mattered most, what didn't help, which decisions you made, what wasn't tested. Leave everything on the local branch.
