@@ -179,35 +179,43 @@ under 100).
 
 ### Does a video still start as fast?
 
-OK to first picture (the first frame on the video's own surface, from Android's frame times), unchanged code against this branch, on
-the same day and in turns, both compiled the same way. Seconds: the middle one, with the lowest and highest in brackets. nuTube
-videos from History, the same three for both; "after 3, 8, 15 s" is a card not looked up ahead, that long after the page opened.
+**Corrected on 2026-12-31, afternoon.** This table first gave "OK to first picture". That was wrong for nuTube and films: the script took
+the first thing drawn on the video's surface, which often is a blank from before the video decoder exists (in all 21 film starts). The
+rows below are now from OK to the moment the video decoder is made, taken from the same runs; the first real picture follows it. The
+channel rows were counted from the decoder's reset all along and are to the first picture. The script is fixed for the runs with
+Performance Mode off.
+
+Unchanged code against this branch, on the same day and in turns, both compiled the same way, Performance Mode on (Automatic).
+Seconds: the middle one, with the lowest and highest in brackets. nuTube videos from History, the same three for both; "after 3, 8,
+15 s" is a card not looked up ahead, that long after the page opened.
 
 | Start | Starts each | Unchanged | This branch |
 |---|---|---|---|
-| nuTube, fresh start, first card at once | 8 | 2.95 [2.02-3.98] | 1.02 [0.84-5.43] |
-| after 3 s | 8 | 3.87 [2.45-4.20], one never came | 1.95 [1.90-2.05] |
-| after 8 s | 8 | 3.66 [3.34-3.81] | 2.75 [1.97-3.47] |
-| after 15 s | 8 | 3.63 [2.88-4.14] | 3.17 [2.42-3.44] |
-| 3 s on the card, then OK | 8 | 0.94 [0.70-1.40] | 0.99 [0.65-1.06] |
-| the next video right after the first | 8 | 1.60 [0.92-2.43] | 1.33 [0.62-2.34] |
-| a resumed video | 8 | 0.93 [0.58-1.04] | 0.96 [0.57-1.10] |
-| 5.1 preferred: first card at once | 8 | 2.42 [1.96-5.77] | 2.43 [1.79-4.75] |
-| 5.1: after 3 / 8 / 15 s | 8 | 2.91 / 2.50 / 2.55 | 2.46 / 2.34 / 2.31 |
-| film, Play on its title page | 6 | 2.67 [2.53-2.74] | 1.71 [1.65-2.01] |
+| nuTube, fresh start, first card at once | 8 | 3.02 [2.19-4.10] | 1.06 [0.87-1.42] |
+| after 3 s | 8 | 3.63 [2.52-3.76], one never came | 2.01 [1.96-2.22] |
+| after 8 s | 8 | 3.91 [3.03-4.13] | 2.71 [2.04-3.06] |
+| after 15 s | 8 | 3.85 [3.01-4.07] | 2.91 [2.62-3.01] |
+| 3 s on the card, then OK | 8 | 1.11 [0.86-1.19] | 0.80 [0.76-0.85] |
+| the next video right after the first | 8 | 1.56 [0.84-2.15] | 1.32 [0.78-2.12] |
+| a resumed video | 8 | 0.82 [0.71-1.12] | 0.77 [0.72-0.85] |
+| 5.1 preferred: first card at once | 8 | 2.75 [2.28-5.30] | 2.46 [1.98-4.33] |
+| 5.1: after 3 / 8 / 15 s | 8 | 3.04 / 2.81 / 2.64 | 2.60 / 2.62 / 2.31 |
+| film, Play on its title page | 6 | 3.12 [2.82-3.41] | 2.16 [1.92-2.65] |
 | another channel, 1 s after the guide opened | 8 / 10 | 0.55 [0.51-0.62], 2 gave no time | 0.54 [0.49-0.60] |
 | another channel, 6 s after | 8 / 10 | 0.64 [0.57-0.94] | 0.54 [0.50-0.61] |
 
-- Over 5 s or never: 2 of the unchanged code's starts (one never came, one 5.77 s), 1 of this branch's (5.43 s, see "Still open").
+- Over 5 s or never: 2 of the unchanged code's starts (one never came, one had its decoder at 5.30 s), 1 of this branch's (decoder at
+  1.06 s, but no picture before 5.43 s, see "Still open").
 - Another channel after 1 s: 2 of the 8 unchanged starts gave no time, so its numbers are of 6. Pictures kept coming in both, but the
   log has no decoder reset after the key, which the script counts from: whether they were slow isn't known.
-- These are for the build of 811a33c95c. The guide fix came after it; on the final build one start each gave 0.92, 1.65 and 2.36 s.
+- These are for the build of 811a33c95c. The guide fix came after it; on the final build one start each gave 0.92, 1.65 and 2.36 s
+  (measured the old way, so to a blank or a picture).
 - **The lookup of over 13 s, explained.** Each lookup waited for YouTube's player script, and a version the app hasn't seen takes the
   box 10 to 16 s to work through. It is chance: YouTube changes the version. The unchanged code has it too (the start that never came
-  is one). Three starts of the builds before the fix had it (12.66 s, one never came; with 5.1, 10.84 s on the build in between).
+  is one). Three starts of the builds before the fix had it (decoder at 12.79 s, one never came; with 5.1, decoder at 11.22 s on the build in between).
   Fixed in 6aa43d26e2 for a start without 5.1, which doesn't need the script: none in the 42 starts at once or after 3, 8 and 15 s
   since. With 5.1 or Dolby preferred the script is needed, so it can still happen there, as before.
-- S-09 made a 5.1 start wait for the first cards for nothing (2.83 s [2.49-5.32], four starts): undone for 5.1 in 811a33c95c.
+- S-09 made a 5.1 start wait for the first cards for nothing (decoder at 3.10 s [2.82-5.64], four starts): undone for 5.1 in 811a33c95c.
 - S-08 and S-09 stay.
 - "Opens the guide and waits for its own channel" gave no usable times: the test closes the app while a channel starts, and the app
   then rightly doesn't start that channel by itself.
@@ -242,8 +250,8 @@ videos from History, the same three for both; "after 3, 8, 15 s" is a card not l
 
 - **A nuTube video resumed past its first minute, picked first after a fresh start, stops for 3 to 4 s.** YouTube refuses the links of
   the quick client (VISIONOS, no token) beyond about a minute, and the app fetches new ones. Seen in 4 of 4 tries on either build;
-  playing for good after 5.2, 6.7, 7.2 and 7.8 s on the unchanged code, 4.9, 4.9, 6.3 and 6.5 on this one. The 5.43 s start in the
-  table is this. First-picture times don't show it: the picture comes first.
+  playing for good after 5.2, 6.7, 7.2 and 7.8 s on the unchanged code, 4.9, 4.9, 6.3 and 6.5 on this one. The start with no
+  picture before 5.43 s is this. The table's times don't show it: the decoder starts first.
 - After Back from hours ahead the guide's left edge can sit an hour or more before now, with the highlight in its place.
 - On the phone, "Press OK to open Live TV settings" on an empty guide does nothing when tapped.
 
