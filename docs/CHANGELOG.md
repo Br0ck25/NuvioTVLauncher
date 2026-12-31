@@ -6,6 +6,10 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Phone remote, Watch Party: a new Invite button at the top of the chat has both ways in: the code and link for friends with Nuvio, and a code and link for anyone on your Wi-Fi to chat from their browser, without the app.
+- Shared party links now start with a line such as "Join my watch party:".
+- Watch Party: emoji reactions still float up on the TV, and now also stay in the chat on the phone, on the guests' page and in the TV's Chat Box.
+- Watch Party: leaving takes effect at once and says so, and when you are the only one in it the party ends. Leave Party and End for Everyone now say what happens to the others, and the phone goes back to what the TV is playing.
 - Side menu: pinned apps are now the same white as the other icons, instead of gray.
 - Side menu and the phone's bar: the Home and nuTube icons are now the same size as the others.
 - Now Playing on Home: holding OK closes it right away, without waiting for you to let go.

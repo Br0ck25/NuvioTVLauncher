@@ -43,4 +43,9 @@
     <string name="party_chat_lost">TV tidak merespons. Nonton bareng mungkin sudah berakhir.</string>
     <string name="party_chat_slow">Pelan-pelan sedikit, lalu coba lagi.</string>
     <string name="party_chat_guests">Tamu</string>
+    <string name="party_share_text">Ikuti nonton bareng saya:</string>
+    <string name="party_share_listening">Ikuti pesta musik saya:</string>
+    <string name="party_invite_friends_help">Untuk teman yang punya Nuvio, di mana pun mereka berada. Semua orang memutar dari sumbernya sendiri.</string>
+    <string name="party_leave_help">Yang lain tetap menonton.</string>
+    <string name="party_left">Anda keluar dari nonton bareng</string>
 </resources>

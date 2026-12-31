@@ -43,4 +43,9 @@
     <string name="party_chat_lost">The TV isn\'t answering. The party may be over.</string>
     <string name="party_chat_slow">Slow down a little, then try again.</string>
     <string name="party_chat_guests">Guests</string>
+    <string name="party_share_text">Join my watch party:</string>
+    <string name="party_share_listening">Join my listening party:</string>
+    <string name="party_invite_friends_help">For friends who have Nuvio, wherever they are. Everyone plays from their own sources.</string>
+    <string name="party_leave_help">The others keep watching.</string>
+    <string name="party_left">You left the watch party</string>
 </resources>

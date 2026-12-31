@@ -43,4 +43,9 @@
     <string name="party_chat_lost">TV yanıt vermiyor. Birlikte izleme sona ermiş olabilir.</string>
     <string name="party_chat_slow">Biraz yavaşlayıp yeniden deneyin.</string>
     <string name="party_chat_guests">Konuklar</string>
+    <string name="party_share_text">Birlikte izlemek için bana katıl:</string>
+    <string name="party_share_listening">Müzik partime katıl:</string>
+    <string name="party_invite_friends_help">Nerede olurlarsa olsunlar, Nuvio kullanan arkadaşlar için. Herkes kendi kaynaklarından oynatır.</string>
+    <string name="party_leave_help">Diğerleri izlemeye devam eder.</string>
+    <string name="party_left">Birlikte izlemeden ayrıldınız</string>
 </resources>

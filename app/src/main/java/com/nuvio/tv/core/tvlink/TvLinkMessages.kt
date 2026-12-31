@@ -197,7 +197,7 @@ internal data class OnTvParty(
 
 /**
  * The watch party of the TV. [canStart]: what plays can be watched together. [blocked]: why there are no parties here. [problem]: why the last
- * start or join didn't work. [watching]: the TV has the party's title open. [waiting]: messages kept back so as not to spoil what is still to come.
+ * start or join didn't work. [watching]: the TV has the party's title open. [waiting]: messages kept back so as not to spoil what is still to come. [guestLink]: where guests on the Wi-Fi chat from.
  */
 @Serializable
 @Immutable
@@ -205,7 +205,7 @@ internal data class OnTvWatchParty(
     val canStart: Boolean = false, val busy: Boolean = false, val blocked: PartyError? = null, val problem: PartyError? = null, val running: Boolean = false, val code: String = "", val link: String = "",
     val title: String = "", val watching: Boolean = false, val connected: Boolean = false, val host: Boolean = false, val hostOnly: Boolean = false, val mostPeople: Int = 0,
     val people: List<OnTvPartyPerson> = emptyList(), val messages: List<OnTvPartyMessage> = emptyList(), val waiting: Int = 0,
-    val look: PartyLook = PartyLook(), val guests: List<OnTvPartyGuest> = emptyList(),
+    val look: PartyLook = PartyLook(), val guests: List<OnTvPartyGuest> = emptyList(), val guestLink: String? = null,
 )
 
 /** Someone chatting from the web page of the TV of the person [of]. */
@@ -222,7 +222,7 @@ internal data class OnTvPartyPerson(val id: String, val name: String, val pictur
 @Serializable
 @Immutable
 internal data class OnTvPartyMessage(
-    val key: String, val name: String, val words: String, val at: Long = 0L, val from: String = "", val mine: Boolean = false, val guest: Boolean = false, val sent: Boolean = true, val failed: Boolean = false,
+    val key: String, val name: String, val words: String, val at: Long = 0L, val from: String = "", val mine: Boolean = false, val guest: Boolean = false, val sent: Boolean = true, val failed: Boolean = false, val reaction: Boolean = false,
 )
 
 /** What the TV is doing, for the phone's bar and remote. */

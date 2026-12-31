@@ -43,4 +43,9 @@
     <string name="party_chat_lost">Televízor neodpovedá. Spoločné sledovanie sa možno skončilo.</string>
     <string name="party_chat_slow">Trochu spomaľte a skúste to znova.</string>
     <string name="party_chat_guests">Hostia</string>
+    <string name="party_share_text">Pridaj sa k môjmu spoločnému sledovaniu:</string>
+    <string name="party_share_listening">Pridaj sa k mojej hudobnej párty:</string>
+    <string name="party_invite_friends_help">Pre priateľov, ktorí majú Nuvio, nech sú kdekoľvek. Každý prehráva z vlastných zdrojov.</string>
+    <string name="party_leave_help">Ostatní sledujú ďalej.</string>
+    <string name="party_left">Opustili ste spoločné sledovanie</string>
 </resources>

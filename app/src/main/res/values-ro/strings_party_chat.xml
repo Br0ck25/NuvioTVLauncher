@@ -43,4 +43,9 @@
     <string name="party_chat_lost">Televizorul nu răspunde. Este posibil ca sesiunea să se fi încheiat.</string>
     <string name="party_chat_slow">Mai încet puțin, apoi încearcă din nou.</string>
     <string name="party_chat_guests">Invitați</string>
+    <string name="party_share_text">Alătură-te sesiunii mele Watch Party:</string>
+    <string name="party_share_listening">Alătură-te petrecerii mele muzicale:</string>
+    <string name="party_invite_friends_help">Pentru prietenii care au Nuvio, oriunde s-ar afla. Fiecare redă din propriile surse.</string>
+    <string name="party_leave_help">Ceilalți continuă să se uite.</string>
+    <string name="party_left">Ai părăsit sesiunea Watch Party</string>
 </resources>

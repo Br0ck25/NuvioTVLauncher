@@ -11,7 +11,7 @@ import kotlinx.serialization.Serializable
 internal data class PartyGuestPage(val title: String, val tv: String, val name: String? = null, val messages: List<PartyGuestLine> = emptyList(), val reactions: List<String> = PartyChat.REACTIONS)
 
 @Serializable
-internal data class PartyGuestLine(val key: String, val name: String, val words: String, val mine: Boolean, val failed: Boolean = false)
+internal data class PartyGuestLine(val key: String, val name: String, val words: String, val mine: Boolean, val failed: Boolean = false, val reaction: Boolean = false)
 
 /** The people chatting from the web page of this TV, each known by the [id] their browser made up. Two of them never have the same name. */
 internal class PartyGuests(private val nowMs: () -> Long = System::currentTimeMillis) {
@@ -93,7 +93,7 @@ internal class PartyGuestServer(
         val name = guests.name(id)
         lookAround()
         val lines = if (name == null) emptyList() else chat().takeLast(MOST).map {
-            PartyGuestLine(it.key, it.guest ?: it.name, it.body, mine = it.mine && it.guest == name, failed = it.status == PartyChatStatus.Failed)
+            PartyGuestLine(it.key, it.guest ?: it.name, it.body, mine = it.mine && it.guest == name, failed = it.status == PartyChatStatus.Failed, reaction = it.reaction)
         }
         val page = PartyGuestPage(title(), tv, name, lines)
         return newFixedLengthResponse(Response.Status.OK, "application/json; charset=utf-8", PartyApi.json.encodeToString(PartyGuestPage.serializer(), page)).apply { addHeader("Cache-Control", "no-store") }

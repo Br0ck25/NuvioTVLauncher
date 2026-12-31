@@ -43,4 +43,9 @@
     <string name="party_chat_lost">Televizorius neatsako. Galbūt žiūrėjimas kartu baigėsi.</string>
     <string name="party_chat_slow">Šiek tiek sulėtinkite ir bandykite dar kartą.</string>
     <string name="party_chat_guests">Svečiai</string>
+    <string name="party_share_text">Prisijunk prie mano žiūrėjimo kartu:</string>
+    <string name="party_share_listening">Prisijunk prie mano muzikos vakarėlio:</string>
+    <string name="party_invite_friends_help">Draugams, turintiems „Nuvio“, kad ir kur jie būtų. Kiekvienas leidžia iš savo šaltinių.</string>
+    <string name="party_leave_help">Kiti žiūri toliau.</string>
+    <string name="party_left">Išėjote iš žiūrėjimo kartu</string>
 </resources>

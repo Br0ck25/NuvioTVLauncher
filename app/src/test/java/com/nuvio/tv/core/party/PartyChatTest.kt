@@ -28,7 +28,8 @@ class PartyChatTest {
         override fun momentAt(at: Long) = at * 10 to "movie"
     }
 
-    private val chat = PartyChat(TestScope(UnconfinedTestDispatcher())) { 5L }
+    private var now = 5L
+    private val chat = PartyChat(TestScope(UnconfinedTestDispatcher())) { now }
     private fun from(id: Long, body: String, at: Long = id) = PartyChatPayload(id, "mia", "Mia", body, sentAt = at)
     private fun words() = chat.messages.value.map { it.body }
 
@@ -80,6 +81,24 @@ class PartyChatTest {
         assertEquals(listOf("Alex", null), chat.messages.value.map { it.guest })
         assertEquals(listOf("wait what", "note: bring snacks"), words())
         assertNull(PartyGuest.cleanName(" \n "))
+    }
+
+    @Test fun `reactions are kept between the messages, those in a row on one line`() {
+        chat.start(Room())
+        chat.receive(from(1, "look", at = 10))
+        fun react(emoji: String, by: String = "mia", guest: String? = null) = chat.react(PartyReaction(emoji, guest ?: by), by, guest)
+        now = 20; react("😂"); react("🔥")
+        react("😮", by = "me", guest = "Alex")
+        chat.receive(from(2, "wow", at = 30))
+        now = 40; react("😂", by = "me")
+        assertEquals(listOf("look", "😂🔥", "😮", "wow", "😂"), chat.log.value.map { it.body })
+        assertEquals(listOf(false, true, true, false, true), chat.log.value.map { it.reaction })
+        assertEquals("Alex" to true, chat.log.value[2].let { it.guest to it.mine })
+        assertEquals(listOf("look", "wow"), words())
+        chat.start(Room(memberId = "me again")) // The connection was away
+        assertEquals(5, chat.log.value.size)
+        chat.stop()
+        assertEquals(emptyList<PartyChatMessage>(), chat.log.value)
     }
 
     @Test fun `with No Spoilers a message waits for its moment, only while you are behind`() {

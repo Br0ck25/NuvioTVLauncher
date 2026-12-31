@@ -43,4 +43,9 @@
     <string name="party_chat_lost">டிவி பதிலளிக்கவில்லை. பார்ட்டி முடிந்திருக்கலாம்.</string>
     <string name="party_chat_slow">சற்று மெதுவாக, பிறகு மீண்டும் முயலவும்.</string>
     <string name="party_chat_guests">விருந்தினர்கள்</string>
+    <string name="party_share_text">என்னுடன் சேர்ந்து பார்க்க வாருங்கள்:</string>
+    <string name="party_share_listening">என் இசை விருந்தில் சேருங்கள்:</string>
+    <string name="party_invite_friends_help">Nuvio வைத்திருக்கும் நண்பர்களுக்கு, அவர்கள் எங்கிருந்தாலும். ஒவ்வொருவரும் தங்கள் சொந்த மூலங்களிலிருந்து இயக்குவர்.</string>
+    <string name="party_leave_help">மற்றவர்கள் தொடர்ந்து பார்ப்பார்கள்.</string>
+    <string name="party_left">விருந்திலிருந்து வெளியேறினீர்கள்</string>
 </resources>

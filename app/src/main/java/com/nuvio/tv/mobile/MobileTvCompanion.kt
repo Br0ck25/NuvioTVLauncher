@@ -130,6 +130,13 @@ internal fun ColumnScope.TvCompanion(
     }
     // Joining takes the film away until the party's one is on: the chat stays open through it.
     LaunchedEffect(tab) { if (tab == TvTab.PARTY) pick(tab) }
+    // Out of the party: back to the page about what the TV still plays.
+    val inParty = party?.running == true
+    var wasInParty by remember { mutableStateOf(inParty) }
+    LaunchedEffect(inParty) {
+        if (wasInParty && !inParty && tab == TvTab.PARTY && listening == null) pick(TvTab.PAGE)
+        wasInParty = inParty
+    }
     val track = NuvioTheme.colors.TextPrimary.copy(alpha = 0.08f)
     // One row, so what plays has the rest of the page: the TV's name, and the switch between its page and the remote.
     Row(Modifier.fillMaxWidth().padding(start = NuvioTheme.spacing.sm, end = NuvioTheme.spacing.lg), Arrangement.spacedBy(NuvioTheme.spacing.sm), Alignment.CenterVertically) {
