@@ -12,6 +12,8 @@ Everything since 1.3.0-beta.3.
 - Recordings: a profile can now save its recordings to a folder or network share of its own. Turn on Own Recording Folder for This Profile in Settings, Live TV, Recordings. Until you do, every profile keeps using the same folder.
 - Music: a song that plays the wrong version or the wrong artist can be corrected. Hold OK on it (press and hold on a phone), choose Fix Song Match, and pick the right one from YouTube Music or search for it. Your pick is used everywhere that song is, and on your other devices.
 - Setup: every page on the TV now opens with a button highlighted, Setup Sync's too, and the first page starts on Skip Launcher Setup.
+- Setup: after the code is scanned, the TV says Check Your Phone and Waiting for Nuvio Login, above its own steps that run at the same time.
+- Setup on a Fire TV: the phone's sign-in page says the TV will ask two questions, to answer first.
 - Phone remote, Watch Party: a new Invite button at the top of the chat has both ways in: the code and link for friends with Nuvio, and a code and link for anyone on your Wi-Fi to chat from their browser, without the app.
 - Shared party links now start with a line such as "Join my watch party:".
 - Watch Party: emoji reactions still float up on the TV, and now also stay in the chat on the phone, on the guests' page and in the TV's Chat Box.

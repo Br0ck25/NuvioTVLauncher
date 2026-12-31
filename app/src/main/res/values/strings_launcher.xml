@@ -136,7 +136,9 @@
 <string name="profile_tv_inputs_unavailable">TV inputs unavailable on this device</string>
     
 <string name="setup_progress_title">Setting Up Your TV</string>
-<string name="setup_progress_phone">Sign in to Nuvio on your phone. The TV does the rest meanwhile.</string>
+<string name="setup_progress_phone">Sign in to Nuvio on your phone. Your TV takes care of the rest in the meantime.</string>
+<string name="setup_check_phone">Check Your Phone</string>
+<string name="setup_waiting_login">Waiting for Nuvio Login</string>
 <string name="setup_progress_opens">Nuvio opens by itself when this is done.</string>
 <string name="setup_progress_switch">The TV has a switch to turn on first.</string>
 <string name="setup_progress_failed">Setup Didn\'t Finish</string>

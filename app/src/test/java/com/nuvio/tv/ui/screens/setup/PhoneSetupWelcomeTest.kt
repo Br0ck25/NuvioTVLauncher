@@ -116,7 +116,18 @@ class PhoneSetupWelcomeTest {
         button("Show the QR Code").performSemanticsAction(SemanticsActions.OnClick)
         compose.waitUntil(5_000) { compose.onAllNodes(hasText("Scan to Get Started")).fetchSemanticsNodes().isNotEmpty() }
         URL(url).readText()
-        compose.waitUntil(5_000) { compose.onAllNodes(hasText("Setting Up Your TV")).fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(5_000) { compose.onAllNodes(hasText("Check Your Phone")).fetchSemanticsNodes().isNotEmpty() }
+    }
+
+    @Test fun `the TV's own questions keep the headline off the phone`() {
+        var step by mutableStateOf(SetupStep.HOME)
+        compose.setContent { NuvioTheme { SetupProgressPage(State.Working(step), SignInMark.WAITING, false, {}, {}, {}, {}, {}, {}) } }
+        compose.onNodeWithText("Check Your Phone").assertExists()
+        for (asks in listOf(SetupStep.PROMPTS_AHEAD, SetupStep.TUNNEL, SetupStep.ALLOW_ON_TV)) {
+            step = asks
+            compose.waitForIdle()
+            compose.onNodeWithText("Setting Up Your TV").assertExists()
+        }
     }
 
     @Test fun `a run that fails says why on the TV, and Try Again runs it once more without the phone`() {
@@ -137,7 +148,7 @@ class PhoneSetupWelcomeTest {
         val long = "\"Allow debugging?\" wasn't answered on the TV. Try again, tick Always allow, then choose OK. If the TV doesn't ask, turn ADB debugging off and on first."
         val moments = listOf(
             State.Idle to SignInMark.WAITING, State.NeedsCode to SignInMark.WAITING,
-            State.Working(SetupStep.PROMPTS_AHEAD) to SignInMark.WAITING, State.Working(SetupStep.NOTIFICATIONS) to SignInMark.DONE,
+            State.Working(SetupStep.PROMPTS_AHEAD) to SignInMark.WAITING, State.Working(SetupStep.HOME) to SignInMark.WAITING, State.Working(SetupStep.NOTIFICATIONS) to SignInMark.DONE,
             State.Failed(long, SetupStep.CONNECT) to SignInMark.WAITING, State.Done() to SignInMark.WAITING, State.Done(incomplete = true) to SignInMark.SKIPPED
         )
         var now by mutableStateOf(moments.first())
@@ -152,8 +163,8 @@ class PhoneSetupWelcomeTest {
             compose.assertNothingCutOff { compose.waitForIdle() }
         }
         fun press(text: String) = button(text).performSemanticsAction(SemanticsActions.OnClick)
-        now = moments[4]; compose.waitForIdle(); press("Try Again"); press("Skip Launcher Setup")
-        now = moments[5]; compose.waitForIdle(); press("Show the QR Code"); press("Skip Sign-In")
+        now = moments[5]; compose.waitForIdle(); press("Try Again"); press("Skip Launcher Setup")
+        now = moments[6]; compose.waitForIdle(); press("Waiting for Nuvio Login"); press("Skip Sign-In")
         now = moments[0]; compose.waitForIdle(); press("Check TV Settings")
         assertEquals(listOf("retry", "skip", "code", "skip sign-in", "switches"), calls)
     }

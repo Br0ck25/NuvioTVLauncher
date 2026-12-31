@@ -74,6 +74,7 @@ pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-si
 <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1-4 4-5.5 7.5-5.5s6.5 1.5 7.5 5.5"/></svg></div><h1>Sign In to Nuvio</h1>
 <p>Your add-ons, library and watch progress load while the TV finishes setting itself up.</p>
 <p><b>When Nuvio says “Device linked”, you're done here. The rest happens on the TV.</b></p>
+<p class="hide" id="tvAsks"><b>Your TV will ask two questions. Answer those first.</b></p>
 <a class="primary off" id="signBtn" target="_blank" rel="noopener">Sign In</a>
 <button class="quiet" id="signSkip">Skip Sign-In</button>
 <p class="small">You can also sign in later in the TV's Settings.</p>
@@ -171,6 +172,8 @@ function fail(msg,d){
 function row(id,on,name,path){var e=el(id);e.className='step '+(on?'ok':'no');e.querySelector('b').textContent=name+(on?' is on':' is off');e.querySelector('span').textContent=on?'':path}
 function signIn(d){
  // Greyed out until the link arrives, so nothing moves under your finger.
+ // A Fire TV asks on its own screen until it has let the setup in. The line keeps its space after that.
+ el('tvAsks').classList.toggle('hide',!d.fireTv);el('tvAsks').style.visibility=d.connected||d.state==='done'?'hidden':'visible';
  show('signin');var u=d.signInUrl,b=el('signBtn');b.classList.toggle('off',!u);if(u)b.href=u}
 // No answer from the TV. It's often only out of reach for a moment (its Settings are open, or Nuvio restarts), and the
 // sign-in doesn't need it: only the pairing says so.
