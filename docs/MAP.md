@@ -258,6 +258,7 @@ shared helpers: `docs/HELPERS.md`.
 - `StartPageReturn.kt`: StartPageReturn
 - `StartupTiming.kt`: StartupTiming
 - `StockLauncherSwitch.kt`: StockLauncherSwitch
+- `VolumeButtons.kt`: VolumeButtons
 - `WakeFocusRescue.kt`: WakeFocusRescue
 - `WakeHomeRecovery.kt`: WakeHomeRecovery
 
@@ -1372,6 +1373,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ThemeSamplePage.kt`: ThemeSamplePage()
 - `ThemeUploadPage.kt`: ThemeUploadPage()
 - `TopBarEditor.kt`: TopBarEditor(), movedTo()
+- `VolumeButtonsRow.kt`: VolumeButtonsRow()
 - `VpnIptvOutsideRow.kt`: VpnIptvOutsideRow()
 - `VpnPhoneDialog.kt`: VpnPhoneDialog()
 - `WakeHomeRecoveryToggle.kt`: WakeHomeRecoveryToggle()
@@ -2281,6 +2283,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ThemeSamplePageTest.kt`: ThemeSamplePageTest
 - `ThemeUploadPageTest.kt`: ThemeUploadPageTest
 - `TopBarEditorTest.kt`: TopBarEditorTest
+- `VolumeButtonsRowTest.kt`: VolumeButtonsRowTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/setup
 

@@ -4,13 +4,13 @@ import android.accessibilityservice.AccessibilityServiceInfo
 import android.content.Context
 
 /**
- * "Leave Remote Buttons to the TV" (Settings → Launcher → Advanced Launcher Options), off unless turned on.
+ * "Leave to the TV", one of the [VolumeButtons] choices.
  *
  * To see remote buttons the Home button override has Android route every key through it (it can't ask for Home
  * alone). Some TVs (Hisense Google TV) then lose the held-down repeats of their volume buttons, and the app can't put
- * them back there: holding volume moved it one step. With this on, the override asks for no keys at all and catches
+ * them back there: holding volume moved it one step. With this chosen, the override asks for no keys at all and catches
  * Home by the TV's own home screen coming up instead (as on Fire TV), so the TV keeps all its buttons. Outside Nuvio
- * that costs the Button Mapper's buttons, the Apps and Settings buttons and Home's double press.
+ * that costs the Button Mapper's buttons, the Apps and Settings buttons, and Home's double press and hold.
  */
 object LauncherKeyFilter {
     private const val PREFS = "launcher_key_filter"

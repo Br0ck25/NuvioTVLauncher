@@ -26,7 +26,6 @@ import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.SettingsRemote
 import androidx.compose.material.icons.filled.Title
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.ViewModule
@@ -91,8 +90,6 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
     val selfSetup = remember { LocalAdbSetupFactory.create(context) }
     val secureGranted = remember { AccessibilityWatchdog.canWriteSecureSettings(context) }
     var keepOverride by remember { mutableStateOf(AccessibilityWatchdog.isOptedIn(context)) }
-    var smoothVolume by remember { mutableStateOf(com.nuvio.tv.core.launcher.LauncherVolumeKeys.isEnabled(context)) }
-    var leaveKeysToTv by remember { mutableStateOf(com.nuvio.tv.core.launcher.LauncherKeyFilter.leavesKeysToTv(context)) }
     // Folding sections, as in Layout: all closed when the page opens. A list so it survives a dialog or rotation.
     var openSections by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(listOf<String>()) }
 
@@ -364,32 +361,8 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
                 chevron = true,
                 onClick = setup.openAccessibilitySettings
             )
-            if (setup.isAccessibilityEnabled) {
-                // Some TVs lose held volume while the override sees the keys: let it leave them alone (LauncherKeyFilter.kt).
-                PageToggle(
-                    label = stringResource(R.string.launcher_settings_leave_keys_to_tv),
-                    icon = Icons.Default.SettingsRemote,
-                    description = stringResource(R.string.launcher_settings_leave_keys_to_tv_desc),
-                    checked = leaveKeysToTv,
-                    onToggle = {
-                        leaveKeysToTv = !leaveKeysToTv
-                        com.nuvio.tv.core.launcher.LauncherKeyFilter.setLeavesKeysToTv(context, leaveKeysToTv)
-                    }
-                )
-            }
-            // Smooth volume needs the keys, so it only shows while the override sees them.
-            if (setup.isAccessibilityEnabled && !leaveKeysToTv) {
-                PageToggle(
-                    label = stringResource(R.string.launcher_settings_smooth_volume),
-                    icon = Icons.Default.VolumeUp,
-                    description = stringResource(R.string.launcher_settings_smooth_volume_desc),
-                    checked = smoothVolume,
-                    onToggle = {
-                        smoothVolume = !smoothVolume
-                        com.nuvio.tv.core.launcher.LauncherVolumeKeys.setEnabled(context, smoothVolume)
-                    }
-                )
-            }
+            // Only the override's key filtering costs volume its repeats, so there is nothing to choose without it.
+            if (setup.isAccessibilityEnabled) VolumeButtonsRow()
             if (secureGranted) {
                 PageToggle(
                     label = stringResource(R.string.launcher_settings_keep_override),
