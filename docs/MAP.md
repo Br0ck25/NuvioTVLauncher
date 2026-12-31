@@ -909,6 +909,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherSetupState.kt`: LauncherSetupState, rememberLauncherSetupState()
 - `LongListJumps.kt`: LongListJumps, rememberLongListJumps()
 - `MenuButton.kt`: MenuButton(), MenuButtonSpot, LocalShowsName
+- `MenuHomeIcon.kt`: MenuHomeIcon
 - `MenuReturn.kt`: PageHighlight, knownToMenu(), menuReturn()
 - `NuvioButtons.kt`: NuvioActionButton(), NuvioRoundButton(), NUVIO_ROUND_ICON, NuvioButtonSurface(), LocalButtonRest, LocalGlassButtons, GLASS_BUTTON_ALPHA, GLASS_SELECTED_ALPHA, buttonRest(), nuvioButtonColors(), +1
 - `NuvioDropDown.kt`: NuvioChoice, NuvioChoiceMenu(), LONG_MENU, NuvioLongMenu(), DropDownFrom(), DropDownRows(), DropDownPanel(), DropDownPlace
@@ -1540,6 +1541,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv
 
+- `MenuIconSamples.kt`: MenuIconSamples
 - `NuTubeLabelTest.kt`: NuTubeLabelTest
 - `SideMenuLayoutTest.kt`: SideMenuLayoutTest
 - `SidebarFocusRecoveryTest.kt`: SidebarFocusRecoveryTest
@@ -1565,6 +1567,7 @@ shared helpers: `docs/HELPERS.md`.
 - `IconChoiceTest.kt`: IconChoiceTest
 - `IconPackManagerTest.kt`: IconPackManagerTest
 - `InstalledAppsRefreshTest.kt`: InstalledAppsRefreshTest
+- `MenuIconsTest.kt`: MenuIconsTest
 
 ## app/src/test/java/com/nuvio/tv/core/appsources
 
@@ -1788,7 +1791,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PipFrameTest.kt`: PipFrameTest
 - `PipWindowTest.kt`: PipWindowTest
 - `PlayerWindowTest.kt`: PlayerWindowTest
-- `TvLinkQuestionTest.kt`: TvLinkQuestionTest
+- `TvLinkQuestionTest.kt`: TvLinkQuestionApp, TvLinkQuestionTest
 
 ## app/src/test/java/com/nuvio/tv/livetv
 

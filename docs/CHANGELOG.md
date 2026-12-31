@@ -6,6 +6,8 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Side menu: pinned apps are now the same white as the other icons, instead of gray.
+- Side menu and the phone's bar: the Home and nuTube icons are now the same size as the others.
 - Now Playing on Home: holding OK closes it right away, without waiting for you to let go.
 - Phones, and tablets held upright: the line in Home's carousel that says why a title was picked, such as AI For You, takes its color from the picture, as on the TV.
 - Phone remote: while the TV plays music, a party tab at the top starts Music's Listening Party. The tab then shows the live queue with who added each song, and inviting guests, locking the queue and ending the party are under its three dots.

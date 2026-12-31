@@ -18,7 +18,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.LiveTv
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Search
@@ -93,7 +92,7 @@ internal fun ThemeHome(name: String, modifier: Modifier = Modifier) {
 private fun SideMenu(modifier: Modifier) {
     val pill = if (NuvioTheme.skin.sideMenuPill) Modifier.skinPanel(CircleShape, kind = SkinPanelKind.RESTING) else Modifier
     Column(modifier.then(pill).padding(NuvioTheme.spacing.sm), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
-        listOf(Icons.Filled.Home, Icons.Filled.Search, Icons.Filled.LiveTv, Icons.Filled.VideoLibrary, Icons.Filled.Settings).forEachIndexed { i, icon ->
+        listOf(com.nuvio.tv.ui.components.MenuHomeIcon, Icons.Filled.Search, Icons.Filled.LiveTv, Icons.Filled.VideoLibrary, Icons.Filled.Settings).forEachIndexed { i, icon ->
             val here = i == 0
             Box(
                 Modifier.size(44.dp).background(if (here) skinNavFill(false, NuvioTheme.colors.FocusBackground, selected = true) else Color.Transparent, CircleShape),

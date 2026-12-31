@@ -52,7 +52,10 @@ def declarations(path):
 
 def ours():
     base = (ROOT / "UPSTREAM_BASE").read_text().split()[0]
-    return sorted(f for f in git("diff", "--name-only", "--diff-filter=A", base, "HEAD").splitlines()
+    if subprocess.run(["git", "cat-file", "-e", f"{base}^{{commit}}"], cwd=ROOT, capture_output=True).returncode:
+        git("fetch", "--depth=1", "https://github.com/homelessbrian/NuvioPlusIPTV.git", base)  # a fresh clone lacks it
+    # Against the files as they are now, not HEAD, so the map is the same before and after the commit that adds a file.
+    return sorted(f for f in git("diff", "--name-only", "--diff-filter=A", base).splitlines()
                   if f.endswith(EXTS) and (ROOT / f).exists())
 
 

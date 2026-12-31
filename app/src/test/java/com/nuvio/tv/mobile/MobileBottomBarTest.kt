@@ -7,7 +7,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Explore
-import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.LibraryMusic
 import androidx.compose.material.icons.filled.LiveTv
 import androidx.compose.runtime.getValue
@@ -22,8 +21,10 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.test.core.app.ApplicationProvider
 import com.nuvio.tv.DrawerItem
+import com.nuvio.tv.MenuIconSamples
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.UserProfile
+import com.nuvio.tv.ui.components.MenuHomeIcon
 import com.nuvio.tv.ui.testing.TabletPill
 import com.nuvio.tv.ui.theme.NuvioTheme
 import org.junit.Assert.assertEquals
@@ -50,7 +51,7 @@ class MobileBottomBarTest {
 
     private fun check(name: String) {
         val bar = listOf(
-            DrawerItem("home", text(R.string.nav_home), icon = Icons.Default.Home), DrawerItem("search", text(R.string.nav_search), iconRes = R.raw.sidebar_search),
+            DrawerItem("home", text(R.string.nav_home), icon = MenuHomeIcon), DrawerItem("search", text(R.string.nav_search), iconRes = R.raw.sidebar_search),
             DrawerItem("library", text(R.string.nav_library), iconRes = R.raw.sidebar_library), DrawerItem("live_tv", text(R.string.iptv_settings_live_tv), icon = Icons.Default.LiveTv)
         )
         val more = listOf(
@@ -87,12 +88,25 @@ class MobileBottomBarTest {
 
     private fun settle() = repeat(14) { compose.mainClock.advanceTimeBy(100); Thread.sleep(20); compose.waitForIdle() }
 
+    /** Home and nuTube beside Search and Music, each chosen in turn. */
+    @Test fun `Home and nuTube are the size of the icons beside them`() {
+        val pages = MenuIconSamples.pages.associateBy { it.route }
+        var here by mutableStateOf("Search")
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            NuvioTheme { Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
+                MobileBottomBar(listOf("Search", "Home", "nuTube", "Music").map(pages::getValue), here, moreSelected = false, onSelect = {}, onMore = {}, Modifier.align(Alignment.BottomCenter))
+            } }
+        }
+        listOf("Search", "Home", "nuTube").forEach { here = it; settle(); touch.picture(compose, "bar-icons-$it") }
+    }
+
     @Test fun `four pages and More, each with its name`() = check("phone")
 
     @Test
     fun `nuTube in the bar has the menu's lettering`() {
         compose.setContent { NuvioTheme { Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
-            MobileBottomBar(listOf(DrawerItem("youtube", "nuTube", iconRes = R.raw.sidebar_nutube), DrawerItem("home", text(R.string.nav_home), icon = Icons.Default.Home)), "youtube", false, {}, {}, Modifier.align(Alignment.BottomCenter))
+            MobileBottomBar(listOf(DrawerItem("youtube", "nuTube", iconRes = R.raw.sidebar_nutube), DrawerItem("home", text(R.string.nav_home), icon = MenuHomeIcon)), "youtube", false, {}, {}, Modifier.align(Alignment.BottomCenter))
         } } }
         compose.onNodeWithText("nuTube").assertExists()
         touch.picture(compose, "bar-nutube")
