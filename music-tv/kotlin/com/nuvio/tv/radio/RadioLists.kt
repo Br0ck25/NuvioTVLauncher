@@ -61,7 +61,7 @@ internal fun RadioStationRow(stations: List<RadioStation>, index: Int, onPlayed:
     val station = stations[index]
     val context = LocalContext.current
     val logos by RadioLogos.found.collectAsState()
-    LaunchedEffect(station.id) { RadioLogos.prefetch(listOf(station)) }
+    LaunchedEffect(station.id) { RadioLogos.prefetch(listOf(station), among = stations) }
     val play = {
         RadioPlayback.play(context, stations, index)
         onPlayed()

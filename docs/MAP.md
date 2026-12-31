@@ -2056,6 +2056,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `RadioLayoutTest.kt`: RadioLayoutTest
 - `RadioLibraryTest.kt`: RadioLibraryTest
+- `RadioLogoTileTest.kt`: RadioLogoTileTest
 - `RadioStationTest.kt`: RadioStationTest
 
 ## app/src/test/java/com/nuvio/tv/settings/sharing
@@ -2629,6 +2630,7 @@ shared helpers: `docs/HELPERS.md`.
 - `RadioGlow.kt`: RadioGlow
 - `RadioLibrary.kt`: RadioLibrary
 - `RadioLists.kt`: RADIO_SEARCH_SHOWN, RADIO_SEARCH_SHOWN_ALL, rememberRadioSearch(), radioStationList(), RadioStationRow(), RadioMusicHomeRow()
+- `RadioLogoTile.kt`: RadioLogoTile
 - `RadioLogos.kt`: RadioLogos
 - `RadioMenus.kt`: RadioStationMenu(), RadioCollectionsMenu(), RadioCollectionMenu(), RadioCollectionNameDialog()
 - `RadioNotesBackdrop.kt`: RadioNotesBackdrop

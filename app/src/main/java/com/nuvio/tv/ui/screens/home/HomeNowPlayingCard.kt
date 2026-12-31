@@ -101,7 +101,7 @@ internal fun NowPlayingArt(now: NowPlayingInfo, size: Dp) {
         if (art != null) {
             Image(bitmap = art, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         } else if (now.artUrl != null) {
-            coil3.compose.AsyncImage(model = now.artUrl, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+            coil3.compose.AsyncImage(model = com.nuvio.tv.radio.RadioLogos.drawn(now.artUrl) ?: now.artUrl, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         } else {
             Icon(Icons.Default.MusicNote, contentDescription = null, tint = LocalContentColor.current, modifier = Modifier.size(size * 0.6f))
         }
