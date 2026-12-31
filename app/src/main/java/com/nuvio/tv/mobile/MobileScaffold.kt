@@ -35,6 +35,7 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.DrawerItem
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.youtube.NuTubeUpright
 
 /** Every page the menu shows, as the mobile view can list them (no groups, children, apps, or the Apps page). */
 private fun pageItems(all: List<DrawerItem>): List<DrawerItem> =
@@ -81,10 +82,6 @@ fun MobileScaffold(
     onSelect: (DrawerItem) -> Unit,
     activeProfile: com.nuvio.tv.domain.model.UserProfile? = null,
 ) {
-    // Under a nuTube video the bar's buttons leave the video first.
-    val overVideo = MobileVideoBar.shown && currentRoute?.let(::baseOf) == "player"
-    val afterVideo: (() -> Unit) -> Unit = { then -> if (overVideo) MobileVideoBar.leave({ navController.popBackStack() }, then) else then() }
-    MobileVideoBarArrives(currentRoute)
     // The mobile view hides the Apps row; tell Home to re-read it when this view comes and goes (rotation).
     androidx.compose.runtime.DisposableEffect(Unit) {
         MobileMode.scaffoldShown = true
@@ -127,12 +124,14 @@ fun MobileScaffold(
     val pages = pageItems(items)
     val searchNuvio = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.phone_search_nuvio)
     // nuTube and Music have their own pages in the bar; Nuvio's are then all in More, its Home and Search first.
-    val app = if (overVideo) MobileAppBar.nuTube?.takeIf { rememberAppBarOn() }?.let { last ->
-        last.copy(open = { place -> afterVideo {
-            MobileAppBar.opens = place
-            if (navController.currentDestination?.route != last.route) navController.navigate(last.route) { launchSingleTop = true }
-        } })
-    } else MobileAppBar.app?.takeIf { rememberAppBarOn() && it.route == currentRoute?.substringBefore('?') }
+    // An upright nuTube video keeps the bar of the page it was opened from; picking a page there leaves the video.
+    val watching = NuTubeUpright.leave.takeIf { currentRoute != null && baseOf(currentRoute) == "player" }
+    val shownRoute = if (watching == null) currentRoute else navController.previousBackStackEntry?.destination?.route
+    val app = (if (watching == null) MobileAppBar.app else MobileAppBar.overVideo(watching))?.takeIf { rememberAppBarOn() && it.route == shownRoute?.substringBefore('?') }
+    val select: (DrawerItem) -> Unit = { item ->
+        watching?.invoke()
+        if (watching == null || navController.currentDestination?.route != item.route) onSelect(item)
+    }
     val more = if (app == null) morePages(pages, ownOrder) else nuvioPagesInMore(pages, searchNuvio)
     val settingsItem = items.firstOrNull { it.route == com.nuvio.tv.ui.navigation.Screen.Settings.route }
     if (showMore) {
@@ -141,7 +140,7 @@ fun MobileScaffold(
             settings = settingsItem,
             profile = activeProfile,
             selectedRoute = litRoute,
-            onSelect = { showMore = false; afterVideo { onSelect(it) } },
+            onSelect = { showMore = false; select(it) },
             onDismiss = { showMore = false },
             title = if (app == null) null else androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.app_name),
         )
@@ -178,7 +177,7 @@ fun MobileScaffold(
             )
         }
         if (!liveFullNow && !PhoneSmallWindow.outside) androidx.compose.animation.AnimatedVisibility(
-            visible = hasBottomBar(currentRoute) || overVideo,
+            visible = hasBottomBar(currentRoute) || watching != null && !NuTubeUpright.panelOpen && NuTubeUpright.sheets == 0,
             modifier = Modifier.align(Alignment.BottomCenter),
             enter = androidx.compose.animation.fadeIn(com.nuvio.tv.ui.theme.NuvioMotion.mediumTween()),
             exit = androidx.compose.animation.fadeOut(com.nuvio.tv.ui.theme.NuvioMotion.mediumTween()), // With the page it belongs to
@@ -190,7 +189,7 @@ fun MobileScaffold(
                 if (app != null) MobileAppPagesBar(app, onMore = { showMore = true })
                 else MobileBottomBar(
                     pages = barItems(pages, ownOrder), selectedRoute = litRoute, moreSelected = litRoute == settingsItem?.route || more.any { it.route == litRoute },
-                    onSelect = { afterVideo { onSelect(it) } }, onMore = { showMore = true }
+                    onSelect = select, onMore = { showMore = true }
                 )
             } }
         }

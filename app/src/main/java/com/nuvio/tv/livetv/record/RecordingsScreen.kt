@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.record
 
+import com.nuvio.tv.mobile.standsOnBar
 import com.nuvio.tv.ui.components.menuReturn
 import com.nuvio.tv.core.util.KnownText
 import com.nuvio.tv.livetv.ui.LiveType
@@ -458,7 +459,7 @@ fun RecordingsScreen(
         }
         if (moving == null && showOptimization) optimization?.let { state ->
             Column(
-                modifier = Modifier.align(Alignment.BottomEnd).padding(end = 48.dp, bottom = 28.dp).width(360.dp)
+                modifier = Modifier.align(Alignment.BottomEnd).standsOnBar().padding(end = 48.dp, bottom = 28.dp).width(360.dp)
                     .clip(RoundedCornerShape(liveCorner())).background(com.nuvio.tv.livetv.ui.guideSurface())
                     .border(1.dp, com.nuvio.tv.livetv.ui.GuideGlassEdge, RoundedCornerShape(liveCorner())).padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
@@ -474,7 +475,7 @@ fun RecordingsScreen(
         moving?.let { m ->
             Column(
                 modifier = Modifier
-                    .align(Alignment.BottomEnd)
+                    .align(Alignment.BottomEnd).standsOnBar()
                     .padding(end = 48.dp, bottom = 28.dp)
                     .width(340.dp)
                     .clip(RoundedCornerShape(liveCorner()))

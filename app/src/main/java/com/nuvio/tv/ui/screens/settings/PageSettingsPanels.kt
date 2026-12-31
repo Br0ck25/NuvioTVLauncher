@@ -1,12 +1,9 @@
 package com.nuvio.tv.ui.screens.settings
 
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.layout.ContentScale
-import coil3.compose.AsyncImage
 import com.nuvio.tv.ui.components.NuvioMenuDropDown
 import com.nuvio.tv.ui.components.NuvioSettingsDropDown
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -125,11 +122,10 @@ private fun SportsPanel(onClose: () -> Unit, onAll: () -> Unit, viewModel: Sport
     }
 }
 
-/** nuTube's quick settings, open round the [profile] picture at the page's top right (its place on the screen). */
+/** nuTube's quick settings, open round the [gear] at the page's top right (its place on the screen). */
 @Composable
 internal fun NuTubePanel(
-    profile: Rect,
-    picture: String?,
+    gear: Rect,
     accounts: YouTubeAccountViewModel,
     page: YouTubeViewModel,
     onClose: () -> Unit,
@@ -150,10 +146,9 @@ internal fun NuTubePanel(
     val onAll = { apply(); onClose(); settings(SettingsCategory.YOUTUBE) }
     val first = remember { FocusRequester() }
     NuvioMenuDropDown(
-        title = stringResource(R.string.nutube_settings_title), anchor = profile, onDismiss = { apply(); onClose() },
+        title = stringResource(R.string.nutube_settings_title), anchor = gear, onDismiss = { apply(); onClose() },
         picture = {
-            if (picture != null) AsyncImage(picture, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-            else Icon(Icons.Default.Settings, contentDescription = null, tint = NuvioTheme.colors.TextPrimary)
+            Icon(Icons.Default.Settings, contentDescription = null, tint = NuvioTheme.colors.TextPrimary)
         },
     ) {
         LaunchedEffect(Unit) { delay(80); first.tryRequestFocus() }

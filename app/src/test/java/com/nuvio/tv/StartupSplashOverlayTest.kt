@@ -59,4 +59,29 @@ class StartupSplashOverlayTest {
         run { loading = true }
         assertEquals("not without the picker", 1, played.size)
     }
+
+    @Test
+    fun `a setup page passing by doesn't leave the animation holding the keys back`() {
+        mockkObject(LaunchAnimationGpu)
+        every { LaunchAnimationGpu.surfaceSupported(any()) } returns false
+        var destination by mutableStateOf(StartupDestination.ProfileSelection)
+        var loading by mutableStateOf(false)
+        var covering = false
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            NuvioTheme {
+                StartupSplashOverlay(
+                    showSplash = loading, startupDestination = destination, splashBackground = SplashBackground(),
+                    replay = { LaunchAnimationState(R.raw.splash, R.drawable.ic_splash_logo) }, onCovering = { covering = it }, onSplashHidden = {}
+                )
+            }
+        }
+        fun run(change: () -> Unit) { compose.runOnIdle(change); repeat(3) { compose.waitForIdle(); compose.mainClock.advanceTimeBy(20) } }
+        run { destination = StartupDestination.Loading; loading = true }
+        assertEquals(true, covering)
+        run { destination = StartupDestination.Setup; loading = false }
+        assertEquals(false, covering)
+        run { destination = StartupDestination.Home }
+        assertEquals(false, covering)
+    }
 }

@@ -7,6 +7,8 @@
  */
 package com.nuvio.tv.music
 
+import com.liskovsoft.mediaserviceinterfaces.data.MediaGroup
+import com.liskovsoft.mediaserviceinterfaces.data.MediaItem
 import com.music.bitchord.data.model.Song
 import java.util.concurrent.FutureTask
 
@@ -79,4 +81,32 @@ internal fun readAccountLibrary(
         liked = liked.orEmpty(),
         playlists = listed.getOrDefault(emptyList()).filterNot { it.id == LIKED_MUSIC_ID }
     )
+}
+
+/** Pages in a row without anything new, after which a list is taken to be whole. */
+private const val PAGES_WITHOUT_NEWS = 2
+
+/**
+ * Everything in [first] and the pages after it. YouTube goes on offering a next page after the last playlist, each
+ * under a new key: reading them all took most of a minute.
+ */
+internal fun pagedItems(
+    first: MediaGroup?, maxPages: Int, onMorePages: ((List<MediaItem>) -> Unit)? = null, next: (MediaGroup) -> MediaGroup?
+): List<MediaItem> {
+    val items = mutableListOf<MediaItem>()
+    val known = HashSet<List<Any?>>()
+    val cursors = HashSet<String>()
+    var stale = 0
+    var group = first
+    while (group != null) {
+        val page = group.mediaItems.orEmpty()
+        items += page
+        if (page.count { known.add(listOf(it.videoId, it.playlistId, it.channelId, it.reloadPageKey, it.title)) } > 0) stale = 0
+        else if (++stale >= PAGES_WITHOUT_NEWS) break
+        val cursor = group.nextPageKey
+        if (cursor.isNullOrBlank() || cursors.size >= maxPages || !cursors.add(cursor)) break
+        onMorePages?.invoke(items)
+        group = next(group)
+    }
+    return items
 }

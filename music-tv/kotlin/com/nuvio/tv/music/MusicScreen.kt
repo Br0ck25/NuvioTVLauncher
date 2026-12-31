@@ -12,7 +12,6 @@ import com.nuvio.tv.ui.components.NuvioChoice
 import com.nuvio.tv.ui.components.MenuButton
 import androidx.compose.material.icons.filled.MusicNote
 import com.nuvio.tv.mobile.AppMark
-import com.nuvio.tv.mobile.AppBarLook
 import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.mobile.rememberAppBarOn
 import com.nuvio.tv.mobile.AppPage
@@ -115,7 +114,6 @@ import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import com.nuvio.tv.livetv.mui.muiNavPillInset
-import com.nuvio.tv.mobile.footOverBar
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.mobile.rememberTvParty
@@ -181,6 +179,8 @@ fun MusicScreen(
     var lastAccountKey by rememberSaveable { mutableStateOf<String?>(null) }
     var openPlaylistId by rememberSaveable { mutableStateOf<String?>(null) }
     var cardPage by rememberSaveable { mutableStateOf<MusicCardPage?>(null) }
+    /** Your picture's page ([MusicYouScreen]), under anything opened from it. */
+    var showYou by rememberSaveable { mutableStateOf(false) }
     val places = rememberMusicPagePlaces()
     val hero = remember { MusicHeroState() }
     val pageArt = remember { MusicPageArt() }
@@ -238,8 +238,9 @@ fun MusicScreen(
             }
         }
         if (key != lastAccountKey) {
+            val id = account.accounts.firstOrNull { it.selected }?.id
+            if (lastAccountKey == null) viewModel.openForAccount(id) else { MusicAccountRepository.switchedTo(id); viewModel.reloadForAccount() }
             lastAccountKey = key
-            viewModel.reloadForAccount()
         }
     }
 
@@ -310,7 +311,16 @@ fun MusicScreen(
         type = BrowseType.PLAYLIST
     )
 
-    fun selectTab(tab: MusicTab) {
+    fun openAccountPlaylist(playlist: MusicAccountPlaylist) = viewModel.openDetail(
+        browseId = "account:playlist:${playlist.id}",
+        title = playlist.title,
+        subtitle = context.getString(R.string.music_screen_playlist),
+        thumbnailUrl = playlist.thumbnailUrl,
+        type = BrowseType.PLAYLIST
+    )
+
+    fun closePages() {
+        showYou = false
         openPlaylistId = null
         cardPage = null
         showIntegrations = false
@@ -322,8 +332,16 @@ fun MusicScreen(
         // swallow the first Back press on the new tab.
         if (state.explore.selected != null) viewModel.closeMood()
         if (state.detail.open) viewModel.closeDetail()
+    }
+
+    fun selectTab(tab: MusicTab) {
+        closePages()
         viewModel.selectTab(tab)
     }
+
+    LaunchedEffect(account.checked, account.signedIn) { if (account.checked && !account.signedIn) showYou = false }
+    // Your page has your playlists, as Library does: read again when they are a few minutes old.
+    LaunchedEffect(showYou) { if (showYou && !state.accountLibrary.loading) viewModel.loadAccountLibrary() }
 
     fun searchFor(words: String) {
         if (words.isBlank()) return
@@ -388,7 +406,7 @@ fun MusicScreen(
     }
 
     val musicOverlayOpen = showNowPlaying || state.detail.open ||
-        state.explore.selected != null || openPlaylistId != null || cardPage != null ||
+        state.explore.selected != null || openPlaylistId != null || cardPage != null || showYou ||
         showSettings || showParty || showWebDav ||
         showIntegrations || showSources || showNavidrome || showEmby || showAccount
 
@@ -397,7 +415,7 @@ fun MusicScreen(
     // the remote with no focused control, and the next D-pad press lands somewhere random.
     // The Search page has no tab: its results start on the picked filter, its moods on the magnifier.
     // Back from a page goes to the card it was opened from instead ([MusicPagePlaces]).
-    val pages = listOfNotNull("tab ${state.tab}", state.explore.selected?.let { "mood ${it.browseId} ${it.title}" }, cardPage?.name, openPlaylist?.id) +
+    val pages = listOfNotNull("tab ${state.tab}", "you".takeIf { showYou }, state.explore.selected?.let { "mood ${it.browseId} ${it.title}" }, cardPage?.name, openPlaylist?.id) +
         viewModel.openDetails().takeIf { state.detail.open }.orEmpty()
     var anchored by remember { mutableStateOf<Any?>(null) }
     LaunchedEffect(pages, musicOverlayOpen, state.search.query) {
@@ -420,14 +438,15 @@ fun MusicScreen(
 
     BackHandler(
         enabled = showNowPlaying || state.detail.open ||
-            state.explore.selected != null || openPlaylistId != null || cardPage != null
+            state.explore.selected != null || openPlaylistId != null || cardPage != null || showYou
     ) {
         when {
             showNowPlaying -> showNowPlaying = false
             state.detail.open -> viewModel.backFromDetail()
             openPlaylistId != null -> openPlaylistId = null
             cardPage != null -> cardPage = null
-            else -> viewModel.closeMood()
+            state.explore.selected != null -> viewModel.closeMood()
+            else -> showYou = false
         }
     }
 
@@ -470,7 +489,11 @@ fun MusicScreen(
       Box(Modifier.fillMaxSize().menuReturn().pageBackground(NuvioTheme.colors.Page)) {
         MusicHeroBackdrop(hero)
         MusicPageBackdrop(pageArt)
-        Column(Modifier.fillMaxSize()) {
+        com.nuvio.tv.mobile.StartsClearOfBar(pages + state.search.query)
+        val player: (@Composable () -> Unit)? = if (playback.song != null && upright) { {
+            MusicMiniPlayer(playback, onOpen = { showSettings = false; showNowPlaying = true }, onStopAndClear = { MusicPlaybackService.stopAndClear(context) })
+        } } else null
+        com.nuvio.tv.mobile.MobileFootedPage(player) { Column(Modifier.fillMaxSize()) {
             // Upright, these pages have only their own name and Back at the top.
             val servicePage = showIntegrations || showSources || showWebDav || showNavidrome || showEmby
             if (!(servicePage && rememberIsMobileView())) MusicTopNavigation(
@@ -478,11 +501,14 @@ fun MusicScreen(
                 onTabSelected = ::selectTab,
                 playback = playback,
                 accountName = account.accountName,
-                accountAvatar = account.accounts.firstOrNull { it.selected }?.avatar,
+                accountAvatar = account.accounts.firstOrNull { it.selected }?.avatar?.takeIf { !(upright && showYou) }, // On your page it is there already, as on nuTube
                 partyRunning = party.running,
                 onOpenNowPlaying = { showSettings = false; showNowPlaying = true },
                 onStopAndClear = { MusicPlaybackService.stopAndClear(context) },
-                onOpenAccount = { cameFrom = barButtons.account; showSettings = false; showAccount = true },
+                onOpenAccount = {
+                    cameFrom = barButtons.account
+                    if (account.signedIn) { closePages(); showSettings = false; showYou = true } else { showSettings = false; showAccount = true }
+                },
                 onOpenSettings = { cameFrom = barButtons.settings; showSettings = !showSettings },
                 onOpenParty = { cameFrom = barButtons.party; showSettings = false; showParty = true },
                 settings = quickSettings.takeIf { showSettings && !showNowPlaying },
@@ -640,6 +666,27 @@ fun MusicScreen(
                         onShelfItemClick = ::openShelfItem,
                         onRetry = viewModel::loadExplore
                     )
+                    showYou -> MusicYouScreen(
+                        picture = account.accounts.firstOrNull { it.selected }?.avatar,
+                        name = account.accountName ?: stringResource(R.string.music_account_fallback),
+                        likedCount = remember(likedSongs, state.accountLibrary.liked) { allLiked(likedSongs, state.accountLibrary.liked).size },
+                        recents = recents.map { it.toSong() },
+                        pageArt = pageArt,
+                        onBack = { showYou = false },
+                        onManage = { showAccount = true },
+                        onOpenLiked = { cardPage = MusicCardPage.LIKED },
+                        onOpenLocal = { selectTab(MusicTab.LOCAL) },
+                        onOpenHistory = { cardPage = MusicCardPage.HISTORY },
+                        onPlay = { songs, index -> play(songs, index) }
+                    ) {
+                        MusicPlaylistsRow(
+                            likedCount = 0, onOpenLiked = {},
+                            playlists = playlists, onOpen = { openPlaylistId = it.id },
+                            accountPlaylists = state.accountLibrary.playlists, onOpenAccount = ::openAccountPlaylist,
+                            spotifyPlaylists = spotify.playlists, onOpenSpotify = ::openSpotify,
+                            withLiked = false
+                        )
+                    }
                     state.tab == MusicTab.HOME -> MusicHomeScreen(
                         state = state.home,
                         hero = hero,
@@ -683,15 +730,7 @@ fun MusicScreen(
                         onPlayCurated = { songs, index -> play(songs, index) },
                         onOpenMix = { mix -> viewModel.openMix(mix, KnownText.of(context, mix.name)) },
                         onOpenLocalPlaylist = { playlist -> openPlaylistId = playlist.id },
-                        onOpenAccountPlaylist = { playlist ->
-                            viewModel.openDetail(
-                                browseId = "account:playlist:${playlist.id}",
-                                title = playlist.title,
-                                subtitle = context.getString(R.string.music_screen_playlist),
-                                thumbnailUrl = playlist.thumbnailUrl,
-                                type = BrowseType.PLAYLIST
-                            )
-                        }
+                        onOpenAccountPlaylist = ::openAccountPlaylist
                     )
                     state.tab == MusicTab.DISCOVER -> MusicDiscoverScreen(
                         onOpenNew = { cardPage = MusicCardPage.NEW },
@@ -788,10 +827,7 @@ fun MusicScreen(
                     )
                 } }
             }
-            if (playback.song != null && rememberIsMobileView()) MusicMiniPlayer(
-                playback, onOpen = { showSettings = false; showNowPlaying = true }, onStopAndClear = { MusicPlaybackService.stopAndClear(context) }, modifier = Modifier.footOverBar()
-            )
-        }
+        } }
       }
     }
 
@@ -971,7 +1007,7 @@ private val MusicTopTabs = listOf(
 /** Puts Music's pages in a phone's bar, with a music note on Home and Search. */
 @Composable
 internal fun MusicBarPages(open: MusicTab, searching: Boolean, onOpen: (Int) -> Unit) =
-    AppBarPages(Screen.Music.route, AppBarLook(Icons.Default.MusicNote, MusicPalette.Bar), MusicBarTabs.map { (tab, icon) ->
+    AppBarPages(Screen.Music.route, Icons.Default.MusicNote, MusicBarTabs.map { (tab, icon) ->
         val mark = when (tab) { MusicTab.HOME -> AppMark.CORNER; MusicTab.SEARCH -> AppMark.LENS; else -> null }
         AppPage(stringResource(tab.titleRes), icon, if (tab == MusicTab.SEARCH) searching else !searching && open == tab, mark)
     }, onOpen)

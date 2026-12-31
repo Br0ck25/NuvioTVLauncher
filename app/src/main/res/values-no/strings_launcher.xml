@@ -48,6 +48,9 @@
     <string name="app_action_pin_to_sidebar">"Fest til sidefeltet"</string>
     <string name="app_action_unpin_from_sidebar">"Løsne fra sidefeltet"</string>
     <string name="launcher_app_open_failed">"Den appen kan ikke åpnes"</string>
+    <string name="app_action_force_stop">"Tving avslutning"</string>
+    <string name="app_force_stop_done">"%1$s er stoppet"</string>
+    <string name="app_force_stop_fallback">"%1$s kunne ikke stoppes direkte. Åpner appdetaljer"</string>
     <string name="app_action_info">"Appdetaljer (avinstaller)"</string>
     <string name="app_action_move">"Flytt"</string>
     <string name="app_action_show_on_home">"Vis på Hjem"</string>

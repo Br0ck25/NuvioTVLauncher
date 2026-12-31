@@ -51,6 +51,9 @@
     <string name="app_action_pin_to_sidebar">"Prisegti prie šoninės juostos"</string>
     <string name="app_action_unpin_from_sidebar">"Atsegti nuo šoninės juostos"</string>
     <string name="launcher_app_open_failed">"Tos programos atidaryti negalima"</string>
+    <string name="app_action_force_stop">"Priverstinai sustabdyti"</string>
+    <string name="app_force_stop_done">"Sustabdyta: %1$s"</string>
+    <string name="app_force_stop_fallback">"Nepavyko tiesiogiai sustabdyti: %1$s. Atidaroma programos informacija"</string>
     <string name="app_action_info">"Programos informacija (šalinti)"</string>
     <string name="app_action_move">"Perkelti"</string>
     <string name="app_action_show_on_home">"Rodyti Pagrindiniame"</string>

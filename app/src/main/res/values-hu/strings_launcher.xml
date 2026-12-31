@@ -54,6 +54,9 @@
     <string name="app_action_pin_to_sidebar">"Kitűzés az oldalsávra"</string>
     <string name="app_action_unpin_from_sidebar">"Levétel az oldalsávról"</string>
     <string name="launcher_app_open_failed">"Ez az alkalmazás nem nyitható meg"</string>
+    <string name="app_action_force_stop">"Kényszerített leállítás"</string>
+    <string name="app_force_stop_done">"%1$s leállítva"</string>
+    <string name="app_force_stop_fallback">"Nem sikerült közvetlenül leállítani: %1$s. Az alkalmazás adatainak megnyitása"</string>
     <string name="app_action_info">"Alkalmazás adatai (eltávolítás)"</string>
     <string name="app_action_move">"Áthelyezés"</string>
     <string name="app_action_show_on_home">"Megjelenítés a Kezdőlapon"</string>

@@ -52,6 +52,9 @@
     <string name="app_action_pin_to_sidebar">"Закачане в страничната лента"</string>
     <string name="app_action_unpin_from_sidebar">"Откачане от страничната лента"</string>
     <string name="launcher_app_open_failed">"Това приложение не може да се отвори"</string>
+    <string name="app_action_force_stop">"Принудително спиране"</string>
+    <string name="app_force_stop_done">"Спряно: %1$s"</string>
+    <string name="app_force_stop_fallback">"%1$s не може да се спре директно. Отваря се информацията за приложението"</string>
     <string name="app_action_info">"За приложението (деинсталиране)"</string>
     <string name="app_action_move">"Преместване"</string>
     <string name="app_action_show_on_home">"Показване в Начало"</string>

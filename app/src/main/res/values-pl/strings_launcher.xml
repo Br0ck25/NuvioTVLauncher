@@ -57,6 +57,9 @@
     <string name="app_action_pin_to_sidebar">"Przypnij do paska bocznego"</string>
     <string name="app_action_unpin_from_sidebar">"Odepnij od paska bocznego"</string>
     <string name="launcher_app_open_failed">"Nie można otworzyć tej aplikacji"</string>
+    <string name="app_action_force_stop">"Wymuś zatrzymanie"</string>
+    <string name="app_force_stop_done">"Zatrzymano: %1$s"</string>
+    <string name="app_force_stop_fallback">"Nie udało się bezpośrednio zatrzymać: %1$s. Otwieranie informacji o aplikacji"</string>
     <string name="app_action_info">"Informacje o aplikacji (odinstaluj)"</string>
     <string name="app_action_move">"Przesuń"</string>
     <string name="app_action_show_on_home">"Pokaż na ekranie głównym"</string>

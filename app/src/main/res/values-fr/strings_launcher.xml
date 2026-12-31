@@ -56,6 +56,9 @@
     <string name="app_action_pin_to_sidebar">"Épingler à la barre latérale"</string>
     <string name="app_action_unpin_from_sidebar">"Détacher de la barre latérale"</string>
     <string name="launcher_app_open_failed">"Cette appli ne peut pas être ouverte"</string>
+    <string name="app_action_force_stop">"Forcer l\'arrêt"</string>
+    <string name="app_force_stop_done">"%1$s a été arrêté"</string>
+    <string name="app_force_stop_fallback">"Impossible d\'arrêter %1$s directement. Ouverture des détails de l\'appli"</string>
     <string name="app_action_info">"Détails de l\'appli (désinstaller)"</string>
     <string name="app_action_move">"Déplacer"</string>
     <string name="app_action_show_on_home">"Afficher sur l\'accueil"</string>

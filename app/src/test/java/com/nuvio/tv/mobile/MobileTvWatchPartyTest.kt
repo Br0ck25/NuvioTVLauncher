@@ -25,6 +25,7 @@ import com.nuvio.tv.core.party.PartyCorner
 import com.nuvio.tv.core.party.PartyError
 import com.nuvio.tv.core.party.PartyLook
 import com.nuvio.tv.core.party.PartyShown
+import com.nuvio.tv.core.party.PartyTextSize
 import com.nuvio.tv.core.tvlink.OnTvFilm
 import com.nuvio.tv.core.tvlink.OnTvPartyMessage
 import com.nuvio.tv.core.tvlink.OnTvPartyPerson
@@ -150,6 +151,10 @@ class MobileTvWatchPartyTest {
         assertEquals(PhoneSays.ShowParty(PartyLook(shown = PartyShown.CHAT_BOX)), sent.last())
         tap(text(R.string.party_chat_corner))
         assertEquals(PhoneSays.ShowParty(PartyLook(corner = PartyCorner.TOP_START)), sent.last())
+        tap(text(R.string.party_chat_text_size))
+        assertEquals(PhoneSays.ShowParty(PartyLook(size = PartyTextSize.LARGE)), sent.last())
+        tap(text(R.string.party_chat_background))
+        assertEquals(PhoneSays.ShowParty(PartyLook(background = 85)), sent.last())
         tap(text(R.string.party_chat_no_spoilers))
         assertEquals(PhoneSays.ShowParty(PartyLook(noSpoilers = false)), sent.last())
         tap(text(R.string.party_host_only_title))

@@ -455,6 +455,16 @@ class MusicViewModel @Inject constructor(
     }
 
     /** Reloads both halves after a sign-in, sign-out or account switch. */
+    /** Music was opened with the account [id]: its library as last read stays, and is read again when it is old. */
+    fun openForAccount(id: Int?) {
+        viewModelScope.launch {
+            if (!withContext(Dispatchers.IO) { MusicAccountRepository.opensWith(id) }) return@launch reloadForAccount()
+            loadAccountLibrary()
+            // The sign-in was only found after Home had loaded without it.
+            if (!_state.value.home.account && !_state.value.home.loading) loadHome()
+        }
+    }
+
     fun reloadForAccount() {
         MusicAccountRepository.invalidate()
         MusicAccountRepository.forgetSavedLibrary()
@@ -525,7 +535,9 @@ class MusicViewModel @Inject constructor(
                 )
             }
             val result = withContext(Dispatchers.IO) {
-                MusicAccountRepository.library { first ->
+                MusicAccountRepository.library(
+                    onPlaylists = { read -> if (gen == libraryGen) _state.update { it.copy(accountLibrary = it.accountLibrary.copy(playlists = read)) } }
+                ) { first ->
                     // Nothing on screen yet: show the first page of likes while the rest loads.
                     if (gen == libraryGen) {
                         _state.update {

@@ -18,7 +18,10 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.navigationBars
+import com.nuvio.tv.mobile.LocalMobileBarRoom
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -109,9 +112,11 @@ fun NuTubeUprightPage(state: YtPlayerState, fallbackTitle: String, actions: NuTu
     val queued = rememberNuTubeQueue()
     var menuFor by remember { mutableStateOf<YtItem?>(null) }
     menuFor?.let { NuTubeQueueMenu(it) { menuFor = null } }
+    // The page runs on under the phone's bar; its last video still scrolls clear of it.
+    val foot = maxOf(LocalMobileBarRoom.current?.height ?: 0.dp, WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding())
     LazyColumn(
-        modifier = Modifier.fillMaxSize().navigationBarsPadding(),
-        contentPadding = PaddingValues(vertical = edge),
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(top = edge, bottom = edge + foot),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
     ) {
         item(key = "title") { TitleBlock(info, fallbackTitle, actions.onSeekTo, Modifier.padding(horizontal = edge)) }

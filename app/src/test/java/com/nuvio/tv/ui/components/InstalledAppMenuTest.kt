@@ -110,15 +110,15 @@ class InstalledAppMenuTest {
         }
     }
 
-    private val home = listOf("Move", "Hide from Home", "Pin to Sidebar", "Rename", "Change Icon", "Change Background", "App Details (Uninstall)")
-    private val page = listOf("Move", "Hide from Apps Page", "Pin to Sidebar", "Rename", "Change Icon", "App Details (Uninstall)")
-    private val gear = listOf("Move", "Hide from Quick Settings", "Pin to Sidebar", "Pin to Quick Settings", "Rename", "Change Icon", "App Details (Uninstall)")
+    private val home = listOf("Move", "Hide from Home", "Pin to Sidebar", "Rename", "Change Icon", "Change Background", "Force Stop", "App Details (Uninstall)")
+    private val page = listOf("Move", "Hide from Apps Page", "Pin to Sidebar", "Rename", "Change Icon", "Force Stop", "App Details (Uninstall)")
+    private val gear = listOf("Move", "Hide from Quick Settings", "Pin to Sidebar", "Pin to Quick Settings", "Rename", "Change Icon", "Force Stop", "App Details (Uninstall)")
 
-    @Test fun `on Home`() { asTelevision(); home(); assertEquals(home, held("menu-home")) }
+    @Test fun `on Home`() { asTelevision(); home(); assertEquals(home, held("menu-home", fits = false)) }
 
     @Test fun `on the Apps page`() { asTelevision(); show { AppsScreen(model) }; assertEquals(page, held("menu-page")) }
 
-    @Test fun `in Quick Settings`() { asTelevision(); gear(); assertEquals(gear, held("menu-gear")) }
+    @Test fun `in Quick Settings`() { asTelevision(); gear(); assertEquals(gear, held("menu-gear", fits = false)) }
 
     @Test
     fun `an app hidden elsewhere can be brought back from Quick Settings`() {

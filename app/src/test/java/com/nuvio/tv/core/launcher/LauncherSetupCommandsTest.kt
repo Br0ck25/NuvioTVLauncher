@@ -210,3 +210,62 @@ class AppCustomisationTest {
         assertEquals(emptyMap<String, String>(), l.decode("garbage without a tab"))
     }
 }
+
+class AppForceStopTest {
+    @Test
+    fun forceStopCommandAcceptsValidPackagesAndRejectsShellInjection() {
+        assertEquals(
+            "am force-stop io.gh.heliummarcos.tizentube.cobalt",
+            DeviceCommands.forceStop("io.gh.heliummarcos.tizentube.cobalt")
+        )
+        assertEquals("am force-stop com.example_app.tv2", DeviceCommands.forceStop("com.example_app.tv2"))
+        listOf("", " ", "com.foo; rm -rf /", "com.foo && id", "com.foo\nid", "com.foo/bar", "com.foo bar").forEach { bad ->
+            assertFalse(bad, DeviceCommands.isValidPackageName(bad))
+            val failed = runCatching { DeviceCommands.forceStop(bad) }.isFailure
+            assertTrue("Expected failure for $bad", failed)
+        }
+    }
+
+    @Test
+    fun executeSucceedsForOtherAppAndRejectsSelfOrInvalidOrFailure() = kotlinx.coroutines.runBlocking {
+        var calledWith: String? = null
+        val ok = AppForceStop.execute("com.example.video", "com.nuvio.tv.launcher", runForceStop = {
+            calledWith = it
+            Result.success(Unit)
+        })
+        assertTrue(ok)
+        assertEquals("com.example.video", calledWith)
+
+        // Never force-stops the launcher itself.
+        var selfCalled = false
+        assertFalse(AppForceStop.execute("com.nuvio.tv.launcher", "com.nuvio.tv.launcher", runForceStop = {
+            selfCalled = true
+            Result.success(Unit)
+        }))
+        assertFalse(selfCalled)
+
+        // Rejects unsafe package names without invoking ADB.
+        var badCalled = false
+        assertFalse(AppForceStop.execute("com.foo;reboot", "com.nuvio.tv.launcher", runForceStop = {
+            badCalled = true
+            Result.success(Unit)
+        }))
+        assertFalse(badCalled)
+
+        // Failure or timeout returns false so the UI falls back to App Details.
+        assertFalse(AppForceStop.execute("com.example.video", "com.nuvio.tv.launcher", runForceStop = {
+            Result.failure(IllegalStateException("not paired"))
+        }))
+        assertFalse(
+            AppForceStop.execute(
+                packageName = "com.example.video",
+                ownPackageName = "com.nuvio.tv.launcher",
+                runForceStop = {
+                    kotlinx.coroutines.delay(500)
+                    Result.success(Unit)
+                },
+                timeoutMs = 50
+            )
+        )
+    }
+}

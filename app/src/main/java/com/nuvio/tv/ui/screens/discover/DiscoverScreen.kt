@@ -579,6 +579,7 @@ private fun discoverTabItems(state: DiscoverScreenState): List<DiscoverTabItem> 
         }
     }
     val tab = state.tab
+    com.nuvio.tv.mobile.StartsClearOfBar(tab)
     return buildList {
         add(DiscoverTabItem(DISCOVER_FOCUS_FOR_YOU, stringResource(R.string.discover_for_you), tab == DiscoverTab.ForYou))
         state.moods().forEach { mood ->

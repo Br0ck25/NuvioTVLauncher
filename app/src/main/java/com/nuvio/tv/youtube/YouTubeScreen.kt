@@ -188,7 +188,12 @@ fun YouTubeScreen(
     val tabsDownFocus = if (state.rows.isNotEmpty() || state.grid.isNotEmpty()) firstCardFocus else null
     val channelHeaderFocus = remember { FocusRequester() } // the channel header's first button
     // Down from Search and the profile goes to a channel's buttons, else to the cards (the tabs are on the same line).
-    val headerDownFocus = if (state.channel != null) channelHeaderFocus else tabsDownFocus
+    // Fork: a TV's You page (NuTubeYouLine.kt) has its own lines under the tabs, which stay.
+    val youShown = !rememberIsMobileView() && state.yours == YtYours.YOU
+    val youBackFocus = remember { FocusRequester() }
+    val pictureFocus = remember { FocusRequester() }
+    var backToPicture by remember { mutableStateOf(false) }
+    val headerDownFocus = if (state.channel != null) channelHeaderFocus else if (youShown) youBackFocus else tabsDownFocus
     // While recent searches or suggestions are showing, Down from the search buttons goes into them first.
     val searchDownFocus = search.downFocus(suggestions, headerDownFocus)
     // Kept outside the collapsing band so the tab strip doesn't jump back to the start when the
@@ -244,6 +249,8 @@ fun YouTubeScreen(
     val pinnedFocus = remember { androidx.compose.ui.focus.FocusRequester() }
     val libraryShown = state.tab == YtTab.LIBRARY && state.subTitle == null && state.signedIn
     val libraryFocus = remember { androidx.compose.ui.focus.FocusRequester() }
+    LaunchedEffect(youShown) { if (youShown && viewModel.refocusKey.value == null) focusSoon(libraryFocus) }
+    NuTubeAccountSwitched(account, viewModel)
     unpinChannel?.let { pin ->
         com.nuvio.tv.ui.components.NuvioMenuDialog(title = pin.name, onDismiss = { unpinChannel = null }) {
             com.nuvio.tv.ui.components.NuvioMenuRow(stringResource(R.string.nutube_pinned_unpin), onClick = {
@@ -320,8 +327,10 @@ fun YouTubeScreen(
     // Back goes up from a channel, playlist or search before it leaves the page.
     BackHandler(enabled = state.subTitle == null && !search.suggestionsOpen && !search.expanded && !sidebarExpanded) { openNuvioSidebar() }
     com.nuvio.tv.mobile.MobileInnerPage(state.subTitle != null, beside = upright)
+    com.nuvio.tv.mobile.StartsClearOfBar(listOf(state.tab, state.subTitle, state.channel?.id, state.channel?.tab))
     val lineStart = if (com.nuvio.tv.mobile.LocalBackInTopLine.current) com.nuvio.tv.mobile.BACK_IN_LINE else CARD_EDGE - CHIP_FOCUS_GAP
-    BackHandler(enabled = state.subTitle != null) {
+    val goBack = {
+        backToPicture = youShown
         viewModel.back()
         // Back onto the card that opened the page (it's highlighted by the feed); otherwise put focus back on the tab
         // strip so Down can enter the restored feed. Without either, focus stayed on the removed page.
@@ -330,6 +339,7 @@ fun YouTubeScreen(
             focusHeaderAfterBack = true
         }
     }
+    BackHandler(enabled = state.subTitle != null) { goBack() }
     BackHandler(
         enabled = scrolledDown && state.subTitle == null &&
             !search.suggestionsOpen && !sidebarExpanded
@@ -344,7 +354,9 @@ fun YouTubeScreen(
             // until focus actually lands.
             repeat(8) {
                 delay(30)
-                if (selectedTabFocus.tryRequestFocus()) {
+                // Back on the You page: its first list, as when it opened. Back from it: your picture.
+                if ((if (youShown) libraryFocus else if (backToPicture) pictureFocus else selectedTabFocus).tryRequestFocus()) {
+                    backToPicture = false
                     focusHeaderAfterBack = false
                     return@LaunchedEffect
                 }
@@ -380,7 +392,7 @@ fun YouTubeScreen(
                 if (!upright) searchBox()
                 // The tabs, or the name of the channel or playlist you're in.
                 if (!searching) Row(Modifier.weight(1f).fillMaxHeight(), verticalAlignment = Alignment.CenterVertically) {
-                    val subTitle = state.subTitle ?: (if (state.tab == YtTab.HOME) com.nuvio.tv.NUTUBE_LABEL else stringResource(state.tab.titleRes)).takeIf { inBar }
+                    val subTitle = state.subTitle?.takeUnless { youShown && !inBar } ?: (if (state.tab == YtTab.HOME) com.nuvio.tv.NUTUBE_LABEL else stringResource(state.tab.titleRes)).takeIf { inBar }
                     if (subTitle != null && state.channel != null) {
                         // A channel's name is in its header, under this line.
                         androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
@@ -421,8 +433,8 @@ fun YouTubeScreen(
                                         selected = state.tab == tab,
                                         focusRequester = if (state.tab == tab) selectedTabFocus else null,
                                         upFocusRequester = search.iconFocus,
-                                        downFocusRequester = tabsDownFocus,
-                                        onDownKey = if (pinnedShown || libraryShown) ({ runCatching { (if (pinnedShown) pinnedFocus else libraryFocus).requestFocus() }; Unit }) else focusFeedFromTabs,
+                                        downFocusRequester = if (youShown) youBackFocus else tabsDownFocus,
+                                        onDownKey = if (youShown) null else if (pinnedShown || libraryShown) ({ runCatching { (if (pinnedShown) pinnedFocus else libraryFocus).requestFocus() }; Unit }) else focusFeedFromTabs,
                                         onLongClick = { tabMenu = tab },
                                         modifier = Modifier.youTubeTabCarried(tab, tabs, tabMove) { tabs = it }
                                     ) {
@@ -436,28 +448,30 @@ fun YouTubeScreen(
                 }
                 if (upright) searchBox()
                 if (upright && !searching && atTop.signedIn && state.subTitle == null) NuTubeBellButton(viewModel, account.checked, ::collapseSearch)
-                // Your YouTube profile picture shows who is signed in; the quick settings open round it.
+                // Your YouTube profile picture shows who is signed in.
                 val profilePicture = atTop.picture
-                // Upright it opens the You page, and the gear beside it the settings.
-                val opensYou = upright && atTop.signedIn && !state.isYou
+                // It opens the You page, and the gear beside it the settings, as in Music.
+                val opensYou = atTop.signedIn && (!upright || !state.isYou)
                 LaunchedEffect(account.accountName) { viewModel.likes.use(account.accountName) }
                 var settingsOpen by remember { mutableStateOf(false) }
                 var profileBounds by remember { mutableStateOf(Rect.Zero) }
                 val ringRoom = with(contentDensity) { CHIP_FOCUS_GAP.toPx() }
-                if (!searching && opensYou) IconChip(
-                    Icons.Default.AccountCircle, stringResource(R.string.nutube_you), downFocusRequester = searchDownFocus, pictureUrl = profilePicture
-                ) { collapseSearch(); viewModel.openYours(YtYours.YOU) }
-                if (!searching) IconChip(
-                    Icons.Default.Settings,
-                    stringResource(R.string.nutube_settings_title),
-                    downFocusRequester = searchDownFocus,
-                    pictureUrl = profilePicture.takeIf { !upright },
-                    modifier = Modifier.onGloballyPositioned { profileBounds = Rect(it.positionOnScreen(), it.size.toSize()).deflate(ringRoom) }
-                ) {
-                    collapseSearch()
-                    settingsOpen = true
+                // As far apart as Music's.
+                if (!searching) Row(horizontalArrangement = Arrangement.spacedBy(com.nuvio.tv.ui.theme.NuvioTheme.spacing.sm - CHIP_FOCUS_GAP * 2)) {
+                    if (opensYou) IconChip(
+                        Icons.Default.AccountCircle, stringResource(R.string.nutube_you), pictureFocus, downFocusRequester = searchDownFocus, pictureUrl = profilePicture
+                    ) { collapseSearch(); viewModel.openYours(YtYours.YOU) }
+                    IconChip(
+                        Icons.Default.Settings,
+                        stringResource(R.string.nutube_settings_title),
+                        downFocusRequester = searchDownFocus,
+                        modifier = Modifier.onGloballyPositioned { profileBounds = Rect(it.positionOnScreen(), it.size.toSize()).deflate(ringRoom) }
+                    ) {
+                        collapseSearch()
+                        settingsOpen = true
+                    }
                 }
-                if (settingsOpen) NuTubePanel(profileBounds, profilePicture, accountViewModel, viewModel) { settingsOpen = false }
+                if (settingsOpen) NuTubePanel(profileBounds, accountViewModel, viewModel) { settingsOpen = false }
             }
             // The suggestions sit right under the search box, above the tabs.
             NuTubeSearchSuggestions(search, suggestions, headerDownFocus ?: tabsDownFocus, viewModel::search, viewModel::clearSearchHistory)
@@ -478,9 +492,10 @@ fun YouTubeScreen(
             )
         }
         if (!upright) LineUnderHeader(pinnedShown && !scrolledDown, pinnedLine)
+        if (!upright) LineUnderHeader(youShown && !scrolledDown) { NuTubeYouLine(account, accountViewModel, youBackFocus, libraryFocus, goBack) }
         // The Library's own lists, whole.
-        if (!upright) LineUnderHeader(libraryShown && !scrolledDown) {
-            NuTubeLibraryLine(libraryFocus, if (pinnedShown) pinnedFocus else selectedTabFocus, if (state.isEmpty) null else firstCardFocus, onDownloads) { collapseSearch(); viewModel.openYours(it) }
+        if (!upright) LineUnderHeader((libraryShown || youShown) && !scrolledDown) {
+            NuTubeLibraryLine(libraryFocus, if (youShown) youBackFocus else if (pinnedShown) pinnedFocus else selectedTabFocus, if (state.isEmpty) null else firstCardFocus, onDownloads) { collapseSearch(); viewModel.openYours(it) }
         }
 
         // A search's filter chips, as YouTube has them. Picking one swaps the results in place.
@@ -526,6 +541,7 @@ fun YouTubeScreen(
             // has no selected tab, so there is nothing to point at then.
             tabsFocus = if (state.subTitle == null) (if (libraryShown && !scrolledDown) libraryFocus else if (pinnedShown && !scrolledDown) pinnedFocus else selectedTabFocus)
                 else if (state.search != null) searchFilterFocus
+                else if (youShown) libraryFocus.takeIf { !scrolledDown }
                 else if (state.channel != null) channelHeaderFocus else null, // Fork: Up to the channel's buttons
             firstCardFocus = firstCardFocus,
             feedScrollToTopTick = feedScrollToTopTick,
@@ -533,7 +549,7 @@ fun YouTubeScreen(
             // Fork: a channel's header is the first thing in its list, so it scrolls with the rows.
             phoneTopTick = phoneTopTick,
             header = if (upright && state.isYou && account.signedIn) {
-                { MobileNuTubeYou(account.accounts.firstOrNull { it.selected }?.avatar, account.accountName, onDownloads) }
+                { MobileNuTubeYou(account.accounts.firstOrNull { it.selected }?.avatar, account.accountName, onDownloads) { NuTubeManageButton(account, accountViewModel) } }
             } else if (upright) state.channel?.let { { MobileNuTubeChannel(it, viewModel) } } ?: pinnedLine.takeIf { pinnedShown } else state.channel?.let { channel ->
                 {
                     // Up from its buttons goes to Search, as from the tabs: the list keeps the focus otherwise.

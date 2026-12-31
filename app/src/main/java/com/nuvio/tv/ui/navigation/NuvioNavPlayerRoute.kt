@@ -456,6 +456,22 @@ internal fun NavGraphBuilder.playerDestination(
                 navController.navigate(youtubeStartRoute(picked)) { popUpTo(backStackEntry.destination.id) { inclusive = true } }
             }
         }
+        // Background audio or picture-in-picture: the player closes and the video carries on (once it has started).
+        val carryOn: ((com.nuvio.tv.youtube.NuTubeBackground.CarryOn) -> Unit)? = if (upNextVideoId != null) ({ mode ->
+            val sound = mode == com.nuvio.tv.youtube.NuTubeBackground.CarryOn.AUDIO
+            // A TV's window: the same player goes on, only its picture moves.
+            if (!sound && com.nuvio.tv.launcher.PlayerWindow.shrink(playerContext, upNextPlayerVm)) {
+                MusicVideoSession.end()
+            } else if (upNextPlayerVm.playbackTimeline.value.duration > 0) {
+                // A music video's sound alone is its song: Music carries on with that, and its queue.
+                if (!musicVideo || !sound) {
+                    MusicVideoSession.end()
+                    com.nuvio.tv.youtube.NuTubeBackground.carryOnAs(mode)
+                }
+                // The video keeps sounding until the background sound is there.
+                if (musicVideo || !sound || !com.nuvio.tv.launcher.PlayerWindow.keepSound(upNextPlayerVm)) navController.popBackStack()
+            }
+        }) else null
         CompositionLocalProvider(com.nuvio.tv.youtube.LocalNuTubePlayerRow provides moreVideosRow) { PlayerScreen(
             previewKeyHook = hook@{ e ->
                 val key = e.key
@@ -486,22 +502,7 @@ internal fun NavGraphBuilder.playerDestination(
                     com.nuvio.tv.youtube.YouTubeSettings.setAutoplayNext(playerContext, repeat.value == com.nuvio.tv.youtube.NuTubeRepeat.NEXT)
                 }
             }) else null,
-            // Background audio or picture-in-picture: the player closes and the video carries on (once it has started).
-            onYouTubeCarryOn = if (upNextVideoId != null) ({ mode ->
-                val sound = mode == com.nuvio.tv.youtube.NuTubeBackground.CarryOn.AUDIO
-                // A TV's window: the same player goes on, only its picture moves.
-                if (!sound && com.nuvio.tv.launcher.PlayerWindow.shrink(playerContext, upNextPlayerVm)) {
-                    MusicVideoSession.end()
-                } else if (upNextPlayerVm.playbackTimeline.value.duration > 0) {
-                    // A music video's sound alone is its song: Music carries on with that, and its queue.
-                    if (!musicVideo || !sound) {
-                        MusicVideoSession.end()
-                        com.nuvio.tv.youtube.NuTubeBackground.carryOnAs(mode)
-                    }
-                    // The video keeps sounding until the background sound is there.
-                    if (musicVideo || !sound || !com.nuvio.tv.launcher.PlayerWindow.keepSound(upNextPlayerVm)) navController.popBackStack()
-                }
-            }) else null,
+            onYouTubeCarryOn = carryOn,
             // Previous and Next are a playlist's, or Music's queue's: a single video has neither.
             onYouTubePrevious = if (musicVideo) ({
                 moveMusicVideo(-1, ended = false) { toastNoVideo(playerContext, com.nuvio.tv.R.string.player_no_previous_video) }
@@ -575,12 +576,25 @@ internal fun NavGraphBuilder.playerDestination(
                         youtubeVm.openChannel(id, name)
                         navController.popBackStack()
                     }
+                    // A page picked in the phone's bar: the video goes on in the small window, as with Back.
+                    val leave by androidx.compose.runtime.rememberUpdatedState {
+                        if (carryOn != null && com.nuvio.tv.mobile.PhonePip.onLeaving(playerContext) && upNextPlayerVm.playbackTimeline.value.duration > 0) {
+                            com.nuvio.tv.youtube.NuTubeBackground.shrunk(playerContext, playerUi.isPlaying)
+                            carryOn(com.nuvio.tv.youtube.NuTubeBackground.CarryOn.WINDOW)
+                        } else navController.popBackStack()
+                    }
                     androidx.compose.runtime.DisposableEffect(Unit) {
+                        val fromBar = { leave(); Unit }
                         chatUnder.value = true
-                        onDispose { chatUnder.value = false }
+                        com.nuvio.tv.youtube.NuTubeUpright.leave = fromBar
+                        onDispose {
+                            chatUnder.value = false
+                            // The next video's page can be there before this one goes.
+                            if (com.nuvio.tv.youtube.NuTubeUpright.leave === fromBar) com.nuvio.tv.youtube.NuTubeUpright.leave = null
+                        }
                     }
                     val chat = ytPlayerVm.chat.collectAsState()
-                    com.nuvio.tv.mobile.OverMobileVideoBar { com.nuvio.tv.youtube.NuTubeUprightPage(
+                    com.nuvio.tv.youtube.NuTubeUprightPage(
                         chat = { chat.value },
                         state = ytState,
                         fallbackTitle = playerUi.title,
@@ -607,7 +621,7 @@ internal fun NavGraphBuilder.playerDestination(
                             onOpenChannel = openChannel,
                             onFindPicture = { item, channel -> com.nuvio.tv.youtube.NuTubeChannelPictures.find(youtubeVm, item, channel) },
                         ),
-                    ) }
+                    )
                 }
             },
             extraOverlay = {

@@ -31,6 +31,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
@@ -248,6 +249,19 @@ open class MusicUprightTest {
         assertEquals(0, compose.onAllNodesWithText("Justice, Tame Impala, SZA, and a Whole Orchestra").fetchSemanticsNodes().size)
     }
 
+    @Test fun `your picture's page`() {
+        val opened = mutableListOf<String>()
+        show {
+            MusicTextTheme { MusicYouScreen(
+                null, "Sam", 12, (4..14).map(::song), remember { MusicPageArt() }, {}, { opened += "accounts" }, { opened += "liked" }, {}, {}, { _, _ -> }
+            ) { MusicPlaylistsRow(0, {}, emptyList(), {}, listOf(MusicAccountPlaylist("p1", "Playlist 1", null, 3)), {}, emptyList(), {}, withLiked = false) } }
+        }
+        look("you")
+        compose.onNodeWithText("Liked Songs").performClick()
+        compose.onNodeWithText("Manage").performClick()
+        assertEquals(listOf("liked", "accounts"), opened)
+    }
+
     @Test fun `More has the rest`() {
         playing(song(1))
         nowPlaying()
@@ -308,6 +322,24 @@ open class MusicUprightTest {
                 }
             }
         }
+    }
+
+    @Test fun `a page runs on under a floating bar and what plays, and its last song clears both`() {
+        playing(song(1))
+        show {
+            com.nuvio.tv.mobile.UnderBar("music", com.nuvio.tv.mobile.BarLook(com.nuvio.tv.mobile.BarStyle.EXPANDED)) { MusicTextTheme {
+                val state = MusicPlayer.state.value
+                com.nuvio.tv.mobile.MobileFootedPage({ MusicMiniPlayer(state, {}, {}) }) { Column(Modifier.fillMaxSize()) {
+                    MusicTopNavigation(MusicTab.LIBRARY, {}, state, "Someone", null, false, {}, {}, {}, {}, {}, {}, MusicBarButtons(), remember { FocusRequester() })
+                    Box(Modifier.weight(1f)) { MusicLikedSongsScreen((1..19).map(::song), listOf(song(2)), {}, { _, _ -> }, remember { MusicPageArt() }) }
+                } }
+            } }
+        }
+        settle()
+        touch.picture(compose, "under-music-top")
+        assertTrue("The player stands on the bar", compose.onNodeWithContentDescription("Pause").place().bottom < compose.onNodeWithTag("bar").place().top - 6.dp)
+        repeat(5) { swipeUp() }
+        touch.picture(compose, "under-music-end")
     }
 
     @Test fun `Liked Songs has Back in the top line and what plays at the bottom`() {

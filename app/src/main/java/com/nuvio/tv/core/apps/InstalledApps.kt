@@ -469,6 +469,17 @@ class InstalledAppsRepository @Inject constructor(
         }.isSuccess.also { opened -> if (opened) RecentApps.note(context, packageName) }
     }
 
+    /** Opens [link] in the app [packageName]; when it doesn't take the link, its search for [name], or just the app. False when nothing opens. */
+    fun openLink(packageName: String, link: String, name: String): Boolean {
+        fun opens(intent: Intent) = runCatching {
+            context.startActivity(intent.setPackage(packageName).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        }.isSuccess
+        val opened = opens(Intent(Intent.ACTION_VIEW, Uri.parse(link)).putExtra("source", "30")) || // Netflix on a TV ignores the link without it
+            opens(Intent(Intent.ACTION_SEARCH).putExtra(android.app.SearchManager.QUERY, name))
+        if (opened) RecentApps.note(context, packageName)
+        return opened || launch(packageName)
+    }
+
     /**
      * [packageName] as the side menu shows it: name and square icon (never its banner), loaded off the main thread.
      * Null when the app isn't installed (a pinned app that was removed).

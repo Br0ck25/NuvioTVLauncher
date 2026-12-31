@@ -54,6 +54,9 @@
     <string name="app_action_pin_to_sidebar">"Закріпити на бічній панелі"</string>
     <string name="app_action_unpin_from_sidebar">"Відкріпити від бічної панелі"</string>
     <string name="launcher_app_open_failed">"Не вдається відкрити цей застосунок"</string>
+    <string name="app_action_force_stop">"Зупинити примусово"</string>
+    <string name="app_force_stop_done">"Зупинено: %1$s"</string>
+    <string name="app_force_stop_fallback">"Не вдалося зупинити %1$s напряму. Відкриваються відомості про застосунок"</string>
     <string name="app_action_info">"Про застосунок (видалити)"</string>
     <string name="app_action_move">"Перемістити"</string>
     <string name="app_action_show_on_home">"Показати на Головній"</string>

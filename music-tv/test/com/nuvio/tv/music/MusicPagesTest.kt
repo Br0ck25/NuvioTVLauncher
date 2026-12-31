@@ -26,10 +26,12 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
@@ -124,6 +126,29 @@ class MusicPagesTest {
             onShelfItemClick = { _, _ -> }, onHeroDetails = {}, onLoadMore = {}, onRetry = {},
             moods = moods, recentSongs = (20..27).map(::song)
         )
+    }
+
+    @Test
+    fun `your picture's page starts on Liked Songs and opens your lists`() {
+        val opened = mutableListOf<String>()
+        check {
+            MusicYouScreen(
+                null, "Sam", likedCount = 12, recents = (20..27).map(::song), pageArt = remember { MusicPageArt() }, onBack = { opened += "back" },
+                onManage = { opened += "accounts" }, onOpenLiked = { opened += "liked" }, onOpenLocal = { opened += "local" }, onOpenHistory = { opened += "history" }, onPlay = { _, _ -> }
+            ) {
+                MusicPlaylistsRow(
+                    0, {}, emptyList(), {}, (1..8).map { MusicAccountPlaylist("p$it", if (it == 3) long else "Playlist $it", null, it) }, { opened += it.id }, emptyList(), {}, withLiked = false
+                )
+            }
+        }
+        compose.picture("music you tv")
+        // The check above went down to the last row.
+        compose.onAllNodes(hasScrollToIndexAction())[0].performScrollToIndex(0)
+        settle()
+        listOf("Liked Songs", "History", "Manage", "Playlist 1").forEach {
+            compose.onNodeWithText(it).performSemanticsAction(SemanticsActions.OnClick)
+        }
+        assertEquals(listOf("liked", "history", "accounts", "p1"), opened)
     }
 
     @Test

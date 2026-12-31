@@ -54,6 +54,9 @@
     <string name="app_action_pin_to_sidebar">"固定到侧边栏"</string>
     <string name="app_action_unpin_from_sidebar">"从侧边栏取消固定"</string>
     <string name="launcher_app_open_failed">"无法打开该应用"</string>
+    <string name="app_action_force_stop">"强行停止"</string>
+    <string name="app_force_stop_done">"已停止 %1$s"</string>
+    <string name="app_force_stop_fallback">"无法直接停止 %1$s，正在打开应用详情"</string>
     <string name="app_action_info">"应用详情（卸载）"</string>
     <string name="app_action_move">"移动"</string>
     <string name="app_action_show_on_home">"在首页显示"</string>

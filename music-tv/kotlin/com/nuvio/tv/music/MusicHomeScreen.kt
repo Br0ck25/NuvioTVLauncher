@@ -489,13 +489,24 @@ internal fun MusicPlaylistsRow(
     accountPlaylists: List<MusicAccountPlaylist>,
     onOpenAccount: (MusicAccountPlaylist) -> Unit,
     spotifyPlaylists: List<SpotifyPlaylist>,
-    onOpenSpotify: (SpotifyPlaylist) -> Unit
+    onOpenSpotify: (SpotifyPlaylist) -> Unit,
+    /** False where Liked Songs has its own place already. */
+    withLiked: Boolean = true
 ) {
+    if (!withLiked && playlists.isEmpty() && accountPlaylists.isEmpty() && spotifyPlaylists.isEmpty()) return
     Column(Modifier.fillMaxWidth()) {
         MusicSectionHeader(title = stringResource(R.string.music_home_your_playlists))
         Spacer(Modifier.height(10.dp))
         MusicCardRow { first ->
-            item(key = "liked") {
+            // The row's first card, whichever list it is from.
+            val firstKey = when {
+                withLiked -> null
+                playlists.isNotEmpty() -> playlists[0].id
+                accountPlaylists.isNotEmpty() -> accountPlaylists[0].id
+                else -> spotifyPlaylists.firstOrNull()?.id
+            }
+            fun at(id: String) = if (id == firstKey) first else Modifier
+            if (withLiked) item(key = "liked") {
                 val name = stringResource(R.string.music_p2_liked_songs)
                 MusicCard(
                     modifier = first,
@@ -507,6 +518,7 @@ internal fun MusicPlaylistsRow(
             }
             items(playlists, key = { "tv:${it.id}" }) { playlist ->
                 MusicCard(
+                    modifier = at(playlist.id),
                     item = ShelfItem(
                         title = playlist.name,
                         subtitle = pluralStringResource(R.plurals.music_song_count, playlist.songs.size, playlist.songs.size),
@@ -519,6 +531,7 @@ internal fun MusicPlaylistsRow(
             }
             items(accountPlaylists, key = { "account:${it.id}" }) { playlist ->
                 MusicCard(
+                    modifier = at(playlist.id),
                     item = ShelfItem(
                         title = playlist.title,
                         subtitle = playlist.count?.let { pluralStringResource(R.plurals.music_song_count, it, it) } ?: stringResource(R.string.music_screen_playlist),
@@ -531,6 +544,7 @@ internal fun MusicPlaylistsRow(
             }
             items(spotifyPlaylists, key = { "spotify:${it.id}" }) { playlist ->
                 MusicCard(
+                    modifier = at(playlist.id),
                     item = ShelfItem(playlist.name, playlist.line, playlist.imageUrl, videoId = null, browseId = SPOTIFY_PAGE_PREFIX + playlist.id),
                     onClick = { onOpenSpotify(playlist) }
                 )

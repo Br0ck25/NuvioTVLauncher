@@ -69,6 +69,7 @@ fun LauncherNavEffects(navController: NavHostController) {
     }
 
     PlayerWindow.NavEffect(navController)
+    com.nuvio.tv.ui.screens.profile.TimeLimitHost()
     if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) com.nuvio.tv.mobile.PhoneTvLinkEffect(navController, onOpenMusic = { navController.openMenuPage(com.nuvio.tv.ui.navigation.Screen.Music.route) }) else TvLinkEffect(navController)
 
     // Whether Nuvio is on screen: closing the app never starts nuTube's audio.

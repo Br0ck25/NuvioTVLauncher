@@ -20,6 +20,8 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -138,7 +140,7 @@ internal fun ProfileSelectionMainContent(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .then(if (phoneLook) Modifier.statusBarsPadding() else Modifier)
+            .then(if (phoneLook) Modifier.verticalScroll(rememberScrollState()).statusBarsPadding() else Modifier) // More profiles than fit
             .padding(
                 horizontal = if (phoneLook) 16.dp else ProfileSelectionSpacing.ScreenPaddingHorizontal,
                 vertical = if (low) 8.dp else if (phoneLook) 40.dp else ProfileSelectionSpacing.ScreenPaddingVertical

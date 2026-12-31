@@ -55,6 +55,9 @@
     <string name="app_action_pin_to_sidebar">"Закрепить на боковой панели"</string>
     <string name="app_action_unpin_from_sidebar">"Открепить от боковой панели"</string>
     <string name="launcher_app_open_failed">"Не удалось открыть это приложение"</string>
+    <string name="app_action_force_stop">"Остановить принудительно"</string>
+    <string name="app_force_stop_done">"Остановлено: %1$s"</string>
+    <string name="app_force_stop_fallback">"Не удалось остановить %1$s напрямую. Открываются сведения о приложении"</string>
     <string name="app_action_info">"О приложении (удаление)"</string>
     <string name="app_action_move">"Переместить"</string>
     <string name="app_action_show_on_home">"Показать на главной"</string>

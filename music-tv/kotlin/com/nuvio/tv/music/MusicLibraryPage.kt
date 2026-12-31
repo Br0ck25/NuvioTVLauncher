@@ -276,16 +276,7 @@ internal fun MusicLibraryScreen(
             contentPadding = muiGlowPadding(bottom = 32.dp),
         ) {
             if (chip == null || chip == LibChip.PLAYLISTS) item(key = "pins", span = { GridItemSpan(maxLineSpan) }) {
-                val pins: @Composable (Modifier) -> Unit = { width ->
-                    PinCard(width, Icons.Filled.Favorite, MusicPalette.accent, stringResource(R.string.music_p2_liked_songs),
-                        pluralStringResource(R.plurals.music_dl_songs, likedAll.size, likedAll.size) + " · " + stringResource(com.nuvio.tv.mobile.touchHint(R.string.music_lib_liked_where, R.string.music_lib_liked_where_device)), onClick = onOpenLiked)
-                    PinCard(width, Icons.Filled.Download, MusicPalette.accent.copy(alpha = 0.7f), stringResource(R.string.music_dl_downloaded),
-                        pluralStringResource(R.plurals.music_dl_songs, downloads.items.size, downloads.items.size) + " · " + stringResource(R.string.music_lib_offline),
-                        onClick = onOpenLocal)
-                    PinCard(width, Icons.Filled.History, MusicPalette.error, stringResource(R.string.music_lib_history), stringResource(R.string.music_lib_history_sub), onClick = onOpenHistory)
-                }
-                if (upright) Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) { pins(Modifier) }
-                else Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) { pins(Modifier.weight(1f)) }
+                LibraryPins(likedAll.size, onOpenLiked, onOpenLocal, onOpenHistory)
             }
             if (chip == null && listening != null) item(key = "listening", span = { GridItemSpan(maxLineSpan) }) {
                 ListeningStats(listening, onOpenArtist, onPlay = { top -> onPlay(listOf((recents + likedAll).firstOrNull { it.videoId == top.videoId } ?: top), 0) }, onHistory = onOpenHistory)
@@ -332,6 +323,25 @@ internal fun MusicLibraryScreen(
             onClose = { songMenu = null },
         )
     }
+}
+
+/** Liked Songs, Downloaded and History, on top of Library and of the You page. [first] is Liked Songs. */
+@Composable
+internal fun LibraryPins(
+    likedCount: Int, onOpenLiked: () -> Unit, onOpenLocal: () -> Unit, onOpenHistory: () -> Unit,
+    modifier: Modifier = Modifier, first: FocusRequester? = null,
+) {
+    val downloads by MusicDownloads.state.collectAsState()
+    val pins: @Composable (Modifier) -> Unit = { width ->
+        PinCard(if (first != null) width.focusRequester(first) else width, Icons.Filled.Favorite, MusicPalette.accent, stringResource(R.string.music_p2_liked_songs),
+            pluralStringResource(R.plurals.music_dl_songs, likedCount, likedCount) + " · " + stringResource(com.nuvio.tv.mobile.touchHint(R.string.music_lib_liked_where, R.string.music_lib_liked_where_device)), onClick = onOpenLiked)
+        PinCard(width, Icons.Filled.Download, MusicPalette.accent.copy(alpha = 0.7f), stringResource(R.string.music_dl_downloaded),
+            pluralStringResource(R.plurals.music_dl_songs, downloads.items.size, downloads.items.size) + " · " + stringResource(R.string.music_lib_offline),
+            onClick = onOpenLocal)
+        PinCard(width, Icons.Filled.History, MusicPalette.error, stringResource(R.string.music_lib_history), stringResource(R.string.music_lib_history_sub), onClick = onOpenHistory)
+    }
+    if (rememberIsMobileView()) Column(modifier, verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) { pins(Modifier) }
+    else Row(modifier, horizontalArrangement = Arrangement.spacedBy(16.dp)) { pins(Modifier.weight(1f)) }
 }
 
 @Composable

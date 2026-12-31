@@ -71,7 +71,7 @@ internal fun BoxScope.PartyChatOnTv(party: ActiveParty, messages: List<PartyChat
     val place = Modifier.align(corner).padding(room)
     PopUps(party, messages, look, showing = look.onScreen && look.shown == PartyShown.POP_UPS, place)
     if (look.onScreen && look.shown == PartyShown.CHAT_BOX && messages.isNotEmpty()) ChatBox(party, messages.takeLast(BOX_LINES), look, place)
-    if (look.onScreen) Reactions(reactions, Modifier.align(AbsoluteAlignment.BottomRight))
+    if (look.onScreen) Reactions(reactions, look.size, Modifier.align(AbsoluteAlignment.BottomRight))
 }
 
 private class PopUp(val message: PartyChatMessage) {
@@ -155,7 +155,7 @@ private class Floating(val reaction: PartyReaction, val left: Float = Random.nex
 
 /** Each floats up from the lower right with who sent it, and is gone in three seconds. */
 @Composable
-private fun Reactions(reactions: Flow<PartyReaction>, modifier: Modifier) {
+private fun Reactions(reactions: Flow<PartyReaction>, size: PartyTextSize, modifier: Modifier) {
     val floating = remember { mutableStateListOf<Floating>() }
     LaunchedEffect(reactions) { reactions.collect { if (floating.size < MOST_FLOATING) floating += Floating(it) } }
     Box(modifier.fillMaxHeight().width(FLOAT_WIDTH + 96.dp)) {
@@ -173,8 +173,8 @@ private fun Reactions(reactions: Flow<PartyReaction>, modifier: Modifier) {
                         alpha = ((1f - way.value) / FADE_FROM).coerceIn(0f, 1f)
                     }, horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Text(one.reaction.emoji, style = MaterialTheme.typography.displaySmall, maxLines = 1, softWrap = false)
-                    Text(one.reaction.name, style = MaterialTheme.typography.bodySmall.overVideo(), color = Words, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(one.reaction.emoji, style = size.emojiStyle(), maxLines = 1, softWrap = false)
+                    Text(one.reaction.name, style = size.nameStyle().overVideo(), color = Words, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
@@ -189,6 +189,13 @@ private fun PartyTextSize.wordStyle(): TextStyle = when (this) {
     PartyTextSize.SMALL -> MaterialTheme.typography.bodySmall
     PartyTextSize.MEDIUM -> MaterialTheme.typography.bodyLarge
     PartyTextSize.LARGE -> MaterialTheme.typography.titleLarge
+}
+
+@Composable
+private fun PartyTextSize.emojiStyle(): TextStyle = when (this) {
+    PartyTextSize.SMALL -> MaterialTheme.typography.headlineSmall
+    PartyTextSize.MEDIUM -> MaterialTheme.typography.displaySmall
+    PartyTextSize.LARGE -> MaterialTheme.typography.displayLarge
 }
 
 @Composable

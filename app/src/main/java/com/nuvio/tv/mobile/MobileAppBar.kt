@@ -23,15 +23,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.tv.material3.Icon
 import com.nuvio.tv.R
-import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.ui.screens.settings.SettingsToggleRow
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /** A page of nuTube's or Music's own, as a button of the phone's bar. */
 internal data class AppPage(val label: String, val icon: ImageVector, val selected: Boolean, val mark: AppMark? = null)
 
-/** The [pages] of the app open at [route], drawn with its [look]; [open] goes to one by its place in the list. */
-internal data class AppPages(val route: String, val look: AppBarLook, val pages: List<AppPage>, val open: (Int) -> Unit)
+/** The [pages] of the app open at [route], its [mark] on their icons; [open] goes to one by its place in the list. */
+internal data class AppPages(val route: String, val mark: ImageVector, val pages: List<AppPage>, val open: (Int) -> Unit)
 
 /**
  * Settings › Menu Bar › "Contextual Menu Bar" (upright phones, on unless switched off): while nuTube or Music is open
@@ -40,13 +39,13 @@ internal data class AppPages(val route: String, val look: AppBarLook, val pages:
 internal object MobileAppBar {
     /** What the page that is open put in the bar. */
     var app by mutableStateOf<AppPages?>(null)
+    /** What the page before put there, while it is under an upright nuTube video. */
+    var under by mutableStateOf<AppPages?>(null)
+    /** Picked in the bar over that video: opened once its page is back. */
+    var wanted by mutableStateOf<Int?>(null)
 
-    /** nuTube's pages as they last were, for the bar under a video ([MobileVideoBar]). */
-    var nuTube: AppPages? = null
-        internal set
-
-    /** The page to open, by its place, once the app is back on screen. */
-    var opens by mutableStateOf<Int?>(null)
+    /** The bar of the page under the video: a page picked there [leave]s the video first. */
+    fun overVideo(leave: () -> Unit): AppPages? = (app ?: under)?.let { pages -> pages.copy(open = { place -> wanted = place; leave() }) }
 
     private var changes by mutableIntStateOf(0)
     private fun store(context: Context) = context.getSharedPreferences("mobile_app_bar", Context.MODE_PRIVATE) // sync-check: ok: LauncherSettingsSync carries it
@@ -84,16 +83,13 @@ internal fun rememberAppBarOn(): Boolean = rememberIsMobileView() && rememberIsP
 
 /** Puts the [pages] of the app at [route] in the bar while it is on screen: its Home, its Search, then the rest. */
 @Composable
-internal fun AppBarPages(route: String, look: AppBarLook, pages: List<AppPage>, onOpen: (Int) -> Unit) {
+internal fun AppBarPages(route: String, mark: ImageVector, pages: List<AppPage>, onOpen: (Int) -> Unit) {
     val latest by rememberUpdatedState(onOpen)
     val open = remember { { place: Int -> latest(place) } }
-    SideEffect { MobileAppBar.app = AppPages(route, look, pages, open).also { if (route == Screen.YouTube.route) MobileAppBar.nuTube = it } }
-    LaunchedEffect(MobileAppBar.opens) { if (route == Screen.YouTube.route) MobileAppBar.opens?.let { MobileAppBar.opens = null; latest(it) } }
-    DisposableEffect(open) { onDispose { if (MobileAppBar.app?.open === open) MobileAppBar.app = null } }
+    SideEffect { MobileAppBar.app = AppPages(route, mark, pages, open) }
+    LaunchedEffect(open) { MobileAppBar.wanted?.takeIf { MobileAppBar.under?.route == route }?.let(open); MobileAppBar.wanted = null }
+    DisposableEffect(open) { onDispose { if (MobileAppBar.app?.open === open) { MobileAppBar.under = MobileAppBar.app; MobileAppBar.app = null } } }
 }
-
-/** How much of the app's colour the bar takes: still gray, only leaning to it. */
-private const val BAR_TINT = 0.06f
 
 /** How many pages fit beside More; with more than that, the last place is Browse, which has the rest. */
 private const val APP_PAGES = 4
@@ -104,9 +100,9 @@ internal fun MobileAppPagesBar(app: AppPages, onMore: () -> Unit, modifier: Modi
     val inBar = if (app.pages.size > APP_PAGES) APP_PAGES - 1 else app.pages.size
     val rest = app.pages.drop(inBar)
     var browsing by remember(app.route) { mutableStateOf(false) }
-    MobileBarRow(modifier, tint = app.look.color.copy(alpha = BAR_TINT)) {
+    MobileBarRow(modifier) {
         app.pages.take(inBar).forEachIndexed { place, page ->
-            MobileBarButton(rememberAppBarIcon(page, app.look), page.label, page.selected, Modifier.selectable(page.selected, role = Role.Tab) { app.open(place) })
+            MobileBarButton(rememberAppBarIcon(page, app.mark), page.label, page.selected, Modifier.selectable(page.selected, role = Role.Tab) { app.open(place) })
         }
         if (rest.isNotEmpty()) MobileBarButton(
             rememberVectorPainter(Icons.Default.GridView), stringResource(R.string.button_mapper_x_browse), rest.any { it.selected },

@@ -53,6 +53,9 @@
     <string name="app_action_pin_to_sidebar">"サイドバーに固定"</string>
     <string name="app_action_unpin_from_sidebar">"サイドバーから固定を解除"</string>
     <string name="launcher_app_open_failed">"そのアプリを開けません"</string>
+    <string name="app_action_force_stop">"強制停止"</string>
+    <string name="app_force_stop_done">"%1$s を停止しました"</string>
+    <string name="app_force_stop_fallback">"%1$s を直接停止できませんでした。アプリの詳細を開きます"</string>
     <string name="app_action_info">"アプリの詳細(アンインストール)"</string>
     <string name="app_action_move">"移動"</string>
     <string name="app_action_show_on_home">"ホームに表示"</string>

@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -32,10 +31,8 @@ import androidx.compose.material.icons.filled.VideoLibrary
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -46,7 +43,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.RectangleShape
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
@@ -61,7 +57,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
@@ -129,75 +124,19 @@ internal class BarLook(val style: BarStyle) {
 private val standardLook = BarLook(BarStyle.STANDARD)
 internal val LocalBarLook = compositionLocalOf { standardLook }
 
-/** The pages that end above a floating bar: they have something to type in at their foot. Every other page runs on under it. */
-private val routesAboveBar = setOf("discover_ask", "discover_ask_question", "watch_party")
-
-internal fun runsUnderBar(route: String) = baseOf(route) !in routesAboveBar
-
-/** How far a page that runs on under the bar has moved up ([liftsOverBar]), and what stands at its foot over the bar ([footOverBar]). */
-internal class BarLift(val room: Float) {
-    var up by mutableFloatStateOf(0f)
-    /** The height of what is at the foot: the page moves up by that much more. */
-    var foot by mutableFloatStateOf(0f)
-    val most get() = room + foot
-}
-
-/** Null on a page that ends above the bar. */
-internal val LocalBarLift = compositionLocalOf<BarLift?> { null }
-
-/**
- * For what stands at the foot of a page, last in its column (Music's player): over a floating bar it stays in place
- * above the bar, and the page runs on behind it.
- */
-@Composable
-internal fun Modifier.footOverBar(): Modifier {
-    val lift = LocalBarLift.current ?: return this
-    DisposableEffect(lift) { onDispose { lift.foot = 0f } }
-    return layout { foot, space ->
-        val shown = foot.measure(space.copy(minHeight = 0))
-        lift.foot = shown.height.toFloat()
-        layout(shown.width, 0) { shown.place(0, -shown.height - (lift.room - lift.up).roundToInt()) }
-    }
-}
-
-/**
- * A page that runs on under the floating bar: when it can't be scrolled further, it moves up by [room] (px), so that its
- * last rows stand clear of the bar. Done here and not as room at the end of each list, of which there are dozens.
- */
-@Composable
-internal fun Modifier.liftsOverBar(look: BarLook, room: Float, lift: BarLift = remember(room) { BarLift(room) }): Modifier {
-    val scroll = remember(look, lift) {
-        object : NestedScrollConnection {
-            private fun move(by: Float): Float {
-                val before = lift.up
-                lift.up = (lift.up - by).coerceIn(0f, lift.most)
-                look.lifted = lift.up > 0f
-                return before - lift.up
-            }
-
-            override fun onPreScroll(available: Offset, source: NestedScrollSource) =
-                if (available.y > 0f && lift.up > 0f) Offset(0f, move(available.y)) else Offset.Zero
-
-            override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource) =
-                if (available.y < 0f) Offset(0f, move(available.y)) else Offset.Zero
-        }
-    }
-    return nestedScroll(scroll).offset { IntOffset(0, -lift.up.coerceAtMost(lift.most).roundToInt()) }
-}
-
 /** The height of the bar's buttons. */
 internal val BAR_HEIGHT = 56.dp
 private val CLASSIC_HEIGHT = 48.dp
 private val PILL_HEIGHT = 60.dp
 private val PILL_SMALL = 48.dp
 
-/** What holds the bar's buttons at the bottom of a phone, with a see-through [tint] over it: a panel across it, or a pill that floats ([BarStyle.floats]). */
+/** What holds the bar's buttons at the bottom of a phone: a panel across it, or a pill that floats ([BarStyle.floats]). */
 @Composable
-internal fun MobileBarRow(modifier: Modifier = Modifier, tint: Color = Color.Transparent, buttons: @Composable RowScope.() -> Unit) {
+internal fun MobileBarRow(modifier: Modifier = Modifier, buttons: @Composable RowScope.() -> Unit) {
     val look = LocalBarLook.current
     if (!look.style.floats) {
         Row(
-            modifier.fillMaxWidth().skinPanel(RectangleShape, border = null, kind = SkinPanelKind.IN_PAGE).background(tint).navigationBarsPadding(),
+            modifier.fillMaxWidth().skinPanel(RectangleShape, border = null, kind = SkinPanelKind.IN_PAGE).navigationBarsPadding(),
             content = buttons,
         )
         return
@@ -219,7 +158,6 @@ internal fun MobileBarRow(modifier: Modifier = Modifier, tint: Color = Color.Tra
                 .widthIn(max = PILL_WIDTH)
                 .fillMaxWidth()
                 .skinPanel(RoundedCornerShape(NuvioTheme.radii.full), kind = SkinPanelKind.RESTING)
-                .background(tint, RoundedCornerShape(NuvioTheme.radii.full))
                 .pointerInput(Unit) { detectTapGestures { } } // Between its buttons a tap isn't for the page under it
                 .padding(NuvioTheme.spacing.xs),
             content = buttons,

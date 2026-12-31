@@ -55,6 +55,9 @@
     <string name="app_action_pin_to_sidebar">"Ghim vào thanh bên"</string>
     <string name="app_action_unpin_from_sidebar">"Bỏ ghim khỏi thanh bên"</string>
     <string name="launcher_app_open_failed">"Không mở được ứng dụng đó"</string>
+    <string name="app_action_force_stop">"Buộc dừng"</string>
+    <string name="app_force_stop_done">"Đã dừng %1$s"</string>
+    <string name="app_force_stop_fallback">"Không thể dừng %1$s trực tiếp. Đang mở chi tiết ứng dụng"</string>
     <string name="app_action_info">"Chi tiết ứng dụng (gỡ cài đặt)"</string>
     <string name="app_action_move">"Di chuyển"</string>
     <string name="app_action_show_on_home">"Hiện trên Trang chủ"</string>

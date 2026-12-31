@@ -49,6 +49,9 @@
     <string name="app_action_pin_to_sidebar">"साइडबार में पिन करें"</string>
     <string name="app_action_unpin_from_sidebar">"साइडबार से अनपिन करें"</string>
     <string name="launcher_app_open_failed">"वह ऐप खोला नहीं जा सकता"</string>
+    <string name="app_action_force_stop">"ज़बरदस्ती रोकें"</string>
+    <string name="app_force_stop_done">"%1$s को रोक दिया गया"</string>
+    <string name="app_force_stop_fallback">"%1$s को सीधे नहीं रोका जा सका। ऐप विवरण खोला जा रहा है"</string>
     <string name="app_action_info">"ऐप विवरण (अनइंस्टॉल)"</string>
     <string name="app_action_move">"खिसकाएँ"</string>
     <string name="app_action_show_on_home">"होम पर दिखाएँ"</string>

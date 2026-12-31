@@ -45,4 +45,11 @@ internal interface LocalAdbSetup {
      * [setUp]); returns a short message for the page.
      */
     suspend fun run(action: DeviceAction, connectPort: Int?): Result<String>
+
+    /**
+     * Force-stops another installed app (`am force-stop <packageName>`) over the TV's loopback ADB connection.
+     * Needs the TV to be paired already (or network debugging allowed).
+     */
+    suspend fun forceStop(packageName: String): Result<Unit> =
+        Result.failure(UnsupportedOperationException("Not supported"))
 }

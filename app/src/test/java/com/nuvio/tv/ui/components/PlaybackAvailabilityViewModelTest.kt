@@ -2,6 +2,7 @@ package com.nuvio.tv.ui.components
 
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.viewModelScope
+import com.nuvio.tv.core.appsources.AppSources
 import com.nuvio.tv.core.build.AppFeaturePolicy
 import com.nuvio.tv.data.local.PluginDataStore
 import com.nuvio.tv.data.mediaserver.ServerRepository
@@ -65,13 +66,15 @@ class PlaybackAvailabilityViewModelTest {
             val serverStreams = mockk<ServerStreams> {
                 every { canServe(any(), any()) } returns false
             }
+            val streamingApps = MutableStateFlow(false)
             val viewModel = PlaybackAvailabilityViewModel(
                 addonRepository,
                 pluginDataStore,
                 metaRepository,
                 usenetSettings,
                 serverRepository,
-                serverStreams
+                serverStreams,
+                mockk<AppSources> { every { ready } returns streamingApps }
             )
             viewModelStore.put("availability", viewModel)
             viewModelJob = viewModel.viewModelScope.coroutineContext.job
@@ -81,6 +84,14 @@ class PlaybackAvailabilityViewModelTest {
             settle { viewModel.availability.value.isLoaded }
             assertTrue(viewModel.availability.value.isLoaded)
             assertFalse(viewModel.availability.value.canStream("movie", "tt123"))
+
+            // With no add-on, a streaming app on the device may have it.
+            streamingApps.value = true
+            settle { viewModel.availability.value.canStream("movie", "tt123") }
+            assertTrue(viewModel.availability.value.canStream("movie", "tt123"))
+            assertFalse(viewModel.availability.value.canStream("channel", "tt123"))
+            streamingApps.value = false
+            settle { !viewModel.availability.value.canStream("movie", "tt123") }
 
             val addon = Addon(
                 id = "addon", name = "Addon", version = "1", description = null, logo = null,
@@ -145,7 +156,8 @@ class PlaybackAvailabilityViewModelTest {
                 every { canServe("movie", "server-item") } returns true
             }
             val viewModel = PlaybackAvailabilityViewModel(
-                addonRepository, pluginDataStore, metaRepository, usenetSettings, serverRepository, serverStreams
+                addonRepository, pluginDataStore, metaRepository, usenetSettings, serverRepository, serverStreams,
+                mockk<AppSources> { every { this@mockk.ready } returns flowOf(false) }
             )
             viewModelStore.put("availability", viewModel)
             viewModelJob = viewModel.viewModelScope.coroutineContext.job

@@ -52,6 +52,9 @@ internal fun StartupSplashOverlay(
     }
     val covering = showSplash || ((startupDestination == StartupDestination.Loading || startupDestination == StartupDestination.Home) && picked.animation?.playing == true)
     androidx.compose.runtime.SideEffect { onCovering(covering) }
+    // Faded before its end (a setup page passed by on the way to Home), it never tells that it ended: it would hold
+    // the remote's keys back from Home for good.
+    LaunchedEffect(covering) { if (!covering) picked.animation?.playing = false }
     val animatedSplashAlpha = animateFloatAsState(
         targetValue = if (covering) 1f else 0f,
         // In over the profile picker (which looks the same under its profiles), out over Home.

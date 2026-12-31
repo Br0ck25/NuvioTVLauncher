@@ -55,6 +55,9 @@
     <string name="app_action_pin_to_sidebar">"Fissa nella barra laterale"</string>
     <string name="app_action_unpin_from_sidebar">"Rimuovi dalla barra laterale"</string>
     <string name="launcher_app_open_failed">"Impossibile aprire quell\'app"</string>
+    <string name="app_action_force_stop">"Termina"</string>
+    <string name="app_force_stop_done">"%1$s terminata"</string>
+    <string name="app_force_stop_fallback">"Impossibile terminare %1$s direttamente. Apertura dei dettagli dell\'app"</string>
     <string name="app_action_info">"Dettagli app (disinstalla)"</string>
     <string name="app_action_move">"Sposta"</string>
     <string name="app_action_show_on_home">"Mostra nella Home"</string>

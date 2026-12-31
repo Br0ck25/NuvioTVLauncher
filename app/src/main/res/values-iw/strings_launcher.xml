@@ -57,6 +57,9 @@
     <string name="app_action_pin_to_sidebar">"הצמדה לסרגל הצד"</string>
     <string name="app_action_unpin_from_sidebar">"ביטול ההצמדה לסרגל הצד"</string>
     <string name="launcher_app_open_failed">"לא ניתן לפתוח את האפליקציה הזו"</string>
+    <string name="app_action_force_stop">"עצירה ידנית"</string>
+    <string name="app_force_stop_done">"%1$s נעצרה"</string>
+    <string name="app_force_stop_fallback">"לא ניתן לעצור את %1$s ישירות. פרטי האפליקציה נפתחים"</string>
     <string name="app_action_info">"פרטי האפליקציה (הסרת התקנה)"</string>
     <string name="app_action_move">"העברה"</string>
     <string name="app_action_show_on_home">"הצגה במסך הבית"</string>

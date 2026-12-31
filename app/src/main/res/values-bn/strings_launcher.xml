@@ -53,6 +53,9 @@
     <string name="app_action_pin_to_sidebar">"সাইডবারে পিন করুন"</string>
     <string name="app_action_unpin_from_sidebar">"সাইডবার থেকে আনপিন করুন"</string>
     <string name="launcher_app_open_failed">"সেই অ্যাপ খোলা যাচ্ছে না"</string>
+    <string name="app_action_force_stop">"জোর করে বন্ধ করুন"</string>
+    <string name="app_force_stop_done">"%1$s বন্ধ করা হয়েছে"</string>
+    <string name="app_force_stop_fallback">"%1$s সরাসরি বন্ধ করা যায়নি। অ্যাপের বিবরণ খোলা হচ্ছে"</string>
     <string name="app_action_info">"অ্যাপের বিবরণ (আনইনস্টল)"</string>
     <string name="app_action_move">"সরান"</string>
     <string name="app_action_show_on_home">"হোমে দেখান"</string>

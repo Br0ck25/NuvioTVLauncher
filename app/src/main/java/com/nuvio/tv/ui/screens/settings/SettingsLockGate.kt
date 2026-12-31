@@ -11,16 +11,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import com.nuvio.tv.mobile.MobileTouchDialog as Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.nuvio.tv.R
 import com.nuvio.tv.core.profile.ProfileGuardViewModel
 import com.nuvio.tv.core.profile.SettingsUnlock
+import com.nuvio.tv.ui.screens.profile.AdminPinPage
 import com.nuvio.tv.ui.screens.profile.AdminPinPurpose
-import com.nuvio.tv.ui.screens.profile.ProfilePinOverlay
-import com.nuvio.tv.ui.screens.profile.ProfilePinOverlayState
 
 /**
  * Settings on a profile the primary profile has locked (Lock Settings in that profile's options on
@@ -30,15 +27,12 @@ import com.nuvio.tv.ui.screens.profile.ProfilePinOverlayState
 @Composable
 fun SettingsLockGate(onCancel: () -> Unit, content: @Composable () -> Unit) {
     val guard: ProfileGuardViewModel = hiltViewModel()
-    val context = LocalContext.current
     val loaded by guard.loaded.collectAsState()
     val activeId by guard.activeProfileId.collectAsState()
     val lockedProfiles by guard.settingsLockSetting.collectAsState()
     val primaryHasPin by guard.primaryHasPin.collectAsState()
     val primary by guard.primaryProfile.collectAsState()
-    val working by guard.working.collectAsState()
     var unlocked by remember(activeId) { mutableStateOf(SettingsUnlock.isOpenFor(activeId)) }
-    var error by remember(activeId) { mutableStateOf<String?>(null) }
 
     DisposableEffect(activeId) {
         SettingsUnlock.entered(activeId)
@@ -56,32 +50,10 @@ fun SettingsLockGate(onCancel: () -> Unit, content: @Composable () -> Unit) {
                 onDismissRequest = onCancel,
                 properties = DialogProperties(usePlatformDefaultWidth = false)
             ) {
-                ProfilePinOverlay(
-                    state = ProfilePinOverlayState.AdminUnlock(admin!!, AdminPinPurpose.Settings),
-                    isWorking = working,
-                    errorMessage = error,
-                    onClearError = { error = null },
-                    onDismiss = onCancel,
-                    onSubmit = { pin ->
-                        guard.verifyAdminPin(pin) { result ->
-                            result.onSuccess { verify ->
-                                if (verify.unlocked) {
-                                    error = null
-                                    SettingsUnlock.opened(activeId)
-                                    unlocked = true
-                                } else {
-                                    error = if (verify.retryAfterSeconds > 0) {
-                                        context.getString(R.string.profile_pin_locked, verify.retryAfterSeconds)
-                                    } else {
-                                        context.getString(R.string.profile_pin_incorrect)
-                                    }
-                                }
-                            }.onFailure {
-                                error = context.getString(R.string.profile_pin_verify_error)
-                            }
-                        }
-                    }
-                )
+                AdminPinPage(guard, admin!!, AdminPinPurpose.Settings, onCancel) {
+                    SettingsUnlock.opened(activeId)
+                    unlocked = true
+                }
             }
         }
     }

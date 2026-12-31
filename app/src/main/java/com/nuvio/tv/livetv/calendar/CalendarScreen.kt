@@ -131,6 +131,7 @@ fun CalendarScreen(
     viewModel.recordings.collectAsStateWithLifecycle().value
 
     var tab by rememberSaveable { mutableStateOf(CalTab.UPCOMING) }
+    com.nuvio.tv.mobile.StartsClearOfBar(tab)
     var kind by rememberSaveable { mutableStateOf(CalKind.ALL) }
     var airFilter by rememberSaveable { mutableStateOf(AirFilter.ALL) }
     val view = settings.calendarView.takeIf { it == "WEEK" || it == "MONTH" } ?: "LIST"

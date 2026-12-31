@@ -31,6 +31,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.data.local.LibassRenderMode
 import com.nuvio.tv.data.local.SubtitleStyleSettings
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import androidx.media3.exoplayer.ExoPlayer
 import com.nuvio.tv.libass.media.widget.AssSubtitleSurfaceView
 import androidx.compose.ui.input.key.key
@@ -188,6 +189,12 @@ internal fun ExoPlayerSurface(
                 playerView.player = null
             }
         }
+    }
+
+    if (rememberIsPhoneDevice()) DisposableEffect(player) {
+        val watch = PictureBackWatch(player, controller.scope) { controller.rebuildInPlace() }
+        player.addListener(watch)
+        onDispose { player.removeListener(watch); watch.stop() }
     }
 
     DisposableEffect(playerView) {

@@ -52,6 +52,9 @@
     <string name="app_action_pin_to_sidebar">"Fikso në shiritin anësor"</string>
     <string name="app_action_unpin_from_sidebar">"Hiq nga shiriti anësor"</string>
     <string name="launcher_app_open_failed">"Ai aplikacion nuk mund të hapet"</string>
+    <string name="app_action_force_stop">"Ndalo me forcë"</string>
+    <string name="app_force_stop_done">"%1$s u ndalua"</string>
+    <string name="app_force_stop_fallback">"%1$s nuk mund të ndalohej drejtpërdrejt. Po hapen detajet e aplikacionit"</string>
     <string name="app_action_info">"Detajet e aplikacionit (çinstalo)"</string>
     <string name="app_action_move">"Zhvendos"</string>
     <string name="app_action_show_on_home">"Shfaq në Faqen kryesore"</string>

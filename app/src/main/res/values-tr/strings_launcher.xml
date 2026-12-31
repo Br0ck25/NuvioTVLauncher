@@ -58,6 +58,9 @@
     <string name="app_action_pin_to_sidebar">"Kenar Çubuğuna Sabitle"</string>
     <string name="app_action_unpin_from_sidebar">"Kenar Çubuğundan Kaldır"</string>
     <string name="launcher_app_open_failed">"O uygulama açılamıyor"</string>
+    <string name="app_action_force_stop">"Durmaya Zorla"</string>
+    <string name="app_force_stop_done">"%1$s durduruldu"</string>
+    <string name="app_force_stop_fallback">"%1$s doğrudan durdurulamadı. Uygulama ayrıntıları açılıyor"</string>
     <string name="app_action_info">"Uygulama Ayrıntıları (Kaldır)"</string>
     <string name="app_action_move">"Taşı"</string>
     <string name="app_action_show_on_home">"Ana Sayfada Göster"</string>
