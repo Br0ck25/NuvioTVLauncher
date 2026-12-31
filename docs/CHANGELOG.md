@@ -71,6 +71,7 @@ Everything since 1.3.0-beta.3.
 - Live TV: a new parental PIN has 4 digits, typed twice, like a profile's. A longer one you already have still works.
 - Every player remembers whether you turned subtitles on or off, for what you watch next too: movies and shows (in the language you picked), Live TV and nuTube. A title or channel where you chose before keeps its own.
 - Phones: choose how the bar at the bottom looks, in Settings > Menu Bar > Navigation Bar: Standard, or Adaptive, Always Expanded, Always Compact and Classic as in the Nuvio phone app. You can try each one right there.
+- Phones: with a floating bar at the bottom, every page now carries on underneath it, nuTube, Music, Live TV and Settings too, instead of stopping above it.
 - Phones: Back stands beside a page's title instead of on a line of its own above it, so more of the page fits.
 - Phones: a collection's page slides up over its picture as you scroll.
 - Phones: nuTube has its settings gear at the top of the page, as Music does, and the top buttons on both are the same size, spacing and height.
@@ -516,7 +517,7 @@ Everything since 1.3.0-beta.3.
 - nuTube's name has its stylized "nu" on the Search page too: in the filters, in the search box, above its results and in its settings.
 - Phones, and tablets held upright: while nuTube or Music has the bar at the bottom, Nuvio's own search in More is called Search Nuvio.
 - Phones, and tablets held upright: the top of Music's pages is tidier. The page's name opens the other pages, Party and your account are in the settings button's menu, and Library's sorting, list view and New Playlist and Local's Share and Drive are under More.
-- Phones, and tablets held upright: the bar at the bottom looks different in nuTube and Music. Home and Search carry a small play mark or music note, and the bar's gray leans to dark red or dark blue.
+- Phones, and tablets held upright: in nuTube and Music, Home and Search in the bar at the bottom carry a small play mark or music note.
 - New: WeTrakr, in Settings › Integrations. Sign in with a code to keep your watched history, Continue Watching, lists and ratings on WeTrakr.
 - Live TV playing on Home can be reached with the remote: Up from the first row, then OK for Full Screen, Pause or Close. Play/Pause works on it too, and it stays on screen on the Apps row.
 - Live TV: a channel's menu has Pick Favorites, to tick several of its category's channels at once.

@@ -1133,7 +1133,7 @@ internal fun MuiGuide(
                     size = 17, color = Mui.Dim, maxLines = 6, modifier = Modifier.padding(24.dp))
             }
             GuideRowScroll {
-            LazyColumn(state = listState, modifier = Modifier.fillMaxSize()) {
+            LazyColumn(state = listState, modifier = Modifier.fillMaxSize(), contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = com.nuvio.tv.mobile.barEndRoom())) {
                 items(channels, key = { it.key }) { ch ->
                     val list = (overrideOf(ch) ?: programs[ch.key]).orEmpty()
                     val rowSel by remember(ch.key) {
@@ -1824,7 +1824,7 @@ private fun GuideGroupColumn(
         // Rows the same height as the guide's, kept in the middle the same way, so the two lists line up.
         Box(Modifier.weight(1f).fillMaxWidth().guideEdgeFade(listState, right = false)) {
             MuiCenterScroll {
-                LazyColumn(state = listState, modifier = Modifier.fillMaxSize()) {
+                LazyColumn(state = listState, modifier = Modifier.fillMaxSize(), contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = com.nuvio.tv.mobile.barEndRoom())) {
                     items(rows.size, key = { rows[it].key }) { i ->
                         val e = rows[i]
                         val requester = if (i == at) selectedReq else remember(e.key) { FocusRequester() }

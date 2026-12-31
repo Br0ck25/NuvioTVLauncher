@@ -31,6 +31,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
@@ -308,6 +309,24 @@ open class MusicUprightTest {
                 }
             }
         }
+    }
+
+    @Test fun `a page runs on under a floating bar and what plays, and its last song clears both`() {
+        playing(song(1))
+        show {
+            com.nuvio.tv.mobile.UnderBar("music", com.nuvio.tv.mobile.BarLook(com.nuvio.tv.mobile.BarStyle.EXPANDED)) { MusicTextTheme {
+                val state = MusicPlayer.state.value
+                com.nuvio.tv.mobile.MobileFootedPage({ MusicMiniPlayer(state, {}, {}) }) { Column(Modifier.fillMaxSize()) {
+                    MusicTopNavigation(MusicTab.LIBRARY, {}, state, "Someone", null, false, {}, {}, {}, {}, {}, {}, MusicBarButtons(), remember { FocusRequester() })
+                    Box(Modifier.weight(1f)) { MusicLikedSongsScreen((1..19).map(::song), listOf(song(2)), {}, { _, _ -> }, remember { MusicPageArt() }) }
+                } }
+            } }
+        }
+        settle()
+        touch.picture(compose, "under-music-top")
+        assertTrue("The player stands on the bar", compose.onNodeWithContentDescription("Pause").place().bottom < compose.onNodeWithTag("bar").place().top - 6.dp)
+        repeat(5) { swipeUp() }
+        touch.picture(compose, "under-music-end")
     }
 
     @Test fun `Liked Songs has Back in the top line and what plays at the bottom`() {

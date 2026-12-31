@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.mobile.standsOnBar
 import com.nuvio.tv.livetv.data.LiveTvRepository
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.util.tryRequestFocus
@@ -2065,7 +2066,7 @@ private fun LiveTvGuideScreenBody(
                                         if (it.width != gridWidthPx) gridWidthPx = it.width
                                         if (it.height != gridHeightPx) gridHeightPx = it.height
                                     },
-                                    contentPadding = PaddingValues(bottom = endPadding),
+                                    contentPadding = PaddingValues(bottom = endPadding + com.nuvio.tv.mobile.barEndRoom()),
                                     userScrollEnabled = com.nuvio.tv.mobile.MobileMode.phoneDevice // Swipe the list on a phone
                                 ) {
                                     itemsIndexed(channels, key = { _, c -> c.key }) { index, ch ->
@@ -2286,8 +2287,7 @@ private fun LiveTvGuideScreenBody(
 
         if (groupVisibilityList != null) {
             Column(
-                modifier = Modifier
-                    .align(Alignment.BottomEnd)
+                modifier = Modifier.align(Alignment.BottomEnd).standsOnBar()
                     .padding(end = com.nuvio.tv.mobile.mobileDp(36.dp, 12.dp), bottom = 24.dp)
                     .glass(guideInfoGlass(settings.guideInfoBackground), RoundedCornerShape(10.dp))
                     .padding(horizontal = 16.dp, vertical = 12.dp)
@@ -2302,8 +2302,7 @@ private fun LiveTvGuideScreenBody(
         }
         if (groupReorderMode) {
             Column(
-                modifier = Modifier
-                    .align(Alignment.BottomEnd)
+                modifier = Modifier.align(Alignment.BottomEnd).standsOnBar()
                     .padding(end = com.nuvio.tv.mobile.mobileDp(36.dp, 12.dp), bottom = 24.dp)
                     .glass(guideInfoGlass(settings.guideInfoBackground), RoundedCornerShape(10.dp))
                     .padding(horizontal = 16.dp, vertical = 12.dp)
@@ -2334,8 +2333,7 @@ private fun LiveTvGuideScreenBody(
         }
         if (reorderActive) {
             Column(
-                modifier = Modifier
-                    .align(Alignment.BottomEnd)
+                modifier = Modifier.align(Alignment.BottomEnd).standsOnBar()
                     .padding(end = com.nuvio.tv.mobile.mobileDp(36.dp, 12.dp), bottom = 24.dp)
                     .glass(guideInfoGlass(settings.guideInfoBackground), RoundedCornerShape(10.dp))
                     .padding(horizontal = 16.dp, vertical = 12.dp)
@@ -2355,8 +2353,7 @@ private fun LiveTvGuideScreenBody(
         }
         if (copyPickMode) {
             Column(
-                modifier = Modifier
-                    .align(Alignment.BottomEnd)
+                modifier = Modifier.align(Alignment.BottomEnd).standsOnBar()
                     .padding(end = 36.dp, bottom = 24.dp)
                     .glass(guideInfoGlass(settings.guideInfoBackground), RoundedCornerShape(10.dp))
                     .padding(horizontal = 16.dp, vertical = 12.dp)
@@ -2372,8 +2369,7 @@ private fun LiveTvGuideScreenBody(
         }
         if (favoritesMode) {
             Column(
-                modifier = Modifier
-                    .align(Alignment.BottomEnd)
+                modifier = Modifier.align(Alignment.BottomEnd).standsOnBar()
                     .padding(end = com.nuvio.tv.mobile.mobileDp(36.dp, 12.dp), bottom = 24.dp)
                     .glass(guideInfoGlass(settings.guideInfoBackground), RoundedCornerShape(10.dp))
                     .padding(horizontal = 16.dp, vertical = 12.dp)
@@ -2389,8 +2385,7 @@ private fun LiveTvGuideScreenBody(
         }
         if (visibilityMode) {
             Column(
-                modifier = Modifier
-                    .align(Alignment.BottomEnd)
+                modifier = Modifier.align(Alignment.BottomEnd).standsOnBar()
                     .padding(end = com.nuvio.tv.mobile.mobileDp(36.dp, 12.dp), bottom = 24.dp)
                     .glass(guideInfoGlass(settings.guideInfoBackground), RoundedCornerShape(10.dp))
                     .padding(horizontal = 16.dp, vertical = 12.dp)

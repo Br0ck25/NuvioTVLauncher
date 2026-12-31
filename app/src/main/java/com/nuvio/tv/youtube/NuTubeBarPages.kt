@@ -16,7 +16,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
-import com.nuvio.tv.mobile.AppBarLook
 import com.nuvio.tv.mobile.AppBarPages
 import com.nuvio.tv.mobile.AppMark
 import com.nuvio.tv.mobile.AppPage
@@ -39,7 +38,7 @@ private val YtTab.icon: ImageVector get() = when (this) {
 internal fun NuTubeBarPages(tabs: List<YtTab>, state: YtUiState, search: NuTubeSearchState, onTab: (YtTab) -> Unit) {
     val searching = search.expanded || state.search != null
     val order: List<YtTab?> = tabs.filter { it == YtTab.HOME } + null + tabs.filter { it != YtTab.HOME } // null: Search
-    AppBarPages(Screen.YouTube.route, AppBarLook(Icons.Default.PlayArrow, NuTubeColors.Red), order.map { tab ->
+    AppBarPages(Screen.YouTube.route, Icons.Default.PlayArrow, order.map { tab ->
         if (tab == null) AppPage(stringResource(R.string.nav_search), Icons.Default.Search, searching, AppMark.LENS)
         else AppPage(stringResource(tab.titleRes), tab.icon, !searching && state.tab == tab, AppMark.CORNER.takeIf { tab == YtTab.HOME })
     }) { place -> order[place].let { if (it == null) search.open() else onTab(it) } }

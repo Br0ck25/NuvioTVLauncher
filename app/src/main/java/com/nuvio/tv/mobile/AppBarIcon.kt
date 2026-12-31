@@ -6,7 +6,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.BlendMode
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
@@ -16,18 +15,15 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 
-/** What sets nuTube's or Music's bar apart from Nuvio's: its [mark] on Home and Search, and a little of its [color] in the bar itself. */
-internal data class AppBarLook(val mark: ImageVector, val color: Color)
-
 /** Where an icon carries its app's mark: in a circle at the house's lower right, or in the magnifying glass. */
 internal enum class AppMark { CORNER, LENS }
 
-/** [page]'s icon with the app's mark on it. Drawn in one colour: the button tints it. */
+/** [page]'s icon with the app's [mark] on it, which sets nuTube's and Music's Home and Search apart from Nuvio's. Drawn in one colour: the button tints it. */
 @Composable
-internal fun rememberAppBarIcon(page: AppPage, look: AppBarLook): Painter {
+internal fun rememberAppBarIcon(page: AppPage, mark: ImageVector): Painter {
     val icon = rememberVectorPainter(page.icon)
-    val mark = rememberVectorPainter(look.mark)
-    return if (page.mark == null) icon else remember(icon, mark, page.mark) { MarkedIcon(icon, mark, page.mark) }
+    val drawn = rememberVectorPainter(mark)
+    return if (page.mark == null) icon else remember(icon, drawn, page.mark) { MarkedIcon(icon, drawn, page.mark) }
 }
 
 private class MarkedIcon(private val icon: Painter, private val mark: Painter, private val place: AppMark) : Painter() {

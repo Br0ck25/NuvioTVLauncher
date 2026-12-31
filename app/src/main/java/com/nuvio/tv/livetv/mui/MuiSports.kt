@@ -467,7 +467,7 @@ internal fun MuiSportsScreen(
           Box(Modifier.fillMaxSize()) {
           Column(Modifier.fillMaxSize()) {
             val mine = view == "home" && chip == CHIP_MINE
-            val tab = when { view == "networks" -> SportsTab.NETWORKS; view == "tables" -> SportsTab.TABLES; mine -> SportsTab.MINE; else -> SportsTab.EVENTS }
+            val tab = when { view == "networks" -> SportsTab.NETWORKS; view == "tables" -> SportsTab.TABLES; mine -> SportsTab.MINE; else -> SportsTab.EVENTS }.also { com.nuvio.tv.mobile.StartsClearOfBar(it) }
             // As on the classic page: only when the scores haven't updated for a while does the bar say how old they
             // are; while today's games are being matched to your channels, it says so.
             val updatedAt by vm.updatedAt.collectAsStateWithLifecycle()

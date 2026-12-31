@@ -320,6 +320,7 @@ fun YouTubeScreen(
     // Back goes up from a channel, playlist or search before it leaves the page.
     BackHandler(enabled = state.subTitle == null && !search.suggestionsOpen && !search.expanded && !sidebarExpanded) { openNuvioSidebar() }
     com.nuvio.tv.mobile.MobileInnerPage(state.subTitle != null, beside = upright)
+    com.nuvio.tv.mobile.StartsClearOfBar(listOf(state.tab, state.subTitle, state.channel?.id, state.channel?.tab))
     val lineStart = if (com.nuvio.tv.mobile.LocalBackInTopLine.current) com.nuvio.tv.mobile.BACK_IN_LINE else CARD_EDGE - CHIP_FOCUS_GAP
     BackHandler(enabled = state.subTitle != null) {
         viewModel.back()
