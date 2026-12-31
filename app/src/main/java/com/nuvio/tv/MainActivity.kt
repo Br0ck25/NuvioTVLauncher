@@ -32,7 +32,6 @@ import androidx.compose.material.icons.filled.VideoLibrary
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Radio
 import androidx.compose.material.icons.filled.RadioButtonChecked
-import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.runtime.CompositionLocalProvider
@@ -219,10 +218,8 @@ data class DrawerItem(
     val pinnedBottom: Boolean = false,
     /** An app shortcut (pinned, or playing in the background): opens this package instead of a page. */
     val appPackage: String? = null,
-    /** [appPackage]'s logo (MenuIcons). */
+    /** [appPackage]'s logo in one colour (MenuIcons.oneColour), tinted like the menu's own icons. */
     val appIcon: androidx.compose.ui.graphics.ImageBitmap? = null,
-    /** [appIcon] is one colour, tinted like the menu's own icons. */
-    val appIconGlyph: Boolean = false,
     /** Playing right now (a small dot on its icon). */
     val nowPlaying: Boolean = false,
     /** An app in the menu only because it plays: false while there (fades in), true while it fades out. */
@@ -1290,7 +1287,7 @@ open class MainActivity : ComponentActivity() {
                     ) {
                         val pages = com.nuvio.tv.livetv.calendar.SideMenuPages
                         fun page(id: String): DrawerItem? = when (id) {
-                            pages.HOME -> if (!homeHidden) DrawerItem(route = Screen.Home.route, label = strNavHome, icon = Icons.Default.Home) else null
+                            pages.HOME -> if (!homeHidden) DrawerItem(route = Screen.Home.route, label = strNavHome, icon = com.nuvio.tv.ui.components.MenuHomeIcon) else null
                             pages.DISCOVER -> if (discoverLocation == DiscoverLocation.IN_SIDEBAR) {
                                 DrawerItem(route = Screen.Discover.route, label = strNavDiscover, icon = Icons.Default.Explore)
                             } else null

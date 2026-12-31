@@ -210,7 +210,6 @@ internal fun ModernSidebarBlurPanel(
                         iconRes = item.iconRes,
                         icon = item.icon,
                         appIcon = item.appIcon,
-                        appIconGlyph = item.appIconGlyph,
                         isApp = item.appPackage != null,
                         nowPlaying = item.nowPlaying,
                         selected = selectedDrawerRoute == item.route,
@@ -290,7 +289,6 @@ private fun SidebarNavigationItem(
     iconRes: Int?,
     icon: ImageVector?,
     appIcon: androidx.compose.ui.graphics.ImageBitmap? = null,
-    appIconGlyph: Boolean = false,
     isApp: Boolean = false,
     nowPlaying: Boolean = false,
     selected: Boolean,
@@ -418,7 +416,6 @@ private fun SidebarNavigationItem(
                 // An app shortcut (pinned, or playing music).
                 isApp -> com.nuvio.tv.ui.components.SidebarAppIcon(
                     bitmap = appIcon,
-                    glyph = appIconGlyph,
                     tint = iconTint,
                     modifier = Modifier.size(NuvioComponents.tokens.sidebar.iconSize)
                 )
