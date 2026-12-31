@@ -603,6 +603,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiGlass.kt`: MuiStage, GuideStageArt(), GuideBackdropArt(), teamLight(), guidePanel(), guideGroupsGap
 - `MuiGuideInfoPanel.kt`: MuiShowInfo, rememberMuiShowInfo(), GuideInfoPanel()
 - `MuiGuideNameColumn.kt`: GuideNameMarks, guideNameWidth(), GuideNameCell()
+- `MuiLeagueCountry.kt`: dataLeagueCountry()
 - `MuiNuvioMenus.kt`: LocalInNuvioDialog, NuvioSize(), MuiItem, MuiMenu(), MuiDialogFrame(), MuiSidePanel(), NuvioDialogButton(), MuiNameDialog(), MuiTextPrompt(), MuiConfirmDialog(), +2
 - `MuiOwnBackups.kt`: MuiOwnBackups()
 - `MuiPageBackground.kt`: muiScreenBackground()
@@ -707,11 +708,13 @@ shared helpers: `docs/HELPERS.md`.
 - `SportsGameDetails.kt`: WATCH_WIDTH, TEAM_WASH_HEIGHT, GamePreviewHeader(), TeamColourWash(), GameScoreColumn(), periodsAddUp(), periodHeading(), PeriodTable(), ScrollingDetails(), standingPosWidth(), +3
 - `SportsGamePage.kt`: GamePage()
 - `SportsHub.kt`: SportsHub(), SportsScoresToggle(), SportsHubHeader(), ScoreboardStrip(), SportsPill()
+- `SportsLeagueRow.kt`: LEAGUE_ROW_MIN, SportsLeagueRow
 - `SportsMatcherGuide.kt`: showsOnAt(), guideEvents(), guideListingsDays(), guideEventsFrom(), mergeSameSession(), sessionWords(), otherSport(), guideHitsBySlot(), guideHitsBySlotOnce(), hitsBySlot(), +1
 - `SportsMatcherStore.kt`: esc(), unesc(), saveLines(), loadLines(), writeShow(), readShow(), saveSlots(), loadSlots(), saveDays(), loadDays()
 - `SportsMatcherTable.kt`: scanGuideText(), readRows(), configureTable(), tableNote(), rejectTable(), canonicalHits(), takeTableNotes(), refreshTable(), pickSource(), tableCovers(), +2
 - `SportsMatcherTerms.kt`: wrestlingTitle(), nameNorm(), fillerOrLoop(), termsInGuideLanguages(), termsFor()
 - `SportsOtherFeeds.kt`: OtherFeeds
+- `SportsOwnFeeds.kt`: SportsOwnFeeds
 - `SportsPageWash.kt`: SportsPageWash, drawTeamWash()
 - `SportsPressGuard.kt`: swallowPressFromBefore()
 - `SportsRepositoryEvents.kt`: guideEvents(), publishGuide(), selectedListingContext(), selectedFixtureEvents(), reminderEvents(), matchingInputEvents(), restFingerprint(), plainEvents(), timed(), sameShowShifted(), +5
@@ -808,6 +811,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileDetailHero.kt`: MobileAction, MobileDetailHero(), mobileActions()
 - `MobileDetailPicture.kt`: MOBILE_DETAIL_NAME_ROOM, mobileDetailPictureHeight(), MobileDetailPicture(), MobileDetailShade()
 - `MobileDiscover.kt`: discoverEdge(), discoverEdgeTall(), discoverWidth(), mobilePageScroll(), MobileDiscoverBackdrop(), MobileTwoLines()
+- `MobileEdgePulls.kt`: leaveEdgePulls()
 - `MobileEscapeKey.kt`: escapeIsBack()
 - `MobileFilmUpright.kt`: MobileFilmControls(), MobileFilmPage(), SmallPictureRoom(), needsWholeScreen()
 - `MobileFolderPage.kt`: MobileFolderPage()
@@ -832,6 +836,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileNuTubeYou.kt`: MobileNuTubeYou(), YouHeading(), YouCards(), NuTubeBellButton(), QuickLike()
 - `MobileOverlayList.kt`: OverlayTouch, MobileOverlayTouch(), overlayTap(), mobileTapBeside(), mobileTapWithin(), MobileMenuBackdrop()
 - `MobilePip.kt`: mobilePipFraction(), mobilePipDrag()
+- `MobilePipPinch.kt`: pipShare(), mobilePipPinch()
 - `MobilePlayBar.kt`: PlayBarTouch, MobilePressable()
 - `MobilePlayer.kt`: rememberMobilePictureInPicture(), MobilePlayerButtons(), MobilePlayerButton()
 - `MobilePullRefresh.kt`: MobilePullRefresh()
@@ -1865,6 +1870,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiCardFaceTest.kt`: MuiCardFaceTest
 - `MuiFullScreenExitTest.kt`: MuiFullScreenExitTest
 - `MuiGamePageScrollTest.kt`: MuiGamePageScrollTest
+- `MuiLeagueCountryTest.kt`: MuiLeagueCountryTest
 - `MuiLiveTagTest.kt`: MuiLiveTagTest
 - `MuiSearchTabsTest.kt`: MuiSearchTabsTest
 - `MuiSportsBarTest.kt`: MuiSportsBarTest
@@ -1940,7 +1946,9 @@ shared helpers: `docs/HELPERS.md`.
 - `SportsGameOnNowTest.kt`: SportsGameOnNowTest
 - `SportsHideScoresTest.kt`: SportsHideScoresTest
 - `SportsHomeOfferTest.kt`: SportsHomeOfferTest
+- `SportsLeagueRowTest.kt`: SportsLeagueRowTest
 - `SportsOtherAlphabetsTest.kt`: SportsOtherAlphabetsTest
+- `SportsOwnFeedsTest.kt`: SportsOwnFeedsTest
 - `SportsSchoolNamesTest.kt`: SportsSchoolNamesTest
 - `SportsSharedFilesTest.kt`: SportsSharedFilesTest
 - `SportsSpreadLookupTest.kt`: SportsSpreadLookupTest
@@ -2040,6 +2048,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PhoneRowsFitTest.kt`: PhoneRowsFitTest
 - `PhoneSettingsPagesTest.kt`: PhoneSettingsPagesTest
 - `PhoneSmallWindowTest.kt`: PhoneSmallWindowTest
+- `PhoneSwipeEdgeTest.kt`: PhoneSwipeEdgeTest
 - `PhoneTurnTest.kt`: PhoneTurnTest
 - `PipDragTest.kt`: PipDragTest
 - `PipSidewaysTest.kt`: PipSidewaysTest
