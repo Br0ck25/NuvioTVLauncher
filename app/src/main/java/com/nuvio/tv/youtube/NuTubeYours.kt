@@ -17,8 +17,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /*
- * What is yours on YouTube, on an upright phone: your picture opens the You page (a row each of your history, your
- * playlists, Watch Later and the videos you liked, and your downloads), and the bell lists your channels' newest videos.
+ * What is yours on YouTube: your picture opens the You page (a row each of your history, your
+ * playlists, Watch Later and the videos you liked, and your downloads), and on an upright phone the bell lists your channels' newest videos.
  * YouTube's own notifications are refused to a TV's sign-in, which nuTube has, so the bell reads Subscriptions.
  */
 
@@ -57,7 +57,7 @@ internal fun YouTubeViewModel.openYours(page: YtYours) {
             YtYours.HISTORY -> grid(content.historyObserve.blockingFirst())
             YtYours.PLAYLISTS -> grid(content.playlistsObserve.blockingFirst())
             YtYours.BELL -> grid(content.subscriptionsObserve.blockingFirst()?.also(::bellSeen))
-            else -> youRows()
+            else -> youRows(whole = !com.nuvio.tv.mobile.MobileMode.phoneDevice)
         }
     }
 }

@@ -1485,6 +1485,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeUprightPage.kt`: NuTubeUprightActions, NuTubeUprightPage(), shareLink(), SubscribeButton(), IconAction(), ChapterLine()
 - `NuTubeWatchSettingRows.kt`: NuTubeSponsorChoiceRows(), NuTubeStillWatchingSettingRow(), NuTubeHiddenRowsSettingRow()
 - `NuTubeWindowPicture.kt`: PictureStep, FIRST_LEAD_MS, MOST_LEAD_MS, nextLead(), pictureStep(), NuTubeWindowPicture()
+- `NuTubeYouLine.kt`: NuTubeYouLine(), NuTubeManageButton(), NuTubeAccountSwitched(), accountSwitched()
 - `NuTubeYours.kt`: YtYours, isYou, isFiltered, openYours(), youRows(), checkBell(), bellHasNew()
 - `RefusedLinksPolicy.kt`: RefusedLinksPolicy
 - `ShortsMore.kt`: SHORTS_BUTTONS_ROOM, SHORTS_PROGRESS_UP, ShortsSubscribe(), ShortsButtons(), ShortsMoreMenu(), ShortsChannel(), ShortsProgress(), ShortsButton()
@@ -2351,6 +2352,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeUprightPageTest.kt`: NuTubeUprightPageTest
 - `NuTubeVideoScreenTest.kt`: NuTubeVideoScreenTest
 - `NuTubeWindowPictureTest.kt`: NuTubeWindowPictureTest
+- `NuTubeYouTvTest.kt`: NuTubeYouTvTest
 - `ShortsMoreMenuTest.kt`: ShortsMoreMenuTest
 - `ShortsProgressPlaceTest.kt`: ShortsProgressPlaceTest
 - `VisitorOwnerTest.kt`: VisitorOwnerTest
@@ -2659,6 +2661,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicPhoneSetupTest.kt`: MusicPhoneSetupTest
 - `MusicRadioHeartTest.kt`: MusicRadioHeartTest
 - `MusicRemoteTest.kt`: MusicRemoteTest
+- `MusicSavedAccountTest.kt`: MusicSavedAccountTest
 - `MusicSavingTest.kt`: MusicSavingTest
 - `MusicSearchBarTest.kt`: MusicSearchBarTest
 - `MusicSharpPictureTest.kt`: MusicSharpPictureTest

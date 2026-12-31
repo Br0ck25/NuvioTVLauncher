@@ -48,15 +48,16 @@ import com.nuvio.tv.youtube.openYours
 import com.nuvio.tv.youtube.quickLike
 import com.nuvio.tv.youtube.rememberNuTubeHomeCardWidth
 
-/** The You page's top: who is signed in, and the downloads. Its settings are behind the gear in the line above. */
+/** The You page's top: who is signed in, and the downloads. [manage] is for the accounts; the settings are behind the gear in the line above. */
 @Composable
-internal fun MobileNuTubeYou(picture: String?, name: String?, onDownloads: () -> Unit) = Column {
+internal fun MobileNuTubeYou(picture: String?, name: String?, onDownloads: () -> Unit, manage: @Composable () -> Unit) = Column {
     Row(
         Modifier.fillMaxWidth().padding(horizontal = NUTUBE_EDGE, vertical = NuvioTheme.spacing.md),
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg), verticalAlignment = Alignment.CenterVertically
     ) {
         ChannelPicture(picture, name.orEmpty(), 64.dp)
         NuvioSectionHeading(name.orEmpty(), Modifier.weight(1f))
+        manage()
     }
     Row(
         Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onDownloads).padding(horizontal = NUTUBE_EDGE, vertical = NuvioTheme.spacing.lg),
