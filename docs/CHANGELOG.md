@@ -6,6 +6,8 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Picking a profile on a new device no longer leaves the remote's arrows dead on Home.
+- Phones: "Who's watching?" scrolls, so every profile can be reached.
 - Phones: under an upright nuTube video there is now the menu bar. Its buttons send the video to the small window and open their page.
 - Phones: the arrow on an upright nuTube video points down, and sends the video to the small window.
 - Phones: Home, nuTube and Music have the same line at the top: the name, your picture and the settings.
