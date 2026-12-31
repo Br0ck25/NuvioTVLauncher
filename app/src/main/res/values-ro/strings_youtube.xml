@@ -159,6 +159,7 @@
     <string name="nutube_skip_notice_sub">"Un mesaj scurt, de exemplu „Omis: Sponsor”"</string>
     <string name="nutube_needs_account">"Necesită un cont conectat"</string>
     <string name="nutube_tab_subscriptions">"Abonamente"</string>
+    <string name="nutube_tab_subs">"Abonări"</string>
     <string name="nutube_tab_gaming">"Gaming"</string>
     <string name="nutube_tab_shorts">"Shorts"</string>
     <string name="nutube_sign_in">"Conectare"</string>

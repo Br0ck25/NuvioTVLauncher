@@ -161,6 +161,7 @@
     <string name="nutube_skip_notice_sub">"Кратко съобщение като „Пропуснато: Спонсор“"</string>
     <string name="nutube_needs_account">"Изисква вписан профил"</string>
     <string name="nutube_tab_subscriptions">"Абонаменти"</string>
+    <string name="nutube_tab_subs">"Абонам."</string>
     <string name="nutube_tab_shorts">"Shorts"</string>
     <string name="nutube_sign_in">"Вход"</string>
     <string name="nutube_sign_in_title">"Свържете профила си в YouTube"</string>

@@ -173,6 +173,7 @@
     <string name="nutube_subscribe">"Abonner"</string>
     <string name="nutube_label_subscribe">"Abonner"</string>
     <string name="nutube_tab_subscriptions">"Abonnementer"</string>
+    <string name="nutube_tab_subs">"Abonn."</string>
     <string name="nutube_tab_gaming">"Gaming"</string>
     <string name="nutube_tab_shorts">"Shorts"</string>
     <string name="nutube_sign_in_title">"Tilknyt din YouTube-konto"</string>

@@ -1,6 +1,5 @@
 package com.nuvio.tv.mobile
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -48,10 +47,10 @@ import com.nuvio.tv.youtube.openYours
 import com.nuvio.tv.youtube.quickLike
 import com.nuvio.tv.youtube.rememberNuTubeHomeCardWidth
 
-/** The You page's top: who is signed in, and the downloads. Its settings are behind the gear in the line above. */
+/** The You page's top: who is signed in ([nameShown]: not where your picture's menu says it), and the downloads. */
 @Composable
-internal fun MobileNuTubeYou(picture: String?, name: String?, onDownloads: () -> Unit) = Column {
-    Row(
+internal fun MobileNuTubeYou(picture: String?, name: String?, onDownloads: () -> Unit, nameShown: Boolean = true) = Column {
+    if (nameShown) Row(
         Modifier.fillMaxWidth().padding(horizontal = NUTUBE_EDGE, vertical = NuvioTheme.spacing.md),
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg), verticalAlignment = Alignment.CenterVertically
     ) {
@@ -98,7 +97,7 @@ internal fun NuTubeBellButton(viewModel: YouTubeViewModel, /** The account has b
     val new by viewModel.bellNew.collectAsState()
     Box {
         IconChip(Icons.Default.Notifications, stringResource(R.string.nutube_new_videos)) { onOpen(); viewModel.openYours(YtYours.BELL) }
-        if (new) Box(Modifier.align(Alignment.TopEnd).padding(NuvioTheme.spacing.sm).size(10.dp).clip(CircleShape).background(NuvioTheme.colors.Secondary))
+        if (new) NewDot(Modifier.align(Alignment.TopEnd).padding(NuvioTheme.spacing.sm))
     }
 }
 

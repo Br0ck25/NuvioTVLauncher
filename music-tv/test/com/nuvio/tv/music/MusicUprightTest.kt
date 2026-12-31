@@ -137,16 +137,42 @@ open class MusicUprightTest {
         every { MusicLyricsRepository.search(any()) } returns flowOf(MusicLyricsRepository.Search(listOf(MusicLyricsRepository.Lyrics("LRCLIB", List(30) { LyricLine(it * 4000L, if (it % 4 == 1) "All this running around, I can't fight it much longer, something's trying to get out" else "It's always around me, all this noise $it") })), done = true))
     }
 
-    @Test fun `the title and top buttons are where nuTube has them`() {
+    @Test fun `the chips and your picture are where nuTube has them`() {
         compose.setContent {
             NuvioTheme { MusicTextTheme { MusicTopNavigation(
                 MusicTab.HOME, {}, MusicPlayerStore.State(), null, null, false, {}, {}, {}, {}, {}, {}, MusicBarButtons(), remember { FocusRequester() }, inBar = true
             ) } }
         }
         settle()
-        val gear = compose.onAllNodesWithContentDescription(ApplicationProvider.getApplicationContext<android.content.Context>().getString(R.string.music_settings_content_description)).onFirst().getUnclippedBoundsInRoot()
-        assertEquals(com.nuvio.tv.mobile.PHONE_LINE.value / 2, ((gear.top + gear.bottom) / 2).value, 0.5f)
-        assertEquals(com.nuvio.tv.mobile.NUTUBE_EDGE.value, compose.onAllNodesWithText("Music").onFirst().getUnclippedBoundsInRoot().left.value, 0.5f)
+        val picture = compose.onAllNodesWithContentDescription(ApplicationProvider.getApplicationContext<android.content.Context>().getString(R.string.music_account_fallback)).onFirst().getUnclippedBoundsInRoot()
+        assertEquals(com.nuvio.tv.mobile.PHONE_LINE.value / 2, ((picture.top + picture.bottom) / 2).value, 0.5f)
+        val chip = compose.onNode(androidx.compose.ui.test.hasText("Discover") and androidx.compose.ui.test.hasClickAction()).getUnclippedBoundsInRoot()
+        assertEquals(com.nuvio.tv.mobile.NUTUBE_EDGE.value, chip.left.value, 0.5f)
+    }
+
+    @Test fun `the library with its lists at the top`() {
+        val chip = mutableStateOf<LibChip?>(null)
+        var added = 0
+        show { com.nuvio.tv.mobile.UnderBar("music", com.nuvio.tv.mobile.BarLook(com.nuvio.tv.mobile.BarStyle.EXPANDED)) { MusicTextTheme { Column(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
+            MusicBarPages(MusicTab.LIBRARY, searching = false) {}
+            MusicTopNavigation(MusicTab.LIBRARY, {}, MusicPlayerStore.State(), "Someone", null, false, {}, {}, {}, {}, {}, {}, MusicBarButtons(), remember { FocusRequester() }, inBar = true, libraryChip = chip)
+            MusicLibraryScreen(likedOnSpotify, emptyList(), emptyList(), null, emptyList(), emptyList(), emptyList(), {}, false, {}, {}, { added++ }, {}, {}, {}, {}, { _, _ -> }, {}, {}, topChip = chip)
+        } } } }
+        repeat(20) { Thread.sleep(20); settle() }
+        look("library chips")
+        tap("Show as List")
+        tap("New Playlist")
+        assertEquals(1, added)
+        compose.onNodeWithText("Recent Activity").performClick()
+        settle(15)
+        touch.picture(compose, "$size library chips sort")
+        compose.onNodeWithText("A–Z").performClick()
+        settle(15)
+        compose.onNodeWithText("Songs").performClick()
+        settle(15)
+        look("library chips songs")
+        assertEquals(LibChip.SONGS, chip.value)
+        compose.onNodeWithContentDescription("Show as Grid").assertDoesNotExist()
     }
 
     @After fun closeMusic() {

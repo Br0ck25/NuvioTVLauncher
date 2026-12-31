@@ -2,6 +2,7 @@
 <resources>
     <string name="nutube_tab_home">Ana sayfa</string>
     <string name="nutube_tab_subscriptions">Abonelikler</string>
+    <string name="nutube_tab_subs">"Abonelik"</string>
     <string name="nutube_tab_history">Geçmiş</string>
     <string name="nutube_tab_playlists">Oynatma listeleri</string>
     <string name="nutube_tab_live">Canlı</string>

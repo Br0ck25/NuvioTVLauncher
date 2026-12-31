@@ -160,6 +160,7 @@
     <string name="nutube_skip_notice_sub">"Një mesazh i shkurtër si \"U kapërcye: Sponsor\""</string>
     <string name="nutube_needs_account">"Kërkon një llogari të hyrë"</string>
     <string name="nutube_tab_subscriptions">"Abonimet"</string>
+    <string name="nutube_tab_subs">"Abonimet"</string>
     <string name="nutube_tab_shorts">"Shorts"</string>
     <string name="nutube_sign_in">"Hyr"</string>
     <string name="nutube_sign_in_title">"Lidh llogarinë YouTube"</string>

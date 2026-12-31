@@ -160,6 +160,7 @@
     <string name="nutube_skip_notice_sub">"Pesan singkat seperti \"Dilewati: Sponsor\""</string>
     <string name="nutube_needs_account">"Memerlukan akun yang sudah masuk"</string>
     <string name="nutube_tab_subscriptions">"Subscription"</string>
+    <string name="nutube_tab_subs">"Subs"</string>
     <string name="nutube_tab_gaming">"Gaming"</string>
     <string name="nutube_tab_shorts">"Shorts"</string>
     <string name="nutube_sign_in">"Masuk"</string>

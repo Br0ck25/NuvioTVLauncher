@@ -161,6 +161,7 @@
     <string name="nutube_skip_notice_sub">"Ett kort meddelande, till exempel \"Hoppade över: Sponsring\""</string>
     <string name="nutube_needs_account">"Kräver ett inloggat konto"</string>
     <string name="nutube_tab_subscriptions">"Prenumerationer"</string>
+    <string name="nutube_tab_subs">"Prenum."</string>
     <string name="nutube_tab_shorts">"Shorts"</string>
     <string name="nutube_sign_in">"Logga in"</string>
     <string name="nutube_sign_in_title">"Koppla ditt YouTube-konto"</string>

@@ -2,6 +2,7 @@
 <resources>
     <string name="nutube_tab_home">الرئيسية</string>
     <string name="nutube_tab_subscriptions">الاشتراكات</string>
+    <string name="nutube_tab_subs">"اشتراكات"</string>
     <string name="nutube_tab_history">السجل</string>
     <string name="nutube_tab_playlists">قوائم التشغيل</string>
     <string name="nutube_tab_live">مباشر</string>

@@ -2,6 +2,7 @@
 <resources>
     <string name="nutube_tab_home">Главная</string>
     <string name="nutube_tab_subscriptions">Подписки</string>
+    <string name="nutube_tab_subs">"Подписки"</string>
     <string name="nutube_tab_history">История</string>
     <string name="nutube_tab_playlists">Плейлисты</string>
     <string name="nutube_tab_live">Прямой эфир</string>

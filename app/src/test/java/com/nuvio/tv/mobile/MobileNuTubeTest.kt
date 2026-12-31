@@ -137,7 +137,7 @@ class MobileNuTubeTest {
     private fun show(state: YtUiState, bar: BarLook? = null) {
         viewModel._state.value = state.copy(loading = false, signedIn = true)
         val account = mockk<YouTubeAccountViewModel>(relaxed = true)
-        every { account.state } returns MutableStateFlow(YouTubeAccountState(signedIn = true, checked = true, accountName = "Me"))
+        every { account.state } returns MutableStateFlow(YouTubeAccountState(signedIn = true, checked = true, accountName = "Me", accounts = listOf(com.nuvio.tv.youtube.YtAccount(1, "Me", null, pictures[3], true))))
         val store = ViewModelStore()
         ViewModelStore::class.java.getMethod("put", String::class.java, ViewModel::class.java)
             .invoke(store, "androidx.lifecycle.ViewModelProvider.DefaultKey:" + YouTubeAccountViewModel::class.java.name, account)
@@ -222,15 +222,16 @@ class MobileNuTubeTest {
     }
 
     @Test
-    fun `Search in the bar opens the box over the page's name`() {
+    fun `Search in the bar opens the box over the chips`() {
         show(home())
-        compose.onNodeWithText("nuTube").assertIsDisplayed()
-        compose.onNodeWithText("Subscriptions").assertDoesNotExist() // In the bar
+        compose.onNodeWithText("nuTube").assertDoesNotExist() // No name at the top
+        compose.onNodeWithText("Library").assertDoesNotExist() // In the bar
+        compose.onNodeWithText("Subs").assertIsDisplayed()
         viewModel._suggestions.value = listOf("zelda", "a longer search from the other day")
         compose.runOnIdle { MobileAppBar.app!!.open(1) }
         settle()
         touch.picture(compose, "searching")
-        compose.onNodeWithText("nuTube").assertDoesNotExist()
+        compose.onNodeWithText("Subs").assertDoesNotExist()
         compose.onNodeWithText("zelda").assertIsDisplayed()
     }
 
@@ -238,11 +239,11 @@ class MobileNuTubeTest {
     fun `with Contextual Menu Bar off the tabs and Search are at the top`() {
         MobileAppBar.set(context, false)
         show(home())
-        compose.onNodeWithText("Subscriptions").assertIsDisplayed()
+        compose.onNodeWithText("Subs").assertIsDisplayed()
         assertEquals(null, MobileAppBar.app)
         compose.onNodeWithContentDescription("Search").performClick()
         settle()
-        compose.onNodeWithText("Subscriptions").assertDoesNotExist()
+        compose.onNodeWithText("Subs").assertDoesNotExist()
     }
 
     @Test
@@ -307,6 +308,7 @@ class MobileNuTubeTest {
 
     @Test
     fun `the settings are a tap away beside your picture, spaced and placed as on Music`() {
+        MobileAppBar.set(context, false)
         show(home())
         val (bell, you, gear) = listOf("New Videos", "You", "nuTube Settings").map {
             compose.onNode(hasContentDescription(it) and hasClickAction()).assertIsDisplayed().getUnclippedBoundsInRoot()
@@ -316,4 +318,47 @@ class MobileNuTubeTest {
         assertEquals(8f, (gear.left - you.right).value, 0.5f)
         assertEquals(PHONE_LINE.value / 2, ((gear.top + gear.bottom) / 2).value, 0.5f)
     }
+
+    @Test
+    fun `your picture has the rest`() {
+        viewModel.bellNew.value = true
+        show(home(), BarLook(BarStyle.EXPANDED))
+        touch.picture(compose, "picture-closed")
+        val picture = compose.onNode(hasContentDescription("Account") and hasClickAction()).assertIsDisplayed()
+        assertEquals(24 + PHONE_LINE.value / 2, picture.getUnclippedBoundsInRoot().run { (top + bottom).value / 2 }, 0.5f)
+        listOf("New Videos", "You", "nuTube Settings").forEach { compose.onNodeWithContentDescription(it).assertDoesNotExist() }
+        picture.performClick()
+        settle()
+        touch.picture(compose, "picture")
+        listOf("Me", "Notifications", "Switch Account", "nuTube Settings").forEach { compose.onNodeWithText(it).assertIsDisplayed() }
+        compose.onNodeWithText("nuTube Settings").performClick()
+        settle()
+        touch.picture(compose, "picture-settings")
+        compose.onNodeWithText("Hide Shorts").assertIsDisplayed()
+    }
+
+    private fun library() = YtUiState(tab = YtTab.LIBRARY, rows = listOf(YtRow("History", videos("Seen")), YtRow("Watch Later", videos("Later"))))
+
+    @Test
+    fun `Library has its lists as chips`() {
+        show(library(), BarLook(BarStyle.EXPANDED))
+        look("library")
+        compose.onNodeWithText("Me").assertDoesNotExist() // Your picture says it
+        compose.onNodeWithText("Gaming").assertDoesNotExist()
+        compose.runOnIdle { viewModel._state.value = YtUiState(tab = YtTab.LIBRARY, signedIn = true, loading = false, subTitle = "Playlists", grid = videos("List")) }
+        settle()
+        touch.picture(compose, "library-list")
+        compose.onNodeWithText("Watch Later").assertIsDisplayed()
+    }
+
+    @Test
+    fun `the last chip slides clear of your picture`() {
+        show(home().copy(tab = YtTab.SHORTS), BarLook(BarStyle.EXPANDED))
+        touch.picture(compose, "chips-end")
+        assertTrue(compose.onNodeWithText("Shorts").getUnclippedBoundsInRoot().right < compose.onNodeWithContentDescription("Account").getUnclippedBoundsInRoot().left)
+    }
+
+    @Test
+    @Config(qualifiers = "de-w360dp-h640dp-port-xhdpi")
+    fun `chips in German on a small phone`() { show(home().copy(tab = YtTab.NEWS)); look("chips-german", 0) }
 }

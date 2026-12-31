@@ -152,6 +152,7 @@
     <string name="nutube_skip_notice_sub">"Un mensaje corto como \"Omitido: Patrocinador\""</string>
     <string name="nutube_needs_account">"Necesita una cuenta con sesión iniciada"</string>
     <string name="nutube_tab_subscriptions">"Suscripciones"</string>
+    <string name="nutube_tab_subs">"Subs"</string>
     <string name="nutube_tab_playlists">"Playlists"</string>
     <string name="nutube_tab_shorts">"Shorts"</string>
     <string name="nutube_sign_in">"Iniciar sesión"</string>

@@ -158,6 +158,7 @@
     <string name="nutube_skip_notice_sub">"Kratka poruka, npr. „Preskočeno: Sponzor“"</string>
     <string name="nutube_needs_account">"Potreban je prijavljeni račun"</string>
     <string name="nutube_tab_subscriptions">"Pretplate"</string>
+    <string name="nutube_tab_subs">"Pretplate"</string>
     <string name="nutube_tab_music">"Glazba"</string>
     <string name="nutube_tab_shorts">"Shorts"</string>
     <string name="nutube_sign_in">"Prijavi se"</string>

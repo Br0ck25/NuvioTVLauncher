@@ -154,7 +154,7 @@ internal fun Content(
             Box(Modifier.fillMaxSize(), Alignment.Center) { com.nuvio.tv.ui.components.LoadingIndicator() }
 
         state.tab.needsSignIn && !state.signedIn && state.subTitle == null -> Message(
-            stringResource(R.string.nutube_sign_in_to_see, stringResource(state.tab.titleRes)),
+            stringResource(R.string.nutube_sign_in_to_see, state.tab.label()),
             account.error ?: stringResource(R.string.nutube_code_hint, account.url),
             stringResource(R.string.nutube_sign_in),
             upFocusRequester = tabsFocus,

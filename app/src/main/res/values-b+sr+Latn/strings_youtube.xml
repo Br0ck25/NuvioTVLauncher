@@ -161,6 +161,7 @@
     <string name="nutube_skip_notice_sub">"Kratka poruka poput „Preskočeno: Sponzor“"</string>
     <string name="nutube_needs_account">"Potreban je prijavljen nalog"</string>
     <string name="nutube_tab_subscriptions">"Praćeni kanali"</string>
+    <string name="nutube_tab_subs">"Praćeni"</string>
     <string name="nutube_tab_shorts">"Shorts"</string>
     <string name="nutube_sign_in">"Prijavi se"</string>
     <string name="nutube_sign_in_title">"Povežite svoj YouTube nalog"</string>

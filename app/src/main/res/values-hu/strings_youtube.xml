@@ -161,6 +161,7 @@
     <string name="nutube_skip_notice_sub">"Rövid üzenet, például „Átugorva: Szponzor”"</string>
     <string name="nutube_needs_account">"Bejelentkezett fiók kell hozzá"</string>
     <string name="nutube_tab_subscriptions">"Feliratkozások"</string>
+    <string name="nutube_tab_subs">"Feliratk."</string>
     <string name="nutube_tab_shorts">"Shorts"</string>
     <string name="nutube_sign_in">"Bejelentkezés"</string>
     <string name="nutube_sign_in_title">"YouTube-fiók összekapcsolása"</string>

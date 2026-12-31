@@ -424,7 +424,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Tabs
 
-`NuvioTab`, `NuvioTabSurface`. 34 in 21 files.
+`NuvioTab`, `NuvioTabSurface`. 36 in 21 files.
 
 - `livetv/ondemand/`
   - `OnDemandTopBar.kt`
@@ -458,7 +458,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `YouTubeScreenChips.kt`
 - `music/`
   - `MusicNowPlayingScreen.kt`
-  - `MusicScreen.kt`
+  - `MusicScreen.kt` ×3
 
 ## Highlight
 

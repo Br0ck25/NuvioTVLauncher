@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.youtube.label
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -376,7 +377,7 @@ internal fun YouTubeSettingsContent(
                     title = stringResource(R.string.nutube_settings_change_the_order),
                     subtitle = stringResource(com.nuvio.tv.mobile.touchHint(R.string.launcher_mx_tab_order_hint, R.string.nutube_tab_order_hint_touch)),
                     order = tabOrder,
-                    label = { stringResource(it.titleRes) },
+                    label = { it.label() },
                     isHidden = { it.name in hiddenTabs },
                     onChange = {
                         tabOrder = it
@@ -535,7 +536,7 @@ internal fun YouTubeSettingsContent(
             title = stringResource(R.string.nutube_settings_shown_tabs),
             subtitle = stringResource(R.string.nutube_settings_at_least_one_tab_has_to_stay_on),
             options = tabOrder.map { tab ->
-                SettingsPickerOption(tab, stringResource(tab.titleRes), description = if (tab.needsSignIn) stringResource(R.string.nutube_needs_account) else null)
+                SettingsPickerOption(tab, tab.label(), description = if (tab.needsSignIn) stringResource(R.string.nutube_needs_account) else null)
             },
             selectedValues = tabOrder.filter { it.name !in hiddenTabs },
             onValuesSelected = { shown ->

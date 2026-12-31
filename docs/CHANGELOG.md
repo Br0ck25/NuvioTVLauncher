@@ -6,6 +6,8 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- nuTube and Music on phones: the other pages, such as Subs, Live and Gaming or Discover and Radio, are now chips across the top, and on Library its lists are. Your picture beside them opens notifications, your account, settings and Music's Party. The page names are gone from the top.
+- nuTube on phones: Subscriptions is now called Subs.
 - Player: movies and shows no longer show "Chapter 2" and marks on the seek bar when the file only numbers its chapters. Real chapter names still show, and the Chapters list still has them all.
 - nuTube on phones: the menu bar stays while you watch a video upright. Pick a page there and the video goes on in the small window. Full screen still has no bar.
 - Phones: a video you paused before switching to another app should no longer come back black and stuck. If its picture doesn't return within a few seconds, it starts again where you left it.
@@ -499,7 +501,7 @@ Everything since 1.3.0-beta.3.
 - Phone remote: the page about what's playing looks cleaner, with a Video | Remote switch and a bigger play button.
 - Phones, and tablets held upright: Settings › Sidebar is now called Menu Bar, with the opening page and syncing at the top. The Apps and Settings rows are gone there: neither did anything on a phone, and Settings is always at the top of More.
 - Phones and tablets: the menu no longer follows the TV's unless you switch on Sync Menu Bar With TV. Your synced pages still come over once, the first time the phone syncs; after that the phone has its own, and changing them never changes the TV.
-- Phones, and tablets held upright: while nuTube or Music is open, the bar at the bottom has that app's own Home, Search and pages, with Browse for the rest. Nuvio's pages are all under More. Settings › Menu Bar › Contextual Menu Bar turns this off.
+- Phones, and tablets held upright: while nuTube or Music is open, the bar at the bottom has that app's own Home, Search and Library, and a Menu with all of Nuvio's pages. Hold Home or Search to open Nuvio's own. Settings › Menu Bar › Contextual Menu Bar turns this off.
 - Add or Make a Theme has a new look on the TV: your theme is shown on a small Home screen with artwork, cards, buttons and a menu, with its colors under it, instead of blank boxes.
 - The page on your phone or computer where you make a theme is redesigned: the small Home stays in view and changes as you pick, with big color tiles, pictures of the themes to start from, and sliders that show each corner.
 - Icon pack: Nuvio Launcher Icons has a banner, an icon and a menu picture for thousands of apps, drawn to match your theme. It is used by default once it is installed, and Icon Pack in Settings and Change Icon on an app offer to download it.

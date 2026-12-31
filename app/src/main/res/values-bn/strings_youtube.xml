@@ -160,6 +160,7 @@
     <string name="nutube_skip_notice_sub">"\"স্কিপ হয়েছে: স্পনসর\"-এর মতো ছোট বার্তা"</string>
     <string name="nutube_needs_account">"সাইন ইন করা অ্যাকাউন্ট লাগবে"</string>
     <string name="nutube_tab_subscriptions">"সাবস্ক্রিপশন"</string>
+    <string name="nutube_tab_subs">"সাবস"</string>
     <string name="nutube_tab_shorts">"Shorts"</string>
     <string name="nutube_sign_in">"সাইন ইন"</string>
     <string name="nutube_sign_in_title">"আপনার YouTube অ্যাকাউন্ট লিংক করুন"</string>

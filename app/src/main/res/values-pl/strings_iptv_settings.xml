@@ -754,8 +754,11 @@
     <string name="phone_menu_bar">"Pasek menu"</string>
     <string name="phone_sync_menu_bar">"Synchronizuj pasek menu z TV"</string>
     <string name="phone_app_bar">"Kontekstowy pasek menu"</string>
-    <string name="phone_app_bar_sub">"W nuTube i Muzyce pasek pokazuje strony danej aplikacji. Wszystkie strony Nuvio są w Więcej."</string>
+    <string name="phone_app_bar_sub">"W nuTube i Muzyce pasek ma stronę główną, wyszukiwanie i bibliotekę danej aplikacji. Wszystkie strony Nuvio są w Menu. Przytrzymaj stronę główną lub wyszukiwanie, aby otworzyć te z Nuvio."</string>
     <string name="phone_search_nuvio">"Szukaj w Nuvio"</string>
+    <string name="phone_nuvio_home">"Strona główna Nuvio"</string>
+    <string name="phone_app_menu">"Menu"</string>
+    <string name="phone_switch_account">"Zmień konto"</string>
     <string name="phone_same_menu_on">"To urządzenie i telewizor mają te same strony, kolejność i stronę startową."</string>
     <string name="phone_last_profile_sub">Pomija wybór profilu i otwiera ostatni profil używany na tym urządzeniu. Telewizor zachowuje własne ustawienie.</string>
     <string name="phone_same_menu_off">"To urządzenie ma własne strony, kolejność i stronę startową."</string>

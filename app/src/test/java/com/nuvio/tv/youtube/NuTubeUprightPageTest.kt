@@ -215,9 +215,9 @@ class NuTubeUprightPageTest {
                     NuTubeUprightPage(YtPlayerState(info = info, comments = comments, related = related), "", actions)
                 }
             }
-            NuTubeBarPages(YtTab.entries.toList(), YtUiState(tab = YtTab.HOME, signedIn = true), NuTubeSearchState()) {}
+            NuTubeBarPages(YtUiState(tab = YtTab.HOME, signedIn = true), NuTubeSearchState()) {}
             CompositionLocalProvider(LocalBarLook provides BarLook(style)) {
-                Box(Modifier.align(Alignment.BottomCenter).testTag("bar")) { MobileAppBar.app?.let { MobileAppPagesBar(it, onMore = {}) } }
+                Box(Modifier.align(Alignment.BottomCenter).testTag("bar")) { MobileAppBar.app?.let { MobileAppPagesBar(it, onNuvio = {}, onMore = {}) } }
             }
         } } }
         settle()

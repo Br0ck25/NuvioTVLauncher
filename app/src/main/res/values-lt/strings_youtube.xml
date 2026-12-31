@@ -161,6 +161,7 @@
     <string name="nutube_skip_notice_sub">"Trumpas pranešimas, pvz., „Praleista: Rėmėjas“"</string>
     <string name="nutube_needs_account">"Reikia prisijungusios paskyros"</string>
     <string name="nutube_tab_subscriptions">"Prenumeratos"</string>
+    <string name="nutube_tab_subs">"Prenum."</string>
     <string name="nutube_tab_shorts">"Shorts"</string>
     <string name="nutube_sign_in">"Prisijungti"</string>
     <string name="nutube_sign_in_title">"Susiekite „YouTube“ paskyrą"</string>

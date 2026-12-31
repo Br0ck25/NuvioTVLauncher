@@ -11,8 +11,6 @@ import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.components.NUVIO_TAB_ROUND
 import androidx.compose.ui.platform.LocalConfiguration
 import com.nuvio.tv.ui.theme.NuvioTheme
-import androidx.compose.ui.res.painterResource
-import androidx.compose.foundation.Image
 import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
@@ -29,7 +27,6 @@ import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -38,13 +35,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.AccountCircle
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.tv.material3.Text
@@ -75,8 +68,6 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionOnScreen
 import androidx.compose.ui.unit.toSize
 import com.nuvio.tv.ui.screens.settings.NuTubePanel
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -256,9 +247,12 @@ fun YouTubeScreen(
     LaunchedEffect(cardMenu) {
         if (cardMenu == null) pinnedPlaylists = YouTubeSettings.pinnedPlaylists(appContext)
     }
+    // On a phone Home, Search and Library are in the bar at the bottom, and the other tabs are chips at the top.
+    val inBar = com.nuvio.tv.mobile.rememberAppBarOn()
+    val chipTabs = if (inBar) tabs - YtTab.HOME - YtTab.LIBRARY else tabs
     LaunchedEffect(tabs) {
-        // A tab you've since turned off can't stay open.
-        if (state.tab !in tabs) viewModel.selectTab(tabs.first())
+        // A tab you've since turned off can't stay open, unless the bar has it.
+        if (state.tab !in tabs && !(inBar && (state.tab == YtTab.HOME || state.tab == YtTab.LIBRARY))) viewModel.selectTab(tabs.first())
     }
     LaunchedEffect(account.signedIn) {
         if (signInStarted && account.signedIn) {
@@ -313,9 +307,7 @@ fun YouTubeScreen(
         collapseSearch()
         if (upright && state.tab == tab && state.subTitle == null && !state.isEmpty) phoneTopTick++ else viewModel.selectTab(tab)
     }
-    // On a phone the tabs and Search are in the bar at the bottom.
-    val inBar = com.nuvio.tv.mobile.rememberAppBarOn()
-    if (inBar) NuTubeBarPages(tabs, state, search, ::openTab)
+    if (inBar) NuTubeBarPages(state, search, ::openTab)
 
     // Back goes up from a channel, playlist or search before it leaves the page.
     BackHandler(enabled = state.subTitle == null && !search.suggestionsOpen && !search.expanded && !sidebarExpanded) { openNuvioSidebar() }
@@ -381,15 +373,14 @@ fun YouTubeScreen(
                 if (!upright) searchBox()
                 // The tabs, or the name of the channel or playlist you're in.
                 if (!searching) Row(Modifier.weight(1f).fillMaxHeight(), verticalAlignment = Alignment.CenterVertically) {
-                    val subTitle = state.subTitle ?: (if (state.tab == YtTab.HOME) com.nuvio.tv.NUTUBE_LABEL else stringResource(state.tab.titleRes)).takeIf { inBar }
+                    val openList = if (inBar) state.openList() else null
+                    val subTitle = state.subTitle.takeIf { openList == null }
                     if (subTitle != null && state.channel != null) {
                         // A channel's name is in its header, under this line.
                         androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
                     } else if (subTitle != null) {
-                        // nuTube's own name has its "nu" as in the side menu; a playlist's stays as it was written.
                         Text(
-                            if (state.subTitle == null) com.nuvio.tv.sidebarLabelText(subTitle) else androidx.compose.ui.text.AnnotatedString(subTitle),
-                            inlineContent = com.nuvio.tv.sidebarLabelInline(NuvioTheme.colors.TextPrimary),
+                            subTitle,
                             color = NuvioTheme.colors.TextPrimary,
                             style = androidx.tv.material3.MaterialTheme.typography.titleLarge,
                             maxLines = 1,
@@ -415,10 +406,15 @@ fun YouTubeScreen(
                                 horizontalArrangement = Arrangement.spacedBy(com.nuvio.tv.ui.theme.NuvioTheme.spacing.md),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
+                                if (inBar) NuTubeChips(state, chipTabs, ::openTab, onHold = { tabMenu = it }) { list ->
+                                    collapseSearch()
+                                    if (openList != null) viewModel.back()
+                                    if (openList != list) viewModel.openYours(list)
+                                }
                                 // Keyed, so a tab being moved keeps the focus as it changes places.
-                                tabs.forEach { tab -> androidx.compose.runtime.key(tab) {
+                                else tabs.forEach { tab -> androidx.compose.runtime.key(tab) {
                                     TabChip(
-                                        stringResource(tab.titleRes),
+                                        tab.label(),
                                         selected = state.tab == tab,
                                         focusRequester = if (state.tab == tab) selectedTabFocus else null,
                                         upFocusRequester = search.iconFocus,
@@ -436,7 +432,7 @@ fun YouTubeScreen(
                     }
                 }
                 if (upright) searchBox()
-                if (upright && !searching && atTop.signedIn && state.subTitle == null) NuTubeBellButton(viewModel, account.checked, ::collapseSearch)
+                if (upright && !inBar && !searching && atTop.signedIn && state.subTitle == null) NuTubeBellButton(viewModel, account.checked, ::collapseSearch)
                 // Your YouTube profile picture shows who is signed in; the quick settings open round it.
                 val profilePicture = atTop.picture
                 // Upright it opens the You page, and the gear beside it the settings.
@@ -445,15 +441,19 @@ fun YouTubeScreen(
                 var settingsOpen by remember { mutableStateOf(false) }
                 var profileBounds by remember { mutableStateOf(Rect.Zero) }
                 val ringRoom = with(contentDensity) { CHIP_FOCUS_GAP.toPx() }
-                if (!searching && opensYou) IconChip(
+                if (!searching && !inBar && opensYou) IconChip(
                     Icons.Default.AccountCircle, stringResource(R.string.nutube_you), downFocusRequester = searchDownFocus, pictureUrl = profilePicture
                 ) { collapseSearch(); viewModel.openYours(YtYours.YOU) }
-                if (!searching) IconChip(
+                val pictureAt = Modifier.onGloballyPositioned { profileBounds = Rect(it.positionOnScreen(), it.size.toSize()).deflate(ringRoom) }
+                if (!searching && inBar) com.nuvio.tv.mobile.NuTubeAccountButton(
+                    viewModel, accountViewModel, account, profilePicture, atTop.signedIn, pictureAt,
+                    onLibrary = { openTab(YtTab.LIBRARY) }, onSettings = { settingsOpen = true }, onOpen = ::collapseSearch
+                ) else if (!searching) IconChip(
                     Icons.Default.Settings,
                     stringResource(R.string.nutube_settings_title),
                     downFocusRequester = searchDownFocus,
                     pictureUrl = profilePicture.takeIf { !upright },
-                    modifier = Modifier.onGloballyPositioned { profileBounds = Rect(it.positionOnScreen(), it.size.toSize()).deflate(ringRoom) }
+                    modifier = pictureAt
                 ) {
                     collapseSearch()
                     settingsOpen = true
@@ -500,7 +500,8 @@ fun YouTubeScreen(
 
         // Phone: a swipe sideways goes to the tab beside this one, also on a channel's page.
         val channelTabs = state.channel?.allTabs.orEmpty()
-        val swipe = if (state.subTitle == null) Modifier.mobileTabSwipe(tabs.indexOf(state.tab), tabs.size) { collapseSearch(); viewModel.selectTab(tabs[it]) }
+        val swipeTabs = if (inBar) listOf(YtTab.HOME) + chipTabs else tabs
+        val swipe = if (state.subTitle == null) Modifier.mobileTabSwipe(swipeTabs.indexOf(state.tab), swipeTabs.size) { collapseSearch(); viewModel.selectTab(swipeTabs[it]) }
             else Modifier.mobileTabSwipe(channelTabs.indexOf(state.channel?.tab), channelTabs.size) { viewModel.selectChannelTab(channelTabs[it]) }
         val refreshing by viewModel.refreshing.collectAsState()
         MobilePullRefresh(refreshing, viewModel::pullRefresh, Modifier.fillMaxSize().then(swipe)) { Content(
@@ -534,7 +535,7 @@ fun YouTubeScreen(
             // Fork: a channel's header is the first thing in its list, so it scrolls with the rows.
             phoneTopTick = phoneTopTick,
             header = if (upright && state.isYou && account.signedIn) {
-                { MobileNuTubeYou(account.accounts.firstOrNull { it.selected }?.avatar, account.accountName, onDownloads) }
+                { MobileNuTubeYou(account.accounts.firstOrNull { it.selected }?.avatar, account.accountName, onDownloads, nameShown = !inBar) }
             } else if (upright) state.channel?.let { { MobileNuTubeChannel(it, viewModel) } } ?: pinnedLine.takeIf { pinnedShown } else state.channel?.let { channel ->
                 {
                     // Up from its buttons goes to Search, as from the tabs: the list keeps the focus otherwise.

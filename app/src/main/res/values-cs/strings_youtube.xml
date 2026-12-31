@@ -157,6 +157,7 @@
     <string name="nutube_skip_notice_sub">"Krátká zpráva jako „Přeskočeno: Sponzor“"</string>
     <string name="nutube_needs_account">"Vyžaduje přihlášený účet"</string>
     <string name="nutube_tab_subscriptions">"Odběry"</string>
+    <string name="nutube_tab_subs">"Odběry"</string>
     <string name="nutube_tab_music">"Hudba"</string>
     <string name="nutube_tab_shorts">"Shorts"</string>
     <string name="nutube_clear_search">"Vymazat hledání"</string>

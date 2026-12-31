@@ -161,6 +161,7 @@
     <string name="nutube_skip_notice_sub">"Ένα σύντομο μήνυμα όπως \"Παραλείφθηκε: Χορηγός\""</string>
     <string name="nutube_needs_account">"Χρειάζεται συνδεδεμένος λογαριασμός"</string>
     <string name="nutube_tab_subscriptions">"Εγγραφές"</string>
+    <string name="nutube_tab_subs">"Εγγραφές"</string>
     <string name="nutube_tab_shorts">"Shorts"</string>
     <string name="nutube_sign_in">"Σύνδεση"</string>
     <string name="nutube_sign_in_title">"Συνδέστε τον λογαριασμό YouTube"</string>

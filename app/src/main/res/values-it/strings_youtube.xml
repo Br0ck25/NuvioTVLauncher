@@ -2,6 +2,7 @@
 <resources>
     <string name="nutube_tab_home">Home</string>
     <string name="nutube_tab_subscriptions">Iscrizioni</string>
+    <string name="nutube_tab_subs">"Iscrizioni"</string>
     <string name="nutube_tab_history">Cronologia</string>
     <string name="nutube_tab_playlists">Playlist</string>
     <string name="nutube_tab_live">In diretta</string>

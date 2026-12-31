@@ -7,6 +7,8 @@
  */
 package com.nuvio.tv.music
 
+import androidx.compose.runtime.MutableState
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.material.icons.filled.MoreVert
 import com.nuvio.tv.mobile.MobileTopLine
 import androidx.compose.foundation.focusGroup
@@ -100,7 +102,8 @@ import kotlinx.coroutines.withContext
  * and Sort.
  */
 
-private enum class LibChip(val label: Int) {
+/** What the Library shows only of. */
+internal enum class LibChip(val label: Int) {
     PLAYLISTS(R.string.music_section_playlists), SONGS(R.string.music_lib_songs),
     ALBUMS(R.string.music_lib_albums), ARTISTS(R.string.music_lib_artists),
 }
@@ -155,9 +158,12 @@ internal fun MusicLibraryScreen(
     onOpenLiked: () -> Unit,
     onOpenHistory: () -> Unit,
     modifier: Modifier = Modifier,
+    /** The chip picked in the page's top line, where a phone has them while the bar has Music's pages; null: they are here. */
+    topChip: MutableState<LibChip?>? = null,
 ) {
     val downloads by MusicDownloads.state.collectAsState()
-    var chip by rememberSaveable { mutableStateOf<LibChip?>(null) }
+    val ownChip = rememberSaveable { mutableStateOf<LibChip?>(null) }
+    var chip by topChip ?: ownChip
     var sort by rememberSaveable { mutableStateOf(LibSort.RECENT) }
     var grid by rememberSaveable { mutableStateOf(true) }
     var menuFor by remember { mutableStateOf<LibItem?>(null) }
@@ -244,16 +250,26 @@ internal fun MusicLibraryScreen(
             }
         }
         val viewLabel = stringResource(if (grid) R.string.music_lib_show_list else R.string.music_lib_show_grid)
-        // An upright phone has one line: the rest is in More.
-        if (upright) MobileTopLine(
+        val sortButton: @Composable () -> Unit = {
+            MenuButton({ sorting = true }) { place, open -> MusicButton(stringResource(sort.label), open, place, icon = Icons.Filled.SwapVert) }
+        }
+        val viewAndAdd: @Composable () -> Unit = {
+            if (topChip == null || chip != LibChip.SONGS) MusicRoundButton(if (grid) Icons.AutoMirrored.Filled.ViewList else Icons.Filled.GridView, viewLabel, onClick = { grid = !grid })
+            MusicRoundButton(Icons.Filled.Add, stringResource(R.string.music_action_new_playlist), onClick = onCreatePlaylist)
+        }
+        // An upright phone has one line: the rest is in More, or under the chips when those are in the page's top line.
+        if (topChip != null) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm), verticalAlignment = Alignment.CenterVertically) {
+            sortButton()
+            Spacer(Modifier.weight(1f))
+            viewAndAdd()
+        } else if (upright) MobileTopLine(
             buttons = { MenuButton({ choosing = true }) { place, open -> MusicRoundButton(Icons.Filled.MoreVert, stringResource(R.string.mobile_more), open, place) } },
             tabs = chips
         ) else MusicNamed { MusicTextAndActions(
             text = { width -> Row(width.mobileScrollX(), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) { chips() } },
             actions = {
-                MenuButton({ sorting = true }) { place, open -> MusicButton(stringResource(sort.label), open, place, icon = Icons.Filled.SwapVert) }
-                MusicRoundButton(if (grid) Icons.AutoMirrored.Filled.ViewList else Icons.Filled.GridView, viewLabel, onClick = { grid = !grid })
-                MusicRoundButton(Icons.Filled.Add, stringResource(R.string.music_action_new_playlist), onClick = onCreatePlaylist)
+                sortButton()
+                viewAndAdd()
             }
         ) }
         if (choosing) MuiMenu(

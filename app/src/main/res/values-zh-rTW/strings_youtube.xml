@@ -162,6 +162,7 @@
     <string name="nutube_skip_notice_sub">"簡短提示，例如「已略過：贊助商」"</string>
     <string name="nutube_needs_account">"需要已登入的帳號"</string>
     <string name="nutube_tab_subscriptions">"訂閱"</string>
+    <string name="nutube_tab_subs">"訂閱"</string>
     <string name="nutube_tab_shorts">"Shorts"</string>
     <string name="nutube_sign_in">"登入"</string>
     <string name="nutube_sign_in_title">"連結你的 YouTube 帳戶"</string>

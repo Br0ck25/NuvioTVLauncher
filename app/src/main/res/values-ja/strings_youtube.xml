@@ -159,6 +159,7 @@
     <string name="nutube_skip_notice_sub">"「スキップ：スポンサー」のような短いメッセージ"</string>
     <string name="nutube_needs_account">"ログイン済みのアカウントが必要です"</string>
     <string name="nutube_tab_subscriptions">"登録チャンネル"</string>
+    <string name="nutube_tab_subs">"登録"</string>
     <string name="nutube_tab_shorts">"ショート"</string>
     <string name="nutube_sign_in">"サインイン"</string>
     <string name="nutube_sign_in_title">"YouTubeアカウントを連携"</string>

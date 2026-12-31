@@ -160,6 +160,7 @@
     <string name="nutube_skip_notice_sub">"Thông báo ngắn như \"Đã bỏ qua: Nhà tài trợ\""</string>
     <string name="nutube_needs_account">"Cần tài khoản đã đăng nhập"</string>
     <string name="nutube_tab_subscriptions">"Kênh đăng ký"</string>
+    <string name="nutube_tab_subs">"Đăng ký"</string>
     <string name="nutube_tab_shorts">"Shorts"</string>
     <string name="nutube_sign_in">"Đăng nhập"</string>
     <string name="nutube_sign_in_title">"Liên kết tài khoản YouTube"</string>

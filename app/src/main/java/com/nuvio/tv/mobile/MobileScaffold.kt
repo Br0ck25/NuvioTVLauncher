@@ -186,7 +186,9 @@ fun MobileScaffold(
                 val newTv = if (baseRoute == "home") rememberNewTv() else null
                 if (newTv != null) MobileTvFoundCard(newTv)
                 MobileOnTvBar(baseRoute, introduced = newTv != null)
-                if (app != null) MobileAppPagesBar(app, onMore = { showMore = true })
+                if (app != null) MobileAppPagesBar(
+                    app, onNuvio = { route -> select(items.firstOrNull { it.route == route } ?: DrawerItem(route, "")) }, onMore = { showMore = true }
+                )
                 else MobileBottomBar(
                     pages = barItems(pages, ownOrder), selectedRoute = litRoute, moreSelected = litRoute == settingsItem?.route || more.any { it.route == litRoute },
                     onSelect = select, onMore = { showMore = true }
@@ -210,8 +212,8 @@ internal fun MobileBottomBar(pages: List<DrawerItem>, selectedRoute: String?, mo
 
 /** The bar's last button, always on the far right. */
 @Composable
-internal fun RowScope.MobileMoreButton(selected: Boolean, onMore: () -> Unit) = MobileBarButton(
-    rememberVectorPainter(Icons.Default.Menu), androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.mobile_more), selected, Modifier.clickable(role = Role.Button, onClick = onMore)
+internal fun RowScope.MobileMoreButton(selected: Boolean, onMore: () -> Unit, @androidx.annotation.StringRes name: Int = com.nuvio.tv.R.string.mobile_more) = MobileBarButton(
+    rememberVectorPainter(Icons.Default.Menu), androidx.compose.ui.res.stringResource(name), selected, Modifier.clickable(role = Role.Button, onClick = onMore)
 )
 
 @Composable

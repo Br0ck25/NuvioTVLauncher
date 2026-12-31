@@ -6,6 +6,8 @@
  */
 package com.nuvio.tv.music
 
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.key
 import androidx.compose.material.icons.filled.ExpandMore
 import com.nuvio.tv.ui.components.NuvioChoiceMenu
 import com.nuvio.tv.ui.components.NuvioChoice
@@ -16,9 +18,6 @@ import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.mobile.rememberAppBarOn
 import com.nuvio.tv.mobile.AppPage
 import com.nuvio.tv.mobile.AppBarPages
-import androidx.compose.material.icons.filled.Radio
-import androidx.compose.material.icons.filled.Folder
-import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.LibraryMusic
 import com.nuvio.tv.mobile.LocalStatusBarRoom
 import androidx.compose.runtime.rememberUpdatedState
@@ -58,7 +57,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
-import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -373,11 +371,10 @@ fun MusicScreen(
         }
     }
 
-    // On a phone the tabs and Search are in the bar at the bottom.
+    // On a phone Home, Search and Library are in the bar at the bottom, and the other tabs are chips at the top.
     val inBar = rememberAppBarOn()
     if (inBar) {
-        MusicBarPages(state.tab, searching = search.expanded || state.tab == MusicTab.SEARCH) { place ->
-            val tab = MusicBarTabs[place].first
+        MusicBarPages(state.tab, searching = search.expanded || state.tab == MusicTab.SEARCH) { tab ->
             if (tab != MusicTab.SEARCH) { search.collapse(); selectTab(tab) } else {
                 if (showIntegrations || showSources || showWebDav || showNavidrome || showEmby) selectTab(state.tab) // These have no line for the box
                 search.open()
@@ -442,6 +439,7 @@ fun MusicScreen(
     val likedSongs = remember(liked) { liked.map { it.toSong() } }
     // Drawn by the page whose buttons it closes round: the top bar's, or Now Playing's.
     val upright = rememberIsMobileView()
+    val libraryChip = rememberSaveable { mutableStateOf<LibChip?>(null) }
     val quickSettings: @Composable (MenuBar) -> Unit = { bar ->
         MusicSettingsScreen(
             bar = bar,
@@ -454,7 +452,7 @@ fun MusicScreen(
                 showNavidrome = false
                 showEmby = false
             },
-            first = if (upright) { {
+            first = if (upright && !inBar) { {
                 MusicPartyAndAccount(
                     party.running, account.accountName,
                     onOpenParty = { showSettings = false; showNowPlaying = false; showParty = true },
@@ -499,7 +497,8 @@ fun MusicScreen(
                 onBack = pageArt.back,
                 pageTitle = if (state.tab != MusicTab.SEARCH) null else state.search.query.ifEmpty { stringResource(R.string.music_home_find_mood) },
                 downTarget = if (searchFiltersShown) searchFilterFocus else null,
-                inBar = inBar
+                inBar = inBar,
+                libraryChip = libraryChip
             )
             if (playback.error != null && playback.song == null) {
                 Row(
@@ -747,6 +746,7 @@ fun MusicScreen(
                             openPlaylistId = created.id
                         },
                         onOpenPlaylist = { playlist -> openPlaylistId = playlist.id },
+                        topChip = libraryChip.takeIf { inBar },
                         onOpenGroup = { group ->
                             viewModel.openDetail(group.pageId, group.name, if (group.type == BrowseType.ALBUM) group.artist else "", group.picture, group.type)
                         },
@@ -967,23 +967,16 @@ private val MusicTopTabs = listOf(
     MusicTab.RADIO to R.string.radio_nav_label,
 )
 
-/** Puts Music's pages in a phone's bar, with a music note on Home and Search. */
+/** Puts Music's Home, Search and Library in a phone's bar, each with a music note. */
 @Composable
-internal fun MusicBarPages(open: MusicTab, searching: Boolean, onOpen: (Int) -> Unit) =
-    AppBarPages(Screen.Music.route, Icons.Default.MusicNote, MusicBarTabs.map { (tab, icon) ->
-        val mark = when (tab) { MusicTab.HOME -> AppMark.CORNER; MusicTab.SEARCH -> AppMark.LENS; else -> null }
-        AppPage(stringResource(tab.titleRes), icon, if (tab == MusicTab.SEARCH) searching else !searching && open == tab, mark)
-    }, onOpen)
+internal fun MusicBarPages(open: MusicTab, searching: Boolean, onOpen: (MusicTab) -> Unit) =
+    AppBarPages(Screen.Music.route, Icons.Default.MusicNote, listOf(
+        AppPage(stringResource(R.string.music_tab_home), Icons.Default.Home, !searching && open == MusicTab.HOME, AppMark.CORNER),
+        AppPage(stringResource(R.string.music_tab_search), Icons.Default.Search, searching, AppMark.LENS),
+        AppPage(stringResource(R.string.music_tab_library), Icons.Default.LibraryMusic, !searching && open == MusicTab.LIBRARY),
+    )) { onOpen(MusicBarTabs[it]) }
 
-/** Music's pages in a phone's bar; those that don't fit are under Browse. */
-private val MusicBarTabs = listOf(
-    MusicTab.HOME to Icons.Default.Home,
-    MusicTab.SEARCH to Icons.Default.Search,
-    MusicTab.LIBRARY to Icons.Default.LibraryMusic,
-    MusicTab.DISCOVER to Icons.Default.Explore,
-    MusicTab.LOCAL to Icons.Default.Folder,
-    MusicTab.RADIO to Icons.Default.Radio,
-)
+private val MusicBarTabs = listOf(MusicTab.HOME, MusicTab.SEARCH, MusicTab.LIBRARY)
 
 /** The tabs and the room they need to grow when focused. */
 private val TopBarHeight = NUVIO_TAB_ROUND + NUVIO_TAB_LIFT_ROOM * 2
@@ -1024,11 +1017,11 @@ internal fun MusicTopNavigation(
     /** The Search page's name, in place of the tabs. */
     pageTitle: String? = null,
     downTarget: FocusRequester? = null,
-    /** The tabs and Search are in a phone's bar: here is only the page's name. */
-    inBar: Boolean = false
+    /** Home, Search and Library are in a phone's bar: here are the other tabs, or on Library its lists ([libraryChip]), and your picture. */
+    inBar: Boolean = false,
+    libraryChip: MutableState<LibChip?> = remember { mutableStateOf(null) }
 ) {
     val upright = rememberIsMobileView()
-    val title = pageTitle ?: if (inBar) stringResource(if (selectedTab == MusicTab.HOME) R.string.music_nav_label else selectedTab.titleRes) else null
     // Down from any top-bar button goes into the suggestions while they show, and on the Search page to the picked filter.
     val downFocus = search.downFocus(suggestions, downTarget)
     val toPage = if (downFocus != null) Modifier.focusProperties { down = downFocus } else Modifier
@@ -1068,14 +1061,20 @@ internal fun MusicTopNavigation(
                 iconShown = !inBar
             )
             if (inBar && search.shown) Spacer(Modifier.weight(1f)) // The open box takes the line
-            else if (title != null) Text(
-                title,
+            else if (pageTitle != null) Text(
+                pageTitle,
                 color = NuvioTheme.colors.TextPrimary,
                 style = androidx.tv.material3.MaterialTheme.typography.titleLarge,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.spokenHeading().weight(1f).padding(start = if (inBar) 0.dp else NuvioTheme.spacing.md)
-            ) else if (upright) {
+            ) else if (inBar) key(selectedTab == MusicTab.LIBRARY) { // Each starts at its first chip
+                val slid = rememberScrollState()
+                NuvioTabRow(Modifier.weight(1f).rowEdgeFade(slid, NUVIO_TAB_LIFT_ROOM).horizontalScroll(slid)) { // clip-check: ok: phone only, a tapped chip keeps its size
+                    if (selectedTab == MusicTab.LIBRARY) LibChip.entries.forEach { NuvioTab(stringResource(it.label), selected = libraryChip.value == it, onClick = { libraryChip.value = it.takeIf { _ -> libraryChip.value != it } }) }
+                    else MusicTopTabs.filter { (tab, _) -> tab !in MusicBarTabs }.forEach { (tab, label) -> NuvioTab(stringResource(label), selected = selectedTab == tab, onClick = { onTabSelected(tab) }) }
+                }
+            } else if (upright) {
                 // The page's name opens the others: five tabs beside the buttons were mostly out of sight.
                 var choosing by remember { mutableStateOf(false) }
                 MenuButton({ choosing = true }) { place, open ->
@@ -1109,6 +1108,7 @@ internal fun MusicTopNavigation(
             onStopAndClear()
         }, modifier = to, coverOnly = coverOnly)
     }
+    var accountOpen by remember { mutableStateOf(false) }
     // [copy]: drawn again in the quick settings panel, where the bar's own focus targets don't apply.
     val buttons: @Composable (Boolean) -> Unit = { copy ->
         fun to(focus: FocusRequester) = if (copy) Modifier else toPage.focusRequester(focus)
@@ -1119,7 +1119,8 @@ internal fun MusicTopNavigation(
             Icons.Default.AccountCircle, accountName ?: stringResource(R.string.music_p2_sign_in_to_youtube_music),
             onOpenAccount, to(barButtons.account), picture = accountAvatar
         )
-        MusicRoundButton(Icons.Default.Settings, stringResource(R.string.music_settings_content_description), onOpenSettings, to(barButtons.settings))
+        if (inBar) MusicRoundButton(Icons.Default.AccountCircle, stringResource(R.string.music_account_fallback), { accountOpen = true }, to(barButtons.settings), picture = accountAvatar)
+        else MusicRoundButton(Icons.Default.Settings, stringResource(R.string.music_settings_content_description), onOpenSettings, to(barButtons.settings))
     }
     val bar: @Composable (Boolean, Modifier) -> Unit = { copy, place ->
         MusicNuvioSize {
@@ -1133,6 +1134,7 @@ internal fun MusicTopNavigation(
     val barPlace = Modifier.onGloballyPositioned { barAt = Rect(it.positionOnScreen(), it.size.toSize()) }
     settings?.invoke(MenuBar(barAt) { bar(true, Modifier) })
     MusicNuvioSize {
+        if (accountOpen) MusicAccountSheet(accountAvatar, accountName, partyRunning, onOpenParty, { onTabSelected(MusicTab.LIBRARY) }, onOpenAccount, onOpenSettings) { accountOpen = false }
         Column {
             if (upright) Column(Modifier.padding(horizontal = musicEdge() - NUVIO_TAB_LIFT_ROOM)) {
                 // One line, as on every page of a phone (MobileTopLine); the open search box takes all of it.
