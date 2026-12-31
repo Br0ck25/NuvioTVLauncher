@@ -103,7 +103,7 @@
     <string name="error_state_possible_fix">Solução possível: %1$s</string>
     <string name="error_state_fix_retry_soon">tente novamente dentro de instantes.</string>
     <string name="error_state_issue_no_metadata_any_addon">Não foi possível carregar os detalhes deste ID porque nenhuma das extensões instaladas devolveu metadados.</string>
-    <string name="error_state_fix_no_metadata_any_addon">experimenta outra extensão, desativa \"Preferir extensão de metadados externa\" nas definições de Disposição ou confirma se alguma extensão instalada suporta este ID.</string>
+    <string name="error_state_fix_no_metadata_any_addon">experimenta outra extensão, desativa \"Preferir extensão de metadados externa\" nas definições de Conteúdo do início ou confirma se alguma extensão instalada suporta este ID.</string>
     <string name="error_state_prefix_no_supported_metadata">"Nenhuma extensão instalada suporta metadados para "</string>
     <string name="error_state_prefix_no_addon_for_id">Nenhuma extensão instalada conseguiu fornecer metadados para id=</string>
     <string name="error_state_fix_no_supported_metadata">instale ou atualize uma extensão que suporte este tipo de conteúdo e tente novamente.</string>
@@ -302,8 +302,8 @@
     <string name="appearance_font">Tipo de letra</string>
     <string name="appearance_font_subtitle">Escolha o seu tipo de letra preferido</string>
     <string name="appearance_font_dialog_title">Escolher tipo de letra</string>
-    <string name="appearance_title">Aspeto</string>
-    <string name="appearance_subtitle">Escolha o tema de cores, o tipo de letra e o idioma</string>
+    <string name="appearance_title">Temas e aspeto</string>
+    <string name="appearance_subtitle">O seu tema e o aspeto de cada parte da aplicação</string>
     <string name="appearance_color_theme">Tema de cores</string>
     <string name="appearance_color_theme_subtitle">Escolha a cor de destaque usada em toda a aplicação</string>
     <string name="theme_color_gold">Dourado</string>
@@ -339,18 +339,13 @@
     <string name="custom_theme_remote_hint">← → Ajustar   ·   ↑ ↓ Mover   ·   Manter premido para ajustar mais depressa</string>
     <string name="custom_theme_preview">PRÉ-VISUALIZAÇÃO</string>
     <string name="custom_theme_preview_ring">Item focado</string>
-    <string name="appearance_amoled_mode">Modo AMOLED</string>
     <string name="appearance_amoled_mode_subtitle">Usar preto puro nos fundos da aplicação</string>
-    <string name="appearance_amoled_surfaces_mode">Superfícies preto puro</string>
     <string name="appearance_amoled_surfaces_mode_subtitle">Tornar também os cartões, painéis e contentores preto puro</string>
     <string name="appearance_startup_splash">Ecrã inicial</string>
     <string name="appearance_startup_splash_subtitle">Mostrar logótipo e indicador de carregamento após selecionar um perfil</string>
     <string name="appearance_settings_style">Estilo das definições</string>
     <string name="appearance_settings_style_subtitle">Escolha como os ecrãs de definições são apresentados</string>
-    <string name="appearance_launcher_artwork">Grafismo no ecrã principal</string>
-    <string name="appearance_launcher_artwork_subtitle">Escolha como o Nuvio aparece no ecrã principal da sua TV</string>
     <string name="ambient_mode_title">Modo ambiente</string>
-    <string name="ambient_mode_subtitle">Mostra imagens de filmes e séries ou as tuas fotografias enquanto a TV está inativa</string>
     <string name="ambient_mode_enabled_subtitle">Preencher o ecrã com imagens de fundo após um período sem interação com o comando</string>
     <string name="ambient_mode_timeout">Iniciar após</string>
     <string name="ambient_mode_timeout_subtitle">Quanto tempo aguardar antes de iniciar o Modo ambiente</string>
@@ -394,8 +389,6 @@
     <string name="settings_style_zen_desc">Disposição simples e plana</string>
     <string name="settings_style_horizon">Barra superior</string>
     <string name="settings_style_horizon_desc">Separadores de navegação no topo</string>
-    <string name="appearance_font_and_language">Tipo de letra e idioma</string>
-    <string name="appearance_font_and_language_subtitle">Escolha o tipo de letra e a região usados em toda a aplicação</string>
     <string name="cd_selected">Selecionado</string>
     <string name="about_title">Acerca de</string>
     <string name="about_subtitle">Informações da aplicação, atualizações e ligações legais</string>
@@ -696,7 +689,6 @@
     <string name="playback_mpv_decoding_label">Descodificação MPV</string>
     <string name="playback_network_label">Rede</string>
     <string name="sub_languages_label">Idiomas</string>
-    <string name="sub_style_label">Estilo</string>
     <string name="autoplay_selected_count">%1$d selecionados</string>
     <string name="playback_loading_overlay">Sobreposição de carregamento</string>
     <string name="playback_loading_overlay_sub">Mostrar ecrã de carregamento até surgir o primeiro fotograma de vídeo.</string>
@@ -983,8 +975,6 @@
     <string name="autoplay_regex_matches">Corresponde ao nome/título/descrição/extensão/URL da fonte. Exemplo: 4K|2160p|Remux</string>
     <string name="autoplay_regex_presets">Predefinições</string>
     <string name="autoplay_invalid_regex">Padrão regex inválido</string>
-    <string name="layout_title">Definições de disposição</string>
-    <string name="layout_subtitle">Ajusta a disposição do início, a visibilidade dos conteúdos e o comportamento dos cartazes</string>
     <string name="layout_classic">Vista clássica</string>
     <string name="layout_grid">Vista em grelha</string>
     <string name="layout_modern">Vista moderna</string>
@@ -992,21 +982,13 @@
     <string name="layout_grid_desc">Explorar tudo numa grelha vertical com uma secção de destaque</string>
     <string name="layout_modern_desc">Destaque fixo com uma única fila ativa para navegação mais rápida</string>
     <string name="layout_section_home">Disposição do início</string>
-    <string name="layout_section_home_desc">Escolha a estrutura e a fonte do destaque principal.</string>
     <string name="layout_landscape_posters">Modo de cartazes horizontais</string>
     <string name="layout_landscape_posters_sub">Usar cartões horizontais em todo o lado.</string>
     <string name="layout_hero_catalogs">Catálogos do destaque principal</string>
     <string name="layout_hero_catalogs_sub">Selecione um ou mais catálogos para o conteúdo em destaque.</string>
     <string name="layout_section_content">Conteúdo do início</string>
     <string name="layout_section_content_desc">Controla o que aparece no início e na pesquisa.</string>
-    <string name="layout_section_card_depth_desc">Luz nas bordas e brilho nos cartões de imagem.</string>
-    <string name="layout_section_custom_poster_desc">Usar grafismo de um serviço externo de cartazes.</string>
-    <string name="layout_collapse_sidebar">Recolher barra lateral</string>
-    <string name="layout_collapse_sidebar_sub">Ocultar a barra lateral por predefinição; mostrar quando focada.</string>
-    <string name="layout_hide_floating_pill">Ocultar indicador flutuante</string>
-    <string name="layout_hide_floating_pill_sub">Ocultar o indicador de navegação flutuante no ecrã inicial.</string>
     <string name="layout_modern_sidebar">Barra lateral moderna</string>
-    <string name="layout_modern_sidebar_sub">Ativar navegação por barra lateral flutuante.</string>
     <string name="layout_modern_sidebar_blur">Desfocagem da barra lateral moderna</string>
     <string name="layout_fullscreen_hero_backdrop">Imagem de fundo em ecrã inteiro</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Expandir a imagem de fundo do destaque para preencher todo o ecrã.</string>
@@ -1043,7 +1025,6 @@
     <string name="layout_ratings_hide">Ocultar</string>
     <string name="layout_ratings_hide_unwatched">Ocultar não vistos</string>
     <string name="layout_section_streams">Fontes</string>
-    <string name="layout_section_streams_desc">Definições de apresentação para resultados de fontes e painéis de fontes do leitor.</string>
     <string name="layout_section_continue_watching">Continuar a ver</string>
     <string name="layout_section_continue_watching_desc">Definições para a secção Continuar a ver.</string>
     <string name="layout_cw_enabled">Mostrar Continuar a ver</string>
@@ -1120,8 +1101,6 @@
     <string name="layout_trailer_muted_sub_expanded">Silenciar o áudio do trailer nos cartões expandidos.</string>
     <string name="layout_trailer_continue_in_details">Continuar trailer nos detalhes</string>
     <string name="layout_trailer_continue_in_details_sub">Manter o trailer em reprodução ao abrir a página de detalhes.</string>
-    <string name="layout_section_card_style">Cartão de cartaz</string>
-    <string name="layout_section_card_style_desc">Ajustar largura do cartão e raio dos cantos.</string>
     <string name="settings_card_depth_title">Efeito de profundidade do cartão</string>
     <string name="settings_card_depth_description">Adiciona uma borda superior iluminada e um brilho suave aos cartões de imagem para dar uma sensação subtil de profundidade.</string>
     <string name="settings_card_depth_enabled">Ativar efeito de profundidade</string>

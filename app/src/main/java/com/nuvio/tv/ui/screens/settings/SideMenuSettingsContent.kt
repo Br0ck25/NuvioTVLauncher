@@ -28,7 +28,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.livetv.calendar.CalendarEntryPoint
 import com.nuvio.tv.livetv.calendar.SideMenuPages
@@ -51,7 +50,7 @@ private data class PageRow(val title: String, val subtitle: String, val on: Bool
  * menu, and the page the app opens on. Settings is always there, at the bottom.
  */
 @Composable
-fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essentialMode: Boolean = false) {
+fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
     val context = LocalContext.current
     val musicLabel = stringResource(R.string.music_nav_label)
     val entry = remember { EntryPointAccessors.fromApplication(context.applicationContext, CalendarEntryPoint::class.java) }
@@ -202,10 +201,6 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
                     modifier = if (phone) Modifier.focusRequester(first) else Modifier
                 )
                 if (phone) com.nuvio.tv.mobile.SameMenuRow(s, sportsSettings.showInSidebar, discover, pinnedPages.pinned)
-                if (phone && upright) {
-                    com.nuvio.tv.mobile.BarStyleRow()
-                    com.nuvio.tv.mobile.AppBarRow()
-                }
             }
         }
     }
@@ -267,41 +262,6 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
                     }
                 }
                 if (!phone) startup()
-                if (!upright) item(key = "look") { // A phone held upright has the bar at the bottom, not the sidebar
-                    SettingsGroupCard(title = stringResource(R.string.iptv_settings_look)) {
-                        if (!essentialMode) {
-                            val layoutSettings: LayoutSettingsViewModel = hiltViewModel()
-                            val layoutState by layoutSettings.uiState.collectAsStateWithLifecycle()
-                            LayoutSidebarSection(layoutState, layoutSettings::onEvent)
-                        }
-                        SettingsToggleRow(
-                            title = stringResource(R.string.iptv_settings_line_above_live_tv),
-                            subtitle = stringResource(R.string.iptv_settings_line_above_live_tv_subtitle),
-                            checked = s.sideMenuLine,
-                            onToggle = { update { it.copy(sideMenuLine = !it.sideMenuLine) } }
-                        )
-                        if (!phone) SettingsToggleRow( // The phone's menu has neither this line nor the logo
-                            title = stringResource(R.string.side_menu_line_above_nutube),
-                            subtitle = stringResource(R.string.side_menu_line_above_nutube_desc),
-                            checked = s.sideMenuNuTubeLine,
-                            onToggle = { update { it.copy(sideMenuNuTubeLine = !it.sideMenuNuTubeLine) } }
-                        )
-                        val menuContext = androidx.compose.ui.platform.LocalContext.current
-                        val logoShown by com.nuvio.tv.launcher.rememberMenuLogoShown()
-                        if (!phone) SettingsToggleRow(
-                            title = stringResource(R.string.side_menu_logo),
-                            subtitle = stringResource(R.string.side_menu_logo_desc),
-                            checked = logoShown,
-                            onToggle = { com.nuvio.tv.launcher.LauncherMenuLogo.setShown(menuContext, !logoShown) }
-                        )
-                        SettingsToggleRow(
-                            title = stringResource(R.string.iptv_side_menu_shrink_the_menu_to_fit),
-                            subtitle = stringResource(R.string.iptv_side_menu_when_there_are_more_pages_than_fit_on),
-                            checked = s.sideMenuFit,
-                            onToggle = { update { it.copy(sideMenuFit = !it.sideMenuFit) } }
-                        )
-                    }
-                }
             }
             SettingsVerticalScrollIndicators(state = list)
         }

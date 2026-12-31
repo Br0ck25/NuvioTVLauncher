@@ -109,7 +109,7 @@
     <string name="error_state_possible_fix">சாத்தியமான தீர்வு: %1$s</string>
     <string name="error_state_fix_retry_soon">சிறிது நேரத்தில் மீண்டும் முயற்சிக்கவும்.</string>
     <string name="error_state_issue_no_metadata_any_addon">நிறுவப்பட்ட எந்த ஆடானும் metadata வழங்காததால் இந்த id விவரங்களை ஏற்ற முடியவில்லை.</string>
-    <string name="error_state_fix_no_metadata_any_addon">வேறு ஆடானை முயற்சிக்கவும், \"Prefer external meta addon\" ஐ Layout settings-ல் முடக்கவும், அல்லது நிறுவப்பட்ட ஆடான் இந்த id-ஐ ஆதரிக்கிறதா உறுதிப்படுத்தவும்.</string>
+    <string name="error_state_fix_no_metadata_any_addon">வேறு ஆடானை முயற்சிக்கவும், \"Prefer external meta addon\" ஐ முகப்பு உள்ளடக்கம் settings-ல் முடக்கவும், அல்லது நிறுவப்பட்ட ஆடான் இந்த id-ஐ ஆதரிக்கிறதா உறுதிப்படுத்தவும்.</string>
     <string name="error_state_prefix_no_supported_metadata">"நிறுவப்பட்ட எந்த ஆடானும் metadata-ஐ ஆதரிக்கவில்லை "</string>
     <string name="error_state_prefix_no_addon_for_id">நிறுவப்பட்ட எந்த ஆடானும் id-க்கு metadata வழங்க முடியவில்லை=</string>
     <string name="error_state_fix_no_supported_metadata">இந்த உள்ளடக்க வகையை ஆதரிக்கும் ஆடானை நிறுவவும் அல்லது புதுப்பிக்கவும், பின்னர் மீண்டும் முயற்சிக்கவும்.</string>
@@ -302,8 +302,8 @@
     <string name="appearance_font_dialog_title">எழுத்துருவை தேர்ந்தெடுக்கவும்</string>
 
     <!-- ThemeSettingsScreen -->
-    <string name="appearance_title">தோற்றம்</string>
-    <string name="appearance_subtitle">நிறத் தீம், எழுத்துரு மற்றும் மொழியை தேர்ந்தெடுக்கவும்</string>
+    <string name="appearance_title">தீம்கள் &amp; தோற்றம்</string>
+    <string name="appearance_subtitle">உங்கள் தீம், செயலியின் ஒவ்வொரு பகுதியின் தோற்றம்</string>
     <string name="appearance_color_theme">நிறத் தீம்</string>
     <string name="appearance_color_theme_subtitle">செயலி முழுவதும் பயன்படுத்தப்படும் முக்கிய நிறத்தை தேர்ந்தெடுக்கவும்</string>
     <string name="theme_color_crimson">கருஞ்சிவப்பு</string>
@@ -313,12 +313,8 @@
     <string name="theme_color_amber">செம்மஞ்சள்</string>
     <string name="theme_color_rose">ரோஜா</string>
     <string name="theme_color_white">வெள்ளை</string>
-    <string name="appearance_amoled_mode">அமோலெட் நிலை</string>
     <string name="appearance_amoled_mode_subtitle">செயலி பின்னணிக்கு முழுக் கருப்பை பயன்படுத்து</string>
-    <string name="appearance_amoled_surfaces_mode">முழுக் கருப்பு மேற்பரப்புகள்</string>
     <string name="appearance_amoled_surfaces_mode_subtitle">அட்டைகள், பலகைகள் மற்றும் பெட்டிகளையும் முழுக் கருப்பாக மாற்று</string>
-    <string name="appearance_font_and_language">எழுத்துரு மற்றும் மொழி</string>
-    <string name="appearance_font_and_language_subtitle">செயலி முழுவதும் பயன்படுத்தப்படும் எழுத்துரு மற்றும் மொழியை தேர்ந்தெடுக்கவும்</string>
     <string name="cd_selected">தேர்ந்தெடுக்கப்பட்டது</string>
 
     <!-- AboutScreen -->
@@ -664,8 +660,6 @@
     <string name="autoplay_invalid_regex">தவறான ரெஜெக்ஸ் மாதிரி</string>
 
     <!-- LayoutSettingsScreen -->
-    <string name="layout_title">தளவமைப்பு அமைப்புகள்</string>
-    <string name="layout_subtitle">முகப்பு தளவமைப்பு, உள்ளடக்க காட்சியமைப்பு மற்றும் போஸ்டர் நடத்தையை சரிசெய்</string>
     <string name="layout_classic">கிளாசிக் காட்சி</string>
     <string name="layout_grid">கிரிட் காட்சி</string>
     <string name="layout_modern">நவீன காட்சி</string>
@@ -673,17 +667,13 @@
     <string name="layout_grid_desc">ஹீரோ பிரிவுடன் செங்குத்து கிரிட்டில் அனைத்தையும் உலாவு</string>
     <string name="layout_modern_desc">வேகமான உலாவலுக்கு ஒரே செயலில் உள்ள வரியுடன் நிலையான ஹீரோ</string>
     <string name="layout_section_home">முகப்பு தளவமைப்பு</string>
-    <string name="layout_section_home_desc">வடிவமைப்பு மற்றும் ஹீரோ மூலத்தைத் தேர்ந்தெடு.</string>
     <string name="layout_landscape_posters">கிடைநிலை போஸ்டர்கள்</string>
     <string name="layout_landscape_posters_sub">நவீன காட்சிக்காக நேர்நிலை மற்றும் கிடைநிலை அட்டைகளுக்கு இடையில் மாற்று.</string>
     <string name="layout_hero_catalogs">ஹீரோ பட்டியல்கள்</string>
     <string name="layout_hero_catalogs_sub">ஹீரோ உள்ளடக்கத்திற்காக ஒன்று அல்லது அதற்கு மேற்பட்ட பட்டியல்களைத் தேர்ந்தெடு.</string>
     <string name="layout_section_content">முகப்பு உள்ளடக்கம்</string>
     <string name="layout_section_content_desc">முகப்பு மற்றும் தேடலில் என்ன தோன்ற வேண்டும் என்பதை கட்டுப்படுத்து.</string>
-    <string name="layout_collapse_sidebar">பக்கப்பட்டியைச் சுருக்கு</string>
-    <string name="layout_collapse_sidebar_sub">இயல்பாக மறை; கவனம் செலுத்தும் போது காட்டு.</string>
     <string name="layout_modern_sidebar">நவீன பக்கப்பட்டி</string>
-    <string name="layout_modern_sidebar_sub">மிதக்கும் பக்கப்பட்டி வழிசெலுத்தலை இயக்கு.</string>
     <string name="layout_modern_sidebar_blur">நவீன பக்கப்பட்டி மங்கல்</string>
     <string name="layout_fullscreen_hero_backdrop">முழுத்திரை ஹீரோ பின்னணி</string>
     <string name="layout_fullscreen_hero_backdrop_sub">ஹீரோ பின்னணியை முழு திரைக்கும் விரிவாக்கு.</string>
@@ -748,8 +738,6 @@
     <string name="layout_trailer_muted">ஒலியின்றி டிரெய்லரை இயக்கு</string>
     <string name="layout_trailer_muted_sub_preview">தானியங்கி முன்னோட்டத்தின் போது டிரெய்லர் ஒலியை அமைதிப்படுத்து.</string>
     <string name="layout_trailer_muted_sub_expanded">விரிவாக்கப்பட்ட அட்டைகளில் டிரெய்லர் ஒலியை அமைதிப்படுத்து.</string>
-    <string name="layout_section_card_style">போஸ்டர் அட்டை</string>
-    <string name="layout_section_card_style_desc">அட்டையின் அகலம் மற்றும் மூலை வளைவை அமை.</string>
     <string name="layout_open">திறந்த</string>
     <string name="layout_closed">மூடிய</string>
     <string name="layout_trailer_location">நவீன டிரெய்லர் இயக்க இடம்</string>
@@ -2080,10 +2068,7 @@
     <string name="appearance_startup_splash_subtitle">"சுயவிவரத்தைத் தேர்ந்த பின் லோகோ, ஏற்றல் குறியைக் காட்டு"</string>
     <string name="appearance_settings_style">"அமைப்புகள் பாணி"</string>
     <string name="appearance_settings_style_subtitle">"அமைப்புத் திரைகள் எப்படிக் காட்டப்பட வேண்டும் எனத் தேர்ந்தெடுக்கவும்"</string>
-    <string name="appearance_launcher_artwork">"லாஞ்சர் படக்கலை"</string>
-    <string name="appearance_launcher_artwork_subtitle">"உங்கள் TV முகப்புத் திரையில் Nuvio எப்படித் தோன்ற வேண்டும் எனத் தேர்ந்தெடுக்கவும்"</string>
     <string name="ambient_mode_title">"சூழல் பயன்முறை"</string>
-    <string name="ambient_mode_subtitle">தொலைக்காட்சி செயலற்று இருக்கும்போது திரைப்படம் மற்றும் தொலைக்காட்சி படங்கள் அல்லது உங்கள் படங்களைக் காட்டவும்</string>
     <string name="ambient_mode_enabled_subtitle">"சிறிது நேரம் ரிமோட் உள்ளீடு இல்லையெனில் திரையைப் பின்னணிப் படங்களால் நிரப்பு"</string>
     <string name="ambient_mode_timeout">"தொடங்கும் நேரம்"</string>
     <string name="ambient_mode_timeout_subtitle">"சூழல் பயன்முறை தொடங்கும் முன் காத்திருக்கும் நேரம்"</string>
@@ -2296,7 +2281,6 @@
     <string name="playback_mpv_decoding_label">"MPV டிகோடிங்"</string>
     <string name="playback_network_label">"நெட்வொர்க்"</string>
     <string name="sub_languages_label">"மொழிகள்"</string>
-    <string name="sub_style_label">"பாணி"</string>
     <string name="autoplay_selected_count">"%1$d தேர்ந்தவை"</string>
     <string name="auto_skip_movie_credits">"இறுதிப் பெயர்ப்பட்டியல்"</string>
     <string name="auto_skip_movie_credits_sub">"திரைப்படப் பெயர்ப்பட்டியலைத் தானாகத் தவிர்; அதற்குப் பின் வரும் காட்சிகளை வைத்திரு."</string>
@@ -2416,12 +2400,8 @@
     <string name="autoplay_next_episode_fallback_sub">"binge group கிடைக்கவில்லை எனில் கிடைக்கும் முதல் ஸ்ட்ரீமைத் தானாகத் தேர்ந்தெடு. அணைத்தால் ஸ்ட்ரீம் தேர்வி காட்டப்படும்."</string>
     <string name="autoplay_reuse_binge_group">"Binge Group ஐ மீண்டும் பயன்படுத்து"</string>
     <string name="autoplay_reuse_binge_group_sub">"கடைசி binge group ஐ நினைவில் வைத்து அமர்வுகளுக்கிடையே மீண்டும் பயன்படுத்து (தொடர்ந்து பார்த்தல், விவரங்கள் போன்றவை)."</string>
-    <string name="layout_section_card_depth_desc">"பட அட்டைகளில் விளிம்பொளியும் பளபளப்பும்."</string>
-    <string name="layout_section_custom_poster_desc">"வெளி போஸ்டர் சேவையின் படங்களைப் பயன்படுத்து."</string>
     <string name="layout_hide_calendar">"நாட்காட்டியை மறை"</string>
     <string name="layout_hide_calendar_sub">"பக்கப்பட்டியில் இருந்து நாட்காட்டியை அகற்று."</string>
-    <string name="layout_hide_floating_pill">"மிதக்கும் பில்லை மறை"</string>
-    <string name="layout_hide_floating_pill_sub">"முகப்புத் திரையில் மிதக்கும் வழிசெலுத்தல் குறியை மறை."</string>
     <string name="layout_modern_poster_labels_sub">"முகப்பு வரிசைகளில் போஸ்டர்களுக்குக் கீழே தலைப்பையும் ஆண்டையும் காட்டு."</string>
     <string name="layout_overall_ratings">"ஒட்டுமொத்த மதிப்பீடுகள்"</string>
     <string name="layout_overall_ratings_sub_on">"வழக்கமான, TMDB மதிப்பீடுகள் காட்டப்படுகின்றன."</string>
@@ -2432,7 +2412,6 @@
     <string name="layout_ratings_hide">"மறை"</string>
     <string name="layout_ratings_hide_unwatched">"பார்க்காதவற்றில் மறை"</string>
     <string name="layout_section_streams">"ஸ்ட்ரீம்கள்"</string>
-    <string name="layout_section_streams_desc">"ஸ்ட்ரீம் முடிவுகள், பிளேயர் மூலப் பலகைகளுக்கான காட்சி அமைப்புகள்."</string>
     <string name="layout_cw_enabled">"தொடர்ந்து பார்ப்பதைக் காட்டு"</string>
     <string name="layout_cw_enabled_sub">"முகப்புத் திரையில் தொடர்ந்து பார்த்தல் வரிசையைக் காட்டு."</string>
     <string name="layout_use_episode_thumbnails_calendar">"நாட்காட்டியில் எபிசோடு சிறுபடங்களைப் பயன்படுத்து"</string>

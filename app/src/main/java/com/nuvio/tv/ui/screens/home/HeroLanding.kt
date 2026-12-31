@@ -118,7 +118,7 @@ internal class HeroPeek {
     /** Down from the hero is about to go to the rows: to the one showing under it (set by ModernHomeContent). */
     var beforeDown: () -> Unit = {}
 
-    /** Settings › Layout › Center a Short First Row. */
+    /** Settings › Themes & Look › Home › Center a Short First Row. */
     var centresShortRow by mutableStateOf(false)
 
     fun measured(rowPx: Int, viewportPx: Int) {
@@ -180,7 +180,7 @@ object HeroLanding {
 }
 
 /**
- * Modern Home with a full-screen hero on top (Settings › Layout › Full Hero Carousel). Home lands on the hero; only the
+ * Modern Home with a full-screen hero on top (Settings › Themes & Look › Home › Full Hero Carousel). Home lands on the hero; only the
  * first row shows at the bottom. Down slides the rows up over the hero, Up from the first row slides
  * them back down. Up from the hero reaches the top bar (the gear). With the Live TV row open above the first row, the
  * page stands scrolled by that row's height: the hero's lower part, then Live TV, then the first row.

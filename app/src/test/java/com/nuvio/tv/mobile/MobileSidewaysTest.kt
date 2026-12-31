@@ -105,8 +105,8 @@ class MobileSidewaysTest {
         compose.setContent {
             val size = remember { SideMenuSize() }
             Column {
-                Box(Modifier.shrinkToFit(true, 300.dp, .5f, size).size(100.dp, 400.dp))
-                Box(Modifier.testTag("settings").sizedAsPages(true, size).size(100.dp, 48.dp))
+                Box(Modifier.shrinkToFit(300.dp, .5f, size).size(100.dp, 400.dp))
+                Box(Modifier.testTag("settings").sizedAsPages(size).size(100.dp, 48.dp))
             }
         }
         compose.waitForIdle()

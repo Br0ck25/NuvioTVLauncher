@@ -109,12 +109,10 @@
     <string name="appearance_font_subtitle">Wybierz preferowaną czcionkę</string>
     <string name="appearance_font_dialog_title">Wybierz czcionkę</string>
     <!-- ThemeSettingsScreen -->
-    <string name="appearance_title">Wygląd</string>
-    <string name="appearance_subtitle">Wybierz motyw kolorystyczny i język</string>
+    <string name="appearance_title">Motywy i wygląd</string>
+    <string name="appearance_subtitle">Twój motyw i wygląd każdej części aplikacji</string>
     <string name="appearance_color_theme">Motyw kolorystyczny</string>
     <string name="appearance_color_theme_subtitle">Wybierz kolor akcentu używany w aplikacji</string>
-    <string name="appearance_font_and_language">Czcionka i język</string>
-    <string name="appearance_font_and_language_subtitle">Wybierz krój pisma i ustawienia regionalne używane w aplikacji</string>
     <string name="cd_selected">Zaznaczono</string>
     <!-- AboutScreen -->
     <string name="about_title">O aplikacji</string>
@@ -314,7 +312,6 @@
     <string name="sub_libass_render_mode_overlay">Nakładka</string>
     <string name="sub_libass_render_mode_overlay_sub">Renderuje napisy na osobnej warstwie. Zachowuje wyjście HDR. Timing napisów może nie być idealnie dokładny na niektórych urządzeniach.</string>
     <string name="sub_languages_label">Języki</string>
-    <string name="sub_style_label">Styl</string>
     <!-- PlaybackAutoPlaySettings -->
     <string name="autoplay_preload_next_episode">Wstępne ładowanie źródeł następnego odcinka</string>
     <string name="autoplay_preload_next_episode_sub">Rozpocznij wyszukiwanie źródeł w tle zanim pojawi się przycisk następnego odcinka.</string>
@@ -372,8 +369,6 @@
     <string name="autoplay_invalid_regex">Nieprawidłowy wzorzec regex</string>
     <string name="autoplay_selected_count">%1$d wybranych</string>
     <!-- LayoutSettingsScreen -->
-    <string name="layout_title">Ustawienia układu</string>
-    <string name="layout_subtitle">Dostosuj układ strony głównej, widoczność treści i zachowanie kart</string>
     <string name="layout_classic">Klasyczny</string>
     <string name="layout_grid">Siatka</string>
     <string name="layout_modern">Nowoczesny</string>
@@ -381,21 +376,15 @@
     <string name="layout_grid_desc">Przeglądaj wszystko w siatce z sekcją hero</string>
     <string name="layout_modern_desc">Stały hero z jednym aktywnym rzędem dla szybszego przeglądania</string>
     <string name="layout_section_home">Układ strony głównej</string>
-    <string name="layout_section_home_desc">Wybierz strukturę i źródło hero.</string>
     <string name="layout_landscape_posters">Tryb poziomy dla plakatów</string>
     <string name="layout_landscape_posters_sub">Używaj poziomych kart wszędzie.</string>
     <string name="layout_hero_catalogs">Katalogi hero</string>
     <string name="layout_hero_catalogs_sub">Wybierz jeden lub więcej katalogów dla treści hero.</string>
     <string name="layout_section_content">Zawartość strony głównej</string>
     <string name="layout_section_content_desc">Kontroluj co pojawia się na stronie głównej i w wyszukiwarce.</string>
-    <string name="layout_collapse_sidebar">Zwiń pasek boczny</string>
-    <string name="layout_collapse_sidebar_sub">Ukryj pasek boczny domyślnie; pokaż po skupieniu.</string>
     <string name="layout_hide_calendar">Ukryj kalendarz</string>
     <string name="layout_hide_calendar_sub">Usuń Kalendarz z paska bocznego.</string>
-    <string name="layout_hide_floating_pill">Ukryj pływający wskaźnik</string>
-    <string name="layout_hide_floating_pill_sub">Ukryj pływający wskaźnik nawigacji na ekranie głównym.</string>
     <string name="layout_modern_sidebar">Nowoczesny pasek boczny</string>
-    <string name="layout_modern_sidebar_sub">Włącz pływającą nawigację boczną.</string>
     <string name="layout_modern_sidebar_blur">Rozmycie nowoczesnego paska bocznego</string>
     <string name="layout_show_hero">Pokaż sekcję hero</string>
     <string name="layout_show_hero_sub">Wyświetl karuzelę hero na górze strony głównej.</string>
@@ -464,10 +453,6 @@
     <string name="layout_trailer_muted_sub_expanded">Wycisz audio zwiastuna w rozszerzonych kartach.</string>
     <string name="layout_trailer_continue_in_details">Kontynuuj zwiastun w szczegółach</string>
     <string name="layout_trailer_continue_in_details_sub">Zwiastun gra dalej po otwarciu strony szczegółów.</string>
-    <string name="layout_section_card_depth_desc">Efekt krawędzi światła i połysku na kartach obrazów.</string>
-    <string name="layout_section_custom_poster_desc">Używaj grafik z zewnętrznej usługi plakatów.</string>
-    <string name="layout_section_card_style">Karta plakatu</string>
-    <string name="layout_section_card_style_desc">Dostosuj szerokość karty i promień narożnika.</string>
     <string name="layout_open">Otwarte</string>
     <string name="layout_closed">Zamknięte</string>
     <string name="layout_trailer_location">Lokalizacja odtwarzania zwiastuna Modern</string>
@@ -1059,7 +1044,7 @@
     <string name="error_state_possible_fix">Możliwe rozwiązanie: %1$s</string>
     <string name="error_state_fix_retry_soon">spróbuj ponownie za chwilę.</string>
     <string name="error_state_issue_no_metadata_any_addon">Nie można załadować szczegółów, ponieważ żaden z zainstalowanych dodatków nie zwrócił metadanych.</string>
-    <string name="error_state_fix_no_metadata_any_addon">spróbuj innego dodatku, wyłącz \"Preferuj zewnętrzny dodatek meta\" w ustawieniach układu lub sprawdź, czy zainstalowany dodatek obsługuje to id.</string>
+    <string name="error_state_fix_no_metadata_any_addon">spróbuj innego dodatku, wyłącz \"Preferuj zewnętrzny dodatek meta\" w ustawieniach Zawartość strony główneju lub sprawdź, czy zainstalowany dodatek obsługuje to id.</string>
     <string name="error_state_prefix_no_supported_metadata">"Żaden zainstalowany dodatek nie obsługuje metadanych dla "</string>
     <string name="error_state_prefix_no_addon_for_id">Żaden zainstalowany dodatek nie może dostarczyć metadanych dla id=</string>
     <string name="error_state_fix_no_supported_metadata">zainstaluj lub zaktualizuj dodatek obsługujący ten typ treści, a następnie spróbuj ponownie.</string>
@@ -1560,9 +1545,7 @@
     <string name="advanced_remember_last_profile">Zapamiętaj ostatni profil</string>
     <string name="advanced_remember_last_profile_subtitle">Zapamiętaj ostatnio wybrany profil przy uruchomieniu</string>
     <string name="confirm_exit_toast">Naciśnij wstecz ponownie, aby wyjść</string>
-    <string name="appearance_amoled_mode">Tryb AMOLED</string>
     <string name="appearance_amoled_mode_subtitle">Użyj czystej czerni jako tła aplikacji</string>
-    <string name="appearance_amoled_surfaces_mode">Czysto czarne powierzchnie</string>
     <string name="appearance_amoled_surfaces_mode_subtitle">Karty, panele i kontenery również będą czysto czarne</string>
     <string name="appearance_startup_splash">Ekran startowy</string>
     <string name="appearance_startup_splash_subtitle">Pokaż logo i wskaźnik ładowania po wyborze profilu</string>
@@ -1579,10 +1562,7 @@
     <string name="appearance_app_icon_picker_subtitle">Każdy styl zawiera pasującą ikonę kwadratową i baner TV</string>
     <string name="appearance_app_icon_picker_title">Wybierz ikonę i baner</string>
     <string name="appearance_app_icon_rose_gold">Rose Gold</string>
-    <string name="appearance_launcher_artwork">Grafika launchera</string>
-    <string name="appearance_launcher_artwork_subtitle">Wybierz jak Nuvio wygląda na ekranie głównym TV</string>
     <string name="ambient_mode_title">Tryb Ambient</string>
-    <string name="ambient_mode_subtitle">Wyświetla grafiki filmów i seriali lub własne zdjęcia, gdy telewizor jest nieaktywny</string>
     <string name="ambient_mode_enabled_subtitle">Wypełnij ekran tłami po okresie bez użycia pilota</string>
     <string name="ambient_mode_timeout">Uruchom po</string>
     <string name="ambient_mode_timeout_subtitle">Czas oczekiwania przed uruchomieniem trybu Ambient</string>
@@ -2439,7 +2419,6 @@
     <string name="update_error_download_failed">Pobieranie nie powiodło się</string>
     <!-- Streams / Layout -->
     <string name="layout_section_streams">Źródła</string>
-    <string name="layout_section_streams_desc">Ustawienia wyświetlania wyników źródeł i paneli odtwarzacza.</string>
     <!-- Stream badges / Fusion -->
     <string name="settings_stream_badges_section">Styl Fusion</string>
     <string name="settings_stream_size_badges_title">Znaczniki rozmiaru</string>

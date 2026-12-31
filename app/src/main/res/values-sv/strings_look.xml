@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="look_black_background">Svart bakgrund</string>
+    <string name="look_fine_tune">Finjustera</string>
+    <string name="look_one_theme">Använd ett tema överallt</string>
+    <string name="look_same_as_theme">Samma som temat</string>
+    <string name="look_posters">Affischer och kort</string>
+    <string name="look_title_pages">Titelsidor</string>
+    <string name="look_live">Direkt-tv och sport</string>
+    <string name="look_player">Spelare och undertexter</string>
+    <string name="look_text">Text och storlek</string>
+    <string name="look_modern">Modern</string>
+    <string name="look_hide_until_opened">Dölj tills den öppnas</string>
+    <string name="look_hide_until_opened_sub">Sidofältet är dolt tills du går till det</string>
+    <string name="look_divider_lines">Avdelningslinjer</string>
+    <string name="look_divider_lines_sub">Tunna linjer mellan grupperna av sidor</string>
+    <string name="look_reset">Återställ %1$s</string>
+    <string name="look_reset_sub">Ställer tillbaka de här inställningarna som de var från början</string>
+    <string name="look_darkness_sub">Hur mörka guiden och uppspelningsfältet är</string>
+</resources>

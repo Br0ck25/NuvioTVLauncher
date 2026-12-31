@@ -166,7 +166,7 @@
     <string name="sharing_f_profile_stream_badge_settings_show_file_size_badges">Hiện huy hiệu dung lượng tệp</string>
     <string name="sharing_f_profile_stream_badge_settings_stream_badge_placement">Vị trí huy hiệu luồng</string>
     <string name="sharing_f_profile_stream_badge_settings_stream_badge_rules">Quy tắc huy hiệu luồng</string>
-    <string name="sharing_f_profile_theme_settings_amoled_mode">@string/appearance_amoled_mode</string>
+    <string name="sharing_f_profile_theme_settings_amoled_mode">@string/look_black_background</string>
     <string name="sharing_f_profile_theme_settings_amoled_surfaces_mode">Tông nền đen tuyệt đối</string>
     <string name="sharing_f_shared_livetv_app_icon_color">Màu biểu tượng ứng dụng</string>
     <string name="sharing_f_profile_theme_settings_selected_theme">@string/appearance_color_theme</string>
@@ -212,7 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">Nguồn logo đã tắt</string>
     <string name="sharing_f_live_mark_playing_channel">Đánh dấu kênh đang phát</string>
     <string name="sharing_f_live_overlay_keep_open">Giữ danh sách mở</string>
-    <string name="sharing_f_live_panel_background">Nền bảng</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">Kênh nhanh: danh sách cuối</string>
     <string name="sharing_f_live_panel_row_lists">Danh sách Kênh nhanh</string>
@@ -352,7 +351,6 @@
     <string name="sharing_f_live_home_row_title">@string/iptv_settings_home_row_title</string>
     <string name="sharing_f_live_open_on">Live TV mở tại</string>
     <string name="sharing_f_live_show_in_sidebar">Live TV trong menu</string>
-    <string name="sharing_f_live_side_menu_fit">Vừa menu bên với màn hình</string>
     <string name="sharing_f_live_side_menu_hidden">Mục menu đã ẩn</string>
     <string name="sharing_f_live_side_menu_line">Dòng trong menu bên</string>
     <string name="sharing_f_live_side_menu_order">Thứ tự menu</string>

@@ -149,7 +149,7 @@ class VodDownloads @Inject constructor(
     val playlistNames: kotlinx.coroutines.flow.Flow<Map<String, String>> =
         prefs.playlists.map { list -> list.associate { it.id to it.name } }
 
-    /** Your poster provider's pattern (Settings › Layout › custom posters), as On Demand cards use it. */
+    /** Your poster provider's pattern (Settings › Themes & Look › Posters & Cards › custom posters), as On Demand cards use it. */
     private val posterPattern = combine(layoutPrefs.customPosterUrlPattern, layoutPrefs.customPosterEnabledScreens) { pattern, screens ->
         com.nuvio.tv.core.poster.patternForScreen(pattern, com.nuvio.tv.core.poster.CustomPosterScreen.HOME, screens)
     }

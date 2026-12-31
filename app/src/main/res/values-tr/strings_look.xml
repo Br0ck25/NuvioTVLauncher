@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="look_black_background">Siyah Arka Plan</string>
+    <string name="look_fine_tune">İnce ayar</string>
+    <string name="look_one_theme">Her Yerde Tek Tema Kullan</string>
+    <string name="look_same_as_theme">Tema ile Aynı</string>
+    <string name="look_posters">Afişler ve Kartlar</string>
+    <string name="look_title_pages">Yapım Sayfaları</string>
+    <string name="look_live">Canlı TV ve Spor</string>
+    <string name="look_player">Oynatıcı ve Altyazılar</string>
+    <string name="look_text">Metin ve Boyut</string>
+    <string name="look_modern">Modern</string>
+    <string name="look_hide_until_opened">Açılana Kadar Gizle</string>
+    <string name="look_hide_until_opened_sub">Kenar çubuğu, ona gidene kadar görünmez</string>
+    <string name="look_divider_lines">Ayırıcı Çizgiler</string>
+    <string name="look_divider_lines_sub">Sayfa grupları arasındaki ince çizgiler</string>
+    <string name="look_reset">Sıfırla: %1$s</string>
+    <string name="look_reset_sub">Bu ayarları ilk hâline döndürür</string>
+    <string name="look_darkness_sub">Rehberin ve oynatma çubuğunun ne kadar koyu olduğu</string>
+</resources>

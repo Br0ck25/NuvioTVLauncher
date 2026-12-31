@@ -186,8 +186,6 @@
     <string name="iptv_settings_show_hidden_categories_2">"Zobrazit skryté kategorie?"</string>
     <string name="iptv_settings_every_on_demand_category_you_hid_comes_back">"Všechny kategorie On Demand, které jste skryli, se vrátí."</string>
     <string name="iptv_settings_show">"Zobrazit"</string>
-    <string name="iptv_settings_guide_layout">"Rozvržení průvodce"</string>
-    <string name="iptv_settings_what_the_guide_shows_and_how_much_fits">"Co průvodce ukazuje a kolik se vejde"</string>
     <string name="iptv_settings_top_of_the_guide">"Horní část průvodce"</string>
     <string name="iptv_settings_show_info_panel">"Zobrazit informační panel"</string>
     <string name="iptv_settings_the_panel_with_the_highlighted_show_s_poster">"Panel s plakátem, názvem, časem a popisem zvýrazněného pořadu"</string>
@@ -250,7 +248,6 @@
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"4K, FHD, HD nebo SD u kanálů, které jste sledovali"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Snímková frekvence na informační liště"</string>
     <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Při sledování na celou obrazovku ukazuje vedle velikosti obrazu, jak plynulý kanál je (25, 30, 50 nebo 60 FPS). Hodí se u živého sportu."</string>
-    <string name="iptv_settings_look">"Vzhled"</string>
     <string name="iptv_settings_guide_sports_background">"Pozadí průvodce a Sportu"</string>
     <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"Pozadí za TV průvodcem a sportovním centrem. Řídí se barevným motivem, nebo vyberte jednu z barev ikony aplikace."</string>
     <string name="iptv_settings_highlight_style">"Styl zvýraznění"</string>
@@ -296,8 +293,6 @@
     <string name="iptv_settings_shortcuts_under_the_play_bar_press_ok_while">"Zkratky pod ovládací lištou: při sledování stiskněte OK a pak Dolů. Vyberte jeho seznamy: Naposledy sledované (kanály pro dospělé se nikdy neuvádějí), Oblíbené a kterékoli vaše skupiny. Také na ovládací liště: ozubené kolo › Rozvržení lišty."</string>
     <string name="iptv_settings_1_list">"1 seznam"</string>
     <string name="iptv_settings_1_s_lists">"%1$s seznamů"</string>
-    <string name="iptv_settings_play_bar_background">"Pozadí ovládací lišty"</string>
-    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"Jak tmavá je ovládací lišta. Standardní nebo Tmavá usnadní čtení textu přes jasný, rušný obraz."</string>
     <string name="iptv_settings_info_bar_stays_for">"Informační lišta zůstane"</string>
     <string name="iptv_settings_how_long_the_show_info_stays_on_screen">"Jak dlouho zůstanou informace o pořadu na obrazovce po změně kanálu nebo stisku OK"</string>
     <string name="iptv_settings_1_s_seconds">"%1$s sekund"</string>
@@ -357,7 +352,6 @@
     <string name="iptv_settings_posters_and_show_info_cleared">"Plakáty a informace o pořadech vymazány"</string>
     <string name="iptv_settings_home_screen_nuvio">"Domovská obrazovka a Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Řada Live TV na domovské stránce Nuvio a nabídka"</string>
-    <string name="iptv_settings_rows_on_your_tv_s_home_screen">"Řady na domovské obrazovce TV"</string>
     <string name="iptv_settings_card_shape">"Tvar karet"</string>
     <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Odpovídá řadě vašeho launcheru: Široké pro Google TV a většinu launcherů, Vysoké pro řady plakátů, Čtvercové pro čtvercové řady. Každá karta ukazuje kanál, co běží a do kdy."</string>
     <string name="iptv_settings_tall">"Vysoké"</string>
@@ -773,8 +767,6 @@
     <string name="iptv_side_menu_pages">"Stránky"</string>
     <string name="iptv_side_menu_how_the_menu_looks">"Jak vypadá nabídka"</string>
     <string name="iptv_side_menu_line_above_live_tv">"Čára nad Live TV"</string>
-    <string name="iptv_side_menu_shrink_the_menu_to_fit">"Zmenšit nabídku, aby se vešla"</string>
-    <string name="iptv_side_menu_when_there_are_more_pages_than_fit_on">"Když je stránek víc, než se vejde na obrazovku, nabídka se trochu zmenší."</string>
     <string name="iptv_side_menu_put_back_the_usual_order">"Obnovit pořadí"</string>
     <string name="iptv_side_menu_discover">Objevovat</string>
     <string name="iptv_side_menu_on_home">"Na Domovské obrazovce"</string>
@@ -924,8 +916,6 @@
     <string name="iptv_settings_open_the_app_on_subtitle">"Aplikace se otevře rovnou na této stránce; Zpět otevře nabídku jako obvykle. Projeví se při příštím spuštění aplikace."</string>
     <string name="iptv_settings_pages">"Stránky"</string>
     <string name="iptv_settings_pages_subtitle">"OK stránku zapne nebo vypne. Šipky ji posunou nahoru nebo dolů v nabídce. Nastavení zůstává vždy dole."</string>
-    <string name="iptv_settings_line_above_live_tv">"Čára nad Live TV"</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"Tenká čára mezi stránkami Nuvio a stránkami Live TV."</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">"Zmenšit nabídku, aby se vešla"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">"Když je stránek víc, než se vejde na obrazovku, nabídka se trochu zmenší, aby se vše zobrazilo bez posouvání. Vypnuto: nabídka se posouvá."</string>
     <string name="iptv_settings_put_back_the_usual_order">"Vrátit obvyklé pořadí"</string>

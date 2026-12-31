@@ -21,7 +21,6 @@
     <string name="iptv_settings_standard">Estándar</string>
     <string name="iptv_settings_lightest">Suave</string>
     <string name="iptv_settings_compact">Compacto</string>
-    <string name="iptv_settings_look">Aspecto</string>
     <string name="iptv_settings_solid">Sólido</string>
     <string name="iptv_settings_outline">Contorno</string>
     <string name="iptv_settings_all_channels">Todos los canales</string>
@@ -265,8 +264,6 @@
     <string name="iptv_settings_brings_back_every_on_demand_category_you_hid">"Recupera todas las categorías de On Demand que ocultaste"</string>
     <string name="iptv_settings_show_hidden_categories_2">"¿Mostrar categorías ocultas?"</string>
     <string name="iptv_settings_every_on_demand_category_you_hid_comes_back">"Vuelven todas las categorías de On Demand que ocultaste."</string>
-    <string name="iptv_settings_guide_layout">"Diseño de la guía"</string>
-    <string name="iptv_settings_what_the_guide_shows_and_how_much_fits">"Qué muestra la guía y cuánto cabe"</string>
     <string name="iptv_settings_top_of_the_guide">"Parte superior de la guía"</string>
     <string name="iptv_settings_show_info_panel">"Mostrar panel de información"</string>
     <string name="iptv_settings_the_panel_with_the_highlighted_show_s_poster">"El panel con el póster, título, horario y descripción del programa resaltado"</string>
@@ -364,8 +361,6 @@
     <string name="iptv_settings_shortcuts_under_the_play_bar_press_ok_while">"Accesos directos bajo la barra de reproducción: presiona OK mientras ves y luego Abajo. Elige sus listas: Vistos recientemente (nunca se listan canales para adultos), Favoritos y cualquiera de tus grupos. También en la barra de reproducción: engranaje › Diseño de la barra."</string>
     <string name="iptv_settings_1_list">"1 lista"</string>
     <string name="iptv_settings_1_s_lists">"%1$s listas"</string>
-    <string name="iptv_settings_play_bar_background">"Fondo de la barra de reproducción"</string>
-    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"Qué tan oscura es la barra. Estándar u Oscuro facilitan leer el texto sobre imágenes claras y recargadas."</string>
     <string name="iptv_settings_info_bar_stays_for">"La barra de información permanece"</string>
     <string name="iptv_settings_how_long_the_show_info_stays_on_screen">"Cuánto tiempo queda la información en pantalla tras cambiar de canal o presionar OK"</string>
     <string name="iptv_settings_1_s_seconds">"%1$s segundos"</string>
@@ -425,7 +420,6 @@
     <string name="iptv_settings_posters_and_show_info_cleared">"Pósteres e información borrados"</string>
     <string name="iptv_settings_home_screen_nuvio">"Pantalla de inicio y Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"La fila de Live TV en el inicio de Nuvio y el menú"</string>
-    <string name="iptv_settings_rows_on_your_tv_s_home_screen">"Filas en la pantalla de inicio de tu televisor"</string>
     <string name="iptv_settings_card_shape">"Forma de tarjeta"</string>
     <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Iguala la fila de tu launcher: Ancha para Google TV y la mayoría, Alta para filas de pósteres, Cuadrada para filas cuadradas. Cada tarjeta muestra el canal, lo que dan y hasta cuándo."</string>
     <string name="iptv_settings_tall">"Alta"</string>
@@ -803,8 +797,6 @@
     <string name="iptv_side_menu_pages">"Páginas"</string>
     <string name="iptv_side_menu_how_the_menu_looks">"Cómo se ve el menú"</string>
     <string name="iptv_side_menu_line_above_live_tv">"Línea sobre Live TV"</string>
-    <string name="iptv_side_menu_shrink_the_menu_to_fit">"Encoger el menú para que quepa"</string>
-    <string name="iptv_side_menu_when_there_are_more_pages_than_fit_on">"Cuando hay más páginas de las que caben, el menú se reduce un poco."</string>
     <string name="iptv_side_menu_put_back_the_usual_order">"Restablecer orden"</string>
     <string name="iptv_side_menu_on_home">"En Inicio"</string>
     <string name="iptv_side_menu_the_calendar">"El Calendario"</string>

@@ -1282,7 +1282,7 @@ open class MainActivity : ComponentActivity() {
                         homeHidden,
                         sideMenuOrder,
                         sideMenuHidden,
-                        sideMenuLine, liveTvSettingsNow.sideMenuNuTubeLine,
+                        sideMenuLine,
                         launcherMenu
                     ) {
                         val pages = com.nuvio.tv.livetv.calendar.SideMenuPages
@@ -1302,7 +1302,7 @@ open class MainActivity : ComponentActivity() {
                             pages.ON_DEMAND -> if (onDemandInSidebar) DrawerItem(route = Screen.OnDemand.route, label = strNavLive.onDemand, icon = Icons.Default.VideoLibrary) else null
                             pages.DOWNLOADS -> if (downloadsInSidebar) DrawerItem(route = Screen.DownloadsPage.route, label = strNavDownloads, icon = Icons.Default.Download) else null
                             // nuTube and Music are ordinary menu pages, so Sidebar can switch them off and move them.
-                            pages.YOUTUBE -> if (id !in hiddenPages) DrawerItem(route = Screen.YouTube.route, label = NUTUBE_LABEL, iconRes = R.raw.sidebar_nutube, sectionStart = liveTvSettingsNow.sideMenuNuTubeLine, nowPlaying = launcherMenu.playingPage == id) else null
+                            pages.YOUTUBE -> if (id !in hiddenPages) DrawerItem(route = Screen.YouTube.route, label = NUTUBE_LABEL, iconRes = R.raw.sidebar_nutube, sectionStart = sideMenuLine, nowPlaying = launcherMenu.playingPage == id) else null
                             pages.MUSIC -> if (id !in hiddenPages) DrawerItem(route = Screen.Music.route, label = strNavMusic, icon = Icons.Default.LibraryMusic, nowPlaying = launcherMenu.playingPage == id) else null
                             pages.RADIO -> if (id !in hiddenPages) DrawerItem(route = RADIO_MENU_ROUTE, label = strNavLive.radio, icon = Icons.Default.Radio, nowPlaying = launcherMenu.playingPage == id) else null
                             else -> null
@@ -1417,7 +1417,6 @@ open class MainActivity : ComponentActivity() {
                             CompositionLocalProvider(
                                 LocalMediaAccess provides rememberMediaAccess(activeProfileId, actualRoute, navController),
                                 LocalNavViewModelStoreOwner provides navViewModelStoreOwner, com.nuvio.tv.mobile.LocalPhonePages provides com.nuvio.tv.mobile.rememberPhonePages(),
-                                com.nuvio.tv.livetv.ui.LocalSideMenuFit provides liveTvSettingsNow.sideMenuFit,
                                 // Home's settings button and its panel show the profile and switch it.
                                 com.nuvio.tv.ui.screens.home.LocalHomeProfile provides activeProfile?.takeIf { profiles.size > 1 && it.name.isNotEmpty() }?.let {
                                     com.nuvio.tv.ui.screens.home.HomeProfile(it.name, it.avatarColorHex, activeProfileAvatarImageUrl, handleSwitchProfile)

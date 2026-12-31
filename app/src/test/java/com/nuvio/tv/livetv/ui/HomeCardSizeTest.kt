@@ -6,7 +6,7 @@ import com.nuvio.tv.ui.components.fittedTo
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** Every page's cards are as big as Home's (Modern) at each of the six sizes in Settings > Layout. */
+/** Every page's cards are as big as Home's (Modern) at each of the six sizes in Settings > Themes & Look > Posters & Cards. */
 class HomeCardSizeTest {
     private val sizes = listOf(104, 112, 120, 126, 134, 140)
 

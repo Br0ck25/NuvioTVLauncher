@@ -182,7 +182,6 @@
     <string name="sharing_f_live_logo_sources_off">"Fontes de logo desligadas"</string>
     <string name="sharing_f_live_mark_playing_channel">"Marcar o canal em reprodução"</string>
     <string name="sharing_f_live_overlay_keep_open">"Manter lista aberta"</string>
-    <string name="sharing_f_live_panel_background">"Fundo do painel"</string>
     <string name="sharing_f_live_panel_row_last">"Canais rápidos: última lista"</string>
     <string name="sharing_f_live_panel_row_lists">"Listas de Canais rápidos"</string>
     <string name="sharing_f_live_panel_row_opens">"Canais rápidos abre"</string>
@@ -296,7 +295,6 @@
     <string name="sharing_f_live_home_row_source">"Fonte da fileira de TV ao vivo"</string>
     <string name="sharing_f_live_open_on">"TV ao vivo abre em"</string>
     <string name="sharing_f_live_show_in_sidebar">"TV ao vivo no menu"</string>
-    <string name="sharing_f_live_side_menu_fit">"Ajustar menu lateral à tela"</string>
     <string name="sharing_f_live_side_menu_hidden">"Itens de menu ocultos"</string>
     <string name="sharing_f_live_side_menu_line">"Linha no menu lateral"</string>
     <string name="sharing_f_live_side_menu_order">"Ordem do menu"</string>

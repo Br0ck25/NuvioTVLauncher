@@ -17,7 +17,7 @@ import dagger.hilt.android.EntryPointAccessors
 import org.json.JSONObject
 
 /**
- * The pages that can have their own card size and corners (Settings › Layout › Poster Card). [sized] is false for
+ * The pages that can have their own card size and corners (Settings › Themes & Look › Posters & Cards). [sized] is false for
  * a page of rows, where only the corners show, and for nuTube, whose Card Size is in its own settings.
  */
 internal enum class CardPage(val route: String, val sized: Boolean = true) {

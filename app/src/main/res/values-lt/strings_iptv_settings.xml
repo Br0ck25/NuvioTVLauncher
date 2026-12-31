@@ -214,8 +214,6 @@
     <string name="iptv_settings_show_hidden_categories_2">"Rodyti paslėptas kategorijas?"</string>
     <string name="iptv_settings_every_on_demand_category_you_hid_comes_back">"Kiekviena jūsų paslėpta On Demand kategorija grąžinama."</string>
     <string name="iptv_settings_show">"Rodyti"</string>
-    <string name="iptv_settings_guide_layout">"Gido išdėstymas"</string>
-    <string name="iptv_settings_what_the_guide_shows_and_how_much_fits">"Ką rodo gidas ir kiek telpa"</string>
     <string name="iptv_settings_top_of_the_guide">"Gido viršus"</string>
     <string name="iptv_settings_show_info_panel">"Rodyti informacijos skydelį"</string>
     <string name="iptv_settings_the_panel_with_the_highlighted_show_s_poster">"Skydelis su pažymėtos laidos plakatu, pavadinimu, laiku ir aprašymu"</string>
@@ -278,7 +276,6 @@
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"4K, FHD, HD arba SD šalia kanalų, kuriuos žiūrėjote"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Kadrų dažnis informacijos juostoje"</string>
     <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Žiūrint per visą ekraną, šalia vaizdo dydžio rodo, kiek sklandus kanalas (25, 30, 50 arba 60 FPS). Praverčia tiesioginiam sportui."</string>
-    <string name="iptv_settings_look">"Išvaizda"</string>
     <string name="iptv_settings_guide_sports_background">"Gido ir Sporto fonas"</string>
     <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"Fonas už TV gido ir Sporto centro. Atitinka jūsų spalvų temą arba pasirinkite vieną iš programos piktogramos spalvų."</string>
     <string name="iptv_settings_highlight_style">"Pažymėjimo stilius"</string>
@@ -321,8 +318,6 @@
     <string name="iptv_settings_shortcuts_under_the_play_bar_press_ok_while">"Nuorodos po atkūrimo juosta: žiūrint paspauskite OK, tada Žemyn. Pasirinkite jo sąrašus: Neseniai žiūrėti (suaugusiųjų kanalai niekada neįtraukiami), Mėgstami ir bet kuri jūsų grupė. Taip pat atkūrimo juostoje: krumpliaratis › Atkūrimo juostos išdėstymas."</string>
     <string name="iptv_settings_1_list">"1 sąrašas"</string>
     <string name="iptv_settings_1_s_lists">"%1$s sąrašai"</string>
-    <string name="iptv_settings_play_bar_background">"Atkūrimo juostos fonas"</string>
-    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"Kiek tamsi atkūrimo juosta. Standartinis arba Tamsus tekstą padaro lengviau įskaitomą ant šviesių, margų vaizdų."</string>
     <string name="iptv_settings_info_bar_stays_for">"Informacijos juosta rodoma"</string>
     <string name="iptv_settings_how_long_the_show_info_stays_on_screen">"Kiek laiko laidos informacija lieka ekrane pakeitus kanalą arba paspaudus OK"</string>
     <string name="iptv_settings_1_s_seconds">"%1$s sekundžių"</string>
@@ -382,7 +377,6 @@
     <string name="iptv_settings_posters_and_show_info_cleared">"Plakatai ir laidų informacija išvalyti"</string>
     <string name="iptv_settings_home_screen_nuvio">"Pradžios ekranas ir Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Live TV eilutė Nuvio pradžios puslapyje ir meniu"</string>
-    <string name="iptv_settings_rows_on_your_tv_s_home_screen">"Eilutės jūsų TV pradžios ekrane"</string>
     <string name="iptv_settings_card_shape">"Kortelės forma"</string>
     <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Derinkite su savo paleidyklės eilute: Plati – Google TV ir daugumai paleidyklų, Aukšta – plakatų eilutėms, Kvadratinė – kvadratinėms eilutėms. Kiekviena kortelė rodo kanalą, kas rodoma ir iki kada."</string>
     <string name="iptv_settings_tall">"Aukšta"</string>
@@ -770,8 +764,6 @@
     <string name="iptv_side_menu_pages">"Puslapiai"</string>
     <string name="iptv_side_menu_how_the_menu_looks">"Kaip atrodo meniu"</string>
     <string name="iptv_side_menu_line_above_live_tv">"Linija virš Live TV"</string>
-    <string name="iptv_side_menu_shrink_the_menu_to_fit">"Sumažinti meniu, kad tilptų"</string>
-    <string name="iptv_side_menu_when_there_are_more_pages_than_fit_on">"Kai puslapių daugiau, nei telpa ekrane, meniu šiek tiek sumažėja."</string>
     <string name="iptv_side_menu_put_back_the_usual_order">"Atkurti tvarką"</string>
     <string name="iptv_side_menu_discover">Atrasti</string>
     <string name="iptv_side_menu_on_home">"Pradžioje"</string>
@@ -921,8 +913,6 @@
     <string name="iptv_settings_open_the_app_on_subtitle">"Programa atsidaro tiesiai šiame puslapyje; Atgal atidaro meniu kaip įprasta. Įsigalioja kitą kartą paleidus programą."</string>
     <string name="iptv_settings_pages">"Puslapiai"</string>
     <string name="iptv_settings_pages_subtitle">"OK įjungia arba išjungia puslapį. Rodyklės perkelia jį aukštyn arba žemyn meniu. Nustatymai visada lieka apačioje."</string>
-    <string name="iptv_settings_line_above_live_tv">"Linija virš Live TV"</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"Plona linija tarp Nuvio puslapių ir Live TV puslapių."</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">"Sumažinti meniu, kad tilptų"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">"Kai puslapių daugiau, nei telpa ekrane, meniu šiek tiek sumažėja, kad viskas tilptų be slinkimo. Išjungta: meniu slenka."</string>
     <string name="iptv_settings_put_back_the_usual_order">"Grąžinti įprastą tvarką"</string>

@@ -189,7 +189,6 @@
     <string name="quick_settings_audio_output">"Audio-uitvoer"</string>
     <string name="quick_settings_accessibility">"Toegankelijkheid"</string>
     <string name="quick_settings_google_home">"Google Home"</string>
-    <string name="launcher_settings_section_clock_weather">"Snelle instellingen"</string>
     <string name="launcher_settings_clock_format_desc">"Op Home, in Snelle instellingen en op de screensaver. Automatisch volgt de instelling Datum en tijd van de tv."</string>
     <string name="launcher_settings_clock_12">"12 uur"</string>
     <string name="launcher_settings_clock_24">"24 uur"</string>
@@ -369,7 +368,6 @@
     <string name="layout_hero_landing">"Volledige uitgelichte carrousel"</string>
     <string name="layout_hero_landing_sub">"Home opent met een schermvullende carrousel, met je rijen net zichtbaar eronder. Omhoog vanuit je rijen gaat ernaar terug."</string>
     <string name="launcher_settings_section_apps_desc">"De Apps-rij op Home en de Apps-pagina: tegelstijl, grootte, achtergrond en pictogrampakket."</string>
-    <string name="launcher_settings_section_clock_weather_desc">"Wat er bovenaan Home staat en in welke volgorde, en de klok en het weer daar en in de sfeermodus."</string>
     <string name="launcher_settings_section_now_playing_desc">"Wat Home toont terwijl er iets speelt."</string>
     <plurals name="apps_hidden_note">
         <item quantity="one">"%1$d app is hier verborgen. Je vindt hem onder het tandwiel bij Home → Apps."</item>
@@ -422,15 +420,11 @@
     <string name="performance_mode_on">Aan</string>
     <string name="performance_mode_off">Uit</string>
     <string name="appearance_launcher_theme">Launcherthema</string>
-    <string name="appearance_launcher_theme_subtitle">Hoe menu\'s, knoppen en panelen er overal uitzien, behalve in Instellingen</string>
     <string name="appearance_settings_theme">Instellingenthema</string>
     <string name="appearance_settings_theme_subtitle">Hoe de instellingenschermen en hun menu\'s eruitzien</string>
     <string name="theme_classic">Classic</string>
-    <string name="theme_classic_desc">Dichte donkere panelen met een gekleurde focusrand</string>
     <string name="theme_glass">Glass</string>
-    <string name="theme_glass_desc">Matte, doorzichtige panelen met zachte accenten</string>
     <string name="theme_material">Material</string>
-    <string name="theme_material_desc">Dichte vlakken in tinten en krachtige vormen in je accentkleur</string>
     <string name="cameras_title">Camera\'s</string>
     <string name="cameras_empty">Bekijk hier de camera\'s van je huis, op volledig scherm of in een klein venster over wat je kijkt.</string>
     <string name="cameras_hold_hint">Houd OK op een camera ingedrukt voor meer.</string>
@@ -534,8 +528,6 @@
     <string name="ambient_mode_album_subtitle">Welke map met foto\'s wordt getoond, op dit apparaat of een USB-station.</string>
     <string name="ambient_mode_album_all">Alle foto\'s</string>
     <string name="ambient_mode_album_missing">Niet gevonden</string>
-    <string name="side_menu_line_above_nutube">Lijn boven nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">"De dunne lijn boven nuTube in het zijmenu."</string>
     <string name="side_menu_logo">Logo</string>
     <string name="side_menu_logo_desc">"Het logo van Nuvio Launcher boven aan het zijmenu, in de kleur die voor het app-pictogram is gekozen."</string>
     <string name="launcher_settings_interface_size">Interfacegrootte</string>

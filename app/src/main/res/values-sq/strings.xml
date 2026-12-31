@@ -103,7 +103,7 @@
     <string name="error_state_possible_fix">Zgjidhje e mundshme: %1$s</string>
     <string name="error_state_fix_retry_soon">provoni përsëri pas pak.</string>
     <string name="error_state_issue_no_metadata_any_addon">Ky id nuk mundi të ngarkojë detajet sepse asnjë nga shtesat e instaluara nuk ktheu metadata.</string>
-    <string name="error_state_fix_no_metadata_any_addon">provoni një shtesë tjetër, çaktivizoni \"Prefer external meta addon\" te cilësimet e paraqitjes, ose konfirmoni që një shtesë e instaluar e mbështet këtë id.</string>
+    <string name="error_state_fix_no_metadata_any_addon">provoni një shtesë tjetër, çaktivizoni \"Prefer external meta addon\" te cilësimet «Përmbajtja e faqes kryesore», ose konfirmoni që një shtesë e instaluar e mbështet këtë id.</string>
     <string name="error_state_prefix_no_supported_metadata">"Asnjë shtesë e instaluar nuk mbështet metadata për "</string>
     <string name="error_state_prefix_no_addon_for_id">Asnjë shtesë e instaluar nuk mundi të japë metadata për id=</string>
     <string name="error_state_fix_no_supported_metadata">instaloni ose përditësoni një shtesë që e mbështet këtë lloj përmbajtjeje, pastaj provoni përsëri.</string>
@@ -299,8 +299,8 @@
     <string name="appearance_font">Shkronjat e aplikacionit</string>
     <string name="appearance_font_subtitle">Zgjidh fontin e preferuar</string>
     <string name="appearance_font_dialog_title">Zgjidh fontin</string>
-    <string name="appearance_title">Pamja</string>
-    <string name="appearance_subtitle">Zgjidh temën e ngjyrave, fontin dhe gjuhën</string>
+    <string name="appearance_title">Temat dhe pamja</string>
+    <string name="appearance_subtitle">Tema juaj dhe pamja e çdo pjese të aplikacionit</string>
     <string name="appearance_color_theme">Tema e ngjyrave</string>
     <string name="appearance_color_theme_subtitle">Zgjidh ngjyrën e theksit që përdoret në të gjithë aplikacionin</string>
     <string name="theme_color_gold">Ari</string>
@@ -315,9 +315,7 @@
     <string name="theme_color_amber">Qelibar</string>
     <string name="theme_color_rose">Rozë</string>
     <string name="theme_color_white">E bardhë</string>
-    <string name="appearance_amoled_mode">Modaliteti AMOLED</string>
     <string name="appearance_amoled_mode_subtitle">Përdor të zezë të pastër për sfondet e aplikacionit</string>
-    <string name="appearance_amoled_surfaces_mode">Sipërfaqe të zeza të pastra</string>
     <string name="appearance_amoled_surfaces_mode_subtitle">Bëji gjithashtu kartat, panelet dhe kontejnerët të zinj të pastër</string>
     <string name="appearance_settings_style">Stili i cilësimeve</string>
     <string name="appearance_settings_style_subtitle">Zgjidh si paraqiten ekranet e cilësimeve</string>
@@ -327,8 +325,6 @@
     <string name="settings_style_zen_desc">Paraqitje e thjeshtë dhe e sheshtë</string>
     <string name="settings_style_horizon">Shiriti i sipërm</string>
     <string name="settings_style_horizon_desc">Skedat e navigimit në krye</string>
-    <string name="appearance_font_and_language">Fonti dhe gjuha</string>
-    <string name="appearance_font_and_language_subtitle">Zgjidh llojin e shkronjave dhe lokalizimin që përdoret në të gjithë aplikacionin</string>
     <string name="cd_selected">Zgjedhur</string>
     <string name="about_title">Rreth aplikacionit</string>
     <string name="about_subtitle">Informacione për aplikacionin, përditësime dhe lidhje ligjore</string>
@@ -770,8 +766,6 @@
     <string name="autoplay_regex_matches">Përputhet me emrin/titullin/përshkrimin/shtesën/URL-në e transmetimit. Shembull: 4K|2160p|Remux</string>
     <string name="autoplay_regex_presets">Paracaktimet</string>
     <string name="autoplay_invalid_regex">Model regex i pavlefshëm</string>
-    <string name="layout_title">Cilësimet e paraqitjes</string>
-    <string name="layout_subtitle">Rregullo paraqitjen e faqes kryesore, dukshmërinë e përmbajtjes dhe sjelljen e posterëve</string>
     <string name="layout_classic">Pamja klasike</string>
     <string name="layout_grid">Pamja me rrjetë</string>
     <string name="layout_modern">Pamja moderne</string>
@@ -779,17 +773,13 @@
     <string name="layout_grid_desc">Shfleto gjithçka në një rrjetë vertikale me një seksion hero</string>
     <string name="layout_modern_desc">Hero i fiksuar me një rresht aktiv për shfletim më të shpejtë</string>
     <string name="layout_section_home">Paraqitja e faqes kryesore</string>
-    <string name="layout_section_home_desc">Zgjidh strukturën dhe burimin e hero-s.</string>
     <string name="layout_landscape_posters">Postera horizontalë</string>
     <string name="layout_landscape_posters_sub">Kalo midis kartave vertikale dhe horizontale për pamjen Moderne.</string>
     <string name="layout_hero_catalogs">Katalogët e hero-s</string>
     <string name="layout_hero_catalogs_sub">Zgjidh një ose më shumë katalogë për përmbajtjen e hero-s.</string>
     <string name="layout_section_content">Përmbajtja e faqes kryesore</string>
     <string name="layout_section_content_desc">Kontrollo çfarë shfaqet në faqen kryesore dhe kërkim.</string>
-    <string name="layout_collapse_sidebar">Palos shiritin anësor</string>
-    <string name="layout_collapse_sidebar_sub">Fshih shiritin anësor si parazgjedhje; shfaqe kur merr fokusin.</string>
     <string name="layout_modern_sidebar">Shiriti anësor modern</string>
-    <string name="layout_modern_sidebar_sub">Aktivizo navigimin me shirit anësor lundrues.</string>
     <string name="layout_modern_sidebar_blur">Turbullimi i shiritit anësor modern</string>
     <string name="layout_fullscreen_hero_backdrop">Sfond hero në ekran të plotë</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Zgjero sfondin e hero-s për të mbushur gjithë ekranin.</string>
@@ -826,7 +816,6 @@
     <string name="layout_ratings_hide">Fshih</string>
     <string name="layout_ratings_hide_unwatched">Fshih të pashikuarat</string>
     <string name="layout_section_streams">Transmetimet</string>
-    <string name="layout_section_streams_desc">Cilësimet e shfaqjes për rezultatet e transmetimit dhe panelet e burimeve të luajtësit.</string>
     <string name="layout_section_continue_watching">Vazhdo shikimin</string>
     <string name="layout_section_continue_watching_desc">Cilësimet për seksionin Vazhdo shikimin.</string>
     <string name="layout_cw_enabled">Shfaq Vazhdo shikimin</string>
@@ -872,8 +861,6 @@
     <string name="layout_trailer_muted">Luaj trailerin pa zë</string>
     <string name="layout_trailer_muted_sub_preview">Çaktivizo zërin e trailerit gjatë pamjes paraprake automatike.</string>
     <string name="layout_trailer_muted_sub_expanded">Çaktivizo zërin e trailerit në kartat e zgjeruara.</string>
-    <string name="layout_section_card_style">Karta e posterit</string>
-    <string name="layout_section_card_style_desc">Rregullo gjerësinë e kartës dhe rrezen e qosheve.</string>
     <string name="settings_card_depth_title">Efekti i thellësisë së kartës</string>
     <string name="settings_card_depth_description">Shton një skaj të sipërm të ndriçuar dhe një shkëlqim të butë në kartat me imazh për një ndjesi të lehtë thellësie.</string>
     <string name="settings_card_depth_enabled">Aktivizo efektin e thellësisë</string>
@@ -2604,10 +2591,7 @@
     <string name="custom_theme_preview_ring">"Elementi në fokus"</string>
     <string name="appearance_startup_splash">"Ekrani i nisjes"</string>
     <string name="appearance_startup_splash_subtitle">"Shfaq logon dhe treguesin e ngarkimit pas zgjedhjes së profilit"</string>
-    <string name="appearance_launcher_artwork">"Figura e nisësit"</string>
-    <string name="appearance_launcher_artwork_subtitle">"Zgjidh si shfaqet Nuvio në ekranin kryesor të televizorit"</string>
     <string name="ambient_mode_title">"Mënyra Ambient"</string>
-    <string name="ambient_mode_subtitle">Shfaq pamje filmash dhe serialesh ose fotot e tua kur televizori është joaktiv</string>
     <string name="ambient_mode_enabled_subtitle">"Mbush ekranin me sfonde pas njëfarë kohe pa prekur telekomandën"</string>
     <string name="ambient_mode_timeout">"Nis pas"</string>
     <string name="ambient_mode_timeout_subtitle">"Sa të pritet para se të nisë mënyra Ambient"</string>
@@ -2737,7 +2721,6 @@
     <string name="playback_mpv_decoding_label">"Dekodimi MPV"</string>
     <string name="playback_network_label">"Rrjeti"</string>
     <string name="sub_languages_label">"Gjuhët"</string>
-    <string name="sub_style_label">"Stili"</string>
     <string name="autoplay_selected_count">"%1$d të zgjedhura"</string>
     <string name="auto_skip_movie_credits">"Titrat përmbyllëse"</string>
     <string name="auto_skip_movie_credits_sub">"Kapërce automatikisht titrat përmbyllëse të filmit, duke ruajtur skenat pas tyre."</string>
@@ -2822,12 +2805,8 @@
     <string name="autoplay_post_play_recommendations_sub">"Shfaq rekomandime afër fundit të filmave dhe serialeve."</string>
     <string name="autoplay_post_play_movie_threshold">"Koha e rekomandimeve për filma"</string>
     <string name="autoplay_post_play_movie_threshold_sub">"Zgjidh kur shfaqen rekomandimet për filma. Episodet ndjekin cilësimin e pragut të episodit tjetër."</string>
-    <string name="layout_section_card_depth_desc">"Dritë anash dhe shkëlqim në kartat me figura."</string>
-    <string name="layout_section_custom_poster_desc">"Përdor figura nga një shërbim i jashtëm posterash."</string>
     <string name="layout_hide_calendar">"Fshih kalendarin"</string>
     <string name="layout_hide_calendar_sub">"Heq kalendarin nga shiriti anësor."</string>
-    <string name="layout_hide_floating_pill">"Fshih treguesin pluskues"</string>
-    <string name="layout_hide_floating_pill_sub">"Fsheh treguesin pluskues të navigimit në ekranin kryesor."</string>
     <string name="layout_modern_poster_labels_sub">"Shfaq titullin dhe vitin nën posterat në rreshtat e faqes kryesore."</string>
     <string name="layout_use_episode_thumbnails_calendar">"Miniaturat e episodeve në kalendar"</string>
     <string name="layout_use_episode_thumbnails_calendar_sub">"Kartat me poster nuk shfaqin miniatura episodesh, ndaj vlen vetëm për kalendarin e episodeve. Kur është joaktive, përdoret sfondi."</string>

@@ -242,8 +242,7 @@ internal fun ModernSidebarBlurPanel(
             Modifier.fillMaxWidth().padding(vertical = NuvioTheme.spacing.sm),
             contentAlignment = Alignment.Center
         ) { com.nuvio.tv.launcher.MenuLogo(alpha = sidebarLabelAlpha) }
-        // Shrinks a little to fit when the pages don't (Settings → Sidebar).
-        val fitMenu = com.nuvio.tv.livetv.ui.LocalSideMenuFit.current
+        // Shrinks a little to fit when the pages don't.
         val menuSize = remember { com.nuvio.tv.livetv.ui.SideMenuSize() }
         androidx.compose.foundation.layout.BoxWithConstraints(
             Modifier
@@ -264,7 +263,7 @@ internal fun ModernSidebarBlurPanel(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .shrinkToFit(fitMenu, room, 0.5f, menuSize)
+                        .shrinkToFit(room, 0.5f, menuSize)
                         .heightIn(min = room),
                     verticalArrangement = sideMenuArrangement(drawerItems.count { it.pinnedBottom }),
                     horizontalAlignment = Alignment.CenterHorizontally
@@ -275,7 +274,7 @@ internal fun ModernSidebarBlurPanel(
             }
         }
         Column(
-            modifier = Modifier.fillMaxWidth().padding(top = 4.dp).sizedAsPages(fitMenu, menuSize),
+            modifier = Modifier.fillMaxWidth().padding(top = 4.dp).sizedAsPages(menuSize),
             verticalArrangement = Arrangement.spacedBy(4.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {

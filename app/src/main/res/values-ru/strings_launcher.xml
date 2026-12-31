@@ -186,7 +186,6 @@
     <string name="quick_settings_audio_output">"Аудиовыход"</string>
     <string name="quick_settings_accessibility">"Спец. возможности"</string>
     <string name="quick_settings_google_home">"Google Home"</string>
-    <string name="launcher_settings_section_clock_weather">"Быстрые настройки"</string>
     <string name="launcher_settings_clock_format_desc">"На главной, в быстрых настройках и на заставке. «Автоматически» следует настройке даты и времени телевизора."</string>
     <string name="launcher_settings_clock_12">"12-часовой"</string>
     <string name="launcher_settings_clock_24">"24-часовой"</string>
@@ -366,7 +365,6 @@
     <string name="layout_hero_landing">"Карусель на весь экран"</string>
     <string name="layout_hero_landing_sub">"Главная открывается каруселью на весь экран, а снизу виднеются ваши ряды. Вверх из рядов возвращает к ней."</string>
     <string name="launcher_settings_section_apps_desc">"Ряд приложений на главной и страница приложений: вид плиток, размер, фон и набор значков."</string>
-    <string name="launcher_settings_section_clock_weather_desc">"Что и в каком порядке показывать вверху главной, а также часы и погода там и в фоновом режиме."</string>
     <string name="launcher_settings_section_now_playing_desc">"Что показывает главная, пока что-то играет."</string>
     <plurals name="apps_hidden_note">
         <item quantity="one">"%1$d приложение здесь скрыто. Найдите его под шестерёнкой: Главная → Приложения."</item>
@@ -374,6 +372,7 @@
         <item quantity="many">"%1$d приложений здесь скрыто. Найдите их под шестерёнкой: Главная → Приложения."</item>
         <item quantity="other">"%1$d приложения здесь скрыто. Найдите их под шестерёнкой: Главная → Приложения."</item>
     </plurals>
+    <string name="launcher_settings_show">"Показать"</string>
     <string name="wizard_start">"Начать"</string>
     <string name="appearance_app_tile_shape_square">"Квадратные"</string>
     <string name="launcher_settings_weather_celsius">"°C"</string>
@@ -390,7 +389,6 @@
         <item quantity="many">"%1$d часов"</item>
         <item quantity="other">"%1$d часа"</item>
     </plurals>
-    <string name="launcher_settings_show">"Показать"</string>
     <string name="button_mapper_previous">"Предыдущий"</string>
     <string name="preflight_checking">Проверка: %1$s…</string>
     <string name="preflight_is_on">%1$s: включено</string>
@@ -428,15 +426,11 @@
     <string name="performance_mode_on">Вкл.</string>
     <string name="performance_mode_off">Выкл.</string>
     <string name="appearance_launcher_theme">Тема лаунчера</string>
-    <string name="appearance_launcher_theme_subtitle">Вид меню, кнопок и панелей везде, кроме настроек</string>
     <string name="appearance_settings_theme">Тема настроек</string>
     <string name="appearance_settings_theme_subtitle">Вид экранов настроек и их меню</string>
     <string name="theme_classic">Classic</string>
-    <string name="theme_classic_desc">Сплошные тёмные панели с цветной рамкой фокуса</string>
     <string name="theme_glass">Glass</string>
-    <string name="theme_glass_desc">Матовые полупрозрачные панели с мягкими бликами</string>
     <string name="theme_material">Material</string>
-    <string name="theme_material_desc">Сплошные тональные поверхности и выразительные формы в вашем акцентном цвете</string>
     <string name="cameras_title">Камеры</string>
     <string name="cameras_empty">Смотрите камеры дома здесь: на весь экран или в маленьком окне поверх того, что вы смотрите.</string>
     <string name="cameras_hold_hint">Удерживайте OK на камере для других действий.</string>
@@ -540,8 +534,6 @@
     <string name="ambient_mode_album_subtitle">Из какой папки показывать фото: на этом устройстве или на USB-диске.</string>
     <string name="ambient_mode_album_all">Все фото</string>
     <string name="ambient_mode_album_missing">Не найдено</string>
-    <string name="side_menu_line_above_nutube">Линия над nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">"Тонкая линия над nuTube в боковом меню."</string>
     <string name="side_menu_logo">Логотип</string>
     <string name="side_menu_logo_desc">"Логотип Nuvio Launcher вверху бокового меню в цвете, выбранном для значка приложения."</string>
     <string name="launcher_settings_interface_size">Размер интерфейса</string>

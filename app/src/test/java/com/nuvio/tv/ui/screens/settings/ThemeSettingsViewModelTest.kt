@@ -6,6 +6,7 @@ import com.nuvio.tv.data.repository.MemberAccessRepository
 import com.nuvio.tv.domain.model.AppFont
 import com.nuvio.tv.domain.model.AppSkin
 import com.nuvio.tv.domain.model.AppTheme
+import com.nuvio.tv.domain.model.BlackBackground
 import com.nuvio.tv.domain.model.CustomThemeColors
 import com.nuvio.tv.domain.model.MemberAccess
 import com.nuvio.tv.domain.model.MemberTier
@@ -39,8 +40,8 @@ class ThemeSettingsViewModelTest {
     private val store = mockk<ThemeDataStore> {
         every { themeSelection } returns selection
         every { selectedFont } returns flowOf(AppFont.INTER)
-        every { amoledMode } returns flowOf(false)
-        every { amoledSurfacesMode } returns flowOf(false)
+        every { blackBackground } returns flowOf(BlackBackground.OFF)
+        every { settingsFollows } returns flowOf(true)
         every { skins } returns flowOf(AppSkin.CLASSIC to AppSkin.CLASSIC)
         every { myThemes } returns flowOf(emptyList())
         every { settingsUiStyle } returns flowOf(SettingsUiStyle.CLASSIC)

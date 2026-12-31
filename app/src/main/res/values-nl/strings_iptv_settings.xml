@@ -186,8 +186,6 @@
     <string name="iptv_settings_show_hidden_categories_2">"Verborgen categorieën tonen?"</string>
     <string name="iptv_settings_every_on_demand_category_you_hid_comes_back">"Elke On Demand-categorie die je hebt verborgen, komt terug."</string>
     <string name="iptv_settings_show">"Tonen"</string>
-    <string name="iptv_settings_guide_layout">"Indeling van de gids"</string>
-    <string name="iptv_settings_what_the_guide_shows_and_how_much_fits">"Wat de gids toont en hoeveel erin past"</string>
     <string name="iptv_settings_top_of_the_guide">"Bovenkant van de gids"</string>
     <string name="iptv_settings_show_info_panel">"Infopaneel tonen"</string>
     <string name="iptv_settings_the_panel_with_the_highlighted_show_s_poster">"Het paneel met de poster, titel, tijd en beschrijving van het gemarkeerde programma"</string>
@@ -250,7 +248,6 @@
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"4K, FHD, HD of SD naast zenders die je hebt bekeken"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Beeldfrequentie in de infobalk"</string>
     <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Toont hoe vloeiend de zender is (25, 30, 50 of 60 FPS) naast de beeldgrootte bij volledig scherm. Handig bij live sport."</string>
-    <string name="iptv_settings_look">"Uiterlijk"</string>
     <string name="iptv_settings_guide_sports_background">"Achtergrond van gids en sport"</string>
     <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"De achtergrond achter de tv-gids en het Sport-gedeelte. Volgt je kleurthema, of kies een van de kleuren van het app-pictogram."</string>
     <string name="iptv_settings_highlight_style">"Markeringsstijl"</string>
@@ -296,8 +293,6 @@
     <string name="iptv_settings_shortcuts_under_the_play_bar_press_ok_while">"Snelkoppelingen onder de afspeelbalk: druk tijdens het kijken op OK en dan op Omlaag. Kies de lijsten: Onlangs bekeken (zenders voor volwassenen staan er nooit in), Favorieten en elk van je groepen. Ook in de afspeelbalk: tandwiel › Indeling van de afspeelbalk."</string>
     <string name="iptv_settings_1_list">"1 lijst"</string>
     <string name="iptv_settings_1_s_lists">"%1$s lijsten"</string>
-    <string name="iptv_settings_play_bar_background">"Achtergrond van de afspeelbalk"</string>
-    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"Hoe donker de afspeelbalk is. Standaard of Donkerst maakt de tekst beter leesbaar over lichte, drukke beelden."</string>
     <string name="iptv_settings_info_bar_stays_for">"Infobalk blijft staan"</string>
     <string name="iptv_settings_how_long_the_show_info_stays_on_screen">"Hoe lang de programma-info in beeld blijft na een zenderwissel of OK"</string>
     <string name="iptv_settings_1_s_seconds">"%1$s seconden"</string>
@@ -357,7 +352,6 @@
     <string name="iptv_settings_posters_and_show_info_cleared">"Posters en programma-info gewist"</string>
     <string name="iptv_settings_home_screen_nuvio">"Startscherm en Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"De live-tv-rij op de startpagina van Nuvio, en het menu"</string>
-    <string name="iptv_settings_rows_on_your_tv_s_home_screen">"Rijen op het startscherm van je tv"</string>
     <string name="iptv_settings_card_shape">"Kaartvorm"</string>
     <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Pas aan op de rij van je launcher: Breed voor Google TV en de meeste launchers, Hoog voor posterrijen, Vierkant voor vierkante rijen. Elke kaart toont de zender, wat er op is en tot wanneer."</string>
     <string name="iptv_settings_tall">"Hoog"</string>
@@ -771,8 +765,6 @@
     <string name="iptv_side_menu_pages">"Pagina\'s"</string>
     <string name="iptv_side_menu_how_the_menu_looks">"Hoe het menu eruitziet"</string>
     <string name="iptv_side_menu_line_above_live_tv">"Lijn boven Live TV"</string>
-    <string name="iptv_side_menu_shrink_the_menu_to_fit">"Menu laten krimpen om te passen"</string>
-    <string name="iptv_side_menu_when_there_are_more_pages_than_fit_on">"Als er meer pagina\'s zijn dan op het scherm passen, wordt het menu iets kleiner."</string>
     <string name="iptv_side_menu_put_back_the_usual_order">"Volgorde resetten"</string>
     <string name="iptv_side_menu_discover">Ontdekken</string>
     <string name="iptv_side_menu_on_home">"Op Home"</string>
@@ -922,8 +914,6 @@
     <string name="iptv_settings_open_the_app_on_subtitle">"De app opent direct op deze pagina; Terug opent het menu zoals gewoonlijk. Wordt van kracht als de app de volgende keer start."</string>
     <string name="iptv_settings_pages">"Pagina\'s"</string>
     <string name="iptv_settings_pages_subtitle">"OK zet een pagina aan of uit. De pijltjes verplaatsen hem omhoog of omlaag in het menu. Instellingen blijft altijd onderaan."</string>
-    <string name="iptv_settings_line_above_live_tv">"Lijn boven Live TV"</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"De dunne lijn tussen de pagina\'s van Nuvio en de Live TV-pagina\'s."</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">"Menu laten krimpen om te passen"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">"Als er meer pagina\'s zijn dan op het scherm passen, wordt het menu iets kleiner zodat alles zonder scrollen te zien is. Uit: het menu scrolt."</string>
     <string name="iptv_settings_put_back_the_usual_order">"Zet de gebruikelijke volgorde terug"</string>

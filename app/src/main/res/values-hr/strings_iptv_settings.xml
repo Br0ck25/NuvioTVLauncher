@@ -214,8 +214,6 @@
     <string name="iptv_settings_show_hidden_categories_2">"Prikazati skrivene kategorije?"</string>
     <string name="iptv_settings_every_on_demand_category_you_hid_comes_back">"Svaka On Demand kategorija koju si sakrio vraća se."</string>
     <string name="iptv_settings_show">"Prikaži"</string>
-    <string name="iptv_settings_guide_layout">"Izgled vodiča"</string>
-    <string name="iptv_settings_what_the_guide_shows_and_how_much_fits">"Što vodič prikazuje i koliko toga stane"</string>
     <string name="iptv_settings_top_of_the_guide">"Vrh vodiča"</string>
     <string name="iptv_settings_show_info_panel">"Prikaži info ploču"</string>
     <string name="iptv_settings_the_panel_with_the_highlighted_show_s_poster">"Ploča s posterom, naslovom, vremenom i opisom istaknute emisije"</string>
@@ -278,7 +276,6 @@
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"4K, FHD, HD ili SD pokraj kanala koje si gledao"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Broj sličica na info traci"</string>
     <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Prikazuje koliko je kanal gladak (25, 30, 50 ili 60 FPS) pokraj veličine slike tijekom gledanja preko cijelog zaslona. Korisno za sport uživo."</string>
-    <string name="iptv_settings_look">"Izgled"</string>
     <string name="iptv_settings_guide_sports_background">"Pozadina vodiča i Sporta"</string>
     <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"Pozadina iza TV vodiča i Sport hub-a. Prati tvoju temu boja ili odaberi jednu od boja ikone aplikacije."</string>
     <string name="iptv_settings_highlight_style">"Stil isticanja"</string>
@@ -321,8 +318,6 @@
     <string name="iptv_settings_shortcuts_under_the_play_bar_press_ok_while">"Prečaci ispod trake za reprodukciju: pritisni OK tijekom gledanja, zatim Dolje. Odaberi popise: Nedavno gledano (kanali za odrasle nikad se ne navode), Omiljeno i bilo koja tvoja grupa. Također na traci za reprodukciju: zupčanik › Izgled trake za reprodukciju."</string>
     <string name="iptv_settings_1_list">"1 popis"</string>
     <string name="iptv_settings_1_s_lists">"%1$s popisa"</string>
-    <string name="iptv_settings_play_bar_background">"Pozadina trake za reprodukciju"</string>
-    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"Koliko je traka za reprodukciju tamna. Standardno ili Tamno čini tekst lakšim za čitanje preko svijetlih, živih slika."</string>
     <string name="iptv_settings_info_bar_stays_for">"Info traka ostaje"</string>
     <string name="iptv_settings_how_long_the_show_info_stays_on_screen">"Koliko dugo informacije o emisiji ostaju na zaslonu nakon mijenjanja kanala ili pritiska OK"</string>
     <string name="iptv_settings_1_s_seconds">"%1$s sekundi"</string>
@@ -382,7 +377,6 @@
     <string name="iptv_settings_posters_and_show_info_cleared">"Posteri i informacije o emisijama izbrisani"</string>
     <string name="iptv_settings_home_screen_nuvio">"Početni zaslon i Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Redak Live TV unutar početne stranice Nuvio i izbornik"</string>
-    <string name="iptv_settings_rows_on_your_tv_s_home_screen">"Redci na početnom zaslonu tvog TV-a"</string>
     <string name="iptv_settings_card_shape">"Oblik kartice"</string>
     <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Uskladi s retkom pokretača: Široko za Google TV i većinu pokretača, Visoko za retke postera, Kvadratno za kvadratne retke. Svaka kartica prikazuje kanal, što je na programu i do kada."</string>
     <string name="iptv_settings_tall">"Visoko"</string>
@@ -769,8 +763,6 @@
     <string name="iptv_side_menu_pages">"Stranice"</string>
     <string name="iptv_side_menu_how_the_menu_looks">"Kako izbornik izgleda"</string>
     <string name="iptv_side_menu_line_above_live_tv">"Crta iznad Live TV-a"</string>
-    <string name="iptv_side_menu_shrink_the_menu_to_fit">"Smanji izbornik da stane"</string>
-    <string name="iptv_side_menu_when_there_are_more_pages_than_fit_on">"Kad ima više stranica nego što stane na zaslon, izbornik postaje malo manji."</string>
     <string name="iptv_side_menu_put_back_the_usual_order">"Vrati zadani redoslijed"</string>
     <string name="iptv_side_menu_discover">Otkrij</string>
     <string name="iptv_side_menu_on_home">"Na Početnoj"</string>
@@ -920,8 +912,6 @@
     <string name="iptv_settings_open_the_app_on_subtitle">"Aplikacija se otvara izravno na ovoj stranici; Natrag otvara izbornik kao inače. Stupa na snagu sljedeći put kad se aplikacija pokrene."</string>
     <string name="iptv_settings_pages">"Stranice"</string>
     <string name="iptv_settings_pages_subtitle">"OK uključuje ili isključuje stranicu. Strelice je pomiču gore ili dolje u izborniku. Postavke uvijek ostaju na dnu."</string>
-    <string name="iptv_settings_line_above_live_tv">"Crta iznad Live TV-a"</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"Tanka crta između Nuvijevih stranica i stranica Live TV-a."</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">"Smanji izbornik da stane"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">"Kad ima više stranica nego što stane na zaslon, izbornik postaje malo manji da se sve prikaže bez pomicanja. Isključeno: izbornik se pomiče."</string>
     <string name="iptv_settings_put_back_the_usual_order">"Vrati uobičajeni redoslijed"</string>

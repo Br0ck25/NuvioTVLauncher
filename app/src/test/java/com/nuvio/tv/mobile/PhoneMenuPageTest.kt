@@ -126,13 +126,13 @@ class PhoneMenuPageTest {
     }
 
     private fun show() {
-        compose.setContent { NuvioTheme { Box(Modifier.fillMaxSize()) { SideMenuSettingsContent(essentialMode = true) } } }
+        compose.setContent { NuvioTheme { Box(Modifier.fillMaxSize()) { SideMenuSettingsContent() } } }
         compose.waitForIdle()
     }
 
     @Test
     fun `an upright phone gets the choice to follow the launcher`() {
-        drawn { SideMenuSettingsContent(essentialMode = true) }
+        drawn { SideMenuSettingsContent() }
         compose.onNodeWithText(text(R.string.phone_menu_bar)).assertExists()
         compose.onNodeWithText(text(R.string.iptv_side_menu_menu_features)).assertDoesNotExist()
         val startup = compose.onNodeWithText(text(R.string.side_menu_startup_sync)).getUnclippedBoundsInRoot().top
@@ -153,7 +153,7 @@ class PhoneMenuPageTest {
     @Test
     @Config(qualifiers = "de-w360dp-h640dp-port-xhdpi")
     fun `it fits a small phone in German`() {
-        drawn { SideMenuSettingsContent(essentialMode = true) }
+        drawn { SideMenuSettingsContent() }
         compose.picture("menu page small")
         compose.assertTapsFit()
     }
@@ -165,7 +165,7 @@ class PhoneMenuPageTest {
         compose.onNodeWithText(text(R.string.iptv_side_menu_menu_features)).assertExists() // The sidebar is there
         var part = 0
         compose.assertTapsFit {
-            if (++part > 2) return@assertTapsFit false // What the app starts on, the pages, the look
+            if (++part > 1) return@assertTapsFit false // What the app starts on, then the pages
             compose.onNode(hasScrollToIndexAction()).performScrollToIndex(part)
             compose.waitForIdle()
             true
@@ -174,12 +174,12 @@ class PhoneMenuPageTest {
 
     @Test
     @Config(qualifiers = "w960dp-h540dp-land-television-xhdpi")
-    fun `on a TV nothing in the three groups is cut off`() {
+    fun `on a TV nothing in the two groups is cut off`() {
         MobileMode.phoneDevice = false
         show()
         compose.onNodeWithText(text(R.string.iptv_side_menu_menu_features)).assertExists()
         assertEquals(0, compose.onAllNodesWithText(text(R.string.phone_same_menu)).fetchSemanticsNodes().size)
-        for (group in 0..2) {
+        for (group in 0..1) {
             compose.onNode(hasScrollToIndexAction()).performScrollToIndex(group)
             compose.assertNothingCutOff {
                 compose.mainClock.advanceTimeBy(1_000)
@@ -203,7 +203,7 @@ class PhoneMenuPageTest {
 
     /** The Discover pop-up: its three places, and the switch between ours and base Nuvio's page. */
     private fun discoverPopUp(screen: String) {
-        drawn { SideMenuSettingsContent(essentialMode = true) }
+        drawn { SideMenuSettingsContent() }
         fun press(text: String) {
             compose.onAllNodes(hasText(text) and hasClickAction()).onLast().performSemanticsAction(SemanticsActions.OnClick)
             settle()

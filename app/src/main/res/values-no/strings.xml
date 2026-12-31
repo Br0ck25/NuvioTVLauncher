@@ -16,7 +16,7 @@
     <string name="error_state_possible_fix">Mulig løsning: %1$s</string>
     <string name="error_state_fix_retry_soon">Prøv igjen om en stund.</string>
     <string name="error_state_issue_no_metadata_any_addon">Denne IDen kunne ikke laste detaljer fordi ingen av de installerte tilleggene returnerte metadata.</string>
-    <string name="error_state_fix_no_metadata_any_addon">Prøv et annet tillegg, deaktiver \"Foretrekk eksternt metatillegg\" i Oppsettinnstillinger, eller bekreft at et installert tillegg støtter denne IDen.</string>
+    <string name="error_state_fix_no_metadata_any_addon">Prøv et annet tillegg, deaktiver \"Foretrekk eksternt metatillegg\" i Hjemmeinnholdinnstillinger, eller bekreft at et installert tillegg støtter denne IDen.</string>
     <string name="error_state_prefix_no_supported_metadata">"Ingen installerte tillegg støtter metadata for "</string>
     <string name="error_state_prefix_no_addon_for_id">Ingen installerte tillegg kunne gi metadata for id=</string>
     <string name="error_state_fix_no_supported_metadata">Installer eller oppdater et tillegg som støtter denne innholdstypen, og prøv igjen.</string>
@@ -190,8 +190,8 @@
     <string name="appearance_font_dialog_title">Velg skrift</string>
 
     <!-- ThemeSettingsScreen -->
-    <string name="appearance_title">Utseende</string>
-    <string name="appearance_subtitle">Velg fargetema, skrift og språk</string>
+    <string name="appearance_title">Temaer og utseende</string>
+    <string name="appearance_subtitle">Temaet ditt, og hvordan hver del av appen ser ut</string>
     <string name="cd_selected">Valgt</string>
 
     <!-- AboutScreen -->
@@ -378,8 +378,6 @@
     <string name="autoplay_invalid_regex">Ugyldig regex-mønster</string>
 
     <!-- LayoutSettingsScreen -->
-    <string name="layout_title">Oppsettinnstillinger</string>
-    <string name="layout_subtitle">Juster hjemmeoppsettet, innholdsvisning og posteroppførsel</string>
     <string name="layout_classic">Klassisk visning</string>
     <string name="layout_grid">Rutenettsvisning</string>
     <string name="layout_modern">Moderne visning</string>
@@ -387,17 +385,13 @@
     <string name="layout_grid_desc">Bla gjennom alt i et vertikalt rutenett med en helt-rad</string>
     <string name="layout_modern_desc">Fast helt med en enkelt aktiv rad for raskere blanding</string>
     <string name="layout_section_home">Hjemmeoppsettet</string>
-    <string name="layout_section_home_desc">Velg struktur og heltkilde.</string>
     <string name="layout_landscape_posters">Landskapsplataler</string>
     <string name="layout_landscape_posters_sub">Bytt mellom portrett og landskapskort for moderne visning.</string>
     <string name="layout_hero_catalogs">Heltkataloger</string>
     <string name="layout_hero_catalogs_sub">Velg en eller flere kataloger for heltinnhold.</string>
     <string name="layout_section_content">Hjemmeinnhold</string>
     <string name="layout_section_content_desc">Kontroller hva som vises på hjemmet og søket.</string>
-    <string name="layout_collapse_sidebar">Skjul sidestolpe</string>
-    <string name="layout_collapse_sidebar_sub">Skjul sidestolpe som standard; vis når fokusert.</string>
     <string name="layout_modern_sidebar">Moderne sidefeltet</string>
-    <string name="layout_modern_sidebar_sub">Aktiver flytende navigasjonsstripe.</string>
     <string name="layout_modern_sidebar_blur">Moderne bluring av sidefeltet</string>
     <string name="layout_fullscreen_hero_backdrop">Heltkran i fullskjerm</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Utvid heltbakgrunn til å fylle hele skjermen.</string>
@@ -438,8 +432,6 @@
     <string name="layout_trailer_muted">Spill trailer uten lyd</string>
     <string name="layout_trailer_muted_sub_preview">Dempet trailerlyd under autoavspillingsforhåndsvisning.</string>
     <string name="layout_trailer_muted_sub_expanded">Dempet trailerlyd i utvidede kort.</string>
-    <string name="layout_section_card_style">Plakatkort</string>
-    <string name="layout_section_card_style_desc">Juster kortbredde og hjørneradius.</string>
     <string name="layout_open">Åpne</string>
     <string name="layout_closed">Stengt</string>
     <string name="layout_trailer_location">Moderne traileravspilling-plassering</string>
@@ -1140,18 +1132,13 @@
     <string name="custom_theme_remote_hint">"← → Juster   ·   ↑ ↓ Flytt   ·   Hold for å justere raskere"</string>
     <string name="custom_theme_preview">"FORHÅNDSVISNING"</string>
     <string name="custom_theme_preview_ring">"Element i fokus"</string>
-    <string name="appearance_amoled_mode">"AMOLED-modus"</string>
     <string name="appearance_amoled_mode_subtitle">"Bruk helsvart bakgrunn i appen"</string>
-    <string name="appearance_amoled_surfaces_mode">"Helsvarte flater"</string>
     <string name="appearance_amoled_surfaces_mode_subtitle">"Gjør også kort, paneler og beholdere helsvarte"</string>
     <string name="appearance_startup_splash">"Oppstartsskjerm"</string>
     <string name="appearance_startup_splash_subtitle">"Vis logo og lasteindikator etter valg av profil"</string>
     <string name="appearance_settings_style">"Innstillingsstil"</string>
     <string name="appearance_settings_style_subtitle">"Velg hvordan innstillingsskjermene vises"</string>
-    <string name="appearance_launcher_artwork">"Startskjermgrafikk"</string>
-    <string name="appearance_launcher_artwork_subtitle">"Velg hvordan Nuvio vises på TV-ens startskjerm"</string>
     <string name="ambient_mode_title">"Omgivelsesmodus"</string>
-    <string name="ambient_mode_subtitle">Vis bilder fra filmer og serier eller dine egne bilder når TV-en er inaktiv</string>
     <string name="ambient_mode_enabled_subtitle">"Fyll skjermen med bakgrunnsbilder etter en stund uten bruk av fjernkontrollen"</string>
     <string name="ambient_mode_timeout">"Start etter"</string>
     <string name="ambient_mode_timeout_subtitle">"Hvor lenge det skal gå før omgivelsesmodus starter"</string>
@@ -1199,8 +1186,6 @@
     <string name="settings_style_zen_desc">"Enkelt, flatt oppsett"</string>
     <string name="settings_style_horizon">"Topplinje"</string>
     <string name="settings_style_horizon_desc">"Navigasjonsfaner øverst"</string>
-    <string name="appearance_font_and_language">"Skrift og språk"</string>
-    <string name="appearance_font_and_language_subtitle">"Velg skrifttype og språk for hele appen"</string>
     <string name="about_update_banner_title">"Banner om automatisk oppdatering"</string>
     <string name="about_update_banner_subtitle">"Vis et banner når en ny versjon er tilgjengelig"</string>
     <string name="about_update_auto_install_title">"Installer oppdateringer automatisk"</string>
@@ -1487,7 +1472,6 @@
     <string name="playback_network_label">"Nettverk"</string>
     <string name="collections_editor_tmdb_mode_network">"Nettverk"</string>
     <string name="sub_languages_label">"Språk"</string>
-    <string name="sub_style_label">"Stil"</string>
     <string name="autoplay_selected_count">"%1$d valgt"</string>
     <string name="playback_parental_guide">"Innholdsadvarsler"</string>
     <string name="playback_parental_guide_sub">"Vis foreldreveiledning når avspillingen starter."</string>
@@ -1655,12 +1639,8 @@
     <string name="autoplay_next_episode_fallback_sub">"Velg første tilgjengelige strøm automatisk hvis binge-gruppen ikke finnes. Når det er av, vises strømvelgeren i stedet."</string>
     <string name="autoplay_reuse_binge_group">"Gjenbruk binge-gruppe"</string>
     <string name="autoplay_reuse_binge_group_sub">"Husk og gjenbruk siste binge-gruppe mellom økter (Fortsett å se, Detaljer osv.)."</string>
-    <string name="layout_section_card_depth_desc">"Kantlys og glans på bildekort."</string>
-    <string name="layout_section_custom_poster_desc">"Bruk bilder fra en ekstern plakattjeneste."</string>
     <string name="layout_hide_calendar">"Skjul kalenderen"</string>
     <string name="layout_hide_calendar_sub">"Fjern Kalender fra sidefeltet."</string>
-    <string name="layout_hide_floating_pill">"Skjul flytende knapp"</string>
-    <string name="layout_hide_floating_pill_sub">"Skjul den flytende navigasjonsindikatoren på hjemskjermen."</string>
     <string name="layout_classic_focus_gradient">"Gradient for element i fokus"</string>
     <string name="layout_classic_focus_gradient_sub">"Bland bildefargene inn i høyre side av Klassisk hjemskjerm."</string>
     <string name="layout_discover_location_action">"Plassering av Utforsk"</string>
@@ -1677,7 +1657,6 @@
     <string name="layout_episode_ratings_sub">"Velg hvilke episodevurderinger som vises."</string>
     <string name="layout_ratings_hide_unwatched">"Skjul for usette"</string>
     <string name="layout_section_streams">"Strømmer"</string>
-    <string name="layout_section_streams_desc">"Visningsvalg for strømresultater og kildepanelene i spilleren."</string>
     <string name="layout_section_continue_watching_desc">"Innstillinger for Fortsett å se."</string>
     <string name="layout_cw_enabled">"Vis Fortsett å se"</string>
     <string name="layout_cw_enabled_sub">"Vis raden Fortsett å se på hjemskjermen."</string>

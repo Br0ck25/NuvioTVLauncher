@@ -36,7 +36,6 @@ import com.nuvio.tv.LocalContentFocusRequester
 import com.nuvio.tv.ModernSidebarScaffold
 import com.nuvio.tv.livetv.calendar.SideMenuPages
 import com.nuvio.tv.launcher.SidebarPageMenuRequest
-import com.nuvio.tv.livetv.ui.LocalSideMenuFit
 import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.ui.screens.search.SearchInputField
 import com.nuvio.tv.ui.screens.ambient.AmbientSlide
@@ -167,7 +166,7 @@ class TabletTouchTest {
         val nav = rememberNavController()
         val (modern, collapsed) = menuLook(modern = false, collapsed = true)
         assertTrue("the pill, whatever the settings", modern && !collapsed)
-        CompositionLocalProvider(LocalSideMenuFit provides true, LocalPhonePages provides { NavHost(nav, Screen.Home.route) { pages.forEach { composable(it.route) { content() } } } }, LocalContentFocusRequester provides remember { FocusRequester() }) {
+        CompositionLocalProvider(LocalPhonePages provides { NavHost(nav, Screen.Home.route) { pages.forEach { composable(it.route) { content() } } } }, LocalContentFocusRequester provides remember { FocusRequester() }) {
             ModernSidebarScaffold(
                 longPressBackHeld = remember { mutableStateOf(false) }, navController = nav, startDestination = Screen.Home.route,
                 currentRoute = page, rootRoutes = pages.map { it.route }.toSet(), drawerItems = pages, selectedDrawerRoute = page,

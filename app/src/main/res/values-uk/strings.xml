@@ -107,7 +107,7 @@
     <string name="error_state_possible_fix">Можливе рішення: %1$s</string>
     <string name="error_state_fix_retry_soon">спробуйте знову через хвилину.</string>
     <string name="error_state_issue_no_metadata_any_addon">Не вдалося завантажити дані для цього ID, оскільки жоден із встановлених адонів не повернув метадані.</string>
-    <string name="error_state_fix_no_metadata_any_addon">спробуйте інший адон, вимкніть «Надавати перевагу зовнішньому адону метаданих» у налаштуваннях інтерфейсу або переконайтеся, що встановлений адон підтримує цей ID.</string>
+    <string name="error_state_fix_no_metadata_any_addon">спробуйте інший адон, вимкніть «Надавати перевагу зовнішньому адону метаданих» у налаштуваннях Контент головного екранау або переконайтеся, що встановлений адон підтримує цей ID.</string>
     <string name="error_state_prefix_no_supported_metadata">"Жоден встановлений адон не підтримує метадані для "</string>
     <string name="error_state_prefix_no_addon_for_id">Жоден встановлений адон не зміг надати метадані для id=</string>
     <string name="error_state_fix_no_supported_metadata">встановіть або оновіть адон, який підтримує цей тип контенту, і повторіть спробу.</string>
@@ -311,8 +311,8 @@
     <string name="appearance_font_subtitle">Оберіть бажаний шрифт</string>
     <string name="appearance_font_dialog_title">Оберіть шрифт</string>
 
-    <string name="appearance_title">Зовнішній вигляд</string>
-    <string name="appearance_subtitle">Оберіть колірну тему, шрифт та мову</string>
+    <string name="appearance_title">Теми та вигляд</string>
+    <string name="appearance_subtitle">Ваша тема та вигляд кожної частини застосунку</string>
     <string name="appearance_color_theme">Колірна тема</string>
     <string name="appearance_color_theme_subtitle">Оберіть акцентний колір застосунку</string>
     <string name="theme_color_crimson">Малиновий</string>
@@ -322,12 +322,8 @@
     <string name="theme_color_amber">Бурштиновий</string>
     <string name="theme_color_rose">Рожевий</string>
     <string name="theme_color_white">Білий</string>
-    <string name="appearance_amoled_mode">Режим AMOLED</string>
     <string name="appearance_amoled_mode_subtitle">Використовувати чисто чорний фон у застосунку</string>
-    <string name="appearance_amoled_surfaces_mode">Чисто чорні поверхні</string>
     <string name="appearance_amoled_surfaces_mode_subtitle">Також робити картки, панелі та контейнери чисто чорними</string>
-    <string name="appearance_font_and_language">Шрифт та мова</string>
-    <string name="appearance_font_and_language_subtitle">Оберіть шрифт та локаль для всього застосунку</string>
     <string name="cd_selected">Вибрано</string>
 
     <string name="about_title">Про застосунок</string>
@@ -711,8 +707,6 @@
     <string name="autoplay_regex_presets">Пресети</string>
     <string name="autoplay_invalid_regex">Невірний Regex шаблон</string>
 
-    <string name="layout_title">Налаштування інтерфейсу</string>
-    <string name="layout_subtitle">Налаштування макету головного екрана, видимості контенту та поведінки постерів</string>
     <string name="layout_classic">Класичний вигляд</string>
     <string name="layout_grid">Вигляд сітки</string>
     <string name="layout_modern">Сучасний вигляд</string>
@@ -720,17 +714,13 @@
     <string name="layout_grid_desc">Перегляд всього у вертикальній сітці з головним блоком</string>
     <string name="layout_modern_desc">Фіксований головний блок з одним активним рядком для швидкого перегляду</string>
     <string name="layout_section_home">Макет головного екрана</string>
-    <string name="layout_section_home_desc">Оберіть структуру та джерело для головного блоку.</string>
     <string name="layout_landscape_posters">Альбомні постери</string>
     <string name="layout_landscape_posters_sub">Перемикання між портретними та альбомними картками для Сучасного вигляду.</string>
     <string name="layout_hero_catalogs">Каталоги головного блоку (Hero)</string>
     <string name="layout_hero_catalogs_sub">Оберіть один або кілька каталогів для контенту головного блоку.</string>
     <string name="layout_section_content">Контент головного екрана</string>
     <string name="layout_section_content_desc">Керування тим, що відображається на головному екрані та в пошуку.</string>
-    <string name="layout_collapse_sidebar">Згортати бічну панель</string>
-    <string name="layout_collapse_sidebar_sub">Приховувати бічну панель за замовчуванням; показувати при фокусі.</string>
     <string name="layout_modern_sidebar">Сучасна бічна панель</string>
-    <string name="layout_modern_sidebar_sub">Увімкнути плаваючу бічну панель навігації.</string>
     <string name="layout_modern_sidebar_blur">Розмиття сучасної бічної панелі</string>
     <string name="layout_fullscreen_hero_backdrop">Повноекранний фон головного блоку</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Розтягувати фон головного блоку на весь екран.</string>
@@ -759,7 +749,6 @@
     <string name="layout_section_detail">Сторінка деталей</string>
     <string name="layout_section_detail_desc">Налаштування для сторінок деталей та епізодів.</string>
     <string name="layout_section_streams">Потоки</string>
-    <string name="layout_section_streams_desc">Налаштування відображення результатів потоків та панелей джерел плеєра.</string>
     <string name="layout_section_continue_watching">Продовжити перегляд</string>
     <string name="layout_section_continue_watching_desc">Налаштування розділу «Продовжити перегляд».</string>
     <string name="layout_use_episode_thumbnails_cw">Використовувати мініатюри епізодів у «Продовжити перегляд»</string>
@@ -797,8 +786,6 @@
     <string name="layout_trailer_muted">Відтворювати трейлер без звуку</string>
     <string name="layout_trailer_muted_sub_preview">Вимкнути звук трейлера під час автовідтворення прев\'ю.</string>
     <string name="layout_trailer_muted_sub_expanded">Вимкнути звук трейлера в розгорнутих картках.</string>
-    <string name="layout_section_card_style">Картка постера</string>
-    <string name="layout_section_card_style_desc">Налаштування ширини картки та радіуса кутів.</string>
     <string name="layout_open">Відкрити</string>
     <string name="layout_closed">Закрити</string>
     <string name="layout_trailer_location">Розташування відтворення трейлера (Сучасний вигляд)</string>
@@ -2470,10 +2457,7 @@
     <string name="appearance_startup_splash_subtitle">"Показувати логотип та індикатор завантаження після вибору профілю"</string>
     <string name="appearance_settings_style">"Стиль налаштувань"</string>
     <string name="appearance_settings_style_subtitle">"Виберіть вигляд екранів налаштувань"</string>
-    <string name="appearance_launcher_artwork">"Оформлення в лаунчері"</string>
-    <string name="appearance_launcher_artwork_subtitle">"Виберіть, як Nuvio виглядає на головному екрані телевізора"</string>
     <string name="ambient_mode_title">"Фоновий режим"</string>
-    <string name="ambient_mode_subtitle">Показує зображення фільмів і серіалів або ваші фотографії, коли телевізор неактивний</string>
     <string name="ambient_mode_enabled_subtitle">"Заповнювати екран фонами, коли пультом довго не користуються"</string>
     <string name="ambient_mode_timeout">"Запуск через"</string>
     <string name="ambient_mode_timeout_subtitle">"Скільки чекати до запуску фонового режиму"</string>
@@ -2661,7 +2645,6 @@
     <string name="playback_mpv_decoding_label">"Декодування MPV"</string>
     <string name="playback_network_label">"Мережа"</string>
     <string name="sub_languages_label">"Мови"</string>
-    <string name="sub_style_label">"Стиль"</string>
     <string name="autoplay_selected_count">"Вибрано: %1$d"</string>
     <string name="auto_skip_movie_credits">"Фінальні титри"</string>
     <string name="auto_skip_movie_credits_sub">"Автоматично пропускати титри фільму, залишаючи сцени після титрів."</string>
@@ -2753,12 +2736,8 @@
     <string name="autoplay_post_play_movie_threshold_sub">"Виберіть, коли з’являються рекомендації фільмів. Серії керуються порогом наступної серії."</string>
     <string name="autoplay_next_episode_fallback">"Резерв, якщо binge-група не знайдена"</string>
     <string name="autoplay_next_episode_fallback_sub">"Автоматично вибирати перший доступний потік, якщо binge-групу не знайдено. Якщо вимкнено, показується вибір потоку."</string>
-    <string name="layout_section_card_depth_desc">"Світло по краях і відблиск на картках."</string>
-    <string name="layout_section_custom_poster_desc">"Обкладинки із зовнішнього сервісу постерів."</string>
     <string name="layout_hide_calendar">"Сховати календар"</string>
     <string name="layout_hide_calendar_sub">"Прибрати календар із бічної панелі."</string>
-    <string name="layout_hide_floating_pill">"Сховати плаваючу пігулку"</string>
-    <string name="layout_hide_floating_pill_sub">"Ховати плаваючий індикатор навігації на головному екрані."</string>
     <string name="layout_modern_poster_labels_sub">"Показувати назву й рік під постерами в рядах на Головній."</string>
     <string name="layout_overall_ratings">"Загальні оцінки"</string>
     <string name="layout_overall_ratings_sub_on">"Стандартні оцінки та TMDB показуються."</string>

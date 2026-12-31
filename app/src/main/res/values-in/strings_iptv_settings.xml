@@ -186,8 +186,6 @@
     <string name="iptv_settings_show_hidden_categories_2">"Tampilkan kategori tersembunyi?"</string>
     <string name="iptv_settings_every_on_demand_category_you_hid_comes_back">"Setiap kategori On Demand yang Anda sembunyikan kembali."</string>
     <string name="iptv_settings_show">"Tampilkan"</string>
-    <string name="iptv_settings_guide_layout">"Tata Letak Panduan"</string>
-    <string name="iptv_settings_what_the_guide_shows_and_how_much_fits">"Yang ditampilkan panduan dan seberapa banyak yang muat"</string>
     <string name="iptv_settings_top_of_the_guide">"Bagian Atas Panduan"</string>
     <string name="iptv_settings_show_info_panel">"Tampilkan Panel Info"</string>
     <string name="iptv_settings_the_panel_with_the_highlighted_show_s_poster">"Panel berisi poster, judul, waktu, dan deskripsi acara yang disorot"</string>
@@ -250,7 +248,6 @@
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"4K, FHD, HD, atau SD di samping saluran yang pernah Anda tonton"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Frame Rate di Bilah Info"</string>
     <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Menunjukkan seberapa halus saluran (25, 30, 50, atau 60 FPS) di samping ukuran gambar saat menonton layar penuh. Berguna untuk olahraga langsung."</string>
-    <string name="iptv_settings_look">"Tampilan"</string>
     <string name="iptv_settings_guide_sports_background">"Latar Panduan &amp; Olahraga"</string>
     <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"Latar belakang di balik Panduan TV dan pusat Olahraga. Mengikuti tema warna Anda, atau pilih salah satu warna ikon aplikasi."</string>
     <string name="iptv_settings_highlight_style">"Gaya Sorotan"</string>
@@ -296,8 +293,6 @@
     <string name="iptv_settings_shortcuts_under_the_play_bar_press_ok_while">"Pintasan di bawah bilah putar: tekan OK saat menonton, lalu Bawah. Pilih daftarnya: Baru Ditonton (saluran dewasa tidak pernah dicantumkan), Favorit, dan grup Anda mana pun. Juga di bilah putar: roda gigi › Tata letak bilah putar."</string>
     <string name="iptv_settings_1_list">"1 daftar"</string>
     <string name="iptv_settings_1_s_lists">"%1$s daftar"</string>
-    <string name="iptv_settings_play_bar_background">"Latar Bilah Putar"</string>
-    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"Seberapa gelap bilah putar. Standar atau Gelap membuat teks lebih mudah dibaca di atas gambar yang terang dan ramai."</string>
     <string name="iptv_settings_info_bar_stays_for">"Bilah Info Tampil Selama"</string>
     <string name="iptv_settings_how_long_the_show_info_stays_on_screen">"Berapa lama info acara tetap di layar setelah berganti saluran atau menekan OK"</string>
     <string name="iptv_settings_1_s_seconds">"%1$s detik"</string>
@@ -357,7 +352,6 @@
     <string name="iptv_settings_posters_and_show_info_cleared">"Poster dan info acara dihapus"</string>
     <string name="iptv_settings_home_screen_nuvio">"Layar Utama &amp; Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Baris Live TV di beranda Nuvio, dan menunya"</string>
-    <string name="iptv_settings_rows_on_your_tv_s_home_screen">"Baris di Layar Utama TV Anda"</string>
     <string name="iptv_settings_card_shape">"Bentuk Kartu"</string>
     <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Sesuaikan dengan baris launcher: Lebar untuk Google TV dan sebagian besar launcher, Tinggi untuk baris poster, Persegi untuk baris persegi. Setiap kartu menampilkan saluran, acara yang tayang, dan sampai kapan."</string>
     <string name="iptv_settings_tall">"Tinggi"</string>
@@ -770,8 +764,6 @@
     <string name="iptv_side_menu_pages">"Halaman"</string>
     <string name="iptv_side_menu_how_the_menu_looks">"Tampilan Menu"</string>
     <string name="iptv_side_menu_line_above_live_tv">"Garis di Atas Live TV"</string>
-    <string name="iptv_side_menu_shrink_the_menu_to_fit">"Kecilkan Menu agar Muat"</string>
-    <string name="iptv_side_menu_when_there_are_more_pages_than_fit_on">"Saat halaman lebih banyak daripada yang muat di layar, menu jadi sedikit lebih kecil."</string>
     <string name="iptv_side_menu_put_back_the_usual_order">"Atur Ulang Urutan"</string>
     <string name="iptv_side_menu_discover">Temukan</string>
     <string name="iptv_side_menu_on_home">"Di Beranda"</string>
@@ -921,8 +913,6 @@
     <string name="iptv_settings_open_the_app_on_subtitle">"Aplikasi langsung terbuka di halaman ini; Kembali membuka menu seperti biasa. Berlaku saat aplikasi dimulai berikutnya."</string>
     <string name="iptv_settings_pages">"Halaman"</string>
     <string name="iptv_settings_pages_subtitle">"OK mengaktifkan/menonaktifkan halaman. Panah memindahkannya ke atas atau bawah menu. Pengaturan selalu tetap di bawah."</string>
-    <string name="iptv_settings_line_above_live_tv">"Garis di Atas Live TV"</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"Garis tipis antara halaman Nuvio dan halaman Live TV."</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">"Kecilkan Menu agar Muat"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">"Saat halaman lebih banyak daripada yang muat di layar, menu jadi sedikit lebih kecil agar semuanya tampil tanpa menggulir. Mati: menu digulir."</string>
     <string name="iptv_settings_put_back_the_usual_order">"Kembalikan Urutan Biasa"</string>

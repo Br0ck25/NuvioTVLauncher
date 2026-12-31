@@ -214,8 +214,6 @@
     <string name="iptv_settings_show_hidden_categories_2">"Да се покажат ли скритите категории?"</string>
     <string name="iptv_settings_every_on_demand_category_you_hid_comes_back">"Всяка On Demand категория, която сте скрили, се връща."</string>
     <string name="iptv_settings_show">"Показване"</string>
-    <string name="iptv_settings_guide_layout">"Оформление на програмния водач"</string>
-    <string name="iptv_settings_what_the_guide_shows_and_how_much_fits">"Какво показва програмният водач и колко се побира"</string>
     <string name="iptv_settings_top_of_the_guide">"Горна част на програмния водач"</string>
     <string name="iptv_settings_show_info_panel">"Показване на информационния панел"</string>
     <string name="iptv_settings_the_panel_with_the_highlighted_show_s_poster">"Панелът с плаката, заглавието, времето и описанието на маркираното предаване"</string>
@@ -278,7 +276,6 @@
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"4K, FHD, HD или SD до каналите, които сте гледали"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Кадрова честота на информационната лента"</string>
     <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Показва колко плавен е каналът (25, 30, 50 или 60 FPS) до размера на картината, докато гледате на цял екран. Удобно за спорт на живо."</string>
-    <string name="iptv_settings_look">"Външен вид"</string>
     <string name="iptv_settings_guide_sports_background">"Фон на програмния водач и Спорт"</string>
     <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"Фонът зад програмния водач и центъра Спорт. Следва цветовата ви тема или изберете един от цветовете на иконата на приложението."</string>
     <string name="iptv_settings_highlight_style">"Стил на маркиране"</string>
@@ -321,8 +318,6 @@
     <string name="iptv_settings_shortcuts_under_the_play_bar_press_ok_while">"Преки пътища под лентата за възпроизвеждане: натиснете OK, докато гледате, след това Надолу. Изберете списъците му: Наскоро гледани (каналите за възрастни никога не се изброяват), Любими и всяка от групите ви. Също на лентата за възпроизвеждане: зъбно колело › Оформление на лентата за възпроизвеждане."</string>
     <string name="iptv_settings_1_list">"1 списък"</string>
     <string name="iptv_settings_1_s_lists">"%1$s списъци"</string>
-    <string name="iptv_settings_play_bar_background">"Фон на лентата за възпроизвеждане"</string>
-    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"Колко тъмна е лентата за възпроизвеждане. Стандартно или Тъмно прави текста по-лесен за четене върху ярки, натоварени картини."</string>
     <string name="iptv_settings_info_bar_stays_for">"Информационната лента остава за"</string>
     <string name="iptv_settings_how_long_the_show_info_stays_on_screen">"Колко дълго информацията за предаването остава на екрана след смяна на канала или натискане на OK"</string>
     <string name="iptv_settings_1_s_seconds">"%1$s секунди"</string>
@@ -382,7 +377,6 @@
     <string name="iptv_settings_posters_and_show_info_cleared">"Плакатите и информацията за предаванията са изчистени"</string>
     <string name="iptv_settings_home_screen_nuvio">"Начален екран и Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Редът Live TV в началната страница на Nuvio и менюто"</string>
-    <string name="iptv_settings_rows_on_your_tv_s_home_screen">"Редове на началния екран на телевизора ви"</string>
     <string name="iptv_settings_card_shape">"Форма на картата"</string>
     <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Съобразете с реда на вашия лаунчър: Широка за Google TV и повечето лаунчъри, Висока за редове с плакати, Квадратна за квадратни редове. Всяка карта показва канала, какво се излъчва и до кога."</string>
     <string name="iptv_settings_tall">"Висока"</string>
@@ -768,8 +762,6 @@
     <string name="iptv_side_menu_pages">Страници</string>
     <string name="iptv_side_menu_how_the_menu_looks">Как изглежда менюто</string>
     <string name="iptv_side_menu_line_above_live_tv">Линия над Live TV</string>
-    <string name="iptv_side_menu_shrink_the_menu_to_fit">Свивай менюто, за да се побере</string>
-    <string name="iptv_side_menu_when_there_are_more_pages_than_fit_on">"Когато има повече страници, отколкото се побират на екрана, менюто става малко по-малко."</string>
     <string name="iptv_side_menu_put_back_the_usual_order">"Нулиране на реда"</string>
     <string name="iptv_side_menu_discover">Открийте</string>
     <string name="iptv_side_menu_on_home">В Начало</string>
@@ -919,8 +911,6 @@
     <string name="iptv_settings_open_the_app_on_subtitle">Приложението се отваря направо на тази страница; Назад отваря менюто както обикновено. Влиза в сила при следващото стартиране на приложението.</string>
     <string name="iptv_settings_pages">Страници</string>
     <string name="iptv_settings_pages_subtitle">OK включва или изключва страница. Стрелките я местят нагоре или надолу в менюто. Настройки винаги остават най-отдолу.</string>
-    <string name="iptv_settings_line_above_live_tv">Линия над Live TV</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"Тънката линия между страниците на Nuvio и страниците на Live TV."</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">Свивай менюто, за да се побере</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">Когато има повече страници, отколкото се побират на екрана, менюто става малко по-малко, за да се вижда всичко без превъртане. Изкл.: менюто се превърта.</string>
     <string name="iptv_settings_put_back_the_usual_order">Върни обичайния ред</string>

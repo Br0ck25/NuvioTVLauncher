@@ -19,3 +19,14 @@ enum class AppSkin : ThemeChoice {
         fun of(name: String?): AppSkin = entries.firstOrNull { it.name == name } ?: CLASSIC
     }
 }
+
+/** What is drawn pure black, for screens that turn black pixels off: nothing, the pages, or the cards and menus on them too. */
+enum class BlackBackground {
+    OFF,
+    PAGES,
+    EVERYTHING;
+
+    companion object {
+        fun of(pages: Boolean, everything: Boolean): BlackBackground = if (!pages) OFF else if (everything) EVERYTHING else PAGES
+    }
+}

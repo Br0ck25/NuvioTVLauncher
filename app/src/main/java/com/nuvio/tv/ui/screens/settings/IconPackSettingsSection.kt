@@ -18,7 +18,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 /*
- * The launcher's icon pack picker in Settings → Appearance. It has its own ViewModel, so Nuvio One's
+ * The launcher's icon pack picker in Settings › Themes & Look › Apps. It has its own ViewModel, so Nuvio One's
  * ThemeSettingsViewModel and its tests stay as they are; ThemeSettingsContent only calls
  * IconPackSettingsSection() (see docs/LAUNCHER_RULES.md).
  */

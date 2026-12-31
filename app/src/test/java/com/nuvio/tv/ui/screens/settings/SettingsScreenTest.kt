@@ -17,8 +17,6 @@ import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.pressKey
-import com.nuvio.tv.domain.model.AmbientArtworkSource
-import com.nuvio.tv.domain.model.AmbientModeSettings
 import com.nuvio.tv.domain.model.ExperienceMode
 import com.nuvio.tv.domain.model.SettingsUiStyle
 import androidx.test.core.app.ApplicationProvider
@@ -26,6 +24,8 @@ import com.nuvio.tv.launcher.SettingsCategoryLaunch
 import com.nuvio.tv.livetv.thumbs.SeekThumbSettings
 import com.nuvio.tv.ui.testing.assertNothingCutOff
 import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -44,6 +44,7 @@ class SettingsScreenTest {
     @After fun reset() {
         SettingsCategoryLaunch.pending.value = null
         SettingsCategoryLaunch.pendingSection = null
+        SettingsCategoryLaunch.pendingPiece = null
     }
 
     private fun open(at: SettingsCategory, harness: SettingsScreenHarness = SettingsScreenHarness(), section: PlaybackSection? = null) {
@@ -123,9 +124,29 @@ class SettingsScreenTest {
         compose.onNode(isFocused()).assert(hasText("Accent Color"))
     }
 
-    @Test fun `Appearance opens on its first setting`() {
+    @Test fun `Themes and Look opens on the theme in use`() {
         open(SettingsCategory.APPEARANCE)
-        compose.onNode(isFocused()).assert(hasContentDescription("Ocean"))
+        compose.onNode(isFocused()).assert(hasContentDescription("Classic"))
+    }
+
+    @Test fun `a piece asked for from elsewhere opens its page`() {
+        SettingsCategoryLaunch.pendingPiece = LookPiece.SCREENSAVER
+        val harness = SettingsScreenHarness()
+        open(SettingsCategory.APPEARANCE, harness)
+        assertEquals(listOf("look_piece/SCREENSAVER?title="), harness.opened)
+    }
+
+    @Test fun `a search result of a piece opens its page on that setting`() {
+        val harness = SettingsScreenHarness()
+        openOnSearch(harness)
+        press(Key.DirectionCenter)
+        compose.onNode(hasSetTextAction()).performTextInput("season posters")
+        compose.waitForIdle()
+        compose.onNode(hasSetTextAction()).performImeAction()
+        compose.waitForIdle()
+        press(Key.DirectionCenter)
+        assertEquals(1, harness.opened.size)
+        assertTrue(harness.opened.single().startsWith("look_piece/TITLE_PAGES?title="))
     }
 
     @Test fun `Integrations opens on tracking and comes back to the service that was opened`() {
@@ -156,7 +177,7 @@ class SettingsScreenTest {
     /** Highlights everything on the page. The rail is left out: resting on a section there opens its page. */
     private fun nothingCutOff() {
         val sections = setOf(
-            "Search Settings", "Account & Profiles", "Watch Party", "Appearance", "Layout", "Sidebar", "Launcher", "Content & Addons",
+            "Search Settings", "Account & Profiles", "Watch Party", "Themes & Look", "Home Content", "Sidebar", "Launcher", "Content & Addons",
             "Integrations", "Playback", "Discover", "Live TV", "Sports", "nuTube", "Music", "On Demand", "Calendar",
             "Remotes & Buttons", "VPN", "Advanced", "About", "Debug"
         )
@@ -166,16 +187,8 @@ class SettingsScreenTest {
         }
     }
 
-    @Test fun `nothing on Appearance is cut off`() {
+    @Test fun `nothing on Themes and Look is cut off`() {
         open(SettingsCategory.APPEARANCE)
-        nothingCutOff()
-    }
-
-    @Test fun `nothing on Appearance is cut off with every Ambient Mode source on`() {
-        val ambient = AmbientModeSettings(slideHoldSeconds = 180, allowTvSleep = true, artworkFrom = AmbientArtworkSource.entries.toSet())
-        open(SettingsCategory.APPEARANCE, SettingsScreenHarness(ambient = AmbientModeSettingsUiState(settings = ambient)))
-        nothingCutOff()
-        compose.onNode(hasText("Artwork From") and hasClickAction()).performSemanticsAction(SemanticsActions.OnClick)
         nothingCutOff()
     }
 

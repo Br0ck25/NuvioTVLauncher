@@ -684,12 +684,8 @@ data class LiveTvSettings(
     val sideMenuHidden: String = "",
     /** Calendar in the side menu even before any show's bell is rung. */
     val calendarInMenu: Boolean = false,
-    /** Side menu: the thin line above the first Live TV page. */
+    /** Side menu: the thin lines above the first Live TV page and above nuTube. */
     val sideMenuLine: Boolean = true,
-    /** The thin line above nuTube in the side menu. */
-    val sideMenuNuTubeLine: Boolean = true,
-    /** Side menu: draw everything a little smaller when the pages don't fit, instead of scrolling. */
-    val sideMenuFit: Boolean = true,
     /** Calendar: your shows' next episodes in Home's Upcoming row. */
     val calendarUpcomingRow: Boolean = true,
     /** Calendar: a "new episode" card in Continue Watching for shows you rang the bell on. */
@@ -842,9 +838,7 @@ data class LiveTvSettings(
     val clockOpacity: Int = 70,
     /** A soft dark pill behind the always-on clock. */
     val clockBackground: Boolean = true,
-    /** How dark the info panel's background is: "standard", "darker" or "solid". */
-    val panelBackground: String = "darker",
-    /** How dark the info panel above the guide and the guide's bars are (the play bar has its own, [panelBackground]). */
+    /** How dark the guide's info panel and bars, and the play bar, are: "standard", "darker" or "solid". */
     val guideInfoBackground: String = "darker",
     /** The backdrop behind the guide, Sports hub and On Demand: "auto" (match the theme, the default), "onyx", or an app icon color: "original", "arctic", "emerald", "rose", "copper", "graphite". */
     val guideBackdrop: String = "auto",

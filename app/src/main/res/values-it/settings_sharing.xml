@@ -166,7 +166,7 @@
     <string name="sharing_f_profile_stream_badge_settings_show_file_size_badges">Mostra badge dimensione file</string>
     <string name="sharing_f_profile_stream_badge_settings_stream_badge_placement">Posizione badge stream</string>
     <string name="sharing_f_profile_stream_badge_settings_stream_badge_rules">Regole badge stream</string>
-    <string name="sharing_f_profile_theme_settings_amoled_mode">@string/appearance_amoled_mode</string>
+    <string name="sharing_f_profile_theme_settings_amoled_mode">@string/look_black_background</string>
     <string name="sharing_f_profile_theme_settings_amoled_surfaces_mode">Superfici AMOLED</string>
     <string name="sharing_f_shared_livetv_app_icon_color">Colore icona app</string>
     <string name="sharing_f_profile_theme_settings_selected_theme">@string/appearance_color_theme</string>
@@ -212,7 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">Fonti loghi disattivate</string>
     <string name="sharing_f_live_mark_playing_channel">Contrassegna canale in riproduzione</string>
     <string name="sharing_f_live_overlay_keep_open">Mantieni elenco aperto</string>
-    <string name="sharing_f_live_panel_background">Sfondo pannello</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">Canali rapidi: ultimo elenco</string>
     <string name="sharing_f_live_panel_row_lists">Elenchi Canali rapidi</string>
@@ -352,7 +351,6 @@
     <string name="sharing_f_live_home_row_title">@string/iptv_settings_home_row_title</string>
     <string name="sharing_f_live_open_on">Live TV si apre su</string>
     <string name="sharing_f_live_show_in_sidebar">Live TV nel menu</string>
-    <string name="sharing_f_live_side_menu_fit">Adatta menu laterale allo schermo</string>
     <string name="sharing_f_live_side_menu_hidden">Voci menu nascoste</string>
     <string name="sharing_f_live_side_menu_line">Linea nel menu laterale</string>
     <string name="sharing_f_live_side_menu_order">Ordine menu</string>

@@ -107,7 +107,7 @@
     <string name="error_state_possible_fix">Možna rešitev: %1$s</string>
     <string name="error_state_fix_retry_soon">poskusite znova čez trenutek.</string>
     <string name="error_state_issue_no_metadata_any_addon">Podatkov o tem ID-ju ni bilo mogoče naložiti, ker nobeden od nameščenih dodatkov ni vrnil metapodatkov.</string>
-    <string name="error_state_fix_no_metadata_any_addon">poskusite z drugim dodatkom, onemogočite možnost \"Prednost zunanjemu meta dodatku\" v nastavitvah postavitve ali preverite, ali nameščeni dodatek podpira ta ID.</string>
+    <string name="error_state_fix_no_metadata_any_addon">poskusite z drugim dodatkom, onemogočite možnost \"Prednost zunanjemu meta dodatku\" v nastavitvah »Vsebina domačega zaslona« ali preverite, ali nameščeni dodatek podpira ta ID.</string>
     <string name="error_state_prefix_no_supported_metadata">"Noben nameščen dodatek ne podpira metapodatkov za "</string>
     <string name="error_state_prefix_no_addon_for_id">Noben nameščen dodatek ni mogel zagotoviti metapodatkov za id=</string>
     <string name="error_state_fix_no_supported_metadata">namestite ali posodobite dodatek, ki podpira to vrsto vsebine, in poskusite znova.</string>
@@ -292,8 +292,8 @@
     <string name="appearance_font_subtitle">Izberite želeno pisavo</string>
     <string name="appearance_font_dialog_title">Izberite pisavo</string>
     <!-- ThemeSettingsScreen -->
-    <string name="appearance_title">Videz</string>
-    <string name="appearance_subtitle">Izberite barvno temo in jezik</string>
+    <string name="appearance_title">Teme in videz</string>
+    <string name="appearance_subtitle">Vaša tema in videz vsakega dela aplikacije</string>
 	<string name="appearance_color_theme">Barvna tema</string>
     <string name="appearance_color_theme_subtitle">Izberite poudarjeno barvo, ki se uporablja v celotni aplikaciji</string>
     <string name="theme_color_crimson">Škrlatna</string>
@@ -303,12 +303,8 @@
     <string name="theme_color_amber">Jantarna</string>
     <string name="theme_color_rose">Rožnata</string>
     <string name="theme_color_white">Bela</string>
-    <string name="appearance_amoled_mode">Način AMOLED</string>
     <string name="appearance_amoled_mode_subtitle">Uporabi čisto črno za ozadja aplikacije</string>
-    <string name="appearance_amoled_surfaces_mode">Čisto črne površine</string>
     <string name="appearance_amoled_surfaces_mode_subtitle">Naredi tudi kartice, plošče in vsebnike čisto črne</string>
-    <string name="appearance_font_and_language">Pisava in jezik</string>
-    <string name="appearance_font_and_language_subtitle">Izberite pisavo in področne nastavitve, ki se uporabljajo v celotni aplikaciji</string>
 	<string name="cd_selected">Izbrano</string>
     <!-- AboutScreen -->
     <string name="about_title">O aplikaciji</string>
@@ -644,8 +640,6 @@
     <string name="autoplay_regex_presets">Prednastavitve</string>
     <string name="autoplay_invalid_regex">Neveljaven regularni izraz</string>
     <!-- LayoutSettingsScreen -->
-    <string name="layout_title">Nastavitve postavitve</string>
-    <string name="layout_subtitle">Prilagodite postavitev domačega zaslona, vidnost vsebine in obnašanje plakatov</string>
     <string name="layout_classic">Klasični pogled</string>
     <string name="layout_grid">Mrežni pogled</string>
     <string name="layout_modern">Moderni pogled</string>
@@ -653,17 +647,13 @@
     <string name="layout_grid_desc">Brskajte po vsem v navpični mreži z glavno vsebino</string>
     <string name="layout_modern_desc">Fiksna glavna vsebina z eno aktivno vrstico za hitrejše brskanje</string>
     <string name="layout_section_home">Postavitev domačega zaslona</string>
-    <string name="layout_section_home_desc">Izberite strukturo in vir za glavno vsebino.</string>
     <string name="layout_landscape_posters">Vodoravni plakati (Landscape)</string>
     <string name="layout_landscape_posters_sub">Preklopite med pokončnimi in ležečimi karticami za Moderni pogled.</string>
     <string name="layout_hero_catalogs">Katalogi za glavno vsebino</string>
     <string name="layout_hero_catalogs_sub">Izberite enega ali več katalogov za glavno vsebino.</string>
     <string name="layout_section_content">Vsebina domačega zaslona</string>
     <string name="layout_section_content_desc">Nadzirajte, kaj se prikaže na domačem zaslonu in v iskanju.</string>
-    <string name="layout_collapse_sidebar">Strni stransko vrstico</string>
-    <string name="layout_collapse_sidebar_sub">Skrij stransko vrstico privzeto; prikaži ob fokusu.</string>
     <string name="layout_modern_sidebar">Moderna stranska vrstica</string>
-    <string name="layout_modern_sidebar_sub">Omogoči lebdečo navigacijo v stranski vrstici.</string>
     <string name="layout_modern_sidebar_blur">Zameglitev moderne stranske vrstice</string>
     <string name="layout_fullscreen_hero_backdrop">Celozaslonsko glavno ozadje</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Razširi glavno ozadje, da zapolni celoten zaslon.</string>
@@ -728,8 +718,6 @@
     <string name="layout_trailer_muted">Predvajaj napovednik brez zvoka</string>
     <string name="layout_trailer_muted_sub_preview">Utišaj zvok napovednika med samodejnim predogledom.</string>
     <string name="layout_trailer_muted_sub_expanded">Utišaj zvok napovednika v razširjenih karticah.</string>
-    <string name="layout_section_card_style">Kartica plakata</string>
-    <string name="layout_section_card_style_desc">Prilagodite širino kartice in radij vogalov.</string>
     <string name="layout_open">Razširjeno</string>
     <string name="layout_closed">Strnjeno</string>
     <string name="layout_trailer_location">Lokacija predvajanja modernega napovednika</string>
@@ -2004,10 +1992,7 @@
     <string name="appearance_startup_splash_subtitle">"Po izbiri profila prikaže logotip in kazalnik nalaganja"</string>
     <string name="appearance_settings_style">"Slog nastavitev"</string>
     <string name="appearance_settings_style_subtitle">"Izberite, kako so prikazani zasloni nastavitev"</string>
-    <string name="appearance_launcher_artwork">"Grafika zaganjalnika"</string>
-    <string name="appearance_launcher_artwork_subtitle">"Izberite, kako je Nuvio prikazan na začetnem zaslonu televizorja"</string>
     <string name="ambient_mode_title">"Ambientni način"</string>
-    <string name="ambient_mode_subtitle">Prikazuje slike filmov in serij ali lastne fotografije, ko je televizor nedejaven</string>
     <string name="ambient_mode_enabled_subtitle">"Po obdobju brez vnosa z daljinca zapolni zaslon z ozadji"</string>
     <string name="ambient_mode_timeout">"Začni po"</string>
     <string name="ambient_mode_timeout_subtitle">"Koliko časa počakati pred zagonom ambientnega načina"</string>
@@ -2223,7 +2208,6 @@
     <string name="playback_mpv_decoding_label">"Dekodiranje MPV"</string>
     <string name="playback_network_label">"Omrežje"</string>
     <string name="sub_languages_label">"Jeziki"</string>
-    <string name="sub_style_label">"Slog"</string>
     <string name="autoplay_selected_count">"Izbranih: %1$d"</string>
     <string name="playback_parental_guide">"Opozorila o vsebini"</string>
     <string name="playback_parental_guide_sub">"Ob začetku predvajanja prikaže starševska opozorila."</string>
@@ -2345,12 +2329,8 @@
     <string name="autoplay_next_episode_fallback_sub">"Če skupine za zaporedno gledanje ni, samodejno izbere prvi razpoložljivi vir. Če je izklopljeno, prikaže izbiro virov."</string>
     <string name="autoplay_reuse_binge_group">"Ponovno uporabi skupino za zaporedno gledanje"</string>
     <string name="autoplay_reuse_binge_group_sub">"Zapomni si in ponovno uporabi zadnjo skupino med sejami (Nadaljuj z ogledom, Podrobnosti itd.)."</string>
-    <string name="layout_section_card_depth_desc">"Sij roba in lesk na slikovnih karticah."</string>
-    <string name="layout_section_custom_poster_desc">"Uporabi grafike iz zunanje storitve za plakate."</string>
     <string name="layout_hide_calendar">"Skrij koledar"</string>
     <string name="layout_hide_calendar_sub">"Odstrani koledar iz stranske vrstice."</string>
-    <string name="layout_hide_floating_pill">"Skrij lebdečo tabletko"</string>
-    <string name="layout_hide_floating_pill_sub">"Skrije lebdeči kazalnik krmarjenja na začetnem zaslonu."</string>
     <string name="layout_modern_poster_labels_sub">"V vrsticah začetnega zaslona pod plakati prikaže naslov in leto."</string>
     <string name="layout_overall_ratings">"Skupne ocene"</string>
     <string name="layout_overall_ratings_sub_on">"Prikazane so standardne ocene in ocene TMDB."</string>
@@ -2361,7 +2341,6 @@
     <string name="layout_ratings_hide">"Skrij"</string>
     <string name="layout_ratings_hide_unwatched">"Skrij neogledane"</string>
     <string name="layout_section_streams">"Viri"</string>
-    <string name="layout_section_streams_desc">"Nastavitve prikaza rezultatov virov in plošč virov v predvajalniku."</string>
     <string name="layout_cw_enabled">"Prikaži Nadaljuj z ogledom"</string>
     <string name="layout_cw_enabled_sub">"Na začetnem zaslonu prikaže vrstico Nadaljuj z ogledom."</string>
     <string name="layout_use_episode_thumbnails_calendar">"Sličice epizod v koledarju"</string>

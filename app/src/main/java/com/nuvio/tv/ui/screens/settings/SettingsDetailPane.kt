@@ -108,7 +108,9 @@ internal fun SettingsDetailPane(
                 contentFocusRequesters[SettingsCategory.APPEARANCE]
             } else {
                 null
-            }
+            },
+            essentialMode = isEssentialMode,
+            onOpenRoute = onNavigateToDiscoverRoute
         )
         SettingsCategory.LAYOUT -> LayoutSettingsContent(
             initialFocusRequester = if (allowDetailAutofocus) {
@@ -116,7 +118,6 @@ internal fun SettingsDetailPane(
             } else {
                 null
             },
-            essentialMode = isEssentialMode,
             onNavigateToCatalogOrder = onNavigateToCatalogOrder.takeIf { !isAddonManagementReadOnly },
             onNavigateToCollections = onNavigateToCollections
         )
@@ -242,8 +243,7 @@ internal fun SettingsDetailPane(
                 contentFocusRequesters[SettingsCategory.SIDE_MENU]
             } else {
                 null
-            },
-            essentialMode = isEssentialMode
+            }
         )
         SettingsCategory.CALENDAR -> CalendarSettingsContent(
             initialFocusRequester = if (allowDetailAutofocus) {
@@ -298,6 +298,7 @@ private fun EssentialAdvancedSettingsContent(
                     Modifier
                 }
             )
+            AppLanguageRow()
         }
     }
 

@@ -381,8 +381,7 @@ internal fun LegacySidebarScaffold(
                             Modifier.fillMaxWidth().padding(vertical = NuvioTheme.spacing.sm).height(com.nuvio.tv.launcher.MENU_LOGO_HEIGHT),
                             contentAlignment = Alignment.Center
                         ) { if (isExpanded) com.nuvio.tv.launcher.MenuLogo() }
-                        // Shrinks a little to fit when the pages don't (Settings → Sidebar).
-                        val fitMenu = com.nuvio.tv.livetv.ui.LocalSideMenuFit.current
+                        // Shrinks a little to fit when the pages don't.
                         val menuSize = remember { com.nuvio.tv.livetv.ui.SideMenuSize() }
                         androidx.compose.foundation.layout.BoxWithConstraints(
                             Modifier
@@ -404,7 +403,7 @@ internal fun LegacySidebarScaffold(
                                 Column(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .shrinkToFit(fitMenu, room, iconsAt, menuSize)
+                                        .shrinkToFit(room, iconsAt, menuSize)
                                         .heightIn(min = room),
                                     verticalArrangement = sideMenuArrangement(drawerItems.count { it.pinnedBottom }),
                                     horizontalAlignment = Alignment.Start
@@ -414,7 +413,7 @@ internal fun LegacySidebarScaffold(
                             }
                         }
                         Column(
-                            modifier = Modifier.fillMaxWidth().sizedAsPages(fitMenu, menuSize),
+                            modifier = Modifier.fillMaxWidth().sizedAsPages(menuSize),
                             verticalArrangement = Arrangement.spacedBy(4.dp),
                             horizontalAlignment = Alignment.Start
                         ) {

@@ -6,6 +6,16 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Settings: Appearance is now Themes & Look. Themes are picked by a small picture of Home, with the accent color under them, and every setting for how the app looks is on this one page, a tile for each part of the app: Sidebar, Quick Settings, Home, Posters & Cards, Title Pages, Apps, Settings, Live TV & Sports, Player & Subtitles, Text & Size, App Icon and Screensaver. What you had chosen stays.
+- Themes & Look: each part opens a page with its choices and a picture beside them that changes as you choose, and a Reset that puts only that part back.
+- Themes & Look on phones: a Menu Bar tile has the Navigation Bar style and the Contextual Menu Bar.
+- Themes & Look: Settings can follow your theme (Same as Theme) or have one of its own, and Use One Theme Everywhere sets it back.
+- Settings: AMOLED Mode and Pure Black Surfaces are now one choice, Black Background: Off, Pages or Everything.
+- Settings, sidebar: Hide Floating Pill and Collapse Sidebar are now Hide Until Opened, and the two line switches are now Divider Lines. The menu always shrinks to fit, so that switch is gone.
+- Settings, sidebar: the Blur choice no longer shows with the Glass and Material themes, where it did nothing.
+- Settings, Live TV: the guide's darkness and the play bar's are now one choice, Darkness.
+- Settings: Layout is now called Home Content, and App Language moved to Advanced. Settings search finds everything in its new place, by the old names too.
+- Settings: long setting names on the TV show in full instead of ending in dots, and tapping Search Settings right after a page opens keeps the search open.
 - Quick Settings opened over another app now follows your theme. Before, it was always drawn in Classic.
 - Settings, Launcher: Smooth Volume Buttons and Leave Remote Buttons to the TV are now one setting, Volume Buttons, with three choices: Smooth, One Step per Press and Leave to the TV. What you had chosen stays.
 - nuTube on phones: the video's settings menu is one list, without More, and When It Ends can be read in full. Held sideways it leaves out what the upright page already has: the channel, description, download and Hide This Channel. Tablets held sideways keep those.

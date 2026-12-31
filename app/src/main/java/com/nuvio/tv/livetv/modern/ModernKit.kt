@@ -112,7 +112,7 @@ internal object ModernPrefs {
         if (flags != s.modernFlags) flags = s.modernFlags
         if (size != s.modernSize) size = s.modernSize
         // Saved settings can bring the field back empty (older copies).
-        val glass = (s.panelBackground as String?) ?: "darker"
+        val glass = (s.guideInfoBackground as String?) ?: "darker"
         if (barGlass != glass) barGlass = glass
     }
 }

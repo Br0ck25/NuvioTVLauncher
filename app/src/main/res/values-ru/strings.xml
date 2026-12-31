@@ -73,7 +73,7 @@
     <string name="error_state_possible_fix">Возможное решение: %1$s</string>
     <string name="error_state_fix_retry_soon">попробуйте снова через минуту.</string>
     <string name="error_state_issue_no_metadata_any_addon">Не удалось загрузить данные для этого ID, так как ни один из установленных аддонов не вернул метаданные.</string>
-    <string name="error_state_fix_no_metadata_any_addon">попробуйте другой аддон, отключите \"Предпочитать внешний аддон метаданных\" в настройках интерфейса или убедитесь, что установленный аддон поддерживает этот ID.</string>
+    <string name="error_state_fix_no_metadata_any_addon">попробуйте другой аддон, отключите \"Предпочитать внешний аддон метаданных\" в настройках Контент главного экранаа или убедитесь, что установленный аддон поддерживает этот ID.</string>
     <string name="error_state_prefix_no_supported_metadata">"Ни один установленный аддон не поддерживает метаданные для "</string>
     <string name="error_state_prefix_no_addon_for_id">Ни один установленный аддон не смог предоставить метаданные для id=</string>
     <string name="error_state_fix_no_supported_metadata">установите или обновите аддон, который поддерживает этот тип контента, затем повторите попытку.</string>
@@ -255,8 +255,8 @@
     <string name="appearance_font_dialog_title">Выберите шрифт</string>
 
     <!-- ThemeSettingsScreen -->
-    <string name="appearance_title">Внешний вид</string>
-    <string name="appearance_subtitle">Выберите цветовую тему, шрифт и язык</string>
+    <string name="appearance_title">Темы и вид</string>
+    <string name="appearance_subtitle">Ваша тема и вид каждой части приложения</string>
     <string name="cd_selected">Выбрано</string>
 
     <!-- AboutScreen -->
@@ -538,8 +538,6 @@
     <string name="autoplay_invalid_regex">Неверный Regex паттерн</string>
 
     <!-- LayoutSettingsScreen -->
-    <string name="layout_title">Настройки интерфейса</string>
-    <string name="layout_subtitle">Настройка макета главного экрана, видимости контента и поведения постеров</string>
     <string name="layout_classic">Классический вид</string>
     <string name="layout_grid">Вид сетки</string>
     <string name="layout_modern">Современный вид</string>
@@ -547,19 +545,13 @@
     <string name="layout_grid_desc">Просмотр всего в вертикальной сетке с главным блоком</string>
     <string name="layout_modern_desc">Фиксированный главный блок с одной активной строкой для быстрого просмотра</string>
     <string name="layout_section_home">Макет главного экрана</string>
-    <string name="layout_section_home_desc">Выберите структуру и источник для главного блока.</string>
     <string name="layout_landscape_posters">Альбомные постеры</string>
     <string name="layout_landscape_posters_sub">Переключение между портретными и альбомными карточками для Современного вида.</string>
     <string name="layout_hero_catalogs">Каталоги главного блока (Hero)</string>
     <string name="layout_hero_catalogs_sub">Выберите один или несколько каталогов для контента главного блока.</string>
     <string name="layout_section_content">Контент главного экрана</string>
     <string name="layout_section_content_desc">Управление тем, что отображается на главном экране и в поиске.</string>
-    <string name="layout_collapse_sidebar">Сворачивать боковую панель</string>
-    <string name="layout_collapse_sidebar_sub">Скрывать боковую панель по умолчанию; показывать при фокусе.</string>
-    <string name="layout_hide_floating_pill">Скрыть плавающий индикатор</string>
-    <string name="layout_hide_floating_pill_sub">Скрыть плавающий индикатор навигации на главном экране.</string>
     <string name="layout_modern_sidebar">Современная боковая панель</string>
-    <string name="layout_modern_sidebar_sub">Включить плавающую боковую панель навигации.</string>
     <string name="layout_modern_sidebar_blur">Размытие современной боковой панели</string>
     <string name="layout_fullscreen_hero_backdrop">Полноэкранный фон главного блока</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Растягивать фон главного блока на весь экран.</string>
@@ -588,7 +580,6 @@
     <string name="layout_ratings_hide">Скрывать</string>
     <string name="layout_ratings_hide_unwatched">Скрывать для непросмотренных</string>
     <string name="layout_section_streams">Потоки</string>
-    <string name="layout_section_streams_desc">Настройки отображения результатов поиска потоков и панелей источников в плеере.</string>
     <string name="layout_blur_unwatched">Размытие непросмотренных эпизодов</string>
     <string name="layout_blur_unwatched_sub">Размывать превью эпизодов до их просмотра во избежание спойлеров.</string>
     <string name="layout_episode_options_overlay">Оверлей параметров эпизода</string>
@@ -620,8 +611,6 @@
     <string name="layout_trailer_muted">Воспроизводить трейлер без звука</string>
     <string name="layout_trailer_muted_sub_preview">Отключить звук трейлера во время автовоспроизведения превью.</string>
     <string name="layout_trailer_muted_sub_expanded">Отключить звук трейлера в развернутых карточках.</string>
-    <string name="layout_section_card_style">Карточка постера</string>
-    <string name="layout_section_card_style_desc">Настройка ширины карточки и радиуса углов.</string>
     <string name="settings_card_depth_title">Эффект объёма карточек</string>
     <string name="settings_card_depth_description">Добавляет подсвеченный верхний край и мягкий блик к карточкам изображений для лёгкого ощущения объёма.</string>
     <string name="settings_card_depth_enabled">Включить эффект объёма</string>
@@ -1611,14 +1600,10 @@
     <string name="theme_color_amber">Янтарный</string>
     <string name="theme_color_rose">Розовый</string>
     <string name="theme_color_white">Белый</string>
-    <string name="appearance_amoled_mode">Режим AMOLED</string>
     <string name="appearance_amoled_mode_subtitle">Использовать чисто чёрный фон в приложении</string>
-    <string name="appearance_amoled_surfaces_mode">Чисто чёрные поверхности</string>
     <string name="appearance_amoled_surfaces_mode_subtitle">Также делать карточки, панели и контейнеры чисто чёрными</string>
     <string name="appearance_settings_style">Стиль настроек</string>
     <string name="appearance_settings_style_subtitle">Выберите, как отображаются экраны настроек</string>
-    <string name="appearance_launcher_artwork">Оформление значка на главном экране</string>
-    <string name="appearance_launcher_artwork_subtitle">Выберите, как Nuvio отображается на главном экране телевизора</string>
     <string name="appearance_app_icon_and_banner">Значок приложения и баннер</string>
     <string name="appearance_app_icon_and_banner_subtitle">Изменить значок приложения и баннер</string>
     <string name="appearance_app_icon_picker_title">Выберите значок приложения и баннер</string>
@@ -1638,8 +1623,6 @@
     <string name="settings_style_zen_desc">Простой, плоский макет</string>
     <string name="settings_style_horizon">Верхняя панель</string>
     <string name="settings_style_horizon_desc">Вкладки навигации сверху</string>
-    <string name="appearance_font_and_language">Шрифт и язык</string>
-    <string name="appearance_font_and_language_subtitle">Выберите шрифт и локаль для всего приложения</string>
     <string name="about_licenses_attributions">Лицензии и указание авторства</string>
     <string name="about_licenses_attributions_subtitle">Источники данных, благодарности и лицензии Android</string>
     <string name="licenses_attributions_title">Лицензии и указание авторства</string>
@@ -2846,7 +2829,6 @@
     <string name="appearance_startup_splash">"Заставка при запуске"</string>
     <string name="appearance_startup_splash_subtitle">"Показывать логотип и индикатор загрузки после выбора профиля"</string>
     <string name="ambient_mode_title">"Фоновый режим"</string>
-    <string name="ambient_mode_subtitle">Показывает изображения фильмов и сериалов или ваши фотографии, когда телевизор неактивен</string>
     <string name="ambient_mode_enabled_subtitle">"Заполнять экран фонами, если пультом некоторое время не пользуются"</string>
     <string name="ambient_mode_timeout">"Включать через"</string>
     <string name="ambient_mode_timeout_subtitle">"Сколько ждать до запуска фонового режима"</string>
@@ -2931,7 +2913,6 @@
     <string name="playback_mpv_decoding_label">"Декодирование MPV"</string>
     <string name="playback_network_label">"Сеть"</string>
     <string name="sub_languages_label">"Языки"</string>
-    <string name="sub_style_label">"Стиль"</string>
     <string name="autoplay_selected_count">"Выбрано: %1$d"</string>
     <string name="auto_skip_movie_credits">"Финальные титры"</string>
     <string name="auto_skip_movie_credits_sub">"Автоматически пропускать титры фильмов, сохраняя сцены после них."</string>
@@ -3009,8 +2990,6 @@
     <string name="sub_libass_render_mode_overlay_sub">"Выводит субтитры на отдельном слое. Сохраняет HDR. На некоторых устройствах тайминг может быть неточным."</string>
     <string name="autoplay_preload_next_episode">"Заранее искать источники следующего эпизода"</string>
     <string name="autoplay_preload_next_episode_sub">"Начинать поиск источников в фоне до появления кнопки следующего эпизода."</string>
-    <string name="layout_section_card_depth_desc">"Подсветка краёв и блеск на карточках."</string>
-    <string name="layout_section_custom_poster_desc">"Обложки из внешнего сервиса постеров."</string>
     <string name="layout_hide_calendar">"Скрыть календарь"</string>
     <string name="layout_hide_calendar_sub">"Убрать календарь из боковой панели."</string>
     <string name="layout_modern_poster_labels_sub">"Показывать название и год под постерами в рядах на главной."</string>

@@ -49,6 +49,7 @@ internal fun visibleSettingsCategories(
         SettingsCategory.DISCOVER -> com.nuvio.tv.domain.model.DiscoverFeature.available
         SettingsCategory.WATCH_PARTY -> isWatchPartyAvailable
         SettingsCategory.NOTIFICATIONS -> isPhone
+        SettingsCategory.LAYOUT -> !isEssentialMode // Its layouts are on Themes & Look's Home
         SettingsCategory.DEBUG -> isDebugBuild && !isEssentialMode
         SettingsCategory.EXPERIENCE -> false
         else -> true

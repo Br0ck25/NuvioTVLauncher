@@ -3,8 +3,6 @@
 package com.nuvio.tv.ui.screens.settings
 
 import android.app.Activity
-import android.content.Context
-import android.content.ContextWrapper
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Column
@@ -193,12 +191,6 @@ private fun rememberDisplayCapabilities(): DisplayCapabilities.Snapshot {
         }
     }
     return snapshot
-}
-
-private tailrec fun Context.findActivity(): Activity? = when (this) {
-    is Activity -> this
-    is ContextWrapper -> baseContext.findActivity()
-    else -> null
 }
 
 @Composable

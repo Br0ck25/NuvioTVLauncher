@@ -182,7 +182,6 @@
     <string name="quick_settings_audio_output">"Ljudutgång"</string>
     <string name="quick_settings_accessibility">"Tillgänglighet"</string>
     <string name="quick_settings_google_home">"Google Home"</string>
-    <string name="launcher_settings_section_clock_weather">"Snabbinställningar"</string>
     <string name="launcher_settings_clock_format_desc">"På Hem, i snabbinställningarna och på skärmsläckaren. Automatiskt följer TV:ns inställning för datum och tid."</string>
     <string name="launcher_settings_clock_12">"12-timmars"</string>
     <string name="launcher_settings_clock_24">"24-timmars"</string>
@@ -362,7 +361,6 @@
     <string name="layout_hero_landing">"Karusell i helskärm"</string>
     <string name="layout_hero_landing_sub">"Hem öppnas med en karusell i helskärm och dina rader kikar fram nedanför. Upp från raderna går tillbaka till den."</string>
     <string name="launcher_settings_section_apps_desc">"Appraden på Hem och appsidan: stil, storlek, bakgrund och ikonpaket."</string>
-    <string name="launcher_settings_section_clock_weather_desc">"Vad som visas högst upp på Hem och i vilken ordning, samt klockan och vädret där och i ambientläget."</string>
     <string name="launcher_settings_section_now_playing_desc">"Vad Hem visar när något spelas."</string>
     <string name="now_playing_next">"Nästa"</string>
     <plurals name="apps_hidden_note">
@@ -422,15 +420,11 @@
     <string name="performance_mode_on">På</string>
     <string name="performance_mode_off">Av</string>
     <string name="appearance_launcher_theme">Launchertema</string>
-    <string name="appearance_launcher_theme_subtitle">Utseendet på menyer, knappar och paneler överallt utom i Inställningar</string>
     <string name="appearance_settings_theme">Inställningstema</string>
     <string name="appearance_settings_theme_subtitle">Utseendet på inställningsskärmarna och deras menyer</string>
     <string name="theme_classic">Classic</string>
-    <string name="theme_classic_desc">Täta mörka paneler med färgad fokusram</string>
     <string name="theme_glass">Glass</string>
-    <string name="theme_glass_desc">Frostade, genomskinliga paneler med mjuka högdagrar</string>
     <string name="theme_material">Material</string>
-    <string name="theme_material_desc">Täta ytor i toner och tydliga former i din accentfärg</string>
     <string name="cameras_title">Kameror</string>
     <string name="cameras_empty">Titta på hemmets kameror här, i helskärm eller i ett litet fönster över det du tittar på.</string>
     <string name="cameras_hold_hint">Håll in OK på en kamera för mer.</string>
@@ -534,8 +528,6 @@
     <string name="ambient_mode_album_subtitle">Vilken mapp med foton som ska visas, på den här enheten eller en USB-enhet.</string>
     <string name="ambient_mode_album_all">Alla foton</string>
     <string name="ambient_mode_album_missing">Hittades inte</string>
-    <string name="side_menu_line_above_nutube">Linje ovanför nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">"Den tunna linjen ovanför nuTube i sidomenyn."</string>
     <string name="side_menu_logo">Logotyp</string>
     <string name="side_menu_logo_desc">"Nuvio Launcher-logotypen överst i sidomenyn, i färgen som valts för appikonen."</string>
     <string name="launcher_settings_interface_size">Gränssnittsstorlek</string>

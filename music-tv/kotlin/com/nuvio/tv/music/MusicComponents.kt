@@ -177,7 +177,7 @@ internal fun MusicCardRow(
  */
 internal val LocalMusicEvenRow = androidx.compose.runtime.staticCompositionLocalOf { false }
 
-/** Music's text uses the app's own font (Settings > Appearance > Fonts), like every other page. */
+/** Music's text uses the app's own font (Settings > Themes & Look > Text & Size), like every other page. */
 internal object MusicFonts {
     var family: FontFamily = FontFamily.Default
 }

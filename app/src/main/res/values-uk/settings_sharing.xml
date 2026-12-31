@@ -166,7 +166,7 @@
     <string name="sharing_f_profile_stream_badge_settings_show_file_size_badges">Показувати значки розміру файлу</string>
     <string name="sharing_f_profile_stream_badge_settings_stream_badge_placement">Розташування значків стрімів</string>
     <string name="sharing_f_profile_stream_badge_settings_stream_badge_rules">Правила значків стрімів</string>
-    <string name="sharing_f_profile_theme_settings_amoled_mode">@string/appearance_amoled_mode</string>
+    <string name="sharing_f_profile_theme_settings_amoled_mode">@string/look_black_background</string>
     <string name="sharing_f_profile_theme_settings_amoled_surfaces_mode">AMOLED-поверхні</string>
     <string name="sharing_f_shared_livetv_app_icon_color">Колір значка застосунку</string>
     <string name="sharing_f_profile_theme_settings_selected_theme">@string/appearance_color_theme</string>
@@ -212,7 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">Вимкнені джерела логотипів</string>
     <string name="sharing_f_live_mark_playing_channel">Позначати канал, що відтворюється</string>
     <string name="sharing_f_live_overlay_keep_open">Тримати список відкритим</string>
-    <string name="sharing_f_live_panel_background">Фон панелі</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">Quick Channels: останній список</string>
     <string name="sharing_f_live_panel_row_lists">Списки Quick Channels</string>
@@ -352,7 +351,6 @@
     <string name="sharing_f_live_home_row_title">@string/iptv_settings_home_row_title</string>
     <string name="sharing_f_live_open_on">Live TV відкривається на</string>
     <string name="sharing_f_live_show_in_sidebar">Live TV у меню</string>
-    <string name="sharing_f_live_side_menu_fit">Вмістити бічне меню на екрані</string>
     <string name="sharing_f_live_side_menu_hidden">Приховані пункти меню</string>
     <string name="sharing_f_live_side_menu_line">Лінія в бічному меню</string>
     <string name="sharing_f_live_side_menu_order">Порядок меню</string>

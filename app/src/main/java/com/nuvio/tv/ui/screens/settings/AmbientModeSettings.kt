@@ -1,6 +1,5 @@
 package com.nuvio.tv.ui.screens.settings
 
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.LaunchedEffect
@@ -10,7 +9,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -20,8 +18,9 @@ import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.AmbientModeSettings
 import com.nuvio.tv.domain.model.AmbientArtworkSource
 
+/** Themes & Look > Screensaver. */
 @Composable
-internal fun AmbientModeSettingsCard(
+internal fun AmbientModeRows(
     viewModel: AmbientModeSettingsViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -42,103 +41,98 @@ internal fun AmbientModeSettingsCard(
     LaunchedEffect(settings.usePhotos, granted) { if (settings.usePhotos && granted) viewModel.loadAlbums() }
     val selectedCatalogs = settings.catalogKeys.filter { key -> uiState.catalogs.any { it.key == key } }
 
-    SettingsGroupCard(
-        modifier = Modifier.fillMaxWidth(),
+    SettingsToggleRow(
         title = stringResource(R.string.ambient_mode_title),
-        subtitle = stringResource(R.string.ambient_mode_subtitle)
-    ) {
+        subtitle = stringResource(com.nuvio.tv.mobile.touchHint(R.string.ambient_mode_enabled_subtitle, R.string.touch_ambient_sub)),
+        checked = settings.enabled,
+        onToggle = { viewModel.setEnabled(!settings.enabled) }
+    )
+    if (settings.enabled) {
         SettingsToggleRow(
-            title = stringResource(R.string.ambient_mode_title),
-            subtitle = stringResource(com.nuvio.tv.mobile.touchHint(R.string.ambient_mode_enabled_subtitle, R.string.touch_ambient_sub)),
-            checked = settings.enabled,
-            onToggle = { viewModel.setEnabled(!settings.enabled) }
+            title = stringResource(R.string.ambient_mode_music_title),
+            subtitle = stringResource(R.string.ambient_mode_music_subtitle),
+            checked = settings.showDuringMusic,
+            onToggle = { viewModel.setShowDuringMusic(!settings.showDuringMusic) }
         )
-        if (settings.enabled) {
-            SettingsToggleRow(
-                title = stringResource(R.string.ambient_mode_music_title),
-                subtitle = stringResource(R.string.ambient_mode_music_subtitle),
-                checked = settings.showDuringMusic,
-                onToggle = { viewModel.setShowDuringMusic(!settings.showDuringMusic) }
-            )
+        SettingsActionRow(
+            title = stringResource(R.string.ambient_mode_timeout),
+            subtitle = stringResource(R.string.ambient_mode_timeout_subtitle),
+            value = timeoutLabel(settings.timeoutMinutes),
+            onClick = { showTimeoutDialog = true }
+        )
+        SettingsToggleRow(
+            title = stringResource(R.string.ambient_allow_tv_sleep),
+            subtitle = stringResource(R.string.ambient_allow_tv_sleep_subtitle),
+            checked = settings.allowTvSleep,
+            onToggle = { viewModel.setAllowTvSleep(!settings.allowTvSleep) }
+        )
+        AmbientChoiceRow(
+            title = stringResource(R.string.ambient_slide_duration),
+            subtitle = stringResource(R.string.ambient_slide_duration_subtitle),
+            values = AmbientModeSettings.SLIDE_HOLD_OPTIONS_SECONDS,
+            selected = settings.slideHoldSeconds,
+            label = { stringResource(R.string.ambient_slide_seconds, it) },
+            onSelected = viewModel::setSlideHoldSeconds
+        )
+        SettingsActionRow(
+            title = stringResource(R.string.ambient_mode_source),
+            subtitle = stringResource(
+                if (denied) R.string.picture_browser_denied else R.string.ambient_mode_source_subtitle
+            ),
+            value = sourceLabel(settings.usePhotos),
+            onClick = { showSourceDialog = true }
+        )
+        if (!settings.usePhotos) {
             SettingsActionRow(
-                title = stringResource(R.string.ambient_mode_timeout),
-                subtitle = stringResource(R.string.ambient_mode_timeout_subtitle),
-                value = timeoutLabel(settings.timeoutMinutes),
-                onClick = { showTimeoutDialog = true }
-            )
-            SettingsToggleRow(
-                title = stringResource(R.string.ambient_allow_tv_sleep),
-                subtitle = stringResource(R.string.ambient_allow_tv_sleep_subtitle),
-                checked = settings.allowTvSleep,
-                onToggle = { viewModel.setAllowTvSleep(!settings.allowTvSleep) }
-            )
-            AmbientChoiceRow(
-                title = stringResource(R.string.ambient_slide_duration),
-                subtitle = stringResource(R.string.ambient_slide_duration_subtitle),
-                values = AmbientModeSettings.SLIDE_HOLD_OPTIONS_SECONDS,
-                selected = settings.slideHoldSeconds,
-                label = { stringResource(R.string.ambient_slide_seconds, it) },
-                onSelected = viewModel::setSlideHoldSeconds
-            )
-            SettingsActionRow(
-                title = stringResource(R.string.ambient_mode_source),
-                subtitle = stringResource(
-                    if (denied) R.string.picture_browser_denied else R.string.ambient_mode_source_subtitle
+                title = stringResource(R.string.ambient_artwork_from),
+                subtitle = stringResource(R.string.ambient_artwork_from_subtitle),
+                value = settings.artworkFrom.singleOrNull()?.let { stringResource(it.title) } ?: stringResource(
+                    R.string.ambient_mode_catalogs_count, settings.artworkFrom.size, AmbientArtworkSource.entries.size
                 ),
-                value = sourceLabel(settings.usePhotos),
-                onClick = { showSourceDialog = true }
+                onClick = { showArtworkDialog = true }
             )
-            if (!settings.usePhotos) {
+            if (AmbientArtworkSource.CATALOGS in settings.artworkFrom) {
                 SettingsActionRow(
-                    title = stringResource(R.string.ambient_artwork_from),
-                    subtitle = stringResource(R.string.ambient_artwork_from_subtitle),
-                    value = settings.artworkFrom.singleOrNull()?.let { stringResource(it.title) } ?: stringResource(
-                        R.string.ambient_mode_catalogs_count, settings.artworkFrom.size, AmbientArtworkSource.entries.size
-                    ),
-                    onClick = { showArtworkDialog = true }
-                )
-                if (AmbientArtworkSource.CATALOGS in settings.artworkFrom) {
-                    SettingsActionRow(
-                        title = stringResource(R.string.ambient_mode_catalogs),
-                        subtitle = stringResource(R.string.ambient_mode_catalogs_subtitle),
-                        value = if (selectedCatalogs.isEmpty()) {
-                            stringResource(R.string.ambient_mode_catalogs_default)
-                        } else {
-                            stringResource(
-                                R.string.ambient_mode_catalogs_count,
-                                selectedCatalogs.size,
-                                AmbientModeSettings.MAX_CATALOGS
-                            )
-                        },
-                        enabled = uiState.catalogs.isNotEmpty(),
-                        onClick = { showCatalogsDialog = true }
-                    )
-                }
-            } else if (granted) {
-                SettingsActionRow(
-                    title = stringResource(R.string.ambient_mode_album),
-                    subtitle = stringResource(
-                        if (uiState.albums?.isEmpty() == true) R.string.picture_browser_empty
-                        else R.string.ambient_mode_album_subtitle
-                    ),
-                    value = uiState.albums?.firstOrNull { it.id == settings.photoAlbumId }?.name
-                        ?: stringResource(
-                            // A chosen folder that isn't there now, such as one on an unplugged USB drive.
-                            if (settings.photoAlbumId != null && uiState.albums != null) R.string.ambient_mode_album_missing
-                            else R.string.ambient_mode_album_all
-                        ),
-                    enabled = !uiState.albums.isNullOrEmpty() || settings.photoAlbumId != null,
-                    onClick = { showAlbumDialog = true }
-                )
-            } else {
-                SettingsActionRow(
-                    title = stringResource(R.string.picture_browser_allow),
-                    subtitle = stringResource(R.string.picture_browser_denied),
-                    onClick = { permissionLauncher.launch(imagePermission()) }
+                    title = stringResource(R.string.ambient_mode_catalogs),
+                    subtitle = stringResource(R.string.ambient_mode_catalogs_subtitle),
+                    value = if (selectedCatalogs.isEmpty()) {
+                        stringResource(R.string.ambient_mode_catalogs_default)
+                    } else {
+                        stringResource(
+                            R.string.ambient_mode_catalogs_count,
+                            selectedCatalogs.size,
+                            AmbientModeSettings.MAX_CATALOGS
+                        )
+                    },
+                    enabled = uiState.catalogs.isNotEmpty(),
+                    onClick = { showCatalogsDialog = true }
                 )
             }
+        } else if (granted) {
+            SettingsActionRow(
+                title = stringResource(R.string.ambient_mode_album),
+                subtitle = stringResource(
+                    if (uiState.albums?.isEmpty() == true) R.string.picture_browser_empty
+                    else R.string.ambient_mode_album_subtitle
+                ),
+                value = uiState.albums?.firstOrNull { it.id == settings.photoAlbumId }?.name
+                    ?: stringResource(
+                        // A chosen folder that isn't there now, such as one on an unplugged USB drive.
+                        if (settings.photoAlbumId != null && uiState.albums != null) R.string.ambient_mode_album_missing
+                        else R.string.ambient_mode_album_all
+                    ),
+                enabled = !uiState.albums.isNullOrEmpty() || settings.photoAlbumId != null,
+                onClick = { showAlbumDialog = true }
+            )
+        } else {
+            SettingsActionRow(
+                title = stringResource(R.string.picture_browser_allow),
+                subtitle = stringResource(R.string.picture_browser_denied),
+                onClick = { permissionLauncher.launch(imagePermission()) }
+            )
         }
     }
+
 
     if (showTimeoutDialog) {
         SettingsSingleChoiceDialog(

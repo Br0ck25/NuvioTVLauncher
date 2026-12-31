@@ -18,7 +18,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.navigation.compose.rememberNavController
-import com.nuvio.tv.livetv.ui.LocalSideMenuFit
 import com.nuvio.tv.mobile.LocalPhonePages
 import com.nuvio.tv.mobile.MobileMode
 import com.nuvio.tv.ui.testing.asTelevision
@@ -64,7 +63,7 @@ class StillBlurTest {
         val pages = listOf("Home", "Search", "Settings").map { DrawerItem(it, it, icon = Icons.Default.Settings) }
         compose.setContent {
             NuvioTheme {
-                CompositionLocalProvider(LocalSideMenuFit provides true, LocalContentFocusRequester provides remember { FocusRequester() }, LocalPhonePages provides {
+                CompositionLocalProvider(LocalContentFocusRequester provides remember { FocusRequester() }, LocalPhonePages provides {
                     Row(Modifier.fillMaxSize()) { repeat(96) { Box(Modifier.weight(1f).fillMaxHeight().background(if (it % 2 == 0) Color.White else Color.Black)) } }
                 }) {
                     ModernSidebarScaffold(

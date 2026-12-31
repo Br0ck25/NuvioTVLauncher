@@ -179,8 +179,8 @@ class LiveTvMenuProfilePreferencesTest {
         withContext(Dispatchers.Default) { withTimeout(10_000) { while (PhoneOwnMenu.shown == null) delay(20) } }
         assertEquals(null, PhoneOwnMenu.of(1))
 
-        preferences.updateSettings { it.copy(sideMenuFit = false) } // On this phone, before any sync
-        assertEquals(false, PhoneOwnMenu.of(1)?.fit)
+        preferences.updateSettings { it.copy(sideMenuLine = false) } // On this phone, before any sync
+        assertEquals(false, PhoneOwnMenu.of(1)?.line)
         PhoneOwnMenu.drop(1)
 
         val tv = preferences.exportForSync()
@@ -199,24 +199,24 @@ class LiveTvMenuProfilePreferencesTest {
 
     @Test
     fun `a phone's own menu is read back as it was saved`() {
-        val menu = OwnMenu("YOUTUBE,HOME", "APPS", "YOUTUBE", false, false, false, false, true, false, false, false, "OFF", "a.b\nc.d")
+        val menu = OwnMenu("YOUTUBE,HOME", "APPS", "YOUTUBE", false, false, false, false, true, false, false, "OFF", "a.b\nc.d")
         assertEquals(menu, OwnMenu.decode(menu.encode()))
         assertEquals(null, OwnMenu.decode("not json"))
     }
 
     @Test
     fun `a profile follows the first profile's menu choice until it has its own`() = runTest {
-        assertTrue(preferences.currentSettings().sideMenuFit)
-        preferences.updateSettings { it.copy(sideMenuFit = false) }
+        assertTrue(preferences.currentSettings().sideMenuLine)
+        preferences.updateSettings { it.copy(sideMenuLine = false) }
         activeProfile.value = 2
-        assertFalse(preferences.currentSettings().sideMenuFit)
-        preferences.updateSettings { it.copy(sideMenuFit = true) }
-        assertTrue(preferences.currentSettings().sideMenuFit)
+        assertFalse(preferences.currentSettings().sideMenuLine)
+        preferences.updateSettings { it.copy(sideMenuLine = true) }
+        assertTrue(preferences.currentSettings().sideMenuLine)
         activeProfile.value = 1
-        assertFalse(preferences.currentSettings().sideMenuFit)
+        assertFalse(preferences.currentSettings().sideMenuLine)
         preferences.copyProfileChoices(sourceId = 1, targetId = 2)
         activeProfile.value = 2
-        assertFalse(preferences.currentSettings().sideMenuFit)
+        assertFalse(preferences.currentSettings().sideMenuLine)
     }
 
     @Test
@@ -274,7 +274,7 @@ class LiveTvMenuProfilePreferencesTest {
             it.copy(
                 showInSidebar = false, onDemandEnabled = false, recordingsInSidebar = false,
                 sideMenuOrder = "HOME,SPORTS", openOn = "SPORTS", sideMenuHidden = "SEARCH",
-                calendarInMenu = true, sideMenuLine = false, sideMenuFit = false
+                calendarInMenu = true, sideMenuLine = false
             )
         }
         preferences.setSportsShowInSidebar(false)
@@ -291,7 +291,6 @@ class LiveTvMenuProfilePreferencesTest {
         assertEquals("SEARCH", copied.sideMenuHidden)
         assertTrue(copied.calendarInMenu)
         assertFalse(copied.sideMenuLine)
-        assertFalse(copied.sideMenuFit)
         assertFalse(preferences.sportsShowInSidebarNow())
 
         // The copy is the second profile's own from then on.

@@ -38,6 +38,14 @@ internal fun settingsSearchCatalogue(
     fun playback(section: PlaybackSection, items: SettingsSearchGroup.() -> Unit) =
         group(SettingsCategory.PLAYBACK, section.name, string(section.title), items = items)
 
+    val upright = com.nuvio.tv.mobile.MobileMode.scaffoldShown
+    val pieces = LookPiece.shown(upright, essentialMode)
+
+    /** A piece of Themes & Look, whose page a result opens. */
+    fun look(piece: LookPiece, items: SettingsSearchGroup.() -> Unit) {
+        if (piece in pieces) group(SettingsCategory.APPEARANCE, piece.name, string(piece.title), items = items)
+    }
+
     fun layout(section: LayoutSection, items: SettingsSearchGroup.() -> Unit) =
         group(SettingsCategory.LAYOUT, section.name, string(section.title), items = items)
 
@@ -107,37 +115,6 @@ internal fun settingsSearchCatalogue(
         row(R.string.iptv_settings_play_straight_from_my_provider, R.string.iptv_settings_play_on_a_title_opened_from_on_demand)
         row(R.string.iptv_settings_use_posters_from_my_addons, R.string.iptv_settings_your_addons_posters_where_they_have_the_title)
     }
-    live(SettingsCategory.LIVE_TV, LiveTvPage.GUIDE, "layout") {
-        row(R.string.iptv_settings_show_info_panel, R.string.iptv_settings_the_panel_with_the_highlighted_show_s_poster)
-        row(R.string.iptv_settings_show_preview_window, R.string.iptv_settings_the_small_video_of_the_highlighted_channel_in)
-        row(R.string.iptv_settings_modern_size, R.string.iptv_settings_modern_size_summary)
-        row(R.string.iptv_settings_modern_full_bar, R.string.iptv_settings_modern_full_bar_summary)
-        row(R.string.iptv_settings_modern_flags, R.string.iptv_settings_modern_flags_summary)
-        row(R.string.iptv_settings_smaller_info_panel_preview, R.string.iptv_settings_shrinks_the_top_of_the_guide_to_about)
-        row(R.string.iptv_settings_show_posters, R.string.iptv_settings_posters_for_what_s_on_from_your_addons)
-        row(R.string.iptv_settings_show_playlist_name_in_info_panel, R.string.iptv_settings_which_playlist_the_highlighted_channel_comes_from)
-        row(R.string.iptv_settings_show_channel_name_logo, R.string.iptv_settings_the_channel_line_at_the_top_of_the)
-        row(R.string.iptv_settings_show_live_catch_up_tags, R.string.iptv_settings_the_small_tags_beside_the_channel_name)
-        row(R.string.iptv_settings_show_title, R.string.iptv_settings_the_big_show_title)
-        row(R.string.iptv_settings_show_start_end_time, R.string.iptv_settings_like_8_00_pm_9_00_pm)
-        row(R.string.iptv_settings_show_time_left, R.string.iptv_settings_like_25_min_left)
-        row(R.string.iptv_settings_show_category, R.string.iptv_settings_like_drama_or_sports)
-        row(R.string.iptv_settings_show_progress_bar, R.string.iptv_settings_how_far_into_the_show_you_are)
-        row(R.string.iptv_settings_show_description, R.string.iptv_settings_the_text_about_the_show)
-        row(R.string.mui_disp_artwork, R.string.mui_disp_artwork_note)
-        row(R.string.iptv_settings_show_channel_names, R.string.iptv_settings_off_just_numbers_and_logos_which_leaves_more)
-        row(R.string.iptv_settings_two_line_channel_names, R.string.iptv_settings_two_line_channel_names_desc)
-        row(R.string.iptv_settings_detailed_guide_rows, R.string.iptv_settings_detailed_guide_rows_desc)
-        row(R.string.iptv_settings_show_channel_numbers, R.string.iptv_settings_the_number_in_front_of_each_channel)
-        row(R.string.iptv_settings_show_channel_logos, R.string.iptv_settings_the_logo_in_front_of_each_channel_name)
-        row(R.string.iptv_settings_outline_the_playing_channel, R.string.iptv_settings_a_red_outline_around_the_channel_you_re)
-        row(R.string.iptv_settings_show_times_in_the_guide, R.string.iptv_settings_each_show_s_start_and_end_time_under)
-        row(R.string.iptv_settings_show_episode_numbers, R.string.iptv_settings_episode_numbers_like_s2_e5_after_show_titles)
-        row(R.string.iptv_settings_show_the_now_line, R.string.iptv_settings_the_line_that_marks_the_current_time_across)
-        row(R.string.iptv_settings_quality_badges, R.string.iptv_settings_4k_fhd_hd_or_sd_next_to_channels)
-        row(R.string.iptv_settings_frame_rate_on_the_info_bar, R.string.iptv_settings_shows_how_smooth_the_channel_is_25_30)
-        row(R.string.iptv_settings_24_hour_clock, R.string.iptv_settings_times_like_20_30_instead_of_8_30)
-    }
     live(SettingsCategory.LIVE_TV, LiveTvPage.PLAYBACK, "watching") {
         row(R.string.iptv_settings_open_live_tv_on, R.string.iptv_settings_open_live_tv_on_summary)
         row(R.string.mui_set_open_tab, R.string.mui_set_open_tab_summary)
@@ -159,7 +136,6 @@ internal fun settingsSearchCatalogue(
         row(R.string.iptv_settings_reverse_channel_up_down, R.string.iptv_settings_up_goes_to_the_previous_channel_instead_of)
         row(R.string.iptv_settings_quick_channels, R.string.iptv_settings_shortcuts_under_the_play_bar_press_ok_while)
         row(R.string.iptv_backup_order_title, R.string.iptv_backup_order_row_subtitle)
-        row(R.string.iptv_settings_play_bar_background, R.string.iptv_settings_how_dark_the_play_bar_is_standard_or)
         row(R.string.iptv_settings_info_bar_stays_for, R.string.iptv_settings_how_long_the_show_info_stays_on_screen)
     }
     live(SettingsCategory.LIVE_TV, LiveTvPage.PLAYBACK, "picture") {
@@ -181,7 +157,6 @@ internal fun settingsSearchCatalogue(
         row(R.string.iptv_settings_past_shows_kept, R.string.iptv_settings_how_far_back_the_guide_keeps_shows_for)
     }
     live(SettingsCategory.LIVE_TV, LiveTvPage.INTEGRATION, "nuvio") {
-        row(R.string.iptv_settings_card_shape, R.string.iptv_settings_match_your_launcher_s_row_wide_for_google)
         row(R.string.iptv_settings_live_tv_row_on_the_home_screen, R.string.iptv_settings_for_this_profile_tucked_above_your_top_row)
         row(R.string.iptv_settings_hide_channels_with_no_listings, R.string.iptv_settings_leaves_out_channels_showing_only_programming_or_no)
     }
@@ -218,13 +193,122 @@ internal fun settingsSearchCatalogue(
         add(SettingsSearchResult(SettingsCategory.APPEARANCE, string(R.string.appearance_color_theme), it, string(R.string.appearance_color_theme_subtitle)))
     }
     group(SettingsCategory.APPEARANCE) {
-        row(R.string.appearance_settings_style, R.string.appearance_settings_style_subtitle)
-        row(R.string.appearance_launcher_theme, R.string.appearance_launcher_theme_subtitle)
+        row(R.string.appearance_launcher_theme)
+        row(R.string.my_themes_add, R.string.my_themes_about)
+        // A result shows its breadcrumb: the words after a row's own are what it was called before.
+        row(string(R.string.look_black_background), string(R.string.appearance_amoled_mode_subtitle) + " AMOLED Mode, Pure Black Surfaces")
+    }
+    look(LookPiece.SIDEBAR) {
+        if (!phone) row(string(R.string.layout_modern_sidebar), string(R.string.look_modern) + " " + string(R.string.theme_classic))
+        if (menuBlurs) row(R.string.layout_modern_sidebar_blur, R.string.layout_modern_sidebar_glass_sub)
+        if (!phone) row(string(R.string.look_hide_until_opened), string(R.string.look_hide_until_opened_sub) + " Hide Floating Pill, Collapse Sidebar")
+        if (!phone) row(R.string.side_menu_logo, R.string.side_menu_logo_desc)
+        row(string(R.string.look_divider_lines), string(R.string.look_divider_lines_sub) + " Line Above Live TV, Line Above nuTube")
+    }
+    look(LookPiece.MENU_BAR) {
+        row(string(R.string.phone_bar_style), "Bottom Bar Style, Adaptive, Always Expanded, Always Compact, Classic")
+        row(R.string.phone_app_bar, R.string.phone_app_bar_sub)
+    }
+    look(LookPiece.QUICK_SETTINGS) {
+        row(R.string.launcher_settings_top_bar_order)
+        row(R.string.launcher_settings_hidden_tiles, R.string.launcher_settings_hidden_tiles_desc)
+    }
+    look(LookPiece.HOME) {
+        row(R.string.layout_fullscreen_hero_backdrop, R.string.layout_fullscreen_hero_backdrop_sub)
+        if (!com.nuvio.tv.mobile.MobileMode.phoneDevice && !com.nuvio.tv.mobile.MobileMode.scaffoldShown) row(R.string.layout_background_mode, R.string.layout_background_mode_sub)
+        row(R.string.layout_classic_focus_gradient, R.string.layout_classic_focus_gradient_sub)
+        row(R.string.layout_show_hero, R.string.layout_show_hero_sub)
+        row(R.string.layout_addon_name, R.string.layout_addon_name_sub)
+        row(R.string.layout_catalog_type, R.string.layout_catalog_type_sub)
+        row(R.string.layout_overall_ratings)
+    }
+    look(LookPiece.POSTERS) {
+        row(R.string.layout_card_width)
+        row(R.string.layout_card_radius)
+        row(R.string.layout_landscape_posters, R.string.layout_landscape_posters_sub)
+        row(R.string.layout_always_show_landscape_clearlogo, R.string.layout_always_show_landscape_clearlogo_sub)
+        row(R.string.layout_show_library_badge, R.string.layout_show_library_badge_sub)
+        row(R.string.layout_poster_labels, R.string.layout_modern_poster_labels_sub)
+        row(R.string.layout_expand_poster, R.string.layout_expand_poster_sub)
+        row(R.string.nutube_card_size, R.string.nutube_card_size_desc)
+    }
+    look(LookPiece.TITLE_PAGES) {
+        if (!com.nuvio.tv.mobile.MobileMode.scaffoldShown) row(R.string.layout_background_mode, R.string.layout_background_mode_sub)
+        row(R.string.layout_episode_options_overlay, R.string.layout_episode_options_overlay_sub)
+        row(R.string.layout_season_posters, R.string.layout_season_posters_sub)
+        row(R.string.layout_blur_unwatched, R.string.layout_blur_unwatched_sub)
+        row(R.string.layout_episode_ratings, R.string.layout_episode_ratings_sub)
+        row(R.string.settings_stream_size_badges_title, R.string.settings_stream_size_badges_description)
+        row(R.string.settings_stream_badge_position_title)
+        row(R.string.settings_stream_badge_urls_title)
+        row(R.string.settings_stream_badges_in_player_title, R.string.settings_stream_badges_in_player_description)
+        row(R.string.settings_stream_player_badges_title)
+        row(R.string.settings_stream_addon_logo_title, R.string.settings_stream_addon_logo_description)
+    }
+    look(LookPiece.APPS) {
+        row(R.string.launcher_settings_tile_style, R.string.launcher_settings_tile_style_desc)
+        row(R.string.launcher_settings_menu_tile_style, R.string.launcher_settings_menu_tile_style_desc)
+        row(R.string.launcher_settings_app_names, R.string.launcher_settings_app_names_desc)
+        row(R.string.launcher_settings_row_size, R.string.launcher_settings_row_size_desc)
+        row(R.string.launcher_settings_row_orientation, R.string.launcher_settings_row_orientation_desc)
+        row(R.string.launcher_settings_app_background)
+        row(R.string.launcher_settings_wallpaper, R.string.launcher_settings_wallpaper_desc)
+        row(R.string.appearance_icon_pack_row_title, R.string.launcher_settings_icon_pack_desc)
+    }
+    look(LookPiece.SETTINGS) {
         row(R.string.appearance_settings_theme, R.string.appearance_settings_theme_subtitle)
-        row(R.string.appearance_amoled_mode, R.string.appearance_amoled_mode_subtitle)
-        row(R.string.appearance_app_icon_and_banner, R.string.appearance_app_icon_and_banner_subtitle)
+        if (!upright) row(R.string.appearance_settings_style, R.string.appearance_settings_style_subtitle)
+    }
+    look(LookPiece.LIVE_TV) {
+        row(R.string.iptv_settings_guide_sports_background, R.string.iptv_settings_the_backdrop_behind_the_tv_guide_and_the)
+        row(string(R.string.mui_disp_darkness), string(R.string.look_darkness_sub) + " Guide Darkness, Play Bar Background")
+        row(R.string.iptv_settings_card_shape, R.string.iptv_settings_match_your_launcher_s_row_wide_for_google)
+        row(R.string.iptv_settings_show_info_panel, R.string.iptv_settings_the_panel_with_the_highlighted_show_s_poster)
+        row(R.string.iptv_settings_show_preview_window, R.string.iptv_settings_the_small_video_of_the_highlighted_channel_in)
+        row(R.string.iptv_settings_modern_size, R.string.iptv_settings_modern_size_summary)
+        row(R.string.iptv_settings_modern_full_bar, R.string.iptv_settings_modern_full_bar_summary)
+        row(R.string.iptv_settings_modern_flags, R.string.iptv_settings_modern_flags_summary)
+        row(R.string.iptv_settings_smaller_info_panel_preview, R.string.iptv_settings_shrinks_the_top_of_the_guide_to_about)
+        row(R.string.iptv_settings_show_posters, R.string.iptv_settings_posters_for_what_s_on_from_your_addons)
+        row(R.string.iptv_settings_show_playlist_name_in_info_panel, R.string.iptv_settings_which_playlist_the_highlighted_channel_comes_from)
+        row(R.string.iptv_settings_show_channel_name_logo, R.string.iptv_settings_the_channel_line_at_the_top_of_the)
+        row(R.string.iptv_settings_show_live_catch_up_tags, R.string.iptv_settings_the_small_tags_beside_the_channel_name)
+        row(R.string.iptv_settings_show_title, R.string.iptv_settings_the_big_show_title)
+        row(R.string.iptv_settings_show_start_end_time, R.string.iptv_settings_like_8_00_pm_9_00_pm)
+        row(R.string.iptv_settings_show_time_left, R.string.iptv_settings_like_25_min_left)
+        row(R.string.iptv_settings_show_category, R.string.iptv_settings_like_drama_or_sports)
+        row(R.string.iptv_settings_show_progress_bar, R.string.iptv_settings_how_far_into_the_show_you_are)
+        row(R.string.iptv_settings_show_description, R.string.iptv_settings_the_text_about_the_show)
+        row(R.string.mui_disp_artwork, R.string.mui_disp_artwork_note)
+        row(R.string.iptv_settings_show_channel_names, R.string.iptv_settings_off_just_numbers_and_logos_which_leaves_more)
+        row(R.string.iptv_settings_two_line_channel_names, R.string.iptv_settings_two_line_channel_names_desc)
+        row(R.string.iptv_settings_detailed_guide_rows, R.string.iptv_settings_detailed_guide_rows_desc)
+        row(R.string.iptv_settings_show_channel_numbers, R.string.iptv_settings_the_number_in_front_of_each_channel)
+        row(R.string.iptv_settings_show_channel_logos, R.string.iptv_settings_the_logo_in_front_of_each_channel_name)
+        row(R.string.iptv_settings_outline_the_playing_channel, R.string.iptv_settings_a_red_outline_around_the_channel_you_re)
+        row(R.string.iptv_settings_show_times_in_the_guide, R.string.iptv_settings_each_show_s_start_and_end_time_under)
+        row(R.string.iptv_settings_show_episode_numbers, R.string.iptv_settings_episode_numbers_like_s2_e5_after_show_titles)
+        row(R.string.iptv_settings_show_the_now_line, R.string.iptv_settings_the_line_that_marks_the_current_time_across)
+        row(R.string.iptv_settings_quality_badges, R.string.iptv_settings_4k_fhd_hd_or_sd_next_to_channels)
+        row(R.string.iptv_settings_frame_rate_on_the_info_bar, R.string.iptv_settings_shows_how_smooth_the_channel_is_25_30)
+        row(R.string.iptv_settings_24_hour_clock, R.string.iptv_settings_times_like_20_30_instead_of_8_30)
+    }
+    look(LookPiece.PLAYER) {
+        row(R.string.sub_appearance, R.string.sub_appearance_desc)
+        row(R.string.sub_hdr_style, R.string.sub_hdr_style_sub)
+        row(R.string.sub_hdr_dim_player_controls, R.string.sub_hdr_dim_player_controls_sub)
+        row(R.string.playback_loading_overlay, R.string.playback_loading_overlay_sub)
+        row(R.string.playback_show_loading_status, R.string.playback_show_loading_status_sub)
+        row(R.string.playback_pause_overlay, R.string.playback_pause_overlay_sub)
+        row(R.string.playback_osd_clock, R.string.playback_show_clock_sub)
+    }
+    look(LookPiece.TEXT) {
         row(R.string.appearance_font, R.string.appearance_font_subtitle)
-        row(R.string.appearance_language, R.string.appearance_language_subtitle)
+        if (!upright) row(R.string.launcher_settings_interface_size, R.string.launcher_settings_interface_size_desc)
+        if (!upright) row(R.string.launcher_settings_text_size, R.string.launcher_settings_text_size_desc)
+    }
+    look(LookPiece.APP_ICON) { row(R.string.appearance_app_icon_and_banner, R.string.appearance_app_icon_and_banner_subtitle) }
+    look(LookPiece.SCREENSAVER) {
         row(R.string.ambient_mode_title, R.string.ambient_mode_enabled_subtitle)
         row(R.string.ambient_mode_music_title, R.string.ambient_mode_music_subtitle)
         row(R.string.ambient_mode_timeout, R.string.ambient_mode_timeout_subtitle)
@@ -235,16 +319,10 @@ internal fun settingsSearchCatalogue(
         row(R.string.ambient_slide_duration, R.string.ambient_slide_duration_subtitle)
         row(R.string.ambient_artwork_from, R.string.ambient_artwork_from_subtitle)
     }
+    group(SettingsCategory.ADVANCED) { row(R.string.appearance_language, R.string.appearance_language_subtitle) }
     group(SettingsCategory.DEFAULT_LAUNCHER) {
         row(R.string.launcher_settings_home_button)
         row(R.string.launcher_settings_apps_row_shown, R.string.launcher_settings_apps_row_shown_desc)
-        row(R.string.launcher_settings_tile_style, R.string.launcher_settings_tile_style_desc)
-        row(R.string.launcher_settings_menu_tile_style, R.string.launcher_settings_menu_tile_style_desc)
-        row(R.string.launcher_settings_app_names, R.string.launcher_settings_app_names_desc)
-        row(R.string.launcher_settings_row_size, R.string.launcher_settings_row_size_desc)
-        row(R.string.launcher_settings_row_orientation, R.string.launcher_settings_row_orientation_desc)
-        row(R.string.launcher_settings_app_background)
-        row(R.string.launcher_settings_wallpaper, R.string.launcher_settings_wallpaper_desc)
         row(R.string.launcher_settings_now_playing_card, R.string.launcher_settings_now_playing_card_desc)
         row(R.string.launcher_settings_resume_after_video, R.string.launcher_settings_resume_after_video_desc)
         row(R.string.launcher_settings_now_playing_controls, R.string.launcher_settings_now_playing_controls_desc)
@@ -349,24 +427,6 @@ internal fun settingsSearchCatalogue(
     group(SettingsCategory.SIDE_MENU, label = string(if (phone) R.string.side_menu_startup_sync else R.string.iptv_side_menu_when_the_app_starts)) {
         row(string(R.string.iptv_settings_open_the_app_on), string(R.string.phone_menu_start_hint) + " When the App Starts, opening page")
         if (phone) row(string(if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) R.string.phone_sync_menu_bar else R.string.phone_same_menu), string(R.string.phone_same_menu_on) + " Same Menu as the Launcher, Sidebar")
-        if (phone && com.nuvio.tv.mobile.MobileMode.scaffoldShown) {
-            row(string(R.string.phone_bar_style), "Bottom Bar Style, Adaptive, Always Expanded, Always Compact, Classic")
-            row(R.string.phone_app_bar, R.string.phone_app_bar_sub)
-        }
-    }
-    group(SettingsCategory.SIDE_MENU, label = string(R.string.iptv_settings_look)) {
-        val before = " How the Menu Looks, Sidebar & Navigation"
-        fun look(title: Int, description: Int) = row(string(title), string(description) + before)
-        if (!essentialMode) { // As LayoutSidebarSection
-            if (!phone) look(R.string.layout_modern_sidebar, R.string.layout_modern_sidebar_sub)
-            if (menuBlurs) look(R.string.layout_modern_sidebar_blur, R.string.layout_modern_sidebar_glass_sub)
-            if (!phone) look(R.string.layout_hide_floating_pill, R.string.layout_hide_floating_pill_sub)
-            if (!phone) look(R.string.layout_collapse_sidebar, R.string.layout_collapse_sidebar_sub)
-        }
-        look(R.string.iptv_settings_line_above_live_tv, R.string.iptv_settings_line_above_live_tv_subtitle)
-        if (!phone) look(R.string.side_menu_line_above_nutube, R.string.side_menu_line_above_nutube_desc)
-        if (!phone) look(R.string.side_menu_logo, R.string.side_menu_logo_desc)
-        look(R.string.iptv_side_menu_shrink_the_menu_to_fit, R.string.iptv_side_menu_when_there_are_more_pages_than_fit_on)
     }
     group(SettingsCategory.NOTIFICATIONS) {
         row(R.string.alerts_allow, R.string.alerts_allow_sub)
@@ -411,10 +471,6 @@ internal fun settingsSearchCatalogue(
             row(R.string.playback_share_openings, R.string.playback_share_openings_sub)
         }
         playback(PlaybackSection.PLAYER_INTERFACE) {
-            row(R.string.playback_loading_overlay, R.string.playback_loading_overlay_sub)
-            row(R.string.playback_show_loading_status, R.string.playback_show_loading_status_sub)
-            row(R.string.playback_pause_overlay, R.string.playback_pause_overlay_sub)
-            row(R.string.playback_osd_clock, R.string.playback_show_clock_sub)
             row(R.string.playback_parental_guide, R.string.playback_parental_guide_sub)
             row(R.string.playback_exo_chapters_title, R.string.playback_exo_chapters_sub)
             row(R.string.playback_chapter_title_title, R.string.playback_chapter_title_sub)
@@ -443,9 +499,6 @@ internal fun settingsSearchCatalogue(
             row(R.string.sub_use_forced_subtitles, R.string.sub_use_forced_subtitles_desc)
             row(R.string.sub_show_only_preferred_languages)
             row(R.string.sub_strip_sdh, R.string.sub_strip_sdh_desc)
-            row(R.string.sub_appearance, R.string.sub_appearance_desc)
-            row(R.string.sub_hdr_style, R.string.sub_hdr_style_sub)
-            row(R.string.sub_hdr_dim_player_controls, R.string.sub_hdr_dim_player_controls_sub)
             row(R.string.sub_libass, R.string.sub_libass_sub)
         }
         playback(PlaybackSection.SEEK_THUMBNAILS) {
@@ -499,22 +552,10 @@ internal fun settingsSearchCatalogue(
             row(R.string.tv_setup_apply_title)
         }
     }
-    if (!essentialMode) layout(LayoutSection.HOME_LAYOUT) {
-            row(R.string.launcher_settings_interface_size, R.string.launcher_settings_interface_size_desc)
-            row(R.string.launcher_settings_text_size, R.string.launcher_settings_text_size_desc)
-            row(R.string.layout_fullscreen_hero_backdrop, R.string.layout_fullscreen_hero_backdrop_sub)
-            if (!com.nuvio.tv.mobile.MobileMode.phoneDevice && !com.nuvio.tv.mobile.MobileMode.scaffoldShown) row(R.string.layout_background_mode, R.string.layout_background_mode_sub)
-            row(R.string.layout_classic_focus_gradient, R.string.layout_classic_focus_gradient_sub)
-            row(R.string.layout_show_hero, R.string.layout_show_hero_sub)
-    }
     if (!essentialMode) layout(LayoutSection.HOME_CONTENT) {
             row(R.string.settings_home_screen_rows, R.string.settings_home_screen_rows_subtitle)
             row(R.string.collections_card_title, R.string.collections_card_subtitle)
-            row(R.string.layout_poster_labels, R.string.layout_modern_poster_labels_sub)
-            row(R.string.layout_addon_name, R.string.layout_addon_name_sub)
-            row(R.string.layout_catalog_type, R.string.layout_catalog_type_sub)
             row(R.string.layout_hide_unreleased, R.string.layout_hide_unreleased_sub)
-            row(R.string.layout_overall_ratings)
             row(R.string.layout_hero_description_auto_scroll, R.string.layout_hero_description_auto_scroll_sub)
     }
     if (!essentialMode) layout(LayoutSection.CONTINUE_WATCHING) {
@@ -524,16 +565,7 @@ internal fun settingsSearchCatalogue(
             row(R.string.layout_cw_click_action, R.string.layout_cw_click_action_sub)
             row(R.string.layout_cw_sort_mode, R.string.layout_cw_sort_mode_sub)
     }
-    if (!essentialMode) layout(LayoutSection.POSTER_CARD) {
-            row(R.string.layout_landscape_posters, R.string.layout_landscape_posters_sub)
-            row(R.string.layout_always_show_landscape_clearlogo, R.string.layout_always_show_landscape_clearlogo_sub)
-    }
     if (!essentialMode) layout(LayoutSection.DETAIL_PAGE) {
-            if (!com.nuvio.tv.mobile.MobileMode.scaffoldShown) row(R.string.layout_background_mode, R.string.layout_background_mode_sub)
-            row(R.string.layout_episode_options_overlay, R.string.layout_episode_options_overlay_sub)
-            row(R.string.layout_season_posters, R.string.layout_season_posters_sub)
-            row(R.string.layout_blur_unwatched, R.string.layout_blur_unwatched_sub)
-            row(R.string.layout_episode_ratings, R.string.layout_episode_ratings_sub)
             row(R.string.audio_autoplay_trailers, R.string.audio_autoplay_trailers_sub)
             row(R.string.layout_trailer_play_in_background, R.string.layout_trailer_play_in_background_sub)
             row(R.string.layout_trailer_pause_on_scroll, R.string.layout_trailer_pause_on_scroll_sub)
@@ -542,14 +574,6 @@ internal fun settingsSearchCatalogue(
             row(R.string.layout_trailer_button, R.string.layout_trailer_button_sub)
             row(R.string.layout_prefer_external_meta, R.string.layout_prefer_external_meta_sub)
             row(R.string.layout_show_full_release_date, R.string.layout_show_full_release_date_sub)
-    }
-    if (!essentialMode) layout(LayoutSection.STREAMS) {
-            row(R.string.settings_stream_size_badges_title, R.string.settings_stream_size_badges_description)
-            row(R.string.settings_stream_badge_position_title)
-            row(R.string.settings_stream_badge_urls_title)
-            row(R.string.settings_stream_badges_in_player_title, R.string.settings_stream_badges_in_player_description)
-            row(R.string.settings_stream_player_badges_title)
-            row(R.string.settings_stream_addon_logo_title, R.string.settings_stream_addon_logo_description)
     }
 }.distinctBy { Triple(it.category, it.title, it.destination) }
 

@@ -106,7 +106,7 @@
     <string name="error_state_possible_fix">Možná oprava: %1$s</string>
     <string name="error_state_fix_retry_soon">zkuste to znovu za chvíli.</string>
     <string name="error_state_issue_no_metadata_any_addon">Toto ID nemohlo načíst podrobnosti, protože žádný z nainstalovaných doplňků nevrátil metadata.</string>
-    <string name="error_state_fix_no_metadata_any_addon">zkuste jiný doplněk, vypněte \"Preferovat externí meta doplněk\" v nastavení rozvržení nebo ověřte, že nainstalovaný doplněk podporuje toto ID.</string>
+    <string name="error_state_fix_no_metadata_any_addon">zkuste jiný doplněk, vypněte \"Preferovat externí meta doplněk\" v nastavení Domovský obsah nebo ověřte, že nainstalovaný doplněk podporuje toto ID.</string>
     <string name="error_state_prefix_no_supported_metadata">"Žádný nainstalovaný doplněk nepodporuje metadata pro "</string>
     <string name="error_state_prefix_no_addon_for_id">Žádný nainstalovaný doplněk nemohl poskytnout metadata pro id=</string>
     <string name="error_state_fix_no_supported_metadata">nainstalujte nebo aktualizujte doplněk, který podporuje tento typ obsahu, a zkuste to znovu.</string>
@@ -312,8 +312,8 @@
     <string name="appearance_font_subtitle">Vyberte si preferované písmo</string>
     <string name="appearance_font_dialog_title">Vybrat písmo</string>
 
-    <string name="appearance_title">Vzhled</string>
-    <string name="appearance_subtitle">Vyberte si barevné téma, písmo a jazyk</string>
+    <string name="appearance_title">Motivy a vzhled</string>
+    <string name="appearance_subtitle">Váš motiv a vzhled každé části aplikace</string>
     <string name="appearance_color_theme">Barevné téma</string>
     <string name="appearance_color_theme_subtitle">Vyberte barvu zvýraznění používanou v celé aplikaci</string>
     <string name="theme_color_crimson">Karmínová</string>
@@ -323,9 +323,7 @@
     <string name="theme_color_amber">Jantarová</string>
     <string name="theme_color_rose">Růžová</string>
     <string name="theme_color_white">Bílá</string>
-    <string name="appearance_amoled_mode">AMOLED režim</string>
     <string name="appearance_amoled_mode_subtitle">Použít čistě černou pro pozadí aplikace</string>
-    <string name="appearance_amoled_surfaces_mode">Čistě černé plochy</string>
     <string name="appearance_amoled_surfaces_mode_subtitle">Také udělat karty, panely a kontejnery čistě černé</string>
     <string name="appearance_settings_style">Styl nastavení</string>
     <string name="appearance_settings_style_subtitle">Vyberte, jak budou obrazovky nastavení zobrazeny</string>
@@ -335,8 +333,6 @@
     <string name="settings_style_zen_desc">Jednoduché, ploché rozvržení</string>
     <string name="settings_style_horizon">Horní lišta</string>
     <string name="settings_style_horizon_desc">Navigační karty nahoře</string>
-    <string name="appearance_font_and_language">Písmo a jazyk</string>
-    <string name="appearance_font_and_language_subtitle">Vyberte typ písma a lokalitu používanou v celé aplikaci</string>
     <string name="cd_selected">Vybráno</string>
 
     <string name="about_title">O aplikaci</string>
@@ -747,8 +743,6 @@
     <string name="autoplay_regex_presets">Předvolby</string>
     <string name="autoplay_invalid_regex">Neplatný vzor regex</string>
 
-    <string name="layout_title">Nastavení rozvržení</string>
-    <string name="layout_subtitle">Upravit domovské rozvržení, viditelnost obsahu a chování plakátů</string>
     <string name="layout_classic">Klasické zobrazení</string>
     <string name="layout_grid">Zobrazení mřížky</string>
     <string name="layout_modern">Moderní zobrazení</string>
@@ -756,17 +750,13 @@
     <string name="layout_grid_desc">Procházet vše ve svislé mřížce se sekcí hrdiny</string>
     <string name="layout_modern_desc">Pevný hrdina s jedním aktivním řádkem pro rychlejší procházení</string>
     <string name="layout_section_home">Domovské rozvržení</string>
-    <string name="layout_section_home_desc">Vyberte strukturu a zdroj hrdiny.</string>
     <string name="layout_landscape_posters">Plakáty na šířku</string>
     <string name="layout_landscape_posters_sub">Přepínat mezi kartami na výšku a na šířku pro Moderní zobrazení.</string>
     <string name="layout_hero_catalogs">Katalogy hrdiny</string>
     <string name="layout_hero_catalogs_sub">Vyberte jeden nebo více katalogů pro obsah hrdiny.</string>
     <string name="layout_section_content">Domovský obsah</string>
     <string name="layout_section_content_desc">Řídit, co se zobrazuje na domovské stránce a ve vyhledávání.</string>
-    <string name="layout_collapse_sidebar">Sbalit postranní panel</string>
-    <string name="layout_collapse_sidebar_sub">Standardně skrýt postranní panel; zobrazit při zaměření.</string>
     <string name="layout_modern_sidebar">Moderní postranní panel</string>
-    <string name="layout_modern_sidebar_sub">Povolit plovoucí navigaci postranního panelu.</string>
     <string name="layout_modern_sidebar_blur">Rozostření moderního postranního panelu</string>
     <string name="layout_fullscreen_hero_backdrop">Pozadí hrdiny přes celou obrazovku</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Rozšířit pozadí hrdiny, aby vyplnilo celou obrazovku.</string>
@@ -795,7 +785,6 @@
     <string name="layout_section_detail">Stránka podrobností</string>
     <string name="layout_section_detail_desc">Nastavení pro obrazovky podrobností a epizod.</string>
     <string name="layout_section_streams">Streamy</string>
-    <string name="layout_section_streams_desc">Nastavení zobrazení pro výsledky streamů a panely zdrojů přehrávače.</string>
     <string name="layout_section_continue_watching">Pokračovat ve sledování</string>
     <string name="layout_section_continue_watching_desc">Nastavení pro sekci Pokračovat ve sledování.</string>
     <string name="layout_use_episode_thumbnails_cw">Použít miniatury epizod v Pokračovat ve sledování</string>
@@ -833,8 +822,6 @@
     <string name="layout_trailer_muted">Přehrát trailer ztlumený</string>
     <string name="layout_trailer_muted_sub_preview">Ztlumit zvuk traileru během automatického náhledu.</string>
     <string name="layout_trailer_muted_sub_expanded">Ztlumit zvuk traileru v rozšířených kartách.</string>
-    <string name="layout_section_card_style">Karta plakátu</string>
-    <string name="layout_section_card_style_desc">Vyladit šířku karty a poloměr rohů.</string>
     <string name="settings_card_depth_title">Efekt hloubky karty</string>
     <string name="settings_card_depth_description">Přidá osvětlenou horní hranu a jemný lesk obrazovým kartám pro nenápadný pocit hloubky.</string>
     <string name="settings_card_depth_enabled">Zapnout efekt hloubky</string>
@@ -2567,10 +2554,7 @@
     <string name="custom_theme_preview_ring">"Zaměřená položka"</string>
     <string name="appearance_startup_splash">"Úvodní obrazovka"</string>
     <string name="appearance_startup_splash_subtitle">"Po výběru profilu zobrazit logo a ukazatel načítání"</string>
-    <string name="appearance_launcher_artwork">"Grafika spouštěče"</string>
-    <string name="appearance_launcher_artwork_subtitle">"Zvolte, jak se Nuvio zobrazuje na domovské obrazovce televize"</string>
     <string name="ambient_mode_title">"Ambientní režim"</string>
-    <string name="ambient_mode_subtitle">Zobrazuje obrázky filmů a seriálů nebo vlastní fotografie, když je televizor neaktivní</string>
     <string name="ambient_mode_enabled_subtitle">"Po chvíli bez ovládání vyplnit obrazovku pozadími"</string>
     <string name="ambient_mode_timeout">"Spustit po"</string>
     <string name="ambient_mode_timeout_subtitle">"Jak dlouho čekat, než se spustí ambientní režim"</string>
@@ -2737,7 +2721,6 @@
     <string name="playback_mpv_decoding_label">"Dekódování MPV"</string>
     <string name="playback_network_label">"Síť"</string>
     <string name="sub_languages_label">"Jazyky"</string>
-    <string name="sub_style_label">"Styl"</string>
     <string name="autoplay_selected_count">"Vybráno: %1$d"</string>
     <string name="auto_skip_movie_credits">"Závěrečné titulky"</string>
     <string name="auto_skip_movie_credits_sub">"Automaticky přeskočit závěrečné titulky filmu a ponechat scény po titulcích."</string>
@@ -2827,12 +2810,8 @@
     <string name="autoplay_post_play_movie_threshold_sub">"Zvolte, kdy se zobrazí doporučení filmů. Epizody se řídí nastavením prahu další epizody."</string>
     <string name="autoplay_next_episode_fallback">"Náhrada při selhání binge skupiny"</string>
     <string name="autoplay_next_episode_fallback_sub">"Když se nenajde binge skupina, automaticky vybrat první dostupný stream. Když je vypnuto, zobrazí se výběr streamu."</string>
-    <string name="layout_section_card_depth_desc">"Světelná hrana a lesk na obrázkových kartách."</string>
-    <string name="layout_section_custom_poster_desc">"Používat grafiku z externí služby plakátů."</string>
     <string name="layout_hide_calendar">"Skrýt Kalendář"</string>
     <string name="layout_hide_calendar_sub">"Odebrat Kalendář z bočního panelu."</string>
-    <string name="layout_hide_floating_pill">"Skrýt plovoucí pilulku"</string>
-    <string name="layout_hide_floating_pill_sub">"Skrýt plovoucí ukazatel navigace na domovské obrazovce."</string>
     <string name="layout_modern_poster_labels_sub">"Zobrazit název a rok pod plakáty v řádcích na Domů."</string>
     <string name="layout_overall_ratings">"Celkové hodnocení"</string>
     <string name="layout_overall_ratings_sub_on">"Zobrazuje se standardní hodnocení a hodnocení TMDB."</string>

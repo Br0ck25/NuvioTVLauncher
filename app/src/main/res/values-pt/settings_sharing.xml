@@ -166,7 +166,7 @@
     <string name="sharing_f_profile_stream_badge_settings_show_file_size_badges">Mostrar selos de tamanho de arquivo</string>
     <string name="sharing_f_profile_stream_badge_settings_stream_badge_placement">Posição do selo de stream</string>
     <string name="sharing_f_profile_stream_badge_settings_stream_badge_rules">Regras de selos de stream</string>
-    <string name="sharing_f_profile_theme_settings_amoled_mode">@string/appearance_amoled_mode</string>
+    <string name="sharing_f_profile_theme_settings_amoled_mode">@string/look_black_background</string>
     <string name="sharing_f_profile_theme_settings_amoled_surfaces_mode">Superfícies AMOLED</string>
     <string name="sharing_f_shared_livetv_app_icon_color">Cor do ícone do app</string>
     <string name="sharing_f_profile_theme_settings_selected_theme">@string/appearance_color_theme</string>
@@ -212,7 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">Fontes de logo desligadas</string>
     <string name="sharing_f_live_mark_playing_channel">Marcar o canal em reprodução</string>
     <string name="sharing_f_live_overlay_keep_open">Manter lista aberta</string>
-    <string name="sharing_f_live_panel_background">Fundo do painel</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">Canais rápidos: última lista</string>
     <string name="sharing_f_live_panel_row_lists">Listas de Canais rápidos</string>
@@ -352,7 +351,6 @@
     <string name="sharing_f_live_home_row_title">@string/iptv_settings_home_row_title</string>
     <string name="sharing_f_live_open_on">Live TV abre em</string>
     <string name="sharing_f_live_show_in_sidebar">Live TV no menu</string>
-    <string name="sharing_f_live_side_menu_fit">Ajustar menu lateral à tela</string>
     <string name="sharing_f_live_side_menu_hidden">Itens de menu ocultos</string>
     <string name="sharing_f_live_side_menu_line">Linha no menu lateral</string>
     <string name="sharing_f_live_side_menu_order">Ordem do menu</string>

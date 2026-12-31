@@ -18,7 +18,7 @@ import kotlin.math.ceil
 import kotlinx.coroutines.flow.MutableStateFlow
 
 /**
- * Settings → Layout → Home Layout, Interface Size and Text Size: how big everything on Home is, and its text on top of that, in percent.
+ * Settings › Themes & Look › Text & Size, Interface Size and Text Size: how big everything on Home is, and its text on top of that, in percent.
  * The Apps row's and posters' own card sizes still apply; this scales the result.
  */
 internal data class HomeSize(val interfacePercent: Int = 100, val textPercent: Int = 100) {

@@ -35,7 +35,7 @@ class HeroLandingViewModel @Inject constructor(
     private val loader: AmbientSlideLoader
 ) : ViewModel() {
 
-    /** Settings › Layout › Full Hero Carousel. */
+    /** Settings › Themes & Look › Home › Full Hero Carousel. */
     val enabled: StateFlow<Boolean> = layoutPreferenceDataStore.modernHeroLandingEnabled
         .stateIn(viewModelScope, SharingStarted.Eagerly, false)
 

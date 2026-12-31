@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="look_black_background">Crna pozadina</string>
+    <string name="look_fine_tune">"Fino podešavanje"</string>
+    <string name="look_one_theme">Koristi jednu temu svugdje</string>
+    <string name="look_same_as_theme">Isto kao tema</string>
+    <string name="look_posters">Posteri i kartice</string>
+    <string name="look_title_pages">Stranice naslova</string>
+    <string name="look_live">TV uživo i sport</string>
+    <string name="look_player">Plejer i titlovi</string>
+    <string name="look_text">Tekst i veličina</string>
+    <string name="look_modern">Moderno</string>
+    <string name="look_hide_until_opened">Sakrij dok se ne otvori</string>
+    <string name="look_hide_until_opened_sub">Bočna traka se ne vidi dok ne odete na nju</string>
+    <string name="look_divider_lines">Linije razdvajanja</string>
+    <string name="look_divider_lines_sub">Tanke linije između grupa stranica</string>
+    <string name="look_reset">Resetuj: %1$s</string>
+    <string name="look_reset_sub">Vraća ove postavke na početne</string>
+    <string name="look_darkness_sub">Koliko su tamni vodič i traka za reprodukciju</string>
+</resources>

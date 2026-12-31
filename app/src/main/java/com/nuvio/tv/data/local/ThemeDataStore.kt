@@ -1,5 +1,6 @@
 package com.nuvio.tv.data.local
 
+import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
@@ -7,6 +8,7 @@ import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.domain.model.AppFont
 import com.nuvio.tv.domain.model.AppSkin
 import com.nuvio.tv.domain.model.AppTheme
+import com.nuvio.tv.domain.model.BlackBackground
 import com.nuvio.tv.domain.model.CustomThemeColors
 import com.nuvio.tv.domain.model.SettingsUiStyle
 import com.nuvio.tv.domain.model.ThemeChoice
@@ -43,7 +45,12 @@ class ThemeDataStore @Inject constructor(
     private val settingsUiStyleKey = stringPreferencesKey("settings_ui_style")
     private val launcherSkinKey = stringPreferencesKey("launcher_skin")
     private val settingsSkinKey = stringPreferencesKey("settings_skin")
+    /** Whether Settings has the launcher's theme. Unset: it did if both were the same. */
+    private val settingsFollowsKey = booleanPreferencesKey("settings_theme_follows")
     private val myThemesKey = stringPreferencesKey("my_themes")
+
+    private fun Preferences.settingsFollows(): Boolean =
+        this[settingsFollowsKey] ?: ((this[settingsSkinKey] ?: AppSkin.CLASSIC.key) == (this[launcherSkinKey] ?: AppSkin.CLASSIC.key))
 
     val themeSelection: Flow<ThemeSelection> = profileManager.activeProfileId.flatMapLatest { pid ->
         factory.get(pid, FEATURE).data.map { prefs ->
@@ -96,7 +103,7 @@ class ThemeDataStore @Inject constructor(
     /** The themes (Classic, Glass, an added one) of the launcher and of Settings. */
     val skins: Flow<Pair<ThemeChoice, ThemeChoice>> = profileManager.activeProfileId.flatMapLatest { pid ->
         factory.get(pid, FEATURE).data.map { prefs ->
-            Triple(prefs[launcherSkinKey], prefs[settingsSkinKey], prefs[myThemesKey])
+            Triple(prefs[launcherSkinKey], if (prefs.settingsFollows()) prefs[launcherSkinKey] else prefs[settingsSkinKey], prefs[myThemesKey])
         }.distinctUntilChanged().map { (launcher, settings, saved) ->
             // Most profiles use a built-in theme: the added ones are read only for one of them.
             val mine = if (listOf(launcher, settings).any { it?.startsWith(MyTheme.PREFIX) == true }) MyThemes.decode(saved) else emptyList()
@@ -104,12 +111,27 @@ class ThemeDataStore @Inject constructor(
         }
     }
 
-    suspend fun setLauncherSkin(skin: ThemeChoice) {
-        store().edit { prefs -> prefs[launcherSkinKey] = skin.key }
+    /** Whether Settings is drawn in the launcher's theme ("Same as Theme"). */
+    val settingsFollows: Flow<Boolean> = profileManager.activeProfileId.flatMapLatest { pid ->
+        factory.get(pid, FEATURE).data.map { it.settingsFollows() }.distinctUntilChanged()
     }
 
-    suspend fun setSettingsSkin(skin: ThemeChoice) {
-        store().edit { prefs -> prefs[settingsSkinKey] = skin.key }
+    /** The launcher's theme, and that of the pieces that follow it. */
+    suspend fun setLauncherSkin(skin: ThemeChoice) {
+        store().edit { prefs ->
+            val follows = prefs.settingsFollows()
+            prefs[settingsFollowsKey] = follows
+            prefs[launcherSkinKey] = skin.key
+            if (follows) prefs[settingsSkinKey] = skin.key // A device on an older version reads only this
+        }
+    }
+
+    /** A theme of its own for Settings; null: the launcher's. */
+    suspend fun setSettingsSkin(skin: ThemeChoice?) {
+        store().edit { prefs ->
+            prefs[settingsFollowsKey] = skin == null
+            prefs[settingsSkinKey] = skin?.key ?: prefs[launcherSkinKey] ?: AppSkin.CLASSIC.key
+        }
     }
 
     /** Adds [theme], or updates the one of its name and maker. Null: there is no room. */
@@ -123,12 +145,15 @@ class ThemeDataStore @Inject constructor(
         return added
     }
 
-    /** What used it goes back to Classic. */
+    /** The launcher goes back to Classic if it used it, and Settings to the launcher's theme. */
     suspend fun removeTheme(theme: MyTheme) {
         store().edit { prefs ->
             val saved = prefs[myThemesKey]
             prefs[myThemesKey] = MyThemes.encode(MyThemes.decode(saved).filterNot { it.id == theme.id }, MyThemes.removed(saved) + theme.id)
-            for (key in listOf(launcherSkinKey, settingsSkinKey)) if (prefs[key] == theme.key) prefs.remove(key)
+            val follows = prefs.settingsFollows() || prefs[settingsSkinKey] == theme.key
+            prefs[settingsFollowsKey] = follows
+            if (prefs[launcherSkinKey] == theme.key) prefs.remove(launcherSkinKey)
+            if (follows) prefs[settingsSkinKey] = prefs[launcherSkinKey] ?: AppSkin.CLASSIC.key
         }
     }
 
@@ -151,18 +176,14 @@ class ThemeDataStore @Inject constructor(
         }
     }
 
-    suspend fun setAmoledMode(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[amoledModeKey] = enabled
-            if (!enabled) {
-                prefs[amoledSurfacesModeKey] = false
-            }
-        }
+    val blackBackground: Flow<BlackBackground> = profileManager.activeProfileId.flatMapLatest { pid ->
+        factory.get(pid, FEATURE).data.map { prefs -> BlackBackground.of(prefs[amoledModeKey] ?: false, prefs[amoledSurfacesModeKey] ?: false) }
     }
 
-    suspend fun setAmoledSurfacesMode(enabled: Boolean) {
+    suspend fun setBlackBackground(black: BlackBackground) {
         store().edit { prefs ->
-            prefs[amoledSurfacesModeKey] = enabled
+            prefs[amoledModeKey] = black != BlackBackground.OFF
+            prefs[amoledSurfacesModeKey] = black == BlackBackground.EVERYTHING
         }
     }
 

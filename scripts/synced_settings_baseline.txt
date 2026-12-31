@@ -368,7 +368,6 @@ app/src/main/java/com/nuvio/tv/ui/screens/player/audiosync/AudioSubtitleSyncCont
 app/src/main/java/com/nuvio/tv/ui/screens/player/audiosync/AudioSyncFallback.kt "nuvio_audio_sync_settings"
 app/src/main/java/com/nuvio/tv/ui/screens/player/autosync/AutoSyncPreferences.kt PREFS_NAME
 app/src/main/java/com/nuvio/tv/ui/screens/profile/ProfileIdleReturn.kt PREFS
-app/src/main/java/com/nuvio/tv/ui/screens/settings/ThemeSettingsScreen.kt "app_locale"
 app/src/main/java/com/nuvio/tv/ui/screens/settings/TvSetupSection.kt "tv_setup"
 app/src/main/java/com/nuvio/tv/ui/screens/setup/LauncherSetupWizard.kt FILE
 app/src/main/java/com/nuvio/tv/youtube/NuTubeChannelPictures.kt PREFS

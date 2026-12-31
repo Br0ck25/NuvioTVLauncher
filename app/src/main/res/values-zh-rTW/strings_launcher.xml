@@ -185,7 +185,6 @@
     <string name="quick_settings_audio_output">"音訊輸出"</string>
     <string name="quick_settings_accessibility">"無障礙"</string>
     <string name="quick_settings_google_home">"Google Home"</string>
-    <string name="launcher_settings_section_clock_weather">"快速設定"</string>
     <string name="launcher_settings_clock_format_desc">"顯示在首頁、快速設定和螢幕保護程式上。「自動」跟隨電視的日期和時間設定。"</string>
     <string name="launcher_settings_clock_12">"12 小時制"</string>
     <string name="launcher_settings_clock_24">"24 小時制"</string>
@@ -365,7 +364,6 @@
     <string name="layout_hero_landing">"全螢幕主打輪播"</string>
     <string name="layout_hero_landing_sub">"首頁以全螢幕主打輪播開啟，你的各列在下方露出。從各列按上鍵可返回輪播。"</string>
     <string name="launcher_settings_section_apps_desc">"首頁的應用程式列和應用程式頁面：圖塊樣式、大小、背景和圖示包。"</string>
-    <string name="launcher_settings_section_clock_weather_desc">"首頁頂端顯示的內容及其順序，以及那裡和氛圍模式中的時鐘和天氣。"</string>
     <string name="launcher_settings_section_now_playing_desc">"播放內容時首頁顯示什麼。"</string>
     <string name="now_playing_next">"下一個"</string>
     <plurals name="apps_hidden_note">
@@ -419,15 +417,11 @@
     <string name="performance_mode_on">開</string>
     <string name="performance_mode_off">關</string>
     <string name="appearance_launcher_theme">啟動器主題</string>
-    <string name="appearance_launcher_theme_subtitle">除設定以外各處選單、按鈕和面板的外觀</string>
     <string name="appearance_settings_theme">設定主題</string>
     <string name="appearance_settings_theme_subtitle">設定畫面及其選單的外觀</string>
     <string name="theme_classic">Classic</string>
-    <string name="theme_classic_desc">實心深色面板搭配彩色焦點框</string>
     <string name="theme_glass">Glass</string>
-    <string name="theme_glass_desc">霧面半透明面板搭配柔和亮部</string>
     <string name="theme_material">Material</string>
-    <string name="theme_material_desc">採用強調色的實心色調表面與醒目形狀</string>
     <string name="cameras_title">攝影機</string>
     <string name="cameras_empty">在這裡觀看家中攝影機，可全螢幕觀看，或以小視窗疊在正在觀看的內容上。</string>
     <string name="cameras_hold_hint">在攝影機上長按 OK 查看更多。</string>
@@ -531,8 +525,6 @@
     <string name="ambient_mode_album_subtitle">要顯示哪個相片資料夾（此裝置或 USB 磁碟上）。</string>
     <string name="ambient_mode_album_all">所有相片</string>
     <string name="ambient_mode_album_missing">找不到</string>
-    <string name="side_menu_line_above_nutube">nuTube 上方的分隔線</string>
-    <string name="side_menu_line_above_nutube_desc">"側邊選單中 nuTube 上方的細線。"</string>
     <string name="side_menu_logo">標誌</string>
     <string name="side_menu_logo_desc">"側邊選單頂端的 Nuvio Launcher 標誌，顏色與所選應用程式圖示相同。"</string>
     <string name="launcher_settings_interface_size">介面大小</string>

@@ -166,7 +166,7 @@
     <string name="sharing_f_profile_stream_badge_settings_show_file_size_badges">إظهار شارات حجم الملف</string>
     <string name="sharing_f_profile_stream_badge_settings_stream_badge_placement">موضع شارة البث</string>
     <string name="sharing_f_profile_stream_badge_settings_stream_badge_rules">قواعد شارات البث</string>
-    <string name="sharing_f_profile_theme_settings_amoled_mode">@string/appearance_amoled_mode</string>
+    <string name="sharing_f_profile_theme_settings_amoled_mode">@string/look_black_background</string>
     <string name="sharing_f_profile_theme_settings_amoled_surfaces_mode">أسطح AMOLED</string>
     <string name="sharing_f_shared_livetv_app_icon_color">لون أيقونة التطبيق</string>
     <string name="sharing_f_profile_theme_settings_selected_theme">@string/appearance_color_theme</string>
@@ -212,7 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">مصادر الشعارات المتوقفة</string>
     <string name="sharing_f_live_mark_playing_channel">تمييز القناة العاملة</string>
     <string name="sharing_f_live_overlay_keep_open">إبقاء القائمة مفتوحة</string>
-    <string name="sharing_f_live_panel_background">خلفية اللوحة</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">القنوات السريعة: آخر قائمة</string>
     <string name="sharing_f_live_panel_row_lists">قوائم القنوات السريعة</string>
@@ -352,7 +351,6 @@
     <string name="sharing_f_live_home_row_title">@string/iptv_settings_home_row_title</string>
     <string name="sharing_f_live_open_on">يفتح Live TV على</string>
     <string name="sharing_f_live_show_in_sidebar">Live TV في القائمة</string>
-    <string name="sharing_f_live_side_menu_fit">ملاءمة القائمة الجانبية للشاشة</string>
     <string name="sharing_f_live_side_menu_hidden">عناصر القائمة المخفية</string>
     <string name="sharing_f_live_side_menu_line">سطر في القائمة الجانبية</string>
     <string name="sharing_f_live_side_menu_order">ترتيب القائمة</string>

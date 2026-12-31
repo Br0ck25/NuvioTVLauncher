@@ -33,7 +33,7 @@ internal val CARD_LINE_GAP = 8.dp
 internal val CARD_EDGE = FOCUS_ROOM + CARD_PADDING
 
 /**
- * A nuTube thumbnail's width: Home's wide card, which follows the poster width (Settings > Layout). nuTube's own Card
+ * A nuTube thumbnail's width: Home's wide card, which follows the poster width (Settings > Themes & Look > Posters & Cards). nuTube's own Card
  * Size setting replaces the poster width.
  */
 @Composable

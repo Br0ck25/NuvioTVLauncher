@@ -166,7 +166,7 @@
     <string name="sharing_f_profile_stream_badge_settings_show_file_size_badges">显示文件大小徽章</string>
     <string name="sharing_f_profile_stream_badge_settings_stream_badge_placement">流徽章位置</string>
     <string name="sharing_f_profile_stream_badge_settings_stream_badge_rules">流徽章规则</string>
-    <string name="sharing_f_profile_theme_settings_amoled_mode">@string/appearance_amoled_mode</string>
+    <string name="sharing_f_profile_theme_settings_amoled_mode">@string/look_black_background</string>
     <string name="sharing_f_profile_theme_settings_amoled_surfaces_mode">AMOLED 表面</string>
     <string name="sharing_f_shared_livetv_app_icon_color">应用图标颜色</string>
     <string name="sharing_f_profile_theme_settings_selected_theme">@string/appearance_color_theme</string>
@@ -212,7 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">已关闭的标志来源</string>
     <string name="sharing_f_live_mark_playing_channel">标记正在播放的频道</string>
     <string name="sharing_f_live_overlay_keep_open">保持列表打开</string>
-    <string name="sharing_f_live_panel_background">面板背景</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">快速频道：上次的列表</string>
     <string name="sharing_f_live_panel_row_lists">快速频道列表</string>
@@ -352,7 +351,6 @@
     <string name="sharing_f_live_home_row_title">@string/iptv_settings_home_row_title</string>
     <string name="sharing_f_live_open_on">Live TV 打开位置</string>
     <string name="sharing_f_live_show_in_sidebar">在菜单中显示 Live TV</string>
-    <string name="sharing_f_live_side_menu_fit">侧边菜单适应屏幕</string>
     <string name="sharing_f_live_side_menu_hidden">隐藏的菜单项</string>
     <string name="sharing_f_live_side_menu_line">侧边菜单中的分隔线</string>
     <string name="sharing_f_live_side_menu_order">菜单顺序</string>

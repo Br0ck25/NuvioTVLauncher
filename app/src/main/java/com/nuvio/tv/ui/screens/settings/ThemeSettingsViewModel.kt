@@ -8,6 +8,7 @@ import com.nuvio.tv.domain.model.AppFont
 import com.nuvio.tv.domain.model.AppIconOption
 import com.nuvio.tv.domain.model.AppSkin
 import com.nuvio.tv.domain.model.AppTheme
+import com.nuvio.tv.domain.model.BlackBackground
 import com.nuvio.tv.domain.model.CosmeticEntitlements
 import com.nuvio.tv.domain.model.CustomThemeColors
 import com.nuvio.tv.domain.model.SettingsUiStyle
@@ -31,6 +32,8 @@ import javax.inject.Inject
 data class ThemeSettingsUiState(
     val launcherSkin: ThemeChoice = AppSkin.CLASSIC,
     val settingsSkin: ThemeChoice = AppSkin.CLASSIC,
+    /** Settings has the launcher's theme ("Same as Theme"). */
+    val settingsFollows: Boolean = true,
     val myThemes: List<MyTheme> = emptyList(),
     val themesLoaded: Boolean = false,
     val selectedTheme: AppTheme = AppTheme.WHITE,
@@ -39,20 +42,19 @@ data class ThemeSettingsUiState(
     val availableThemes: List<AppTheme> = availableAppThemes(CosmeticEntitlements.None),
     val selectedFont: AppFont = AppFont.INTER,
     val availableFonts: List<AppFont> = AppFont.entries.toList(),
-    val amoledMode: Boolean = false,
-    val amoledSurfacesMode: Boolean = false,
+    val blackBackground: BlackBackground = BlackBackground.OFF,
     val settingsUiStyle: SettingsUiStyle = SettingsUiStyle.CLASSIC,
     val availableSettingsUiStyles: List<SettingsUiStyle> = SettingsUiStyle.entries.toList()
 )
 
 sealed class ThemeSettingsEvent {
     data class SelectLauncherSkin(val skin: ThemeChoice) : ThemeSettingsEvent()
-    data class SelectSettingsSkin(val skin: ThemeChoice) : ThemeSettingsEvent()
+    /** Null: the launcher's. */
+    data class SelectSettingsSkin(val skin: ThemeChoice?) : ThemeSettingsEvent()
     data class SelectTheme(val theme: AppTheme) : ThemeSettingsEvent()
     data class SaveCustomTheme(val colors: CustomThemeColors) : ThemeSettingsEvent()
     data class SelectFont(val font: AppFont) : ThemeSettingsEvent()
-    data class ToggleAmoledMode(val enabled: Boolean) : ThemeSettingsEvent()
-    data class ToggleAmoledSurfacesMode(val enabled: Boolean) : ThemeSettingsEvent()
+    data class SelectBlackBackground(val black: BlackBackground) : ThemeSettingsEvent()
     data class SelectSettingsUiStyle(val style: SettingsUiStyle) : ThemeSettingsEvent()
     data object DismissAppIconFailure : ThemeSettingsEvent()
 }
@@ -120,24 +122,8 @@ class ThemeSettingsViewModel @Inject constructor(
                     }
                 }
         }
-        viewModelScope.launch {
-            themeDataStore.amoledMode
-                .distinctUntilChanged()
-                .collectLatest { enabled ->
-                    _uiState.update { state ->
-                        if (state.amoledMode == enabled) state else state.copy(amoledMode = enabled)
-                    }
-                }
-        }
-        viewModelScope.launch {
-            themeDataStore.amoledSurfacesMode
-                .distinctUntilChanged()
-                .collectLatest { enabled ->
-                    _uiState.update { state ->
-                        if (state.amoledSurfacesMode == enabled) state else state.copy(amoledSurfacesMode = enabled)
-                    }
-                }
-        }
+        viewModelScope.launch { themeDataStore.blackBackground.collectLatest { black -> _uiState.update { it.copy(blackBackground = black) } } }
+        viewModelScope.launch { themeDataStore.settingsFollows.collectLatest { follows -> _uiState.update { it.copy(settingsFollows = follows) } } }
         viewModelScope.launch {
             themeDataStore.settingsUiStyle
                 .distinctUntilChanged()
@@ -162,8 +148,8 @@ class ThemeSettingsViewModel @Inject constructor(
             is ThemeSettingsEvent.SelectTheme -> selectTheme(event.theme)
             is ThemeSettingsEvent.SaveCustomTheme -> saveCustomTheme(event.colors)
             is ThemeSettingsEvent.SelectFont -> selectFont(event.font)
-            is ThemeSettingsEvent.ToggleAmoledMode -> setAmoledMode(event.enabled)
-            is ThemeSettingsEvent.ToggleAmoledSurfacesMode -> setAmoledSurfacesMode(event.enabled)
+            is ThemeSettingsEvent.SelectBlackBackground ->
+                viewModelScope.launch { themeDataStore.setBlackBackground(event.black) }
             is ThemeSettingsEvent.SelectSettingsUiStyle -> selectSettingsUiStyle(event.style)
             ThemeSettingsEvent.DismissAppIconFailure -> appIconManager.clearFailure()
         }
@@ -194,20 +180,6 @@ class ThemeSettingsViewModel @Inject constructor(
         if (_uiState.value.selectedFont == font) return
         viewModelScope.launch {
             themeDataStore.setFont(font)
-        }
-    }
-
-    private fun setAmoledMode(enabled: Boolean) {
-        if (_uiState.value.amoledMode == enabled) return
-        viewModelScope.launch {
-            themeDataStore.setAmoledMode(enabled)
-        }
-    }
-
-    private fun setAmoledSurfacesMode(enabled: Boolean) {
-        if (_uiState.value.amoledSurfacesMode == enabled) return
-        viewModelScope.launch {
-            themeDataStore.setAmoledSurfacesMode(enabled)
         }
     }
 

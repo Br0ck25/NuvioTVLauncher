@@ -166,7 +166,7 @@
     <string name="sharing_f_profile_stream_badge_settings_show_file_size_badges">Εμφάνιση ετικετών μεγέθους αρχείου</string>
     <string name="sharing_f_profile_stream_badge_settings_stream_badge_placement">Τοποθέτηση σήματος ροής</string>
     <string name="sharing_f_profile_stream_badge_settings_stream_badge_rules">Κανόνες σήματος ροής</string>
-    <string name="sharing_f_profile_theme_settings_amoled_mode">@string/appearance_amoled_mode</string>
+    <string name="sharing_f_profile_theme_settings_amoled_mode">@string/look_black_background</string>
     <string name="sharing_f_profile_theme_settings_amoled_surfaces_mode">Επιφάνειες AMOLED</string>
     <string name="sharing_f_shared_livetv_app_icon_color">Χρώμα εικονιδίου εφαρμογής</string>
     <string name="sharing_f_profile_theme_settings_selected_theme">@string/appearance_color_theme</string>
@@ -212,7 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">Απενεργοποιημένες πηγές λογοτύπων</string>
     <string name="sharing_f_live_mark_playing_channel">Σήμανση του καναλιού που αναπαράγεται</string>
     <string name="sharing_f_live_overlay_keep_open">Διατήρηση λίστας ανοιχτής</string>
-    <string name="sharing_f_live_panel_background">Φόντο πλαισίου</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">Γρήγορα κανάλια: τελευταία λίστα</string>
     <string name="sharing_f_live_panel_row_lists">Λίστες Γρήγορων καναλιών</string>
@@ -352,7 +351,6 @@
     <string name="sharing_f_live_home_row_title">@string/iptv_settings_home_row_title</string>
     <string name="sharing_f_live_open_on">Το Live TV ανοίγει σε</string>
     <string name="sharing_f_live_show_in_sidebar">Live TV στο μενού</string>
-    <string name="sharing_f_live_side_menu_fit">Προσαρμογή πλευρικού μενού στην οθόνη</string>
     <string name="sharing_f_live_side_menu_hidden">Κρυμμένα στοιχεία μενού</string>
     <string name="sharing_f_live_side_menu_line">Γραμμή στο πλευρικό μενού</string>
     <string name="sharing_f_live_side_menu_order">Σειρά μενού</string>

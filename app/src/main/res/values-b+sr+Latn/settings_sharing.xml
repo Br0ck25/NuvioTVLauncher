@@ -166,7 +166,7 @@
     <string name="sharing_f_profile_stream_badge_settings_show_file_size_badges">Prikaži bedževe veličine datoteke</string>
     <string name="sharing_f_profile_stream_badge_settings_stream_badge_placement">Položaj bedževa strimova</string>
     <string name="sharing_f_profile_stream_badge_settings_stream_badge_rules">Pravila za bedževe strimova</string>
-    <string name="sharing_f_profile_theme_settings_amoled_mode">@string/appearance_amoled_mode</string>
+    <string name="sharing_f_profile_theme_settings_amoled_mode">@string/look_black_background</string>
     <string name="sharing_f_profile_theme_settings_amoled_surfaces_mode">AMOLED površine</string>
     <string name="sharing_f_shared_livetv_app_icon_color">Boja ikone aplikacije</string>
     <string name="sharing_f_profile_theme_settings_selected_theme">@string/appearance_color_theme</string>
@@ -212,7 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">Isključeni izvori logotipa</string>
     <string name="sharing_f_live_mark_playing_channel">Označi kanal koji se reprodukuje</string>
     <string name="sharing_f_live_overlay_keep_open">Drži listu otvorenom</string>
-    <string name="sharing_f_live_panel_background">Pozadina panela</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">Brzi kanali: poslednja lista</string>
     <string name="sharing_f_live_panel_row_lists">Liste brzih kanala</string>
@@ -352,7 +351,6 @@
     <string name="sharing_f_live_home_row_title">@string/iptv_settings_home_row_title</string>
     <string name="sharing_f_live_open_on">Live TV se otvara na</string>
     <string name="sharing_f_live_show_in_sidebar">Live TV u meniju</string>
-    <string name="sharing_f_live_side_menu_fit">Prilagodite bočni meni ekranu</string>
     <string name="sharing_f_live_side_menu_hidden">Sakrivene stavke menija</string>
     <string name="sharing_f_live_side_menu_line">Linija u bočnom meniju</string>
     <string name="sharing_f_live_side_menu_order">Redosled menija</string>

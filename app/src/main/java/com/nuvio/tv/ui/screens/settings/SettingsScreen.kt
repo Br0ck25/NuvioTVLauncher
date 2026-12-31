@@ -103,6 +103,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.domain.model.ExperienceMode
 import com.nuvio.tv.domain.model.SettingsUiStyle
 import com.nuvio.tv.ui.components.listEdgeFade
@@ -161,7 +162,7 @@ private fun settingsSectionSpec(category: SettingsCategory): SettingsSectionSpec
     SettingsCategory.SHARING -> SettingsSectionSpec(category, stringResource(R.string.settings_sharing_title), Icons.Default.People)
     SettingsCategory.WATCH_PARTY -> SettingsSectionSpec(category, stringResource(R.string.party_title), Icons.Rounded.Groups)
     SettingsCategory.APPEARANCE -> SettingsSectionSpec(category, stringResource(R.string.appearance_title), Icons.Default.Palette)
-    SettingsCategory.LAYOUT -> SettingsSectionSpec(category, stringResource(R.string.settings_layout), Icons.Default.GridView)
+    SettingsCategory.LAYOUT -> SettingsSectionSpec(category, stringResource(R.string.layout_section_content), Icons.Default.GridView)
     SettingsCategory.NOTIFICATIONS -> SettingsSectionSpec(category, stringResource(R.string.notifications_title), Icons.Default.Notifications)
     SettingsCategory.CONTENT_DISCOVERY -> SettingsSectionSpec(category, stringResource(R.string.settings_content_discovery), Icons.Default.Explore)
     SettingsCategory.DISCOVER -> SettingsSectionSpec(category, stringResource(R.string.nav_discover), Icons.Default.Explore)
@@ -307,7 +308,11 @@ fun SettingsScreen(
     var settingsQuery by rememberSaveable { mutableStateOf("") }
     var searchJump by remember { mutableStateOf<SettingsSearchJump?>(null) }
     var returnToSearch by remember { mutableStateOf(false) }
-    val openSearchResult: (SettingsSearchResult) -> Unit = { result ->
+    val openSearchResult: (SettingsSearchResult) -> Unit = open@{ result ->
+        LookPiece.of(result.destination?.section)?.takeIf { result.category == SettingsCategory.APPEARANCE }?.let { piece ->
+            onNavigateToDiscoverRoute(Screen.LookPiece.createRoute(piece.name, result.title)) // A page of its own, over this one
+            return@open
+        }
         searchJump = result.destination?.let { SettingsSearchJump(it, result.title) }
         returnToSearch = true
         allowDetailAutofocus = true
@@ -1004,7 +1009,10 @@ fun SettingsScreen(
                                         onEdit = {
                                             // A tap, without a highlight: the typing box brings focus to the list, which
                                             // would otherwise hand it on to the section last open and scroll there.
+                                            // Nor may a page still opening take focus from it.
                                             launchHold = null
+                                            pendingContentFocusCategory = null
+                                            pendingContentFocusRequestId += 1L
                                             if (!railHadFocus) railFallbackAttempt = railFocusAttempt
                                             railFocusCategoryName = section.category.name
                                             selectFocusedTab(section.category)

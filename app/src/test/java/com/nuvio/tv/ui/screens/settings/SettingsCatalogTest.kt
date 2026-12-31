@@ -49,6 +49,11 @@ class SettingsCatalogTest {
     }
 
     @Test
+    fun `essential mode has no Home Content`() {
+        assertFalse(SettingsCategory.LAYOUT in visibleSettingsCategories(isEssentialMode = true, isDebugBuild = false))
+    }
+
+    @Test
     fun `experience never appears in the rail`() {
         allCombinations().forEach { categories ->
             assertFalse(SettingsCategory.EXPERIENCE in categories)

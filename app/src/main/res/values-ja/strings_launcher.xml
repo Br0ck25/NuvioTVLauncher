@@ -184,7 +184,6 @@
     <string name="quick_settings_audio_output">"音声出力"</string>
     <string name="quick_settings_accessibility">"ユーザー補助"</string>
     <string name="quick_settings_google_home">"Google Home"</string>
-    <string name="launcher_settings_section_clock_weather">"クイック設定"</string>
     <string name="launcher_settings_clock_format_desc">"ホーム、クイック設定、スクリーンセーバーに表示します。「自動」はテレビの日付と時刻の設定に従います。"</string>
     <string name="launcher_settings_clock_12">"12時間制"</string>
     <string name="launcher_settings_clock_24">"24時間制"</string>
@@ -364,7 +363,6 @@
     <string name="layout_hero_landing">"全画面カルーセル"</string>
     <string name="layout_hero_landing_sub">"ホームを全画面カルーセルで開き、下に行を少し見せます。行から上を押すとカルーセルに戻ります。"</string>
     <string name="launcher_settings_section_apps_desc">"ホームのアプリ行とアプリページ：タイルのスタイル、サイズ、背景、アイコンパック。"</string>
-    <string name="launcher_settings_section_clock_weather_desc">"ホーム上部に表示する項目と順序、そこでの時計と天気、アンビエントモードの時計と天気。"</string>
     <string name="launcher_settings_section_now_playing_desc">"再生中にホームに表示するもの。"</string>
     <string name="now_playing_next">"次へ"</string>
     <plurals name="apps_hidden_note">
@@ -419,15 +417,11 @@
     <string name="performance_mode_on">オン</string>
     <string name="performance_mode_off">オフ</string>
     <string name="appearance_launcher_theme">ランチャーのテーマ</string>
-    <string name="appearance_launcher_theme_subtitle">設定以外のメニュー、ボタン、パネルの見た目</string>
     <string name="appearance_settings_theme">設定のテーマ</string>
     <string name="appearance_settings_theme_subtitle">設定画面とそのメニューの見た目</string>
     <string name="theme_classic">Classic</string>
-    <string name="theme_classic_desc">不透明な暗いパネルと色付きのフォーカス枠</string>
     <string name="theme_glass">Glass</string>
-    <string name="theme_glass_desc">淡いハイライトのあるすりガラス風の半透明パネル</string>
     <string name="theme_material">Material</string>
-    <string name="theme_material_desc">アクセントカラーの濃淡による不透明な面と大胆な形</string>
     <string name="cameras_title">カメラ</string>
     <string name="cameras_empty">自宅のカメラをここで視聴できます。全画面でも、視聴中の映像に重ねた小さなウィンドウでも。</string>
     <string name="cameras_hold_hint">カメラでOKを長押しするとその他の操作。</string>
@@ -531,8 +525,6 @@
     <string name="ambient_mode_album_subtitle">この端末またはUSBドライブのどの写真フォルダを表示するか。</string>
     <string name="ambient_mode_album_all">すべての写真</string>
     <string name="ambient_mode_album_missing">見つかりません</string>
-    <string name="side_menu_line_above_nutube">nuTubeの上の区切り線</string>
-    <string name="side_menu_line_above_nutube_desc">"サイドメニューのnuTubeの上にある細い線です。"</string>
     <string name="side_menu_logo">ロゴ</string>
     <string name="side_menu_logo_desc">"サイドメニュー上部のNuvio Launcherロゴです。"</string>
     <string name="launcher_settings_interface_size">表示サイズ</string>

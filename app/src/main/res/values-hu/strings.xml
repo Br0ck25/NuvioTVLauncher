@@ -103,7 +103,7 @@
     <string name="error_state_possible_fix">Lehetséges megoldás: %1$s</string>
     <string name="error_state_fix_retry_soon">próbáld újra egy pillanat múlva.</string>
     <string name="error_state_issue_no_metadata_any_addon">Nem sikerült betölteni a részleteket ehhez az azonosítóhoz, mert egyik telepített kiegészítő sem küldött vissza metaadatot.</string>
-    <string name="error_state_fix_no_metadata_any_addon">próbálj meg egy másik kiegészítőt, kapcsold ki a \"Külső kiegészítő metaadatainak előnyben részesítése\" opciót az Elrendezés beállításokban, vagy győződj meg róla, hogy egy telepített kiegészítő támogatja ezt az azonosítót.</string>
+    <string name="error_state_fix_no_metadata_any_addon">próbálj meg egy másik kiegészítőt, kapcsold ki a \"Külső kiegészítő metaadatainak előnyben részesítése\" opciót az Kezdőlap tartalma beállításokban, vagy győződj meg róla, hogy egy telepített kiegészítő támogatja ezt az azonosítót.</string>
     <string name="error_state_prefix_no_supported_metadata">"Nincs olyan telepített kiegészítő, amely támogatná a metaadatokat ehhez: "</string>
     <string name="error_state_prefix_no_addon_for_id">Nincs olyan telepített kiegészítő, amely metaadatot tudott volna biztosítani a következő azonosítóhoz: id=</string>
     <string name="error_state_fix_no_supported_metadata">telepíts vagy frissíts egy olyan kiegészítőt, amely támogatja ezt a tartalomtípust, majd próbáld újra.</string>
@@ -318,8 +318,8 @@
     <string name="appearance_font">Alkalmazás betűtípusa</string>
     <string name="appearance_font_subtitle">Válaszd ki a kívánt betűtípust</string>
     <string name="appearance_font_dialog_title">Betűtípus kiválasztása</string>
-    <string name="appearance_title">Megjelenés</string>
-    <string name="appearance_subtitle">Válaszd ki a színtémát, a betűtípust és a nyelvet</string>
+    <string name="appearance_title">Témák és megjelenés</string>
+    <string name="appearance_subtitle">A téma, és az alkalmazás egyes részeinek kinézete</string>
     <string name="appearance_color_theme">Színtéma</string>
     <string name="appearance_color_theme_subtitle">Válaszd ki az alkalmazásban használt kiemelő színt</string>
     <string name="theme_color_gold">Arany</string>
@@ -355,18 +355,13 @@
     <string name="custom_theme_remote_hint">← → Szín módosítása   ·   ↑ ↓ Mozgás   ·   Hosszan nyomva gyorsabb</string>
     <string name="custom_theme_preview">ELŐNÉZET</string>
     <string name="custom_theme_preview_ring">Kijelölt elem</string>
-    <string name="appearance_amoled_mode">AMOLED mód</string>
     <string name="appearance_amoled_mode_subtitle">Teljesen fekete háttér használata az alkalmazásban</string>
-    <string name="appearance_amoled_surfaces_mode">Teljesen fekete felületek</string>
     <string name="appearance_amoled_surfaces_mode_subtitle">A kártyák, panelek és konténerek is legyenek teljesen feketék</string>
     <string name="appearance_startup_splash">Indítóképernyő</string>
     <string name="appearance_startup_splash_subtitle">Logó és töltésjelző megjelenítése a profil kiválasztása után</string>
     <string name="appearance_settings_style">Beállítások stílusa</string>
     <string name="appearance_settings_style_subtitle">Válaszd ki, hogyan jelenjenek meg a beállítási képernyők</string>
-    <string name="appearance_launcher_artwork">Megjelenés a TV kezdőképernyőjén</string>
-    <string name="appearance_launcher_artwork_subtitle">Válaszd ki, hogyan jelenjen meg a Nuvio a TV kezdőképernyőjén</string>
     <string name="ambient_mode_title">Ambient mód</string>
-    <string name="ambient_mode_subtitle">Filmek és sorozatok képeit vagy saját fényképeket jelenít meg, amikor a tévé inaktív</string>
     <string name="ambient_mode_enabled_subtitle">Háttérképek töltik ki a képernyőt, ha egy ideig nem használod a távirányítót</string>
     <string name="ambient_mode_timeout">Indítás ennyi idő után</string>
     <string name="ambient_mode_timeout_subtitle">Mennyi idő elteltével induljon el az Ambient mód</string>
@@ -410,8 +405,6 @@
     <string name="settings_style_zen_desc">Egyszerű, lapos elrendezés</string>
     <string name="settings_style_horizon">Felső sáv</string>
     <string name="settings_style_horizon_desc">Navigációs fülek felül</string>
-    <string name="appearance_font_and_language">Betűtípus és nyelv</string>
-    <string name="appearance_font_and_language_subtitle">Válaszd ki az alkalmazásban használt betűtípust és nyelvet</string>
     <string name="cd_selected">Kiválasztva</string>
     <string name="about_title">Névjegy</string>
     <string name="about_subtitle">Információk, frissítések és jogi nyilatkozatok</string>
@@ -736,7 +729,6 @@
     <string name="playback_mpv_decoding_label">MPV-dekódolás</string>
     <string name="playback_network_label">Hálózat</string>
     <string name="sub_languages_label">Nyelvek</string>
-    <string name="sub_style_label">Stílus</string>
     <string name="autoplay_selected_count">%1$d kiválasztva</string>
     <string name="playback_loading_overlay">Betöltőképernyő</string>
     <string name="playback_loading_overlay_sub">Betöltőképernyő megjelenítése az első videóképkocka megjelenéséig.</string>
@@ -1027,8 +1019,6 @@
     <string name="autoplay_regex_matches">A stream nevére, címére, leírására, kiegészítőjére vagy URL-jére illeszkedik. Például: 4K|2160p|Remux</string>
     <string name="autoplay_regex_presets">Előbeállítások</string>
     <string name="autoplay_invalid_regex">Érvénytelen regex-minta</string>
-    <string name="layout_title">Elrendezés beállításai</string>
-    <string name="layout_subtitle">Kezdőlap elrendezésének, a tartalom láthatóságának és a poszterek viselkedésének beállítása</string>
     <string name="layout_classic">Klasszikus nézet</string>
     <string name="layout_grid">Rácsnézet</string>
     <string name="layout_modern">Modern nézet</string>
@@ -1036,23 +1026,15 @@
     <string name="layout_grid_desc">Minden tartalom függőleges rácsban, kiemelt (hero) szekcióval</string>
     <string name="layout_modern_desc">Rögzített kiemelt rész egyetlen aktív sorral a gyorsabb böngészésért</string>
     <string name="layout_section_home">Kezdőlap elrendezése</string>
-    <string name="layout_section_home_desc">Válaszd ki a felépítést és a kiemelt tartalom forrását.</string>
     <string name="layout_landscape_posters">Fekvő poszterek</string>
     <string name="layout_landscape_posters_sub">Fekvő kártyák használata mindenütt.</string>
     <string name="layout_hero_catalogs">Kiemelt katalógusok</string>
     <string name="layout_hero_catalogs_sub">Válassz egy vagy több katalógust a kiemelt tartalomhoz.</string>
     <string name="layout_section_content">Kezdőlap tartalma</string>
     <string name="layout_section_content_desc">A kezdőlapon és a keresőben megjelenő tartalmak vezérlése.</string>
-    <string name="layout_section_card_depth_desc">Szegélyfény és csillogás a tartalomképeken.</string>
-    <string name="layout_section_custom_poster_desc">Külső szolgáltatástól származó poszterek használata.</string>
-    <string name="layout_collapse_sidebar">Oldalsáv összecsukása</string>
-    <string name="layout_collapse_sidebar_sub">Oldalsáv elrejtése alapértelmezés szerint, fókusz esetén jelenik meg.</string>
     <string name="layout_hide_calendar">Naptár elrejtése</string>
     <string name="layout_hide_calendar_sub">A Naptár eltávolítása az oldalsávból.</string>
-    <string name="layout_hide_floating_pill">Lebegő navigációs jelző elrejtése</string>
-    <string name="layout_hide_floating_pill_sub">A kezdőképernyő lebegő navigációs jelzőjének elrejtése.</string>
     <string name="layout_modern_sidebar">Modern oldalsáv</string>
-    <string name="layout_modern_sidebar_sub">Lebegő oldalsó navigáció engedélyezése.</string>
     <string name="layout_modern_sidebar_blur">Modern oldalsáv elmosása</string>
     <string name="layout_fullscreen_hero_backdrop">Kiemelt háttér teljes képernyőn</string>
     <string name="layout_fullscreen_hero_backdrop_sub">A kiemelt háttérkép kiterjesztése a teljes képernyőre.</string>
@@ -1090,7 +1072,6 @@
     <string name="layout_ratings_hide">Elrejtés</string>
     <string name="layout_ratings_hide_unwatched">Nem látottak elrejtése</string>
     <string name="layout_section_streams">Streamek</string>
-    <string name="layout_section_streams_desc">A stream találatok és a lejátszó forráspanelek megjelenítési beállításai.</string>
     <string name="layout_section_continue_watching">Nézés folytatása</string>
     <string name="layout_section_continue_watching_desc">A Nézés folytatása sor beállításai</string>
     <string name="layout_cw_enabled">Nézés folytatása sor megjelenítése</string>
@@ -1175,8 +1156,6 @@
     <string name="layout_trailer_muted_sub_expanded">Előzetes hangjának némítása a kiterjesztett kártyákon.</string>
     <string name="layout_trailer_continue_in_details">Előzetes folytatása az adatlapon</string>
     <string name="layout_trailer_continue_in_details_sub">Az előzetes tovább játszódik, amikor megnyitod az adatlapot.</string>
-    <string name="layout_section_card_style">Poszterkártya stílusa</string>
-    <string name="layout_section_card_style_desc">Kártyaszélesség és sarokkerekítés finomhangolása.</string>
     <string name="settings_card_depth_title">Kártyák mélységhatása</string>
     <string name="settings_card_depth_description">Megvilágított felső szegéllyel és lágy fénnyel finom mélységérzetet ad a képkártyáknak.</string>
     <string name="settings_card_depth_enabled">Mélységhatás engedélyezése</string>

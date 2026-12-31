@@ -17,8 +17,9 @@ import com.nuvio.tv.core.streams.StreamBadgePlacement
 import com.nuvio.tv.domain.model.DetailImdbRatingsVisibility
 import com.nuvio.tv.domain.model.EpisodeOptionsOverlayStyle
 
+/** Themes & Look > Title Pages. */
 @Composable
-internal fun LayoutDetailPageSection(
+internal fun LayoutDetailLookSection(
     uiState: LayoutSettingsUiState,
     onEvent: (LayoutSettingsEvent) -> Unit
 ) {
@@ -56,6 +57,31 @@ internal fun LayoutDetailPageSection(
         onClick = { showRatingsDialog = true }
     )
 
+    if (showOverlayStyleDialog) {
+        EpisodeOptionsOverlayStyleDialog(
+            currentStyle = uiState.episodeOptionsOverlayStyle,
+            onStyleSelected = { style ->
+                onEvent(LayoutSettingsEvent.SetEpisodeOptionsOverlayStyle(style))
+                showOverlayStyleDialog = false
+            },
+            onDismiss = { showOverlayStyleDialog = false }
+        )
+    }
+    if (showRatingsDialog) {
+        EpisodeRatingsDialog(
+            currentVisibility = uiState.detailImdbRatingsVisibility,
+            onVisibilitySelected = { visibility ->
+                onEvent(LayoutSettingsEvent.SetDetailImdbRatingsVisibility(visibility))
+                showRatingsDialog = false
+            },
+            onDismiss = { showRatingsDialog = false }
+        )
+    }
+}
+
+/** Home Content > Title Pages: what they play and where their details come from. */
+@Composable
+internal fun LayoutDetailPageSection(uiState: LayoutSettingsUiState, onEvent: (LayoutSettingsEvent) -> Unit) {
     SettingsSectionLabel(text = stringResource(R.string.layout_detail_group_trailers))
     if (AppFeaturePolicy.inAppTrailerPlaybackEnabled) {
         SettingsToggleRow(
@@ -139,27 +165,6 @@ internal fun LayoutDetailPageSection(
         checked = uiState.showFullReleaseDate,
         onToggle = { onEvent(LayoutSettingsEvent.SetShowFullReleaseDate(!uiState.showFullReleaseDate)) }
     )
-
-    if (showOverlayStyleDialog) {
-        EpisodeOptionsOverlayStyleDialog(
-            currentStyle = uiState.episodeOptionsOverlayStyle,
-            onStyleSelected = { style ->
-                onEvent(LayoutSettingsEvent.SetEpisodeOptionsOverlayStyle(style))
-                showOverlayStyleDialog = false
-            },
-            onDismiss = { showOverlayStyleDialog = false }
-        )
-    }
-    if (showRatingsDialog) {
-        EpisodeRatingsDialog(
-            currentVisibility = uiState.detailImdbRatingsVisibility,
-            onVisibilitySelected = { visibility ->
-                onEvent(LayoutSettingsEvent.SetDetailImdbRatingsVisibility(visibility))
-                showRatingsDialog = false
-            },
-            onDismiss = { showRatingsDialog = false }
-        )
-    }
 }
 
 @Composable

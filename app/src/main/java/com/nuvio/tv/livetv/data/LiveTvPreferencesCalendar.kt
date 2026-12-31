@@ -149,8 +149,7 @@ internal fun LiveTvPreferences.writeSettings(p: MutablePreferences, s: LiveTvSet
     putMenuString(Keys.sideMenuHidden, s.sideMenuHidden, seenMenu.sideMenuHidden)
     putMenuBool(Keys.calendarInMenu, s.calendarInMenu, seenMenu.calendarInMenu)
     putMenuBool(Keys.sideMenuLine, s.sideMenuLine, seenMenu.sideMenuLine)
-    putMenuBool(Keys.sideMenuNuTubeLine, s.sideMenuNuTubeLine, seenMenu.sideMenuNuTubeLine)
-    putMenuBool(Keys.sideMenuFit, s.sideMenuFit, seenMenu.sideMenuFit)
+    putMenuBool(Keys.sideMenuNuTubeLine, s.sideMenuLine, seenMenu.sideMenuLine)
     p[Keys.calendarUpcomingRow] = s.calendarUpcomingRow
     p[Keys.calendarNewEpisodeCards] = s.calendarNewEpisodeCards
     p[Keys.calendarHideSpoilers] = s.calendarHideSpoilers
@@ -232,7 +231,6 @@ internal fun LiveTvPreferences.writeSettings(p: MutablePreferences, s: LiveTvSet
     p[Keys.clockSize] = s.clockSize
     p[Keys.clockOpacity] = s.clockOpacity
     p[Keys.clockBackground] = s.clockBackground
-    p[Keys.panelBackground] = s.panelBackground
     p[Keys.guideInfoBackground] = s.guideInfoBackground
     p[Keys.guideBackdrop] = s.guideBackdrop
     p[Keys.recentInPanel] = s.recentInPanel

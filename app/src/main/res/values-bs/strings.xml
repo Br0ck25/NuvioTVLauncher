@@ -73,7 +73,7 @@
     <string name="error_state_possible_fix">Moguće rješenje: %1$s</string>
     <string name="error_state_fix_retry_soon">pokušajte ponovo za trenutak.</string>
     <string name="error_state_issue_no_metadata_any_addon">Ovaj ID nije mogao učitati detalje jer nijedan instalirani addon nije vratio metapodatke.</string>
-    <string name="error_state_fix_no_metadata_any_addon">probajte drugi addon, onemogućite "Preferiraj eksterni meta addon" u postavkama rasporeda, ili potvrdite da instalirani addon podržava ovaj ID.</string>
+    <string name="error_state_fix_no_metadata_any_addon">probajte drugi addon, onemogućite "Preferiraj eksterni meta addon" u postavkama Početni Sadržaja, ili potvrdite da instalirani addon podržava ovaj ID.</string>
     <string name="error_state_prefix_no_supported_metadata">"Nijedan instalirani addon ne podržava metapodatke za "</string>
     <string name="error_state_prefix_no_addon_for_id">Nijedan instalirani addon ne može pružiti metapodatke za ID=</string>
     <string name="error_state_fix_no_supported_metadata">instalirajte ili ažurirajte addon koji podržava ovaj tip sadržaja, pa pokušajte ponovo.</string>
@@ -241,8 +241,8 @@
     <string name="appearance_font_dialog_title">Odaberite Font</string>
 
     <!-- ThemeSettingsScreen -->
-    <string name="appearance_title">Izgled</string>
-    <string name="appearance_subtitle">Odaberite temu boja, font i jezik</string>
+    <string name="appearance_title">Teme i izgled</string>
+    <string name="appearance_subtitle">Vaša tema i izgled svakog dijela aplikacije</string>
     <string name="cd_selected">Odabrano</string>
 
     <!-- AboutScreen -->
@@ -450,8 +450,6 @@
     <string name="autoplay_invalid_regex">Neispravan regex pattern</string>
 
     <!-- LayoutSettingsScreen -->
-    <string name="layout_title">Postavke Rasporeda</string>
-    <string name="layout_subtitle">Prilagodi početni raspored, vidljivost sadržaja i ponašanje postera</string>
     <string name="layout_classic">Klasično</string>
     <string name="layout_grid">Mreža</string>
     <string name="layout_modern">Moderno</string>
@@ -459,17 +457,13 @@
     <string name="layout_grid_desc">Pregledaj sadržaj u vertikalnoj mreži s glavnom sekcijom</string>
     <string name="layout_modern_desc">Fiksni glavni prikaz sa jednim aktivnim redom za brže pregledanje</string>
     <string name="layout_section_home">Početni Raspored</string>
-    <string name="layout_section_home_desc">Odaberi strukturu i izvor glavnog prikaza.</string>
     <string name="layout_landscape_posters">Landscape Posteri</string>
     <string name="layout_landscape_posters_sub">Prebacuj između portrait i landscape kartica za Modern prikaz.</string>
     <string name="layout_hero_catalogs">Katalozi za Glavni Prikaz</string>
     <string name="layout_hero_catalogs_sub">Odaberi jedan ili više kataloga za istaknuti sadržaj.</string>
     <string name="layout_section_content">Početni Sadržaj</string>
     <string name="layout_section_content_desc">Kontroliši šta se prikazuje na početnoj i u pretrazi.</string>
-    <string name="layout_collapse_sidebar">Skupi Sidebar</string>
-    <string name="layout_collapse_sidebar_sub">Sakrij sidebar po defaultu; prikaži ga kada je fokusiran.</string>
     <string name="layout_modern_sidebar">Modern Sidebar</string>
-    <string name="layout_modern_sidebar_sub">Omogući floating sidebar navigaciju.</string>
     <string name="layout_modern_sidebar_blur">Modern Sidebar Blur</string>
     <string name="layout_fullscreen_hero_backdrop">Fullscreen Backdrop za Glavni Prikaz</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Proširi backdrop sliku da ispuni cijeli ekran.</string>
@@ -512,8 +506,6 @@
     <string name="layout_trailer_muted">Pusti Trailer Bez Zvuka</string>
     <string name="layout_trailer_muted_sub_preview">Utišaj zvuk trailera tokom autoplay previewa.</string>
     <string name="layout_trailer_muted_sub_expanded">Utišaj zvuk trailera u proširenim karticama.</string>
-    <string name="layout_section_card_style">Poster Kartica</string>
-    <string name="layout_section_card_style_desc">Podesi širinu kartice i radius uglova.</string>
     <string name="layout_open">Otvoreno</string>
     <string name="layout_closed">Zatvoreno</string>
     <string name="layout_trailer_location">Lokacija Reprodukcije Trailera u Modern prikazu</string>
@@ -1425,18 +1417,13 @@
     <string name="custom_theme_remote_hint">"← → Podesi   ·   ↑ ↓ Pomjeri   ·   Drži za brže podešavanje"</string>
     <string name="custom_theme_preview">"PREGLED"</string>
     <string name="custom_theme_preview_ring">"Fokusirana stavka"</string>
-    <string name="appearance_amoled_mode">"AMOLED režim"</string>
     <string name="appearance_amoled_mode_subtitle">"Koristi čisto crnu za pozadine aplikacije"</string>
-    <string name="appearance_amoled_surfaces_mode">"Čisto crne površine"</string>
     <string name="appearance_amoled_surfaces_mode_subtitle">"Neka i kartice, paneli i okviri budu čisto crni"</string>
     <string name="appearance_startup_splash">"Uvodni ekran"</string>
     <string name="appearance_startup_splash_subtitle">"Prikaži logo i indikator učitavanja nakon odabira profila"</string>
     <string name="appearance_settings_style">"Stil postavki"</string>
     <string name="appearance_settings_style_subtitle">"Odaberi kako se prikazuju ekrani postavki"</string>
-    <string name="appearance_launcher_artwork">"Grafika pokretača"</string>
-    <string name="appearance_launcher_artwork_subtitle">"Odaberi kako se Nuvio prikazuje na početnom ekranu TV-a"</string>
     <string name="ambient_mode_title">"Ambijentalni režim"</string>
-    <string name="ambient_mode_subtitle">Prikazuje slike filmova i serija ili vlastite fotografije dok je TV neaktivan</string>
     <string name="ambient_mode_enabled_subtitle">"Popuni ekran pozadinama nakon perioda bez unosa s daljinskog"</string>
     <string name="ambient_mode_timeout">"Pokreni nakon"</string>
     <string name="ambient_mode_timeout_subtitle">"Koliko dugo čekati prije pokretanja ambijentalnog režima"</string>
@@ -1484,8 +1471,6 @@
     <string name="settings_style_zen_desc">"Jednostavan, ravan raspored"</string>
     <string name="settings_style_horizon">"Gornja traka"</string>
     <string name="settings_style_horizon_desc">"Kartice za navigaciju na vrhu"</string>
-    <string name="appearance_font_and_language">"Font i jezik"</string>
-    <string name="appearance_font_and_language_subtitle">"Odaberi font i jezik koji se koriste u cijeloj aplikaciji"</string>
     <string name="about_update_banner_title">"Automatski baner za ažuriranje"</string>
     <string name="about_update_banner_subtitle">"Prikaži baner kada je dostupna nova verzija"</string>
     <string name="about_update_auto_install_title">"Automatski instaliraj ažuriranja"</string>
@@ -1769,7 +1754,6 @@
     <string name="playback_network_label">"Mreža"</string>
     <string name="collections_editor_tmdb_mode_network">"Mreža"</string>
     <string name="sub_languages_label">"Jezici"</string>
-    <string name="sub_style_label">"Stil"</string>
     <string name="autoplay_selected_count">"Odabrano: %1$d"</string>
     <string name="playback_parental_guide">"Upozorenja o sadržaju"</string>
     <string name="playback_parental_guide_sub">"Prikaži roditeljska upozorenja na početku reprodukcije."</string>
@@ -1915,12 +1899,8 @@
     <string name="autoplay_next_episode_fallback_sub">"Automatski odaberi prvi dostupni stream ako binge grupa nije pronađena. Kada je isključeno, prikazuje izbor streama."</string>
     <string name="autoplay_reuse_binge_group">"Ponovno koristi binge grupu"</string>
     <string name="autoplay_reuse_binge_group_sub">"Zapamti i ponovo koristi zadnju binge grupu između sesija (Nastavi gledati, Detalji itd.)."</string>
-    <string name="layout_section_card_depth_desc">"Svjetlost ruba i sjaj na karticama sa slikama."</string>
-    <string name="layout_section_custom_poster_desc">"Koristi grafike iz vanjske usluge za postere."</string>
     <string name="layout_hide_calendar">"Sakrij Kalendar"</string>
     <string name="layout_hide_calendar_sub">"Uklanja Kalendar iz bočne trake."</string>
-    <string name="layout_hide_floating_pill">"Sakrij plutajuću oznaku"</string>
-    <string name="layout_hide_floating_pill_sub">"Sakrij plutajući indikator navigacije na početnom ekranu."</string>
     <string name="layout_classic_focus_gradient">"Gradijent fokusirane stavke"</string>
     <string name="layout_classic_focus_gradient_sub">"Stapa boje grafike s desnom stranom klasične početne."</string>
     <string name="layout_discover_location_action">"Položaj odjeljka Otkrij"</string>
@@ -1937,7 +1917,6 @@
     <string name="layout_episode_ratings_sub">"Odaberi koje su ocjene epizoda vidljive."</string>
     <string name="layout_ratings_hide_unwatched">"Sakrij nepogledane"</string>
     <string name="layout_section_streams">"Streamovi"</string>
-    <string name="layout_section_streams_desc">"Postavke prikaza za rezultate streamova i ploče s izvorima u playeru."</string>
     <string name="layout_section_continue_watching_desc">"Postavke za odjeljak Nastavi gledati."</string>
     <string name="layout_cw_enabled">"Prikaži Nastavi gledati"</string>
     <string name="layout_cw_enabled_sub">"Prikaži red Nastavi gledati na početnom ekranu."</string>

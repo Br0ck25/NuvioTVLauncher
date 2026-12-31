@@ -184,7 +184,6 @@
     <string name="quick_settings_audio_output">"Ieșire audio"</string>
     <string name="quick_settings_accessibility">"Accesibilitate"</string>
     <string name="quick_settings_google_home">"Google Home"</string>
-    <string name="launcher_settings_section_clock_weather">"Setări rapide"</string>
     <string name="launcher_settings_clock_format_desc">"În Acasă, în setările rapide și pe economizorul de ecran. Automat urmează setarea de dată și oră a TV-ului."</string>
     <string name="launcher_settings_clock_12">"12 ore"</string>
     <string name="launcher_settings_clock_24">"24 de ore"</string>
@@ -364,7 +363,6 @@
     <string name="layout_hero_landing">"Carusel pe tot ecranul"</string>
     <string name="layout_hero_landing_sub">"Acasă se deschide cu un carusel pe tot ecranul, iar rândurile tale se văd puțin dedesubt. Sus din rânduri revine la el."</string>
     <string name="launcher_settings_section_apps_desc">"Rândul de aplicații din Acasă și pagina Aplicații: stil, mărime, fundal și pachet de pictograme."</string>
-    <string name="launcher_settings_section_clock_weather_desc">"Ce apare în partea de sus a paginii Acasă și în ce ordine, plus ceasul și vremea acolo și în modul ambiental."</string>
     <string name="launcher_settings_section_now_playing_desc">"Ce arată Acasă cât timp se redă ceva."</string>
     <string name="now_playing_next">"Următorul"</string>
     <plurals name="apps_hidden_note">
@@ -425,15 +423,11 @@
     <string name="performance_mode_on">Pornit</string>
     <string name="performance_mode_off">Oprit</string>
     <string name="appearance_launcher_theme">Tema launcherului</string>
-    <string name="appearance_launcher_theme_subtitle">Aspectul meniurilor, butoanelor și panourilor peste tot, în afară de Setări</string>
     <string name="appearance_settings_theme">Tema setărilor</string>
     <string name="appearance_settings_theme_subtitle">Aspectul ecranelor de setări și al meniurilor lor</string>
     <string name="theme_classic">Classic</string>
-    <string name="theme_classic_desc">Panouri închise, opace, cu contur de focalizare colorat</string>
     <string name="theme_glass">Glass</string>
-    <string name="theme_glass_desc">Panouri mate, translucide, cu reflexii fine</string>
     <string name="theme_material">Material</string>
-    <string name="theme_material_desc">Suprafețe pline în tonuri și forme pregnante în culoarea ta de accent</string>
     <string name="cameras_title">Camere</string>
     <string name="cameras_empty">Urmărește aici camerele de acasă, pe tot ecranul sau într-o fereastră mică peste ce vizionezi.</string>
     <string name="cameras_hold_hint">Ține apăsat OK pe o cameră pentru mai multe.</string>
@@ -537,8 +531,6 @@
     <string name="ambient_mode_album_subtitle">Din ce dosar să se afișeze fotografii, de pe acest dispozitiv sau de pe o unitate USB.</string>
     <string name="ambient_mode_album_all">Toate fotografiile</string>
     <string name="ambient_mode_album_missing">Negăsit</string>
-    <string name="side_menu_line_above_nutube">Linie deasupra nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">"Linia subțire de deasupra nuTube din meniul lateral."</string>
     <string name="side_menu_logo">Siglă</string>
     <string name="side_menu_logo_desc">"Sigla Nuvio Launcher din partea de sus a meniului lateral, în culoarea aleasă pentru pictograma aplicației."</string>
     <string name="launcher_settings_interface_size">Dimensiunea interfeței</string>

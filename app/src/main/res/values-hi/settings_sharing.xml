@@ -166,7 +166,7 @@
     <string name="sharing_f_profile_stream_badge_settings_show_file_size_badges">फ़ाइल आकार बैज दिखाएँ</string>
     <string name="sharing_f_profile_stream_badge_settings_stream_badge_placement">स्ट्रीम बैज स्थान</string>
     <string name="sharing_f_profile_stream_badge_settings_stream_badge_rules">स्ट्रीम बैज नियम</string>
-    <string name="sharing_f_profile_theme_settings_amoled_mode">@string/appearance_amoled_mode</string>
+    <string name="sharing_f_profile_theme_settings_amoled_mode">@string/look_black_background</string>
     <string name="sharing_f_profile_theme_settings_amoled_surfaces_mode">AMOLED सतहें</string>
     <string name="sharing_f_shared_livetv_app_icon_color">ऐप आइकन रंग</string>
     <string name="sharing_f_profile_theme_settings_selected_theme">@string/appearance_color_theme</string>
@@ -212,7 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">लोगो स्रोत बंद किए गए</string>
     <string name="sharing_f_live_mark_playing_channel">चल रहे चैनल को चिह्नित करें</string>
     <string name="sharing_f_live_overlay_keep_open">सूची खुली रखें</string>
-    <string name="sharing_f_live_panel_background">पैनल पृष्ठभूमि</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">क्विक चैनल: आख़िरी सूची</string>
     <string name="sharing_f_live_panel_row_lists">क्विक चैनल सूचियाँ</string>
@@ -352,7 +351,6 @@
     <string name="sharing_f_live_home_row_title">@string/iptv_settings_home_row_title</string>
     <string name="sharing_f_live_open_on">Live TV इस पर खुलता है</string>
     <string name="sharing_f_live_show_in_sidebar">मेनू में Live TV</string>
-    <string name="sharing_f_live_side_menu_fit">साइड मेनू को स्क्रीन में फ़िट करें</string>
     <string name="sharing_f_live_side_menu_hidden">छिपे हुए मेनू आइटम</string>
     <string name="sharing_f_live_side_menu_line">साइड मेनू में लाइन</string>
     <string name="sharing_f_live_side_menu_order">मेनू क्रम</string>

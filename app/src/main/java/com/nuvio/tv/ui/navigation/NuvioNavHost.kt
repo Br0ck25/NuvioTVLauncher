@@ -70,7 +70,6 @@ import com.nuvio.tv.ui.screens.settings.LicensesAttributionsScreen
 import com.nuvio.tv.ui.screens.settings.PlaybackSettingsScreen
 import com.nuvio.tv.ui.screens.settings.SettingsScreen
 import com.nuvio.tv.ui.screens.settings.SupportersContributorsScreen
-import com.nuvio.tv.ui.screens.settings.ThemeSettingsScreen
 import com.nuvio.tv.ui.screens.settings.TrackingSettingsScreen
 import com.nuvio.tv.ui.screens.settings.TmdbSettingsScreen
 import com.nuvio.tv.ui.screens.home.ContinueWatchingItem
@@ -184,7 +183,7 @@ private fun NavGraphBuilder.rootComposable(
 }
 
 /** A page that belongs to Settings: drawn in the theme picked for Settings (docs/THEMES.md). */
-private fun NavGraphBuilder.settingsComposable(
+internal fun NavGraphBuilder.settingsComposable(
     route: String,
     arguments: List<androidx.navigation.NamedNavArgument> = emptyList(),
     content: @Composable (NavBackStackEntry) -> Unit
@@ -1271,11 +1270,7 @@ private fun PlaybackNavHost(
             )
         }
 
-        settingsComposable(Screen.ThemeSettings.route) {
-            ThemeSettingsScreen(
-                onBackPress = { navController.popBackStack() }
-            )
-        }
+        lookPages(navController)
 
         settingsComposable(Screen.PlaybackSettings.route) {
             PlaybackSettingsScreen(

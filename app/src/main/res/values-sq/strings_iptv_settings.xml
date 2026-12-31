@@ -214,8 +214,6 @@
     <string name="iptv_settings_show_hidden_categories_2">"Të shfaqen kategoritë e fshehura?"</string>
     <string name="iptv_settings_every_on_demand_category_you_hid_comes_back">"Çdo kategori On Demand që ke fshehur kthehet."</string>
     <string name="iptv_settings_show">"Shfaq"</string>
-    <string name="iptv_settings_guide_layout">"Paraqitja e udhëzuesit"</string>
-    <string name="iptv_settings_what_the_guide_shows_and_how_much_fits">"Çfarë shfaq udhëzuesi dhe sa zë vend"</string>
     <string name="iptv_settings_top_of_the_guide">"Pjesa e sipërme e udhëzuesit"</string>
     <string name="iptv_settings_show_info_panel">"Shfaq panelin e informacionit"</string>
     <string name="iptv_settings_the_panel_with_the_highlighted_show_s_poster">"Paneli me posterin, titullin, orarin dhe përshkrimin e shfaqjes së theksuar"</string>
@@ -278,7 +276,6 @@
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"4K, FHD, HD ose SD pranë kanaleve që ke parë"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Shpejtësia e kuadrove në shiritin e informacionit"</string>
     <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Shfaq sa i qetë është kanali (25, 30, 50 ose 60 FPS) pranë madhësisë së figurës kur shikon në ekran të plotë. E dobishme për sportin live."</string>
-    <string name="iptv_settings_look">"Pamja"</string>
     <string name="iptv_settings_guide_sports_background">"Sfondi i udhëzuesit dhe Sports"</string>
     <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"Sfondi pas udhëzuesit të programeve dhe qendrës Sports. Ndjek temën tënde të ngjyrave, ose zgjidh një nga ngjyrat e ikonës së aplikacionit."</string>
     <string name="iptv_settings_highlight_style">"Stili i theksimit"</string>
@@ -321,8 +318,6 @@
     <string name="iptv_settings_shortcuts_under_the_play_bar_press_ok_while">"Shkurtore nën shiritin e luajtjes: shtyp OK gjatë shikimit, pastaj Poshtë. Zgjidh listat e tij: Të shikuarat së fundmi (kanalet për të rritur nuk listohen kurrë), Të preferuarat dhe çdo grup tëndin. Gjithashtu në shiritin e luajtjes: ingranazhi › Paraqitja e shiritit të luajtjes."</string>
     <string name="iptv_settings_1_list">"1 listë"</string>
     <string name="iptv_settings_1_s_lists">"%1$s lista"</string>
-    <string name="iptv_settings_play_bar_background">"Sfondi i shiritit të luajtjes"</string>
-    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"Sa i errët është shiriti i luajtjes. Standarde ose E errët e bën tekstin më të lehtë për t\'u lexuar mbi figura të ndritshme dhe të ngarkuara."</string>
     <string name="iptv_settings_info_bar_stays_for">"Shiriti i informacionit qëndron për"</string>
     <string name="iptv_settings_how_long_the_show_info_stays_on_screen">"Sa gjatë qëndron informacioni i shfaqjes në ekran pas ndërrimit të kanalit ose shtypjes së OK"</string>
     <string name="iptv_settings_1_s_seconds">"%1$s sekonda"</string>
@@ -382,7 +377,6 @@
     <string name="iptv_settings_posters_and_show_info_cleared">"Posterët dhe informacioni i shfaqjeve u pastruan"</string>
     <string name="iptv_settings_home_screen_nuvio">"Faqja kryesore dhe Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Rreshti Live TV brenda faqes kryesore të Nuvio-s, dhe menyja"</string>
-    <string name="iptv_settings_rows_on_your_tv_s_home_screen">"Rreshtat në ekranin kryesor të televizorit yt"</string>
     <string name="iptv_settings_card_shape">"Forma e kartës"</string>
     <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Përshtate me rreshtin e nisësit yt: E gjerë për Google TV dhe shumicën e nisësve, E gjatë për rreshtat me posterë, Katrore për rreshtat katrorë. Çdo kartë tregon kanalin, çfarë po transmetohet dhe deri kur."</string>
     <string name="iptv_settings_tall">"E gjatë"</string>
@@ -768,8 +762,6 @@
     <string name="iptv_side_menu_pages">"Faqet"</string>
     <string name="iptv_side_menu_how_the_menu_looks">"Si duket menuja"</string>
     <string name="iptv_side_menu_line_above_live_tv">"Vija mbi Live TV"</string>
-    <string name="iptv_side_menu_shrink_the_menu_to_fit">"Zvogëlo menynë që të futet"</string>
-    <string name="iptv_side_menu_when_there_are_more_pages_than_fit_on">"Kur ka më shumë faqe sesa futen në ekran, menuja bëhet pak më e vogël."</string>
     <string name="iptv_side_menu_put_back_the_usual_order">"Rivendos renditjen"</string>
     <string name="iptv_side_menu_discover">Zbulo</string>
     <string name="iptv_side_menu_on_home">"Në Ballinë"</string>
@@ -919,8 +911,6 @@
     <string name="iptv_settings_open_the_app_on_subtitle">"Aplikacioni hapet drejtpërdrejt në këtë faqe; Prapa hap menynë si zakonisht. Hyn në fuqi herën tjetër që nis aplikacioni."</string>
     <string name="iptv_settings_pages">"Faqet"</string>
     <string name="iptv_settings_pages_subtitle">"OK ndez ose fik një faqe. Shigjetat e lëvizin lart ose poshtë në menu. Cilësimet qëndrojnë gjithmonë në fund."</string>
-    <string name="iptv_settings_line_above_live_tv">"Vija mbi Live TV"</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"Vija e hollë midis faqeve të Nuvio dhe faqeve të Live TV."</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">"Zvogëlo menynë që të futet"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">"Kur ka më shumë faqe sesa futen në ekran, menuja bëhet pak më e vogël që gjithçka të shfaqet pa lëvizur. Fikur: menuja lëviz."</string>
     <string name="iptv_settings_put_back_the_usual_order">"Kthe rendin e zakonshëm"</string>

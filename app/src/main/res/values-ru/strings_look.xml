@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="look_black_background">Чёрный фон</string>
+    <string name="look_fine_tune">Точная настройка</string>
+    <string name="look_one_theme">Одна тема везде</string>
+    <string name="look_same_as_theme">Как в теме</string>
+    <string name="look_posters">Постеры и карточки</string>
+    <string name="look_title_pages">Страницы фильмов и сериалов</string>
+    <string name="look_live">Живое ТВ и спорт</string>
+    <string name="look_player">Плеер и субтитры</string>
+    <string name="look_text">Текст и размер</string>
+    <string name="look_modern">Современный</string>
+    <string name="look_hide_until_opened">Скрывать до открытия</string>
+    <string name="look_hide_until_opened_sub">Боковая панель не видна, пока вы к ней не перейдёте</string>
+    <string name="look_divider_lines">Разделительные линии</string>
+    <string name="look_divider_lines_sub">Тонкие линии между группами страниц</string>
+    <string name="look_reset">Сбросить: %1$s</string>
+    <string name="look_reset_sub">Возвращает эти настройки к исходным</string>
+    <string name="look_darkness_sub">Насколько тёмные программа передач и панель воспроизведения</string>
+</resources>

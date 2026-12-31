@@ -109,7 +109,7 @@
     <string name="error_state_possible_fix">Olası çözüm: %1$s</string>
     <string name="error_state_fix_retry_soon">biraz bekleyip tekrar deneyin.</string>
     <string name="error_state_issue_no_metadata_any_addon">Yüklü eklentilerin hiçbiri bilgi döndürmediği için bu içeriğin detaylarını yükleyemedik.</string>
-    <string name="error_state_fix_no_metadata_any_addon">başka eklenti deneyin, Düzen menüsünden \"Harici meta eklentisini tercih et\" ayarını kapatın veya yüklü eklentinizden birinin bu içeriği desteklediğinden emin olun.</string>
+    <string name="error_state_fix_no_metadata_any_addon">başka eklenti deneyin, Ana Sayfa İçeriği menüsünden \"Harici meta eklentisini tercih et\" ayarını kapatın veya yüklü eklentinizden birinin bu içeriği desteklediğinden emin olun.</string>
     <string name="error_state_prefix_no_supported_metadata">"Bunun için detayları destekleyen kurulu bir eklenti yok: "</string>
     <string name="error_state_prefix_no_addon_for_id">Şu kimlik için bilgi sağlayabilen bir eklenti bulunamadı: id=</string>
     <string name="error_state_fix_no_supported_metadata">bu içerik türünü destekleyen bir eklenti yükleyin veya güncelleyip tekrar deneyin.</string>
@@ -316,8 +316,8 @@
     <string name="appearance_font_dialog_title">Yazı Tipi Seçimi</string>
 
     <!-- ThemeSettingsScreen -->
-    <string name="appearance_title">Görünüm</string>
-    <string name="appearance_subtitle">Renk temanızı ve dilinizi seçin</string>
+    <string name="appearance_title">Temalar ve Görünüm</string>
+    <string name="appearance_subtitle">Temanız ve uygulamanın her parçasının görünümü</string>
     <string name="appearance_color_theme">Renk Teması</string>
     <string name="appearance_color_theme_subtitle">Uygulamanın vurgu rengini değiştirin</string>
     <string name="theme_color_gold">Altın</string>
@@ -353,18 +353,13 @@
     <string name="custom_theme_remote_hint">← → Ayarla   ·   ↑ ↓ Taşı   ·   Daha hızlı ayarlamak için basılı tutun</string>
     <string name="custom_theme_preview">ÖNİZLEME</string>
     <string name="custom_theme_preview_ring">Odaklanan Öğe</string>
-    <string name="appearance_amoled_mode">AMOLED Modu</string>
     <string name="appearance_amoled_mode_subtitle">Tamamen siyah arka plan kullan (OLED ekranlar için önerilir)</string>
-    <string name="appearance_amoled_surfaces_mode">AMOLED Yüzeyler</string>
     <string name="appearance_amoled_surfaces_mode_subtitle">Kartlar ve paneller için de tamamen siyah arka plan kullan</string>
     <string name="appearance_startup_splash">Açılış Ekranı</string>
     <string name="appearance_startup_splash_subtitle">Profil seçildikten sonra logoyu ve yükleme göstergesini göster</string>
     <string name="appearance_settings_style">Ayarlar Stili</string>
     <string name="appearance_settings_style_subtitle">Ayar ekranlarının nasıl görüneceğini seç</string>
-    <string name="appearance_launcher_artwork">Başlatıcı Görseli</string>
-    <string name="appearance_launcher_artwork_subtitle">Nuvio\'nun TV ana ekranında nasıl görüneceğini seçin</string>
     <string name="ambient_mode_title">Ortam Modu</string>
-    <string name="ambient_mode_subtitle">TV boşta kaldığında film ve dizi görsellerini veya kendi fotoğraflarınızı gösterin</string>
     <string name="ambient_mode_enabled_subtitle">Kumanda girişi olmadan geçen bir sürenin ardından ekranı arka plan görselleriyle doldurun</string>
     <string name="ambient_mode_timeout">Şu Süreden Sonra Başlat</string>
     <string name="ambient_mode_timeout_subtitle">Ortam Modu başlamadan önce ne kadar bekleneceği</string>
@@ -408,8 +403,6 @@
     <string name="settings_style_zen_desc">Basit, düz düzen</string>
     <string name="settings_style_horizon">Üst Çubuk</string>
     <string name="settings_style_horizon_desc">Gezinme sekmeleri üstte</string>
-    <string name="appearance_font_and_language">Yazı Tipi ve Dil</string>
-    <string name="appearance_font_and_language_subtitle">Uygulama dilini ve arayüz yazı tipini özelleştirin</string>
     <string name="cd_selected">Seçili</string>
 
     <!-- AboutScreen -->
@@ -717,7 +710,6 @@
     <string name="playback_mpv_decoding_label">MPV Kod Çözme</string>
     <string name="playback_network_label">Ağ</string>
     <string name="sub_languages_label">Diller</string>
-    <string name="sub_style_label">Stil</string>
     <string name="autoplay_selected_count">%1$d seçildi</string>
 
     <!-- PlaybackSettingsSections -->
@@ -1017,8 +1009,6 @@
     <string name="autoplay_invalid_regex">Geçersiz regex deseni</string>
 
     <!-- LayoutSettingsScreen -->
-    <string name="layout_title">Düzen Ayarları</string>
-    <string name="layout_subtitle">Ana sayfa düzenini, içerik görünürlüğünü ve poster davranışını ayarlayın</string>
     <string name="layout_classic">Klasik Görünüm</string>
     <string name="layout_grid">Izgara Görünümü</string>
     <string name="layout_modern">Modern Görünüm</string>
@@ -1026,21 +1016,13 @@
     <string name="layout_grid_desc">Tüm içerikleri dev bir bölümde dikey ızgara ile inceleyin</string>
     <string name="layout_modern_desc">Daha hızlı gezinme için tek aktif satırlı sabit hero alanı</string>
     <string name="layout_section_home">Ana Sayfa Düzeni</string>
-    <string name="layout_section_home_desc">Yapıyı ve ana gösterim (hero) kaynağını seçin.</string>
     <string name="layout_landscape_posters">Yatay Poster Modu</string>
     <string name="layout_landscape_posters_sub">Her yerde yatay kartlar kullan.</string>
     <string name="layout_hero_catalogs">Geniş Gösterim Katalogları (Hero)</string>
     <string name="layout_hero_catalogs_sub">Ana alandaki içerikler için bir veya daha fazla katalog seçin.</string>
     <string name="layout_section_content">Ana Sayfa İçeriği</string>
     <string name="layout_section_content_desc">Ana sayfada ve aramada nelerin görüneceğini kontrol edin.</string>
-    <string name="layout_section_card_depth_desc">Görsel kartlarda kenar ışığı ve parlaklık.</string>
-    <string name="layout_section_custom_poster_desc">Harici bir poster servisinden görseller kullanın.</string>
-    <string name="layout_collapse_sidebar">Yan Menüyü Daralt</string>
-    <string name="layout_collapse_sidebar_sub">Yan menüyü varsayılan olarak gizle; odaklanıldığında göster.</string>
-    <string name="layout_hide_floating_pill">Yüzen Göstergeyi Gizle</string>
-    <string name="layout_hide_floating_pill_sub">Ana sayfadaki yüzen gezinme göstergesini gizle.</string>
     <string name="layout_modern_sidebar">Modern Yan Menü</string>
-    <string name="layout_modern_sidebar_sub">Yüzen yan menü gezinmesini etkinleştir.</string>
     <string name="layout_modern_sidebar_blur">Modern Yan Menü Bulanıklığı</string>
     <string name="layout_fullscreen_hero_backdrop">Tam Ekran Hero Arka Planı</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Hero arka planını tüm ekrana yayacak şekilde genişlet.</string>
@@ -1077,7 +1059,6 @@
     <string name="layout_ratings_hide">Gizle</string>
     <string name="layout_ratings_hide_unwatched">İzlenmeyenleri Gizle</string>
     <string name="layout_section_streams">Yayınlar</string>
-    <string name="layout_section_streams_desc">Yayın sonuçları ve oynatıcı kaynak panelleri için ekran ayarları.</string>
     <string name="layout_section_continue_watching">İzlemeye Devam Et</string>
     <string name="layout_section_continue_watching_desc">İzlemeye Devam Et bölümü için ayarlar.</string>
     <string name="layout_cw_enabled">İzlemeye Devam Et\'i Göster</string>
@@ -1150,8 +1131,6 @@
     <string name="layout_trailer_muted">Fragmanı Sessiz Oynat</string>
     <string name="layout_trailer_muted_sub_preview">Otomatik oynatma önizlemesi sırasında fragman sesini kapat.</string>
     <string name="layout_trailer_muted_sub_expanded">Genişletilmiş kartlarda fragman sesini kapat.</string>
-    <string name="layout_section_card_style">Poster Kartı</string>
-    <string name="layout_section_card_style_desc">Kart genişliğini ve köşe yarıçapını ayarlayın.</string>
     <string name="settings_card_depth_title">Kart Derinlik Efekti</string>
     <string name="settings_card_depth_description">Görsel kartlara aydınlık bir üst kenar ve yumuşak bir parıltı ekleyerek hafif bir derinlik hissi verir.</string>
     <string name="settings_card_depth_enabled">Derinlik efektini aç</string>

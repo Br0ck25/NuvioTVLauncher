@@ -40,7 +40,7 @@ internal fun SettingsDetailHeader(
                     modifier = Modifier.spokenHeading()
                 )
             }
-            Text(
+            if (subtitle.isNotEmpty()) Text(
                 text = subtitle,
                 modifier = introStart(),
                 style = MaterialTheme.typography.bodyMedium,
@@ -63,7 +63,7 @@ internal fun SettingsDetailHeader(
                     modifier = Modifier.spokenHeading()
                 )
             }
-            Text(
+            if (subtitle.isNotEmpty()) Text(
                 text = subtitle,
                 modifier = introStart(),
                 style = MaterialTheme.typography.bodyMedium,
@@ -84,7 +84,7 @@ internal fun SettingsDetailHeader(
                     modifier = Modifier.spokenHeading()
                 )
             }
-            Text(
+            if (subtitle.isNotEmpty()) Text(
                 text = subtitle,
                 modifier = introStart(),
                 style = MaterialTheme.typography.bodyMedium,

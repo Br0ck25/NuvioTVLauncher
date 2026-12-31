@@ -188,7 +188,6 @@
     <string name="quick_settings_audio_output">"פלט שמע"</string>
     <string name="quick_settings_accessibility">"נגישות"</string>
     <string name="quick_settings_google_home">"Google Home"</string>
-    <string name="launcher_settings_section_clock_weather">"הגדרות מהירות"</string>
     <string name="launcher_settings_clock_format_desc">"במסך הבית, בהגדרות המהירות ובשומר המסך. אוטומטי עוקב אחרי הגדרת התאריך והשעה של הטלוויזיה."</string>
     <string name="launcher_settings_clock_12">"12 שעות"</string>
     <string name="launcher_settings_clock_24">"24 שעות"</string>
@@ -368,7 +367,6 @@
     <string name="layout_hero_landing">"קרוסלה ראשית במסך מלא"</string>
     <string name="layout_hero_landing_sub">"מסך הבית נפתח בקרוסלה במסך מלא והשורות שלכם מציצות מלמטה. למעלה מהשורות מחזיר אליה."</string>
     <string name="launcher_settings_section_apps_desc">"שורת האפליקציות במסך הבית ועמוד האפליקציות: סגנון האריחים, גודל, רקע וערכת סמלים."</string>
-    <string name="launcher_settings_section_clock_weather_desc">"מה מוצג בראש מסך הבית ובאיזה סדר, והשעון ומזג האוויר שם ובמצב אווירה."</string>
     <string name="launcher_settings_section_now_playing_desc">"מה מסך הבית מציג כשמשהו מתנגן."</string>
     <plurals name="apps_hidden_note">
         <item quantity="one">"אפליקציה %1$d מוסתרת כאן. אפשר למצוא אותה תחת גלגל השיניים במסך הבית ← אפליקציות."</item>
@@ -428,15 +426,11 @@
     <string name="performance_mode_on">פועל</string>
     <string name="performance_mode_off">כבוי</string>
     <string name="appearance_launcher_theme">ערכת נושא של המשגר</string>
-    <string name="appearance_launcher_theme_subtitle">מראה התפריטים, הכפתורים והחלוניות בכל מקום חוץ מההגדרות</string>
     <string name="appearance_settings_theme">ערכת נושא להגדרות</string>
     <string name="appearance_settings_theme_subtitle">מראה מסכי ההגדרות והתפריטים שלהם</string>
     <string name="theme_classic">Classic</string>
-    <string name="theme_classic_desc">חלוניות כהות אטומות עם מסגרת מיקוד צבעונית</string>
     <string name="theme_glass">Glass</string>
-    <string name="theme_glass_desc">חלוניות חלביות שקופות למחצה עם הדגשות עדינות</string>
     <string name="theme_material">Material</string>
-    <string name="theme_material_desc">משטחים אטומים בגוונים וצורות מודגשות בצבע ההדגשה שלך</string>
     <string name="cameras_title">מצלמות</string>
     <string name="cameras_empty">צפו כאן במצלמות הבית, במסך מלא או בחלון קטן מעל מה שאתם צופים בו.</string>
     <string name="cameras_hold_hint">לחיצה ארוכה על OK על מצלמה לאפשרויות נוספות.</string>
@@ -540,8 +534,6 @@
     <string name="ambient_mode_album_subtitle">איזו תיקיית תמונות להציג, במכשיר הזה או בכונן USB.</string>
     <string name="ambient_mode_album_all">כל התמונות</string>
     <string name="ambient_mode_album_missing">לא נמצא</string>
-    <string name="side_menu_line_above_nutube">קו מעל nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">"הקו הדק מעל nuTube בתפריט הצד."</string>
     <string name="side_menu_logo">לוגו</string>
     <string name="side_menu_logo_desc">"הלוגו של Nuvio Launcher בראש תפריט הצד, בצבע שנבחר לסמל האפליקציה."</string>
     <string name="launcher_settings_interface_size">גודל הממשק</string>

@@ -166,7 +166,7 @@
     <string name="sharing_f_profile_stream_badge_settings_show_file_size_badges">Dosya boyutu rozetlerini göster</string>
     <string name="sharing_f_profile_stream_badge_settings_stream_badge_placement">Yayın rozeti yerleşimi</string>
     <string name="sharing_f_profile_stream_badge_settings_stream_badge_rules">Yayın rozeti kuralları</string>
-    <string name="sharing_f_profile_theme_settings_amoled_mode">@string/appearance_amoled_mode</string>
+    <string name="sharing_f_profile_theme_settings_amoled_mode">@string/look_black_background</string>
     <string name="sharing_f_profile_theme_settings_amoled_surfaces_mode">AMOLED yüzeyler</string>
     <string name="sharing_f_shared_livetv_app_icon_color">Uygulama simgesi rengi</string>
     <string name="sharing_f_profile_theme_settings_selected_theme">@string/appearance_color_theme</string>
@@ -212,7 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">Kapatılan logo kaynakları</string>
     <string name="sharing_f_live_mark_playing_channel">Oynatılan kanalı işaretle</string>
     <string name="sharing_f_live_overlay_keep_open">Listeyi açık tut</string>
-    <string name="sharing_f_live_panel_background">Panel arka planı</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">Hızlı Kanallar: son liste</string>
     <string name="sharing_f_live_panel_row_lists">Hızlı Kanallar listeleri</string>
@@ -352,7 +351,6 @@
     <string name="sharing_f_live_home_row_title">@string/iptv_settings_home_row_title</string>
     <string name="sharing_f_live_open_on">Live TV şurada açılır</string>
     <string name="sharing_f_live_show_in_sidebar">Live TV menüde</string>
-    <string name="sharing_f_live_side_menu_fit">Yan menüyü ekrana sığdır</string>
     <string name="sharing_f_live_side_menu_hidden">Gizli menü öğeleri</string>
     <string name="sharing_f_live_side_menu_line">Yan menüde çizgi</string>
     <string name="sharing_f_live_side_menu_order">Menü sırası</string>

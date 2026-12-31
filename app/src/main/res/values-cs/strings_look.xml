@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="look_black_background">Černé pozadí</string>
+    <string name="look_fine_tune">Jemné doladění</string>
+    <string name="look_one_theme">Použít všude jeden motiv</string>
+    <string name="look_same_as_theme">Stejné jako motiv</string>
+    <string name="look_posters">Plakáty a karty</string>
+    <string name="look_title_pages">Stránky titulů</string>
+    <string name="look_live">Živá TV a sport</string>
+    <string name="look_player">Přehrávač a titulky</string>
+    <string name="look_text">Text a velikost</string>
+    <string name="look_modern">Moderní</string>
+    <string name="look_hide_until_opened">Skrýt do otevření</string>
+    <string name="look_hide_until_opened_sub">Postranní panel není vidět, dokud na něj nepřejdete</string>
+    <string name="look_divider_lines">Dělicí čáry</string>
+    <string name="look_divider_lines_sub">Tenké čáry mezi skupinami stránek</string>
+    <string name="look_reset">Obnovit: %1$s</string>
+    <string name="look_reset_sub">Vrátí tato nastavení do původního stavu</string>
+    <string name="look_darkness_sub">Jak tmavý je programový průvodce a lišta přehrávání</string>
+</resources>

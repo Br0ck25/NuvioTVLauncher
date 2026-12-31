@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="look_black_background">கருப்பு பின்னணி</string>
+    <string name="look_fine_tune">"நுணுக்கச் சீரமைப்பு"</string>
+    <string name="look_one_theme">எங்கும் ஒரே தீம்</string>
+    <string name="look_same_as_theme">தீம் போலவே</string>
+    <string name="look_posters">போஸ்டர்கள் &amp; அட்டைகள்</string>
+    <string name="look_title_pages">தலைப்புப் பக்கங்கள்</string>
+    <string name="look_live">நேரலை டிவி &amp; விளையாட்டு</string>
+    <string name="look_player">பிளேயர் &amp; வசனங்கள்</string>
+    <string name="look_text">உரை &amp; அளவு</string>
+    <string name="look_modern">நவீனம்</string>
+    <string name="look_hide_until_opened">திறக்கும் வரை மறை</string>
+    <string name="look_hide_until_opened_sub">நீங்கள் செல்லும் வரை பக்கப்பட்டி மறைந்திருக்கும்</string>
+    <string name="look_divider_lines">பிரிப்புக் கோடுகள்</string>
+    <string name="look_divider_lines_sub">பக்கக் குழுக்களுக்கு இடையே மெல்லிய கோடுகள்</string>
+    <string name="look_reset">%1$s மீட்டமை</string>
+    <string name="look_reset_sub">இந்த அமைப்புகளைத் தொடக்க நிலைக்குத் திருப்பும்</string>
+    <string name="look_darkness_sub">கையேடும் இயக்கப் பட்டையும் எவ்வளவு இருண்டவை</string>
+</resources>

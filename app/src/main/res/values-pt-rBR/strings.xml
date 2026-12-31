@@ -106,7 +106,7 @@
     <string name="error_state_possible_fix">Possível solução: %1$s</string>
     <string name="error_state_fix_retry_soon">tente novamente em instantes.</string>
     <string name="error_state_issue_no_metadata_any_addon">Este ID não pôde carregar detalhes porque nenhum dos addons instalados retornou metadados.</string>
-    <string name="error_state_fix_no_metadata_any_addon">tente outro addon, desative \"Preferir addon externo de metadados\" nas configurações de Layout, ou confirme se um addon instalado suporta este ID.</string>
+    <string name="error_state_fix_no_metadata_any_addon">tente outro addon, desative \"Preferir addon externo de metadados\" nas configurações de Conteúdo da Tela inicial, ou confirme se um addon instalado suporta este ID.</string>
     <string name="error_state_prefix_no_supported_metadata">"Nenhum addon instalado suporta metadados para "</string>
     <string name="error_state_prefix_no_addon_for_id">Nenhum addon instalado pôde fornecer metadados para id=</string>
     <string name="error_state_fix_no_supported_metadata">instale ou atualize um addon que suporte este tipo de conteúdo e tente novamente.</string>
@@ -331,8 +331,8 @@
     <string name="appearance_font_subtitle">Escolha sua fonte preferida</string>
     <string name="appearance_font_dialog_title">Escolha Fonte</string>
 
-    <string name="appearance_title">Aparência</string>
-    <string name="appearance_subtitle">Escolha seu tema de cores, fonte e idioma</string>
+    <string name="appearance_title">Temas e aparência</string>
+    <string name="appearance_subtitle">Seu tema e a aparência de cada parte do app</string>
     <string name="appearance_color_theme">Tema de Cores</string>
     <string name="appearance_color_theme_subtitle">Escolha a cor de destaque usada no aplicativo</string>
     <string name="theme_color_gold">Dourado</string>
@@ -368,18 +368,13 @@
     <string name="custom_theme_remote_hint">← → Ajustar · ↑ ↓ Mover · Segure para ajustar mais rápido</string>
     <string name="custom_theme_preview">PRÉVIA</string>
     <string name="custom_theme_preview_ring">Item em foco</string>
-    <string name="appearance_amoled_mode">Modo AMOLED</string>
     <string name="appearance_amoled_mode_subtitle">Usar preto puro no plano de fundo do aplicativo</string>
-    <string name="appearance_amoled_surfaces_mode">Superfícies em Preto Puro</string>
     <string name="appearance_amoled_surfaces_mode_subtitle">Também aplica preto puro em cartões, painéis e menus</string>
     <string name="appearance_startup_splash">Tela inicial</string>
     <string name="appearance_startup_splash_subtitle">Exibir o logotipo e a tela de carregamento depois que você escolher seu perfil</string>
     <string name="appearance_settings_style">Estilo das Configurações</string>
     <string name="appearance_settings_style_subtitle">Escolha como deseja visualizar as telas de configuração</string>
-    <string name="appearance_launcher_artwork">Arte do App</string>
-    <string name="appearance_launcher_artwork_subtitle">Escolha como o Nuvio aparece na tela inicial da sua TV</string>
     <string name="ambient_mode_title">Modo Ambiente</string>
-    <string name="ambient_mode_subtitle">Mostra imagens de filmes e séries ou suas próprias fotos enquanto a TV está inativa</string>
     <string name="ambient_mode_enabled_subtitle">Preencha a tela com planos de fundo após um período sem usar o controle remoto</string>
     <string name="ambient_mode_timeout">Iniciar após</string>
     <string name="ambient_mode_timeout_subtitle">Quanto tempo esperar antes de iniciar o Modo Ambiente</string>
@@ -423,8 +418,6 @@
     <string name="settings_style_zen_desc">Visual simples e direto, sem elementos extras</string>
     <string name="settings_style_horizon">Barra Superior</string>
     <string name="settings_style_horizon_desc">Navegação por abas posicionadas no topo da tela</string>
-    <string name="appearance_font_and_language">Fonte e Idioma</string>
-    <string name="appearance_font_and_language_subtitle">Escolha o tipo de letra e o idioma usado em todo o app</string>
     <string name="cd_selected">Selecionado</string>
 
     <string name="about_title">Sobre</string>
@@ -754,7 +747,6 @@
     <string name="playback_mpv_decoding_label">Decodificação MPV</string>
     <string name="playback_network_label">Rede</string>
     <string name="sub_languages_label">Idiomas</string>
-    <string name="sub_style_label">Estilo</string>
     <string name="autoplay_selected_count">%1$d selecionados</string>
     <string name="playback_loading_overlay">Tela de carregamento</string>
     <string name="playback_loading_overlay_sub">Exibir até o vídeo iniciar</string>
@@ -1074,8 +1066,6 @@
     <string name="autoplay_regex_presets">Predefinições</string>
     <string name="autoplay_invalid_regex">Filtro de palavras (Regex) inválido</string>
 
-    <string name="layout_title">Configurações de Layout</string>
-    <string name="layout_subtitle">Ajuste o visual da Tela inicial, visibilidade e pôsteres.</string>
     <string name="layout_classic">Visual Clássico</string>
     <string name="layout_grid">Visual em Grade</string>
     <string name="layout_modern">Visual Moderno</string>
@@ -1083,23 +1073,15 @@
     <string name="layout_grid_desc">Navegue na vertical com destaque no topo.</string>
     <string name="layout_modern_desc">Use o destaque fixo e catálogo único para busca rápida.</string>
     <string name="layout_section_home">Layout da Tela inicial</string>
-    <string name="layout_section_home_desc">Escolha a estrutura e a fonte do destaque.</string>
     <string name="layout_landscape_posters">Pôsteres Horizontais</string>
     <string name="layout_landscape_posters_sub">Alterne os pôsteres para o formato horizontal.</string>
     <string name="layout_hero_catalogs">Catálogos do Destaque</string>
     <string name="layout_hero_catalogs_sub">Selecione quais catálogos aparecem no destaque.</string>
     <string name="layout_section_content">Conteúdo da Tela inicial</string>
     <string name="layout_section_content_desc">Controle o que aparece na Tela inicial e na busca.</string>
-    <string name="layout_section_card_depth_desc">Luz de borda e brilho nos cartões de imagem.</string>
-    <string name="layout_section_custom_poster_desc">Use artes de um serviço externo de pôsteres.</string>
-    <string name="layout_collapse_sidebar">Recolher barra lateral</string>
-    <string name="layout_collapse_sidebar_sub">Esconda o menu; exiba-o apenas ao focar.</string>
     <string name="layout_hide_calendar">Ocultar calendário</string>
     <string name="layout_hide_calendar_sub">Remove o calendário da barra lateral.</string>
-    <string name="layout_hide_floating_pill">Ocultar indicador flutuante</string>
-    <string name="layout_hide_floating_pill_sub">Esconde o indicador de navegação flutuante na tela inicial.</string>
     <string name="layout_modern_sidebar">Barra lateral moderna</string>
-    <string name="layout_modern_sidebar_sub">Ative a navegação lateral flutuante.</string>
     <string name="layout_modern_sidebar_blur">Desfoque no menu lateral</string>
     <string name="layout_fullscreen_hero_backdrop">Fundo em tela cheia</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Expanda o fundo do modo Moderno por toda a tela.</string>
@@ -1137,7 +1119,6 @@
     <string name="layout_ratings_hide">Ocultar</string>
     <string name="layout_ratings_hide_unwatched">Ocultar não assistidos</string>
     <string name="layout_section_streams">Fontes</string>
-    <string name="layout_section_streams_desc">Configurações de exibição para resultados de fontes e painéis de origem do player.</string>
     <string name="layout_section_continue_watching">Continuar Assistindo</string>
     <string name="layout_section_continue_watching_desc">Ajustes para a seção Continuar Assistindo</string>
     <string name="layout_cw_enabled">Mostrar Continuar Assistindo</string>
@@ -1222,8 +1203,6 @@
     <string name="layout_trailer_muted_sub_expanded">Silencie o áudio nos cartões expandidos.</string>
     <string name="layout_trailer_continue_in_details">Continuar trailer nos detalhes</string>
     <string name="layout_trailer_continue_in_details_sub">Mantém o trailer em reprodução quando você abre a página de detalhes.</string>
-    <string name="layout_section_card_style">Cartão de Pôster</string>
-    <string name="layout_section_card_style_desc">Ajuste a largura e o arredondamento dos itens.</string>
     <string name="settings_card_depth_title">Efeito de Profundidade nos Cartões</string>
     <string name="settings_card_depth_description">Adiciona um brilho suave na borda superior e um reflexo discreto às imagens dos cartões, criando sensação de profundidade.</string>
     <string name="settings_card_depth_enabled">Ativar efeito de profundidade</string>

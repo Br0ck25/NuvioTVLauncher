@@ -214,8 +214,6 @@
     <string name="iptv_settings_show_hidden_categories_2">"লুকানো ক্যাটাগরি দেখাবেন?"</string>
     <string name="iptv_settings_every_on_demand_category_you_hid_comes_back">"আপনি যেসব On Demand ক্যাটাগরি লুকিয়েছেন, সেগুলো সব ফিরে আসে।"</string>
     <string name="iptv_settings_show">"দেখান"</string>
-    <string name="iptv_settings_guide_layout">"গাইড লেআউট"</string>
-    <string name="iptv_settings_what_the_guide_shows_and_how_much_fits">"গাইড কী দেখায় এবং কতটা ধরে"</string>
     <string name="iptv_settings_top_of_the_guide">"গাইডের উপরের অংশ"</string>
     <string name="iptv_settings_show_info_panel">"ইনফো প্যানেল দেখান"</string>
     <string name="iptv_settings_the_panel_with_the_highlighted_show_s_poster">"হাইলাইট করা শো-এর পোস্টার, টাইটেল, সময় ও বিবরণসহ প্যানেলটি"</string>
@@ -278,7 +276,6 @@
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"আপনি যেসব চ্যানেল দেখেছেন সেগুলোর পাশে 4K, FHD, HD বা SD"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"ইনফো বারে ফ্রেম রেট"</string>
     <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"ফুলস্ক্রিনে দেখার সময় ছবির সাইজের পাশে চ্যানেলটি কতটা মসৃণ তা দেখায় (25, 30, 50 বা 60 FPS)। লাইভ স্পোর্টসের জন্য কাজের।"</string>
-    <string name="iptv_settings_look">"লুক"</string>
     <string name="iptv_settings_guide_sports_background">"গাইড ও স্পোর্টস ব্যাকগ্রাউন্ড"</string>
     <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"টিভি গাইড ও স্পোর্টস হাবের পিছনের ব্যাকড্রপ। আপনার কালার থিম অনুসরণ করে, অথবা অ্যাপ আইকনের রঙগুলোর একটি বেছে নিন।"</string>
     <string name="iptv_settings_highlight_style">"হাইলাইট স্টাইল"</string>
@@ -321,8 +318,6 @@
     <string name="iptv_settings_shortcuts_under_the_play_bar_press_ok_while">"প্লে বারের নিচে শর্টকাট: দেখার সময় OK চাপুন, তারপর নিচে। এর তালিকা বেছে নিন: সম্প্রতি দেখা (প্রাপ্তবয়স্ক চ্যানেল কখনো তালিকায় থাকে না), প্রিয় এবং আপনার যেকোনো গ্রুপ। প্লে বারেও আছে: গিয়ার › প্লে বার লেআউট।"</string>
     <string name="iptv_settings_1_list">"১টি তালিকা"</string>
     <string name="iptv_settings_1_s_lists">"%1$sটি তালিকা"</string>
-    <string name="iptv_settings_play_bar_background">"প্লে বার ব্যাকগ্রাউন্ড"</string>
-    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"প্লে বার কতটা গাঢ়। স্ট্যান্ডার্ড বা ডার্ক উজ্জ্বল, ব্যস্ত ছবির উপর লেখা পড়া সহজ করে।"</string>
     <string name="iptv_settings_info_bar_stays_for">"ইনফো বার থাকে"</string>
     <string name="iptv_settings_how_long_the_show_info_stays_on_screen">"চ্যানেল বদলানো বা OK চাপার পর শো-এর তথ্য কতক্ষণ স্ক্রিনে থাকে"</string>
     <string name="iptv_settings_1_s_seconds">"%1$s সেকেন্ড"</string>
@@ -382,7 +377,6 @@
     <string name="iptv_settings_posters_and_show_info_cleared">"পোস্টার ও শো-এর তথ্য সরানো হয়েছে"</string>
     <string name="iptv_settings_home_screen_nuvio">"হোম স্ক্রিন ও Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Nuvio-এর হোম পেজের ভিতরে Live TV সারি, এবং মেনু"</string>
-    <string name="iptv_settings_rows_on_your_tv_s_home_screen">"আপনার টিভির হোম স্ক্রিনে সারি"</string>
     <string name="iptv_settings_card_shape">"কার্ডের আকার"</string>
     <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"আপনার লঞ্চারের সারির সাথে মেলান: Google TV ও বেশিরভাগ লঞ্চারের জন্য চওড়া, পোস্টার সারির জন্য লম্বা, বর্গ সারির জন্য বর্গ। প্রতিটি কার্ড চ্যানেল, যা চলছে এবং কখন পর্যন্ত দেখায়।"</string>
     <string name="iptv_settings_tall">"লম্বা"</string>
@@ -768,8 +762,6 @@
     <string name="iptv_side_menu_pages">"পাতা"</string>
     <string name="iptv_side_menu_how_the_menu_looks">"মেনু কেমন দেখাবে"</string>
     <string name="iptv_side_menu_line_above_live_tv">"Live TV-র উপরে লাইন"</string>
-    <string name="iptv_side_menu_shrink_the_menu_to_fit">"ধরাতে মেনু ছোট করুন"</string>
-    <string name="iptv_side_menu_when_there_are_more_pages_than_fit_on">"স্ক্রিনে ধরার চেয়ে বেশি পাতা থাকলে, মেনু একটু ছোট হয়।"</string>
     <string name="iptv_side_menu_put_back_the_usual_order">"ক্রম রিসেট করুন"</string>
     <string name="iptv_side_menu_discover">ডিসকভার</string>
     <string name="iptv_side_menu_on_home">"হোমে"</string>
@@ -919,8 +911,6 @@
     <string name="iptv_settings_open_the_app_on_subtitle">"অ্যাপ সরাসরি এই পাতায় খোলে; Back যথারীতি মেনু খোলে। অ্যাপ পরেরবার শুরু হলে কার্যকর হবে।"</string>
     <string name="iptv_settings_pages">"পাতা"</string>
     <string name="iptv_settings_pages_subtitle">"OK একটি পাতা চালু বা বন্ধ করে। তীরচিহ্ন এটিকে মেনুতে উপরে বা নিচে সরায়। সেটিংস সবসময় নিচে থাকে।"</string>
-    <string name="iptv_settings_line_above_live_tv">"Live TV-র উপরে লাইন"</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"Nuvio-র পাতা ও Live TV পাতার মধ্যে সরু লাইন।"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">"ধরাতে মেনু ছোট করুন"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">"স্ক্রিনে ধরার চেয়ে বেশি পাতা থাকলে, মেনু একটু ছোট হয় যাতে সবকিছু স্ক্রল ছাড়াই দেখা যায়। বন্ধ থাকলে: মেনু স্ক্রল হয়।"</string>
     <string name="iptv_settings_put_back_the_usual_order">"সাধারণ ক্রম ফিরিয়ে দিন"</string>

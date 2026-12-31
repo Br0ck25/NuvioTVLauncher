@@ -166,7 +166,7 @@
     <string name="sharing_f_profile_stream_badge_settings_show_file_size_badges">Shfaq distintivët e madhësisë së skedarit</string>
     <string name="sharing_f_profile_stream_badge_settings_stream_badge_placement">Vendosja e distintivëve të transmetimit</string>
     <string name="sharing_f_profile_stream_badge_settings_stream_badge_rules">Rregullat e distintivëve të transmetimit</string>
-    <string name="sharing_f_profile_theme_settings_amoled_mode">@string/appearance_amoled_mode</string>
+    <string name="sharing_f_profile_theme_settings_amoled_mode">@string/look_black_background</string>
     <string name="sharing_f_profile_theme_settings_amoled_surfaces_mode">Sipërfaqet AMOLED</string>
     <string name="sharing_f_shared_livetv_app_icon_color">Ngjyra e ikonës së aplikacionit</string>
     <string name="sharing_f_profile_theme_settings_selected_theme">@string/appearance_color_theme</string>
@@ -212,7 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">Burimet e logove të fikura</string>
     <string name="sharing_f_live_mark_playing_channel">Shëno kanalin që po luan</string>
     <string name="sharing_f_live_overlay_keep_open">Mbaj listën hapur</string>
-    <string name="sharing_f_live_panel_background">Sfondi i panelit</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">Kanalet e shpejta: lista e fundit</string>
     <string name="sharing_f_live_panel_row_lists">Listat e kanaleve të shpejta</string>
@@ -352,7 +351,6 @@
     <string name="sharing_f_live_home_row_title">@string/iptv_settings_home_row_title</string>
     <string name="sharing_f_live_open_on">Live TV hapet në</string>
     <string name="sharing_f_live_show_in_sidebar">Live TV në menu</string>
-    <string name="sharing_f_live_side_menu_fit">Përshtat menunë anësore me ekranin</string>
     <string name="sharing_f_live_side_menu_hidden">Artikujt e fshehur të menusë</string>
     <string name="sharing_f_live_side_menu_line">Vija në menunë anësore</string>
     <string name="sharing_f_live_side_menu_order">Renditja e menusë</string>

@@ -73,7 +73,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlin.math.roundToInt
 
 /**
- * Settings › Menu Bar › "Navigation Bar": how the phone's bar looks. [STANDARD] is ours; the other four are the
+ * Settings › Themes & Look › Menu Bar › "Navigation Bar": how the phone's bar looks. [STANDARD] is ours; the other four are the
  * official Nuvio phone app's (NuvioMobile's NavBarStyle), and look and behave as there.
  */
 internal enum class BarStyle(val key: String, @StringRes val label: Int) {
@@ -221,7 +221,7 @@ internal fun RowScope.MobileBarButton(icon: Painter?, label: String, selected: B
 
 private val SMALLEST_NAME = 8.sp // theme-check: ok: the least a long name shrinks to, under the smallest text style
 
-/** The setting's row on Settings › Menu Bar; it opens the styles with a bar to try them on. */
+/** The setting's row on Settings › Themes & Look › Menu Bar; it opens the styles with a bar to try them on. */
 @Composable
 internal fun BarStyleRow() {
     val context = LocalContext.current

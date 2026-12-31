@@ -214,8 +214,6 @@
     <string name="iptv_settings_show_hidden_categories_2">"மறைக்கப்பட்ட வகைகளைக் காட்டவா?"</string>
     <string name="iptv_settings_every_on_demand_category_you_hid_comes_back">"நீங்கள் மறைத்த ஒவ்வொரு On Demand வகையும் மீண்டும் வருகிறது."</string>
     <string name="iptv_settings_show">"காட்டு"</string>
-    <string name="iptv_settings_guide_layout">"வழிகாட்டி தளவமைப்பு"</string>
-    <string name="iptv_settings_what_the_guide_shows_and_how_much_fits">"வழிகாட்டி எதைக் காட்டுகிறது மற்றும் எவ்வளவு பொருந்துகிறது"</string>
     <string name="iptv_settings_top_of_the_guide">"வழிகாட்டியின் மேல் பகுதி"</string>
     <string name="iptv_settings_show_info_panel">"தகவல் பலகத்தைக் காட்டவும்"</string>
     <string name="iptv_settings_the_panel_with_the_highlighted_show_s_poster">"சிறப்பிக்கப்பட்ட நிகழ்ச்சியின் போஸ்டர், தலைப்பு, நேரம் மற்றும் விளக்கத்துடன் கூடிய பலகம்"</string>
@@ -278,7 +276,6 @@
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"நீங்கள் பார்த்த சேனல்களுக்கு அடுத்து 4K, FHD, HD அல்லது SD"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"தகவல் பட்டையில் ஃப்ரேம் வீதம்"</string>
     <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"முழுத் திரையில் பார்க்கும் போது பட அளவுக்கு அடுத்து சேனல் எவ்வளவு மென்மையானது (25, 30, 50 அல்லது 60 FPS) என்பதைக் காட்டுகிறது. நேரடி விளையாட்டுக்கு உதவும்."</string>
-    <string name="iptv_settings_look">"தோற்றம்"</string>
     <string name="iptv_settings_guide_sports_background">"வழிகாட்டி &amp; விளையாட்டு பின்னணி"</string>
     <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"டிவி வழிகாட்டி மற்றும் விளையாட்டு மையத்தின் பின்னால் உள்ள பின்னணி. உங்கள் நிற தீமைப் பின்பற்றுகிறது, அல்லது ஆப் ஐகான் நிறங்களில் ஒன்றைத் தேர்ந்தெடுக்கவும்."</string>
     <string name="iptv_settings_highlight_style">"சிறப்பிப்பு பாணி"</string>
@@ -321,8 +318,6 @@
     <string name="iptv_settings_shortcuts_under_the_play_bar_press_ok_while">"இயக்குப் பட்டைக்குக் கீழ் குறுக்குவழிகள்: பார்க்கும் போது OK அழுத்தவும், பின்னர் கீழ். அதன் பட்டியல்களைத் தேர்ந்தெடுக்கவும்: சமீபத்தில் பார்த்தவை (வயது வந்தோர் சேனல்கள் ஒருபோதும் பட்டியலிடப்படாது), பிடித்தவை மற்றும் உங்கள் குழுக்களில் ஏதேனும். இயக்குப் பட்டையிலும்: கியர் › இயக்குப் பட்டை தளவமைப்பு."</string>
     <string name="iptv_settings_1_list">"1 பட்டியல்"</string>
     <string name="iptv_settings_1_s_lists">"%1$s பட்டியல்கள்"</string>
-    <string name="iptv_settings_play_bar_background">"இயக்குப் பட்டை பின்னணி"</string>
-    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"இயக்குப் பட்டை எவ்வளவு இருட்டாக உள்ளது. நிலையானது அல்லது இருட்டு பிரகாசமான, பரபரப்பான படங்களின் மேல் உரையைப் படிக்க எளிதாக்குகிறது."</string>
     <string name="iptv_settings_info_bar_stays_for">"தகவல் பட்டை இருக்கும் காலம்"</string>
     <string name="iptv_settings_how_long_the_show_info_stays_on_screen">"சேனலை மாற்றிய பிறகு அல்லது OK அழுத்திய பிறகு நிகழ்ச்சித் தகவல் திரையில் எவ்வளவு நேரம் இருக்கிறது"</string>
     <string name="iptv_settings_1_s_seconds">"%1$s வினாடிகள்"</string>
@@ -382,7 +377,6 @@
     <string name="iptv_settings_posters_and_show_info_cleared">"போஸ்டர்களும் நிகழ்ச்சி தகவலும் அழிக்கப்பட்டன"</string>
     <string name="iptv_settings_home_screen_nuvio">"முகப்புத் திரை &amp; Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Nuvio-இன் முகப்புப் பக்கத்திற்குள் உள்ள Live TV வரிசையும் மெனுவும்"</string>
-    <string name="iptv_settings_rows_on_your_tv_s_home_screen">"உங்கள் TV-இன் முகப்புத் திரையில் உள்ள வரிசைகள்"</string>
     <string name="iptv_settings_card_shape">"அட்டை வடிவம்"</string>
     <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"உங்கள் லாஞ்சரின் வரிசையுடன் பொருத்தவும்: Google TV மற்றும் பெரும்பாலான லாஞ்சர்களுக்கு அகலம், போஸ்டர் வரிசைகளுக்கு உயரம், சதுர வரிசைகளுக்கு சதுரம். ஒவ்வொரு அட்டையும் சேனல், தற்போது என்ன ஒளிபரப்பாகிறது மற்றும் எது வரை என்பதைக் காட்டுகிறது."</string>
     <string name="iptv_settings_tall">"உயரம்"</string>
@@ -768,8 +762,6 @@
     <string name="iptv_side_menu_pages">"பக்கங்கள்"</string>
     <string name="iptv_side_menu_how_the_menu_looks">"மெனு எப்படி இருக்கும்"</string>
     <string name="iptv_side_menu_line_above_live_tv">"Live TV-க்கு மேலே கோடு"</string>
-    <string name="iptv_side_menu_shrink_the_menu_to_fit">"பொருந்தும்படி மெனுவைச் சுருக்கவும்"</string>
-    <string name="iptv_side_menu_when_there_are_more_pages_than_fit_on">"திரையில் பொருந்தாத அளவுக்கு அதிகப் பக்கங்கள் இருக்கும்போது, மெனு சற்று சிறியதாகும்."</string>
     <string name="iptv_side_menu_put_back_the_usual_order">"வரிசையை மீட்டமை"</string>
     <string name="iptv_side_menu_discover">கண்டறிதல்</string>
     <string name="iptv_side_menu_on_home">"முகப்பில்"</string>
@@ -919,8 +911,6 @@
     <string name="iptv_settings_open_the_app_on_subtitle">"செயலி நேரடியாக இந்தப் பக்கத்தில் திறக்கும்; Back வழக்கம் போல் மெனுவைத் திறக்கும். செயலி அடுத்த முறை தொடங்கும்போது நடைமுறைக்கு வரும்."</string>
     <string name="iptv_settings_pages">"பக்கங்கள்"</string>
     <string name="iptv_settings_pages_subtitle">"OK ஒரு பக்கத்தை இயக்கும் அல்லது முடக்கும். அம்புகள் அதை மெனுவில் மேலே அல்லது கீழே நகர்த்தும். அமைப்புகள் எப்போதும் கீழே இருக்கும்."</string>
-    <string name="iptv_settings_line_above_live_tv">"Live TV-க்கு மேலே கோடு"</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"Nuvio-வின் பக்கங்களுக்கும் Live TV பக்கங்களுக்கும் இடையிலான மெல்லிய கோடு."</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">"பொருந்தும்படி மெனுவைச் சுருக்கவும்"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">"திரையில் பொருந்தாத அளவுக்கு அதிகப் பக்கங்கள் இருக்கும்போது, எல்லாம் உருட்டாமல் தோன்ற மெனு சற்று சிறியதாகும். முடக்கம்: மெனு உருளும்."</string>
     <string name="iptv_settings_put_back_the_usual_order">"வழக்கமான வரிசையை மீண்டும் வைக்கவும்"</string>

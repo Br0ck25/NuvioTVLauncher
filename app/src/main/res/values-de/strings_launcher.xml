@@ -181,7 +181,6 @@
     <string name="quick_settings_audio_output">"Audioausgabe"</string>
     <string name="quick_settings_accessibility">"Bedienungshilfen"</string>
     <string name="quick_settings_google_home">"Google Home"</string>
-    <string name="launcher_settings_section_clock_weather">"Schnelleinstellungen"</string>
     <string name="launcher_settings_clock_format_desc">"Auf der Startseite, in den Schnelleinstellungen und auf dem Bildschirmschoner. Automatisch folgt der Einstellung Datum und Uhrzeit des Fernsehers."</string>
     <string name="launcher_settings_clock_12">"12 Stunden"</string>
     <string name="launcher_settings_clock_24">"24 Stunden"</string>
@@ -361,7 +360,6 @@
     <string name="layout_hero_landing">"Großes Hero-Karussell"</string>
     <string name="layout_hero_landing_sub">"Die Startseite öffnet mit einem bildschirmfüllenden Karussell, darunter schauen deine Reihen hervor. Hoch aus den Reihen führt dorthin zurück."</string>
     <string name="launcher_settings_section_apps_desc">"Die Apps-Reihe auf der Startseite und die Apps-Seite: Kachelstil, Größe, Hintergrund und Symbolpaket."</string>
-    <string name="launcher_settings_section_clock_weather_desc">"Was oben auf der Startseite erscheint und in welcher Reihenfolge, dazu Uhr und Wetter dort und im Ambiente-Modus."</string>
     <string name="launcher_settings_section_now_playing_desc">"Was die Startseite zeigt, während etwas läuft."</string>
     <plurals name="apps_hidden_note">
         <item quantity="one">"%1$d App ist hier ausgeblendet. Du findest sie über das Zahnrad unter Startseite → Apps."</item>
@@ -422,15 +420,11 @@
     <string name="performance_mode_on">An</string>
     <string name="performance_mode_off">Aus</string>
     <string name="appearance_launcher_theme">Launcher-Design</string>
-    <string name="appearance_launcher_theme_subtitle">Aussehen von Menüs, Tasten und Feldern überall außer in den Einstellungen</string>
     <string name="appearance_settings_theme">Design der Einstellungen</string>
     <string name="appearance_settings_theme_subtitle">Aussehen der Einstellungsseiten und ihrer Menüs</string>
     <string name="theme_classic">Classic</string>
-    <string name="theme_classic_desc">Deckende dunkle Flächen mit farbigem Fokusrahmen</string>
     <string name="theme_glass">Glass</string>
-    <string name="theme_glass_desc">Milchglas-Flächen mit sanften Lichtkanten</string>
     <string name="theme_material">Material</string>
-    <string name="theme_material_desc">Deckende Flächen in Farbtönen und kräftige Formen in deiner Akzentfarbe</string>
     <string name="cameras_title">Kameras</string>
     <string name="cameras_empty">Sieh dir hier deine Kameras zu Hause an, im Vollbild oder in einem kleinen Fenster über allem, was du gerade schaust.</string>
     <string name="cameras_hold_hint">OK auf einer Kamera halten für mehr.</string>
@@ -534,8 +528,6 @@
     <string name="ambient_mode_album_subtitle">Welcher Fotoordner angezeigt wird, auf diesem Gerät oder einem USB-Laufwerk.</string>
     <string name="ambient_mode_album_all">Alle Fotos</string>
     <string name="ambient_mode_album_missing">Nicht gefunden</string>
-    <string name="side_menu_line_above_nutube">Linie über nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">"Die dünne Linie über nuTube im Seitenmenü."</string>
     <string name="side_menu_logo">Logo</string>
     <string name="side_menu_logo_desc">"Das Nuvio-Launcher-Logo oben im Seitenmenü, in der für das App-Symbol gewählten Farbe."</string>
     <string name="launcher_settings_interface_size">Größe der Oberfläche</string>

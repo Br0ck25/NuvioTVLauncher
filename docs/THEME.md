@@ -324,7 +324,7 @@ Translations do not follow the English by themselves. After adding or rewording 
 
 ## 8. Cards and tiles: one size across the app
 
-A card of the same kind is the same size on every page, and follows the user's poster size (Settings > Layout,
+A card of the same kind is the same size on every page, and follows the user's poster size (Settings > Themes & Look > Posters & Cards,
 `posterCardWidthDp`, 126 by default). Never write a card's width or height into a screen.
 
 Modern Home is the reference; Classic and Grid Home scale their own rows.
@@ -339,7 +339,7 @@ Modern Home is the reference; Classic and Grid Home scale their own rows.
 - **Music:** square covers are as wide as Home's posters, `rememberMusicCoverSize()`; videos are the wide card,
   `rememberMusicVideoWidth()` (`music-tv/`, `MusicControls.kt`).
 - **App tiles:** the launcher's tile size and shape settings (`core/apps`).
-- **A page's own size and corners** (Settings > Layout > Poster Card): each page is drawn inside `WithPageCards`
+- **A page's own size and corners** (Settings > Themes & Look > Posters & Cards): each page is drawn inside `WithPageCards`
   (`ui/components/PageCards.kt`), and the sizes above follow it by themselves. A poster page takes its width from
   `pageCardWidth()`, a grid its columns from `pageColumns()`, and every card its corners from `pageCorner()` or
   `pageCardShape()`. Home keeps the main setting. A new page gets a line in `CardPage`.

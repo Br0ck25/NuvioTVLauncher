@@ -103,7 +103,7 @@
     <string name="error_state_possible_fix">Възможно решение: %1$s</string>
     <string name="error_state_fix_retry_soon">опитайте отново след малко.</string>
     <string name="error_state_issue_no_metadata_any_addon">Този идентификатор не можа да зареди подробности, защото нито един от инсталираните добавки не върна метаданни.</string>
-    <string name="error_state_fix_no_metadata_any_addon">опитайте друга добавка, деактивирайте \"Предпочитай външна мета добавка\" в настройките на оформлението или потвърдете, че инсталирана добавка поддържа този идентификатор.</string>
+    <string name="error_state_fix_no_metadata_any_addon">опитайте друга добавка, деактивирайте \"Предпочитай външна мета добавка\" в настройките на Начално съдържанието или потвърдете, че инсталирана добавка поддържа този идентификатор.</string>
     <string name="error_state_prefix_no_supported_metadata">"Няма инсталирана добавка, която да поддържа метаданни за "</string>
     <string name="error_state_prefix_no_addon_for_id">Нито една инсталирана добавка не може да предостави метаданни за id=</string>
     <string name="error_state_fix_no_supported_metadata">инсталирайте или актуализирайте добавка, която поддържа този тип съдържание, след което опитайте отново.</string>
@@ -302,8 +302,8 @@
     <string name="appearance_font">Шрифт на приложението</string>
     <string name="appearance_font_subtitle">Изберете предпочитания от вас шрифт</string>
     <string name="appearance_font_dialog_title">Избор на шрифт</string>
-    <string name="appearance_title">Външен вид</string>
-    <string name="appearance_subtitle">Изберете цветова тема, шрифт и език</string>
+    <string name="appearance_title">Теми и облик</string>
+    <string name="appearance_subtitle">Вашата тема и как изглежда всяка част от приложението</string>
     <string name="appearance_color_theme">Цветна тема</string>
     <string name="appearance_color_theme_subtitle">Изберете акцентния цвят, използван в цялото приложение</string>
     <string name="theme_color_gold">Златно</string>
@@ -339,18 +339,13 @@
     <string name="custom_theme_remote_hint">← → Регулиране · ↑ ↓ Преместване · Задръжте за по-бързо регулиране</string>
     <string name="custom_theme_preview">ПРЕДВАРИТЕЛЕН ПРЕГЛЕД</string>
     <string name="custom_theme_preview_ring">Фокусиран елемент</string>
-    <string name="appearance_amoled_mode">AMOLED режим</string>
     <string name="appearance_amoled_mode_subtitle">Използване на чисто черно за фонове на приложения</string>
-    <string name="appearance_amoled_surfaces_mode">Чисто черни повърхности</string>
     <string name="appearance_amoled_surfaces_mode_subtitle">Също така, картите, панелите и контейнерите да са чисто черни</string>
     <string name="appearance_startup_splash">Първоначално меню при стартиране</string>
     <string name="appearance_startup_splash_subtitle">Показване на лого и индикатор за зареждане след избиране на профил</string>
     <string name="appearance_settings_style">Стил на настройките</string>
     <string name="appearance_settings_style_subtitle">Изберете как да се представят екраните с настройки</string>
-    <string name="appearance_launcher_artwork">Рисунки на стартера</string>
-    <string name="appearance_launcher_artwork_subtitle">Изберете как Nuvio да се показва на началния екран на вашия телевизор</string>
     <string name="ambient_mode_title">Режим на околната среда</string>
-    <string name="ambient_mode_subtitle">Показва изображения от филми и сериали или ваши снимки, когато телевизорът е неактивен</string>
     <string name="ambient_mode_enabled_subtitle">Запълване на екрана с фонове след период без дистанционно управление</string>
     <string name="ambient_mode_timeout">Стартирай след</string>
     <string name="ambient_mode_timeout_subtitle">Колко време да се изчака, преди да се стартира Ambient Mode</string>
@@ -394,8 +389,6 @@
     <string name="settings_style_zen_desc">Просто, плоско оформление</string>
     <string name="settings_style_horizon">Горна лента</string>
     <string name="settings_style_horizon_desc">Навигационни раздели в горната част</string>
-    <string name="appearance_font_and_language">Шрифт и език</string>
-    <string name="appearance_font_and_language_subtitle">Изберете шрифта и езиковата променлива, използвани в цялото приложение</string>
     <string name="cd_selected">Избрано</string>
     <string name="about_title">Относно</string>
     <string name="about_subtitle">Информация за приложението, актуализации и правни връзки</string>
@@ -692,7 +685,6 @@
     <string name="playback_mpv_decoding_label">Декодиране на MPV</string>
     <string name="playback_network_label">Мрежа</string>
     <string name="sub_languages_label">Езици</string>
-    <string name="sub_style_label">Стил</string>
     <string name="autoplay_selected_count">%1$d избрани</string>
     <string name="playback_loading_overlay">Зареждане на наслагване</string>
     <string name="playback_loading_overlay_sub">Показване на екрана за зареждане, докато се появи първият видеокадър.</string>
@@ -922,8 +914,6 @@
     <string name="autoplay_regex_matches">Съвпадения с името/заглавието/описанието/добавката/url адреса на източника. Пример: 4K|2160p|Remux</string>
     <string name="autoplay_regex_presets">Предварителни настройки</string>
     <string name="autoplay_invalid_regex">Невалиден шаблон за регулярни изрази</string>
-    <string name="layout_title">Настройки на оформлението</string>
-    <string name="layout_subtitle">Настройка на оформлението на началната страница, видимостта на съдържанието и поведението на плаката</string>
     <string name="layout_classic">Класически изглед</string>
     <string name="layout_grid">Изглед на мрежа</string>
     <string name="layout_modern">Модерен изглед</string>
@@ -931,21 +921,13 @@
     <string name="layout_grid_desc">Преглед на всичко във вертикална мрежа с главна секция</string>
     <string name="layout_modern_desc">Поправен е герой с един активен ред за по-бързо сърфиране</string>
     <string name="layout_section_home">Начален план</string>
-    <string name="layout_section_home_desc">Изберете структура и източник на героя.</string>
     <string name="layout_landscape_posters">Режим на пейзажен плакат</string>
     <string name="layout_landscape_posters_sub">Използвайте пейзажни картички навсякъде.</string>
     <string name="layout_hero_catalogs">Каталози на герои</string>
     <string name="layout_hero_catalogs_sub">Изберете един или повече каталога за геройско съдържание.</string>
     <string name="layout_section_content">Начално съдържание</string>
     <string name="layout_section_content_desc">Контролирайте какво се показва на началната страница и в търсенето.</string>
-    <string name="layout_section_card_depth_desc">Осветление и блясък по ръбовете на картите с изображения.</string>
-    <string name="layout_section_custom_poster_desc">Използвайте илюстрации от външна услуга за плакати.</string>
-    <string name="layout_collapse_sidebar">Свиване на страничната лента</string>
-    <string name="layout_collapse_sidebar_sub">Скриване на страничната лента по подразбиране; показване при фокус.</string>
-    <string name="layout_hide_floating_pill">Скриване на плаващото хапче</string>
-    <string name="layout_hide_floating_pill_sub">Скриване на плаващия индикатор за навигация на началния екран.</string>
     <string name="layout_modern_sidebar">Модерна странична лента</string>
-    <string name="layout_modern_sidebar_sub">Активиране на плаваща навигация в страничната лента.</string>
     <string name="layout_modern_sidebar_blur">Модерно размазване на страничната лента</string>
     <string name="layout_fullscreen_hero_backdrop">Фон за герой на цял екран</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Разгънете фона на героя, за да запълни целия екран.</string>
@@ -982,7 +964,6 @@
     <string name="layout_ratings_hide">Скриване</string>
     <string name="layout_ratings_hide_unwatched">Скриване на негледаните</string>
     <string name="layout_section_streams">Източници</string>
-    <string name="layout_section_streams_desc">Настройки за показване на резултати от стрийминг и панели с изходни данни на плейъра.</string>
     <string name="layout_section_continue_watching">Продължи гледането</string>
     <string name="layout_section_continue_watching_desc">Настройки за секцията „Продължи гледането“.</string>
     <string name="layout_cw_enabled">Показване на „Продължи гледането“</string>
@@ -1045,8 +1026,6 @@
     <string name="layout_trailer_muted">Пусни трейлъра без звук</string>
     <string name="layout_trailer_muted_sub_preview">Изключване на звука на трейлъра по време на автоматично възпроизвеждане на предварителен преглед.</string>
     <string name="layout_trailer_muted_sub_expanded">Изключване на звука на трейлъра в разширените карти.</string>
-    <string name="layout_section_card_style">Картичка с плакат</string>
-    <string name="layout_section_card_style_desc">Настройте ширината на картата и радиуса на ъглите.</string>
     <string name="settings_card_depth_title">Ефект на дълбочината на картата</string>
     <string name="settings_card_depth_description">Добавя осветен горен ръб и мек блясък към картите с изображения за фино усещане за дълбочина.</string>
     <string name="settings_card_depth_enabled">Активиране на ефекта на дълбочина</string>

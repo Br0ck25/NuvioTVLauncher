@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="look_black_background">Črno ozadje</string>
+    <string name="look_fine_tune">"Natančna nastavitev"</string>
+    <string name="look_one_theme">Povsod uporabi eno temo</string>
+    <string name="look_same_as_theme">Enako kot tema</string>
+    <string name="look_posters">Plakati in kartice</string>
+    <string name="look_title_pages">Strani naslovov</string>
+    <string name="look_live">TV v živo in šport</string>
+    <string name="look_player">Predvajalnik in podnapisi</string>
+    <string name="look_text">Besedilo in velikost</string>
+    <string name="look_modern">Sodobno</string>
+    <string name="look_hide_until_opened">Skrij do odprtja</string>
+    <string name="look_hide_until_opened_sub">Stranska vrstica je skrita, dokler ne greste nanjo</string>
+    <string name="look_divider_lines">Ločilne črte</string>
+    <string name="look_divider_lines_sub">Tanke črte med skupinami strani</string>
+    <string name="look_reset">Ponastavi: %1$s</string>
+    <string name="look_reset_sub">Te nastavitve vrne na začetne</string>
+    <string name="look_darkness_sub">Kako temna sta vodnik in vrstica za predvajanje</string>
+</resources>

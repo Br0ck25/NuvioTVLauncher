@@ -109,7 +109,7 @@
     <string name="error_state_possible_fix">Mögliche Lösung: %1$s</string>
     <string name="error_state_fix_retry_soon">Versuchen Sie es in Kürze erneut.</string>
     <string name="error_state_issue_no_metadata_any_addon">Die Details zu dieser ID konnten nicht geladen werden, da keines der installierten Add-ons Metadaten zurückgegeben hat.</string>
-    <string name="error_state_fix_no_metadata_any_addon">Versuchen Sie es mit einem anderen Add-on, deaktivieren Sie „Externes Meta-Add-on bevorzugen” in den Layout-Einstellungen oder überprüfen Sie, ob ein installiertes Add-on diese ID unterstützt.</string>
+    <string name="error_state_fix_no_metadata_any_addon">Versuchen Sie es mit einem anderen Add-on, deaktivieren Sie „Externes Meta-Add-on bevorzugen” in den Startseite-Inhalt-Einstellungen oder überprüfen Sie, ob ein installiertes Add-on diese ID unterstützt.</string>
     <string name="error_state_prefix_no_supported_metadata">"Kein installiertes Add-on unterstützt Metadaten für "</string>
     <string name="error_state_prefix_no_addon_for_id">Kein installiertes Add-on konnte Metadaten für id= bereitstellen.</string>
     <string name="error_state_fix_no_supported_metadata">Installieren oder aktualisieren Sie ein Add-on, das diesen Inhaltstyp unterstützt, und versuchen Sie es erneut. </string>
@@ -318,8 +318,8 @@
     <string name="appearance_font_dialog_title">Schriftart auswählen</string>
 
     <!-- ThemeSettingsScreen -->
-    <string name="appearance_title">Darstellung</string>
-    <string name="appearance_subtitle">Wählen Sie Ihr Farbschema, Ihre Schriftart und Ihre Sprache aus</string>
+    <string name="appearance_title">Designs &amp; Aussehen</string>
+    <string name="appearance_subtitle">Dein Design und wie jeder Teil der App aussieht</string>
     <string name="appearance_color_theme">Farbthema</string>
     <string name="appearance_color_theme_subtitle">Wählen Sie die Akzentfarbe für die App</string>
     <string name="theme_color_crimson">Purpurrot</string>
@@ -329,12 +329,8 @@
     <string name="theme_color_amber">Bernstein</string>
     <string name="theme_color_rose">Rose</string>
     <string name="theme_color_white">Weiß</string>
-    <string name="appearance_amoled_mode">AMOLED Modus</string>
     <string name="appearance_amoled_mode_subtitle">Reines Schwarz für App-Hintergründe verwenden</string>
-    <string name="appearance_amoled_surfaces_mode">Oberflächen in komplett Schwarz</string>
     <string name="appearance_amoled_surfaces_mode_subtitle">Stellen außerdem Karten, Paneele und Behälter komplett schwarz dar</string>
-    <string name="appearance_font_and_language">Schriftart und Sprache</string>
-    <string name="appearance_font_and_language_subtitle">Schriftart für die gesamte App auswählen</string>
     <string name="cd_selected">Ausgewählt</string>
 
     <!-- Über den Bildschirm -->
@@ -680,8 +676,6 @@
     <string name="autoplay_invalid_regex">Ungültiges Regex-Muster</string>
 
     <!-- LayoutSettingsScreen -->
-    <string name="layout_title">Layout-Einstellungen</string>
-    <string name="layout_subtitle">Anpassen des Startseiten-Layouts, der Sichtbarkeit von Inhalten und des Verhaltens von Postern</string>
     <string name="layout_classic">Klassische Ansicht</string>
     <string name="layout_grid">Rasteransicht</string>
     <string name="layout_modern">Moderne Ansicht</string>
@@ -689,17 +683,13 @@
     <string name="layout_grid_desc">Durchsuchen Sie alles in einem vertikalen Raster mit einem Hero-Bereich</string>
     <string name="layout_modern_desc">Feste Hero-Sektion mit einer einzigen aktiven Zeile für schnelleres Durchsuchen</string>
     <string name="layout_section_home">Startseite-Layout</string>
-    <string name="layout_section_home_desc">Wählen Sie Struktur und Hero-Quelle aus.</string>
     <string name="layout_landscape_posters">Poster im Querformat</string>
     <string name="layout_landscape_posters_sub">Wechseln Sie zwischen Hoch-/Querformat-Postern für die moderne Ansicht.</string>
     <string name="layout_hero_catalogs">Hero-Kataloge</string>
     <string name="layout_hero_catalogs_sub">Wählen Sie einen oder mehrere Kataloge für Hero-Inhalte aus.</string>
     <string name="layout_section_content">Startseite-Inhalt</string>
     <string name="layout_section_content_desc">Steuern Sie, was auf der Startseite und in der Suche angezeigt wird.</string>
-    <string name="layout_collapse_sidebar">Seitenleiste ausblenden</string>
-    <string name="layout_collapse_sidebar_sub">Seitenleiste standardmäßig ausblenden; bei Fokus anzeigen.</string>
     <string name="layout_modern_sidebar">Moderne Seitenleiste</string>
-    <string name="layout_modern_sidebar_sub">„Schwebende” Seitenleisten-Navigation aktivieren.</string>
     <string name="layout_modern_sidebar_blur">Moderne Seitenleiste „unscharf”</string>
     <string name="layout_fullscreen_hero_backdrop">Vollbild-Hintergrund (Hero)</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Erweitert den Hero-Hintergrund, sodass er den gesamten Bildschirm ausfüllt.</string>
@@ -767,8 +757,6 @@
     <string name="layout_trailer_muted">Trailer stumm abspielen</string>
     <string name="layout_trailer_muted_sub_preview">Trailer-Audio während der automatischen Wiedergabe der Vorschau stumm schalten.</string>
     <string name="layout_trailer_muted_sub_expanded">Trailer-Audio in erweiterten Karten stummschalten.</string>
-    <string name="layout_section_card_style">Posterkarte</string>
-    <string name="layout_section_card_style_desc">Kartenbreite und Eckenradius anpassen.</string>
     <string name="layout_open">Öffnen</string>
     <string name="layout_closed">Geschlossen</string>
     <string name="layout_trailer_location">Wiedergabestandort für moderne Trailer</string>
@@ -2116,10 +2104,7 @@
     <string name="appearance_startup_splash_subtitle">"Logo und Ladeanzeige nach der Profilwahl zeigen"</string>
     <string name="appearance_settings_style">"Optionen-Stil"</string>
     <string name="appearance_settings_style_subtitle">"Wähle, wie die Optionen dargestellt werden"</string>
-    <string name="appearance_launcher_artwork">"Launcher-Grafik"</string>
-    <string name="appearance_launcher_artwork_subtitle">"Wähle, wie Nuvio auf dem TV-Startbildschirm erscheint"</string>
     <string name="ambient_mode_title">"Ambient-Modus"</string>
-    <string name="ambient_mode_subtitle">Zeigt Film- und Serienbilder oder eigene Fotos, wenn der Fernseher inaktiv ist</string>
     <string name="ambient_mode_enabled_subtitle">"Füllt den Bildschirm mit Hintergründen, wenn eine Zeit lang keine Taste gedrückt wird"</string>
     <string name="ambient_mode_timeout">"Start nach"</string>
     <string name="ambient_mode_timeout_subtitle">"Wartezeit, bis der Ambient-Modus startet"</string>
@@ -2315,7 +2300,6 @@
     <string name="playback_mpv_decoding_label">"MPV-Dekodierung"</string>
     <string name="playback_network_label">"Netzwerk"</string>
     <string name="sub_languages_label">"Sprachen"</string>
-    <string name="sub_style_label">"Stil"</string>
     <string name="autoplay_selected_count">"%1$d gewählt"</string>
     <string name="auto_skip_movie_credits">"Abspann"</string>
     <string name="auto_skip_movie_credits_sub">"Filmabspann automatisch überspringen, Szenen nach dem Abspann bleiben."</string>
@@ -2434,10 +2418,6 @@
     <string name="autoplay_next_episode_fallback_sub">"Ersten verfügbaren Stream wählen, wenn die Binge-Gruppe nicht gefunden wird. Wenn aus, erscheint die Stream-Auswahl."</string>
     <string name="autoplay_reuse_binge_group">"Binge-Gruppe wiederverwenden"</string>
     <string name="autoplay_reuse_binge_group_sub">"Die letzte Binge-Gruppe merken und erneut nutzen (Weiter ansehen, Details usw.)."</string>
-    <string name="layout_section_card_depth_desc">"Kantenlicht und Glanz auf Bildkarten."</string>
-    <string name="layout_section_custom_poster_desc">"Bilder von einem externen Posterdienst nutzen."</string>
-    <string name="layout_hide_floating_pill">"Pille ausblenden"</string>
-    <string name="layout_hide_floating_pill_sub">"Den schwebenden Navigationshinweis auf der Startseite ausblenden."</string>
     <string name="layout_modern_poster_labels_sub">"Titel und Jahr unter Postern in den Reihen der Startseite zeigen."</string>
     <string name="layout_overall_ratings">"Gesamtbewertungen"</string>
     <string name="layout_overall_ratings_sub_on">"Standard- und TMDB-Bewertungen werden gezeigt."</string>
@@ -2448,7 +2428,6 @@
     <string name="layout_ratings_hide">"Ausblenden"</string>
     <string name="layout_ratings_hide_unwatched">"Ungesehene ausblenden"</string>
     <string name="layout_section_streams">"Streams"</string>
-    <string name="layout_section_streams_desc">"Darstellung der Stream-Ergebnisse und Quellenlisten im Player."</string>
     <string name="layout_cw_enabled">"„Weiter ansehen“ zeigen"</string>
     <string name="layout_cw_enabled_sub">"Die Reihe „Weiter ansehen“ auf der Startseite zeigen."</string>
     <string name="layout_use_episode_thumbnails_calendar_sub">"Posterkarten zeigen keine Folgenbilder, daher gilt dies nur für den Folgenkalender. Wenn aus, wird der Hintergrund genutzt."</string>

@@ -1,7 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.setValue
@@ -13,9 +12,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlin.math.abs
 import kotlin.math.ceil
-
-/** Settings → Sidebar → Shrink the Menu to Fit (provided around the side menus). */
-val LocalSideMenuFit = compositionLocalOf { true }
 
 /** The gap between two pages in the menu: this at least, up to [MAX_PAGE_GAP] when there is room. */
 private val PAGE_GAP = 4.dp
@@ -58,8 +54,8 @@ class SideMenuSize {
 private const val SAME_SIZE = 0.01f
 
 /** The entries kept at the menu's bottom, at the size of the pages above them. */
-fun Modifier.sizedAsPages(enabled: Boolean, size: SideMenuSize): Modifier =
-    if (!enabled) this else layout { measurable, constraints ->
+fun Modifier.sizedAsPages(size: SideMenuSize): Modifier =
+    layout { measurable, constraints ->
         val p = measurable.measure(constraints)
         val scale = size.scale
         layout(p.width, ceil(p.height * scale).toInt()) {
@@ -79,8 +75,8 @@ private const val MIN_MENU_SCALE = 0.65f
  * (down to [MIN_MENU_SCALE]) instead of scrolling. Used inside the menu's scrolling column, so
  * if even the smallest size doesn't fit it still scrolls. [originX] 0 = left edge, 0.5 = centre.
  */
-fun Modifier.shrinkToFit(enabled: Boolean, available: Dp, originX: Float, size: SideMenuSize? = null): Modifier =
-    if (!enabled) this else layout { measurable, constraints ->
+fun Modifier.shrinkToFit(available: Dp, originX: Float, size: SideMenuSize? = null): Modifier =
+    layout { measurable, constraints ->
         val p = measurable.measure(constraints)
         val room = available.roundToPx()
         val scale = if (p.height <= room || p.height == 0) 1f

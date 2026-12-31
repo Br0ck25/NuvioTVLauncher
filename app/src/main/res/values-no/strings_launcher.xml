@@ -179,7 +179,6 @@
     <string name="quick_settings_audio_output">"Lydutgang"</string>
     <string name="quick_settings_accessibility">"Tilgjengelighet"</string>
     <string name="quick_settings_google_home">"Google Home"</string>
-    <string name="launcher_settings_section_clock_weather">"Hurtiginnstillinger"</string>
     <string name="launcher_settings_clock_format_desc">"På Hjem, i hurtiginnstillingene og på skjermspareren. Automatisk følger TV-ens innstilling for dato og klokkeslett."</string>
     <string name="launcher_settings_clock_12">"12-timers"</string>
     <string name="launcher_settings_clock_24">"24-timers"</string>
@@ -359,7 +358,6 @@
     <string name="layout_hero_landing">"Stor karusell i fullskjerm"</string>
     <string name="layout_hero_landing_sub">"Hjem åpnes med en karusell i fullskjerm, med radene dine så vidt synlige nedenfor. Opp fra radene går tilbake til den."</string>
     <string name="launcher_settings_section_apps_desc">"Appraden på Hjem og Apper-siden: flisstil, størrelse, bakgrunn og ikonpakke."</string>
-    <string name="launcher_settings_section_clock_weather_desc">"Hva som vises øverst på Hjem og i hvilken rekkefølge, og klokken og været der og i omgivelsesmodus."</string>
     <string name="launcher_settings_section_now_playing_desc">"Hva Hjem viser mens noe spilles."</string>
     <string name="launcher_settings_show">"Vis"</string>
     <plurals name="profile_idle_minutes">
@@ -422,15 +420,11 @@
     <string name="performance_mode_on">På</string>
     <string name="performance_mode_off">Av</string>
     <string name="appearance_launcher_theme">Launcher-tema</string>
-    <string name="appearance_launcher_theme_subtitle">Utseendet på menyer, knapper og paneler overalt unntatt i Innstillinger</string>
     <string name="appearance_settings_theme">Innstillingstema</string>
     <string name="appearance_settings_theme_subtitle">Utseendet på innstillingsskjermene og menyene deres</string>
     <string name="theme_classic">Classic</string>
-    <string name="theme_classic_desc">Solide mørke paneler med farget fokusramme</string>
     <string name="theme_glass">Glass</string>
-    <string name="theme_glass_desc">Matte, gjennomsiktige paneler med myke høylys</string>
     <string name="theme_material">Material</string>
-    <string name="theme_material_desc">Solide flater i toner og tydelige former i aksentfargen din</string>
     <string name="cameras_title">Kameraer</string>
     <string name="cameras_empty">Se husets kameraer her, i fullskjerm eller i et lite vindu over det du ser på.</string>
     <string name="cameras_hold_hint">Hold OK på et kamera for mer.</string>
@@ -534,8 +528,6 @@
     <string name="ambient_mode_album_subtitle">Hvilken bildemappe som skal vises, på denne enheten eller en USB-stasjon.</string>
     <string name="ambient_mode_album_all">Alle bilder</string>
     <string name="ambient_mode_album_missing">Ikke funnet</string>
-    <string name="side_menu_line_above_nutube">Linje over nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">"Den tynne linjen over nuTube i sidemenyen."</string>
     <string name="side_menu_logo">Logo</string>
     <string name="side_menu_logo_desc">"Nuvio Launcher-logoen øverst i sidemenyen, i fargen som er valgt for appikonet."</string>
     <string name="launcher_settings_interface_size">Grensesnittstørrelse</string>
