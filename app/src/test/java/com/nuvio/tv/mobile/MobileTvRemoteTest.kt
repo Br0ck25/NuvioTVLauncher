@@ -318,6 +318,11 @@ class MobileTvRemoteTest {
         compose.onNodeWithText("Bedroom").assertIsDisplayed()
     }
 
+    @Test fun `the list with one TV`() {
+        show("pick-one", PhoneTvState(listOf(living)), sheet = true)
+        listOf(living.name, text(R.string.tv_link_not_listed)).forEach { compose.onNodeWithText(it).assertIsDisplayed() }
+    }
+
     @Test @Config(qualifiers = "de-w360dp-h640dp-port-xhdpi") fun `the number to compare`() {
         show("code", PhoneTvState(listOf(living), living, code = "4821"), sheet = true)
         compose.onNodeWithText("4821").assertIsDisplayed()
@@ -403,7 +408,7 @@ class MobileTvRemoteTest {
     }
 
     private fun playOnTv(name: String, person: String) {
-        PhoneTvLink.pretend(PhoneTvState(listOf(shield, living.copy(awake = false))))
+        PhoneTvLink.pretend(PhoneTvState(listOf(shield)))
         try {
             var opened: String? = null
             compose.mainClock.autoAdvance = false
@@ -420,6 +425,7 @@ class MobileTvRemoteTest {
             button.performClick()
             settle()
             assertTrue(PhoneTvPages.isOpen)
+            assertEquals("With one TV the list opens all the same", null, PhoneTvLink.state.value.tv)
             assertEquals("The button doesn't open Settings", null, opened)
             PhoneTvPages.close()
             compose.onNodeWithText(text(R.string.nav_settings)).performClick()

@@ -138,6 +138,13 @@ internal object PhoneTvPages {
         isOpen = true
     }
 
+    /** The TVs to choose from, also when there is only one. */
+    fun openList() {
+        page = null
+        picking = true
+        isOpen = true
+    }
+
     /** The party in the TV's Music, connecting first when needed. */
     fun openParty() {
         open(Screen.Music.route)
@@ -180,7 +187,7 @@ internal fun rememberTvBarShown(): Boolean {
 internal fun MobileTvButton(close: (then: () -> Unit) -> Unit) {
     val state by PhoneTvLink.state.collectAsStateWithLifecycle()
     if (state.any && !rememberTvBarShown()) NuvioActionButton(
-        stringResource(R.string.tv_link_play_on_tv), { close { PhoneTvPages.open() } },
+        stringResource(R.string.tv_link_play_on_tv), { close { PhoneTvPages.openList() } },
         Modifier.padding(end = NuvioTheme.spacing.xl).widthIn(max = 148.dp), icon = Icons.Default.Tv, compact = true, maxLines = 2,
     )
 }

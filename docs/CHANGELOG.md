@@ -212,7 +212,7 @@ Everything since 1.3.0-beta.3.
 - Phone remote, Music: Add Songs searches for songs right in the remote, and adds them without closing it.
 - Phone remote: a YouTube channel's page shows its videos instead of "Nothing here yet", and a page that couldn't load offers Try Again.
 - Phone remote: a long music queue no longer drops the connection to the TV.
-- Phones: an X hides the bar for connecting to a TV. Play on TV is then a button beside your name at the top of More, and Connect to TV Bar in Settings > Menu Bar brings the bar back.
+- Phones: an X hides the bar for connecting to a TV. Play on TV is then a button beside your name at the top of More that opens the list of TVs, and Connect to TV Bar in Settings > Menu Bar brings the bar back.
 - Modern Sidebar is now on by default on a TV. If you switched it off yourself it stays off; to go back to the classic sidebar, turn it off in Settings > Sidebar.
 - Manage Add-ons shows its title again with Modern Sidebar on.
 - The modern sidebar is now dark, blurred glass by default on TVs and on tablets held sideways (Android 8 or newer). Performance Mode turns the blur off, and Modern Sidebar Blur in Settings > Sidebar, now on tablets too, switches it.
