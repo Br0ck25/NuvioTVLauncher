@@ -12,7 +12,7 @@ import org.robolectric.annotation.Config
 
 /** The Swedish Hockey League, from our own backend's file. */
 @RunWith(RobolectricTestRunner::class)
-@Config(application = android.app.Application::class)
+@Config(sdk = [34], application = android.app.Application::class)
 class SportsOwnFeedsTest {
     private val asked = mutableListOf<String>()
     private fun team(id: String) = """{"id":"$id","displayName":"$id Hockey","shortDisplayName":"$id","abbreviation":"$id","logo":"https://logos.test/$id.svg"}"""

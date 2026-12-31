@@ -10,7 +10,7 @@ import org.robolectric.annotation.Config
 
 /** Every football league of the sports data has its country in See All, not under Other. The names are the data's, 2026-12-31. */
 @RunWith(RobolectricTestRunner::class)
-@Config(application = android.app.Application::class)
+@Config(sdk = [34], application = android.app.Application::class)
 class MuiLeagueCountryTest {
     private fun origin(id: String, name: String, words: String) =
         leagueOrigin(League("tsdb/$id", Sport.FOOTBALL, name, name.take(3), guideWords = listOf(name, words)))
