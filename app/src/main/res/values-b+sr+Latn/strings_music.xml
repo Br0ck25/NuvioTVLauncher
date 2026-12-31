@@ -436,7 +436,6 @@
     <string name="music_navidrome_saved">"„%1$s“ sačuvano u biblioteku."</string>
     <string name="music_link_expired">"Link za telefon je istekao. Prikažite novi QR kod."</string>
     <string name="music_no_network">"Mrežna adresa nije pronađena. Povežite televizor na Wi-Fi ili Ethernet."</string>
-    <string name="music_party_added_by">"Dodao/la: %1$s"</string>
     <string name="music_party_remove_queue">"Ukloni iz reda"</string>
     <string name="music_player_no_radio">"Nisu pronađene pesme za radio."</string>
     <string name="music_player_playback_failed">"Reprodukcija nije uspela: %1$s"</string>

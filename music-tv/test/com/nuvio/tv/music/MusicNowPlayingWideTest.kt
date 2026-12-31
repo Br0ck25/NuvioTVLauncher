@@ -1,5 +1,9 @@
 package com.nuvio.tv.music
 
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.onNodeWithTag
+import com.nuvio.tv.R
+import androidx.compose.ui.test.assertIsDisplayed
 import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.data.model.HomeShelf
 import com.music.bitchord.data.model.ArtistPage
@@ -51,7 +55,9 @@ import com.nuvio.tv.radio.prepareRadio
 import com.nuvio.tv.ui.screens.home.LayoutTestApp
 import com.nuvio.tv.ui.testing.TabletPill
 import com.nuvio.tv.ui.testing.asTelevision
+import com.nuvio.tv.ui.testing.Edge
 import com.nuvio.tv.ui.testing.assertNothingCutOff
+import com.nuvio.tv.ui.testing.assertSameEdge
 import com.nuvio.tv.ui.testing.assertTapsFit
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.youtube.AccountScope
@@ -369,6 +375,15 @@ class MusicNowPlayingWideTest {
         compose.onNode(isFocused()).performSemanticsAction(SemanticsActions.OnClick)
         settle()
         screen.picture(compose, "tv clean view")
+        // Five lines from the cover's top to its bottom, also at the song's start and end.
+        for (line in listOf(4, 7, 0, 29)) {
+            playing().value = playing().value.copy(positionMs = line * 4000L + 2000)
+            settle()
+            val lines = (compose.onAllNodesWithText("noise", substring = true).fetchSemanticsNodes() + compose.onAllNodesWithText("running around", substring = true).fetchSemanticsNodes()).filter { it.boundsInRoot.height > 0f }
+            assertEquals("line $line", cover().top, lines.minOf { it.boundsInRoot.top }, 5f)
+            assertEquals("line $line", cover().bottom, lines.maxOf { it.boundsInRoot.bottom }, 5f)
+            if (line == 0) screen.picture(compose, "tv clean view start")
+        }
         compose.onNodeWithContentDescription("Seek bar").assertIsFocused()
         listOf("Pause", "Like", "Clean View").forEach { compose.onNodeWithContentDescription(it).assertDoesNotExist() }
         listOf("Lyrics", "Queue").forEach { compose.onNodeWithText(it).assertDoesNotExist() }
@@ -378,6 +393,88 @@ class MusicNowPlayingWideTest {
         panels.lyricsExpanded = false // Back
         settle()
         compose.onNodeWithContentDescription("Clean View").assertIsFocused()
+    }
+
+    /** The cover, by its own size and place. */
+    private fun cover() = compose.onNodeWithTag(NOW_PLAYING_COVER).fetchSemanticsNode().boundsInRoot
+
+    @Suppress("UNCHECKED_CAST")
+    private fun party(state: MusicPartyState) {
+        val field = MusicPartyManagerStore::class.java.getDeclaredField("_state").apply { isAccessible = true }
+        (field.get(MusicPartyManager) as MutableStateFlow<MusicPartyState>).value = state
+        settle()
+    }
+
+    private fun partyOnScreen(name: String, touch: Boolean = false) {
+        fun fits() = if (touch) compose.assertTapsFit() else compose.assertNothingCutOff { settle() }
+        val running = MusicPartyState(true, "http://192.168.68.66:43009/party/3968addfdd/", guests = listOf("Theo", "Mia", "Maximilian Alexander"))
+        MusicPartyManager.clearAdditions()
+        party(running)
+        open(song(3))
+        listOf("v3" to "John", "v4" to "Theo", "v5" to "Mia", "v6" to "Maximilian Alexander", "v7" to "Mia").forEach { (id, who) -> MusicPartyManager.recordAddition(id, who, "g") }
+        settle()
+        screen.picture(compose, "party $name")
+        val party = text(R.string.music_sidebar_party)
+        compose.onNodeWithText(party).assertExists()
+        compose.onNodeWithText(text(R.string.iptv_od_queue)).assertDoesNotExist()
+        compose.onNodeWithContentDescription(text(R.string.music_party_qr)).assertIsDisplayed()
+        listOf("John", "Theo").forEach { compose.onNodeWithText(it).assertIsDisplayed() }
+        assertEquals("four songs", (1..4).toList(), (1..12).filter { n -> compose.onAllNodesWithText("$n").fetchSemanticsNodes().any { it.boundsInRoot.height > 0f } })
+        val code = text(R.string.music_party_qr)
+        compose.assertSameEdge(Edge.TOP, NOW_PLAYING_COVER, party)
+        compose.assertSameEdge(Edge.TOP, "Let It Happen 4", code)
+        compose.assertSameEdge(Edge.BOTTOM, NOW_PLAYING_COVER, "Let It Happen 7", text(R.string.music_party_everyone))
+        compose.assertSameEdge(Edge.END, code, text(R.string.music_settings_screen_title))
+        fits()
+        if (!touch) light(text(R.string.music_party_options))
+        screen.picture(compose, "party $name options button")
+        compose.onNodeWithContentDescription(text(R.string.music_party_options)).performSemanticsAction(SemanticsActions.OnClick)
+        settle()
+        screen.picture(compose, "party $name options")
+        compose.onNodeWithText(text(R.string.tv_link_party_open)).performSemanticsAction(SemanticsActions.OnClick)
+        settle()
+        assertTrue(MusicPartyManager.isLocked)
+        compose.onNodeWithText(text(R.string.music_party_clear_up_next)).assertExists()
+        compose.onNodeWithText(text(R.string.music_party_end)).performSemanticsAction(SemanticsActions.OnClick)
+        settle()
+        compose.onNodeWithText(party).assertDoesNotExist()
+        compose.onNodeWithText(text(R.string.iptv_od_queue)).assertExists()
+        party(running)
+        compose.onNodeWithText(party).assertExists() // It starts while the page is open
+        panels.lyricsExpanded = true
+        settle()
+        screen.picture(compose, "party $name clean view")
+        compose.onNodeWithContentDescription(text(R.string.music_party_qr)).assertIsDisplayed()
+        if (!touch) fits() // A finger anywhere leaves it, and nothing else takes a tap.
+        panels.lyricsExpanded = false
+        settle()
+        playing().value = MusicPlayerStore.State()
+        settle()
+        screen.picture(compose, "party $name waiting")
+        compose.onNodeWithContentDescription(text(R.string.music_party_qr)).assertIsDisplayed()
+        compose.onNodeWithText(text(R.string.music_party_waiting_first), substring = true).assertIsDisplayed()
+        compose.onNodeWithText(text(R.string.music_p2_lyrics)).assertDoesNotExist()
+        fits()
+    }
+
+    private fun text(id: Int) = ApplicationProvider.getApplicationContext<android.content.Context>().getString(id)
+
+    @Test fun `a party takes the queue's place`() { asTelevision(); partyOnScreen("tv") }
+    @Test @Config(qualifiers = "+de") fun `a party in German`() { asTelevision(); partyOnScreen("tv german") }
+    @Test @Config(qualifiers = "w1280dp-h800dp-land-xhdpi") fun `a party on a tablet on its side`() { screen.touch(); partyOnScreen("tablet", touch = true) }
+
+    @Test @Config(qualifiers = "w800dp-h360dp-land-xhdpi") fun `a party on a phone on its side`() {
+        screen.touch()
+        party(MusicPartyState(true, "http://192.168.68.66:43009/party/3968addfdd/"))
+        open(song(3))
+        MusicPartyManager.recordAddition("v4", "Theo", "g")
+        settle()
+        // performScrollTo waits for a clock that stands still here.
+        compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.ScrollBy))[0].performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, 5_000f) }
+        settle()
+        screen.picture(compose, "party phone sideways")
+        compose.onNodeWithContentDescription(text(R.string.music_party_qr)).assertIsDisplayed()
+        compose.assertTapsFit()
     }
 
     @Test fun `a menu that closes leaves the highlight on its button`() {

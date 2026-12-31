@@ -391,7 +391,6 @@
     <string name="music_navidrome_connected_as">"%1$s olarak bağlanıldı"</string>
     <string name="music_link_expired">"Telefon bağlantısının süresi doldu. Yeni bir QR kodu gösterin."</string>
     <string name="music_no_network">"Ağ adresi bulunamadı. TV'yi Wi-Fi veya Ethernet'e bağlayın."</string>
-    <string name="music_party_added_by">"%1$s tarafından eklendi"</string>
     <string name="music_party_join_host">"%1$s Dinleme Partisine Katıl"</string>
     <string name="music_party_join_host_help">"Şarkıları kendi Spotify’ından ekle"</string>
     <string name="music_party_playlist_name">"%1$s Dinleme Partisi, %2$s"</string>

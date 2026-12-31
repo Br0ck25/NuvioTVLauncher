@@ -393,7 +393,6 @@
     <string name="music_navidrome_connected_as">"Połączono jako %1$s"</string>
     <string name="music_link_expired">"Link telefoniczny wygasł. Pokaż nowy kod QR."</string>
     <string name="music_no_network">"Nie znaleziono adresu sieciowego. Podłącz telewizor do Wi-Fi lub Ethernet."</string>
-    <string name="music_party_added_by">"Dodane przez %1$s"</string>
     <string name="music_party_join_host">"Dołącz do wspólnego słuchania: %1$s"</string>
     <string name="music_party_join_host_help">"Dodawaj utwory we własnym Spotify"</string>
     <string name="music_party_playlist_name">"Wspólne słuchanie: %1$s, %2$s"</string>

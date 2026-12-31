@@ -433,7 +433,6 @@
     <string name="music_navidrome_saved">"「%1$s」をライブラリに保存しました。"</string>
     <string name="music_link_expired">"スマホ連携リンクの期限が切れました。新しいQRコードを表示してください。"</string>
     <string name="music_no_network">"ネットワークアドレスが見つかりません。TVをWi-Fiか有線LANに接続してください。"</string>
-    <string name="music_party_added_by">"%1$sが追加"</string>
     <string name="music_party_remove_queue">"キューから削除"</string>
     <string name="music_player_no_radio">"ラジオの曲が見つかりませんでした。"</string>
     <string name="music_player_playback_failed">"再生に失敗しました: %1$s"</string>

@@ -439,7 +439,6 @@
     <string name="music_navidrome_saved">"\"%1$s\" נשמר בספרייה."</string>
     <string name="music_link_expired">"הקישור לטלפון פג. הציגו קוד QR חדש."</string>
     <string name="music_no_network">"לא נמצאה כתובת רשת. חברו את הטלוויזיה ל-Wi-Fi או ל-Ethernet."</string>
-    <string name="music_party_added_by">"נוסף על ידי %1$s"</string>
     <string name="music_party_remove_queue">"הסרה מהתור"</string>
     <string name="music_player_no_radio">"לא נמצאו רצועות רדיו."</string>
     <string name="music_player_playback_failed">"הניגון נכשל: %1$s"</string>

@@ -439,7 +439,6 @@
     <string name="music_navidrome_saved">"„%1$s“ uloženo do knihovny."</string>
     <string name="music_link_expired">"Platnost odkazu pro telefon vypršela. Zobrazte nový QR kód."</string>
     <string name="music_no_network">"Nenalezena žádná síťová adresa. Připojte televizi k Wi-Fi nebo Ethernetu."</string>
-    <string name="music_party_added_by">"Přidal(a) %1$s"</string>
     <string name="music_party_remove_queue">"Odebrat z fronty"</string>
     <string name="music_player_no_radio">"Nenalezeny žádné skladby pro rádio."</string>
     <string name="music_player_playback_failed">"Přehrávání selhalo: %1$s"</string>

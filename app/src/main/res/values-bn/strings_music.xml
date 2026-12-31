@@ -435,7 +435,6 @@
     <string name="music_navidrome_saved">"\"%1$s\" লাইব্রেরিতে সেভ হয়েছে।"</string>
     <string name="music_link_expired">"ফোন লিংকের মেয়াদ শেষ। নতুন QR কোড দেখান।"</string>
     <string name="music_no_network">"কোনো নেটওয়ার্ক ঠিকানা পাওয়া যায়নি। টিভিকে Wi-Fi বা Ethernet-এ যুক্ত করুন।"</string>
-    <string name="music_party_added_by">"%1$s যোগ করেছেন"</string>
     <string name="music_party_remove_queue">"সারি থেকে সরান"</string>
     <string name="music_player_no_radio">"কোনো রেডিও ট্র্যাক পাওয়া যায়নি।"</string>
     <string name="music_player_playback_failed">"প্লেব্যাক ব্যর্থ: %1$s"</string>

@@ -435,7 +435,6 @@
     <string name="music_navidrome_saved">"Το \"%1$s\" αποθηκεύτηκε στη Βιβλιοθήκη."</string>
     <string name="music_link_expired">"Ο σύνδεσμος τηλεφώνου έληξε. Εμφανίστε νέο κωδικό QR."</string>
     <string name="music_no_network">"Δεν βρέθηκε διεύθυνση δικτύου. Συνδέστε την TV σε Wi-Fi ή Ethernet."</string>
-    <string name="music_party_added_by">"Από: %1$s"</string>
     <string name="music_party_remove_queue">"Αφαίρεση από την ουρά"</string>
     <string name="music_player_no_radio">"Δεν βρέθηκαν κομμάτια ραδιοφώνου."</string>
     <string name="music_player_playback_failed">"Η αναπαραγωγή απέτυχε: %1$s"</string>

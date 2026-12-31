@@ -439,7 +439,6 @@
     <string name="music_navidrome_saved">"„%1$s“ išsaugota bibliotekoje."</string>
     <string name="music_link_expired">"Susiejimo su telefonu nuoroda nebegalioja. Parodykite naują QR kodą."</string>
     <string name="music_no_network">"Tinklo adreso nerasta. Prijunkite televizorių prie Wi-Fi arba Ethernet."</string>
-    <string name="music_party_added_by">"Pridėjo %1$s"</string>
     <string name="music_party_remove_queue">"Pašalinti iš eilės"</string>
     <string name="music_player_no_radio">"Radijo kūrinių nerasta."</string>
     <string name="music_player_playback_failed">"Atkurti nepavyko: %1$s"</string>

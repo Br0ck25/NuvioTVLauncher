@@ -391,7 +391,6 @@
     <string name="music_navidrome_connected_as">"Connecté en tant que %1$s"</string>
     <string name="music_link_expired">"La liaison téléphonique a expiré. Afficher un nouveau code QR."</string>
     <string name="music_no_network">"Aucune adresse réseau trouvée. Connectez le téléviseur au Wi-Fi ou à Ethernet."</string>
-    <string name="music_party_added_by">"Ajouté par %1$s"</string>
     <string name="music_party_join_host">"Rejoindre la soirée d’écoute de %1$s"</string>
     <string name="music_party_join_host_help">"Ajoutez des titres depuis votre Spotify"</string>
     <string name="music_party_playlist_name">"Soirée d’écoute de %1$s, %2$s"</string>

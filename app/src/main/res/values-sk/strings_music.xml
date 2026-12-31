@@ -439,7 +439,6 @@
     <string name="music_navidrome_saved">"„%1$s“ uložené do knižnice."</string>
     <string name="music_link_expired">"Platnosť odkazu pre telefón vypršala. Zobrazte nový QR kód."</string>
     <string name="music_no_network">"Nenašla sa sieťová adresa. Pripojte TV k Wi-Fi alebo káblu."</string>
-    <string name="music_party_added_by">"Pridal(a) %1$s"</string>
     <string name="music_party_remove_queue">"Odstrániť z poradia"</string>
     <string name="music_player_no_radio">"Nenašli sa žiadne skladby pre rádio."</string>
     <string name="music_player_playback_failed">"Prehrávanie zlyhalo: %1$s"</string>

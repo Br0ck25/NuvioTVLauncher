@@ -435,7 +435,6 @@
     <string name="music_navidrome_saved">"\"%1$s\" நூலகத்தில் சேமிக்கப்பட்டது."</string>
     <string name="music_link_expired">"ஃபோன் இணைப்பு காலாவதியானது. புதிய QR குறியீட்டைக் காட்டவும்."</string>
     <string name="music_no_network">"நெட்வொர்க் முகவரி இல்லை. TV ஐ Wi-Fi அல்லது Ethernet உடன் இணைக்கவும்."</string>
-    <string name="music_party_added_by">"சேர்த்தவர் %1$s"</string>
     <string name="music_party_remove_queue">"வரிசையிலிருந்து அகற்று"</string>
     <string name="music_player_no_radio">"ரேடியோ பாடல்கள் எதுவும் இல்லை."</string>
     <string name="music_player_playback_failed">"இயக்கம் தோல்வி: %1$s"</string>

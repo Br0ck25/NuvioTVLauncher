@@ -435,7 +435,6 @@
     <string name="music_navidrome_saved">"\"%1$s\" mentve a Könyvtárba."</string>
     <string name="music_link_expired">"A telefonos link lejárt. Mutass új QR-kódot."</string>
     <string name="music_no_network">"Nem található hálózati cím. Csatlakoztasd a TV-t Wi-Fihez vagy Ethernethez."</string>
-    <string name="music_party_added_by">"Hozzáadta: %1$s"</string>
     <string name="music_party_remove_queue">"Eltávolítás a sorból"</string>
     <string name="music_player_no_radio">"Nem található rádiószám."</string>
     <string name="music_player_playback_failed">"A lejátszás nem sikerült: %1$s"</string>

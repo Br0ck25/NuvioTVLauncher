@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -52,6 +53,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
 import com.music.bitchord.data.model.Song
@@ -61,6 +63,7 @@ import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.ui.components.listEdgeFade
 import com.nuvio.tv.ui.util.tryRequestFocus
+import kotlin.math.floor
 
 /**
  * What plays after this song. OK jumps to one. On a TV, holding OK takes it out of the queue, and Add Songs stays under
@@ -73,7 +76,19 @@ internal fun QueuePanel(
     /** Where Down goes from the last song. */
     below: FocusRequester,
     addFocus: FocusRequester? = null,
-    onAdd: (() -> Unit)? = null
+    onAdd: (() -> Unit)? = null,
+    /** Exactly this many songs in view, sharing the height. */
+    most: Int? = null,
+    /** How tall the songs are together, instead of as tall as fits. */
+    songsHeight: Dp? = null,
+    /** Who added a song, while a party is on. */
+    by: ((Song) -> String?)? = null,
+    /** What it says without songs, and a heading over it. */
+    empty: String? = null,
+    emptyTitle: String? = null,
+    /** At the right of the songs, and of Add Songs. */
+    beside: (@Composable () -> Unit)? = null,
+    besideAdd: (@Composable () -> Unit)? = null
 ) {
     val tv = !rememberIsPhoneDevice()
     val songs = state.upNext
@@ -92,6 +107,7 @@ internal fun QueuePanel(
         val next = keys.getOrNull(at + 1) ?: keys.getOrNull(at - 1)
         if (next == null || focus[next]?.tryRequestFocus() != true) addFocus?.tryRequestFocus()
         MusicPlayer.removeFromQueue(state.index + 1 + at)
+        if (by != null) MusicPartyManager.forgetAddition(songs[at].videoId)
     }
 
     Column(
@@ -103,25 +119,30 @@ internal fun QueuePanel(
             swallow && (event.type == KeyEventType.KeyUp || event.nativeKeyEvent.repeatCount > 0)
         }
     ) {
-        if (songs.isEmpty()) Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.TopStart) {
+        Row(if (songsHeight != null) Modifier.height(songsHeight) else Modifier.weight(1f), Arrangement.spacedBy(20.dp)) {
+        if (songs.isEmpty()) Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.TopStart) {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            if (emptyTitle != null) Text(emptyTitle, color = MusicPalette.text, fontSize = MusicType.Title, fontWeight = FontWeight.SemiBold)
             Text(
-                text = stringResource(if (state.repeatMode == RepeatMode.ALL) R.string.music_p2_the_queue_starts_over_when else R.string.music_p2_this_is_the_last_track),
+                text = empty ?: stringResource(if (state.repeatMode == RepeatMode.ALL) R.string.music_p2_the_queue_starts_over_when else R.string.music_p2_this_is_the_last_track),
                 color = MusicPalette.textMuted,
-                fontSize = MusicType.Small
+                fontSize = if (emptyTitle == null) MusicType.Small else MusicType.Body
             )
+            }
         } else {
             val listState = rememberLazyListState()
             val upright = rememberIsMobileView()
             BoxWithConstraints(
-                Modifier.fillMaxWidth().weight(1f).onPreviewKeyEvent { event ->
+                Modifier.weight(1f).fillMaxHeight().onPreviewKeyEvent { event ->
                     if (addFocus != null && heldDown(event)) jumped = addFocus.tryRequestFocus()
                     jumped
                 }
             ) {
             // The remote sees whole songs only: as many as fit, and it scrolls by one.
-            val row = with(LocalDensity.current) { QUEUE_ROW.roundToPx() + QUEUE_GAP.roundToPx() }
+            val rowHeight = if (most == null) QUEUE_ROW else ((maxHeight + QUEUE_GAP) / most - QUEUE_GAP).coerceAtLeast(QUEUE_ROW_LEAST).let { with(LocalDensity.current) { floor(it.toPx()).toDp() } } // Rounded up, the last would not fit.
+            val row = with(LocalDensity.current) { rowHeight.roundToPx() + QUEUE_GAP.roundToPx() }
             val gap = with(LocalDensity.current) { QUEUE_GAP.roundToPx() }
-            val whole = with(LocalDensity.current) { (((constraints.maxHeight + gap) / row).coerceAtLeast(1) * row - gap).toDp() }
+            val whole = with(LocalDensity.current) { (((constraints.maxHeight + gap) / row).coerceIn(1, most ?: Int.MAX_VALUE) * row - gap).toDp() }
             CompositionLocalProvider(LocalBringIntoViewSpec provides if (upright) LocalBringIntoViewSpec.current else rememberRowEndEase(remember(row) { SecondRow(row) }, listState)) { LazyColumn(
                 state = listState,
                 modifier = if (upright) Modifier.fillMaxSize().listEdgeFade(listState) else Modifier.fillMaxWidth().height(whole).then(if (tv) Modifier else Modifier.listEdgeFade(listState)),
@@ -136,6 +157,8 @@ internal fun QueuePanel(
                         song = item,
                         modifier = Modifier.focusRequester(focus.getOrPut(keys[index]) { FocusRequester() }),
                         number = index + 1,
+                        height = rowHeight,
+                        by = by?.invoke(item),
                         onDown = if (index == songs.lastIndex && onAdd == null) ({ below.tryRequestFocus() }) else null,
                         onHold = { if (tv) remove(index) else menu = true },
                         onClick = play
@@ -144,12 +167,19 @@ internal fun QueuePanel(
             } }
             }
         }
+        beside?.invoke()
+        }
         if (onAdd != null) GlassButtons {
-            MusicButton(
-                stringResource(R.string.tv_link_add_songs), onAdd,
-                Modifier.fillMaxWidth().padding(top = 8.dp).then(if (addFocus != null) Modifier.focusRequester(addFocus) else Modifier),
-                icon = Icons.Default.Add, lift = false
-            )
+            Row(Modifier.padding(top = if (songsHeight == null) 8.dp else 14.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
+                Box(Modifier.weight(1f)) {
+                    MusicButton(
+                        stringResource(R.string.tv_link_add_songs), onAdd,
+                        Modifier.fillMaxWidth().then(if (addFocus != null) Modifier.focusRequester(addFocus) else Modifier),
+                        icon = Icons.Default.Add, lift = false
+                    )
+                }
+                besideAdd?.invoke()
+            }
         }
     }
 }
@@ -157,6 +187,7 @@ internal fun QueuePanel(
 /** A queue's row, and the room between two. */
 private val QUEUE_ROW = 58.dp
 private val QUEUE_GAP = 2.dp
+private val QUEUE_ROW_LEAST = 44.dp
 
 /** Keeps the highlighted song second from the top, so the ones before and after it show. [row]: a row and the room under it. */
 @OptIn(ExperimentalFoundationApi::class)
@@ -177,6 +208,9 @@ internal fun QueueSongRow(
     song: Song,
     modifier: Modifier = Modifier,
     number: Int? = null,
+    height: Dp = QUEUE_ROW,
+    /** Who added it, while a party is on. */
+    by: String? = null,
     onDown: (() -> Boolean)? = null,
     onHold: (() -> Unit)? = null,
     trailing: (@Composable (ink: Color) -> Unit)? = null,
@@ -189,7 +223,7 @@ internal fun QueueSongRow(
     Row(
         modifier
             .fillMaxWidth()
-            .height(QUEUE_ROW)
+            .height(height)
             .onFocusChanged { focused = it.isFocused }
             .then(if (onHold == null) Modifier else Modifier.onPreviewKeyEvent { e -> hold.onKey(e, holdScope, onHold) }.mobileHold(onHold))
             .musicFrosted(focused)
@@ -210,7 +244,7 @@ internal fun QueueSongRow(
         MusicArtwork(
             url = song.thumbnailUrl,
             name = song.title,
-            modifier = Modifier.size(40.dp),
+            modifier = Modifier.size(minOf(40.dp, height - 12.dp)),
             cornerRadius = 6.dp,
             iconSize = 16.dp
         )
@@ -223,15 +257,9 @@ internal fun QueueSongRow(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-            Text(
-                text = song.artist,
-                color = ink.copy(alpha = 0.78f),
-                fontSize = MusicType.Small,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
+            PartyByLine(song.artist, by, ink.copy(alpha = 0.78f), MusicType.Small)
         }
-        song.durationText?.let {
+        if (by == null) song.durationText?.let {
             Text(text = it, color = ink.copy(alpha = 0.6f), fontSize = MusicType.Small)
         }
         trailing?.invoke(ink)

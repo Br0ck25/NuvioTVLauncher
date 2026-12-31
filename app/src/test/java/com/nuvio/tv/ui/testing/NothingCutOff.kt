@@ -159,13 +159,13 @@ private fun SemanticsNode.drawn(cut: Boolean = true): Rect {
 }
 
 /** The node, what it sits in and what it holds. */
-private fun SemanticsNode.family(): Set<Int> = buildSet {
+internal fun SemanticsNode.family(): Set<Int> = buildSet {
     generateSequence(this@family) { it.parent }.forEach { add(it.id) }
     fun down(node: SemanticsNode) { node.children.forEach { add(it.id); down(it) } }
     down(this@family)
 }
 
-private fun SemanticsNode.name(): String =
+internal fun SemanticsNode.name(): String =
     config.getOrNull(SemanticsProperties.Text)?.joinToString(" ") { it.text }?.takeIf { it.isNotBlank() }
         ?: config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString(" ")?.takeIf { it.isNotBlank() }
         ?: "unnamed $id"

@@ -357,7 +357,6 @@
     <string name="music_local_uploading">"Enviando %1$d de %2$d…"</string>
     <string name="music_local_drive_folder">"Pasta do Drive: %1$s"</string>
     <string name="music_navidrome_saved">"\"%1$s\" salvo na biblioteca."</string>
-    <string name="music_party_added_by">"Adicionado por %1$s"</string>
     <string name="music_party_remove_queue">"Remover da fila"</string>
     <string name="music_player_no_radio">"Nenhuma faixa de rádio foi encontrada."</string>
     <string name="music_player_playback_failed">"Falha na reprodução: %1$s"</string>

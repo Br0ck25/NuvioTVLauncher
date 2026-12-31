@@ -357,7 +357,6 @@
     <string name="music_local_uploading">"Subiendo %1$d de %2$d…"</string>
     <string name="music_local_drive_folder">"Carpeta de Drive: %1$s"</string>
     <string name="music_navidrome_saved">"Se guardó \"%1$s\" en la biblioteca."</string>
-    <string name="music_party_added_by">"Agregado por %1$s"</string>
     <string name="music_party_remove_queue">"Quitar de la cola"</string>
     <string name="music_player_no_radio">"No se encontraron pistas de radio."</string>
     <string name="music_player_playback_failed">"Error de reproducción: %1$s"</string>

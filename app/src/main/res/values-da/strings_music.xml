@@ -435,7 +435,6 @@
     <string name="music_navidrome_saved">"\"%1$s\" gemt i Bibliotek."</string>
     <string name="music_link_expired">"Telefonlinket er udløbet. Vis en ny QR-kode."</string>
     <string name="music_no_network">"Ingen netværksadresse fundet. Forbind tv\'et til wi-fi eller Ethernet."</string>
-    <string name="music_party_added_by">"Tilføjet af %1$s"</string>
     <string name="music_party_remove_queue">"Fjern fra køen"</string>
     <string name="music_player_no_radio">"Der blev ikke fundet numre til radioen."</string>
     <string name="music_player_playback_failed">"Afspilning mislykkedes: %1$s"</string>

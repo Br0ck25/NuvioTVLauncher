@@ -65,6 +65,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.Placeable
 import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -103,6 +104,7 @@ internal enum class LyricsSize(val sung: TextUnit, val untimed: TextUnit, val ga
 
 /** How many lines show on each side of the one being sung. */
 private const val LINES_AROUND = 2
+private const val LINES = 2 * LINES_AROUND + 1
 
 /** How long the lines take to move up by one. */
 private const val LINE_CHANGE_MS = 350
@@ -147,6 +149,8 @@ internal fun LyricsPanel(
     /** A caption right under the last line, which then keeps to one place over it; and the room under the lyrics, for it at least. */
     caption: (@Composable (MusicLyricsViewModel.State.Ready) -> Unit)? = null,
     captionRoom: Dp = 0.dp,
+    /** The five lines fill the height exactly: the first starts at its top and the last ends at its bottom, as the cover beside them does. */
+    fill: Boolean = false,
     /** How the remote scrolls lyrics that aren't timed. */
     remote: LyricsRemote? = null
 ) {
@@ -190,7 +194,7 @@ internal fun LyricsPanel(
                 )
             }
             is MusicLyricsViewModel.State.Ready -> {
-                if (shown.lyrics.hasTiming) SungLyrics(shown.lyrics.lines, positionMs, size, onBottom = caption != null)
+                if (shown.lyrics.hasTiming) SungLyrics(shown.lyrics.lines, positionMs, size, onBottom = caption != null, fill = fill)
                 else UntimedLyrics(shown.lyrics.lines, size, remote.takeIf { shown == state })
             }
         } } }
@@ -295,9 +299,10 @@ private fun ColumnScope.UntimedLyrics(lines: List<LyricLine>, size: LyricsSize, 
  * Lyrics that follow the song: the line being sung in the middle, large and sharp, with two before and two after it, each
  * more out of focus. [onBottom]: the last of them stands on the bottom edge instead, and at the end of the song the lines
  * stay and the light goes on to the last one. Everything is drawn from one number, where the song is among the lines, so no line can lag or flash.
+ * [fill]: five lines from the top edge to the bottom one, also at the song's start and end, where the light moves instead.
  */
 @Composable
-private fun ColumnScope.SungLyrics(lines: List<LyricLine>, positionMs: Long, size: LyricsSize, onBottom: Boolean) {
+private fun ColumnScope.SungLyrics(lines: List<LyricLine>, positionMs: Long, size: LyricsSize, onBottom: Boolean, fill: Boolean) {
     val read = remember(lines) { readLines(lines) }
     if (read.isEmpty()) return
     val focus = lyricInFocus(lines, positionMs)
@@ -310,7 +315,9 @@ private fun ColumnScope.SungLyrics(lines: List<LyricLine>, positionMs: Long, siz
     val share = read[focus].sungShare(positionMs)
     // The player reports its position a few times a second; in between, the light travels instead of stepping.
     val sweep = key(read, focus) { animateFloatAsState(share, tween(durationMillis = 200, easing = LinearEasing), label = "lyric-sweep") }
-    val shown by remember(at) { derivedStateOf { floor(at.value).toInt() - LINES_AROUND..ceil(at.value).toInt() + LINES_AROUND } }
+    // The first of the five lines, with the song at [line].
+    fun first(line: Int) = if (fill) (line - LINES_AROUND).coerceAtMost(read.size - LINES).coerceAtLeast(0) else line - LINES_AROUND
+    val shown by remember(at) { derivedStateOf { first(floor(at.value).toInt())..first(ceil(at.value).toInt()) + LINES - 1 } }
     BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
         val width = constraints.maxWidth
         val height = constraints.maxHeight
@@ -326,7 +333,7 @@ private fun ColumnScope.SungLyrics(lines: List<LyricLine>, positionMs: Long, siz
                         else measurer.measure(read[at].text, style.copy(fontSize = size.sung * scale), constraints = Constraints(maxWidth = width)).size.height.toFloat()
                     }
                 },
-                gap = with(density) { size.gap.toPx() }, room = height.toFloat(), onBottom = onBottom
+                gap = with(density) { size.gap.toPx() }, room = height.toFloat(), onBottom = onBottom || fill
             )
         }
         Layout(
@@ -337,7 +344,7 @@ private fun ColumnScope.SungLyrics(lines: List<LyricLine>, positionMs: Long, siz
                         text = read[index].text,
                         style = style.copy(fontSize = size.sung * fit),
                         light = light,
-                        away = { index - at.value },
+                        away = { (index - at.value).let { if (fill) it.coerceIn(-LINES_AROUND.toFloat(), LINES_AROUND.toFloat()) else it } },
                         sung = { if (index < focus) 1f else if (index == focus) sweep.value else 0f },
                         modifier = Modifier.layoutId(index)
                     )
@@ -348,6 +355,29 @@ private fun ColumnScope.SungLyrics(lines: List<LyricLine>, positionMs: Long, siz
             layout(room.maxWidth, room.maxHeight) {
                 val gap = size.gap.toPx() * fit
                 val from = floor(at.value).toInt()
+                fun Placeable.put(top: Float) {
+                    val tall = this.height // Not the panel's
+                    val outside = maxOf(-top, top + tall - room.maxHeight, 0f)
+                    // A line without room for all of it isn't shown cut off.
+                    placeWithLayer(0, top.roundToInt()) { alpha = (1f - outside * 4 / tall.coerceAtLeast(1)).coerceIn(0f, 1f) }
+                }
+                if (fill) {
+                    val row = placed.values.minOfOrNull { it.height } ?: 0
+                    // Each line's top with the song at [line]: the room left over is shared between them.
+                    fun tops(line: Int): Map<Int, Float> {
+                        val five = first(line).let { it..it + LINES - 1 }
+                        val space = ((room.maxHeight - five.sumOf { placed[it]?.height ?: row }) / (LINES - 1f)).coerceAtLeast(0f)
+                        val tops = HashMap<Int, Float>()
+                        tops[five.first - 1] = -space - (placed[five.first - 1]?.height ?: row)
+                        var top = 0f
+                        for (index in five.first..five.last + 1) { tops[index] = top; top += (placed[index]?.height ?: row) + space }
+                        return tops
+                    }
+                    val now = tops(from)
+                    val next = tops(ceil(at.value).toInt())
+                    placed.forEach { (index, line) -> line.put(lerp(now[index] ?: next.getValue(index), next[index] ?: now.getValue(index), at.value - from)) }
+                    return@layout
+                }
                 fun step(index: Int) = (placed[index]?.height ?: 0) / 2f + gap + (placed[index + 1]?.height ?: 0) / 2f
                 // The middle of each line, counted from the middle of the line the song is at.
                 val middles = HashMap<Int, Float>()
@@ -358,12 +388,7 @@ private fun ColumnScope.SungLyrics(lines: List<LyricLine>, positionMs: Long, siz
                 fun lastEnds(line: Int) = (line + LINES_AROUND).coerceAtMost(read.lastIndex).let { (middles[it] ?: 0f) + (placed[it]?.height ?: 0) / 2f }
                 val way = at.value - from
                 val middle = if (onBottom) room.maxHeight - lerp(lastEnds(from), if (way > 0f) lastEnds(from + 1) else 0f, way) else room.maxHeight / 2f - step(from) * way
-                placed.forEach { (index, line) ->
-                    val top = middle + middles.getValue(index) - line.height / 2f
-                    val outside = maxOf(-top, top + line.height - room.maxHeight, 0f)
-                    // A line without room for all of it isn't shown cut off.
-                    line.placeWithLayer(0, top.roundToInt()) { alpha = (1f - outside * 4 / line.height.coerceAtLeast(1)).coerceIn(0f, 1f) }
-                }
+                placed.forEach { (index, line) -> line.put(middle + middles.getValue(index) - line.height / 2f) }
             }
         }
     }

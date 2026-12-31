@@ -437,7 +437,6 @@
     <string name="music_navidrome_saved">"\"%1$s\" salvat în bibliotecă."</string>
     <string name="music_link_expired">"Legătura cu telefonul a expirat. Arată un nou cod QR."</string>
     <string name="music_no_network">"Nu s-a găsit nicio adresă de rețea. Conectează televizorul la Wi-Fi sau Ethernet."</string>
-    <string name="music_party_added_by">"Adăugată de %1$s"</string>
     <string name="music_party_remove_queue">"Elimină din coadă"</string>
     <string name="music_player_no_radio">"Nu s-au găsit piese radio."</string>
     <string name="music_player_playback_failed">"Redarea a eșuat: %1$s"</string>

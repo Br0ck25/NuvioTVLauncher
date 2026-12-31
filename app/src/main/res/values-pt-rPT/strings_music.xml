@@ -437,7 +437,6 @@
     <string name="music_navidrome_saved">"\"%1$s\" guardado na Biblioteca."</string>
     <string name="music_link_expired">"O link do telemóvel expirou. Mostre um novo código QR."</string>
     <string name="music_no_network">"Nenhum endereço de rede encontrado. Ligue a TV a Wi-Fi ou Ethernet."</string>
-    <string name="music_party_added_by">"Adicionada por %1$s"</string>
     <string name="music_party_remove_queue">"Remover da fila"</string>
     <string name="music_player_no_radio">"Não foram encontradas faixas de rádio."</string>
     <string name="music_player_playback_failed">"Falha na reprodução: %1$s"</string>

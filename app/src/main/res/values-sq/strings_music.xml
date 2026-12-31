@@ -435,7 +435,6 @@
     <string name="music_navidrome_saved">"\"%1$s\" u ruajt në bibliotekë."</string>
     <string name="music_link_expired">"Lidhja me telefonin skadoi. Shfaq një kod QR të ri."</string>
     <string name="music_no_network">"Nuk u gjet adresë rrjeti. Lidhe televizorin me Wi-Fi ose Ethernet."</string>
-    <string name="music_party_added_by">"Shtuar nga %1$s"</string>
     <string name="music_party_remove_queue">"Hiq nga radha"</string>
     <string name="music_player_no_radio">"Nuk u gjetën këngë për radio."</string>
     <string name="music_player_playback_failed">"Luajtja dështoi: %1$s"</string>

@@ -433,7 +433,6 @@
     <string name="music_navidrome_saved">"已將「%1$s」儲存到媒體庫。"</string>
     <string name="music_link_expired">"手機連結已過期。請顯示新的 QR 碼。"</string>
     <string name="music_no_network">"找不到網路位址。請將電視連上 Wi-Fi 或乙太網路。"</string>
-    <string name="music_party_added_by">"由 %1$s 加入"</string>
     <string name="music_party_remove_queue">"從佇列移除"</string>
     <string name="music_player_no_radio">"找不到電台曲目。"</string>
     <string name="music_player_playback_failed">"播放失敗：%1$s"</string>

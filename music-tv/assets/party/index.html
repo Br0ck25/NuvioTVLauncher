@@ -31,7 +31,9 @@ header img{display:block;height:46px}
 .names b{font-weight:500}
 .names small{color:#b3b3b3;font-size:13px}
 .names .who{display:flex;align-items:center;gap:5px}
-.names .who span:last-child{overflow:hidden;text-overflow:ellipsis}
+.names .who span{overflow:hidden;text-overflow:ellipsis}
+.names .who .face{overflow:visible}
+.names .who .by{flex:none;max-width:50%}
 .round{flex:none;width:48px;height:48px;padding:4px;display:grid;place-items:center}
 .round i{width:40px;height:40px;border-radius:50%;background:#2b2b2b;display:grid;place-items:center}
 .round.done i{background:#fff;color:#0d0d0d}
@@ -120,7 +122,7 @@ function cover(url) {
 }
 function row(song, end) {
   const under = el("small", song.addedBy ? "who" : "");
-  if (song.addedBy) under.append(face(song.addedBy, true), el("span", "", T.by.replace("%1$s", song.addedBy) + "  •  " + song.artist)); else under.textContent = song.artist;
+  if (song.addedBy) under.append(el("span", "", song.artist), face(song.addedBy, true), el("span", "by", song.addedBy)); else under.textContent = song.artist;
   const line = el("div", "song", cover(song.thumb), el("div", "names", named(song.title), under));
   if (end) line.append(end);
   return line;

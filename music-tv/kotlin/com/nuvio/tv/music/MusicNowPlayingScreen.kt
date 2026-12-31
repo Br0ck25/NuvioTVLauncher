@@ -12,6 +12,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.unit.TextUnit
@@ -124,6 +125,8 @@ import kotlinx.coroutines.withContext
 internal enum class NowPlayingTab(@androidx.annotation.StringRes val labelRes: Int) {
     LYRICS(R.string.music_p2_lyrics),
     QUEUE(R.string.iptv_od_queue),
+    /** The queue while a party is on. */
+    PARTY(R.string.music_sidebar_party),
     INFO(R.string.music_p2_info)
 }
 
@@ -188,7 +191,13 @@ internal fun MusicNowPlayingScreen(
     val noLyrics = station == null && lyricsState is MusicLyricsViewModel.State.Unavailable
     // The tab picked for this song; until then its lyrics, or the queue when it has none.
     var pickedTab by remember { mutableStateOf<NowPlayingTab?>(null) }
-    val nowTab = pickedTab ?: if (noLyrics) NowPlayingTab.QUEUE else NowPlayingTab.LYRICS
+    val party by MusicPartyManager.state.collectAsState()
+    val partyOn = party.running && station == null
+    // Nothing has played yet: the party's code stands where the cover will be.
+    val waiting = partyOn && song == null
+    val queueTab = if (partyOn) NowPlayingTab.PARTY else NowPlayingTab.QUEUE
+    val tabs = if (waiting) listOf(queueTab) else listOf(NowPlayingTab.LYRICS, queueTab, NowPlayingTab.INFO)
+    val nowTab = pickedTab?.takeIf { it in tabs } ?: if (noLyrics || partyOn) queueTab else NowPlayingTab.LYRICS
     // Songs are being added to the queue: the next song doesn't take that away.
     var adding by remember { mutableStateOf(false) }
 
@@ -214,13 +223,13 @@ internal fun MusicNowPlayingScreen(
         // then hand the remote to the play button. A menu that closes gives it back to its own button.
         var opened = false
         snapshotFlow { windowInfo.isWindowFocused }.collect { isWindowFocused ->
-            if (isWindowFocused && !(opened && hasFocus)) playFocus.tryRequestFocus()
+            if (isWindowFocused && !(opened && hasFocus)) if (!playFocus.tryRequestFocus()) addFocus.tryRequestFocus()
             opened = opened || isWindowFocused
         }
     }
 
     // The clean view: the cover, the song, its lyrics and the seek bar, and nothing else. A phone has only the lyrics there.
-    val clean = panels.lyricsExpanded && station == null && !onPhone
+    val clean = panels.lyricsExpanded && station == null && !onPhone && !waiting
     var wasClean by remember { mutableStateOf(false) }
     LaunchedEffect(clean) {
         if (clean) focusSoon(cleanFocus) else if (wasClean) focusSoon(if (noLyrics) playFocus else cleanButton)
@@ -232,6 +241,14 @@ internal fun MusicNowPlayingScreen(
         if (!noLyrics) return@LaunchedEffect
         repeat(3) { withFrameNanos { } }
         if (!hasFocus && windowInfo.isWindowFocused) focusSoon(playFocus)
+    }
+    // A party that starts while the page is open shows itself, and the button that ended one is gone with it.
+    var hadParty by remember { mutableStateOf(partyOn) }
+    LaunchedEffect(partyOn) {
+        if (hadParty == partyOn) return@LaunchedEffect
+        hadParty = partyOn
+        pickedTab = null
+        if (!onPhone && !clean) focusSoon(if (song == null) tabFocus else playFocus)
     }
     // Back from adding songs, to the button that opened it.
     var toAdd by remember { mutableStateOf(false) }
@@ -253,7 +270,7 @@ internal fun MusicNowPlayingScreen(
     val topButtons: @Composable (Modifier) -> Unit = { cleanShape ->
         MusicNuvioSize { GlassButtons { Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
             download?.let { MusicRoundButton(it.icon, it.label, it.onClick, active = it.active, progress = it.progress) }
-            if (station == null) MusicRoundButton(
+            if (station == null && !waiting) MusicRoundButton(
                 icon = Icons.Default.Fullscreen,
                 label = stringResource(R.string.music_clean_view),
                 modifier = cleanShape,
@@ -279,9 +296,10 @@ internal fun MusicNowPlayingScreen(
             val art = (if (constraints.hasBoundedHeight) minOf(sizes.art, maxHeight - 12.dp, maxWidth / 1.07f) else sizes.art).coerceAtLeast(140.dp)
             val f = art / 300.dp
             Box(
-                Modifier.size(art).onGloballyPositioned { artEnds = it.boundsInRoot().bottom; artHeight = it.size.height },
+                Modifier.size(art).testTag(NOW_PLAYING_COVER).onGloballyPositioned { artEnds = it.boundsInRoot().bottom; artHeight = it.size.height },
                 contentAlignment = Alignment.Center
             ) {
+                if (waiting) return@Box PartyCode(party.url, art)
                 MusicVinyl(
                     colors = colors,
                     modifier = Modifier
@@ -305,7 +323,7 @@ internal fun MusicNowPlayingScreen(
         // The seek bar starts a little further in than the name, so by itself the remote would skip it.
         Column(room.remoteStep(Key.DirectionDown) { seekFocus.tryRequestFocus() || playFocus.tryRequestFocus() }) {
             Text(
-                text = song?.title ?: stringResource(R.string.music_p2_nothing_playing),
+                text = song?.title ?: stringResource(if (waiting) R.string.music_party_scan_join else R.string.music_p2_nothing_playing),
                 color = MusicPalette.text,
                 fontFamily = MusicDisplay,
                 fontSize = MusicType.Big,
@@ -318,12 +336,16 @@ internal fun MusicNowPlayingScreen(
             Spacer(Modifier.height(4.dp))
             val opens = canOpenArtist && !clean
             // A station's cards say what is on.
-            if (station == null) NowPlayingLink(
+            if (waiting) Text(partyLine(party), color = MusicPalette.textSecondary, fontSize = MusicType.Body)
+            else if (station == null) NowPlayingLink(
                 song?.artist.orEmpty(), stringResource(R.string.music_p2_open_artist),
                 // A link has room round it for its highlight; its name still starts right under the title's.
                 Modifier.offset(x = if (opens) -LINK_ROOM else 0.dp),
                 onClick = if (opens) ({ song?.let(onOpenArtist) }) else null, room = if (touch) 8.dp else 2.dp
             )
+            if (partyOn) song?.let { MusicPartyManager.addedBy(it.videoId) }?.let {
+                Box(Modifier.padding(top = 4.dp)) { PartyByLine(null, it, MusicPalette.textSecondary, MusicType.Small) }
+            }
             state.error?.let { error ->
                 Text(
                     text = knownText(error), color = MusicPalette.error, fontSize = MusicType.Small,
@@ -364,6 +386,7 @@ internal fun MusicNowPlayingScreen(
             // A finger anywhere leaves it, like Back.
             modifier = Modifier.fillMaxSize().mobileTap(onClick = { panels.lyricsExpanded = false }).padding(horizontal = sizes.sidePadding, vertical = 28.dp),
             sizes = sizes, artwork = artwork, name = name, centered = true,
+            besideName = { if (partyOn && !sizes.scrolls) PartyCorner(party.url) },
             details = { width ->
                 Box(width) {
                     NowPlayingProgress(
@@ -376,7 +399,7 @@ internal fun MusicNowPlayingScreen(
                     )
                 }
             },
-            panel = { shape -> LyricsPanel(lyricsState, state.positionMs, if (sizes.scrolls) LyricsSize.SMALL else LyricsSize.FULL, shape,
+            panel = { shape -> LyricsPanel(lyricsState, state.positionMs, if (sizes.scrolls) LyricsSize.SMALL else LyricsSize.FULL, shape, fill = true,
                 remote = LyricsRemote(cleanLyrics, up = {}, down = { cleanFocus.tryRequestFocus() }, onFocus = { onLyrics = it })) }
         )
     }
@@ -411,7 +434,7 @@ internal fun MusicNowPlayingScreen(
                 }
                 Spacer(Modifier.width(14.dp))
                 Text(
-                    text = playingFrom(state),
+                    text = if (waiting) "" else playingFrom(state),
                     color = MusicLook.OnImage.copy(alpha = 0.62f),
                     fontSize = MusicType.Small,
                     letterSpacing = MusicType.LabelSpacing,
@@ -430,7 +453,8 @@ internal fun MusicNowPlayingScreen(
                 sizes = sizes,
                 artwork = artwork,
                 name = name,
-                details = { width ->
+                details = details@{ width ->
+                    if (waiting) return@details
                     // Up from the seek bar (the buttons, with a radio station) goes to the lyrics' source, or to what the tab shows.
                     val up = { stationFocus.tryRequestFocus() || addFocus.tryRequestFocus() || sourceFocus.tryRequestFocus() || lyricsFocus.tryRequestFocus() || (nowTab != NowPlayingTab.LYRICS && panelFocus.tryRequestFocus()) || tabFocus.tryRequestFocus() }
                     Column(width.stayInRow()) {
@@ -473,7 +497,7 @@ internal fun MusicNowPlayingScreen(
                         ) {
                             MusicNuvioSize { GlassButtons {
                                 NuvioTabRow {
-                                    NowPlayingTab.entries.forEach { tab ->
+                                    tabs.forEach { tab ->
                                         NuvioTab(
                                             stringResource(tab.labelRes), selected = nowTab == tab, onClick = { pickedTab = tab; adding = false },
                                             modifier = if (nowTab == tab) Modifier.focusRequester(tabFocus) else Modifier
@@ -518,7 +542,12 @@ internal fun MusicNowPlayingScreen(
                                         )
                                     }
                                 )
-                                NowPlayingTab.QUEUE -> if (adding) MusicAddSongs(song, state.upNext) { adding = false; toAdd = true }
+                                NowPlayingTab.QUEUE, NowPlayingTab.PARTY -> if (adding) MusicAddSongs(song, state.upNext) { adding = false; toAdd = true }
+                                    else if (partyOn) PartyPanel(
+                                        state, party, below = seekFocus, addFocus = addFocus,
+                                        // The songs end with the cover.
+                                        songsHeight = if (sizes.scrolls || artEnds <= panelAt.top) null else with(LocalDensity.current) { (artEnds - panelAt.top).toDp() }
+                                    ) { pickedTab = NowPlayingTab.PARTY; adding = true }
                                     else QueuePanel(state, below = seekFocus, addFocus = addFocus, onAdd = { pickedTab = NowPlayingTab.QUEUE; adding = true })
                                 NowPlayingTab.INFO -> NowInfoPanel(
                                     song, albumId, albumName, onOpenArtist = if (canOpenArtist) ({ song?.let(onOpenArtist) }) else null, onOpenAlbum = onOpenAlbum
@@ -584,6 +613,9 @@ private fun NowPlayingBackdrop(tint: Color?, cover: String?) {
 internal fun Modifier.remoteStep(key: Key, go: () -> Boolean) = onPreviewKeyEvent { it.type == KeyEventType.KeyDown && it.key == key && go() }
 
 internal val LINK_ROOM = 6.dp
+
+/** What the tests of what is lined up with the cover find it by. */
+internal const val NOW_PLAYING_COVER = "now playing cover"
 
 /** Lower than this, five lines of lyrics are too small to read from a sofa. */
 private val LYRICS_LEAST = 160.dp

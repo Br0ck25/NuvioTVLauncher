@@ -266,7 +266,7 @@ class MobileTvCompanionTest {
         assertEquals(listOf<PhoneSays>(PhoneSays.Party(PartyChange.LOCK), PhoneSays.Party(PartyChange.START)), sent)
         now = partySong
         picture("party-$name")
-        compose.onAllNodesWithText(text(R.string.music_party_added_by, "Mia"), substring = true).onFirst().assertIsDisplayed()
+        compose.onAllNodesWithText("Mia").onFirst().assertIsDisplayed()
         compose.onAllNodesWithContentDescription(text(R.string.nutube_queue_remove)).onFirst().performClick()
         assertEquals(PhoneSays.PickSong("s1", 0, remove = true), sent.last())
         half(R.string.music_party_options)

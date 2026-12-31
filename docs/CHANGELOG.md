@@ -28,9 +28,11 @@ Everything since 1.3.0-beta.3.
 - Now Playing on Home: holding OK closes it right away, without waiting for you to let go.
 - Music: Discover and Home's mixes load much faster with a big library, such as one synced from Spotify, and a slow load no longer throws away what it made.
 - Phones, and tablets held upright: the line in Home's carousel that says why a title was picked, such as AI For You, takes its color from the picture, as on the TV.
-- Phone remote: while the TV plays music, a party tab at the top starts Music's Listening Party. The tab then shows the live queue with who added each song, and inviting guests, locking the queue and ending the party are under its three dots.
+- Phone remote: while the TV plays music, a party tab at the top starts Music's Listening Party. The tab then shows the live queue with the picture and name of whoever added each song, and inviting guests, locking the queue and ending the party are under its three dots.
 - Music: Party Mode is now called Listening Party, and guests' songs go straight into the queue, without your approval.
 - Listening Party's web page for guests is new: songs appear as you type, one tap adds one, and a guest can paste the link of a Spotify playlist to pick songs from it. It also shows who added what is playing and what's next.
+- Listening Party on the TV: Now Playing opens on a Listening Party tab in the Queue tab's place, with a code to join, the next four songs and the picture and name of whoever added them. Clean View shows a small code too.
+- Music's Clean View: the lyrics start and end level with the album art.
 - Listening Party with Spotify linked: guests can tap Join, such as "Join John's Listening Party", and add songs in their own Spotify. Songs added or played on the TV go into the same playlist, and it stays in your Spotify afterwards.
 - nuTube and Music, on a TV, phone or tablet: your profile picture always opens the settings menu, with your account at the top, and takes the place of the gear. nuTube's notifications are in it too, with a dot on your picture when there's something new, and on a TV for the first time.
 - nuTube on phones: your picture no longer opens a second library page. Your history, playlists, Watch Later, liked videos and downloads are all in Library.

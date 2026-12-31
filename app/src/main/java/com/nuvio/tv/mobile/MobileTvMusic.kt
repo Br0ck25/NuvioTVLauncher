@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -170,11 +171,10 @@ private fun SongLine(title: String, under: String, picture: String?, onClick: ()
     if (by == null) TvTitle(title, under, Modifier.weight(1f)) else Column(Modifier.weight(1f)) {
         TvTitle(title, "")
         Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs), verticalAlignment = Alignment.CenterVertically) {
+            // A long artist is cut before the name is.
+            Text(under, Modifier.weight(1f, fill = false), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             PartyAvatar(by, null, partyColorOf(by), size = 18.dp)
-            Text(
-                "${stringResource(R.string.music_party_added_by, by)}  •  $under", style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary,
-                maxLines = 1, overflow = TextOverflow.Ellipsis
-            )
+            Text(by, Modifier.widthIn(max = 120.dp), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
     button()

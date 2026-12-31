@@ -433,7 +433,6 @@
     <string name="music_navidrome_saved">"“%1$s” disimpan ke Pustaka."</string>
     <string name="music_link_expired">"Tautan ponsel sudah berakhir. Tampilkan kode QR baru."</string>
     <string name="music_no_network">"Alamat jaringan tidak ditemukan. Hubungkan TV ke Wi-Fi atau Ethernet."</string>
-    <string name="music_party_added_by">"Ditambahkan oleh %1$s"</string>
     <string name="music_party_remove_queue">"Hapus dari antrean"</string>
     <string name="music_player_no_radio">"Lagu radio tidak ditemukan."</string>
     <string name="music_player_playback_failed">"Pemutaran gagal: %1$s"</string>

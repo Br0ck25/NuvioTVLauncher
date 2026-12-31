@@ -488,11 +488,7 @@ private fun PartyNowPlaying(
             )
             if (addedBy != null) {
                 Spacer(Modifier.height(2.dp))
-                Text(
-                    text = stringResource(R.string.music_party_added_by, addedBy),
-                    color = MusicPalette.textMuted,
-                    fontSize = MusicType.Tiny
-                )
+                PartyByLine(null, addedBy, MusicPalette.textSecondary, MusicType.Tiny)
             }
             if (song != null) {
                 Spacer(Modifier.height(8.dp))
@@ -561,16 +557,7 @@ private fun PartyQueueRow(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-            Text(
-                text = buildString {
-                    if (!addedBy.isNullOrBlank()) append(stringResource(R.string.music_party_added_by, addedBy) + "  •  ")
-                    append(song.artist)
-                },
-                color = MusicPalette.textSecondary,
-                fontSize = MusicType.Tiny,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
+            PartyByLine(song.artist, addedBy, MusicPalette.textSecondary, MusicType.Tiny)
         }
         song.durationText?.takeIf { it.isNotBlank() }?.let {
             Text(text = it, color = MusicPalette.textMuted, fontSize = MusicType.Tiny)

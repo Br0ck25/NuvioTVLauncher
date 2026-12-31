@@ -165,6 +165,10 @@ fun MusicScreen(
     fun played() { if (!PhoneTvLink.state.value.connected) showNowPlaying = true }
     var showSettings by remember { mutableStateOf(false) }
     var showParty by remember { mutableStateOf(false) }
+    // Now Playing shows a running party. An upright phone's own party has a page of its own.
+    val partyPage = com.nuvio.tv.mobile.rememberIsMobileView()
+    fun openParty() { if (partyPage || !MusicPartyManager.state.value.running) { showNowPlaying = false; showParty = true } else { showParty = false; showNowPlaying = true } }
+    LaunchedEffect(party.running) { if (party.running && showParty) openParty() }
     var showWebDav by remember { mutableStateOf(false) }
     var showIntegrations by remember { mutableStateOf(MusicLaunch.takeIntegrations()) }
     var showSources by remember { mutableStateOf(false) }
@@ -358,7 +362,7 @@ fun MusicScreen(
         }
         launch {
             MusicLaunch.party.collect { asked ->
-                if (asked) { showNowPlaying = false; showParty = true }
+                if (asked) openParty()
                 MusicLaunch.party.value = false
             }
         }
@@ -462,7 +466,7 @@ fun MusicScreen(
                 val openAccount = { showSettings = false; showNowPlaying = false; showAccount = true }
                 if (upright) MusicPartyAndAccount(
                     party.running, account.accountName, focus,
-                    onOpenParty = { showSettings = false; showNowPlaying = false; showParty = true }, onOpenAccount = openAccount
+                    onOpenParty = { showSettings = false; openParty() }, onOpenAccount = openAccount
                 ) else MusicAccountRow(account.accountName, focus, openAccount)
             }
         )
@@ -488,7 +492,7 @@ fun MusicScreen(
                 onOpenNowPlaying = { showSettings = false; showNowPlaying = true },
                 onStopAndClear = { MusicPlaybackService.stopAndClear(context) },
                 onOpenSettings = { cameFrom = barButtons.settings; showSettings = !showSettings },
-                onOpenParty = { cameFrom = barButtons.party; showSettings = false; showParty = true },
+                onOpenParty = { cameFrom = barButtons.party; showSettings = false; openParty() },
                 settings = quickSettings.takeIf { showSettings && !showNowPlaying },
                 onOpenNuvioMenu = { openNuvioSidebar() },
                 barButtons = barButtons,

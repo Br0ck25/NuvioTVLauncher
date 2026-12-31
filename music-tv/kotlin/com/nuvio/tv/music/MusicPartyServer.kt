@@ -217,7 +217,7 @@ private class MusicPartyServer(
             "searchHelp" to R.string.music_party_step_search_help, "none" to R.string.music_p2_no_results, "mine" to R.string.music_party_my_playlist, "next" to R.string.playback_section_up_next,
             "empty" to R.string.music_party_nothing_queued, "bring" to R.string.music_party_bring_playlist, "bringHelp" to R.string.music_party_bring_playlist_help,
             "link" to R.string.music_party_playlist_link, "show" to R.string.music_party_show_songs, "noPlaylist" to R.string.music_party_playlist_failed, "other" to R.string.music_party_other_playlist,
-            "by" to R.string.music_party_added_by, "add" to R.string.nutube_queue_add, "added" to R.string.nutube_queue_added, "remove" to R.string.nutube_queue_remove,
+            "add" to R.string.nutube_queue_add, "added" to R.string.nutube_queue_added, "remove" to R.string.nutube_queue_remove,
             "queued" to R.string.music_party_in_queue, "failed" to R.string.music_party_add_failed, "locked" to R.string.music_party_locked_status,
             "vote" to R.string.music_party_vote_skip, "voted" to R.string.music_party_voted, "join" to R.string.music_party_join_host, "joinHelp" to R.string.music_party_join_host_help, "lost" to R.string.party_chat_lost,
         )

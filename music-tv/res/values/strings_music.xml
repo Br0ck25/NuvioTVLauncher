@@ -411,7 +411,6 @@
     <string name="music_navidrome_connected_as">"Connected as %1$s"</string>
     <string name="music_link_expired">"The phone link expired. Show a new QR code."</string>
     <string name="music_no_network">"No network address found. Connect the TV to Wi-Fi or Ethernet."</string>
-    <string name="music_party_added_by">"Added by %1$s"</string>
     <string name="music_party_join_host">"Join %1$s's Listening Party"</string>
     <string name="music_party_join_host_help">"Add songs in your own Spotify"</string>
     <string name="music_party_playlist_name">"%1$s's Listening Party, %2$s"</string>

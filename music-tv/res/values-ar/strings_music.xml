@@ -391,7 +391,6 @@
     <string name="music_navidrome_connected_as">"متصل كـ %1$s"</string>
     <string name="music_link_expired">"انتهت صلاحية رابط الهاتف. إظهار رمز الاستجابة السريعة الجديد."</string>
     <string name="music_no_network">"لم يتم العثور على عنوان الشبكة. قم بتوصيل التلفزيون بشبكة Wi-Fi أو Ethernet."</string>
-    <string name="music_party_added_by">"تمت الإضافة بواسطة %1$s"</string>
     <string name="music_party_join_host">"انضم إلى حفلة استماع %1$s"</string>
     <string name="music_party_join_host_help">"أضف الأغاني من Spotify لديك"</string>
     <string name="music_party_playlist_name">"حفلة استماع %1$s، %2$s"</string>

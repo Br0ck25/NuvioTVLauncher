@@ -391,7 +391,6 @@
     <string name="music_navidrome_connected_as">"Verbonden als %1$s"</string>
     <string name="music_link_expired">"De telefoonverbinding is verlopen. Toon een nieuwe QR-code."</string>
     <string name="music_no_network">"Geen netwerkadres gevonden. Verbind de tv met Wi-Fi of Ethernet."</string>
-    <string name="music_party_added_by">"Toegevoegd door %1$s"</string>
     <string name="music_party_join_host">"Meedoen met het luisterfeest van %1$s"</string>
     <string name="music_party_join_host_help">"Voeg nummers toe in je eigen Spotify"</string>
     <string name="music_party_playlist_name">"Luisterfeest van %1$s, %2$s"</string>

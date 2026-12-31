@@ -2298,10 +2298,11 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/testing
 
-- `Alignment.kt`: Screens, assertSameStart()
+- `Alignment.kt`: Screens, Edge, assertSameEdge(), assertSameStart(), assertLinesUp()
+- `AlignmentTest.kt`: AlignmentTest
 - `EveryScreen.kt`: LONG_NAME, EveryScreen
 - `MenuPage.kt`: MenuPage
-- `NothingCutOff.kt`: asTelevision(), phoneClock(), assertNothingCutOff(), assertTapsFit()
+- `NothingCutOff.kt`: asTelevision(), phoneClock(), assertNothingCutOff(), assertTapsFit(), family(), name()
 - `NothingCutOffTest.kt`: NothingCutOffTest
 - `RemoteWalk.kt`: assertRemoteReachesAll()
 - `SavedPicture.kt`: assertLooksAsSaved()
@@ -2605,6 +2606,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicNowPlayingPanels.kt`: QueuePanel(), songKeys(), QueueSongRow()
 - `MusicNowPlayingUpright.kt`: NowPlayingUpright(), MusicMiniPlayer()
 - `MusicPagePlaces.kt`: MusicPagePlaces, rememberMusicPagePlaces(), musicPageEdges(), stayInRow(), MusicHeaderScroll()
+- `MusicPartyPanel.kt`: PartyPanel(), partyLine(), PartyCode(), PartyCorner(), PartyByLine()
 - `MusicPartyPlaylist.kt`: MusicPartyPlaylist
 - `MusicPartyShared.kt`: MusicPartyShared
 - `MusicPhoneLayout.kt`: NowPlayingSizes, rememberNowPlayingSizes(), NowPlayingHalves()

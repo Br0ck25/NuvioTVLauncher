@@ -433,7 +433,6 @@
     <string name="music_navidrome_saved">"已将“%1$s”保存到媒体库。"</string>
     <string name="music_link_expired">"手机链接已过期。请显示新二维码。"</string>
     <string name="music_no_network">"未找到网络地址。请将电视连接到 Wi-Fi 或以太网。"</string>
-    <string name="music_party_added_by">"由 %1$s 添加"</string>
     <string name="music_party_remove_queue">"从队列中移除"</string>
     <string name="music_player_no_radio">"未找到电台曲目。"</string>
     <string name="music_player_playback_failed">"播放失败：%1$s"</string>

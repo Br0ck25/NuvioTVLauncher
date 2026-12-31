@@ -433,7 +433,6 @@
     <string name="music_navidrome_saved">"Đã lưu \"%1$s\" vào Thư viện."</string>
     <string name="music_link_expired">"Liên kết điện thoại đã hết hạn. Hãy hiện mã QR mới."</string>
     <string name="music_no_network">"Không tìm thấy địa chỉ mạng. Hãy kết nối TV vào Wi-Fi hoặc Ethernet."</string>
-    <string name="music_party_added_by">"Do %1$s thêm"</string>
     <string name="music_party_remove_queue">"Xóa khỏi hàng chờ"</string>
     <string name="music_player_no_radio">"Không tìm thấy bài radio nào."</string>
     <string name="music_player_playback_failed">"Phát thất bại: %1$s"</string>

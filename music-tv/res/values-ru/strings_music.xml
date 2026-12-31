@@ -393,7 +393,6 @@
     <string name="music_navidrome_connected_as">"Подключено как %1$s"</string>
     <string name="music_link_expired">"Срок действия телефонной ссылки истек. Покажите новый QR-код."</string>
     <string name="music_no_network">"Сетевой адрес не найден. Подключите телевизор к Wi-Fi или Ethernet."</string>
-    <string name="music_party_added_by">"Добавил %1$s"</string>
     <string name="music_party_join_host">"Присоединиться к прослушиванию: %1$s"</string>
     <string name="music_party_join_host_help">"Добавляйте песни в своём Spotify"</string>
     <string name="music_party_playlist_name">"Совместное прослушивание: %1$s, %2$s"</string>
