@@ -14,6 +14,9 @@ internal fun File.replaceText(text: String) {
     parentFile?.mkdirs()
     val new = File(parentFile, "$name.new")
     new.writeText(text)
+    if (new.renameTo(this)) return
+    // Not every system renames over a file that is there.
+    delete()
     if (!new.renameTo(this)) new.delete()
 }
 
