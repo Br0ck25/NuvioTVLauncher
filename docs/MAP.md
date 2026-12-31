@@ -594,6 +594,7 @@ shared helpers: `docs/HELPERS.md`.
 - `BlockMove.kt`: BlockMove
 - `CategoryOrder.kt`: CategoryOrder
 - `GuideFocusTargets.kt`: GuideFocusTargets
+- `GuideRowCells.kt`: guideRenderWindow(), archiveRenderWindow(), guideKeptShows(), guideCellShows()
 - `GuideTitlePace.kt`: GuideTitlePace
 - `MuiCardFace.kt`: hasFace, labelRes, FaceFacts, faceFacts(), CrestSpot, FaceFrame, faceTurned(), MuiCardFace(), FaceCrests()
 - `MuiCardSize.kt`: rememberMuiWideCardSize(), rememberMuiPosterSize(), muiFactor(), MuiPartScale()
@@ -651,7 +652,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ChannelAhead.kt`: ChannelAhead, aheadLink(), aheadHttp()
 - `ListChannelPlayback.kt`: ListChannelWatch, playListChannel(), playListSource(), listChannelEnded(), stopListChannel(), switchListLink(), retryListChannel(), isDeadLink(), openSource(), reopenSource()
 - `LivePlaybackState.kt`: LivePlaybackState, LiveTrackOption
-- `LiveTvPlaybackEngine.kt`: playerBufferPolicy(), buildPanePlayer(), buildPlayer(), bindLivePlayer(), restartOnNewScreen(), checkPictureKeepsMoving(), stuck()
+- `LiveTvPlaybackEngine.kt`: playerBufferPolicy(), attachLater(), buildPanePlayer(), buildPlayer(), bindLivePlayer(), restartOnNewScreen(), checkPictureKeepsMoving(), stuck()
 - `LiveTvPlaybackListener.kt`: playerListener()
 - `LiveTvPlaybackPane.kt`: continueFromPane()
 - `LiveTvPlaybackQuality.kt`: audioTracks(), videoTracks(), isVideoQualityAuto(), pickVideoQuality(), videoQualityOptions(), switchVideoQuality()
@@ -1635,6 +1636,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/core/launcher
 
+- `AccessibilityTreeGateTest.kt`: AccessibilityTreeGateTest
 - `AccessibilityWatchdogBackoffTest.kt`: AccessibilityWatchdogBackoffTest
 - `ButtonActionExecutorTest.kt`: ButtonActionExecutorTest
 - `ButtonMapperExtraActionsTest.kt`: ButtonMapperExtraActionsTest
@@ -1861,6 +1863,7 @@ shared helpers: `docs/HELPERS.md`.
 - `CategoryOrderTest.kt`: CategoryOrderTest
 - `GuideFocusTargetsTest.kt`: GuideFocusTargetsTest
 - `GuideHoldLeftTest.kt`: GuideHoldLeftTest
+- `GuideRowCellsTest.kt`: GuideRowCellsTest
 - `GuideSelectionAfterUpdateTest.kt`: GuideSelectionAfterUpdateTest
 - `GuideSideMenuTest.kt`: GuideSideMenuTest
 - `GuideTodayTest.kt`: GuideTodayTest

@@ -5,8 +5,8 @@ on builds made with `second-tools/build.sh`.
 
 ## Where I am
 
-Area 1 (remote) is done. Next: the guide and Home once while a guide update runs, then the first open of the guide (one
-frame of about 0.3 s), then areas 3 and 4.
+Areas 1 to 4 have met their goals. Next: the second round (title pages, nuTube, Music, idle work and storage, memory over
+hours, playback start).
 
 ## How the numbers are made
 
@@ -27,9 +27,11 @@ frame of about 0.3 s), then areas 3 and 4.
 | Settings, press to picture | same | middle 97 [89-114], 95th 156 [136-258], 58% under 100 | middle 70 [68-75], 95th 103 [85-153], 90%; the build before 99 [78-103], 95% |
 | Guide, press to picture | same | middle 97 [94-99], 95th 147 [136-158], 72% under 100 | middle 77 [74-78], 95th 100 [96-102], 91% |
 | Guide, Down held | <5% slow frames | a new picture every 150 ms [117-150] | every 17 ms; 6% slow frames [5-7] |
-| Guide opened from Home | under 1 s | 639 ms [608-725] | 443 ms [379-532] |
+| Guide opened from Home | under 1 s | 639 ms [608-725] | 356 ms [347-366] |
 | Home, arrow held | <5% slow frames | 4% [3-6], longest page frame 127 ms [80-198] | 2 to 3%, longest 21 [19-158] / 51 [27-133] |
 | Cold start to "Who's watching?" laid out | under 5 s | 2.8 s [2.7-3.0] | 2.6 s [2.4-3.5] |
+| Cold start to a full Home, the pick included | under 5 s | not measured | about 4.4 s: 2.6 s, then 1.8 s after OK |
+| Longest freeze while opening pages from the side menu | under 300 ms | nuTube 408 and 592 ms, guide 299 to 315 | 186 ms (nuTube); guide 179 |
 | Home key with the app alive, to its first picture | under 0.5 s | not measured | 0.09 s [0.09-0.21] |
 
 ## Causes
@@ -108,7 +110,32 @@ frame of about 0.3 s), then areas 3 and 4.
   frames 16% [15-19] instead of 28% [26-35]; press to picture, 95th: guide 100 ms instead of 103, Home 80 instead of 84
 - Test: `AccessibilityTreeGateTest` (fails if a Compose update renames the field; the app then only loses the speed-up)
 
+### S-08 Live TV makes its video player while the page opens
+- Status: fixed
+- Target it affects: opening the guide, the longest freeze
+- Evidence: 9% of the page thread's samples in the 1.6 s around opening Live TV for the first time; one frame of 299 to 315 ms
+- Cause: `MuiLiveTv.kt`, `vm.playback.attach()` calls `buildPlayer` before anything plays
+- Change: `attachLater` (`LiveTvPlaybackEngine.kt`): made a second after the page is up, or by the first channel played
+- Before / after: longest frame on the first open 299 to 315 ms / 145 to 179 (three starts each); guide opened again, 385 ms
+  [375-430] / 356 [347-366] until its rows are filled
+- Test: `PlayerAfterPageTest`. On the box a channel plays when it is picked at once and when it is picked later
+
+### S-09 nuTube starts Android's web engine just as its first cards would come
+- Status: fixed
+- Target it affects: the longest freeze, nuTube's first cards
+- Evidence: `WebViewChromium.init` holds the page's thread for 408 and 592 ms, 0.6 to 2.4 s after OK
+- Cause: `YouTubeViewModelBrowse.kt`, `ensureLoaded` warms the TV client up at once; its token needs a WebView, which only the main
+  thread can make
+- Change: after the feed is on screen, one more second, and (Performance Mode) 5 s without a key. A video picked before then
+  starts without it, as it already did when the warm-up wasn't done
+- Before / after: longest frame while nuTube opens 408 and 592 ms / 130, 170 and 186
+
 ### Not a problem
+- After picking a profile Home holds the page's thread for about 0.45 s. The launch animation plays over it on its own thread and
+  surface, so nothing is seen to stop. Home is full 1.8 s after the pick.
+- The first time a page is shown after an app update, the graphics driver compiles its programs (Sports: one frame of 0.3 s). Android
+  keeps them: on the next start Sports had no frame over 0.14 s.
+- While a guide update runs: guide 95th 114 ms, Down held 17 ms per picture; Home 95th 78 ms, 2% slow frames.
 - Home's full-screen layers (three backgrounds, the shade, the top bar's shade): with all of them off, 13 ms per frame
   became 11, and the press times didn't change. Left as they are.
 - Settings already waits until the highlight rests (250 ms) before it builds a section's page.
