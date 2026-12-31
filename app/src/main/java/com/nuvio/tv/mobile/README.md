@@ -41,6 +41,7 @@ anything a finger does. On a TV every hook below does nothing. All mobile code l
 | `MobileTopLine.kt` | The top of every page upright: tabs that slide, the page's buttons fixed at the end, no page name |
 | `MobileStatusBarRoom.kt` | `behindStatusBar()` and `pageBackground()`: a page's picture and colours reach up behind the clock |
 | `MobileSynopsisPage.kt` | The whole of a description, over the full screen: the picture at its top, then the text (`SynopsisOverlay` calls it) |
+| `MobileSharpPicture.kt` | The full-size copy of a TMDB picture, over the small one, half a second after a title settles; Discover and the title page use it |
 | `MobileDetailPicture.kt` | The title page's picture upright, across the top and framed on its subject, and its shading, also while it loads (`mobileDetailPictureHeight`) |
 | `MobileSharedPages.kt` | The app's pages as one piece that moves between the upright and sideways layouts, so turning the phone keeps what was open (`AppPages`, `LocalPhonePages`) |
 | `PhonePicture.kt` | Picture settings a TV needs and a phone doesn't, left out on phones; Live TV over other apps |

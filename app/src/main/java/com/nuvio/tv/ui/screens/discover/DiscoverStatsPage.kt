@@ -285,7 +285,8 @@ private fun StatsHeader(span: DiscoverStatsSpan, focus: (String) -> Modifier, on
                 Spacer(Modifier.width(NuvioTheme.spacing.xs))
                 Text(stringResource(R.string.discover_stats_back), style = MaterialTheme.typography.labelMedium, maxLines = 1)
             }
-        }
+        },
+        actionsWithTitle = true // Or it would be past the end of a phone's row
     )
 }
 

@@ -845,6 +845,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileSettingsList.kt`: MobileSettingsEntry, MobileSettingsList(), MobileSettingsTitle, MobileSettingsBackTitle(), MobileSettingsHeader()
 - `MobileSetupSync.kt`: MobileSetupSync()
 - `MobileSharedPages.kt`: LocalPhonePages, AppPagesSetup, rememberPhonePages(), AppPages()
+- `MobileSharpPicture.kt`: fullPictureUrl(), MobileSharpPicture()
 - `MobileSheet.kt`: MobileSheet(), MobileSheetRow()
 - `MobileSideways.kt`: rememberSidewaysPhone(), SidewaysPhoneScale(), homeTopBarTop(), homeTopBarEnd(), heroTextBottom(), heroLogoHeight(), sidewaysLogoHeight(), appsPageEdges(), appsPageTop(), appsLineGap(), +3
 - `MobileSignIn.kt`: MobileSignIn()
@@ -2028,6 +2029,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileSettingsNameTest.kt`: MobileSettingsNameTest
 - `MobileSetupSyncTest.kt`: MobileSetupSyncTest
 - `MobileSharedPagesTest.kt`: MobileSharedPagesTest
+- `MobileSharpPictureTest.kt`: MobileSharpPictureTest
 - `MobileSidewaysTest.kt`: MobileSidewaysTest
 - `MobileStatusBarRoomTest.kt`: MobileStatusBarRoomTest
 - `MobileStatusBarTest.kt`: MobileStatusBarTest

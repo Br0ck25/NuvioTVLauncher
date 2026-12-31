@@ -856,6 +856,12 @@ class DiscoverPagesTest {
         compose.onNodeWithText("Your Stats").performSemanticsAction(SemanticsActions.OnClick)
         settle(10)
         tablet.picture(compose, "$name-stats")
+        val title = compose.onNodeWithText("Your Stats").getUnclippedBoundsInRoot()
+        val back = compose.onNodeWithText("Shaping Your Picks").getUnclippedBoundsInRoot()
+        assertTrue("The way back is beside the title, $back and $title", back.left > title.left && back.top < title.bottom)
+        compose.onNodeWithText("Shaping Your Picks").performClick()
+        settle(10)
+        compose.onNodeWithText("All Time").assertDoesNotExist()
     }
 
     @Test

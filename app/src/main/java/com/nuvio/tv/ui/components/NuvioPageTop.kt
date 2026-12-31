@@ -25,7 +25,8 @@ import com.nuvio.tv.ui.util.spokenHeading
 /**
  * The top of a page that has a name instead of a row of tabs (docs/THEME.md, "Shared parts"): [leading] (Back, or the
  * page's icon; a phone puts its Back button there by itself, [backInTitle]), the name with [subtitle] under it, what belongs to the name [beside] it (Sort, a choice of days), and the
- * page's buttons at the end. Upright, a phone has no room beside the name: they go on a line of their own under it.
+ * page's buttons at the end. Upright, a phone has no room beside the name: they go on a line of their own under it, or with
+ * [actionsWithTitle] only what is [beside] it does.
  */
 @Composable
 fun NuvioPageTop(
@@ -34,7 +35,8 @@ fun NuvioPageTop(
     subtitle: String? = null,
     leading: (@Composable () -> Unit)? = null,
     beside: (@Composable RowScope.() -> Unit)? = null,
-    actions: (@Composable RowScope.() -> Unit)? = null
+    actions: (@Composable RowScope.() -> Unit)? = null,
+    actionsWithTitle: Boolean = false
 ) = CompositionLocalProvider(
     LocalDensity provides (LocalNuvioDensity.current ?: LocalDensity.current),
     com.nuvio.tv.mobile.touchSizeAt(LocalNuvioDensity.current ?: LocalDensity.current),
@@ -48,10 +50,13 @@ fun NuvioPageTop(
             // The title and what is beside it share the room the buttons leave, so the buttons stay at the edge.
             Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = gap) {
                 Column(Modifier.weight(1f, fill = upright || beside == null)) {
-                    Text(
+                    val style = (if (upright) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.headlineLarge)
+                        .copy(textDirection = title.contentTextDirection())
+                    // Beside a button on a phone a long word would break in two or be cut.
+                    if (upright && actionsWithTitle) WholeWordText(title, NuvioTheme.colors.TextPrimary, style, maxLines = 3, Modifier.spokenHeading())
+                    else Text(
                         text = title,
-                        style = (if (upright) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.headlineLarge)
-                            .copy(textDirection = title.contentTextDirection()),
+                        style = style,
                         color = NuvioTheme.colors.TextPrimary,
                         maxLines = if (upright) 2 else 1,
                         overflow = TextOverflow.Ellipsis,
@@ -68,12 +73,12 @@ fun NuvioPageTop(
                 }
                 if (!upright) beside?.invoke(this)
             }
-            if (!upright) actions?.invoke(this)
+            if (!upright || actionsWithTitle) actions?.invoke(this)
         }
-        if (upright && (beside != null || actions != null)) {
+        if (upright && (beside != null || actions != null && !actionsWithTitle)) {
             Row(Modifier.mobileScrollX(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = gap) {
                 beside?.invoke(this)
-                actions?.invoke(this)
+                if (!actionsWithTitle) actions?.invoke(this)
             }
         }
     }

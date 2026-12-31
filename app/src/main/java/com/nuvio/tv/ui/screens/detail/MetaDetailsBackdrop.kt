@@ -275,7 +275,7 @@ internal fun BackdropLayer(
             if (heroBackdropRequest != null && (showHeroBackdropUnderlay || !focus.isResolved)) {
                 MobileDetailPicture(heroBackdropRequest, visible = visible, scroll = pageScroll)
             }
-            MobileDetailPicture(backdropRequest, focus, visible, pageScroll, onLoaded = { showHeroBackdropUnderlay = false })
+            MobileDetailPicture(backdropRequest, focus, visible, pageScroll, onLoaded = { showHeroBackdropUnderlay = false }, sharp = true)
         } else if (showHeroBackdropUnderlay && heroBackdropRequest != null) {
             AsyncImage(
                 model = heroBackdropRequest,
