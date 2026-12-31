@@ -5,9 +5,9 @@ on builds made with `second-tools/build.sh`.
 
 ## Where I am
 
-Areas 1 to 4 are done. Two numbers sit just outside their goal: scrolling the guide, 6% slow frames [5-7] (goal: under 5), and
-Settings, 95th 103 ms (goal: under 100). The second round is done too: what is left gains less than the
-noise between runs.
+Areas 1 to 4, the second round and the checks before merging are done (see "Checks before merging"). Nothing is pushed or merged. Two
+numbers sit just outside their goal: scrolling the guide, 6% slow frames [5-7] (goal: under 5), and Settings, 95th 103 ms (goal:
+under 100).
 
 ## How the numbers are made
 
@@ -18,7 +18,7 @@ noise between runs.
 - Five runs each: the middle one, with the lowest and highest in brackets.
 - Tools: `second-tools/suite.py`, `redo.py`, `fr.py`, `hold.py` (outside this repo). Traces: `build/box-speed/`.
 - The guide uses a made-up playlist, served from the PC: 2,000 channels in 40 groups, 173,363 shows over three days
-  (list 0.4 MB, guide 50.7 MB). It is on the Test profile only ("Its Own, Starting Empty"), and sync is off in local builds.
+  (list 0.4 MB, guide 50.7 MB). It was on the Test profile only, and is removed.
 
 ## Goals
 
@@ -158,7 +158,7 @@ noise between runs.
 - nuTube: press to picture 95th 73 ms, 2% slow frames. First video after a fresh start, on a card not looked up ahead, picked within
   6.6 s of opening the page: decoder after 3.0, 3.9, 4.0 and 4.3 s before S-09, 2.0, 2.1, 2.4 and 3.0 after. Picked later (7.5 to 9 s):
   2.6 to 2.9 s; not measured before S-09. The card already looked up: about 1 s. Once, with S-09, a lookup took over 13 s; it didn't
-  come back in the 14 timed starts after it, and wasn't explained.
+  come back in the 14 timed starts after it. Explained and fixed since: see "Checks before merging".
 - Music: 95th 84 ms, 6% slow frames; one frame of 264 to 274 ms when it opens.
 - Idle: Home 13% of one core (the big picture changes by itself), the guide with a channel playing 10%, in the background 3%.
 - Storage: pictures and web answers can take 300 MB at most, in the cache folder that Android empties itself when space is short.
@@ -175,16 +175,84 @@ noise between runs.
   became 11, and the press times didn't change. Left as they are.
 - Settings already waits until the highlight rests (250 ms) before it builds a section's page.
 
+## Checks before merging (2026-12-31)
+
+### Does a video still start as fast?
+
+OK to first picture (the first frame on the video's own surface, from Android's frame times), unchanged code against this branch, on
+the same day and in turns, both compiled the same way. Seconds: the middle one, with the lowest and highest in brackets. nuTube
+videos from History, the same three for both; "after 3, 8, 15 s" is a card not looked up ahead, that long after the page opened.
+
+| Start | Starts each | Unchanged | This branch |
+|---|---|---|---|
+| nuTube, fresh start, first card at once | 8 | 2.95 [2.02-3.98] | 1.02 [0.84-5.43] |
+| after 3 s | 8 | 3.87 [2.45-4.20], one never came | 1.95 [1.90-2.05] |
+| after 8 s | 8 | 3.66 [3.34-3.81] | 2.75 [1.97-3.47] |
+| after 15 s | 8 | 3.63 [2.88-4.14] | 3.17 [2.42-3.44] |
+| 3 s on the card, then OK | 8 | 0.94 [0.70-1.40] | 0.99 [0.65-1.06] |
+| the next video right after the first | 8 | 1.60 [0.92-2.43] | 1.33 [0.62-2.34] |
+| a resumed video | 8 | 0.93 [0.58-1.04] | 0.96 [0.57-1.10] |
+| 5.1 preferred: first card at once | 8 | 2.42 [1.96-5.77] | 2.43 [1.79-4.75] |
+| 5.1: after 3 / 8 / 15 s | 8 | 2.91 / 2.50 / 2.55 | 2.46 / 2.34 / 2.31 |
+| film, Play on its title page | 6 | 2.67 [2.53-2.74] | 1.71 [1.65-2.01] |
+| another channel, 1 s after the guide opened | 6 / 10 | 0.55 [0.51-0.62] | 0.54 [0.49-0.60] |
+| another channel, 6 s after | 8 / 10 | 0.64 [0.57-0.94] | 0.54 [0.50-0.61] |
+
+- Over 5 s or never: 2 of the unchanged code's starts (one never came, one 5.77 s), 1 of this branch's (5.43 s, see "Still open").
+- These are for the build of 811a33c95c. The guide fix came after it; on the final build one start each gave 0.92, 1.65 and 2.36 s.
+- **The lookup of over 13 s, explained.** Each lookup waited for YouTube's player script, and a version the app hasn't seen takes the
+  box 10 to 16 s to work through. It is chance: YouTube changes the version. The unchanged code has it too (the start that never came
+  is one). Three starts of the builds before the fix had it (12.66 s, one never came; with 5.1, 10.84 s on the build in between).
+  Fixed in 6aa43d26e2 for a start without 5.1, which doesn't need the script: none in the 42 starts at once or after 3, 8 and 15 s
+  since. With 5.1 or Dolby preferred the script is needed, so it can still happen there, as before.
+- S-09 made a 5.1 start wait for the first cards for nothing (2.83 s [2.49-5.32], four starts): undone for 5.1 in 811a33c95c.
+- S-08 and S-09 stay.
+- "Opens the guide and waits for its own channel" gave no usable times: the test closes the app while a channel starts, and the app
+  then rightly doesn't start that channel by itself.
+
+### Looks and layouts
+
+- Glass, unchanged against this branch, full-size pictures laid over each other: Settings, its panels and Addons differ by 3 of 255
+  at most; card menu, title page and guide menu show the same corners and edges. With the contrast raised five times the unchanged
+  build has faint stripes in the big gradients and this one a fine grain. The Settings list can rest up to 5 pixels lower or higher;
+  it does so between two runs of one build as well.
+- Home in Grid, Classic and Modern, and the Classic theme: opened, moved through, card menu, title page and back. All fine; Modern and
+  Glass are set again.
+- Guide: far ahead, Back to now, groups, search, channel numbers, and an update that replaced the show under the highlight.
+  **Found and fixed (a526c4c19d):** Back from hours ahead stopped at a later page without a highlight. The unchanged code does that too.
+- Phone (the build of 6aa43d26e2): Home, Appearance and Menu Bar to the bottom, guide, a channel, title page, nuTube, Music; a paused
+  video goes on with picture and sound after 30 s away. On the final build only the start, Home and Live TV without a playlist were
+  opened again.
+- After every install: no "failed to verify", no crash.
+
+### Tests
+
+- Quick checks (the ones GitHub runs, and the check scripts' own 66 tests): all pass.
+- All tests on the final code: 10,450, of which 34 skipped and 1 failed: `LoopbackAdbSetupTest`. It plays a TV on this PC's port 5555
+  and counts connections; the PC's own adb looks for emulators there every 1.3 s (seen with no test running). It passed in the full
+  run an hour before, and nothing of this branch touches it. In that run `LiveTvMenuProfilePreferencesTest` failed instead: Windows
+  had a temporary file locked; it passed in this one and alone.
+- `CollectionItemPreviewTest`: two tests failed when another page's test ran before them in the same process; changes made in the
+  test weren't passed on to the page. Fixed in the test (bc0b3e3350); both pass in the full run.
+
+### Still open (in the unchanged code too, left alone)
+
+- **A nuTube video resumed past its first minute, picked first after a fresh start, stops for 3 to 4 s.** YouTube refuses the links of
+  the quick client (VISIONOS, no token) beyond about a minute, and the app fetches new ones. Seen in 4 of 4 tries on either build;
+  playing for good after 5.2, 6.7, 7.2 and 7.8 s on the unchanged code, 4.9, 4.9, 6.3 and 6.5 on this one. The 5.43 s start in the
+  table is this. First-picture times don't show it: the picture comes first.
+- After Back from hours ahead the guide's left edge can sit an hour or more before now, with the highlight in its place.
+- On the phone, "Press OK to open Live TV settings" on an empty guide does nothing when tapped.
+
 ## Decisions
 
-None yet.
+- Guide: Back from hours ahead, and a new group picked from there, keep the highlight (a526c4c19d). Not a speed change, and noticeable.
 
 ## Not tested
 
 - Discover's picks: this local build has no TMDB key (TMDB answers 401), so the page is empty on it.
 - Memory over days, and Android closing the app while another one is open: only one hour was run.
-- Home in the Classic and Grid layouts, and the plain Classic theme, were not measured.
-- `CollectionItemPreviewTest`: two of its tests fail in the full run and pass alone, on the unchanged code (155189b189) too.
+- Home in the Classic and Grid layouts, and the plain Classic theme: looked at, not measured.
 
 ## Needs James
 
