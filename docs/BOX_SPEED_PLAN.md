@@ -25,7 +25,9 @@ Make the app feel quicker on James's **TiVo Stream 4K** without losing a feature
 - `python C:/Users/James/StudioProjects/second-tools/tv.py tivo ...` takes pictures and presses keys: `start`, `shot NAME` (picture in `second-tools/small/NAME.jpg`), `key 19 20 21 22 23 4`, `sleep N`, joined with `';'`. `ui` comes back empty on this box, so use pictures.
 - adb: `C:/Users/James/AppData/Local/Android/Sdk/platform-tools/adb.exe`; in Git Bash set `MSYS_NO_PATHCONV=1`.
 
-**Build with `bash C:/Users/James/StudioProjects/second-tools/build.sh`** (in the background; it takes a while). It makes the released kind of build, 32-bit, that installs over the test app: `second-tools/speed.apk`. It prints the ID, version and signature.
+**Live TV has no playlist on this box yet.** For the guide, make one up: a script in `second-tools` that writes a large M3U (about 2,000 channels in 40 groups) and a matching XMLTV guide for three days, served from this PC to the TiVo over the home network, with a stream or two that really play from local files. Add it in the Test profile and leave it there. Record its size. Don't ask James for theirs. Their account may sync the Test profile's playlists to their other devices: check first, and if it does, note it in the log.
+
+**Build with `bash C:/Users/James/StudioProjects/second-tools/build.sh`** (in the background; the first took 20 minutes. If nothing is written for 10 minutes, look at it: one build crawled for an hour when Java's code cache filled up, which the script now allows for). It makes the released kind of build, 32-bit, that installs over the test app: `second-tools/speed.apk`. It prints the ID, version and signature.
 
 - `second-tools/baseline.apk` is that build of the **unchanged** code and is on the TiVo: the "before" of every fix. Keep the file, so you can go back to it. Compare only builds made by this script: GitHub's have keys this PC lacks (the sync server, the sports service).
 - Wait for the first Claude's builds, if any are running (see the ground rules in the shared memory).
