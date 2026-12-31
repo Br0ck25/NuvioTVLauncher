@@ -1915,6 +1915,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvPlaylistAnswerTest.kt`: LiveTvPlaylistAnswerTest
 - `LiveVideoZoomViewModelTest.kt`: LiveVideoZoomViewModelTest
 - `Mpeg2HistoryTest.kt`: Mpeg2HistoryTest
+- `PlayerAfterPageTest.kt`: PlayerAfterPageTest
 - `PlaylistReadLimitTest.kt`: PlaylistReadLimitTest
 - `RememberedCaptionsTest.kt`: RememberedCaptionsTest
 - `ReplaySpeedTest.kt`: ReplaySpeedTest
