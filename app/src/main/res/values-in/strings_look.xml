@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="look_black_background">Latar Belakang Hitam</string>
+    <string name="look_fine_tune">Sesuaikan detail</string>
+    <string name="look_one_theme">Gunakan Satu Tema di Semua Tempat</string>
+    <string name="look_same_as_theme">Sama dengan Tema</string>
+    <string name="look_posters">Poster &amp; Kartu</string>
+    <string name="look_title_pages">Halaman Judul</string>
+    <string name="look_live">TV Langsung &amp; Olahraga</string>
+    <string name="look_player">Pemutar &amp; Subtitel</string>
+    <string name="look_text">Teks &amp; Ukuran</string>
+    <string name="look_modern">Modern</string>
+    <string name="look_hide_until_opened">Sembunyikan Hingga Dibuka</string>
+    <string name="look_hide_until_opened_sub">Bilah samping tidak terlihat sampai Anda membukanya</string>
+    <string name="look_divider_lines">Garis Pemisah</string>
+    <string name="look_divider_lines_sub">Garis tipis di antara kelompok halaman</string>
+    <string name="look_reset">Atur Ulang %1$s</string>
+    <string name="look_reset_sub">Mengembalikan setelan ini seperti semula</string>
+    <string name="look_darkness_sub">Seberapa gelap panduan dan bilah putar</string>
+</resources>

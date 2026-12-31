@@ -24,7 +24,6 @@ import androidx.navigation.compose.rememberNavController
 import androidx.test.core.app.ApplicationProvider
 import com.nuvio.tv.launcher.LauncherMenuLogo
 import com.nuvio.tv.livetv.ui.LiveTvFullscreen
-import com.nuvio.tv.livetv.ui.LocalSideMenuFit
 import com.nuvio.tv.mobile.LocalPhonePages
 import com.nuvio.tv.ui.testing.TabletPill
 import com.nuvio.tv.ui.testing.asTelevision
@@ -140,7 +139,7 @@ class SideMenuLayoutTest(private val modern: Boolean, private val logo: Boolean,
         compose.setContent {
             NuvioTheme(launcherSkin = skin) {
                 CompositionLocalProvider(
-                    LocalInputModeManager provides remote, LocalSideMenuFit provides true, LocalPhonePages provides { Box {} },
+                    LocalInputModeManager provides remote, LocalPhonePages provides { Box {} },
                     LocalContentFocusRequester provides remember { FocusRequester() }
                 ) { Menu() }
             }

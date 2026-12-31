@@ -140,8 +140,7 @@ internal fun LiveTvPreferences.writeChoices(p: MutablePreferences, before: Prefe
     p[own(Keys.recordingsInSidebar, to)] = menuSrc.recordingsInSidebar
     p[own(Keys.calendarInMenu, to)] = menuSrc.calendarInMenu
     p[own(Keys.sideMenuLine, to)] = menuSrc.sideMenuLine
-    p[own(Keys.sideMenuNuTubeLine, to)] = menuSrc.sideMenuNuTubeLine
-    p[own(Keys.sideMenuFit, to)] = menuSrc.sideMenuFit
+    p[own(Keys.sideMenuNuTubeLine, to)] = menuSrc.sideMenuLine
     p[own(Keys.sideMenuOrder, to)] = menuSrc.sideMenuOrder
     p[own(Keys.openOn, to)] = menuSrc.openOn
     p[own(Keys.sideMenuHidden, to)] = menuSrc.sideMenuHidden
@@ -327,9 +326,8 @@ internal fun LiveTvPreferences.buildSettings(p: Preferences): LiveTvSettings {
         sideMenuOrder = p[Keys.sideMenuOrder] ?: d.sideMenuOrder,
         sideMenuHidden = p[Keys.sideMenuHidden] ?: d.sideMenuHidden,
         calendarInMenu = p[Keys.calendarInMenu] ?: d.calendarInMenu,
-        sideMenuLine = p[Keys.sideMenuLine] ?: d.sideMenuLine,
-        sideMenuNuTubeLine = p[Keys.sideMenuNuTubeLine] ?: d.sideMenuNuTubeLine,
-        sideMenuFit = p[Keys.sideMenuFit] ?: d.sideMenuFit,
+        // Two settings before: the lines show if either did.
+        sideMenuLine = (p[Keys.sideMenuLine] ?: d.sideMenuLine) || (p[Keys.sideMenuNuTubeLine] ?: d.sideMenuLine),
         calendarUpcomingRow = p[Keys.calendarUpcomingRow] ?: d.calendarUpcomingRow,
         calendarNewEpisodeCards = p[Keys.calendarNewEpisodeCards] ?: d.calendarNewEpisodeCards,
         calendarHideSpoilers = p[Keys.calendarHideSpoilers] ?: d.calendarHideSpoilers,
@@ -420,7 +418,6 @@ internal fun LiveTvPreferences.buildSettings(p: Preferences): LiveTvSettings {
         clockSize = p[Keys.clockSize] ?: d.clockSize,
         clockOpacity = p[Keys.clockOpacity] ?: d.clockOpacity,
         clockBackground = p[Keys.clockBackground] ?: d.clockBackground,
-        panelBackground = p[Keys.panelBackground] ?: d.panelBackground,
         guideInfoBackground = p[Keys.guideInfoBackground] ?: d.guideInfoBackground,
         guideBackdrop = p[Keys.guideBackdrop] ?: d.guideBackdrop,
         recentInPanel = p[Keys.recentInPanel] ?: d.recentInPanel,

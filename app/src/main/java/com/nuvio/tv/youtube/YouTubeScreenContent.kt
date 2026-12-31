@@ -111,7 +111,7 @@ internal fun Content(
 ) {
     val (state, queueRow) = rememberWithQueue(page)
     val context = androidx.compose.ui.platform.LocalContext.current
-    // Cards follow Home's wide cards (Settings > Layout poster size); a phone fits two.
+    // Cards follow Home's wide cards (Settings > Themes & Look > Posters & Cards poster size); a phone fits two.
     val usualCardWidth = rememberNuTubeCardWidth(pageStartInset + pageEndInset)
     var needsInitialFocus by remember { mutableStateOf(true) }
     // The row whose cards last held focus. Re-running the vertical animate-scroll for every

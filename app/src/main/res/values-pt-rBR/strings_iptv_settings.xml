@@ -49,7 +49,6 @@
     <string name="iptv_settings_standard">Padrão</string>
     <string name="iptv_settings_lightest">Leve</string>
     <string name="iptv_settings_compact">Compacto</string>
-    <string name="iptv_settings_look">Visual</string>
     <string name="iptv_settings_solid">Sólido</string>
     <string name="iptv_settings_outline">Contorno</string>
     <string name="iptv_settings_all_channels">Todos os canais</string>
@@ -247,8 +246,6 @@
     <string name="iptv_settings_use_posters_from_my_addons">"Usar pôsteres dos meus addons"</string>
     <string name="iptv_settings_show_hidden_categories">"Mostrar categorias ocultas"</string>
     <string name="iptv_settings_show_hidden_categories_2">"Mostrar categorias ocultas?"</string>
-    <string name="iptv_settings_guide_layout">"Layout do guia"</string>
-    <string name="iptv_settings_what_the_guide_shows_and_how_much_fits">"O que o guia mostra e quanto cabe nele"</string>
     <string name="iptv_settings_top_of_the_guide">"Topo do guia"</string>
     <string name="iptv_settings_show_info_panel">"Mostrar painel de informações"</string>
     <string name="iptv_settings_show_preview_window">"Mostrar janela de prévia"</string>
@@ -311,7 +308,6 @@
     <string name="iptv_settings_reverse_channel_up_down">"Inverter Canal +/−"</string>
     <string name="iptv_settings_1_list">"1 lista"</string>
     <string name="iptv_settings_1_s_lists">"%1$s listas"</string>
-    <string name="iptv_settings_play_bar_background">"Fundo da barra de reprodução"</string>
     <string name="iptv_settings_info_bar_stays_for">"A barra de informações fica por"</string>
     <string name="iptv_settings_1_s_seconds">"%1$s segundos"</string>
     <string name="iptv_settings_picture_sound_clock">"Imagem, som e relógio"</string>
@@ -349,7 +345,6 @@
     <string name="iptv_settings_clear_posters_and_show_info_2">"Limpar pôsteres e informações dos programas?"</string>
     <string name="iptv_settings_posters_and_show_info_cleared">"Pôsteres e informações dos programas limpos"</string>
     <string name="iptv_settings_home_screen_nuvio">"Tela inicial e Nuvio"</string>
-    <string name="iptv_settings_rows_on_your_tv_s_home_screen">"Fileiras na tela inicial da sua TV"</string>
     <string name="iptv_settings_card_shape">"Formato dos cards"</string>
     <string name="iptv_settings_tall">"Alto"</string>
     <string name="iptv_settings_row_inside_nuvio_s_home_page">"Fileira no Início do Nuvio"</string>
@@ -614,7 +609,6 @@
     <string name="iptv_side_menu_pages">"Páginas"</string>
     <string name="iptv_side_menu_how_the_menu_looks">"Como o menu aparece"</string>
     <string name="iptv_side_menu_line_above_live_tv">"Linha acima de TV ao vivo"</string>
-    <string name="iptv_side_menu_shrink_the_menu_to_fit">"Encolher o menu para caber"</string>
     <string name="iptv_side_menu_put_back_the_usual_order">"Redefinir ordem"</string>
     <string name="iptv_side_menu_on_home">"Na Tela inicial"</string>
     <string name="iptv_side_menu_the_calendar">"O Calendário"</string>
@@ -718,7 +712,6 @@
     <string name="iptv_settings_up_down_and_ch_ch_show_what_s">"Cima / Baixo e CH+ / CH− mostram o que passa em outros canais na barra de informações, sem trocar. O que você assiste continua até pressionar OK no canal desejado. Voltar mantém você onde está."</string>
     <string name="iptv_settings_up_goes_to_the_previous_channel_instead_of">"Cima vai para o canal anterior em vez do próximo"</string>
     <string name="iptv_settings_shortcuts_under_the_play_bar_press_ok_while">"Atalhos abaixo da barra de reprodução: pressione OK enquanto assiste e depois Baixo. Escolha as listas: Assistidos recentemente (canais adultos nunca aparecem), Favoritos e qualquer um dos seus grupos. Também na barra: engrenagem › Layout da barra de reprodução."</string>
-    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"O quanto a barra de reprodução é escura. Padrão ou Escuro facilita a leitura sobre imagens claras e movimentadas."</string>
     <string name="iptv_settings_how_long_the_show_info_stays_on_screen">"Quanto tempo as informações do programa ficam na tela depois de trocar de canal ou pressionar OK"</string>
     <string name="iptv_settings_the_clock_frame_rate_pausing_and_catch_up">"O relógio, a taxa de quadros, pausa e catch-up"</string>
     <string name="iptv_settings_a_clock_in_the_corner_while_you_watch">"Um relógio no canto enquanto você assiste. Com os controles do player: só no painel de informações."</string>
@@ -827,7 +820,6 @@
         <item quantity="other">"%d streams"</item>
     </plurals>
     <string name="iptv_gear_lists_ok_turns_one_on_or_off_the">"LISTAS · OK liga ou desliga uma, as setas a movem"</string>
-    <string name="iptv_side_menu_when_there_are_more_pages_than_fit_on">"Quando há mais páginas do que cabem na tela, o menu fica um pouco menor."</string>
     <string name="iptv_side_menu_the_list_by_day_a_week_or_a">"A lista por dia, uma semana ou um mês por vez"</string>
     <string name="iptv_side_menu_channels_you_told_the_calendar_to_use_for">"Canais que você mandou o Calendário usar, para uma emissora ou um programa: altere ou esqueça"</string>
     <string name="iptv_dvr_status_checking">Procurando comerciais…</string>
@@ -881,8 +873,6 @@
     <string name="iptv_settings_recordings_subtitle_off">"Só fora do menu: a gravação continua funcionando, e Gravações está sempre em Live TV (● ao lado do ⚙ do guia)"</string>
     <string name="iptv_settings_downloads_subtitle">"No menu quando algo for baixado. Sempre em On Demand e Biblioteca também"</string>
     <string name="iptv_settings_downloads_subtitle_off">"Só fora do menu: os downloads continuam funcionando, e Downloads está sempre em On Demand e Biblioteca"</string>
-    <string name="iptv_settings_line_above_live_tv">"Linha acima de Live TV"</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"A linha fina entre as páginas do Nuvio e as páginas de Live TV."</string>
     <string name="iptv_settings_menu_order_put_back">"Ordem do menu restaurada"</string>
     <string name="iptv_settings_discover_own_page">"Sua própria página no menu lateral"</string>
     <string name="iptv_settings_discover_search_tab">"Uma aba na página de Busca"</string>

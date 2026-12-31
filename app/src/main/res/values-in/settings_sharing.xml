@@ -166,7 +166,7 @@
     <string name="sharing_f_profile_stream_badge_settings_show_file_size_badges">Tampilkan lencana ukuran file</string>
     <string name="sharing_f_profile_stream_badge_settings_stream_badge_placement">Penempatan lencana stream</string>
     <string name="sharing_f_profile_stream_badge_settings_stream_badge_rules">Aturan lencana stream</string>
-    <string name="sharing_f_profile_theme_settings_amoled_mode">@string/appearance_amoled_mode</string>
+    <string name="sharing_f_profile_theme_settings_amoled_mode">@string/look_black_background</string>
     <string name="sharing_f_profile_theme_settings_amoled_surfaces_mode">Permukaan AMOLED</string>
     <string name="sharing_f_shared_livetv_app_icon_color">Warna ikon aplikasi</string>
     <string name="sharing_f_profile_theme_settings_selected_theme">@string/appearance_color_theme</string>
@@ -212,7 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">Sumber logo dinonaktifkan</string>
     <string name="sharing_f_live_mark_playing_channel">Tandai saluran yang sedang diputar</string>
     <string name="sharing_f_live_overlay_keep_open">Biarkan daftar tetap terbuka</string>
-    <string name="sharing_f_live_panel_background">Latar panel</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">Quick Channels: daftar terakhir</string>
     <string name="sharing_f_live_panel_row_lists">Daftar Quick Channels</string>
@@ -352,7 +351,6 @@
     <string name="sharing_f_live_home_row_title">@string/iptv_settings_home_row_title</string>
     <string name="sharing_f_live_open_on">Live TV membuka di</string>
     <string name="sharing_f_live_show_in_sidebar">Live TV di menu</string>
-    <string name="sharing_f_live_side_menu_fit">Sesuaikan menu samping ke layar</string>
     <string name="sharing_f_live_side_menu_hidden">Item menu tersembunyi</string>
     <string name="sharing_f_live_side_menu_line">Garis di menu samping</string>
     <string name="sharing_f_live_side_menu_order">Urutan menu</string>

@@ -186,8 +186,6 @@
     <string name="iptv_settings_show_hidden_categories_2">"إظهار الفئات المخفية؟"</string>
     <string name="iptv_settings_every_on_demand_category_you_hid_comes_back">"تعود كل فئة On Demand أخفيتها."</string>
     <string name="iptv_settings_show">"إظهار"</string>
-    <string name="iptv_settings_guide_layout">"تخطيط الدليل"</string>
-    <string name="iptv_settings_what_the_guide_shows_and_how_much_fits">"ما يعرضه الدليل وكم يتسع"</string>
     <string name="iptv_settings_top_of_the_guide">"أعلى الدليل"</string>
     <string name="iptv_settings_show_info_panel">"إظهار لوحة المعلومات"</string>
     <string name="iptv_settings_the_panel_with_the_highlighted_show_s_poster">"اللوحة التي تعرض ملصق البرنامج المحدد وعنوانه ووقته ووصفه"</string>
@@ -250,7 +248,6 @@
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"4K أو FHD أو HD أو SD بجانب القنوات التي شاهدتها"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"معدل الإطارات في شريط المعلومات"</string>
     <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"يعرض مدى سلاسة القناة (25 أو 30 أو 50 أو 60 إطارًا/ث) بجانب حجم الصورة أثناء المشاهدة بملء الشاشة. مفيد للرياضة المباشرة."</string>
-    <string name="iptv_settings_look">"المظهر"</string>
     <string name="iptv_settings_guide_sports_background">"خلفية الدليل والرياضة"</string>
     <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"الخلفية خلف دليل التلفاز وقسم الرياضة. تتبع سمة الألوان، أو اختر أحد ألوان أيقونة التطبيق."</string>
     <string name="iptv_settings_highlight_style">"نمط التحديد"</string>
@@ -296,8 +293,6 @@
     <string name="iptv_settings_shortcuts_under_the_play_bar_press_ok_while">"اختصارات تحت شريط التشغيل: اضغط OK أثناء المشاهدة ثم أسفل. اختر قوائمها: شوهدت مؤخرًا (لا تظهر قنوات البالغين أبدًا)، المفضلة وأي من مجموعاتك. وأيضًا من شريط التشغيل: الترس › تخطيط شريط التشغيل."</string>
     <string name="iptv_settings_1_list">"قائمة واحدة"</string>
     <string name="iptv_settings_1_s_lists">"%1$s قوائم"</string>
-    <string name="iptv_settings_play_bar_background">"خلفية شريط التشغيل"</string>
-    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"مدى قتامة شريط التشغيل. العادي أو الداكن يجعل النص أسهل قراءة فوق الصور الساطعة والمزدحمة."</string>
     <string name="iptv_settings_info_bar_stays_for">"مدة بقاء شريط المعلومات"</string>
     <string name="iptv_settings_how_long_the_show_info_stays_on_screen">"كم تبقى معلومات البرنامج على الشاشة بعد تغيير القناة أو الضغط على OK"</string>
     <string name="iptv_settings_1_s_seconds">"%1$s ثوانٍ"</string>
@@ -357,7 +352,6 @@
     <string name="iptv_settings_posters_and_show_info_cleared">"تم مسح الملصقات ومعلومات البرامج"</string>
     <string name="iptv_settings_home_screen_nuvio">"الشاشة الرئيسية وNuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"صف Live TV داخل صفحة Nuvio الرئيسية، والقائمة"</string>
-    <string name="iptv_settings_rows_on_your_tv_s_home_screen">"الصفوف على الشاشة الرئيسية للتلفاز"</string>
     <string name="iptv_settings_card_shape">"شكل البطاقة"</string>
     <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"طابِق صف المشغّل: عريض لـ Google TV ومعظم المشغّلات، وطويل لصفوف الملصقات، ومربع للصفوف المربعة. كل بطاقة تعرض القناة وما يُبث وحتى متى."</string>
     <string name="iptv_settings_tall">"طويل"</string>
@@ -775,8 +769,6 @@
     <string name="iptv_side_menu_pages">"الصفحات"</string>
     <string name="iptv_side_menu_how_the_menu_looks">"كيف تبدو القائمة"</string>
     <string name="iptv_side_menu_line_above_live_tv">"خط فوق Live TV"</string>
-    <string name="iptv_side_menu_shrink_the_menu_to_fit">"تصغير القائمة لتناسب"</string>
-    <string name="iptv_side_menu_when_there_are_more_pages_than_fit_on">"عندما تكون الصفحات أكثر مما يتسع على الشاشة، تصغر القائمة قليلًا."</string>
     <string name="iptv_side_menu_put_back_the_usual_order">"إعادة ضبط الترتيب"</string>
     <string name="iptv_side_menu_discover">استكشاف</string>
     <string name="iptv_side_menu_on_home">"في الرئيسية"</string>
@@ -926,8 +918,6 @@
     <string name="iptv_settings_open_the_app_on_subtitle">"يفتح التطبيق مباشرة على هذه الصفحة؛ وزر رجوع يفتح القائمة كالمعتاد. يسري مفعوله عند بدء التطبيق في المرة التالية."</string>
     <string name="iptv_settings_pages">"الصفحات"</string>
     <string name="iptv_settings_pages_subtitle">"زر OK يشغّل صفحة أو يوقفها. الأسهم تنقلها لأعلى أو لأسفل في القائمة. تبقى الإعدادات دائمًا في الأسفل."</string>
-    <string name="iptv_settings_line_above_live_tv">"خط فوق Live TV"</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"الخط الرفيع بين صفحات Nuvio وصفحات Live TV."</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">"تصغير القائمة لتناسب"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">"عندما تكون الصفحات أكثر مما يتسع على الشاشة، تصغر القائمة قليلًا لتظهر كلها دون تمرير. عند الإيقاف: تتمرر القائمة."</string>
     <string name="iptv_settings_put_back_the_usual_order">"إعادة الترتيب المعتاد"</string>

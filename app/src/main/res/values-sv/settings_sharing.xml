@@ -166,7 +166,7 @@
     <string name="sharing_f_profile_stream_badge_settings_show_file_size_badges">Visa märken för filstorlek</string>
     <string name="sharing_f_profile_stream_badge_settings_stream_badge_placement">Placering av strömmärken</string>
     <string name="sharing_f_profile_stream_badge_settings_stream_badge_rules">Regler för strömmärken</string>
-    <string name="sharing_f_profile_theme_settings_amoled_mode">@string/appearance_amoled_mode</string>
+    <string name="sharing_f_profile_theme_settings_amoled_mode">@string/look_black_background</string>
     <string name="sharing_f_profile_theme_settings_amoled_surfaces_mode">AMOLED-ytor</string>
     <string name="sharing_f_shared_livetv_app_icon_color">Appikonfärg</string>
     <string name="sharing_f_profile_theme_settings_selected_theme">@string/appearance_color_theme</string>
@@ -212,7 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">Avstängda logotypkällor</string>
     <string name="sharing_f_live_mark_playing_channel">Markera kanalen som spelas</string>
     <string name="sharing_f_live_overlay_keep_open">Behåll listan öppen</string>
-    <string name="sharing_f_live_panel_background">Panelbakgrund</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">Snabbkanaler: senaste listan</string>
     <string name="sharing_f_live_panel_row_lists">Listor för Snabbkanaler</string>
@@ -352,7 +351,6 @@
     <string name="sharing_f_live_home_row_title">@string/iptv_settings_home_row_title</string>
     <string name="sharing_f_live_open_on">Live TV öppnas på</string>
     <string name="sharing_f_live_show_in_sidebar">Live TV i menyn</string>
-    <string name="sharing_f_live_side_menu_fit">Anpassa sidomeny till skärmen</string>
     <string name="sharing_f_live_side_menu_hidden">Dolda menyobjekt</string>
     <string name="sharing_f_live_side_menu_line">Linje i sidomeny</string>
     <string name="sharing_f_live_side_menu_order">Menyordning</string>

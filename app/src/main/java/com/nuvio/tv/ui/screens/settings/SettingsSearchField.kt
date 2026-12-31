@@ -163,6 +163,7 @@ internal fun SettingsSearchField(
                     query = query,
                     onQueryChange = onQueryChange,
                     style = style.copy(color = content),
+                    onFocused = onFocused, // Focus may have passed over another section on its way in
                     onStop = { focusRequester.requestFocus() },
                     onSubmit = {
                         focusRequester.requestFocus()
@@ -181,6 +182,7 @@ private fun SettingsSearchInput(
     query: String,
     onQueryChange: (String) -> Unit,
     style: TextStyle,
+    onFocused: () -> Unit,
     onStop: () -> Unit,
     onSubmit: () -> Unit,
     onLeft: () -> Unit
@@ -206,6 +208,7 @@ private fun SettingsSearchInput(
             .focusRequester(input)
             .onFocusChanged {
                 if (it.isFocused) {
+                    if (!hadFocus) onFocused()
                     hadFocus = true
                 } else if (hadFocus) {
                     keyboard?.hide()

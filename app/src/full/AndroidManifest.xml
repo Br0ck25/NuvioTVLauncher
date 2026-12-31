@@ -61,7 +61,7 @@
 
         <!-- Live TV icons (one per icon color). The Nuvio Launcher icon (the
              AppIconDefault alias in the main manifest) is the one enabled by default; these are the optional
-             "Live TV badge on the icon" versions (Settings > Appearance > App icon). Don't disable the main
+             "Live TV badge on the icon" versions (Settings > Themes and Look > App Icon). Don't disable the main
              alias with an <activity> element of the same name: the manifest merger cannot match it to an
              <activity-alias>, so the app gets two components with one name and launchers cannot open it. -->
         <activity

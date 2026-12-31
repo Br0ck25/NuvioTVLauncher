@@ -189,7 +189,6 @@
     <string name="quick_settings_audio_output">"Zvukový výstup"</string>
     <string name="quick_settings_accessibility">"Usnadnění"</string>
     <string name="quick_settings_google_home">"Google Home"</string>
-    <string name="launcher_settings_section_clock_weather">"Rychlé nastavení"</string>
     <string name="launcher_settings_clock_format_desc">"Na domovské stránce, v rychlém nastavení a na spořiči obrazovky. Automaticky se řídí nastavením data a času TV."</string>
     <string name="launcher_settings_clock_12">"12hodinový"</string>
     <string name="launcher_settings_clock_24">"24hodinový"</string>
@@ -369,7 +368,6 @@
     <string name="layout_hero_landing">"Velký karusel přes celou obrazovku"</string>
     <string name="layout_hero_landing_sub">"Domovská stránka se otevře karuselem přes celou obrazovku a vaše řádky vykukují dole. Nahoru z řádků se k němu vrátíte."</string>
     <string name="launcher_settings_section_apps_desc">"Řádek aplikací na domovské stránce a stránka aplikací: styl dlaždic, velikost, pozadí a balíček ikon."</string>
-    <string name="launcher_settings_section_clock_weather_desc">"Co se zobrazuje nahoře na domovské stránce a v jakém pořadí, a hodiny a počasí tam i v ambientním režimu."</string>
     <string name="launcher_settings_section_now_playing_desc">"Co ukazuje domovská stránka, když něco hraje."</string>
     <plurals name="apps_hidden_note">
         <item quantity="one">"%1$d aplikace je zde skryta. Najdete ji pod ozubeným kolem na Domů → Aplikace."</item>
@@ -431,15 +429,11 @@
     <string name="performance_mode_on">Zapnuto</string>
     <string name="performance_mode_off">Vypnuto</string>
     <string name="appearance_launcher_theme">Motiv launcheru</string>
-    <string name="appearance_launcher_theme_subtitle">Vzhled nabídek, tlačítek a panelů všude kromě Nastavení</string>
     <string name="appearance_settings_theme">Motiv nastavení</string>
     <string name="appearance_settings_theme_subtitle">Vzhled obrazovek nastavení a jejich nabídek</string>
     <string name="theme_classic">Classic</string>
-    <string name="theme_classic_desc">Plné tmavé panely s barevným zvýrazněním výběru</string>
     <string name="theme_glass">Glass</string>
-    <string name="theme_glass_desc">Matné průsvitné panely s jemnými odlesky</string>
     <string name="theme_material">Material</string>
-    <string name="theme_material_desc">Plné tónované plochy a výrazné tvary ve vaší barvě zvýraznění</string>
     <string name="cameras_title">Kamery</string>
     <string name="cameras_empty">Sledujte tu kamery ve svém domě na celé obrazovce nebo v malém okně přes to, co právě sledujete.</string>
     <string name="cameras_hold_hint">Podržením OK na kameře zobrazíte další možnosti.</string>
@@ -543,8 +537,6 @@
     <string name="ambient_mode_album_subtitle">Která složka s fotkami se zobrazí, v tomto zařízení nebo na USB disku.</string>
     <string name="ambient_mode_album_all">Všechny fotky</string>
     <string name="ambient_mode_album_missing">Nenalezeno</string>
-    <string name="side_menu_line_above_nutube">Čára nad nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">"Tenká čára nad nuTube v boční nabídce."</string>
     <string name="side_menu_logo">Logo</string>
     <string name="side_menu_logo_desc">"Logo Nuvio Launcher nahoře v boční nabídce, v barvě zvolené pro ikonu aplikace."</string>
     <string name="launcher_settings_interface_size">Velikost rozhraní</string>

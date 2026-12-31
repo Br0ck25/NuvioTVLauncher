@@ -21,7 +21,6 @@ internal data class OwnMenu(
     val recordings: Boolean = true,
     val calendar: Boolean = false,
     val line: Boolean = true,
-    val fit: Boolean = true,
     val sports: Boolean = true,
     val discover: String = DiscoverLocation.IN_SEARCH.name,
     /** As InstalledApps keeps them. */
@@ -31,20 +30,20 @@ internal data class OwnMenu(
     fun over(s: LiveTvSettings) = s.copy(
         sideMenuOrder = order, sideMenuHidden = hidden, openOn = openOn, showInSidebar = liveTv, onDemandEnabled = onDemand,
         onDemandInSidebar = onDemandInMenu, recordingsInSidebar = recordings, calendarInMenu = calendar,
-        sideMenuLine = line, sideMenuFit = fit,
+        sideMenuLine = line,
     )
 
     /** This menu with the choices in [s]; what [LiveTvSettings] doesn't hold stays. */
     fun from(s: LiveTvSettings) = copy(
         order = s.sideMenuOrder, hidden = s.sideMenuHidden, openOn = s.openOn, liveTv = s.showInSidebar, onDemand = s.onDemandEnabled,
         onDemandInMenu = s.onDemandInSidebar, recordings = s.recordingsInSidebar, calendar = s.calendarInMenu,
-        line = s.sideMenuLine, fit = s.sideMenuFit,
+        line = s.sideMenuLine,
     )
 
     fun encode(): String = JSONObject()
         .put("order", order).put("hidden", hidden).put("openOn", openOn).put("liveTv", liveTv).put("onDemand", onDemand)
         .put("onDemandInMenu", onDemandInMenu).put("recordings", recordings).put("calendar", calendar).put("line", line)
-        .put("fit", fit).put("sports", sports).put("discover", discover).put("pinned", pinned).toString()
+        .put("sports", sports).put("discover", discover).put("pinned", pinned).toString()
 
     companion object {
         fun decode(text: String?): OwnMenu? = runCatching {
@@ -54,7 +53,7 @@ internal data class OwnMenu(
                 order = o.optString("order", d.order), hidden = o.optString("hidden", d.hidden), openOn = o.optString("openOn", d.openOn),
                 liveTv = o.optBoolean("liveTv", d.liveTv), onDemand = o.optBoolean("onDemand", d.onDemand),
                 onDemandInMenu = o.optBoolean("onDemandInMenu", d.onDemandInMenu), recordings = o.optBoolean("recordings", d.recordings),
-                calendar = o.optBoolean("calendar", d.calendar), line = o.optBoolean("line", d.line), fit = o.optBoolean("fit", d.fit),
+                calendar = o.optBoolean("calendar", d.calendar), line = o.optBoolean("line", d.line),
                 sports = o.optBoolean("sports", d.sports), discover = o.optString("discover", d.discover), pinned = o.optString("pinned", d.pinned),
             )
         }.getOrNull()

@@ -186,8 +186,6 @@
     <string name="iptv_settings_show_hidden_categories_2">"Hiện danh mục bị ẩn?"</string>
     <string name="iptv_settings_every_on_demand_category_you_hid_comes_back">"Mọi danh mục On Demand bạn đã ẩn sẽ quay lại."</string>
     <string name="iptv_settings_show">"Hiện"</string>
-    <string name="iptv_settings_guide_layout">"Bố cục lịch"</string>
-    <string name="iptv_settings_what_the_guide_shows_and_how_much_fits">"Lịch hiển thị gì và chứa được bao nhiêu"</string>
     <string name="iptv_settings_top_of_the_guide">"Phần trên của lịch"</string>
     <string name="iptv_settings_show_info_panel">"Hiện bảng thông tin"</string>
     <string name="iptv_settings_the_panel_with_the_highlighted_show_s_poster">"Bảng có ảnh bìa, tiêu đề, thời gian và mô tả của chương trình đang chọn"</string>
@@ -250,7 +248,6 @@
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"4K, FHD, HD hoặc SD cạnh các kênh bạn đã xem"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Tốc độ khung hình trên thanh thông tin"</string>
     <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Cho biết kênh mượt đến đâu (25, 30, 50 hoặc 60 FPS) cạnh kích thước hình khi xem toàn màn hình. Tiện cho thể thao trực tiếp."</string>
-    <string name="iptv_settings_look">"Giao diện"</string>
     <string name="iptv_settings_guide_sports_background">"Nền lịch và Thể thao"</string>
     <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"Phông nền phía sau Lịch TV và trung tâm Thể thao. Theo chủ đề màu của bạn, hoặc chọn một trong các màu biểu tượng ứng dụng."</string>
     <string name="iptv_settings_highlight_style">"Kiểu đánh dấu"</string>
@@ -296,8 +293,6 @@
     <string name="iptv_settings_shortcuts_under_the_play_bar_press_ok_while">"Lối tắt dưới thanh phát: nhấn OK khi đang xem, rồi Xuống. Chọn các danh sách: Đã xem gần đây (không bao giờ liệt kê kênh người lớn), Yêu thích và bất kỳ nhóm nào của bạn. Cũng có trên thanh phát: bánh răng › Bố cục thanh phát."</string>
     <string name="iptv_settings_1_list">"1 danh sách"</string>
     <string name="iptv_settings_1_s_lists">"%1$s danh sách"</string>
-    <string name="iptv_settings_play_bar_background">"Nền thanh phát"</string>
-    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"Độ tối của thanh phát. Tiêu chuẩn hoặc Tối giúp chữ dễ đọc hơn trên hình sáng, nhiều chi tiết."</string>
     <string name="iptv_settings_info_bar_stays_for">"Thanh thông tin hiện trong"</string>
     <string name="iptv_settings_how_long_the_show_info_stays_on_screen">"Thông tin chương trình ở lại trên màn hình bao lâu sau khi đổi kênh hoặc nhấn OK"</string>
     <string name="iptv_settings_1_s_seconds">"%1$s giây"</string>
@@ -357,7 +352,6 @@
     <string name="iptv_settings_posters_and_show_info_cleared">"Đã xóa ảnh bìa và thông tin chương trình"</string>
     <string name="iptv_settings_home_screen_nuvio">"Màn hình chính và Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Hàng Live TV trong trang chủ Nuvio, và menu"</string>
-    <string name="iptv_settings_rows_on_your_tv_s_home_screen">"Hàng trên màn hình chính của TV"</string>
     <string name="iptv_settings_card_shape">"Hình dạng thẻ"</string>
     <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Khớp với hàng của trình khởi chạy: Rộng cho Google TV và hầu hết trình khởi chạy, Cao cho hàng ảnh bìa, Vuông cho hàng vuông. Mỗi thẻ hiện kênh, chương trình đang phát và đến khi nào."</string>
     <string name="iptv_settings_tall">"Cao"</string>
@@ -770,8 +764,6 @@
     <string name="iptv_side_menu_pages">"Trang"</string>
     <string name="iptv_side_menu_how_the_menu_looks">"Giao diện menu"</string>
     <string name="iptv_side_menu_line_above_live_tv">"Đường kẻ trên Live TV"</string>
-    <string name="iptv_side_menu_shrink_the_menu_to_fit">"Thu nhỏ menu cho vừa"</string>
-    <string name="iptv_side_menu_when_there_are_more_pages_than_fit_on">"Khi có nhiều trang hơn vừa màn hình, menu sẽ nhỏ lại một chút."</string>
     <string name="iptv_side_menu_put_back_the_usual_order">"Đặt lại thứ tự"</string>
     <string name="iptv_side_menu_discover">Khám phá</string>
     <string name="iptv_side_menu_on_home">"Trên Trang chính"</string>
@@ -921,8 +913,6 @@
     <string name="iptv_settings_open_the_app_on_subtitle">"Ứng dụng mở thẳng trên trang này; Quay lại mở menu như thường lệ. Có hiệu lực từ lần khởi động ứng dụng tiếp theo."</string>
     <string name="iptv_settings_pages">"Trang"</string>
     <string name="iptv_settings_pages_subtitle">"OK bật hoặc tắt một trang. Các mũi tên di chuyển trang lên hoặc xuống trong menu. Cài đặt luôn ở cuối."</string>
-    <string name="iptv_settings_line_above_live_tv">"Đường kẻ trên Live TV"</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"Đường kẻ mỏng giữa các trang của Nuvio và các trang Live TV."</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">"Thu nhỏ menu cho vừa"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">"Khi có nhiều trang hơn vừa màn hình, menu sẽ nhỏ lại một chút để mọi thứ hiển thị mà không cần cuộn. Tắt: menu sẽ cuộn."</string>
     <string name="iptv_settings_put_back_the_usual_order">"Khôi phục thứ tự thường dùng"</string>

@@ -186,7 +186,6 @@
     <string name="quick_settings_audio_output">"Saída de áudio"</string>
     <string name="quick_settings_accessibility">"Acessibilidade"</string>
     <string name="quick_settings_google_home">"Google Home"</string>
-    <string name="launcher_settings_section_clock_weather">"Definições rápidas"</string>
     <string name="launcher_settings_clock_format_desc">"No Início, nas definições rápidas e na proteção de ecrã. Automático segue a definição de data e hora da TV."</string>
     <string name="launcher_settings_clock_12">"12 horas"</string>
     <string name="launcher_settings_clock_24">"24 horas"</string>
@@ -366,7 +365,6 @@
     <string name="layout_hero_landing">"Carrossel de destaques em ecrã inteiro"</string>
     <string name="layout_hero_landing_sub">"O Início abre com um carrossel de destaques em ecrã inteiro e as suas filas a espreitar por baixo. Cima, a partir das filas, volta a ele."</string>
     <string name="launcher_settings_section_apps_desc">"A fila de apps do Início e a página de apps: estilo dos mosaicos, tamanho, fundo e pacote de ícones."</string>
-    <string name="launcher_settings_section_clock_weather_desc">"O que aparece no topo do Início e por que ordem, e o relógio e a meteorologia aí e no modo ambiente."</string>
     <string name="launcher_settings_section_now_playing_desc">"O que o Início mostra enquanto algo está a tocar."</string>
     <string name="now_playing_next">"A seguir"</string>
     <plurals name="apps_hidden_note">
@@ -428,15 +426,11 @@
     <string name="performance_mode_on">Ligado</string>
     <string name="performance_mode_off">Desligado</string>
     <string name="appearance_launcher_theme">Tema do launcher</string>
-    <string name="appearance_launcher_theme_subtitle">Aspeto de menus, botões e painéis em todo o lado menos nas Definições</string>
     <string name="appearance_settings_theme">Tema das definições</string>
     <string name="appearance_settings_theme_subtitle">Aspeto dos ecrãs de definições e dos seus menus</string>
     <string name="theme_classic">Classic</string>
-    <string name="theme_classic_desc">Painéis escuros sólidos com contorno de foco colorido</string>
     <string name="theme_glass">Glass</string>
-    <string name="theme_glass_desc">Painéis foscos e translúcidos com brilhos suaves</string>
     <string name="theme_material">Material</string>
-    <string name="theme_material_desc">Superfícies sólidas em tons e formas marcantes na sua cor de destaque</string>
     <string name="cameras_title">Câmaras</string>
     <string name="cameras_empty">Veja aqui as câmaras da sua casa, em ecrã inteiro ou numa janela pequena por cima do que estiver a ver.</string>
     <string name="cameras_hold_hint">Mantenha OK numa câmara para mais opções.</string>
@@ -540,8 +534,6 @@
     <string name="ambient_mode_album_subtitle">Que pasta de fotos mostrar, neste dispositivo ou numa unidade USB.</string>
     <string name="ambient_mode_album_all">Todas as fotos</string>
     <string name="ambient_mode_album_missing">Não encontrado</string>
-    <string name="side_menu_line_above_nutube">Linha acima do nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">"A linha fina acima do nuTube no menu lateral."</string>
     <string name="side_menu_logo">Logótipo</string>
     <string name="side_menu_logo_desc">"O logótipo do Nuvio Launcher no topo do menu lateral, na cor escolhida para o ícone da app."</string>
     <string name="launcher_settings_interface_size">Tamanho da interface</string>

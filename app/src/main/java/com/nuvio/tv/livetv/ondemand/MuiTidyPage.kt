@@ -235,7 +235,7 @@ internal fun MuiTidyBody(
     }
 }
 
-/** A poster's size: Home's, or On Demand's own card size (Settings > Layout). */
+/** A poster's size: Home's, or On Demand's own card size (Settings > Themes & Look > Posters & Cards). */
 @Composable
 private fun tidyPosterSize(): DpSize = com.nuvio.tv.livetv.mui.rememberMuiPosterSize()
 

@@ -186,8 +186,6 @@
     <string name="iptv_settings_show_hidden_categories_2">"显示隐藏的分类？"</string>
     <string name="iptv_settings_every_on_demand_category_you_hid_comes_back">"你隐藏的所有 On Demand 分类都将恢复。"</string>
     <string name="iptv_settings_show">"显示"</string>
-    <string name="iptv_settings_guide_layout">"节目指南布局"</string>
-    <string name="iptv_settings_what_the_guide_shows_and_how_much_fits">"节目指南显示的内容和容量"</string>
     <string name="iptv_settings_top_of_the_guide">"节目指南顶部"</string>
     <string name="iptv_settings_show_info_panel">"显示信息面板"</string>
     <string name="iptv_settings_the_panel_with_the_highlighted_show_s_poster">"显示所选节目的海报、标题、时间和简介的面板"</string>
@@ -250,7 +248,6 @@
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"在你看过的频道旁显示 4K、FHD、HD 或 SD"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"信息栏显示帧率"</string>
     <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"全屏观看时在画面尺寸旁显示频道的流畅度（25、30、50 或 60 FPS）。适合看体育直播。"</string>
-    <string name="iptv_settings_look">"外观"</string>
     <string name="iptv_settings_guide_sports_background">"节目指南和体育背景"</string>
     <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"电视节目指南和体育中心后面的背景。跟随你的颜色主题，或选择一种应用图标颜色。"</string>
     <string name="iptv_settings_highlight_style">"高亮样式"</string>
@@ -296,8 +293,6 @@
     <string name="iptv_settings_shortcuts_under_the_play_bar_press_ok_while">"播放栏下的快捷方式：观看时按 OK，再按下。选择其中的列表：最近观看（从不列出成人频道）、收藏以及你的任意分组。也可在播放栏中设置：齿轮 › 播放栏布局。"</string>
     <string name="iptv_settings_1_list">"1 个列表"</string>
     <string name="iptv_settings_1_s_lists">"%1$s 个列表"</string>
-    <string name="iptv_settings_play_bar_background">"播放栏背景"</string>
-    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"播放栏的暗度。标准或深色让文字在明亮、复杂的画面上更易阅读。"</string>
     <string name="iptv_settings_info_bar_stays_for">"信息栏显示时长"</string>
     <string name="iptv_settings_how_long_the_show_info_stays_on_screen">"换台或按 OK 后节目信息在屏幕上停留的时间"</string>
     <string name="iptv_settings_1_s_seconds">"%1$s 秒"</string>
@@ -357,7 +352,6 @@
     <string name="iptv_settings_posters_and_show_info_cleared">"海报和节目信息已清除"</string>
     <string name="iptv_settings_home_screen_nuvio">"主屏幕和 Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Nuvio 主页中的 Live TV 行，以及菜单"</string>
-    <string name="iptv_settings_rows_on_your_tv_s_home_screen">"电视主屏幕上的行"</string>
     <string name="iptv_settings_card_shape">"卡片形状"</string>
     <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"与启动器的行一致：Google TV 和大多数启动器用宽，海报行用高，方形行用方形。每张卡片显示频道、正在播出的节目和结束时间。"</string>
     <string name="iptv_settings_tall">"高"</string>
@@ -770,8 +764,6 @@
     <string name="iptv_side_menu_pages">页面</string>
     <string name="iptv_side_menu_how_the_menu_looks">菜单外观</string>
     <string name="iptv_side_menu_line_above_live_tv">Live TV 上方的线</string>
-    <string name="iptv_side_menu_shrink_the_menu_to_fit">缩小菜单以适配</string>
-    <string name="iptv_side_menu_when_there_are_more_pages_than_fit_on">"当页面太多无法全部显示时，菜单会稍微缩小。"</string>
     <string name="iptv_side_menu_put_back_the_usual_order">"重置顺序"</string>
     <string name="iptv_side_menu_discover">发现</string>
     <string name="iptv_side_menu_on_home">在首页上</string>
@@ -921,8 +913,6 @@
     <string name="iptv_settings_open_the_app_on_subtitle">应用会直接打开此页面；按返回会照常打开菜单。下次启动应用时生效。</string>
     <string name="iptv_settings_pages">页面</string>
     <string name="iptv_settings_pages_subtitle">按 OK 开启或关闭页面。方向键可在菜单中上下移动它。设置始终位于底部。</string>
-    <string name="iptv_settings_line_above_live_tv">Live TV 上方的线</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"Nuvio 页面与 Live TV 页面之间的细线。"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">缩小菜单以适配</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">当页面太多无法全部显示时，菜单会稍微缩小，以便无需滚动即可全部显示。关闭后：菜单可以滚动。</string>
     <string name="iptv_settings_put_back_the_usual_order">恢复常用顺序</string>

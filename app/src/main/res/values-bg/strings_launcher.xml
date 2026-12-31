@@ -186,7 +186,6 @@
     <string name="quick_settings_audio_output">"Аудио изход"</string>
     <string name="quick_settings_accessibility">"Достъпност"</string>
     <string name="quick_settings_google_home">"Google Home"</string>
-    <string name="launcher_settings_section_clock_weather">"Бързи настройки"</string>
     <string name="launcher_settings_clock_format_desc">"В Начало, в бързите настройки и на скрийнсейвъра. „Автоматично“ следва настройката за дата и час на телевизора."</string>
     <string name="launcher_settings_clock_12">"12-часов"</string>
     <string name="launcher_settings_clock_24">"24-часов"</string>
@@ -366,7 +365,6 @@
     <string name="layout_hero_landing">"Голяма въртележка на цял екран"</string>
     <string name="layout_hero_landing_sub">"Начало се отваря с въртележка на цял екран, а редовете ви надничат отдолу. Нагоре от редовете връща към нея."</string>
     <string name="launcher_settings_section_apps_desc">"Редът с приложения в Начало и страницата с приложения: стил, размер, фон и пакет с икони."</string>
-    <string name="launcher_settings_section_clock_weather_desc">"Какво се показва най-горе в Начало и в какъв ред, както и часовникът и времето там и в режим на околна среда."</string>
     <string name="launcher_settings_section_now_playing_desc">"Какво показва Начало, докато нещо се възпроизвежда."</string>
     <string name="now_playing_play">"Пускане"</string>
     <string name="now_playing_next">"Следващо"</string>
@@ -425,15 +423,11 @@
     <string name="performance_mode_on">Вкл.</string>
     <string name="performance_mode_off">Изкл.</string>
     <string name="appearance_launcher_theme">Тема на launcher</string>
-    <string name="appearance_launcher_theme_subtitle">Вид на менютата, бутоните и панелите навсякъде освен в настройките</string>
     <string name="appearance_settings_theme">Тема на настройките</string>
     <string name="appearance_settings_theme_subtitle">Вид на екраните с настройки и менютата им</string>
     <string name="theme_classic">Classic</string>
-    <string name="theme_classic_desc">Плътни тъмни панели с цветна рамка на фокуса</string>
     <string name="theme_glass">Glass</string>
-    <string name="theme_glass_desc">Матови полупрозрачни панели с меки отблясъци</string>
     <string name="theme_material">Material</string>
-    <string name="theme_material_desc">Плътни тонални повърхности и изразени форми в акцентния ви цвят</string>
     <string name="cameras_title">Камери</string>
     <string name="cameras_empty">Гледайте тук камерите в дома си на цял екран или в малък прозорец върху това, което гледате.</string>
     <string name="cameras_hold_hint">Задръжте OK върху камера за още.</string>
@@ -537,8 +531,6 @@
     <string name="ambient_mode_album_subtitle">Коя папка със снимки да се показва, на това устройство или на USB устройство.</string>
     <string name="ambient_mode_album_all">Всички снимки</string>
     <string name="ambient_mode_album_missing">Не е намерено</string>
-    <string name="side_menu_line_above_nutube">Линия над nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">"Тънката линия над nuTube в страничното меню."</string>
     <string name="side_menu_logo">Лого</string>
     <string name="side_menu_logo_desc">"Логото на Nuvio Launcher най-горе в страничното меню, в цвета, избран за иконата на приложението."</string>
     <string name="launcher_settings_interface_size">Размер на интерфейса</string>

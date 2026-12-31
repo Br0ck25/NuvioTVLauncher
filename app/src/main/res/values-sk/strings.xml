@@ -109,7 +109,7 @@
     <string name="error_state_possible_fix">Možná oprava: %1$s</string>
     <string name="error_state_fix_retry_soon">skúste to znova o chvíľu.</string>
     <string name="error_state_issue_no_metadata_any_addon">Toto ID nemohlo načítať detaily, pretože žiadny z nainštalovaných doplnkov nevrátil metadáta.</string>
-    <string name="error_state_fix_no_metadata_any_addon">skúste iný doplnok, zakážte „Preferovať externý meta doplnok" v nastaveniach rozloženia, alebo potvrďte, že nainštalovaný doplnok podporuje toto ID.</string>
+    <string name="error_state_fix_no_metadata_any_addon">skúste iný doplnok, zakážte „Preferovať externý meta doplnok" v nastaveniach „Obsah domovskej obrazovky“, alebo potvrďte, že nainštalovaný doplnok podporuje toto ID.</string>
     <string name="error_state_prefix_no_supported_metadata">"Žiadny nainštalovaný doplnok nepodporuje metadáta pre "</string>
     <string name="error_state_prefix_no_addon_for_id">Žiadny nainštalovaný doplnok nemohol poskytnúť metadáta pre id=</string>
     <string name="error_state_fix_no_supported_metadata">nainštalujte alebo aktualizujte doplnok, ktorý podporuje tento typ obsahu, a skúste znova.</string>
@@ -330,8 +330,8 @@
     <string name="appearance_font_dialog_title">Vyberte písmo</string>
 
     
-    <string name="appearance_title">Vzhľad</string>
-    <string name="appearance_subtitle">Vyberte farebnú tému, písmo a jazyk</string>
+    <string name="appearance_title">Motívy a vzhľad</string>
+    <string name="appearance_subtitle">Váš motív a vzhľad každej časti aplikácie</string>
     <string name="appearance_color_theme">Farebná téma</string>
     <string name="appearance_color_theme_subtitle">Vyberte akcentovú farbu používanú v celej aplikácii</string>
     <string name="theme_color_crimson">Karmínová</string>
@@ -341,12 +341,8 @@
     <string name="theme_color_amber">Jantárová</string>
     <string name="theme_color_rose">Ružová</string>
     <string name="theme_color_white">Biela</string>
-    <string name="appearance_amoled_mode">Režim AMOLED</string>
     <string name="appearance_amoled_mode_subtitle">Použiť čistú čiernu pre pozadie aplikácie</string>
-    <string name="appearance_amoled_surfaces_mode">Čisto čierne povrchy</string>
     <string name="appearance_amoled_surfaces_mode_subtitle">Tiež nastaviť karty, panely a kontajnery na čistú čiernu</string>
-    <string name="appearance_font_and_language">Písmo a jazyk</string>
-    <string name="appearance_font_and_language_subtitle">Vyberte písmo a miestne nastavenie používané v celej aplikácii</string>
     <string name="cd_selected">Vybrané</string>
 
     
@@ -698,8 +694,6 @@
     <string name="autoplay_invalid_regex">Neplatný regex vzor</string>
 
         
-    <string name="layout_title">Nastavenia rozloženia</string>
-    <string name="layout_subtitle">Upravte domáce rozloženie, viditeľnosť obsahu a správanie posterov</string>
     <string name="layout_classic">Klasické zobrazenie</string>
     <string name="layout_grid">Mriežkové zobrazenie</string>
     <string name="layout_modern">Moderné zobrazenie</string>
@@ -707,17 +701,13 @@
     <string name="layout_grid_desc">Prehliadajte všetko vo vertikálnej mriežke s hero sekciou</string>
     <string name="layout_modern_desc">Fixný hero s jedným aktívnym riadkom pre rýchlejšie prehliadanie</string>
     <string name="layout_section_home">Domáce rozloženie</string>
-    <string name="layout_section_home_desc">Vyberte štruktúru a zdroj hero obsahu.</string>
     <string name="layout_landscape_posters">Na šírku</string>
     <string name="layout_landscape_posters_sub">Prepínať medzi portrétnymi a landscape kartami v modernom zobrazení.</string>
     <string name="layout_hero_catalogs">Hero katalógy</string>
     <string name="layout_hero_catalogs_sub">Vyberte jeden alebo viac katalógov pre hero obsah.</string>
     <string name="layout_section_content">Obsah domovskej obrazovky</string>
     <string name="layout_section_content_desc">Ovládajte, čo sa zobrazuje na domovskej obrazovke a v hľadaní.</string>
-    <string name="layout_collapse_sidebar">Skryť bočný panel</string>
-    <string name="layout_collapse_sidebar_sub">Skryť bočný panel predvolene; zobraziť pri zameraní.</string>
     <string name="layout_modern_sidebar">Moderný bočný panel</string>
-    <string name="layout_modern_sidebar_sub">Povoliť plávajúcu bočnú navigáciu.</string>
     <string name="layout_modern_sidebar_blur">Rozmazanie bočného panelu</string>
     <string name="layout_fullscreen_hero_backdrop">Celostránkové pozadie hero sekcie</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Rozšíriť pozadie hero sekcie na celú obrazovku.</string>
@@ -782,8 +772,6 @@
     <string name="layout_trailer_muted">Prehrať trailer bez zvuku</string>
     <string name="layout_trailer_muted_sub_preview">Stlmiť zvuk traileru počas náhľadu.</string>
     <string name="layout_trailer_muted_sub_expanded">Stlmiť zvuk traileru v rozšírených kartách.</string>
-    <string name="layout_section_card_style">Plagáty</string>
-    <string name="layout_section_card_style_desc">Upraviť šírku a zaoblenie rohov kariet.</string>
     <string name="layout_open">Otvorené</string>
     <string name="layout_closed">Zatvorené</string>
     <string name="layout_trailer_location">Umiestnenie traileru v modernom zobrazení</string>
@@ -2230,7 +2218,6 @@
 <string name="dv7_libdovi_mode_4_title">Režim 4 — 8.4 (statický)</string>
 <string name="dv7_libdovi_mode_4_sub">Konvertovať na statický profil 8.4.</string>
 <string name="layout_section_streams">Streamy</string>
-<string name="layout_section_streams_desc">Nastavenia zobrazenia pre výsledky streamov a panely zdrojov prehrávača.</string>
 <string name="layout_cw_sort_split_upcoming">Oddelený riadok Neodvysielané</string>
 <string name="layout_cw_sort_split_upcoming_desc">Presunie neodvysielané epizódy do samostatného riadka Neodvysielané</string>
 <string name="upcoming_section_title">Neodvysielané</string>
@@ -2801,8 +2788,6 @@
     <string name="player_post_play_trailer">Trailer</string>
     <string name="auth_qr_manual_instruction">Alebo prejdite na %1$s a zadajte</string>
 
-    <string name="appearance_launcher_artwork">Obrázok spúšťača</string>
-    <string name="appearance_launcher_artwork_subtitle">Vyberte, ako sa Nuvio zobrazí na domovskej obrazovke TV</string>
     <string name="appearance_app_icon_and_banner">Ikona aplikácie a banner</string>
     <string name="appearance_app_icon_and_banner_subtitle">Zmeniť ikonu aplikácie a banner</string>
     <string name="appearance_app_icon_picker_title">Vybrať ikonu aplikácie a banner</string>
@@ -2852,8 +2837,6 @@
     <string name="advanced_rgb565_subtitle">Pre vhodné nepriehľadné obrázky použiť 16-bitovú farbu s nižšou pamäťovou náročnosťou. Zmena tejto možnosti reštartuje aplikáciu.</string>
     <string name="audio_mpv_hi10p_gnext_sw_title">Softvérová záloha Hi10P G-NEXT (iba pre MPV)</string>
     <string name="audio_mpv_hi10p_gnext_sw_subtitle">Použiť softvérové dekódovanie G-NEXT, ak podrobnosti streamu identifikujú H.264 Hi10P. Štandardne vypnuté; zapnite iba vtedy, ak sa prehrávanie Hi10P zasekáva alebo zlyháva.</string>
-    <string name="layout_hide_floating_pill">Skryť plávajúci indikátor</string>
-    <string name="layout_hide_floating_pill_sub">Skryť plávajúci navigačný indikátor na domovskej obrazovke.</string>
     <string name="cd_remove_recent_search">Odstrániť %1$s z nedávnych vyhľadávaní</string>
 
     <string name="playback_unavailable">Prehrávanie nie je k dispozícii</string>
@@ -2974,14 +2957,11 @@
     <string name="playback_mpv_decoding_label">Dekódovanie MPV</string>
     <string name="playback_network_label">Sieť</string>
     <string name="sub_languages_label">Jazyky</string>
-    <string name="sub_style_label">Štýl</string>
     <string name="autoplay_selected_count">%1$d vybraných</string>
     <string name="playback_true_black_letterbox">Skutočne čierne pruhy</string>
     <string name="playback_true_black_letterbox_sub">Ponechá pruhy okolo obrazu nevykreslené, aby zostala čierna v HDR skutočne čierna. Ponechajte vypnuté, ak sa na pruhoch zobrazuje svetlý pruh.</string>
     <string name="autoplay_preload_next_episode">Prednačítať zdroje ďalšej epizódy</string>
     <string name="autoplay_preload_next_episode_sub">Spustiť vyhľadávanie zdrojov na pozadí predtým, ako sa zobrazí tlačidlo ďalšej epizódy.</string>
-    <string name="layout_section_card_depth_desc">Svetlo okrajov a odlesk na kartách obrázkov.</string>
-    <string name="layout_section_custom_poster_desc">Použiť plagáty z externej služby.</string>
     <string name="layout_trailer_play_in_background">Prehrať na pozadí</string>
     <string name="layout_trailer_play_in_background_sub">Prehrať Trailer namiesto pozadia, zatiaľ čo stránka zostáva viditeľná.</string>
     <string name="layout_trailer_pause_on_scroll">Pozastaviť pri posúvaní</string>
@@ -3046,7 +3026,6 @@
     <string name="autosync_label_synced">Automaticky synchronizované</string>
 
     <string name="ambient_mode_title">Ambientný režim</string>
-    <string name="ambient_mode_subtitle">Zobrazuje obrázky filmov a seriálov alebo vlastné fotografie, keď je televízor neaktívny</string>
     <string name="ambient_mode_enabled_subtitle">Fill the screen with backdrops after a period with no remote input</string>
     <string name="ambient_mode_timeout">Spustiť po</string>
     <string name="ambient_mode_timeout_subtitle">Ako dlho čakať na spustenie ambientného režimu</string>

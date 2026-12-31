@@ -189,7 +189,6 @@
     <string name="quick_settings_audio_output">"Đầu ra âm thanh"</string>
     <string name="quick_settings_accessibility">"Trợ năng"</string>
     <string name="quick_settings_google_home">"Google Home"</string>
-    <string name="launcher_settings_section_clock_weather">"Cài đặt nhanh"</string>
     <string name="launcher_settings_clock_format_desc">"Trên Trang chủ, trong Cài đặt nhanh và trên trình bảo vệ màn hình. Tự động theo cài đặt Ngày &amp; Giờ của TV."</string>
     <string name="launcher_settings_clock_12">"12 giờ"</string>
     <string name="launcher_settings_clock_24">"24 giờ"</string>
@@ -369,7 +368,6 @@
     <string name="layout_hero_landing">"Băng chuyền nổi bật toàn màn hình"</string>
     <string name="layout_hero_landing_sub">"Trang chủ mở bằng băng chuyền nổi bật toàn màn hình, các hàng của bạn ló ra bên dưới. Nhấn Lên từ các hàng để quay lại."</string>
     <string name="launcher_settings_section_apps_desc">"Hàng ứng dụng trên Trang chủ và trang ứng dụng: kiểu ô, kích cỡ, nền và gói biểu tượng."</string>
-    <string name="launcher_settings_section_clock_weather_desc">"Những gì hiện ở đầu Trang chủ và theo thứ tự nào, cùng đồng hồ và thời tiết ở đó và trong Chế độ nền."</string>
     <string name="launcher_settings_section_now_playing_desc">"Trang chủ hiện gì khi đang phát nội dung."</string>
     <string name="now_playing_next">"Tiếp theo"</string>
     <plurals name="apps_hidden_note">
@@ -422,15 +420,11 @@
     <string name="performance_mode_on">Bật</string>
     <string name="performance_mode_off">Tắt</string>
     <string name="appearance_launcher_theme">Chủ đề trình khởi chạy</string>
-    <string name="appearance_launcher_theme_subtitle">Giao diện menu, nút và bảng ở mọi nơi trừ Cài đặt</string>
     <string name="appearance_settings_theme">Chủ đề Cài đặt</string>
     <string name="appearance_settings_theme_subtitle">Giao diện các màn hình cài đặt và menu của chúng</string>
     <string name="theme_classic">Classic</string>
-    <string name="theme_classic_desc">Bảng tối đặc với viền chọn có màu</string>
     <string name="theme_glass">Glass</string>
-    <string name="theme_glass_desc">Bảng mờ trong suốt với điểm sáng nhẹ</string>
     <string name="theme_material">Material</string>
-    <string name="theme_material_desc">Bề mặt đặc theo tông màu và hình khối đậm nét theo màu nhấn của bạn</string>
     <string name="cameras_title">Camera</string>
     <string name="cameras_empty">Xem camera trong nhà tại đây, toàn màn hình hoặc trong cửa sổ nhỏ trên nội dung đang xem.</string>
     <string name="cameras_hold_hint">Giữ OK trên camera để xem thêm.</string>
@@ -534,8 +528,6 @@
     <string name="ambient_mode_album_subtitle">Thư mục ảnh cần hiển thị, trên thiết bị này hoặc ổ USB.</string>
     <string name="ambient_mode_album_all">Tất cả ảnh</string>
     <string name="ambient_mode_album_missing">Không tìm thấy</string>
-    <string name="side_menu_line_above_nutube">Đường kẻ trên nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">"Đường kẻ mảnh phía trên nuTube trong menu bên."</string>
     <string name="side_menu_logo">Logo</string>
     <string name="side_menu_logo_desc">"Logo Nuvio Launcher ở đầu menu bên, theo màu đã chọn cho biểu tượng ứng dụng."</string>
     <string name="launcher_settings_interface_size">Kích thước giao diện</string>

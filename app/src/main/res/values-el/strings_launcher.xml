@@ -188,7 +188,6 @@
     <string name="quick_settings_audio_output">"Έξοδος ήχου"</string>
     <string name="quick_settings_accessibility">"Προσβασιμότητα"</string>
     <string name="quick_settings_google_home">"Google Home"</string>
-    <string name="launcher_settings_section_clock_weather">"Γρήγορες ρυθμίσεις"</string>
     <string name="launcher_settings_clock_format_desc">"Στην Αρχική, στις Γρήγορες ρυθμίσεις και στην προφύλαξη οθόνης. Το Αυτόματο ακολουθεί τη ρύθμιση ημερομηνίας και ώρας της τηλεόρασης."</string>
     <string name="launcher_settings_clock_12">"12 ωρών"</string>
     <string name="launcher_settings_clock_24">"24 ωρών"</string>
@@ -368,7 +367,6 @@
     <string name="layout_hero_landing">"Καρουζέλ πλήρους οθόνης"</string>
     <string name="layout_hero_landing_sub">"Η Αρχική ανοίγει με καρουζέλ πλήρους οθόνης και οι σειρές σας φαίνονται λίγο από κάτω. Το Πάνω από τις σειρές επιστρέφει σε αυτό."</string>
     <string name="launcher_settings_section_apps_desc">"Η σειρά εφαρμογών της Αρχικής και η σελίδα εφαρμογών: στυλ, μέγεθος, φόντο και πακέτο εικονιδίων."</string>
-    <string name="launcher_settings_section_clock_weather_desc">"Τι εμφανίζεται στην κορυφή της Αρχικής και με ποια σειρά, καθώς και το ρολόι και ο καιρός εκεί και στη λειτουργία περιβάλλοντος."</string>
     <string name="launcher_settings_section_now_playing_desc">"Τι δείχνει η Αρχική όσο παίζει κάτι."</string>
     <string name="now_playing_next">"Επόμενο"</string>
     <plurals name="apps_hidden_note">
@@ -425,15 +423,11 @@
     <string name="performance_mode_on">Ενεργή</string>
     <string name="performance_mode_off">Ανενεργή</string>
     <string name="appearance_launcher_theme">Θέμα launcher</string>
-    <string name="appearance_launcher_theme_subtitle">Η εμφάνιση μενού, κουμπιών και πλαισίων παντού εκτός των Ρυθμίσεων</string>
     <string name="appearance_settings_theme">Θέμα ρυθμίσεων</string>
     <string name="appearance_settings_theme_subtitle">Η εμφάνιση των οθονών ρυθμίσεων και των μενού τους</string>
     <string name="theme_classic">Classic</string>
-    <string name="theme_classic_desc">Συμπαγή σκούρα πλαίσια με έγχρωμο περίγραμμα εστίασης</string>
     <string name="theme_glass">Glass</string>
-    <string name="theme_glass_desc">Παγωμένα, ημιδιαφανή πλαίσια με απαλές ανταύγειες</string>
     <string name="theme_material">Material</string>
-    <string name="theme_material_desc">Συμπαγείς τονικές επιφάνειες και έντονα σχήματα στο χρώμα έμφασής σας</string>
     <string name="cameras_title">Κάμερες</string>
     <string name="cameras_empty">Δείτε εδώ τις κάμερες του σπιτιού, σε πλήρη οθόνη ή σε μικρό παράθυρο πάνω από ό,τι βλέπετε.</string>
     <string name="cameras_hold_hint">Κρατήστε το OK σε μια κάμερα για περισσότερα.</string>
@@ -537,8 +531,6 @@
     <string name="ambient_mode_album_subtitle">Ποιος φάκελος φωτογραφιών θα εμφανίζεται, σε αυτή τη συσκευή ή σε μονάδα USB.</string>
     <string name="ambient_mode_album_all">Όλες οι φωτογραφίες</string>
     <string name="ambient_mode_album_missing">Δεν βρέθηκε</string>
-    <string name="side_menu_line_above_nutube">Γραμμή πάνω από το nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">"Η λεπτή γραμμή πάνω από το nuTube στο πλευρικό μενού."</string>
     <string name="side_menu_logo">Λογότυπο</string>
     <string name="side_menu_logo_desc">"Το λογότυπο του Nuvio Launcher στην κορυφή του πλευρικού μενού, στο χρώμα που επιλέχθηκε για το εικονίδιο της εφαρμογής."</string>
     <string name="launcher_settings_interface_size">Μέγεθος περιβάλλοντος</string>

@@ -214,8 +214,6 @@
     <string name="iptv_settings_show_hidden_categories_2">"Afișezi categoriile ascunse?"</string>
     <string name="iptv_settings_every_on_demand_category_you_hid_comes_back">"Fiecare categorie On Demand ascunsă de tine revine."</string>
     <string name="iptv_settings_show">"Afișează"</string>
-    <string name="iptv_settings_guide_layout">"Aranjamentul ghidului"</string>
-    <string name="iptv_settings_what_the_guide_shows_and_how_much_fits">"Ce afișează ghidul și cât încape"</string>
     <string name="iptv_settings_top_of_the_guide">"Partea de sus a ghidului"</string>
     <string name="iptv_settings_show_info_panel">"Afișează panoul de informații"</string>
     <string name="iptv_settings_the_panel_with_the_highlighted_show_s_poster">"Panoul cu posterul, titlul, ora și descrierea emisiunii evidențiate"</string>
@@ -278,7 +276,6 @@
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"4K, FHD, HD sau SD lângă canalele vizionate de tine"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Rata de cadre pe bara de informații"</string>
     <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Arată cât de fluent este canalul (25, 30, 50 sau 60 FPS) lângă dimensiunea imaginii, în timp ce vizionezi pe tot ecranul. Util pentru sport în direct."</string>
-    <string name="iptv_settings_look">"Aspect"</string>
     <string name="iptv_settings_guide_sports_background">"Fundal ghid și Sport"</string>
     <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"Fundalul din spatele Ghidului TV și al secțiunii Sport. Urmează tema ta de culori sau alege una dintre culorile pictogramei aplicației."</string>
     <string name="iptv_settings_highlight_style">"Stil de evidențiere"</string>
@@ -321,8 +318,6 @@
     <string name="iptv_settings_shortcuts_under_the_play_bar_press_ok_while">"Scurtături sub bara de redare: apasă OK în timpul vizionării, apoi Jos. Alege-i listele: Vizionate recent (canalele pentru adulți nu sunt niciodată listate), Favorite și oricare dintre grupurile tale. Tot pe bara de redare: rotiță › Aranjamentul barei de redare."</string>
     <string name="iptv_settings_1_list">"1 listă"</string>
     <string name="iptv_settings_1_s_lists">"%1$s liste"</string>
-    <string name="iptv_settings_play_bar_background">"Fundalul barei de redare"</string>
-    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"Cât de întunecată este bara de redare. Standard sau Întunecat face textul mai ușor de citit peste imagini luminoase, încărcate."</string>
     <string name="iptv_settings_info_bar_stays_for">"Bara de informații rămâne"</string>
     <string name="iptv_settings_how_long_the_show_info_stays_on_screen">"Cât timp rămân informațiile emisiunii pe ecran după schimbarea canalului sau apăsarea OK"</string>
     <string name="iptv_settings_1_s_seconds">"%1$s secunde"</string>
@@ -382,7 +377,6 @@
     <string name="iptv_settings_posters_and_show_info_cleared">"Posterele și informațiile despre emisiuni au fost șterse"</string>
     <string name="iptv_settings_home_screen_nuvio">"Ecranul Acasă și Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Rândul Live TV din pagina Acasă a Nuvio și meniul"</string>
-    <string name="iptv_settings_rows_on_your_tv_s_home_screen">"Rânduri pe ecranul Acasă al televizorului tău"</string>
     <string name="iptv_settings_card_shape">"Forma cardului"</string>
     <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Potrivește rândul launcherului tău: Lat pentru Google TV și majoritatea launcherelor, Înalt pentru rânduri de postere, Pătrat pentru rânduri pătrate. Fiecare card arată canalul, ce este în curs și până când."</string>
     <string name="iptv_settings_tall">"Înalt"</string>
@@ -769,8 +763,6 @@
     <string name="iptv_side_menu_pages">"Pagini"</string>
     <string name="iptv_side_menu_how_the_menu_looks">"Cum arată meniul"</string>
     <string name="iptv_side_menu_line_above_live_tv">"Linie deasupra Live TV"</string>
-    <string name="iptv_side_menu_shrink_the_menu_to_fit">"Micșorează meniul pentru a încăpea"</string>
-    <string name="iptv_side_menu_when_there_are_more_pages_than_fit_on">"Când sunt mai multe pagini decât încap pe ecran, meniul se micșorează puțin."</string>
     <string name="iptv_side_menu_put_back_the_usual_order">"Resetează ordinea"</string>
     <string name="iptv_side_menu_discover">Descoperă</string>
     <string name="iptv_side_menu_on_home">"Pe Acasă"</string>
@@ -920,8 +912,6 @@
     <string name="iptv_settings_open_the_app_on_subtitle">"Aplicația se deschide direct pe această pagină; Înapoi deschide meniul ca de obicei. Intră în vigoare la următoarea pornire a aplicației."</string>
     <string name="iptv_settings_pages">"Pagini"</string>
     <string name="iptv_settings_pages_subtitle">"OK activează sau dezactivează o pagină. Săgețile o mută în sus sau în jos în meniu. Setările rămân mereu jos."</string>
-    <string name="iptv_settings_line_above_live_tv">"Linie deasupra Live TV"</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"Linia subțire dintre paginile Nuvio și paginile Live TV."</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">"Micșorează meniul pentru a încăpea"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">"Când sunt mai multe pagini decât încap pe ecran, meniul se micșorează puțin ca totul să se vadă fără derulare. Dezactivat: meniul derulează."</string>
     <string name="iptv_settings_put_back_the_usual_order">"Pune înapoi ordinea obișnuită"</string>

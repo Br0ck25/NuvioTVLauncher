@@ -21,7 +21,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import dagger.hilt.android.EntryPointAccessors
 import kotlinx.coroutines.launch
 
-/** Settings › Layout › Poster Card: a page picked here can have its own card width and corners instead of Home's. */
+/** Settings › Themes & Look › Posters & Cards: a page picked here can have its own card width and corners instead of Home's. */
 @Composable
 internal fun PageCardSettings(widths: List<PresetOption>, radii: List<PresetOption>) {
     val context = LocalContext.current

@@ -106,7 +106,7 @@
     <string name="error_state_possible_fix">Mulig løsning: %1$s</string>
     <string name="error_state_fix_retry_soon">prøv igen om et øjeblik.</string>
     <string name="error_state_issue_no_metadata_any_addon">Dette id kunne ikke indlæse detaljer, fordi ingen af de installerede addons returnerede metadata.</string>
-    <string name="error_state_fix_no_metadata_any_addon">prøv en anden addon, deaktivér \"Foretræk ekstern meta-addon\" i layoutindstillinger, eller bekræft at en installeret addon understøtter dette id.</string>
+    <string name="error_state_fix_no_metadata_any_addon">prøv en anden addon, deaktivér \"Foretræk ekstern meta-addon\" i Hjemmeindholdindstillinger, eller bekræft at en installeret addon understøtter dette id.</string>
     <string name="error_state_prefix_no_supported_metadata">"Ingen installeret addon understøtter metadata for "</string>
     <string name="error_state_prefix_no_addon_for_id">Ingen installeret addon kunne levere metadata for id=</string>
     <string name="error_state_fix_no_supported_metadata">installer eller opdater en addon der understøtter denne indholdstype, og prøv derefter igen.</string>
@@ -306,8 +306,8 @@
     <string name="appearance_font_subtitle">Vælg din foretrukne skrifttype</string>
     <string name="appearance_font_dialog_title">Vælg skrifttype</string>
 
-    <string name="appearance_title">Udseende</string>
-    <string name="appearance_subtitle">Vælg farvetema, skrifttype og sprog</string>
+    <string name="appearance_title">Temaer og udseende</string>
+    <string name="appearance_subtitle">Dit tema, og hvordan hver del af appen ser ud</string>
     <string name="appearance_color_theme">Farvetema</string>
     <string name="appearance_color_theme_subtitle">Vælg accentfarven der bruges i hele appen</string>
     <string name="theme_color_crimson">Crimson</string>
@@ -317,12 +317,8 @@
     <string name="theme_color_amber">Amber</string>
     <string name="theme_color_rose">Rose</string>
     <string name="theme_color_white">Hvid</string>
-    <string name="appearance_amoled_mode">AMOLED-tilstand</string>
     <string name="appearance_amoled_mode_subtitle">Brug rent sort til app-baggrunde</string>
-    <string name="appearance_amoled_surfaces_mode">Rent sorte overflader</string>
     <string name="appearance_amoled_surfaces_mode_subtitle">Gør også kort, paneler og containere rent sorte</string>
-    <string name="appearance_font_and_language">Skrifttype og sprog</string>
-    <string name="appearance_font_and_language_subtitle">Vælg skrifttype og lokalitet der bruges i hele appen</string>
     <string name="cd_selected">Valgt</string>
 
     <string name="about_title">Om</string>
@@ -713,8 +709,6 @@
     <string name="autoplay_regex_presets">Forudindstillinger</string>
     <string name="autoplay_invalid_regex">Ugyldigt regex-mønster</string>
 
-    <string name="layout_title">Layoutindstillinger</string>
-    <string name="layout_subtitle">Tilpas hjemmelayout, indholdssynlighed og posteradfærd</string>
     <string name="layout_classic">Klassisk visning</string>
     <string name="layout_grid">Gittervisning</string>
     <string name="layout_modern">Moderne visning</string>
@@ -722,17 +716,13 @@
     <string name="layout_grid_desc">Gennemse alt i et lodret gitter med en hero-sektion</string>
     <string name="layout_modern_desc">Fast hero med én aktiv række for hurtigere gennemsyn</string>
     <string name="layout_section_home">Hjemmelayout</string>
-    <string name="layout_section_home_desc">Vælg struktur og hero-kilde.</string>
     <string name="layout_landscape_posters">Landskabspostere</string>
     <string name="layout_landscape_posters_sub">Skift mellem stående og liggende kort i Moderne visning.</string>
     <string name="layout_hero_catalogs">Hero-kataloger</string>
     <string name="layout_hero_catalogs_sub">Vælg ét eller flere kataloger til hero-indhold.</string>
     <string name="layout_section_content">Hjemmeindhold</string>
     <string name="layout_section_content_desc">Styr hvad der vises på hjem og søgning.</string>
-    <string name="layout_collapse_sidebar">Fold sidebjælken sammen</string>
-    <string name="layout_collapse_sidebar_sub">Skjul sidebjælken som standard; vis den, når den er i fokus.</string>
     <string name="layout_modern_sidebar">Moderne sidebjælke</string>
-    <string name="layout_modern_sidebar_sub">Aktivér flydende sidebjælkenavigation.</string>
     <string name="layout_modern_sidebar_blur">Sløring af moderne sidebjælke</string>
     <string name="layout_fullscreen_hero_backdrop">Fuldskærms hero-baggrund</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Udvid hero-baggrunden til at fylde hele skærmen.</string>
@@ -761,7 +751,6 @@
     <string name="layout_section_detail">Detaljeside</string>
     <string name="layout_section_detail_desc">Indstillinger for detalje- og episodeskærme.</string>
     <string name="layout_section_streams">Streams</string>
-    <string name="layout_section_streams_desc">Visningsindstillinger for streamresultater og afspillerens kildepaneler.</string>
     <string name="layout_section_continue_watching">Fortsæt med at se</string>
     <string name="layout_section_continue_watching_desc">Indstillinger for sektionen Fortsæt med at se.</string>
     <string name="layout_use_episode_thumbnails_cw">Brug episodeminiaturer i fortsæt med at se</string>
@@ -799,8 +788,6 @@
     <string name="layout_trailer_muted">Afspil trailer uden lyd</string>
     <string name="layout_trailer_muted_sub_preview">Slå trailer-lyd fra under automatisk afspilningsforhåndsvisning.</string>
     <string name="layout_trailer_muted_sub_expanded">Slå trailer-lyd fra i udvidede kort.</string>
-    <string name="layout_section_card_style">Posterkort</string>
-    <string name="layout_section_card_style_desc">Justér kortbredde og hjørneradius.</string>
     <string name="layout_open">Åben</string>
     <string name="layout_closed">Lukket</string>
     <string name="layout_trailer_location">Moderne trailer-afspilningsplacering</string>
@@ -2454,10 +2441,7 @@
     <string name="appearance_startup_splash_subtitle">"Vis logo og indlæsningsindikator, når en profil er valgt"</string>
     <string name="appearance_settings_style">"Indstillingsstil"</string>
     <string name="appearance_settings_style_subtitle">"Vælg, hvordan indstillingsskærmene vises"</string>
-    <string name="appearance_launcher_artwork">"Launcher-grafik"</string>
-    <string name="appearance_launcher_artwork_subtitle">"Vælg, hvordan Nuvio vises på tv\'ets startskærm"</string>
     <string name="ambient_mode_title">"Stemningstilstand"</string>
-    <string name="ambient_mode_subtitle">Vis billeder fra film og serier eller dine egne fotos, når tv\'et er inaktivt</string>
     <string name="ambient_mode_enabled_subtitle">"Fyld skærmen med baggrundsbilleder efter en periode uden input fra fjernbetjeningen"</string>
     <string name="ambient_mode_timeout">"Start efter"</string>
     <string name="ambient_mode_timeout_subtitle">"Ventetid, før Stemningstilstand starter"</string>
@@ -2658,7 +2642,6 @@
     <string name="playback_mpv_decoding_label">"MPV-afkodning"</string>
     <string name="playback_network_label">"Netværk"</string>
     <string name="sub_languages_label">"Sprog"</string>
-    <string name="sub_style_label">"Stil"</string>
     <string name="autoplay_selected_count">"%1$d valgt"</string>
     <string name="auto_skip_movie_credits">"Rulletekster"</string>
     <string name="auto_skip_movie_credits_sub">"Spring filmens rulletekster over automatisk, men behold scener efter rulleteksterne."</string>
@@ -2749,12 +2732,8 @@
     <string name="autoplay_post_play_movie_threshold_sub">"Vælg, hvornår filmanbefalinger vises. Afsnit følger indstillingen Grænse for næste afsnit."</string>
     <string name="autoplay_next_episode_fallback">"Reserve, når binge-gruppen fejler"</string>
     <string name="autoplay_next_episode_fallback_sub">"Vælg automatisk den første tilgængelige stream, hvis binge-gruppen ikke findes. Når den er slået fra, vises streamvælgeren i stedet."</string>
-    <string name="layout_section_card_depth_desc">"Kantlys og glans på billedkort."</string>
-    <string name="layout_section_custom_poster_desc">"Brug grafik fra en ekstern plakattjeneste."</string>
     <string name="layout_hide_calendar">"Skjul kalenderen"</string>
     <string name="layout_hide_calendar_sub">"Fjern Kalender fra sidepanelet."</string>
-    <string name="layout_hide_floating_pill">"Skjul den svævende pille"</string>
-    <string name="layout_hide_floating_pill_sub">"Skjul den svævende navigationsindikator på startskærmen."</string>
     <string name="layout_modern_poster_labels_sub">"Vis titel og år under plakaterne i rækkerne på Hjem."</string>
     <string name="layout_overall_ratings">"Samlede vurderinger"</string>
     <string name="layout_overall_ratings_sub_on">"Standard- og TMDB-vurderinger vises."</string>

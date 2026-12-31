@@ -107,7 +107,7 @@
     <string name="error_state_possible_fix">Moguće rješenje: %1$s</string>
     <string name="error_state_fix_retry_soon">pokušaj ponovno za trenutak.</string>
     <string name="error_state_issue_no_metadata_any_addon">Za ovaj ID nije moguće učitati detalje jer nijedan instalirani dodatak nije vratio metapodatke.</string>
-    <string name="error_state_fix_no_metadata_any_addon">pokušaj s drugim dodatkom, isključi \"Preferiraj metapodatke vanjskog dodatka\" u postavkama izgleda ili provjeri podržava li instalirani dodatak ovaj ID.</string>
+    <string name="error_state_fix_no_metadata_any_addon">pokušaj s drugim dodatkom, isključi \"Preferiraj metapodatke vanjskog dodatka\" u postavkama Sadržaj početnog zaslonaa ili provjeri podržava li instalirani dodatak ovaj ID.</string>
     <string name="error_state_prefix_no_supported_metadata">"Nijedan instalirani dodatak ne podržava metapodatke za "</string>
     <string name="error_state_prefix_no_addon_for_id">Nijedan instalirani dodatak nije mogao dati metapodatke za id=</string>
     <string name="error_state_fix_no_supported_metadata">instaliraj ili ažuriraj dodatak koji podržava ovu vrstu sadržaja, zatim pokušaj ponovno.</string>
@@ -333,8 +333,8 @@
     <string name="appearance_font_subtitle">Odaberi željeni font</string>
     <string name="appearance_font_dialog_title">Odaberi font</string>
 
-    <string name="appearance_title">Izgled</string>
-    <string name="appearance_subtitle">Odaberi temu boja, font i jezik</string>
+    <string name="appearance_title">Teme i izgled</string>
+    <string name="appearance_subtitle">Vaša tema i izgled svakog dijela aplikacije</string>
     <string name="appearance_color_theme">Tema boja</string>
     <string name="appearance_color_theme_subtitle">Odaberi naglasnu boju koja se koristi u aplikaciji</string>
     <string name="theme_color_gold">Zlatna</string>
@@ -370,18 +370,13 @@
     <string name="custom_theme_remote_hint">← → Podesi   ·   ↑ ↓ Pomakni   ·   Drži za brže podešavanje</string>
     <string name="custom_theme_preview">PREGLED</string>
     <string name="custom_theme_preview_ring">Fokusirana stavka</string>
-    <string name="appearance_amoled_mode">AMOLED način</string>
     <string name="appearance_amoled_mode_subtitle">Koristi čisto crnu za pozadine aplikacije</string>
-    <string name="appearance_amoled_surfaces_mode">Čisto crne površine</string>
     <string name="appearance_amoled_surfaces_mode_subtitle">Također oboji kartice, ploče i spremnike u čisto crnu</string>
     <string name="appearance_startup_splash">Početni zaslon pri pokretanju</string>
     <string name="appearance_startup_splash_subtitle">Prikaži logo i indikator učitavanja nakon odabira profila</string>
     <string name="appearance_settings_style">Stil postavki</string>
     <string name="appearance_settings_style_subtitle">Odaberi kako se prikazuju zasloni postavki</string>
-    <string name="appearance_launcher_artwork">Grafika pokretača</string>
-    <string name="appearance_launcher_artwork_subtitle">Odaberi kako se Nuvio prikazuje na početnom zaslonu TV-a</string>
     <string name="ambient_mode_title">Ambijentalni način</string>
-    <string name="ambient_mode_subtitle">Prikazuje slike filmova i serija ili vlastite fotografije dok je TV neaktivan</string>
     <string name="ambient_mode_enabled_subtitle">Ispuni zaslon pozadinskim slikama nakon razdoblja bez korištenja daljinskog upravljača</string>
     <string name="ambient_mode_timeout">Pokreni nakon</string>
     <string name="ambient_mode_timeout_subtitle">Koliko dugo čekati prije pokretanja ambijentalnog načina</string>
@@ -426,8 +421,6 @@
     <string name="settings_style_zen_desc">Jednostavan, ravan raspored</string>
     <string name="settings_style_horizon">Gornja traka</string>
     <string name="settings_style_horizon_desc">Kartice za navigaciju na vrhu</string>
-    <string name="appearance_font_and_language">Font i jezik</string>
-    <string name="appearance_font_and_language_subtitle">Odaberi pismo i jezik koji se koriste u aplikaciji</string>
     <string name="cd_selected">Odabrano</string>
 
     <string name="about_title">O aplikaciji</string>
@@ -754,7 +747,6 @@
     <string name="playback_mpv_decoding_label">MPV dekodiranje</string>
     <string name="playback_network_label">Mreža</string>
     <string name="sub_languages_label">Jezici</string>
-    <string name="sub_style_label">Stil</string>
     <string name="autoplay_selected_count">Odabrano: %1$d</string>
     <string name="playback_loading_overlay">Sloj učitavanja</string>
     <string name="playback_loading_overlay_sub">Prikaži zaslon učitavanja dok se ne pojavi prva sličica videa.</string>
@@ -1035,8 +1027,6 @@
     <string name="autoplay_regex_presets">Predlošci</string>
     <string name="autoplay_invalid_regex">Neispravan regex uzorak</string>
 
-    <string name="layout_title">Postavke izgleda</string>
-    <string name="layout_subtitle">Podesi izgled početnog zaslona, vidljivost sadržaja i ponašanje postera</string>
     <string name="layout_classic">Klasični prikaz</string>
     <string name="layout_grid">Mrežni prikaz</string>
     <string name="layout_modern">Moderni prikaz</string>
@@ -1044,21 +1034,13 @@
     <string name="layout_grid_desc">Pregledaj sve u okomitoj mreži s istaknutim odjeljkom</string>
     <string name="layout_modern_desc">Fiksni istaknuti odjeljak s jednim aktivnim redom za brže pregledavanje</string>
     <string name="layout_section_home">Izgled početnog zaslona</string>
-    <string name="layout_section_home_desc">Odaberi strukturu i izvor istaknutog sadržaja.</string>
     <string name="layout_landscape_posters">Vodoravni posteri</string>
     <string name="layout_landscape_posters_sub">Prebaci između okomitih i vodoravnih kartica za Moderni prikaz.</string>
     <string name="layout_hero_catalogs">Katalozi za istaknuto</string>
     <string name="layout_hero_catalogs_sub">Odaberi jedan ili više kataloga za istaknuti sadržaj.</string>
     <string name="layout_section_content">Sadržaj početnog zaslona</string>
     <string name="layout_section_content_desc">Odredi što se prikazuje na početnom zaslonu i u pretraživanju.</string>
-    <string name="layout_section_card_depth_desc">Svjetlost ruba i sjaj na karticama sa slikama.</string>
-    <string name="layout_section_custom_poster_desc">Koristi grafike iz vanjske usluge za postere.</string>
-    <string name="layout_collapse_sidebar">Sažmi bočnu traku</string>
-    <string name="layout_collapse_sidebar_sub">Prema zadanim postavkama sakrij bočnu traku; prikaži je kad je u fokusu.</string>
-    <string name="layout_hide_floating_pill">Sakrij plutajuću oznaku</string>
-    <string name="layout_hide_floating_pill_sub">Sakrij plutajući indikator navigacije na početnom zaslonu.</string>
     <string name="layout_modern_sidebar">Moderna bočna traka</string>
-    <string name="layout_modern_sidebar_sub">Omogući plutajuću bočnu navigaciju.</string>
     <string name="layout_modern_sidebar_blur">Zamućenje moderne bočne trake</string>
     <string name="layout_fullscreen_hero_backdrop">Istaknuta pozadina preko cijelog zaslona</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Proširi pozadinu istaknutog odjeljka na cijeli zaslon.</string>
@@ -1096,7 +1078,6 @@
     <string name="layout_ratings_hide">Sakrij</string>
     <string name="layout_ratings_hide_unwatched">Sakrij nepogledane</string>
     <string name="layout_section_streams">Streamovi</string>
-    <string name="layout_section_streams_desc">Postavke prikaza za rezultate streamova i ploče izvora u playeru.</string>
     <string name="layout_section_continue_watching">Nastavi gledati</string>
     <string name="layout_section_continue_watching_desc">Postavke za odjeljak Nastavi gledati.</string>
     <string name="layout_cw_enabled">Prikaži Nastavi gledati</string>
@@ -1177,8 +1158,6 @@
     <string name="layout_trailer_muted_sub_expanded">Isključi zvuk trailera u proširenim karticama.</string>
     <string name="layout_trailer_continue_in_details">Nastavi trailer u detaljima</string>
     <string name="layout_trailer_continue_in_details_sub">Nastavi reproducirati trailer kada otvoriš stranicu detalja.</string>
-    <string name="layout_section_card_style">Kartica postera</string>
-    <string name="layout_section_card_style_desc">Podesi širinu kartice i zaobljenost kutova.</string>
     <string name="settings_card_depth_title">Efekt dubine kartica</string>
     <string name="settings_card_depth_description">Dodaje osvijetljeni gornji rub i blagi sjaj karticama sa slikama za suptilan dojam dubine.</string>
     <string name="settings_card_depth_enabled">Omogući efekt dubine</string>

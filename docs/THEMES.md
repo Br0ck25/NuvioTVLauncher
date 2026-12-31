@@ -2,11 +2,18 @@
 
 A theme decides how menus, buttons, panels and highlights are drawn. It never moves, renames or removes anything.
 There are three: **Classic** (the look the app always had), **Glass** (dark, neutral see-through panels with a soft
-rim, after Apple TV's side menu) and **Material** (nearly black, with pastels that follow the highlighted picture, bolder headings, after a Pixel). Settings › Appearance & Themes picks one for the launcher and one for Settings, apart from each
-other. Both are kept per profile (`launcher_skin`, `settings_skin` in `ThemeDataStore`).
+rim, after Apple TV's side menu) and **Material** (nearly black, with pastels that follow the highlighted picture, bolder headings, after a Pixel). Settings › Themes & Look picks one for the launcher, and its Settings piece one for Settings (Same as Theme unless picked). Both are kept per profile (`launcher_skin`, `settings_skin` in `ThemeDataStore`).
 
 In the code a theme is a **skin** (`AppSkin`, `NuvioSkin`), because `AppTheme` is already the accent colour. The two
 are independent: any accent colour works with any theme. So is Settings Style, which only changes the layout.
+
+## Themes & Look
+
+Every setting for how the app looks is on Settings › Themes & Look: the theme, the accent colour and Black Background on top,
+then a tile for each piece of the app (`LookPiece`), which opens a page of its own with a live preview (`LookPieceScreen.kt`,
+drawn in `LookPreview.kt` and `ThemeHome.kt`). A new setting about looks goes on its piece's page, not on the page of the
+feature; what a page holds and in what order stays on the feature's page. Add its stored name to `FORGOTTEN` in
+`LookViewModel.kt`, so Reset covers it, and its line to `SettingsSearchCatalogue.kt` (`look(...)`).
 
 ## Where things are
 

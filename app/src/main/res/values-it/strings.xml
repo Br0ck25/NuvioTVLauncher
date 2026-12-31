@@ -103,7 +103,7 @@
     <string name="error_state_possible_fix">Possibile soluzione: %1$s</string>
     <string name="error_state_fix_retry_soon">riprova tra un attimo.</string>
     <string name="error_state_issue_no_metadata_any_addon">Impossibile caricare i dettagli per questo ID: nessun addon installato ha restituito metadati.</string>
-    <string name="error_state_fix_no_metadata_any_addon">prova un altro addon, disattiva \"Preferisci meta da addon esterni\" nelle impostazioni Layout o verifica che un addon installato supporti questo ID.</string>
+    <string name="error_state_fix_no_metadata_any_addon">prova un altro addon, disattiva \"Preferisci meta da addon esterni\" nelle impostazioni Contenuto Home o verifica che un addon installato supporti questo ID.</string>
     <string name="error_state_prefix_no_supported_metadata">"Nessun addon installato supporta i metadati per "</string>
     <string name="error_state_prefix_no_addon_for_id">Nessun addon installato può fornire metadati per id=</string>
     <string name="error_state_fix_no_supported_metadata">installa o aggiorna un addon che supporti questo tipo di contenuto, poi riprova.</string>
@@ -309,8 +309,8 @@
     <string name="appearance_font">Font App</string>
     <string name="appearance_font_subtitle">Scegli il tuo font preferito</string>
     <string name="appearance_font_dialog_title">Scegli Font</string>
-    <string name="appearance_title">Aspetto</string>
-    <string name="appearance_subtitle">Scegli tema colori, font e lingua</string>
+    <string name="appearance_title">Temi e aspetto</string>
+    <string name="appearance_subtitle">Il tuo tema e l’aspetto di ogni parte dell’app</string>
     <string name="appearance_color_theme">Tema Colore</string>
     <string name="appearance_color_theme_subtitle">Scegli il colore d\'accento usato nell\'app</string>
     <string name="theme_color_gold">Oro</string>
@@ -325,14 +325,10 @@
     <string name="theme_color_amber">Ambra</string>
     <string name="theme_color_rose">Rosa</string>
     <string name="theme_color_white">Bianco</string>
-    <string name="appearance_amoled_mode">Modalità AMOLED</string>
     <string name="appearance_amoled_mode_subtitle">Usa il nero assoluto per gli sfondi dell\'app</string>
-    <string name="appearance_amoled_surfaces_mode">Superfici nero assoluto</string>
     <string name="appearance_amoled_surfaces_mode_subtitle">Rendi nero assoluto anche schede, pannelli e contenitori</string>
     <string name="appearance_settings_style">Stile impostazioni</string>
     <string name="appearance_settings_style_subtitle">Scegli come vengono mostrate le schermate delle impostazioni</string>
-    <string name="appearance_launcher_artwork">Grafica launcher</string>
-    <string name="appearance_launcher_artwork_subtitle">Scegli come appare Nuvio nella home della tua TV</string>
     <string name="appearance_app_icon_and_banner">Icona e banner dell\'app</string>
     <string name="appearance_app_icon_and_banner_subtitle">Cambia icona e banner dell\'app</string>
     <string name="appearance_app_icon_picker_title">Scegli icona e banner dell\'app</string>
@@ -352,8 +348,6 @@
     <string name="settings_style_zen_desc">Layout semplice e piatto</string>
     <string name="settings_style_horizon">Barra superiore</string>
     <string name="settings_style_horizon_desc">Schede di navigazione in alto</string>
-    <string name="appearance_font_and_language">Carattere e Lingua</string>
-    <string name="appearance_font_and_language_subtitle">Scegli il font e la lingua locale usati nell\'app</string>
     <string name="cd_selected">Selezionato</string>
     <string name="about_title">Informazioni</string>
     <string name="about_subtitle">Informazioni sull\'app, aggiornamenti e link legali</string>
@@ -834,8 +828,6 @@
     <string name="autoplay_regex_matches">Verifica corrispondenze con nome/titolo/descrizione/addon/url dello stream. Esempio: 4K|2160p|Remux</string>
     <string name="autoplay_regex_presets">Preset</string>
     <string name="autoplay_invalid_regex">Pattern regex non valido</string>
-    <string name="layout_title">Impostazioni Layout</string>
-    <string name="layout_subtitle">Regola il layout della home, la visibilità dei contenuti e il comportamento delle locandine</string>
     <string name="layout_classic">Vista Classica</string>
     <string name="layout_grid">Vista Griglia</string>
     <string name="layout_modern">Vista Moderna</string>
@@ -843,19 +835,15 @@
     <string name="layout_grid_desc">Sfoglia tutto in una griglia verticale con una sezione hero</string>
     <string name="layout_modern_desc">Hero fisso con una singola riga attiva per una navigazione più rapida</string>
     <string name="layout_section_home">Layout Home</string>
-    <string name="layout_section_home_desc">Scegli la struttura e la sorgente hero.</string>
     <string name="layout_landscape_posters">Locandine Orizzontali</string>
     <string name="layout_landscape_posters_sub">Passa tra schede verticali e orizzontali per la vista Moderna.</string>
     <string name="layout_hero_catalogs">Cataloghi Hero</string>
     <string name="layout_hero_catalogs_sub">Seleziona uno o più cataloghi per i contenuti hero.</string>
     <string name="layout_section_content">Contenuto Home</string>
     <string name="layout_section_content_desc">Controlla cosa appare nella home e nella ricerca.</string>
-    <string name="layout_collapse_sidebar">Riduci barra laterale</string>
-    <string name="layout_collapse_sidebar_sub">Nascondi la barra laterale per impostazione predefinita; mostrala quando è a fuoco.</string>
     <string name="layout_hide_calendar">Nascondi Calendario</string>
     <string name="layout_hide_calendar_sub">Rimuovi il Calendario dalla barra laterale.</string>
     <string name="layout_modern_sidebar">Barra laterale Moderna</string>
-    <string name="layout_modern_sidebar_sub">Abilita la navigazione con barra laterale fluttuante.</string>
     <string name="layout_modern_sidebar_blur">Sfocatura barra laterale Moderna</string>
     <string name="layout_fullscreen_hero_backdrop">Sfondo Hero a schermo intero</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Espandi lo sfondo hero per riempire tutto lo schermo.</string>
@@ -892,7 +880,6 @@
     <string name="layout_ratings_hide">Nascondi</string>
     <string name="layout_ratings_hide_unwatched">Nascondi non guardati</string>
     <string name="layout_section_streams">Flussi</string>
-    <string name="layout_section_streams_desc">Impostazioni di visualizzazione per i risultati dei flussi e i pannelli sorgente del player.</string>
     <string name="layout_section_continue_watching">Continua a guardare</string>
     <string name="layout_section_continue_watching_desc">Impostazioni per la sezione \"Continua a guardare\".</string>
     <string name="layout_cw_enabled">Mostra Continua a guardare</string>
@@ -954,8 +941,6 @@
     <string name="layout_trailer_muted">Riproduci trailer senza audio</string>
     <string name="layout_trailer_muted_sub_preview">Disattiva l\'audio del trailer durante l\'anteprima automatica.</string>
     <string name="layout_trailer_muted_sub_expanded">Disattiva l\'audio del trailer nelle schede espanse.</string>
-    <string name="layout_section_card_style">Scheda locandina</string>
-    <string name="layout_section_card_style_desc">Regola la larghezza della scheda e il raggio degli angoli.</string>
     <string name="settings_card_depth_title">Effetto profondità schede</string>
     <string name="settings_card_depth_description">Aggiunge un bordo superiore illuminato e una lucentezza morbida alle schede immagine per un sottile senso di profondità.</string>
     <string name="settings_card_depth_enabled">Attiva effetto profondità</string>
@@ -2751,7 +2736,6 @@
     <string name="appearance_startup_splash">Schermata di avvio</string>
     <string name="appearance_startup_splash_subtitle">Mostra il logo e l\'indicatore di caricamento dopo la selezione di un profilo.</string>
     <string name="ambient_mode_title">Modalità ambientale</string>
-    <string name="ambient_mode_subtitle">Mostra immagini di film e serie TV o le tue foto quando la TV è inattiva</string>
     <string name="ambient_mode_enabled_subtitle">Riempi lo schermo con gli sfondi dopo un periodo di inattività del telecomando.</string>
     <string name="ambient_mode_timeout">Avvia dopo</string>
     <string name="ambient_mode_timeout_subtitle">Attendi questo intervallo prima di avviare la modalità ambientale.</string>
@@ -2801,7 +2785,6 @@
     <string name="playback_mpv_decoding_label">Decodifica MPV</string>
     <string name="playback_network_label">Rete</string>
     <string name="sub_languages_label">Lingue</string>
-    <string name="sub_style_label">Stile</string>
     <string name="autoplay_selected_count">%1$d selezionati</string>
     <string name="auto_skip_movie_credits">Titoli di coda</string>
     <string name="auto_skip_movie_credits_sub">Salta automaticamente i titoli di coda dei film, mantenendo le scene post-crediti.</string>
@@ -2813,10 +2796,6 @@
     <string name="audio_mpv_hi10p_gnext_sw_subtitle">Usa la decodifica software G-NEXT quando i dettagli del flusso indicano H.264 Hi10P. È disattivata per impostazione predefinita; attivala solo se la riproduzione Hi10P si blocca o non riesce.</string>
     <string name="autoplay_preload_next_episode">Precarica le sorgenti del prossimo episodio</string>
     <string name="autoplay_preload_next_episode_sub">Avvia la ricerca delle sorgenti in background prima che compaia il pulsante per l\'episodio successivo.</string>
-    <string name="layout_section_card_depth_desc">Effetti di luce sul bordo e brillantezza delle schede.</string>
-    <string name="layout_section_custom_poster_desc">Usa le immagini di un servizio esterno di locandine.</string>
-    <string name="layout_hide_floating_pill">Nascondi l\'indicatore di navigazione</string>
-    <string name="layout_hide_floating_pill_sub">Nascondi l\'indicatore di navigazione fluttuante nella schermata Home.</string>
     <string name="layout_trailer_play_in_background">Riproduci in secondo piano</string>
     <string name="layout_trailer_play_in_background_sub">Riproduci il trailer al posto dello sfondo lasciando visibile la pagina.</string>
     <string name="layout_trailer_pause_on_scroll">Metti in pausa durante lo scorrimento</string>

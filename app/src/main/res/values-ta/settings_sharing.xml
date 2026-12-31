@@ -166,7 +166,7 @@
     <string name="sharing_f_profile_stream_badge_settings_show_file_size_badges">கோப்பு அளவு பேட்ஜ்களைக் காட்டவும்</string>
     <string name="sharing_f_profile_stream_badge_settings_stream_badge_placement">ஸ்ட்ரீம் பேட்ஜ் இடம்</string>
     <string name="sharing_f_profile_stream_badge_settings_stream_badge_rules">ஸ்ட்ரீம் பேட்ஜ் விதிகள்</string>
-    <string name="sharing_f_profile_theme_settings_amoled_mode">@string/appearance_amoled_mode</string>
+    <string name="sharing_f_profile_theme_settings_amoled_mode">@string/look_black_background</string>
     <string name="sharing_f_profile_theme_settings_amoled_surfaces_mode">AMOLED மேற்பரப்புகள்</string>
     <string name="sharing_f_shared_livetv_app_icon_color">ஆப் ஐகான் நிறம்</string>
     <string name="sharing_f_profile_theme_settings_selected_theme">@string/appearance_color_theme</string>
@@ -212,7 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">முடக்கப்பட்ட லோகோ மூலங்கள்</string>
     <string name="sharing_f_live_mark_playing_channel">இயங்கும் சேனலைக் குறிக்கவும்</string>
     <string name="sharing_f_live_overlay_keep_open">பட்டியலைத் திறந்து வைக்கவும்</string>
-    <string name="sharing_f_live_panel_background">பேனல் பின்னணி</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">விரைவுச் சேனல்கள்: கடைசிப் பட்டியல்</string>
     <string name="sharing_f_live_panel_row_lists">விரைவுச் சேனல் பட்டியல்கள்</string>
@@ -352,7 +351,6 @@
     <string name="sharing_f_live_home_row_title">@string/iptv_settings_home_row_title</string>
     <string name="sharing_f_live_open_on">Live TV திறக்கும் இடம்</string>
     <string name="sharing_f_live_show_in_sidebar">மெனுவில் Live TV</string>
-    <string name="sharing_f_live_side_menu_fit">பக்க மெனுவைத் திரைக்கு ஏற்ப அமைக்கவும்</string>
     <string name="sharing_f_live_side_menu_hidden">மறைக்கப்பட்ட மெனு உருப்படிகள்</string>
     <string name="sharing_f_live_side_menu_line">பக்க மெனுவில் கோடு</string>
     <string name="sharing_f_live_side_menu_order">மெனு வரிசை</string>

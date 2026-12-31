@@ -109,7 +109,7 @@ object VodHomeIds {
             ?: item.tmdbId?.trim()?.takeIf { it.isNotEmpty() && it.all(Char::isDigit) }?.let { "tmdb:$it" }
 
     /**
-     * Your poster provider's picture for a title (Settings › Layout › custom posters, e.g.
+     * Your poster provider's picture for a title (Settings › Themes & Look › Posters & Cards › custom posters, e.g.
      * RPDB), as on your addons' rows; null when there's no pattern or the title has no real id.
      */
     fun customPoster(item: VodItem, matched: MetaPreview?, pattern: String): String? {

@@ -186,7 +186,6 @@
     <string name="quick_settings_audio_output">"Dalja e audios"</string>
     <string name="quick_settings_accessibility">"Qasshmëria"</string>
     <string name="quick_settings_google_home">"Google Home"</string>
-    <string name="launcher_settings_section_clock_weather">"Cilësimet e shpejta"</string>
     <string name="launcher_settings_clock_format_desc">"Te Faqja kryesore, te cilësimet e shpejta dhe te mbrojtësi i ekranit. Automatike ndjek cilësimin e datës dhe orës së televizorit."</string>
     <string name="launcher_settings_clock_12">"12 orë"</string>
     <string name="launcher_settings_clock_24">"24 orë"</string>
@@ -366,7 +365,6 @@
     <string name="layout_hero_landing">"Karusel në ekran të plotë"</string>
     <string name="layout_hero_landing_sub">"Faqja kryesore hapet me një karusel në ekran të plotë dhe rreshtat e tu duken poshtë. Lart nga rreshtat të kthen te ai."</string>
     <string name="launcher_settings_section_apps_desc">"Rreshti i aplikacioneve te Faqja kryesore dhe faqja e aplikacioneve: stili, madhësia, sfondi dhe paketa e ikonave."</string>
-    <string name="launcher_settings_section_clock_weather_desc">"Çfarë shfaqet në krye të Faqes kryesore dhe në ç'renditje, si dhe ora e moti atje dhe në modalitetin e ambientit."</string>
     <string name="launcher_settings_section_now_playing_desc">"Çfarë shfaq Faqja kryesore kur diçka po luhet."</string>
     <string name="now_playing_next">"Tjetra"</string>
     <plurals name="apps_hidden_note">
@@ -425,15 +423,11 @@
     <string name="performance_mode_on">Aktiv</string>
     <string name="performance_mode_off">Joaktiv</string>
     <string name="appearance_launcher_theme">Tema e nisësit</string>
-    <string name="appearance_launcher_theme_subtitle">Pamja e menyve, butonave dhe paneleve kudo përveç Cilësimeve</string>
     <string name="appearance_settings_theme">Tema e Cilësimeve</string>
     <string name="appearance_settings_theme_subtitle">Pamja e ekraneve të cilësimeve dhe menyve të tyre</string>
     <string name="theme_classic">Classic</string>
-    <string name="theme_classic_desc">Panele të errëta të plota me buzë fokusi me ngjyrë</string>
     <string name="theme_glass">Glass</string>
-    <string name="theme_glass_desc">Panele të mjegullta gjysmë të tejdukshme me shkëlqime të buta</string>
     <string name="theme_material">Material</string>
-    <string name="theme_material_desc">Sipërfaqe të plota me tone dhe forma të theksuara në ngjyrën tënde të theksit</string>
     <string name="cameras_title">Kamerat</string>
     <string name="cameras_empty">Shiko kamerat e shtëpisë këtu, në ekran të plotë ose në një dritare të vogël mbi atë që po shikon.</string>
     <string name="cameras_hold_hint">Mbaj OK te një kamerë për më shumë.</string>
@@ -537,8 +531,6 @@
     <string name="ambient_mode_album_subtitle">Cila dosje me foto të shfaqet, në këtë pajisje ose në një disk USB.</string>
     <string name="ambient_mode_album_all">Të gjitha fotot</string>
     <string name="ambient_mode_album_missing">Nuk u gjet</string>
-    <string name="side_menu_line_above_nutube">Vijë mbi nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">"Vija e hollë mbi nuTube në menunë anësore."</string>
     <string name="side_menu_logo">Logoja</string>
     <string name="side_menu_logo_desc">"Logoja e Nuvio Launcher në krye të menusë anësore, me ngjyrën e zgjedhur për ikonën e aplikacionit."</string>
     <string name="launcher_settings_interface_size">Madhësia e ndërfaqes</string>

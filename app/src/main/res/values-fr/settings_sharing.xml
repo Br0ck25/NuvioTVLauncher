@@ -166,7 +166,7 @@
     <string name="sharing_f_profile_stream_badge_settings_show_file_size_badges">Afficher les badges de taille de fichier</string>
     <string name="sharing_f_profile_stream_badge_settings_stream_badge_placement">Emplacement des badges de flux</string>
     <string name="sharing_f_profile_stream_badge_settings_stream_badge_rules">Règles des badges de flux</string>
-    <string name="sharing_f_profile_theme_settings_amoled_mode">@string/appearance_amoled_mode</string>
+    <string name="sharing_f_profile_theme_settings_amoled_mode">@string/look_black_background</string>
     <string name="sharing_f_profile_theme_settings_amoled_surfaces_mode">Surfaces AMOLED</string>
     <string name="sharing_f_shared_livetv_app_icon_color">Couleur de l’icône de l’application</string>
     <string name="sharing_f_profile_theme_settings_selected_theme">@string/appearance_color_theme</string>
@@ -212,7 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">Sources de logos désactivées</string>
     <string name="sharing_f_live_mark_playing_channel">Marquer la chaîne en cours de lecture</string>
     <string name="sharing_f_live_overlay_keep_open">Garder la liste ouverte</string>
-    <string name="sharing_f_live_panel_background">Fond du panneau</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">Chaînes rapides : dernière liste</string>
     <string name="sharing_f_live_panel_row_lists">Listes de chaînes rapides</string>
@@ -352,7 +351,6 @@
     <string name="sharing_f_live_home_row_title">@string/iptv_settings_home_row_title</string>
     <string name="sharing_f_live_open_on">Live TV s’ouvre sur</string>
     <string name="sharing_f_live_show_in_sidebar">Live TV dans le menu</string>
-    <string name="sharing_f_live_side_menu_fit">Adapter le menu latéral à l’écran</string>
     <string name="sharing_f_live_side_menu_hidden">Éléments de menu masqués</string>
     <string name="sharing_f_live_side_menu_line">Ligne dans le menu latéral</string>
     <string name="sharing_f_live_side_menu_order">Ordre du menu</string>

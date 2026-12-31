@@ -106,7 +106,7 @@
     <string name="error_state_possible_fix">פתרון אפשרי: %1$s</string>
     <string name="error_state_fix_retry_soon">אפשר לנסות שוב בעוד רגע.</string>
     <string name="error_state_issue_no_metadata_any_addon">לא ניתן לטעון פרטים עבור פריט זה כי אף אחד מהתוספים המותקנים לא סיפק עליו מידע.</string>
-    <string name="error_state_fix_no_metadata_any_addon">אפשר לנסות תוסף אחר, לבטל את \"העדפת מטא-דאטה מתוסף חיצוני\" בהגדרות התצוגה, או לבדוק שתוסף מותקן תומך במזהה זה.</string>
+    <string name="error_state_fix_no_metadata_any_addon">אפשר לנסות תוסף אחר, לבטל את \"העדפת מטא-דאטה מתוסף חיצוני\" בהגדרות התוכן הבית, או לבדוק שתוסף מותקן תומך במזהה זה.</string>
     <string name="error_state_prefix_no_supported_metadata">"אין תוסף מותקן שתומך במטא-דאטה עבור "</string>
     <string name="error_state_prefix_no_addon_for_id">אף תוסף מותקן לא הצליח לספק מטא-דאטה עבור מזהה:</string>
     <string name="error_state_fix_no_supported_metadata">יש להתקין או לעדכן תוסף שתומך בסוג תוכן זה, ואז לנסות שוב.</string>
@@ -332,8 +332,8 @@
     <string name="appearance_font_subtitle">בחירת הגופן המועדף</string>
     <string name="appearance_font_dialog_title">בחירת גופן</string>
 
-    <string name="appearance_title">מראה</string>
-    <string name="appearance_subtitle">בחירת ערכת הצבעים, הגופן והשפה</string>
+    <string name="appearance_title">ערכות נושא ומראה</string>
+    <string name="appearance_subtitle">ערכת הנושא שלך, והמראה של כל חלק באפליקציה</string>
     <string name="appearance_color_theme">ערכת צבעים</string>
     <string name="appearance_color_theme_subtitle">בחירת צבע ההדגשה שישמש בכל האפליקציה</string>
     <string name="theme_color_gold">זהב</string>
@@ -369,18 +369,13 @@
     <string name="custom_theme_remote_hint">← → כיוון   ·   ↑ ↓ תזוזה   ·   החזקה לכיוון מהיר יותר</string>
     <string name="custom_theme_preview">תצוגה מקדימה</string>
     <string name="custom_theme_preview_ring">פריט ממוקד</string>
-    <string name="appearance_amoled_mode">מצב AMOLED</string>
     <string name="appearance_amoled_mode_subtitle">שימוש בשחור מוחלט כרקע האפליקציה</string>
-    <string name="appearance_amoled_surfaces_mode">משטחים בשחור מוחלט</string>
     <string name="appearance_amoled_surfaces_mode_subtitle">הפיכת גם כרטיסים, פאנלים ומכלים לשחור טהור</string>
     <string name="appearance_startup_splash">מסך פתיחה</string>
     <string name="appearance_startup_splash_subtitle">הצגת לוגו וסמן טעינה אחרי בחירת פרופיל</string>
     <string name="appearance_settings_style">סגנון הגדרות</string>
     <string name="appearance_settings_style_subtitle">בחירת האופן שבו יוצגו מסכי ההגדרות</string>
-    <string name="appearance_launcher_artwork">עיצוב מסך הבית</string>
-    <string name="appearance_launcher_artwork_subtitle">בחירת האופן שבו Nuvio מופיע במסך הבית של הטלוויזיה</string>
     <string name="ambient_mode_title">מצב אווירה</string>
-    <string name="ambient_mode_subtitle">הצגת תמונות מסרטים וסדרות או תמונות אישיות כשהטלוויזיה אינה בשימוש</string>
     <string name="ambient_mode_enabled_subtitle">מילוי המסך בתמונות רקע לאחר פרק זמן שלא היה קלט מהשלט</string>
     <string name="ambient_mode_timeout">התחלה לאחר</string>
     <string name="ambient_mode_timeout_subtitle">כמה זמן להמתין לפני שמצב אווירה מתחיל</string>
@@ -425,8 +420,6 @@
     <string name="settings_style_zen_desc">פריסה פשוטה ושטוחה</string>
     <string name="settings_style_horizon">סרגל עליון</string>
     <string name="settings_style_horizon_desc">לשוניות ניווט בחלק העליון</string>
-    <string name="appearance_font_and_language">גופן ושפה</string>
-    <string name="appearance_font_and_language_subtitle">בחירת הגופן והשפה המשמשים בכל האפליקציה</string>
     <string name="cd_selected">נבחר</string>
 
     <string name="about_title">אודות</string>
@@ -754,7 +747,6 @@
     <string name="playback_mpv_decoding_label">פענוח MPV</string>
     <string name="playback_network_label">רשת</string>
     <string name="sub_languages_label">שפות</string>
-    <string name="sub_style_label">סגנון</string>
     <string name="autoplay_selected_count">%1$d נבחרו</string>
     <string name="playback_loading_overlay">שכבת טעינה</string>
     <string name="playback_loading_overlay_sub">הצגת מסך טעינה עד להופעת הפריים הראשון.</string>
@@ -1049,8 +1041,6 @@
     <string name="autoplay_regex_presets">הגדרות מוכנות</string>
     <string name="autoplay_invalid_regex">תבנית regex לא תקינה</string>
 
-    <string name="layout_title">הגדרות תצוגה</string>
-    <string name="layout_subtitle">הגדרת מבנה הבית ואפשרויות הפוסטרים</string>
     <string name="layout_classic">קלאסי</string>
     <string name="layout_grid">רשת</string>
     <string name="layout_modern">מודרני</string>
@@ -1058,21 +1048,13 @@
     <string name="layout_grid_desc">עיון בהכול ברשת אנכית עם באנר ראשי</string>
     <string name="layout_modern_desc">באנר ראשי קבוע עם שורה פעילה אחת לגלישה מהירה</string>
     <string name="layout_section_home">מסך הבית</string>
-    <string name="layout_section_home_desc">הגדרות מסך הבית הכללי.</string>
     <string name="layout_landscape_posters">פוסטרים לרוחב</string>
     <string name="layout_landscape_posters_sub">מעבר בין כרטיסים לאורך ולרוחב בתצוגה המודרנית.</string>
     <string name="layout_hero_catalogs">קטלוגי הבאנר הראשי</string>
     <string name="layout_hero_catalogs_sub">בחירת קטלוג אחד או יותר לתוכן הבאנר הראשי.</string>
     <string name="layout_section_content">תוכן הבית</string>
     <string name="layout_section_content_desc">שליטה במה שמופיע בבית ובחיפוש.</string>
-    <string name="layout_section_card_depth_desc">אור קצה וברק על כרטיסי תמונה.</string>
-    <string name="layout_section_custom_poster_desc">שימוש בעיצוב גרפי משירות פוסטרים חיצוני.</string>
-    <string name="layout_collapse_sidebar">כיווץ סרגל צד</string>
-    <string name="layout_collapse_sidebar_sub">הסתרת סרגל הצד כברירת מחדל; הצגתו בעת פוקוס.</string>
-    <string name="layout_hide_floating_pill">הסתרת כפתור צף</string>
-    <string name="layout_hide_floating_pill_sub">הסתרת סמן הניווט הצף במסך הבית.</string>
     <string name="layout_modern_sidebar">סרגל צד מודרני</string>
-    <string name="layout_modern_sidebar_sub">אפשור ניווט בסרגל צד צף.</string>
     <string name="layout_modern_sidebar_blur">טשטוש סרגל צד מודרני</string>
     <string name="layout_fullscreen_hero_backdrop">תמונת רקע ראשית במסך מלא</string>
     <string name="layout_fullscreen_hero_backdrop_sub">הרחבת תמונת הרקע הראשית כך שתמלא את כל המסך.</string>
@@ -1110,7 +1092,6 @@
     <string name="layout_ratings_hide">הסתרה</string>
     <string name="layout_ratings_hide_unwatched">הסתרה רק על פרקים שלא נצפו</string>
     <string name="layout_section_streams">מקורות</string>
-    <string name="layout_section_streams_desc">הגדרות תצוגה עבור תוצאות מקור ופאנלי מקור בנגן</string>
     <string name="layout_section_continue_watching">המשך צפייה</string>
     <string name="layout_section_continue_watching_desc">הגדרות עבור אזור \"המשך צפייה\".</string>
     <string name="layout_cw_enabled">הצגת המשך צפייה</string>
@@ -1191,8 +1172,6 @@
     <string name="layout_trailer_muted_sub_expanded">השתקת שמע הטריילר בכרטיסים מורחבים.</string>
     <string name="layout_trailer_continue_in_details">המשך הטריילר בדף הפרטים</string>
     <string name="layout_trailer_continue_in_details_sub">המשך הפעלת הטריילר בעת פתיחת דף הפרטים.</string>
-    <string name="layout_section_card_style">כרטיס פוסטר</string>
-    <string name="layout_section_card_style_desc">כוונון רוחב כרטיס ורדיוס פינה.</string>
     <string name="settings_card_depth_title">אפקט עומק לכרטיס</string>
     <string name="settings_card_depth_description">הוספת קצה עליון מואר וברק קל לכרטיסי תמונה, ליצירת תחושת עומק.</string>
     <string name="settings_card_depth_enabled">הפעלת אפקט עומק</string>

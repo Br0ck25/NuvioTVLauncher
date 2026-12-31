@@ -18,7 +18,7 @@
     <string name="error_state_possible_fix">Möjlig lösning: %1$s</string>
     <string name="error_state_fix_retry_soon">försök igen om en stund.</string>
     <string name="error_state_issue_no_metadata_any_addon">Det gick inte att ladda detaljer för detta id eftersom inget installerat tillägg returnerade metadata.</string>
-    <string name="error_state_fix_no_metadata_any_addon">prova ett annat tillägg, inaktivera \"Föredra metadata från externt tillägg\" i layoutinställningar, eller bekräfta att ett installerat tillägg stödjer detta id.</string>
+    <string name="error_state_fix_no_metadata_any_addon">prova ett annat tillägg, inaktivera \"Föredra metadata från externt tillägg\" i Innehåll på startsidaninställningar, eller bekräfta att ett installerat tillägg stödjer detta id.</string>
     <string name="error_state_prefix_no_supported_metadata">"Inget installerat tillägg stödjer metadata för "</string>
     <string name="error_state_prefix_no_addon_for_id">Inget installerat tillägg kunde tillhandahålla metadata för id=</string>
     <string name="error_state_fix_no_supported_metadata">installera eller uppdatera ett tillägg som stödjer denna innehållstyp och försök sedan igen.</string>
@@ -192,8 +192,8 @@
     <string name="appearance_font_dialog_title">Välj typsnitt</string>
 
     <!-- ThemeSettingsScreen -->
-    <string name="appearance_title">Utseende</string>
-    <string name="appearance_subtitle">Välj ditt färgtema, typsnitt och språk</string>
+    <string name="appearance_title">Teman och utseende</string>
+    <string name="appearance_subtitle">Ditt tema och hur varje del av appen ser ut</string>
     <string name="cd_selected">Vald</string>
 
     <!-- AboutScreen -->
@@ -404,7 +404,6 @@
     <string name="playback_mpv_decoding_label">Avkodning med mpv</string>
     <string name="playback_network_label">Nätverk</string>
     <string name="sub_languages_label">Språk</string>
-    <string name="sub_style_label">Stil</string>
     <string name="autoplay_selected_count">Antal valda: %1$d</string>
 
     <!-- PlaybackSettingsSections -->
@@ -637,8 +636,6 @@
     <string name="autoplay_invalid_regex">Ogiltigt regex-mönster</string>
 
     <!-- LayoutSettingsScreen -->
-    <string name="layout_title">Layoutinställningar</string>
-    <string name="layout_subtitle">Ändra startsidans layout, vilket innehåll som visas och hur omslagsbilderna fungerar</string>
     <string name="layout_classic">Klassisk vy</string>
     <string name="layout_grid">Rutnätsvy</string>
     <string name="layout_modern">Modern vy</string>
@@ -646,21 +643,13 @@
     <string name="layout_grid_desc">Bläddra i ett lodrätt rutnät med en karusell högst upp</string>
     <string name="layout_modern_desc">Fast karusell med en enda aktiv rad för snabbare navigering</string>
     <string name="layout_section_home">Startsidans layout</string>
-    <string name="layout_section_home_desc">Välj layout och källa för karusellen.</string>
     <string name="layout_landscape_posters">Liggande affischer</string>
     <string name="layout_landscape_posters_sub">Använd liggande kort överallt.</string>
     <string name="layout_hero_catalogs">Karusellkataloger</string>
     <string name="layout_hero_catalogs_sub">Välj en eller flera kataloger för karusellinnehåll.</string>
     <string name="layout_section_content">Innehåll på startsidan</string>
     <string name="layout_section_content_desc">Välj vad som visas på startsidan och i Sök.</string>
-    <string name="layout_section_card_depth_desc">Kantljus och glans på bildkort.</string>
-    <string name="layout_section_custom_poster_desc">Använd bilder från en extern omslagstjänst.</string>
-    <string name="layout_collapse_sidebar">Fäll ihop sidofält</string>
-    <string name="layout_collapse_sidebar_sub">Dölj sidofältet som standard; visa vid fokus.</string>
-    <string name="layout_hide_floating_pill">Dölj den flytande navigeringsindikatorn</string>
-    <string name="layout_hide_floating_pill_sub">Dölj den flytande navigeringsindikatorn på startsidan.</string>
     <string name="layout_modern_sidebar">Modernt sidofält</string>
-    <string name="layout_modern_sidebar_sub">Aktivera flytande sidofältsnavigering.</string>
     <string name="layout_modern_sidebar_blur">Suddigt modernt sidofält</string>
     <string name="layout_show_hero">Visa karusellsektion</string>
     <string name="layout_show_hero_sub">Visa karusell högst upp på hemskärmen.</string>
@@ -694,7 +683,6 @@
     <string name="layout_ratings_hide">Dölj</string>
     <string name="layout_ratings_hide_unwatched">Dölj för osedda avsnitt</string>
     <string name="layout_section_streams">Strömmar</string>
-    <string name="layout_section_streams_desc">Anpassa hur strömmar visas i sökresultaten och i spelarens källväljare.</string>
     <string name="layout_section_continue_watching">Fortsätt titta</string>
     <string name="layout_section_continue_watching_desc">Inställningar för Fortsätt titta.</string>
     <string name="layout_cw_enabled">Visa Fortsätt titta</string>
@@ -745,8 +733,6 @@
     <string name="layout_trailer_muted_sub_expanded">Tysta trailerljud i expanderade kort.</string>
     <string name="layout_trailer_continue_in_details">Fortsätt spela upp trailern på detaljsidan</string>
     <string name="layout_trailer_continue_in_details_sub">Låt trailern fortsätta spela när du öppnar detaljsidan.</string>
-    <string name="layout_section_card_style">Omslagskort</string>
-    <string name="layout_section_card_style_desc">Justera kortbredd och hörnradie.</string>
     <string name="settings_card_depth_title">Djupeffekt på kort</string>
     <string name="settings_card_depth_description">Lys upp bildkortens överkant och lägg till en svag glans som ger ett intryck av djup.</string>
     <string name="settings_card_depth_enabled">Aktivera djupeffekt</string>
@@ -2429,18 +2415,13 @@
     <string name="custom_theme_remote_hint">← → Justera   ·   ↑ ↓ Flytta   ·   Håll ned för att justera snabbare</string>
     <string name="custom_theme_preview">FÖRHANDSVISNING</string>
     <string name="custom_theme_preview_ring">Markerat objekt</string>
-    <string name="appearance_amoled_mode">AMOLED-läge</string>
     <string name="appearance_amoled_mode_subtitle">Använd helt svart som bakgrund i appen</string>
-    <string name="appearance_amoled_surfaces_mode">Helt svarta ytor</string>
     <string name="appearance_amoled_surfaces_mode_subtitle">Gör även kort, paneler och behållare helt svarta</string>
     <string name="appearance_startup_splash">Startbild</string>
     <string name="appearance_startup_splash_subtitle">Visa logotyp och laddningsindikator när en profil har valts</string>
     <string name="appearance_settings_style">Inställningarnas utseende</string>
     <string name="appearance_settings_style_subtitle">Välj hur inställningarna ska visas</string>
-    <string name="appearance_launcher_artwork">Appens ikon och banner</string>
-    <string name="appearance_launcher_artwork_subtitle">Välj hur Nuvio ska visas på TV:ns startskärm</string>
     <string name="ambient_mode_title">Viloläge med bilder</string>
-    <string name="ambient_mode_subtitle">Visar bilder från filmer och serier eller dina egna foton när tv:n är inaktiv</string>
     <string name="ambient_mode_enabled_subtitle">Visa bakgrundsbilder i helskärm när fjärrkontrollen inte har använts på ett tag</string>
     <string name="ambient_mode_timeout">Starta efter</string>
     <string name="ambient_mode_timeout_subtitle">Välj hur länge TV:n ska vara inaktiv innan bilderna visas</string>
@@ -2484,8 +2465,6 @@
     <string name="settings_style_zen_desc">Enkel, platt layout</string>
     <string name="settings_style_horizon">Övre menyrad</string>
     <string name="settings_style_horizon_desc">Navigeringsflikar högst upp</string>
-    <string name="appearance_font_and_language">Typsnitt och språk</string>
-    <string name="appearance_font_and_language_subtitle">Välj teckensnitt och språk som används i hela appen</string>
 
     <!-- Advanced settings (Continue Watching cache) -->
     <string name="advanced_clear_cw_cache">Rensa cache för Fortsätt titta</string>

@@ -188,7 +188,6 @@
     <string name="quick_settings_audio_output">"ஆடியோ வெளியீடு"</string>
     <string name="quick_settings_accessibility">"அணுகல்தன்மை"</string>
     <string name="quick_settings_google_home">"Google Home"</string>
-    <string name="launcher_settings_section_clock_weather">"விரைவு அமைப்புகள்"</string>
     <string name="launcher_settings_clock_format_desc">"முகப்பிலும், விரைவு அமைப்புகளிலும், ஸ்கிரீன்சேவரிலும். \"தானியங்கி\" டிவியின் தேதி மற்றும் நேர அமைப்பைப் பின்பற்றும்."</string>
     <string name="launcher_settings_clock_12">"12 மணிநேரம்"</string>
     <string name="launcher_settings_clock_24">"24 மணிநேரம்"</string>
@@ -367,7 +366,6 @@
     <string name="layout_hero_landing">"முழு ஹீரோ கேரோசல்"</string>
     <string name="layout_hero_landing_sub">"முகப்பு முழுத்திரை ஹீரோ கேரோசலுடன் திறக்கும்; உங்கள் வரிசைகள் கீழே சற்றுத் தெரியும். வரிசைகளிலிருந்து மேலே சென்றால் அதற்குத் திரும்பும்."</string>
     <string name="launcher_settings_section_apps_desc">"முகப்பின் ஆப்ஸ் வரிசையும் ஆப்ஸ் பக்கமும்: டைல் பாணி, அளவு, பின்னணி, ஐகான் பேக்."</string>
-    <string name="launcher_settings_section_clock_weather_desc">"முகப்பின் மேலே எவை, எந்த வரிசையில் தெரியும்; அங்கும் சூழல் பயன்முறையிலும் கடிகாரம், வானிலை."</string>
     <string name="launcher_settings_section_now_playing_desc">"ஏதேனும் இயங்கும்போது முகப்பு எதைக் காட்டும்."</string>
     <plurals name="profile_idle_minutes">
         <item quantity="one">"%1$d நிமிடம்"</item>
@@ -425,15 +423,11 @@
     <string name="performance_mode_on">இயக்கத்தில்</string>
     <string name="performance_mode_off">முடக்கத்தில்</string>
     <string name="appearance_launcher_theme">லாஞ்சர் தீம்</string>
-    <string name="appearance_launcher_theme_subtitle">அமைப்புகள் தவிர எல்லா இடங்களிலும் மெனுக்கள், பொத்தான்கள், பலகைகளின் தோற்றம்</string>
     <string name="appearance_settings_theme">அமைப்புகள் தீம்</string>
     <string name="appearance_settings_theme_subtitle">அமைப்புத் திரைகள், அவற்றின் மெனுக்களின் தோற்றம்</string>
     <string name="theme_classic">Classic</string>
-    <string name="theme_classic_desc">வண்ண ஃபோகஸ் விளிம்புடன் அடர் திடப் பலகைகள்</string>
     <string name="theme_glass">Glass</string>
-    <string name="theme_glass_desc">மென்மையான ஒளிர்வுடன் மங்கலான ஒளிபுகும் பலகைகள்</string>
     <string name="theme_material">Material</string>
-    <string name="theme_material_desc">உங்கள் முக்கிய வண்ணத்தில் திடமான பரப்புகளும் தெளிவான வடிவங்களும்</string>
     <string name="cameras_title">கேமராக்கள்</string>
     <string name="cameras_empty">வீட்டுக் கேமராக்களை இங்கே முழுத்திரையிலோ, பார்ப்பதன் மேல் சிறு சாளரத்திலோ பாருங்கள்.</string>
     <string name="cameras_hold_hint">மேலும் விருப்பங்களுக்கு கேமராவில் OK அழுத்திப் பிடிக்கவும்.</string>
@@ -537,8 +531,6 @@
     <string name="ambient_mode_album_subtitle">இந்தச் சாதனம் அல்லது USB டிரைவில் உள்ள எந்தப் புகைப்படக் கோப்புறையைக் காட்டுவது.</string>
     <string name="ambient_mode_album_all">எல்லா புகைப்படங்களும்</string>
     <string name="ambient_mode_album_missing">காணவில்லை</string>
-    <string name="side_menu_line_above_nutube">nuTube-க்கு மேலே கோடு</string>
-    <string name="side_menu_line_above_nutube_desc">"பக்க மெனுவில் nuTube-க்கு மேலுள்ள மெல்லிய கோடு."</string>
     <string name="side_menu_logo">லோகோ</string>
     <string name="side_menu_logo_desc">"பக்க மெனுவின் மேலே, ஆப் ஐகானுக்குத் தேர்ந்தெடுத்த நிறத்தில் உள்ள Nuvio Launcher லோகோ."</string>
     <string name="launcher_settings_interface_size">இடைமுக அளவு</string>

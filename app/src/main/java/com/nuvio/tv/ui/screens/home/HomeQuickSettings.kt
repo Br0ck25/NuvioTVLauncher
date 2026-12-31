@@ -293,6 +293,7 @@ internal fun HomeQuickSettingsPanel(
                 onDismiss()
                 if (saver != null && saver.enabled) saver.show() else {
                     com.nuvio.tv.launcher.SettingsCategoryLaunch.pending.value = com.nuvio.tv.ui.screens.settings.SettingsCategory.APPEARANCE
+                    com.nuvio.tv.launcher.SettingsCategoryLaunch.pendingPiece = com.nuvio.tv.ui.screens.settings.LookPiece.SCREENSAVER
                     onOpenNuvioSettings()
                 }
             },

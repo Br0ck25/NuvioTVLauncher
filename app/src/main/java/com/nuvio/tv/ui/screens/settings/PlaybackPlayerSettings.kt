@@ -160,11 +160,9 @@ private fun AutoSkipToggle(
     )
 }
 
+/** Themes & Look > Player & Subtitles: what the player draws over the video. */
 @Composable
-internal fun PlaybackPlayerInterfaceSection(
-    settings: PlayerSettings,
-    onUpdate: PlaybackSettingsUpdate
-) {
+internal fun PlaybackOverlaySection(settings: PlayerSettings, onUpdate: PlaybackSettingsUpdate) {
     val internalPlayer = settings.playerPreference != PlayerPreference.EXTERNAL
 
     SettingsToggleRow(
@@ -194,6 +192,15 @@ internal fun PlaybackPlayerInterfaceSection(
         onToggle = { onUpdate { setOsdClockEnabled(!settings.osdClockEnabled) } },
         enabled = internalPlayer
     )
+}
+
+@Composable
+internal fun PlaybackPlayerInterfaceSection(
+    settings: PlayerSettings,
+    onUpdate: PlaybackSettingsUpdate
+) {
+    val internalPlayer = settings.playerPreference != PlayerPreference.EXTERNAL
+
     SettingsToggleRow(
         title = stringResource(R.string.playback_parental_guide),
         subtitle = stringResource(R.string.playback_parental_guide_sub),

@@ -166,7 +166,7 @@
     <string name="sharing_f_profile_stream_badge_settings_show_file_size_badges">Dateigrößen-Badges anzeigen</string>
     <string name="sharing_f_profile_stream_badge_settings_stream_badge_placement">Position der Stream-Badges</string>
     <string name="sharing_f_profile_stream_badge_settings_stream_badge_rules">Stream-Badge-Regeln</string>
-    <string name="sharing_f_profile_theme_settings_amoled_mode">@string/appearance_amoled_mode</string>
+    <string name="sharing_f_profile_theme_settings_amoled_mode">@string/look_black_background</string>
     <string name="sharing_f_profile_theme_settings_amoled_surfaces_mode">AMOLED-Oberflächen</string>
     <string name="sharing_f_shared_livetv_app_icon_color">Farbe des App-Symbols</string>
     <string name="sharing_f_profile_theme_settings_selected_theme">@string/appearance_color_theme</string>
@@ -212,7 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">Deaktivierte Logo-Quellen</string>
     <string name="sharing_f_live_mark_playing_channel">Aktuellen Sender markieren</string>
     <string name="sharing_f_live_overlay_keep_open">Liste offen lassen</string>
-    <string name="sharing_f_live_panel_background">Panel-Hintergrund</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">Quick Channels: letzte Liste</string>
     <string name="sharing_f_live_panel_row_lists">Quick-Channels-Listen</string>
@@ -352,7 +351,6 @@
     <string name="sharing_f_live_home_row_title">@string/iptv_settings_home_row_title</string>
     <string name="sharing_f_live_open_on">Live-TV öffnet auf</string>
     <string name="sharing_f_live_show_in_sidebar">Live-TV im Menü</string>
-    <string name="sharing_f_live_side_menu_fit">Seitenmenü an Bildschirm anpassen</string>
     <string name="sharing_f_live_side_menu_hidden">Ausgeblendete Menüpunkte</string>
     <string name="sharing_f_live_side_menu_line">Linie im Seitenmenü</string>
     <string name="sharing_f_live_side_menu_order">Menü-Reihenfolge</string>

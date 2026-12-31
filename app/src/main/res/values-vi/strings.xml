@@ -103,7 +103,7 @@
     <string name="error_state_possible_fix">Gợi ý sửa lỗi: %1$s</string>
     <string name="error_state_fix_retry_soon">thử lại sau.</string>
     <string name="error_state_issue_no_metadata_any_addon">Không thể tải thông tin chi tiết cho ID này vì không có tiện ích nào đã cài đặt trả về siêu dữ liệu.</string>
-    <string name="error_state_fix_no_metadata_any_addon">thử tiện ích khác, tắt \"Ưu tiên tiện ích siêu dữ liệu bên ngoài\" trong cài đặt Bố cục hoặc xác nhận rằng tiện ích đã cài đặt hỗ trợ id này.</string>
+    <string name="error_state_fix_no_metadata_any_addon">thử tiện ích khác, tắt \"Ưu tiên tiện ích siêu dữ liệu bên ngoài\" trong cài đặt Nội dung Trang chủ hoặc xác nhận rằng tiện ích đã cài đặt hỗ trợ id này.</string>
     <string name="error_state_prefix_no_supported_metadata">"Không có tiện ích đã cài đặt nào hỗ trợ siêu dữ liệu cho "</string>
     <string name="error_state_prefix_no_addon_for_id">Không có tiện ích đã cài đặt nào có thể cung cấp siêu dữ liệu cho id=</string>
     <string name="error_state_fix_no_supported_metadata">cài đặt hoặc cập nhật tiện ích hỗ trợ kiểu nội dung này, rồi thử lại.</string>
@@ -319,8 +319,8 @@
     <string name="appearance_font">Phông chữ</string>
     <string name="appearance_font_subtitle">Chọn phông chữ ưu tiên</string>
     <string name="appearance_font_dialog_title">Chọn phông chữ</string>
-    <string name="appearance_title">Giao diện</string>
-    <string name="appearance_subtitle">Chọn màu chủ đề, phông chữ và ngôn ngữ</string>
+    <string name="appearance_title">Chủ đề &amp; Giao diện</string>
+    <string name="appearance_subtitle">Chủ đề của bạn và giao diện từng phần của ứng dụng</string>
     <string name="appearance_color_theme">Màu chủ đề</string>
     <string name="appearance_color_theme_subtitle">Chọn màu nhấn dùng cho toàn bộ ứng dụng</string>
     <string name="theme_color_gold">Vàng</string>
@@ -356,18 +356,13 @@
     <string name="custom_theme_remote_hint">← → Điều chỉnh   ·   ↑ ↓ Di chuyển   ·   Giữ để điều chỉnh nhanh hơn</string>
     <string name="custom_theme_preview">XEM TRƯỚC</string>
     <string name="custom_theme_preview_ring">Mục đang chọn</string>
-    <string name="appearance_amoled_mode">Chế độ AMOLED</string>
     <string name="appearance_amoled_mode_subtitle">Dùng màu đen tuyệt đối cho nền ứng dụng</string>
-    <string name="appearance_amoled_surfaces_mode">Tông nền đen tuyệt đối</string>
     <string name="appearance_amoled_surfaces_mode_subtitle">Đồng thời dùng màu đen tuyệt đối cho các thẻ, bảng và khung chứa</string>
     <string name="appearance_startup_splash">Màn hình chờ khởi động</string>
     <string name="appearance_startup_splash_subtitle">Hiển thị logo và biểu tượng tải dữ liệu sau khi chọn hồ sơ</string>
     <string name="appearance_settings_style">Kiểu màn hình Cài đặt</string>
     <string name="appearance_settings_style_subtitle">Chọn cách hiển thị các màn hình Cài đặt</string>
-    <string name="appearance_launcher_artwork">Ảnh hiển thị Trình khởi chạy</string>
-    <string name="appearance_launcher_artwork_subtitle">Chọn cách Nuvio hiển thị trên màn hình chính TV của bạn</string>
     <string name="ambient_mode_title">Chế độ môi trường xung quanh</string>
-    <string name="ambient_mode_subtitle">Hiển thị hình ảnh phim và chương trình truyền hình hoặc ảnh của bạn khi TV không hoạt động</string>
     <string name="ambient_mode_enabled_subtitle">Lấp đầy màn hình bằng phông nền sau một khoảng thời gian không nhận thao tác từ điều khiển</string>
     <string name="ambient_mode_timeout">Bắt đầu sau</string>
     <string name="ambient_mode_timeout_subtitle">Thời gian chờ trước khi Chế độ môi trường xung quanh bắt đầu</string>
@@ -411,8 +406,6 @@
     <string name="settings_style_zen_desc">Bố cục đơn giản, phẳng</string>
     <string name="settings_style_horizon">Thanh trên cùng</string>
     <string name="settings_style_horizon_desc">Các thẻ điều hướng ở trên cùng</string>
-    <string name="appearance_font_and_language">Phông chữ và ngôn ngữ</string>
-    <string name="appearance_font_and_language_subtitle">Chọn phông chữ và ngôn ngữ cho toàn bộ ứng dụng</string>
     <string name="cd_selected">Đã chọn</string>
     <string name="about_title">Giới thiệu</string>
     <string name="about_subtitle">Thông tin ứng dụng, cập nhật và liên kết pháp lý</string>
@@ -737,7 +730,6 @@
     <string name="playback_mpv_decoding_label">Giải mã MPV</string>
     <string name="playback_network_label">Mạng</string>
     <string name="sub_languages_label">Ngôn ngữ</string>
-    <string name="sub_style_label">Kiểu</string>
     <string name="autoplay_selected_count">%1$d đã chọn</string>
     <string name="playback_loading_overlay">Lớp phủ Đang tải</string>
     <string name="playback_loading_overlay_sub">Hiển thị màn hình tải đến khi khung hình video đầu tiên xuất hiện.</string>
@@ -1028,8 +1020,6 @@
     <string name="autoplay_regex_matches">Khớp với tên/tiêu đề/mô tả/tiện ích/url luồng. Ví dụ: 4K|2160p|Remux</string>
     <string name="autoplay_regex_presets">Mẫu có sẵn</string>
     <string name="autoplay_invalid_regex">Mẫu biểu thức chính quy không hợp lệ</string>
-    <string name="layout_title">Cài đặt bố cục</string>
-    <string name="layout_subtitle">Điều chỉnh bố cục trang chủ, nội dung hiển thị và cách hiển thị poster.</string>
     <string name="layout_classic">Giao diện cổ điển</string>
     <string name="layout_grid">Giao diện lưới</string>
     <string name="layout_modern">Giao diện hiện đại</string>
@@ -1037,23 +1027,15 @@
     <string name="layout_grid_desc">Duyệt toàn bộ nội dung trong lưới dọc với Khu vực Nổi bật.</string>
     <string name="layout_modern_desc">Cố định Khu vực Nổi bật với một hàng đang hoạt động để duyệt nhanh hơn.</string>
     <string name="layout_section_home">Bố cục Trang chủ</string>
-    <string name="layout_section_home_desc">Chọn bố cục và nguồn Khu vực Nổi bật.</string>
     <string name="layout_landscape_posters">Poster ngang</string>
     <string name="layout_landscape_posters_sub">Sử dụng thẻ ngang ở mọi vị trí.</string>
     <string name="layout_hero_catalogs">Danh mục Khu vực Nổi bật</string>
     <string name="layout_hero_catalogs_sub">Chọn một hoặc nhiều danh mục cho nội dung Khu vực Nổi bật.</string>
     <string name="layout_section_content">Nội dung Trang chủ</string>
     <string name="layout_section_content_desc">Kiểm soát nội dung hiển thị trên Trang chủ và tìm kiếm.</string>
-    <string name="layout_section_card_depth_desc">Ánh sáng viền và độ bóng trên các thẻ hình ảnh.</string>
-    <string name="layout_section_custom_poster_desc">Sử dụng ảnh hiển thị từ dịch vụ poster bên ngoài.</string>
-    <string name="layout_collapse_sidebar">Thu gọn thanh bên</string>
-    <string name="layout_collapse_sidebar_sub">Ẩn thanh bên theo mặc định; hiển thị khi đang chọn.</string>
     <string name="layout_hide_calendar">Ẩn Lịch</string>
     <string name="layout_hide_calendar_sub">Xóa Lịch khỏi thanh bên.</string>
-    <string name="layout_hide_floating_pill">Ẩn thanh điều hướng nổi</string>
-    <string name="layout_hide_floating_pill_sub">Ẩn chỉ báo điều hướng nổi trên màn hình chính.</string>
     <string name="layout_modern_sidebar">Thanh bên hiện đại</string>
-    <string name="layout_modern_sidebar_sub">Bật thanh điều hướng nổi.</string>
     <string name="layout_modern_sidebar_blur">Làm mờ Thanh bên Hiện đại</string>
     <string name="layout_fullscreen_hero_backdrop">Phông nền Khu vực Nổi bật toàn màn hình</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Mở rộng phông nền Khu vực Nổi bật để lấp đầy toàn bộ màn hình.</string>
@@ -1091,7 +1073,6 @@
     <string name="layout_ratings_hide">Ẩn</string>
     <string name="layout_ratings_hide_unwatched">Ẩn mục Chưa xem</string>
     <string name="layout_section_streams">Luồng</string>
-    <string name="layout_section_streams_desc">Cài đặt hiển thị kết quả luồng và bảng nguồn trình phát.</string>
     <string name="layout_section_continue_watching">Tiếp tục xem</string>
     <string name="layout_section_continue_watching_desc">Cài đặt cho mục Tiếp tục xem</string>
     <string name="layout_cw_enabled">Hiển thị mục Tiếp tục xem</string>
@@ -1176,8 +1157,6 @@
     <string name="layout_trailer_muted_sub_expanded">Tắt âm thanh trailer trong thẻ mở rộng.</string>
     <string name="layout_trailer_continue_in_details">Tiếp tục trailer trong Chi tiết</string>
     <string name="layout_trailer_continue_in_details_sub">Tiếp tục phát trailer khi bạn mở trang chi tiết.</string>
-    <string name="layout_section_card_style">Thẻ poster</string>
-    <string name="layout_section_card_style_desc">Điều chỉnh độ rộng và bo tròn góc của thẻ.</string>
     <string name="settings_card_depth_title">Hiệu ứng chiều sâu thẻ</string>
     <string name="settings_card_depth_description">Thêm viền sáng phía trên và hiệu ứng bóng mờ để tăng độ sâu tinh tế cho thẻ ảnh.</string>
     <string name="settings_card_depth_enabled">Bật hiệu ứng chiều sâu</string>

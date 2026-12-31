@@ -414,6 +414,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DiscoverStore.kt`: DiscoverStore, DiscoverOutItem
 - `EpisodeOrderStore.kt`: EpisodeOrderStore, toJson(), toEpisodeOrder()
 - `LastUsedStreamStore.kt`: LastUsedStream, LastUsedStreamStore, lastUsedStreamKey(), streamUrlFingerprint(), encodeLastUsedStream(), decodeLastUsedStream()
+- `LookReset.kt`: LookReset
 - `PlayerSettingsDataStoreAudio.kt`: setPlayerPreference(), setInternalPlayerEngine(), setDecoderPriority(), setDownmixEnabled(), setAudioOutputChannels(), setMaintainOriginalAudioOnDownmix(), setDownmixLfeLevel(), setTunnelingEnabled(), isLegacyForceOpticalActive(), resolveAudioTranscodingMode(), +15
 - `PlayerSettingsDataStoreAutoPlay.kt`: setStreamAutoPlayMode(), setStreamListSort(), setStreamListWords(), setStreamQualityRules(), setStreamLowQualityGroups(), resetStreamQualityRules(), setStreamAutoPlaySource(), setStreamAutoPlaySelectedAddons(), setStreamAutoPlaySelectedPlugins(), setStreamAutoPlayRegex(), +28
 - `PlayerSettingsDataStoreBuffer.kt`: setBufferMinBufferMs(), setBufferMaxBufferMs(), setBufferForPlaybackMs(), setBufferForPlaybackAfterRebufferMs(), setBufferTargetSizeMb(), setBufferBackBufferDurationMs(), setBufferRetainBackBufferFromKeyframe(), resetBufferSettingsToDefaults(), resetNetworkSettingsToDefaults(), setVodCacheEnabled(), +13
@@ -469,7 +470,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/domain/model
 
-- `AppSkin.kt`: ThemeChoice, AppSkin
+- `AppSkin.kt`: ThemeChoice, AppSkin, BlackBackground
 - `BackgroundMode.kt`: BackgroundMode
 - `Discover.kt`: DiscoverFeature, DiscoverRating, DiscoverTitle, DiscoverRatingEntry, limitImported(), DISCOVER_IMPORTED_SEEDS, DISCOVER_IMPORTED_TASTE_TITLES, DISCOVER_IMPORTED_WEIGHT, DiscoverSettings, DiscoverProfile, +6
 - `DiscoverMix.kt`: DiscoverMixes, DiscoverMixShow, DiscoverMix, DiscoverMixEpisodes, movieMixEpisodes(), keptTo(), DiscoverMixPick, pickDiscoverMixEpisode(), DiscoverMixNameWords, suggestDiscoverMixName(), +9
@@ -975,6 +976,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubePlayerTransition.kt`: NuTubePlayerTransition
 - `NuvioNavDetailRoute.kt`: detailDestination()
 - `NuvioNavDownloads.kt`: playDownload(), RecordingsRoute()
+- `NuvioNavLook.kt`: lookPages()
 - `NuvioNavPlayerRoute.kt`: playerDestination()
 - `NuvioNavStreamRoute.kt`: streamDestination()
 - `PageBesideMenu.kt`: PAGE_START_MARGIN, HOME_MARGIN, insetForMargin(), PageBesideMenu()
@@ -1333,6 +1335,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/settings
 
 - `AppIconSplashPreview.kt`: AppIconSplashPreview(), LauncherColourToggle()
+- `AppLanguageRow.kt`: AppLanguageRow()
 - `AppTileStyleDialog.kt`: AppTileStyleDialog()
 - `BackgroundModeRow.kt`: BackgroundModeRow()
 - `ButtonCaptureDialog.kt`: ButtonCaptureDialog(), KnownRemoteButtonPickerDialog(), ButtonActionPickerDialog(), InstalledAppSelectorDialog(), ConfirmButtonMapperActionDialog(), CategorySectionLabel(), DialogOptionCard()
@@ -1357,6 +1360,13 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvSettingsDialogs.kt`: GuideRow, guideRows(), guidesValue(), PlaylistProfilesDialog(), PlaylistGuidesDialog(), StalkerSourceDialog(), FormField, SourceFormDialog(), ActionListDialog(), ConfirmDeleteDialog(), +2
 - `LiveTvSettingsParts.kt`: LiveTvPage, LiveTabRow(), LocalLiveFlat, frameRateModes(), clockModes(), clockPositions(), padLabel(), clockSizes(), EPG_OFFSETS, dnsLabel(), +20
 - `LiveTvSettingsSync.kt`: LoadingLine(), DriveSignInDialog(), BackupPhoneDialog(), BackupsOnTvDialog(), AddFromAddonDialog(), AddFromPhoneDialog()
+- `LookApps.kt`: LookApps(), label()
+- `LookLiveTv.kt`: nextGuideDarkness(), guideDarknessLabel(), LookLiveTv(), withStockLook()
+- `LookPiece.kt`: LookPiece
+- `LookPieceScreen.kt`: LookPieceScreen()
+- `LookPreview.kt`: LookPreview()
+- `LookSummaries.kt`: lookSummaries()
+- `LookViewModel.kt`: LookViewModel
 - `MyThemesDialog.kt`: madeBy(), MyThemesDialog(), MyThemesMenu()
 - `MyThemesViewModel.kt`: ThemeUpload, MyThemesViewModel
 - `NotificationsSettingsContent.kt`: NotificationsSettingsContent()
@@ -1378,8 +1388,8 @@ shared helpers: `docs/HELPERS.md`.
 - `SettingsScrollPastFocus.kt`: scrollPastLastFocus()
 - `SettingsSearchField.kt`: SettingsSearchTabWidth, SettingsSearchField()
 - `SidebarGlassRow.kt`: SidebarGlassRow()
-- `ThemeHome.kt`: ThemeHome()
-- `ThemePickerSettings.kt`: SkinPickerRow(), SettingsOptionCard()
+- `ThemeHome.kt`: HomeLook, MiniScreen(), marked(), ThemeHome(), Hero(), Scenery(), fadeIntoPage(), fadeDown(), SHOWS
+- `ThemePickerSettings.kt`: shownName(), SettingsOptionCard()
 - `ThemeSamplePage.kt`: ThemeSamplePage()
 - `ThemeUploadPage.kt`: ThemeUploadPage()
 - `TopBarEditor.kt`: TopBarEditor(), movedTo()
@@ -1388,7 +1398,7 @@ shared helpers: `docs/HELPERS.md`.
 - `VpnPhoneDialog.kt`: VpnPhoneDialog()
 - `WakeHomeRecoveryToggle.kt`: WakeHomeRecoveryToggle()
 - `WeTrakrTracking.kt`: WeTrakrSettingsViewModel, WeTrakrRow(), WeTrakrAccountDialog()
-- `YouTubeSettingsContent.kt`: YouTubeSettingsContent(), NuTubeAccountMenu()
+- `YouTubeSettingsContent.kt`: YouTubeSettingsContent(), NuTubeCardSizeRow(), NuTubeAccountMenu()
 
 ## tv/ui/screens/setup
 
@@ -2308,6 +2318,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ThemePicturesTest.kt`: ThemePicturesTest
 - `ThemeSamplePageTest.kt`: ThemeSamplePageTest
 - `ThemeUploadPageTest.kt`: ThemeUploadPageTest
+- `ThemesAndLookPageTest.kt`: ThemesAndLookPageTest, LookPiecePageTest
 - `TopBarEditorTest.kt`: TopBarEditorTest
 - `VolumeButtonsRowTest.kt`: VolumeButtonsRowTest
 
@@ -4282,7 +4293,7 @@ shared helpers: `docs/HELPERS.md`.
 - `OnScreenClock.kt`: OnScreenClock()
 - `RemoteButtonTester.kt`: RemoteButtonTester()
 - `SearchResultCard.kt`: SearchResultsRow(), SearchResultCard(), SearchResultWideCard(), SearchResultListRow()
-- `SideMenuFit.kt`: LocalSideMenuFit, sideMenuArrangement(), SideMenuSize, sizedAsPages(), shrinkToFit()
+- `SideMenuFit.kt`: sideMenuArrangement(), SideMenuSize, sizedAsPages(), shrinkToFit()
 - `SimpleLiveTvPanel.kt`: SimpleLiveTvPanel()
 - `StalkerGuideRows.kt`: StalkerGuideRows()
 - `UsStationAliases.kt`: isUsAffiliateGroup(), isUsNhlPackage(), normalizeNhlTeam(), usAffiliateIdentity(), normalizeUsStationLabel()
@@ -4393,7 +4404,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `DetailChildHost.kt`: DETAIL_CHILD_IDLE, LocalDetailChildClosedEpoch, LocalDetailChildOverlayVisible, DetailChildHost(), navigateNestedDetail(), navigateToDetailStream()
 - `NavSessionViewModelStore.kt`: LocalNavViewModelStoreOwner, NavSessionViewModelStoreHolder, rememberNavSessionViewModelStoreOwner()
-- `NuvioNavHost.kt`: youtubePlayerRoute(), youtubeStartRoute(), musicVideoRoute(), NuvioNavHost()
+- `NuvioNavHost.kt`: youtubePlayerRoute(), youtubeStartRoute(), musicVideoRoute(), NuvioNavHost(), settingsComposable()
 - `PostPlayRecommendationNavigationPolicy.kt`: postPlayRecommendationPopUpRoute()
 - `Screen.kt`: DetailEntryEpisodeFocus, Screen, catalogDownloadRoute()
 - `ServerCatalogDestination.kt`: ServerCatalogDestination()
@@ -4819,7 +4830,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AboutScreen.kt`: AboutScreen(), AboutSettingsContent()
 - `AdvancedSettingsViewModel.kt`: AdvancedSettingsUiState, AdvancedSettingsEvent, AdvancedSettingsViewModel
-- `AmbientModeSettings.kt`: AmbientModeSettingsCard()
+- `AmbientModeSettings.kt`: AmbientModeRows()
 - `AmbientModeSettingsViewModel.kt`: AmbientModeSettingsUiState, AmbientModeSettingsViewModel
 - `AnimeSkipSettingsScreen.kt`: AnimeSkipSettingsContent()
 - `AnimeSkipSettingsViewModel.kt`: AnimeSkipSettingsViewModel
@@ -4843,9 +4854,9 @@ shared helpers: `docs/HELPERS.md`.
 - `ExperienceModeConfirmationDialog.kt`: ExperienceModeConfirmationDialog()
 - `ExperienceModeSettingsViewModel.kt`: ExperienceModeSettingsViewModel
 - `HexColorDialog.kt`: HexColorDialog(), HexColorEditor(), ShortButtonPadding
-- `LayoutCardSettings.kt`: LayoutContinueWatchingSection(), focusedPosterHasOptions(), LayoutFocusedPosterSection(), LayoutPosterCardSection(), LayoutCardDepthSection(), LayoutCustomPosterSection(), OptionRow(), PresetOption
-- `LayoutDetailSettings.kt`: LayoutDetailPageSection(), LayoutStreamsSection()
-- `LayoutHomeSettings.kt`: LayoutHomeLayoutSection(), LayoutRowNamesSection(), CollectionItemPreviewSetting(), LayoutHomeContentSection(), LayoutSidebarSection()
+- `LayoutCardSettings.kt`: LayoutContinueWatchingCardSection(), LayoutContinueWatchingSection(), focusedPosterHasOptions(), LayoutExpandPosterSection(), LayoutFocusedPosterSection(), LayoutPosterCardSection(), LayoutCardDepthSection(), LayoutCustomPosterSection(), OptionRow(), PresetOption, +2
+- `LayoutDetailSettings.kt`: LayoutDetailLookSection(), LayoutDetailPageSection(), LayoutStreamsSection()
+- `LayoutHomeSettings.kt`: LayoutHomeLayoutSection(), LayoutHomeRatingsSection(), LayoutPosterLabelsSection(), LayoutRowNamesSection(), HomeSizeRows(), CollectionItemPreviewSetting(), LayoutHomeContentSection()
 - `LayoutSettingsModel.kt`: LayoutSection, visibleLayoutSections(), LayoutSettingsTestTags
 - `LayoutSettingsScreen.kt`: LayoutSettingsScreen(), LayoutSettingsContent()
 - `LayoutSettingsViewModel.kt`: LayoutSettingsUiState, CatalogInfo, LayoutSettingsEvent, LayoutSettingsViewModel, StreamBadgeSettingsUiState, CustomPosterQrState
@@ -4867,13 +4878,13 @@ shared helpers: `docs/HELPERS.md`.
 - `PlaybackAutoPlaySettings.kt`: PlaybackStreamSelectionSection(), PlaybackUpNextSection(), AutoPlaySettingsDialogs()
 - `PlaybackBufferNetworkSettings.kt`: PlaybackBufferNetworkSection(), PlaybackMemoryUsageCard()
 - `PlaybackP2pSettings.kt`: P2pSettingsUi, PlaybackP2pSection(), P2pSettingsDialogs(), torrentCacheSummary()
-- `PlaybackPlayerSettings.kt`: PlaybackPlayerSection(), PlaybackSkipSegmentsSection(), PlaybackPlayerInterfaceSection(), PlayerPreferenceDialog(), InternalPlayerEngineDialog()
+- `PlaybackPlayerSettings.kt`: PlaybackPlayerSection(), PlaybackSkipSegmentsSection(), PlaybackOverlaySection(), PlaybackPlayerInterfaceSection(), PlayerPreferenceDialog(), InternalPlayerEngineDialog()
 - `PlaybackSeekThumbnailSettings.kt`: PlaybackSeekThumbnailSection()
 - `PlaybackSettingsModel.kt`: PlaybackSection, visiblePlaybackSections(), usesExoPlayerEngine, usesMpvEngine, PlaybackDialog
 - `PlaybackSettingsScreen.kt`: PlaybackSettingsScreen(), PlaybackSettingsContent()
 - `PlaybackSettingsSections.kt`: PlaybackSettingsTestTags, PlaybackSettingsSections(), PlaybackSettingsDialogs()
 - `PlaybackSettingsViewModel.kt`: PlaybackSettingsViewModel
-- `PlaybackSubtitleSettings.kt`: SubtitleSettingsTextColors, SubtitleSettingsOutlineColors, PlaybackSubtitlesSection(), subtitleLanguageLabel(), SubtitleSettingsDialogs()
+- `PlaybackSubtitleSettings.kt`: SubtitleSettingsTextColors, SubtitleSettingsOutlineColors, PlaybackSubtitleLookSection(), PlaybackSubtitlesSection(), subtitleLanguageLabel(), SubtitleSettingsDialogs()
 - `PlaybackVideoSettings.kt`: PlaybackVideoSection(), VideoSettingsDialogs()
 - `PlaybackWebhookSettings.kt`: PlaybackWebhookSettings()
 - `PlexSignInDialog.kt`: PlexSignInDialog()
@@ -4906,7 +4917,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SupportersContributorsScreen.kt`: SupportersContributorsScreen()
 - `SupportersContributorsViewModel.kt`: SupportersContributorsTab, SupportersContributorsUiState, SupportersContributorsViewModel
 - `ThemeColorPicker.kt`: ThemeColorPicker()
-- `ThemeSettingsScreen.kt`: ThemeSettingsScreen(), ThemeSettingsContent()
+- `ThemeSettingsScreen.kt`: ThemeSettingsScreen(), ThemeSettingsContent(), PictureChoice()
 - `ThemeSettingsViewModel.kt`: ThemeSettingsUiState, ThemeSettingsEvent, ThemeSettingsViewModel
 - `TmdbSettingsScreen.kt`: TmdbSettingsScreen(), TmdbSettingsContent()
 - `TmdbSettingsViewModel.kt`: TmdbSettingsViewModel, TmdbSettingsUiState, TmdbSettingsEvent
@@ -4956,7 +4967,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SpacingTokens.kt`: NuvioScreenSpacing, NuvioRailSpacing, NuvioPanelSpacing, NuvioSpacingTokens, NuvioSpacing
 - `StrokeElevationEffectTokens.kt`: NuvioStrokeTokens, NuvioElevationTokens, NuvioEffectTokens, NuvioStrokes, NuvioElevations, NuvioEffects
 - `SupporterThemeColors.kt`: SupporterThemeColors
-- `Theme.kt`: NuvioExtendedColors, LocalNuvioColors, LocalAppColors, AppColors(), LocalNuvioExtendedColors, LocalNuvioTextStyles, LocalAppTheme, LocalThemePalette, LocalSettingsUiStyle, LocalNuvioFocusRingStyle, +4
+- `Theme.kt`: NuvioExtendedColors, LocalNuvioColors, LocalAppColors, AppColors(), LocalNuvioExtendedColors, LocalNuvioTextStyles, LocalAppTheme, LocalThemePalette, LocalSettingsUiStyle, LocalNuvioFocusRingStyle, +5
 - `ThemeColors.kt`: ThemeColorPalette, ThemeColors
 - `Type.kt`: DMSansFamily, InterFamily, OpenSansFamily, RobotoFlexFamily, withHeadings(), getFontFamily(), NuvioTextStyleTokens, buildNuvioTypography(), NuvioTypography, buildNuvioTextStyles(), +1
 

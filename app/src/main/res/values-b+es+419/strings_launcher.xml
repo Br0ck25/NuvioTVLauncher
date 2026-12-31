@@ -182,7 +182,6 @@
     <string name="quick_settings_audio_output">"Salida de audio"</string>
     <string name="quick_settings_accessibility">"Accesibilidad"</string>
     <string name="quick_settings_google_home">"Google Home"</string>
-    <string name="launcher_settings_section_clock_weather">"Configuración rápida"</string>
     <string name="launcher_settings_clock_format_desc">"En Inicio, en la configuración rápida y en el protector de pantalla. Automático sigue la configuración de fecha y hora de la TV."</string>
     <string name="launcher_settings_clock_12">"12 horas"</string>
     <string name="launcher_settings_clock_24">"24 horas"</string>
@@ -362,7 +361,6 @@
     <string name="layout_hero_landing">"Carrusel destacado completo"</string>
     <string name="layout_hero_landing_sub">"Inicio se abre con un carrusel destacado a pantalla completa y tus filas asomando debajo. Arriba desde tus filas vuelve a él."</string>
     <string name="launcher_settings_section_apps_desc">"La fila de apps de Inicio y la página de apps: estilo, tamaño, fondo y paquete de íconos."</string>
-    <string name="launcher_settings_section_clock_weather_desc">"Qué se muestra en la parte superior de Inicio y en qué orden, y el reloj y el clima ahí y en el modo ambiente."</string>
     <string name="launcher_settings_section_now_playing_desc">"Qué muestra Inicio mientras se reproduce algo."</string>
     <string name="app_action_rename">"Renombrar"</string>
     <plurals name="apps_hidden_note">
@@ -451,8 +449,6 @@
     <string name="ambient_mode_album_subtitle">Qué carpeta de fotos se muestra, en este dispositivo o en una unidad USB.</string>
     <string name="ambient_mode_album_all">Todas las fotos</string>
     <string name="ambient_mode_album_missing">No encontrado</string>
-    <string name="side_menu_line_above_nutube">Línea encima de nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">"La línea fina encima de nuTube en el menú lateral."</string>
     <string name="side_menu_logo">Logotipo</string>
     <string name="side_menu_logo_desc">"El logotipo de Nuvio Launcher en la parte superior del menú lateral, en el color elegido para el ícono de la app."</string>
     <string name="launcher_settings_interface_size">Tamaño de la interfaz</string>

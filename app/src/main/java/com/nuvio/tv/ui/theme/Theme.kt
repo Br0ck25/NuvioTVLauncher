@@ -98,7 +98,7 @@ private val LocalPlainTypography = staticCompositionLocalOf { NuvioTypography }
 private val LocalSettingsSkinColors = staticCompositionLocalOf<SkinColors?> { null }
 
 /** The colour theme before a theme draws it, for [SkinPreview]. */
-private val LocalPlainPalette = staticCompositionLocalOf { ThemeColors.White }
+internal val LocalPlainPalette = staticCompositionLocalOf { ThemeColors.White }
 
 @Composable
 fun NuvioTheme(

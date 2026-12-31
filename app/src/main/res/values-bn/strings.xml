@@ -104,7 +104,7 @@
     <string name="error_state_possible_fix">সম্ভাব্য সমাধান: %1$s</string>
     <string name="error_state_fix_retry_soon">কিছুক্ষণ পর আবার চেষ্টা করুন।</string>
     <string name="error_state_issue_no_metadata_any_addon">এই আইডির বিস্তারিত লোড করা যায়নি কারণ ইনস্টল করা কোনো অ্যাডন মেটাডেটা দেয়নি।</string>
-    <string name="error_state_fix_no_metadata_any_addon">অন্য একটি অ্যাডন চেষ্টা করুন, Layout সেটিংসে "Prefer external meta addon" বন্ধ করুন, অথবা নিশ্চিত করুন যে ইনস্টল করা একটি অ্যাডন এই আইডি সাপোর্ট করে।</string>
+    <string name="error_state_fix_no_metadata_any_addon">অন্য একটি অ্যাডন চেষ্টা করুন, হোম কন্টেন্ট সেটিংসে "Prefer external meta addon" বন্ধ করুন, অথবা নিশ্চিত করুন যে ইনস্টল করা একটি অ্যাডন এই আইডি সাপোর্ট করে।</string>
     <string name="error_state_prefix_no_supported_metadata">এর জন্য কোনো ইনস্টল করা অ্যাডন মেটাডেটা সাপোর্ট করে না:</string>
     <string name="error_state_prefix_no_addon_for_id">এর জন্য কোনো ইনস্টল করা অ্যাডন মেটাডেটা দিতে পারেনি, id=</string>
     <string name="error_state_fix_no_supported_metadata">এই কন্টেন্ট টাইপ সাপোর্ট করে এমন একটি অ্যাডন ইনস্টল বা আপডেট করুন, তারপর আবার চেষ্টা করুন।</string>
@@ -292,8 +292,8 @@
     <string name="appearance_font">অ্যাপ ফন্ট</string>
     <string name="appearance_font_subtitle">আপনার পছন্দের ফন্ট বেছে নিন</string>
     <string name="appearance_font_dialog_title">ফন্ট বেছে নিন</string>
-    <string name="appearance_title">অ্যাপিয়ারেন্স</string>
-    <string name="appearance_subtitle">আপনার কালার থিম, ফন্ট এবং ভাষা বেছে নিন</string>
+    <string name="appearance_title">থিম ও চেহারা</string>
+    <string name="appearance_subtitle">আপনার থিম, এবং অ্যাপের প্রতিটি অংশ কেমন দেখায়</string>
     <string name="appearance_color_theme">কালার থিম</string>
     <string name="appearance_color_theme_subtitle">অ্যাপজুড়ে ব্যবহার করার জন্য অ্যাকসেন্ট কালার বেছে নিন</string>
     <string name="theme_color_gold">গোল্ড</string>
@@ -329,16 +329,12 @@
     <string name="custom_theme_remote_hint">← → অ্যাডজাস্ট করুন   ·   ↑ ↓ সরান   ·   দ্রুত অ্যাডজাস্ট করতে চেপে ধরুন</string>
     <string name="custom_theme_preview">পূর্বরূপ</string>
     <string name="custom_theme_preview_ring">ফোকাসড আইটেম</string>
-    <string name="appearance_amoled_mode">AMOLED মোড</string>
     <string name="appearance_amoled_mode_subtitle">অ্যাপের ব্যাকগ্রাউন্ডের জন্য পিওর ব্ল্যাক ব্যবহার করুন</string>
-    <string name="appearance_amoled_surfaces_mode">পিওর ব্ল্যাক সারফেস</string>
     <string name="appearance_amoled_surfaces_mode_subtitle">কার্ড, প্যানেল এবং কন্টেইনারগুলোও পিওর ব্ল্যাক করুন</string>
     <string name="appearance_startup_splash">স্টার্টআপ স্প্ল্যাশ</string>
     <string name="appearance_startup_splash_subtitle">প্রোফাইল সিলেক্ট করার পর লোগো এবং লোডিং ইন্ডিকেটর দেখান</string>
     <string name="appearance_settings_style">সেটিংস স্টাইল</string>
     <string name="appearance_settings_style_subtitle">সেটিংস স্ক্রিনগুলো কীভাবে দেখানো হবে তা বেছে নিন</string>
-    <string name="appearance_launcher_artwork">লঞ্চার আর্টওয়ার্ক</string>
-    <string name="appearance_launcher_artwork_subtitle">টিভির হোম স্ক্রিনে Nuvio কীভাবে দেখাবে তা বেছে নিন</string>
     <string name="appearance_app_icon_and_banner">অ্যাপ আইকন এবং ব্যানার</string>
     <string name="appearance_app_icon_and_banner_subtitle">অ্যাপ আইকন এবং ব্যানার পরিবর্তন করুন</string>
     <string name="appearance_app_icon_picker_title">অ্যাপ আইকন এবং ব্যানার বেছে নিন</string>
@@ -358,8 +354,6 @@
     <string name="settings_style_zen_desc">সাধারণ, ফ্ল্যাট লেআউট</string>
     <string name="settings_style_horizon">টপ বার</string>
     <string name="settings_style_horizon_desc">উপরে নেভিগেশন ট্যাব</string>
-    <string name="appearance_font_and_language">ফন্ট এবং ভাষা</string>
-    <string name="appearance_font_and_language_subtitle">অ্যাপজুড়ে ব্যবহার করার জন্য টাইপফেস এবং লোকেল বেছে নিন</string>
     <string name="cd_selected">নির্বাচিত</string>
     <string name="about_title">সম্পর্কে</string>
     <string name="about_subtitle">অ্যাপের তথ্য, আপডেট এবং লিগ্যাল লিংক</string>
@@ -650,7 +644,6 @@
     <string name="playback_mpv_decoding_label">MPV ডিকোডিং</string>
     <string name="playback_network_label">নেটওয়ার্ক</string>
     <string name="sub_languages_label">ভাষাসমূহ</string>
-    <string name="sub_style_label">স্টাইল</string>
     <string name="autoplay_selected_count">%1$d নির্বাচিত</string>
     <string name="playback_loading_overlay">ওভারলে লোড হচ্ছে</string>
     <string name="playback_loading_overlay_sub">প্রথম ভিডিও ফ্রেম প্রদর্শিত না হওয়া পর্যন্ত লোডিং স্ক্রীন দেখান।</string>
@@ -869,8 +862,6 @@
     <string name="autoplay_regex_matches">স্ট্রিম নাম/শিরোনাম/বিবরণ/অ্যাডন/ইউআরএল এর সাথে মিল। উদাহরণ: 4K|2160p|Remux</string>
     <string name="autoplay_regex_presets">প্রিসেট</string>
     <string name="autoplay_invalid_regex">অবৈধ রেজেক্স প্যাটার্ন</string>
-    <string name="layout_title">লেআউট সেটিংস</string>
-    <string name="layout_subtitle">হোম লেআউট, কন্টেন্ট ভিজিবিলিটি এবং পোস্টার আচরণ অ্যাডজাস্ট করুন</string>
     <string name="layout_classic">ক্লাসিক ভিউ</string>
     <string name="layout_grid">গ্রিড ভিউ</string>
     <string name="layout_modern">মডার্ন ভিউ</string>
@@ -878,21 +869,13 @@
     <string name="layout_grid_desc">একটি হিরো সেকশন সহ ভার্টিকাল গ্রিডে সবকিছু ব্রাউজ করুন</string>
     <string name="layout_modern_desc">দ্রুত ব্রাউজ করার জন্য একটি সিঙ্গেল অ্যাক্টিভ রো সহ ফিক্সড হিরো</string>
     <string name="layout_section_home">হোম লেআউট</string>
-    <string name="layout_section_home_desc">স্ট্রাকচার এবং হিরো সোর্স বেছে নিন।</string>
     <string name="layout_landscape_posters">ল্যান্ডস্কেপ পোস্টার</string>
     <string name="layout_landscape_posters_sub">মডার্ন ভিউয়ের জন্য পোর্ট্রেইট এবং ল্যান্ডস্কেপ কার্ডের মধ্যে সুইচ করুন।</string>
     <string name="layout_hero_catalogs">হিরো ক্যাটালগ</string>
     <string name="layout_hero_catalogs_sub">হিরো কন্টেন্টের জন্য এক বা একাধিক ক্যাটালগ নির্বাচন করুন।</string>
     <string name="layout_section_content">হোম কন্টেন্ট</string>
     <string name="layout_section_content_desc">হোম এবং সার্চে কী দেখা যাবে তা কন্ট্রোল করুন।</string>
-    <string name="layout_section_card_depth_desc">ইমেজ কার্ডে প্রান্তের আলো এবং শিন।</string>
-    <string name="layout_section_custom_poster_desc">একটি এক্সটার্নাল পোস্টার সার্ভিসের আর্টওয়ার্ক ব্যবহার করুন।</string>
-    <string name="layout_collapse_sidebar">সাইডবার কলাপ্স করুন</string>
-    <string name="layout_collapse_sidebar_sub">ডিফল্টরূপে সাইডবার লুকান; ফোকাস করার সময় দেখান।</string>
-    <string name="layout_hide_floating_pill">ফ্লোটিং পিল লুকান</string>
-    <string name="layout_hide_floating_pill_sub">হোম স্ক্রিনে ফ্লোটিং নেভিগেশন ইন্ডিকেটর লুকান।</string>
     <string name="layout_modern_sidebar">মডার্ন সাইডবার</string>
-    <string name="layout_modern_sidebar_sub">ফ্লোটিং সাইডবার নেভিগেশন চালু করুন।</string>
     <string name="layout_modern_sidebar_blur">মডার্ন সাইডবার ব্লার</string>
     <string name="layout_fullscreen_hero_backdrop">ফুলস্ক্রিন হিরো ব্যাকড্রপ</string>
     <string name="layout_fullscreen_hero_backdrop_sub">পুরো স্ক্রিন জুড়ে হিরো ব্যাকড্রপ প্রসারিত করুন।</string>
@@ -929,7 +912,6 @@
     <string name="layout_ratings_hide">হাইড করুন</string>
     <string name="layout_ratings_hide_unwatched">অদেখা হাইড করুন</string>
     <string name="layout_section_streams">স্ট্রিমসমূহ</string>
-    <string name="layout_section_streams_desc">স্ট্রিম রেজাল্ট এবং প্লেয়ার সোর্স প্যানেলের জন্য ডিসপ্লে সেটিংস।</string>
     <string name="layout_section_continue_watching">দেখা চালিয়ে যান</string>
     <string name="layout_section_continue_watching_desc">দেখা চালিয়ে যান সেকশনের জন্য সেটিংস।</string>
     <string name="layout_cw_enabled">দেখা চালিয়ে দেখুন</string>
@@ -983,8 +965,6 @@
     <string name="layout_trailer_muted">মিউট করে ট্রেইলার প্লে করুন</string>
     <string name="layout_trailer_muted_sub_preview">অটো-প্লে প্রিভিউর সময় ট্রেইলারের অডিও মিউট করুন।</string>
     <string name="layout_trailer_muted_sub_expanded">এক্সপ্যান্ডেড কার্ডে ট্রেইলারের অডিও মিউট করুন।</string>
-    <string name="layout_section_card_style">পোস্টার কার্ড</string>
-    <string name="layout_section_card_style_desc">টিউন কার্ডের প্রস্থ এবং কোণার ব্যাসার্ধ।</string>
     <string name="settings_card_depth_title">কার্ডের গভীরতার প্রভাব</string>
     <string name="settings_card_depth_description">গভীরতার সূক্ষ্ম অনুভূতির জন্য ইমেজ কার্ডগুলিতে একটি আলোকিত শীর্ষ প্রান্ত এবং একটি নরম শীন যোগ করে।</string>
     <string name="settings_card_depth_enabled">গভীরতা প্রভাব চালু করুন</string>
@@ -2757,7 +2737,6 @@
 
     <!-- NuvioTV Added Translations -->
     <string name="ambient_mode_title">অ্যাম্বিয়েন্ট মোড</string>
-    <string name="ambient_mode_subtitle">টিভি নিষ্ক্রিয় থাকলে সিনেমা ও টিভি শোর ছবি অথবা আপনার নিজের ছবি দেখান</string>
     <string name="ambient_mode_enabled_subtitle">রিমোটের কোনো ইনপুট ছাড়া নির্দিষ্ট সময় পার হলে স্ক্রিনে ব্যাকড্রপ প্রদর্শন করুন</string>
     <string name="ambient_mode_timeout">চালু হওয়ার সময়</string>
     <string name="ambient_mode_timeout_subtitle">অ্যাম্বিয়েন্ট মোড শুরু হওয়ার আগে কতক্ষণ অপেক্ষা করা হবে</string>

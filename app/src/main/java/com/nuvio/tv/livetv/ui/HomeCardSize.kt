@@ -30,7 +30,7 @@ private fun homeCardSizePrefs(context: Context): LayoutPreferenceDataStore? = ru
     EntryPointAccessors.fromApplication(context.applicationContext, HomeCardSizeEntryPoint::class.java).layoutPreferences()
 }.getOrNull()
 
-/** The poster size in Settings > Layout. */
+/** The poster size in Settings > Themes & Look > Posters & Cards. */
 @Composable
 internal fun rememberHomePosterSetting(): Int {
     val context = LocalContext.current
@@ -41,7 +41,7 @@ internal fun rememberHomePosterSetting(): Int {
 
 /**
  * The size of Home's wide (landscape) cards, for the Sports and Calendar cards: it follows the
- * poster size setting (Settings › Layout) as Home does (ModernHomeContent: width × 1.24 × 1.34, 16:9).
+ * poster size setting (Settings › Themes & Look › Posters & Cards) as Home does (ModernHomeContent: width × 1.24 × 1.34, 16:9).
  */
 @Composable
 internal fun rememberHomeWideCardSize(): DpSize {
@@ -64,7 +64,7 @@ internal fun homePosterCardStyle(posterWidth: Int, corner: Dp): PosterCardStyle 
     return PosterCardStyle(width = width, height = width * 1.5f, cornerRadius = corner, wide = homeWideCardSize(posterWidth).width)
 }
 
-/** [homePosterCardStyle] as set in Settings > Layout, or for the page on screen when it has cards of its own. */
+/** [homePosterCardStyle] as set in Settings > Themes & Look > Posters & Cards, or for the page on screen when it has cards of its own. */
 @Composable
 internal fun rememberHomePosterCardStyle(): PosterCardStyle {
     val context = LocalContext.current

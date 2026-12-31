@@ -32,7 +32,7 @@ internal data class AppPage(val label: String, val icon: ImageVector, val select
 internal data class AppPages(val route: String, val mark: ImageVector, val color: Color, val pages: List<AppPage>, val open: (Int) -> Unit)
 
 /**
- * Settings › Menu Bar › "Contextual Menu Bar" (upright phones, on unless switched off): while nuTube or Music is open
+ * Settings › Themes & Look › Menu Bar › "Contextual Menu Bar" (upright phones, on unless switched off): while nuTube or Music is open
  * the bar at the bottom has that app's Home, Search and Library ([AppBarPages]), and its Menu has all of Nuvio's pages.
  */
 internal object MobileAppBar {
@@ -56,7 +56,7 @@ internal object MobileAppBar {
 
     fun set(context: Context, on: Boolean) { store(context).edit().putBoolean("on", on).apply(); changes++ }
 
-    /** How the bar looks (Settings › Menu Bar › "Navigation Bar"). */
+    /** How the bar looks (Settings › Themes & Look › Menu Bar › "Navigation Bar"). */
     fun style(context: Context): BarStyle {
         changes
         return BarStyle.of(store(context).getString("style", null))
@@ -96,7 +96,7 @@ internal fun MobileAppPagesBar(app: AppPages, onNuvio: (route: String) -> Unit, 
     MobileMoreButton(selected = false, onMore, R.string.phone_app_menu)
 }
 
-/** The setting's row on Settings › Menu Bar. */
+/** The setting's row on Settings › Themes & Look › Menu Bar. */
 @Composable
 internal fun AppBarRow() {
     val context = LocalContext.current

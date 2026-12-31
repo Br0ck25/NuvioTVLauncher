@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="look_black_background">רקע שחור</string>
+    <string name="look_fine_tune">כיוונון עדין</string>
+    <string name="look_one_theme">ערכת נושא אחת בכל מקום</string>
+    <string name="look_same_as_theme">כמו ערכת הנושא</string>
+    <string name="look_posters">פוסטרים וכרטיסים</string>
+    <string name="look_title_pages">דפי כותרים</string>
+    <string name="look_live">שידור חי וספורט</string>
+    <string name="look_player">נגן וכתוביות</string>
+    <string name="look_text">טקסט וגודל</string>
+    <string name="look_modern">מודרני</string>
+    <string name="look_hide_until_opened">הסתרה עד לפתיחה</string>
+    <string name="look_hide_until_opened_sub">סרגל הצד מוסתר עד שעוברים אליו</string>
+    <string name="look_divider_lines">קווי הפרדה</string>
+    <string name="look_divider_lines_sub">קווים דקים בין קבוצות הדפים</string>
+    <string name="look_reset">איפוס: %1$s</string>
+    <string name="look_reset_sub">מחזיר את ההגדרות האלה למצבן המקורי</string>
+    <string name="look_darkness_sub">כמה כהים לוח השידורים וסרגל ההפעלה</string>
+</resources>

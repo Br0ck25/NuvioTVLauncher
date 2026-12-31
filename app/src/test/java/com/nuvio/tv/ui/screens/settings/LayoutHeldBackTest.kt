@@ -18,7 +18,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
-/** Settings › Layout says when Performance Mode turned something off, and a press there turns it back on. */
+/** Settings › Themes & Look › Posters & Cards says when Performance Mode turned something off, and a press there turns it back on. */
 @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
 class LayoutHeldBackTest {
     @get:Rule val mainDispatcher = MainDispatcherRule()

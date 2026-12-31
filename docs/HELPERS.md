@@ -279,7 +279,7 @@ to change a line, change the KDoc.
 - `P2pConsentDialog.kt`
   - `P2pConsentDialog()`
 - `PageCards.kt`
-  - `CardPage`: The pages that can have their own card size and corners (Settings › Layout › Poster Card).
+  - `CardPage`: The pages that can have their own card size and corners (Settings › Themes & Look › Posters & Cards).
   - `OwnCards`: A page's own poster width and corner radius in dp; null follows Home.
   - `PageCardChoices`: Every page's own choices, kept as one setting.
   - `PageCardStyle`: What the page on screen draws its cards with: Home's choices with the page's own on top.
@@ -704,6 +704,7 @@ to change a line, change the KDoc.
   - `LocalThemePalette`
   - `LocalSettingsUiStyle`
   - `LocalNuvioFocusRingStyle`
+  - `LocalPlainPalette`: The colour theme before a theme draws it, for [SkinPreview].
   - `NuvioTheme()`
   - `SettingsTheme()`: Settings pages and everything that opens from them use the theme picked for Settings (docs/THEMES.md).
   - `SkinPreview()`: [content] in the theme [choice], whatever theme is on.

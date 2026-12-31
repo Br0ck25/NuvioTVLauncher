@@ -186,8 +186,6 @@
     <string name="iptv_settings_show_hidden_categories_2">"非表示のカテゴリを表示しますか？"</string>
     <string name="iptv_settings_every_on_demand_category_you_hid_comes_back">"非表示にした On Demand のカテゴリがすべて戻ります。"</string>
     <string name="iptv_settings_show">"表示"</string>
-    <string name="iptv_settings_guide_layout">"番組表のレイアウト"</string>
-    <string name="iptv_settings_what_the_guide_shows_and_how_much_fits">"番組表に表示する内容と表示量"</string>
     <string name="iptv_settings_top_of_the_guide">"番組表の上部"</string>
     <string name="iptv_settings_show_info_panel">"情報パネルを表示"</string>
     <string name="iptv_settings_the_panel_with_the_highlighted_show_s_poster">"選択中の番組のポスター、タイトル、時間、説明を表示するパネル"</string>
@@ -250,7 +248,6 @@
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"視聴したチャンネルの横に 4K、FHD、HD、SD"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"情報バーにフレームレート"</string>
     <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"全画面視聴中、画面サイズの横にチャンネルの滑らかさ（25、30、50、60 FPS）を表示します。スポーツ中継に便利です。"</string>
-    <string name="iptv_settings_look">"見た目"</string>
     <string name="iptv_settings_guide_sports_background">"番組表とスポーツの背景"</string>
     <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"番組表とスポーツハブの背景。カラーテーマに従うか、アプリアイコンの色から選べます。"</string>
     <string name="iptv_settings_highlight_style">"ハイライトのスタイル"</string>
@@ -296,8 +293,6 @@
     <string name="iptv_settings_shortcuts_under_the_play_bar_press_ok_while">"再生バーの下のショートカット: 視聴中に OK、次に下を押します。リストを選べます: 最近視聴（アダルトチャンネルは表示されません）、お気に入り、マイグループ。再生バーからも設定できます: 歯車 › 再生バーのレイアウト。"</string>
     <string name="iptv_settings_1_list">"1 リスト"</string>
     <string name="iptv_settings_1_s_lists">"%1$s リスト"</string>
-    <string name="iptv_settings_play_bar_background">"再生バーの背景"</string>
-    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"再生バーの暗さ。標準や暗いを選ぶと、明るくにぎやかな映像の上でも文字が読みやすくなります。"</string>
     <string name="iptv_settings_info_bar_stays_for">"情報バーの表示時間"</string>
     <string name="iptv_settings_how_long_the_show_info_stays_on_screen">"チャンネル変更や OK を押した後、番組情報が画面に残る時間"</string>
     <string name="iptv_settings_1_s_seconds">"%1$s 秒"</string>
@@ -357,7 +352,6 @@
     <string name="iptv_settings_posters_and_show_info_cleared">"ポスターと番組情報を消去しました"</string>
     <string name="iptv_settings_home_screen_nuvio">"ホーム画面と Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Nuvio のホームの Live TV 行とメニュー"</string>
-    <string name="iptv_settings_rows_on_your_tv_s_home_screen">"テレビのホーム画面の行"</string>
     <string name="iptv_settings_card_shape">"カードの形"</string>
     <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"ランチャーの行に合わせます: Google TV やほとんどのランチャーは横長、ポスターの行は縦長、正方形の行は正方形。各カードにチャンネル、放送中の番組、終了時刻を表示します。"</string>
     <string name="iptv_settings_tall">"縦長"</string>
@@ -770,8 +764,6 @@
     <string name="iptv_side_menu_pages">"ページ"</string>
     <string name="iptv_side_menu_how_the_menu_looks">"メニューの見た目"</string>
     <string name="iptv_side_menu_line_above_live_tv">"Live TVの上の線"</string>
-    <string name="iptv_side_menu_shrink_the_menu_to_fit">"メニューを縮小して収める"</string>
-    <string name="iptv_side_menu_when_there_are_more_pages_than_fit_on">"画面に収まらないほどページが多い場合、メニューが少し小さくなります。"</string>
     <string name="iptv_side_menu_put_back_the_usual_order">"並び順をリセット"</string>
     <string name="iptv_side_menu_discover">ディスカバー</string>
     <string name="iptv_side_menu_on_home">"ホームで"</string>
@@ -921,8 +913,6 @@
     <string name="iptv_settings_open_the_app_on_subtitle">"アプリはこのページで直接開きます。戻ると通常通りメニューが開きます。次回アプリを起動したときに反映されます。"</string>
     <string name="iptv_settings_pages">"ページ"</string>
     <string name="iptv_settings_pages_subtitle">"OKでページのオン／オフを切り替えます。矢印でメニュー内の上下に移動します。設定は常に一番下にあります。"</string>
-    <string name="iptv_settings_line_above_live_tv">"Live TVの上の線"</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"NuvioのページとLive TVのページの間の細い線。"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">"メニューを縮小して収める"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">"画面に収まらないほどページが多い場合、スクロールせずにすべて表示できるようメニューが少し小さくなります。オフ：メニューがスクロールします。"</string>
     <string name="iptv_settings_put_back_the_usual_order">"通常の順序に戻す"</string>

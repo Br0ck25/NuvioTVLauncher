@@ -68,7 +68,7 @@ class MultiviewViewModel @Inject constructor(
         .stateIn(viewModelScope, SharingStarted.Eagerly, "auto")
 
     /** The play bar's darkness ("Bar darkness"), which every panel over the video follows. */
-    val panelBackground: StateFlow<String> = preferences.settings.map { it.panelBackground }
+    val panelBackground: StateFlow<String> = preferences.settings.map { it.guideInfoBackground }
         .stateIn(viewModelScope, SharingStarted.Eagerly, "darker")
 
     /** What the guide's lists are built from; the picker follows the guide's group and channel order. */

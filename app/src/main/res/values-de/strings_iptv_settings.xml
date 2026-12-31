@@ -186,8 +186,6 @@
     <string name="iptv_settings_show_hidden_categories_2">"Ausgeblendete Kategorien anzeigen?"</string>
     <string name="iptv_settings_every_on_demand_category_you_hid_comes_back">"Alle On-Demand-Kategorien, die du ausgeblendet hast, kommen zurück."</string>
     <string name="iptv_settings_show">"Anzeigen"</string>
-    <string name="iptv_settings_guide_layout">"Programmführer-Layout"</string>
-    <string name="iptv_settings_what_the_guide_shows_and_how_much_fits">"Was der Programmführer zeigt und wie viel hineinpasst"</string>
     <string name="iptv_settings_top_of_the_guide">"Oberer Bereich des Programmführers"</string>
     <string name="iptv_settings_show_info_panel">"Infobereich anzeigen"</string>
     <string name="iptv_settings_the_panel_with_the_highlighted_show_s_poster">"Der Bereich mit Poster, Titel, Zeit und Beschreibung der markierten Sendung"</string>
@@ -250,7 +248,6 @@
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"4K, FHD, HD oder SD neben Sendern, die du gesehen hast"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Bildrate in der Infoleiste"</string>
     <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Zeigt im Vollbild neben der Bildgröße, wie flüssig der Sender läuft (25, 30, 50 oder 60 FPS). Praktisch bei Live-Sport."</string>
-    <string name="iptv_settings_look">"Aussehen"</string>
     <string name="iptv_settings_guide_sports_background">"Hintergrund von Programmführer &amp; Sport"</string>
     <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"Der Hintergrund hinter dem TV-Programm und dem Sport-Bereich. Folgt deinem Farbthema, oder wähle eine der App-Symbolfarben."</string>
     <string name="iptv_settings_highlight_style">"Markierungsstil"</string>
@@ -296,8 +293,6 @@
     <string name="iptv_settings_shortcuts_under_the_play_bar_press_ok_while">"Verknüpfungen unter der Wiedergabeleiste: Drücke beim Zuschauen OK, dann Runter. Wähle ihre Listen: Zuletzt gesehen (Erwachsenensender werden nie aufgeführt), Favoriten und beliebige deiner Gruppen. Auch in der Wiedergabeleiste: Zahnrad › Layout der Wiedergabeleiste."</string>
     <string name="iptv_settings_1_list">"1 Liste"</string>
     <string name="iptv_settings_1_s_lists">"%1$s Listen"</string>
-    <string name="iptv_settings_play_bar_background">"Hintergrund der Wiedergabeleiste"</string>
-    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"Wie dunkel die Wiedergabeleiste ist. „Standard“ oder „Dunkel“ machen den Text über hellen, unruhigen Bildern besser lesbar."</string>
     <string name="iptv_settings_info_bar_stays_for">"Infoleiste bleibt für"</string>
     <string name="iptv_settings_how_long_the_show_info_stays_on_screen">"Wie lange die Sendungsinfo nach einem Senderwechsel oder OK sichtbar bleibt"</string>
     <string name="iptv_settings_1_s_seconds">"%1$s Sekunden"</string>
@@ -357,7 +352,6 @@
     <string name="iptv_settings_posters_and_show_info_cleared">"Poster und Sendungsinfos gelöscht"</string>
     <string name="iptv_settings_home_screen_nuvio">"Startbildschirm &amp; Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Die Live-TV-Reihe auf Nuvios Startseite und das Menü"</string>
-    <string name="iptv_settings_rows_on_your_tv_s_home_screen">"Reihen auf dem Startbildschirm deines Fernsehers"</string>
     <string name="iptv_settings_card_shape">"Kartenform"</string>
     <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Passend zur Reihe deines Launchers: Breit für Google TV und die meisten Launcher, Hoch für Poster-Reihen, Quadratisch für quadratische Reihen. Jede Karte zeigt den Sender, was läuft und bis wann."</string>
     <string name="iptv_settings_tall">"Hoch"</string>
@@ -771,8 +765,6 @@
     <string name="iptv_side_menu_pages">"Seiten"</string>
     <string name="iptv_side_menu_how_the_menu_looks">"Wie das Menü aussieht"</string>
     <string name="iptv_side_menu_line_above_live_tv">"Linie über Live TV"</string>
-    <string name="iptv_side_menu_shrink_the_menu_to_fit">"Menü zum Passen verkleinern"</string>
-    <string name="iptv_side_menu_when_there_are_more_pages_than_fit_on">"Wenn mehr Seiten da sind, als auf den Bildschirm passen, wird das Menü etwas kleiner."</string>
     <string name="iptv_side_menu_put_back_the_usual_order">"Reihenfolge zurücksetzen"</string>
     <string name="iptv_side_menu_discover">Entdecken</string>
     <string name="iptv_side_menu_on_home">"Auf Home"</string>
@@ -922,8 +914,6 @@
     <string name="iptv_settings_open_the_app_on_subtitle">"Die App öffnet sich direkt auf dieser Seite; Zurück öffnet wie gewohnt das Menü. Wirkt ab dem nächsten App-Start."</string>
     <string name="iptv_settings_pages">"Seiten"</string>
     <string name="iptv_settings_pages_subtitle">"OK schaltet eine Seite ein oder aus. Die Pfeile bewegen sie im Menü nach oben oder unten. Einstellungen bleibt immer unten."</string>
-    <string name="iptv_settings_line_above_live_tv">"Linie über Live TV"</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"Die dünne Linie zwischen Nuvios Seiten und den Live TV-Seiten."</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">"Menü zum Passen verkleinern"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">"Wenn mehr Seiten da sind, als auf den Bildschirm passen, wird das Menü etwas kleiner, damit alles ohne Scrollen gezeigt wird. Aus: Das Menü scrollt."</string>
     <string name="iptv_settings_put_back_the_usual_order">"Übliche Reihenfolge wiederherstellen"</string>

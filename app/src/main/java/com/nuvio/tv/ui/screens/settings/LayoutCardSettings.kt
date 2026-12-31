@@ -79,6 +79,35 @@ import com.nuvio.tv.ui.components.WideCwStylePreview
 import com.nuvio.tv.ui.components.cardDepthVisual
 import com.nuvio.tv.ui.components.NuvioRowCard
 
+/** How Continue Watching's cards look; nothing with the row off. */
+@Composable
+internal fun LayoutContinueWatchingCardSection(uiState: LayoutSettingsUiState, onEvent: (LayoutSettingsEvent) -> Unit) {
+    if (!uiState.continueWatchingEnabled) return
+    SettingsSectionLabel(text = stringResource(R.string.layout_section_continue_watching))
+    val firstStyleFocusRequester = remember { FocusRequester() }
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .settingsOptionRow(firstStyleFocusRequester),
+        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
+    ) {
+        listOf(
+            ContinueWatchingCardStyle.CARD,
+            ContinueWatchingCardStyle.WIDE,
+            ContinueWatchingCardStyle.POSTER
+        ).forEachIndexed { index, style ->
+            CwStyleCard(
+                style = style,
+                isSelected = uiState.continueWatchingCardStyle == style,
+                onClick = { onEvent(LayoutSettingsEvent.SetContinueWatchingCardStyle(style)) },
+                modifier = Modifier
+                    .weight(1f)
+                    .then(if (index == 0) Modifier.focusRequester(firstStyleFocusRequester) else Modifier)
+            )
+        }
+    }
+}
+
 @Composable
 internal fun LayoutContinueWatchingSection(
     uiState: LayoutSettingsUiState,
@@ -95,29 +124,6 @@ internal fun LayoutContinueWatchingSection(
     )
 
     if (uiState.continueWatchingEnabled) {
-        val firstStyleFocusRequester = remember { FocusRequester() }
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .settingsOptionRow(firstStyleFocusRequester),
-            horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
-        ) {
-            listOf(
-                ContinueWatchingCardStyle.CARD,
-                ContinueWatchingCardStyle.WIDE,
-                ContinueWatchingCardStyle.POSTER
-            ).forEachIndexed { index, style ->
-                CwStyleCard(
-                    style = style,
-                    isSelected = uiState.continueWatchingCardStyle == style,
-                    onClick = { onEvent(LayoutSettingsEvent.SetContinueWatchingCardStyle(style)) },
-                    modifier = Modifier
-                        .weight(1f)
-                        .then(if (index == 0) Modifier.focusRequester(firstStyleFocusRequester) else Modifier)
-                )
-            }
-        }
-
         val episodeThumbnailsApply = uiState.continueWatchingCardStyle != ContinueWatchingCardStyle.POSTER
         SettingsToggleRow(
             title = stringResource(
@@ -204,23 +210,20 @@ internal fun LayoutContinueWatchingSection(
     }
 }
 
-internal fun LayoutSettingsUiState.focusedPosterHasOptions(): Boolean {
-    val modernLandscape = selectedLayout == HomeLayout.MODERN && modernLandscapePostersEnabled
-    return selectedLayout != HomeLayout.GRID && (!modernLandscape || AppFeaturePolicy.inAppTrailerPlaybackEnabled)
-}
+private val LayoutSettingsUiState.modernLandscape: Boolean
+    get() = selectedLayout == HomeLayout.MODERN && modernLandscapePostersEnabled
 
+/** Trailers play in the highlighted poster once it opens up, or in a landscape one. */
+internal fun LayoutSettingsUiState.focusedPosterHasOptions(): Boolean =
+    selectedLayout != HomeLayout.GRID && AppFeaturePolicy.inAppTrailerPlaybackEnabled &&
+        (focusedPosterBackdropExpandEnabled || modernLandscape)
+
+/** Whether the highlighted poster opens up into its artwork. */
 @Composable
-internal fun LayoutFocusedPosterSection(
-    uiState: LayoutSettingsUiState,
-    onEvent: (LayoutSettingsEvent) -> Unit
-) {
-    val isModern = uiState.selectedLayout == HomeLayout.MODERN
-    val isLandscapeActive = uiState.modernLandscapePostersEnabled
-    val isModernLandscape = isModern && isLandscapeActive
-    val showAutoplayRow = AppFeaturePolicy.inAppTrailerPlaybackEnabled &&
-        (uiState.focusedPosterBackdropExpandEnabled || isModernLandscape)
-
-    if (!isModernLandscape) {
+internal fun LayoutExpandPosterSection(uiState: LayoutSettingsUiState, onEvent: (LayoutSettingsEvent) -> Unit) {
+    // A touch screen highlights nothing.
+    if (uiState.selectedLayout == HomeLayout.GRID || com.nuvio.tv.mobile.rememberIsPhoneDevice()) return
+    if (!uiState.modernLandscape) {
         SettingsToggleRow(
             title = stringResource(R.string.layout_expand_poster),
             subtitle = stringResource(
@@ -246,8 +249,16 @@ internal fun LayoutFocusedPosterSection(
             )
         }
     }
+}
 
-    if (showAutoplayRow) {
+@Composable
+internal fun LayoutFocusedPosterSection(
+    uiState: LayoutSettingsUiState,
+    onEvent: (LayoutSettingsEvent) -> Unit
+) {
+    val isModern = uiState.selectedLayout == HomeLayout.MODERN
+
+    if (uiState.focusedPosterHasOptions()) {
         SettingsToggleRow(
             title = stringResource(
                 if (isModern) R.string.layout_autoplay_trailer else R.string.layout_autoplay_trailer_expanded
@@ -302,21 +313,8 @@ internal fun LayoutPosterCardSection(
     uiState: LayoutSettingsUiState,
     onEvent: (LayoutSettingsEvent) -> Unit
 ) {
-    val widthOptions = listOf(
-        PresetOption(stringResource(R.string.layout_preset_compact), 104),
-        PresetOption(stringResource(R.string.layout_preset_dense), 112),
-        PresetOption(stringResource(R.string.layout_preset_standard), 120),
-        PresetOption(stringResource(R.string.layout_preset_balanced), 126),
-        PresetOption(stringResource(R.string.layout_preset_comfort), 134),
-        PresetOption(stringResource(R.string.layout_preset_large), 140)
-    )
-    val radiusOptions = listOf(
-        PresetOption(stringResource(R.string.layout_preset_sharp), 0),
-        PresetOption(stringResource(R.string.layout_preset_subtle), 4),
-        PresetOption(stringResource(R.string.layout_preset_classic), 8),
-        PresetOption(stringResource(R.string.layout_preset_rounded), 12),
-        PresetOption(stringResource(R.string.layout_preset_pill), 16)
-    )
+    val widthOptions = posterWidths()
+    val radiusOptions = posterCorners()
 
     OptionRow(
         title = stringResource(R.string.layout_card_width),
@@ -350,10 +348,6 @@ internal fun LayoutPosterCardSection(
         subtitle = stringResource(R.string.layout_show_library_badge_sub),
         checked = uiState.showLibraryBadge,
         onToggle = { onEvent(LayoutSettingsEvent.SetShowLibraryBadge(!uiState.showLibraryBadge)) }
-    )
-    SettingsResetButton(
-        text = stringResource(R.string.layout_reset_default),
-        onClick = { onEvent(LayoutSettingsEvent.ResetPosterCardStyle) }
     )
 }
 
@@ -921,4 +915,25 @@ private fun ValueChip(
 internal data class PresetOption(
     val label: String,
     val value: Int
+)
+
+/** The widths a poster can have, by name. */
+@Composable
+internal fun posterWidths() = listOf(
+    PresetOption(stringResource(R.string.layout_preset_compact), 104),
+    PresetOption(stringResource(R.string.layout_preset_dense), 112),
+    PresetOption(stringResource(R.string.layout_preset_standard), 120),
+    PresetOption(stringResource(R.string.layout_preset_balanced), 126),
+    PresetOption(stringResource(R.string.layout_preset_comfort), 134),
+    PresetOption(stringResource(R.string.layout_preset_large), 140)
+)
+
+/** The corners a poster can have, by name. */
+@Composable
+internal fun posterCorners() = listOf(
+    PresetOption(stringResource(R.string.layout_preset_sharp), 0),
+    PresetOption(stringResource(R.string.layout_preset_subtle), 4),
+    PresetOption(stringResource(R.string.layout_preset_classic), 8),
+    PresetOption(stringResource(R.string.layout_preset_rounded), 12),
+    PresetOption(stringResource(R.string.layout_preset_pill), 16)
 )

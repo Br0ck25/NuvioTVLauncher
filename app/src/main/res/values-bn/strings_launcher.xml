@@ -187,7 +187,6 @@
     <string name="quick_settings_audio_output">"অডিও আউটপুট"</string>
     <string name="quick_settings_accessibility">"অ্যাক্সেসিবিলিটি"</string>
     <string name="quick_settings_google_home">"Google Home"</string>
-    <string name="launcher_settings_section_clock_weather">"কুইক সেটিংস"</string>
     <string name="launcher_settings_clock_format_desc">"হোমে, কুইক সেটিংসে ও স্ক্রিনসেভারে। স্বয়ংক্রিয় টিভির তারিখ ও সময়ের সেটিং অনুসরণ করে।"</string>
     <string name="launcher_settings_clock_12">"12 ঘণ্টা"</string>
     <string name="launcher_settings_clock_24">"24 ঘণ্টা"</string>
@@ -367,7 +366,6 @@
     <string name="layout_hero_landing">"পূর্ণ হিরো ক্যারোসেল"</string>
     <string name="layout_hero_landing_sub">"হোম পূর্ণ স্ক্রিনের হিরো ক্যারোসেল দিয়ে খোলে, নিচে আপনার সারিগুলো একটু দেখা যায়। সারি থেকে উপরে গেলে এতে ফেরে।"</string>
     <string name="launcher_settings_section_apps_desc">"হোমের অ্যাপ সারি ও অ্যাপ পেজ: টাইলের স্টাইল, আকার, ব্যাকগ্রাউন্ড ও আইকন প্যাক।"</string>
-    <string name="launcher_settings_section_clock_weather_desc">"হোমের উপরে কী দেখাবে ও কোন ক্রমে, আর সেখানে ও অ্যাম্বিয়েন্ট মোডে ঘড়ি ও আবহাওয়া।"</string>
     <string name="launcher_settings_section_now_playing_desc">"কিছু চলার সময় হোম কী দেখায়।"</string>
     <string name="now_playing_next">"পরবর্তী"</string>
     <plurals name="apps_hidden_note">
@@ -425,15 +423,11 @@
     <string name="performance_mode_on">চালু</string>
     <string name="performance_mode_off">বন্ধ</string>
     <string name="appearance_launcher_theme">লঞ্চার থিম</string>
-    <string name="appearance_launcher_theme_subtitle">সেটিংস ছাড়া সব জায়গায় মেনু, বোতাম ও প্যানেলের চেহারা</string>
     <string name="appearance_settings_theme">সেটিংস থিম</string>
     <string name="appearance_settings_theme_subtitle">সেটিংস স্ক্রিন ও তার মেনুর চেহারা</string>
     <string name="theme_classic">Classic</string>
-    <string name="theme_classic_desc">রঙিন ফোকাস প্রান্তসহ নিরেট গাঢ় প্যানেল</string>
     <string name="theme_glass">Glass</string>
-    <string name="theme_glass_desc">মৃদু হাইলাইটসহ ঝাপসা স্বচ্ছ প্যানেল</string>
     <string name="theme_material">Material</string>
-    <string name="theme_material_desc">আপনার অ্যাকসেন্ট রঙে নিরেট টোনাল পৃষ্ঠ ও স্পষ্ট আকৃতি</string>
     <string name="cameras_title">ক্যামেরা</string>
     <string name="cameras_empty">বাড়ির ক্যামেরা এখানে পুরো স্ক্রিনে বা যা দেখছেন তার উপরে ছোট উইন্ডোতে দেখুন।</string>
     <string name="cameras_hold_hint">আরও বিকল্পের জন্য ক্যামেরায় OK ধরে রাখুন।</string>
@@ -537,8 +531,6 @@
     <string name="ambient_mode_album_subtitle">এই ডিভাইসে বা USB ড্রাইভে থাকা কোন ছবির ফোল্ডার দেখানো হবে।</string>
     <string name="ambient_mode_album_all">সব ছবি</string>
     <string name="ambient_mode_album_missing">পাওয়া যায়নি</string>
-    <string name="side_menu_line_above_nutube">nuTube-এর উপরে রেখা</string>
-    <string name="side_menu_line_above_nutube_desc">"সাইড মেনুতে nuTube-এর উপরের সরু রেখা।"</string>
     <string name="side_menu_logo">লোগো</string>
     <string name="side_menu_logo_desc">"সাইড মেনুর উপরে Nuvio Launcher-এর লোগো, অ্যাপ আইকনের জন্য বাছা রঙে।"</string>
     <string name="launcher_settings_interface_size">ইন্টারফেসের আকার</string>

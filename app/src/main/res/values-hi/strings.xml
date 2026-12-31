@@ -12,7 +12,7 @@
     <string name="error_state_possible_fix">संभावित समाधान: %1$s</string>
     <string name="error_state_fix_retry_soon">कृपया थोड़ी देर बाद फिर से कोशिश करें।</string>
     <string name="error_state_issue_no_metadata_any_addon">इस आईडी के लिए डिटेल्स लोड नहीं हो सकीं क्योंकि किसी भी इंस्टॉल किए गए ऐड-ऑन ने मेटाडेटा नहीं दिया।</string>
-    <string name="error_state_fix_no_metadata_any_addon">कोई दूसरा ऐड-ऑन आज़माएँ, लेआउट सेटिंग्स में "बाहरी ऐड-ऑन से मेटा को प्राथमिकता दें" बंद करें, या सुनिश्चित करें कि कोई इंस्टॉल किया हुआ ऐड-ऑन इस आईडी को सपोर्ट करता है।</string>
+    <string name="error_state_fix_no_metadata_any_addon">कोई दूसरा ऐड-ऑन आज़माएँ, होम कंटेंट सेटिंग्स में "बाहरी ऐड-ऑन से मेटा को प्राथमिकता दें" बंद करें, या सुनिश्चित करें कि कोई इंस्टॉल किया हुआ ऐड-ऑन इस आईडी को सपोर्ट करता है।</string>
     <string name="error_state_prefix_no_supported_metadata">कोई भी इंस्टॉल किया हुआ ऐड-ऑन इसके लिए मेटाडेटा सपोर्ट नहीं करता</string>
     <string name="error_state_prefix_no_addon_for_id">किसी भी इंस्टॉल किए गए ऐड-ऑन के लिए मेटाडेटा प्रदान नहीं किया₹ id=</string>
     <string name="error_state_fix_no_supported_metadata">ऐसा ऐड-ऑन इंस्टॉल या अपडेट करें जो इस कंटेंट टाइप को सपोर्ट करता हो, फिर दोबारा कोशिश करें।</string>
@@ -154,8 +154,8 @@
     <string name="appearance_font_subtitle">अपना पसंदीदा फ़ॉन्ट चुनें</string>
     <string name="appearance_font_dialog_title">फ़ॉन्ट चुनें</string>
     <!-- ThemeSettingsScreen -->
-    <string name="appearance_title">दिखावट</string>
-    <string name="appearance_subtitle">अपना रंग थीम, फ़ॉन्ट और भाषा चुनें</string>
+    <string name="appearance_title">थीम और रूप</string>
+    <string name="appearance_subtitle">आपकी थीम, और ऐप का हर हिस्सा कैसा दिखता है</string>
     <string name="cd_selected">चयनित</string>
     <!-- AboutScreen -->
     <string name="about_title">ऐप के बारे में</string>
@@ -318,8 +318,6 @@
     <string name="autoplay_regex_presets">प्रीसेट</string>
     <string name="autoplay_invalid_regex">अमान्य regex पैटर्न</string>
     <!-- LayoutSettingsScreen -->
-    <string name="layout_title">लेआउट सेटिंग्स</string>
-    <string name="layout_subtitle">होम लेआउट, कंटेंट दृश्यता और पोस्टर व्यवहार समायोजित करें</string>
     <string name="layout_classic">क्लासिक व्यू</string>
     <string name="layout_grid">ग्रिड व्यू</string>
     <string name="layout_modern">मॉडर्न व्यू</string>
@@ -327,17 +325,13 @@
     <string name="layout_grid_desc">हीरो सेक्शन के साथ वर्टिकल ग्रिड में सब कुछ ब्राउज़ करें</string>
     <string name="layout_modern_desc">तेज़ ब्राउज़िंग के लिए एक सक्रिय रो के साथ फिक्स्ड हीरो</string>
     <string name="layout_section_home">होम लेआउट</string>
-    <string name="layout_section_home_desc">स्ट्रक्चर और हीरो सोर्स चुनें।</string>
     <string name="layout_landscape_posters">लैंडस्केप पोस्टर</string>
     <string name="layout_landscape_posters_sub">मॉडर्न व्यू के लिए पोर्ट्रेट और लैंडस्केप कार्ड के बीच स्विच करें।</string>
     <string name="layout_hero_catalogs">हीरो कैटलॉग</string>
     <string name="layout_hero_catalogs_sub">हीरो कंटेंट के लिए एक या अधिक कैटलॉग चुनें।</string>
     <string name="layout_section_content">होम कंटेंट</string>
     <string name="layout_section_content_desc">होम और सर्च में क्या दिखाई देगा इसे नियंत्रित करें।</string>
-    <string name="layout_collapse_sidebar">साइडबार छुपाएँ</string>
-    <string name="layout_collapse_sidebar_sub">डिफ़ॉल्ट रूप से साइडबार छुपाएँ; फोकस होने पर दिखाएँ।</string>
     <string name="layout_modern_sidebar">मॉडर्न साइडबार</string>
-    <string name="layout_modern_sidebar_sub">फ्लोटिंग साइडबार नेविगेशन सक्षम करें।</string>
     <string name="layout_modern_sidebar_blur">मॉडर्न साइडबार ब्लर</string>
     <string name="layout_show_hero">हीरो सेक्शन दिखाएँ</string>
     <string name="layout_show_hero_sub">होम के शीर्ष पर हीरो कैरोसेल दिखाएँ।</string>
@@ -374,8 +368,6 @@
     <string name="layout_trailer_muted">म्यूट ट्रेलर चलाएँ</string>
     <string name="layout_trailer_muted_sub_preview">ऑटो-प्ले प्रिव्यू के दौरान ट्रेलर ऑडियो म्यूट करें।</string>
     <string name="layout_trailer_muted_sub_expanded">विस्तारित कार्ड में ट्रेलर ऑडियो म्यूट करें।</string>
-    <string name="layout_section_card_style">पोस्टर कार्ड</string>
-    <string name="layout_section_card_style_desc">कार्ड चौड़ाई और कॉर्नर रेडियस समायोजित करें।</string>
     <string name="layout_open">खुला</string>
     <string name="layout_closed">बंद</string>
     <string name="layout_trailer_location">मॉडर्न ट्रेलर प्लेबैक स्थान</string>
@@ -1010,18 +1002,13 @@
     <string name="custom_theme_remote_hint">"← → बदलें   ·   ↑ ↓ आगे बढ़ें   ·   तेज़ी से बदलने के लिए दबाए रखें"</string>
     <string name="custom_theme_preview">"पूर्वावलोकन"</string>
     <string name="custom_theme_preview_ring">"फ़ोकस वाला आइटम"</string>
-    <string name="appearance_amoled_mode">"AMOLED मोड"</string>
     <string name="appearance_amoled_mode_subtitle">"ऐप के बैकग्राउंड में शुद्ध काला रंग इस्तेमाल करें"</string>
-    <string name="appearance_amoled_surfaces_mode">"शुद्ध काली सतहें"</string>
     <string name="appearance_amoled_surfaces_mode_subtitle">"कार्ड, पैनल और कंटेनर भी शुद्ध काले करें"</string>
     <string name="appearance_startup_splash">"स्टार्टअप स्क्रीन"</string>
     <string name="appearance_startup_splash_subtitle">"प्रोफ़ाइल चुनने के बाद लोगो और लोडिंग संकेतक दिखाएँ"</string>
     <string name="appearance_settings_style">"सेटिंग्स की शैली"</string>
     <string name="appearance_settings_style_subtitle">"चुनें कि सेटिंग्स स्क्रीन कैसे दिखें"</string>
-    <string name="appearance_launcher_artwork">"लॉन्चर आर्टवर्क"</string>
-    <string name="appearance_launcher_artwork_subtitle">"चुनें कि आपके टीवी की होम स्क्रीन पर Nuvio कैसा दिखे"</string>
     <string name="ambient_mode_title">"एंबिएंट मोड"</string>
-    <string name="ambient_mode_subtitle">टीवी निष्क्रिय होने पर फ़िल्मों और टीवी शो की तस्वीरें या अपनी फ़ोटो दिखाएं</string>
     <string name="ambient_mode_enabled_subtitle">"कुछ देर तक रिमोट न चलाने पर स्क्रीन पर बैकड्रॉप दिखाएँ"</string>
     <string name="ambient_mode_timeout">"इतनी देर बाद शुरू"</string>
     <string name="ambient_mode_timeout_subtitle">"एंबिएंट मोड शुरू होने से पहले कितनी देर रुकें"</string>
@@ -1069,8 +1056,6 @@
     <string name="settings_style_zen_desc">"सरल, सपाट लेआउट"</string>
     <string name="settings_style_horizon">"ऊपरी पट्टी"</string>
     <string name="settings_style_horizon_desc">"नेविगेशन टैब ऊपर"</string>
-    <string name="appearance_font_and_language">"फ़ॉन्ट और भाषा"</string>
-    <string name="appearance_font_and_language_subtitle">"पूरे ऐप में इस्तेमाल होने वाला फ़ॉन्ट और भाषा चुनें"</string>
     <string name="about_update_banner_title">"ऑटोमैटिक अपडेट बैनर"</string>
     <string name="about_update_banner_subtitle">"नया वर्शन उपलब्ध होने पर बैनर दिखाएँ"</string>
     <string name="about_update_auto_install_title">"अपडेट अपने-आप इंस्टॉल करें"</string>
@@ -1371,7 +1356,6 @@
     <string name="playback_dv_hdr_label">"Dolby Vision और HDR"</string>
     <string name="playback_mpv_decoding_label">"MPV डिकोडिंग"</string>
     <string name="sub_languages_label">"भाषाएँ"</string>
-    <string name="sub_style_label">"शैली"</string>
     <string name="autoplay_selected_count">"%1$d चुने गए"</string>
     <string name="playback_parental_guide">"कंटेंट चेतावनी"</string>
     <string name="playback_parental_guide_sub">"प्लेबैक शुरू होने पर अभिभावक मार्गदर्शन ओवरले दिखाएँ।"</string>
@@ -1539,12 +1523,8 @@
     <string name="autoplay_next_episode_fallback_sub">"बिंज ग्रुप न मिले तो पहली उपलब्ध स्ट्रीम अपने-आप चुनें। बंद होने पर इसके बजाय स्ट्रीम पिकर दिखता है।"</string>
     <string name="autoplay_reuse_binge_group">"बिंज ग्रुप दोबारा इस्तेमाल करें"</string>
     <string name="autoplay_reuse_binge_group_sub">"पिछला बिंज ग्रुप याद रखें और अलग सत्रों में दोबारा इस्तेमाल करें (देखना जारी रखें, विवरण आदि)।"</string>
-    <string name="layout_section_card_depth_desc">"इमेज कार्ड पर किनारे की रोशनी और चमक।"</string>
-    <string name="layout_section_custom_poster_desc">"बाहरी पोस्टर सेवा का आर्टवर्क इस्तेमाल करें।"</string>
     <string name="layout_hide_calendar">"कैलेंडर छिपाएँ"</string>
     <string name="layout_hide_calendar_sub">"साइडबार से कैलेंडर हटाएँ।"</string>
-    <string name="layout_hide_floating_pill">"फ़्लोटिंग पिल छिपाएँ"</string>
-    <string name="layout_hide_floating_pill_sub">"होम स्क्रीन पर तैरता नेविगेशन संकेतक छिपाएँ।"</string>
     <string name="layout_fullscreen_hero_backdrop">"फ़ुलस्क्रीन हीरो बैकड्रॉप"</string>
     <string name="layout_fullscreen_hero_backdrop_sub">"हीरो बैकड्रॉप को पूरी स्क्रीन पर फैलाएँ।"</string>
     <string name="layout_classic_focus_gradient">"फ़ोकस वाले आइटम का ग्रेडिएंट"</string>
@@ -1563,7 +1543,6 @@
     <string name="layout_episode_ratings_sub">"चुनें कि कौन-सी एपिसोड रेटिंग दिखें।"</string>
     <string name="layout_ratings_hide_unwatched">"अनदेखे की छिपाएँ"</string>
     <string name="layout_section_streams">"स्ट्रीम"</string>
-    <string name="layout_section_streams_desc">"स्ट्रीम नतीजों और प्लेयर के सोर्स पैनल की डिस्प्ले सेटिंग्स।"</string>
     <string name="layout_section_continue_watching_desc">"देखना जारी रखें सेक्शन की सेटिंग्स।"</string>
     <string name="layout_cw_enabled">"देखना जारी रखें दिखाएँ"</string>
     <string name="layout_cw_enabled_sub">"होम स्क्रीन पर देखना जारी रखें पंक्ति दिखाएँ।"</string>

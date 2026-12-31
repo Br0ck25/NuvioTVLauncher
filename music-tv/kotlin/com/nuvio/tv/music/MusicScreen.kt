@@ -885,7 +885,7 @@ fun MusicScreen(
 internal fun MusicTextTheme(content: @Composable () -> Unit) {
     val base = LocalTextStyle.current
     val density = LocalDensity.current
-    // Music's text follows the app's font (Settings > Appearance > Fonts) like the other pages.
+    // Music's text follows the app's font (Settings > Themes & Look > Text & Size) like the other pages.
     androidx.tv.material3.MaterialTheme.typography.bodyMedium.fontFamily?.let { MusicFonts.family = it }
     CompositionLocalProvider(
         LocalNuvioDensity provides density,

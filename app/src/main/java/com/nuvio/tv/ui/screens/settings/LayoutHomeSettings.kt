@@ -2,6 +2,13 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import androidx.compose.foundation.text.InlineTextContent
+import androidx.compose.foundation.text.appendInlineContent
+import androidx.compose.ui.text.Placeholder
+import androidx.compose.ui.text.PlaceholderVerticalAlign
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.rememberLazyListState
 import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinFocusFill
@@ -10,9 +17,11 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -45,7 +54,6 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
-import com.nuvio.tv.core.performance.PerformanceMode
 import com.nuvio.tv.domain.model.HomeImdbRatingsVisibility
 import com.nuvio.tv.domain.model.HomeLayout
 import com.nuvio.tv.ui.components.ClassicLayoutPreview
@@ -53,6 +61,7 @@ import com.nuvio.tv.ui.components.GridLayoutPreview
 import com.nuvio.tv.ui.components.ModernLayoutPreview
 import com.nuvio.tv.ui.components.NuvioRowCard
 
+/** Themes & Look > Home. */
 @Composable
 internal fun LayoutHomeLayoutSection(
     uiState: LayoutSettingsUiState,
@@ -62,6 +71,7 @@ internal fun LayoutHomeLayoutSection(
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .height(IntrinsicSize.Max)
             .settingsOptionRow(firstHomeLayoutFocusRequester),
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
     ) {
@@ -72,13 +82,11 @@ internal fun LayoutHomeLayoutSection(
                 onClick = { onEvent(LayoutSettingsEvent.SelectLayout(layout)) },
                 modifier = Modifier
                     .weight(1f)
+                    .fillMaxHeight()
                     .then(if (index == 0) Modifier.focusRequester(firstHomeLayoutFocusRequester) else Modifier)
             )
         }
     }
-
-    // The phone has its own layout, which isn't scaled.
-    if (!com.nuvio.tv.mobile.rememberIsMobileView()) HomeSizeRows()
 
     if (uiState.selectedLayout == HomeLayout.MODERN) {
         SettingsToggleRow(
@@ -125,42 +133,51 @@ internal fun LayoutHomeLayoutSection(
             checked = uiState.heroSectionEnabled,
             onToggle = { onEvent(LayoutSettingsEvent.SetHeroSectionEnabled(!uiState.heroSectionEnabled)) }
         )
-        if (uiState.heroSectionEnabled && uiState.availableCatalogs.isNotEmpty()) {
-            Text(
-                text = stringResource(R.string.layout_hero_catalogs),
-                style = MaterialTheme.typography.labelLarge,
-                color = NuvioTheme.colors.TextSecondary
-            )
-            Text(
-                text = stringResource(R.string.layout_hero_catalogs_sub),
-                style = MaterialTheme.typography.bodySmall,
-                color = NuvioTheme.colors.TextTertiary
-            )
-            val firstHeroCatalogFocusRequester = remember { FocusRequester() }
-            val catalogRow = rememberLazyListState()
-            LazyRow(
-                modifier = Modifier.rowEdgeFade(catalogRow).settingsOptionRow(firstHeroCatalogFocusRequester),
-                state = catalogRow,
-                contentPadding = PaddingValues(end = NuvioTheme.spacing.sm),
-                horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
-            ) {
-                itemsIndexed(
-                    items = uiState.availableCatalogs,
-                    key = { _, catalog -> catalog.key }
-                ) { catalogIndex, catalog ->
-                    CatalogChip(
-                        catalogInfo = catalog,
-                        isSelected = catalog.key in uiState.heroCatalogKeys,
-                        onClick = { onEvent(LayoutSettingsEvent.ToggleHeroCatalog(catalog.key)) },
-                        modifier = if (catalogIndex == 0) {
-                            Modifier.focusRequester(firstHeroCatalogFocusRequester)
-                        } else {
-                            Modifier
-                        }
-                    )
-                }
+    }
+}
+
+/** The ratings on Home's posters and hero. */
+@Composable
+internal fun LayoutHomeRatingsSection(uiState: LayoutSettingsUiState, onEvent: (LayoutSettingsEvent) -> Unit) {
+    SettingsToggleRow(
+        title = stringResource(R.string.layout_overall_ratings),
+        subtitle = stringResource(
+            if (uiState.homeImdbRatingsVisibility.showRatings) {
+                R.string.layout_overall_ratings_sub_on
+            } else {
+                R.string.layout_overall_ratings_sub_off
             }
+        ),
+        checked = uiState.homeImdbRatingsVisibility.showRatings,
+        onToggle = {
+            val visibility = if (uiState.homeImdbRatingsVisibility.showRatings) {
+                HomeImdbRatingsVisibility.HIDE_ALL
+            } else {
+                HomeImdbRatingsVisibility.SHOW_ALL
+            }
+            onEvent(LayoutSettingsEvent.SetHomeImdbRatingsVisibility(visibility))
         }
+    )
+}
+
+/** The names under the posters: Modern Home keeps its own choice. */
+@Composable
+internal fun LayoutPosterLabelsSection(uiState: LayoutSettingsUiState, onEvent: (LayoutSettingsEvent) -> Unit) {
+    if (uiState.selectedLayout == HomeLayout.MODERN) {
+        SettingsToggleRow(
+            title = stringResource(R.string.layout_poster_labels),
+            subtitle = stringResource(R.string.layout_modern_poster_labels_sub),
+            checked = uiState.modernPosterLabelsEnabled,
+            onToggle = { onEvent(LayoutSettingsEvent.SetModernPosterLabelsEnabled(!uiState.modernPosterLabelsEnabled)) }
+        )
+    }
+    if (uiState.selectedLayout != HomeLayout.MODERN) {
+        SettingsToggleRow(
+            title = stringResource(R.string.layout_poster_labels),
+            subtitle = stringResource(R.string.layout_poster_labels_sub),
+            checked = uiState.posterLabelsEnabled,
+            onToggle = { onEvent(LayoutSettingsEvent.SetPosterLabelsEnabled(!uiState.posterLabelsEnabled)) }
+        )
     }
 }
 
@@ -185,7 +202,7 @@ internal fun LayoutRowNamesSection(uiState: LayoutSettingsUiState, onEvent: (Lay
 
 /** How big Home and its text are. */
 @Composable
-private fun HomeSizeRows() {
+internal fun HomeSizeRows() {
     val context = LocalContext.current
     val size = HomeSize.remembered()
     SliderSettingsItem(
@@ -221,23 +238,6 @@ internal fun LayoutHomeContentSection(
     uiState: LayoutSettingsUiState,
     onEvent: (LayoutSettingsEvent) -> Unit
 ) {
-    if (uiState.selectedLayout == HomeLayout.MODERN) {
-        SettingsToggleRow(
-            title = stringResource(R.string.layout_poster_labels),
-            subtitle = stringResource(R.string.layout_modern_poster_labels_sub),
-            checked = uiState.modernPosterLabelsEnabled,
-            onToggle = { onEvent(LayoutSettingsEvent.SetModernPosterLabelsEnabled(!uiState.modernPosterLabelsEnabled)) }
-        )
-    }
-    if (uiState.selectedLayout != HomeLayout.MODERN) {
-        SettingsToggleRow(
-            title = stringResource(R.string.layout_poster_labels),
-            subtitle = stringResource(R.string.layout_poster_labels_sub),
-            checked = uiState.posterLabelsEnabled,
-            onToggle = { onEvent(LayoutSettingsEvent.SetPosterLabelsEnabled(!uiState.posterLabelsEnabled)) }
-        )
-    }
-    LayoutRowNamesSection(uiState, onEvent)
     if (!com.nuvio.tv.mobile.MobileMode.scaffoldShown) {
         CollectionItemPreviewSetting(uiState, onEvent)
     }
@@ -247,25 +247,42 @@ internal fun LayoutHomeContentSection(
         checked = uiState.hideUnreleasedContent,
         onToggle = { onEvent(LayoutSettingsEvent.SetHideUnreleasedContent(!uiState.hideUnreleasedContent)) }
     )
-    SettingsToggleRow(
-        title = stringResource(R.string.layout_overall_ratings),
-        subtitle = stringResource(
-            if (uiState.homeImdbRatingsVisibility.showRatings) {
-                R.string.layout_overall_ratings_sub_on
-            } else {
-                R.string.layout_overall_ratings_sub_off
+    if (uiState.selectedLayout != HomeLayout.MODERN && uiState.heroSectionEnabled && uiState.availableCatalogs.isNotEmpty()) {
+        Text(
+            text = stringResource(R.string.layout_hero_catalogs),
+            style = MaterialTheme.typography.labelLarge,
+            color = NuvioTheme.colors.TextSecondary
+        )
+        Text(
+            text = stringResource(R.string.layout_hero_catalogs_sub),
+            style = MaterialTheme.typography.bodySmall,
+            color = NuvioTheme.colors.TextTertiary
+        )
+        val firstHeroCatalogFocusRequester = remember { FocusRequester() }
+        val catalogRow = rememberLazyListState()
+        LazyRow(
+            modifier = Modifier.rowEdgeFade(catalogRow).settingsOptionRow(firstHeroCatalogFocusRequester),
+            state = catalogRow,
+            contentPadding = PaddingValues(end = NuvioTheme.spacing.sm),
+            horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
+        ) {
+            itemsIndexed(
+                items = uiState.availableCatalogs,
+                key = { _, catalog -> catalog.key }
+            ) { catalogIndex, catalog ->
+                CatalogChip(
+                    catalogInfo = catalog,
+                    isSelected = catalog.key in uiState.heroCatalogKeys,
+                    onClick = { onEvent(LayoutSettingsEvent.ToggleHeroCatalog(catalog.key)) },
+                    modifier = if (catalogIndex == 0) {
+                        Modifier.focusRequester(firstHeroCatalogFocusRequester)
+                    } else {
+                        Modifier
+                    }
+                )
             }
-        ),
-        checked = uiState.homeImdbRatingsVisibility.showRatings,
-        onToggle = {
-            val visibility = if (uiState.homeImdbRatingsVisibility.showRatings) {
-                HomeImdbRatingsVisibility.HIDE_ALL
-            } else {
-                HomeImdbRatingsVisibility.SHOW_ALL
-            }
-            onEvent(LayoutSettingsEvent.SetHomeImdbRatingsVisibility(visibility))
         }
-    )
+    }
     // Grid only shows descriptions in the hero carousel, Classic also in expanded cards.
     if (
         uiState.selectedLayout == HomeLayout.MODERN ||
@@ -279,42 +296,6 @@ internal fun LayoutHomeContentSection(
             onToggle = {
                 onEvent(LayoutSettingsEvent.SetHeroDescriptionAutoScrollEnabled(!uiState.heroDescriptionAutoScrollEnabled))
             }
-        )
-    }
-}
-
-@Composable
-internal fun LayoutSidebarSection(
-    uiState: LayoutSettingsUiState,
-    onEvent: (LayoutSettingsEvent) -> Unit
-) {
-    val touch = com.nuvio.tv.mobile.rememberIsPhoneDevice() // Always the modern menu with its pill there
-    if (!touch) SettingsToggleRow(
-        title = stringResource(R.string.layout_modern_sidebar),
-        subtitle = stringResource(R.string.layout_modern_sidebar_sub),
-        checked = uiState.modernSidebarEnabled,
-        onToggle = { onEvent(LayoutSettingsEvent.SetModernSidebarEnabled(!uiState.modernSidebarEnabled)) }
-    )
-    if (uiState.modernSidebarEnabled || touch) {
-        if (com.nuvio.tv.mobile.rememberMenuBlurs()) {
-            SidebarGlassRow(
-                glass = uiState.shownSidebarGlass,
-                heldBack = PerformanceMode.Effect.MENU_BLUR in uiState.heldBack,
-                onGlassSelected = { onEvent(LayoutSettingsEvent.SetModernSidebarGlass(it)) }
-            )
-        }
-        if (!touch) SettingsToggleRow(
-            title = stringResource(R.string.layout_hide_floating_pill),
-            subtitle = stringResource(R.string.layout_hide_floating_pill_sub),
-            checked = uiState.sidebarCollapsedByDefault,
-            onToggle = { onEvent(LayoutSettingsEvent.SetSidebarCollapsed(!uiState.sidebarCollapsedByDefault)) }
-        )
-    } else {
-        SettingsToggleRow(
-            title = stringResource(R.string.layout_collapse_sidebar),
-            subtitle = stringResource(R.string.layout_collapse_sidebar_sub),
-            checked = uiState.sidebarCollapsedByDefault,
-            onToggle = { onEvent(LayoutSettingsEvent.SetSidebarCollapsed(!uiState.sidebarCollapsedByDefault)) }
         )
     }
 }
@@ -350,12 +331,13 @@ private fun LayoutCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(10.dp),
+                .padding(horizontal = NuvioTheme.spacing.xs, vertical = 10.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .padding(horizontal = 6.dp)
                     .height(112.dp)
             ) {
                 when (layout) {
@@ -376,33 +358,34 @@ private fun LayoutCard(
 
             Spacer(modifier = Modifier.height(6.dp))
 
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.Center
-            ) {
-                if (isSelected) {
-                    Icon(
-                        imageVector = Icons.Default.Check,
-                        contentDescription = null,
-                        tint = NuvioTheme.colors.FocusRing,
-                        modifier = Modifier
-                            .size(NuvioTheme.spacing.lg)
-                            .padding(end = 6.dp)
-                    )
+            val name = stringResource(
+                when (layout) {
+                    HomeLayout.CLASSIC -> R.string.layout_classic
+                    HomeLayout.GRID -> R.string.layout_grid
+                    HomeLayout.MODERN -> R.string.layout_modern
                 }
-                Text(
-                    text = when (layout) {
-                        HomeLayout.CLASSIC -> stringResource(R.string.layout_classic)
-                        HomeLayout.GRID -> stringResource(R.string.layout_grid)
-                        HomeLayout.MODERN -> stringResource(R.string.layout_modern)
-                    },
-                    style = MaterialTheme.typography.labelLarge,
-                    color = if (isSelected || isFocused) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary
-                )
-            }
+            )
+            val style = MaterialTheme.typography.labelLarge
+            Text(
+                text = buildAnnotatedString { // The tick wraps with the words, so a narrow card never breaks one in two
+                    if (isSelected) {
+                        appendInlineContent(TICK)
+                        append(" ")
+                    }
+                    append(name)
+                },
+                inlineContent = mapOf(TICK to InlineTextContent(Placeholder(style.fontSize, style.fontSize, PlaceholderVerticalAlign.TextCenter)) {
+                    Icon(Icons.Default.Check, null, Modifier.fillMaxSize(), tint = NuvioTheme.colors.FocusRing)
+                }),
+                style = style,
+                textAlign = TextAlign.Center,
+                color = if (isSelected || isFocused) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary
+            )
         }
     }
 }
+
+private const val TICK = "tick"
 
 @Composable
 private fun CatalogChip(

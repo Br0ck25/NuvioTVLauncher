@@ -2,7 +2,6 @@ package com.nuvio.tv.ui.screens.settings
 
 import com.nuvio.tv.ui.theme.NuvioTheme
 
-import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -25,17 +23,14 @@ import androidx.compose.material.icons.filled.Reorder
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.R
-import com.nuvio.tv.ui.screens.addon.QrCodeOverlay
 
 @Composable
 fun LayoutSettingsScreen(
@@ -45,8 +40,8 @@ fun LayoutSettingsScreen(
     BackHandler { onBackPress() }
 
     SettingsStandaloneScaffold(
-        title = stringResource(R.string.layout_title),
-        subtitle = stringResource(R.string.layout_subtitle)
+        title = stringResource(R.string.layout_section_content),
+        subtitle = stringResource(R.string.layout_section_content_desc)
     ) {
         LayoutSettingsContent(viewModel = viewModel)
     }
@@ -56,21 +51,16 @@ fun LayoutSettingsScreen(
 fun LayoutSettingsContent(
     viewModel: LayoutSettingsViewModel = hiltViewModel(),
     initialFocusRequester: FocusRequester? = null,
-    essentialMode: Boolean = false,
     onNavigateToCatalogOrder: (() -> Unit)? = null,
     onNavigateToCollections: (() -> Unit)? = null
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    val streamBadgeUiState by viewModel.streamBadgeUiState.collectAsStateWithLifecycle()
-    val customPosterQrState by viewModel.customPosterQrState.collectAsStateWithLifecycle()
-    val context = LocalContext.current
     val sections = visibleLayoutSections(
-        essentialMode = essentialMode,
         focusedPosterHasOptions = uiState.focusedPosterHasOptions() && !com.nuvio.tv.mobile.rememberIsPhoneDevice() // Nothing is highlighted on a touch screen
     )
     val jump = LocalSettingsSearchJump.current
-    var expandedSections by rememberSaveable(essentialMode, jump?.destination?.section) {
-        mutableStateOf(listOfNotNull(jump?.destination?.section ?: LayoutSection.HOME_LAYOUT.name.takeIf { essentialMode }))
+    var expandedSections by rememberSaveable(jump?.destination?.section) {
+        mutableStateOf(listOfNotNull(jump?.destination?.section))
     }
     // The Home Content row that opened another screen: focus goes back to it, not to the first section.
     var returnRow by rememberSaveable { mutableStateOf<String?>(null) }
@@ -93,23 +83,13 @@ fun LayoutSettingsContent(
             HomeRow("collections", R.string.collections_card_title, R.string.collections_card_subtitle, Icons.Default.FolderOpen, it)
         }
     }
-    val customPosterQrFocusRequester = remember { FocusRequester() }
-    val streamBadgeQrFocusRequester = remember { FocusRequester() }
-
-    LaunchedEffect(streamBadgeUiState.serverError) {
-        val error = streamBadgeUiState.serverError ?: return@LaunchedEffect
-        Toast.makeText(context, error, Toast.LENGTH_SHORT).show()
-    }
-
     Column(
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         SettingsDetailHeader(
-            title = stringResource(R.string.settings_layout), // The name it has in the list, as every section
-            subtitle = stringResource(
-                if (essentialMode) R.string.layout_selection_subtitle else R.string.layout_subtitle
-            )
+            title = stringResource(R.string.layout_section_content),
+            subtitle = stringResource(R.string.layout_section_content_desc)
         )
 
         Box(
@@ -144,85 +124,21 @@ fun LayoutSettingsContent(
                                 modifier = Modifier.testTag(LayoutSettingsTestTags.section(section))
                             ) {
                                 if (section == LayoutSection.HOME_CONTENT) homeRows()
-                                LayoutSectionContent(
-                                    section = section,
-                                    uiState = uiState,
-                                    streamBadgeUiState = streamBadgeUiState,
-                                    viewModel = viewModel,
-                                    customPosterQrFocusRequester = customPosterQrFocusRequester,
-                                    streamBadgeQrFocusRequester = streamBadgeQrFocusRequester
-                                )
+                                LayoutSectionContent(section, uiState, viewModel::onEvent)
                             }
                         }
                     }
                     SettingsVerticalScrollIndicators(state = listState)
                 }
             }
-
-        if (streamBadgeUiState.isQrModeActive) {
-            QrCodeOverlay(
-                qrBitmap = streamBadgeUiState.qrCodeBitmap,
-                serverUrl = streamBadgeUiState.serverUrl,
-                instruction = stringResource(R.string.stream_badge_qr_instruction),
-                onClose = {
-                    streamBadgeQrFocusRequester.requestFocus()
-                    viewModel.stopStreamBadgeQrMode()
-                },
-                qrSize = 168.dp,
-                modifier = Modifier.clip(settingsGroupShape())
-            )
-        }
-
-        if (customPosterQrState.isActive) {
-            QrCodeOverlay(
-                qrBitmap = customPosterQrState.qrCodeBitmap,
-                serverUrl = customPosterQrState.serverUrl,
-                instruction = stringResource(R.string.custom_poster_qr_instruction),
-                onClose = {
-                    customPosterQrFocusRequester.requestFocus()
-                    viewModel.stopCustomPosterQrMode()
-                },
-                qrSize = 168.dp,
-                modifier = Modifier.clip(settingsGroupShape())
-            )
-        }
         }
     }
 }
 
 @Composable
-private fun LayoutSectionContent(
-    section: LayoutSection,
-    uiState: LayoutSettingsUiState,
-    streamBadgeUiState: StreamBadgeSettingsUiState,
-    viewModel: LayoutSettingsViewModel,
-    customPosterQrFocusRequester: FocusRequester,
-    streamBadgeQrFocusRequester: FocusRequester
-) {
-    val onEvent: (LayoutSettingsEvent) -> Unit = viewModel::onEvent
-    when (section) {
-        LayoutSection.HOME_LAYOUT -> LayoutHomeLayoutSection(uiState, onEvent)
-        LayoutSection.HOME_CONTENT -> LayoutHomeContentSection(uiState, onEvent)
-        LayoutSection.CONTINUE_WATCHING -> LayoutContinueWatchingSection(uiState, onEvent)
-        LayoutSection.FOCUSED_POSTER -> LayoutFocusedPosterSection(uiState, onEvent)
-        LayoutSection.POSTER_CARD -> LayoutPosterCardSection(uiState, onEvent)
-        LayoutSection.CARD_DEPTH -> LayoutCardDepthSection(uiState, onEvent)
-        LayoutSection.CUSTOM_POSTERS -> LayoutCustomPosterSection(
-            uiState = uiState,
-            onEvent = onEvent,
-            onConfigureViaPhone = viewModel::startCustomPosterQrMode,
-            focusRequester = customPosterQrFocusRequester
-        )
-        LayoutSection.DETAIL_PAGE -> LayoutDetailPageSection(uiState, onEvent)
-        LayoutSection.STREAMS -> LayoutStreamsSection(
-            streamBadgeUiState = streamBadgeUiState,
-            onShowFileSizeBadgesChange = viewModel::setShowFileSizeBadges,
-            onShowAddonLogoChange = viewModel::setShowAddonLogo,
-            onBadgePlacementSelected = viewModel::setStreamBadgePlacement,
-            onConfigureBadges = viewModel::startStreamBadgeQrMode,
-            onShowInPlayerChange = viewModel::setShowBadgesInPlayer,
-            onPlayerBadgeSourceSelected = viewModel::setPlayerBadgeSource,
-            configureBadgesFocusRequester = streamBadgeQrFocusRequester
-        )
-    }
+private fun LayoutSectionContent(section: LayoutSection, uiState: LayoutSettingsUiState, onEvent: (LayoutSettingsEvent) -> Unit) = when (section) {
+    LayoutSection.HOME_CONTENT -> LayoutHomeContentSection(uiState, onEvent)
+    LayoutSection.CONTINUE_WATCHING -> LayoutContinueWatchingSection(uiState, onEvent)
+    LayoutSection.FOCUSED_POSTER -> LayoutFocusedPosterSection(uiState, onEvent)
+    LayoutSection.DETAIL_PAGE -> LayoutDetailPageSection(uiState, onEvent)
 }

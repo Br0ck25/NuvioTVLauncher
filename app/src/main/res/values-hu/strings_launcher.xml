@@ -188,7 +188,6 @@
     <string name="quick_settings_audio_output">"Hangkimenet"</string>
     <string name="quick_settings_accessibility">"Kisegítő lehetőségek"</string>
     <string name="quick_settings_google_home">"Google Home"</string>
-    <string name="launcher_settings_section_clock_weather">"Gyorsbeállítások"</string>
     <string name="launcher_settings_clock_format_desc">"A Kezdőlapon, a Gyorsbeállításokban és a képernyővédőn. Az Automatikus a TV dátum- és időbeállítását követi."</string>
     <string name="launcher_settings_clock_12">"12 órás"</string>
     <string name="launcher_settings_clock_24">"24 órás"</string>
@@ -368,7 +367,6 @@
     <string name="layout_hero_landing">"Teljes képernyős kiemelt körhinta"</string>
     <string name="layout_hero_landing_sub">"A Kezdőlap teljes képernyős kiemelt körhintával nyílik, alatta épp látszanak a soraid. A sorokból a Fel visz vissza hozzá."</string>
     <string name="launcher_settings_section_apps_desc">"A Kezdőlap alkalmazássora és az Alkalmazások oldal: csempestílus, méret, háttér és ikoncsomag."</string>
-    <string name="launcher_settings_section_clock_weather_desc">"Mi látszódjon a Kezdőlap tetején és milyen sorrendben, valamint az óra és az időjárás ott és ambiens módban."</string>
     <string name="launcher_settings_section_now_playing_desc">"Mit mutat a Kezdőlap, amíg valami szól."</string>
     <string name="now_playing_next">"Következő"</string>
     <plurals name="apps_hidden_note">
@@ -425,15 +423,11 @@
     <string name="performance_mode_on">Be</string>
     <string name="performance_mode_off">Ki</string>
     <string name="appearance_launcher_theme">Launcher téma</string>
-    <string name="appearance_launcher_theme_subtitle">A menük, gombok és panelek megjelenése mindenhol, a Beállításokat kivéve</string>
     <string name="appearance_settings_theme">Beállítások témája</string>
     <string name="appearance_settings_theme_subtitle">A beállítások képernyőinek és menüinek megjelenése</string>
     <string name="theme_classic">Classic</string>
-    <string name="theme_classic_desc">Tömör sötét panelek színes fókuszkerettel</string>
     <string name="theme_glass">Glass</string>
-    <string name="theme_glass_desc">Matt, áttetsző panelek lágy csillanásokkal</string>
     <string name="theme_material">Material</string>
-    <string name="theme_material_desc">Tömör, tónusos felületek és markáns formák a kiemelő színedben</string>
     <string name="cameras_title">Kamerák</string>
     <string name="cameras_empty">Nézd itt az otthoni kamerákat teljes képernyőn, vagy kis ablakban a nézett műsor fölött.</string>
     <string name="cameras_hold_hint">További lehetőségekért tartsd nyomva az OK-t egy kamerán.</string>
@@ -537,8 +531,6 @@
     <string name="ambient_mode_album_subtitle">Melyik fotómappa jelenjen meg, ezen az eszközön vagy egy USB-meghajtón.</string>
     <string name="ambient_mode_album_all">Minden fotó</string>
     <string name="ambient_mode_album_missing">Nem található</string>
-    <string name="side_menu_line_above_nutube">Vonal a nuTube felett</string>
-    <string name="side_menu_line_above_nutube_desc">"A vékony vonal a nuTube felett az oldalmenüben."</string>
     <string name="side_menu_logo">Logó</string>
     <string name="side_menu_logo_desc">"A Nuvio Launcher logója az oldalmenü tetején, az alkalmazásikonhoz választott színben."</string>
     <string name="launcher_settings_interface_size">Felület mérete</string>

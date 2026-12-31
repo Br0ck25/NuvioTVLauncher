@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="look_black_background">Fekete háttér</string>
+    <string name="look_fine_tune">Finomhangolás</string>
+    <string name="look_one_theme">Egy téma mindenhol</string>
+    <string name="look_same_as_theme">A témával megegyező</string>
+    <string name="look_posters">Plakátok és kártyák</string>
+    <string name="look_title_pages">Címek oldalai</string>
+    <string name="look_live">Élő tévé és sport</string>
+    <string name="look_player">Lejátszó és feliratok</string>
+    <string name="look_text">Szöveg és méret</string>
+    <string name="look_modern">Modern</string>
+    <string name="look_hide_until_opened">Elrejtés megnyitásig</string>
+    <string name="look_hide_until_opened_sub">Az oldalsáv rejtve marad, amíg rá nem lépsz</string>
+    <string name="look_divider_lines">Elválasztó vonalak</string>
+    <string name="look_divider_lines_sub">Vékony vonalak az oldalak csoportjai között</string>
+    <string name="look_reset">Visszaállítás: %1$s</string>
+    <string name="look_reset_sub">Visszaállítja ezeket a beállításokat az eredetire</string>
+    <string name="look_darkness_sub">Mennyire sötét a műsorújság és a lejátszósáv</string>
+</resources>

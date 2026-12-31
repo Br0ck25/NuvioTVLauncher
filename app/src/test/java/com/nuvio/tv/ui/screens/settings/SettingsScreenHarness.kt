@@ -19,16 +19,19 @@ import com.nuvio.tv.ui.components.NuvioScrollDefaults
 import com.nuvio.tv.core.torrent.TorrentCacheState
 import com.nuvio.tv.core.torrent.TorrentSettingsData
 import com.nuvio.tv.core.torrent.TorrentState
+import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.local.PlayerSettings
 import com.nuvio.tv.domain.model.AppSkin
 import com.nuvio.tv.domain.model.AppTheme
 import com.nuvio.tv.domain.model.ExperienceMode
 import com.nuvio.tv.domain.model.SettingsUiStyle
 import com.nuvio.tv.launcher.AppIconSettingsState
+import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.livetv.ondemand.VodDownloadFolder
 import com.nuvio.tv.livetv.ondemand.VodDownloads
 import com.nuvio.tv.livetv.ondemand.VodDownloadsEntryPoint
 import com.nuvio.tv.livetv.startup.LiveTvStartupEntryPoint
+import com.nuvio.tv.livetv.ui.HomeCardSizeEntryPoint
 import com.nuvio.tv.ui.screens.party.PartyViewModel
 import com.nuvio.tv.ui.theme.NuvioTheme
 import dagger.hilt.internal.GeneratedComponent
@@ -49,9 +52,11 @@ class SettingsTestApp : Application(), GeneratedComponentManager<Any> {
         every { videoFolder(any()) } returns MutableStateFlow(null)
         every { songFolder(any()) } returns MutableStateFlow(null)
     }
+    private val layout = mockk<LayoutPreferenceDataStore>(relaxed = true) { every { pageCards } returns flowOf(null) }
     private val component = mockk<GeneratedComponent>(
-        moreInterfaces = arrayOf(LiveTvStartupEntryPoint::class, VodDownloadsEntryPoint::class)
+        moreInterfaces = arrayOf(LiveTvStartupEntryPoint::class, VodDownloadsEntryPoint::class, HomeCardSizeEntryPoint::class)
     ) {
+        every { (this@mockk as HomeCardSizeEntryPoint).layoutPreferences() } returns layout
         every { (this@mockk as LiveTvStartupEntryPoint).profileManager() } returns profiles
         every { (this@mockk as VodDownloadsEntryPoint).vodDownloads() } returns downloads
     }
@@ -93,6 +98,15 @@ internal class SettingsScreenHarness(
             every { streamBadgeUiState } returns MutableStateFlow(StreamBadgeSettingsUiState())
             every { customPosterQrState } returns MutableStateFlow(CustomPosterQrState())
         })
+        put(mockk<LookViewModel>(relaxed = true) {
+            every { liveSettings } returns MutableStateFlow(LiveTvSettings())
+            every { this@mockk.playerSettings } returns MutableStateFlow(PlayerSettings())
+        })
+        put(mockk<IconPackSettingsViewModel>(relaxed = true) {
+            every { uiState } returns MutableStateFlow(IconPackSettingsUiState())
+            every { ownPackInstalled } returns MutableStateFlow(false)
+            every { ownPackStatus } returns null
+        })
         put(mockk<AmbientModeSettingsViewModel>(relaxed = true) { every { uiState } returns MutableStateFlow(ambient) })
         put(mockk<PlaybackSettingsViewModel>(relaxed = true) {
             every { playerSettings } returns flowOf(PlayerSettings())
@@ -118,6 +132,13 @@ internal class SettingsScreenHarness(
         })
     }
 
+    /** The pages of their own that were opened. */
+    val opened = mutableListOf<String>()
+
+    /** [content] on these view models. */
+    @Composable
+    fun Provide(content: @Composable () -> Unit) = CompositionLocalProvider(LocalViewModelStoreOwner provides owner, content = content)
+
     @OptIn(ExperimentalFoundationApi::class) // LocalBringIntoViewSpec
     @Composable
     fun Content() {
@@ -128,7 +149,7 @@ internal class SettingsScreenHarness(
                 LocalViewModelStoreOwner provides owner,
                 LocalBringIntoViewSpec provides NuvioScrollDefaults.smoothScrollSpec, // As MainActivity does
                 LocalMediaAccess provides access,
-            ) { SettingsScreen(showBuiltInHeader = true) }
+            ) { SettingsScreen(showBuiltInHeader = true, onNavigateToDiscoverRoute = { opened += it }) }
         }
     }
 }

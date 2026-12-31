@@ -106,7 +106,7 @@
   <string name="error_state_possible_fix">Πιθανή λύση: %1$s</string>
   <string name="error_state_fix_retry_soon">δοκιμάστε ξανά σε λίγο.</string>
   <string name="error_state_issue_no_metadata_any_addon">Αυτό το ID δεν μπόρεσε να φορτώσει λεπτομέρειες επειδή κανένα από τα εγκατεστημένα πρόσθετα δεν επέστρεψε μεταδεδομένα.</string>
-  <string name="error_state_fix_no_metadata_any_addon">δοκιμάστε άλλο πρόσθετο, απενεργοποιήστε το «Προτίμηση εξωτερικού πρόσθετου μεταδεδομένων» στις Ρυθμίσεις διάταξης ή επιβεβαιώστε ότι κάποιο εγκατεστημένο πρόσθετο υποστηρίζει αυτό το ID.</string>
+  <string name="error_state_fix_no_metadata_any_addon">δοκιμάστε άλλο πρόσθετο, απενεργοποιήστε το «Προτίμηση εξωτερικού πρόσθετου μεταδεδομένων» στις Ρυθμίσεις Περιεχόμενο αρχικής οθόνηςς ή επιβεβαιώστε ότι κάποιο εγκατεστημένο πρόσθετο υποστηρίζει αυτό το ID.</string>
   <string name="error_state_prefix_no_supported_metadata">Κανένα εγκατεστημένο πρόσθετο δεν υποστηρίζει μεταδεδομένα για</string>
   <string name="error_state_prefix_no_addon_for_id">Κανένα εγκατεστημένο πρόσθετο δεν μπόρεσε να παρέχει μεταδεδομένα για το ID=</string>
   <string name="error_state_fix_no_supported_metadata">εγκαταστήστε ή ενημερώστε ένα πρόσθετο που υποστηρίζει αυτόν τον τύπο περιεχομένου και δοκιμάστε ξανά.</string>
@@ -338,8 +338,8 @@
   <string name="appearance_font_subtitle">Επιλέξτε την αγαπημένη σας γραμματοσειρά</string>
   <string name="appearance_font_dialog_title">Επιλογή γραμματοσειράς</string>
   <!-- ThemeSettingsScreen -->
-  <string name="appearance_title">Εμφάνιση</string>
-  <string name="appearance_subtitle">Επιλέξτε χρωματικό θέμα, γραμματοσειρά και γλώσσα</string>
+  <string name="appearance_title">Θέματα και εμφάνιση</string>
+  <string name="appearance_subtitle">Το θέμα σας και η εμφάνιση κάθε μέρους της εφαρμογής</string>
   <string name="appearance_color_theme">Χρωματικό θέμα</string>
   <string name="appearance_color_theme_subtitle">Επιλέξτε το χρώμα έμφασης που χρησιμοποιείται στην εφαρμογή</string>
   <string name="theme_color_crimson">Βυσσινί</string>
@@ -375,14 +375,10 @@
   <string name="custom_theme_remote_hint">← → Προσαρμογή   ·   ↑ ↓ Μετακίνηση   ·   Κρατήστε πατημένο για ταχύτερη προσαρμογή</string>
   <string name="custom_theme_preview">ΠΡΟΕΠΙΣΚΟΠΗΣΗ</string>
   <string name="custom_theme_preview_ring">Εστιασμένο στοιχείο</string>
-  <string name="appearance_amoled_mode">Λειτουργία AMOLED</string>
   <string name="appearance_amoled_mode_subtitle">Χρήση καθαρού μαύρου στα φόντα της εφαρμογής</string>
-  <string name="appearance_amoled_surfaces_mode">Καθαρά μαύρες επιφάνειες</string>
   <string name="appearance_amoled_surfaces_mode_subtitle">Κάνει επίσης κάρτες, πάνελ και κοντέινερ καθαρά μαύρα</string>
   <string name="appearance_startup_splash">Οθόνη εκκίνησης</string>
   <string name="appearance_startup_splash_subtitle">Εμφάνιση λογοτύπου και ένδειξης φόρτωσης μετά την επιλογή προφίλ</string>
-  <string name="appearance_font_and_language">Γραμματοσειρά και γλώσσα</string>
-  <string name="appearance_font_and_language_subtitle">Επιλέξτε γραμματοσειρά και τοπική ρύθμιση που θα χρησιμοποιούνται στην εφαρμογή</string>
   <string name="cd_selected">Επιλεγμένο</string>
   <!-- AboutScreen -->
   <string name="about_title">Σχετικά</string>
@@ -632,7 +628,6 @@
   <string name="playback_mpv_decoding_label">Αποκωδικοποίηση MPV</string>
   <string name="playback_network_label">Δίκτυο</string>
   <string name="sub_languages_label">Γλώσσες</string>
-  <string name="sub_style_label">Στυλ</string>
   <string name="autoplay_selected_count">%1$d επιλεγμένα</string>
   <string name="playback_loading_overlay">Οθόνη φόρτωσης</string>
   <string name="playback_loading_overlay_sub">Εμφάνιση οθόνης φόρτωσης μέχρι να εμφανιστεί το πρώτο καρέ βίντεο.</string>
@@ -885,8 +880,6 @@
   <string name="autoplay_regex_presets">Προκαθορισμένα</string>
   <string name="autoplay_invalid_regex">Μη έγκυρο μοτίβο κανονικής έκφρασης</string>
   <!-- LayoutSettingsScreen -->
-  <string name="layout_title">Ρυθμίσεις διάταξης</string>
-  <string name="layout_subtitle">Προσαρμογή διάταξης αρχικής οθόνης, ορατότητας περιεχομένου και συμπεριφοράς αφισών</string>
   <string name="layout_classic">Κλασική προβολή</string>
   <string name="layout_grid">Προβολή πλέγματος</string>
   <string name="layout_modern">Μοντέρνα προβολή</string>
@@ -894,23 +887,15 @@
   <string name="layout_grid_desc">Περιήγηση σε κάθετα πλέγμα με ηρωική ενότητα</string>
   <string name="layout_modern_desc">Σταθερή ηρωική ενότητα με μία ενεργή σειρά για γρηγορότερη περιήγηση</string>
   <string name="layout_section_home">Διάταξη αρχικής οθόνης</string>
-  <string name="layout_section_home_desc">Επιλογή δομής και πηγής ηρωικής ενότητας.</string>
   <string name="layout_landscape_posters">Οριζόντιες αφίσες</string>
   <string name="layout_landscape_posters_sub">Εναλλαγή μεταξύ πορτρέτου και οριζόντιων καρτών για τη μοντέρνα προβολή.</string>
   <string name="layout_hero_catalogs">Καταλόγοι ηρωικής ενότητας</string>
   <string name="layout_hero_catalogs_sub">Επιλογή ενός ή περισσότερων καταλόγων για περιεχόμενο ηρωικής ενότητας.</string>
   <string name="layout_section_content">Περιεχόμενο αρχικής οθόνης</string>
   <string name="layout_section_content_desc">Έλεγχος τι εμφανίζεται στην αρχική οθόνη και στην αναζήτηση.</string>
-  <string name="layout_section_card_depth_desc">Φωτισμός άκρων και λάμψη στις κάρτες εικόνων.</string>
-  <string name="layout_section_custom_poster_desc">Χρήση εικόνων από εξωτερική υπηρεσία αφισών.</string>
-  <string name="layout_collapse_sidebar">Σύμπτυξη πλευρικής μπάρας</string>
-  <string name="layout_collapse_sidebar_sub">Απόκρυψη πλευρικής μπάρας από προεπιλογή, εμφάνιση όταν εστιάζεται.</string>
   <string name="layout_hide_calendar">Απόκρυψη Ημερολογίου</string>
   <string name="layout_hide_calendar_sub">Αφαίρεση του Ημερολογίου από την πλευρική μπάρα.</string>
-  <string name="layout_hide_floating_pill">Απόκρυψη αιωρούμενης ένδειξης</string>
-  <string name="layout_hide_floating_pill_sub">Απόκρυψη της αιωρούμενης ένδειξης πλοήγησης στην αρχική οθόνη.</string>
   <string name="layout_modern_sidebar">Μοντέρνα πλευρική μπάρα</string>
-  <string name="layout_modern_sidebar_sub">Ενεργοποίηση πλευρικής πλοήγησης που αιωρείται.</string>
   <string name="layout_modern_sidebar_blur">Θόλωμα μοντέρνας πλευρικής μπάρας</string>
   <string name="layout_fullscreen_hero_backdrop">Πλήρης οθόνη φόντου ηρωικής ενότητας</string>
   <string name="layout_fullscreen_hero_backdrop_sub">Επέκταση του φόντου της ηρωικής ενότητας σε πλήρη οθόνη</string>
@@ -1029,8 +1014,6 @@
   <string name="layout_trailer_muted_sub_expanded">Σίγαση ήχου τρέιλερ σε επεκταμένες κάρτες.</string>
   <string name="layout_trailer_continue_in_details">Συνέχιση τρέιλερ στις λεπτομέρειες</string>
   <string name="layout_trailer_continue_in_details_sub">Το τρέιλερ συνεχίζει να αναπαράγεται όταν ανοίγετε τη σελίδα λεπτομερειών.</string>
-  <string name="layout_section_card_style">Κάρτα αφίσας</string>
-  <string name="layout_section_card_style_desc">Ρύθμιση πλάτους κάρτας και ακτίνας γωνιών.</string>
   <string name="layout_open">Ανοιχτό</string>
   <string name="layout_closed">Κλειστό</string>
   <string name="layout_trailer_location">Τοποθεσία αναπαραγωγής τρέιλερ στη μοντέρνα αρχική οθόνη</string>
@@ -2748,7 +2731,6 @@
   <string name="audio_dv7_preserve_mapping_title">Διατήρηση χαρτογράφησης DV (DV7 σε DV8.1)</string>
   <string name="audio_dv7_preserve_mapping_sub">Διατηρεί το αρχικό tone-mapping του δημιουργού με κόστος ελαφρώς μεγαλύτερη επεξεργασία ανά καρέ.</string>
   <string name="layout_section_streams">Ροές</string>
-  <string name="layout_section_streams_desc">Ρυθμίσεις εμφάνισης για αποτελέσματα ροών και πάνελ πηγών του προγράμματος αναπαραγωγής.</string>
   <string name="debrid_stream_sort_original">Αρχική σειρά</string>
   <string name="debrid_stream_sort_best_quality">Καλύτερη ποιότητα πρώτα</string>
   <string name="debrid_stream_sort_largest">Μεγαλύτερα πρώτα</string>
@@ -3108,10 +3090,7 @@
   <string name="account_sign_out_confirm_subtitle">Θα χρειαστεί να συνδεθείτε ξανά για να συγχρονίσετε τη βιβλιοθήκη, την πρόοδο παρακολούθησης, τα πρόσθετα και τα plugins σε αυτήν τη συσκευή.</string>
   <string name="appearance_settings_style">Στυλ ρυθμίσεων</string>
   <string name="appearance_settings_style_subtitle">Επιλέξτε πώς εμφανίζονται οι οθόνες ρυθμίσεων</string>
-  <string name="appearance_launcher_artwork">Εικόνα εκκίνησης</string>
-  <string name="appearance_launcher_artwork_subtitle">Επιλέξτε πώς εμφανίζεται το Nuvio στην αρχική οθόνη του TV σας</string>
   <string name="ambient_mode_title">Λειτουργία περιβάλλοντος</string>
-  <string name="ambient_mode_subtitle">Εμφάνιση εικόνων ταινιών και σειρών ή δικών σας φωτογραφιών όταν η τηλεόραση είναι σε αδράνεια</string>
   <string name="ambient_mode_enabled_subtitle">Γέμισμα της οθόνης με εικόνες φόντου μετά από περίοδο χωρίς είσοδο από το τηλεχειριστήριο</string>
   <string name="ambient_mode_timeout">Έναρξη μετά από</string>
   <string name="ambient_mode_timeout_subtitle">Πόση ώρα να περιμένει πριν ξεκινήσει η Λειτουργία περιβάλλοντος</string>

@@ -109,7 +109,7 @@
     <string name="error_state_possible_fix">حل محتمل: %1$s</string>
     <string name="error_state_fix_retry_soon">حاول مجددًا بعد قليل.</string>
     <string name="error_state_issue_no_metadata_any_addon">تعذر تحميل تفاصيل هذا المُعرِّف لأن أيًّا من الإضافات المثبتة لم توفر بيانات وصفية.</string>
-    <string name="error_state_fix_no_metadata_any_addon">جرب إضافة أخرى، أو عطّل تفضيل جلب بيانات الإضافات الخارجية في إعدادات التخطيط، أو تأكد أن هناك إضافة مثبتة تدعم هذا المُعرِّف.</string>
+    <string name="error_state_fix_no_metadata_any_addon">جرب إضافة أخرى، أو عطّل تفضيل جلب بيانات الإضافات الخارجية في إعدادات محتوى الرئيسية، أو تأكد أن هناك إضافة مثبتة تدعم هذا المُعرِّف.</string>
     <string name="error_state_prefix_no_supported_metadata">"لا توجد إضافة مثبتة تدعم البيانات الوصفية لـ "</string>
     <string name="error_state_prefix_no_addon_for_id">لا توجد إضافة مثبتة قادرة على توفير بيانات وصفية للمُعرِّف=</string>
     <string name="error_state_fix_no_supported_metadata">ثبت أو حدث إضافة تدعم هذا النوع من المحتوى، ثم أعد المحاولة.</string>
@@ -347,8 +347,8 @@
     <string name="appearance_font_dialog_title">اختيار الخط</string>
 
     <!-- ThemeSettingsScreen -->
-    <string name="appearance_title">المظهر</string>
-    <string name="appearance_subtitle">اختر مظهر الألوان واللغة والخط</string>
+    <string name="appearance_title">السمات والمظهر</string>
+    <string name="appearance_subtitle">سمتك، وشكل كل جزء من التطبيق</string>
     <string name="appearance_color_theme">سمة الألوان</string>
     <string name="appearance_color_theme_subtitle">اختر لون التمييز للتطبيق</string>
     <string name="theme_color_crimson">القرمزي</string>
@@ -379,14 +379,10 @@
     <string name="custom_theme_remote_hint">← → ضبط   ·   ↑ ↓ تنقّل   ·   اضغط مطولًا لضبط أسرع</string>
     <string name="custom_theme_preview">معاينة</string>
     <string name="custom_theme_preview_ring">العنصر المُركَّز عليه</string>
-    <string name="appearance_amoled_mode">وضع AMOLED</string>
     <string name="appearance_amoled_mode_subtitle">استخدام اللون الأسود الخالص لخلفيات التطبيق</string>
-    <string name="appearance_amoled_surfaces_mode">أسطح سوداء حالكة</string>
     <string name="appearance_amoled_surfaces_mode_subtitle">جعل البطاقات، والألواح، والحاويات باللون الأسود الحالك أيضًا</string>
     <string name="appearance_startup_splash">شاشة البداية</string>
     <string name="appearance_startup_splash_subtitle">إظهار الشعار ومؤشر التحميل بعد اختيار الملف الشخصي</string>
-    <string name="appearance_font_and_language">الخط واللغة</string>
-    <string name="appearance_font_and_language_subtitle">اختر نوع الخط واللغة المستخدمَين في التطبيق</string>
     <string name="cd_selected">محدد</string>
 
     <!-- AboutScreen -->
@@ -621,7 +617,6 @@
     <string name="playback_mpv_decoding_label">فك ترميز MPV</string>
     <string name="playback_network_label">الشبكة</string>
     <string name="sub_languages_label">اللغات</string>
-    <string name="sub_style_label">النمط</string>
     <string name="autoplay_selected_count">تم تحديد %1$d</string>
     <!-- PlaybackSettingsSections -->
     <string name="playback_loading_overlay">شاشة التحميل</string>
@@ -906,8 +901,6 @@
     <string name="autoplay_invalid_regex">نمط Regex غير صالح</string>
 
     <!-- LayoutSettingsScreen -->
-    <string name="layout_title">إعدادات التخطيط</string>
-    <string name="layout_subtitle">ضبط تخطيط الصفحة الرئيسية وظهور المحتوى وسلوك البطاقات.</string>
     <string name="layout_classic">عرض كلاسيكي</string>
     <string name="layout_grid">عرض شبكي</string>
     <string name="layout_modern">عرض حديث</string>
@@ -915,23 +908,15 @@
     <string name="layout_grid_desc">تصفح كل شيء في شبكة رأسية مع قسم محتوى مميز</string>
     <string name="layout_modern_desc">قسم مميز ثابت مع صف نشط واحد لتصفح أسرع</string>
     <string name="layout_section_home">تخطيط الشاشة الرئيسية</string>
-    <string name="layout_section_home_desc">اختر بنية الصفحة ومصدر المحتوى المميز.</string>
     <string name="layout_landscape_posters">وضع البطاقات الأفقية</string>
     <string name="layout_landscape_posters_sub">استخدام البطاقات الأفقية في كل مكان.</string>
     <string name="layout_hero_catalogs">قوائم المحتوى المميز</string>
     <string name="layout_hero_catalogs_sub">اختر قائمة واحدة أو أكثر للمحتوى المميز.</string>
     <string name="layout_section_content">محتوى الرئيسية</string>
     <string name="layout_section_content_desc">التحكم في ما يظهر في الرئيسية والبحث.</string>
-    <string name="layout_section_card_depth_desc">إضاءة الحواف واللمعان على بطاقات الصور.</string>
-    <string name="layout_section_custom_poster_desc">استخدام صور من خدمة ملصقات خارجية.</string>
-    <string name="layout_collapse_sidebar">طي الشريط الجانبي</string>
-    <string name="layout_collapse_sidebar_sub">إخفاء الشريط الجانبي تلقائيًا؛ وإظهاره عند التركيز.</string>
     <string name="layout_hide_calendar_sub">إزالة التقويم من الشريط الجانبي.</string>
     <string name="layout_hide_calendar">إخفاء التقويم</string>
-    <string name="layout_hide_floating_pill">إخفاء مؤشر التنقل العائم</string>
-    <string name="layout_hide_floating_pill_sub">إخفاء مؤشر التنقل العائم على الشاشة الرئيسية.</string>
     <string name="layout_modern_sidebar">شريط جانبي حديث</string>
-    <string name="layout_modern_sidebar_sub">تفعيل التنقل عبر شريط جانبي عائم.</string>
     <string name="layout_modern_sidebar_blur">تمويه الشريط الجانبي الحديث</string>
     <string name="layout_fullscreen_hero_backdrop">خلفية المحتوى المميز بملء الشاشة</string>
     <string name="layout_fullscreen_hero_backdrop_sub">توسيع خلفية المحتوى المميز لتملأ الشاشة بأكملها.</string>
@@ -961,7 +946,6 @@
     <string name="layout_section_detail">صفحة التفاصيل</string>
     <string name="layout_section_detail_desc">إعدادات شاشات التفاصيل والحلقات.</string>
     <string name="layout_section_streams">المصادر</string>
-    <string name="layout_section_streams_desc">إعدادات عرض نتائج المصادر ولوحات مصادر المشغّل.</string>
     <string name="layout_section_continue_watching">متابعة المشاهدة</string>
     <string name="layout_section_continue_watching_desc">إعدادات قسم متابعة المشاهدة.</string>
     <string name="layout_use_episode_thumbnails_cw">استخدام صور الحلقات المصغرة في متابعة المشاهدة</string>
@@ -1030,8 +1014,6 @@
     <string name="layout_trailer_muted_sub_expanded">كتم صوت الإعلان في البطاقات الممتدة.</string>
     <string name="layout_trailer_continue_in_details">متابعة الإعلان في التفاصيل</string>
     <string name="layout_trailer_continue_in_details_sub">أبقِ الإعلان مشغّلًا عند فتح صفحة التفاصيل.</string>
-    <string name="layout_section_card_style">بطاقة الملصق</string>
-    <string name="layout_section_card_style_desc">ضبط عرض البطاقة وانحناء زواياها.</string>
     <string name="layout_open">مفتوح</string>
     <string name="layout_closed">مغلق</string>
     <string name="layout_trailer_location">موقع تشغيل الإعلان في الواجهة الحديثة</string>
@@ -2781,10 +2763,7 @@
     <string name="advanced_sentry_reports_subtitle">إرسال تقارير الأعطال وحالات عدم استجابة التطبيق (ANR) مع سياق آمن. مفعّل افتراضيًا.</string>
     <string name="appearance_settings_style">نمط الإعدادات</string>
     <string name="appearance_settings_style_subtitle">اختر طريقة عرض شاشات الإعدادات</string>
-    <string name="appearance_launcher_artwork">صورة التطبيق في المشغّل</string>
-    <string name="appearance_launcher_artwork_subtitle">اختر شكل ظهور Nuvio على الشاشة الرئيسية للتلفاز</string>
     <string name="ambient_mode_title">الوضع المحيطي</string>
-    <string name="ambient_mode_subtitle">عرض صور الأفلام والمسلسلات أو صورك الخاصة عندما يكون التلفزيون خاملاً</string>
     <string name="ambient_mode_enabled_subtitle">ملء الشاشة بالخلفيات بعد فترة من عدم استخدام جهاز التحكم</string>
     <string name="ambient_mode_timeout">البدء بعد</string>
     <string name="ambient_mode_timeout_subtitle">مدة الانتظار قبل بدء الوضع المحيطي</string>

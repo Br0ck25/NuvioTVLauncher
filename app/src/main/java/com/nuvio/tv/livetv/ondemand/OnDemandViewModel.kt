@@ -86,7 +86,7 @@ class OnDemandViewModel @Inject constructor(
     internal val tidy: TidyViewSource
 ) : ViewModel() {
 
-    /** Your poster provider's pattern for Home rows (Settings › Layout), or "" when none. */
+    /** Your poster provider's pattern for Home rows (Settings › Themes & Look › Posters & Cards), or "" when none. */
     @Volatile internal var posterPattern: String = ""
 
     internal val imdbIds = com.nuvio.tv.livetv.data.boundedCache<String, String>(2_000)

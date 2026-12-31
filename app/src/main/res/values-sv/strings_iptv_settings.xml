@@ -214,8 +214,6 @@
     <string name="iptv_settings_show_hidden_categories_2">"Visa dolda kategorier?"</string>
     <string name="iptv_settings_every_on_demand_category_you_hid_comes_back">"Alla On Demand-kategorier du dolt kommer tillbaka."</string>
     <string name="iptv_settings_show">"Visa"</string>
-    <string name="iptv_settings_guide_layout">"Guidelayout"</string>
-    <string name="iptv_settings_what_the_guide_shows_and_how_much_fits">"Vad guiden visar och hur mycket som får plats"</string>
     <string name="iptv_settings_top_of_the_guide">"Guidens topp"</string>
     <string name="iptv_settings_show_info_panel">"Visa infopanel"</string>
     <string name="iptv_settings_the_panel_with_the_highlighted_show_s_poster">"Panelen med det markerade programmets affisch, titel, tid och beskrivning"</string>
@@ -278,7 +276,6 @@
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"4K, FHD, HD eller SD bredvid kanaler du sett"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Bildfrekvens på infobalken"</string>
     <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Visar hur jämn kanalen är (25, 30, 50 eller 60 FPS) bredvid bildstorleken när du tittar i helskärm. Praktiskt för livesport."</string>
-    <string name="iptv_settings_look">"Utseende"</string>
     <string name="iptv_settings_guide_sports_background">"Bakgrund för guide och Sport"</string>
     <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"Bakgrunden bakom TV-guiden och Sport-hubben. Följer ditt färgtema, eller välj en av appikonens färger."</string>
     <string name="iptv_settings_highlight_style">"Markeringsstil"</string>
@@ -321,8 +318,6 @@
     <string name="iptv_settings_shortcuts_under_the_play_bar_press_ok_while">"Genvägar under uppspelningsfältet: tryck på OK medan du tittar, sedan Ned. Välj dess listor: Senast sedda (vuxenkanaler listas aldrig), Favoriter och alla dina grupper. Också på uppspelningsfältet: kugghjul › Layout för uppspelningsfältet."</string>
     <string name="iptv_settings_1_list">"1 lista"</string>
     <string name="iptv_settings_1_s_lists">"%1$s listor"</string>
-    <string name="iptv_settings_play_bar_background">"Bakgrund för uppspelningsfältet"</string>
-    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"Hur mörkt uppspelningsfältet är. Standard eller Mörk gör texten lättare att läsa över ljusa, röriga bilder."</string>
     <string name="iptv_settings_info_bar_stays_for">"Infobalken visas i"</string>
     <string name="iptv_settings_how_long_the_show_info_stays_on_screen">"Hur länge programinformationen stannar på skärmen efter kanalbyte eller tryck på OK"</string>
     <string name="iptv_settings_1_s_seconds">"%1$s sekunder"</string>
@@ -382,7 +377,6 @@
     <string name="iptv_settings_posters_and_show_info_cleared">"Affischer och programinformation rensade"</string>
     <string name="iptv_settings_home_screen_nuvio">"Startskärm och Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Live TV-raden på Nuvios startsida, och menyn"</string>
-    <string name="iptv_settings_rows_on_your_tv_s_home_screen">"Rader på din TV:s startskärm"</string>
     <string name="iptv_settings_card_shape">"Kortform"</string>
     <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Matcha raden i din launcher: Bred för Google TV och de flesta launchers, Hög för affischrader, Fyrkantig för fyrkantiga rader. Varje kort visar kanalen, vad som sänds och till när."</string>
     <string name="iptv_settings_tall">"Hög"</string>
@@ -768,8 +762,6 @@
     <string name="iptv_side_menu_pages">"Sidor"</string>
     <string name="iptv_side_menu_how_the_menu_looks">"Hur menyn ser ut"</string>
     <string name="iptv_side_menu_line_above_live_tv">"Linje ovanför Live TV"</string>
-    <string name="iptv_side_menu_shrink_the_menu_to_fit">"Krymp menyn för att passa"</string>
-    <string name="iptv_side_menu_when_there_are_more_pages_than_fit_on">"När det finns fler sidor än som får plats på skärmen blir menyn lite mindre."</string>
     <string name="iptv_side_menu_put_back_the_usual_order">"Återställ ordningen"</string>
     <string name="iptv_side_menu_discover">Utforska</string>
     <string name="iptv_side_menu_on_home">"På Hem"</string>
@@ -919,8 +911,6 @@
     <string name="iptv_settings_open_the_app_on_subtitle">"Appen öppnas direkt på den här sidan; Tillbaka öppnar menyn som vanligt. Gäller från nästa gång appen startar."</string>
     <string name="iptv_settings_pages">"Sidor"</string>
     <string name="iptv_settings_pages_subtitle">"OK slår på eller av en sida. Pilarna flyttar den upp eller ner i menyn. Inställningar stannar alltid längst ner."</string>
-    <string name="iptv_settings_line_above_live_tv">"Linje ovanför Live TV"</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"Den tunna linjen mellan Nuvios sidor och Live TV-sidorna."</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">"Krymp menyn för att passa"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">"När det finns fler sidor än som får plats på skärmen blir menyn lite mindre så att allt visas utan att bläddra. Av: menyn bläddras."</string>
     <string name="iptv_settings_put_back_the_usual_order">"Återställ den vanliga ordningen"</string>

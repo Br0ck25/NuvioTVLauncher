@@ -708,7 +708,7 @@ internal fun SettingsToggleRow(
                         text = title,
                         style = MaterialTheme.typography.bodyLarge,
                         color = NuvioTheme.colors.TextPrimary.copy(alpha = contentAlpha),
-                        maxLines = if (com.nuvio.tv.mobile.rememberIsMobileView()) 2 else 1, // Long titles wrap on a phone
+                        maxLines = 3, // Beside the preview in Themes & Look they are narrow
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false)
                     )
@@ -825,7 +825,7 @@ internal fun SettingsActionRow(
                         text = title,
                         style = MaterialTheme.typography.bodyLarge,
                         color = NuvioTheme.colors.TextPrimary.copy(alpha = contentAlpha),
-                        maxLines = if (com.nuvio.tv.mobile.rememberIsMobileView()) 2 else 1, // Long titles wrap on a phone
+                        maxLines = 3, // Beside the preview in Themes & Look they are narrow
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false)
                     )

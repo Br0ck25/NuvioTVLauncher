@@ -166,7 +166,7 @@
     <string name="sharing_f_profile_stream_badge_settings_show_file_size_badges">Zobrazit odznaky velikosti souborů</string>
     <string name="sharing_f_profile_stream_badge_settings_stream_badge_placement">Umístění odznaků streamů</string>
     <string name="sharing_f_profile_stream_badge_settings_stream_badge_rules">Pravidla odznaků streamů</string>
-    <string name="sharing_f_profile_theme_settings_amoled_mode">@string/appearance_amoled_mode</string>
+    <string name="sharing_f_profile_theme_settings_amoled_mode">@string/look_black_background</string>
     <string name="sharing_f_profile_theme_settings_amoled_surfaces_mode">Povrchy AMOLED</string>
     <string name="sharing_f_shared_livetv_app_icon_color">Barva ikony aplikace</string>
     <string name="sharing_f_profile_theme_settings_selected_theme">@string/appearance_color_theme</string>
@@ -212,7 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">Vypnuté zdroje log</string>
     <string name="sharing_f_live_mark_playing_channel">Označit přehrávaný kanál</string>
     <string name="sharing_f_live_overlay_keep_open">Ponechat seznam otevřený</string>
-    <string name="sharing_f_live_panel_background">Pozadí panelu</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">Rychlé kanály: poslední seznam</string>
     <string name="sharing_f_live_panel_row_lists">Seznamy Rychlých kanálů</string>
@@ -352,7 +351,6 @@
     <string name="sharing_f_live_home_row_title">@string/iptv_settings_home_row_title</string>
     <string name="sharing_f_live_open_on">Live TV se otevírá na</string>
     <string name="sharing_f_live_show_in_sidebar">Live TV v nabídce</string>
-    <string name="sharing_f_live_side_menu_fit">Přizpůsobit boční nabídku obrazovce</string>
     <string name="sharing_f_live_side_menu_hidden">Skryté položky nabídky</string>
     <string name="sharing_f_live_side_menu_line">Čára v boční nabídce</string>
     <string name="sharing_f_live_side_menu_order">Pořadí nabídky</string>

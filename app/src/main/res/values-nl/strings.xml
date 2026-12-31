@@ -103,7 +103,7 @@
     <string name="error_state_possible_fix">Mogelijke oplossing: %1$s</string>
     <string name="error_state_fix_retry_soon">probeer het zo meteen opnieuw.</string>
     <string name="error_state_issue_no_metadata_any_addon">De details van dit id konden niet worden geladen omdat geen enkele geïnstalleerde add-on metadata heeft geretourneerd.</string>
-    <string name="error_state_fix_no_metadata_any_addon">probeer een andere add-on, schakel \"Externe meta-add-on verkiezen\" uit bij de indelingsinstellingen, of controleer of een geïnstalleerde add-on dit id ondersteunt.</string>
+    <string name="error_state_fix_no_metadata_any_addon">probeer een andere add-on, schakel \"Externe meta-add-on verkiezen\" uit bij de Inhoud van het startschermsinstellingen, of controleer of een geïnstalleerde add-on dit id ondersteunt.</string>
     <string name="error_state_prefix_no_supported_metadata">"Geen enkele geïnstalleerde add-on ondersteunt metadata voor "</string>
     <string name="error_state_prefix_no_addon_for_id">Geen enkele geïnstalleerde add-on kon metadata leveren voor id=</string>
     <string name="error_state_fix_no_supported_metadata">installeer of werk een add-on bij die dit inhoudstype ondersteunt en probeer het opnieuw.</string>
@@ -319,8 +319,8 @@
     <string name="appearance_font">App-lettertype</string>
     <string name="appearance_font_subtitle">Kies je gewenste lettertype</string>
     <string name="appearance_font_dialog_title">Kies lettertype</string>
-    <string name="appearance_title">Weergave</string>
-    <string name="appearance_subtitle">Kies je kleurenthema, lettertype en taal</string>
+    <string name="appearance_title">Thema’s en uiterlijk</string>
+    <string name="appearance_subtitle">Je thema en hoe elk deel van de app eruitziet</string>
     <string name="appearance_color_theme">Kleurthema</string>
     <string name="appearance_color_theme_subtitle">Kies de accentkleur die in de hele app wordt gebruikt</string>
     <string name="theme_color_gold">Goud</string>
@@ -356,18 +356,13 @@
     <string name="custom_theme_remote_hint">← → Aanpassen   ·   ↑ ↓ Verplaatsen   ·   Houd ingedrukt om sneller aan te passen</string>
     <string name="custom_theme_preview">VOORBEELD</string>
     <string name="custom_theme_preview_ring">Item met focus</string>
-    <string name="appearance_amoled_mode">AMOLED-modus</string>
     <string name="appearance_amoled_mode_subtitle">Gebruik puur zwart voor de achtergronden van de app</string>
-    <string name="appearance_amoled_surfaces_mode">Puur zwarte oppervlakken</string>
     <string name="appearance_amoled_surfaces_mode_subtitle">Maak ook kaarten, panelen en containers puur zwart</string>
     <string name="appearance_startup_splash">Opstartscherm</string>
     <string name="appearance_startup_splash_subtitle">Toon logo en laadindicator na het kiezen van een profiel</string>
     <string name="appearance_settings_style">Stijl van instellingen</string>
     <string name="appearance_settings_style_subtitle">Kies hoe de instellingenschermen worden weergegeven</string>
-    <string name="appearance_launcher_artwork">Launcher-illustratie</string>
-    <string name="appearance_launcher_artwork_subtitle">Kies hoe Nuvio op je tv-startscherm verschijnt</string>
     <string name="ambient_mode_title">Ambient-modus</string>
-    <string name="ambient_mode_subtitle">Toont film- en seriebeelden of je eigen foto’s terwijl de tv inactief is</string>
     <string name="ambient_mode_enabled_subtitle">Vul het scherm met achtergronden als de afstandsbediening een tijd niet is gebruikt</string>
     <string name="ambient_mode_timeout">Starten na</string>
     <string name="ambient_mode_timeout_subtitle">Hoe lang er gewacht wordt voordat de Ambient-modus start</string>
@@ -411,8 +406,6 @@
     <string name="settings_style_zen_desc">Eenvoudige, vlakke indeling</string>
     <string name="settings_style_horizon">Bovenbalk</string>
     <string name="settings_style_horizon_desc">Navigatietabbladen bovenaan</string>
-    <string name="appearance_font_and_language">Lettertype en taal</string>
-    <string name="appearance_font_and_language_subtitle">Kies het lettertype en de taal die in de hele app worden gebruikt</string>
     <string name="cd_selected">Geselecteerd</string>
     <string name="about_title">Over</string>
     <string name="about_subtitle">App-informatie, updates en juridische links</string>
@@ -736,7 +729,6 @@
     <string name="playback_mpv_decoding_label">MPV-decodering</string>
     <string name="playback_network_label">Netwerk</string>
     <string name="sub_languages_label">Talen</string>
-    <string name="sub_style_label">Stijl</string>
     <string name="autoplay_selected_count">%1$d geselecteerd</string>
     <string name="playback_loading_overlay">Laadoverlay</string>
     <string name="playback_loading_overlay_sub">Toon het laadscherm tot het eerste videoframe verschijnt.</string>
@@ -1013,8 +1005,6 @@
     <string name="autoplay_regex_matches">Matcht op streamnaam/titel/beschrijving/add-on/url. Voorbeeld: 4K|2160p|Remux</string>
     <string name="autoplay_regex_presets">Voorinstellingen</string>
     <string name="autoplay_invalid_regex">Ongeldig regex-patroon</string>
-    <string name="layout_title">Indelingsinstellingen</string>
-    <string name="layout_subtitle">Pas de indeling van het startscherm, de zichtbaarheid van inhoud en het postergedrag aan</string>
     <string name="layout_classic">Klassieke weergave</string>
     <string name="layout_grid">Rasterweergave</string>
     <string name="layout_modern">Moderne weergave</string>
@@ -1022,23 +1012,15 @@
     <string name="layout_grid_desc">Blader verticaal door alles met een hero-sectie</string>
     <string name="layout_modern_desc">Vaste hero met één actieve rij voor sneller bladeren</string>
     <string name="layout_section_home">Indeling van het startscherm</string>
-    <string name="layout_section_home_desc">Kies structuur en hero-bron.</string>
     <string name="layout_landscape_posters">Liggende posters</string>
     <string name="layout_landscape_posters_sub">Gebruik overal liggende kaarten.</string>
     <string name="layout_hero_catalogs">Hero-catalogi</string>
     <string name="layout_hero_catalogs_sub">Selecteer één of meer catalogi voor hero-inhoud.</string>
     <string name="layout_section_content">Inhoud van het startscherm</string>
     <string name="layout_section_content_desc">Bepaal wat zichtbaar is op het startscherm en bij zoeken.</string>
-    <string name="layout_section_card_depth_desc">Randlicht en glans op afbeeldingskaarten.</string>
-    <string name="layout_section_custom_poster_desc">Gebruik illustraties van een externe posterservice.</string>
-    <string name="layout_collapse_sidebar">Zijbalk inklappen</string>
-    <string name="layout_collapse_sidebar_sub">Verberg de zijbalk standaard; toon bij focus.</string>
     <string name="layout_hide_calendar">Kalender verbergen</string>
     <string name="layout_hide_calendar_sub">Verwijder Kalender uit de zijbalk.</string>
-    <string name="layout_hide_floating_pill">Zwevende pil verbergen</string>
-    <string name="layout_hide_floating_pill_sub">Verberg de zwevende navigatie-indicator op het startscherm.</string>
     <string name="layout_modern_sidebar">Moderne zijbalk</string>
-    <string name="layout_modern_sidebar_sub">Schakel zwevende zijbalknavigatie in.</string>
     <string name="layout_modern_sidebar_blur">Vervaging moderne zijbalk</string>
     <string name="layout_fullscreen_hero_backdrop">Hero-achtergrond op volledig scherm</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Vergroot de hero-achtergrond zodat die het hele scherm vult.</string>
@@ -1076,7 +1058,6 @@
     <string name="layout_ratings_hide">Verbergen</string>
     <string name="layout_ratings_hide_unwatched">Onbekeken verbergen</string>
     <string name="layout_section_streams">Streams</string>
-    <string name="layout_section_streams_desc">Weergave-instellingen voor streamresultaten en bronpanelen in de speler.</string>
     <string name="layout_section_continue_watching">Verder kijken</string>
     <string name="layout_section_continue_watching_desc">Instellingen voor het gedeelte Verder kijken.</string>
     <string name="layout_cw_enabled">Verder kijken tonen</string>
@@ -1161,8 +1142,6 @@
     <string name="layout_trailer_muted_sub_expanded">Demp het trailergeluid in uitgevouwen kaarten.</string>
     <string name="layout_trailer_continue_in_details">Trailer doorspelen in details</string>
     <string name="layout_trailer_continue_in_details_sub">Laat de trailer doorspelen wanneer je de detailpagina opent.</string>
-    <string name="layout_section_card_style">Posterkaart</string>
-    <string name="layout_section_card_style_desc">Pas kaartbreedte en hoekradius aan.</string>
     <string name="settings_card_depth_title">Diepte-effect van kaarten</string>
     <string name="settings_card_depth_description">Voegt een verlichte bovenrand en een zachte glans toe aan afbeeldingskaarten voor een subtiel gevoel van diepte.</string>
     <string name="settings_card_depth_enabled">Diepte-effect inschakelen</string>

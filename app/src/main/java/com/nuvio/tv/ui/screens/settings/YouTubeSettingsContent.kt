@@ -90,8 +90,6 @@ internal fun YouTubeSettingsContent(
     var contentRegion by remember { mutableStateOf(YouTubeSettings.contentRegion(context)) }
     var showContentRegion by remember { mutableStateOf(false) }
     var continueWatchingHome by remember { mutableStateOf(YouTubeSettings.continueWatchingOnHome(context)) }
-    var cardSize by remember { mutableStateOf(YouTubeSettings.cardSizeDp(context)) }
-    var pickingCardSize by remember { mutableStateOf(false) }
 
     val scrollState = rememberScrollState()
     val scrollScope = androidx.compose.runtime.rememberCoroutineScope()
@@ -345,12 +343,6 @@ internal fun YouTubeSettingsContent(
                     YouTubeSettings.setContinueWatchingOnHome(context, continueWatchingHome)
                 }
             )
-            SettingsActionRow(
-                title = stringResource(R.string.nutube_card_size),
-                subtitle = stringResource(R.string.nutube_card_size_desc),
-                value = cardSizeChoices().first { it.value == cardSize }.title,
-                onClick = { pickingCardSize = true }
-            )
         }
 
         SettingsGroupCard(
@@ -564,21 +556,6 @@ internal fun YouTubeSettingsContent(
         )
     }
 
-    if (pickingCardSize) {
-        SettingsSingleChoiceDialog(
-            title = stringResource(R.string.nutube_card_size),
-            subtitle = stringResource(R.string.nutube_card_size_desc),
-            options = cardSizeChoices(),
-            selectedValue = cardSize,
-            onOptionSelected = { width ->
-                cardSize = width
-                YouTubeSettings.setCardSizeDp(context, width)
-                pickingCardSize = false
-            },
-            onDismiss = { pickingCardSize = false }
-        )
-    }
-
     if (showContentRegion) {
         SettingsSingleChoiceDialog(
             title = stringResource(R.string.nutube_settings_content_region),
@@ -596,7 +573,36 @@ internal fun YouTubeSettingsContent(
     }
 }
 
-/** Nuvio's six poster widths (Settings > Layout), plus "Same as Home" to follow the Continue Watching row. */
+/** Themes & Look > Posters & Cards: how wide nuTube's cards are. */
+@Composable
+internal fun NuTubeCardSizeRow() {
+    val context = LocalContext.current
+    var cardSize by remember { mutableStateOf(YouTubeSettings.cardSizeDp(context)) }
+    var pickingCardSize by remember { mutableStateOf(false) }
+        SettingsActionRow(
+            title = stringResource(R.string.nutube_card_size),
+            subtitle = stringResource(R.string.nutube_card_size_desc),
+            value = cardSizeChoices().first { it.value == cardSize }.title,
+            onClick = { pickingCardSize = true }
+        )
+
+    if (pickingCardSize) {
+        SettingsSingleChoiceDialog(
+            title = stringResource(R.string.nutube_card_size),
+            subtitle = stringResource(R.string.nutube_card_size_desc),
+            options = cardSizeChoices(),
+            selectedValue = cardSize,
+            onOptionSelected = { width ->
+                cardSize = width
+                YouTubeSettings.setCardSizeDp(context, width)
+                pickingCardSize = false
+            },
+            onDismiss = { pickingCardSize = false }
+        )
+    }
+}
+
+/** Nuvio's six poster widths (Posters & Cards), plus "Same as Home" to follow the Continue Watching row. */
 @Composable
 private fun cardSizeChoices(): List<SettingsPickerOption<Int>> = listOf(
     SettingsPickerOption(0, stringResource(R.string.nutube_card_size_home)),

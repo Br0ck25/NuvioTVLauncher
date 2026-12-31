@@ -166,7 +166,7 @@
     <string name="sharing_f_profile_stream_badge_settings_show_file_size_badges">הצגת תגיות גודל קובץ</string>
     <string name="sharing_f_profile_stream_badge_settings_stream_badge_placement">מיקום תגיות הזרמים</string>
     <string name="sharing_f_profile_stream_badge_settings_stream_badge_rules">כללי תגיות הזרמים</string>
-    <string name="sharing_f_profile_theme_settings_amoled_mode">@string/appearance_amoled_mode</string>
+    <string name="sharing_f_profile_theme_settings_amoled_mode">@string/look_black_background</string>
     <string name="sharing_f_profile_theme_settings_amoled_surfaces_mode">משטחי AMOLED</string>
     <string name="sharing_f_shared_livetv_app_icon_color">צבע סמל האפליקציה</string>
     <string name="sharing_f_profile_theme_settings_selected_theme">@string/appearance_color_theme</string>
@@ -212,7 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">מקורות לוגו כבויים</string>
     <string name="sharing_f_live_mark_playing_channel">סימון הערוץ המתנגן</string>
     <string name="sharing_f_live_overlay_keep_open">השארת הרשימה פתוחה</string>
-    <string name="sharing_f_live_panel_background">רקע הפאנל</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">ערוצים מהירים: רשימה אחרונה</string>
     <string name="sharing_f_live_panel_row_lists">רשימות ערוצים מהירים</string>
@@ -352,7 +351,6 @@
     <string name="sharing_f_live_home_row_title">@string/iptv_settings_home_row_title</string>
     <string name="sharing_f_live_open_on">Live TV נפתח ב</string>
     <string name="sharing_f_live_show_in_sidebar">Live TV בתפריט</string>
-    <string name="sharing_f_live_side_menu_fit">התאמת תפריט הצד למסך</string>
     <string name="sharing_f_live_side_menu_hidden">פריטי תפריט מוסתרים</string>
     <string name="sharing_f_live_side_menu_line">קו בתפריט הצד</string>
     <string name="sharing_f_live_side_menu_order">סדר התפריט</string>

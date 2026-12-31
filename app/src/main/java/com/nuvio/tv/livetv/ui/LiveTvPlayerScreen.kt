@@ -1450,7 +1450,7 @@ fun LiveTvPlayerScreen(
                 val next = viewModel.nextProgram(b.key, browseProgram?.stopMs ?: tick)
                 val browseParts = remember(shown?.description, shown?.year) { splitDescriptionYear(shown?.description, shown?.year) }
                 LiveTvPlayerPanel(
-                    background = settings.panelBackground,
+                    background = settings.guideInfoBackground,
                     channel = b,
                     mode = PanelMode.LIVE,
                     full = false,
@@ -1651,7 +1651,7 @@ fun LiveTvPlayerScreen(
                         if (archive) cs?.program?.title?.let { titleMarks(it).title }
                         else programs[ch.key]?.firstOrNull { ms >= it.startMs && ms < it.stopMs }?.title?.let { titleMarks(it).title }
                     },
-                    background = settings.panelBackground,
+                    background = settings.guideInfoBackground,
                     channel = ch,
                     mode = mode,
                     full = panelFull || pausedNow,
@@ -1826,7 +1826,7 @@ fun LiveTvPlayerScreen(
                     .align(Alignment.BottomEnd)
                     .padding(end = 48.dp, bottom = 48.dp)
                     .widthIn(max = 420.dp)
-                    .glass(glassColor(settings.panelBackground), RoundedCornerShape(16.dp))
+                    .glass(glassColor(settings.guideInfoBackground), RoundedCornerShape(16.dp))
                     .mobileTap(onClick = { if (!viewModel.playNextRecording()) onBack() })
                     .padding(horizontal = 22.dp, vertical = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -1914,7 +1914,7 @@ fun LiveTvPlayerScreen(
                 onPane = {},
                 onClose = { sportsGamesOpen = false },
                 modifier = Modifier.align(Alignment.BottomCenter),
-                panelBackground = settings.panelBackground,
+                panelBackground = settings.guideInfoBackground,
             )
         }
         // The game panel over the video (play bar's Game button or the Games list).
@@ -1927,7 +1927,7 @@ fun LiveTvPlayerScreen(
             com.nuvio.tv.livetv.sports.LiveGamePanel(
                 game = panelGame,
                 vm = sports,
-                background = glassColor(settings.panelBackground),
+                background = glassColor(settings.guideInfoBackground),
                 onOpenGamePage = { gamePanelOpen = false; onOpenSportsGame(panelGame.id) },
                 onClose = { gamePanelOpen = false },
                 modifier = Modifier.align(Alignment.CenterEnd),
@@ -2009,7 +2009,7 @@ fun LiveTvPlayerScreen(
                     streamInfoRows(textContext, viewModel.playback.player, ch, viewModel.pictureShapeOf(ch.key), viewModel.playback.captionsInfo())
                 },
                 bottom = 168.dp,
-                background = settings.panelBackground,
+                background = settings.guideInfoBackground,
                 isFavorite = ch.key in user.favorites,
                 recording = recordings.any { it.channelKey == ch.key && it.isRecording },
                 audioLabel = viewModel.playback.audioLabel(),
@@ -2033,7 +2033,7 @@ fun LiveTvPlayerScreen(
                 backupAddons = { sports.liveStreamAddonNames() },
                 onBackground = {
                     viewModel.updateSettings {
-                        it.copy(panelBackground = when (it.panelBackground) { "standard" -> "darker"; "darker" -> "solid"; else -> "standard" })
+                        it.copy(guideInfoBackground = when (it.guideInfoBackground) { "standard" -> "darker"; "darker" -> "solid"; else -> "standard" })
                     }
                 },
                 onToggle = { part ->

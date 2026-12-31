@@ -106,7 +106,7 @@
     <string name="error_state_possible_fix">可能的解决方法：%1$s</string>
     <string name="error_state_fix_retry_soon">请稍后重试。</string>
     <string name="error_state_issue_no_metadata_any_addon">此 ID 无法加载详情，因为所有已安装的扩展均未返回元数据。</string>
-    <string name="error_state_fix_no_metadata_any_addon">请尝试其他扩展，在「布局设置」中关闭「优先使用外部元数据扩展」，或确认已安装的扩展支持此 ID。</string>
+    <string name="error_state_fix_no_metadata_any_addon">请尝试其他扩展，在「首页内容设置」中关闭「优先使用外部元数据扩展」，或确认已安装的扩展支持此 ID。</string>
     <string name="error_state_prefix_no_supported_metadata">没有已安装的扩展支持此元数据：</string>
     <string name="error_state_prefix_no_addon_for_id">没有已安装的扩展可为 ID= 提供元数据：</string>
     <string name="error_state_fix_no_supported_metadata">请安装或更新支持此内容类型的扩展，然后重试。</string>
@@ -313,8 +313,8 @@
     <string name="appearance_font_subtitle">选择您偏好的字体</string>
     <string name="appearance_font_dialog_title">选择字体</string>
 
-    <string name="appearance_title">外观</string>
-    <string name="appearance_subtitle">选择您的主题色、字体和语言</string>
+    <string name="appearance_title">主题与外观</string>
+    <string name="appearance_subtitle">您的主题，以及应用各部分的外观</string>
     <string name="appearance_color_theme">主题色</string>
     <string name="appearance_color_theme_subtitle">选择应用的主强调色</string>
     <string name="theme_color_gold">金色</string>
@@ -350,16 +350,12 @@
     <string name="custom_theme_remote_hint">← → 调整   ·   ↑ ↓ 移动   ·   长按以更快调整</string>
     <string name="custom_theme_preview">预览</string>
     <string name="custom_theme_preview_ring">焦点项目</string>
-    <string name="appearance_amoled_mode">AMOLED 模式</string>
     <string name="appearance_amoled_mode_subtitle">应用背景使用纯黑色</string>
-    <string name="appearance_amoled_surfaces_mode">纯黑表面</string>
     <string name="appearance_amoled_surfaces_mode_subtitle">同时让卡片、面板和容器使用纯黑色</string>
     <string name="appearance_startup_splash">启动闪屏</string>
     <string name="appearance_startup_splash_subtitle">选择个人资料后显示标志和加载指示器</string>
     <string name="appearance_settings_style">设置样式</string>
     <string name="appearance_settings_style_subtitle">选择设置界面的呈现方式</string>
-    <string name="appearance_launcher_artwork">启动器图标</string>
-    <string name="appearance_launcher_artwork_subtitle">选择 Nuvio 在电视主屏幕上的显示方式</string>
     <string name="appearance_app_icon_and_banner">应用图标与横幅</string>
     <string name="appearance_app_icon_and_banner_subtitle">更改应用图标和横幅</string>
     <string name="appearance_app_icon_picker_title">选择应用图标与横幅</string>
@@ -379,8 +375,6 @@
     <string name="settings_style_zen_desc">简洁的平面布局</string>
     <string name="settings_style_horizon">顶部标签栏</string>
     <string name="settings_style_horizon_desc">导航标签在顶部</string>
-    <string name="appearance_font_and_language">字体与语言</string>
-    <string name="appearance_font_and_language_subtitle">选择应用使用的字体和语言</string>
     <string name="cd_selected">已选中</string>
 
     <string name="about_title">关于</string>
@@ -877,8 +871,6 @@
     <string name="autoplay_regex_presets">预设集</string>
     <string name="autoplay_invalid_regex">无效的正则表达式模式</string>
 
-    <string name="layout_title">布局设置</string>
-    <string name="layout_subtitle">调整首页布局、内容可见性和海报行为</string>
     <string name="layout_classic">经典视图</string>
     <string name="layout_grid">网格视图</string>
     <string name="layout_modern">现代视图</string>
@@ -886,19 +878,13 @@
     <string name="layout_grid_desc">以垂直网格搭配焦点区块浏览所有内容</string>
     <string name="layout_modern_desc">固定焦点区块搭配单一活动行，浏览速度更快</string>
     <string name="layout_section_home">首页布局</string>
-    <string name="layout_section_home_desc">选择结构和焦点区块来源。</string>
     <string name="layout_landscape_posters">横向海报</string>
     <string name="layout_landscape_posters_sub">在现代视图中切换竖式和横式卡片。</string>
     <string name="layout_hero_catalogs">焦点区块目录</string>
     <string name="layout_hero_catalogs_sub">选择一个或多个目录作为焦点区块内容。</string>
     <string name="layout_section_content">首页内容</string>
     <string name="layout_section_content_desc">控制首页和搜索显示的内容。</string>
-    <string name="layout_collapse_sidebar">折叠侧边栏</string>
-    <string name="layout_collapse_sidebar_sub">默认隐藏侧边栏；获得焦点时显示。</string>
-    <string name="layout_hide_floating_pill">隐藏浮动胶囊</string>
-    <string name="layout_hide_floating_pill_sub">隐藏首页画面上的浮动导航指示器。</string>
     <string name="layout_modern_sidebar">现代侧边栏</string>
-    <string name="layout_modern_sidebar_sub">启用浮动式侧边栏导航。</string>
     <string name="layout_modern_sidebar_blur">现代侧边栏模糊</string>
     <string name="layout_fullscreen_hero_backdrop">全屏焦点区块背景</string>
     <string name="layout_fullscreen_hero_backdrop_sub">将焦点区块背景延伸到整个屏幕。</string>
@@ -935,7 +921,6 @@
     <string name="layout_ratings_hide">隐藏</string>
     <string name="layout_ratings_hide_unwatched">隐藏未观看</string>
     <string name="layout_section_streams">流</string>
-    <string name="layout_section_streams_desc">流结果和播放器来源面板的显示设置。</string>
     <string name="layout_section_continue_watching">继续观看</string>
     <string name="layout_section_continue_watching_desc">继续观看区块的设置。</string>
     <string name="layout_cw_enabled">显示继续观看</string>
@@ -989,8 +974,6 @@
     <string name="layout_trailer_muted">静音播放预告片</string>
     <string name="layout_trailer_muted_sub_preview">在自动播放预览中将预告片音频静音。</string>
     <string name="layout_trailer_muted_sub_expanded">在展开的卡片中将预告片音频静音。</string>
-    <string name="layout_section_card_style">海报卡</string>
-    <string name="layout_section_card_style_desc">调整卡片宽度和圆角半径。</string>
     <string name="settings_card_depth_title">卡片深度效果</string>
     <string name="settings_card_depth_description">为图片卡片添加发光的顶部边缘和柔和光泽，营造微妙的深度感。</string>
     <string name="settings_card_depth_enabled">启用深度效果</string>
@@ -2915,7 +2898,6 @@
     <string name="detail_rewatch_not_recorded">"Simkl 未记录本次重看。"</string>
     <string name="detail_more_like_this_powered_by_simkl">"由 Simkl 提供支持"</string>
     <string name="ambient_mode_title">"氛围模式"</string>
-    <string name="ambient_mode_subtitle">电视闲置时显示电影、电视剧图片或个人照片</string>
     <string name="ambient_mode_enabled_subtitle">"一段时间无遥控器操作后，用背景图铺满屏幕"</string>
     <string name="ambient_mode_timeout">"启动时间"</string>
     <string name="ambient_mode_timeout_subtitle">"闲置多久后进入氛围模式"</string>
@@ -2995,7 +2977,6 @@
     <string name="playback_mpv_decoding_label">"MPV 解码"</string>
     <string name="playback_network_label">"网络"</string>
     <string name="sub_languages_label">"语言"</string>
-    <string name="sub_style_label">"样式"</string>
     <string name="autoplay_selected_count">"已选 %1$d 项"</string>
     <string name="playback_auto_switch_internal_player_blocked_by_fallback">"要使用此项，请关闭“回退到下一个匹配来源”。"</string>
     <string name="autoplay_fallback_next_source">"失败时回退到下一个匹配来源"</string>
@@ -3070,8 +3051,6 @@
     <string name="sub_libass_render_mode_overlay_sub">"在单独的图层上渲染字幕。保留 HDR 输出。在部分设备上字幕时间可能不完全精确。"</string>
     <string name="autoplay_preload_next_episode">"预加载下一集来源"</string>
     <string name="autoplay_preload_next_episode_sub">"在下一集按钮出现前，于后台开始搜索来源。"</string>
-    <string name="layout_section_card_depth_desc">"图片卡片上的边缘光效和光泽。"</string>
-    <string name="layout_section_custom_poster_desc">"使用外部海报服务的图片。"</string>
     <string name="layout_hide_calendar">"隐藏日历"</string>
     <string name="layout_hide_calendar_sub">"从侧边栏移除日历。"</string>
     <string name="layout_modern_poster_labels_sub">"在首页各行的海报下方显示标题和年份。"</string>

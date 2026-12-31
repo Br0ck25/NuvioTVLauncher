@@ -186,7 +186,6 @@
     <string name="quick_settings_audio_output">"Output Audio"</string>
     <string name="quick_settings_accessibility">"Aksesibilitas"</string>
     <string name="quick_settings_google_home">"Google Home"</string>
-    <string name="launcher_settings_section_clock_weather">"Setelan Cepat"</string>
     <string name="launcher_settings_clock_format_desc">"Di Beranda, di Setelan Cepat, dan di screensaver. Otomatis mengikuti pengaturan Tanggal &amp; Waktu TV."</string>
     <string name="launcher_settings_clock_12">"12 Jam"</string>
     <string name="launcher_settings_clock_24">"24 Jam"</string>
@@ -366,7 +365,6 @@
     <string name="layout_hero_landing">"Korsel Unggulan Penuh"</string>
     <string name="layout_hero_landing_sub">"Beranda terbuka dengan korsel unggulan layar penuh, dan baris Anda mengintip di bawahnya. Atas dari baris Anda kembali ke sana."</string>
     <string name="launcher_settings_section_apps_desc">"Baris aplikasi di Beranda dan halaman Aplikasi: gaya ubin, ukuran, latar, dan paket ikon."</string>
-    <string name="launcher_settings_section_clock_weather_desc">"Apa yang tampil di bagian atas Beranda dan urutannya, serta jam dan cuaca di sana dan di Mode Ambient."</string>
     <string name="launcher_settings_section_now_playing_desc">"Yang ditampilkan Beranda saat ada yang diputar."</string>
     <string name="now_playing_next">"Berikutnya"</string>
     <plurals name="apps_hidden_note">
@@ -422,15 +420,11 @@
     <string name="performance_mode_on">Aktif</string>
     <string name="performance_mode_off">Nonaktif</string>
     <string name="appearance_launcher_theme">Tema Launcher</string>
-    <string name="appearance_launcher_theme_subtitle">Tampilan menu, tombol, dan panel di mana saja kecuali Pengaturan</string>
     <string name="appearance_settings_theme">Tema Pengaturan</string>
     <string name="appearance_settings_theme_subtitle">Tampilan layar pengaturan dan menunya</string>
     <string name="theme_classic">Classic</string>
-    <string name="theme_classic_desc">Panel gelap solid dengan bingkai fokus berwarna</string>
     <string name="theme_glass">Glass</string>
-    <string name="theme_glass_desc">Panel buram tembus pandang dengan kilau lembut</string>
     <string name="theme_material">Material</string>
-    <string name="theme_material_desc">Permukaan solid bernada dan bentuk tegas dalam warna aksen Anda</string>
     <string name="cameras_title">Kamera</string>
     <string name="cameras_empty">Tonton kamera rumah di sini, layar penuh atau dalam jendela kecil di atas tontonan Anda.</string>
     <string name="cameras_hold_hint">Tahan OK pada kamera untuk opsi lain.</string>
@@ -534,8 +528,6 @@
     <string name="ambient_mode_album_subtitle">Folder foto yang ditampilkan, di perangkat ini atau drive USB.</string>
     <string name="ambient_mode_album_all">Semua Foto</string>
     <string name="ambient_mode_album_missing">Tidak Ditemukan</string>
-    <string name="side_menu_line_above_nutube">Garis di Atas nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">"Garis tipis di atas nuTube pada menu samping."</string>
     <string name="side_menu_logo">Logo</string>
     <string name="side_menu_logo_desc">"Logo Nuvio Launcher di bagian atas menu samping, dengan warna yang dipilih untuk ikon aplikasi."</string>
     <string name="launcher_settings_interface_size">Ukuran Antarmuka</string>

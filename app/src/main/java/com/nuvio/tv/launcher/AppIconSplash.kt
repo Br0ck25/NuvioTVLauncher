@@ -26,7 +26,7 @@ object AppIconSplash {
     fun launcherFollowsColour(context: Context): Boolean =
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_LAUNCHER_FOLLOWS_COLOUR, true)
 
-    /** The colour picked in Appearance > App icon (saved when it is picked). */
+    /** The colour picked in Themes & Look > App Icon (saved when it is picked). */
     fun selectedOption(context: Context): AppIconOption =
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("color", null)
             ?.let { name -> AppIconOption.entries.firstOrNull { it.name == name } }

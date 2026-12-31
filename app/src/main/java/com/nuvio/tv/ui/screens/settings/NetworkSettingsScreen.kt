@@ -455,6 +455,7 @@ fun AdvancedSettingsContent(
             }
         }
 
+        item(key = "language") { SettingsGroupCard(modifier = Modifier.fillMaxWidth()) { AppLanguageRow() } }
         item(key = "performance_settings") {
             SettingsGroupCard(
                 modifier = Modifier.fillMaxWidth(),
