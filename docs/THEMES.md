@@ -1,8 +1,8 @@
 # Themes
 
 A theme decides how menus, buttons, panels and highlights are drawn. It never moves, renames or removes anything.
-There are three: **Classic** (the look the app always had), **Glass** (dark, neutral see-through panels with a soft
-rim, after Apple TV's side menu) and **Material** (nearly black, with pastels that follow the highlighted picture, bolder headings, after a Pixel). Settings › Themes & Look picks one for the launcher, and its Settings piece one for Settings (Same as Theme unless picked). Both are kept per profile (`launcher_skin`, `settings_skin` in `ThemeDataStore`).
+There are three: **Classic** (the look the app always had), **Glass** (the modern side menu's dark, see-through glass with a faint
+edge, on every panel) and **Material** (nearly black, with pastels that follow the highlighted picture, bolder headings, after a Pixel). Settings › Themes & Look picks one for the launcher, and its Settings piece one for Settings (Same as Theme unless picked). Both are kept per profile (`launcher_skin`, `settings_skin` in `ThemeDataStore`).
 
 In the code a theme is a **skin** (`AppSkin`, `NuvioSkin`), because `AppTheme` is already the accent colour. The two
 are independent: any accent colour works with any theme. So is Settings Style, which only changes the layout.
@@ -92,6 +92,11 @@ The glass itself has no colour: panels, cards and the page are neutral and nearl
 behind it: a page's artwork, the highlighted show's picture in the guide, the highlighted game's team colours on Sports
 (`litPages`, `livetv/mui/MuiGlass.kt`). Live TV and Sports keep a background picked in their own settings.
 
+A panel is the modern side menu's dark glass (`DarkGlass`, `ui/theme/SeeThrough.kt`): the same dark and the same faint
+edge, no sheen. John (2026-12-31): a lighter panel with a bright edge reads as an outline, not as glass. Modern Sidebar Blur
+draws that glass in Classic; Glass draws its own panels, so that setting changes nothing there. Tiles are white at 9%, so
+they stay dark on a panel; on plain black their edge shows them, and round buttons are lighter (`NuvioSkinTest`).
+
 ## The side menu
 
 With `sideMenuPill` the older side menu floats over the page. The page's content still starts beside it, but its paint
@@ -146,7 +151,7 @@ With `followsArtwork` (Material) the shared parts take their hue from the highli
 ## App tiles
 
 A theme also picks what is behind the logos of Nuvio Launcher Icons (`appTiles`, `core/apps/AppTileLook.kt`): Classic the
-pack's own very dark tile, Glass see-through dark glass with a light edge, Material a pastel of each app's own colour. The
+pack's own very dark tile, Glass see-through dark glass with a faint edge, Material a pastel of each app's own colour. The
 pack's pictures are a logo on a tile, as two layers. Pictures from the app itself or another pack stay as they are.
 
 ## See-through colours

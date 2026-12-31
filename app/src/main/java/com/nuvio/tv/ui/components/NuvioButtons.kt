@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
@@ -257,6 +258,7 @@ fun NuvioButtonLook(
                 scaleY = lift
             }
             .background(fill, skinControlShape())
+            .then(if (selected && !focused && !primary && NuvioTheme.skin.outlinedTabs) Modifier.border(NuvioTheme.spacing.hairline, NuvioTheme.colors.FocusRing, skinControlShape()) else Modifier)
             .then(if (text == null) Modifier else Modifier.padding(horizontal = height * SIDE_SHARE)),
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically

@@ -319,18 +319,18 @@ object NuvioSkins {
 
 private fun fixed(argb: Long) = SkinTone.Fixed(Color(argb))
 private fun white(alpha: Float) = SkinTone.Fixed(Color.White.copy(alpha = alpha))
-private fun fade(top: Long, bottom: Long) = SkinPaint(fixed(top), fixed(bottom))
+private fun darkGlass(alpha: Float) = SkinTone.Fixed(DarkGlass.Tint.copy(alpha = alpha))
 
 private val CLASSIC = SkinSpec()
 
 /**
- * Dark, clear glass, after Apple TV: a nearly black page with light in its corners, panels that show it blurred, a
- * soft white edge. The highlight is a white pill in lists and menus, and the accent's ring and glow on cards.
+ * Dark, clear glass: a nearly black page with light in its corners, and panels that are the modern side menu's dark
+ * glass ([DarkGlass]), faint edge included. Tiles stay dark on it; an edge and lighter round buttons keep them visible on plain black. The highlight is a white pill in lists and menus, and the accent's ring and glow on cards.
  */
 private val GLASS = run {
-    val panel = fixed(0xEB121316)
+    val panel = darkGlass(DarkGlass.UNBLURRED)
     val card = white(0.09f)
-    val raised = white(0.14f)
+    val raised = white(0.17f)
     val line = white(0.14f)
     val highlight = SkinTone.Clear(SkinTone.Mix(fixed(0xFFB4BCCB), SkinTone.Accent, 0.6f), 0.32f)
     SkinSpec(
@@ -349,13 +349,11 @@ private val GLASS = run {
         inset = white(0.07f),
         softRows = true,
         panel = SkinPanelSpec(
-            fill = fade(0xE01E1F23, 0xED0E0F11),
-            fillOverFrost = fade(0x8C17181B, 0xA60C0D0F),
-            fillResting = fade(0xA61E1F23, 0xB3101113),
-            fillInPage = fade(0x8C1A1B1E, 0x990E0F11),
-            // Brightest at the top left, where the light falls, and again at the far corner.
-            rim = SkinPaint(listOf(0f to fixed(0x99FFFFFF), 0.3f to fixed(0x40FFFFFF), 0.65f to fixed(0x29FFFFFF), 1f to fixed(0x66FFFFFF)), diagonal = true),
-            sheen = SkinPaint(listOf(0f to fixed(0x29FFFFFF), 0.18f to fixed(0x0AFFFFFF), 0.35f to SkinTone.Fixed(Color.Transparent), 1f to fixed(0x0AFFFFFF)), diagonal = true),
+            fill = SkinPaint(panel),
+            fillOverFrost = SkinPaint(darkGlass(DarkGlass.OVER_BLUR)),
+            fillResting = SkinPaint(darkGlass(DarkGlass.OVER_PAGE)),
+            fillInPage = SkinPaint(darkGlass(DarkGlass.OVER_BLUR)),
+            rim = SkinPaint(white(DarkGlass.EDGE)),
             frost = true
         ),
         drawerScrim = 0.18f,
@@ -365,7 +363,7 @@ private val GLASS = run {
         sideMenuPill = true,
         navIcon = fixed(0xE6FFFFFF),
         overlayButton = fixed(0x991A1B1E),
-        controlRim = fixed(0x24FFFFFF),
+        controlRim = white(0.18f),
         controlFocusRing = SkinTone.Ring,
         glow = true,
         outlinedTabs = true,
