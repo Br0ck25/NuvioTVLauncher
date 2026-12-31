@@ -25,6 +25,10 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.platform.app.InstrumentationRegistry
 import com.nuvio.tv.R
+import com.nuvio.tv.core.launcher.ButtonKeyEventHandler
+import com.nuvio.tv.core.launcher.LauncherHostEntryPoint
+import com.nuvio.tv.core.party.PartyRepository
+import com.nuvio.tv.core.party.PartyUiState
 import com.nuvio.tv.core.tvlink.Refusal
 import com.nuvio.tv.core.tvlink.TvLinkHost
 import com.nuvio.tv.core.tvlink.TvLinkHost.Answer
@@ -33,10 +37,16 @@ import com.nuvio.tv.ui.testing.asTelevision
 import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.domain.model.AppSkin
 import com.nuvio.tv.ui.theme.NuvioTheme
+import dagger.Lazy
+import dagger.hilt.internal.GeneratedComponent
+import dagger.hilt.internal.GeneratedComponentManager
+import io.mockk.every
+import io.mockk.mockk
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.async
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -52,10 +62,25 @@ import org.robolectric.Shadows
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
+/** Gives [TvLinkHost.start] a Watch Party that nobody is in, which the app gets from Hilt. */
+class TvLinkQuestionApp : android.app.Application(), GeneratedComponentManager<Any> {
+    private val party = mockk<PartyRepository>(relaxed = true) {
+        every { state } returns MutableStateFlow(PartyUiState())
+        every { canUse } returns MutableStateFlow(false)
+        every { guests } returns MutableStateFlow(emptyList())
+        every { chat.messages } returns MutableStateFlow(emptyList())
+    }
+    private val component = object : LauncherHostEntryPoint, GeneratedComponent {
+        override fun buttonMapperProvider() = mockk<Lazy<ButtonKeyEventHandler>>()
+        override fun partyRepository() = party
+    }
+    override fun generatedComponent(): Any = component
+}
+
 /** The question on the TV about a new phone. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], qualifiers = "w960dp-h540dp-land-xhdpi", application = android.app.Application::class)
+@Config(sdk = [34], qualifiers = "w960dp-h540dp-land-xhdpi", application = TvLinkQuestionApp::class)
 class TvLinkQuestionTest {
     @get:Rule(order = 1) val compose = createComposeRule()
     @get:Rule(order = 0) val pill = TabletPill()
