@@ -53,7 +53,7 @@ class XtreamCategoryFallbackTest {
                     .code(code).message("x").body(body.toResponseBody()).build()
             }
         }
-        LiveTvRepository::class.java.getDeclaredField("http").apply { isAccessible = true }.set(repository, client)
+        LiveTvRepository::class.java.getDeclaredField("http\$delegate").apply { isAccessible = true }.set(repository, lazyOf(client))
         return repository
     }
 
