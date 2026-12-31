@@ -7,6 +7,7 @@ One plain line per change, added in the commit that makes it. This is the source
 Everything since 1.3.0-beta.3.
 
 - Music: playlists copied by the old Spotify sync had songs by the wrong artist in them. Nuvio now compares each copy with the playlist on Spotify once and swaps those for the right songs; the right ones, and songs you added yourself, stay.
+- Now Playing on Home: holding OK closes it right away, without waiting for you to let go.
 - Phones, and tablets held upright: the line in Home's carousel that says why a title was picked, such as AI For You, takes its color from the picture, as on the TV.
 - Music on a TV: your profile picture opens the settings, with your account in them, and takes the place of the gear.
 - Music: picking the song that's already playing opens Now Playing, and the song plays on from where it was.
@@ -40,6 +41,7 @@ Everything since 1.3.0-beta.3.
 - Watch Party: the remote's party options can also set the messages' Text Size and Chat Opacity on the TV, and the floating reactions follow the Text Size. Chat Opacity is a slider, and the TV changes as you move it.
 - Watch Party: messages you send from the remote pop up on your own TV too, so everyone in the room can follow the chat. The BRB button now asks to pause.
 - The phone's remote stays on the page you were on, such as Watch Party, when you leave the app and come back. While a party is on, it opens on the chat.
+- Watch Party: guests who chat from their phone's browser now show in the party, in the group at the top of the remote and in the TV's party panel. They still take no seat.
 - Watch Party: Quiet Mode is gone, as it did the same as Phone Only under Messages on This TV. If you had it on, you now have Phone Only. The settings that don't matter then slide out of the menu.
 - Watch Party chat is in all of the app's languages. Where the BRB button's word is too long for a small phone, it shows just its cup so the reactions keep their room.
 - Library on a TV: the list's name at the top left is smaller, the same size as the app's other headings.

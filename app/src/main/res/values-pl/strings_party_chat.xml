@@ -42,4 +42,5 @@
     <string name="party_chat_enter">Zacznij czatować</string>
     <string name="party_chat_lost">Telewizor nie odpowiada. Wspólne oglądanie mogło się zakończyć.</string>
     <string name="party_chat_slow">Trochę wolniej, a potem spróbuj ponownie.</string>
+    <string name="party_chat_guests">Goście</string>
 </resources>

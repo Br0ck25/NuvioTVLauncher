@@ -42,4 +42,5 @@
     <string name="party_chat_enter">Csevegés indítása</string>
     <string name="party_chat_lost">A tévé nem válaszol. Lehet, hogy a nézőparti véget ért.</string>
     <string name="party_chat_slow">Lassíts egy kicsit, aztán próbáld újra.</string>
+    <string name="party_chat_guests">Vendégek</string>
 </resources>

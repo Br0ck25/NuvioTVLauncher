@@ -42,4 +42,5 @@
     <string name="party_chat_enter">Začni klepet</string>
     <string name="party_chat_lost">Televizor se ne odziva. Skupni ogled je morda končan.</string>
     <string name="party_chat_slow">Malo počasneje, nato poskusite znova.</string>
+    <string name="party_chat_guests">Gostje</string>
 </resources>

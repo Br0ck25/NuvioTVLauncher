@@ -42,4 +42,5 @@
     <string name="party_chat_enter">Nis bisedën</string>
     <string name="party_chat_lost">TV-ja nuk përgjigjet. Shikimi së bashku mund të ketë mbaruar.</string>
     <string name="party_chat_slow">Pak më ngadalë, pastaj provoni sërish.</string>
+    <string name="party_chat_guests">Mysafirë</string>
 </resources>

@@ -42,4 +42,5 @@
     <string name="party_chat_enter">Začať četovať</string>
     <string name="party_chat_lost">Televízor neodpovedá. Spoločné sledovanie sa možno skončilo.</string>
     <string name="party_chat_slow">Trochu spomaľte a skúste to znova.</string>
+    <string name="party_chat_guests">Hostia</string>
 </resources>

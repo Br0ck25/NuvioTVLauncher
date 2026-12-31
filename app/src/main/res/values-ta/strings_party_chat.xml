@@ -42,4 +42,5 @@
     <string name="party_chat_enter">அரட்டையைத் தொடங்கு</string>
     <string name="party_chat_lost">டிவி பதிலளிக்கவில்லை. பார்ட்டி முடிந்திருக்கலாம்.</string>
     <string name="party_chat_slow">சற்று மெதுவாக, பிறகு மீண்டும் முயலவும்.</string>
+    <string name="party_chat_guests">விருந்தினர்கள்</string>
 </resources>

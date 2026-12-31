@@ -42,4 +42,5 @@
     <string name="party_chat_enter">Start chatten</string>
     <string name="party_chat_lost">TV-en svarer ikke. Økten kan være over.</string>
     <string name="party_chat_slow">Ro ned litt, og prøv igjen.</string>
+    <string name="party_chat_guests">Gjester</string>
 </resources>

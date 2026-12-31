@@ -42,4 +42,5 @@
     <string name="party_chat_enter">Mulai Mengobrol</string>
     <string name="party_chat_lost">TV tidak merespons. Nonton bareng mungkin sudah berakhir.</string>
     <string name="party_chat_slow">Pelan-pelan sedikit, lalu coba lagi.</string>
+    <string name="party_chat_guests">Tamu</string>
 </resources>

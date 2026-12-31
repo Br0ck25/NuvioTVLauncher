@@ -2,6 +2,9 @@
 
 package com.nuvio.tv.ui.screens.party
 
+import com.nuvio.tv.core.party.PartyChatGuest
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
@@ -118,6 +121,7 @@ internal fun MembersSection(
     onRemove: (PartyMember) -> Unit,
     modifier: Modifier = Modifier,
     selfBehindMs: Long? = null,
+    guests: List<PartyChatGuest> = emptyList(),
 ) {
     val initialIds = remember { party.members.map { it.id }.toSet() }
     var memberToRemove by remember { mutableStateOf<PartyMember?>(null) }
@@ -158,6 +162,7 @@ internal fun MembersSection(
                 }
             }
         }
+        Guests(party, guests)
         if (party.members.size < party.maxMembers) {
             PartyRow(onClick = { inviting = true }) {
                 OpenSeat(size = 44.dp)
@@ -184,6 +189,27 @@ internal fun MembersSection(
     }
     if (inviting) {
         InviteDialog(code = party.code, link = party.inviteLink, onDismiss = { inviting = false })
+    }
+}
+
+/** Those who chat from a TV's web page: small and side by side, as they have no seat and there is nothing to press. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun Guests(party: ActiveParty, guests: List<PartyChatGuest>) {
+    if (guests.isEmpty()) return
+    Column(Modifier.fillMaxWidth().padding(vertical = NuvioTheme.spacing.sm), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+        Text(stringResource(R.string.party_chat_guests), style = MaterialTheme.typography.labelLarge, color = NuvioTheme.colors.TextTertiary)
+        FlowRow(Modifier.padding(horizontal = 18.dp), Arrangement.spacedBy(NuvioTheme.spacing.lg), Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+            guests.forEach { guest ->
+                Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm), verticalAlignment = Alignment.CenterVertically) {
+                    PartyAvatar(guest.name, null, partyColorOf(guest.name), size = 28.dp)
+                    Text(
+                        partyName(guest.name, party.member(guest.memberId)?.displayName), Modifier.weight(1f, fill = false),
+                        style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
+        }
     }
 }
 

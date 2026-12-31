@@ -2062,7 +2062,7 @@ fun PlayerScreen(
                         viewModel.onEvent(PlayerEvent.OnDismissPartyPanel)
                     },
                     onClose = { viewModel.onEvent(PlayerEvent.OnDismissPartyPanel) },
-                    chatAddress = if (phoneDevice) null else rememberPartyChatAddress(viewModel.party, partyState.party),
+                    chatAddress = if (phoneDevice) null else rememberPartyChatAddress(viewModel.party, partyState.party), guests = viewModel.party.guests.collectAsState().value,
                     onTv = !phoneDevice,
                     modifier = Modifier.align(Alignment.CenterEnd)
                 )

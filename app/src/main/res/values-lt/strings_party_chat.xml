@@ -42,4 +42,5 @@
     <string name="party_chat_enter">Pradėti pokalbį</string>
     <string name="party_chat_lost">Televizorius neatsako. Galbūt žiūrėjimas kartu baigėsi.</string>
     <string name="party_chat_slow">Šiek tiek sulėtinkite ir bandykite dar kartą.</string>
+    <string name="party_chat_guests">Svečiai</string>
 </resources>

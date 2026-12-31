@@ -42,4 +42,5 @@
     <string name="party_chat_enter">Sohbete Başla</string>
     <string name="party_chat_lost">TV yanıt vermiyor. Birlikte izleme sona ermiş olabilir.</string>
     <string name="party_chat_slow">Biraz yavaşlayıp yeniden deneyin.</string>
+    <string name="party_chat_guests">Konuklar</string>
 </resources>

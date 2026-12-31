@@ -42,4 +42,5 @@
     <string name="party_chat_enter">Intră în chat</string>
     <string name="party_chat_lost">Televizorul nu răspunde. Este posibil ca sesiunea să se fi încheiat.</string>
     <string name="party_chat_slow">Mai încet puțin, apoi încearcă din nou.</string>
+    <string name="party_chat_guests">Invitați</string>
 </resources>

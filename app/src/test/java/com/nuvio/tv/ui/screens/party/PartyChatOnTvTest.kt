@@ -1,11 +1,5 @@
 package com.nuvio.tv.ui.screens.party
 
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.test.SemanticsMatcher
-import androidx.compose.ui.test.performKeyInput
-import androidx.compose.ui.test.pressKey
-import androidx.compose.ui.test.requestFocus
-import androidx.compose.ui.semantics.SemanticsActions
 import android.os.Looper
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -21,26 +15,35 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.test.requestFocus
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
 import com.nuvio.tv.core.party.ActiveParty
+import com.nuvio.tv.core.party.PartyChatGuest
 import com.nuvio.tv.core.party.PartyChatMessage
 import com.nuvio.tv.core.party.PartyCorner
 import com.nuvio.tv.core.party.PartyLook
 import com.nuvio.tv.core.party.PartyLookStore
 import com.nuvio.tv.core.party.PartyMedia
-import com.nuvio.tv.core.party.PartyRepository
-import com.nuvio.tv.core.party.PartyScanToChat
 import com.nuvio.tv.core.party.PartyMember
 import com.nuvio.tv.core.party.PartyMemberStatus
 import com.nuvio.tv.core.party.PartyPresence
 import com.nuvio.tv.core.party.PartyProfile
 import com.nuvio.tv.core.party.PartyReaction
+import com.nuvio.tv.core.party.PartyRepository
+import com.nuvio.tv.core.party.PartyScanToChat
 import com.nuvio.tv.core.party.PartyShown
 import com.nuvio.tv.core.party.PartyTextSize
 import com.nuvio.tv.core.party.PartyUiState
@@ -159,25 +162,30 @@ class PartyChatOnTvTest {
         compose.onNodeWithText("🔥").assertDoesNotExist()
     }
 
+    @OptIn(ExperimentalTestApi::class)
     private fun panel(name: String, address: String?) {
         show {
             PartyPanel(
                 PartyUiState(party), PartyProfile("Sam", null, null), movie, isSupported = true, canStart = true, canShareStream = true, onStart = {}, onSwitchParty = {}, onWatchWithParty = {}, onLeave = {}, onEnd = {}, onRemove = {},
-                onHostOnlyChange = {}, onSharingChange = {}, behindMs = null, onCatchUp = {}, onClose = {}, chatAddress = address, modifier = Modifier.align(Alignment.CenterEnd)
+                onHostOnlyChange = {}, onSharingChange = {}, behindMs = null, onCatchUp = {}, onClose = {}, chatAddress = address, guests = guests, modifier = Modifier.align(Alignment.CenterEnd)
             )
         }
         screen.picture(compose, "party-panel-$name")
+        repeat(2) { compose.onNode(isFocused()).performKeyInput { pressKey(Key.DirectionDown) }; settle(600) }
+        screen.picture(compose, "party-panel-$name-guests")
         compose.assertNothingCutOff { settle(600) }
         screen.picture(compose, "party-panel-$name-end")
     }
     @Test fun `the panel with the code to scan`() = panel("wifi", "http://192.168.1.24:41234/chat/abcdefghjk/")
     @Test fun `the panel without a home network`() = panel("no-wifi", null)
 
+    private val guests = listOf(PartyChatGuest("Alex", "s"), PartyChatGuest("Robin", "m"), PartyChatGuest("Bartholomew the Third of", "t"))
     private val repository = mockk<PartyRepository>(relaxed = true) {
         every { state } returns MutableStateFlow(PartyUiState(party))
         every { available } returns MutableStateFlow(true)
         every { canUse } returns MutableStateFlow(true)
-        every { chat } returns mockk { every { messages } returns MutableStateFlow(talk) }
+        every { chat } returns mockk { every { messages } returns MutableStateFlow(talk); every { guestsHere(any()) } returns Unit }
+        every { guests } returns MutableStateFlow(this@PartyChatOnTvTest.guests)
     }
     private val model = mockk<PartyViewModel>(relaxed = true) { every { party } returns repository }
 
@@ -192,6 +200,7 @@ class PartyChatOnTvTest {
         asTelevision()
         show { PartyScreen("", {}, {}, model) }
         screen.picture(compose, "party-page")
+        compose.onNodeWithText(text(R.string.party_chat_guests)).assertExists()
         compose.assertNothingCutOff { settle(600) }
         screen.picture(compose, "party-page-end")
     }

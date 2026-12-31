@@ -42,4 +42,5 @@
     <string name="party_chat_enter">Bắt đầu chat</string>
     <string name="party_chat_lost">TV không phản hồi. Buổi xem chung có thể đã kết thúc.</string>
     <string name="party_chat_slow">Chậm lại một chút rồi thử lại.</string>
+    <string name="party_chat_guests">Khách</string>
 </resources>

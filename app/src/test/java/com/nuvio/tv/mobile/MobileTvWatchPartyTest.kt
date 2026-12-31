@@ -33,6 +33,7 @@ import com.nuvio.tv.core.party.PartyShown
 import com.nuvio.tv.core.party.PartyTextSize
 import com.nuvio.tv.core.tvlink.OnTvFilm
 import com.nuvio.tv.core.tvlink.OnTvPartyMessage
+import com.nuvio.tv.core.tvlink.OnTvPartyGuest
 import com.nuvio.tv.core.tvlink.OnTvPartyPerson
 import com.nuvio.tv.core.tvlink.OnTvWatchParty
 import com.nuvio.tv.core.tvlink.PhoneSays
@@ -202,6 +203,17 @@ class MobileTvWatchPartyTest {
         leaveAndComeBack()
         compose.onNodeWithText("the remote").assertIsDisplayed()
     }
+
+    private fun guests(name: String) {
+        show(film.copy(watchParty = party.copy(guests = listOf(OnTvPartyGuest("Alex", "s"), OnTvPartyGuest("Robin", "m")))))
+        picture("$name-guests")
+        val alex = text(R.string.party_chat_guest_of, "Alex", "Sam")
+        compose.onNodeWithContentDescription("Sam, Mia, Theo, $alex, ${text(R.string.party_chat_guest_of, "Robin", "Mia")}").assertIsDisplayed()
+        now = film.copy(watchParty = party.copy(people = people + people.map { it.copy(id = it.id + "2") }, guests = List(5) { OnTvPartyGuest("Guest $it", "s") }))
+        picture("$name-guests-many")
+    }
+    @Test fun `guests are in the group at the top`() = guests("phone")
+    @Test @Config(qualifiers = "w360dp-h640dp-port-xhdpi") fun `guests on a small phone`() = guests("small")
 
     @Test fun `in a party the remote opens on the chat`() {
         show(film.copy(watchParty = party))

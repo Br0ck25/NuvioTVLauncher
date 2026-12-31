@@ -42,4 +42,5 @@
     <string name="party_chat_enter">চ্যাট শুরু করুন</string>
     <string name="party_chat_lost">টিভি সাড়া দিচ্ছে না। পার্টি হয়তো শেষ হয়ে গেছে।</string>
     <string name="party_chat_slow">একটু ধীরে, তারপর আবার চেষ্টা করুন।</string>
+    <string name="party_chat_guests">অতিথিরা</string>
 </resources>

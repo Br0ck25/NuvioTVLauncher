@@ -42,4 +42,5 @@
     <string name="party_chat_enter">Commencer à chatter</string>
     <string name="party_chat_lost">La TV ne répond pas. La watch party est peut-être terminée.</string>
     <string name="party_chat_slow">Ralentissez un peu, puis réessayez.</string>
+    <string name="party_chat_guests">Invités</string>
 </resources>

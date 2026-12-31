@@ -1,5 +1,6 @@
 package com.nuvio.tv.core.tvlink
 
+import com.nuvio.tv.core.party.PartyChatGuest
 import com.nuvio.tv.core.party.ActiveParty
 import com.nuvio.tv.core.party.PartyChat
 import com.nuvio.tv.core.party.PartyChatMessage
@@ -31,6 +32,7 @@ class TvWatchPartyTest {
         every { available } returns MutableStateFlow(true)
         every { canUse } returns this@TvWatchPartyTest.canUse
         every { chat } returns this@TvWatchPartyTest.chat
+        every { guests } returns MutableStateFlow(listOf(PartyChatGuest("Alex", "m1")))
     }
     private val tv = TvWatchParty(repository)
 

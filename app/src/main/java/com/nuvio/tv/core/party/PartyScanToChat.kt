@@ -1,5 +1,6 @@
 package com.nuvio.tv.core.party
 
+import kotlinx.coroutines.delay
 import android.content.Context
 import android.text.TextUtils
 import android.util.Log
@@ -31,7 +32,7 @@ internal object PartyScanToChat {
         val ip = DeviceIpAddress.get(app) ?: return@withContext null
         val running = lock.withLock {
             val id = party.state.value.party?.id ?: return@withContext null
-            if (partyId != id) { server?.stop(); server = null }
+            if (partyId != id) { server?.stop(); server = null; party.chat.guestsHere(emptyList()) }
             server ?: open(app, party)?.also { server = it; partyId = id; closeAfter(party, id) }
         }
         running?.let { "http://$ip:${it.listeningPort}${it.path}" }
@@ -42,14 +43,16 @@ internal object PartyScanToChat {
         val name = party.state.value.party?.let { it.member(it.memberId)?.displayName }.orEmpty()
         val server = PartyGuestServer(
             html = { page(app) }, title = { party.state.value.party?.media?.title.orEmpty() }, tv = app.getString(R.string.party_chat_tv_of, name),
-            chat = { party.chat.messages.value.readable(look.value, TvLinkHost.player) }, say = party.chat::send, react = party::react,
+            chat = { party.chat.messages.value.readable(look.value, TvLinkHost.player) }, say = party.chat::send, react = party::react, here = party.chat::guestsHere,
         )
         return runCatching { server.start(READ_TIMEOUT_MS, true); server }.onFailure { Log.w("PartyScanToChat", "The guests' page didn't start", it) }.getOrNull()
     }
 
     private fun closeAfter(party: PartyRepository, id: String) = scope.launch {
+        val looking = launch { while (true) { delay(LOOK_AROUND_MS); lock.withLock { if (partyId == id) server?.lookAround() } } }
         party.state.map { it.party?.id }.first { it != id }
-        lock.withLock { if (partyId == id) { server?.stop(); server = null; partyId = null } }
+        looking.cancel()
+        lock.withLock { if (partyId == id) { server?.stop(); server = null; partyId = null; party.chat.guestsHere(emptyList()) } }
     }
 
     /** The page in the TV's language: its words are in the string resources. */
@@ -68,4 +71,5 @@ internal object PartyScanToChat {
         "lost" to R.string.party_chat_lost, "slow" to R.string.party_chat_slow, "failed" to R.string.party_chat_not_sent,
     )
     private const val READ_TIMEOUT_MS = 10_000
+    private const val LOOK_AROUND_MS = 60_000L
 }
