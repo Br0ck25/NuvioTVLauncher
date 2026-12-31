@@ -4,10 +4,11 @@ import com.nuvio.tv.livetv.sports.League
 import com.nuvio.tv.livetv.sports.Sport
 import java.util.Locale
 
-/** Countries the names of these leagues only give as an adjective ("Croatian Cup"). */
+/** Countries the names of these leagues only give as an adjective ("Croatian Cup"), or spell their own way. */
 private val ADJECTIVES = mapOf(
     "icelandic" to "is", "croatian" to "hr", "belarusian" to "by", "bulgarian" to "bg", "austrian" to "at", "swiss" to "ch",
     "slovak" to "sk", "macedonian" to "mk", "turkish" to "tr", "czech" to "cz", "welsh" to "gb", "irish" to "gb",
+    "bosnia-herzegovina" to "ba",
 )
 
 /** The country a name begins with, before the rest of it: "Premier League" alone is England's and "Ligue 1" France's, also in "Egypt Premier League". */
@@ -25,7 +26,7 @@ internal fun dataLeagueCountry(l: League, known: Map<String, Pair<String, String
     if (l.sport != Sport.FOOTBALL || !l.id.startsWith("tsdb/")) return null
     // The country is in the longer names; the short one ("Premier League", "1. CFL") could be read as another one's.
     val code = (l.guideWords + l.name).distinct().sortedByDescending { it.length }.firstNotNullOfOrNull { name ->
-        flagOf(name) ?: ADJECTIVES[name.substringBefore(' ').lowercase(Locale.ROOT)]
+        ADJECTIVES[name.substringBefore(' ').lowercase(Locale.ROOT)] ?: flagOf(name)
     } ?: return null
     known.entries.firstOrNull { it.value.second == code }?.let { (key, country) -> return LeagueOrigin(key, country.first, code) }
     return LeagueOrigin("data-$code", Locale("", code).getDisplayCountry(Locale.ENGLISH), code)

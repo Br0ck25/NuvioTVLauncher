@@ -8,7 +8,7 @@ const MINUTES = 40;
 const side = (s) => {
   const c = s?.club;
   if (!c?.code || !c.name || c.isVirtual) return null; // A playoff game whose teams aren't known yet
-  return { team: { id: c.code, displayName: c.name, shortDisplayName: c.abbreviatedName || c.name, abbreviation: c.tvCode || c.code, logo: c.images?.crest || null }, score: s.score };
+  return { team: { id: c.code, displayName: c.name.trim(), shortDisplayName: (c.abbreviatedName || c.name).trim(), abbreviation: c.tvCode || c.code, logo: c.images?.crest || null }, score: s.score };
 };
 
 /** One game of the season, or null while its teams aren't known. */

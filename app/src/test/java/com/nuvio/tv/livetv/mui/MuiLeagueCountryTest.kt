@@ -35,7 +35,7 @@ class MuiLeagueCountryTest {
             val label = origin(id, name, words).label
             val first = words.substringBefore(' ')
             val adjective = name == words && words.endsWith(" Cup")
-            "$words: $label".takeUnless { adjective || label.startsWith(first.take(4)) || first in setOf("Wales", "Northern", "Turkiye", "Bosnia-Herzegovina", "Czechia") }
+            "$words: $label".takeUnless { adjective || label.startsWith(first.take(4)) || first in setOf("Wales", "Northern", "Turkiye", "Czechia") }
         }
         assertEquals(emptyList<String>(), wrong)
     }
