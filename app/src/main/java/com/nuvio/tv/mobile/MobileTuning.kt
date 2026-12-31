@@ -308,13 +308,13 @@ fun Modifier.mobileReorderDrag(active: Boolean, step: () -> Float, onMove: (Int)
     }
 }
 
-/** The player's surface on a phone: tap shows or hides the controls, double-tap the left or right half skips back or forward. */
+/** The player's surface on a phone: tap shows or hides the controls, double-tap the left or right half skips back or forward. [fullScreen]: pulls from the edge are Android's. */
 @Composable
-fun Modifier.mobilePlayerTap(onTap: () -> Unit, onSkip: (forward: Boolean) -> Unit): Modifier {
+fun Modifier.mobilePlayerTap(fullScreen: Boolean = true, onTap: () -> Unit, onSkip: (forward: Boolean) -> Unit): Modifier {
     if (!rememberIsPhoneDevice()) return this
     val tap = androidx.compose.runtime.rememberUpdatedState(onTap)
     val skip = androidx.compose.runtime.rememberUpdatedState(onSkip)
-    return pointerInput(Unit) {
+    return leaveEdgePulls(fullScreen).pointerInput(Unit) {
         detectTapGestures(
             // A TV button drawn over the video (a panel's, a prompt's) comes first: this covers all of them.
             onTap = { if (!MobileTouch.tap()) tap.value() },

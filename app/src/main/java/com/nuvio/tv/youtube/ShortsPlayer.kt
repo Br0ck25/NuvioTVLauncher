@@ -63,7 +63,6 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.nuvio.tv.mobile.leaveEdgePulls
 import com.nuvio.tv.mobile.mobileSwipeVertical
 import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.ui.unit.sp
@@ -469,7 +468,7 @@ internal fun ShortsPlayer(
         BoxWithConstraints(
             // A finger's swipe anywhere, also over the title and buttons; an open panel has its own.
             Modifier.fillMaxSize().muiScreenBackground().then(
-                if (sheet == ShortsSheet.NONE) Modifier.leaveEdgePulls().mobileSwipeVertical(onUp = { advance(previous = false) }, onDown = { advance(previous = true) }) else Modifier
+                if (sheet == ShortsSheet.NONE) Modifier.mobileSwipeVertical(onUp = { advance(previous = false) }, onDown = { advance(previous = true) }) else Modifier
             )
         ) {
             // An upright phone: the Short across the whole width, its title and buttons over the bottom of it.

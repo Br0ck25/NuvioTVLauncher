@@ -125,13 +125,13 @@ fun MobileFullscreenFollowRotation(active: Boolean, fullScreen: Boolean, sideway
     }
 }
 
-/** A swipe up (or down) with a finger on a phone: [onUp] / [onDown], e.g. next and previous channel. Goes after [leaveEdgePulls]. */
+/** A swipe up (or down) with a finger on a phone: [onUp] / [onDown], e.g. next and previous channel. Goes before the page's taps ([leaveEdgePulls]). */
 @Composable
 fun Modifier.mobileSwipeVertical(onUp: () -> Unit, onDown: () -> Unit): Modifier {
     if (!rememberIsPhoneDevice()) return this
     val up = rememberUpdatedState(onUp)
     val down = rememberUpdatedState(onDown)
-    return pointerInput(Unit) {
+    return leaveEdgePulls().pointerInput(Unit) {
         var total = 0f
         detectVerticalDragGestures(
             onDragStart = { total = 0f },

@@ -41,6 +41,7 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.mobile.MobileTouch
+import com.nuvio.tv.mobile.leaveEdgePulls
 import com.nuvio.tv.ui.screens.player.PlayerEvent
 import com.nuvio.tv.ui.screens.player.PlayerViewModel
 import com.nuvio.tv.ui.screens.player.endHeldSpeed
@@ -147,6 +148,7 @@ internal fun Modifier.nuTubeTouch(touch: NuTubeTouch, enabled: Boolean, sideways
     val pinches by rememberUpdatedState(enabled && sideways)
     val haptics = LocalHapticFeedback.current
     return this
+        .leaveEdgePulls(enabled && sideways)
         .pointerInput(touch) {
             awaitEachGesture {
                 awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)

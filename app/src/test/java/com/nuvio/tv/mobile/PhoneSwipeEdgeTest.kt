@@ -27,7 +27,7 @@ class PhoneSwipeEdgeTest {
     private val swipes = mutableListOf<String>()
 
     private fun page() = compose.setContent {
-        Box(Modifier.fillMaxSize().testTag("page").leaveEdgePulls().mobileTap(onClick = { swipes += "tap" }).mobileSwipeVertical(onUp = { swipes += "up" }, onDown = { swipes += "down" }))
+        Box(Modifier.fillMaxSize().testTag("page").mobileSwipeVertical(onUp = { swipes += "up" }, onDown = { swipes += "down" }).mobileTap(onClick = { swipes += "tap" }))
     }
 
     @Test fun `pulling down the status bar changes nothing, slow or fast`() {
