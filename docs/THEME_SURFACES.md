@@ -328,7 +328,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 261 in 64 files.
+`NuvioMenuRow`. 259 in 64 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
@@ -385,7 +385,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `ui/screens/library/`
   - `LibraryTopLine.kt` ×7
 - `ui/screens/party/`
-  - `PartyScanCode.kt` ×6
+  - `PartyScanCode.kt` ×4
 - `ui/screens/player/`
   - `PlayerNuTubeQuality.kt` ×2
 - `ui/screens/profile/`
@@ -728,7 +728,7 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 189 in 85 files.
+Other values of the theme (`NuvioTheme.skin`). 191 in 86 files.
 
 - `./`
   - `MainActivity.kt`
@@ -793,6 +793,8 @@ Other values of the theme (`NuvioTheme.skin`). 189 in 85 files.
   - `LibraryCloud.kt` ×3
   - `LibraryListDialogs.kt`
   - `LibraryScreen.kt`
+- `ui/screens/party/`
+  - `PartyScanCode.kt` ×2
 - `ui/screens/player/`
   - `DisplayModeOverlay.kt`
   - `EpisodesSidePanel.kt` ×3
