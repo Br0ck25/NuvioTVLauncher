@@ -407,6 +407,32 @@ class MobileTvRemoteTest {
         } finally { PhoneTvLink.pretend(PhoneTvState()) }
     }
 
+    @Test fun `the bar's X hides it until the app starts again`() {
+        PhoneTvLink.pretend(PhoneTvState(listOf(shield.copy(awake = true))))
+        val state = androidx.compose.ui.test.junit4.StateRestorationTester(compose)
+        var start by mutableStateOf(1)
+        val connect = text(R.string.tv_link_connect_to, shield.name)
+        try {
+            compose.mainClock.autoAdvance = false
+            state.setContent { NuvioTheme { Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
+                androidx.compose.runtime.key(start) { TvBarClosedEffect() }
+                Column(Modifier.align(Alignment.BottomCenter)) { MobileOnTvBar("home", introduced = false) }
+            } } }
+            settle()
+            compose.onNodeWithText(connect).assertIsDisplayed()
+            compose.onNodeWithContentDescription(text(R.string.nutube_tab_hide)).performClick()
+            settle()
+            compose.onNodeWithText(connect).assertDoesNotExist()
+            assertEquals(text(R.string.tv_link_bar_hidden, text(R.string.mobile_more)), org.robolectric.shadows.ShadowToast.getTextOfLatestToast())
+            state.emulateSavedInstanceStateRestore() // Turned, or back after Android put the app away
+            settle()
+            compose.onNodeWithText(connect).assertDoesNotExist()
+            start = 2
+            settle()
+            compose.onNodeWithText(connect).assertIsDisplayed()
+        } finally { PhoneTvPages.barClosed = false; PhoneTvLink.pretend(PhoneTvState()) }
+    }
+
     private fun playOnTv(name: String, person: String) {
         PhoneTvLink.pretend(PhoneTvState(listOf(shield)))
         try {

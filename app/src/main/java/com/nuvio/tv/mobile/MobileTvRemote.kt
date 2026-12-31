@@ -43,13 +43,16 @@ import androidx.compose.material.icons.filled.SkipPrevious
 import androidx.compose.material.icons.filled.Tv
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -121,6 +124,9 @@ internal object PhoneTvPages {
         if (box != null && !isOpen) { isOpen = true; byBox = true } else if (box == null && byBox) close()
     }
 
+    /** [MobileOnTvBar] was closed with its X: it comes back the next time the app starts. */
+    var barClosed by mutableStateOf(false)
+
     /** The page shows [TvListeningPartyPage] though the TV plays nothing. */
     var party by mutableStateOf(false)
 
@@ -180,11 +186,19 @@ internal object PhoneTvPages {
 @Composable
 internal fun rememberTvNearby(): Boolean = PhoneTvLink.state.collectAsStateWithLifecycle().value.anyAwake
 
-/** Whether [MobileOnTvBar] is there: hidden with its X, only while a TV is in use. */
+/** Whether [MobileOnTvBar] is there: hidden with its X until the app starts again, then only while a TV is in use. */
 @Composable
 internal fun rememberTvBarShown(): Boolean {
     val state by PhoneTvLink.state.collectAsStateWithLifecycle()
-    return state.anyAwake && (state.tv != null || MobileAppBar.showsTv(LocalContext.current))
+    return state.anyAwake && (state.tv != null || !PhoneTvPages.barClosed)
+}
+
+/** A new start of the app has the bar again, though Android may have kept the app itself running. Turning the phone or coming back from another app is no new start. */
+@Composable
+internal fun TvBarClosedEffect() {
+    var closed by rememberSaveable { mutableStateOf(false) }
+    DisposableEffect(Unit) { PhoneTvPages.barClosed = closed; onDispose { } }
+    LaunchedEffect(Unit) { snapshotFlow { PhoneTvPages.barClosed }.collect { closed = it } }
 }
 
 /** At the top of More while there is a TV but no [MobileOnTvBar] (hidden, or the TVs are in standby): the way to connect all the same. */
@@ -213,6 +227,7 @@ internal fun PhoneTvLinkEffect(nav: NavHostController, onOpenMusic: () -> Unit) 
         PhoneTvLink.appOpened(context)
         onStopOrDispose { PhoneTvLink.appClosed() }
     }
+    TvBarClosedEffect()
     val state by PhoneTvLink.state.collectAsStateWithLifecycle()
     VideoMovesEffect(state, nav)
     LaunchedEffect(state.connected) { if (state.connected) PhoneTvPages.connected() }
@@ -290,9 +305,10 @@ private val TV_FOUND_ICON = 24.dp
 internal fun MobileOnTvBar(page: String?, introduced: Boolean) {
     val state by PhoneTvLink.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    val hidden = stringResource(R.string.tv_link_bar_hidden)
+    val hidden = (MobileAppBar.app ?: MobileAppBar.under.takeIf { page == "player" })?.takeIf { rememberAppBarOn() }
+        .let { app -> stringResource(R.string.tv_link_bar_hidden, stringResource(if (app == null) R.string.mobile_more else R.string.phone_app_menu)) }
     AnimatedVisibility(rememberTvBarShown() && !introduced) {
-        OnTvBar(state, onHide = { MobileAppBar.showTv(context, false); Toast.makeText(context, hidden, Toast.LENGTH_LONG).show() }) { PhoneTvPages.open(page) }
+        OnTvBar(state, onHide = { PhoneTvPages.barClosed = true; Toast.makeText(context, hidden, Toast.LENGTH_LONG).show() }) { PhoneTvPages.open(page) }
     }
 }
 
