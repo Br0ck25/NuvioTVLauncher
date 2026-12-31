@@ -454,6 +454,7 @@ internal object SharingCatalog {
         SharingField("profile:player_settings","skip_intro_enabled","Skip intro",SharingCategory.PLAYBACK,"Player preferences",true,false,null,emptyList(),false,"player_settings","b",false),
         SharingField("profile:player_settings","still_watching_enabled","Are you still watching?",SharingCategory.PLAYBACK,"Player preferences",true,false,null,emptyList(),false,"player_settings","b",false),
         SharingField("profile:player_settings","still_watching_episode_threshold","Ask after (episodes)",SharingCategory.PLAYBACK,"Player preferences",true,false,null,emptyList(),false,"player_settings","i",false),
+        SharingField("profile:player_settings","app_sources","Streaming Apps on Source Pages",SharingCategory.PLAYBACK,"Player preferences",true,false,null,emptyList(),false,"player_settings","b",false),
         SharingField("profile:player_settings","stream_auto_play_fallback_max_sources","Autoplay: sources to try",SharingCategory.PLAYBACK,"Player preferences",true,false,null,emptyList(),false,"player_settings","i",false),
         SharingField("profile:player_settings","stream_auto_play_fallback_on_failure","Autoplay: try next source on failure",SharingCategory.PLAYBACK,"Player preferences",true,false,null,emptyList(),false,"player_settings","b",false),
         SharingField("profile:player_settings","stream_auto_play_fallback_startup_timeout_seconds","Autoplay: start timeout (seconds)",SharingCategory.PLAYBACK,"Player preferences",true,false,null,emptyList(),false,"player_settings","i",false),

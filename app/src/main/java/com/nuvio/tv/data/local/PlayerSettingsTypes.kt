@@ -398,6 +398,8 @@ data class PlayerSettings(
     /** The next episode is found, and its first seconds loaded, before this one ends. Fork: on. */
     val preloadNextEpisodeSources: Boolean = true,
     val bestMatch: Boolean = true,
+    /** The streaming apps on this device that have a title are offered on its source page. */
+    val appSources: Boolean = true,
     val loadBeforePlay: Boolean = true,
     val stillWatchingEnabled: Boolean = false,
     val stillWatchingEpisodeThreshold: Int = DEFAULT_STILL_WATCHING_EPISODE_THRESHOLD,

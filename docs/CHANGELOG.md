@@ -6,6 +6,7 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Source pages list the streaming apps on your device that have the title, such as Netflix or Prime Video, after your other sources. Pick one and it opens there. Turn it off with Streaming Apps on Source Pages in the playback settings.
 - Music: Emby, Jellyfin, Music Sources and the Gemini key can be set up from your phone. Pick Link With Phone and scan the code, as Last.fm, ListenBrainz, Navidrome and WebDAV already let you.
 - Music: text boxes take what you type from a phone's remote app or a keyboard as soon as they are highlighted, and typing carries on after the words already there.
 - Settings: Modern Sidebar Blur now lets you pick Dark Glass, Light Glass or None. Dark Glass is what you had.

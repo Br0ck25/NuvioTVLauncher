@@ -101,6 +101,12 @@ shared helpers: `docs/HELPERS.md`.
 - `OwnPackDownload.kt`: OwnPackDownload
 - `RecentApps.kt`: RecentApps
 
+## tv/core/appsources
+
+- `AppSources.kt`: AppSourceTitle, AppSources
+- `JustWatchOffers.kt`: JustWatchOffers
+- `StreamingService.kt`: StreamingService, OfferKind, AppOffer, installedServices()
+
 ## tv/core/audio
 
 - `SevenBandEqualizerSettings.kt`: EqualizerOwner, SevenBandPreset, SevenBandEqualizerProfile, SevenBandEqualizerSettings
@@ -407,7 +413,7 @@ shared helpers: `docs/HELPERS.md`.
 - `EpisodeOrderStore.kt`: EpisodeOrderStore, toJson(), toEpisodeOrder()
 - `LastUsedStreamStore.kt`: LastUsedStream, LastUsedStreamStore, lastUsedStreamKey(), streamUrlFingerprint(), encodeLastUsedStream(), decodeLastUsedStream()
 - `PlayerSettingsDataStoreAudio.kt`: setPlayerPreference(), setInternalPlayerEngine(), setDecoderPriority(), setDownmixEnabled(), setAudioOutputChannels(), setMaintainOriginalAudioOnDownmix(), setDownmixLfeLevel(), setTunnelingEnabled(), isLegacyForceOpticalActive(), resolveAudioTranscodingMode(), +15
-- `PlayerSettingsDataStoreAutoPlay.kt`: setStreamAutoPlayMode(), setStreamListSort(), setStreamListWords(), setStreamQualityRules(), setStreamLowQualityGroups(), resetStreamQualityRules(), setStreamAutoPlaySource(), setStreamAutoPlaySelectedAddons(), setStreamAutoPlaySelectedPlugins(), setStreamAutoPlayRegex(), +27
+- `PlayerSettingsDataStoreAutoPlay.kt`: setStreamAutoPlayMode(), setStreamListSort(), setStreamListWords(), setStreamQualityRules(), setStreamLowQualityGroups(), resetStreamQualityRules(), setStreamAutoPlaySource(), setStreamAutoPlaySelectedAddons(), setStreamAutoPlaySelectedPlugins(), setStreamAutoPlayRegex(), +28
 - `PlayerSettingsDataStoreBuffer.kt`: setBufferMinBufferMs(), setBufferMaxBufferMs(), setBufferForPlaybackMs(), setBufferForPlaybackAfterRebufferMs(), setBufferTargetSizeMb(), setBufferBackBufferDurationMs(), setBufferRetainBackBufferFromKeyframe(), resetBufferSettingsToDefaults(), resetNetworkSettingsToDefaults(), setVodCacheEnabled(), +13
 - `PlayerSettingsDataStoreDecoder.kt`: setMpvHardwareDecodeMode(), setMpvHi10pGnextSoftwareFallbackEnabled(), setLibassRenderType(), setLibassRenderScale(), setLibassRenderMode(), setDv5ToDv81Enabled(), setDv7ToDv81PreserveMappingEnabled(), setDv7HandlingMode(), setDv7LibdoviModeOverride(), setStripHdr10PlusSei(), +2
 - `PlayerSettingsDataStoreLanguages.kt`: parseSubtitleOrganizationMode(), parseMpvHardwareDecodeMode(), normalizeSelectableLanguageCode(), normalizeSecondaryAudioLanguageCode(), resolveDeviceSubtitleLanguage(), resolveSubtitlePreferredLanguage()
@@ -1556,6 +1562,10 @@ shared helpers: `docs/HELPERS.md`.
 - `IconPackManagerTest.kt`: IconPackManagerTest
 - `InstalledAppsRefreshTest.kt`: InstalledAppsRefreshTest
 
+## app/src/test/java/com/nuvio/tv/core/appsources
+
+- `JustWatchOffersTest.kt`: JustWatchOffersTest
+
 ## app/src/test/java/com/nuvio/tv/core/cloud
 
 - `CloudDebridLibraryTest.kt`: CloudDebridLibraryTest
@@ -2261,6 +2271,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/stream
 
+- `AppSourceCardsTest.kt`: AppSourceCardsTest
 - `LastUsedStreamTest.kt`: LastUsedStreamTest
 - `StreamListFilterMenuTest.kt`: StreamListFilterMenuTest
 

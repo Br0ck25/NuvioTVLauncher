@@ -23,6 +23,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.platform.LocalContext
 import androidx.tv.material3.ExperimentalTvMaterial3Api
+import com.nuvio.tv.core.appsources.AppSources
 import com.nuvio.tv.core.performance.PerformanceMode
 import com.nuvio.tv.core.streams.StreamBadgeSettings
 import com.nuvio.tv.data.local.PlayerPreference
@@ -139,6 +140,10 @@ fun StreamScreen(
     fun openExternalInBrowser(playbackInfo: StreamPlaybackInfo): Boolean {
         if (!playbackInfo.isExternal) return false
         val url = playbackInfo.url?.takeIf { it.isNotBlank() } ?: return false
+        if (playbackInfo.addonName == AppSources.GROUP_NAME) {
+            scope.coroutineLaunch { AppSources.of(context).open(url, playbackInfo.contentName ?: playbackInfo.title) }
+            return true
+        }
         val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
             .addCategory(Intent.CATEGORY_BROWSABLE)
         val openedInBrowser = runCatching {
@@ -464,6 +469,7 @@ fun StreamScreen(
                             it.url == stream.url &&
                                 it.infoHash == stream.infoHash &&
                                 it.ytId == stream.ytId &&
+                                it.externalUrl == stream.externalUrl &&
                                 it.serverTarget == stream.serverTarget &&
                                 it.addonName == stream.addonName
                         }

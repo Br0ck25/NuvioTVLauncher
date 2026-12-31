@@ -10,6 +10,8 @@ import com.nuvio.tv.core.debrid.DebridStreamPresentation
 import com.nuvio.tv.core.debrid.DirectDebridResolver
 import com.nuvio.tv.core.debrid.DirectDebridStreamPreparer
 import com.nuvio.tv.core.plugin.PluginManager
+import com.nuvio.tv.core.appsources.AppSourceTitle
+import com.nuvio.tv.core.appsources.AppSources
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.streams.EmbeddedStreams
 import com.nuvio.tv.core.torrent.TorrentSettings
@@ -42,6 +44,7 @@ import com.nuvio.tv.livetv.ondemand.CatalogDownloadPick
 import com.nuvio.tv.livetv.ondemand.OnDemandStreams
 import com.nuvio.tv.livetv.ondemand.canDownloadCatalogStream
 import com.nuvio.tv.livetv.ondemand.PlaylistDownloadPick
+import com.nuvio.tv.livetv.ondemand.rethrowCancel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
@@ -629,6 +632,8 @@ class StreamScreenViewModel @Inject constructor(
                 ?.takeIf { group -> !downloadMode || group.streams.any(::canDownloadFromList) }
             val isUnlimitedTimeout = playerSettings.streamAutoPlayTimeoutSeconds == PlayerSettings.STREAM_AUTOPLAY_TIMEOUT_UNLIMITED
             var allSourcesFinished = false
+            // The streaming apps on this device that have the title, once they are known.
+            var appGroup: AddonStreams? = null
 
             fun applySuccess(addonStreamGroups: List<AddonStreams>, isAllLoaded: Boolean) {
                 val sourceGroups = if (recovering) {
@@ -641,12 +646,16 @@ class StreamScreenViewModel @Inject constructor(
                 }
                 val visibleGroups = sourceGroups.mapNotNull(::downloadable)
                 val orderedAddonStreams = EmbeddedStreams.place(
-                    groups = StreamAutoPlaySelector.orderAddonStreams(
-                        visibleGroups,
-                        sourceOrder,
-                        preferredServerNames
+                    groups = EmbeddedStreams.place(
+                        groups = StreamAutoPlaySelector.orderAddonStreams(
+                            visibleGroups,
+                            sourceOrder,
+                            preferredServerNames
+                        ),
+                        embedded = embeddedGroup?.let(::downloadable),
+                        finished = allSourcesFinished
                     ),
-                    embedded = embeddedGroup?.let(::downloadable),
+                    embedded = appGroup,
                     finished = allSourcesFinished
                 )
 
@@ -890,6 +899,12 @@ class StreamScreenViewModel @Inject constructor(
                 }
             }
 
+            if (!downloadMode) launch {
+                val asked = AppSourceTitle(videoId, contentType, contentName ?: title, season, episode)
+                appGroup = runCatching { AppSources.of(context).find(asked) }.rethrowCancel().getOrNull() ?: return@launch
+                if (allSourcesFinished || lastSuccessData != null) applySuccess(lastSuccessData.orEmpty(), isAllLoaded = false)
+            }
+
             val streamLoadInner = launch {
                 val catalogSources = streamRepository.getStreamsFromAllAddons(
                     type = contentType,
@@ -1019,7 +1034,7 @@ class StreamScreenViewModel @Inject constructor(
                 allSourcesFinished = true
                 if (!autoSelectTriggered) {
                     autoSelectTriggered = true
-                    (lastSuccessData ?: emptyList<AddonStreams>().takeIf { embeddedGroup != null })?.let { applySuccess(it, isAllLoaded = true) }
+                    (lastSuccessData ?: emptyList<AddonStreams>().takeIf { embeddedGroup != null || appGroup != null })?.let { applySuccess(it, isAllLoaded = true) }
                 }
                 if (downloadMode) updateUiStateIfChanged { it.copy(isLoading = false) }
                 markRemainingSourceChipsAsError()
@@ -1122,7 +1137,7 @@ class StreamScreenViewModel @Inject constructor(
                 if ((directAutoPlayFlowEnabledForSession && !resolvedAutoPlayTarget) || phantomStuck) {
                     Log.w(TAG, "Direct autoplay hard timeout reached; falling back to manual selection")
                     allSourcesFinished = true
-                    (lastSuccessData ?: emptyList<AddonStreams>().takeIf { embeddedGroup != null })?.let {
+                    (lastSuccessData ?: emptyList<AddonStreams>().takeIf { embeddedGroup != null || appGroup != null })?.let {
                         if (!autoSelectTriggered) {
                             autoSelectTriggered = true
                             applySuccess(it, isAllLoaded = true)

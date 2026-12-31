@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.core.appsources.AppSources
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.core.util.withAppLocale
@@ -33,10 +34,14 @@ interface OnDemandEntryPoint {
     fun liveTvPreferences(): com.nuvio.tv.livetv.data.LiveTvPreferences
 }
 
-/** A source's name as drawn: the provider's copies in the app's language, every other source as it is. */
+/** A source's name as drawn: the provider's copies and the streaming apps in the app's language, every other source as it is. */
 @Composable
 fun shownSourceName(name: String): String =
-    if (name == OnDemandStreams.GROUP_NAME) stringResource(R.string.iptv_od_streams_group) else name
+    when (name) {
+        OnDemandStreams.GROUP_NAME -> stringResource(R.string.iptv_od_streams_group)
+        AppSources.GROUP_NAME -> stringResource(R.string.app_sources_group)
+        else -> name
+    }
 
 fun onDemandRepository(context: Context): OnDemandRepository =
     EntryPointAccessors.fromApplication(context.applicationContext, OnDemandEntryPoint::class.java).onDemandRepository()

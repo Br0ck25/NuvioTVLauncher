@@ -114,6 +114,9 @@ suspend fun PlayerSettingsDataStore.setPreloadNextEpisodeSources(enabled: Boolea
 suspend fun PlayerSettingsDataStore.setBestMatch(enabled: Boolean) {
     store().edit { prefs -> prefs[bestMatchKey] = enabled }
 }
+suspend fun PlayerSettingsDataStore.setAppSources(enabled: Boolean) {
+    store().edit { prefs -> prefs[appSourcesKey] = enabled }
+}
 suspend fun PlayerSettingsDataStore.setPlaybackOrders(enabled: Boolean) {
     store().edit { prefs -> prefs[playbackOrdersKey] = enabled }
 }
