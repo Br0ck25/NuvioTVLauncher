@@ -89,6 +89,15 @@ internal class MusicSpotifyLikes(
         save(record)
     }
 
+    /** [song] took the place of those with the video ids [old] in the library, as Fix Song Match asked. */
+    suspend fun swapped(old: Set<String>, song: Song) = working.withLock {
+        record = record.copy(
+            links = record.links.mapValues { (_, id) -> if (id in old) song.videoId else id },
+            waiting = record.waiting.map { if (it.song.videoId in old) it.copy(song = song.toStored()) else it }
+        )
+        save(record)
+    }
+
     private fun SpotifyLikesRecord.Change.now() = renamed[song.videoId]?.let { copy(song = it.toStored()) } ?: this
 
     /** Tells Spotify what changed here. What fails is kept for the next time. */

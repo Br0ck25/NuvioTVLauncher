@@ -133,6 +133,18 @@ class MusicLibrarySyncTest {
     }
 
     @Test
+    fun `songs matched by hand travel, and the last pick for a track counts`() {
+        val picks = LauncherSettingsSync.PREFIX + "music_library/1.picks"
+        fun pick(track: String, video: String, at: Long) = StoredPick(track, song(video), at)
+        fun entry(vararg all: StoredPick) = JSONObject().put(picks, JSONObject().put("t", "str").put("v", Json.encodeToString(all.toList())))
+        library().changePicks { listOf(pick("t1", "old", 1), pick("t2", "b", 5)) }
+        MusicSaver.finish()
+        val there = entry(pick("t1", "new", 2), pick("t2", "a", 4), pick("t3", "c", 3))
+        restore(JSONObject().put(picks, MusicListMerge.merge(picks, null, export(), there)))
+        assertEquals(mapOf("t1" to "new", "t2" to "b", "t3" to "c"), library().picks.value.associate { it.track to it.song.videoId })
+    }
+
+    @Test
     fun `a removed profile's songs and sign-in don't come back for the next one with its number`() {
         like(songs("a"))
         assertTrue(MusicLibrarySync.export(app).isNotEmpty())

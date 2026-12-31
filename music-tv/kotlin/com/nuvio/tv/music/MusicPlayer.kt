@@ -572,6 +572,17 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         persistQueue()
     }
 
+    /** [song] takes the place of the wrong one, [videoId], in the queue; if that one is on, [song] starts instead. */
+    internal fun swapQueued(videoId: String, song: Song) {
+        val before = _state.value
+        replaceQueued(videoId, song)
+        if (before.song?.videoId != videoId || player?.let { it.mediaItemCount > 0 || before.isBuffering || before.error != null } != true) return
+        resumeVideoId = song.videoId
+        resumePositionMs = 0L
+        startPaused = !before.isPlaying && !before.isBuffering
+        playCurrent()
+    }
+
     /** Removes an upcoming track; the playing track cannot be removed this way. */
     fun removeUpcoming(videoId: String): Boolean {
         val current = _state.value

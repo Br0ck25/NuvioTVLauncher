@@ -56,6 +56,10 @@ data class StoredPlaylist(
     val createdAt: Long = 0L
 )
 
+/** The song you picked with Fix Song Match for the Spotify track [track], [at] when. */
+@Serializable
+internal data class StoredPick(val track: String, val song: StoredSong, val at: Long)
+
 /**
  * The Music section's local library: liked songs, playlists and recently played.
  *
@@ -91,6 +95,10 @@ class MusicLibraryStore internal constructor(private val library: MusicRuntime) 
     private val _playlists = MutableStateFlow<List<StoredPlaylist>>(emptyList())
     val playlists: StateFlow<List<StoredPlaylist>> = _playlists.asStateFlow()
 
+    private val _picks = MutableStateFlow<List<StoredPick>>(emptyList())
+    /** Spotify songs matched by hand; they count over what a search finds. */
+    internal val picks: StateFlow<List<StoredPick>> = _picks.asStateFlow()
+
     private val _searches = MutableStateFlow<List<String>>(emptyList())
     /** What was searched for, newest first. */
     val searches: StateFlow<List<String>> = _searches.asStateFlow()
@@ -105,6 +113,7 @@ class MusicLibraryStore internal constructor(private val library: MusicRuntime) 
         _playlists.value = decode(store.getString(KEY_PLAYLISTS, null), emptyList<StoredPlaylist>())
         _searches.value = decode(store.getString(KEY_SEARCHES, null), emptyList<String>())
         prefs = store
+        _picks.value = decode(store.getString(KEY_PICKS, null), emptyList<StoredPick>()) // Last: they are followed at once
     }
 
     fun addSearch(words: String) {
@@ -153,7 +162,16 @@ class MusicLibraryStore internal constructor(private val library: MusicRuntime) 
         persist(KEY_PLAYLISTS, next)
     }
 
-    /** Puts [song] wherever a Spotify song stands under [pendingId]: its YouTube Music song was found. */
+    /** Changes the songs matched by hand, for Fix Song Match and for a sync. */
+    @Synchronized
+    internal fun changePicks(change: (List<StoredPick>) -> List<StoredPick>) {
+        val next = change(_picks.value)
+        if (next == _picks.value) return
+        _picks.value = next
+        persist(KEY_PICKS, next)
+    }
+
+    /** Puts [song] wherever the song [pendingId] stands: a Spotify song whose YouTube Music one was found, or a wrong match. */
     @Synchronized
     internal fun replace(pendingId: String, song: Song) {
         val stored = song.toStored()
@@ -164,6 +182,11 @@ class MusicLibraryStore internal constructor(private val library: MusicRuntime) 
         }
         changeLiked { it.changed() }
         changePlaylists { lists -> lists.map { it.copy(songs = it.songs.changed()) } }
+        val recents = _recents.value.changed()
+        if (recents != _recents.value) {
+            _recents.value = recents
+            persist(KEY_RECENTS, recents)
+        }
     }
 
     /** Passes every song kept here through [change], and drops those from Recently Played that aren't [known] after it. */
@@ -253,7 +276,7 @@ class MusicLibraryStore internal constructor(private val library: MusicRuntime) 
 
     private inline fun <reified T> persist(key: String, value: T) {
         val prefs = prefs ?: return
-        if (key == KEY_LIKED || key == KEY_PLAYLISTS) MusicLibrarySync.changed()
+        if (key == KEY_LIKED || key == KEY_PLAYLISTS || key == KEY_PICKS) MusicLibrarySync.changed()
         MusicSaver.save("${library.name(PREFS_NAME)}/$key") {
             if (!library.removed) prefs.edit().putString(key, json.encodeToString(value)).apply()
         }
@@ -268,6 +291,7 @@ class MusicLibraryStore internal constructor(private val library: MusicRuntime) 
         const val PREFS_NAME = "nuvio_music_library"
         const val KEY_LIKED = "liked_songs"
         const val KEY_PLAYLISTS = "playlists"
+        const val KEY_PICKS = "song_picks"
     }
 }
 

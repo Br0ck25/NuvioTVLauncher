@@ -201,6 +201,66 @@ class MusicSpotifyStore internal constructor(private val library: MusicRuntime) 
         return match
     }
 
+    /** Whether [song] is one of Spotify's, found or not. */
+    internal fun isSpotifys(song: Song) = song.isUnmatchedSpotify || "scdn.co" in song.thumbnailUrl.orEmpty() ||
+        _found.value.values.any { it.videoId == song.videoId && it.title == song.title && it.artist == song.artist }
+
+    /** What Fix Song Match offers for [song]: what YouTube Music lists for it, or for [words]. Fails with [SearchFailed]. */
+    internal suspend fun choices(song: Song, words: String?): List<Song> =
+        app?.let { matcher(it).choices(song, words, byTitle = !isSpotifys(song)) }.orEmpty()
+
+    /**
+     * Fix Song Match: [picked] takes the place of [song] everywhere. One of Spotify's keeps Spotify's names, and the pick is
+     * kept for its track, here and on their other devices; any other song just becomes [picked].
+     */
+    internal fun fix(song: Song, picked: Song) {
+        val app = app ?: return
+        finding.launch {
+            val tracks = (matcher(app).tracksOf(song) + listOfNotNull(song.pendingSpotifyId)).distinct()
+            val now = if (isSpotifys(song)) picked.named(song) else picked
+            if (tracks.isNotEmpty()) {
+                matcher(app).keep(tracks, now)
+                val at = System.currentTimeMillis()
+                library.musicLibrary.changePicks { all -> all.filterNot { it.track in tracks } + tracks.map { StoredPick(it, now.toStored(), at) } }
+            }
+            library.musicAccountRepository.run {
+                if (liked.value.any { it.videoId == song.videoId }) {
+                    syncLike(song, false)
+                    syncLike(now, true)
+                }
+            }
+            swap(app, tracks.mapTo(hashSetOf(song.videoId), ::pendingId), tracks, now)
+        }
+    }
+
+    /** Puts what was picked on another device in the place of what was found here, now and whenever Setup Sync brings more. */
+    internal fun followPicks(app: Context) {
+        finding.launch {
+            library.musicLibrary.picks.collect { picks ->
+                if (picks.isEmpty()) return@collect
+                val known = matcher(app).all()
+                for (pick in picks) {
+                    val before = known[pick.track]?.videoId
+                    if (before == pick.song.videoId) continue
+                    val now = pick.song.toSong()
+                    matcher(app).keep(listOf(pick.track), now)
+                    swap(app, setOfNotNull(before, pendingId(pick.track)), listOf(pick.track), now)
+                }
+            }
+        }
+    }
+
+    private suspend fun swap(app: Context, old: Set<String>, tracks: List<String>, now: Song) {
+        _missing.update { it - tracks.toSet() }
+        _found.update { it + tracks.associateWith { now } }
+        for (id in old - now.videoId) {
+            library.musicLibrary.replace(id, now)
+            library.musicPlayer.swapQueued(id, now)
+        }
+        withContext(Dispatchers.IO) { library.musicSpotifyWebSession.init(app) }
+        if (library.musicSpotifyWebSession.state.value.connected) likes(app).swapped(old, now)
+    }
+
     /** [song] was liked or unliked here: Spotify is told a moment later, or at the next sync when that fails. */
     fun likeChanged(song: Song, liked: Boolean) {
         val app = app ?: return

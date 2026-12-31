@@ -61,12 +61,14 @@ internal class MusicSpotifyPage(
 
     /** The last songs given to the queue: while they are in it, it is still this page's. */
     private var queued: List<String>? = null
+    /** The Spotify id of each song on the page. */
+    private var tracks = emptyList<String>()
     private var reading: Job? = null
     private var following: Job? = null
 
     fun load() {
         following = scope.launch {
-            found.collect { known -> _state.update { page -> page.copy(songs = page.songs.map { known[it.pendingSpotifyId] ?: it }) } }
+            found.collect { known -> _state.update { page -> page.copy(songs = page.songs.mapIndexed { at, song -> known[tracks[at]] ?: song }) } }
         }
         reading = scope.launch {
             try {
@@ -88,6 +90,7 @@ internal class MusicSpotifyPage(
     }
 
     private fun show(soFar: List<SpotifyTrack>) {
+        tracks = soFar.map { it.id }
         val new = soFar.drop(state.value.songs.size).map { found.value[it.id] ?: it.toPendingSong() }
         val feeds = feeds()
         _state.update { it.copy(songs = it.songs + new, loading = soFar.isEmpty()) }
