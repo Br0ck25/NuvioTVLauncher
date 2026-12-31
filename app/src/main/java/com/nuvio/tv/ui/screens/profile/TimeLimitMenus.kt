@@ -193,10 +193,11 @@ private fun DayMenu(day: DayOfWeek, rules: TimeRules, onRules: (TimeRules) -> Un
     )
 }
 
-/** What the profile options say beside Time Limits. */
+/** What the profile options say beside Time Limits. An upright phone has no room for more than "On". */
 @Composable
 internal fun timeLimitsValue(rules: TimeRules): String =
     if (!rules.on) stringResource(R.string.time_limits_off)
+    else if (LocalConfiguration.current.screenWidthDp < 600) stringResource(R.string.time_limits_on)
     else listOfNotNull(rules.dailyMinutes?.let { lengthLabel(it) }, stringResource(R.string.time_limits_locked_hours).takeIf { rules.locked.isNotEmpty() }).joinToString(", ")
 
 @Composable

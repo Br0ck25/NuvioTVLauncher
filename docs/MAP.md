@@ -2230,6 +2230,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PrivatePinTest.kt`: PrivatePinTest
 - `ProfileEditorPagesTest.kt`: ProfileEditorPagesTest
 - `TimeLimitHostTest.kt`: TimeLimitHostTest
+- `TimeLimitLanguagesTest.kt`: TimeLimitLanguagesTest
 - `TimeLimitPagesTest.kt`: TimeLimitPagesTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/search
