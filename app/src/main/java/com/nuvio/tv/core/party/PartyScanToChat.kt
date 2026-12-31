@@ -55,15 +55,7 @@ internal object PartyScanToChat {
         lock.withLock { if (partyId == id) { server?.stop(); server = null; partyId = null; party.chat.guestsHere(emptyList()) } }
     }
 
-    /** The page in the TV's language: its words are in the string resources. */
-    internal fun page(context: Context): String {
-        val words = JSONObject()
-        WORDS.forEach { (key, text) -> words.put(key, context.getString(text)) }
-        val locale = context.resources.configuration.locales[0] ?: Locale.ENGLISH
-        val direction = if (TextUtils.getLayoutDirectionFromLocale(locale) == android.view.View.LAYOUT_DIRECTION_RTL) "rtl" else "ltr"
-        return context.assets.open("party_chat.html").bufferedReader().use { it.readText() }
-            .replace("{{lang}}", locale.toLanguageTag()).replace("{{dir}}", direction).replace("\"{{words}}\"", words.toString().replace("<", "\\u003c"))
-    }
+    internal fun page(context: Context): String = guestPage(context, context.assets.open("party_chat.html").bufferedReader().use { it.readText() }, WORDS)
 
     private val WORDS = mapOf(
         "party" to R.string.party_title, "as" to R.string.party_chat_as, "change" to R.string.tv_setup_badge_change, "message" to R.string.party_chat_message, "send" to R.string.party_chat_send,
@@ -72,4 +64,13 @@ internal object PartyScanToChat {
     )
     private const val READ_TIMEOUT_MS = 10_000
     private const val LOOK_AROUND_MS = 60_000L
+}
+
+/** A web page for a party's guests in the TV's language: its {{lang}}, {{dir}} and "{{words}}" filled in, [words] from the string resources. */
+internal fun guestPage(context: Context, html: String, words: Map<String, Int>): String {
+    val texts = JSONObject()
+    words.forEach { (key, text) -> texts.put(key, context.getString(text)) }
+    val locale = context.resources.configuration.locales[0] ?: Locale.ENGLISH
+    val direction = if (TextUtils.getLayoutDirectionFromLocale(locale) == android.view.View.LAYOUT_DIRECTION_RTL) "rtl" else "ltr"
+    return html.replace("{{lang}}", locale.toLanguageTag()).replace("{{dir}}", direction).replace("\"{{words}}\"", texts.toString().replace("<", "\\u003c"))
 }

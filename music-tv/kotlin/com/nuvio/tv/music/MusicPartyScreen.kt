@@ -33,11 +33,8 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.DeleteSweep
-import androidx.compose.material.icons.filled.FactCheck
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.LockOpen
@@ -132,11 +129,6 @@ internal fun MusicPartyScreen(onClose: () -> Unit) {
                     playback = playback,
                     controlsFocus = controlsFocus,
                     onLock = { MusicPartyManager.setLocked(!party.locked) },
-                    onToggleApproval = {
-                        MusicPartyManager.setRequireApproval(!party.requireApproval)
-                    },
-                    onApprove = { MusicPartyManager.approvePending(it) },
-                    onReject = { MusicPartyManager.rejectPending(it) },
                     onSkip = { MusicPlayer.next() },
                     onClearUpNext = {
                         MusicPlayer.clearUpcoming()
@@ -223,9 +215,6 @@ private fun PartyActiveContent(
     playback: MusicPlayerStore.State,
     controlsFocus: FocusRequester,
     onLock: () -> Unit,
-    onToggleApproval: () -> Unit,
-    onApprove: (String) -> Unit,
-    onReject: (String) -> Unit,
     onSkip: () -> Unit,
     onClearUpNext: () -> Unit,
     onEnd: () -> Unit
@@ -264,12 +253,6 @@ private fun PartyActiveContent(
                     onClick = onLock
                 )
                 MusicButton(
-                    icon = Icons.Default.FactCheck,
-                    label = if (party.requireApproval) stringResource(R.string.music_party_approval_on)
-                    else stringResource(R.string.music_party_approval_off),
-                    onClick = onToggleApproval
-                )
-                MusicButton(
                     icon = Icons.Default.SkipNext,
                     label = stringResource(R.string.music_party_skip),
                     onClick = onSkip
@@ -286,51 +269,6 @@ private fun PartyActiveContent(
                 )
             }
             Spacer(Modifier.height(14.dp))
-            if (party.pending.isNotEmpty()) {
-                Row(
-                    Modifier.fillMaxWidth().padding(horizontal = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = stringResource(R.string.music_party_requests),
-                        color = MusicPalette.text,
-                        fontFamily = MusicDisplay,
-                        fontSize = MusicType.Large,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.spokenHeading()
-                    )
-                    Spacer(Modifier.width(8.dp))
-                    Text(
-                        text = party.pending.size.toString(),
-                        color = MusicPalette.accent,
-                        fontSize = MusicType.Small,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Spacer(Modifier.weight(1f))
-                    Text(
-                        text = stringResource(R.string.music_party_approve_decline),
-                        color = MusicPalette.textMuted,
-                        fontSize = MusicType.Tiny
-                    )
-                }
-                Spacer(Modifier.height(6.dp))
-                party.pending.take(3).forEach { request ->
-                    PartyPendingRow(
-                        request = request,
-                        onApprove = { onApprove(request.id) },
-                        onReject = { onReject(request.id) }
-                    )
-                    Spacer(Modifier.height(5.dp))
-                }
-                if (party.pending.size > 3) {
-                    Text(
-                        text = stringResource(R.string.music_party_more_waiting, party.pending.size - 3),
-                        color = MusicPalette.textMuted,
-                        fontSize = MusicType.Tiny,
-                        modifier = Modifier.padding(start = 4.dp, bottom = 4.dp)
-                    )
-                }
-            }
             Row(
                 Modifier.fillMaxWidth().padding(horizontal = 4.dp),
                 verticalAlignment = Alignment.CenterVertically
@@ -589,64 +527,6 @@ private fun PartyProgress(progress: Float) {
 }
 
 @Composable
-private fun PartyPendingRow(
-    request: PartyPendingRequest,
-    onApprove: () -> Unit,
-    onReject: () -> Unit
-) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .height(58.dp)
-            .clip(RoundedCornerShape(11.dp))
-            .background(MusicPalette.surface)
-            .border(1.dp, MusicPalette.accent.copy(alpha = 0.28f), RoundedCornerShape(11.dp))
-            .padding(horizontal = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-        MusicArtwork(
-            url = request.song.thumbnailUrl,
-            modifier = Modifier.size(38.dp),
-            cornerRadius = 7.dp,
-            iconSize = 15.dp,
-            artworkPx = 160
-        )
-        Column(Modifier.weight(1f)) {
-            Text(
-                text = request.song.title,
-                color = MusicPalette.text,
-                fontSize = MusicType.Small,
-                fontWeight = FontWeight.SemiBold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-            Text(
-                text = buildString {
-                    append(request.song.artist)
-                    if (request.guestName.isNotBlank()) append(" · ${request.guestName}")
-                },
-                color = MusicPalette.textSecondary,
-                fontSize = MusicType.Tiny,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-        }
-        MusicRoundButton(
-            icon = Icons.Default.Check,
-            label = stringResource(R.string.music_party_approve, request.song.title),
-            onClick = onApprove
-        )
-        MusicRoundButton(
-            icon = Icons.Default.Close,
-            label = stringResource(R.string.music_party_decline, request.song.title),
-            onClick = onReject
-        )
-    }
-}
-
-
-@Composable
 private fun PartyQueueRow(
     song: Song,
     onPlay: () -> Unit,
@@ -683,8 +563,8 @@ private fun PartyQueueRow(
             )
             Text(
                 text = buildString {
+                    if (!addedBy.isNullOrBlank()) append(stringResource(R.string.music_party_added_by, addedBy) + "  •  ")
                     append(song.artist)
-                    if (!addedBy.isNullOrBlank()) append(" · " + stringResource(R.string.music_party_added_by, addedBy))
                 },
                 color = MusicPalette.textSecondary,
                 fontSize = MusicType.Tiny,

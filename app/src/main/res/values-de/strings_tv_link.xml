@@ -25,7 +25,6 @@
     <string name="tv_link_watch_on_phone">Auf dem Handy ansehen</string>
     <string name="tv_link_open_on_phone">Öffne Nuvio auf deinem Handy und versuche es erneut.</string>
     <string name="tv_link_party_open">Gäste dürfen Songs hinzufügen</string>
-    <string name="tv_link_party_ask">Songs zuerst freigeben</string>
     <string name="tv_link_switch">TV wechseln</string>
     <string name="tv_link_not_listed">Öffne %1$s auf deinem TV, wenn er nicht in der Liste steht.</string>
     <string name="tv_link_asleep">%1$s ist im Standby. Drücke eine beliebige Taste, um es aufzuwecken.</string>

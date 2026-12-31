@@ -25,7 +25,6 @@
     <string name="tv_link_watch_on_phone">Vizionează pe telefon</string>
     <string name="tv_link_open_on_phone">Deschide Nuvio pe telefon, apoi încearcă din nou.</string>
     <string name="tv_link_party_open">Permite invitaților să adauge melodii</string>
-    <string name="tv_link_party_ask">Aprobă întâi melodiile</string>
     <string name="tv_link_switch">Schimbă TV-ul</string>
     <string name="tv_link_not_listed">Dacă nu îți vezi TV-ul în listă, deschide %1$s pe el.</string>
     <string name="tv_link_asleep">%1$s este în standby. Apasă orice buton ca să îl trezești.</string>

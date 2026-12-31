@@ -282,7 +282,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PartyChat.kt`: PartyChatStatus, PartyChatMessage, PartyChatGuest, guests(), PartyReaction, PartyChatRoom, PartyChat, mergePartyChat(), upTo(), PartyGuest
 - `PartyGuestServer.kt`: PartyGuestPage, PartyGuestLine, PartyGuests, PartyGuestServer
 - `PartyLook.kt`: PartyShown, PartyCorner, PartyTextSize, PartyLook, PartyLookStore, next(), readable()
-- `PartyScanToChat.kt`: PartyScanToChat
+- `PartyScanToChat.kt`: PartyScanToChat, guestPage()
 
 ## tv/core/performance
 
@@ -388,7 +388,7 @@ shared helpers: `docs/HELPERS.md`.
 - `TvLinkClient.kt`: TvLinkAnswer, TvLinkClient
 - `TvLinkHost.kt`: WatchedOnTv, PlaylistOnTv, TvLinkHost, PARTY, TV_ID
 - `TvLinkKeys.kt`: TvLinkIdentity, deviceName(), DAY_MS
-- `TvLinkMessages.kt`: PhoneSays, TvSays, Refusal, TvKey, KeyPhase, PartyChange, WatchPartyChange, QueuePlace, WaitingVideo, WaitingSong, +20
+- `TvLinkMessages.kt`: PhoneSays, TvSays, Refusal, TvKey, KeyPhase, PartyChange, WatchPartyChange, QueuePlace, WaitingVideo, WaitingSong, +19
 - `TvLinkServer.kt`: TvLinkOwner, TvLinkServer
 - `TvTyping.kt`: TvTyping, SuggestOnPhone()
 - `TvWatchParty.kt`: TvWatchParty
@@ -861,12 +861,12 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTvCompanion.kt`: AboutTv, about(), TvTab, TvCompanion(), TvName(), TvChip(), TvPageParts(), TvTransport(), rememberTvPosition(), TvSeekBar(), +3
 - `MobileTvFilm.kt`: TvFilmPage()
 - `MobileTvGame.kt`: TvGamePage(), rememberTvGameDetails()
-- `MobileTvMusic.kt`: TvMusicPage(), TvAddSongsPage()
+- `MobileTvMusic.kt`: TvMusicPage(), TvSongQueue(), TvAddSongsPage()
 - `MobileTvNuTube.kt`: TvNuTubePage(), NothingHere(), TvPageFailed(), TvVideoLine()
-- `MobileTvParty.kt`: PartyLine(), TvPartyPage()
+- `MobileTvParty.kt`: TvListeningPartyPage()
 - `MobileTvRemote.kt`: PhoneTvPages, rememberTvNearby(), rememberTvBarShown(), MobileTvButton(), rememberTvConnected(), rememberTvParty(), PhoneTvLinkEffect(), HomeTopBarTvButton(), rememberNewTv(), MobileTvFoundCard(), +8
 - `MobileTvTyping.kt`: TvTypingPage(), TvTextBox()
-- `MobileTvWatchParty.kt`: TvWatchPartyPage()
+- `MobileTvWatchParty.kt`: TvWatchPartyPage(), PartyOption(), PartyNote()
 - `MobileUnderBar.kt`: runsUnderBar(), PageLift, LocalPageLift, EndsAboveBar(), barEndRoom(), StartsClearOfBar(), standsOnBar(), MobileFootedPage(), liftsOverBar()
 - `MobileWelcome.kt`: MobileWelcome(), MobilePromoPage(), WideTouchButton()
 - `PhoneBoxLink.kt`: BoxControl, PhoneBoxLink
@@ -2589,6 +2589,8 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicNowPlayingPanels.kt`: QueuePanel(), songKeys(), QueueSongRow()
 - `MusicNowPlayingUpright.kt`: NowPlayingUpright(), MusicMiniPlayer()
 - `MusicPagePlaces.kt`: MusicPagePlaces, rememberMusicPagePlaces(), musicPageEdges(), stayInRow(), MusicHeaderScroll()
+- `MusicPartyPlaylist.kt`: MusicPartyPlaylist
+- `MusicPartyShared.kt`: MusicPartyShared
 - `MusicPhoneLayout.kt`: NowPlayingSizes, rememberNowPlayingSizes(), NowPlayingHalves()
 - `MusicPhonePage.kt`: musicPhonePage()
 - `MusicProfilePrefs.kt`: MusicProfilePrefs
@@ -2610,7 +2612,8 @@ shared helpers: `docs/HELPERS.md`.
 
 ## music-tv/kotlin/com/nuvio/tv/music/spotifyweb
 
-- `SpotifyLibrary.kt`: SPOTIFY_LIKED, SpotifyPlaylist, SpotifyTrack, SpotifyPage, SpotifyLibrary, Query, TooManyRequests, queryIdsIn(), spotifyQuery(), patiently(), +6
+- `SpotifyLibrary.kt`: SPOTIFY_LIKED, SpotifyPlaylist, SpotifyTrack, SpotifyPage, SpotifyLibrary, Query, TooManyRequests, queryIdsIn(), spotifyQuery(), patiently(), +11
+- `SpotifySharedPlaylist.kt`: SharedTrack, SpotifySharedPlaylist, parseShared()
 - `SpotifyToken.kt`: SPOTIFY_WEB, SPOTIFY_USER_AGENT, SpotifyToken
 
 ## music-tv/kotlin/com/nuvio/tv/radio
@@ -2654,6 +2657,8 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicMenusTest.kt`: MusicMenusTest, MusicMenusGermanTest
 - `MusicNowPlayingWideTest.kt`: MusicNowPlayingWideTest
 - `MusicPagesTest.kt`: MusicPagesTest
+- `MusicPartySharedTest.kt`: MusicPartySharedTest
+- `MusicPartyTest.kt`: MusicPartyTest
 - `MusicPhoneSetupTest.kt`: MusicPhoneSetupTest
 - `MusicRadioHeartTest.kt`: MusicRadioHeartTest
 - `MusicRemoteTest.kt`: MusicRemoteTest

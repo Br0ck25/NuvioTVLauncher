@@ -66,6 +66,7 @@ import androidx.tv.material3.Text
 import com.music.bitchord.data.model.BrowseItem
 import com.nuvio.tv.R
 import com.nuvio.tv.core.party.PartyError
+import com.nuvio.tv.core.tvlink.OnTvParty
 import com.nuvio.tv.core.tvlink.OnTvWatchParty
 import com.nuvio.tv.core.tvlink.PhoneSays
 import com.nuvio.tv.core.tvlink.TvState
@@ -81,7 +82,7 @@ import kotlinx.coroutines.delay
 /*
  * The remote's other tab: a page about what the connected TV plays, so nothing has to cover the picture there. A nuTube
  * video has its comments, chapters and what comes next (MobileTvNuTube.kt), a song its queue (MobileTvMusic.kt), a game its score and stats (MobileTvGame.kt), a film or
- * episode its cast, chapters, sound and subtitles (MobileTvFilm.kt). A film also has the watch party's tab (MobileTvWatchParty.kt).
+ * episode its cast, chapters, sound and subtitles (MobileTvFilm.kt). A film also has the watch party's tab (MobileTvWatchParty.kt), Music its listening party's (MobileTvParty.kt).
  */
 
 internal enum class AboutTv { NUTUBE, MUSIC, GAME, FILM, WATCH_PARTY }
@@ -100,6 +101,9 @@ internal fun TvState.about(): AboutTv? = when {
 /** The watch party, where there is a tab for it: while a film or an episode is on, and as long as the TV is in one. */
 private fun TvState.partyTab(): OnTvWatchParty? = watchParty?.takeIf { it.running || (film != null && it.blocked != PartyError.Unavailable) }
 
+/** Music's own party, where there is a tab for it: while a song is on, or the party waits for its first one. A watch party the TV is still in comes first. */
+private fun TvState.listeningTab(): OnTvParty? = party?.takeIf { about() == AboutTv.MUSIC && (it.running || watchParty?.running != true) }
+
 internal enum class TvTab { PAGE, PARTY, REMOTE }
 
 /** The page about what the TV plays, which it opens on, and the [remote], a tap away. */
@@ -114,13 +118,14 @@ internal fun ColumnScope.TvCompanion(
     remote: @Composable () -> Unit,
 ) {
     val about = state.now.about() ?: return
-    val party = state.now.partyTab()
-    // In a party its chat comes first.
-    var picked by remember { mutableStateOf(if (openOnRemote) TvTab.REMOTE else PhoneTvPages.tab ?: if (party?.running == true) TvTab.PARTY else TvTab.PAGE) }
+    val listening = state.now.listeningTab()
+    val party = if (listening == null) state.now.partyTab() else null
+    // In a party its chat, or its queue, comes first.
+    var picked by remember { mutableStateOf(if (openOnRemote) TvTab.REMOTE else PhoneTvPages.tab ?: if (party?.running == true || listening?.running == true) TvTab.PARTY else TvTab.PAGE) }
     fun pick(tab: TvTab) { picked = tab; PhoneTvPages.tab = tab }
     val tab = when {
         picked == TvTab.PAGE && about == AboutTv.WATCH_PARTY -> TvTab.PARTY
-        picked == TvTab.PARTY && party == null -> TvTab.PAGE
+        picked == TvTab.PARTY && party == null && listening == null -> TvTab.PAGE
         else -> picked
     }
     // Joining takes the film away until the party's one is on: the chat stays open through it.
@@ -141,12 +146,13 @@ internal fun ColumnScope.TvCompanion(
             drawRoundRect(track, Offset(0f, inset), Size(size.width, size.height - inset * 2), CornerRadius(size.height))
         }) {
             page?.let { (icon, label) -> Half(icon, stringResource(label), tab == TvTab.PAGE) { pick(TvTab.PAGE) } }
-            if (party != null) Half(Icons.Default.Groups, stringResource(R.string.party_title), tab == TvTab.PARTY) { pick(TvTab.PARTY) }
+            if (party != null || listening != null) Half(Icons.Default.Groups, stringResource(if (listening != null) R.string.music_sidebar_party else R.string.party_title), tab == TvTab.PARTY) { pick(TvTab.PARTY) }
             Half(Icons.Default.SettingsRemote, stringResource(R.string.tv_link_remote), tab == TvTab.REMOTE) { pick(TvTab.REMOTE) }
         }
     }
     when {
         tab == TvTab.PARTY && party != null -> TvWatchPartyPage(state, party, send)
+        tab == TvTab.PARTY && listening != null -> TvListeningPartyPage(state, listening, send)
         tab == TvTab.REMOTE -> Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) { remote() }
         about == AboutTv.NUTUBE -> TvNuTubePage(state, send, aboutVideo(), browse)
         about == AboutTv.GAME -> TvGamePage(state, send, gameDetails)

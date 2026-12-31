@@ -6,7 +6,7 @@
     <string name="music_tab_local">Локальные</string>
     <string name="music_tab_search">Поиск</string>
     <string name="music_sidebar_webdav">WebDAV</string>
-    <string name="music_sidebar_party">Вечеринка</string>
+    <string name="music_sidebar_party">Совместное прослушивание</string>
     <string name="music_sidebar_integrations">Интеграции</string>
     <string name="music_sidebar_settings">Настройки</string>
     <string name="music_section_jump_back_in">Продолжить</string>
@@ -280,9 +280,7 @@
     <string name="music_navidrome_playlist">"Плейлист Navidrome"</string>
     <string name="music_webdav_connect_button">"Подключить"</string>
     <string name="music_refresh">"Обновить"</string>
-    <string name="music_party_more_waiting">"+%1$d ожидают"</string>
     <string name="music_party_unlock">"Разблокировать"</string>
-    <string name="music_party_approval_on">"Подтверждение: включено"</string>
     <string name="music_party_start_title">"Начать совместное прослушивание"</string>
     <string name="music_party_queue_starts">"Очередь начинается, когда гость что-то добавляет."</string>
     <string name="music_party_open_guests">"Открыто для гостей"</string>
@@ -292,7 +290,6 @@
     <string name="music_party_connect_wifi">"Подключите телевизор к Wi-Fi или Ethernet."</string>
     <string name="music_party_end">"Завершить вечеринку"</string>
     <string name="music_party_added_count">"Добавлено: %1$d"</string>
-    <string name="music_party_requests">"Запросы"</string>
     <string name="music_party_nothing_queued">"Очередь пуста. Гости могут добавить следующую."</string>
     <string name="music_party_lock">"Заблокировать"</string>
     <string name="music_party_no_network">"Нет сетевого адреса"</string>
@@ -301,7 +298,6 @@
     <string name="music_party_locked_status">"Добавления заблокированы"</string>
     <string name="music_party_start_help">"Гости сканируют один QR-код, ищут музыкальный каталог на телефоне и добавляют песни в очередь этого телевизора. Приложение и аккаунт не нужны."</string>
     <string name="music_party_start_help_touch">"Гости сканируют код на этом телефоне, ищут музыку в каталоге на своём и добавляют песни в очередь. Приложение и аккаунт не нужны."</string>
-    <string name="music_party_approve_decline">"Одобрить или отклонить"</string>
     <string name="music_party_scan_join">"Сканируйте, чтобы присоединиться"</string>
     <string name="music_party_skip">"Пропустить"</string>
     <string name="music_party_qr">"QR-код для присоединения"</string>
@@ -311,7 +307,6 @@
     <string name="music_party_select_trash">"Выберите для воспроизведения · корзина для удаления"</string>
     <string name="music_party_step_add_help">"Она попадает в общую очередь."</string>
     <string name="music_party_clear_up_next">"Очистить очередь"</string>
-    <string name="music_party_approval_off">"Подтверждение: выключено"</string>
     <string name="music_new_qr">"Новый QR-код"</string>
     <string name="music_phone_wifi_help">"Доступно только в той же сети Wi-Fi. Ссылка действует пять минут."</string>
     <string name="music_done">"Готово"</string>
@@ -352,8 +347,6 @@
     <string name="music_navidrome_albums">"Альбомы"</string>
     <string name="music_navidrome_playlists">"Плейлисты"</string>
     <string name="music_play">"Играть"</string>
-    <string name="music_party_approve">"Утвердить %1$s"</string>
-    <string name="music_party_decline">"Отклонить %1$s"</string>
     <string name="music_back">"Назад"</string>
     <string name="music_error_something">"Что-то пошло не так"</string>
     <string name="music_error_try_again">"Попробуйте еще раз"</string>
@@ -401,6 +394,9 @@
     <string name="music_link_expired">"Срок действия телефонной ссылки истек. Покажите новый QR-код."</string>
     <string name="music_no_network">"Сетевой адрес не найден. Подключите телевизор к Wi-Fi или Ethernet."</string>
     <string name="music_party_added_by">"Добавил %1$s"</string>
+    <string name="music_party_join_host">"Присоединиться к прослушиванию: %1$s"</string>
+    <string name="music_party_join_host_help">"Добавляйте песни в своём Spotify"</string>
+    <string name="music_party_playlist_name">"Совместное прослушивание: %1$s, %2$s"</string>
     <string name="music_party_remove_queue">"Удалить из очереди"</string>
     <string name="music_player_no_radio">"Радиодорожек не обнаружено."</string>
     <string name="music_player_playback_failed">"Не удалось воспроизвести: %1$s"</string>
@@ -561,4 +557,18 @@
     <string name="music_about_artist">"Об исполнителе"</string>
     <string name="music_more_from">"Ещё от %1$s"</string>
     <string name="music_more_info">"Подробнее"</string>
+    <string name="music_party_starts_with">Начнётся с %1$s и вашей очереди.</string>
+    <string name="music_party_options">Параметры совместного прослушивания</string>
+    <string name="music_party_join">Присоединиться</string>
+    <string name="music_party_my_playlist">Мой плейлист</string>
+    <string name="music_party_bring_playlist">Добавьте свой плейлист</string>
+    <string name="music_party_bring_playlist_help">Вставьте ссылку на один из своих плейлистов Spotify. Его песни появятся здесь, и вы добавите их одним касанием.</string>
+    <string name="music_party_playlist_link">Ссылка на плейлист</string>
+    <string name="music_party_show_songs">Показать мои песни</string>
+    <string name="music_party_playlist_failed">Не удалось открыть плейлист. Убедитесь, что он открыт для всех, и скопируйте ссылку ещё раз.</string>
+    <string name="music_party_other_playlist">Другой плейлист</string>
+    <string name="music_party_in_queue">%1$s в очереди</string>
+    <string name="music_party_add_failed">Не удалось добавить %1$s. Попробуйте другую песню.</string>
+    <string name="music_party_vote_skip">Голосовать за пропуск</string>
+    <string name="music_party_voted">Вы проголосовали за пропуск</string>
 </resources>

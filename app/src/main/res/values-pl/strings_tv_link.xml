@@ -25,7 +25,6 @@
     <string name="tv_link_watch_on_phone">Oglądaj na telefonie</string>
     <string name="tv_link_open_on_phone">Otwórz Nuvio na telefonie i spróbuj ponownie.</string>
     <string name="tv_link_party_open">Pozwól gościom dodawać utwory</string>
-    <string name="tv_link_party_ask">Najpierw zatwierdzaj utwory</string>
     <string name="tv_link_switch">Zmień telewizor</string>
     <string name="tv_link_not_listed">Jeśli nie widzisz swojego telewizora na liście, otwórz na nim %1$s.</string>
     <string name="tv_link_asleep">%1$s jest w trybie czuwania. Naciśnij dowolny przycisk, aby go wybudzić.</string>

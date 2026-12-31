@@ -25,7 +25,6 @@
     <string name="tv_link_watch_on_phone">צפייה בטלפון</string>
     <string name="tv_link_open_on_phone">פתחו את Nuvio בטלפון ונסו שוב.</string>
     <string name="tv_link_party_open">אורחים יכולים להוסיף שירים</string>
-    <string name="tv_link_party_ask">אישור שירים מראש</string>
     <string name="tv_link_switch">החלפת טלוויזיה</string>
     <string name="tv_link_not_listed">אם הטלוויזיה שלכם לא מופיעה ברשימה, פתחו בה את %1$s.</string>
     <string name="tv_link_asleep">%1$s במצב המתנה. לחצו על לחצן כלשהו כדי להעיר אותה.</string>

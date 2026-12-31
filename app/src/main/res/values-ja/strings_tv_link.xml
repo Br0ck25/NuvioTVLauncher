@@ -25,7 +25,6 @@
     <string name="tv_link_watch_on_phone">スマホで見る</string>
     <string name="tv_link_open_on_phone">スマホで Nuvio を開いて、もう一度お試しください。</string>
     <string name="tv_link_party_open">ゲストによる曲の追加を許可</string>
-    <string name="tv_link_party_ask">追加前に曲を承認</string>
     <string name="tv_link_switch">テレビを切り替え</string>
     <string name="tv_link_not_listed">テレビが一覧にない場合は、テレビで %1$s を開いてください。</string>
     <string name="tv_link_asleep">%1$s はスタンバイ中です。いずれかのボタンを押すと起動します。</string>

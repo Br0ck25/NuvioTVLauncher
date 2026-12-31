@@ -25,7 +25,6 @@
     <string name="tv_link_watch_on_phone">ফোনে দেখুন</string>
     <string name="tv_link_open_on_phone">আপনার ফোনে Nuvio খুলুন, তারপর আবার চেষ্টা করুন।</string>
     <string name="tv_link_party_open">অতিথিদের গান যোগ করতে দিন</string>
-    <string name="tv_link_party_ask">আগে গান অনুমোদন করুন</string>
     <string name="tv_link_switch">টিভি বদলান</string>
     <string name="tv_link_not_listed">তালিকায় আপনার টিভি না থাকলে টিভিতে %1$s খুলুন।</string>
     <string name="tv_link_asleep">%1$s স্ট্যান্ডবাইতে আছে। চালু করতে যেকোনো বোতাম চাপুন।</string>

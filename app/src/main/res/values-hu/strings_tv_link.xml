@@ -25,7 +25,6 @@
     <string name="tv_link_watch_on_phone">Megtekintés telefonon</string>
     <string name="tv_link_open_on_phone">Nyisd meg a Nuviót a telefonodon, majd próbáld újra.</string>
     <string name="tv_link_party_open">A vendégek hozzáadhatnak dalokat</string>
-    <string name="tv_link_party_ask">Dalok előzetes jóváhagyása</string>
     <string name="tv_link_switch">Váltás másik TV-re</string>
     <string name="tv_link_not_listed">Ha a TV-d nem szerepel a listán, nyisd meg rajta ezt az alkalmazást: %1$s.</string>
     <string name="tv_link_asleep">%1$s készenlétben van. Bármelyik gombbal felébresztheted.</string>

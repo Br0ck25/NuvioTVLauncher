@@ -25,7 +25,6 @@
     <string name="tv_link_watch_on_phone">Telefonda İzle</string>
     <string name="tv_link_open_on_phone">Telefonunuzda Nuvio\'yu açın ve tekrar deneyin.</string>
     <string name="tv_link_party_open">Konuklar Şarkı Ekleyebilsin</string>
-    <string name="tv_link_party_ask">Önce Şarkıları Onayla</string>
     <string name="tv_link_switch">TV Değiştir</string>
     <string name="tv_link_not_listed">TV\'nizi listede görmüyorsanız TV\'de %1$s uygulamasını açın.</string>
     <string name="tv_link_asleep">%1$s bekleme modunda. Uyandırmak için herhangi bir düğmeye basın.</string>

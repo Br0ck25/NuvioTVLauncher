@@ -25,7 +25,6 @@
     <string name="tv_link_watch_on_phone">Žiūrėti telefone</string>
     <string name="tv_link_open_on_phone">Atidarykite „Nuvio“ telefone ir bandykite dar kartą.</string>
     <string name="tv_link_party_open">Leisti svečiams pridėti dainų</string>
-    <string name="tv_link_party_ask">Pirmiausia patvirtinti dainas</string>
     <string name="tv_link_switch">Keisti televizorių</string>
     <string name="tv_link_not_listed">Jei sąraše nematote savo televizoriaus, atidarykite jame „%1$s“.</string>
     <string name="tv_link_asleep">%1$s veikia budėjimo režimu. Paspauskite bet kurį mygtuką, kad pažadintumėte.</string>

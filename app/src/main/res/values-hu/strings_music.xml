@@ -329,8 +329,6 @@
     <string name="music_phone_starting">"Telefonos kapcsolat indítása…"</string>
     <string name="music_or_type_here">"Vagy írd be itt"</string>
     <string name="music_navidrome_playlist">"Navidrome lejátszási lista"</string>
-    <string name="music_party_more_waiting">"+%1$d várakozik még"</string>
-    <string name="music_party_approval_on">"Jóváhagyás: Be"</string>
     <string name="music_party_start_title">"Indíts zenehallgató bulit"</string>
     <string name="music_party_queue_starts">"A sor akkor indul, amikor egy vendég hozzáad valamit."</string>
     <string name="music_party_open_guests">"Nyitva a vendégeknek"</string>
@@ -339,14 +337,12 @@
     <string name="music_party_connect_wifi">"Csatlakoztasd a TV-t Wi-Fihez vagy Ethernethez."</string>
     <string name="music_party_end">"Buli vége"</string>
     <string name="music_party_added_count">"%1$d hozzáadva"</string>
-    <string name="music_party_requests">"Kérések"</string>
     <string name="music_party_nothing_queued">"Üres a sor. A vendégek hozzáadhatják a következőt."</string>
     <string name="music_party_lock">"Zárolás"</string>
     <string name="music_party_no_network">"Nincs hálózati cím"</string>
     <string name="music_party_step_scan_help">"Irányítsd a telefon kameráját a TV-re."</string>
     <string name="music_party_locked_status">"Hozzáadás zárolva"</string>
     <string name="music_party_start_help">"A vendégek beolvasnak egy QR-kódot, keresnek a zenekatalógusban a telefonjukon, és számokat adnak a TV sorához. Nem kell alkalmazás vagy fiók."</string>
-    <string name="music_party_approve_decline">"Jóváhagyás vagy elutasítás"</string>
     <string name="music_party_scan_join">"Olvasd be a csatlakozáshoz"</string>
     <string name="music_party_qr">"QR-kód a bulihoz csatlakozáshoz"</string>
     <string name="music_party_waiting_first">"Várakozás az első számra."</string>
@@ -355,7 +351,6 @@
     <string name="music_party_select_trash">"Válaszd a lejátszáshoz · kuka az eltávolításhoz"</string>
     <string name="music_party_step_add_help">"A közös sorba kerül."</string>
     <string name="music_party_clear_up_next">"Következők törlése"</string>
-    <string name="music_party_approval_off">"Jóváhagyás: Ki"</string>
     <string name="music_new_qr">"Új QR"</string>
     <string name="music_phone_wifi_help">"Csak azonos Wi-Fin érhető el. A link öt perc múlva lejár."</string>
     <string name="music_phone_scan_help">"Olvasd be a kódot, és töltsd ki az űrlapot a telefonon. A TV is megtartja a beírt űrlapot."</string>
@@ -385,8 +380,6 @@
     <string name="music_discover_fans_sub">"A hallgatottakhoz közel álló előadók, akiket még nem hallgattál"</string>
     <string name="music_screen_youtube_account">"YouTube Music-fiók"</string>
     <string name="music_navidrome_albums">"Albumok"</string>
-    <string name="music_party_approve">"%1$s jóváhagyása"</string>
-    <string name="music_party_decline">"%1$s elutasítása"</string>
     <plurals name="music_track_count">
         <item quantity="one">"%1$d szám"</item>
         <item quantity="other">"%1$d szám"</item>
