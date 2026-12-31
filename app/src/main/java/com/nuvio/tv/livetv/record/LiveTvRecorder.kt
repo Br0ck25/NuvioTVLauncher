@@ -294,10 +294,11 @@ class LiveTvRecorder @Inject constructor(
         internal val hasSpace: Boolean,
     )
 
+    /** [profileId]: whose folder it goes to; null for the profile in use. */
     @Synchronized
-    internal fun prepareStorage(title: String, profileId: Int = prefs.currentProfile): PreparedStorage {
+    internal fun prepareStorage(title: String, profileId: Int? = null): PreparedStorage {
         val now = System.currentTimeMillis()
-        val wanted = placeFor(profileId)
+        val wanted = placeFor(profileId ?: prefs.currentProfile)
         val storage = RecordingStorage.resolve(context, wanted)
         if (storage.id != wanted) {
             LiveTvNotice.show(

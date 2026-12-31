@@ -15,14 +15,13 @@ Since then we deleted 92 unused upstream files (cleanup pass, `73eaf6d`) and cha
 |---|---|---|
 | OkHttp 4 syntax (`response.code` for `code()`) | 6 Kotlin files, `DohProviders`, `RetrofitOkHttpHelper` | Not needed if the engine compiles against OkHttp 3's API (to check) |
 | Clean-up (commons-io, unused strings, deleted files) | `FileHelpers`, `JsonPathSkipTypeAdapter`, 4 `strings.xml` | Not needed: upstream compiles as is; R8 drops what we don't reach |
-| Already upstream | `RxHelper` | Go back to SmartTube's |
 | General fixes SmartTube could take | sign-in polling backoff and Cancel (`AuthService`), account-list retries and token-only sign-in (`YouTubeAccountManager`), comment replies (`CommentsResult`, `CommentGroupImpl`, `CommentItemImpl`), channel cards in lockups (`CommonHelper`, `CommonItems`, `ItemWrapper`), subtitle labels in the MPD, translation languages merged (`VideoInfoService`, `InnertubeService`), visitor data per client, the web's for app clients (`ClientVisitorService`, `VideoInfo*`), visionOS user agent, `getPlaylist`, `refreshAccounts`, `getNewestCommentsKey`, VPN-bypass socket factory (`OkHttpManager`), device region default (`LocaleManager`) | Patch, then offer upstream as pull requests; each one merged is a patch dropped |
 | Ours only | multi-profile `exportAccounts`/`importAccounts`, `YouTubeMediaItem.fromIds`, public `AppClient`, `beginLookup` and the order for plain streams (`FormatInfoWrapper`, below), the captions-only manifest (`YouTubeMPDBuilder.buildCaptions`), region override, "Liked music" title for Music | Patch for good, or move into app code where the API allows |
 | Unclear | `WatchNextHelper`, `MediaItemMetadataImpl`, `CommonItems` lack upstream's newer subscribe-button parsing | Check whether we reverted it on purpose |
 
 ## How it works (step 1 done, Dec 16)
 
-- `third_party/MediaServiceCore` is a git submodule at `4e0f0f40` (Dec 21; it pins SharedModules `4307bd0` itself). Never edit
+- `third_party/MediaServiceCore` is a git submodule at `8df99e6f` (Dec 30; it pins SharedModules `70845d6` itself). Never edit
   it. Clone with submodules (GitHub Desktop does; on the command line `git submodule update --init --recursive`).
 - `mediaservicecore/<module>/` keeps our Gradle file, manifest, resources, assets and native libraries. Its Java and
   Kotlin come from the pin.
@@ -74,5 +73,6 @@ It never merges. Do the steps below on that branch; once someone else has commit
 3. If a new SmartTube file doesn't compile because it needs one we don't compile, take it off the `removed` list.
 4. Test nuTube and Music (sign-in, playback, comments, Liked Music), then release.
 
-Moved: Nov 6 to Dec 21 (59 commits) in 1.3.0-beta.3. Files that could go back to SmartTube's: the OkHttp 4 syntax,
-`RxHelper`.
+Moved: Nov 6 to Dec 21 (59 commits) in 1.3.0-beta.3; to Dec 30 (14 commits, `RxHelper` is SmartTube's again) in 1.3.0-beta.4.
+SmartTube now asks for missing seek pictures only when they are wanted, so `createStoryboard()` can be a request: `YouTubeStoryboards.offer`.
+Files that could go back to SmartTube's: the OkHttp 4 syntax.

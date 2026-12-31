@@ -34,9 +34,14 @@ import kotlinx.coroutines.launch
 object YouTubeStoryboards {
     private const val TAG = "YouTubeStoryboards"
     private const val MAX_ENTRIES = 32
+    private const val MAX_OFFERED = 8
     private const val LEGACY_FETCH_DELAY_MS = 1_000L
 
     private val entries = ConcurrentHashMap<String, MediaItemStoryboard>()
+    /** What a video's playback info has, unread: when it lacks the pictures the engine asks YouTube for them, which must not hold up the start. */
+    private val offered = object : LinkedHashMap<String, () -> MediaItemStoryboard?>() {
+        override fun removeEldestEntry(eldest: Map.Entry<String, () -> MediaItemStoryboard?>) = size > MAX_OFFERED
+    }
     private val attempted = ConcurrentHashMap.newKeySet<String>()
     private val fetching = ConcurrentHashMap<String, Boolean>()
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -58,6 +63,12 @@ object YouTubeStoryboards {
         Log.i(TAG, "storyboard ready video=$videoId")
     }
 
+    /** [read] gives the video's storyboard, maybe with a request: only [ensure] calls it, once the seek pictures are wanted. */
+    fun offer(videoId: String, read: () -> MediaItemStoryboard?) {
+        synchronized(offered) { offered[videoId] = read }
+        attempted.remove(videoId)
+    }
+
     fun get(videoId: String): MediaItemStoryboard? = entries[videoId]
 
     fun clear(videoId: String) {
@@ -76,6 +87,9 @@ object YouTubeStoryboards {
         if (fetching.putIfAbsent(videoId, true) != null) return
         scope.launch {
             try {
+                val own = synchronized(offered) { offered.remove(videoId) }
+                    ?.let { read -> runCatching(read).onFailure { Log.w(TAG, "storyboard failed video=$videoId", it) }.getOrNull() }
+                if (own != null) return@launch put(videoId, own)
                 // Give playback a moment to start before the extra video-info request.
                 delay(LEGACY_FETCH_DELAY_MS)
                 val storyboard = fetchLegacy(videoId)
@@ -88,10 +102,12 @@ object YouTubeStoryboards {
     }
 
     private fun fetchLegacy(videoId: String): MediaItemStoryboard? = runCatching {
-        val videoInfo = listOf(AppClient.VISIONOS, AppClient.TV).firstNotNullOfOrNull { client ->
-            VideoInfoService.instance().getVideoInfo(client, videoId, null)?.takeIf { it.storyboardSpec != null }
+        val found = listOf(AppClient.VISIONOS, AppClient.TV).firstNotNullOfOrNull { client ->
+            VideoInfoService.instance().getVideoInfo(client, videoId, null)?.let { info ->
+                (info.storyboardSpec ?: info.storyboardFallback?.value)?.let { info to it }
+            }
         } ?: return@runCatching null
-        val spec = videoInfo.storyboardSpec ?: return@runCatching null
+        val (videoInfo, spec) = found
         val parser = YouTubeStoryParser.from(spec)
         parser.setSegmentDurationUs(videoInfo.segmentDurationUs)
         parser.setStartSegmentNum(videoInfo.startSegmentNum)

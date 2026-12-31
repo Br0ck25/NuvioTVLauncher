@@ -41,14 +41,14 @@ internal object FormatInfoWrapper {
         Pair(AppClient.TV_SAMSUNG, ProviderType.LEGACY), // Supports auth. Still contains DASH formats
         Pair(AppClient.WEB, ProviderType.INNERTUBE), // Fix video clip blocked in current location
         Pair(AppClient.WEB_EMBED, ProviderType.LEGACY), // Restricted (18+) videos (not working)
-        //AppClient.ANDROID_REEL, // doesn't require pot and cipher (hangs on all engines)
         Pair(AppClient.WEB_SAFARI, ProviderType.LEGACY),
         Pair(AppClient.IOS, ProviderType.LEGACY),
         Pair(AppClient.GEO, ProviderType.LEGACY), // Fix video clip blocked in current location
         Pair(AppClient.MWEB, ProviderType.LEGACY), // single audio language
+        Pair(AppClient.ANDROID_VR, ProviderType.LEGACY), // Requires authentication
+        //AppClient.ANDROID_REEL, // doesn't require pot and cipher (hangs on all engines)
         //AppClient.TV_LEGACY,
         //AppClient.TV_EMBED, // single audio language
-        Pair(AppClient.ANDROID_VR, ProviderType.LEGACY), // doesn't require pot and cipher (often hangs?)
         //AppClient.TV_SIMPLY, // hangs?
         //AppClient.ANDROID_SDK_LESS, // doesn't require pot (hangs on Cronet!)
     )

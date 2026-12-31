@@ -2407,6 +2407,7 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeFeedKeyTest.kt`: YouTubeFeedKeyTest
 - `YouTubeProgressProfileStoreTest.kt`: YouTubeProgressProfileStoreTest
 - `YouTubeSignInWaitTest.kt`: YouTubeSignInWaitTest
+- `YouTubeStoryboardsTest.kt`: YouTubeStoryboardsTest
 
 ## app/src/testFull/java/com/nuvio/tv/core/launcher
 
@@ -2458,10 +2459,6 @@ shared helpers: `docs/HELPERS.md`.
 
 - `DohProviders.kt`: DohProviders
 - `OkHttpManager.java`: OkHttpManager
-
-## mediaservicecore/sharedutils/ours/com/liskovsoft/sharedutils/rx
-
-- `RxHelper.java`: RxHelper
 
 ## mediaservicecore/youtubeapi
 

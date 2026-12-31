@@ -223,7 +223,7 @@ private fun YouTubeViewModel.resolveLocked(
     val startedAt = android.os.SystemClock.elapsedRealtime()
     fun since() = android.os.SystemClock.elapsedRealtime() - startedAt
     val info = formatInfo(videoId, plain, turn)
-    if (!info.isLive) runCatching { info.createStoryboard() }.getOrNull()?.let { YouTubeStoryboards.put(videoId, it) }
+    if (!info.isLive) YouTubeStoryboards.offer(videoId, info::createStoryboard)
     Log.i(TAG, "formats video=$videoId dash=${info.containsDashFormats()} " +
         "sabr=${info.containsSabrFormats()} hls=${info.containsHlsUrl()} " +
         "adaptive=${info.adaptiveFormats?.size} urlFormats=${info.urlFormats?.size ?: 0} " +

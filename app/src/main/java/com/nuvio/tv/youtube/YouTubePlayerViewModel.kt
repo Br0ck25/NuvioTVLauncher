@@ -231,7 +231,7 @@ class YouTubePlayerViewModel @Inject constructor(
             chapterThumbnails = m.chapters.orEmpty().mapNotNull { c -> c.cardImageUrl?.takeIf { it.isNotBlank() }?.let { c.startTimeMs to it } }.toMap(),
             isLive = m.isLive,
             description = m.description?.trim()?.takeIf { it.isNotEmpty() },
-            commentCount = m.commentsCount?.trim()?.takeIf { it.isNotEmpty() }
+            commentCount = m.commentCount?.trim()?.takeIf { it.isNotEmpty() }
         )
     }
 

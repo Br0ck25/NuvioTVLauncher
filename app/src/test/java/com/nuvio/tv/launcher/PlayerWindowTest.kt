@@ -58,6 +58,7 @@ class PlayerWindowTest {
         }
 
     @Before fun pages() {
+        MobileMode.phoneDevice = false // Whatever test ran before
         compose.setContent {
             if (!shown) return@setContent
             nav = rememberNavController()

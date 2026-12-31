@@ -15,6 +15,7 @@ Everything since 1.3.0-beta.3.
 - Sports: the Swedish Hockey League (SHL) is here, with its games, results and teams to follow.
 - Sports: European basketball is here: the EuroLeague, the EuroCup and the Polish Basketball League, with their games, results and teams to follow.
 - Sports: the Football page shows the leagues you follow, move up or switch on yourself first, and every league with games that day, not only seven. In See All, leagues such as Ekstraklasa are listed under their country, with its flag.
+- nuTube and Music use SmartTube's newest engine (Dec 30): going back in a live video works on more of them, YouTube's answers are read faster, and a video no longer waits for its seek pictures before it starts.
 - Settings, Launcher: Smooth Volume Buttons and Leave Remote Buttons to the TV are now one setting, Volume Buttons, with three choices: Smooth, One Step per Press and Leave to the TV. What you had chosen stays.
 - nuTube on phones: the video's settings menu is one list, without More, and When It Ends can be read in full. Held sideways it leaves out what the upright page already has: the channel, description, download and Hide This Channel. Tablets held sideways keep those.
 - Phones held sideways: a menu's title stays at the top while its rows scroll.
