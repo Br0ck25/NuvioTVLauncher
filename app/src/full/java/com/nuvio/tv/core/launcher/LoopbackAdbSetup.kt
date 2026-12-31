@@ -93,6 +93,29 @@ internal class LoopbackAdbSetup(private val context: Context) : LocalAdbSetup {
             }.onFailure { Log.w(TAG, "Loopback ADB action $action failed", it) }
         }
 
+    override suspend fun forceStop(packageName: String): Result<Unit> =
+        withContext(Dispatchers.IO) {
+            runCatching {
+                require(DeviceCommands.isValidPackageName(packageName)) { "Invalid package name: $packageName" }
+                check(packageName != context.packageName) { "Refusing to force-stop self" }
+                withConnection { manager ->
+                    val connected = try {
+                        connect(manager, connectPort = null, onStep = {})
+                    } catch (e: PairingCodeNeededException) {
+                        throw IllegalStateException("This TV isn't set up yet. Run the setup first.", e)
+                    }
+                    check(connected) { "Could not reach the TV's debugging. Is it still switched on?" }
+                    val out = shell(manager, DeviceCommands.forceStop(packageName))
+                    val trimmed = out.trim()
+                    check(
+                        !trimmed.contains("Exception", ignoreCase = true) &&
+                            !trimmed.startsWith("Error", ignoreCase = true)
+                    ) { trimmed }
+                }
+                Unit
+            }.onFailure { Log.w(TAG, "Loopback ADB force-stop $packageName failed", it) }
+        }
+
     /**
      * Runs [block] with a connection manager, then closes the connection and only after that the tunnel under it. The
      * other way round the TV never hears that the connection ended, and Fire OS 7 gives the next "Allow debugging?" to

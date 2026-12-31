@@ -52,6 +52,9 @@
     <string name="app_action_pin_to_sidebar">"Fixar na barra lateral"</string>
     <string name="app_action_unpin_from_sidebar">"Desafixar da barra lateral"</string>
     <string name="launcher_app_open_failed">"Não é possível abrir essa app"</string>
+    <string name="app_action_force_stop">"Forçar paragem"</string>
+    <string name="app_force_stop_done">"%1$s parado"</string>
+    <string name="app_force_stop_fallback">"Não foi possível forçar a paragem de %1$s diretamente — a abrir detalhes da app"</string>
     <string name="app_action_info">"Detalhes da app (desinstalar)"</string>
     <string name="app_action_move">"Mover"</string>
     <string name="app_action_show_on_home">"Mostrar no Início"</string>

@@ -212,6 +212,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AccessibilityTreeGate.kt`: setLauncherContent(), LocalAccessibilityTreeHidden
 - `AccessibilityWatchdog.kt`: accessibilityWriteBackoffMs(), AccessibilityWatchdog
 - `AdbServiceWatcher.kt`: AdbServiceWatcher
+- `AppForceStop.kt`: AppForceStop
 - `AppsKeyStore.kt`: AppsKeyStore
 - `ButtonActionExecutor.kt`: ActionExecutionResult, ForegroundButtonActionHandler, ButtonActionPlatformBridge, AndroidButtonActionPlatformBridge, ButtonActionExecutor
 - `ButtonCaptureController.kt`: CapturedButtonInfo, ButtonCaptureState, ButtonCaptureController
@@ -1644,7 +1645,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherCapabilitiesTest.kt`: LauncherCapabilitiesTest
 - `LauncherHomeRequestTest.kt`: LauncherHomeRequestTest
 - `LauncherManifestTest.kt`: LauncherManifestTest
-- `LauncherSetupCommandsTest.kt`: LauncherSetupCommandsTest, AppOrderTest, AppCustomisationTest
+- `LauncherSetupCommandsTest.kt`: LauncherSetupCommandsTest, AppOrderTest, AppCustomisationTest, AppForceStopTest
 - `LauncherSetupTest.kt`: LauncherSetupTest
 - `PreviousChannelButtonTest.kt`: PreviousChannelButtonTest
 - `StandbyRestartTest.kt`: StandbyRestartTest
