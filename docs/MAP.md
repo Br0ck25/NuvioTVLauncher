@@ -2607,6 +2607,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicTiles.kt`: MusicTabTitle(), MusicTallCard(), MusicTallCardRow(), MusicCompactGrid(), MusicTileGrid(), MusicMixTile(), MusicLayoutShelf()
 - `MusicType.kt`: MusicType
 - `MusicVideoSession.kt`: hasMusicVideo(), musicVideoTarget(), musicVideoPlace(), MusicVideoSession
+- `MusicYouPage.kt`: MusicYouScreen()
 - `SpotifyLoginActivity.kt`: SpotifyLoginActivity, isGoogleSignIn()
 
 ## music-tv/kotlin/com/nuvio/tv/music/spotifyweb

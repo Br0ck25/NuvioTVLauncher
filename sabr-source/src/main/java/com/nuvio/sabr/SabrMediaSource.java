@@ -4,6 +4,7 @@ import androidx.annotation.Nullable;
 import androidx.media3.common.MediaItem;
 import androidx.media3.common.Timeline;
 import androidx.media3.common.util.UnstableApi;
+import androidx.media3.common.util.Util;
 import androidx.media3.datasource.DataSource;
 import androidx.media3.datasource.TransferListener;
 import androidx.media3.exoplayer.source.BaseMediaSource;
@@ -20,7 +21,7 @@ import com.nuvio.sabr.manifest.SabrManifest;
  */
 @UnstableApi
 public final class SabrMediaSource extends BaseMediaSource {
-    private final MediaItem mediaItem;
+    private MediaItem mediaItem;
     private final SabrManifest manifest;
     private final DataSource.Factory dataSourceFactory;
     private final LoadErrorHandlingPolicy loadErrorHandlingPolicy;
@@ -37,6 +38,21 @@ public final class SabrMediaSource extends BaseMediaSource {
     @Override
     public MediaItem getMediaItem() {
         return mediaItem;
+    }
+
+    /**
+     * Another title or picture for the same video is taken as it plays. Without this the player opened the address by itself in this
+     * source's place: from the start, black and silent, since only captions are there.
+     */
+    @Override
+    public boolean canUpdateMediaItem(MediaItem newItem) {
+        return newItem.localConfiguration != null && mediaItem.localConfiguration != null
+                && Util.areEqual(newItem.localConfiguration.uri, mediaItem.localConfiguration.uri);
+    }
+
+    @Override
+    public void updateMediaItem(MediaItem newItem) {
+        mediaItem = newItem;
     }
 
     @Override

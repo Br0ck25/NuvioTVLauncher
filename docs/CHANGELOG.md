@@ -13,6 +13,7 @@ Everything since 1.3.0-beta.3.
 - Music: your picture at the top opens a page of your own, as in nuTube, on TVs and phones: Liked Songs, Downloaded, History, what you played last and your playlists. Pick Manage there to switch accounts or sign out.
 - Phones: Home, nuTube and Music have the same line at the top: the name, your picture and the settings.
 - nuTube on phones: the menu bar stays while you watch a video upright. Pick a page there and the video goes on in the small window. Full screen still has no bar.
+- nuTube: leaving Nuvio Launcher during a video and coming back no longer starts it over, black and silent. It is paused where you left it and plays on from there.
 - Phones: a video you paused before switching to another app should no longer come back black and stuck. If its picture doesn't return within a few seconds, it starts again where you left it.
 - Source pages list the streaming apps on your device that have the title, such as Netflix or Prime Video, after your other sources. Pick one and it opens there. Turn it off with Streaming Apps on Source Pages in the playback settings.
 - Music: Emby, Jellyfin, Music Sources and the Gemini key can be set up from your phone. Pick Link With Phone and scan the code, as Last.fm, ListenBrainz, Navidrome and WebDAV already let you.

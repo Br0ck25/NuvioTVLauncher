@@ -88,6 +88,18 @@ class NuTubeSabrTest {
         assertTrue(source(url, added = true) is MergingMediaSource)
     }
 
+    @Test fun `another title is taken by the source that plays, with and without captions`() {
+        val url = "http://127.0.0.1:5000/yt/abc.sabr.mpd"
+        NuTubeSabr.publish("abc", info(formats = arrayOf(video, sound)), emptySet()) { mockk(relaxed = true) }
+        val named = MediaItem.Builder().setUri(url).setMediaMetadata(androidx.media3.common.MediaMetadata.Builder().setTitle("All Star").build()).build()
+        listOf(source(url), source(url, added = true)).forEach { playing ->
+            assertTrue("the player would open the address itself, black and silent", playing.canUpdateMediaItem(named))
+            playing.updateMediaItem(named)
+            assertEquals("All Star", playing.mediaItem.mediaMetadata.title)
+            assertFalse("another video", playing.canUpdateMediaItem(MediaItem.fromUri("http://127.0.0.1:5000/yt/xyz.sabr.mpd")))
+        }
+    }
+
     @Test fun `a live stream is left to HLS or DASH`() = assertFalse(NuTubeSabr.supports(info(live = true, formats = arrayOf(video, sound))))
 
     @Test fun `any other address is played as before`() {
