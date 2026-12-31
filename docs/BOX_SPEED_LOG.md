@@ -206,8 +206,9 @@ Seconds: the middle one, with the lowest and highest in brackets. nuTube videos 
 
 - Over 5 s or never: 2 of the unchanged code's starts (one never came, one had its decoder at 5.30 s), 1 of this branch's (decoder at
   1.06 s, but no picture before 5.43 s, see "Still open").
-- Another channel after 1 s: 2 of the 8 unchanged starts gave no time, so its numbers are of 6. Pictures kept coming in both, but the
-  log has no decoder reset after the key, which the script counts from: whether they were slow isn't known.
+- Another channel after 1 s: 2 of the 8 unchanged starts gave no time, so its numbers are of 6. Neither was a slow channel: the script
+  pressed OK right after Down, before the highlight had moved, and the test server saw only the channel already starting asked for. The
+  script now waits 0.6 s between the two.
 - These are for the build of 811a33c95c. The guide fix came after it; on the final build one start each gave 0.92, 1.65 and 2.36 s
   (measured the old way, so to a blank or a picture).
 - **The lookup of over 13 s, explained.** Each lookup waited for YouTube's player script, and a version the app hasn't seen takes the
