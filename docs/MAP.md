@@ -858,7 +858,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTuning.kt`: mobileHomeRowPadding(), homeRowGap(), mobileHeroLogoHeight(), mobileHomeRowsFraction(), mobileTap(), mobileScrollX(), mobileRowScroll(), mobileSeek(), mobileTitleLineHeight(), MobileWrapRow(), +11
 - `MobileTurnText.kt`: TurnSafeTextBoxes()
 - `MobileTvChannel.kt`: ShownChannel, TvChannelPage(), channelVideos()
-- `MobileTvCompanion.kt`: AboutTv, about(), TvCompanion(), TvName(), TvChip(), TvPageParts(), TvTransport(), rememberTvPosition(), TvSeekBar(), TvTitle()
+- `MobileTvCompanion.kt`: AboutTv, about(), TvTab, TvCompanion(), TvName(), TvChip(), TvPageParts(), TvTransport(), rememberTvPosition(), TvSeekBar(), +3
 - `MobileTvFilm.kt`: TvFilmPage()
 - `MobileTvGame.kt`: TvGamePage(), rememberTvGameDetails()
 - `MobileTvMusic.kt`: TvMusicPage(), TvAddSongsPage()
@@ -1136,7 +1136,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/party
 
 - `PartyChatOnTv.kt`: PartyChatOnTv()
-- `PartyChatParts.kt`: PartyWriter, partyColorOf(), partyNameColor(), partyName(), label
+- `PartyChatParts.kt`: PartyWriter, partyColorOf(), partyNameColor(), partyName(), label, PartyOnScreenChoices()
 - `PartyDrawerContent.kt`: PartyDrawerContent()
 - `PartyJoin.kt`: PartyJoinState, rememberPartyJoinState(), PartyJoinKeypad()
 - `PartyScanCode.kt`: rememberPartyChatAddress(), ScanToChat(), PartyMessagesRow(), PartyMessagesMenu()

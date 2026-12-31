@@ -15,7 +15,7 @@
     <string name="party_chat_not_sent">Nije poslato</string>
     <string name="party_chat_again">Nije poslato. Dodirnite za novi pokušaj.</string>
     <string name="party_chat_brb">Vraćam se</string>
-    <string name="party_chat_brb_message">Odmah se vraćam, možemo li da napravimo pauzu?</string>
+    <string name="party_chat_brb_message">Odmah se vraćam, možemo li da pauziramo?</string>
     <string name="party_chat_more">Opcije zajedničkog gledanja</string>
     <string name="party_chat_invite_help">Kod i link</string>
     <string name="party_chat_on_tv">Poruke na ovom TV-u</string>
@@ -30,10 +30,7 @@
     <string name="party_chat_bottom_right">Dole desno</string>
     <string name="party_chat_bottom_left">Dole levo</string>
     <string name="party_chat_text_size">Veličina teksta</string>
-    <string name="party_chat_background">Pozadina</string>
-    <string name="party_chat_quiet">Tihi režim</string>
-    <string name="party_chat_quiet_help">Bez iskačućih poruka; poruke čekaju ovde</string>
-    <string name="party_chat_quiet_help_tv">Bez iskačućih poruka; poruke čekaju na telefonu</string>
+    <string name="party_chat_opacity">Neprozirnost četa</string>
     <string name="party_chat_no_spoilers">Bez spojlera</string>
     <string name="party_chat_no_spoilers_help">Poruke čekaju dok ne stignete do tog trenutka</string>
     <string name="party_chat_scan">Skenirajte za čet</string>

@@ -104,6 +104,7 @@ class MobileTvCompanionTest {
 
     /** A mock runs none of the class's own set-up, and its default arguments read this. */
     @Before fun setUp() {
+        PhoneTvPages.tab = null
         touch.touch()
         SportsStrings.init(RuntimeEnvironment.getApplication())
         YouTubePlayerViewModel::class.java.getDeclaredField("_state").apply { isAccessible = true }.set(about, details)

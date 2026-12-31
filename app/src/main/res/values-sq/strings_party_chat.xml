@@ -15,7 +15,7 @@
     <string name="party_chat_not_sent">Nuk u dërgua</string>
     <string name="party_chat_again">Nuk u dërgua. Prekni për të provuar sërish.</string>
     <string name="party_chat_brb">Kthehem</string>
-    <string name="party_chat_brb_message">Kthehem menjëherë, bëjmë një pauzë?</string>
+    <string name="party_chat_brb_message">Kthehem menjëherë, a mund ta ndalim pak?</string>
     <string name="party_chat_more">Opsionet e shikimit së bashku</string>
     <string name="party_chat_invite_help">Kodi dhe lidhja</string>
     <string name="party_chat_on_tv">Mesazhet në këtë TV</string>
@@ -30,10 +30,7 @@
     <string name="party_chat_bottom_right">Poshtë djathtas</string>
     <string name="party_chat_bottom_left">Poshtë majtas</string>
     <string name="party_chat_text_size">Madhësia e tekstit</string>
-    <string name="party_chat_background">Sfondi</string>
-    <string name="party_chat_quiet">Modaliteti i qetë</string>
-    <string name="party_chat_quiet_help">Pa mesazhe kërcyese; mesazhet presin këtu</string>
-    <string name="party_chat_quiet_help_tv">Pa mesazhe kërcyese; mesazhet presin në telefon</string>
+    <string name="party_chat_opacity">Opaciteti i bisedës</string>
     <string name="party_chat_no_spoilers">Pa spoilerë</string>
     <string name="party_chat_no_spoilers_help">Mesazhet presin derisa të arrini në atë moment</string>
     <string name="party_chat_scan">Skanoni për të biseduar</string>

@@ -15,7 +15,7 @@
     <string name="party_chat_not_sent">Tidak terkirim</string>
     <string name="party_chat_again">Tidak terkirim. Ketuk untuk mencoba lagi.</string>
     <string name="party_chat_brb">Sebentar</string>
-    <string name="party_chat_brb_message">Sebentar ya, boleh istirahat dulu?</string>
+    <string name="party_chat_brb_message">Sebentar ya, bisa dijeda dulu?</string>
     <string name="party_chat_more">Opsi Nonton Bareng</string>
     <string name="party_chat_invite_help">Kode dan tautan</string>
     <string name="party_chat_on_tv">Pesan di TV Ini</string>
@@ -30,10 +30,7 @@
     <string name="party_chat_bottom_right">Kanan Bawah</string>
     <string name="party_chat_bottom_left">Kiri Bawah</string>
     <string name="party_chat_text_size">Ukuran Teks</string>
-    <string name="party_chat_background">Latar Belakang</string>
-    <string name="party_chat_quiet">Mode Senyap</string>
-    <string name="party_chat_quiet_help">Tanpa pop-up; pesan menunggu di sini</string>
-    <string name="party_chat_quiet_help_tv">Tanpa pop-up; pesan menunggu di ponsel</string>
+    <string name="party_chat_opacity">Opasitas Obrolan</string>
     <string name="party_chat_no_spoilers">Tanpa Spoiler</string>
     <string name="party_chat_no_spoilers_help">Pesan menunggu sampai Anda tiba di momen itu</string>
     <string name="party_chat_scan">Pindai untuk Mengobrol</string>

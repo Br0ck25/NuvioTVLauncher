@@ -2,6 +2,17 @@
 
 package com.nuvio.tv.mobile
 
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.runtime.rememberUpdatedState
+import kotlinx.coroutines.delay
+import kotlin.math.roundToInt
+import com.nuvio.tv.ui.util.spokenSlider
+import com.nuvio.tv.ui.screens.party.PartyOnScreenChoices
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -41,7 +52,6 @@ import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.LocalCafe
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Movie
-import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Opacity
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.StopCircle
@@ -332,12 +342,13 @@ private fun PartyOptions(party: OnTvWatchParty, send: (PhoneSays) -> Unit, onDis
     val invite = "$title ${formatPartyCode(party.code)}\n${party.link}"
     Option(Icons.Default.Groups, stringResource(R.string.party_open_seat), stringResource(R.string.party_chat_invite_help)) { close { context.shareLink(invite, title) } }
     Option(Icons.Default.Tv, stringResource(R.string.party_chat_on_tv), value = stringResource(look.shown.label)) { show(look.copy(shown = look.shown.next())) }
-    if (look.onScreen) {
-        Option(Icons.Default.ChatBubble, stringResource(R.string.party_chat_corner), value = stringResource(look.corner.label)) { show(look.copy(corner = look.corner.next())) }
-        Option(Icons.Default.FormatSize, stringResource(R.string.party_chat_text_size), value = stringResource(look.size.label)) { show(look.copy(size = look.size.next())) }
-        Option(Icons.Default.Opacity, stringResource(R.string.party_chat_background), value = stringResource(R.string.party_chat_percent, look.background)) { show(look.nextBackground()) }
+    PartyOnScreenChoices(look.onScreen) {
+        Column {
+            Option(Icons.Default.ChatBubble, stringResource(R.string.party_chat_corner), value = stringResource(look.corner.label)) { show(look.copy(corner = look.corner.next())) }
+            Option(Icons.Default.FormatSize, stringResource(R.string.party_chat_text_size), value = stringResource(look.size.label)) { show(look.copy(size = look.size.next())) }
+            ChatOpacity(look.background) { show(look.copy(background = it)) }
+        }
     }
-    Option(Icons.Default.Notifications, stringResource(R.string.party_chat_quiet), stringResource(R.string.party_chat_quiet_help), on = look.quiet) { show(look.copy(quiet = !look.quiet)) }
     Option(Icons.Default.Movie, stringResource(R.string.party_chat_no_spoilers), stringResource(R.string.party_chat_no_spoilers_help), on = look.noSpoilers) { show(look.copy(noSpoilers = !look.noSpoilers)) }
     if (party.host) Option(Icons.Default.Pause, stringResource(R.string.party_host_only_title), on = party.hostOnly) { change(if (party.hostOnly) WatchPartyChange.EVERYONE else WatchPartyChange.ONLY_HOST) }
     Option(Icons.Default.Close, stringResource(R.string.party_leave)) { close { change(WatchPartyChange.LEAVE) } }
@@ -355,6 +366,44 @@ private fun Option(icon: ImageVector, label: String, help: String = "", value: S
     TvTitle(label, help, Modifier.weight(1f), underLines = 2)
     if (value != null) Text(value, style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary, maxLines = 1)
     if (on != null) NuvioSwitch(on)
+}
+
+/** Slides how solid the dark behind the messages is; the TV follows while the finger moves. */
+@Composable
+private fun ChatOpacity(onTv: Int, show: (Int) -> Unit) {
+    val label = stringResource(R.string.party_chat_opacity)
+    /** Under the finger, and after it lifts until the TV says the same. */
+    var held by remember { mutableStateOf<Int?>(null) }
+    var moving by remember { mutableStateOf(false) }
+    LaunchedEffect(onTv, held, moving) {
+        if (moving || held == null) return@LaunchedEffect
+        if (held != onTv) delay(TV_SETTLES_MS)
+        held = null
+    }
+    val shown = held ?: onTv
+    val go by rememberUpdatedState { percent: Float ->
+        val next = (percent / PartyLook.BACKGROUND_STEP).roundToInt().times(PartyLook.BACKGROUND_STEP).coerceIn(0, 100)
+        if (next != shown) { held = next; show(next) }
+    }
+    val value = stringResource(R.string.party_chat_percent, shown)
+    val touch = Modifier.spokenSlider(shown.toFloat(), 0f..100f, PartyLook.BACKGROUND_STEP.toFloat(), value) { go(it) }.semantics { contentDescription = label }
+        .pointerInput(Unit) { detectTapGestures { go(100f * it.x / size.width) } }
+        .pointerInput(Unit) {
+            detectHorizontalDragGestures(onDragStart = { moving = true }, onDragEnd = { moving = false }, onDragCancel = { moving = false }) { change, _ ->
+                change.consume()
+                go(100f * change.position.x / size.width)
+            }
+        }
+    Row(Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.sm), Arrangement.spacedBy(NuvioTheme.spacing.lg), Alignment.CenterVertically) {
+        Icon(Icons.Default.Opacity, null, Modifier.size(24.dp), tint = NuvioTheme.colors.TextSecondary)
+        Column(Modifier.weight(1f)) {
+            Row(Modifier.fillMaxWidth().clearAndSetSemantics {}, Arrangement.spacedBy(NuvioTheme.spacing.lg)) { // Spoken by the slider
+                Text(label, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextPrimary)
+                Text(value, style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary, maxLines = 1)
+            }
+            TvSlideLine(shown / 100f, touch)
+        }
+    }
 }
 
 @Composable

@@ -38,6 +38,7 @@ import com.nuvio.tv.core.qr.QrCodeGenerator
 import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.components.NuvioMenuRow
 import com.nuvio.tv.ui.screens.settings.SettingsActionRow
+import com.nuvio.tv.ui.screens.settings.SliderSettingsItem
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /** The address of the guests' chat page of the party this TV is in, which starts with the first look at it: empty until it has, null without a home network. */
@@ -72,22 +73,25 @@ internal fun PartyMessagesRow() {
     val store = PartyLookStore.of(LocalContext.current)
     val look by store.look.collectAsStateWithLifecycle()
     var choosing by remember { mutableStateOf(false) }
-    SettingsActionRow(title = stringResource(R.string.party_chat_on_tv), subtitle = null, value = stringResource(if (look.quiet) R.string.party_chat_quiet else look.shown.label), onClick = { choosing = true })
+    SettingsActionRow(title = stringResource(R.string.party_chat_on_tv), subtitle = null, value = stringResource(look.shown.label), onClick = { choosing = true })
     if (choosing) PartyMessagesMenu(look, store::save) { choosing = false }
 }
 
 @Composable
 internal fun PartyMessagesMenu(look: PartyLook, onChange: (PartyLook) -> Unit, onDismiss: () -> Unit) = NuvioMenuDialog(stringResource(R.string.party_chat_on_tv), onDismiss, suppressFirstKeyUp = false) {
-    fun switch(on: Boolean) = if (on) R.string.diag_value_on else R.string.diag_value_off
-    NuvioMenuRow(stringResource(R.string.party_chat_show_as), { onChange(look.copy(shown = look.shown.next())) }, value = stringResource(look.shown.label))
-    if (look.onScreen) {
-        NuvioMenuRow(stringResource(R.string.party_chat_corner), { onChange(look.copy(corner = look.corner.next())) }, value = stringResource(look.corner.label))
-        NuvioMenuRow(stringResource(R.string.party_chat_text_size), { onChange(look.copy(size = look.size.next())) }, value = stringResource(look.size.label))
-        NuvioMenuRow(
-            stringResource(R.string.party_chat_background), { onChange(look.nextBackground()) },
-            value = stringResource(R.string.party_chat_percent, look.background)
-        )
+    // In a column of their own: the gap above the rest goes with them, so nothing jumps.
+    Column {
+        NuvioMenuRow(stringResource(R.string.party_chat_show_as), { onChange(look.copy(shown = look.shown.next())) }, value = stringResource(look.shown.label))
+        PartyOnScreenChoices(look.onScreen) {
+            Column(Modifier.padding(top = NuvioTheme.skin.parts.menuGap), Arrangement.spacedBy(NuvioTheme.skin.parts.menuGap)) {
+                NuvioMenuRow(stringResource(R.string.party_chat_corner), { onChange(look.copy(corner = look.corner.next())) }, value = stringResource(look.corner.label))
+                NuvioMenuRow(stringResource(R.string.party_chat_text_size), { onChange(look.copy(size = look.size.next())) }, value = stringResource(look.size.label))
+                SliderSettingsItem(
+                    stringResource(R.string.party_chat_opacity), look.background, stringResource(R.string.party_chat_percent, look.background), 0, 100, PartyLook.BACKGROUND_STEP,
+                    { onChange(look.copy(background = it)) }, showStepper = false
+                )
+            }
+        }
     }
-    NuvioMenuRow(stringResource(R.string.party_chat_quiet), { onChange(look.copy(quiet = !look.quiet)) }, value = stringResource(switch(look.quiet)), description = stringResource(R.string.party_chat_quiet_help_tv))
-    NuvioMenuRow(stringResource(R.string.party_chat_no_spoilers), { onChange(look.copy(noSpoilers = !look.noSpoilers)) }, value = stringResource(switch(look.noSpoilers)), description = stringResource(R.string.party_chat_no_spoilers_help))
+    NuvioMenuRow(stringResource(R.string.party_chat_no_spoilers), { onChange(look.copy(noSpoilers = !look.noSpoilers)) }, value = stringResource(if (look.noSpoilers) R.string.diag_value_on else R.string.diag_value_off), description = stringResource(R.string.party_chat_no_spoilers_help))
 }

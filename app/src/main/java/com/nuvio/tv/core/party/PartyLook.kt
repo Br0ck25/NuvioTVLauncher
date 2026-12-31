@@ -12,24 +12,30 @@ import kotlinx.serialization.Serializable
 @Serializable enum class PartyCorner { TOP_END, TOP_START, BOTTOM_END, BOTTOM_START }
 @Serializable enum class PartyTextSize { SMALL, MEDIUM, LARGE }
 
-/** How this TV shows the watch party's messages. [background]: how dark it is behind them, in percent. */
+/** How this TV shows the watch party's messages. [background]: how solid the dark behind them is, in percent. */
 @Serializable
 data class PartyLook(
     val shown: PartyShown = PartyShown.POP_UPS, val corner: PartyCorner = PartyCorner.TOP_END, val size: PartyTextSize = PartyTextSize.MEDIUM,
-    val background: Int = 70, val quiet: Boolean = false, val noSpoilers: Boolean = true,
+    val background: Int = 70, val noSpoilers: Boolean = true,
 ) {
     /** Messages and reactions go over the picture. */
-    val onScreen: Boolean get() = !quiet && shown != PartyShown.PHONE
+    val onScreen: Boolean get() = shown != PartyShown.PHONE
 
-    /** With the next darkness behind the messages, and the lightest again after the darkest. */
-    fun nextBackground(): PartyLook = copy(background = BACKGROUNDS.firstOrNull { it > background } ?: BACKGROUNDS.first())
-
-    private companion object { val BACKGROUNDS = listOf(40, 55, 70, 85, 100) }
+    companion object {
+        /** How far one press, or the least a finger moves it, takes [background]. */
+        const val BACKGROUND_STEP = 5
+    }
 }
 
 /** The saved [PartyLook]; [of] gives the one everything shares. No Spoilers follows the user to other devices; the rest is this TV's own. */
 class PartyLookStore internal constructor(context: Context) {
     private val prefs = context.getSharedPreferences("watch_party_messages", Context.MODE_PRIVATE) // sync-check: ok: listed in SharingCatalog
+
+    init {
+        // Quiet Mode did the same as Phone Only, and is gone.
+        if (prefs.getBoolean(QUIET, false)) prefs.edit().putString("shown", PartyShown.PHONE.name).remove(QUIET).apply()
+    }
+
     private val _look = MutableStateFlow(read())
     val look: StateFlow<PartyLook> = _look.asStateFlow()
     /** Settings Sync and a restored backup write the file themselves. Kept here: the preferences hold it weakly. */
@@ -39,7 +45,7 @@ class PartyLookStore internal constructor(context: Context) {
 
     fun save(look: PartyLook) {
         prefs.edit().putString("shown", look.shown.name).putString("corner", look.corner.name).putString("size", look.size.name)
-            .putInt("background", look.background.coerceIn(0, 100)).putBoolean("quiet", look.quiet).putBoolean("no_spoilers", look.noSpoilers).apply()
+            .putInt("background", look.background.coerceIn(0, 100)).putBoolean("no_spoilers", look.noSpoilers).apply()
         _look.value = read()
     }
 
@@ -47,13 +53,14 @@ class PartyLookStore internal constructor(context: Context) {
         val usual = PartyLook()
         return PartyLook(
             named("shown", usual.shown), named("corner", usual.corner), named("size", usual.size),
-            prefs.getInt("background", usual.background).coerceIn(0, 100), prefs.getBoolean("quiet", usual.quiet), prefs.getBoolean("no_spoilers", usual.noSpoilers),
+            prefs.getInt("background", usual.background).coerceIn(0, 100), prefs.getBoolean("no_spoilers", usual.noSpoilers),
         )
     }
 
     private inline fun <reified T : Enum<T>> named(key: String, usual: T): T = prefs.getString(key, null)?.let { saved -> enumValues<T>().firstOrNull { it.name == saved } } ?: usual
 
     companion object {
+        private const val QUIET = "quiet"
         @Volatile private var only: PartyLookStore? = null
         fun of(context: Context): PartyLookStore = only ?: synchronized(this) { only ?: PartyLookStore(context.applicationContext).also { only = it } }
     }

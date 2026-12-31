@@ -15,7 +15,7 @@
     <string name="party_chat_not_sent">未傳送</string>
     <string name="party_chat_again">未傳送。點一下重試。</string>
     <string name="party_chat_brb">暫離</string>
-    <string name="party_chat_brb_message">馬上回來，休息一下好嗎？</string>
+    <string name="party_chat_brb_message">馬上回來，可以暫停一下嗎？</string>
     <string name="party_chat_more">一起看選項</string>
     <string name="party_chat_invite_help">代碼與連結</string>
     <string name="party_chat_on_tv">此電視上的訊息</string>
@@ -30,10 +30,7 @@
     <string name="party_chat_bottom_right">右下</string>
     <string name="party_chat_bottom_left">左下</string>
     <string name="party_chat_text_size">文字大小</string>
-    <string name="party_chat_background">背景</string>
-    <string name="party_chat_quiet">安靜模式</string>
-    <string name="party_chat_quiet_help">不彈出；訊息留在此處</string>
-    <string name="party_chat_quiet_help_tv">不彈出；訊息留在手機上</string>
+    <string name="party_chat_opacity">聊天不透明度</string>
     <string name="party_chat_no_spoilers">防劇透</string>
     <string name="party_chat_no_spoilers_help">看到對應時刻後才顯示訊息</string>
     <string name="party_chat_scan">掃描以聊天</string>

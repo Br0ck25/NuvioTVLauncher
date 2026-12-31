@@ -113,8 +113,8 @@ class LauncherSettingsSyncTest {
         assertEquals(emptySet<String>(), found - LauncherSettingsSync.storeNames - syncedElsewhere - staysHere)
     }
 
-    /** Carried by TvSharedSettingsSync, PlaybackSettingsBackup or UsenetBackup. */
-    private val syncedElsewhere = setOf("watch_party_messages", 
+    /** Carried by TvSharedSettingsSync, PlaybackSettingsBackup, UsenetBackup or the Nuvio account (time limits). */
+    private val syncedElsewhere = setOf("watch_party_messages", "profile_time_limits",
         "app_locale", "livetv_app_icon", "livetv_dns", "multiview", "seek_thumbnails", "usenet_performance", "usenet_sources",
         "nuvio_tv_autosync", "nuvio_audio_sync_settings"
     )

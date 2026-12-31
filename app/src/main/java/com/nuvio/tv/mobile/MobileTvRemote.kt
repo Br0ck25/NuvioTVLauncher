@@ -124,6 +124,9 @@ internal object PhoneTvPages {
     /** The page shows [TvPartyPage] over what plays. */
     var party by mutableStateOf(false)
 
+    /** The tab last tapped in [TvCompanion]: the phone lets go of the TV while its app is away, and comes back to the same one. */
+    var tab: TvTab? = null
+
     /** The page shows the TVs to choose from while one is connected. */
     var picking by mutableStateOf(false)
 
@@ -165,6 +168,7 @@ internal object PhoneTvPages {
         PhoneTvLink.state.value.now.typing?.let { typed = it.number }
         party = false
         picking = false
+        tab = null
         PhoneBoxLink.cancel()
         // Closed before the TV said yes: the phone stops waiting.
         PhoneTvLink.state.value.let { if (it.tv != null && !it.connected && (it.code != null || it.problem != null)) PhoneTvLink.disconnect() }

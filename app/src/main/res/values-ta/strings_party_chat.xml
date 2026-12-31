@@ -15,7 +15,7 @@
     <string name="party_chat_not_sent">அனுப்பப்படவில்லை</string>
     <string name="party_chat_again">அனுப்பப்படவில்லை. மீண்டும் முயல தட்டவும்.</string>
     <string name="party_chat_brb">இதோ வருகிறேன்</string>
-    <string name="party_chat_brb_message">இதோ வருகிறேன், சிறிது இடைவேளை எடுப்போமா?</string>
+    <string name="party_chat_brb_message">இதோ வருகிறேன், சற்று இடைநிறுத்தலாமா?</string>
     <string name="party_chat_more">சேர்ந்து பார் விருப்பங்கள்</string>
     <string name="party_chat_invite_help">குறியீடும் இணைப்பும்</string>
     <string name="party_chat_on_tv">இந்த டிவியில் செய்திகள்</string>
@@ -30,10 +30,7 @@
     <string name="party_chat_bottom_right">கீழ் வலது</string>
     <string name="party_chat_bottom_left">கீழ் இடது</string>
     <string name="party_chat_text_size">உரை அளவு</string>
-    <string name="party_chat_background">பின்னணி</string>
-    <string name="party_chat_quiet">அமைதிப் பயன்முறை</string>
-    <string name="party_chat_quiet_help">பாப்-அப்கள் இல்லை; செய்திகள் இங்கே காத்திருக்கும்</string>
-    <string name="party_chat_quiet_help_tv">பாப்-அப்கள் இல்லை; செய்திகள் ஃபோனில் காத்திருக்கும்</string>
+    <string name="party_chat_opacity">அரட்டையின் ஒளிபுகாமை</string>
     <string name="party_chat_no_spoilers">ஸ்பாய்லர்கள் இல்லை</string>
     <string name="party_chat_no_spoilers_help">நீங்கள் அந்தத் தருணத்தை அடையும் வரை செய்திகள் காத்திருக்கும்</string>
     <string name="party_chat_scan">அரட்டைக்கு ஸ்கேன் செய்யவும்</string>
