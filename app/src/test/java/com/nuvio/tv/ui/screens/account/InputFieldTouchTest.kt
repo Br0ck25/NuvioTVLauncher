@@ -33,6 +33,7 @@ class InputFieldTouchTest {
     private val page = FocusRequester()
 
     @Before fun phone() { MobileMode.phoneDevice = true }
+    @org.junit.After fun television() { MobileMode.phoneDevice = false }
 
     private fun show() = compose.setContent {
         NuvioTheme { Column { InputField(text, { text = it }, "Search Settings", modifier = Modifier.focusRequester(page)) } }

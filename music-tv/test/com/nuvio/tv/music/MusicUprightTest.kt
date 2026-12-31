@@ -177,6 +177,7 @@ open class MusicUprightTest {
     }
 
     @After fun closeMusic() {
+        MobileMode.phoneDevice = false
         shown = false // It leaves the page before Music closes
         settle(3)
         MusicRuntime.current?.close(ApplicationProvider.getApplicationContext())
