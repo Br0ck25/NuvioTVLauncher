@@ -27,7 +27,7 @@
     <string name="tv_link_party_open">Permitir que los invitados añadan canciones</string>
     <string name="tv_link_party_ask">Aprobar canciones primero</string>
     <string name="tv_link_switch">Cambiar de TV</string>
-    <string name="tv_link_not_listed">¿No ves tu TV? Abre Nuvio Launcher en ella.</string>
+    <string name="tv_link_not_listed">Si tu TV no aparece en la lista, abre %1$s en ella.</string>
     <string name="tv_link_asleep">%1$s está en reposo. Pulsa cualquier botón para encenderla.</string>
     <string name="tv_link_box_start">Controlar otras aplicaciones</string>
     <string name="tv_link_box_code">Escribe el código que aparece en la TV.</string>

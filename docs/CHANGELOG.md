@@ -207,6 +207,8 @@ Everything since 1.3.0-beta.3.
 - Poster names too long for their place fade out while they scroll instead of being cut off mid-word.
 - Starting a movie, episode, nuTube video or channel from your phone while it's connected to the TV now opens the phone's remote by itself, on the page about what's playing.
 - Typing on the TV from a connected phone: the phone's keyboard now opens for every text box on the TV, Settings' search included, also on TVs that don't tell apps their own keyboard is up. Typing on the TV works as before.
+- Phone remote: a YouTube video with comments turned off opens on Up Next, without a Comments button.
+- Phones: the line under the list of TVs to play on is clearer about opening the app on your TV when it isn't listed.
 - Phone remote: the TV's name at the top opens the list of TVs to connect to, on every page of the remote. The Switch TV row is gone, and the switch between what's playing and the remote is now a small one beside the name.
 - Phone remote, Music: tap the cover for the album and the artist's name for the artist. A heart likes the song (filled if it's already in Liked Songs), and Add to Playlist is beside it.
 - Phone remote, Music: Add Songs searches for songs right in the remote, and adds them without closing it.

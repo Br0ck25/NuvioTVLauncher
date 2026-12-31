@@ -369,7 +369,7 @@ private fun TvList(tvs: List<NearbyTv>, current: NearbyTv? = null, problem: Stri
     Heading(stringResource(R.string.tv_link_play_on_tv))
     problem?.let { Line(it) }
     tvs.forEach { TvRow(it, selected = it.id == current?.id, onPick) }
-    Line(stringResource(R.string.tv_link_not_listed))
+    Line(stringResource(R.string.tv_link_not_listed, stringResource(R.string.app_name)))
 }
 
 /** The page stays, with the TVs to connect to. */

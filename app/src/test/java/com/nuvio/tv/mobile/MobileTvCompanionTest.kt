@@ -324,6 +324,18 @@ class MobileTvCompanionTest {
         verify(exactly = 1) { about.loadComments(any()) }
     }
 
+    private fun commentsOff(name: String) {
+        details.value = details.value.copy(info = info.copy(commentsKey = null), comments = emptyList())
+        show("comments-off-$name", video)
+        picture("comments-off-$name")
+        compose.onNodeWithText(text(R.string.nutube_comments)).assertDoesNotExist()
+        compose.onNodeWithText("Related 1").assertIsDisplayed()
+        verify(exactly = 0) { about.loadComments(any()) }
+    }
+
+    @Test fun `with comments off a video opens on what comes next`() = commentsOff("phone")
+    @Test @Config(qualifiers = "ta-$SMALL") fun `comments off in Tamil on a small phone`() = commentsOff("tamil")
+
     @Test fun `what the last video had is not shown for the next`() {
         show("switching", video.copy(nuTube = "v2", title = "Another Video"))
         compose.onNodeWithText("Another Video").assertIsDisplayed()

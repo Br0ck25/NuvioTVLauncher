@@ -27,7 +27,7 @@
     <string name="tv_link_party_open">A vendégek hozzáadhatnak dalokat</string>
     <string name="tv_link_party_ask">Dalok előzetes jóváhagyása</string>
     <string name="tv_link_switch">Váltás másik TV-re</string>
-    <string name="tv_link_not_listed">Nem látod a TV-det? Nyisd meg rajta a Nuvio Launchert.</string>
+    <string name="tv_link_not_listed">Ha a TV-d nem szerepel a listán, nyisd meg rajta ezt az alkalmazást: %1$s.</string>
     <string name="tv_link_asleep">%1$s készenlétben van. Bármelyik gombbal felébresztheted.</string>
     <string name="tv_link_box_start">Más alkalmazások vezérlése</string>
     <string name="tv_link_box_code">Írd be a TV-n látható kódot.</string>
