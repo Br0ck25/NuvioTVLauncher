@@ -7,6 +7,7 @@ import com.nuvio.tv.R
 import androidx.lifecycle.viewModelScope
 import com.liskovsoft.mediaserviceinterfaces.data.MediaGroup
 import com.liskovsoft.mediaserviceinterfaces.data.SearchOptions
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.update
@@ -94,9 +95,23 @@ fun YouTubeViewModel.refreshIfStale(maxAgeMs: Long = FEED_MAX_AGE_MS) {
 fun YouTubeViewModel.ensureLoaded() {
     if (feedRequested) return
     feedRequested = true
-    warmUpTv()
     selectTab(_state.value.tab)
+    warmUpTvAfterFeed()
 }
+/**
+ * [warmUpTv] once the feed is on screen and nobody is pressing keys: it starts Android's web engine, which holds the main thread
+ * for 0.4 s on a weak box, just when the first cards would come. A video picked before then starts without it ([startsWithoutTv]).
+ */
+private fun YouTubeViewModel.warmUpTvAfterFeed() {
+    viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+        kotlinx.coroutines.withTimeoutOrNull(FEED_WAIT_MS) { _state.first { !it.loading } }
+        kotlinx.coroutines.delay(AFTER_FEED_MS)
+        com.nuvio.tv.livetv.data.BackgroundWork.awaitRemoteStill()
+        runCatching { service.warmUpCacheIfNeeded() }
+    }
+}
+private const val FEED_WAIT_MS = 10_000L
+private const val AFTER_FEED_MS = 1_000L
 /** The TV client, asked first, needs a token and the player's scripts, seconds of work: done while a video is being picked. */
 internal fun YouTubeViewModel.warmUpTv() {
     viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) { runCatching { service.warmUpCacheIfNeeded() } }
