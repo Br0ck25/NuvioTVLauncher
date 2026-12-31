@@ -7,7 +7,11 @@
  */
 package com.nuvio.tv.music
 
+import com.liskovsoft.mediaserviceinterfaces.data.MediaGroup
+import com.liskovsoft.mediaserviceinterfaces.data.MediaItem
 import com.music.bitchord.data.model.Song
+import io.mockk.every
+import io.mockk.mockk
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -17,6 +21,23 @@ import org.junit.Test
 class MusicAccountLibraryTest {
     private val tracks = listOf(Song("v1", "Title", "Artist", null))
     private val mixes = listOf(MusicAccountPlaylist("PL1", "Liked road trips", null))
+
+    private fun page(key: String?, vararg ids: String): MediaGroup {
+        val items = ids.map { id -> mockk<MediaItem>(relaxed = true) { every { videoId } returns id; every { title } returns id } }
+        return mockk { every { mediaItems } returns items; every { nextPageKey } returns key }
+    }
+
+    @Test fun aListThatOffersEmptyPagesForeverEnds() {
+        var asked = 0
+        val all = pagedItems(page("0", "a", "b"), 300) { asked++; if (asked == 1) page("1", "c") else page("$asked") }
+        assertEquals(listOf("a", "b", "c"), all.map { it.videoId })
+        assertEquals(3, asked)
+    }
+
+    @Test fun oneEmptyPageDoesNotEndTheList() {
+        val pages = listOf(page("1"), page(null, "b")).iterator()
+        assertEquals(listOf("a", "b"), pagedItems(page("0", "a"), 300) { pages.next() }.map { it.videoId })
+    }
 
     @Test fun loadsMusicLikesWithoutHomeOrAnEnglishLabel() {
         val calls = java.util.Collections.synchronizedList(mutableListOf<String>())

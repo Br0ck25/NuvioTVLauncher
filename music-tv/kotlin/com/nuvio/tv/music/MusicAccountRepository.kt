@@ -316,19 +316,7 @@ class MusicAccountRepositoryStore internal constructor(private val library: Musi
         first: MediaGroup?,
         onMorePages: ((List<MediaItem>) -> Unit)? = null
     ): List<MediaItem> {
-        if (first == null) return emptyList()
-        val items = mutableListOf<MediaItem>()
-        var group: MediaGroup? = first
-        val seen = HashSet<String>()
-        while (group != null) {
-            val current = group
-            items += current.mediaItems.orEmpty()
-            val cursor = current.nextPageKey
-            if (cursor.isNullOrBlank() || seen.size >= MAX_PAGES || !seen.add(cursor)) break
-            onMorePages?.invoke(items)
-            group = runCatching { service().contentService.continueGroup(current) }.getOrNull()
-        }
-        return items
+        return pagedItems(first, MAX_PAGES, onMorePages) { runCatching { service().contentService.continueGroup(it) }.getOrNull() }
     }
 
     /** Best-effort sync of the heart to the account's Liked Music. The local like is immediate. */
