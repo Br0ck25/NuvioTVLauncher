@@ -127,6 +127,26 @@ class MusicPagesTest {
     }
 
     @Test
+    fun `your picture's page starts on Liked Songs and opens your lists`() {
+        val opened = mutableListOf<String>()
+        check {
+            MusicYouScreen(
+                null, "Sam", likedCount = 12, recents = (20..27).map(::song), pageArt = remember { MusicPageArt() }, onBack = { opened += "back" },
+                onManage = { opened += "accounts" }, onOpenLiked = { opened += "liked" }, onOpenLocal = { opened += "local" }, onOpenHistory = { opened += "history" }, onPlay = { _, _ -> }
+            ) {
+                MusicPlaylistsRow(
+                    0, {}, emptyList(), {}, (1..8).map { MusicAccountPlaylist("p$it", if (it == 3) long else "Playlist $it", null, it) }, { opened += it.id }, emptyList(), {}, withLiked = false
+                )
+            }
+        }
+        compose.picture("music you tv")
+        listOf("Liked Songs", "History", "Manage", "Playlist 1").forEach {
+            compose.onNodeWithText(it).performSemanticsAction(SemanticsActions.OnClick)
+        }
+        assertEquals(listOf("liked", "history", "accounts", "p1"), opened)
+    }
+
+    @Test
     fun `a row that refreshes keeps the highlight on the same place`() {
         asTelevision()
         var items by mutableStateOf(tracks.items)

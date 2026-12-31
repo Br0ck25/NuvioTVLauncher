@@ -249,6 +249,19 @@ open class MusicUprightTest {
         assertEquals(0, compose.onAllNodesWithText("Justice, Tame Impala, SZA, and a Whole Orchestra").fetchSemanticsNodes().size)
     }
 
+    @Test fun `your picture's page`() {
+        val opened = mutableListOf<String>()
+        show {
+            MusicTextTheme { MusicYouScreen(
+                null, "Sam", 12, (4..14).map(::song), remember { MusicPageArt() }, {}, { opened += "accounts" }, { opened += "liked" }, {}, {}, { _, _ -> }
+            ) { MusicPlaylistsRow(0, {}, emptyList(), {}, listOf(MusicAccountPlaylist("p1", "Playlist 1", null, 3)), {}, emptyList(), {}, withLiked = false) } }
+        }
+        look("you")
+        compose.onNodeWithText("Liked Songs").performClick()
+        compose.onNodeWithText("Manage").performClick()
+        assertEquals(listOf("liked", "accounts"), opened)
+    }
+
     @Test fun `More has the rest`() {
         playing(song(1))
         nowPlaying()

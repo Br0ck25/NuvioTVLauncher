@@ -101,6 +101,12 @@ shared helpers: `docs/HELPERS.md`.
 - `OwnPackDownload.kt`: OwnPackDownload
 - `RecentApps.kt`: RecentApps
 
+## tv/core/appsources
+
+- `AppSources.kt`: AppSourceTitle, AppSources
+- `JustWatchOffers.kt`: JustWatchOffers
+- `StreamingService.kt`: StreamingService, OfferKind, AppOffer, installedServices()
+
 ## tv/core/audio
 
 - `SevenBandEqualizerSettings.kt`: EqualizerOwner, SevenBandPreset, SevenBandEqualizerProfile, SevenBandEqualizerSettings
@@ -206,6 +212,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AccessibilityTreeGate.kt`: setLauncherContent(), LocalAccessibilityTreeHidden
 - `AccessibilityWatchdog.kt`: accessibilityWriteBackoffMs(), AccessibilityWatchdog
 - `AdbServiceWatcher.kt`: AdbServiceWatcher
+- `AppForceStop.kt`: AppForceStop
 - `AppsKeyStore.kt`: AppsKeyStore
 - `ButtonActionExecutor.kt`: ActionExecutionResult, ForegroundButtonActionHandler, ButtonActionPlatformBridge, AndroidButtonActionPlatformBridge, ButtonActionExecutor
 - `ButtonCaptureController.kt`: CapturedButtonInfo, ButtonCaptureState, ButtonCaptureController
@@ -349,7 +356,13 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/core/sync
 
+- `AccountNote.kt`: AccountNote
 - `TrackingSourceSync.kt`: TrackingSourceSync
+
+## tv/core/timelimit
+
+- `TimeLimitStore.kt`: TimeLimitStore
+- `TimeLimits.kt`: LockedHours, TimeRules, ExtraTime, TimeState, TimeLimits, lockedUntil(), nextLock()
 
 ## tv/core/tmdb
 
@@ -855,6 +868,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTvRemote.kt`: PhoneTvPages, rememberTvNearby(), rememberTvBarShown(), MobileTvRow(), rememberTvConnected(), rememberTvParty(), PhoneTvLinkEffect(), HomeTopBarTvButton(), rememberNewTv(), MobileTvFoundCard(), +8
 - `MobileTvTyping.kt`: TvTypingPage(), TvTextBox()
 - `MobileTvWatchParty.kt`: TvWatchPartyPage()
+- `MobileUnderBar.kt`: runsUnderBar(), PageLift, LocalPageLift, EndsAboveBar(), barEndRoom(), StartsClearOfBar(), standsOnBar(), MobileFootedPage(), liftsOverBar()
 - `MobileWelcome.kt`: MobileWelcome(), MobilePromoPage(), WideTouchButton()
 - `PhoneBoxLink.kt`: BoxControl, PhoneBoxLink
 - `PhoneEdge.kt`: PHONE_EDGE, phoneEdge(), unscaled()
@@ -1160,6 +1174,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerNuTubeActions.kt`: NuTubeMoreActions, PlayerNuTubeActions()
 - `PlayerNuTubeQuality.kt`: NuTubeQuality, NuTubeQualityChoice, NuTubeQualityHost()
 - `PlayerPartyLayer.kt`: PlayerPartyLayer()
+- `PlayerPictureBack.kt`: PictureBackWatch, rebuildInPlace(), PICTURE_BACK_MS, PICTURE_LOADING_MS
 - `PlayerProgressControls.kt`: PlayerControlsProgressBarHost(), PlayerControlsTimeTextHost(), ReportControlButton(), LocalControlLabelAbove, ControlButton(), SeekOverlayHost()
 - `PlayerRuntimeControllerAudioDelay.kt`: AUDIO_AMPLIFICATION_MIN_DB, AUDIO_AMPLIFICATION_MAX_DB, CENTER_MIX_LEVEL_MIN_DB, CENTER_MIX_LEVEL_MAX_DB, AUDIO_DELAY_MIN_MS, AUDIO_DELAY_MAX_MS, AUDIO_DELAY_STEP_MS, AUDIO_DELAY_HOLD_STEP_MS, AUDIO_DELAY_HOLD_FAST_STEP_MS, AUDIO_DELAY_HOLD_THRESHOLD_MS, +14
 - `PlayerRuntimeControllerDeadLink.kt`: showDeadLinkCard(), dismissDeadLinkCard(), playNextBestMatchAfterDeadLink()
@@ -1285,12 +1300,17 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/profile
 
+- `AdminPinPage.kt`: AdminPinPage()
 - `PrivatePin.kt`: PrivatePin, rememberPrivatePin(), PrivatePinKeys, PrivatePinPad(), PrivatePinDialog(), PrivatePinRow(), PinInputDialog(), NewPinDialog()
 - `ProfileEditorLayout.kt`: profileEditorPanel(), profileEditorGap(), profileEditorPictureSize(), profileAvatarsRoom(), ProfileEditorSides()
 - `ProfileIdleReturn.kt`: ProfileIdle, ProfileIdleStore, ProfileIdleReturn()
 - `ProfileSelectionEditor.kt`: KeyboardVisibilityState, CreateProfileOverlay(), rememberKeyboardVisibilityState(), EditProfileOverlay(), EditorSectionDivider(), OverlayButton()
 - `ProfileSelectionGrid.kt`: ProfileSelectionBackground(), ProfileSelectionMainContent(), ProfileGrid(), parseProfileColor()
 - `ProfileSelectionPin.kt`: isProfileSelectKey(), ProfileUnlockDialog(), ProfilePinOverlay()
+- `TimeLimitHost.kt`: TimeLimitHost()
+- `TimeLimitMenus.kt`: TimeLimitDialog(), TimeLimitMenus(), ExtraTimeMenu(), timeLimitsValue(), lengthLabel(), clockLabel()
+- `TimeLimitViewModel.kt`: TimeLimitViewModel
+- `TimeUpPage.kt`: TimeUpPage()
 
 ## tv/ui/screens/search
 
@@ -1546,6 +1566,10 @@ shared helpers: `docs/HELPERS.md`.
 - `IconPackManagerTest.kt`: IconPackManagerTest
 - `InstalledAppsRefreshTest.kt`: InstalledAppsRefreshTest
 
+## app/src/test/java/com/nuvio/tv/core/appsources
+
+- `JustWatchOffersTest.kt`: JustWatchOffersTest
+
 ## app/src/test/java/com/nuvio/tv/core/cloud
 
 - `CloudDebridLibraryTest.kt`: CloudDebridLibraryTest
@@ -1688,6 +1712,11 @@ shared helpers: `docs/HELPERS.md`.
 - `AddonsNewToAccountTest.kt`: AddonsNewToAccountTest
 - `LauncherHomeCatalogSyncTest.kt`: LauncherHomeCatalogSyncTest
 - `TrackingSourceSyncTest.kt`: TrackingSourceSyncTest
+
+## app/src/test/java/com/nuvio/tv/core/timelimit
+
+- `TimeLimitStoreTest.kt`: TimeLimitStoreTest
+- `TimeLimitsTest.kt`: TimeLimitsTest
 
 ## app/src/test/java/com/nuvio/tv/core/tmdb
 
@@ -1979,6 +2008,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileGuidePanelTest.kt`: MobileGuidePanelTest
 - `MobileHoldTest.kt`: MobileHoldTest
 - `MobileHomeHeroTest.kt`: MobileHomeHeroTest
+- `MobileHomeTopTest.kt`: MobileHomeTopTest
 - `MobileNoHighlightTest.kt`: MobileNoHighlightTest
 - `MobileNuTubeLiveTest.kt`: MobileNuTubeLiveTest
 - `MobileNuTubeTest.kt`: MobileNuTubeTest
@@ -1996,6 +2026,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTvCompanionTest.kt`: MobileTvCompanionTest
 - `MobileTvRemoteTest.kt`: MobileTvRemoteTest
 - `MobileTvWatchPartyTest.kt`: MobileTvWatchPartyTest
+- `MobileUnderBarTest.kt`: UnderBar(), MobileUnderBarTest
 - `MobileWelcomeTest.kt`: MobileWelcomeTest
 - `OpensRemoteTest.kt`: OpensRemoteTest
 - `PhoneCleanUpsTest.kt`: PhoneCleanUpsTest
@@ -2073,6 +2104,7 @@ shared helpers: `docs/HELPERS.md`.
 - `OnDemandTopBarTest.kt`: OnDemandTopBarOnEveryScreenTest
 - `PageEdgesTest.kt`: PageEdgesTest
 - `RecentSearchesTest.kt`: RecentSearchesTest
+- `TimeUpEveryScreenTest.kt`: TimeUpEveryScreenTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/account
 
@@ -2171,6 +2203,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeStartFormatTest.kt`: NuTubeStartFormatTest
 - `NuTubeStartPositionTest.kt`: NuTubeStartPositionTest
 - `OmxDvPrimingAdapterTest.kt`: OmxDvPrimingAdapterTest
+- `PictureBackWatchTest.kt`: PictureBackWatchTest
 - `PlaybackReportLineTest.kt`: PlaybackReportLineTest
 - `PlayerFilmForPhoneTest.kt`: PlayerFilmForPhoneTest
 - `PlayerNuTubeActionsTest.kt`: PlayerNuTubeActionsTest
@@ -2214,6 +2247,9 @@ shared helpers: `docs/HELPERS.md`.
 
 - `PrivatePinTest.kt`: PrivatePinTest
 - `ProfileEditorPagesTest.kt`: ProfileEditorPagesTest
+- `TimeLimitHostTest.kt`: TimeLimitHostTest
+- `TimeLimitLanguagesTest.kt`: TimeLimitLanguagesTest
+- `TimeLimitPagesTest.kt`: TimeLimitPagesTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/search
 
@@ -2243,6 +2279,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/stream
 
+- `AppSourceCardsTest.kt`: AppSourceCardsTest
 - `LastUsedStreamTest.kt`: LastUsedStreamTest
 - `StreamListFilterMenuTest.kt`: StreamListFilterMenuTest
 
@@ -2874,12 +2911,6 @@ shared helpers: `docs/HELPERS.md`.
 - `NuvioApplication.kt`: NuvioApplication
 - `SidebarLabels.kt`: SidebarLabelSizes, SidebarLabel()
 
-## tv/core/appsources
-
-- `AppSources.kt`: AppSourceTitle, AppSources
-- `JustWatchOffers.kt`: JustWatchOffers
-- `StreamingService.kt`: StreamingService, OfferKind, AppOffer, installedServices()
-
 ## tv/core/auth
 
 - `AccountLocalDataResetService.kt`: AccountLocalDataResetService
@@ -2969,10 +3000,6 @@ shared helpers: `docs/HELPERS.md`.
 - `PlaybackImageCache.kt`: PlaybackImageCache, PlaybackImageCacheBudget
 - `RememberImageRevalidationKey.kt`: rememberImageRevalidationKey()
 - `StaleWhileRevalidateCacheStrategy.kt`: StaleWhileRevalidateCacheStrategy, BoundedArtworkRevalidation, cachedResponseCanRevalidate(), StaleRevalidationResult, classifyRevalidationResponse()
-
-## tv/core/launcher
-
-- `AppForceStop.kt`: AppForceStop
 
 ## tv/core/logging
 
@@ -3147,7 +3174,6 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/core/sync
 
-- `AccountNote.kt`: AccountNote
 - `AddonSyncService.kt`: addonsNewToAccount(), AddonSyncService
 - `CollectionSyncService.kt`: CollectionSyncService
 - `HomeCatalogSettingsSyncService.kt`: SyncCatalogItem, SyncHomeCatalogPayload, mergeHomeCatalogSettingsJson(), HomeCatalogSettingsSyncService
@@ -3179,11 +3205,6 @@ shared helpers: `docs/HELPERS.md`.
 - `LibrarySyncLocalStore.kt`: LibrarySyncLocalStore
 - `LibrarySyncPaging.kt`: LIBRARY_SNAPSHOT_PAGE_SIZE, LIBRARY_DELTA_PAGE_SIZE, LIBRARY_MUTATION_BATCH_SIZE, collectOffsetPages(), consumeCursorPages(), forEachMutationBatch()
 - `LibrarySyncRemoteDataSource.kt`: LibrarySyncRemoteDataSource
-
-## tv/core/timelimit
-
-- `TimeLimitStore.kt`: TimeLimitStore
-- `TimeLimits.kt`: LockedHours, TimeRules, ExtraTime, TimeState, TimeLimits, lockedUntil(), nextLock()
 
 ## tv/core/tmdb
 
@@ -4214,10 +4235,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MediaSettingsPages.kt`: MusicSettingsCategoryContent()
 - `MusicSession.kt`: MusicSession
 
-## tv/mobile
-
-- `MobileUnderBar.kt`: runsUnderBar(), PageLift, LocalPageLift, EndsAboveBar(), barEndRoom(), StartsClearOfBar(), standsOnBar(), MobileFootedPage(), liftsOverBar()
-
 ## tv/settings/sharing
 
 - `AccountSwitches.kt`: AccountSwitches
@@ -4565,7 +4582,6 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerNextEpisodeRules.kt`: PlayerNextEpisodeRules
 - `PlayerOverlayScaffold.kt`: PlayerOverlayScaffold()
 - `PlayerPercentResume.kt`: isPercentOnlyResume()
-- `PlayerPictureBack.kt`: PictureBackWatch, rebuildInPlace(), PICTURE_BACK_MS, PICTURE_LOADING_MS
 - `PlayerPlaybackAnalyticsDiagnostics.kt`: PlaybackMemorySnapshot, PlayerPlaybackAnalyticsDiagnostics, queuePlaybackRawEventLine(), flushPendingPlaybackRawEventLines(), findHttpStatus(), safeBufferedPercentage()
 - `PlayerPlaybackNetworking.kt`: PlayerPlaybackNetworking
 - `PlayerProgressFill.kt`: playerProgressFill()
@@ -4729,14 +4745,9 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/profile
 
-- `AdminPinPage.kt`: AdminPinPage()
 - `ProfileSelectionScreen.kt`: ProfileSelectionSpacing, ProfileBackgroundArtwork, ProfileCardFocusEasing, ProfilePinLength, ProfileSelectionMode, ProfilePinOverlayState, AdminPinPurpose, ProfilePinEntryStage, ProfileSelectionScreen()
 - `ProfileSelectionViewModel.kt`: ProfileUpdateResult, CreateProfileResult, ProfileSelectionViewModel
 - `ProfileSettingsCopyDialogs.kt`: ProfileSettingsSourceDialog(), CopyProfileSettingsDialog()
-- `TimeLimitHost.kt`: TimeLimitHost()
-- `TimeLimitMenus.kt`: TimeLimitDialog(), TimeLimitMenus(), ExtraTimeMenu(), timeLimitsValue(), lengthLabel(), clockLabel()
-- `TimeLimitViewModel.kt`: TimeLimitViewModel
-- `TimeUpPage.kt`: TimeUpPage()
 
 ## tv/ui/screens/search
 

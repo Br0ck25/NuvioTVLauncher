@@ -10,6 +10,7 @@ Everything since 1.3.0-beta.3.
 - Picking a profile on a new device no longer leaves the remote's arrows dead on Home.
 - Phones: "Who's watching?" scrolls, so every profile can be reached.
 - Phones: the arrow on an upright nuTube video points down, and sends the video to the small window.
+- Music: your picture at the top opens a page of your own, as in nuTube, on TVs and phones: Liked Songs, Downloaded, History, what you played last and your playlists. Pick Manage there to switch accounts or sign out.
 - Phones: Home, nuTube and Music have the same line at the top: the name, your picture and the settings.
 - nuTube on phones: the menu bar stays while you watch a video upright. Pick a page there and the video goes on in the small window. Full screen still has no bar.
 - Phones: a video you paused before switching to another app should no longer come back black and stuck. If its picture doesn't return within a few seconds, it starts again where you left it.
