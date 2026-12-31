@@ -238,8 +238,9 @@ fun MusicScreen(
             }
         }
         if (key != lastAccountKey) {
+            val id = account.accounts.firstOrNull { it.selected }?.id
+            if (lastAccountKey == null) viewModel.openForAccount(id) else { MusicAccountRepository.switchedTo(id); viewModel.reloadForAccount() }
             lastAccountKey = key
-            viewModel.reloadForAccount()
         }
     }
 

@@ -11,6 +11,7 @@ Everything since 1.3.0-beta.3.
 - Phones: "Who's watching?" scrolls, so every profile can be reached.
 - Phones: the arrow on an upright nuTube video points down, and sends the video to the small window.
 - Music: your picture at the top opens a page of your own, as in nuTube, on TVs and phones: Liked Songs, Downloaded, History, what you played last and your playlists. Pick Manage there to switch accounts or sign out.
+- Music: Library and your playlists are there at once when you open Music again, instead of being read anew from YouTube Music each time.
 - Phones: Home, nuTube and Music have the same line at the top: the name, your picture and the settings.
 - nuTube on phones: the menu bar stays while you watch a video upright. Pick a page there and the video goes on in the small window. Full screen still has no bar.
 - nuTube: leaving Nuvio Launcher during a video and coming back no longer starts it over, black and silent. It is paused where you left it and plays on from there.

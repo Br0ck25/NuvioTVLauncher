@@ -98,8 +98,25 @@ class MusicAccountRepositoryStore internal constructor(private val library: Musi
     @Serializable
     private data class SavedLibrary(
         val liked: List<SavedSong> = emptyList(),
-        val playlists: List<SavedPlaylist> = emptyList()
+        val playlists: List<SavedPlaylist> = emptyList(),
+        /** Whose it is ([account]). */
+        val account: Int? = null
     )
+
+    /** The account in use, by its id; until it is known, the one the saved library is of. */
+    @Volatile
+    private var account: Int? = null
+
+    /** Music knows its account now: [id]. True when the saved library is that account's, so it can stay. Not on the main thread. */
+    fun opensWith(id: Int?): Boolean {
+        savedLibrary()
+        val same = id != null && id == account
+        account = id
+        return same
+    }
+
+    /** Another account was picked: what is saved from now on is [id]'s. */
+    fun switchedTo(id: Int?) { account = id }
 
     private val SAVED_FILE = "music_account_library.json"
     private val FRESH_MS = 10 * 60_000L
@@ -119,6 +136,7 @@ class MusicAccountRepositoryStore internal constructor(private val library: Musi
     fun savedLibrary(): Library? = runCatching {
         val file = savedFile()?.takeIf { it.exists() } ?: return null
         val saved = savedJson.decodeFromString(SavedLibrary.serializer(), file.readText())
+        if (account == null) account = saved.account
         Library(
             liked = saved.liked.map {
                 Song(
@@ -143,7 +161,8 @@ class MusicAccountRepositoryStore internal constructor(private val library: Musi
                 liked = data.liked.map {
                     SavedSong(it.videoId, it.title, it.artist, it.thumbnailUrl, it.durationText, it.artistId, it.isVideo)
                 },
-                playlists = data.playlists.map { SavedPlaylist(it.id, it.title, it.thumbnailUrl) }
+                playlists = data.playlists.map { SavedPlaylist(it.id, it.title, it.thumbnailUrl) },
+                account = account
             )
             val temp = File(file.parentFile, file.name + ".tmp")
             temp.writeText(savedJson.encodeToString(saved))
@@ -198,13 +217,15 @@ class MusicAccountRepositoryStore internal constructor(private val library: Musi
         .filter { it.items.isNotEmpty() }
 
     /** The playlist listing checks the selected account's auth before the raw LM request. */
-    fun library(onFirstLikes: (List<Song>) -> Unit = {}): Result<Library> = runCatching {
+    fun library(onPlaylists: (List<MusicAccountPlaylist>) -> Unit = {}, onFirstLikes: (List<Song>) -> Unit = {}): Result<Library> = runCatching {
         check(isSignedIn()) { "Not signed in to Music" }
         var likedCard: MediaItem? = null
         val result = readAccountLibrary(
             playlists = {
                 val all = loadPlaylists()
                 likedCard = all.firstOrNull { it.id == LIKED_MUSIC_ID }?.let { playlistItems[it.id] }
+                // Long before the last page of likes is in.
+                runCatching { onPlaylists(all.filterNot { it.id == LIKED_MUSIC_ID }) }
                 all
             },
             playlist = { id -> service().contentService.getPlaylist(id)?.songs(onFirstLikes) },
