@@ -1,45 +1,37 @@
-# Speed on small boxes: measure, fix and protect
+# Speed on small boxes (trimmed for the TiVo, local only)
 
-A job for an AI coding agent with a **TiVo Stream 4K** on adb: make the app as quick and easy to use on it as possible, without losing a feature.
-The prompt to start it is at the end. Delete this file when the job is finished and the owner agrees.
+Make the app feel quicker on James's **TiVo Stream 4K** without losing a feature. The longer first version of this plan is in git at `cb936a80e4`.
 
-## 1. Goal and limits
+## 1. Rules
 
-Every press answers at once, pages open quickly, nothing stutters, and the app stays that way after days of running.
+- **Nothing goes to GitHub.** No push of any branch, no pull request, no workflow run. All work is commits on the local branch `box-speed`. `git fetch` is fine.
+- **Keep every feature, setting, default and the quality of playback.** A lighter version is only for Performance Mode, and the user's own switch still wins (`PerformanceMode.kept`).
+- **Measure before and after**, same box, build type and data. Keep a change only if the gain is larger than the noise and nothing else got worse; undo the rest and write down that it didn't help.
+- One cause per commit, with the numbers in the message. No clean-ups, renames, upgrades or redesigns.
+- Never give a number you didn't measure. Never loosen a test or raise a baseline.
+- **Tests:** only those of the packages you changed, plus the quick script checks. The full suite runs once, at the very end.
+- **Owner decisions, so don't do them:** a new setting, a changed default, a new effect that Performance Mode turns off, smaller playback buffers, anything a person would see on a fast box. Write them in the log with numbers and a recommendation, and go on.
+- Keep passwords, playlist addresses, account details and what was watched out of commits, notes and chat. Traces and pictures stay in `build/box-speed/`.
 
-**Done means all of these:**
+## 2. The box, the app and the tools
 
-1. Every row of the targets table (section 4) has a number from the TiVo before and after. It is met, or `REPORT.md` says why not and what it would take.
-2. Every change kept has before and after numbers from the same device, build type and data, and a commit of its own.
-3. Every line of `FEATURES.md` passes after the changes as it did before.
-4. The full unit suite and all script checks pass, with no test loosened and no baseline raised.
-5. The new measuring runs are in the repo and can be repeated by anyone with a box.
-6. The report says plainly what was not measured or not tested.
+**The TiVo is yours for this job:** `192.168.68.15:5555`. Android 12 (API 31), 32-bit only (`armeabi-v7a`), 1.9 GB of RAM, 384 MB allowed per app (so `isLowRamTier` and `smallBox` are both true), 943 MB of storage free. Touch no other device.
 
-**Not part of the job:** new features, redesigns, tidying Settings (`docs/SETTINGS_AUDIT_PLAN.md`), rewrites of code that isn't slow, library upgrades unless one is the proven fix.
+- Test app: **Nuvio Launcher Test**, `com.nuvio.tv.launcher.test`. Leave `com.nuvio.tv.launcher` and `com.nuvio.tv.shared2` installed and untouched: they hold sign-ins.
+- In the app use only the **Test** profile. On "Who's watching?" look at a picture before every key, and never hold OK. In nuTube play only videos from **History**.
+- If storage is short for an install: `settings put global sys_storage_threshold_max_bytes 52428800`, install with `-r`, then `settings delete global sys_storage_threshold_max_bytes`. Never clear or uninstall an app that is signed in.
+- Write down any system setting you change and put it back.
+- `python C:/Users/James/StudioProjects/second-tools/tv.py tivo ...` takes pictures and presses keys: `start`, `shot NAME` (picture in `second-tools/small/NAME.jpg`), `key 19 20 21 22 23 4`, `sleep N`, joined with `';'`. `ui` comes back empty on this box, so use pictures.
+- adb: `C:/Users/James/AppData/Local/Android/Sdk/platform-tools/adb.exe`; in Git Bash set `MSYS_NO_PATHCONV=1`.
 
-**Keeping every feature** means:
+**Start with the GitHub test build** (`second-tools/test-build.apk`, signed with this PC's debug key by `resign.sh`): it is the released kind of build, so measuring can begin at once.
 
-- Nothing is removed, hidden, or made to need more presses.
-- An effect may be lighter or off while Performance Mode is on, as today. If it has a switch, turning that switch on must still make it work (`PerformanceMode.kept`).
-- Settings, their defaults and what they sync stay as they are. Picture and sound quality of playback is never lowered to save work.
-- Something may load later, but never arrive missing, stale without saying so, or only after a second try.
-
-**Already decided, so don't ask:** fixes that meet the rules above; small commits on the work branch; adding measuring code that costs nothing when it isn't used.
-
-**Owner decisions, so don't do them:** a new setting, a changed default, a new effect that Performance Mode turns off, smaller playback buffers, anything a person
-would see on a box that isn't slow. Write them in `DECISIONS.md` with numbers, options and a recommendation, then go on with other work.
-
-## 2. Facts about this project
-
-Checked on `1.3.0-brock` at `cc1aefa9`. If the code disagrees, trust the code and correct this section. `tv/` is `app/src/main/java/com/nuvio/tv/`.
-
-**Read first:** `CLAUDE.md`, `docs/INDEX.md`, `docs/PERFORMANCE.md`, `baselineprofile/README.md`, sections 3 to 6 of `docs/LAUNCHER_RULES.md`, and the `CLAUDE.md` of a package before changing it.
-
-### The box
-
-Published specs, to be confirmed in phase 0: Amlogic S905Y2 (four Cortex-A53 cores at 1.8 GHz), Mali-G31 MP2, 2 GB of RAM, 8 GB of storage, probably 32-bit Android.
-Sources disagree on the Android version (9 to 12), and several steps below depend on it.
+**Your own builds** must install over it. Not tried yet, so check the ID, version code and signature before the first install:
+```
+export ALLOW_MISSING_RELEASE_KEYS=true NUVIO_RELEASE_STORE_FILE=C:/Users/James/.android/debug.keystore NUVIO_RELEASE_KEY_ALIAS=androiddebugkey NUVIO_RELEASE_KEY_PASSWORD=android NUVIO_RELEASE_STORE_PASSWORD=android
+./gradlew :app:assembleFullRelease -q --no-daemon --max-workers=4 -PlivetvTestBuild=true "-Dorg.gradle.jvmargs=-Xmx7680m -XX:MaxMetaspaceSize=1536m -Dfile.encoding=UTF-8"
+```
+This PC lacks some of GitHub's keys (the sync server, the sports service), so a local build does a little less in the background. Build the **unchanged** code once before the first fix and measure it: that, not the GitHub build, is the "before" for every fix.
 
 ### What is there already: don't build it again
 
@@ -79,11 +71,10 @@ Sources disagree on the Android version (9 to 12), and several steps below depen
 
 ## 3. Leads
 
-Read from the code, never measured. Prove each on the box before changing anything.
+Read from the code, never measured. Expect some to be wrong. S-01 (two meanings of "small box") is closed for the TiVo: both answers already say small. It may still matter on boxes that allow 512 MB.
 
 | # | Lead | Where | How to check |
 |---|---|---|---|
-| S-01 | "Small box" has two meanings. `PerformanceMode.smallBox` is real RAM; `MemoryBudget.isLowRamTier` is only whether Android allows the app under 512 MB. A 2 GB box that allows 512 MB is small for one and big for the other, so about 30 places take the big-box path: no guide window in memory, 16 picture downloads at once instead of 6, no pacing of guide updates, no limit on add-ons asked at once | `MemoryBudget.kt`; every use of `isLowRamTier` | `getprop dalvik.vm.heapsize`; logcat tag `MemoryBudget`. Under 512 MB: close this lead for the TiVo |
 | S-02 | Start-up work on the main thread before the first frame | `NuvioApplication.onCreate`; `startActivityServices` in `MainActivity.kt` | `startup-timing.txt`, a trace, `StrictMode` lines |
 | S-03 | The Home key from another app: a process that was closed starts cold | `tv/core/launcher/LauncherHost.kt`, `LauncherAccessibilityService.kt` | time it with the app alive and with it closed by Android |
 | S-04 | The guide redraws or reads too much per key press, most of all when an arrow is held | `tv/livetv/ui/LiveTvGuideScreen.kt`, `tv/livetv/mui/MuiGuide.kt`, `MuiLiveTv.kt` | a trace of a held arrow; count recompositions |
@@ -94,45 +85,47 @@ Read from the code, never measured. Prove each on the box before changing anythi
 | S-09 | Updates (guide, Sports, sync) land while someone is browsing | `BackgroundWork.kt`, `BackgroundJobs.kt`, `LiveTvRepositoryRefresh.kt` | frames on Home during a guide update, compared with none |
 | S-10 | Timers and loops that run with nothing to do | `delay(` loops outside `BackgroundWork.awaitIdle()` | `top -H` with Home still for five minutes |
 
-**About S-01.** `MemoryBudgetTierTest` says on purpose that 2 GB of RAM with 512 MB allowed keeps the big playback budget (435 MB). So split the two questions: pages, guide, pictures and
-background work ask one shared "is this box small" answer (either test says so), while playback buffers stay with `MemoryBudget`. If the numbers show that budget is too big for
-2 GB, that is an owner decision. Go through the uses one by one: a few are about playback or the player's choice of source, and those stay.
+## 4. The work: one area at a time
 
-## 4. Targets
+Measure an area, find the cause, fix it, measure again, then go to the next. Don't measure everything first.
 
-Starting goals, to be corrected once after the baseline and then left alone. "Press" means the key reaches Android.
-
-| # | What | Goal on the TiVo |
+| Order | Area | Goal on the TiVo |
 |---|---|---|
-| T-01 | Press to highlight moved, on Home, the guide and Settings | under 100 ms, 95 of 100 presses |
-| T-02 | Slow frames while scrolling: Home, guide, Sports, title page, nuTube, Music | under 5% |
-| T-03 | Longest freeze while browsing | under 300 ms |
-| T-04 | Home key to a Home that takes presses, app still alive | under 0.5 s |
-| T-05 | Cold start to a Home that takes presses | under 5 s |
-| T-06 | Guide opened, with rows filled | under 1 s |
-| T-07 | Channel change to picture, on a fixed test channel | under 2.5 s |
-| T-08 | Title page opened, with its buttons ready | under 1 s |
-| T-09 | OK on a source to picture, on a fixed file | under 4 s |
-| T-10 | Processor use with Home still for five minutes | under 3% of all cores |
-| T-11 | Memory after 24 hours, against 30 minutes after start | under 15% more |
-| T-12 | Crashes, freezes reported by Android, closed while in front, in 24 hours | 0 |
-| T-13 | Dropped frames in ten minutes of 4K HDR and of 1080p60 live TV | under 0.1% |
+| 1 | **Remote:** press to highlight moved, on Home, the guide and Settings; held arrows | under 100 ms, 95 of 100 presses |
+| 2 | **Guide:** opened with rows filled; scrolling it | under 1 s; under 5% slow frames |
+| 3 | **Starting:** cold start, and the Home key, to a Home that takes presses | under 5 s; under 0.5 s |
+| 4 | **Scrolling Home**, and the longest freeze while browsing | under 5% slow frames; under 300 ms |
 
-T-07 and T-09 depend on the provider and network. Use the same local or stable stream each time, and report app time apart from network time where the log allows it.
+For each area:
 
-## 5. Working files
+1. Measure five times: the middle value and the spread. Say which build and compile state. Two runs of the same build must agree within 10%, or fix the measuring first. For the guide and Home, once more while a guide update runs.
+2. Take a trace of the worst case and name the cause with a file and line. "The page is heavy" is not a cause.
+3. Make the smallest change that removes it. In this order: don't do the work; do it once; do it later; do it off the main thread; do it cheaper; and only then show less while Performance Mode is on.
+4. Add a unit test when the fix is logic. Build once for several small fixes if each can still be measured by itself.
+5. Measure again, and check on the box that the page still does everything it did, highlight and Back included.
+6. Commit, update the log, and tell James in two or three plain lines.
 
-Keep them current, so a new session can carry on:
+Useful commands:
+```
+adb -s S shell dumpsys gfxinfo PKG reset          # then do the steps, then:
+adb -s S shell dumpsys gfxinfo PKG
+adb -s S shell am start -W -n PKG/com.nuvio.tv.MainActivity
+adb -s S shell dumpsys meminfo PKG
+adb -s S shell top -b -n 1 -H -m 20
+adb -s S shell dumpsys package dexopt             # compile state
+adb -s S logcat -s NuvioLiveTune StartupTiming MemoryBudget StrictMode
+adb -s S shell cat /sdcard/Android/data/PKG/files/startup-timing.txt
+```
+Never use a benchmark run that reinstalls the app on real data (see Traps); `dumpsys gfxinfo`, traces and the app's own logs are enough to start with.
 
-- `docs/box-speed/PROGRESS.md`: phase, last thing finished, next step, facts about the box, commands that work, anything blocked.
-- `docs/box-speed/RESULTS.md`: the targets table with one column per measured build: commit, build type, compile state, date, middle value and spread.
-- `docs/box-speed/FINDINGS.md`: one entry per cause, in the form below.
-- `docs/box-speed/FEATURES.md`: the feature list, with a result before and after.
-- `docs/box-speed/DECISIONS.md`: questions for the owner.
-- `build/box-speed/`: traces, logs and pictures. Never commit them: they can show account details, playlist addresses and what was watched.
+**After area 4, stop and report.** Title pages, nuTube, Music, memory over days, storage and playback are a second round, if James wants it.
+
+## 5. One log
+
+`docs/BOX_SPEED_LOG.md`, kept current so a new session can carry on: where you are and the next step; the goals with before and after; one entry per cause; questions for James.
 
 ```
-### S-01 Short title
+### S-0x Short title
 - Status: open | fixed (commit) | tried, no gain (undone) | owner decision | not a problem (why)
 - Target it affects:
 - Steps to see it:
@@ -144,178 +137,6 @@ Keep them current, so a new session can carry on:
 - Test:
 ```
 
-## 6. The phases
+## 6. The end
 
-In order. Commit and update `PROGRESS.md` at the end of each, then go straight on.
-
-### Phase 0: Set up
-
-1. Make the branch `box-speed` from the newest version branch (`1.3.0-brock` when this was written); if it exists, carry on from it. `git submodule update --init --recursive`.
-2. Run the script checks and the full unit suite, and record what fails already.
-3. Find the TiVo in `adb devices` and use `adb -s <serial>` in **every** command. Check `ro.product.model` before the first install. Touch no other device without the owner's yes.
-4. Record the facts about the box in `PROGRESS.md`:
-   ```
-   adb -s S shell getprop ro.product.model
-   adb -s S shell getprop ro.build.version.sdk
-   adb -s S shell getprop ro.product.cpu.abilist
-   adb -s S shell getprop dalvik.vm.heapsize
-   adb -s S shell getprop dalvik.vm.heapgrowthlimit
-   adb -s S shell cat /proc/meminfo
-   adb -s S shell df -h /data
-   adb -s S shell wm size
-   adb -s S shell dumpsys display
-   ```
-5. Build a release-type test app, which installs next to the real one. Use the owner's usual keystore and app keys; if they are missing, ask, and never write them down or commit them.
-   ```
-   ./gradlew :app:assembleFullRelease -q -PlivetvTestBuild=true
-   ```
-   Its ID is `com.nuvio.tv.launcher.test`. For quick debug builds that only look for a cause: `./gradlew :app:assembleFullDebug -q -PdevAbi=<abi>`, with `armeabi-v7a` if
-   the list in step 4 has no `arm64-v8a`, and `-PlivetvDebugAppId=com.nuvio.tv.launcher.speed` so it never replaces the real app.
-6. Ask the owner to set the test app up on the TiVo, on the Nuvio profile **Test**, never a family profile: a large playlist with its guide, their usual add-ons, a full Home, Sports,
-   nuTube and Music. Record the sizes (channels, guide entries, rows), not names or addresses. Never ask for a password in chat.
-7. Fix a test set: one title, one episode, one file for playback, two channels, one nuTube video, one playlist of songs.
-
-**Finished when** the test app runs on the TiVo with real data and the facts are written down.
-
-### Phase 1: Be able to measure
-
-1. Add the missing journeys to `baselineprofile/`: **guide** (open, 20 rows down, held arrow, sideways, groups), **channel change** (10 in a row), **nuTube** (Home rows, a video, Back),
-   **Music** (Library, a playlist, the player), and **Home key** (another app in front, then Home). Follow `sportsJourney()`: say what wasn't reached instead of failing silently.
-2. Add a run on real data: `CompilationMode.Ignore()`, no reinstall, no cleared data. Add it to `scripts/perf_baseline.sh` as its own command.
-3. Make the start-up benchmark also report when Home is ready, not only its first frame, from the app's own "fully drawn" report.
-4. Write `scripts/box_speed.sh <serial> <package>` for what the benchmark can't do: `gfxinfo` per page, memory, processor use when still, folder sizes, and the times from
-   `startup-timing.txt` and `NuvioLiveTune`. Useful commands:
-   ```
-   adb -s S shell dumpsys gfxinfo PKG reset          # then do the steps, then:
-   adb -s S shell dumpsys gfxinfo PKG
-   adb -s S shell am start -W -n PKG/com.nuvio.tv.MainActivity
-   adb -s S shell dumpsys meminfo PKG
-   adb -s S shell top -b -n 1 -H -m 20
-   adb -s S shell dumpsys package dexopt             # compile state
-   adb -s S logcat -s NuvioLiveTune StartupTiming MemoryBudget StrictMode
-   adb -s S shell cat /sdcard/Android/data/PKG/files/startup-timing.txt
-   ```
-5. If a number can't be read from outside (T-01, T-06, T-08), add a named trace section in the app at that point. Keep it to a few.
-
-**Finished when** two runs of the same build agree within 10%. If they don't, fix the measuring first: nothing smaller than the noise can be proved.
-
-### Phase 2: Baseline
-
-1. Measure every target, five runs each, in two states: just installed, and fully compiled (`scripts/adb-speed-compile.sh PKG`). People live with both.
-2. Repeat T-01 to T-06 while a guide update runs.
-3. Do the 24-hour run: used for an hour, then left, with other apps opened now and then.
-4. Take a system trace of each of the five worst cases, with Perfetto (or Android Studio's profiler).
-5. Write `FEATURES.md` from `guide/*.md`, `docs/release_test_cases.csv` and `docs/UI_RELEASE_CHECK.md`: one line per feature a person can use on a TV. Go through it once on the TiVo. What is
-   broken already is written down, not blamed on later work.
-6. Correct the targets once, with a reason for each change.
-
-**Finished when** `RESULTS.md` has a full first column and every worst case has a trace.
-
-### Phase 3: Find causes and put them in order
-
-1. For each missed target, name the cause from its trace: main-thread work, recomposition, layout, drawing on the GPU, garbage collection, waiting for a lock, disk or network. "The page is heavy"
-   is not a cause.
-2. Go through the leads in section 3: proved, or closed with the number that closes it.
-3. Order by: how often people meet it, times how much time it costs, against how risky the fix is. The remote and Home come before rare pages.
-
-**Finished when** each open finding has a cause with a file and line.
-
-### Phase 4: Fix, one cause at a time
-
-For each finding, highest first:
-
-1. Write what you expect to gain, and on which target.
-2. Make the smallest change that removes the cause. Prefer, in this order: don't do the work; do it once and remember it; do it later; do it off the main thread; do it cheaper; and only then
-   show less while Performance Mode is on.
-3. Write a unit test when the fix is logic (which box counts as small, what waits for what, how often something runs).
-4. Build, measure the target it affects, and the two nearest to it.
-5. **Keep it only if the gain is larger than the noise and nothing else got worse.** Otherwise undo it completely and write down that it didn't help.
-6. Check its features in `FEATURES.md`, highlighted item and Back included. Commit with the numbers in the message.
-
-The likely order, unless the baseline says otherwise:
-
-| Step | Work | Leads | Targets |
-|---|---|---|---|
-| A | One answer to "is this box small" | S-01 | T-02, T-11, T-12 |
-| B | The remote: held arrows and highlights on Home, then the guide | S-04 | T-01, T-02, T-03 |
-| C | Start and Home key | S-02, S-03 | T-04, T-05 |
-| D | Guide opening, channel changes, updates while browsing | S-04, S-09 | T-06, T-07 |
-| E | Title pages, artwork backgrounds, nuTube, Music | S-05, S-06 | T-02, T-08 |
-| F | Memory, storage, idle work | S-07, S-08, S-10 | T-10, T-11, T-12 |
-| G | Playback: start, seek, 4K HDR, passthrough sound, frame-rate matching | the baseline | T-09, T-13 |
-| H | Compile lists: add the new journeys, then generate on an emulator | all | T-02, T-05 just after install |
-
-After each step, run the unit tests of the packages you touched, and measure all targets again.
-
-### Phase 5: Ease of use
-
-Speed that is felt, not only measured. On the TiVo with its own remote, or `adb shell input keyevent` where nobody can hold it:
-
-1. Do these ten tasks, counting presses and waits: open the last show, find a film by name, play it, change the source, turn on subtitles, open the guide, change to a channel far down the
-   list, record a programme, play a nuTube video, go Home from each.
-2. Fix what breaks the rules already in `docs/THEME.md`, and these: something visible changes on every press at once; a page shows its frame straight away and fills in; content that arrives
-   late never moves the highlight; Back returns to the same item; the highlight is never lost, also after standby and after the Home key.
-3. Setting up on a fresh TiVo: the Home button, taking over from TiVo's launcher, and coming back after a restart.
-4. A layout change or fewer steps through a different design goes in `DECISIONS.md`.
-
-### Phase 6: Protect
-
-1. Go through all of `FEATURES.md` again. Anything worse than before is fixed or its cause undone.
-2. Measure on a faster box or a TV emulator too: nothing may be slower or look different there. If there is none, say so in the report.
-3. Repeat the 24-hour run on the final build, then ask the owner to use it for a week.
-4. Update `docs/PERFORMANCE.md` (what changed, how to measure, the TiVo's numbers), the "Never measured" line in `docs/LAUNCHER_RULES.md`, `docs/INDEX.md` and `docs/CHANGELOG.md`.
-   Run `scripts/gen_map.py`.
-5. Run the script checks, the full unit suite and a clean build. Then start "UI checks" once by hand on the final commit.
-6. Write `docs/box-speed/REPORT.md`: before and after for every target, what changed, what was tried and undone, owner decisions, what is blocked, what wasn't tested.
-
-## 7. Working rules
-
-- Never give a number you didn't measure, or call something faster without before and after. Say which build and compile state it came from.
-- One cause per commit. No drive-by clean-up, renames or upgrades.
-- Never skip, delete or loosen a test, raise a baseline, or remove a feature to reach a target. If a test describes behaviour you mean to change, say so in the commit and the report.
-- On the TiVo: install and remove only the test, speed and benchmark apps. Never clear or uninstall the owner's real app, reset the box, or change system settings without writing down the old
-  value and putting it back. If the test app must become the Home app for a step, put the old one back after.
-- Don't open a pull request, merge, tag, release or run the release workflows. Push only `box-speed`, never force-push, and group commits into few pushes.
-- Don't change version numbers, signing, accounts, sync data or the server.
-- If there are uncommitted changes that aren't yours at the start, ask first.
-- If something is blocked (box offline, a sign-in needed), write it down and do the next thing that isn't.
-
-## 8. The prompt
-
-Start the agent in the repository folder, on the computer that reaches the TiVo with `adb`, and paste this:
-
-```
-Carry out docs/BOX_SPEED_PLAN.md from start to finish. Read it, then CLAUDE.md and the files it tells you to read, before doing anything else.
-
-You have this project and a TiVo Stream 4K on adb. Your job is to make the app as quick and easy to use on that box as you can while keeping every feature. Work from measurements on the box: find what is slow, prove the cause, fix it, and show with before and after numbers that it helped.
-
-If docs/box-speed/PROGRESS.md exists, continue from where it stops. Otherwise start at phase 0.
-
-- Work through the phases in order without stopping for approval between them. Measure before you change app code.
-- The leads in section 3 come from reading the code and were never measured. Prove or close each one. Expect some to be wrong.
-- Keep a change only if it helps by more than the noise and nothing else gets worse. Undo the rest and write down that it didn't help. That is a useful result.
-- Keep every feature, setting and default, and the quality of playback. A lighter version is only for Performance Mode, and the user's own switch must still win.
-- Matters in section 1's owner list go in DECISIONS.md with numbers and a recommendation. Then carry on with other work.
-- Use only the TiVo and emulators. Use the test app ID, never replace, clear or uninstall my real app, and put back any system setting you change.
-- Take care with the benchmark: on this box it can uninstall the app it tests. Section 2 says how to avoid that.
-- You may create the box-speed branch, commit to it and push it. Don't push any other branch, open a pull request, merge, tag or release.
-- Keep passwords, playlist addresses and account details out of commits, logs you save in docs, and chat.
-- Keep PROGRESS.md, RESULTS.md and FINDINGS.md up to date, so another session can take over at any point.
-- Don't call anything faster, fixed or passing unless you saw it. Don't loosen tests or raise baselines to get green.
-
-Ask me only for things you can't do yourself, such as signing in on the box, and ask for them together.
-
-Stop when section 1's "Done means" list is met, or when everything left is blocked or needs me. Then give me a short summary: the targets before and after, the changes that mattered most, what you tried that didn't help, what needs my decision, and what you couldn't test.
-```
-
-If it stops early or a new session is needed:
-
-```
-Continue docs/BOX_SPEED_PLAN.md from docs/box-speed/PROGRESS.md. The same rules apply. Check git status, the last few commits and that the TiVo answers on adb first, then do the next unfinished step.
-```
-
-Without the TiVo at hand, this part can be done on its own:
-
-```
-Carry out only phase 1 of docs/BOX_SPEED_PLAN.md, steps 1 to 5, on the box-speed branch. Read the plan and CLAUDE.md first. There is no TiVo connected: write the journeys and scripts, build them, try them on a TV emulator if there is one, and change no app behaviour. Write in docs/box-speed/PROGRESS.md what still has to be tried on the box. Then tell me what you tested and what you didn't.
-```
+Run the quick checks and the full unit suite once, install the final build, go through Home, the guide, a title page, Sports, nuTube, Music and Settings on the TiVo, then give James a short summary: before and after, what mattered most, what didn't help, what needs their decision, what wasn't tested. Leave everything on the local branch.
