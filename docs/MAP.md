@@ -2196,6 +2196,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AmlogicVc1FallbackTest.kt`: AmlogicVc1FallbackTest
 - `BluetoothAudioTrackBufferSizingTest.kt`: BluetoothAudioTrackBufferSizingTest
+- `ChapterMarksTest.kt`: ChapterMarksTest
 - `ConnectionStatsTest.kt`: ConnectionStatsTest
 - `DolbyAtmosDisplayAndMatchingTest.kt`: DolbyAtmosDisplayAndMatchingTest
 - `NextEpisodeOfferTest.kt`: NextEpisodeOfferTest
