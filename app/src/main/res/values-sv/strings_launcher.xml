@@ -422,7 +422,7 @@
     <string name="performance_mode_automatic_off">Automatiskt (av)</string>
     <string name="performance_mode_on">På</string>
     <string name="performance_mode_off">Av</string>
-    <string name="appearance_launcher_theme">Launchertema</string>
+    <string name="appearance_launcher_theme">Huvudtema</string>
     <string name="appearance_settings_theme">Inställningstema</string>
     <string name="appearance_settings_theme_subtitle">Utseendet på inställningsskärmarna och deras menyer</string>
     <string name="theme_classic">Classic</string>

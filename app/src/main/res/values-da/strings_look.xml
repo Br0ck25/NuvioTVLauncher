@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="look_black_background">Sort baggrund</string>
+    <string name="look_black_background">AMOLED-sort</string>
     <string name="look_fine_tune">"Finjuster"</string>
     <string name="look_one_theme">Brug ét tema overalt</string>
-    <string name="look_same_as_theme">Samme som tema</string>
+    <string name="look_same_as_theme">Samme som hovedtemaet</string>
     <string name="look_posters">Plakater og kort</string>
     <string name="look_title_pages">Titelsider</string>
     <string name="look_live">Live-tv og sport</string>
     <string name="look_player">Afspiller og undertekster</string>
     <string name="look_text">Tekst og størrelse</string>
     <string name="look_modern">Moderne</string>
-    <string name="look_hide_until_opened">Skjul indtil åbnet</string>
-    <string name="look_hide_until_opened_sub">Sidepanelet er skjult, indtil du går til det</string>
+    <string name="look_hide_until_opened">Skjul sidepanel</string>
+    <string name="look_hide_until_opened_sub">Tryk på Venstre for at åbne det</string>
     <string name="look_divider_lines">Skillelinjer</string>
     <string name="look_divider_lines_sub">Tynde linjer mellem grupperne af sider</string>
     <string name="look_reset">Nulstil %1$s</string>
@@ -20,4 +20,9 @@
     <string name="look_phone_tablet">Telefon og tablet</string>
     <string name="look_same_as_tv">Samme som tv</string>
     <string name="look_same_as_tv_sub">Slå fra for at give telefoner og tablets deres eget tema</string>
+    <string name="look_black_about">Helt sort til AMOLED- og OLED-skærme</string>
+    <string name="look_theme">Tema</string>
+    <string name="sharing_f_profile_theme_settings_sidebar_skin">Sidebjælke: Tema</string>
+    <string name="sharing_f_profile_theme_settings_menu_bar_skin">Menulinje: Tema</string>
+    <string name="sharing_f_profile_theme_settings_quick_settings_skin">Hurtige indstillinger: Tema</string>
 </resources>

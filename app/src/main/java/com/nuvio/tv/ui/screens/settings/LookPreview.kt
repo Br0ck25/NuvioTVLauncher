@@ -41,11 +41,14 @@ import com.nuvio.tv.core.apps.rememberAppTileShape
 import com.nuvio.tv.data.local.PlayerSettings
 import com.nuvio.tv.domain.model.BackgroundMode
 import com.nuvio.tv.domain.model.HomeLayout
+import com.nuvio.tv.domain.model.SidebarGlass
+import com.nuvio.tv.domain.model.SkinPiece
 import com.nuvio.tv.launcher.rememberMenuLogoShown
 import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.mobile.MobileAppBar
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.mobile.rememberIsPhoneDevice
+import com.nuvio.tv.mobile.rememberMenuBlurs
 import com.nuvio.tv.ui.components.LauncherLogo
 import com.nuvio.tv.ui.components.NuvioSectionHeading
 import com.nuvio.tv.ui.components.nuvioRowLook
@@ -64,7 +67,7 @@ internal fun LookPreview(piece: LookPiece, layout: LayoutSettingsUiState, theme:
     if (piece == LookPiece.PHONE) return PhonePreview(theme, modifier)
     val phone = rememberIsMobileView()
     val name = theme.launcherSkin.shownName()
-    SkinPreview(if (piece == LookPiece.SETTINGS) theme.settingsSkin else theme.launcherSkin) {
+    SkinPreview(if (piece == LookPiece.SETTINGS) theme.skinOf(SkinPiece.SETTINGS) else theme.launcherSkin) {
         when (piece) {
             LookPiece.TITLE_PAGES -> TitlePage(layout, modifier)
             LookPiece.SETTINGS -> SettingsPage(modifier)
@@ -81,7 +84,7 @@ internal fun LookPreview(piece: LookPiece, layout: LayoutSettingsUiState, theme:
                 Scenery(ThemeColors.Violet, ThemeColors.Rose, ThemeColors.Amber, Modifier.fillMaxSize(), sunAt = 0.6f)
                 Hero(name, Modifier.align(Alignment.BottomStart).padding(NuvioTheme.spacing.xxl).width(400.dp), buttons = false)
             }
-            else -> ThemeHome(name, modifier, homeLook(piece, layout, live, phone))
+            else -> ThemeHome(name, modifier, homeLook(piece, layout, live, phone).copy(ownSkins = theme.ownSkins))
         }
     }
 }
@@ -94,7 +97,9 @@ private fun homeLook(piece: LookPiece, layout: LayoutSettingsUiState, live: Live
     val modern = layout.selectedLayout == HomeLayout.MODERN
     val base = HomeLook(phone = phone, modernMenu = layout.modernSidebarEnabled || touch, marked = piece)
     return when (piece) {
-        LookPiece.SIDEBAR -> base.copy(menuShown = touch || !layout.sidebarCollapsedByDefault, menuLines = live.sideMenuLine, menuLogo = logo && !touch)
+        LookPiece.SIDEBAR -> base.copy(
+            wideHero = true, menuGlass = layout.shownSidebarGlass.takeIf { base.modernMenu && rememberMenuBlurs() } ?: SidebarGlass.NONE,
+            menuShown = touch || !layout.sidebarCollapsedByDefault, menuLines = live.sideMenuLine, menuLogo = logo && !touch)
         LookPiece.MENU_BAR -> base.copy(bar = MobileAppBar.style(LocalContext.current))
         LookPiece.APPS -> base.copy(row = { AppTiles() })
         LookPiece.TEXT -> base.copy(cardScale = size)

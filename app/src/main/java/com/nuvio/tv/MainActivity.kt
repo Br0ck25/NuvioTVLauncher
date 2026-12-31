@@ -633,7 +633,7 @@ open class MainActivity : ComponentActivity() {
                         fastHorizontalNavigationEnabled = fastHorizontalNav,
                         composeHighlighterEnabled = composeHighlighter,
                         settingsUiStyle = settingsUiStyle,
-                        launcherSkin = skins.first, settingsSkin = skins.second,
+                        skins = skins,
                     )
                 }
                 val landscapePrefsFlow = combine(
@@ -661,7 +661,7 @@ open class MainActivity : ComponentActivity() {
                         fastHorizontalNavigationEnabled = extraPrefs.fastHorizontalNavigationEnabled,
                         composeHighlighterEnabled = extraPrefs.composeHighlighterEnabled,
                         settingsUiStyle = extraPrefs.settingsUiStyle,
-                        launcherSkin = extraPrefs.launcherSkin, settingsSkin = extraPrefs.settingsSkin,
+                        skins = extraPrefs.skins,
                         cardDepthStyle = cardDepthStyle,
                         landscapePosterMode = landscapePosterMode,
                         alwaysBackdropWithLogo = alwaysBackdropWithLogo
@@ -685,7 +685,7 @@ open class MainActivity : ComponentActivity() {
                 appFont = mainUiPrefs.font,
                 amoledMode = mainUiPrefs.amoledMode,
                 amoledSurfacesMode = mainUiPrefs.amoledSurfacesMode,
-                settingsUiStyle = mainUiPrefs.settingsUiStyle, launcherSkin = mainUiPrefs.launcherSkin, settingsSkin = mainUiPrefs.settingsSkin
+                settingsUiStyle = mainUiPrefs.settingsUiStyle, launcherSkin = mainUiPrefs.skins.launcher, ownSkins = mainUiPrefs.skins.own
             ) {
                 val defaultBringIntoViewSpec = LocalBringIntoViewSpec.current
                 val bringIntoViewSpec = if (mainUiPrefs.smoothBringIntoViewEnabled) {
@@ -925,7 +925,7 @@ open class MainActivity : ComponentActivity() {
                     val (modernSidebarEnabled, sidebarCollapsed) = // A phone or tablet held sideways always has the pill
                         com.nuvio.tv.mobile.menuLook(mainUiPrefs.modernSidebarEnabled, mainUiPrefs.sidebarCollapsed)
                     val modernSidebarBlurEnabled =
-                        mainUiPrefs.modernSidebarBlurPref && NuvioTheme.skin.panel == null && com.nuvio.tv.mobile.rememberMenuBlurs() // Glass, phones: no live blur
+                        mainUiPrefs.modernSidebarBlurPref && NuvioTheme.sidebarSkin.panel == null && com.nuvio.tv.mobile.rememberMenuBlurs() // Glass, phones: no live blur
                     val hideBuiltInHeadersForFloatingPill = modernSidebarEnabled && !sidebarCollapsed
 
                     // "Open the App On": that page is the first screen, in place of

@@ -12,10 +12,14 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.assertContentDescriptionContains
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.isFocused
+import androidx.compose.ui.test.isRoot
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.unit.dp
+import com.nuvio.tv.domain.model.AppSkin
+import com.nuvio.tv.domain.model.SkinPiece
 import com.nuvio.tv.ui.components.picture
 import com.nuvio.tv.ui.testing.EveryScreen
 import com.nuvio.tv.ui.testing.asTelevision
@@ -48,7 +52,7 @@ class ThemesAndLookPageTest : EveryScreen("themes and look") {
 /** One piece of Themes & Look on every screen, and all of them on a TV and a phone. */
 @Config(application = SettingsTestApp::class)
 class LookPiecePageTest : EveryScreen("look piece home") {
-    private val harness = SettingsScreenHarness(phoneSameAsTv = false)
+    private var harness = SettingsScreenHarness(phoneSameAsTv = false)
     private var piece by mutableStateOf(LookPiece.HOME)
 
     @Composable override fun Page() = harness.Provide { key(piece) { LookPieceScreen(piece.name, "") {} } }
@@ -84,6 +88,20 @@ class LookPiecePageTest : EveryScreen("look piece home") {
         each("phone", upright = true) { compose.assertTapsFit() }
     }
 
+    private fun ownThemes() {
+        harness = SettingsScreenHarness(
+            phoneSameAsTv = false, modernSidebar = true, ownSkins = mapOf(SkinPiece.SIDEBAR to AppSkin.MATERIAL, SkinPiece.QUICK_SETTINGS to AppSkin.GLASS, SkinPiece.MENU_BAR to AppSkin.MATERIAL)
+        )
+    }
+
+    @Test fun `each with a theme of its own on a TV`() { ownThemes(); onTv("own") }
+
+    @Test @Config(qualifiers = Screens.PHONE) fun `and on a phone`() {
+        ownThemes()
+        MobileMode.touchscreen = true
+        each("own phone", upright = true) { compose.assertTapsFit() }
+    }
+
     @Test @Config(qualifiers = Screens.TV) fun `the remote goes through the phones' theme`() {
         asTelevision()
         piece = LookPiece.PHONE
@@ -97,6 +115,27 @@ class LookPiecePageTest : EveryScreen("look piece home") {
         compose.picture("phone color lit")
         press(Key.DirectionDown)
         compose.picture("phone black lit")
-        compose.onNode(isFocused()).assertTextContains("Black Background")
+        compose.onNode(isFocused()).assertTextContains("AMOLED Black")
+    }
+
+    /** From the sidebar's theme row into its list, to the last choice. */
+    @Test @Config(qualifiers = Screens.TV) fun `the remote picks a theme for the sidebar`() {
+        asTelevision()
+        harness = SettingsScreenHarness(modernSidebar = true)
+        piece = LookPiece.SIDEBAR
+        compose.setContent { NuvioTheme { Page() } }
+        settle()
+        fun press(key: Key) { compose.onAllNodes(isRoot()).onLast().performKeyInput { pressKey(key) }; settle() }
+        press(Key.DirectionDown)
+        compose.picture("sidebar theme lit")
+        compose.onNode(isFocused()).assertTextContains("Same as Main Theme")
+        press(Key.DirectionCenter)
+        compose.picture("sidebar theme list")
+        listOf("Classic", "Glass", "Light Glass", "Material").forEach { name ->
+            press(Key.DirectionDown)
+            compose.onAllNodes(isFocused()).onLast().assertTextContains(name)
+        }
+        compose.picture("sidebar theme list end")
+        compose.assertNothingCutOff { settle() }
     }
 }

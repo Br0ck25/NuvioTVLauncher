@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -56,7 +55,6 @@ import com.nuvio.tv.R
 import com.nuvio.tv.mobile.touchSizeAt
 import com.nuvio.tv.ui.components.NuvioButtonLook
 import com.nuvio.tv.ui.components.NuvioSectionHeading
-import com.nuvio.tv.ui.components.NuvioSwitch
 import com.nuvio.tv.ui.components.SkinPanelKind
 import com.nuvio.tv.ui.components.nuvioRowLook
 import com.nuvio.tv.ui.components.nuvioTileLook
@@ -65,6 +63,12 @@ import com.nuvio.tv.ui.components.skinNavFill
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.domain.model.HomeLayout
+import com.nuvio.tv.domain.model.SidebarGlass
+import com.nuvio.tv.domain.model.SkinPiece
+import com.nuvio.tv.domain.model.ThemeChoice
+import com.nuvio.tv.sidebarGlassColor
+import com.nuvio.tv.ui.theme.DarkGlass
+import com.nuvio.tv.ui.theme.SkinPreview
 import com.nuvio.tv.mobile.BarStyle
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
@@ -87,6 +91,10 @@ internal data class HomeLook(
     val menuShown: Boolean = true,
     val menuLines: Boolean = false,
     val menuLogo: Boolean = false,
+    /** The glass Classic's floating menu is drawn as. */
+    val menuGlass: SidebarGlass = SidebarGlass.NONE,
+    /** The pieces drawn in a theme of their own. */
+    val ownSkins: Map<SkinPiece, ThemeChoice> = emptyMap(),
     /** Null: the theme's own corner. */
     val corner: Dp? = null,
     val upright: Boolean = false,
@@ -101,12 +109,12 @@ internal data class HomeLook(
     val marked: LookPiece? = null
 )
 
-/** A small screen, drawn at a TV's own sizes ([phone]: a phone's) and made smaller together. */
+/** A small screen, drawn at a TV's own sizes ([phone]: a phone's) and made smaller together, less so with [closer]. */
 @Composable
-internal fun MiniScreen(modifier: Modifier = Modifier, phone: Boolean = false, content: @Composable BoxScope.() -> Unit) {
+internal fun MiniScreen(modifier: Modifier = Modifier, phone: Boolean = false, closer: Float = 1f, content: @Composable BoxScope.() -> Unit) {
     val frame = RoundedCornerShape(NuvioTheme.radii.xl)
-    val width = if (phone) PHONE_WIDTH else TV_WIDTH
-    val height = if (phone) PHONE_HEIGHT else TV_HEIGHT
+    val width = (if (phone) PHONE_WIDTH else TV_WIDTH) / closer
+    val height = (if (phone) PHONE_HEIGHT else TV_HEIGHT) / closer
     BoxWithConstraints(modifier.clearAndSetSemantics { }.aspectRatio(width / height).clip(frame).background(NuvioTheme.colors.Page).border(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border, frame)) {
         val small = Density(LocalDensity.current.density * (maxWidth.value / width), fontScale = 1f)
         CompositionLocalProvider(LocalDensity provides small, touchSizeAt(small)) { Box(Modifier.fillMaxSize(), content = content) }
@@ -120,7 +128,7 @@ internal fun Modifier.marked(on: Boolean, shape: Shape): Modifier =
 
 /** A small Home in the theme around it, called [name]: drawn only, with the shared parts. */
 @Composable
-internal fun ThemeHome(name: String, modifier: Modifier = Modifier, look: HomeLook = HomeLook()) = MiniScreen(modifier, look.phone) {
+internal fun ThemeHome(name: String, modifier: Modifier = Modifier, look: HomeLook) = MiniScreen(modifier, look.phone) {
     val menuEnd = when {
         look.phone -> NuvioTheme.spacing.lg
         !look.menuShown -> NuvioTheme.spacing.xxl
@@ -143,13 +151,14 @@ internal fun ThemeHome(name: String, modifier: Modifier = Modifier, look: HomeLo
             Cards(Modifier, look, count = 2)
             if (!hero) Cards(Modifier, look, count = 2, again = true)
         }
-        BottomBar(look, Modifier.align(Alignment.BottomCenter))
+        InOwnTheme(look, SkinPiece.MENU_BAR) { BottomBar(look, Modifier.align(Alignment.BottomCenter)) }
         return@MiniScreen
     }
-    if (look.menuShown) SideMenu(look, Modifier.align(Alignment.CenterStart))
+    if (look.menuShown) InOwnTheme(look, SkinPiece.SIDEBAR) { SideMenu(look, Modifier.align(Alignment.CenterStart)) }
     if (hero) Hero(name, Modifier.padding(start = menuEnd, top = 72.dp).width(400.dp))
-    if (look.marked == LookPiece.QUICK_SETTINGS) QuickPanel(Modifier.align(Alignment.TopEnd).padding(NuvioTheme.spacing.lg).marked(true, RoundedCornerShape(NuvioTheme.skin.parts.dialogCorner)).width(330.dp))
-    else if (look.marked == null) Menu(Modifier.align(Alignment.TopEnd).padding(NuvioTheme.spacing.xxl).width(280.dp))
+    if (look.marked == LookPiece.QUICK_SETTINGS) InOwnTheme(look, SkinPiece.QUICK_SETTINGS) {
+        QuickPanel(Modifier.align(Alignment.TopEnd).padding(NuvioTheme.spacing.lg).marked(true, RoundedCornerShape(NuvioTheme.skin.parts.dialogCorner)).width(330.dp))
+    }
     Column(
         Modifier.align(if (hero) Alignment.BottomStart else Alignment.TopStart).padding(start = menuEnd, end = NuvioTheme.spacing.xxl, top = NuvioTheme.spacing.xl, bottom = NuvioTheme.spacing.xl),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xl)
@@ -159,9 +168,15 @@ internal fun ThemeHome(name: String, modifier: Modifier = Modifier, look: HomeLo
     }
 }
 
+@Composable
+internal fun InOwnTheme(look: HomeLook, piece: SkinPiece, content: @Composable () -> Unit) {
+    val own = look.ownSkins[piece]
+    if (own == null) content() else SkinPreview(own, content)
+}
+
 /** The bar at the bottom of a phone, in its style. */
 @Composable
-private fun BottomBar(look: HomeLook, modifier: Modifier) {
+internal fun BottomBar(look: HomeLook, modifier: Modifier) {
     val floats = look.bar.floats
     val named = look.bar != BarStyle.CLASSIC && look.bar != BarStyle.COMPACT
     val shape = if (floats) CircleShape else RectangleShape
@@ -199,6 +214,8 @@ private fun SideMenu(look: HomeLook, modifier: Modifier) {
     val shape = if (floats) CircleShape else RectangleShape
     val body = when {
         !floats -> Modifier.fillMaxHeight().background(NuvioTheme.colors.BackgroundElevated)
+        NuvioTheme.skin.panel == null && look.menuGlass != SidebarGlass.NONE ->
+            Modifier.clip(CircleShape).background(sidebarGlassColor(look.menuGlass == SidebarGlass.LIGHT, DarkGlass.Tint.copy(alpha = DarkGlass.OVER_BLUR)))
         NuvioTheme.skin.sideMenuPill || look.marked == LookPiece.SIDEBAR -> Modifier.skinPanel(CircleShape, kind = SkinPanelKind.RESTING)
         else -> Modifier
     }
@@ -226,29 +243,6 @@ internal fun Hero(name: String, modifier: Modifier, details: Boolean = true, but
         NuvioButtonLook(stringResource(R.string.hero_play), false, icon = Icons.Filled.PlayArrow, primary = true)
         if (details) NuvioButtonLook(stringResource(R.string.tmdb_details_title), false)
     }
-}
-
-/** An open menu: a highlighted button, a highlighted row and one at rest. */
-@Composable
-private fun Menu(modifier: Modifier) = Column(
-    modifier.skinPanel(RoundedCornerShape(NuvioTheme.skin.parts.dialogCorner), kind = SkinPanelKind.OVER_VIDEO).padding(NuvioTheme.skin.parts.panelRoom),
-    verticalArrangement = Arrangement.spacedBy(NuvioTheme.skin.parts.menuGap)
-) {
-    NuvioButtonLook(stringResource(R.string.nav_settings), true, Modifier.fillMaxWidth())
-    MenuRow(true) { NuvioSwitch(true) }
-    MenuRow(false) { NuvioSwitch(false) }
-}
-
-@Composable
-private fun MenuRow(lit: Boolean, end: @Composable RowScope.() -> Unit) = Row(
-    Modifier.fillMaxWidth().nuvioRowLook(lit, rest = NuvioTheme.colors.BackgroundCard).padding(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.md),
-    verticalAlignment = Alignment.CenterVertically
-) {
-    Text(
-        stringResource(if (lit) R.string.playback_section_subtitles else R.string.playback_section_up_next), Modifier.weight(1f),
-        style = MaterialTheme.typography.bodyLarge, color = NuvioTheme.colors.TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis
-    )
-    end()
 }
 
 /** Quick Settings, open: the time and its tiles. */
@@ -344,17 +338,17 @@ internal fun Modifier.fadeDown() = graphicsLayer { compositingStrategy = Composi
     }
 }
 
-private const val TV_WIDTH = 960f
-private const val TV_HEIGHT = 540f
-private const val PHONE_WIDTH = 360f
+internal const val TV_WIDTH = 960f
+internal const val TV_HEIGHT = 540f
+internal const val PHONE_WIDTH = 360f
 private const val PHONE_HEIGHT = 640f
 private val CONTENT_START = 104.dp
 
 /** Each hill's height at the start, its swell, and its height at the end, down the picture. */
 private val HILLS = listOf(Triple(0.62f, 0.16f, 0.58f), Triple(0.76f, 0.12f, 0.70f), Triple(0.84f, 0.08f, 0.90f))
 
-private val MENU_ICONS = listOf(com.nuvio.tv.ui.components.MenuHomeIcon, Icons.Filled.Search, Icons.Filled.LiveTv, Icons.Filled.VideoLibrary, Icons.Filled.Settings)
-private val MENU_NAMES = listOf(R.string.nav_home, R.string.nav_search, R.string.home_rows_type_live, R.string.nav_library, R.string.nav_settings)
+internal val MENU_ICONS = listOf(com.nuvio.tv.ui.components.MenuHomeIcon, Icons.Filled.Search, Icons.Filled.LiveTv, Icons.Filled.VideoLibrary, Icons.Filled.Settings)
+internal val MENU_NAMES = listOf(R.string.nav_home, R.string.nav_search, R.string.home_rows_type_live, R.string.nav_library, R.string.nav_settings)
 
 internal val SHOWS = listOf(
     R.string.genre_adventure to listOf(ThemeColors.Ocean, ThemeColors.Rose, ThemeColors.Amber),

@@ -11,8 +11,6 @@ internal fun settingsSearchCatalogue(
     phone: Boolean = false,
     /** Off: Settings > Discover shows ratings only. */
     discoverOn: Boolean = true,
-    /** Modern Sidebar Blur is offered on this device. */
-    menuBlurs: Boolean = true,
     string: (Int) -> String,
 ): List<SettingsSearchResult> = buildList {
     categories.forEach { (category, title) ->
@@ -196,22 +194,24 @@ internal fun settingsSearchCatalogue(
         row(R.string.appearance_launcher_theme)
         row(R.string.my_themes_add, R.string.my_themes_about)
         // A result shows its breadcrumb: the words after a row's own are what it was called before.
-        row(string(R.string.look_black_background), string(R.string.appearance_amoled_mode_subtitle) + " AMOLED Mode, Pure Black Surfaces")
+        row(string(R.string.look_black_background), string(R.string.appearance_amoled_mode_subtitle) + " Black Background, AMOLED Mode, Pure Black Surfaces")
         if (com.nuvio.tv.mobile.MobileMode.phoneDevice) row(R.string.look_same_as_tv, R.string.look_same_as_tv_sub)
     }
     if (!com.nuvio.tv.mobile.MobileMode.phoneDevice) look(LookPiece.PHONE) { row(R.string.look_same_as_tv, R.string.look_same_as_tv_sub) }
     look(LookPiece.SIDEBAR) {
         if (!phone) row(string(R.string.layout_modern_sidebar), string(R.string.look_modern) + " " + string(R.string.theme_classic))
-        if (menuBlurs) row(R.string.layout_modern_sidebar_blur, R.string.layout_modern_sidebar_glass_sub)
-        if (!phone) row(string(R.string.look_hide_until_opened), string(R.string.look_hide_until_opened_sub) + " Hide Floating Pill, Collapse Sidebar")
+        row(string(R.string.look_theme), string(R.string.layout_modern_sidebar_blur) + " Sidebar Glass, Dark Glass, Light Glass")
+        if (!phone) row(string(R.string.look_hide_until_opened), string(R.string.look_hide_until_opened_sub) + " Hide Until Opened, Hide Floating Pill, Collapse Sidebar")
         if (!phone) row(R.string.side_menu_logo, R.string.side_menu_logo_desc)
         row(string(R.string.look_divider_lines), string(R.string.look_divider_lines_sub) + " Line Above Live TV, Line Above nuTube")
     }
     look(LookPiece.MENU_BAR) {
         row(string(R.string.phone_bar_style), "Bottom Bar Style, Adaptive, Always Expanded, Always Compact, Classic")
+        row(R.string.look_theme)
         row(R.string.phone_app_bar, R.string.phone_app_bar_sub)
     }
     look(LookPiece.QUICK_SETTINGS) {
+        row(R.string.look_theme)
         row(R.string.launcher_settings_top_bar_order)
         row(R.string.launcher_settings_hidden_tiles, R.string.launcher_settings_hidden_tiles_desc)
     }

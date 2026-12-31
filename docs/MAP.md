@@ -470,7 +470,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/domain/model
 
-- `AppSkin.kt`: ThemeChoice, AppSkin, BlackBackground
+- `AppSkin.kt`: ThemeChoice, AppSkin, SkinPiece, SkinSet, BlackBackground
 - `BackgroundMode.kt`: BackgroundMode
 - `Discover.kt`: DiscoverFeature, DiscoverRating, DiscoverTitle, DiscoverRatingEntry, limitImported(), DISCOVER_IMPORTED_SEEDS, DISCOVER_IMPORTED_TASTE_TITLES, DISCOVER_IMPORTED_WEIGHT, DiscoverSettings, DiscoverProfile, +6
 - `DiscoverMix.kt`: DiscoverMixes, DiscoverMixShow, DiscoverMix, DiscoverMixEpisodes, movieMixEpisodes(), keptTo(), DiscoverMixPick, pickDiscoverMixEpisode(), DiscoverMixNameWords, suggestDiscoverMixName(), +9
@@ -1365,6 +1365,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LookPhone.kt`: PhoneLookRows(), SameAsTvRow(), PhonePreview()
 - `LookPiece.kt`: LookPiece
 - `LookPieceScreen.kt`: LookPieceScreen()
+- `LookPieceTheme.kt`: nameOrSame(), PieceThemeRow(), SidebarThemeRow(), LightGlass, sidebarTheme()
 - `LookPreview.kt`: LookPreview()
 - `LookSummaries.kt`: lookSummaries()
 - `LookViewModel.kt`: LookViewModel
@@ -1388,9 +1389,9 @@ shared helpers: `docs/HELPERS.md`.
 - `SettingsPartsBuilt.kt`: rememberPartsBuilt()
 - `SettingsScrollPastFocus.kt`: scrollPastLastFocus()
 - `SettingsSearchField.kt`: SettingsSearchTabWidth, SettingsSearchField()
-- `SidebarGlassRow.kt`: SidebarGlassRow()
 - `ThemeChoices.kt`: ThemeChoices(), AddThemeRow(), BlackBackgroundDialog(), label
-- `ThemeHome.kt`: HomeLook, MiniScreen(), marked(), ThemeHome(), Hero(), Scenery(), fadeIntoPage(), fadeDown(), SHOWS
+- `ThemeCloseUp.kt`: ThemeCloseUp()
+- `ThemeHome.kt`: HomeLook, MiniScreen(), marked(), ThemeHome(), InOwnTheme(), BottomBar(), Hero(), Scenery(), fadeIntoPage(), fadeDown(), +6
 - `ThemePickerSettings.kt`: shownName(), SettingsOptionCard()
 - `ThemeSamplePage.kt`: ThemeSamplePage()
 - `ThemeUploadPage.kt`: ThemeUploadPage()
@@ -4969,7 +4970,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SpacingTokens.kt`: NuvioScreenSpacing, NuvioRailSpacing, NuvioPanelSpacing, NuvioSpacingTokens, NuvioSpacing
 - `StrokeElevationEffectTokens.kt`: NuvioStrokeTokens, NuvioElevationTokens, NuvioEffectTokens, NuvioStrokes, NuvioElevations, NuvioEffects
 - `SupporterThemeColors.kt`: SupporterThemeColors
-- `Theme.kt`: NuvioExtendedColors, LocalNuvioColors, LocalAppColors, AppColors(), LocalNuvioExtendedColors, LocalNuvioTextStyles, LocalAppTheme, LocalThemePalette, LocalSettingsUiStyle, LocalNuvioFocusRingStyle, +5
+- `Theme.kt`: NuvioExtendedColors, LocalNuvioColors, LocalAppColors, AppColors(), LocalNuvioExtendedColors, LocalNuvioTextStyles, LocalAppTheme, LocalThemePalette, LocalSettingsUiStyle, LocalNuvioFocusRingStyle, +6
 - `ThemeColors.kt`: ThemeColorPalette, ThemeColors
 - `Type.kt`: DMSansFamily, InterFamily, OpenSansFamily, RobotoFlexFamily, withHeadings(), getFontFamily(), NuvioTextStyleTokens, buildNuvioTypography(), NuvioTypography, buildNuvioTextStyles(), +1
 

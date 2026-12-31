@@ -742,7 +742,7 @@ class LayoutSettingsViewModel @Inject constructor(
     }
 
     private fun setModernSidebarGlass(glass: SidebarGlass) {
-        if (_uiState.value.shownSidebarGlass == glass) return
+        if (_uiState.value.run { shownSidebarGlass == glass && modernSidebarGlass == glass }) return
         PerformanceMode.keep(PerformanceMode.Effect.MENU_BLUR, glass != SidebarGlass.NONE)
         viewModelScope.launch {
             layoutPreferenceDataStore.setModernSidebarGlass(glass)

@@ -37,11 +37,9 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.R
-import com.nuvio.tv.core.performance.PerformanceMode
 import com.nuvio.tv.domain.model.AppIconOption
-import com.nuvio.tv.domain.model.AppSkin
 import com.nuvio.tv.domain.model.SettingsUiStyle
-import com.nuvio.tv.domain.model.ThemeChoice
+import com.nuvio.tv.domain.model.SkinPiece
 import com.nuvio.tv.launcher.LauncherMenuLogo
 import com.nuvio.tv.launcher.rememberMenuLogoShown
 import com.nuvio.tv.livetv.model.LiveTvSettings
@@ -49,14 +47,12 @@ import com.nuvio.tv.mobile.AppBarRow
 import com.nuvio.tv.mobile.BarStyleRow
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.mobile.rememberIsPhoneDevice
-import com.nuvio.tv.mobile.rememberMenuBlurs
 import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.components.NuvioMenuRow
 import com.nuvio.tv.ui.screens.addon.QrCodeOverlay
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
-import com.nuvio.tv.ui.theme.LocalPlainPalette
-import com.nuvio.tv.ui.theme.NuvioSkins
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.theme.SkinPreview
 import com.nuvio.tv.ui.theme.getFontFamily
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -105,12 +101,16 @@ private fun LookPieceContent(piece: LookPiece) {
     val rows: @Composable () -> Unit = {
         when (piece) {
             LookPiece.PHONE -> PhoneLookRows(theme, themeModel::onEvent)
-            LookPiece.SIDEBAR -> SidebarRows(layout, theme.launcherSkin, layoutModel::onEvent, live, lookModel::updateLive)
+            LookPiece.SIDEBAR -> SidebarRows(layout, theme, layoutModel::onEvent, themeModel::onEvent, live, lookModel::updateLive)
             LookPiece.MENU_BAR -> {
                 BarStyleRow()
+                PieceThemeRow(SkinPiece.MENU_BAR, theme, themeModel::onEvent)
                 AppBarRow()
             }
-            LookPiece.QUICK_SETTINGS -> LauncherClockWeatherSettings()
+            LookPiece.QUICK_SETTINGS -> {
+                PieceThemeRow(SkinPiece.QUICK_SETTINGS, theme, themeModel::onEvent)
+                LauncherClockWeatherSettings()
+            }
             LookPiece.HOME -> {
                 LayoutHomeLayoutSection(layout, layoutModel::onEvent)
                 LayoutRowNamesSection(layout, layoutModel::onEvent)
@@ -216,8 +216,9 @@ private fun Choices(piece: LookPiece, first: FocusRequester, onReset: (LookPiece
 @Composable
 private fun SidebarRows(
     layout: LayoutSettingsUiState,
-    launcher: ThemeChoice,
+    theme: ThemeSettingsUiState,
     onEvent: (LayoutSettingsEvent) -> Unit,
+    onTheme: (ThemeSettingsEvent) -> Unit,
     live: LiveTvSettings,
     onLive: ((LiveTvSettings) -> LiveTvSettings) -> Unit
 ) {
@@ -237,16 +238,15 @@ private fun SidebarRows(
                     onClick = { onEvent(LayoutSettingsEvent.SetModernSidebarEnabled(style)) },
                     modifier = if (i == 0) Modifier.focusRequester(first) else Modifier,
                     frame = Modifier.weight(1f)
-                ) { ThemeHome(stringResource(title), Modifier.fillMaxWidth(), HomeLook(modernMenu = style, marked = LookPiece.SIDEBAR)) }
+                ) {
+                    SkinPreview(theme.launcherSkin) {
+                        ThemeHome(stringResource(title), Modifier.fillMaxWidth(), HomeLook(modernMenu = style, marked = LookPiece.SIDEBAR, ownSkins = theme.ownSkins))
+                    }
+                }
             }
         }
     }
-    // Glass and Material draw the menu their own way, so the blur does nothing there.
-    if (modern && rememberMenuBlurs() && NuvioSkins.of(launcher, LocalPlainPalette.current).panel == null) SidebarGlassRow(
-        glass = layout.shownSidebarGlass,
-        heldBack = PerformanceMode.Effect.MENU_BLUR in layout.heldBack,
-        onGlassSelected = { onEvent(LayoutSettingsEvent.SetModernSidebarGlass(it)) }
-    )
+    SidebarThemeRow(theme, layout, modern, onTheme, onEvent)
     if (!touch) {
         SettingsToggleRow(
             title = stringResource(R.string.look_hide_until_opened),
@@ -272,14 +272,7 @@ private fun SidebarRows(
 
 @Composable
 private fun SettingsLookRows(theme: ThemeSettingsUiState, onEvent: (ThemeSettingsEvent) -> Unit, styleFocus: Map<SettingsUiStyle, FocusRequester>) {
-    var picking by remember { mutableStateOf(false) }
-    val same = stringResource(R.string.look_same_as_theme)
-    SettingsActionRow(
-        title = stringResource(R.string.appearance_settings_theme),
-        subtitle = stringResource(R.string.appearance_settings_theme_subtitle),
-        value = if (theme.settingsFollows) same else theme.settingsSkin.shownName(),
-        onClick = { picking = true }
-    )
+    PieceThemeRow(SkinPiece.SETTINGS, theme, onEvent, stringResource(R.string.appearance_settings_theme), stringResource(R.string.appearance_settings_theme_subtitle))
     if (!rememberIsMobileView()) { // A phone has one settings style
         SettingsSectionLabel(stringResource(R.string.appearance_settings_style), description = stringResource(R.string.appearance_settings_style_subtitle))
         Row(
@@ -299,16 +292,6 @@ private fun SettingsLookRows(theme: ThemeSettingsUiState, onEvent: (ThemeSetting
             }
         }
     }
-    if (picking) SettingsSingleChoiceDialog<ThemeChoice?>(
-        title = stringResource(R.string.appearance_settings_theme),
-        options = listOf(SettingsPickerOption<ThemeChoice?>(null, same)) + (AppSkin.entries + theme.myThemes).map { SettingsPickerOption<ThemeChoice?>(it, it.shownName()) },
-        selectedValue = theme.settingsSkin.takeIf { !theme.settingsFollows },
-        onOptionSelected = {
-            picking = false
-            onEvent(ThemeSettingsEvent.SelectSettingsSkin(it))
-        },
-        onDismiss = { picking = false }
-    )
 }
 
 @Composable

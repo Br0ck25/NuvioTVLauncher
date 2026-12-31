@@ -8,9 +8,7 @@
     <string name="layout_background_mode_cinematic_desc">Görselin yumuşak, bulanık bir hâli sayfayı doldurur.</string>
     <string name="layout_background_mode_dominant_color">Baskın Renk</string>
     <string name="layout_background_mode_dominant_color_desc">Sayfa, görselin ana rengini alır.</string>
-    <string name="layout_modern_sidebar_glass_sub">Kenar çubuğunun sayfa üzerinde nasıl görüneceğini seçin.</string>
     <string name="layout_modern_sidebar_glass_none_desc">Düz, bulanıklık yok.</string>
-    <string name="layout_modern_sidebar_glass_dark">Koyu Cam</string>
     <string name="layout_modern_sidebar_glass_dark_desc">Kenar çubuğunun arkasındaki sayfayı bulanıklaştırır ve koyulaştırır.</string>
     <string name="layout_modern_sidebar_glass_light">Açık Cam</string>
     <string name="layout_modern_sidebar_glass_light_desc">Sayfayı daha çok gösteren, daha parlak cam.</string>

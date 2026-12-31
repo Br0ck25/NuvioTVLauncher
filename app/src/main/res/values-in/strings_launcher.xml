@@ -419,7 +419,7 @@
     <string name="performance_mode_automatic_off">Otomatis (Nonaktif)</string>
     <string name="performance_mode_on">Aktif</string>
     <string name="performance_mode_off">Nonaktif</string>
-    <string name="appearance_launcher_theme">Tema Launcher</string>
+    <string name="appearance_launcher_theme">Tema Utama</string>
     <string name="appearance_settings_theme">Tema Pengaturan</string>
     <string name="appearance_settings_theme_subtitle">Tampilan layar pengaturan dan menunya</string>
     <string name="theme_classic">Classic</string>

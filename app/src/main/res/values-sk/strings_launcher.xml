@@ -428,7 +428,7 @@
     <string name="performance_mode_automatic_off">Automaticky (vypnuté)</string>
     <string name="performance_mode_on">Zapnuté</string>
     <string name="performance_mode_off">Vypnuté</string>
-    <string name="appearance_launcher_theme">Motív launchera</string>
+    <string name="appearance_launcher_theme">Hlavný motív</string>
     <string name="appearance_settings_theme">Motív nastavení</string>
     <string name="appearance_settings_theme_subtitle">Vzhľad obrazoviek nastavení a ich ponúk</string>
     <string name="theme_classic">Classic</string>

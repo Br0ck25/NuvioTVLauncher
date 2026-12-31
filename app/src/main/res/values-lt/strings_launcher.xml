@@ -428,7 +428,7 @@
     <string name="performance_mode_automatic_off">Automatinis (išjungtas)</string>
     <string name="performance_mode_on">Įjungta</string>
     <string name="performance_mode_off">Išjungta</string>
-    <string name="appearance_launcher_theme">Paleidyklės tema</string>
+    <string name="appearance_launcher_theme">Pagrindinė tema</string>
     <string name="appearance_settings_theme">Nustatymų tema</string>
     <string name="appearance_settings_theme_subtitle">Nustatymų ekranų ir jų meniu išvaizda</string>
     <string name="theme_classic">Classic</string>

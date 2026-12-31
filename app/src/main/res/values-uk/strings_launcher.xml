@@ -428,7 +428,7 @@
     <string name="performance_mode_automatic_off">Авто (вимк.)</string>
     <string name="performance_mode_on">Увімк.</string>
     <string name="performance_mode_off">Вимк.</string>
-    <string name="appearance_launcher_theme">Тема лаунчера</string>
+    <string name="appearance_launcher_theme">Основна тема</string>
     <string name="appearance_settings_theme">Тема налаштувань</string>
     <string name="appearance_settings_theme_subtitle">Вигляд екранів налаштувань та їхніх меню</string>
     <string name="theme_classic">Classic</string>

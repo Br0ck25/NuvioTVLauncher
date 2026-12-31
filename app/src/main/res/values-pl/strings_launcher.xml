@@ -428,7 +428,7 @@
     <string name="performance_mode_automatic_off">Automatycznie (wył.)</string>
     <string name="performance_mode_on">Wł.</string>
     <string name="performance_mode_off">Wył.</string>
-    <string name="appearance_launcher_theme">Motyw launchera</string>
+    <string name="appearance_launcher_theme">Motyw główny</string>
     <string name="appearance_settings_theme">Motyw ustawień</string>
     <string name="appearance_settings_theme_subtitle">Wygląd ekranów ustawień i ich menu</string>
     <string name="theme_classic">Classic</string>

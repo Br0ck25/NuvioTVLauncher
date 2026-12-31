@@ -434,7 +434,7 @@
     <string name="performance_mode_automatic_off">تلقائي (متوقف)</string>
     <string name="performance_mode_on">تشغيل</string>
     <string name="performance_mode_off">إيقاف</string>
-    <string name="appearance_launcher_theme">سمة المشغّل</string>
+    <string name="appearance_launcher_theme">السمة الرئيسية</string>
     <string name="appearance_settings_theme">سمة الإعدادات</string>
     <string name="appearance_settings_theme_subtitle">شكل شاشات الإعدادات وقوائمها</string>
     <string name="theme_classic">Classic</string>

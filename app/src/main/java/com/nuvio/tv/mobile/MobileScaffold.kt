@@ -36,6 +36,8 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.DrawerItem
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.theme.PieceTheme
+import com.nuvio.tv.domain.model.SkinPiece
 import com.nuvio.tv.youtube.NuTubeUpright
 
 /** Every page the menu shows, as the mobile view can list them (no groups, children, apps, or the Apps page). */
@@ -186,13 +188,15 @@ fun MobileScaffold(
                 val newTv = if (baseRoute == "home") rememberNewTv() else null
                 if (newTv != null) MobileTvFoundCard(newTv)
                 MobileOnTvBar(baseRoute, introduced = newTv != null)
-                if (app != null) MobileAppPagesBar(
-                    app, onNuvio = { route -> select(items.firstOrNull { it.route == route } ?: DrawerItem(route, "")) }, onMore = { showMore = true }
-                )
-                else MobileBottomBar(
-                    pages = barItems(pages, ownOrder), selectedRoute = litRoute, moreSelected = litRoute == settingsItem?.route || more.any { it.route == litRoute },
-                    onSelect = select, onMore = { showMore = true }
-                )
+                PieceTheme(SkinPiece.MENU_BAR) {
+                    if (app != null) MobileAppPagesBar(
+                        app, onNuvio = { route -> select(items.firstOrNull { it.route == route } ?: DrawerItem(route, "")) }, onMore = { showMore = true }
+                    )
+                    else MobileBottomBar(
+                        pages = barItems(pages, ownOrder), selectedRoute = litRoute, moreSelected = litRoute == settingsItem?.route || more.any { it.route == litRoute },
+                        onSelect = select, onMore = { showMore = true }
+                    )
+                }
             } }
         }
     }

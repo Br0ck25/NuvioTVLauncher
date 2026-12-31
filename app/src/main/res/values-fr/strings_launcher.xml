@@ -425,7 +425,7 @@
     <string name="performance_mode_automatic_off">Automatique (désactivé)</string>
     <string name="performance_mode_on">Activé</string>
     <string name="performance_mode_off">Désactivé</string>
-    <string name="appearance_launcher_theme">Thème du lanceur</string>
+    <string name="appearance_launcher_theme">Thème principal</string>
     <string name="appearance_settings_theme">Thème des paramètres</string>
     <string name="appearance_settings_theme_subtitle">Apparence des écrans de paramètres et de leurs menus</string>
     <string name="theme_classic">Classic</string>

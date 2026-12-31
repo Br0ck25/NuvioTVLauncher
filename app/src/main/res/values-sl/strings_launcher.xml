@@ -428,7 +428,7 @@
     <string name="performance_mode_automatic_off">Samodejno (izklopljeno)</string>
     <string name="performance_mode_on">Vklopljeno</string>
     <string name="performance_mode_off">Izklopljeno</string>
-    <string name="appearance_launcher_theme">Tema zaganjalnika</string>
+    <string name="appearance_launcher_theme">Glavna tema</string>
     <string name="appearance_settings_theme">Tema nastavitev</string>
     <string name="appearance_settings_theme_subtitle">Videz zaslonov z nastavitvami in njihovih menijev</string>
     <string name="theme_classic">Classic</string>

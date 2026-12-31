@@ -8,9 +8,7 @@
     <string name="layout_background_mode_cinematic_desc">O versiune fină și estompată a imaginii umple pagina.</string>
     <string name="layout_background_mode_dominant_color">Culoare dominantă</string>
     <string name="layout_background_mode_dominant_color_desc">Pagina preia culoarea principală a imaginii.</string>
-    <string name="layout_modern_sidebar_glass_sub">Alege cum arată bara laterală peste pagină.</string>
     <string name="layout_modern_sidebar_glass_none_desc">Opacă, fără estompare.</string>
-    <string name="layout_modern_sidebar_glass_dark">Sticlă întunecată</string>
     <string name="layout_modern_sidebar_glass_dark_desc">Estompează și întunecă pagina din spatele barei laterale.</string>
     <string name="layout_modern_sidebar_glass_light">Sticlă deschisă</string>
     <string name="layout_modern_sidebar_glass_light_desc">Sticlă mai luminoasă care arată mai mult din pagină.</string>

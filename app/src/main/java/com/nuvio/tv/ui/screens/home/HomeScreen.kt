@@ -906,6 +906,6 @@ private fun ModernHomeRoute(
             { catalogKey: String -> viewModel.requestLazyCatalogLoad(catalogKey) }
         },
         artworkStartInset = artworkInset,
-        artworkMenuOverlap = if (NuvioTheme.skin.sideMenuPill) 0.dp else (com.nuvio.tv.classicSidebarRoom() - artworkInset).coerceAtLeast(0.dp)
+        artworkMenuOverlap = if (NuvioTheme.sidebarSkin.sideMenuPill) 0.dp else (com.nuvio.tv.classicSidebarRoom() - artworkInset).coerceAtLeast(0.dp)
     )
 }

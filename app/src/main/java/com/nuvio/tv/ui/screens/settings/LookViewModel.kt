@@ -18,6 +18,7 @@ import com.nuvio.tv.data.local.PlayerSettingsDataStore
 import com.nuvio.tv.data.local.ThemeDataStore
 import com.nuvio.tv.domain.model.AppFont
 import com.nuvio.tv.domain.model.SettingsUiStyle
+import com.nuvio.tv.domain.model.SkinPiece
 import com.nuvio.tv.launcher.LauncherMenuLogo
 import com.nuvio.tv.livetv.data.LiveTvPreferences
 import com.nuvio.tv.livetv.model.LiveTvSettings
@@ -62,14 +63,17 @@ internal class LookViewModel @Inject constructor(
             FORGOTTEN[piece].orEmpty().forEach { (store, names) -> stored.forget(store, names) }
             when (piece) {
                 LookPiece.SIDEBAR -> {
+                    themes.setOwnSkin(null, SkinPiece.SIDEBAR)
                     live.updateSettings { it.copy(sideMenuLine = LiveTvSettings().sideMenuLine) }
                     LauncherMenuLogo.setShown(context, false)
                 }
                 LookPiece.MENU_BAR -> {
+                    themes.setOwnSkin(null, SkinPiece.MENU_BAR)
                     MobileAppBar.setStyle(context, BarStyle.STANDARD)
                     MobileAppBar.set(context, true)
                 }
                 LookPiece.QUICK_SETTINGS -> {
+                    themes.setOwnSkin(null, SkinPiece.QUICK_SETTINGS)
                     HomeTopBarOrder.set(context, HomeTopBarItem.entries)
                     HomeQuickTiles.get(context).hidden.forEach { HomeQuickTiles.setHidden(context, it, false) }
                     LauncherClockVisibility.Spot.entries.forEach { LauncherClockVisibility.setShown(context, it, !it.hiddenByStock) }
@@ -87,7 +91,7 @@ internal class LookViewModel @Inject constructor(
                     apps.setIconPack(null)
                 }
                 LookPiece.SETTINGS -> {
-                    themes.setSettingsSkin(null)
+                    themes.setOwnSkin(null, SkinPiece.SETTINGS)
                     themes.setSettingsUiStyle(SettingsUiStyle.CLASSIC)
                 }
                 LookPiece.LIVE_TV -> {

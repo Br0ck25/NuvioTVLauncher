@@ -425,7 +425,7 @@
     <string name="performance_mode_automatic_off">Automatski (isključeno)</string>
     <string name="performance_mode_on">Uključeno</string>
     <string name="performance_mode_off">Isključeno</string>
-    <string name="appearance_launcher_theme">Tema pokretača</string>
+    <string name="appearance_launcher_theme">Glavna tema</string>
     <string name="appearance_settings_theme">Tema podešavanja</string>
     <string name="appearance_settings_theme_subtitle">Izgled ekrana podešavanja i njihovih menija</string>
     <string name="theme_classic">Classic</string>

@@ -20,6 +20,12 @@ enum class AppSkin : ThemeChoice {
     }
 }
 
+/** A part of the app that can have a theme of its own. */
+enum class SkinPiece { SETTINGS, SIDEBAR, MENU_BAR, QUICK_SETTINGS }
+
+/** The main theme, and those of the pieces that have [own] ones. */
+data class SkinSet(val launcher: ThemeChoice = AppSkin.CLASSIC, val own: Map<SkinPiece, ThemeChoice> = emptyMap())
+
 /** What is drawn pure black, for screens that turn black pixels off: nothing, the pages, or the cards and menus on them too. */
 enum class BlackBackground {
     OFF,

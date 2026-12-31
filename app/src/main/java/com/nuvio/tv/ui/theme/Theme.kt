@@ -19,6 +19,7 @@ import com.nuvio.tv.domain.model.AppSkin
 import com.nuvio.tv.domain.model.AppTheme
 import com.nuvio.tv.domain.model.CustomThemeColors
 import com.nuvio.tv.domain.model.SettingsUiStyle
+import com.nuvio.tv.domain.model.SkinPiece
 import com.nuvio.tv.domain.model.ThemeChoice
 
 data class NuvioExtendedColors(
@@ -94,8 +95,11 @@ private val LocalPictureSkin = compositionLocalOf<NuvioSkin?> { null }
 @OptIn(ExperimentalTvMaterial3Api::class)
 private val LocalPlainTypography = staticCompositionLocalOf { NuvioTypography }
 
-/** What [SettingsTheme] switches to; null outside [NuvioTheme]. */
-private val LocalSettingsSkinColors = staticCompositionLocalOf<SkinColors?> { null }
+/** The main theme's colours, and those of the pieces with a theme of their own ([PieceTheme]). */
+private class PieceColors(val launcher: SkinColors, val own: Map<SkinPiece, Pair<ThemeChoice, SkinColors>>)
+
+/** Null outside [NuvioTheme]. */
+private val LocalPieceColors = staticCompositionLocalOf<PieceColors?> { null }
 
 /** The colour theme before a theme draws it, for [SkinPreview]. */
 internal val LocalPlainPalette = staticCompositionLocalOf { ThemeColors.White }
@@ -109,20 +113,20 @@ fun NuvioTheme(
     settingsUiStyle: SettingsUiStyle = SettingsUiStyle.CLASSIC,
     customThemeColors: CustomThemeColors = CustomThemeColors.Default,
     launcherSkin: ThemeChoice = AppSkin.CLASSIC,
-    settingsSkin: ThemeChoice = launcherSkin,
+    ownSkins: Map<SkinPiece, ThemeChoice> = emptyMap(),
     content: @Composable () -> Unit
 ) {
     val palette = remember(appTheme, customThemeColors) { ThemeColors.getColorPalette(appTheme, customThemeColors) }
     val launcherColors = remember(palette, amoledMode, amoledSurfacesMode, launcherSkin) {
         SkinColors(palette, amoledMode, amoledSurfacesMode, NuvioSkins.of(launcherSkin, palette))
     }
-    val settingsColors = remember(palette, amoledMode, amoledSurfacesMode, settingsSkin) {
-        SkinColors(palette, amoledMode, amoledSurfacesMode, NuvioSkins.of(settingsSkin, palette))
+    val pieceColors = remember(launcherColors, ownSkins) {
+        PieceColors(launcherColors, ownSkins.mapValues { (_, skin) -> skin to SkinColors(palette, amoledMode, amoledSurfacesMode, NuvioSkins.of(skin, palette)) })
     }
     val typography = buildNuvioTypography(getFontFamily(appFont))
 
     CompositionLocalProvider(
-        LocalSettingsSkinColors provides settingsColors,
+        LocalPieceColors provides pieceColors,
         LocalPlainPalette provides palette,
         LocalAppTheme provides appTheme,
         LocalSettingsUiStyle provides settingsUiStyle,
@@ -148,8 +152,16 @@ private fun ProvidePictureSkin(colors: SkinColors, palette: ThemeColorPalette, c
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
 fun SettingsTheme(content: @Composable () -> Unit) {
-    val colors = LocalSettingsSkinColors.current
-    if (colors == null) content() else ProvideSkinColors(colors, content)
+    val colors = LocalPieceColors.current
+    if (colors == null) content() else ProvideSkinColors(colors.own[SkinPiece.SETTINGS]?.second ?: colors.launcher, content)
+}
+
+/** [content] is [piece], in its own theme if it has one. It still takes the highlighted picture's colours where that theme does. */
+@Composable
+fun PieceTheme(piece: SkinPiece, content: @Composable () -> Unit) {
+    val (choice, colors) = LocalPieceColors.current?.own?.get(piece) ?: return content()
+    val palette = LocalPlainPalette.current
+    ProvideSkinColors(colors) { ProvidePictureSkin(colors, palette, choice, content) }
 }
 
 /** [content] in the theme [spec] with the accent in use, whatever theme is on: for the sample page. Pure Black is left out. */
@@ -223,6 +235,12 @@ object NuvioTheme {
         @Composable
         @ReadOnlyComposable
         get() = LocalNuvioColors.current.skin
+
+    /** The side menu's theme, for what makes room for it: it can have one of its own. */
+    val sidebarSkin: NuvioSkin
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalPieceColors.current?.let { it.own[SkinPiece.SIDEBAR]?.second ?: it.launcher }?.scheme?.skin ?: skin
 
     /** [skin] in the colours of the highlighted picture, where the theme follows it: for the shared parts (panels, tabs, highlights). */
     val partSkin: NuvioSkin

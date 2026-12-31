@@ -102,11 +102,11 @@ private fun Code(state: ThemeUpload, onClose: () -> Unit, done: FocusRequester, 
         }
     }
 
-/** The small Home, with the theme's name and colours under it. */
+/** What the theme changes, with the theme's name and colours under it. */
 @Composable
 private fun Showing(state: ThemeUpload, modifier: Modifier) = Column(modifier, verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)) {
     val name = (state.trying ?: state.added)?.theme?.name ?: stringResource(R.string.theme_classic)
-    ThemeHome(name, Modifier.fillMaxWidth())
+    ThemeCloseUp(Modifier.fillMaxWidth())
     Row(
         Modifier.heightIn(min = NuvioTheme.spacing.xxxl + NuvioTheme.spacing.sm),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)

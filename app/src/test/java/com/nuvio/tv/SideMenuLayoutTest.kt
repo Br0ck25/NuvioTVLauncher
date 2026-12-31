@@ -29,6 +29,7 @@ import com.nuvio.tv.ui.testing.TabletPill
 import com.nuvio.tv.ui.testing.asTelevision
 import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.domain.model.AppSkin
+import com.nuvio.tv.domain.model.SkinPiece
 import com.nuvio.tv.ui.theme.NuvioTheme
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -63,6 +64,7 @@ class SideMenuLayoutTest(private val modern: Boolean, private val logo: Boolean,
         .mapIndexed { i, name -> DrawerItem(name, name, icon = Icons.Default.Settings, sectionStart = i == 5 || i == 9) } +
         DrawerItem("Settings", "Settings", icon = Icons.Default.Settings, pinnedBottom = true)
     private var here = "Home"
+    private var ownSkin: AppSkin? = null
     private val remote = object : InputModeManager {
         override val inputMode = InputMode.Keyboard
         override fun requestInputMode(inputMode: InputMode) = true
@@ -106,6 +108,15 @@ class SideMenuLayoutTest(private val modern: Boolean, private val logo: Boolean,
         compose.assertNothingCutOff { settle() }
     }
 
+    /** The menu's own theme over a page in another: Classic round Material, and the other way about. */
+    @Test
+    fun `a menu with a theme of its own is in full view`() {
+        ownSkin = if (skin == AppSkin.MATERIAL) AppSkin.CLASSIC else AppSkin.MATERIAL
+        open()
+        TabletPill().picture(compose, "tv-own-$modern-$logo-$skin")
+        compose.assertNothingCutOff { settle() }
+    }
+
     /** On a tablet, where the pages fit without being drawn smaller. */
     @Test
     @Config(qualifiers = "sw800dp-w1280dp-h800dp-land-television-xhdpi")
@@ -137,7 +148,7 @@ class SideMenuLayoutTest(private val modern: Boolean, private val logo: Boolean,
         LauncherMenuLogo.setShown(context, logo)
         asTelevision()
         compose.setContent {
-            NuvioTheme(launcherSkin = skin) {
+            NuvioTheme(launcherSkin = skin, ownSkins = ownSkin?.let { mapOf(SkinPiece.SIDEBAR to it) }.orEmpty()) {
                 CompositionLocalProvider(
                     LocalInputModeManager provides remote, LocalPhonePages provides { Box {} },
                     LocalContentFocusRequester provides remember { FocusRequester() }

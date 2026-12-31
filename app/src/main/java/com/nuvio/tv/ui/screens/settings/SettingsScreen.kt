@@ -328,9 +328,8 @@ fun SettingsScreen(
     val context = LocalContext.current
     val onPhone = com.nuvio.tv.mobile.rememberIsPhoneDevice()
     val discoverOn = com.nuvio.tv.ui.screens.discover.rememberDiscoverOn()
-    val menuBlurs = com.nuvio.tv.mobile.rememberMenuBlurs() && !com.nuvio.tv.mobile.rememberIsMobileView() // Upright has no sidebar
-    val searchCatalogue = remember(context, searchCategories, isEssentialMode, onPhone, discoverOn, menuBlurs) {
-        lazy { settingsSearchCatalogue(searchCategories, isEssentialMode, onPhone, discoverOn, menuBlurs, context::getString) }
+    val searchCatalogue = remember(context, searchCategories, isEssentialMode, onPhone, discoverOn) {
+        lazy { settingsSearchCatalogue(searchCategories, isEssentialMode, onPhone, discoverOn, context::getString) }
     }
     val searchResults = remember(searchCatalogue, settingsQuery) {
         if (settingsQuery.isBlank()) emptyList() else findSettings(searchCatalogue.value, settingsQuery)
@@ -618,8 +617,8 @@ fun SettingsScreen(
             .onPreviewKeyEvent { if (it.type == KeyEventType.KeyDown) { launchHold = null; keyPresses[0]++ }; false }
             .pageBackground()
             .padding(
-                start = com.nuvio.tv.mobile.mobileDp(if (NuvioTheme.skin.sideMenuPill) SKIN_PAGE_START else NuvioTheme.spacing.xxl, com.nuvio.tv.mobile.PHONE_EDGE - NuvioTheme.spacing.md),
-                end = com.nuvio.tv.mobile.mobileDp(if (NuvioTheme.skin.sideMenuPill) NuvioTheme.spacing.md else NuvioTheme.spacing.xxl, com.nuvio.tv.mobile.PHONE_EDGE - NuvioTheme.spacing.md),
+                start = com.nuvio.tv.mobile.mobileDp(if (NuvioTheme.sidebarSkin.sideMenuPill) SKIN_PAGE_START else NuvioTheme.spacing.xxl, com.nuvio.tv.mobile.PHONE_EDGE - NuvioTheme.spacing.md),
+                end = com.nuvio.tv.mobile.mobileDp(if (NuvioTheme.sidebarSkin.sideMenuPill) NuvioTheme.spacing.md else NuvioTheme.spacing.xxl, com.nuvio.tv.mobile.PHONE_EDGE - NuvioTheme.spacing.md),
                 top = com.nuvio.tv.mobile.mobileDp(if (showBuiltInHeader) NuvioTheme.spacing.xl else 68.dp, 0.dp),
                 bottom = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xl, 0.dp)
             )

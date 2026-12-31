@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.domain.model.SkinPiece
 import com.nuvio.tv.mobile.MobileAppBar
 import com.nuvio.tv.ui.theme.LocalPlainPalette
 import com.nuvio.tv.ui.theme.SkinPreview
@@ -27,7 +28,7 @@ internal fun PhoneLookRows(state: ThemeSettingsUiState, onEvent: (ThemeSettingsE
     InPhoneColors(state) { ThemeChoices(state, state.phoneLook, phone = true, onEvent = onEvent, forPhone = true) }
     SettingsActionRow(
         title = stringResource(R.string.look_black_background),
-        subtitle = null,
+        subtitle = stringResource(R.string.look_black_about),
         value = stringResource(state.phoneLook.black.label),
         onClick = { showBlack = true }
     )
@@ -43,12 +44,12 @@ internal fun SameAsTvRow(state: ThemeSettingsUiState, onEvent: (ThemeSettingsEve
     onToggle = { onEvent(ThemeSettingsEvent.SetPhoneSameAsTv(!state.phoneSameAsTv)) }
 )
 
-/** A phone's Home in the theme phones wear. */
+/** A phone in the theme phones wear. */
 @Composable
 internal fun PhonePreview(state: ThemeSettingsUiState, modifier: Modifier) = Box(modifier, contentAlignment = Alignment.TopCenter) {
     InPhoneColors(state) {
         SkinPreview(state.phoneLook.skin) {
-            ThemeHome(state.phoneLook.skin.shownName(), Modifier.fillMaxHeight(), HomeLook(phone = true, bar = MobileAppBar.style(LocalContext.current)))
+            ThemeCloseUp(Modifier.fillMaxHeight(), HomeLook(phone = true, bar = MobileAppBar.style(LocalContext.current), ownSkins = listOfNotNull(state.phoneMenuBar?.let { SkinPiece.MENU_BAR to it }).toMap()))
         }
     }
 }

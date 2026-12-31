@@ -419,7 +419,7 @@
     <string name="performance_mode_automatic_off">自動（オフ）</string>
     <string name="performance_mode_on">オン</string>
     <string name="performance_mode_off">オフ</string>
-    <string name="appearance_launcher_theme">ランチャーのテーマ</string>
+    <string name="appearance_launcher_theme">メインテーマ</string>
     <string name="appearance_settings_theme">設定のテーマ</string>
     <string name="appearance_settings_theme_subtitle">設定画面とそのメニューの見た目</string>
     <string name="theme_classic">Classic</string>

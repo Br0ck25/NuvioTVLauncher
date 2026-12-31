@@ -12,6 +12,7 @@ import com.nuvio.tv.domain.model.BlackBackground
 import com.nuvio.tv.domain.model.CosmeticEntitlements
 import com.nuvio.tv.domain.model.CustomThemeColors
 import com.nuvio.tv.domain.model.SettingsUiStyle
+import com.nuvio.tv.domain.model.SkinPiece
 import com.nuvio.tv.domain.model.ThemeChoice
 import com.nuvio.tv.domain.model.availableAppThemes
 import com.nuvio.tv.domain.model.resolveAppTheme
@@ -39,9 +40,8 @@ data class LookChoice(
 
 data class ThemeSettingsUiState(
     val launcherSkin: ThemeChoice = AppSkin.CLASSIC,
-    val settingsSkin: ThemeChoice = AppSkin.CLASSIC,
-    /** Settings has the launcher's theme ("Same as Theme"). */
-    val settingsFollows: Boolean = true,
+    /** The pieces with a theme of their own; the others have the launcher's. */
+    val ownSkins: Map<SkinPiece, ThemeChoice> = emptyMap(),
     val myThemes: List<MyTheme> = emptyList(),
     val themesLoaded: Boolean = false,
     val selectedTheme: AppTheme = AppTheme.WHITE,
@@ -55,8 +55,12 @@ data class ThemeSettingsUiState(
     val availableSettingsUiStyles: List<SettingsUiStyle> = SettingsUiStyle.entries.toList(),
     /** Phones and tablets have the TV's look. */
     val phoneSameAsTv: Boolean = true,
-    val phoneLook: LookChoice = LookChoice()
+    val phoneLook: LookChoice = LookChoice(),
+    /** The theme of a phone's menu bar; null: the phone's own. */
+    val phoneMenuBar: ThemeChoice? = null
 ) {
+    fun skinOf(piece: SkinPiece): ThemeChoice = ownSkins[piece] ?: launcherSkin
+
     /** The look of this device. */
     val look: LookChoice get() = LookChoice(launcherSkin, selectedTheme, customThemeColors, blackBackground)
 }
@@ -66,7 +70,8 @@ sealed class ThemeSettingsEvent {
     data class SelectLauncherSkin(val skin: ThemeChoice, val forPhone: Boolean = false) : ThemeSettingsEvent()
     data class SetPhoneSameAsTv(val same: Boolean) : ThemeSettingsEvent()
     /** Null: the launcher's. */
-    data class SelectSettingsSkin(val skin: ThemeChoice?) : ThemeSettingsEvent()
+    data class SelectOwnSkin(val piece: SkinPiece, val skin: ThemeChoice?) : ThemeSettingsEvent()
+    data object UseOneTheme : ThemeSettingsEvent()
     data class SelectTheme(val theme: AppTheme, val forPhone: Boolean = false) : ThemeSettingsEvent()
     data class SaveCustomTheme(val colors: CustomThemeColors, val forPhone: Boolean = false) : ThemeSettingsEvent()
     data class SelectFont(val font: AppFont) : ThemeSettingsEvent()
@@ -96,8 +101,8 @@ class ThemeSettingsViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            themeDataStore.skins.collectLatest { (launcher, settings) ->
-                _uiState.update { it.copy(launcherSkin = launcher, settingsSkin = settings) }
+            themeDataStore.skins.collectLatest { (launcher, own) ->
+                _uiState.update { it.copy(launcherSkin = launcher, ownSkins = own) }
             }
         }
         viewModelScope.launch { themeDataStore.myThemes.collectLatest { mine -> _uiState.update { it.copy(myThemes = mine) } } }
@@ -140,16 +145,15 @@ class ThemeSettingsViewModel @Inject constructor(
         }
         viewModelScope.launch {
             combine(themeDataStore.phoneLook, memberAccessRepository.access) { phone, access ->
-                phone.sameAsTv to LookChoice(
+                phone to LookChoice(
                     phone.skin,
                     resolveAppTheme(phone.selection.theme, access.entitlements) ?: AppTheme.WHITE,
                     resolveCustomThemeColors(phone.selection.customColors, access.tier),
                     phone.black
                 )
-            }.collectLatest { (same, look) -> _uiState.update { it.copy(phoneSameAsTv = same, phoneLook = look) } }
+            }.collectLatest { (phone, look) -> _uiState.update { it.copy(phoneSameAsTv = phone.sameAsTv, phoneLook = look, phoneMenuBar = phone.menuBar) } }
         }
         viewModelScope.launch { themeDataStore.blackBackground.collectLatest { black -> _uiState.update { it.copy(blackBackground = black) } } }
-        viewModelScope.launch { themeDataStore.settingsFollows.collectLatest { follows -> _uiState.update { it.copy(settingsFollows = follows) } } }
         viewModelScope.launch {
             themeDataStore.settingsUiStyle
                 .distinctUntilChanged()
@@ -167,8 +171,10 @@ class ThemeSettingsViewModel @Inject constructor(
                 viewModelScope.launch { themeDataStore.setLauncherSkin(event.skin, event.forPhone) }
             is ThemeSettingsEvent.SetPhoneSameAsTv ->
                 viewModelScope.launch { themeDataStore.setPhoneSameAsTv(event.same) }
-            is ThemeSettingsEvent.SelectSettingsSkin ->
-                viewModelScope.launch { themeDataStore.setSettingsSkin(event.skin) }
+            is ThemeSettingsEvent.SelectOwnSkin ->
+                viewModelScope.launch { themeDataStore.setOwnSkin(event.skin, event.piece) }
+            ThemeSettingsEvent.UseOneTheme ->
+                viewModelScope.launch { themeDataStore.setOwnSkin(null, *SkinPiece.entries.toTypedArray()) }
             is ThemeSettingsEvent.SelectTheme -> selectTheme(event.theme, event.forPhone)
             is ThemeSettingsEvent.SaveCustomTheme -> saveCustomTheme(event.colors, event.forPhone)
             is ThemeSettingsEvent.SelectFont -> selectFont(event.font)

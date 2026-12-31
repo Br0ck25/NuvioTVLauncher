@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="look_black_background">Sfond i zi</string>
+    <string name="look_black_background">E zezë AMOLED</string>
     <string name="look_fine_tune">Rregullo imët</string>
     <string name="look_one_theme">Përdor një temë kudo</string>
-    <string name="look_same_as_theme">Njësoj si tema</string>
+    <string name="look_same_as_theme">Njësoj si tema kryesore</string>
     <string name="look_posters">Posterat dhe kartat</string>
     <string name="look_title_pages">Faqet e titujve</string>
     <string name="look_live">TV drejtpërdrejt dhe sport</string>
     <string name="look_player">Luajtësi dhe titrat</string>
     <string name="look_text">Teksti dhe madhësia</string>
     <string name="look_modern">Moderne</string>
-    <string name="look_hide_until_opened">Fshih deri në hapje</string>
-    <string name="look_hide_until_opened_sub">Shiriti anësor nuk duket derisa të shkoni tek ai</string>
+    <string name="look_hide_until_opened">Fshih shiritin anësor</string>
+    <string name="look_hide_until_opened_sub">Shtypni Majtas për ta hapur</string>
     <string name="look_divider_lines">Vija ndarëse</string>
     <string name="look_divider_lines_sub">Vija të holla mes grupeve të faqeve</string>
     <string name="look_reset">Rivendos: %1$s</string>
@@ -20,4 +20,9 @@
     <string name="look_phone_tablet">Telefoni dhe tableti</string>
     <string name="look_same_as_tv">Njësoj si në TV</string>
     <string name="look_same_as_tv_sub">Çaktivizojeni që telefonat dhe tabletët të kenë temën e tyre</string>
+    <string name="look_black_about">E zezë e plotë për ekranet AMOLED dhe OLED</string>
+    <string name="look_theme">Tema</string>
+    <string name="sharing_f_profile_theme_settings_sidebar_skin">Shiriti anësor: Tema</string>
+    <string name="sharing_f_profile_theme_settings_menu_bar_skin">Shiriti i menysë: Tema</string>
+    <string name="sharing_f_profile_theme_settings_quick_settings_skin">Cilësimet e shpejta: Tema</string>
 </resources>

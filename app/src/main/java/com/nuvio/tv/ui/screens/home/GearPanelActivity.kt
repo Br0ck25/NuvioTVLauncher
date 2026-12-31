@@ -22,10 +22,9 @@ import com.nuvio.tv.data.local.AmbientModeDataStore
 import com.nuvio.tv.data.local.ThemeDataStore
 import com.nuvio.tv.data.repository.MemberAccessRepository
 import com.nuvio.tv.domain.model.AppFont
-import com.nuvio.tv.domain.model.AppSkin
+import com.nuvio.tv.domain.model.SkinSet
 import com.nuvio.tv.domain.model.AppTheme
 import com.nuvio.tv.domain.model.CustomThemeColors
-import com.nuvio.tv.domain.model.ThemeChoice
 import com.nuvio.tv.domain.model.resolveAppTheme
 import com.nuvio.tv.domain.model.resolveCustomThemeColors
 import com.nuvio.tv.launcher.LauncherMenuActions
@@ -69,9 +68,9 @@ class GearPanelActivity : ComponentActivity() {
             PanelTheme(
                 resolveAppTheme(selection.theme, access.entitlements),
                 resolveCustomThemeColors(selection.customColors, access.tier),
-                font, amoled, amoledSurfaces, AppSkin.CLASSIC
+                font, amoled, amoledSurfaces, SkinSet()
             )
-        }.combine(themeDataStore.skins) { theme, (launcherSkin, _) -> theme.copy(skin = launcherSkin) }
+        }.combine(themeDataStore.skins) { theme, skins -> theme.copy(skins = skins) }
         setLauncherContent(this) {
             val theme = remember { themeFlow }.collectAsState(initial = null).value ?: return@setLauncherContent
             // The Screensaver tile: Nuvio's screensaver shows inside Nuvio.
@@ -86,7 +85,8 @@ class GearPanelActivity : ComponentActivity() {
                 appFont = theme.font,
                 amoledMode = theme.amoled,
                 amoledSurfacesMode = theme.amoledSurfaces,
-                launcherSkin = theme.skin
+                launcherSkin = theme.skins.launcher,
+                ownSkins = theme.skins.own
             ) {
                 CompositionLocalProvider(LocalAmbientIdleController provides ambient) {
                     if (showing) HomeSettingsDrawer(
@@ -148,7 +148,7 @@ class GearPanelActivity : ComponentActivity() {
         val font: AppFont,
         val amoled: Boolean,
         val amoledSurfaces: Boolean,
-        val skin: ThemeChoice
+        val skins: SkinSet
     )
 
     companion object {

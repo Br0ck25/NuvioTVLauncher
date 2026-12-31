@@ -34,7 +34,7 @@ internal fun insetForMargin(inset: Dp, margin: Dp): Dp =
 internal fun PageBesideMenu(inset: Dp, content: @Composable () -> Unit) {
     androidx.compose.runtime.CompositionLocalProvider(
         com.nuvio.tv.ui.components.LocalPageUnderMenu provides
-            if (NuvioTheme.skin.sideMenuPill) com.nuvio.tv.ui.components.LocalPageUnderMenu.current + inset else 0.dp
+            if (NuvioTheme.sidebarSkin.sideMenuPill) com.nuvio.tv.ui.components.LocalPageUnderMenu.current + inset else 0.dp
     ) {
         Box(modifier = Modifier.padding(start = inset)) { content() }
     }

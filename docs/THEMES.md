@@ -2,7 +2,7 @@
 
 A theme decides how menus, buttons, panels and highlights are drawn. It never moves, renames or removes anything.
 There are three: **Classic** (the look the app always had), **Glass** (the modern side menu's dark, see-through glass with a faint
-edge, on every panel) and **Material** (nearly black, with pastels that follow the highlighted picture, bolder headings, after a Pixel). Settings › Themes & Look picks one for the launcher, and its Settings piece one for Settings (Same as Theme unless picked). Both are kept per profile (`launcher_skin`, `settings_skin` in `ThemeDataStore`).
+edge, on every panel) and **Material** (nearly black, with pastels that follow the highlighted picture, bolder headings, after a Pixel). Settings › Themes & Look picks one for the launcher, and Settings, the Sidebar, Quick Settings and a phone's Menu Bar can each have one of their own (`SkinPiece`; Same as Main Theme unless picked). All are kept per profile in `ThemeDataStore`.
 
 In the code a theme is a **skin** (`AppSkin`, `NuvioSkin`), because `AppTheme` is already the accent colour. The two
 are independent: any accent colour works with any theme. So is Settings Style, which only changes the layout.
@@ -29,7 +29,7 @@ couch (`LookPhone.kt`). Code that reads the theme needs to know nothing of this:
 | The blurred copy behind a panel | `ui/components/SkinFrost.kt` |
 | How a table names a colour (`SkinTone`), and how it is worked out for the accent in use | `ui/theme/SkinTone.kt` |
 | Every shared part in every theme, on one page | `ui/screens/settings/ThemeSamplePage.kt`: Settings › Debug, test builds only |
-| Which theme a screen gets | `ui/theme/Theme.kt`: `NuvioTheme` (launcher), `SettingsTheme` (settings routes in `NuvioNavHost.kt`) |
+| Which theme a screen gets | `ui/theme/Theme.kt`: `NuvioTheme` (launcher), `SettingsTheme` (settings routes in `NuvioNavHost.kt`), `PieceTheme` (the sidebar, Quick Settings, a phone's menu bar). What makes room for the sidebar asks `NuvioTheme.sidebarSkin`, never `skin` |
 | The picker | `ui/screens/settings/ThemePickerSettings.kt` |
 | Every place that uses them | `docs/THEME_SURFACES.md` (generated) |
 

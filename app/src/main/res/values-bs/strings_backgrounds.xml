@@ -8,9 +8,7 @@
     <string name="layout_background_mode_cinematic_desc">Meka, zamućena verzija slike ispunjava stranicu.</string>
     <string name="layout_background_mode_dominant_color">Dominantna boja</string>
     <string name="layout_background_mode_dominant_color_desc">Stranica preuzima glavnu boju slike.</string>
-    <string name="layout_modern_sidebar_glass_sub">Odaberi kako bočna traka izgleda preko stranice.</string>
     <string name="layout_modern_sidebar_glass_none_desc">Neprozirno, bez zamućenja.</string>
-    <string name="layout_modern_sidebar_glass_dark">Tamno staklo</string>
     <string name="layout_modern_sidebar_glass_dark_desc">Zamućuje i zatamnjuje stranicu iza bočne trake.</string>
     <string name="layout_modern_sidebar_glass_light">Svijetlo staklo</string>
     <string name="layout_modern_sidebar_glass_light_desc">Svjetlije staklo koje više otkriva stranicu.</string>

@@ -7,7 +7,7 @@ Beside these, every screen's plain colours (`NuvioTheme.colors`, `Mui`) follow t
 
 ## Panels
 
-The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 91 in 61 files.
+The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 91 in 62 files.
 
 - `./`
   - `MainSidebarLegacy.kt`
@@ -78,7 +78,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `LicensesAttributionsScreen.kt`
   - `SettingsDesignSystem.kt`
   - `SupportersContributorsScreen.kt`
-  - `ThemeHome.kt` ×4
+  - `ThemeCloseUp.kt`
+  - `ThemeHome.kt` ×3
   - `ThemeSamplePage.kt`
 - `ui/screens/stream/`
   - `StreamScreenCard.kt`
@@ -654,7 +655,7 @@ Light edge of a small control at rest (`skinControlBorder`). 5 in 5 files.
 
 ## Side menu
 
-Highlighted entry (`skinNavFill`, `skinNavContent`). 39 in 15 files.
+Highlighted entry (`skinNavFill`, `skinNavContent`). 42 in 16 files.
 
 - `./`
   - `MainSidebarLegacy.kt` ×3
@@ -676,6 +677,7 @@ Highlighted entry (`skinNavFill`, `skinNavContent`). 39 in 15 files.
   - `HexColorDialog.kt` ×4
   - `SettingsDesignSystem.kt` ×2
   - `SettingsSearchField.kt` ×2
+  - `ThemeCloseUp.kt` ×3
   - `ThemeHome.kt` ×2
 - `youtube/`
   - `NuTubeDescriptionSheet.kt` ×2
@@ -735,12 +737,11 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 188 in 85 files.
+Other values of the theme (`NuvioTheme.skin`). 180 in 83 files.
 
 - `./`
-  - `MainActivity.kt`
-  - `MainSidebarLegacy.kt` ×4
-  - `MainSidebarModern.kt` ×2
+  - `MainSidebarLegacy.kt`
+  - `MainSidebarModern.kt`
   - `ModernSidebarBlurPanel.kt` ×2
 - `launcher/`
   - `TvLinkQuestion.kt` ×2
@@ -773,8 +774,6 @@ Other values of the theme (`NuvioTheme.skin`). 188 in 85 files.
   - `NuvioTabs.kt` ×6
   - `NuvioTile.kt` ×7
   - `SourceStatusFilterChip.kt`
-- `ui/navigation/`
-  - `PageBesideMenu.kt`
 - `ui/screens/collection/`
   - `CollectionManagementScreen.kt`
 - `ui/screens/detail/`
@@ -788,7 +787,7 @@ Other values of the theme (`NuvioTheme.skin`). 188 in 85 files.
   - `GearNowPlayingTile.kt` ×4
   - `HeroLandingActions.kt`
   - `HomeNowPlayingCard.kt`
-  - `HomeScreen.kt` ×2
+  - `HomeScreen.kt`
   - `HomeSettingsDrawer.kt` ×2
   - `HomeSportsCard.kt` ×5
   - `HomeTopBarHeader.kt` ×3
@@ -827,10 +826,10 @@ Other values of the theme (`NuvioTheme.skin`). 188 in 85 files.
   - `PlaybackBufferNetworkSettings.kt` ×2
   - `ProfileIdleSettingsSection.kt`
   - `SettingsDesignSystem.kt` ×7
-  - `SettingsScreen.kt` ×2
   - `SubtitleFontPicker.kt` ×2
+  - `ThemeCloseUp.kt` ×3
   - `ThemeColorPicker.kt`
-  - `ThemeHome.kt` ×7
+  - `ThemeHome.kt` ×5
   - `ThemePickerSettings.kt`
   - `ThemeSamplePage.kt`
   - `TopBarEditor.kt` ×6

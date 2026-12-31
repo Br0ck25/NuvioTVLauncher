@@ -419,7 +419,7 @@
     <string name="performance_mode_automatic_off">Tự động (Tắt)</string>
     <string name="performance_mode_on">Bật</string>
     <string name="performance_mode_off">Tắt</string>
-    <string name="appearance_launcher_theme">Chủ đề trình khởi chạy</string>
+    <string name="appearance_launcher_theme">Chủ đề chính</string>
     <string name="appearance_settings_theme">Chủ đề Cài đặt</string>
     <string name="appearance_settings_theme_subtitle">Giao diện các màn hình cài đặt và menu của chúng</string>
     <string name="theme_classic">Classic</string>

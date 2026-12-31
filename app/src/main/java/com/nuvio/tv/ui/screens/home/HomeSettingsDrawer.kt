@@ -56,6 +56,8 @@ import com.nuvio.tv.ui.components.clampedStep
 import com.nuvio.tv.ui.components.rememberAppMoveState
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.theme.PieceTheme
+import com.nuvio.tv.domain.model.SkinPiece
 import com.nuvio.tv.ui.util.quietTap
 import com.nuvio.tv.ui.util.spokenHeading
 
@@ -97,7 +99,7 @@ fun HomeSettingsDrawer(
     Dialog(
         onDismissRequest = handleBack,
         properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnBackPress = true, dismissOnClickOutside = true)
-    ) {
+    ) { PieceTheme(SkinPiece.QUICK_SETTINGS) {
         LaunchedEffect(mode) {
             repeat(2) { withFrameNanos { } }
             runCatching { first.requestFocus() }
@@ -216,7 +218,7 @@ fun HomeSettingsDrawer(
                 onHome = onDismiss
             )
         }
-    }
+    } }
 }
 
 /** The panel at Home's right side: quick settings, and the bell's notifications. */

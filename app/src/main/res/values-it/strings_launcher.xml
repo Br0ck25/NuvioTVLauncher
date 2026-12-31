@@ -425,7 +425,7 @@
     <string name="performance_mode_automatic_off">Automatica (disattivata)</string>
     <string name="performance_mode_on">Attiva</string>
     <string name="performance_mode_off">Disattivata</string>
-    <string name="appearance_launcher_theme">Tema del launcher</string>
+    <string name="appearance_launcher_theme">Tema principale</string>
     <string name="appearance_settings_theme">Tema delle impostazioni</string>
     <string name="appearance_settings_theme_subtitle">Aspetto delle schermate delle impostazioni e dei loro menu</string>
     <string name="theme_classic">Classic</string>

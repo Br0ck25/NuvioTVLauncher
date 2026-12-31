@@ -90,6 +90,8 @@ import com.nuvio.tv.ui.components.skinNavContent
 import com.nuvio.tv.ui.components.skinNavFill
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.theme.PieceTheme
+import com.nuvio.tv.domain.model.SkinPiece
 import com.nuvio.tv.ui.theme.accentBrush
 import com.nuvio.tv.ui.util.rememberDrawerItemFocusRequesters
 
@@ -144,7 +146,7 @@ internal fun LegacySidebarScaffold(
 
     val sidebarTokens = NuvioComponents.tokens.sidebar
     val closedDrawerWidth = if (sidebarCollapsed) NuvioTheme.spacing.none else classicSidebarWidth()
-    val pill = NuvioTheme.skin.sideMenuPill
+    val pill = NuvioTheme.sidebarSkin.sideMenuPill
     // Against the edge, the closed menu is only as wide as its entries and an even margin, so the icons stand in its middle.
     val itemInset = if (pill) SIDE_PILL_INSET else SIDE_BAR_INSET
     val openDrawerWidth = if (pill) sidebarTokens.legacyExpandedWidth + SIDE_PILL_MARGIN else sidebarTokens.itemWidth + itemInset * 2
@@ -253,7 +255,7 @@ internal fun LegacySidebarScaffold(
 
     ModalNavigationDrawer(
         drawerState = drawerState,
-        drawerContent = { drawerValue ->
+        drawerContent = { drawerValue -> PieceTheme(SkinPiece.SIDEBAR) {
             if (showSidebar || legacySidebarPresence > 0.01f) {
                 val barColor = NuvioTheme.colors.Background
                 // Clear over Home's artwork background, which is painted under the menu too.
@@ -422,7 +424,7 @@ internal fun LegacySidebarScaffold(
                     }
             }
         }
-        }
+        } }
     ) {
         // Applied per root destination (not on the NavHost container) so it only changes
         // with the collapse setting, never during a navigation transition.
@@ -535,7 +537,7 @@ private val SIDE_BAR_INSET = 6.dp
 /** How wide the closed menu is: the pill with its margin, or the entries with [SIDE_BAR_INSET] either side. */
 @Composable
 private fun classicSidebarWidth(): androidx.compose.ui.unit.Dp =
-    if (NuvioTheme.skin.sideMenuPill) NuvioTheme.sizes.avatars.md + SIDE_PILL_MARGIN + SIDE_PILL_INSET * 2
+    if (NuvioTheme.sidebarSkin.sideMenuPill) NuvioTheme.sizes.avatars.md + SIDE_PILL_MARGIN + SIDE_PILL_INSET * 2
     else NuvioTheme.sizes.avatars.md + SIDE_BAR_INSET * 2
 
 /** Between the menu and what a page starts with, whatever the page: room for a highlighted card to grow in. */
@@ -547,7 +549,7 @@ private val SIDE_PILL_GAP = 24.dp
 /** Where a page starts beside the menu when it keeps [PAGE_START_MARGIN] itself, so its content comes out that gap from it. */
 @Composable
 internal fun classicSidebarOffset(): androidx.compose.ui.unit.Dp =
-    classicSidebarWidth() + (if (NuvioTheme.skin.sideMenuPill) SIDE_PILL_GAP else SIDE_BAR_GAP) - PAGE_START_MARGIN
+    classicSidebarWidth() + (if (NuvioTheme.sidebarSkin.sideMenuPill) SIDE_PILL_GAP else SIDE_BAR_GAP) - PAGE_START_MARGIN
 
 /** From the pill's edge to its entries, the same on both sides whether it is open or not. */
 private val SIDE_PILL_INSET = 4.dp

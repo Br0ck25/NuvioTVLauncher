@@ -149,11 +149,11 @@ fun ThemeSettingsContent(
                 }
             }
 
-            if (!uiState.settingsFollows) SettingsGroupCard(modifier = Modifier.fillMaxWidth()) {
+            if (uiState.ownSkins.isNotEmpty()) SettingsGroupCard(modifier = Modifier.fillMaxWidth()) {
                 SettingsActionRow(
                     title = stringResource(R.string.look_one_theme),
                     subtitle = null,
-                    onClick = { viewModel.onEvent(ThemeSettingsEvent.SelectSettingsSkin(null)) }
+                    onClick = { viewModel.onEvent(ThemeSettingsEvent.UseOneTheme) }
                 )
             }
         }

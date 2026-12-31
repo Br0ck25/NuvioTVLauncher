@@ -79,6 +79,8 @@ import com.nuvio.tv.ui.theme.NuvioRadii
 import com.nuvio.tv.ui.components.SkinPanelKind
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.theme.PieceTheme
+import com.nuvio.tv.domain.model.SkinPiece
 import com.nuvio.tv.ui.util.rememberDrawerItemFocusRequesters
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.HazeInputScale
@@ -258,7 +260,7 @@ internal fun ModernSidebarScaffold(
         label = "sidebarSurfaceAlpha"
     )
     val blursLive = modernSidebarBlurEnabled && com.nuvio.tv.mobile.MobileMode.blursLive
-    val lightGlass = modernSidebarBlurEnabled && modernSidebarLightGlass && NuvioTheme.skin.panel == null
+    val lightGlass = modernSidebarBlurEnabled && modernSidebarLightGlass && NuvioTheme.sidebarSkin.panel == null
     val shouldApplySidebarHaze = showSidebar && blursLive
     val sidebarTransition = updateTransition(
         targetState = isSidebarExpanded,
@@ -559,48 +561,50 @@ internal fun ModernSidebarScaffold(
                     }
             ) {
                 if (showExpandedPanel) {
-                    ModernSidebarBlurPanel(
-                        drawerItems = drawerItems,
-                        selectedDrawerRoute = selectedDrawerRoute,
-                        keepSidebarFocusDuringCollapse = keepSidebarFocusDuringCollapse,
-                        sidebarLabelAlpha = sidebarLabelAlpha,
-                        sidebarIconScale = sidebarIconScale,
-                        sidebarExpandProgressState = sidebarExpandProgressState,
-                        blurEnabled = blursLive,
-                        stillBlur = modernSidebarBlurEnabled && !blursLive,
-                        lightGlass = lightGlass,
-                        sidebarHazeState = sidebarHazeState,
-                        panelShape = panelShape,
-                        drawerItemFocusRequesters = drawerItemFocusRequesters,
-                        onDrawerItemFocused = { focusedDrawerIndexState.intValue = it },
-                        onDrawerItemClick = click@{ targetRoute ->
-                            // An app shortcut opens the app; the menu closes behind it.
-                            drawerItems.firstOrNull { it.route == targetRoute }?.appPackage?.let {
+                    PieceTheme(SkinPiece.SIDEBAR) {
+                        ModernSidebarBlurPanel(
+                            drawerItems = drawerItems,
+                            selectedDrawerRoute = selectedDrawerRoute,
+                            keepSidebarFocusDuringCollapse = keepSidebarFocusDuringCollapse,
+                            sidebarLabelAlpha = sidebarLabelAlpha,
+                            sidebarIconScale = sidebarIconScale,
+                            sidebarExpandProgressState = sidebarExpandProgressState,
+                            blurEnabled = blursLive,
+                            stillBlur = modernSidebarBlurEnabled && !blursLive,
+                            lightGlass = lightGlass,
+                            sidebarHazeState = sidebarHazeState,
+                            panelShape = panelShape,
+                            drawerItemFocusRequesters = drawerItemFocusRequesters,
+                            onDrawerItemFocused = { focusedDrawerIndexState.intValue = it },
+                            onDrawerItemClick = click@{ targetRoute ->
+                                // An app shortcut opens the app; the menu closes behind it.
+                                drawerItems.firstOrNull { it.route == targetRoute }?.appPackage?.let {
+                                    pendingSidebarFocusRequest = false
+                                    isSidebarExpanded = false
+                                    sidebarCollapsePending = false
+                                    com.nuvio.tv.launcher.LauncherMenuActions.open(it)
+                                    return@click
+                                }
+                                // Live TV opens its list; its "‹ Live TV" row goes back.
+                                if (targetRoute == LIVE_TV_GROUP_ROUTE) {
+                                    if (drawerItems.none { it.isGroup && it.groupOpen }) pendingLiveTvListFocus = true
+                                    onToggleLiveTvGroup()
+                                    return@click
+                                }
+                                keyboardController?.hide()
+                                onNavigate(targetRoute)
+                                navigateToDrawerRoute(
+                                    navController = navController,
+                                    currentRoute = currentRoute,
+                                    targetRoute = targetRoute
+                                )
                                 pendingSidebarFocusRequest = false
                                 isSidebarExpanded = false
                                 sidebarCollapsePending = false
-                                com.nuvio.tv.launcher.LauncherMenuActions.open(it)
-                                return@click
+                                pendingContentFocusTransfer = currentRoute == targetRoute
                             }
-                            // Live TV opens its list; its "‹ Live TV" row goes back.
-                            if (targetRoute == LIVE_TV_GROUP_ROUTE) {
-                                if (drawerItems.none { it.isGroup && it.groupOpen }) pendingLiveTvListFocus = true
-                                onToggleLiveTvGroup()
-                                return@click
-                            }
-                            keyboardController?.hide()
-                            onNavigate(targetRoute)
-                            navigateToDrawerRoute(
-                                navController = navController,
-                                currentRoute = currentRoute,
-                                targetRoute = targetRoute
-                            )
-                            pendingSidebarFocusRequest = false
-                            isSidebarExpanded = false
-                            sidebarCollapsePending = false
-                            pendingContentFocusTransfer = currentRoute == targetRoute
-                        }
-                    )
+                        )
+                    }
                 }
             }
 
@@ -611,40 +615,42 @@ internal fun ModernSidebarScaffold(
             ) {
                 // On a sideways phone the picture touched the title: closer to the edge there
                 val pillStart = if (com.nuvio.tv.mobile.rememberIsCompact()) NuvioTheme.spacing.sm else NuvioTheme.spacing.lg - NuvioTheme.spacing.xxs
-                CollapsedSidebarPill(
-                    label = selectedDrawerItem.pillLabel ?: selectedDrawerItem.label,
-                    iconRes = selectedDrawerItem.iconRes,
-                    // The Guide page shows as "Live TV" in the pill.
-                    icon = if (selectedDrawerItem.route == Screen.LiveTv.route) Icons.Default.LiveTv else selectedDrawerItem.icon,
-                    iconOnly = (isFloatingPillIconOnly && !keepFloatingPillExpanded) ||
-                        selectedDrawerRoute == Screen.Search.route, // Its name would lie over the search box
-                    blurEnabled = blursLive,
-                    lightGlass = lightGlass,
-                    hazeState = if (blursLive) sidebarHazeState else null,
-                    modifier = Modifier
-                        .align(Alignment.TopStart)
-                        .offset {
-                            IntOffset(
-                                pillStart.roundToPx(),
-                                (NuvioTheme.spacing.lg + sidebarDeflateOffsetY).roundToPx()
-                            )
+                PieceTheme(SkinPiece.SIDEBAR) {
+                    CollapsedSidebarPill(
+                        label = selectedDrawerItem.pillLabel ?: selectedDrawerItem.label,
+                        iconRes = selectedDrawerItem.iconRes,
+                        // The Guide page shows as "Live TV" in the pill.
+                        icon = if (selectedDrawerItem.route == Screen.LiveTv.route) Icons.Default.LiveTv else selectedDrawerItem.icon,
+                        iconOnly = (isFloatingPillIconOnly && !keepFloatingPillExpanded) ||
+                            selectedDrawerRoute == Screen.Search.route, // Its name would lie over the search box
+                        blurEnabled = blursLive,
+                        lightGlass = lightGlass,
+                        hazeState = if (blursLive) sidebarHazeState else null,
+                        modifier = Modifier
+                            .align(Alignment.TopStart)
+                            .offset {
+                                IntOffset(
+                                    pillStart.roundToPx(),
+                                    (NuvioTheme.spacing.lg + sidebarDeflateOffsetY).roundToPx()
+                                )
+                            }
+                            .graphicsLayer {
+                                val progress = sidebarExpandProgressState.value
+                                val presence = sidebarPresenceState.value
+                                alpha = (1f - progress) * presence
+                                translationX = -(1f - presence) * 80.dp.toPx()
+                                val s = 0.9f + (0.1f * (1f - progress))
+                                scaleX = s
+                                scaleY = s
+                                transformOrigin = TransformOrigin(0f, 0f)
+                            },
+                        onExpand = {
+                            isSidebarExpanded = true
+                            sidebarCollapsePending = false
+                            pendingSidebarFocusRequest = true
                         }
-                        .graphicsLayer {
-                            val progress = sidebarExpandProgressState.value
-                            val presence = sidebarPresenceState.value
-                            alpha = (1f - progress) * presence
-                            translationX = -(1f - presence) * 80.dp.toPx()
-                            val s = 0.9f + (0.1f * (1f - progress))
-                            scaleX = s
-                            scaleY = s
-                            transformOrigin = TransformOrigin(0f, 0f)
-                        },
-                    onExpand = {
-                        isSidebarExpanded = true
-                        sidebarCollapsePending = false
-                        pendingSidebarFocusRequest = true
-                    }
-                )
+                    )
+                }
             }
         }
     }

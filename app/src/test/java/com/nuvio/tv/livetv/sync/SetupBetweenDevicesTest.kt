@@ -11,6 +11,8 @@ import com.nuvio.tv.data.mediaserver.MemoryServerPersistence
 import com.nuvio.tv.data.mediaserver.ServerConnection
 import com.nuvio.tv.data.mediaserver.ServerProvider
 import com.nuvio.tv.data.mediaserver.ServerRepository
+import com.nuvio.tv.domain.model.SkinPiece
+import com.nuvio.tv.domain.model.ThemeChoice
 import com.nuvio.tv.domain.model.AppSkin
 import com.nuvio.tv.domain.model.AppTheme
 import com.nuvio.tv.domain.model.BlackBackground
@@ -125,7 +127,7 @@ class SetupBetweenDevicesTest {
         fun shareLook() = here { SharingPolicy.saveNow(lookFields.fold(SharingPolicy.current) { rules, field -> rules.manage(field, profile.value) }) }
         fun looks(change: suspend ThemeDataStore.() -> Unit) = here { runBlocking { look.change() } }
         /** The theme, accent color and black background it wears. */
-        fun wears() = here { runBlocking { Triple(look.skins.first().first.key, look.themeSelection.first().theme, look.blackBackground.first()) } }
+        fun wears() = here { runBlocking { Triple(look.skins.first().launcher.key, look.themeSelection.first().theme, look.blackBackground.first()) } }
         fun drop() = here { runBlocking { prefs.updateCustomGroups { emptyList() } } }
         fun part(part: SyncPart, on: Boolean) = here { cloud.setPart(part, on) }
 
@@ -340,6 +342,27 @@ class SetupBetweenDevicesTest {
         tv.looks { setPhoneSameAsTv(true) }
         tv.sync(); phone.sync(); phone2.sync()
         assertEquals(listOf(couch, couch, couch), listOf(tv, phone, phone2).map { it.wears() })
+    }
+
+    @Test fun `each piece's own theme reaches the other devices`() {
+        val tv = Device("tv", 1, looks = true); val phone = Device("phone", 1, phone = true, looks = true)
+        fun Device.own() = here { runBlocking { look.skins.first().own } }
+        assertEquals(emptyMap<SkinPiece, ThemeChoice>(), tv.own())
+        tv.looks { setOwnSkin(AppSkin.GLASS, SkinPiece.SIDEBAR); setOwnSkin(AppSkin.MATERIAL, SkinPiece.SETTINGS, SkinPiece.QUICK_SETTINGS) }
+        tv.shareLook(); tv.connect(); phone.connect()
+        val couch = mapOf<SkinPiece, ThemeChoice>(SkinPiece.SETTINGS to AppSkin.MATERIAL, SkinPiece.SIDEBAR to AppSkin.GLASS, SkinPiece.QUICK_SETTINGS to AppSkin.MATERIAL)
+        assertEquals(couch, phone.own())
+
+        // The bar is the phone's; the rest is the TV's until phones have a theme of their own.
+        phone.looks { setOwnSkin(AppSkin.GLASS, SkinPiece.MENU_BAR); setPhoneSameAsTv(false); setOwnSkin(null, SkinPiece.SIDEBAR) }
+        phone.sync(); tv.sync()
+        assertEquals(couch, tv.own())
+        assertEquals(couch - SkinPiece.SIDEBAR + (SkinPiece.MENU_BAR to AppSkin.GLASS), phone.own())
+        assertEquals(AppSkin.GLASS, tv.here { runBlocking { tv.look.phoneLook.first().menuBar } })
+        tv.looks { setOwnSkin(null, *SkinPiece.entries.toTypedArray()) }
+        tv.sync(); phone.sync()
+        assertEquals(emptyMap<SkinPiece, ThemeChoice>(), tv.own())
+        assertEquals(couch - SkinPiece.SIDEBAR + (SkinPiece.MENU_BAR to AppSkin.GLASS), phone.own())
     }
 
     @Test fun `an older version keeps the phone's theme for the others`() {

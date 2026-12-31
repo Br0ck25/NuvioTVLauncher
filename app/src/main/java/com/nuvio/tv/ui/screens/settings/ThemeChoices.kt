@@ -138,6 +138,7 @@ internal fun AddThemeRow(count: Int) {
 @Composable
 internal fun BlackBackgroundDialog(selected: BlackBackground, onSelected: (BlackBackground) -> Unit, onDismiss: () -> Unit) = SettingsSingleChoiceDialog(
     title = stringResource(R.string.look_black_background),
+    subtitle = stringResource(R.string.look_black_about),
     options = BlackBackground.entries.map { SettingsPickerOption(it, stringResource(it.label), it.about?.let { about -> stringResource(about) }) },
     selectedValue = selected,
     onOptionSelected = {
@@ -178,11 +179,11 @@ private val BlackBackground.about: Int?
         BlackBackground.EVERYTHING -> R.string.appearance_amoled_surfaces_mode_subtitle
     }
 
-/** A theme to pick: a small Home in it, its name and a tick on the one in use. */
+/** A theme to pick: what it changes, drawn in it, its name and a tick on the one in use. */
 @Composable
 private fun ThemePicture(skin: ThemeChoice, phone: Boolean, isSelected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val name = skin.shownName()
     PictureChoice(name, isSelected, onClick, modifier, Modifier.width(if (phone) 112.dp else 168.dp)) {
-        SkinPreview(skin) { ThemeHome(name, Modifier.fillMaxWidth(), HomeLook(phone = phone)) }
+        SkinPreview(skin) { ThemeCloseUp(Modifier.fillMaxWidth(), HomeLook(phone = phone)) }
     }
 }

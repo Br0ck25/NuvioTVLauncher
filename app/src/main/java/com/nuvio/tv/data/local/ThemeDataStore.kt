@@ -13,6 +13,8 @@ import com.nuvio.tv.domain.model.AppTheme
 import com.nuvio.tv.domain.model.BlackBackground
 import com.nuvio.tv.domain.model.CustomThemeColors
 import com.nuvio.tv.domain.model.SettingsUiStyle
+import com.nuvio.tv.domain.model.SkinPiece
+import com.nuvio.tv.domain.model.SkinSet
 import com.nuvio.tv.domain.model.ThemeChoice
 import com.nuvio.tv.domain.model.ThemeSelection
 import com.nuvio.tv.mobile.MobileMode
@@ -38,7 +40,10 @@ private class LookKeys(
     val launcherSkin: Preferences.Key<String>,
     val settingsSkin: Preferences.Key<String>,
     /** Whether Settings has the launcher's theme. Unset: it did if both were the same. */
-    val settingsFollows: Preferences.Key<Boolean>
+    val settingsFollows: Preferences.Key<Boolean>,
+    /** The pieces' own themes. Unset: the launcher's. */
+    val sidebarSkin: Preferences.Key<String>,
+    val quickSettingsSkin: Preferences.Key<String>
 )
 
 /** What phones and tablets wear when they have a look of their own ([ThemeDataStore.phoneLook]). */
@@ -47,11 +52,13 @@ data class PhoneLook(
     val sameAsTv: Boolean,
     val skin: ThemeChoice,
     val selection: ThemeSelection,
-    val black: BlackBackground
+    val black: BlackBackground,
+    /** The menu bar's own theme; null: [skin]. */
+    val menuBar: ThemeChoice? = null
 )
 
 /**
- * The look of a profile: theme, accent color, black background and Settings' theme. Phones and tablets have the TV's until
+ * The look of a profile: theme, accent color, black background and the pieces' own themes. Phones and tablets have the TV's until
  * they get one of their own ([setPhoneSameAsTv]), which is saved next to it, so every device knows both.
  */
 @Singleton
@@ -70,15 +77,19 @@ class ThemeDataStore @Inject constructor(
     private val tv = LookKeys(
         stringPreferencesKey("selected_theme"), stringPreferencesKey("custom_theme_colors"),
         booleanPreferencesKey("amoled_mode"), booleanPreferencesKey("amoled_surfaces_mode"),
-        stringPreferencesKey("launcher_skin"), stringPreferencesKey("settings_skin"), booleanPreferencesKey("settings_theme_follows")
+        stringPreferencesKey("launcher_skin"), stringPreferencesKey("settings_skin"), booleanPreferencesKey("settings_theme_follows"),
+        stringPreferencesKey("sidebar_skin"), stringPreferencesKey("quick_settings_skin")
     )
     private val phone = LookKeys(
         stringPreferencesKey("phone_selected_theme"), stringPreferencesKey("phone_custom_theme_colors"),
         booleanPreferencesKey("phone_amoled_mode"), booleanPreferencesKey("phone_amoled_surfaces_mode"),
-        stringPreferencesKey("phone_launcher_skin"), stringPreferencesKey("phone_settings_skin"), booleanPreferencesKey("phone_settings_theme_follows")
+        stringPreferencesKey("phone_launcher_skin"), stringPreferencesKey("phone_settings_skin"), booleanPreferencesKey("phone_settings_theme_follows"),
+        stringPreferencesKey("phone_sidebar_skin"), stringPreferencesKey("phone_quick_settings_skin")
     )
     /** Whether phones and tablets have a look of their own. Unset: the TV's. */
     private val phoneOwnKey = booleanPreferencesKey("phone_theme_own")
+    /** Only a phone has a menu bar, so there is one for both looks. */
+    private val menuBarSkinKey = stringPreferencesKey("phone_menu_bar_skin")
     private val fontKey = stringPreferencesKey("selected_font")
     private val settingsUiStyleKey = stringPreferencesKey("settings_ui_style")
     private val myThemesKey = stringPreferencesKey("my_themes")
@@ -88,6 +99,14 @@ class ThemeDataStore @Inject constructor(
 
     private fun Preferences.settingsFollows(keys: LookKeys): Boolean =
         this[keys.settingsFollows] ?: ((this[keys.settingsSkin] ?: AppSkin.CLASSIC.key) == (this[keys.launcherSkin] ?: AppSkin.CLASSIC.key))
+
+    /** What [piece]'s own theme is saved as; null: it has the launcher's. */
+    private fun Preferences.ownSkin(piece: SkinPiece, keys: LookKeys): String? = when (piece) {
+        SkinPiece.SETTINGS -> if (settingsFollows(keys)) null else this[keys.settingsSkin] ?: AppSkin.CLASSIC.key
+        SkinPiece.SIDEBAR -> this[keys.sidebarSkin]
+        SkinPiece.QUICK_SETTINGS -> this[keys.quickSettingsSkin]
+        SkinPiece.MENU_BAR -> this[menuBarSkinKey].takeIf { MobileMode.isPhoneDevice(context) }
+    }
 
     private fun Preferences.selection(keys: LookKeys) = ThemeSelection(
         theme = this[keys.theme]?.let { name -> AppTheme.entries.firstOrNull { it.name == name } },
@@ -100,7 +119,11 @@ class ThemeDataStore @Inject constructor(
     val phoneLook: Flow<PhoneLook> = profileManager.activeProfileId.flatMapLatest { pid ->
         factory.get(pid, FEATURE).data.map { prefs ->
             val keys = if (prefs[phoneOwnKey] == true) phone else tv
-            PhoneLook(prefs[phoneOwnKey] != true, MyThemes.choice(prefs[keys.launcherSkin], MyThemes.decode(prefs[myThemesKey])), prefs.selection(keys), prefs.black(keys))
+            val mine = MyThemes.decode(prefs[myThemesKey])
+            PhoneLook(
+                prefs[phoneOwnKey] != true, MyThemes.choice(prefs[keys.launcherSkin], mine), prefs.selection(keys), prefs.black(keys),
+                prefs[menuBarSkinKey]?.let { MyThemes.choice(it, mine) }
+            )
         }.distinctUntilChanged()
     }
 
@@ -110,6 +133,7 @@ class ThemeDataStore @Inject constructor(
             if (!same && prefs[phone.launcherSkin] == null) {
                 fun <T> copy(key: (LookKeys) -> Preferences.Key<T>) { prefs[key(tv)]?.let { prefs[key(phone)] = it } }
                 copy { it.theme }; copy { it.customColors }; copy { it.amoled }; copy { it.amoledSurfaces }; copy { it.settingsSkin }; copy { it.settingsFollows }
+                copy { it.sidebarSkin }; copy { it.quickSettingsSkin }
                 prefs[phone.launcherSkin] = prefs[tv.launcherSkin] ?: AppSkin.CLASSIC.key
             }
             prefs[phoneOwnKey] = !same
@@ -161,21 +185,17 @@ class ThemeDataStore @Inject constructor(
         factory.get(pid, FEATURE).data.map { it[myThemesKey] }.distinctUntilChanged().map(MyThemes::decode)
     }
 
-    /** The themes (Classic, Glass, an added one) of the launcher and of Settings. */
-    val skins: Flow<Pair<ThemeChoice, ThemeChoice>> = profileManager.activeProfileId.flatMapLatest { pid ->
+    /** The themes (Classic, Glass, an added one) of the launcher and of the pieces with one of their own. */
+    val skins: Flow<SkinSet> = profileManager.activeProfileId.flatMapLatest { pid ->
         factory.get(pid, FEATURE).data.map { prefs ->
             val keys = prefs.mine()
-            Triple(prefs[keys.launcherSkin], prefs[if (prefs.settingsFollows(keys)) keys.launcherSkin else keys.settingsSkin], prefs[myThemesKey])
-        }.distinctUntilChanged().map { (launcher, settings, saved) ->
+            val own = SkinPiece.entries.mapNotNull { piece -> prefs.ownSkin(piece, keys)?.let { piece to it } }.toMap()
+            Triple(prefs[keys.launcherSkin], own, prefs[myThemesKey])
+        }.distinctUntilChanged().map { (launcher, own, saved) ->
             // Most profiles use a built-in theme: the added ones are read only for one of them.
-            val mine = if (listOf(launcher, settings).any { it?.startsWith(MyTheme.PREFIX) == true }) MyThemes.decode(saved) else emptyList()
-            MyThemes.choice(launcher, mine) to MyThemes.choice(settings, mine)
+            val mine = if ((own.values + launcher).any { it?.startsWith(MyTheme.PREFIX) == true }) MyThemes.decode(saved) else emptyList()
+            SkinSet(MyThemes.choice(launcher, mine), own.mapValues { MyThemes.choice(it.value, mine) })
         }
-    }
-
-    /** Whether Settings is drawn in the launcher's theme ("Same as Theme"). */
-    val settingsFollows: Flow<Boolean> = profileManager.activeProfileId.flatMapLatest { pid ->
-        factory.get(pid, FEATURE).data.map { it.settingsFollows(it.mine()) }.distinctUntilChanged()
     }
 
     /** Changes this device's look, or with [forPhone] the one phones and tablets have of their own. */
@@ -191,10 +211,22 @@ class ThemeDataStore @Inject constructor(
         if (follows) prefs[keys.settingsSkin] = skin.key // A device on an older version reads only this
     }
 
-    /** A theme of its own for Settings; null: the launcher's. */
-    suspend fun setSettingsSkin(skin: ThemeChoice?) = edit { prefs, keys ->
-        prefs[keys.settingsFollows] = skin == null
-        prefs[keys.settingsSkin] = skin?.key ?: prefs[keys.launcherSkin] ?: AppSkin.CLASSIC.key
+    /** A theme of its own for each of [pieces]; null: the launcher's. */
+    suspend fun setOwnSkin(skin: ThemeChoice?, vararg pieces: SkinPiece) = edit { prefs, keys ->
+        for (piece in pieces) when (piece) {
+            SkinPiece.SETTINGS -> {
+                prefs[keys.settingsFollows] = skin == null
+                prefs[keys.settingsSkin] = skin?.key ?: prefs[keys.launcherSkin] ?: AppSkin.CLASSIC.key
+            }
+            SkinPiece.SIDEBAR -> prefs.setOrRemove(keys.sidebarSkin, skin)
+            SkinPiece.QUICK_SETTINGS -> prefs.setOrRemove(keys.quickSettingsSkin, skin)
+            // A TV has none: one theme everywhere there leaves the phones' alone.
+            SkinPiece.MENU_BAR -> if (MobileMode.isPhoneDevice(context)) prefs.setOrRemove(menuBarSkinKey, skin)
+        }
+    }
+
+    private fun MutablePreferences.setOrRemove(key: Preferences.Key<String>, skin: ThemeChoice?) {
+        if (skin == null) remove(key) else this[key] = skin.key
     }
 
     /** Adds [theme], or updates the one of its name and maker. Null: there is no room. */
@@ -208,11 +240,12 @@ class ThemeDataStore @Inject constructor(
         return added
     }
 
-    /** The launcher goes back to Classic if it used it, and Settings to the launcher's theme. */
+    /** The launcher goes back to Classic if it used it, and the pieces to the launcher's theme. */
     suspend fun removeTheme(theme: MyTheme) {
         store().edit { prefs ->
             val saved = prefs[myThemesKey]
             prefs[myThemesKey] = MyThemes.encode(MyThemes.decode(saved).filterNot { it.id == theme.id }, MyThemes.removed(saved) + theme.id)
+            for (key in listOf(menuBarSkinKey) + listOf(tv, phone).flatMap { listOf(it.sidebarSkin, it.quickSettingsSkin) }) if (prefs[key] == theme.key) prefs.remove(key)
             for (keys in listOf(tv, phone)) {
                 if (theme.key != prefs[keys.launcherSkin] && theme.key != prefs[keys.settingsSkin]) continue
                 val follows = prefs.settingsFollows(keys) || prefs[keys.settingsSkin] == theme.key

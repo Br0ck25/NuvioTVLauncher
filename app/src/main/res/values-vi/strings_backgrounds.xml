@@ -8,9 +8,7 @@
     <string name="layout_background_mode_cinematic_desc">Phiên bản mềm, mờ của hình ảnh phủ kín trang.</string>
     <string name="layout_background_mode_dominant_color">Màu chủ đạo</string>
     <string name="layout_background_mode_dominant_color_desc">Trang lấy màu chính của hình ảnh.</string>
-    <string name="layout_modern_sidebar_glass_sub">Chọn kiểu hiển thị của thanh bên trên trang.</string>
     <string name="layout_modern_sidebar_glass_none_desc">Đặc, không làm mờ.</string>
-    <string name="layout_modern_sidebar_glass_dark">Kính tối</string>
     <string name="layout_modern_sidebar_glass_dark_desc">Làm mờ và làm tối trang phía sau thanh bên.</string>
     <string name="layout_modern_sidebar_glass_light">Kính sáng</string>
     <string name="layout_modern_sidebar_glass_light_desc">Kính sáng hơn, để lộ trang nhiều hơn.</string>

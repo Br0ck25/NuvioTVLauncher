@@ -8,6 +8,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.test.junit4.createComposeRule
 import com.nuvio.tv.domain.model.AppSkin
 import com.nuvio.tv.domain.model.AppTheme
+import com.nuvio.tv.domain.model.SkinPiece
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -58,6 +59,32 @@ class ArtworkAccentTest {
 
         ArtworkAccent.leave(PAGE)
         compose.waitUntil(10_000) { compose.runOnIdle { highlight } == own }
+        assertEquals(drawn, page)
+    }
+
+    /** The side menu in Material over a Classic page: its own theme, in the picture's colours, and the page knows it is there. */
+    @Test
+    fun `a piece with a theme of its own follows the picture too`() {
+        page = 0
+        val seen = mutableListOf<AppSkin>()
+        compose.setContent {
+            NuvioTheme(appTheme = AppTheme.OCEAN, ownSkins = mapOf(SkinPiece.SIDEBAR to AppSkin.MATERIAL)) {
+                Page()
+                PieceTheme(SkinPiece.SIDEBAR) { Part() }
+                val out = listOf(NuvioTheme.skin, NuvioTheme.sidebarSkin).map { it.id }
+                SettingsTheme { PieceTheme(SkinPiece.QUICK_SETTINGS) {
+                    val within = listOf(NuvioTheme.skin, NuvioTheme.sidebarSkin).map { it.id }
+                    SideEffect { seen.clear(); seen += out + within }
+                } }
+            }
+        }
+        val own = compose.runOnIdle { highlight }
+        val drawn = page
+        assertEquals(listOf(AppSkin.CLASSIC, AppSkin.MATERIAL, AppSkin.CLASSIC, AppSkin.MATERIAL), seen)
+
+        ArtworkAccent.show(PAGE, picture(fire))
+        compose.waitUntil(10_000) { compose.runOnIdle { highlight } != own }
+        assertTrue(ArtworkAccent.sameHue(fire, highlight))
         assertEquals(drawn, page)
     }
 

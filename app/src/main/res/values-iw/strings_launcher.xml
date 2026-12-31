@@ -428,7 +428,7 @@
     <string name="performance_mode_automatic_off">אוטומטי (כבוי)</string>
     <string name="performance_mode_on">פועל</string>
     <string name="performance_mode_off">כבוי</string>
-    <string name="appearance_launcher_theme">ערכת נושא של המשגר</string>
+    <string name="appearance_launcher_theme">ערכת הנושא הראשית</string>
     <string name="appearance_settings_theme">ערכת נושא להגדרות</string>
     <string name="appearance_settings_theme_subtitle">מראה מסכי ההגדרות והתפריטים שלהם</string>
     <string name="theme_classic">Classic</string>

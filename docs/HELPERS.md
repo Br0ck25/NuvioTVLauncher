@@ -708,6 +708,7 @@ to change a line, change the KDoc.
   - `LocalPlainPalette`: The colour theme before a theme draws it, for [SkinPreview].
   - `NuvioTheme()`
   - `SettingsTheme()`: Settings pages and everything that opens from them use the theme picked for Settings (docs/THEMES.md).
+  - `PieceTheme()`: [content] is [piece], in its own theme if it has one.
   - `SkinPreview()`: [content] in the theme [choice], whatever theme is on.
   - `NuvioTheme`
 - `ThemeColors.kt`

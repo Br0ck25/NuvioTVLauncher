@@ -1,7 +1,7 @@
 package com.nuvio.tv
 
 import com.nuvio.tv.domain.model.AppFont
-import com.nuvio.tv.domain.model.AppSkin
+import com.nuvio.tv.domain.model.SkinSet
 import com.nuvio.tv.domain.model.AppTheme
 import com.nuvio.tv.domain.model.CardDepthStyle
 import com.nuvio.tv.domain.model.CustomThemeColors
@@ -32,7 +32,7 @@ internal data class MainUiPrefs(
     val fastHorizontalNavigationEnabled: Boolean = false,
     val composeHighlighterEnabled: Boolean = false,
     val settingsUiStyle: SettingsUiStyle = SettingsUiStyle.CLASSIC,
-    val launcherSkin: com.nuvio.tv.domain.model.ThemeChoice = AppSkin.CLASSIC, val settingsSkin: com.nuvio.tv.domain.model.ThemeChoice = AppSkin.CLASSIC,
+    val skins: SkinSet = SkinSet(),
     val cardDepthStyle: CardDepthStyle = CardDepthStyle(),
     val landscapePosterMode: Boolean = false,
     val alwaysBackdropWithLogo: Boolean = false

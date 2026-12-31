@@ -422,7 +422,7 @@
     <string name="performance_mode_automatic_off">Автоматично (изкл.)</string>
     <string name="performance_mode_on">Вкл.</string>
     <string name="performance_mode_off">Изкл.</string>
-    <string name="appearance_launcher_theme">Тема на launcher</string>
+    <string name="appearance_launcher_theme">Основна тема</string>
     <string name="appearance_settings_theme">Тема на настройките</string>
     <string name="appearance_settings_theme_subtitle">Вид на екраните с настройки и менютата им</string>
     <string name="theme_classic">Classic</string>

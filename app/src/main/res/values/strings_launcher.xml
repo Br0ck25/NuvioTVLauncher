@@ -612,7 +612,7 @@
     <string name="performance_mode_off">Off</string>
 
     <!-- Themes: how menus, buttons and panels are drawn. Picked apart for the launcher and for Settings. -->
-    <string name="appearance_launcher_theme">Launcher Theme</string>
+    <string name="appearance_launcher_theme">Main Theme</string>
     <string name="appearance_settings_theme">Settings Theme</string>
     <string name="appearance_settings_theme_subtitle">How the settings screens and their menus look</string>
     <string name="theme_classic">Classic</string>
@@ -693,8 +693,8 @@
     <string name="ambient_mode_album_subtitle">Which folder of photos to show, on this device or a USB drive.</string>
     <string name="ambient_mode_album_all">All Photos</string>
     <string name="ambient_mode_album_missing">Not Found</string>
-    <string name="side_menu_logo">Logo</string>
-    <string name="side_menu_logo_desc">"The Nuvio Launcher logo at the top of the side menu, in the color picked for the app icon."</string>
+    <string name="side_menu_logo">Show Logo</string>
+    <string name="side_menu_logo_desc">The Nuvio Launcher logo at the top of the sidebar</string>
     <string name="launcher_settings_interface_size">Interface Size</string>
     <string name="launcher_settings_interface_size_desc">How big everything on Home is. Smaller fits more on screen. Your app tile and poster sizes still count.</string>
     <string name="launcher_settings_text_size">Text Size</string>

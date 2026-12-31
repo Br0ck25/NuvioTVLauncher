@@ -425,7 +425,7 @@
     <string name="performance_mode_automatic_off">Automat (oprit)</string>
     <string name="performance_mode_on">Pornit</string>
     <string name="performance_mode_off">Oprit</string>
-    <string name="appearance_launcher_theme">Tema launcherului</string>
+    <string name="appearance_launcher_theme">Tema principală</string>
     <string name="appearance_settings_theme">Tema setărilor</string>
     <string name="appearance_settings_theme_subtitle">Aspectul ecranelor de setări și al meniurilor lor</string>
     <string name="theme_classic">Classic</string>

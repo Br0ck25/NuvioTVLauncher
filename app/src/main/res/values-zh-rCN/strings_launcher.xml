@@ -419,7 +419,7 @@
     <string name="performance_mode_automatic_off">自动（关）</string>
     <string name="performance_mode_on">开</string>
     <string name="performance_mode_off">关</string>
-    <string name="appearance_launcher_theme">启动器主题</string>
+    <string name="appearance_launcher_theme">主要主题</string>
     <string name="appearance_settings_theme">设置主题</string>
     <string name="appearance_settings_theme_subtitle">设置界面及其菜单的外观</string>
     <string name="theme_classic">Classic</string>
