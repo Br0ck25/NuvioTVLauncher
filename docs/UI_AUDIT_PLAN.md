@@ -65,8 +65,6 @@ A tablet counts as one only if it has a real touchscreen. In tests, set `MobileM
 - Builds hold ARM code only. An x86_64 emulator needs `-PlivetvTestAbi=x86_64` in place of `-PdevAbi`; this hasn't been tried for this plan, so check that the APK
   contains `lib/x86_64`. If it doesn't work, use an ARM emulator, or an x86_64 image that runs ARM apps.
 - `.gitignore` ignores `scripts/*` except listed files. A new script needs its own `!scripts/<name>` line.
-- `gen_map.py --check` crashes in a fresh clone until the base commit is fetched:
-  `git fetch --depth=1 https://github.com/homelessbrian/NuvioPlusIPTV.git "$(cut -d' ' -f1 UPSTREAM_BASE)"`
 - Unit tests and builds must use the same `-P` flags, or everything recompiles.
 - `docs/LAUNCHER_RULES.md` section 5 names tests that sometimes fail in a full run. Run those alone before calling them broken.
 - The original Nuvio screens keep their layout and written-out sizes. A baseline entry is a clue, not a bug: change it only if it looks or behaves wrong.

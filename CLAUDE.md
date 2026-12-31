@@ -27,6 +27,7 @@ These rules apply to everyone who changes the code, people and AI tools alike (`
 - APK size trims live in `app/launcher.gradle`, and CI fails if they regress (`docs/LAUNCHER_RULES.md` section 3).
 - Panels, menus and highlights follow the user's theme (Classic or Glass): draw them with the shared pieces in `docs/THEMES.md`, then run `scripts/gen_theme_surfaces.py` (CI checks it).
 - After adding or removing a file, or changing a shared helper, run `scripts/gen_map.py`. CI fails if `docs/MAP.md` or `docs/HELPERS.md` is stale, or any source file passes 1,500 lines (or grows past its size in `scripts/file_size_baseline.txt`; after a split, `scripts/gen_map.py --sizes-update`).
+- Before every push, after committing or merging, run `bash scripts/before_push.sh` (seconds): it rewrites the generated lists and runs CI's quick checks. Commit what it rewrote and fix what it names; a failed check emails John and Brock. Never push past it with `--no-verify`.
 - Don't trigger builds or push unless asked.
 
 ## Working rules
