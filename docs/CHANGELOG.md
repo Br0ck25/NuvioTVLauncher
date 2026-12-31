@@ -6,6 +6,9 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Material theme: new look, closer to a Pixel. Menus are nearly black instead of bright, and the side menu, the tabs and the settings menus each have a pastel of their own.
+- Material theme: on Home, a title's page and nuTube, the menus, tabs and highlights take their colors from the picture you rest on. Elsewhere, and in Performance Mode, they follow your Appearance color.
+- Material theme: a pinned app's icon in the side menu no longer looks black when you highlight it.
 - Recordings: a profile can now save its recordings to a folder or network share of its own. Turn on Own Recording Folder for This Profile in Settings, Live TV, Recordings. Until you do, every profile keeps using the same folder.
 - Music: a song that plays the wrong version or the wrong artist can be corrected. Hold OK on it (press and hold on a phone), choose Fix Song Match, and pick the right one from YouTube Music or search for it. Your pick is used everywhere that song is, and on your other devices.
 - Setup: every page on the TV now opens with a button highlighted, Setup Sync's too, and the first page starts on Skip Launcher Setup.

@@ -76,7 +76,7 @@ fun Modifier.skinPanel(
     borderWidth: Dp = NuvioTheme.spacing.hairline,
     kind: SkinPanelKind = SkinPanelKind.FLOATING
 ): Modifier {
-    val panel = NuvioTheme.skin.panel
+    val panel = NuvioTheme.partSkin.panel
     if (panel == null) {
         val filled = this.clip(shape).background(fill, shape)
         return if (border == null) filled else filled.border(borderWidth, border, shape)
@@ -155,7 +155,7 @@ fun Modifier.skinCard(shape: Shape, fill: Color): Modifier {
 /** The [skinPanel] of a list in its page (the guide's), drawn [out] around it: the list itself keeps its place and size. */
 @Composable
 fun Modifier.skinPanelAround(shape: Shape, out: PaddingValues): Modifier {
-    val panel = NuvioTheme.skin.panel ?: return this
+    val panel = NuvioTheme.partSkin.panel ?: return this
     if (NuvioTheme.colors.blackSurfaces) return this
     val edge = NuvioTheme.spacing.hairline
     return drawBehind {
@@ -198,7 +198,7 @@ fun skinRestFill(classic: Color): Color = NuvioTheme.skin.pages?.raised ?: class
 /** Fill of a highlighted button, row or tile whose own look only gains a ring: the theme's highlight, or [classic]. */
 @Composable
 fun skinFocusFill(classic: Color): Color =
-    if (NuvioTheme.skin.controlFocusRing != null) NuvioTheme.colors.FocusBackground else classic
+    NuvioTheme.partSkin.run { if (controlFocusRing != null) palette.focusBackground else classic }
 
 /**
  * Edge of a highlighted button, row or tile: the theme's bright ring, or the accent ring. On a control that is [filled]
@@ -206,7 +206,7 @@ fun skinFocusFill(classic: Color): Color =
  */
 @Composable
 fun skinControlRing(width: Dp, alpha: Float = 1f, filled: Boolean = false): BorderStroke {
-    val ring = NuvioTheme.skin.controlFocusRing ?: return NuvioTheme.focusRing.border(width, alpha)
+    val ring = NuvioTheme.partSkin.controlFocusRing ?: return NuvioTheme.focusRing.border(width, alpha)
     // Never a hairline: it has to be seen from the sofa.
     return BorderStroke(width.coerceAtLeast(NuvioTheme.spacing.xxs), (if (filled) NuvioTheme.colors.TextPrimary else ring).copy(alpha = alpha))
 }
@@ -230,8 +230,8 @@ fun skinNavContent(focused: Boolean, classic: Color, selected: Boolean = false):
 
 @Composable
 private fun skinNavEntry(focused: Boolean, selected: Boolean) = when {
-    focused -> NuvioTheme.skin.navFocus
-    selected -> NuvioTheme.skin.navSelected
+    focused -> NuvioTheme.partSkin.navFocus
+    selected -> NuvioTheme.partSkin.navSelected
     else -> null
 }
 

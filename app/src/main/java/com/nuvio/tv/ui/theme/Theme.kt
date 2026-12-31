@@ -5,6 +5,8 @@ import com.nuvio.tv.mobile.mobileSemanticTap
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
@@ -82,6 +84,12 @@ private class SkinColors(palette: ThemeColorPalette, amoledMode: Boolean, amoled
     )
 }
 
+/**
+ * The skin in the highlighted picture's colours ([ArtworkAccent]); null: the theme's own. Not static, so that a change redraws
+ * only the parts that read it ([NuvioTheme.partSkin]) and never the whole page.
+ */
+private val LocalPictureSkin = compositionLocalOf<NuvioSkin?> { null }
+
 /** The text styles in the font picked in Settings, before a theme puts its own on the headings. */
 @OptIn(ExperimentalTvMaterial3Api::class)
 private val LocalPlainTypography = staticCompositionLocalOf { NuvioTypography }
@@ -122,9 +130,18 @@ fun NuvioTheme(
     ) {
         ProvideSkinColors(launcherColors) {
             com.nuvio.tv.livetv.ui.syncModernLook()
-            androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSize().mobileSemanticTap()) { content() } // Finger taps reach TV buttons
+            ProvidePictureSkin(launcherColors, palette, launcherSkin) {
+                androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSize().mobileSemanticTap()) { content() } // Finger taps reach TV buttons
+            }
         }
     }
+}
+
+/** A place of its own, as it runs again with each change of the picture's colours: [content] and the theme round it don't. */
+@Composable
+private fun ProvidePictureSkin(colors: SkinColors, palette: ThemeColorPalette, choice: ThemeChoice, content: @Composable () -> Unit) {
+    val skin by ArtworkAccent.skinFor(colors.scheme.skin, palette) { NuvioSkins.of(choice, it) }
+    CompositionLocalProvider(LocalPictureSkin provides skin, content = content)
 }
 
 /** Settings pages and everything that opens from them use the theme picked for Settings (docs/THEMES.md). */
@@ -160,6 +177,7 @@ private fun ProvideSkinColors(colors: SkinColors, content: @Composable () -> Uni
     val textStyles = remember(typography) { buildNuvioTextStyles(typography) }
     CompositionLocalProvider(
         LocalNuvioColors provides scheme,
+        LocalPictureSkin provides null,
         LocalNuvioExtendedColors provides colors.extended,
         LocalThemePalette provides scheme.skin.palette,
         LocalNuvioFocusRingStyle provides colors.focusRing,
@@ -206,6 +224,12 @@ object NuvioTheme {
         @ReadOnlyComposable
         get() = LocalNuvioColors.current.skin
 
+    /** [skin] in the colours of the highlighted picture, where the theme follows it: for the shared parts (panels, tabs, highlights). */
+    val partSkin: NuvioSkin
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalPictureSkin.current ?: skin
+
     val extendedColors: NuvioExtendedColors
         @Composable
         @ReadOnlyComposable
@@ -246,7 +270,7 @@ object NuvioTheme {
     val focusRing: NuvioFocusRingStyle
         @Composable
         @ReadOnlyComposable
-        get() = LocalNuvioFocusRingStyle.current
+        get() = LocalPictureSkin.current?.ringStyle ?: LocalNuvioFocusRingStyle.current
 
     val layout: NuvioLayoutTokens
         get() = NuvioLayout.tokens

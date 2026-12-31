@@ -118,6 +118,7 @@ fun YouTubeScreen(
     val error by viewModel.error.collectAsState()
     val cardMenu by viewModel.menu.collectAsState()
     val searchFilterFocus = remember { FocusRequester() }
+    DisposableEffect(Unit) { onDispose { com.nuvio.tv.ui.theme.ArtworkAccent.leave(NUTUBE_PAGE) } }
     // Links, search results and Open Channel on a saved video in Downloads come here.
     LaunchedEffect(viewModel) {
         NuTubeLinks.pending.collect { link ->

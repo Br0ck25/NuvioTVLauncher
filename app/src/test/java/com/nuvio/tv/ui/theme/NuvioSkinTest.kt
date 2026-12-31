@@ -11,6 +11,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import kotlin.math.abs
 import kotlin.math.hypot
 
 class NuvioSkinTest {
@@ -64,19 +65,40 @@ class NuvioSkinTest {
         assertEquals(Color.hsl(SkinToneMixer.DEFAULT_HUE, .90f, .82f).seenHue(), white.secondary.seenHue(), 3f)
     }
 
-    /** Pastel, never grey: the pages, the cards and the side menu carry the accent's colour whatever it is. */
+    private fun colour(c: Color) = c.convert(ColorSpaces.Oklab).let { hypot(it.green, it.blue) }
+    private fun apart(a: Color, b: Color) = abs(a.seenHue() - b.seenHue()).let { minOf(it, 360f - it) }
+
+    /** Nearly black with a breath of colour: a TV shows anything stronger as a wall of it. */
     @Test
-    fun `Material's surfaces and side menu are coloured`() {
-        fun colour(c: Color) = c.convert(ColorSpaces.Oklab).let { hypot(it.green, it.blue) }
+    fun `Material's large areas are dark and barely coloured`() {
         AppTheme.entries.forEach { accent ->
             val base = ThemeColors.getColorPalette(accent)
             val skin = NuvioSkins.of(AppSkin.MATERIAL, base)
-            val menu = SkinToneMixer(base).color(NuvioSkins.spec(AppSkin.MATERIAL).panel!!.fillResting.stops.single().second)
-            assertTrue("$accent card ${skin.palette.backgroundCard}", colour(skin.palette.backgroundCard) > 0.035f)
-            assertTrue("$accent side menu $menu", colour(menu) > 0.05f)
-            assertTrue("$accent icons", contrast(skin.navIcon!!, menu) >= 4.5f)
-            skin.navSelected!!.let { assertTrue("$accent page you are on", contrast(it.content, it.fill) >= 4.5f) }
+            val panel = NuvioSkins.spec(AppSkin.MATERIAL).panel!!
+            val menus = listOf(panel.fill, panel.fillResting).map { SkinToneMixer(base).color(it.stops.single().second) }
+            (menus + skin.palette.background + skin.palette.backgroundCard).forEach {
+                assertTrue("$accent $it is coloured", colour(it) > 0.004f)
+                assertTrue("$accent $it is quiet", colour(it) < 0.03f)
+                assertTrue("$accent $it is dark", contrast(Color.White, it) >= 12f)
+            }
+            assertTrue("$accent icons", contrast(skin.navIcon!!, menus[1]) >= 4.5f)
+            menus.forEach { assertTrue("$accent menu icons", contrast(skin.menuIcon!!, it) >= 4.5f) }
+            listOf(skin.navSelected!!, skin.tab!!, skin.tabSelected!!).forEach { assertTrue("$accent $it", contrast(it.content, it.fill) >= 4.5f) }
         }
+    }
+
+    @Test
+    fun `Material's parts have hues of their own`() {
+        listOf(ThemeColors.Ocean, ThemeColors.Crimson, ThemeColors.Emerald, ThemeColors.Violet, ThemeColors.Amber, ThemeColors.Rose).forEach { base ->
+            val skin = NuvioSkins.of(AppSkin.MATERIAL, base)
+            val highlight = skin.navFocus!!.fill
+            assertTrue("tabs", apart(highlight, skin.tabSelected!!.fill) >= 25f)
+            assertTrue("menus", apart(highlight, skin.menuIcon!!) >= 60f)
+        }
+        // The pairs Google's spec gives blue: lavender and green.
+        val blue = NuvioSkins.of(AppSkin.MATERIAL, ThemeColors.Ocean)
+        assertEquals(291f, blue.tabSelected!!.fill.seenHue(), 6f)
+        assertEquals(155f, blue.menuIcon!!.seenHue(), 6f)
     }
 
     /** The highlight has to be seen from the sofa, and its text read, in every theme with one of its own. */
@@ -126,7 +148,7 @@ class NuvioSkinTest {
     @Test
     fun `Material's chosen tab stands out from the others`() {
         val skin = NuvioSkins.of(AppSkin.MATERIAL, ThemeColors.Ocean)
-        val tab = skin.navSelected!!
+        val tab = skin.tabSelected!!
         assertTrue("from the others", contrast(tab.fill, skin.palette.backgroundCard) >= 2.5f)
         assertTrue("from the page", contrast(tab.fill, skin.palette.background) >= 3f)
         assertTrue("its name", contrast(tab.content, tab.fill) >= 4.5f)

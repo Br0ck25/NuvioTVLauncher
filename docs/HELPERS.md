@@ -580,6 +580,9 @@ to change a line, change the KDoc.
 
 ## ui/theme
 
+- `ArtworkAccent.kt`
+  - `ArtworkAccent`: The picture that is highlighted, for a theme whose shared parts take their colours from it (docs/THEMES.md, "Colours from the picture").
+  - `FollowArtwork()`: While this is on screen, the picture at [url] is the highlighted one ([ArtworkAccent]); null: this has none to show.
 - `Color.kt`
   - `NuvioSurfaceColors`
   - `NuvioTextColors`
@@ -664,6 +667,7 @@ to change a line, change the KDoc.
   - `ReadableOn`: The colours beside the palette that have to be read on it.
 - `SkinTone.kt`
   - `SkinTone`: One colour of a theme.
+  - `SkinHue`: The hues that go with an accent, from Google's 2025 colour spec (material-color-utilities, Apache 2.0): which way and how far round the wheel depends on the...
   - `SkinPaint`: A colour, or several running into each other: from the top down, or from corner to corner ([diagonal]).
   - `SkinPageLight`: The page's background, lit in places: how much of [light] is mixed in, from corner to corner.
   - `SkinToneMixer`: Works out a theme's [SkinTone]s for one accent.

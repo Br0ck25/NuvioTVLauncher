@@ -133,7 +133,7 @@ fun NuvioTabLook(text: String, selected: Boolean, focused: Boolean, modifier: Mo
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         style = androidx.tv.material3.MaterialTheme.typography.labelLarge,
-        color = if (focused) NuvioButtonColors.focusedContent else if (selected) skinTabInk() else NuvioTheme.colors.TextPrimary,
+        color = if (focused) NuvioButtonColors.focusedContent else if (selected) skinTabInk() else NuvioTheme.partSkin.tab?.content ?: NuvioTheme.colors.TextPrimary,
         modifier = modifier
             .graphicsLayer {
                 val lifted = 1f + (nuvioLift(size.width.toDp(), most) - 1f) * lift
@@ -144,7 +144,7 @@ fun NuvioTabLook(text: String, selected: Boolean, focused: Boolean, modifier: Mo
                 when {
                     focused -> NuvioButtonColors.focusedContainer
                     selected -> skinTabFill()
-                    else -> NuvioTheme.colors.BackgroundCard
+                    else -> skinTabRest()
                 },
                 shape
             )
@@ -216,13 +216,17 @@ val NUVIO_SUB_TAB_HEIGHT = 28.dp
 internal fun skinTabFill(): Color = when {
     NuvioTheme.skin.outlinedTabs -> NuvioTheme.colors.FocusRing.copy(alpha = 0.12f)
     LocalGlassButtons.current -> NuvioTheme.colors.TextPrimary.copy(alpha = GLASS_SELECTED_ALPHA)
-    else -> NuvioTheme.skin.navSelected?.fill ?: NuvioTheme.colors.FocusBackground
+    else -> NuvioTheme.partSkin.run { tabSelected ?: navSelected }?.fill ?: NuvioTheme.colors.FocusBackground
 }
+
+/** Fill of a tab at rest. */
+@Composable
+private fun skinTabRest(): Color = NuvioTheme.partSkin.tab?.fill?.takeUnless { NuvioTheme.colors.blackSurfaces } ?: NuvioTheme.colors.BackgroundCard
 
 /** Text and icon of the tab you are on. */
 @Composable
 internal fun skinTabInk(): Color = if (NuvioTheme.skin.outlinedTabs) NuvioTheme.colors.FocusRing
-    else NuvioTheme.skin.navSelected?.content?.takeUnless { LocalGlassButtons.current } ?: NuvioTheme.colors.TextPrimary
+    else NuvioTheme.partSkin.run { tabSelected ?: navSelected }?.content?.takeUnless { LocalGlassButtons.current } ?: NuvioTheme.colors.TextPrimary
 
 /** Edge of a tab at rest: the accent's round the one you are on where the theme outlines it. */
 @Composable
@@ -236,10 +240,10 @@ object NuvioTabDefaults {
      * tabs sitting together in one bubble), text in the primary colour.
      */
     @Composable
-    fun colors(selected: Boolean, rest: androidx.compose.ui.graphics.Color = buttonRest(NuvioTheme.colors.BackgroundCard)): ButtonColors =
+    fun colors(selected: Boolean, rest: androidx.compose.ui.graphics.Color = buttonRest(skinTabRest())): ButtonColors =
         ButtonDefaults.colors(
             containerColor = if (selected) skinTabFill() else rest,
-            contentColor = if (selected) skinTabInk() else NuvioTheme.colors.TextPrimary,
+            contentColor = if (selected) skinTabInk() else NuvioTheme.partSkin.tab?.content ?: NuvioTheme.colors.TextPrimary,
             focusedContainerColor = NuvioButtonColors.focusedContainer,
             focusedContentColor = NuvioButtonColors.focusedContent,
             disabledContainerColor = NuvioTheme.colors.DisabledContainer

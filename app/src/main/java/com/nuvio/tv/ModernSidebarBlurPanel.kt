@@ -211,6 +211,7 @@ internal fun ModernSidebarBlurPanel(
                         icon = item.icon,
                         appIcon = item.appIcon,
                         isApp = item.appPackage != null,
+                        settings = item.route == com.nuvio.tv.ui.navigation.Screen.Settings.route,
                         nowPlaying = item.nowPlaying,
                         selected = selectedDrawerRoute == item.route,
                         accentWhenSelected = !lightGlass,
@@ -290,6 +291,8 @@ private fun SidebarNavigationItem(
     icon: ImageVector?,
     appIcon: androidx.compose.ui.graphics.ImageBitmap? = null,
     isApp: Boolean = false,
+    /** Settings has an icon colour of its own in some themes. */
+    settings: Boolean = false,
     nowPlaying: Boolean = false,
     selected: Boolean,
     accentWhenSelected: Boolean,
@@ -306,7 +309,7 @@ private fun SidebarNavigationItem(
     var isFocused by remember { mutableStateOf(false) }
     val colors = NuvioTheme.colors
     val shape = RoundedCornerShape(NuvioRadii.tokens.full)
-    val palette = NuvioTheme.palette
+    val palette = NuvioTheme.partSkin.palette
     val accentColor = palette.secondary
     val backgroundColorTarget = skinNavFill(isFocused, when {
         isFocused && selected -> accentColor.copy(alpha = 0.28f)
@@ -337,7 +340,7 @@ private fun SidebarNavigationItem(
     val iconTintTarget = skinNavContent(isFocused, when {
         selected && accentWhenSelected -> Color.White
         selected || isFocused -> colors.TextPrimary
-        else -> colors.text.onOverlay
+        else -> (if (settings) NuvioTheme.partSkin.menuIcon else NuvioTheme.partSkin.navIcon.takeIf { NuvioTheme.partSkin.menuIcon != null }) ?: colors.text.onOverlay
     })
     val animatedIconTint by animateColorAsState(
         targetValue = iconTintTarget,
