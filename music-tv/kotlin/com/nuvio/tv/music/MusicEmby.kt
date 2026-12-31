@@ -54,12 +54,13 @@ class MusicEmbyStore internal constructor(private val library: MusicRuntime) {
         if (prefs != null) return
         val store = library.musicSecurePreferences.open(context, PREFS)
         prefs = store
-        _config.value = EmbyMusicConfig(
-            server = store.getString(KEY_SERVER, "").orEmpty(),
-            isJellyfin = store.getBoolean(KEY_JELLYFIN, false),
-            userId = store.getString(KEY_USER, "").orEmpty(),
-            token = store.getString(KEY_TOKEN, "").orEmpty(),
-        )
+        _config.value = config(store)
+    }
+
+    /** Setup Sync wrote another device's sign-in, or sign-out, here. */
+    @Synchronized
+    internal fun signInSynced() {
+        prefs?.let { _config.value = config(it) }
     }
 
     /**
@@ -102,8 +103,10 @@ class MusicEmbyStore internal constructor(private val library: MusicRuntime) {
 
     fun disconnect(context: Context) {
         init(context)
-        prefs?.edit()?.clear()?.apply()
+        // Blank rather than gone: signed out, which the other devices are to follow.
+        prefs?.edit()?.clear()?.putString(KEY_TOKEN, "")?.apply()
         _config.value = EmbyMusicConfig()
+        MusicLibrarySync.changed()
     }
 
     /** The server's music albums, newest first. */
@@ -200,6 +203,7 @@ class MusicEmbyStore internal constructor(private val library: MusicRuntime) {
             ?.putString(KEY_TOKEN, config.token)
             ?.apply()
         _config.value = config
+        MusicLibrarySync.changed()
     }
 
     private fun request(
@@ -275,7 +279,7 @@ class MusicEmbyStore internal constructor(private val library: MusicRuntime) {
         const val PREFIX = "emby:"
 
         // The file older versions kept it in, so MusicImport finds it.
-        private const val PREFS = "nuvio_music_emby"
+        internal const val PREFS = "nuvio_music_emby"
         private const val KEY_SERVER = "server"
         private const val KEY_JELLYFIN = "jellyfin"
         private const val KEY_USER = "user"
@@ -285,6 +289,27 @@ class MusicEmbyStore internal constructor(private val library: MusicRuntime) {
         private const val AUTH_HEADER = "X-Emby-Authorization"
         private const val DEVICE_ID = "nuvio-one-tv"
         private val JSON_MEDIA_TYPE = "application/json".toMediaType()
+
+        private fun config(store: SharedPreferences) = EmbyMusicConfig(
+            server = store.getString(KEY_SERVER, "").orEmpty(),
+            isJellyfin = store.getBoolean(KEY_JELLYFIN, false),
+            userId = store.getString(KEY_USER, "").orEmpty(),
+            token = store.getString(KEY_TOKEN, "").orEmpty(),
+        )
+
+        /** How the sign-in travels ([MusicLibrarySync]). Blank once signed out; null when nobody ever signed in here. */
+        internal fun read(store: SharedPreferences): String? {
+            if (!store.contains(KEY_TOKEN)) return null
+            val config = config(store).takeIf { it.configured } ?: return ""
+            return JSONObject().put(KEY_SERVER, config.server).put(KEY_JELLYFIN, config.isJellyfin)
+                .put(KEY_USER, config.userId).put(KEY_TOKEN, config.token).toString()
+        }
+
+        internal fun write(store: SharedPreferences, value: String) {
+            val new = if (value.isBlank()) JSONObject() else JSONObject(value)
+            store.edit().putString(KEY_SERVER, new.optString(KEY_SERVER)).putBoolean(KEY_JELLYFIN, new.optBoolean(KEY_JELLYFIN))
+                .putString(KEY_USER, new.optString(KEY_USER)).putString(KEY_TOKEN, new.optString(KEY_TOKEN)).commit()
+        }
 
         internal fun apiRoot(isJellyfin: Boolean) = if (isJellyfin) "" else "/emby"
 

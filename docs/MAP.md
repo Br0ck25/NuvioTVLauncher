@@ -739,6 +739,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DriveSetupFile.kt`: DriveSetupFile
 - `LauncherDeviceBackup.kt`: LauncherDeviceBackup
 - `LauncherSettingsSync.kt`: LauncherSettingsSync
+- `MediaServerMerge.kt`: MediaServerMerge
 - `MusicListMerge.kt`: MusicListMerge
 - `NuTubeListMerge.kt`: NuTubeListMerge
 - `SetupDevices.kt`: SetupDevice, SetupDevices
@@ -1967,6 +1968,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicBetweenDevicesTest.kt`: MusicBetweenDevicesTest
 - `MusicHomeRowsSyncTest.kt`: MusicHomeRowsSyncTest
 - `NuTubeListMergeTest.kt`: NuTubeListMergeTest
+- `SetupBetweenDevicesTest.kt`: SetupBetweenDevicesTest
 - `SetupLockTest.kt`: SetupLockTest
 - `SetupVaultDialogsTest.kt`: SetupVaultDialogsTest
 - `SetupVaultServerTest.kt`: SetupVaultServerTest
@@ -3428,7 +3430,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ServerResultValues.kt`: ServerResultValues
 - `ServerStore.kt`: ServerPersistence, StoredServers, AndroidServerPersistence
 - `ServerStreams.kt`: ServerStreamSource, ServerStreams
-- `ServerSync.kt`: SyncedServer, SyncedLibrary, ServerSyncSnapshot, RefusedServerTypes, toSyncPayload(), serverKey(), mergeSyncedServers(), toSynced(), toConnection()
+- `ServerSync.kt`: SyncedServer, SyncedLibrary, ServerSyncSnapshot, SetupServers, RefusedServerTypes, toSyncPayload(), serverKey(), mergeSyncedServers(), toSynced(), toConnection()
 - `ServerUserStateProjection.kt`: ServerUserStateProjection
 - `ServerWatched.kt`: ServerWatchMark, ServerWatched
 

@@ -178,6 +178,25 @@ class MusicLibrarySyncTest {
     }
 
     @Test
+    fun `an Emby or Jellyfin sign-in goes along the same way`() {
+        val emby = LauncherSettingsSync.PREFIX + "music_library/1.emby"
+        assertFalse("never signed in here", export().has(emby))
+        val there = JSONObject().put("t", "str").put("v", JSONObject("""{"server":"http://box:8096","jellyfin":true,"user":"ann","token":"secret"}""").toString())
+        restore(JSONObject().put(emby, there))
+        val store = MusicRuntime(1, AccountScope.MUSIC).musicEmby.apply { init(app) }
+        assertEquals(EmbyMusicConfig("http://box:8096", true, "ann", "secret"), store.config.value)
+        val base = export()
+        assertEquals("nothing to pass on again", there.getString("v"), base.getJSONObject(emby).getString("v"))
+        assertEquals(SyncPart.LOGINS, SyncParts.partOf(emby))
+        assertFalse(JSONObject(base.toString()).also(MusicListMerge::dropSignIns).has(emby))
+
+        var told = 0
+        MusicLibrarySync.observe { told++ }.use { store.disconnect(app) }
+        assertEquals(1, told)
+        assertEquals("signed out everywhere", "", MusicListMerge.merge(emby, base, export(), base)!!.getString("v"))
+    }
+
+    @Test
     fun `only another account forgets what is known of the last one`() {
         val likes = java.io.File(app.filesDir, "music_spotify_likes.json_p1")
         restore(JSONObject().put(spotify, signedIn("one", "Ann")))
