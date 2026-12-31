@@ -12,6 +12,7 @@ Everything since 1.3.0-beta.3.
 - Music's queue on a TV shows whole songs only, and holding Down jumps to Add Songs.
 - Music's Info tab: the monthly listeners fit, More Info stands in for a cut-off bio, and OK on the album opens it for more songs.
 - Music's Now Playing: the seek bar stays in its place as the time counts up.
+- nuTube on phones: on Subs, tap a channel at the top to see only its videos, and tap it again to open the channel. All, or Back, brings every channel back.
 - Apps in the gear panel: a highlighted app under Recent Apps now has an outline, like the apps below it, instead of turning white.
 - Glass theme: a highlighted app pill, in the gear panel, on the Apps page or on Home, is a clean outline. Its glow no longer turns it gray behind the name.
 - Home: app pills are always the wide size, also with Portrait app cards, so names such as YouTube are no longer cut to a few letters.
@@ -213,12 +214,14 @@ Everything since 1.3.0-beta.3.
 - Poster names too long for their place fade out while they scroll instead of being cut off mid-word.
 - Starting a movie, episode, nuTube video or channel from your phone while it's connected to the TV now opens the phone's remote by itself, on the page about what's playing.
 - Typing on the TV from a connected phone: the phone's keyboard now opens for every text box on the TV, Settings' search included, also on TVs that don't tell apps their own keyboard is up. Typing on the TV works as before.
+- Phone remote: a YouTube video with comments turned off opens on Up Next, without a Comments button.
+- Phones: the line under the list of TVs to play on is clearer about opening the app on your TV when it isn't listed.
 - Phone remote: the TV's name at the top opens the list of TVs to connect to, on every page of the remote. The Switch TV row is gone, and the switch between what's playing and the remote is now a small one beside the name.
 - Phone remote, Music: tap the cover for the album and the artist's name for the artist. A heart likes the song (filled if it's already in Liked Songs), and Add to Playlist is beside it.
 - Phone remote, Music: Add Songs searches for songs right in the remote, and adds them without closing it.
 - Phone remote: a YouTube channel's page shows its videos instead of "Nothing here yet", and a page that couldn't load offers Try Again.
 - Phone remote: a long music queue no longer drops the connection to the TV.
-- Phones: an X hides the bar for connecting to a TV. Play on TV is then a button beside your name at the top of More, and Connect to TV Bar in Settings > Menu Bar brings the bar back.
+- Phones: an X hides the bar for connecting to a TV. Play on TV is then a button beside your name at the top of More that opens the list of TVs, and Connect to TV Bar in Settings > Menu Bar brings the bar back.
 - Modern Sidebar is now on by default on a TV. If you switched it off yourself it stays off; to go back to the classic sidebar, turn it off in Settings > Sidebar.
 - Manage Add-ons shows its title again with Modern Sidebar on.
 - The modern sidebar is now dark, blurred glass by default on TVs and on tablets held sideways (Android 8 or newer). Performance Mode turns the blur off, and Modern Sidebar Blur in Settings > Sidebar, now on tablets too, switches it.

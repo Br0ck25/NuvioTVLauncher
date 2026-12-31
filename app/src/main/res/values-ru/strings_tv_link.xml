@@ -27,7 +27,7 @@
     <string name="tv_link_party_open">Гости могут добавлять песни</string>
     <string name="tv_link_party_ask">Сначала одобрять песни</string>
     <string name="tv_link_switch">Сменить телевизор</string>
-    <string name="tv_link_not_listed">Не видите свой телевизор? Откройте на нём Nuvio Launcher.</string>
+    <string name="tv_link_not_listed">Если вашего телевизора нет в списке, откройте на нём %1$s.</string>
     <string name="tv_link_asleep">%1$s в режиме ожидания. Нажмите любую кнопку, чтобы включить.</string>
     <string name="tv_link_box_start">Управлять другими приложениями</string>
     <string name="tv_link_box_code">Введите код, показанный на телевизоре.</string>

@@ -27,7 +27,7 @@
     <string name="tv_link_party_open">Låt gäster lägga till låtar</string>
     <string name="tv_link_party_ask">Godkänn låtar först</string>
     <string name="tv_link_switch">Byt TV</string>
-    <string name="tv_link_not_listed">Ser du inte din TV? Öppna Nuvio Launcher på den.</string>
+    <string name="tv_link_not_listed">Öppna %1$s på din TV om du inte ser den i listan.</string>
     <string name="tv_link_asleep">%1$s är i viloläge. Tryck på valfri knapp för att väcka den.</string>
     <string name="tv_link_box_start">Styr andra appar</string>
     <string name="tv_link_box_code">Skriv koden som visas på TV:n.</string>

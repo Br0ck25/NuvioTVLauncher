@@ -27,7 +27,7 @@
     <string name="tv_link_party_open">Gäste dürfen Songs hinzufügen</string>
     <string name="tv_link_party_ask">Songs zuerst freigeben</string>
     <string name="tv_link_switch">TV wechseln</string>
-    <string name="tv_link_not_listed">Dein TV fehlt? Öffne Nuvio Launcher darauf.</string>
+    <string name="tv_link_not_listed">Öffne %1$s auf deinem TV, wenn er nicht in der Liste steht.</string>
     <string name="tv_link_asleep">%1$s ist im Standby. Drücke eine beliebige Taste, um es aufzuwecken.</string>
     <string name="tv_link_box_start">Andere Apps steuern</string>
     <string name="tv_link_box_code">Gib den Code ein, der auf dem TV steht.</string>

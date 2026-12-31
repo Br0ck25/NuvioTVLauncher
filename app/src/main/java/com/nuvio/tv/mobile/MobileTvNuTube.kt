@@ -74,7 +74,7 @@ private enum class NuTubePart(val label: Int) {
     CHAT(R.string.nutube_live_chat), COMMENTS(R.string.nutube_comments), CHAPTERS(R.string.player_chapters), NEXT(R.string.playback_section_up_next)
 }
 
-/** The nuTube video on the TV, looked up here with this phone's own nuTube account: its comments first (a live one's chat), its chapters and what comes next. */
+/** The nuTube video on the TV, looked up here with this phone's own nuTube account: its comments first (a live one's chat; what comes next with comments off), its chapters and what comes next. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun ColumnScope.TvNuTubePage(tv: PhoneTvState, send: (PhoneSays) -> Unit, viewModel: YouTubePlayerViewModel, browse: @Composable () -> YouTubeViewModel) {
@@ -84,9 +84,9 @@ internal fun ColumnScope.TvNuTubePage(tv: PhoneTvState, send: (PhoneSays) -> Uni
     val state = if (loaded.info == null || loaded.info?.videoId == id) loaded else YtPlayerState(loading = true)
     val info = state.info
     LaunchedEffect(id) { viewModel.load(id) }
-    LaunchedEffect(info?.videoId) {
+    LaunchedEffect(info?.videoId, info?.commentsKey) {
         if (info == null) return@LaunchedEffect
-        if (state.comments.isEmpty() && info.liveChatKey == null) viewModel.loadComments()
+        if (state.comments.isEmpty() && info.liveChatKey == null && info.commentsKey != null) viewModel.loadComments()
         viewModel.loadRelated()
     }
     DisposableEffect(info?.liveChatKey) {
@@ -94,10 +94,15 @@ internal fun ColumnScope.TvNuTubePage(tv: PhoneTvState, send: (PhoneSays) -> Uni
         onDispose { viewModel.stopChat() }
     }
     val parts = listOfNotNull(
-        if (info?.liveChatKey != null) NuTubePart.CHAT else NuTubePart.COMMENTS, NuTubePart.CHAPTERS.takeIf { !info?.chapters.isNullOrEmpty() }, NuTubePart.NEXT
+        when {
+            info?.liveChatKey != null -> NuTubePart.CHAT
+            info != null && info.commentsKey == null -> null // Comments are off
+            else -> NuTubePart.COMMENTS
+        },
+        NuTubePart.CHAPTERS.takeIf { !info?.chapters.isNullOrEmpty() }, NuTubePart.NEXT
     )
     var picked by remember(id) { mutableStateOf<NuTubePart?>(null) }
-    val part = picked?.takeIf { it in parts } ?: parts.first()
+    val part = picked?.takeIf { it in parts } ?: parts.first { it != NuTubePart.CHAPTERS }
     // Over the keyboard there is only room for the comments.
     val typing = WindowInsets.isImeVisible
     val seek = { to: Long -> send(PhoneSays.Seek(to)) }

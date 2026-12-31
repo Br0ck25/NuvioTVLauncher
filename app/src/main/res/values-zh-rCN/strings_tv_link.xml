@@ -27,7 +27,7 @@
     <string name="tv_link_party_open">允许客人添加歌曲</string>
     <string name="tv_link_party_ask">先批准歌曲</string>
     <string name="tv_link_switch">切换电视</string>
-    <string name="tv_link_not_listed">没看到您的电视？请在电视上打开 Nuvio Launcher。</string>
+    <string name="tv_link_not_listed">如果列表中没有您的电视，请在电视上打开 %1$s。</string>
     <string name="tv_link_asleep">%1$s 处于待机状态。按任意按钮唤醒。</string>
     <string name="tv_link_box_start">控制其他应用</string>
     <string name="tv_link_box_code">输入电视上显示的代码。</string>

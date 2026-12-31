@@ -27,7 +27,7 @@
     <string name="tv_link_party_open">Cho phép khách thêm bài hát</string>
     <string name="tv_link_party_ask">Duyệt bài hát trước</string>
     <string name="tv_link_switch">Đổi TV</string>
-    <string name="tv_link_not_listed">Không thấy TV của bạn? Hãy mở Nuvio Launcher trên TV đó.</string>
+    <string name="tv_link_not_listed">Nếu không thấy TV của bạn trong danh sách, hãy mở %1$s trên TV.</string>
     <string name="tv_link_asleep">%1$s đang ở chế độ chờ. Nhấn nút bất kỳ để bật.</string>
     <string name="tv_link_box_start">Điều khiển ứng dụng khác</string>
     <string name="tv_link_box_code">Nhập mã hiển thị trên TV.</string>

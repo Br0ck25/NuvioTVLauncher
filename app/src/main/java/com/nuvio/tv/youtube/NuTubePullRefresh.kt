@@ -28,6 +28,7 @@ internal fun YouTubeViewModel.pullRefresh() {
                 tabCache.remove(page.tab)
                 lastFeedLoadedAt = 0L
                 selectTab(page.tab, keepShowing = true)
+                if (page.tab == YtTab.SUBSCRIPTIONS) refreshSubsChannel(page)
             } else again?.invoke()
             loadJob?.join()
             val now = _state.value

@@ -138,13 +138,17 @@ internal fun MobileNuTubeChannel(channel: NuTubeChannel, viewModel: YouTubeViewM
 
 /** Under the header while a tab has no videos to show: the wait, or why there are none. */
 @Composable
-internal fun ChannelTabNote(page: YtUiState, viewModel: YouTubeViewModel) = Column(
+internal fun ChannelTabNote(page: YtUiState, viewModel: YouTubeViewModel) =
+    if (page.loading) Box(Modifier.fillMaxWidth().padding(NuvioTheme.spacing.xl), Alignment.Center) { LoadingIndicator() }
+    else NothingHere(page.error) { viewModel.retryPage() }
+
+/** No videos came: [error] or that there is nothing, and Try Again. */
+@Composable
+internal fun NothingHere(error: String?, onRetry: () -> Unit) = Column(
     Modifier.fillMaxWidth().padding(NuvioTheme.spacing.xl), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
 ) {
-    if (page.loading) LoadingIndicator() else {
-        Text(page.error ?: stringResource(R.string.nutube_nothing_here), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary)
-        PageWideButton(stringResource(R.string.nutube_try_again), { viewModel.retryPage() }, Modifier.fillMaxWidth())
-    }
+    Text(error ?: stringResource(R.string.nutube_nothing_here), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary)
+    PageWideButton(stringResource(R.string.nutube_try_again), onRetry, Modifier.fillMaxWidth())
 }
 
 /** A post from the channel: who and when, what it says (a tap opens a long one), its picture and likes. */
