@@ -27,12 +27,18 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.nuvio.tv.R
 import com.nuvio.tv.core.tvlink.Refusal
 import com.nuvio.tv.core.tvlink.TvLinkHost
+import com.nuvio.tv.core.launcher.LauncherHostEntryPoint
 import com.nuvio.tv.core.tvlink.TvLinkHost.Answer
 import com.nuvio.tv.ui.testing.TabletPill
 import com.nuvio.tv.ui.testing.asTelevision
 import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.domain.model.AppSkin
 import com.nuvio.tv.ui.theme.NuvioTheme
+import dagger.hilt.android.EntryPointAccessors
+import io.mockk.every
+import io.mockk.mockk
+import io.mockk.mockkStatic
+import io.mockk.unmockkStatic
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
@@ -134,7 +140,10 @@ class TvLinkQuestionTest {
     @Test @Config(qualifiers = "iw-w960dp-h540dp-land-xhdpi") fun `over a video in Hebrew`() = overVideo("hebrew", allowKey = KeyEvent.KEYCODE_DPAD_LEFT)
 
     @Test fun `a phone tried again is always asked about, but not right after a second Don't Allow`() {
-        TvLinkHost.start(RuntimeEnvironment.getApplication())
+        // The bare application has none of the app's own parts, and the watch party is one.
+        mockkStatic(EntryPointAccessors::class)
+        every { EntryPointAccessors.fromApplication(any(), LauncherHostEntryPoint::class.java) } returns mockk(relaxed = true)
+        try { TvLinkHost.start(RuntimeEnvironment.getApplication()) } finally { unmockkStatic(EntryPointAccessors::class) }
         fun <T> wait(what: Deferred<T>): T { repeat(400) { if (what.isCompleted) return@repeat; Shadows.shadowOf(Looper.getMainLooper()).idle(); Thread.sleep(10) }; return runBlocking { what.await() } }
         fun cannot(phone: String) = wait(GlobalScope.async(Dispatchers.Default) { TvLinkHost.cannotAsk(phone) })
         fun ask(phone: String) = GlobalScope.async(Dispatchers.Default) { TvLinkHost.ask(phone, "Phone", "1") }.also {
