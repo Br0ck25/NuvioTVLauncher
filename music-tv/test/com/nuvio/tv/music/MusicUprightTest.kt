@@ -144,7 +144,7 @@ open class MusicUprightTest {
             ) } }
         }
         settle()
-        val picture = compose.onAllNodesWithContentDescription(ApplicationProvider.getApplicationContext<android.content.Context>().getString(R.string.music_account_fallback)).onFirst().getUnclippedBoundsInRoot()
+        val picture = compose.onAllNodesWithContentDescription(ApplicationProvider.getApplicationContext<android.content.Context>().getString(R.string.music_settings_content_description)).onFirst().getUnclippedBoundsInRoot()
         assertEquals(com.nuvio.tv.mobile.PHONE_LINE.value / 2, ((picture.top + picture.bottom) / 2).value, 0.5f)
         val chip = compose.onNode(androidx.compose.ui.test.hasText("Discover") and androidx.compose.ui.test.hasClickAction()).getUnclippedBoundsInRoot()
         assertEquals(com.nuvio.tv.mobile.NUTUBE_EDGE.value, chip.left.value, 0.5f)
@@ -608,7 +608,7 @@ open class MusicUprightTest {
             var settings by remember { mutableStateOf(false) }
             MusicTopNavigation(
                 MusicTab.HOME, {}, MusicPlayerStore.State(), "Someone", null, false, {}, {}, {}, { settings = true }, { opened++ }, {}, MusicBarButtons(), remember { FocusRequester() },
-                settings = if (settings) { { bar -> MusicSettingsScreen(bar, { settings = false }, {}) { MusicPartyAndAccount(false, "Someone", { settings = false; opened++ }) { settings = false } } } } else null
+                settings = if (settings) { { bar -> MusicSettingsScreen(bar, { settings = false }, {}) { MusicPartyAndAccount(false, "Someone", { settings = false; opened++ }) { settings = false } } } } else null, inBar = true
             )
         } } }
         assertEquals("Its own button only while one is on", 0, compose.onAllNodesWithContentDescription("Party").fetchSemanticsNodes().size)

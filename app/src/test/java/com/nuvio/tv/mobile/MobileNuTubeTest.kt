@@ -320,21 +320,20 @@ class MobileNuTubeTest {
     }
 
     @Test
-    fun `your picture has the rest`() {
+    fun `your picture opens the settings, with notifications and your account`() {
         viewModel.bellNew.value = true
         show(home(), BarLook(BarStyle.EXPANDED))
         touch.picture(compose, "picture-closed")
-        val picture = compose.onNode(hasContentDescription("Account") and hasClickAction()).assertIsDisplayed()
+        val picture = compose.onNode(hasContentDescription("nuTube Settings") and hasClickAction()).assertIsDisplayed()
         assertEquals(24 + PHONE_LINE.value / 2, picture.getUnclippedBoundsInRoot().run { (top + bottom).value / 2 }, 0.5f)
-        listOf("New Videos", "You", "nuTube Settings").forEach { compose.onNodeWithContentDescription(it).assertDoesNotExist() }
+        listOf("New Videos", "You").forEach { compose.onNodeWithContentDescription(it).assertDoesNotExist() }
         picture.performClick()
         settle()
-        touch.picture(compose, "picture")
-        listOf("Me", "Notifications", "Switch Account", "nuTube Settings").forEach { compose.onNodeWithText(it).assertIsDisplayed() }
-        compose.onNodeWithText("nuTube Settings").performClick()
-        settle()
         touch.picture(compose, "picture-settings")
-        compose.onNodeWithText("Hide Shorts").assertIsDisplayed()
+        listOf("Notifications", "Account", "Hide Shorts").forEach { compose.onNodeWithText(it).assertIsDisplayed() }
+        compose.onNodeWithText("Notifications").performClick()
+        settle()
+        assertEquals(com.nuvio.tv.youtube.YtYours.BELL, viewModel._state.value.yours)
     }
 
     private fun library() = YtUiState(tab = YtTab.LIBRARY, rows = listOf(YtRow("History", videos("Seen")), YtRow("Watch Later", videos("Later"))))
@@ -355,7 +354,7 @@ class MobileNuTubeTest {
     fun `the last chip slides clear of your picture`() {
         show(home().copy(tab = YtTab.SHORTS), BarLook(BarStyle.EXPANDED))
         touch.picture(compose, "chips-end")
-        assertTrue(compose.onNodeWithText("Shorts").getUnclippedBoundsInRoot().right < compose.onNodeWithContentDescription("Account").getUnclippedBoundsInRoot().left)
+        assertTrue(compose.onNodeWithText("Shorts").getUnclippedBoundsInRoot().right < compose.onNodeWithContentDescription("nuTube Settings").getUnclippedBoundsInRoot().left)
     }
 
     @Test

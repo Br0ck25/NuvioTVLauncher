@@ -452,7 +452,7 @@ fun MusicScreen(
                 showNavidrome = false
                 showEmby = false
             },
-            first = if (upright && !inBar) { {
+            first = if (upright) { {
                 MusicPartyAndAccount(
                     party.running, account.accountName,
                     onOpenParty = { showSettings = false; showNowPlaying = false; showParty = true },
@@ -1017,7 +1017,7 @@ internal fun MusicTopNavigation(
     /** The Search page's name, in place of the tabs. */
     pageTitle: String? = null,
     downTarget: FocusRequester? = null,
-    /** Home, Search and Library are in a phone's bar: here are the other tabs, or on Library its lists ([libraryChip]), and your picture. */
+    /** Home, Search and Library are in a phone's bar: here are the other tabs, or on Library its lists ([libraryChip]), and your picture, which opens the settings. */
     inBar: Boolean = false,
     libraryChip: MutableState<LibChip?> = remember { mutableStateOf(null) }
 ) {
@@ -1108,18 +1108,17 @@ internal fun MusicTopNavigation(
             onStopAndClear()
         }, modifier = to, coverOnly = coverOnly)
     }
-    var accountOpen by remember { mutableStateOf(false) }
     // [copy]: drawn again in the quick settings panel, where the bar's own focus targets don't apply.
     val buttons: @Composable (Boolean) -> Unit = { copy ->
         fun to(focus: FocusRequester) = if (copy) Modifier else toPage.focusRequester(focus)
-        // Party stays lit while a party is running. Upright it shows only then: Party and the account are in the gear's menu (MusicPartyAndAccount).
+        // Party stays lit while a party is running. Upright it shows only then: Party and the account are in the settings menu (MusicPartyAndAccount).
         val (partyOn, openParty) = rememberPartyButton(partyRunning, onOpenParty)
         if (!upright || partyOn) MusicRoundButton(Icons.Default.Groups, stringResource(R.string.music_sidebar_party), openParty, to(barButtons.party), active = partyOn)
         if (!upright) MusicRoundButton(
             Icons.Default.AccountCircle, accountName ?: stringResource(R.string.music_p2_sign_in_to_youtube_music),
             onOpenAccount, to(barButtons.account), picture = accountAvatar
         )
-        if (inBar) MusicRoundButton(Icons.Default.AccountCircle, stringResource(R.string.music_account_fallback), { accountOpen = true }, to(barButtons.settings), picture = accountAvatar)
+        if (inBar) MusicRoundButton(Icons.Default.AccountCircle, stringResource(R.string.music_settings_content_description), onOpenSettings, to(barButtons.settings), picture = accountAvatar)
         else MusicRoundButton(Icons.Default.Settings, stringResource(R.string.music_settings_content_description), onOpenSettings, to(barButtons.settings))
     }
     val bar: @Composable (Boolean, Modifier) -> Unit = { copy, place ->
@@ -1134,7 +1133,6 @@ internal fun MusicTopNavigation(
     val barPlace = Modifier.onGloballyPositioned { barAt = Rect(it.positionOnScreen(), it.size.toSize()) }
     settings?.invoke(MenuBar(barAt) { bar(true, Modifier) })
     MusicNuvioSize {
-        if (accountOpen) MusicAccountSheet(accountAvatar, accountName, partyRunning, onOpenParty, { onTabSelected(MusicTab.LIBRARY) }, onOpenAccount, onOpenSettings) { accountOpen = false }
         Column {
             if (upright) Column(Modifier.padding(horizontal = musicEdge() - NUVIO_TAB_LIFT_ROOM)) {
                 // One line, as on every page of a phone (MobileTopLine); the open search box takes all of it.

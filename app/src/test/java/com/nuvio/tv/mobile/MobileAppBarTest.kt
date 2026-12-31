@@ -203,15 +203,9 @@ class MobileAppBarTest {
         settle()
         assertEquals(MusicTab.DISCOVER, tab)
         touch.picture(compose, "appbar-music-chip-$name")
-        listOf(R.string.music_sidebar_party to "party", R.string.phone_switch_account to "account", R.string.music_settings_screen_title to "settings").forEach { (row, what) ->
-            compose.onNodeWithContentDescription(text(R.string.music_account_fallback)).performClick()
-            settle()
-            if (what == "party") touch.picture(compose, "appbar-music-picture-$name")
-            whole(text(row))
-            compose.onNodeWithText(text(row)).performClick()
-            settle()
-            assertEquals(what, opened.last())
-        }
+        compose.onNodeWithContentDescription(text(R.string.music_settings_content_description)).performClick()
+        settle()
+        assertEquals("Your picture opens the settings", listOf("settings"), opened)
         compose.runOnIdle { tab = MusicTab.LIBRARY }
         settle()
         compose.onNodeWithText(text(R.string.music_section_playlists)).performClick()

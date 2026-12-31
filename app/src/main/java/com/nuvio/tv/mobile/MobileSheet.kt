@@ -1,6 +1,5 @@
 package com.nuvio.tv.mobile
 
-import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -83,9 +82,9 @@ private const val FILLED = 0.92f
 
 /** A row of a [MobileSheet]: [icon], then [label], with [above] over it when the row has a name of its own. */
 @Composable
-internal fun MobileSheetRow(label: String, selected: Boolean = false, above: String? = null, onClick: () -> Unit, icon: @Composable BoxScope.() -> Unit) {
+internal fun MobileSheetRow(label: String, selected: Boolean = false, above: String? = null, modifier: Modifier = Modifier, onClick: () -> Unit, icon: @Composable () -> Unit) {
     Row(
-        Modifier
+        modifier
             .fillMaxWidth()
             .heightIn(min = 52.dp)
             .selectable(selected = selected, role = Role.Button, onClick = onClick)

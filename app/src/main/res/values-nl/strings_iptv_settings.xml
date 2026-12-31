@@ -756,7 +756,6 @@
     <string name="phone_search_nuvio">"Zoeken in Nuvio"</string>
     <string name="phone_nuvio_home">"Startpagina van Nuvio"</string>
     <string name="phone_app_menu">"Menu"</string>
-    <string name="phone_switch_account">"Van account wisselen"</string>
     <string name="phone_same_menu_on">"Dit apparaat en je tv delen dezelfde pagina's, volgorde en openingspagina."</string>
     <string name="phone_last_profile_sub">Slaat de profielkeuze over en opent het profiel dat het laatst op dit apparaat is gebruikt. Je tv houdt zijn eigen keuze.</string>
     <string name="phone_same_menu_off">"Dit apparaat heeft eigen pagina's, een eigen volgorde en openingspagina."</string>

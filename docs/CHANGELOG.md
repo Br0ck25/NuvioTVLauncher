@@ -9,7 +9,7 @@ Everything since 1.3.0-beta.3.
 - Apps in the gear panel: a highlighted app under Recent Apps now has an outline, like the apps below it, instead of turning white.
 - Glass theme: a highlighted app pill, in the gear panel, on the Apps page or on Home, is a clean outline. Its glow no longer turns it gray behind the name.
 - Home: app pills are always the wide size, also with Portrait app cards, so names such as YouTube are no longer cut to a few letters.
-- nuTube and Music on phones: the other pages, such as Subs, Live and Gaming or Discover and Radio, are now chips across the top, and on Library its lists are. Your picture beside them opens notifications, your account, settings and Music's Party. The page names are gone from the top.
+- nuTube and Music on phones: the other pages, such as Subs, Live and Gaming or Discover and Radio, are now chips across the top, and on Library its lists are. Your picture beside them opens the settings menu, with your account, nuTube's notifications and Music's Party in it. The page names are gone from the top.
 - nuTube on phones: Subscriptions is now called Subs.
 - Player: movies and shows no longer show "Chapter 2" and marks on the seek bar when the file only numbers its chapters. Real chapter names still show, and the Chapters list still has them all.
 - nuTube on phones: the menu bar stays while you watch a video upright. Pick a page there and the video goes on in the small window. Full screen still has no bar.
@@ -212,7 +212,7 @@ Everything since 1.3.0-beta.3.
 - Phone remote, Music: Add Songs searches for songs right in the remote, and adds them without closing it.
 - Phone remote: a YouTube channel's page shows its videos instead of "Nothing here yet", and a page that couldn't load offers Try Again.
 - Phone remote: a long music queue no longer drops the connection to the TV.
-- Phones: an X hides the bar for connecting to a TV. Play on TV is then under More, and Connect to TV Bar in Settings > Menu Bar brings the bar back.
+- Phones: an X hides the bar for connecting to a TV. Play on TV is then a button beside your name at the top of More, and Connect to TV Bar in Settings > Menu Bar brings the bar back.
 - Modern Sidebar is now on by default on a TV. If you switched it off yourself it stays off; to go back to the classic sidebar, turn it off in Settings > Sidebar.
 - Manage Add-ons shows its title again with Modern Sidebar on.
 - The modern sidebar is now dark, blurred glass by default on TVs and on tablets held sideways (Android 8 or newer). Performance Mode turns the blur off, and Modern Sidebar Blur in Settings > Sidebar, now on tablets too, switches it.

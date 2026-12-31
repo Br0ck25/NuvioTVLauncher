@@ -757,7 +757,6 @@
     <string name="phone_search_nuvio">"Pesquisar no Nuvio"</string>
     <string name="phone_nuvio_home">"Início do Nuvio"</string>
     <string name="phone_app_menu">"Menu"</string>
-    <string name="phone_switch_account">"Mudar de conta"</string>
     <string name="phone_same_menu_on">"Este dispositivo e a sua TV partilham as mesmas páginas, a ordem e a página inicial."</string>
     <string name="phone_last_profile_sub">Ignora a escolha de perfil e abre o último perfil usado neste dispositivo. A TV mantém a sua própria opção.</string>
     <string name="phone_same_menu_off">"Este dispositivo tem as suas próprias páginas, ordem e página inicial."</string>

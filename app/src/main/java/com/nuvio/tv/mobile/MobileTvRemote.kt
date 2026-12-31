@@ -175,11 +175,14 @@ internal fun rememberTvBarShown(): Boolean {
     return state.anyAwake && (state.tv != null || MobileAppBar.showsTv(LocalContext.current))
 }
 
-/** In More while there is a TV but no [MobileOnTvBar] (hidden, or the TVs are in standby): the way to connect all the same. */
+/** At the top of More while there is a TV but no [MobileOnTvBar] (hidden, or the TVs are in standby): the way to connect all the same. */
 @Composable
-internal fun MobileTvRow(close: (then: () -> Unit) -> Unit) {
+internal fun MobileTvButton(close: (then: () -> Unit) -> Unit) {
     val state by PhoneTvLink.state.collectAsStateWithLifecycle()
-    if (state.any && !rememberTvBarShown()) MobileSheetRow(stringResource(R.string.tv_link_play_on_tv), onClick = { close { PhoneTvPages.open() } }) { Icon(Icons.Default.Tv, null, tint = NuvioTheme.colors.TextSecondary) }
+    if (state.any && !rememberTvBarShown()) NuvioActionButton(
+        stringResource(R.string.tv_link_play_on_tv), { close { PhoneTvPages.open() } },
+        Modifier.padding(end = NuvioTheme.spacing.xl).widthIn(max = 148.dp), icon = Icons.Default.Tv, compact = true, maxLines = 2,
+    )
 }
 
 @Composable

@@ -328,7 +328,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 260 in 64 files.
+`NuvioMenuRow`. 261 in 64 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
@@ -396,7 +396,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `LauncherClockWeatherSettings.kt`
   - `LauncherDeviceTools.kt` ×2
   - `MyThemesDialog.kt` ×4
-  - `PageSettingsPanels.kt` ×11
+  - `PageSettingsPanels.kt` ×12
   - `PerformanceModeRow.kt` ×3
   - `RecordingPlaceDialogs.kt` ×3
   - `ThemeSamplePage.kt` ×3
@@ -728,7 +728,7 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 188 in 84 files.
+Other values of the theme (`NuvioTheme.skin`). 189 in 85 files.
 
 - `./`
   - `MainActivity.kt`
@@ -777,6 +777,7 @@ Other values of the theme (`NuvioTheme.skin`). 188 in 84 files.
   - `MetaDetailsScreen.kt`
   - `RatingActionButton.kt`
 - `ui/screens/home/`
+  - `GearApps.kt`
   - `GearNowPlayingTile.kt` ×4
   - `HeroLandingActions.kt`
   - `HomeNowPlayingCard.kt`

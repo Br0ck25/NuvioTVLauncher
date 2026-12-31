@@ -753,7 +753,6 @@
     <string name="phone_search_nuvio">"Nuvio-তে সার্চ"</string>
     <string name="phone_nuvio_home">"Nuvio হোম"</string>
     <string name="phone_app_menu">"মেনু"</string>
-    <string name="phone_switch_account">"অ্যাকাউন্ট বদলান"</string>
     <string name="phone_same_menu_on">"এই ডিভাইস ও আপনার টিভিতে একই পাতা, ক্রম ও শুরুর পাতা থাকে।"</string>
     <string name="phone_last_profile_sub">প্রোফাইল বাছাই এড়িয়ে এই ডিভাইসে শেষ ব্যবহৃত প্রোফাইল খোলে। আপনার টিভির নিজস্ব পছন্দ একই থাকে।</string>
     <string name="phone_same_menu_off">"এই ডিভাইসের নিজস্ব পাতা, ক্রম ও শুরুর পাতা আছে।"</string>

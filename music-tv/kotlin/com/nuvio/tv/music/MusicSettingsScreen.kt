@@ -7,12 +7,6 @@
 
 package com.nuvio.tv.music
 
-import com.nuvio.tv.mobile.MobileAccountSheet
-import com.nuvio.tv.mobile.MobileAccountRow
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Groups
-import androidx.compose.material.icons.filled.LibraryMusic
-import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -98,21 +92,6 @@ internal fun MusicPartyAndAccount(partyRunning: Boolean, accountName: String?, o
     NuvioMenuRow(stringResource(R.string.music_sidebar_party), onClick = open, value = if (running) stringResource(R.string.music_mx_on) else null)
     if (accountName == null) NuvioMenuRow(stringResource(R.string.music_p2_sign_in_to_youtube_music), onClick = onOpenAccount)
     else NuvioMenuRow(stringResource(R.string.music_account_fallback), onClick = onOpenAccount, value = accountName)
-}
-
-/** What your picture opens on a phone while the bar has Music's pages. */
-@Composable
-internal fun MusicAccountSheet(
-    picture: String?, name: String?, partyRunning: Boolean,
-    onParty: () -> Unit, onLibrary: () -> Unit, onAccount: () -> Unit, onSettings: () -> Unit, onDismiss: () -> Unit
-) {
-    val (running, openParty) = rememberPartyButton(partyRunning, onParty)
-    MobileAccountSheet(picture, name, onDismiss) { close ->
-        MobileAccountRow(stringResource(R.string.music_sidebar_party), Icons.Default.Groups, new = running) { close(openParty) }
-        MobileAccountRow(stringResource(R.string.music_tab_library), Icons.Default.LibraryMusic) { close(onLibrary) }
-        MobileAccountRow(stringResource(if (name == null) R.string.music_p2_sign_in_to_youtube_music else R.string.phone_switch_account), Icons.Default.Person) { close(onAccount) }
-        MobileAccountRow(stringResource(R.string.music_settings_screen_title), Icons.Default.Settings) { close(onSettings) }
-    }
 }
 
 @Composable

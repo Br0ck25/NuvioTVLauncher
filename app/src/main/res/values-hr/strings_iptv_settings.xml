@@ -754,7 +754,6 @@
     <string name="phone_search_nuvio">"Pretraži Nuvio"</string>
     <string name="phone_nuvio_home">"Početna Nuvija"</string>
     <string name="phone_app_menu">"Izbornik"</string>
-    <string name="phone_switch_account">"Promijeni račun"</string>
     <string name="phone_same_menu_on">"Ovaj uređaj i TV dijele iste stranice, redoslijed i početnu stranicu."</string>
     <string name="phone_last_profile_sub">Preskoči odabir profila i otvori posljednji profil korišten na ovom uređaju. Vaš TV zadržava svoj odabir.</string>
     <string name="phone_same_menu_off">"Ovaj uređaj ima svoje stranice, redoslijed i početnu stranicu."</string>

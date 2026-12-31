@@ -445,10 +445,12 @@ fun YouTubeScreen(
                     Icons.Default.AccountCircle, stringResource(R.string.nutube_you), downFocusRequester = searchDownFocus, pictureUrl = profilePicture
                 ) { collapseSearch(); viewModel.openYours(YtYours.YOU) }
                 val pictureAt = Modifier.onGloballyPositioned { profileBounds = Rect(it.positionOnScreen(), it.size.toSize()).deflate(ringRoom) }
-                if (!searching && inBar) com.nuvio.tv.mobile.NuTubeAccountButton(
-                    viewModel, accountViewModel, account, profilePicture, atTop.signedIn, pictureAt,
-                    onLibrary = { openTab(YtTab.LIBRARY) }, onSettings = { settingsOpen = true }, onOpen = ::collapseSearch
-                ) else if (!searching) IconChip(
+                val signedIn = atTop.signedIn && account.checked
+                if (!searching && inBar) com.nuvio.tv.mobile.NuTubePictureButton(viewModel, signedIn, profilePicture, pictureAt) {
+                    collapseSearch()
+                    settingsOpen = true
+                }
+                else if (!searching) IconChip(
                     Icons.Default.Settings,
                     stringResource(R.string.nutube_settings_title),
                     downFocusRequester = searchDownFocus,
@@ -458,7 +460,9 @@ fun YouTubeScreen(
                     collapseSearch()
                     settingsOpen = true
                 }
-                if (settingsOpen) NuTubePanel(profileBounds, profilePicture, accountViewModel, viewModel) { settingsOpen = false }
+                if (settingsOpen) NuTubePanel(
+                    profileBounds, profilePicture, accountViewModel, viewModel, onBell = if (inBar && signedIn) ({ viewModel.openYours(YtYours.BELL) }) else null
+                ) { settingsOpen = false }
             }
             // The suggestions sit right under the search box, above the tabs.
             NuTubeSearchSuggestions(search, suggestions, headerDownFocus ?: tabsDownFocus, viewModel::search, viewModel::clearSearchHistory)

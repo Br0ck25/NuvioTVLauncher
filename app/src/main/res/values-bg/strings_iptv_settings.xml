@@ -753,7 +753,6 @@
     <string name="phone_search_nuvio">"Търсене в Nuvio"</string>
     <string name="phone_nuvio_home">"Начало на Nuvio"</string>
     <string name="phone_app_menu">"Меню"</string>
-    <string name="phone_switch_account">"Смяна на акаунта"</string>
     <string name="phone_same_menu_on">"Това устройство и телевизорът споделят едни и същи страници, подредба и начална страница."</string>
     <string name="phone_last_profile_sub">Пропуска избора на профил и отваря последния профил, използван на това устройство. Телевизорът запазва своя избор.</string>
     <string name="phone_same_menu_off">"Това устройство има собствени страници, подредба и начална страница."</string>

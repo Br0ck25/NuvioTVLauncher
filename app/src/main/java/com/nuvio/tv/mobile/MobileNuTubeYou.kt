@@ -1,5 +1,8 @@
 package com.nuvio.tv.mobile
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -90,6 +93,21 @@ internal fun YouCards(items: List<YtItem>, viewModel: YouTubeViewModel, onPlay: 
     }
 }
 
+/** The dot that says there is something new. */
+@Composable
+private fun BoxScope.NewDot() = Box(Modifier.align(Alignment.TopEnd).padding(NuvioTheme.spacing.sm).size(10.dp).clip(CircleShape).background(NuvioTheme.colors.Secondary))
+
+/** nuTube's one button at the top of a phone while the bar has its pages: your picture, which opens the settings, with the bell's dot. */
+@Composable
+internal fun NuTubePictureButton(viewModel: YouTubeViewModel, /** Signed in, and the account has been looked up. */ ready: Boolean, picture: String?, modifier: Modifier, onClick: () -> Unit) {
+    LaunchedEffect(ready) { if (ready) viewModel.checkBell() }
+    val new by viewModel.bellNew.collectAsState()
+    Box {
+        IconChip(Icons.Default.AccountCircle, stringResource(R.string.nutube_settings_title), pictureUrl = picture, modifier = modifier, onClick = onClick)
+        if (new && ready) NewDot()
+    }
+}
+
 /** The bell beside your picture, with a dot when your channels have something new since it was last opened. */
 @Composable
 internal fun NuTubeBellButton(viewModel: YouTubeViewModel, /** The account has been looked up: before that YouTube has no answer. */ ready: Boolean, onOpen: () -> Unit) {
@@ -97,7 +115,7 @@ internal fun NuTubeBellButton(viewModel: YouTubeViewModel, /** The account has b
     val new by viewModel.bellNew.collectAsState()
     Box {
         IconChip(Icons.Default.Notifications, stringResource(R.string.nutube_new_videos)) { onOpen(); viewModel.openYours(YtYours.BELL) }
-        if (new) NewDot(Modifier.align(Alignment.TopEnd).padding(NuvioTheme.spacing.sm))
+        if (new) NewDot()
     }
 }
 

@@ -402,6 +402,37 @@ class MobileTvRemoteTest {
         } finally { PhoneTvLink.pretend(PhoneTvState()) }
     }
 
+    private fun playOnTv(name: String, person: String) {
+        PhoneTvLink.pretend(PhoneTvState(listOf(shield, living.copy(awake = false))))
+        try {
+            var opened: String? = null
+            compose.mainClock.autoAdvance = false
+            compose.setContent { NuvioTheme { Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
+                MobileMoreSheet(listOf(DrawerItem("home", text(R.string.nav_home), icon = Icons.Default.Home)), DrawerItem("settings", text(R.string.nav_settings), icon = Icons.Default.Home),
+                    com.nuvio.tv.domain.model.UserProfile(1, person, "#1E88E5"), null, { opened = it.route }, {})
+            } } }
+            settle()
+            touch.picture(compose, "tv-more-$name")
+            val button = compose.onNodeWithText(text(R.string.tv_link_play_on_tv)).assertIsDisplayed()
+            val laidOut = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
+            compose.onNodeWithText(text(R.string.tv_link_play_on_tv), useUnmergedTree = true).fetchSemanticsNode().config[androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult].action!!(laidOut)
+            assertFalse("Play on TV is cut off", laidOut.single().hasVisualOverflow)
+            button.performClick()
+            settle()
+            assertTrue(PhoneTvPages.isOpen)
+            assertEquals("The button doesn't open Settings", null, opened)
+            PhoneTvPages.close()
+            compose.onNodeWithText(text(R.string.nav_settings)).performClick()
+            settle()
+            assertEquals("settings", opened)
+        } finally { PhoneTvPages.close(); PhoneTvLink.pretend(PhoneTvState()) }
+    }
+
+    @Test fun `Play on TV is beside your name in More`() = playOnTv("phone", "John")
+    @Test @Config(qualifiers = "el-w360dp-h640dp-port-xhdpi") fun `Play on TV in Greek beside a long name`() = playOnTv("greek", "Maximilian Alexander")
+    @Test @Config(qualifiers = "bg-w360dp-h640dp-port-xhdpi") fun `Play on TV in Bulgarian`() = playOnTv("bulgarian", "Sam")
+    @Test @Config(qualifiers = "ta-w360dp-h640dp-port-xhdpi") fun `Play on TV in Tamil`() = playOnTv("tamil", "Maximilian Alexander")
+
     @Test @Config(qualifiers = "de-w360dp-h640dp-port-xhdpi") fun `nobody answered, and the TV is there to try again`() {
         show("not-now", PhoneTvState(listOf(living), living, problem = PhoneTvState.Problem.NOT_NOW), sheet = true)
         compose.onNodeWithText(text(R.string.tv_link_not_now, "Living Room TV")).assertIsDisplayed()

@@ -1,5 +1,6 @@
 package com.nuvio.tv.mobile
 
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -233,14 +234,16 @@ internal fun MobileMoreSheet(
 ) {
     MobileSheet(onDismiss) { close ->
         if (settings != null) {
-            MobileSheetRow(settings.label, selected = settings.route == selectedRoute, above = profile?.name, onClick = { close { onSelect(settings) } }) {
-                if (profile != null) com.nuvio.tv.ui.components.ProfileAvatarCircle(
-                    name = profile.name, colorHex = profile.avatarColorHex, size = 40.dp, avatarImageUrl = profile.avatarUrl,
-                ) else settings.painter()?.let { Icon(it, contentDescription = null, tint = NuvioTheme.colors.TextSecondary) }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                MobileSheetRow(settings.label, selected = settings.route == selectedRoute, above = profile?.name, modifier = Modifier.weight(1f), onClick = { close { onSelect(settings) } }) {
+                    if (profile != null) com.nuvio.tv.ui.components.ProfileAvatarCircle(
+                        name = profile.name, colorHex = profile.avatarColorHex, size = 40.dp, avatarImageUrl = profile.avatarUrl,
+                    ) else settings.painter()?.let { Icon(it, contentDescription = null, tint = NuvioTheme.colors.TextSecondary) }
+                }
+                MobileTvButton(close)
             }
             if (pages.isNotEmpty()) Box(Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.xs).height(NuvioTheme.spacing.hairline).background(NuvioTheme.colors.Border))
         }
-        MobileTvRow(close)
         if (title != null) Text(
             title, Modifier.padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.xs),
             style = MaterialTheme.typography.labelLarge, color = NuvioTheme.colors.TextTertiary

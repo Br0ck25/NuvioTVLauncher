@@ -755,7 +755,6 @@
     <string name="phone_search_nuvio">"Ieškoti „Nuvio“"</string>
     <string name="phone_nuvio_home">"„Nuvio“ pradžia"</string>
     <string name="phone_app_menu">"Meniu"</string>
-    <string name="phone_switch_account">"Keisti paskyrą"</string>
     <string name="phone_same_menu_on">"Šis įrenginys ir televizorius naudoja tuos pačius puslapius, tvarką ir pradžios puslapį."</string>
     <string name="phone_last_profile_sub">Praleidžia profilio pasirinkimą ir atidaro paskutinį šiame įrenginyje naudotą profilį. Televizorius išlaiko savo pasirinkimą.</string>
     <string name="phone_same_menu_off">"Šis įrenginys turi savo puslapius, tvarką ir pradžios puslapį."</string>

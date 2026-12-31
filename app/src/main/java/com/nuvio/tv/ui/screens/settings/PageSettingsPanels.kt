@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
+import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Settings
@@ -132,6 +133,8 @@ internal fun NuTubePanel(
     picture: String?,
     accounts: YouTubeAccountViewModel,
     page: YouTubeViewModel,
+    /** Opens the notifications, on a phone where your picture is the only button. */
+    onBell: (() -> Unit)? = null,
     onClose: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -153,10 +156,14 @@ internal fun NuTubePanel(
         title = stringResource(R.string.nutube_settings_title), anchor = profile, onDismiss = { apply(); onClose() },
         picture = {
             if (picture != null) AsyncImage(picture, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-            else Icon(Icons.Default.Settings, contentDescription = null, tint = NuvioTheme.colors.TextPrimary)
+            else Icon(if (com.nuvio.tv.mobile.rememberAppBarOn()) Icons.Default.AccountCircle else Icons.Default.Settings, contentDescription = null, tint = NuvioTheme.colors.TextPrimary)
         },
     ) {
         LaunchedEffect(Unit) { delay(80); first.tryRequestFocus() }
+        if (onBell != null) NuvioMenuRow(
+            stringResource(R.string.notifications_title), onClick = { apply(); onClose(); onBell() },
+            value = if (page.bellNew.collectAsState().value) stringResource(R.string.web_badge_new) else null,
+        )
         if (account.signedIn) NuvioMenuRow(
             stringResource(R.string.nutube_settings_account), onClick = { accountMenu = true },
             modifier = Modifier.focusRequester(first), value = account.accountName,

@@ -755,7 +755,6 @@
     <string name="phone_search_nuvio">"Išči v Nuviu"</string>
     <string name="phone_nuvio_home">"Domov v Nuviu"</string>
     <string name="phone_app_menu">"Meni"</string>
-    <string name="phone_switch_account">"Zamenjaj račun"</string>
     <string name="phone_same_menu_on">"Ta naprava in televizor imata iste strani, vrstni red in začetno stran."</string>
     <string name="phone_last_profile_sub">Preskoči izbiro profila in odpre zadnji profil, uporabljen v tej napravi. Televizor ohrani svojo izbiro.</string>
     <string name="phone_same_menu_off">"Ta naprava ima svoje strani, vrstni red in začetno stran."</string>
