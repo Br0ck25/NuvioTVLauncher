@@ -1750,6 +1750,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DiscoverMixStoreTest.kt`: DiscoverMixStoreTest
 - `DiscoverStoreGenreRowsTest.kt`: DiscoverStoreGenreRowsTest
 - `DiscoverStoreSyncTest.kt`: DiscoverStoreSyncTest
+- `HomeRowsTurnedOffTest.kt`: HomeRowsTurnedOffTest
 - `PhoneLastProfileTest.kt`: PhoneLastProfileTest
 - `PlayerSettingsAudioTranscodingMigrationTest.kt`: PlayerSettingsAudioTranscodingMigrationTest
 - `SecondSubtitleStyleTest.kt`: SecondSubtitleStyleTest

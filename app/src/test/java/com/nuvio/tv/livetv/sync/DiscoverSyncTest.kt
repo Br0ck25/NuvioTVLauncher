@@ -149,6 +149,21 @@ class DiscoverSyncTest {
         }
     }
 
+    @Test fun homeRowsTakenOffStayOffAfterARestartAndASync() = runTest {
+        val tv = Device(); val phone = Device()
+        tv.discover.update { it.copy(savedSlices = listOf("theme_heist", "acclaim_crowd")) }
+        var cloud = tv.sync(phone.sync(tv.sync(null)))
+        tv.discover.update { it.copy(savedSlices = emptyList()) }
+
+        // Turned off before that was sent: the stores and the last agreed copy are all that is left.
+        val restarted = Device().also { it.slots.putAll(tv.slots); it.base = tv.base }
+        cloud = phone.sync(cloud)
+        cloud = restarted.sync(cloud)
+        phone.sync(cloud); restarted.sync(cloud)
+        assertEquals(emptyList<String>(), restarted.discover.current().settings.savedSlices)
+        assertEquals(emptyList<String>(), phone.discover.current().settings.savedSlices)
+    }
+
     @Test fun aTitleRatedAgainElsewhereStaysRated() = runTest {
         val tv = Device(); val phone = Device()
         tv.rate("a", up, 10)

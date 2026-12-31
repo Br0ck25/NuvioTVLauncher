@@ -9,6 +9,8 @@ Everything since 1.3.0-beta.3.
 - Music: playlists copied by the old Spotify sync had songs by the wrong artist in them. Nuvio now compares each copy with the playlist on Spotify once and swaps those for the right songs; the right ones, and songs you added yourself, stay.
 - Side menu: pinned apps are now the same white as the other icons, instead of gray.
 - Side menu and the phone's bar: the Home and nuTube icons are now the same size as the others.
+- Home: on a profile that uses the main profile's add-ons, Discover, Apps and Live TV rows can be turned off in Reorder Home Catalogs, and stay off after a restart.
+- Home: Discover, Apps and media server rows you turned off no longer come back when you save add-on changes from the phone page.
 - Now Playing on Home: holding OK closes it right away, without waiting for you to let go.
 - Music: Discover and Home's mixes load much faster with a big library, such as one synced from Spotify, and a slow load no longer throws away what it made.
 - Phones, and tablets held upright: the line in Home's carousel that says why a title was picked, such as AI For You, takes its color from the picture, as on the TV.
