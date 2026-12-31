@@ -6,4 +6,5 @@
     <string name="music_latest_release">"Siste utgivelse"</string>
     <string name="music_about_artist">"Om artisten"</string>
     <string name="music_more_from">"Mer fra %1$s"</string>
+    <string name="music_more_info">"Mer info"</string>
 </resources>

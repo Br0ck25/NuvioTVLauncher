@@ -2578,7 +2578,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicListenBrainzCard.kt`: MusicListenBrainzCard()
 - `MusicLook.kt`: MusicPalette, MusicLook, musicInkOn(), musicAuroraColors()
 - `MusicLyricsChoices.kt`: MusicLyricsChoices
-- `MusicLyricsPanel.kt`: LyricsSize, readLines(), lyricInFocus(), lyricFit(), LyricsPanel(), lyricsSource(), sungShare()
+- `MusicLyricsPanel.kt`: LyricsSize, readLines(), lyricInFocus(), lyricFit(), LyricsPanel(), lyricsSource(), LyricsRemote, sungShare()
 - `MusicMatchKeys.kt`: MusicMatchKeys
 - `MusicMoods.kt`: MusicMoodBrowser(), MusicMoodRow(), MusicMoodTile(), MusicMoodScreen()
 - `MusicNewScreen.kt`: MusicNewScreen()

@@ -157,6 +157,8 @@ internal fun MusicNowPlayingScreen(
     val sourceFocus = remember { FocusRequester() }
     val panelFocus = remember { FocusRequester() }
     val stationFocus = remember { FocusRequester() }
+    val lyricsFocus = remember { FocusRequester() } // Lyrics that aren't timed, to scroll through; the clean view's are its own
+    val cleanLyrics = remember { FocusRequester() }
     val cleanFocus = remember { FocusRequester() }
     val cleanButton = remember { FocusRequester() }
     val addFocus = remember { FocusRequester() } // The queue's Add Songs
@@ -192,15 +194,15 @@ internal fun MusicNowPlayingScreen(
         onDispose { MusicPlayer.setFastProgress(false) }
     }
 
-    var onLyricsSource by remember { mutableStateOf(false) }
+    var onLyrics by remember { mutableStateOf(false) }
     LaunchedEffect(song?.videoId) {
-        // The next song's lyrics take the way to another source away: the remote goes back to Play.
-        val leaveSource = onLyricsSource
+        // The next song's lyrics take the way to another source, and the text to scroll, away: the remote goes back to Play.
+        val leaveLyrics = onLyrics
         if (onPhone) panels.lyricsExpanded = false
         if (!adding) pickedTab = null
         lyricsViewModel.load(song.takeIf { station == null })
         if (station == null) MusicPlayer.prepareVideoForCurrentTrack()
-        if (leaveSource) focusSoon(playFocus)
+        if (leaveLyrics) focusSoon(if (panels.lyricsExpanded) cleanFocus else playFocus)
     }
 
     var hasFocus by remember { mutableStateOf(false) }
@@ -362,7 +364,7 @@ internal fun MusicNowPlayingScreen(
                 Box(width) {
                     NowPlayingProgress(
                         state, live = false, beside = true,
-                        bar = Modifier.focusRequester(cleanFocus).onPreviewKeyEvent { event ->
+                        bar = Modifier.focusRequester(cleanFocus).remoteStep(Key.DirectionUp) { cleanLyrics.tryRequestFocus() }.onPreviewKeyEvent { event ->
                             val ok = event.key == Key.DirectionCenter || event.key == Key.Enter || event.key == Key.NumPadEnter
                             if (ok && event.type == KeyEventType.KeyUp) MusicPlayer.toggle()
                             ok
@@ -370,7 +372,8 @@ internal fun MusicNowPlayingScreen(
                     )
                 }
             },
-            panel = { shape -> LyricsPanel(lyricsState, state.positionMs, if (sizes.scrolls) LyricsSize.SMALL else LyricsSize.FULL, shape) }
+            panel = { shape -> LyricsPanel(lyricsState, state.positionMs, if (sizes.scrolls) LyricsSize.SMALL else LyricsSize.FULL, shape,
+                remote = LyricsRemote(cleanLyrics, up = {}, down = { cleanFocus.tryRequestFocus() }, onFocus = { onLyrics = it })) }
         )
     }
 
@@ -425,7 +428,7 @@ internal fun MusicNowPlayingScreen(
                 name = name,
                 details = { width ->
                     // Up from the seek bar (the buttons, with a radio station) goes to the lyrics' source, or to what the tab shows.
-                    val up = { stationFocus.tryRequestFocus() || addFocus.tryRequestFocus() || sourceFocus.tryRequestFocus() || (nowTab != NowPlayingTab.LYRICS && panelFocus.tryRequestFocus()) || tabFocus.tryRequestFocus() }
+                    val up = { stationFocus.tryRequestFocus() || addFocus.tryRequestFocus() || sourceFocus.tryRequestFocus() || lyricsFocus.tryRequestFocus() || (nowTab != NowPlayingTab.LYRICS && panelFocus.tryRequestFocus()) || tabFocus.tryRequestFocus() }
                     Column(width.stayInRow()) {
                         NowPlayingProgress(
                             state, live = station != null, beside = true,
@@ -461,7 +464,7 @@ internal fun MusicNowPlayingScreen(
                         shape.padding(top = if (sizes.scrolls) 12.dp else 0.dp).focusProperties { onExit = { if (requestedFocusDirection == FocusDirection.Down) playFocus.tryRequestFocus() } }.focusGroup()
                     ) else Column(shape) {
                         Row(
-                            Modifier.fillMaxWidth().then(if (nowTab == NowPlayingTab.LYRICS) Modifier.remoteStep(Key.DirectionDown) { sourceFocus.tryRequestFocus() || seekFocus.tryRequestFocus() || playFocus.tryRequestFocus() } else Modifier),
+                            Modifier.fillMaxWidth().then(if (nowTab == NowPlayingTab.LYRICS) Modifier.remoteStep(Key.DirectionDown) { lyricsFocus.tryRequestFocus() || sourceFocus.tryRequestFocus() || seekFocus.tryRequestFocus() || playFocus.tryRequestFocus() } else Modifier),
                             horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically
                         ) {
                             MusicNuvioSize { GlassButtons {
@@ -489,6 +492,10 @@ internal fun MusicNowPlayingScreen(
                                         else -> LyricsSize.FULL // A tablet on its side has the room.
                                     },
                                     modifier = Modifier.fillMaxSize(),
+                                    remote = LyricsRemote(
+                                        lyricsFocus, up = { tabFocus.tryRequestFocus() },
+                                        down = { sourceFocus.tryRequestFocus() || seekFocus.tryRequestFocus() || playFocus.tryRequestFocus() }, onFocus = { onLyrics = it }
+                                    ),
                                     // The last line ends with the cover, and only the source is lower, unless the cover is too small for them.
                                     captionRoom = with(LocalDensity.current) {
                                         val least = if (touch) 40.dp else 28.dp
@@ -499,8 +506,8 @@ internal fun MusicNowPlayingScreen(
                                         NowPlayingLink(
                                             lyricsSource(ready), stringResource(R.string.music_lyrics_try_another),
                                             Modifier.offset(x = if (ready.others) -LINK_ROOM else 0.dp)
-                                                .focusRequester(sourceFocus).onFocusChanged { onLyricsSource = it.isFocused }
-                                                .remoteStep(Key.DirectionUp) { tabFocus.tryRequestFocus() }
+                                                .focusRequester(sourceFocus).onFocusChanged { onLyrics = it.isFocused }
+                                                .remoteStep(Key.DirectionUp) { lyricsFocus.tryRequestFocus() || tabFocus.tryRequestFocus() }
                                                 .remoteStep(Key.DirectionRight) { true }, // Nothing is beside it there.
                                             onClick = if (ready.others) lyricsViewModel::tryAnotherSource else null,
                                             room = if (touch) 8.dp else 2.dp, size = MusicType.Small, rest = 0.6f

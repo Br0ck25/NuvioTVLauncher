@@ -193,7 +193,7 @@ class MobileAppBarTest {
         val chip = mutableStateOf<com.nuvio.tv.music.LibChip?>(null)
         val opened = mutableListOf<String>()
         compose.setContent { NuvioTheme { Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
-            MusicTopNavigation(tab, { tab = it }, MusicPlayerStore.State(), "Someone", null, false, {}, {}, { opened += "account" }, { opened += "settings" }, { opened += "party" }, {}, MusicBarButtons(), FocusRequester(), search = search, onBack = {}.takeIf { search.expanded }, inBar = true, libraryChip = chip)
+            MusicTopNavigation(tab, { tab = it }, MusicPlayerStore.State(), null, false, {}, {}, { opened += "settings" }, { opened += "party" }, {}, MusicBarButtons(), FocusRequester(), search = search, onBack = {}.takeIf { search.expanded }, inBar = true, libraryChip = chip)
         } } }
         settle()
         touch.picture(compose, "appbar-music-top-$name")

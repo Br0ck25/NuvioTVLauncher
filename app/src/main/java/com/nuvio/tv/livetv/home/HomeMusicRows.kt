@@ -27,6 +27,7 @@ import com.music.bitchord.data.model.artworkAt
 import com.nuvio.tv.R
 import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.domain.model.PosterShape
+import com.nuvio.tv.core.media.NowPlaying
 import com.nuvio.tv.music.allLiked
 import com.nuvio.tv.music.InAppMusic
 import com.nuvio.tv.music.MusicBackdrop
@@ -37,6 +38,7 @@ import com.nuvio.tv.music.MusicFilters.isYouTubeTrack
 import com.nuvio.tv.music.MusicHomePin
 import com.nuvio.tv.music.MusicHomePins
 import com.nuvio.tv.music.MusicItemMenu
+import com.nuvio.tv.music.MusicLaunch
 import com.nuvio.tv.music.MusicNoteTile
 import com.nuvio.tv.music.MusicRuntime
 import com.nuvio.tv.radio.RadioGlow
@@ -224,7 +226,7 @@ private fun squareCard(context: Context, id: String, name: String, art: String?,
 private fun songCards(context: Context, source: String, songs: List<Song>, shuffled: Boolean = false): List<SavedCard> {
     val list = songs.filter { it.videoId.isNotBlank() }.distinctBy { it.videoId }
     return list.take(ROW_LIMIT).mapIndexed { index, song ->
-        val play = { playSongs(context, list, index) }
+        val play = { if (MusicLaunch.openIfOn(song.videoId)) NowPlaying.openMusic() else playSongs(context, list, index) }
         actionCard(
             context, "$source${if (shuffled) "*" else ""}/${song.videoId}", song.title, art(song), song.artist.ifBlank { null },
             does = MusicCardActions(play) { MusicItemMenu.openSong(song, fromHome = true, play = play) }

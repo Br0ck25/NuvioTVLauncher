@@ -6,6 +6,12 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Music on a TV: your profile picture opens the settings, with your account in them, and takes the place of the gear.
+- Music: picking the song that's already playing opens Now Playing, and the song plays on from where it was.
+- Music on a TV: lyrics that aren't timed can be scrolled with Up and Down.
+- Music's queue on a TV shows whole songs only, and holding Down jumps to Add Songs.
+- Music's Info tab: the monthly listeners fit, More Info stands in for a cut-off bio, and OK on the album opens it for more songs.
+- Music's Now Playing: the seek bar stays in its place as the time counts up.
 - Apps in the gear panel: a highlighted app under Recent Apps now has an outline, like the apps below it, instead of turning white.
 - Glass theme: a highlighted app pill, in the gear panel, on the Apps page or on Home, is a clean outline. Its glow no longer turns it gray behind the name.
 - Home: app pills are always the wide size, also with Portrait app cards, so names such as YouTube are no longer cut to a few letters.

@@ -6,6 +6,14 @@
  */
 package com.nuvio.tv.music
 
+import com.nuvio.tv.ui.screens.home.rememberRowEndEase
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.input.key.KeyEvent
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
+import androidx.compose.foundation.gestures.BringIntoViewSpec
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -52,13 +60,13 @@ import com.nuvio.tv.mobile.mobileHold
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.ui.components.listEdgeFade
-import com.nuvio.tv.ui.components.listTopFade
 import com.nuvio.tv.ui.util.tryRequestFocus
 
 /**
  * What plays after this song. OK jumps to one. On a TV, holding OK takes it out of the queue, and Add Songs stays under
- * the list ([onAdd]).
+ * the list ([onAdd]), where holding Down jumps to.
  */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun QueuePanel(
     state: MusicPlayerStore.State,
@@ -75,6 +83,10 @@ internal fun QueuePanel(
     // The hold that removed a song goes on over the next one, which it must not press.
     var holding by remember { mutableStateOf(false) }
 
+    // Down held in the list went to Add Songs; until it is let go it goes no further.
+    var jumped by remember { mutableStateOf(false) }
+    fun heldDown(event: KeyEvent) = event.key == Key.DirectionDown && event.type == KeyEventType.KeyDown && event.nativeKeyEvent.repeatCount > 0
+
     fun remove(at: Int) {
         holding = true
         val next = keys.getOrNull(at + 1) ?: keys.getOrNull(at - 1)
@@ -84,6 +96,8 @@ internal fun QueuePanel(
 
     Column(
         Modifier.fillMaxSize().onPreviewKeyEvent { event ->
+            if (jumped && heldDown(event)) return@onPreviewKeyEvent true
+            jumped = false
             val swallow = holding && (event.key == Key.DirectionCenter || event.key == Key.Enter || event.key == Key.NumPadEnter)
             if (swallow && (event.type == KeyEventType.KeyUp || event.nativeKeyEvent.repeatCount == 0)) holding = false
             swallow && (event.type == KeyEventType.KeyUp || event.nativeKeyEvent.repeatCount > 0)
@@ -97,11 +111,22 @@ internal fun QueuePanel(
             )
         } else {
             val listState = rememberLazyListState()
-            LazyColumn(
+            val upright = rememberIsMobileView()
+            BoxWithConstraints(
+                Modifier.fillMaxWidth().weight(1f).onPreviewKeyEvent { event ->
+                    if (addFocus != null && heldDown(event)) jumped = addFocus.tryRequestFocus()
+                    jumped
+                }
+            ) {
+            // The remote sees whole songs only: as many as fit, and it scrolls by one.
+            val row = with(LocalDensity.current) { QUEUE_ROW.roundToPx() + QUEUE_GAP.roundToPx() }
+            val gap = with(LocalDensity.current) { QUEUE_GAP.roundToPx() }
+            val whole = with(LocalDensity.current) { (((constraints.maxHeight + gap) / row).coerceAtLeast(1) * row - gap).toDp() }
+            CompositionLocalProvider(LocalBringIntoViewSpec provides if (upright) LocalBringIntoViewSpec.current else rememberRowEndEase(remember(row) { SecondRow(row) }, listState)) { LazyColumn(
                 state = listState,
-                modifier = Modifier.fillMaxWidth().weight(1f).then(if (rememberIsMobileView()) Modifier.listEdgeFade(listState) else Modifier.listTopFade(listState)),
-                contentPadding = PaddingValues(bottom = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(2.dp)
+                modifier = if (upright) Modifier.fillMaxSize().listEdgeFade(listState) else Modifier.fillMaxWidth().height(whole).then(if (tv) Modifier else Modifier.listEdgeFade(listState)),
+                contentPadding = PaddingValues(bottom = if (upright) 8.dp else 0.dp),
+                verticalArrangement = Arrangement.spacedBy(QUEUE_GAP)
             ) {
                 itemsIndexed(items = songs, key = { index, _ -> keys[index] }) { index, item ->
                     var menu by remember { mutableStateOf(false) }
@@ -116,6 +141,7 @@ internal fun QueuePanel(
                         onClick = play
                     )
                 }
+            } }
             }
         }
         if (onAdd != null) GlassButtons {
@@ -126,6 +152,17 @@ internal fun QueuePanel(
             )
         }
     }
+}
+
+/** A queue's row, and the room between two. */
+private val QUEUE_ROW = 58.dp
+private val QUEUE_GAP = 2.dp
+
+/** Keeps the highlighted song second from the top, so the ones before and after it show. [row]: a row and the room under it. */
+@OptIn(ExperimentalFoundationApi::class)
+private class SecondRow(private val row: Int) : BringIntoViewSpec {
+    override fun calculateScrollDistance(offset: Float, size: Float, containerSize: Float): Float =
+        if (containerSize < 2 * row + size) super.calculateScrollDistance(offset, size, containerSize) else offset - row
 }
 
 /** A key for each song that stays its own when others come and go, also for one that is in the list twice. */
@@ -152,7 +189,7 @@ internal fun QueueSongRow(
     Row(
         modifier
             .fillMaxWidth()
-            .height(58.dp)
+            .height(QUEUE_ROW)
             .onFocusChanged { focused = it.isFocused }
             .then(if (onHold == null) Modifier else Modifier.onPreviewKeyEvent { e -> hold.onKey(e, holdScope, onHold) }.mobileHold(onHold))
             .musicFrosted(focused)

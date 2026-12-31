@@ -7,6 +7,7 @@
 
 package com.nuvio.tv.music
 
+import com.nuvio.tv.mobile.PhoneTvLink
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -51,7 +52,7 @@ internal fun MusicSettingsScreen(
     bar: MenuBar,
     onClose: () -> Unit,
     onOpenIntegrations: () -> Unit,
-    /** Party and the account ([MusicPartyAndAccount]), on an upright phone, which has no buttons of theirs. */
+    /** The account ([MusicAccountRow]), on an upright phone with Party ([MusicPartyAndAccount]), which has no button there. */
     first: (@Composable () -> Unit)? = null
 ) = MusicNuvioSize {
     val runtime = MusicRuntime.current ?: return@MusicNuvioSize
@@ -90,6 +91,12 @@ internal fun MusicSettingsScreen(
 internal fun MusicPartyAndAccount(partyRunning: Boolean, accountName: String?, onOpenParty: () -> Unit, onOpenAccount: () -> Unit) {
     val (running, open) = rememberPartyButton(partyRunning, onOpenParty)
     NuvioMenuRow(stringResource(R.string.music_sidebar_party), onClick = open, value = if (running) stringResource(R.string.music_mx_on) else null)
+    MusicAccountRow(accountName, onOpenAccount)
+}
+
+/** The YouTube Music account as a row of the quick settings, which your picture opens. */
+@Composable
+internal fun MusicAccountRow(accountName: String?, onOpenAccount: () -> Unit) {
     if (accountName == null) NuvioMenuRow(stringResource(R.string.music_p2_sign_in_to_youtube_music), onClick = onOpenAccount)
     else NuvioMenuRow(stringResource(R.string.music_account_fallback), onClick = onOpenAccount, value = accountName)
 }
@@ -126,6 +133,17 @@ internal object MusicLaunch {
     /** Show Now Playing: the pill on Home, a song a link started. The Music page takes it back to false. */
     val nowPlaying = MutableStateFlow(false)
     fun openNowPlaying() { nowPlaying.value = true }
+
+    /** A song picked from a list: when it is already on, Now Playing opens and it plays on from where it is; false when it isn't. */
+    fun openIfOn(videoId: String): Boolean {
+        val player = MusicRuntime.current?.musicPlayer ?: return false
+        // A phone connected to a TV picks songs for the TV.
+        if (PhoneTvLink.state.value.connected || !player.isOn(videoId)) return false
+        val now = player.state.value
+        if (!now.isPlaying && !now.isBuffering) player.toggle()
+        openNowPlaying()
+        return true
+    }
     /** Show the party, started from a phone. The Music page takes it back to false. */
     val party = MutableStateFlow(false)
     /** Words to search for, and an album, artist or playlist to open, on the Music page. It takes them back to null. */

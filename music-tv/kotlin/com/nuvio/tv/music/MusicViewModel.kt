@@ -6,6 +6,7 @@
  */
 package com.nuvio.tv.music
 
+import com.nuvio.tv.livetv.record.LiveTvNotice
 import android.content.Context
 import android.widget.Toast
 import androidx.lifecycle.ViewModel
@@ -823,7 +824,8 @@ class MusicViewModel @Inject constructor(
 
     private fun openPageOf(song: Song, album: Boolean, onOpened: () -> Unit) {
         viewModelScope.launch {
-            val page = MusicLinks.pageOf(context, song, album) ?: return@launch
+            val page = MusicLinks.pageOf(context, song, album)
+                ?: return@launch LiveTvNotice.show(text(R.string.music_error_page))
             openDetail(page.browseId, page.title, page.subtitle, page.thumbnailUrl, page.type)
             onOpened()
         }

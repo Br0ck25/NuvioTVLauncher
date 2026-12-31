@@ -1,5 +1,19 @@
 package com.nuvio.tv.music
 
+import kotlinx.coroutines.launch
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.foundation.gestures.animateScrollBy
+import androidx.compose.foundation.focusable
 import androidx.compose.ui.util.lerp
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -132,7 +146,9 @@ internal fun LyricsPanel(
     onTryAnother: (() -> Unit)? = null,
     /** A caption right under the last line, which then keeps to one place over it; and the room under the lyrics, for it at least. */
     caption: (@Composable (MusicLyricsViewModel.State.Ready) -> Unit)? = null,
-    captionRoom: Dp = 0.dp
+    captionRoom: Dp = 0.dp,
+    /** How the remote scrolls lyrics that aren't timed. */
+    remote: LyricsRemote? = null
 ) {
     val ready = state as? MusicLyricsViewModel.State.Ready
     Column(modifier.fillMaxHeight()) { BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
@@ -175,7 +191,7 @@ internal fun LyricsPanel(
             }
             is MusicLyricsViewModel.State.Ready -> {
                 if (shown.lyrics.hasTiming) SungLyrics(shown.lyrics.lines, positionMs, size, onBottom = caption != null)
-                else UntimedLyrics(shown.lyrics.lines, size)
+                else UntimedLyrics(shown.lyrics.lines, size, remote.takeIf { shown == state })
             }
         } } }
         if (caption != null && ready != null) Box(Modifier.offset(y = maxHeight - kept + 6.dp)) { caption(ready) }
@@ -209,13 +225,50 @@ private fun LyricsSourceLine(state: MusicLyricsViewModel.State.Ready, onTryAnoth
 internal fun lyricsSource(state: MusicLyricsViewModel.State.Ready): String =
     stringResource(R.string.music_lyrics_source, state.lyrics.source.let { if (it == MusicLyricsRepository.CAPTIONS) stringResource(R.string.music_lyrics_captions) else it })
 
-/** Lyrics without times: all of them, to scroll through. */
+/** The remote on lyrics that aren't timed: [focus] highlights them, and Up at their top and Down at their end leave them. */
+internal class LyricsRemote(val focus: FocusRequester, val up: () -> Unit, val down: () -> Unit, val onFocus: (Boolean) -> Unit = {})
+
+/** How much of what shows, one press of the remote scrolls. */
+private const val SCROLL_SHARE = 0.4f
+
+/** Lyrics without times: all of them, to scroll through. With the remote on them they are brighter, and a line beside them shows how far they are. */
 @Composable
-private fun ColumnScope.UntimedLyrics(lines: List<LyricLine>, size: LyricsSize) {
+private fun ColumnScope.UntimedLyrics(lines: List<LyricLine>, size: LyricsSize, remote: LyricsRemote?) {
     val listState = rememberLazyListState()
+    val scope = rememberCoroutineScope()
+    var focused by remember { mutableStateOf(false) }
+    val scrolls by remember { derivedStateOf { listState.canScrollForward || listState.canScrollBackward } }
+    val keys = if (remote == null) Modifier else Modifier
+        .focusRequester(remote.focus)
+        .onFocusChanged { focused = it.isFocused; remote.onFocus(it.isFocused) }
+        .onPreviewKeyEvent { event ->
+            val down = event.key == Key.DirectionDown
+            if (event.type != KeyEventType.KeyDown || !down && event.key != Key.DirectionUp) return@onPreviewKeyEvent false
+            val more = if (down) listState.canScrollForward else listState.canScrollBackward
+            when {
+                more -> scope.launch { listState.animateScrollBy(listState.layoutInfo.viewportSize.height * if (down) SCROLL_SHARE else -SCROLL_SHARE) }
+                event.nativeKeyEvent.repeatCount > 0 -> Unit // A held button stops at the end.
+                down -> remote.down()
+                else -> remote.up()
+            }
+            true
+        }
+        .focusable(scrolls) // theme-check: ok: text to scroll, which a finger drags
+        .drawWithContent {
+            drawContent()
+            val shown = listState.layoutInfo.visibleItemsInfo
+            val all = listState.layoutInfo.totalItemsCount
+            if (!focused || shown.isEmpty() || all == 0) return@drawWithContent
+            val x = this.size.width - 2.dp.toPx()
+            fun line(from: Float, to: Float, alpha: Float) = drawLine(
+                MusicLook.OnImage.copy(alpha = alpha), Offset(x, this.size.height * from), Offset(x, this.size.height * to), 4.dp.toPx(), StrokeCap.Round
+            )
+            line(0f, 1f, 0.16f)
+            line(shown.first().index / all.toFloat(), (shown.last().index + 1) / all.toFloat(), 0.92f)
+        }
     LazyColumn(
         state = listState,
-        modifier = Modifier.weight(1f).fillMaxWidth().listEdgeFade(listState),
+        modifier = Modifier.weight(1f).fillMaxWidth().then(keys).listEdgeFade(listState).padding(end = if (remote == null) 0.dp else 16.dp),
         contentPadding = PaddingValues(bottom = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
@@ -230,7 +283,7 @@ private fun ColumnScope.UntimedLyrics(lines: List<LyricLine>, size: LyricsSize) 
             if (line.isGap) Spacer(Modifier.height(12.dp))
             else Text(
                 text = line.text,
-                color = MusicLook.OnImage.copy(alpha = 0.62f),
+                color = MusicLook.OnImage.copy(alpha = if (focused) 0.95f else 0.62f),
                 fontSize = size.untimed,
                 lineHeight = MusicType.HeadingLine
             )

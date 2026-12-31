@@ -317,7 +317,7 @@ internal fun MusicLibraryScreen(
                     else -> null
                 }
                 val click: () -> Unit = if (song != null) ({
-                    onPlay(shownSongs, shownSongs.indexOfFirst { it.videoId == song.videoId }.coerceAtLeast(0))
+                    if (!MusicLaunch.openIfOn(song.videoId)) onPlay(shownSongs, shownSongs.indexOfFirst { it.videoId == song.videoId }.coerceAtLeast(0))
                 }) else item.open
                 if (grid && chip != LibChip.SONGS) LibCard(item, cover, onLong = long, onClick = click) else LibRow(item, onLong = long, onClick = click)
             }

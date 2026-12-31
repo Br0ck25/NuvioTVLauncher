@@ -556,4 +556,5 @@
     <string name="music_latest_release">"Son Çıkan"</string>
     <string name="music_about_artist">"Sanatçı Hakkında"</string>
     <string name="music_more_from">"%1$s: Daha Fazlası"</string>
+    <string name="music_more_info">"Daha Fazla Bilgi"</string>
 </resources>

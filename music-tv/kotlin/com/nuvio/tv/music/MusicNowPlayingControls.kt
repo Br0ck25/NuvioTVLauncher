@@ -6,6 +6,11 @@
  */
 package com.nuvio.tv.music
 
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.platform.LocalDensity
+import androidx.tv.material3.LocalTextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -125,7 +130,10 @@ internal fun NowPlayingProgress(state: MusicPlayerStore.State, live: Boolean, ba
         return
     }
     val duration = state.durationMs.coerceAtLeast(1L)
-    val time: @Composable (Long) -> Unit = { Text(text = formatMusicTime(it), color = MusicLook.OnImage.copy(alpha = 0.6f), fontSize = if (beside) MusicType.Small else MusicType.Tiny) }
+    val room = if (beside) rememberTimeWidth(state.durationMs) else 0.dp
+    val time: @Composable (Long) -> Unit = {
+        Text(formatMusicTime(it), Modifier.widthIn(min = room), color = MusicLook.OnImage.copy(alpha = 0.6f), fontSize = if (beside) MusicType.Small else MusicType.Tiny, maxLines = 1)
+    }
     val seekBar: @Composable (Modifier) -> Unit = { shape -> NowSeekBar(
         progress = (state.positionMs.toFloat() / duration).coerceIn(0f, 1f),
         onSeekFraction = { fraction -> MusicPlayer.seekTo((fraction * duration).toLong()) },
@@ -146,6 +154,22 @@ internal fun NowPlayingProgress(state: MusicPlayerStore.State, live: Boolean, ba
         time(state.durationMs)
     }
 }
+
+/** The width of the widest time up to [durationMs], so the bar beside it stays in place as the time counts up. */
+@Composable
+private fun rememberTimeWidth(durationMs: Long): Dp {
+    val measurer = rememberTextMeasurer()
+    val style = LocalTextStyle.current.copy(fontSize = MusicType.Small)
+    val density = LocalDensity.current
+    // Before the length is known, room for the most common one.
+    val shape = formatMusicTime(durationMs.coerceAtLeast(TEN_MINUTES_MS))
+    return remember(shape, style, density) {
+        val widest = ('0'..'9').maxOf { digit -> measurer.measure(shape.map { if (it.isDigit()) digit else it }.joinToString(""), style, maxLines = 1).size.width }
+        with(density) { widest.toDp() }
+    }
+}
+
+private const val TEN_MINUTES_MS = 600_000L
 
 @Composable
 private fun NowSeekBar(

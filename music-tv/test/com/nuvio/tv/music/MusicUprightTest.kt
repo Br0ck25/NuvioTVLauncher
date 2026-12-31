@@ -140,7 +140,7 @@ open class MusicUprightTest {
     @Test fun `the chips and your picture are where nuTube has them`() {
         compose.setContent {
             NuvioTheme { MusicTextTheme { MusicTopNavigation(
-                MusicTab.HOME, {}, MusicPlayerStore.State(), null, null, false, {}, {}, {}, {}, {}, {}, MusicBarButtons(), remember { FocusRequester() }, inBar = true
+                MusicTab.HOME, {}, MusicPlayerStore.State(), null, false, {}, {}, {}, {}, {}, MusicBarButtons(), remember { FocusRequester() }, inBar = true
             ) } }
         }
         settle()
@@ -155,7 +155,7 @@ open class MusicUprightTest {
         var added = 0
         show { com.nuvio.tv.mobile.UnderBar("music", com.nuvio.tv.mobile.BarLook(com.nuvio.tv.mobile.BarStyle.EXPANDED)) { MusicTextTheme { Column(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
             MusicBarPages(MusicTab.LIBRARY, searching = false) {}
-            MusicTopNavigation(MusicTab.LIBRARY, {}, MusicPlayerStore.State(), "Someone", null, false, {}, {}, {}, {}, {}, {}, MusicBarButtons(), remember { FocusRequester() }, inBar = true, libraryChip = chip)
+            MusicTopNavigation(MusicTab.LIBRARY, {}, MusicPlayerStore.State(), null, false, {}, {}, {}, {}, {}, MusicBarButtons(), remember { FocusRequester() }, inBar = true, libraryChip = chip)
             MusicLibraryScreen(likedOnSpotify, emptyList(), emptyList(), null, emptyList(), emptyList(), emptyList(), {}, false, {}, {}, { added++ }, {}, {}, {}, {}, { _, _ -> }, {}, {}, topChip = chip)
         } } } }
         repeat(20) { Thread.sleep(20); settle() }
@@ -329,7 +329,7 @@ open class MusicUprightTest {
             Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
                 MusicPageBackdrop(art)
                 Column(Modifier.fillMaxSize().padding(top = 40.dp)) {
-                    MusicTopNavigation(MusicTab.LIBRARY, {}, state, "Someone", null, false, {}, {}, {}, {}, {}, {}, MusicBarButtons(), remember { FocusRequester() }, onBack = art.back.takeIf { back })
+                    MusicTopNavigation(MusicTab.LIBRARY, {}, state, null, false, {}, {}, {}, {}, {}, MusicBarButtons(), remember { FocusRequester() }, onBack = art.back.takeIf { back })
                     Box(Modifier.weight(1f)) { content(art) }
                     MusicMiniPlayer(state, {}, {})
                 }
@@ -343,7 +343,7 @@ open class MusicUprightTest {
             com.nuvio.tv.mobile.UnderBar("music", com.nuvio.tv.mobile.BarLook(com.nuvio.tv.mobile.BarStyle.EXPANDED)) { MusicTextTheme {
                 val state = MusicPlayer.state.value
                 com.nuvio.tv.mobile.MobileFootedPage({ MusicMiniPlayer(state, {}, {}) }) { Column(Modifier.fillMaxSize()) {
-                    MusicTopNavigation(MusicTab.LIBRARY, {}, state, "Someone", null, false, {}, {}, {}, {}, {}, {}, MusicBarButtons(), remember { FocusRequester() })
+                    MusicTopNavigation(MusicTab.LIBRARY, {}, state, null, false, {}, {}, {}, {}, {}, MusicBarButtons(), remember { FocusRequester() })
                     Box(Modifier.weight(1f)) { MusicLikedSongsScreen((1..19).map(::song), listOf(song(2)), {}, { _, _ -> }, remember { MusicPageArt() }) }
                 } }
             } }
@@ -409,7 +409,7 @@ open class MusicUprightTest {
         var tab = MusicTab.LIBRARY
         var added = 0
         show { MusicTextTheme { Column(Modifier.fillMaxSize().background(NuvioTheme.colors.Background).padding(top = 40.dp)) {
-            MusicTopNavigation(tab, { tab = it }, MusicPlayerStore.State(), "Someone", null, false, {}, {}, {}, {}, {}, {}, MusicBarButtons(), remember { FocusRequester() })
+            MusicTopNavigation(tab, { tab = it }, MusicPlayerStore.State(), null, false, {}, {}, {}, {}, {}, MusicBarButtons(), remember { FocusRequester() })
             MusicLibraryScreen(likedOnSpotify, emptyList(), emptyList(), null, emptyList(), emptyList(), emptyList(), {}, false, {}, {}, { added++ }, {}, {}, {}, {}, { _, _ -> }, {}, {})
         } } }
         repeat(20) { Thread.sleep(20); settle() }
@@ -553,7 +553,7 @@ open class MusicUprightTest {
                     Box(Modifier.fillMaxSize().padding(top = (STATUS_BAR / 2).dp).pageBackground(NuvioTheme.colors.Page)) {
                         MusicHeroBackdrop(hero)
                         Column(Modifier.fillMaxSize()) {
-                            MusicTopNavigation(MusicTab.HOME, {}, state, "Someone", null, false, {}, {}, {}, {}, {}, {}, MusicBarButtons(), remember { FocusRequester() })
+                            MusicTopNavigation(MusicTab.HOME, {}, state, null, false, {}, {}, {}, {}, {}, MusicBarButtons(), remember { FocusRequester() })
                             Box(Modifier.weight(1f)) {
                                 val shelf = HomeShelf("More From Twisted Sister", listOf(ShelfItem(title, "Twisted Sister", art, "v1", null), ShelfItem("Another", "Someone", art, "v2", null)))
                                 MusicHomeScreen(MusicHomeState(loading = false, shelves = listOf(shelf)), onShelfItemClick = { _, _ -> }, onHeroDetails = {}, onLoadMore = {}, onRetry = {}, hero = hero, recentSongs = (1..6).map(::song))
@@ -607,7 +607,7 @@ open class MusicUprightTest {
         show { MusicTextTheme { Box(Modifier.padding(top = 40.dp)) {
             var settings by remember { mutableStateOf(false) }
             MusicTopNavigation(
-                MusicTab.HOME, {}, MusicPlayerStore.State(), "Someone", null, false, {}, {}, {}, { settings = true }, { opened++ }, {}, MusicBarButtons(), remember { FocusRequester() },
+                MusicTab.HOME, {}, MusicPlayerStore.State(), null, false, {}, {}, { settings = true }, { opened++ }, {}, MusicBarButtons(), remember { FocusRequester() },
                 settings = if (settings) { { bar -> MusicSettingsScreen(bar, { settings = false }, {}) { MusicPartyAndAccount(false, "Someone", { settings = false; opened++ }) { settings = false } } } } else null, inBar = true
             )
         } } }

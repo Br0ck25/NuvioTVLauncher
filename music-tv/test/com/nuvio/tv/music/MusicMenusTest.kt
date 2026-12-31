@@ -115,8 +115,8 @@ open class MusicMenusTest {
         var open by mutableStateOf(false)
         page.show { MusicTextTheme { Box(Modifier.padding(8.dp)) {
             MusicTopNavigation(
-                MusicTab.HOME, {}, MusicPlayerStore.State(), "Someone", null, false, {}, {}, {}, { open = true }, {}, {}, MusicBarButtons(),
-                remember { FocusRequester() }, settings = if (open) { { bar -> MusicSettingsScreen(bar, { open = false }, {}) } } else null
+                MusicTab.HOME, {}, MusicPlayerStore.State(), null, false, {}, {}, { open = true }, {}, {}, MusicBarButtons(),
+                remember { FocusRequester() }, settings = if (open) { { bar -> MusicSettingsScreen(bar, { open = false }, {}) { MusicAccountRow("Someone") {} } } } else null
             )
         } } }
         page.check(app.getString(R.string.music_settings_content_description), "$language music settings")

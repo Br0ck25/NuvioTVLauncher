@@ -6,4 +6,5 @@
     <string name="music_latest_release">"Rilisan Terbaru"</string>
     <string name="music_about_artist">"Tentang Artis"</string>
     <string name="music_more_from">"Lainnya dari %1$s"</string>
+    <string name="music_more_info">"Info Selengkapnya"</string>
 </resources>

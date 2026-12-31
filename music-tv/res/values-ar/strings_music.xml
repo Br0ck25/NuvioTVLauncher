@@ -556,4 +556,5 @@
     <string name="music_latest_release">"أحدث إصدار"</string>
     <string name="music_about_artist">"نبذة عن الفنان"</string>
     <string name="music_more_from">"المزيد من %1$s"</string>
+    <string name="music_more_info">"مزيد من المعلومات"</string>
 </resources>

@@ -501,7 +501,7 @@ internal fun MusicTrackRow(
             .spokenPlaying(isCurrent)
             .onPreviewKeyEvent { e -> hold.onKey(e, holdScope, openMenu) }
             .mobileHold(openMenu)
-            .clickable(role = Role.Button, onClick = onClick)
+            .clickable(role = Role.Button) { if (!MusicLaunch.openIfOn(song.videoId)) onClick() }
             .musicHighlight(focused, RoundedCornerShape(10.dp), if (isCurrent) MusicPalette.accentSoft else Color.Transparent)
             .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,

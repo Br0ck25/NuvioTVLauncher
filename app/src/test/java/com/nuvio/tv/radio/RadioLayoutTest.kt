@@ -82,7 +82,7 @@ class RadioLayoutTest {
         NavChrome.pillEndPx.intValue = pillEnd
         val state = if (playing) MusicPlayerStore.State(song = station.toSong(), isPlaying = true) else MusicPlayerStore.State()
         try {
-            check { MusicTopNavigation(MusicTab.RADIO, {}, state, "Someone", null, false, {}, {}, {}, {}, {}, {}, MusicBarButtons(), FocusRequester()) }
+            check { MusicTopNavigation(MusicTab.RADIO, {}, state, null, false, {}, {}, {}, {}, {}, MusicBarButtons(), FocusRequester()) }
         } finally {
             MuiChrome.reserveNavPill = false
             NavChrome.pillEndPx.intValue = 0

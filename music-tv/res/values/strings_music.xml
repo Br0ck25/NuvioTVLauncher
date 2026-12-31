@@ -536,4 +536,5 @@
     <string name="music_latest_release">Latest Release</string>
     <string name="music_about_artist">About the Artist</string>
     <string name="music_more_from">More From %1$s</string>
+    <string name="music_more_info">More Info</string>
 </resources>

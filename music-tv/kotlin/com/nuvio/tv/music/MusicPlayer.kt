@@ -362,6 +362,13 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         }
     }
 
+    /** Whether the song [videoId] is the one that is on: playing, paused or loading, not finished or failed. */
+    fun isOn(videoId: String): Boolean {
+        val now = _state.value
+        if (now.song?.videoId != videoId || now.error != null) return false
+        return now.isBuffering || player?.let { it.mediaItemCount > 0 && it.playbackState != Player.STATE_ENDED } == true
+    }
+
     /**
      * Stops audio without throwing away the queue. Canceling an in-flight resolve matters:
      * without it, leaving the app while a track is buffering would still start playback when

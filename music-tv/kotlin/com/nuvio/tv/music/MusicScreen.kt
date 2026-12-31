@@ -257,6 +257,11 @@ fun MusicScreen(
         played()
     }
 
+    /** [play] for a song picked from a list: the one that is already on isn't started again. */
+    fun pick(items: List<Song>, index: Int) {
+        if (items.getOrNull(index)?.let { MusicLaunch.openIfOn(it.videoId) } != true) play(items, index)
+    }
+
     fun openShelfItem(shelf: HomeShelf, index: Int) {
         val item = shelf.items.getOrNull(index) ?: return
         // Playlist/mix cards can carry a preview track. Open the playlist itself rather than
@@ -283,6 +288,7 @@ fun MusicScreen(
                 type = if (isAlbum) BrowseType.ALBUM else BrowseType.PLAYLIST
             )
         } else if (item.videoId != null) {
+            if (MusicLaunch.openIfOn(item.videoId)) return
             viewModel.playShelfItem(shelf, index)
             played()
         } else {
@@ -452,13 +458,13 @@ fun MusicScreen(
                 showNavidrome = false
                 showEmby = false
             },
-            first = if (upright) { {
-                MusicPartyAndAccount(
+            first = {
+                val openAccount = { showSettings = false; showNowPlaying = false; showAccount = true }
+                if (upright) MusicPartyAndAccount(
                     party.running, account.accountName,
-                    onOpenParty = { showSettings = false; showNowPlaying = false; showParty = true },
-                    onOpenAccount = { showSettings = false; showNowPlaying = false; showAccount = true }
-                )
-            } } else null
+                    onOpenParty = { showSettings = false; showNowPlaying = false; showParty = true }, onOpenAccount = openAccount
+                ) else MusicAccountRow(account.accountName, openAccount)
+            }
         )
     }
 
@@ -477,12 +483,10 @@ fun MusicScreen(
                 selectedTab = state.tab,
                 onTabSelected = ::selectTab,
                 playback = playback,
-                accountName = account.accountName,
                 accountAvatar = account.accounts.firstOrNull { it.selected }?.avatar,
                 partyRunning = party.running,
                 onOpenNowPlaying = { showSettings = false; showNowPlaying = true },
                 onStopAndClear = { MusicPlaybackService.stopAndClear(context) },
-                onOpenAccount = { cameFrom = barButtons.account; showSettings = false; showAccount = true },
                 onOpenSettings = { cameFrom = barButtons.settings; showSettings = !showSettings },
                 onOpenParty = { cameFrom = barButtons.party; showSettings = false; showParty = true },
                 settings = quickSettings.takeIf { showSettings && !showNowPlaying },
@@ -681,7 +685,7 @@ fun MusicScreen(
                         geminiPicks = if (geminiOn.enabled) gemini.picks else GeminiMusicPicks(),
                         geminiGenerating = gemini.generating,
                         homeRows = homeRows,
-                        onPlayCurated = { songs, index -> play(songs, index) },
+                        onPlayCurated = ::pick,
                         onOpenMix = { mix -> viewModel.openMix(mix, KnownText.of(context, mix.name)) },
                         onOpenLocalPlaylist = { playlist -> openPlaylistId = playlist.id },
                         onOpenAccountPlaylist = { playlist ->
@@ -985,20 +989,18 @@ private val TopBarHeight = NUVIO_TAB_ROUND + NUVIO_TAB_LIFT_ROOM * 2
 private val OpenSearchWidth = 420.dp
 private val UprightSearchRoom = 96.dp
 
-/** Music's top bar: Search, its tabs, then what is playing, Party, the account, settings and the time. */
+/** Music's top bar: Search, its tabs, then what is playing, Party, settings (your picture) and the time. */
 @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
 internal fun MusicTopNavigation(
     selectedTab: MusicTab,
     onTabSelected: (MusicTab) -> Unit,
     playback: MusicPlayerStore.State,
-    accountName: String?,
     accountAvatar: String?,
     partyRunning: Boolean,
     onOpenNowPlaying: () -> Unit,
     /** Holding Now Playing stops the music and clears the queue. */
     onStopAndClear: () -> Unit,
-    onOpenAccount: () -> Unit,
     onOpenSettings: () -> Unit,
     onOpenParty: () -> Unit,
     onOpenNuvioMenu: () -> Unit,
@@ -1114,17 +1116,17 @@ internal fun MusicTopNavigation(
         // Party stays lit while a party is running. Upright it shows only then: Party and the account are in the settings menu (MusicPartyAndAccount).
         val (partyOn, openParty) = rememberPartyButton(partyRunning, onOpenParty)
         if (!upright || partyOn) MusicRoundButton(Icons.Default.Groups, stringResource(R.string.music_sidebar_party), openParty, to(barButtons.party), active = partyOn)
-        if (!upright) MusicRoundButton(
-            Icons.Default.AccountCircle, accountName ?: stringResource(R.string.music_p2_sign_in_to_youtube_music),
-            onOpenAccount, to(barButtons.account), picture = accountAvatar
+        // Your picture shows who is signed in; the settings, with the account in them, open round it, as in nuTube.
+        MusicRoundButton(
+            if (inBar) Icons.Default.AccountCircle else Icons.Default.Settings, stringResource(R.string.music_settings_content_description),
+            onOpenSettings, to(barButtons.settings), picture = accountAvatar.takeIf { inBar || !upright }
         )
-        if (inBar) MusicRoundButton(Icons.Default.AccountCircle, stringResource(R.string.music_settings_content_description), onOpenSettings, to(barButtons.settings), picture = accountAvatar)
-        else MusicRoundButton(Icons.Default.Settings, stringResource(R.string.music_settings_content_description), onOpenSettings, to(barButtons.settings))
     }
     val bar: @Composable (Boolean, Modifier) -> Unit = { copy, place ->
         MusicNuvioSize {
             Row(place, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm), verticalAlignment = Alignment.CenterVertically) {
-                if (!upright) chip(if (copy) Modifier else toPage)
+                // The song's button is long, so highlighted it grows into more than the room between two buttons.
+                if (!upright) chip((if (copy) Modifier else toPage).padding(end = NuvioTheme.spacing.xs))
                 buttons(copy)
             }
         }
@@ -1178,7 +1180,6 @@ internal fun rememberPartyButton(partyRunning: Boolean, onOpenParty: () -> Unit)
 /** The top bar's round buttons, so closing the window one opened can go back to it. */
 internal class MusicBarButtons {
     val party = FocusRequester()
-    val account = FocusRequester()
     val settings = FocusRequester()
 }
 
