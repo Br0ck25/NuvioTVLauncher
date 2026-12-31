@@ -5,7 +5,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
 CATALOG = HERE / "../../app/src/main/java/com/nuvio/tv/livetv/sports/SportsCatalog.kt"
-OTHERS = ("cricket/", "hockeytech/", "milb/")  # not read from ESPN's scoreboards
+OTHERS = ("cricket/", "hockeytech/", "milb/", "ours/")  # not read from ESPN's scoreboards
 TEXT = r'"(?:[^"\\]|\\.)*"'
 
 

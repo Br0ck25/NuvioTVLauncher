@@ -56,7 +56,9 @@ internal class SportsPageData(
      * The picked league has no games this day: the day (offset from today) of its next games,
      * which the sections hold instead. Null when it has games this day, or none coming up.
      */
-    val nextDay: Int? = null
+    val nextDay: Int? = null,
+    /** The ones of [sportLeagues] in the Football page's row, before See All (see [SportsLeagueRow]). */
+    val leagueRow: List<League> = emptyList()
 )
 
 /**
@@ -128,6 +130,8 @@ internal object SportsPageLists {
             (repo.activeLeagues(settings, follows) + listOfNotNull(pickedExtra)).distinctBy { it.id }.filter { it.sport.name == allSport && !it.guideOnly }
                 .sortedBy { if (it.id in withGames) 0 else 1 }
         } else emptyList()
+        val leagueRow = if (sportLeagues.isEmpty()) emptyList() else SportsLeagueRow.of(
+            sportLeagues, SportsLeagueRow.mine(settings, repo.followedLeagueIds(follows)), dayEvents.mapTo(HashSet()) { it.leagueId })
         val league = q.leaguePick?.takeIf { p -> sportLeagues.any { it.id == p } }
         // The picked league with nothing this day: its next match day instead (up to a week ahead).
         var nextDay: Int? = null
@@ -170,6 +174,6 @@ internal object SportsPageLists {
             .let { if (leagueView != null) it.take(12) else it }
         val liveCount = dayEvents.count { it.state == GameState.LIVE && (it.hasTime || airingNow(it)) }
         val rows = if (q.rowsPage) restoredRows ?: SportsRows.build(known, follows, now, q.rowsSport, liveUpcomingTitle = repo.liveUpcomingTitle()) { isMine(it, follows) } else null
-        return SportsPageData(q, dayEvents, allSports, allSport, DaySections(weekLong, live, upcoming, finished, liveCount), rows, sportLeagues, league, nextDay)
+        return SportsPageData(q, dayEvents, allSports, allSport, DaySections(weekLong, live, upcoming, finished, liveCount), rows, sportLeagues, league, nextDay, leagueRow)
     }
 }

@@ -92,7 +92,7 @@ internal fun SportsPageData.refresh(changes: SportsUpdates): SportsPageData {
         if (changed) MyTeamsPage(heroes, result) else page
     }
     if (day === dayEvents && updatedSections === sections && updatedRows === rows) return this
-    return SportsPageData(query, day, allSports, allSport, updatedSections, updatedRows, sportLeagues, league, nextDay)
+    return SportsPageData(query, day, allSports, allSport, updatedSections, updatedRows, sportLeagues, league, nextDay, leagueRow)
 }
 
 internal class SportsPageSet(val profile: Int, val current: SportsPageData, val pages: Map<SportsPageQuery, SportsPageData>)

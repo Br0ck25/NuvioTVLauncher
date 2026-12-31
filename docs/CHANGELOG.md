@@ -14,6 +14,8 @@ Everything since 1.3.0-beta.3.
 - nuTube: your picture opens your own page on TVs too, laid out as in Music, with Manage for your accounts; the settings have their own gear beside it.
 - Music: Library and your playlists are there at once when you open Music again, instead of being read anew from YouTube Music each time, which took up to a minute.
 - Phones: Home, nuTube and Music have the same line at the top: the name, your picture and the settings.
+- Sports: the Swedish Hockey League (SHL) is here, with its games, results and teams to follow.
+- Sports: the Football page shows the leagues you follow, move up or switch on yourself first, and every league with games that day, not only seven. In See All, leagues such as Ekstraklasa are listed under their country, with its flag.
 - Player: movies and shows no longer show "Chapter 2" and marks on the seek bar when the file only numbers its chapters. Real chapter names still show, and the Chapters list still has them all.
 - nuTube on phones: the menu bar stays while you watch a video upright. Pick a page there and the video goes on in the small window. Full screen still has no bar.
 - nuTube: leaving Nuvio Launcher during a video and coming back no longer starts it over, black and silent. It is paused where you left it and plays on from there.

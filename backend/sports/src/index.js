@@ -1,6 +1,7 @@
 // The Nuvio Launcher's own sports backend: a spare for the public files the app reads first (see README.md).
 import { readCopy, refreshCopies, throughCopy } from "./copies.js";
 import { scoreboards } from "./espn.js";
+import { shl } from "./shl.js";
 import { tsdbCall, tsdbOn, tvListings, wrestling as tsdbWrestling } from "./sportsdb.js";
 import { mergeWrestling } from "./wrestling.js";
 
@@ -28,6 +29,10 @@ async function answer(path, search, env, now) {
   if (espn) {
     const body = await scoreboards(espn[1], now);
     return body === undefined ? missing() : body ? json(body, 200, 60) : down();
+  }
+  if (path === "v1/shl.json") {
+    const file = await shl(env, now);
+    return file ? json(file.body, 200, file.seconds) : down();
   }
   if (path === "v1/sportsdb/tv.json") return tsdbOn(env) ? json(await tvListings(env, now), 200, 3600) : missing();
   const call = /^v1\/tsdb\/([a-z_]+\.php)$/.exec(path);

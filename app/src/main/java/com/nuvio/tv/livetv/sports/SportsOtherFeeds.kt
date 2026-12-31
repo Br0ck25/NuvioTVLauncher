@@ -15,6 +15,7 @@ import java.util.TimeZone
  *    each tour has its own short-lived league on ESPN, so they're picked from the day's list.
  *  - "hockeytech/<code>": AHL, ECHL, PWHL, OHL, WHL, QMJHL, USHL, from HockeyTech (the stats
  *    system those leagues' own sites use; the keys are the public ones in those sites).
+ *  - "ours/<league>": from our own backend (SportsOwnFeeds).
  *  - "milb/<sportId>": Minor League Baseball, from MLB's own stats service.
  * Whole seasons are kept for a few minutes, so a page of days asks once.
  */
@@ -38,10 +39,10 @@ internal object OtherFeeds {
     private fun colourOf(name: String) = COLOURS[Math.floorMod(name.lowercase(Locale.ROOT).hashCode(), COLOURS.size)]
 
     fun handles(path: String?): Boolean = path != null &&
-        (path.startsWith("cricket/") || path.startsWith("hockeytech/") || path.startsWith("milb/"))
+        (path.startsWith("cricket/") || path.startsWith("hockeytech/") || path.startsWith("milb/") || SportsOwnFeeds.handles(path))
 
     /** Whether a game page can be had (international cricket: ESPN has none behind its score panel). */
-    fun espnExtras(path: String?): Boolean = path != null && path != "cricket/panel"
+    fun espnExtras(path: String?): Boolean = path != null && path != "cricket/panel" && !SportsOwnFeeds.handles(path)
 
     private val kept = SportsFeedCache()
 
@@ -75,6 +76,7 @@ internal object OtherFeeds {
 
     /** The scoreboard for days [from]..[to] ("yyyyMMdd" or "yyyyMM"), in ESPN's shape. */
     fun scoreboard(path: String, from: String, to: String, get: (String) -> String): String {
+        if (SportsOwnFeeds.handles(path)) return SportsOwnFeeds.scoreboard(path, from, to, get)
         val span = span(from, to)
         return when {
             path == "cricket/panel" -> eventsJson(cricketPanel(span, get))
@@ -92,6 +94,7 @@ internal object OtherFeeds {
 
     /** A league's teams, in the shape of ESPN's teams list. */
     fun teams(path: String, get: (String) -> String): String {
+        if (SportsOwnFeeds.handles(path)) return SportsOwnFeeds.teams(path, get)
         val teams: List<JSONObject> = when {
             // International cricket: the countries playing in the last and next fortnight.
             path == "cricket/panel" -> panelDays(-14, 14, get)
@@ -112,6 +115,7 @@ internal object OtherFeeds {
     /** A team's games from a few weeks back to a couple of months ahead. */
     fun teamSchedule(path: String, teamId: String, get: (String) -> String): String {
         val now = System.currentTimeMillis()
+        if (SportsOwnFeeds.handles(path)) return SportsOwnFeeds.teamSchedule(path, teamId, now, get)
         val span = dayKey(now - 21 * 86_400_000L) to dayKey(now + 75 * 86_400_000L)
         val all: List<JSONObject> = when {
             path == "cricket/panel" -> panelDays(-3, 21, get)

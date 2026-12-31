@@ -1107,7 +1107,7 @@ private fun Sections(
             MuiRowScroll {
             val rowState = rememberLazyListState()
             LazyRow(Modifier.landingGroup("league-circles").glowRoom().rowEdgeFade(rowState, GLOW_ROOM, end = panel == null).muiRememberFocus().keepFocusIn(right = true).muiBackRow(), state = rowState, horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = ROW_END) {
-                items(d.sportLeagues.take(7), key = { it.id }) { l -> LeagueBubble(l, l.name, LEAGUE_D, Modifier.width(136.dp)) { onLeague(l) } }
+                items(d.leagueRow, key = { it.id }) { l -> LeagueBubble(l, l.name, LEAGUE_D, Modifier.width(136.dp)) { onLeague(l) } }
                 item { LeagueBubble(null, stringResource(R.string.mui_see_all), LEAGUE_D, Modifier.width(136.dp).stopAtSportsRowEnd(true), icon = Icons.Filled.ChevronRight, onClick = onSeeAll) }
             }
             }

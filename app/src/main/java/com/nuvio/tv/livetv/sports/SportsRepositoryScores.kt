@@ -178,6 +178,7 @@ fun SportsRepository.mayHaveTable(league: League): Boolean {
     if (league.guideOnly) return false
     if (league.id.startsWith("tsdb/")) return league.kind != LeagueKind.EVENT
     if (league.espnPath == null) return false
+    if (SportsOwnFeeds.handles(league.espnPath)) return false
     // International cricket: tours, not a league with a table.
     if (league.espnPath == "cricket/panel") return false
     if (league.kind == LeagueKind.EVENT) return league.sport == Sport.RACING && league.id in RACING_TABLES

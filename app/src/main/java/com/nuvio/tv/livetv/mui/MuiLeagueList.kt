@@ -67,8 +67,9 @@ internal val MuiTopFootball = listOf(
 
 private val US_LEAGUE = Regex("(^|/)(nfl|nba|wnba|mlb|nhl|mls|college|womens-college|mens-college|ncaa|xfl|usfl)", RegexOption.IGNORE_CASE)
 
-/** Basketball outside the US, by league id. */
-private val BASKETBALL_ORIGINS = mapOf(
+/** Basketball and hockey outside the US, by league id. */
+private val ORIGINS_BY_ID = mapOf(
+    "ours/shl" to LeagueOrigin("swe", "Sweden", "se"),
     "basketball/nbl" to LeagueOrigin("aus", "Australia", "au"),
     "tsdb/4546" to LeagueOrigin("uefa", "Europe", "eu"), // EuroLeague
     "tsdb/4547" to LeagueOrigin("uefa", "Europe", "eu"), // EuroCup
@@ -77,7 +78,7 @@ private val BASKETBALL_ORIGINS = mapOf(
 
 internal fun leagueOrigin(l: League): LeagueOrigin {
     val id = l.id
-    BASKETBALL_ORIGINS[id]?.let { return it }
+    ORIGINS_BY_ID[id]?.let { return it }
     if (l.sport == Sport.FOOTBALL && id.startsWith("soccer/")) {
         val code = id.removePrefix("soccer/").substringBefore('.')
         COUNTRIES[code]?.let { (name, flag) -> return LeagueOrigin(code, name, flag) }
@@ -90,12 +91,13 @@ internal fun leagueOrigin(l: League): LeagueOrigin {
             else -> LeagueOrigin("world", "International", null)
         }
     }
+    dataLeagueCountry(l, COUNTRIES)?.let { return it }
     if (US_LEAGUE.containsMatchIn(id)) return LeagueOrigin("usa", "United States", "us")
     return LeagueOrigin("other", "", null)
 }
 
 private fun isCup(l: League): Boolean =
-    Regex("(?i)\\b(cup|copa|coupe|pokal|coppa|taca|taça|trophy|shield|supercopa|super cup|supercup|reina|charity)\\b").containsMatchIn(l.name)
+    Regex("(?i)\\b(cup|copa|coupe|pokal|coppa|taca|taça|trophy|shield|supercopa|super cup|supercup|reina|charity|puchar|kup|kupa|cupa|cupen|pokalen|landsbikar|norgesmesterskapet)\\b").containsMatchIn(l.name)
 
 /** A women's competition. The leagues that come with the data don't say so: CONCACAF's W Champions Cup is named here. */
 private fun isWomens(l: League): Boolean = l.women || l.id == "tsdb/5640"

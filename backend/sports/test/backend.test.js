@@ -93,3 +93,42 @@ test("TheSportsDB works once it's switched on, for the app's own calls only", as
   assert.equal((await get("v1/tsdb/eventsday.php")).status, 404);
   assert.deepEqual((await (await get("v1/sportsdb/tv.json")).json()).events, [{ n: "A vs B", t: "2026-12-26T15:00:00Z", c: { Spain: ["DAZN"] } }]);
 });
+
+const club = (id, score) => ({ uuid: id, code: id, names: { code: id, short: id, long: id + " Hockey" }, score, icon: `https://logos.test/${id}.svg` });
+const hockey = (uuid, start, state, home, away, more = {}) => ({ uuid, rawStartDateTime: new Date(start).toISOString(), state, overtime: false, shootout: false, homeTeamInfo: home, awayTeamInfo: away, venueInfo: { name: "Arena" }, ...more });
+const shlSite = (games) => (url) => new Response(JSON.stringify(
+  url.includes("filter") ? { defaultSsgtFilter: { season: "s1" } } : { gameInfo: url.includes("qQ9-af37Ti40B") ? games : [{ uuid: "later", state: "pre-game", rawStartDateTime: soon, homeTeamInfo: {}, awayTeamInfo: {} }] }));
+
+test("Swedish hockey comes in ESPN's shape, without games whose teams aren't known", async () => {
+  const now = Date.now();
+  web = shlSite([
+    hockey("g2", now + 86_400_000, "pre-game", club("C"), club("D")),
+    hockey("g1", now - 86_400_000, "post-game", club("A", 2), club("B", 3), { overtime: true, shootout: true }),
+  ]);
+  const file = await (await get("v1/shl.json")).json();
+  assert.deepEqual(file.events.map((e) => e.id), ["shl-g1", "shl-g2"]);
+  const [done, next] = file.events.map((e) => e.competitions[0]);
+  assert.equal(done.status.type.shortDetail, "Final/SO");
+  assert.deepEqual(done.competitors.map((c) => [c.homeAway, c.team.displayName, c.score, c.winner]), [["home", "A Hockey", "2", false], ["away", "B Hockey", "3", true]]);
+  assert.deepEqual([next.status.type.state, next.competitors[0].score], ["pre", ""]);
+  assert.equal(file.teams.length, 4);
+  assert.ok(asked.every((u) => u.startsWith("https://www.shl.se/api/sports-v2/")));
+});
+
+test("the hockey site is asked again after 2 minutes with a game on and 30 without, and its last answer outlives it", async () => {
+  const { shl } = await import("../src/shl.js");
+  const at = Date.UTC(2027, 0, 2, 12);
+  web = shlSite([hockey("g1", at + 3_600_000, "pre-game", club("A"), club("B"))]);
+  const asks = async (now) => { asked = []; const file = await shl(env, now); return [asked.length > 0, !!file]; };
+  assert.deepEqual(await asks(at), [true, true]);
+  assert.deepEqual(await asks(at + 20 * 60_000), [false, true]);
+  assert.deepEqual(await asks(at + 31 * 60_000), [true, true]);
+  web = shlSite([hockey("g1", at + 3_600_000, "ongoing", club("A", 1), club("B", 0))]);
+  assert.deepEqual(await asks(at + 61 * 60_000), [true, true]); // the face-off ends the quiet copy
+  assert.deepEqual(await asks(at + 62 * 60_000), [false, true]);
+  assert.deepEqual(await asks(at + 64 * 60_000), [true, true]);
+  web = () => { throw new Error("blocked"); };
+  assert.deepEqual(await asks(at + 90 * 60_000), [true, true]);
+  env.COPIES.all.clear();
+  assert.deepEqual(await asks(at + 90 * 60_000), [true, false]);
+});

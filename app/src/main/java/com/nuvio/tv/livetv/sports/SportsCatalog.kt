@@ -325,6 +325,9 @@ object SportsCatalog {
             regions = emptySet(), minutes = 150, color = 0xFF003DA5),
         League("hockeytech/ushl", Sport.HOCKEY, "USHL", "USHL", "hockeytech/ushl", guideWords = listOf("USHL"),
             regions = emptySet(), minutes = 150, color = 0xFF002868),
+        // ---- Swedish hockey (our own backend, from the league's site)
+        League("ours/shl", Sport.HOCKEY, "Swedish Hockey League", "SHL", "ours/shl", guideWords = listOf("Swedish Hockey League", "SHL", "Svenska Hockeyligan"),
+            regions = setOf("OTHER"), minutes = 150, color = 0xFF0B2A5B),
         // ---- Minor League Baseball (MLB's own live scores)
         League("milb/11", Sport.BASEBALL, "Triple-A", "AAA", "milb/11", guideWords = listOf("Triple-A", "MiLB", "Minor League Baseball"),
             regions = emptySet(), minutes = 170, color = 0xFF0A2240),
@@ -525,7 +528,7 @@ object SportsCatalog {
      * In All Events: the region's leagues, with your own choices from the Leagues dialog applied
      * on top (anything you follow is added separately, see SportsRepository.activeLeagues).
      * [SportsSettings.hiddenLeagues] holds a plain league id for one taken off that's normally
-     * shown in your region, and "+id" for one added from outside it.
+     * shown in your region, and "+id" for one added from outside it or switched on by hand.
      */
     fun shown(league: League, s: SportsSettings): Boolean {
         val inRegion = regionOf(s) in league.regions
@@ -545,9 +548,10 @@ object SportsCatalog {
 
     /**
      * Turns a league on or off for All Events: in-region ones are taken off by id; ones from
-     * elsewhere are added with "+id" (see [shown]).
+     * elsewhere are added with "+id" (see [shown]). One switched on by hand always gets its "+id": the Football page
+     * puts those first ([SportsLeagueRow]).
      */
-    fun toggleShown(l: League, s: SportsSettings): SportsSettings {
+    fun toggleShown(l: League, s: SportsSettings, byHand: Boolean = true): SportsSettings {
         val inRegion = regionOf(s) in l.regions
         val set = s.hiddenLeagues.toMutableSet()
         if (shown(l, s)) {
@@ -555,7 +559,7 @@ object SportsCatalog {
             if (inRegion) set.add(l.id)
         } else {
             set.remove(l.id)
-            if (!inRegion) set.add("+${l.id}")
+            if (!inRegion || byHand) set.add("+${l.id}")
         }
         return s.copy(hiddenLeagues = set)
     }
@@ -566,7 +570,7 @@ object SportsCatalog {
      */
     fun setShown(leagues: Collection<League>, on: Boolean, followed: Set<String>, s: SportsSettings): SportsSettings {
         var out = s
-        for (l in leagues) if (l.id !in followed && shown(l, out) != on) out = toggleShown(l, out)
+        for (l in leagues) if (l.id !in followed && shown(l, out) != on) out = toggleShown(l, out, byHand = false)
         return out
     }
 
