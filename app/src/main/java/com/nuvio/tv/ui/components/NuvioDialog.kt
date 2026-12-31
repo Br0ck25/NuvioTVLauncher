@@ -65,6 +65,8 @@ fun NuvioDialog(
     containerCornerRadius: Dp = NuvioTheme.skin.parts.dialogCorner,
     contentPadding: Dp = NuvioTheme.skin.parts.panelRoom,
     contentSpacing: Dp = NuvioTheme.spacing.lg,
+    /** The [content] scrolls by itself, so on a low screen (a phone held sideways) the title stays. */
+    scrollsInside: Boolean = false,
     backgroundContent: @Composable BoxScope.() -> Unit = {},
     content: @Composable ColumnScope.() -> Unit
 ) = AppColors {
@@ -116,7 +118,7 @@ fun NuvioDialog(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .mobileDialogScroll()
+                    .then(if (scrollsInside) Modifier else Modifier.mobileDialogScroll())
                     .padding(contentPadding),
                 verticalArrangement = Arrangement.spacedBy(contentSpacing)
             ) {

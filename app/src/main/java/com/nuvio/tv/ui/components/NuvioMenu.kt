@@ -84,7 +84,8 @@ fun NuvioMenuDialog(
         title = title,
         subtitle = subtitle,
         width = NuvioMenuWidth,
-        suppressFirstKeyUp = suppressFirstKeyUp
+        suppressFirstKeyUp = suppressFirstKeyUp,
+        scrollsInside = details == null
     ) {
         details?.invoke(this)
         val scroll = rememberScrollState()

@@ -6,6 +6,8 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- nuTube on phones: the video's settings menu is one list, without More, and When It Ends can be read in full. Held sideways it leaves out what the upright page already has: the channel, description, download and Hide This Channel. Tablets held sideways keep those.
+- Phones held sideways: a menu's title stays at the top while its rows scroll.
 - Material theme: new look, closer to a Pixel. Menus are nearly black instead of bright, and the side menu, the tabs and the settings menus each have a pastel of their own.
 - Material theme: on Home, a title's page and nuTube, the menus, tabs and highlights take their colors from the picture you rest on. Elsewhere, and in Performance Mode, they follow your Appearance color.
 - Material theme: a pinned app's icon in the side menu no longer looks black when you highlight it.
@@ -111,7 +113,7 @@ Everything since 1.3.0-beta.3.
 - Phones: nuTube's "…" menu under a video shows the channel.
 - Music: a song waiting in Up Next can move up or down, from its menu.
 - Music settings: Send Radio Songs to Last.fm shows only while you're signed in to Last.fm or ListenBrainz, and switching a setting on or off no longer moves its text. In Integrations each service's text lines up with its icon.
-- Phones: a nuTube video has a Headphones button that plays its sound in the background. External Player and Stream Info are under More in its menu, and Hide This Channel is in the "…" menu under the video.
+- Phones: a nuTube video has a Headphones button that plays its sound in the background. Hide This Channel is in the "…" menu under the video.
 - Phones: under a nuTube video, Chapters is one line until you tap it, and the views and likes stand apart from the description. In lists only Like stays under a video; Comments and Add to Playlist are in its larger "⋮" menu.
 - Phones: Settings > nuTube > Picture-in-Picture chooses when a playing video goes into the small window: Automatic when you leave the video or Nuvio, Button Only, or Off.
 - Phones: search results start in line with the search box and its filters.
