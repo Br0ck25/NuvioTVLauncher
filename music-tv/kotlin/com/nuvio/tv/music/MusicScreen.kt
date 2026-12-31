@@ -339,6 +339,8 @@ fun MusicScreen(
     }
 
     LaunchedEffect(account.checked, account.signedIn) { if (account.checked && !account.signedIn) showYou = false }
+    // Your page has your playlists, as Library does: read again when they are a few minutes old.
+    LaunchedEffect(showYou) { if (showYou && !state.accountLibrary.loading) viewModel.loadAccountLibrary() }
 
     fun searchFor(words: String) {
         if (words.isBlank()) return
