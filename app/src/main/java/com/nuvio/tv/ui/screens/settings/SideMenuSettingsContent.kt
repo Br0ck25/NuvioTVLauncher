@@ -45,6 +45,9 @@ import com.nuvio.tv.livetv.calendar.refresh
 /** One page's row in Sidebar: a switch, or a choice when [value] is set. */
 private data class PageRow(val title: String, val subtitle: String, val on: Boolean, val value: String? = null, val onClick: () -> Unit)
 
+/** Rows of the sidebar's pages that fit on the screen, and one more. */
+private const val PAGES_IN_VIEW = 6
+
 /**
  * Settings → Sidebar: the one place that decides which pages are in the app (each
  * switch turns its whole feature on or off, not just its menu entry), their order in the side
@@ -216,6 +219,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
             subtitle = stringResource(touchHint(R.string.iptv_side_menu_what_s_in_the_app_its_order_in, R.string.phone_menu_about))
         )
         val list = rememberSettingsSearchListState()
+        val built = rememberPartsBuilt(first = PAGES_IN_VIEW, total = rows.size + 1, whole = phone || remember { list.firstVisibleItemScrollOffset > 0 || list.firstVisibleItemIndex > 0 })
         Box(Modifier.fillMaxWidth().weight(1f)) {
             LazyColumn(
                 state = list,
@@ -226,7 +230,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
                 if (phone) startup()
                 item(key = "pages") {
                     SettingsGroupCard(title = stringResource(R.string.iptv_side_menu_pages), subtitle = stringResource(touchHint(R.string.iptv_side_menu_ok_turns_a_page_on_or_off_the, R.string.phone_menu_pages_hint))) {
-                        rows.forEachIndexed { index, id ->
+                        rows.take(built).forEachIndexed { index, id ->
                             val start = if (index == 0 && !phone) Modifier.focusRequester(first) else Modifier // Where the page opens
                             val r = rowFor(id)
                             val page: @Composable (Modifier) -> Unit = { room ->
@@ -251,13 +255,13 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
                                 arrows()
                             }
                         }
-                        if (!upright) SettingsToggleRow( // Upright, More always has Settings
+                        if (!upright && built > rows.size) SettingsToggleRow( // Upright, More always has Settings
                             title = stringResource(R.string.iptv_gear_settings),
                             subtitle = stringResource(R.string.iptv_side_menu_off_settings_leaves_the_side_menu_the_gear),
                             checked = SideMenuPages.SETTINGS !in hidden,
                             onToggle = { setHidden(SideMenuPages.SETTINGS, SideMenuPages.SETTINGS !in hidden) }
                         )
-                        SettingsActionRow(
+                        if (built > rows.size) SettingsActionRow(
                             title = stringResource(R.string.iptv_side_menu_put_back_the_usual_order),
                             subtitle = null,
                             onClick = {
