@@ -6,6 +6,7 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Music: playlists copied by the old Spotify sync had songs by the wrong artist in them. Nuvio now compares each copy with the playlist on Spotify once and swaps those for the right songs; the right ones, and songs you added yourself, stay.
 - Phones, and tablets held upright: the line in Home's carousel that says why a title was picked, such as AI For You, takes its color from the picture, as on the TV.
 - Music on a TV: your profile picture opens the settings, with your account in them, and takes the place of the gear.
 - Music: picking the song that's already playing opens Now Playing, and the song plays on from where it was.
