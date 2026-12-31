@@ -94,11 +94,13 @@ internal fun YouTubeViewModel.resolveBlocking(
     plain: Boolean = false,
     turn: LookupTurn = LookupTurn(wanted = true)
 ): YtPlayable = LOOKUPS.take(turn) {
-    val tvSound = YouTubeSettings.audioPreference(context) != YouTubeSettings.AUDIO_AUTO
-    val withoutTv = startsWithoutTv(plain, tvSound, service.isWarmedUp())
+    val withoutTv = startsWithoutTv(plain, wantsTvSound(), service.isWarmedUp())
     resolveLocked(videoId, title, thumbnail, plain || withoutTv || NuTubeSabr.isOff(), turn)
         .copy(stopgap = withoutTv).also { if (withoutTv) warmUpLater() }
 }
+
+/** 5.1 or Dolby sound is preferred: only the TV clients have it. */
+internal fun YouTubeViewModel.wantsTvSound() = YouTubeSettings.audioPreference(context) != YouTubeSettings.AUDIO_AUTO
 
 /**
  * Whether a lookup that could ask the TV client asks for plain streams instead, as it isn't [warmedUp]: VISIONOS answers those without

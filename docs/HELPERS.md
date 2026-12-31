@@ -287,6 +287,8 @@ to change a line, change the KDoc.
   - `pageCorner()`: The card corners for the page on screen: its own, or Home's; [elsewhere] outside those pages.
   - `pageCardShape()`
   - `pageCardScale()`: How much bigger or smaller than usual a page's own size makes cards that are fitted to the screen; 1 without one.
+- `PaintedOnce.kt`
+  - `paintedOnce()`: Paints [brushes] over each other, once per size, into a small picture and then only draws that.
 - `PlaceholderShimmer.kt`
   - `rememberPlaceholderShimmerOffsetState()`
   - `placeholderCardShimmer()`

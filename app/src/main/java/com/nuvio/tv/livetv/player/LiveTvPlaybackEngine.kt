@@ -29,6 +29,23 @@ internal fun LiveTvPlaybackController.playerBufferPolicy() = LiveTvBufferPolicy.
     MemoryBudget.heapMb,
     com.nuvio.tv.ui.screens.player.NuvioExoPlayerPerformanceHelper.getDevicePhysicalRamBytes(context)
 )
+/** How long a page that opens with nothing playing is left alone before its player is made. */
+private const val PLAYER_AFTER_PAGE_MS = 1_000L
+
+/**
+ * [LiveTvPlaybackController.attach] for such a page: the player is made once the page is up, or by the first channel
+ * played. Making it holds the main thread for about 0.1 s on a weak box, which used to land in the middle of the opening.
+ */
+internal fun LiveTvPlaybackController.attachLater() {
+    if (player != null) { attach(); return }
+    releaseJob?.cancel()
+    attachCount++
+    scope.launch {
+        delay(PLAYER_AFTER_PAGE_MS)
+        if (attachCount > 0 && player == null) { attach(); attachCount-- }
+    }
+}
+
 /** The sink and load control are fixed when ExoPlayer is created. Give each pane
  * its own buffer state so it can regain the full TV policy without a second tune. */
 internal fun LiveTvPlaybackController.buildPanePlayer(buffer: AdaptiveLiveBuffer, bytes: Int): ExoPlayer {

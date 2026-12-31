@@ -56,7 +56,7 @@ class XtreamArchiveTest {
         repository = LiveTvRepository(RuntimeEnvironment.getApplication(), prefs, db, mockk(relaxed = true))
         val client = mockk<VpnHttpClient>()
         every { client.newCall(any()) } returns call
-        field("http").set(repository, client)
+        field("http\$delegate").set(repository, lazyOf(client))
     }
 
     @org.junit.After fun tearDown() = unmockkStatic(*dbFiles)

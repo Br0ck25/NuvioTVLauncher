@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.livetv.player.attachLater
 import com.nuvio.tv.livetv.ui.replayWaiting
 import com.nuvio.tv.livetv.ui.cancelWaitingReplay
 import com.nuvio.tv.livetv.ui.openingGroup
@@ -314,10 +315,7 @@ internal fun MuiLiveTvScreen(
     val channelState = rememberLazyListState()
     val groupState = rememberLazyListState()
 
-    DisposableEffect(Unit) {
-        vm.playback.attach()
-        onDispose { vm.playback.detach() }
-    }
+    DisposableEffect(Unit) { vm.playback.attachLater(); onDispose { vm.playback.detach() } }
     PauseLiveTvInBackground(vm.playback)
     KeepScreenAwake(pb.channelKey != null)
     LaunchedEffect(full) { LiveTvFullscreen.active.value = full }

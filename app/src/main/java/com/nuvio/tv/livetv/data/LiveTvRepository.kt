@@ -92,20 +92,23 @@ class LiveTvRepository @Inject constructor(
 
     internal val mutex = Mutex()
 
-    private val playlistClient = ForkHttp.builder()
-        .connectTimeout(20, TimeUnit.SECONDS)
-        .readTimeout(90, TimeUnit.SECONDS)
-        // A provider that trickles data forever would otherwise hold up every other update
-        // (deleting a playlist, turning one off) until the app is restarted.
-        .callTimeout(10, TimeUnit.MINUTES)
-        .followRedirects(true)
-        .followSslRedirects(true)
-        .retryOnConnectionFailure(true)
-        .dns(ForkDns.provider)
-        .apply { ForgivingTls.trustManager?.let { tm -> ForgivingTls.socketFactory?.let { sslSocketFactory(it, tm) } } }
-        .build()
+    /** Made on first use: its forgiving TLS reads every certificate on the TV, which held up the start. */
+    private val playlistClient by lazy {
+        ForkHttp.builder()
+            .connectTimeout(20, TimeUnit.SECONDS)
+            .readTimeout(90, TimeUnit.SECONDS)
+            // A provider that trickles data forever would otherwise hold up every other update
+            // (deleting a playlist, turning one off) until the app is restarted.
+            .callTimeout(10, TimeUnit.MINUTES)
+            .followRedirects(true)
+            .followSslRedirects(true)
+            .retryOnConnectionFailure(true)
+            .dns(ForkDns.provider)
+            .apply { ForgivingTls.trustManager?.let { tm -> ForgivingTls.socketFactory?.let { sslSocketFactory(it, tm) } } }
+            .build()
+    }
 
-    internal val http = VpnHttpClient.wrapForRefresh(playlistClient, XtreamHostRouting.interceptor)
+    internal val http by lazy { VpnHttpClient.wrapForRefresh(playlistClient, XtreamHostRouting.interceptor) }
 
     /** Guide files: a busy provider can take minutes to start sending one (playlists keep 90 s). */
     private val guideHttp by lazy {

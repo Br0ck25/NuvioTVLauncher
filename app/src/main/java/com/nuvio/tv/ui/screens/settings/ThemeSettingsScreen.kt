@@ -161,6 +161,7 @@ fun ThemeSettingsContent(
 
     val themeScrollState = rememberScrollState()
     val themeRowState = rememberLazyListState()
+    val built = rememberPartsBuilt(first = 2, total = 6, whole = remember { themeScrollState.value > 0 || viewModel.restoresStyleFocus })
     var initialTheme by remember { mutableStateOf<AppTheme?>(null) }
     LaunchedEffect(uiState.themesLoaded) {
         if (!uiState.themesLoaded || initialTheme != null) return@LaunchedEffect
@@ -278,7 +279,7 @@ fun ThemeSettingsContent(
             }
 
             val phone = com.nuvio.tv.mobile.rememberIsMobileView() // A phone has one settings style, so only the theme
-            SettingsGroupCard(
+            if (built >= 3) SettingsGroupCard(
                 modifier = Modifier.fillMaxWidth(),
                 title = stringResource(if (phone) R.string.appearance_settings_theme else R.string.appearance_settings_style),
                 subtitle = stringResource(if (phone) R.string.appearance_settings_theme_subtitle else R.string.appearance_settings_style_subtitle)
@@ -321,7 +322,7 @@ fun ThemeSettingsContent(
                 )
             }
 
-            SettingsGroupCard(
+            if (built >= 4) SettingsGroupCard(
                 modifier = Modifier.fillMaxWidth(),
                 title = stringResource(R.string.appearance_launcher_artwork),
                 subtitle = stringResource(R.string.appearance_launcher_artwork_subtitle)
@@ -338,9 +339,9 @@ fun ThemeSettingsContent(
                 )
             }
 
-            AmbientModeSettingsCard()
+            if (built >= 5) AmbientModeSettingsCard()
 
-            SettingsGroupCard(
+            if (built >= 6) SettingsGroupCard(
                 modifier = Modifier.fillMaxWidth(),
                 title = stringResource(R.string.appearance_font_and_language),
                 subtitle = stringResource(R.string.appearance_font_and_language_subtitle)

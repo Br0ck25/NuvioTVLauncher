@@ -209,7 +209,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/core/launcher
 
-- `AccessibilityTreeGate.kt`: setLauncherContent(), LocalAccessibilityTreeHidden
+- `AccessibilityTreeGate.kt`: setLauncherContent(), LocalAccessibilityTreeHidden, ComposeServiceList
 - `AccessibilityWatchdog.kt`: accessibilityWriteBackoffMs(), AccessibilityWatchdog
 - `AdbServiceWatcher.kt`: AdbServiceWatcher
 - `AppForceStop.kt`: AppForceStop
@@ -652,7 +652,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ChannelAhead.kt`: ChannelAhead, aheadLink(), aheadHttp()
 - `ListChannelPlayback.kt`: ListChannelWatch, playListChannel(), playListSource(), listChannelEnded(), stopListChannel(), switchListLink(), retryListChannel(), isDeadLink(), openSource(), reopenSource()
 - `LivePlaybackState.kt`: LivePlaybackState, LiveTrackOption
-- `LiveTvPlaybackEngine.kt`: playerBufferPolicy(), buildPanePlayer(), buildPlayer(), bindLivePlayer(), restartOnNewScreen(), checkPictureKeepsMoving(), stuck()
+- `LiveTvPlaybackEngine.kt`: playerBufferPolicy(), attachLater(), buildPanePlayer(), buildPlayer(), bindLivePlayer(), restartOnNewScreen(), checkPictureKeepsMoving(), stuck()
 - `LiveTvPlaybackListener.kt`: playerListener()
 - `LiveTvPlaybackPane.kt`: continueFromPane()
 - `LiveTvPlaybackQuality.kt`: audioTracks(), videoTracks(), isVideoQualityAuto(), pickVideoQuality(), videoQualityOptions(), switchVideoQuality()
@@ -1530,7 +1530,7 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeUpNext.kt`: YouTubeUpNext()
 - `YouTubeViewModel.kt`: YtKind, YtItem, YtRow, YtTab, YtSearchFilter, YtSearch, YtSubsPage, YtUiState, YtItemMenu, YtPlayable, +3
 - `YouTubeViewModelBrowse.kt`: text(), selectTab(), refreshIfStale(), ensureLoaded(), warmUpTv(), refreshNow(), search(), setSearchFilter(), searchRows(), open(), +8
-- `YouTubeViewModelItems.kt`: toItems(), itemsOf(), allowed(), toItem(), LOOKUPS, resolveBlocking(), startsWithoutTv(), downloadChoices(), lookupKey(), StreamLookup, +4
+- `YouTubeViewModelItems.kt`: toItems(), itemsOf(), allowed(), toItem(), LOOKUPS, resolveBlocking(), wantsTvSound(), startsWithoutTv(), downloadChoices(), lookupKey(), +5
 - `YouTubeViewModelMenu.kt`: openMenu(), loadMenuPlaylists(), menuCreatePlaylist(), menuDeletePlaylist(), closeMenu(), menuToggleSubscribe(), menuTogglePlaylist(), menuRemoveFromThisPlaylist(), menuTogglePinned(), menuBlockChannel(), +1
 - `YouTubeViewModelPlayback.kt`: previewVideo(), prefetchFirstContinueWatching(), prefetchFirstFeedVideo(), playById(), prefetch(), cancelPrefetchLookup(), cancelPreview(), prepareNext(), queuedAfter(), playsFromPlaylist(), +20
 - `YouTubeViewModelRows.kt`: toRows(), orderedHomeRows(), loadRows(), retryPage(), friendlyLoadError(), withRetry(), rows(), grid(), load(), deArrowCached(), +2
@@ -3856,6 +3856,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/livetv/mui
 
+- `GuideRowCells.kt`: guideRenderWindow(), archiveRenderWindow(), guideKeptShows(), guideCellShows()
 - `GuideTimeline.kt`: guideSlot(), LIVE_LOOKBACK, guideLiveSlot(), GuideTimeline, guideJumpTime()
 - `MuiBackups.kt`: MuiBackupFlyout(), MuiBackupHeading(), MuiBackupRow()
 - `MuiCardMath.kt`: CardStyle, CardCfg, CardLook, Stop, Layer, CardArt, Lch, rgbToLab(), rgbToLch(), lchArgb(), +5
@@ -3869,7 +3870,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiFootballMenu.kt`: FootballMenu
 - `MuiGamePage.kt`: MuiGamePage(), GamePageColumn(), rememberGamePageTop(), SectionHead(), ReadBlock(), playingKeyForPage(), gamePageFocus(), GameChannelHeader(), playTimeColumnWidth()
 - `MuiGamePanel.kt`: MuiGamePanelCard()
-- `MuiGuide.kt`: MuiGuide(), GuideProgramDescription(), guideRenderWindow(), archiveRenderWindow(), guideHistoryStart(), guideRowShows(), adjacentGuideShow(), guideKeyWasHeld(), canStepLeft(), GuideLeftRepeats, +7
+- `MuiGuide.kt`: MuiGuide(), GuideProgramDescription(), guideHistoryStart(), guideRowShows(), adjacentGuideShow(), guideKeyWasHeld(), canStepLeft(), GuideLeftRepeats, GuideRowSteps, GuideToday, +5
 - `MuiGuideDisplay.kt`: MuiDisplayTab, MuiGuideDisplayPanel()
 - `MuiHighlights.kt`: HighlightsRow()
 - `MuiKit.kt`: MuiThemeColors, Mui, MuiScale(), MUI_DESIGN_WIDTH, LocalMuiK, LocalMuiScaled, MuiTopClock(), muiCard(), MuiMargin, MuiTopBarHeight, +55
@@ -4309,6 +4310,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuvioDialog.kt`: NuvioDialog()
 - `NuvioScrollDefaults.kt`: NuvioScrollDefaults
 - `P2pConsentDialog.kt`: P2pConsentDialog()
+- `PaintedOnce.kt`: paintedOnce()
 - `PlaceholderShimmer.kt`: rememberPlaceholderShimmerOffsetState(), placeholderCardShimmer()
 - `PlayManualOverrideDialog.kt`: PlayManualOverrideDialog()
 - `PlaybackAvailabilityProvider.kt`: LocalPlaybackAvailability, PlaybackAvailabilityViewModel, PlaybackAvailabilityProvider(), canStream()
@@ -4841,6 +4843,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ServerSignInSteps.kt`: ServerSignInCode(), ServerSignInPicker(), ServerSignInPin(), ServerSignInStatus()
 - `SettingsCatalog.kt`: SettingsRailGroup, SettingsCategory, visibleSettingsCategories(), startsNewGroup()
 - `SettingsDesignSystem.kt`: SettingsContainerRadius, SettingsPillRadius, SettingsSecondaryCardRadius, SettingsRailItemHeight, SettingsZenRowShape, SettingsHorizonRowShape, SettingsHorizonGroupShape, settingsGroupShape(), settingsOptionRow(), isFlatSettingsStyle(), +23
+- `SettingsPartsBuilt.kt`: rememberPartsBuilt()
 - `SettingsPickerDialogs.kt`: LanguageSelectionDialog(), ColorSelectionDialog(), ColorOption()
 - `SettingsScreen.kt`: SettingsSectionSpec, SettingsScreen(), SettingsOpenAt
 - `SettingsScrollIndicators.kt`: settingsRowArrowRoom(), settingsArrowRoom(), settingsScrollArrows(), SettingsVerticalScrollIndicators(), SettingsHorizontalScrollIndicators()

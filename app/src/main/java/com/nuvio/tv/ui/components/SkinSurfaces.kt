@@ -17,7 +17,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.layout.layout
@@ -89,7 +88,7 @@ fun Modifier.skinPanel(
             SkinPanelKind.IN_PAGE -> panel.fillInPage
             else -> panel.fill
         }
-        return this.clip(shape).background(still, shape).then(panel.sheen?.let { Modifier.background(it, shape) } ?: Modifier).border(borderWidth, panel.rim, shape)
+        return this.clip(shape).paintedOnce(still, panel.sheen).border(borderWidth, panel.rim, shape)
     }
 
     return frostedPanel(shape, panel.fill, panel.fillOverFrost, panel.rim, borderWidth, panel.sheen, blurs = panel.frost && !PerformanceMode.active.value)
@@ -114,6 +113,7 @@ fun Modifier.darkGlassPanel(shape: Shape, blurs: Boolean = !PerformanceMode.acti
 private fun Modifier.frostedPanel(
     shape: Shape, fill: Brush, fillOverFrost: Brush, rim: Brush, rimWidth: Dp, sheen: Brush? = null, blurs: Boolean, dimmed: Boolean = false
 ): Modifier {
+    if (!blurs) return clip(shape).paintedOnce(fill, sheen).border(rimWidth, rim, shape)
     val frost by rememberFrost(enabled = blurs)
     val fade = remember { Animatable(0f) }
     LaunchedEffect(frost) { if (frost != null) fade.animateTo(1f, tween(FROST_FADE_MS)) else fade.snapTo(0f) }
@@ -256,13 +256,5 @@ fun Modifier.underSideMenu(): Modifier {
 @Composable
 fun Modifier.pageBackground(brush: Brush = NuvioTheme.colors.Page): Modifier {
     val under = LocalPageUnderMenu.current
-    if (under == 0.dp) return pageBackground(Modifier.background(brush))
-    return pageBackground(
-        Modifier.drawBehind {
-            val extra = under.toPx()
-            translate(left = if (layoutDirection == LayoutDirection.Ltr) -extra else 0f) {
-                drawRect(brush, size = Size(size.width + extra, size.height))
-            }
-        }
-    )
+    return pageBackground(Modifier.paintedOnce(brush, under = under))
 }

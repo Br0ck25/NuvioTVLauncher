@@ -28,7 +28,9 @@ androidComponents.onVariants(androidComponents.selector().withBuildType("release
     def isPlaystore = variant.productFlavors.any { it.second == "playstore" }
     // Test builds (-PlivetvTestBuild=true) get their own ID, so they install next to the real app.
     def testBuild = (project.findProperty("livetvTestBuild") as String)?.toBoolean() == true
-    if (!isPlaystore) variant.applicationId.set(testBuild ? "com.nuvio.tv.launcher.test" : "com.nuvio.tv.launcher")
+    // -PlivetvReleaseAppId=<id>: a release build over the copy a debug build of that ID left, to measure speed on a box that is set up.
+    def releaseAppId = (project.findProperty("livetvReleaseAppId") as String)?.trim()
+    if (!isPlaystore) variant.applicationId.set(releaseAppId ?: (testBuild ? "com.nuvio.tv.launcher.test" : "com.nuvio.tv.launcher"))
 }
 
 // The official Nuvio account server and its publishable (public by design) client key, used when a build

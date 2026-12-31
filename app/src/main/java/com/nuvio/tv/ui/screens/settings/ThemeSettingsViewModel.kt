@@ -70,6 +70,9 @@ class ThemeSettingsViewModel @Inject constructor(
 
     private var restoreStyleFocus = false
 
+    /** The page is about to put the highlight back on the settings style that was picked. */
+    val restoresStyleFocus get() = restoreStyleFocus
+
     fun consumeStyleFocusRestore(): Boolean {
         val pending = restoreStyleFocus
         restoreStyleFocus = false
