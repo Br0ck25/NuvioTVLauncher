@@ -367,16 +367,17 @@ class LiveTvRecorder @Inject constructor(
         expectedSec: Double? = null,
         stalkerStream: StalkerStreamRef? = channel.stalkerRef,
         preparedStorage: PreparedStorage? = null,
-        /** Whose recording it is: it goes where that profile's recordings are saved, whichever profile is open. */
-        profileId: Int = prefs.currentProfile,
+        /** Whose recording it is: it goes where that profile's recordings are saved, whichever profile is open; null for the one in use. */
+        profileId: Int? = null,
     ): LiveTvRecording {
+        val owner = profileId ?: prefs.currentProfile
         if (!finite) activeFor(channel.key)?.let {
             preparedStorage?.let(::discardPreparedStorage)
             return it
         }
         // Scheduled starts come here without preparing first: a folder that can't be made must
         // end as a failed recording, not an error thrown into the scheduler (that closes the app).
-        val prepared = preparedStorage ?: try { prepareStorage(title, profileId) } catch (e: Exception) {
+        val prepared = preparedStorage ?: try { prepareStorage(title, owner) } catch (e: Exception) {
             val problem = e.message ?: "The recording folder could not be created"
             LiveTvNotice.show(text(R.string.iptv_recorder_could_not_start, title, plainError(context, e, text(R.string.iptv_problem_folder_create))))
             val failedAt = System.currentTimeMillis()
@@ -385,7 +386,7 @@ class LiveTvRecorder @Inject constructor(
                 title = title, episode = episode, description = description,
                 programStartMs = programStartMs, programStopMs = programStopMs,
                 startedAtMs = failedAt, stopAtMs = stopAtMs, dir = "", seriesId = seriesId,
-                fromCatchup = finite, expectedSec = expectedSec ?: 0.0, profileId = profileId
+                fromCatchup = finite, expectedSec = expectedSec ?: 0.0, profileId = owner
             ).copy(status = RecordingStatus.FAILED, endedAtMs = failedAt, problem = problem,
                 problemCode = RecordingProblemCode.STORAGE)
             runCatching { onFinished(failed) }
@@ -414,7 +415,7 @@ class LiveTvRecorder @Inject constructor(
             seriesId = seriesId,
             fromCatchup = finite,
             expectedSec = expectedSec ?: 0.0,
-            profileId = profileId
+            profileId = owner
         )
         // Not enough room to start: make room (if allowed) or say so.
         if (!prepared.hasSpace) {

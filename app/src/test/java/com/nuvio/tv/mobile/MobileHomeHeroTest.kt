@@ -137,7 +137,7 @@ class MobileHomeHeroTest {
         Canvas(drawn).drawPaint(Paint().apply { shader = LinearGradient(0f, 0f, 1280f, 720f, colors, null, Shader.TileMode.CLAMP) })
         val file = File.createTempFile("hero", ".png")
         file.outputStream().use { drawn.compress(Bitmap.CompressFormat.PNG, 100, it) }
-        return "file://${file.path}"
+        return "file://${file.toURI().path}" // A Windows path needs its slashes turned
     }
 
     private fun reasonColor(): Color {
