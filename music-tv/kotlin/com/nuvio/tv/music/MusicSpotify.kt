@@ -11,8 +11,10 @@ import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.livetv.ui.plainError
 import com.nuvio.tv.music.MusicFilters.isYouTubeTrack
 import com.nuvio.tv.music.spotifyweb.SPOTIFY_LIKED
+import com.nuvio.tv.music.spotifyweb.SharedTrack
 import com.nuvio.tv.music.spotifyweb.SpotifyLibrary
 import com.nuvio.tv.music.spotifyweb.SpotifyPlaylist
+import com.nuvio.tv.music.spotifyweb.SpotifySharedPlaylist
 import com.nuvio.tv.music.spotifyweb.SpotifyToken
 import com.nuvio.tv.music.spotifyweb.SpotifyTrack
 import kotlinx.coroutines.CancellationException
@@ -281,6 +283,22 @@ class MusicSpotifyStore internal constructor(private val library: MusicRuntime) 
             // The very song or none: a near miss would put another one in your Spotify.
             val found = spotify(app).search(words).associateBy { it.toPendingSong() }
             return TrackMatcher.best(found.keys.toList(), target)?.let { found[it]?.id }
+        }
+    }
+
+    /** What a party needs of the host's Spotify, its playlist called [name]; null when no Spotify is linked. */
+    internal suspend fun forParty(app: Context, name: String): MusicPartyShared.Remote? {
+        withContext(Dispatchers.IO) { library.musicSpotifyWebSession.init(app) }
+        if (!library.musicSpotifyWebSession.state.value.connected) return null
+        val shared = SpotifySharedPlaylist(spotify(app))
+        val account = Account(app)
+        return object : MusicPartyShared.Remote {
+            override suspend fun create() = shared.create(name)
+            override suspend fun invitation(playlist: String) = shared.invitation(playlist)
+            override suspend fun add(playlist: String, track: String) = shared.add(playlist, track)
+            override suspend fun tracks(playlist: String) = shared.tracks(playlist)
+            override suspend fun find(song: Song) = song.pendingSpotifyId ?: account.find(song)
+            override suspend fun match(track: SharedTrack) = matched(track.track.toPendingSong())
         }
     }
 

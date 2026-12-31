@@ -25,7 +25,6 @@
     <string name="tv_link_watch_on_phone">Gledaj na telefonu</string>
     <string name="tv_link_open_on_phone">Otvorite Nuvio na telefonu pa pokušajte ponovno.</string>
     <string name="tv_link_party_open">Dopusti gostima dodavanje pjesama</string>
-    <string name="tv_link_party_ask">Prvo odobri pjesme</string>
     <string name="tv_link_switch">Promijeni TV</string>
     <string name="tv_link_not_listed">Ako vaš TV nije na popisu, otvorite %1$s na njemu.</string>
     <string name="tv_link_asleep">%1$s je u pripravnosti. Pritisnite bilo koju tipku da ga probudite.</string>

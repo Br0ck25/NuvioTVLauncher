@@ -25,7 +25,6 @@
     <string name="tv_link_watch_on_phone">Se på telefonen</string>
     <string name="tv_link_open_on_phone">Åbn Nuvio på din telefon, og prøv igen.</string>
     <string name="tv_link_party_open">Lad gæster tilføje sange</string>
-    <string name="tv_link_party_ask">Godkend sange først</string>
     <string name="tv_link_switch">Skift tv</string>
     <string name="tv_link_not_listed">Åbn %1$s på dit tv, hvis du ikke kan se det på listen.</string>
     <string name="tv_link_asleep">%1$s er på standby. Tryk på en knap for at vække det.</string>

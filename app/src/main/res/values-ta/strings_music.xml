@@ -332,8 +332,6 @@
     <string name="music_or_type_here">"அல்லது இங்கே உள்ளிடு"</string>
     <string name="music_navidrome_playlist">"Navidrome பிளேலிஸ்ட்"</string>
     <string name="music_webdav_connect_button">"இணை"</string>
-    <string name="music_party_more_waiting">"+%1$d பேர் காத்திருக்கிறார்கள்"</string>
-    <string name="music_party_approval_on">"ஒப்புதல்: ஆன்"</string>
     <string name="music_party_start_title">"கேட்கும் விருந்தைத் தொடங்கு"</string>
     <string name="music_party_queue_starts">"விருந்தினர் ஒன்றைச் சேர்த்ததும் வரிசை தொடங்கும்."</string>
     <string name="music_party_open_guests">"விருந்தினர்களுக்குத் திறந்தது"</string>
@@ -341,14 +339,12 @@
     <string name="music_party_step_search_help">"ஒரு பாடல், கலைஞர் அல்லது ஆல்பத்தைத் தேடுங்கள்."</string>
     <string name="music_party_connect_wifi">"TV ஐ Wi-Fi அல்லது Ethernet உடன் இணைக்கவும்."</string>
     <string name="music_party_end">"விருந்தை முடி"</string>
-    <string name="music_party_requests">"கோரிக்கைகள்"</string>
     <string name="music_party_nothing_queued">"வரிசையில் எதுவும் இல்லை. விருந்தினர்கள் அடுத்ததைச் சேர்க்கலாம்."</string>
     <string name="music_party_lock">"பூட்டு"</string>
     <string name="music_party_no_network">"நெட்வொர்க் முகவரி இல்லை"</string>
     <string name="music_party_step_scan_help">"ஃபோன் கேமராவை TV நோக்கி வைக்கவும்."</string>
     <string name="music_party_locked_status">"சேர்த்தல் பூட்டப்பட்டது"</string>
     <string name="music_party_start_help">"விருந்தினர்கள் ஒரே QR குறியீட்டை ஸ்கேன் செய்து, ஃபோனில் இசைப் பட்டியலைத் தேடி, இந்த TV வரிசையில் பாடல்களைச் சேர்ப்பார்கள். செயலியோ கணக்கோ தேவையில்லை."</string>
-    <string name="music_party_approve_decline">"ஒப்புக்கொள் அல்லது நிராகரி"</string>
     <string name="music_party_scan_join">"சேர ஸ்கேன் செய்யவும்"</string>
     <string name="music_party_qr">"விருந்தில் சேரும் QR குறியீடு"</string>
     <string name="music_party_waiting_first">"முதல் பாடலுக்குக் காத்திருக்கிறது."</string>
@@ -357,7 +353,6 @@
     <string name="music_party_select_trash">"இயக்கத் தேர்ந்தெடு · அகற்ற குப்பைத்தொட்டி"</string>
     <string name="music_party_step_add_help">"அது பகிர்ந்த வரிசையில் சேரும்."</string>
     <string name="music_party_clear_up_next">"அடுத்தவற்றை அழி"</string>
-    <string name="music_party_approval_off">"ஒப்புதல்: ஆஃப்"</string>
     <string name="music_new_qr">"புதிய QR"</string>
     <string name="music_phone_wifi_help">"அதே Wi-Fi இல் மட்டுமே அணுகலாம். ஐந்து நிமிடங்களில் இணைப்பு காலாவதியாகும்."</string>
     <string name="music_phone_scan_help">"குறியீட்டை ஸ்கேன் செய்து ஃபோனில் படிவத்தை நிரப்பவும். TV இலும் தட்டச்சுப் படிவம் இருக்கும்."</string>
@@ -387,8 +382,6 @@
     <string name="music_discover_fans_sub">"நீங்கள் கேட்பவர்களுக்கு நெருக்கமான, இன்னும் கேட்காத கலைஞர்கள்"</string>
     <string name="music_screen_youtube_account">"YouTube Music கணக்கு"</string>
     <string name="music_navidrome_albums">"ஆல்பங்கள்"</string>
-    <string name="music_party_approve">"%1$s ஐ ஒப்புக்கொள்"</string>
-    <string name="music_party_decline">"%1$s ஐ நிராகரி"</string>
     <plurals name="music_track_count">
         <item quantity="one">"%1$d பாடல்"</item>
         <item quantity="other">"%1$d பாடல்கள்"</item>

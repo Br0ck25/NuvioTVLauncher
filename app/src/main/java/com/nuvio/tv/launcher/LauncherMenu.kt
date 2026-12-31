@@ -2,6 +2,7 @@ package com.nuvio.tv.launcher
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.graphics.Bitmap
 import android.widget.Toast
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -21,6 +22,7 @@ import com.nuvio.tv.DrawerItem
 import com.nuvio.tv.R
 import com.nuvio.tv.core.apps.InstalledAppsRepository
 import com.nuvio.tv.core.apps.MenuApp
+import com.nuvio.tv.core.apps.MenuIcons
 import com.nuvio.tv.core.media.NowPlaying
 import com.nuvio.tv.core.media.NowPlayingSource
 import com.nuvio.tv.livetv.calendar.SideMenuPages
@@ -29,9 +31,11 @@ import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
 import dagger.hilt.components.SingletonComponent
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.withContext
 
 /*
  * Pinned apps and the app playing in the background, in the side menu. Kept in launcher files so Nuvio One's
@@ -202,7 +206,7 @@ fun rememberLauncherMenu(): LauncherMenu {
     val iconPack by repo.selectedIconPack.collectAsState()
     val menuNames by remember { LauncherMenuNames.names(context) }.collectAsState()
     val apps by produceState(initialValue = emptyList<Pair<MenuApp, ImageBitmap?>>(), packages, labels, iconPicks, iconPack) {
-        value = packages.mapNotNull { pkg -> repo.menuApp(pkg)?.let { it to it.icon?.asImageBitmap() } }
+        value = packages.mapNotNull { pkg -> repo.menuApp(pkg)?.let { it to menuLogo(it)?.asImageBitmap() } }
     }
     return remember(pinned, apps, menuNames, playingApp, playingLeaving, dotApp, playingPage) {
         val items = apps.associate { (app, icon) ->
@@ -211,7 +215,6 @@ fun rememberLauncherMenu(): LauncherMenu {
                 label = menuNames[app.packageName] ?: app.label,
                 appPackage = app.packageName,
                 appIcon = icon,
-                appIconGlyph = app.glyph,
                 nowPlaying = app.packageName == dotApp,
                 // The app that is only in the menu because it plays fades in, and out when it goes.
                 appLeaving = if (app.packageName == playingApp && app.packageName !in pinned) playingLeaving else null
@@ -219,6 +222,11 @@ fun rememberLauncherMenu(): LauncherMenu {
         }
         LauncherMenu(pinned, items, playingApp, playingPage)
     }
+}
+
+/** [app]'s logo in one colour, so it takes the menu's white like the pages' icons. */
+private suspend fun menuLogo(app: MenuApp): Bitmap? = withContext(Dispatchers.Default) {
+    app.icon?.let { if (app.glyph) it else MenuIcons.oneColour(it) }
 }
 
 /** Opening a menu app. */

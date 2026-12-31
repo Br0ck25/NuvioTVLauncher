@@ -337,7 +337,7 @@ class MusicNowPlayingWideTest {
             )
         } } } }
         settle()
-        light("Party")
+        light("Listening Party")
         go(Key.DirectionRight, "Music Settings")
         screen.picture(compose, "tv bar picture")
         compose.onNode(isFocused()).performSemanticsAction(SemanticsActions.OnClick)

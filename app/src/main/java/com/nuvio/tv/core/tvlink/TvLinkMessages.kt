@@ -55,8 +55,8 @@ internal sealed interface PhoneSays {
     @Serializable @SerialName("type") data class Type(val words: String, val number: Long = 0L, val done: Boolean = false) : PhoneSays
     /** Opens this page of the menu on the TV, unless something fills its screen. */
     @Serializable @SerialName("page") data class Page(val route: String) : PhoneSays
-    /** Something about the party in Music. [id]: the song asked for, of [OnTvParty.requests]. */
-    @Serializable @SerialName("party") data class Party(val change: PartyChange, val id: String = "") : PhoneSays
+    /** Something about the party in Music. */
+    @Serializable @SerialName("party") data class Party(val change: PartyChange) : PhoneSays
     /** Something about the watch party ([TvState.watchParty]). [code]: the party to join. */
     @Serializable @SerialName("watch_party") data class WatchParty(val change: WatchPartyChange, val code: String = "") : PhoneSays
     /** [words] for the watch party's chat, or [again]: the key of a message that didn't go through. */
@@ -91,7 +91,7 @@ internal enum class TvKey { UP, DOWN, LEFT, RIGHT, SELECT, BACK, HOME }
 internal enum class KeyPhase { DOWN, REPEAT, UP, CANCEL }
 
 @Serializable
-internal enum class PartyChange { START, END, LOCK, UNLOCK, ASK_FIRST, ASK_NOT, ACCEPT, DECLINE }
+internal enum class PartyChange { START, END, LOCK, UNLOCK, CLEAR }
 
 /** [WATCH]: opens what the party watches. */
 @Serializable
@@ -107,7 +107,7 @@ internal data class WaitingVideo(
     val id: String, val title: String, val channel: String? = null, val facts: String? = null, val length: String? = null, val channelId: String? = null, val queued: Boolean = true,
 )
 
-/** A song that plays after this one. [by]: the guest of the party who added it. */
+/** A song that plays after this one. [by]: who added it, in a party. */
 @Serializable
 @Immutable
 internal data class WaitingSong(val id: String, val title: String, val artist: String, val picture: String? = null, val by: String? = null)
@@ -187,16 +187,13 @@ internal data class OnTvField(val number: Long, val words: String = "", val kind
     @Serializable enum class Kind { TEXT, NUMBER, PIN, PASSWORD }
 }
 
-/** The party in the TV's Music: guests on the Wi-Fi open [url] and add songs to the queue. [asksFirst]: they wait in [requests] for a yes. */
+/** The party in the TV's Music: guests on the Wi-Fi open [url] and add songs to the queue. [guests]: who added some, the latest first; [added]: how many songs. */
 @Serializable
 @Immutable
 internal data class OnTvParty(
-    val running: Boolean = false, val url: String? = null, val locked: Boolean = false, val asksFirst: Boolean = false, val requests: List<PartyRequest> = emptyList(), val error: String? = null,
+    val running: Boolean = false, val url: String? = null, val locked: Boolean = false, val guests: List<String> = emptyList(), val added: Int = 0, val error: String? = null,
 )
 
-@Serializable
-@Immutable
-internal data class PartyRequest(val id: String, val title: String, val artist: String, val guest: String = "", val picture: String? = null)
 
 /**
  * The watch party of the TV. [canStart]: what plays can be watched together. [blocked]: why there are no parties here. [problem]: why the last

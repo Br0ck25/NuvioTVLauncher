@@ -130,7 +130,7 @@ private fun ColumnScope.StartOrJoin(state: PhoneTvState, party: OnTvWatchParty, 
         Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.md), Arrangement.spacedBy(NuvioTheme.spacing.md)
     ) {
         Text(stringResource(R.string.party_start_title), Modifier.spokenHeading(), style = MaterialTheme.typography.headlineSmall, color = NuvioTheme.colors.TextPrimary)
-        Quiet(stringResource(R.string.party_chat_start_help))
+        PartyNote(stringResource(R.string.party_chat_start_help))
         if (blocked != null) {
             Text(stringResource(blocked.messageRes), style = MaterialTheme.typography.bodyLarge, color = NuvioTheme.colors.TextPrimary)
             return@Column
@@ -140,11 +140,11 @@ private fun ColumnScope.StartOrJoin(state: PhoneTvState, party: OnTvWatchParty, 
                 stringResource(R.string.party_start_action), { asked = true; code = ""; send(PhoneSays.WatchParty(WatchPartyChange.START)) }, Modifier.fillMaxWidth(),
                 primary = true, enabled = !party.busy, lift = false, textModifier = Modifier.fillMaxWidth(), maxLines = 2 // In the middle
             )
-            Quiet(stringResource(R.string.party_chat_starts_with, state.now.title))
+            PartyNote(stringResource(R.string.party_chat_starts_with, state.now.title))
             Spacer(Modifier.fillMaxWidth().height(1.dp).background(NuvioTheme.colors.Border))
         }
         Text(stringResource(R.string.party_join_title), Modifier.spokenHeading(), style = MaterialTheme.typography.titleLarge, color = NuvioTheme.colors.TextPrimary)
-        Quiet(stringResource(R.string.party_chat_join_help))
+        PartyNote(stringResource(R.string.party_chat_join_help))
         CodeBoxes(code, enabled = !party.busy) { typed ->
             code = typed
             asked = typed.length == PARTY_CODE_LENGTH
@@ -152,7 +152,7 @@ private fun ColumnScope.StartOrJoin(state: PhoneTvState, party: OnTvWatchParty, 
         }
         val problem = party.problem
         when {
-            party.busy -> Quiet(stringResource(R.string.music_mx_connecting))
+            party.busy -> PartyNote(stringResource(R.string.music_mx_connecting))
             asked && problem != null -> Text(stringResource(problem.messageRes), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.Error)
         }
     }
@@ -256,7 +256,7 @@ private fun ColumnScope.Messages(party: OnTvWatchParty, send: (PhoneSays) -> Uni
     val list = rememberLazyListState()
     // Follows the newest one, unless someone scrolled back to read; a message of your own always shows.
     LaunchedEffect(messages.lastOrNull()?.key) { if (list.firstVisibleItemIndex <= 1 || messages.lastOrNull()?.mine == true) list.animateScrollToItem(0) }
-    if (messages.isEmpty()) Box(Modifier.weight(1f).fillMaxWidth().padding(NuvioTheme.spacing.lg), Alignment.Center) { Quiet(stringResource(R.string.party_chat_empty)) }
+    if (messages.isEmpty()) Box(Modifier.weight(1f).fillMaxWidth().padding(NuvioTheme.spacing.lg), Alignment.Center) { PartyNote(stringResource(R.string.party_chat_empty)) }
     else LazyColumn(
         Modifier.weight(1f).fillMaxWidth(), list, reverseLayout = true, contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.md)
     ) {
@@ -361,24 +361,24 @@ private fun PartyOptions(party: OnTvWatchParty, send: (PhoneSays) -> Unit, onDis
     val look = party.look
     Text(title, Modifier.fillMaxWidth().padding(bottom = NuvioTheme.spacing.sm).spokenHeading(), style = MaterialTheme.typography.titleLarge, color = NuvioTheme.colors.TextPrimary, textAlign = TextAlign.Center)
     val invite = "$title ${formatPartyCode(party.code)}\n${party.link}"
-    Option(Icons.Default.Groups, stringResource(R.string.party_open_seat), stringResource(R.string.party_chat_invite_help)) { close { context.shareLink(invite, title) } }
-    Option(Icons.Default.Tv, stringResource(R.string.party_chat_on_tv), value = stringResource(look.shown.label)) { show(look.copy(shown = look.shown.next())) }
+    PartyOption(Icons.Default.Groups, stringResource(R.string.party_open_seat), stringResource(R.string.party_chat_invite_help)) { close { context.shareLink(invite, title) } }
+    PartyOption(Icons.Default.Tv, stringResource(R.string.party_chat_on_tv), value = stringResource(look.shown.label)) { show(look.copy(shown = look.shown.next())) }
     PartyOnScreenChoices(look.onScreen) {
         Column {
-            Option(Icons.Default.ChatBubble, stringResource(R.string.party_chat_corner), value = stringResource(look.corner.label)) { show(look.copy(corner = look.corner.next())) }
-            Option(Icons.Default.FormatSize, stringResource(R.string.party_chat_text_size), value = stringResource(look.size.label)) { show(look.copy(size = look.size.next())) }
+            PartyOption(Icons.Default.ChatBubble, stringResource(R.string.party_chat_corner), value = stringResource(look.corner.label)) { show(look.copy(corner = look.corner.next())) }
+            PartyOption(Icons.Default.FormatSize, stringResource(R.string.party_chat_text_size), value = stringResource(look.size.label)) { show(look.copy(size = look.size.next())) }
             ChatOpacity(look.background) { show(look.copy(background = it)) }
         }
     }
-    Option(Icons.Default.Movie, stringResource(R.string.party_chat_no_spoilers), stringResource(R.string.party_chat_no_spoilers_help), on = look.noSpoilers) { show(look.copy(noSpoilers = !look.noSpoilers)) }
-    if (party.host) Option(Icons.Default.Pause, stringResource(R.string.party_host_only_title), on = party.hostOnly) { change(if (party.hostOnly) WatchPartyChange.EVERYONE else WatchPartyChange.ONLY_HOST) }
-    Option(Icons.Default.Close, stringResource(R.string.party_leave)) { close { change(WatchPartyChange.LEAVE) } }
-    if (party.host && party.people.size > 1) Option(Icons.Default.StopCircle, stringResource(R.string.party_end)) { close { change(WatchPartyChange.END) } }
+    PartyOption(Icons.Default.Movie, stringResource(R.string.party_chat_no_spoilers), stringResource(R.string.party_chat_no_spoilers_help), on = look.noSpoilers) { show(look.copy(noSpoilers = !look.noSpoilers)) }
+    if (party.host) PartyOption(Icons.Default.Pause, stringResource(R.string.party_host_only_title), on = party.hostOnly) { change(if (party.hostOnly) WatchPartyChange.EVERYONE else WatchPartyChange.ONLY_HOST) }
+    PartyOption(Icons.Default.Close, stringResource(R.string.party_leave)) { close { change(WatchPartyChange.LEAVE) } }
+    if (party.host && party.people.size > 1) PartyOption(Icons.Default.StopCircle, stringResource(R.string.party_end)) { close { change(WatchPartyChange.END) } }
 }
 
 /** A row of the three dots' menu, with a [value] or a switch ([on]) at its end. */
 @Composable
-private fun Option(icon: ImageVector, label: String, help: String = "", value: String? = null, on: Boolean? = null, onClick: () -> Unit) = Row(
+internal fun PartyOption(icon: ImageVector, label: String, help: String = "", value: String? = null, on: Boolean? = null, onClick: () -> Unit) = Row(
     Modifier.fillMaxWidth().clickable(role = if (on == null) Role.Button else null, onClick = onClick).then(if (on == null) Modifier else Modifier.spokenSwitch(on)).heightIn(min = 56.dp)
         .padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.sm),
     Arrangement.spacedBy(NuvioTheme.spacing.lg), Alignment.CenterVertically
@@ -428,7 +428,7 @@ private fun ChatOpacity(onTv: Int, show: (Int) -> Unit) {
 }
 
 @Composable
-private fun Quiet(text: String) = Text(text, style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary)
+internal fun PartyNote(text: String) = Text(text, style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary)
 
 private const val MOST_FACES = 4
 private const val MOST_GUEST_FACES = 2

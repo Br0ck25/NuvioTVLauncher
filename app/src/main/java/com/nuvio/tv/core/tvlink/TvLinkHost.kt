@@ -298,7 +298,7 @@ internal object TvLinkHost : TvLinkOwner {
     }
 
     private suspend fun party(message: PhoneSays.Party) {
-        if (message.change != PartyChange.START) return InAppMusic.changeParty(message.change, message.id)
+        if (message.change != PartyChange.START) return InAppMusic.changeParty(message.change)
         InAppMusic.startParty(context)
         // Its page shows the code to scan on the big screen too.
         if (inFront()) open(PlayOnTvRequest(PlayOnTvRequest.Kind.PAGE, id = Screen.Music.route, type = PARTY))

@@ -25,7 +25,6 @@
     <string name="tv_link_watch_on_phone">Sledovat v telefonu</string>
     <string name="tv_link_open_on_phone">Otevřete Nuvio v telefonu a zkuste to znovu.</string>
     <string name="tv_link_party_open">Povolit hostům přidávat skladby</string>
-    <string name="tv_link_party_ask">Skladby nejprve schválit</string>
     <string name="tv_link_switch">Přepnout TV</string>
     <string name="tv_link_not_listed">Pokud svou TV v seznamu nevidíte, otevřete na ní %1$s.</string>
     <string name="tv_link_asleep">%1$s je v pohotovostním režimu. Probudíte ji libovolným tlačítkem.</string>

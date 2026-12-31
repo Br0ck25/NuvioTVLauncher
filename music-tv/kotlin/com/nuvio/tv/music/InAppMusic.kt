@@ -23,7 +23,6 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import com.nuvio.tv.core.tvlink.OnTvParty
 import com.nuvio.tv.core.tvlink.PartyChange
-import com.nuvio.tv.core.tvlink.PartyRequest
 import com.nuvio.tv.youtube.NuTubeStreamRefresh
 import kotlinx.coroutines.withContext
 
@@ -37,7 +36,7 @@ internal object InAppMusic {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val opening = Mutex()
     /** The link to a phone carries a limited amount: the rest follow as these are answered. */
-    private const val MOST_REQUESTS = 20
+    private const val MOST_FACES = 4
     private const val MOST_PLAYLISTS = 100
 
     private val player: MusicPlayerStore? get() = MusicRuntime.current?.musicPlayer
@@ -149,25 +148,22 @@ internal object InAppMusic {
     /** The party guests add songs to, for a phone linked to this TV. */
     fun party(): OnTvParty = MusicRuntime.current?.musicPartyManager?.state?.value?.let { party ->
         OnTvParty(
-            party.running, party.url, party.locked, party.requireApproval,
-            party.pending.take(MOST_REQUESTS).map { PartyRequest(it.id, it.song.title, it.song.artist, it.guestName, it.song.thumbnailUrl) }, party.error
+            party.running, party.url, party.locked, party.guests.takeLast(MOST_FACES).reversed(), party.additions, party.error
         )
     } ?: OnTvParty()
 
-    /** The guest who added the song [id], while a party is on. */
+    /** Who put the song [id] in the queue, while a party is on. */
     fun addedBy(id: String): String? = MusicRuntime.current?.musicPartyManager?.addedBy(id)
 
     suspend fun startParty(context: Context) = open(context).musicPartyManager.start(context)
 
-    fun changeParty(change: PartyChange, id: String) {
+    fun changeParty(change: PartyChange) {
         val party = MusicRuntime.current?.musicPartyManager ?: return
         when (change) {
             PartyChange.START -> Unit // [startParty]
             PartyChange.END -> party.stop()
             PartyChange.LOCK, PartyChange.UNLOCK -> party.setLocked(change == PartyChange.LOCK)
-            PartyChange.ASK_FIRST, PartyChange.ASK_NOT -> party.setRequireApproval(change == PartyChange.ASK_FIRST)
-            PartyChange.ACCEPT -> party.approvePending(id)
-            PartyChange.DECLINE -> party.rejectPending(id)
+            PartyChange.CLEAR -> { player?.clearUpcoming(); party.clearAdditions() }
         }
     }
 

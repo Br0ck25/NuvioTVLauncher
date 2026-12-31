@@ -24,7 +24,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.VideoLibrary
@@ -256,7 +255,7 @@ private fun BarPreview(style: BarStyle) {
     val look = remember(style) { BarLook(style) }
     var open by remember { mutableIntStateOf(0) }
     val buttons = listOf(
-        R.string.nav_home to Icons.Default.Home, R.string.nav_search to Icons.Default.Search,
+        R.string.nav_home to com.nuvio.tv.ui.components.MenuHomeIcon, R.string.nav_search to Icons.Default.Search,
         R.string.nav_library to Icons.Default.VideoLibrary, R.string.mobile_more to Icons.Default.Menu,
     )
     Box(Modifier.fillMaxWidth().height(180.dp).clip(RoundedCornerShape(NuvioTheme.radii.lg)).background(NuvioTheme.colors.Background)) {

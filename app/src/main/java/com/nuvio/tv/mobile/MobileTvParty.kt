@@ -3,134 +3,164 @@ package com.nuvio.tv.mobile
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Groups
+import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
+import androidx.compose.material.icons.filled.ClearAll
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.QrCode2
+import androidx.compose.material.icons.filled.StopCircle
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.tvlink.OnTvParty
 import com.nuvio.tv.core.tvlink.PartyChange
-import com.nuvio.tv.core.tvlink.PartyRequest
 import com.nuvio.tv.core.tvlink.PhoneSays
 import com.nuvio.tv.core.util.knownText
-import com.nuvio.tv.livetv.ui.spokenSwitch
 import com.nuvio.tv.music.MusicArtwork
 import com.nuvio.tv.music.MusicLook
 import com.nuvio.tv.music.rememberMusicQr
 import com.nuvio.tv.ui.components.NuvioActionButton
-import com.nuvio.tv.ui.components.NuvioSectionHeading
-import com.nuvio.tv.ui.components.NuvioSwitch
+import com.nuvio.tv.ui.screens.party.PartyAvatar
+import com.nuvio.tv.ui.screens.party.partyColorOf
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 import com.nuvio.tv.youtube.shareLink
 
-/** On the page about the song: a party is on, and how many songs wait for a yes. A tap opens [TvPartyPage]. */
-@Composable
-internal fun PartyLine(party: OnTvParty, onOpen: () -> Unit) = Row(
-    Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onOpen).heightIn(min = 52.dp).padding(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.sm),
-    Arrangement.spacedBy(NuvioTheme.spacing.md), Alignment.CenterVertically
-) {
-    Icon(Icons.Default.Groups, null, tint = NuvioTheme.colors.Secondary)
-    TvTitle(stringResource(R.string.music_party_notification_title), if (party.requests.isEmpty()) "" else "${stringResource(R.string.music_party_requests)}: ${party.requests.size}", Modifier.weight(1f))
-}
+private enum class PartyPart { ADD_SONGS, INVITE }
 
-/** The party in the TV's Music, run from the phone: the code guests scan, who may add songs, and the songs that wait for a yes. */
+/** The remote's Listening Party tab: starting the party in the TV's Music, and its queue with who added what once it is on. */
 @Composable
-internal fun ColumnScope.TvPartyPage(party: OnTvParty, send: (PhoneSays) -> Unit, onClose: () -> Unit) {
-    BackHandler(onBack = onClose)
-    fun change(what: PartyChange, id: String = "") = send(PhoneSays.Party(what, id))
-    Row(Modifier.fillMaxWidth().padding(start = NuvioTheme.spacing.sm, end = NuvioTheme.spacing.lg), verticalAlignment = Alignment.CenterVertically) {
-        TapButton(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.action_back), onClick = onClose)
-        Text(
-            stringResource(R.string.music_sidebar_party), Modifier.weight(1f).spokenHeading(), style = MaterialTheme.typography.titleLarge, color = NuvioTheme.colors.TextPrimary,
-            maxLines = 1, overflow = TextOverflow.Ellipsis
-        )
-        if (party.running) NuvioActionButton(stringResource(R.string.music_party_end), { change(PartyChange.END); onClose() }, compact = true, lift = false)
+internal fun ColumnScope.TvListeningPartyPage(state: PhoneTvState, party: OnTvParty, send: (PhoneSays) -> Unit) {
+    var part by remember { mutableStateOf<PartyPart?>(null) }
+    var options by remember { mutableStateOf(false) }
+    val now = state.now
+    fun change(what: PartyChange) = send(PhoneSays.Party(what))
+    if (!party.running) return StartParty(party, now.title, ::change)
+    when (part) {
+        PartyPart.ADD_SONGS -> return TvAddSongsPage(now, send) { part = null }
+        PartyPart.INVITE -> return InvitePage(party) { part = null }
+        null -> Unit
     }
-    Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(vertical = NuvioTheme.spacing.lg), Arrangement.spacedBy(NuvioTheme.spacing.md), Alignment.CenterHorizontally) {
-        if (!party.running) {
-            Icon(Icons.Default.Groups, null, Modifier.size(56.dp), tint = NuvioTheme.colors.TextSecondary)
-            Title(stringResource(R.string.music_party_start_title))
-            About(stringResource(R.string.music_party_start_help))
-            party.error?.let { About(knownText(it)) }
-            NuvioActionButton(stringResource(R.string.music_party_start_button), { change(PartyChange.START) }, primary = true, lift = false)
-            return@Column
-        }
-        if (party.requests.isNotEmpty()) {
-            NuvioSectionHeading(stringResource(R.string.music_party_requests), Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.lg), small = true)
-            party.requests.forEach { Request(it, onAccept = { change(PartyChange.ACCEPT, it.id) }, onDecline = { change(PartyChange.DECLINE, it.id) }) }
-        }
-        val url = party.url
-        if (url == null) About(stringResource(R.string.music_party_connect_wifi)) else {
-            val context = LocalContext.current
-            val name = stringResource(R.string.music_sidebar_party)
-            rememberMusicQr(url)?.let { code ->
-                Box(Modifier.size(220.dp).clip(RoundedCornerShape(NuvioTheme.radii.lg)).background(MusicLook.QrPaper).padding(NuvioTheme.spacing.md)) {
-                    Image(code, stringResource(R.string.music_party_qr), Modifier.fillMaxSize())
+    TvPageParts(
+        head = {
+            Row(Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.xs), Arrangement.spacedBy(NuvioTheme.spacing.sm), Alignment.CenterVertically) {
+                if (now.title.isEmpty()) TvTitle(stringResource(R.string.music_party_waiting_first), stringResource(R.string.music_party_everyone), Modifier.weight(1f), underLines = 2)
+                else {
+                    MusicArtwork(now.picture, Modifier.size(52.dp), cornerRadius = NuvioTheme.radii.sm, iconSize = 16.dp, name = now.title)
+                    TvTitle(now.title, now.detail, Modifier.weight(1f))
+                    PlayPause(now, 48.dp, filled = true, send = send)
+                    SkipButton(now, forward = true, send)
                 }
             }
-            Title(stringResource(R.string.music_party_scan_join))
-            About(stringResource(R.string.music_party_everyone))
-            NuvioActionButton(stringResource(R.string.nutube_share), { context.shareLink(url, name) }, icon = Icons.Outlined.Share, compact = true, lift = false)
+            Row(Modifier.fillMaxWidth().padding(start = NuvioTheme.spacing.lg, end = NuvioTheme.spacing.sm), Arrangement.spacedBy(NuvioTheme.spacing.md), Alignment.CenterVertically) {
+                if (party.guests.isNotEmpty()) Row(horizontalArrangement = Arrangement.spacedBy(-NuvioTheme.spacing.sm)) {
+                    party.guests.forEach { Box(Modifier.background(NuvioTheme.colors.Background, CircleShape).padding(2.dp)) { PartyAvatar(it, null, partyColorOf(it), size = 28.dp) } }
+                }
+                Text(
+                    stringResource(if (party.locked) R.string.music_party_locked_status else R.string.music_party_added_count, party.added), Modifier.weight(1f),
+                    style = MaterialTheme.typography.bodyLarge, color = NuvioTheme.colors.TextSecondary, maxLines = 1
+                )
+                TapButton(Icons.Default.MoreVert, stringResource(R.string.music_party_options)) { options = true }
+            }
+            Line()
         }
-        Column {
-            Switch(stringResource(R.string.tv_link_party_open), !party.locked) { change(if (it) PartyChange.UNLOCK else PartyChange.LOCK) }
-            Switch(stringResource(R.string.tv_link_party_ask), party.asksFirst) { change(if (it) PartyChange.ASK_FIRST else PartyChange.ASK_NOT) }
-        }
+    ) {
+        // Nobody can add anything before they have the code.
+        if (now.title.isEmpty()) Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(vertical = NuvioTheme.spacing.lg), Arrangement.spacedBy(NuvioTheme.spacing.md), Alignment.CenterHorizontally) { Invite(party) }
+        else TvSongQueue(now, send) { part = PartyPart.ADD_SONGS }
+    }
+    if (options) MobileSheet({ options = false }) { close ->
+        Text(
+            stringResource(R.string.music_sidebar_party), Modifier.fillMaxWidth().padding(bottom = NuvioTheme.spacing.sm).spokenHeading(), style = MaterialTheme.typography.titleLarge,
+            color = NuvioTheme.colors.TextPrimary, textAlign = TextAlign.Center
+        )
+        PartyOption(Icons.Default.QrCode2, stringResource(R.string.party_open_seat), stringResource(R.string.party_chat_invite_help)) { close { part = PartyPart.INVITE } }
+        PartyOption(Icons.AutoMirrored.Filled.PlaylistAdd, stringResource(R.string.tv_link_party_open), on = !party.locked) { change(if (party.locked) PartyChange.UNLOCK else PartyChange.LOCK) }
+        PartyOption(Icons.Default.ClearAll, stringResource(R.string.music_party_clear_up_next)) { close { change(PartyChange.CLEAR) } }
+        PartyOption(Icons.Default.StopCircle, stringResource(R.string.music_party_end)) { close { change(PartyChange.END) } }
     }
 }
 
 @Composable
-private fun Title(text: String) = Text(text, Modifier.padding(horizontal = NuvioTheme.spacing.xl), style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextPrimary, textAlign = TextAlign.Center)
-
-@Composable
-private fun About(text: String) = Text(text, Modifier.padding(horizontal = NuvioTheme.spacing.xl), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary, textAlign = TextAlign.Center)
-
-@Composable
-private fun Switch(label: String, on: Boolean, onChange: (Boolean) -> Unit) = Row(
-    Modifier.fillMaxWidth().clickable { onChange(!on) }.spokenSwitch(on).heightIn(min = 52.dp).padding(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.sm),
-    Arrangement.spacedBy(NuvioTheme.spacing.md), Alignment.CenterVertically
+private fun ColumnScope.StartParty(party: OnTvParty, song: String, change: (PartyChange) -> Unit) = Column(
+    Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(vertical = NuvioTheme.spacing.md), Arrangement.spacedBy(NuvioTheme.spacing.md)
 ) {
-    Text(label, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextPrimary)
-    NuvioSwitch(on)
+    Column(Modifier.padding(horizontal = NuvioTheme.spacing.lg), Arrangement.spacedBy(NuvioTheme.spacing.md)) {
+        Text(stringResource(R.string.music_sidebar_party), Modifier.spokenHeading(), style = MaterialTheme.typography.headlineSmall, color = NuvioTheme.colors.TextPrimary)
+        PartyNote(stringResource(R.string.music_party_start_help))
+        NuvioActionButton(
+            stringResource(R.string.music_party_start_title), { change(PartyChange.START) }, Modifier.fillMaxWidth(), primary = true, lift = false,
+            textModifier = Modifier.fillMaxWidth(), maxLines = 2 // In the middle
+        )
+        party.error?.let { Text(knownText(it), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.Error) }
+        if (song.isNotEmpty()) PartyNote(stringResource(R.string.music_party_starts_with, song))
+        Line()
+    }
+    PartyOption(Icons.AutoMirrored.Filled.PlaylistAdd, stringResource(R.string.tv_link_party_open), on = !party.locked) { change(if (party.locked) PartyChange.UNLOCK else PartyChange.LOCK) }
 }
 
-/** A song a guest asked for, with yes and no. */
 @Composable
-private fun Request(song: PartyRequest, onAccept: () -> Unit, onDecline: () -> Unit) = Row(
-    Modifier.fillMaxWidth().padding(start = NuvioTheme.spacing.lg, end = NuvioTheme.spacing.xs), Arrangement.spacedBy(NuvioTheme.spacing.xs), Alignment.CenterVertically
-) {
-    MusicArtwork(song.picture, Modifier.size(44.dp), cornerRadius = NuvioTheme.radii.sm, iconSize = 16.dp, name = song.title)
-    TvTitle(song.title, listOf(song.guest, song.artist).filter { it.isNotBlank() }.joinToString("  •  "), Modifier.weight(1f).padding(start = NuvioTheme.spacing.sm))
-    TapButton(Icons.Default.Check, stringResource(R.string.music_party_approve, song.title), onClick = onAccept)
-    TapButton(Icons.Default.Close, stringResource(R.string.music_party_decline, song.title), onClick = onDecline)
+private fun ColumnScope.InvitePage(party: OnTvParty, onClose: () -> Unit) {
+    BackHandler(onBack = onClose)
+    Row(Modifier.fillMaxWidth().padding(start = NuvioTheme.spacing.sm, end = NuvioTheme.spacing.lg), verticalAlignment = Alignment.CenterVertically) {
+        TapButton(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.action_back), onClick = onClose)
+        TvTitle(stringResource(R.string.party_open_seat), "", Modifier.weight(1f), large = true)
+    }
+    BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
+        // All of the code is in view, on a phone held sideways too.
+        val code = minOf(CODE, maxHeight - NuvioTheme.spacing.lg * 2)
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(vertical = NuvioTheme.spacing.lg), Arrangement.spacedBy(NuvioTheme.spacing.md), Alignment.CenterHorizontally) { Invite(party, code) }
+    }
 }
+
+private val CODE = 220.dp
+
+/** The code guests scan, and its link to send. */
+@Composable
+private fun Invite(party: OnTvParty, size: Dp = CODE) {
+    val url = party.url
+    if (url == null) return Box(Modifier.padding(horizontal = NuvioTheme.spacing.xl)) { PartyNote(stringResource(R.string.music_party_connect_wifi)) }
+    val context = LocalContext.current
+    val name = stringResource(R.string.music_sidebar_party)
+    rememberMusicQr(url)?.let { code ->
+        Box(Modifier.size(size).clip(RoundedCornerShape(NuvioTheme.radii.lg)).background(MusicLook.QrPaper).padding(NuvioTheme.spacing.md)) {
+            Image(code, stringResource(R.string.music_party_qr), Modifier.fillMaxSize())
+        }
+    }
+    TvTitle(stringResource(R.string.music_party_scan_join), stringResource(R.string.music_party_everyone), Modifier.padding(horizontal = NuvioTheme.spacing.xl), centered = true, underLines = 3)
+    NuvioActionButton(stringResource(R.string.nutube_share), { context.shareLink(url, name) }, icon = Icons.Outlined.Share, compact = true, lift = false)
+}
+
+@Composable
+private fun Line() = Spacer(Modifier.fillMaxWidth().height(1.dp).background(NuvioTheme.colors.Border))

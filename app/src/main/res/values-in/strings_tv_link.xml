@@ -25,7 +25,6 @@
     <string name="tv_link_watch_on_phone">Tonton di Ponsel</string>
     <string name="tv_link_open_on_phone">Buka Nuvio di ponselmu, lalu coba lagi.</string>
     <string name="tv_link_party_open">Izinkan Tamu Menambahkan Lagu</string>
-    <string name="tv_link_party_ask">Setujui Lagu Terlebih Dahulu</string>
     <string name="tv_link_switch">Ganti TV</string>
     <string name="tv_link_not_listed">Buka %1$s di TV Anda jika TV tidak ada dalam daftar.</string>
     <string name="tv_link_asleep">%1$s dalam keadaan siaga. Tekan tombol apa saja untuk membangunkannya.</string>

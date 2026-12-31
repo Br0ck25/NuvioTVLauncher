@@ -328,8 +328,6 @@
     <string name="music_phone_starting">"Đang khởi tạo liên kết điện thoại…"</string>
     <string name="music_or_type_here">"Hoặc nhập tại đây"</string>
     <string name="music_navidrome_playlist">"Danh sách phát Navidrome"</string>
-    <string name="music_party_more_waiting">"Còn +%1$d đang chờ"</string>
-    <string name="music_party_approval_on">"Phê duyệt: Bật"</string>
     <string name="music_party_start_title">"Mở tiệc nghe nhạc"</string>
     <string name="music_party_queue_starts">"Hàng chờ bắt đầu khi có khách thêm bài."</string>
     <string name="music_party_open_guests">"Đang mở cho khách"</string>
@@ -338,14 +336,12 @@
     <string name="music_party_connect_wifi">"Kết nối TV vào Wi-Fi hoặc Ethernet."</string>
     <string name="music_party_end">"Kết thúc tiệc"</string>
     <string name="music_party_added_count">"Đã thêm %1$d"</string>
-    <string name="music_party_requests">"Yêu cầu"</string>
     <string name="music_party_nothing_queued">"Chưa có gì trong hàng chờ. Khách có thể thêm bài tiếp theo."</string>
     <string name="music_party_lock">"Khóa"</string>
     <string name="music_party_no_network">"Không có địa chỉ mạng"</string>
     <string name="music_party_step_scan_help">"Hướng camera điện thoại vào TV."</string>
     <string name="music_party_locked_status">"Đã khóa thêm bài"</string>
     <string name="music_party_start_help">"Khách quét một mã QR, tìm trong danh mục nhạc trên điện thoại rồi thêm bài vào hàng chờ của TV này. Không cần ứng dụng hay tài khoản."</string>
-    <string name="music_party_approve_decline">"Duyệt hoặc từ chối"</string>
     <string name="music_party_scan_join">"Quét để tham gia"</string>
     <string name="music_party_qr">"Mã QR tham gia tiệc"</string>
     <string name="music_party_waiting_first">"Đang chờ bài hát đầu tiên."</string>
@@ -354,7 +350,6 @@
     <string name="music_party_select_trash">"Chọn để phát · thùng rác để xóa"</string>
     <string name="music_party_step_add_help">"Bài sẽ vào hàng chờ chung."</string>
     <string name="music_party_clear_up_next">"Xóa các bài tiếp theo"</string>
-    <string name="music_party_approval_off">"Phê duyệt: Tắt"</string>
     <string name="music_new_qr">"Mã QR mới"</string>
     <string name="music_phone_wifi_help">"Chỉ truy cập được trên cùng Wi-Fi. Liên kết này hết hạn sau năm phút."</string>
     <string name="music_phone_scan_help">"Quét mã và điền biểu mẫu trên điện thoại. TV cũng giữ biểu mẫu đã nhập."</string>
@@ -384,8 +379,6 @@
     <string name="music_discover_fans_sub">"Nghệ sĩ gần gũi với gu của bạn mà bạn chưa nghe"</string>
     <string name="music_screen_youtube_account">"Tài khoản YouTube Music"</string>
     <string name="music_navidrome_albums">"Album"</string>
-    <string name="music_party_approve">"Duyệt %1$s"</string>
-    <string name="music_party_decline">"Từ chối %1$s"</string>
     <plurals name="music_track_count">
         <item quantity="other">"%1$d bài"</item>
     </plurals>

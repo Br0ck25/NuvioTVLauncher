@@ -329,8 +329,6 @@
     <string name="music_phone_starting">"ফোন লিংক শুরু হচ্ছে…"</string>
     <string name="music_or_type_here">"অথবা এখানে লিখুন"</string>
     <string name="music_navidrome_playlist">"Navidrome প্লেলিস্ট"</string>
-    <string name="music_party_more_waiting">"আরও +%1$d অপেক্ষায়"</string>
-    <string name="music_party_approval_on">"অনুমোদন: চালু"</string>
     <string name="music_party_start_title">"একটি শোনার পার্টি শুরু করুন"</string>
     <string name="music_party_queue_starts">"কোনো অতিথি কিছু যোগ করলে সারি শুরু হবে।"</string>
     <string name="music_party_open_guests">"অতিথিদের জন্য খোলা"</string>
@@ -339,14 +337,12 @@
     <string name="music_party_connect_wifi">"টিভিকে Wi-Fi বা Ethernet-এ যুক্ত করুন।"</string>
     <string name="music_party_end">"পার্টি শেষ করুন"</string>
     <string name="music_party_added_count">"%1$dটি যোগ হয়েছে"</string>
-    <string name="music_party_requests">"অনুরোধ"</string>
     <string name="music_party_nothing_queued">"সারিতে কিছু নেই। অতিথিরা পরেরটি যোগ করতে পারেন।"</string>
     <string name="music_party_lock">"লক"</string>
     <string name="music_party_no_network">"কোনো নেটওয়ার্ক ঠিকানা নেই"</string>
     <string name="music_party_step_scan_help">"ফোনের ক্যামেরা টিভির দিকে ধরুন।"</string>
     <string name="music_party_locked_status">"যোগ করা লক করা"</string>
     <string name="music_party_start_help">"অতিথিরা একটি QR কোড স্ক্যান করে ফোনে মিউজিক ক্যাটালগ খোঁজেন এবং এই টিভির সারিতে গান যোগ করেন। কোনো অ্যাপ বা অ্যাকাউন্ট লাগে না।"</string>
-    <string name="music_party_approve_decline">"অনুমোদন বা প্রত্যাখ্যান"</string>
     <string name="music_party_scan_join">"যোগ দিতে স্ক্যান"</string>
     <string name="music_party_qr">"পার্টিতে যোগ দেওয়ার QR কোড"</string>
     <string name="music_party_waiting_first">"প্রথম গানের অপেক্ষা।"</string>
@@ -355,7 +351,6 @@
     <string name="music_party_select_trash">"চালাতে সিলেক্ট · সরাতে ট্র্যাশ"</string>
     <string name="music_party_step_add_help">"এটি শেয়ার করা সারিতে যায়।"</string>
     <string name="music_party_clear_up_next">"পরবর্তী তালিকা খালি করুন"</string>
-    <string name="music_party_approval_off">"অনুমোদন: বন্ধ"</string>
     <string name="music_new_qr">"নতুন QR"</string>
     <string name="music_phone_wifi_help">"শুধু একই Wi-Fi থেকে পাওয়া যায়। পাঁচ মিনিট পর লিংকটির মেয়াদ শেষ হয়।"</string>
     <string name="music_phone_scan_help">"কোড স্ক্যান করে ফোনে ফর্ম পূরণ করুন। টিভিও লেখা ফর্মটি রাখে।"</string>
@@ -385,8 +380,6 @@
     <string name="music_discover_fans_sub">"আপনার শোনা শিল্পীদের কাছাকাছি, যাদের এখনও শোনেননি"</string>
     <string name="music_screen_youtube_account">"YouTube Music অ্যাকাউন্ট"</string>
     <string name="music_navidrome_albums">"অ্যালবাম"</string>
-    <string name="music_party_approve">"%1$s অনুমোদন করুন"</string>
-    <string name="music_party_decline">"%1$s প্রত্যাখ্যান করুন"</string>
     <plurals name="music_track_count">
         <item quantity="one">"%1$dটি ট্র্যাক"</item>
         <item quantity="other">"%1$dটি ট্র্যাক"</item>

@@ -121,7 +121,7 @@ internal object PhoneTvPages {
         if (box != null && !isOpen) { isOpen = true; byBox = true } else if (box == null && byBox) close()
     }
 
-    /** The page shows [TvPartyPage] over what plays. */
+    /** The page shows [TvListeningPartyPage] though the TV plays nothing. */
     var party by mutableStateOf(false)
 
     /** The tab last tapped in [TvCompanion]: the phone lets go of the TV while its app is away, and comes back to the same one. */
@@ -152,6 +152,7 @@ internal object PhoneTvPages {
     fun openParty() {
         open(Screen.Music.route)
         party = true
+        tab = TvTab.PARTY
     }
 
     /** The TV said yes. */
@@ -349,8 +350,11 @@ internal fun ColumnScope.TvPages(state: PhoneTvState, onOpenMusicPage: (BrowseIt
                 DisconnectRow()
             } else if (control == BoxControl.CODE || control == BoxControl.WRONG_CODE) TvCodePage(tv.name, wrong = control == BoxControl.WRONG_CODE)
             else if (box != null) TvTypingPage(tv.name, box, PhoneTvLink::send) { PhoneTvPages.typingDone(box); typed = true }
-            else if (PhoneTvPages.party && party != null) TvPartyPage(party, PhoneTvLink::send) { PhoneTvPages.party = false }
-            else if (state.now.about() == null) remote(true) else TvCompanion(tv.name, state, PhoneTvLink::send, onOpenMusicPage, openOnRemote = typed, onOpenPerson = onOpenPerson) { remote(false) }
+            else if (PhoneTvPages.party && party != null && state.now.about() == null) {
+                BackHandler { PhoneTvPages.party = false }
+                TvName(tv.name, centered = false, onSwitch = { PhoneTvPages.picking = true })
+                TvListeningPartyPage(state, party, PhoneTvLink::send)
+            } else if (state.now.about() == null) remote(true) else TvCompanion(tv.name, state, PhoneTvLink::send, onOpenMusicPage, openOnRemote = typed, onOpenPerson = onOpenPerson) { remote(false) }
         }
         tv != null && state.problem == null -> {
             Heading(tv.name)

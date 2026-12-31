@@ -329,8 +329,6 @@
     <string name="music_phone_starting">"Kuriama susiejimo su telefonu nuoroda…"</string>
     <string name="music_or_type_here">"Arba įveskite čia"</string>
     <string name="music_navidrome_playlist">"Navidrome grojaraštis"</string>
-    <string name="music_party_more_waiting">"Dar laukia +%1$d"</string>
-    <string name="music_party_approval_on">"Tvirtinimas: įjungtas"</string>
     <string name="music_party_start_title">"Pradėkite klausymo vakarėlį"</string>
     <string name="music_party_queue_starts">"Eilė prasidės, kai svečias ką nors pridės."</string>
     <string name="music_party_open_guests">"Atvira svečiams"</string>
@@ -339,14 +337,12 @@
     <string name="music_party_connect_wifi">"Prijunkite televizorių prie Wi-Fi arba Ethernet."</string>
     <string name="music_party_end">"Baigti vakarėlį"</string>
     <string name="music_party_added_count">"Pridėta: %1$d"</string>
-    <string name="music_party_requests">"Prašymai"</string>
     <string name="music_party_nothing_queued">"Eilė tuščia. Svečiai gali pridėti kitą kūrinį."</string>
     <string name="music_party_lock">"Užrakinti"</string>
     <string name="music_party_no_network">"Tinklo adreso nėra"</string>
     <string name="music_party_step_scan_help">"Nukreipkite telefono kamerą į televizorių."</string>
     <string name="music_party_locked_status">"Pridėjimas užrakintas"</string>
     <string name="music_party_start_help">"Svečiai nuskaito vieną QR kodą, telefone ieško muzikos kataloge ir prideda dainų į šio televizoriaus eilę. Programos ar paskyros nereikia."</string>
-    <string name="music_party_approve_decline">"Patvirtinti arba atmesti"</string>
     <string name="music_party_scan_join">"Nuskaitykite ir prisijunkite"</string>
     <string name="music_party_qr">"Prisijungimo prie vakarėlio QR kodas"</string>
     <string name="music_party_waiting_first">"Laukiama pirmos dainos."</string>
@@ -355,7 +351,6 @@
     <string name="music_party_select_trash">"Pasirinkite, kad grotų · šiukšliadėžė pašalina"</string>
     <string name="music_party_step_add_help">"Ji atsiduria bendroje eilėje."</string>
     <string name="music_party_clear_up_next">"Išvalyti tolesnius"</string>
-    <string name="music_party_approval_off">"Tvirtinimas: išjungtas"</string>
     <string name="music_new_qr">"Naujas QR"</string>
     <string name="music_phone_wifi_help">"Pasiekiama tik tame pačiame Wi-Fi. Nuoroda galioja penkias minutes."</string>
     <string name="music_phone_scan_help">"Nuskaitykite kodą ir užpildykite formą telefone. Įvesta forma lieka ir televizoriuje."</string>
@@ -385,8 +380,6 @@
     <string name="music_discover_fans_sub">"Atlikėjai, artimi jūsų klausomiems, kurių dar negirdėjote"</string>
     <string name="music_screen_youtube_account">"„YouTube Music“ paskyra"</string>
     <string name="music_navidrome_albums">"Albumai"</string>
-    <string name="music_party_approve">"Patvirtinti %1$s"</string>
-    <string name="music_party_decline">"Atmesti %1$s"</string>
     <plurals name="music_track_count">
         <item quantity="one">"%1$d kūrinys"</item>
         <item quantity="few">"%1$d kūriniai"</item>

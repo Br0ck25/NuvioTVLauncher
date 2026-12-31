@@ -25,7 +25,6 @@
     <string name="tv_link_watch_on_phone">Guarda sul telefono</string>
     <string name="tv_link_open_on_phone">Apri Nuvio sul telefono, poi riprova.</string>
     <string name="tv_link_party_open">Consenti agli ospiti di aggiungere brani</string>
-    <string name="tv_link_party_ask">Approva prima i brani</string>
     <string name="tv_link_switch">Cambia TV</string>
     <string name="tv_link_not_listed">Se la tua TV non è nell’elenco, apri %1$s sulla TV.</string>
     <string name="tv_link_asleep">%1$s è in standby. Premi un tasto qualsiasi per riattivarla.</string>

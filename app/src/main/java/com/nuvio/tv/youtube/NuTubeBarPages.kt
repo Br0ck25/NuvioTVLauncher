@@ -3,7 +3,6 @@ package com.nuvio.tv.youtube
 import androidx.compose.runtime.key
 import com.nuvio.tv.mobile.rememberIsCompact
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Subscriptions
@@ -14,6 +13,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.mobile.AppBarPages
 import com.nuvio.tv.mobile.AppMark
 import com.nuvio.tv.mobile.AppPage
+import com.nuvio.tv.ui.components.MenuHomeIcon
 import com.nuvio.tv.ui.navigation.Screen
 
 /** nuTube's pages in a phone's bar: Home, Search and Library. Its other tabs are chips at the top of its page. */
@@ -21,7 +21,7 @@ import com.nuvio.tv.ui.navigation.Screen
 internal fun NuTubeBarPages(state: YtUiState, search: NuTubeSearchState, onTab: (YtTab) -> Unit) {
     val searching = search.expanded || state.search != null
     AppBarPages(Screen.YouTube.route, Icons.Default.PlayArrow, listOf(
-        AppPage(stringResource(R.string.nutube_tab_home), Icons.Default.Home, !searching && state.tab == YtTab.HOME, AppMark.CORNER),
+        AppPage(stringResource(R.string.nutube_tab_home), MenuHomeIcon, !searching && state.tab == YtTab.HOME, AppMark.CORNER),
         AppPage(stringResource(R.string.nav_search), Icons.Default.Search, searching, AppMark.LENS),
         AppPage(stringResource(R.string.library_title), Icons.Default.VideoLibrary, !searching && state.tab == YtTab.LIBRARY),
     )) { place -> when (place) { 0 -> onTab(YtTab.HOME); 1 -> search.open(); else -> onTab(YtTab.LIBRARY) } }

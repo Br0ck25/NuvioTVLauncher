@@ -329,8 +329,6 @@
     <string name="music_or_type_here">"Nebo zadejte zde"</string>
     <string name="music_navidrome_playlist">"Playlist Navidrome"</string>
     <string name="music_webdav_connect_button">"Připojit"</string>
-    <string name="music_party_more_waiting">"Čeká dalších %1$d"</string>
-    <string name="music_party_approval_on">"Schvalování: zap."</string>
     <string name="music_party_start_title">"Spustit poslechovou párty"</string>
     <string name="music_party_queue_starts">"Fronta začne, až host něco přidá."</string>
     <string name="music_party_open_guests">"Otevřeno hostům"</string>
@@ -339,14 +337,12 @@
     <string name="music_party_connect_wifi">"Připojte televizi k Wi-Fi nebo Ethernetu."</string>
     <string name="music_party_end">"Ukončit párty"</string>
     <string name="music_party_added_count">"Přidáno: %1$d"</string>
-    <string name="music_party_requests">"Žádosti"</string>
     <string name="music_party_nothing_queued">"Fronta je prázdná. Hosté mohou přidat další."</string>
     <string name="music_party_lock">"Zamknout"</string>
     <string name="music_party_no_network">"Žádná síťová adresa"</string>
     <string name="music_party_step_scan_help">"Namiřte fotoaparát telefonu na televizi."</string>
     <string name="music_party_locked_status">"Přidávání zamčeno"</string>
     <string name="music_party_start_help">"Hosté naskenují jeden QR kód, hledají v telefonu v hudebním katalogu a přidávají skladby do fronty této televize. Bez aplikace i účtu."</string>
-    <string name="music_party_approve_decline">"Schválit nebo odmítnout"</string>
     <string name="music_party_scan_join">"Naskenujte a přidejte se"</string>
     <string name="music_party_qr">"QR kód pro připojení k párty"</string>
     <string name="music_party_waiting_first">"Čeká se na první skladbu."</string>
@@ -355,7 +351,6 @@
     <string name="music_party_select_trash">"Výběrem přehrát · košem odebrat"</string>
     <string name="music_party_step_add_help">"Zařadí se do sdílené fronty."</string>
     <string name="music_party_clear_up_next">"Vymazat nadcházející"</string>
-    <string name="music_party_approval_off">"Schvalování: vyp."</string>
     <string name="music_new_qr">"Nový QR"</string>
     <string name="music_phone_wifi_help">"Dostupné jen na stejné Wi-Fi. Platnost odkazu vyprší za pět minut."</string>
     <string name="music_phone_scan_help">"Naskenujte kód a vyplňte formulář v telefonu. Na televizi zůstává i psaný formulář."</string>
@@ -386,8 +381,6 @@
     <string name="music_screen_playlist">"Playlist"</string>
     <string name="music_screen_youtube_account">"Účet YouTube Music"</string>
     <string name="music_navidrome_albums">"Alba"</string>
-    <string name="music_party_approve">"Schválit %1$s"</string>
-    <string name="music_party_decline">"Odmítnout %1$s"</string>
     <plurals name="music_track_count">
         <item quantity="one">"%1$d skladba"</item>
         <item quantity="few">"%1$d skladby"</item>

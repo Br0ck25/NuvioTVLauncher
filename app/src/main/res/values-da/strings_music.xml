@@ -330,8 +330,6 @@
     <string name="music_or_type_here">"Eller skriv det her"</string>
     <string name="music_navidrome_playlist">"Navidrome-playliste"</string>
     <string name="music_webdav_connect_button">"Tilslut"</string>
-    <string name="music_party_more_waiting">"+%1$d mere venter"</string>
-    <string name="music_party_approval_on">"Godkendelse: Til"</string>
     <string name="music_party_start_title">"Start en lyttefest"</string>
     <string name="music_party_queue_starts">"Køen starter, når en gæst tilføjer noget."</string>
     <string name="music_party_open_guests">"Åben for gæster"</string>
@@ -339,14 +337,12 @@
     <string name="music_party_step_search_help">"Find en sang, kunstner eller et album."</string>
     <string name="music_party_connect_wifi">"Forbind tv\'et til wi-fi eller Ethernet."</string>
     <string name="music_party_end">"Afslut festen"</string>
-    <string name="music_party_requests">"Ønsker"</string>
     <string name="music_party_nothing_queued">"Intet i køen. Gæster kan tilføje det næste."</string>
     <string name="music_party_lock">"Lås"</string>
     <string name="music_party_no_network">"Ingen netværksadresse"</string>
     <string name="music_party_step_scan_help">"Ret et telefonkamera mod tv\'et."</string>
     <string name="music_party_locked_status">"Tilføjelser låst"</string>
     <string name="music_party_start_help">"Gæster scanner én QR-kode, søger i musikkataloget på telefonen og føjer sange til tv\'ets kø. Ingen app eller konto nødvendig."</string>
-    <string name="music_party_approve_decline">"Godkend eller afvis"</string>
     <string name="music_party_scan_join">"Scan for at deltage"</string>
     <string name="music_party_qr">"QR-kode til at deltage i festen"</string>
     <string name="music_party_waiting_first">"Venter på den første sang."</string>
@@ -355,7 +351,6 @@
     <string name="music_party_select_trash">"Vælg for at afspille · papirkurven fjerner"</string>
     <string name="music_party_step_add_help">"Den lander i den fælles kø."</string>
     <string name="music_party_clear_up_next">"Ryd næste"</string>
-    <string name="music_party_approval_off">"Godkendelse: Fra"</string>
     <string name="music_new_qr">"Ny QR"</string>
     <string name="music_phone_wifi_help">"Kan kun nås på samme wi-fi. Linket udløber efter fem minutter."</string>
     <string name="music_phone_scan_help">"Scan koden, og udfyld formularen på telefonen. Tv\'et beholder også formularen til indtastning."</string>
@@ -385,8 +380,6 @@
     <string name="music_discover_fans_sub">"Kunstnere tæt på dem, du hører, som du ikke har hørt endnu"</string>
     <string name="music_screen_youtube_account">"YouTube Music-konto"</string>
     <string name="music_navidrome_albums">"Albums"</string>
-    <string name="music_party_approve">"Godkend %1$s"</string>
-    <string name="music_party_decline">"Afvis %1$s"</string>
     <plurals name="music_track_count">
         <item quantity="one">"%1$d nummer"</item>
         <item quantity="other">"%1$d numre"</item>

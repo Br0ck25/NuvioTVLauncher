@@ -25,7 +25,6 @@
     <string name="tv_link_watch_on_phone">在手機上觀看</string>
     <string name="tv_link_open_on_phone">請在手機上開啟 Nuvio，然後再試一次。</string>
     <string name="tv_link_party_open">允許來賓新增歌曲</string>
-    <string name="tv_link_party_ask">先核准歌曲</string>
     <string name="tv_link_switch">切換電視</string>
     <string name="tv_link_not_listed">如果清單中沒有您的電視，請在電視上開啟 %1$s。</string>
     <string name="tv_link_asleep">%1$s 處於待機狀態。按任意按鈕即可喚醒。</string>

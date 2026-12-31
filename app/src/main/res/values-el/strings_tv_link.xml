@@ -25,7 +25,6 @@
     <string name="tv_link_watch_on_phone">Προβολή στο τηλέφωνο</string>
     <string name="tv_link_open_on_phone">Ανοίξτε το Nuvio στο τηλέφωνό σας και δοκιμάστε ξανά.</string>
     <string name="tv_link_party_open">Οι καλεσμένοι προσθέτουν τραγούδια</string>
-    <string name="tv_link_party_ask">Έγκριση τραγουδιών πρώτα</string>
     <string name="tv_link_switch">Αλλαγή τηλεόρασης</string>
     <string name="tv_link_not_listed">Αν δεν βλέπετε την τηλεόρασή σας στη λίστα, ανοίξτε το %1$s σε αυτήν.</string>
     <string name="tv_link_asleep">Η συσκευή %1$s είναι σε αναμονή. Πατήστε οποιοδήποτε κουμπί για να ξυπνήσει.</string>

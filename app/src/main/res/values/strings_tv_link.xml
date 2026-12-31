@@ -26,7 +26,6 @@
     <string name="tv_link_watch_on_phone">Watch on Phone</string>
     <string name="tv_link_open_on_phone">Open Nuvio on your phone, then try again.</string>
     <string name="tv_link_party_open">Let Guests Add Songs</string>
-    <string name="tv_link_party_ask">Approve Songs First</string>
     <string name="tv_link_switch">Switch TV</string>
     <string name="tv_link_not_listed">Open %1$s on your TV if you don\'t see it listed.</string>
     <string name="tv_link_asleep">%1$s is in standby. Press any button to wake it.</string>

@@ -329,8 +329,6 @@
     <string name="music_or_type_here">"或在此输入"</string>
     <string name="music_navidrome_playlist">"Navidrome 播放列表"</string>
     <string name="music_webdav_connect_button">"连接"</string>
-    <string name="music_party_more_waiting">"另有 %1$d 人等待"</string>
-    <string name="music_party_approval_on">"审批：开"</string>
     <string name="music_party_start_title">"发起一起听歌派对"</string>
     <string name="music_party_queue_starts">"客人添加歌曲后队列开始播放。"</string>
     <string name="music_party_open_guests">"向客人开放"</string>
@@ -339,14 +337,12 @@
     <string name="music_party_connect_wifi">"请将电视连接到 Wi-Fi 或以太网。"</string>
     <string name="music_party_end">"结束派对"</string>
     <string name="music_party_added_count">"已添加 %1$d 首"</string>
-    <string name="music_party_requests">"请求"</string>
     <string name="music_party_nothing_queued">"队列为空。客人可以添加下一首。"</string>
     <string name="music_party_lock">"锁定"</string>
     <string name="music_party_no_network">"没有网络地址"</string>
     <string name="music_party_step_scan_help">"用手机相机对准电视。"</string>
     <string name="music_party_locked_status">"已锁定添加"</string>
     <string name="music_party_start_help">"客人扫描一个二维码，在手机上搜索曲库，并向此电视的队列添加歌曲。无需应用或账户。"</string>
-    <string name="music_party_approve_decline">"批准或拒绝"</string>
     <string name="music_party_scan_join">"扫码加入"</string>
     <string name="music_party_qr">"派对加入二维码"</string>
     <string name="music_party_waiting_first">"正在等待第一首歌。"</string>
@@ -355,7 +351,6 @@
     <string name="music_party_select_trash">"选择以播放 · 垃圾桶图标移除"</string>
     <string name="music_party_step_add_help">"它会进入共享队列。"</string>
     <string name="music_party_clear_up_next">"清空待播"</string>
-    <string name="music_party_approval_off">"审批：关"</string>
     <string name="music_new_qr">"新二维码"</string>
     <string name="music_phone_wifi_help">"仅同一 Wi-Fi 可访问。此链接五分钟后失效。"</string>
     <string name="music_phone_scan_help">"扫描二维码并在手机上填写表单。电视也会保留已输入的表单。"</string>
@@ -385,8 +380,6 @@
     <string name="music_discover_fans_sub">"与你常听歌手风格相近、你还没听过的歌手"</string>
     <string name="music_screen_youtube_account">"YouTube Music 账户"</string>
     <string name="music_navidrome_albums">"专辑"</string>
-    <string name="music_party_approve">"批准 %1$s"</string>
-    <string name="music_party_decline">"拒绝 %1$s"</string>
     <plurals name="music_track_count">
         <item quantity="other">"%1$d 首曲目"</item>
     </plurals>

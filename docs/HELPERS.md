@@ -173,6 +173,8 @@ to change a line, change the KDoc.
   - `MenuButton()`: A button that opens a menu.
   - `MenuButtonSpot`: Where a [MenuButton] is, and how to draw it again in the top of its menu.
   - `LocalShowsName`: True in a menu's copy of a round button that was showing its name when it was pressed.
+- `MenuHomeIcon.kt`
+  - `MenuHomeIcon`: Home in the menus and bars: Material's house, drawn an eighth larger, as it looks small beside the other pages' icons.
 - `MenuReturn.kt`
   - `PageHighlight`: The button, tab, tile or row the highlight is on, when it is one of the shared parts ([knownToMenu]).
   - `knownToMenu()`: On a shared part: [menuReturn] can send the highlight back to it.

@@ -25,7 +25,6 @@
     <string name="tv_link_watch_on_phone">Op telefoon kijken</string>
     <string name="tv_link_open_on_phone">Open Nuvio op je telefoon en probeer het opnieuw.</string>
     <string name="tv_link_party_open">Gasten nummers laten toevoegen</string>
-    <string name="tv_link_party_ask">Nummers eerst goedkeuren</string>
     <string name="tv_link_switch">Andere tv kiezen</string>
     <string name="tv_link_not_listed">Open %1$s op je tv als die niet in de lijst staat.</string>
     <string name="tv_link_asleep">%1$s staat op stand-by. Druk op een knop om hem te wekken.</string>

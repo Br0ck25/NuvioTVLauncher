@@ -78,7 +78,18 @@ internal class SpotifyLibrary(private val token: SpotifyToken) {
     suspend fun accountName(): String? =
         ask(Query.PROFILE, JsonObject(emptyMap())).at("data", "me", "profile")?.text("name")?.takeIf { it.isNotBlank() }
 
-    private suspend fun ask(query: Query, variables: JsonObject): JsonObject {
+    /** Asks one of the player's other services, the one at [path]. */
+    suspend fun service(path: String, body: JsonObject): JsonObject {
+        val headers = token.headers() ?: throw IllegalStateException(EXPIRED)
+        return try {
+            spotifyPost(SERVICE_URL + path, body, headers)
+        } catch (_: SignInRefused) {
+            token.invalidate(headers)
+            spotifyPost(SERVICE_URL + path, body, token.headers() ?: throw IllegalStateException(EXPIRED))
+        }
+    }
+
+    suspend fun ask(query: Query, variables: JsonObject): JsonObject {
         val headers = token.headers() ?: throw IllegalStateException(EXPIRED)
         return try {
             spotifyQuery(query, variables, headers)
@@ -118,7 +129,9 @@ internal enum class Query(val operation: String, val id: String) {
     PROFILE("profileAttributes", "08ffb4730af3746e04a8301396f20875dbbce10c75243803091a9274eacc8ac0"),
     SEARCH("searchTracks", "b02683192a98dde7966b5e6655a79eeb62713eab703eda9902c932818dd52751"),
     LIKE("addToLibrary", "896ebcb47815681340860d121cb5d494e157e2a78d3950385cd54e0393c67148"),
-    UNLIKE("removeFromLibrary", "896ebcb47815681340860d121cb5d494e157e2a78d3950385cd54e0393c67148")
+    UNLIKE("removeFromLibrary", "896ebcb47815681340860d121cb5d494e157e2a78d3950385cd54e0393c67148"),
+    ADD_TO_PLAYLIST("addToPlaylist", "47b2a1234b17748d332dd0431534f22450e9ecbb3d5ddcdacbd83368636a0990"),
+    KEEP_PLAYLIST("addItemsToRootlist", "bd9c5cae1ee80ebca05d7ed12fd394216f49a20ce72d9dc762868df0f14522ea")
 }
 
 private fun failed(query: Query) = "Spotify's ${query.operation} query failed."
@@ -134,6 +147,7 @@ private const val PAGES_AT_ONCE = 4
 /** How often a request is made again when it was too much at once, and the longest wait for that. */
 private const val RETRIES = 3
 private const val LONGEST_WAIT_S = 30L
+private const val SERVICE_URL = "https://spclient.wg.spotify.com/"
 private const val QUERY_URL = "https://api-partner.spotify.com/pathfinder/v2/query"
 
 internal fun queryIdsIn(script: String): Map<Query, String> = Query.entries.mapNotNull { query ->
@@ -141,7 +155,7 @@ internal fun queryIdsIn(script: String): Map<Query, String> = Query.entries.mapN
 }.toMap()
 
 /** Asks the service behind Spotify's web player. [headers] carry the token. */
-internal suspend fun spotifyQuery(query: Query, variables: JsonObject, headers: Map<String, String>): JsonObject = patiently { withContext(Dispatchers.IO) {
+internal suspend fun spotifyQuery(query: Query, variables: JsonObject, headers: Map<String, String>): JsonObject {
     val body = buildJsonObject {
         put("variables", variables)
         put("operationName", query.operation)
@@ -152,21 +166,25 @@ internal suspend fun spotifyQuery(query: Query, variables: JsonObject, headers: 
             }
         }
     }
-    val request = Request.Builder().url(QUERY_URL)
+    val root = spotifyPost(QUERY_URL, body, headers, query)
+    if (root["data"] !is JsonObject) throw IllegalStateException(failed(query))
+    return root
+}
+
+private suspend fun spotifyPost(url: String, body: JsonObject, headers: Map<String, String>, query: Query? = null): JsonObject = patiently { withContext(Dispatchers.IO) {
+    val request = Request.Builder().url(url)
         .post(body.toString().toRequestBody("application/json; charset=utf-8".toMediaType()))
         .apply { headers.forEach { (name, value) -> header(name, value) } }
         .build()
     Http.client.newCall(request).execute().use { response ->
         val text = response.body?.string().orEmpty()
         when {
-            "PersistedQueryNotFound" in text -> throw QueryMoved(query)
+            query != null && "PersistedQueryNotFound" in text -> throw QueryMoved(query)
             response.code == 401 -> throw SignInRefused()
             response.code == 429 -> throw TooManyRequests(response.header("Retry-After")?.toLongOrNull())
             !response.isSuccessful -> throw IllegalStateException("Spotify returned HTTP ${response.code}.")
         }
-        val root = json.parseToJsonElement(text).jsonObject
-        if (root["data"] !is JsonObject) throw IllegalStateException(failed(query))
-        root
+        json.parseToJsonElement(text).jsonObject
     }
 } }
 
@@ -230,7 +248,7 @@ private fun libraryVariables(offset: Int) = buildJsonObject {
     put("includeFoldersWhenFlattening", false)
 }
 
-private fun playlistVariables(playlistId: String, offset: Int) = buildJsonObject {
+internal fun playlistVariables(playlistId: String, offset: Int) = buildJsonObject {
     put("uri", "spotify:playlist:$playlistId")
     put("offset", offset)
     put("limit", 100)
@@ -282,7 +300,7 @@ internal fun parseLiked(root: JsonObject): SpotifyPage<SpotifyTrack> {
     return tracks.page { entry -> entry.at("track")?.let(::track) }
 }
 
-private fun track(wrapper: JsonObject): SpotifyTrack? {
+internal fun track(wrapper: JsonObject): SpotifyTrack? {
     val data = wrapper.at("data") ?: return null
     val uri = wrapper.text("_uri") ?: data.text("uri") ?: data.text("_uri") ?: return null
     val title = data.text("name")?.trim().orEmpty()
@@ -303,12 +321,12 @@ private fun track(wrapper: JsonObject): SpotifyTrack? {
 private fun widest(image: JsonObject?): String? =
     image?.list("sources")?.filter { it.text("url") != null }?.maxByOrNull { it.number("width") ?: 0 }?.text("url")
 
-private fun <T> JsonObject.page(read: (JsonObject) -> T?): SpotifyPage<T> {
+internal fun <T> JsonObject.page(read: (JsonObject) -> T?): SpotifyPage<T> {
     val entries = list("items").orEmpty()
     return SpotifyPage(entries.mapNotNull(read), number("totalCount") ?: entries.size, entries.size)
 }
 
-private fun JsonObject.at(vararg path: String): JsonObject? = path.fold(this as JsonObject?) { from, key -> from?.get(key) as? JsonObject }
+internal fun JsonObject.at(vararg path: String): JsonObject? = path.fold(this as JsonObject?) { from, key -> from?.get(key) as? JsonObject }
 private fun JsonObject.list(key: String): List<JsonObject>? = (this[key] as? JsonArray)?.filterIsInstance<JsonObject>()
-private fun JsonObject.text(key: String): String? = (this[key] as? JsonPrimitive)?.contentOrNull
+internal fun JsonObject.text(key: String): String? = (this[key] as? JsonPrimitive)?.contentOrNull
 private fun JsonObject.number(key: String): Int? = (this[key] as? JsonPrimitive)?.intOrNull

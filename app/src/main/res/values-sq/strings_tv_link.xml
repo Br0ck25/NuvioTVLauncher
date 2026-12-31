@@ -25,7 +25,6 @@
     <string name="tv_link_watch_on_phone">Shiko në telefon</string>
     <string name="tv_link_open_on_phone">Hapni Nuvio në telefon dhe provoni përsëri.</string>
     <string name="tv_link_party_open">Lejo mysafirët të shtojnë këngë</string>
-    <string name="tv_link_party_ask">Mirato këngët më parë</string>
     <string name="tv_link_switch">Ndrysho TV-në</string>
     <string name="tv_link_not_listed">Nëse nuk e shihni TV-në tuaj në listë, hapni %1$s në të.</string>
     <string name="tv_link_asleep">%1$s është në gatishmëri. Shtypni çdo buton për ta zgjuar.</string>

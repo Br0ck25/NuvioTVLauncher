@@ -322,7 +322,7 @@ class MusicRemoteTest {
         compose.onNode(isFocused()).performKeyInput { keyDown(Key.DirectionCenter); advanceEventTime(1_200) }
         settle()
         assertTrue(!playing)
-        light("Party")
+        light("Listening Party")
         compose.onNode(isFocused()).performKeyInput { keyUp(Key.DirectionCenter) }
         settle()
         assertTrue("$pressed", pressed.isEmpty())

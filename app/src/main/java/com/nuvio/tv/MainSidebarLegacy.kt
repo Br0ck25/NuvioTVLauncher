@@ -658,7 +658,6 @@ private fun LegacySidebarButton(
         ) {
         if (launcherItem?.appPackage != null) com.nuvio.tv.ui.components.SidebarAppIcon( // Launcher
             bitmap = launcherItem.appIcon,
-            glyph = launcherItem.appIconGlyph,
             tint = iconTint,
             modifier = Modifier
                 .size(NuvioComponents.tokens.sidebar.iconSize)

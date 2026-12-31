@@ -25,7 +25,6 @@
     <string name="tv_link_watch_on_phone">Xem trên điện thoại</string>
     <string name="tv_link_open_on_phone">Mở Nuvio trên điện thoại rồi thử lại.</string>
     <string name="tv_link_party_open">Cho phép khách thêm bài hát</string>
-    <string name="tv_link_party_ask">Duyệt bài hát trước</string>
     <string name="tv_link_switch">Đổi TV</string>
     <string name="tv_link_not_listed">Nếu không thấy TV của bạn trong danh sách, hãy mở %1$s trên TV.</string>
     <string name="tv_link_asleep">%1$s đang ở chế độ chờ. Nhấn nút bất kỳ để bật.</string>
