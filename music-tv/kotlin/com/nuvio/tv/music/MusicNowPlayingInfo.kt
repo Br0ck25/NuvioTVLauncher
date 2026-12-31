@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -97,7 +98,7 @@ internal fun NowInfoPanel(song: Song?, albumId: String?, albumName: String?, onO
                 MoreFrom(name, Modifier.padding(top = 14.dp, bottom = 2.dp))
                 BoxWithConstraints(Modifier.weight(1f).requiredWidth(this@BoxWithConstraints.maxWidth + ROW_ROOM * 2)) { // So its first cover lines up with the cards above
                     // Under a cover stand its name and its year.
-                    ReleaseRow(others, minOf(rememberMusicCoverSize(), maxHeight - CARD_TEXT), openRelease)
+                    ReleaseRow(others, minOf(rememberMusicCoverSize(), maxHeight - CARD_TEXT), openRelease, low = maxHeight - CARD_TEXT < LOW_COVER)
                 }
             }
         } else {
@@ -142,13 +143,34 @@ private fun MoreFrom(artist: String, modifier: Modifier) = Text(
 )
 
 @Composable
-private fun ReleaseRow(releases: List<ShelfItem>, cover: Dp?, onOpen: (ShelfItem) -> Unit) {
+private fun ReleaseRow(releases: List<ShelfItem>, cover: Dp?, onOpen: (ShelfItem) -> Unit, low: Boolean = false) {
     val row = rememberLazyListState()
     LazyRow(
         state = row, modifier = Modifier.fillMaxWidth().rowEdgeFade(row, ROW_ROOM),
         contentPadding = PaddingValues(horizontal = ROW_ROOM, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        items(releases, key = { it.browseId.orEmpty() }) { item -> MusicCard(item, coverSize = cover, frosted = true, onClick = { onOpen(item) }) }
+        items(releases, key = { it.browseId.orEmpty() }) { item -> if (low) ReleaseTile(item) { onOpen(item) } else MusicCard(item, coverSize = cover, frosted = true, onClick = { onOpen(item) }) }
+    }
+}
+
+/** With covers smaller than this their names are cut under them, so they stand beside them. */
+private val LOW_COVER = 90.dp
+
+/** A release with its name and year beside its cover, where there is width and no height. */
+@Composable
+private fun ReleaseTile(item: ShelfItem, onClick: () -> Unit) {
+    var focused by remember { mutableStateOf(false) }
+    val ink = musicInk(focused)
+    Row(
+        Modifier.width(236.dp).onFocusChanged { focused = it.isFocused }.clickable(role = Role.Button, onClick = onClick)
+            .musicFrosted(focused, pageCardShape(12.dp), rest = MusicLook.OnImage.copy(alpha = 0.1f)).padding(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically
+    ) {
+        MusicArtwork(url = item.thumbnailUrl, name = item.title, cornerRadius = 8.dp, modifier = Modifier.size(64.dp))
+        Column(Modifier.weight(1f)) {
+            Text(item.title, color = ink, fontSize = MusicType.Body, lineHeight = MusicType.HeadingLine, fontWeight = FontWeight.Medium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            item.subtitle.takeIf { it.isNotBlank() }?.let { Text(it, color = ink.copy(alpha = 0.78f), fontSize = MusicType.Small, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+        }
     }
 }
 

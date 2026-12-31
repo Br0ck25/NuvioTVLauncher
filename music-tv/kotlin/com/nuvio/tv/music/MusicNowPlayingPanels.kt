@@ -187,6 +187,8 @@ internal fun QueuePanel(
 /** A queue's row, and the room between two. */
 private val QUEUE_ROW = 58.dp
 private val QUEUE_GAP = 2.dp
+/** A queue's row at its usual height, to see how many fit. */
+internal val QUEUE_ROW_ROOM = QUEUE_ROW + QUEUE_GAP
 private val QUEUE_ROW_LEAST = 44.dp
 
 /** Keeps the highlighted song second from the top, so the ones before and after it show. [row]: a row and the room under it. */

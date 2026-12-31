@@ -36,6 +36,7 @@ Everything since 1.3.0-beta.3.
 - Listening Party's web page for guests is new: songs appear as you type, one tap adds one, and a guest can paste the link of a Spotify playlist to pick songs from it. It also shows who added what is playing and what's next.
 - Listening Party on the TV: Now Playing opens on a Listening Party tab in the Queue tab's place, with a code to join, the next four songs and the picture and name of whoever added them. Clean View shows a small code too.
 - Music's Clean View: the lyrics start and end level with the album art.
+- Music's Now Playing on the TV: the song's name and artists run across the whole page over the seek bar, so long ones are no longer cut, and Info shows more releases' names in full.
 - Listening Party with Spotify linked: guests can tap Join, such as "Join John's Listening Party", and add songs in their own Spotify. Songs added or played on the TV go into the same playlist, and it stays in your Spotify afterwards.
 - nuTube and Music, on a TV, phone or tablet: your profile picture always opens the settings menu, with your account at the top, and takes the place of the gear. nuTube's notifications are in it too, with a dot on your picture when there's something new, and on a TV for the first time.
 - nuTube on phones: your picture no longer opens a second library page. Your history, playlists, Watch Later, liked videos and downloads are all in Library.

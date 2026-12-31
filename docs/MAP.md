@@ -2608,13 +2608,13 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicNoteTile.kt`: MusicNoteTile
 - `MusicNowPlayingControls.kt`: playingFrom(), SongDownload, rememberSongDownload(), ShuffleButton(), RepeatButton(), NowPlayingProgress()
 - `MusicNowPlayingInfo.kt`: NowInfoPanel()
-- `MusicNowPlayingPanels.kt`: QueuePanel(), songKeys(), QueueSongRow()
+- `MusicNowPlayingPanels.kt`: QueuePanel(), QUEUE_ROW_ROOM, songKeys(), QueueSongRow()
 - `MusicNowPlayingUpright.kt`: NowPlayingUpright(), MusicMiniPlayer()
 - `MusicPagePlaces.kt`: MusicPagePlaces, rememberMusicPagePlaces(), musicPageEdges(), stayInRow(), MusicHeaderScroll()
-- `MusicPartyPanel.kt`: PartyPanel(), partyLine(), PartyCode(), PartyCorner(), PartyByLine()
+- `MusicPartyPanel.kt`: PARTY_SONGS, PartyPanel(), partyLine(), PartyCode(), PartyCorner(), PartyByLine()
 - `MusicPartyPlaylist.kt`: MusicPartyPlaylist
 - `MusicPartyShared.kt`: MusicPartyShared
-- `MusicPhoneLayout.kt`: NowPlayingSizes, rememberNowPlayingSizes(), NowPlayingHalves()
+- `MusicPhoneLayout.kt`: NowPlayingSizes, UNDER_ARTWORK, rememberNowPlayingSizes(), NowPlayingHalves()
 - `MusicPhonePage.kt`: musicPhonePage()
 - `MusicProfilePrefs.kt`: MusicProfilePrefs
 - `MusicQueueRows.kt`: MusicQueueRows()

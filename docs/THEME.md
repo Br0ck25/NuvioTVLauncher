@@ -226,6 +226,8 @@ A highlighted button grows. Whatever scrolls cuts off what passes its edges, and
 - **Lined up:** what shares an edge or a middle is within 1 dp. Titles, tabs and the first card of each row start at the page's margin.
   Things side by side start and end on the same lines: a list or lyrics beside a picture begins and ends with it, and a button row under
   one column is level with what is under the other. Show fewer rows, at their usual size, rather than let one stick out.
+- **Room used:** no text is cut or squeezed into a corner while there is empty space beside or under it. Let a long title run as wide as
+  the page, put a name beside a low picture instead of under it, and look at the page once with long names and once with short ones.
 - **Remote:** the D-pad reaches and leaves everything, one thing is highlighted, and Back returns to where it came from.
 - **No hold-only, no remote-only:** what a press and hold offers has another way too, unless the owner said otherwise.
 - **Fits:** nothing is cut off at text size 1.3 or with long names; at 2.0 on a phone everything can still be reached. Nothing lies under the

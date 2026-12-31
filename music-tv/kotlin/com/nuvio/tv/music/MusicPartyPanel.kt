@@ -51,7 +51,7 @@ import com.nuvio.tv.ui.screens.party.partyColorOf
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /** Songs of the queue in view at once while a party is on, so that it isn't crowded (John). */
-private const val PARTY_SONGS = 4
+internal const val PARTY_SONGS = 4
 
 /** How wide the code beside the songs is at most, and at least. */
 private val CODE_ROOM_MOST = 300.dp
@@ -131,9 +131,9 @@ internal fun PartyCode(url: String?, size: Dp) {
 /** The code in the clean view, at the right of the song's name. */
 @Composable
 internal fun PartyCorner(url: String?) {
-    if (url != null) Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(stringResource(R.string.music_party_scan_join), color = MusicPalette.text, fontSize = MusicType.Body, fontWeight = FontWeight.SemiBold)
+    if (url != null) Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         PartyCode(url, 96.dp)
+        Text(stringResource(R.string.music_party_scan_join), Modifier.widthIn(max = 130.dp), color = MusicPalette.text, fontSize = MusicType.Small, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
     }
 }
 

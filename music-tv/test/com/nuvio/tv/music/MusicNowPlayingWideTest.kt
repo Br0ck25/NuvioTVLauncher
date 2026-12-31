@@ -174,7 +174,8 @@ class MusicNowPlayingWideTest {
         val bar = compose.onNodeWithContentDescription("Seek bar").getUnclippedBoundsInRoot()
         assertTrue("The seek bar runs under the lyrics too", bar.right > place("Info").right)
         val name = place("Let It Happen 1")
-        assertTrue("The song is under its cover, beside the lyrics", name.right <= place("Lyrics").left && name.bottom < bar.top)
+        assertTrue("The song is over the seek bar, as wide as the page", name.right > place("Lyrics").right && name.bottom < bar.top)
+        compose.assertSameEdge(Edge.START, NOW_PLAYING_COVER, "Let It Happen 1")
         fiveLines()
         light("Like")
         screen.picture(compose, "tv player like")
@@ -216,8 +217,8 @@ class MusicNowPlayingWideTest {
         fun at(line: Int) { playing.value = playing.value.copy(positionMs = line * 4000L + 2000); settle() }
         val source = place("Lyrics: LRCLIB")
         // The cover ends 14 dp over the song's name, and the lyrics with it, whichever lines show.
-        fun endsWithCover(line: String) = compose.onAllNodesWithText(line, substring = true).let { all -> (0 until all.fetchSemanticsNodes().size).maxOf { all[it].getUnclippedBoundsInRoot().bottom } }
-            .let { assertTrue("$line ends at $it", kotlin.math.abs((place("Let It Happen 1").top - 14.dp - it).value) < 2f) }
+        fun endsWithCover(line: String) = compose.onAllNodesWithText(line, substring = true).fetchSemanticsNodes().maxOf { it.positionInRoot.y + it.size.height }
+            .let { assertEquals("$line ends with the cover", cover().bottom, it, 4f) }
         endsWithCover("noise 7")
         at(7)
         screen.picture(compose, "tv source long line")
@@ -526,7 +527,7 @@ class MusicNowPlayingWideTest {
         }
         go(Key.DirectionRight, "ALBUM")
         screen.picture(compose, "tv info album")
-        go(Key.DirectionDown, "Release 5")
+        go(Key.DirectionDown, "Release 3")
         screen.picture(compose, "tv info release")
         go(Key.DirectionDown, "Seek bar")
         go(Key.DirectionDown, "Pause")
@@ -631,8 +632,8 @@ class MusicNowPlayingWideTest {
         go(Key.DirectionUp, "Seek bar")
         go(Key.DirectionUp, "Add Songs")
         screen.picture(compose, "tv queue")
-        go(Key.DirectionUp, "7:48") // The lowest song in view
-        go(Key.DirectionUp, "Let It Happen 7")
+        go(Key.DirectionUp, "7:47") // The lowest song in view
+        go(Key.DirectionUp, "7:46")
         compose.assertNothingCutOff { settle() }
         compose.onNodeWithText("Info").performSemanticsAction(SemanticsActions.OnClick)
         settle()

@@ -6,6 +6,8 @@
  */
 package com.nuvio.tv.music
 
+import androidx.tv.material3.LocalTextStyle
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.runtime.mutableFloatStateOf
@@ -17,6 +19,7 @@ import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.unit.TextUnit
 import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.ui.components.AutoResizeText
 import com.nuvio.tv.ui.components.MenuButton
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateColorAsState
@@ -84,6 +87,7 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionOnScreen
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
@@ -167,6 +171,7 @@ internal fun MusicNowPlayingScreen(
     val cleanLyrics = remember { FocusRequester() }
     val cleanFocus = remember { FocusRequester() }
     val cleanButton = remember { FocusRequester() }
+    val artistFocus = remember { FocusRequester() }
     val addFocus = remember { FocusRequester() } // The queue's Add Songs
     val canOpenArtist = station == null && song?.artist?.isNotBlank() == true
     // Account/home rows don't always carry the album; the watch queue entry does.
@@ -319,32 +324,30 @@ internal fun MusicNowPlayingScreen(
             }
         }
     }
+    // A station's cards and the party's first code keep the name under the picture; it is short there.
+    // Drawn very large there is no height for the lyrics' five lines over it either.
+    val pageHeight = with(LocalConfiguration.current) { screenHeightDp * densityDpi / 160f } / LocalDensity.current.density
+    val nameAlong = !sizes.scrolls && station == null && !waiting && pageHeight >= NAME_ALONG_LEAST
     val name: @Composable (Modifier) -> Unit = { room ->
         // The seek bar starts a little further in than the name, so by itself the remote would skip it.
         Column(room.remoteStep(Key.DirectionDown) { seekFocus.tryRequestFocus() || playFocus.tryRequestFocus() }) {
-            Text(
-                text = song?.title ?: stringResource(if (waiting) R.string.music_party_scan_join else R.string.music_p2_nothing_playing),
-                color = MusicPalette.text,
-                fontFamily = MusicDisplay,
-                fontSize = MusicType.Big,
-                lineHeight = MusicType.HeadingLine,
-                fontWeight = FontWeight.Bold,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.spokenHeading()
-            )
+            val title = song?.title ?: stringResource(if (waiting) R.string.music_party_scan_join else R.string.music_p2_nothing_playing)
+            val big = LocalTextStyle.current.copy(fontFamily = MusicDisplay, fontSize = MusicType.Big, lineHeight = MusicType.HeadingLine, fontWeight = FontWeight.Bold)
+            // As wide as the page it takes one line, a very long one in smaller letters.
+            if (nameAlong) AutoResizeText(title, MusicPalette.text, Modifier.fillMaxWidth().spokenHeading(), big, minFontSize = MusicType.Big * 0.7f, overflow = TextOverflow.Ellipsis)
+            else Text(title, color = MusicPalette.text, style = big, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.spokenHeading())
             Spacer(Modifier.height(4.dp))
             val opens = canOpenArtist && !clean
             // A station's cards say what is on.
             if (waiting) Text(partyLine(party), color = MusicPalette.textSecondary, fontSize = MusicType.Body)
-            else if (station == null) NowPlayingLink(
+            else if (station == null) Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) { NowPlayingLink(
                 song?.artist.orEmpty(), stringResource(R.string.music_p2_open_artist),
                 // A link has room round it for its highlight; its name still starts right under the title's.
-                Modifier.offset(x = if (opens) -LINK_ROOM else 0.dp),
+                Modifier.weight(1f, fill = false).offset(x = if (opens) -LINK_ROOM else 0.dp).focusRequester(artistFocus)
+                    .remoteStep(Key.DirectionRight) { !sizes.scrolls && (addFocus.tryRequestFocus() || sourceFocus.tryRequestFocus() || panelFocus.tryRequestFocus()) },
                 onClick = if (opens) ({ song?.let(onOpenArtist) }) else null, room = if (touch) 8.dp else 2.dp
             )
-            if (partyOn) song?.let { MusicPartyManager.addedBy(it.videoId) }?.let {
-                Box(Modifier.padding(top = 4.dp)) { PartyByLine(null, it, MusicPalette.textSecondary, MusicType.Small) }
+                if (partyOn) PartyByLine(null, song?.let { MusicPartyManager.addedBy(it.videoId) }, MusicPalette.textSecondary, MusicType.Title)
             }
             state.error?.let { error ->
                 Text(
@@ -453,6 +456,7 @@ internal fun MusicNowPlayingScreen(
                 sizes = sizes,
                 artwork = artwork,
                 name = name,
+                nameAlong = nameAlong,
                 details = details@{ width ->
                     if (waiting) return@details
                     // Up from the seek bar (the buttons, with a radio station) goes to the lyrics' source, or to what the tab shows.
@@ -490,7 +494,10 @@ internal fun MusicNowPlayingScreen(
                         station, stationFocus, playFocus, songButtons, { MusicStationButtons(station) },
                         // In the middle of the cover's height; on a sideways phone they come right under Pause and its name.
                         (if (sizes.scrolls) shape.padding(top = 12.dp) else shape.wrapContentHeight(Alignment.Top).heightIn(min = with(LocalDensity.current) { artHeight.toDp() })).focusProperties { onExit = { if (requestedFocusDirection == FocusDirection.Down) playFocus.tryRequestFocus() } }.focusGroup()
-                    ) else Column(shape) {
+                    ) else Column(shape.focusProperties {
+                        // The artist is lower at the left, where the remote wouldn't find it by itself.
+                        onExit = { if (requestedFocusDirection == FocusDirection.Left && !sizes.scrolls && artistFocus.tryRequestFocus()) cancelFocusChange() }
+                    }.focusGroup()) {
                         Row(
                             Modifier.fillMaxWidth().then(if (nowTab == NowPlayingTab.LYRICS) Modifier.remoteStep(Key.DirectionDown) { lyricsFocus.tryRequestFocus() || sourceFocus.tryRequestFocus() || seekFocus.tryRequestFocus() || playFocus.tryRequestFocus() } else Modifier),
                             horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically
@@ -510,6 +517,8 @@ internal fun MusicNowPlayingScreen(
                         Box(Modifier.fillMaxWidth().weight(1f).padding(top = 14.dp).onGloballyPositioned { panelAt = it.boundsInRoot() }.focusRequester(panelFocus).focusProperties {
                             onExit = { if (requestedFocusDirection == FocusDirection.Down) seekFocus.tryRequestFocus() || playFocus.tryRequestFocus() }
                         }.focusGroup()) {
+                            // The queue's songs end with the cover.
+                            val songsHeight = if (sizes.scrolls || artEnds <= panelAt.top) null else with(LocalDensity.current) { (artEnds - panelAt.top).toDp() }
                             when (nowTab) {
                                 NowPlayingTab.LYRICS -> LyricsPanel(
                                     state = lyricsState,
@@ -545,10 +554,9 @@ internal fun MusicNowPlayingScreen(
                                 NowPlayingTab.QUEUE, NowPlayingTab.PARTY -> if (adding) MusicAddSongs(song, state.upNext) { adding = false; toAdd = true }
                                     else if (partyOn) PartyPanel(
                                         state, party, below = seekFocus, addFocus = addFocus,
-                                        // The songs end with the cover.
-                                        songsHeight = if (sizes.scrolls || artEnds <= panelAt.top) null else with(LocalDensity.current) { (artEnds - panelAt.top).toDp() }
+                                        songsHeight = songsHeight
                                     ) { pickedTab = NowPlayingTab.PARTY; adding = true }
-                                    else QueuePanel(state, below = seekFocus, addFocus = addFocus, onAdd = { pickedTab = NowPlayingTab.QUEUE; adding = true })
+                                    else QueuePanel(state, below = seekFocus, addFocus = addFocus, songsHeight = songsHeight, most = songsHeight?.let { maxOf(PARTY_SONGS, (it / QUEUE_ROW_ROOM).toInt()) }, onAdd = { pickedTab = NowPlayingTab.QUEUE; adding = true })
                                 NowPlayingTab.INFO -> NowInfoPanel(
                                     song, albumId, albumName, onOpenArtist = if (canOpenArtist) ({ song?.let(onOpenArtist) }) else null, onOpenAlbum = onOpenAlbum
                                 )
@@ -616,6 +624,9 @@ internal val LINK_ROOM = 6.dp
 
 /** What the tests of what is lined up with the cover find it by. */
 internal const val NOW_PLAYING_COVER = "now playing cover"
+
+/** A page less high than this (dp) has the song's name under the cover, not along the page. */
+private const val NAME_ALONG_LEAST = 540f
 
 /** Lower than this, five lines of lyrics are too small to read from a sofa. */
 private val LYRICS_LEAST = 160.dp
