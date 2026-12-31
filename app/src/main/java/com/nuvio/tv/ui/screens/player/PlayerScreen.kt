@@ -6,6 +6,7 @@
 package com.nuvio.tv.ui.screens.player
 
 import androidx.compose.foundation.layout.offset
+import com.nuvio.tv.mobile.leaveEdgePulls
 import com.nuvio.tv.mobile.mobilePlayerTap
 
 import com.nuvio.tv.ui.util.towardEnd
@@ -660,6 +661,7 @@ fun PlayerScreen(
             .then(if (transparentLetterbox) Modifier else Modifier.nuTubeBackdrop())
             .focusRequester(containerFocusRequester)
             .focusable(enabled = uiState.error == null)
+            .leaveEdgePulls(enabled = !uprightNow && !playerPanelOpen) // Fork: pulling down the status bar isn't the player's
             .then(if (nuTubeTouch != null) Modifier.nuTubeTouch(nuTubeTouch, enabled = !playerPanelOpen, sideways = !uprightNow) { viewModel.onEvent(PlayerEvent.OnToggleControls) } else Modifier)
             .then(if (nuTubeTouch != null) Modifier else Modifier.mobilePlayerTap(onTap = { viewModel.onEvent(PlayerEvent.OnToggleControls) }, onSkip = { fwd -> viewModel.onEvent(PlayerEvent.OnSeekBy(if (fwd) 10_000L else -10_000L)) })) // Tap shows or hides the controls, double-tap skips 10s on a phone
             .nuTubeFullScreenDrag( // Fork: drag up for full screen, down to leave it or for the small window

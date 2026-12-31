@@ -6,6 +6,7 @@ import android.os.Looper
 import android.view.KeyEvent
 import androidx.annotation.StringRes
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.nuvio.tv.R
@@ -43,12 +44,17 @@ object PipWindow {
     private const val PREFS = "launcher_pip"
     private const val KEY_SPOT = "spot"
     private const val KEY_SIZE = "size"
+    private const val KEY_PINCHED = "pinched"
     /** Back held this long goes to the window. */
     private const val HOLD_MS = 500L
 
     var spot by mutableStateOf(PipSpot.BOTTOM_RIGHT)
         private set
     var size by mutableStateOf(PipSize.MEDIUM)
+        private set
+
+    /** A phone's window, pinched bigger or smaller: how many times its usual width. 0: never pinched. */
+    var pinched by mutableFloatStateOf(0f)
         private set
 
     /** The window is on screen. */
@@ -81,11 +87,18 @@ object PipWindow {
         val p = prefs(context)
         spot = PipSpot.entries.firstOrNull { it.name == p.getString(KEY_SPOT, null) } ?: PipSpot.BOTTOM_RIGHT
         size = PipSize.entries.firstOrNull { it.name == p.getString(KEY_SIZE, null) } ?: PipSize.MEDIUM
+        pinched = p.getFloat(KEY_PINCHED, 0f)
     }
 
     fun saveSize(context: Context, value: PipSize) {
         size = value
         prefs(context).edit().putString(KEY_SIZE, value.name).apply()
+    }
+
+    fun pinch(times: Float) { pinched = times }
+
+    fun savePinch(context: Context) {
+        prefs(context).edit().putFloat(KEY_PINCHED, pinched).apply()
     }
 
     fun saveSpot(context: Context) {

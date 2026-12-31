@@ -32,7 +32,7 @@ import com.nuvio.tv.mobile.LocalMobileBarRoom
 import com.nuvio.tv.mobile.PhonePip
 import com.nuvio.tv.mobile.TABLET_DP
 import com.nuvio.tv.mobile.VideoToTv
-import com.nuvio.tv.mobile.mobilePipFraction
+import com.nuvio.tv.mobile.pipShare
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -76,7 +76,7 @@ fun Modifier.nuTubeFullScreenDrag(enabled: Boolean, upright: Boolean, canShrink:
     val edge = with(density) { NuvioTheme.spacing.xl.toPx() }
     // The window's width is a share of the page inside its margins: the video ends exactly as wide.
     val wide = LocalWindowInfo.current.containerSize.width.toFloat().coerceAtLeast(1f)
-    val fraction = mobilePipFraction(PipWindow.size.fraction) * (wide - 2 * edge) / wide
+    val fraction = pipShare() * (wide - 2 * edge) / wide
     val bar = with(density) { (LocalMobileBarRoom.current?.height ?: 0.dp).toPx() }
     // The page under the status bar, down to where the window's room ends.
     val page = LocalWindowInfo.current.containerSize.height - WindowInsets.statusBars.getTop(density) -
@@ -109,9 +109,7 @@ fun Modifier.nuTubeFullScreenDrag(enabled: Boolean, upright: Boolean, canShrink:
         // Before the layer, so the finger is read on the screen and not on the moving video.
         .pointerInput(Unit) {
             val needed = NEEDED.toPx()
-            val screenEdge = SCREEN_EDGE.toPx()
             var total = 0f
-            var fromEdge = false
             var mayShrink = false
             var settling: Job? = null
             val speed = VelocityTracker()
@@ -124,12 +122,10 @@ fun Modifier.nuTubeFullScreenDrag(enabled: Boolean, upright: Boolean, canShrink:
             }
             fun rest() { total = 0f; if (VideoToTv.lift > 0f) scope.launch { animate(VideoToTv.lift, 0f) { value, _ -> VideoToTv.lift = value } }; scope.launch { shift.animateTo(0f) }; if (NuTubeShrink.amount > 0f) settle(0f) }
             detectVerticalDragGestures(
-                // Sideways, a drag from the top or bottom edge is Android's own (it brings back the status bar).
-                onDragStart = { at ->
+                onDragStart = {
                     total = 0f
                     speed.resetTracking()
                     settling?.cancel()
-                    fromEdge = !uprightNow.value && (at.y < screenEdge || at.y > size.height - screenEdge)
                     mayShrink = uprightNow.value && shrinks() && PhonePip.button(context)
                     if (mayShrink) readying()
                     dragged()
@@ -143,21 +139,19 @@ fun Modifier.nuTubeFullScreenDrag(enabled: Boolean, upright: Boolean, canShrink:
                             settle(1f) { small() }
                         }
                         else -> {
-                            if (!fromEdge && progress() >= 1f) NuTubeUpright.toggleFullScreen(uprightNow.value)
+                            if (progress() >= 1f) NuTubeUpright.toggleFullScreen(uprightNow.value)
                             rest()
                         }
                     }
                 },
                 onDragCancel = { rest() },
                 onVerticalDrag = { change, delta ->
-                    if (!fromEdge) {
-                        change.consume()
-                        speed.addPointerInputChange(change)
-                        total += delta
-                        if (mayShrink) NuTubeShrink.amount = (total / room(size.height.toFloat())).coerceIn(0f, 1f)
-                        if (lifts && !uprightNow.value) VideoToTv.lift = (-total / size.height).coerceIn(0f, 1f)
-                        scope.launch { shift.snapTo(progress()) }
-                    }
+                    change.consume()
+                    speed.addPointerInputChange(change)
+                    total += delta
+                    if (mayShrink) NuTubeShrink.amount = (total / room(size.height.toFloat())).coerceIn(0f, 1f)
+                    if (lifts && !uprightNow.value) VideoToTv.lift = (-total / size.height).coerceIn(0f, 1f)
+                    scope.launch { shift.snapTo(progress()) }
                 }
             )
         }
@@ -180,7 +174,6 @@ fun Modifier.nuTubeFullScreenDrag(enabled: Boolean, upright: Boolean, canShrink:
 
 private const val SCALE_BY = 0.08f
 private val NEEDED = 72.dp
-private val SCREEN_EDGE = 32.dp
 /** Pulled this far, the video goes on to the window by itself; a quick flick does it from anywhere. */
 private const val ENOUGH = 0.3f
 /** Pulled up this much of its height, a full-screen video goes to the TV. */

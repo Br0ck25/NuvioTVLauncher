@@ -40,7 +40,7 @@ class PipDragTest {
         compose.setContent { NuvioTheme { Box(Modifier.fillMaxSize()) { PipFrame(playing = true) { Box(Modifier.fillMaxSize().testTag("picture")) } } } }
     }
 
-    @After fun hide() { PipWindow.onControl = {}; PipWindow.onShowing(false); toCorner() }
+    @After fun hide() { PipWindow.onControl = {}; PipWindow.onShowing(false); PipWindow.pinch(0f); toCorner() }
 
     private fun toCorner() = repeat(3) { PipWindow.move(1, 0); PipWindow.move(0, 1) }
 
@@ -64,6 +64,44 @@ class PipDragTest {
     @Test fun `pulled off the bottom it closes`() {
         pull(0.8f)
         assertEquals(1, closed)
+    }
+
+    /** Two fingers in the middle of the window, [from] and then [to] of its width apart. */
+    private fun pinch(from: Float, to: Float) {
+        val window = window()
+        compose.onRoot().performTouchInput {
+            val middle = Offset((window.left + window.right).toPx() / 2, (window.top + window.bottom).toPx() / 2)
+            val wide = (window.right - window.left).toPx()
+            fun apart(by: Float) = Offset(wide * by / 2, 0f)
+            down(0, middle - apart(from))
+            down(1, middle + apart(from))
+            repeat(10) {
+                val by = from + (to - from) * (it + 1) / 10
+                updatePointerTo(0, middle - apart(by))
+                updatePointerTo(1, middle + apart(by))
+                move(16)
+            }
+            up(0)
+            up(1)
+        }
+        compose.waitForIdle()
+    }
+
+    @Test fun `two fingers make it bigger and smaller, within its limits, and it stays where it is`() {
+        fun width() = window().let { (it.right - it.left).value }
+        val before = window()
+        val usual = width()
+        pinch(0.4f, 0.5f)
+        assertEquals(usual * 1.25f, width(), 3f)
+        assertEquals(before.right.value, window().right.value, 1f)
+        assertEquals(before.bottom.value, window().bottom.value, 1f)
+        pinch(0.3f, 0.9f)
+        assertEquals("The whole width at most", usual / 0.6f, width(), 3f)
+        pinch(0.9f, 0.1f)
+        assertEquals("Room for its buttons", usual * 0.5f / 0.6f, width(), 3f)
+        assertEquals(0, closed)
+        assertEquals(false, PipWindow.focused)
+        assertEquals(PipSpot.BOTTOM_RIGHT, PipWindow.spot)
     }
 
     @Test fun `a small pull springs back`() {

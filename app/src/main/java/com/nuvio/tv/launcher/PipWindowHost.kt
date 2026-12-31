@@ -88,6 +88,7 @@ import com.nuvio.tv.mobile.MobilePipControls
 import com.nuvio.tv.mobile.MobilePipProgress
 import com.nuvio.tv.mobile.keyHintsShown
 import com.nuvio.tv.mobile.mobilePipDrag
+import com.nuvio.tv.mobile.mobilePipPinch
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.music.InAppMusic
@@ -213,7 +214,7 @@ internal fun BoxScope.PipFrame(playing: Boolean, startRoom: Dp = 0.dp, outside: 
     val growth = animateFloatAsState(if (grown) 1f else 0f, tween(GROW_MS))
     val inUpright by remember { derivedStateOf { growth.value > 0f } }
     val shape = if (outside) RectangleShape else if (inUpright) RoundedCornerShape(NuvioTheme.radii.lg * (1f - growth.value)) else RoundedCornerShape(NuvioTheme.radii.lg)
-    val share = com.nuvio.tv.mobile.mobilePipFraction(PipWindow.size.fraction)
+    val share = com.nuvio.tv.mobile.pipShare()
     val margin = if (com.nuvio.tv.mobile.rememberSidewaysPhone()) NuvioTheme.spacing.md else NuvioTheme.spacing.xl
     val barRoom = com.nuvio.tv.mobile.LocalMobileBarRoom.current?.height ?: 0.dp
     val statusBar = WindowInsets.statusBars
@@ -248,6 +249,7 @@ internal fun BoxScope.PipFrame(playing: Boolean, startRoom: Dp = 0.dp, outside: 
                         )
                     }
                 }
+                .mobilePipPinch(enabled = !grown && !outside)
                 .mobilePipDrag(PipWindow.spot.column, PipWindow.spot.row, below = { below[0] }, enabled = !grown && !outside, close = { PipWindow.press(PipControl.CLOSE) }, move = PipWindow::move)
                 .clip(shape)
                 .background(NuvioTheme.colors.Background)
@@ -390,14 +392,15 @@ private fun BoxScope.PipArrow(icon: ImageVector, dx: Int, dy: Int, edge: Alignme
     }
 }
 
-/** Settings → nuTube: how big the window is. Each press steps to the next size. */
+/** Settings → nuTube, on a TV: how big the window is. Each press steps to the next size. A phone's is pinched instead. */
 @Composable
 internal fun PipSizeSettingRow() {
+    if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) return
     val context = LocalContext.current
     LaunchedEffect(Unit) { PipWindow.load(context) }
     SettingsActionRow(
         title = stringResource(R.string.pip_size_title),
-        subtitle = stringResource(com.nuvio.tv.mobile.touchHint(R.string.pip_size_sub, R.string.pip_size_sub_touch)),
+        subtitle = stringResource(R.string.pip_size_sub),
         value = stringResource(PipWindow.size.label),
         onClick = { PipWindow.saveSize(context, PipSize.entries[(PipWindow.size.ordinal + 1) % PipSize.entries.size]) }
     )

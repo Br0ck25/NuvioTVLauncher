@@ -24,7 +24,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
 import com.nuvio.tv.launcher.PipWindow
 import com.nuvio.tv.mobile.LocalMobileBarRoom
-import com.nuvio.tv.mobile.mobilePipFraction
+import com.nuvio.tv.mobile.pipShare
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -62,7 +62,7 @@ internal fun rememberGuidePhoneDrag(): GuidePhoneDrag {
     val screen = LocalWindowInfo.current.containerSize
     val edge = with(density) { NuvioTheme.spacing.xl.toPx() }
     val bar = with(density) { (LocalMobileBarRoom.current?.height ?: 0.dp).toPx() }
-    val width = mobilePipFraction(PipWindow.size.fraction) * (screen.width - 2 * edge)
+    val width = pipShare() * (screen.width - 2 * edge)
     val right = screen.width - edge
     val bottom = screen.height - maxOf(bar, WindowInsets.navigationBars.getBottom(density).toFloat()) - edge
     drag.window = Rect(right - width, bottom - width * 9f / 16f, right, bottom)

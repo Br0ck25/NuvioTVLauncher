@@ -353,7 +353,7 @@ Press the **Picture-in-Picture** button in the nuTube player, or on the Live TV 
 | **◀ / ▶ / ▲ / ▼** after **Move Window** | Slides it along the screen's edge (eight places) · **OK** when done, **Back** for its buttons |
 | **Back** | Back to the page, where you left it |
 
-Its size is in **Settings → nuTube → Picture-in-Picture Size**, for both. While the window is up, **Hold Back** goes to it instead of opening the side menu.
+On a TV its size is in **Settings → nuTube → Picture-in-Picture Size**, for both. On a phone or tablet, **pinch** it with two fingers to make it bigger or smaller. While the window is up, **Hold Back** goes to it instead of opening the side menu.
 
 ### Multiview
 | Button | Action |

@@ -43,6 +43,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.viewinterop.AndroidView
 import com.nuvio.tv.mobile.MobileTouchDialog as Dialog
+import com.nuvio.tv.mobile.leaveEdgePulls
 import com.nuvio.tv.mobile.mobileSwipeAcross
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.LifecycleStartEffect
@@ -163,6 +164,7 @@ internal fun CameraFullScreen(player: CameraPlayer) {
         Box(
             Modifier
                 .fillMaxSize()
+                .leaveEdgePulls()
                 .onPreviewKeyEvent { event ->
                     val key = event.nativeKeyEvent
                     val down = key.action == KeyEvent.ACTION_DOWN

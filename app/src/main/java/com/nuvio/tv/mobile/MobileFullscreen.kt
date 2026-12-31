@@ -1,21 +1,16 @@
 package com.nuvio.tv.mobile
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.awaitEachGesture
-import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
@@ -130,29 +125,18 @@ fun MobileFullscreenFollowRotation(active: Boolean, fullScreen: Boolean, sideway
     }
 }
 
-/**
- * A swipe up (or down) with a finger on a phone: [onUp] / [onDown], e.g. next and previous channel. One that starts at
- * the top or bottom edge is Android's own (the status bar, going Home): with the bars hidden the app is sent it too.
- */
+/** A swipe up (or down) with a finger on a phone: [onUp] / [onDown], e.g. next and previous channel. Goes after [leaveEdgePulls]. */
 @Composable
 fun Modifier.mobileSwipeVertical(onUp: () -> Unit, onDown: () -> Unit): Modifier {
     if (!rememberIsPhoneDevice()) return this
     val up = rememberUpdatedState(onUp)
     val down = rememberUpdatedState(onDown)
-    // Where the finger came down: a fast pull is well away from the edge before it counts as a drag.
-    val fromEdge = remember { booleanArrayOf(false) }
     return pointerInput(Unit) {
-        val edge = SWIPE_EDGE.toPx()
-        awaitEachGesture {
-            val y = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial).position.y
-            fromEdge[0] = y < edge || y > size.height - edge
-        }
-    }.pointerInput(Unit) {
         var total = 0f
         detectVerticalDragGestures(
             onDragStart = { total = 0f },
             onDragEnd = {
-                if (!fromEdge[0]) { if (total <= -140f) up.value() else if (total >= 140f) down.value() }
+                if (total <= -140f) up.value() else if (total >= 140f) down.value()
                 total = 0f
             },
             onDragCancel = { total = 0f },
@@ -160,9 +144,6 @@ fun Modifier.mobileSwipeVertical(onUp: () -> Unit, onDown: () -> Unit): Modifier
         )
     }
 }
-
-/** The strip along the top and bottom of the screen where a swipe belongs to Android. */
-private val SWIPE_EDGE = 40.dp
 
 /** The turn itself, once the screen is upright: Android is still settling the windows for this long. */
 private const val TURN_SETTLE_MS = 350L

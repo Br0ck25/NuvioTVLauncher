@@ -12,6 +12,7 @@ import androidx.compose.ui.res.stringResource
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.activity.compose.BackHandler
 import com.nuvio.tv.mobile.goneWhile
+import com.nuvio.tv.mobile.leaveEdgePulls
 import com.nuvio.tv.mobile.mobileSwipeVertical
 import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.animation.AnimatedVisibility
@@ -929,6 +930,7 @@ fun LiveTvPlayerScreen(
         modifier = Modifier
             .fillMaxSize().goneWhile(inPip && embedded).background(if (embedded) Color.Transparent else LiveLook.Shade)
             .focusRequester(rootFocus)
+            .leaveEdgePulls()
             .mobileTap(onClick = { if (bannerVisible || panelFull) { closeFull(); bannerVisible = false } else if (current != null) { panelFull = true; controlFocus = PanelControl.PLAY; showBanner() } else showBanner() }) // Tap the picture to bring the bar up or put it away
             .mobileSwipeVertical(onUp = { if (!playingRecording) zap(1) }, onDown = { if (!playingRecording) zap(-1) }) // Swipe up or down changes channel on a phone
             .onPreviewKeyEvent { e ->

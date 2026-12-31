@@ -42,6 +42,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.mobile.MobileTouchDialog as Dialog
+import com.nuvio.tv.mobile.leaveEdgePulls
 import com.nuvio.tv.mobile.mobilePlayerTap
 import androidx.compose.ui.window.DialogProperties
 import androidx.tv.material3.MaterialTheme
@@ -103,6 +104,7 @@ fun SharedTrailerOverlay(
             modifier = Modifier
                 .fillMaxSize()
                 .background(Color.Black)
+                .leaveEdgePulls()
                 .mobilePlayerTap( // Phone: tap pauses, double tap on a side skips
                     onTap = { if (canControlPlayback) { isPaused = !isPaused; seekOverlayVisible = true } },
                     onSkip = { forward -> if (canControlPlayback) { seekDeltaMs = if (forward) 10_000L else -10_000L; seekToken += 1; seekOverlayVisible = true } }

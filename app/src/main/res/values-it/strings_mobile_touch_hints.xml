@@ -27,5 +27,4 @@
     <string name="mobile_switch_profile">"Cambia profilo"</string>
     <string name="mobile_move_hint_touch">Tocca il punto in cui deve andare.</string>
     <string name="mobile_order_hint_touch">Tocca un elemento per prenderlo, poi il punto in cui deve andare.</string>
-    <string name="pip_size_sub_touch">Quanto è grande la finestrella, per nuTube e TV in diretta. Toccala per i suoi pulsanti: pausa, schermo intero, sposta e chiudi.</string>
 </resources>

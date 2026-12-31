@@ -3,7 +3,9 @@ package com.nuvio.tv.mobile
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performTouchInput
@@ -25,7 +27,7 @@ class PhoneSwipeEdgeTest {
     private val swipes = mutableListOf<String>()
 
     private fun page() = compose.setContent {
-        Box(Modifier.fillMaxSize().testTag("page").mobileSwipeVertical(onUp = { swipes += "up" }, onDown = { swipes += "down" }))
+        Box(Modifier.fillMaxSize().testTag("page").leaveEdgePulls().mobileTap(onClick = { swipes += "tap" }).mobileSwipeVertical(onUp = { swipes += "up" }, onDown = { swipes += "down" }))
     }
 
     @Test fun `pulling down the status bar changes nothing, slow or fast`() {
@@ -34,6 +36,12 @@ class PhoneSwipeEdgeTest {
             compose.onNodeWithTag("page").performTouchInput { swipeDown(startY = 4f, endY = height * 0.8f, durationMillis = ms) }
         }
         compose.runOnIdle { assertEquals(emptyList<String>(), swipes) }
+    }
+
+    @Test fun `a tap at the edge is still a tap`() {
+        page()
+        compose.onNodeWithTag("page").performTouchInput { click(Offset(centerX, 10f)) }
+        compose.runOnIdle { assertEquals(listOf("tap"), swipes) }
     }
 
     @Test fun `going Home changes nothing`() {
