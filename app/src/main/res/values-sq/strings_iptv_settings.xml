@@ -450,6 +450,8 @@
     <string name="iptv_settings_this_device">"Kjo pajisje"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"një disk që nuk është i lidhur"</string>
     <string name="iptv_settings_save_recordings_to">"Ruaj regjistrimet në"</string>
+    <string name="iptv_settings_own_recording_folder">"Dosje regjistrimi vetëm për këtë profil"</string>
+    <string name="iptv_settings_own_recording_folder_note">"Aktivizoje për të zgjedhur një dosje ose ndarje rrjeti ku regjistron vetëm ky profil. Regjistrimet ekzistuese mbeten aty ku janë."</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"Disku i zgjedhur nuk është i lidhur: regjistrimet shkojnë në këtë pajisje derisa të kthehet"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"Ku shkojnë regjistrimet e reja. Për të zhvendosur ato të regjistruara tashmë, mbaj OK te njëra te Regjistrimet dhe zgjidh Zhvendose në."</string>
     <string name="iptv_settings_start_recording_early">"Fillo regjistrimin herët"</string>

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_storage_network_folder">"Cartella di rete (%1$s)"</string>
+    <string name="iptv_storage_network_folder_own">"Cartella di rete di questo profilo"</string>
     <string name="iptv_settings_network_folder">"Cartella di rete"</string>
     <string name="iptv_settings_network_folder_row_subtitle">"Ogni registrazione viene salvata prima qui; ogni parte finita viene copiata nella cartella di rete, controllata e poi rimossa da questo dispositivo."</string>
     <string name="iptv_settings_network_space">"Spazio da usare su questo dispositivo"</string>

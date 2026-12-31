@@ -425,6 +425,8 @@
     <string name="iptv_settings_this_device">"Cet appareil"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"un disque non branché"</string>
     <string name="iptv_settings_save_recordings_to">"Enregistrer sur"</string>
+    <string name="iptv_settings_own_recording_folder">"Dossier d’enregistrement propre à ce profil"</string>
+    <string name="iptv_settings_own_recording_folder_note">"Activez cette option pour choisir un dossier ou un partage réseau réservé aux enregistrements de ce profil. Les enregistrements existants restent où ils sont."</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"Le disque choisi n’est pas branché : les enregistrements vont sur cet appareil jusqu’à son retour"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"Où vont les nouveaux enregistrements. Pour déplacer ceux déjà enregistrés, maintenez OK sur l’un d’eux dans Enregistrements et choisissez Déplacer vers."</string>
     <string name="iptv_settings_start_recording_early">"Commencer l’enregistrement plus tôt"</string>

@@ -450,6 +450,8 @@
     <string name="iptv_settings_this_device">"Denne enhed"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"et drev, der ikke er tilsluttet"</string>
     <string name="iptv_settings_save_recordings_to">"Gem optagelser til"</string>
+    <string name="iptv_settings_own_recording_folder">"Egen optagelsesmappe til denne profil"</string>
+    <string name="iptv_settings_own_recording_folder_note">"Slå til for at vælge en mappe eller et netværksdrev, som kun denne profil optager til. Optagelser, der allerede er lavet, bliver, hvor de er."</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"Det valgte drev er ikke tilsluttet: optagelser gemmes på denne enhed, indtil det er tilbage"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"Hvor nye optagelser gemmes. For at flytte allerede optagede, hold OK på en i Optagelser og vælg Flyt til."</string>
     <string name="iptv_settings_start_recording_early">"Start optagelse tidligt"</string>

@@ -124,11 +124,11 @@ class RecordingResumeTest {
         runBlocking { scheduler(mocked).resumeInterrupted() }
 
         verify(exactly = 1) {
-            mocked.start(any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any())
+            mocked.start(any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any())
         }
         verify {
             mocked.start(any(), channel.url, "Evening News", null, null, now - 60_000L, now + 600_000L, now + 900_000L,
-                any(), any(), any(), any(), any(), any(), any(), any(), any())
+                any(), any(), any(), any(), any(), any(), any(), any(), any(), any())
         }
     }
 

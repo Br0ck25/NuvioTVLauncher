@@ -450,6 +450,8 @@
     <string name="iptv_settings_this_device">"Denne enheten"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"en stasjon som ikke er koblet til"</string>
     <string name="iptv_settings_save_recordings_to">"Lagre opptak til"</string>
+    <string name="iptv_settings_own_recording_folder">"Egen opptaksmappe for denne profilen"</string>
+    <string name="iptv_settings_own_recording_folder_note">"Slå på for å velge en mappe eller nettverksressurs som bare denne profilen tar opp til. Opptak som allerede finnes, blir der de er."</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"Den valgte stasjonen er ikke koblet til: opptak går til denne enheten til den er tilbake"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"Hvor nye opptak lagres. For å flytte opptak som allerede er tatt opp, hold OK på ett i Opptak og velg Flytt til."</string>
     <string name="iptv_settings_start_recording_early">"Start opptak tidlig"</string>

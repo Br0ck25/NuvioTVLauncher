@@ -8,8 +8,10 @@ import org.json.JSONObject
 internal object DeviceSettingsBackup {
     const val KEY = "device_settings_v1"
     const val NETWORK_FOLDER = "network_folder_own"
+    /** The same for the folders profiles have of their own: profile id to folder. */
+    const val PROFILE_NETWORK_FOLDERS = "network_folder_profiles_own"
     private val booleanKeys = setOf("audio_passthrough", "adaptive_live_buffer", "match_frame_rate")
-    private val stringKeys = setOf("buffer_size", "frame_rate_mode", "aspect_mode", "recording_optimization")
+    private val stringKeys = setOf("buffer_size", "frame_rate_mode", "aspect_mode", "recording_optimization", "recording_storage_profiles")
     private val profileSuffix = Regex("""_p\d+$""")
 
     private const val LIVE_PREFIX = "tv_setting_v1_live_"
@@ -102,6 +104,17 @@ internal object DeviceSettingsBackup {
         val entry = snapshot?.optJSONObject("liveTv")?.optJSONObject(NETWORK_FOLDER) ?: return null
         if (entry.optString("t") != "str") return null
         return (entry.opt("v") as? String)?.let(NetworkFolderStore::fromJson)
+    }
+
+    /** Every network folder in the backup: the shared one, and each profile's own (by profile id). */
+    fun networkFolders(snapshot: JSONObject?): Map<Int, NetworkFolderConfig> = buildMap {
+        networkFolder(snapshot)?.let { put(NetworkFolderStore.SHARED, it) }
+        val entry = snapshot?.optJSONObject("liveTv")?.optJSONObject(PROFILE_NETWORK_FOLDERS) ?: return@buildMap
+        val own = runCatching { JSONObject(entry.optString("v")) }.getOrNull() ?: return@buildMap
+        own.keys().forEach { id ->
+            val owner = id.toIntOrNull()?.takeIf { it != NetworkFolderStore.SHARED } ?: return@forEach
+            NetworkFolderStore.fromJson(own.optString(id))?.let { put(owner, it) }
+        }
     }
 
     /** An automatic Drive save preserves the last explicit device backup without applying it. */

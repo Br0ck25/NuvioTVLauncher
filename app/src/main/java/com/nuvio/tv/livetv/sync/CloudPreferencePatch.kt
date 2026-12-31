@@ -18,6 +18,8 @@ internal object CloudPreferencePatch {
                 it.optString("host").isNotBlank() && it.optString("share").isNotBlank()
             } == true
         }
+        // The same for the profiles' own ones (profile → folder).
+        if (name == "network_folder_profiles") return runCatching { JSONObject(entry?.optString("v").orEmpty()).length() > 0 }.getOrDefault(false)
         if (MusicListMerge.isSignIn(key) || MediaServerMerge.combines(key)) return true
         if (name == "device_settings_v1") return false
         if (name == "usenet_sources_v1") return false

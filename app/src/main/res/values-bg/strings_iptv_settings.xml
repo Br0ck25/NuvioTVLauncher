@@ -450,6 +450,8 @@
     <string name="iptv_settings_this_device">"Това устройство"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"диск, който не е свързан"</string>
     <string name="iptv_settings_save_recordings_to">"Запазване на записите в"</string>
+    <string name="iptv_settings_own_recording_folder">"Отделна папка за записи за този профил"</string>
+    <string name="iptv_settings_own_recording_folder_note">"Включете, за да изберете папка или мрежово споделяне, в което записва само този профил. Вече направените записи остават където са."</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"Избраният диск не е свързан: записите отиват на това устройство, докато не бъде свързан отново"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"Къде отиват новите записи. За да преместите вече записани, задръжте OK върху запис в Записи и изберете „Премести в“."</string>
     <string name="iptv_settings_start_recording_early">"Започване на записа по-рано"</string>

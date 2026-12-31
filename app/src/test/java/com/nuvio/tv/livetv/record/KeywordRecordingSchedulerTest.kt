@@ -61,6 +61,7 @@ class KeywordRecordingSchedulerTest {
             every { getString(any(), *anyVararg()) } returns "text"
         }
         coEvery { prefs.currentSettings() } returns LiveTvSettings()
+        every { prefs.currentProfile } returns 1
         every { recorder.recordings } returns MutableStateFlow(emptyList())
         every { recorder.stopServiceIfIdle() } returns Unit
         coEvery { recorder.awaitSettings() } returns Unit
@@ -138,6 +139,7 @@ class KeywordRecordingSchedulerTest {
 
     @Test fun `offset keyword schedules can be canceled from their displayed guide time`() = runBlocking {
         coEvery { prefs.currentSettings() } returns LiveTvSettings(epgOffsetMinutes = 30)
+        every { prefs.currentProfile } returns 1
         val offset = 30 * 60_000L
         val first = listing(2, "Cup Match one")
         listings[channel.key] = listOf(first)
@@ -175,7 +177,7 @@ class KeywordRecordingSchedulerTest {
         every {
             recorder.start(channel, channel.url, pending.title, pending.episode, pending.description,
                 pending.startMs, pending.stopMs, pending.stopMs + pending.post,
-                onFinished = any(), seriesId = pending.seriesId)
+                onFinished = any(), seriesId = pending.seriesId, profileId = 1)
         } returns previous
         every { recorder.extend(previous.id, start) } just Runs
 
@@ -204,7 +206,7 @@ class KeywordRecordingSchedulerTest {
         every {
             recorder.start(channel, channel.url, pending.title, pending.episode, pending.description,
                 pending.startMs, pending.stopMs, pending.stopMs + pending.post,
-                onFinished = any(), seriesId = pending.seriesId)
+                onFinished = any(), seriesId = pending.seriesId, profileId = 1)
         } returns previous
         every { recorder.extend(previous.id, start) } just Runs
 

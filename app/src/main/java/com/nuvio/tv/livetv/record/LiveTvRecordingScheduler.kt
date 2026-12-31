@@ -127,7 +127,7 @@ class LiveTvRecordingScheduler @Inject constructor(
                 recorder.awaitSettings()
                 recorder.start(channel, channel.url, rec.title, rec.episode, rec.description,
                     rec.programStartMs, rec.programStopMs, rec.stopAtMs,
-                    onFinished = { rec.seriesId?.let { keepOnlyNewest(it) } }, seriesId = rec.seriesId)
+                    onFinished = { rec.seriesId?.let { keepOnlyNewest(it) } }, seriesId = rec.seriesId, profileId = rec.profileId)
             }
         }
     }
@@ -159,6 +159,11 @@ class LiveTvRecordingScheduler @Inject constructor(
         return pre to post
     }
 
+    /** Whose recording an airing is: the profile that set its series or repeat, else the one in use. */
+    private fun profileFor(ruleId: String?): Int =
+        if (ruleId == null) prefs.currentProfile
+        else _series.value.firstOrNull { it.id == ruleId }?.profileId ?: _repeats.value.firstOrNull { it.id == ruleId }?.profileId ?: 0
+
     /** True if [program] on [channelKey] is set to record. */
     fun isScheduled(channelKey: String, program: EpgProgram): Boolean =
         _schedules.value.any { it.channel.key == com.nuvio.tv.livetv.model.ChannelPlacement.baseKeyOf(channelKey) && it.startMs == program.startMs }
@@ -181,7 +186,8 @@ class LiveTvRecordingScheduler @Inject constructor(
             title = title,
             minuteOfDay = cal.get(java.util.Calendar.HOUR_OF_DAY) * 60 + cal.get(java.util.Calendar.MINUTE),
             lengthMin = ((stopMs - startMs) / 60_000L).toInt().coerceAtLeast(1),
-            days = days
+            days = days,
+            profileId = prefs.currentProfile
         )
         val manualMessage = manualRecordingMessage(title, startMs, days)
         scope.launch {
@@ -306,6 +312,7 @@ class LiveTvRecordingScheduler @Inject constructor(
             providerProgramId = program.providerProgramId,
             providerSourceIdentity = program.providerSourceIdentity,
             isNew = isNew(program),
+            profileId = profileFor(seriesId),
         )
         if (startImmediately && !useCatchup && now >= program.startMs) {
             // On now, no catch-up: record from now.
@@ -317,7 +324,7 @@ class LiveTvRecordingScheduler @Inject constructor(
                     runCatching {
                         recorder.start(channel, channel.url, title, full.episode, full.description,
                             program.startMs, program.stopMs, program.stopMs + padPost,
-                            onFinished = { seriesId?.let { keepOnlyNewest(it) } }, seriesId = seriesId)
+                            onFinished = { seriesId?.let { keepOnlyNewest(it) } }, seriesId = seriesId, profileId = s.profileId)
                     }.onFailure { LiveTvNotice.show(text(R.string.iptv_recorder_could_not_start, title, plainError(context, it, text(R.string.iptv_recorder_storage_unavailable)))) }
                 }
                 return null to text(R.string.iptv_recorder_starting_now, title)
@@ -409,7 +416,7 @@ class LiveTvRecordingScheduler @Inject constructor(
     fun addSeries(channel: LiveChannel, program: EpgProgram, newOnly: Boolean = false): String {
         val title = cleanTitle(program.title)
         seriesFor(channel.key, title)?.let { return text(R.string.iptv_recorder_already_set, title) }
-        val rule = SeriesRule("r" + System.nanoTime(), ChannelSnapshot.of(channel), title, newOnly = newOnly)
+        val rule = SeriesRule("r" + System.nanoTime(), ChannelSnapshot.of(channel), title, newOnly = newOnly, profileId = prefs.currentProfile)
         val now = System.currentTimeMillis()
         val takePicked = program.stopMs > now && (!newOnly || isNew(program))
         val savedMessage = if (newOnly) context.getString(R.string.iptv_rec_recording_new_episodes_on, title, channel.name)
@@ -443,7 +450,7 @@ class LiveTvRecordingScheduler @Inject constructor(
     /** Records upcoming guide airings with a title containing [keyword] on this channel. */
     suspend fun addKeyword(channel: LiveChannel, keyword: String): KeywordRecordingResult = withContext(Dispatchers.IO) {
         val title = recordingKeywordPhrase(keyword)
-        val rule = SeriesRule("r" + System.nanoTime(), ChannelSnapshot.of(channel), title, matchKeyword = true)
+        val rule = SeriesRule("r" + System.nanoTime(), ChannelSnapshot.of(channel), title, matchKeyword = true, profileId = prefs.currentProfile)
         if (rule.keyword.isEmpty()) return@withContext KeywordRecordingResult.INVALID
         val added = mutex.withLock {
             loadLocked()
@@ -906,7 +913,7 @@ class LiveTvRecordingScheduler @Inject constructor(
                 val channel = freshChannel(s.channel)
                 recorder.awaitSettings()
                 val recording = recorder.start(channel, channel.url, s.title, s.episode, s.description, s.startMs, s.stopMs, s.stopMs + s.post,
-                    onFinished = { rec -> s.seriesId?.let { keepOnlyNewest(it) } }, seriesId = s.seriesId)
+                    onFinished = { rec -> s.seriesId?.let { keepOnlyNewest(it) } }, seriesId = s.seriesId, profileId = s.profileId)
                 if (recording.isRecording && recording.programStartMs != s.startMs) {
                     // The recorder kept the channel's earlier airing, which may still have padding
                     // left. It gives that up for this one; retry when it ends, while this airing
@@ -1002,6 +1009,7 @@ class LiveTvRecordingScheduler @Inject constructor(
                 finite = true,
                 fallbacks = if (stalkerArchive == null) CatchupUrlBuilder.alternatives(url, zone) else emptyList(),
                 seriesId = s.seriesId,
+                profileId = s.profileId,
                 // Cut off part way: the rest of the show, from a little before where it got to
                 // (catch-up links often go by the minute, so a few seconds may repeat).
                 resumeFrom = if (stalkerArchive != null) null else { doneMs ->

@@ -450,6 +450,8 @@
     <string name="iptv_settings_this_device">"இந்தச் சாதனம்"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"செருகப்படாத டிரைவ்"</string>
     <string name="iptv_settings_save_recordings_to">"பதிவுகளை இதில் சேமிக்கவும்"</string>
+    <string name="iptv_settings_own_recording_folder">"இந்த சுயவிவரத்திற்கான தனி பதிவுக் கோப்புறை"</string>
+    <string name="iptv_settings_own_recording_folder_note">"இந்த சுயவிவரம் மட்டும் பதிவு செய்யும் கோப்புறை அல்லது நெட்வொர்க் பகிர்வைத் தேர்ந்தெடுக்க இயக்கவும். ஏற்கனவே உள்ள பதிவுகள் இருக்கும் இடத்திலேயே இருக்கும்."</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"தேர்ந்தெடுக்கப்பட்ட டிரைவ் செருகப்படவில்லை: அது திரும்பும் வரை பதிவுகள் இந்தச் சாதனத்திற்குச் செல்லும்"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"புதிய பதிவுகள் எங்கே செல்கின்றன. ஏற்கனவே பதிவு செய்யப்பட்டவற்றை நகர்த்த, பதிவுகளில் ஒன்றில் OK-ஐப் பிடித்து, இதற்கு நகர்த்து என்பதைத் தேர்ந்தெடுக்கவும்."</string>
     <string name="iptv_settings_start_recording_early">"பதிவை முன்னதாகத் தொடங்கவும்"</string>

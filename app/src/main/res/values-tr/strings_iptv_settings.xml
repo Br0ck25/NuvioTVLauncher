@@ -425,6 +425,8 @@
     <string name="iptv_settings_this_device">"Bu cihaz"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"takılı olmayan bir sürücü"</string>
     <string name="iptv_settings_save_recordings_to">"Kayıtların kaydedileceği yer"</string>
+    <string name="iptv_settings_own_recording_folder">"Bu profile özel kayıt klasörü"</string>
+    <string name="iptv_settings_own_recording_folder_note">"Yalnızca bu profilin kayıt yapacağı bir klasör veya ağ paylaşımı seçmek için aç. Mevcut kayıtlar yerinde kalır."</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"Seçilen sürücü takılı değil: o geri gelene kadar kayıtlar bu cihaza gider"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"Yeni kayıtların gittiği yer. Mevcut kayıtları taşımak için Kayıtlar’da birinde OK’a basılı tut ve Taşı’yı seç."</string>
     <string name="iptv_settings_start_recording_early">"Kayda erken başla"</string>

@@ -540,6 +540,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvPreferencesExtras.kt`: editHomeRows(), setPictureShape(), clearEpgOverrides(), setGroupLocked(), addReminder(), removeReminder(), pruneReminders(), setChannelAudio(), setChannelCaptions(), setChannelQuality(), +24
 - `LiveTvPreferencesJson.kt`: decodePlaylists(), encodePlaylists(), decodeEpgs(), encodeEpgs(), decodeStringList(), encodeStringList(), decodeListMap(), encodeListMap(), decodeStringMap(), encodeStringMap(), +2
 - `LiveTvPreferencesProfiles.kt`: my(), decodeMatch(), groupsOf(), encodeMatch(), seededKey(), menuSeededKey(), sportsFlagFromJson(), withSportsFlag(), sportsFlagFor(), profileView(), +10
+- `LiveTvPreferencesRecording.kt`: recordingPlaces, recordingPlace, setRecordingPlace(), leaveRecordingPlace(), profileNetworkFolders, setProfileNetworkFolder(), forgetRecordingPlace()
 - `LiveTvPreferencesSources.kt`: moveTimeShiftsToSources(), moveTimeShifts(), noteRemovedSources()
 - `LiveTvPreferencesSync.kt`: syncString(), isExternalBackupKey(), migrateLegacyUsenet(), sharingRead(), sharingWrite(), sharingExport(), sharingRestore()
 - `LiveTvPrivatePlaylists.kt`: OWN_PLAYLIST_PROFILES, ownPlaylistProfiles(), sourceVisibleTo(), privatelyHiddenPlaylists(), claimNewSources(), claimNewPlaylists(), claimNewEpgs(), keepsOwnPlaylists, myPlaylists, myEpgSources, +3
@@ -1357,6 +1358,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PerformanceModeRow.kt`: PerformanceModeRow()
 - `PictureBrowserDialog.kt`: imagePermission(), hasImagePermission(), PictureBrowserDialog()
 - `ProfileIdleSettingsSection.kt`: ProfilePickerStandbyRow(), ProfilePickerAfterRow()
+- `RecordingsSettingsSection.kt`: RecordingsSettingsSection()
 - `SecondSubtitleSettingsItems.kt`: SecondSubtitleSettingsItems()
 - `SettingsDetailHeader.kt`: SettingsDetailHeader()
 - `SettingsDetailPane.kt`: SettingsDetailPane()
@@ -1924,6 +1926,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `EndRecorders.kt`: endRecorders()
 - `LockedRecordingsTest.kt`: LockedRecordingsTest
+- `ProfileRecordingFolderTest.kt`: ProfileRecordingFolderTest
 - `RecordingKeepForeverSchedulerTest.kt`: RecordingKeepForeverSchedulerTest
 - `RecordingKeepLastSchedulerTest.kt`: RecordingKeepLastSchedulerTest
 - `RecordingPlaylistAnswerTest.kt`: RecordingPlaylistAnswerTest
@@ -2268,6 +2271,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LatestSourceTest.kt`: LatestSourceTest
 - `LayoutHeldBackTest.kt`: LayoutHeldBackTest
 - `LongButtonNamesTest.kt`: LongButtonNamesTest
+- `RecordingsSettingsSectionTest.kt`: RecordingsSettingsSectionTest
 - `SettingsScreenHarness.kt`: SettingsTestApp, SettingsScreenHarness
 - `SettingsScreenTest.kt`: SettingsScreenTest
 - `SetupSyncRowsTest.kt`: SetupSyncRowsTest

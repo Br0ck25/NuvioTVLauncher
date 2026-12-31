@@ -425,6 +425,8 @@
     <string name="iptv_settings_this_device">"هذا الجهاز"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"وحدة تخزين غير موصولة"</string>
     <string name="iptv_settings_save_recordings_to">"حفظ التسجيلات في"</string>
+    <string name="iptv_settings_own_recording_folder">"مجلد تسجيل خاص بهذا الملف الشخصي"</string>
+    <string name="iptv_settings_own_recording_folder_note">"فعّل هذا الخيار لاختيار مجلد أو مشاركة شبكة لا يسجل فيها إلا هذا الملف الشخصي. تبقى التسجيلات السابقة في مكانها."</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"وحدة التخزين المختارة غير موصولة: تذهب التسجيلات إلى هذا الجهاز حتى تعود"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"أين تُحفظ التسجيلات الجديدة. لنقل ما سُجّل، اضغط مطولًا على OK فوق أحدها في التسجيلات واختر نقل إلى."</string>
     <string name="iptv_settings_start_recording_early">"بدء التسجيل مبكرًا"</string>

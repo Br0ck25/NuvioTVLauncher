@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_storage_network_folder">Mrežna mapa (%1$s)</string>
+    <string name="iptv_storage_network_folder_own">"Mrežna mapa ovog profila"</string>
     <string name="iptv_settings_network_folder">Mrežna mapa</string>
     <string name="iptv_settings_network_folder_row_subtitle">Svaka se snimka najprije sprema ovdje; svaki završeni dio kopira se u mrežnu mapu, provjeri se i zatim uklanja s ovog uređaja.</string>
     <string name="iptv_settings_network_space">Prostor za korištenje na ovom uređaju</string>

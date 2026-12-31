@@ -450,6 +450,8 @@
     <string name="iptv_settings_this_device">"Ez az eszköz"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"egy meg nem csatlakoztatott meghajtó"</string>
     <string name="iptv_settings_save_recordings_to">"Felvételek mentése ide"</string>
+    <string name="iptv_settings_own_recording_folder">"Saját felvételi mappa ehhez a profilhoz"</string>
+    <string name="iptv_settings_own_recording_folder_note">"Kapcsold be, hogy olyan mappát vagy hálózati megosztást válassz, ahová csak ez a profil rögzít. A meglévő felvételek a helyükön maradnak."</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"A kiválasztott meghajtó nincs csatlakoztatva: a felvételek erre az eszközre mennek, amíg vissza nem tér"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"Hová mennek az új felvételek. A már rögzítettek áthelyezéséhez tartsd nyomva az OK-t egyen a Felvételekben, és válaszd az Áthelyezés ide lehetőséget."</string>
     <string name="iptv_settings_start_recording_early">"Felvétel korai indítása"</string>

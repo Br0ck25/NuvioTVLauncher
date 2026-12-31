@@ -425,6 +425,8 @@
     <string name="iptv_settings_this_device">"Dit apparaat"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"een schijf die niet is aangesloten"</string>
     <string name="iptv_settings_save_recordings_to">"Opnames opslaan op"</string>
+    <string name="iptv_settings_own_recording_folder">"Eigen opnamemap voor dit profiel"</string>
+    <string name="iptv_settings_own_recording_folder_note">"Zet aan om een map of netwerkshare te kiezen waarop alleen dit profiel opneemt. Bestaande opnames blijven waar ze zijn."</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"De gekozen schijf is niet aangesloten: opnames gaan naar dit apparaat tot hij terug is"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"Waar nieuwe opnames heen gaan. Om bestaande opnames te verplaatsen, houd je OK ingedrukt op een opname in Opnames en kies je Verplaatsen naar."</string>
     <string name="iptv_settings_start_recording_early">"Eerder beginnen met opnemen"</string>

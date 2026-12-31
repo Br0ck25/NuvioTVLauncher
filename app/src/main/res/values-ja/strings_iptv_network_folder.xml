@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_storage_network_folder">"ネットワークフォルダ（%1$s）"</string>
+    <string name="iptv_storage_network_folder_own">"このプロフィールのネットワークフォルダ"</string>
     <string name="iptv_settings_network_folder">"ネットワークフォルダ"</string>
     <string name="iptv_settings_network_folder_row_subtitle">"録画はまずここに保存され、完成した部分ごとにネットワークフォルダへコピー・確認したうえで、この端末から削除されます。"</string>
     <string name="iptv_settings_network_space">"この端末で使う容量"</string>

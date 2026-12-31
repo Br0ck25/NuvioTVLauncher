@@ -450,6 +450,8 @@
     <string name="iptv_settings_this_device">"Ovaj uređaj"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"disk koji nije priključen"</string>
     <string name="iptv_settings_save_recordings_to">"Sačuvaj snimke u"</string>
+    <string name="iptv_settings_own_recording_folder">"Vlastiti folder za snimke ovog profila"</string>
+    <string name="iptv_settings_own_recording_folder_note">"Uključite da odaberete folder ili mrežnu lokaciju u koju snima samo ovaj profil. Postojeći snimci ostaju gdje jesu."</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"Odabrani disk nije priključen: snimci idu na ovaj uređaj dok se ne vrati"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"Gdje idu novi snimci. Da premjestite već snimljene, držite OK na jednom u Snimcima i izaberite Premjesti u."</string>
     <string name="iptv_settings_start_recording_early">"Počni snimanje ranije"</string>

@@ -175,6 +175,7 @@ suspend fun LiveTvPreferences.forgetProfile(id: Int) {
         p.remove(seededKey(id))
         p.remove(menuSeededKey(id))
     }
+    forgetRecordingPlace(id)
     com.nuvio.tv.livetv.startup.StartPage.forget(context, id)
     com.nuvio.tv.mobile.PhoneOwnMenu.drop(id)
     forgetOwnPlaylists(id)

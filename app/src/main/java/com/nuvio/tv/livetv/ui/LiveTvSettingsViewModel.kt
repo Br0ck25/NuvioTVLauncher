@@ -62,6 +62,9 @@ import com.nuvio.tv.livetv.data.resetGroupEdits
 import com.nuvio.tv.livetv.data.setChannelHidden
 import com.nuvio.tv.livetv.data.setGroupHidden
 import com.nuvio.tv.livetv.data.setPlaylistShownOn
+import com.nuvio.tv.livetv.data.recordingPlaces
+import com.nuvio.tv.livetv.data.setRecordingPlace
+import com.nuvio.tv.livetv.data.leaveRecordingPlace
 
 @HiltViewModel
 class LiveTvSettingsViewModel @Inject constructor(
@@ -104,6 +107,17 @@ class LiveTvSettingsViewModel @Inject constructor(
 
     /** Nuvio's profiles, for "Show on Profiles" on a playlist. */
     val profiles: StateFlow<List<com.nuvio.tv.domain.model.UserProfile>> = profileManager.profiles
+
+    val activeProfileId: StateFlow<Int> get() = profileManager.activeProfileId
+
+    /** Profiles that save their recordings somewhere of their own (profile id → place). */
+    val recordingPlaces: StateFlow<Map<Int, String>> =
+        prefs.recordingPlaces.stateIn(viewModelScope, SharingStarted.Eagerly, emptyMap())
+
+    /** This profile's own place for recordings; null: where all profiles save. */
+    fun setRecordingPlace(place: String?) = viewModelScope.launch { prefs.setRecordingPlace(activeProfileId.value, place) }
+
+    fun leaveRecordingPlace(place: String) = viewModelScope.launch { prefs.leaveRecordingPlace(place) }
 
     /** Which playlists each profile doesn't show (profile id → playlist ids). */
     val hiddenPlaylistsByProfile: StateFlow<Map<Int, Set<String>>> =

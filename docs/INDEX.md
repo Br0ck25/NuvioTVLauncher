@@ -109,7 +109,7 @@ A big file's parts sit next to it as `<Name><Part>.kt` in the same package. A cl
 | `ui/screens/addon/AddonManagerScreen` | `AddonManager`: EntryCards, Dialogs, Cards |
 | `ui/screens/plugin/PluginScreen` | `Plugin`: Cards, Dialogs, Repos |
 | `ui/screens/profile/ProfileSelectionScreen` | `ProfileSelection`: Grid, Editor, Pin; `PrivatePin` (the private keypad, for every PIN) |
-| `ui/screens/settings/LiveTvSettingsContent` | `LiveTvSettings`: Dialogs, Parts, Sync |
+| `ui/screens/settings/LiveTvSettingsContent` | `LiveTvSettings`: Dialogs, Parts, Sync; the Recordings part is `RecordingsSettingsSection` |
 | `ui/screens/settings/SettingsScreen` | `SettingsDetailPane`, `SettingsIntegrations`, `SettingsSearchField` (search box in the rail) |
 | `ui/screens/settings/DebridSettingsScreen` | `DebridSettings`: Dialogs, Rules, Auth |
 | `youtube/YouTubeScreen` / `YouTubeViewModel` | Screen: Content, Panels, Chips, Menu, Cards, Overlays. View model: Browse, Rows, Menu, Items, Playback |

@@ -450,6 +450,8 @@
     <string name="iptv_settings_this_device">"Este Dispositivo"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"um disco que não está ligado"</string>
     <string name="iptv_settings_save_recordings_to">"Guardar Gravações Em"</string>
+    <string name="iptv_settings_own_recording_folder">"Pasta de gravação própria para este perfil"</string>
+    <string name="iptv_settings_own_recording_folder_note">"Ative para escolher uma pasta ou uma partilha de rede onde só este perfil grava. As gravações já feitas ficam onde estão."</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"O disco escolhido não está ligado: as gravações vão para este dispositivo até voltar"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"Para onde vão as novas gravações. Para mover as já gravadas, mantenha OK premido numa em Gravações e escolha Mover Para."</string>
     <string name="iptv_settings_start_recording_early">"Começar a Gravar Mais Cedo"</string>

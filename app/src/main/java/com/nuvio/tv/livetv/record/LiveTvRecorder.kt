@@ -8,6 +8,7 @@ import com.nuvio.tv.core.util.withAppLocale
 import android.util.Log
 import com.nuvio.tv.livetv.data.BackgroundWork
 import com.nuvio.tv.livetv.data.LiveTvPreferences
+import com.nuvio.tv.livetv.data.recordingPlaces
 import com.nuvio.tv.livetv.data.LiveTvRepository
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.model.LiveTvLoadReport
@@ -142,6 +143,9 @@ class LiveTvRecorder @Inject constructor(
     /** The Recordings settings (where to save, what to do when space runs low), kept up to date. */
     @Volatile internal var settings = com.nuvio.tv.livetv.model.LiveTvSettings()
 
+    /** Profiles that save their recordings somewhere of their own (profile id → place). */
+    @Volatile private var ownPlaces: Map<Int, String> = emptyMap()
+
     private val settingsRead = CompletableDeferred<Unit>()
 
     /** Returns once the saved settings (where to record) have been read. */
@@ -173,8 +177,11 @@ class LiveTvRecorder @Inject constructor(
             com.nuvio.tv.livetv.data.BackgroundWork.nuvioPlaying.value || com.nuvio.tv.livetv.data.BackgroundWork.liveHold.value ||
             LiveWatching.active.value != null || LiveTvRecordingServer.playedRecently(rec.id, PLAYING_GRACE_MS)
 
-    /** Where new recordings go: the chosen drive, or this device if it isn't plugged in. */
-    fun currentStorage(): RecordingStorage.Choice = RecordingStorage.resolve(context, settings.recordingStorage)
+    /** The place chosen for [profileId]'s recordings: its own, else the one all profiles share. */
+    private fun placeFor(profileId: Int): String = ownPlaces[profileId] ?: settings.recordingStorage
+
+    /** Where [profileId]'s new recordings go: the chosen drive, or this device if it isn't plugged in. */
+    fun currentStorage(profileId: Int = prefs.currentProfile): RecordingStorage.Choice = RecordingStorage.resolve(context, placeFor(profileId))
 
     init {
         NetworkFolderStore.init(context)
@@ -187,6 +194,7 @@ class LiveTvRecorder @Inject constructor(
         }
         scope.launch {
             settings = runCatching { prefs.currentSettings() }.getOrDefault(settings)
+            ownPlaces = runCatching { prefs.recordingPlaces.first() }.getOrDefault(ownPlaces)
             settingsRead.complete(Unit)
             load()
             optimizationWorker.changed()
@@ -201,6 +209,7 @@ class LiveTvRecorder @Inject constructor(
                 if (optimizationChanged || detectionDisabled) optimizationWorker.changed()
             }
         }
+        scope.launch { runCatching { prefs.recordingPlaces.collect { ownPlaces = it } } }
         // "Delete recordings after": checked when the app opens (above) and then twice a day.
         scope.launch {
             while (true) {
@@ -272,7 +281,7 @@ class LiveTvRecorder @Inject constructor(
      */
     fun freeBytes(): Long {
         val c = currentStorage()
-        if (c.id == NetworkFolderStore.STORAGE_ID) return NetworkFolderStore.cachedSpace(context)?.first ?: Long.MAX_VALUE
+        NetworkFolderStore.ownerOf(c.id)?.let { return NetworkFolderStore.cachedSpace(context, it)?.first ?: Long.MAX_VALUE }
         return c.freeBytes
     }
 
@@ -286,13 +295,14 @@ class LiveTvRecorder @Inject constructor(
     )
 
     @Synchronized
-    internal fun prepareStorage(title: String): PreparedStorage {
+    internal fun prepareStorage(title: String, profileId: Int = prefs.currentProfile): PreparedStorage {
         val now = System.currentTimeMillis()
-        val storage = currentStorage()
-        if (storage.id != settings.recordingStorage) {
+        val wanted = placeFor(profileId)
+        val storage = RecordingStorage.resolve(context, wanted)
+        if (storage.id != wanted) {
             LiveTvNotice.show(
-                if (settings.recordingStorage == NetworkFolderStore.STORAGE_ID) text(R.string.iptv_recorder_here_no_network, title)
-                else if (DriveFolders.isFolderId(settings.recordingStorage) && !DriveFolders.hasAccess(context)) text(R.string.iptv_recorder_here_no_access, title)
+                if (NetworkFolderStore.ownerOf(wanted) != null) text(R.string.iptv_recorder_here_no_network, title)
+                else if (DriveFolders.isFolderId(wanted) && !DriveFolders.hasAccess(context)) text(R.string.iptv_recorder_here_no_access, title)
                 else text(R.string.iptv_recorder_here_no_drive, title)
             )
         }
@@ -310,7 +320,8 @@ class LiveTvRecorder @Inject constructor(
             while (!dir.mkdirs() && !dir.exists() && ++tries < 4) Thread.sleep(250)
             if (!dir.isDirectory) throw java.io.IOException(context.getString(R.string.iptv_rec_folder_create_failed))
             JoinIndex.start(dir)
-            return PreparedStorage(id, now, dir, storage.id == NetworkFolderStore.STORAGE_ID, ensureSpace(dir, protect = id))
+            NetworkFolderStore.ownerOf(storage.id)?.let { NetworkMarker.setOwner(dir, it) }
+            return PreparedStorage(id, now, dir, storage.isNetwork, ensureSpace(dir, protect = id))
         } catch (failure: Exception) {
             dir.deleteRecursively()
             throw failure
@@ -355,6 +366,8 @@ class LiveTvRecorder @Inject constructor(
         expectedSec: Double? = null,
         stalkerStream: StalkerStreamRef? = channel.stalkerRef,
         preparedStorage: PreparedStorage? = null,
+        /** Whose recording it is: it goes where that profile's recordings are saved, whichever profile is open. */
+        profileId: Int = prefs.currentProfile,
     ): LiveTvRecording {
         if (!finite) activeFor(channel.key)?.let {
             preparedStorage?.let(::discardPreparedStorage)
@@ -362,7 +375,7 @@ class LiveTvRecorder @Inject constructor(
         }
         // Scheduled starts come here without preparing first: a folder that can't be made must
         // end as a failed recording, not an error thrown into the scheduler (that closes the app).
-        val prepared = preparedStorage ?: try { prepareStorage(title) } catch (e: Exception) {
+        val prepared = preparedStorage ?: try { prepareStorage(title, profileId) } catch (e: Exception) {
             val problem = e.message ?: "The recording folder could not be created"
             LiveTvNotice.show(text(R.string.iptv_recorder_could_not_start, title, plainError(context, e, text(R.string.iptv_problem_folder_create))))
             val failedAt = System.currentTimeMillis()
@@ -371,7 +384,7 @@ class LiveTvRecorder @Inject constructor(
                 title = title, episode = episode, description = description,
                 programStartMs = programStartMs, programStopMs = programStopMs,
                 startedAtMs = failedAt, stopAtMs = stopAtMs, dir = "", seriesId = seriesId,
-                fromCatchup = finite, expectedSec = expectedSec ?: 0.0
+                fromCatchup = finite, expectedSec = expectedSec ?: 0.0, profileId = profileId
             ).copy(status = RecordingStatus.FAILED, endedAtMs = failedAt, problem = problem,
                 problemCode = RecordingProblemCode.STORAGE)
             runCatching { onFinished(failed) }
@@ -399,7 +412,8 @@ class LiveTvRecorder @Inject constructor(
             dir = dir.absolutePath,
             seriesId = seriesId,
             fromCatchup = finite,
-            expectedSec = expectedSec ?: 0.0
+            expectedSec = expectedSec ?: 0.0,
+            profileId = profileId
         )
         // Not enough room to start: make room (if allowed) or say so.
         if (!prepared.hasSpace) {
@@ -418,7 +432,7 @@ class LiveTvRecorder @Inject constructor(
         if (finite) channel.sourceId?.let { catchupSources[id] = it }
         recordingFiles.track(dir)
         val job = scope.launch(start = CoroutineStart.LAZY) {
-            if (toNetwork) launch { checkNetworkFolder(title) }
+            if (toNetwork) launch { checkNetworkFolder(title, NetworkMarker.owner(dir)) }
             // Accounts with one connection can refuse a new one while the old is still closing.
             if (startDelayMs > 0) delay(startDelayMs)
             try {
@@ -450,11 +464,11 @@ class LiveTvRecorder @Inject constructor(
      * A recording going to the network folder: says if the folder can't be reached (it records
      * here meanwhile and copies across once it's back) or is nearly full.
      */
-    private fun checkNetworkFolder(title: String) {
-        val folder = NetworkFolderStore.folder(context) ?: return
+    private fun checkNetworkFolder(title: String, owner: Int) {
+        val folder = NetworkFolderStore.folder(context, owner) ?: return
         runCatching { folder.space() }
             .onSuccess { space ->
-                NetworkFolderStore.rememberSpace(context, space)
+                NetworkFolderStore.rememberSpace(context, space, owner)
                 if (space != null && space.first < NETWORK_LOW) LiveTvNotice.show(text(R.string.iptv_recorder_network_nearly_full, RecordingStorage.sizeLabel(space.first), title))
             }
             .onFailure { e ->
@@ -528,12 +542,13 @@ class LiveTvRecorder @Inject constructor(
             val net = NetworkFolderStore.isNetworkDir(d)
             // What it has on the network folder, read before its folder here goes.
             val remoteFiles = if (net) recordingFiles.remoteFilesOf(d) else emptyList()
+            val owner = NetworkMarker.owner(d)
             recordingFiles.untrack(d)
             runCatching { d.deleteRecursively() }
             if (net) {
                 // A copy that was under way finishes first.
                 delay(2_000)
-                if (!recordingFiles.deleteRemote(r.id, remoteFiles)) LiveTvNotice.show(
+                if (!recordingFiles.deleteRemote(r.id, remoteFiles, owner)) LiveTvNotice.show(
                     text(R.string.iptv_recorder_deleted_here_only, r.title, r.id)
                 )
             }
@@ -656,7 +671,7 @@ class LiveTvRecorder @Inject constructor(
     /** The drive id a recording is on ("" for this device), or null if its drive isn't plugged in. */
     fun storageIdOf(rec: LiveTvRecording): String? =
         RecordingStorage.choices(context)
-            .filter { rec.dir.startsWith(it.dir.absolutePath + File.separator) }
+            .filter { it.holds(rec.dir) }
             .maxByOrNull { it.dir.absolutePath.length }?.id
 
     /**
@@ -668,10 +683,11 @@ class LiveTvRecorder @Inject constructor(
     fun moveTo(ids: List<String>, target: RecordingStorage.Choice) {
         if (_move.value != null) { LiveTvNotice.show(text(R.string.iptv_recorder_already_moving)); return }
         val list = ids.mapNotNull { id -> _recordings.value.firstOrNull { it.id == id } }
-            .filter { !it.isRecording && !it.dir.startsWith(target.dir.absolutePath + File.separator) }
+            .filter { !it.isRecording && !target.holds(it.dir) }
         if (list.isEmpty()) { LiveTvNotice.show(text(R.string.iptv_recorder_nothing_to_move, target.label)); return }
         val total = list.sumOf { dirSize(File(it.dir)) }
-        val toNetwork = target.id == NetworkFolderStore.STORAGE_ID
+        val owner = NetworkFolderStore.ownerOf(target.id)
+        val toNetwork = owner != null
         // The network folder's room is asked for below (it can't be read on this screen).
         if (!toNetwork && total + MOVE_MARGIN > target.freeBytes) {
             LiveTvNotice.show(text(R.string.iptv_recorder_not_enough_room, target.label, RecordingStorage.sizeLabel(total), RecordingStorage.sizeLabel(target.freeBytes)))
@@ -682,8 +698,8 @@ class LiveTvRecorder @Inject constructor(
         _move.value = MoveProgress(list.first().title, 0, total, 1, list.size, network = network)
         optimizationWorker.changed()
         scope.launch {
-            if (toNetwork) {
-                val folder = NetworkFolderStore.folder(context)
+            if (owner != null) {
+                val folder = NetworkFolderStore.folder(context, owner)
                 val space = runCatching { folder?.space() }
                 val problem = when {
                     folder == null -> text(R.string.iptv_recorder_no_network_folder)
@@ -692,7 +708,7 @@ class LiveTvRecorder @Inject constructor(
                         if (total + MOVE_MARGIN > free) text(R.string.iptv_recorder_move_no_room, RecordingStorage.sizeLabel(total), RecordingStorage.sizeLabel(free)) else null
                     }
                 }
-                space.getOrNull()?.let { NetworkFolderStore.rememberSpace(context, it) }
+                space.getOrNull()?.let { NetworkFolderStore.rememberSpace(context, it, owner) }
                 if (problem != null) { _move.value = null; LiveTvNotice.show(problem); return@launch }
             }
             var done = 0L
@@ -742,9 +758,19 @@ class LiveTvRecorder @Inject constructor(
         if (recordingFiles.isBusy(src)) throw IllegalStateException(context.getString(R.string.iptv_rec_move_still_saving, rec.title))
         // To or from the network folder: copied across (or down) and checked, then removed from where it was.
         val fromNetwork = NetworkFolderStore.isNetworkDir(src)
-        if (target.id == NetworkFolderStore.STORAGE_ID || fromNetwork) {
+        val owner = NetworkFolderStore.ownerOf(target.id)
+        if (owner != null || fromNetwork) {
             if (fromNetwork && recordingFiles.waitingBytes(src) > 0) throw IllegalStateException(context.getString(R.string.iptv_rec_move_still_copying, rec.title))
-            val dst = if (target.id == NetworkFolderStore.STORAGE_ID) recordingFiles.moveIn(src, onCopied) else recordingFiles.moveOut(src, target.dir, onCopied)
+            if (owner != null && fromNetwork) {
+                // From one network folder to another: by way of this device. If the second half fails, it stays here, whole.
+                val here = RecordingStorage.resolve(context, "")
+                val local = recordingFiles.moveOut(src, here.dir) { onCopied(it / 2) }
+                update(rec.copy(dir = local.absolutePath))
+                src.deleteRecursively()
+                val half = dirSize(local) / 2
+                return moveOne(rec.copy(dir = local.absolutePath), target) { onCopied(half + it / 2) }
+            }
+            val dst = if (owner != null) recordingFiles.moveIn(src, owner, onCopied) else recordingFiles.moveOut(src, target.dir, onCopied)
             update(rec.copy(dir = dst.absolutePath))
             runCatching { src.deleteRecursively() }
             return true
@@ -1116,7 +1142,7 @@ class LiveTvRecorder @Inject constructor(
             val now = System.currentTimeMillis()
             if (heldSince == 0L) heldSince = now
             recordingFiles.kick()
-            if (now - heldSince > 60_000L) recordingFiles.heldStopReason()?.let { why ->
+            if (now - heldSince > 60_000L) recordingFiles.heldStopReason(dir)?.let { why ->
                 if (stopReasons.putIfAbsent(rec.id, why to null) == null) {
                     stopRequested += rec.id
                     LiveTvNotice.show(text(R.string.iptv_recorder_title_problem, rec.title, why))
@@ -1426,7 +1452,7 @@ class LiveTvRecorder @Inject constructor(
     private fun stopIdleService() {
         // A recording that's done here can still be going across to the network folder (a fast
         // catch-up download outruns the copy): the service keeps the app awake until it's there.
-        if (settings.detectCommercials && scanIdle() && recordingFiles.problem == null &&
+        if (settings.detectCommercials && scanIdle() && recordingFiles.networkWorks &&
             recordings.value.any(::queuedForScan)) {
             LiveTvRecordingService.start(context, scanning = true)
             return

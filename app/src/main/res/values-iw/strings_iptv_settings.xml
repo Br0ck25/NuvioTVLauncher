@@ -425,6 +425,8 @@
     <string name="iptv_settings_this_device">"המכשיר הזה"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"כונן שלא מחובר"</string>
     <string name="iptv_settings_save_recordings_to">"שמירת הקלטות אל"</string>
+    <string name="iptv_settings_own_recording_folder">"תיקיית הקלטות נפרדת לפרופיל הזה"</string>
+    <string name="iptv_settings_own_recording_folder_note">"יש להפעיל כדי לבחור תיקייה או שיתוף רשת שרק הפרופיל הזה מקליט אליהם. הקלטות קיימות נשארות במקומן."</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"הכונן שנבחר לא מחובר: ההקלטות נשמרות למכשיר הזה עד שהוא יחזור"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"לאן הולכות הקלטות חדשות. כדי להעביר הקלטות קיימות, לחיצה ארוכה על OK על אחת בהקלטות ובחירה בהעברה אל."</string>
     <string name="iptv_settings_start_recording_early">"התחלת הקלטה מוקדם"</string>

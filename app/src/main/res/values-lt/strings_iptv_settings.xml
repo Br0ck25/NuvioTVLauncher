@@ -450,6 +450,8 @@
     <string name="iptv_settings_this_device">"Šis įrenginys"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"diskas, kuris neprijungtas"</string>
     <string name="iptv_settings_save_recordings_to">"Įrašyti įrašus į"</string>
+    <string name="iptv_settings_own_recording_folder">"Atskiras šio profilio įrašų aplankas"</string>
+    <string name="iptv_settings_own_recording_folder_note">"Įjunkite, kad pasirinktumėte aplanką arba tinklo vietą, į kurią įrašinėja tik šis profilis. Esami įrašai lieka savo vietoje."</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"Pasirinktas diskas neprijungtas: įrašai bus saugomi šiame įrenginyje, kol jis vėl bus prijungtas"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"Kur saugomi nauji įrašai. Norėdami perkelti jau įrašytus, palaikykite OK ant įrašo Įrašai ir pasirinkite Perkelti į."</string>
     <string name="iptv_settings_start_recording_early">"Pradėti įrašymą anksčiau"</string>

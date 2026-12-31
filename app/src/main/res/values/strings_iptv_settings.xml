@@ -424,6 +424,8 @@
     <string name="iptv_settings_this_device">"This Device"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"a drive that isn\'t plugged in"</string>
     <string name="iptv_settings_save_recordings_to">"Save Recordings To"</string>
+    <string name="iptv_settings_own_recording_folder">"Own Recording Folder for This Profile"</string>
+    <string name="iptv_settings_own_recording_folder_note">"Turn on to pick a folder or network share that only this profile records to. Recordings already made stay where they are."</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"The chosen drive isn\'t plugged in: recordings go to this device until it\'s back"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"Where new recordings go. To move ones already recorded, hold OK on one in Recordings and choose Move To."</string>
     <string name="iptv_settings_start_recording_early">"Start Recording Early"</string>

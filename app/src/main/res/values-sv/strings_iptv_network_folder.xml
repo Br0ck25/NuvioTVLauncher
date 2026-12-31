@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_storage_network_folder">Nätverksmapp (%1$s)</string>
+    <string name="iptv_storage_network_folder_own">"Den här profilens nätverksmapp"</string>
     <string name="iptv_settings_network_folder">Nätverksmapp</string>
     <string name="iptv_settings_network_folder_row_subtitle">Varje inspelning sparas här först; varje färdig del kopieras till nätverksmappen, kontrolleras och tas sedan bort från den här enheten.</string>
     <string name="iptv_settings_network_space">Utrymme att använda på den här enheten</string>

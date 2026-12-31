@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_storage_network_folder">"Thư mục mạng (%1$s)"</string>
+    <string name="iptv_storage_network_folder_own">"Thư mục mạng của hồ sơ này"</string>
     <string name="iptv_settings_network_folder">"Thư mục mạng"</string>
     <string name="iptv_settings_network_folder_row_subtitle">"Mỗi bản ghi được lưu ở đây trước; từng phần xong được chép sang thư mục mạng, kiểm tra, rồi xóa khỏi thiết bị này."</string>
     <string name="iptv_settings_network_space">"Dung lượng dùng trên thiết bị này"</string>

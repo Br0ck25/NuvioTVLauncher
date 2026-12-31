@@ -425,6 +425,8 @@
     <string name="iptv_settings_this_device">"Цей пристрій"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"диск, який не під’єднано"</string>
     <string name="iptv_settings_save_recordings_to">"Зберігати записи на"</string>
+    <string name="iptv_settings_own_recording_folder">"Окрема папка записів для цього профілю"</string>
+    <string name="iptv_settings_own_recording_folder_note">"Увімкніть, щоб вибрати папку або мережевий ресурс, куди записує лише цей профіль. Наявні записи лишаються на місці."</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"Вибраний диск не під’єднано: записи йдуть на цей пристрій, доки він не повернеться"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"Куди йдуть нові записи. Щоб перемістити наявні, утримуйте OK на записі в «Записах» і виберіть «Перемістити в»."</string>
     <string name="iptv_settings_start_recording_early">"Починати запис раніше"</string>

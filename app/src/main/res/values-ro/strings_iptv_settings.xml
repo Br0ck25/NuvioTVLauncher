@@ -450,6 +450,8 @@
     <string name="iptv_settings_this_device">"Acest dispozitiv"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"o unitate care nu este conectată"</string>
     <string name="iptv_settings_save_recordings_to">"Salvează înregistrările în"</string>
+    <string name="iptv_settings_own_recording_folder">"Dosar propriu de înregistrări pentru acest profil"</string>
+    <string name="iptv_settings_own_recording_folder_note">"Activează pentru a alege un dosar sau o partajare în rețea în care înregistrează doar acest profil. Înregistrările deja făcute rămân unde sunt."</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"Unitatea aleasă nu este conectată: înregistrările merg pe acest dispozitiv până revine"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"Unde merg înregistrările noi. Ca să muți unele deja înregistrate, ține apăsat OK pe una în Înregistrări și alege Mută în."</string>
     <string name="iptv_settings_start_recording_early">"Începe înregistrarea mai devreme"</string>

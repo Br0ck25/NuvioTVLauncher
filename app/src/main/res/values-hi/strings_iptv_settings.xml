@@ -450,6 +450,8 @@
     <string name="iptv_settings_this_device">"यह डिवाइस"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"एक ड्राइव जो प्लग इन नहीं है"</string>
     <string name="iptv_settings_save_recordings_to">"रिकॉर्डिंग यहाँ सहेजें"</string>
+    <string name="iptv_settings_own_recording_folder">"इस प्रोफ़ाइल का अपना रिकॉर्डिंग फ़ोल्डर"</string>
+    <string name="iptv_settings_own_recording_folder_note">"ऐसा फ़ोल्डर या नेटवर्क शेयर चुनने के लिए चालू करें जिसमें सिर्फ़ यही प्रोफ़ाइल रिकॉर्ड करे। पहले की रिकॉर्डिंग जहाँ हैं वहीं रहेंगी।"</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"चुनी गई ड्राइव जुड़ी नहीं है: जब तक वह वापस नहीं आती, रिकॉर्डिंग इस डिवाइस पर जाती हैं"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"नई रिकॉर्डिंग कहाँ जाती हैं। पहले से रिकॉर्ड की गई को ले जाने के लिए, रिकॉर्डिंग में किसी एक पर OK दबाए रखें और Move To चुनें।"</string>
     <string name="iptv_settings_start_recording_early">"रिकॉर्डिंग जल्दी शुरू करें"</string>

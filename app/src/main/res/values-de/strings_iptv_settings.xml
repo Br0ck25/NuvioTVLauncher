@@ -425,6 +425,8 @@
     <string name="iptv_settings_this_device">"Diesem Gerät"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"einem Laufwerk, das nicht angeschlossen ist"</string>
     <string name="iptv_settings_save_recordings_to">"Aufnahmen speichern auf"</string>
+    <string name="iptv_settings_own_recording_folder">"Eigener Aufnahmeordner für dieses Profil"</string>
+    <string name="iptv_settings_own_recording_folder_note">"Einschalten, um einen Ordner oder eine Netzwerkfreigabe zu wählen, wohin nur dieses Profil aufnimmt. Vorhandene Aufnahmen bleiben, wo sie sind."</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"Das gewählte Laufwerk ist nicht angeschlossen: Aufnahmen landen auf diesem Gerät, bis es wieder da ist"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"Wohin neue Aufnahmen gehen. Um bestehende Aufnahmen zu verschieben, halte unter „Aufnahmen“ OK auf einer gedrückt und wähle „Verschieben nach“."</string>
     <string name="iptv_settings_start_recording_early">"Aufnahme früher starten"</string>

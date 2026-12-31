@@ -198,6 +198,7 @@ internal fun settingsSearchCatalogue(
         row(R.string.iptv_settings_upcoming_reminders, R.string.iptv_settings_set_from_a_show_s_info_in_the)
     }
     live(SettingsCategory.LIVE_TV, LiveTvPage.RECORDINGS, "recordings") {
+        row(R.string.iptv_settings_own_recording_folder, R.string.iptv_settings_own_recording_folder_note)
         row(R.string.iptv_settings_save_recordings_to)
         row(R.string.iptv_settings_network_folder, R.string.iptv_settings_network_folder_row_subtitle)
         row(R.string.iptv_settings_skip_commercials, R.string.iptv_settings_skip_commercials_summary)

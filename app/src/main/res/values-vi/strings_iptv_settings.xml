@@ -425,6 +425,8 @@
     <string name="iptv_settings_this_device">"Thiết bị này"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"ổ chưa cắm"</string>
     <string name="iptv_settings_save_recordings_to">"Lưu bản ghi vào"</string>
+    <string name="iptv_settings_own_recording_folder">"Thư mục ghi hình riêng cho hồ sơ này"</string>
+    <string name="iptv_settings_own_recording_folder_note">"Bật để chọn thư mục hoặc chia sẻ mạng mà chỉ hồ sơ này ghi vào. Các bản ghi đã có vẫn ở nguyên chỗ cũ."</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"Ổ đã chọn chưa cắm: bản ghi sẽ lưu vào thiết bị này cho đến khi ổ được cắm lại"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"Nơi lưu bản ghi mới. Để chuyển bản đã ghi, giữ OK trên một bản trong Ghi hình và chọn Chuyển tới."</string>
     <string name="iptv_settings_start_recording_early">"Bắt đầu ghi sớm"</string>

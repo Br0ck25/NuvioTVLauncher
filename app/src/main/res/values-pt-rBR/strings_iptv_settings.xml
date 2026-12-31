@@ -397,6 +397,8 @@
     <string name="iptv_settings_this_device">"Este aparelho"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"uma unidade que não está conectada"</string>
     <string name="iptv_settings_save_recordings_to">"Salvar gravações em"</string>
+    <string name="iptv_settings_own_recording_folder">"Pasta de gravação própria para este perfil"</string>
+    <string name="iptv_settings_own_recording_folder_note">"Ative para escolher uma pasta ou um compartilhamento de rede em que só este perfil grava. As gravações já feitas ficam onde estão."</string>
     <string name="iptv_settings_start_recording_early">"Começar a gravar antes"</string>
     <string name="iptv_settings_keep_recording_after">"Continuar gravando depois"</string>
     <string name="iptv_settings_when_storage_runs_low">"Quando o espaço acabar"</string>

@@ -425,6 +425,8 @@
     <string name="iptv_settings_this_device">"Toto zařízení"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"disk, který není připojen"</string>
     <string name="iptv_settings_save_recordings_to">"Ukládat nahrávky na"</string>
+    <string name="iptv_settings_own_recording_folder">"Vlastní složka pro nahrávky tohoto profilu"</string>
+    <string name="iptv_settings_own_recording_folder_note">"Zapněte a vyberte složku nebo síťové umístění, kam nahrává jen tento profil. Už pořízené nahrávky zůstanou, kde jsou."</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"Vybraný disk není připojen: nahrávky jdou do tohoto zařízení, dokud se nevrátí"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"Kam jdou nové nahrávky. Chcete-li přesunout již nahrané, podržte OK na jedné v Nahrávkách a zvolte Přesunout do."</string>
     <string name="iptv_settings_start_recording_early">"Začít nahrávat dříve"</string>

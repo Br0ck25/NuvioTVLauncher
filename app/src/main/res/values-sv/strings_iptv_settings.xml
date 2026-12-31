@@ -450,6 +450,8 @@
     <string name="iptv_settings_this_device">"Den här enheten"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"en disk som inte är inkopplad"</string>
     <string name="iptv_settings_save_recordings_to">"Spara inspelningar till"</string>
+    <string name="iptv_settings_own_recording_folder">"Egen inspelningsmapp för den här profilen"</string>
+    <string name="iptv_settings_own_recording_folder_note">"Slå på för att välja en mapp eller nätverksresurs som bara den här profilen spelar in till. Befintliga inspelningar ligger kvar där de är."</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"Den valda disken är inte inkopplad: inspelningar går till den här enheten tills den är tillbaka"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"Vart nya inspelningar går. För att flytta redan inspelade, håll OK på en i Inspelningar och välj Flytta till."</string>
     <string name="iptv_settings_start_recording_early">"Starta inspelning tidigt"</string>

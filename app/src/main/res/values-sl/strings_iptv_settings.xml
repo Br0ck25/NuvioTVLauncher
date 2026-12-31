@@ -450,6 +450,8 @@
     <string name="iptv_settings_this_device">"Ta naprava"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"pogon, ki ni priključen"</string>
     <string name="iptv_settings_save_recordings_to">"Shranjujte posnetke v"</string>
+    <string name="iptv_settings_own_recording_folder">"Lastna mapa za posnetke tega profila"</string>
+    <string name="iptv_settings_own_recording_folder_note">"Vklopite, da izberete mapo ali omrežno mesto, kamor snema samo ta profil. Obstoječi posnetki ostanejo, kjer so."</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"Izbrani pogon ni priključen: posnetki gredo v to napravo, dokler se ne vrne"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"Kam gredo novi posnetki. Za premik že posnetih pridržite OK na enem v Posnetkih in izberite Premaknite v."</string>
     <string name="iptv_settings_start_recording_early">"Začnite snemati prej"</string>

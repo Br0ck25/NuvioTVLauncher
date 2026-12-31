@@ -425,6 +425,8 @@
     <string name="iptv_settings_this_device">"本设备"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"未插入的存储设备"</string>
     <string name="iptv_settings_save_recordings_to">"录制保存位置"</string>
+    <string name="iptv_settings_own_recording_folder">"此个人资料的专用录制文件夹"</string>
+    <string name="iptv_settings_own_recording_folder_note">"开启后，可选择只供此个人资料录制使用的文件夹或网络共享。已有的录制保留在原位置。"</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"所选存储设备未插入：在其恢复前录制会保存到本设备"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"新录制的保存位置。要移动已录制的内容，在“录制”中长按 OK 并选择“移动到”。"</string>
     <string name="iptv_settings_start_recording_early">"提前开始录制"</string>

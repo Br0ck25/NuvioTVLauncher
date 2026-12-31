@@ -425,6 +425,8 @@
     <string name="iptv_settings_this_device">"この端末"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"接続されていないドライブ"</string>
     <string name="iptv_settings_save_recordings_to">"録画の保存先"</string>
+    <string name="iptv_settings_own_recording_folder">"このプロフィール専用の録画フォルダ"</string>
+    <string name="iptv_settings_own_recording_folder_note">"オンにすると、このプロフィールだけが録画を保存するフォルダまたはネットワーク共有を選べます。すでにある録画は今の場所に残ります。"</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"選んだドライブが接続されていません: 戻るまでこの端末に録画します"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"新しい録画の保存先。録画済みのものを移すには、録画で 1 つを OK 長押しして「移動」を選びます。"</string>
     <string name="iptv_settings_start_recording_early">"録画を早めに開始"</string>

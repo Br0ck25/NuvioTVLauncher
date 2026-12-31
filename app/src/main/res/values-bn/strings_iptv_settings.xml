@@ -450,6 +450,8 @@
     <string name="iptv_settings_this_device">"এই ডিভাইস"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"যে ড্রাইভ প্লাগ ইন করা নেই"</string>
     <string name="iptv_settings_save_recordings_to">"রেকর্ডিং সেভ করুন"</string>
+    <string name="iptv_settings_own_recording_folder">"এই প্রোফাইলের নিজস্ব রেকর্ডিং ফোল্ডার"</string>
+    <string name="iptv_settings_own_recording_folder_note">"চালু করলে এমন একটি ফোল্ডার বা নেটওয়ার্ক শেয়ার বেছে নিতে পারবেন যেখানে শুধু এই প্রোফাইল রেকর্ড করবে। আগের রেকর্ডিং যেখানে আছে সেখানেই থাকবে।"</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"বেছে নেওয়া ড্রাইভ প্লাগ ইন করা নেই: ফিরে না আসা পর্যন্ত রেকর্ডিং এই ডিভাইসে যায়"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"নতুন রেকর্ডিং কোথায় যায়। ইতিমধ্যে রেকর্ড করা সরাতে, রেকর্ডিং-এ একটিতে OK ধরে রাখুন এবং Move To বেছে নিন।"</string>
     <string name="iptv_settings_start_recording_early">"আগে রেকর্ডিং শুরু করুন"</string>

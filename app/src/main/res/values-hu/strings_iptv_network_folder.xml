@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_storage_network_folder">Hálózati mappa (%1$s)</string>
+    <string name="iptv_storage_network_folder_own">"A profil hálózati mappája"</string>
     <string name="iptv_settings_network_folder">Hálózati mappa</string>
     <string name="iptv_settings_network_folder_row_subtitle">Minden felvétel először ide kerül; minden elkészült rész átmásolódik a hálózati mappába, ellenőrzésre kerül, majd törlődik erről az eszközről.</string>
     <string name="iptv_settings_network_space">Használható hely ezen az eszközön</string>

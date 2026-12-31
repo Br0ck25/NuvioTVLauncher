@@ -425,6 +425,8 @@
     <string name="iptv_settings_this_device">"Perangkat Ini"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"penyimpanan yang tidak tercolok"</string>
     <string name="iptv_settings_save_recordings_to">"Simpan Rekaman Ke"</string>
+    <string name="iptv_settings_own_recording_folder">"Folder Rekaman Sendiri untuk Profil Ini"</string>
+    <string name="iptv_settings_own_recording_folder_note">"Aktifkan untuk memilih folder atau berbagi jaringan yang hanya dipakai profil ini untuk merekam. Rekaman yang sudah ada tetap di tempatnya."</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"Penyimpanan yang dipilih tidak tercolok: rekaman disimpan ke perangkat ini sampai tersambung lagi"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"Tempat rekaman baru disimpan. Untuk memindahkan yang sudah direkam, tahan OK pada salah satunya di Rekaman dan pilih Pindahkan Ke."</string>
     <string name="iptv_settings_start_recording_early">"Mulai Merekam Lebih Awal"</string>

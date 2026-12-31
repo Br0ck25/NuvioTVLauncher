@@ -425,6 +425,8 @@
     <string name="iptv_settings_this_device">"To urządzenie"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"niepodłączony dysk"</string>
     <string name="iptv_settings_save_recordings_to">"Zapisuj nagrania na"</string>
+    <string name="iptv_settings_own_recording_folder">"Własny folder nagrań dla tego profilu"</string>
+    <string name="iptv_settings_own_recording_folder_note">"Włącz, aby wybrać folder lub udział sieciowy, w którym nagrywa tylko ten profil. Istniejące nagrania zostają tam, gdzie są."</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"Wybrany dysk nie jest podłączony: nagrania trafiają na to urządzenie, dopóki nie wróci"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"Gdzie trafiają nowe nagrania. Aby przenieść istniejące, przytrzymaj OK na nagraniu w Nagrania i wybierz Przenieś do."</string>
     <string name="iptv_settings_start_recording_early">"Zaczynaj nagrywanie wcześniej"</string>

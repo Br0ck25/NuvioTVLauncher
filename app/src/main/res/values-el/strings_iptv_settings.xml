@@ -450,6 +450,8 @@
     <string name="iptv_settings_this_device">"Αυτή η συσκευή"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"δίσκος που δεν είναι συνδεδεμένος"</string>
     <string name="iptv_settings_save_recordings_to">"Αποθήκευση εγγραφών σε"</string>
+    <string name="iptv_settings_own_recording_folder">"Ξεχωριστός φάκελος εγγραφών για αυτό το προφίλ"</string>
+    <string name="iptv_settings_own_recording_folder_note">"Ενεργοποιήστε το για να επιλέξετε φάκελο ή κοινόχρηστο στοιχείο δικτύου όπου γράφει μόνο αυτό το προφίλ. Οι υπάρχουσες εγγραφές μένουν εκεί που είναι."</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"Η επιλεγμένη μονάδα δεν είναι συνδεδεμένη: οι εγγραφές πηγαίνουν σε αυτή τη συσκευή μέχρι να επιστρέψει"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"Πού πηγαίνουν οι νέες εγγραφές. Για να μετακινήσετε ήδη εγγεγραμμένες, κρατήστε πατημένο το OK σε μία στις Εγγραφές και επιλέξτε Μετακίνηση σε."</string>
     <string name="iptv_settings_start_recording_early">"Έναρξη εγγραφής νωρίς"</string>
