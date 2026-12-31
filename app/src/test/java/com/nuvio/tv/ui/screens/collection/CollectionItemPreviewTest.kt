@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.InputModeManager
@@ -60,6 +61,7 @@ class CollectionItemPreviewTest {
 
     private fun settle() {
         compose.mainClock.autoAdvance = false
+        Snapshot.sendApplyNotifications() // After another page's test in the same run, nothing else tells Compose a state changed
         repeat(8) { compose.mainClock.advanceTimeBy(100); ShadowLooper.idleMainLooper() }
     }
 
