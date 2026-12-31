@@ -18,6 +18,7 @@ changed youtubeapi com/liskovsoft/googlecommon/common/converters/jsonpath/typead
 changed youtubeapi com/liskovsoft/googlecommon/common/helpers/ConnectionErrors.java a752759ca9212730eb8293bd7565c030488baafc
 changed youtubeapi com/liskovsoft/googlecommon/common/helpers/RetrofitOkHttpHelper.kt b9a6fa621f370dee0dc5474b2fcd44915490e53d
 changed youtubeapi com/liskovsoft/googlecommon/common/locale/LocaleManager.java 5b99be20dec52dad977680508ed6408cf85b5c2e
+changed youtubeapi com/liskovsoft/youtubeapi/app/AppService.java 2ff2183cbdf6c71419b7d96f1fbf0e6d9f379908
 changed youtubeapi com/liskovsoft/youtubeapi/app/nsigsolver/common/InfoExtractor.kt 6c26646175d830b1921ea89b616646cc30ffad9e
 changed youtubeapi com/liskovsoft/youtubeapi/app/potokennp2/generators/PoTokenWebView.kt 8e3f07cc29f5bacee25c3db1bd93ccd5b853049a
 changed youtubeapi com/liskovsoft/youtubeapi/app/potokennp2/generators/PoTokenWebView4.kt 1e9091e543e6a1f8a4cb863b621990f00fc42aac
