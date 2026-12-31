@@ -1,6 +1,11 @@
 package com.nuvio.tv.livetv.mui
 
 import android.app.Application
+import androidx.activity.OnBackPressedDispatcher
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasAnyDescendant
@@ -57,8 +62,14 @@ class GuideRowCellsTest {
         assertEquals(emptySet<Long>(), guideKeptShows(shows, null, 12 * hour, null))
     }
 
-    /** Six channels: a ten-hour show on now, then hourly ones. */
-    private fun guide() {
+    private var back: OnBackPressedDispatcher? = null
+    private var group by mutableStateOf("g")
+    private var jump by mutableStateOf<String?>(null)
+
+    /** Six channels: a ten-hour show on now, then hourly ones, or [shows]. */
+    private fun guide(shows: (now: Long) -> List<EpgProgram> = { now ->
+        listOf(EpgProgram(now - hour, now + 9 * hour, "Long")) + (9L..11L).map { EpgProgram(now + it * hour, now + (it + 1) * hour, "Later $it") }
+    }) {
         val now = System.currentTimeMillis()
         val channels = (1..6).map {
             LiveChannel(
@@ -67,8 +78,7 @@ class GuideRowCellsTest {
             )
         }
         val programs = channels.associate { ch ->
-            ch.key to listOf(EpgProgram(now - hour, now + 9 * hour, "Long")) +
-                (9L..11L).map { EpgProgram(now + it * hour, now + (it + 1) * hour, "Later $it") }
+            ch.key to shows(now)
         }
         val vm = mockk<LiveTvViewModel>(relaxed = true)
         every { vm.settings } returns MutableStateFlow(LiveTvSettings(showPosters = false))
@@ -79,12 +89,14 @@ class GuideRowCellsTest {
         every { vm.collapsedPlaylists } returns MutableStateFlow(emptySet())
         every { vm.playlistNames } returns MutableStateFlow(emptyMap())
         compose.setContent {
+            back = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
             NuvioTheme {
                 MuiScale {
                     MuiGuide(
-                        vm = vm, channels = channels, programs = programs, loadingChannels = false, now = now, use24h = false,
-                        playingKey = null, groupTitle = "News", groupId = "g", onWatch = {}, onWatchArchive = {},
+                        vm = vm, channels = if (group == "g") channels else channels.drop(3), programs = programs, loadingChannels = false, now = now, use24h = false,
+                        playingKey = null, groupTitle = "News", groupId = group, onWatch = {}, onWatchArchive = {},
                         onChannelMenu = {}, pickedDate = null, previewWidth = 300.dp,
+                        jumpKey = jump, onJumpUsed = { jump = null },
                         groups = listOf(ChannelGroup("g", "News", 6), ChannelGroup("h", "Kids", 0)),
                     )
                 }
@@ -118,5 +130,49 @@ class GuideRowCellsTest {
         press(Key.DirectionLeft)
         press(Key.DirectionLeft)
         assertOn("Long")
+    }
+
+    /** Half-hour shows; the highlight goes [steps] of them ahead on the second channel, and the show on now loses its cell. */
+    private fun hoursAhead(steps: Int) {
+        guide { now -> (0L..40L).map { EpgProgram(now + (it - 1) * hour / 2 + 60_000L, now + it * hour / 2 + 60_000L, "Show $it.") } }
+        assertOn("Show 0.")
+        repeat(steps) { press(Key.DirectionRight) }
+        assertOn("Show $steps.")
+        press(Key.DirectionDown)
+        assertEquals(0, compose.onAllNodesWithText("Show 0.").fetchSemanticsNodes().size)
+    }
+
+    private fun settle() {
+        compose.waitForIdle()
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.waitForIdle()
+    }
+
+    @Test fun `Back from hours ahead returns to the show on now, whose cell was gone`() {
+        hoursAhead(12)
+        compose.runOnUiThread { back!!.onBackPressed() }
+        settle()
+        assertOn("Show 0.")
+    }
+
+    @Test fun `Back from a later page returns to the show on now, and the page doesn't turn again`() {
+        hoursAhead(24)
+        compose.runOnUiThread { back!!.onBackPressed() }
+        settle()
+        assertOn("Show 0.")
+    }
+
+    @Test fun `another group picked hours ahead opens on now`() {
+        hoursAhead(24)
+        group = "h"
+        settle()
+        assertOn("Show 0.")
+    }
+
+    @Test fun `a channel number typed hours ahead puts the highlight on that channel`() {
+        hoursAhead(12)
+        jump = "c5"
+        settle()
+        assertOn("Show 0.")
     }
 }

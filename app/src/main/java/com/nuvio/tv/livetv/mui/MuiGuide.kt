@@ -264,6 +264,11 @@ internal fun MuiGuide(
         wantedCell = ch.key to p?.startMs
         return false
     }
+    /** [focusCell], waiting for the cell to come: a frame's wait ends before that frame builds it, so one is too short. */
+    suspend fun focusCellSoon(ch: LiveChannel, p: EpgProgram?): Boolean {
+        repeat(3) { if (focusCell(ch, p)) return true; withFrameNanos { } }
+        return focusCell(ch, p)
+    }
     // Quality badges (Settings › Quality badges): what the channel last played at, else what its name announces.
     val qualityMap = if (settings.showQualityBadges) userNow.channelQuality else emptyMap()
     // Browse by channel name: true while the highlight is on a channel's name (Up / Down move between names).
@@ -368,9 +373,7 @@ internal fun MuiGuide(
         val inWin = inWindow(ch)
         val target = inWin.firstOrNull { nav.anchor >= it.startMs && nav.anchor < it.stopMs } ?: nearestShown(inWin)
         nav.vertical = true
-        var ok = focusCell(ch, target)
-        if (!ok) { withFrameNanos { }; ok = focusCell(ch, target) }
-        if (!ok) nav.vertical = false
+        if (!focusCellSoon(ch, target)) nav.vertical = false
     }
     // A channel number typed on the remote: the highlight goes to that channel (its group is already showing).
     LaunchedEffect(jumpKey, channels) {
@@ -423,6 +426,8 @@ internal fun MuiGuide(
     LaunchedEffect(groupId, channels.firstOrNull()?.key) {
         if (groupId == seenGroup || channels.isEmpty()) return@LaunchedEffect
         seenGroup = groupId
+        // A show hours ahead in the group before must not turn this one's page to its hours.
+        selected = null
         listState.scrollToItem(0)
         hScroll.scrollTo(slotScrollPx(focusTime, windowStart))
         // Browsing the group list: the highlight stays in the list (OK or Right goes to the channels).
@@ -587,7 +592,8 @@ internal fun MuiGuide(
         }
         LaunchedEffect(edgeChannel?.key, edgeShow?.startMs, edgeShow?.stopMs, windowStart, windowEnd, pending) {
             val p = edgeShow ?: return@LaunchedEffect
-            if (pending != null || onName || groupsOpen) return@LaunchedEffect
+            // On the way back to now: the show being left must not turn the page to its own hours again.
+            if (pending != null || pendingNowRow != null || onName || groupsOpen) return@LaunchedEffect
             val earliest = if (p.stopMs <= now && edgeChannel != null) earliestFor(edgeChannel) else baseStart
             val page = timeline
             val next = page.around(p.startMs, p.stopMs, earliest)
@@ -772,7 +778,7 @@ internal fun MuiGuide(
         val ch = channels.getOrNull(row) ?: return
         scope.launch {
             val live = listings(ch).firstOrNull { it.isLive(now) }
-            if (!toName && !focusCell(ch, live)) { withFrameNanos { }; focusCell(ch, live) }
+            if (!toName) focusCellSoon(ch, live)
             timeline = opening
             hScroll.scrollTo(liveScrollPx(live, baseStart))
             withFrameNanos { }
