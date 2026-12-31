@@ -102,11 +102,10 @@ class NuTubePhoneFeedTest {
     }
 
     @Test
-    fun `the You page is a row of cards for each list, which See All opens`() {
+    fun `the Library is a row of cards for each list, which See All opens`() {
         val rows = listOf(row("History", 3).copy(all = YtYours.HISTORY), row("Liked", 2).copy(all = YtYours.LIKED))
-        val feed = feed(YtUiState(subTitle = "You", yours = YtYours.YOU, rows = rows))
+        val feed = feed(YtUiState(tab = YtTab.LIBRARY, rows = rows))
         assertEquals(listOf("# History", "cards 3", "# Liked", "cards 2"), feed.names())
-        assertEquals("the Library tab is the same page", feed.names(), feed(YtUiState(tab = YtTab.LIBRARY, rows = rows)).names())
         assertEquals(listOf(YtYours.HISTORY, YtYours.LIKED), feed.entries.filterIsInstance<PhoneEntry.Heading>().map { it.all })
     }
 

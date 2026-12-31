@@ -12,7 +12,7 @@ import kotlinx.coroutines.withContext
 /** The page is your own watch history, where a video's menu takes it out instead of "Not interested". */
 internal val YtUiState.isHistory: Boolean get() = yours == YtYours.HISTORY
 
-/** [item] is a card of the History row on the You page or the TV's Library; the same video in another row isn't. */
+/** [item] is a card of the History row in the Library; the same video in another row isn't. */
 internal fun YtUiState.isInHistoryRow(item: YtItem): Boolean = rows.any { row -> row.all == YtYours.HISTORY && row.items.any { it.source === item.source } }
 
 /**

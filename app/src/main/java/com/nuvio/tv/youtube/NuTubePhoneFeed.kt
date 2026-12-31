@@ -4,7 +4,7 @@ package com.nuvio.tv.youtube
 internal sealed interface PhoneEntry {
     val key: String
 
-    /** [all]: See All opens that list (the You page). */
+    /** [all]: See All opens that list (the Library). */
     data class Heading(override val key: String, val title: String, val all: YtYours? = null) : PhoneEntry
     /** A video or playlist; [small]: its picture beside its name. [from]: the list it plays on through. */
     data class Video(override val key: String, val item: YtItem, val from: List<YtItem>, val small: Boolean = false) : PhoneEntry
@@ -12,7 +12,7 @@ internal sealed interface PhoneEntry {
     data class Short(override val key: String, val item: YtItem, val from: List<YtItem>) : PhoneEntry
     /** The room under a feed's Shorts. */
     data class Gap(override val key: String) : PhoneEntry
-    /** Small cards in a row (the You page). */
+    /** Small cards in a row (the Library). */
     data class Cards(override val key: String, val items: List<YtItem>) : PhoneEntry
     /** A search's channel, on a line of its own. */
     data class Channel(override val key: String, val item: YtItem) : PhoneEntry
@@ -44,7 +44,7 @@ private const val SEARCH_CHANNELS = 2
  * [shortsTitle] and the others are headings the page has no words for.
  */
 internal fun phoneFeed(page: YtUiState, shortsTitle: String, relevantTitle: String, latestTitle: String, moreTitle: String): PhoneFeed = when {
-    page.isYou -> youPage(page)
+    page.isLibrary -> libraryPage(page)
     page.rows.isEmpty() -> phoneGrid(page, shortsTitle, relevantTitle, latestTitle)
     page.search != null || (page.tab == YtTab.HOME && page.subTitle == null) -> oneList(page, shortsTitle)
     else -> sections(page, moreTitle)
@@ -53,7 +53,7 @@ internal fun phoneFeed(page: YtUiState, shortsTitle: String, relevantTitle: Stri
 private fun List<YtItem>.all(kind: YtKind) = isNotEmpty() && all { it.kind == kind }
 private fun List<YtItem>.allShorts() = isNotEmpty() && all { it.isShorts }
 
-private fun youPage(page: YtUiState) = PhoneFeed(rowKeys(page.rows).zip(page.rows).flatMap { (key, row) ->
+private fun libraryPage(page: YtUiState) = PhoneFeed(rowKeys(page.rows).zip(page.rows).flatMap { (key, row) ->
     listOf(PhoneEntry.Heading("$key title", row.title, row.all), PhoneEntry.Cards(key, row.items))
 })
 

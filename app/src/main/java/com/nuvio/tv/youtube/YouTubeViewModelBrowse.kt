@@ -69,7 +69,7 @@ fun YouTubeViewModel.selectTab(tab: YtTab, keepShowing: Boolean = false) {
             YtTab.SPORTS -> rows(content.sportsObserve.blockingFirst())
             YtTab.SUBSCRIPTIONS -> subscriptionsFeed()
             YtTab.SHORTS -> grid(content.shortsObserve.blockingFirst())
-            YtTab.LIBRARY -> youRows(whole = true)
+            YtTab.LIBRARY -> libraryRows()
         }
         }
     }

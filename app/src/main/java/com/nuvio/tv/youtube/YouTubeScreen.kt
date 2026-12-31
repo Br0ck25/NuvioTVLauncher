@@ -3,9 +3,9 @@ package com.nuvio.tv.youtube
 import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.mobile.MobileNuTubeChannel
 import com.nuvio.tv.mobile.besideMenuPill
-import com.nuvio.tv.mobile.MobileNuTubeYou
+import com.nuvio.tv.mobile.NuTubeDownloadsRow
 import com.nuvio.tv.mobile.MobilePullRefresh
-import com.nuvio.tv.mobile.NuTubeBellButton
+import com.nuvio.tv.mobile.NuTubePictureButton
 import com.nuvio.tv.mobile.mobileTabSwipe
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.components.NUVIO_TAB_ROUND
@@ -36,8 +36,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.tv.material3.Text
@@ -435,36 +433,20 @@ fun YouTubeScreen(
                     }
                 }
                 if (upright) searchBox()
-                if (upright && !inBar && !searching && atTop.signedIn && state.subTitle == null) NuTubeBellButton(viewModel, account.checked, ::collapseSearch)
                 // Your YouTube profile picture shows who is signed in; the quick settings open round it.
                 val profilePicture = atTop.picture
-                // Upright it opens the You page, and the gear beside it the settings.
-                val opensYou = upright && atTop.signedIn && !state.isYou
                 LaunchedEffect(account.accountName) { viewModel.likes.use(account.accountName) }
                 var settingsOpen by remember { mutableStateOf(false) }
                 var profileBounds by remember { mutableStateOf(Rect.Zero) }
                 val ringRoom = with(contentDensity) { CHIP_FOCUS_GAP.toPx() }
-                if (!searching && !inBar && opensYou) IconChip(
-                    Icons.Default.AccountCircle, stringResource(R.string.nutube_you), downFocusRequester = searchDownFocus, pictureUrl = profilePicture
-                ) { collapseSearch(); viewModel.openYours(YtYours.YOU) }
                 val pictureAt = Modifier.onGloballyPositioned { profileBounds = Rect(it.positionOnScreen(), it.size.toSize()).deflate(ringRoom) }
                 val signedIn = atTop.signedIn && account.checked
-                if (!searching && inBar) com.nuvio.tv.mobile.NuTubePictureButton(viewModel, signedIn, profilePicture, pictureAt) {
-                    collapseSearch()
-                    settingsOpen = true
-                }
-                else if (!searching) IconChip(
-                    Icons.Default.Settings,
-                    stringResource(R.string.nutube_settings_title),
-                    downFocusRequester = searchDownFocus,
-                    pictureUrl = profilePicture.takeIf { !upright },
-                    modifier = pictureAt
-                ) {
+                if (!searching) NuTubePictureButton(viewModel, signedIn, profilePicture, pictureAt, searchDownFocus) {
                     collapseSearch()
                     settingsOpen = true
                 }
                 if (settingsOpen) NuTubePanel(
-                    profileBounds, profilePicture, accountViewModel, viewModel, onBell = if (inBar && signedIn) ({ viewModel.openYours(YtYours.BELL) }) else null
+                    profileBounds, profilePicture, accountViewModel, viewModel, onBell = if (signedIn) ({ viewModel.openYours(YtYours.BELL) }) else null
                 ) { settingsOpen = false }
             }
             // The suggestions sit right under the search box, above the tabs.
@@ -541,8 +523,8 @@ fun YouTubeScreen(
             onFeedRowFocused = { row -> scrolledDown = row > 0 },
             // Fork: a channel's header is the first thing in its list, so it scrolls with the rows.
             phoneTopTick = phoneTopTick,
-            header = if (upright && state.isYou && account.signedIn) {
-                { MobileNuTubeYou(account.accounts.firstOrNull { it.selected }?.avatar, account.accountName, onDownloads, nameShown = !inBar) }
+            header = if (upright && state.isLibrary && account.signedIn) {
+                { NuTubeDownloadsRow(onDownloads) }
             } else if (upright) state.channel?.let { { MobileNuTubeChannel(it, viewModel) } } ?: pinnedLine.takeIf { pinnedShown } else state.channel?.let { channel ->
                 {
                     // Up from its buttons goes to Search, as from the tabs: the list keeps the focus otherwise.

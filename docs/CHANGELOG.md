@@ -18,7 +18,8 @@ Everything since 1.3.0-beta.3.
 - Music: Party Mode is now called Listening Party, and guests' songs go straight into the queue, without your approval.
 - Listening Party's web page for guests is new: songs appear as you type, one tap adds one, and a guest can paste the link of a Spotify playlist to pick songs from it. It also shows who added what is playing and what's next.
 - Listening Party with Spotify linked: guests can tap Join, such as "Join John's Listening Party", and add songs in their own Spotify. Songs added or played on the TV go into the same playlist, and it stays in your Spotify afterwards.
-- Music on a TV: your profile picture opens the settings, with your account in them, and takes the place of the gear.
+- nuTube and Music, on a TV, phone or tablet: your profile picture always opens the settings menu, with your account at the top, and takes the place of the gear. nuTube's notifications are in it too, with a dot on your picture when there's something new, and on a TV for the first time.
+- nuTube on phones: your picture no longer opens a second library page. Your history, playlists, Watch Later, liked videos and downloads are all in Library.
 - Music: picking the song that's already playing opens Now Playing, and the song plays on from where it was.
 - Music on a TV: lyrics that aren't timed can be scrolled with Up and Down.
 - Music's queue on a TV shows whole songs only, and holding Down jumps to Add Songs.
@@ -28,7 +29,7 @@ Everything since 1.3.0-beta.3.
 - Apps in the gear panel: a highlighted app under Recent Apps now has an outline, like the apps below it, instead of turning white.
 - Glass theme: a highlighted app pill, in the gear panel, on the Apps page or on Home, is a clean outline. Its glow no longer turns it gray behind the name.
 - Home: app pills are always the wide size, also with Portrait app cards, so names such as YouTube are no longer cut to a few letters.
-- nuTube and Music on phones: the other pages, such as Subs, Live and Gaming or Discover and Radio, are now chips across the top, and on Library its lists are. Your picture beside them opens the settings menu, with your account, nuTube's notifications and Music's Party in it. The page names are gone from the top.
+- nuTube and Music on phones: the other pages, such as Subs, Live and Gaming or Discover and Radio, are now chips across the top, and on Library its lists are. The page names are gone from the top.
 - nuTube on phones: Subscriptions is now called Subs.
 - Player: movies and shows no longer show "Chapter 2" and marks on the seek bar when the file only numbers its chapters. Real chapter names still show, and the Chapters list still has them all.
 - nuTube on phones: the menu bar stays while you watch a video upright. Pick a page there and the video goes on in the small window. Full screen still has no bar.

@@ -18,6 +18,7 @@ import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -363,17 +364,34 @@ class MobileNuTubeTest {
     }
 
     @Test
-    fun `the settings are a tap away beside your picture, spaced and placed as on Music`() {
+    fun `with Contextual Menu Bar off your picture is still the one button, and opens the settings`() {
         MobileAppBar.set(context, false)
+        viewModel.bellNew.value = true
         show(home())
-        val (bell, you, gear) = listOf("New Videos", "You", "nuTube Settings").map {
-            compose.onNode(hasContentDescription(it) and hasClickAction()).assertIsDisplayed().getUnclippedBoundsInRoot()
+        listOf("New Videos", "You").forEach { compose.onNodeWithContentDescription(it).assertDoesNotExist() }
+        val picture = compose.onNode(hasContentDescription("nuTube Settings") and hasClickAction()).assertIsDisplayed()
+        picture.getUnclippedBoundsInRoot().run {
+            assertEquals(NUVIO_TAB_ROUND.value, (bottom - top).value, 0.5f)
+            assertEquals(PHONE_LINE.value / 2, ((top + bottom) / 2).value, 0.5f)
         }
-        listOf(bell, you, gear).forEach { assertEquals(NUVIO_TAB_ROUND.value, (it.bottom - it.top).value, 0.5f) }
-        assertEquals(8f, (you.left - bell.right).value, 0.5f)
-        assertEquals(8f, (gear.left - you.right).value, 0.5f)
-        assertEquals(PHONE_LINE.value / 2, ((gear.top + gear.bottom) / 2).value, 0.5f)
+        look("bar-off", 0)
+        picture.performClick()
+        settle()
+        touch.picture(compose, "bar-off-settings")
+        listOf("Account", "Notifications", "Hide Shorts").forEach { compose.onNodeWithText(it).assertIsDisplayed() }
     }
+
+    @Test
+    fun `with Contextual Menu Bar off Library is a chip, with your lists and downloads`() {
+        MobileAppBar.set(context, false)
+        show(library())
+        look("bar-off-library", 1)
+        listOf("Library", "Downloads").forEach { compose.onAllNodesWithText(it)[0].assertExists() }
+    }
+
+    @Test
+    @Config(qualifiers = "w800dp-h1280dp-port-xhdpi")
+    fun `a tablet held upright has your picture as well`() { show(home(), BarLook(BarStyle.EXPANDED)); touch.picture(compose, "tablet-picture"); compose.onNodeWithContentDescription("nuTube Settings").assertIsDisplayed() }
 
     @Test
     fun `your picture opens the settings, with notifications and your account`() {

@@ -622,7 +622,7 @@ open class MusicUprightTest {
             var settings by remember { mutableStateOf(false) }
             MusicTopNavigation(
                 MusicTab.HOME, {}, MusicPlayerStore.State(), null, false, {}, {}, { settings = true }, { opened++ }, {}, MusicBarButtons(), remember { FocusRequester() },
-                settings = if (settings) { { bar -> MusicSettingsScreen(bar, { settings = false }, {}) { MusicPartyAndAccount(false, "Someone", { settings = false; opened++ }) { settings = false } } } } else null, inBar = true
+                settings = if (settings) { { bar -> MusicSettingsScreen(bar, { settings = false }, {}) { MusicPartyAndAccount(false, "Someone", it, { settings = false; opened++ }) { settings = false } } } } else null, inBar = true
             )
         } } }
         assertEquals("Its own button only while one is on", 0, compose.onAllNodesWithContentDescription("Listening Party").fetchSemanticsNodes().size)
@@ -640,6 +640,15 @@ open class MusicUprightTest {
         assertEquals(1, opened)
         assertTrue(PhoneTvPages.isOpen && PhoneTvPages.party)
         PhoneTvPages.close()
+    }
+
+    @Test fun `your picture is there with the Contextual Menu Bar off too`() {
+        show { MusicTextTheme { Column(Modifier.padding(top = 40.dp)) { listOf(arts[0], null).forEach { picture ->
+            MusicTopNavigation(MusicTab.HOME, {}, MusicPlayerStore.State(), picture, false, {}, {}, {}, {}, {}, MusicBarButtons(), remember { FocusRequester() })
+        } } } }
+        repeat(20) { Thread.sleep(20); settle() }
+        look("top bar off")
+        assertEquals(2, compose.onAllNodesWithContentDescription("Music Settings").fetchSemanticsNodes().count { it.config.contains(androidx.compose.ui.semantics.SemanticsActions.OnClick) })
     }
 
     private companion object { const val STATUS_BAR = 104 }

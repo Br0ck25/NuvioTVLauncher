@@ -56,7 +56,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -458,12 +457,12 @@ fun MusicScreen(
                 showNavidrome = false
                 showEmby = false
             },
-            first = {
+            first = { focus ->
                 val openAccount = { showSettings = false; showNowPlaying = false; showAccount = true }
                 if (upright) MusicPartyAndAccount(
-                    party.running, account.accountName,
+                    party.running, account.accountName, focus,
                     onOpenParty = { showSettings = false; showNowPlaying = false; showParty = true }, onOpenAccount = openAccount
-                ) else MusicAccountRow(account.accountName, openAccount)
+                ) else MusicAccountRow(account.accountName, focus, openAccount)
             }
         )
     }
@@ -1118,8 +1117,8 @@ internal fun MusicTopNavigation(
         if (!upright || partyOn) MusicRoundButton(Icons.Default.Groups, stringResource(R.string.music_sidebar_party), openParty, to(barButtons.party), active = partyOn)
         // Your picture shows who is signed in; the settings, with the account in them, open round it, as in nuTube.
         MusicRoundButton(
-            if (inBar) Icons.Default.AccountCircle else Icons.Default.Settings, stringResource(R.string.music_settings_content_description),
-            onOpenSettings, to(barButtons.settings), picture = accountAvatar.takeIf { inBar || !upright }
+            Icons.Default.Settings, stringResource(R.string.music_settings_content_description),
+            onOpenSettings, to(barButtons.settings), picture = accountAvatar
         )
     }
     val bar: @Composable (Boolean, Modifier) -> Unit = { copy, place ->
