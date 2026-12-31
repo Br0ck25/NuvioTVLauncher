@@ -401,7 +401,7 @@ shared helpers: `docs/HELPERS.md`.
 - `EpisodeOrderStore.kt`: EpisodeOrderStore, toJson(), toEpisodeOrder()
 - `LastUsedStreamStore.kt`: LastUsedStream, LastUsedStreamStore, lastUsedStreamKey(), streamUrlFingerprint(), encodeLastUsedStream(), decodeLastUsedStream()
 - `PlayerSettingsDataStoreAudio.kt`: setPlayerPreference(), setInternalPlayerEngine(), setDecoderPriority(), setDownmixEnabled(), setAudioOutputChannels(), setMaintainOriginalAudioOnDownmix(), setDownmixLfeLevel(), setTunnelingEnabled(), isLegacyForceOpticalActive(), resolveAudioTranscodingMode(), +15
-- `PlayerSettingsDataStoreAutoPlay.kt`: setStreamAutoPlayMode(), setStreamListSort(), setStreamListWords(), setStreamQualityRules(), setStreamLowQualityGroups(), resetStreamQualityRules(), setStreamAutoPlaySource(), setStreamAutoPlaySelectedAddons(), setStreamAutoPlaySelectedPlugins(), setStreamAutoPlayRegex(), +27
+- `PlayerSettingsDataStoreAutoPlay.kt`: setStreamAutoPlayMode(), setStreamListSort(), setStreamListWords(), setStreamQualityRules(), setStreamLowQualityGroups(), resetStreamQualityRules(), setStreamAutoPlaySource(), setStreamAutoPlaySelectedAddons(), setStreamAutoPlaySelectedPlugins(), setStreamAutoPlayRegex(), +28
 - `PlayerSettingsDataStoreBuffer.kt`: setBufferMinBufferMs(), setBufferMaxBufferMs(), setBufferForPlaybackMs(), setBufferForPlaybackAfterRebufferMs(), setBufferTargetSizeMb(), setBufferBackBufferDurationMs(), setBufferRetainBackBufferFromKeyframe(), resetBufferSettingsToDefaults(), resetNetworkSettingsToDefaults(), setVodCacheEnabled(), +13
 - `PlayerSettingsDataStoreDecoder.kt`: setMpvHardwareDecodeMode(), setMpvHi10pGnextSoftwareFallbackEnabled(), setLibassRenderType(), setLibassRenderScale(), setLibassRenderMode(), setDv5ToDv81Enabled(), setDv7ToDv81PreserveMappingEnabled(), setDv7HandlingMode(), setDv7LibdoviModeOverride(), setStripHdr10PlusSei(), +2
 - `PlayerSettingsDataStoreLanguages.kt`: parseSubtitleOrganizationMode(), parseMpvHardwareDecodeMode(), normalizeSelectableLanguageCode(), normalizeSecondaryAudioLanguageCode(), resolveDeviceSubtitleLanguage(), resolveSubtitlePreferredLanguage()
@@ -783,14 +783,14 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/mobile
 
-- `AppBarIcon.kt`: AppBarLook, AppMark, rememberAppBarIcon()
+- `AppBarIcon.kt`: AppMark, rememberAppBarIcon()
 - `BackdropFaces.kt`: BackdropFace, findBackdropFaces(), withFaces(), wellInside()
 - `BackdropFocus.kt`: BackdropFocusProfile, SampledPixels, downsampleArgb(), BackdropFocusSampleWidth, analyzeBackdropFocus(), BackdropFocusCache, BackdropFocusState, rememberBackdropFocusState(), focusedAlignment(), revealAlpha
 - `BoxRemote.kt`: BoxKey, BoxPairing, BoxRemote, Proto
 - `MobileAppBar.kt`: AppPage, AppPages, MobileAppBar, rememberAppBarOn(), AppBarPages(), MobileAppPagesBar(), AppBarRow(), TvBarRow()
 - `MobileBackRow.kt`: LocalPhoneNav, MobileInnerPages, LocalMobileInnerPages, MobileInnerPage(), backInTitle(), MobileTitleBack(), LocalBackInTopLine, BACK_IN_LINE, MobileFillsPage(), MobileOwnBack(), +6
 - `MobileBarRoom.kt`: MOBILE_BACK_ROW, baseOf(), hasBottomBar(), MobileBarRoom, LocalMobileBarRoom, mobilePage()
-- `MobileBarStyle.kt`: BarStyle, BarLook, LocalBarLook, runsUnderBar(), BarLift, LocalBarLift, footOverBar(), liftsOverBar(), BAR_HEIGHT, MobileBarRow(), +3
+- `MobileBarStyle.kt`: BarStyle, BarLook, LocalBarLook, BAR_HEIGHT, MobileBarRow(), MobileBarButton(), BarStyleRow(), BarStyles()
 - `MobileCameras.kt`: MobileCameras, MobileCamerasHost(), MobileCamerasDialog(), mobileSwipeAcross()
 - `MobileDetailHero.kt`: MobileAction, MobileDetailHero(), mobileActions()
 - `MobileDetailPicture.kt`: MOBILE_DETAIL_NAME_ROOM, mobileDetailPictureHeight(), MobileDetailPicture(), MobileDetailShade()
@@ -855,7 +855,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTvRemote.kt`: PhoneTvPages, rememberTvNearby(), rememberTvBarShown(), MobileTvRow(), rememberTvConnected(), rememberTvParty(), PhoneTvLinkEffect(), HomeTopBarTvButton(), rememberNewTv(), MobileTvFoundCard(), +8
 - `MobileTvTyping.kt`: TvTypingPage(), TvTextBox()
 - `MobileTvWatchParty.kt`: TvWatchPartyPage()
-- `MobileVideoBar.kt`: MobileVideoBar, OverMobileVideoBar(), NoMobileVideoBar(), MobileVideoBarArrives()
 - `MobileWelcome.kt`: MobileWelcome(), MobilePromoPage(), WideTouchButton()
 - `PhoneBoxLink.kt`: BoxControl, PhoneBoxLink
 - `PhoneEdge.kt`: PHONE_EDGE, phoneEdge(), unscaled()
@@ -1148,7 +1147,6 @@ shared helpers: `docs/HELPERS.md`.
 - `ParallelRangeInFlight.kt`: materialisePendingContinuation(), releaseInFlightBuffer(), escalateReaderBlockedChunk(), awaitServeFromInFlight()
 - `ParallelRangeReads.kt`: readIntoChunk(), parseContentRangeTotal(), readBootstrapChunk(), acquireBuffer(), releaseBuffer(), resetLocalReadState()
 - `PassthroughWaterLevelPacer.kt`: PassthroughWaterLevelPacer
-- `PhonePausedAway.kt`: PAUSED_AWAY_MS, releaseWhenAway(), releaseIfWasAway()
 - `PlaybackSpeeds.kt`: PLAYBACK_SPEEDS, playbackSpeedLabel()
 - `PlayerControlsOverlay.kt`: OverVideoShadow, PlayerControlsOverlay()
 - `PlayerDialogs.kt`: LoadingIssueReportAction(), ErrorOverlay(), PlayerOverlayButton(), SpeedSelectionDialog(), DiscTitlesDialog(), DialogButton(), partyNoticeText()
@@ -1625,7 +1623,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherCapabilitiesTest.kt`: LauncherCapabilitiesTest
 - `LauncherHomeRequestTest.kt`: LauncherHomeRequestTest
 - `LauncherManifestTest.kt`: LauncherManifestTest
-- `LauncherSetupCommandsTest.kt`: LauncherSetupCommandsTest, AppOrderTest, AppCustomisationTest
+- `LauncherSetupCommandsTest.kt`: LauncherSetupCommandsTest, AppOrderTest, AppCustomisationTest, AppForceStopTest
 - `LauncherSetupTest.kt`: LauncherSetupTest
 - `PreviousChannelButtonTest.kt`: PreviousChannelButtonTest
 - `StandbyRestartTest.kt`: StandbyRestartTest
@@ -1985,6 +1983,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileNuTubeLiveTest.kt`: MobileNuTubeLiveTest
 - `MobileNuTubeTest.kt`: MobileNuTubeTest
 - `MobilePlaceAtTest.kt`: MobilePlaceAtTest
+- `MobileProfilesTest.kt`: MobileProfilesTest
 - `MobileSettingsNameTest.kt`: MobileSettingsNameTest
 - `MobileSetupSyncTest.kt`: MobileSetupSyncTest
 - `MobileSharedPagesTest.kt`: MobileSharedPagesTest
@@ -1997,7 +1996,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTvCompanionTest.kt`: MobileTvCompanionTest
 - `MobileTvRemoteTest.kt`: MobileTvRemoteTest
 - `MobileTvWatchPartyTest.kt`: MobileTvWatchPartyTest
-- `MobileVideoBarTest.kt`: MobileVideoBarTest
 - `MobileWelcomeTest.kt`: MobileWelcomeTest
 - `OpensRemoteTest.kt`: OpensRemoteTest
 - `PhoneCleanUpsTest.kt`: PhoneCleanUpsTest
@@ -2173,7 +2171,6 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeStartFormatTest.kt`: NuTubeStartFormatTest
 - `NuTubeStartPositionTest.kt`: NuTubeStartPositionTest
 - `OmxDvPrimingAdapterTest.kt`: OmxDvPrimingAdapterTest
-- `PhonePausedAwayTest.kt`: PhonePausedAwayTest
 - `PlaybackReportLineTest.kt`: PlaybackReportLineTest
 - `PlayerFilmForPhoneTest.kt`: PlayerFilmForPhoneTest
 - `PlayerNuTubeActionsTest.kt`: PlayerNuTubeActionsTest
@@ -2877,6 +2874,12 @@ shared helpers: `docs/HELPERS.md`.
 - `NuvioApplication.kt`: NuvioApplication
 - `SidebarLabels.kt`: SidebarLabelSizes, SidebarLabel()
 
+## tv/core/appsources
+
+- `AppSources.kt`: AppSourceTitle, AppSources
+- `JustWatchOffers.kt`: JustWatchOffers
+- `StreamingService.kt`: StreamingService, OfferKind, AppOffer, installedServices()
+
 ## tv/core/auth
 
 - `AccountLocalDataResetService.kt`: AccountLocalDataResetService
@@ -2966,6 +2969,10 @@ shared helpers: `docs/HELPERS.md`.
 - `PlaybackImageCache.kt`: PlaybackImageCache, PlaybackImageCacheBudget
 - `RememberImageRevalidationKey.kt`: rememberImageRevalidationKey()
 - `StaleWhileRevalidateCacheStrategy.kt`: StaleWhileRevalidateCacheStrategy, BoundedArtworkRevalidation, cachedResponseCanRevalidate(), StaleRevalidationResult, classifyRevalidationResponse()
+
+## tv/core/launcher
+
+- `AppForceStop.kt`: AppForceStop
 
 ## tv/core/logging
 
@@ -3140,6 +3147,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/core/sync
 
+- `AccountNote.kt`: AccountNote
 - `AddonSyncService.kt`: addonsNewToAccount(), AddonSyncService
 - `CollectionSyncService.kt`: CollectionSyncService
 - `HomeCatalogSettingsSyncService.kt`: SyncCatalogItem, SyncHomeCatalogPayload, mergeHomeCatalogSettingsJson(), HomeCatalogSettingsSyncService
@@ -3171,6 +3179,11 @@ shared helpers: `docs/HELPERS.md`.
 - `LibrarySyncLocalStore.kt`: LibrarySyncLocalStore
 - `LibrarySyncPaging.kt`: LIBRARY_SNAPSHOT_PAGE_SIZE, LIBRARY_DELTA_PAGE_SIZE, LIBRARY_MUTATION_BATCH_SIZE, collectOffsetPages(), consumeCursorPages(), forEachMutationBatch()
 - `LibrarySyncRemoteDataSource.kt`: LibrarySyncRemoteDataSource
+
+## tv/core/timelimit
+
+- `TimeLimitStore.kt`: TimeLimitStore
+- `TimeLimits.kt`: LockedHours, TimeRules, ExtraTime, TimeState, TimeLimits, lockedUntil(), nextLock()
 
 ## tv/core/tmdb
 
@@ -4201,6 +4214,10 @@ shared helpers: `docs/HELPERS.md`.
 - `MediaSettingsPages.kt`: MusicSettingsCategoryContent()
 - `MusicSession.kt`: MusicSession
 
+## tv/mobile
+
+- `MobileUnderBar.kt`: runsUnderBar(), PageLift, LocalPageLift, EndsAboveBar(), barEndRoom(), StartsClearOfBar(), standsOnBar(), MobileFootedPage(), liftsOverBar()
+
 ## tv/settings/sharing
 
 - `AccountSwitches.kt`: AccountSwitches
@@ -4548,6 +4565,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerNextEpisodeRules.kt`: PlayerNextEpisodeRules
 - `PlayerOverlayScaffold.kt`: PlayerOverlayScaffold()
 - `PlayerPercentResume.kt`: isPercentOnlyResume()
+- `PlayerPictureBack.kt`: PictureBackWatch, rebuildInPlace(), PICTURE_BACK_MS, PICTURE_LOADING_MS
 - `PlayerPlaybackAnalyticsDiagnostics.kt`: PlaybackMemorySnapshot, PlayerPlaybackAnalyticsDiagnostics, queuePlaybackRawEventLine(), flushPendingPlaybackRawEventLines(), findHttpStatus(), safeBufferedPercentage()
 - `PlayerPlaybackNetworking.kt`: PlayerPlaybackNetworking
 - `PlayerProgressFill.kt`: playerProgressFill()
@@ -4564,7 +4582,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerInitialization.kt`: StartupSubtitlePreparation, reinitializeCurrentStream(), initializePlayer(), resolveAutoInternalPlayerEngine()
 - `PlayerRuntimeControllerLifecycle.kt`: releasePlayer(), notifyAudioSessionUpdate()
 - `PlayerRuntimeControllerMetadata.kt`: fetchMetaDetails(), initializeCloudPlaybackSequence(), applyMetaDetails(), resolveDescription(), updateEpisodeDescription(), recomputeNextEpisode(), clearNextEpisodeAndCancelPostPlay(), applyRecomputedNextEpisode(), resetPostPlayOverlayState(), evaluatePostPlayOverlayVisibility(), +4
-- `PlayerRuntimeControllerMpv.kt`: attachMpvView(), initializeMpvPlayer(), releaseMpvPlayer(), pauseForLifecycle(), releaseForBackground(), releaseInStandby(), freePlayerUntilReturn(), isAppBackgroundStop(), takesOverFromLast(), resumeForLifecycle(), +18
+- `PlayerRuntimeControllerMpv.kt`: attachMpvView(), initializeMpvPlayer(), releaseMpvPlayer(), pauseForLifecycle(), releaseForBackground(), releaseInStandby(), isAppBackgroundStop(), takesOverFromLast(), resumeForLifecycle(), markMpvTracksStale(), +17
 - `PlayerRuntimeControllerMpvEvents.kt`: MpvEndFile, parseMpvEndFile(), isStaleMpvEndFile(), mpvErrorCodeForFileError(), MpvEventRelay, registerMpvEventRelay(), unregisterMpvEventRelay(), onMpvEvent(), onMpvLogLine(), handleMpvPlaybackError(), +13
 - `PlayerRuntimeControllerObservers.kt`: SubtitleFetchRequest, buildSubtitleFetchRequest(), fetchAddonSubtitlesNow(), fetchAddonSubtitles(), refreshSubtitlesForCurrentEpisode(), withStreamSidecarSubtitles(), filterToVisibleAddonSubtitles(), observeBlurUnwatchedEpisodes(), observeEpisodeOptionsOverlayStyle(), observeEpisodeWatchProgress(), +29
 - `PlayerRuntimeControllerParty.kt`: partyKey, canUseParty, isPartySynced, isPartyControlLocked, partyBlocksControl(), showPartyMessage(), showPartyPanel(), dismissPartyPanel(), toggleOwnPlayback(), ownSeekTarget(), +9
@@ -4711,9 +4729,14 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/profile
 
+- `AdminPinPage.kt`: AdminPinPage()
 - `ProfileSelectionScreen.kt`: ProfileSelectionSpacing, ProfileBackgroundArtwork, ProfileCardFocusEasing, ProfilePinLength, ProfileSelectionMode, ProfilePinOverlayState, AdminPinPurpose, ProfilePinEntryStage, ProfileSelectionScreen()
 - `ProfileSelectionViewModel.kt`: ProfileUpdateResult, CreateProfileResult, ProfileSelectionViewModel
 - `ProfileSettingsCopyDialogs.kt`: ProfileSettingsSourceDialog(), CopyProfileSettingsDialog()
+- `TimeLimitHost.kt`: TimeLimitHost()
+- `TimeLimitMenus.kt`: TimeLimitDialog(), TimeLimitMenus(), ExtraTimeMenu(), timeLimitsValue(), lengthLabel(), clockLabel()
+- `TimeLimitViewModel.kt`: TimeLimitViewModel
+- `TimeUpPage.kt`: TimeUpPage()
 
 ## tv/ui/screens/search
 

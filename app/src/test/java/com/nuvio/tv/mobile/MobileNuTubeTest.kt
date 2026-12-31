@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -13,6 +14,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -132,7 +134,7 @@ class MobileNuTubeTest {
     private fun shorts() = videos("Short", 5).map { it.copy(isShorts = true, badge = null, isLive = false, percentWatched = 0) }
     private fun channels() = videos("Channel", 8).mapIndexed { i, it -> it.copy(kind = YtKind.CHANNEL, videoId = null, author = null, meta = "1.2M subscribers", hasNew = i == 1, percentWatched = 0) }
 
-    private fun show(state: YtUiState) {
+    private fun show(state: YtUiState, bar: BarLook? = null) {
         viewModel._state.value = state.copy(loading = false, signedIn = true)
         val account = mockk<YouTubeAccountViewModel>(relaxed = true)
         every { account.state } returns MutableStateFlow(YouTubeAccountState(signedIn = true, checked = true, accountName = "Me"))
@@ -145,7 +147,8 @@ class MobileNuTubeTest {
             NuvioTheme {
                 CompositionLocalProvider(LocalViewModelStoreOwner provides owner) {
                     Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background).mobileSemanticTap()) {
-                        YouTubeScreen(onPlay = { played = it.videoId }, onPlayId = { _, _, _ -> }, onDownloads = {}, viewModel = viewModel)
+                        val page = @Composable { YouTubeScreen(onPlay = { played = it.videoId }, onPlayId = { _, _, _ -> }, onDownloads = {}, viewModel = viewModel) }
+                        if (bar == null) page() else UnderBar("youtube", bar) { CompositionLocalProvider(LocalViewModelStoreOwner provides owner) { page() } }
                     }
                 }
             }
@@ -179,6 +182,21 @@ class MobileNuTubeTest {
         assertEquals(411f, first.right.value, 1f)
         assertTrue(compose.onNodeWithText("Video 1", substring = true).getUnclippedBoundsInRoot().top >= first.bottom)
         look("home", 3)
+    }
+
+    @Test
+    fun `Home runs on under a floating bar, and its last video clears it`() {
+        show(YtUiState(rows = listOf(YtRow("Recommended", videos("Video", 3)))), BarLook(BarStyle.EXPANDED))
+        touch.picture(compose, "under-nutube-top")
+        repeat(6) { swipeUp() }
+        touch.picture(compose, "under-nutube-end")
+        val bar = compose.onNodeWithTag("bar").getUnclippedBoundsInRoot().top
+        val last = compose.onNodeWithText("Video 2", substring = true).getUnclippedBoundsInRoot()
+        assertTrue("$last above $bar", last.bottom <= bar)
+        compose.runOnUiThread { viewModel._state.value = viewModel._state.value.copy(tab = YtTab.SUBSCRIPTIONS) }
+        settle()
+        assertTrue("another page isn't moved up", compose.onNodeWithTag("page").getUnclippedBoundsInRoot().top >= 0.dp)
+        touch.picture(compose, "under-nutube-tab")
     }
 
     @Test

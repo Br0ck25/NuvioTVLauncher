@@ -84,7 +84,7 @@ internal fun PartyMessagesMenu(look: PartyLook, onChange: (PartyLook) -> Unit, o
         NuvioMenuRow(stringResource(R.string.party_chat_corner), { onChange(look.copy(corner = look.corner.next())) }, value = stringResource(look.corner.label))
         NuvioMenuRow(stringResource(R.string.party_chat_text_size), { onChange(look.copy(size = look.size.next())) }, value = stringResource(look.size.label))
         NuvioMenuRow(
-            stringResource(R.string.party_chat_background), { onChange(look.copy(background = PartyLook.BACKGROUNDS.firstOrNull { it > look.background } ?: PartyLook.BACKGROUNDS.first())) },
+            stringResource(R.string.party_chat_background), { onChange(look.nextBackground()) },
             value = stringResource(R.string.party_chat_percent, look.background)
         )
     }

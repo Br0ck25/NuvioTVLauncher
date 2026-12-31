@@ -51,6 +51,9 @@
     <string name="app_action_pin_to_sidebar">"Fastgør til sidebjælken"</string>
     <string name="app_action_unpin_from_sidebar">"Frigør fra sidebjælken"</string>
     <string name="launcher_app_open_failed">"Den app kan ikke åbnes"</string>
+    <string name="app_action_force_stop">"Tving til at standse"</string>
+    <string name="app_force_stop_done">"%1$s er standset"</string>
+    <string name="app_force_stop_fallback">"%1$s kunne ikke standses direkte. Åbner appoplysninger"</string>
     <string name="app_action_info">"Appoplysninger (afinstaller)"</string>
     <string name="app_action_move">"Flyt"</string>
     <string name="app_action_show_on_home">"Vis på Hjem"</string>

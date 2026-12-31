@@ -54,6 +54,9 @@
     <string name="app_action_pin_to_sidebar">"Pripnúť na bočný panel"</string>
     <string name="app_action_unpin_from_sidebar">"Odopnúť z bočného panela"</string>
     <string name="launcher_app_open_failed">"Túto aplikáciu sa nedá otvoriť"</string>
+    <string name="app_action_force_stop">"Vynútiť zastavenie"</string>
+    <string name="app_force_stop_done">"Zastavené: %1$s"</string>
+    <string name="app_force_stop_fallback">"%1$s sa nepodarilo zastaviť priamo. Otvárajú sa podrobnosti aplikácie"</string>
     <string name="app_action_info">"Podrobnosti aplikácie (odinštalovať)"</string>
     <string name="app_action_move">"Presunúť"</string>
     <string name="app_action_show_on_home">"Zobraziť na Domov"</string>

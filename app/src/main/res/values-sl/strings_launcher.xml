@@ -53,6 +53,9 @@
     <string name="app_action_pin_to_sidebar">"Pripni v stransko vrstico"</string>
     <string name="app_action_unpin_from_sidebar">"Odpni iz stranske vrstice"</string>
     <string name="launcher_app_open_failed">"Te aplikacije ni mogoče odpreti"</string>
+    <string name="app_action_force_stop">"Prisilno ustavi"</string>
+    <string name="app_force_stop_done">"Ustavljeno: %1$s"</string>
+    <string name="app_force_stop_fallback">"%1$s ni bilo mogoče ustaviti neposredno. Odpirajo se podatki o aplikaciji"</string>
     <string name="app_action_info">"O aplikaciji (odstranitev)"</string>
     <string name="app_action_move">"Premakni"</string>
     <string name="app_action_show_on_home">"Prikaži na strani Domov"</string>

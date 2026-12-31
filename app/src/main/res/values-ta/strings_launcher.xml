@@ -54,6 +54,9 @@
     <string name="app_action_pin_to_sidebar">"பக்கப்பட்டியில் பின் செய்"</string>
     <string name="app_action_unpin_from_sidebar">"பக்கப்பட்டியிலிருந்து நீக்கு"</string>
     <string name="launcher_app_open_failed">"அந்த ஆப்பைத் திறக்க முடியாது"</string>
+    <string name="app_action_force_stop">"உடனே நிறுத்து"</string>
+    <string name="app_force_stop_done">"%1$s நிறுத்தப்பட்டது"</string>
+    <string name="app_force_stop_fallback">"%1$s ஐ நேரடியாக நிறுத்த முடியவில்லை. ஆப் விவரங்கள் திறக்கப்படுகின்றன"</string>
     <string name="app_action_info">"ஆப் விவரங்கள் (நிறுவல் நீக்கம்)"</string>
     <string name="app_action_move">"நகர்த்து"</string>
     <string name="app_action_show_on_home">"முகப்பில் காட்டு"</string>

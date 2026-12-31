@@ -36,11 +36,13 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material.icons.filled.ChatBubble
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.FormatSize
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.LocalCafe
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.Opacity
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.StopCircle
 import androidx.compose.material.icons.filled.Tv
@@ -330,7 +332,11 @@ private fun PartyOptions(party: OnTvWatchParty, send: (PhoneSays) -> Unit, onDis
     val invite = "$title ${formatPartyCode(party.code)}\n${party.link}"
     Option(Icons.Default.Groups, stringResource(R.string.party_open_seat), stringResource(R.string.party_chat_invite_help)) { close { context.shareLink(invite, title) } }
     Option(Icons.Default.Tv, stringResource(R.string.party_chat_on_tv), value = stringResource(look.shown.label)) { show(look.copy(shown = look.shown.next())) }
-    if (look.onScreen) Option(Icons.Default.ChatBubble, stringResource(R.string.party_chat_corner), value = stringResource(look.corner.label)) { show(look.copy(corner = look.corner.next())) }
+    if (look.onScreen) {
+        Option(Icons.Default.ChatBubble, stringResource(R.string.party_chat_corner), value = stringResource(look.corner.label)) { show(look.copy(corner = look.corner.next())) }
+        Option(Icons.Default.FormatSize, stringResource(R.string.party_chat_text_size), value = stringResource(look.size.label)) { show(look.copy(size = look.size.next())) }
+        Option(Icons.Default.Opacity, stringResource(R.string.party_chat_background), value = stringResource(R.string.party_chat_percent, look.background)) { show(look.nextBackground()) }
+    }
     Option(Icons.Default.Notifications, stringResource(R.string.party_chat_quiet), stringResource(R.string.party_chat_quiet_help), on = look.quiet) { show(look.copy(quiet = !look.quiet)) }
     Option(Icons.Default.Movie, stringResource(R.string.party_chat_no_spoilers), stringResource(R.string.party_chat_no_spoilers_help), on = look.noSpoilers) { show(look.copy(noSpoilers = !look.noSpoilers)) }
     if (party.host) Option(Icons.Default.Pause, stringResource(R.string.party_host_only_title), on = party.hostOnly) { change(if (party.hostOnly) WatchPartyChange.EVERYONE else WatchPartyChange.ONLY_HOST) }

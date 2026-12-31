@@ -52,6 +52,9 @@
     <string name="app_action_pin_to_sidebar">"Sematkan ke Bilah Samping"</string>
     <string name="app_action_unpin_from_sidebar">"Lepas dari Bilah Samping"</string>
     <string name="launcher_app_open_failed">"Aplikasi itu tidak dapat dibuka"</string>
+    <string name="app_action_force_stop">"Paksa Berhenti"</string>
+    <string name="app_force_stop_done">"%1$s dihentikan"</string>
+    <string name="app_force_stop_fallback">"%1$s tidak dapat dihentikan langsung. Membuka detail aplikasi"</string>
     <string name="app_action_info">"Detail Aplikasi (Copot)"</string>
     <string name="app_action_move">"Pindahkan"</string>
     <string name="app_action_show_on_home">"Tampilkan di Beranda"</string>

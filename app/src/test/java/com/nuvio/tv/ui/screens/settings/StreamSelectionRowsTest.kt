@@ -107,6 +107,7 @@ class StreamSelectionRowsTest {
 
     @Test fun `Manual ends at Preload Next Episode Sources`() {
         open(StreamAutoPlayMode.MANUAL)
+        highlight(R.string.app_sources_title, "apps")
         highlight(R.string.autoplay_stream_selection, "manual-1")
         highlight(R.string.autoplay_preload_next_episode, "manual-2")
         assertEquals(0, rows(R.string.autoplay_reuse_last_link))

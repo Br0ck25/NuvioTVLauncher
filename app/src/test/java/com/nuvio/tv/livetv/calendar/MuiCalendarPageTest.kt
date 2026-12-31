@@ -124,6 +124,24 @@ class MuiCalendarPageTest {
         compose.assertTapsFit()
     }
 
+    @Test
+    @Config(qualifiers = "w411dp-h924dp-port-xhdpi")
+    fun `the month and the week end above a phone's floating bar`() {
+        var week by mutableStateOf(false)
+        compose.setContent { NuvioTheme { com.nuvio.tv.mobile.UnderBar("calendar", com.nuvio.tv.mobile.BarLook(com.nuvio.tv.mobile.BarStyle.EXPANDED)) { MuiTheme { MuiScale {
+            val first = androidx.compose.runtime.remember { androidx.compose.ui.focus.FocusRequester() }
+            if (week) MuiWeek(emptyList(), false, first, 0, null, { mockk(relaxed = true) }, {}) {}
+            else MuiMonth(emptyList(), false, first, 0, null, { mockk(relaxed = true) }) { _, _ -> }
+        } } } } }
+        for (page in listOf(false, true)) {
+            week = page
+            androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications()
+            settle()
+            val bar = compose.onNode(androidx.compose.ui.test.hasTestTag("bar")).fetchSemanticsNode().boundsInRoot.top
+            assertEquals("week: $page", bar, compose.onNode(androidx.compose.ui.test.hasTestTag("page")).fetchSemanticsNode().boundsInRoot.bottom, 2f)
+        }
+    }
+
     /** Many TVs crop the edge of the picture. */
     @Test
     fun `the month and the week end as far from the bottom as from the sides`() {

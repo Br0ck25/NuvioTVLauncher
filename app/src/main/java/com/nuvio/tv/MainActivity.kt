@@ -1436,7 +1436,7 @@ open class MainActivity : ComponentActivity() {
                                         selectedDrawerRoute = selectedDrawerRoute,
                                         hideBuiltInHeaders = hideBuiltInHeadersForFloatingPill,
                                         activeProfile = profiles.firstOrNull { it.id == activeProfileId },
-                                        onSelect = { optimisticRoute = it.route; navigateToDrawerRoute(navController, currentRoute, it.route) }
+                                        onSelect = { optimisticRoute = it.route; navigateToDrawerRoute(navController, navController.currentDestination?.route ?: currentRoute, it.route) } // A video left from the bar has gone by now
                                     )
                                 } else if (modernSidebarEnabled) {
                                     ModernSidebarScaffold(

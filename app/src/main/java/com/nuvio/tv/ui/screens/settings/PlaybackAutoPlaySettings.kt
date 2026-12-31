@@ -107,6 +107,14 @@ internal fun PlaybackStreamSelectionSection(
         expandSubtitleOnFocus = true
     )
 
+    SettingsToggleRow(
+        title = stringResource(R.string.app_sources_title),
+        subtitle = stringResource(R.string.app_sources_sub),
+        checked = settings.appSources,
+        onToggle = { onUpdate { setAppSources(!settings.appSources) } },
+        expandSubtitleOnFocus = true
+    )
+
     SettingsActionRow(
         title = stringResource(R.string.autoplay_stream_selection),
         subtitle = null,

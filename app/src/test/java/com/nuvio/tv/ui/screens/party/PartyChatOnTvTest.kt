@@ -131,6 +131,19 @@ class PartyChatOnTvTest {
         } }
     }
 
+    @Test fun `reactions are as large as the messages`() {
+        overlay()
+        val heights = PartyTextSize.entries.map { size ->
+            look = PartyLook(size = size)
+            listOf("😂" to "Mia", "😮" to "Theo", "🔥" to "Bartholomew the Third").forEach { (emoji, name) -> reactions.tryEmit(PartyReaction(emoji, name)); settle(400) }
+            screen.picture(compose, "party-reactions-$size".lowercase())
+            val height = compose.onNodeWithText("🔥").getBoundsInRoot().let { it.bottom - it.top }
+            settle(4_000)
+            height
+        }
+        assertTrue("$heights", heights[0] < heights[1] && heights[1] < heights[2])
+    }
+
     @Test fun `reactions float up and go`() {
         overlay()
         listOf("😂" to "Mia", "😮" to "Theo", "😂" to "Alex", "🔥" to "Mia").forEach { (emoji, name) -> reactions.tryEmit(PartyReaction(emoji, name)); settle(400) }

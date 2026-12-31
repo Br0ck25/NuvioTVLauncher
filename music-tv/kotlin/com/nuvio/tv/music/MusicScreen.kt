@@ -12,7 +12,6 @@ import com.nuvio.tv.ui.components.NuvioChoice
 import com.nuvio.tv.ui.components.MenuButton
 import androidx.compose.material.icons.filled.MusicNote
 import com.nuvio.tv.mobile.AppMark
-import com.nuvio.tv.mobile.AppBarLook
 import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.mobile.rememberAppBarOn
 import com.nuvio.tv.mobile.AppPage
@@ -115,7 +114,6 @@ import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import com.nuvio.tv.livetv.mui.muiNavPillInset
-import com.nuvio.tv.mobile.footOverBar
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.mobile.rememberTvParty
@@ -470,7 +468,11 @@ fun MusicScreen(
       Box(Modifier.fillMaxSize().menuReturn().pageBackground(NuvioTheme.colors.Page)) {
         MusicHeroBackdrop(hero)
         MusicPageBackdrop(pageArt)
-        Column(Modifier.fillMaxSize()) {
+        com.nuvio.tv.mobile.StartsClearOfBar(pages + state.search.query)
+        val player: (@Composable () -> Unit)? = if (playback.song != null && upright) { {
+            MusicMiniPlayer(playback, onOpen = { showSettings = false; showNowPlaying = true }, onStopAndClear = { MusicPlaybackService.stopAndClear(context) })
+        } } else null
+        com.nuvio.tv.mobile.MobileFootedPage(player) { Column(Modifier.fillMaxSize()) {
             // Upright, these pages have only their own name and Back at the top.
             val servicePage = showIntegrations || showSources || showWebDav || showNavidrome || showEmby
             if (!(servicePage && rememberIsMobileView())) MusicTopNavigation(
@@ -788,10 +790,7 @@ fun MusicScreen(
                     )
                 } }
             }
-            if (playback.song != null && rememberIsMobileView()) MusicMiniPlayer(
-                playback, onOpen = { showSettings = false; showNowPlaying = true }, onStopAndClear = { MusicPlaybackService.stopAndClear(context) }, modifier = Modifier.footOverBar()
-            )
-        }
+        } }
       }
     }
 
@@ -971,7 +970,7 @@ private val MusicTopTabs = listOf(
 /** Puts Music's pages in a phone's bar, with a music note on Home and Search. */
 @Composable
 internal fun MusicBarPages(open: MusicTab, searching: Boolean, onOpen: (Int) -> Unit) =
-    AppBarPages(Screen.Music.route, AppBarLook(Icons.Default.MusicNote, MusicPalette.Bar), MusicBarTabs.map { (tab, icon) ->
+    AppBarPages(Screen.Music.route, Icons.Default.MusicNote, MusicBarTabs.map { (tab, icon) ->
         val mark = when (tab) { MusicTab.HOME -> AppMark.CORNER; MusicTab.SEARCH -> AppMark.LENS; else -> null }
         AppPage(stringResource(tab.titleRes), icon, if (tab == MusicTab.SEARCH) searching else !searching && open == tab, mark)
     }, onOpen)

@@ -53,6 +53,9 @@
     <string name="app_action_pin_to_sidebar">"Fixează în bara laterală"</string>
     <string name="app_action_unpin_from_sidebar">"Anulează fixarea din bara laterală"</string>
     <string name="launcher_app_open_failed">"Aplicația nu poate fi deschisă"</string>
+    <string name="app_action_force_stop">"Oprește forțat"</string>
+    <string name="app_force_stop_done">"%1$s a fost oprită"</string>
+    <string name="app_force_stop_fallback">"%1$s nu a putut fi oprită direct. Se deschid detaliile aplicației"</string>
     <string name="app_action_info">"Detalii aplicație (dezinstalare)"</string>
     <string name="app_action_move">"Mută"</string>
     <string name="app_action_show_on_home">"Afișează în Acasă"</string>

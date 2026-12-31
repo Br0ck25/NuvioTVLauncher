@@ -16,6 +16,7 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -49,6 +50,13 @@ object NuTubeUpright {
 
     /** What the full-screen button chose: true sideways, false upright, null as the phone is held. */
     var sideways by mutableStateOf<Boolean?>(null)
+
+    /** Leaves the upright video for a page picked in the phone's bar at the bottom; null while no such video is on screen. */
+    internal var leave by mutableStateOf<(() -> Unit)?>(null)
+    /** One of the player's panels (comments, playlists, sound) is open and has the page down to its foot. */
+    internal var panelOpen by mutableStateOf(false)
+    /** Sheets open over the page ([NuTubeRisingSheet]): the bar goes while there is one. */
+    internal var sheets by mutableIntStateOf(0)
 
     /** Back on a phone's nuTube video, as in the YouTube app: out of full screen, then on in the small window. True when it did that. [asked]: by a button that says so. */
     fun back(asked: Boolean = false): Boolean {

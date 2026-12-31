@@ -14,7 +14,7 @@ anything a finger does. On a TV every hook below does nothing. All mobile code l
 | `MobileScaffold.kt` | The bottom bar that replaces the side menu: four pages with their names (Home, Search, Library, Live TV; nuTube, Sports, Music or Calendar step in for one that is off the menu), then More (`MobileMoreSheet`): the profile with Settings, and the other pages. Apps page left out; Search below the status bar |
 | `MobileStatusBar.kt` | A menu or dialog leaves the status bar as the page has it (`rememberStatusBarShown`, `KeepStatusBar`): use both in every new kind of window |
 | `MobileBarStyle.kt` | How the bar looks (Settings › Menu Bar › Navigation Bar): Standard, or the official phone app's Adaptive, Always Expanded, Always Compact and Classic; its buttons, and the preview |
-| `MobileAppBar.kt` | "Contextual Menu Bar": nuTube's and Music's own pages in the bar (`AppBarPages`, called by the page), Browse for those that don't fit; their icons' marks and the bar's tint are `AppBarIcon.kt` |
+| `MobileAppBar.kt` | "Contextual Menu Bar": nuTube's and Music's own pages in the bar (`AppBarPages`, called by the page), Browse for those that don't fit; their icons' marks are `AppBarIcon.kt` |
 | `PhoneOwnMenu.kt`, `PhoneMenuStart.kt`, `SameMenuRow.kt` | The phone's own menu, its start from the synced one, and the switch to follow the TV instead |
 | `MobileSheet.kt` | A menu that slides up from the bottom (`MobileSheet`, `MobileSheetRow`): the look for a phone's menus |
 | `MobileDetailHero.kt` | What stands under a title's logo on a phone, kept short: facts, Play, four named buttons, three ratings, three lines of the story; the rest behind More (`mobileActions`) |
@@ -35,6 +35,7 @@ anything a finger does. On a TV every hook below does nothing. All mobile code l
 | `MobileFolderPage.kt` | A collection's page: Back and its title, sliding up over its picture as you scroll |
 | `MobileHeroSwipe.kt` | `mobileHeroSwipe`: a swipe turns Home's hero (sideways); `rememberTouchHome`: Home's hero and rows scroll as one page |
 | `MobileRowStart.kt` | `MobileRowShowsNewFirst`: Continue Watching goes to its start when a new card is first |
+| `MobileUnderBar.kt` | Pages run on under a floating bar. A new page needs nothing for it, unless it fills its height without scrolling (`EndsAboveBar`), has a list under a video (`barEndRoom`) or something fixed at its foot (`MobileFootedPage`, `standsOnBar`) |
 | `MobileBarRoom.kt` | The room pages keep for the bottom bar (`LocalMobileBarRoom`) and the clock |
 | `MobileBackRow.kt` | The Back button beside the title of every page opened from another one (`backInTitle()`; above a page with no title), and of a page inside a page (`MobileInnerPage()`, one line in it); beside the menu's pill where that shows, and in nuTube's own top line (`beside = true`), where the video and Shorts have it too. Upright, Discover has none (`routesWithoutBackRow`) |
 | `MobileTopLine.kt` | The top of every page upright: tabs that slide, the page's buttons fixed at the end, no page name |

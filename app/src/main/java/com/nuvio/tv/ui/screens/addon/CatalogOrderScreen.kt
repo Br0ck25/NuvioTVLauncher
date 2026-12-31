@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.addon
 
+import com.nuvio.tv.mobile.standsOnBar
 import com.nuvio.tv.mobile.rememberIsCompact
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.mobile.rowDragHandle
@@ -263,6 +264,7 @@ fun CatalogOrderScreen(
             exit = fadeOut(),
             modifier = Modifier
                 .align(Alignment.BottomCenter)
+                .standsOnBar()
                 .padding(horizontal = side, vertical = NuvioTheme.spacing.xl),
         ) {
             val visibleMessage = pinnedNoticeMessage ?: return@AnimatedVisibility

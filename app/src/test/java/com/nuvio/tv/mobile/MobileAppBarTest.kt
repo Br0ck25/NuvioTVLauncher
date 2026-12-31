@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -60,7 +61,7 @@ class MobileAppBarTest {
     private fun text(id: Int) = context.getString(id)
 
     @Before fun touchscreen() = touch.touch()
-    @After fun clear() { MobileAppBar.app = null; MobileAppBar.set(context, true) }
+    @After fun clear() { MobileAppBar.app = null; MobileAppBar.under = null; MobileAppBar.wanted = null; MobileAppBar.set(context, true) }
 
     private fun settle() = repeat(14) { compose.mainClock.advanceTimeBy(100); Thread.sleep(20); compose.waitForIdle() }
 
@@ -112,6 +113,26 @@ class MobileAppBarTest {
     fun `on a tablet held upright`() = nuTube("tablet")
 
     @Test
+    fun `over an upright video the bar stays, and a page picked there opens once the video is left`() {
+        var state by mutableStateOf(YtUiState(tab = YtTab.HOME, signedIn = true))
+        var watching by mutableStateOf(false)
+        compose.mainClock.autoAdvance = false
+        compose.setContent { NuvioTheme { Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
+            if (!watching) NuTubeBarPages(YtTab.entries.toList(), state, NuTubeSearchState()) { state = state.copy(tab = it) }
+            (if (watching) MobileAppBar.overVideo { watching = false } else MobileAppBar.app)?.let { MobileAppPagesBar(it, onMore = {}, Modifier.align(Alignment.BottomCenter)) }
+        } } }
+        settle()
+        watching = true
+        settle()
+        compose.onNodeWithText(text(R.string.nutube_tab_home)).assertIsSelected()
+        compose.onNodeWithText(text(R.string.nutube_tab_subscriptions)).performClick()
+        settle()
+        assertFalse(watching)
+        assertEquals(YtTab.SUBSCRIPTIONS, state.tab)
+        assertEquals(null, MobileAppBar.wanted)
+    }
+
+    @Test
     fun `More has Nuvio's pages under its name`() {
         val pages = listOf("library" to R.string.nav_library, "search" to R.string.nav_search, "home" to R.string.nav_home, "discover" to R.string.nav_discover)
             .map { (route, label) -> DrawerItem(route, text(label), iconRes = R.raw.sidebar_library) }
@@ -131,8 +152,9 @@ class MobileAppBarTest {
             DrawerItem("youtube", "nuTube", iconRes = R.raw.sidebar_nutube), DrawerItem("music", "Music", icon = Icons.Default.LibraryMusic))
         var app by mutableStateOf<List<AppPages>>(emptyList())
         var step by mutableStateOf(0)
+        var look by mutableStateOf(BarLook(BarStyle.STANDARD))
         compose.mainClock.autoAdvance = false
-        compose.setContent { NuvioTheme { Column(Modifier.fillMaxSize().background(NuvioTheme.colors.Background), Arrangement.spacedBy(NuvioTheme.spacing.xl)) {
+        compose.setContent { NuvioTheme { CompositionLocalProvider(LocalBarLook provides look) { Column(Modifier.fillMaxSize().background(NuvioTheme.colors.Background), Arrangement.spacedBy(NuvioTheme.spacing.xl)) {
             MobileBottomBar(nuvio, "home", moreSelected = false, onSelect = {}, onMore = {})
             when (step) {
                 0 -> NuTubeBarPages(YtTab.entries.toList(), YtUiState(tab = YtTab.HOME, signedIn = true), NuTubeSearchState()) {}
@@ -140,7 +162,7 @@ class MobileAppBarTest {
                 2 -> com.nuvio.tv.music.MusicBarPages(MusicTab.HOME, searching = true) {}
             }
             app.forEach { MobileAppPagesBar(it, onMore = {}) }
-        } } }
+        } } } }
         repeat(3) {
             settle()
             compose.runOnIdle { app = app + MobileAppBar.app!!; step++ }
@@ -148,7 +170,11 @@ class MobileAppBarTest {
         settle()
         assertEquals(listOf("youtube", "music", "music"), app.map { it.route })
         assertEquals(listOf(AppMark.CORNER, AppMark.LENS), app[1].pages.mapNotNull { it.mark })
-        touch.picture(compose, "appbar-three")
+        BarStyle.entries.forEach { style ->
+            compose.runOnIdle { look = BarLook(style) }
+            settle()
+            touch.picture(compose, "appbar-three-${style.key}")
+        }
     }
 
     @Test

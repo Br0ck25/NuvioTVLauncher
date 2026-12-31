@@ -108,6 +108,7 @@ import com.nuvio.tv.data.local.setPreloadNextEpisodeSources
 import com.nuvio.tv.data.local.setRememberAudioDelayPerDevice
 import com.nuvio.tv.data.local.setRememberVideoZoom
 import com.nuvio.tv.data.local.setResolutionMatchingEnabled
+import com.nuvio.tv.data.local.setAppSources
 import com.nuvio.tv.data.local.setBestMatch
 import com.nuvio.tv.data.local.setLoadBeforePlay
 import com.nuvio.tv.data.local.setSecondaryPreferredAudioLanguage
@@ -792,6 +793,10 @@ class PlaybackSettingsViewModel @Inject constructor(
 
     suspend fun setLoadBeforePlay(enabled: Boolean) {
         playerSettingsDataStore.setLoadBeforePlay(enabled)
+    }
+
+    suspend fun setAppSources(enabled: Boolean) {
+        playerSettingsDataStore.setAppSources(enabled)
     }
 
     suspend fun setBestMatch(enabled: Boolean) {

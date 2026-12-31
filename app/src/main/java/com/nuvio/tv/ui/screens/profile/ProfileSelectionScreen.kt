@@ -127,7 +127,7 @@ internal sealed interface ProfilePinOverlayState {
 }
 
 /** Why the primary profile's PIN is being asked for. */
-internal enum class AdminPinPurpose { AddProfile, Settings, ChangeLock }
+internal enum class AdminPinPurpose { AddProfile, Settings, ChangeLock, TimeLimits, AddTime }
 
 internal enum class ProfilePinEntryStage {
     Create,
@@ -162,6 +162,9 @@ fun ProfileSelectionScreen(
     val addProfileLockSetting by guard.addProfileLockSetting.collectAsState()
     val settingsLockSetting by guard.settingsLockSetting.collectAsState()
     val primaryHasPin by guard.primaryHasPin.collectAsState()
+    val timeLimits: TimeLimitViewModel = hiltViewModel()
+    val profileLimits by timeLimits.limits.collectAsState()
+    var timeLimitsFor by remember { mutableStateOf<UserProfile?>(null) }
     val avatarImageUrlsById = remember(avatarCatalog, profiles) {
         buildMap {
             avatarCatalog.forEach { avatar -> put(avatar.id, avatar.imageUrl) }
@@ -751,6 +754,26 @@ fun ProfileSelectionScreen(
                     )
                 }
 
+                if (!profile.isPrimary && primaryForLocks != null) {
+                    NuvioMenuRow(
+                        stringResource(R.string.time_limits_title),
+                        value = timeLimitsValue(profileLimits.rulesOf(profile.id)),
+                        description = stringResource(R.string.time_limits_description, primaryForLocks.name),
+                        onClick = {
+                            longPressedProfile = null
+                            pinOverlayError = null
+                            // The limits are opened with the main profile's PIN, so it needs one first.
+                            if (primaryHasPin) {
+                                afterAdminPin = { timeLimitsFor = profile }
+                                pinOverlayState = ProfilePinOverlayState.AdminUnlock(primaryForLocks, AdminPinPurpose.TimeLimits)
+                            } else {
+                                afterPinSet = { timeLimitsFor = profile }
+                                pinOverlayState = ProfilePinOverlayState.Set(primaryForLocks)
+                            }
+                        }
+                    )
+                }
+
                 if (!profile.isPrimary) {
                     NuvioMenuRow(
                         stringResource(R.string.profile_delete),
@@ -766,6 +789,16 @@ fun ProfileSelectionScreen(
                     )
                 }
             }
+        }
+
+        timeLimitsFor?.let { profile ->
+            TimeLimitDialog(
+                profile = profile,
+                primaryName = profiles.firstOrNull { it.isPrimary }?.name.orEmpty(),
+                model = timeLimits,
+                onAdded = { profileActionMessage = context.getString(R.string.time_limits_added, profile.name) },
+                onDismiss = { timeLimitsFor = null }
+            )
         }
 
         settingsCopyTarget?.let { targetProfile ->
@@ -830,6 +863,7 @@ fun ProfileSelectionScreen(
                     text = stringResource(R.string.profile_delete_btn),
                     onClick = {
                         viewModel.deleteProfile(profile.id)
+                        timeLimits.forget(profile.id)
                         profileToDelete = null
                     },
                     modifier = Modifier

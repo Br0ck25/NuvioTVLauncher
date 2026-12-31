@@ -86,7 +86,8 @@ internal class RisingSheet(
  */
 @Composable
 internal fun BoxScope.NuTubeRisingSheet(onClose: () -> Unit, content: @Composable RisingSheet.() -> Unit) {
-    com.nuvio.tv.mobile.MobileFillsPage(); com.nuvio.tv.mobile.NoMobileVideoBar()
+    com.nuvio.tv.mobile.MobileFillsPage()
+    androidx.compose.runtime.DisposableEffect(Unit) { NuTubeUpright.sheets++; onDispose { NuTubeUpright.sheets-- } }
     KeyboardMovesOnlyTheSheet()
     val scope = rememberCoroutineScope()
     val down = remember { Animatable(1f) }

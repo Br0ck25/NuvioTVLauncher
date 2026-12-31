@@ -478,6 +478,7 @@ internal object SharingStrings {
         "profile:player_settings/parallel_connection_count" to R.string.sharing_f_profile_player_settings_parallel_connection_count,
         "profile:player_settings/parallel_network_enabled" to R.string.sharing_f_profile_player_settings_parallel_network_enabled,
         "profile:player_settings/persist_audio_amplification" to R.string.sharing_f_profile_player_settings_persist_audio_amplification,
+        "profile:player_settings/app_sources" to R.string.app_sources_title,
         "profile:player_settings/preload_next_episode_sources" to R.string.sharing_f_profile_player_settings_preload_next_episode_sources,
         "profile:player_settings/resolution_matching_enabled" to R.string.sharing_f_profile_player_settings_resolution_matching_enabled,
         "profile:player_settings/retain_back_buffer_from_keyframe" to R.string.sharing_f_profile_player_settings_retain_back_buffer_from_keyframe,

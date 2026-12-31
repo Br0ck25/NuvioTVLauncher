@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -90,10 +91,11 @@ internal fun NavGraphBuilder.mobilePage(
     inner.wanted = back && !beside && !inLine
     val above = inner.wanted && inner.titles == 0
     val top = status + if (above) MOBILE_BACK_ROW else 0.dp
-    val under = room?.floating?.takeIf { runsUnderBar(route) }
-    val foot = if (under == null) room?.height ?: 0.dp else 0.dp
+    val lift = remember { PageLift() }
+    val under = room?.floating?.takeIf { runsUnderBar(route) && lift.above == 0 }
     val roomPx = with(LocalDensity.current) { (room?.height ?: 0.dp).toPx() }
-    val lift = remember(roomPx) { BarLift(roomPx) }
+    SideEffect { lift.bar = if (under != null) roomPx else 0f }
+    val foot = if (under == null) room?.height ?: 0.dp else 0.dp
     // Back from a page opened over another returns to that one; some menu pages opened the side menu instead.
     val menu = LocalOpenSidebar.current
     val leave: () -> Unit = if (opened && nav != null) { { nav.popBackStack() } } else menu
@@ -106,15 +108,18 @@ internal fun NavGraphBuilder.mobilePage(
             // Pages that keep clear by themselves (statusBarsPadding) don't do it twice.
             .then(if (clear && bar?.fullScreen == false) Modifier.consumeWindowInsets(WindowInsets.statusBars) else Modifier)
             .then(if (room != null) Modifier.consumeWindowInsets(PaddingValues(bottom = room.height)) else Modifier)
-            .then(if (under != null && room != null) Modifier.liftsOverBar(under, roomPx, lift) else Modifier),
+            .then(if (under != null && room != null) Modifier.liftsOverBar(under, if (lift.ownEnds > 0) 0f else roomPx, lift) else Modifier),
         propagateMinConstraints = room == null
     ) {
         Box(Modifier.padding(top = top - status), propagateMinConstraints = room == null) {
             CompositionLocalProvider(
-                LocalStatusBarRoom provides statusBarRoom, LocalMobileInnerPages provides inner, LocalOpenSidebar provides leave,
-                LocalBackBesidePill provides backEnd, LocalBackInTopLine provides inLine, LocalBarLift provides lift.takeIf { under != null },
+                LocalStatusBarRoom provides statusBarRoom, LocalMobileInnerPages provides inner, LocalPageLift provides lift, LocalOpenSidebar provides leave,
+                LocalBackBesidePill provides backEnd, LocalBackInTopLine provides inLine,
                 LocalPageHasPill provides (pillPage && (pillAlways || route != "search")) // A TV has none on Search
-            ) { page.content(entry) }
+            ) {
+                StartsClearOfBar(inner.open)
+                page.content(entry)
+            }
         }
         if (back && (beside || inLine || above)) Box { MobileBackButton(if (beside) Modifier.backBesidePill(backEnd) else if (inLine) Modifier.padding(top = NuvioTheme.spacing.sm) else Modifier, onPicture = inLine) } // Its own size, whatever the page's
     }

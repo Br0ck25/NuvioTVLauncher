@@ -10,9 +10,12 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.swipe
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performScrollToNode
 import com.nuvio.tv.ui.screens.settings.SettingsScreenHarness
+import com.nuvio.tv.ui.components.picture
 import com.nuvio.tv.ui.screens.settings.SettingsTestApp
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -65,6 +68,20 @@ class PhoneSettingsPagesTest {
     @Test fun `Layout`() = openAndBack("Layout")
 
     @Test fun `Playback`() = openAndBack("Playback")
+
+    @Test
+    fun `the list runs on under a floating bar, and its last rows clear it`() {
+        val harness = SettingsScreenHarness()
+        compose.setContent { com.nuvio.tv.ui.theme.NuvioTheme { UnderBar("settings", BarLook(BarStyle.EXPANDED)) { harness.Content() } } }
+        settle()
+        compose.picture("under-settings-top")
+        fun edge(tag: String) = compose.onNode(hasTestTag(tag)).fetchSemanticsNode().positionInRoot.y
+        val rest = edge("page")
+        repeat(12) { compose.onNode(hasTestTag("page")).performTouchInput { swipe(center, center.copy(y = center.y - 700f), 250) }; settle() }
+        compose.picture("under-settings-end")
+        assertTrue("moved up to clear the bar", edge("page") < rest)
+        assertTrue("the last one is above the bar", shown("Cameras").maxOf { it.bottom } <= edge("bar"))
+    }
 
     @Test
     fun `a scrolled list stays where it was`() {

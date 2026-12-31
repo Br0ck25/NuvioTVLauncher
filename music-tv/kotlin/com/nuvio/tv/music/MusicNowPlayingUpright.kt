@@ -247,10 +247,10 @@ private fun SungNow(lyrics: MusicLyricsViewModel.State?, positionMs: Long, onCli
 
 /** What is playing, along the bottom of Music's pages on an upright phone. A tap opens Now Playing; holding it stops the music and clears the queue. */
 @Composable
-internal fun MusicMiniPlayer(playback: MusicPlayerStore.State, onOpen: () -> Unit, onStopAndClear: () -> Unit, modifier: Modifier = Modifier) {
+internal fun MusicMiniPlayer(playback: MusicPlayerStore.State, onOpen: () -> Unit, onStopAndClear: () -> Unit) {
     val song = playback.song ?: return
     Row(
-        modifier.padding(horizontal = 12.dp, vertical = 6.dp).fillMaxWidth().musicPanel()
+        Modifier.padding(horizontal = 12.dp, vertical = 6.dp).fillMaxWidth().musicPanel()
             .combinedClickable(role = Role.Button, onClickLabel = stringResource(R.string.music_p2_open), onLongClick = onStopAndClear, onClick = onOpen)
             .padding(start = 8.dp, top = 6.dp, bottom = 6.dp, end = 6.dp),
         Arrangement.spacedBy(12.dp), Alignment.CenterVertically

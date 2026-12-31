@@ -21,7 +21,10 @@ data class PartyLook(
     /** Messages and reactions go over the picture. */
     val onScreen: Boolean get() = !quiet && shown != PartyShown.PHONE
 
-    companion object { val BACKGROUNDS = listOf(40, 55, 70, 85, 100) }
+    /** With the next darkness behind the messages, and the lightest again after the darkest. */
+    fun nextBackground(): PartyLook = copy(background = BACKGROUNDS.firstOrNull { it > background } ?: BACKGROUNDS.first())
+
+    private companion object { val BACKGROUNDS = listOf(40, 55, 70, 85, 100) }
 }
 
 /** The saved [PartyLook]; [of] gives the one everything shares. No Spoilers follows the user to other devices; the rest is this TV's own. */

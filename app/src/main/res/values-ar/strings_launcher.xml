@@ -59,6 +59,9 @@
     <string name="app_action_pin_to_sidebar">"تثبيت في الشريط الجانبي"</string>
     <string name="app_action_unpin_from_sidebar">"إلغاء التثبيت من الشريط الجانبي"</string>
     <string name="launcher_app_open_failed">"لا يمكن فتح هذا التطبيق"</string>
+    <string name="app_action_force_stop">"فرض الإيقاف"</string>
+    <string name="app_force_stop_done">"تم إيقاف %1$s"</string>
+    <string name="app_force_stop_fallback">"تعذّر إيقاف %1$s مباشرةً. جارٍ فتح تفاصيل التطبيق"</string>
     <string name="app_action_info">"تفاصيل التطبيق (إلغاء التثبيت)"</string>
     <string name="app_action_move">"نقل"</string>
     <string name="app_action_show_on_home">"إظهار في الرئيسية"</string>

@@ -737,6 +737,7 @@ internal fun MuiWeek(
                 MuiPill(stringResource(R.string.iptv_calendar_this_week), selected = false, small = true, onClick = { runCatching { prevFocus.requestFocus() }; start = thisWeek })
             }
         }
+        com.nuvio.tv.mobile.EndsAboveBar()
         Row(Modifier.weight(1f).fillMaxWidth().padding(bottom = MuiMargin), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             for (d in 0 until 7) {
                 val day = start.plusDays(d.toLong())
@@ -863,6 +864,7 @@ internal fun MuiMonth(
                     )
                 }
             }
+            com.nuvio.tv.mobile.EndsAboveBar()
             Column(Modifier.weight(1f).fillMaxWidth().keepFocusIn(down = true), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 for (w in 0 until weeks) {
                     Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {

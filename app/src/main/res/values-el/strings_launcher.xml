@@ -54,6 +54,9 @@
     <string name="app_action_pin_to_sidebar">"Καρφίτσωμα στην πλευρική μπάρα"</string>
     <string name="app_action_unpin_from_sidebar">"Ξεκαρφίτσωμα από την πλευρική μπάρα"</string>
     <string name="launcher_app_open_failed">"Δεν είναι δυνατό το άνοιγμα αυτής της εφαρμογής"</string>
+    <string name="app_action_force_stop">"Αναγκαστική διακοπή"</string>
+    <string name="app_force_stop_done">"Διακόπηκε: %1$s"</string>
+    <string name="app_force_stop_fallback">"Δεν ήταν δυνατή η απευθείας διακοπή: %1$s. Άνοιγμα στοιχείων εφαρμογής"</string>
     <string name="app_action_info">"Στοιχεία εφαρμογής (απεγκατάσταση)"</string>
     <string name="app_action_move">"Μετακίνηση"</string>
     <string name="app_action_show_on_home">"Εμφάνιση στην Αρχική"</string>

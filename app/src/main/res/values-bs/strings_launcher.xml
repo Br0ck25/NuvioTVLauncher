@@ -51,6 +51,9 @@
     <string name="app_action_pin_to_sidebar">"Zakači na bočnu traku"</string>
     <string name="app_action_unpin_from_sidebar">"Otkači s bočne trake"</string>
     <string name="launcher_app_open_failed">"Ta aplikacija se ne može otvoriti"</string>
+    <string name="app_action_force_stop">"Prisilno zaustavi"</string>
+    <string name="app_force_stop_done">"Aplikacija %1$s je zaustavljena"</string>
+    <string name="app_force_stop_fallback">"%1$s se ne može zaustaviti direktno. Otvaraju se podaci o aplikaciji"</string>
     <string name="app_action_info">"O aplikaciji (deinstalacija)"</string>
     <string name="app_action_move">"Pomjeri"</string>
     <string name="app_action_show_on_home">"Prikaži na Početnoj"</string>

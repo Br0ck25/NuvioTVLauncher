@@ -1,6 +1,28 @@
 package com.nuvio.tv.youtube
 
 import android.app.Application
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.hasScrollToIndexAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
+import androidx.compose.ui.unit.dp
+import com.nuvio.tv.mobile.BarLook
+import com.nuvio.tv.mobile.BarStyle
+import com.nuvio.tv.mobile.LocalBarLook
+import com.nuvio.tv.mobile.LocalMobileBarRoom
+import com.nuvio.tv.mobile.MobileAppBar
+import com.nuvio.tv.mobile.MobileAppPagesBar
+import com.nuvio.tv.mobile.MobileBarRoom
+import org.junit.Assert.assertTrue
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -180,4 +202,35 @@ class NuTubeUprightPageTest {
     @Test
     @Config(qualifiers = "w800dp-h1280dp-port-xhdpi")
     fun `an upright tablet has related videos two across`() = relatedPage("upright related tablet")
+
+    /** With the video's place on top, as on the phone. */
+    private fun withBar(style: BarStyle, name: String) {
+        val related = (1..8).map { YtItem(kind = YtKind.VIDEO, videoId = "r$it", title = "Related Video $it", author = "Channel $it", thumbnail = null, badge = "4:05", isLive = false, channelId = null, percentWatched = 0, source = io.mockk.mockk(relaxed = true)) }
+        MobileAppBar.setStyle(RuntimeEnvironment.getApplication(), style)
+        compose.mainClock.autoAdvance = false
+        compose.setContent { NuvioTheme { Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
+            CompositionLocalProvider(LocalMobileBarRoom provides MobileBarRoom(76.dp)) {
+                Column {
+                    Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f).background(Color.Black))
+                    NuTubeUprightPage(YtPlayerState(info = info, comments = comments, related = related), "", actions)
+                }
+            }
+            NuTubeBarPages(YtTab.entries.toList(), YtUiState(tab = YtTab.HOME, signedIn = true), NuTubeSearchState()) {}
+            CompositionLocalProvider(LocalBarLook provides BarLook(style)) {
+                Box(Modifier.align(Alignment.BottomCenter).testTag("bar")) { MobileAppBar.app?.let { MobileAppPagesBar(it, onMore = {}) } }
+            }
+        } } }
+        settle()
+        compose.picture("$name top")
+        val list = compose.onNode(hasScrollToIndexAction() and hasAnyDescendant(hasText("Related Video", substring = true)))
+        repeat(16) { list.performTouchInput { swipeUp(startY = centerY, durationMillis = 100) }; settle(600) }
+        compose.picture("$name end")
+        val last = compose.onNodeWithText("Related Video 8", substring = true, useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+        val bar = compose.onNodeWithTag("bar").fetchSemanticsNode().boundsInRoot
+        assertTrue("the last video ends at ${last.bottom}, under the bar at ${bar.top}", last.bottom <= bar.top)
+    }
+
+    @Test fun `the last video scrolls clear of the bar`() = withBar(BarStyle.STANDARD, "upright bar")
+
+    @Test fun `the last video scrolls clear of the floating bar`() = withBar(BarStyle.EXPANDED, "upright pill")
 }

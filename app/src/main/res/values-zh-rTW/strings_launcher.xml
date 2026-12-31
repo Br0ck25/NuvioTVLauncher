@@ -54,6 +54,9 @@
     <string name="app_action_pin_to_sidebar">"釘選到側邊欄"</string>
     <string name="app_action_unpin_from_sidebar">"從側邊欄取消釘選"</string>
     <string name="launcher_app_open_failed">"無法開啟該應用程式"</string>
+    <string name="app_action_force_stop">"強制停止"</string>
+    <string name="app_force_stop_done">"已停止 %1$s"</string>
+    <string name="app_force_stop_fallback">"無法直接停止 %1$s，正在開啟應用程式詳情"</string>
     <string name="app_action_info">"應用程式詳情（解除安裝）"</string>
     <string name="app_action_move">"移動"</string>
     <string name="app_action_show_on_home">"在首頁顯示"</string>

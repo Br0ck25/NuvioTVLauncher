@@ -6,13 +6,14 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Hold OK on an app and pick Force Stop to close it completely, without going through Android's settings. Where that can't be done, the app's own page in Android's settings opens instead. (Thanks to HeliumMarcos.)
 - Picking a profile on a new device no longer leaves the remote's arrows dead on Home.
 - Phones: "Who's watching?" scrolls, so every profile can be reached.
-- Phones: under an upright nuTube video there is now the menu bar. Its buttons send the video to the small window and open their page.
 - Phones: the arrow on an upright nuTube video points down, and sends the video to the small window.
 - Phones: Home, nuTube and Music have the same line at the top: the name, your picture and the settings.
-- Phones: with a floating Navigation Bar, every page now scrolls on behind it, not only Home and Library.
-- Phones: a nuTube video you paused before leaving Nuvio is loaded again when you come back after a while, so it can't play on black and silent.
+- nuTube on phones: the menu bar stays while you watch a video upright. Pick a page there and the video goes on in the small window. Full screen still has no bar.
+- Phones: a video you paused before switching to another app should no longer come back black and stuck. If its picture doesn't return within a few seconds, it starts again where you left it.
+- Source pages list the streaming apps on your device that have the title, such as Netflix or Prime Video, after your other sources. Pick one and it opens there. Turn it off with Streaming Apps on Source Pages in the playback settings.
 - Music: Emby, Jellyfin, Music Sources and the Gemini key can be set up from your phone. Pick Link With Phone and scan the code, as Last.fm, ListenBrainz, Navidrome and WebDAV already let you.
 - Music: text boxes take what you type from a phone's remote app or a keyboard as soon as they are highlighted, and typing carries on after the words already there.
 - Settings: Modern Sidebar Blur now lets you pick Dark Glass, Light Glass or None. Dark Glass is what you had.
@@ -26,6 +27,7 @@ Everything since 1.3.0-beta.3.
 - Watch Party: anyone on your Wi-Fi can scan the code in the TV's party panel and chat from their phone's browser, with just a name. No app or account needed.
 - Watch Party: with No Spoilers, on by default, messages wait until you reach that moment in the movie. Quiet Mode keeps them off the TV.
 - The phone's remote has a Watch Party tab while a movie or show plays on the TV: start or join a party there, then chat, react, go back 10 seconds, pause, or ask for a break.
+- Watch Party: the remote's party options can also set the messages' Text Size and Background on the TV, and the floating reactions follow the Text Size.
 - Watch Party chat is in all of the app's languages. Where the BRB button's word is too long for a small phone, it shows just its cup so the reactions keep their room.
 - Library on a TV: the list's name at the top left is smaller, the same size as the app's other headings.
 - Library on a TV: the list's name lights up when the page opens with the highlight on it.
@@ -76,6 +78,7 @@ Everything since 1.3.0-beta.3.
 - Live TV: a new parental PIN has 4 digits, typed twice, like a profile's. A longer one you already have still works.
 - Every player remembers whether you turned subtitles on or off, for what you watch next too: movies and shows (in the language you picked), Live TV and nuTube. A title or channel where you chose before keeps its own.
 - Phones: choose how the bar at the bottom looks, in Settings > Menu Bar > Navigation Bar: Standard, or Adaptive, Always Expanded, Always Compact and Classic as in the Nuvio phone app. You can try each one right there.
+- Phones: with a floating bar at the bottom, every page now carries on underneath it, nuTube, Music, Live TV and Settings too, instead of stopping above it.
 - Phones: Back stands beside a page's title instead of on a line of its own above it, so more of the page fits.
 - Phones: a collection's page slides up over its picture as you scroll.
 - Phones: nuTube has its settings gear at the top of the page, as Music does, and the top buttons on both are the same size, spacing and height.
@@ -521,12 +524,17 @@ Everything since 1.3.0-beta.3.
 - nuTube's name has its stylized "nu" on the Search page too: in the filters, in the search box, above its results and in its settings.
 - Phones, and tablets held upright: while nuTube or Music has the bar at the bottom, Nuvio's own search in More is called Search Nuvio.
 - Phones, and tablets held upright: the top of Music's pages is tidier. The page's name opens the other pages, Party and your account are in the settings button's menu, and Library's sorting, list view and New Playlist and Local's Share and Drive are under More.
-- Phones, and tablets held upright: the bar at the bottom looks different in nuTube and Music. Home and Search carry a small play mark or music note, and the bar's gray leans to dark red or dark blue.
+- Phones, and tablets held upright: in nuTube and Music, Home and Search in the bar at the bottom carry a small play mark or music note.
 - New: WeTrakr, in Settings › Integrations. Sign in with a code to keep your watched history, Continue Watching, lists and ratings on WeTrakr.
 - Live TV playing on Home can be reached with the remote: Up from the first row, then OK for Full Screen, Pause or Close. Play/Pause works on it too, and it stays on screen on the Apps row.
 - Live TV: a channel's menu has Pick Favorites, to tick several of its category's channels at once.
 - Phones: Pick Favorites, Copy Several to a Group and Manage Visibility in Live TV's guide open a list to tap. They only worked with a remote.
 - Tablets with Android 16: a nuTube video goes to full screen and back again with a swipe, and Back or Esc closes it. The full-screen button and swipes did nothing there.
+- Profiles: Time Limits for a child's profile. Hold OK on the profile, choose Time Limits and enter the main profile's PIN to set how long it may watch each day.
+- Time Limits: Locked Hours close a profile at set times, such as 8 PM to 8 AM, with different hours for each day of the week if you like.
+- Time Limits: when time is up, playback pauses and a page covers the app. The main profile's PIN adds 15 minutes to 2 hours or the rest of the day, there or from any other device on the same account.
+- Time Limits: the limit, the time watched and any added time are shared between all your devices. Music and radio don't count.
+- Time Limits is translated into all of the app's languages.
 
 ## 1.3.0-beta.3
 
