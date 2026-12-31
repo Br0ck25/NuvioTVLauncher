@@ -42,4 +42,5 @@
     <string name="party_chat_enter">כניסה לצ\'אט</string>
     <string name="party_chat_lost">הטלוויזיה לא מגיבה. ייתכן שהמסיבה הסתיימה.</string>
     <string name="party_chat_slow">קצת יותר לאט, ואז אפשר לנסות שוב.</string>
+    <string name="party_chat_guests">אורחים</string>
 </resources>

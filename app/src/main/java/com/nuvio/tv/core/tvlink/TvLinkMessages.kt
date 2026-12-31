@@ -208,8 +208,13 @@ internal data class OnTvWatchParty(
     val canStart: Boolean = false, val busy: Boolean = false, val blocked: PartyError? = null, val problem: PartyError? = null, val running: Boolean = false, val code: String = "", val link: String = "",
     val title: String = "", val watching: Boolean = false, val connected: Boolean = false, val host: Boolean = false, val hostOnly: Boolean = false, val mostPeople: Int = 0,
     val people: List<OnTvPartyPerson> = emptyList(), val messages: List<OnTvPartyMessage> = emptyList(), val waiting: Int = 0,
-    val look: PartyLook = PartyLook(),
+    val look: PartyLook = PartyLook(), val guests: List<OnTvPartyGuest> = emptyList(),
 )
+
+/** Someone chatting from the web page of the TV of the person [of]. */
+@Serializable
+@Immutable
+internal data class OnTvPartyGuest(val name: String, val of: String)
 
 /** [status]: a name of PartyMemberStatus; null for someone offline. */
 @Serializable

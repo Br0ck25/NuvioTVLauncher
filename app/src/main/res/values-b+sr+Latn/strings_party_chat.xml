@@ -42,4 +42,5 @@
     <string name="party_chat_enter">Započni čet</string>
     <string name="party_chat_lost">TV ne odgovara. Zajedničko gledanje je možda završeno.</string>
     <string name="party_chat_slow">Malo usporite, pa pokušajte ponovo.</string>
+    <string name="party_chat_guests">Gosti</string>
 </resources>

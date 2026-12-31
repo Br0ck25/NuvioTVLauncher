@@ -279,7 +279,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/core/party
 
-- `PartyChat.kt`: PartyChatStatus, PartyChatMessage, PartyReaction, PartyChatRoom, PartyChat, mergePartyChat(), upTo(), PartyGuest
+- `PartyChat.kt`: PartyChatStatus, PartyChatMessage, PartyChatGuest, guests(), PartyReaction, PartyChatRoom, PartyChat, mergePartyChat(), upTo(), PartyGuest
 - `PartyGuestServer.kt`: PartyGuestPage, PartyGuestLine, PartyGuests, PartyGuestServer
 - `PartyLook.kt`: PartyShown, PartyCorner, PartyTextSize, PartyLook, PartyLookStore, next(), readable()
 - `PartyScanToChat.kt`: PartyScanToChat
@@ -388,7 +388,7 @@ shared helpers: `docs/HELPERS.md`.
 - `TvLinkClient.kt`: TvLinkAnswer, TvLinkClient
 - `TvLinkHost.kt`: WatchedOnTv, PlaylistOnTv, TvLinkHost, PARTY, TV_ID
 - `TvLinkKeys.kt`: TvLinkIdentity, deviceName(), DAY_MS
-- `TvLinkMessages.kt`: PhoneSays, TvSays, Refusal, TvKey, KeyPhase, PartyChange, WatchPartyChange, QueuePlace, WaitingVideo, WaitingSong, +19
+- `TvLinkMessages.kt`: PhoneSays, TvSays, Refusal, TvKey, KeyPhase, PartyChange, WatchPartyChange, QueuePlace, WaitingVideo, WaitingSong, +20
 - `TvLinkServer.kt`: TvLinkOwner, TvLinkServer
 - `TvTyping.kt`: TvTyping, SuggestOnPhone()
 - `TvWatchParty.kt`: TvWatchParty

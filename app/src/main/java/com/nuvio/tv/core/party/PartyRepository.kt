@@ -69,6 +69,11 @@ class PartyRepository @Inject constructor(
     private val _state = MutableStateFlow(PartyUiState())
     val state: StateFlow<PartyUiState> = _state.asStateFlow()
 
+    /** Everyone who chats as a guest, of this TV or of another in the party. */
+    val guests: StateFlow<List<PartyChatGuest>> = combine(_state, chat.guestsHere, chat.messages) { state, here, messages ->
+        state.party?.guests(here, messages).orEmpty()
+    }.stateIn(scope, SharingStarted.Eagerly, emptyList())
+
     private val _playback = MutableStateFlow<PartyPlayback?>(null)
     val playback: StateFlow<PartyPlayback?> = _playback.asStateFlow()
 

@@ -42,4 +42,5 @@
     <string name="party_chat_enter">Start chatten</string>
     <string name="party_chat_lost">TV\'et svarer ikke. Sessionen er måske slut.</string>
     <string name="party_chat_slow">Sæt tempoet lidt ned, og prøv igen.</string>
+    <string name="party_chat_guests">Gæster</string>
 </resources>

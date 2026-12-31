@@ -39,6 +39,13 @@ data class PartyChatMessage(
     val mediaKey: String? = null,
 )
 
+/** Someone chatting from the web page of the TV that member [memberId] watches on. They take no seat. */
+data class PartyChatGuest(val name: String, val memberId: String)
+
+/** The party's guests: those [here], on this TV's own page, and those of the other TVs, which are only known by what they wrote. */
+internal fun ActiveParty.guests(here: List<String>, messages: List<PartyChatMessage>): List<PartyChatGuest> =
+    here.map { PartyChatGuest(it, memberId) } + messages.mapNotNull { message -> message.guest?.takeIf { message.memberId != memberId && member(message.memberId) != null }?.let { PartyChatGuest(it, message.memberId) } }.distinct()
+
 /** An emoji to float up on the screen. */
 data class PartyReaction(val emoji: String, val name: String)
 
@@ -61,6 +68,10 @@ class PartyChat internal constructor(private val scope: CoroutineScope, private 
 
     private val _reactions = MutableSharedFlow<PartyReaction>(extraBufferCapacity = 32)
     val reactions: SharedFlow<PartyReaction> = _reactions.asSharedFlow()
+
+    private val _guestsHere = MutableStateFlow<List<String>>(emptyList())
+    /** The guests on this TV's own page. */
+    val guestsHere: StateFlow<List<String>> = _guestsHere.asStateFlow()
 
     private val syncLock = Mutex()
     private var room: PartyChatRoom? = null
@@ -114,6 +125,8 @@ class PartyChat internal constructor(private val scope: CoroutineScope, private 
     internal fun receive(message: PartyChatPayload) {
         scope.launch { room?.let { apply(it, listOf(message), live = true) } }
     }
+
+    internal fun guestsHere(names: List<String>) { _guestsHere.value = names }
 
     internal fun react(reaction: PartyReaction) { _reactions.tryEmit(reaction) }
 

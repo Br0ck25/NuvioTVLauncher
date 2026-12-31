@@ -42,4 +42,5 @@
     <string name="party_chat_enter">开始聊天</string>
     <string name="party_chat_lost">电视没有响应。一起看可能已结束。</string>
     <string name="party_chat_slow">请慢一点，然后重试。</string>
+    <string name="party_chat_guests">访客</string>
 </resources>

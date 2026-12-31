@@ -42,4 +42,5 @@
     <string name="party_chat_enter">Έναρξη συνομιλίας</string>
     <string name="party_chat_lost">Η τηλεόραση δεν απαντά. Το πάρτι ίσως έχει τελειώσει.</string>
     <string name="party_chat_slow">Λίγο πιο αργά και δοκιμάστε ξανά.</string>
+    <string name="party_chat_guests">Επισκέπτες</string>
 </resources>

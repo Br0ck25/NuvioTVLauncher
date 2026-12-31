@@ -186,6 +186,7 @@ private fun DrawerParty(repository: PartyRepository, party: ActiveParty, onWatch
             party = party,
             ringColor = NuvioTheme.colors.BackgroundElevated,
             onRemove = { member -> repository.removeMember(member.id) },
+            guests = repository.guests.collectAsStateWithLifecycle().value,
         )
         if (party.isHost) {
             HostSettings(party = party, onHostOnlyChange = repository::setHostOnly, onSharingChange = repository::setSharing)

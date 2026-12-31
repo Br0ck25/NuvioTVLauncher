@@ -42,4 +42,5 @@
     <string name="party_chat_enter">Chat starten</string>
     <string name="party_chat_lost">Der TV antwortet nicht. Die Party ist vielleicht vorbei.</string>
     <string name="party_chat_slow">Etwas langsamer, dann versuch es noch einmal.</string>
+    <string name="party_chat_guests">Gäste</string>
 </resources>

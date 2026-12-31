@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.party
 
+import com.nuvio.tv.core.party.PartyChatGuest
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
@@ -78,6 +79,7 @@ fun PartyPanel(
     onClose: () -> Unit,
     /** Where guests chat from ([ScanToChat]). */
     chatAddress: String? = null,
+    guests: List<PartyChatGuest> = emptyList(),
     /** Not a phone that plays the film itself. */
     onTv: Boolean = true,
     modifier: Modifier = Modifier,
@@ -130,6 +132,7 @@ fun PartyPanel(
                     PartyContent(
                         party = party,
                         chatAddress = chatAddress,
+                        guests = guests,
                         onTv = onTv,
                         playerMedia = playerMedia,
                         canShareStream = canShareStream,
@@ -209,6 +212,7 @@ private fun StartContent(
 private fun PartyContent(
     party: ActiveParty,
     chatAddress: String?,
+    guests: List<PartyChatGuest>,
     onTv: Boolean,
     playerMedia: PartyMedia,
     canShareStream: Boolean,
@@ -229,6 +233,7 @@ private fun PartyContent(
         Spacer(modifier = Modifier.height(NuvioTheme.spacing.sidePanel.inner))
         PartyDetailsList(
             party = party,
+            guests = guests,
             onTv = onTv,
             playerMedia = playerMedia,
             canShareStream = canShareStream,
@@ -251,6 +256,7 @@ private fun PartyContent(
 @Composable
 private fun PartyDetailsList(
     party: ActiveParty,
+    guests: List<PartyChatGuest>,
     onTv: Boolean,
     playerMedia: PartyMedia,
     canShareStream: Boolean,
@@ -326,6 +332,7 @@ private fun PartyDetailsList(
             ringColor = NuvioTheme.colors.BackgroundElevated,
             onRemove = onRemove,
             selfBehindMs = behindMs,
+            guests = guests,
         )
         if (onTv) PartyMessagesRow()
         if (party.isHost) {

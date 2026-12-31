@@ -42,4 +42,5 @@
     <string name="party_chat_enter">بدء الدردشة</string>
     <string name="party_chat_lost">التلفاز لا يستجيب. ربما انتهت المشاهدة الجماعية.</string>
     <string name="party_chat_slow">تمهّل قليلًا ثم حاول مجددًا.</string>
+    <string name="party_chat_guests">الضيوف</string>
 </resources>

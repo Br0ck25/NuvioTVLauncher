@@ -42,4 +42,5 @@
     <string name="party_chat_enter">Começar a conversar</string>
     <string name="party_chat_lost">A TV não responde. A sessão pode ter terminado.</string>
     <string name="party_chat_slow">Abrande um pouco e tente novamente.</string>
+    <string name="party_chat_guests">Convidados</string>
 </resources>

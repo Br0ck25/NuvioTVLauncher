@@ -42,4 +42,5 @@
     <string name="party_chat_enter">Beginnen met chatten</string>
     <string name="party_chat_lost">De tv reageert niet. De sessie is misschien voorbij.</string>
     <string name="party_chat_slow">Doe het iets rustiger aan en probeer het opnieuw.</string>
+    <string name="party_chat_guests">Gasten</string>
 </resources>

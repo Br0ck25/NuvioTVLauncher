@@ -1,5 +1,6 @@
 package com.nuvio.tv.core.tvlink
 
+import com.nuvio.tv.core.party.PartyChatGuest
 import com.nuvio.tv.core.party.ActiveParty
 import com.nuvio.tv.core.party.PartyChatMessage
 import com.nuvio.tv.core.party.PartyChatStatus
@@ -18,7 +19,7 @@ internal class TvWatchParty(private val party: PartyRepository, private val look
     private var problem: PartyError? = null
 
     /** Changes with everything a phone shows of the party. */
-    val changes: Flow<Any> = combine(party.state, party.chat.messages, party.canUse, look) { parts -> parts.toList() }
+    val changes: Flow<Any> = combine(party.state, party.chat.messages, party.canUse, look, party.guests) { parts -> parts.toList() }
 
     fun look(player: WatchedOnTv?): OnTvWatchParty {
         val state = party.state.value
@@ -31,7 +32,7 @@ internal class TvWatchParty(private val party: PartyRepository, private val look
         val watched = player?.partyMedia()?.key
         val all = party.chat.messages.value
         val readable = all.readable(look.value, player)
-        return now.forPhone(readable.takeLast(MOST), waiting = all.size - readable.size, watching = watched == now.media.key)
+        return now.forPhone(readable.takeLast(MOST), waiting = all.size - readable.size, watching = watched == now.media.key, guests = party.guests.value)
             .copy(busy = state.busy, blocked = blocked, problem = problem, look = look.value)
     }
 
@@ -65,8 +66,9 @@ internal class TvWatchParty(private val party: PartyRepository, private val look
     }
 }
 
-private fun ActiveParty.forPhone(messages: List<PartyChatMessage>, waiting: Int, watching: Boolean) = OnTvWatchParty(
+private fun ActiveParty.forPhone(messages: List<PartyChatMessage>, waiting: Int, watching: Boolean, guests: List<PartyChatGuest>) = OnTvWatchParty(
     running = true, code = code, link = inviteLink, title = media.title, watching = watching, connected = connected, host = isHost, hostOnly = hostOnly, mostPeople = maxMembers, waiting = waiting,
     people = members.map { OnTvPartyPerson(it.id, it.displayName, it.avatarUrl, it.avatarColor, presence[it.id]?.status?.name, host = it.id == hostMemberId, you = it.id == memberId) },
+    guests = guests.map { OnTvPartyGuest(it.name, it.memberId) },
     messages = messages.map { OnTvPartyMessage(it.key, it.guest ?: it.name, it.body, it.sentAt, it.memberId, mine = it.mine && it.guest == null, guest = it.guest != null, sent = it.status == PartyChatStatus.Sent, failed = it.status == PartyChatStatus.Failed) },
 )

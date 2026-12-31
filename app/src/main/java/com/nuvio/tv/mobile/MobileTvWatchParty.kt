@@ -54,6 +54,7 @@ import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.Opacity
 import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.filled.Smartphone
 import androidx.compose.material.icons.filled.StopCircle
 import androidx.compose.material.icons.filled.Tv
 import androidx.compose.runtime.Composable
@@ -191,11 +192,7 @@ private fun ColumnScope.PartyChatPage(state: PhoneTvState, party: OnTvWatchParty
                     }
                 }
                 Row(Modifier.fillMaxWidth().padding(start = NuvioTheme.spacing.lg, end = NuvioTheme.spacing.sm), Arrangement.spacedBy(NuvioTheme.spacing.md), Alignment.CenterVertically) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(-NuvioTheme.spacing.sm)) {
-                        party.people.take(MOST_FACES).forEach { person ->
-                            Box(Modifier.background(NuvioTheme.colors.Background, CircleShape).padding(2.dp)) { Face(person.name, person, 28.dp) }
-                        }
-                    }
+                    Faces(party)
                     Text(formatPartyCode(party.code), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, color = NuvioTheme.colors.TextSecondary, maxLines = 1)
                     TapButton(Icons.Default.MoreVert, stringResource(R.string.party_chat_more)) { options = true }
                 }
@@ -208,6 +205,30 @@ private fun ColumnScope.PartyChatPage(state: PhoneTvState, party: OnTvWatchParty
         MessageField(send)
     }
     if (options) PartyOptions(party, send) { options = false }
+}
+
+/** Who is in the party: those with a seat, then the guests, with a small phone on them. */
+@Composable
+private fun Faces(party: OnTvWatchParty) {
+    val people = party.people.take(MOST_FACES)
+    val guests = party.guests.take(MOST_GUEST_FACES)
+    val more = party.people.size + party.guests.size - people.size - guests.size
+    val names = party.people.map { it.name } + party.guests.map { guest -> partyName(guest.name, party.people.firstOrNull { it.id == guest.of }?.name) }
+    val ring = Modifier.background(NuvioTheme.colors.Background, CircleShape).padding(2.dp)
+    Row(Modifier.clearAndSetSemantics { contentDescription = names.joinToString() }, Arrangement.spacedBy(-NuvioTheme.spacing.sm)) {
+        people.forEach { Box(ring) { Face(it.name, it, 28.dp) } }
+        guests.forEach { guest ->
+            Box {
+                Box(ring) { Face(guest.name, null, 28.dp) }
+                Box(Modifier.align(Alignment.BottomStart).size(16.dp).background(NuvioTheme.colors.Background, CircleShape), Alignment.Center) {
+                    Icon(Icons.Default.Smartphone, null, Modifier.size(11.dp), tint = NuvioTheme.colors.TextPrimary)
+                }
+            }
+        }
+        if (more > 0) Box(ring.size(28.dp).background(NuvioTheme.colors.BackgroundCard, CircleShape), Alignment.Center) {
+            Text("+$more", style = MaterialTheme.typography.labelSmall, color = NuvioTheme.colors.TextPrimary, maxLines = 1)
+        }
+    }
 }
 
 /** What to say under the title: that everyone watches, or who doesn't yet. */
@@ -410,3 +431,4 @@ private fun ChatOpacity(onTv: Int, show: (Int) -> Unit) {
 private fun Quiet(text: String) = Text(text, style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary)
 
 private const val MOST_FACES = 4
+private const val MOST_GUEST_FACES = 2

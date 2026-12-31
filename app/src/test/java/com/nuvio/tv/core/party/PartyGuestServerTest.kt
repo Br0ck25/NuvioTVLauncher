@@ -13,8 +13,9 @@ import org.junit.Test
 class PartyGuestServerTest {
     private val said = mutableListOf<Pair<String, String>>()
     private val reacted = mutableListOf<Pair<String, String>>()
+    private var here = emptyList<String>()
     private var chat = listOf(PartyChatMessage("id:1", 1, "mia", "Mia", "hi", 1, mine = false))
-    private val server = PartyGuestServer({ "<html>" }, { "The Lantern Keeper" }, "Living Room TV", { chat }, { words, who -> said += who to words }, { emoji, who -> reacted += who to emoji }).apply { start() }
+    private val server = PartyGuestServer({ "<html>" }, { "The Lantern Keeper" }, "Living Room TV", { chat }, { words, who -> said += who to words }, { emoji, who -> reacted += who to emoji }, { here = it }).apply { start() }
 
     @After fun close() = server.stop()
 
@@ -39,6 +40,30 @@ class PartyGuestServerTest {
         ask("react", "🔥")
         assertEquals(listOf("Zoë" to "hello 😭"), said)
         assertEquals(listOf("Zoë" to "🔥"), reacted)
+    }
+
+    @Test fun `a guest is here until their page has been silent for a while`() {
+        var now = 0L
+        val guests = PartyGuests { now }
+        guests.enter("guest-one", "Alex")
+        guests.enter("guest-two", "Robin")
+        now = 6 * 60_000L
+        guests.name("guest-two")
+        assertEquals(listOf("Alex", "Robin"), guests.here())
+        now = 11 * 60_000L
+        assertEquals(listOf("Robin"), guests.here())
+        assertEquals("Alex", guests.name("guest-one")) // Back with the name they had
+        assertEquals(listOf("Alex", "Robin"), guests.here())
+    }
+
+    @Test fun `the party hears of its own guests at once, and of another TV's by what they write`() {
+        val media = PartyMedia("movie", "tt1", "movie", title = "The Lantern Keeper")
+        val party = ActiveParty("p", "K7P4XD", "me", "me", listOf(PartyMember("me", "Sam"), PartyMember("m", "Mia")), emptyMap(), media, 3, connected = true)
+        fun wrote(from: String, guest: String?) = PartyChatMessage("$from$guest", null, from, "?", "hi", 1, mine = from == "me", guest = guest)
+        val all = listOf(wrote("m", "Robin"), wrote("m", "Robin"), wrote("m", null), wrote("me", "Left Long Ago"), wrote("gone", "Kim"))
+        assertEquals(listOf(PartyChatGuest("Alex", "me"), PartyChatGuest("Robin", "m")), party.guests(listOf("Alex"), all))
+        state("name", "Alex")
+        assertEquals(listOf("Alex"), here)
     }
 
     @Test fun `only the address in the code works`() {

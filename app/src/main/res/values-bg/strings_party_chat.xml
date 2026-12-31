@@ -42,4 +42,5 @@
     <string name="party_chat_enter">Към чата</string>
     <string name="party_chat_lost">Телевизорът не отговаря. Гледането заедно може да е приключило.</string>
     <string name="party_chat_slow">Малко по-бавно, после опитайте отново.</string>
+    <string name="party_chat_guests">Гости</string>
 </resources>

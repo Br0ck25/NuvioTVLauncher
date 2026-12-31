@@ -42,4 +42,5 @@
     <string name="party_chat_enter">チャットを始める</string>
     <string name="party_chat_lost">テレビが応答しません。パーティーが終了した可能性があります。</string>
     <string name="party_chat_slow">少し間をおいてから、もう一度お試しください。</string>
+    <string name="party_chat_guests">ゲスト</string>
 </resources>

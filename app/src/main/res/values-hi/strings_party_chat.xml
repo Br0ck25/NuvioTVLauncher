@@ -42,4 +42,5 @@
     <string name="party_chat_enter">चैट शुरू करें</string>
     <string name="party_chat_lost">टीवी जवाब नहीं दे रहा। हो सकता है पार्टी खत्म हो गई हो।</string>
     <string name="party_chat_slow">थोड़ा रुकें, फिर कोशिश करें।</string>
+    <string name="party_chat_guests">मेहमान</string>
 </resources>

@@ -42,4 +42,5 @@
     <string name="party_chat_enter">Войти в чат</string>
     <string name="party_chat_lost">Телевизор не отвечает. Возможно, просмотр уже закончился.</string>
     <string name="party_chat_slow">Чуть помедленнее, затем попробуйте снова.</string>
+    <string name="party_chat_guests">Гости</string>
 </resources>
