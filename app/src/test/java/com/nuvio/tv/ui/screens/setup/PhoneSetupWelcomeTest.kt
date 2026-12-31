@@ -73,8 +73,9 @@ class PhoneSetupWelcomeTest {
 
     @After fun stop() = session.stop()
 
-    @Test fun `the focus starts on the help, with Not Now beside it`() {
+    @Test fun `the focus starts on Skip Launcher Setup, with the help beside it`() {
         show()
+        button("Skip Launcher Setup").assertIsFocused().performKeyInput { pressKey(Key.DirectionRight) }
         compose.onNode(help).assertIsFocused().performKeyInput { pressKey(Key.DirectionLeft) }
         button("Skip Launcher Setup").assertIsFocused().performKeyInput { pressKey(Key.DirectionCenter) }
         assertEquals(listOf("skip"), calls)
@@ -82,6 +83,7 @@ class PhoneSetupWelcomeTest {
 
     @Test fun `the help has the check of the TV and the setup without a phone`() {
         show()
+        button("Skip Launcher Setup").performKeyInput { pressKey(Key.DirectionRight) }
         compose.onNode(help).performKeyInput { pressKey(Key.DirectionCenter) }
         compose.mainClock.advanceTimeBy(500)
         button("Check TV Settings").assertIsFocused().performKeyInput { pressKey(Key.DirectionRight) }

@@ -4,7 +4,6 @@ package com.nuvio.tv.ui.screens.setup
 
 import android.content.ComponentName
 import android.content.Context
-import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -241,8 +240,7 @@ fun LauncherSetupWizard(needsSignIn: Boolean, isSignedIn: () -> Boolean, onSignI
 @Composable
 private fun WelcomeScreen(onStart: () -> Unit, onSkip: () -> Unit) {
     val first = remember { FocusRequester() }
-    LaunchedEffect(Unit) { delay(150); runCatching { first.requestFocus() } }
-    SetupPage(stringResource(R.string.setup_flow_title), stringResource(R.string.setup_flow_welcome_body)) {
+    SetupPage(stringResource(R.string.setup_flow_title), stringResource(R.string.setup_flow_welcome_body), first) {
         PromoChoice(
             stringResource(R.string.wizard_start), Modifier.focusRequester(first),
             stringResource(R.string.setup_help_remote), Icons.AutoMirrored.Filled.ArrowForward, onStart
@@ -334,15 +332,6 @@ private fun SetupFlowScreen(onBack: () -> Unit, onDone: () -> Unit) {
     }
 
     val primaryFocus = remember(current, failed, currentDone) { FocusRequester() }
-    val focusManager = androidx.compose.ui.platform.LocalFocusManager.current
-    LaunchedEffect(current, failed, currentDone) {
-        delay(150)
-        // When the page's focused button goes away, Compose can hand focus to the new button in the same frame it
-        // appears, before the button follows its own focus: it then has focus but draws unfocused (seen on the
-        // last page, Dec 13). Dropping focus and taking it again lets it see the change.
-        focusManager.clearFocus(force = true)
-        repeat(12) { if (primaryFocus.tryRequestFocus()) return@LaunchedEffect; delay(150) }
-    }
 
     val ip = remember { DeviceIpAddress.get(context) }
     val command = when (current) {
@@ -376,6 +365,9 @@ private fun SetupFlowScreen(onBack: () -> Unit, onDone: () -> Unit) {
             }
         ),
         body = body,
+        first = primaryFocus,
+        firstKey = Triple(current, failed, currentDone),
+        covered = showCommand,
         step = stringResource(R.string.setup_flow_step_of, position + 1, steps.size),
         detail = stringResource(R.string.setup_override_note).takeIf { current == SetupStepId.OVERRIDE && !currentDone && !failed }
     ) {

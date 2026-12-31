@@ -8,7 +8,6 @@ import androidx.compose.material.icons.filled.QrCode2
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -22,7 +21,6 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.launcher.PhonePairingSession.State
 import com.nuvio.tv.core.launcher.SetupStep
 import com.nuvio.tv.ui.components.PromoChoice
-import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /** How the Nuvio sign-in on the phone is going. */
@@ -90,10 +88,8 @@ internal fun SetupProgressPage(
         state is State.NeedsCode || waiting -> Triple(R.string.setup_show_code, Icons.Default.QrCode2, onShowCode)
         else -> null
     }
-    // Again when the button in focus is replaced or goes away.
     val focus = remember(main?.first) { FocusRequester() }
-    LaunchedEffect(main?.first, covered) { if (!covered) focus.requestFocusAfterFrames() }
-    SetupPage(stringResource(title), body) {
+    SetupPage(stringResource(title), body, focus, firstKey = main?.first, covered = covered) {
         Column(Modifier.promoCard(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             STEPS.forEachIndexed { row, (_, name) -> ProgressRow(mark(row), stringResource(name)) }
             ProgressRow(
@@ -109,8 +105,8 @@ internal fun SetupProgressPage(
         // With the TV's part done, all that is left to skip is the sign-in.
         val skipSignIn = state is State.Done && waiting
         SetupSkipAndHelp(
-            stringResource(if (skipSignIn) R.string.setup_skip_sign_in else R.string.setup_skip_launcher), if (main == null) focus else null,
-            if (skipSignIn) onSkipSignIn else onSkip, onHelp
+            stringResource(if (skipSignIn) R.string.setup_skip_sign_in else R.string.setup_skip_launcher), if (skipSignIn) onSkipSignIn else onSkip, onHelp,
+            helpFocus = if (main == null) focus else null
         )
     }
 }

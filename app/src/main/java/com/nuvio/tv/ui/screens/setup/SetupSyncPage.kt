@@ -29,7 +29,6 @@ import com.nuvio.tv.mobile.MobileSetupSync
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.ui.screens.settings.DriveSignInDialog
-import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import kotlinx.coroutines.delay
 
 /** Longer than Google Drive's own time limits, so this only ends a wait that nothing else would. */
@@ -112,8 +111,7 @@ internal fun SetupSyncPage(sync: LiveTvCloudSync, onBack: (() -> Unit)?, look: B
     }
 
     val primary = remember { FocusRequester() }
-    LaunchedEffect(answers.first().label, connection.signIn) { if (connection.signIn == null) primary.requestFocusAfterFrames() }
-    SetupPage(title, body) {
+    SetupPage(title, body, primary, firstKey = answers.first().label, covered = connection.signIn != null) {
         answers.forEachIndexed { i, it -> it.Tile(if (i == 0) Modifier.focusRequester(primary) else Modifier) }
         if (status != null) SetupPageBusy(status)
     }

@@ -17,15 +17,22 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.MaterialTheme
@@ -36,6 +43,9 @@ import com.nuvio.tv.ui.components.PROMO_TEXT
 import com.nuvio.tv.ui.components.promoGlowBackground
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
+import com.nuvio.tv.ui.util.tryRequestFocus
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 
 /** Where the logo, and the titles and first answers, start on every page after the first one. */
 private val LOGO_TOP = 44.dp
@@ -47,12 +57,16 @@ private val ANSWERS_TOP = LOGO_TOP + LOGO_HEIGHT + STEP_SPACE
 /**
  * One page of the first-run setup on a TV, in the look of its first screen ([PhoneSetupPage]): on the left what it is
  * about ([SetupPageTitle]), on the right the [answers] as `PromoChoice` tiles. Everything starts at a fixed height, so
- * nothing moves from page to page: the answers come first, anything else goes under them.
+ * nothing moves from page to page: the answers come first, anything else goes under them. The answer with [first] is the
+ * highlighted one, again with every new [firstKey] ([setupPageFocus]; [covered]: a dialog over the page has the focus).
  */
 @Composable
-internal fun SetupPage(title: String, body: String, step: String? = null, detail: String? = null, answers: @Composable ColumnScope.() -> Unit) {
+internal fun SetupPage(
+    title: String, body: String, first: FocusRequester, step: String? = null, detail: String? = null,
+    firstKey: Any? = null, covered: Boolean = false, answers: @Composable ColumnScope.() -> Unit
+) {
     Row(
-        Modifier.fillMaxSize().promoGlowBackground().padding(horizontal = 56.dp),
+        Modifier.fillMaxSize().then(setupPageFocus(first, firstKey, covered)).promoGlowBackground().padding(horizontal = 56.dp),
         horizontalArrangement = Arrangement.spacedBy(40.dp)
     ) {
         SetupPageTitle(title, body, Modifier.weight(1f), step, detail)
@@ -63,6 +77,33 @@ internal fun SetupPage(title: String, body: String, step: String? = null, detail
         )
     }
 }
+
+/**
+ * Keeps a button of a setup page highlighted: [first] when the page opens and with every new [key], and again whenever
+ * nothing on the page is. Goes on the page itself.
+ */
+@Composable
+internal fun setupPageFocus(first: FocusRequester, key: Any? = null, covered: Boolean = false): Modifier {
+    val focusManager = LocalFocusManager.current
+    var highlighted by remember { mutableStateOf(false) }
+    LaunchedEffect(first, key, covered) {
+        if (covered) return@LaunchedEffect
+        delay(FOCUS_MS)
+        // When the button in focus goes away, Compose can hand focus to the new one in the same frame it appears, before
+        // that button follows its own focus: it then has focus but draws unfocused (seen on the last page, Dec 13).
+        // Dropping focus and taking it again lets it see the change.
+        focusManager.clearFocus(force = true)
+        first.tryRequestFocus()
+        while (true) {
+            snapshotFlow { highlighted }.first { !it }
+            delay(FOCUS_MS)
+            if (!highlighted) first.tryRequestFocus()
+        }
+    }
+    return Modifier.onFocusChanged { highlighted = it.hasFocus }
+}
+
+private const val FOCUS_MS = 150L
 
 /** The left half of a setup page: the logo, a small [step] line, the bold title, one or two short sentences and a small [detail]. */
 @Composable

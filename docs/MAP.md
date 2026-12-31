@@ -1386,7 +1386,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PreflightChecklist.kt`: CheckMark, PreflightChecklist(), SetupCheckMark(), AllSetCheck(), ALL_SET_COLORS
 - `SetupComputerSteps.kt`: SetupComputerStepsDialog()
 - `SetupHelpDialog.kt`: SetupHelpDialog()
-- `SetupPage.kt`: SetupPage(), SetupPageTitle(), SetupPageBusy(), SetupLogoPlace, LocalSetupLogoPlace, SetupLogoSlide, rememberSetupLogoSlide()
+- `SetupPage.kt`: SetupPage(), setupPageFocus(), SetupPageTitle(), SetupPageBusy(), SetupLogoPlace, LocalSetupLogoPlace, SetupLogoSlide, rememberSetupLogoSlide()
 - `SetupPhoneSignIn.kt`: SetupPhoneSignIn()
 - `SetupProgressPage.kt`: SignInMark, SetupProgressPage()
 - `SetupSyncPage.kt`: SetupSyncPage()
@@ -2281,6 +2281,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `HomeProblemDialogTest.kt`: HomeProblemDialogTest
 - `PhoneSetupWelcomeTest.kt`: PhoneSetupWelcomeTest
+- `SetupFocusTest.kt`: SetupFocusTest
 - `SetupPageTest.kt`: SetupPageTest
 - `SetupSyncPageTest.kt`: SetupSyncPageTest
 

@@ -58,12 +58,13 @@ internal fun PhoneSetupPage(
     phoneUrl: String?,
     body: String,
     status: String,
-    helpFocus: FocusRequester,
+    first: FocusRequester,
+    covered: Boolean,
     onSkip: () -> Unit,
     onHelp: () -> Unit
 ) {
     Row(
-        Modifier.fillMaxSize().promoGlowBackground().padding(horizontal = 56.dp, vertical = 28.dp),
+        Modifier.fillMaxSize().then(setupPageFocus(first, covered = covered)).promoGlowBackground().padding(horizontal = 56.dp, vertical = 28.dp),
         horizontalArrangement = Arrangement.spacedBy(40.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -75,27 +76,29 @@ internal fun PhoneSetupPage(
         Column(Modifier.width(360.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             // Long texts make the QR code smaller, never the buttons.
             ScanCard(phoneUrl, body, status, Modifier.weight(1f, fill = false))
-            SetupSkipAndHelp(stringResource(R.string.setup_skip_launcher), helpFocus, onSkip, onHelp)
+            SetupSkipAndHelp(stringResource(R.string.setup_skip_launcher), onSkip, onHelp, skipFocus = first)
         }
     }
 }
 
 /** The setup's last two buttons: leaving something for later, and the "?". */
 @Composable
-internal fun SetupSkipAndHelp(skip: String, helpFocus: FocusRequester?, onSkip: () -> Unit, onHelp: () -> Unit) {
+internal fun SetupSkipAndHelp(skip: String, onSkip: () -> Unit, onHelp: () -> Unit, skipFocus: FocusRequester? = null, helpFocus: FocusRequester? = null) {
     Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
-        OutlinedButton(onClick = onSkip, modifier = Modifier.weight(1f), scale = OutlinedButtonDefaults.scale(focusedScale = 1.03f)) {
+        OutlinedButton(onClick = onSkip, modifier = Modifier.weight(1f).orFocus(skipFocus), scale = OutlinedButtonDefaults.scale(focusedScale = 1.03f)) {
             Text(skip, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
         }
         val help = stringResource(R.string.setup_help_title)
         OutlinedIconButton(
             onClick = onHelp,
-            modifier = (if (helpFocus != null) Modifier.focusRequester(helpFocus) else Modifier).semantics { contentDescription = help }
+            modifier = Modifier.orFocus(helpFocus).semantics { contentDescription = help }
         ) {
             Text("?", style = MaterialTheme.typography.titleLarge)
         }
     }
 }
+
+private fun Modifier.orFocus(requester: FocusRequester?) = if (requester != null) focusRequester(requester) else this
 
 /** "Everything Nuvio. Right at Home." on two lines, the second in the promo art's gradient. */
 @Composable

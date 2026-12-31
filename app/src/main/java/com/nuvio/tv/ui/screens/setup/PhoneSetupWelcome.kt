@@ -18,7 +18,6 @@ import com.nuvio.tv.core.launcher.PhonePairingSession
 import com.nuvio.tv.core.launcher.PhoneSetupHost
 import com.nuvio.tv.core.launcher.PhoneSignInBridge
 import com.nuvio.tv.core.player.ExternalPlaybackKeepAliveService
-import com.nuvio.tv.ui.util.tryRequestFocus
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -88,15 +87,12 @@ internal fun PhoneSetupWelcome(
         phoneLate = false
         if (showCode) { delay(PHONE_LATE_MS); phoneLate = true }
     }
-    // The focus starts on the "?", which a stray press of OK can't skip the setup with.
-    val focus = remember { FocusRequester() }
-    LaunchedEffect(checkTv, help, showCode) { if (showCode && !checkTv && !help) { delay(150); focus.tryRequestFocus() } }
-
     if (showCode) PhoneSetupPage(
         phoneUrl = session.phoneUrl,
         body = stringResource(R.string.setup_scan_body),
         status = stringResource(if (phoneLate) R.string.setup_phone_late else R.string.self_setup_waiting),
-        helpFocus = focus,
+        first = remember { FocusRequester() },
+        covered = checkTv || help,
         onSkip = onSkip,
         onHelp = { help = true }
     ) else SetupProgressPage(
