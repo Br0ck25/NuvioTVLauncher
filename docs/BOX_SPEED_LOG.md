@@ -1,0 +1,122 @@
+# Box speed log
+
+The plan is `docs/BOX_SPEED_PLAN.md`. Everything here is measured on the TiVo (`com.nuvio.tv.shared2`, Test profile),
+on builds made with `second-tools/build.sh`.
+
+## Where I am
+
+Area 1 (remote) is done. Next: the guide and Home once while a guide update runs, then the first open of the guide (one
+frame of about 0.3 s), then areas 3 and 4.
+
+## How the numbers are made
+
+- After every install the app is compiled the way a TV that has been left alone overnight has it
+  (`cmd package compile -m speed -f`). James's own TVs do that by themselves.
+- "Press to picture" runs from the app receiving the key to the picture being handed to the screen, plus one refresh.
+  Android itself holds every Down press about 90 ms (its Back + Down shortcut); that isn't ours and isn't counted.
+- Five runs each: the middle one, with the lowest and highest in brackets.
+- Tools: `second-tools/suite.py`, `redo.py`, `fr.py`, `hold.py` (outside this repo). Traces: `build/box-speed/`.
+- The guide uses a made-up playlist, served from the PC: 2,000 channels in 40 groups, 173,363 shows over three days
+  (list 0.4 MB, guide 50.7 MB). It is on the Test profile only ("Its Own, Starting Empty"), and sync is off in local builds.
+
+## Goals
+
+| Area | Goal | Before | After |
+|---|---|---|---|
+| Home, press to picture | 95 of 100 under 100 ms | middle 81 ms [80-84], 95th 103 [98-116], 89% under 100 | middle 68 [64-69], 95th 80 [75-86], 100% |
+| Settings, press to picture | same | middle 97 [89-114], 95th 156 [136-258], 58% under 100 | middle 70 [68-75], 95th 103 [85-153], 90%; the build before 99 [78-103], 95% |
+| Guide, press to picture | same | middle 97 [94-99], 95th 147 [136-158], 72% under 100 | middle 77 [74-78], 95th 100 [96-102], 91% |
+| Guide, Down held | <5% slow frames | a new picture every 150 ms [117-150] | every 17 ms; 6% slow frames [5-7] |
+| Guide opened from Home | under 1 s | 639 ms [608-725] | 443 ms [379-532] |
+| Home, arrow held | <5% slow frames | 4% [3-6], longest page frame 127 ms [80-198] | 2 to 3%, longest 21 [19-158] / 51 [27-133] |
+| Cold start to "Who's watching?" laid out | under 5 s | 2.8 s [2.7-3.0] | 2.6 s [2.4-3.5] |
+| Home key with the app alive, to its first picture | under 0.5 s | not measured | 0.09 s [0.09-0.21] |
+
+## Causes
+
+### S-01 The guide builds a cell for every show of the day
+- Status: fixed
+- Target it affects: guide, press to picture and Down held
+- Steps to see it: open the guide, hold Down
+- Evidence: 20 repeats took 1,439 ms, of which 902 ms was measuring and 646 ms building new rows (`base-guidehold-1`)
+- Cause: `livetv/mui/MuiGuide.kt`, the row's `for (p in inWindow)`: a focusable cell for each show of the whole time
+  window; the ones off screen only skipped their text
+- Change: only the drawn hours get cells, plus the show you are on and the one you are headed for
+- Test: `GuideRowCellsTest`
+- Numbers (with S-02): Down held, a new picture every 17 ms instead of 150 [117-150]; press to picture, 95th 103 ms [99-109]
+  instead of 147 [136-158]. The keys no longer pile up
+- Checked on the box: Right far ahead, Down and Up there, fast-forward, page down, rewind, Back to now, the groups list
+
+### S-02 The Glass theme works its gradients out again for every frame
+- Status: fixed
+- Target it affects: every page and panel in Glass: Settings, guide, menus
+- Steps to see it: Settings, move down the list on the left
+- Evidence, each layer switched off or changed on its own (two runs each, graphics chip per frame, middle):
+  as it is 45 ms; page painted once 32; panels painted once 26; both 14-15. Guide: 24 to 12 ms with both
+- Cause: `ui/components/SkinSurfaces.kt`, `skinPanel` and `pageBackground`: up to six gradients over the whole screen, per frame
+- Change: `PaintedOnce.kt`: painted once per size into a small picture, which is then only drawn
+- Numbers: Settings, graphics chip per frame 18 ms instead of 45; late pictures 3% instead of 78%
+- Other effects: compared with the old look, no pixel is more than 3 of 255 steps different
+
+### S-03 Live TV's network client is made while the app starts, on the main thread
+- Status: fixed
+- Target it affects: starting
+- Evidence: simpleperf of a cold start: 11.5% of the main thread's samples in `OkHttpClient$Builder.sslSocketFactory`,
+  nearly all reading the TV's certificates
+- Cause: `livetv/data/LiveTvRepository.kt`, `playlistClient` (its forgiving TLS makes OkHttp read every certificate)
+- Change: made on first use, which is a download, off the main thread
+- Numbers (with S-04): "Who's watching?" laid out at 2.6 s instead of 2.8 (five starts each)
+- Tests: `XtreamArchiveTest` and `XtreamCategoryFallbackTest` put their pretend network in the new field
+
+### S-04 The glow behind "Who's watching?" is painted by the processor at half size
+- Status: fixed
+- Target it affects: starting, Home's Apps row glow
+- Evidence: 12% of the main thread's samples in a cold start, inside one frame of about 490 ms
+- Cause: `ui/components/ThemeGlow.kt`, `dimGlow`
+- Change: an eighth of the size each way; the glow is soft, so it is stretched back
+- Numbers: with S-03
+
+### S-05 Appearance and Sidebar in Settings are built in one go
+- Status: fixed
+- Target it affects: Settings, press to picture
+- Steps to see it: Settings, move down the list on the left past Appearance or Sidebar
+- Evidence: opening either held the page's thread for 280 to 350 ms; every other section takes 60 to 160
+- Cause: `ThemeSettingsScreen.kt` (six cards in one scrolling column) and `SideMenuSettingsContent.kt` (all rows are one list item)
+- Change: `SettingsPartsBuilt.kt`: what the screen shows is built first, the rest a part every two frames. All at once when
+  the page opens further down, on a searched setting, or gives the highlight back to a picked style
+- Test: `SettingsPartsBuiltTest`
+- Numbers: press to picture, 95th 99 ms [78-103] with S-02 in, 120 [105-285] with only S-02, 156 [136-258] before
+- Checked on the box: both pages to the bottom, a pop-up and back, Back to the list
+
+### S-06 Up and Down in the guide wait a frame before they start
+- Status: tried, no gain (undone)
+- Cause: `GuideRowSteps.move` waits for a frame, so that held keys lay out one row per frame at most
+- Tried: a row already wholly on screen got the highlight straight away
+- Before / after: press to picture, 95th 103 ms [99-109] / 105 [100-108]; Down held got worse, a picture every 33 ms instead of 17
+
+### S-07 Compose sorts the whole hidden accessibility tree after every change
+- Status: fixed
+- Target it affects: every page, whenever any accessibility service is on. Nuvio's own Home-button service counts, so
+  that is every box where Nuvio is the launcher (on the TiVo it is Projectivy's)
+- Evidence: 23% of the page thread's samples while moving in the guide were in `checkForSemanticsChanges`, 4 to 5 ms two or
+  three times per press
+- Cause: `AccessibilityTreeGate.kt` hides the tree with `clearAndSetSemantics`, but Compose's `SemanticsSort` reads
+  `SemanticsNode.children`, which includes what is hidden; it runs as soon as the list of services isn't empty
+- Change: while only harmless services run, Compose's own list of services is emptied, so it does none of this. TalkBack or any
+  other service gets everything back at once
+- Numbers: that work went from about 0.3 s of the page's thread per 14 s run to nothing (guide and Home); guide, overrunning
+  frames 16% [15-19] instead of 28% [26-35]; press to picture, 95th: guide 100 ms instead of 103, Home 80 instead of 84
+- Test: `AccessibilityTreeGateTest` (fails if a Compose update renames the field; the app then only loses the speed-up)
+
+### Not a problem
+- Home's full-screen layers (three backgrounds, the shade, the top bar's shade): with all of them off, 13 ms per frame
+  became 11, and the press times didn't change. Left as they are.
+- Settings already waits until the highlight rests (250 ms) before it builds a section's page.
+
+## Decisions
+
+None yet.
+
+## Needs James
+
+Nothing yet.
