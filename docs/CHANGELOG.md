@@ -8,6 +8,7 @@ Everything since 1.3.0-beta.3.
 
 - Apps in the gear panel: a highlighted app under Recent Apps now has an outline, like the apps below it, instead of turning white.
 - Glass theme: a highlighted app pill, in the gear panel, on the Apps page or on Home, is a clean outline. Its glow no longer turns it gray behind the name.
+- Home: app pills are always the wide size, also with Portrait app cards, so names such as YouTube are no longer cut to a few letters.
 - nuTube and Music on phones: the other pages, such as Subs, Live and Gaming or Discover and Radio, are now chips across the top, and on Library its lists are. Your picture beside them opens notifications, your account, settings and Music's Party. The page names are gone from the top.
 - nuTube on phones: Subscriptions is now called Subs.
 - Player: movies and shows no longer show "Chapter 2" and marks on the seek bar when the file only numbers its chapters. Real chapter names still show, and the Chapters list still has them all.

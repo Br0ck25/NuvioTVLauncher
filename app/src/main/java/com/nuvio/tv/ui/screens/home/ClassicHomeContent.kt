@@ -1100,7 +1100,7 @@ fun ClassicHomeContent(
 
                 is HomeRow.InstalledApps -> {
                     // The installed apps, placed like any other row; landscape or portrait by its own setting.
-                    val appsLandscape = com.nuvio.tv.core.apps.rememberAppsRowLandscape()
+                    val appsLandscape = com.nuvio.tv.core.apps.rememberAppsRowLandscape(home = true)
                     com.nuvio.tv.ui.components.InstalledAppsHomeRow(
                         startPadding = NuvioTheme.spacing.xxxl,
                         titleStyle = MaterialTheme.typography.headlineMedium,
