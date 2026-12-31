@@ -594,6 +594,7 @@ shared helpers: `docs/HELPERS.md`.
 - `BlockMove.kt`: BlockMove
 - `CategoryOrder.kt`: CategoryOrder
 - `GuideFocusTargets.kt`: GuideFocusTargets
+- `GuideRowCells.kt`: guideRenderWindow(), archiveRenderWindow(), guideKeptShows(), guideCellShows()
 - `GuideTitlePace.kt`: GuideTitlePace
 - `MuiCardFace.kt`: hasFace, labelRes, FaceFacts, faceFacts(), CrestSpot, FaceFrame, faceTurned(), MuiCardFace(), FaceCrests()
 - `MuiCardSize.kt`: rememberMuiWideCardSize(), rememberMuiPosterSize(), muiFactor(), MuiPartScale()
@@ -929,6 +930,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuvioTile.kt`: nuvioTileLift(), nuvioTileRing(), nuvioPosterRing(), nuvioPosterLift(), nuvioCardGlow(), nuvioTileLook(), NuvioTile(), NuvioRowCard(), outsideOutline()
 - `OpenLink.kt`: openLink(), OpenLinkButton(), openLinkLabel(), googleCodeLink(), shownLink()
 - `PageCards.kt`: CardPage, OwnCards, PageCardChoices, PageCardStyle, LocalPageCards, WithPageCards(), pageCardWidth(), pageCorner(), pageCardShape(), pageCardScale()
+- `PaintedOnce.kt`: paintedOnce()
 - `PromoTile.kt`: PromoTile(), PromoChoice(), PROMO_PANEL, PROMO_EDGE, PROMO_TEXT
 - `ScrollEdgeFade.kt`: ROW_FADE, rowEdgeFade(), pageRowFade(), textEndFade(), listTopFade(), listEdgeFade(), scrollArrowRoom(), scrollArrowRoomDown(), clearOfFades(), distanceToStart(), +1
 - `SelectedTabFocus.kt`: LocalSelectedTab, TabLine(), selectedTabFocus()
@@ -1366,6 +1368,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SettingsDetailPane.kt`: SettingsDetailPane()
 - `SettingsIntegrations.kt`: IntegrationSettingsSection, IntegrationSettingsContent()
 - `SettingsLockGate.kt`: SettingsLockGate()
+- `SettingsPartsBuilt.kt`: rememberPartsBuilt()
 - `SettingsScrollPastFocus.kt`: scrollPastLastFocus()
 - `SettingsSearchField.kt`: SettingsSearchTabWidth, SettingsSearchField()
 - `SidebarGlassRow.kt`: SidebarGlassRow()
@@ -1580,6 +1583,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `CloudDebridLibraryTest.kt`: CloudDebridLibraryTest
 
+## app/src/test/java/com/nuvio/tv/core/debrid
+
+- `StreamTokenTest.kt`: StreamTokenTest
+
 ## app/src/test/java/com/nuvio/tv/core/deeplink
 
 - `AreaLinkTest.kt`: AreaLinkTest
@@ -1638,6 +1645,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/core/launcher
 
+- `AccessibilityTreeGateTest.kt`: AccessibilityTreeGateTest
 - `AccessibilityWatchdogBackoffTest.kt`: AccessibilityWatchdogBackoffTest
 - `ButtonActionExecutorTest.kt`: ButtonActionExecutorTest
 - `ButtonMapperExtraActionsTest.kt`: ButtonMapperExtraActionsTest
@@ -1864,6 +1872,7 @@ shared helpers: `docs/HELPERS.md`.
 - `CategoryOrderTest.kt`: CategoryOrderTest
 - `GuideFocusTargetsTest.kt`: GuideFocusTargetsTest
 - `GuideHoldLeftTest.kt`: GuideHoldLeftTest
+- `GuideRowCellsTest.kt`: GuideRowCellsTest
 - `GuideSelectionAfterUpdateTest.kt`: GuideSelectionAfterUpdateTest
 - `GuideSideMenuTest.kt`: GuideSideMenuTest
 - `GuideTodayTest.kt`: GuideTodayTest
@@ -1916,6 +1925,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvPlaylistAnswerTest.kt`: LiveTvPlaylistAnswerTest
 - `LiveVideoZoomViewModelTest.kt`: LiveVideoZoomViewModelTest
 - `Mpeg2HistoryTest.kt`: Mpeg2HistoryTest
+- `PlayerAfterPageTest.kt`: PlayerAfterPageTest
 - `PlaylistReadLimitTest.kt`: PlaylistReadLimitTest
 - `RememberedCaptionsTest.kt`: RememberedCaptionsTest
 - `ReplaySpeedTest.kt`: ReplaySpeedTest
@@ -2272,6 +2282,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LatestSourceTest.kt`: LatestSourceTest
 - `LayoutHeldBackTest.kt`: LayoutHeldBackTest
 - `LongButtonNamesTest.kt`: LongButtonNamesTest
+- `SettingsPartsBuiltTest.kt`: SettingsPartsBuiltTest
 - `SettingsScreenHarness.kt`: SettingsTestApp, SettingsScreenHarness
 - `SettingsScreenTest.kt`: SettingsScreenTest
 - `SetupSyncRowsTest.kt`: SetupSyncRowsTest
@@ -2338,6 +2349,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeLiveChatTest.kt`: NuTubeLiveChatTest
 - `NuTubeLiveWindowTest.kt`: NuTubeLiveWindowTest
 - `NuTubeLookupLineTest.kt`: NuTubeLookupLineTest
+- `NuTubeNoScriptsTest.kt`: NuTubeNoScriptsTest
 - `NuTubeOldNamesTest.kt`: NuTubeOldNamesTest
 - `NuTubePhoneExtrasTest.kt`: NuTubePhoneExtrasTest
 - `NuTubePhoneFeedTest.kt`: NuTubePhoneFeedTest
@@ -2446,6 +2458,10 @@ shared helpers: `docs/HELPERS.md`.
 ## mediaservicecore/youtubeapi/ours/com/liskovsoft/googlecommon/common/locale
 
 - `LocaleManager.java`: LocaleManager
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/app
+
+- `AppService.java`: AppService
 
 ## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/app/nsigsolver/common
 
@@ -3856,7 +3872,6 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/livetv/mui
 
-- `GuideRowCells.kt`: guideRenderWindow(), archiveRenderWindow(), guideKeptShows(), guideCellShows()
 - `GuideTimeline.kt`: guideSlot(), LIVE_LOOKBACK, guideLiveSlot(), GuideTimeline, guideJumpTime()
 - `MuiBackups.kt`: MuiBackupFlyout(), MuiBackupHeading(), MuiBackupRow()
 - `MuiCardMath.kt`: CardStyle, CardCfg, CardLook, Stop, Layer, CardArt, Lch, rgbToLab(), rgbToLch(), lchArgb(), +5
@@ -4310,7 +4325,6 @@ shared helpers: `docs/HELPERS.md`.
 - `NuvioDialog.kt`: NuvioDialog()
 - `NuvioScrollDefaults.kt`: NuvioScrollDefaults
 - `P2pConsentDialog.kt`: P2pConsentDialog()
-- `PaintedOnce.kt`: paintedOnce()
 - `PlaceholderShimmer.kt`: rememberPlaceholderShimmerOffsetState(), placeholderCardShimmer()
 - `PlayManualOverrideDialog.kt`: PlayManualOverrideDialog()
 - `PlaybackAvailabilityProvider.kt`: LocalPlaybackAvailability, PlaybackAvailabilityViewModel, PlaybackAvailabilityProvider(), canStream()
@@ -4843,7 +4857,6 @@ shared helpers: `docs/HELPERS.md`.
 - `ServerSignInSteps.kt`: ServerSignInCode(), ServerSignInPicker(), ServerSignInPin(), ServerSignInStatus()
 - `SettingsCatalog.kt`: SettingsRailGroup, SettingsCategory, visibleSettingsCategories(), startsNewGroup()
 - `SettingsDesignSystem.kt`: SettingsContainerRadius, SettingsPillRadius, SettingsSecondaryCardRadius, SettingsRailItemHeight, SettingsZenRowShape, SettingsHorizonRowShape, SettingsHorizonGroupShape, settingsGroupShape(), settingsOptionRow(), isFlatSettingsStyle(), +23
-- `SettingsPartsBuilt.kt`: rememberPartsBuilt()
 - `SettingsPickerDialogs.kt`: LanguageSelectionDialog(), ColorSelectionDialog(), ColorOption()
 - `SettingsScreen.kt`: SettingsSectionSpec, SettingsScreen(), SettingsOpenAt
 - `SettingsScrollIndicators.kt`: settingsRowArrowRoom(), settingsArrowRoom(), settingsScrollArrows(), SettingsVerticalScrollIndicators(), SettingsHorizontalScrollIndicators()
