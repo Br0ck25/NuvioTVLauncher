@@ -10,6 +10,7 @@ Everything since 1.3.0-beta.3.
 - Side menu: pinned apps are now the same white as the other icons, instead of gray.
 - Side menu and the phone's bar: the Home and nuTube icons are now the same size as the others.
 - Now Playing on Home: holding OK closes it right away, without waiting for you to let go.
+- Music: Discover and Home's mixes load much faster with a big library, such as one synced from Spotify, and a slow load no longer throws away what it made.
 - Phones, and tablets held upright: the line in Home's carousel that says why a title was picked, such as AI For You, takes its color from the picture, as on the TV.
 - Phone remote: while the TV plays music, a party tab at the top starts Music's Listening Party. The tab then shows the live queue with who added each song, and inviting guests, locking the queue and ending the party are under its three dots.
 - Music: Party Mode is now called Listening Party, and guests' songs go straight into the queue, without your approval.

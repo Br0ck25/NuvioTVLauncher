@@ -16,23 +16,34 @@ import com.music.bitchord.data.model.durationMillis
  * same recording.
  */
 internal object MusicFilters {
+    private val NON_WORD = Regex("[^\\p{L}\\p{N}]+")
+    private val SPACES = Regex("\\s+")
+    private val BRACKETS = Regex("\\([^)]*\\)|\\[[^]]*]")
+    private val ANY_BRACKETS = Regex("[\\[(][^)\\]]*[)\\]]")
+    private val ARTIST_SEPARATOR = Regex("\\s*(?:,|&|\\bfeat\\.?|\\bft\\.?|\\band\\b)\\s*", RegexOption.IGNORE_CASE)
+    private val DASH = Regex("^\\s*(.+?)\\s+[-–—]\\s+(.+)$")
+    private val FEATURING = Regex("\\s+(?:ft\\.?|feat\\.?|featuring)\\s.*$", RegexOption.IGNORE_CASE)
+    private val QUOTES = Regex("[\"'’‘“”`]")
+
     /**
      * True for a video the music curator should never recommend: covers, karaoke,
      * sped-up/nightcore edits, lessons, compilations and the like.
      */
     fun isVariant(title: String): Boolean =
-        variantWords.any { containsWord(title, it) }
+        variantWords.containsMatchIn(title)
 
     /** Interviews, reactions, podcasts, tutorials and other non-music uploads. */
     fun looksLikeTalk(title: String): Boolean =
-        talkWords.any { containsWord(title, it) }
+        talkWords.containsMatchIn(title)
 
-    /** Whole-word match, so "Discovery" is not a cover and "Preview" is not a review. */
-    private fun containsWord(text: String, word: String): Boolean =
-        Regex(
-            "(^|[^\\p{L}\\p{N}])${Regex.escape(word)}([^\\p{L}\\p{N}]|$)",
-            RegexOption.IGNORE_CASE
-        ).containsMatchIn(text)
+    /**
+     * Any of [words] as a whole word, so "Discovery" is not a cover and "Preview" is not a review. Made once, like every
+     * pattern here: Android takes about a millisecond to make one, and a big library has thousands of titles.
+     */
+    private fun anyWord(vararg words: String) = Regex(
+        "(^|[^\\p{L}\\p{N}])(?:${words.joinToString("|") { Regex.escape(it) }})([^\\p{L}\\p{N}]|$)",
+        RegexOption.IGNORE_CASE
+    )
 
     /**
      * True when two results are the same song under different uploads. Artist names
@@ -50,7 +61,7 @@ internal object MusicFilters {
     fun songKey(song: Song): String {
         val tokens = significantTitleTokens(song.title)
         val titleKey = if (tokens.isEmpty()) {
-            song.title.lowercase().replace(Regex("[^\\p{L}\\p{N}]+"), " ").trim()
+            song.title.lowercase().replace(NON_WORD, " ").trim()
         } else {
             tokens.sorted().joinToString(" ")
         }
@@ -62,8 +73,8 @@ internal object MusicFilters {
     /** Title words that identify the song, ignoring decorations and stop words. */
     fun significantTitleTokens(title: String): Set<String> =
         title.lowercase()
-            .replace(Regex("\\([^)]*\\)|\\[[^]]*]"), " ")
-            .replace(Regex("[^\\p{L}\\p{N}]+"), " ")
+            .replace(BRACKETS, " ")
+            .replace(NON_WORD, " ")
             .split(' ')
             .filter { it.length >= 3 && it !in titleStopWords }
             .toSet()
@@ -117,7 +128,7 @@ internal object MusicFilters {
             .removeSuffix(" official audio")
             .removeSuffix(" official video")
             .trim()
-        value = value.replace(Regex("[^\\p{L}\\p{N}]+"), " ").replace(Regex("\\s+"), " ").trim()
+        value = value.replace(NON_WORD, " ").replace(SPACES, " ").trim()
         return if (value in ignoredArtists) "" else value
     }
 
@@ -125,7 +136,7 @@ internal object MusicFilters {
     fun splitArtistNames(byline: String?): List<String> {
         val clean = byline?.substringBefore(" • ")?.trim().orEmpty()
         if (clean.isBlank()) return emptyList()
-        return clean.split(Regex("\\s*(?:,|&|\\bfeat\\.?|\\bft\\.?|\\band\\b)\\s*", RegexOption.IGNORE_CASE))
+        return clean.split(ARTIST_SEPARATOR)
             .map { it.trim() }
             .filter { it.isNotBlank() }
             .distinct()
@@ -135,7 +146,7 @@ internal object MusicFilters {
     fun cleanSongTitle(title: String, artist: String?): String {
         var text = title
         if (artist != null) {
-            val dash = Regex("^\\s*(.+?)\\s+[-–—]\\s+(.+)$").find(text)
+            val dash = DASH.find(text)
             if (dash != null) {
                 val left = normalizeArtistName(dash.groupValues[1])
                 val wanted = normalizeArtistName(artist)
@@ -144,13 +155,13 @@ internal object MusicFilters {
                 }
             }
         }
-        text = text.replace(Regex("[\\[(][^)\\]]*[)\\]]"), " ")
-        text = text.replace(Regex("\\s+(?:ft\\.?|feat\\.?|featuring)\\s.*$", RegexOption.IGNORE_CASE), "")
-        text = text.replace(Regex("[\"'’‘“”`]"), "")
-        return text.replace(Regex("\\s+"), " ").trim()
+        text = text.replace(ANY_BRACKETS, " ")
+        text = text.replace(FEATURING, "")
+        text = text.replace(QUOTES, "")
+        return text.replace(SPACES, " ").trim()
     }
 
-    private val variantWords = listOf(
+    private val variantWords = anyWord(
         "cover", "karaoke", "instrumental", "nightcore", "slowed", "reverb",
         "8d audio", "sped up", "tribute", "made famous", "in the style of",
         "backing track", "live at", "live from", "live on", "remix",
@@ -159,7 +170,7 @@ internal object MusicFilters {
         "party mix", "mega mix", "dj mix", "playlist"
     )
 
-    private val talkWords = listOf(
+    private val talkWords = anyWord(
         "interview", "reaction", "podcast", "behind the scenes", "making of",
         "tutorial", "unboxing", "review", "trailer", "teaser", "performs",
         "late late show", "homefest", "choreography", "dance studio",

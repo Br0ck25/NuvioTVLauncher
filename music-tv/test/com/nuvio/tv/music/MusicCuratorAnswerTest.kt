@@ -76,4 +76,36 @@ class MusicCuratorAnswerTest {
         assertFalse(MusicCurator.isStale(built.copy(builtAtMs = System.currentTimeMillis())))
         assertTrue("asked again within the hour", MusicCurator.isStale(built.copy(builtAtMs = built.builtAtMs - 3_600_000L)))
     }
+
+    @Test
+    fun `a refused song radio is asked for again soon, not taken for an empty one`() {
+        coEvery { YtMusicRepository.radio(any(), any()) } coAnswers {
+            if (firstArg<String>() != "v1") Result.failure(IllegalStateException("429"))
+            else Result.success((1..60).map { Song("new$it", "Fresh${'a' + it % 26}${'a' + it / 26} Tune", "Stranger $it", null) })
+        }
+        coEvery { YtMusicRepository.searchPage(any(), any(), any()) } returns Result.failure(IllegalStateException("429"))
+        val built = build()
+        assertFalse(built.unanswered)
+        assertTrue(built.builtAtMs < System.currentTimeMillis() - 3_600_000L)
+    }
+
+    @Test
+    fun `Discover that takes longer than its wait offers Try Again, and still shows and is saved when done`() {
+        mockkObject(MusicCurator)
+        MusicLibrary.init(app)
+        val slow = CompletableDeferred<MusicCuration>()
+        coEvery { MusicCurator.build(any(), any(), any(), any()) } coAnswers { slow.await() }
+        val model = MusicViewModel(app)
+        model.selectTab(MusicTab.DISCOVER)
+        fun home() = model.state.value.home
+        until { home().curationLoading }
+        ShadowLooper.idleMainLooper(50, java.util.concurrent.TimeUnit.SECONDS)
+        until { home().curationFailed && !home().curationLoading }
+        model.selectTab(MusicTab.HOME)
+        model.selectTab(MusicTab.DISCOVER)
+        val mix = MusicCuratedMix("discover-weekly-1", "Discover Weekly", listOf("A"), listOf(Song("x", "X", "A", null)))
+        slow.complete(MusicCuration(discoverWeekly = mix, builtAtMs = System.currentTimeMillis()))
+        until { home().curation.discoverWeekly != null && !home().curationFailed }
+        assertNotNull(MusicCurator.loadCached(app)?.discoverWeekly)
+    }
 }
