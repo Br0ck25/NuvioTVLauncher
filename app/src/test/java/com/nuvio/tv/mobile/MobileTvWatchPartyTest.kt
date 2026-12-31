@@ -5,7 +5,13 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.hasStateDescription
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import android.content.Intent
 import android.os.SystemClock
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.isRoot
+import androidx.compose.ui.test.swipeUp
+import org.robolectric.Shadows.shadowOf
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,6 +22,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -28,7 +35,11 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.party.PartyCorner
 import com.nuvio.tv.core.party.PartyError
+import com.nuvio.tv.core.party.ActiveParty
 import com.nuvio.tv.core.party.PartyLook
+import com.nuvio.tv.core.party.PartyMedia
+import com.nuvio.tv.core.party.PartyMember
+import com.nuvio.tv.ui.screens.party.MembersSection
 import com.nuvio.tv.core.party.PartyShown
 import com.nuvio.tv.core.party.PartyTextSize
 import com.nuvio.tv.core.tvlink.OnTvFilm
@@ -66,10 +77,10 @@ class MobileTvWatchPartyTest {
         OnTvPartyPerson("s", "Sam", color = "#7c5cff", status = "Ready", host = true, you = true), OnTvPartyPerson("m", "Mia", color = "#e0527a", status = "Ready"), OnTvPartyPerson("t", "Theo", color = "#d98a2b", status = "Ready")
     )
     private val party = OnTvWatchParty(
-        running = true, code = "K7P4XD", link = "nuvio://party/K7P4XD", title = "The Lantern Keeper", watching = true, connected = true, host = true, mostPeople = 3, people = people,
+        running = true, code = "K7P4XD", link = "nuvio://party/K7P4XD", title = "The Lantern Keeper", watching = true, connected = true, host = true, mostPeople = 3, people = people, guestLink = "http://192.168.1.24:41234/chat/abcdefghjk/",
         messages = listOf(
             OnTvPartyMessage("1", "Mia", "ok this lighthouse is NOT empty", from = "m"), OnTvPartyMessage("2", "Theo", "she left the door open 😬", from = "t"), OnTvPartyMessage("3", "Sam", "told you to watch the window", from = "s", mine = true),
-            OnTvPartyMessage("4", "Alex", "wait what window", from = "s", guest = true), OnTvPartyMessage("5", "Mia", "😭😭", from = "m"),
+            OnTvPartyMessage("4", "Alex", "wait what window", from = "s", guest = true), OnTvPartyMessage("5", "Mia", "😭😭", from = "m", reaction = true), OnTvPartyMessage("5b", "Sam", "🔥", from = "s", mine = true, reaction = true),
         )
     )
     private var now by mutableStateOf(film)
@@ -125,7 +136,8 @@ class MobileTvWatchPartyTest {
         tab()
         picture("$name-chat")
         compose.onNodeWithText(text(R.string.party_chat_guest_of, "Alex", "Sam")).assertIsDisplayed()
-        tap("🔥")
+        compose.onNode(hasText("🔥") and hasClickAction()).performClick()
+        settle()
         assertEquals(PhoneSays.React("🔥"), sent.last())
         val brb = text(R.string.party_chat_brb)
         compose.onNode(hasText(brb) or hasContentDescription(brb)).performClick()
@@ -178,7 +190,7 @@ class MobileTvWatchPartyTest {
         tap(text(R.string.party_host_only_title))
         assertEquals(PhoneSays.WatchParty(WatchPartyChange.ONLY_HOST), sent.last())
         // Phone Only: the settings for the TV slide away, and the menu gets smaller with them.
-        fun top() = compose.onNodeWithText(text(R.string.party_chat_invite_help)).getUnclippedBoundsInRoot().top
+        fun top() = compose.onNodeWithText(text(R.string.party_chat_on_tv)).getUnclippedBoundsInRoot().top
         val before = top()
         now = film.copy(watchParty = party.copy(look = PartyLook(PartyShown.PHONE)))
         val tops = List(30) { compose.mainClock.advanceTimeByFrame(); compose.waitForIdle(); if (it == 7) touch.picture(compose, "party-$name-options-sliding"); top() }
@@ -202,6 +214,60 @@ class MobileTvWatchPartyTest {
         compose.onNodeWithContentDescription(text(R.string.tv_link_remote)).performClick()
         leaveAndComeBack()
         compose.onNodeWithText("the remote").assertIsDisplayed()
+    }
+
+    /** To the end of what scrolls. */
+    private fun up() { repeat(2) { compose.onAllNodes(isRoot()).onLast().performTouchInput { swipeUp(durationMillis = 100) }; settle() } }
+    private fun invite(name: String) {
+        show(film.copy(watchParty = party.copy(people = people.take(1), messages = emptyList())))
+        picture("$name-alone")
+        tap(text(R.string.party_open_seat))
+        picture("$name-invite")
+        fun share(which: Int): String {
+            compose.onAllNodesWithText(text(R.string.nutube_share))[which].performClick()
+            settle()
+            val sheet = shadowOf(RuntimeEnvironment.getApplication()).nextStartedActivity
+            @Suppress("DEPRECATION") return sheet.getParcelableExtra<Intent>(Intent.EXTRA_INTENT)!!.getStringExtra(Intent.EXTRA_TEXT)!!
+        }
+        val hello = text(R.string.party_share_text)
+        assertTrue(share(0).startsWith("$hello\nnuvio://party/K7P4XD\n"))
+        up()
+        assertEquals("$hello\nhttp://192.168.1.24:41234/chat/abcdefghjk/", share(1))
+        picture("$name-invite-end")
+        compose.onNodeWithContentDescription(text(R.string.action_back)).performClick()
+        settle()
+        compose.onNodeWithContentDescription(text(R.string.party_open_seat)).assertIsDisplayed()
+    }
+    @Test fun `inviting friends and guests`() = invite("phone")
+    @Test @Config(qualifiers = "ta-w360dp-h640dp-port-xhdpi") fun `inviting on a small phone with long words`() = invite("small-tamil")
+    @Test @Config(qualifiers = "w924dp-h411dp-land-xhdpi") fun `inviting sideways`() = invite("side")
+
+    @Test fun `on the phone's own player the invite is shared`() {
+        val sam = PartyMember("s", "Sam")
+        val own = ActiveParty("p", "K7P4XD", "s", "s", listOf(sam), emptyMap(), PartyMedia("movie", "tt1", "movie", title = "The Lantern Keeper"), 3, connected = true)
+        compose.mainClock.autoAdvance = false
+        compose.setContent { NuvioTheme { Column(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) { MembersSection(own, NuvioTheme.colors.Background, {}) } } }
+        settle()
+        tap(text(R.string.party_open_seat))
+        picture("own-invite", fits = false)
+        tap(text(R.string.nutube_share))
+        assertTrue(shadowOf(RuntimeEnvironment.getApplication()).nextStartedActivity != null)
+    }
+
+    @Test fun `leaving says what happens to the others, and goes back to the film`() {
+        show(film.copy(watchParty = party))
+        compose.onNodeWithContentDescription(text(R.string.party_chat_more)).performClick()
+        settle()
+        up()
+        picture("phone-leave", fits = false)
+        compose.onNodeWithText(text(R.string.party_leave_help)).assertIsDisplayed()
+        compose.onNodeWithText(text(R.string.party_end_message)).assertIsDisplayed()
+        tap(text(R.string.party_leave))
+        assertEquals(PhoneSays.WatchParty(WatchPartyChange.LEAVE), sent.last())
+        now = film
+        settle()
+        compose.onNodeWithText(text(R.string.party_start_action)).assertDoesNotExist()
+        picture("phone-left")
     }
 
     private fun guests(name: String) {

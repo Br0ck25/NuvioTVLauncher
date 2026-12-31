@@ -43,4 +43,9 @@
     <string name="party_chat_lost">التلفاز لا يستجيب. ربما انتهت المشاهدة الجماعية.</string>
     <string name="party_chat_slow">تمهّل قليلًا ثم حاول مجددًا.</string>
     <string name="party_chat_guests">الضيوف</string>
+    <string name="party_share_text">انضم إلى مشاهدتي الجماعية:</string>
+    <string name="party_share_listening">انضم إلى حفلة الاستماع:</string>
+    <string name="party_invite_friends_help">للأصدقاء الذين لديهم Nuvio أينما كانوا. يشغّل كل شخص من مصادره الخاصة.</string>
+    <string name="party_leave_help">يواصل الآخرون المشاهدة.</string>
+    <string name="party_left">غادرت المشاهدة الجماعية</string>
 </resources>

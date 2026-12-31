@@ -43,4 +43,9 @@
     <string name="party_chat_lost">A TV não responde. A sessão pode ter terminado.</string>
     <string name="party_chat_slow">Abrande um pouco e tente novamente.</string>
     <string name="party_chat_guests">Convidados</string>
+    <string name="party_share_text">Junta-te à minha sessão de grupo:</string>
+    <string name="party_share_listening">Junta-te à minha festa de música:</string>
+    <string name="party_invite_friends_help">Para amigos que têm o Nuvio, onde quer que estejam. Cada um reproduz das suas próprias fontes.</string>
+    <string name="party_leave_help">Os outros continuam a ver.</string>
+    <string name="party_left">Saiu da sessão de grupo</string>
 </resources>

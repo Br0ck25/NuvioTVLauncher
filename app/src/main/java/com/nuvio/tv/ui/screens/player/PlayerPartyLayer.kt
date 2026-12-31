@@ -87,7 +87,7 @@ internal fun BoxScope.PlayerPartyLayer(viewModel: PlayerViewModel, party: Active
 /** With No Spoilers and [behind] the party, a message shows once this TV is at its moment. */
 @Composable
 private fun readable(viewModel: PlayerViewModel, look: PartyLook, behind: Boolean): List<PartyChatMessage> {
-    val all by viewModel.party.chat.messages.collectAsStateWithLifecycle()
+    val all by viewModel.party.chat.log.collectAsStateWithLifecycle()
     val waits by rememberUpdatedState(look.noSpoilers && behind)
     val seconds by produceState(0L, waits) { if (waits) viewModel.playbackTimeline.map { it.currentPosition / 1000 }.distinctUntilChanged().collect { value = it } }
     val key = viewModel.partyMedia.key

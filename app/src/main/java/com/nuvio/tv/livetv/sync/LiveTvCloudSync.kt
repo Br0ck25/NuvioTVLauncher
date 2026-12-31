@@ -245,7 +245,7 @@ class LiveTvCloudSync @Inject constructor(
         // An empty device would otherwise get back the sources removed on it as well.
         val kept = if (prefs.syncHasSources(local)) older else drive.merge(null, JSONObject(), older, false, removedHere)
         val olderView = initialUpload(parts.strip(kept))
-        val merged = withEnabledValues(mergeSetups(base, local, olderView, removedHere), local, olderView)
+        val merged = withEnabledValues(mergeSetups(base, local, olderView, removedHere), local, olderView, removedHere)
         if (merged.toString() == local.toString()) return
         safetyBackup("bringing back the setup synced before")
         applyShared(uid, merged)
@@ -520,14 +520,15 @@ class LiveTvCloudSync @Inject constructor(
         receiveSwitches(uid, remote.data)
         return if (choice == CloudChoice.UseSaved) {
             if (!safetyBackup("using the saved setup")) return text(R.string.iptv_status_drive_no_local_backup)
-            applyShared(uid, MusicListMerge.withLocalItems(remote.data, prefs.exportForSync()))
+            val local = prefs.exportForSync()
+            applyShared(uid, MediaServerMerge.withLocalItems(MusicListMerge.withLocalItems(remote.data, local), local))
             saved(uid, remote.data, emptySet())
             setEnabled(uid, true)
             text(R.string.iptv_status_sync_using_saved)
         } else {
             val local = localView()
             val remoteView = initialUpload(parts.strip(remote.data))
-            val merged = withEnabledValues(mergeSetups(null, local, remoteView, removedHere), local, remoteView)
+            val merged = withEnabledValues(mergeSetups(null, local, remoteView, removedHere), local, remoteView, removedHere)
             if (merged.toString() != local.toString()) {
                 if (!safetyBackup("combining with the saved setup")) return text(R.string.iptv_status_drive_no_local_backup)
                 applyShared(uid, merged)
@@ -577,7 +578,7 @@ class LiveTvCloudSync @Inject constructor(
                     if (!prefs.syncHasSources(local) && !CloudPreferencePatch.hasChoices(parts.strip(local), false)) {
                         // A TV with nothing set up, signing in to an account that has a setup.
                         receiveSwitches(uid, remote.data)
-                        applyShared(uid, MusicListMerge.withLocalItems(DiscoverSync.withLocalItems(remote.data, local), local))
+                        applyShared(uid, MediaServerMerge.withLocalItems(MusicListMerge.withLocalItems(DiscoverSync.withLocalItems(remote.data, local), local), local))
                         saved(uid, remote.data, emptySet())
                         setEnabled(uid, true)
                         _state.value = _state.value.copy(
@@ -667,7 +668,7 @@ class LiveTvCloudSync @Inject constructor(
                     val remoteView = initialUpload(parts.strip(remote.data))
                     val base = readBase(uid)
                     val merged = VpnListGuard.keep(
-                        withEnabledValues(mergeSetups(base, parts.freshen(local, remoteView), remoteView, removedHere), local, remoteView),
+                        withEnabledValues(mergeSetups(base, parts.freshen(local, remoteView), remoteView, removedHere), local, remoteView, removedHere),
                         base, local, remoteView, AccountSwitches.turningOn(SharingPolicy.current, SyncPart.VPN.name)
                     )
                     val changedHere = merged.toString() != local.toString()
@@ -763,11 +764,13 @@ class LiveTvCloudSync @Inject constructor(
 
     private fun readSwitches(data: JSONObject) = AccountSwitches.read(data.optJSONObject(AccountSwitches.KEY)?.optString("v"))
 
-    private fun withEnabledValues(merged: JSONObject, local: JSONObject, remote: JSONObject): JSONObject {
+    private fun withEnabledValues(merged: JSONObject, local: JSONObject, remote: JSONObject, removedHere: Set<String>): JSONObject {
         val rules = SharingPolicy.current
         if (rules.switches.values.none { it.startsWith("L1") || it.startsWith("R1") }) return withSwitches(merged)
         fun json(data: JSONObject) = Json.parseToJsonElement(data.toString()) as JsonObject
-        val result = AccountSwitches.enabledValues(rules, json(merged), json(local), json(remote)) { SyncParts.partOf(it)?.name }
+        // As if the two never met: what the other device added while this was off isn't something removed here.
+        val met by lazy(LazyThreadSafetyMode.NONE) { json(mergeSetups(null, local, remote, removedHere)) }
+        val result = AccountSwitches.enabledValues(rules, json(merged), json(local), json(remote), { if (LiveTvDriveSync.isList(it)) met[it] else null }) { SyncParts.partOf(it)?.name }
         val out = JSONObject(result.toString())
         merged.keys().forEach { if (DiscoverSync.combines(it) || MusicListMerge.combines(it)) out.put(it, merged.get(it)) }
         return withSwitches(out)

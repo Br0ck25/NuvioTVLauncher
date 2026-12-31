@@ -43,4 +43,9 @@
     <string name="party_chat_lost">Telewizor nie odpowiada. Wspólne oglądanie mogło się zakończyć.</string>
     <string name="party_chat_slow">Trochę wolniej, a potem spróbuj ponownie.</string>
     <string name="party_chat_guests">Goście</string>
+    <string name="party_share_text">Dołącz do mojego wspólnego oglądania:</string>
+    <string name="party_share_listening">Dołącz do mojej muzycznej imprezy:</string>
+    <string name="party_invite_friends_help">Dla znajomych, którzy mają Nuvio, gdziekolwiek są. Każdy odtwarza z własnych źródeł.</string>
+    <string name="party_leave_help">Pozostali oglądają dalej.</string>
+    <string name="party_left">Opuszczono wspólne oglądanie</string>
 </resources>

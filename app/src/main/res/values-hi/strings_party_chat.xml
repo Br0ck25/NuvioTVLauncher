@@ -43,4 +43,9 @@
     <string name="party_chat_lost">टीवी जवाब नहीं दे रहा। हो सकता है पार्टी खत्म हो गई हो।</string>
     <string name="party_chat_slow">थोड़ा रुकें, फिर कोशिश करें।</string>
     <string name="party_chat_guests">मेहमान</string>
+    <string name="party_share_text">मेरी वॉच पार्टी में शामिल हों:</string>
+    <string name="party_share_listening">मेरी म्यूज़िक पार्टी में शामिल हों:</string>
+    <string name="party_invite_friends_help">उन दोस्तों के लिए जिनके पास Nuvio है, वे कहीं भी हों। हर कोई अपने सोर्स से चलाता है।</string>
+    <string name="party_leave_help">बाकी लोग देखते रहेंगे।</string>
+    <string name="party_left">आपने वॉच पार्टी छोड़ दी</string>
 </resources>

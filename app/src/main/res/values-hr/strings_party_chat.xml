@@ -43,4 +43,9 @@
     <string name="party_chat_lost">TV ne odgovara. Zajedničko gledanje je možda završilo.</string>
     <string name="party_chat_slow">Malo uspori pa pokušaj ponovno.</string>
     <string name="party_chat_guests">Gosti</string>
+    <string name="party_share_text">Pridruži se mom zajedničkom gledanju:</string>
+    <string name="party_share_listening">Pridruži se mom glazbenom tulumu:</string>
+    <string name="party_invite_friends_help">Za prijatelje koji imaju Nuvio, gdje god bili. Svatko reproducira iz svojih izvora.</string>
+    <string name="party_leave_help">Ostali nastavljaju gledati.</string>
+    <string name="party_left">Napustili ste zajedničko gledanje</string>
 </resources>

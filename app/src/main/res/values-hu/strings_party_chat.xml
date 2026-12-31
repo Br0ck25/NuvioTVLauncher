@@ -43,4 +43,9 @@
     <string name="party_chat_lost">A tévé nem válaszol. Lehet, hogy a nézőparti véget ért.</string>
     <string name="party_chat_slow">Lassíts egy kicsit, aztán próbáld újra.</string>
     <string name="party_chat_guests">Vendégek</string>
+    <string name="party_share_text">Csatlakozz a nézőpartimhoz:</string>
+    <string name="party_share_listening">Csatlakozz a zenés bulimhoz:</string>
+    <string name="party_invite_friends_help">Barátoknak, akiknek van Nuviójuk, bárhol is vannak. Mindenki a saját forrásaiból játszik le.</string>
+    <string name="party_leave_help">A többiek tovább nézik.</string>
+    <string name="party_left">Kiléptél a nézőpartiból</string>
 </resources>

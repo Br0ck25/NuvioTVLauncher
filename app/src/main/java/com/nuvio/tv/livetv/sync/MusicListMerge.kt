@@ -4,7 +4,7 @@ import android.content.Context
 import com.nuvio.tv.music.MusicLibrarySync
 import org.json.JSONObject
 
-/** Music's Liked Songs, playlists and Spotify sign-in in the saved setup ([MusicLibrarySync]), one entry each for every profile. The lists always combine song by song. */
+/** Music's Liked Songs, playlists and sign-ins (Spotify, Emby or Jellyfin) in the saved setup ([MusicLibrarySync]), one entry each for every profile. The lists always combine song by song. */
 internal object MusicListMerge {
     private const val PREFIX = LauncherSettingsSync.PREFIX + "music_library/"
     private const val NEW = "new"
@@ -13,7 +13,7 @@ internal object MusicListMerge {
 
     fun combines(key: String) = key.startsWith(PREFIX)
 
-    /** The Spotify sign-in goes with the other logins. */
+    /** The sign-ins go with the other logins. */
     fun isSignIn(key: String) = combines(key) && MusicLibrarySync.isSignIn(key.removePrefix(PREFIX))
 
     fun exportInto(context: Context, data: JSONObject) {
@@ -64,7 +64,7 @@ internal object MusicListMerge {
         }
     }
 
-    /** A backup file has no Spotify sign-in: it is for this person's own devices only. */
+    /** A backup file has no sign-ins to Spotify, Emby or Jellyfin: they are for this person's own devices only. */
     fun dropSignIns(data: JSONObject) = data.keys().asSequence().filter(::isSignIn).toList().forEach { data.remove(it) }
 
     /** [data] without the songs, for when all of it is too big to save. Null: there are none. */

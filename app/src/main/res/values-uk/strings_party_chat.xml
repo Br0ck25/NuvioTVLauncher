@@ -43,4 +43,9 @@
     <string name="party_chat_lost">Телевізор не відповідає. Можливо, перегляд уже закінчився.</string>
     <string name="party_chat_slow">Трохи повільніше, а потім спробуйте ще раз.</string>
     <string name="party_chat_guests">Гості</string>
+    <string name="party_share_text">Приєднуйся до мого спільного перегляду:</string>
+    <string name="party_share_listening">Приєднуйся до моєї музичної вечірки:</string>
+    <string name="party_invite_friends_help">Для друзів, які мають Nuvio, де б вони не були. Кожен відтворює зі своїх джерел.</string>
+    <string name="party_leave_help">Інші дивитимуться далі.</string>
+    <string name="party_left">Ви вийшли зі спільного перегляду</string>
 </resources>

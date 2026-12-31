@@ -12,6 +12,8 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,6 +29,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -50,6 +53,7 @@ import com.nuvio.tv.core.party.PartyMedia
 import com.nuvio.tv.core.party.PartyMember
 import com.nuvio.tv.core.party.PartyProfile
 import com.nuvio.tv.core.party.PartyUiState
+import com.nuvio.tv.ui.components.NuvioScrollDefaults
 import com.nuvio.tv.ui.components.SkinPanelKind
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.screens.detail.formatPlaybackTime
@@ -208,6 +212,7 @@ private fun StartContent(
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun PartyContent(
     party: ActiveParty,
@@ -231,25 +236,28 @@ private fun PartyContent(
     Column(modifier = Modifier.fillMaxSize()) {
         if (onTv) ScanToChat(party, chatAddress) else CodeSection(code = party.code, connected = party.connected)
         Spacer(modifier = Modifier.height(NuvioTheme.spacing.sidePanel.inner))
-        PartyDetailsList(
-            party = party,
-            guests = guests,
-            onTv = onTv,
-            playerMedia = playerMedia,
-            canShareStream = canShareStream,
-            behindMs = behindMs,
-            onCatchUp = onCatchUp,
-            onSwitchParty = onSwitchParty,
-            onWatchWithParty = onWatchWithParty,
-            onLeave = onLeave,
-            onEnd = onEnd,
-            onRemove = onRemove,
-            onHostOnlyChange = onHostOnlyChange,
-            onSharingChange = onSharingChange,
-            modifier = Modifier
-                .weight(1f)
-                .focusRequester(contentFocusRequester),
-        )
+        // The highlight's outline stays clear of the edge the list is cut off at.
+        CompositionLocalProvider(LocalBringIntoViewSpec provides NuvioScrollDefaults.smoothScrollSpec) {
+            PartyDetailsList(
+                party = party,
+                guests = guests,
+                onTv = onTv,
+                playerMedia = playerMedia,
+                canShareStream = canShareStream,
+                behindMs = behindMs,
+                onCatchUp = onCatchUp,
+                onSwitchParty = onSwitchParty,
+                onWatchWithParty = onWatchWithParty,
+                onLeave = onLeave,
+                onEnd = onEnd,
+                onRemove = onRemove,
+                onHostOnlyChange = onHostOnlyChange,
+                onSharingChange = onSharingChange,
+                modifier = Modifier
+                    .weight(1f)
+                    .focusRequester(contentFocusRequester),
+            )
+        }
     }
 }
 

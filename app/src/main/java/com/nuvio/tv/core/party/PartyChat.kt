@@ -7,9 +7,12 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -23,7 +26,7 @@ import kotlinx.serialization.json.JsonObject
 
 enum class PartyChatStatus { Sent, Sending, Failed }
 
-/** [key] stays the same once the server has numbered the message ([id]). [guest]: who wrote it, for someone chatting from the web page of [name]'s TV. [momentMs]: where the party was in the title [mediaKey] then; null for one from before this device joined. */
+/** [key] stays the same once the server has numbered the message ([id]). [guest]: who wrote it, for someone chatting from the web page of [name]'s TV. [momentMs]: where the party was in the title [mediaKey] then; null for one from before this device joined. [reaction]: emojis someone sent up, not words. */
 data class PartyChatMessage(
     val key: String,
     val id: Long?,
@@ -37,6 +40,7 @@ data class PartyChatMessage(
     val status: PartyChatStatus = PartyChatStatus.Sent,
     val momentMs: Long? = null,
     val mediaKey: String? = null,
+    val reaction: Boolean = false,
 )
 
 /** Someone chatting from the web page of the TV that member [memberId] watches on. They take no seat. */
@@ -66,6 +70,10 @@ class PartyChat internal constructor(private val scope: CoroutineScope, private 
     private val _messages = MutableStateFlow<List<PartyChatMessage>>(emptyList())
     val messages: StateFlow<List<PartyChatMessage>> = _messages.asStateFlow()
 
+    private val reacted = MutableStateFlow<List<PartyChatMessage>>(emptyList())
+    /** The messages, with the reactions where they came: what there is to read back. The server keeps no reactions, so it has those since this device joined. */
+    val log: StateFlow<List<PartyChatMessage>> = combine(_messages, reacted, ::withReactions).stateIn(scope, SharingStarted.Eagerly, emptyList())
+
     private val _reactions = MutableSharedFlow<PartyReaction>(extraBufferCapacity = 32)
     val reactions: SharedFlow<PartyReaction> = _reactions.asSharedFlow()
 
@@ -77,6 +85,7 @@ class PartyChat internal constructor(private val scope: CoroutineScope, private 
     private var room: PartyChatRoom? = null
     private val ownIds = mutableSetOf<String>()
     private var loaded = false
+    private var reactionCount = 0
 
     /** Sends [text] as this device's member, or as a [guest] of it. It shows at once, and says so when it didn't go through. */
     fun send(text: String, guest: String? = null) {
@@ -128,7 +137,26 @@ class PartyChat internal constructor(private val scope: CoroutineScope, private 
 
     internal fun guestsHere(names: List<String>) { _guestsHere.value = names }
 
-    internal fun react(reaction: PartyReaction) { _reactions.tryEmit(reaction) }
+    /** [reaction] floats up now, and stays in the [log]: from the member [memberId], or a [guest] of theirs. */
+    internal fun react(reaction: PartyReaction, memberId: String, guest: String?) {
+        _reactions.tryEmit(reaction)
+        scope.launch {
+            val room = room ?: return@launch
+            val at = nowMs()
+            val last = reacted.value.lastOrNull()
+            // Several in a row are one line, until somebody says something.
+            if (last != null && last.memberId == memberId && last.guest == guest && at - last.sentAt < ONE_LINE_MS && last.body.codePointCount(0, last.body.length) < MOST_ON_LINE && _messages.value.none { it.sentAt >= last.sentAt }) {
+                reacted.update { it.dropLast(1) + last.copy(body = last.body + reaction.emoji) }
+                return@launch
+            }
+            val moment = room.momentAt(at)
+            val line = PartyChatMessage(
+                key = "reaction:${reactionCount++}", id = null, memberId = memberId, name = reaction.name, body = reaction.emoji, sentAt = at, mine = memberId in ownIds,
+                guest = guest, momentMs = moment?.first, mediaKey = moment?.second, reaction = true,
+            )
+            reacted.update { (it + line).takeLast(KEPT) }
+        }
+    }
 
     private suspend fun again(room: PartyChatRoom, message: PartyChatMessage) {
         setStatus(message.key, PartyChatStatus.Sending)
@@ -167,6 +195,7 @@ class PartyChat internal constructor(private val scope: CoroutineScope, private 
         ownIds.clear()
         loaded = false
         _messages.value = emptyList()
+        reacted.value = emptyList()
     }
 
     private fun PartyChatPayload.toMessage(room: PartyChatRoom, live: Boolean): PartyChatMessage {
@@ -194,6 +223,8 @@ class PartyChat internal constructor(private val scope: CoroutineScope, private 
         val REACTIONS = listOf("😂", "😮", "😍", "😭", "👏", "🔥")
         private const val HISTORY_PAGE = 100
         private const val KEPT = 200
+        private const val ONE_LINE_MS = 15_000L
+        private const val MOST_ON_LINE = 8
         private const val CLIENT_ID_LENGTH = 20
         private const val CLIENT_ID_LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
     }
@@ -210,6 +241,19 @@ internal fun mergePartyChat(current: List<PartyChatMessage>, incoming: List<Part
         numbered[message.id] = if (own == null) message else message.copy(key = own.key, momentMs = own.momentMs, mediaKey = own.mediaKey)
     }
     return numbered.values.sortedBy { it.id } + waiting
+}
+
+/** Each of [reactions] before the first message that came after it; the messages stay in their own order. */
+internal fun withReactions(messages: List<PartyChatMessage>, reactions: List<PartyChatMessage>): List<PartyChatMessage> {
+    if (reactions.isEmpty()) return messages
+    val left = ArrayDeque(reactions)
+    return buildList {
+        messages.forEach { message ->
+            while (left.isNotEmpty() && left.first().sentAt < message.sentAt) add(left.removeFirst())
+            add(message)
+        }
+        addAll(left)
+    }
 }
 
 /** No Spoilers: what may be read at [positionMs] of the title [mediaKey]. Your own messages always, and all of them unless you are [behind] the party. */

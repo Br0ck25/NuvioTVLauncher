@@ -43,4 +43,9 @@
     <string name="party_chat_lost">Η τηλεόραση δεν απαντά. Το πάρτι ίσως έχει τελειώσει.</string>
     <string name="party_chat_slow">Λίγο πιο αργά και δοκιμάστε ξανά.</string>
     <string name="party_chat_guests">Επισκέπτες</string>
+    <string name="party_share_text">Έλα στο πάρτι προβολής μου:</string>
+    <string name="party_share_listening">Έλα στο μουσικό μου πάρτι:</string>
+    <string name="party_invite_friends_help">Για φίλους που έχουν Nuvio, όπου κι αν είναι. Ο καθένας παίζει από τις δικές του πηγές.</string>
+    <string name="party_leave_help">Οι υπόλοιποι συνεχίζουν να βλέπουν.</string>
+    <string name="party_left">Αποχωρήσατε από το πάρτι προβολής</string>
 </resources>

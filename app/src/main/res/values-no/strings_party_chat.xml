@@ -43,4 +43,9 @@
     <string name="party_chat_lost">TV-en svarer ikke. Økten kan være over.</string>
     <string name="party_chat_slow">Ro ned litt, og prøv igjen.</string>
     <string name="party_chat_guests">Gjester</string>
+    <string name="party_share_text">Se sammen med meg:</string>
+    <string name="party_share_listening">Bli med på lyttefesten min:</string>
+    <string name="party_invite_friends_help">For venner som har Nuvio, uansett hvor de er. Alle spiller av fra sine egne kilder.</string>
+    <string name="party_leave_help">De andre ser videre.</string>
+    <string name="party_left">Du forlot den felles visningen</string>
 </resources>

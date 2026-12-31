@@ -43,4 +43,9 @@
     <string name="party_chat_lost">Televizor se ne odziva. Skupni ogled je morda končan.</string>
     <string name="party_chat_slow">Malo počasneje, nato poskusite znova.</string>
     <string name="party_chat_guests">Gostje</string>
+    <string name="party_share_text">Pridruži se mojemu skupnemu ogledu:</string>
+    <string name="party_share_listening">Pridruži se moji glasbeni zabavi:</string>
+    <string name="party_invite_friends_help">Za prijatelje, ki imajo Nuvio, kjer koli so. Vsak predvaja iz svojih virov.</string>
+    <string name="party_leave_help">Drugi gledajo naprej.</string>
+    <string name="party_left">Zapustili ste skupni ogled</string>
 </resources>

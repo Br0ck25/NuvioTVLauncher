@@ -131,7 +131,11 @@ private fun ColumnScope.StartParty(party: OnTvParty, song: String, change: (Part
 }
 
 @Composable
-private fun ColumnScope.InvitePage(party: OnTvParty, onClose: () -> Unit) {
+private fun ColumnScope.InvitePage(party: OnTvParty, onClose: () -> Unit) = PartyInvitePage(onClose) { Invite(party, it) }
+
+/** The page to invite people to a party on the TV. [content] gets how large a code may be. */
+@Composable
+internal fun ColumnScope.PartyInvitePage(onClose: () -> Unit, content: @Composable ColumnScope.(Dp) -> Unit) {
     BackHandler(onBack = onClose)
     Row(Modifier.fillMaxWidth().padding(start = NuvioTheme.spacing.sm, end = NuvioTheme.spacing.lg), verticalAlignment = Alignment.CenterVertically) {
         TapButton(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.action_back), onClick = onClose)
@@ -140,7 +144,7 @@ private fun ColumnScope.InvitePage(party: OnTvParty, onClose: () -> Unit) {
     BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
         // All of the code is in view, on a phone held sideways too.
         val code = minOf(CODE, maxHeight - NuvioTheme.spacing.lg * 2)
-        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(vertical = NuvioTheme.spacing.lg), Arrangement.spacedBy(NuvioTheme.spacing.md), Alignment.CenterHorizontally) { Invite(party, code) }
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(vertical = NuvioTheme.spacing.lg), Arrangement.spacedBy(NuvioTheme.spacing.md), Alignment.CenterHorizontally) { content(code) }
     }
 }
 
@@ -151,15 +155,23 @@ private val CODE = 220.dp
 private fun Invite(party: OnTvParty, size: Dp = CODE) {
     val url = party.url
     if (url == null) return Box(Modifier.padding(horizontal = NuvioTheme.spacing.xl)) { PartyNote(stringResource(R.string.music_party_connect_wifi)) }
+    GuestCode(
+        url, stringResource(R.string.music_party_qr), stringResource(R.string.music_party_scan_join), stringResource(R.string.music_party_everyone), stringResource(R.string.party_share_listening),
+        stringResource(R.string.music_sidebar_party), size
+    )
+}
+
+/** The code of a web page for guests on this Wi-Fi, and a button that sends its address with [words] before it. */
+@Composable
+internal fun GuestCode(url: String, spoken: String, title: String, help: String, words: String, party: String, size: Dp = CODE) {
     val context = LocalContext.current
-    val name = stringResource(R.string.music_sidebar_party)
     rememberMusicQr(url)?.let { code ->
         Box(Modifier.size(size).clip(RoundedCornerShape(NuvioTheme.radii.lg)).background(MusicLook.QrPaper).padding(NuvioTheme.spacing.md)) {
-            Image(code, stringResource(R.string.music_party_qr), Modifier.fillMaxSize())
+            Image(code, spoken, Modifier.fillMaxSize())
         }
     }
-    TvTitle(stringResource(R.string.music_party_scan_join), stringResource(R.string.music_party_everyone), Modifier.padding(horizontal = NuvioTheme.spacing.xl), centered = true, underLines = 3)
-    NuvioActionButton(stringResource(R.string.nutube_share), { context.shareLink(url, name) }, icon = Icons.Outlined.Share, compact = true, lift = false)
+    TvTitle(title, help, Modifier.padding(horizontal = NuvioTheme.spacing.xl), centered = true, underLines = 3)
+    NuvioActionButton(stringResource(R.string.nutube_share), { context.shareLink("$words\n$url", party) }, icon = Icons.Outlined.Share, compact = true, lift = false)
 }
 
 @Composable

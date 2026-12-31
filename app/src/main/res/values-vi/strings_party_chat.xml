@@ -43,4 +43,9 @@
     <string name="party_chat_lost">TV không phản hồi. Buổi xem chung có thể đã kết thúc.</string>
     <string name="party_chat_slow">Chậm lại một chút rồi thử lại.</string>
     <string name="party_chat_guests">Khách</string>
+    <string name="party_share_text">Tham gia phòng xem chung của tôi:</string>
+    <string name="party_share_listening">Tham gia tiệc nghe nhạc của tôi:</string>
+    <string name="party_invite_friends_help">Dành cho bạn bè có Nuvio, dù họ ở đâu. Mỗi người phát từ nguồn của riêng mình.</string>
+    <string name="party_leave_help">Những người khác vẫn xem tiếp.</string>
+    <string name="party_left">Bạn đã rời phòng xem chung</string>
 </resources>

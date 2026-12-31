@@ -279,7 +279,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/core/party
 
-- `PartyChat.kt`: PartyChatStatus, PartyChatMessage, PartyChatGuest, guests(), PartyReaction, PartyChatRoom, PartyChat, mergePartyChat(), upTo(), PartyGuest
+- `PartyChat.kt`: PartyChatStatus, PartyChatMessage, PartyChatGuest, guests(), PartyReaction, PartyChatRoom, PartyChat, mergePartyChat(), withReactions(), upTo(), +1
 - `PartyGuestServer.kt`: PartyGuestPage, PartyGuestLine, PartyGuests, PartyGuestServer
 - `PartyLook.kt`: PartyShown, PartyCorner, PartyTextSize, PartyLook, PartyLookStore, next(), readable()
 - `PartyScanToChat.kt`: PartyScanToChat, guestPage()
@@ -739,6 +739,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DriveSetupFile.kt`: DriveSetupFile
 - `LauncherDeviceBackup.kt`: LauncherDeviceBackup
 - `LauncherSettingsSync.kt`: LauncherSettingsSync
+- `MediaServerMerge.kt`: MediaServerMerge
 - `MusicListMerge.kt`: MusicListMerge
 - `NuTubeListMerge.kt`: NuTubeListMerge
 - `SetupDevices.kt`: SetupDevice, SetupDevices
@@ -863,7 +864,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTvGame.kt`: TvGamePage(), rememberTvGameDetails()
 - `MobileTvMusic.kt`: TvMusicPage(), TvSongQueue(), TvAddSongsPage()
 - `MobileTvNuTube.kt`: TvNuTubePage(), NothingHere(), TvPageFailed(), TvVideoLine()
-- `MobileTvParty.kt`: TvListeningPartyPage()
+- `MobileTvParty.kt`: TvListeningPartyPage(), PartyInvitePage(), GuestCode()
 - `MobileTvRemote.kt`: PhoneTvPages, rememberTvNearby(), rememberTvBarShown(), MobileTvButton(), rememberTvConnected(), rememberTvParty(), PhoneTvLinkEffect(), HomeTopBarTvButton(), rememberNewTv(), MobileTvFoundCard(), +8
 - `MobileTvTyping.kt`: TvTypingPage(), TvTextBox()
 - `MobileTvWatchParty.kt`: TvWatchPartyPage(), PartyOption(), PartyNote()
@@ -1672,6 +1673,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `PartyChatTest.kt`: PartyChatTest
 - `PartyGuestServerTest.kt`: PartyGuestServerTest
+- `PartyLeaveTest.kt`: PartyLeaveTest
 
 ## app/src/test/java/com/nuvio/tv/core/performance
 
@@ -1966,6 +1968,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicBetweenDevicesTest.kt`: MusicBetweenDevicesTest
 - `MusicHomeRowsSyncTest.kt`: MusicHomeRowsSyncTest
 - `NuTubeListMergeTest.kt`: NuTubeListMergeTest
+- `SetupBetweenDevicesTest.kt`: SetupBetweenDevicesTest
 - `SetupLockTest.kt`: SetupLockTest
 - `SetupVaultDialogsTest.kt`: SetupVaultDialogsTest
 - `SetupVaultServerTest.kt`: SetupVaultServerTest
@@ -2564,6 +2567,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicEmbyScreen.kt`: MusicEmbyScreen(), EmbySetupForm()
 - `MusicFilePicker.kt`: rememberMusicFilePicker()
 - `MusicFirstRun.kt`: MusicFirstRun, MusicWelcome()
+- `MusicFixMatch.kt`: rememberFixable(), MusicFixMatch()
 - `MusicGemini.kt`: MusicGeminiState, MusicGeminiStore
 - `MusicGeminiCache.kt`: MusicGeminiCache
 - `MusicGeminiCard.kt`: MusicGeminiCard()
@@ -2607,7 +2611,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicSpotifyCard.kt`: MusicSpotifyCard(), rememberSpotifySignIn(), CardLine()
 - `MusicSpotifyCopies.kt`: MusicSpotifyCopies
 - `MusicSpotifyLikes.kt`: SpotifyLikesRecord, MusicSpotifyLikes, likedInOrder()
-- `MusicSpotifyMatcher.kt`: SearchFailed, MusicSpotifyMatcher
+- `MusicSpotifyMatcher.kt`: SearchFailed, named(), MusicSpotifyMatcher
 - `MusicSpotifyPage.kt`: SPOTIFY_PAGE_PREFIX, pendingId(), pendingSpotifyId, isUnmatchedSpotify, toPendingSong(), MusicSpotifyPageState, MusicSpotifyPage
 - `MusicSpotifyWebSession.kt`: SpotifyWebSessionState, MusicSpotifyWebSessionStore
 - `MusicStationButtons.kt`: MusicStationButtons()
@@ -2653,6 +2657,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LyricGapsTest.kt`: LyricGapsTest
 - `MusicCuratorAnswerTest.kt`: MusicCuratorAnswerTest
 - `MusicEmbyTest.kt`: MusicEmbyTest
+- `MusicFixMatchTest.kt`: MusicFixMatchTest, MusicFixMatchGermanTest
 - `MusicGeminiClientTest.kt`: MusicGeminiClientTest
 - `MusicHomeRowConfigTest.kt`: MusicHomeRowConfigTest
 - `MusicIntegrationsPhoneTest.kt`: MusicScreenTestApp, MusicIntegrationsPhoneTest
@@ -3427,7 +3432,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ServerResultValues.kt`: ServerResultValues
 - `ServerStore.kt`: ServerPersistence, StoredServers, AndroidServerPersistence
 - `ServerStreams.kt`: ServerStreamSource, ServerStreams
-- `ServerSync.kt`: SyncedServer, SyncedLibrary, ServerSyncSnapshot, RefusedServerTypes, toSyncPayload(), serverKey(), mergeSyncedServers(), toSynced(), toConnection()
+- `ServerSync.kt`: SyncedServer, SyncedLibrary, ServerSyncSnapshot, SetupServers, RefusedServerTypes, toSyncPayload(), serverKey(), mergeSyncedServers(), toSynced(), toConnection()
 - `ServerUserStateProjection.kt`: ServerUserStateProjection
 - `ServerWatched.kt`: ServerWatchMark, ServerWatched
 
@@ -4508,7 +4513,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/party
 
 - `PartyCode.kt`: CodeSlots(), CodeKeypad()
-- `PartyDetails.kt`: CodeSection(), MembersSection(), HostSettings(), HostOnlyNote(), PartyActions(), ConfirmDialog()
+- `PartyDetails.kt`: CodeSection(), MembersSection(), HostSettings(), HostOnlyNote(), PartyActions(), ConfirmDialog(), partyInvitation()
 - `PartyEffects.kt`: PartyEffects()
 - `PartyPanel.kt`: PartyPanel(), PartyStatusPill()
 - `PartyScreen.kt`: PartyScreen(), JoinedContent()

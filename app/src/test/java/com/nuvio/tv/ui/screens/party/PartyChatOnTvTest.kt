@@ -140,6 +140,19 @@ class PartyChatOnTvTest {
         } }
     }
 
+    @Test fun `a reaction stays in the chat box, and doesn't pop up as a message`() {
+        overlay()
+        val reaction = message(7, members[1], "😂😂🔥").copy(reaction = true)
+        messages = messages + talk.take(2) + reaction
+        settle()
+        compose.onNodeWithText("told you to watch the window").assertIsDisplayed()
+        compose.onNodeWithText("😂😂🔥").assertDoesNotExist()
+        look = PartyLook(PartyShown.CHAT_BOX)
+        settle()
+        screen.picture(compose, "party-box-reaction")
+        compose.onNodeWithText("Mia 😂😂🔥").assertIsDisplayed()
+    }
+
     @Test fun `reactions are as large as the messages`() {
         overlay()
         val heights = PartyTextSize.entries.map { size ->
@@ -175,6 +188,11 @@ class PartyChatOnTvTest {
         screen.picture(compose, "party-panel-$name-guests")
         compose.assertNothingCutOff { settle(600) }
         screen.picture(compose, "party-panel-$name-end")
+        repeat(8) { compose.onNode(isFocused()).performKeyInput { pressKey(Key.DirectionDown) }; settle(300) }
+        screen.picture(compose, "party-panel-$name-last")
+        compose.onNode(isFocused()).performKeyInput { pressKey(Key.DirectionUp) }
+        settle(600)
+        screen.picture(compose, "party-panel-$name-leave")
     }
     @Test fun `the panel with the code to scan`() = panel("wifi", "http://192.168.1.24:41234/chat/abcdefghjk/")
     @Test fun `the panel without a home network`() = panel("no-wifi", null)
@@ -184,7 +202,7 @@ class PartyChatOnTvTest {
         every { state } returns MutableStateFlow(PartyUiState(party))
         every { available } returns MutableStateFlow(true)
         every { canUse } returns MutableStateFlow(true)
-        every { chat } returns mockk { every { messages } returns MutableStateFlow(talk); every { guestsHere(any()) } returns Unit }
+        every { chat } returns mockk { every { log } returns MutableStateFlow(talk); every { guestsHere(any()) } returns Unit }
         every { guests } returns MutableStateFlow(this@PartyChatOnTvTest.guests)
     }
     private val model = mockk<PartyViewModel>(relaxed = true) { every { party } returns repository }
@@ -208,7 +226,7 @@ class PartyChatOnTvTest {
     @Test fun `messages stay off the subtitles`() {
         val line = "I heard something upstairs, and I am quite sure that\nthis lighthouse has been empty for years."
         val live = MutableStateFlow(listOf(old))
-        every { repository.chat } returns mockk { every { messages } returns live; every { reactions } returns this@PartyChatOnTvTest.reactions }
+        every { repository.chat } returns mockk { every { log } returns live; every { reactions } returns this@PartyChatOnTvTest.reactions }
         every { repository.playback } returns MutableStateFlow(null)
         every { repository.notices } returns MutableSharedFlow()
         val player = mockk<PlayerViewModel>(relaxed = true) {

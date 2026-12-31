@@ -240,6 +240,8 @@ sealed interface PartyEvent {
     data class MemberLeft(val name: String) : PartyEvent
     data object Removed : PartyEvent
     data object Ended : PartyEvent
+    /** This device left, by its own choice. */
+    data object Left : PartyEvent
     data class MediaChanged(val media: PartyMedia) : PartyEvent
     data class ControlChanged(val hostOnly: Boolean) : PartyEvent
 }

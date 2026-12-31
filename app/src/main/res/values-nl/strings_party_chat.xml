@@ -43,4 +43,9 @@
     <string name="party_chat_lost">De tv reageert niet. De sessie is misschien voorbij.</string>
     <string name="party_chat_slow">Doe het iets rustiger aan en probeer het opnieuw.</string>
     <string name="party_chat_guests">Gasten</string>
+    <string name="party_share_text">Kijk met mij mee:</string>
+    <string name="party_share_listening">Kom naar mijn luisterfeest:</string>
+    <string name="party_invite_friends_help">Voor vrienden met Nuvio, waar ze ook zijn. Iedereen speelt af vanuit eigen bronnen.</string>
+    <string name="party_leave_help">De anderen kijken verder.</string>
+    <string name="party_left">Je hebt de groep verlaten</string>
 </resources>

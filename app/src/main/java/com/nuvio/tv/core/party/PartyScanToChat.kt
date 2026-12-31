@@ -43,7 +43,7 @@ internal object PartyScanToChat {
         val name = party.state.value.party?.let { it.member(it.memberId)?.displayName }.orEmpty()
         val server = PartyGuestServer(
             html = { page(app) }, title = { party.state.value.party?.media?.title.orEmpty() }, tv = app.getString(R.string.party_chat_tv_of, name),
-            chat = { party.chat.messages.value.readable(look.value, TvLinkHost.player) }, say = party.chat::send, react = party::react, here = party.chat::guestsHere,
+            chat = { party.chat.log.value.readable(look.value, TvLinkHost.player) }, say = party.chat::send, react = party::react, here = party.chat::guestsHere,
         )
         return runCatching { server.start(READ_TIMEOUT_MS, true); server }.onFailure { Log.w("PartyScanToChat", "The guests' page didn't start", it) }.getOrNull()
     }

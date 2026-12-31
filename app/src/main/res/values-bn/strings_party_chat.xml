@@ -43,4 +43,9 @@
     <string name="party_chat_lost">টিভি সাড়া দিচ্ছে না। পার্টি হয়তো শেষ হয়ে গেছে।</string>
     <string name="party_chat_slow">একটু ধীরে, তারপর আবার চেষ্টা করুন।</string>
     <string name="party_chat_guests">অতিথিরা</string>
+    <string name="party_share_text">আমার ওয়াচ পার্টিতে যোগ দিন:</string>
+    <string name="party_share_listening">আমার গানের পার্টিতে যোগ দিন:</string>
+    <string name="party_invite_friends_help">যেসব বন্ধুর Nuvio আছে তাদের জন্য, তারা যেখানেই থাকুক। সবাই নিজের সোর্স থেকে চালায়।</string>
+    <string name="party_leave_help">বাকিরা দেখতে থাকবে।</string>
+    <string name="party_left">আপনি ওয়াচ পার্টি ছেড়েছেন</string>
 </resources>

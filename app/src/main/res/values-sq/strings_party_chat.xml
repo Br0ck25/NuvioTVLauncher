@@ -43,4 +43,9 @@
     <string name="party_chat_lost">TV-ja nuk përgjigjet. Shikimi së bashku mund të ketë mbaruar.</string>
     <string name="party_chat_slow">Pak më ngadalë, pastaj provoni sërish.</string>
     <string name="party_chat_guests">Mysafirë</string>
+    <string name="party_share_text">Bashkohu në shikimin tim së bashku:</string>
+    <string name="party_share_listening">Bashkohu në festën time të muzikës:</string>
+    <string name="party_invite_friends_help">Për miqtë që kanë Nuvio, kudo që janë. Secili luan nga burimet e veta.</string>
+    <string name="party_leave_help">Të tjerët vazhdojnë të shikojnë.</string>
+    <string name="party_left">Dolët nga shikimi së bashku</string>
 </resources>

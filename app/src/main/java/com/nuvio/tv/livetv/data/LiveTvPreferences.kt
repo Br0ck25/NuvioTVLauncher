@@ -1070,7 +1070,7 @@ class LiveTvPreferences @Inject internal constructor(
 
     private suspend fun exportForBackupOnce(includeNetworkFolder: Boolean): JSONObject {
         val sharingStamp=com.nuvio.tv.settings.sharing.SharingTransactions.snapshot()
-        val data = exportForSyncOnce().also(com.nuvio.tv.livetv.sync.MusicListMerge::dropSignIns)
+        val data = exportForSyncOnce().also(com.nuvio.tv.livetv.sync.MusicListMerge::dropSignIns).also(com.nuvio.tv.livetv.sync.MediaServerMerge::dropSignIns)
         val sharingValues=JSONObject();sharingExport(sharingValues,true)
         data.put(com.nuvio.tv.settings.sharing.SharingBackup.KEY,JSONObject(com.nuvio.tv.settings.sharing.SharingBackup.encode((kotlinx.serialization.json.Json.parseToJsonElement(sharingValues.toString()) as kotlinx.serialization.json.JsonObject)).toString()))
         data.put(com.nuvio.tv.settings.sharing.SharingPolicy.KEY,JSONObject().put("t","str").put("v",com.nuvio.tv.settings.sharing.SharingPolicy.current.encode()))

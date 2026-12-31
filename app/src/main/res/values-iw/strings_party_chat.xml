@@ -43,4 +43,9 @@
     <string name="party_chat_lost">הטלוויזיה לא מגיבה. ייתכן שהמסיבה הסתיימה.</string>
     <string name="party_chat_slow">קצת יותר לאט, ואז אפשר לנסות שוב.</string>
     <string name="party_chat_guests">אורחים</string>
+    <string name="party_share_text">הצטרפו למסיבת הצפייה שלי:</string>
+    <string name="party_share_listening">הצטרפו למסיבת ההאזנה שלי:</string>
+    <string name="party_invite_friends_help">לחברים שיש להם Nuvio, בכל מקום שבו הם נמצאים. כל אחד מנגן מהמקורות שלו.</string>
+    <string name="party_leave_help">האחרים ממשיכים לצפות.</string>
+    <string name="party_left">עזבת את מסיבת הצפייה</string>
 </resources>

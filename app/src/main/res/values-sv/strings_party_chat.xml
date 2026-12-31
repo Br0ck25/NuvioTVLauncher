@@ -43,4 +43,9 @@
     <string name="party_chat_lost">TV:n svarar inte. Sessionen kan vara slut.</string>
     <string name="party_chat_slow">Ta det lite lugnare och försök igen.</string>
     <string name="party_chat_guests">Gäster</string>
+    <string name="party_share_text">Gå med i min visningsgrupp:</string>
+    <string name="party_share_listening">Kom till min lyssningsfest:</string>
+    <string name="party_invite_friends_help">För vänner som har Nuvio, var de än är. Alla spelar upp från sina egna källor.</string>
+    <string name="party_leave_help">De andra fortsätter titta.</string>
+    <string name="party_left">Du har lämnat visningsgruppen</string>
 </resources>
