@@ -28,6 +28,8 @@ Everything since 1.3.0-beta.3.
 - Settings: long setting names on the TV show in full instead of ending in dots, and tapping Search Settings right after a page opens keeps the search open.
 - Quick Settings opened over another app now follows your theme. Before, it was always drawn in Classic.
 - Settings, Launcher: Smooth Volume Buttons and Leave Remote Buttons to the TV are now one setting, Volume Buttons, with three choices: Smooth, One Step per Press and Leave to the TV. What you had chosen stays.
+- Glass theme: the side menu, quick settings, menus and player panels are now the same dark glass as the Classic side menu, with a faint edge instead of a bright outline.
+- Glass theme: buttons and tabs have a clearer edge on a black page, and Discover's Play, Library, Rate and Add to Channel buttons are easy to see again.
 - nuTube on phones: the video's settings menu is one list, without More, and When It Ends can be read in full. Held sideways it leaves out what the upright page already has: the channel, description, download and Hide This Channel. Tablets held sideways keep those.
 - Phones held sideways: a menu's title stays at the top while its rows scroll.
 - Material theme: new look, closer to a Pixel. Menus are nearly black instead of bright, and the side menu, the tabs and the settings menus each have a pastel of their own.

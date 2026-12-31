@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.tv.material3.Border
 import com.nuvio.tv.core.performance.PerformanceMode
+import com.nuvio.tv.ui.theme.DarkGlass
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /*
@@ -65,7 +66,7 @@ enum class SkinPanelKind {
 
 /**
  * The body of a panel: clipped to [shape], filled and edged as the theme draws panels. Classic: [fill] with a
- * [border] line. Glass: see-through with a light rim, as [kind] says.
+ * [border] line. Glass: dark and see-through with a faint rim, as [kind] says.
  */
 @Composable
 fun Modifier.skinPanel(
@@ -101,10 +102,10 @@ fun Modifier.skinPanel(
 @Composable
 fun Modifier.darkGlassPanel(shape: Shape, blurs: Boolean = !PerformanceMode.active.value, light: Boolean = false): Modifier {
     if (NuvioTheme.skin.panel != null) return skinPanel(shape)
-    val dark = if (NuvioTheme.colors.blackSurfaces) Color.Black else Color(0xFF161618) // theme-check: ok: the side menu's own dark (ModernSidebarBlurPanel)
+    val dark = if (NuvioTheme.colors.blackSurfaces) Color.Black else DarkGlass.Tint // theme-check: ok: Pure Black Surfaces
     return frostedPanel(
-        shape, SolidColor(dark.copy(alpha = 0.97f)), if (light) SolidColor(NuvioTheme.colors.TextPrimary.copy(alpha = CONTROL_ALPHA)) else SolidColor(dark.copy(alpha = 0.65f)),
-        SolidColor(NuvioTheme.colors.TextPrimary.copy(alpha = 0.14f)), NuvioTheme.spacing.hairline, blurs = blurs, dimmed = light
+        shape, SolidColor(dark.copy(alpha = 0.97f)), if (light) SolidColor(NuvioTheme.colors.TextPrimary.copy(alpha = CONTROL_ALPHA)) else SolidColor(dark.copy(alpha = DarkGlass.OVER_BLUR)),
+        SolidColor(NuvioTheme.colors.TextPrimary.copy(alpha = DarkGlass.EDGE)), NuvioTheme.spacing.hairline, blurs = blurs, dimmed = light
     )
 }
 

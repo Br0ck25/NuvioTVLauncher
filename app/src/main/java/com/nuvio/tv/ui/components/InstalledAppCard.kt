@@ -19,7 +19,6 @@ import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -65,6 +64,7 @@ import androidx.tv.material3.Glow
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.core.apps.InstalledApp
+import com.nuvio.tv.ui.theme.DarkGlass
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /**
@@ -164,7 +164,7 @@ fun InstalledAppCard(
                 border = when {
                     moving -> Border(BorderStroke(4.dp, NuvioTheme.colors.Secondary), shape = cardShape)
                     isPill -> Border(BorderStroke(1.dp, Color.White.copy(alpha = 0.10f)), shape = cardShape)
-                    look == AppTileLook.GLASS -> Border(BorderStroke(1.dp, glassEdge), shape = cardShape)
+                    look == AppTileLook.GLASS -> Border(BorderStroke(1.dp, NuvioTheme.colors.TextPrimary.copy(alpha = DarkGlass.EDGE)), shape = cardShape)
                     else -> Border.None
                 },
                 focusedBorder = if (quietFocus) Border.None else Border(
@@ -237,12 +237,6 @@ fun InstalledAppCard(
 }
 
 private const val DIMMED_ALPHA = 0.45f
-
-/** The light edge of a glass tile, brightest where the light falls on it. */
-private val glassEdge = Brush.linearGradient(
-    *listOf(0f to 0.69f, 0.3f to 0.25f, 0.65f to 0.15f, 1f to 0.44f)
-        .map { (at, light) -> at to Color.White.copy(alpha = light) }.toTypedArray() // theme-check: ok: light on the glass theme's tiles
-)
 
 /** Where the app is hidden (Home row, Apps page), when the screen shows it. */
 @Composable

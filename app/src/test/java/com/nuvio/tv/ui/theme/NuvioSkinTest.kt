@@ -48,6 +48,22 @@ class NuvioSkinTest {
         assertTrue(glass.backgroundElevated.alpha < 1f)
     }
 
+    /** Glass is the modern side menu's dark glass, with an edge as faint, and what lies on it is still seen on black. */
+    @Test
+    fun `Glass has the side menu's dark glass and buttons that show on black`() {
+        val panel = NuvioSkins.spec(AppSkin.GLASS).panel!!
+        val mixer = SkinToneMixer(ThemeColors.Ocean)
+        fun SkinPaint.color() = mixer.color(stops.single().second)
+        assertEquals(DarkGlass.Tint.copy(alpha = DarkGlass.OVER_BLUR), panel.fillOverFrost.color())
+        assertEquals(Color.White.copy(alpha = DarkGlass.EDGE), panel.rim.color())
+        assertNull(panel.sheen)
+        listOf(panel.fill, panel.fillResting).forEach { assertTrue("text over a white page", contrast(Color.White, it.color().compositeOver(Color.White)) >= 7f) }
+        val glass = NuvioSkins.of(AppSkin.GLASS, ThemeColors.Ocean)
+        assertTrue("edge of cards and tabs", contrast(glass.controlRim!!.compositeOver(glass.palette.backgroundCard.compositeOver(Color.Black)), Color.Black) >= 1.8f)
+        assertTrue("round buttons", contrast(glass.pages!!.raised.compositeOver(Color.Black), Color.Black) >= 1.4f)
+        assertTrue("their edge", contrast(glass.controlRim.compositeOver(glass.pages.raised.compositeOver(Color.Black)), Color.Black) >= 2f)
+    }
+
     @Test
     fun `pure black surfaces stay black in every theme`() {
         AppSkin.entries.forEach {

@@ -647,6 +647,7 @@ to change a line, change the KDoc.
   - `NuvioPrimitives`
 - `SeeThrough.kt`
   - `faded()`: This colour at [part] of the strength it has.
+  - `DarkGlass`: The dark glass of the modern side menu, and of every panel in the Glass theme: one look, set here.
 - `ShapeTokens.kt`
   - `NuvioRadiusTokens`
   - `NuvioShapeTokens`
