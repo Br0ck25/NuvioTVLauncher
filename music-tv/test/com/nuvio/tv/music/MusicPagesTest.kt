@@ -26,10 +26,12 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
@@ -140,6 +142,9 @@ class MusicPagesTest {
             }
         }
         compose.picture("music you tv")
+        // The check above went down to the last row.
+        compose.onAllNodes(hasScrollToIndexAction())[0].performScrollToIndex(0)
+        settle()
         listOf("Liked Songs", "History", "Manage", "Playlist 1").forEach {
             compose.onNodeWithText(it).performSemanticsAction(SemanticsActions.OnClick)
         }

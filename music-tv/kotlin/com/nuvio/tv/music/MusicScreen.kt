@@ -498,7 +498,7 @@ fun MusicScreen(
                 onTabSelected = ::selectTab,
                 playback = playback,
                 accountName = account.accountName,
-                accountAvatar = account.accounts.firstOrNull { it.selected }?.avatar,
+                accountAvatar = account.accounts.firstOrNull { it.selected }?.avatar?.takeIf { !(upright && showYou) }, // On your page it is there already, as on nuTube
                 partyRunning = party.running,
                 onOpenNowPlaying = { showSettings = false; showNowPlaying = true },
                 onStopAndClear = { MusicPlaybackService.stopAndClear(context) },
