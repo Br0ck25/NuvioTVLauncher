@@ -320,7 +320,7 @@ class MobileTvRemoteTest {
 
     @Test fun `the list with one TV`() {
         show("pick-one", PhoneTvState(listOf(living)), sheet = true)
-        listOf(living.name, text(R.string.tv_link_not_listed)).forEach { compose.onNodeWithText(it).assertIsDisplayed() }
+        listOf(living.name, text(R.string.tv_link_not_listed, text(R.string.app_name))).forEach { compose.onNodeWithText(it).assertIsDisplayed() }
     }
 
     @Test @Config(qualifiers = "de-w360dp-h640dp-port-xhdpi") fun `the number to compare`() {
