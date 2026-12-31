@@ -195,10 +195,12 @@ videos from History, the same three for both; "after 3, 8, 15 s" is a card not l
 | 5.1 preferred: first card at once | 8 | 2.42 [1.96-5.77] | 2.43 [1.79-4.75] |
 | 5.1: after 3 / 8 / 15 s | 8 | 2.91 / 2.50 / 2.55 | 2.46 / 2.34 / 2.31 |
 | film, Play on its title page | 6 | 2.67 [2.53-2.74] | 1.71 [1.65-2.01] |
-| another channel, 1 s after the guide opened | 6 / 10 | 0.55 [0.51-0.62] | 0.54 [0.49-0.60] |
+| another channel, 1 s after the guide opened | 8 / 10 | 0.55 [0.51-0.62], 2 gave no time | 0.54 [0.49-0.60] |
 | another channel, 6 s after | 8 / 10 | 0.64 [0.57-0.94] | 0.54 [0.50-0.61] |
 
 - Over 5 s or never: 2 of the unchanged code's starts (one never came, one 5.77 s), 1 of this branch's (5.43 s, see "Still open").
+- Another channel after 1 s: 2 of the 8 unchanged starts gave no time, so its numbers are of 6. Pictures kept coming in both, but the
+  log has no decoder reset after the key, which the script counts from: whether they were slow isn't known.
 - These are for the build of 811a33c95c. The guide fix came after it; on the final build one start each gave 0.92, 1.65 and 2.36 s.
 - **The lookup of over 13 s, explained.** Each lookup waited for YouTube's player script, and a version the app hasn't seen takes the
   box 10 to 16 s to work through. It is chance: YouTube changes the version. The unchanged code has it too (the start that never came
@@ -229,8 +231,9 @@ videos from History, the same three for both; "after 3, 8, 15 s" is a card not l
 
 - Quick checks (the ones GitHub runs, and the check scripts' own 66 tests): all pass.
 - All tests on the final code: 10,450, of which 34 skipped and 1 failed: `LoopbackAdbSetupTest`. It plays a TV on this PC's port 5555
-  and counts connections; the PC's own adb looks for emulators there every 1.3 s (seen with no test running). It passed in the full
-  run an hour before, and nothing of this branch touches it. In that run `LiveTvMenuProfilePreferencesTest` failed instead: Windows
+  and counts connections; the PC's own adb looks for emulators there every 1.3 s (seen with no test running). Run again at 12:49
+  with only one other test class it failed the same way (expected 2, was 4). It passed in the full run an hour before, and nothing
+  of this branch touches it. In that run `LiveTvMenuProfilePreferencesTest` failed instead: Windows
   had a temporary file locked; it passed in this one and alone.
 - `CollectionItemPreviewTest`: two tests failed when another page's test ran before them in the same process; changes made in the
   test weren't passed on to the page. Fixed in the test (bc0b3e3350); both pass in the full run.
