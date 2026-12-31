@@ -38,6 +38,7 @@ import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipe
 import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.Insets
@@ -159,7 +160,7 @@ open class MusicUprightTest {
             MusicLibraryScreen(likedOnSpotify, emptyList(), emptyList(), null, emptyList(), emptyList(), emptyList(), {}, false, {}, {}, { added++ }, {}, {}, {}, {}, { _, _ -> }, {}, {}, topChip = chip)
         } } } }
         repeat(20) { Thread.sleep(20); settle() }
-        look("library chips")
+        lookUnderBar("library chips")
         tap("Show as List")
         tap("New Playlist")
         assertEquals(1, added)
@@ -170,7 +171,7 @@ open class MusicUprightTest {
         settle(15)
         compose.onNodeWithText("Songs").performClick()
         settle(15)
-        look("library chips songs")
+        lookUnderBar("library chips songs")
         assertEquals(LibChip.SONGS, chip.value)
         compose.onNodeWithContentDescription("Show as Grid").assertDoesNotExist()
     }
@@ -219,9 +220,22 @@ open class MusicUprightTest {
 
     private fun roots(): List<View> = compose.onAllNodes(isRoot()).fetchSemanticsNodes().map { (it.root as ViewRootForTest).view.rootView }
 
-    private fun look(name: String) {
+    private fun look(name: String, floating: String? = null) {
         touch.picture(compose, "$size $name")
-        compose.assertTapsFit()
+        compose.assertTapsFit(floating)
+    }
+
+    /** With the bar over the page: at the top, then at its end, where nothing may be left under the bar. */
+    private fun lookUnderBar(name: String) {
+        look(name, floating = "bar")
+        pull(-0.35f)
+        look("$name end")
+        pull(0.35f)
+    }
+
+    private fun pull(by: Float) = repeat(6) {
+        compose.onNodeWithTag("page").performTouchInput { swipe(center, center.copy(y = center.y + height * by), 250) }
+        settle(15)
     }
 
     private fun tap(label: String) { compose.onNodeWithContentDescription(label).performClick(); settle() }

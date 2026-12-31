@@ -79,9 +79,10 @@ fun ComposeContentTestRule.assertNothingCutOff(skip: (String) -> Boolean = { fal
 /**
  * The same for a phone, where nothing is highlighted: everything that takes a tap fits across the screen (a row that
  * scrolls sideways may run on), covers nothing else that does, is not squashed, and takes a tap on 48 x 48 dp. [page] is called for each part of a
- * long page: scroll on and say whether there was more.
+ * long page: scroll on and say whether there was more. [floating]: the test tag of a bar the page runs on under; check
+ * without it once scrolled to the end, where nothing may be left under the bar.
  */
-fun ComposeContentTestRule.assertTapsFit(page: () -> Boolean = { false }) {
+fun ComposeContentTestRule.assertTapsFit(floating: String? = null, page: () -> Boolean = { false }) {
     val tappable = SemanticsMatcher.keyIsDefined(SemanticsActions.OnClick)
     val problems = linkedSetOf<String>()
     var checked = 0
@@ -101,10 +102,10 @@ fun ComposeContentTestRule.assertTapsFit(page: () -> Boolean = { false }) {
             if (shownWhole && (touch.width < FINGER * density.density - SLACK || touch.height < FINGER * density.density - SLACK))
                 problems += "\"${node.name()}\" takes taps on ${(touch.width / density.density).toInt()} x ${(touch.height / density.density).toInt()} dp, less than $FINGER"
             val family = node.family()
-            all.filter { it.id !in family && it.root === node.root && it.drawn().overlaps(seen) }
+            all.filter { it.id !in family && it.root === node.root && it.isIn(floating) == node.isIn(floating) && it.drawn().overlaps(seen) }
                 .forEach { problems += "\"${node.name()}\" covers part of \"${it.name()}\": $seen and ${it.drawn()}" }
             // Small ones side by side share their 48 dp, and a tap meant for one lands on the other.
-            all.filter { it.id !in family && it.root === node.root && it.id > node.id && it.shownWhole() && shownWhole }
+            all.filter { it.id !in family && it.root === node.root && it.isIn(floating) == node.isIn(floating) && it.id > node.id && it.shownWhole() && shownWhole }
                 .filter { val both = touch.intersect(it.touchBoundsInRoot); both.width > SHARED * density.density && both.height > SHARED * density.density }
                 .forEach { problems += "\"${node.name()}\" and \"${it.name()}\" are too close to tap: $seen and ${it.drawn()}" }
         }
@@ -112,6 +113,8 @@ fun ComposeContentTestRule.assertTapsFit(page: () -> Boolean = { false }) {
     assertTrue("Nothing on the screen takes a tap, so nothing was checked", checked > 0)
     assertTrue("Cut off, covered or too small (docs/THEME.md):\n" + problems.joinToString("\n"), problems.isEmpty())
 }
+
+private fun SemanticsNode.isIn(tag: String?) = tag != null && generateSequence(this) { it.parent }.any { it.config.getOrNull(SemanticsProperties.TestTag) == tag }
 
 private const val SHARED = 8 // dp of their 48 that two small neighbours may share: at least 40 stay each one's own
 private const val MIN_TAP = 24 // dp, the least a control may be drawn
