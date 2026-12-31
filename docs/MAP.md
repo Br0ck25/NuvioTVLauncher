@@ -279,7 +279,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/core/party
 
-- `PartyChat.kt`: PartyChatStatus, PartyChatMessage, PartyChatGuest, guests(), PartyReaction, PartyChatRoom, PartyChat, mergePartyChat(), upTo(), PartyGuest
+- `PartyChat.kt`: PartyChatStatus, PartyChatMessage, PartyChatGuest, guests(), PartyReaction, PartyChatRoom, PartyChat, mergePartyChat(), withReactions(), upTo(), +1
 - `PartyGuestServer.kt`: PartyGuestPage, PartyGuestLine, PartyGuests, PartyGuestServer
 - `PartyLook.kt`: PartyShown, PartyCorner, PartyTextSize, PartyLook, PartyLookStore, next(), readable()
 - `PartyScanToChat.kt`: PartyScanToChat, guestPage()
@@ -863,7 +863,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTvGame.kt`: TvGamePage(), rememberTvGameDetails()
 - `MobileTvMusic.kt`: TvMusicPage(), TvSongQueue(), TvAddSongsPage()
 - `MobileTvNuTube.kt`: TvNuTubePage(), NothingHere(), TvPageFailed(), TvVideoLine()
-- `MobileTvParty.kt`: TvListeningPartyPage()
+- `MobileTvParty.kt`: TvListeningPartyPage(), PartyInvitePage(), GuestCode()
 - `MobileTvRemote.kt`: PhoneTvPages, rememberTvNearby(), rememberTvBarShown(), MobileTvButton(), rememberTvConnected(), rememberTvParty(), PhoneTvLinkEffect(), HomeTopBarTvButton(), rememberNewTv(), MobileTvFoundCard(), +8
 - `MobileTvTyping.kt`: TvTypingPage(), TvTextBox()
 - `MobileTvWatchParty.kt`: TvWatchPartyPage(), PartyOption(), PartyNote()
@@ -1672,6 +1672,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `PartyChatTest.kt`: PartyChatTest
 - `PartyGuestServerTest.kt`: PartyGuestServerTest
+- `PartyLeaveTest.kt`: PartyLeaveTest
 
 ## app/src/test/java/com/nuvio/tv/core/performance
 
@@ -4508,7 +4509,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/party
 
 - `PartyCode.kt`: CodeSlots(), CodeKeypad()
-- `PartyDetails.kt`: CodeSection(), MembersSection(), HostSettings(), HostOnlyNote(), PartyActions(), ConfirmDialog()
+- `PartyDetails.kt`: CodeSection(), MembersSection(), HostSettings(), HostOnlyNote(), PartyActions(), ConfirmDialog(), partyInvitation()
 - `PartyEffects.kt`: PartyEffects()
 - `PartyPanel.kt`: PartyPanel(), PartyStatusPill()
 - `PartyScreen.kt`: PartyScreen(), JoinedContent()
