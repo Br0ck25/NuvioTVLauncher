@@ -1,9 +1,11 @@
 package com.nuvio.tv.mobile
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
@@ -17,6 +19,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
@@ -34,6 +37,8 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -156,19 +161,38 @@ internal fun ChannelLine(item: YtItem, modifier: Modifier, onOpen: () -> Unit, o
     }
 }
 
-/** A channel in a row of them (Subscriptions), with a dot when it has something new. */
+/** A channel in a row of them (Subscriptions), with a dot when it has something new. [picked]: only its videos are on the page, and a tap opens it. */
 @Composable
-internal fun ChannelCircle(item: YtItem, onOpen: () -> Unit, onMenu: () -> Unit) = Column(
-    Modifier.width(76.dp).mobileHold(onMenu).clickable(role = Role.Button, onClick = onOpen).padding(NuvioTheme.spacing.xs),
+internal fun ChannelCircle(item: YtItem, onOpen: () -> Unit, onMenu: () -> Unit, picked: Boolean = false) =
+    Circle(item.title, picked, onOpen, onMenu, if (picked) stringResource(R.string.nutube_open_channel) else null) {
+        ChannelPicture(item.thumbnail, item.title, CIRCLE, Modifier.pickedRing(picked))
+        if (item.hasNew) Box(Modifier.align(Alignment.BottomEnd).size(12.dp).clip(CircleShape).background(NuvioTheme.colors.Secondary))
+    }
+
+/** The first of them on Subscriptions: every channel's videos. */
+@Composable
+internal fun AllChannelsCircle(picked: Boolean, onPick: () -> Unit) = Circle(stringResource(R.string.nutube_subs_all), picked, onPick, null, null) {
+    Box(Modifier.size(CIRCLE).skinCard(CircleShape, NuvioTheme.colors.BackgroundElevated).pickedRing(picked), Alignment.Center) {
+        Icon(Icons.Default.GridView, null, tint = if (picked) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary, modifier = Modifier.size(24.dp))
+    }
+}
+
+private val CIRCLE = 56.dp
+
+/** The ring round the picked channel, in the accent colour. */
+@Composable
+private fun Modifier.pickedRing(picked: Boolean) = if (picked) border(3.dp, NuvioTheme.colors.Secondary, CircleShape) else this
+
+@Composable
+private fun Circle(name: String, picked: Boolean, onOpen: () -> Unit, onMenu: (() -> Unit)?, tapDoes: String?, picture: @Composable BoxScope.() -> Unit) = Column(
+    Modifier.width(76.dp).mobileHold(onMenu).clickable(role = Role.Button, onClickLabel = tapDoes, onClick = onOpen).semantics { selected = picked }.padding(NuvioTheme.spacing.xs),
     horizontalAlignment = Alignment.CenterHorizontally,
     verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs),
 ) {
-    Box {
-        ChannelPicture(item.thumbnail, item.title, 56.dp)
-        if (item.hasNew) Box(Modifier.align(Alignment.BottomEnd).size(12.dp).clip(CircleShape).background(NuvioTheme.colors.Secondary))
-    }
+    Box(content = picture)
     Text(
-        item.title, style = MaterialTheme.typography.labelSmall, color = NuvioTheme.colors.TextSecondary,
+        name, style = MaterialTheme.typography.labelSmall, color = if (picked) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary,
+        fontWeight = if (picked) FontWeight.SemiBold else null,
         textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis
     )
 }

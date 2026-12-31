@@ -1,6 +1,8 @@
 package com.nuvio.tv.mobile
 
 import android.graphics.Bitmap
+import androidx.activity.OnBackPressedDispatcher
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -9,6 +11,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
@@ -63,6 +66,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasText
 import com.nuvio.tv.ui.components.NUVIO_TAB_ROUND
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -87,6 +91,7 @@ class MobileNuTubeTest {
 
     private lateinit var viewModel: YouTubeViewModel
     private var played: String? = null
+    private lateinit var back: OnBackPressedDispatcher
     private val context get() = ApplicationProvider.getApplicationContext<android.content.Context>()
 
     private val pictures = listOf(0xFF35607A, 0xFF7A4B35, 0xFF3F7A35, 0xFF6A357A).map { colour ->
@@ -144,6 +149,7 @@ class MobileNuTubeTest {
         val owner = object : ViewModelStoreOwner { override val viewModelStore = store }
         compose.mainClock.autoAdvance = false
         compose.setContent {
+            back = LocalOnBackPressedDispatcherOwner.current!!.onBackPressedDispatcher
             NuvioTheme {
                 CompositionLocalProvider(LocalViewModelStoreOwner provides owner) {
                     Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background).mobileSemanticTap()) {
@@ -259,6 +265,56 @@ class MobileNuTubeTest {
     fun subscriptions() {
         show(YtUiState(tab = YtTab.SUBSCRIPTIONS, grid = videos("Latest"), subs = YtSubsPage(relevant = videos("Relevant", 3), shorts = shorts(), channels = channels())))
         look("subscriptions", 5)
+    }
+
+    @Test
+    fun `a channel on Subscriptions first leaves its own videos, then opens`() {
+        val all = channels()
+        val picked = all[1]
+        viewModel.previews[picked.title] = YouTubeViewModel.ChannelPreview(picked.title, videos("Own") + shorts())
+        show(YtUiState(tab = YtTab.SUBSCRIPTIONS, grid = videos("Latest"), subs = YtSubsPage(relevant = videos("Relevant", 3), channels = all)))
+        val channel = hasText(picked.title) and hasClickAction()
+        compose.onNode(hasText("All") and hasClickAction()).assertIsSelected()
+        compose.onNode(channel).performClick()
+        settle()
+        touch.picture(compose, "subs-picked")
+        compose.onNode(channel).assertIsSelected()
+        compose.onNodeWithText("Own 0", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("Relevant 0", substring = true).assertDoesNotExist()
+        assertEquals(null, viewModel._state.value.subTitle)
+        // Back, from further down, has them all again, from the top.
+        repeat(3) { swipeUp() }
+        compose.runOnUiThread { back.onBackPressed() }
+        settle()
+        compose.onNode(hasText("All") and hasClickAction()).assertIsDisplayed().assertIsSelected()
+        compose.onNodeWithText("Relevant 0", substring = true).assertIsDisplayed()
+        // So does All.
+        compose.onNode(channel).performClick()
+        settle()
+        compose.onNode(hasText("All") and hasClickAction()).performClick()
+        settle()
+        compose.onNodeWithText("Relevant 0", substring = true).assertIsDisplayed()
+        // The second tap opens the channel, and Back from it has its videos still picked.
+        compose.onNode(channel).performClick()
+        settle()
+        compose.onNode(channel).performClick()
+        settle()
+        assertEquals(picked.title, viewModel._state.value.subTitle)
+        compose.runOnUiThread { back.onBackPressed() }
+        settle()
+        compose.onNode(channel).assertIsSelected()
+        compose.onNodeWithText("Own 0", substring = true).assertIsDisplayed()
+    }
+
+    @Test
+    fun `a picked channel without videos says so`() {
+        val all = channels()
+        viewModel.previews[all[0].title] = YouTubeViewModel.ChannelPreview(all[0].title)
+        show(YtUiState(tab = YtTab.SUBSCRIPTIONS, grid = videos("Latest"), subs = YtSubsPage(channels = all)))
+        compose.onNode(hasText(all[0].title) and hasClickAction()).performClick()
+        settle()
+        touch.picture(compose, "subs-nothing")
+        compose.onNodeWithText("Try again", ignoreCase = true).assertIsDisplayed()
     }
 
     @Test

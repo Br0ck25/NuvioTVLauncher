@@ -330,6 +330,9 @@ fun YouTubeScreen(
         scrolledDown = false
         focusHeaderAfterBack = true
     }
+    // A phone's Subscriptions with one channel's videos: Back has them all again.
+    val subsChannel by viewModel.subsChannel.collectAsState()
+    BackHandler(enabled = upright && state.subsPicked(subsChannel) != null && !search.suggestionsOpen && !search.expanded) { viewModel.subsChannel.value = null }
 
     LaunchedEffect(focusHeaderAfterBack) {
         if (focusHeaderAfterBack) {

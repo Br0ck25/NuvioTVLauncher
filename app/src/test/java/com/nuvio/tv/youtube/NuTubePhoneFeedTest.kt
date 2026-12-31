@@ -116,4 +116,11 @@ class NuTubePhoneFeedTest {
         val keys = feed(page).entries.map { it.key }
         assertEquals(keys.distinct(), keys)
     }
+
+    @Test
+    fun `a channel picked on Subscriptions leaves its own videos, with its Shorts after the second`() {
+        val feed = subsChannelFeed(YtSubsPage(channels = channels.items), row("v", 3).items + shorts.items, "Shorts", "Latest videos")
+        assertEquals(listOf("channels 5", "# Latest videos", "v0", "v1", "# Shorts", "short s0", "short s1", "gap", "v2"), feed.names())
+        assertEquals(listOf("channels 5"), subsChannelFeed(YtSubsPage(channels = channels.items), emptyList(), "Shorts", "Latest videos").names())
+    }
 }

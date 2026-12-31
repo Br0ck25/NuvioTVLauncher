@@ -16,8 +16,8 @@ internal sealed interface PhoneEntry {
     data class Cards(override val key: String, val items: List<YtItem>) : PhoneEntry
     /** A search's channel, on a line of its own. */
     data class Channel(override val key: String, val item: YtItem) : PhoneEntry
-    /** Channels as round pictures in a row. */
-    data class Channels(override val key: String, val items: List<YtItem>) : PhoneEntry
+    /** Channels as round pictures in a row. [filter]: All comes first, and a tap shows only that channel's videos. */
+    data class Channels(override val key: String, val items: List<YtItem>, val filter: Boolean = false) : PhoneEntry
 }
 
 /** [endless]: the row of the page whose next videos load as the end comes near. */
@@ -31,6 +31,9 @@ private const val SHORTS_AFTER = 2
 
 /** How many Shorts a feed shows, two across; the rest come up in the Shorts player. */
 private const val SHORTS_IN_FEED = 4
+
+/** The key of the line of channels over Subscriptions. */
+internal const val SUBS_CHANNELS = "channels"
 
 /** The most channels over a search's videos; the Channels filter has them all. */
 private const val SEARCH_CHANNELS = 2
@@ -122,13 +125,32 @@ private fun sections(page: YtUiState, moreTitle: String): PhoneFeed {
     return PhoneFeed(entries + rest, endless)
 }
 
+/** The line of channels over Subscriptions. */
+private fun subsChannels(subs: YtSubsPage): List<PhoneEntry> =
+    subs.allChannels().let { if (it.isEmpty()) emptyList() else listOf(PhoneEntry.Channels(SUBS_CHANNELS, it, filter = true)) }
+
+/** Subscriptions with only one channel's [videos], its Shorts after the first two as on Home. */
+internal fun subsChannelFeed(subs: YtSubsPage, videos: List<YtItem>, shortsTitle: String, latestTitle: String): PhoneFeed {
+    val (shorts, long) = videos.distinctBy { it.uniqueKey() }.partition { it.isShorts }
+    val cards = long.map { PhoneEntry.Video(it.uniqueKey(), it, long) }
+    return PhoneFeed(buildList {
+        addAll(subsChannels(subs))
+        if (cards.isNotEmpty()) add(PhoneEntry.Heading("latest title", latestTitle)) // theme-check: ok: a list key
+        addAll(cards.take(SHORTS_AFTER))
+        if (shorts.isNotEmpty()) {
+            add(PhoneEntry.Heading("shorts title", shortsTitle)) // theme-check: ok: a list key
+            addAll(shortCards("shorts", shorts))
+        }
+        addAll(cards.drop(SHORTS_AFTER))
+    })
+}
+
 /** A page that is one long list: Subscriptions (with its channels, Most Relevant and Shorts over it), History, a playlist. */
 private fun phoneGrid(page: YtUiState, shortsTitle: String, relevantTitle: String, latestTitle: String): PhoneFeed {
     val small = page.isPlaylist || page.yours != null || page.channel?.tab != null
     return PhoneFeed(buildList {
         page.subs?.let { subs ->
-            val channels = (subs.topChannels + subs.channels).distinctBy { it.uniqueKey() }
-            if (channels.isNotEmpty()) add(PhoneEntry.Channels("channels", channels))
+            addAll(subsChannels(subs))
             if (subs.relevant.isNotEmpty()) {
                 add(PhoneEntry.Heading("relevant title", subs.relevantTitle ?: relevantTitle)) // theme-check: ok: a list key
                 subs.relevant.forEach { add(PhoneEntry.Video("relevant ${it.uniqueKey()}", it, subs.relevant)) }

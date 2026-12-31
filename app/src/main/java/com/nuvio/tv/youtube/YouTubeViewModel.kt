@@ -390,6 +390,8 @@ class YouTubeViewModel @Inject constructor(
         internal val group: MediaGroup? = null
     )
 
+    /** The channel whose videos alone are on a phone's Subscriptions, by name (NuTubeSubsFilter.kt); null: all of them. */
+    internal val subsChannel = MutableStateFlow<String?>(null)
     internal val _preview = MutableStateFlow(ChannelPreview())
     val preview: StateFlow<ChannelPreview> = _preview.asStateFlow()
     internal val previews = java.util.concurrent.ConcurrentHashMap<String, ChannelPreview>()
