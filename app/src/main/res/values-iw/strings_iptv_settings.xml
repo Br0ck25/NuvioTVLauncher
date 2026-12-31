@@ -756,8 +756,9 @@
     <string name="phone_sync_menu_bar">"סנכרון סרגל התפריט עם הטלוויזיה"</string>
     <string name="phone_app_bar">"סרגל תפריט לפי אפליקציה"</string>
     <string name="phone_app_bar_sub">"ב-nuTube ובמוזיקה הסרגל מציג את הבית, החיפוש והספרייה של אותה אפליקציה. כל הדפים של Nuvio נמצאים תחת תפריט. לחיצה ארוכה על הבית או החיפוש פותחת את של Nuvio."</string>
-    <string name="phone_search_nuvio">"חיפוש ב-Nuvio"</string>
+    <string name="phone_nuvio_search">"החיפוש של Nuvio"</string>
     <string name="phone_nuvio_home">"הבית של Nuvio"</string>
+    <string name="phone_nuvio_library">"הספרייה של Nuvio"</string>
     <string name="phone_app_menu">"תפריט"</string>
     <string name="phone_same_menu_on">"למכשיר הזה ולטלוויזיה יש אותם עמודים, אותו סדר ואותו דף פתיחה."</string>
     <string name="phone_last_profile_sub">דילוג על בחירת הפרופיל ופתיחת הפרופיל האחרון שהיה בשימוש במכשיר הזה. לטלוויזיה נשארת הבחירה שלה.</string>

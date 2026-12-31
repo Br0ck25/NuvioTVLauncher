@@ -754,8 +754,9 @@
     <string name="phone_sync_menu_bar">"Synchronizovať lištu ponuky s televízorom"</string>
     <string name="phone_app_bar">"Kontextová lišta ponuky"</string>
     <string name="phone_app_bar_sub">"V nuTube a Hudbe má lišta Domov, Hľadať a Knižnicu danej aplikácie. Všetky stránky Nuvia sú pod Ponuka. Podržaním Domov alebo Hľadať otvoríte tie z Nuvia."</string>
-    <string name="phone_search_nuvio">"Hľadať v Nuviu"</string>
+    <string name="phone_nuvio_search">"Hľadanie v Nuviu"</string>
     <string name="phone_nuvio_home">"Domov v Nuviu"</string>
+    <string name="phone_nuvio_library">"Knižnica v Nuviu"</string>
     <string name="phone_app_menu">"Ponuka"</string>
     <string name="phone_same_menu_on">"Toto zariadenie a televízor majú rovnaké stránky, poradie aj úvodnú stránku."</string>
     <string name="phone_last_profile_sub">Preskočí výber profilu a otvorí posledný profil použitý na tomto zariadení. Televízor si ponechá vlastnú voľbu.</string>

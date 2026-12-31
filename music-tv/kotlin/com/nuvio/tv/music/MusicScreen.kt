@@ -13,12 +13,15 @@ import com.nuvio.tv.ui.components.NuvioChoiceMenu
 import com.nuvio.tv.ui.components.NuvioChoice
 import com.nuvio.tv.ui.components.MenuButton
 import androidx.compose.material.icons.filled.MusicNote
+import com.nuvio.tv.mobile.AppBarColors
+import com.nuvio.tv.mobile.AppLibraryIcon
 import com.nuvio.tv.mobile.AppMark
+import com.nuvio.tv.mobile.AppSearchIcon
+import com.nuvio.tv.ui.components.MenuHomeIcon
 import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.mobile.rememberAppBarOn
 import com.nuvio.tv.mobile.AppPage
 import com.nuvio.tv.mobile.AppBarPages
-import androidx.compose.material.icons.filled.LibraryMusic
 import com.nuvio.tv.mobile.LocalStatusBarRoom
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -34,8 +37,6 @@ import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.radio.RadioTab
 import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.material.icons.filled.Groups
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Search
 import com.nuvio.tv.livetv.modern.ModernPrefs
 import com.nuvio.tv.livetv.mui.MuiTopClock
 import com.nuvio.tv.livetv.mui.muiTopBarInset
@@ -973,10 +974,10 @@ private val MusicTopTabs = listOf(
 /** Puts Music's Home, Search and Library in a phone's bar, each with a music note. */
 @Composable
 internal fun MusicBarPages(open: MusicTab, searching: Boolean, onOpen: (MusicTab) -> Unit) =
-    AppBarPages(Screen.Music.route, Icons.Default.MusicNote, listOf(
-        AppPage(stringResource(R.string.music_tab_home), Icons.Default.Home, !searching && open == MusicTab.HOME, AppMark.CORNER),
-        AppPage(stringResource(R.string.music_tab_search), Icons.Default.Search, searching, AppMark.LENS),
-        AppPage(stringResource(R.string.music_tab_library), Icons.Default.LibraryMusic, !searching && open == MusicTab.LIBRARY),
+    AppBarPages(Screen.Music.route, Icons.Default.MusicNote, AppBarColors.Music, listOf(
+        AppPage(stringResource(R.string.music_tab_home), MenuHomeIcon, !searching && open == MusicTab.HOME, AppMark.CORNER),
+        AppPage(stringResource(R.string.music_tab_search), AppSearchIcon, searching, AppMark.LENS),
+        AppPage(stringResource(R.string.music_tab_library), AppLibraryIcon, !searching && open == MusicTab.LIBRARY, AppMark.CARD),
     )) { onOpen(MusicBarTabs[it]) }
 
 private val MusicBarTabs = listOf(MusicTab.HOME, MusicTab.SEARCH, MusicTab.LIBRARY)

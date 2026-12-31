@@ -598,8 +598,9 @@
     <string name="phone_sync_menu_bar">"Sincronizar barra de menu com a TV"</string>
     <string name="phone_app_bar">"Barra de menu contextual"</string>
     <string name="phone_app_bar_sub">"No nuTube e na Música, a barra tem Início, Busca e Biblioteca desse app. Todas as páginas do Nuvio ficam em Menu. Segure Início ou Busca para abrir os do Nuvio."</string>
-    <string name="phone_search_nuvio">"Buscar no Nuvio"</string>
+    <string name="phone_nuvio_search">"Busca do Nuvio"</string>
     <string name="phone_nuvio_home">"Início do Nuvio"</string>
+    <string name="phone_nuvio_library">"Biblioteca do Nuvio"</string>
     <string name="phone_app_menu">"Menu"</string>
     <string name="phone_same_menu_on">"Este dispositivo e sua TV usam as mesmas páginas, a mesma ordem e a mesma página inicial."</string>
     <string name="phone_last_profile_sub">Pula a escolha de perfil e abre o último perfil usado neste dispositivo. Sua TV mantém a própria opção.</string>

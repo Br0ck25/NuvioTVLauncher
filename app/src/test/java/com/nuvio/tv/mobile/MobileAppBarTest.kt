@@ -147,12 +147,12 @@ class MobileAppBarTest {
             .map { (route, label) -> DrawerItem(route, text(label), iconRes = R.raw.sidebar_library) }
         compose.mainClock.autoAdvance = false
         compose.setContent { NuvioTheme { Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
-            MobileMoreSheet(nuvioPagesInMore(pages, text(R.string.phone_search_nuvio)), DrawerItem("settings", text(R.string.nav_settings), iconRes = R.raw.sidebar_settings), UserProfile(1, "Sam", "#1E88E5"), "music", {}, {}, title = text(R.string.app_name))
+            MobileMoreSheet(nuvioPagesInMore(pages), DrawerItem("settings", text(R.string.nav_settings), iconRes = R.raw.sidebar_settings), UserProfile(1, "Sam", "#1E88E5"), "music", {}, {}, title = text(R.string.app_name))
         } } }
         settle()
         touch.picture(compose, "appbar-more")
         whole(text(R.string.app_name))
-        whole(text(R.string.phone_search_nuvio))
+        listOf(R.string.phone_nuvio_home, R.string.phone_nuvio_search, R.string.phone_nuvio_library).forEach { whole(text(it)) }
     }
 
     @Test
@@ -167,18 +167,21 @@ class MobileAppBarTest {
             MobileBottomBar(nuvio, "home", moreSelected = false, onSelect = {}, onMore = {})
             when (step) {
                 0 -> NuTubeBarPages(YtUiState(tab = YtTab.HOME, signedIn = true), NuTubeSearchState()) {}
-                1 -> com.nuvio.tv.music.MusicBarPages(MusicTab.HOME, searching = false) {}
-                2 -> com.nuvio.tv.music.MusicBarPages(MusicTab.HOME, searching = true) {}
+                1 -> NuTubeBarPages(YtUiState(tab = YtTab.HOME, signedIn = true), NuTubeSearchState().apply { open() }) {}
+                2 -> NuTubeBarPages(YtUiState(tab = YtTab.LIBRARY, signedIn = true), NuTubeSearchState()) {}
+                3 -> com.nuvio.tv.music.MusicBarPages(MusicTab.HOME, searching = false) {}
+                4 -> com.nuvio.tv.music.MusicBarPages(MusicTab.HOME, searching = true) {}
+                5 -> com.nuvio.tv.music.MusicBarPages(MusicTab.LIBRARY, searching = false) {}
             }
             app.forEach { MobileAppPagesBar(it, onNuvio = {}, onMore = {}) }
         } } } }
-        repeat(3) {
+        repeat(6) {
             settle()
             compose.runOnIdle { app = app + MobileAppBar.app!!; step++ }
         }
         settle()
-        assertEquals(listOf("youtube", "music", "music"), app.map { it.route })
-        assertEquals(listOf(AppMark.CORNER, AppMark.LENS), app[1].pages.mapNotNull { it.mark })
+        assertEquals(listOf("youtube", "youtube", "youtube", "music", "music", "music"), app.map { it.route })
+        assertEquals(listOf(AppMark.CORNER, AppMark.LENS, AppMark.CARD), app[3].pages.mapNotNull { it.mark })
         BarStyle.entries.forEach { style ->
             compose.runOnIdle { look = BarLook(style) }
             settle()

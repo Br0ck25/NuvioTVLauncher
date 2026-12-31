@@ -17,6 +17,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -27,8 +28,8 @@ import com.nuvio.tv.ui.screens.settings.SettingsToggleRow
 /** A page of nuTube's or Music's own, as a button of the phone's bar. */
 internal data class AppPage(val label: String, val icon: ImageVector, val selected: Boolean, val mark: AppMark? = null)
 
-/** The [pages] of the app open at [route], its [mark] on their icons; [open] goes to one by its place in the list. */
-internal data class AppPages(val route: String, val mark: ImageVector, val pages: List<AppPage>, val open: (Int) -> Unit)
+/** The [pages] of the app open at [route], its [mark] on their icons, in [color] on the open one; [open] goes to one by its place in the list. */
+internal data class AppPages(val route: String, val mark: ImageVector, val color: Color, val pages: List<AppPage>, val open: (Int) -> Unit)
 
 /**
  * Settings › Menu Bar › "Contextual Menu Bar" (upright phones, on unless switched off): while nuTube or Music is open
@@ -81,10 +82,10 @@ internal fun rememberAppBarOn(): Boolean = rememberIsMobileView() && rememberIsP
 
 /** Puts the [pages] of the app at [route] in the bar while it is on screen: its Home, Search and Library. */
 @Composable
-internal fun AppBarPages(route: String, mark: ImageVector, pages: List<AppPage>, onOpen: (Int) -> Unit) {
+internal fun AppBarPages(route: String, mark: ImageVector, color: Color, pages: List<AppPage>, onOpen: (Int) -> Unit) {
     val latest by rememberUpdatedState(onOpen)
     val open = remember { { place: Int -> latest(place) } }
-    SideEffect { MobileAppBar.app = AppPages(route, mark, pages, open) }
+    SideEffect { MobileAppBar.app = AppPages(route, mark, color, pages, open) }
     LaunchedEffect(open) { MobileAppBar.wanted?.takeIf { MobileAppBar.under?.route == route }?.let(open); MobileAppBar.wanted = null }
     DisposableEffect(open) { onDispose { if (MobileAppBar.app?.open === open) { MobileAppBar.under = MobileAppBar.app; MobileAppBar.app = null } } }
 }
@@ -94,11 +95,11 @@ internal fun AppBarPages(route: String, mark: ImageVector, pages: List<AppPage>,
 @Composable
 internal fun MobileAppPagesBar(app: AppPages, onNuvio: (route: String) -> Unit, onMore: () -> Unit, modifier: Modifier = Modifier) = MobileBarRow(modifier) {
     app.pages.forEachIndexed { place, page ->
-        val nuvio = when (page.mark) { AppMark.CORNER -> Screen.Home.route; AppMark.LENS -> Screen.Search.route; null -> null }
-        val hint = nuvio?.let { stringResource(if (it == Screen.Home.route) R.string.phone_nuvio_home else R.string.phone_search_nuvio) }
+        val nuvio = when (page.mark) { AppMark.CORNER -> Screen.Home.route; AppMark.LENS -> Screen.Search.route; else -> null }
+        val hint = nuvioNames[nuvio]?.let { stringResource(it) }
         MobileBarButton(rememberAppBarIcon(page, app.mark), page.label, page.selected, Modifier
             .combinedClickable(role = Role.Tab, onLongClickLabel = hint, onLongClick = nuvio?.let { { onNuvio(it) } }) { app.open(place) }
-            .semantics { selected = page.selected })
+            .semantics { selected = page.selected }, rememberAppBarMark(page, app.mark), app.color)
     }
     MobileMoreButton(selected = false, onMore, R.string.phone_app_menu)
 }

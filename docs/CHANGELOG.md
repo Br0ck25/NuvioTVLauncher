@@ -561,9 +561,9 @@ Everything since 1.3.0-beta.3.
 - While you make a theme on your phone or computer, the TV shows every change as you pick it. Nothing is kept until you press Add to Nuvio.
 - Phones, and tablets held upright: nuTube's name has its stylized "nu" at the top of its Home, in the bar at the bottom, in More and in the list of settings, as in the side menu.
 - nuTube's name has its stylized "nu" on the Search page too: in the filters, in the search box, above its results and in its settings.
-- Phones, and tablets held upright: while nuTube or Music has the bar at the bottom, Nuvio's own search in More is called Search Nuvio.
+- Phones, and tablets held upright: while nuTube or Music has the bar at the bottom, the Menu calls Nuvio's own pages Nuvio Home, Nuvio Search and Nuvio Library.
 - Phones, and tablets held upright: the top of Music's pages is tidier. The page's name opens the other pages, Party and your account are in the settings button's menu, and Library's sorting, list view and New Playlist and Local's Share and Drive are under More.
-- Phones, and tablets held upright: in nuTube and Music, Home and Search in the bar at the bottom carry a small play mark or music note.
+- Phones, and tablets held upright: in nuTube and Music, Home, Search and Library in the bar at the bottom carry a small play mark or music note, in soft red or blue on the page you have open.
 - New: WeTrakr, in Settings › Integrations. Sign in with a code to keep your watched history, Continue Watching, lists and ratings on WeTrakr.
 - Live TV playing on Home can be reached with the remote: Up from the first row, then OK for Full Screen, Pause or Close. Play/Pause works on it too, and it stays on screen on the Apps row.
 - Live TV: a channel's menu has Pick Favorites, to tick several of its category's channels at once.

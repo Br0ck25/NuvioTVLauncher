@@ -752,8 +752,9 @@
     <string name="phone_sync_menu_bar">"Συγχρονισμός γραμμής μενού με την TV"</string>
     <string name="phone_app_bar">"Γραμμή μενού ανά εφαρμογή"</string>
     <string name="phone_app_bar_sub">"Στο nuTube και τη Μουσική, η γραμμή έχει την Αρχική, την Αναζήτηση και τη Βιβλιοθήκη της εφαρμογής. Όλες οι σελίδες του Nuvio είναι στο Μενού. Κράτησε πατημένη την Αρχική ή την Αναζήτηση για να ανοίξεις του Nuvio."</string>
-    <string name="phone_search_nuvio">"Αναζήτηση στο Nuvio"</string>
+    <string name="phone_nuvio_search">"Αναζήτηση του Nuvio"</string>
     <string name="phone_nuvio_home">"Αρχική του Nuvio"</string>
+    <string name="phone_nuvio_library">"Βιβλιοθήκη του Nuvio"</string>
     <string name="phone_app_menu">"Μενού"</string>
     <string name="phone_same_menu_on">"Αυτή η συσκευή και η τηλεόρασή σας έχουν τις ίδιες σελίδες, σειρά και αρχική σελίδα."</string>
     <string name="phone_last_profile_sub">Παραλείπει την επιλογή προφίλ και ανοίγει το τελευταίο προφίλ που χρησιμοποιήθηκε σε αυτή τη συσκευή. Η τηλεόραση διατηρεί τη δική της επιλογή.</string>

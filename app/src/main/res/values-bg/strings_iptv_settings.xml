@@ -752,8 +752,9 @@
     <string name="phone_sync_menu_bar">"Синхронизиране на менюто с телевизора"</string>
     <string name="phone_app_bar">"Контекстна лента с менюто"</string>
     <string name="phone_app_bar_sub">"В nuTube и Музика лентата има Начало, Търсене и Библиотека на приложението. Всички страници на Nuvio са в Меню. Задръжте Начало или Търсене, за да отворите тези на Nuvio."</string>
-    <string name="phone_search_nuvio">"Търсене в Nuvio"</string>
+    <string name="phone_nuvio_search">"Търсене на Nuvio"</string>
     <string name="phone_nuvio_home">"Начало на Nuvio"</string>
+    <string name="phone_nuvio_library">"Библиотека на Nuvio"</string>
     <string name="phone_app_menu">"Меню"</string>
     <string name="phone_same_menu_on">"Това устройство и телевизорът споделят едни и същи страници, подредба и начална страница."</string>
     <string name="phone_last_profile_sub">Пропуска избора на профил и отваря последния профил, използван на това устройство. Телевизорът запазва своя избор.</string>

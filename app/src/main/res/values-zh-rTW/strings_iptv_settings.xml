@@ -754,8 +754,9 @@
     <string name="phone_sync_menu_bar">"與電視同步選單列"</string>
     <string name="phone_app_bar">"情境選單列"</string>
     <string name="phone_app_bar_sub">"在 nuTube 和音樂中，選單列顯示該應用程式自己的首頁、搜尋和媒體庫。Nuvio 的所有頁面都在「選單」中。按住首頁或搜尋可開啟 Nuvio 的頁面。"</string>
-    <string name="phone_search_nuvio">"搜尋 Nuvio"</string>
+    <string name="phone_nuvio_search">"Nuvio 搜尋"</string>
     <string name="phone_nuvio_home">"Nuvio 首頁"</string>
+    <string name="phone_nuvio_library">"Nuvio 媒體庫"</string>
     <string name="phone_app_menu">"選單"</string>
     <string name="phone_same_menu_on">"此裝置與電視使用相同的頁面、順序和啟動頁面。"</string>
     <string name="phone_last_profile_sub">略過選擇個人檔案，直接開啟此裝置上次使用的個人檔案。電視會保留自己的選擇。</string>

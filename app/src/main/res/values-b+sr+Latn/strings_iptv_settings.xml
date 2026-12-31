@@ -753,8 +753,9 @@
     <string name="phone_sync_menu_bar">"Sinhronizuj traku menija sa TV-om"</string>
     <string name="phone_app_bar">"Kontekstualna traka menija"</string>
     <string name="phone_app_bar_sub">"U nuTube-u i Muzici traka ima Početnu, Pretragu i Biblioteku te aplikacije. Sve Nuvio stranice su pod Meni. Zadržite Početnu ili Pretragu da otvorite Nuvio-ve."</string>
-    <string name="phone_search_nuvio">"Pretraži Nuvio"</string>
+    <string name="phone_nuvio_search">"Nuvio pretraga"</string>
     <string name="phone_nuvio_home">"Nuvio početna"</string>
+    <string name="phone_nuvio_library">"Nuvio biblioteka"</string>
     <string name="phone_app_menu">"Meni"</string>
     <string name="phone_same_menu_on">"Ovaj uređaj i TV dele iste stranice, redosled i početnu stranicu."</string>
     <string name="phone_last_profile_sub">Preskoči izbor profila i otvori poslednji profil korišćen na ovom uređaju. Vaš TV zadržava svoj izbor.</string>

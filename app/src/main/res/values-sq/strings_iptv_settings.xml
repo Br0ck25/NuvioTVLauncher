@@ -752,8 +752,9 @@
     <string name="phone_sync_menu_bar">"Sinkronizo shiritin e menysë me TV-në"</string>
     <string name="phone_app_bar">"Shirit menyje sipas aplikacionit"</string>
     <string name="phone_app_bar_sub">"Në nuTube dhe Muzikë, shiriti ka Kreun, Kërkimin dhe Bibliotekën e atij aplikacioni. Të gjitha faqet e Nuvio janë te Menyja. Mbaj shtypur Kreun ose Kërkimin për të hapur ato të Nuvio."</string>
-    <string name="phone_search_nuvio">"Kërko në Nuvio"</string>
+    <string name="phone_nuvio_search">"Kërkimi i Nuvio"</string>
     <string name="phone_nuvio_home">"Kreu i Nuvio"</string>
+    <string name="phone_nuvio_library">"Biblioteka e Nuvio"</string>
     <string name="phone_app_menu">"Menyja"</string>
     <string name="phone_same_menu_on">"Kjo pajisje dhe TV-ja kanë të njëjtat faqe, renditje dhe faqe hapjeje."</string>
     <string name="phone_last_profile_sub">Kapërcen zgjedhjen e profilit dhe hap profilin e fundit të përdorur në këtë pajisje. Televizori ruan zgjedhjen e vet.</string>
