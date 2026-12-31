@@ -6,6 +6,7 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Now Playing on Home: holding OK closes it right away, without waiting for you to let go.
 - Music on a TV: your profile picture opens the settings, with your account in them, and takes the place of the gear.
 - Music: picking the song that's already playing opens Now Playing, and the song plays on from where it was.
 - Music on a TV: lyrics that aren't timed can be scrolled with Up and Down.

@@ -17,7 +17,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -28,11 +27,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.KeyEventType
-import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -47,22 +41,15 @@ import com.nuvio.tv.core.media.NowPlaying
 import com.nuvio.tv.core.media.NowPlayingInfo
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.theme.NuvioTheme
-import kotlinx.coroutines.delay
 
 /**
  * The stock Android TV home's "Now playing" card, in Home's top bar beside Notifications: what is playing in
  * the background (another app such as Spotify, Nuvio's own Music, or a nuTube video carried on as audio). One card:
  * the song (OK opens the app on its player; Music: its page; nuTube: the video again), play/pause, next, and a heart for Liked Songs.
- * Holding OK on the song stops the audio and closes the card.
- *
- * On a hold, the card stays on screen until OK is let go: if it vanished while OK was still down, the highlight would
- * jump to the next top bar button and the release would press it (as with the Home Music pill). [releasing] is that
- * wait, kept by the spot the card is in so that it doesn't bring in the score meanwhile.
+ * Holding OK on the song stops the audio and closes the card at once, with OK still down.
  */
 @Composable
 fun HomeNowPlayingCard(
-    releasing: Boolean,
-    onReleasingChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
     focusRequester: FocusRequester? = null
 ) {
@@ -70,31 +57,19 @@ fun HomeNowPlayingCard(
     // Can be switched off in Settings → Sidebar → Now Playing.
     val cardOn by remember { com.nuvio.tv.launcher.LauncherNowPlayingSettings.cardOnHome(context) }.collectAsStateWithLifecycle()
     val info by NowPlaying.card.collectAsStateWithLifecycle()
-    LaunchedEffect(releasing) {
-        if (releasing) {
-            delay(8_000) // safety: never keep the card for good
-            onReleasingChange(false)
-        }
-    }
-    var okDown by remember { mutableStateOf(false) } // A finger's hold has no release to wait for
-    val visible = (info != null && cardOn) || releasing
+    val visible = info != null && cardOn
     // The last thing shown stays on the card while it fades out.
     var last by remember { mutableStateOf<NowPlayingInfo?>(null) }
-    if (info != null && cardOn) last = info
+    if (visible) last = info
     AnimatedVisibility(
         visible = visible,
-        modifier = modifier.onPreviewKeyEvent { event ->
-            val ok = event.key == Key.DirectionCenter || event.key == Key.Enter || event.key == Key.NumPadEnter
-            if (ok) okDown = event.type == KeyEventType.KeyDown
-            if (releasing && ok && !okDown) onReleasingChange(false)
-            false
-        },
+        modifier = modifier,
         enter = fadeIn(tween(FADE_MS)),
         exit = fadeOut(tween(FADE_MS))
     ) {
         last?.let {
             NowPlayingCardBody(it, focusRequester, onStop = {
-                onReleasingChange(okDown)
+                com.nuvio.tv.launcher.PipWindow.swallowHeldOk() // The card goes: letting go mustn't press what gets the highlight
                 NowPlaying.stopPlaying(context)
             })
         }
