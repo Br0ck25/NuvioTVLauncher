@@ -55,6 +55,7 @@ import com.nuvio.tv.ui.screens.home.HeroImdbMeta
 import com.nuvio.tv.ui.screens.home.HeroLogoRow
 import com.nuvio.tv.ui.screens.home.HeroPreview
 import com.nuvio.tv.ui.screens.home.PhoneHeroTitle
+import com.nuvio.tv.ui.screens.home.rememberHeroAccent
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.localizedGenreLabel
 import com.nuvio.tv.ui.util.spokenButton
@@ -103,7 +104,7 @@ internal fun MobileHomeHero(
                         val title = titles[turn.indexOf(at)]
                         val ready = title.readyShare()
                         HeroText(
-                            title.preview, ratings, logoHeight = min(96.dp, height * 0.2f),
+                            title.preview, title.backdrop, ratings, logoHeight = min(96.dp, height * 0.2f),
                             Modifier
                                 .align(Alignment.BottomCenter)
                                 .graphicsLayer {
@@ -172,7 +173,7 @@ private fun BoxScope.HeroShade() {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun HeroText(preview: HeroPreview, ratings: MobileHeroRatings, logoHeight: Dp, modifier: Modifier) {
+private fun HeroText(preview: HeroPreview, picture: String?, ratings: MobileHeroRatings, logoHeight: Dp, modifier: Modifier) {
     val context = LocalContext.current
     val line = MaterialTheme.typography.labelMedium
     Column(modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally) {
@@ -202,7 +203,8 @@ private fun HeroText(preview: HeroPreview, ratings: MobileHeroRatings, logoHeigh
             Text(about, style = line, color = NuvioTheme.colors.TextPrimary, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         preview.discoverReason?.takeIf { it.isNotBlank() }?.let {
-            Text(it, style = line.copy(fontWeight = FontWeight.SemiBold), color = NuvioTheme.colors.TextPrimary, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            val accent by rememberHeroAccent(picture) // The picture's own colour, as in the TV's carousel
+            Text(it, style = line.copy(fontWeight = FontWeight.SemiBold), color = accent, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         val age = heroAgeRatingBadgeText(preview.ageRatingText)
         val status = rememberHeroStatusBadgeText(preview.statusText, preview.isSeries)
