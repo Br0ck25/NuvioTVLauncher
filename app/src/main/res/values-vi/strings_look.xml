@@ -17,4 +17,7 @@
     <string name="look_reset">Đặt lại %1$s</string>
     <string name="look_reset_sub">Đưa các cài đặt này về như ban đầu</string>
     <string name="look_darkness_sub">Độ tối của lịch phát sóng và thanh phát</string>
+    <string name="look_phone_tablet">Điện thoại &amp; Máy tính bảng</string>
+    <string name="look_same_as_tv">Giống TV</string>
+    <string name="look_same_as_tv_sub">Tắt để điện thoại và máy tính bảng có chủ đề riêng</string>
 </resources>

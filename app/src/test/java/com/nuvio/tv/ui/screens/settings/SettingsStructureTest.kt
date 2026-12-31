@@ -62,8 +62,8 @@ class SettingsStructureTest {
     fun `an upright phone has the menu bar piece, and neither the sidebar, Quick Settings nor Apps`() {
         val tv = LookPiece.shown(upright = false, essential = false)
         val phone = LookPiece.shown(upright = true, essential = false)
-        assertEquals(LookPiece.entries - LookPiece.MENU_BAR, tv)
-        assertEquals(LookPiece.entries - setOf(LookPiece.SIDEBAR, LookPiece.QUICK_SETTINGS, LookPiece.APPS), phone)
+        assertEquals(LookPiece.entries - setOf(LookPiece.PHONE, LookPiece.MENU_BAR), tv)
+        assertEquals(LookPiece.entries - setOf(LookPiece.PHONE, LookPiece.SIDEBAR, LookPiece.QUICK_SETTINGS, LookPiece.APPS), phone)
     }
 
     @Test

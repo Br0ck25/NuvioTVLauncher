@@ -27,6 +27,7 @@ internal fun lookSummaries(theme: ThemeSettingsUiState): @Composable (LookPiece)
     val screensaver by hiltViewModel<AmbientModeSettingsViewModel>().uiState.collectAsStateWithLifecycle()
     return { piece ->
         when (piece) {
+            LookPiece.PHONE -> if (theme.phoneSameAsTv) stringResource(R.string.look_same_as_tv) else theme.phoneLook.skin.shownName()
             LookPiece.SIDEBAR -> stringResource(if (layout.modernSidebarEnabled || rememberIsPhoneDevice()) R.string.look_modern else R.string.theme_classic)
             LookPiece.MENU_BAR -> stringResource(MobileAppBar.style(LocalContext.current).label)
             LookPiece.QUICK_SETTINGS -> stringResource(R.string.look_same_as_theme)

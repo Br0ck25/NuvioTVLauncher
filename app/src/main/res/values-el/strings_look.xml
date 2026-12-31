@@ -17,4 +17,7 @@
     <string name="look_reset">Επαναφορά: %1$s</string>
     <string name="look_reset_sub">Επαναφέρει αυτές τις ρυθμίσεις στην αρχική τους κατάσταση</string>
     <string name="look_darkness_sub">Πόσο σκοτεινά είναι ο οδηγός και η γραμμή αναπαραγωγής</string>
+    <string name="look_phone_tablet">Τηλέφωνο και tablet</string>
+    <string name="look_same_as_tv">Ίδιο με την TV</string>
+    <string name="look_same_as_tv_sub">Απενεργοποιήστε το για να έχουν τα τηλέφωνα και τα tablet δικό τους θέμα</string>
 </resources>

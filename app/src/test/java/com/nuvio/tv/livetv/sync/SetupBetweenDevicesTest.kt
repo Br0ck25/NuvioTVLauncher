@@ -4,11 +4,16 @@ import android.content.Context
 import android.content.ContextWrapper
 import android.content.SharedPreferences
 import com.nuvio.tv.core.profile.ProfileManager
+import com.nuvio.tv.data.local.ProfileDataStoreFactory
+import com.nuvio.tv.data.local.ThemeDataStore
 import com.nuvio.tv.data.mediaserver.FakeServerProvider
 import com.nuvio.tv.data.mediaserver.MemoryServerPersistence
 import com.nuvio.tv.data.mediaserver.ServerConnection
 import com.nuvio.tv.data.mediaserver.ServerProvider
 import com.nuvio.tv.data.mediaserver.ServerRepository
+import com.nuvio.tv.domain.model.AppSkin
+import com.nuvio.tv.domain.model.AppTheme
+import com.nuvio.tv.domain.model.BlackBackground
 import com.nuvio.tv.domain.model.UserProfile
 import com.nuvio.tv.livetv.data.LiveTvPreferences
 import com.nuvio.tv.livetv.data.addManyToCustomGroup
@@ -17,12 +22,15 @@ import com.nuvio.tv.livetv.data.sharingRead
 import com.nuvio.tv.livetv.data.sharingWrite
 import com.nuvio.tv.livetv.data.updateCustomGroups
 import com.nuvio.tv.livetv.model.PlaylistSource
+import com.nuvio.tv.settings.sharing.SharingCatalog
+import com.nuvio.tv.settings.sharing.SharingNative
 import com.nuvio.tv.settings.sharing.SharingPolicy
 import com.nuvio.tv.settings.sharing.SharingProfile
 import com.nuvio.tv.settings.sharing.SharingScope
 import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
+import io.mockk.mockkObject
 import io.mockk.mockkStatic
 import io.mockk.unmockkAll
 import java.io.File
@@ -55,12 +63,17 @@ class SetupBetweenDevicesTest {
     private var saved: JSONObject? = null
     private var version = 0
 
-    private inner class Device(val name: String, profile: Int) {
+    private inner class Device(val name: String, profile: Int, phone: Boolean = false, looks: Boolean = false) {
         private val dir: File = temporary.newFolder(name)
         private val context: Context = object : ContextWrapper(RuntimeEnvironment.getApplication()) {
             override fun getApplicationContext(): Context = this
             override fun getFilesDir(): File = dir
             override fun createConfigurationContext(configuration: android.content.res.Configuration): Context = this
+            private val held = baseContext.createConfigurationContext(android.content.res.Configuration(baseContext.resources.configuration).apply {
+                uiMode = if (phone) android.content.res.Configuration.UI_MODE_TYPE_NORMAL else android.content.res.Configuration.UI_MODE_TYPE_TELEVISION
+                smallestScreenWidthDp = if (phone) 390 else 540
+            }).resources
+            override fun getResources(): android.content.res.Resources = held
             override fun getSharedPreferences(file: String, mode: Int): SharedPreferences = baseContext.getSharedPreferences("$name $file", mode)
         }
         val profile = MutableStateFlow(profile)
@@ -75,11 +88,18 @@ class SetupBetweenDevicesTest {
         var knowsServers = true
         private val shared = mockk<TvSharedSettingsSync>(relaxed = true) {
             every { exportInto(any()) } answers { if (knowsServers) MediaServerMerge.exportInto(servers, firstArg()) }
+            every { sharingValues(any()) } returns emptyMap()
             every { restoreFrom(any()) } answers { if (knowsServers) MediaServerMerge.restoreFrom(servers, firstArg()) }
         }
+        private val stores = ProfileDataStoreFactory(context)
+        /** The theme, black background and accent color, on this phone or TV. */
+        val look = ThemeDataStore(context, stores, profiles)
         val prefs = LiveTvPreferences(context, profiles, mockk(relaxed = true), mockk(relaxed = true), shared,
             mockk(relaxed = true) { every { changes } returns flowOf(Unit) },
-            sharingNative = mockk(relaxed = true) {
+            sharingNative = if (looks) SharingNative(context, stores, mockk(relaxed = true) {
+                every { profilesList } returns this@Device.profiles.profiles
+                every { activeProfileId } returns this@Device.profile
+            }, mockk(relaxed = true) { every { store } returns stores.getRaw(1, "device_player") }, mockk(relaxed = true), shared) else mockk(relaxed = true) {
                 coEvery { profileList() } returns listOf(SharingProfile(1, "One"), SharingProfile(2, "Two"))
                 coEvery { read(any(), any()) } returns emptyMap()
                 every { alive(any()) } returns true
@@ -101,6 +121,11 @@ class SetupBetweenDevicesTest {
             runBlocking { prefs.sharingWrite(profile.value, listOf(field), prefs.sharingRead(profile.value, listOf(field)), shared = all) }
             SharingPolicy.saveNow(SharingPolicy.current.withScope(field, profile.value, scope).manage(field, profile.value))
         }
+        /** Setup Sync carries the look, as after a choice in What Syncs. */
+        fun shareLook() = here { SharingPolicy.saveNow(lookFields.fold(SharingPolicy.current) { rules, field -> rules.manage(field, profile.value) }) }
+        fun looks(change: suspend ThemeDataStore.() -> Unit) = here { runBlocking { look.change() } }
+        /** The theme, accent color and black background it wears. */
+        fun wears() = here { runBlocking { Triple(look.skins.first().first.key, look.themeSelection.first().theme, look.blackBackground.first()) } }
         fun drop() = here { runBlocking { prefs.updateCustomGroups { emptyList() } } }
         fun part(part: SyncPart, on: Boolean) = here { cloud.setPart(part, on) }
 
@@ -287,5 +312,57 @@ class SetupBetweenDevicesTest {
         assertEquals(SyncPart.LOGINS, SyncParts.partOf(serversKey))
     }
 
-    private companion object { const val serversKey = "tv_setting_v1_media_servers/1" }
+    @Test fun `phones have their own theme, TVs theirs, and each new one gets the right one`() {
+        val tv = Device("tv", 1, looks = true); val phone = Device("phone", 1, phone = true, looks = true)
+        tv.looks { setLauncherSkin(AppSkin.GLASS); setTheme(AppTheme.OCEAN); setBlackBackground(BlackBackground.PAGES) }
+        tv.shareLook(); tv.connect(); phone.connect()
+        val couch = Triple("GLASS", AppTheme.OCEAN, BlackBackground.PAGES)
+        assertEquals("the same as the TV", couch, phone.wears())
+
+        phone.looks { setPhoneSameAsTv(false) }
+        assertEquals("starts from the TV's", couch, phone.wears())
+        phone.looks { setLauncherSkin(AppSkin.MATERIAL); setTheme(AppTheme.EMERALD); setBlackBackground(BlackBackground.OFF) }
+        phone.sync(); tv.sync()
+        val hand = Triple("MATERIAL", AppTheme.EMERALD, BlackBackground.OFF)
+        assertEquals(hand, phone.wears())
+        assertEquals(couch, tv.wears())
+
+        val tv2 = Device("tv2", 1, looks = true); val phone2 = Device("phone2", 1, phone = true, looks = true)
+        tv2.connect(); phone2.connect()
+        assertEquals(couch, tv2.wears())
+        assertEquals(hand, phone2.wears())
+
+        // Picked on the couch, for the phones; then back to the TV's.
+        tv.looks { setLauncherSkin(AppSkin.CLASSIC, forPhone = true) }
+        tv.sync(); phone.sync()
+        assertEquals(hand.copy(first = "CLASSIC"), phone.wears())
+        assertEquals(couch, tv.wears())
+        tv.looks { setPhoneSameAsTv(true) }
+        tv.sync(); phone.sync(); phone2.sync()
+        assertEquals(listOf(couch, couch, couch), listOf(tv, phone, phone2).map { it.wears() })
+    }
+
+    @Test fun `an older version keeps the phone's theme for the others`() {
+        val old = Device("old", 1, looks = true); val phone = Device("phone", 1, phone = true, looks = true); val phone2 = Device("phone2", 1, phone = true, looks = true)
+        phone.looks { setPhoneSameAsTv(false); setLauncherSkin(AppSkin.MATERIAL); setTheme(AppTheme.EMERALD) }
+        phone.shareLook(); phone.connect()
+        val known = SharingCatalog.fields.filterNot { it.key.startsWith("phone_") }
+        mockkObject(SharingCatalog) {
+            every { SharingCatalog.fields } returns known
+            every { SharingCatalog.byId } returns known.associateBy { it.id }
+            every { SharingCatalog.byOwner } returns known.groupBy { it.owner }
+            old.connect(); old.looks { setLauncherSkin(AppSkin.GLASS) }; old.sync()
+            assertEquals("GLASS", old.wears().first)
+        }
+        phone.sync(); phone2.connect()
+        assertEquals(Triple("MATERIAL", AppTheme.EMERALD, BlackBackground.OFF), phone.wears())
+        assertEquals(phone.wears(), phone2.wears())
+    }
+
+    private val lookFields = SharingCatalog.byOwner.getValue(lookOwner)
+
+    private companion object {
+        const val serversKey = "tv_setting_v1_media_servers/1"
+        const val lookOwner = "profile:theme_settings"
+    }
 }

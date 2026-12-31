@@ -17,4 +17,7 @@
     <string name="look_reset">Nulstil %1$s</string>
     <string name="look_reset_sub">Sætter disse indstillinger tilbage, som de var fra start</string>
     <string name="look_darkness_sub">Hvor mørke guiden og afspilningslinjen er</string>
+    <string name="look_phone_tablet">Telefon og tablet</string>
+    <string name="look_same_as_tv">Samme som tv</string>
+    <string name="look_same_as_tv_sub">Slå fra for at give telefoner og tablets deres eget tema</string>
 </resources>

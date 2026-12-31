@@ -17,4 +17,7 @@
     <string name="look_reset">Ripristina %1$s</string>
     <string name="look_reset_sub">Riporta queste impostazioni a com’erano all’inizio</string>
     <string name="look_darkness_sub">Quanto sono scure la guida e la barra di riproduzione</string>
+    <string name="look_phone_tablet">Telefono e tablet</string>
+    <string name="look_same_as_tv">Come la TV</string>
+    <string name="look_same_as_tv_sub">Disattiva per dare a telefoni e tablet un tema tutto loro</string>
 </resources>

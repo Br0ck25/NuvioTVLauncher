@@ -17,4 +17,7 @@
     <string name="look_reset">Нулиране: %1$s</string>
     <string name="look_reset_sub">Връща тези настройки към първоначалните</string>
     <string name="look_darkness_sub">Колко тъмни са програмата и лентата за възпроизвеждане</string>
+    <string name="look_phone_tablet">Телефон и таблет</string>
+    <string name="look_same_as_tv">Като на телевизора</string>
+    <string name="look_same_as_tv_sub">Изключете, за да имат телефоните и таблетите своя тема</string>
 </resources>

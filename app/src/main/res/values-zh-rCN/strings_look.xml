@@ -17,4 +17,7 @@
     <string name="look_reset">重置%1$s</string>
     <string name="look_reset_sub">将这些设置恢复到初始状态</string>
     <string name="look_darkness_sub">节目指南和播放栏的深浅</string>
+    <string name="look_phone_tablet">手机和平板</string>
+    <string name="look_same_as_tv">与电视相同</string>
+    <string name="look_same_as_tv_sub">关闭后，手机和平板可使用自己的主题</string>
 </resources>

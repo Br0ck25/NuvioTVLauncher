@@ -17,4 +17,7 @@
     <string name="look_reset">Restablecer %1$s</string>
     <string name="look_reset_sub">Devuelve estos ajustes a como venían</string>
     <string name="look_darkness_sub">Lo oscuras que son la guía y la barra de reproducción</string>
+    <string name="look_phone_tablet">Teléfono y tableta</string>
+    <string name="look_same_as_tv">Igual que la TV</string>
+    <string name="look_same_as_tv_sub">Desactívalo para que los teléfonos y tabletas tengan su propio tema</string>
 </resources>

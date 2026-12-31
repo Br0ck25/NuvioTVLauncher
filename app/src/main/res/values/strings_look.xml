@@ -18,4 +18,7 @@
     <string name="look_reset">Reset %1$s</string>
     <string name="look_reset_sub">Puts these settings back to how they came</string>
     <string name="look_darkness_sub">How dark the guide and the play bar are</string>
+    <string name="look_phone_tablet">Phone &amp; Tablet</string>
+    <string name="look_same_as_tv">Same as TV</string>
+    <string name="look_same_as_tv_sub">Turn it off to give phones and tablets a theme of their own</string>
 </resources>

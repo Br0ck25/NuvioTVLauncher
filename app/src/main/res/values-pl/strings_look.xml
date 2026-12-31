@@ -17,4 +17,7 @@
     <string name="look_reset">Resetuj: %1$s</string>
     <string name="look_reset_sub">Przywraca te ustawienia do stanu początkowego</string>
     <string name="look_darkness_sub">Jak ciemne są przewodnik i pasek odtwarzania</string>
+    <string name="look_phone_tablet">Telefon i tablet</string>
+    <string name="look_same_as_tv">Jak na telewizorze</string>
+    <string name="look_same_as_tv_sub">Wyłącz, aby telefony i tablety miały własny motyw</string>
 </resources>

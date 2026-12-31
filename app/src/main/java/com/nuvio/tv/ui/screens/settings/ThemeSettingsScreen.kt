@@ -5,7 +5,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,10 +13,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -37,7 +32,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -53,19 +47,16 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
-import com.nuvio.tv.domain.model.AppSkin
 import com.nuvio.tv.domain.model.AppTheme
-import com.nuvio.tv.domain.model.BlackBackground
 import com.nuvio.tv.domain.model.CustomThemeColors
-import com.nuvio.tv.domain.model.ThemeChoice
 import com.nuvio.tv.launcher.SettingsCategoryLaunch
 import com.nuvio.tv.mobile.rememberIsMobileView
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.ui.components.NuvioRowCard
 import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.theme.NuvioTheme
-import com.nuvio.tv.ui.theme.SkinPreview
 import com.nuvio.tv.ui.theme.ThemeColors
 import com.nuvio.tv.ui.theme.accentBrush
 
@@ -88,10 +79,7 @@ fun ThemeSettingsContent(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val upright = rememberIsMobileView()
-    var showMyThemes by remember { mutableStateOf(false) }
     var showBlackDialog by remember { mutableStateOf(false) }
-    var showCustomThemeDialog by remember(uiState.customThemeGradientEnabled) { mutableStateOf(false) }
-    var restoreCustomThemeFocus by remember { mutableStateOf(false) }
     // The piece whose page was opened: focus goes back to its tile, not to the themes.
     var returnPiece by rememberSaveable { mutableStateOf<String?>(null) }
     var leaving by remember { mutableStateOf(false) } // Not kept, so it is false again on the way back
@@ -107,34 +95,7 @@ fun ThemeSettingsContent(
         open(asked)
     }
 
-    val firstColorFocusRequester = remember { FocusRequester() }
-    val customThemeFocusRequester = remember { FocusRequester() }
-    LaunchedEffect(showCustomThemeDialog, uiState.availableThemes) {
-        if (AppTheme.CUSTOM !in uiState.availableThemes) {
-            val wasEditing = showCustomThemeDialog
-            showCustomThemeDialog = false
-            restoreCustomThemeFocus = false
-            if (wasEditing) firstColorFocusRequester.requestFocusAfterFrames()
-        } else if (!showCustomThemeDialog && restoreCustomThemeFocus) {
-            restoreCustomThemeFocus = false
-            customThemeFocusRequester.requestFocusAfterFrames()
-        }
-    }
-
     val scroll = rememberScrollState()
-    val skinRow = rememberLazyListState()
-    val colorRow = rememberLazyListState()
-    // The themes in use as the page opens: scrolled to, and the theme's picture is where focus lands.
-    var initialSkin by remember { mutableStateOf<String?>(null) }
-    val skins: List<ThemeChoice> = AppSkin.entries + uiState.myThemes
-    val peek = with(LocalDensity.current) { NuvioTheme.spacing.xxl.roundToPx() } // Clear of the row's faded edge
-    LaunchedEffect(uiState.themesLoaded) {
-        if (!uiState.themesLoaded || initialSkin != null) return@LaunchedEffect
-        initialSkin = uiState.launcherSkin.key
-        colorRow.scrollToItem(uiState.availableThemes.indexOf(uiState.selectedTheme).coerceAtLeast(0), -peek)
-        skinRow.scrollToItem(skins.indexOfFirst { it.key == initialSkin }.coerceAtLeast(0), -peek)
-        initialFocusRequester?.requestFocusAfterFrames()
-    }
 
     Box(modifier = Modifier.fillMaxSize()) {
         Column(
@@ -143,73 +104,47 @@ fun ThemeSettingsContent(
         ) {
             SettingsDetailHeader(title = stringResource(R.string.appearance_title), subtitle = stringResource(R.string.appearance_subtitle))
 
+            if (rememberIsPhoneDevice()) SettingsGroupCard(modifier = Modifier.fillMaxWidth()) { SameAsTvRow(uiState, viewModel::onEvent) }
+
             SettingsGroupCard(modifier = Modifier.fillMaxWidth()) {
-                ChoiceRow(skinRow, Modifier.settingsSearchTarget(stringResource(R.string.appearance_launcher_theme), enabled = true), firstOf(skins.size)) { first ->
-                    itemsIndexed(skins, key = { _, skin -> skin.key }) { i, skin ->
-                        ThemePicture(
-                            skin = skin,
-                            phone = upright,
-                            isSelected = skin.key == uiState.launcherSkin.key,
-                            onClick = { viewModel.onEvent(ThemeSettingsEvent.SelectLauncherSkin(skin)) },
-                            modifier = Modifier
-                                .then(if (i == 0) Modifier.focusRequester(first) else Modifier)
-                                .then(if (returnPiece == null && skin.key == initialSkin && initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier)
-                        )
-                    }
-                }
-                SettingsSectionLabel(stringResource(R.string.appearance_color_theme))
-                ChoiceRow(colorRow, Modifier.settingsSearchTarget(stringResource(R.string.appearance_color_theme), enabled = true), firstColorFocusRequester) { first ->
-                    itemsIndexed(items = uiState.availableThemes, key = { _, theme -> theme.name }) { i, theme ->
-                        ThemeSwatchChip(
-                            theme = theme,
-                            customColors = uiState.customThemeColors,
-                            isSelected = theme == uiState.selectedTheme,
-                            onClick = {
-                                if (theme == AppTheme.CUSTOM) {
-                                    restoreCustomThemeFocus = true
-                                    showCustomThemeDialog = true
-                                } else {
-                                    viewModel.onEvent(ThemeSettingsEvent.SelectTheme(theme))
-                                }
-                            },
-                            modifier = Modifier
-                                .then(if (i == 0) Modifier.focusRequester(first) else Modifier)
-                                .then(if (theme == AppTheme.CUSTOM) Modifier.focusRequester(customThemeFocusRequester) else Modifier)
-                        )
-                    }
-                }
-                SettingsActionRow(
-                    title = stringResource(R.string.my_themes_add),
-                    subtitle = null,
-                    value = uiState.myThemes.size.takeIf { it > 0 }?.toString(),
-                    onClick = { showMyThemes = true }
+                ThemeChoices(
+                    state = uiState,
+                    look = uiState.look,
+                    phone = upright,
+                    onEvent = viewModel::onEvent,
+                    inUse = initialFocusRequester.takeIf { returnPiece == null },
+                    onShown = { initialFocusRequester?.requestFocusAfterFrames() }
                 )
+                AddThemeRow(uiState.myThemes.size)
             }
 
-            val blackTitle = stringResource(R.string.look_black_background)
-            LookTile(
-                title = blackTitle,
-                value = stringResource(uiState.blackBackground.label),
-                onClick = { showBlackDialog = true },
-                modifier = Modifier.fillMaxWidth().settingsSearchTarget(blackTitle, enabled = true)
-            )
+            val summaries = lookSummaries(uiState)
+            val pieceTile: @Composable (LookPiece, Modifier) -> Unit = { piece, room ->
+                LookTile(
+                    title = stringResource(piece.title),
+                    value = summaries(piece),
+                    onClick = { open(piece) },
+                    modifier = room
+                        .then(if (returnPiece == piece.name && initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier)
+                        .onFocusChanged { if (it.isFocused && !leaving && returnPiece == piece.name) returnPiece = null }
+                )
+            }
+            val blackTile: @Composable (Modifier) -> Unit = {
+                val blackTitle = stringResource(R.string.look_black_background)
+                LookTile(blackTitle, stringResource(uiState.blackBackground.label), { showBlackDialog = true }, it.settingsSearchTarget(blackTitle, enabled = true))
+            }
+            if (rememberIsPhoneDevice()) blackTile(Modifier.fillMaxWidth())
+            else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
+                pieceTile(LookPiece.PHONE, Modifier.weight(1f))
+                blackTile(Modifier.weight(1f))
+            }
 
             SettingsSectionLabel(stringResource(R.string.look_fine_tune))
             val lines = LookPiece.shown(upright, essentialMode).chunked(if (upright) 2 else 3)
-            val summaries = lookSummaries(uiState)
             val built = rememberPartsBuilt(first = 1, total = lines.size, whole = remember { scroll.value > 0 || returnPiece != null })
             lines.take(built).forEach { line ->
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
-                    line.forEach { piece ->
-                        LookTile(
-                            title = stringResource(piece.title),
-                            value = summaries(piece),
-                            onClick = { open(piece) },
-                            modifier = Modifier.weight(1f)
-                                .then(if (returnPiece == piece.name && initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier)
-                                .onFocusChanged { if (it.isFocused && !leaving && returnPiece == piece.name) returnPiece = null }
-                        )
-                    }
+                    line.forEach { pieceTile(it, Modifier.weight(1f)) }
                     repeat((if (upright) 2 else 3) - line.size) { Spacer(Modifier.weight(1f)) }
                 }
             }
@@ -225,68 +160,7 @@ fun ThemeSettingsContent(
         SettingsVerticalScrollIndicators(state = scroll)
     }
 
-    if (showCustomThemeDialog && AppTheme.CUSTOM in uiState.availableThemes) {
-        CustomThemeDialog(
-            initialColors = uiState.customThemeColors,
-            allowGradient = uiState.customThemeGradientEnabled,
-            onSave = { colors ->
-                viewModel.onEvent(ThemeSettingsEvent.SaveCustomTheme(colors))
-                showCustomThemeDialog = false
-            },
-            onDismiss = { showCustomThemeDialog = false }
-        )
-    }
-    if (showMyThemes) MyThemesDialog(onDismiss = { showMyThemes = false })
-    if (showBlackDialog) SettingsSingleChoiceDialog(
-        title = stringResource(R.string.look_black_background),
-        options = BlackBackground.entries.map { SettingsPickerOption(it, stringResource(it.label), it.about?.let { about -> stringResource(about) }) },
-        selectedValue = uiState.blackBackground,
-        onOptionSelected = {
-            viewModel.onEvent(ThemeSettingsEvent.SelectBlackBackground(it))
-            showBlackDialog = false
-        },
-        onDismiss = { showBlackDialog = false }
-    )
-}
-
-@Composable
-private fun firstOf(count: Int): FocusRequester = remember(count) { FocusRequester() }
-
-/** Choices side by side, with arrows where there are more. */
-@Composable
-private fun ChoiceRow(state: LazyListState, modifier: Modifier, first: FocusRequester, content: androidx.compose.foundation.lazy.LazyListScope.(FocusRequester) -> Unit) {
-    Box(modifier = Modifier.fillMaxWidth()) {
-        LazyRow(
-            state = state,
-            modifier = modifier.fillMaxWidth().settingsOptionRow(first).settingsRowArrowRoom(state),
-            contentPadding = PaddingValues(top = NuvioTheme.spacing.sm, end = NuvioTheme.spacing.sm, bottom = NuvioTheme.spacing.sm),
-            horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
-        ) { content(first) }
-        SettingsHorizontalScrollIndicators(state = state)
-    }
-}
-
-private val BlackBackground.label: Int
-    get() = when (this) {
-        BlackBackground.OFF -> R.string.mui7_off
-        BlackBackground.PAGES -> R.string.iptv_side_menu_pages
-        BlackBackground.EVERYTHING -> R.string.muisearch_everything
-    }
-
-private val BlackBackground.about: Int?
-    get() = when (this) {
-        BlackBackground.OFF -> null
-        BlackBackground.PAGES -> R.string.appearance_amoled_mode_subtitle
-        BlackBackground.EVERYTHING -> R.string.appearance_amoled_surfaces_mode_subtitle
-    }
-
-/** A theme to pick: a small Home in it, its name and a tick on the one in use. */
-@Composable
-private fun ThemePicture(skin: ThemeChoice, phone: Boolean, isSelected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val name = skin.shownName()
-    PictureChoice(name, isSelected, onClick, modifier, Modifier.width(if (phone) 112.dp else 168.dp)) {
-        SkinPreview(skin) { ThemeHome(name, Modifier.fillMaxWidth(), HomeLook(phone = phone)) }
-    }
+    if (showBlackDialog) BlackBackgroundDialog(uiState.blackBackground, { viewModel.onEvent(ThemeSettingsEvent.SelectBlackBackground(it)) }) { showBlackDialog = false }
 }
 
 /** A choice shown as a [picture], with its name under it and a tick on the one in use. */
@@ -338,7 +212,7 @@ private fun LookTile(title: String, value: String, onClick: () -> Unit, modifier
 }
 
 @Composable
-private fun ThemeSwatchChip(
+internal fun ThemeSwatchChip(
     theme: AppTheme,
     customColors: CustomThemeColors,
     isSelected: Boolean,

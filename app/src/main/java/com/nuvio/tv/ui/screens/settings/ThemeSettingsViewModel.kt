@@ -29,6 +29,14 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+/** A theme with its accent color and black background. */
+data class LookChoice(
+    val skin: ThemeChoice = AppSkin.CLASSIC,
+    val accent: AppTheme = AppTheme.WHITE,
+    val customColors: CustomThemeColors = CustomThemeColors.solid(CustomThemeColors.Default.second),
+    val black: BlackBackground = BlackBackground.OFF
+)
+
 data class ThemeSettingsUiState(
     val launcherSkin: ThemeChoice = AppSkin.CLASSIC,
     val settingsSkin: ThemeChoice = AppSkin.CLASSIC,
@@ -44,17 +52,25 @@ data class ThemeSettingsUiState(
     val availableFonts: List<AppFont> = AppFont.entries.toList(),
     val blackBackground: BlackBackground = BlackBackground.OFF,
     val settingsUiStyle: SettingsUiStyle = SettingsUiStyle.CLASSIC,
-    val availableSettingsUiStyles: List<SettingsUiStyle> = SettingsUiStyle.entries.toList()
-)
+    val availableSettingsUiStyles: List<SettingsUiStyle> = SettingsUiStyle.entries.toList(),
+    /** Phones and tablets have the TV's look. */
+    val phoneSameAsTv: Boolean = true,
+    val phoneLook: LookChoice = LookChoice()
+) {
+    /** The look of this device. */
+    val look: LookChoice get() = LookChoice(launcherSkin, selectedTheme, customThemeColors, blackBackground)
+}
 
+/** forPhone: for the look phones and tablets have of their own, rather than this device's. */
 sealed class ThemeSettingsEvent {
-    data class SelectLauncherSkin(val skin: ThemeChoice) : ThemeSettingsEvent()
+    data class SelectLauncherSkin(val skin: ThemeChoice, val forPhone: Boolean = false) : ThemeSettingsEvent()
+    data class SetPhoneSameAsTv(val same: Boolean) : ThemeSettingsEvent()
     /** Null: the launcher's. */
     data class SelectSettingsSkin(val skin: ThemeChoice?) : ThemeSettingsEvent()
-    data class SelectTheme(val theme: AppTheme) : ThemeSettingsEvent()
-    data class SaveCustomTheme(val colors: CustomThemeColors) : ThemeSettingsEvent()
+    data class SelectTheme(val theme: AppTheme, val forPhone: Boolean = false) : ThemeSettingsEvent()
+    data class SaveCustomTheme(val colors: CustomThemeColors, val forPhone: Boolean = false) : ThemeSettingsEvent()
     data class SelectFont(val font: AppFont) : ThemeSettingsEvent()
-    data class SelectBlackBackground(val black: BlackBackground) : ThemeSettingsEvent()
+    data class SelectBlackBackground(val black: BlackBackground, val forPhone: Boolean = false) : ThemeSettingsEvent()
     data class SelectSettingsUiStyle(val style: SettingsUiStyle) : ThemeSettingsEvent()
     data object DismissAppIconFailure : ThemeSettingsEvent()
 }
@@ -122,6 +138,16 @@ class ThemeSettingsViewModel @Inject constructor(
                     }
                 }
         }
+        viewModelScope.launch {
+            combine(themeDataStore.phoneLook, memberAccessRepository.access) { phone, access ->
+                phone.sameAsTv to LookChoice(
+                    phone.skin,
+                    resolveAppTheme(phone.selection.theme, access.entitlements) ?: AppTheme.WHITE,
+                    resolveCustomThemeColors(phone.selection.customColors, access.tier),
+                    phone.black
+                )
+            }.collectLatest { (same, look) -> _uiState.update { it.copy(phoneSameAsTv = same, phoneLook = look) } }
+        }
         viewModelScope.launch { themeDataStore.blackBackground.collectLatest { black -> _uiState.update { it.copy(blackBackground = black) } } }
         viewModelScope.launch { themeDataStore.settingsFollows.collectLatest { follows -> _uiState.update { it.copy(settingsFollows = follows) } } }
         viewModelScope.launch {
@@ -135,21 +161,19 @@ class ThemeSettingsViewModel @Inject constructor(
         }
     }
 
-    private fun currentTheme(): AppTheme {
-        return _uiState.value.selectedTheme
-    }
-
     fun onEvent(event: ThemeSettingsEvent) {
         when (event) {
             is ThemeSettingsEvent.SelectLauncherSkin ->
-                viewModelScope.launch { themeDataStore.setLauncherSkin(event.skin) }
+                viewModelScope.launch { themeDataStore.setLauncherSkin(event.skin, event.forPhone) }
+            is ThemeSettingsEvent.SetPhoneSameAsTv ->
+                viewModelScope.launch { themeDataStore.setPhoneSameAsTv(event.same) }
             is ThemeSettingsEvent.SelectSettingsSkin ->
                 viewModelScope.launch { themeDataStore.setSettingsSkin(event.skin) }
-            is ThemeSettingsEvent.SelectTheme -> selectTheme(event.theme)
-            is ThemeSettingsEvent.SaveCustomTheme -> saveCustomTheme(event.colors)
+            is ThemeSettingsEvent.SelectTheme -> selectTheme(event.theme, event.forPhone)
+            is ThemeSettingsEvent.SaveCustomTheme -> saveCustomTheme(event.colors, event.forPhone)
             is ThemeSettingsEvent.SelectFont -> selectFont(event.font)
             is ThemeSettingsEvent.SelectBlackBackground ->
-                viewModelScope.launch { themeDataStore.setBlackBackground(event.black) }
+                viewModelScope.launch { themeDataStore.setBlackBackground(event.black, event.forPhone) }
             is ThemeSettingsEvent.SelectSettingsUiStyle -> selectSettingsUiStyle(event.style)
             ThemeSettingsEvent.DismissAppIconFailure -> appIconManager.clearFailure()
         }
@@ -160,19 +184,19 @@ class ThemeSettingsViewModel @Inject constructor(
     /** The word LAUNCHER in the start-up animation takes the icon's colours. */
     fun setLauncherFollowsColour(enabled: Boolean) = appIconManager.setLauncherFollowsColour(enabled)
 
-    private fun selectTheme(theme: AppTheme) {
-        if (currentTheme() == theme) return
+    private fun selectTheme(theme: AppTheme, forPhone: Boolean) {
+        if (_uiState.value.run { if (forPhone) phoneLook else look }.accent == theme) return
         viewModelScope.launch {
             val access = memberAccessRepository.access.value
             if (theme !in availableAppThemes(access.entitlements)) return@launch
-            themeDataStore.setTheme(theme)
+            themeDataStore.setTheme(theme, forPhone)
         }
     }
 
-    private fun saveCustomTheme(colors: CustomThemeColors) {
+    private fun saveCustomTheme(colors: CustomThemeColors, forPhone: Boolean) {
         viewModelScope.launch {
             val access = memberAccessRepository.access.value
-            themeDataStore.setCustomTheme(resolveCustomThemeColors(colors, access.tier))
+            themeDataStore.setCustomTheme(resolveCustomThemeColors(colors, access.tier), forPhone)
         }
     }
 

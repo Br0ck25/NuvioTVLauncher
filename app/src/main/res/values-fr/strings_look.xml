@@ -17,4 +17,7 @@
     <string name="look_reset">Réinitialiser %1$s</string>
     <string name="look_reset_sub">Remet ces réglages comme au départ</string>
     <string name="look_darkness_sub">L’assombrissement du guide et de la barre de lecture</string>
+    <string name="look_phone_tablet">Téléphone et tablette</string>
+    <string name="look_same_as_tv">Identique à la TV</string>
+    <string name="look_same_as_tv_sub">Désactivez pour donner aux téléphones et tablettes leur propre thème</string>
 </resources>

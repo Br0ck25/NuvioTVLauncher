@@ -18,6 +18,8 @@ Everything since 1.3.0-beta.3.
 - nuTube and Music use SmartTube's newest engine (Dec 30): going back in a live video works on more of them, YouTube's answers are read faster, and a video no longer waits for its seek pictures before it starts.
 - Settings: Appearance is now Themes & Look. Themes are picked by a small picture of Home, with the accent color under them, and every setting for how the app looks is on this one page, a tile for each part of the app: Sidebar, Quick Settings, Home, Posters & Cards, Title Pages, Apps, Settings, Live TV & Sports, Player & Subtitles, Text & Size, App Icon and Screensaver. What you had chosen stays.
 - Themes & Look: each part opens a page with its choices and a picture beside them that changes as you choose, and a Reset that puts only that part back.
+- Phones and tablets can have a theme of their own, with its own accent color and Black Background: turn off Same as TV, on the phone or in the new Phone & Tablet tile on the TV. Both themes sync, so a new phone gets the phone's and a new TV the TV's.
+- Setup Sync: a device on an older version of the app no longer makes the others lose settings it doesn't know yet.
 - Themes & Look on phones: a Menu Bar tile has the Navigation Bar style and the Contextual Menu Bar.
 - Themes & Look: Settings can follow your theme (Same as Theme) or have one of its own, and Use One Theme Everywhere sets it back.
 - Settings: AMOLED Mode and Pure Black Surfaces are now one choice, Black Background: Off, Pages or Everything.

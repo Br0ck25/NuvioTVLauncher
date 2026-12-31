@@ -17,4 +17,7 @@
     <string name="look_reset">Rivendos: %1$s</string>
     <string name="look_reset_sub">I kthen këto cilësime siç ishin në fillim</string>
     <string name="look_darkness_sub">Sa të errët janë udhërrëfyesi dhe shiriti i luajtjes</string>
+    <string name="look_phone_tablet">Telefoni dhe tableti</string>
+    <string name="look_same_as_tv">Njësoj si në TV</string>
+    <string name="look_same_as_tv_sub">Çaktivizojeni që telefonat dhe tabletët të kenë temën e tyre</string>
 </resources>

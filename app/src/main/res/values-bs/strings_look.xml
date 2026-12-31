@@ -17,4 +17,7 @@
     <string name="look_reset">Resetuj: %1$s</string>
     <string name="look_reset_sub">Vraća ove postavke na početne</string>
     <string name="look_darkness_sub">Koliko su tamni vodič i traka za reprodukciju</string>
+    <string name="look_phone_tablet">Telefon i tablet</string>
+    <string name="look_same_as_tv">Isto kao na TV-u</string>
+    <string name="look_same_as_tv_sub">Isključite da telefoni i tableti imaju svoju temu</string>
 </resources>

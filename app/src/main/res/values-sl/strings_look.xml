@@ -17,4 +17,7 @@
     <string name="look_reset">Ponastavi: %1$s</string>
     <string name="look_reset_sub">Te nastavitve vrne na začetne</string>
     <string name="look_darkness_sub">Kako temna sta vodnik in vrstica za predvajanje</string>
+    <string name="look_phone_tablet">Telefon in tablica</string>
+    <string name="look_same_as_tv">Enako kot na TV</string>
+    <string name="look_same_as_tv_sub">Izklopite, da imajo telefoni in tablice svojo temo</string>
 </resources>

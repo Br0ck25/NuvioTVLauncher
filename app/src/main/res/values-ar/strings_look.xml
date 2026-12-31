@@ -17,4 +17,7 @@
     <string name="look_reset">إعادة ضبط %1$s</string>
     <string name="look_reset_sub">يعيد هذه الإعدادات إلى حالتها الأصلية</string>
     <string name="look_darkness_sub">مدى قتامة الدليل وشريط التشغيل</string>
+    <string name="look_phone_tablet">الهاتف والجهاز اللوحي</string>
+    <string name="look_same_as_tv">مثل التلفاز</string>
+    <string name="look_same_as_tv_sub">أوقفه لمنح الهواتف والأجهزة اللوحية سمة خاصة بها</string>
 </resources>

@@ -104,6 +104,7 @@ private fun LookPieceContent(piece: LookPiece) {
 
     val rows: @Composable () -> Unit = {
         when (piece) {
+            LookPiece.PHONE -> PhoneLookRows(theme, themeModel::onEvent)
             LookPiece.SIDEBAR -> SidebarRows(layout, theme.launcherSkin, layoutModel::onEvent, live, lookModel::updateLive)
             LookPiece.MENU_BAR -> {
                 BarStyleRow()

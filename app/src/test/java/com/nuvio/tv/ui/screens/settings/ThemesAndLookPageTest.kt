@@ -8,6 +8,13 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.test.assertContentDescriptionContains
+import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.isFocused
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.ui.components.picture
 import com.nuvio.tv.ui.testing.EveryScreen
@@ -41,7 +48,7 @@ class ThemesAndLookPageTest : EveryScreen("themes and look") {
 /** One piece of Themes & Look on every screen, and all of them on a TV and a phone. */
 @Config(application = SettingsTestApp::class)
 class LookPiecePageTest : EveryScreen("look piece home") {
-    private val harness = SettingsScreenHarness()
+    private val harness = SettingsScreenHarness(phoneSameAsTv = false)
     private var piece by mutableStateOf(LookPiece.HOME)
 
     @Composable override fun Page() = harness.Provide { key(piece) { LookPieceScreen(piece.name, "") {} } }
@@ -51,7 +58,7 @@ class LookPiecePageTest : EveryScreen("look piece home") {
     /** Each piece, seen as it opens and at its end. */
     private fun each(screen: String, upright: Boolean, check: () -> Unit) {
         compose.setContent { NuvioTheme { Page() } }
-        val wrong = LookPiece.shown(upright, essential = false).mapNotNull {
+        val wrong = (LookPiece.shown(upright, essential = false) + listOfNotNull(LookPiece.PHONE.takeIf { !upright })).mapNotNull {
             runCatching {
                 piece = it
                 settle()
@@ -75,5 +82,21 @@ class LookPiecePageTest : EveryScreen("look piece home") {
     @Test @Config(qualifiers = Screens.PHONE) fun `every piece can be tapped on a phone`() {
         MobileMode.touchscreen = true
         each("phone", upright = true) { compose.assertTapsFit() }
+    }
+
+    @Test @Config(qualifiers = Screens.TV) fun `the remote goes through the phones' theme`() {
+        asTelevision()
+        piece = LookPiece.PHONE
+        compose.setContent { NuvioTheme { Page() } }
+        settle()
+        fun press(key: Key) { compose.onRoot().performKeyInput { pressKey(key) }; settle() }
+        press(Key.DirectionDown); press(Key.DirectionRight)
+        compose.picture("phone theme lit")
+        compose.onNode(isFocused()).assertContentDescriptionContains("Glass")
+        press(Key.DirectionDown)
+        compose.picture("phone color lit")
+        press(Key.DirectionDown)
+        compose.picture("phone black lit")
+        compose.onNode(isFocused()).assertTextContains("Black Background")
     }
 }

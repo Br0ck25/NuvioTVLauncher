@@ -1362,6 +1362,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvSettingsSync.kt`: LoadingLine(), DriveSignInDialog(), BackupPhoneDialog(), BackupsOnTvDialog(), AddFromAddonDialog(), AddFromPhoneDialog()
 - `LookApps.kt`: LookApps(), label()
 - `LookLiveTv.kt`: nextGuideDarkness(), guideDarknessLabel(), LookLiveTv(), withStockLook()
+- `LookPhone.kt`: PhoneLookRows(), SameAsTvRow(), PhonePreview()
 - `LookPiece.kt`: LookPiece
 - `LookPieceScreen.kt`: LookPieceScreen()
 - `LookPreview.kt`: LookPreview()
@@ -1388,6 +1389,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SettingsScrollPastFocus.kt`: scrollPastLastFocus()
 - `SettingsSearchField.kt`: SettingsSearchTabWidth, SettingsSearchField()
 - `SidebarGlassRow.kt`: SidebarGlassRow()
+- `ThemeChoices.kt`: ThemeChoices(), AddThemeRow(), BlackBackgroundDialog(), label
 - `ThemeHome.kt`: HomeLook, MiniScreen(), marked(), ThemeHome(), Hero(), Scenery(), fadeIntoPage(), fadeDown(), SHOWS
 - `ThemePickerSettings.kt`: shownName(), SettingsOptionCard()
 - `ThemeSamplePage.kt`: ThemeSamplePage()
@@ -3407,7 +3409,7 @@ shared helpers: `docs/HELPERS.md`.
 - `StartupSyncPreferences.kt`: StartupSyncState, StartupSyncPreferences
 - `StreamBadgeSettingsDataStore.kt`: StreamBadgeSettingsDataStore
 - `StreamLinkCacheDataStore.kt`: CachedStreamLink, StreamLinkCacheDataStore
-- `ThemeDataStore.kt`: ThemeDataStore
+- `ThemeDataStore.kt`: PhoneLook, ThemeDataStore
 - `TmdbSettingsDataStore.kt`: TmdbSettingsDataStore
 - `TrackPreferenceDataStore.kt`: TrackPreferenceDataStore, PersistedTrackPreference, toTrackPreference()
 - `TrailerSettingsDataStore.kt`: TrailerSettingsDataStore, TrailerSettings
@@ -4917,8 +4919,8 @@ shared helpers: `docs/HELPERS.md`.
 - `SupportersContributorsScreen.kt`: SupportersContributorsScreen()
 - `SupportersContributorsViewModel.kt`: SupportersContributorsTab, SupportersContributorsUiState, SupportersContributorsViewModel
 - `ThemeColorPicker.kt`: ThemeColorPicker()
-- `ThemeSettingsScreen.kt`: ThemeSettingsScreen(), ThemeSettingsContent(), PictureChoice()
-- `ThemeSettingsViewModel.kt`: ThemeSettingsUiState, ThemeSettingsEvent, ThemeSettingsViewModel
+- `ThemeSettingsScreen.kt`: ThemeSettingsScreen(), ThemeSettingsContent(), PictureChoice(), ThemeSwatchChip()
+- `ThemeSettingsViewModel.kt`: LookChoice, ThemeSettingsUiState, ThemeSettingsEvent, ThemeSettingsViewModel
 - `TmdbSettingsScreen.kt`: TmdbSettingsScreen(), TmdbSettingsContent()
 - `TmdbSettingsViewModel.kt`: TmdbSettingsViewModel, TmdbSettingsUiState, TmdbSettingsEvent
 - `TrackingProviderDialogs.kt`: TraktAccountDialog(), SimklAccountDialog(), TrackingDeviceAuthContent(), ConnectedTrackingAccountDialog(), ConnectedTrackingAccountContent(), TrackingDialogBrand, formatTrackingDuration(), SimklRewatchUpgradeDialog()

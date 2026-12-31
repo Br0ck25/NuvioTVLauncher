@@ -61,6 +61,7 @@ import com.nuvio.tv.ui.theme.ThemeColors
 /** The [piece] as its settings make it, in the theme it wears. */
 @Composable
 internal fun LookPreview(piece: LookPiece, layout: LayoutSettingsUiState, theme: ThemeSettingsUiState, live: LiveTvSettings, modifier: Modifier = Modifier) {
+    if (piece == LookPiece.PHONE) return PhonePreview(theme, modifier)
     val phone = rememberIsMobileView()
     val name = theme.launcherSkin.shownName()
     SkinPreview(if (piece == LookPiece.SETTINGS) theme.settingsSkin else theme.launcherSkin) {

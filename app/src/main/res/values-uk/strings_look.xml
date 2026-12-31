@@ -17,4 +17,7 @@
     <string name="look_reset">Скинути: %1$s</string>
     <string name="look_reset_sub">Повертає ці налаштування до початкових</string>
     <string name="look_darkness_sub">Наскільки темні програма передач і панель відтворення</string>
+    <string name="look_phone_tablet">Телефон і планшет</string>
+    <string name="look_same_as_tv">Як на ТБ</string>
+    <string name="look_same_as_tv_sub">Вимкніть, щоб телефони й планшети мали власну тему</string>
 </resources>

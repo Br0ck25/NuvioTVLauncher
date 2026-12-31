@@ -99,7 +99,7 @@ internal class LookViewModel @Inject constructor(
                     HomeSize.set(context, HomeSize())
                 }
                 LookPiece.POSTERS -> YouTubeSettings.setCardSizeDp(context, 0)
-                LookPiece.HOME, LookPiece.TITLE_PAGES, LookPiece.PLAYER, LookPiece.APP_ICON, LookPiece.SCREENSAVER -> Unit
+                LookPiece.PHONE, LookPiece.HOME, LookPiece.TITLE_PAGES, LookPiece.PLAYER, LookPiece.APP_ICON, LookPiece.SCREENSAVER -> Unit
             }
         }
     }

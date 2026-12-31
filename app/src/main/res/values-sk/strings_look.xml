@@ -17,4 +17,7 @@
     <string name="look_reset">Obnoviť: %1$s</string>
     <string name="look_reset_sub">Vráti tieto nastavenia do pôvodného stavu</string>
     <string name="look_darkness_sub">Aký tmavý je programový sprievodca a lišta prehrávania</string>
+    <string name="look_phone_tablet">Telefón a tablet</string>
+    <string name="look_same_as_tv">Rovnaké ako na TV</string>
+    <string name="look_same_as_tv_sub">Vypnite, aby telefóny a tablety mali vlastný motív</string>
 </resources>

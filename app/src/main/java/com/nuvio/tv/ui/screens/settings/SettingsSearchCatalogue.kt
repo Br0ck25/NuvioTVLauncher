@@ -43,7 +43,7 @@ internal fun settingsSearchCatalogue(
 
     /** A piece of Themes & Look, whose page a result opens. */
     fun look(piece: LookPiece, items: SettingsSearchGroup.() -> Unit) {
-        if (piece in pieces) group(SettingsCategory.APPEARANCE, piece.name, string(piece.title), items = items)
+        if (piece in pieces || piece == LookPiece.PHONE) group(SettingsCategory.APPEARANCE, piece.name, string(piece.title), items = items)
     }
 
     fun layout(section: LayoutSection, items: SettingsSearchGroup.() -> Unit) =
@@ -197,7 +197,9 @@ internal fun settingsSearchCatalogue(
         row(R.string.my_themes_add, R.string.my_themes_about)
         // A result shows its breadcrumb: the words after a row's own are what it was called before.
         row(string(R.string.look_black_background), string(R.string.appearance_amoled_mode_subtitle) + " AMOLED Mode, Pure Black Surfaces")
+        if (com.nuvio.tv.mobile.MobileMode.phoneDevice) row(R.string.look_same_as_tv, R.string.look_same_as_tv_sub)
     }
+    if (!com.nuvio.tv.mobile.MobileMode.phoneDevice) look(LookPiece.PHONE) { row(R.string.look_same_as_tv, R.string.look_same_as_tv_sub) }
     look(LookPiece.SIDEBAR) {
         if (!phone) row(string(R.string.layout_modern_sidebar), string(R.string.look_modern) + " " + string(R.string.theme_classic))
         if (menuBlurs) row(R.string.layout_modern_sidebar_blur, R.string.layout_modern_sidebar_glass_sub)

@@ -17,4 +17,7 @@
     <string name="look_reset">Återställ %1$s</string>
     <string name="look_reset_sub">Ställer tillbaka de här inställningarna som de var från början</string>
     <string name="look_darkness_sub">Hur mörka guiden och uppspelningsfältet är</string>
+    <string name="look_phone_tablet">Mobil och surfplatta</string>
+    <string name="look_same_as_tv">Samma som tv:n</string>
+    <string name="look_same_as_tv_sub">Stäng av för att ge mobiler och surfplattor ett eget tema</string>
 </resources>

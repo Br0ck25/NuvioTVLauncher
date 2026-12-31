@@ -15,6 +15,10 @@ drawn in `LookPreview.kt` and `ThemeHome.kt`). A new setting about looks goes on
 feature; what a page holds and in what order stays on the feature's page. Add its stored name to `FORGOTTEN` in
 `LookViewModel.kt`, so Reset covers it, and its line to `SettingsSearchCatalogue.kt` (`look(...)`).
 
+Phones and tablets wear the TV's theme, accent colour and Black Background until "Same as TV" is off; then they have their own,
+saved beside the TV's under `phone_…` names (`LookKeys` in `ThemeDataStore`), so both sync and either can be changed from the
+couch (`LookPhone.kt`). Code that reads the theme needs to know nothing of this: `ThemeDataStore` answers for the device it runs on.
+
 ## Where things are
 
 | Piece | File |

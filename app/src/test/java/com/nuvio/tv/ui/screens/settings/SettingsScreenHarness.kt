@@ -70,6 +70,7 @@ internal class SettingsScreenHarness(
     private val skin: AppSkin = AppSkin.CLASSIC,
     mode: ExperienceMode = ExperienceMode.ADVANCED,
     ambient: AmbientModeSettingsUiState = AmbientModeSettingsUiState(),
+    phoneSameAsTv: Boolean = true,
 ) {
     private val store = ViewModelStore()
     private val owner = object : ViewModelStoreOwner {
@@ -88,7 +89,8 @@ internal class SettingsScreenHarness(
         put(mockk<PartyViewModel>(relaxed = true) { every { party.available } returns MutableStateFlow(false) })
         put(mockk<ThemeSettingsViewModel>(relaxed = true) {
             every { uiState } returns MutableStateFlow(
-                ThemeSettingsUiState(themesLoaded = true, selectedTheme = AppTheme.OCEAN, settingsUiStyle = style, settingsSkin = skin, launcherSkin = skin)
+                ThemeSettingsUiState(themesLoaded = true, selectedTheme = AppTheme.OCEAN, settingsUiStyle = style, settingsSkin = skin, launcherSkin = skin,
+                    phoneSameAsTv = phoneSameAsTv, phoneLook = LookChoice(AppSkin.MATERIAL, AppTheme.EMERALD))
             )
             every { appIconState } returns MutableStateFlow(AppIconSettingsState())
             every { consumeStyleFocusRestore() } returns false

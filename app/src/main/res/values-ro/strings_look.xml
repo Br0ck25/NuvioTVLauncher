@@ -17,4 +17,7 @@
     <string name="look_reset">Resetează: %1$s</string>
     <string name="look_reset_sub">Readuce aceste setări la starea inițială</string>
     <string name="look_darkness_sub">Cât de întunecate sunt ghidul și bara de redare</string>
+    <string name="look_phone_tablet">Telefon și tabletă</string>
+    <string name="look_same_as_tv">La fel ca pe TV</string>
+    <string name="look_same_as_tv_sub">Dezactivează pentru ca telefoanele și tabletele să aibă tema lor</string>
 </resources>

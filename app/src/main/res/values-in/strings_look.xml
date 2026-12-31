@@ -17,4 +17,7 @@
     <string name="look_reset">Atur Ulang %1$s</string>
     <string name="look_reset_sub">Mengembalikan setelan ini seperti semula</string>
     <string name="look_darkness_sub">Seberapa gelap panduan dan bilah putar</string>
+    <string name="look_phone_tablet">Ponsel &amp; Tablet</string>
+    <string name="look_same_as_tv">Sama dengan TV</string>
+    <string name="look_same_as_tv_sub">Matikan agar ponsel dan tablet punya tema sendiri</string>
 </resources>

@@ -17,4 +17,7 @@
     <string name="look_reset">%1$s மீட்டமை</string>
     <string name="look_reset_sub">இந்த அமைப்புகளைத் தொடக்க நிலைக்குத் திருப்பும்</string>
     <string name="look_darkness_sub">கையேடும் இயக்கப் பட்டையும் எவ்வளவு இருண்டவை</string>
+    <string name="look_phone_tablet">மொபைல் &amp; டேப்லெட்</string>
+    <string name="look_same_as_tv">டிவி போலவே</string>
+    <string name="look_same_as_tv_sub">மொபைல்களுக்கும் டேப்லெட்டுகளுக்கும் தனி தீம் தர இதை அணைக்கவும்</string>
 </resources>

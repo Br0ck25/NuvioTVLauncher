@@ -17,4 +17,7 @@
     <string name="look_reset">%1$s zurücksetzen</string>
     <string name="look_reset_sub">Setzt diese Einstellungen auf den Ausgangszustand zurück</string>
     <string name="look_darkness_sub">Wie dunkel die Programmübersicht und die Wiedergabeleiste sind</string>
+    <string name="look_phone_tablet">Handy &amp; Tablet</string>
+    <string name="look_same_as_tv">Wie auf dem TV</string>
+    <string name="look_same_as_tv_sub">Ausschalten, damit Handys und Tablets ein eigenes Design haben</string>
 </resources>

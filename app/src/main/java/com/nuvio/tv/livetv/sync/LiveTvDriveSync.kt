@@ -368,6 +368,10 @@ class LiveTvDriveSync @Inject constructor(
                 if (!local.has(k)) return@forEach
                 if (!remote.has(k)) { out.put(k, local.get(k)); return@forEach }
             }
+            if (com.nuvio.tv.settings.sharing.SharingTransfer.droppedUnread(k, local, remote)) {
+                local.opt(k)?.let { out.put(k, it) }
+                return@forEach
+            }
             // On an upgrade both peers can have settings unknown to the common base. Prefer the
             // saved setting until this TV has observed it, just as it would on a new installation.
             if (TvSharedSettingsSync.isFamily(k) && !base.has(k) && remote.has(k)) return@forEach

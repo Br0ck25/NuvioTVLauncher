@@ -17,4 +17,7 @@
     <string name="look_reset">%1$s রিসেট করুন</string>
     <string name="look_reset_sub">এই সেটিংসগুলো শুরুর অবস্থায় ফিরিয়ে দেয়</string>
     <string name="look_darkness_sub">গাইড ও প্লে বার কতটা গাঢ়</string>
+    <string name="look_phone_tablet">ফোন ও ট্যাবলেট</string>
+    <string name="look_same_as_tv">টিভির মতোই</string>
+    <string name="look_same_as_tv_sub">ফোন ও ট্যাবলেটের নিজস্ব থিম দিতে এটি বন্ধ করুন</string>
 </resources>

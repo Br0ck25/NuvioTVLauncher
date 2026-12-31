@@ -17,4 +17,7 @@
     <string name="look_reset">איפוס: %1$s</string>
     <string name="look_reset_sub">מחזיר את ההגדרות האלה למצבן המקורי</string>
     <string name="look_darkness_sub">כמה כהים לוח השידורים וסרגל ההפעלה</string>
+    <string name="look_phone_tablet">טלפון וטאבלט</string>
+    <string name="look_same_as_tv">כמו בטלוויזיה</string>
+    <string name="look_same_as_tv_sub">כיבוי נותן לטלפונים ולטאבלטים ערכת נושא משלהם</string>
 </resources>

@@ -13,6 +13,16 @@ internal object SharingTransfer {
         val profile=if(isShared(key)) 1 else key.substringAfter(PREFIX+PLATFORM+"_p","").substringBefore('/').toIntOrNull() ?: return null
         return SharingCatalog.byId[key.substringAfter('/')]?.let {it to profile}
     }
+    /**
+     * Whether [key] is missing from [local] or [remote] only because that app is too old to know the setting: nobody removed it.
+     * A setting that now belongs to all profiles, or to one again, moved to its other name instead.
+     */
+    fun droppedUnread(key:String,local:org.json.JSONObject,remote:org.json.JSONObject):Boolean {
+        if(!key.startsWith(PREFIX)) return false
+        val known=bridge(key)
+        if(!local.has(key)) return known==null
+        return !remote.has(key) && known!=null && remote.keys().asSequence().none { it.startsWith(PREFIX) && it.substringAfter('/')==known.first.id }
+    }
     /** A group has one value; a detached main profile must not overwrite that value on sync. */
     fun wire(field:SharingField,profile:Int,scope:SharingScope=SharingPolicy.current.scope(field,profile)) =
         PREFIX+PLATFORM+(if(field.profiled && scope==SharingScope.ALL_PROFILES) "_shared/" else "_p$profile/")+field.id

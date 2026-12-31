@@ -17,4 +17,7 @@
     <string name="look_reset">%1$s herstellen</string>
     <string name="look_reset_sub">Zet deze instellingen terug zoals ze waren</string>
     <string name="look_darkness_sub">Hoe donker de gids en de afspeelbalk zijn</string>
+    <string name="look_phone_tablet">Telefoon en tablet</string>
+    <string name="look_same_as_tv">Zelfde als tv</string>
+    <string name="look_same_as_tv_sub">Zet uit om telefoons en tablets een eigen thema te geven</string>
 </resources>

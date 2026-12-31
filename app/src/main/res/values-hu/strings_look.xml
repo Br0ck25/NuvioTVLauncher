@@ -17,4 +17,7 @@
     <string name="look_reset">Visszaállítás: %1$s</string>
     <string name="look_reset_sub">Visszaállítja ezeket a beállításokat az eredetire</string>
     <string name="look_darkness_sub">Mennyire sötét a műsorújság és a lejátszósáv</string>
+    <string name="look_phone_tablet">Telefon és táblagép</string>
+    <string name="look_same_as_tv">A tévével megegyező</string>
+    <string name="look_same_as_tv_sub">Kapcsold ki, hogy a telefonoknak és táblagépeknek saját témájuk legyen</string>
 </resources>

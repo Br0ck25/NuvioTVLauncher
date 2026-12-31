@@ -17,4 +17,7 @@
     <string name="look_reset">Sıfırla: %1$s</string>
     <string name="look_reset_sub">Bu ayarları ilk hâline döndürür</string>
     <string name="look_darkness_sub">Rehberin ve oynatma çubuğunun ne kadar koyu olduğu</string>
+    <string name="look_phone_tablet">Telefon ve Tablet</string>
+    <string name="look_same_as_tv">TV ile Aynı</string>
+    <string name="look_same_as_tv_sub">Telefon ve tabletlere kendi temalarını vermek için kapatın</string>
 </resources>

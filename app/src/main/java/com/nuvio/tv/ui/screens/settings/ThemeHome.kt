@@ -169,7 +169,8 @@ private fun BottomBar(look: HomeLook, modifier: Modifier) {
         modifier.then(if (floats) Modifier.padding(NuvioTheme.spacing.md) else Modifier)
             .then(if (look.bar == BarStyle.COMPACT) Modifier else Modifier.fillMaxWidth())
             .marked(look.marked == LookPiece.MENU_BAR, shape)
-            .skinPanel(shape, kind = SkinPanelKind.RESTING).padding(horizontal = NuvioTheme.spacing.sm, vertical = NuvioTheme.spacing.xs),
+            .skinPanel(shape, kind = SkinPanelKind.RESTING).padding(horizontal = NuvioTheme.spacing.sm, vertical = NuvioTheme.spacing.xs)
+            .padding(bottom = if (floats) 0.dp else NuvioTheme.spacing.md), // The names stay clear of the screen's round corners
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
         MENU_ICONS.forEachIndexed { i, icon ->

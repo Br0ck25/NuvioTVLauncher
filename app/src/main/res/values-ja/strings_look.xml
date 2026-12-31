@@ -17,4 +17,7 @@
     <string name="look_reset">%1$sをリセット</string>
     <string name="look_reset_sub">これらの設定を最初の状態に戻します</string>
     <string name="look_darkness_sub">番組表と再生バーの暗さ</string>
+    <string name="look_phone_tablet">スマホとタブレット</string>
+    <string name="look_same_as_tv">テレビと同じ</string>
+    <string name="look_same_as_tv_sub">オフにすると、スマホとタブレットに独自のテーマを設定できます</string>
 </resources>

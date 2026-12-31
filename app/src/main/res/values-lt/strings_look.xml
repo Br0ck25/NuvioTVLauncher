@@ -17,4 +17,7 @@
     <string name="look_reset">Atkurti: %1$s</string>
     <string name="look_reset_sub">Grąžina šiuos nustatymus į pradinius</string>
     <string name="look_darkness_sub">Kiek tamsūs yra programų gidas ir leidimo juosta</string>
+    <string name="look_phone_tablet">Telefonas ir planšetė</string>
+    <string name="look_same_as_tv">Kaip televizoriuje</string>
+    <string name="look_same_as_tv_sub">Išjunkite, kad telefonai ir planšetės turėtų savo temą</string>
 </resources>
