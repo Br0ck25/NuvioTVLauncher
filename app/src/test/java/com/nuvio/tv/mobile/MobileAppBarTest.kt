@@ -61,7 +61,7 @@ class MobileAppBarTest {
     private fun text(id: Int) = context.getString(id)
 
     @Before fun touchscreen() = touch.touch()
-    @After fun clear() { MobileAppBar.app = null; MobileAppBar.set(context, true) }
+    @After fun clear() { MobileAppBar.app = null; MobileAppBar.under = null; MobileAppBar.wanted = null; MobileAppBar.set(context, true) }
 
     private fun settle() = repeat(14) { compose.mainClock.advanceTimeBy(100); Thread.sleep(20); compose.waitForIdle() }
 
@@ -111,6 +111,26 @@ class MobileAppBarTest {
     @Test
     @Config(qualifiers = "sw800dp-w800dp-h1280dp-port-xhdpi")
     fun `on a tablet held upright`() = nuTube("tablet")
+
+    @Test
+    fun `over an upright video the bar stays, and a page picked there opens once the video is left`() {
+        var state by mutableStateOf(YtUiState(tab = YtTab.HOME, signedIn = true))
+        var watching by mutableStateOf(false)
+        compose.mainClock.autoAdvance = false
+        compose.setContent { NuvioTheme { Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
+            if (!watching) NuTubeBarPages(YtTab.entries.toList(), state, NuTubeSearchState()) { state = state.copy(tab = it) }
+            (if (watching) MobileAppBar.overVideo { watching = false } else MobileAppBar.app)?.let { MobileAppPagesBar(it, onMore = {}, Modifier.align(Alignment.BottomCenter)) }
+        } } }
+        settle()
+        watching = true
+        settle()
+        compose.onNodeWithText(text(R.string.nutube_tab_home)).assertIsSelected()
+        compose.onNodeWithText(text(R.string.nutube_tab_subscriptions)).performClick()
+        settle()
+        assertFalse(watching)
+        assertEquals(YtTab.SUBSCRIPTIONS, state.tab)
+        assertEquals(null, MobileAppBar.wanted)
+    }
 
     @Test
     fun `More has Nuvio's pages under its name`() {

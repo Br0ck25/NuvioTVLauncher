@@ -555,7 +555,7 @@ fun PlayerScreen(
         uiState.showSubtitleDelayOverlay || uiState.showSubtitleTimingDialog || uiState.showChaptersPanel || uiState.showStreamInfoOverlay ||
         uiState.showEpisodesPanel || uiState.showSourcesPanel || uiState.showSpeedDialog || uiState.showZoomDialog || uiState.showDiscTitlesDialog
     val nuTubeTouch = com.nuvio.tv.youtube.rememberNuTubeTouch(viewModel) // Fork: hold for 2x, tap on to skip more, pinch (NuTubeTouch.kt)
-    LaunchedEffect(uiState.showControls, playerPanelOpen) { if (uiState.showControls || playerPanelOpen) nuTubeTouch?.letGo() }
+    LaunchedEffect(uiState.showControls, playerPanelOpen) { com.nuvio.tv.youtube.NuTubeUpright.panelOpen = playerPanelOpen; if (uiState.showControls || playerPanelOpen) nuTubeTouch?.letGo() }
     val pipPlaying = phoneDevice && uiState.isPlaying
     val inPip = com.nuvio.tv.mobile.rememberMobilePictureInPicture(activity, pipPlaying)
     LaunchedEffect(inPip) { if (inPip && uiState.showControls) viewModel.onEvent(PlayerEvent.OnToggleControls) }

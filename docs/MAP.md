@@ -1173,6 +1173,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerNuTubeActions.kt`: NuTubeMoreActions, PlayerNuTubeActions()
 - `PlayerNuTubeQuality.kt`: NuTubeQuality, NuTubeQualityChoice, NuTubeQualityHost()
 - `PlayerPartyLayer.kt`: PlayerPartyLayer()
+- `PlayerPictureBack.kt`: PictureBackWatch, rebuildInPlace(), PICTURE_BACK_MS, PICTURE_LOADING_MS
 - `PlayerProgressControls.kt`: PlayerControlsProgressBarHost(), PlayerControlsTimeTextHost(), ReportControlButton(), LocalControlLabelAbove, ControlButton(), SeekOverlayHost()
 - `PlayerRuntimeControllerAudioDelay.kt`: AUDIO_AMPLIFICATION_MIN_DB, AUDIO_AMPLIFICATION_MAX_DB, CENTER_MIX_LEVEL_MIN_DB, CENTER_MIX_LEVEL_MAX_DB, AUDIO_DELAY_MIN_MS, AUDIO_DELAY_MAX_MS, AUDIO_DELAY_STEP_MS, AUDIO_DELAY_HOLD_STEP_MS, AUDIO_DELAY_HOLD_FAST_STEP_MS, AUDIO_DELAY_HOLD_THRESHOLD_MS, +14
 - `PlayerRuntimeControllerDeadLink.kt`: showDeadLinkCard(), dismissDeadLinkCard(), playNextBestMatchAfterDeadLink()
@@ -2199,6 +2200,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeStartFormatTest.kt`: NuTubeStartFormatTest
 - `NuTubeStartPositionTest.kt`: NuTubeStartPositionTest
 - `OmxDvPrimingAdapterTest.kt`: OmxDvPrimingAdapterTest
+- `PictureBackWatchTest.kt`: PictureBackWatchTest
 - `PlaybackReportLineTest.kt`: PlaybackReportLineTest
 - `PlayerFilmForPhoneTest.kt`: PlayerFilmForPhoneTest
 - `PlayerNuTubeActionsTest.kt`: PlayerNuTubeActionsTest

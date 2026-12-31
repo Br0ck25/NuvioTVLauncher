@@ -7,6 +7,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.GridView
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -38,6 +39,13 @@ internal data class AppPages(val route: String, val mark: ImageVector, val pages
 internal object MobileAppBar {
     /** What the page that is open put in the bar. */
     var app by mutableStateOf<AppPages?>(null)
+    /** What the page before put there, while it is under an upright nuTube video. */
+    var under by mutableStateOf<AppPages?>(null)
+    /** Picked in the bar over that video: opened once its page is back. */
+    var wanted by mutableStateOf<Int?>(null)
+
+    /** The bar of the page under the video: a page picked there [leave]s the video first. */
+    fun overVideo(leave: () -> Unit): AppPages? = (app ?: under)?.let { pages -> pages.copy(open = { place -> wanted = place; leave() }) }
 
     private var changes by mutableIntStateOf(0)
     private fun store(context: Context) = context.getSharedPreferences("mobile_app_bar", Context.MODE_PRIVATE) // sync-check: ok: LauncherSettingsSync carries it
@@ -79,7 +87,8 @@ internal fun AppBarPages(route: String, mark: ImageVector, pages: List<AppPage>,
     val latest by rememberUpdatedState(onOpen)
     val open = remember { { place: Int -> latest(place) } }
     SideEffect { MobileAppBar.app = AppPages(route, mark, pages, open) }
-    DisposableEffect(open) { onDispose { if (MobileAppBar.app?.open === open) MobileAppBar.app = null } }
+    LaunchedEffect(open) { MobileAppBar.wanted?.takeIf { MobileAppBar.under?.route == route }?.let(open); MobileAppBar.wanted = null }
+    DisposableEffect(open) { onDispose { if (MobileAppBar.app?.open === open) { MobileAppBar.under = MobileAppBar.app; MobileAppBar.app = null } } }
 }
 
 /** How many pages fit beside More; with more than that, the last place is Browse, which has the rest. */

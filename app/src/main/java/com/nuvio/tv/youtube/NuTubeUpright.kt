@@ -50,6 +50,11 @@ object NuTubeUpright {
     /** What the full-screen button chose: true sideways, false upright, null as the phone is held. */
     var sideways by mutableStateOf<Boolean?>(null)
 
+    /** Leaves the upright video for a page picked in the phone's bar at the bottom; null while no such video is on screen. */
+    internal var leave by mutableStateOf<(() -> Unit)?>(null)
+    /** One of the player's panels (comments, playlists, sound) is open and has the page down to its foot. */
+    internal var panelOpen by mutableStateOf(false)
+
     /** Back on a phone's nuTube video, as in the YouTube app: out of full screen, then on in the small window. True when it did that. */
     fun back(): Boolean {
         if (sideways != true) return NuTubeShrink.onBack?.invoke() == true

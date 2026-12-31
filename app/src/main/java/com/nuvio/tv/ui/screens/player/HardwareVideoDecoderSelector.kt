@@ -261,8 +261,13 @@ internal class HardwareFirstVideoRenderer(
         )
     }
 
-    /** Same `c2.mtk.*` real-surface rule for API 35+ detached-surface codecs. */
+    /**
+     * Same `c2.mtk.*` real-surface rule for API 35+ detached-surface codecs. Never on a phone, which loses its surface
+     * each time Nuvio is left: many phones say they can go on without one but can't (Media3 lists more makers with every
+     * release), and the video could stay black. They use the placeholder surface, as on older Androids.
+     */
     override fun shouldUseDetachedSurface(codecInfo: MediaCodecInfo): Boolean {
+        if (com.nuvio.tv.mobile.MobileMode.phoneDevice) return false
         if (!requiresRealSurfaceForInitialCodec(codecInfo.name)) {
             return super.shouldUseDetachedSurface(codecInfo)
         }
