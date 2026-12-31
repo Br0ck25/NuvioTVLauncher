@@ -53,6 +53,7 @@ import androidx.tv.material3.LocalContentColor
 import com.nuvio.tv.core.apps.MenuApp
 import com.nuvio.tv.core.apps.RecentApps
 import com.nuvio.tv.launcher.launcherApps
+import com.nuvio.tv.ui.components.nuvioTileRing
 import com.nuvio.tv.ui.theme.NuvioButtonColors
 import kotlinx.coroutines.delay
 
@@ -126,7 +127,7 @@ internal fun rememberRecentApps(): List<MenuApp> {
     return rememberMenuApps(packages)
 }
 
-/** One line of app icons, [RECENT_APPS_SHOWN] places wide. */
+/** One line of app icons, [RECENT_APPS_SHOWN] places wide, highlighted with the same ring as the apps under it. */
 @Composable
 internal fun RecentAppsLine(
     apps: List<MenuApp>,
@@ -141,7 +142,9 @@ internal fun RecentAppsLine(
                     onClick = { onOpen(app.packageName) },
                     onLongClick = { onLongClick(app.packageName) },
                     modifier = Modifier.weight(1f).height(48.dp).then(if (index == 0) firstModifier else Modifier),
-                    shape = RoundedCornerShape(NuvioTheme.radii.md)
+                    shape = RoundedCornerShape(NuvioTheme.radii.md),
+                    ringed = true,
+                    lift = NuvioTheme.skin.parts.tileLift
                 ) {
                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { MenuAppIcon(app, 32.dp) }
                 }
@@ -156,7 +159,7 @@ internal fun RecentAppsLine(
 private fun gearTileBorder(moving: Boolean, shape: Shape): Border =
     if (moving) Border(BorderStroke(4.dp, NuvioTheme.colors.Secondary), shape = shape) else Border.None
 
-/** What the gear panel is built of: Nuvio's button colours, white with dark text when highlighted. [moving]: it is being carried. */
+/** What the gear panel is built of: Nuvio's button colours, white with dark text when highlighted, or only [ringed], without the glow: it would show through the tile as a fill. [moving]: it is being carried. */
 @Composable
 internal fun GearTile(
     onClick: () -> Unit,
@@ -165,6 +168,7 @@ internal fun GearTile(
     onLongClick: (() -> Unit)? = null,
     rest: Color = NuvioButtonColors.container,
     moving: Boolean = false,
+    ringed: Boolean = false,
     lift: Float = 1f,
     content: @Composable ColumnScope.() -> Unit
 ) = Card(
@@ -175,10 +179,10 @@ internal fun GearTile(
     colors = CardDefaults.colors(
         containerColor = rest,
         contentColor = NuvioButtonColors.content,
-        focusedContainerColor = NuvioButtonColors.focusedContainer,
-        focusedContentColor = NuvioButtonColors.focusedContent
+        focusedContainerColor = if (ringed) rest else NuvioButtonColors.focusedContainer,
+        focusedContentColor = if (ringed) NuvioButtonColors.content else NuvioButtonColors.focusedContent
     ),
-    border = CardDefaults.border(focusedBorder = gearTileBorder(moving, shape)),
+    border = CardDefaults.border(focusedBorder = if (ringed && !moving) nuvioTileRing(shape) else gearTileBorder(moving, shape)),
     scale = CardDefaults.scale(focusedScale = lift),
     content = content
 )
