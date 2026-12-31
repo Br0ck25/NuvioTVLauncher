@@ -8,7 +8,7 @@ import org.json.JSONObject
 
 /** Groups of eligible settings controlled by Setup Sync. */
 enum class SyncPart(val label: String, val description: String, val defaultOn: Boolean) {
-    LOGINS("Playlists and logins", "Your IPTV links, usernames and passwords. Your Spotify sign-in too.", true),
+    LOGINS("Playlists and logins", "Your IPTV links, usernames and passwords. Your Spotify, Jellyfin, Emby and Plex sign-ins too.", true),
     VPN("VPN profiles and protection", "VPN configurations, selected profile and automatic protection scope.", true),
     FAVORITES("Favorites and groups", "Favorite channels, hidden channels and group order.", true),
     HOME_ROWS("Home rows", "Live TV, Sports and On Demand rows you added to Home. Shared with your phone too.", true),
@@ -105,7 +105,7 @@ internal class SyncParts(private val store: SharedPreferences) {
         local.keys().forEach { k ->
             if (DeviceSettingsBackup.isRecordingOptimization(k)) return@forEach
             val base = k.replace(PROFILE_SUFFIX, "")
-            val takeSaved = !DiscoverSync.combines(k) && !MusicListMerge.combines(k) && base != "playlists" && base != "epg_sources" &&
+            val takeSaved = !DiscoverSync.combines(k) && !MusicListMerge.combines(k) && !MediaServerMerge.combines(k) && base != "playlists" && base != "epg_sources" &&
                 partOf(k)?.let { it in fresh } == true && remote.has(k)
             out.put(k, when {
                 !takeSaved -> local.get(k)
@@ -189,7 +189,7 @@ internal class SyncParts(private val store: SharedPreferences) {
             val base = key.replace(PROFILE_SUFFIX, "")
             return when {
                 DeviceSettingsBackup.isRecordingOptimization(key) -> null
-                MusicListMerge.isSignIn(key) -> SyncPart.LOGINS
+                MusicListMerge.isSignIn(key) || MediaServerMerge.combines(key) -> SyncPart.LOGINS
                 LauncherSettingsSync.isKey(key) -> SyncPart.LAUNCHER
                 DiscoverSync.isKey(key) -> SyncPart.DISCOVER
                 base == AccountSwitches.KEY -> null

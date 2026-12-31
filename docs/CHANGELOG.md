@@ -6,6 +6,8 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Setup Sync: your Jellyfin, Emby and Plex sign-ins come along to your other devices, encrypted like your IPTV logins, so you sign in once. That includes each profile's own servers and Music's Emby or Jellyfin server.
+- Setup Sync: turning Favorites and Groups on (or Playlists and Logins) combines both devices' lists. Before, one device's groups, favorites or playlists could replace the other's, so groups you made in the guide went missing.
 - Music: playlists copied by the old Spotify sync had songs by the wrong artist in them. Nuvio now compares each copy with the playlist on Spotify once and swaps those for the right songs; the right ones, and songs you added yourself, stay.
 - Side menu: pinned apps are now the same white as the other icons, instead of gray.
 - Side menu and the phone's bar: the Home and nuTube icons are now the same size as the others.

@@ -12,7 +12,7 @@ import java.util.UUID
 import java.util.concurrent.CopyOnWriteArrayList
 
 /**
- * Liked Songs, the playlists made here and the Spotify sign-in, for Setup Sync, profile by profile and also while Music is
+ * Liked Songs, the playlists made here and the sign-ins to Spotify and to an Emby or Jellyfin server, for Setup Sync, profile by profile and also while Music is
  * closed. Backups have the songs only.
  * Songs that play from this device or its own servers stay here: another device couldn't play them.
  */
@@ -25,7 +25,10 @@ internal object MusicLibrarySync {
     private const val PLAYLISTS = "playlists"
     /** The Spotify sign-in; blank once signed out. */
     private const val SPOTIFY = "spotify"
-    private val all = listOf(LIKED, PLAYLISTS, SPOTIFY)
+    /** The sign-in to an Emby or Jellyfin server; blank once signed out. */
+    private const val EMBY = "emby"
+    private val signIns = listOf(SPOTIFY, EMBY)
+    private val all = listOf(LIKED, PLAYLISTS) + signIns
     /** More than this would leave no room for the rest of the setup. */
     private const val MAX_SONGS = 10_000
     private val json = Json { ignoreUnknownKeys = true }
@@ -37,7 +40,7 @@ internal object MusicLibrarySync {
     /** What was exported last and from what, by profile and list: it is asked for several times in one sync. */
     private val exported = HashMap<String, Pair<Any, String>>()
 
-    /** Liked Songs, a playlist or the Spotify sign-in changed here. */
+    /** Liked Songs, a playlist or a sign-in changed here. */
     fun changed() = listeners.forEach { it() }
 
     fun observe(onChange: () -> Unit): AutoCloseable {
@@ -92,6 +95,9 @@ internal object MusicLibrarySync {
                 runCatching { MusicSpotifyWebSessionStore.read(prefs(context, id, MusicSpotifyWebSessionStore.PREFS)) }.getOrNull()
                     ?.let { out["$id.$SPOTIFY"] = Entry(it) }
             } else if (notes.getBoolean("$id.gone", false)) out["$id.$SPOTIFY"] = Entry("", gone = true)
+            if (exists(context, id, MusicEmbyStore.PREFS)) {
+                runCatching { MusicEmbyStore.read(prefs(context, id, MusicEmbyStore.PREFS)) }.getOrNull()?.let { out["$id.$EMBY"] = Entry(it) }
+            } else if (notes.getBoolean("$id.gone", false)) out["$id.$EMBY"] = Entry("", gone = true)
         }
         return out
     }
@@ -114,6 +120,7 @@ internal object MusicLibrarySync {
     fun restore(context: Context, key: String, value: String, inStep: Boolean) {
         val (id, list) = parse(key) ?: return
         if (list == SPOTIFY) return restoreSignIn(context, id, value)
+        if (list == EMBY) return restoreEmby(context, id, value)
         if (guessed(context, id)) return
         val before = exported[key]?.second
         val there = value != "[]" || exists(context, id) || open(id) != null
@@ -154,6 +161,15 @@ internal object MusicLibrarySync {
         }
     }
 
+    private fun restoreEmby(context: Context, id: Int, value: String) {
+        val name = MusicEmbyStore.PREFS
+        if (value.isBlank() && !exists(context, id, name)) return
+        val prefs = prefs(context, id, name)
+        if (MusicEmbyStore.read(prefs) == value) return
+        MusicEmbyStore.write(prefs, value)
+        runtime(id)?.musicEmby?.signInSynced()
+    }
+
     private fun <T> write(context: Context, id: Int, key: String, type: KSerializer<List<T>>, change: (List<T>) -> List<T>) {
         MusicSaver.finish()
         val prefs = prefs(context, id)
@@ -167,7 +183,7 @@ internal object MusicLibrarySync {
     }
 
     /** The key of a sign-in, not of a list. */
-    fun isSignIn(key: String) = parse(key)?.second == SPOTIFY
+    fun isSignIn(key: String) = parse(key)?.second in signIns
 
     /** The profile was removed, here or on another device. */
     @Synchronized

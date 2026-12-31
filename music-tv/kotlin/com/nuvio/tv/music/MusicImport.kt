@@ -47,7 +47,8 @@ internal object MusicImport {
         for (name in NOW_SECURE.filter(::has)) attempt(name) {
             val target = runtime.musicSecurePreferences.open(app, name)
             if (name == MusicLibraryStore.PREFS_NAME) MusicLibrarySync.keepingSynced(target) { plain(app, name).copyInto(target) }
-            else plain(app, name).copyInto(target)
+            // A sync may have brought the Emby or Jellyfin sign-in already.
+            else if (name != MusicEmbyStore.PREFS || target.all.isEmpty()) plain(app, name).copyInto(target)
         }
         for (name in ALREADY_SECURE.filter(::has)) attempt(name) {
             val target = runtime.musicSecurePreferences.open(app, name)

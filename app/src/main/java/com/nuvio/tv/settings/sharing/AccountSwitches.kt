@@ -114,9 +114,11 @@ internal object AccountSwitches {
     }
 
     /** On enable only, the device that flipped the switch supplies the initial value.
-     * After successful reconciliation, ordinary three-way merges resume. */
+     * After successful reconciliation, ordinary three-way merges resume.
+     * [combined]: both devices' items for a list (favorites, own groups, playlists), which one device's never replaces. */
     fun enabledValues(
         rules: SharingRules, merged: JsonObject, local: JsonObject, remote: JsonObject,
+        combined: (String) -> JsonElement? = { null },
         partOf: (String) -> String?
     ): JsonObject {
         if (rules.switches.values.none { it.startsWith("L1") || it.startsWith("R1") }) return merged
@@ -139,8 +141,8 @@ internal object AccountSwitches {
                     rules.switches[if (shared) field.id else field.id + "@" + profile]
                 }
                 return when ((choice ?: group)?.take(2)) {
-                    "L1" -> local[key]
-                    "R1" -> remote[key]
+                    "L1" -> combined(key) ?: local[key]
+                    "R1" -> combined(key) ?: remote[key]
                     else -> null
                 }
             }

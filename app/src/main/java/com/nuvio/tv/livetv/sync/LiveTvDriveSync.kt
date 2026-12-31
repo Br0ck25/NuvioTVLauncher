@@ -346,7 +346,7 @@ class LiveTvDriveSync @Inject constructor(
             // one side's list replacing the other's: signing in on a TV that already had groups
             // used to lose them (or the saved copy's) on the first sync.
             HashSet<String>().apply { local.keys().forEach { add(it) }; remote.keys().forEach { add(it) } }.forEach { k ->
-                (NuTubeListMerge.merge(k, null, local, remote) ?: DiscoverSync.merge(k, null, local, remote) ?: MusicListMerge.merge(k, null, local, remote))?.let { out.put(k, it) }
+                (NuTubeListMerge.merge(k, null, local, remote) ?: DiscoverSync.merge(k, null, local, remote) ?: MusicListMerge.merge(k, null, local, remote) ?: MediaServerMerge.merge(k, null, local, remote))?.let { out.put(k, it) }
                 if (k.replace(PROFILE_SUFFIX, "") !in ITEM_KEYS) return@forEach
                 val l = local.optJSONObject(k); val r = remote.optJSONObject(k)
                 if (l == null || r == null) { (l ?: r)?.let { out.put(k, it) }; return@forEach }
@@ -361,7 +361,7 @@ class LiveTvDriveSync @Inject constructor(
             base.keys().forEach { add(it) }
         }
         keys.forEach { k ->
-            (NuTubeListMerge.merge(k, base, local, remote) ?: DiscoverSync.merge(k, base, local, remote) ?: MusicListMerge.merge(k, base, local, remote))?.let { out.put(k, it); return@forEach }
+            (NuTubeListMerge.merge(k, base, local, remote) ?: DiscoverSync.merge(k, base, local, remote) ?: MusicListMerge.merge(k, base, local, remote) ?: MediaServerMerge.merge(k, base, local, remote))?.let { out.put(k, it); return@forEach }
             if (UsenetBackup.isKey(k) || PlaybackSettingsBackup.isKey(k) || TvSharedSettingsSync.isFamily(k) || k == DeviceSettingsBackup.KEY) {
                 // An older app omits settings it cannot store. Explicit empty source
                 // configurations reset them; absence alone is never a credential deletion.
@@ -773,25 +773,32 @@ class LiveTvDriveSync @Inject constructor(
     private fun sha(s: String) =
         MessageDigest.getInstance("SHA-256").digest(s.toByteArray()).joinToString("") { "%02x".format(it) }
 
-    private companion object {
-        const val TAG = "LiveTvDriveSync"
+    internal companion object {
+        /** Whether [key] holds a list that is combined item by item, in any profile's copy of it. */
+        fun isList(key: String): Boolean {
+            val shared = SharingTransfer.bridge(key)?.first
+            if (shared != null) return shared.owner == "live" && shared.path.isEmpty() && shared.key in ITEM_KEYS
+            return key.removeSuffix("_all").replace(PROFILE_SUFFIX, "").let { it in ITEM_KEYS || it in SOURCE_LISTS } || MediaServerMerge.combines(key)
+        }
+
+        private const val TAG = "LiveTvDriveSync"
         /** Settings that are lists of sources, merged source by source. */
-        val SOURCE_LISTS = setOf("playlists", "epg_sources")
-        val SET_ITEM_KEYS = setOf("locked_groups", "hidden_channels", "hidden_groups", "vod_hidden_categories", "favorite_groups", "own_order_lists", "hidden_playlists")
-        val ITEM_KEYS = SET_ITEM_KEYS + setOf("favorites", "custom_groups", "channel_copies", "channel_backups", "channel_not_backups", "epg_overrides", "recording_watched", SportsFollowsSync.KEY, ListChannelSharing.KEY)
-        val PROFILE_SUFFIX = Regex("""_p\d+$""")
-        const val MODE_APPDATA = "appdata"
-        const val MODE_FILE = "file"
+        private val SOURCE_LISTS = setOf("playlists", "epg_sources")
+        private val SET_ITEM_KEYS = setOf("locked_groups", "hidden_channels", "hidden_groups", "vod_hidden_categories", "favorite_groups", "own_order_lists", "hidden_playlists")
+        private val ITEM_KEYS = SET_ITEM_KEYS + setOf("favorites", "custom_groups", "channel_copies", "channel_backups", "channel_not_backups", "epg_overrides", "recording_watched", SportsFollowsSync.KEY, ListChannelSharing.KEY)
+        private val PROFILE_SUFFIX = Regex("""_p\d+$""")
+        private const val MODE_APPDATA = "appdata"
+        private const val MODE_FILE = "file"
         /** Tried in order until Google accepts one. */
-        val SCOPE_ATTEMPTS = listOf(
+        private val SCOPE_ATTEMPTS = listOf(
             "openid email https://www.googleapis.com/auth/drive.appdata" to MODE_APPDATA,
             "https://www.googleapis.com/auth/drive.appdata" to MODE_APPDATA,
             "https://www.googleapis.com/auth/drive.file" to MODE_FILE
         )
-        const val KEY_REFRESH = "refresh_token"
-        const val KEY_EMAIL = "email"
-        const val KEY_FILE_ID = "file_id"
-        const val KEY_NO_EMAIL_ID = "account_id"
-        const val KEY_MODE = "mode"
+        private const val KEY_REFRESH = "refresh_token"
+        private const val KEY_EMAIL = "email"
+        private const val KEY_FILE_ID = "file_id"
+        private const val KEY_NO_EMAIL_ID = "account_id"
+        private const val KEY_MODE = "mode"
     }
 }
