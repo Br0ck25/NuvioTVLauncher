@@ -194,7 +194,7 @@ private fun MobileNuTubeFeed(
         ) { entry ->
             val side = Modifier.padding(horizontal = if (wide) NUTUBE_EDGE else 0.dp)
             when (entry) {
-                is PhoneEntry.Heading -> if (entry.all != null) YouHeading(entry.title, entry.all, viewModel, side) else NuvioSectionHeading(nuTubeTitleCase(entry.title), side.padding(top = NuvioTheme.spacing.md, bottom = NuvioTheme.spacing.md))
+                is PhoneEntry.Heading -> if (entry.all != null) LibraryHeading(entry.title, entry.all, viewModel, side) else NuvioSectionHeading(nuTubeTitleCase(entry.title), side.padding(top = NuvioTheme.spacing.md, bottom = NuvioTheme.spacing.md))
                 is PhoneEntry.Video ->
                     if (entry.small) SmallVideo(entry.item, side, { play(entry.item, entry.from) }, { menu(entry.item) })
                     else LargeVideo(entry.item, viewModel, wide, page.channel != null, previews == entry.key, { play(entry.item, entry.from) }, { menu(entry.item) })
@@ -202,7 +202,7 @@ private fun MobileNuTubeFeed(
                     entry.item, Modifier.fillMaxWidth().padding(NuvioTheme.spacing.xs), { play(entry.item, entry.from) }, { menu(entry.item) }
                 )
                 is PhoneEntry.Gap -> Spacer(Modifier.height(NuvioTheme.spacing.xl))
-                is PhoneEntry.Cards -> YouCards(entry.items, viewModel) { play(it, entry.items) }
+                is PhoneEntry.Cards -> LibraryCards(entry.items, viewModel) { play(it, entry.items) }
                 is PhoneEntry.Channel -> ChannelLine(entry.item, side, { play(entry.item, listOf(entry.item)) }, { menu(entry.item) })
                 is PhoneEntry.Channels -> LazyRow(
                     Modifier.padding(bottom = NuvioTheme.spacing.md),

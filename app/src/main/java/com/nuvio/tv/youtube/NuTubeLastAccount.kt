@@ -6,7 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 
-/** What nuTube's top line shows of the account: the bell and the You page for one signed in, and its picture. */
+/** What nuTube's top line shows of the account: whether one is signed in, and its picture. */
 internal data class HeaderAccount(val signedIn: Boolean, val picture: String?)
 
 /**

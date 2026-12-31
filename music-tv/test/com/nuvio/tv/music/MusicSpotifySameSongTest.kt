@@ -33,6 +33,13 @@ class MusicSpotifySameSongTest {
     }
 
     @Test
+    fun `a children's song everyone sings is the one by the singer who was picked`() {
+        val others = arrayOf(row("a", "Wheels on the Bus", "CoComelon", "2:41"), row("b", "The Wheels On The Bus", "Super Simple Songs", "2:20"), row("c", "Wheels on the Bus", "The Wiggles", "2:20"))
+        assertEquals("right", pick("Wheels on the Bus", "Ms Rachel", 140, *others, row("right", "Wheels on the Bus", "Ms Rachel", "2:20")))
+        assertEquals(null, pick("Wheels on the Bus", "Ms Rachel", 140, *others))
+    }
+
+    @Test
     fun `an artist written in another script counts when the length agrees`() {
         assertEquals("a", pick("Gruppa Krovi", "Kino", 286, row("a", "Gruppa Krovi", "Кино", "4:46")))
         assertEquals(null, pick("Gruppa Krovi", "Kino", 286, row("a", "Gruppa Krovi", "Кино", "4:20")))

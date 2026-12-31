@@ -828,7 +828,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileNuTubeControls.kt`: MobilePlayerMenuItem, MobileNuTubeActions, MobileNuTubeControls(), nuTubeMenu(), MobileThinProgress(), MobilePipControls(), MobilePipProgress()
 - `MobileNuTubeFeed.kt`: MobileNuTubePages(), NUTUBE_EDGE
 - `MobileNuTubePreviews.kt`: NuTubePhonePreviews, NuTubePhonePreviewsRow(), NuTubePhonePreviewsSwitch(), PreviewSpot, previewPick(), rememberPreviewKey()
-- `MobileNuTubeYou.kt`: MobileNuTubeYou(), YouHeading(), YouCards(), NuTubePictureButton(), NuTubeBellButton(), QuickLike()
+- `MobileNuTubeYours.kt`: NuTubeDownloadsRow(), LibraryHeading(), LibraryCards(), NuTubePictureButton(), QuickLike()
 - `MobileOverlayList.kt`: OverlayTouch, MobileOverlayTouch(), overlayTap(), mobileTapBeside(), mobileTapWithin(), MobileMenuBackdrop()
 - `MobilePip.kt`: mobilePipFraction(), mobilePipDrag()
 - `MobilePlayBar.kt`: PlayBarTouch, MobilePressable()
@@ -1486,7 +1486,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeUprightPage.kt`: NuTubeUprightActions, NuTubeUprightPage(), shareLink(), SubscribeButton(), IconAction(), ChapterLine()
 - `NuTubeWatchSettingRows.kt`: NuTubeSponsorChoiceRows(), NuTubeStillWatchingSettingRow(), NuTubeHiddenRowsSettingRow()
 - `NuTubeWindowPicture.kt`: PictureStep, FIRST_LEAD_MS, MOST_LEAD_MS, nextLead(), pictureStep(), NuTubeWindowPicture()
-- `NuTubeYours.kt`: YtYours, isYou, isFiltered, openYours(), youRows(), checkBell(), bellHasNew()
+- `NuTubeYours.kt`: YtYours, isLibrary, isFiltered, openYours(), libraryRows(), checkBell(), bellHasNew()
 - `RefusedLinksPolicy.kt`: RefusedLinksPolicy
 - `ShortsMore.kt`: SHORTS_BUTTONS_ROOM, SHORTS_PROGRESS_UP, ShortsSubscribe(), ShortsButtons(), ShortsMoreMenu(), ShortsChannel(), ShortsProgress(), ShortsButton()
 - `ShortsPlayer.kt`: ShortsMotion, ShortsSpot, ShortsPlayer()
@@ -1750,6 +1750,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DiscoverMixStoreTest.kt`: DiscoverMixStoreTest
 - `DiscoverStoreGenreRowsTest.kt`: DiscoverStoreGenreRowsTest
 - `DiscoverStoreSyncTest.kt`: DiscoverStoreSyncTest
+- `HomeRowsTurnedOffTest.kt`: HomeRowsTurnedOffTest
 - `PhoneLastProfileTest.kt`: PhoneLastProfileTest
 - `PlayerSettingsAudioTranscodingMigrationTest.kt`: PlayerSettingsAudioTranscodingMigrationTest
 - `SecondSubtitleStyleTest.kt`: SecondSubtitleStyleTest
@@ -2056,6 +2057,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `RadioLayoutTest.kt`: RadioLayoutTest
 - `RadioLibraryTest.kt`: RadioLibraryTest
+- `RadioLogoTileTest.kt`: RadioLogoTileTest
 - `RadioStationTest.kt`: RadioStationTest
 
 ## app/src/test/java/com/nuvio/tv/settings/sharing
@@ -2603,6 +2605,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicSharpPicture.kt`: sharpestPictures(), SharpPicture, rememberSharpPicture()
 - `MusicSpotify.kt`: MusicSpotifyState, line, MusicSpotifyStore
 - `MusicSpotifyCard.kt`: MusicSpotifyCard(), rememberSpotifySignIn(), CardLine()
+- `MusicSpotifyCopies.kt`: MusicSpotifyCopies
 - `MusicSpotifyLikes.kt`: SpotifyLikesRecord, MusicSpotifyLikes, likedInOrder()
 - `MusicSpotifyMatcher.kt`: SearchFailed, MusicSpotifyMatcher
 - `MusicSpotifyPage.kt`: SPOTIFY_PAGE_PREFIX, pendingId(), pendingSpotifyId, isUnmatchedSpotify, toPendingSong(), MusicSpotifyPageState, MusicSpotifyPage
@@ -2628,6 +2631,7 @@ shared helpers: `docs/HELPERS.md`.
 - `RadioGlow.kt`: RadioGlow
 - `RadioLibrary.kt`: RadioLibrary
 - `RadioLists.kt`: RADIO_SEARCH_SHOWN, RADIO_SEARCH_SHOWN_ALL, rememberRadioSearch(), radioStationList(), RadioStationRow(), RadioMusicHomeRow()
+- `RadioLogoTile.kt`: RadioLogoTile
 - `RadioLogos.kt`: RadioLogos
 - `RadioMenus.kt`: RadioStationMenu(), RadioCollectionsMenu(), RadioCollectionMenu(), RadioCollectionNameDialog()
 - `RadioNotesBackdrop.kt`: RadioNotesBackdrop
@@ -2668,6 +2672,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicSavingTest.kt`: MusicSavingTest
 - `MusicSearchBarTest.kt`: MusicSearchBarTest
 - `MusicSharpPictureTest.kt`: MusicSharpPictureTest
+- `MusicSpotifyCopiesTest.kt`: MusicSpotifyCopiesTest
 - `MusicSpotifyLikesTest.kt`: MusicSpotifyLikesTest
 - `MusicSpotifyMatchKeyTest.kt`: MusicSpotifyMatchKeyTest
 - `MusicSpotifyMatchedTest.kt`: MusicSpotifyMatchedTest

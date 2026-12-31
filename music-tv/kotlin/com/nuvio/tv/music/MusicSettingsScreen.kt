@@ -53,7 +53,7 @@ internal fun MusicSettingsScreen(
     onClose: () -> Unit,
     onOpenIntegrations: () -> Unit,
     /** The account ([MusicAccountRow]), on an upright phone with Party ([MusicPartyAndAccount]), which has no button there. */
-    first: (@Composable () -> Unit)? = null
+    first: (@Composable (Modifier) -> Unit)? = null
 ) = MusicNuvioSize {
     val runtime = MusicRuntime.current ?: return@MusicNuvioSize
     val firstFocus = remember { FocusRequester() }
@@ -63,11 +63,12 @@ internal fun MusicSettingsScreen(
         runCatching { firstFocus.requestFocus() }
     }
     NuvioMenuDropDown(title = stringResource(R.string.music_settings_screen_title), bar = bar, onDismiss = onClose) {
-        first?.invoke()
+        val focused = Modifier.focusRequester(firstFocus)
+        first?.invoke(focused)
         // Last.fm, music sources and your own server (Navidrome, WebDAV).
         NuvioMenuRow(
             stringResource(R.string.music_integrations_title), onClick = onOpenIntegrations,
-            modifier = Modifier.focusRequester(firstFocus),
+            modifier = if (first == null) focused else Modifier,
         )
         MusicSettingsBody(
             profile = runtime.profile,
@@ -86,19 +87,19 @@ internal fun MusicSettingsScreen(
     }
 }
 
-/** Party and the account as rows of the quick settings: an upright phone's top line has room for the gear only. */
+/** Party and the account as rows of the quick settings: an upright phone's top line has room for your picture only. */
 @Composable
-internal fun MusicPartyAndAccount(partyRunning: Boolean, accountName: String?, onOpenParty: () -> Unit, onOpenAccount: () -> Unit) {
+internal fun MusicPartyAndAccount(partyRunning: Boolean, accountName: String?, modifier: Modifier = Modifier, onOpenParty: () -> Unit, onOpenAccount: () -> Unit) {
     val (running, open) = rememberPartyButton(partyRunning, onOpenParty)
+    MusicAccountRow(accountName, modifier, onOpenAccount)
     NuvioMenuRow(stringResource(R.string.music_sidebar_party), onClick = open, value = if (running) stringResource(R.string.music_mx_on) else null)
-    MusicAccountRow(accountName, onOpenAccount)
 }
 
 /** The YouTube Music account as a row of the quick settings, which your picture opens. */
 @Composable
-internal fun MusicAccountRow(accountName: String?, onOpenAccount: () -> Unit) {
-    if (accountName == null) NuvioMenuRow(stringResource(R.string.music_p2_sign_in_to_youtube_music), onClick = onOpenAccount)
-    else NuvioMenuRow(stringResource(R.string.music_account_fallback), onClick = onOpenAccount, value = accountName)
+internal fun MusicAccountRow(accountName: String?, modifier: Modifier = Modifier, onOpenAccount: () -> Unit) {
+    if (accountName == null) NuvioMenuRow(stringResource(R.string.music_p2_sign_in_to_youtube_music), onClick = onOpenAccount, modifier = modifier)
+    else NuvioMenuRow(stringResource(R.string.music_account_fallback), onClick = onOpenAccount, modifier = modifier, value = accountName)
 }
 
 @Composable

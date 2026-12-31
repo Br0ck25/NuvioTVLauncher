@@ -76,11 +76,36 @@ class RadioStationTest {
         assertEquals(blurry.logoUrl, RadioLogos.logoFor(blurry, mapOf("s" to "")))
         // A logo the check couldn't read gives way to the site's, but is still tried before the tile.
         val unread = blurry.copy(logoUrl = "https://a.example/logo.svg")
-        val check = RadioLogos.OWN + "s" to RadioLogos.UNREADABLE
+        val check = RadioLogos.SIZE + unread.logoUrl to RadioLogos.UNREADABLE
         assertEquals(sharp, RadioLogos.logoFor(unread, mapOf(check, "s" to sharp)))
         assertEquals(unread.logoUrl, RadioLogos.logoFor(unread, mapOf(check, "s" to "")))
         // A blank dot is no logo.
-        assertEquals("", RadioLogos.logoFor(unread, mapOf(RadioLogos.OWN + "s" to RadioLogos.DOT)))
+        assertEquals("", RadioLogos.logoFor(unread, mapOf(RadioLogos.SIZE + unread.logoUrl to RadioLogos.DOT)))
+    }
+
+    @Test
+    fun `the sharpest logo wins, by its real size and not its name`() {
+        val site = "https://a.example/icon.png"
+        val station = RadioStation("s", "A", "https://a.example/s", "https://a.example/logo.png")
+        fun pick(own: String, its: String, one: RadioStation = station) =
+            RadioLogos.logoFor(one, mapOf("s" to site, RadioLogos.SIZE + one.logoUrl to own, RadioLogos.SIZE + site to its))
+        assertEquals(site, pick("64x64", "192x192"))
+        assertEquals(station.logoUrl, pick("150x150", "57x57"))
+        assertEquals(station.logoUrl, pick("300x300", "512x512"))
+        assertEquals("A wide logo would be cut off on a cover", site, pick("800x200", "192x192"))
+        val named = station.copy(logoUrl = "https://a.example/favicon.png")
+        assertEquals("A big picture may be called favicon", named.logoUrl, pick("512x512", "600x600", named))
+    }
+
+    @Test
+    fun `a site's logos come from its icons, its app and its link preview`() {
+        val html = """<head><link rel="manifest" href="/app.json"><link rel="icon" sizes="32x32" href="/32.png">
+            <meta property="og:image" content="/share.jpg"><link rel='apple-touch-icon' href='apple.png'></head>"""
+        assertEquals(listOf("https://a.example/apple.png", "https://a.example/share.jpg"), RadioLogos.logos(html, "https://a.example/"))
+        assertEquals("https://a.example/app.json", RadioLogos.manifestLink(html, "https://a.example/"))
+        val json = """{"icons":[{"src":"i/192.png","sizes":"192x192"},{"src":"i/512.png","sizes":"512x512","purpose":"any"},{"src":"i/cut.png","sizes":"1024x1024","purpose":"maskable"}]}"""
+        assertEquals(listOf("https://a.example/i/512.png", "https://a.example/i/192.png"), RadioLogos.manifestIcons(json, "https://a.example/app.json"))
+        assertTrue(RadioLogos.manifestIcons("<html>", "https://a.example/").isEmpty())
     }
 
     @Test

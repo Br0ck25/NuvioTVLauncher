@@ -10,15 +10,20 @@ Everything since 1.3.0-beta.3.
 - Shared party links now start with a line such as "Join my watch party:".
 - Watch Party: emoji reactions still float up on the TV, and now also stay in the chat on the phone, on the guests' page and in the TV's Chat Box.
 - Watch Party: leaving takes effect at once and says so, and when you are the only one in it the party ends. Leave Party and End for Everyone now say what happens to the others, and the phone goes back to what the TV is playing.
+- Music: playlists copied by the old Spotify sync had songs by the wrong artist in them. Nuvio now compares each copy with the playlist on Spotify once and swaps those for the right songs; the right ones, and songs you added yourself, stay.
 - Side menu: pinned apps are now the same white as the other icons, instead of gray.
 - Side menu and the phone's bar: the Home and nuTube icons are now the same size as the others.
+- Home: on a profile that uses the main profile's add-ons, Discover, Apps and Live TV rows can be turned off in Reorder Home Catalogs, and stay off after a restart.
+- Home: Discover, Apps and media server rows you turned off no longer come back when you save add-on changes from the phone page.
 - Now Playing on Home: holding OK closes it right away, without waiting for you to let go.
+- Music: Discover and Home's mixes load much faster with a big library, such as one synced from Spotify, and a slow load no longer throws away what it made.
 - Phones, and tablets held upright: the line in Home's carousel that says why a title was picked, such as AI For You, takes its color from the picture, as on the TV.
 - Phone remote: while the TV plays music, a party tab at the top starts Music's Listening Party. The tab then shows the live queue with who added each song, and inviting guests, locking the queue and ending the party are under its three dots.
 - Music: Party Mode is now called Listening Party, and guests' songs go straight into the queue, without your approval.
 - Listening Party's web page for guests is new: songs appear as you type, one tap adds one, and a guest can paste the link of a Spotify playlist to pick songs from it. It also shows who added what is playing and what's next.
 - Listening Party with Spotify linked: guests can tap Join, such as "Join John's Listening Party", and add songs in their own Spotify. Songs added or played on the TV go into the same playlist, and it stays in your Spotify afterwards.
-- Music on a TV: your profile picture opens the settings, with your account in them, and takes the place of the gear.
+- nuTube and Music, on a TV, phone or tablet: your profile picture always opens the settings menu, with your account at the top, and takes the place of the gear. nuTube's notifications are in it too, with a dot on your picture when there's something new, and on a TV for the first time.
+- nuTube on phones: your picture no longer opens a second library page. Your history, playlists, Watch Later, liked videos and downloads are all in Library.
 - Music: picking the song that's already playing opens Now Playing, and the song plays on from where it was.
 - Music on a TV: lyrics that aren't timed can be scrolled with Up and Down.
 - Music's queue on a TV shows whole songs only, and holding Down jumps to Add Songs.
@@ -28,7 +33,7 @@ Everything since 1.3.0-beta.3.
 - Apps in the gear panel: a highlighted app under Recent Apps now has an outline, like the apps below it, instead of turning white.
 - Glass theme: a highlighted app pill, in the gear panel, on the Apps page or on Home, is a clean outline. Its glow no longer turns it gray behind the name.
 - Home: app pills are always the wide size, also with Portrait app cards, so names such as YouTube are no longer cut to a few letters.
-- nuTube and Music on phones: the other pages, such as Subs, Live and Gaming or Discover and Radio, are now chips across the top, and on Library its lists are. Your picture beside them opens the settings menu, with your account, nuTube's notifications and Music's Party in it. The page names are gone from the top.
+- nuTube and Music on phones: the other pages, such as Subs, Live and Gaming or Discover and Radio, are now chips across the top, and on Library its lists are. The page names are gone from the top.
 - nuTube on phones: Subscriptions is now called Subs.
 - Player: movies and shows no longer show "Chapter 2" and marks on the seek bar when the file only numbers its chapters. Real chapter names still show, and the Chapters list still has them all.
 - nuTube on phones: the menu bar stays while you watch a video upright. Pick a page there and the video goes on in the small window. Full screen still has no bar.
@@ -76,6 +81,9 @@ Everything since 1.3.0-beta.3.
 - Home: holding OK on the Now Playing card to stop music or a radio station no longer opens Sports when a score takes its place.
 - Letting go of OK after a hold no longer presses something by accident: stopping the music on the Music page, removing a keyword in Filter & Sort, holding a game, Liked Songs, or a show in Recordings or Downloads, and recording from the Calendar's channel list.
 - Radio: the player on a TV, a tablet or a phone on its side has a card for the song on air, with Like and Playlist, and one for the station, with Favorite and Collections, so you can see what each button is for. The Info button that did nothing is gone.
+- Radio: the On Air and Station cards are centered on the station's logo.
+- Radio: sharper station logos. Nuvio now measures each logo and looks for a bigger one on the station's own website when it is small.
+- Radio: a logo that only exists small, or is too wide, is shown neatly on a matching background instead of being stretched or cut off.
 - Radio: the player no longer shows stray symbols after a song's name, or "(MP3)" after a station's.
 - Radio: ads that say they are one can't be liked or added to a playlist, and are not sent to Last.fm.
 - Search looks tidier: the filters and the search settings are now one menu at the end of the search box, and recent searches are plain lines under it, with an X to remove the highlighted one.

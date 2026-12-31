@@ -23,8 +23,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /*
- * The TV's Library tab: a row each for your history, playlists, Watch Later and liked videos (youRows in
- * NuTubeYours.kt), and over them a line that opens each one whole, plus your downloads.
+ * The Library tab: a row each for your history, playlists, Watch Later and liked videos (libraryRows in
+ * NuTubeYours.kt), and on a TV over them a line that opens each one whole, plus your downloads.
  */
 
 /** The lists the line opens, in the order of the page's rows. */
@@ -60,7 +60,7 @@ internal fun YouTubeViewModel.refreshLibrary() {
         val fresh = withContext(Dispatchers.IO) {
             runCatching {
                 runCatching { service.warmUpCacheIfNeeded() }
-                youRows(whole = true).rows
+                libraryRows().rows
             }.onFailure { Log.w(TAG, "couldn't refresh the Library after watching", it) }.getOrNull()
         } ?: return@launch
         val now = _state.value

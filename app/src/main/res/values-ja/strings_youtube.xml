@@ -202,7 +202,6 @@
     <string name="nutube_remove_from_history">再生履歴から削除</string>
     <string name="nutube_history_not_removed">YouTube で削除されませんでした。少し待ってからもう一度お試しください。</string>
     <string name="nutube_when_it_ends">再生が終わったら</string>
-    <string name="nutube_you">マイページ</string>
     <string name="nutube_watch_later">後で見る</string>
     <string name="nutube_liked_videos">高く評価した動画</string>
     <string name="nutube_new_videos">新着動画</string>

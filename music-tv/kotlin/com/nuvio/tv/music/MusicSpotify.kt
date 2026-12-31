@@ -121,6 +121,7 @@ class MusicSpotifyStore internal constructor(private val library: MusicRuntime) 
                 readAt = System.currentTimeMillis()
                 _state.update { it.copy(loading = false, liked = count) }
                 save(app, Saved(readAt, playlists, count))
+                scope.launch { correctCopies(app, playlists) }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -128,6 +129,14 @@ class MusicSpotifyStore internal constructor(private val library: MusicRuntime) 
                 _state.update { it.copy(loading = false, error = errorText(app, e)) }
             }
         }
+    }
+
+    private suspend fun correctCopies(app: Context, playlists: List<SpotifyPlaylist>) = try {
+        MusicSpotifyCopies(app, library).correct(playlists, { id -> spotify(app).tracks(id) {} }) { known(it.toPendingSong()).toStored() }
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        Log.w(TAG, "a copied playlist wasn't corrected yet", e) // Again at the next reading.
     }
 
     /** [song] itself, or the YouTube Music one of a Spotify song when it was found already. */
