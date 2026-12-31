@@ -17,21 +17,17 @@ Make the app feel quicker on James's **TiVo Stream 4K** without losing a feature
 
 **The TiVo is yours for this job:** `192.168.68.15:5555`. Android 12 (API 31), 32-bit only (`armeabi-v7a`), 1.9 GB of RAM, 384 MB allowed per app (so `isLowRamTier` and `smallBox` are both true), 943 MB of storage free. Touch no other device.
 
-- Test app: **Nuvio Launcher Test**, `com.nuvio.tv.launcher.test`. Leave `com.nuvio.tv.launcher` and `com.nuvio.tv.shared2` installed and untouched: they hold sign-ins.
+- Test app: `com.nuvio.tv.shared2`, already signed in. Only ever `install -r` over it: never clear or uninstall it, or the sign-ins are gone. Leave `com.nuvio.tv.launcher`, the real app, alone.
 - In the app use only the **Test** profile. On "Who's watching?" look at a picture before every key, and never hold OK. In nuTube play only videos from **History**.
 - If storage is short for an install: `settings put global sys_storage_threshold_max_bytes 52428800`, install with `-r`, then `settings delete global sys_storage_threshold_max_bytes`. Never clear or uninstall an app that is signed in.
 - Write down any system setting you change and put it back.
 - `python C:/Users/James/StudioProjects/second-tools/tv.py tivo ...` takes pictures and presses keys: `start`, `shot NAME` (picture in `second-tools/small/NAME.jpg`), `key 19 20 21 22 23 4`, `sleep N`, joined with `';'`. `ui` comes back empty on this box, so use pictures.
 - adb: `C:/Users/James/AppData/Local/Android/Sdk/platform-tools/adb.exe`; in Git Bash set `MSYS_NO_PATHCONV=1`.
 
-**Start with the GitHub test build** (`second-tools/test-build.apk`, signed with this PC's debug key by `resign.sh`): it is the released kind of build, so measuring can begin at once.
+**Build with `bash C:/Users/James/StudioProjects/second-tools/build.sh`** (in the background; it takes a while). It makes the released kind of build, 32-bit, that installs over the test app: `second-tools/speed.apk`. It prints the ID, version and signature.
 
-**Your own builds** must install over it. Not tried yet, so check the ID, version code and signature before the first install:
-```
-export ALLOW_MISSING_RELEASE_KEYS=true NUVIO_RELEASE_STORE_FILE=C:/Users/James/.android/debug.keystore NUVIO_RELEASE_KEY_ALIAS=androiddebugkey NUVIO_RELEASE_KEY_PASSWORD=android NUVIO_RELEASE_STORE_PASSWORD=android
-./gradlew :app:assembleFullRelease -q --no-daemon --max-workers=4 -PlivetvTestBuild=true "-Dorg.gradle.jvmargs=-Xmx7680m -XX:MaxMetaspaceSize=1536m -Dfile.encoding=UTF-8"
-```
-This PC lacks some of GitHub's keys (the sync server, the sports service), so a local build does a little less in the background. Build the **unchanged** code once before the first fix and measure it: that, not the GitHub build, is the "before" for every fix.
+- `second-tools/baseline.apk` is that build of the **unchanged** code and is on the TiVo: the "before" of every fix. Keep the file, so you can go back to it. Compare only builds made by this script: GitHub's have keys this PC lacks (the sync server, the sports service).
+- Wait for the first Claude's builds, if any are running (see the ground rules in the shared memory).
 
 ### What is there already: don't build it again
 
