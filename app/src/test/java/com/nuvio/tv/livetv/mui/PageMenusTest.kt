@@ -134,6 +134,7 @@ open class PageMenusTest {
         every { vm.prefs.userState } returns MutableStateFlow(LiveUserState())
         every { vm.playback.videoFinished } returns MutableSharedFlow()
         every { vm.playback.player } returns null
+        every { vm.playback.scope } returns kotlinx.coroutines.MainScope()
         page.show { MuiTheme { MuiLiveTvScreen({}, {}, {}, {}, {}, viewModel = vm) } }
         page.check(text(R.string.mui_guide_tools), "$language live tv tools")
     }
