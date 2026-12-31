@@ -1446,6 +1446,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/youtube
 
+- `NuTubeAccountSwitched.kt`: NuTubeAccountSwitched(), accountSwitched()
 - `NuTubeAlertFeed.kt`: channelsWithIds(), NuTubeAlertFeed
 - `NuTubeBackground.kt`: NuTubeBackground, NuTubeBackgroundPlayerHooks()
 - `NuTubeBarPages.kt`: NuTubeBarPages(), openList(), NuTubeChips(), label()
@@ -1541,7 +1542,7 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeUpNext.kt`: YouTubeUpNext()
 - `YouTubeViewModel.kt`: YtKind, YtItem, YtRow, YtTab, YtSearchFilter, YtSearch, YtSubsPage, YtUiState, YtItemMenu, YtPlayable, +3
 - `YouTubeViewModelBrowse.kt`: text(), selectTab(), refreshIfStale(), ensureLoaded(), warmUpTv(), refreshNow(), search(), setSearchFilter(), searchRows(), open(), +9
-- `YouTubeViewModelItems.kt`: toItems(), itemsOf(), allowed(), toItem(), LOOKUPS, resolveBlocking(), startsWithoutTv(), downloadChoices(), lookupKey(), StreamLookup, +4
+- `YouTubeViewModelItems.kt`: toItems(), itemsOf(), allowed(), toItem(), LOOKUPS, resolveBlocking(), wantsTvSound(), startsWithoutTv(), downloadChoices(), lookupKey(), +5
 - `YouTubeViewModelMenu.kt`: openMenu(), loadMenuPlaylists(), menuCreatePlaylist(), menuDeletePlaylist(), closeMenu(), menuToggleSubscribe(), menuTogglePlaylist(), menuRemoveFromThisPlaylist(), menuTogglePinned(), menuBlockChannel(), +1
 - `YouTubeViewModelPlayback.kt`: previewVideo(), prefetchFirstContinueWatching(), prefetchFirstFeedVideo(), playById(), prefetch(), cancelPrefetchLookup(), cancelPreview(), prepareNext(), queuedAfter(), playsFromPlaylist(), +20
 - `YouTubeViewModelRows.kt`: toRows(), orderedHomeRows(), loadRows(), retryPage(), friendlyLoadError(), withRetry(), rows(), grid(), load(), deArrowCached(), +2
@@ -2299,6 +2300,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LayoutHeldBackTest.kt`: LayoutHeldBackTest
 - `LongButtonNamesTest.kt`: LongButtonNamesTest
 - `RecordingsSettingsSectionTest.kt`: RecordingsSettingsSectionTest
+- `SettingsPartsBuiltTest.kt`: SettingsPartsBuiltTest
 - `SettingsScreenHarness.kt`: SettingsTestApp, SettingsScreenHarness
 - `SettingsScreenTest.kt`: SettingsScreenTest
 - `SetupSyncRowsTest.kt`: SetupSyncRowsTest
@@ -2358,6 +2360,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/youtube
 
+- `NuTubeAccountSwitchedTest.kt`: NuTubeAccountSwitchedTest
 - `NuTubeCardLinesTest.kt`: NuTubeCardLinesTest
 - `NuTubeChannelRowsTest.kt`: NuTubeChannelRowsTest
 - `NuTubeChannelTabsTest.kt`: NuTubeChannelTabsTest
@@ -2394,7 +2397,6 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeUprightPageTest.kt`: NuTubeUprightPageTest
 - `NuTubeVideoScreenTest.kt`: NuTubeVideoScreenTest
 - `NuTubeWindowPictureTest.kt`: NuTubeWindowPictureTest
-- `NuTubeYouTvTest.kt`: NuTubeYouTvTest
 - `ShortsMoreMenuTest.kt`: ShortsMoreMenuTest
 - `ShortsProgressPlaceTest.kt`: ShortsProgressPlaceTest
 - `VisitorOwnerTest.kt`: VisitorOwnerTest
@@ -2660,7 +2662,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicTiles.kt`: MusicTabTitle(), MusicTallCard(), MusicTallCardRow(), MusicCompactGrid(), MusicTileGrid(), MusicMixTile(), MusicLayoutShelf()
 - `MusicType.kt`: MusicType
 - `MusicVideoSession.kt`: hasMusicVideo(), musicVideoTarget(), musicVideoPlace(), MusicVideoSession
-- `MusicYouPage.kt`: MusicYouScreen()
 - `SpotifyLoginActivity.kt`: SpotifyLoginActivity, isGoogleSignIn()
 
 ## music-tv/kotlin/com/nuvio/tv/music/spotifyweb

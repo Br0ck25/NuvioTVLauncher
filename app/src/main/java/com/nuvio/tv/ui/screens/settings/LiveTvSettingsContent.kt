@@ -1512,7 +1512,7 @@ internal fun LiveTvSettingsContent(
                             s.lockAdultContent,
                             {
                                 if (!s.lockAdultContent) update { it.copy(lockAdultContent = true) }
-                                else dialog = LiveDialog.AdultLockOff
+                                else { pinWrong = false; dialog = LiveDialog.AdultLockOff }
                             }
                         )
                         // Turning it on is free; turning it off needs the PIN (unless already entered).
