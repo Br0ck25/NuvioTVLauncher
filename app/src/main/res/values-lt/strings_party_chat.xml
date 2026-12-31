@@ -15,7 +15,7 @@
     <string name="party_chat_not_sent">Neišsiųsta</string>
     <string name="party_chat_again">Neišsiųsta. Bakstelėkite, kad bandytumėte dar kartą.</string>
     <string name="party_chat_brb">Tuoj grįšiu</string>
-    <string name="party_chat_brb_message">Tuoj grįšiu, gal padarom pertrauką?</string>
+    <string name="party_chat_brb_message">Tuoj grįšiu, ar galime pristabdyti?</string>
     <string name="party_chat_more">Žiūrėjimo kartu parinktys</string>
     <string name="party_chat_invite_help">Kodas ir nuoroda</string>
     <string name="party_chat_on_tv">Žinutės šiame televizoriuje</string>
@@ -30,10 +30,7 @@
     <string name="party_chat_bottom_right">Apačioje dešinėje</string>
     <string name="party_chat_bottom_left">Apačioje kairėje</string>
     <string name="party_chat_text_size">Teksto dydis</string>
-    <string name="party_chat_background">Fonas</string>
-    <string name="party_chat_quiet">Tylusis režimas</string>
-    <string name="party_chat_quiet_help">Jokių iššokančių žinučių; jos laukia čia</string>
-    <string name="party_chat_quiet_help_tv">Jokių iššokančių žinučių; jos laukia telefone</string>
+    <string name="party_chat_opacity">Pokalbio nepermatomumas</string>
     <string name="party_chat_no_spoilers">Be spoilerių</string>
     <string name="party_chat_no_spoilers_help">Žinutės laukia, kol pasieksite tą akimirką</string>
     <string name="party_chat_scan">Nuskaitykite ir bendraukite</string>

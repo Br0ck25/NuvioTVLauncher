@@ -15,7 +15,7 @@
     <string name="party_chat_not_sent">Неизпратено</string>
     <string name="party_chat_again">Неизпратено. Докоснете за нов опит.</string>
     <string name="party_chat_brb">Връщам се</string>
-    <string name="party_chat_brb_message">Веднага се връщам, ще направим ли почивка?</string>
+    <string name="party_chat_brb_message">Веднага се връщам, може ли да го спрем на пауза?</string>
     <string name="party_chat_more">Опции за гледане заедно</string>
     <string name="party_chat_invite_help">Код и връзка</string>
     <string name="party_chat_on_tv">Съобщения на този телевизор</string>
@@ -30,10 +30,7 @@
     <string name="party_chat_bottom_right">Долу вдясно</string>
     <string name="party_chat_bottom_left">Долу вляво</string>
     <string name="party_chat_text_size">Размер на текста</string>
-    <string name="party_chat_background">Фон</string>
-    <string name="party_chat_quiet">Тих режим</string>
-    <string name="party_chat_quiet_help">Нищо не изскача; съобщенията чакат тук</string>
-    <string name="party_chat_quiet_help_tv">Нищо не изскача; съобщенията чакат на телефона</string>
+    <string name="party_chat_opacity">Плътност на чата</string>
     <string name="party_chat_no_spoilers">Без спойлери</string>
     <string name="party_chat_no_spoilers_help">Съобщенията чакат, докато стигнете до този момент</string>
     <string name="party_chat_scan">Сканирайте за чат</string>

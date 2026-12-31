@@ -1,5 +1,10 @@
 package com.nuvio.tv.ui.screens.party
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
@@ -8,6 +13,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.party.PartyCorner
 import com.nuvio.tv.core.party.PartyShown
 import com.nuvio.tv.core.party.PartyTextSize
+import com.nuvio.tv.ui.theme.NuvioMotion
 
 /** Someone in the party's chat, for a phone and the TV: a guest has the color their name gives, like on the guests' own page. */
 internal data class PartyWriter(val name: String, val picture: String?, val color: String)
@@ -51,3 +57,9 @@ internal val PartyTextSize.label: Int
         PartyTextSize.MEDIUM -> R.string.nutube_size_medium
         PartyTextSize.LARGE -> R.string.nutube_size_large
     }
+
+/** The settings that only matter while messages show on the TV: they slide in and out, and what is below moves along. */
+@Composable
+internal fun PartyOnScreenChoices(onScreen: Boolean, content: @Composable () -> Unit) {
+    AnimatedVisibility(onScreen, enter = expandVertically(NuvioMotion.slowTween()) + fadeIn(NuvioMotion.slowTween()), exit = shrinkVertically(NuvioMotion.slowTween()) + fadeOut(NuvioMotion.slowTween())) { content() }
+}

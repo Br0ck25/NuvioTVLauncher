@@ -15,7 +15,7 @@
     <string name="party_chat_not_sent">Δεν στάλθηκε</string>
     <string name="party_chat_again">Δεν στάλθηκε. Πατήστε για νέα προσπάθεια.</string>
     <string name="party_chat_brb">Επιστρέφω</string>
-    <string name="party_chat_brb_message">Επιστρέφω αμέσως, κάνουμε ένα διάλειμμα;</string>
+    <string name="party_chat_brb_message">Επιστρέφω αμέσως, μπορούμε να το βάλουμε σε παύση;</string>
     <string name="party_chat_more">Επιλογές πάρτι προβολής</string>
     <string name="party_chat_invite_help">Κωδικός και σύνδεσμος</string>
     <string name="party_chat_on_tv">Μηνύματα σε αυτήν την τηλεόραση</string>
@@ -30,10 +30,7 @@
     <string name="party_chat_bottom_right">Κάτω δεξιά</string>
     <string name="party_chat_bottom_left">Κάτω αριστερά</string>
     <string name="party_chat_text_size">Μέγεθος κειμένου</string>
-    <string name="party_chat_background">Φόντο</string>
-    <string name="party_chat_quiet">Αθόρυβη λειτουργία</string>
-    <string name="party_chat_quiet_help">Χωρίς αναδυόμενα· τα μηνύματα περιμένουν εδώ</string>
-    <string name="party_chat_quiet_help_tv">Χωρίς αναδυόμενα· τα μηνύματα περιμένουν στο τηλέφωνο</string>
+    <string name="party_chat_opacity">Αδιαφάνεια συνομιλίας</string>
     <string name="party_chat_no_spoilers">Χωρίς spoiler</string>
     <string name="party_chat_no_spoilers_help">Τα μηνύματα περιμένουν μέχρι να φτάσετε σε εκείνη τη στιγμή</string>
     <string name="party_chat_scan">Σαρώστε για συνομιλία</string>

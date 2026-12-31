@@ -15,7 +15,7 @@
     <string name="party_chat_not_sent">Netrimis</string>
     <string name="party_chat_again">Netrimis. Atinge ca să încerci din nou.</string>
     <string name="party_chat_brb">Revin</string>
-    <string name="party_chat_brb_message">Revin imediat, facem o pauză?</string>
+    <string name="party_chat_brb_message">Revin imediat, putem pune pauză?</string>
     <string name="party_chat_more">Opțiuni Watch Party</string>
     <string name="party_chat_invite_help">Cod și link</string>
     <string name="party_chat_on_tv">Mesaje pe acest televizor</string>
@@ -30,10 +30,7 @@
     <string name="party_chat_bottom_right">Dreapta jos</string>
     <string name="party_chat_bottom_left">Stânga jos</string>
     <string name="party_chat_text_size">Dimensiunea textului</string>
-    <string name="party_chat_background">Fundal</string>
-    <string name="party_chat_quiet">Mod silențios</string>
-    <string name="party_chat_quiet_help">Fără pop-up-uri; mesajele așteaptă aici</string>
-    <string name="party_chat_quiet_help_tv">Fără pop-up-uri; mesajele așteaptă pe telefon</string>
+    <string name="party_chat_opacity">Opacitatea chatului</string>
     <string name="party_chat_no_spoilers">Fără spoilere</string>
     <string name="party_chat_no_spoilers_help">Mesajele așteaptă până ajungi la acel moment</string>
     <string name="party_chat_scan">Scanează pentru chat</string>

@@ -84,8 +84,8 @@ private fun PopUps(party: ActiveParty, messages: List<PartyChatMessage>, look: P
     val seen = remember(party.id) { messages.mapTo(mutableSetOf()) { it.key } }
     val shown = remember(party.id) { mutableStateListOf<PopUp>() }
     LaunchedEffect(messages, showing) {
-        // What you wrote yourself is on your phone; one without a moment is from before this TV joined.
-        val fresh = messages.filter { seen.add(it.key) && it.momentMs != null && !(it.mine && it.guest == null) }
+        // One without a moment is from before this TV joined.
+        val fresh = messages.filter { seen.add(it.key) && it.momentMs != null }
         if (!showing) shown.clear() else shown += fresh.takeLast(MOST_POP_UPS).map(::PopUp)
         while (shown.size > MOST_POP_UPS) shown.removeAt(0)
     }

@@ -1,5 +1,11 @@
 package com.nuvio.tv.ui.screens.party
 
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.test.requestFocus
+import androidx.compose.ui.semantics.SemanticsActions
 import android.os.Looper
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -95,7 +101,7 @@ class PartyChatOnTvTest {
     private fun settle(ms: Int = 1_200) = repeat(ms / 100) { compose.mainClock.advanceTimeBy(100); compose.waitForIdle() }
     private fun overlay() = show { PartyChatOnTv(party, messages, reactions, look, PaddingValues(34.dp, 30.dp)) }
 
-    @Test fun `messages pop up, but not your own or old ones, and go again`() {
+    @Test fun `messages pop up, yours too but not old ones, and go again`() {
         overlay()
         compose.onNodeWithText("from before").assertDoesNotExist()
         messages = messages + talk
@@ -103,13 +109,13 @@ class PartyChatOnTvTest {
         screen.picture(compose, "party-popups")
         compose.onNodeWithText("ok this lighthouse is NOT empty").assertIsDisplayed()
         compose.onNodeWithText(text(R.string.party_chat_guest_of, "Alex", "Sam")).assertIsDisplayed()
-        compose.onNodeWithText("told you to watch the window").assertDoesNotExist()
+        compose.onNodeWithText("told you to watch the window").assertIsDisplayed()
         settle(8_000)
         compose.onNodeWithText("ok this lighthouse is NOT empty").assertDoesNotExist()
     }
 
-    @Test fun `quiet mode shows nothing, also not later`() {
-        look = PartyLook(quiet = true)
+    @Test fun `phone only shows nothing, also not later`() {
+        look = PartyLook(PartyShown.PHONE)
         overlay()
         messages = messages + talk
         reactions.tryEmit(PartyReaction("🔥", "Mia"))
@@ -228,7 +234,7 @@ class PartyChatOnTvTest {
     @Test fun `how messages show is kept, and a restored backup is taken in`() {
         val app = RuntimeEnvironment.getApplication()
         val store = PartyLookStore(app)
-        val changed = PartyLook(PartyShown.CHAT_BOX, PartyCorner.BOTTOM_START, PartyTextSize.LARGE, 40, quiet = true, noSpoilers = false)
+        val changed = PartyLook(PartyShown.CHAT_BOX, PartyCorner.BOTTOM_START, PartyTextSize.LARGE, 40, noSpoilers = false)
         store.save(changed)
         assertEquals(changed, store.look.value)
         app.getSharedPreferences("watch_party_messages", 0).edit().clear().putBoolean("no_spoilers", true).commit()
@@ -236,10 +242,30 @@ class PartyChatOnTvTest {
         assertEquals(PartyLook(), store.look.value)
     }
 
+    @Test fun `Quiet Mode from before is Phone Only now`() {
+        val saved = RuntimeEnvironment.getApplication().getSharedPreferences("watch_party_messages", 0)
+        saved.edit().putString("shown", "CHAT_BOX").putBoolean("quiet", true).commit()
+        val store = PartyLookStore(RuntimeEnvironment.getApplication())
+        assertEquals(PartyShown.PHONE, store.look.value.shown)
+        store.save(PartyLook(PartyShown.CHAT_BOX))
+        assertEquals(PartyShown.CHAT_BOX, PartyLookStore(RuntimeEnvironment.getApplication()).look.value.shown)
+    }
+
     @Test fun `the menu of how messages show`() {
         show { PartyMessagesMenu(look, { look = it }) {} }
         screen.picture(compose, "party-menu")
+        val slider = compose.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.SetProgress))
+        slider.requestFocus()
+        settle(600)
+        slider.performKeyInput { pressKey(Key.DirectionLeft) }
+        settle(300)
+        assertEquals(65, look.background)
+        screen.picture(compose, "party-menu-opacity")
         compose.assertNothingCutOff { settle(600) }
         screen.picture(compose, "party-menu-end")
+        look = PartyLook(PartyShown.PHONE)
+        settle()
+        compose.onNodeWithText(text(R.string.party_chat_corner)).assertDoesNotExist()
+        screen.picture(compose, "party-menu-phone-only")
     }
 }

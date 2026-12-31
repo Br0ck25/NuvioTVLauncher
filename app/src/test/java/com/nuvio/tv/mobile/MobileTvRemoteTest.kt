@@ -73,7 +73,7 @@ class MobileTvRemoteTest {
     @get:Rule(order = 1) val compose = createComposeRule()
     @get:Rule(order = 0) val touch = TabletPill(byFinger = true)
 
-    @Before fun touchscreen() = touch.touch()
+    @Before fun touchscreen() { touch.touch(); PhoneTvPages.tab = null }
 
     private val living = NearbyTv("a", "Living Room TV", "", 1)
     private val film = TvState("The Lord of the Rings: The Fellowship of the Ring", kind = TvState.Kind.VIDEO, playing = true, positionMs = 4_000_000, durationMs = 10_000_000, canSkip = true)
