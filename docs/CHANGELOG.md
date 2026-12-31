@@ -70,6 +70,9 @@ Everything since 1.3.0-beta.3.
 - Home: holding OK on the Now Playing card to stop music or a radio station no longer opens Sports when a score takes its place.
 - Letting go of OK after a hold no longer presses something by accident: stopping the music on the Music page, removing a keyword in Filter & Sort, holding a game, Liked Songs, or a show in Recordings or Downloads, and recording from the Calendar's channel list.
 - Radio: the player on a TV, a tablet or a phone on its side has a card for the song on air, with Like and Playlist, and one for the station, with Favorite and Collections, so you can see what each button is for. The Info button that did nothing is gone.
+- Radio: the On Air and Station cards are centered on the station's logo.
+- Radio: sharper station logos. Nuvio now measures each logo and looks for a bigger one on the station's own website when it is small.
+- Radio: a logo that only exists small, or is too wide, is shown neatly on a matching background instead of being stretched or cut off.
 - Radio: the player no longer shows stray symbols after a song's name, or "(MP3)" after a station's.
 - Radio: ads that say they are one can't be liked or added to a playlist, and are not sent to Last.fm.
 - Search looks tidier: the filters and the search settings are now one menu at the end of the search box, and recent searches are plain lines under it, with an X to remove the highlighted one.

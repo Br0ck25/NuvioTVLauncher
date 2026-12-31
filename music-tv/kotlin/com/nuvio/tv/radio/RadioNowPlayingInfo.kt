@@ -123,7 +123,7 @@ internal fun RadioCards(
     var onSong by remember { mutableStateOf(false) }
     val lost = remember(likeable) { !likeable && Snapshot.withoutReadObservation { onSong } }
     LaunchedEffect(lost) { if (lost) focusSoon(playFocus) }
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterVertically)) {
         CardOf(stringResource(R.string.radio_info_on_air), Modifier.onFocusChanged { onSong = it.hasFocus }, songButtons.takeIf { likeable }) {
             if (named == null) Line(stringResource(R.string.radio_like_no_song), MusicType.Body, MusicPalette.textSecondary, lines = 2)
             else {

@@ -83,7 +83,7 @@ private val lastPins = mutableMapOf<String, MenuApp>()
 private suspend fun loadGearPins(context: Context, ids: List<String>): List<MenuApp> {
     RadioLogos.init(context)
     return ids.mapNotNull { id ->
-        val pin = RadioGearPins.station(context, id)?.let { MenuApp(id, it.name, null, glyph = false, picture = RadioLogos.logoFor(it)) } ?: launcherApps(context).menuApp(id)
+        val pin = RadioGearPins.station(context, id)?.let { MenuApp(id, it.name, null, glyph = false, picture = RadioLogos.pictureFor(it)) } ?: launcherApps(context).menuApp(id)
         if (pin == null) lastPins.remove(id) else lastPins[id] = pin
         pin
     }

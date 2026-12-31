@@ -559,6 +559,11 @@ class MusicNowPlayingWideTest {
         asTelevision()
         openStation("Justice, Tame Impala, SZA, and a Whole Orchestra - $long")
         screen.picture(compose, "tv radio")
+        // The two cards are in the middle of the cover's height: from 123 px down to 14 dp over the station's name. In px, as Music's parts differ in scale.
+        val name = compose.onNodeWithText("CFNY 102.1 \"The Edge\" Toronto, ON").fetchSemanticsNode()
+        val coverMiddle = (123f + name.boundsInRoot.top - with(name.layoutInfo.density) { 14.dp.toPx() }) / 2
+        val cardsMiddle = listOf("Like", "Favorite").map { compose.onNodeWithContentDescription(it).fetchSemanticsNode().boundsInRoot.center.y }.average().toFloat()
+        assertEquals("The cards' middle and the cover's", coverMiddle, cardsMiddle, 5f)
         compose.onNodeWithText("Info").assertDoesNotExist()
         compose.onNodeWithText("(MP3)", substring = true).assertDoesNotExist()
         compose.assertNothingCutOff { settle() }

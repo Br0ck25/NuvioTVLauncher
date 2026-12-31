@@ -6,7 +6,10 @@
  */
 package com.nuvio.tv.music
 
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.focusGroup
@@ -264,6 +267,7 @@ internal fun MusicNowPlayingScreen(
     settings?.invoke(MenuBar(settingsAt, phoneButton.takeIf { onPhone } ?: settingsButton))
 
     var artEnds by remember { mutableFloatStateOf(0f) }
+    var artHeight by remember { mutableIntStateOf(0) }
     val artwork: @Composable (Modifier) -> Unit = { width ->
         androidx.compose.foundation.layout.BoxWithConstraints(
             width,
@@ -275,7 +279,7 @@ internal fun MusicNowPlayingScreen(
             val art = (if (constraints.hasBoundedHeight) minOf(sizes.art, maxHeight - 12.dp, maxWidth / 1.07f) else sizes.art).coerceAtLeast(140.dp)
             val f = art / 300.dp
             Box(
-                Modifier.size(art).onGloballyPositioned { artEnds = it.boundsInRoot().bottom },
+                Modifier.size(art).onGloballyPositioned { artEnds = it.boundsInRoot().bottom; artHeight = it.size.height },
                 contentAlignment = Alignment.Center
             ) {
                 MusicVinyl(
@@ -460,8 +464,8 @@ internal fun MusicNowPlayingScreen(
                 panel = { shape ->
                     if (station != null) RadioCards(
                         station, stationFocus, playFocus, songButtons, { MusicStationButtons(station) },
-                        // On a sideways phone they come right under Pause and its name.
-                        shape.padding(top = if (sizes.scrolls) 12.dp else 0.dp).focusProperties { onExit = { if (requestedFocusDirection == FocusDirection.Down) playFocus.tryRequestFocus() } }.focusGroup()
+                        // In the middle of the cover's height; on a sideways phone they come right under Pause and its name.
+                        (if (sizes.scrolls) shape.padding(top = 12.dp) else shape.wrapContentHeight(Alignment.Top).heightIn(min = with(LocalDensity.current) { artHeight.toDp() })).focusProperties { onExit = { if (requestedFocusDirection == FocusDirection.Down) playFocus.tryRequestFocus() } }.focusGroup()
                     ) else Column(shape) {
                         Row(
                             Modifier.fillMaxWidth().then(if (nowTab == NowPlayingTab.LYRICS) Modifier.remoteStep(Key.DirectionDown) { lyricsFocus.tryRequestFocus() || sourceFocus.tryRequestFocus() || seekFocus.tryRequestFocus() || playFocus.tryRequestFocus() } else Modifier),

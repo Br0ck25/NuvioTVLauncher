@@ -80,7 +80,7 @@ internal fun radioRowCards(source: String): List<SavedCard> {
             val now = live?.takeIf { it.stationId == RadioStation.ID_PREFIX + station.id }
             val play = { RadioPlayback.play(context, stations, index) }
             actionCard(
-                context, "$source/${station.id}", station.name, RadioLogos.logoFor(station, logos), station.place.ifBlank { null },
+                context, "$source/${station.id}", station.name, RadioLogos.pictureFor(station, logos), station.place.ifBlank { null },
                 background = now?.backdrop ?: glows[station.id],
                 does = MusicCardActions(play) { MusicItemMenu.openStation(station, fromHome = true, play = play) }
             ).copy(
