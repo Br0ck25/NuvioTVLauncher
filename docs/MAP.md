@@ -2621,6 +2621,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicMenusTest.kt`: MusicMenusTest, MusicMenusGermanTest
 - `MusicNowPlayingWideTest.kt`: MusicNowPlayingWideTest
 - `MusicPagesTest.kt`: MusicPagesTest
+- `MusicPhoneSetupTest.kt`: MusicPhoneSetupTest
 - `MusicRadioHeartTest.kt`: MusicRadioHeartTest
 - `MusicRemoteTest.kt`: MusicRemoteTest
 - `MusicSavingTest.kt`: MusicSavingTest
@@ -2632,6 +2633,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicSpotifyPageTest.kt`: MusicSpotifyPageTest
 - `MusicSpotifySameSongTest.kt`: MusicSpotifySameSongTest
 - `MusicStreamRefreshTest.kt`: MusicStreamRefreshTest
+- `MusicTypingTest.kt`: MusicTypingTest
 - `MusicUprightTest.kt`: MusicUprightTest, MusicUprightSmallTest, MusicUprightTabletTest
 - `MusicVideoSessionTest.kt`: MusicVideoSessionTest
 - `SpotifyLibraryTest.kt`: SpotifyLibraryTest
