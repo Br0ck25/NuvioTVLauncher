@@ -639,12 +639,14 @@ A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 1
 
 ## Control edges
 
-Light edge of a small control at rest (`skinControlBorder`). 4 in 4 files.
+Light edge of a small control at rest (`skinControlBorder`). 5 in 5 files.
 
 - `ui/components/`
   - `NuvioRowParts.kt`
   - `NuvioTabs.kt`
   - `NuvioTile.kt`
+- `ui/screens/discover/`
+  - `DiscoverPageParts.kt`
 - `music/`
   - `MusicControls.kt`
 
@@ -730,7 +732,7 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 185 in 85 files.
+Other values of the theme (`NuvioTheme.skin`). 186 in 85 files.
 
 - `./`
   - `MainActivity.kt`
@@ -757,7 +759,7 @@ Other values of the theme (`NuvioTheme.skin`). 185 in 85 files.
   - `HeroMetaBadges.kt` ×4
   - `InstalledAppCard.kt` ×3
   - `LightweightCard.kt`
-  - `NuvioButtons.kt` ×2
+  - `NuvioButtons.kt` ×3
   - `NuvioDialog.kt` ×2
   - `NuvioDropDown.kt` ×9
   - `NuvioMenu.kt` ×3

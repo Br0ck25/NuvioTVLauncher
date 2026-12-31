@@ -8,7 +8,9 @@ import com.nuvio.tv.ui.components.knownToMenu
 import com.nuvio.tv.ui.components.NuvioMenuRow
 import androidx.compose.ui.semantics.selected
 import com.nuvio.tv.ui.components.NuvioTile
+import com.nuvio.tv.ui.components.skinControlBorder
 import com.nuvio.tv.ui.components.skinControlRing
+import com.nuvio.tv.ui.components.skinRestFill
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -229,9 +231,9 @@ internal fun DiscoverCircle(
                 },
             shape = CardDefaults.shape(CircleShape),
             scale = CardDefaults.scale(focusedScale = MUI_BUTTON_LIFT),
-            colors = discoverCardColors(NuvioTheme.colors.TextPrimary.copy(alpha = .08f), NuvioTheme.colors.TextPrimary),
+            colors = discoverCardColors(skinRestFill(NuvioTheme.colors.TextPrimary.copy(alpha = .08f)), NuvioTheme.colors.TextPrimary),
             border = CardDefaults.border(
-                border = if (on) Border(BorderStroke(NuvioTheme.spacing.xxs, NuvioTheme.colors.Secondary), shape = CircleShape) else Border.None,
+                border = if (on) Border(BorderStroke(NuvioTheme.spacing.xxs, NuvioTheme.colors.Secondary), shape = CircleShape) else skinControlBorder(CircleShape),
                 focusedBorder = Border.None
             )
         ) {

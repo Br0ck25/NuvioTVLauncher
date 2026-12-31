@@ -6,6 +6,8 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Glass theme: the side menu, quick settings, menus and player panels are now the same dark glass as the Classic side menu, with a faint edge instead of a bright outline.
+- Glass theme: buttons, tabs and tiles stand out more on a black page, including Play, Library, Rate and Add to Channel on Discover.
 - nuTube on phones: the video's settings menu is one list, without More, and When It Ends can be read in full. Held sideways it leaves out what the upright page already has: the channel, description, download and Hide This Channel. Tablets held sideways keep those.
 - Phones held sideways: a menu's title stays at the top while its rows scroll.
 - Material theme: new look, closer to a Pixel. Menus are nearly black instead of bright, and the side menu, the tabs and the settings menus each have a pastel of their own.

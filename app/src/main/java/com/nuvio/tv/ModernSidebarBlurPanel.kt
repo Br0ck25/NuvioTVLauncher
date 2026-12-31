@@ -71,6 +71,7 @@ import com.nuvio.tv.ui.components.darkGlassPanel
 import com.nuvio.tv.ui.components.skinNavContent
 import com.nuvio.tv.ui.components.skinNavFill
 import com.nuvio.tv.ui.components.skinPanel
+import com.nuvio.tv.ui.theme.DarkGlass
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.theme.accentBrush
 import androidx.compose.ui.graphics.BlendMode
@@ -146,9 +147,9 @@ internal fun ModernSidebarBlurPanel(
     val bgElevated = colors.BackgroundElevated
     val borderBase = colors.Border
     val isAmoledBlack = bgElevated == Color.Black
-    val panelBaseColor = if (isAmoledBlack) Color.Black else Color(0xFF161618)
+    val panelBaseColor = if (isAmoledBlack) Color.Black else DarkGlass.Tint
     val panelAlpha = when {
-        blurEnabled -> 0.65f
+        blurEnabled -> DarkGlass.OVER_BLUR
         isAmoledBlack -> 1f
         else -> 0.97f
     }

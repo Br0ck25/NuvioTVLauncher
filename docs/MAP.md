@@ -1416,7 +1416,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MyThemes.kt`: MyTheme, MyThemes
 - `NuvioButtonColors.kt`: NuvioButtonColors
 - `NuvioSkin.kt`: SkinPanel, SkinNavEntry, SkinPageColors, SkinParts, NuvioSkin, SkinFont, SkinPaletteSpec, SkinPanelSpec, SkinNavSpec, SkinPagesSpec, +2
-- `SeeThrough.kt`: faded(), solidCardColor
+- `SeeThrough.kt`: faded(), DarkGlass, solidCardColor
 - `SkinReadable.kt`: contrast(), asSurface(), readable(), ReadableOn
 - `SkinTone.kt`: SkinTone, SkinHue, SkinPaint, SkinPageLight, SkinToneMixer, readable(), hue(), seenHue(), pastelOf(), isGrey()
 - `ThemeFile.kt`: UserTheme, ReadTheme, ThemeFile, ToneWords
