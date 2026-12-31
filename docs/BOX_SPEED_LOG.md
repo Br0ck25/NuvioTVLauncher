@@ -5,7 +5,8 @@ on builds made with `second-tools/build.sh`.
 
 ## Where I am
 
-Areas 1 to 4 have met their goals. Next: the second round (title pages, nuTube, Music, idle work and storage, memory over
+Areas 1 to 4 are done. Two numbers sit just outside their goal: scrolling the guide, 6% slow frames [5-7] (goal: under 5), and
+Settings, 95th 103 ms (goal: under 100). Next: the second round (title pages, nuTube, Music, idle work and storage, memory over
 hours, playback start).
 
 ## How the numbers are made
