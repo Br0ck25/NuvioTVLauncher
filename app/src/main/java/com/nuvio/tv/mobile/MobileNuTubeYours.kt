@@ -1,10 +1,12 @@
 package com.nuvio.tv.mobile
 
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -17,7 +19,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.ThumbUp
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
@@ -48,30 +49,20 @@ import com.nuvio.tv.youtube.openYours
 import com.nuvio.tv.youtube.quickLike
 import com.nuvio.tv.youtube.rememberNuTubeHomeCardWidth
 
-/** The You page's top: who is signed in, and the downloads. [manage] is for the accounts; the settings are behind the gear in the line above. */
+/** Your downloads, over the Library's lists. */
 @Composable
-internal fun MobileNuTubeYou(picture: String?, name: String?, onDownloads: () -> Unit, manage: @Composable () -> Unit) = Column {
-    Row(
-        Modifier.fillMaxWidth().padding(horizontal = NUTUBE_EDGE, vertical = NuvioTheme.spacing.md),
-        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg), verticalAlignment = Alignment.CenterVertically
-    ) {
-        ChannelPicture(picture, name.orEmpty(), 64.dp)
-        NuvioSectionHeading(name.orEmpty(), Modifier.weight(1f))
-        manage()
-    }
-    Row(
-        Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onDownloads).padding(horizontal = NUTUBE_EDGE, vertical = NuvioTheme.spacing.lg),
-        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg), verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(Icons.Default.Download, contentDescription = null, tint = NuvioTheme.colors.TextPrimary, modifier = Modifier.size(24.dp))
-        Text(stringResource(R.string.nutube_dl_downloads), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextPrimary)
-        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = NuvioTheme.colors.TextSecondary)
-    }
+internal fun NuTubeDownloadsRow(onDownloads: () -> Unit) = Row(
+    Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onDownloads).padding(horizontal = NUTUBE_EDGE, vertical = NuvioTheme.spacing.lg),
+    horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg), verticalAlignment = Alignment.CenterVertically
+) {
+    Icon(Icons.Default.Download, contentDescription = null, tint = NuvioTheme.colors.TextPrimary, modifier = Modifier.size(24.dp))
+    Text(stringResource(R.string.nutube_dl_downloads), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextPrimary)
+    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = NuvioTheme.colors.TextSecondary)
 }
 
-/** A row's heading on the You page; See All opens the whole list. */
+/** A row's heading in the Library; See All opens the whole list. */
 @Composable
-internal fun YouHeading(title: String, all: YtYours, viewModel: YouTubeViewModel, modifier: Modifier) = Row(
+internal fun LibraryHeading(title: String, all: YtYours, viewModel: YouTubeViewModel, modifier: Modifier) = Row(
     modifier.fillMaxWidth().padding(top = NuvioTheme.spacing.md), verticalAlignment = Alignment.CenterVertically
 ) {
     NuvioSectionHeading(title, Modifier.weight(1f))
@@ -83,7 +74,7 @@ internal fun YouHeading(title: String, all: YtYours, viewModel: YouTubeViewModel
 
 /** Small cards in a row that scrolls sideways. */
 @Composable
-internal fun YouCards(items: List<YtItem>, viewModel: YouTubeViewModel, onPlay: (YtItem) -> Unit) {
+internal fun LibraryCards(items: List<YtItem>, viewModel: YouTubeViewModel, onPlay: (YtItem) -> Unit) {
     val width = rememberNuTubeHomeCardWidth()
     LazyRow(contentPadding = PaddingValues(horizontal = FOCUS_ROOM)) {
         items(items, key = { it.videoId ?: it.title }) { item ->
@@ -92,14 +83,18 @@ internal fun YouCards(items: List<YtItem>, viewModel: YouTubeViewModel, onPlay: 
     }
 }
 
-/** The bell beside your picture, with a dot when your channels have something new since it was last opened. */
+/** The dot that says there is something new. */
 @Composable
-internal fun NuTubeBellButton(viewModel: YouTubeViewModel, /** The account has been looked up: before that YouTube has no answer. */ ready: Boolean, onOpen: () -> Unit) {
+private fun BoxScope.NewDot() = Box(Modifier.align(Alignment.TopEnd).padding(NuvioTheme.spacing.sm).size(10.dp).clip(CircleShape).background(NuvioTheme.colors.Secondary))
+
+/** Your picture at the right of nuTube's top line, which opens the settings, with a dot when your channels have something new since you last looked. The gear stands in for it when there is none. */
+@Composable
+internal fun NuTubePictureButton(viewModel: YouTubeViewModel, /** Signed in, and the account has been looked up. */ ready: Boolean, picture: String?, modifier: Modifier, downFocus: FocusRequester?, onClick: () -> Unit) {
     LaunchedEffect(ready) { if (ready) viewModel.checkBell() }
     val new by viewModel.bellNew.collectAsState()
     Box {
-        IconChip(Icons.Default.Notifications, stringResource(R.string.nutube_new_videos)) { onOpen(); viewModel.openYours(YtYours.BELL) }
-        if (new) Box(Modifier.align(Alignment.TopEnd).padding(NuvioTheme.spacing.sm).size(10.dp).clip(CircleShape).background(NuvioTheme.colors.Secondary))
+        IconChip(Icons.Default.Settings, stringResource(R.string.nutube_settings_title), downFocusRequester = downFocus, pictureUrl = picture, modifier = modifier, onClick = onClick)
+        if (new && ready) NewDot()
     }
 }
 

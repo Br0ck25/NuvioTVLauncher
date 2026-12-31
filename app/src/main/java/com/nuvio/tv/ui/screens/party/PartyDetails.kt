@@ -2,6 +2,9 @@
 
 package com.nuvio.tv.ui.screens.party
 
+import com.nuvio.tv.core.party.PartyChatGuest
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
@@ -60,6 +63,10 @@ import com.nuvio.tv.ui.components.OpenLinkButton
 import com.nuvio.tv.R
 import com.nuvio.tv.core.party.ActiveParty
 import com.nuvio.tv.core.party.PartyMember
+import com.nuvio.tv.core.party.formatPartyCode
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
+import com.nuvio.tv.youtube.shareLink
+import androidx.compose.ui.platform.LocalContext
 import com.nuvio.tv.core.qr.QrCodeGenerator
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.screens.detail.formatPlaybackTime
@@ -118,6 +125,7 @@ internal fun MembersSection(
     onRemove: (PartyMember) -> Unit,
     modifier: Modifier = Modifier,
     selfBehindMs: Long? = null,
+    guests: List<PartyChatGuest> = emptyList(),
 ) {
     val initialIds = remember { party.members.map { it.id }.toSet() }
     var memberToRemove by remember { mutableStateOf<PartyMember?>(null) }
@@ -158,6 +166,7 @@ internal fun MembersSection(
                 }
             }
         }
+        Guests(party, guests)
         if (party.members.size < party.maxMembers) {
             PartyRow(onClick = { inviting = true }) {
                 OpenSeat(size = 44.dp)
@@ -184,6 +193,27 @@ internal fun MembersSection(
     }
     if (inviting) {
         InviteDialog(code = party.code, link = party.inviteLink, onDismiss = { inviting = false })
+    }
+}
+
+/** Those who chat from a TV's web page: small and side by side, as they have no seat and there is nothing to press. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun Guests(party: ActiveParty, guests: List<PartyChatGuest>) {
+    if (guests.isEmpty()) return
+    Column(Modifier.fillMaxWidth().padding(vertical = NuvioTheme.spacing.sm), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+        Text(stringResource(R.string.party_chat_guests), style = MaterialTheme.typography.labelLarge, color = NuvioTheme.colors.TextTertiary)
+        FlowRow(Modifier.padding(horizontal = 18.dp), Arrangement.spacedBy(NuvioTheme.spacing.lg), Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+            guests.forEach { guest ->
+                Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm), verticalAlignment = Alignment.CenterVertically) {
+                    PartyAvatar(guest.name, null, partyColorOf(guest.name), size = 28.dp)
+                    Text(
+                        partyName(guest.name, party.member(guest.memberId)?.displayName), Modifier.weight(1f, fill = false),
+                        style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
+        }
     }
 }
 
@@ -391,7 +421,7 @@ internal fun PartyActions(
         if (onTv) PartyMessagesRow()
         SettingsActionRow(
             title = stringResource(R.string.party_leave),
-            subtitle = null,
+            subtitle = if (party.members.size > 1) stringResource(R.string.party_leave_help) else null,
             onClick = onLeave,
             leadingIcon = Icons.AutoMirrored.Rounded.Logout,
         )
@@ -449,6 +479,11 @@ internal fun ConfirmDialog(
     }
 }
 
+/** What goes to a friend with the party's [link]. */
+@Composable
+internal fun partyInvitation(code: String, link: String): String =
+    "${stringResource(R.string.party_share_text)}\n$link\n${stringResource(R.string.party_code_label)}: ${formatPartyCode(code)}"
+
 @Composable
 private fun InviteDialog(
     code: String,
@@ -460,6 +495,7 @@ private fun InviteDialog(
         runCatching { QrCodeGenerator.generate(link, 420, margin = 1) }.getOrNull()
     }
     LaunchedEffect(Unit) { closeFocusRequester.requestFocusAfterFrames() }
+    val phone = rememberIsPhoneDevice()
     NuvioDialog(
         onDismiss = onDismiss,
         title = stringResource(R.string.party_open_seat),
@@ -474,7 +510,7 @@ private fun InviteDialog(
                     bitmap = qr.asImageBitmap(),
                     contentDescription = stringResource(R.string.party_invite_qr),
                     modifier = Modifier
-                        .size(168.dp)
+                        .size(if (phone) 120.dp else 168.dp)
                         .clip(RoundedCornerShape(NuvioTheme.radii.md)),
                 )
             }
@@ -487,7 +523,7 @@ private fun InviteDialog(
                     style = MaterialTheme.typography.titleMedium,
                     color = NuvioTheme.colors.TextPrimary,
                 )
-                CodeSlots(code = code, slotHeight = 52.dp, textStyle = MaterialTheme.typography.headlineMedium)
+                CodeSlots(code = code, slotHeight = 52.dp, textStyle = if (phone) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineMedium)
                 Text(
                     text = stringResource(R.string.party_invite_share),
                     style = MaterialTheme.typography.bodySmall,
@@ -496,7 +532,12 @@ private fun InviteDialog(
             }
         }
         SettingsDialogActionRow {
-            OpenLinkButton(link)
+            if (phone) {
+                val context = LocalContext.current
+                val words = partyInvitation(code, link)
+                val title = stringResource(R.string.party_title)
+                SettingsDialogActionButton(stringResource(R.string.nutube_share), { context.shareLink(words, title) })
+            } else OpenLinkButton(link)
             Box(modifier = Modifier.focusRequester(closeFocusRequester)) {
                 SettingsDialogActionButton(
                     text = stringResource(R.string.action_close),

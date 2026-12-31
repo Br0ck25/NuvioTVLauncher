@@ -329,8 +329,6 @@
     <string name="music_phone_starting">"Εκκίνηση σύνδεσης με τηλέφωνο…"</string>
     <string name="music_or_type_here">"Ή πληκτρολογήστε εδώ"</string>
     <string name="music_navidrome_playlist">"Λίστα Navidrome"</string>
-    <string name="music_party_more_waiting">"+%1$d ακόμη σε αναμονή"</string>
-    <string name="music_party_approval_on">"Έγκριση: Ενεργή"</string>
     <string name="music_party_start_title">"Ξεκινήστε πάρτι ακρόασης"</string>
     <string name="music_party_queue_starts">"Η ουρά ξεκινά όταν ένας καλεσμένος προσθέσει κάτι."</string>
     <string name="music_party_open_guests">"Ανοιχτό σε καλεσμένους"</string>
@@ -339,14 +337,12 @@
     <string name="music_party_connect_wifi">"Συνδέστε την TV σε Wi-Fi ή Ethernet."</string>
     <string name="music_party_end">"Λήξη πάρτι"</string>
     <string name="music_party_added_count">"Προστέθηκαν %1$d"</string>
-    <string name="music_party_requests">"Αιτήματα"</string>
     <string name="music_party_nothing_queued">"Η ουρά είναι άδεια. Οι καλεσμένοι μπορούν να προσθέσουν το επόμενο."</string>
     <string name="music_party_lock">"Κλείδωμα"</string>
     <string name="music_party_no_network">"Χωρίς διεύθυνση δικτύου"</string>
     <string name="music_party_step_scan_help">"Στρέψτε την κάμερα του τηλεφώνου στην TV."</string>
     <string name="music_party_locked_status">"Οι προσθήκες κλειδώθηκαν"</string>
     <string name="music_party_start_help">"Οι καλεσμένοι σαρώνουν έναν κωδικό QR, ψάχνουν στον κατάλογο από το τηλέφωνό τους και προσθέτουν τραγούδια στην ουρά αυτής της TV. Χωρίς εφαρμογή ή λογαριασμό."</string>
-    <string name="music_party_approve_decline">"Έγκριση ή απόρριψη"</string>
     <string name="music_party_scan_join">"Σαρώστε για συμμετοχή"</string>
     <string name="music_party_qr">"Κωδικός QR συμμετοχής στο πάρτι"</string>
     <string name="music_party_waiting_first">"Αναμονή για το πρώτο τραγούδι."</string>
@@ -355,7 +351,6 @@
     <string name="music_party_select_trash">"Επιλογή για αναπαραγωγή · κάδος για αφαίρεση"</string>
     <string name="music_party_step_add_help">"Μπαίνει στην κοινή ουρά."</string>
     <string name="music_party_clear_up_next">"Εκκαθάριση επόμενων"</string>
-    <string name="music_party_approval_off">"Έγκριση: Ανενεργή"</string>
     <string name="music_new_qr">"Νέος QR"</string>
     <string name="music_phone_wifi_help">"Προσβάσιμο μόνο στο ίδιο Wi-Fi. Ο σύνδεσμος λήγει σε πέντε λεπτά."</string>
     <string name="music_phone_scan_help">"Σαρώστε τον κωδικό και συμπληρώστε τη φόρμα στο τηλέφωνο. Η TV κρατά και τη φόρμα που πληκτρολογήσατε."</string>
@@ -385,8 +380,6 @@
     <string name="music_discover_fans_sub">"Καλλιτέχνες κοντά σε όσους ακούτε, που δεν έχετε ακούσει ακόμη"</string>
     <string name="music_screen_youtube_account">"Λογαριασμός YouTube Music"</string>
     <string name="music_navidrome_albums">"Άλμπουμ"</string>
-    <string name="music_party_approve">"Έγκριση: %1$s"</string>
-    <string name="music_party_decline">"Απόρριψη: %1$s"</string>
     <plurals name="music_track_count">
         <item quantity="one">"%1$d κομμάτι"</item>
         <item quantity="other">"%1$d κομμάτια"</item>
@@ -442,7 +435,6 @@
     <string name="music_navidrome_saved">"Το \"%1$s\" αποθηκεύτηκε στη Βιβλιοθήκη."</string>
     <string name="music_link_expired">"Ο σύνδεσμος τηλεφώνου έληξε. Εμφανίστε νέο κωδικό QR."</string>
     <string name="music_no_network">"Δεν βρέθηκε διεύθυνση δικτύου. Συνδέστε την TV σε Wi-Fi ή Ethernet."</string>
-    <string name="music_party_added_by">"Από: %1$s"</string>
     <string name="music_party_remove_queue">"Αφαίρεση από την ουρά"</string>
     <string name="music_player_no_radio">"Δεν βρέθηκαν κομμάτια ραδιοφώνου."</string>
     <string name="music_player_playback_failed">"Η αναπαραγωγή απέτυχε: %1$s"</string>

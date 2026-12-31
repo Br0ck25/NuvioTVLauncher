@@ -8,7 +8,7 @@ import org.json.JSONObject
 
 /** Groups of eligible settings controlled by Setup Sync. */
 enum class SyncPart(val label: String, val description: String, val defaultOn: Boolean) {
-    LOGINS("Playlists and logins", "Your IPTV links, usernames and passwords. Your Spotify sign-in too.", true),
+    LOGINS("Playlists and logins", "Your IPTV links, usernames and passwords. Your Spotify, Jellyfin, Emby and Plex sign-ins too.", true),
     VPN("VPN profiles and protection", "VPN configurations, selected profile and automatic protection scope.", true),
     FAVORITES("Favorites and groups", "Favorite channels, hidden channels and group order.", true),
     HOME_ROWS("Home rows", "Live TV, Sports and On Demand rows you added to Home. Shared with your phone too.", true),
@@ -105,7 +105,7 @@ internal class SyncParts(private val store: SharedPreferences) {
         local.keys().forEach { k ->
             if (DeviceSettingsBackup.isRecordingOptimization(k)) return@forEach
             val base = k.replace(PROFILE_SUFFIX, "")
-            val takeSaved = !DiscoverSync.combines(k) && !MusicListMerge.combines(k) && base != "playlists" && base != "epg_sources" &&
+            val takeSaved = !DiscoverSync.combines(k) && !MusicListMerge.combines(k) && !MediaServerMerge.combines(k) && base != "playlists" && base != "epg_sources" &&
                 partOf(k)?.let { it in fresh } == true && remote.has(k)
             out.put(k, when {
                 !takeSaved -> local.get(k)
@@ -149,7 +149,7 @@ internal class SyncParts(private val store: SharedPreferences) {
         private const val HOME_ROWS_SEEN = "sync_part_home_rows_seen"
         private val PROFILE_SUFFIX = Regex("""_p\d+$""")
 
-        private val LOGIN_KEYS = setOf("playlists", "epg_sources", "own_playlist_profiles", "playlist_accounts", "epg_overrides", "network_folder", "usenet_sources_v1")
+        private val LOGIN_KEYS = setOf("playlists", "epg_sources", "own_playlist_profiles", "playlist_accounts", "epg_overrides", "network_folder", "network_folder_profiles", "usenet_sources_v1")
         private val FAVORITE_KEYS = setOf(
             "favorites", "hidden_channels", "hidden_groups", "hidden_playlists", "channel_names", "channel_logos", "channel_numbers",
             "group_names", "group_order", "custom_groups", "channel_order", "channel_copies", "channel_backups", "channel_not_backups", "channel_audio",
@@ -189,7 +189,7 @@ internal class SyncParts(private val store: SharedPreferences) {
             val base = key.replace(PROFILE_SUFFIX, "")
             return when {
                 DeviceSettingsBackup.isRecordingOptimization(key) -> null
-                MusicListMerge.isSignIn(key) -> SyncPart.LOGINS
+                MusicListMerge.isSignIn(key) || MediaServerMerge.combines(key) -> SyncPart.LOGINS
                 LauncherSettingsSync.isKey(key) -> SyncPart.LAUNCHER
                 DiscoverSync.isKey(key) -> SyncPart.DISCOVER
                 base == AccountSwitches.KEY -> null

@@ -425,6 +425,8 @@
     <string name="iptv_settings_this_device">"Dit apparaat"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"een schijf die niet is aangesloten"</string>
     <string name="iptv_settings_save_recordings_to">"Opnames opslaan op"</string>
+    <string name="iptv_settings_own_recording_folder">"Eigen opnamemap voor dit profiel"</string>
+    <string name="iptv_settings_own_recording_folder_note">"Zet aan om een map of netwerkshare te kiezen waarop alleen dit profiel opneemt. Bestaande opnames blijven waar ze zijn."</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"De gekozen schijf is niet aangesloten: opnames gaan naar dit apparaat tot hij terug is"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"Waar nieuwe opnames heen gaan. Om bestaande opnames te verplaatsen, houd je OK ingedrukt op een opname in Opnames en kies je Verplaatsen naar."</string>
     <string name="iptv_settings_start_recording_early">"Eerder beginnen met opnemen"</string>
@@ -627,7 +629,7 @@
     <string name="iptv_settings_backdrop_graphite">"Grafiet"</string>
     <string name="iptv_settings_backdrop_match_theme">"Zoals het thema"</string>
     <string name="iptv_settings_sync_logins">"Playlists en logins"</string>
-    <string name="iptv_settings_sync_logins_description">"Je IPTV-links, gebruikersnamen en wachtwoorden. Ook je Spotify-aanmelding."</string>
+    <string name="iptv_settings_sync_logins_description">"Je IPTV-links, gebruikersnamen en wachtwoorden. Ook je aanmeldingen bij Spotify, Jellyfin, Emby en Plex."</string>
     <string name="iptv_settings_sync_vpn">"VPN-profielen en bescherming"</string>
     <string name="iptv_settings_sync_vpn_description">"VPN-configuraties, gekozen profiel en reikwijdte van de automatische bescherming."</string>
     <string name="iptv_settings_sync_favorites">"Favorieten en groepen"</string>
@@ -752,8 +754,11 @@
     <string name="phone_menu_bar">"Menubalk"</string>
     <string name="phone_sync_menu_bar">"Menubalk synchroniseren met tv"</string>
     <string name="phone_app_bar">"Contextuele menubalk"</string>
-    <string name="phone_app_bar_sub">"In nuTube en Muziek toont de balk de pagina’s van die app. Alle pagina’s van Nuvio staan onder Meer."</string>
-    <string name="phone_search_nuvio">"Zoeken in Nuvio"</string>
+    <string name="phone_app_bar_sub">"In nuTube en Muziek heeft de balk de startpagina, het zoeken en de bibliotheek van die app. Alle pagina’s van Nuvio staan onder Menu. Houd de startpagina of zoeken ingedrukt om die van Nuvio te openen."</string>
+    <string name="phone_nuvio_search">"Zoeken van Nuvio"</string>
+    <string name="phone_nuvio_home">"Startpagina van Nuvio"</string>
+    <string name="phone_nuvio_library">"Bibliotheek van Nuvio"</string>
+    <string name="phone_app_menu">"Menu"</string>
     <string name="phone_same_menu_on">"Dit apparaat en je tv delen dezelfde pagina's, volgorde en openingspagina."</string>
     <string name="phone_last_profile_sub">Slaat de profielkeuze over en opent het profiel dat het laatst op dit apparaat is gebruikt. Je tv houdt zijn eigen keuze.</string>
     <string name="phone_same_menu_off">"Dit apparaat heeft eigen pagina's, een eigen volgorde en openingspagina."</string>

@@ -4,7 +4,7 @@
     <string name="music_tab_library">Biblioteca</string>
     <string name="music_tab_local">Local</string>
     <string name="music_tab_search">Pesquisar</string>
-    <string name="music_sidebar_party">Festa</string>
+    <string name="music_sidebar_party">Festa de audição</string>
     <string name="music_sidebar_integrations">Integrações</string>
     <string name="music_section_jump_back_in">Continuar</string>
     <string name="music_section_songs_you_love">As suas músicas favoritas</string>
@@ -274,9 +274,7 @@
     <string name="music_navidrome_playlist">"Playlist Navidrome"</string>
     <string name="music_webdav_connect_button">"Ligar"</string>
     <string name="music_refresh">"Atualizar"</string>
-    <string name="music_party_more_waiting">"+%1$d à espera"</string>
     <string name="music_party_unlock">"Desbloquear"</string>
-    <string name="music_party_approval_on">"Aprovação: ativada"</string>
     <string name="music_party_start_title">"Iniciar uma festa de audição"</string>
     <string name="music_party_queue_starts">"A fila começa quando um convidado adiciona algo."</string>
     <string name="music_party_open_guests">"Aberto a convidados"</string>
@@ -286,7 +284,6 @@
     <string name="music_party_connect_wifi">"Ligue a TV ao Wi-Fi ou Ethernet."</string>
     <string name="music_party_end">"Terminar festa"</string>
     <string name="music_party_added_count">"%1$d adicionadas"</string>
-    <string name="music_party_requests">"Pedidos"</string>
     <string name="music_party_nothing_queued">"Nada na fila. Os convidados podem adicionar a próxima."</string>
     <string name="music_party_lock">"Bloquear"</string>
     <string name="music_party_no_network">"Sem endereço de rede"</string>
@@ -295,7 +292,6 @@
     <string name="music_party_locked_status">"Adições bloqueadas"</string>
     <string name="music_party_start_help">"Os convidados digitalizam um código QR, pesquisam o catálogo de música no telefone e adicionam músicas à fila desta TV. Não é necessária app nem conta."</string>
     <string name="music_party_start_help_touch">"Os convidados digitalizam o código neste telefone, pesquisam o catálogo de música no deles e adicionam músicas à fila. Não é necessária app nem conta."</string>
-    <string name="music_party_approve_decline">"Aprovar ou recusar"</string>
     <string name="music_party_scan_join">"Digitalize para entrar"</string>
     <string name="music_party_skip">"Saltar"</string>
     <string name="music_party_qr">"Código QR para entrar na festa"</string>
@@ -305,7 +301,6 @@
     <string name="music_party_select_trash">"Selecione para reproduzir · caixote para remover"</string>
     <string name="music_party_step_add_help">"Entra na fila partilhada."</string>
     <string name="music_party_clear_up_next">"Limpar a fila"</string>
-    <string name="music_party_approval_off">"Aprovação: desativada"</string>
     <string name="music_new_qr">"Novo QR"</string>
     <string name="music_phone_wifi_help">"Acessível apenas na mesma Wi-Fi. Este link expira após cinco minutos."</string>
     <string name="music_done">"Concluído"</string>
@@ -344,8 +339,6 @@
     <string name="music_navidrome_albums">"Álbuns"</string>
     <string name="music_navidrome_playlists">"Playlists"</string>
     <string name="music_play">"Reproduzir"</string>
-    <string name="music_party_approve">"Aprovar %1$s"</string>
-    <string name="music_party_decline">"Recusar %1$s"</string>
     <string name="music_back">"Voltar"</string>
     <string name="music_error_something">"Algo correu mal"</string>
     <string name="music_error_try_again">"Tentar novamente"</string>
@@ -397,7 +390,9 @@
     <string name="music_navidrome_connected_as">"Ligado como %1$s"</string>
     <string name="music_link_expired">"O link do telemóvel expirou. Mostre um novo código QR."</string>
     <string name="music_no_network">"Nenhum endereço de rede encontrado. Ligue a TV a Wi-Fi ou Ethernet."</string>
-    <string name="music_party_added_by">"Adicionada por %1$s"</string>
+    <string name="music_party_join_host">"Entrar na festa de audição de %1$s"</string>
+    <string name="music_party_join_host_help">"Adicione músicas no seu próprio Spotify"</string>
+    <string name="music_party_playlist_name">"Festa de audição de %1$s, %2$s"</string>
     <string name="music_party_remove_queue">"Remover da fila"</string>
     <string name="music_player_no_radio">"Não foram encontradas faixas de rádio."</string>
     <string name="music_player_playback_failed">"Falha na reprodução: %1$s"</string>
@@ -564,4 +559,19 @@
     <string name="music_latest_release">"Último lançamento"</string>
     <string name="music_about_artist">"Sobre o artista"</string>
     <string name="music_more_from">"Mais de %1$s"</string>
+    <string name="music_more_info">"Mais informações"</string>
+    <string name="music_party_starts_with">Começa com %1$s e a sua fila.</string>
+    <string name="music_party_options">Opções da festa de audição</string>
+    <string name="music_party_join">Entrar na festa</string>
+    <string name="music_party_my_playlist">A minha playlist</string>
+    <string name="music_party_bring_playlist">Traga a sua playlist</string>
+    <string name="music_party_bring_playlist_help">Cole o link de uma das suas playlists do Spotify. As músicas aparecem aqui e adiciona-as com um toque.</string>
+    <string name="music_party_playlist_link">Link da playlist</string>
+    <string name="music_party_show_songs">Mostrar as minhas músicas</string>
+    <string name="music_party_playlist_failed">Não foi possível abrir essa playlist. Confirme que é pública e copie o link novamente.</string>
+    <string name="music_party_other_playlist">Usar outra playlist</string>
+    <string name="music_party_in_queue">%1$s está na fila</string>
+    <string name="music_party_add_failed">Não foi possível adicionar %1$s. Tente outra música.</string>
+    <string name="music_party_vote_skip">Votar para saltar</string>
+    <string name="music_party_voted">Votou para saltar</string>
 </resources>

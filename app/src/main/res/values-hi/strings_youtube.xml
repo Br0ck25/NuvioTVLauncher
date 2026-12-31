@@ -174,6 +174,7 @@
     <string name="nutube_subscribe">"सब्सक्राइब करें"</string>
     <string name="nutube_label_subscribe">"सब्सक्राइब करें"</string>
     <string name="nutube_tab_subscriptions">"सब्सक्रिप्शन"</string>
+    <string name="nutube_tab_subs">"सब्स"</string>
     <string name="nutube_tab_shorts">"Shorts"</string>
     <string name="nutube_sign_in_title">"अपना YouTube अकाउंट लिंक करें"</string>
     <string name="nutube_sign_out_of">"%1$s से साइन आउट"</string>
@@ -209,7 +210,6 @@
     <string name="nutube_remove_from_history">देखने के इतिहास से हटाएँ</string>
     <string name="nutube_history_not_removed">YouTube ने इसे नहीं हटाया। थोड़ी देर में फिर कोशिश करें।</string>
     <string name="nutube_when_it_ends">खत्म होने पर</string>
-    <string name="nutube_you">आप</string>
     <string name="nutube_watch_later">बाद में देखें</string>
     <string name="nutube_liked_videos">पसंद किए गए वीडियो</string>
     <string name="nutube_new_videos">नए वीडियो</string>

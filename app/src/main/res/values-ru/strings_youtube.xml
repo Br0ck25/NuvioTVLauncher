@@ -2,6 +2,7 @@
 <resources>
     <string name="nutube_tab_home">Главная</string>
     <string name="nutube_tab_subscriptions">Подписки</string>
+    <string name="nutube_tab_subs">"Подписки"</string>
     <string name="nutube_tab_history">История</string>
     <string name="nutube_tab_playlists">Плейлисты</string>
     <string name="nutube_tab_live">Прямой эфир</string>
@@ -61,7 +62,6 @@
     <string name="nutube_remove_from_history">Удалить из истории просмотра</string>
     <string name="nutube_history_not_removed">YouTube не удалил видео. Попробуйте ещё раз чуть позже.</string>
     <string name="nutube_when_it_ends">Когда закончится</string>
-    <string name="nutube_you">Вы</string>
     <string name="nutube_watch_later">Смотреть позже</string>
     <string name="nutube_liked_videos">Понравившиеся видео</string>
     <string name="nutube_new_videos">Новые видео</string>

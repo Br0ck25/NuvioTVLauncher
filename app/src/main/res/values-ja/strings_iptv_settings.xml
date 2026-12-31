@@ -425,6 +425,8 @@
     <string name="iptv_settings_this_device">"この端末"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"接続されていないドライブ"</string>
     <string name="iptv_settings_save_recordings_to">"録画の保存先"</string>
+    <string name="iptv_settings_own_recording_folder">"このプロフィール専用の録画フォルダ"</string>
+    <string name="iptv_settings_own_recording_folder_note">"オンにすると、このプロフィールだけが録画を保存するフォルダまたはネットワーク共有を選べます。すでにある録画は今の場所に残ります。"</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"選んだドライブが接続されていません: 戻るまでこの端末に録画します"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"新しい録画の保存先。録画済みのものを移すには、録画で 1 つを OK 長押しして「移動」を選びます。"</string>
     <string name="iptv_settings_start_recording_early">"録画を早めに開始"</string>
@@ -637,7 +639,7 @@
     <string name="iptv_settings_backdrop_graphite">"グラファイト"</string>
     <string name="iptv_settings_backdrop_match_theme">"テーマに合わせる"</string>
     <string name="iptv_settings_sync_logins">"プレイリストとログイン情報"</string>
-    <string name="iptv_settings_sync_logins_description">"IPTV のリンク、ユーザー名、パスワード。Spotifyのログインも同期されます。"</string>
+    <string name="iptv_settings_sync_logins_description">"IPTV のリンク、ユーザー名、パスワード。Spotify、Jellyfin、Emby、Plexのログインも同期されます。"</string>
     <string name="iptv_settings_sync_vpn">"VPN プロファイルと保護"</string>
     <string name="iptv_settings_sync_vpn_description">"VPN の構成、選択中のプロファイル、自動保護の範囲。"</string>
     <string name="iptv_settings_sync_favorites">"お気に入りとグループ"</string>
@@ -751,8 +753,11 @@
     <string name="phone_menu_bar">"メニューバー"</string>
     <string name="phone_sync_menu_bar">"メニューバーをテレビと同期"</string>
     <string name="phone_app_bar">"アプリ別メニューバー"</string>
-    <string name="phone_app_bar_sub">"nuTube とミュージックでは、バーにそのアプリのページが表示されます。Nuvio のページはすべて「その他」にあります。"</string>
-    <string name="phone_search_nuvio">"Nuvio を検索"</string>
+    <string name="phone_app_bar_sub">"nuTube とミュージックでは、バーにそのアプリのホーム、検索、ライブラリが表示されます。Nuvio のページはすべて「メニュー」にあります。ホームまたは検索を長押しすると Nuvio のものが開きます。"</string>
+    <string name="phone_nuvio_search">"Nuvio の検索"</string>
+    <string name="phone_nuvio_home">"Nuvio のホーム"</string>
+    <string name="phone_nuvio_library">"Nuvio のライブラリ"</string>
+    <string name="phone_app_menu">"メニュー"</string>
     <string name="phone_same_menu_on">"このデバイスとテレビは、ページ、並び順、最初に開くページが同じです。"</string>
     <string name="phone_last_profile_sub">プロフィール選択を省略し、このデバイスで最後に使ったプロフィールを開きます。テレビの設定は変わりません。</string>
     <string name="phone_same_menu_off">"このデバイス専用のページ、並び順、最初に開くページを使っています。"</string>

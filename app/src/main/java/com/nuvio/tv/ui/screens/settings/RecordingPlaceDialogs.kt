@@ -18,6 +18,7 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.livetv.record.NetworkFolderStore
 import com.nuvio.tv.livetv.record.RecordingStorage
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -34,6 +35,8 @@ internal fun SaveRecordingsToDialog(
     places: List<RecordingStorage.Place>,
     current: String,
     problems: List<RecordingStorage.Problem>,
+    /** The network folder set up from here: this profile's own, or the one all profiles share. */
+    networkId: String,
     locale: Locale,
     onPlace: (RecordingStorage.Place) -> Unit,
     onSetUpNetwork: () -> Unit,
@@ -110,10 +113,10 @@ internal fun SaveRecordingsToDialog(
                 }
             }
             item(key = "h:network") { PlaceHeading(context.getString(R.string.iptv_place_network)) }
-            if (network.isNotEmpty()) placeRows(network)
-            else item(key = "network:setup") {
+            placeRows(network)
+            if (network.none { it.key == networkId }) item(key = "network:setup") {
                 SettingsActionRow(
-                    title = context.getString(R.string.iptv_place_network_title),
+                    title = context.getString(if (networkId == NetworkFolderStore.STORAGE_ID) R.string.iptv_place_network_title else R.string.iptv_storage_network_folder_own),
                     subtitle = context.getString(R.string.iptv_place_network_not_set_up),
                     onClick = onSetUpNetwork
                 )

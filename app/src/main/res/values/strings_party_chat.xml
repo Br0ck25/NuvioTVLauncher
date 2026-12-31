@@ -14,7 +14,7 @@
     <string name="party_chat_not_sent">Not sent</string>
     <string name="party_chat_again">Not sent. Tap to try again.</string>
     <string name="party_chat_brb">BRB</string>
-    <string name="party_chat_brb_message">BRB, can we take a break?</string>
+    <string name="party_chat_brb_message">BRB, can we pause it?</string>
     <string name="party_chat_more">Watch Party Options</string>
     <string name="party_chat_invite_help">Code and link</string>
     <string name="party_chat_on_tv">Messages on This TV</string>
@@ -29,10 +29,7 @@
     <string name="party_chat_bottom_right">Bottom Right</string>
     <string name="party_chat_bottom_left">Bottom Left</string>
     <string name="party_chat_text_size">Text Size</string>
-    <string name="party_chat_background">Background</string>
-    <string name="party_chat_quiet">Quiet Mode</string>
-    <string name="party_chat_quiet_help">No pop-ups; messages wait here</string>
-    <string name="party_chat_quiet_help_tv">No pop-ups; messages wait on the phone</string>
+    <string name="party_chat_opacity">Chat Opacity</string>
     <string name="party_chat_no_spoilers">No Spoilers</string>
     <string name="party_chat_no_spoilers_help">Messages wait until you reach that moment</string>
     <string name="party_chat_scan">Scan to Chat</string>
@@ -45,4 +42,10 @@
     <string name="party_chat_enter">Start Chatting</string>
     <string name="party_chat_lost">The TV isn\'t answering. The party may be over.</string>
     <string name="party_chat_slow">Slow down a little, then try again.</string>
+    <string name="party_chat_guests">Guests</string>
+    <string name="party_share_text">Join my watch party:</string>
+    <string name="party_share_listening">Join my listening party:</string>
+    <string name="party_invite_friends_help">For friends who have Nuvio, wherever they are. Everyone plays from their own sources.</string>
+    <string name="party_leave_help">The others keep watching.</string>
+    <string name="party_left">You left the watch party</string>
 </resources>

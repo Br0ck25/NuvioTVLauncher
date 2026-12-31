@@ -60,6 +60,8 @@ private enum class FolderStep { FORM, SEARCH, LOGIN, SHARES, FOLDERS }
  */
 @Composable
 internal fun NetworkFolderDialog(
+    /** Whose folder: a profile's own, or the one all profiles share. */
+    owner: Int,
     onDismiss: () -> Unit,
     /** Saved (and tested, unless saved anyway). */
     onSaved: () -> Unit,
@@ -67,7 +69,7 @@ internal fun NetworkFolderDialog(
     onRemoved: () -> Unit,
 ) {
     val context = LocalContext.current
-    val existing = remember { NetworkFolderStore.config(context) }
+    val existing = remember { NetworkFolderStore.config(context, owner) }
     var address by remember { mutableStateOf(existing?.address.orEmpty()) }
     var awayHost by remember { mutableStateOf(existing?.awayHost.orEmpty()) }
     var username by remember { mutableStateOf(existing?.username.orEmpty()) }
@@ -110,7 +112,7 @@ internal fun NetworkFolderDialog(
     }
 
     fun save(config: NetworkFolderConfig) {
-        if (NetworkFolderStore.save(context, config)) onSaved()
+        if (NetworkFolderStore.save(context, config, owner)) onSaved()
         else { failed = true; status = context.getString(R.string.iptv_network_save_failed) }
     }
 
@@ -119,7 +121,7 @@ internal fun NetworkFolderDialog(
         runCatching {
             if (com.nuvio.vpn.android.VpnHomeBypass.fullAppOn(context)) {
                 withContext(Dispatchers.Main) { status = context.getString(R.string.iptv_network_checking_vpn) }
-                NetworkFolderStore.tellVpn(context, NetworkFolderConfig(host = host, share = ""))
+                NetworkFolderStore.tellVpn(context, trying = host)
                 com.nuvio.vpn.android.VpnHomeBypass.awaitConnected(context, 20_000)
             }
         }
@@ -149,7 +151,7 @@ internal fun NetworkFolderDialog(
             } else null
             checking = false
             result.onSuccess { space ->
-                NetworkFolderStore.rememberSpace(context, space)
+                NetworkFolderStore.rememberSpace(context, space, owner)
                 status = if (space != null) context.getString(R.string.iptv_network_works, RecordingStorage.sizeLabel(space.first))
                     else context.getString(R.string.iptv_network_works_no_size)
                 save(config)
@@ -242,7 +244,7 @@ internal fun NetworkFolderDialog(
     val computerLabel = computer?.let { c -> c.name?.let { "$it (${c.host})" } ?: c.host }.orEmpty()
     NuvioDialog(
         onDismiss = { back() },
-        title = context.getString(R.string.iptv_network_title),
+        title = context.getString(if (owner == NetworkFolderStore.SHARED) R.string.iptv_network_title else R.string.iptv_storage_network_folder_own),
         subtitle = when (step) {
             FolderStep.FORM -> context.getString(R.string.iptv_network_subtitle)
             FolderStep.SEARCH -> context.getString(R.string.iptv_network_find_subtitle)
@@ -472,7 +474,7 @@ internal fun NetworkFolderDialog(
                     SettingsDialogActionButton(text = context.getString(R.string.action_cancel), onClick = onDismiss, enabled = !checking)
                     if (existing != null) SettingsDialogActionButton(
                         text = context.getString(R.string.iptv_network_remove),
-                        onClick = { if (NetworkFolderStore.save(context, null)) onRemoved() },
+                        onClick = { if (NetworkFolderStore.save(context, null, owner)) onRemoved() },
                         enabled = !checking
                     )
                     if (failed) SettingsDialogActionButton(

@@ -14,7 +14,7 @@ anything a finger does. On a TV every hook below does nothing. All mobile code l
 | `MobileScaffold.kt` | The bottom bar that replaces the side menu: four pages with their names (Home, Search, Library, Live TV; nuTube, Sports, Music or Calendar step in for one that is off the menu), then More (`MobileMoreSheet`): the profile with Settings, and the other pages. Apps page left out; Search below the status bar |
 | `MobileStatusBar.kt` | A menu or dialog leaves the status bar as the page has it (`rememberStatusBarShown`, `KeepStatusBar`): use both in every new kind of window |
 | `MobileBarStyle.kt` | How the bar looks (Settings › Menu Bar › Navigation Bar): Standard, or the official phone app's Adaptive, Always Expanded, Always Compact and Classic; its buttons, and the preview |
-| `MobileAppBar.kt` | "Contextual Menu Bar": nuTube's and Music's own pages in the bar (`AppBarPages`, called by the page), Browse for those that don't fit; their icons' marks are `AppBarIcon.kt` |
+| `MobileAppBar.kt` | "Contextual Menu Bar": nuTube's and Music's own Home, Search and Library in the bar (`AppBarPages`, called by the page); their other pages are chips at the top (`NuTubeChips`, `MusicTopNavigation`). Your picture opens the settings menu (`NuTubePanel`, `MusicSettingsScreen`). The icons and their marks (nuTube's triangle or a music note, in a soft color on the open page) are `AppBarIcon.kt` |
 | `PhoneOwnMenu.kt`, `PhoneMenuStart.kt`, `SameMenuRow.kt` | The phone's own menu, its start from the synced one, and the switch to follow the TV instead |
 | `MobileSheet.kt` | A menu that slides up from the bottom (`MobileSheet`, `MobileSheetRow`): the look for a phone's menus |
 | `MobileDetailHero.kt` | What stands under a title's logo on a phone, kept short: facts, Play, four named buttons, three ratings, three lines of the story; the rest behind More (`mobileActions`) |
@@ -41,6 +41,7 @@ anything a finger does. On a TV every hook below does nothing. All mobile code l
 | `MobileTopLine.kt` | The top of every page upright: tabs that slide, the page's buttons fixed at the end, no page name |
 | `MobileStatusBarRoom.kt` | `behindStatusBar()` and `pageBackground()`: a page's picture and colours reach up behind the clock |
 | `MobileSynopsisPage.kt` | The whole of a description, over the full screen: the picture at its top, then the text (`SynopsisOverlay` calls it) |
+| `MobileSharpPicture.kt` | The full-size copy of a TMDB picture, over the small one, half a second after a title settles; Discover and the title page use it |
 | `MobileDetailPicture.kt` | The title page's picture upright, across the top and framed on its subject, and its shading, also while it loads (`mobileDetailPictureHeight`) |
 | `MobileSharedPages.kt` | The app's pages as one piece that moves between the upright and sideways layouts, so turning the phone keeps what was open (`AppPages`, `LocalPhonePages`) |
 | `PhonePicture.kt` | Picture settings a TV needs and a phone doesn't, left out on phones; Live TV over other apps |

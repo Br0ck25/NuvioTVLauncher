@@ -10,13 +10,56 @@ Everything since 1.3.0-beta.3.
 - Picking a profile on a new device no longer leaves the remote's arrows dead on Home.
 - Phones: "Who's watching?" scrolls, so every profile can be reached.
 - Phones: the arrow on an upright nuTube video points down, and sends the video to the small window.
-- Music: your picture at the top opens a page of your own, as in nuTube, on TVs and phones: Liked Songs, Downloaded, History, what you played last and your playlists. Pick Manage there to switch accounts or sign out.
-- nuTube: your picture opens your own page on TVs too, laid out as in Music, with Manage for your accounts; the settings have their own gear beside it.
+- Phones: Home has the same kind of line at the top as nuTube and Music: the name, your picture and the settings.
 - Music: Library and your playlists are there at once when you open Music again, instead of being read anew from YouTube Music each time, which took up to a minute.
-- Phones: Home, nuTube and Music have the same line at the top: the name, your picture and the settings.
 - Sports: the Swedish Hockey League (SHL) is here, with its games, results and teams to follow.
 - Sports: European basketball is here: the EuroLeague, the EuroCup and the Polish Basketball League, with their games, results and teams to follow.
 - Sports: the Football page shows the leagues you follow, move up or switch on yourself first, and every league with games that day, not only seven. In See All, leagues such as Ekstraklasa are listed under their country, with its flag.
+- Settings, Launcher: Smooth Volume Buttons and Leave Remote Buttons to the TV are now one setting, Volume Buttons, with three choices: Smooth, One Step per Press and Leave to the TV. What you had chosen stays.
+- nuTube on phones: the video's settings menu is one list, without More, and When It Ends can be read in full. Held sideways it leaves out what the upright page already has: the channel, description, download and Hide This Channel. Tablets held sideways keep those.
+- Phones held sideways: a menu's title stays at the top while its rows scroll.
+- Material theme: new look, closer to a Pixel. Menus are nearly black instead of bright, and the side menu, the tabs and the settings menus each have a pastel of their own.
+- Material theme: on Home, a title's page and nuTube, the menus, tabs and highlights take their colors from the picture you rest on. Elsewhere, and in Performance Mode, they follow your Appearance color.
+- Material theme: a pinned app's icon in the side menu no longer looks black when you highlight it.
+- Recordings: a profile can now save its recordings to a folder or network share of its own. Turn on Own Recording Folder for This Profile in Settings, Live TV, Recordings. Until you do, every profile keeps using the same folder.
+- Music: a song that plays the wrong version or the wrong artist can be corrected. Hold OK on it (press and hold on a phone), choose Fix Song Match, and pick the right one from YouTube Music or search for it. Your pick is used everywhere that song is, and on your other devices.
+- Setup: every page on the TV now opens with a button highlighted, Setup Sync's too, and the first page starts on Skip Launcher Setup.
+- Setup: after the code is scanned, the TV says Check Your Phone and Waiting for Nuvio Login, above its own steps that run at the same time.
+- Setup: the phone's pages have far less text. Signing in is one line and two buttons, and with a Fire TV that line says to answer the TV's two questions first.
+- Phone remote, Watch Party: a new Invite button at the top of the chat has both ways in: the code and link for friends with Nuvio, and a code and link for anyone on your Wi-Fi to chat from their browser, without the app.
+- Shared party links now start with a line such as "Join my watch party:".
+- Watch Party: emoji reactions still float up on the TV, and now also stay in the chat on the phone, on the guests' page and in the TV's Chat Box.
+- Watch Party: leaving takes effect at once and says so, and when you are the only one in it the party ends. Leave Party and End for Everyone now say what happens to the others, and the phone goes back to what the TV is playing.
+- Setup Sync: your Jellyfin, Emby and Plex sign-ins come along to your other devices, encrypted like your IPTV logins, so you sign in once. That includes each profile's own servers and Music's Emby or Jellyfin server.
+- Setup Sync: turning Favorites and Groups on (or Playlists and Logins) combines both devices' lists. Before, one device's groups, favorites or playlists could replace the other's, so groups you made in the guide went missing.
+- Music: playlists copied by the old Spotify sync had songs by the wrong artist in them. Nuvio now compares each copy with the playlist on Spotify once and swaps those for the right songs; the right ones, and songs you added yourself, stay.
+- Side menu: pinned apps are now the same white as the other icons, instead of gray.
+- Side menu and the phone's bar: the Home and nuTube icons are now the same size as the others.
+- Home: on a profile that uses the main profile's add-ons, Discover, Apps and Live TV rows can be turned off in Reorder Home Catalogs, and stay off after a restart.
+- Home: Discover, Apps and media server rows you turned off no longer come back when you save add-on changes from the phone page.
+- Now Playing on Home: holding OK closes it right away, without waiting for you to let go.
+- Music: Discover and Home's mixes load much faster with a big library, such as one synced from Spotify, and a slow load no longer throws away what it made.
+- Phones, and tablets held upright: the line in Home's carousel that says why a title was picked, such as AI For You, takes its color from the picture, as on the TV.
+- Phone remote: while the TV plays music, a party tab at the top starts Music's Listening Party. The tab then shows the live queue with the picture and name of whoever added each song, and inviting guests, locking the queue and ending the party are under its three dots.
+- Music: Party Mode is now called Listening Party, and guests' songs go straight into the queue, without your approval.
+- Listening Party's web page for guests is new: songs appear as you type, one tap adds one, and a guest can paste the link of a Spotify playlist to pick songs from it. It also shows who added what is playing and what's next.
+- Listening Party on the TV: Now Playing opens on a Listening Party tab in the Queue tab's place, with a code to join, the next four songs and the picture and name of whoever added them. Clean View shows a small code too.
+- Music's Clean View: the lyrics start and end level with the album art.
+- Music's Now Playing on the TV: the song's name and artists run across the whole page over the seek bar, so long ones are no longer cut, and Info shows more releases' names in full.
+- Listening Party with Spotify linked: guests can tap Join, such as "Join John's Listening Party", and add songs in their own Spotify. Songs added or played on the TV go into the same playlist, and it stays in your Spotify afterwards.
+- nuTube and Music, on a TV, phone or tablet: your profile picture always opens the settings menu, with your account at the top, and takes the place of the gear. nuTube's notifications are in it too, with a dot on your picture when there's something new, and on a TV for the first time.
+- nuTube on phones: your picture no longer opens a second library page. Your history, playlists, Watch Later, liked videos and downloads are all in Library.
+- Music: picking the song that's already playing opens Now Playing, and the song plays on from where it was.
+- Music on a TV: lyrics that aren't timed can be scrolled with Up and Down.
+- Music's queue on a TV shows whole songs only, and holding Down jumps to Add Songs.
+- Music's Info tab: the monthly listeners fit, More Info stands in for a cut-off bio, and OK on the album opens it for more songs.
+- Music's Now Playing: the seek bar stays in its place as the time counts up.
+- nuTube on phones: on Subs, tap a channel at the top to see only its videos, and tap it again to open the channel. All, or Back, brings every channel back.
+- Apps in the gear panel: a highlighted app under Recent Apps now has an outline, like the apps below it, instead of turning white.
+- Glass theme: a highlighted app pill, in the gear panel, on the Apps page or on Home, is a clean outline. Its glow no longer turns it gray behind the name.
+- Home: app pills are always the wide size, also with Portrait app cards, so names such as YouTube are no longer cut to a few letters.
+- nuTube and Music on phones: the other pages, such as Subs, Live and Gaming or Discover and Radio, are now chips across the top, and on Library its lists are. The page names are gone from the top.
+- nuTube on phones: Subscriptions is now called Subs.
 - Player: movies and shows no longer show "Chapter 2" and marks on the seek bar when the file only numbers its chapters. Real chapter names still show, and the Chapters list still has them all.
 - nuTube on phones: the menu bar stays while you watch a video upright. Pick a page there and the video goes on in the small window. Full screen still has no bar.
 - nuTube: leaving Nuvio Launcher during a video and coming back no longer starts it over, black and silent. It is paused where you left it and plays on from there.
@@ -32,12 +75,16 @@ Everything since 1.3.0-beta.3.
 - Classic layout: the color glow behind the highlighted poster follows you sooner, and waits only while you scroll fast.
 - Title pages: a trailer's card shows its description when the add-on sends one.
 - Player: Dolby Vision MKV files no longer get stuck when you resume or seek on devices with Dolby's own decoder.
-- Watch Party has a chat on the TV: messages pop up in a corner and fade, or stay in a small box. In the party's panel, Messages on This TV sets that, the corner, the text size and the background, or turns it off.
+- Watch Party has a chat on the TV: messages pop up in a corner and fade, or stay in a small box. In the party's panel, Messages on This TV sets that, the corner, the text size and the opacity, or turns it off.
 - Watch Party: reactions such as 😂 and 🔥 float up the side of the picture on every TV with Nuvio Launcher.
 - Watch Party: anyone on your Wi-Fi can scan the code in the TV's party panel and chat from their phone's browser, with just a name. No app or account needed.
-- Watch Party: with No Spoilers, on by default, messages wait until you reach that moment in the movie. Quiet Mode keeps them off the TV.
+- Watch Party: with No Spoilers, on by default, messages wait until you reach that moment in the movie. Phone Only keeps them off the TV.
 - The phone's remote has a Watch Party tab while a movie or show plays on the TV: start or join a party there, then chat, react, go back 10 seconds, pause, or ask for a break.
-- Watch Party: the remote's party options can also set the messages' Text Size and Background on the TV, and the floating reactions follow the Text Size.
+- Watch Party: the remote's party options can also set the messages' Text Size and Chat Opacity on the TV, and the floating reactions follow the Text Size. Chat Opacity is a slider, and the TV changes as you move it.
+- Watch Party: messages you send from the remote pop up on your own TV too, so everyone in the room can follow the chat. The BRB button now asks to pause.
+- The phone's remote stays on the page you were on, such as Watch Party, when you leave the app and come back. While a party is on, it opens on the chat.
+- Watch Party: guests who chat from their phone's browser now show in the party, in the group at the top of the remote and in the TV's party panel. They still take no seat.
+- Watch Party: Quiet Mode is gone, as it did the same as Phone Only under Messages on This TV. If you had it on, you now have Phone Only. The settings that don't matter then slide out of the menu.
 - Watch Party chat is in all of the app's languages. Where the BRB button's word is too long for a small phone, it shows just its cup so the reactions keep their room.
 - Library on a TV: the list's name at the top left is smaller, the same size as the app's other headings.
 - Library on a TV: the list's name lights up when the page opens with the highlight on it.
@@ -62,6 +109,9 @@ Everything since 1.3.0-beta.3.
 - Home: holding OK on the Now Playing card to stop music or a radio station no longer opens Sports when a score takes its place.
 - Letting go of OK after a hold no longer presses something by accident: stopping the music on the Music page, removing a keyword in Filter & Sort, holding a game, Liked Songs, or a show in Recordings or Downloads, and recording from the Calendar's channel list.
 - Radio: the player on a TV, a tablet or a phone on its side has a card for the song on air, with Like and Playlist, and one for the station, with Favorite and Collections, so you can see what each button is for. The Info button that did nothing is gone.
+- Radio: the On Air and Station cards are centered on the station's logo.
+- Radio: sharper station logos. Nuvio now measures each logo and looks for a bigger one on the station's own website when it is small.
+- Radio: a logo that only exists small, or is too wide, is shown neatly on a matching background instead of being stretched or cut off.
 - Radio: the player no longer shows stray symbols after a song's name, or "(MP3)" after a station's.
 - Radio: ads that say they are one can't be liked or added to a playlist, and are not sent to Last.fm.
 - Search looks tidier: the filters and the search settings are now one menu at the end of the search box, and recent searches are plain lines under it, with an X to remove the highlighted one.
@@ -77,7 +127,7 @@ Everything since 1.3.0-beta.3.
 - Phones: nuTube's "…" menu under a video shows the channel.
 - Music: a song waiting in Up Next can move up or down, from its menu.
 - Music settings: Send Radio Songs to Last.fm shows only while you're signed in to Last.fm or ListenBrainz, and switching a setting on or off no longer moves its text. In Integrations each service's text lines up with its icon.
-- Phones: a nuTube video has a Headphones button that plays its sound in the background. External Player and Stream Info are under More in its menu, and Hide This Channel is in the "…" menu under the video.
+- Phones: a nuTube video has a Headphones button that plays its sound in the background. Hide This Channel is in the "…" menu under the video.
 - Phones: under a nuTube video, Chapters is one line until you tap it, and the views and likes stand apart from the description. In lists only Like stays under a video; Comments and Add to Playlist are in its larger "⋮" menu.
 - Phones: Settings > nuTube > Picture-in-Picture chooses when a playing video goes into the small window: Automatic when you leave the video or Nuvio, Button Only, or Off.
 - Phones: search results start in line with the search box and its filters.
@@ -216,12 +266,14 @@ Everything since 1.3.0-beta.3.
 - Poster names too long for their place fade out while they scroll instead of being cut off mid-word.
 - Starting a movie, episode, nuTube video or channel from your phone while it's connected to the TV now opens the phone's remote by itself, on the page about what's playing.
 - Typing on the TV from a connected phone: the phone's keyboard now opens for every text box on the TV, Settings' search included, also on TVs that don't tell apps their own keyboard is up. Typing on the TV works as before.
+- Phone remote: a YouTube video with comments turned off opens on Up Next, without a Comments button.
+- Phones: the line under the list of TVs to play on is clearer about opening the app on your TV when it isn't listed.
 - Phone remote: the TV's name at the top opens the list of TVs to connect to, on every page of the remote. The Switch TV row is gone, and the switch between what's playing and the remote is now a small one beside the name.
 - Phone remote, Music: tap the cover for the album and the artist's name for the artist. A heart likes the song (filled if it's already in Liked Songs), and Add to Playlist is beside it.
 - Phone remote, Music: Add Songs searches for songs right in the remote, and adds them without closing it.
 - Phone remote: a YouTube channel's page shows its videos instead of "Nothing here yet", and a page that couldn't load offers Try Again.
 - Phone remote: a long music queue no longer drops the connection to the TV.
-- Phones: an X hides the bar for connecting to a TV. Play on TV is then under More, and Connect to TV Bar in Settings > Menu Bar brings the bar back.
+- Phones: an X hides the bar for connecting to a TV. Play on TV is then a button beside your name at the top of More that opens the list of TVs. The bar comes back the next time the app starts.
 - Modern Sidebar is now on by default on a TV. If you switched it off yourself it stays off; to go back to the classic sidebar, turn it off in Settings > Sidebar.
 - Manage Add-ons shows its title again with Modern Sidebar on.
 - The modern sidebar is now dark, blurred glass by default on TVs and on tablets held sideways (Android 8 or newer). Performance Mode turns the blur off, and Modern Sidebar Blur in Settings > Sidebar, now on tablets too, switches it.
@@ -513,7 +565,7 @@ Everything since 1.3.0-beta.3.
 - Phone remote: the page about what's playing looks cleaner, with a Video | Remote switch and a bigger play button.
 - Phones, and tablets held upright: Settings › Sidebar is now called Menu Bar, with the opening page and syncing at the top. The Apps and Settings rows are gone there: neither did anything on a phone, and Settings is always at the top of More.
 - Phones and tablets: the menu no longer follows the TV's unless you switch on Sync Menu Bar With TV. Your synced pages still come over once, the first time the phone syncs; after that the phone has its own, and changing them never changes the TV.
-- Phones, and tablets held upright: while nuTube or Music is open, the bar at the bottom has that app's own Home, Search and pages, with Browse for the rest. Nuvio's pages are all under More. Settings › Menu Bar › Contextual Menu Bar turns this off.
+- Phones, and tablets held upright: while nuTube or Music is open, the bar at the bottom has that app's own Home, Search and Library, and a Menu with all of Nuvio's pages. Hold Home or Search to open Nuvio's own. Settings › Menu Bar › Contextual Menu Bar turns this off.
 - Add or Make a Theme has a new look on the TV: your theme is shown on a small Home screen with artwork, cards, buttons and a menu, with its colors under it, instead of blank boxes.
 - The page on your phone or computer where you make a theme is redesigned: the small Home stays in view and changes as you pick, with big color tiles, pictures of the themes to start from, and sliders that show each corner.
 - Icon pack: Nuvio Launcher Icons has a banner, an icon and a menu picture for thousands of apps, drawn to match your theme. It is used by default once it is installed, and Icon Pack in Settings and Change Icon on an app offer to download it.
@@ -532,9 +584,9 @@ Everything since 1.3.0-beta.3.
 - While you make a theme on your phone or computer, the TV shows every change as you pick it. Nothing is kept until you press Add to Nuvio.
 - Phones, and tablets held upright: nuTube's name has its stylized "nu" at the top of its Home, in the bar at the bottom, in More and in the list of settings, as in the side menu.
 - nuTube's name has its stylized "nu" on the Search page too: in the filters, in the search box, above its results and in its settings.
-- Phones, and tablets held upright: while nuTube or Music has the bar at the bottom, Nuvio's own search in More is called Search Nuvio.
+- Phones, and tablets held upright: while nuTube or Music has the bar at the bottom, the Menu calls Nuvio's own pages Nuvio Home, Nuvio Search and Nuvio Library.
 - Phones, and tablets held upright: the top of Music's pages is tidier. The page's name opens the other pages, Party and your account are in the settings button's menu, and Library's sorting, list view and New Playlist and Local's Share and Drive are under More.
-- Phones, and tablets held upright: in nuTube and Music, Home and Search in the bar at the bottom carry a small play mark or music note.
+- Phones, and tablets held upright: in nuTube and Music, Home, Search and Library in the bar at the bottom carry a small play mark or music note, in soft red or blue on the page you have open.
 - New: WeTrakr, in Settings › Integrations. Sign in with a code to keep your watched history, Continue Watching, lists and ratings on WeTrakr.
 - Live TV playing on Home can be reached with the remote: Up from the first row, then OK for Full Screen, Pause or Close. Play/Pause works on it too, and it stays on screen on the Apps row.
 - Live TV: a channel's menu has Pick Favorites, to tick several of its category's channels at once.
@@ -545,6 +597,8 @@ Everything since 1.3.0-beta.3.
 - Time Limits: when time is up, playback pauses and a page covers the app. The main profile's PIN adds 15 minutes to 2 hours or the rest of the day, there or from any other device on the same account.
 - Time Limits: the limit, the time watched and any added time are shared between all your devices. Music and radio don't count.
 - Time Limits is translated into all of the app's languages.
+- Phones, and tablets held upright: the pictures behind Discover, Your Taste, Your Stats and a title's page are sharp. They were enlarged from small copies. Your Taste's is sharper on the TV too.
+- Phones: the button from Your Stats back to Your Taste is beside the page's name, instead of past the end of the row.
 
 ## 1.3.0-beta.3
 

@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -42,6 +43,7 @@ import com.music.bitchord.data.model.ArtistPage
 import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.R
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.ui.components.listEdgeFade
 import com.nuvio.tv.ui.components.pageCardShape
 import com.nuvio.tv.ui.components.rowEdgeFade
@@ -69,20 +71,23 @@ internal fun NowInfoPanel(song: Song?, albumId: String?, albumName: String?, onO
     val releases = remember(artist) { artist?.let { releasesOf(it.sections) }.orEmpty() }
     val name = artist?.name ?: song.artist
     val listeners = artist?.monthlyListenerCount ?: artist?.subscriberCountText
-    val year = releases.firstOrNull { it.browseId == albumId }?.let { releaseYear(it.subtitle) }?.toString()
-    val openAlbum: (() -> Unit)? = if (albumId != null && song.localUri == null) ({ onOpenAlbum(song.copy(albumId = albumId, albumName = albumName)) }) else null
-    val others = releases.filter { it.browseId != albumId }
+    // YouTube Music doesn't link every song to its album: then it is the artist's release of that name, or looked up once opened.
+    val own = releases.firstOrNull { it.browseId == albumId } ?: releases.firstOrNull { albumId == null && it.title.equals(albumName, ignoreCase = true) }
+    val year = own?.let { releaseYear(it.subtitle) }?.toString()
+    val openAlbum: (() -> Unit)? = if (song.localUri == null) ({ onOpenAlbum(song.copy(albumId = albumId ?: own?.browseId, albumName = albumName)) }) else null
+    val others = releases - setOfNotNull(own)
     val openRelease: (ShelfItem) -> Unit = { onOpenAlbum(song.copy(albumId = it.browseId, albumName = it.title, thumbnailUrl = it.thumbnailUrl)) }
     val aboutArtist = stringResource(R.string.music_about_artist)
     val album = stringResource(R.string.music_p2_album)
+    val touch = rememberIsPhoneDevice()
     BoxWithConstraints(Modifier.fillMaxSize()) {
         if (maxWidth >= WIDE && maxHeight >= WIDE_HEIGHT) Column(Modifier.fillMaxSize()) {
             // All of it at once: the artist and the album side by side, and the releases in the height that is left.
             Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 val bio = ((this@BoxWithConstraints.maxHeight - WIDE_HEIGHT) / 30.dp).toInt().coerceAtMost(6)
                 if (song.artist.isNotBlank()) InfoCard(
-                    aboutArtist, name, MusicType.Large, listeners, artist?.description?.takeIf { bio > 0 }, artist?.thumbnailUrl, side = 64.dp, corner = 32.dp,
-                    onClick = onOpenArtist, modifier = Modifier.weight(1.3f).fillMaxHeight(), textLines = bio
+                    aboutArtist, name, MusicType.Large, listeners, artist?.description, artist?.thumbnailUrl, side = 64.dp, corner = 32.dp,
+                    onClick = onOpenArtist, modifier = Modifier.weight(1.3f).fillMaxHeight(), textLines = if (touch && bio >= READABLE_LINES) bio else 0
                 )
                 if (!albumName.isNullOrBlank()) InfoCard(
                     album, albumName, MusicType.Large, year, null, song.thumbnailUrl, side = 64.dp, corner = 10.dp,
@@ -93,7 +98,7 @@ internal fun NowInfoPanel(song: Song?, albumId: String?, albumName: String?, onO
                 MoreFrom(name, Modifier.padding(top = 14.dp, bottom = 2.dp))
                 BoxWithConstraints(Modifier.weight(1f).requiredWidth(this@BoxWithConstraints.maxWidth + ROW_ROOM * 2)) { // So its first cover lines up with the cards above
                     // Under a cover stand its name and its year.
-                    ReleaseRow(others, minOf(rememberMusicCoverSize(), maxHeight - CARD_TEXT), openRelease)
+                    ReleaseRow(others, minOf(rememberMusicCoverSize(), maxHeight - CARD_TEXT), openRelease, low = maxHeight - CARD_TEXT < LOW_COVER)
                 }
             }
         } else {
@@ -125,6 +130,9 @@ internal fun NowInfoPanel(song: Song?, albumId: String?, albumName: String?, onO
 private val WIDE = 480.dp
 private val WIDE_HEIGHT = 260.dp
 
+/** On a TV, or with room for fewer lines of a bio, the card says there is more instead. */
+private const val READABLE_LINES = 3
+
 /** A release's name and year under its cover, with the row's own room above and below. */
 private val CARD_TEXT = 66.dp
 
@@ -135,20 +143,41 @@ private fun MoreFrom(artist: String, modifier: Modifier) = Text(
 )
 
 @Composable
-private fun ReleaseRow(releases: List<ShelfItem>, cover: Dp?, onOpen: (ShelfItem) -> Unit) {
+private fun ReleaseRow(releases: List<ShelfItem>, cover: Dp?, onOpen: (ShelfItem) -> Unit, low: Boolean = false) {
     val row = rememberLazyListState()
     LazyRow(
         state = row, modifier = Modifier.fillMaxWidth().rowEdgeFade(row, ROW_ROOM),
         contentPadding = PaddingValues(horizontal = ROW_ROOM, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        items(releases, key = { it.browseId.orEmpty() }) { item -> MusicCard(item, coverSize = cover, frosted = true, onClick = { onOpen(item) }) }
+        items(releases, key = { it.browseId.orEmpty() }) { item -> if (low) ReleaseTile(item) { onOpen(item) } else MusicCard(item, coverSize = cover, frosted = true, onClick = { onOpen(item) }) }
+    }
+}
+
+/** With covers smaller than this their names are cut under them, so they stand beside them. */
+private val LOW_COVER = 90.dp
+
+/** A release with its name and year beside its cover, where there is width and no height. */
+@Composable
+private fun ReleaseTile(item: ShelfItem, onClick: () -> Unit) {
+    var focused by remember { mutableStateOf(false) }
+    val ink = musicInk(focused)
+    Row(
+        Modifier.width(236.dp).onFocusChanged { focused = it.isFocused }.clickable(role = Role.Button, onClick = onClick)
+            .musicFrosted(focused, pageCardShape(12.dp), rest = MusicLook.OnImage.copy(alpha = 0.1f)).padding(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically
+    ) {
+        MusicArtwork(url = item.thumbnailUrl, name = item.title, cornerRadius = 8.dp, modifier = Modifier.size(64.dp))
+        Column(Modifier.weight(1f)) {
+            Text(item.title, color = ink, fontSize = MusicType.Body, lineHeight = MusicType.HeadingLine, fontWeight = FontWeight.Medium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            item.subtitle.takeIf { it.isNotBlank() }?.let { Text(it, color = ink.copy(alpha = 0.78f), fontSize = MusicType.Small, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+        }
     }
 }
 
 /** Room at a row's ends for a highlighted card. */
 private val ROW_ROOM = 8.dp
 
-/** One thing about the song: a picture, what it is, its name, a [line] and maybe a longer [text]. OK opens its page. */
+/** One thing about the song: a picture, what it is, its name, a [line] and maybe a longer [text], of which [textLines] show; with none, a way to it. OK opens its page. */
 @Composable
 private fun InfoCard(
     label: String, name: String, nameSize: TextUnit, line: String?, text: String?,
@@ -177,10 +206,15 @@ private fun InfoCard(
                 maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 4.dp)
             )
             if (!line.isNullOrBlank()) Text(
-                text = line, color = ink.copy(alpha = 0.78f), fontSize = MusicType.Body, maxLines = 1,
+                text = line, color = ink.copy(alpha = 0.78f), fontSize = MusicType.Body, maxLines = 2,
                 overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 4.dp)
             )
-            if (!text.isNullOrBlank()) {
+            if (!text.isNullOrBlank() && textLines == 0) {
+                if (onClick != null) Text(
+                    stringResource(R.string.music_more_info), Modifier.padding(top = 8.dp), color = ink, fontSize = MusicType.Body,
+                    fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis
+                )
+            } else if (!text.isNullOrBlank()) {
                 Spacer(Modifier.height(10.dp))
                 Text(
                     text = text, color = ink.copy(alpha = 0.86f), fontSize = MusicType.Title, lineHeight = MusicType.TitleLine,

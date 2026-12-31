@@ -1,7 +1,10 @@
 package com.nuvio.tv.ui.screens.home
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsFocused
@@ -16,6 +19,7 @@ import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.requestFocus
 import com.nuvio.tv.core.media.NowPlaying
 import com.nuvio.tv.core.media.NowPlayingInfo
+import com.nuvio.tv.launcher.PipWindow
 import com.nuvio.tv.livetv.home.LiveTvHomeActions
 import com.nuvio.tv.livetv.home.LocalLiveTvHomeActions
 import com.nuvio.tv.livetv.sports.GameState
@@ -56,7 +60,10 @@ class HomeTopBarPlayingSlotTest {
         compose.setContent {
             NuvioTheme {
                 CompositionLocalProvider(LocalLiveTvHomeActions provides LiveTvHomeActions(openGame = { opened += it })) {
-                    HomeTopBarPlayingSlot(HomeSportsState(game, 0, null))
+                    // The app's window looks at every key first (LauncherHost).
+                    Box(Modifier.onPreviewKeyEvent { PipWindow.onKey(it.nativeKeyEvent) }) {
+                        HomeTopBarPlayingSlot(HomeSportsState(game, 0, null))
+                    }
                 }
             }
         }
@@ -65,12 +72,14 @@ class HomeTopBarPlayingSlotTest {
     }
 
     @Test
-    fun `a hold stops the music and opens no game until the next press`() {
+    fun `a hold stops the music with OK still down and opens no game until the next press`() {
         show()
         compose.onRoot().performKeyInput { keyDown(Key.DirectionCenter); advanceEventTime(1_500) }
         compose.waitForIdle()
         assertEquals(null, card.value)
-        compose.onNode(score, useUnmergedTree = true).assertDoesNotExist()
+        compose.onNode(station, useUnmergedTree = true).assertDoesNotExist()
+        compose.onNode(score, useUnmergedTree = true).assertExists()
+        compose.onRoot().performKeyInput { advanceEventTime(1_500) } // Still held, on what took its place
         compose.onRoot().performKeyInput { keyUp(Key.DirectionCenter) }
         compose.waitForIdle()
         assertEquals(emptyList<String>(), opened)

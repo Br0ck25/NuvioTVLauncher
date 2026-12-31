@@ -424,6 +424,8 @@
     <string name="iptv_settings_this_device">"This Device"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"a drive that isn\'t plugged in"</string>
     <string name="iptv_settings_save_recordings_to">"Save Recordings To"</string>
+    <string name="iptv_settings_own_recording_folder">"Own Recording Folder for This Profile"</string>
+    <string name="iptv_settings_own_recording_folder_note">"Turn on to pick a folder or network share that only this profile records to. Recordings already made stay where they are."</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"The chosen drive isn\'t plugged in: recordings go to this device until it\'s back"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"Where new recordings go. To move ones already recorded, hold OK on one in Recordings and choose Move To."</string>
     <string name="iptv_settings_start_recording_early">"Start Recording Early"</string>
@@ -636,7 +638,7 @@
     <string name="iptv_settings_backdrop_graphite">"Graphite"</string>
     <string name="iptv_settings_backdrop_match_theme">"Match Theme"</string>
     <string name="iptv_settings_sync_logins">"Playlists and Logins"</string>
-    <string name="iptv_settings_sync_logins_description">"Your IPTV links, usernames and passwords. Your Spotify sign-in too."</string>
+    <string name="iptv_settings_sync_logins_description">"Your IPTV links, usernames and passwords. Your Spotify, Jellyfin, Emby and Plex sign-ins too."</string>
     <string name="iptv_settings_sync_vpn">"VPN Profiles and Protection"</string>
     <string name="iptv_settings_sync_vpn_description">"Share saved VPN profiles, logins, selection and protection mode. Turning this on sends the profiles on this device."</string>
     <string name="iptv_settings_sync_favorites">"Favorites and Groups"</string>
@@ -756,8 +758,11 @@
     <string name="phone_menu_bar">"Menu Bar"</string>
     <string name="phone_sync_menu_bar">"Sync Menu Bar With TV"</string>
     <string name="phone_app_bar">"Contextual Menu Bar"</string>
-    <string name="phone_app_bar_sub">"In nuTube and Music, the bar shows that app's own pages. Nuvio's pages are all under More."</string>
-    <string name="phone_search_nuvio">"Search Nuvio"</string>
+    <string name="phone_app_bar_sub">"In nuTube and Music, the bar has that app's Home, Search and Library. Nuvio's pages are all under Menu. Hold Home or Search to open Nuvio's own."</string>
+    <string name="phone_nuvio_search">"Nuvio Search"</string>
+    <string name="phone_nuvio_home">"Nuvio Home"</string>
+    <string name="phone_nuvio_library">"Nuvio Library"</string>
+    <string name="phone_app_menu">"Menu"</string>
     <string name="phone_same_menu_on">"This device and your TV share the same pages, order and opening page."</string>
     <string name="phone_last_profile_sub">Skip Who\'s Watching and open the last profile used on this device. Your TV keeps its own choice.</string>
     <string name="phone_same_menu_off">"This device has its own pages, order and opening page."</string>

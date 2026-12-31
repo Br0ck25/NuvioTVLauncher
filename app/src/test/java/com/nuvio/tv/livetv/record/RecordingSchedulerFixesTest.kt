@@ -59,6 +59,7 @@ class RecordingSchedulerFixesTest {
         every { recorder.activeFor(any()) } returns null
         val prefs = mockk<LiveTvPreferences>()
         coEvery { prefs.currentSettings() } returns LiveTvSettings()
+        every { prefs.currentProfile } returns 1
         scheduler = LiveTvRecordingScheduler(context, recorder, repository, prefs)
         val scopeField = LiveTvRecordingScheduler::class.java.getDeclaredField("scope").apply { isAccessible = true }
         schedulerScope = scopeField.get(scheduler) as CoroutineScope
@@ -178,7 +179,7 @@ class RecordingSchedulerFixesTest {
         assertNotEquals("Recording on channel", LiveTvNotice.current.value?.text)
         coVerifyOrder {
             recorder.awaitSettings()
-            recorder.start(any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any())
+            recorder.start(any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any())
         }
     }
 
@@ -201,7 +202,7 @@ class RecordingSchedulerFixesTest {
 
     private fun startReturns(result: LiveTvRecording) {
         every {
-            recorder.start(any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any())
+            recorder.start(any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any())
         } returns result
     }
 

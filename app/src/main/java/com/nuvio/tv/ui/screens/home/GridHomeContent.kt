@@ -1006,7 +1006,7 @@ fun GridHomeContent(
 
                     is GridItem.InstalledAppsRow -> androidx.compose.foundation.layout.Box(topRowModifier) {
                         // The installed apps, placed like any other row; landscape or portrait by its own setting.
-                        val appsLandscape = com.nuvio.tv.core.apps.rememberAppsRowLandscape()
+                        val appsLandscape = com.nuvio.tv.core.apps.rememberAppsRowLandscape(home = true)
                         com.nuvio.tv.ui.components.InstalledAppsHomeRow(
                             startPadding = 0.dp,
                             titleStyle = MaterialTheme.typography.headlineMedium,

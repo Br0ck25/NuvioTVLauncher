@@ -30,7 +30,8 @@ internal fun YouTubeTabMenu(
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
-    NuvioMenuDialog(title = stringResource(tab.titleRes), onDismiss = onDismiss) {
+    val name = tab.label()
+    NuvioMenuDialog(title = name, onDismiss = onDismiss) {
         NuvioMenuRow(
             stringResource(R.string.app_action_move),
             enabled = showing.size > 1,
@@ -46,7 +47,7 @@ internal fun YouTubeTabMenu(
             description = stringResource(R.string.nutube_tab_hide_description),
             onClick = {
                 onDismiss()
-                hideTabFromStrip(context, tab, showing)?.let(onHidden)
+                hideTabFromStrip(context, tab, name, showing)?.let(onHidden)
             }
         )
     }

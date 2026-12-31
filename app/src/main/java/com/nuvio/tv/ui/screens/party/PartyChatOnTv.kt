@@ -56,8 +56,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 
 /**
- * The watch party's chat over the picture, the way [look] says: messages that fade, or a box with the last ones, and the
- * reactions floating up at the side. [messages] are those that may be read here now. Nothing in it takes the highlight.
+ * The watch party's chat over the picture, the way [look] says: messages that fade, or a box with the last ones and the
+ * reactions between them, which also float up at the side. [messages] are those that may be read here now. Nothing in it takes the highlight.
  * [room] keeps it clear of subtitles and the player's own buttons.
  */
 @Composable
@@ -84,8 +84,8 @@ private fun PopUps(party: ActiveParty, messages: List<PartyChatMessage>, look: P
     val seen = remember(party.id) { messages.mapTo(mutableSetOf()) { it.key } }
     val shown = remember(party.id) { mutableStateListOf<PopUp>() }
     LaunchedEffect(messages, showing) {
-        // What you wrote yourself is on your phone; one without a moment is from before this TV joined.
-        val fresh = messages.filter { seen.add(it.key) && it.momentMs != null && !(it.mine && it.guest == null) }
+        // One without a moment is from before this TV joined. Reactions float up instead.
+        val fresh = messages.filter { !it.reaction && seen.add(it.key) && it.momentMs != null }
         if (!showing) shown.clear() else shown += fresh.takeLast(MOST_POP_UPS).map(::PopUp)
         while (shown.size > MOST_POP_UPS) shown.removeAt(0)
     }

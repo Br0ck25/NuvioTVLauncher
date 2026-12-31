@@ -15,7 +15,7 @@
     <string name="party_chat_not_sent">Nie wysłano</string>
     <string name="party_chat_again">Nie wysłano. Dotknij, aby spróbować ponownie.</string>
     <string name="party_chat_brb">Zaraz wracam</string>
-    <string name="party_chat_brb_message">Zaraz wracam, zrobimy przerwę?</string>
+    <string name="party_chat_brb_message">Zaraz wracam, możemy zapauzować?</string>
     <string name="party_chat_more">Opcje wspólnego oglądania</string>
     <string name="party_chat_invite_help">Kod i link</string>
     <string name="party_chat_on_tv">Wiadomości na tym telewizorze</string>
@@ -30,10 +30,7 @@
     <string name="party_chat_bottom_right">Prawy dolny</string>
     <string name="party_chat_bottom_left">Lewy dolny</string>
     <string name="party_chat_text_size">Rozmiar tekstu</string>
-    <string name="party_chat_background">Tło</string>
-    <string name="party_chat_quiet">Tryb cichy</string>
-    <string name="party_chat_quiet_help">Bez dymków; wiadomości czekają tutaj</string>
-    <string name="party_chat_quiet_help_tv">Bez dymków; wiadomości czekają na telefonie</string>
+    <string name="party_chat_opacity">Krycie czatu</string>
     <string name="party_chat_no_spoilers">Bez spoilerów</string>
     <string name="party_chat_no_spoilers_help">Wiadomości czekają, aż dojdziesz do tego momentu</string>
     <string name="party_chat_scan">Zeskanuj, aby czatować</string>
@@ -45,4 +42,10 @@
     <string name="party_chat_enter">Zacznij czatować</string>
     <string name="party_chat_lost">Telewizor nie odpowiada. Wspólne oglądanie mogło się zakończyć.</string>
     <string name="party_chat_slow">Trochę wolniej, a potem spróbuj ponownie.</string>
+    <string name="party_chat_guests">Goście</string>
+    <string name="party_share_text">Dołącz do mojego wspólnego oglądania:</string>
+    <string name="party_share_listening">Dołącz do mojej muzycznej imprezy:</string>
+    <string name="party_invite_friends_help">Dla znajomych, którzy mają Nuvio, gdziekolwiek są. Każdy odtwarza z własnych źródeł.</string>
+    <string name="party_leave_help">Pozostali oglądają dalej.</string>
+    <string name="party_left">Opuszczono wspólne oglądanie</string>
 </resources>

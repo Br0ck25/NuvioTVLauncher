@@ -54,6 +54,7 @@ class MusicSpotifyMatchedTest {
         val opening = CoroutineScope(Dispatchers.Main).launch { MusicRuntime.attach(1, AccountScope.MUSIC) { it.musicSpotify.app = app } }
         until { opening.isCompleted }
         MusicPlayer.init(app)
+        MusicSpotifyWebSession.init(app) // Not still opening when a test ends
     }
 
     @After fun closeMusic() {
@@ -145,4 +146,55 @@ class MusicSpotifyMatchedTest {
     }
 
     private fun json(song: StoredSong) = Json.encodeToString(song)
+
+    @Test
+    fun `a match fixed by hand is used everywhere, keeps Spotify's names, and is remembered`() {
+        CoroutineScope(Dispatchers.Main).launch { MusicSpotify.matched(songs[6]) }
+        until { MusicSpotify.known(songs[6]).videoId == "yt7" }
+        val wrong = MusicSpotify.known(songs[6])
+        MusicLibrary.changeLiked { listOf(wrong.toStored(), songs[1].toStored()) }
+        val list = MusicLibrary.createPlaylist("Indie")
+        MusicLibrary.addToPlaylist(list.id, wrong)
+        MusicLibrary.recordPlayed(wrong)
+        MusicPlayer.playQueue(listOf(songs[1], wrong), 0)
+        until { MusicPlayer.state.value.song?.videoId == "yt2" }
+        MusicSpotify.fix(wrong, Song("right", "7 (Official)", "Artist 7 - Topic", null, "3:10"))
+        until { MusicLibrary.liked.value.first().videoId == "right" }
+        until { MusicPlayer.state.value.queue.map { it.videoId } == listOf("yt2", "right") }
+        assertEquals("yt2", MusicPlayer.state.value.song?.videoId)
+        assertEquals("Song Number 7", MusicLibrary.liked.value.first().title)
+        assertEquals("3:10", MusicLibrary.liked.value.first().durationText)
+        assertEquals(listOf("right"), MusicLibrary.playlists.value.first { it.id == list.id }.songs.map { it.videoId })
+        assertEquals("right", MusicLibrary.recents.value.single { it.title == "Song Number 7" }.videoId)
+        assertEquals("right", MusicSpotify.known(songs[6]).videoId)
+        assertEquals(listOf("t7"), MusicLibrary.picks.value.map { it.track })
+        // A second change of mind finds the same track again.
+        MusicSpotify.fix(MusicSpotify.known(songs[6]), Song("better", "7", "Artist 7", null))
+        until { MusicSpotify.known(songs[6]).videoId == "better" }
+        assertEquals(listOf("better"), MusicLibrary.picks.value.map { it.song.videoId })
+    }
+
+    @Test
+    fun `fixing the song that is on starts the right one, and a song that isn't Spotify's becomes the one picked`() {
+        val wrong = Song("coco", "Wheels on the Bus", "CoComelon", null)
+        val list = MusicLibrary.createPlaylist("Kids")
+        MusicLibrary.addToPlaylist(list.id, wrong)
+        MusicPlayer.playQueue(listOf(wrong), 0)
+        until { MusicPlayer.state.value.song?.videoId == "coco" }
+        MusicSpotify.fix(wrong, Song("rachel", "Wheels on the Bus", "Ms Rachel", null))
+        until { MusicPlayer.state.value.song?.videoId == "rachel" }
+        assertEquals("Ms Rachel", MusicLibrary.playlists.value.first { it.id == list.id }.songs.single().artist)
+        assertTrue(MusicLibrary.picks.value.isEmpty())
+    }
+
+    @Test
+    fun `a pick from another device takes the place of what was found here`() {
+        CoroutineScope(Dispatchers.Main).launch { MusicSpotify.matched(songs[6]) }
+        until { MusicSpotify.known(songs[6]).videoId == "yt7" }
+        MusicLibrary.changeLiked { listOf(MusicSpotify.known(songs[6]).toStored(), songs[8].toStored()) }
+        MusicSpotify.followPicks(app)
+        MusicLibrary.changePicks { listOf(StoredPick("t7", StoredSong("right", "Song Number 7", "Artist 7"), 1), StoredPick("t9", StoredSong("nine", "Song Number 9", "Artist 9"), 1)) }
+        until { MusicLibrary.liked.value.map { it.videoId } == listOf("right", "nine") }
+        assertEquals("nine", MusicSpotify.known(songs[8]).videoId)
+    }
 }

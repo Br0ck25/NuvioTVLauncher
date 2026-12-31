@@ -34,6 +34,9 @@ class MusicFiltersTest {
         assertTrue(MusicFilters.isVariant("Song cover"))
         assertFalse(MusicFilters.isVariant("Song"))
         assertFalse(MusicFilters.isVariant("Discovery"))
+        assertTrue(MusicFilters.isVariant("Song [8D AUDIO]"))
+        assertTrue(MusicFilters.isVariant("Song - Live at Wembley"))
+        assertFalse(MusicFilters.isVariant("Alive Atlas"))
 
         assertTrue(MusicFilters.looksLikeTalk("Song interview"))
         assertTrue(MusicFilters.looksLikeTalk("Album review"))

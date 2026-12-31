@@ -62,7 +62,6 @@ import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.components.PROMO_EDGE
 import com.nuvio.tv.ui.components.PROMO_PANEL
 import com.nuvio.tv.ui.theme.NuvioTheme
-import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -151,12 +150,12 @@ internal fun PreflightChecklist(session: PhonePairingSession, onClose: () -> Uni
     val focus = remember { FocusRequester() }
     val rowOff = at < READY && mark(at) == CheckMark.OFF
     // The Settings button takes the focus as it appears; until then it is on Close.
-    LaunchedEffect(at == READY, rowOff, at) { if (at < READY) focus.requestFocusAfterFrames() }
+    val keepFocus = setupPageFocus(focus, rowOff to at, covered = at == READY)
 
     val finished by animateFloatAsState(if (at == READY) 1f else 0f, tween(READY_FADE_MS), label = "preflightReady") // theme-check: ok: animation label
     NuvioDialog(onDismiss = onClose, title = stringResource(R.string.setup_check_tv), width = 560.dp, containerBrush = PROMO_PANEL, containerBorderColor = PROMO_EDGE) {
         // The checklist keeps its place while "ready" fades in over it, so the window never changes size.
-        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterStart) {
+        Box(Modifier.fillMaxWidth().then(keepFocus), contentAlignment = Alignment.CenterStart) {
             Column(
                 Modifier.fillMaxWidth().graphicsLayer { alpha = 1f - finished; clip = false }
                     .then(if (at == READY) Modifier.clearAndSetSemantics {} else Modifier),

@@ -2,6 +2,8 @@ package com.nuvio.tv.ui.screens.setup
 
 import android.content.Context
 import android.content.res.Configuration
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.runtime.remember
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -49,8 +51,8 @@ class SetupPageTest {
         var short by mutableStateOf(true)
         compose.setContent {
             NuvioTheme {
-                if (short) SetupPage("Title", "One line.") { repeat(2) { PromoChoice("Answer $it", note = "Note") {} } }
-                else SetupPage("Title", "Several lines of text. ".repeat(8), step = "Step 2 of 3", detail = "Small print. ".repeat(6)) {
+                if (short) SetupPage("Title", "One line.", remember { FocusRequester() }) { repeat(2) { PromoChoice("Answer $it", note = "Note") {} } }
+                else SetupPage("Title", "Several lines of text. ".repeat(8), remember { FocusRequester() }, step = "Step 2 of 3", detail = "Small print. ".repeat(6)) {
                     repeat(3) { PromoChoice("Answer $it", note = "Note") {} }
                     SetupPageBusy("Working")
                 }

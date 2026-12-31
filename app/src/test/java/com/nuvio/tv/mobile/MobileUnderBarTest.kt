@@ -62,7 +62,8 @@ internal fun UnderBar(route: String, look: BarLook, content: @Composable () -> U
                 DrawerItem("home", "Home", icon = Icons.Default.Home), DrawerItem("search", "Search", icon = Icons.Default.Search),
                 DrawerItem("library", "Library", icon = Icons.Default.VideoLibrary), DrawerItem("live_tv", "Live TV", icon = Icons.Default.LiveTv)
             )
-            MobileBottomBar(pages, route, false, {}, {}, Modifier.align(Alignment.BottomCenter).testTag("bar").onSizeChanged { height = with(density) { it.height.toDp() } })
+            val place = Modifier.align(Alignment.BottomCenter).testTag("bar").onSizeChanged { height = with(density) { it.height.toDp() } }
+            MobileAppBar.app?.takeIf { it.route == route }?.let { MobileAppPagesBar(it, {}, {}, place) } ?: MobileBottomBar(pages, route, false, {}, {}, place)
         }
     }
 }

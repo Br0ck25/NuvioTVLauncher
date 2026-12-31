@@ -328,8 +328,6 @@
     <string name="music_phone_starting">"Pokreće se veza sa telefonom…"</string>
     <string name="music_or_type_here">"Ili ukucajte ovde"</string>
     <string name="music_navidrome_playlist">"Navidrome plejlista"</string>
-    <string name="music_party_more_waiting">"Čeka još: %1$d"</string>
-    <string name="music_party_approval_on">"Odobravanje: uključeno"</string>
     <string name="music_party_start_title">"Pokrenite muzičku žurku"</string>
     <string name="music_party_queue_starts">"Red čekanja počinje kada gost nešto doda."</string>
     <string name="music_party_open_guests">"Otvoreno za goste"</string>
@@ -338,14 +336,12 @@
     <string name="music_party_connect_wifi">"Povežite televizor na Wi-Fi ili Ethernet."</string>
     <string name="music_party_end">"Završi žurku"</string>
     <string name="music_party_added_count">"Dodato: %1$d"</string>
-    <string name="music_party_requests">"Zahtevi"</string>
     <string name="music_party_nothing_queued">"Red je prazan. Gosti mogu da dodaju sledeću."</string>
     <string name="music_party_lock">"Zaključaj"</string>
     <string name="music_party_no_network">"Nema mrežne adrese"</string>
     <string name="music_party_step_scan_help">"Usmerite kameru telefona ka televizoru."</string>
     <string name="music_party_locked_status">"Dodavanje zaključano"</string>
     <string name="music_party_start_help">"Gosti skeniraju jedan QR kod, na telefonu pretražuju muzički katalog i dodaju pesme u red ovog televizora. Bez aplikacije i naloga."</string>
-    <string name="music_party_approve_decline">"Odobrite ili odbijte"</string>
     <string name="music_party_scan_join">"Skenirajte da se pridružite"</string>
     <string name="music_party_qr">"QR kod za pridruživanje žurci"</string>
     <string name="music_party_waiting_first">"Čeka se prva pesma."</string>
@@ -354,7 +350,6 @@
     <string name="music_party_select_trash">"Izaberite za puštanje · kanta za uklanjanje"</string>
     <string name="music_party_step_add_help">"Dolazi u zajednički red."</string>
     <string name="music_party_clear_up_next">"Obriši red sledećih"</string>
-    <string name="music_party_approval_off">"Odobravanje: isključeno"</string>
     <string name="music_new_qr">"Novi QR"</string>
     <string name="music_phone_wifi_help">"Dostupno samo na istoj Wi-Fi mreži. Link ističe posle pet minuta."</string>
     <string name="music_phone_scan_help">"Skenirajte kod i popunite obrazac na telefonu. Uneto ostaje i u obrascu na televizoru."</string>
@@ -384,8 +379,6 @@
     <string name="music_discover_fans_sub">"Izvođači bliski onima koje slušate, a još ih niste čuli"</string>
     <string name="music_screen_youtube_account">"YouTube Music nalog"</string>
     <string name="music_navidrome_albums">"Albumi"</string>
-    <string name="music_party_approve">"Odobri %1$s"</string>
-    <string name="music_party_decline">"Odbij %1$s"</string>
     <plurals name="music_track_count">
         <item quantity="one">"%1$d pesma"</item>
         <item quantity="few">"%1$d pesme"</item>
@@ -443,7 +436,6 @@
     <string name="music_navidrome_saved">"„%1$s“ sačuvano u biblioteku."</string>
     <string name="music_link_expired">"Link za telefon je istekao. Prikažite novi QR kod."</string>
     <string name="music_no_network">"Mrežna adresa nije pronađena. Povežite televizor na Wi-Fi ili Ethernet."</string>
-    <string name="music_party_added_by">"Dodao/la: %1$s"</string>
     <string name="music_party_remove_queue">"Ukloni iz reda"</string>
     <string name="music_player_no_radio">"Nisu pronađene pesme za radio."</string>
     <string name="music_player_playback_failed">"Reprodukcija nije uspela: %1$s"</string>

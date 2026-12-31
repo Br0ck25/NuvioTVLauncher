@@ -331,8 +331,6 @@
     <string name="music_or_type_here">"Eller skriv den her"</string>
     <string name="music_navidrome_playlist">"Navidrome-spilleliste"</string>
     <string name="music_webdav_connect_button">"Koble til"</string>
-    <string name="music_party_more_waiting">"+%1$d til venter"</string>
-    <string name="music_party_approval_on">"Godkjenning: på"</string>
     <string name="music_party_start_title">"Start en lyttefest"</string>
     <string name="music_party_queue_starts">"Køen starter når en gjest legger til noe."</string>
     <string name="music_party_open_guests">"Åpen for gjester"</string>
@@ -340,14 +338,12 @@
     <string name="music_party_step_search_help">"Finn en sang, artist eller et album."</string>
     <string name="music_party_connect_wifi">"Koble TV-en til Wi-Fi eller Ethernet."</string>
     <string name="music_party_end">"Avslutt festen"</string>
-    <string name="music_party_requests">"Ønsker"</string>
     <string name="music_party_nothing_queued">"Ingenting i køen. Gjestene kan legge til neste."</string>
     <string name="music_party_lock">"Lås"</string>
     <string name="music_party_no_network">"Ingen nettverksadresse"</string>
     <string name="music_party_step_scan_help">"Pek telefonkameraet mot TV-en."</string>
     <string name="music_party_locked_status">"Tillegg av sanger er låst"</string>
     <string name="music_party_start_help">"Gjestene skanner én QR-kode, søker i musikkatalogen på telefonen og legger sanger i køen på denne TV-en. Ingen app eller konto trengs."</string>
-    <string name="music_party_approve_decline">"Godta eller avslå"</string>
     <string name="music_party_scan_join">"Skann for å bli med"</string>
     <string name="music_party_qr">"QR-kode for å bli med på festen"</string>
     <string name="music_party_waiting_first">"Venter på første sang."</string>
@@ -356,7 +352,6 @@
     <string name="music_party_select_trash">"Velg for å spille · søppelbøtte for å fjerne"</string>
     <string name="music_party_step_add_help">"Den havner i den felles køen."</string>
     <string name="music_party_clear_up_next">"Tøm neste"</string>
-    <string name="music_party_approval_off">"Godkjenning: av"</string>
     <string name="music_new_qr">"Ny QR"</string>
     <string name="music_phone_wifi_help">"Kan bare nås på samme Wi-Fi. Lenken utløper etter fem minutter."</string>
     <string name="music_phone_scan_help">"Skann koden og fyll ut skjemaet på telefonen. TV-en beholder også det innskrevne."</string>
@@ -386,8 +381,6 @@
     <string name="music_discover_fans_sub">"Artister som ligner dem du spiller, og som du ikke har hørt ennå"</string>
     <string name="music_screen_youtube_account">"YouTube Music-konto"</string>
     <string name="music_navidrome_albums">"Album"</string>
-    <string name="music_party_approve">"Godta %1$s"</string>
-    <string name="music_party_decline">"Avslå %1$s"</string>
     <plurals name="music_track_count">
         <item quantity="one">"%1$d spor"</item>
         <item quantity="other">"%1$d spor"</item>
@@ -442,7 +435,6 @@
     <string name="music_navidrome_saved">"Lagret \"%1$s\" i biblioteket."</string>
     <string name="music_link_expired">"Telefonlenken er utløpt. Vis en ny QR-kode."</string>
     <string name="music_no_network">"Fant ingen nettverksadresse. Koble TV-en til Wi-Fi eller Ethernet."</string>
-    <string name="music_party_added_by">"Lagt til av %1$s"</string>
     <string name="music_party_remove_queue">"Fjern fra køen"</string>
     <string name="music_player_no_radio">"Fant ingen radiospor."</string>
     <string name="music_player_playback_failed">"Avspillingen mislyktes: %1$s"</string>

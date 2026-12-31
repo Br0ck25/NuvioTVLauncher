@@ -425,6 +425,8 @@
     <string name="iptv_settings_this_device">"Este dispositivo"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"una unidad que no está conectada"</string>
     <string name="iptv_settings_save_recordings_to">"Guardar grabaciones en"</string>
+    <string name="iptv_settings_own_recording_folder">"Carpeta de grabación propia para este perfil"</string>
+    <string name="iptv_settings_own_recording_folder_note">"Actívalo para elegir una carpeta o un recurso de red en el que solo grabe este perfil. Las grabaciones ya hechas se quedan donde están."</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"La unidad elegida no está conectada: las grabaciones se guardan en este dispositivo hasta que vuelva a conectarse"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"Dónde se guardan las nuevas grabaciones. Para mover las existentes, mantén pulsado OK sobre una en Grabaciones y elige Mover a."</string>
     <string name="iptv_settings_start_recording_early">"Empezar a grabar antes"</string>
@@ -627,7 +629,7 @@
     <string name="iptv_settings_backdrop_graphite">"Grafito"</string>
     <string name="iptv_settings_backdrop_match_theme">"Según el tema"</string>
     <string name="iptv_settings_sync_logins">"Listas de reproducción e inicios de sesión"</string>
-    <string name="iptv_settings_sync_logins_description">"Tus enlaces IPTV, nombres de usuario y contraseñas. También tu sesión de Spotify."</string>
+    <string name="iptv_settings_sync_logins_description">"Tus enlaces IPTV, nombres de usuario y contraseñas. También tu sesión de Spotify, Jellyfin, Emby, Plex."</string>
     <string name="iptv_settings_sync_vpn">"Perfiles y protección VPN"</string>
     <string name="iptv_settings_sync_vpn_description">"Configuraciones VPN, perfil seleccionado y alcance de la protección automática."</string>
     <string name="iptv_settings_sync_favorites">"Favoritos y grupos"</string>
@@ -753,8 +755,11 @@
     <string name="phone_menu_bar">"Barra de menú"</string>
     <string name="phone_sync_menu_bar">"Sincronizar barra de menú con la tele"</string>
     <string name="phone_app_bar">"Barra de menú contextual"</string>
-    <string name="phone_app_bar_sub">"En nuTube y Música, la barra muestra las páginas de esa app. Todas las páginas de Nuvio están en Más."</string>
-    <string name="phone_search_nuvio">"Buscar en Nuvio"</string>
+    <string name="phone_app_bar_sub">"En nuTube y Música, la barra tiene Inicio, Buscar y Biblioteca de esa app. Todas las páginas de Nuvio están en Menú. Mantén pulsado Inicio o Buscar para abrir los de Nuvio."</string>
+    <string name="phone_nuvio_search">"Búsqueda de Nuvio"</string>
+    <string name="phone_nuvio_home">"Inicio de Nuvio"</string>
+    <string name="phone_nuvio_library">"Biblioteca de Nuvio"</string>
+    <string name="phone_app_menu">"Menú"</string>
     <string name="phone_same_menu_on">"Este dispositivo y tu tele comparten las mismas páginas, el orden y la página de inicio."</string>
     <string name="phone_last_profile_sub">Omite la elección de perfil y abre el último perfil usado en este dispositivo. Tu TV mantiene su propia opción.</string>
     <string name="phone_same_menu_off">"Este dispositivo tiene sus propias páginas, orden y página de inicio."</string>

@@ -6,7 +6,7 @@
     <string name="music_tab_local">Local</string>
     <string name="music_tab_search">Rechercher</string>
     <string name="music_sidebar_webdav">WebDAV</string>
-    <string name="music_sidebar_party">Soirée</string>
+    <string name="music_sidebar_party">Soirée d’écoute</string>
     <string name="music_sidebar_integrations">Intégrations</string>
     <string name="music_sidebar_settings">Paramètres</string>
     <string name="music_section_jump_back_in">Reprendre</string>
@@ -280,9 +280,7 @@
     <string name="music_navidrome_playlist">"Playlist Navidrome"</string>
     <string name="music_webdav_connect_button">"Connecter"</string>
     <string name="music_refresh">"Actualiser"</string>
-    <string name="music_party_more_waiting">"+%1$d en attente"</string>
     <string name="music_party_unlock">"Déverrouiller"</string>
-    <string name="music_party_approval_on">"Validation : oui"</string>
     <string name="music_party_start_title">"Lancer une soirée d’écoute"</string>
     <string name="music_party_queue_starts">"La file démarre quand un invité ajoute quelque chose."</string>
     <string name="music_party_open_guests">"Ouvert aux invités"</string>
@@ -292,7 +290,6 @@
     <string name="music_party_connect_wifi">"Connectez le téléviseur au Wi-Fi ou à Ethernet."</string>
     <string name="music_party_end">"Terminer la soirée"</string>
     <string name="music_party_added_count">"%1$d ajoutées"</string>
-    <string name="music_party_requests">"Demandes"</string>
     <string name="music_party_nothing_queued">"Rien dans la file. Les invités peuvent ajouter la suivante."</string>
     <string name="music_party_lock">"Verrouiller"</string>
     <string name="music_party_no_network">"Aucune adresse réseau"</string>
@@ -301,7 +298,6 @@
     <string name="music_party_locked_status">"Ajouts verrouillés"</string>
     <string name="music_party_start_help">"Les invités scannent un QR code, cherchent le catalogue musical sur leur téléphone et ajoutent des chansons à la file de ce téléviseur. Aucune app ni compte nécessaire."</string>
     <string name="music_party_start_help_touch">"Les invités scannent le code sur ce téléphone, cherchent dans le catalogue musical sur le leur et ajoutent des chansons à la file. Aucune app ni compte nécessaire."</string>
-    <string name="music_party_approve_decline">"Approuver ou refuser"</string>
     <string name="music_party_scan_join">"Scanner pour rejoindre"</string>
     <string name="music_party_skip">"Passer"</string>
     <string name="music_party_qr">"QR code pour rejoindre la soirée"</string>
@@ -311,7 +307,6 @@
     <string name="music_party_select_trash">"Sélectionner pour lire · corbeille pour retirer"</string>
     <string name="music_party_step_add_help">"Elle rejoint la file partagée."</string>
     <string name="music_party_clear_up_next">"Vider la file"</string>
-    <string name="music_party_approval_off">"Validation : non"</string>
     <string name="music_new_qr">"Nouveau QR"</string>
     <string name="music_phone_wifi_help">"Accessible uniquement sur le même Wi-Fi. Ce lien expire après cinq minutes."</string>
     <string name="music_done">"Terminé"</string>
@@ -350,8 +345,6 @@
     <string name="music_navidrome_albums">"Albums"</string>
     <string name="music_navidrome_playlists">"Listes de lecture"</string>
     <string name="music_play">"Jouer"</string>
-    <string name="music_party_approve">"Approuver %1$s"</string>
-    <string name="music_party_decline">"Refuser %1$s"</string>
     <string name="music_back">"Dos"</string>
     <string name="music_error_something">"Quelque chose s'est mal passé"</string>
     <string name="music_error_try_again">"Essayer à nouveau"</string>
@@ -398,7 +391,9 @@
     <string name="music_navidrome_connected_as">"Connecté en tant que %1$s"</string>
     <string name="music_link_expired">"La liaison téléphonique a expiré. Afficher un nouveau code QR."</string>
     <string name="music_no_network">"Aucune adresse réseau trouvée. Connectez le téléviseur au Wi-Fi ou à Ethernet."</string>
-    <string name="music_party_added_by">"Ajouté par %1$s"</string>
+    <string name="music_party_join_host">"Rejoindre la soirée d’écoute de %1$s"</string>
+    <string name="music_party_join_host_help">"Ajoutez des titres depuis votre Spotify"</string>
+    <string name="music_party_playlist_name">"Soirée d’écoute de %1$s, %2$s"</string>
     <string name="music_party_remove_queue">"Supprimer de la file d'attente"</string>
     <string name="music_player_no_radio">"Aucune piste radio n'a été trouvée."</string>
     <string name="music_player_playback_failed">"Échec de la lecture : %1$s"</string>
@@ -556,4 +551,19 @@
     <string name="music_latest_release">"Dernière sortie"</string>
     <string name="music_about_artist">"À propos de l’artiste"</string>
     <string name="music_more_from">"Autres sorties de %1$s"</string>
+    <string name="music_more_info">"Plus d’infos"</string>
+    <string name="music_party_starts_with">Commence par %1$s et votre file.</string>
+    <string name="music_party_options">Options de la soirée d’écoute</string>
+    <string name="music_party_join">Rejoindre la soirée</string>
+    <string name="music_party_my_playlist">Ma playlist</string>
+    <string name="music_party_bring_playlist">Apportez votre playlist</string>
+    <string name="music_party_bring_playlist_help">Collez le lien d’une de vos playlists Spotify. Ses chansons s’affichent ici et vous les ajoutez d’un geste.</string>
+    <string name="music_party_playlist_link">Lien de la playlist</string>
+    <string name="music_party_show_songs">Afficher mes chansons</string>
+    <string name="music_party_playlist_failed">Impossible d’ouvrir cette playlist. Vérifiez qu’elle est publique, puis copiez de nouveau son lien.</string>
+    <string name="music_party_other_playlist">Utiliser une autre playlist</string>
+    <string name="music_party_in_queue">%1$s est dans la file</string>
+    <string name="music_party_add_failed">Impossible d’ajouter %1$s. Essayez une autre chanson.</string>
+    <string name="music_party_vote_skip">Voter pour passer</string>
+    <string name="music_party_voted">Vous avez voté pour passer</string>
 </resources>

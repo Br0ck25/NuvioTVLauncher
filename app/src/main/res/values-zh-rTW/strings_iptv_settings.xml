@@ -425,6 +425,8 @@
     <string name="iptv_settings_this_device">"本裝置"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"未插入的儲存裝置"</string>
     <string name="iptv_settings_save_recordings_to">"錄製儲存位置"</string>
+    <string name="iptv_settings_own_recording_folder">"此個人資料的專用錄製資料夾"</string>
+    <string name="iptv_settings_own_recording_folder_note">"開啟後，可選擇只供此個人資料錄製使用的資料夾或網路共用。現有的錄製會留在原位置。"</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"所選儲存裝置未插入：在其恢復前錄製會儲存到本裝置"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"新錄製的儲存位置。要移動已錄製的內容，在“錄製”中長按 OK 並選擇“移動到”。"</string>
     <string name="iptv_settings_start_recording_early">"提前開始錄製"</string>
@@ -637,7 +639,7 @@
     <string name="iptv_settings_backdrop_graphite">"石墨"</string>
     <string name="iptv_settings_backdrop_match_theme">"跟隨主題"</string>
     <string name="iptv_settings_sync_logins">"播放清單和登入資訊"</string>
-    <string name="iptv_settings_sync_logins_description">"你的 IPTV 連結、使用者名稱和密碼。你的 Spotify 登入資訊也會同步。"</string>
+    <string name="iptv_settings_sync_logins_description">"你的 IPTV 連結、使用者名稱和密碼。你的 Spotify、Jellyfin、Emby 和 Plex 登入資訊也會同步。"</string>
     <string name="iptv_settings_sync_vpn">"VPN 配置和保護"</string>
     <string name="iptv_settings_sync_vpn_description">"VPN 配置、所選配置檔案和自動保護範圍。"</string>
     <string name="iptv_settings_sync_favorites">"收藏和分組"</string>
@@ -751,8 +753,11 @@
     <string name="phone_menu_bar">"選單列"</string>
     <string name="phone_sync_menu_bar">"與電視同步選單列"</string>
     <string name="phone_app_bar">"情境選單列"</string>
-    <string name="phone_app_bar_sub">"在 nuTube 和音樂中，選單列會顯示該應用程式自己的頁面。Nuvio 的所有頁面都在「更多」中。"</string>
-    <string name="phone_search_nuvio">"搜尋 Nuvio"</string>
+    <string name="phone_app_bar_sub">"在 nuTube 和音樂中，選單列顯示該應用程式自己的首頁、搜尋和媒體庫。Nuvio 的所有頁面都在「選單」中。按住首頁或搜尋可開啟 Nuvio 的頁面。"</string>
+    <string name="phone_nuvio_search">"Nuvio 搜尋"</string>
+    <string name="phone_nuvio_home">"Nuvio 首頁"</string>
+    <string name="phone_nuvio_library">"Nuvio 媒體庫"</string>
+    <string name="phone_app_menu">"選單"</string>
     <string name="phone_same_menu_on">"此裝置與電視使用相同的頁面、順序和啟動頁面。"</string>
     <string name="phone_last_profile_sub">略過選擇個人檔案，直接開啟此裝置上次使用的個人檔案。電視會保留自己的選擇。</string>
     <string name="phone_same_menu_off">"此裝置有自己的頁面、順序和啟動頁面。"</string>

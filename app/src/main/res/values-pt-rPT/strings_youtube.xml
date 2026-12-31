@@ -160,6 +160,7 @@
     <string name="nutube_skip_notice_sub">"Uma mensagem curta como \"Saltado: Patrocinador\""</string>
     <string name="nutube_needs_account">"Precisa de uma conta com sessão iniciada"</string>
     <string name="nutube_tab_subscriptions">"Subscrições"</string>
+    <string name="nutube_tab_subs">"Subs"</string>
     <string name="nutube_tab_shorts">"Shorts"</string>
     <string name="nutube_sign_in">"Iniciar sessão"</string>
     <string name="nutube_sign_in_title">"Associar a sua conta YouTube"</string>
@@ -199,7 +200,6 @@
     <string name="nutube_remove_from_history">Remover do histórico de visualizações</string>
     <string name="nutube_history_not_removed">O YouTube não o removeu. Tente novamente daqui a pouco.</string>
     <string name="nutube_when_it_ends">Quando terminar</string>
-    <string name="nutube_you">Tu</string>
     <string name="nutube_watch_later">Ver mais tarde</string>
     <string name="nutube_liked_videos">Vídeos de que gosto</string>
     <string name="nutube_new_videos">Vídeos novos</string>

@@ -160,6 +160,7 @@
     <string name="nutube_skip_notice_sub">"Thông báo ngắn như \"Đã bỏ qua: Nhà tài trợ\""</string>
     <string name="nutube_needs_account">"Cần tài khoản đã đăng nhập"</string>
     <string name="nutube_tab_subscriptions">"Kênh đăng ký"</string>
+    <string name="nutube_tab_subs">"Đăng ký"</string>
     <string name="nutube_tab_shorts">"Shorts"</string>
     <string name="nutube_sign_in">"Đăng nhập"</string>
     <string name="nutube_sign_in_title">"Liên kết tài khoản YouTube"</string>
@@ -199,7 +200,6 @@
     <string name="nutube_remove_from_history">Xóa khỏi danh sách video đã xem</string>
     <string name="nutube_history_not_removed">YouTube chưa xóa video này. Hãy thử lại sau giây lát.</string>
     <string name="nutube_when_it_ends">Khi kết thúc</string>
-    <string name="nutube_you">Bạn</string>
     <string name="nutube_watch_later">Xem sau</string>
     <string name="nutube_liked_videos">Video đã thích</string>
     <string name="nutube_new_videos">Video mới</string>

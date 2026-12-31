@@ -441,6 +441,7 @@ private fun PartyContent(
                             party = party,
                             ringColor = NuvioTheme.colors.BackgroundCard,
                             onRemove = { member -> repository.removeMember(member.id) },
+                            guests = repository.guests.collectAsStateWithLifecycle().value,
                         )
                         if (!party.isHost && party.hostOnly) HostOnlyNote()
                     }

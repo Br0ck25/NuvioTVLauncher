@@ -73,7 +73,7 @@ class MobileTvRemoteTest {
     @get:Rule(order = 1) val compose = createComposeRule()
     @get:Rule(order = 0) val touch = TabletPill(byFinger = true)
 
-    @Before fun touchscreen() = touch.touch()
+    @Before fun touchscreen() { touch.touch(); PhoneTvPages.tab = null }
 
     private val living = NearbyTv("a", "Living Room TV", "", 1)
     private val film = TvState("The Lord of the Rings: The Fellowship of the Ring", kind = TvState.Kind.VIDEO, playing = true, positionMs = 4_000_000, durationMs = 10_000_000, canSkip = true)
@@ -318,6 +318,11 @@ class MobileTvRemoteTest {
         compose.onNodeWithText("Bedroom").assertIsDisplayed()
     }
 
+    @Test fun `the list with one TV`() {
+        show("pick-one", PhoneTvState(listOf(living)), sheet = true)
+        listOf(living.name, text(R.string.tv_link_not_listed, text(R.string.app_name))).forEach { compose.onNodeWithText(it).assertIsDisplayed() }
+    }
+
     @Test @Config(qualifiers = "de-w360dp-h640dp-port-xhdpi") fun `the number to compare`() {
         show("code", PhoneTvState(listOf(living), living, code = "4821"), sheet = true)
         compose.onNodeWithText("4821").assertIsDisplayed()
@@ -331,7 +336,7 @@ class MobileTvRemoteTest {
             compose.onNodeWithText(living.name).assertIsDisplayed().performClick()
             settle()
             touch.picture(compose, "tv-switch-$name-list")
-            listOf("Bedroom", "Nvidia Shield", text(R.string.tv_link_not_listed)).forEach { compose.onNodeWithText(it).assertIsDisplayed() }
+            listOf("Bedroom", "Nvidia Shield", text(R.string.tv_link_not_listed, text(R.string.app_name))).forEach { compose.onNodeWithText(it).assertIsDisplayed() }
             compose.onNodeWithText(living.name).performClick() // The one it is on: nothing changes
             settle()
             compose.onNodeWithText("Bedroom").assertDoesNotExist()
@@ -401,6 +406,64 @@ class MobileTvRemoteTest {
             compose.onNodeWithText("Song").assertExists()
         } finally { PhoneTvLink.pretend(PhoneTvState()) }
     }
+
+    @Test fun `the bar's X hides it until the app starts again`() {
+        PhoneTvLink.pretend(PhoneTvState(listOf(shield.copy(awake = true))))
+        val state = androidx.compose.ui.test.junit4.StateRestorationTester(compose)
+        var start by mutableStateOf(1)
+        val connect = text(R.string.tv_link_connect_to, shield.name)
+        try {
+            compose.mainClock.autoAdvance = false
+            state.setContent { NuvioTheme { Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
+                androidx.compose.runtime.key(start) { TvBarClosedEffect() }
+                Column(Modifier.align(Alignment.BottomCenter)) { MobileOnTvBar("home", introduced = false) }
+            } } }
+            settle()
+            compose.onNodeWithText(connect).assertIsDisplayed()
+            compose.onNodeWithContentDescription(text(R.string.nutube_tab_hide)).performClick()
+            settle()
+            compose.onNodeWithText(connect).assertDoesNotExist()
+            assertEquals(text(R.string.tv_link_bar_hidden, text(R.string.mobile_more)), org.robolectric.shadows.ShadowToast.getTextOfLatestToast())
+            state.emulateSavedInstanceStateRestore() // Turned, or back after Android put the app away
+            settle()
+            compose.onNodeWithText(connect).assertDoesNotExist()
+            start = 2
+            settle()
+            compose.onNodeWithText(connect).assertIsDisplayed()
+        } finally { PhoneTvPages.barClosed = false; PhoneTvLink.pretend(PhoneTvState()) }
+    }
+
+    private fun playOnTv(name: String, person: String) {
+        PhoneTvLink.pretend(PhoneTvState(listOf(shield)))
+        try {
+            var opened: String? = null
+            compose.mainClock.autoAdvance = false
+            compose.setContent { NuvioTheme { Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
+                MobileMoreSheet(listOf(DrawerItem("home", text(R.string.nav_home), icon = Icons.Default.Home)), DrawerItem("settings", text(R.string.nav_settings), icon = Icons.Default.Home),
+                    com.nuvio.tv.domain.model.UserProfile(1, person, "#1E88E5"), null, { opened = it.route }, {})
+            } } }
+            settle()
+            touch.picture(compose, "tv-more-$name")
+            val button = compose.onNodeWithText(text(R.string.tv_link_play_on_tv)).assertIsDisplayed()
+            val laidOut = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
+            compose.onNodeWithText(text(R.string.tv_link_play_on_tv), useUnmergedTree = true).fetchSemanticsNode().config[androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult].action!!(laidOut)
+            assertFalse("Play on TV is cut off", laidOut.single().hasVisualOverflow)
+            button.performClick()
+            settle()
+            assertTrue(PhoneTvPages.isOpen)
+            assertEquals("With one TV the list opens all the same", null, PhoneTvLink.state.value.tv)
+            assertEquals("The button doesn't open Settings", null, opened)
+            PhoneTvPages.close()
+            compose.onNodeWithText(text(R.string.nav_settings)).performClick()
+            settle()
+            assertEquals("settings", opened)
+        } finally { PhoneTvPages.close(); PhoneTvLink.pretend(PhoneTvState()) }
+    }
+
+    @Test fun `Play on TV is beside your name in More`() = playOnTv("phone", "John")
+    @Test @Config(qualifiers = "el-w360dp-h640dp-port-xhdpi") fun `Play on TV in Greek beside a long name`() = playOnTv("greek", "Maximilian Alexander")
+    @Test @Config(qualifiers = "bg-w360dp-h640dp-port-xhdpi") fun `Play on TV in Bulgarian`() = playOnTv("bulgarian", "Sam")
+    @Test @Config(qualifiers = "ta-w360dp-h640dp-port-xhdpi") fun `Play on TV in Tamil`() = playOnTv("tamil", "Maximilian Alexander")
 
     @Test @Config(qualifiers = "de-w360dp-h640dp-port-xhdpi") fun `nobody answered, and the TV is there to try again`() {
         show("not-now", PhoneTvState(listOf(living), living, problem = PhoneTvState.Problem.NOT_NOW), sheet = true)

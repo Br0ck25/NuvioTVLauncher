@@ -33,7 +33,9 @@ fun AutoResizeText(
     modifier: Modifier = Modifier,
     style: TextStyle = LocalTextStyle.current,
     minFontSize: TextUnit = 9.sp,
-    textAlign: TextAlign? = null
+    textAlign: TextAlign? = null,
+    /** What happens when even [minFontSize] is too large. */
+    overflow: TextOverflow = TextOverflow.Clip
 ) {
     val maxFontSize = if (style.fontSize.type == TextUnitType.Sp) style.fontSize else 14.sp
     val autoSize = remember(minFontSize, maxFontSize) {
@@ -54,7 +56,7 @@ fun AutoResizeText(
         autoSize = autoSize,
         maxLines = 1,
         softWrap = false,
-        overflow = TextOverflow.Clip
+        overflow = overflow
     )
 }
 

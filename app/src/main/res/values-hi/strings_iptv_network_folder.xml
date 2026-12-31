@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_storage_network_folder">नेटवर्क फ़ोल्डर (%1$s)</string>
+    <string name="iptv_storage_network_folder_own">"इस प्रोफ़ाइल का नेटवर्क फ़ोल्डर"</string>
     <string name="iptv_settings_network_folder">नेटवर्क फ़ोल्डर</string>
     <string name="iptv_settings_network_folder_row_subtitle">हर रिकॉर्डिंग पहले यहाँ सहेजी जाती है; हर पूरा हुआ हिस्सा नेटवर्क फ़ोल्डर में कॉपी किया जाता है, जाँचा जाता है, और फिर इस डिवाइस से हटा दिया जाता है।</string>
     <string name="iptv_settings_network_space">इस डिवाइस पर उपयोग की जाने वाली जगह</string>

@@ -1,16 +1,28 @@
 package com.nuvio.tv.mobile
 
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.LinearGradient
+import android.graphics.Paint
+import android.graphics.Shader
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.DpRect
+import androidx.test.core.app.ApplicationProvider
+import coil3.ImageLoader
+import coil3.SingletonImageLoader
+import coil3.request.allowHardware
 import com.nuvio.tv.LocalContentFocusRequester
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.MetaPreview
@@ -26,8 +38,11 @@ import com.nuvio.tv.ui.screens.home.ModernCarouselItem
 import com.nuvio.tv.ui.screens.home.ModernHomeContent
 import com.nuvio.tv.ui.screens.home.ModernHomePresentationState
 import com.nuvio.tv.ui.screens.home.ModernPayload
+import com.nuvio.tv.ui.testing.TabletPill
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.StableList
+import java.io.File
+import kotlinx.coroutines.Dispatchers
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -43,6 +58,7 @@ import org.robolectric.annotation.GraphicsMode
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34], qualifiers = "w411dp-h924dp-port-xhdpi", application = android.app.Application::class)
+@OptIn(coil3.annotation.DelicateCoilApi::class)
 class MobileHomeHeroTest {
     @get:Rule val compose = createComposeRule()
 
@@ -53,9 +69,11 @@ class MobileHomeHeroTest {
     private val asked = mutableListOf<String>()
     private val names = listOf("The Shop Around the Corner", "Second Film", "Third Film")
 
+    private var pictures = listOf<String?>(null, null, null)
+
     private fun film(i: Int) = HeroPreview(
         names[i], null, "What it is about", "Movie", yearText = "January 12, 1940", runtimeText = "1h 39min", imdbText = "8.0", ageRatingText = "NR",
-        statusText = "Released", genres = StableList(listOf("Comedy")), poster = null, backdrop = null, imageUrl = null, discoverReason = "Because you like Christmas"
+        statusText = "Released", genres = StableList(listOf("Comedy")), poster = null, backdrop = pictures[i], imageUrl = null, discoverReason = "Because you like Christmas"
     )
 
     private fun rows() = StableList(listOf(
@@ -112,6 +130,38 @@ class MobileHomeHeroTest {
             assertTrue("$it is above the rows", place.bottom < rows)
         }
         assertTrue("the first catalog's row is on screen", at("Picked for You - Discover").bottom.value < 924f)
+    }
+
+    private fun picture(vararg colors: Int): String {
+        val drawn = Bitmap.createBitmap(1280, 720, Bitmap.Config.ARGB_8888)
+        Canvas(drawn).drawPaint(Paint().apply { shader = LinearGradient(0f, 0f, 1280f, 720f, colors, null, Shader.TileMode.CLAMP) })
+        val file = File.createTempFile("hero", ".png")
+        file.outputStream().use { drawn.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        return "file://${file.path}"
+    }
+
+    private fun reasonColor(): Color {
+        val laidOut = mutableListOf<TextLayoutResult>()
+        compose.onAllNodesWithText("Because you like Christmas")[0].fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action!!(laidOut)
+        return laidOut.single().layoutInput.style.color
+    }
+
+    @Test
+    fun `why a title was picked is in its picture's colour, as on the TV`() {
+        SingletonImageLoader.setUnsafe(ImageLoader.Builder(ApplicationProvider.getApplicationContext<android.content.Context>()).allowHardware(false).coroutineContext(Dispatchers.Main.immediate).build())
+        pictures = listOf(picture(0xFFB0451A.toInt(), 0xFF301008.toInt()), picture(0xFF1A4FB0.toInt(), 0xFF081030.toInt()), picture(0xFF909090.toInt(), 0xFF202020.toInt()))
+        home()
+        settle()
+        assertTrue("an orange picture: ${reasonColor()}", reasonColor().run { red > green && green > blue })
+        TabletPill(byFinger = true).picture(compose, "hero label orange")
+        swipe(Offset(700f, 500f), Offset(300f, 500f))
+        settle()
+        assertTrue("a blue one: ${reasonColor()}", reasonColor().run { blue > green && green > red })
+        TabletPill(byFinger = true).picture(compose, "hero label blue")
+        swipe(Offset(700f, 500f), Offset(300f, 500f))
+        settle()
+        assertTrue("a gray one leaves it white: ${reasonColor()}", reasonColor().run { red == green && green == blue })
+        TabletPill(byFinger = true).picture(compose, "hero label gray")
     }
 
     @Test

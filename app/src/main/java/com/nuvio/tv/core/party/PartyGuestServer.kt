@@ -11,14 +11,18 @@ import kotlinx.serialization.Serializable
 internal data class PartyGuestPage(val title: String, val tv: String, val name: String? = null, val messages: List<PartyGuestLine> = emptyList(), val reactions: List<String> = PartyChat.REACTIONS)
 
 @Serializable
-internal data class PartyGuestLine(val key: String, val name: String, val words: String, val mine: Boolean, val failed: Boolean = false)
+internal data class PartyGuestLine(val key: String, val name: String, val words: String, val mine: Boolean, val failed: Boolean = false, val reaction: Boolean = false)
 
 /** The people chatting from the web page of this TV, each known by the [id] their browser made up. Two of them never have the same name. */
 internal class PartyGuests(private val nowMs: () -> Long = System::currentTimeMillis) {
-    private class Guest(var name: String, var sent: ArrayDeque<Long> = ArrayDeque())
+    private class Guest(var name: String, var heardAt: Long, var sent: ArrayDeque<Long> = ArrayDeque())
     private val guests = LinkedHashMap<String, Guest>()
 
-    @Synchronized fun name(id: String): String? = guests[id]?.name
+    /** Their name; asking for it is also how they are known to be here still. */
+    @Synchronized fun name(id: String): String? = guests[id]?.let { it.heardAt = nowMs(); it.name }
+
+    /** The names of those whose page was open not long ago. A page asks for nothing while their phone's screen is off, so they get some time. */
+    @Synchronized fun here(): List<String> = guests.values.filter { nowMs() - it.heardAt < GONE_AFTER_MS }.map { it.name }
 
     /** The name they got: with a number after it when someone else has it. Null when there is nothing to call them by, or no room. */
     @Synchronized fun enter(id: String, wanted: String): String? {
@@ -26,7 +30,7 @@ internal class PartyGuests(private val nowMs: () -> Long = System::currentTimeMi
         if (id.length !in 8..64 || (id !in guests && guests.size >= MOST)) return null
         val taken = guests.filterKeys { it != id }.values.map { it.name.lowercase() }
         val free = if (name.lowercase() !in taken) name else (2..MOST + 1).map { "${name.take(PartyGuest.NAME_LENGTH - 3)} $it" }.first { it.lowercase() !in taken }
-        guests.getOrPut(id) { Guest(free) }.name = free
+        guests.getOrPut(id) { Guest(free, nowMs()) }.let { it.name = free; it.heardAt = nowMs() }
         return free
     }
 
@@ -40,16 +44,20 @@ internal class PartyGuests(private val nowMs: () -> Long = System::currentTimeMi
         return true
     }
 
-    private companion object { const val MOST = 12 }
+    private companion object {
+        const val MOST = 12
+        const val GONE_AFTER_MS = 10 * 60_000L
+    }
 }
 
 /**
  * The web page a guest gets by scanning the TV during a watch party: the chat, without an app or an account. Only for
- * the home network, and only at the address in the code. [chat] is what may be read on this TV now.
+ * the home network, and only at the address in the code. [chat] is what may be read on this TV now; [here] hears who is on the page.
  */
 internal class PartyGuestServer(
     private val html: () -> String, private val title: () -> String, private val tv: String, private val chat: () -> List<PartyChatMessage>,
     private val say: (words: String, guest: String) -> Unit, private val react: (emoji: String, guest: String) -> Unit,
+    private val here: (names: List<String>) -> Unit = {},
 ) : NanoHTTPD(0) {
     private val guests = PartyGuests()
     val path = "/chat/" + SecureRandom().let { random -> (1..10).map { LETTERS[random.nextInt(LETTERS.length)] }.joinToString("") } + "/"
@@ -78,10 +86,14 @@ internal class PartyGuestServer(
         return state(id)
     }
 
+    /** Says again who is here, as someone may have left without a word. */
+    fun lookAround() = here(guests.here())
+
     private fun state(id: String): Response {
         val name = guests.name(id)
+        lookAround()
         val lines = if (name == null) emptyList() else chat().takeLast(MOST).map {
-            PartyGuestLine(it.key, it.guest ?: it.name, it.body, mine = it.mine && it.guest == name, failed = it.status == PartyChatStatus.Failed)
+            PartyGuestLine(it.key, it.guest ?: it.name, it.body, mine = it.mine && it.guest == name, failed = it.status == PartyChatStatus.Failed, reaction = it.reaction)
         }
         val page = PartyGuestPage(title(), tv, name, lines)
         return newFixedLengthResponse(Response.Status.OK, "application/json; charset=utf-8", PartyApi.json.encodeToString(PartyGuestPage.serializer(), page)).apply { addHeader("Cache-Control", "no-store") }

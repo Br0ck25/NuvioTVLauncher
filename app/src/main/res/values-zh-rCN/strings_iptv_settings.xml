@@ -425,6 +425,8 @@
     <string name="iptv_settings_this_device">"本设备"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"未插入的存储设备"</string>
     <string name="iptv_settings_save_recordings_to">"录制保存位置"</string>
+    <string name="iptv_settings_own_recording_folder">"此个人资料的专用录制文件夹"</string>
+    <string name="iptv_settings_own_recording_folder_note">"开启后，可选择只供此个人资料录制使用的文件夹或网络共享。已有的录制保留在原位置。"</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"所选存储设备未插入：在其恢复前录制会保存到本设备"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"新录制的保存位置。要移动已录制的内容，在“录制”中长按 OK 并选择“移动到”。"</string>
     <string name="iptv_settings_start_recording_early">"提前开始录制"</string>
@@ -637,7 +639,7 @@
     <string name="iptv_settings_backdrop_graphite">"石墨"</string>
     <string name="iptv_settings_backdrop_match_theme">"跟随主题"</string>
     <string name="iptv_settings_sync_logins">"播放列表和登录信息"</string>
-    <string name="iptv_settings_sync_logins_description">"你的 IPTV 链接、用户名和密码。你的 Spotify 登录信息也会同步。"</string>
+    <string name="iptv_settings_sync_logins_description">"你的 IPTV 链接、用户名和密码。你的 Spotify、Jellyfin、Emby 和 Plex 登录信息也会同步。"</string>
     <string name="iptv_settings_sync_vpn">"VPN 配置和保护"</string>
     <string name="iptv_settings_sync_vpn_description">"VPN 配置、所选配置文件和自动保护范围。"</string>
     <string name="iptv_settings_sync_favorites">"收藏和分组"</string>
@@ -751,8 +753,11 @@
     <string name="phone_menu_bar">"菜单栏"</string>
     <string name="phone_sync_menu_bar">"与电视同步菜单栏"</string>
     <string name="phone_app_bar">"情境菜单栏"</string>
-    <string name="phone_app_bar_sub">"在 nuTube 和音乐中，菜单栏显示该应用自己的页面。Nuvio 的所有页面都在“更多”中。"</string>
-    <string name="phone_search_nuvio">"搜索 Nuvio"</string>
+    <string name="phone_app_bar_sub">"在 nuTube 和音乐中，菜单栏显示该应用自己的主页、搜索和媒体库。Nuvio 的所有页面都在“菜单”中。按住主页或搜索可打开 Nuvio 的页面。"</string>
+    <string name="phone_nuvio_search">"Nuvio 搜索"</string>
+    <string name="phone_nuvio_home">"Nuvio 主页"</string>
+    <string name="phone_nuvio_library">"Nuvio 媒体库"</string>
+    <string name="phone_app_menu">"菜单"</string>
     <string name="phone_same_menu_on">"此设备与电视使用相同的页面、顺序和启动页面。"</string>
     <string name="phone_last_profile_sub">跳过选择个人资料，直接打开此设备上次使用的个人资料。电视保留自己的选择。</string>
     <string name="phone_same_menu_off">"此设备有自己的页面、顺序和启动页面。"</string>

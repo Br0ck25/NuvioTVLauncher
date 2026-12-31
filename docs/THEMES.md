@@ -2,7 +2,7 @@
 
 A theme decides how menus, buttons, panels and highlights are drawn. It never moves, renames or removes anything.
 There are three: **Classic** (the look the app always had), **Glass** (dark, neutral see-through panels with a soft
-rim, after Apple TV's side menu) and **Material** (soft pastels of the accent, bolder headings, after Android). Settings › Appearance & Themes picks one for the launcher and one for Settings, apart from each
+rim, after Apple TV's side menu) and **Material** (nearly black, with pastels that follow the highlighted picture, bolder headings, after a Pixel). Settings › Appearance & Themes picks one for the launcher and one for Settings, apart from each
 other. Both are kept per profile (`launcher_skin`, `settings_skin` in `ThemeDataStore`).
 
 In the code a theme is a **skin** (`AppSkin`, `NuvioSkin`), because `AppTheme` is already the accent colour. The two
@@ -39,7 +39,7 @@ Screens never ask which theme is on. They read `NuvioTheme.colors` and draw with
 A `SkinSpec` holds values only, never code, so a theme someone made is read from a file (`docs/THEME_FILES.md`), and is a `MyTheme` beside the built-in `AppSkin`s:
 
 - **Colours** are a `SkinTone`: typed in (`Fixed`), the accent (`Accent`) or its ring (`Ring`), a tone of its hue
-  (`Hue`, or `Pastel` as Android's Material mixes it), a mix of two (`Mix`), or one of these at another strength (`Clear`). A panel's fill is a `SkinPaint`: one
+  (`Hue`, or `Pastel` as Android's Material mixes it, also of a hue that goes with it: `SkinHue`), a mix of two (`Mix`), or one of these at another strength (`Clear`). A panel's fill is a `SkinPaint`: one
   tone, or a few running into each other.
 - **Corners, rings and growth** are its `SkinParts`: buttons and tabs, rows, text boxes, dialogs, tiles. The shared
   parts (`docs/THEME.md`) read them, so no page changes. `ThemeSamplePageTest` draws a trial theme with all of them
@@ -111,20 +111,30 @@ The frost follows the approach of [VesperTV](https://github.com/NoXqc/VesperTV);
 
 ## Where Material comes from
 
-It follows Android's Material 3 Expressive, dark. The colours are written as `SkinTone.Pastel`, in Google's own terms: a
-chroma (how colourful) and a tone (how light) of the accent's hue, equally strong to the eye for every accent. Tones and
-chroma start from the Expressive scheme of Google's 2025 colour spec (material-color-utilities), a little lighter, as a TV
-shows the darkest tones as black. Rules for changing it:
+It follows Android's Material 3 on a Pixel, dark. The colours are written as `SkinTone.Pastel`, in Google's own terms: a
+chroma (how colourful) and a tone (how light), equally strong to the eye for every accent. Rules for changing it:
 
-- **Never plain grey.** Page, cards, panels and quiet text all carry the accent's hue; `NuvioSkinTest` checks it.
-- **Muted, not vivid.** Surfaces stay at a chroma of 12 to 24; the light pastel is only for the highlight and the accent.
-- **The side menu is coloured**, like Material's vibrant floating toolbar: a pill of the accent's container colour, the
-  same open and closed (`fillResting`, `SkinPanelKind.SIDE_MENU`), with a lighter spot on the page you are on.
+- **Large areas are nearly black.** Page, cards and menus have a tone up to about 20 and a chroma under 10. A TV shows
+  colour far stronger than a monitor does: a side menu at chroma 30 looked like a wall of bright blue (John, 2026-12-31).
+- **Each part has a hue of its own** (`SkinHue`): the side menu and the highlight the accent's (`OWN`), tabs the one beside
+  it (`NEAR`, `tab` and `tabSelected`), menus and Settings the one across from it (`FAR`, `menuIcon`). Which hues those are
+  is Google's 2025 colour spec (material-color-utilities), so no accent needs tuning by hand.
+- **Only the highlight is light.** The tab you are on is a middle tone, or it would look highlighted too. Text on the
+  highlight is no darker than tone 32: a solid logo in a darker one looks black.
 
-The colours follow the accent picked in Settings, not the artwork on screen: changing every colour in the app with each
-picture would redraw every screen. A white or grey accent gives a soft violet, as [m3-home](https://github.com/saranshma/m3-home)
-(MIT) does; the filled highlight and the heading font (Roboto Flex, OFL 1.1) are from there too. Material has nothing
-see-through and nothing blurred.
+A white or grey accent gives a soft violet, as [m3-home](https://github.com/saranshma/m3-home) (MIT) does; the filled
+highlight and the heading font (Roboto Flex, OFL 1.1) are from there too. Material has nothing see-through and nothing blurred.
+
+## Colours from the picture
+
+With `followsArtwork` (Material) the shared parts take their hue from the highlighted picture instead of the accent:
+`ui/theme/ArtworkAccent.kt`. Home, a title's page and nuTube say which picture that is (`FollowArtwork`, or `show` and
+`leave`); other pages, Settings, a picture with hardly any colour, and Performance Mode keep the accent.
+
+- The colours change once the highlight has rested on a picture for 0.9 s, and only to a clearly different hue.
+- Shared parts read `NuvioTheme.partSkin`, not `skin`: panels, tabs, highlights and rings. It is not static, so a change
+  redraws those alone; `ArtworkAccentTest` checks that the page round them isn't. Everything else, the page and its cards
+  included, keeps the accent's colours.
 
 ## App tiles
 

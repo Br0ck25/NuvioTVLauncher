@@ -27,7 +27,7 @@ import com.nuvio.tv.youtube.NuTubeSheetRow
 import com.nuvio.tv.youtube.VideoFolderSetting
 
 /**
- * Hold OK on a song: Play, Play Next, Add to Queue, Like, Add to Playlist, Download (or where its download is), and where songs are saved. A side menu like
+ * Hold OK on a song: Play, Play Next, Add to Queue, Like, Add to Playlist, Fix Song Match, Download (or where its download is), and where songs are saved. A side menu like
  * NuTube's, in the app's theme. Downloaded songs show in Music › Local.
  */
 @Composable
@@ -43,6 +43,11 @@ internal fun MusicSongMenu(
     val song = found[picked.pendingSpotifyId] ?: picked
     val liked = library.rememberLiked(song.videoId)
     var picking by remember { mutableStateOf(false) }
+    var fixing by remember { mutableStateOf(false) }
+    if (fixing) {
+        MusicFixMatch(song, onClose)
+        return
+    }
     if (picking) {
         MusicPlaylistPicker(onPick = { MusicLibrary.addToPlaylist(it, song); onClose() }, onClose = onClose)
         return
@@ -67,6 +72,7 @@ internal fun MusicSongMenu(
                 onClick = { onClose(); MusicLikes.toggle(song) }
             )
             NuTubeSheetRow(stringResource(R.string.music_p2_add_to_playlist), onClick = { picking = true })
+            if (rememberFixable(song)) NuTubeSheetRow(stringResource(R.string.music_fix_match), onClick = { fixing = true })
             // Songs can't be pinned any more; one that was can still be taken off.
             MusicPinRow(MusicHomePin.of(song), onClose, onlyUnpin = true)
         }

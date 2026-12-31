@@ -217,13 +217,15 @@ internal object MusicCurator {
         }
 
         // Seeds: most-played-lately tracks first, then fresh likes, one per artist.
+        val ownById = own.associateBy { it.videoId }
         val seedPool = listens.sortedByDescending { it.plays * decay(it.lastPlayedMs, now) }
             .mapNotNull { track ->
-                own.firstOrNull { it.videoId == track.videoId } ?: listenSong(track)
+                ownById[track.videoId] ?: listenSong(track)
             } + recents + liked
-        val seeds = seedPool.filter { !MusicFilters.isVariant(it.title) }
+        val seeds = seedPool.asSequence().filter { !MusicFilters.isVariant(it.title) }
             .distinctBy(::artistKey)
             .take(12)
+            .toList()
         val heard = buildSet {
             addAll(MusicListeningStore.heardIds())
             own.forEach { add(it.videoId) }
@@ -249,8 +251,7 @@ internal object MusicCurator {
     private suspend fun radio(seed: Song): List<Song> {
         val song = library.musicSpotify.matched(seed) ?: return emptyList()
         return YtMusicRepository.radio(song.videoId)
-            .getOrNull()
-            .orEmpty()
+            .getOrThrow()
             .filter { it.videoId != song.videoId && it.isUsable() }
             .distinctBy { it.videoId }
     }
@@ -259,7 +260,7 @@ internal object MusicCurator {
         val want = MusicFilters.normalizeArtistName(name)
         if (want.isBlank()) return null
         artistIdCache[want]?.let { return it }
-        val page = YtMusicRepository.searchPage(name, SearchFilter.ARTISTS).getOrNull() ?: return null
+        val page = YtMusicRepository.searchPage(name, SearchFilter.ARTISTS).getOrThrow()
         val id = page.rows
             .filterIsInstance<SearchResult.Browse>()
             .map { it.item }
@@ -275,7 +276,7 @@ internal object MusicCurator {
 
     private suspend fun artistOverview(name: String, knownId: String?): ArtistOverview? {
         val id = knownId?.takeIf { it.startsWith("UC") } ?: artistIdFor(name) ?: return null
-        val page = YtMusicRepository.artistLanding(id).getOrNull() ?: return null
+        val page = YtMusicRepository.artistLanding(id).getOrThrow()
         val releases = page.sections
             .filter { shelf ->
                 val title = shelf.title.lowercase()
@@ -369,16 +370,16 @@ internal object MusicCurator {
             .take(2)
         // Edge seeds: liked songs by artists the listener barely plays, so Discover
         // Weekly reaches past the usual circle. Rotates weekly.
-        val edgeSeeds = liked.filter {
+        val edgeSeeds = liked.shuffled(weekRandom).asSequence().filter {
             (taste.weightOf[artistKey(it)] ?: 0.0) < 3.0 && it.isUsable()
-        }.shuffled(weekRandom).distinctBy(::artistKey).take(2)
+        }.distinctBy(::artistKey).take(2).toList()
         val radioSeeds = (quickSeeds + anchorSeeds + recentSeeds + edgeSeeds).distinctBy { it.videoId }
 
         // A few answers that never come must not hold back the rest: each gives its place up after a third of the time.
         val late = AtomicBoolean(false)
         suspend fun <T> inTime(gate: Semaphore, ask: suspend () -> T): T? = withTimeoutOrNull(answerMs) {
             gate.withPermit { withTimeoutOrNull(answerMs / 3) { runCatching { ask() } } }
-        }.also { if (it == null) late.set(true) }?.getOrNull()
+        }.also { if (it == null || it.isFailure) late.set(true) }?.getOrNull()
         val (radios, overviews) = coroutineScope {
             val radioJobs = radioSeeds.associate { seed ->
                 seed.videoId to async { inTime(radioGate) { radio(seed) }.orEmpty() }

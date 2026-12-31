@@ -42,8 +42,11 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import javax.inject.Inject
@@ -227,31 +230,37 @@ class LayoutPreferenceDataStore @Inject constructor(
         selections.firstOrNull()
     }
 
-    val homeCatalogOrderKeys: Flow<List<String>> = profileManager.activeProfileId.flatMapLatest { pid ->
-        val profile = profileManager.profiles.value.find { it.id == pid }
-        val usePrimary = profile != null && !profile.isPrimary && profile.usesPrimaryAddons
-        val effectivePid = if (usePrimary) 1 else pid
-        factory.get(effectivePid, FEATURE).data.map { prefs ->
-            parseCatalogKeys(prefs.getStringOrMigrateSet(homeCatalogOrderKeysKey))
-        }
+    /** Whose Home rows [pid] follows. The profile list can load after the profile itself, so it is watched, not read once. */
+    private fun homeRowsOwner(pid: Int): Flow<Int> =
+        if (pid == 1) flowOf(1)
+        else profileManager.profiles.map { all -> if (all.any { it.id == pid && it.usesPrimaryAddons }) 1 else pid }.distinctUntilChanged()
+
+    private val homeRowsOwner: Flow<Int> = profileManager.activeProfileId.flatMapLatest { homeRowsOwner(it) }
+
+    val homeCatalogOrderKeys: Flow<List<String>> = homeRowsOwner.flatMapLatest { owner ->
+        factory.get(owner, FEATURE).data.map { prefs -> parseCatalogKeys(prefs.getStringOrMigrateSet(homeCatalogOrderKeysKey)) }
     }
 
+    /**
+     * Rows turned off on Home. A profile on the main profile's add-ons follows the main one for add-on rows, but its
+     * Discover and other rows of its own ([isLocalOnlyHomeKey]) as it left them itself, once it turned any off.
+     */
     val disabledHomeCatalogKeys: Flow<List<String>> = profileManager.activeProfileId.flatMapLatest { pid ->
-        val profile = profileManager.profiles.value.find { it.id == pid }
-        val usePrimary = profile != null && !profile.isPrimary && profile.usesPrimaryAddons
-        val effectivePid = if (usePrimary) 1 else pid
-        factory.get(effectivePid, FEATURE).data.map { prefs ->
-            parseCatalogKeys(prefs.getStringOrMigrateSet(disabledHomeCatalogKeysKey))
+        homeRowsOwner(pid).flatMapLatest { owner ->
+            val followed = factory.get(owner, FEATURE).data.map(::disabledKeys)
+            if (owner == pid) followed.map { it.orEmpty() }
+            else combine(followed, factory.get(pid, FEATURE).data.map(::disabledKeys)) { main, own ->
+                if (own == null) main.orEmpty()
+                else main.orEmpty().filterNot(::isLocalOnlyHomeKey) + own.filter(::isLocalOnlyHomeKey)
+            }
         }
-    }
+    }.distinctUntilChanged()
 
-    val customCatalogTitles: Flow<Map<String, String>> = profileManager.activeProfileId.flatMapLatest { pid ->
-        val profile = profileManager.profiles.value.find { it.id == pid }
-        val usePrimary = profile != null && !profile.isPrimary && profile.usesPrimaryAddons
-        val effectivePid = if (usePrimary) 1 else pid
-        factory.get(effectivePid, FEATURE).data.map { prefs ->
-            parseCustomTitles(prefs.getStringOrMigrateSet(customCatalogTitlesKey))
-        }
+    private fun disabledKeys(prefs: Preferences): List<String>? =
+        prefs.getStringOrMigrateSet(disabledHomeCatalogKeysKey)?.let(::parseCatalogKeys)
+
+    val customCatalogTitles: Flow<Map<String, String>> = homeRowsOwner.flatMapLatest { owner ->
+        factory.get(owner, FEATURE).data.map { prefs -> parseCustomTitles(prefs.getStringOrMigrateSet(customCatalogTitlesKey)) }
     }
 
     val sidebarCollapsedByDefault: Flow<Boolean> = profileFlow { prefs ->
@@ -634,14 +643,8 @@ class LayoutPreferenceDataStore @Inject constructor(
     }
 
     suspend fun setDisabledHomeCatalogKeys(keys: List<String>) {
-        val normalizedKeys = normalizeCatalogOrderKeys(keys)
-        store().edit { prefs ->
-            if (normalizedKeys.isEmpty()) {
-                prefs.remove(disabledHomeCatalogKeysKey)
-            } else {
-                prefs[disabledHomeCatalogKeysKey] = gson.toJson(normalizedKeys)
-            }
-        }
+        // Kept when empty too: "nothing turned off" is this profile's own choice ([disabledHomeCatalogKeys]).
+        store().edit { prefs -> prefs[disabledHomeCatalogKeysKey] = gson.toJson(normalizeCatalogOrderKeys(keys)) }
     }
 
     suspend fun setSidebarCollapsedByDefault(collapsed: Boolean) {

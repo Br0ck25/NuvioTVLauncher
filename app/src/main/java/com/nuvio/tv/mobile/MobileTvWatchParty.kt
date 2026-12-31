@@ -2,6 +2,17 @@
 
 package com.nuvio.tv.mobile
 
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.runtime.rememberUpdatedState
+import kotlinx.coroutines.delay
+import kotlin.math.roundToInt
+import com.nuvio.tv.ui.util.spokenSlider
+import com.nuvio.tv.ui.screens.party.PartyOnScreenChoices
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -37,13 +48,14 @@ import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material.icons.filled.ChatBubble
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.FormatSize
-import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.LocalCafe
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Movie
-import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Opacity
 import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.filled.PersonAdd
+import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material.icons.filled.Smartphone
 import androidx.compose.material.icons.filled.StopCircle
 import androidx.compose.material.icons.filled.Tv
 import androidx.compose.runtime.Composable
@@ -97,6 +109,7 @@ import com.nuvio.tv.ui.screens.party.PartyAvatar
 import com.nuvio.tv.ui.screens.party.label
 import com.nuvio.tv.ui.screens.party.messageRes
 import com.nuvio.tv.ui.screens.party.partyColorOf
+import com.nuvio.tv.ui.screens.party.partyInvitation
 import com.nuvio.tv.ui.screens.party.partyName
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
@@ -119,7 +132,7 @@ private fun ColumnScope.StartOrJoin(state: PhoneTvState, party: OnTvWatchParty, 
         Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.md), Arrangement.spacedBy(NuvioTheme.spacing.md)
     ) {
         Text(stringResource(R.string.party_start_title), Modifier.spokenHeading(), style = MaterialTheme.typography.headlineSmall, color = NuvioTheme.colors.TextPrimary)
-        Quiet(stringResource(R.string.party_chat_start_help))
+        PartyNote(stringResource(R.string.party_chat_start_help))
         if (blocked != null) {
             Text(stringResource(blocked.messageRes), style = MaterialTheme.typography.bodyLarge, color = NuvioTheme.colors.TextPrimary)
             return@Column
@@ -129,11 +142,11 @@ private fun ColumnScope.StartOrJoin(state: PhoneTvState, party: OnTvWatchParty, 
                 stringResource(R.string.party_start_action), { asked = true; code = ""; send(PhoneSays.WatchParty(WatchPartyChange.START)) }, Modifier.fillMaxWidth(),
                 primary = true, enabled = !party.busy, lift = false, textModifier = Modifier.fillMaxWidth(), maxLines = 2 // In the middle
             )
-            Quiet(stringResource(R.string.party_chat_starts_with, state.now.title))
+            PartyNote(stringResource(R.string.party_chat_starts_with, state.now.title))
             Spacer(Modifier.fillMaxWidth().height(1.dp).background(NuvioTheme.colors.Border))
         }
         Text(stringResource(R.string.party_join_title), Modifier.spokenHeading(), style = MaterialTheme.typography.titleLarge, color = NuvioTheme.colors.TextPrimary)
-        Quiet(stringResource(R.string.party_chat_join_help))
+        PartyNote(stringResource(R.string.party_chat_join_help))
         CodeBoxes(code, enabled = !party.busy) { typed ->
             code = typed
             asked = typed.length == PARTY_CODE_LENGTH
@@ -141,7 +154,7 @@ private fun ColumnScope.StartOrJoin(state: PhoneTvState, party: OnTvWatchParty, 
         }
         val problem = party.problem
         when {
-            party.busy -> Quiet(stringResource(R.string.music_mx_connecting))
+            party.busy -> PartyNote(stringResource(R.string.music_mx_connecting))
             asked && problem != null -> Text(stringResource(problem.messageRes), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.Error)
         }
     }
@@ -167,6 +180,8 @@ private fun CodeBoxes(code: String, enabled: Boolean, onCode: (String) -> Unit) 
 @Composable
 private fun ColumnScope.PartyChatPage(state: PhoneTvState, party: OnTvWatchParty, send: (PhoneSays) -> Unit) {
     var options by remember { mutableStateOf(false) }
+    var inviting by remember { mutableStateOf(false) }
+    if (inviting) return InvitePage(party) { inviting = false }
     // Over the keyboard there is only room for the messages.
     val typing = WindowInsets.isImeVisible
     TvPageParts(
@@ -181,23 +196,44 @@ private fun ColumnScope.PartyChatPage(state: PhoneTvState, party: OnTvWatchParty
                     }
                 }
                 Row(Modifier.fillMaxWidth().padding(start = NuvioTheme.spacing.lg, end = NuvioTheme.spacing.sm), Arrangement.spacedBy(NuvioTheme.spacing.md), Alignment.CenterVertically) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(-NuvioTheme.spacing.sm)) {
-                        party.people.take(MOST_FACES).forEach { person ->
-                            Box(Modifier.background(NuvioTheme.colors.Background, CircleShape).padding(2.dp)) { Face(person.name, person, 28.dp) }
-                        }
-                    }
+                    Faces(party)
                     Text(formatPartyCode(party.code), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, color = NuvioTheme.colors.TextSecondary, maxLines = 1)
+                    TapButton(Icons.Default.PersonAdd, stringResource(R.string.party_open_seat)) { inviting = true }
                     TapButton(Icons.Default.MoreVert, stringResource(R.string.party_chat_more)) { options = true }
                 }
                 Spacer(Modifier.fillMaxWidth().height(1.dp).background(NuvioTheme.colors.Border))
             }
         }
     ) {
-        Messages(party, send)
+        Messages(party, send) { inviting = true }
         if (!typing) Reactions(send)
         MessageField(send)
     }
     if (options) PartyOptions(party, send) { options = false }
+}
+
+/** Who is in the party: those with a seat, then the guests, with a small phone on them. */
+@Composable
+private fun Faces(party: OnTvWatchParty) {
+    val people = party.people.take(MOST_FACES)
+    val guests = party.guests.take(MOST_GUEST_FACES)
+    val more = party.people.size + party.guests.size - people.size - guests.size
+    val names = party.people.map { it.name } + party.guests.map { guest -> partyName(guest.name, party.people.firstOrNull { it.id == guest.of }?.name) }
+    val ring = Modifier.background(NuvioTheme.colors.Background, CircleShape).padding(2.dp)
+    Row(Modifier.clearAndSetSemantics { contentDescription = names.joinToString() }, Arrangement.spacedBy(-NuvioTheme.spacing.sm)) {
+        people.forEach { Box(ring) { Face(it.name, it, 28.dp) } }
+        guests.forEach { guest ->
+            Box {
+                Box(ring) { Face(guest.name, null, 28.dp) }
+                Box(Modifier.align(Alignment.BottomStart).size(16.dp).background(NuvioTheme.colors.Background, CircleShape), Alignment.Center) {
+                    Icon(Icons.Default.Smartphone, null, Modifier.size(11.dp), tint = NuvioTheme.colors.TextPrimary)
+                }
+            }
+        }
+        if (more > 0) Box(ring.size(28.dp).background(NuvioTheme.colors.BackgroundCard, CircleShape), Alignment.Center) {
+            Text("+$more", style = MaterialTheme.typography.labelSmall, color = NuvioTheme.colors.TextPrimary, maxLines = 1)
+        }
+    }
 }
 
 /** What to say under the title: that everyone watches, or who doesn't yet. */
@@ -219,13 +255,18 @@ private fun OnTvWatchParty.status(): String {
 }
 
 @Composable
-private fun ColumnScope.Messages(party: OnTvWatchParty, send: (PhoneSays) -> Unit) {
+private fun ColumnScope.Messages(party: OnTvWatchParty, send: (PhoneSays) -> Unit, onInvite: () -> Unit) {
     val messages = party.messages
     val newestFirst = remember(messages) { messages.asReversed() }
     val list = rememberLazyListState()
     // Follows the newest one, unless someone scrolled back to read; a message of your own always shows.
     LaunchedEffect(messages.lastOrNull()?.key) { if (list.firstVisibleItemIndex <= 1 || messages.lastOrNull()?.mine == true) list.animateScrollToItem(0) }
-    if (messages.isEmpty()) Box(Modifier.weight(1f).fillMaxWidth().padding(NuvioTheme.spacing.lg), Alignment.Center) { Quiet(stringResource(R.string.party_chat_empty)) }
+    if (messages.isEmpty()) Box(Modifier.weight(1f).fillMaxWidth().padding(NuvioTheme.spacing.lg), Alignment.Center) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
+            PartyNote(stringResource(R.string.party_chat_empty), TextAlign.Center)
+            if (party.people.size < 2 && party.guests.isEmpty()) NuvioActionButton(stringResource(R.string.party_open_seat), onInvite, icon = Icons.Default.PersonAdd, compact = true, lift = false)
+        }
+    }
     else LazyColumn(
         Modifier.weight(1f).fillMaxWidth(), list, reverseLayout = true, contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.md)
     ) {
@@ -260,7 +301,7 @@ private fun Message(message: OnTvPartyMessage, person: OnTvPartyPerson?, named: 
 }
 
 @Composable
-private fun Bubble(message: OnTvPartyMessage, fill: androidx.compose.ui.graphics.Color, words: androidx.compose.ui.graphics.Color, shape: RoundedCornerShape, onClick: (() -> Unit)?) = Text(
+private fun Bubble(message: OnTvPartyMessage, fill: androidx.compose.ui.graphics.Color, words: androidx.compose.ui.graphics.Color, shape: RoundedCornerShape, onClick: (() -> Unit)?) = if (message.reaction) Text(message.words, Modifier.widthIn(max = 300.dp).padding(horizontal = NuvioTheme.spacing.xs), style = MaterialTheme.typography.headlineSmall) else Text(
     message.words,
     Modifier.widthIn(max = 300.dp).alpha(if (message.sent) 1f else 0.6f).clip(shape).background(fill).then(if (onClick == null) Modifier else Modifier.clickable(role = Role.Button, onClick = onClick).heightIn(min = 48.dp).wrapContentHeight())
         .padding(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.sm),
@@ -318,10 +359,24 @@ private fun MessageField(send: (PhoneSays) -> Unit) {
     }
 }
 
-/** The three dots: inviting someone, how the TV shows the messages, who controls playback, and leaving. */
+/** Two ways in: friends with Nuvio watch along from anywhere, guests on this Wi-Fi chat from a web page. */
+@Composable
+private fun ColumnScope.InvitePage(party: OnTvWatchParty, onClose: () -> Unit) = PartyInvitePage(onClose) { size ->
+    val context = LocalContext.current
+    val title = stringResource(R.string.party_title)
+    val invitation = partyInvitation(party.code, party.link)
+    Text(formatPartyCode(party.code), style = MaterialTheme.typography.displaySmall, color = NuvioTheme.colors.TextPrimary, maxLines = 1)
+    TvTitle(stringResource(R.string.party_code_label), stringResource(R.string.party_invite_friends_help), Modifier.padding(horizontal = NuvioTheme.spacing.xl), centered = true, underLines = 4)
+    NuvioActionButton(stringResource(R.string.nutube_share), { context.shareLink(invitation, title) }, icon = Icons.Outlined.Share, compact = true, lift = false)
+    val url = party.guestLink ?: return@PartyInvitePage
+    Spacer(Modifier.fillMaxWidth().padding(vertical = NuvioTheme.spacing.sm).height(1.dp).background(NuvioTheme.colors.Border))
+    val scan = stringResource(R.string.party_chat_scan)
+    GuestCode(url, scan, scan, stringResource(R.string.party_chat_scan_help), stringResource(R.string.party_share_text), title, size)
+}
+
+/** The three dots: how the TV shows the messages, who controls playback, and leaving. */
 @Composable
 private fun PartyOptions(party: OnTvWatchParty, send: (PhoneSays) -> Unit, onDismiss: () -> Unit) = MobileSheet(onDismiss) { close ->
-    val context = LocalContext.current
     val title = stringResource(R.string.party_title)
     val keyboard = LocalSoftwareKeyboardController.current
     LaunchedEffect(Unit) { keyboard?.hide() }
@@ -329,24 +384,24 @@ private fun PartyOptions(party: OnTvWatchParty, send: (PhoneSays) -> Unit, onDis
     fun change(what: WatchPartyChange) = send(PhoneSays.WatchParty(what))
     val look = party.look
     Text(title, Modifier.fillMaxWidth().padding(bottom = NuvioTheme.spacing.sm).spokenHeading(), style = MaterialTheme.typography.titleLarge, color = NuvioTheme.colors.TextPrimary, textAlign = TextAlign.Center)
-    val invite = "$title ${formatPartyCode(party.code)}\n${party.link}"
-    Option(Icons.Default.Groups, stringResource(R.string.party_open_seat), stringResource(R.string.party_chat_invite_help)) { close { context.shareLink(invite, title) } }
-    Option(Icons.Default.Tv, stringResource(R.string.party_chat_on_tv), value = stringResource(look.shown.label)) { show(look.copy(shown = look.shown.next())) }
-    if (look.onScreen) {
-        Option(Icons.Default.ChatBubble, stringResource(R.string.party_chat_corner), value = stringResource(look.corner.label)) { show(look.copy(corner = look.corner.next())) }
-        Option(Icons.Default.FormatSize, stringResource(R.string.party_chat_text_size), value = stringResource(look.size.label)) { show(look.copy(size = look.size.next())) }
-        Option(Icons.Default.Opacity, stringResource(R.string.party_chat_background), value = stringResource(R.string.party_chat_percent, look.background)) { show(look.nextBackground()) }
+    PartyOption(Icons.Default.Tv, stringResource(R.string.party_chat_on_tv), value = stringResource(look.shown.label)) { show(look.copy(shown = look.shown.next())) }
+    PartyOnScreenChoices(look.onScreen) {
+        Column {
+            PartyOption(Icons.Default.ChatBubble, stringResource(R.string.party_chat_corner), value = stringResource(look.corner.label)) { show(look.copy(corner = look.corner.next())) }
+            PartyOption(Icons.Default.FormatSize, stringResource(R.string.party_chat_text_size), value = stringResource(look.size.label)) { show(look.copy(size = look.size.next())) }
+            ChatOpacity(look.background) { show(look.copy(background = it)) }
+        }
     }
-    Option(Icons.Default.Notifications, stringResource(R.string.party_chat_quiet), stringResource(R.string.party_chat_quiet_help), on = look.quiet) { show(look.copy(quiet = !look.quiet)) }
-    Option(Icons.Default.Movie, stringResource(R.string.party_chat_no_spoilers), stringResource(R.string.party_chat_no_spoilers_help), on = look.noSpoilers) { show(look.copy(noSpoilers = !look.noSpoilers)) }
-    if (party.host) Option(Icons.Default.Pause, stringResource(R.string.party_host_only_title), on = party.hostOnly) { change(if (party.hostOnly) WatchPartyChange.EVERYONE else WatchPartyChange.ONLY_HOST) }
-    Option(Icons.Default.Close, stringResource(R.string.party_leave)) { close { change(WatchPartyChange.LEAVE) } }
-    if (party.host && party.people.size > 1) Option(Icons.Default.StopCircle, stringResource(R.string.party_end)) { close { change(WatchPartyChange.END) } }
+    PartyOption(Icons.Default.Movie, stringResource(R.string.party_chat_no_spoilers), stringResource(R.string.party_chat_no_spoilers_help), on = look.noSpoilers) { show(look.copy(noSpoilers = !look.noSpoilers)) }
+    if (party.host) PartyOption(Icons.Default.Pause, stringResource(R.string.party_host_only_title), on = party.hostOnly) { change(if (party.hostOnly) WatchPartyChange.EVERYONE else WatchPartyChange.ONLY_HOST) }
+    val others = party.people.size > 1
+    PartyOption(Icons.Default.Close, stringResource(R.string.party_leave), if (others) stringResource(R.string.party_leave_help) else "") { close { change(WatchPartyChange.LEAVE) } }
+    if (party.host && others) PartyOption(Icons.Default.StopCircle, stringResource(R.string.party_end), stringResource(R.string.party_end_message)) { close { change(WatchPartyChange.END) } }
 }
 
 /** A row of the three dots' menu, with a [value] or a switch ([on]) at its end. */
 @Composable
-private fun Option(icon: ImageVector, label: String, help: String = "", value: String? = null, on: Boolean? = null, onClick: () -> Unit) = Row(
+internal fun PartyOption(icon: ImageVector, label: String, help: String = "", value: String? = null, on: Boolean? = null, onClick: () -> Unit) = Row(
     Modifier.fillMaxWidth().clickable(role = if (on == null) Role.Button else null, onClick = onClick).then(if (on == null) Modifier else Modifier.spokenSwitch(on)).heightIn(min = 56.dp)
         .padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.sm),
     Arrangement.spacedBy(NuvioTheme.spacing.lg), Alignment.CenterVertically
@@ -357,7 +412,46 @@ private fun Option(icon: ImageVector, label: String, help: String = "", value: S
     if (on != null) NuvioSwitch(on)
 }
 
+/** Slides how solid the dark behind the messages is; the TV follows while the finger moves. */
 @Composable
-private fun Quiet(text: String) = Text(text, style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary)
+private fun ChatOpacity(onTv: Int, show: (Int) -> Unit) {
+    val label = stringResource(R.string.party_chat_opacity)
+    /** Under the finger, and after it lifts until the TV says the same. */
+    var held by remember { mutableStateOf<Int?>(null) }
+    var moving by remember { mutableStateOf(false) }
+    LaunchedEffect(onTv, held, moving) {
+        if (moving || held == null) return@LaunchedEffect
+        if (held != onTv) delay(TV_SETTLES_MS)
+        held = null
+    }
+    val shown = held ?: onTv
+    val go by rememberUpdatedState { percent: Float ->
+        val next = (percent / PartyLook.BACKGROUND_STEP).roundToInt().times(PartyLook.BACKGROUND_STEP).coerceIn(0, 100)
+        if (next != shown) { held = next; show(next) }
+    }
+    val value = stringResource(R.string.party_chat_percent, shown)
+    val touch = Modifier.spokenSlider(shown.toFloat(), 0f..100f, PartyLook.BACKGROUND_STEP.toFloat(), value) { go(it) }.semantics { contentDescription = label }
+        .pointerInput(Unit) { detectTapGestures { go(100f * it.x / size.width) } }
+        .pointerInput(Unit) {
+            detectHorizontalDragGestures(onDragStart = { moving = true }, onDragEnd = { moving = false }, onDragCancel = { moving = false }) { change, _ ->
+                change.consume()
+                go(100f * change.position.x / size.width)
+            }
+        }
+    Row(Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.sm), Arrangement.spacedBy(NuvioTheme.spacing.lg), Alignment.CenterVertically) {
+        Icon(Icons.Default.Opacity, null, Modifier.size(24.dp), tint = NuvioTheme.colors.TextSecondary)
+        Column(Modifier.weight(1f)) {
+            Row(Modifier.fillMaxWidth().clearAndSetSemantics {}, Arrangement.spacedBy(NuvioTheme.spacing.lg)) { // Spoken by the slider
+                Text(label, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextPrimary)
+                Text(value, style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary, maxLines = 1)
+            }
+            TvSlideLine(shown / 100f, touch)
+        }
+    }
+}
+
+@Composable
+internal fun PartyNote(text: String, align: TextAlign? = null) = Text(text, style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary, textAlign = align)
 
 private const val MOST_FACES = 4
+private const val MOST_GUEST_FACES = 2

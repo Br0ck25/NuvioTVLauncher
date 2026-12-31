@@ -37,10 +37,14 @@ internal fun homeCollectionKey(collectionId: String): String {
     return "collection_${collectionId}"
 }
 
-internal fun List<String>.withLocalServerKeys(local: List<String>): List<String> =
+/** This list with the [local] keys its sender doesn't know ([carried]) put back where they were. */
+internal fun List<String>.withLocalServerKeys(
+    local: List<String>,
+    carried: (String) -> Boolean = ::isLocalOnlyHomeKey
+): List<String> =
     local.withIndex()
-        .filter { isLocalOnlyHomeKey(it.value) }
-        .fold(filterNot(::isLocalOnlyHomeKey).toMutableList()) { keys, (index, key) ->
+        .filter { carried(it.value) }
+        .fold(filterNot(carried).toMutableList()) { keys, (index, key) ->
             keys.apply { add(index.coerceAtMost(size), key) }
         }
 

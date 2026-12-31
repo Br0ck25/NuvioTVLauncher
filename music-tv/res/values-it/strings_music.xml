@@ -6,7 +6,7 @@
     <string name="music_tab_local">Locale</string>
     <string name="music_tab_search">Cerca</string>
     <string name="music_sidebar_webdav">WebDAV</string>
-    <string name="music_sidebar_party">Party</string>
+    <string name="music_sidebar_party">Ascolto di gruppo</string>
     <string name="music_sidebar_integrations">Integrazioni</string>
     <string name="music_sidebar_settings">Impostazioni</string>
     <string name="music_section_jump_back_in">Riprendi</string>
@@ -280,9 +280,7 @@
     <string name="music_navidrome_playlist">"Playlist Navidrome"</string>
     <string name="music_webdav_connect_button">"Collega"</string>
     <string name="music_refresh">"Aggiorna"</string>
-    <string name="music_party_more_waiting">"+%1$d in attesa"</string>
     <string name="music_party_unlock">"Sblocca"</string>
-    <string name="music_party_approval_on">"Approvazione: attiva"</string>
     <string name="music_party_start_title">"Avvia un ascolto di gruppo"</string>
     <string name="music_party_queue_starts">"La coda inizia quando un ospite aggiunge qualcosa."</string>
     <string name="music_party_open_guests">"Aperto agli ospiti"</string>
@@ -292,7 +290,6 @@
     <string name="music_party_connect_wifi">"Collega il televisore a Wi-Fi o Ethernet."</string>
     <string name="music_party_end">"Termina festa"</string>
     <string name="music_party_added_count">"%1$d aggiunti"</string>
-    <string name="music_party_requests">"Richieste"</string>
     <string name="music_party_nothing_queued">"Niente in coda. Gli ospiti possono aggiungere il prossimo."</string>
     <string name="music_party_lock">"Blocca"</string>
     <string name="music_party_no_network">"Nessun indirizzo di rete"</string>
@@ -301,7 +298,6 @@
     <string name="music_party_locked_status">"Aggiunte bloccate"</string>
     <string name="music_party_start_help">"Gli ospiti scansionano un codice QR, cercano il catalogo musicale sul telefono e aggiungono brani alla coda di questo televisore. Nessuna app o account necessario."</string>
     <string name="music_party_start_help_touch">"Gli ospiti scansionano il codice su questo telefono, cercano nel catalogo musicale sul proprio e aggiungono brani alla coda. Nessuna app o account necessario."</string>
-    <string name="music_party_approve_decline">"Approva o rifiuta"</string>
     <string name="music_party_scan_join">"Scansiona per unirti"</string>
     <string name="music_party_skip">"Salta"</string>
     <string name="music_party_qr">"Codice QR per unirsi alla festa"</string>
@@ -311,7 +307,6 @@
     <string name="music_party_select_trash">"Seleziona per riprodurre · cestino per rimuovere"</string>
     <string name="music_party_step_add_help">"Finisce nella coda condivisa."</string>
     <string name="music_party_clear_up_next">"Svuota la coda"</string>
-    <string name="music_party_approval_off">"Approvazione: no"</string>
     <string name="music_new_qr">"Nuovo QR"</string>
     <string name="music_phone_wifi_help">"Accessibile solo sulla stessa Wi-Fi. Questo link scade dopo cinque minuti."</string>
     <string name="music_done">"Fatto"</string>
@@ -350,8 +345,6 @@
     <string name="music_navidrome_albums">"Album"</string>
     <string name="music_navidrome_playlists">"Playlist"</string>
     <string name="music_play">"Giocare"</string>
-    <string name="music_party_approve">"Approva %1$s"</string>
-    <string name="music_party_decline">"Rifiuta %1$s"</string>
     <string name="music_back">"Indietro"</string>
     <string name="music_error_something">"Qualcosa è andato storto"</string>
     <string name="music_error_try_again">"Riprova"</string>
@@ -398,7 +391,9 @@
     <string name="music_navidrome_connected_as">"Connesso come %1$s"</string>
     <string name="music_link_expired">"Il collegamento telefonico è scaduto. Mostra un nuovo codice QR."</string>
     <string name="music_no_network">"Nessun indirizzo di rete trovato. Collega la TV alla rete Wi-Fi o Ethernet."</string>
-    <string name="music_party_added_by">"Aggiunto da %1$s"</string>
+    <string name="music_party_join_host">"Unisciti all’ascolto di gruppo di %1$s"</string>
+    <string name="music_party_join_host_help">"Aggiungi brani dal tuo Spotify"</string>
+    <string name="music_party_playlist_name">"Ascolto di gruppo di %1$s, %2$s"</string>
     <string name="music_party_remove_queue">"Rimuovi dalla coda"</string>
     <string name="music_player_no_radio">"Non è stata trovata alcuna traccia radiofonica."</string>
     <string name="music_player_playback_failed">"Riproduzione non riuscita: %1$s"</string>
@@ -556,4 +551,19 @@
     <string name="music_latest_release">"Ultima uscita"</string>
     <string name="music_about_artist">"Informazioni sull’artista"</string>
     <string name="music_more_from">"Altro di %1$s"</string>
+    <string name="music_more_info">"Altre informazioni"</string>
+    <string name="music_party_starts_with">Inizia con %1$s e la tua coda.</string>
+    <string name="music_party_options">Opzioni dell’ascolto di gruppo</string>
+    <string name="music_party_join">Partecipa</string>
+    <string name="music_party_my_playlist">La mia playlist</string>
+    <string name="music_party_bring_playlist">Porta la tua playlist</string>
+    <string name="music_party_bring_playlist_help">Incolla il link di una delle tue playlist Spotify. I brani compaiono qui e li aggiungi con un tocco.</string>
+    <string name="music_party_playlist_link">Link della playlist</string>
+    <string name="music_party_show_songs">Mostra i miei brani</string>
+    <string name="music_party_playlist_failed">Impossibile aprire la playlist. Controlla che sia pubblica e copia di nuovo il link.</string>
+    <string name="music_party_other_playlist">Usa un’altra playlist</string>
+    <string name="music_party_in_queue">%1$s è in coda</string>
+    <string name="music_party_add_failed">Impossibile aggiungere %1$s. Prova un altro brano.</string>
+    <string name="music_party_vote_skip">Vota per saltare</string>
+    <string name="music_party_voted">Hai votato per saltare</string>
 </resources>

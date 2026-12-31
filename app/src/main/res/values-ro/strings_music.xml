@@ -329,8 +329,6 @@
     <string name="music_phone_starting">"Se pornește legătura cu telefonul…"</string>
     <string name="music_or_type_here">"Sau scrie aici"</string>
     <string name="music_navidrome_playlist">"Playlist Navidrome"</string>
-    <string name="music_party_more_waiting">"+%1$d în așteptare"</string>
-    <string name="music_party_approval_on">"Aprobare: pornită"</string>
     <string name="music_party_start_title">"Pornește o petrecere muzicală"</string>
     <string name="music_party_queue_starts">"Coada pornește când un invitat adaugă ceva."</string>
     <string name="music_party_open_guests">"Deschisă pentru invitați"</string>
@@ -339,14 +337,12 @@
     <string name="music_party_connect_wifi">"Conectează televizorul la Wi-Fi sau Ethernet."</string>
     <string name="music_party_end">"Încheie petrecerea"</string>
     <string name="music_party_added_count">"%1$d adăugate"</string>
-    <string name="music_party_requests">"Cereri"</string>
     <string name="music_party_nothing_queued">"Nimic în coadă. Invitații pot adăuga următoarea melodie."</string>
     <string name="music_party_lock">"Blochează"</string>
     <string name="music_party_no_network">"Nicio adresă de rețea"</string>
     <string name="music_party_step_scan_help">"Îndreaptă camera telefonului spre televizor."</string>
     <string name="music_party_locked_status">"Adăugări blocate"</string>
     <string name="music_party_start_help">"Invitații scanează un cod QR, caută în catalogul muzical pe telefon și adaugă melodii în coada televizorului. Fără aplicație sau cont."</string>
-    <string name="music_party_approve_decline">"Aprobă sau refuză"</string>
     <string name="music_party_scan_join">"Scanează ca să participi"</string>
     <string name="music_party_qr">"Cod QR de participare la petrecere"</string>
     <string name="music_party_waiting_first">"Se așteaptă prima melodie."</string>
@@ -355,7 +351,6 @@
     <string name="music_party_select_trash">"Selectează pentru redare · coșul pentru eliminare"</string>
     <string name="music_party_step_add_help">"Ajunge în coada comună."</string>
     <string name="music_party_clear_up_next">"Golește lista următoarelor"</string>
-    <string name="music_party_approval_off">"Aprobare: oprită"</string>
     <string name="music_new_qr">"QR nou"</string>
     <string name="music_phone_wifi_help">"Accesibil doar din aceeași rețea Wi-Fi. Linkul expiră după cinci minute."</string>
     <string name="music_phone_scan_help">"Scanează codul și completează formularul pe telefon. Televizorul păstrează și el ce ai scris."</string>
@@ -385,8 +380,6 @@
     <string name="music_discover_fans_sub">"Artiști apropiați de cei pe care îi asculți și pe care nu i-ai ascultat încă"</string>
     <string name="music_screen_youtube_account">"Cont YouTube Music"</string>
     <string name="music_navidrome_albums">"Albume"</string>
-    <string name="music_party_approve">"Aprobă %1$s"</string>
-    <string name="music_party_decline">"Refuză %1$s"</string>
     <plurals name="music_track_count">
         <item quantity="one">"%1$d piesă"</item>
         <item quantity="few">"%1$d piese"</item>
@@ -444,7 +437,6 @@
     <string name="music_navidrome_saved">"\"%1$s\" salvat în bibliotecă."</string>
     <string name="music_link_expired">"Legătura cu telefonul a expirat. Arată un nou cod QR."</string>
     <string name="music_no_network">"Nu s-a găsit nicio adresă de rețea. Conectează televizorul la Wi-Fi sau Ethernet."</string>
-    <string name="music_party_added_by">"Adăugată de %1$s"</string>
     <string name="music_party_remove_queue">"Elimină din coadă"</string>
     <string name="music_player_no_radio">"Nu s-au găsit piese radio."</string>
     <string name="music_player_playback_failed">"Redarea a eșuat: %1$s"</string>

@@ -36,7 +36,7 @@ internal fun mobileDetailPictureHeight(): Dp {
     return minOf(screen.screenWidthDp.dp * 1.33f, screen.screenHeightDp.dp * 0.6f)
 }
 
-/** The picture itself. [scroll]: how far the page has moved up, in pixels. [focus] frames it. */
+/** The picture itself. [scroll]: how far the page has moved up, in pixels. [focus] frames it. [sharp]: its full-size copy follows ([MobileSharpPicture]). */
 @Composable
 internal fun MobileDetailPicture(
     request: ImageRequest,
@@ -44,7 +44,13 @@ internal fun MobileDetailPicture(
     visible: () -> Float = { 1f },
     scroll: () -> Int = { 0 },
     onLoaded: () -> Unit = {},
+    sharp: Boolean = false,
 ) {
+    val place = Modifier.fillMaxWidth().height(mobileDetailPictureHeight()).graphicsLayer {
+        compositingStrategy = CompositingStrategy.ModulateAlpha
+        alpha = visible() * focus.revealAlpha
+        translationY = -scroll().toFloat()
+    }
     AsyncImage(
         model = request,
         contentDescription = null,
@@ -52,12 +58,9 @@ internal fun MobileDetailPicture(
         alignment = focus.focusedAlignment(Alignment.TopCenter),
         onSuccess = { focus.onImageLoaded(it.result.image); onLoaded() },
         onError = { focus.onImageFailed() },
-        modifier = Modifier.fillMaxWidth().height(mobileDetailPictureHeight()).graphicsLayer {
-            compositingStrategy = CompositingStrategy.ModulateAlpha
-            alpha = visible() * focus.revealAlpha
-            translationY = -scroll().toFloat()
-        }
+        modifier = place
     )
+    if (sharp) MobileSharpPicture(request.data as? String, focus.focusedAlignment(Alignment.TopCenter), place)
 }
 
 /** Dark behind the clock, clear over the subject, then into the page's own colour, which covers everything below the picture. */

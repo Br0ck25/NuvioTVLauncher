@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_storage_network_folder">Network Folder (%1$s)</string>
+    <string name="iptv_storage_network_folder_own">"This Profile\'s Network Folder"</string>
     <string name="iptv_settings_network_folder">Network Folder</string>
     <string name="iptv_settings_network_folder_row_subtitle">Each recording is saved here first; every finished part is copied to the network folder, checked, and then removed from this device.</string>
     <string name="iptv_settings_network_space">Space to Use on This Device</string>

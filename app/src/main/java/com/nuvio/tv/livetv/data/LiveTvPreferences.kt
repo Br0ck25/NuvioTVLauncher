@@ -191,6 +191,8 @@ class LiveTvPreferences @Inject internal constructor(
         val lockLogins = booleanPreferencesKey("lock_logins")
         /** The network folder for recordings (JSON); "" once removed. Synced (Logins part) so other TVs and phones get it. */
         val networkFolder = stringPreferencesKey("network_folder")
+        /** The profiles' own network folders (see [recordingPlaces]); synced the same way. */
+        val profileNetworkFolders = stringPreferencesKey("network_folder_profiles")
         val showQualityBadges = booleanPreferencesKey("show_quality_badges")
         val showFrameRate = booleanPreferencesKey("show_frame_rate")
         val matchFrameRate = booleanPreferencesKey("match_frame_rate")
@@ -263,6 +265,7 @@ class LiveTvPreferences @Inject internal constructor(
         val homeRowPlaylistNames = booleanPreferencesKey("home_row_playlist_names")
         val vodDefaultSort = stringPreferencesKey("vod_default_sort")
         val recordingStorage = stringPreferencesKey("recording_storage")
+        val recordingPlaces = stringPreferencesKey("recording_storage_profiles")
         val recordingSpaceRule = stringPreferencesKey("recording_space_rule")
         val recordingKeepDays = intPreferencesKey("recording_keep_days")
         val showCommercialSkip = booleanPreferencesKey("show_commercial_skip")
@@ -1070,7 +1073,7 @@ class LiveTvPreferences @Inject internal constructor(
 
     private suspend fun exportForBackupOnce(includeNetworkFolder: Boolean): JSONObject {
         val sharingStamp=com.nuvio.tv.settings.sharing.SharingTransactions.snapshot()
-        val data = exportForSyncOnce().also(com.nuvio.tv.livetv.sync.MusicListMerge::dropSignIns)
+        val data = exportForSyncOnce().also(com.nuvio.tv.livetv.sync.MusicListMerge::dropSignIns).also(com.nuvio.tv.livetv.sync.MediaServerMerge::dropSignIns)
         val sharingValues=JSONObject();sharingExport(sharingValues,true)
         data.put(com.nuvio.tv.settings.sharing.SharingBackup.KEY,JSONObject(com.nuvio.tv.settings.sharing.SharingBackup.encode((kotlinx.serialization.json.Json.parseToJsonElement(sharingValues.toString()) as kotlinx.serialization.json.JsonObject)).toString()))
         data.put(com.nuvio.tv.settings.sharing.SharingPolicy.KEY,JSONObject().put("t","str").put("v",com.nuvio.tv.settings.sharing.SharingPolicy.current.encode()))
@@ -1089,6 +1092,8 @@ class LiveTvPreferences @Inject internal constructor(
         string("aspect_mode", effective.aspectMode)
         if (includeNetworkFolder) {
             NetworkFolderStore.config(context)?.let { string(DeviceSettingsBackup.NETWORK_FOLDER, NetworkFolderStore.toJson(it)) }
+            val own = (NetworkFolderStore.owners(context) - NetworkFolderStore.SHARED).mapNotNull { id -> NetworkFolderStore.config(context, id)?.let { id.toString() to NetworkFolderStore.toJson(it) } }
+            if (own.isNotEmpty()) string(DeviceSettingsBackup.PROFILE_NETWORK_FOLDERS, JSONObject(own.toMap()).toString())
         }
         stored.asMap().forEach { (key, value) ->
             if (DeviceSettingsBackup.includes(key.name)) {
@@ -1127,8 +1132,8 @@ class LiveTvPreferences @Inject internal constructor(
         preferenceSettings.combineBackup(setup)
         com.nuvio.tv.livetv.sync.MusicListMerge.combineBackup(context, setup)
         val changed = importFromSync(com.nuvio.tv.livetv.sync.projectXtreamBackupHosts(setup, currentPlaylists()))
-        DeviceSettingsBackup.networkFolder(device)?.let { folder ->
-            check(kotlinx.coroutines.withContext(Dispatchers.IO) { NetworkFolderStore.restoreFromBackup(context, folder) }) {
+        DeviceSettingsBackup.networkFolders(device).forEach { (owner, folder) ->
+            check(kotlinx.coroutines.withContext(Dispatchers.IO) { NetworkFolderStore.restoreFromBackup(context, folder, owner) }) {
                 "Unable to restore the network folder"
             }
         }
@@ -1290,7 +1295,7 @@ class LiveTvPreferences @Inject internal constructor(
          * connection and memory, so each TV keeps its own.
          */
         private val SYNC_EXCLUDED_BASE = setOf(
-            "last_channel", "previous_channel", "last_group", "recent", "on_demand_imports", "channel_quality", "developer_tools", "recording_storage", "detect_recording_commercials", "recording_optimization",
+            "last_channel", "previous_channel", "last_group", "recent", "on_demand_imports", "channel_quality", "developer_tools", "recording_storage", "recording_storage_profiles", "detect_recording_commercials", "recording_optimization",
             "audio_passthrough", "buffer_size", "adaptive_live_buffer", "match_frame_rate", "frame_rate_mode", "aspect_mode",
             "remote_buttons_v1" // From the removed per-screen remote buttons: a TV that saved one never syncs it
         )

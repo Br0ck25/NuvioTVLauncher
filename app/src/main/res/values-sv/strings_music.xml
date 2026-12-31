@@ -327,8 +327,6 @@
     <string name="music_phone_starting">"Startar telefonkopplingen…"</string>
     <string name="music_or_type_here">"Eller skriv här"</string>
     <string name="music_navidrome_playlist">"Navidrome-spellista"</string>
-    <string name="music_party_more_waiting">"+%1$d till väntar"</string>
-    <string name="music_party_approval_on">"Godkännande: På"</string>
     <string name="music_party_start_title">"Starta en lyssningsfest"</string>
     <string name="music_party_queue_starts">"Kön startar när en gäst lägger till något."</string>
     <string name="music_party_open_guests">"Öppet för gäster"</string>
@@ -337,14 +335,12 @@
     <string name="music_party_connect_wifi">"Anslut TV:n till wifi eller Ethernet."</string>
     <string name="music_party_end">"Avsluta festen"</string>
     <string name="music_party_added_count">"%1$d tillagda"</string>
-    <string name="music_party_requests">"Önskemål"</string>
     <string name="music_party_nothing_queued">"Inget i kön. Gästerna kan lägga till nästa."</string>
     <string name="music_party_lock">"Lås"</string>
     <string name="music_party_no_network">"Ingen nätverksadress"</string>
     <string name="music_party_step_scan_help">"Rikta telefonens kamera mot TV:n."</string>
     <string name="music_party_locked_status">"Tillägg låsta"</string>
     <string name="music_party_start_help">"Gästerna skannar en QR-kod, söker i musikkatalogen på telefonen och lägger till låtar i TV:ns kö. Ingen app eller konto behövs."</string>
-    <string name="music_party_approve_decline">"Godkänn eller neka"</string>
     <string name="music_party_scan_join">"Skanna för att gå med"</string>
     <string name="music_party_qr">"QR-kod för att gå med i festen"</string>
     <string name="music_party_waiting_first">"Väntar på första låten."</string>
@@ -353,7 +349,6 @@
     <string name="music_party_select_trash">"Välj för att spela · papperskorgen tar bort"</string>
     <string name="music_party_step_add_help">"Den hamnar i den gemensamma kön."</string>
     <string name="music_party_clear_up_next">"Rensa nästa"</string>
-    <string name="music_party_approval_off">"Godkännande: Av"</string>
     <string name="music_new_qr">"Ny QR"</string>
     <string name="music_phone_wifi_help">"Går bara att nå på samma wifi. Länken slutar gälla efter fem minuter."</string>
     <string name="music_phone_scan_help">"Skanna koden och fyll i formuläret på telefonen. TV:n behåller också det du skrivit."</string>
@@ -383,8 +378,6 @@
     <string name="music_discover_fans_sub">"Artister som liknar dem du spelar och som du inte spelat än"</string>
     <string name="music_screen_youtube_account">"YouTube Music-konto"</string>
     <string name="music_navidrome_albums">"Album"</string>
-    <string name="music_party_approve">"Godkänn %1$s"</string>
-    <string name="music_party_decline">"Neka %1$s"</string>
     <plurals name="music_track_count">
         <item quantity="one">"%1$d spår"</item>
         <item quantity="other">"%1$d spår"</item>
@@ -442,7 +435,6 @@
     <string name="music_navidrome_saved">"Sparade \"%1$s\" i biblioteket."</string>
     <string name="music_link_expired">"Telefonlänken har gått ut. Visa en ny QR-kod."</string>
     <string name="music_no_network">"Ingen nätverksadress hittades. Anslut TV:n till wifi eller Ethernet."</string>
-    <string name="music_party_added_by">"Tillagd av %1$s"</string>
     <string name="music_party_remove_queue">"Ta bort från kön"</string>
     <string name="music_player_no_radio">"Inga radiospår hittades."</string>
     <string name="music_player_playback_failed">"Uppspelningen misslyckades: %1$s"</string>

@@ -13,10 +13,13 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.InputModeManager
 import androidx.compose.ui.platform.LocalInputModeManager
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.navigation.compose.rememberNavController
 import androidx.test.core.app.ApplicationProvider
 import com.nuvio.tv.launcher.LauncherMenuLogo
@@ -60,6 +63,7 @@ class SideMenuLayoutTest(private val modern: Boolean, private val logo: Boolean,
     private var pages = listOf("Home", "Search", "Discover", "Library", "Calendar", "Live TV", "Sports", "On Demand", "Recordings", "nuTube", "Music", "Radio")
         .mapIndexed { i, name -> DrawerItem(name, name, icon = Icons.Default.Settings, sectionStart = i == 5 || i == 9) } +
         DrawerItem("Settings", "Settings", icon = Icons.Default.Settings, pinnedBottom = true)
+    private var here = "Home"
     private val remote = object : InputModeManager {
         override val inputMode = InputMode.Keyboard
         override fun requestInputMode(inputMode: InputMode) = true
@@ -86,13 +90,13 @@ class SideMenuLayoutTest(private val modern: Boolean, private val logo: Boolean,
         val controller = rememberNavController()
         val routes = pages.map { it.route }.toSet()
         if (modern) ModernSidebarScaffold(
-            longPressBackHeld = back, navController = controller, startDestination = "Home", currentRoute = "Home", rootRoutes = routes,
-            drawerItems = pages, selectedDrawerRoute = "Home", selectedDrawerItem = pages.first(), sidebarCollapsed = false,
+            longPressBackHeld = back, navController = controller, startDestination = "Home", currentRoute = here, rootRoutes = routes,
+            drawerItems = pages, selectedDrawerRoute = here, selectedDrawerItem = pages.first { it.route == here }, sidebarCollapsed = false,
             modernSidebarBlurEnabled = false, hideBuiltInHeaders = false, activeProfileName = "", activeProfileColorHex = "#FFFFFF",
             activeProfileAvatarImageUrl = null, showProfileSelector = false, onNavigate = {}, onExitApp = {}
         ) else LegacySidebarScaffold(
-            longPressBackHeld = back, navController = controller, startDestination = "Home", currentRoute = "Home", rootRoutes = routes,
-            drawerItems = pages, selectedDrawerRoute = "Home", sidebarCollapsed = false, hideBuiltInHeaders = false, onNavigate = {}, onExitApp = {}
+            longPressBackHeld = back, navController = controller, startDestination = "Home", currentRoute = here, rootRoutes = routes,
+            drawerItems = pages, selectedDrawerRoute = here, sidebarCollapsed = false, hideBuiltInHeaders = false, onNavigate = {}, onExitApp = {}
         )
     }
 
@@ -114,6 +118,20 @@ class SideMenuLayoutTest(private val modern: Boolean, private val logo: Boolean,
         val item = compose.onNodeWithContentDescription("Music").getUnclippedBoundsInRoot()
         val longest = pages.maxOf { compose.onNodeWithText(it.label, useUnmergedTree = true).getUnclippedBoundsInRoot().right }
         assertEquals("$item, $longest", 21f, (item.right - longest).value, 2f) // The room at the item's edge, and what an icon leaves of its own
+    }
+
+    /** The pages' real icons beside pinned apps, on nuTube, then down to the apps. */
+    @Test
+    fun `pinned apps look like the pages around them`() {
+        pages = MenuIconSamples.pages
+        here = "Music"
+        open()
+        TabletPill().picture(compose, "tv-icons-$modern-$logo-$skin-page")
+        compose.onNodeWithContentDescription("Spotify").performSemanticsAction(SemanticsActions.RequestFocus)
+        settle()
+        compose.onNodeWithContentDescription("Spotify").assertIsFocused()
+        TabletPill().picture(compose, "tv-icons-$modern-$logo-$skin-app")
+        compose.assertNothingCutOff { settle() }
     }
 
     private fun open() {

@@ -162,6 +162,7 @@
     <string name="nutube_skip_notice_sub">"簡短提示，例如「已略過：贊助商」"</string>
     <string name="nutube_needs_account">"需要已登入的帳號"</string>
     <string name="nutube_tab_subscriptions">"訂閱"</string>
+    <string name="nutube_tab_subs">"訂閱"</string>
     <string name="nutube_tab_shorts">"Shorts"</string>
     <string name="nutube_sign_in">"登入"</string>
     <string name="nutube_sign_in_title">"連結你的 YouTube 帳戶"</string>
@@ -201,7 +202,6 @@
     <string name="nutube_remove_from_history">從觀看記錄中移除</string>
     <string name="nutube_history_not_removed">YouTube 未能移除。請稍後再試。</string>
     <string name="nutube_when_it_ends">播放結束後</string>
-    <string name="nutube_you">我</string>
     <string name="nutube_watch_later">稍後觀看</string>
     <string name="nutube_liked_videos">喜歡的影片</string>
     <string name="nutube_new_videos">新影片</string>

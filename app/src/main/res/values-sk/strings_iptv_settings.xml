@@ -450,6 +450,8 @@
     <string name="iptv_settings_this_device">"Toto zariadenie"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"disk, ktorý nie je pripojený"</string>
     <string name="iptv_settings_save_recordings_to">"Ukladať nahrávky do"</string>
+    <string name="iptv_settings_own_recording_folder">"Vlastný priečinok na nahrávky tohto profilu"</string>
+    <string name="iptv_settings_own_recording_folder_note">"Zapnite a vyberte priečinok alebo sieťové umiestnenie, kam nahráva iba tento profil. Existujúce nahrávky zostanú, kde sú."</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"Vybraný disk nie je pripojený: nahrávky sa budú ukladať do tohto zariadenia, kým sa nevráti"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"Kam sa ukladajú nové nahrávky. Ak chcete presunúť už nahrané, podržte OK na niektorej v Nahrávkach a vyberte Presunúť do."</string>
     <string name="iptv_settings_start_recording_early">"Začať nahrávať skôr"</string>
@@ -662,7 +664,7 @@
     <string name="iptv_settings_backdrop_graphite">"Grafitová"</string>
     <string name="iptv_settings_backdrop_match_theme">"Podľa témy"</string>
     <string name="iptv_settings_sync_logins">"Playlisty a prihlasovacie údaje"</string>
-    <string name="iptv_settings_sync_logins_description">"Vaše odkazy IPTV, používateľské mená a heslá. Aj vaše prihlásenie do Spotify."</string>
+    <string name="iptv_settings_sync_logins_description">"Vaše odkazy IPTV, používateľské mená a heslá. Aj vaše prihlásenie do Spotify, Jellyfin, Emby, Plex."</string>
     <string name="iptv_settings_sync_vpn">"Profily VPN a ochrana"</string>
     <string name="iptv_settings_sync_vpn_description">"Konfigurácie VPN, vybraný profil a rozsah automatickej ochrany."</string>
     <string name="iptv_settings_sync_favorites">"Obľúbené a skupiny"</string>
@@ -751,8 +753,11 @@
     <string name="phone_menu_bar">"Lišta ponuky"</string>
     <string name="phone_sync_menu_bar">"Synchronizovať lištu ponuky s televízorom"</string>
     <string name="phone_app_bar">"Kontextová lišta ponuky"</string>
-    <string name="phone_app_bar_sub">"V nuTube a Hudbe lišta ukazuje stránky danej aplikácie. Všetky stránky Nuvia sú pod Viac."</string>
-    <string name="phone_search_nuvio">"Hľadať v Nuviu"</string>
+    <string name="phone_app_bar_sub">"V nuTube a Hudbe má lišta Domov, Hľadať a Knižnicu danej aplikácie. Všetky stránky Nuvia sú pod Ponuka. Podržaním Domov alebo Hľadať otvoríte tie z Nuvia."</string>
+    <string name="phone_nuvio_search">"Hľadanie v Nuviu"</string>
+    <string name="phone_nuvio_home">"Domov v Nuviu"</string>
+    <string name="phone_nuvio_library">"Knižnica v Nuviu"</string>
+    <string name="phone_app_menu">"Ponuka"</string>
     <string name="phone_same_menu_on">"Toto zariadenie a televízor majú rovnaké stránky, poradie aj úvodnú stránku."</string>
     <string name="phone_last_profile_sub">Preskočí výber profilu a otvorí posledný profil použitý na tomto zariadení. Televízor si ponechá vlastnú voľbu.</string>
     <string name="phone_same_menu_off">"Toto zariadenie má vlastné stránky, poradie a úvodnú stránku."</string>

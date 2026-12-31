@@ -6,6 +6,7 @@
  */
 package com.nuvio.tv.music
 
+import com.nuvio.tv.livetv.record.LiveTvNotice
 import android.content.Context
 import android.widget.Toast
 import androidx.lifecycle.ViewModel
@@ -26,6 +27,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import androidx.annotation.StringRes
 import com.nuvio.tv.R
@@ -41,7 +43,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.withTimeoutOrNull
 import javax.inject.Inject
 
 /** The top tabs of the Music section. Library and Settings join these in a later wave. */
@@ -313,8 +314,9 @@ class MusicViewModel @Inject constructor(
      * The personal Home/Discover shelves. The cached copy is shown immediately; the
      * network build runs behind it and never blanks the screen on failure.
      */
-    private fun loadCuration() {
-        if (_state.value.home.curationLoading) return
+    private fun loadCuration(again: Boolean = false) {
+        // Slow is not stuck: only Try Again starts over, or it would never get done.
+        if (!again && curationJob?.isActive == true) return
         MusicPlayer.init(context)
         MusicCurator.loadCached(context)?.let { cached ->
             _state.update { it.copy(home = it.home.copy(curation = cached)) }
@@ -325,6 +327,11 @@ class MusicViewModel @Inject constructor(
         }
         curationJob?.cancel()
         curationJob = viewModelScope.launch {
+            // Offers Try Again after a while, whichever part is slow; what is made later still shows, and is saved.
+            val slow = launch {
+                delay(CURATION_MS)
+                _state.update { it.copy(home = it.home.copy(curationLoading = false, curationFailed = true)) }
+            }
             val liked = MusicLibrary.liked.value
             val recents = MusicLibrary.recents.value
             val playlists = MusicLibrary.playlists.value
@@ -333,18 +340,18 @@ class MusicViewModel @Inject constructor(
             }
             val cached = MusicCurator.loadCached(context)
             if (cached != null && !MusicCurator.isStale(cached, fingerprint)) {
+                slow.cancel()
                 _state.update {
                     it.copy(home = it.home.copy(curation = cached, curationLoading = false, curationFailed = false))
                 }
                 return@launch
             }
-            _state.update { it.copy(home = it.home.copy(curationLoading = true)) }
-            // On its own and only waited for here: work stuck on a thread can't be cancelled.
-            val building = viewModelScope.async(Dispatchers.IO) {
+            if (slow.isActive) _state.update { it.copy(home = it.home.copy(curationLoading = true)) }
+            val built = withContext(Dispatchers.IO) {
                 runCatching { MusicCurator.build(liked, recents, playlists) }.getOrNull()
             }
-            val built = withTimeoutOrNull(CURATION_MS) { building.await() }
-            if (built == null) building.cancel()
+            ensureActive()
+            slow.cancel()
             val failed = built == null || built.unanswered
             // Throttled or empty build: keep the last good curation on screen.
             val shown = built?.takeIf { cached == null || !it.isEmpty && !it.unanswered }
@@ -357,7 +364,7 @@ class MusicViewModel @Inject constructor(
 
     /** Try Again on Discover. */
     fun retryDiscover() {
-        loadCuration()
+        loadCuration(again = true)
         if (_state.value.explore.releases.isEmpty() && !_state.value.explore.loading) loadExplore() // New's cover.
     }
 
@@ -454,7 +461,6 @@ class MusicViewModel @Inject constructor(
         }
     }
 
-    /** Reloads both halves after a sign-in, sign-out or account switch. */
     /** Music was opened with the account [id]: its library as last read stays, and is read again when it is old. */
     fun openForAccount(id: Int?) {
         viewModelScope.launch {
@@ -465,6 +471,7 @@ class MusicViewModel @Inject constructor(
         }
     }
 
+    /** Reloads both halves after a sign-in, sign-out or account switch. */
     fun reloadForAccount() {
         MusicAccountRepository.invalidate()
         MusicAccountRepository.forgetSavedLibrary()
@@ -835,7 +842,8 @@ class MusicViewModel @Inject constructor(
 
     private fun openPageOf(song: Song, album: Boolean, onOpened: () -> Unit) {
         viewModelScope.launch {
-            val page = MusicLinks.pageOf(context, song, album) ?: return@launch
+            val page = MusicLinks.pageOf(context, song, album)
+                ?: return@launch LiveTvNotice.show(text(R.string.music_error_page))
             openDetail(page.browseId, page.title, page.subtitle, page.thumbnailUrl, page.type)
             onOpened()
         }

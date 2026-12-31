@@ -32,7 +32,7 @@ Everything is optional except the first two lines. What you leave out is as in C
 | `#1A2B3C` | that colour; `#801A2B3C` is the same, half see-through |
 | `accent`, `ring` | the colour picked in Settings, and its brighter ring |
 | `hue(40, 20)` | the accent's hue: 40% strong, 20% light. A third number turns it round the colour wheel, in degrees |
-| `pastel(36, 80)` | the accent's hue as Android's Material mixes it: how colourful (0 is grey, 48 vivid) and how light (0 to 100). A third number turns it, as with `hue` |
+| `pastel(36, 80)` | the accent's hue as Android's Material mixes it: how colourful (0 is grey, 48 vivid) and how light (0 to 100). A third number turns it, as with `hue`; `near` or `far` in its place is a hue that goes with the accent's, as Google pairs them (blue's are lavender and green) |
 | `mix(#000000, accent, 60)` | 60% of the way from the first to the second |
 | `clear(accent, 30)` | a colour at 30% |
 
@@ -46,11 +46,11 @@ A panel's fill can also run from one colour into others: `{"from": "top", "stops
 | `colors` | `accent`, `accent2`, `onAccent` (text on it), `ring`, `highlight`, `background`, `panel`, `card`, `raised` (a card on a card), `textBox`, `playerOverlay`, `border`, `text2` and `text3` (quieter text), `inset` (rows set into a card) |
 | `panels` | `fill`, `fillOverFrost`, `fillResting`, `fillInPage`, `edge`, `sheen`, `frost` (true: the page shows through, blurred) |
 | `quickPanel` | `dim` (how dark the page behind it gets, 0 to 90), `corner` |
-| `menus` | `highlighted` and `current`, each `{"fill": …, "text": …}`; `icon`; `floating` (the side menu as a floating pill) |
+| `menus` | `highlighted`, `current`, `tab` and `currentTab`, each `{"fill": …, "text": …}`; `icon`; `rowIcon` (icons in menus); `floating` (the side menu as a floating pill) |
 | `overArtwork` | `button`, `ink`, `edge`, `raised`: the buttons over Home's pictures |
 | `controls` | `edge`, `ring`: the line round buttons, and round the highlighted one |
 | `pages` | `card`, `raised`, `highlight`, `line`, `track`: Live TV, Sports and the like. All five or none |
-| `effects` | `glow`, `outlinedTabs`, `litPages`, `softRows`: true or false; `appTiles`: `dark`, `glass` or `pastel`, what is behind the logos of Nuvio Launcher Icons |
+| `effects` | `glow`, `outlinedTabs`, `litPages`, `softRows`, `followsArtwork` (colours from the highlighted picture): true or false; `appTiles`: `dark`, `glass` or `pastel`, what is behind the logos of Nuvio Launcher Icons |
 | `pageLight` | `color` and `stops`: light in the page's background |
 | `headingFont` | `roboto_flex` |
 | `shapes` | corners: `buttons`, `rows`, `textBoxes`, `overArtwork`, `badges` (0 to 40, or `"round"`), `dialogs`; `ring` (1 to 6); `tileGrowth`, `buttonGrowth` (percent); `panelRoom`, `menuGap` |

@@ -175,6 +175,7 @@
     <string name="nutube_subscribe">"Abonner"</string>
     <string name="nutube_label_subscribe">"Abonner"</string>
     <string name="nutube_tab_subscriptions">"Abonnementer"</string>
+    <string name="nutube_tab_subs">"Abonn."</string>
     <string name="nutube_tab_shorts">"Shorts"</string>
     <string name="nutube_sign_in_title">"Koble til YouTube-kontoen din"</string>
     <string name="nutube_sign_out_of">"Logg ut av %1$s"</string>
@@ -210,7 +211,6 @@
     <string name="nutube_remove_from_history">Fjern fra seerhistorikken</string>
     <string name="nutube_history_not_removed">YouTube fjernet den ikke. Prøv igjen om litt.</string>
     <string name="nutube_when_it_ends">Når den er ferdig</string>
-    <string name="nutube_you">Du</string>
     <string name="nutube_watch_later">Se senere</string>
     <string name="nutube_liked_videos">Videoer du liker</string>
     <string name="nutube_new_videos">Nye videoer</string>

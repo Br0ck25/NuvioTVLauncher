@@ -68,6 +68,7 @@ internal val LocalDetailBackground = staticCompositionLocalOf<DetailBackground?>
 @Composable
 internal fun rememberDetailBackground(mode: BackgroundMode, artworkUrl: String?): DetailBackground {
     val color = NuvioTheme.colors.Background
+    com.nuvio.tv.ui.theme.FollowArtwork(artworkUrl)
     val loadedUrl = remember { mutableStateOf<String?>(null) }
     val artwork = if (mode == BackgroundMode.NORMAL) {
         null

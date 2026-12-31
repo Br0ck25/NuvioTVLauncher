@@ -397,6 +397,8 @@
     <string name="iptv_settings_this_device">"Este aparelho"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"uma unidade que não está conectada"</string>
     <string name="iptv_settings_save_recordings_to">"Salvar gravações em"</string>
+    <string name="iptv_settings_own_recording_folder">"Pasta de gravação própria para este perfil"</string>
+    <string name="iptv_settings_own_recording_folder_note">"Ative para escolher uma pasta ou um compartilhamento de rede em que só este perfil grava. As gravações já feitas ficam onde estão."</string>
     <string name="iptv_settings_start_recording_early">"Começar a gravar antes"</string>
     <string name="iptv_settings_keep_recording_after">"Continuar gravando depois"</string>
     <string name="iptv_settings_when_storage_runs_low">"Quando o espaço acabar"</string>
@@ -595,8 +597,11 @@
     <string name="phone_menu_bar">"Barra de menu"</string>
     <string name="phone_sync_menu_bar">"Sincronizar barra de menu com a TV"</string>
     <string name="phone_app_bar">"Barra de menu contextual"</string>
-    <string name="phone_app_bar_sub">"No nuTube e na Música, a barra mostra as páginas desse app. Todas as páginas do Nuvio ficam em Mais."</string>
-    <string name="phone_search_nuvio">"Buscar no Nuvio"</string>
+    <string name="phone_app_bar_sub">"No nuTube e na Música, a barra tem Início, Busca e Biblioteca desse app. Todas as páginas do Nuvio ficam em Menu. Segure Início ou Busca para abrir os do Nuvio."</string>
+    <string name="phone_nuvio_search">"Busca do Nuvio"</string>
+    <string name="phone_nuvio_home">"Início do Nuvio"</string>
+    <string name="phone_nuvio_library">"Biblioteca do Nuvio"</string>
+    <string name="phone_app_menu">"Menu"</string>
     <string name="phone_same_menu_on">"Este dispositivo e sua TV usam as mesmas páginas, a mesma ordem e a mesma página inicial."</string>
     <string name="phone_last_profile_sub">Pula a escolha de perfil e abre o último perfil usado neste dispositivo. Sua TV mantém a própria opção.</string>
     <string name="phone_same_menu_off">"Este dispositivo tem as próprias páginas, ordem e página inicial."</string>
@@ -793,7 +798,7 @@
     <string name="iptv_settings_guides_none_added">"Nenhum outro guia adicionado ainda. Adicione um em Fontes de EPG."</string>
     <string name="iptv_settings_backup_channel_description">"Se um canal não abrir ou um sinal direto continuar travando, tente outro sinal da mesma emissora. Durante um jogo ao vivo, tente primeiro outro canal que esteja transmitindo o jogo."</string>
     <string name="iptv_settings_missing_drive_help">"O próprio Android não encontrou a unidade. Veja se o aparelho a mostra nas configurações dele (Armazenamento). Unidades grandes costumam precisar de mais energia do que a porta USB fornece: use uma com fonte própria ou um hub USB alimentado. A unidade deve estar formatada como exFAT (NTFS é só leitura em muitos aparelhos, e FAT32 não aceita arquivos acima de 4 GB). Não a configure como \"armazenamento do dispositivo\": use como armazenamento removível."</string>
-    <string name="iptv_settings_sync_logins_description">"Seus links de IPTV, usuários e senhas. Também seu login do Spotify."</string>
+    <string name="iptv_settings_sync_logins_description">"Seus links de IPTV, usuários e senhas. Também seu login do Spotify, Jellyfin, Emby, Plex."</string>
     <string name="iptv_settings_sync_vpn_description">"Configurações de VPN, perfil selecionado e escopo da proteção automática."</string>
     <string name="iptv_settings_sync_favorites_description">"Canais favoritos, canais ocultos e ordem dos grupos."</string>
     <string name="iptv_settings_sync_home_rows_description">"Fileiras de TV ao vivo, Esportes e On Demand que você adicionou à Tela inicial. Compartilhadas com o celular também."</string>

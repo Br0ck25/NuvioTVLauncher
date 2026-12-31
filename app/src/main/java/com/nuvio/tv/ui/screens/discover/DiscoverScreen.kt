@@ -264,7 +264,7 @@ fun DiscoverScreen(
         val stats by tasteModel.stats.collectAsStateWithLifecycle()
         val span by tasteModel.statsSpan.collectAsStateWithLifecycle()
         Box(Modifier.fillMaxSize().pageBackground()) {
-            DiscoverBackdrop(taste.summary.backdrops.firstOrNull(), wide = true)
+            DiscoverBackdrop(taste.summary.picture, wide = true)
             Box(Modifier.padding(horizontal = com.nuvio.tv.mobile.discoverEdge(), vertical = NuvioTheme.spacing.lg)) {
                 DiscoverStatsPage(
                     state = taste,
@@ -291,7 +291,7 @@ fun DiscoverScreen(
         val compact = maxHeight < COMPACT_PAGE
         // Mixes covers the whole page, so the picks backdrop under it is not drawn while it is open.
         if (!mixesOpen && !countryOpen) DiscoverBackdrop(
-            picture = if (onTaste) taste?.summary?.backdrops?.firstOrNull() else state.hero?.pick?.backdrop,
+            picture = if (onTaste) taste?.summary?.picture else state.hero?.pick?.backdrop,
             wide = onTaste,
             phoneShare = if (onTaste) PHONE_PICTURE_TASTE else PHONE_PICTURE
         )

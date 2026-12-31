@@ -71,6 +71,7 @@ internal fun BoxScope.MobileDiscoverBackdrop(url: String?, share: Float) {
                 onError = { focus.onImageFailed() },
                 modifier = Modifier.fillMaxSize().graphicsLayer { alpha = focus.revealAlpha }
             )
+            MobileSharpPicture(url, focus.focusedAlignment(Alignment.TopCenter), Modifier.fillMaxSize().graphicsLayer { alpha = focus.revealAlpha })
             Box(
                 Modifier.fillMaxSize().background(
                     remember(page) {

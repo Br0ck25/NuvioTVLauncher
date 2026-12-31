@@ -425,6 +425,8 @@
     <string name="iptv_settings_this_device">"Cet appareil"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"un disque non branché"</string>
     <string name="iptv_settings_save_recordings_to">"Enregistrer sur"</string>
+    <string name="iptv_settings_own_recording_folder">"Dossier d’enregistrement propre à ce profil"</string>
+    <string name="iptv_settings_own_recording_folder_note">"Activez cette option pour choisir un dossier ou un partage réseau réservé aux enregistrements de ce profil. Les enregistrements existants restent où ils sont."</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"Le disque choisi n’est pas branché : les enregistrements vont sur cet appareil jusqu’à son retour"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"Où vont les nouveaux enregistrements. Pour déplacer ceux déjà enregistrés, maintenez OK sur l’un d’eux dans Enregistrements et choisissez Déplacer vers."</string>
     <string name="iptv_settings_start_recording_early">"Commencer l’enregistrement plus tôt"</string>
@@ -627,7 +629,7 @@
     <string name="iptv_settings_backdrop_graphite">"Graphite"</string>
     <string name="iptv_settings_backdrop_match_theme">"Suivre le thème"</string>
     <string name="iptv_settings_sync_logins">"Playlists et identifiants"</string>
-    <string name="iptv_settings_sync_logins_description">"Vos liens IPTV, noms d’utilisateur et mots de passe. Aussi votre connexion à Spotify."</string>
+    <string name="iptv_settings_sync_logins_description">"Vos liens IPTV, noms d’utilisateur et mots de passe. Aussi votre connexion à Spotify, Jellyfin, Emby, Plex."</string>
     <string name="iptv_settings_sync_vpn">"Profils VPN et protection"</string>
     <string name="iptv_settings_sync_vpn_description">"Configurations VPN, profil sélectionné et portée de la protection automatique."</string>
     <string name="iptv_settings_sync_favorites">"Favoris et groupes"</string>
@@ -753,8 +755,11 @@
     <string name="phone_menu_bar">"Barre de menu"</string>
     <string name="phone_sync_menu_bar">"Synchroniser la barre de menu avec la TV"</string>
     <string name="phone_app_bar">"Barre de menu contextuelle"</string>
-    <string name="phone_app_bar_sub">"Dans nuTube et Musique, la barre affiche les pages de l’application. Toutes les pages de Nuvio sont dans Plus."</string>
-    <string name="phone_search_nuvio">"Rechercher dans Nuvio"</string>
+    <string name="phone_app_bar_sub">"Dans nuTube et Musique, la barre contient l’accueil, la recherche et la bibliothèque de l’application. Toutes les pages de Nuvio sont dans Menu. Maintenez l’accueil ou la recherche pour ouvrir ceux de Nuvio."</string>
+    <string name="phone_nuvio_search">"Recherche de Nuvio"</string>
+    <string name="phone_nuvio_home">"Accueil de Nuvio"</string>
+    <string name="phone_nuvio_library">"Bibliothèque de Nuvio"</string>
+    <string name="phone_app_menu">"Menu"</string>
     <string name="phone_same_menu_on">"Cet appareil et votre TV partagent les mêmes pages, le même ordre et la même page d'ouverture."</string>
     <string name="phone_last_profile_sub">Passe le choix du profil et ouvre le dernier profil utilisé sur cet appareil. Votre TV garde son propre choix.</string>
     <string name="phone_same_menu_off">"Cet appareil a ses propres pages, leur ordre et sa page d'ouverture."</string>

@@ -594,12 +594,14 @@
     <string name="sharing_f_live_auto_skip_commercials">Skip Commercials Automatically</string>
     <string name="sharing_f_live_detect_recording_commercials">Find Commercials in Recordings</string>
     <string name="sharing_f_live_network_folder">@string/iptv_settings_network_folder</string>
+    <string name="sharing_f_live_network_folder_profiles">@string/iptv_storage_network_folder_own</string>
     <string name="sharing_f_live_record_post_minutes">Keep Recording After (minutes)</string>
     <string name="sharing_f_live_record_pre_minutes">Start Recording Early (minutes)</string>
     <string name="sharing_f_live_recording_optimization">Recording Compression</string>
     <string name="sharing_f_live_recording_keep_days">Keep Recordings For (days)</string>
     <string name="sharing_f_live_recording_space_rule">When Space Runs Low</string>
     <string name="sharing_f_live_recording_storage">@string/iptv_settings_save_recordings_to</string>
+    <string name="sharing_f_live_recording_storage_profiles">@string/iptv_settings_own_recording_folder</string>
     <string name="sharing_f_live_recordings_in_sidebar">Recordings in the Menu</string>
     <string name="sharing_f_live_show_commercial_skip">Show Skip Commercials Button</string>
     <string name="sharing_f_live_remote_buttons_v1">Remote Button Mappings</string>

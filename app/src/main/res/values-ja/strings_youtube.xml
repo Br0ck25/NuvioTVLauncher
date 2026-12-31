@@ -159,6 +159,7 @@
     <string name="nutube_skip_notice_sub">"「スキップ：スポンサー」のような短いメッセージ"</string>
     <string name="nutube_needs_account">"ログイン済みのアカウントが必要です"</string>
     <string name="nutube_tab_subscriptions">"登録チャンネル"</string>
+    <string name="nutube_tab_subs">"登録"</string>
     <string name="nutube_tab_shorts">"ショート"</string>
     <string name="nutube_sign_in">"サインイン"</string>
     <string name="nutube_sign_in_title">"YouTubeアカウントを連携"</string>
@@ -201,7 +202,6 @@
     <string name="nutube_remove_from_history">再生履歴から削除</string>
     <string name="nutube_history_not_removed">YouTube で削除されませんでした。少し待ってからもう一度お試しください。</string>
     <string name="nutube_when_it_ends">再生が終わったら</string>
-    <string name="nutube_you">マイページ</string>
     <string name="nutube_watch_later">後で見る</string>
     <string name="nutube_liked_videos">高く評価した動画</string>
     <string name="nutube_new_videos">新着動画</string>

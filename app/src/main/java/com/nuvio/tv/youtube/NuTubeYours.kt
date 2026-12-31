@@ -17,14 +17,13 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /*
- * What is yours on YouTube: your picture opens the You page (a row each of your history, your
- * playlists, Watch Later and the videos you liked, and your downloads), and on an upright phone the bell lists your channels' newest videos.
- * YouTube's own notifications are refused to a TV's sign-in, which nuTube has, so the bell reads Subscriptions.
+ * What is yours on YouTube: the Library's lists, and the notifications in the settings your picture opens, which list
+ * your channels' newest videos.
+ * YouTube's own notifications are refused to a TV's sign-in, which nuTube has, so they read Subscriptions.
  */
 
 /** A page of your own, opened over the tabs. [playlistId]: it is one of YouTube's own playlists. */
 enum class YtYours(@StringRes val titleRes: Int, val playlistId: String? = null) {
-    YOU(R.string.nutube_you),
     HISTORY(R.string.nutube_tab_history),
     PLAYLISTS(R.string.nutube_tab_playlists),
     WATCH_LATER(R.string.nutube_watch_later, "WL"),
@@ -32,8 +31,8 @@ enum class YtYours(@StringRes val titleRes: Int, val playlistId: String? = null)
     BELL(R.string.nutube_new_videos)
 }
 
-/** The You page, or the Library tab, which an upright phone draws the same. */
-internal val YtUiState.isYou: Boolean get() = yours == YtYours.YOU || (tab == YtTab.LIBRARY && subTitle == null)
+/** The Library tab itself, not one of its lists. */
+internal val YtUiState.isLibrary: Boolean get() = tab == YtTab.LIBRARY && subTitle == null
 
 /** The feed filters (Shorts, watched videos, hidden words) are for pages YouTube fills, not for lists of your own. */
 internal val YtUiState.isFiltered: Boolean
@@ -56,17 +55,15 @@ internal fun YouTubeViewModel.openYours(page: YtYours) {
         when (page) {
             YtYours.HISTORY -> grid(content.historyObserve.blockingFirst())
             YtYours.PLAYLISTS -> grid(content.playlistsObserve.blockingFirst())
-            YtYours.BELL -> grid(content.subscriptionsObserve.blockingFirst()?.also(::bellSeen))
-            else -> youRows(whole = !com.nuvio.tv.mobile.MobileMode.phoneDevice)
+            else -> grid(content.subscriptionsObserve.blockingFirst()?.also(::bellSeen)) // The bell
         }
     }
 }
 
 /**
- * The rows of the You page and the TV's Library, asked for all at once. One that fails or has nothing in it is left
- * out. [whole]: the rows go on loading sideways, instead of stopping after a dozen with See All.
+ * The Library's rows, asked for all at once. One that fails or has nothing in it is left out.
  */
-internal fun YouTubeViewModel.youRows(whole: Boolean = false): Feed.Rows {
+internal fun YouTubeViewModel.libraryRows(): Feed.Rows {
     val sections = listOf<Pair<YtYours, () -> MediaGroup?>>(
         YtYours.HISTORY to { content.historyObserve.blockingFirst() },
         YtYours.PLAYLISTS to { content.playlistsObserve.blockingFirst() },
@@ -78,14 +75,10 @@ internal fun YouTubeViewModel.youRows(whole: Boolean = false): Feed.Rows {
     }.map { it.blockingFirst() }
     if (answers.all { it.isFailure }) answers.first().getOrThrow()
     return Feed.Rows(sections.zip(answers).mapNotNull { (section, answer) ->
-        answer.onFailure { Log.w(TAG, "no ${section.first} on the You page", it) }
+        answer.onFailure { Log.w(TAG, "no ${section.first} in the Library", it) }
         val group = answer.getOrNull()
         val items = group?.let(::toItems).orEmpty()
-        when {
-            items.isEmpty() -> null
-            whole -> YtRow(text(section.first.titleRes), items, group, group?.nextPageKey != null, all = section.first)
-            else -> YtRow(text(section.first.titleRes), items.take(YOU_ROW), all = section.first)
-        }
+        if (items.isEmpty()) null else YtRow(text(section.first.titleRes), items, group, group?.nextPageKey != null, all = section.first)
     })
 }
 
@@ -117,6 +110,3 @@ private fun MediaGroup.ids(): List<String> = mediaItems.orEmpty().filter { !it.i
 private fun bellStore(context: Context) = context.getSharedPreferences("nutube_bell", Context.MODE_PRIVATE)
 private const val BELL_SEEN = "seen"
 private const val BELL_EVERY_MS = 30 * 60 * 1000L
-
-/** The most cards in a row of the You page; See All has the rest. */
-private const val YOU_ROW = 12

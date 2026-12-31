@@ -269,7 +269,8 @@ fun AuthQrSignInScreen(
         }
     }
 
-    LaunchedEffect(Unit) {
+    // The setup's button waits while the code loads, which drops the focus: it goes to the other button and back.
+    LaunchedEffect(if (setupLook) uiState.isLoading else Unit) {
         loginFocusRequester.requestFocusAfterFrames(frames = 3)
     }
 

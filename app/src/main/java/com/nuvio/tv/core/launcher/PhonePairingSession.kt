@@ -225,6 +225,7 @@ internal class PhonePairingSession(
             "devOptions" to switches.devOptions,
             "debugging" to switches.debugging,
             "wireless" to wireless,
+            "fireTv" to (DebuggingStatus.family(appContext) == TvFamily.FIRE_TV),
             "connected" to connected,
             "pairingOpen" to (watcher.pairingPort != null),
             "devPath" to DebuggingStatus.developerOptionsPath(appContext),

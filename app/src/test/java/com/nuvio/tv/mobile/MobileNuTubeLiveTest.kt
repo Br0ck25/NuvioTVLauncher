@@ -11,10 +11,17 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.text.TextLayoutResult
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.components.picture
 import com.nuvio.tv.ui.screens.player.PlaybackTimelineState
@@ -26,12 +33,15 @@ import com.nuvio.tv.ui.screens.player.StreamInfoOverlay
 import com.nuvio.tv.ui.testing.assertTapsFit
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.youtube.LocalNuTubeUpright
+import com.nuvio.tv.youtube.NuTubeRepeat
+import com.nuvio.tv.youtube.NuTubeUpright
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -85,23 +95,68 @@ class MobileNuTubeLiveTest {
         compose.assertTapsFit()
     }
 
-    @Test fun `the less used rows of the gear's menu are behind More`() {
+    private val onPage = listOf(R.string.nutube_label_channel, R.string.library_list_description_label, R.string.nutube_download, R.string.nutube_label_channel_hide)
+    private val sideways = listOf(R.string.cd_aspect_ratio, R.string.player_zoom_title)
+
+    /** The gear's menu, opened: all its rows are in one list, readable, and the title stays over them. */
+    private fun menu(name: String, upright: Boolean, there: List<Int>, gone: List<Int>) {
+        state.value = PlayerUiState(title = "A video with quite a long name for a phone", isPlaying = true, playbackIssueReportsEnabled = true, audioTracks = List(2) { mockk(relaxed = true) })
+        timeline.value = PlaybackTimelineState(currentPosition = 60_000, duration = 600_000)
         compose.setContent {
             NuvioTheme {
-                val menu = nuTubeMenu(
-                    state.value, false, true, false, com.nuvio.tv.youtube.NuTubeRepeat.NEXT, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}
-                )
-                val names = menu.associate { it.label to it.rare }
-                assertEquals(true, names[text(R.string.cd_stream_info)])
-                assertEquals(true, names[text(R.string.cd_open_external_player)])
-                assertEquals(false, names[text(R.string.nutube_quality)])
-                // Upright it is in the page's own menu; the sound alone has a button.
-                assertEquals(null, names[text(R.string.nutube_label_channel_hide)])
-                assertEquals(null, names[text(R.string.nutube_label_background_audio)])
+                CompositionLocalProvider(LocalNuTubeUpright provides upright) {
+                    Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Secondary)) {
+                        val rows = nuTubeMenu(state.value, false, upright, false, NuTubeRepeat.STOP, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {})
+                        MobileNuTubeControls(
+                            state.value, player, false, "A channel", false, false, false,
+                            MobileNuTubeActions({}, null, null, null, {}, {}, {}, null, {}, null, false, null, {}), rows, FocusRequester(), FocusRequester(), {}
+                        )
+                    }
+                }
             }
         }
+        compose.onNodeWithContentDescription(text(R.string.cd_more_actions)).performClick()
         compose.waitForIdle()
+        compose.picture("$name top")
+        for (row in listOf(R.string.nutube_when_it_ends, R.string.nutube_repeat_stop)) {
+            val layouts = mutableListOf<TextLayoutResult>()
+            compose.onNodeWithText(text(row), useUnmergedTree = true).performScrollTo().assertIsDisplayed().performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+            assertFalse(text(row), layouts.single().hasVisualOverflow)
+        }
+        (there + listOf(R.string.cd_open_external_player, R.string.cd_stream_info, R.string.player_report_issue)).forEach {
+            compose.onNodeWithText(text(it)).performScrollTo().assertIsDisplayed()
+        }
+        gone.forEach { compose.onNodeWithText(text(it)).assertDoesNotExist() }
+        compose.onNodeWithText(text(R.string.mobile_more)).assertDoesNotExist()
+        compose.onAllNodesWithText(state.value.title).onLast().assertIsDisplayed()
+        compose.waitForIdle()
+        compose.picture("$name end")
     }
+
+    @Test fun `the gear's menu upright leaves out what the page under the video has`() = menu("menu upright", true, emptyList(), onPage + sideways)
+
+    @Test
+    @Config(qualifiers = "w740dp-h360dp-land-xhdpi")
+    fun `sideways it has the picture's shape too`() = menu("menu sideways", false, sideways, onPage)
+
+    @Test
+    @Config(qualifiers = "w740dp-h360dp-land-xhdpi")
+    fun `with upright playing off there is no such page, so the menu has it all`() {
+        NuTubeUpright.setEnabled(RuntimeEnvironment.getApplication(), false)
+        menu("menu no page", false, onPage + sideways, emptyList())
+    }
+
+    @Test
+    @Config(qualifiers = "sw800dp-w1280dp-h800dp-land-xhdpi")
+    fun `a tablet held sideways has it all`() = menu("menu tablet", false, onPage + sideways, emptyList())
+
+    @Test
+    @Config(qualifiers = "ta-w360dp-h640dp-port-xhdpi")
+    fun `When It Ends can be read in the longest language`() = menu("menu tamil", true, emptyList(), onPage + sideways)
+
+    @Test
+    @Config(qualifiers = "el-w640dp-h360dp-land-xhdpi")
+    fun `and sideways in Greek`() = menu("menu greek", false, sideways, onPage)
 
     @Test fun `the small window follows its setting`() {
         val app = RuntimeEnvironment.getApplication()

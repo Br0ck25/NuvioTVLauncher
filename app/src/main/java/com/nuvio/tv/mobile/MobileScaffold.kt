@@ -1,5 +1,6 @@
 package com.nuvio.tv.mobile
 
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -122,8 +123,7 @@ fun MobileScaffold(
     val ownOrder = com.nuvio.tv.core.profile.ActiveProfile.id in ownMenus
     var showMore by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
     val pages = pageItems(items)
-    val searchNuvio = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.phone_search_nuvio)
-    // nuTube and Music have their own pages in the bar; Nuvio's are then all in More, its Home and Search first.
+    // nuTube and Music have their own pages in the bar; Nuvio's are then all in More, its Home, Search and Library first.
     // An upright nuTube video keeps the bar of the page it was opened from; picking a page there leaves the video.
     val watching = NuTubeUpright.leave.takeIf { currentRoute != null && baseOf(currentRoute) == "player" }
     val shownRoute = if (watching == null) currentRoute else navController.previousBackStackEntry?.destination?.route
@@ -132,7 +132,7 @@ fun MobileScaffold(
         watching?.invoke()
         if (watching == null || navController.currentDestination?.route != item.route) onSelect(item)
     }
-    val more = if (app == null) morePages(pages, ownOrder) else nuvioPagesInMore(pages, searchNuvio)
+    val more = if (app == null) morePages(pages, ownOrder) else nuvioPagesInMore(pages)
     val settingsItem = items.firstOrNull { it.route == com.nuvio.tv.ui.navigation.Screen.Settings.route }
     if (showMore) {
         MobileMoreSheet(
@@ -186,7 +186,9 @@ fun MobileScaffold(
                 val newTv = if (baseRoute == "home") rememberNewTv() else null
                 if (newTv != null) MobileTvFoundCard(newTv)
                 MobileOnTvBar(baseRoute, introduced = newTv != null)
-                if (app != null) MobileAppPagesBar(app, onMore = { showMore = true })
+                if (app != null) MobileAppPagesBar(
+                    app, onNuvio = { route -> select(items.firstOrNull { it.route == route } ?: DrawerItem(route, "")) }, onMore = { showMore = true }
+                )
                 else MobileBottomBar(
                     pages = barItems(pages, ownOrder), selectedRoute = litRoute, moreSelected = litRoute == settingsItem?.route || more.any { it.route == litRoute },
                     onSelect = select, onMore = { showMore = true }
@@ -210,8 +212,8 @@ internal fun MobileBottomBar(pages: List<DrawerItem>, selectedRoute: String?, mo
 
 /** The bar's last button, always on the far right. */
 @Composable
-internal fun RowScope.MobileMoreButton(selected: Boolean, onMore: () -> Unit) = MobileBarButton(
-    rememberVectorPainter(Icons.Default.Menu), androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.mobile_more), selected, Modifier.clickable(role = Role.Button, onClick = onMore)
+internal fun RowScope.MobileMoreButton(selected: Boolean, onMore: () -> Unit, @androidx.annotation.StringRes name: Int = com.nuvio.tv.R.string.mobile_more) = MobileBarButton(
+    rememberVectorPainter(Icons.Default.Menu), androidx.compose.ui.res.stringResource(name), selected, Modifier.clickable(role = Role.Button, onClick = onMore)
 )
 
 @Composable
@@ -231,14 +233,16 @@ internal fun MobileMoreSheet(
 ) {
     MobileSheet(onDismiss) { close ->
         if (settings != null) {
-            MobileSheetRow(settings.label, selected = settings.route == selectedRoute, above = profile?.name, onClick = { close { onSelect(settings) } }) {
-                if (profile != null) com.nuvio.tv.ui.components.ProfileAvatarCircle(
-                    name = profile.name, colorHex = profile.avatarColorHex, size = 40.dp, avatarImageUrl = profile.avatarUrl,
-                ) else settings.painter()?.let { Icon(it, contentDescription = null, tint = NuvioTheme.colors.TextSecondary) }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                MobileSheetRow(settings.label, selected = settings.route == selectedRoute, above = profile?.name, modifier = Modifier.weight(1f), onClick = { close { onSelect(settings) } }) {
+                    if (profile != null) com.nuvio.tv.ui.components.ProfileAvatarCircle(
+                        name = profile.name, colorHex = profile.avatarColorHex, size = 40.dp, avatarImageUrl = profile.avatarUrl,
+                    ) else settings.painter()?.let { Icon(it, contentDescription = null, tint = NuvioTheme.colors.TextSecondary) }
+                }
+                MobileTvButton(close)
             }
             if (pages.isNotEmpty()) Box(Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.xs).height(NuvioTheme.spacing.hairline).background(NuvioTheme.colors.Border))
         }
-        MobileTvRow(close)
         if (title != null) Text(
             title, Modifier.padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.xs),
             style = MaterialTheme.typography.labelLarge, color = NuvioTheme.colors.TextTertiary
@@ -252,11 +256,19 @@ internal fun MobileMoreSheet(
     }
 }
 
-/** Nuvio's pages in More while nuTube or Music has the bar: Home and Search first, Search called [searchNuvio] as the bar has a Search of its own. */
-internal fun nuvioPagesInMore(pages: List<DrawerItem>, searchNuvio: String): List<DrawerItem> =
+/** Nuvio's pages in More while nuTube or Music has the bar: Home, Search and Library first, named Nuvio's as the bar has the app's own. */
+@Composable
+internal fun nuvioPagesInMore(pages: List<DrawerItem>): List<DrawerItem> =
     pages.filter { it.route != com.nuvio.tv.ui.navigation.Screen.Settings.route }
-        .sortedBy { p -> mainRoutes.take(2).indexOf(p.route).let { if (it < 0) 2 else it } }
-        .map { if (it.route == com.nuvio.tv.ui.navigation.Screen.Search.route) it.copy(label = searchNuvio) else it }
+        .sortedBy { p -> nuvioNames.keys.indexOf(p.route).let { if (it < 0) nuvioNames.size else it } }
+        .map { page -> nuvioNames[page.route]?.let { page.copy(label = androidx.compose.ui.res.stringResource(it)) } ?: page }
+
+/** Nuvio's own Home, Search and Library, named apart from the open app's. */
+internal val nuvioNames = mapOf(
+    com.nuvio.tv.ui.navigation.Screen.Home.route to com.nuvio.tv.R.string.phone_nuvio_home,
+    com.nuvio.tv.ui.navigation.Screen.Search.route to com.nuvio.tv.R.string.phone_nuvio_search,
+    com.nuvio.tv.ui.navigation.Screen.Library.route to com.nuvio.tv.R.string.phone_nuvio_library,
+)
 
 /** Pages that play full screen, sideways on a phone ([MobileMode.hold]). */
 internal val routesHoldingLandscape = setOf("player", "live_tv_player", "live_tv_multiview", "sports_multiview")

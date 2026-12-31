@@ -94,6 +94,7 @@ import coil3.request.crossfade
 import com.nuvio.tv.R
 import com.nuvio.tv.core.image.sizedHomeArtworkUrl
 import com.nuvio.tv.mobile.MobileDiscoverBackdrop
+import com.nuvio.tv.mobile.MobileSharpPicture
 import com.nuvio.tv.mobile.behindStatusBar
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.components.NuvioScrollDefaults
@@ -107,6 +108,7 @@ import kotlinx.coroutines.launch
 internal const val DISCOVER_BACKDROP_WIDTH = 1920
 internal const val DISCOVER_TILE_IMAGE_WIDTH = 780
 private const val DISCOVER_POSTER_IMAGE_WIDTH = 342
+private val BACKDROP_PLACE = BiasAlignment(0f, -.4f)
 
 /**
  * The picture behind the whole page, darkened where words sit on it. Wide darkens further across, for charts.
@@ -130,9 +132,10 @@ internal fun BoxScope.DiscoverBackdrop(picture: String?, wide: Boolean = false, 
         model = model,
         contentDescription = null,
         contentScale = ContentScale.Crop,
-        alignment = BiasAlignment(0f, -.4f),
+        alignment = BACKDROP_PLACE,
         modifier = Modifier.matchParentSize().then(room)
     )
+    if (upright) MobileSharpPicture(picture, BACKDROP_PLACE, Modifier.matchParentSize().then(room))
     val across = if (wide) {
         listOf(0f to page.copy(alpha = .98f), .56f to page.copy(alpha = .93f), .74f to page.copy(alpha = .55f), .92f to page.copy(alpha = .08f), 1f to page.copy(alpha = .08f))
     } else {

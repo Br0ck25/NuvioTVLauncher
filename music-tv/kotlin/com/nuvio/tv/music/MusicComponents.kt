@@ -9,6 +9,7 @@ package com.nuvio.tv.music
 
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import com.nuvio.tv.radio.RadioLogos
 import com.nuvio.tv.ui.components.LocalGlassButtons
 import com.nuvio.tv.ui.components.knownToMenu
 import com.nuvio.tv.ui.components.nuvioTileLook
@@ -55,6 +56,7 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -293,7 +295,8 @@ internal fun MusicArtwork(
     val (first, second) = musicAuroraColors()
     // YouTube serves every size from the same image URL. Ask for a sharp source instead of
     // the 60-120px shelf hint, otherwise the hero and Now Playing upscale a thumbnail.
-    val imageUrl = url?.artworkAt(artworkPx)
+    // A radio station's logo that is small is drawn on a cover, not stretched.
+    val imageUrl by remember(url, artworkPx) { derivedStateOf { RadioLogos.drawn(url)?.artworkAt(artworkPx) } }
     Box(
         modifier
             .clip(shape)
@@ -327,7 +330,7 @@ internal fun MusicArtwork(
                 error = note,
                 contentScale = ContentScale.Crop,
                 onSuccess = { loaded ->
-                    if (onArtColor != null) scope.launch { MusicArtColors.sample(url, loaded.result.image)?.let(onArtColor) }
+                    if (onArtColor != null) scope.launch { MusicArtColors.sample(url.orEmpty(), loaded.result.image)?.let(onArtColor) }
                 },
                 modifier = Modifier.fillMaxSize()
             )
@@ -501,7 +504,7 @@ internal fun MusicTrackRow(
             .spokenPlaying(isCurrent)
             .onPreviewKeyEvent { e -> hold.onKey(e, holdScope, openMenu) }
             .mobileHold(openMenu)
-            .clickable(role = Role.Button, onClick = onClick)
+            .clickable(role = Role.Button) { if (!MusicLaunch.openIfOn(song.videoId)) onClick() }
             .musicHighlight(focused, RoundedCornerShape(10.dp), if (isCurrent) MusicPalette.accentSoft else Color.Transparent)
             .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,

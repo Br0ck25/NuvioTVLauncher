@@ -330,8 +330,6 @@
     <string name="music_or_type_here">"या यहाँ लिखें"</string>
     <string name="music_navidrome_playlist">"Navidrome प्लेलिस्ट"</string>
     <string name="music_webdav_connect_button">"जोड़ें"</string>
-    <string name="music_party_more_waiting">"+%1$d और इंतज़ार में"</string>
-    <string name="music_party_approval_on">"मंज़ूरी: चालू"</string>
     <string name="music_party_start_title">"लिसनिंग पार्टी शुरू करें"</string>
     <string name="music_party_queue_starts">"किसी मेहमान के कुछ जोड़ने पर कतार शुरू होती है।"</string>
     <string name="music_party_open_guests">"मेहमानों के लिए खुला"</string>
@@ -339,14 +337,12 @@
     <string name="music_party_step_search_help">"कोई गाना, कलाकार या एल्बम खोजें।"</string>
     <string name="music_party_connect_wifi">"टीवी को Wi-Fi या ईथरनेट से जोड़ें।"</string>
     <string name="music_party_end">"पार्टी ख़त्म करें"</string>
-    <string name="music_party_requests">"अनुरोध"</string>
     <string name="music_party_nothing_queued">"कतार में कुछ नहीं। मेहमान अगला गाना जोड़ सकते हैं।"</string>
     <string name="music_party_lock">"लॉक"</string>
     <string name="music_party_no_network">"कोई नेटवर्क पता नहीं"</string>
     <string name="music_party_step_scan_help">"फ़ोन का कैमरा टीवी की ओर करें।"</string>
     <string name="music_party_locked_status">"जोड़ना बंद है"</string>
     <string name="music_party_start_help">"मेहमान एक QR कोड स्कैन करके फ़ोन पर संगीत कैटलॉग खोजते हैं और इस टीवी की कतार में गाने जोड़ते हैं। कोई ऐप या अकाउंट नहीं चाहिए।"</string>
-    <string name="music_party_approve_decline">"मंज़ूर या अस्वीकार करें"</string>
     <string name="music_party_scan_join">"शामिल होने के लिए स्कैन करें"</string>
     <string name="music_party_qr">"पार्टी में शामिल होने का QR कोड"</string>
     <string name="music_party_waiting_first">"पहले गाने का इंतज़ार।"</string>
@@ -355,7 +351,6 @@
     <string name="music_party_select_trash">"चलाने के लिए चुनें · हटाने के लिए कूड़ेदान"</string>
     <string name="music_party_step_add_help">"यह साझा कतार में जाता है।"</string>
     <string name="music_party_clear_up_next">"आगे की कतार साफ़ करें"</string>
-    <string name="music_party_approval_off">"मंज़ूरी: बंद"</string>
     <string name="music_new_qr">"नया QR"</string>
     <string name="music_phone_wifi_help">"केवल उसी Wi-Fi पर पहुँचा जा सकता है। यह लिंक पाँच मिनट बाद समाप्त होता है।"</string>
     <string name="music_phone_scan_help">"कोड स्कैन करें और फ़ोन पर फ़ॉर्म भरें। टीवी पर लिखा फ़ॉर्म भी बना रहता है।"</string>
@@ -385,8 +380,6 @@
     <string name="music_discover_fans_sub">"आपके सुने कलाकारों जैसे कलाकार, जिन्हें आपने अभी नहीं सुना"</string>
     <string name="music_screen_youtube_account">"YouTube Music अकाउंट"</string>
     <string name="music_navidrome_albums">"एल्बम"</string>
-    <string name="music_party_approve">"%1$s को मंज़ूर करें"</string>
-    <string name="music_party_decline">"%1$s को अस्वीकार करें"</string>
     <plurals name="music_track_count">
         <item quantity="one">"%1$d ट्रैक"</item>
         <item quantity="other">"%1$d ट्रैक"</item>
@@ -442,7 +435,6 @@
     <string name="music_navidrome_saved">"\"%1$s\" लाइब्रेरी में सेव हुआ।"</string>
     <string name="music_link_expired">"फ़ोन लिंक की अवधि समाप्त। नया QR कोड दिखाएँ।"</string>
     <string name="music_no_network">"कोई नेटवर्क पता नहीं मिला। टीवी को Wi-Fi या ईथरनेट से जोड़ें।"</string>
-    <string name="music_party_added_by">"%1$s ने जोड़ा"</string>
     <string name="music_party_remove_queue">"कतार से हटाएँ"</string>
     <string name="music_player_no_radio">"कोई रेडियो ट्रैक नहीं मिला।"</string>
     <string name="music_player_playback_failed">"प्लेबैक विफल: %1$s"</string>

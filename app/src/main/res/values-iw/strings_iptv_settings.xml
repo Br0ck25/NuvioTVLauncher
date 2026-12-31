@@ -425,6 +425,8 @@
     <string name="iptv_settings_this_device">"המכשיר הזה"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"כונן שלא מחובר"</string>
     <string name="iptv_settings_save_recordings_to">"שמירת הקלטות אל"</string>
+    <string name="iptv_settings_own_recording_folder">"תיקיית הקלטות נפרדת לפרופיל הזה"</string>
+    <string name="iptv_settings_own_recording_folder_note">"יש להפעיל כדי לבחור תיקייה או שיתוף רשת שרק הפרופיל הזה מקליט אליהם. הקלטות קיימות נשארות במקומן."</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"הכונן שנבחר לא מחובר: ההקלטות נשמרות למכשיר הזה עד שהוא יחזור"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"לאן הולכות הקלטות חדשות. כדי להעביר הקלטות קיימות, לחיצה ארוכה על OK על אחת בהקלטות ובחירה בהעברה אל."</string>
     <string name="iptv_settings_start_recording_early">"התחלת הקלטה מוקדם"</string>
@@ -637,7 +639,7 @@
     <string name="iptv_settings_backdrop_graphite">"גרפיט"</string>
     <string name="iptv_settings_backdrop_match_theme">"לפי ערכת הנושא"</string>
     <string name="iptv_settings_sync_logins">"רשימות השמעה ופרטי התחברות"</string>
-    <string name="iptv_settings_sync_logins_description">"קישורי IPTV, שמות משתמש וסיסמאות. גם ההתחברות ל-Spotify."</string>
+    <string name="iptv_settings_sync_logins_description">"קישורי IPTV, שמות משתמש וסיסמאות. גם ההתחברות ל-Spotify, Jellyfin, Emby, Plex."</string>
     <string name="iptv_settings_sync_vpn">"פרופילי VPN והגנה"</string>
     <string name="iptv_settings_sync_vpn_description">"תצורות VPN, הפרופיל הנבחר והיקף ההגנה האוטומטית."</string>
     <string name="iptv_settings_sync_favorites">"מועדפים וקבוצות"</string>
@@ -753,8 +755,11 @@
     <string name="phone_menu_bar">"סרגל תפריט"</string>
     <string name="phone_sync_menu_bar">"סנכרון סרגל התפריט עם הטלוויזיה"</string>
     <string name="phone_app_bar">"סרגל תפריט לפי אפליקציה"</string>
-    <string name="phone_app_bar_sub">"ב-nuTube ובמוזיקה הסרגל מציג את הדפים של אותה אפליקציה. כל הדפים של Nuvio נמצאים תחת עוד."</string>
-    <string name="phone_search_nuvio">"חיפוש ב-Nuvio"</string>
+    <string name="phone_app_bar_sub">"ב-nuTube ובמוזיקה הסרגל מציג את הבית, החיפוש והספרייה של אותה אפליקציה. כל הדפים של Nuvio נמצאים תחת תפריט. לחיצה ארוכה על הבית או החיפוש פותחת את של Nuvio."</string>
+    <string name="phone_nuvio_search">"החיפוש של Nuvio"</string>
+    <string name="phone_nuvio_home">"הבית של Nuvio"</string>
+    <string name="phone_nuvio_library">"הספרייה של Nuvio"</string>
+    <string name="phone_app_menu">"תפריט"</string>
     <string name="phone_same_menu_on">"למכשיר הזה ולטלוויזיה יש אותם עמודים, אותו סדר ואותו דף פתיחה."</string>
     <string name="phone_last_profile_sub">דילוג על בחירת הפרופיל ופתיחת הפרופיל האחרון שהיה בשימוש במכשיר הזה. לטלוויזיה נשארת הבחירה שלה.</string>
     <string name="phone_same_menu_off">"למכשיר הזה יש עמודים, סדר ודף פתיחה משלו."</string>

@@ -330,8 +330,6 @@
     <string name="music_or_type_here">"Або введіть тут"</string>
     <string name="music_navidrome_playlist">"Плейлист Navidrome"</string>
     <string name="music_webdav_connect_button">"Підключити"</string>
-    <string name="music_party_more_waiting">"Ще чекають: +%1$d"</string>
-    <string name="music_party_approval_on">"Схвалення: увімк."</string>
     <string name="music_party_start_title">"Почати музичну вечірку"</string>
     <string name="music_party_queue_starts">"Черга почнеться, коли гість щось додасть."</string>
     <string name="music_party_open_guests">"Відкрито для гостей"</string>
@@ -340,14 +338,12 @@
     <string name="music_party_connect_wifi">"Підключіть телевізор до Wi-Fi чи Ethernet."</string>
     <string name="music_party_end">"Завершити"</string>
     <string name="music_party_added_count">"Додано: %1$d"</string>
-    <string name="music_party_requests">"Запити"</string>
     <string name="music_party_nothing_queued">"Черга порожня. Гості можуть додати наступну."</string>
     <string name="music_party_lock">"Замкнути"</string>
     <string name="music_party_no_network">"Немає мережевої адреси"</string>
     <string name="music_party_step_scan_help">"Наведіть камеру телефона на телевізор."</string>
     <string name="music_party_locked_status">"Додавання замкнено"</string>
     <string name="music_party_start_help">"Гості сканують один QR-код, шукають музику на телефоні та додають пісні в чергу цього телевізора. Без застосунку й облікового запису."</string>
-    <string name="music_party_approve_decline">"Схваліть або відхиліть"</string>
     <string name="music_party_scan_join">"Скануйте, щоб приєднатися"</string>
     <string name="music_party_qr">"QR-код приєднання до вечірки"</string>
     <string name="music_party_waiting_first">"Чекаємо на першу пісню."</string>
@@ -356,7 +352,6 @@
     <string name="music_party_select_trash">"Вибір — відтворити · кошик — видалити"</string>
     <string name="music_party_step_add_help">"Вона потрапить у спільну чергу."</string>
     <string name="music_party_clear_up_next">"Очистити чергу"</string>
-    <string name="music_party_approval_off">"Схвалення: вимк."</string>
     <string name="music_new_qr">"Новий QR"</string>
     <string name="music_phone_wifi_help">"Доступно лише в тій самій Wi-Fi. Посилання діє п’ять хвилин."</string>
     <string name="music_phone_scan_help">"Скануйте код і заповніть форму на телефоні. Введення з пульта теж лишається."</string>
@@ -386,8 +381,6 @@
     <string name="music_discover_fans_sub">"Виконавці, близькі до ваших, яких ви ще не слухали"</string>
     <string name="music_screen_youtube_account">"Обліковий запис YouTube Music"</string>
     <string name="music_navidrome_albums">"Альбоми"</string>
-    <string name="music_party_approve">"Схвалити %1$s"</string>
-    <string name="music_party_decline">"Відхилити %1$s"</string>
     <plurals name="music_track_count">
         <item quantity="one">"%1$d трек"</item>
         <item quantity="few">"%1$d треки"</item>
@@ -446,7 +439,6 @@
     <string name="music_navidrome_saved">"«%1$s» збережено в бібліотеку."</string>
     <string name="music_link_expired">"Посилання для телефона прострочене. Покажіть новий QR-код."</string>
     <string name="music_no_network">"Мережевої адреси не знайдено. Підключіть телевізор до Wi-Fi чи Ethernet."</string>
-    <string name="music_party_added_by">"Додано: %1$s"</string>
     <string name="music_party_remove_queue">"Прибрати з черги"</string>
     <string name="music_player_no_radio">"Треків для радіо не знайдено."</string>
     <string name="music_player_playback_failed">"Помилка відтворення: %1$s"</string>

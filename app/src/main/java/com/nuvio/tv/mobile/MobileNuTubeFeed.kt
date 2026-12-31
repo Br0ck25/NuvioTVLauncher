@@ -48,6 +48,7 @@ import com.nuvio.tv.youtube.FOCUS_ROOM
 import com.nuvio.tv.youtube.ItemCard
 import com.nuvio.tv.youtube.NuTubeQueueTitle
 import com.nuvio.tv.youtube.PhoneEntry
+import com.nuvio.tv.youtube.SUBS_CHANNELS
 import com.nuvio.tv.youtube.ShowNewQueue
 import com.nuvio.tv.youtube.YouTubeViewModel
 import com.nuvio.tv.youtube.YtItem
@@ -59,10 +60,14 @@ import com.nuvio.tv.youtube.loadMoreRow
 import com.nuvio.tv.youtube.nuTubeTitleCase
 import com.nuvio.tv.youtube.openCard
 import com.nuvio.tv.youtube.openMenu
-import com.nuvio.tv.youtube.openSubscribedChannel
 import com.nuvio.tv.youtube.phoneFeed
+import com.nuvio.tv.youtube.previewChannel
+import com.nuvio.tv.youtube.previewMore
 import com.nuvio.tv.youtube.refocusDone
 import com.nuvio.tv.youtube.rememberNuTubeCardWidth
+import com.nuvio.tv.youtube.subsChannelFeed
+import com.nuvio.tv.youtube.subsPicked
+import com.nuvio.tv.youtube.tapSubsChannel
 
 /** Scrolls only as far as it takes to see something hidden. */
 @OptIn(ExperimentalFoundationApi::class)
@@ -119,7 +124,17 @@ private fun MobileNuTubeFeed(
     val relevantTitle = stringResource(R.string.nutube_subs_most_relevant)
     val latestTitle = stringResource(R.string.nutube_subs_latest)
     val moreTitle = stringResource(R.string.nutube_related_suggestions)
-    val feed = remember(page) { phoneFeed(page, shortsTitle, relevantTitle, latestTitle, moreTitle) }
+    // Subscriptions with only the videos of the channel tapped at its top.
+    val pickedName by viewModel.subsChannel.collectAsState()
+    val picked = page.subsPicked(pickedName)
+    val preview by viewModel.preview.collectAsState()
+    val only = preview.takeIf { it.title == picked?.title }
+    LaunchedEffect(picked?.title) { if (picked != null && only == null) viewModel.previewChannel(picked) }
+    val latestVideos = stringResource(R.string.nutube_subs_latest_videos)
+    val feed = remember(page, picked, only?.items) {
+        if (picked != null && page.subs != null) subsChannelFeed(page.subs, only?.items.orEmpty(), shortsTitle, latestVideos)
+        else phoneFeed(page, shortsTitle, relevantTitle, latestTitle, moreTitle)
+    }
     val across = if (LocalConfiguration.current.screenWidthDp >= TABLET_DP) 2 else 1
     val wide = across == 1 // Pictures reach both edges of a phone
 
@@ -130,13 +145,19 @@ private fun MobileNuTubeFeed(
     LaunchedEffect(refocus) { if (refocus != null) viewModel.refocusDone() }
     val firstTick = remember { toTopTick }
     LaunchedEffect(toTopTick) { if (toTopTick != firstTick) grid.animateScrollToItem(0) }
+    var pickedBefore by remember { mutableStateOf(pickedName) }
+    LaunchedEffect(pickedName) {
+        // Other videos from far down the page: from their start.
+        if (pickedName != pickedBefore && grid.layoutInfo.visibleItemsInfo.none { it.key == SUBS_CHANNELS }) grid.scrollToItem(0)
+        pickedBefore = pickedName
+    }
     ShowNewQueue(queue != null, grid)
     val loadNext by rememberUpdatedState {
-        if (page.rows.isEmpty()) viewModel.loadMore() else feed.endless?.let(viewModel::loadMoreRow)
+        if (picked != null) viewModel.previewMore() else if (page.rows.isEmpty()) viewModel.loadMore() else feed.endless?.let(viewModel::loadMoreRow)
     }
-    val more = if (page.rows.isEmpty()) page.canLoadMore else feed.endless != null
+    val more = if (picked != null) only == null || only.loading || only.canLoadMore else if (page.rows.isEmpty()) page.canLoadMore else feed.endless != null
     // What came may all be on the page already: the next is asked for all the same.
-    LaunchedEffect(grid, page.grid, page.rows, more) {
+    LaunchedEffect(grid, page.grid, page.rows, only?.items, more) {
         if (more) snapshotFlow {
             grid.layoutInfo.let { (it.visibleItemsInfo.lastOrNull()?.index ?: 0) >= it.totalItemsCount - NEAR_END }
         }.collect { near -> if (near) loadNext() }
@@ -173,7 +194,7 @@ private fun MobileNuTubeFeed(
         ) { entry ->
             val side = Modifier.padding(horizontal = if (wide) NUTUBE_EDGE else 0.dp)
             when (entry) {
-                is PhoneEntry.Heading -> if (entry.all != null) YouHeading(entry.title, entry.all, viewModel, side) else NuvioSectionHeading(nuTubeTitleCase(entry.title), side.padding(top = NuvioTheme.spacing.md, bottom = NuvioTheme.spacing.md))
+                is PhoneEntry.Heading -> if (entry.all != null) LibraryHeading(entry.title, entry.all, viewModel, side) else NuvioSectionHeading(nuTubeTitleCase(entry.title), side.padding(top = NuvioTheme.spacing.md, bottom = NuvioTheme.spacing.md))
                 is PhoneEntry.Video ->
                     if (entry.small) SmallVideo(entry.item, side, { play(entry.item, entry.from) }, { menu(entry.item) })
                     else LargeVideo(entry.item, viewModel, wide, page.channel != null, previews == entry.key, { play(entry.item, entry.from) }, { menu(entry.item) })
@@ -181,21 +202,26 @@ private fun MobileNuTubeFeed(
                     entry.item, Modifier.fillMaxWidth().padding(NuvioTheme.spacing.xs), { play(entry.item, entry.from) }, { menu(entry.item) }
                 )
                 is PhoneEntry.Gap -> Spacer(Modifier.height(NuvioTheme.spacing.xl))
-                is PhoneEntry.Cards -> YouCards(entry.items, viewModel) { play(it, entry.items) }
+                is PhoneEntry.Cards -> LibraryCards(entry.items, viewModel) { play(it, entry.items) }
                 is PhoneEntry.Channel -> ChannelLine(entry.item, side, { play(entry.item, listOf(entry.item)) }, { menu(entry.item) })
                 is PhoneEntry.Channels -> LazyRow(
                     Modifier.padding(bottom = NuvioTheme.spacing.md),
                     contentPadding = PaddingValues(horizontal = if (wide) NuvioTheme.spacing.sm else 0.dp),
                 ) {
+                    if (entry.filter) item("all") { AllChannelsCircle(picked == null) { viewModel.subsChannel.value = null } } // theme-check: ok: a list key
                     items(entry.items, key = { it.channelId ?: it.title }) { channel ->
                         ChannelCircle(
                             channel,
-                            { if (page.subs != null) viewModel.openSubscribedChannel(channel) else play(channel, entry.items) },
-                            { menu(channel) }
+                            { if (entry.filter) viewModel.tapSubsChannel(channel) else play(channel, entry.items) },
+                            { menu(channel) },
+                            picked = channel == picked
                         )
                     }
                 }
             }
+        }
+        if (picked != null && !more && only?.items.isNullOrEmpty()) item("note", { GridItemSpan(maxLineSpan) }) {
+            NothingHere(null) { viewModel.previewChannel(picked) }
         }
         if (more) item("more", { GridItemSpan(maxLineSpan) }) {
             Box(Modifier.fillMaxWidth().padding(NuvioTheme.spacing.xl), Alignment.Center) { LoadingIndicator() }

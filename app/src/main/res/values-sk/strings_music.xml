@@ -329,8 +329,6 @@
     <string name="music_phone_starting">"Spúšťa sa prepojenie s telefónom…"</string>
     <string name="music_or_type_here">"Alebo to napíšte tu"</string>
     <string name="music_navidrome_playlist">"Navidrome playlist"</string>
-    <string name="music_party_more_waiting">"Čaká ďalších: %1$d"</string>
-    <string name="music_party_approval_on">"Schvaľovanie: zapnuté"</string>
     <string name="music_party_start_title">"Spustiť počúvaciu párty"</string>
     <string name="music_party_queue_starts">"Poradie sa spustí, keď hosť niečo pridá."</string>
     <string name="music_party_open_guests">"Otvorené pre hostí"</string>
@@ -339,14 +337,12 @@
     <string name="music_party_connect_wifi">"Pripojte TV k Wi-Fi alebo káblu."</string>
     <string name="music_party_end">"Ukončiť párty"</string>
     <string name="music_party_added_count">"Pridané: %1$d"</string>
-    <string name="music_party_requests">"Žiadosti"</string>
     <string name="music_party_nothing_queued">"V poradí nič nie je. Hostia môžu pridať ďalšiu."</string>
     <string name="music_party_lock">"Zamknúť"</string>
     <string name="music_party_no_network">"Žiadna sieťová adresa"</string>
     <string name="music_party_step_scan_help">"Namierte fotoaparát telefónu na TV."</string>
     <string name="music_party_locked_status">"Pridávanie zamknuté"</string>
     <string name="music_party_start_help">"Hostia naskenujú jeden QR kód, v telefóne prehľadajú hudobný katalóg a pridajú skladby do poradia na tomto TV. Bez aplikácie a účtu."</string>
-    <string name="music_party_approve_decline">"Schváliť alebo odmietnuť"</string>
     <string name="music_party_scan_join">"Naskenujte a pripojte sa"</string>
     <string name="music_party_qr">"QR kód na pripojenie k párty"</string>
     <string name="music_party_waiting_first">"Čaká sa na prvú skladbu."</string>
@@ -355,7 +351,6 @@
     <string name="music_party_select_trash">"Výberom prehráte · košom odstránite"</string>
     <string name="music_party_step_add_help">"Pridá sa do spoločného poradia."</string>
     <string name="music_party_clear_up_next">"Vymazať nasledujúce"</string>
-    <string name="music_party_approval_off">"Schvaľovanie: vypnuté"</string>
     <string name="music_new_qr">"Nový QR"</string>
     <string name="music_phone_wifi_help">"Dostupné iba v rovnakej Wi-Fi. Platnosť odkazu vyprší po piatich minútach."</string>
     <string name="music_phone_scan_help">"Naskenujte kód a vyplňte formulár v telefóne. Napísané sa uchová aj vo formulári na TV."</string>
@@ -385,8 +380,6 @@
     <string name="music_discover_fans_sub">"Interpreti blízki tým, ktorých počúvate, a ktorých ste ešte nepočuli"</string>
     <string name="music_screen_youtube_account">"Účet YouTube Music"</string>
     <string name="music_navidrome_albums">"Albumy"</string>
-    <string name="music_party_approve">"Schváliť %1$s"</string>
-    <string name="music_party_decline">"Odmietnuť %1$s"</string>
     <plurals name="music_track_count">
         <item quantity="one">"%1$d skladba"</item>
         <item quantity="few">"%1$d skladby"</item>
@@ -446,7 +439,6 @@
     <string name="music_navidrome_saved">"„%1$s“ uložené do knižnice."</string>
     <string name="music_link_expired">"Platnosť odkazu pre telefón vypršala. Zobrazte nový QR kód."</string>
     <string name="music_no_network">"Nenašla sa sieťová adresa. Pripojte TV k Wi-Fi alebo káblu."</string>
-    <string name="music_party_added_by">"Pridal(a) %1$s"</string>
     <string name="music_party_remove_queue">"Odstrániť z poradia"</string>
     <string name="music_player_no_radio">"Nenašli sa žiadne skladby pre rádio."</string>
     <string name="music_player_playback_failed">"Prehrávanie zlyhalo: %1$s"</string>

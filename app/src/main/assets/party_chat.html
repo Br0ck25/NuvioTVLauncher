@@ -30,6 +30,7 @@ button{cursor:pointer;min-height:48px;min-width:48px}
 .line p{grid-column:2;justify-self:start;margin:0;max-width:88%;background:#262626;border-radius:20px;border-end-start-radius:4px;padding:9px 14px;overflow-wrap:anywhere;white-space:pre-wrap}
 .line.mine{display:block;text-align:end}
 .line.mine p{display:inline-block;text-align:start;background:#fff;color:#0d0d0d;border-end-start-radius:20px;border-end-end-radius:4px}
+.line.emoji p,.line.mine.emoji p{background:none;padding:0 4px;font-size:27px;line-height:1.2}
 .failed{display:block;color:#ff9c9c;font-size:13px}
 #react{display:flex;justify-content:space-between;padding:4px 10px}
 #react button{font-size:27px;line-height:1;padding:0;transition:transform .12s}
@@ -98,7 +99,7 @@ function show(page) {
   const chat = $("chat"), atEnd = chat.scrollHeight - chat.scrollTop - chat.clientHeight < 80;
   let before = null;
   chat.replaceChildren(...(page.messages.length ? page.messages.map(m => {
-    const line = el("div", m.mine ? "line mine" : "line");
+    const line = el("div", "line" + (m.mine ? " mine" : "") + (m.reaction ? " emoji" : ""));
     if (!m.mine) {
       if (before !== m.name) line.append(el("span", "name", m.name));
       const f = el("span", "face"); face(f, m.name); line.append(f);

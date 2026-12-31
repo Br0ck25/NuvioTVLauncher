@@ -92,7 +92,9 @@ data class LiveTvRecording(
     val commercialScanFailed: Boolean = false,
     /** The channel's group when last seen, so the parental lock still applies once the channel is gone. */
     val groupId: String? = null,
-    val group: String? = null
+    val group: String? = null,
+    /** The profile it was recorded for (0: not known, made before this was kept). */
+    val profileId: Int = 0
 ) {
     val isRecording: Boolean get() = status == RecordingStatus.RECORDING
 
@@ -116,6 +118,7 @@ data class LiveTvRecording(
         if (commercialScanFailed) put("commercialScanFailed", true)
         groupId?.let { put("groupId", it) }
         group?.let { put("group", it) }
+        if (profileId > 0) put("profile", profileId)
     }
 
     companion object {
@@ -149,7 +152,8 @@ data class LiveTvRecording(
                 commercialBreakCount = o.optInt("commercialBreakCount", -1).coerceAtLeast(-1),
                 commercialScanFailed = o.optBoolean("commercialScanFailed", false),
                 groupId = if (o.has("groupId")) o.optString("groupId") else null,
-                group = if (o.has("group")) o.optString("group") else null
+                group = if (o.has("group")) o.optString("group") else null,
+                profileId = o.optInt("profile")
             )
         }.getOrNull()
     }

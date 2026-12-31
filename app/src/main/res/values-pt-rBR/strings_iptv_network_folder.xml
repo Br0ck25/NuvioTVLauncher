@@ -8,6 +8,7 @@
     <string name="iptv_network_location_home">Tela inicial</string>
     <string name="iptv_network_find_signing_in">"Entrando…"</string>
     <string name="iptv_storage_network_folder">"Pasta de rede (%1$s)"</string>
+    <string name="iptv_storage_network_folder_own">"Pasta de rede deste perfil"</string>
     <string name="iptv_settings_network_folder">"Pasta de rede"</string>
     <string name="iptv_settings_network_space">"Espaço a usar neste aparelho"</string>
     <string name="iptv_settings_network_space_smallest">"%1$s (quase direto para a pasta de rede)"</string>

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_storage_network_folder">"网络文件夹（%1$s）"</string>
+    <string name="iptv_storage_network_folder_own">"此个人资料的网络文件夹"</string>
     <string name="iptv_settings_network_folder">"网络文件夹"</string>
     <string name="iptv_settings_network_folder_row_subtitle">"每段录制先保存在这里；每个完成的部分会复制到网络文件夹、校验，然后从本设备删除。"</string>
     <string name="iptv_settings_network_space">"本设备上使用的空间"</string>

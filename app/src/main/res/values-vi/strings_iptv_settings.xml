@@ -425,6 +425,8 @@
     <string name="iptv_settings_this_device">"Thiết bị này"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"ổ chưa cắm"</string>
     <string name="iptv_settings_save_recordings_to">"Lưu bản ghi vào"</string>
+    <string name="iptv_settings_own_recording_folder">"Thư mục ghi hình riêng cho hồ sơ này"</string>
+    <string name="iptv_settings_own_recording_folder_note">"Bật để chọn thư mục hoặc chia sẻ mạng mà chỉ hồ sơ này ghi vào. Các bản ghi đã có vẫn ở nguyên chỗ cũ."</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"Ổ đã chọn chưa cắm: bản ghi sẽ lưu vào thiết bị này cho đến khi ổ được cắm lại"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"Nơi lưu bản ghi mới. Để chuyển bản đã ghi, giữ OK trên một bản trong Ghi hình và chọn Chuyển tới."</string>
     <string name="iptv_settings_start_recording_early">"Bắt đầu ghi sớm"</string>
@@ -637,7 +639,7 @@
     <string name="iptv_settings_backdrop_graphite">"Than chì"</string>
     <string name="iptv_settings_backdrop_match_theme">"Theo chủ đề"</string>
     <string name="iptv_settings_sync_logins">"Danh sách phát và thông tin đăng nhập"</string>
-    <string name="iptv_settings_sync_logins_description">"Liên kết IPTV, tên người dùng và mật khẩu của bạn. Cả thông tin đăng nhập Spotify của bạn."</string>
+    <string name="iptv_settings_sync_logins_description">"Liên kết IPTV, tên người dùng và mật khẩu của bạn. Cả thông tin đăng nhập Spotify, Jellyfin, Emby, Plex của bạn."</string>
     <string name="iptv_settings_sync_vpn">"Hồ sơ và bảo vệ VPN"</string>
     <string name="iptv_settings_sync_vpn_description">"Cấu hình VPN, hồ sơ đã chọn và phạm vi tự động bảo vệ."</string>
     <string name="iptv_settings_sync_favorites">"Yêu thích và nhóm"</string>
@@ -751,8 +753,11 @@
     <string name="phone_menu_bar">"Thanh menu"</string>
     <string name="phone_sync_menu_bar">"Đồng bộ thanh menu với TV"</string>
     <string name="phone_app_bar">"Thanh menu theo ứng dụng"</string>
-    <string name="phone_app_bar_sub">"Trong nuTube và Nhạc, thanh hiển thị các trang của ứng dụng đó. Mọi trang của Nuvio nằm trong Thêm."</string>
-    <string name="phone_search_nuvio">"Tìm trong Nuvio"</string>
+    <string name="phone_app_bar_sub">"Trong nuTube và Nhạc, thanh có Trang chủ, Tìm kiếm và Thư viện của ứng dụng đó. Mọi trang của Nuvio nằm trong Menu. Giữ Trang chủ hoặc Tìm kiếm để mở trang của Nuvio."</string>
+    <string name="phone_nuvio_search">"Tìm kiếm Nuvio"</string>
+    <string name="phone_nuvio_home">"Trang chủ Nuvio"</string>
+    <string name="phone_nuvio_library">"Thư viện Nuvio"</string>
+    <string name="phone_app_menu">"Menu"</string>
     <string name="phone_same_menu_on">"Thiết bị này và TV dùng chung các trang, thứ tự và trang mở đầu."</string>
     <string name="phone_last_profile_sub">Bỏ qua bước chọn hồ sơ và mở hồ sơ dùng gần nhất trên thiết bị này. TV vẫn giữ lựa chọn riêng.</string>
     <string name="phone_same_menu_off">"Thiết bị này có các trang, thứ tự và trang mở đầu riêng."</string>

@@ -7,7 +7,7 @@ Came with NuvioPlusIPTV; our changes sit on top. Files and declarations: `docs/M
   extension functions in `LiveTvRepository<Topic>.kt`: Sources (adding and editing lists), Refresh, Downloads,
   Providers (Xtream, Stalker, add-ons), Channels, GuideBuild, GuideMatch, GuideRead, GuideRanges; `BackgroundWork` (heavy downloads and saves pause while a player is on screen).
   `LiveTvPreferences.kt` holds the stored settings and the calls tests use; the rest is in `LiveTvPreferences<Topic>.kt`:
-  Profiles, Sources, Calendar, Channels, ChannelState, Extras (Sports, reminders, On Demand), Sync, Json.
+  Profiles, Sources, Calendar, Channels, ChannelState, Extras (Sports, reminders, On Demand), Recording (each profile's own folder), Sync, Json.
 - `ui/`: the guide (`LiveTvGuideScreen`, `LiveTvViewModel`, whose work is in `LiveTvViewModel<Topic>.kt`: Controls,
   Backups, Channels, RecordingPlayback, Catchup, Editing, Guide, Details, Recording, Zap, BuildUi, BackupNames;
   the guide's parts in `LiveTvGuide<Part>.kt`: `Grid` rows and

@@ -15,7 +15,7 @@
     <string name="party_chat_not_sent">Neodoslané</string>
     <string name="party_chat_again">Neodoslané. Klepnutím to skúsite znova.</string>
     <string name="party_chat_brb">Hneď späť</string>
-    <string name="party_chat_brb_message">Hneď som späť, dáme si pauzu?</string>
+    <string name="party_chat_brb_message">Hneď som späť, môžeme to pozastaviť?</string>
     <string name="party_chat_more">Možnosti spoločného sledovania</string>
     <string name="party_chat_invite_help">Kód a odkaz</string>
     <string name="party_chat_on_tv">Správy na tomto televízore</string>
@@ -30,10 +30,7 @@
     <string name="party_chat_bottom_right">Vpravo dole</string>
     <string name="party_chat_bottom_left">Vľavo dole</string>
     <string name="party_chat_text_size">Veľkosť textu</string>
-    <string name="party_chat_background">Pozadie</string>
-    <string name="party_chat_quiet">Tichý režim</string>
-    <string name="party_chat_quiet_help">Nič nevyskakuje; správy čakajú tu</string>
-    <string name="party_chat_quiet_help_tv">Nič nevyskakuje; správy čakajú v telefóne</string>
+    <string name="party_chat_opacity">Krytie četu</string>
     <string name="party_chat_no_spoilers">Bez spoilerov</string>
     <string name="party_chat_no_spoilers_help">Správy počkajú, kým sa dostanete k danému okamihu</string>
     <string name="party_chat_scan">Naskenujte a četujte</string>
@@ -45,4 +42,10 @@
     <string name="party_chat_enter">Začať četovať</string>
     <string name="party_chat_lost">Televízor neodpovedá. Spoločné sledovanie sa možno skončilo.</string>
     <string name="party_chat_slow">Trochu spomaľte a skúste to znova.</string>
+    <string name="party_chat_guests">Hostia</string>
+    <string name="party_share_text">Pridaj sa k môjmu spoločnému sledovaniu:</string>
+    <string name="party_share_listening">Pridaj sa k mojej hudobnej párty:</string>
+    <string name="party_invite_friends_help">Pre priateľov, ktorí majú Nuvio, nech sú kdekoľvek. Každý prehráva z vlastných zdrojov.</string>
+    <string name="party_leave_help">Ostatní sledujú ďalej.</string>
+    <string name="party_left">Opustili ste spoločné sledovanie</string>
 </resources>

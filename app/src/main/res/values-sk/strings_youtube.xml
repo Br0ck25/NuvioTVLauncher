@@ -160,6 +160,7 @@
     <string name="nutube_skip_notice_sub">"Krátka správa, napríklad „Preskočené: Sponzor“"</string>
     <string name="nutube_needs_account">"Vyžaduje prihlásený účet"</string>
     <string name="nutube_tab_subscriptions">"Odbery"</string>
+    <string name="nutube_tab_subs">"Odbery"</string>
     <string name="nutube_tab_music">"Hudba"</string>
     <string name="nutube_tab_shorts">"Shorts"</string>
     <string name="nutube_sign_in">"Prihlásiť sa"</string>
@@ -200,7 +201,6 @@
     <string name="nutube_remove_from_history">Odstrániť z histórie pozerania</string>
     <string name="nutube_history_not_removed">YouTube ho neodstránil. Skúste to o chvíľu znova.</string>
     <string name="nutube_when_it_ends">Keď skončí</string>
-    <string name="nutube_you">Vy</string>
     <string name="nutube_watch_later">Pozrieť neskôr</string>
     <string name="nutube_liked_videos">Videá, ktoré sa vám páčia</string>
     <string name="nutube_new_videos">Nové videá</string>

@@ -47,6 +47,7 @@ class RecordingKeepLastSchedulerTest {
         every { recorder.recordings } returns recordings
         val prefs = mockk<LiveTvPreferences>()
         coEvery { prefs.currentSettings() } returns LiveTvSettings()
+        every { prefs.currentProfile } returns 1
         scheduler = LiveTvRecordingScheduler(context, recorder, repository, prefs)
         val scopeField = LiveTvRecordingScheduler::class.java.getDeclaredField("scope").apply { isAccessible = true }
         schedulerScope = scopeField.get(scheduler) as CoroutineScope

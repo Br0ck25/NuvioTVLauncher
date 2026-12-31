@@ -120,7 +120,7 @@ class MusicRemoteTest {
             NuvioTheme { MusicTextTheme { CompositionLocalProvider(LocalInputModeManager provides remote) {
                 Column(Modifier.fillMaxSize()) {
                     MusicTopNavigation(
-                        on, {}, MusicPlayerStore.State(song = song(7), isPlaying = true), "John", null, false, {}, {}, {}, {}, {}, {}, remember { MusicBarButtons() }, tab,
+                        on, {}, MusicPlayerStore.State(song = song(7), isPlaying = true), null, false, {}, {}, {}, {}, {}, remember { MusicBarButtons() }, tab,
                         search = search, pageTitle = title, downTarget = down
                     )
                     Box(Modifier.weight(1f).fillMaxWidth().musicPageEdges { (on != MusicTab.SEARCH && tab.tryRequestFocus()) || search.iconFocus.tryRequestFocus() }) { page() }
@@ -310,8 +310,8 @@ class MusicRemoteTest {
             NuvioTheme { MusicTextTheme { CompositionLocalProvider(LocalInputModeManager provides remote) {
                 Column(Modifier.fillMaxSize().onPreviewKeyEvent { com.nuvio.tv.launcher.PipWindow.onKey(it.nativeKeyEvent) }) {
                     MusicTopNavigation(
-                        MusicTab.HOME, {}, MusicPlayerStore.State(song = song(7).takeIf { playing }, isPlaying = playing), "John", null, false,
-                        { pressed += "player" }, { playing = false }, { pressed += "account" }, { pressed += "settings" }, { pressed += "party" }, {},
+                        MusicTab.HOME, {}, MusicPlayerStore.State(song = song(7).takeIf { playing }, isPlaying = playing), null, false,
+                        { pressed += "player" }, { playing = false }, { pressed += "settings" }, { pressed += "party" }, {},
                         remember { MusicBarButtons() }, tab, search = NuTubeSearchState()
                     )
                 }
@@ -322,7 +322,7 @@ class MusicRemoteTest {
         compose.onNode(isFocused()).performKeyInput { keyDown(Key.DirectionCenter); advanceEventTime(1_200) }
         settle()
         assertTrue(!playing)
-        light("Party")
+        light("Listening Party")
         compose.onNode(isFocused()).performKeyInput { keyUp(Key.DirectionCenter) }
         settle()
         assertTrue("$pressed", pressed.isEmpty())

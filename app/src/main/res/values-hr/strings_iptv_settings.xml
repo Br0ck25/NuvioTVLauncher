@@ -450,6 +450,8 @@
     <string name="iptv_settings_this_device">"Ovaj uređaj"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"pogon koji nije uključen"</string>
     <string name="iptv_settings_save_recordings_to">"Spremi snimke u"</string>
+    <string name="iptv_settings_own_recording_folder">"Vlastita mapa za snimke ovog profila"</string>
+    <string name="iptv_settings_own_recording_folder_note">"Uključi za odabir mape ili mrežnog mjesta na koje snima samo ovaj profil. Postojeće snimke ostaju gdje jesu."</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"Odabrani pogon nije uključen: snimke idu na ovaj uređaj dok se ne vrati"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"Gdje idu nove snimke. Da premjestiš već snimljene, drži OK na jednoj u Snimkama i odaberi Premjesti u."</string>
     <string name="iptv_settings_start_recording_early">"Počni snimati ranije"</string>
@@ -662,7 +664,7 @@
     <string name="iptv_settings_backdrop_graphite">"Grafit"</string>
     <string name="iptv_settings_backdrop_match_theme">"Uskladi s temom"</string>
     <string name="iptv_settings_sync_logins">"Popisi i prijave"</string>
-    <string name="iptv_settings_sync_logins_description">"Tvoje IPTV poveznice, korisnička imena i lozinke. I tvoja prijava na Spotify."</string>
+    <string name="iptv_settings_sync_logins_description">"Tvoje IPTV poveznice, korisnička imena i lozinke. I tvoja prijava na Spotify, Jellyfin, Emby, Plex."</string>
     <string name="iptv_settings_sync_vpn">"VPN profili i zaštita"</string>
     <string name="iptv_settings_sync_vpn_description">"VPN konfiguracije, odabrani profil i opseg automatske zaštite."</string>
     <string name="iptv_settings_sync_favorites">"Omiljeno i grupe"</string>
@@ -750,8 +752,11 @@
     <string name="phone_menu_bar">"Traka izbornika"</string>
     <string name="phone_sync_menu_bar">"Sinkroniziraj traku izbornika s TV-om"</string>
     <string name="phone_app_bar">"Kontekstualna traka izbornika"</string>
-    <string name="phone_app_bar_sub">"U nuTubeu i Glazbi traka prikazuje stranice te aplikacije. Sve Nuvio stranice su pod Više."</string>
-    <string name="phone_search_nuvio">"Pretraži Nuvio"</string>
+    <string name="phone_app_bar_sub">"U nuTubeu i Glazbi traka ima Početnu, Pretraživanje i Biblioteku te aplikacije. Sve Nuvio stranice su pod Izbornik. Zadržite Početnu ili Pretraživanje da otvorite Nuviove."</string>
+    <string name="phone_nuvio_search">"Nuvio pretraga"</string>
+    <string name="phone_nuvio_home">"Početna Nuvija"</string>
+    <string name="phone_nuvio_library">"Nuvio biblioteka"</string>
+    <string name="phone_app_menu">"Izbornik"</string>
     <string name="phone_same_menu_on">"Ovaj uređaj i TV dijele iste stranice, redoslijed i početnu stranicu."</string>
     <string name="phone_last_profile_sub">Preskoči odabir profila i otvori posljednji profil korišten na ovom uređaju. Vaš TV zadržava svoj odabir.</string>
     <string name="phone_same_menu_off">"Ovaj uređaj ima svoje stranice, redoslijed i početnu stranicu."</string>

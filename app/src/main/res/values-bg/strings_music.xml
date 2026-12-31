@@ -325,9 +325,7 @@
     <string name="music_or_type_here">"Или въведете тук"</string>
     <string name="music_navidrome_playlist">"Плейлист от Navidrome"</string>
     <string name="music_webdav_connect_button">"Свързване"</string>
-    <string name="music_party_more_waiting">"Още +%1$d чакат"</string>
     <string name="music_party_unlock">"Отключване"</string>
-    <string name="music_party_approval_on">"Одобрение: Вкл."</string>
     <string name="music_party_start_title">"Начало на музикално парти"</string>
     <string name="music_party_queue_starts">"Опашката започва, когато гост добави нещо."</string>
     <string name="music_party_open_guests">"Отворено за гости"</string>
@@ -336,14 +334,12 @@
     <string name="music_party_connect_wifi">"Свържете телевизора към Wi-Fi или Ethernet."</string>
     <string name="music_party_end">"Край на партито"</string>
     <string name="music_party_added_count">"%1$d добавени"</string>
-    <string name="music_party_requests">"Заявки"</string>
     <string name="music_party_nothing_queued">"Няма нищо в опашката. Гостите могат да добавят следващата."</string>
     <string name="music_party_lock">"Заключване"</string>
     <string name="music_party_no_network">"Няма мрежов адрес"</string>
     <string name="music_party_step_scan_help">"Насочете камерата на телефона към телевизора."</string>
     <string name="music_party_locked_status">"Добавянето е заключено"</string>
     <string name="music_party_start_help">"Гостите сканират един QR код, търсят в музикалния каталог на телефона си и добавят песни в опашката на този телевизор. Не е нужно приложение или профил."</string>
-    <string name="music_party_approve_decline">"Одобряване или отказ"</string>
     <string name="music_party_scan_join">"Сканирай и влез"</string>
     <string name="music_party_qr">"QR код за включване в партито"</string>
     <string name="music_party_waiting_first">"Чака се първата песен."</string>
@@ -352,7 +348,6 @@
     <string name="music_party_select_trash">"Изберете за пускане · кошчето премахва"</string>
     <string name="music_party_step_add_help">"Песента влиза в общата опашка."</string>
     <string name="music_party_clear_up_next">"Изчистване на следващите"</string>
-    <string name="music_party_approval_off">"Одобрение: Изкл."</string>
     <string name="music_new_qr">"Нов QR"</string>
     <string name="music_phone_wifi_help">"Достъпно само в същата Wi-Fi мрежа. Връзката изтича след пет минути."</string>
     <string name="music_phone_scan_help">"Сканирайте кода и попълнете формуляра на телефона. Телевизорът пази и въведеното в своя формуляр."</string>
@@ -383,8 +378,6 @@
     <string name="music_screen_youtube_account">"Профил в YouTube Music"</string>
     <string name="music_navidrome_albums">"Албуми"</string>
     <string name="music_play">"Пускане"</string>
-    <string name="music_party_approve">"Одобряване на %1$s"</string>
-    <string name="music_party_decline">"Отказване на %1$s"</string>
     <plurals name="music_track_count">
         <item quantity="one">"%1$d песен"</item>
         <item quantity="other">"%1$d песни"</item>
@@ -442,7 +435,6 @@
     <string name="music_navidrome_saved">"„%1$s“ е запазен в библиотеката."</string>
     <string name="music_link_expired">"Връзката с телефона изтече. Покажете нов QR код."</string>
     <string name="music_no_network">"Не е намерен мрежов адрес. Свържете телевизора към Wi-Fi или Ethernet."</string>
-    <string name="music_party_added_by">"Добавена от %1$s"</string>
     <string name="music_party_remove_queue">"Премахване от опашката"</string>
     <string name="music_player_no_radio">"Няма намерени песни за радио."</string>
     <string name="music_player_playback_failed">"Възпроизвеждането е неуспешно: %1$s"</string>

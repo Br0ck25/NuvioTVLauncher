@@ -210,8 +210,8 @@ internal fun ModernSidebarBlurPanel(
                         iconRes = item.iconRes,
                         icon = item.icon,
                         appIcon = item.appIcon,
-                        appIconGlyph = item.appIconGlyph,
                         isApp = item.appPackage != null,
+                        settings = item.route == com.nuvio.tv.ui.navigation.Screen.Settings.route,
                         nowPlaying = item.nowPlaying,
                         selected = selectedDrawerRoute == item.route,
                         accentWhenSelected = !lightGlass,
@@ -290,8 +290,9 @@ private fun SidebarNavigationItem(
     iconRes: Int?,
     icon: ImageVector?,
     appIcon: androidx.compose.ui.graphics.ImageBitmap? = null,
-    appIconGlyph: Boolean = false,
     isApp: Boolean = false,
+    /** Settings has an icon colour of its own in some themes. */
+    settings: Boolean = false,
     nowPlaying: Boolean = false,
     selected: Boolean,
     accentWhenSelected: Boolean,
@@ -308,7 +309,7 @@ private fun SidebarNavigationItem(
     var isFocused by remember { mutableStateOf(false) }
     val colors = NuvioTheme.colors
     val shape = RoundedCornerShape(NuvioRadii.tokens.full)
-    val palette = NuvioTheme.palette
+    val palette = NuvioTheme.partSkin.palette
     val accentColor = palette.secondary
     val backgroundColorTarget = skinNavFill(isFocused, when {
         isFocused && selected -> accentColor.copy(alpha = 0.28f)
@@ -339,7 +340,7 @@ private fun SidebarNavigationItem(
     val iconTintTarget = skinNavContent(isFocused, when {
         selected && accentWhenSelected -> Color.White
         selected || isFocused -> colors.TextPrimary
-        else -> colors.text.onOverlay
+        else -> (if (settings) NuvioTheme.partSkin.menuIcon else NuvioTheme.partSkin.navIcon.takeIf { NuvioTheme.partSkin.menuIcon != null }) ?: colors.text.onOverlay
     })
     val animatedIconTint by animateColorAsState(
         targetValue = iconTintTarget,
@@ -418,7 +419,6 @@ private fun SidebarNavigationItem(
                 // An app shortcut (pinned, or playing music).
                 isApp -> com.nuvio.tv.ui.components.SidebarAppIcon(
                     bitmap = appIcon,
-                    glyph = appIconGlyph,
                     tint = iconTint,
                     modifier = Modifier.size(NuvioComponents.tokens.sidebar.iconSize)
                 )

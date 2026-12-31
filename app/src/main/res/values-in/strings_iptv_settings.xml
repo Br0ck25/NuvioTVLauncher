@@ -425,6 +425,8 @@
     <string name="iptv_settings_this_device">"Perangkat Ini"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"penyimpanan yang tidak tercolok"</string>
     <string name="iptv_settings_save_recordings_to">"Simpan Rekaman Ke"</string>
+    <string name="iptv_settings_own_recording_folder">"Folder Rekaman Sendiri untuk Profil Ini"</string>
+    <string name="iptv_settings_own_recording_folder_note">"Aktifkan untuk memilih folder atau berbagi jaringan yang hanya dipakai profil ini untuk merekam. Rekaman yang sudah ada tetap di tempatnya."</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"Penyimpanan yang dipilih tidak tercolok: rekaman disimpan ke perangkat ini sampai tersambung lagi"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"Tempat rekaman baru disimpan. Untuk memindahkan yang sudah direkam, tahan OK pada salah satunya di Rekaman dan pilih Pindahkan Ke."</string>
     <string name="iptv_settings_start_recording_early">"Mulai Merekam Lebih Awal"</string>
@@ -637,7 +639,7 @@
     <string name="iptv_settings_backdrop_graphite">"Grafit"</string>
     <string name="iptv_settings_backdrop_match_theme">"Ikuti Tema"</string>
     <string name="iptv_settings_sync_logins">"Playlist dan login"</string>
-    <string name="iptv_settings_sync_logins_description">"Tautan IPTV, nama pengguna, dan kata sandi Anda. Juga status masuk Spotify Anda."</string>
+    <string name="iptv_settings_sync_logins_description">"Tautan IPTV, nama pengguna, dan kata sandi Anda. Juga status masuk Spotify, Jellyfin, Emby, Plex Anda."</string>
     <string name="iptv_settings_sync_vpn">"Profil dan perlindungan VPN"</string>
     <string name="iptv_settings_sync_vpn_description">"Konfigurasi VPN, profil terpilih, dan cakupan perlindungan otomatis."</string>
     <string name="iptv_settings_sync_favorites">"Favorit dan grup"</string>
@@ -751,8 +753,11 @@
     <string name="phone_menu_bar">"Bilah Menu"</string>
     <string name="phone_sync_menu_bar">"Sinkronkan Bilah Menu dengan TV"</string>
     <string name="phone_app_bar">"Bilah Menu Kontekstual"</string>
-    <string name="phone_app_bar_sub">"Di nuTube dan Musik, bilah menampilkan halaman aplikasi itu. Semua halaman Nuvio ada di Lainnya."</string>
-    <string name="phone_search_nuvio">"Cari di Nuvio"</string>
+    <string name="phone_app_bar_sub">"Di nuTube dan Musik, bilah berisi Beranda, Cari, dan Pustaka aplikasi itu. Semua halaman Nuvio ada di Menu. Tahan Beranda atau Cari untuk membuka milik Nuvio."</string>
+    <string name="phone_nuvio_search">"Pencarian Nuvio"</string>
+    <string name="phone_nuvio_home">"Beranda Nuvio"</string>
+    <string name="phone_nuvio_library">"Pustaka Nuvio"</string>
+    <string name="phone_app_menu">"Menu"</string>
     <string name="phone_same_menu_on">"Perangkat ini dan TV Anda memakai halaman, urutan, dan halaman pembuka yang sama."</string>
     <string name="phone_last_profile_sub">Lewati pemilihan profil dan buka profil yang terakhir digunakan di perangkat ini. TV Anda tetap memakai pilihannya sendiri.</string>
     <string name="phone_same_menu_off">"Perangkat ini punya halaman, urutan, dan halaman pembuka sendiri."</string>

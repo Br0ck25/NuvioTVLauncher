@@ -108,6 +108,8 @@ data class DiscoverTasteSummary(
     val actors: List<DiscoverTastePerson> = emptyList(),
     val backdrops: List<String> = emptyList()
 ) {
+    /** The picture behind Your Taste, big enough for a whole page: titles are kept with the small one. */
+    val picture: String? get() = backdrops.firstOrNull()?.replace("/t/p/w780/", "/t/p/w1280/")
     val isEmpty: Boolean get() = genres.isEmpty() && decades.isEmpty() && countries.isEmpty()
 
     /** The two decades with the most behind them, oldest first. */

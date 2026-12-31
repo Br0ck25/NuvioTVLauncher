@@ -10,7 +10,7 @@
     <string name="music_tab_library">Library</string>
     <string name="music_tab_local">Local</string>
     <string name="music_tab_search">Search</string>
-    <string name="music_sidebar_party">Party</string>
+    <string name="music_sidebar_party">Listening Party</string>
     <string name="music_sidebar_integrations">Integrations</string>
     <string name="music_section_jump_back_in">Jump Back In</string>
     <string name="music_section_songs_you_love">Songs You Love</string>
@@ -296,9 +296,7 @@
     <string name="music_navidrome_playlist">"Navidrome playlist"</string>
     <string name="music_webdav_connect_button">"Connect"</string>
     <string name="music_refresh">"Refresh"</string>
-    <string name="music_party_more_waiting">"+%1$d more waiting"</string>
     <string name="music_party_unlock">"Unlock"</string>
-    <string name="music_party_approval_on">"Approval: On"</string>
     <string name="music_party_start_title">"Start a Listening Party"</string>
     <string name="music_party_queue_starts">"The queue starts when a guest adds something."</string>
     <string name="music_party_open_guests">"Open to Guests"</string>
@@ -308,7 +306,6 @@
     <string name="music_party_connect_wifi">"Connect the TV to Wi-Fi or Ethernet."</string>
     <string name="music_party_end">"End Party"</string>
     <string name="music_party_added_count">"%1$d added"</string>
-    <string name="music_party_requests">"Requests"</string>
     <string name="music_party_nothing_queued">"Nothing queued. Guests can add the next one."</string>
     <string name="music_party_lock">"Lock"</string>
     <string name="music_party_no_network">"No network address"</string>
@@ -317,7 +314,6 @@
     <string name="music_party_locked_status">"Additions locked"</string>
     <string name="music_party_start_help">"Guests scan one QR code, search the music catalog on their phone, and add songs to this TV's queue. No app or account needed."</string>
     <string name="music_party_start_help_touch">"Guests scan the code on this phone, search the music catalog on theirs, and add songs to the queue. No app or account needed."</string>
-    <string name="music_party_approve_decline">"Approve or decline"</string>
     <string name="music_party_scan_join">"Scan to Join"</string>
     <string name="music_party_skip">"Skip"</string>
     <string name="music_party_qr">"Party join QR code"</string>
@@ -327,7 +323,6 @@
     <string name="music_party_select_trash">"Select to play · trash to remove"</string>
     <string name="music_party_step_add_help">"It lands in the shared queue."</string>
     <string name="music_party_clear_up_next">"Clear Queue"</string>
-    <string name="music_party_approval_off">"Approval: Off"</string>
     <string name="music_new_qr">"New QR"</string>
     <string name="music_phone_wifi_help">"Only reachable on the same Wi-Fi. This link expires after five minutes."</string>
     <string name="music_done">"Done"</string>
@@ -362,8 +357,6 @@
     <string name="music_navidrome_albums">"Albums"</string>
     <string name="music_navidrome_playlists">"Playlists"</string>
     <string name="music_play">"Play"</string>
-    <string name="music_party_approve">"Approve %1$s"</string>
-    <string name="music_party_decline">"Decline %1$s"</string>
     <string name="music_back">"Back"</string>
     <plurals name="music_track_count">
         <item quantity="one">"%1$d track"</item>
@@ -418,7 +411,9 @@
     <string name="music_navidrome_connected_as">"Connected as %1$s"</string>
     <string name="music_link_expired">"The phone link expired. Show a new QR code."</string>
     <string name="music_no_network">"No network address found. Connect the TV to Wi-Fi or Ethernet."</string>
-    <string name="music_party_added_by">"Added by %1$s"</string>
+    <string name="music_party_join_host">"Join %1$s's Listening Party"</string>
+    <string name="music_party_join_host_help">"Add songs in your own Spotify"</string>
+    <string name="music_party_playlist_name">"%1$s's Listening Party, %2$s"</string>
     <string name="music_party_remove_queue">"Remove from Queue"</string>
     <string name="music_player_no_radio">"No radio tracks were found."</string>
     <string name="music_player_playback_failed">"Playback failed: %1$s"</string>
@@ -536,4 +531,19 @@
     <string name="music_latest_release">Latest Release</string>
     <string name="music_about_artist">About the Artist</string>
     <string name="music_more_from">More From %1$s</string>
+    <string name="music_more_info">More Info</string>
+    <string name="music_party_starts_with">Starts with %1$s and your queue.</string>
+    <string name="music_party_options">Listening Party Options</string>
+    <string name="music_party_join">Join the Party</string>
+    <string name="music_party_my_playlist">My Playlist</string>
+    <string name="music_party_bring_playlist">Bring Your Playlist</string>
+    <string name="music_party_bring_playlist_help">Paste a link to one of your Spotify playlists. Its songs show up here, and you add them with one tap.</string>
+    <string name="music_party_playlist_link">Playlist Link</string>
+    <string name="music_party_show_songs">Show My Songs</string>
+    <string name="music_party_playlist_failed">That playlist couldn\'t be opened. Make sure it\'s public, then copy its link again.</string>
+    <string name="music_party_other_playlist">Use Another Playlist</string>
+    <string name="music_party_in_queue">%1$s is in the queue</string>
+    <string name="music_party_add_failed">%1$s couldn\'t be added. Try another song.</string>
+    <string name="music_party_vote_skip">Vote to Skip</string>
+    <string name="music_party_voted">You voted to skip</string>
 </resources>

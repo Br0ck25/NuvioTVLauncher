@@ -161,6 +161,7 @@
     <string name="nutube_skip_notice_sub">"Trumpas pranešimas, pvz., „Praleista: Rėmėjas“"</string>
     <string name="nutube_needs_account">"Reikia prisijungusios paskyros"</string>
     <string name="nutube_tab_subscriptions">"Prenumeratos"</string>
+    <string name="nutube_tab_subs">"Prenum."</string>
     <string name="nutube_tab_shorts">"Shorts"</string>
     <string name="nutube_sign_in">"Prisijungti"</string>
     <string name="nutube_sign_in_title">"Susiekite „YouTube“ paskyrą"</string>
@@ -200,7 +201,6 @@
     <string name="nutube_remove_from_history">Pašalinti iš žiūrėjimo istorijos</string>
     <string name="nutube_history_not_removed">„YouTube“ jo nepašalino. Po akimirkos bandykite dar kartą.</string>
     <string name="nutube_when_it_ends">Kai baigsis</string>
-    <string name="nutube_you">Jūs</string>
     <string name="nutube_watch_later">Žiūrėti vėliau</string>
     <string name="nutube_liked_videos">Patikę vaizdo įrašai</string>
     <string name="nutube_new_videos">Nauji vaizdo įrašai</string>

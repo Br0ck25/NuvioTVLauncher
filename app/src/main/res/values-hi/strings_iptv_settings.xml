@@ -450,6 +450,8 @@
     <string name="iptv_settings_this_device">"यह डिवाइस"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"एक ड्राइव जो प्लग इन नहीं है"</string>
     <string name="iptv_settings_save_recordings_to">"रिकॉर्डिंग यहाँ सहेजें"</string>
+    <string name="iptv_settings_own_recording_folder">"इस प्रोफ़ाइल का अपना रिकॉर्डिंग फ़ोल्डर"</string>
+    <string name="iptv_settings_own_recording_folder_note">"ऐसा फ़ोल्डर या नेटवर्क शेयर चुनने के लिए चालू करें जिसमें सिर्फ़ यही प्रोफ़ाइल रिकॉर्ड करे। पहले की रिकॉर्डिंग जहाँ हैं वहीं रहेंगी।"</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"चुनी गई ड्राइव जुड़ी नहीं है: जब तक वह वापस नहीं आती, रिकॉर्डिंग इस डिवाइस पर जाती हैं"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"नई रिकॉर्डिंग कहाँ जाती हैं। पहले से रिकॉर्ड की गई को ले जाने के लिए, रिकॉर्डिंग में किसी एक पर OK दबाए रखें और Move To चुनें।"</string>
     <string name="iptv_settings_start_recording_early">"रिकॉर्डिंग जल्दी शुरू करें"</string>
@@ -662,7 +664,7 @@
     <string name="iptv_settings_backdrop_graphite">"ग्रेफ़ाइट"</string>
     <string name="iptv_settings_backdrop_match_theme">"थीम से मिलाएँ"</string>
     <string name="iptv_settings_sync_logins">"प्लेलिस्ट और लॉगिन"</string>
-    <string name="iptv_settings_sync_logins_description">"आपके IPTV लिंक, यूज़रनेम और पासवर्ड। आपका Spotify साइन-इन भी।"</string>
+    <string name="iptv_settings_sync_logins_description">"आपके IPTV लिंक, यूज़रनेम और पासवर्ड। आपका Spotify, Jellyfin, Emby, Plex साइन-इन भी।"</string>
     <string name="iptv_settings_sync_vpn">"VPN प्रोफ़ाइल और सुरक्षा"</string>
     <string name="iptv_settings_sync_vpn_description">"VPN कॉन्फ़िगरेशन, चुनी गई प्रोफ़ाइल और स्वचालित सुरक्षा दायरा।"</string>
     <string name="iptv_settings_sync_favorites">"पसंदीदा और ग्रुप"</string>
@@ -749,8 +751,11 @@
     <string name="phone_menu_bar">"मेनू बार"</string>
     <string name="phone_sync_menu_bar">"मेनू बार को टीवी से सिंक करें"</string>
     <string name="phone_app_bar">"संदर्भ मेनू बार"</string>
-    <string name="phone_app_bar_sub">"nuTube और संगीत में बार उसी ऐप के पेज दिखाता है। Nuvio के सभी पेज और में मिलते हैं।"</string>
-    <string name="phone_search_nuvio">"Nuvio में खोजें"</string>
+    <string name="phone_app_bar_sub">"nuTube और संगीत में बार में उसी ऐप के होम, खोज और लाइब्रेरी होते हैं। Nuvio के सभी पेज मेन्यू में मिलते हैं। Nuvio का अपना पेज खोलने के लिए होम या खोज को दबाकर रखें।"</string>
+    <string name="phone_nuvio_search">"Nuvio खोज"</string>
+    <string name="phone_nuvio_home">"Nuvio होम"</string>
+    <string name="phone_nuvio_library">"Nuvio लाइब्रेरी"</string>
+    <string name="phone_app_menu">"मेन्यू"</string>
     <string name="phone_same_menu_on">"इस डिवाइस और आपके टीवी पर एक जैसे पेज, क्रम और शुरुआती पेज रहते हैं।"</string>
     <string name="phone_last_profile_sub">प्रोफ़ाइल चुनने का पेज छोड़कर इस डिवाइस पर पिछली बार इस्तेमाल की गई प्रोफ़ाइल खोलें। आपके टीवी की अपनी पसंद बनी रहती है।</string>
     <string name="phone_same_menu_off">"इस डिवाइस के अपने पेज, क्रम और शुरुआती पेज हैं।"</string>

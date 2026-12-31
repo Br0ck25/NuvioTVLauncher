@@ -25,6 +25,7 @@ import com.nuvio.tv.livetv.player.LiveTvPlaybackController
 import com.nuvio.tv.core.launcher.LauncherHostEntryPoint
 import com.nuvio.tv.core.party.PartyLookStore
 import com.nuvio.tv.core.party.PartyMedia
+import com.nuvio.tv.core.party.PartyScanToChat
 import com.nuvio.tv.livetv.sports.SportsEntryPoint
 import com.nuvio.tv.livetv.sports.SportsEventCodec
 import com.nuvio.tv.livetv.sports.SportsLive
@@ -119,7 +120,8 @@ internal object TvLinkHost : TvLinkOwner {
         if (::context.isInitialized) return
         context = appContext.applicationContext
         name = deviceName(context)
-        watchParty = PartyLookStore.of(context).let { TvWatchParty(EntryPointAccessors.fromApplication(context, LauncherHostEntryPoint::class.java).partyRepository(), it.look, it::save) }
+        val party = EntryPointAccessors.fromApplication(context, LauncherHostEntryPoint::class.java).partyRepository()
+        watchParty = PartyLookStore.of(context).let { TvWatchParty(party, it.look, it::save) { PartyScanToChat.address(context, party) } }
         scope.launch {
             val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             server = withContext(Dispatchers.IO) {
@@ -298,7 +300,7 @@ internal object TvLinkHost : TvLinkOwner {
     }
 
     private suspend fun party(message: PhoneSays.Party) {
-        if (message.change != PartyChange.START) return InAppMusic.changeParty(message.change, message.id)
+        if (message.change != PartyChange.START) return InAppMusic.changeParty(message.change)
         InAppMusic.startParty(context)
         // Its page shows the code to scan on the big screen too.
         if (inFront()) open(PlayOnTvRequest(PlayOnTvRequest.Kind.PAGE, id = Screen.Music.route, type = PARTY))

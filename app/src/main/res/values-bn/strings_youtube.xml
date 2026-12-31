@@ -160,6 +160,7 @@
     <string name="nutube_skip_notice_sub">"\"স্কিপ হয়েছে: স্পনসর\"-এর মতো ছোট বার্তা"</string>
     <string name="nutube_needs_account">"সাইন ইন করা অ্যাকাউন্ট লাগবে"</string>
     <string name="nutube_tab_subscriptions">"সাবস্ক্রিপশন"</string>
+    <string name="nutube_tab_subs">"সাবস"</string>
     <string name="nutube_tab_shorts">"Shorts"</string>
     <string name="nutube_sign_in">"সাইন ইন"</string>
     <string name="nutube_sign_in_title">"আপনার YouTube অ্যাকাউন্ট লিংক করুন"</string>
@@ -199,7 +200,6 @@
     <string name="nutube_remove_from_history">দেখার ইতিহাস থেকে সরান</string>
     <string name="nutube_history_not_removed">YouTube এটি সরায়নি। একটু পরে আবার চেষ্টা করুন।</string>
     <string name="nutube_when_it_ends">শেষ হলে</string>
-    <string name="nutube_you">আপনি</string>
     <string name="nutube_watch_later">পরে দেখুন</string>
     <string name="nutube_liked_videos">পছন্দ করা ভিডিও</string>
     <string name="nutube_new_videos">নতুন ভিডিও</string>

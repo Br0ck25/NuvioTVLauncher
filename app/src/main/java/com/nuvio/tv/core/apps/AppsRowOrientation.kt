@@ -45,10 +45,11 @@ enum class AppsRowOrientation(val key: String) {
     }
 }
 
-/** True when the Home Apps row's tiles are landscape. */
+/** True when app tiles are landscape. Those of the Home row ([home]) are too when they are pills: a portrait one had room for a few letters. */
 @Composable
-fun rememberAppsRowLandscape(): Boolean {
+fun rememberAppsRowLandscape(home: Boolean = false): Boolean {
     val context = LocalContext.current
     remember(context) { AppsRowOrientation.ensureLoaded(context) }
-    return AppsRowOrientation.value.collectAsState().value.landscape
+    val pills = home && rememberAppTileShape() == AppTileShape.PILL
+    return AppsRowOrientation.value.collectAsState().value.landscape || pills
 }

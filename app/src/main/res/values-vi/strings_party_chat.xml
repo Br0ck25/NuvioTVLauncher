@@ -15,7 +15,7 @@
     <string name="party_chat_not_sent">Chưa gửi được</string>
     <string name="party_chat_again">Chưa gửi được. Chạm để thử lại.</string>
     <string name="party_chat_brb">Quay lại ngay</string>
-    <string name="party_chat_brb_message">Mình quay lại ngay, nghỉ một chút nhé?</string>
+    <string name="party_chat_brb_message">Mình quay lại ngay, tạm dừng được không?</string>
     <string name="party_chat_more">Tùy chọn Xem chung</string>
     <string name="party_chat_invite_help">Mã và liên kết</string>
     <string name="party_chat_on_tv">Tin nhắn trên TV này</string>
@@ -30,10 +30,7 @@
     <string name="party_chat_bottom_right">Dưới bên phải</string>
     <string name="party_chat_bottom_left">Dưới bên trái</string>
     <string name="party_chat_text_size">Cỡ chữ</string>
-    <string name="party_chat_background">Nền</string>
-    <string name="party_chat_quiet">Chế độ yên lặng</string>
-    <string name="party_chat_quiet_help">Không có thông báo nổi; tin nhắn chờ ở đây</string>
-    <string name="party_chat_quiet_help_tv">Không có thông báo nổi; tin nhắn chờ trên điện thoại</string>
+    <string name="party_chat_opacity">Độ đậm khung chat</string>
     <string name="party_chat_no_spoilers">Không tiết lộ nội dung</string>
     <string name="party_chat_no_spoilers_help">Tin nhắn chờ đến khi bạn xem đến đoạn đó</string>
     <string name="party_chat_scan">Quét để chat</string>
@@ -45,4 +42,10 @@
     <string name="party_chat_enter">Bắt đầu chat</string>
     <string name="party_chat_lost">TV không phản hồi. Buổi xem chung có thể đã kết thúc.</string>
     <string name="party_chat_slow">Chậm lại một chút rồi thử lại.</string>
+    <string name="party_chat_guests">Khách</string>
+    <string name="party_share_text">Tham gia phòng xem chung của tôi:</string>
+    <string name="party_share_listening">Tham gia tiệc nghe nhạc của tôi:</string>
+    <string name="party_invite_friends_help">Dành cho bạn bè có Nuvio, dù họ ở đâu. Mỗi người phát từ nguồn của riêng mình.</string>
+    <string name="party_leave_help">Những người khác vẫn xem tiếp.</string>
+    <string name="party_left">Bạn đã rời phòng xem chung</string>
 </resources>

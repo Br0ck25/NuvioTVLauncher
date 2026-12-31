@@ -2,6 +2,7 @@
 <resources>
     <string name="nutube_tab_home">Home</string>
     <string name="nutube_tab_subscriptions">Iscrizioni</string>
+    <string name="nutube_tab_subs">"Iscrizioni"</string>
     <string name="nutube_tab_history">Cronologia</string>
     <string name="nutube_tab_playlists">Playlist</string>
     <string name="nutube_tab_live">In diretta</string>
@@ -61,7 +62,6 @@
     <string name="nutube_remove_from_history">Rimuovi dalla cronologia visualizzazioni</string>
     <string name="nutube_history_not_removed">YouTube non lo ha rimosso. Riprova tra un momento.</string>
     <string name="nutube_when_it_ends">Quando finisce</string>
-    <string name="nutube_you">Tu</string>
     <string name="nutube_watch_later">Guarda più tardi</string>
     <string name="nutube_liked_videos">Video piaciuti</string>
     <string name="nutube_new_videos">Nuovi video</string>

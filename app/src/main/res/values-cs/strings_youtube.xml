@@ -157,6 +157,7 @@
     <string name="nutube_skip_notice_sub">"Krátká zpráva jako „Přeskočeno: Sponzor“"</string>
     <string name="nutube_needs_account">"Vyžaduje přihlášený účet"</string>
     <string name="nutube_tab_subscriptions">"Odběry"</string>
+    <string name="nutube_tab_subs">"Odběry"</string>
     <string name="nutube_tab_music">"Hudba"</string>
     <string name="nutube_tab_shorts">"Shorts"</string>
     <string name="nutube_clear_search">"Vymazat hledání"</string>
@@ -198,7 +199,6 @@
     <string name="nutube_remove_from_history">Odebrat z historie sledování</string>
     <string name="nutube_history_not_removed">YouTube ho neodebral. Zkuste to za chvíli znovu.</string>
     <string name="nutube_when_it_ends">Až skončí</string>
-    <string name="nutube_you">Vy</string>
     <string name="nutube_watch_later">Přehrát později</string>
     <string name="nutube_liked_videos">Videa, která se vám líbí</string>
     <string name="nutube_new_videos">Nová videa</string>

@@ -7,6 +7,8 @@
  */
 package com.nuvio.tv.music
 
+import androidx.compose.runtime.MutableState
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.material.icons.filled.MoreVert
 import com.nuvio.tv.mobile.MobileTopLine
 import androidx.compose.foundation.focusGroup
@@ -100,7 +102,8 @@ import kotlinx.coroutines.withContext
  * and Sort.
  */
 
-private enum class LibChip(val label: Int) {
+/** What the Library shows only of. */
+internal enum class LibChip(val label: Int) {
     PLAYLISTS(R.string.music_section_playlists), SONGS(R.string.music_lib_songs),
     ALBUMS(R.string.music_lib_albums), ARTISTS(R.string.music_lib_artists),
 }
@@ -155,9 +158,12 @@ internal fun MusicLibraryScreen(
     onOpenLiked: () -> Unit,
     onOpenHistory: () -> Unit,
     modifier: Modifier = Modifier,
+    /** The chip picked in the page's top line, where a phone has them while the bar has Music's pages; null: they are here. */
+    topChip: MutableState<LibChip?>? = null,
 ) {
     val downloads by MusicDownloads.state.collectAsState()
-    var chip by rememberSaveable { mutableStateOf<LibChip?>(null) }
+    val ownChip = rememberSaveable { mutableStateOf<LibChip?>(null) }
+    var chip by topChip ?: ownChip
     var sort by rememberSaveable { mutableStateOf(LibSort.RECENT) }
     var grid by rememberSaveable { mutableStateOf(true) }
     var menuFor by remember { mutableStateOf<LibItem?>(null) }
@@ -244,16 +250,26 @@ internal fun MusicLibraryScreen(
             }
         }
         val viewLabel = stringResource(if (grid) R.string.music_lib_show_list else R.string.music_lib_show_grid)
-        // An upright phone has one line: the rest is in More.
-        if (upright) MobileTopLine(
+        val sortButton: @Composable () -> Unit = {
+            MenuButton({ sorting = true }) { place, open -> MusicButton(stringResource(sort.label), open, place, icon = Icons.Filled.SwapVert) }
+        }
+        val viewAndAdd: @Composable () -> Unit = {
+            if (topChip == null || chip != LibChip.SONGS) MusicRoundButton(if (grid) Icons.AutoMirrored.Filled.ViewList else Icons.Filled.GridView, viewLabel, onClick = { grid = !grid })
+            MusicRoundButton(Icons.Filled.Add, stringResource(R.string.music_action_new_playlist), onClick = onCreatePlaylist)
+        }
+        // An upright phone has one line: the rest is in More, or under the chips when those are in the page's top line.
+        if (topChip != null) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm), verticalAlignment = Alignment.CenterVertically) {
+            sortButton()
+            Spacer(Modifier.weight(1f))
+            viewAndAdd()
+        } else if (upright) MobileTopLine(
             buttons = { MenuButton({ choosing = true }) { place, open -> MusicRoundButton(Icons.Filled.MoreVert, stringResource(R.string.mobile_more), open, place) } },
             tabs = chips
         ) else MusicNamed { MusicTextAndActions(
             text = { width -> Row(width.mobileScrollX(), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) { chips() } },
             actions = {
-                MenuButton({ sorting = true }) { place, open -> MusicButton(stringResource(sort.label), open, place, icon = Icons.Filled.SwapVert) }
-                MusicRoundButton(if (grid) Icons.AutoMirrored.Filled.ViewList else Icons.Filled.GridView, viewLabel, onClick = { grid = !grid })
-                MusicRoundButton(Icons.Filled.Add, stringResource(R.string.music_action_new_playlist), onClick = onCreatePlaylist)
+                sortButton()
+                viewAndAdd()
             }
         ) }
         if (choosing) MuiMenu(
@@ -276,7 +292,16 @@ internal fun MusicLibraryScreen(
             contentPadding = muiGlowPadding(bottom = 32.dp),
         ) {
             if (chip == null || chip == LibChip.PLAYLISTS) item(key = "pins", span = { GridItemSpan(maxLineSpan) }) {
-                LibraryPins(likedAll.size, onOpenLiked, onOpenLocal, onOpenHistory)
+                val pins: @Composable (Modifier) -> Unit = { width ->
+                    PinCard(width, Icons.Filled.Favorite, MusicPalette.accent, stringResource(R.string.music_p2_liked_songs),
+                        pluralStringResource(R.plurals.music_dl_songs, likedAll.size, likedAll.size) + " · " + stringResource(com.nuvio.tv.mobile.touchHint(R.string.music_lib_liked_where, R.string.music_lib_liked_where_device)), onClick = onOpenLiked)
+                    PinCard(width, Icons.Filled.Download, MusicPalette.accent.copy(alpha = 0.7f), stringResource(R.string.music_dl_downloaded),
+                        pluralStringResource(R.plurals.music_dl_songs, downloads.items.size, downloads.items.size) + " · " + stringResource(R.string.music_lib_offline),
+                        onClick = onOpenLocal)
+                    PinCard(width, Icons.Filled.History, MusicPalette.error, stringResource(R.string.music_lib_history), stringResource(R.string.music_lib_history_sub), onClick = onOpenHistory)
+                }
+                if (upright) Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) { pins(Modifier) }
+                else Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) { pins(Modifier.weight(1f)) }
             }
             if (chip == null && listening != null) item(key = "listening", span = { GridItemSpan(maxLineSpan) }) {
                 ListeningStats(listening, onOpenArtist, onPlay = { top -> onPlay(listOf((recents + likedAll).firstOrNull { it.videoId == top.videoId } ?: top), 0) }, onHistory = onOpenHistory)
@@ -292,7 +317,7 @@ internal fun MusicLibraryScreen(
                     else -> null
                 }
                 val click: () -> Unit = if (song != null) ({
-                    onPlay(shownSongs, shownSongs.indexOfFirst { it.videoId == song.videoId }.coerceAtLeast(0))
+                    if (!MusicLaunch.openIfOn(song.videoId)) onPlay(shownSongs, shownSongs.indexOfFirst { it.videoId == song.videoId }.coerceAtLeast(0))
                 }) else item.open
                 if (grid && chip != LibChip.SONGS) LibCard(item, cover, onLong = long, onClick = click) else LibRow(item, onLong = long, onClick = click)
             }
@@ -323,25 +348,6 @@ internal fun MusicLibraryScreen(
             onClose = { songMenu = null },
         )
     }
-}
-
-/** Liked Songs, Downloaded and History, on top of Library and of the You page. [first] is Liked Songs. */
-@Composable
-internal fun LibraryPins(
-    likedCount: Int, onOpenLiked: () -> Unit, onOpenLocal: () -> Unit, onOpenHistory: () -> Unit,
-    modifier: Modifier = Modifier, first: FocusRequester? = null,
-) {
-    val downloads by MusicDownloads.state.collectAsState()
-    val pins: @Composable (Modifier) -> Unit = { width ->
-        PinCard(if (first != null) width.focusRequester(first) else width, Icons.Filled.Favorite, MusicPalette.accent, stringResource(R.string.music_p2_liked_songs),
-            pluralStringResource(R.plurals.music_dl_songs, likedCount, likedCount) + " · " + stringResource(com.nuvio.tv.mobile.touchHint(R.string.music_lib_liked_where, R.string.music_lib_liked_where_device)), onClick = onOpenLiked)
-        PinCard(width, Icons.Filled.Download, MusicPalette.accent.copy(alpha = 0.7f), stringResource(R.string.music_dl_downloaded),
-            pluralStringResource(R.plurals.music_dl_songs, downloads.items.size, downloads.items.size) + " · " + stringResource(R.string.music_lib_offline),
-            onClick = onOpenLocal)
-        PinCard(width, Icons.Filled.History, MusicPalette.error, stringResource(R.string.music_lib_history), stringResource(R.string.music_lib_history_sub), onClick = onOpenHistory)
-    }
-    if (rememberIsMobileView()) Column(modifier, verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) { pins(Modifier) }
-    else Row(modifier, horizontalArrangement = Arrangement.spacedBy(16.dp)) { pins(Modifier.weight(1f)) }
 }
 
 @Composable

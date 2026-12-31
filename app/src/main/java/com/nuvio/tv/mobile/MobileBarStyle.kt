@@ -24,7 +24,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.VideoLibrary
@@ -44,6 +43,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
@@ -167,9 +167,9 @@ internal fun MobileBarRow(modifier: Modifier = Modifier, buttons: @Composable Ro
 
 private val PILL_WIDTH = 460.dp
 
-/** One of the bar's buttons: its icon with its name under it, in the theme's accent for the page that is open. */
+/** One of the bar's buttons: its icon with its name under it, in the theme's accent for the page that is open. An app's [mark] goes under the icon, in [markColor] while open. */
 @Composable
-internal fun RowScope.MobileBarButton(icon: Painter?, label: String, selected: Boolean, press: Modifier) {
+internal fun RowScope.MobileBarButton(icon: Painter?, label: String, selected: Boolean, press: Modifier, mark: Painter? = null, markColor: Color = Color.Unspecified) {
     val look = LocalBarLook.current
     val tint = if (selected) NuvioTheme.colors.Secondary else NuvioTheme.colors.TextSecondary
     val style = MaterialTheme.typography.labelSmall.copy(letterSpacing = TextUnit.Unspecified)
@@ -184,7 +184,10 @@ internal fun RowScope.MobileBarButton(icon: Painter?, label: String, selected: B
             verticalArrangement = Arrangement.Center,
         ) {
             // Without its name shown, a button still says it.
-            if (icon != null) Icon(icon, contentDescription = label.takeIf { look.small }, tint = tint, modifier = Modifier.size(NuvioTheme.spacing.xl))
+            if (icon != null) Box(Modifier.size(NuvioTheme.spacing.xl)) {
+                if (mark != null) Icon(mark, contentDescription = null, tint = if (selected) markColor else tint, modifier = Modifier.matchParentSize())
+                Icon(icon, contentDescription = label.takeIf { look.small }, tint = tint, modifier = Modifier.matchParentSize())
+            }
             if (names > 0f) Box(
                 Modifier.graphicsLayer { alpha = names }.layout { name, space ->
                     val shown = name.measure(space)
@@ -208,7 +211,10 @@ internal fun RowScope.MobileBarButton(icon: Painter?, label: String, selected: B
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterVertically),
     ) {
-        if (icon != null) Icon(icon, contentDescription = label.takeIf { !named }, tint = tint, modifier = Modifier.size(if (named) NuvioTheme.spacing.xl else 28.dp))
+        if (icon != null) Box(Modifier.size(if (named) NuvioTheme.spacing.xl else 28.dp)) {
+            if (mark != null) Icon(mark, contentDescription = null, tint = if (selected) markColor else tint, modifier = Modifier.matchParentSize())
+            Icon(icon, contentDescription = label.takeIf { !named }, tint = tint, modifier = Modifier.matchParentSize())
+        }
         if (named) Text(com.nuvio.tv.sidebarLabelText(label), inlineContent = com.nuvio.tv.sidebarLabelInline(tint), color = tint, style = style, textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis) // Live TV is three words in Russian
     }
 }
@@ -256,7 +262,7 @@ private fun BarPreview(style: BarStyle) {
     val look = remember(style) { BarLook(style) }
     var open by remember { mutableIntStateOf(0) }
     val buttons = listOf(
-        R.string.nav_home to Icons.Default.Home, R.string.nav_search to Icons.Default.Search,
+        R.string.nav_home to com.nuvio.tv.ui.components.MenuHomeIcon, R.string.nav_search to Icons.Default.Search,
         R.string.nav_library to Icons.Default.VideoLibrary, R.string.mobile_more to Icons.Default.Menu,
     )
     Box(Modifier.fillMaxWidth().height(180.dp).clip(RoundedCornerShape(NuvioTheme.radii.lg)).background(NuvioTheme.colors.Background)) {

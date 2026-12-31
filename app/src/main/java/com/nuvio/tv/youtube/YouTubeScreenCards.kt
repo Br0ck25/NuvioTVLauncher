@@ -60,6 +60,9 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 import coil3.compose.AsyncImage
 
+/** nuTube, as the page whose highlighted picture sets the theme's colours (ArtworkAccent). */
+internal const val NUTUBE_PAGE = "nuTube"
+
 /** Separators YouTube puts between the parts of a card's second line. */
 private val YOUTUBE_INFO_SEPARATOR = Regex("\\s+[.·•|]\\s+|\\s*[•·|]\\s*|\\n|\\s+\\u00A0\\s+")
 
@@ -127,6 +130,8 @@ internal fun ItemCard(
             }
         }
     }
+    // Kept while the highlight is on the menus; the page lets go of it (YouTubeScreen).
+    LaunchedEffect(focused) { if (focused) com.nuvio.tv.ui.theme.ArtworkAccent.show(NUTUBE_PAGE, item.thumbnail) }
     // The side menu covers the page, so a preview should not keep playing behind it.
     val sidebarExpanded = com.nuvio.tv.LocalSidebarExpanded.current
     val localFocusRequester = remember { FocusRequester() }

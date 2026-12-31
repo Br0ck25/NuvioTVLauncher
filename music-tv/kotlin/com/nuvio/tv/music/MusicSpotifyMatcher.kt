@@ -8,6 +8,9 @@ import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.sources.TrackMatcher
 import com.nuvio.tv.music.spotifyweb.SpotifyTrack
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -19,6 +22,14 @@ import java.io.File
 
 /** YouTube Music couldn't be asked, which is not the same as having no such song. [tooMuch]: it refuses, being asked too much. */
 internal class SearchFailed(val tooMuch: Boolean) : IllegalStateException()
+
+/** This YouTube Music song under the names and the cover [spotify]'s has. */
+internal fun Song.named(spotify: Song) = copy(
+    title = spotify.title,
+    artist = spotify.artist.ifBlank { artist },
+    thumbnailUrl = spotify.thumbnailUrl ?: thumbnailUrl,
+    albumName = spotify.albumName ?: albumName
+)
 
 /**
  * Finds the YouTube Music song for one Spotify track, and remembers it, so it is looked for only once. Never go through a
@@ -38,6 +49,34 @@ internal class MusicSpotifyMatcher(private val library: MusicRuntime, private va
         fileLock.withLock { load().entries.firstOrNull { it.value.videoId == videoId }?.key }
     }
 
+    /** The Spotify tracks [song], under Spotify's name for them, is the match of. */
+    suspend fun tracksOf(song: Song): List<String> = withContext(Dispatchers.IO) {
+        fileLock.withLock { load().filterValues { it.videoId == song.videoId && it.title == song.title && it.artist == song.artist }.keys.toList() }
+    }
+
+    /** Remembers [song] for each of [tracks], over what was found before. */
+    suspend fun keep(tracks: List<String>, song: Song) = withContext(Dispatchers.IO) {
+        fileLock.withLock { tracks.forEach { load()[it] = song.toStored() }; save() }
+    }
+
+    private fun save() {
+        if (!library.removed) runCatching { file().writeText(json.encodeToString<Map<String, StoredSong>>(load())) }
+    }
+
+    /**
+     * YouTube Music's songs and videos that [song] could be, or those for [words]. A song that isn't Spotify's ([byTitle]) may
+     * be the wrong singer's, so its title alone is asked first. Fails only when nothing could be asked.
+     */
+    suspend fun choices(song: Song, words: String?, byTitle: Boolean): List<Song> = coroutineScope {
+        val queries = if (words != null) listOf(words) else
+            TrackMatcher.queries(TrackMatcher.targetOf(song)).take(2).ifEmpty { listOf(song.title) }.let { if (byTitle) it.asReversed() else it }
+        val answers = (queries.map { it to SearchFilter.SONGS } + (queries.first() to SearchFilter.VIDEOS)).map { (query, filter) ->
+            async { try { Result.success(search(query, filter).take(CHOICES)) } catch (e: SearchFailed) { Result.failure(e) } }
+        }.awaitAll()
+        if (answers.all { it.isFailure }) answers.first().getOrThrow()
+        answers.flatMap { it.getOrDefault(emptyList()) }.distinctBy { it.videoId }
+    }
+
     /** Every song found so far, by Spotify id. */
     suspend fun all(): Map<String, Song> = withContext(Dispatchers.IO) { fileLock.withLock { load().mapValues { it.value.toSong() } } }
 
@@ -49,20 +88,16 @@ internal class MusicSpotifyMatcher(private val library: MusicRuntime, private va
         val searches = queries.take(2).map { it to SearchFilter.SONGS } + (queries.first() to SearchFilter.VIDEOS)
         val match = searches.firstNotNullOfOrNull { (words, filter) -> sameSong(search(words, filter), target) } ?: return null
         // Spotify's names and cover stay, so a row doesn't change under you when its song is found.
-        val song = match.copy(
-            title = track.title,
-            artist = track.artist.ifBlank { match.artist },
-            thumbnailUrl = track.imageUrl ?: match.thumbnailUrl,
-            albumName = track.album ?: match.albumName
-        )
-        if (track.id.isNotBlank()) withContext(Dispatchers.IO) {
+        val song = match.named(track.toPendingSong())
+        return if (track.id.isBlank()) song else withContext(Dispatchers.IO) {
             fileLock.withLock {
-                val songs = load()
-                songs[track.id] = song.toStored()
-                if (!library.removed) runCatching { file().writeText(json.encodeToString<Map<String, StoredSong>>(songs)) }
+                // Picked by hand while it was looked for.
+                library.musicLibrary.picks.value.firstOrNull { it.track == track.id }?.let { return@withContext it.song.toSong() }
+                load()[track.id] = song.toStored()
+                save()
+                song
             }
         }
-        return song
     }
 
     private suspend fun search(query: String, filter: SearchFilter): List<Song> {
@@ -113,6 +148,8 @@ internal class MusicSpotifyMatcher(private val library: MusicRuntime, private va
 
         private const val LAST_LATIN = '\u024F'
 
+        /** How many of each search are offered. */
+        private const val CHOICES = 8
         private const val SAME_LENGTH_S = 3
         private const val SEARCH_TIMEOUT_MS = 8_000L
         private const val TOO_MUCH_WAIT_MS = 4_000L

@@ -9,6 +9,10 @@ import com.nuvio.tv.core.sync.HomeCatalogSettingsSyncService
 import com.nuvio.tv.core.sync.StartupSyncService
 import com.nuvio.tv.core.sync.homeCatalogKey
 import com.nuvio.tv.core.sync.homeLegacyDisabledCatalogKey
+import com.nuvio.tv.core.sync.isLocalOnlyHomeKey
+import com.nuvio.tv.core.sync.withLocalServerKeys
+import com.nuvio.tv.core.catalog.BuiltInCatalogs
+import com.nuvio.tv.livetv.home.isLiveHomeRowKey
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.qr.QrCodeGenerator
 import com.nuvio.tv.core.server.AddonConfigServer
@@ -904,7 +908,7 @@ class AddonManagerViewModel @Inject constructor(
             // Apply disabled collection key changes
             if (pending.proposedDisabledCollectionKeys.isNotEmpty() || disabledHomeCatalogKeys.any { it.startsWith("collection_") }) {
                 // Read fresh: the catalog changes just saved aren't in the cached copy yet.
-                val nonCollectionDisabledKeys = layoutPreferenceDataStore.disabledHomeCatalogKeys.first().filter { !it.startsWith("collection_") }
+                val nonCollectionDisabledKeys = layoutPreferenceDataStore.disabledHomeCatalogKeys.first().filter { !it.startsWith("collection_") || BuiltInCatalogs.isBuiltInKey(it) }
                 val mergedDisabledKeys = nonCollectionDisabledKeys + pending.proposedDisabledCollectionKeys
                 layoutPreferenceDataStore.setDisabledHomeCatalogKeys(mergedDisabledKeys)
                 homeCatalogSettingsSyncService.triggerPush()
@@ -968,8 +972,11 @@ class AddonManagerViewModel @Inject constructor(
             .distinct()
             .toList()
 
-        layoutPreferenceDataStore.setHomeCatalogOrderKeys(validCatalogOrder)
-        layoutPreferenceDataStore.setDisabledHomeCatalogKeys(validDisabledCatalogs)
+        // The page lists no Discover, media server, Apps or Continue Watching rows: they stay as they are,
+        // or a row turned off here would come back.
+        val notOnPage = { key: String -> isLocalOnlyHomeKey(key) && !isLiveHomeRowKey(key) && key !in allValidOrderKeys }
+        layoutPreferenceDataStore.setHomeCatalogOrderKeys(validCatalogOrder.withLocalServerKeys(homeCatalogOrderKeys, notOnPage))
+        layoutPreferenceDataStore.setDisabledHomeCatalogKeys(validDisabledCatalogs + disabledHomeCatalogKeys.filter(notOnPage))
         homeCatalogSettingsSyncService.triggerPush()
     }
 

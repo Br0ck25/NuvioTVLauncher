@@ -7,7 +7,7 @@ package com.nuvio.tv.core.launcher
  * from Nuvio's page. The TV's own setup starts by itself meanwhile ([PhonePairingSession.startWhenReady]) and shows its
  * steps, problems and retry on the TV (SetupProgressPage).
  * The page polls the TV's status, so each step moves on by itself. A phone can't run ADB, so the TV runs
- * the commands on itself (see [LocalAdbSetup]). "More options" has Run setup again and the commands for a computer; the
+ * the commands on itself (see [LocalAdbSetup]). "More Options" has Run setup again and the commands for a computer; the
  * other launcher tools are on the TV, in Settings → Launcher → Advanced Launcher Options.
  */
 internal object LauncherSetupPage {
@@ -42,8 +42,8 @@ body{margin:0;font-family:-apple-system,Roboto,Inter,sans-serif;color:#f2eefa;ba
 .ico{margin:0 0 16px}
 .ico svg{display:block;width:34px;height:34px;fill:none;stroke:#f2eefa;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 h1{font-size:28px;line-height:1.2;margin:0 0 12px;font-weight:700;text-wrap:balance}
-p{color:#c4bcd6;font-size:16px;line-height:1.5;margin:0 0 20px}
-#doneMsg{white-space:pre-line}#debugTitle{text-transform:capitalize}
+p{color:#c4bcd6;font-size:16px;line-height:1.5;margin:0 0 20px;text-wrap:balance}
+#debugTitle{text-transform:capitalize}
 .small{font-size:13.5px;color:#a99fc0}.warn{color:#f3c579;font-size:13px}
 button,a{font:inherit;border:0;cursor:pointer;text-decoration:none}
 .primary{display:block;width:100%;padding:16px;border-radius:30px;font-size:17px;font-weight:700;color:#150c25;background:#fff;margin:0;text-align:center}
@@ -62,7 +62,7 @@ button,a{font:inherit;border:0;cursor:pointer;text-decoration:none}
 .err{color:#ff9a90;font-size:14px;line-height:1.4;min-height:20px;margin:10px 0}
 details{margin-top:auto;border-top:1px solid rgba(255,255,255,.08);padding-top:16px}summary{font-size:15px;color:#b9b0cd;cursor:pointer;font-weight:600}
 details details{margin-top:14px}
-.tips{margin:0 0 24px;padding-left:20px;color:#c4bcd6;font-size:15px;line-height:1.5}.tips li{margin:0 0 10px}
+.help{margin-top:16px}.tips{margin:16px 0 0;padding-left:20px;color:#c4bcd6;font-size:15px;line-height:1.5}.tips li{margin:0 0 10px}
 h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#a99fc0;margin:22px 0 8px;font-weight:700}
 .cmd{background:rgba(0,0,0,.3);border-radius:12px;padding:12px;margin:8px 0}.cmd b{font-size:13px}
 pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-size:12px;white-space:pre-wrap;word-break:break-all;color:#d7d0e8}
@@ -72,11 +72,9 @@ pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-si
 <img class="brand" src="/logo.png" alt="%%TITLE%%">
 <div id="signin" class="page hide">
 <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1-4 4-5.5 7.5-5.5s6.5 1.5 7.5 5.5"/></svg></div><h1>Sign In to Nuvio</h1>
-<p>Your add-ons, library and watch progress load while the TV finishes setting itself up.</p>
-<p><b>When Nuvio says “Device linked”, you're done here. The rest happens on the TV.</b></p>
+<p id="signNext">Then go back to your TV.</p>
 <a class="primary off" id="signBtn" target="_blank" rel="noopener">Sign In</a>
 <button class="quiet" id="signSkip">Skip Sign-In</button>
-<p class="small">You can also sign in later in the TV's Settings.</p>
 </div>
 
 <div id="tv" class="page hide">
@@ -116,7 +114,6 @@ pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-si
 <div id="done" class="page hide">
 <div class="ico"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h1>You're All Set</h1>
 <p id="doneMsg"></p>
-<p class="small">You can switch debugging off again on the TV if you like. Leaving it on lets Nuvio stay fast after updates.</p>
 </div>
 
 <div id="fail" class="page hide">
@@ -126,21 +123,22 @@ pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-si
 <div class="step" id="failDev"><div class="ic"></div><div><b></b><span></span></div></div>
 <div class="step" id="failDebug"><div class="ic"></div><div><b></b><span></span></div></div>
 </div>
-<h4>Try This</h4>
-<ul class="tips">
-<li>On the TV, choose <b>?</b> on the setup screen, then <b>Check TV Settings</b>. When it says <b>Ready for Launch!</b>, you're good to go.</li>
-<li>Put your phone and the TV on the same Wi-Fi. Turn off any VPN on the phone, and don't use a guest network.</li>
-<li>Pairing codes change every time. Type the one on the TV right now, and leave its box open while you pair.</li>
-<li>Still stuck? Switch debugging off and on again on the TV, then try again.</li>
-</ul>
 <button class="primary" id="retry">Try Again</button>
 <button class="quiet later">Do This Later</button>
+<details class="help"><summary>More Help</summary>
+<ul class="tips">
+<li>On the TV, choose <b>?</b>, then <b>Check TV Settings</b>.</li>
+<li>Use the same Wi-Fi as the TV, with no VPN.</li>
+<li>Type the code that is on the TV now. It changes every time.</li>
+<li>Turn the TV's debugging off and on again.</li>
+</ul>
+</details>
 </div>
 
-<details id="more"><summary>More options</summary>
+<details id="more"><summary>More Options</summary>
 <button class="quiet" id="rerun">Run Setup Again</button>
-<p class="small">Repeats every step. Safe to do any time, for example after an update or if Home stops opening Nuvio. More launcher tools are on the TV, in Settings → Launcher → Advanced Launcher Options.</p>
-<details><summary>Use a computer instead</summary>%%REFERENCE%%</details>
+<p class="small">Safe to repeat at any time.</p>
+<details><summary>Use a Computer Instead</summary>%%REFERENCE%%</details>
 </details>
 </div>
 <script>
@@ -155,15 +153,15 @@ function needsPhone(d){return !!d&&d.wireless&&!d.connected&&d.state!=='done'}
 function render(d){
  info=d;lostSince=0;
  if(needsPhone(d)&&!later){
-  if(d.state==='needs_code'){show('pair');el('pairHint').innerHTML=d.pairingOpen?'Enter the code shown on the TV.':'On the TV, under Wireless debugging, choose <b>Pair device with pairing code</b>. A code appears; type it here.';return}
+  if(d.state==='needs_code'){show('pair');el('pairHint').innerHTML=d.pairingOpen?'Type the code shown on your TV.':'On the TV: Wireless debugging → <b>Pair device with pairing code</b>.';return}
   if(d.state==='failed'){fail(d.message||'',d);return}
   if(d.state==='idle'&&!d.devOptions){show('dev');el('devPath').textContent=d.devPath;return}
   if(d.state==='idle'&&!d.debugging){show('debug');el('debugTitle').textContent='Turn On '+d.debugName;el('debugPath').textContent=d.debugPath;return}
   show('hold');return}
  if(d.signInPending){signIn(d);return}
- if(d.state==='done'){show('done');el('doneMsg').textContent=(d.message||'').replace(/\n/g,'\n\n');return}
+ if(d.state==='done'){show('done');el('doneMsg').textContent=(d.message||'').split('\n')[0];return}
  var code=needsPhone(d);el('codeNow').classList.toggle('hide',!code);show('tv');
- el('tvMsg').textContent=code?'It still needs its pairing code before Nuvio can take over the Home button.':'You\'re done on the phone. The TV shows the rest, so you can close this page.'}
+ el('tvMsg').textContent=code?'It still needs its pairing code.':'You can close this page.'}
 // What to check, with the TV's own answer about each switch. Without an answer (d missing) only the tips show.
 function fail(msg,d){
  show('fail');el('failMsg').textContent=msg;el('failChecks').classList.toggle('hide',!d);
@@ -171,14 +169,17 @@ function fail(msg,d){
 function row(id,on,name,path){var e=el(id);e.className='step '+(on?'ok':'no');e.querySelector('b').textContent=name+(on?' is on':' is off');e.querySelector('span').textContent=on?'':path}
 function signIn(d){
  // Greyed out until the link arrives, so nothing moves under your finger.
+ // A Fire TV asks on its own screen until it has let the setup in. Room for the longer line stays, for the same reason.
+ var asks=d.fireTv&&!d.connected&&(d.state==='working'||d.state==='idle'&&d.debugging);
+ el('signNext').style.minHeight=d.fireTv?'3em':'';el('signNext').textContent=asks?'First, answer the two questions on your TV.':'Then go back to your TV.';
  show('signin');var u=d.signInUrl,b=el('signBtn');b.classList.toggle('off',!u);if(u)b.href=u}
 // No answer from the TV. It's often only out of reach for a moment (its Settings are open, or Nuvio restarts), and the
 // sign-in doesn't need it: only the pairing says so.
 function unreachable(){
  if(!needsPhone(info)||later)return;
  if(!lostSince)lostSince=Date.now();
- if(info.state==='needs_code'){el('pairHint').innerHTML='Can\'t reach the TV right now. Keep this page open: once the TV shows the code, type it here.';return}
- if(Date.now()-lostSince>5000)fail('Can\'t reach the TV right now. Keep this page open, with Nuvio open on the TV: it carries on when the TV answers.')}
+ if(info.state==='needs_code'){el('pairHint').innerHTML='Can\'t reach the TV. Keep this page open.';return}
+ if(Date.now()-lostSince>5000)fail('Can\'t reach the TV. Keep this page open, and Nuvio open on the TV.')}
 var timer=0;
 function poll(){clearTimeout(timer);var stop=window.AbortController?new AbortController():null,limit=setTimeout(function(){if(stop)stop.abort()},6000);
  fetch('/api/status',stop?{signal:stop.signal}:{}).then(function(r){return r.json()}).then(render).catch(unreachable)

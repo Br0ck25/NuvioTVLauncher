@@ -38,15 +38,33 @@ sealed interface SkinTone {
 
     /**
      * The accent's hue as Android's Material works it out: [chroma] is how colourful (0 is grey, 48 vivid) and [tone] how
-     * light (0 black, 100 white), the same to the eye for every accent. [turn] as in [Hue].
+     * light (0 black, 100 white), the same to the eye for every accent. [turn] as in [Hue], from the hue [of] that the accent gives.
      */
-    data class Pastel(val chroma: Float, val tone: Float, val turn: Float = 0f) : SkinTone
+    data class Pastel(val chroma: Float, val tone: Float, val turn: Float = 0f, val of: SkinHue = SkinHue.OWN) : SkinTone
 
     /** [part] of the way from one colour to the other. */
     data class Mix(val from: SkinTone, val to: SkinTone, val part: Float) : SkinTone
 
     /** [tone] at another strength. */
     data class Clear(val tone: SkinTone, val alpha: Float) : SkinTone
+}
+
+/**
+ * The hues that go with an accent, from Google's 2025 colour spec (material-color-utilities, Apache 2.0): which way and how
+ * far round the wheel depends on the accent, so that no pair clashes.
+ */
+enum class SkinHue(private val from: FloatArray = floatArrayOf(), private val turns: FloatArray = floatArrayOf()) {
+    /** The accent's. */
+    OWN,
+    /** One beside it: blue's is lavender, red's is peach (Tonal Spot's tertiary). */
+    NEAR(floatArrayOf(0f, 20f, 71f, 161f, 333f), floatArrayOf(-40f, 48f, -32f, 40f, -32f)),
+    /** One across from it: blue's is green, red's is teal (Expressive's secondary). Blue starts at 248, so the app's own blue is in it. */
+    FAR(floatArrayOf(0f, 105f, 140f, 204f, 248f, 278f, 300f, 333f), floatArrayOf(-160f, 155f, -100f, 96f, -96f, -156f, -165f, -160f));
+
+    fun of(accent: Float): Float {
+        if (turns.isEmpty()) return accent
+        return (accent + turns[from.indexOfLast { it <= accent }.coerceAtLeast(0)] + 360f) % 360f
+    }
 }
 
 /** A colour, or several running into each other: from the top down, or from corner to corner ([diagonal]). */
@@ -76,7 +94,7 @@ internal class SkinToneMixer(private val base: ThemeColorPalette) {
         SkinTone.Accent -> base.secondary.readable()
         SkinTone.Ring -> base.focusRing.readable()
         is SkinTone.Hue -> Color.hsl((hue + tone.turn) % 360f, tone.saturation, tone.lightness)
-        is SkinTone.Pastel -> pastel(seenHue + tone.turn, tone.chroma, tone.tone)
+        is SkinTone.Pastel -> pastel(tone.of.of(seenHue) + tone.turn, tone.chroma, tone.tone)
         is SkinTone.Mix -> lerp(color(tone.from), color(tone.to), tone.part)
         is SkinTone.Clear -> color(tone.tone).copy(alpha = tone.alpha)
     }

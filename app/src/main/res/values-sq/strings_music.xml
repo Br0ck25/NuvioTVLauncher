@@ -329,8 +329,6 @@
     <string name="music_or_type_here">"Ose shkruaje këtu"</string>
     <string name="music_navidrome_playlist">"Listë nga Navidrome"</string>
     <string name="music_webdav_connect_button">"Lidhu"</string>
-    <string name="music_party_more_waiting">"Edhe +%1$d në pritje"</string>
-    <string name="music_party_approval_on">"Miratimi: aktiv"</string>
     <string name="music_party_start_title">"Nis një festë dëgjimi"</string>
     <string name="music_party_queue_starts">"Radha nis kur një mysafir shton diçka."</string>
     <string name="music_party_open_guests">"E hapur për mysafirët"</string>
@@ -339,14 +337,12 @@
     <string name="music_party_connect_wifi">"Lidhe televizorin me Wi-Fi ose Ethernet."</string>
     <string name="music_party_end">"Mbyll festën"</string>
     <string name="music_party_added_count">"%1$d të shtuara"</string>
-    <string name="music_party_requests">"Kërkesat"</string>
     <string name="music_party_nothing_queued">"Asgjë në radhë. Mysafirët mund të shtojnë tjetrën."</string>
     <string name="music_party_lock">"Kyç"</string>
     <string name="music_party_no_network">"S\'ka adresë rrjeti"</string>
     <string name="music_party_step_scan_help">"Drejto kamerën e telefonit nga televizori."</string>
     <string name="music_party_locked_status">"Shtimet të kyçura"</string>
     <string name="music_party_start_help">"Mysafirët skanojnë një kod QR, kërkojnë në katalogun e muzikës në telefonin e tyre dhe shtojnë këngë në radhën e këtij televizori. Nuk duhet aplikacion apo llogari."</string>
-    <string name="music_party_approve_decline">"Mirato ose refuzo"</string>
     <string name="music_party_scan_join">"Skano për t\'u bashkuar"</string>
     <string name="music_party_qr">"Kodi QR për t\'u bashkuar në festë"</string>
     <string name="music_party_waiting_first">"Po pritet kënga e parë."</string>
@@ -355,7 +351,6 @@
     <string name="music_party_select_trash">"Zgjidh për të luajtur · koshi për të hequr"</string>
     <string name="music_party_step_add_help">"Shkon në radhën e përbashkët."</string>
     <string name="music_party_clear_up_next">"Pastro në vazhdim"</string>
-    <string name="music_party_approval_off">"Miratimi: joaktiv"</string>
     <string name="music_new_qr">"QR i ri"</string>
     <string name="music_phone_wifi_help">"Arrihet vetëm në të njëjtin Wi-Fi. Kjo lidhje skadon pas pesë minutash."</string>
     <string name="music_phone_scan_help">"Skano kodin dhe plotëso formularin në telefon. Televizori e mban edhe formularin e shkruar aty."</string>
@@ -385,8 +380,6 @@
     <string name="music_discover_fans_sub">"Artistë të afërt me ata që dëgjon, që s\'i ke dëgjuar ende"</string>
     <string name="music_screen_youtube_account">"Llogaria YouTube Music"</string>
     <string name="music_navidrome_albums">"Albumet"</string>
-    <string name="music_party_approve">"Mirato %1$s"</string>
-    <string name="music_party_decline">"Refuzo %1$s"</string>
     <plurals name="music_track_count">
         <item quantity="one">"%1$d këngë"</item>
         <item quantity="other">"%1$d këngë"</item>
@@ -442,7 +435,6 @@
     <string name="music_navidrome_saved">"\"%1$s\" u ruajt në bibliotekë."</string>
     <string name="music_link_expired">"Lidhja me telefonin skadoi. Shfaq një kod QR të ri."</string>
     <string name="music_no_network">"Nuk u gjet adresë rrjeti. Lidhe televizorin me Wi-Fi ose Ethernet."</string>
-    <string name="music_party_added_by">"Shtuar nga %1$s"</string>
     <string name="music_party_remove_queue">"Hiq nga radha"</string>
     <string name="music_player_no_radio">"Nuk u gjetën këngë për radio."</string>
     <string name="music_player_playback_failed">"Luajtja dështoi: %1$s"</string>

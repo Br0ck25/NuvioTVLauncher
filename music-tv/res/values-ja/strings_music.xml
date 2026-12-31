@@ -6,4 +6,5 @@
     <string name="music_latest_release">"最新リリース"</string>
     <string name="music_about_artist">"アーティストについて"</string>
     <string name="music_more_from">"%1$sの他の作品"</string>
+    <string name="music_more_info">"詳細情報"</string>
 </resources>

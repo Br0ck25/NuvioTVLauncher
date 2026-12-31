@@ -151,6 +151,7 @@
     <string name="nutube_skip_notice_sub">"Uma mensagem curta como \"Pulado: Patrocínio\""</string>
     <string name="nutube_needs_account">"Precisa de uma conta conectada"</string>
     <string name="nutube_tab_subscriptions">"Inscrições"</string>
+    <string name="nutube_tab_subs">"Inscrições"</string>
     <string name="nutube_tab_playlists">"Playlists"</string>
     <string name="nutube_tab_shorts">"Shorts"</string>
     <string name="nutube_sign_in">"Fazer login"</string>
@@ -191,7 +192,6 @@
     <string name="nutube_remove_from_history">Remover do histórico de exibição</string>
     <string name="nutube_history_not_removed">O YouTube não removeu. Tente de novo em instantes.</string>
     <string name="nutube_when_it_ends">Quando terminar</string>
-    <string name="nutube_you">Você</string>
     <string name="nutube_watch_later">Assistir mais tarde</string>
     <string name="nutube_liked_videos">Vídeos curtidos</string>
     <string name="nutube_new_videos">Vídeos novos</string>

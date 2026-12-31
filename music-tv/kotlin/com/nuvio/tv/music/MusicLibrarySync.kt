@@ -12,7 +12,7 @@ import java.util.UUID
 import java.util.concurrent.CopyOnWriteArrayList
 
 /**
- * Liked Songs, the playlists made here and the Spotify sign-in, for Setup Sync, profile by profile and also while Music is
+ * Liked Songs, the playlists made here, the songs matched by hand and the sign-ins to Spotify and to an Emby or Jellyfin server, for Setup Sync, profile by profile and also while Music is
  * closed. Backups have the songs only.
  * Songs that play from this device or its own servers stay here: another device couldn't play them.
  */
@@ -23,21 +23,27 @@ internal object MusicLibrarySync {
     private const val NOTES = "nuvio_music_sync"
     private const val LIKED = "liked"
     private const val PLAYLISTS = "playlists"
+    /** What was picked with Fix Song Match. */
+    private const val PICKS = "picks"
     /** The Spotify sign-in; blank once signed out. */
     private const val SPOTIFY = "spotify"
-    private val all = listOf(LIKED, PLAYLISTS, SPOTIFY)
+    /** The sign-in to an Emby or Jellyfin server; blank once signed out. */
+    private const val EMBY = "emby"
+    private val signIns = listOf(SPOTIFY, EMBY)
+    private val all = listOf(LIKED, PLAYLISTS, PICKS) + signIns
     /** More than this would leave no room for the rest of the setup. */
     private const val MAX_SONGS = 10_000
     private val json = Json { ignoreUnknownKeys = true }
     private val songs = ListSerializer(StoredSong.serializer())
     private val lists = ListSerializer(StoredPlaylist.serializer())
+    private val picks = ListSerializer(StoredPick.serializer())
 
     private val listeners = CopyOnWriteArrayList<() -> Unit>()
     private val opened = HashMap<String, SharedPreferences>()
     /** What was exported last and from what, by profile and list: it is asked for several times in one sync. */
     private val exported = HashMap<String, Pair<Any, String>>()
 
-    /** Liked Songs, a playlist or the Spotify sign-in changed here. */
+    /** Liked Songs, a playlist or a sign-in changed here. */
     fun changed() = listeners.forEach { it() }
 
     fun observe(onChange: () -> Unit): AutoCloseable {
@@ -65,7 +71,7 @@ internal object MusicLibrarySync {
             if (guessed(context, id)) continue
             if (!exists(context, id) && open(id) == null) {
                 // The number can be given to a new profile, which must not get the removed one's songs.
-                if (notes.getBoolean("$id.gone", false)) for (list in listOf(LIKED, PLAYLISTS)) out["$id.$list"] = Entry("[]", gone = true)
+                if (notes.getBoolean("$id.gone", false)) for (list in listOf(LIKED, PLAYLISTS, PICKS)) out["$id.$list"] = Entry("[]", gone = true)
                 continue
             }
             runCatching {
@@ -78,9 +84,11 @@ internal object MusicLibrarySync {
                 }
                 val liked: Any? = if (library != null) library.liked.value else prefs(context, id).getString(MusicLibraryStore.KEY_LIKED, null)
                 val playlists: Any? = if (library != null) library.playlists.value else prefs(context, id).getString(MusicLibraryStore.KEY_PLAYLISTS, null)
+                val picked: Any? = if (library != null) library.picks.value else prefs(context, id).getString(MusicLibraryStore.KEY_PICKS, null)
                 fun saved(key: String) = library == null || prefs(context, id).contains(key)
                 add(LIKED, value("$id.$LIKED", liked, songs, saved(MusicLibraryStore.KEY_LIKED)) { all -> all.mapNotNull { it.portable() } })
                 add(PLAYLISTS, value("$id.$PLAYLISTS", playlists, lists, saved(MusicLibraryStore.KEY_PLAYLISTS)) { all -> all.map { list -> list.copy(songs = list.songs.mapNotNull { it.portable() }) } })
+                add(PICKS, value("$id.$PICKS", picked, picks, saved(MusicLibraryStore.KEY_PICKS)) { it })
             }.onFailure { Log.w("MusicLibrarySync", "a library couldn't be read", it) }
         }
         if (out.values.sumOf { it.value.split("\"videoId\"").size - 1 } > MAX_SONGS) {
@@ -92,6 +100,9 @@ internal object MusicLibrarySync {
                 runCatching { MusicSpotifyWebSessionStore.read(prefs(context, id, MusicSpotifyWebSessionStore.PREFS)) }.getOrNull()
                     ?.let { out["$id.$SPOTIFY"] = Entry(it) }
             } else if (notes.getBoolean("$id.gone", false)) out["$id.$SPOTIFY"] = Entry("", gone = true)
+            if (exists(context, id, MusicEmbyStore.PREFS)) {
+                runCatching { MusicEmbyStore.read(prefs(context, id, MusicEmbyStore.PREFS)) }.getOrNull()?.let { out["$id.$EMBY"] = Entry(it) }
+            } else if (notes.getBoolean("$id.gone", false)) out["$id.$EMBY"] = Entry("", gone = true)
         }
         return out
     }
@@ -114,6 +125,7 @@ internal object MusicLibrarySync {
     fun restore(context: Context, key: String, value: String, inStep: Boolean) {
         val (id, list) = parse(key) ?: return
         if (list == SPOTIFY) return restoreSignIn(context, id, value)
+        if (list == EMBY) return restoreEmby(context, id, value)
         if (guessed(context, id)) return
         val before = exported[key]?.second
         val there = value != "[]" || exists(context, id) || open(id) != null
@@ -123,6 +135,9 @@ internal object MusicLibrarySync {
                 val incoming = json.decodeFromString(songs, value)
                 val change = { here: List<StoredSong> -> withOwn(incoming, here) }
                 if (library != null) library.changeLiked(change) else write(context, id, MusicLibraryStore.KEY_LIKED, songs, change)
+            } else if (list == PICKS) {
+                val change = { _: List<StoredPick> -> json.decodeFromString(picks, value) }
+                if (library != null) library.changePicks(change) else write(context, id, MusicLibraryStore.KEY_PICKS, picks, change)
             } else {
                 val incoming = json.decodeFromString(lists, value)
                 val change = { here: List<StoredPlaylist> ->
@@ -154,6 +169,15 @@ internal object MusicLibrarySync {
         }
     }
 
+    private fun restoreEmby(context: Context, id: Int, value: String) {
+        val name = MusicEmbyStore.PREFS
+        if (value.isBlank() && !exists(context, id, name)) return
+        val prefs = prefs(context, id, name)
+        if (MusicEmbyStore.read(prefs) == value) return
+        MusicEmbyStore.write(prefs, value)
+        runtime(id)?.musicEmby?.signInSynced()
+    }
+
     private fun <T> write(context: Context, id: Int, key: String, type: KSerializer<List<T>>, change: (List<T>) -> List<T>) {
         MusicSaver.finish()
         val prefs = prefs(context, id)
@@ -167,7 +191,7 @@ internal object MusicLibrarySync {
     }
 
     /** The key of a sign-in, not of a list. */
-    fun isSignIn(key: String) = parse(key)?.second == SPOTIFY
+    fun isSignIn(key: String) = parse(key)?.second in signIns
 
     /** The profile was removed, here or on another device. */
     @Synchronized
@@ -217,12 +241,20 @@ internal object MusicLibrarySync {
         base == there -> here
         isSignIn(key) -> there.ifBlank { here }
         else -> runCatching {
-            if (parse(key)?.second == LIKED) {
+            if (parse(key)?.second == PICKS) {
+                json.encodeToString(picks, combinePicks(base?.let { json.decodeFromString(picks, it) }, json.decodeFromString(picks, here), json.decodeFromString(picks, there)))
+            } else if (parse(key)?.second == LIKED) {
                 json.encodeToString(songs, combineSongs(base?.let { json.decodeFromString(songs, it) }, json.decodeFromString(songs, here), json.decodeFromString(songs, there)))
             } else {
                 json.encodeToString(lists, combineLists(base?.let { json.decodeFromString(lists, it) }.orEmpty(), json.decodeFromString(lists, here), json.decodeFromString(lists, there)))
             }
         }.getOrNull()
+    }
+
+    /** The last pick for each track counts. */
+    private fun combinePicks(before: List<StoredPick>?, here: List<StoredPick>, there: List<StoredPick>): List<StoredPick> {
+        val newest = (there + here).groupBy { it.track }.mapValues { (_, all) -> all.maxBy { it.at } }
+        return combineItems(before, here, there) { it.track }.map { newest.getValue(it.track) }
     }
 
     private fun combineSongs(before: List<StoredSong>?, here: List<StoredSong>, there: List<StoredSong>): List<StoredSong> {

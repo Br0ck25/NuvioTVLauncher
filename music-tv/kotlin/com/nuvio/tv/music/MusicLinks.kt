@@ -104,10 +104,10 @@ internal object MusicLinks {
         val text = context.withAppLocale()
         val artist = song.artist.trim()
         if (album) {
-            val full = if (!song.albumId.isNullOrBlank()) song
-                else if (!YOUTUBE_VIDEO.matches(song.videoId)) return null
+            val full = if (!song.albumId.isNullOrBlank() || !YOUTUBE_VIDEO.matches(song.videoId)) song
                 else withContext(Dispatchers.IO) { YtMusicRepository.trackLinks(song.videoId).getOrNull() }
-            val id = full?.albumId?.takeIf { it.isNotBlank() } ?: return null
+            // YouTube Music doesn't link every song to its album: that one is looked up by its name.
+            val id = full?.albumId?.takeIf { it.isNotBlank() } ?: return song.albumName?.takeIf { it.isNotBlank() }?.let { albumNamed(it, artist) }
             return BrowseItem(id, full.albumName?.takeIf { it.isNotBlank() } ?: text.getString(R.string.music_p2_album), song.artist, song.thumbnailUrl, BrowseType.ALBUM)
         }
         if (artist.isEmpty()) return null
@@ -116,6 +116,12 @@ internal object MusicLinks {
             ?: withContext(Dispatchers.IO) { YtMusicRepository.findArtistPageId(artist).getOrNull() }?.takeIf { it.isNotBlank() }
             ?: return null
         return BrowseItem(id, artist, text.getString(R.string.music_p2_artist), song.thumbnailUrl, BrowseType.ARTIST)
+    }
+
+    private suspend fun albumNamed(name: String, artist: String): BrowseItem? = withContext(Dispatchers.IO) {
+        val found = YtMusicRepository.searchPage("$name $artist", SearchFilter.ALBUMS).getOrNull()?.rows.orEmpty()
+            .mapNotNull { (it as? SearchResult.Browse)?.item }.filter { it.type == BrowseType.ALBUM && sameName(it.title, name) }
+        found.firstOrNull { plain(artist) in plain(it.subtitle) }
     }
 
     private suspend fun searched(words: String): Song? =

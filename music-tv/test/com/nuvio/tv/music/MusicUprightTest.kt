@@ -38,6 +38,7 @@ import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipe
 import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.Insets
@@ -137,16 +138,42 @@ open class MusicUprightTest {
         every { MusicLyricsRepository.search(any()) } returns flowOf(MusicLyricsRepository.Search(listOf(MusicLyricsRepository.Lyrics("LRCLIB", List(30) { LyricLine(it * 4000L, if (it % 4 == 1) "All this running around, I can't fight it much longer, something's trying to get out" else "It's always around me, all this noise $it") })), done = true))
     }
 
-    @Test fun `the title and top buttons are where nuTube has them`() {
+    @Test fun `the chips and your picture are where nuTube has them`() {
         compose.setContent {
             NuvioTheme { MusicTextTheme { MusicTopNavigation(
-                MusicTab.HOME, {}, MusicPlayerStore.State(), null, null, false, {}, {}, {}, {}, {}, {}, MusicBarButtons(), remember { FocusRequester() }, inBar = true
+                MusicTab.HOME, {}, MusicPlayerStore.State(), null, false, {}, {}, {}, {}, {}, MusicBarButtons(), remember { FocusRequester() }, inBar = true
             ) } }
         }
         settle()
-        val gear = compose.onAllNodesWithContentDescription(ApplicationProvider.getApplicationContext<android.content.Context>().getString(R.string.music_settings_content_description)).onFirst().getUnclippedBoundsInRoot()
-        assertEquals(com.nuvio.tv.mobile.PHONE_LINE.value / 2, ((gear.top + gear.bottom) / 2).value, 0.5f)
-        assertEquals(com.nuvio.tv.mobile.NUTUBE_EDGE.value, compose.onAllNodesWithText("Music").onFirst().getUnclippedBoundsInRoot().left.value, 0.5f)
+        val picture = compose.onAllNodesWithContentDescription(ApplicationProvider.getApplicationContext<android.content.Context>().getString(R.string.music_settings_content_description)).onFirst().getUnclippedBoundsInRoot()
+        assertEquals(com.nuvio.tv.mobile.PHONE_LINE.value / 2, ((picture.top + picture.bottom) / 2).value, 0.5f)
+        val chip = compose.onNode(androidx.compose.ui.test.hasText("Discover") and androidx.compose.ui.test.hasClickAction()).getUnclippedBoundsInRoot()
+        assertEquals(com.nuvio.tv.mobile.NUTUBE_EDGE.value, chip.left.value, 0.5f)
+    }
+
+    @Test fun `the library with its lists at the top`() {
+        val chip = mutableStateOf<LibChip?>(null)
+        var added = 0
+        show { com.nuvio.tv.mobile.UnderBar("music", com.nuvio.tv.mobile.BarLook(com.nuvio.tv.mobile.BarStyle.EXPANDED)) { MusicTextTheme { Column(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
+            MusicBarPages(MusicTab.LIBRARY, searching = false) {}
+            MusicTopNavigation(MusicTab.LIBRARY, {}, MusicPlayerStore.State(), null, false, {}, {}, {}, {}, {}, MusicBarButtons(), remember { FocusRequester() }, inBar = true, libraryChip = chip)
+            MusicLibraryScreen(likedOnSpotify, emptyList(), emptyList(), null, emptyList(), emptyList(), emptyList(), {}, false, {}, {}, { added++ }, {}, {}, {}, {}, { _, _ -> }, {}, {}, topChip = chip)
+        } } } }
+        repeat(20) { Thread.sleep(20); settle() }
+        lookUnderBar("library chips")
+        tap("Show as List")
+        tap("New Playlist")
+        assertEquals(1, added)
+        compose.onNodeWithText("Recent Activity").performClick()
+        settle(15)
+        touch.picture(compose, "$size library chips sort")
+        compose.onNodeWithText("A–Z").performClick()
+        settle(15)
+        compose.onNodeWithText("Songs").performClick()
+        settle(15)
+        lookUnderBar("library chips songs")
+        assertEquals(LibChip.SONGS, chip.value)
+        compose.onNodeWithContentDescription("Show as Grid").assertDoesNotExist()
     }
 
     @After fun closeMusic() {
@@ -193,9 +220,22 @@ open class MusicUprightTest {
 
     private fun roots(): List<View> = compose.onAllNodes(isRoot()).fetchSemanticsNodes().map { (it.root as ViewRootForTest).view.rootView }
 
-    private fun look(name: String) {
+    private fun look(name: String, floating: String? = null) {
         touch.picture(compose, "$size $name")
-        compose.assertTapsFit()
+        compose.assertTapsFit(floating)
+    }
+
+    /** With the bar over the page: at the top, then at its end, where nothing may be left under the bar. */
+    private fun lookUnderBar(name: String) {
+        look(name, floating = "bar")
+        pull(-0.35f)
+        look("$name end")
+        pull(0.35f)
+    }
+
+    private fun pull(by: Float) = repeat(6) {
+        compose.onNodeWithTag("page").performTouchInput { swipe(center, center.copy(y = center.y + height * by), 250) }
+        settle(15)
     }
 
     private fun tap(label: String) { compose.onNodeWithContentDescription(label).performClick(); settle() }
@@ -247,19 +287,6 @@ open class MusicUprightTest {
         look("up next")
         tap("Queue")
         assertEquals(0, compose.onAllNodesWithText("Justice, Tame Impala, SZA, and a Whole Orchestra").fetchSemanticsNodes().size)
-    }
-
-    @Test fun `your picture's page`() {
-        val opened = mutableListOf<String>()
-        show {
-            MusicTextTheme { MusicYouScreen(
-                null, "Sam", 12, (4..14).map(::song), remember { MusicPageArt() }, {}, { opened += "accounts" }, { opened += "liked" }, {}, {}, { _, _ -> }
-            ) { MusicPlaylistsRow(0, {}, emptyList(), {}, listOf(MusicAccountPlaylist("p1", "Playlist 1", null, 3)), {}, emptyList(), {}, withLiked = false) } }
-        }
-        look("you")
-        compose.onNodeWithText("Liked Songs").performClick()
-        compose.onNodeWithText("Manage").performClick()
-        assertEquals(listOf("liked", "accounts"), opened)
     }
 
     @Test fun `More has the rest`() {
@@ -316,7 +343,7 @@ open class MusicUprightTest {
             Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
                 MusicPageBackdrop(art)
                 Column(Modifier.fillMaxSize().padding(top = 40.dp)) {
-                    MusicTopNavigation(MusicTab.LIBRARY, {}, state, "Someone", null, false, {}, {}, {}, {}, {}, {}, MusicBarButtons(), remember { FocusRequester() }, onBack = art.back.takeIf { back })
+                    MusicTopNavigation(MusicTab.LIBRARY, {}, state, null, false, {}, {}, {}, {}, {}, MusicBarButtons(), remember { FocusRequester() }, onBack = art.back.takeIf { back })
                     Box(Modifier.weight(1f)) { content(art) }
                     MusicMiniPlayer(state, {}, {})
                 }
@@ -330,7 +357,7 @@ open class MusicUprightTest {
             com.nuvio.tv.mobile.UnderBar("music", com.nuvio.tv.mobile.BarLook(com.nuvio.tv.mobile.BarStyle.EXPANDED)) { MusicTextTheme {
                 val state = MusicPlayer.state.value
                 com.nuvio.tv.mobile.MobileFootedPage({ MusicMiniPlayer(state, {}, {}) }) { Column(Modifier.fillMaxSize()) {
-                    MusicTopNavigation(MusicTab.LIBRARY, {}, state, "Someone", null, false, {}, {}, {}, {}, {}, {}, MusicBarButtons(), remember { FocusRequester() })
+                    MusicTopNavigation(MusicTab.LIBRARY, {}, state, null, false, {}, {}, {}, {}, {}, MusicBarButtons(), remember { FocusRequester() })
                     Box(Modifier.weight(1f)) { MusicLikedSongsScreen((1..19).map(::song), listOf(song(2)), {}, { _, _ -> }, remember { MusicPageArt() }) }
                 } }
             } }
@@ -396,7 +423,7 @@ open class MusicUprightTest {
         var tab = MusicTab.LIBRARY
         var added = 0
         show { MusicTextTheme { Column(Modifier.fillMaxSize().background(NuvioTheme.colors.Background).padding(top = 40.dp)) {
-            MusicTopNavigation(tab, { tab = it }, MusicPlayerStore.State(), "Someone", null, false, {}, {}, {}, {}, {}, {}, MusicBarButtons(), remember { FocusRequester() })
+            MusicTopNavigation(tab, { tab = it }, MusicPlayerStore.State(), null, false, {}, {}, {}, {}, {}, MusicBarButtons(), remember { FocusRequester() })
             MusicLibraryScreen(likedOnSpotify, emptyList(), emptyList(), null, emptyList(), emptyList(), emptyList(), {}, false, {}, {}, { added++ }, {}, {}, {}, {}, { _, _ -> }, {}, {})
         } } }
         repeat(20) { Thread.sleep(20); settle() }
@@ -540,7 +567,7 @@ open class MusicUprightTest {
                     Box(Modifier.fillMaxSize().padding(top = (STATUS_BAR / 2).dp).pageBackground(NuvioTheme.colors.Page)) {
                         MusicHeroBackdrop(hero)
                         Column(Modifier.fillMaxSize()) {
-                            MusicTopNavigation(MusicTab.HOME, {}, state, "Someone", null, false, {}, {}, {}, {}, {}, {}, MusicBarButtons(), remember { FocusRequester() })
+                            MusicTopNavigation(MusicTab.HOME, {}, state, null, false, {}, {}, {}, {}, {}, MusicBarButtons(), remember { FocusRequester() })
                             Box(Modifier.weight(1f)) {
                                 val shelf = HomeShelf("More From Twisted Sister", listOf(ShelfItem(title, "Twisted Sister", art, "v1", null), ShelfItem("Another", "Someone", art, "v2", null)))
                                 MusicHomeScreen(MusicHomeState(loading = false, shelves = listOf(shelf)), onShelfItemClick = { _, _ -> }, onHeroDetails = {}, onLoadMore = {}, onRetry = {}, hero = hero, recentSongs = (1..6).map(::song))
@@ -573,7 +600,7 @@ open class MusicUprightTest {
         look("party start $name end")
         assertEquals("Nothing about a TV", 0, compose.onAllNodesWithText("TV", substring = true).fetchSemanticsNodes().size)
         playing(song(3))
-        party.value = MusicPartyState(true, "http://192.168.100.100:45678/party/0123456789/", additions = 12, requireApproval = true, pending = (1..5).map { PartyPendingRequest("$it", song(it), "g", "Maximilian") })
+        party.value = MusicPartyState(true, "http://192.168.100.100:45678/party/0123456789/", additions = 12, guests = listOf("Alex", "Maximilian"))
         settle()
         look("party on $name")
         swipeUp()
@@ -594,25 +621,34 @@ open class MusicUprightTest {
         show { MusicTextTheme { Box(Modifier.padding(top = 40.dp)) {
             var settings by remember { mutableStateOf(false) }
             MusicTopNavigation(
-                MusicTab.HOME, {}, MusicPlayerStore.State(), "Someone", null, false, {}, {}, {}, { settings = true }, { opened++ }, {}, MusicBarButtons(), remember { FocusRequester() },
-                settings = if (settings) { { bar -> MusicSettingsScreen(bar, { settings = false }, {}) { MusicPartyAndAccount(false, "Someone", { settings = false; opened++ }) { settings = false } } } } else null
+                MusicTab.HOME, {}, MusicPlayerStore.State(), null, false, {}, {}, { settings = true }, { opened++ }, {}, MusicBarButtons(), remember { FocusRequester() },
+                settings = if (settings) { { bar -> MusicSettingsScreen(bar, { settings = false }, {}) { MusicPartyAndAccount(false, "Someone", it, { settings = false; opened++ }) { settings = false } } } } else null, inBar = true
             )
         } } }
-        assertEquals("Its own button only while one is on", 0, compose.onAllNodesWithContentDescription("Party").fetchSemanticsNodes().size)
+        assertEquals("Its own button only while one is on", 0, compose.onAllNodesWithContentDescription("Listening Party").fetchSemanticsNodes().size)
         tap("Music Settings")
         settle(15)
         touch.picture(compose, "$size top settings")
         compose.onNodeWithText("Someone").assertExists()
-        compose.onNodeWithText("Party").performClick()
+        compose.onNodeWithText("Listening Party").performClick()
         settle()
         assertEquals(1, opened)
         assertFalse(PhoneTvPages.isOpen)
         tv.value = tv.value.copy(connected = true, tv = tv.value.tvs.first(), now = TvState(party = OnTvParty(running = true)))
         settle()
-        tap("Party")
+        tap("Listening Party")
         assertEquals(1, opened)
         assertTrue(PhoneTvPages.isOpen && PhoneTvPages.party)
         PhoneTvPages.close()
+    }
+
+    @Test fun `your picture is there with the Contextual Menu Bar off too`() {
+        show { MusicTextTheme { Column(Modifier.padding(top = 40.dp)) { listOf(arts[0], null).forEach { picture ->
+            MusicTopNavigation(MusicTab.HOME, {}, MusicPlayerStore.State(), picture, false, {}, {}, {}, {}, {}, MusicBarButtons(), remember { FocusRequester() })
+        } } } }
+        repeat(20) { Thread.sleep(20); settle() }
+        look("top bar off")
+        assertEquals(2, compose.onAllNodesWithContentDescription("Music Settings").fetchSemanticsNodes().count { it.config.contains(androidx.compose.ui.semantics.SemanticsActions.OnClick) })
     }
 
     private companion object { const val STATUS_BAR = 104 }

@@ -88,6 +88,8 @@ internal object ToneWords {
         fun share(i: Int) = parts.getOrNull(i)?.trim()?.toFloatOrNull()?.takeIf { it in 0f..100f }?.div(100f)
         return when (text.substring(0, open).trim().lowercase()) {
             "hue", "pastel" -> {
+                val of = SkinHue.entries.firstOrNull { it.name.equals(parts.last().trim(), ignoreCase = true) } ?: SkinHue.OWN
+                if (of != SkinHue.OWN) return SkinTone.Pastel((share(0) ?: return null) * 100f, (share(1) ?: return null) * 100f, of = of).takeIf { parts.size == 3 && text.startsWith("pastel", ignoreCase = true) }
                 val turn = if (parts.size > 2) parts[2].trim().toFloatOrNull()?.takeIf { it in 0f..360f } ?: return null else 0f
                 val strong = share(0) ?: return null
                 val light = share(1) ?: return null
@@ -105,7 +107,7 @@ internal object ToneWords {
         SkinTone.Accent -> "accent"
         SkinTone.Ring -> "ring"
         is SkinTone.Hue -> "hue(${percent(tone.saturation)}, ${percent(tone.lightness)}${if (tone.turn == 0f) "" else ", ${number(tone.turn)}"})"
-        is SkinTone.Pastel -> "pastel(${number(tone.chroma)}, ${number(tone.tone)}${if (tone.turn == 0f) "" else ", ${number(tone.turn)}"})"
+        is SkinTone.Pastel -> "pastel(${number(tone.chroma)}, ${number(tone.tone)}${if (tone.of != SkinHue.OWN) ", ${tone.of.name.lowercase()}" else if (tone.turn == 0f) "" else ", ${number(tone.turn)}"})"
         is SkinTone.Mix -> "mix(${write(tone.from)}, ${write(tone.to)}, ${percent(tone.part)})"
         is SkinTone.Clear -> "clear(${write(tone.tone)}, ${percent(tone.alpha)})"
     }
@@ -156,6 +158,10 @@ private class ThemeReader(private val file: JsonObject) {
             drawerCorner = panel.size("corner", 0f, 48f, plain.drawerCorner),
             navFocus = menus.entry("highlighted"),
             navSelected = menus.entry("current"),
+            tab = menus.entry("tab"),
+            tabSelected = menus.entry("currentTab"),
+            menuIcon = menus.tone("rowIcon"),
+            followsArtwork = effects.flag("followsArtwork"),
             sideMenuPill = menus.flag("floating"),
             navIcon = menus.tone("icon"),
             overlayButton = art.tone("button") ?: plain.overlayButton,
@@ -290,7 +296,7 @@ private class ThemeWriter(private val spec: SkinSpec) {
         }
         putJsonObject("quickPanel") { number("dim", spec.drawerScrim * 100f); number("corner", spec.drawerCorner.value) }
         putJsonObject("menus") {
-            entry("highlighted", spec.navFocus); entry("current", spec.navSelected); tone("icon", spec.navIcon); put("floating", spec.sideMenuPill)
+            entry("highlighted", spec.navFocus); entry("current", spec.navSelected); entry("tab", spec.tab); entry("currentTab", spec.tabSelected); tone("rowIcon", spec.menuIcon); tone("icon", spec.navIcon); put("floating", spec.sideMenuPill)
         }
         putJsonObject("overArtwork") {
             tone("button", spec.overlayButton); tone("ink", spec.overlayInk); tone("edge", spec.overlayEdge); tone("raised", spec.overlayRaised)
@@ -298,7 +304,7 @@ private class ThemeWriter(private val spec: SkinSpec) {
         putJsonObject("controls") { tone("edge", spec.controlRim); tone("ring", spec.controlFocusRing) }
         spec.pages?.run { putJsonObject("pages") { tone("card", card); tone("raised", raised); tone("highlight", focus); tone("line", line); tone("track", track) } }
         putJsonObject("effects") {
-            put("glow", spec.glow); put("outlinedTabs", spec.outlinedTabs); put("litPages", spec.litPages); put("softRows", spec.softRows)
+            put("glow", spec.glow); put("outlinedTabs", spec.outlinedTabs); put("litPages", spec.litPages); put("softRows", spec.softRows); put("followsArtwork", spec.followsArtwork)
             put("appTiles", spec.appTiles.name.lowercase())
         }
         spec.pageLight?.let { light ->

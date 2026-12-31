@@ -329,8 +329,6 @@
     <string name="music_phone_starting">"A iniciar a ligação ao telemóvel…"</string>
     <string name="music_or_type_here">"Ou escreva aqui"</string>
     <string name="music_navidrome_playlist">"Playlist Navidrome"</string>
-    <string name="music_party_more_waiting">"+%1$d em espera"</string>
-    <string name="music_party_approval_on">"Aprovação: ligada"</string>
     <string name="music_party_start_title">"Iniciar uma festa de audição"</string>
     <string name="music_party_queue_starts">"A fila começa quando um convidado adicionar algo."</string>
     <string name="music_party_open_guests">"Aberta a convidados"</string>
@@ -339,14 +337,12 @@
     <string name="music_party_connect_wifi">"Ligue a TV a Wi-Fi ou Ethernet."</string>
     <string name="music_party_end">"Terminar festa"</string>
     <string name="music_party_added_count">"%1$d adicionadas"</string>
-    <string name="music_party_requests">"Pedidos"</string>
     <string name="music_party_nothing_queued">"Nada na fila. Os convidados podem adicionar a próxima."</string>
     <string name="music_party_lock">"Bloquear"</string>
     <string name="music_party_no_network">"Sem endereço de rede"</string>
     <string name="music_party_step_scan_help">"Aponte a câmara de um telemóvel à TV."</string>
     <string name="music_party_locked_status">"Adições bloqueadas"</string>
     <string name="music_party_start_help">"Os convidados leem um código QR, pesquisam o catálogo de música no telemóvel e adicionam músicas à fila desta TV. Não é necessária app nem conta."</string>
-    <string name="music_party_approve_decline">"Aprovar ou recusar"</string>
     <string name="music_party_scan_join">"Ler para entrar"</string>
     <string name="music_party_qr">"Código QR para entrar na festa"</string>
     <string name="music_party_waiting_first">"A aguardar a primeira música."</string>
@@ -355,7 +351,6 @@
     <string name="music_party_select_trash">"Selecione para reproduzir · lixo para remover"</string>
     <string name="music_party_step_add_help">"Vai para a fila partilhada."</string>
     <string name="music_party_clear_up_next">"Limpar a seguir"</string>
-    <string name="music_party_approval_off">"Aprovação: desligada"</string>
     <string name="music_new_qr">"Novo QR"</string>
     <string name="music_phone_wifi_help">"Só acessível na mesma rede Wi-Fi. Este link expira após cinco minutos."</string>
     <string name="music_phone_scan_help">"Leia o código e preencha o formulário no telemóvel. A TV também guarda o formulário escrito."</string>
@@ -385,8 +380,6 @@
     <string name="music_discover_fans_sub">"Artistas próximos dos que ouve e que ainda não ouviu"</string>
     <string name="music_screen_youtube_account">"Conta YouTube Music"</string>
     <string name="music_navidrome_albums">"Álbuns"</string>
-    <string name="music_party_approve">"Aprovar %1$s"</string>
-    <string name="music_party_decline">"Recusar %1$s"</string>
     <plurals name="music_track_count">
         <item quantity="one">"%1$d faixa"</item>
         <item quantity="many">"%1$d faixas"</item>
@@ -444,7 +437,6 @@
     <string name="music_navidrome_saved">"\"%1$s\" guardado na Biblioteca."</string>
     <string name="music_link_expired">"O link do telemóvel expirou. Mostre um novo código QR."</string>
     <string name="music_no_network">"Nenhum endereço de rede encontrado. Ligue a TV a Wi-Fi ou Ethernet."</string>
-    <string name="music_party_added_by">"Adicionada por %1$s"</string>
     <string name="music_party_remove_queue">"Remover da fila"</string>
     <string name="music_player_no_radio">"Não foram encontradas faixas de rádio."</string>
     <string name="music_player_playback_failed">"Falha na reprodução: %1$s"</string>

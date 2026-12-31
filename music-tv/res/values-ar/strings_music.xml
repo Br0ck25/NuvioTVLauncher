@@ -6,7 +6,7 @@
     <string name="music_tab_local">المحلية</string>
     <string name="music_tab_search">بحث</string>
     <string name="music_sidebar_webdav">WebDAV</string>
-    <string name="music_sidebar_party">حفلة</string>
+    <string name="music_sidebar_party">حفلة الاستماع</string>
     <string name="music_sidebar_integrations">التكاملات</string>
     <string name="music_sidebar_settings">الإعدادات</string>
     <string name="music_section_jump_back_in">متابعة الاستماع</string>
@@ -280,9 +280,7 @@
     <string name="music_navidrome_playlist">"قائمة تشغيل Navidrome"</string>
     <string name="music_webdav_connect_button">"اتصال"</string>
     <string name="music_refresh">"تحديث"</string>
-    <string name="music_party_more_waiting">"‏+%1$d في الانتظار"</string>
     <string name="music_party_unlock">"إلغاء القفل"</string>
-    <string name="music_party_approval_on">"الموافقة: مفعّلة"</string>
     <string name="music_party_start_title">"ابدأ حفلة استماع"</string>
     <string name="music_party_queue_starts">"تبدأ قائمة الانتظار عندما يضيف ضيف شيئًا."</string>
     <string name="music_party_open_guests">"مفتوح للضيوف"</string>
@@ -292,7 +290,6 @@
     <string name="music_party_connect_wifi">"وصّل التلفاز بـ Wi-Fi أو Ethernet."</string>
     <string name="music_party_end">"إنهاء الحفلة"</string>
     <string name="music_party_added_count">"تمت إضافة %1$d"</string>
-    <string name="music_party_requests">"الطلبات"</string>
     <string name="music_party_nothing_queued">"لا شيء في قائمة الانتظار. يمكن للضيوف إضافة التالي."</string>
     <string name="music_party_lock">"قفل"</string>
     <string name="music_party_no_network">"لا يوجد عنوان شبكة"</string>
@@ -301,7 +298,6 @@
     <string name="music_party_locked_status">"الإضافات مقفلة"</string>
     <string name="music_party_start_help">"يمسح الضيوف رمز QR واحدًا، ويبحثون في كتالوج الموسيقى على هواتفهم، ويضيفون أغانٍ إلى قائمة هذا التلفاز. لا حاجة لتطبيق أو حساب."</string>
     <string name="music_party_start_help_touch">"يمسح الضيوف الرمز المعروض على هذا الهاتف، ويبحثون في كتالوج الموسيقى على هواتفهم، ويضيفون أغانٍ إلى القائمة. لا حاجة لتطبيق أو حساب."</string>
-    <string name="music_party_approve_decline">"وافق أو ارفض"</string>
     <string name="music_party_scan_join">"مسح للانضمام"</string>
     <string name="music_party_skip">"تخطي"</string>
     <string name="music_party_qr">"رمز QR للانضمام إلى الحفلة"</string>
@@ -311,7 +307,6 @@
     <string name="music_party_select_trash">"اختر للتشغيل · سلة المهملات للإزالة"</string>
     <string name="music_party_step_add_help">"تصل إلى قائمة الانتظار المشتركة."</string>
     <string name="music_party_clear_up_next">"مسح التالي"</string>
-    <string name="music_party_approval_off">"الموافقة: متوقفة"</string>
     <string name="music_new_qr">"رمز QR جديد"</string>
     <string name="music_phone_wifi_help">"يمكن الوصول فقط عبر نفس شبكة Wi-Fi. تنتهي صلاحية هذا الرابط بعد خمس دقائق."</string>
     <string name="music_done">"تم"</string>
@@ -346,8 +341,6 @@
     <string name="music_navidrome_albums">"الألبومات"</string>
     <string name="music_navidrome_playlists">"قوائم التشغيل"</string>
     <string name="music_play">"يلعب"</string>
-    <string name="music_party_approve">"الموافقة على %1$s"</string>
-    <string name="music_party_decline">"رفض %1$s"</string>
     <string name="music_back">"خلف"</string>
     <plurals name="music_track_count">
         <item quantity="one">"%1$d مقطع"</item>
@@ -398,7 +391,9 @@
     <string name="music_navidrome_connected_as">"متصل كـ %1$s"</string>
     <string name="music_link_expired">"انتهت صلاحية رابط الهاتف. إظهار رمز الاستجابة السريعة الجديد."</string>
     <string name="music_no_network">"لم يتم العثور على عنوان الشبكة. قم بتوصيل التلفزيون بشبكة Wi-Fi أو Ethernet."</string>
-    <string name="music_party_added_by">"تمت الإضافة بواسطة %1$s"</string>
+    <string name="music_party_join_host">"انضم إلى حفلة استماع %1$s"</string>
+    <string name="music_party_join_host_help">"أضف الأغاني من Spotify لديك"</string>
+    <string name="music_party_playlist_name">"حفلة استماع %1$s، %2$s"</string>
     <string name="music_party_remove_queue">"إزالة من قائمة الانتظار"</string>
     <string name="music_player_no_radio">"لم يتم العثور على مسارات الراديو."</string>
     <string name="music_player_playback_failed">"فشل التشغيل: %1$s"</string>
@@ -556,4 +551,19 @@
     <string name="music_latest_release">"أحدث إصدار"</string>
     <string name="music_about_artist">"نبذة عن الفنان"</string>
     <string name="music_more_from">"المزيد من %1$s"</string>
+    <string name="music_more_info">"مزيد من المعلومات"</string>
+    <string name="music_party_starts_with">تبدأ بأغنية %1$s وقائمة الانتظار لديك.</string>
+    <string name="music_party_options">خيارات حفلة الاستماع</string>
+    <string name="music_party_join">انضم إلى الحفلة</string>
+    <string name="music_party_my_playlist">قائمتي</string>
+    <string name="music_party_bring_playlist">أحضر قائمتك</string>
+    <string name="music_party_bring_playlist_help">الصق رابط إحدى قوائمك على Spotify. تظهر أغانيها هنا، وتضيفها بلمسة واحدة.</string>
+    <string name="music_party_playlist_link">رابط القائمة</string>
+    <string name="music_party_show_songs">عرض أغانيّ</string>
+    <string name="music_party_playlist_failed">تعذّر فتح هذه القائمة. تأكد من أنها عامة، ثم انسخ الرابط مرة أخرى.</string>
+    <string name="music_party_other_playlist">استخدام قائمة أخرى</string>
+    <string name="music_party_in_queue">%1$s في قائمة الانتظار</string>
+    <string name="music_party_add_failed">تعذّرت إضافة %1$s. جرّب أغنية أخرى.</string>
+    <string name="music_party_vote_skip">صوّت للتخطي</string>
+    <string name="music_party_voted">لقد صوّتّ للتخطي</string>
 </resources>

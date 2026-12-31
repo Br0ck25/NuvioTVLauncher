@@ -1,5 +1,6 @@
 package com.nuvio.tv.core.tvlink
 
+import com.nuvio.tv.core.party.PartyChatGuest
 import com.nuvio.tv.core.party.ActiveParty
 import com.nuvio.tv.core.party.PartyChat
 import com.nuvio.tv.core.party.PartyChatMessage
@@ -13,6 +14,7 @@ import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -25,12 +27,13 @@ class TvWatchPartyTest {
     private val state = MutableStateFlow(PartyUiState())
     private val said = MutableStateFlow<List<PartyChatMessage>>(emptyList())
     private val canUse = MutableStateFlow(true)
-    private val chat = mockk<PartyChat> { every { messages } returns said }
+    private val chat = mockk<PartyChat> { every { log } returns said }
     private val repository = mockk<PartyRepository> {
         every { state } returns this@TvWatchPartyTest.state
         every { available } returns MutableStateFlow(true)
         every { canUse } returns this@TvWatchPartyTest.canUse
         every { chat } returns this@TvWatchPartyTest.chat
+        every { guests } returns MutableStateFlow(listOf(PartyChatGuest("Alex", "m1")))
     }
     private val tv = TvWatchParty(repository)
 
@@ -78,6 +81,17 @@ class TvWatchPartyTest {
         assertEquals(listOf("id:1", "id:3"), behind.messages.map { it.key })
         assertEquals(1, behind.waiting)
         assertEquals(3, tv.look(player(movie, at = 500)).messages.size)
+    }
+
+    @Test fun `the phone gets where guests chat from, for this party only, and a reaction as one`() = runBlocking {
+        inParty()
+        said.value = listOf(message(1, at = 0).copy(reaction = true))
+        val tv = TvWatchParty(repository) { "http://tv/chat/x/" }
+        tv.changes.first { tv.look(null).guestLink != null }
+        assertEquals("http://tv/chat/x/", tv.look(null).guestLink)
+        assertTrue(tv.look(null).messages.single().reaction)
+        state.value = PartyUiState(state.value.party!!.copy(id = "q"))
+        assertEquals(null, tv.look(null).guestLink)
     }
 
     @Test fun `a guest at this TV is named, and is not you`() {

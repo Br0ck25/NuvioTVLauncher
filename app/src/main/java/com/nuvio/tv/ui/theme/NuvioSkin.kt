@@ -95,6 +95,13 @@ class NuvioSkin(
     /** The highlighted entry of a menu, and the page you are on in the side menu. Null: Classic's colours. */
     val navFocus: SkinNavEntry? = null,
     val navSelected: SkinNavEntry? = null,
+    /** A tab at rest and the one you are on. Null: the card colour, and [navSelected]. */
+    val tab: SkinNavEntry? = null,
+    val tabSelected: SkinNavEntry? = null,
+    /** Icons of a menu's rows, and of Settings in the side menu; null: the colour of the text beside them. */
+    val menuIcon: Color? = null,
+    /** The shared parts take their colours from the highlighted picture ([ArtworkAccent]). */
+    val followsArtwork: Boolean = false,
     /** The classic side menu floats over the page as one long pill, instead of standing beside it on a bar. */
     val sideMenuPill: Boolean = false,
     /** Icons of the closed side menu; null: Classic's grey. */
@@ -125,6 +132,9 @@ class NuvioSkin(
     val headings: FontFamily? = null,
     val parts: SkinParts = SkinParts()
 ) {
+    /** The highlight's ring in this skin's colours. */
+    internal val ringStyle by lazy { createFocusRingStyle(palette) }
+
     /** What a page is painted with. */
     fun page(background: Color): Brush = pageLight?.brush(background) ?: SolidColor(background)
 }
@@ -184,6 +194,10 @@ data class SkinSpec(
     val drawerCorner: Dp = NuvioRadii.tokens.xl,
     val navFocus: SkinNavSpec? = null,
     val navSelected: SkinNavSpec? = null,
+    val tab: SkinNavSpec? = null,
+    val tabSelected: SkinNavSpec? = null,
+    val menuIcon: SkinTone? = null,
+    val followsArtwork: Boolean = false,
     val sideMenuPill: Boolean = false,
     val navIcon: SkinTone? = null,
     val overlayButton: SkinTone = SkinTone.Fixed(Color.Black.copy(alpha = 0.35f)),
@@ -244,6 +258,10 @@ object NuvioSkins {
             drawerCorner = spec.drawerCorner,
             navFocus = spec.navFocus?.entry(stands = true),
             navSelected = spec.navSelected?.entry(stands = false),
+            tab = spec.tab?.entry(stands = false),
+            tabSelected = spec.tabSelected?.entry(stands = false),
+            menuIcon = spec.menuIcon?.color()?.let { on?.text(it) ?: it },
+            followsArtwork = spec.followsArtwork,
             sideMenuPill = spec.sideMenuPill,
             navIcon = spec.navIcon?.color(),
             overlayButton = overlay,
@@ -360,26 +378,27 @@ private val GLASS = run {
 }
 
 /**
- * Material 3 Expressive as Android draws it (docs/THEMES.md): soft pastels on surfaces tinted with the accent's hue, never
- * plain grey. Solid, with no edges; the highlight is a filled shape in the light pastel. The side menu is a pill of
- * the same pastel, darker, with a lighter spot on the page you are on. Tones and chroma follow Google's 2025 colour spec, dark, Expressive.
+ * Material 3 as a Pixel draws it in the dark (docs/THEMES.md): nearly black surfaces with a breath of colour, and pastels
+ * only on what stands out. Each part has a hue of its own: the side menu and the highlight the accent's, tabs the one
+ * beside it, menus and Settings the one across from it. Large areas stay under a chroma of 10: a TV shows them far stronger.
  */
 private val MATERIAL = run {
-    val primary = SkinTone.Pastel(30f, 82f)
-    val onPrimary = SkinTone.Pastel(36f, 20f)
-    val primaryContainer = SkinTone.Pastel(31f, 37f)
-    val surface = SkinTone.Pastel(12f, 6f)
-    val surfaceContainer = SkinTone.Pastel(18f, 13f)
-    val surfaceHigh = SkinTone.Pastel(22f, 19f)
-    val surfaceHighest = SkinTone.Pastel(24f, 25f)
-    val onSurfaceVariant = SkinTone.Pastel(16f, 82f)
-    val outline = SkinTone.Pastel(18f, 66f)
-    val line = SkinTone.Clear(outline, 0.35f)
+    fun near(chroma: Float, tone: Float) = SkinTone.Pastel(chroma, tone, of = SkinHue.NEAR)
+    fun far(chroma: Float, tone: Float) = SkinTone.Pastel(chroma, tone, of = SkinHue.FAR)
+    val primary = SkinTone.Pastel(28f, 82f)
+    val primaryContainer = SkinTone.Pastel(22f, 32f)
+    val surface = SkinTone.Pastel(4f, 4f)
+    val surfaceContainer = SkinTone.Pastel(7f, 11f)
+    val surfaceHigh = SkinTone.Pastel(8f, 16f)
+    val surfaceHighest = SkinTone.Pastel(9f, 21f)
+    val onSurfaceVariant = SkinTone.Pastel(8f, 82f)
+    val outline = SkinTone.Pastel(9f, 66f)
+    val line = SkinTone.Clear(outline, 0.3f)
     SkinSpec(
         palette = SkinPaletteSpec(
             accent = primary,
-            accent2 = SkinTone.Pastel(30f, 82f, turn = 60f),
-            onAccent = onPrimary,
+            accent2 = near(30f, 82f),
+            onAccent = SkinTone.Pastel(32f, 20f),
             ring = primary,
             highlight = primaryContainer,
             background = surface,
@@ -394,14 +413,19 @@ private val MATERIAL = run {
         textTertiary = outline,
         inset = surfaceHigh,
         softRows = true,
-        // The side menu is Material's vibrant toolbar: a pill in the accent's own container colour.
-        panel = SkinPanelSpec(fill = SkinPaint(surfaceContainer), fillResting = SkinPaint(SkinTone.Pastel(30f, 32f))),
+        panel = SkinPanelSpec(fill = SkinPaint(far(9f, 12f)), fillResting = SkinPaint(surfaceContainer), fillInPage = SkinPaint(surfaceContainer)),
         drawerScrim = 0.6f,
         drawerCorner = 28.dp,
-        navFocus = SkinNavSpec(fill = primary, content = onPrimary),
-        navSelected = SkinNavSpec(fill = SkinTone.Pastel(36f, 47f), content = SkinTone.Pastel(6f, 98f)),
+        // The text is not darker than this: a solid logo in it (a pinned app's) looks black on a TV.
+        navFocus = SkinNavSpec(fill = primary, content = SkinTone.Pastel(44f, 32f)),
+        navSelected = SkinNavSpec(fill = SkinTone.Pastel(22f, 30f), content = SkinTone.Pastel(20f, 92f)),
+        // The tab you are on is a middle tone, so that only the highlight is light.
+        tab = SkinNavSpec(fill = near(12f, 18f), content = near(14f, 90f)),
+        tabSelected = SkinNavSpec(fill = near(34f, 44f), content = near(10f, 97f)),
+        menuIcon = far(30f, 80f),
+        followsArtwork = true,
         sideMenuPill = true,
-        navIcon = SkinTone.Pastel(26f, 88f),
+        navIcon = SkinTone.Pastel(10f, 88f),
         overlayButton = SkinTone.Clear(surfaceContainer, 0.92f),
         controlFocusRing = primary,
         pages = SkinPagesSpec(card = surfaceHigh, raised = surfaceHighest, focus = primaryContainer, line = line, track = SkinTone.Clear(outline, 0.45f)),

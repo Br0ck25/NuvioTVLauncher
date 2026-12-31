@@ -1,45 +1,43 @@
 package com.nuvio.tv.youtube
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.EmojiEvents
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.LiveTv
-import androidx.compose.material.icons.filled.MusicNote
-import androidx.compose.material.icons.filled.Newspaper
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.SlowMotionVideo
-import androidx.compose.material.icons.filled.SportsEsports
-import androidx.compose.material.icons.filled.Subscriptions
-import androidx.compose.material.icons.filled.VideoLibrary
+import androidx.compose.runtime.key
+import com.nuvio.tv.mobile.rememberIsCompact
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.nuvio.tv.mobile.AppBarPages
+import com.nuvio.tv.mobile.AppBarColors
+import com.nuvio.tv.mobile.AppLibraryIcon
 import com.nuvio.tv.mobile.AppMark
+import com.nuvio.tv.mobile.AppSearchIcon
+import com.nuvio.tv.mobile.NuTubeMark
 import com.nuvio.tv.mobile.AppPage
+import com.nuvio.tv.ui.components.MenuHomeIcon
 import com.nuvio.tv.ui.navigation.Screen
 
-private val YtTab.icon: ImageVector get() = when (this) {
-    YtTab.HOME -> Icons.Default.Home
-    YtTab.SUBSCRIPTIONS -> Icons.Default.Subscriptions
-    YtTab.LIBRARY -> Icons.Default.VideoLibrary
-    YtTab.LIVE -> Icons.Default.LiveTv
-    YtTab.MUSIC -> Icons.Default.MusicNote
-    YtTab.GAMING -> Icons.Default.SportsEsports
-    YtTab.NEWS -> Icons.Default.Newspaper
-    YtTab.SPORTS -> Icons.Default.EmojiEvents
-    YtTab.SHORTS -> Icons.Default.SlowMotionVideo
+/** nuTube's pages in a phone's bar: Home, Search and Library. Its other tabs are chips at the top of its page. */
+@Composable
+internal fun NuTubeBarPages(state: YtUiState, search: NuTubeSearchState, onTab: (YtTab) -> Unit) {
+    val searching = search.expanded || state.search != null
+    AppBarPages(Screen.YouTube.route, NuTubeMark, AppBarColors.NuTube, listOf(
+        AppPage(stringResource(R.string.nutube_tab_home), MenuHomeIcon, !searching && state.tab == YtTab.HOME, AppMark.CORNER),
+        AppPage(stringResource(R.string.nav_search), AppSearchIcon, searching, AppMark.LENS),
+        AppPage(stringResource(R.string.library_title), AppLibraryIcon, !searching && state.tab == YtTab.LIBRARY, AppMark.CARD),
+    )) { place -> when (place) { 0 -> onTab(YtTab.HOME); 1 -> search.open(); else -> onTab(YtTab.LIBRARY) } }
 }
 
-/** nuTube's pages in a phone's bar: Home, Search, then its other [tabs] in the order you gave them. */
+/** Which of the Library's lists ([LIBRARY_LISTS]) is open, whole. */
 @Composable
-internal fun NuTubeBarPages(tabs: List<YtTab>, state: YtUiState, search: NuTubeSearchState, onTab: (YtTab) -> Unit) {
-    val searching = search.expanded || state.search != null
-    val order: List<YtTab?> = tabs.filter { it == YtTab.HOME } + null + tabs.filter { it != YtTab.HOME } // null: Search
-    AppBarPages(Screen.YouTube.route, Icons.Default.PlayArrow, order.map { tab ->
-        if (tab == null) AppPage(stringResource(R.string.nav_search), Icons.Default.Search, searching, AppMark.LENS)
-        else AppPage(stringResource(tab.titleRes), tab.icon, !searching && state.tab == tab, AppMark.CORNER.takeIf { tab == YtTab.HOME })
-    }) { place -> order[place].let { if (it == null) search.open() else onTab(it) } }
+internal fun YtUiState.openList(): YtYours? = if (tab != YtTab.LIBRARY || subTitle == null) null else LIBRARY_LISTS.firstOrNull { stringResource(it.titleRes) == subTitle }
+
+/** The chips at the top of nuTube while the bar has its pages: its other [tabs], or on Library its lists. */
+@Composable
+internal fun NuTubeChips(state: YtUiState, tabs: List<YtTab>, onTab: (YtTab) -> Unit, onHold: (YtTab) -> Unit, onList: (YtYours) -> Unit) {
+    val list = state.openList()
+    if (state.tab != YtTab.LIBRARY) tabs.forEach { tab -> key(tab) { TabChip(tab.label(), selected = state.tab == tab, onLongClick = { onHold(tab) }) { onTab(tab) } } }
+    else if (state.signedIn) LIBRARY_LISTS.forEach { key(it) { TabChip(stringResource(it.titleRes), selected = it == list) { onList(it) } } }
 }
+
+/** A tab's name: Subscriptions is "Subs" on a phone. */
+@Composable
+internal fun YtTab.label(): String = stringResource(if (this == YtTab.SUBSCRIPTIONS && rememberIsCompact()) R.string.nutube_tab_subs else titleRes)

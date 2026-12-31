@@ -163,6 +163,7 @@
     <string name="nutube_skip_notice_sub">"הודעה קצרה כמו \"דילגנו על: חסות\""</string>
     <string name="nutube_needs_account">"דורש חשבון מחובר"</string>
     <string name="nutube_tab_subscriptions">"מינויים"</string>
+    <string name="nutube_tab_subs">"מינויים"</string>
     <string name="nutube_tab_shorts">"Shorts"</string>
     <string name="nutube_sign_in">"התחברות"</string>
     <string name="nutube_sign_in_title">"קישור חשבון YouTube"</string>
@@ -202,7 +203,6 @@
     <string name="nutube_remove_from_history">הסרה מהיסטוריית הצפייה</string>
     <string name="nutube_history_not_removed">YouTube לא הסיר אותו. נסו שוב בעוד רגע.</string>
     <string name="nutube_when_it_ends">כשהסרטון מסתיים</string>
-    <string name="nutube_you">אזור אישי</string>
     <string name="nutube_watch_later">לצפייה בהמשך</string>
     <string name="nutube_liked_videos">סרטונים שאהבתי</string>
     <string name="nutube_new_videos">סרטונים חדשים</string>

@@ -1,5 +1,7 @@
 package com.nuvio.tv.youtube
 
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.hasText
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -227,11 +229,11 @@ class NuTubeRemoteKeysTest {
     }
 
     @Test
-    fun `search comes first, then the tabs, then the profile and the gear`() {
+    fun `search comes first, then the tabs, then the profile`() {
         show(YtUiState(rows = listOf(row("A"))))
         press(Key.DirectionUp)
         val search = compose.onNode(hasContentDescription("Search")).fetchSemanticsNode().boundsInRoot
-        val gear = compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.ContentDescription))
+        val profile = compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.ContentDescription))
             .fetchSemanticsNodes().maxBy { it.boundsInRoot.left }.boundsInRoot
         assertEquals("Home", focused())
         assertTrue(search.right <= focusedBounds().left)
@@ -240,16 +242,53 @@ class NuTubeRemoteKeysTest {
         press(Key.DirectionRight)
         assertEquals("Home", focused())
         val names = mutableListOf<String>()
-        repeat(YtTab.entries.size + 1) {
+        repeat(YtTab.entries.size) {
             press(Key.DirectionRight)
             names += focused()
         }
-        assertEquals("every tab, then the profile and the gear: $names", gear, focusedBounds())
-        assertEquals(listOf("You", "nuTube Settings"), names.takeLast(2))
-        assertEquals(YtTab.entries.size + 1, names.distinct().size)
+        assertEquals("every tab, then the profile: $names", profile, focusedBounds())
+        assertEquals(YtTab.entries.size, names.distinct().size)
         // And back, through the tabs that had scrolled out of sight.
-        press(Key.DirectionLeft, times = YtTab.entries.size + 2)
+        press(Key.DirectionLeft, times = YtTab.entries.size + 1)
         assertEquals("Search", focused())
+    }
+
+    private fun settingsFromPicture(name: String, pick: () -> Unit, open: () -> Unit) {
+        viewModel.bellNew.value = true
+        settle()
+        open()
+        tablet.picture(compose, "$name-settings")
+        compose.onNodeWithText("Account").assertExists()
+        pick()
+        settle()
+        assertEquals(YtYours.BELL, viewModel._state.value.yours)
+        tablet.picture(compose, "$name-bell")
+    }
+
+    @Test
+    fun `your picture opens the settings, with notifications under your account`() {
+        show(YtUiState(rows = listOf(row("A"))))
+        settingsFromPicture("tv-nutube", pick = {
+            compose.onNodeWithText("Account").performKeyInput { pressKey(Key.DirectionDown) }
+            settle()
+            compose.onNode(hasText("Notifications") and isFocused()).performKeyInput { pressKey(Key.DirectionCenter) }
+        }) {
+            press(Key.DirectionUp)
+            press(Key.DirectionRight, times = YtTab.entries.size)
+            assertEquals("nuTube Settings", focused())
+            tablet.picture(compose, "tv-nutube-picture")
+            press(Key.DirectionCenter)
+            compose.onNode(hasText("Account") and isFocused()).assertExists()
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land-mdpi")
+    fun `the same on a tablet held sideways`() {
+        tablet.touch()
+        onTablet = true
+        show(YtUiState(rows = listOf(row("A"))))
+        settingsFromPicture("tablet-nutube", pick = { compose.onNodeWithText("Notifications").performClick() }) { compose.onNode(hasContentDescription("nuTube Settings") and hasClickAction()).performClick(); settle() }
     }
 
     private fun showChannel() {

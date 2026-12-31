@@ -160,6 +160,7 @@
     <string name="nutube_skip_notice_sub">"Pesan singkat seperti \"Dilewati: Sponsor\""</string>
     <string name="nutube_needs_account">"Memerlukan akun yang sudah masuk"</string>
     <string name="nutube_tab_subscriptions">"Subscription"</string>
+    <string name="nutube_tab_subs">"Subs"</string>
     <string name="nutube_tab_gaming">"Gaming"</string>
     <string name="nutube_tab_shorts">"Shorts"</string>
     <string name="nutube_sign_in">"Masuk"</string>
@@ -200,7 +201,6 @@
     <string name="nutube_remove_from_history">Hapus dari histori tontonan</string>
     <string name="nutube_history_not_removed">YouTube tidak menghapusnya. Coba lagi sebentar lagi.</string>
     <string name="nutube_when_it_ends">Saat berakhir</string>
-    <string name="nutube_you">Anda</string>
     <string name="nutube_watch_later">Tonton Nanti</string>
     <string name="nutube_liked_videos">Video yang Disukai</string>
     <string name="nutube_new_videos">Video Baru</string>

@@ -43,13 +43,16 @@ import androidx.compose.material.icons.filled.SkipPrevious
 import androidx.compose.material.icons.filled.Tv
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -121,8 +124,14 @@ internal object PhoneTvPages {
         if (box != null && !isOpen) { isOpen = true; byBox = true } else if (box == null && byBox) close()
     }
 
-    /** The page shows [TvPartyPage] over what plays. */
+    /** [MobileOnTvBar] was closed with its X: it comes back the next time the app starts. */
+    var barClosed by mutableStateOf(false)
+
+    /** The page shows [TvListeningPartyPage] though the TV plays nothing. */
     var party by mutableStateOf(false)
+
+    /** The tab last tapped in [TvCompanion]: the phone lets go of the TV while its app is away, and comes back to the same one. */
+    var tab: TvTab? = null
 
     /** The page shows the TVs to choose from while one is connected. */
     var picking by mutableStateOf(false)
@@ -138,10 +147,18 @@ internal object PhoneTvPages {
         isOpen = true
     }
 
+    /** The TVs to choose from, also when there is only one. */
+    fun openList() {
+        page = null
+        picking = true
+        isOpen = true
+    }
+
     /** The party in the TV's Music, connecting first when needed. */
     fun openParty() {
         open(Screen.Music.route)
         party = true
+        tab = TvTab.PARTY
     }
 
     /** The TV said yes. */
@@ -158,6 +175,7 @@ internal object PhoneTvPages {
         PhoneTvLink.state.value.now.typing?.let { typed = it.number }
         party = false
         picking = false
+        tab = null
         PhoneBoxLink.cancel()
         // Closed before the TV said yes: the phone stops waiting.
         PhoneTvLink.state.value.let { if (it.tv != null && !it.connected && (it.code != null || it.problem != null)) PhoneTvLink.disconnect() }
@@ -168,18 +186,29 @@ internal object PhoneTvPages {
 @Composable
 internal fun rememberTvNearby(): Boolean = PhoneTvLink.state.collectAsStateWithLifecycle().value.anyAwake
 
-/** Whether [MobileOnTvBar] is there: hidden with its X, only while a TV is in use. */
+/** Whether [MobileOnTvBar] is there: hidden with its X until the app starts again, then only while a TV is in use. */
 @Composable
 internal fun rememberTvBarShown(): Boolean {
     val state by PhoneTvLink.state.collectAsStateWithLifecycle()
-    return state.anyAwake && (state.tv != null || MobileAppBar.showsTv(LocalContext.current))
+    return state.anyAwake && (state.tv != null || !PhoneTvPages.barClosed)
 }
 
-/** In More while there is a TV but no [MobileOnTvBar] (hidden, or the TVs are in standby): the way to connect all the same. */
+/** A new start of the app has the bar again, though Android may have kept the app itself running. Turning the phone or coming back from another app is no new start. */
 @Composable
-internal fun MobileTvRow(close: (then: () -> Unit) -> Unit) {
+internal fun TvBarClosedEffect() {
+    var closed by rememberSaveable { mutableStateOf(false) }
+    DisposableEffect(Unit) { PhoneTvPages.barClosed = closed; onDispose { } }
+    LaunchedEffect(Unit) { snapshotFlow { PhoneTvPages.barClosed }.collect { closed = it } }
+}
+
+/** At the top of More while there is a TV but no [MobileOnTvBar] (hidden, or the TVs are in standby): the way to connect all the same. */
+@Composable
+internal fun MobileTvButton(close: (then: () -> Unit) -> Unit) {
     val state by PhoneTvLink.state.collectAsStateWithLifecycle()
-    if (state.any && !rememberTvBarShown()) MobileSheetRow(stringResource(R.string.tv_link_play_on_tv), onClick = { close { PhoneTvPages.open() } }) { Icon(Icons.Default.Tv, null, tint = NuvioTheme.colors.TextSecondary) }
+    if (state.any && !rememberTvBarShown()) NuvioActionButton(
+        stringResource(R.string.tv_link_play_on_tv), { close { PhoneTvPages.openList() } },
+        Modifier.padding(end = NuvioTheme.spacing.xl).widthIn(max = 148.dp), icon = Icons.Default.Tv, compact = true, maxLines = 2,
+    )
 }
 
 @Composable
@@ -198,6 +227,7 @@ internal fun PhoneTvLinkEffect(nav: NavHostController, onOpenMusic: () -> Unit) 
         PhoneTvLink.appOpened(context)
         onStopOrDispose { PhoneTvLink.appClosed() }
     }
+    TvBarClosedEffect()
     val state by PhoneTvLink.state.collectAsStateWithLifecycle()
     VideoMovesEffect(state, nav)
     LaunchedEffect(state.connected) { if (state.connected) PhoneTvPages.connected() }
@@ -275,9 +305,10 @@ private val TV_FOUND_ICON = 24.dp
 internal fun MobileOnTvBar(page: String?, introduced: Boolean) {
     val state by PhoneTvLink.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    val hidden = stringResource(R.string.tv_link_bar_hidden)
+    val hidden = (MobileAppBar.app ?: MobileAppBar.under.takeIf { page == "player" })?.takeIf { rememberAppBarOn() }
+        .let { app -> stringResource(R.string.tv_link_bar_hidden, stringResource(if (app == null) R.string.mobile_more else R.string.phone_app_menu)) }
     AnimatedVisibility(rememberTvBarShown() && !introduced) {
-        OnTvBar(state, onHide = { MobileAppBar.showTv(context, false); Toast.makeText(context, hidden, Toast.LENGTH_LONG).show() }) { PhoneTvPages.open(page) }
+        OnTvBar(state, onHide = { PhoneTvPages.barClosed = true; Toast.makeText(context, hidden, Toast.LENGTH_LONG).show() }) { PhoneTvPages.open(page) }
     }
 }
 
@@ -335,8 +366,11 @@ internal fun ColumnScope.TvPages(state: PhoneTvState, onOpenMusicPage: (BrowseIt
                 DisconnectRow()
             } else if (control == BoxControl.CODE || control == BoxControl.WRONG_CODE) TvCodePage(tv.name, wrong = control == BoxControl.WRONG_CODE)
             else if (box != null) TvTypingPage(tv.name, box, PhoneTvLink::send) { PhoneTvPages.typingDone(box); typed = true }
-            else if (PhoneTvPages.party && party != null) TvPartyPage(party, PhoneTvLink::send) { PhoneTvPages.party = false }
-            else if (state.now.about() == null) remote(true) else TvCompanion(tv.name, state, PhoneTvLink::send, onOpenMusicPage, openOnRemote = typed, onOpenPerson = onOpenPerson) { remote(false) }
+            else if (PhoneTvPages.party && party != null && state.now.about() == null) {
+                BackHandler { PhoneTvPages.party = false }
+                TvName(tv.name, centered = false, onSwitch = { PhoneTvPages.picking = true })
+                TvListeningPartyPage(state, party, PhoneTvLink::send)
+            } else if (state.now.about() == null) remote(true) else TvCompanion(tv.name, state, PhoneTvLink::send, onOpenMusicPage, openOnRemote = typed, onOpenPerson = onOpenPerson) { remote(false) }
         }
         tv != null && state.problem == null -> {
             Heading(tv.name)
@@ -359,7 +393,7 @@ private fun TvList(tvs: List<NearbyTv>, current: NearbyTv? = null, problem: Stri
     Heading(stringResource(R.string.tv_link_play_on_tv))
     problem?.let { Line(it) }
     tvs.forEach { TvRow(it, selected = it.id == current?.id, onPick) }
-    Line(stringResource(R.string.tv_link_not_listed))
+    Line(stringResource(R.string.tv_link_not_listed, stringResource(R.string.app_name)))
 }
 
 /** The page stays, with the TVs to connect to. */

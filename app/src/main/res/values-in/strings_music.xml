@@ -327,9 +327,7 @@
     <string name="music_navidrome_playlist">"Playlist Navidrome"</string>
     <string name="music_webdav_connect_button">"Hubungkan"</string>
     <string name="music_refresh">"Segarkan"</string>
-    <string name="music_party_more_waiting">"+%1$d lagi menunggu"</string>
     <string name="music_party_unlock">"Buka kunci"</string>
-    <string name="music_party_approval_on">"Persetujuan: Aktif"</string>
     <string name="music_party_start_title">"Mulai pesta dengar"</string>
     <string name="music_party_queue_starts">"Antrean dimulai saat tamu menambahkan sesuatu."</string>
     <string name="music_party_open_guests">"Terbuka untuk tamu"</string>
@@ -338,14 +336,12 @@
     <string name="music_party_connect_wifi">"Hubungkan TV ke Wi-Fi atau Ethernet."</string>
     <string name="music_party_end">"Akhiri pesta"</string>
     <string name="music_party_added_count">"%1$d ditambahkan"</string>
-    <string name="music_party_requests">"Permintaan"</string>
     <string name="music_party_nothing_queued">"Antrean kosong. Tamu bisa menambah lagu berikutnya."</string>
     <string name="music_party_lock">"Kunci"</string>
     <string name="music_party_no_network">"Tidak ada alamat jaringan"</string>
     <string name="music_party_step_scan_help">"Arahkan kamera ponsel ke TV."</string>
     <string name="music_party_locked_status">"Penambahan dikunci"</string>
     <string name="music_party_start_help">"Tamu memindai satu kode QR, mencari di katalog musik lewat ponsel, lalu menambahkan lagu ke antrean TV ini. Tanpa aplikasi atau akun."</string>
-    <string name="music_party_approve_decline">"Setujui atau tolak"</string>
     <string name="music_party_scan_join">"Pindai untuk gabung"</string>
     <string name="music_party_qr">"Kode QR gabung pesta"</string>
     <string name="music_party_waiting_first">"Menunggu lagu pertama."</string>
@@ -354,7 +350,6 @@
     <string name="music_party_select_trash">"Pilih untuk memutar · tempat sampah untuk menghapus"</string>
     <string name="music_party_step_add_help">"Lagu masuk ke antrean bersama."</string>
     <string name="music_party_clear_up_next">"Kosongkan berikutnya"</string>
-    <string name="music_party_approval_off">"Persetujuan: Nonaktif"</string>
     <string name="music_new_qr">"QR baru"</string>
     <string name="music_phone_wifi_help">"Hanya bisa diakses di Wi-Fi yang sama. Tautan ini berakhir setelah lima menit."</string>
     <string name="music_phone_scan_help">"Pindai kode dan isi formulir di ponsel. TV tetap menyimpan formulir yang diketik."</string>
@@ -385,8 +380,6 @@
     <string name="music_screen_playlist">"Playlist"</string>
     <string name="music_screen_youtube_account">"Akun YouTube Music"</string>
     <string name="music_navidrome_albums">"Album"</string>
-    <string name="music_party_approve">"Setujui %1$s"</string>
-    <string name="music_party_decline">"Tolak %1$s"</string>
     <plurals name="music_track_count">
         <item quantity="other">"%1$d lagu"</item>
     </plurals>
@@ -440,7 +433,6 @@
     <string name="music_navidrome_saved">"“%1$s” disimpan ke Pustaka."</string>
     <string name="music_link_expired">"Tautan ponsel sudah berakhir. Tampilkan kode QR baru."</string>
     <string name="music_no_network">"Alamat jaringan tidak ditemukan. Hubungkan TV ke Wi-Fi atau Ethernet."</string>
-    <string name="music_party_added_by">"Ditambahkan oleh %1$s"</string>
     <string name="music_party_remove_queue">"Hapus dari antrean"</string>
     <string name="music_player_no_radio">"Lagu radio tidak ditemukan."</string>
     <string name="music_player_playback_failed">"Pemutaran gagal: %1$s"</string>

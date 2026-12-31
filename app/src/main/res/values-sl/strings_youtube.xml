@@ -174,6 +174,7 @@
     <string name="nutube_subscribe">"Naroči se"</string>
     <string name="nutube_label_subscribe">"Naroči se"</string>
     <string name="nutube_tab_subscriptions">"Naročnine"</string>
+    <string name="nutube_tab_subs">"Naročnine"</string>
     <string name="nutube_tab_shorts">"Shorts"</string>
     <string name="nutube_sign_in_title">"Povežite račun YouTube"</string>
     <string name="nutube_sign_out_of">"Odjava iz %1$s"</string>
@@ -209,7 +210,6 @@
     <string name="nutube_remove_from_history">Odstrani iz zgodovine ogledov</string>
     <string name="nutube_history_not_removed">YouTube ga ni odstranil. Poskusite znova čez trenutek.</string>
     <string name="nutube_when_it_ends">Ko se konča</string>
-    <string name="nutube_you">Vi</string>
     <string name="nutube_watch_later">Glej pozneje</string>
     <string name="nutube_liked_videos">Všečkani videoposnetki</string>
     <string name="nutube_new_videos">Novi videoposnetki</string>

@@ -390,7 +390,7 @@ class LauncherAccessibilityService : AccessibilityService() {
             activeServiceRef?.get()?.performGlobalAction(GLOBAL_ACTION_RECENTS) == true
         }.getOrDefault(false)
 
-        /** Re-reads "Leave Remote Buttons to the TV" into the running service (LauncherKeyFilter). */
+        /** Re-reads "Leave to the TV" ([VolumeButtons]) into the running service. */
         fun applyKeyFilter() {
             val service = activeServiceRef?.get() ?: return
             runCatching {

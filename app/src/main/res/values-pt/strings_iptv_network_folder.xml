@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_storage_network_folder">"Pasta de rede (%1$s)"</string>
+    <string name="iptv_storage_network_folder_own">"Pasta de rede deste perfil"</string>
     <string name="iptv_settings_network_folder">"Pasta de rede"</string>
     <string name="iptv_settings_network_folder_row_subtitle">"Cada gravação é salva aqui primeiro; cada parte pronta é copiada para a pasta de rede, verificada e depois removida deste aparelho."</string>
     <string name="iptv_settings_network_space">"Espaço a usar neste aparelho"</string>

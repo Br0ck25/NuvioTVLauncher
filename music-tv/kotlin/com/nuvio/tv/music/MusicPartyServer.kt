@@ -7,7 +7,6 @@
 package com.nuvio.tv.music
 
 import android.content.Context
-import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
@@ -18,28 +17,34 @@ import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.artworkAt
 import com.music.bitchord.data.model.durationMillis
 import com.nuvio.tv.R
+import com.nuvio.tv.core.launcher.LauncherHostEntryPoint
+import com.nuvio.tv.core.party.guestPage
 import com.nuvio.tv.core.server.DeviceIpAddress
 import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.livetv.ui.plainError
+import com.nuvio.tv.ui.util.datePattern
+import dagger.hilt.android.EntryPointAccessors
 import fi.iki.elonen.NanoHTTPD
+import java.text.SimpleDateFormat
 import java.util.Collections
+import java.util.Date
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.update
 import org.json.JSONArray
 import org.json.JSONObject
-
-/** A song waiting for the host to approve it. */
-data class PartyPendingRequest(
-    val id: String,
-    val song: Song,
-    val guestId: String,
-    val guestName: String
-)
 
 /** The state the TV and the guest page need to know about the party. */
 data class MusicPartyState(
@@ -47,9 +52,11 @@ data class MusicPartyState(
     val url: String? = null,
     val locked: Boolean = false,
     val additions: Int = 0,
-    val requireApproval: Boolean = false,
-    val pending: List<PartyPendingRequest> = emptyList(),
-    val error: String? = null
+    /** Who added songs, the last to join in last. */
+    val guests: List<String> = emptyList(),
+    val error: String? = null,
+    /** Where guests join the party's playlist in Spotify, when this TV's Music has Spotify linked. */
+    val playlistLink: String? = null
 )
 
 /**
@@ -71,10 +78,14 @@ class MusicPartyManagerStore internal constructor(private val library: MusicRunt
     private val addedBy = Collections.synchronizedMap(LinkedHashMap<String, String>())
     private val owners = Collections.synchronizedMap(LinkedHashMap<String, String>())
     private val partySongs = Collections.synchronizedSet(HashSet<String>())
-    private val pending = Collections.synchronizedMap(LinkedHashMap<String, PartyPendingRequest>())
+    /** The name on this TV's profile: whoever filled the queue without being a guest. */
+    @Volatile internal var host = ""
+        private set
+    /** The party's playlist in the host's Spotify, for as long as the party lasts. */
+    private var sharing: CoroutineScope? = null
+    private var shared: MusicPartyShared? = null
 
     val isLocked: Boolean get() = _state.value.locked
-    val needsApproval: Boolean get() = _state.value.requireApproval
 
     @Synchronized
     fun start(context: Context) {
@@ -90,18 +101,21 @@ class MusicPartyManagerStore internal constructor(private val library: MusicRunt
             addedBy.clear()
             owners.clear()
             partySongs.clear()
-            pending.clear()
+            host = hostName(app)
+            val locked = _state.value.locked
             val ip = DeviceIpAddress.get(app)
             if (ip.isNullOrBlank()) {
                 _state.value = MusicPartyState(
                     running = true,
+                    locked = locked,
                     error = app.withAppLocale().getString(R.string.music_no_network)
                 )
             } else {
                 val url = "http://$ip:${candidate.listeningPort}/party/$token/"
-                _state.value = MusicPartyState(running = true, url = url)
+                _state.value = MusicPartyState(running = true, url = url, locked = locked)
             }
             MusicPartyService.start(app)
+            share(app)
         }.onFailure {
             Log.w(TAG, "Could not start party server: ${it.message}")
             runCatching { candidate.stop() }
@@ -113,55 +127,54 @@ class MusicPartyManagerStore internal constructor(private val library: MusicRunt
     fun stop() {
         runCatching { server?.stop() }
         server = null
+        sharing?.cancel()
+        sharing = null
+        shared = null
         addedBy.clear()
         owners.clear()
         partySongs.clear()
-        pending.clear()
         _state.value = MusicPartyState()
         appContext?.let { MusicPartyService.stop(it) }
+    }
+
+    private fun share(app: Context) {
+        val scope = CoroutineScope(SupervisorJob(library.job) + Dispatchers.Main.immediate).also { sharing = it }
+        scope.launch {
+            val remote = library.musicSpotify.forParty(app, playlistName(app)) ?: return@launch
+            val queue = MusicPlayer.state.map { MusicPartyShared.Queue(it.queue, it.queue.getOrNull(it.index)) }.distinctUntilChanged()
+            val sharing = MusicPartyShared(remote, queue) { song, name ->
+                if (isLocked) return@MusicPartyShared false
+                if (MusicPlayer.enqueue(song) != QueueAddResult.ALREADY_QUEUED) recordAddition(song.videoId, name, "")
+                true
+            }
+            shared = sharing
+            sharing.start(scope)
+            sharing.link.collect { link -> _state.update { it.copy(playlistLink = link) } }
+        }
+    }
+
+    /** A guest opened the page: from now on the party has its playlist in Spotify. */
+    internal fun guestArrived() {
+        val scope = sharing ?: return
+        scope.launch { shared?.open(scope) }
+    }
+
+    private fun playlistName(app: Context): String {
+        val text = app.withAppLocale()
+        val locale = text.resources.configuration.locales[0]
+        val night = SimpleDateFormat(datePattern("MMMd", locale), locale).format(Date())
+        return if (host.isBlank()) "${text.getString(R.string.music_sidebar_party)}, $night" else text.getString(R.string.music_party_playlist_name, host, night)
     }
 
     fun setLocked(locked: Boolean) {
         _state.value = _state.value.copy(locked = locked)
     }
 
-    fun setRequireApproval(required: Boolean) {
-        _state.value = _state.value.copy(requireApproval = required)
-    }
-
-    /** Called from the phone server thread; the request waits on the TV. */
-    internal fun submitPending(song: Song, guestId: String, guestName: String): PartyPendingRequest {
-        val request = PartyPendingRequest(
-            id = java.util.UUID.randomUUID().toString().take(12),
-            song = song,
-            guestId = guestId,
-            guestName = guestName.take(24)
-        )
-        pending[request.id] = request
-        _state.value = _state.value.copy(pending = pending.values.toList())
-        return request
-    }
-
-    /** Called from the TV party screen, on the main thread. */
-    fun approvePending(id: String) {
-        val request = pending.remove(id) ?: return
-        val result = MusicPlayer.enqueue(request.song)
-        if (result == QueueAddResult.ADDED || result == QueueAddResult.STARTED) {
-            recordAddition(request.song.videoId, request.guestName, request.guestId)
-        }
-        _state.value = _state.value.copy(pending = pending.values.toList())
-    }
-
-    fun rejectPending(id: String) {
-        pending.remove(id)
-        _state.value = _state.value.copy(pending = pending.values.toList())
-    }
-
     internal fun recordAddition(videoId: String, name: String, guestId: String) {
         partySongs.add(videoId)
         if (name.isNotBlank()) addedBy[videoId] = name
         if (guestId.isNotBlank()) owners[videoId] = guestId
-        _state.value = _state.value.copy(additions = partySongs.size)
+        _state.update { it.copy(additions = partySongs.size, guests = if (name.isBlank()) it.guests else it.guests - name + name) }
     }
 
     internal fun forgetAddition(videoId: String) {
@@ -175,10 +188,15 @@ class MusicPartyManagerStore internal constructor(private val library: MusicRunt
         partySongs.clear()
         addedBy.clear()
         owners.clear()
-        _state.value = _state.value.copy(additions = 0)
+        _state.update { it.copy(additions = 0, guests = emptyList()) }
     }
 
-    fun addedBy(videoId: String): String? = addedBy[videoId]
+    /** Who put a song in the queue, while a party is on: a guest, or else this TV's own profile. */
+    fun addedBy(videoId: String): String? = if (_state.value.running) addedBy[videoId] ?: host.ifBlank { null } else null
+
+    private fun hostName(app: Context): String = runCatching {
+        EntryPointAccessors.fromApplication(app, LauncherHostEntryPoint::class.java).partyRepository().profile.value.name
+    }.getOrDefault("")
 
     internal fun ownerOf(videoId: String): String? = owners[videoId]
 }
@@ -190,15 +208,28 @@ private class MusicPartyServer(
 
     private companion object {
         const val SKIP_VOTES_NEEDED = 2
+        const val MATCH_TIMEOUT_MS = 20_000L
+
+        /** What the page says, in the TV's language. */
+        val WORDS = mapOf(
+            "party" to R.string.music_sidebar_party, "ask" to R.string.party_chat_your_name, "help" to R.string.party_chat_your_name_help, "enter" to R.string.music_party_join,
+            "change" to R.string.tv_setup_badge_change, "now" to R.string.music_p2_now_playing, "first" to R.string.music_party_waiting_first, "search" to R.string.nav_search,
+            "searchHelp" to R.string.music_party_step_search_help, "none" to R.string.music_p2_no_results, "mine" to R.string.music_party_my_playlist, "next" to R.string.playback_section_up_next,
+            "empty" to R.string.music_party_nothing_queued, "bring" to R.string.music_party_bring_playlist, "bringHelp" to R.string.music_party_bring_playlist_help,
+            "link" to R.string.music_party_playlist_link, "show" to R.string.music_party_show_songs, "noPlaylist" to R.string.music_party_playlist_failed, "other" to R.string.music_party_other_playlist,
+            "add" to R.string.nutube_queue_add, "added" to R.string.nutube_queue_added, "remove" to R.string.nutube_queue_remove,
+            "queued" to R.string.music_party_in_queue, "failed" to R.string.music_party_add_failed, "locked" to R.string.music_party_locked_status,
+            "vote" to R.string.music_party_vote_skip, "voted" to R.string.music_party_voted, "join" to R.string.music_party_join_host, "joinHelp" to R.string.music_party_join_host_help, "lost" to R.string.party_chat_lost,
+        )
     }
 
-    private val pageHtml: String by lazy { musicPhonePage(context, "party/index.html") }
+    private val pageHtml: String by lazy { guestPage(context.withAppLocale(), musicPhonePage(context, "party/index.html"), WORDS) }
 
     /** Search results the guest page is allowed to add, so the client cannot invent metadata. */
     private val foundSongs = Collections.synchronizedMap(
         object : LinkedHashMap<String, Song>(256, 0.75f, true) {
             override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Song>?): Boolean =
-                size > 300
+                size > 3_000 // Every guest can have a playlist open
         }
     )
 
@@ -217,6 +248,7 @@ private class MusicPartyServer(
                 path.isEmpty() -> page()
                 path == "api/state" -> json(stateJson(guestId))
                 path == "api/search" -> json(searchJson(session.parameters["q"]?.firstOrNull()))
+                path == "api/playlist" && session.method == Method.POST -> json(playlistJson(session))
                 path == "api/add" && session.method == Method.POST -> json(addJson(session))
                 path == "api/remove" && session.method == Method.POST -> json(removeJson(session))
                 path == "api/vote" && session.method == Method.POST -> json(voteJson(session))
@@ -247,6 +279,7 @@ private class MusicPartyServer(
     ).apply { addHeader("Cache-Control", "no-store") }
 
     private fun stateJson(guestId: String?): JSONObject {
+        if (!guestId.isNullOrBlank()) MusicPartyManager.guestArrived()
         val s = MusicPlayer.state.value
         val current = s.queue.getOrNull(s.index) ?: s.song
         syncVotes(current?.videoId)
@@ -258,17 +291,9 @@ private class MusicPartyServer(
         return JSONObject().apply {
             put("running", true)
             put("locked", MusicPartyManager.isLocked)
-            put("requireApproval", MusicPartyManager.needsApproval)
-            put("pendingCount", MusicPartyManager.state.value.pending.size)
-            put("device", Build.MODEL?.takeIf { it.isNotBlank() } ?: "this TV")
-            put("additions", MusicPartyManager.state.value.additions)
+            put("host", MusicPartyManager.host)
+            put("playlist", MusicPartyManager.state.value.playlistLink ?: "")
             put("now", current?.let { songJson(it, guestId) } ?: JSONObject.NULL)
-            put("positionMs", s.positionMs)
-            put(
-                "durationMs",
-                if (s.durationMs > 0L) s.durationMs else current?.durationMillis() ?: 0L
-            )
-            put("isPlaying", s.isPlaying)
             put("skipVotes", skipVoters.size)
             put("skipVotesNeeded", SKIP_VOTES_NEEDED)
             put("voted", guestId != null && skipVoters.contains(guestId))
@@ -285,10 +310,8 @@ private class MusicPartyServer(
         put("videoId", song.videoId)
         put("title", song.title)
         put("artist", song.artist)
-        put("album", song.albumName ?: "")
         // Server covers can include account-specific access parameters.
         put("thumb", if (song.localUri == null) song.thumbnailUrl?.artworkAt(480).orEmpty() else "")
-        put("durationText", song.durationText ?: "")
         put("addedBy", MusicPartyManager.addedBy(song.videoId) ?: "")
         put(
             "mine",
@@ -342,36 +365,28 @@ private class MusicPartyServer(
         }
     }
 
+    /** The songs of the guest's own playlist, by the link they pasted. */
+    private fun playlistJson(session: IHTTPSession): JSONObject {
+        val playlist = runBlocking { MusicPartyPlaylist.read(payload(session).optString("link")) } ?: return JSONObject().put("ok", false)
+        val songs = playlist.tracks.map { it.toPendingSong() }
+        songs.forEach { foundSongs[it.videoId] = it }
+        return JSONObject().put("ok", true).put("name", playlist.name).put("songs", JSONArray().apply { songs.forEach { put(songJson(it)) } })
+    }
+
     private fun addJson(session: IHTTPSession): JSONObject {
         val payload = payload(session)
-        val videoId = payload.optString("videoId")
-            .ifBlank { session.parameters["videoId"]?.firstOrNull().orEmpty() }
         val guestId = payload.optString("guestId").take(64)
         val guestName = payload.optString("name").trim().take(24)
-        if (MusicPartyManager.isLocked) {
-            return JSONObject().put("ok", false).put("status", "locked")
-        }
-        val song = foundSongs[videoId]
-            ?: return JSONObject().put("ok", false).put("status", "unknown")
-        if (MusicPartyManager.needsApproval) {
-            val request = MusicPartyManager.submitPending(song, guestId, guestName)
-            return JSONObject().put("ok", true).put("status", "pending").put("id", request.id)
-        }
-        val result = enqueueOnMain(song)
-            ?: return JSONObject().put("ok", false).put("status", "timeout")
-        return when (result) {
-            QueueAddResult.ADDED, QueueAddResult.STARTED -> {
-                MusicPartyManager.recordAddition(song.videoId, guestName, guestId)
-                JSONObject().put("ok", true).put(
-                    "status",
-                    if (result == QueueAddResult.STARTED) "started" else "added"
-                )
-            }
-            QueueAddResult.ALREADY_QUEUED ->
-                JSONObject().put("ok", true).put("status", "duplicate")
-            QueueAddResult.INVALID ->
-                JSONObject().put("ok", false).put("status", "unknown")
-        }
+        fun failed(status: String) = JSONObject().put("ok", false).put("status", status)
+        if (MusicPartyManager.isLocked) return failed("locked")
+        if (guestName.isEmpty()) return failed("name")
+        val picked = foundSongs[payload.optString("videoId")] ?: return failed("unknown")
+        // A song of a Spotify playlist: the queue takes the one Music plays for it.
+        val song = runCatching { runBlocking { withTimeoutOrNull(MATCH_TIMEOUT_MS) { MusicSpotify.matched(picked) } } }.getOrNull() ?: return failed("unknown")
+        val result = enqueueOnMain(song) ?: return failed("timeout")
+        if (result == QueueAddResult.INVALID) return failed("unknown")
+        if (result != QueueAddResult.ALREADY_QUEUED) MusicPartyManager.recordAddition(song.videoId, guestName, guestId)
+        return JSONObject().put("ok", true).put("status", "added").put("videoId", song.videoId)
     }
 
     /** A guest may remove a song they added, while it is still upcoming. */

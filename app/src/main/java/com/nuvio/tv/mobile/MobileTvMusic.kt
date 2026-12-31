@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -30,7 +31,6 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
-import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -68,6 +68,8 @@ import com.nuvio.tv.music.searchMusic
 import com.nuvio.tv.music.toStored
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.NuvioSectionHeading
+import com.nuvio.tv.ui.screens.party.PartyAvatar
+import com.nuvio.tv.ui.screens.party.partyColorOf
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.textBoxKeys
 import com.nuvio.tv.ui.util.tryRequestFocus
@@ -80,7 +82,7 @@ private enum class MusicPart { ADD_SONGS, PLAYLISTS }
 
 /**
  * The song on the TV and its queue: a tap plays a song there, the X takes it off. Its cover and artist open their pages of
- * Music here, Like and Add to Playlist go to the TV's library, and Add Songs searches without leaving. The party is started and run from here too.
+ * Music here, Like and Add to Playlist go to the TV's library, and Add Songs searches without leaving.
  */
 @Composable
 internal fun ColumnScope.TvMusicPage(tv: PhoneTvState, send: (PhoneSays) -> Unit, onOpenPage: (BrowseItem) -> Unit) {
@@ -107,7 +109,6 @@ internal fun ColumnScope.TvMusicPage(tv: PhoneTvState, send: (PhoneSays) -> Unit
                         Alignment.CenterStart
                     ) { Text(now.detail, style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis) }
                 }
-                if (now.party?.running == false) TapButton(Icons.Default.Groups, stringResource(R.string.music_sidebar_party)) { PhoneTvPages.party = true }
             }
             val liked = now.liked
             if (now.title.isNotEmpty() && liked == null) TvTransport(tv, send)
@@ -121,25 +122,25 @@ internal fun ColumnScope.TvMusicPage(tv: PhoneTvState, send: (PhoneSays) -> Unit
                 },
                 end = { TapButton(Icons.AutoMirrored.Filled.PlaylistAdd, stringResource(R.string.music_p2_add_to_playlist)) { part = MusicPart.PLAYLISTS } }
             )
-            now.party?.takeIf { it.running }?.let { PartyLine(it) { PhoneTvPages.party = true } }
         }
-    ) {
-        NuvioSectionHeading(stringResource(R.string.iptv_od_queue), Modifier.padding(horizontal = NuvioTheme.spacing.lg), small = true)
-        if (now.songs.isEmpty() && now.title.isNotEmpty()) Text(
-            stringResource(if (now.party?.running == true) R.string.music_party_nothing_queued else R.string.music_p2_this_is_the_last_track), Modifier.padding(NuvioTheme.spacing.lg), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary
-        )
-        LazyColumn(Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(vertical = NuvioTheme.spacing.xs)) {
-            itemsIndexed(now.songs) { at, song ->
-                SongLine(
-                    song.title, listOfNotNull(song.by?.let { stringResource(R.string.music_party_added_by, it) }, song.artist).joinToString("  •  "), song.picture,
-                    onClick = { send(PhoneSays.PickSong(song.id, at, remove = false)) }
-                ) { TapButton(Icons.Default.Close, stringResource(R.string.nutube_queue_remove)) { send(PhoneSays.PickSong(song.id, at, remove = true)) } }
-            }
+    ) { TvSongQueue(now, send) { part = MusicPart.ADD_SONGS } }
+}
+
+/** The songs that play next on the TV, and who added each in a party, over the box that opens [TvAddSongsPage]. */
+@Composable
+internal fun ColumnScope.TvSongQueue(now: TvState, send: (PhoneSays) -> Unit, onAddSongs: () -> Unit) {
+    NuvioSectionHeading(stringResource(R.string.iptv_od_queue), Modifier.padding(horizontal = NuvioTheme.spacing.lg), small = true)
+    if (now.songs.isEmpty() && now.title.isNotEmpty()) Text(
+        stringResource(if (now.party?.running == true) R.string.music_party_nothing_queued else R.string.music_p2_this_is_the_last_track), Modifier.padding(NuvioTheme.spacing.lg), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary
+    )
+    LazyColumn(Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(vertical = NuvioTheme.spacing.xs)) {
+        itemsIndexed(now.songs) { at, song ->
+            SongLine(song.title, song.artist, song.picture, onClick = { send(PhoneSays.PickSong(song.id, at, remove = false)) }, by = song.by) { TapButton(Icons.Default.Close, stringResource(R.string.nutube_queue_remove)) { send(PhoneSays.PickSong(song.id, at, remove = true)) } }
         }
-        // Looks like the search box it opens.
-        Box(Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.sm).clickable(role = Role.Button) { part = MusicPart.ADD_SONGS }) {
-            TvTextBox(empty = true, hint = stringResource(R.string.tv_link_add_songs)) {}
-        }
+    }
+    // Looks like the search box it opens.
+    Box(Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.sm).clickable(role = Role.Button, onClick = onAddSongs)) {
+        TvTextBox(empty = true, hint = stringResource(R.string.tv_link_add_songs)) {}
     }
 }
 
@@ -161,13 +162,21 @@ private fun rememberPageOpener(now: TvState, onOpenPage: (BrowseItem) -> Unit): 
 }
 
 @Composable
-private fun SongLine(title: String, under: String, picture: String?, onClick: () -> Unit, button: @Composable () -> Unit) = Row(
+private fun SongLine(title: String, under: String, picture: String?, onClick: () -> Unit, by: String? = null, button: @Composable () -> Unit) = Row(
     Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick)
         .padding(start = NuvioTheme.spacing.lg, end = NuvioTheme.spacing.xs, top = NuvioTheme.spacing.xs, bottom = NuvioTheme.spacing.xs),
     Arrangement.spacedBy(NuvioTheme.spacing.md), Alignment.CenterVertically
 ) {
     MusicArtwork(picture, Modifier.size(52.dp), cornerRadius = NuvioTheme.radii.sm, iconSize = 16.dp, name = title)
-    TvTitle(title, under, Modifier.weight(1f))
+    if (by == null) TvTitle(title, under, Modifier.weight(1f)) else Column(Modifier.weight(1f)) {
+        TvTitle(title, "")
+        Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs), verticalAlignment = Alignment.CenterVertically) {
+            // A long artist is cut before the name is.
+            Text(under, Modifier.weight(1f, fill = false), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            PartyAvatar(by, null, partyColorOf(by), size = 18.dp)
+            Text(by, Modifier.widthIn(max = 120.dp), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+    }
     button()
 }
 

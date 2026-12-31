@@ -6,4 +6,5 @@
     <string name="music_latest_release">"Bản phát hành mới nhất"</string>
     <string name="music_about_artist">"Giới thiệu nghệ sĩ"</string>
     <string name="music_more_from">"Thêm từ %1$s"</string>
+    <string name="music_more_info">"Thông tin thêm"</string>
 </resources>

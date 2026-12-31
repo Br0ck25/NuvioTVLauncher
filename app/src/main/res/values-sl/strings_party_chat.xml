@@ -15,7 +15,7 @@
     <string name="party_chat_not_sent">Ni poslano</string>
     <string name="party_chat_again">Ni poslano. Tapnite za nov poskus.</string>
     <string name="party_chat_brb">Takoj nazaj</string>
-    <string name="party_chat_brb_message">Takoj se vrnem, si vzamemo odmor?</string>
+    <string name="party_chat_brb_message">Takoj se vrnem, lahko ustavimo predvajanje?</string>
     <string name="party_chat_more">Možnosti skupnega ogleda</string>
     <string name="party_chat_invite_help">Koda in povezava</string>
     <string name="party_chat_on_tv">Sporočila na tem televizorju</string>
@@ -30,10 +30,7 @@
     <string name="party_chat_bottom_right">Spodaj desno</string>
     <string name="party_chat_bottom_left">Spodaj levo</string>
     <string name="party_chat_text_size">Velikost besedila</string>
-    <string name="party_chat_background">Ozadje</string>
-    <string name="party_chat_quiet">Tihi način</string>
-    <string name="party_chat_quiet_help">Brez pojavnih sporočil; čakajo tukaj</string>
-    <string name="party_chat_quiet_help_tv">Brez pojavnih sporočil; čakajo na telefonu</string>
+    <string name="party_chat_opacity">Prekrivnost klepeta</string>
     <string name="party_chat_no_spoilers">Brez kvarnikov</string>
     <string name="party_chat_no_spoilers_help">Sporočila čakajo, da pridete do tistega trenutka</string>
     <string name="party_chat_scan">Skenirajte za klepet</string>
@@ -45,4 +42,10 @@
     <string name="party_chat_enter">Začni klepet</string>
     <string name="party_chat_lost">Televizor se ne odziva. Skupni ogled je morda končan.</string>
     <string name="party_chat_slow">Malo počasneje, nato poskusite znova.</string>
+    <string name="party_chat_guests">Gostje</string>
+    <string name="party_share_text">Pridruži se mojemu skupnemu ogledu:</string>
+    <string name="party_share_listening">Pridruži se moji glasbeni zabavi:</string>
+    <string name="party_invite_friends_help">Za prijatelje, ki imajo Nuvio, kjer koli so. Vsak predvaja iz svojih virov.</string>
+    <string name="party_leave_help">Drugi gledajo naprej.</string>
+    <string name="party_left">Zapustili ste skupni ogled</string>
 </resources>

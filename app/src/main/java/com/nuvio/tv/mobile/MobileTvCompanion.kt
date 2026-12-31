@@ -66,6 +66,7 @@ import androidx.tv.material3.Text
 import com.music.bitchord.data.model.BrowseItem
 import com.nuvio.tv.R
 import com.nuvio.tv.core.party.PartyError
+import com.nuvio.tv.core.tvlink.OnTvParty
 import com.nuvio.tv.core.tvlink.OnTvWatchParty
 import com.nuvio.tv.core.tvlink.PhoneSays
 import com.nuvio.tv.core.tvlink.TvState
@@ -81,7 +82,7 @@ import kotlinx.coroutines.delay
 /*
  * The remote's other tab: a page about what the connected TV plays, so nothing has to cover the picture there. A nuTube
  * video has its comments, chapters and what comes next (MobileTvNuTube.kt), a song its queue (MobileTvMusic.kt), a game its score and stats (MobileTvGame.kt), a film or
- * episode its cast, chapters, sound and subtitles (MobileTvFilm.kt). A film also has the watch party's tab (MobileTvWatchParty.kt).
+ * episode its cast, chapters, sound and subtitles (MobileTvFilm.kt). A film also has the watch party's tab (MobileTvWatchParty.kt), Music its listening party's (MobileTvParty.kt).
  */
 
 internal enum class AboutTv { NUTUBE, MUSIC, GAME, FILM, WATCH_PARTY }
@@ -100,7 +101,10 @@ internal fun TvState.about(): AboutTv? = when {
 /** The watch party, where there is a tab for it: while a film or an episode is on, and as long as the TV is in one. */
 private fun TvState.partyTab(): OnTvWatchParty? = watchParty?.takeIf { it.running || (film != null && it.blocked != PartyError.Unavailable) }
 
-private enum class TvTab { PAGE, PARTY, REMOTE }
+/** Music's own party, where there is a tab for it: while a song is on, or the party waits for its first one. A watch party the TV is still in comes first. */
+private fun TvState.listeningTab(): OnTvParty? = party?.takeIf { about() == AboutTv.MUSIC && (it.running || watchParty?.running != true) }
+
+internal enum class TvTab { PAGE, PARTY, REMOTE }
 
 /** The page about what the TV plays, which it opens on, and the [remote], a tap away. */
 @Composable
@@ -114,15 +118,25 @@ internal fun ColumnScope.TvCompanion(
     remote: @Composable () -> Unit,
 ) {
     val about = state.now.about() ?: return
-    val party = state.now.partyTab()
-    var picked by remember { mutableStateOf(if (openOnRemote) TvTab.REMOTE else TvTab.PAGE) }
+    val listening = state.now.listeningTab()
+    val party = if (listening == null) state.now.partyTab() else null
+    // In a party its chat, or its queue, comes first.
+    var picked by remember { mutableStateOf(if (openOnRemote) TvTab.REMOTE else PhoneTvPages.tab ?: if (party?.running == true || listening?.running == true) TvTab.PARTY else TvTab.PAGE) }
+    fun pick(tab: TvTab) { picked = tab; PhoneTvPages.tab = tab }
     val tab = when {
         picked == TvTab.PAGE && about == AboutTv.WATCH_PARTY -> TvTab.PARTY
-        picked == TvTab.PARTY && party == null -> TvTab.PAGE
+        picked == TvTab.PARTY && party == null && listening == null -> TvTab.PAGE
         else -> picked
     }
     // Joining takes the film away until the party's one is on: the chat stays open through it.
-    LaunchedEffect(tab) { if (tab == TvTab.PARTY) picked = tab }
+    LaunchedEffect(tab) { if (tab == TvTab.PARTY) pick(tab) }
+    // Out of the party: back to the page about what the TV still plays.
+    val inParty = party?.running == true
+    var wasInParty by remember { mutableStateOf(inParty) }
+    LaunchedEffect(inParty) {
+        if (wasInParty && !inParty && tab == TvTab.PARTY && listening == null) pick(TvTab.PAGE)
+        wasInParty = inParty
+    }
     val track = NuvioTheme.colors.TextPrimary.copy(alpha = 0.08f)
     // One row, so what plays has the rest of the page: the TV's name, and the switch between its page and the remote.
     Row(Modifier.fillMaxWidth().padding(start = NuvioTheme.spacing.sm, end = NuvioTheme.spacing.lg), Arrangement.spacedBy(NuvioTheme.spacing.sm), Alignment.CenterVertically) {
@@ -138,13 +152,14 @@ internal fun ColumnScope.TvCompanion(
             val inset = 6.dp.toPx()
             drawRoundRect(track, Offset(0f, inset), Size(size.width, size.height - inset * 2), CornerRadius(size.height))
         }) {
-            page?.let { (icon, label) -> Half(icon, stringResource(label), tab == TvTab.PAGE) { picked = TvTab.PAGE } }
-            if (party != null) Half(Icons.Default.Groups, stringResource(R.string.party_title), tab == TvTab.PARTY) { picked = TvTab.PARTY }
-            Half(Icons.Default.SettingsRemote, stringResource(R.string.tv_link_remote), tab == TvTab.REMOTE) { picked = TvTab.REMOTE }
+            page?.let { (icon, label) -> Half(icon, stringResource(label), tab == TvTab.PAGE) { pick(TvTab.PAGE) } }
+            if (party != null || listening != null) Half(Icons.Default.Groups, stringResource(if (listening != null) R.string.music_sidebar_party else R.string.party_title), tab == TvTab.PARTY) { pick(TvTab.PARTY) }
+            Half(Icons.Default.SettingsRemote, stringResource(R.string.tv_link_remote), tab == TvTab.REMOTE) { pick(TvTab.REMOTE) }
         }
     }
     when {
         tab == TvTab.PARTY && party != null -> TvWatchPartyPage(state, party, send)
+        tab == TvTab.PARTY && listening != null -> TvListeningPartyPage(state, listening, send)
         tab == TvTab.REMOTE -> Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) { remote() }
         about == AboutTv.NUTUBE -> TvNuTubePage(state, send, aboutVideo(), browse)
         about == AboutTv.GAME -> TvGamePage(state, send, gameDetails)
@@ -242,7 +257,7 @@ internal fun TvSeekBar(state: PhoneTvState, send: (PhoneSays) -> Unit, modifier:
     /** Under the finger, and after it lifts until the TV is there. */
     var held by remember(now.title, length) { mutableStateOf<Float?>(null) }
     var sentAt by remember { mutableStateOf(0L) }
-    if (sentAt > 0L && state.heardAt > sentAt + SETTLES_MS) { held = null; sentAt = 0L }
+    if (sentAt > 0L && state.heardAt > sentAt + TV_SETTLES_MS) { held = null; sentAt = 0L }
     val go by rememberUpdatedState { share: Float ->
         sentAt = SystemClock.elapsedRealtime()
         send(PhoneSays.Seek((share * length).toLong()))
@@ -260,20 +275,25 @@ internal fun TvSeekBar(state: PhoneTvState, send: (PhoneSays) -> Unit, modifier:
                         held = (change.position.x / size.width).coerceIn(0f, 1f)
                     }
                 }
-            val line = NuvioTheme.colors.TextPrimary
-            val done = line
-            Canvas(Modifier.fillMaxWidth().height(if (now.canSeek) 32.dp else 12.dp).then(touch)) {
-                val knob = if (now.canSeek) 7.dp.toPx() else 0f
-                val middle = size.height / 2
-                val x = (size.width * shown / length).coerceIn(knob, size.width - knob)
-                drawLine(line.copy(alpha = 0.2f), Offset(knob, middle), Offset(size.width - knob, middle), 4.dp.toPx(), StrokeCap.Round)
-                drawLine(done, Offset(knob, middle), Offset(x, middle), 4.dp.toPx(), StrokeCap.Round)
-                if (knob > 0f) drawCircle(done, knob, Offset(x, middle))
-            }
+            TvSlideLine(shown.toFloat() / length, touch, moves = now.canSeek)
             Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween) {
                 listOf(shown, length).forEach { Text(formatTime(it), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary) }
             }
         }
+    }
+}
+
+/** The remote's line, filled up to [share] from the left, with a knob if it [moves]. [touch] is what a finger does on it. */
+@Composable
+internal fun TvSlideLine(share: Float, touch: Modifier, moves: Boolean = true) {
+    val line = NuvioTheme.colors.TextPrimary
+    Canvas(Modifier.fillMaxWidth().height(if (moves) 32.dp else 12.dp).then(touch)) {
+        val knob = if (moves) 7.dp.toPx() else 0f
+        val middle = size.height / 2
+        val x = (size.width * share).coerceIn(knob, size.width - knob)
+        drawLine(line.copy(alpha = 0.2f), Offset(knob, middle), Offset(size.width - knob, middle), 4.dp.toPx(), StrokeCap.Round)
+        drawLine(line, Offset(knob, middle), Offset(x, middle), 4.dp.toPx(), StrokeCap.Round)
+        if (knob > 0f) drawCircle(line, knob, Offset(x, middle))
     }
 }
 
@@ -286,4 +306,4 @@ internal fun TvTitle(title: String, under: String, modifier: Modifier = Modifier
 }
 
 /** What the TV says is from before it moved, for this long after it was asked to. */
-private const val SETTLES_MS = 1_200L
+internal const val TV_SETTLES_MS = 1_200L

@@ -3,12 +3,16 @@ package com.nuvio.tv.livetv.sync
 import android.content.Context
 import android.content.SharedPreferences
 import com.nuvio.tv.LocaleCache
+import com.nuvio.tv.data.mediaserver.ServerRepository
 import com.nuvio.tv.domain.model.AppIconOption
 import com.nuvio.tv.launcher.AppIconManager
 import com.nuvio.tv.livetv.multiview.MultiviewLayout
 import com.nuvio.tv.livetv.thumbs.SeekThumbSettings
 import dagger.Lazy
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import org.json.JSONArray
 import org.json.JSONObject
 import javax.inject.Inject
@@ -20,6 +24,7 @@ class TvSharedSettingsSync @Inject constructor(
     @ApplicationContext private val context: Context,
     private val playback: PlaybackSettingsBackup,
     private val icons: Lazy<AppIconManager>,
+    private val servers: Lazy<ServerRepository>? = null,
 ) {
     private fun prefs(file: String) = context.getSharedPreferences(file, Context.MODE_PRIVATE)
 
@@ -49,7 +54,7 @@ class TvSharedSettingsSync @Inject constructor(
         // Some values constrain each other. A user's validated configuration is one merge unit.
         if (config.length() > 0) data.put(USENET_WIRE, JSONObject().put("t", "str").put("v", config.toString()))
         LauncherSettingsSync.exportInto(context, data)
-
+        servers?.let { MediaServerMerge.exportInto(it.get(), data) }
     }
 
     fun observeChanges(onChange: () -> Unit): AutoCloseable {
@@ -62,9 +67,11 @@ class TvSharedSettingsSync @Inject constructor(
             store to listener
         }
         val launcher = LauncherSettingsSync.observeChanges(context, onChange)
+        val signIns = servers?.let { repository -> CoroutineScope(Dispatchers.Default).launch { repository.get().localChanges.collect { onChange() } } }
         return AutoCloseable {
             registrations.forEach { (store, listener) -> store.unregisterOnSharedPreferenceChangeListener(listener) }
             launcher.close()
+            signIns?.cancel()
         }
     }
 
@@ -85,7 +92,7 @@ class TvSharedSettingsSync @Inject constructor(
             ICON -> icons.get().state.value.let {mapOf("color" to it.selected.name,"launcher_follows_icon_color" to it.launcherFollowsColour)}
             LANGUAGE -> mapOf("locale_tag" to "")
             "image_performance" -> mapOf("rgb565_enabled" to true,"hardware_bitmaps_enabled" to (android.os.Build.VERSION.SDK_INT<=30))
-            PARTY -> com.nuvio.tv.core.party.PartyLookStore.of(context).look.value.let {mapOf("shown" to it.shown.name,"corner" to it.corner.name,"size" to it.size.name,"background" to it.background,"quiet" to it.quiet,"no_spoilers" to it.noSpoilers)}
+            PARTY -> com.nuvio.tv.core.party.PartyLookStore.of(context).look.value.let {mapOf("shown" to it.shown.name,"corner" to it.corner.name,"size" to it.size.name,"background" to it.background,"no_spoilers" to it.noSpoilers)}
             NETWORK -> mapOf("buffer_mb" to com.nuvio.tv.livetv.record.NetworkFolderStore.bufferMb(context))
             "nuvio_tv_autosync" -> mapOf("automatic_subtitle_sync_enabled" to true,"automatic_subtitle_sync_aggressive_mode" to true,"automatic_subtitle_sync_tolerance_ms" to 300)
             "nuvio_audio_sync_settings" -> mapOf("audio_sync_fallback_enabled" to false,"audio_sync_sampling_mode" to "LOW")
@@ -136,6 +143,7 @@ class TvSharedSettingsSync @Inject constructor(
 
     fun restoreFrom(data: JSONObject) {
         LauncherSettingsSync.restoreFrom(context, data)
+        servers?.let { MediaServerMerge.restoreFrom(it.get(), data) }
         val choices = playbackChoices(data)
         if (choices.length() > 0) playback.restoreDeviceSettings(choices)
         fun value(file: String, key: String): Any? = data.optJSONObject(wire(file, key))?.opt("v")

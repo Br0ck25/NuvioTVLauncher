@@ -37,6 +37,7 @@ class RecordingScheduleGuideTest {
         every { context.getString(any<Int>()) } returns "notice"
         every { context.getString(any<Int>(), *anyVararg()) } returns "notice"
         coEvery { prefs.currentSettings() } returns LiveTvSettings(epgOffsetMinutes = 30)
+        every { prefs.currentProfile } returns 1
         every { repository.channels } returns MutableStateFlow(listOf(channel))
         return LiveTvRecordingScheduler(context, recorder, repository, prefs)
     }
@@ -79,7 +80,7 @@ class RecordingScheduleGuideTest {
         scheduler.fire(old.id)
         verify(timeout = 5000) {
             recorder.start(channel, channel.url, old.title, old.episode, "Broadcast synopsis.", start, stop, stop + old.post,
-                onFinished = any(), seriesId = null)
+                onFinished = any(), seriesId = null, profileId = 0)
         }
     }
 

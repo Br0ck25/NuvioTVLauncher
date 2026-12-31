@@ -450,6 +450,8 @@
     <string name="iptv_settings_this_device">"Ta naprava"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"pogon, ki ni priključen"</string>
     <string name="iptv_settings_save_recordings_to">"Shranjujte posnetke v"</string>
+    <string name="iptv_settings_own_recording_folder">"Lastna mapa za posnetke tega profila"</string>
+    <string name="iptv_settings_own_recording_folder_note">"Vklopite, da izberete mapo ali omrežno mesto, kamor snema samo ta profil. Obstoječi posnetki ostanejo, kjer so."</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"Izbrani pogon ni priključen: posnetki gredo v to napravo, dokler se ne vrne"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"Kam gredo novi posnetki. Za premik že posnetih pridržite OK na enem v Posnetkih in izberite Premaknite v."</string>
     <string name="iptv_settings_start_recording_early">"Začnite snemati prej"</string>
@@ -662,7 +664,7 @@
     <string name="iptv_settings_backdrop_graphite">"Grafitna"</string>
     <string name="iptv_settings_backdrop_match_theme">"Ujemanje s temo"</string>
     <string name="iptv_settings_sync_logins">"Seznami predvajanja in prijave"</string>
-    <string name="iptv_settings_sync_logins_description">"Vaše povezave IPTV, uporabniška imena in gesla. Tudi vaša prijava v Spotify."</string>
+    <string name="iptv_settings_sync_logins_description">"Vaše povezave IPTV, uporabniška imena in gesla. Tudi vaša prijava v Spotify, Jellyfin, Emby, Plex."</string>
     <string name="iptv_settings_sync_vpn">"Profili VPN in zaščita"</string>
     <string name="iptv_settings_sync_vpn_description">"Konfiguracije VPN, izbrani profil in obseg samodejne zaščite."</string>
     <string name="iptv_settings_sync_favorites">"Priljubljene in skupine"</string>
@@ -751,8 +753,11 @@
     <string name="phone_menu_bar">"Menijska vrstica"</string>
     <string name="phone_sync_menu_bar">"Sinhroniziraj menijsko vrstico s TV"</string>
     <string name="phone_app_bar">"Kontekstna menijska vrstica"</string>
-    <string name="phone_app_bar_sub">"V nuTube in Glasbi vrstica kaže strani te aplikacije. Vse strani Nuvia so pod Več."</string>
-    <string name="phone_search_nuvio">"Išči v Nuviu"</string>
+    <string name="phone_app_bar_sub">"V nuTube in Glasbi ima vrstica Domov, Iskanje in Knjižnico te aplikacije. Vse strani Nuvia so pod Meni. Pridržite Domov ali Iskanje, da odprete Nuviove."</string>
+    <string name="phone_nuvio_search">"Iskanje v Nuviu"</string>
+    <string name="phone_nuvio_home">"Domov v Nuviu"</string>
+    <string name="phone_nuvio_library">"Knjižnica v Nuviu"</string>
+    <string name="phone_app_menu">"Meni"</string>
     <string name="phone_same_menu_on">"Ta naprava in televizor imata iste strani, vrstni red in začetno stran."</string>
     <string name="phone_last_profile_sub">Preskoči izbiro profila in odpre zadnji profil, uporabljen v tej napravi. Televizor ohrani svojo izbiro.</string>
     <string name="phone_same_menu_off">"Ta naprava ima svoje strani, vrstni red in začetno stran."</string>

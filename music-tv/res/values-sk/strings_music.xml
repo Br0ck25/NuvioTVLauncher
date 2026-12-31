@@ -6,4 +6,5 @@
     <string name="music_latest_release">"Najnovšie vydanie"</string>
     <string name="music_about_artist">"O interpretovi"</string>
     <string name="music_more_from">"Ďalšie od: %1$s"</string>
+    <string name="music_more_info">"Viac informácií"</string>
 </resources>

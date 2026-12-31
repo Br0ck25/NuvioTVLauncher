@@ -276,8 +276,6 @@
     <string name="music_phone_starting">"Iniciando la vinculación con el teléfono…"</string>
     <string name="music_or_type_here">"O escríbelo aquí"</string>
     <string name="music_navidrome_playlist">"Playlist de Navidrome"</string>
-    <string name="music_party_more_waiting">"+%1$d más esperando"</string>
-    <string name="music_party_approval_on">"Aprobación: sí"</string>
     <string name="music_party_start_title">"Iniciar una fiesta de escucha"</string>
     <string name="music_party_open_guests">"Abierto a invitados"</string>
     <string name="music_party_step_scan">"Escanear"</string>
@@ -285,12 +283,10 @@
     <string name="music_party_connect_wifi">"Conecta el televisor a Wi-Fi o Ethernet."</string>
     <string name="music_party_end">"Terminar fiesta"</string>
     <string name="music_party_added_count">"%1$d agregadas"</string>
-    <string name="music_party_requests">"Solicitudes"</string>
     <string name="music_party_lock">"Bloquear"</string>
     <string name="music_party_no_network">"Sin dirección de red"</string>
     <string name="music_party_step_scan_help">"Apunta la cámara del teléfono al televisor."</string>
     <string name="music_party_locked_status">"Adiciones bloqueadas"</string>
-    <string name="music_party_approve_decline">"Aprobar o rechazar"</string>
     <string name="music_party_scan_join">"Escanea para unirte"</string>
     <string name="music_party_qr">"Código QR para unirse a la fiesta"</string>
     <string name="music_party_waiting_first">"Esperando la primera canción."</string>
@@ -299,7 +295,6 @@
     <string name="music_party_select_trash">"Selecciona para reproducir · papelera para quitar"</string>
     <string name="music_party_step_add_help">"Llega a la cola compartida."</string>
     <string name="music_party_clear_up_next">"Vaciar la cola"</string>
-    <string name="music_party_approval_off">"Aprobación: no"</string>
     <string name="music_new_qr">"Nuevo QR"</string>
     <string name="music_phone_link_target">"Vincular %1$s con el teléfono"</string>
     <string name="music_phone_qr">"Código QR de vinculación del teléfono"</string>
@@ -324,8 +319,6 @@
     <string name="music_screen_youtube_account">"Cuenta de YouTube Music"</string>
     <string name="music_navidrome_albums">"Álbumes"</string>
     <string name="music_navidrome_playlists">"Playlists"</string>
-    <string name="music_party_approve">"Aprobar %1$s"</string>
-    <string name="music_party_decline">"Rechazar %1$s"</string>
     <string name="music_error_try_again">"Reintentar"</string>
     <string name="music_share_start_failed">"No se pudo empezar a compartir."</string>
     <string name="music_share_read_failed">"No se pudo leer ese archivo."</string>
@@ -364,7 +357,6 @@
     <string name="music_local_uploading">"Subiendo %1$d de %2$d…"</string>
     <string name="music_local_drive_folder">"Carpeta de Drive: %1$s"</string>
     <string name="music_navidrome_saved">"Se guardó \"%1$s\" en la biblioteca."</string>
-    <string name="music_party_added_by">"Agregado por %1$s"</string>
     <string name="music_party_remove_queue">"Quitar de la cola"</string>
     <string name="music_player_no_radio">"No se encontraron pistas de radio."</string>
     <string name="music_player_playback_failed">"Error de reproducción: %1$s"</string>

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_storage_network_folder">"網路資料夾（%1$s）"</string>
+    <string name="iptv_storage_network_folder_own">"此個人資料的網路資料夾"</string>
     <string name="iptv_settings_network_folder">"網路資料夾"</string>
     <string name="iptv_settings_network_folder_row_subtitle">"每段錄製先儲存在這裡；每個完成的部分會複製到網路資料夾、校驗，然後從本裝置刪除。"</string>
     <string name="iptv_settings_network_space">"本裝置上使用的空間"</string>

@@ -25,16 +25,13 @@
     <string name="tv_link_watch_on_phone">Ver no telemóvel</string>
     <string name="tv_link_open_on_phone">Abra o Nuvio no telemóvel e tente novamente.</string>
     <string name="tv_link_party_open">Permitir que os convidados adicionem músicas</string>
-    <string name="tv_link_party_ask">Aprovar músicas primeiro</string>
     <string name="tv_link_switch">Mudar de TV</string>
-    <string name="tv_link_not_listed">Não vê a sua TV? Abra o Nuvio Launcher nela.</string>
+    <string name="tv_link_not_listed">Se a sua TV não aparecer na lista, abra o %1$s nela.</string>
     <string name="tv_link_asleep">%1$s está em espera. Prima qualquer botão para a ligar.</string>
     <string name="tv_link_box_start">Controlar outras aplicações</string>
     <string name="tv_link_box_code">Escreva o código que aparece na TV.</string>
     <string name="tv_link_box_wrong">Esse não é o código da TV. Tente novamente.</string>
     <string name="tv_link_dont_allow">Não permitir</string>
     <string name="tv_link_not_now">Ninguém respondeu em %1$s. Escolha-a para perguntar novamente.</string>
-    <string name="tv_link_bar">Barra para ligar à TV</string>
-    <string name="tv_link_bar_sub">Na parte inferior do ecrã quando há uma TV por perto. Se estiver desativada, “Reproduzir na TV” fica em Mais.</string>
-    <string name="tv_link_bar_hidden">“Reproduzir na TV” está agora em Mais. Para repor a barra, vá a Definições › Barra de menu.</string>
+    <string name="tv_link_bar_hidden">“Reproduzir na TV” está agora em %1$s.</string>
 </resources>

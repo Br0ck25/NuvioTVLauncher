@@ -6,7 +6,7 @@
     <string name="music_tab_local">Yerel</string>
     <string name="music_tab_search">Ara</string>
     <string name="music_sidebar_webdav">WebDAV</string>
-    <string name="music_sidebar_party">Parti</string>
+    <string name="music_sidebar_party">Dinleme Partisi</string>
     <string name="music_sidebar_integrations">Entegrasyonlar</string>
     <string name="music_sidebar_settings">Ayarlar</string>
     <string name="music_section_jump_back_in">Kaldığın yerden</string>
@@ -280,9 +280,7 @@
     <string name="music_navidrome_playlist">"Navidrome oynatma listesi"</string>
     <string name="music_webdav_connect_button">"Bağlan"</string>
     <string name="music_refresh">"Yenile"</string>
-    <string name="music_party_more_waiting">"+%1$d daha bekliyor"</string>
     <string name="music_party_unlock">"Kilidi aç"</string>
-    <string name="music_party_approval_on">"Onay: açık"</string>
     <string name="music_party_start_title">"Birlikte dinleme partisi başlat"</string>
     <string name="music_party_queue_starts">"Sıra, bir konuk bir şey eklediğinde başlar."</string>
     <string name="music_party_open_guests">"Konuklara açık"</string>
@@ -292,7 +290,6 @@
     <string name="music_party_connect_wifi">"Televizyonu Wi-Fi veya Ethernet’e bağlayın."</string>
     <string name="music_party_end">"Partiyi bitir"</string>
     <string name="music_party_added_count">"%1$d eklendi"</string>
-    <string name="music_party_requests">"İstekler"</string>
     <string name="music_party_nothing_queued">"Sırada bir şey yok. Konuklar sıradakini ekleyebilir."</string>
     <string name="music_party_lock">"Kilitle"</string>
     <string name="music_party_no_network">"Ağ adresi yok"</string>
@@ -301,7 +298,6 @@
     <string name="music_party_locked_status">"Eklemeler kilitli"</string>
     <string name="music_party_start_help">"Konuklar bir QR kodunu tarar, telefonlarında müzik kataloğunda arar ve bu televizyonun sırasına şarkı ekler. Uygulama veya hesap gerekmez."</string>
     <string name="music_party_start_help_touch">"Konuklar bu telefondaki kodu tarar, kendi telefonlarında müzik kataloğunda arar ve sıraya şarkı ekler. Uygulama veya hesap gerekmez."</string>
-    <string name="music_party_approve_decline">"Onayla veya reddet"</string>
     <string name="music_party_scan_join">"Katılmak için tara"</string>
     <string name="music_party_skip">"Atla"</string>
     <string name="music_party_qr">"Partiye katılma QR kodu"</string>
@@ -311,7 +307,6 @@
     <string name="music_party_select_trash">"Oynatmak için seç · kaldırmak için çöp kutusu"</string>
     <string name="music_party_step_add_help">"Paylaşılan sıraya girer."</string>
     <string name="music_party_clear_up_next">"Sırayı temizle"</string>
-    <string name="music_party_approval_off">"Onay: kapalı"</string>
     <string name="music_new_qr">"Yeni QR"</string>
     <string name="music_phone_wifi_help">"Yalnızca aynı Wi-Fi’de erişilebilir. Bu bağlantı beş dakika sonra sona erer."</string>
     <string name="music_done">"Bitti"</string>
@@ -350,8 +345,6 @@
     <string name="music_navidrome_albums">"Albümler"</string>
     <string name="music_navidrome_playlists">"Çalma listeleri"</string>
     <string name="music_play">"Oynamak"</string>
-    <string name="music_party_approve">"%1$s'yi onayla"</string>
-    <string name="music_party_decline">"Reddet %1$s"</string>
     <string name="music_back">"Geri"</string>
     <string name="music_error_something">"Bir şeyler ters gitti"</string>
     <string name="music_error_try_again">"Tekrar deneyin"</string>
@@ -398,7 +391,9 @@
     <string name="music_navidrome_connected_as">"%1$s olarak bağlanıldı"</string>
     <string name="music_link_expired">"Telefon bağlantısının süresi doldu. Yeni bir QR kodu gösterin."</string>
     <string name="music_no_network">"Ağ adresi bulunamadı. TV'yi Wi-Fi veya Ethernet'e bağlayın."</string>
-    <string name="music_party_added_by">"%1$s tarafından eklendi"</string>
+    <string name="music_party_join_host">"%1$s Dinleme Partisine Katıl"</string>
+    <string name="music_party_join_host_help">"Şarkıları kendi Spotify’ından ekle"</string>
+    <string name="music_party_playlist_name">"%1$s Dinleme Partisi, %2$s"</string>
     <string name="music_party_remove_queue">"Sıradan kaldır"</string>
     <string name="music_player_no_radio">"Hiçbir radyo parçası bulunamadı."</string>
     <string name="music_player_playback_failed">"Oynatma başarısız oldu: %1$s"</string>
@@ -556,4 +551,19 @@
     <string name="music_latest_release">"Son Çıkan"</string>
     <string name="music_about_artist">"Sanatçı Hakkında"</string>
     <string name="music_more_from">"%1$s: Daha Fazlası"</string>
+    <string name="music_more_info">"Daha Fazla Bilgi"</string>
+    <string name="music_party_starts_with">%1$s ve sıranla başlar.</string>
+    <string name="music_party_options">Dinleme Partisi Seçenekleri</string>
+    <string name="music_party_join">Partiye Katıl</string>
+    <string name="music_party_my_playlist">Çalma Listem</string>
+    <string name="music_party_bring_playlist">Çalma Listeni Getir</string>
+    <string name="music_party_bring_playlist_help">Spotify çalma listelerinden birinin bağlantısını yapıştır. Şarkıları burada görünür ve tek dokunuşla eklersin.</string>
+    <string name="music_party_playlist_link">Çalma Listesi Bağlantısı</string>
+    <string name="music_party_show_songs">Şarkılarımı Göster</string>
+    <string name="music_party_playlist_failed">Bu çalma listesi açılamadı. Herkese açık olduğundan emin ol, sonra bağlantıyı yeniden kopyala.</string>
+    <string name="music_party_other_playlist">Başka Çalma Listesi Kullan</string>
+    <string name="music_party_in_queue">%1$s sırada</string>
+    <string name="music_party_add_failed">%1$s eklenemedi. Başka bir şarkı dene.</string>
+    <string name="music_party_vote_skip">Atlamak İçin Oy Ver</string>
+    <string name="music_party_voted">Atlamak için oy verdin</string>
 </resources>

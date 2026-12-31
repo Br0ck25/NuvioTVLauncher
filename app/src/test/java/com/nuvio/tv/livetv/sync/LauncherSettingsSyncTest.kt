@@ -113,10 +113,10 @@ class LauncherSettingsSyncTest {
         assertEquals(emptySet<String>(), found - LauncherSettingsSync.storeNames - syncedElsewhere - staysHere)
     }
 
-    /** Carried by TvSharedSettingsSync, PlaybackSettingsBackup, UsenetBackup or a sync of its own (TimeLimitStore). */
-    private val syncedElsewhere = setOf("watch_party_messages", 
+    /** Carried by TvSharedSettingsSync, PlaybackSettingsBackup, UsenetBackup or the Nuvio account (time limits). */
+    private val syncedElsewhere = setOf("watch_party_messages", "profile_time_limits",
         "app_locale", "livetv_app_icon", "livetv_dns", "multiview", "seek_thumbnails", "usenet_performance", "usenet_sources",
-        "nuvio_tv_autosync", "nuvio_audio_sync_settings", "profile_time_limits"
+        "nuvio_tv_autosync", "nuvio_audio_sync_settings"
     )
 
     private val staysHere = setOf(
@@ -137,7 +137,7 @@ class LauncherSettingsSyncTest {
         "livetv_recording_episode_names", "livetv_recording_resume", "member_catalogs", "music_lyrics_choices", "mui_live_tv", "mui_on_demand",
         "nutube_bell", "nutube_channel_ids", "nutube_channel_pictures", "nutube_downloads", "nutube_last_account", "nuvio_dismissed_notifications", "nuvio_music_artist_pictures",
         "nuvio_music_first_run", "nuvio_music_listening", "nuvio_music_mood_covers", "nuvio_music_sync", "nuvio_radio_glow_colours",
-        "nuvio_radio_logos", "nuvio_radio_logos_2", "onetube_not_interested", "sports_game_history", "stream_throughput",
+        "nuvio_radio_logos", "nuvio_radio_logos_2", "nuvio_radio_logos_3", "onetube_not_interested", "sports_game_history", "stream_throughput",
         "usenet_indexer_state", "usenet_source_stats", "usenet_startup_diagnostics", "usenet_unplayable_releases", "usual_credits",
         "vod_adult_marks", "xtream_preferred_hosts", "youtube_progress", "youtube_progress_hidden",
         // Keys and beginnings of keys, not files

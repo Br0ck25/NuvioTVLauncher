@@ -15,7 +15,7 @@
     <string name="party_chat_not_sent">Не отправлено</string>
     <string name="party_chat_again">Не отправлено. Нажмите, чтобы повторить.</string>
     <string name="party_chat_brb">Отойду</string>
-    <string name="party_chat_brb_message">Сейчас вернусь, сделаем перерыв?</string>
+    <string name="party_chat_brb_message">Сейчас вернусь, можно поставить на паузу?</string>
     <string name="party_chat_more">Параметры совместного просмотра</string>
     <string name="party_chat_invite_help">Код и ссылка</string>
     <string name="party_chat_on_tv">Сообщения на этом телевизоре</string>
@@ -30,10 +30,7 @@
     <string name="party_chat_bottom_right">Справа внизу</string>
     <string name="party_chat_bottom_left">Слева внизу</string>
     <string name="party_chat_text_size">Размер текста</string>
-    <string name="party_chat_background">Фон</string>
-    <string name="party_chat_quiet">Тихий режим</string>
-    <string name="party_chat_quiet_help">Ничего не всплывает; сообщения ждут здесь</string>
-    <string name="party_chat_quiet_help_tv">Ничего не всплывает; сообщения ждут на телефоне</string>
+    <string name="party_chat_opacity">Непрозрачность чата</string>
     <string name="party_chat_no_spoilers">Без спойлеров</string>
     <string name="party_chat_no_spoilers_help">Сообщения ждут, пока вы дойдёте до этого момента</string>
     <string name="party_chat_scan">Сканируйте для чата</string>
@@ -45,4 +42,10 @@
     <string name="party_chat_enter">Войти в чат</string>
     <string name="party_chat_lost">Телевизор не отвечает. Возможно, просмотр уже закончился.</string>
     <string name="party_chat_slow">Чуть помедленнее, затем попробуйте снова.</string>
+    <string name="party_chat_guests">Гости</string>
+    <string name="party_share_text">Присоединяйся к моему совместному просмотру:</string>
+    <string name="party_share_listening">Присоединяйся к моей музыкальной вечеринке:</string>
+    <string name="party_invite_friends_help">Для друзей, у которых есть Nuvio, где бы они ни были. Каждый смотрит из своих источников.</string>
+    <string name="party_leave_help">Остальные продолжат смотреть.</string>
+    <string name="party_left">Вы вышли из совместного просмотра</string>
 </resources>

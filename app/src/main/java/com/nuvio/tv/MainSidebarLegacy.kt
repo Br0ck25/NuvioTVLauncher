@@ -334,6 +334,7 @@ internal fun LegacySidebarScaffold(
                                     badge = item.badge,
                                     trailingIcon = null,
                                     launcherItem = item,
+                                    settings = item.route == Screen.Settings.route,
                                     onClick = {
                                         keyboardController?.hide()
                                         // An app shortcut opens the app; the menu closes behind it.
@@ -572,6 +573,8 @@ private fun LegacySidebarButton(
     trailingIcon: ImageVector? = null,
     /** An app shortcut's logo and playing dot come from it. */
     launcherItem: DrawerItem? = null,
+    /** Settings has an icon colour of its own in some themes. */
+    settings: Boolean = false,
     onClick: () -> Unit
 ) {
     var isFocused by remember { mutableStateOf(false) }
@@ -599,14 +602,15 @@ private fun LegacySidebarButton(
             isFocused -> NuvioTheme.colors.TextPrimary
             expanded && selected -> NuvioTheme.colors.OnSecondary
             selected -> NuvioTheme.colors.Secondary
-            NuvioTheme.skin.navIcon != null -> NuvioTheme.skin.navIcon ?: NuvioTheme.colors.TextSecondary
+            settings && NuvioTheme.partSkin.menuIcon != null -> NuvioTheme.partSkin.menuIcon ?: NuvioTheme.colors.TextSecondary
+            NuvioTheme.partSkin.navIcon != null -> NuvioTheme.partSkin.navIcon ?: NuvioTheme.colors.TextSecondary
             !expanded -> NuvioTheme.colors.TextTertiary
             else -> NuvioTheme.colors.TextSecondary
         }, selected = selected && (expanded || pill)),
         label = "legacySidebarItemIconTint"
     )
     val selectedCollapsedIconBrush = if (selected && !expanded && !pill) {
-        NuvioTheme.palette.accentBrush()
+        NuvioTheme.partSkin.palette.accentBrush()
     } else {
         null
     }
@@ -658,7 +662,6 @@ private fun LegacySidebarButton(
         ) {
         if (launcherItem?.appPackage != null) com.nuvio.tv.ui.components.SidebarAppIcon( // Launcher
             bitmap = launcherItem.appIcon,
-            glyph = launcherItem.appIconGlyph,
             tint = iconTint,
             modifier = Modifier
                 .size(NuvioComponents.tokens.sidebar.iconSize)

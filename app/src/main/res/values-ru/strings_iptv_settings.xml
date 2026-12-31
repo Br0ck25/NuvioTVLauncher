@@ -425,6 +425,8 @@
     <string name="iptv_settings_this_device">"Это устройство"</string>
     <string name="iptv_settings_a_drive_that_isn_t_plugged_in">"неподключённый диск"</string>
     <string name="iptv_settings_save_recordings_to">"Сохранять записи на"</string>
+    <string name="iptv_settings_own_recording_folder">"Отдельная папка записей для этого профиля"</string>
+    <string name="iptv_settings_own_recording_folder_note">"Включите, чтобы выбрать папку или сетевой ресурс, куда записывает только этот профиль. Уже сделанные записи остаются на месте."</string>
     <string name="iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings">"Выбранный диск не подключён: записи сохраняются на это устройство, пока он не вернётся"</string>
     <string name="iptv_settings_where_new_recordings_go_to_move_ones_already">"Куда сохраняются новые записи. Чтобы переместить уже сделанные, удерживайте OK на записи в «Записях» и выберите «Переместить»."</string>
     <string name="iptv_settings_start_recording_early">"Начинать запись раньше"</string>
@@ -627,7 +629,7 @@
     <string name="iptv_settings_backdrop_graphite">"Графитовый"</string>
     <string name="iptv_settings_backdrop_match_theme">"Как в теме"</string>
     <string name="iptv_settings_sync_logins">"Плейлисты и логины"</string>
-    <string name="iptv_settings_sync_logins_description">"Ваши IPTV-ссылки, имена пользователей и пароли. Также ваш вход в Spotify."</string>
+    <string name="iptv_settings_sync_logins_description">"Ваши IPTV-ссылки, имена пользователей и пароли. Также ваш вход в Spotify, Jellyfin, Emby, Plex."</string>
     <string name="iptv_settings_sync_vpn">"Профили VPN и защита"</string>
     <string name="iptv_settings_sync_vpn_description">"Конфигурации VPN, выбранный профиль и область автоматической защиты."</string>
     <string name="iptv_settings_sync_favorites">"Избранное и группы"</string>
@@ -754,8 +756,11 @@
     <string name="phone_menu_bar">"Панель меню"</string>
     <string name="phone_sync_menu_bar">"Синхронизировать панель меню с телевизором"</string>
     <string name="phone_app_bar">"Контекстная панель меню"</string>
-    <string name="phone_app_bar_sub">"В nuTube и Музыке панель показывает страницы этого приложения. Все страницы Nuvio находятся в разделе «Ещё»."</string>
-    <string name="phone_search_nuvio">"Поиск в Nuvio"</string>
+    <string name="phone_app_bar_sub">"В nuTube и Музыке на панели есть главная, поиск и библиотека этого приложения. Все страницы Nuvio находятся в разделе «Меню». Удерживайте главную или поиск, чтобы открыть их в Nuvio."</string>
+    <string name="phone_nuvio_search">"Поиск Nuvio"</string>
+    <string name="phone_nuvio_home">"Главная Nuvio"</string>
+    <string name="phone_nuvio_library">"Библиотека Nuvio"</string>
+    <string name="phone_app_menu">"Меню"</string>
     <string name="phone_same_menu_on">"На этом устройстве и телевизоре одни и те же страницы, их порядок и стартовая страница."</string>
     <string name="phone_last_profile_sub">Пропускает выбор профиля и открывает последний профиль, использованный на этом устройстве. У телевизора остаётся своя настройка.</string>
     <string name="phone_same_menu_off">"У этого устройства свои страницы, их порядок и стартовая страница."</string>

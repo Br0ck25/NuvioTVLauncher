@@ -329,8 +329,6 @@
     <string name="music_phone_starting">"מפעיל את הקישור לטלפון…"</string>
     <string name="music_or_type_here">"או הקלידו כאן"</string>
     <string name="music_navidrome_playlist">"רשימת השמעה של Navidrome"</string>
-    <string name="music_party_more_waiting">"+%1$d נוספים ממתינים"</string>
-    <string name="music_party_approval_on">"אישור: פועל"</string>
     <string name="music_party_start_title">"התחלת מסיבת האזנה"</string>
     <string name="music_party_queue_starts">"התור מתחיל כשאורח מוסיף משהו."</string>
     <string name="music_party_open_guests">"פתוח לאורחים"</string>
@@ -339,14 +337,12 @@
     <string name="music_party_connect_wifi">"חברו את הטלוויזיה ל-Wi-Fi או ל-Ethernet."</string>
     <string name="music_party_end">"סיום המסיבה"</string>
     <string name="music_party_added_count">"נוספו %1$d"</string>
-    <string name="music_party_requests">"בקשות"</string>
     <string name="music_party_nothing_queued">"אין כלום בתור. האורחים יכולים להוסיף את הבא."</string>
     <string name="music_party_lock">"נעילה"</string>
     <string name="music_party_no_network">"אין כתובת רשת"</string>
     <string name="music_party_step_scan_help">"כוונו את מצלמת הטלפון לטלוויזיה."</string>
     <string name="music_party_locked_status">"ההוספות נעולות"</string>
     <string name="music_party_start_help">"האורחים סורקים קוד QR אחד, מחפשים בקטלוג המוזיקה בטלפון ומוסיפים שירים לתור של הטלוויזיה. אין צורך באפליקציה או בחשבון."</string>
-    <string name="music_party_approve_decline">"אישור או דחייה"</string>
     <string name="music_party_scan_join">"סרקו להצטרפות"</string>
     <string name="music_party_qr">"קוד QR להצטרפות למסיבה"</string>
     <string name="music_party_waiting_first">"ממתין לשיר הראשון."</string>
@@ -355,7 +351,6 @@
     <string name="music_party_select_trash">"בחירה לניגון · פח להסרה"</string>
     <string name="music_party_step_add_help">"הוא נכנס לתור המשותף."</string>
     <string name="music_party_clear_up_next">"ניקוי הבאים בתור"</string>
-    <string name="music_party_approval_off">"אישור: כבוי"</string>
     <string name="music_new_qr">"QR חדש"</string>
     <string name="music_phone_wifi_help">"נגיש רק באותה רשת Wi-Fi. הקישור פג אחרי חמש דקות."</string>
     <string name="music_phone_scan_help">"סרקו את הקוד ומלאו את הטופס בטלפון. גם הטלוויזיה שומרת את מה שהוקלד."</string>
@@ -385,8 +380,6 @@
     <string name="music_discover_fans_sub">"אמנים דומים לאלה שאתם משמיעים, שעוד לא שמעתם"</string>
     <string name="music_screen_youtube_account">"חשבון YouTube Music"</string>
     <string name="music_navidrome_albums">"אלבומים"</string>
-    <string name="music_party_approve">"אישור %1$s"</string>
-    <string name="music_party_decline">"דחיית %1$s"</string>
     <plurals name="music_track_count">
         <item quantity="one">"רצועה %1$d"</item>
         <item quantity="two">"%1$d רצועות"</item>
@@ -446,7 +439,6 @@
     <string name="music_navidrome_saved">"\"%1$s\" נשמר בספרייה."</string>
     <string name="music_link_expired">"הקישור לטלפון פג. הציגו קוד QR חדש."</string>
     <string name="music_no_network">"לא נמצאה כתובת רשת. חברו את הטלוויזיה ל-Wi-Fi או ל-Ethernet."</string>
-    <string name="music_party_added_by">"נוסף על ידי %1$s"</string>
     <string name="music_party_remove_queue">"הסרה מהתור"</string>
     <string name="music_player_no_radio">"לא נמצאו רצועות רדיו."</string>
     <string name="music_player_playback_failed">"הניגון נכשל: %1$s"</string>

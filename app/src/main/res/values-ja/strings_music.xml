@@ -329,8 +329,6 @@
     <string name="music_phone_starting">"スマホ連携を開始中…"</string>
     <string name="music_or_type_here">"またはここに入力"</string>
     <string name="music_navidrome_playlist">"Navidrome プレイリスト"</string>
-    <string name="music_party_more_waiting">"他に%1$d件待機中"</string>
-    <string name="music_party_approval_on">"承認制: オン"</string>
     <string name="music_party_start_title">"リスニングパーティーを始める"</string>
     <string name="music_party_queue_starts">"ゲストが曲を追加するとキューが始まります。"</string>
     <string name="music_party_open_guests">"ゲスト参加受付中"</string>
@@ -339,14 +337,12 @@
     <string name="music_party_connect_wifi">"TVをWi-Fiか有線LANに接続してください。"</string>
     <string name="music_party_end">"パーティーを終了"</string>
     <string name="music_party_added_count">"%1$d曲追加"</string>
-    <string name="music_party_requests">"リクエスト"</string>
     <string name="music_party_nothing_queued">"キューは空です。ゲストが次の曲を追加できます。"</string>
     <string name="music_party_lock">"ロック"</string>
     <string name="music_party_no_network">"ネットワークアドレスなし"</string>
     <string name="music_party_step_scan_help">"スマホのカメラをTVに向けます。"</string>
     <string name="music_party_locked_status">"追加はロック中"</string>
     <string name="music_party_start_help">"ゲストはQRコードを読み取り、スマートフォンで音楽カタログを検索して、このTVのキューに曲を追加します。アプリもアカウントも不要です。"</string>
-    <string name="music_party_approve_decline">"承認または拒否"</string>
     <string name="music_party_scan_join">"読み取って参加"</string>
     <string name="music_party_qr">"パーティー参加用QRコード"</string>
     <string name="music_party_waiting_first">"最初の曲を待っています。"</string>
@@ -355,7 +351,6 @@
     <string name="music_party_select_trash">"選択で再生 · ゴミ箱で削除"</string>
     <string name="music_party_step_add_help">"共有キューに追加されます。"</string>
     <string name="music_party_clear_up_next">"次の曲を消去"</string>
-    <string name="music_party_approval_off">"承認制: オフ"</string>
     <string name="music_new_qr">"新しいQR"</string>
     <string name="music_phone_wifi_help">"同じWi-Fiからのみアクセスできます。このリンクは5分で失効します。"</string>
     <string name="music_phone_scan_help">"コードを読み取り、スマートフォンでフォームに入力してください。TVのフォームでも入力できます。"</string>
@@ -385,8 +380,6 @@
     <string name="music_discover_fans_sub">"よく聴くアーティストに近い、まだ聴いていないアーティスト"</string>
     <string name="music_screen_youtube_account">"YouTube Music アカウント"</string>
     <string name="music_navidrome_albums">"アルバム"</string>
-    <string name="music_party_approve">"%1$sを承認"</string>
-    <string name="music_party_decline">"%1$sを拒否"</string>
     <plurals name="music_track_count">
         <item quantity="other">"%1$d曲"</item>
     </plurals>
@@ -440,7 +433,6 @@
     <string name="music_navidrome_saved">"「%1$s」をライブラリに保存しました。"</string>
     <string name="music_link_expired">"スマホ連携リンクの期限が切れました。新しいQRコードを表示してください。"</string>
     <string name="music_no_network">"ネットワークアドレスが見つかりません。TVをWi-Fiか有線LANに接続してください。"</string>
-    <string name="music_party_added_by">"%1$sが追加"</string>
     <string name="music_party_remove_queue">"キューから削除"</string>
     <string name="music_player_no_radio">"ラジオの曲が見つかりませんでした。"</string>
     <string name="music_player_playback_failed">"再生に失敗しました: %1$s"</string>

@@ -37,6 +37,9 @@ class MusicSpotifyPageTest {
         advance()
         assertEquals(listOf("sp:t0", "yt1", "yt2"), page.state.value.songs.take(3).map { it.videoId })
         assertEquals(60, page.state.value.songs.size)
+        found.value += "t1" to Song("fixed", "Song 1", "Artist", null)
+        advance()
+        assertEquals("a match fixed by hand shows too", "fixed", page.state.value.songs[1].videoId)
     }
 
     @Test

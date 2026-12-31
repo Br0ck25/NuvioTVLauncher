@@ -4,6 +4,7 @@ package com.nuvio.tv.livetv.record
 
 import androidx.compose.foundation.background
 import com.nuvio.tv.R
+import com.nuvio.tv.livetv.data.recordingPlace
 import com.nuvio.tv.livetv.model.guideDescriptionText
 import kotlinx.coroutines.flow.first
 import androidx.compose.ui.input.key.key
@@ -113,7 +114,7 @@ class RecordingsViewModel @Inject constructor(
         /** The place id a recording is on ("" for this device), or null if its drive isn't plugged in. */
         fun idOf(rec: LiveTvRecording): String? = choiceOf(rec.dir)?.id
         fun choiceOf(dir: String): RecordingStorage.Choice? =
-            choices.filter { dir.startsWith(it.dir.absolutePath + java.io.File.separator) }
+            choices.filter { it.holds(dir) }
                 .maxByOrNull { it.dir.absolutePath.length }
     }
     private val _storage = MutableStateFlow(Storage())
@@ -124,19 +125,19 @@ class RecordingsViewModel @Inject constructor(
             kotlinx.coroutines.flow.combine(
                 recorder.recordings.map { list -> list.map { it.dir } }.distinctUntilChanged(),
                 recorder.move.map { it == null }.distinctUntilChanged(),
-                livePrefs.settings.map { it.recordingStorage }.distinctUntilChanged()
-            ) { _, _, wanted -> wanted }.collectLatest { wanted ->
+                livePrefs.recordingPlace,
+                livePrefs.activeProfileId
+            ) { _, _, wanted, profile -> wanted to profile }.collectLatest { (wanted, profile) ->
                 runCatching {
                     val context = recorder.appContext
                     val all = RecordingStorage.choices(context)
                     val current = all.firstOrNull { it.id == wanted } ?: all.firstOrNull { it.isDevice }
                     val free = when {
-                        current == null -> Long.MAX_VALUE
-                        current.id == NetworkFolderStore.STORAGE_ID -> NetworkFolderStore.cachedSpace(context)?.first ?: Long.MAX_VALUE
+                        current == null || current.isNetwork && current.totalBytes <= 0 -> Long.MAX_VALUE
                         else -> current.freeBytes
                     }
                     val id = current?.id.orEmpty()
-                    _storage.value = Storage(all, RecordingStorage.places(context, id, all), id, free)
+                    _storage.value = Storage(all, RecordingStorage.places(context, id, RecordingStorage.choicesFor(profile, all)), id, free)
                 }
             }
         }

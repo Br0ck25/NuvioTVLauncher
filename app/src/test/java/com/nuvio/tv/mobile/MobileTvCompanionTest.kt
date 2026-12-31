@@ -15,6 +15,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -36,7 +37,6 @@ import com.nuvio.tv.core.tvlink.OnTvParty
 import com.nuvio.tv.core.tvlink.OnTvPerson
 import com.nuvio.tv.core.tvlink.OnTvPlaylist
 import com.nuvio.tv.core.tvlink.PartyChange
-import com.nuvio.tv.core.tvlink.PartyRequest
 import com.nuvio.tv.core.tvlink.PhoneSays
 import com.nuvio.tv.core.tvlink.QueuePlace
 import com.nuvio.tv.core.tvlink.TvState
@@ -104,6 +104,7 @@ class MobileTvCompanionTest {
 
     /** A mock runs none of the class's own set-up, and its default arguments read this. */
     @Before fun setUp() {
+        PhoneTvPages.tab = null
         touch.touch()
         SportsStrings.init(RuntimeEnvironment.getApplication())
         YouTubePlayerViewModel::class.java.getDeclaredField("_state").apply { isAccessible = true }.set(about, details)
@@ -149,7 +150,7 @@ class MobileTvCompanionTest {
     }
 
     private fun settle() = repeat(12) { compose.mainClock.advanceTimeBy(100); Thread.sleep(10); compose.waitForIdle() }
-    private fun picture(name: String) { settle(); touch.picture(compose, "companion-$name"); compose.assertTapsFit() }
+    private fun picture(name: String, fits: Boolean = true) { settle(); touch.picture(compose, "companion-$name"); if (fits) compose.assertTapsFit() }
     private fun tap(label: String) { compose.onNodeWithText(label).performClick(); settle() }
 
     private fun half(label: Int) { compose.onNodeWithContentDescription(text(label)).performClick(); settle() }
@@ -250,40 +251,40 @@ class MobileTvCompanionTest {
         compose.onNodeWithText("Related 1").assertIsDisplayed()
     }
 
-    private val party = OnTvParty(
-        running = true, url = "http://192.168.68.66:43009/party/3968addfdd/", asksFirst = true,
-        requests = listOf(PartyRequest("r1", long, "The Workshop Band and Friends", "Maximilian"), PartyRequest("r2", "Rain", "Someone"))
-    )
-
     /** Not performScrollTo, which waits for a clock that stands still here. */
     private fun toEnd() { compose.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.ScrollBy)).performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, 5_000f) }; settle() }
 
+    private val party = OnTvParty(running = true, url = "http://192.168.68.66:43009/party/3968addfdd/", guests = listOf("Maximilian", "Mia", "Theo"), added = 6)
+    private val partySong = song.copy(party = party, songs = song.songs.mapIndexed { at, one -> one.copy(by = if (at % 2 == 0) "Maximilian Alexander" else "Mia") })
+
     private fun partyPage(name: String) {
-        var shown by mutableStateOf(OnTvParty(error = "Couldn't start the party."))
-        var closed = 0
-        compose.mainClock.autoAdvance = false
-        compose.setContent { NuvioTheme { Column(Modifier.fillMaxSize().background(NuvioTheme.colors.Background).padding(top = 32.dp)) { TvPartyPage(shown, sent::add) { closed++ } } } }
+        show("party-$name-off", song.copy(party = OnTvParty()))
+        half(R.string.music_sidebar_party)
         picture("party-$name-start")
-        toEnd()
-        tap(text(R.string.music_party_start_button))
-        shown = party
+        compose.onNodeWithText(text(R.string.tv_link_party_open)).performClick()
+        tap(text(R.string.music_party_start_title))
+        assertEquals(listOf<PhoneSays>(PhoneSays.Party(PartyChange.LOCK), PhoneSays.Party(PartyChange.START)), sent)
+        now = partySong
         picture("party-$name")
-        compose.onNodeWithContentDescription(text(R.string.music_party_approve, "Rain")).performClick()
-        compose.onNodeWithContentDescription(text(R.string.music_party_decline, long)).performClick()
-        toEnd()
-        tap(text(R.string.tv_link_party_ask))
+        compose.onAllNodesWithText("Mia").onFirst().assertIsDisplayed()
+        compose.onAllNodesWithContentDescription(text(R.string.nutube_queue_remove)).onFirst().performClick()
+        assertEquals(PhoneSays.PickSong("s1", 0, remove = true), sent.last())
+        half(R.string.music_party_options)
+        picture("party-$name-options", fits = false) // The sheet's own "tap beside it to close" lies under all of it
         tap(text(R.string.tv_link_party_open))
-        picture("party-$name-end")
-        compose.onNodeWithText(text(R.string.music_party_end)).performClick()
-        assertEquals(
-            listOf<PhoneSays>(
-                PhoneSays.Party(PartyChange.START), PhoneSays.Party(PartyChange.ACCEPT, "r2"), PhoneSays.Party(PartyChange.DECLINE, "r1"),
-                PhoneSays.Party(PartyChange.ASK_NOT), PhoneSays.Party(PartyChange.LOCK), PhoneSays.Party(PartyChange.END)
-            ), sent
-        )
-        assertEquals(1, closed)
-        shown = party.copy(requests = emptyList())
-        picture("party-$name-quiet")
+        assertEquals(PhoneSays.Party(PartyChange.LOCK), sent.last())
+        tap(text(R.string.party_open_seat))
+        picture("party-$name-invite")
+        compose.onNodeWithContentDescription(text(R.string.music_party_qr)).assertIsDisplayed()
+        half(R.string.action_back)
+        half(R.string.music_party_options)
+        tap(text(R.string.music_party_end))
+        assertEquals(PhoneSays.Party(PartyChange.END), sent.last())
+        // Waiting for its first song: the code is what guests need.
+        now = TvState(party = party.copy(guests = emptyList(), added = 0))
+        picture("party-$name-waiting")
+        compose.onNodeWithText(text(R.string.music_party_waiting_first)).assertIsDisplayed()
+        compose.onNodeWithContentDescription(text(R.string.music_party_qr)).assertExists()
     }
 
     @Test fun `the party`() = partyPage("phone")
@@ -292,24 +293,13 @@ class MobileTvCompanionTest {
     @Test @Config(qualifiers = "iw-$SMALL") fun `the party in Hebrew`() = partyPage("hebrew")
     @Test @Config(qualifiers = "w740dp-h360dp-land-xhdpi") fun `the party on a phone held sideways`() = partyPage("sideways")
 
-    private fun songWithParty(name: String) {
-        show("party-song-$name", song.copy(party = OnTvParty()))
-        compose.onNodeWithContentDescription(text(R.string.music_sidebar_party)).performClick()
-        assertTrue(PhoneTvPages.party)
-        PhoneTvPages.close()
-        now = song.copy(party = party, songs = song.songs.mapIndexed { at, one -> if (at < 2) one.copy(by = "Maximilian") else one })
-        picture("party-song-$name-on")
-        tap(text(R.string.music_party_notification_title))
-        assertTrue(PhoneTvPages.party)
-        PhoneTvPages.close()
-        now = TvState(party = party.copy(requests = emptyList()))
-        picture("party-song-$name-waiting")
-        compose.onNodeWithText(text(R.string.music_party_waiting_first)).assertIsDisplayed()
+    @Test fun `a running party opens on its queue, and the song's own page is a tap away`() {
+        show("party-song", partySong)
+        compose.onNodeWithContentDescription(text(R.string.music_party_options)).assertIsDisplayed()
+        half(R.string.music_nav_label)
+        picture("party-song-page")
+        compose.onNodeWithContentDescription(text(R.string.music_party_options)).assertDoesNotExist()
     }
-
-    @Test fun `a song with a party`() = songWithParty("phone")
-    @Test @Config(qualifiers = "de-$SMALL") fun `a song with a party on a small phone in German`() = songWithParty("german")
-    @Test @Config(qualifiers = "ta-$SMALL") fun `a song with a party in Tamil`() = songWithParty("tamil")
 
     @Test @Config(qualifiers = SMALL) fun `a live video opens on its chat`() {
         details.value = details.value.copy(info = info.copy(liveChatKey = "live", chapters = emptyList()), comments = emptyList())
@@ -323,6 +313,18 @@ class MobileTvCompanionTest {
         show("no-comments", video)
         verify(exactly = 1) { about.loadComments(any()) }
     }
+
+    private fun commentsOff(name: String) {
+        details.value = details.value.copy(info = info.copy(commentsKey = null), comments = emptyList())
+        show("comments-off-$name", video)
+        picture("comments-off-$name")
+        compose.onNodeWithText(text(R.string.nutube_comments)).assertDoesNotExist()
+        compose.onNodeWithText("Related 1").assertIsDisplayed()
+        verify(exactly = 0) { about.loadComments(any()) }
+    }
+
+    @Test fun `with comments off a video opens on what comes next`() = commentsOff("phone")
+    @Test @Config(qualifiers = "ta-$SMALL") fun `comments off in Tamil on a small phone`() = commentsOff("tamil")
 
     @Test fun `what the last video had is not shown for the next`() {
         show("switching", video.copy(nuTube = "v2", title = "Another Video"))

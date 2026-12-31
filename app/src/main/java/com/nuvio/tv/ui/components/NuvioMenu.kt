@@ -6,6 +6,9 @@ import android.view.KeyEvent as AndroidKeyEvent
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.graphics.Color
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -81,7 +84,8 @@ fun NuvioMenuDialog(
         title = title,
         subtitle = subtitle,
         width = NuvioMenuWidth,
-        suppressFirstKeyUp = suppressFirstKeyUp
+        suppressFirstKeyUp = suppressFirstKeyUp,
+        scrollsInside = details == null
     ) {
         details?.invoke(this)
         val scroll = rememberScrollState()
@@ -134,11 +138,15 @@ fun NuvioMenuRow(
 ) {
     var width by remember { mutableStateOf(0.dp) }
     val density = LocalDensity.current
+    val interaction = rememberFocusFromStart()
+    val focused by interaction.collectIsFocusedAsState()
+    // A menu with a colour of its own: its rows lie on it without one, and their icons carry it.
+    val icon = NuvioTheme.partSkin.menuIcon
     Button(
         onClick = onClick,
         onLongClick = onLongClick,
         enabled = enabled,
-        interactionSource = rememberFocusFromStart(),
+        interactionSource = interaction,
         // TV buttons take no touch: a finger on the phone goes through mobileTap.
         modifier = modifier.fillMaxWidth()
             .onSizeChanged { width = with(density) { it.width.toDp() } }
@@ -146,7 +154,7 @@ fun NuvioMenuRow(
         shape = ButtonDefaults.shape(skinControlShape()),
         scale = ButtonDefaults.scale(focusedScale = minOf(focusedScale, NuvioTheme.skin.parts.buttonLift, menuRowLift(width))),
         colors = ButtonDefaults.colors(
-            containerColor = NuvioTheme.colors.BackgroundCard,
+            containerColor = if (icon == null) NuvioTheme.colors.BackgroundCard else Color.Transparent,
             contentColor = NuvioTheme.colors.TextPrimary,
             focusedContainerColor = NuvioButtonColors.focusedContainer,
             focusedContentColor = NuvioButtonColors.focusedContent,
@@ -155,7 +163,9 @@ fun NuvioMenuRow(
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             if (leading != null) {
-                Box(Modifier.padding(end = NuvioTheme.spacing.md)) { leading() }
+                Box(Modifier.padding(end = NuvioTheme.spacing.md)) {
+                    CompositionLocalProvider(LocalContentColor provides (icon?.takeIf { enabled && !focused } ?: LocalContentColor.current)) { leading() }
+                }
             }
             Column(Modifier.weight(1f)) {
                 Text(com.nuvio.tv.sidebarLabelText(label), inlineContent = com.nuvio.tv.sidebarLabelInline(LocalContentColor.current), maxLines = 2, overflow = TextOverflow.Ellipsis) // Two lines: a phone is too narrow for the longer ones

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_storage_network_folder">"Folder Jaringan (%1$s)"</string>
+    <string name="iptv_storage_network_folder_own">"Folder Jaringan Profil Ini"</string>
     <string name="iptv_settings_network_folder">"Folder Jaringan"</string>
     <string name="iptv_settings_network_folder_row_subtitle">"Setiap rekaman disimpan di sini dulu; setiap bagian yang selesai disalin ke folder jaringan, diperiksa, lalu dihapus dari perangkat ini."</string>
     <string name="iptv_settings_network_space">"Ruang yang Dipakai di Perangkat Ini"</string>

@@ -25,16 +25,13 @@
     <string name="tv_link_watch_on_phone">Vizionează pe telefon</string>
     <string name="tv_link_open_on_phone">Deschide Nuvio pe telefon, apoi încearcă din nou.</string>
     <string name="tv_link_party_open">Permite invitaților să adauge melodii</string>
-    <string name="tv_link_party_ask">Aprobă întâi melodiile</string>
     <string name="tv_link_switch">Schimbă TV-ul</string>
-    <string name="tv_link_not_listed">Nu îți vezi TV-ul? Deschide Nuvio Launcher pe el.</string>
+    <string name="tv_link_not_listed">Dacă nu îți vezi TV-ul în listă, deschide %1$s pe el.</string>
     <string name="tv_link_asleep">%1$s este în standby. Apasă orice buton ca să îl trezești.</string>
     <string name="tv_link_box_start">Controlează alte aplicații</string>
     <string name="tv_link_box_code">Scrie codul afișat pe TV.</string>
     <string name="tv_link_box_wrong">Nu este codul de pe TV. Încearcă din nou.</string>
     <string name="tv_link_dont_allow">Nu permite</string>
     <string name="tv_link_not_now">Nimeni nu a răspuns pe %1$s. Alege-l ca să întrebi din nou.</string>
-    <string name="tv_link_bar">Bară de conectare la TV</string>
-    <string name="tv_link_bar_sub">În partea de jos a ecranului când e un TV în apropiere. Când e dezactivată, „Redă pe TV” e la Mai mult.</string>
-    <string name="tv_link_bar_hidden">„Redă pe TV” e acum la Mai mult. Ca să readuci bara, mergi la Setări › Bară de meniu.</string>
+    <string name="tv_link_bar_hidden">„Redă pe TV” e acum la %1$s.</string>
 </resources>

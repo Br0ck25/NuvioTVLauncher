@@ -53,7 +53,7 @@ data class YtRow(
     /** Where this row's next page comes from, so scrolling to its end can load more. */
     internal val group: MediaGroup? = null,
     val canLoadMore: Boolean = false,
-    /** On the You page: the list of yours this is the start of. */
+    /** In the Library: the list of yours this is the start of. */
     val all: YtYours? = null
 )
 
@@ -70,7 +70,7 @@ enum class YtTab(
     // No History or Playlists: Library has them (YouTubeSettings.tabNamed).
     HOME("Home", R.string.nutube_tab_home),
     SUBSCRIPTIONS("Subscriptions", R.string.nutube_tab_subscriptions, needsSignIn = true, grid = true),
-    /** Your history, playlists and saved videos on one page (NuTubeLibrary.kt); on an upright phone it is the You page. */
+    /** Your history, playlists and saved videos on one page (NuTubeLibrary.kt). */
     LIBRARY("Library", R.string.library_title, needsSignIn = true),
     LIVE("Live", R.string.nutube_tab_live),
     MUSIC("Music", R.string.nutube_tab_music),
@@ -121,7 +121,7 @@ data class YtUiState(
     val search: YtSearch? = null,
     /** The page is an opened playlist: a video started from it plays on through it. */
     val isPlaylist: Boolean = false,
-    /** A page of your own, opened from your picture or the bell (NuTubeYours.kt). */
+    /** A page of your own, opened from the Library or your notifications (NuTubeYours.kt). */
     val yours: YtYours? = null
 ) {
     val isEmpty get() = rows.isEmpty() && grid.isEmpty() &&
@@ -390,6 +390,8 @@ class YouTubeViewModel @Inject constructor(
         internal val group: MediaGroup? = null
     )
 
+    /** The channel whose videos alone are on a phone's Subscriptions, by name (NuTubeSubsFilter.kt); null: all of them. */
+    internal val subsChannel = MutableStateFlow<String?>(null)
     internal val _preview = MutableStateFlow(ChannelPreview())
     val preview: StateFlow<ChannelPreview> = _preview.asStateFlow()
     internal val previews = java.util.concurrent.ConcurrentHashMap<String, ChannelPreview>()

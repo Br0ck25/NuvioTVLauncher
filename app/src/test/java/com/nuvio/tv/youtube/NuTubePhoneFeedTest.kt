@@ -102,11 +102,10 @@ class NuTubePhoneFeedTest {
     }
 
     @Test
-    fun `the You page is a row of cards for each list, which See All opens`() {
+    fun `the Library is a row of cards for each list, which See All opens`() {
         val rows = listOf(row("History", 3).copy(all = YtYours.HISTORY), row("Liked", 2).copy(all = YtYours.LIKED))
-        val feed = feed(YtUiState(subTitle = "You", yours = YtYours.YOU, rows = rows))
+        val feed = feed(YtUiState(tab = YtTab.LIBRARY, rows = rows))
         assertEquals(listOf("# History", "cards 3", "# Liked", "cards 2"), feed.names())
-        assertEquals("the Library tab is the same page", feed.names(), feed(YtUiState(tab = YtTab.LIBRARY, rows = rows)).names())
         assertEquals(listOf(YtYours.HISTORY, YtYours.LIKED), feed.entries.filterIsInstance<PhoneEntry.Heading>().map { it.all })
     }
 
@@ -115,5 +114,12 @@ class NuTubePhoneFeedTest {
         val page = YtUiState(tab = YtTab.NEWS, rows = listOf(row("a", 5), row("a", 5), channels, shorts))
         val keys = feed(page).entries.map { it.key }
         assertEquals(keys.distinct(), keys)
+    }
+
+    @Test
+    fun `a channel picked on Subscriptions leaves its own videos, with its Shorts after the second`() {
+        val feed = subsChannelFeed(YtSubsPage(channels = channels.items), row("v", 3).items + shorts.items, "Shorts", "Latest videos")
+        assertEquals(listOf("channels 5", "# Latest videos", "v0", "v1", "# Shorts", "short s0", "short s1", "gap", "v2"), feed.names())
+        assertEquals(listOf("channels 5"), subsChannelFeed(YtSubsPage(channels = channels.items), emptyList(), "Shorts", "Latest videos").names())
     }
 }

@@ -25,16 +25,13 @@
     <string name="tv_link_watch_on_phone">在手機上觀看</string>
     <string name="tv_link_open_on_phone">請在手機上開啟 Nuvio，然後再試一次。</string>
     <string name="tv_link_party_open">允許來賓新增歌曲</string>
-    <string name="tv_link_party_ask">先核准歌曲</string>
     <string name="tv_link_switch">切換電視</string>
-    <string name="tv_link_not_listed">沒看到您的電視？請在電視上開啟 Nuvio Launcher。</string>
+    <string name="tv_link_not_listed">如果清單中沒有您的電視，請在電視上開啟 %1$s。</string>
     <string name="tv_link_asleep">%1$s 處於待機狀態。按任意按鈕即可喚醒。</string>
     <string name="tv_link_box_start">控制其他應用程式</string>
     <string name="tv_link_box_code">輸入電視上顯示的代碼。</string>
     <string name="tv_link_box_wrong">這不是電視上的代碼。請再試一次。</string>
     <string name="tv_link_dont_allow">不允許</string>
     <string name="tv_link_not_now">%1$s 上無人回應。選擇它可再次詢問。</string>
-    <string name="tv_link_bar">連接電視列</string>
-    <string name="tv_link_bar_sub">附近有電視時顯示在螢幕底部。關閉後，「在電視上播放」位於「更多」中。</string>
-    <string name="tv_link_bar_hidden">「在電視上播放」現在位於「更多」中。若要恢復此列，請前往 設定 › 選單列。</string>
+    <string name="tv_link_bar_hidden">「在電視上播放」現在位於「%1$s」中。</string>
 </resources>

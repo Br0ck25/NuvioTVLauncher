@@ -362,6 +362,13 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         }
     }
 
+    /** Whether the song [videoId] is the one that is on: playing, paused or loading, not finished or failed. */
+    fun isOn(videoId: String): Boolean {
+        val now = _state.value
+        if (now.song?.videoId != videoId || now.error != null) return false
+        return now.isBuffering || player?.let { it.mediaItemCount > 0 && it.playbackState != Player.STATE_ENDED } == true
+    }
+
     /**
      * Stops audio without throwing away the queue. Canceling an in-flight resolve matters:
      * without it, leaving the app while a track is buffering would still start playback when
@@ -563,6 +570,17 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         if (resumeVideoId == pendingId) resumeVideoId = song.videoId
         _state.update { it.copy(queue = it.queue.changed(), song = if (it.song?.videoId == pendingId) song else it.song) }
         persistQueue()
+    }
+
+    /** [song] takes the place of the wrong one, [videoId], in the queue; if that one is on, [song] starts instead. */
+    internal fun swapQueued(videoId: String, song: Song) {
+        val before = _state.value
+        replaceQueued(videoId, song)
+        if (before.song?.videoId != videoId || player?.let { it.mediaItemCount > 0 || before.isBuffering || before.error != null } != true) return
+        resumeVideoId = song.videoId
+        resumePositionMs = 0L
+        startPaused = !before.isPlaying && !before.isBuffering
+        playCurrent()
     }
 
     /** Removes an upcoming track; the playing track cannot be removed this way. */

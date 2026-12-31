@@ -86,6 +86,8 @@ data class RecordingSchedule(
     val guideStartMs: Long? = null,
     /** Channels this airing's catch-up already failed on (the series' channel, then backups tried). */
     val tried: List<String> = emptyList(),
+    /** The profile that set it: it's saved where that profile's recordings go (0: set before this was kept). */
+    val profileId: Int = 0,
 ) {
     val pre: Long get() = if (preMs >= 0) preMs else LiveTvRecordingScheduler.PRE_MS
     val post: Long get() = if (postMs >= 0) postMs else LiveTvRecordingScheduler.POST_MS
@@ -101,6 +103,7 @@ data class RecordingSchedule(
         isNew?.let { put("isNew", it) }
         guideStartMs?.let { put("guideStartMs", it) }
         if (tried.isNotEmpty()) put("tried", JSONArray(tried))
+        if (profileId > 0) put("profile", profileId)
     }
 
     companion object {
@@ -123,6 +126,7 @@ data class RecordingSchedule(
             isNew = if (o.has("isNew")) o.optBoolean("isNew") else null,
             guideStartMs = o.optLong("guideStartMs").takeIf { it > 0 },
             tried = o.optJSONArray("tried")?.let { a -> (0 until a.length()).map { a.optString(it) }.filter { it.isNotBlank() } }.orEmpty(),
+            profileId = o.optInt("profile"),
         )
     }
 }
@@ -162,7 +166,9 @@ data class SeriesRule(
     /** Backup channels turned off for this series (catch-up isn't tried from other playlists). */
     val backupsOff: Boolean = false,
     /** Copies in other playlists (channel keys) unticked in Backup Channels. */
-    val backupSkip: List<String> = emptyList()
+    val backupSkip: List<String> = emptyList(),
+    /** The profile that set it (see [RecordingSchedule.profileId]). */
+    val profileId: Int = 0
 ) {
     val norm: String get() = LiveTvRepository.normalize(title)
     val hasOwnTimes: Boolean get() = preMin >= 0 || postMin >= 0
@@ -181,6 +187,7 @@ data class SeriesRule(
         if (skippedStarts.isNotEmpty()) put("skippedStarts", JSONArray(skippedStarts))
         if (backupsOff) put("backupsOff", true)
         if (backupSkip.isNotEmpty()) put("backupSkip", JSONArray(backupSkip))
+        if (profileId > 0) put("profile", profileId)
     }
 
     companion object {
@@ -193,7 +200,8 @@ data class SeriesRule(
             o.optBoolean("matchKeyword"),
             o.optJSONArray("skippedStarts")?.let { a -> (0 until a.length()).map { a.optLong(it) }.filter { it > 0L } }.orEmpty(),
             o.optBoolean("backupsOff"),
-            o.optJSONArray("backupSkip")?.let { a -> (0 until a.length()).map { a.optString(it) }.filter { it.isNotBlank() } }.orEmpty()
+            o.optJSONArray("backupSkip")?.let { a -> (0 until a.length()).map { a.optString(it) }.filter { it.isNotBlank() } }.orEmpty(),
+            profileId = o.optInt("profile")
         )
     }
 }
@@ -221,7 +229,9 @@ data class RepeatRule(
     val lengthMin: Int,
     val days: Set<Int>,
     /** Airings cancelled by hand (their start times), so they aren't set again. */
-    val skipped: List<Long> = emptyList()
+    val skipped: List<Long> = emptyList(),
+    /** The profile that set it (see [RecordingSchedule.profileId]). */
+    val profileId: Int = 0
 ) {
     /** A repeat uses a named set of days or a custom list. */
     enum class DaysKind { EVERY_DAY, WEEKDAYS, WEEKENDS, LIST }
@@ -230,6 +240,7 @@ data class RepeatRule(
         put("id", id); put("channel", channel.toJson()); put("title", title)
         put("minuteOfDay", minuteOfDay); put("lengthMin", lengthMin)
         put("days", JSONArray(days.sorted())); put("skipped", JSONArray(skipped))
+        if (profileId > 0) put("profile", profileId)
     }
 
     companion object {
@@ -237,7 +248,8 @@ data class RepeatRule(
             o.optString("id"), ChannelSnapshot.fromJson(o.getJSONObject("channel")), o.optString("title"),
             o.optInt("minuteOfDay"), o.optInt("lengthMin", 60).coerceAtLeast(1),
             o.optJSONArray("days")?.let { a -> (0 until a.length()).map { a.optInt(it) }.filter { it in 1..7 }.toSet() }.orEmpty(),
-            o.optJSONArray("skipped")?.let { a -> (0 until a.length()).map { a.optLong(it) } }.orEmpty()
+            o.optJSONArray("skipped")?.let { a -> (0 until a.length()).map { a.optLong(it) } }.orEmpty(),
+            profileId = o.optInt("profile")
         )
 
         /** The shape of [days], compared by day set — never by the translated label. */

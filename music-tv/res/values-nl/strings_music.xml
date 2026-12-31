@@ -6,7 +6,7 @@
     <string name="music_tab_local">Lokaal</string>
     <string name="music_tab_search">Zoeken</string>
     <string name="music_sidebar_webdav">WebDAV</string>
-    <string name="music_sidebar_party">Feest</string>
+    <string name="music_sidebar_party">Luisterfeest</string>
     <string name="music_sidebar_integrations">Integraties</string>
     <string name="music_sidebar_settings">Instellingen</string>
     <string name="music_section_jump_back_in">Verder luisteren</string>
@@ -280,9 +280,7 @@
     <string name="music_navidrome_playlist">"Navidrome-afspeellijst"</string>
     <string name="music_webdav_connect_button">"Verbinden"</string>
     <string name="music_refresh">"Vernieuwen"</string>
-    <string name="music_party_more_waiting">"+%1$d wachten nog"</string>
     <string name="music_party_unlock">"Ontgrendelen"</string>
-    <string name="music_party_approval_on">"Goedkeuring: aan"</string>
     <string name="music_party_start_title">"Start een luisterfeest"</string>
     <string name="music_party_queue_starts">"De wachtrij begint wanneer een gast iets toevoegt."</string>
     <string name="music_party_open_guests">"Open voor gasten"</string>
@@ -292,7 +290,6 @@
     <string name="music_party_connect_wifi">"Verbind de tv met Wi-Fi of Ethernet."</string>
     <string name="music_party_end">"Feest beëindigen"</string>
     <string name="music_party_added_count">"%1$d toegevoegd"</string>
-    <string name="music_party_requests">"Verzoeken"</string>
     <string name="music_party_nothing_queued">"Niets in de wachtrij. Gasten kunnen het volgende toevoegen."</string>
     <string name="music_party_lock">"Vergrendelen"</string>
     <string name="music_party_no_network">"Geen netwerkadres"</string>
@@ -301,7 +298,6 @@
     <string name="music_party_locked_status">"Toevoegingen vergrendeld"</string>
     <string name="music_party_start_help">"Gasten scannen één QR-code, zoeken de muziekcatalogus op hun telefoon en voegen nummers toe aan de wachtrij van deze tv. Geen app of account nodig."</string>
     <string name="music_party_start_help_touch">"Gasten scannen de code op deze telefoon, zoeken in de muziekcatalogus op hun eigen telefoon en voegen nummers toe aan de wachtrij. Geen app of account nodig."</string>
-    <string name="music_party_approve_decline">"Goedkeuren of weigeren"</string>
     <string name="music_party_scan_join">"Scan om mee te doen"</string>
     <string name="music_party_skip">"Overslaan"</string>
     <string name="music_party_qr">"QR-code om mee te doen"</string>
@@ -311,7 +307,6 @@
     <string name="music_party_select_trash">"Selecteer om af te spelen · prullenbak om te verwijderen"</string>
     <string name="music_party_step_add_help">"Het komt in de gedeelde wachtrij."</string>
     <string name="music_party_clear_up_next">"Wachtrij leegmaken"</string>
-    <string name="music_party_approval_off">"Goedkeuring: uit"</string>
     <string name="music_new_qr">"Nieuwe QR"</string>
     <string name="music_phone_wifi_help">"Alleen bereikbaar op dezelfde Wi-Fi. Deze link verloopt na vijf minuten."</string>
     <string name="music_done">"Klaar"</string>
@@ -350,8 +345,6 @@
     <string name="music_navidrome_albums">"Albums"</string>
     <string name="music_navidrome_playlists">"Afspeellijsten"</string>
     <string name="music_play">"Toneelstuk"</string>
-    <string name="music_party_approve">"Goedkeuren %1$s"</string>
-    <string name="music_party_decline">"Weigeren %1$s"</string>
     <string name="music_back">"Rug"</string>
     <string name="music_error_something">"Er is iets misgegaan"</string>
     <string name="music_error_try_again">"Probeer het opnieuw"</string>
@@ -398,7 +391,9 @@
     <string name="music_navidrome_connected_as">"Verbonden als %1$s"</string>
     <string name="music_link_expired">"De telefoonverbinding is verlopen. Toon een nieuwe QR-code."</string>
     <string name="music_no_network">"Geen netwerkadres gevonden. Verbind de tv met Wi-Fi of Ethernet."</string>
-    <string name="music_party_added_by">"Toegevoegd door %1$s"</string>
+    <string name="music_party_join_host">"Meedoen met het luisterfeest van %1$s"</string>
+    <string name="music_party_join_host_help">"Voeg nummers toe in je eigen Spotify"</string>
+    <string name="music_party_playlist_name">"Luisterfeest van %1$s, %2$s"</string>
     <string name="music_party_remove_queue">"Verwijderen uit wachtrij"</string>
     <string name="music_player_no_radio">"Er zijn geen radiotracks gevonden."</string>
     <string name="music_player_playback_failed">"Afspelen mislukt: %1$s"</string>
@@ -556,4 +551,19 @@
     <string name="music_latest_release">"Nieuwste release"</string>
     <string name="music_about_artist">"Over de artiest"</string>
     <string name="music_more_from">"Meer van %1$s"</string>
+    <string name="music_more_info">"Meer info"</string>
+    <string name="music_party_starts_with">Begint met %1$s en je wachtrij.</string>
+    <string name="music_party_options">Opties voor het luisterfeest</string>
+    <string name="music_party_join">Meedoen</string>
+    <string name="music_party_my_playlist">Mijn playlist</string>
+    <string name="music_party_bring_playlist">Neem je playlist mee</string>
+    <string name="music_party_bring_playlist_help">Plak de link van een van je Spotify-playlists. De nummers verschijnen hier en je voegt ze met één tik toe.</string>
+    <string name="music_party_playlist_link">Playlistlink</string>
+    <string name="music_party_show_songs">Mijn nummers tonen</string>
+    <string name="music_party_playlist_failed">Die playlist kon niet worden geopend. Controleer of hij openbaar is en kopieer de link opnieuw.</string>
+    <string name="music_party_other_playlist">Andere playlist gebruiken</string>
+    <string name="music_party_in_queue">%1$s staat in de wachtrij</string>
+    <string name="music_party_add_failed">%1$s kon niet worden toegevoegd. Probeer een ander nummer.</string>
+    <string name="music_party_vote_skip">Stem voor overslaan</string>
+    <string name="music_party_voted">Je hebt voor overslaan gestemd</string>
 </resources>

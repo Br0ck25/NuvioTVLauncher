@@ -123,7 +123,7 @@ internal fun NowPlayingUpright(
                 BoxWithConstraints(middle, contentAlignment = Alignment.Center) {
                     when (shown) {
                         NowPlayingTab.LYRICS -> LyricsPanel(lyrics, state.positionMs, LyricsSize.SIDE, Modifier.fillMaxSize(), onTryAnotherLyrics)
-                        NowPlayingTab.QUEUE -> QueuePanel(state, playFocus)
+                        NowPlayingTab.QUEUE, NowPlayingTab.PARTY -> QueuePanel(state, playFocus)
                         NowPlayingTab.INFO -> info()
                         null -> MusicArtwork(
                             url = song?.thumbnailUrl, name = song?.title, modifier = Modifier.size(minOf(maxWidth, maxHeight)),

@@ -29,6 +29,7 @@ fun YouTubeViewModel.selectTab(tab: YtTab, keepShowing: Boolean = false) {
     if (leaving.tab != tab && !leaving.loading && (leaving.rows.isNotEmpty() || leaving.grid.isNotEmpty())) {
         tabCache[leaving.tab] = leaving to android.os.SystemClock.elapsedRealtime()
     }
+    if (leaving.tab != tab) subsChannel.value = null
     backStack.clear()
     filtersOn = tab.isFiltered
     channelBlockOn = true
@@ -69,7 +70,7 @@ fun YouTubeViewModel.selectTab(tab: YtTab, keepShowing: Boolean = false) {
             YtTab.SPORTS -> rows(content.sportsObserve.blockingFirst())
             YtTab.SUBSCRIPTIONS -> subscriptionsFeed()
             YtTab.SHORTS -> grid(content.shortsObserve.blockingFirst())
-            YtTab.LIBRARY -> youRows(whole = true)
+            YtTab.LIBRARY -> libraryRows()
         }
         }
     }
@@ -389,20 +390,24 @@ fun YouTubeViewModel.previewChannel(channel: YtItem) {
     _preview.value = ChannelPreview(title = channel.title, loading = true)
     previewJob = viewModelScope.launch {
         delay(250)
-        val group = withContext(Dispatchers.IO) {
-            runCatching { content.getGroupObserve(channel.source).blockingFirst() }.getOrNull()
-        }
-        val result = ChannelPreview(
-            title = channel.title,
-            items = group?.let { toItems(it) }.orEmpty(),
-            canLoadMore = group?.nextPageKey != null,
-            failed = group == null,
-            group = group
-        )
-        if (group != null) previews[channel.title] = result
+        val result = channelVideos(channel)
+        if (!result.failed) previews[channel.title] = result
         _preview.value = result
         fetchDeArrow()
     }
+}
+/** The newest videos of [channel], asked of YouTube now. */
+internal suspend fun YouTubeViewModel.channelVideos(channel: YtItem): ChannelPreview {
+    val group = withContext(Dispatchers.IO) {
+        runCatching { content.getGroupObserve(channel.source).blockingFirst() }.getOrNull()
+    }
+    return ChannelPreview(
+        title = channel.title,
+        items = group?.let { toItems(it) }.orEmpty(),
+        canLoadMore = group?.nextPageKey != null,
+        failed = group == null,
+        group = group
+    )
 }
 fun YouTubeViewModel.previewMore() {
     val cur = _preview.value

@@ -26,7 +26,7 @@ const val LONG_NAME = "The Long Way Home After Midnight, Live From the Old Harbo
 
 /**
  * A page drawn on all five screens (docs/THEME.md, "Checks on five screens"): on the TV nothing is cut off and the remote reaches
- * everything; on a phone and a tablet, both ways up, everything can be tapped. Then it is compared with its saved picture.
+ * everything; on a phone and a tablet, both ways up, everything can be tapped, and nothing is nearly in line but not quite. Then it is compared with its saved picture.
  * Draw it with [LONG_NAME] and made-up data.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -46,6 +46,7 @@ abstract class EveryScreen(private val name: String) {
         asTelevision()
         show()
         compose.assertLooksAsSaved("$name tv")
+        compose.assertLinesUp(::skip)
         compose.assertNothingCutOff(::skip) { settle() }
         compose.assertRemoteReachesAll(::skip) { settle() }
     }
@@ -59,6 +60,7 @@ abstract class EveryScreen(private val name: String) {
         MobileMode.touchscreen = true
         show()
         compose.assertLooksAsSaved("$name $screen")
+        compose.assertLinesUp(::skip)
         compose.assertTapsFit()
     }
 

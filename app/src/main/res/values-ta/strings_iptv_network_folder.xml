@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_storage_network_folder">நெட்வொர்க் கோப்புறை (%1$s)</string>
+    <string name="iptv_storage_network_folder_own">"இந்த சுயவிவரத்தின் நெட்வொர்க் கோப்புறை"</string>
     <string name="iptv_settings_network_folder">நெட்வொர்க் கோப்புறை</string>
     <string name="iptv_settings_network_folder_row_subtitle">ஒவ்வொரு பதிவும் முதலில் இங்கே சேமிக்கப்படும்; முடிந்த ஒவ்வொரு பகுதியும் நெட்வொர்க் கோப்புறைக்கு நகலெடுக்கப்பட்டு, சரிபார்க்கப்பட்டு, பின்னர் இந்த சாதனத்திலிருந்து அகற்றப்படும்.</string>
     <string name="iptv_settings_network_space">இந்த சாதனத்தில் பயன்படுத்த வேண்டிய இடம்</string>

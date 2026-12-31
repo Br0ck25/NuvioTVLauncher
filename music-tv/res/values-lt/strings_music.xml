@@ -6,4 +6,5 @@
     <string name="music_latest_release">"Naujausias leidinys"</string>
     <string name="music_about_artist">"Apie atlikėją"</string>
     <string name="music_more_from">"Daugiau: %1$s"</string>
+    <string name="music_more_info">"Daugiau informacijos"</string>
 </resources>

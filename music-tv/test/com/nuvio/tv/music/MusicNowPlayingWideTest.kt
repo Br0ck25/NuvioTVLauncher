@@ -1,5 +1,9 @@
 package com.nuvio.tv.music
 
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.onNodeWithTag
+import com.nuvio.tv.R
+import androidx.compose.ui.test.assertIsDisplayed
 import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.data.model.HomeShelf
 import com.music.bitchord.data.model.ArtistPage
@@ -51,7 +55,9 @@ import com.nuvio.tv.radio.prepareRadio
 import com.nuvio.tv.ui.screens.home.LayoutTestApp
 import com.nuvio.tv.ui.testing.TabletPill
 import com.nuvio.tv.ui.testing.asTelevision
+import com.nuvio.tv.ui.testing.Edge
 import com.nuvio.tv.ui.testing.assertNothingCutOff
+import com.nuvio.tv.ui.testing.assertSameEdge
 import com.nuvio.tv.ui.testing.assertTapsFit
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.youtube.AccountScope
@@ -168,7 +174,8 @@ class MusicNowPlayingWideTest {
         val bar = compose.onNodeWithContentDescription("Seek bar").getUnclippedBoundsInRoot()
         assertTrue("The seek bar runs under the lyrics too", bar.right > place("Info").right)
         val name = place("Let It Happen 1")
-        assertTrue("The song is under its cover, beside the lyrics", name.right <= place("Lyrics").left && name.bottom < bar.top)
+        assertTrue("The song is over the seek bar, as wide as the page", name.right > place("Lyrics").right && name.bottom < bar.top)
+        compose.assertSameEdge(Edge.START, NOW_PLAYING_COVER, "Let It Happen 1")
         fiveLines()
         light("Like")
         screen.picture(compose, "tv player like")
@@ -210,8 +217,8 @@ class MusicNowPlayingWideTest {
         fun at(line: Int) { playing.value = playing.value.copy(positionMs = line * 4000L + 2000); settle() }
         val source = place("Lyrics: LRCLIB")
         // The cover ends 14 dp over the song's name, and the lyrics with it, whichever lines show.
-        fun endsWithCover(line: String) = compose.onAllNodesWithText(line, substring = true).let { all -> (0 until all.fetchSemanticsNodes().size).maxOf { all[it].getUnclippedBoundsInRoot().bottom } }
-            .let { assertTrue("$line ends at $it", kotlin.math.abs((place("Let It Happen 1").top - 14.dp - it).value) < 2f) }
+        fun endsWithCover(line: String) = compose.onAllNodesWithText(line, substring = true).fetchSemanticsNodes().maxOf { it.positionInRoot.y + it.size.height }
+            .let { assertEquals("$line ends with the cover", cover().bottom, it, 4f) }
         endsWithCover("noise 7")
         at(7)
         screen.picture(compose, "tv source long line")
@@ -230,6 +237,119 @@ class MusicNowPlayingWideTest {
         screen.picture(compose, "tv source untimed")
         assertTrue(place("Lyrics: LRCLIB").bottom <= compose.onNodeWithContentDescription("Seek bar").getUnclippedBoundsInRoot().top)
         compose.assertNothingCutOff { settle() }
+        // The remote scrolls through them all, and then goes on to the source.
+        light("Pause")
+        go(Key.DirectionUp, "Seek bar")
+        go(Key.DirectionUp, "Lyrics: LRCLIB")
+        press(Key.DirectionUp)
+        screen.picture(compose, "tv untimed lit")
+        compose.onNodeWithText("Plain line 29").assertDoesNotExist()
+        press(Key.DirectionDown)
+        screen.picture(compose, "tv untimed scrolled")
+        repeat(15) { if (compose.onAllNodesWithText("Plain line 29").fetchSemanticsNodes().isEmpty()) press(Key.DirectionDown) }
+        repeat(2) { if (sourceIsLit()) return@repeat; press(Key.DirectionDown) }
+        screen.picture(compose, "tv untimed end")
+        assertTrue(place("Plain line 29").bottom <= place("Lyrics: LRCLIB").top)
+        assertTrue("Down at their end reaches the source", sourceIsLit())
+        fun onTab() = compose.onNode(isFocused()).fetchSemanticsNode().config.getOrElseNullable(SemanticsProperties.Text) { null }.orEmpty().any { it.text == "Lyrics" }
+        repeat(20) { if (!onTab()) press(Key.DirectionUp) }
+        compose.onNodeWithText("Plain line 0").assertExists()
+        assertTrue("Up at their top reaches the tab", onTab())
+        go(Key.DirectionRight, "Queue")
+    }
+
+    private fun sourceIsLit() = compose.onNode(isFocused()).fetchSemanticsNode().config.getOrElseNullable(SemanticsProperties.Text) { null }.orEmpty().any { it.text == "Lyrics: LRCLIB" }
+    private fun press(way: Key) { compose.onNode(isFocused()).performKeyInput { pressKey(way) }; settle() }
+    private fun playing(): MutableStateFlow<MusicPlayerStore.State> {
+        @Suppress("UNCHECKED_CAST")
+        return MusicPlayerStore::class.java.getDeclaredField("_state").apply { isAccessible = true }.get(MusicPlayer) as MutableStateFlow<MusicPlayerStore.State>
+    }
+
+    @Test fun `in the clean view the remote scrolls lyrics without times too`() {
+        asTelevision()
+        every { MusicLyricsRepository.search(any()) } returns flowOf(MusicLyricsRepository.Search(listOf(MusicLyricsRepository.Lyrics("LRCLIB", List(30) { LyricLine(0L, "Plain line $it") })), done = true))
+        open(song(1))
+        panels.lyricsExpanded = true
+        settle(); settle()
+        compose.onNodeWithContentDescription("Seek bar").assertIsFocused()
+        press(Key.DirectionUp)
+        repeat(3) { press(Key.DirectionDown) }
+        screen.picture(compose, "tv clean untimed")
+        compose.onNodeWithText("Plain line 0").assertDoesNotExist()
+        repeat(15) { press(Key.DirectionDown) }
+        compose.onNodeWithContentDescription("Seek bar").assertIsFocused()
+    }
+
+    @Test fun `the seek bar stays in its place as the time counts up`() {
+        asTelevision()
+        open(song(1)) { copy(durationMs = 725_000) }
+        fun bar(at: Long) = playing().let { it.value = it.value.copy(positionMs = at); settle(); compose.onNodeWithContentDescription("Seek bar").getUnclippedBoundsInRoot() }
+        val start = bar(0)
+        listOf(8_000L, 71_000L, 131_000L, 600_000L, 671_000L, 700_000L).forEach { assertEquals("At $it", start, bar(it)) }
+    }
+
+    @Test fun `the queue shows whole songs only, and holding Down goes to Add Songs`() {
+        asTelevision()
+        open(song(1))
+        compose.onNodeWithText("Queue").performSemanticsAction(SemanticsActions.OnClick)
+        settle()
+        val add = compose.onNodeWithText("Add Songs").fetchSemanticsNode().boundsInRoot
+        fun whole() = (4..14).flatMap { i -> compose.onAllNodesWithText("7:4$i").let { all -> all.fetchSemanticsNodes().filter { it.boundsInRoot.height > 0f } } }
+            .also { rows -> rows.forEach { assertTrue("A song at ${it.boundsInRoot}, over $add", it.boundsInRoot.height >= it.size.height - 1 && it.boundsInRoot.bottom <= add.top) } }.size
+        val fit = whole()
+        compose.onNodeWithText("Let It Happen 4").performSemanticsAction(SemanticsActions.RequestFocus)
+        settle()
+        screen.picture(compose, "tv queue top")
+        repeat(3) { press(Key.DirectionDown) }
+        screen.picture(compose, "tv queue middle")
+        assertEquals(fit, whole())
+        compose.onNode(isFocused()).performKeyInput { keyDown(Key.DirectionDown); advanceEventTime(1_500) }
+        settle()
+        compose.onNode(isFocused()).performKeyInput { keyUp(Key.DirectionDown) }
+        settle()
+        compose.onNode(isFocused()).assert(hasText("Add Songs"))
+        press(Key.DirectionDown)
+        compose.onNodeWithContentDescription("Seek bar").assertIsFocused()
+    }
+
+    @Test fun `picking the song that is on opens Now Playing and leaves it playing`() {
+        asTelevision()
+        playing().value = MusicPlayerStore.State(song = song(1), queue = listOf(song(1)), index = 0, isBuffering = true, positionMs = 22_000)
+        val picked = mutableListOf<Int>()
+        compose.setContent { NuvioTheme { MusicTextTheme { androidx.compose.foundation.layout.Column {
+            for (i in 1..2) MusicTrackRow(song(i), i, i == 1, i == 1, { picked += i })
+        } } } }
+        MusicLaunch.nowPlaying.value = false
+        compose.onNodeWithText("Let It Happen 2").performSemanticsAction(SemanticsActions.OnClick)
+        assertEquals(listOf(2), picked)
+        assertTrue(!MusicLaunch.nowPlaying.value)
+        compose.onNodeWithText("Let It Happen 1").performSemanticsAction(SemanticsActions.OnClick)
+        assertEquals(listOf(2), picked)
+        assertTrue(MusicLaunch.nowPlaying.value)
+        assertEquals(22_000L, MusicPlayer.state.value.positionMs)
+        MusicLaunch.nowPlaying.value = false
+        playing().value = playing().value.copy(isBuffering = false, error = "It failed")
+        assertTrue("One that failed starts again", !MusicLaunch.openIfOn("v1"))
+    }
+
+    @Test fun `your picture opens the settings, which have the account`() {
+        asTelevision()
+        var open by mutableStateOf(false)
+        compose.mainClock.autoAdvance = false
+        compose.setContent { NuvioTheme { MusicTextTheme { CompositionLocalProvider(LocalInputModeManager provides remote) {
+            MusicTopNavigation(
+                MusicTab.HOME, {}, MusicPlayerStore.State(song = song(3), isPlaying = true), art, false, {}, {}, { open = true }, {}, {}, androidx.compose.runtime.remember { MusicBarButtons() },
+                androidx.compose.runtime.remember { androidx.compose.ui.focus.FocusRequester() },
+                settings = if (open) { { bar -> MusicSettingsScreen(bar, { open = false }, {}) { MusicAccountRow("Someone") {} } } } else null
+            )
+        } } } }
+        settle()
+        light("Listening Party")
+        go(Key.DirectionRight, "Music Settings")
+        screen.picture(compose, "tv bar picture")
+        compose.onNode(isFocused()).performSemanticsAction(SemanticsActions.OnClick)
+        settle(); settle()
+        compose.onNodeWithText("Someone").assertExists()
     }
 
     @Test fun `on a TV, another source for the lyrics`() {
@@ -256,6 +376,15 @@ class MusicNowPlayingWideTest {
         compose.onNode(isFocused()).performSemanticsAction(SemanticsActions.OnClick)
         settle()
         screen.picture(compose, "tv clean view")
+        // Five lines from the cover's top to its bottom, also at the song's start and end.
+        for (line in listOf(4, 7, 0, 29)) {
+            playing().value = playing().value.copy(positionMs = line * 4000L + 2000)
+            settle()
+            val lines = (compose.onAllNodesWithText("noise", substring = true).fetchSemanticsNodes() + compose.onAllNodesWithText("running around", substring = true).fetchSemanticsNodes()).filter { it.boundsInRoot.height > 0f }
+            assertEquals("line $line", cover().top, lines.minOf { it.boundsInRoot.top }, 5f)
+            assertEquals("line $line", cover().bottom, lines.maxOf { it.boundsInRoot.bottom }, 5f)
+            if (line == 0) screen.picture(compose, "tv clean view start")
+        }
         compose.onNodeWithContentDescription("Seek bar").assertIsFocused()
         listOf("Pause", "Like", "Clean View").forEach { compose.onNodeWithContentDescription(it).assertDoesNotExist() }
         listOf("Lyrics", "Queue").forEach { compose.onNodeWithText(it).assertDoesNotExist() }
@@ -265,6 +394,88 @@ class MusicNowPlayingWideTest {
         panels.lyricsExpanded = false // Back
         settle()
         compose.onNodeWithContentDescription("Clean View").assertIsFocused()
+    }
+
+    /** The cover, by its own size and place. */
+    private fun cover() = compose.onNodeWithTag(NOW_PLAYING_COVER).fetchSemanticsNode().boundsInRoot
+
+    @Suppress("UNCHECKED_CAST")
+    private fun party(state: MusicPartyState) {
+        val field = MusicPartyManagerStore::class.java.getDeclaredField("_state").apply { isAccessible = true }
+        (field.get(MusicPartyManager) as MutableStateFlow<MusicPartyState>).value = state
+        settle()
+    }
+
+    private fun partyOnScreen(name: String, touch: Boolean = false) {
+        fun fits() = if (touch) compose.assertTapsFit() else compose.assertNothingCutOff { settle() }
+        val running = MusicPartyState(true, "http://192.168.68.66:43009/party/3968addfdd/", guests = listOf("Theo", "Mia", "Maximilian Alexander"))
+        MusicPartyManager.clearAdditions()
+        party(running)
+        open(song(3))
+        listOf("v3" to "John", "v4" to "Theo", "v5" to "Mia", "v6" to "Maximilian Alexander", "v7" to "Mia").forEach { (id, who) -> MusicPartyManager.recordAddition(id, who, "g") }
+        settle()
+        screen.picture(compose, "party $name")
+        val party = text(R.string.music_sidebar_party)
+        compose.onNodeWithText(party).assertExists()
+        compose.onNodeWithText(text(R.string.iptv_od_queue)).assertDoesNotExist()
+        compose.onNodeWithContentDescription(text(R.string.music_party_qr)).assertIsDisplayed()
+        listOf("John", "Theo").forEach { compose.onNodeWithText(it).assertIsDisplayed() }
+        assertEquals("four songs", (1..4).toList(), (1..12).filter { n -> compose.onAllNodesWithText("$n").fetchSemanticsNodes().any { it.boundsInRoot.height > 0f } })
+        val code = text(R.string.music_party_qr)
+        compose.assertSameEdge(Edge.TOP, NOW_PLAYING_COVER, party)
+        compose.assertSameEdge(Edge.TOP, "Let It Happen 4", code)
+        compose.assertSameEdge(Edge.BOTTOM, NOW_PLAYING_COVER, "Let It Happen 7", text(R.string.music_party_everyone))
+        compose.assertSameEdge(Edge.END, code, text(R.string.music_settings_screen_title))
+        fits()
+        if (!touch) light(text(R.string.music_party_options))
+        screen.picture(compose, "party $name options button")
+        compose.onNodeWithContentDescription(text(R.string.music_party_options)).performSemanticsAction(SemanticsActions.OnClick)
+        settle()
+        screen.picture(compose, "party $name options")
+        compose.onNodeWithText(text(R.string.tv_link_party_open)).performSemanticsAction(SemanticsActions.OnClick)
+        settle()
+        assertTrue(MusicPartyManager.isLocked)
+        compose.onNodeWithText(text(R.string.music_party_clear_up_next)).assertExists()
+        compose.onNodeWithText(text(R.string.music_party_end)).performSemanticsAction(SemanticsActions.OnClick)
+        settle()
+        compose.onNodeWithText(party).assertDoesNotExist()
+        compose.onNodeWithText(text(R.string.iptv_od_queue)).assertExists()
+        party(running)
+        compose.onNodeWithText(party).assertExists() // It starts while the page is open
+        panels.lyricsExpanded = true
+        settle()
+        screen.picture(compose, "party $name clean view")
+        compose.onNodeWithContentDescription(text(R.string.music_party_qr)).assertIsDisplayed()
+        if (!touch) fits() // A finger anywhere leaves it, and nothing else takes a tap.
+        panels.lyricsExpanded = false
+        settle()
+        playing().value = MusicPlayerStore.State()
+        settle()
+        screen.picture(compose, "party $name waiting")
+        compose.onNodeWithContentDescription(text(R.string.music_party_qr)).assertIsDisplayed()
+        compose.onNodeWithText(text(R.string.music_party_waiting_first), substring = true).assertIsDisplayed()
+        compose.onNodeWithText(text(R.string.music_p2_lyrics)).assertDoesNotExist()
+        fits()
+    }
+
+    private fun text(id: Int) = ApplicationProvider.getApplicationContext<android.content.Context>().getString(id)
+
+    @Test fun `a party takes the queue's place`() { asTelevision(); partyOnScreen("tv") }
+    @Test @Config(qualifiers = "+de") fun `a party in German`() { asTelevision(); partyOnScreen("tv german") }
+    @Test @Config(qualifiers = "w1280dp-h800dp-land-xhdpi") fun `a party on a tablet on its side`() { screen.touch(); partyOnScreen("tablet", touch = true) }
+
+    @Test @Config(qualifiers = "w800dp-h360dp-land-xhdpi") fun `a party on a phone on its side`() {
+        screen.touch()
+        party(MusicPartyState(true, "http://192.168.68.66:43009/party/3968addfdd/"))
+        open(song(3))
+        MusicPartyManager.recordAddition("v4", "Theo", "g")
+        settle()
+        // performScrollTo waits for a clock that stands still here.
+        compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.ScrollBy))[0].performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, 5_000f) }
+        settle()
+        screen.picture(compose, "party phone sideways")
+        compose.onNodeWithContentDescription(text(R.string.music_party_qr)).assertIsDisplayed()
+        compose.assertTapsFit()
     }
 
     @Test fun `a menu that closes leaves the highlight on its button`() {
@@ -306,9 +517,17 @@ class MusicNowPlayingWideTest {
         go(Key.DirectionUp, "Seek bar")
         go(Key.DirectionUp, "ABOUT THE ARTIST")
         screen.picture(compose, "tv info artist")
+        compose.onNodeWithText("More Info", useUnmergedTree = true).assertExists()
+        listOf("21.4M monthly listeners", "Tame Impala", "Currents").forEach { text ->
+            compose.onAllNodesWithText(text, useUnmergedTree = true).fetchSemanticsNodes().forEach { node ->
+                val laid = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
+                node.config[SemanticsActions.GetTextLayoutResult].action?.invoke(laid)
+                assertTrue("$text is cut", laid.none { it.hasVisualOverflow })
+            }
+        }
         go(Key.DirectionRight, "ALBUM")
         screen.picture(compose, "tv info album")
-        go(Key.DirectionDown, "Release 6")
+        go(Key.DirectionDown, "Release 3")
         screen.picture(compose, "tv info release")
         go(Key.DirectionDown, "Seek bar")
         go(Key.DirectionDown, "Pause")
@@ -413,8 +632,8 @@ class MusicNowPlayingWideTest {
         go(Key.DirectionUp, "Seek bar")
         go(Key.DirectionUp, "Add Songs")
         screen.picture(compose, "tv queue")
-        go(Key.DirectionUp, "7:49") // The lowest song in view
-        go(Key.DirectionUp, "Let It Happen 8")
+        go(Key.DirectionUp, "7:47") // The lowest song in view
+        go(Key.DirectionUp, "7:46")
         compose.assertNothingCutOff { settle() }
         compose.onNodeWithText("Info").performSemanticsAction(SemanticsActions.OnClick)
         settle()
@@ -438,6 +657,11 @@ class MusicNowPlayingWideTest {
         asTelevision()
         openStation("Justice, Tame Impala, SZA, and a Whole Orchestra - $long")
         screen.picture(compose, "tv radio")
+        // The two cards are in the middle of the cover's height: from 123 px down to 14 dp over the station's name. In px, as Music's parts differ in scale.
+        val name = compose.onNodeWithText("CFNY 102.1 \"The Edge\" Toronto, ON").fetchSemanticsNode()
+        val coverMiddle = (123f + name.boundsInRoot.top - with(name.layoutInfo.density) { 14.dp.toPx() }) / 2
+        val cardsMiddle = listOf("Like", "Favorite").map { compose.onNodeWithContentDescription(it).fetchSemanticsNode().boundsInRoot.center.y }.average().toFloat()
+        assertEquals("The cards' middle and the cover's", coverMiddle, cardsMiddle, 5f)
         compose.onNodeWithText("Info").assertDoesNotExist()
         compose.onNodeWithText("(MP3)", substring = true).assertDoesNotExist()
         compose.assertNothingCutOff { settle() }

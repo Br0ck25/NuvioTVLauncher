@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_storage_network_folder">"Síťová složka (%1$s)"</string>
+    <string name="iptv_storage_network_folder_own">"Síťová složka tohoto profilu"</string>
     <string name="iptv_settings_network_folder">"Síťová složka"</string>
     <string name="iptv_settings_network_folder_row_subtitle">"Každá nahrávka se nejprve uloží sem; každá hotová část se zkopíruje do síťové složky, zkontroluje a pak se z tohoto zařízení odstraní."</string>
     <string name="iptv_settings_network_space">"Místo k využití v tomto zařízení"</string>

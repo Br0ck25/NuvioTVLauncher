@@ -15,7 +15,7 @@
     <string name="party_chat_not_sent">לא נשלחה</string>
     <string name="party_chat_again">לא נשלחה. יש להקיש כדי לנסות שוב.</string>
     <string name="party_chat_brb">תכף אשוב</string>
-    <string name="party_chat_brb_message">תכף אשוב, נעשה הפסקה?</string>
+    <string name="party_chat_brb_message">תכף אשוב, אפשר לעצור רגע?</string>
     <string name="party_chat_more">אפשרויות מסיבת הצפייה</string>
     <string name="party_chat_invite_help">קוד וקישור</string>
     <string name="party_chat_on_tv">הודעות בטלוויזיה הזו</string>
@@ -30,10 +30,7 @@
     <string name="party_chat_bottom_right">למטה מימין</string>
     <string name="party_chat_bottom_left">למטה משמאל</string>
     <string name="party_chat_text_size">גודל טקסט</string>
-    <string name="party_chat_background">רקע</string>
-    <string name="party_chat_quiet">מצב שקט</string>
-    <string name="party_chat_quiet_help">בלי הודעות קופצות; ההודעות מחכות כאן</string>
-    <string name="party_chat_quiet_help_tv">בלי הודעות קופצות; ההודעות מחכות בטלפון</string>
+    <string name="party_chat_opacity">אטימות הצ\'אט</string>
     <string name="party_chat_no_spoilers">בלי ספוילרים</string>
     <string name="party_chat_no_spoilers_help">ההודעות מחכות עד שהצפייה תגיע לאותו רגע</string>
     <string name="party_chat_scan">סריקה לצ\'אט</string>
@@ -45,4 +42,10 @@
     <string name="party_chat_enter">כניסה לצ\'אט</string>
     <string name="party_chat_lost">הטלוויזיה לא מגיבה. ייתכן שהמסיבה הסתיימה.</string>
     <string name="party_chat_slow">קצת יותר לאט, ואז אפשר לנסות שוב.</string>
+    <string name="party_chat_guests">אורחים</string>
+    <string name="party_share_text">הצטרפו למסיבת הצפייה שלי:</string>
+    <string name="party_share_listening">הצטרפו למסיבת ההאזנה שלי:</string>
+    <string name="party_invite_friends_help">לחברים שיש להם Nuvio, בכל מקום שבו הם נמצאים. כל אחד מנגן מהמקורות שלו.</string>
+    <string name="party_leave_help">האחרים ממשיכים לצפות.</string>
+    <string name="party_left">עזבת את מסיבת הצפייה</string>
 </resources>

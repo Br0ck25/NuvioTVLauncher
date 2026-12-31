@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_storage_network_folder">"Ağ klasörü (%1$s)"</string>
+    <string name="iptv_storage_network_folder_own">"Bu profilin ağ klasörü"</string>
     <string name="iptv_settings_network_folder">"Ağ klasörü"</string>
     <string name="iptv_settings_network_folder_row_subtitle">"Her kayıt önce buraya kaydedilir; biten her parça ağ klasörüne kopyalanır, kontrol edilir ve sonra bu cihazdan silinir."</string>
     <string name="iptv_settings_network_space">"Bu cihazda kullanılacak alan"</string>

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_storage_network_folder">Мрежова папка (%1$s)</string>
+    <string name="iptv_storage_network_folder_own">"Мрежова папка на този профил"</string>
     <string name="iptv_settings_network_folder">Мрежова папка</string>
     <string name="iptv_settings_network_folder_row_subtitle">Всеки запис първо се запазва тук; всяка завършена част се копира в мрежовата папка, проверява се и след това се премахва от това устройство.</string>
     <string name="iptv_settings_network_space">Място за използване на това устройство</string>

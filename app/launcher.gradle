@@ -6,6 +6,12 @@
 // plugin's classes (no ApplicationExtension import, no type-safe `android` accessor), while Groovy reaches the
 // `android` and `androidComponents` extensions dynamically.
 
+// AI cloud sessions check the theme and the generated lists before each push (.githooks/pre-push). Other computers turn
+// it on by running scripts/before_push.sh once.
+if (System.getenv("CLAUDE_CODE_REMOTE") == "true") {
+    providers.exec { commandLine("git", "config", "core.hooksPath", ".githooks"); ignoreExitValue = true }.result.get()
+}
+
 // Where the in-app updater looks for new releases (-PlivetvUpdateRepo=<owner/repo> still overrides).
 def launcherUpdateRepo = (project.findProperty("livetvUpdateRepo") as String)?.trim()
 if (!launcherUpdateRepo) launcherUpdateRepo = "Br0ck25/NuvioTVLauncher"

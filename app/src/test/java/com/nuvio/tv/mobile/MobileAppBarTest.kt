@@ -21,6 +21,8 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.test.core.app.ApplicationProvider
@@ -72,33 +74,40 @@ class MobileAppBarTest {
         assertTrue("$label is broken inside a word", laidOut.single().lineCount <= label.split(' ', '-').size)
     }
 
+    private var nuvio: String? = null
+
     private fun nuTube(name: String) {
         var state by mutableStateOf(YtUiState(tab = YtTab.HOME, signedIn = true))
         val search = NuTubeSearchState()
         compose.mainClock.autoAdvance = false
         compose.setContent { NuvioTheme { Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
-            NuTubeBarPages(YtTab.entries.toList(), state, search) { state = state.copy(tab = it) }
-            MobileAppBar.app?.let { MobileAppPagesBar(it, onMore = {}, Modifier.align(Alignment.BottomCenter)) }
+            NuTubeBarPages(state, search) { state = state.copy(tab = it) }
+            MobileAppBar.app?.let { MobileAppPagesBar(it, onNuvio = { route -> nuvio = route }, onMore = {}, Modifier.align(Alignment.BottomCenter)) }
         } } }
         settle()
         touch.picture(compose, "appbar-nutube-$name")
-        listOf(R.string.nutube_tab_home, R.string.nav_search, R.string.nutube_tab_subscriptions, R.string.button_mapper_x_browse, R.string.mobile_more).forEach { whole(text(it)) }
+        listOf(R.string.nutube_tab_home, R.string.nav_search, R.string.library_title, R.string.phone_app_menu).forEach { whole(text(it)) }
+        compose.onNodeWithText(text(R.string.nutube_tab_home)).assertIsSelected()
         compose.onNodeWithText(text(R.string.nav_search)).performClick()
         assertTrue(search.expanded)
         search.collapse()
-        compose.onNodeWithText(text(R.string.button_mapper_x_browse)).performClick()
+        compose.onNodeWithText(text(R.string.library_title)).performClick()
         settle()
-        touch.picture(compose, "appbar-browse-$name")
-        compose.onNode(hasText(text(R.string.nutube_tab_gaming)) and hasClickAction()).performClick()
-        settle()
-        assertEquals(YtTab.GAMING, state.tab)
-        compose.onNodeWithText(text(R.string.nutube_tab_subscriptions)).performClick()
-        settle()
-        assertEquals(YtTab.SUBSCRIPTIONS, state.tab)
-        compose.onNodeWithText(text(R.string.nutube_tab_subscriptions)).assertIsSelected()
+        assertEquals(YtTab.LIBRARY, state.tab)
+        compose.onNodeWithText(text(R.string.library_title)).assertIsSelected()
     }
 
-    @Test fun `nuTube's pages`() = nuTube("phone")
+    @Test fun `holding Home or Search opens Nuvio's own`() {
+        nuTube("phone")
+        listOf(R.string.nutube_tab_home to "home", R.string.nav_search to "search").forEach { (label, route) ->
+            compose.onNodeWithText(text(label)).performTouchInput { down(center); advanceEventTime(900) }
+            compose.mainClock.advanceTimeBy(900)
+            compose.onNodeWithText(text(label)).performTouchInput { up() }
+            settle()
+            assertEquals(route, nuvio)
+        }
+        assertEquals("A hold doesn't also open the page", "library", MobileAppBar.app!!.pages.single { it.selected }.label.lowercase())
+    }
 
     @Test
     @Config(qualifiers = "de-w360dp-h640dp-port-xhdpi")
@@ -118,17 +127,17 @@ class MobileAppBarTest {
         var watching by mutableStateOf(false)
         compose.mainClock.autoAdvance = false
         compose.setContent { NuvioTheme { Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
-            if (!watching) NuTubeBarPages(YtTab.entries.toList(), state, NuTubeSearchState()) { state = state.copy(tab = it) }
-            (if (watching) MobileAppBar.overVideo { watching = false } else MobileAppBar.app)?.let { MobileAppPagesBar(it, onMore = {}, Modifier.align(Alignment.BottomCenter)) }
+            if (!watching) NuTubeBarPages(state, NuTubeSearchState()) { state = state.copy(tab = it) }
+            (if (watching) MobileAppBar.overVideo { watching = false } else MobileAppBar.app)?.let { MobileAppPagesBar(it, onNuvio = {}, onMore = {}, Modifier.align(Alignment.BottomCenter)) }
         } } }
         settle()
         watching = true
         settle()
         compose.onNodeWithText(text(R.string.nutube_tab_home)).assertIsSelected()
-        compose.onNodeWithText(text(R.string.nutube_tab_subscriptions)).performClick()
+        compose.onNodeWithText(text(R.string.library_title)).performClick()
         settle()
         assertFalse(watching)
-        assertEquals(YtTab.SUBSCRIPTIONS, state.tab)
+        assertEquals(YtTab.LIBRARY, state.tab)
         assertEquals(null, MobileAppBar.wanted)
     }
 
@@ -138,12 +147,12 @@ class MobileAppBarTest {
             .map { (route, label) -> DrawerItem(route, text(label), iconRes = R.raw.sidebar_library) }
         compose.mainClock.autoAdvance = false
         compose.setContent { NuvioTheme { Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
-            MobileMoreSheet(nuvioPagesInMore(pages, text(R.string.phone_search_nuvio)), DrawerItem("settings", text(R.string.nav_settings), iconRes = R.raw.sidebar_settings), UserProfile(1, "Sam", "#1E88E5"), "music", {}, {}, title = text(R.string.app_name))
+            MobileMoreSheet(nuvioPagesInMore(pages), DrawerItem("settings", text(R.string.nav_settings), iconRes = R.raw.sidebar_settings), UserProfile(1, "Sam", "#1E88E5"), "music", {}, {}, title = text(R.string.app_name))
         } } }
         settle()
         touch.picture(compose, "appbar-more")
         whole(text(R.string.app_name))
-        whole(text(R.string.phone_search_nuvio))
+        listOf(R.string.phone_nuvio_home, R.string.phone_nuvio_search, R.string.phone_nuvio_library).forEach { whole(text(it)) }
     }
 
     @Test
@@ -157,19 +166,22 @@ class MobileAppBarTest {
         compose.setContent { NuvioTheme { CompositionLocalProvider(LocalBarLook provides look) { Column(Modifier.fillMaxSize().background(NuvioTheme.colors.Background), Arrangement.spacedBy(NuvioTheme.spacing.xl)) {
             MobileBottomBar(nuvio, "home", moreSelected = false, onSelect = {}, onMore = {})
             when (step) {
-                0 -> NuTubeBarPages(YtTab.entries.toList(), YtUiState(tab = YtTab.HOME, signedIn = true), NuTubeSearchState()) {}
-                1 -> com.nuvio.tv.music.MusicBarPages(MusicTab.HOME, searching = false) {}
-                2 -> com.nuvio.tv.music.MusicBarPages(MusicTab.HOME, searching = true) {}
+                0 -> NuTubeBarPages(YtUiState(tab = YtTab.HOME, signedIn = true), NuTubeSearchState()) {}
+                1 -> NuTubeBarPages(YtUiState(tab = YtTab.HOME, signedIn = true), NuTubeSearchState().apply { open() }) {}
+                2 -> NuTubeBarPages(YtUiState(tab = YtTab.LIBRARY, signedIn = true), NuTubeSearchState()) {}
+                3 -> com.nuvio.tv.music.MusicBarPages(MusicTab.HOME, searching = false) {}
+                4 -> com.nuvio.tv.music.MusicBarPages(MusicTab.HOME, searching = true) {}
+                5 -> com.nuvio.tv.music.MusicBarPages(MusicTab.LIBRARY, searching = false) {}
             }
-            app.forEach { MobileAppPagesBar(it, onMore = {}) }
+            app.forEach { MobileAppPagesBar(it, onNuvio = {}, onMore = {}) }
         } } } }
-        repeat(3) {
+        repeat(6) {
             settle()
             compose.runOnIdle { app = app + MobileAppBar.app!!; step++ }
         }
         settle()
-        assertEquals(listOf("youtube", "music", "music"), app.map { it.route })
-        assertEquals(listOf(AppMark.CORNER, AppMark.LENS), app[1].pages.mapNotNull { it.mark })
+        assertEquals(listOf("youtube", "youtube", "youtube", "music", "music", "music"), app.map { it.route })
+        assertEquals(listOf(AppMark.CORNER, AppMark.LENS, AppMark.CARD), app[3].pages.mapNotNull { it.mark })
         BarStyle.entries.forEach { style ->
             compose.runOnIdle { look = BarLook(style) }
             settle()
@@ -177,22 +189,43 @@ class MobileAppBarTest {
         }
     }
 
-    @Test
-    fun `Music's top line has its name and buttons, no tabs`() {
+    private fun music(name: String) {
         compose.mainClock.autoAdvance = false
         val search = NuTubeSearchState()
+        var tab by mutableStateOf(MusicTab.HOME)
+        val chip = mutableStateOf<com.nuvio.tv.music.LibChip?>(null)
+        val opened = mutableListOf<String>()
         compose.setContent { NuvioTheme { Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
-            MusicTopNavigation(MusicTab.HOME, {}, MusicPlayerStore.State(), "Someone", null, false, {}, {}, {}, {}, {}, {}, MusicBarButtons(), FocusRequester(), search = search, onBack = {}.takeIf { search.expanded }, inBar = true)
+            MusicTopNavigation(tab, { tab = it }, MusicPlayerStore.State(), null, false, {}, {}, { opened += "settings" }, { opened += "party" }, {}, MusicBarButtons(), FocusRequester(), search = search, onBack = {}.takeIf { search.expanded }, inBar = true, libraryChip = chip)
         } } }
         settle()
-        touch.picture(compose, "appbar-music-top")
-        whole(text(R.string.music_nav_label))
-        compose.onNodeWithText(text(R.string.music_tab_discover)).assertDoesNotExist()
+        touch.picture(compose, "appbar-music-top-$name")
+        compose.onNodeWithText(text(R.string.music_nav_label)).assertDoesNotExist()
+        listOf(R.string.music_tab_discover, R.string.music_tab_local, R.string.radio_nav_label).forEach { whole(text(it)) }
+        compose.onNodeWithText(text(R.string.music_tab_discover)).performClick()
+        settle()
+        assertEquals(MusicTab.DISCOVER, tab)
+        touch.picture(compose, "appbar-music-chip-$name")
+        compose.onNodeWithContentDescription(text(R.string.music_settings_content_description)).performClick()
+        settle()
+        assertEquals("Your picture opens the settings", listOf("settings"), opened)
+        compose.runOnIdle { tab = MusicTab.LIBRARY }
+        settle()
+        compose.onNodeWithText(text(R.string.music_section_playlists)).performClick()
+        settle()
+        assertEquals(com.nuvio.tv.music.LibChip.PLAYLISTS, chip.value)
+        touch.picture(compose, "appbar-music-library-$name")
         compose.runOnIdle { search.open() } // Also over an album, where Back is in the line
         settle()
-        touch.picture(compose, "appbar-music-search")
+        touch.picture(compose, "appbar-music-search-$name")
         assertTrue(search.shown)
-        compose.onNodeWithText(text(R.string.music_nav_label)).assertDoesNotExist()
+        compose.onNodeWithText(text(R.string.music_section_playlists)).assertDoesNotExist()
         compose.onNodeWithText(text(R.string.music_tab_search)).assertExists()
     }
+
+    @Test fun `Music's top line has chips and your picture, no name`() = music("phone")
+
+    @Test
+    @Config(qualifiers = "de-w360dp-h640dp-port-xhdpi")
+    fun `Music's top line in German on a small phone`() = music("german")
 }

@@ -160,7 +160,7 @@ internal fun LocalDownloadedSection(onPlay: (List<Song>, Int) -> Unit, modifier:
 /** Plays the saved songs of [list] in order, starting at [from] (songs still downloading are left out). */
 private fun playSongs(list: List<MusicDownloadItem>, from: MusicDownloadItem, onPlay: (List<Song>, Int) -> Unit) {
     val ready = list.filter { it.status == MusicDownloadStatus.COMPLETE }
-    if (ready.isEmpty()) return
+    if (ready.isEmpty() || MusicLaunch.openIfOn(from.videoId)) return
     onPlay(ready.map { it.song }, ready.indexOfFirst { it.videoId == from.videoId }.coerceAtLeast(0))
 }
 
