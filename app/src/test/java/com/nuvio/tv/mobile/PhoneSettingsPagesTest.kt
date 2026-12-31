@@ -65,7 +65,7 @@ class PhoneSettingsPagesTest {
         assertEquals("where $name is in the list", before, shown(name).single().top, 2f)
     }
 
-    @Test fun `Layout`() = openAndBack("Layout")
+    @Test fun `Home Content`() = openAndBack("Home Content")
 
     @Test fun `Playback`() = openAndBack("Playback")
 
@@ -85,7 +85,7 @@ class PhoneSettingsPagesTest {
 
     @Test
     fun `a scrolled list stays where it was`() {
-        open("Layout")
+        open("Home Content")
         compose.onNode(hasScrollToIndexAction()).performScrollToIndex(6)
         compose.waitForIdle()
         assertTrue("the list is scrolled", shown("Search Settings").isEmpty())
