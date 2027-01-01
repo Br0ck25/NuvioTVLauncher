@@ -1,5 +1,6 @@
 package com.nuvio.tv.music
 
+import com.nuvio.tv.mobile.underTopLine
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.LinearGradient
@@ -157,7 +158,7 @@ open class MusicUprightTest {
         show { com.nuvio.tv.mobile.UnderBar("music", com.nuvio.tv.mobile.BarLook(com.nuvio.tv.mobile.BarStyle.EXPANDED)) { MusicTextTheme { Column(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
             MusicBarPages(MusicTab.LIBRARY, searching = false) {}
             MusicTopNavigation(MusicTab.LIBRARY, {}, MusicPlayerStore.State(), null, false, {}, {}, {}, {}, {}, MusicBarButtons(), remember { FocusRequester() }, inBar = true, libraryChip = chip)
-            MusicLibraryScreen(likedOnSpotify, emptyList(), emptyList(), null, emptyList(), emptyList(), emptyList(), {}, false, {}, {}, { added++ }, {}, {}, {}, {}, { _, _ -> }, {}, {}, topChip = chip)
+            androidx.compose.foundation.layout.Box(Modifier.underTopLine().weight(1f)) { MusicLibraryScreen(likedOnSpotify, emptyList(), emptyList(), null, emptyList(), emptyList(), emptyList(), {}, false, {}, {}, { added++ }, {}, {}, {}, {}, { _, _ -> }, {}, {}, topChip = chip) } // behind the chips, as in Music
         } } } }
         repeat(20) { Thread.sleep(20); settle() }
         lookUnderBar("library chips")
@@ -221,16 +222,16 @@ open class MusicUprightTest {
 
     private fun roots(): List<View> = compose.onAllNodes(isRoot()).fetchSemanticsNodes().map { (it.root as ViewRootForTest).view.rootView }
 
-    private fun look(name: String, floating: String? = null) {
+    private fun look(name: String, floating: String? = null, behindTop: Boolean = false) {
         touch.picture(compose, "$size $name")
-        compose.assertTapsFit(floating)
+        compose.assertTapsFit(floating, behindTop)
     }
 
     /** With the bar over the page: at the top, then at its end, where nothing may be left under the bar. */
     private fun lookUnderBar(name: String) {
         look(name, floating = "bar")
         pull(-0.35f)
-        look("$name end")
+        look("$name end", behindTop = true)
         pull(0.35f)
     }
 

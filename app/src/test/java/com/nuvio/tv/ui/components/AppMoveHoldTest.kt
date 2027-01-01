@@ -129,6 +129,8 @@ class AppMoveHoldTest {
         pass(300)
         tile(name)[0].performSemanticsAction(SemanticsActions.OnLongClick)
         pass(600)
+        // The menu is a window of its own: in a run that is already warm it can need a moment of real time to open.
+        repeat(200) { if (compose.onAllNodes(hasText("Move")).fetchSemanticsNodes().isEmpty()) { Thread.sleep(10); pass(20) } }
         compose.onNode(hasText("Move")).performSemanticsAction(SemanticsActions.OnClick)
         pass(600)
     }
