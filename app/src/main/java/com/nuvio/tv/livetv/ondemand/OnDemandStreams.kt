@@ -199,6 +199,7 @@ object OnDemandStreams {
             }
         }
         return sources.map { s ->
+            com.nuvio.vpn.android.VpnIptvBypass.register(s.url)
             val t = s.tech
             // The provider's file info when it sends it, otherwise the quality written in the title.
             val quality = t?.quality ?: nameQuality(s.title)

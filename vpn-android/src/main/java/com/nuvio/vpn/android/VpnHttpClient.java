@@ -151,6 +151,7 @@ public final class VpnHttpClient implements Call.Factory {
             // A pooled connection can be reused without asking ProxySelector again. Recheck the
             // actual socket for every exchange, including redirects, before it sends request data.
             builder.networkInterceptors().add(0, chain -> {
+                VpnIptvBypass.tunnelled(chain.request().url().host()); // Fork: "Live TV Only"
                 URI uri = chain.request().url().uri();
                 Proxy actual = chain.connection().route().proxy();
                 StreamRoutePolicy.Route route = VpnPlaybackProtection.playbackRoute(uri, mode);

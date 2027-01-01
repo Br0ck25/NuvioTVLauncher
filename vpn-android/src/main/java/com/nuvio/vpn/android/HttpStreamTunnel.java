@@ -73,6 +73,7 @@ final class HttpStreamTunnel implements TunnelEngine {
     // Native playbackPreparation: 0 blocks, 1 keeps the proxy's scope, 2 permits this LAN target.
     private static int preparePlayback(String address, long request) {
         try {
+            VpnIptvBypass.tunnelled(address); // Fork: "Live TV Only"
             VpnPlaybackProtection.beforeRequest(address, () -> requestCancelledNative(request));
             java.net.URI uri = java.net.URI.create(address);
             // Fork: the IPTV provider's servers with "Live TV outside the VPN" on go direct like a LAN target.

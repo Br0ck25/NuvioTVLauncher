@@ -70,6 +70,9 @@ public final class VpnIptvBypassTest {
     @After public void tearDown() throws Exception {
         server.close();
         VpnIptvBypass.setEnabled(context, false);
+        VpnPlaybackProtection.setActiveUserProfile(1);
+        VpnIptvBypass.setOnlyIptv(context, false);
+        context.getSharedPreferences("nuvio_vpn_home_bypass", Context.MODE_PRIVATE).edit().clear().commit();
         saveSettings(VpnPreferences.defaults());
         VpnPlaybackProtection.settings();
         VpnIptvBypass.resetForTest();
@@ -101,10 +104,9 @@ public final class VpnIptvBypassTest {
         }
     }
 
-    @Test public void offByDefaultAndNothingIsRemembered() {
+    @Test public void offByDefaultAndNothingGoesRoundTheVpn() {
         assertFalse(VpnIptvBypass.enabled(context));
         VpnIptvBypass.register(url(PROVIDER, "/live"));
-        assertTrue(VpnIptvBypass.hostsForTest().isEmpty());
         assertFalse(VpnIptvBypass.covers(URI.create(url(PROVIDER, "/live"))));
     }
 
@@ -155,5 +157,57 @@ public final class VpnIptvBypassTest {
         assertTrue(VpnIptvBypass.setEnabled(context, false));
         assertFalse(VpnIptvBypass.covers(PROVIDER));
         assertThrows(IOException.class, () -> fetch(VpnHttpClient.wrap(baseline), url(PROVIDER, "/live")));
+    }
+
+    private void liveTvOnly() throws Exception {
+        saveSettings(new VpnPreferences(ProtectionMode.HTTP_HTTPS, "0f6a3c1e-2b4d-4e8f-9a7b-5c6d7e8f9a0b"));
+        assertTrue(VpnIptvBypass.setOnlyIptv(context, true));
+    }
+
+    @Test public void liveTvOnlyKeepsTheProviderInTheVpnAndEverythingElseOut() throws Exception {
+        liveTvOnly();
+        // The profile can't connect, so the provider's requests are refused rather than sent without it.
+        assertThrows(IOException.class, () -> fetch(VpnHttpClient.wrapIptv(baseline), url(PROVIDER, "/live")));
+        assertThrows(IOException.class, () -> fetch(VpnHttpClient.wrap(baseline), url(PROVIDER, "/movie.mkv")));
+        assertEquals("200:ok", fetch(VpnHttpClient.wrap(baseline), url(OTHER, "/movie.mkv")));
+        VpnPlaybackProtection.prepare(context, url(OTHER, "/movie.mkv")).get(5, TimeUnit.SECONDS);
+        assertEquals(null, VpnPlaybackProtection.proxyForNativePlayer(context, url(OTHER, "/movie.mkv")).get(5, TimeUnit.SECONDS));
+        assertFalse(VpnIptvBypass.skipsProxy(url(PROVIDER, "/movie.mkv")));
+    }
+
+    @Test public void liveTvOnlyFollowsTheProvidersRedirectsIntoTheVpn() throws Exception {
+        liveTvOnly();
+        assertTrue(VpnIptvBypass.covers(CDN));
+        // What the local proxy is asked for is the provider's, wherever it was sent on to.
+        VpnIptvBypass.tunnelled(url(CDN, "/segment"));
+        assertFalse(VpnIptvBypass.covers(CDN));
+        assertEquals(StreamRoutePolicy.Route.TUNNEL, VpnPlaybackProtection.playbackRoute(URI.create(url(CDN, "/segment")), ProtectionMode.HTTP_HTTPS));
+    }
+
+    @Test public void liveTvOnlyCountsOnlyWithItsOwnScope() throws Exception {
+        liveTvOnly();
+        saveSettings(new VpnPreferences(ProtectionMode.APP_WIDE, "0f6a3c1e-2b4d-4e8f-9a7b-5c6d7e8f9a0b"));
+        VpnPlaybackProtection.settings(); // As the service does after a change: this thread reads the remembered copy
+        assertFalse(VpnIptvBypass.covers(OTHER));
+        assertThrows(IOException.class, () -> fetch(VpnHttpClient.wrap(baseline), url(OTHER, "/movie.mkv")));
+    }
+
+    @Test public void liveTvOnlyAndLiveTvOutsideAreNeverBothOn() throws Exception {
+        assertTrue(VpnIptvBypass.setEnabled(context, true));
+        liveTvOnly();
+        assertFalse(VpnIptvBypass.enabled(context));
+    }
+
+    @Test public void oneProfilesLiveTvOnlyLeavesTheOthersAlone() throws Exception {
+        saveSettings(new VpnPreferences(ProtectionMode.HTTP_HTTPS, "0f6a3c1e-2b4d-4e8f-9a7b-5c6d7e8f9a0b"));
+        VpnPlaybackProtection.setActiveUserProfile(2);
+        ProfileSelections own = new AndroidVpnSettings(context).snapshot();
+        own.overrides.put(2, own.shared);
+        new java.io.File(context.getNoBackupFilesDir(), "vpn-settings-v2").delete();
+        new AndroidVpnSettings(context).replace(own);
+        assertTrue(VpnIptvBypass.setOnlyIptv(context, true));
+        assertTrue(VpnIptvBypass.isOnly());
+        VpnPlaybackProtection.setActiveUserProfile(1);
+        assertFalse(VpnIptvBypass.isOnly());
     }
 }

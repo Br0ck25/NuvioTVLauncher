@@ -25,7 +25,9 @@ import java.util.concurrent.Executors;
  * reported to the listener on the main thread.
  */
 public final class VpnSettingsController {
-    public static final int MODE_OFF = 0, MODE_HTTP = 1, MODE_HTTP_HTTPS = 2, MODE_APP = 3;
+    public static final int MODE_OFF = 0, MODE_HTTP = 1, MODE_HTTP_HTTPS = 2, MODE_APP = 3,
+            /** Fork: HTTP_HTTPS, for the IPTV provider alone (VpnIptvBypass). */
+            MODE_LIVE_TV = 4;
     public static final int LOGIN_NONE = 0, LOGIN_REQUIRED = 1, LOGIN_SAVED = 2;
 
     public interface Listener { void onState(State state); }
@@ -114,7 +116,7 @@ public final class VpnSettingsController {
 
     private static ProtectionMode modeOf(int code) {
         return code == MODE_APP ? ProtectionMode.APP_WIDE
-                : code == MODE_HTTP_HTTPS ? ProtectionMode.HTTP_HTTPS
+                : code == MODE_HTTP_HTTPS || code == MODE_LIVE_TV ? ProtectionMode.HTTP_HTTPS
                 : code == MODE_HTTP ? ProtectionMode.HTTP_ONLY : ProtectionMode.OFF;
     }
 
@@ -168,7 +170,7 @@ public final class VpnSettingsController {
                 boolean failed = error;
                 if (!available) failed = false;
                 if (shown != null && reason != null) shown = shown + "\n\n" + app.getString(R.string.vpn_profiles_import_reason, reason);
-                publish(new State(false, true, shared, VpnLanAccess.enabled(app), modeCode(savedMode), Collections.unmodifiableList(list),
+                publish(new State(false, true, shared, VpnLanAccess.enabled(app), modeCode(savedMode) == MODE_HTTP_HTTPS && VpnIptvBypass.onlyIptv(app) ? MODE_LIVE_TV : modeCode(savedMode), Collections.unmodifiableList(list),
                         shown, failed, askCredentials));
             } catch (Exception e) {
                 publish(new State(false, true, state.shared, state.allowLan, state.mode, state.profiles,
@@ -228,6 +230,8 @@ public final class VpnSettingsController {
             int message = R.string.vpn_scope_saved;
             boolean failed = false;
             try {
+                boolean only = code == MODE_LIVE_TV;
+                if (only != VpnIptvBypass.onlyIptv(app) && !VpnIptvBypass.setOnlyIptv(app, only)) throw new IOException("not saved");
                 if (!settings().saveMode(mode)) message = R.string.vpn_scope_needs_profile;
                 VpnConnectionService.settingsChanged(app, true);
             } catch (Exception e) {
@@ -254,7 +258,10 @@ public final class VpnSettingsController {
             int message = R.string.vpn_scope_saved;
             boolean failed = false;
             try {
+                boolean only = VpnIptvBypass.onlyIptv(app);
                 settings().setShared(shared);
+                // A profile's own choice starts as a copy of the shared one, "Live TV Only" too.
+                if (!shared) VpnIptvBypass.setOnlyIptv(app, only);
                 VpnConnectionService.settingsChanged(app, true);
             } catch (IOException e) {
                 message = R.string.vpn_scope_failed;

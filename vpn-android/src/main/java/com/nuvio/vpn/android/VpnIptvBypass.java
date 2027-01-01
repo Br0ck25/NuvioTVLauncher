@@ -29,15 +29,23 @@ import okhttp3.Response;
  * address they open (and where those redirect to), and requests to those addresses then connect
  * directly in every VPN mode. In the HTTP modes that means no playback proxy; in Full app mode the
  * connection is marked as outside the tunnel (Android lets the app that owns the VPN do that).
+ *
+ * "Live TV Only" (Automatic Protection, with the HTTP + HTTPS scope) is the other way round: only the
+ * IPTV provider's requests use the VPN, and everything else plays as if it were off. Whatever reaches the
+ * VPN's client or its local proxy in that mode belongs to the provider, so a server it redirects to is
+ * remembered too and never falls back to a direct connection.
  */
 public final class VpnIptvBypass {
     private static final String PREFS = "nuvio_vpn_home_bypass";
     private static final String ENABLED = "iptv_outside_vpn";
+    private static final String ONLY = "iptv_only_vpn";
     private static final int MAX_HOSTS = 512;
 
     private static final Set<String> hosts = ConcurrentHashMap.newKeySet();
     private static final Map<OkHttpClient, OkHttpClient> outsideClients = new WeakHashMap<>();
     private static volatile Boolean on;
+    private static Boolean only;
+    private static String onlyReadFor;
 
     /** Only its protect() is used, which needs nothing from a running service. */
     private static volatile VpnService marker;
@@ -83,23 +91,77 @@ public final class VpnIptvBypass {
         catch (IOException | RuntimeException notStarted) { return false; }
     }
 
-    /** Remember the server of an IPTV address (a URL or a bare host). Does nothing while the setting is off. */
+    /** Whether only the IPTV provider uses the VPN ("Live TV Only"). Kept with the VPN choice: shared, or a profile's own. */
+    public static synchronized boolean onlyIptv(Context context) {
+        String now = VpnPlaybackProtection.activeUserProfile() + ":" + VpnPlaybackProtection.settingsRevision();
+        if (only != null && now.equals(onlyReadFor)) return only;
+        boolean value;
+        try {
+            String key = onlyKey(context);
+            value = prefs(context).getBoolean(key, prefs(context).getBoolean(ONLY, false));
+        } catch (IOException | RuntimeException unavailable) { return false; }
+        only = value;
+        onlyReadFor = now;
+        return value;
+    }
+
+    private static String onlyKey(Context context) throws IOException {
+        int user = VpnPlaybackProtection.activeUserProfile();
+        return new AndroidVpnSettings(context).snapshot().overrides.containsKey(user) ? ONLY + "_" + user : ONLY;
+    }
+
+    /** Called on a worker. It counts only together with the HTTP + HTTPS scope ({@link #isOnly()}). */
+    static boolean setOnlyIptv(Context context, boolean value) {
+        synchronized (VpnIptvBypass.class) {
+            try {
+                if (!prefs(context).edit().putBoolean(onlyKey(context), value).commit()) return false;
+            } catch (IOException | RuntimeException unavailable) { return false; }
+            only = null;
+        }
+        // The two are opposites: picking this one turns the other off.
+        if (value) setEnabled(context, false);
+        VpnHttpClient.invalidate();
+        VpnPlaybackProtection.publishSelectionChange();
+        return true;
+    }
+
+    /** "Live TV Only" is picked and its scope is on; any other scope protects what it says. */
+    static boolean isOnly() {
+        try {
+            return onlyIptv(VpnPlaybackProtection.application())
+                    && VpnPlaybackProtection.settingsForCall().getMode() == com.nuvio.vpn.core.ProtectionMode.HTTP_HTTPS;
+        } catch (IOException | RuntimeException notStarted) { return false; }
+    }
+
+    /** What a native player is about to open needs no VPN proxy: "Live TV Only" is on and it isn't the provider's. */
+    static boolean skipsProxy(String address) { return address != null && isOnly() && coversUrl(address); }
+
+    /** A request that already goes through the VPN: with "Live TV Only" its server is the provider's, a redirect's too. */
+    static void tunnelled(String address) {
+        if (isOnly()) register(address);
+    }
+
+    /** Remember the server of an IPTV address (a URL or a bare host). Kept whatever the settings are, for when one is turned on. */
     public static void register(String address) {
-        if (address == null || !isOn()) return;
+        if (address == null) return;
         String host = hostOf(address);
         if (host == null || host.isEmpty()) return;
-        if (hosts.size() >= MAX_HOSTS && !hosts.contains(host)) hosts.clear();
+        // With "Live TV Only" a forgotten server would go round the VPN, so none is forgotten.
+        if (hosts.size() >= MAX_HOSTS && !hosts.contains(host) && !isOnly()) hosts.clear();
         hosts.add(host);
     }
 
+    /** Requests to [host] go round the VPN. */
     static boolean covers(String host) {
-        return host != null && isOn() && hosts.contains(host.toLowerCase(Locale.ROOT));
+        if (host == null) return false;
+        boolean provider = hosts.contains(host.toLowerCase(Locale.ROOT));
+        return isOn() ? provider : !provider && isOnly();
     }
 
     static boolean covers(URI uri) { return uri != null && covers(uri.getHost()); }
 
     static boolean coversUrl(String address) {
-        if (address == null || !isOn()) return false;
+        if (address == null) return false;
         return covers(hostOf(address));
     }
 
@@ -131,7 +193,7 @@ public final class VpnIptvBypass {
                 String location = response.header("Location");
                 if (location != null) {
                     HttpUrl next = chain.request().url().resolve(location);
-                    if (next != null) register(next.host());
+                    if (next != null && isOn()) register(next.host());
                 }
             }
             return response;
@@ -213,6 +275,7 @@ public final class VpnIptvBypass {
     static void resetForTest() {
         hosts.clear();
         on = null;
+        only = null;
         invalidate();
     }
 

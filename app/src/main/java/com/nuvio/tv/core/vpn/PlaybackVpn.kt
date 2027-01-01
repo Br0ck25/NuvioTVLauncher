@@ -41,9 +41,9 @@ internal fun protectHttpFactory(
     return com.nuvio.vpn.android.VpnDataSources.routeIptv(upstream, protected)
 }
 
-internal suspend fun awaitNativeVpnProxy(context: Context): VpnPlaybackProtection.NativeProxy? =
+internal suspend fun awaitNativeVpnProxy(context: Context, source: String): VpnPlaybackProtection.NativeProxy? =
     suspendCancellableCoroutine { continuation ->
-        val request = VpnPlaybackProtection.proxyForNativePlayer(context)
+        val request = VpnPlaybackProtection.proxyForNativePlayer(context, source)
         continuation.invokeOnCancellation {
             if (!request.cancel(false)) request.thenAccept { it?.close() }
         }

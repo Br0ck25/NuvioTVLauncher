@@ -187,6 +187,7 @@ public final class VpnProfilesActivity extends Activity {
             setBusy(true);
             worker.execute(() -> {
                 try {
+                    if (VpnIptvBypass.onlyIptv(this)) VpnIptvBypass.setOnlyIptv(this, false); // Fork: only Settings offers it
                     boolean kept = settings.saveMode(mode);
                     VpnConnectionService.settingsChanged(this, true);
                     event(kept ? "scope_intent_saved: " + mode.name() : "scope_needs_profile: " + mode.name());

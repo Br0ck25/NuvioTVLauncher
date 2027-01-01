@@ -341,7 +341,7 @@ public final class VpnPlaybackProtection {
     }
 
     /** Native HTTP/HTTPS players use a local proxy; its WireGuard side stays idle until HTTP arrives. */
-    public static CompletableFuture<NativeProxy> proxyForNativePlayer(Context context) {
+    public static CompletableFuture<NativeProxy> proxyForNativePlayer(Context context, String source) {
         CompletableFuture<NativeProxy> result = new CompletableFuture<>();
         Context app = context.getApplicationContext();
         worker.execute(() -> {
@@ -349,7 +349,7 @@ public final class VpnPlaybackProtection {
             try {
                 if (profilesRestoring) throw new IOException("VPN profiles are being restored.");
                 VpnPreferences settings = settings();
-                if (!settings.getMode().isPlaybackScoped()) { result.complete(null); return; }
+                if (!settings.getMode().isPlaybackScoped() || VpnIptvBypass.skipsProxy(source)) { result.complete(null); return; }
                 proxyReady(new ProxyRequest(app, settings.getSelectedProfileId(), settings.getMode(), result));
             } catch (Exception failure) { result.completeExceptionally(prepareFailure(failure, "HTTP playback protection could not be prepared.")); }
         });

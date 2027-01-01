@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.underTop
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -165,7 +166,7 @@ fun VpnSettingsContent(initialFocusRequester: FocusRequester? = null) {
             state = listState,
             // Fork: the notes under the last row can be scrolled into view.
             modifier = Modifier.fillMaxWidth().weight(1f).settingsScrollArrows(listState).scrollPastLastFocus(listState),
-            contentPadding = PaddingValues(bottom = 56.dp),
+            contentPadding = underTop(listState, PaddingValues(bottom = 56.dp)),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
             connection?.let { live ->
@@ -246,7 +247,8 @@ fun VpnSettingsContent(initialFocusRequester: FocusRequester? = null) {
                         onToggle = { if (!busy) controller.setAllowLan(current?.allowLan != true) },
                         enabled = current?.loaded == true
                     )
-                    VpnIptvOutsideRow(enabled = current?.loaded == true) // Fork: Live TV outside the VPN
+                    // Fork: Live TV outside the VPN, which "Live TV Only" is the opposite of
+                    if (mode != VpnSettingsController.MODE_LIVE_TV) VpnIptvOutsideRow(enabled = current?.loaded == true)
                 }
             }
             item(key = "profiles") {
@@ -304,6 +306,7 @@ fun VpnSettingsContent(initialFocusRequester: FocusRequester? = null) {
         VpnDialog.Mode -> {
             val modes = listOf(
                 VpnSettingsController.MODE_OFF,
+                VpnSettingsController.MODE_LIVE_TV,
                 VpnSettingsController.MODE_HTTP,
                 VpnSettingsController.MODE_HTTP_HTTPS,
                 VpnSettingsController.MODE_APP
@@ -451,6 +454,7 @@ fun VpnSettingsContent(initialFocusRequester: FocusRequester? = null) {
 private fun modeTitle(mode: Int): Int = when (mode) {
     VpnSettingsController.MODE_HTTP -> VpnR.string.vpn_scope_http
     VpnSettingsController.MODE_HTTP_HTTPS -> VpnR.string.vpn_scope_http_https
+    VpnSettingsController.MODE_LIVE_TV -> R.string.vpn_scope_live_tv
     VpnSettingsController.MODE_APP -> VpnR.string.vpn_scope_app
     else -> VpnR.string.vpn_scope_off
 }
@@ -458,6 +462,7 @@ private fun modeTitle(mode: Int): Int = when (mode) {
 private fun modeDetail(mode: Int): Int = when (mode) {
     VpnSettingsController.MODE_HTTP -> VpnR.string.vpn_scope_http_detail
     VpnSettingsController.MODE_HTTP_HTTPS -> VpnR.string.vpn_scope_http_https_detail
+    VpnSettingsController.MODE_LIVE_TV -> R.string.vpn_scope_live_tv_detail
     VpnSettingsController.MODE_APP -> VpnR.string.vpn_scope_app_detail
     else -> VpnR.string.vpn_scope_off_detail
 }

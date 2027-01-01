@@ -222,8 +222,10 @@ internal fun PlayerRuntimeController.initializePlayer(
         }
         try {
             val proxy = if (localDownload) null else {
+                // The provider's own copy, also when a saved link starts it: Live TV's VPN choices count for it
+                if (isStalker || currentAddonName == com.nuvio.tv.livetv.ondemand.OnDemandStreams.GROUP_NAME) com.nuvio.vpn.android.VpnIptvBypass.register(url)
                 com.nuvio.tv.core.vpn.awaitVpnForPlayback(context, url)
-                com.nuvio.tv.core.vpn.awaitNativeVpnProxy(context)
+                com.nuvio.tv.core.vpn.awaitNativeVpnProxy(context, url)
             }
             if (!afrPreflightGate.isCurrent(afrPreflightToken)) { proxy?.close(); return@launch }
             nativeVpnProxy?.close()

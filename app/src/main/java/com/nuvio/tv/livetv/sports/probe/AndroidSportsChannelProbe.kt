@@ -121,6 +121,7 @@ class AndroidSportsChannelProbe @Inject constructor(
             val headers = addonLink?.headers ?: prepared?.headers ?: channel.headers
             val url = addonLink?.url ?: prepared?.url ?: channel.url
             diagnostics.phase = Phase.VPN_READINESS
+            com.nuvio.vpn.android.VpnIptvBypass.register(url) // Fork: the provider's
             awaitVpnForPlayback(context, url)
             preparationComplete()
             if (runCatching { URI(url).scheme?.lowercase() }.getOrNull() !in setOf("http", "https")) {
@@ -474,7 +475,7 @@ internal fun sportsProbeFailure(failure: Exception): SportsProbeResult {
 /** Cancels only the Calls opened by this check, including redirects, HLS media and keys. */
 @OptIn(UnstableApi::class)
 internal class SportsProbeHttpSession(
-    private val upstream: Call.Factory = VpnHttpClient.wrap(LiveDns.client),
+    private val upstream: Call.Factory = VpnHttpClient.wrapIptv(LiveDns.client),
 ) : Call.Factory, AutoCloseable {
     private val calls = HashSet<Call>()
     private var closed = false
