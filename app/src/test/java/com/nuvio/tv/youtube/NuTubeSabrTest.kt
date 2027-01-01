@@ -153,6 +153,8 @@ class NuTubeSabrTest {
         assertFalse(startsWithoutTv(plain = false, tvSound = false, warmedUp = true))
         assertFalse(startsWithoutTv(plain = false, tvSound = true, warmedUp = false))
         assertFalse(startsWithoutTv(plain = true, tvSound = false, warmedUp = false))
+        // Resumed past its first minute: those links would be refused
+        assertFalse(startsWithoutTv(plain = false, tvSound = false, warmedUp = false, farIn = true))
     }
 
     @Test fun `links found before the TV client was ready are looked up again ahead, once it is`() {
