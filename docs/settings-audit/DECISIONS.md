@@ -70,7 +70,7 @@ Show the Error, Try the Other Player, or Try the Next Source. Replaces Auto-swit
 Next to the two Return to Profile Picker rows, which then say they are off while it is on.
 
 - Risk: low. Who would notice: People looking for it in Advanced.
-- Recommendation: Yes
+- Recommendation: Yes, after asking newell00
 
 **Owner:**
 
@@ -132,7 +132,7 @@ Mute and Timeout of the Home preview; Play Last Channel in the Preview and OK Op
 
 The trailer rows of Focused Poster and Detail Page go under one heading.
 
-- Risk: low. Who would notice: Few.
+- Risk: low. Who would notice: People who know the old place.
 - Recommendation: Yes
 
 **Owner:**
@@ -168,7 +168,7 @@ Eight Dolby Vision, HDR10+ and MPV rows, plus Conversion Mode from Advanced, go 
 
 Position, Size, Opacity and Background open from one row, shown only while the clock is on, as now.
 
-- Risk: low. Who would notice: Few.
+- Risk: low. Who would notice: People who change them: one more press.
 - Recommendation: Yes
 
 **Owner:**
@@ -177,7 +177,7 @@ Position, Size, Opacity and Background open from one row, shown only while the c
 
 The three automatic cleanup switches open from one row.
 
-- Risk: low. Who would notice: Few.
+- Risk: low. Who would notice: People who change them: one more press.
 - Recommendation: Yes
 
 **Owner:**
@@ -193,7 +193,7 @@ Movies, episodes, Live TV, chapters and credits become ticks.
 
 ### C-24 Plain names for technical rows
 
-For example "Prefer Binge Group" becomes "Keep the Same Release for the Next Episode", "RGB565 Image Decoding" becomes "Use Less Memory for Pictures", "VOD Disk Cache" becomes "Keep Part of the Video on Storage". The technical word stays in the description.
+For example "Prefer Binge Group" becomes "Keep the Same Release for the Next Episode", "RGB565 Image Decoding" becomes "Use Less Memory for Pictures", "VOD Disk Cache" becomes "Keep Part of the Video on Storage". The technical word stays in the description. You see all nine names before they are used.
 
 - Risk: low. Who would notice: People who know the old names; search finds both.
 - Recommendation: Yes
@@ -222,7 +222,7 @@ After C-04 and C-05 only Search Results Order and Preview Channels Behind Search
 
 From Stream Selection.
 
-- Risk: low. Who would notice: Few.
+- Risk: low. Who would notice: People who know the old place.
 - Recommendation: Yes
 
 **Owner:**
@@ -231,7 +231,7 @@ From Stream Selection.
 
 From Launcher.
 
-- Risk: low. Who would notice: Few.
+- Risk: low. Who would notice: People who know the old place.
 - Recommendation: Yes
 
 **Owner:**
