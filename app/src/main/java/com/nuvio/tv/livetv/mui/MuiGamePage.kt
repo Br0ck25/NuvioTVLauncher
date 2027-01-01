@@ -656,13 +656,15 @@ private fun GameHeader(
     if (ev.state == GameState.PRE && !hideScores && !compact) {
         val pre = remember(ev.id, table, x) { com.nuvio.tv.livetv.sports.preGameTeams(ev, sides, table, x) }
         if (pre.values.any { !it.isEmpty } || x?.meetings?.isNotEmpty() == true) {
-            Box(Modifier.fillMaxWidth().height(150.dp).clip(RoundedCornerShape(18.dp)).sportsGradient(c1, c2)) {
-                Row(Modifier.fillMaxSize().padding(horizontal = 26.dp), verticalAlignment = Alignment.CenterVertically) {
+            // Upright each side stands under its crest, and the middle wraps.
+            val upright = rememberIsMobileView()
+            Box(Modifier.fillMaxWidth().height(if (upright) 190.dp else 150.dp).clip(RoundedCornerShape(18.dp)).sportsGradient(c1, c2)) {
+                Row(Modifier.fillMaxSize().padding(horizontal = if (upright) 10.dp else 26.dp), verticalAlignment = Alignment.CenterVertically) {
                     PreTeam(sides[0], pre[sides[0].team.id], Modifier.weight(1f))
-                    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Column(if (upright) Modifier.weight(1.3f) else Modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         if (ev.hasTime) MuiText(com.nuvio.tv.livetv.ui.formatClock(ev.startMs, use24h), size = 26, weight = FontWeight.Black)
                         else MuiText(startLabel(ctx, ev, use24h), size = 20, weight = FontWeight.Black)
-                        if (ev.hasTime) MuiText(com.nuvio.tv.livetv.sports.dayWord(ctx, ev.startMs, now) + " · " + com.nuvio.tv.livetv.sports.countdownLabel(ctx, ev.startMs, now), size = 14, weight = FontWeight.SemiBold, color = Color(0xFFE3E7EE))
+                        if (ev.hasTime) MuiText(com.nuvio.tv.livetv.sports.dayWord(ctx, ev.startMs, now) + " · " + com.nuvio.tv.livetv.sports.countdownLabel(ctx, ev.startMs, now), size = 14, weight = FontWeight.SemiBold, color = Color(0xFFE3E7EE), maxLines = 2, align = androidx.compose.ui.text.style.TextAlign.Center)
                         Box(Modifier.clip(RoundedCornerShape(50)).background(Color(0x99000000)).padding(horizontal = 10.dp, vertical = 4.dp)) {
                             MuiText(league?.name ?: "", size = 12, weight = FontWeight.SemiBold)
                         }
@@ -670,7 +672,7 @@ private fun GameHeader(
                             var text = m.text
                             sides.forEach { sd -> if (sd.team.abbr.isNotBlank()) text = text.replace(sd.team.name, sd.team.abbr) }
                             val month = m.dateMs?.let { SimpleDateFormat("MMM", Locale.getDefault()).format(Date(it)) }
-                            MuiText(stringResource(R.string.iptv_sports_last_met, text + (month?.let { " · $it" } ?: "")), size = 11, color = Color(0xFFCFD5DF))
+                            MuiText(stringResource(R.string.iptv_sports_last_met, text + (month?.let { " · $it" } ?: "")), size = 11, color = Color(0xFFCFD5DF), maxLines = if (upright) 3 else 1, align = androidx.compose.ui.text.style.TextAlign.Center)
                         }
                     }
                     PreTeam(sides[1], pre[sides[1].team.id], Modifier.weight(1f), end = true)
@@ -706,39 +708,6 @@ private fun GameHeader(
         }
     }
 }
-
-/** One side of the pre-kick-off band: its crest, then TABLE and WIN side by side and FORM (last five) under them. */
-@Composable
-private fun PreTeam(side: Side, t: com.nuvio.tv.livetv.sports.PreGameTeam?, modifier: Modifier, end: Boolean = false) {
-    val ctx = LocalContext.current
-    val ordinal = remember(ctx) { Standings.ordinalFormat(ctx) }
-    Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = if (end) Arrangement.End else Arrangement.Start) {
-        if (!end) { MuiTeamLogo(side.team, 72.dp); Spacer(Modifier.width(14.dp)) }
-        if (t != null && !t.isEmpty) Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                t.place?.let { Column { PreLabel(stringResource(R.string.iptv_sports_table_fallback)); MuiText(Standings.ordinal(it, ordinal), size = 17, weight = FontWeight.Black) } }
-                t.win?.let { Column { PreLabel(stringResource(R.string.iptv_sports_win_label)); MuiText("${Math.round(it)}%", size = 17, weight = FontWeight.Black) } }
-            }
-            t.form?.takeIf { it.isNotEmpty() }?.let { f ->
-                Column {
-                    PreLabel(stringResource(R.string.iptv_sports_stat_form))
-                    Spacer(Modifier.height(3.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                        f.forEach { r ->
-                            Box(Modifier.size(12.dp).clip(RoundedCornerShape(3.dp)).background(
-                                when (r) { 'W' -> Color(0xFF2E9E5B); 'L' -> Color(0xFFC0392B); else -> Color(0xFF5A5F6E) }
-                            ))
-                        }
-                    }
-                }
-            }
-        }
-        if (end) { Spacer(Modifier.width(14.dp)); MuiTeamLogo(side.team, 72.dp) }
-    }
-}
-
-@Composable
-private fun PreLabel(text: String) = MuiText(text.uppercase(Locale.getDefault()), size = 10, weight = FontWeight.Bold, color = Color.White.copy(alpha = 0.6f))
 
 @Composable
 private fun ReminderLine(ev: SportsEvent, remindMinutes: Int, use24h: Boolean) {
