@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Settings > Themes and Look > Posters and Cards: cards for one page. -->
 <resources>
-    <string name="page_cards_desc">"Cada página puede tener sus propias tarjetas. Elige una página y luego el tamaño y las esquinas."</string>
+    <string name="page_cards_title">"Tarjetas en otras páginas"</string>
     <string name="page_cards_page">"Página"</string>
     <string name="page_cards_same">"Igual que Inicio"</string>
 </resources>

@@ -1,5 +1,21 @@
 package com.nuvio.tv.ui.screens.settings
 
+import kotlinx.coroutines.delay
+import com.nuvio.tv.mobile.MobileBarRow
+import com.nuvio.tv.mobile.MobileBarButton
+import com.nuvio.tv.mobile.LocalBarLook
+import com.nuvio.tv.mobile.BarStyle
+import com.nuvio.tv.mobile.BarLook
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.animation.core.tween
+import androidx.compose.material.icons.filled.Menu
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -7,7 +23,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -15,7 +30,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Input
-import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PlayArrow
@@ -87,7 +101,7 @@ internal fun SidebarPreview(name: String, layout: LayoutSettingsUiState, theme: 
     ThemeHome(name, modifier, look, change)
 }
 
-/** Themes & Look > Menu Bar: the foot of an upright phone. */
+/** Themes & Look > Menu Bar: the phone's own bar over a page. Adaptive acts out what it does: the page scrolls, the names fade and the bar shrinks, and back. */
 @Composable
 internal fun MenuBarPreview(theme: ThemeSettingsUiState, modifier: Modifier) {
     val context = LocalContext.current
@@ -95,14 +109,33 @@ internal fun MenuBarPreview(theme: ThemeSettingsUiState, modifier: Modifier) {
     val own = MobileAppBar.on(context)
     val change = rememberLastChange("style" to style, "theme" to theme.ownSkins[SkinPiece.MENU_BAR], "pages" to own)
     val nuTube = change.key == "pages"
+    val look = remember(style) { BarLook(style) }
+    val page = rememberScrollState()
+    LaunchedEffect(style) {
+        page.scrollTo(0)
+        while (style == BarStyle.ADAPTIVE) {
+            delay(BAR_REST_MS)
+            look.shrink()
+            page.animateScrollTo(page.maxValue, tween(BAR_SCROLL_MS))
+            delay(BAR_REST_MS)
+            look.grow()
+            page.animateScrollTo(0, tween(BAR_SCROLL_MS))
+        }
+    }
     PreviewWindow(modifier, phone = true) {
-        Column(Modifier.fillMaxSize().padding(start = NuvioTheme.spacing.lg, top = NuvioTheme.spacing.md), Arrangement.spacedBy(NuvioTheme.spacing.md)) {
+        Column(Modifier.fillMaxSize().verticalScroll(page, enabled = false).padding(start = NuvioTheme.spacing.lg, top = NuvioTheme.spacing.md), Arrangement.spacedBy(NuvioTheme.spacing.md)) {
             PreviewText(stringResource(if (nuTube) R.string.button_mapper_page_nutube else R.string.continue_watching), MaterialTheme.typography.titleMedium)
-            repeat(2) { line -> PreviewRow { repeat(4) { FilmCard(it + line, if (nuTube) 200.dp else 150.dp, if (nuTube) 112.dp else 86.dp) } } }
+            repeat(4) { line -> PreviewRow { repeat(4) { FilmCard(it + line, if (nuTube) 200.dp else 150.dp, if (nuTube) 112.dp else 86.dp) } } }
         }
         InOwnTheme(theme.ownSkins, SkinPiece.MENU_BAR) {
-            val pages = if (nuTube && own) listOf(0, 1, 3).map { MENU_ICONS[it] to MENU_NAMES[it] } + (Icons.Filled.MoreHoriz to R.string.phone_app_menu) else null
-            BottomBar(style, Modifier.align(Alignment.BottomCenter), pages, change)
+            val pages = (if (nuTube && own) listOf(0, 1, 3) else listOf(0, 1, 2, 3)).map { MENU_ICONS[it] to MENU_NAMES[it] } +
+                (Icons.Filled.Menu to if (nuTube && own) R.string.phone_app_menu else R.string.mobile_more)
+            val shape = if (style.floats) CircleShape else RectangleShape
+            CompositionLocalProvider(LocalBarLook provides look) {
+                MobileBarRow(Modifier.align(Alignment.BottomCenter).consumeWindowInsets(WindowInsets.navigationBars), Modifier.pointsTo(change, "style", "theme", "pages", shape = shape)) {
+                    pages.forEachIndexed { i, (icon, name) -> MobileBarButton(rememberVectorPainter(icon), stringResource(name), i == 0, Modifier) }
+                }
+            }
         }
     }
 }
@@ -288,3 +321,5 @@ private fun AppTile(i: Int, shape: AppTileShape, names: AppNameMode, lit: Boolea
 private val APP_NAMES = listOf(R.string.home_rows_type_live, R.string.music_nav_label, R.string.button_mapper_page_nutube, R.string.nav_library, R.string.genre_news)
 private val APP_COLORS = listOf(ThemeColors.Ocean, ThemeColors.Rose, ThemeColors.Crimson, ThemeColors.Emerald, ThemeColors.Amber)
 private const val QUICK_CLOSER = 1.7f
+private const val BAR_REST_MS = 1_200L
+private const val BAR_SCROLL_MS = 900

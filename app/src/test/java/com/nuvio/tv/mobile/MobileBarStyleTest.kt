@@ -1,5 +1,6 @@
 package com.nuvio.tv.mobile
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -145,12 +146,11 @@ class MobileBarStyleTest {
 
     @Test
     fun `the styles can be tried and chosen`() {
-        var style by mutableStateOf(BarStyle.STANDARD)
-        compose.setContent { NuvioTheme { Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) { BarStyles(style) { style = it } } } }
+        compose.setContent { NuvioTheme { Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) { Column { BarStyleRows() } } } }
         compose.waitForIdle()
         compose.onNodeWithText("Adaptive").performClick()
         compose.waitForIdle()
-        assertEquals(BarStyle.ADAPTIVE, style)
+        assertEquals(BarStyle.ADAPTIVE, MobileAppBar.style(ApplicationProvider.getApplicationContext()))
         touch.picture(compose, "bar-styles")
     }
 }

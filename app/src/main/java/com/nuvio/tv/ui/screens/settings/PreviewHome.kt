@@ -1,5 +1,8 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.components.OwnCards
+import com.nuvio.tv.ui.components.CardPage
+import com.nuvio.tv.domain.model.CardDepthStyle
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -20,6 +23,7 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -126,38 +130,54 @@ private fun HomeCards(layout: HomeLayout, phone: Boolean, landing: Boolean, rati
     }
 }
 
-/** Themes & Look > Posters & Cards: a row of posters, and Continue Watching, at the sizes and corners picked. */
+/** The page whose cards are being chosen and what it has of its own; [nuTube]: nuTube's card width, 0 as on Home. */
+internal data class PageCardsLook(val page: CardPage = CardPage.DISCOVER, val own: OwnCards = OwnCards(), val nuTube: Int = 0)
+
+/**
+ * Themes & Look > Posters & Cards: a row of posters, and Continue Watching, at the sizes and corners picked. Or the cards the last
+ * change is about: those of another [page], or the ones the depth effect goes on. Sizes differ more here than on the pages, where a step is a few dots.
+ */
 @Composable
-internal fun CardsPreview(layout: LayoutSettingsUiState, phone: Boolean, modifier: Modifier) {
+internal fun CardsPreview(layout: LayoutSettingsUiState, phone: Boolean, modifier: Modifier, page: PageCardsLook = PageCardsLook()) {
     val modern = layout.selectedLayout == HomeLayout.MODERN
     val names = if (modern) layout.modernPosterLabelsEnabled else layout.posterLabelsEnabled
-    val depth = layout.cardDepthStyle
+    val depth = layout.cardDepthStyle.stronger()
     val change = rememberLastChange(
         "width" to layout.posterCardWidthDp, "corner" to layout.posterCardCornerRadiusDp, "landscape" to layout.modernLandscapePostersEnabled, "logo" to layout.alwaysShowLandscapeClearlogo,
-        "saved" to layout.showLibraryBadge, "names" to names, "expand" to layout.focusedPosterBackdropExpandEnabled, "watching" to layout.continueWatchingCardStyle, "depth" to depth
+        "saved" to layout.showLibraryBadge, "names" to names, "expand" to layout.focusedPosterBackdropExpandEnabled, "watching" to layout.continueWatchingCardStyle,
+        "depth" to listOf(depth.enabled, depth.edgeStrength, depth.sheenStrength, depth.edgeCoverage), "page" to page,
+        *CardDepthSurface.entries.map { it.name to depth.isSurfaceEnabled(it) }.toTypedArray()
     )
     val touch = rememberIsPhoneDevice()
     val landscape = layout.modernLandscapePostersEnabled || change.key == "logo"
     val opens = layout.focusedPosterBackdropExpandEnabled && !landscape && !touch && layout.selectedLayout != HomeLayout.GRID
-    val shape = RoundedCornerShape(layout.posterCardCornerRadiusDp.dp) // theme-check: ok: the corner picked
+    val shape = shownCorner(layout.posterCardCornerRadiusDp)
     PreviewWindow(modifier, phone) {
         Column(Modifier.fillMaxSize().padding(start = PREVIEW_ROOM, top = NuvioTheme.spacing.lg), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
-            val watching = layout.continueWatchingEnabled && (!phone || change.key == "watching")
+            when (change.key) {
+                "page" -> return@Column repeat(if (phone) 1 else 2) { PageCards(page, layout, change, named = it == 0) }
+                CardDepthSurface.EPISODE_CARDS.name, CardDepthSurface.CAST.name, CardDepthSurface.TRAILERS.name -> return@Column DepthCards(CardDepthSurface.valueOf(change.key!!), depth, shape, change)
+            }
+            val aboutWatching = change.key == "watching" || change.key == CardDepthSurface.CONTINUE_WATCHING.name
+            val watching = layout.continueWatchingEnabled && (!phone || aboutWatching)
             if (watching) {
                 PreviewText(stringResource(R.string.continue_watching), MaterialTheme.typography.titleMedium)
-                PreviewRow(Modifier.pointsTo(change, "watching", "depth")) { repeat(5) { WatchingCard(it, layout) } }
+                PreviewRow { repeat(5) { Box(Modifier.pointsTo(change, "watching", CardDepthSurface.CONTINUE_WATCHING.name)) { WatchingCard(it, layout) } } }
             }
             if (!phone || !watching) {
                 PreviewText(stringResource(R.string.tmdb_entity_rail_popular), MaterialTheme.typography.titleMedium)
-                val width = layout.posterCardWidthDp.dp * CARD_SCALE
+                val width = shownWidth(layout.posterCardWidthDp) * if (names) 0.86f else 1f
                 val height = width * 1.5f
                 PreviewRow {
                     repeat(7) { i ->
                         val open = opens && i == 0
-                        Column(Modifier.pointsTo(change, "width", "corner", "landscape", "logo", "names", "depth", shape = shape), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
+                        Column(
+                            Modifier.pointsTo(change, "width", "corner", "landscape", "logo", "names", CardDepthSurface.POSTERS.name, shape = shape),
+                            verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)
+                        ) {
                             FilmCard(
                                 i, if (landscape) width * 1.6f else if (open) height * 1.6f else width, if (landscape) width * 0.9f else height,
-                                (if (open) Modifier.pointsTo(change, "expand", shape = shape) else Modifier).nuvioCardDepth(shape, CardDepthSurface.POSTERS, depth), shape, lit = i == 0
+                                (if (open) Modifier.pointsTo(change, "expand", shape = shape) else Modifier).clip(shape).nuvioCardDepth(shape, CardDepthSurface.POSTERS, depth), shape, lit = i == 0
                             ) {
                                 if (landscape && layout.alwaysShowLandscapeClearlogo) PreviewText(
                                     stringResource(SHOWS[i % SHOWS.size].first).uppercase(), MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Black),
@@ -176,11 +196,46 @@ internal fun CardsPreview(layout: LayoutSettingsUiState, phone: Boolean, modifie
     }
 }
 
+/** On cards this small the real effect would hardly show. */
+private fun CardDepthStyle.stronger() = copy(edgeStrength = (edgeStrength * 3 / 2).coerceAtMost(100), sheenStrength = sheenStrength * 2)
+
+private fun shownWidth(dp: Int) = ((MIDDLE_WIDTH + (dp - MIDDLE_WIDTH) * 2) * CARD_SCALE).dp
+private fun shownCorner(dp: Int) = RoundedCornerShape((dp * 1.5f).dp) // theme-check: ok: the corner picked
+
+/** The cards of a page with a choice of its own: posters, or the wide ones of a page whose size isn't a poster's. */
+@Composable
+private fun PageCards(look: PageCardsLook, layout: LayoutSettingsUiState, change: LastChange, named: Boolean) {
+    if (named) PreviewText(pageName(look.page), MaterialTheme.typography.titleMedium)
+    val shape = shownCorner(look.own.radius ?: layout.posterCardCornerRadiusDp)
+    val width = shownWidth((if (look.page == CardPage.NUTUBE) look.nuTube.takeIf { it > 0 } else look.own.width) ?: layout.posterCardWidthDp)
+    PreviewRow {
+        repeat(7) { FilmCard(it, if (look.page.sized) width else width * 1.6f, if (look.page.sized) width * 1.5f else width * 0.9f, Modifier.pointsTo(change, "page", shape = shape), shape, lit = it == 0) }
+    }
+}
+
+/** The cards of a title's page that the depth effect can go on. */
+@Composable
+private fun DepthCards(surface: CardDepthSurface, depth: CardDepthStyle, shape: RoundedCornerShape, change: LastChange) {
+    val (title, outline, size) = when (surface) {
+        CardDepthSurface.CAST -> Triple(R.string.settings_card_depth_surface_cast, CircleShape, 116.dp to 116.dp)
+        CardDepthSurface.TRAILERS -> Triple(R.string.settings_card_depth_surface_trailers, shape, 200.dp to 112.dp)
+        else -> Triple(R.string.settings_card_depth_surface_episodes, shape, 200.dp to 112.dp)
+    }
+    PreviewText(stringResource(title), MaterialTheme.typography.titleMedium)
+    PreviewRow {
+        repeat(5) { i ->
+            FilmCard(i, size.first, size.second, Modifier.pointsTo(change, surface.name, shape = outline).clip(outline).nuvioCardDepth(outline, surface, depth), outline) {
+                if (surface == CardDepthSurface.TRAILERS) Icon(Icons.Filled.PlayArrow, null, Modifier.align(Alignment.Center).size(NuvioTheme.spacing.xxxl), tint = Color.White) // theme-check: ok: over a picture
+            }
+        }
+    }
+}
+
 /** A Continue Watching card in the style picked. */
 @Composable
 private fun WatchingCard(i: Int, layout: LayoutSettingsUiState) {
-    val shape = RoundedCornerShape(layout.posterCardCornerRadiusDp.dp) // theme-check: ok: the corner picked
-    val edge = Modifier.nuvioCardDepth(shape, CardDepthSurface.CONTINUE_WATCHING, layout.cardDepthStyle)
+    val shape = shownCorner(layout.posterCardCornerRadiusDp)
+    val edge = Modifier.clip(shape).nuvioCardDepth(shape, CardDepthSurface.CONTINUE_WATCHING, layout.cardDepthStyle.stronger())
     val words = @Composable { mod: Modifier ->
         Column(mod) {
             PreviewText(stringResource(SHOWS[i % SHOWS.size].first), MaterialTheme.typography.labelLarge)
@@ -206,4 +261,5 @@ private fun BoxScope.Watched(i: Int) =
 
 private const val SCORE = "8.1"
 internal val SCORES = listOf("8.1", "7.4", "6.9", "7.8")
-private const val CARD_SCALE = 0.78f
+private const val CARD_SCALE = 0.7f
+private const val MIDDLE_WIDTH = 120

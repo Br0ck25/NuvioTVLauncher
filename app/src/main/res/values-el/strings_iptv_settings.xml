@@ -275,7 +275,7 @@
     <string name="iptv_settings_quality_badges">"Σήματα ποιότητας"</string>
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"4K, FHD, HD ή SD δίπλα σε κανάλια που έχετε παρακολουθήσει"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Ρυθμός καρέ στη μπάρα πληροφοριών"</string>
-    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Δείχνει πόσο ομαλό είναι το κανάλι (25, 30, 50 ή 60 FPS) δίπλα στο μέγεθος εικόνας κατά την παρακολούθηση σε πλήρη οθόνη. Χρήσιμο για ζωντανά αθλητικά."</string>
+    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Δείχνει πόσο ομαλό είναι το κανάλι (25, 30, 50 ή 60 FPS) δίπλα στο μέγεθος εικόνας κατά την παρακολούθηση σε πλήρη οθόνη."</string>
     <string name="iptv_settings_guide_sports_background">"Φόντο οδηγού &amp; αθλητικών"</string>
     <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">Πίσω από τον οδηγό TV και τα Αθλητικά</string>
     <string name="iptv_settings_highlight_style">"Στυλ επισήμανσης"</string>
@@ -378,7 +378,7 @@
     <string name="iptv_settings_home_screen_nuvio">"Αρχική οθόνη &amp; Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Η σειρά Live TV μέσα στην αρχική σελίδα του Nuvio και το μενού"</string>
     <string name="iptv_settings_card_shape">"Σχήμα κάρτας"</string>
-    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Ταιριάξτε τη σειρά του εκκινητή σας: Πλατιά για Google TV και τους περισσότερους εκκινητές, Ψηλή για σειρές αφισών, Τετράγωνη για τετράγωνες σειρές. Κάθε κάρτα δείχνει το κανάλι, τι παίζει και μέχρι πότε."</string>
+    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Ταιριάξτε τη σειρά του εκκινητή σας: Πλατιά για Google TV και τους περισσότερους εκκινητές, Ψηλή για σειρές αφισών, Τετράγωνη για τετράγωνες σειρές."</string>
     <string name="iptv_settings_tall">"Ψηλό"</string>
     <string name="iptv_settings_square">"Τετράγωνο"</string>
     <string name="iptv_settings_wide">"Πλατύ"</string>
@@ -745,7 +745,7 @@
     <string name="phone_menu_bar">"Γραμμή μενού"</string>
     <string name="phone_sync_menu_bar">"Συγχρονισμός γραμμής μενού με την TV"</string>
     <string name="phone_app_bar">"Γραμμή μενού ανά εφαρμογή"</string>
-    <string name="phone_app_bar_sub">"Στο nuTube και τη Μουσική, η γραμμή έχει την Αρχική, την Αναζήτηση και τη Βιβλιοθήκη της εφαρμογής. Όλες οι σελίδες του Nuvio είναι στο Μενού. Κράτησε πατημένη την Αρχική ή την Αναζήτηση για να ανοίξεις του Nuvio."</string>
+    <string name="phone_app_bar_sub">"Στο nuTube και τη Μουσική, η γραμμή έχει την Αρχική, την Αναζήτηση και τη Βιβλιοθήκη της εφαρμογής."</string>
     <string name="phone_nuvio_search">"Αναζήτηση του Nuvio"</string>
     <string name="phone_nuvio_home">"Αρχική του Nuvio"</string>
     <string name="phone_nuvio_library">"Βιβλιοθήκη του Nuvio"</string>
@@ -1003,7 +1003,7 @@
     <string name="iptv_settings_modern_motion_light">Ελαφρύ</string>
     <string name="iptv_settings_modern_motion_off">Ανενεργό</string>
     <string name="iptv_settings_modern_full_bar">Γραμμή πληροφοριών σε πλήρη οθόνη</string>
-    <string name="iptv_settings_modern_full_bar_summary">Ξεθώριασμα: εμφανίζεται και σβήνει πάνω από την εικόνα. Πλαίσιο: στρογγυλεμένο πλαίσιο. Πλήρες πλάτος: γραμμή σε όλη την οθόνη.</string>
+    <string name="iptv_settings_modern_full_bar_summary">Ξεθώριασμα: εμφανίζεται και σβήνει πάνω από την εικόνα. Πλαίσιο: στρογγυλεμένο πλαίσιο.</string>
     <string name="iptv_settings_modern_bar_fade">Ξεθώριασμα</string>
     <string name="iptv_settings_modern_bar_panel">Πλαίσιο</string>
     <string name="iptv_settings_modern_bar_full">Πλήρες πλάτος</string>
@@ -1019,6 +1019,9 @@
     <string name="phone_bar_expanded">"Πάντα εκτεταμένη"</string>
     <string name="phone_bar_compact">"Πάντα συμπαγής"</string>
     <string name="phone_bar_classic">"Κλασική"</string>
-    <string name="phone_bar_try">"Πατήστε τη γραμμή για να τη δοκιμάσετε."</string>
-    <string name="phone_bar_try_adaptive">"Πατήστε τη γραμμή για να τη δοκιμάσετε. Κάντε κύλιση στην προεπισκόπηση για να δοκιμάσετε το προσαρμοστικό μέγεθος."</string>
+    <string name="phone_bar_standard_about">"Σε όλο το πλάτος, με ονόματα"</string>
+    <string name="phone_bar_adaptive_about">"Αιωρείται και τα ονόματα σβήνουν καθώς κάνετε κύλιση προς τα κάτω"</string>
+    <string name="phone_bar_expanded_about">"Αιωρείται, πάντα με ονόματα"</string>
+    <string name="phone_bar_compact_about">"Αιωρείται, μόνο εικονίδια"</string>
+    <string name="phone_bar_classic_about">"Σε όλο το πλάτος, μόνο εικονίδια"</string>
 </resources>

@@ -368,7 +368,7 @@
     <string name="button_mapper_global_status_inactive_hint">"כששירות הנגישות כבוי, המיפויים עובדים בתוך Nuvio. בחרו כדי לפתוח את הגדרות הנגישות של Android ולהפעיל אותם בכל מקום."</string>
     <string name="button_mapper_global_status_inactive_value">"הגדרה"</string>
     <string name="layout_hero_landing">"קרוסלה ראשית במסך מלא"</string>
-    <string name="layout_hero_landing_sub">"מסך הבית נפתח בקרוסלה במסך מלא והשורות שלכם מציצות מלמטה. למעלה מהשורות מחזיר אליה."</string>
+    <string name="layout_hero_landing_sub">"מסך הבית נפתח בקרוסלה במסך מלא והשורות שלכם מציצות מלמטה."</string>
     <string name="launcher_settings_section_apps_desc">"שורת האפליקציות במסך הבית ועמוד האפליקציות: סגנון האריחים, גודל, רקע וערכת סמלים."</string>
     <string name="launcher_settings_section_now_playing_desc">"מה מסך הבית מציג כשמשהו מתנגן."</string>
     <plurals name="apps_hidden_note">
@@ -418,7 +418,7 @@
     <string name="home_top_bar_weather">מזג אוויר</string>
     <string name="launcher_settings_size_small">קטן</string>
     <string name="layout_hero_landing_centred_row">"מרכוז השורה הראשונה מתחת לקרוסלה"</string>
-    <string name="layout_hero_landing_centred_row_sub">"ממקם את השורה הראשונה באמצע המסך בזמן שהקרוסלה מוצגת, רק כשהשורה כולה נכנסת: שורה עם יותר כרטיסים מהמקום במסך נשארת בצד. היא חוזרת לצד כשיורדים אליה."</string>
+    <string name="layout_hero_landing_centred_row_sub">"ממקם את השורה הראשונה באמצע המסך בזמן שהקרוסלה מוצגת."</string>
     <string name="performance_mode">מצב ביצועים</string>
     <string name="performance_mode_desc">מקל על Nuvio במכשירים איטיים: בלי טשטוש, פוסטרים מתרחבים, טריילרים בבית או אמנות נעה, רקעים קטנים יותר, ועדכונים ממתינים בזמן הגלישה. ההגדרות שלכם חוזרות כשמכבים.</string>
     <string name="layout_turned_off_by_performance_mode">כבוי בגלל מצב ביצועים. הפעילו כאן כדי להשתמש בכל זאת.</string>

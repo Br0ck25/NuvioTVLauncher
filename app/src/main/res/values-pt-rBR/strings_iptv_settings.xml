@@ -592,7 +592,7 @@
     <string name="phone_menu_bar">"Barra de menu"</string>
     <string name="phone_sync_menu_bar">"Sincronizar barra de menu com a TV"</string>
     <string name="phone_app_bar">"Barra de menu contextual"</string>
-    <string name="phone_app_bar_sub">"No nuTube e na Música, a barra tem Início, Busca e Biblioteca desse app. Todas as páginas do Nuvio ficam em Menu. Segure Início ou Busca para abrir os do Nuvio."</string>
+    <string name="phone_app_bar_sub">"No nuTube e na Música, a barra tem Início, Busca e Biblioteca desse app."</string>
     <string name="phone_nuvio_search">"Busca do Nuvio"</string>
     <string name="phone_nuvio_home">"Início do Nuvio"</string>
     <string name="phone_nuvio_library">"Biblioteca do Nuvio"</string>
@@ -694,7 +694,7 @@
     <string name="iptv_settings_episode_numbers_like_s2_e5_after_show_titles">"Números de episódio como \"S2 E5\" depois dos títulos, no guia, nas informações e no player"</string>
     <string name="iptv_settings_the_line_that_marks_the_current_time_across">"A linha que marca o horário atual no guia"</string>
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"4K, FHD, HD ou SD ao lado dos canais que você já assistiu"</string>
-    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Mostra a fluidez do canal (25, 30, 50 ou 60 FPS) ao lado do tamanho da imagem em tela cheia. Útil em esportes ao vivo."</string>
+    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Mostra a fluidez do canal (25, 30, 50 ou 60 FPS) ao lado do tamanho da imagem em tela cheia."</string>
     <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">Atrás do guia de TV e de Esportes</string>
     <string name="iptv_settings_how_the_selected_show_is_marked_an_outline">"Como o programa selecionado é marcado: um contorno ou preenchido com a cor do tema"</string>
     <string name="iptv_settings_opening_live_tv_changing_channels_the_info_bar">"Abertura da TV ao vivo, troca de canais, barra de informações"</string>
@@ -734,7 +734,7 @@
     <string name="iptv_settings_forgets_the_posters_and_show_info_found_for">"Esquece os pôsteres e informações encontrados para a TV ao vivo, para serem buscados de novo nos seus addons"</string>
     <string name="iptv_settings_live_tv_forgets_every_poster_and_show_description">"A TV ao vivo esquece todos os pôsteres e descrições encontrados. Eles são buscados de novo nos seus addons conforme você navega."</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"A fileira de TV ao vivo no início do Nuvio e o menu"</string>
-    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Combine com a fileira do seu launcher: Largo para Google TV e a maioria, Alto para fileiras de pôsteres, Quadrado para fileiras quadradas. Cada card mostra o canal, o que passa e até quando."</string>
+    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Combine com a fileira do seu launcher: Largo para Google TV e a maioria, Alto para fileiras de pôsteres, Quadrado para fileiras quadradas."</string>
     <string name="iptv_settings_for_this_profile_tucked_above_your_top_row">"Para este perfil. Fica acima da fileira do topo: pressione Cima para mostrar."</string>
     <string name="iptv_settings_which_channels_appear_favorites_recently_watched_or_one">"Quais canais aparecem: Favoritos, Assistidos recentemente ou um dos seus grupos"</string>
     <string name="iptv_settings_your_order_channel_number_or_the_shows_ending">"Sua ordem, número do canal ou programas que terminam primeiro"</string>
@@ -840,7 +840,7 @@
     <string name="iptv_settings_modern_motion_light">Leve</string>
     <string name="iptv_settings_modern_motion_off">Desligado</string>
     <string name="iptv_settings_modern_full_bar">Barra de informações em tela cheia</string>
-    <string name="iptv_settings_modern_full_bar_summary">Esmaecer: aparece e some sobre a imagem. Painel: um painel arredondado. Largura total: uma barra por toda a tela.</string>
+    <string name="iptv_settings_modern_full_bar_summary">Esmaecer: aparece e some sobre a imagem. Painel: um painel arredondado.</string>
     <string name="iptv_settings_modern_bar_fade">Esmaecer</string>
     <string name="iptv_settings_modern_bar_panel">Painel</string>
     <string name="iptv_settings_modern_bar_full">Largura total</string>
@@ -942,6 +942,9 @@
     <string name="phone_bar_expanded">"Sempre expandido"</string>
     <string name="phone_bar_compact">"Sempre compacto"</string>
     <string name="phone_bar_classic">"Clássico"</string>
-    <string name="phone_bar_try">"Toque na barra para testar."</string>
-    <string name="phone_bar_try_adaptive">"Toque na barra para testar. Role a prévia para experimentar o dimensionamento adaptativo."</string>
+    <string name="phone_bar_standard_about">"Largura total, com nomes"</string>
+    <string name="phone_bar_adaptive_about">"Flutua, e os nomes somem ao rolar para baixo"</string>
+    <string name="phone_bar_expanded_about">"Flutua, sempre com nomes"</string>
+    <string name="phone_bar_compact_about">"Flutua, só ícones"</string>
+    <string name="phone_bar_classic_about">"Largura total, só ícones"</string>
 </resources>

@@ -275,7 +275,7 @@
     <string name="iptv_settings_quality_badges">"Kokybės ženkleliai"</string>
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"4K, FHD, HD arba SD šalia kanalų, kuriuos žiūrėjote"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Kadrų dažnis informacijos juostoje"</string>
-    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Žiūrint per visą ekraną, šalia vaizdo dydžio rodo, kiek sklandus kanalas (25, 30, 50 arba 60 FPS). Praverčia tiesioginiam sportui."</string>
+    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Žiūrint per visą ekraną, šalia vaizdo dydžio rodo, kiek sklandus kanalas (25, 30, 50 arba 60 FPS)."</string>
     <string name="iptv_settings_guide_sports_background">"Gido ir Sporto fonas"</string>
     <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">Už TV programos ir Sporto</string>
     <string name="iptv_settings_highlight_style">"Pažymėjimo stilius"</string>
@@ -378,7 +378,7 @@
     <string name="iptv_settings_home_screen_nuvio">"Pradžios ekranas ir Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Live TV eilutė Nuvio pradžios puslapyje ir meniu"</string>
     <string name="iptv_settings_card_shape">"Kortelės forma"</string>
-    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Derinkite su savo paleidyklės eilute: Plati – Google TV ir daugumai paleidyklų, Aukšta – plakatų eilutėms, Kvadratinė – kvadratinėms eilutėms. Kiekviena kortelė rodo kanalą, kas rodoma ir iki kada."</string>
+    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Derinkite su savo paleidyklės eilute: Plati – Google TV ir daugumai paleidyklų, Aukšta – plakatų eilutėms, Kvadratinė – kvadratinėms eilutėms."</string>
     <string name="iptv_settings_tall">"Aukšta"</string>
     <string name="iptv_settings_square">"Kvadratinė"</string>
     <string name="iptv_settings_wide">"Platus"</string>
@@ -747,7 +747,7 @@
     <string name="phone_menu_bar">"Meniu juosta"</string>
     <string name="phone_sync_menu_bar">"Sinchronizuoti meniu juostą su TV"</string>
     <string name="phone_app_bar">"Kontekstinė meniu juosta"</string>
-    <string name="phone_app_bar_sub">"„nuTube“ ir Muzikoje juostoje yra tos programos pradžia, paieška ir biblioteka. Visi „Nuvio“ puslapiai yra skiltyje Meniu. Palaikykite pradžią arba paiešką, kad atidarytumėte „Nuvio“."</string>
+    <string name="phone_app_bar_sub">"„nuTube“ ir Muzikoje juostoje yra tos programos pradžia, paieška ir biblioteka."</string>
     <string name="phone_nuvio_search">"„Nuvio“ paieška"</string>
     <string name="phone_nuvio_home">"„Nuvio“ pradžia"</string>
     <string name="phone_nuvio_library">"„Nuvio“ biblioteka"</string>
@@ -1005,7 +1005,7 @@
     <string name="iptv_settings_modern_motion_light">Lengvai</string>
     <string name="iptv_settings_modern_motion_off">Išjungta</string>
     <string name="iptv_settings_modern_full_bar">Informacijos juosta per visą ekraną</string>
-    <string name="iptv_settings_modern_full_bar_summary">Išblukimas: atsiranda ir dingsta virš vaizdo. Skydelis: suapvalintas skydelis. Visas plotis: juosta per visą ekraną.</string>
+    <string name="iptv_settings_modern_full_bar_summary">Išblukimas: atsiranda ir dingsta virš vaizdo. Skydelis: suapvalintas skydelis.</string>
     <string name="iptv_settings_modern_bar_fade">Išblukimas</string>
     <string name="iptv_settings_modern_bar_panel">Skydelis</string>
     <string name="iptv_settings_modern_bar_full">Visas plotis</string>
@@ -1021,6 +1021,9 @@
     <string name="phone_bar_expanded">"Visada išplėsta"</string>
     <string name="phone_bar_compact">"Visada kompaktiška"</string>
     <string name="phone_bar_classic">"Klasikinė"</string>
-    <string name="phone_bar_try">"Bakstelėkite juostą, kad išbandytumėte."</string>
-    <string name="phone_bar_try_adaptive">"Bakstelėkite juostą, kad išbandytumėte. Slinkite peržiūrą, kad pamatytumėte, kaip keičiasi dydis."</string>
+    <string name="phone_bar_standard_about">"Per visą plotį, su pavadinimais"</string>
+    <string name="phone_bar_adaptive_about">"Plūduriuoja, o slenkant žemyn pavadinimai išnyksta"</string>
+    <string name="phone_bar_expanded_about">"Plūduriuoja, visada su pavadinimais"</string>
+    <string name="phone_bar_compact_about">"Plūduriuoja, tik piktogramos"</string>
+    <string name="phone_bar_classic_about">"Per visą plotį, tik piktogramos"</string>
 </resources>

@@ -60,7 +60,6 @@
     <string name="nutube_voice_search">"ভয়েস সার্চ"</string>
     <string name="nutube_card_size">"কার্ডের আকার"</string>
     <string name="nutube_card_size_desc">"nuTube পেজে ভিডিও কার্ড কত বড়"</string>
-    <string name="nutube_card_size_home">"হোমের মতো"</string>
     <string name="nutube_error_unavailable">"এটি এখন YouTube থেকে লোড করা যায়নি। একটু পরে আবার চেষ্টা করুন।"</string>
     <string name="nutube_shown_again">"%1$s আবার দেখানো হচ্ছে।"</string>
     <string name="nutube_remove_from_this_playlist">"এই প্লেলিস্ট থেকে সরান"</string>

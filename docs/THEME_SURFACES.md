@@ -95,7 +95,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 330 in 198 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 329 in 197 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -251,7 +251,6 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `IconPackPickerDialog.kt`
   - `LauncherClockWeatherSettings.kt`
   - `LauncherDeviceTools.kt` ×2
-  - `LayoutCardSettings.kt`
   - `ListChannelsDialog.kt`
   - `LiveTvPrivatePlaylistsSettings.kt`
   - `LiveTvSettingsContent.kt`
@@ -468,7 +467,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Highlight
 
-Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 94 in 62 files.
+Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 93 in 62 files.
 
 - `livetv/mui/`
   - `MuiKit.kt`
@@ -529,7 +528,7 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
   - `DebridSettingsAuth.kt`
   - `DebridSettingsDialogs.kt`
   - `DiagnosticsCard.kt`
-  - `LayoutCardSettings.kt` ×2
+  - `LayoutCardSettings.kt`
   - `LayoutHomeSettings.kt`
   - `LicensesAttributionsScreen.kt`
   - `MDBListSettingsScreen.kt` ×2
@@ -701,7 +700,7 @@ Rows, rail and chips of the settings screens. 23 in 8 files.
 
 ## Page paint
 
-What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackground`). 23 in 23 files.
+What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackground`). 22 in 22 files.
 
 - `livetv/calendar/`
   - `MuiCalendar.kt`
@@ -721,7 +720,6 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 - `ui/screens/home/`
   - `AppsRowBackdrop.kt`
 - `ui/screens/settings/`
-  - `PreviewPages.kt`
   - `ThemeHome.kt`
 - `ui/theme/`
   - `Color.kt`

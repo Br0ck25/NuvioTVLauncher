@@ -59,7 +59,6 @@
     <string name="nutube_voice_search">"Căutare vocală"</string>
     <string name="nutube_card_size">"Mărimea cardurilor"</string>
     <string name="nutube_card_size_desc">"Cât de mari sunt cardurile video din paginile nuTube"</string>
-    <string name="nutube_card_size_home">"La fel ca în Acasă"</string>
     <string name="nutube_error_unavailable">"Nu s-a putut încărca de pe YouTube acum. Încearcă din nou imediat."</string>
     <string name="nutube_shown_again">"%1$s apare din nou."</string>
     <string name="nutube_remove_from_this_playlist">"Elimină din acest playlist"</string>

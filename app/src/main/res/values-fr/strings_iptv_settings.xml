@@ -247,7 +247,7 @@
     <string name="iptv_settings_quality_badges">"Badges de qualité"</string>
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"4K, FHD, HD ou SD à côté des chaînes que vous avez regardées"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Fréquence d’images dans la barre d’infos"</string>
-    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Indique la fluidité de la chaîne (25, 30, 50 ou 60 i/s) à côté de la taille de l’image en plein écran. Pratique pour le sport en direct."</string>
+    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Indique la fluidité de la chaîne (25, 30, 50 ou 60 i/s) à côté de la taille de l’image en plein écran."</string>
     <string name="iptv_settings_guide_sports_background">"Arrière-plan du guide et des sports"</string>
     <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">Derrière le guide TV et le Sport</string>
     <string name="iptv_settings_highlight_style">"Style de surbrillance"</string>
@@ -353,7 +353,7 @@
     <string name="iptv_settings_home_screen_nuvio">"Écran d’accueil et Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"La rangée TV en direct sur l’accueil de Nuvio, et le menu"</string>
     <string name="iptv_settings_card_shape">"Forme des cartes"</string>
-    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Adaptez à la rangée de votre launcher : Large pour Google TV et la plupart des launchers, Haute pour les rangées d’affiches, Carrée pour les rangées carrées. Chaque carte montre la chaîne, le programme et jusqu’à quand."</string>
+    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Adaptez à la rangée de votre launcher : Large pour Google TV et la plupart des launchers, Haute pour les rangées d’affiches, Carrée pour les rangées carrées."</string>
     <string name="iptv_settings_tall">"Haute"</string>
     <string name="iptv_settings_square">"Carrée"</string>
     <string name="iptv_settings_wide">"Large"</string>
@@ -749,7 +749,7 @@
     <string name="phone_menu_bar">"Barre de menu"</string>
     <string name="phone_sync_menu_bar">"Synchroniser la barre de menu avec la TV"</string>
     <string name="phone_app_bar">"Barre de menu contextuelle"</string>
-    <string name="phone_app_bar_sub">"Dans nuTube et Musique, la barre contient l’accueil, la recherche et la bibliothèque de l’application. Toutes les pages de Nuvio sont dans Menu. Maintenez l’accueil ou la recherche pour ouvrir ceux de Nuvio."</string>
+    <string name="phone_app_bar_sub">"Dans nuTube et Musique, la barre contient l’accueil, la recherche et la bibliothèque de l’application."</string>
     <string name="phone_nuvio_search">"Recherche de Nuvio"</string>
     <string name="phone_nuvio_home">"Accueil de Nuvio"</string>
     <string name="phone_nuvio_library">"Bibliothèque de Nuvio"</string>
@@ -1007,7 +1007,7 @@
     <string name="iptv_settings_modern_motion_light">Léger</string>
     <string name="iptv_settings_modern_motion_off">Désactivé</string>
     <string name="iptv_settings_modern_full_bar">Barre d\'infos en plein écran</string>
-    <string name="iptv_settings_modern_full_bar_summary">Fondu : apparaît et disparaît sur l\'image. Panneau : un panneau arrondi. Pleine largeur : une barre sur tout l\'écran.</string>
+    <string name="iptv_settings_modern_full_bar_summary">Fondu : apparaît et disparaît sur l\'image. Panneau : un panneau arrondi.</string>
     <string name="iptv_settings_modern_bar_fade">Fondu</string>
     <string name="iptv_settings_modern_bar_panel">Panneau</string>
     <string name="iptv_settings_modern_bar_full">Pleine largeur</string>
@@ -1023,6 +1023,9 @@
     <string name="phone_bar_expanded">"Toujours étendu"</string>
     <string name="phone_bar_compact">"Toujours compact"</string>
     <string name="phone_bar_classic">"Classique"</string>
-    <string name="phone_bar_try">"Appuyez sur la barre pour l’essayer."</string>
-    <string name="phone_bar_try_adaptive">"Appuyez sur la barre pour l’essayer. Faites défiler l’aperçu pour essayer le dimensionnement adaptatif."</string>
+    <string name="phone_bar_standard_about">"Pleine largeur, avec les noms"</string>
+    <string name="phone_bar_adaptive_about">"Flotte, et ses noms s’estompent quand vous faites défiler"</string>
+    <string name="phone_bar_expanded_about">"Flotte, toujours avec les noms"</string>
+    <string name="phone_bar_compact_about">"Flotte, icônes seules"</string>
+    <string name="phone_bar_classic_about">"Pleine largeur, icônes seules"</string>
 </resources>

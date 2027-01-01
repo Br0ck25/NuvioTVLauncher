@@ -369,7 +369,7 @@
     <string name="button_mapper_global_status_inactive_hint">"Zolang de toegankelijkheidsservice uit staat, werken toewijzingen in Nuvio. Selecteer om de toegankelijkheidsinstellingen van Android te openen voor gebruik overal."</string>
     <string name="button_mapper_global_status_inactive_value">"Instellen"</string>
     <string name="layout_hero_landing">"Volledige uitgelichte carrousel"</string>
-    <string name="layout_hero_landing_sub">"Home opent met een schermvullende carrousel, met je rijen net zichtbaar eronder. Omhoog vanuit je rijen gaat ernaar terug."</string>
+    <string name="layout_hero_landing_sub">"Home opent met een schermvullende carrousel, met je rijen net zichtbaar eronder."</string>
     <string name="launcher_settings_section_apps_desc">"De Apps-rij op Home en de Apps-pagina: tegelstijl, grootte, achtergrond en pictogrampakket."</string>
     <string name="launcher_settings_section_now_playing_desc">"Wat Home toont terwijl er iets speelt."</string>
     <plurals name="apps_hidden_note">
@@ -412,7 +412,7 @@
     <string name="home_top_bar_weather">Weer</string>
     <string name="launcher_settings_size_small">Klein</string>
     <string name="layout_hero_landing_centred_row">"Eerste rij onder de carrousel centreren"</string>
-    <string name="layout_hero_landing_centred_row_sub">"Zet de eerste rij in het midden van het scherm zolang de carrousel te zien is, alleen als de hele rij past: een rij met meer kaarten dan er ruimte is, blijft links. Hij schuift terug naar links als je ernaartoe gaat."</string>
+    <string name="layout_hero_landing_centred_row_sub">"Zet de eerste rij in het midden van het scherm zolang de carrousel te zien is."</string>
     <string name="performance_mode">Prestatiemodus</string>
     <string name="performance_mode_desc">Maakt Nuvio lichter op tragere kastjes: geen vervaging, uitvouwende posters, trailers op het startscherm of bewegende beelden, kleinere achtergronden, en updates wachten terwijl je bladert. Je eigen instellingen komen terug als hij uit staat.</string>
     <string name="layout_turned_off_by_performance_mode">Uitgezet door Prestatiemodus. Zet het hier aan om het toch te gebruiken.</string>

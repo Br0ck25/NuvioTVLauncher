@@ -358,7 +358,7 @@
     <string name="button_mapper_global_status_inactive_hint">"Com o serviço de acessibilidade desativado, os mapeamentos funcionam dentro do Nuvio. Selecione para abrir a acessibilidade do Android e usar em todo o sistema."</string>
     <string name="button_mapper_global_status_inactive_value">"Configurar"</string>
     <string name="layout_hero_landing">"Carrossel de destaque em tela cheia"</string>
-    <string name="layout_hero_landing_sub">"O Início abre em um carrossel de destaque em tela cheia, com suas fileiras aparecendo embaixo. Cima, a partir das fileiras, volta para ele."</string>
+    <string name="layout_hero_landing_sub">"O Início abre em um carrossel de destaque em tela cheia, com suas fileiras aparecendo embaixo."</string>
     <string name="launcher_settings_section_apps_desc">"A fileira de apps do Início e a página de apps: estilo, tamanho, fundo e pacote de ícones."</string>
     <string name="launcher_settings_section_now_playing_desc">"O que o Início mostra enquanto algo está tocando."</string>
     <string name="app_action_rename">"Renomear"</string>
@@ -415,7 +415,7 @@
     <string name="home_top_bar_weather">Clima</string>
     <string name="launcher_settings_size_small">Pequeno</string>
     <string name="layout_hero_landing_centred_row">"Centralizar a primeira fileira sob o carrossel"</string>
-    <string name="layout_hero_landing_centred_row_sub">"Coloca a primeira fileira no meio da tela enquanto o carrossel aparece, só quando ela cabe inteira: uma fileira com mais cartões do que cabem fica à esquerda. Ela volta para a esquerda quando você desce até ela."</string>
+    <string name="layout_hero_landing_centred_row_sub">"Coloca a primeira fileira no meio da tela enquanto o carrossel aparece."</string>
     <string name="performance_mode">Modo de desempenho</string>
     <string name="performance_mode_desc">Deixa o Nuvio mais leve em aparelhos lentos: sem desfoque, pôsteres que expandem, trailers na tela inicial ou artes em movimento, fundos menores, e atualizações esperam enquanto você navega. Seus ajustes voltam quando desligado.</string>
     <string name="layout_turned_off_by_performance_mode">Desativado pelo Modo de desempenho. Ative aqui para usar mesmo assim.</string>

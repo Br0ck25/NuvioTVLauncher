@@ -247,7 +247,7 @@
     <string name="iptv_settings_quality_badges">"Oznaczenia jakości"</string>
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"4K, FHD, HD lub SD obok kanałów, które oglądałeś"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Liczba klatek na pasku informacji"</string>
-    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Pokazuje płynność kanału (25, 30, 50 lub 60 FPS) obok rozdzielczości na pełnym ekranie. Przydatne przy sporcie na żywo."</string>
+    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Pokazuje płynność kanału (25, 30, 50 lub 60 FPS) obok rozdzielczości na pełnym ekranie."</string>
     <string name="iptv_settings_guide_sports_background">"Tło przewodnika i sportu"</string>
     <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">Za programem TV i Sportem</string>
     <string name="iptv_settings_highlight_style">"Styl wyróżnienia"</string>
@@ -353,7 +353,7 @@
     <string name="iptv_settings_home_screen_nuvio">"Ekran główny i Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Rząd telewizji na żywo na stronie głównej Nuvio i menu"</string>
     <string name="iptv_settings_card_shape">"Kształt kart"</string>
-    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Dopasuj do rzędu launchera: Szeroka dla Google TV i większości launcherów, Wysoka dla rzędów z plakatami, Kwadratowa dla kwadratowych rzędów. Każda karta pokazuje kanał, co leci i do kiedy."</string>
+    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Dopasuj do rzędu launchera: Szeroka dla Google TV i większości launcherów, Wysoka dla rzędów z plakatami, Kwadratowa dla kwadratowych rzędów."</string>
     <string name="iptv_settings_tall">"Wysoka"</string>
     <string name="iptv_settings_square">"Kwadratowa"</string>
     <string name="iptv_settings_wide">"Szeroka"</string>
@@ -750,7 +750,7 @@
     <string name="phone_menu_bar">"Pasek menu"</string>
     <string name="phone_sync_menu_bar">"Synchronizuj pasek menu z TV"</string>
     <string name="phone_app_bar">"Kontekstowy pasek menu"</string>
-    <string name="phone_app_bar_sub">"W nuTube i Muzyce pasek ma stronę główną, wyszukiwanie i bibliotekę danej aplikacji. Wszystkie strony Nuvio są w Menu. Przytrzymaj stronę główną lub wyszukiwanie, aby otworzyć te z Nuvio."</string>
+    <string name="phone_app_bar_sub">"W nuTube i Muzyce pasek ma stronę główną, wyszukiwanie i bibliotekę danej aplikacji."</string>
     <string name="phone_nuvio_search">"Wyszukiwarka Nuvio"</string>
     <string name="phone_nuvio_home">"Strona główna Nuvio"</string>
     <string name="phone_nuvio_library">"Biblioteka Nuvio"</string>
@@ -1008,7 +1008,7 @@
     <string name="iptv_settings_modern_motion_light">Lekko</string>
     <string name="iptv_settings_modern_motion_off">Wył.</string>
     <string name="iptv_settings_modern_full_bar">Pełnoekranowy pasek informacji</string>
-    <string name="iptv_settings_modern_full_bar_summary">Przenikanie: pojawia się i znika na obrazie. Panel: zaokrąglone pole. Pełna szerokość: pasek przez cały ekran.</string>
+    <string name="iptv_settings_modern_full_bar_summary">Przenikanie: pojawia się i znika na obrazie. Panel: zaokrąglone pole.</string>
     <string name="iptv_settings_modern_bar_fade">Przenikanie</string>
     <string name="iptv_settings_modern_bar_panel">Panel</string>
     <string name="iptv_settings_modern_bar_full">Pełna szerokość</string>
@@ -1024,6 +1024,9 @@
     <string name="phone_bar_expanded">"Zawsze rozwinięty"</string>
     <string name="phone_bar_compact">"Zawsze kompaktowy"</string>
     <string name="phone_bar_classic">"Klasyczny"</string>
-    <string name="phone_bar_try">"Dotknij paska, aby go wypróbować."</string>
-    <string name="phone_bar_try_adaptive">"Dotknij paska, aby go wypróbować. Przewiń podgląd, aby sprawdzić adaptacyjny rozmiar."</string>
+    <string name="phone_bar_standard_about">"Pełna szerokość, z nazwami"</string>
+    <string name="phone_bar_adaptive_about">"Unosi się, a nazwy znikają przy przewijaniu w dół"</string>
+    <string name="phone_bar_expanded_about">"Unosi się, zawsze z nazwami"</string>
+    <string name="phone_bar_compact_about">"Unosi się, same ikony"</string>
+    <string name="phone_bar_classic_about">"Pełna szerokość, same ikony"</string>
 </resources>

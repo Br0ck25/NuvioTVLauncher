@@ -193,7 +193,6 @@
     <string name="nutube_voice_search">"البحث الصوتي"</string>
     <string name="nutube_card_size">"حجم البطاقات"</string>
     <string name="nutube_card_size_desc">"حجم بطاقات الفيديو في صفحات nuTube"</string>
-    <string name="nutube_card_size_home">"مثل الرئيسية"</string>
     <string name="nutube_error_unavailable">"تعذّر تحميل هذا من YouTube الآن. أعد المحاولة بعد لحظات."</string>
     <string name="nutube_shown_again">"يظهر %1$s مجددًا."</string>
     <string name="nutube_remove_from_this_playlist">"إزالة من قائمة التشغيل هذه"</string>

@@ -362,7 +362,7 @@
     <string name="button_mapper_global_status_inactive_hint">"Mens tilgængelighedstjenesten er slået fra, virker knaptildelinger kun i Nuvio. Vælg for at åbne Androids tilgængelighedsindstillinger og bruge dem overalt."</string>
     <string name="button_mapper_global_status_inactive_value">"Konfigurer"</string>
     <string name="layout_hero_landing">"Stor karrusel i fuld skærm"</string>
-    <string name="layout_hero_landing_sub">"Hjem åbner med en karrusel i fuld skærm, hvor dine rækker titter frem nedenunder. Op fra rækkerne fører tilbage til den."</string>
+    <string name="layout_hero_landing_sub">"Hjem åbner med en karrusel i fuld skærm, hvor dine rækker titter frem nedenunder."</string>
     <string name="launcher_settings_section_apps_desc">"Apprækken på Hjem og Apps-siden: feltstil, størrelse, baggrund og ikonpakke."</string>
     <string name="launcher_settings_section_now_playing_desc">"Hvad Hjem viser, mens noget afspilles."</string>
     <plurals name="profile_idle_minutes">
@@ -412,7 +412,7 @@
     <string name="home_top_bar_weather">Vejr</string>
     <string name="launcher_settings_size_small">Lille</string>
     <string name="layout_hero_landing_centred_row">"Centrer første række under karrusellen"</string>
-    <string name="layout_hero_landing_centred_row_sub">"Placerer første række midt på skærmen, mens karrusellen vises, men kun når hele rækken kan være der: En række med flere kort, end der er plads til, bliver til venstre. Den glider tilbage til venstre, når du går ned til den."</string>
+    <string name="layout_hero_landing_centred_row_sub">"Placerer første række midt på skærmen, mens karrusellen vises."</string>
     <string name="performance_mode">Ydelsestilstand</string>
     <string name="performance_mode_desc">Gør Nuvio lettere på langsomme bokse: ingen sløring, udvidende plakater, trailere på startskærmen eller bevægelige billeder, mindre baggrunde, og opdateringer venter, mens du browser. Dine egne indstillinger kommer tilbage, når den er slået fra.</string>
     <string name="layout_turned_off_by_performance_mode">Slået fra af Ydelsestilstand. Slå det til her for at bruge det alligevel.</string>

@@ -275,7 +275,7 @@
     <string name="iptv_settings_quality_badges">"Значки за качество"</string>
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"4K, FHD, HD или SD до каналите, които сте гледали"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Кадрова честота на информационната лента"</string>
-    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Показва колко плавен е каналът (25, 30, 50 или 60 FPS) до размера на картината, докато гледате на цял екран. Удобно за спорт на живо."</string>
+    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Показва колко плавен е каналът (25, 30, 50 или 60 FPS) до размера на картината, докато гледате на цял екран."</string>
     <string name="iptv_settings_guide_sports_background">"Фон на програмния водач и Спорт"</string>
     <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">Зад ТВ програмата и Спорт</string>
     <string name="iptv_settings_highlight_style">"Стил на маркиране"</string>
@@ -378,7 +378,7 @@
     <string name="iptv_settings_home_screen_nuvio">"Начален екран и Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Редът Live TV в началната страница на Nuvio и менюто"</string>
     <string name="iptv_settings_card_shape">"Форма на картата"</string>
-    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Съобразете с реда на вашия лаунчър: Широка за Google TV и повечето лаунчъри, Висока за редове с плакати, Квадратна за квадратни редове. Всяка карта показва канала, какво се излъчва и до кога."</string>
+    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Съобразете с реда на вашия лаунчър: Широка за Google TV и повечето лаунчъри, Висока за редове с плакати, Квадратна за квадратни редове."</string>
     <string name="iptv_settings_tall">"Висока"</string>
     <string name="iptv_settings_square">"Квадратна"</string>
     <string name="iptv_settings_wide">"Широка"</string>
@@ -745,7 +745,7 @@
     <string name="phone_menu_bar">"Лента с менюто"</string>
     <string name="phone_sync_menu_bar">"Синхронизиране на менюто с телевизора"</string>
     <string name="phone_app_bar">"Контекстна лента с менюто"</string>
-    <string name="phone_app_bar_sub">"В nuTube и Музика лентата има Начало, Търсене и Библиотека на приложението. Всички страници на Nuvio са в Меню. Задръжте Начало или Търсене, за да отворите тези на Nuvio."</string>
+    <string name="phone_app_bar_sub">"В nuTube и Музика лентата има Начало, Търсене и Библиотека на приложението."</string>
     <string name="phone_nuvio_search">"Търсене на Nuvio"</string>
     <string name="phone_nuvio_home">"Начало на Nuvio"</string>
     <string name="phone_nuvio_library">"Библиотека на Nuvio"</string>
@@ -1003,7 +1003,7 @@
     <string name="iptv_settings_modern_motion_light">Леко</string>
     <string name="iptv_settings_modern_motion_off">Изкл.</string>
     <string name="iptv_settings_modern_full_bar">Информационна лента на цял екран</string>
-    <string name="iptv_settings_modern_full_bar_summary">Преливане: появява се и изчезва върху картината. Панел: заоблен панел. Пълна ширина: лента по целия екран.</string>
+    <string name="iptv_settings_modern_full_bar_summary">Преливане: появява се и изчезва върху картината. Панел: заоблен панел.</string>
     <string name="iptv_settings_modern_bar_fade">Преливане</string>
     <string name="iptv_settings_modern_bar_panel">Панел</string>
     <string name="iptv_settings_modern_bar_full">Пълна ширина</string>
@@ -1019,6 +1019,9 @@
     <string name="phone_bar_expanded">"Винаги разширена"</string>
     <string name="phone_bar_compact">"Винаги компактна"</string>
     <string name="phone_bar_classic">"Класическа"</string>
-    <string name="phone_bar_try">"Натиснете лентата, за да я изпробвате."</string>
-    <string name="phone_bar_try_adaptive">"Натиснете лентата, за да я изпробвате. Превъртете прегледа, за да видите как размерът се адаптира."</string>
+    <string name="phone_bar_standard_about">"По цялата ширина, с имена"</string>
+    <string name="phone_bar_adaptive_about">"Плава, а имената избледняват при превъртане надолу"</string>
+    <string name="phone_bar_expanded_about">"Плава, винаги с имена"</string>
+    <string name="phone_bar_compact_about">"Плава, само икони"</string>
+    <string name="phone_bar_classic_about">"По цялата ширина, само икони"</string>
 </resources>

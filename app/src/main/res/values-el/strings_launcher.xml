@@ -365,7 +365,7 @@
     <string name="button_mapper_global_status_inactive_hint">"Όσο η υπηρεσία προσβασιμότητας είναι ανενεργή, οι αντιστοιχίσεις λειτουργούν μέσα στο Nuvio. Επιλέξτε για άνοιγμα της προσβασιμότητας του Android και χρήση παντού."</string>
     <string name="button_mapper_global_status_inactive_value">"Ρύθμιση"</string>
     <string name="layout_hero_landing">"Καρουζέλ πλήρους οθόνης"</string>
-    <string name="layout_hero_landing_sub">"Η Αρχική ανοίγει με καρουζέλ πλήρους οθόνης και οι σειρές σας φαίνονται λίγο από κάτω. Το Πάνω από τις σειρές επιστρέφει σε αυτό."</string>
+    <string name="layout_hero_landing_sub">"Η Αρχική ανοίγει με καρουζέλ πλήρους οθόνης και οι σειρές σας φαίνονται λίγο από κάτω."</string>
     <string name="launcher_settings_section_apps_desc">"Η σειρά εφαρμογών της Αρχικής και η σελίδα εφαρμογών: στυλ, μέγεθος, φόντο και πακέτο εικονιδίων."</string>
     <string name="launcher_settings_section_now_playing_desc">"Τι δείχνει η Αρχική όσο παίζει κάτι."</string>
     <string name="now_playing_next">"Επόμενο"</string>
@@ -412,7 +412,7 @@
     <string name="home_top_bar_weather">Καιρός</string>
     <string name="launcher_settings_size_small">Μικρό</string>
     <string name="layout_hero_landing_centred_row">"Κεντράρισμα της πρώτης σειράς κάτω από το καρουζέλ"</string>
-    <string name="layout_hero_landing_centred_row_sub">"Τοποθετεί την πρώτη σειρά στη μέση της οθόνης όσο εμφανίζεται το καρουζέλ, μόνο όταν χωράει ολόκληρη: μια σειρά με περισσότερες κάρτες από όσες χωρούν μένει αριστερά. Επιστρέφει αριστερά όταν κατεβείτε σε αυτήν."</string>
+    <string name="layout_hero_landing_centred_row_sub">"Τοποθετεί την πρώτη σειρά στη μέση της οθόνης όσο εμφανίζεται το καρουζέλ."</string>
     <string name="performance_mode">Λειτουργία απόδοσης</string>
     <string name="performance_mode_desc">Ελαφραίνει το Nuvio σε πιο αργές συσκευές: χωρίς θόλωμα, επεκτεινόμενες αφίσες, τρέιλερ στην Αρχική ή κινούμενα γραφικά, μικρότερα φόντα, και οι ενημερώσεις περιμένουν ενώ περιηγείστε. Οι ρυθμίσεις σας επανέρχονται όταν απενεργοποιηθεί.</string>
     <string name="layout_turned_off_by_performance_mode">Απενεργοποιήθηκε από τη Λειτουργία απόδοσης. Ενεργοποιήστε το εδώ για να το χρησιμοποιήσετε ούτως ή άλλως.</string>

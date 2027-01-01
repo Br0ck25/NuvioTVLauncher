@@ -275,7 +275,7 @@
     <string name="iptv_settings_quality_badges">"Kvalitetsmärken"</string>
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"4K, FHD, HD eller SD bredvid kanaler du sett"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Bildfrekvens på infobalken"</string>
-    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Visar hur jämn kanalen är (25, 30, 50 eller 60 FPS) bredvid bildstorleken när du tittar i helskärm. Praktiskt för livesport."</string>
+    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Visar hur jämn kanalen är (25, 30, 50 eller 60 FPS) bredvid bildstorleken när du tittar i helskärm."</string>
     <string name="iptv_settings_guide_sports_background">"Bakgrund för guide och Sport"</string>
     <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">Bakom tv-guiden och Sport</string>
     <string name="iptv_settings_highlight_style">"Markeringsstil"</string>
@@ -378,7 +378,7 @@
     <string name="iptv_settings_home_screen_nuvio">"Startskärm och Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Live TV-raden på Nuvios startsida, och menyn"</string>
     <string name="iptv_settings_card_shape">"Kortform"</string>
-    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Matcha raden i din launcher: Bred för Google TV och de flesta launchers, Hög för affischrader, Fyrkantig för fyrkantiga rader. Varje kort visar kanalen, vad som sänds och till när."</string>
+    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Matcha raden i din launcher: Bred för Google TV och de flesta launchers, Hög för affischrader, Fyrkantig för fyrkantiga rader."</string>
     <string name="iptv_settings_tall">"Hög"</string>
     <string name="iptv_settings_square">"Fyrkantig"</string>
     <string name="iptv_settings_wide">"Bred"</string>
@@ -745,7 +745,7 @@
     <string name="phone_menu_bar">"Menyrad"</string>
     <string name="phone_sync_menu_bar">"Synka menyraden med tv:n"</string>
     <string name="phone_app_bar">"Kontextberoende menyrad"</string>
-    <string name="phone_app_bar_sub">"I nuTube och Musik har raden appens egen startsida, sökning och bibliotek. Alla Nuvios sidor finns under Meny. Håll på startsidan eller sökningen för att öppna Nuvios egen."</string>
+    <string name="phone_app_bar_sub">"I nuTube och Musik har raden appens egen startsida, sökning och bibliotek."</string>
     <string name="phone_nuvio_search">"Nuvios sökning"</string>
     <string name="phone_nuvio_home">"Nuvios startsida"</string>
     <string name="phone_nuvio_library">"Nuvios bibliotek"</string>
@@ -1003,7 +1003,7 @@
     <string name="iptv_settings_modern_motion_light">Lätt</string>
     <string name="iptv_settings_modern_motion_off">Av</string>
     <string name="iptv_settings_modern_full_bar">Infofält i helskärm</string>
-    <string name="iptv_settings_modern_full_bar_summary">Tona: tonar in och ut över bilden. Panel: en rundad ruta. Full bredd: ett fält över hela skärmen.</string>
+    <string name="iptv_settings_modern_full_bar_summary">Tona: tonar in och ut över bilden. Panel: en rundad ruta.</string>
     <string name="iptv_settings_modern_bar_fade">Tona</string>
     <string name="iptv_settings_modern_bar_panel">Panel</string>
     <string name="iptv_settings_modern_bar_full">Full bredd</string>
@@ -1019,6 +1019,9 @@
     <string name="phone_bar_expanded">"Alltid utökat"</string>
     <string name="phone_bar_compact">"Alltid kompakt"</string>
     <string name="phone_bar_classic">"Klassiskt"</string>
-    <string name="phone_bar_try">"Tryck på fältet för att prova det."</string>
-    <string name="phone_bar_try_adaptive">"Tryck på fältet för att prova det. Rulla i förhandsvisningen för att se storleken anpassas."</string>
+    <string name="phone_bar_standard_about">"Full bredd, med namn"</string>
+    <string name="phone_bar_adaptive_about">"Svävar, och namnen tonas bort när du rullar ned"</string>
+    <string name="phone_bar_expanded_about">"Svävar, alltid med namn"</string>
+    <string name="phone_bar_compact_about">"Svävar, bara ikoner"</string>
+    <string name="phone_bar_classic_about">"Full bredd, bara ikoner"</string>
 </resources>

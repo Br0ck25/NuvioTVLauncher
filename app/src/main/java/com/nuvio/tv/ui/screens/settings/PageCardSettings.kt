@@ -4,65 +4,51 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.tv.material3.MaterialTheme
-import androidx.tv.material3.Text
 import com.nuvio.tv.R
-import com.nuvio.tv.livetv.ui.HomeCardSizeEntryPoint
 import com.nuvio.tv.ui.components.CardPage
 import com.nuvio.tv.ui.components.OwnCards
 import com.nuvio.tv.ui.components.PageCardChoices
-import com.nuvio.tv.ui.theme.NuvioTheme
-import dagger.hilt.android.EntryPointAccessors
-import kotlinx.coroutines.launch
 
 /** Settings › Themes & Look › Posters & Cards: a page picked here can have its own card width and corners instead of Home's. */
 @Composable
-internal fun PageCardSettings(widths: List<PresetOption>, radii: List<PresetOption>) {
-    val context = LocalContext.current
-    val layout = remember(context) {
-        EntryPointAccessors.fromApplication(context.applicationContext, HomeCardSizeEntryPoint::class.java).layoutPreferences()
-    }
-    val saved by layout.pageCards.collectAsStateWithLifecycle(initialValue = null)
-    val scope = rememberCoroutineScope()
-    var picked by rememberSaveable { mutableStateOf(CardPage.DISCOVER.name) }
-    val page = CardPage.valueOf(picked)
+internal fun PageCardSettings(model: LookViewModel) {
+    val saved by model.pageCards.collectAsStateWithLifecycle()
+    val page = model.cardPage
     val own = remember(saved, page) { PageCardChoices.decode(saved)[page] ?: OwnCards() }
-    fun save(next: OwnCards) { scope.launch { layout.editPageCards { PageCardChoices.with(it, page, next) } } }
-    val sameAsHome = PresetOption(stringResource(R.string.page_cards_same), SAME_AS_HOME)
+    val same = PresetOption(stringResource(R.string.page_cards_same), SAME_AS_HOME)
+    var picking by rememberSaveable { mutableStateOf(false) }
 
-    Text(
-        text = stringResource(R.string.page_cards_desc),
-        style = MaterialTheme.typography.bodySmall,
-        color = NuvioTheme.colors.TextSecondary
-    )
-    OptionRow(
+    SettingsActionRow(
         title = stringResource(R.string.page_cards_page),
-        selectedValue = page.ordinal,
-        options = CardPage.entries.map { PresetOption(pageName(it), it.ordinal) },
-        onSelected = { picked = CardPage.entries[it].name }
+        subtitle = null,
+        value = pageName(page),
+        onClick = { picking = true }
     )
-    if (page.sized) OptionRow(
-        title = stringResource(R.string.layout_card_width),
-        selectedValue = own.width ?: SAME_AS_HOME,
-        options = listOf(sameAsHome) + widths,
-        onSelected = { width -> save(own.copy(width = width.takeIf { it != SAME_AS_HOME })) }
-    )
-    OptionRow(
-        title = stringResource(R.string.layout_card_radius),
-        selectedValue = own.radius ?: SAME_AS_HOME,
-        options = listOf(sameAsHome) + radii,
-        onSelected = { radius -> save(own.copy(radius = radius.takeIf { it != SAME_AS_HOME })) }
+    if (page == CardPage.NUTUBE) PresetSlider(stringResource(R.string.nutube_card_size), listOf(PresetOption(same.label, 0)) + posterWidths(), model.nuTubeCard, onSelected = model::chooseNuTubeCard)
+    if (page.sized) PresetSlider(stringResource(R.string.layout_card_width), listOf(same) + posterWidths(), own.width ?: SAME_AS_HOME) { width ->
+        model.setOwnCards(page, own.copy(width = width.takeIf { it != SAME_AS_HOME }))
+    }
+    PresetSlider(stringResource(R.string.layout_card_radius), listOf(same) + posterCorners(), own.radius ?: SAME_AS_HOME) { radius ->
+        model.setOwnCards(page, own.copy(radius = radius.takeIf { it != SAME_AS_HOME }))
+    }
+    if (picking) SettingsSingleChoiceDialog(
+        title = stringResource(R.string.page_cards_page),
+        options = CardPage.entries.map { SettingsPickerOption(it, pageName(it)) },
+        selectedValue = page,
+        onOptionSelected = {
+            model.cardPage = it
+            picking = false
+        },
+        onDismiss = { picking = false }
     )
 }
 
 @Composable
-private fun pageName(page: CardPage): String = when (page) {
+internal fun pageName(page: CardPage): String = when (page) {
     CardPage.DISCOVER -> stringResource(R.string.nav_discover)
     CardPage.SEARCH -> stringResource(R.string.nav_search)
     CardPage.LIBRARY -> stringResource(R.string.nav_library)

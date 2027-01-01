@@ -61,7 +61,6 @@
     <string name="nutube_voice_search">"Paieška balsu"</string>
     <string name="nutube_card_size">"Kortelių dydis"</string>
     <string name="nutube_card_size_desc">"Vaizdo įrašų kortelių dydis nuTube puslapiuose"</string>
-    <string name="nutube_card_size_home">"Kaip Pagrindiniame"</string>
     <string name="nutube_error_unavailable">"Šiuo metu nepavyko to įkelti iš YouTube. Netrukus bandykite dar kartą."</string>
     <string name="nutube_shown_again">"%1$s vėl rodoma."</string>
     <string name="nutube_remove_from_this_playlist">"Pašalinti iš šio grojaraščio"</string>

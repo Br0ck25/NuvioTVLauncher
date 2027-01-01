@@ -1,5 +1,13 @@
 package com.nuvio.tv.ui.screens.settings
 
+import androidx.compose.ui.test.performClick
+import androidx.compose.foundation.layout.Arrangement
+import com.nuvio.tv.mobile.MobileAppBar
+import com.nuvio.tv.mobile.BarStyleRows
+import com.nuvio.tv.mobile.BarStyle
+import com.nuvio.tv.ui.components.CardPage
+import com.nuvio.tv.domain.model.CustomThemeColors
+import com.nuvio.tv.domain.model.CardDepthStyle
 import android.app.Application
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -124,12 +132,82 @@ class LookPreviewTest {
         "width" to { it.copy(posterCardWidthDp = 104) }, "corner" to { it.copy(posterCardCornerRadiusDp = 0) }, "landscape" to { it.copy(modernLandscapePostersEnabled = !it.modernLandscapePostersEnabled) },
         "logo" to { it.copy(alwaysShowLandscapeClearlogo = !it.alwaysShowLandscapeClearlogo) }, "saved" to { it.copy(showLibraryBadge = !it.showLibraryBadge) },
         "names" to { it.copy(modernPosterLabelsEnabled = !it.modernPosterLabelsEnabled) }, "depth" to { it.copy(cardDepthStyle = it.cardDepthStyle.copy(enabled = !it.cardDepthStyle.enabled)) },
+        "depth on posters" to { it.copy(cardDepthStyle = it.cardDepthStyle.copy(enabled = true, edgeStrength = 70)) },
         "watching wide" to { it.copy(continueWatchingCardStyle = ContinueWatchingCardStyle.WIDE) }, "watching poster" to { it.copy(continueWatchingCardStyle = ContinueWatchingCardStyle.POSTER) }
     )
 
     @Test fun `cards on a TV`() = eachChanges("cards", false, layout, cards + mapOf("expand" to { it.copy(focusedPosterBackdropExpandEnabled = !it.focusedPosterBackdropExpandEnabled) })) { s, m -> CardsPreview(s, false, m) }
 
     @Test @Config(qualifiers = Screens.PHONE) fun `cards on a phone`() = eachChanges("cards", true, layout, cards) { s, m -> CardsPreview(s, true, m) }
+
+    /** Every slider of the depth effect and each kind of card it goes on shows, once it is on. */
+    private val deep = layout.copy(cardDepthStyle = CardDepthStyle(enabled = true))
+    private val depths = mapOf<String, (CardDepthStyle) -> CardDepthStyle>(
+        "edge" to { it.copy(edgeStrength = 70) }, "sheen" to { it.copy(sheenStrength = 25) }, "coverage" to { it.copy(edgeCoverage = 100) }, "on posters" to { it.copy(postersEnabled = false) },
+        "on watching" to { it.copy(continueWatchingEnabled = false) }, "on episodes" to { it.copy(episodeCardsEnabled = false) }, "on cast" to { it.copy(castEnabled = false) }, "on trailers" to { it.copy(trailersEnabled = false) }
+    ).mapValues { (_, change) -> { s: LayoutSettingsUiState -> s.copy(cardDepthStyle = change(s.cardDepthStyle)) } }
+
+    @Test fun `depth on a TV`() = eachChanges("depth", false, deep, depths) { s, m -> CardsPreview(s, false, m) }
+    @Test @Config(qualifiers = Screens.PHONE) fun `depth on a phone`() = eachChanges("depth", true, deep, depths) { s, m -> CardsPreview(s, true, m) }
+
+    private val pages = mapOf<String, (PageCardsLook) -> PageCardsLook>(
+        "library" to { it.copy(page = CardPage.LIBRARY) }, "width" to { it.copy(own = it.own.copy(width = 140)) }, "corner" to { it.copy(own = it.own.copy(radius = 0)) },
+        "nutube" to { PageCardsLook(CardPage.NUTUBE, nuTube = 104) }
+    )
+
+    @Test fun `another page's cards on a TV`() = eachChanges("pages", false, PageCardsLook(), pages) { s, m -> CardsPreview(layout, false, m, s) }
+    @Test @Config(qualifiers = Screens.PHONE) fun `another page's cards on a phone`() = eachChanges("pages", true, PageCardsLook(), pages) { s, m -> CardsPreview(layout, true, m, s) }
+
+    /** Each style of the phone's bar looks unlike the others, and Adaptive goes from names to icons and back by itself. */
+    @Test @Config(qualifiers = Screens.PHONE) fun `menu bar on a phone`() {
+        MobileMode.touchscreen = true
+        compose.mainClock.autoAdvance = false
+        compose.setContent { NuvioTheme { MenuBarPreview(ThemeSettingsUiState(), Modifier.fillMaxWidth()) } }
+        settle(1_000)
+        val looks = BarStyle.entries.map { style ->
+            MobileAppBar.setStyle(compose.activity, style)
+            settle(500)
+            compose.picture("preview phone bar ${style.key}")
+            pixels().toList()
+        }
+        assertEquals(BarStyle.entries.size - 1, looks.distinct().size) // At the top of a page Adaptive is as big as Always Expanded
+        MobileAppBar.setStyle(compose.activity, BarStyle.ADAPTIVE)
+        settle(600)
+        val named = pixels()
+        settle(1_800)
+        compose.picture("preview phone bar adaptive small")
+        assertFalse(named.contentEquals(pixels()))
+        MobileAppBar.setStyle(compose.activity, BarStyle.STANDARD)
+    }
+
+    private fun choices(name: String, rows: @Composable () -> Unit) {
+        compose.setContent { NuvioTheme { Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(14.dp)) { rows() } } }
+        settle(1_000)
+        compose.picture(name)
+        compose.assertTapsFit()
+    }
+
+    @Composable private fun CardChoices() {
+        LookSection("Posters") { LayoutPosterCardSection(layout) {} }
+        LookSection("Continue Watching") { LayoutContinueWatchingCardSection(layout) {} }
+    }
+
+    @Test @Config(qualifiers = Screens.PHONE) fun `card choices on a phone`() { MobileMode.touchscreen = true; choices("choices phone cards") { CardChoices() } }
+    @Test @Config(qualifiers = Screens.PHONE) fun `depth choices on a phone`() { MobileMode.touchscreen = true; choices("choices phone depth") { LookSection("Card Depth Effect") { LayoutCardDepthSection(deep) {} } } }
+    @Test @Config(qualifiers = Screens.PHONE) fun `bar styles on a phone`() { MobileMode.touchscreen = true; choices("choices phone bar") { LookSection("Navigation Bar") { BarStyleRows() } } }
+    @Test @Config(qualifiers = Screens.PHONE) fun `title page choices on a phone`() { MobileMode.touchscreen = true; choices("choices phone titles") { LayoutDetailLookSection(layout) {} } }
+
+    private fun customColor(name: String, gradient: Boolean) {
+        MobileMode.touchscreen = true
+        compose.setContent { NuvioTheme { CustomThemeDialog(CustomThemeColors.solid(0xFFB37A), gradient, {}, {}) } }
+        settle(1_500)
+        if (gradient) { compose.onNodeWithText("Gradient").performClick(); settle(500) }
+        compose.picture(name)
+        compose.assertTapsFit()
+    }
+
+    @Test @Config(qualifiers = Screens.PHONE) fun `custom color on a phone`() = customColor("custom color phone", false)
+    @Test @Config(qualifiers = Screens.PHONE) fun `custom gradient on a phone`() = customColor("custom gradient phone", true)
 
     private val titles = mapOf<String, (Pair<LayoutSettingsUiState, StreamBadgeSettings>) -> Pair<LayoutSettingsUiState, StreamBadgeSettings>>(
         "options artwork" to { (l, b) -> l.copy(episodeOptionsOverlayStyle = EpisodeOptionsOverlayStyle.ARTWORK) to b }, "options none" to { (l, b) -> l.copy(episodeOptionsOverlayStyle = EpisodeOptionsOverlayStyle.NONE) to b },

@@ -191,7 +191,6 @@
     <string name="nutube_voice_search">"Spraakgestuurd zoeken"</string>
     <string name="nutube_card_size">"Kaartgrootte"</string>
     <string name="nutube_card_size_desc">"Hoe groot de videokaarten op de nuTube-pagina\'s zijn"</string>
-    <string name="nutube_card_size_home">"Zelfde als Home"</string>
     <string name="nutube_error_unavailable">"Dit kon nu niet van YouTube worden geladen. Probeer het zo weer."</string>
     <string name="nutube_shown_again">"%1$s wordt weer getoond."</string>
     <string name="nutube_remove_from_this_playlist">"Uit deze playlist verwijderen"</string>

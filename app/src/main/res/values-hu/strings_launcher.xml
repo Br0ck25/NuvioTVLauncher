@@ -365,7 +365,7 @@
     <string name="button_mapper_global_status_inactive_hint">"Kikapcsolt kisegítő szolgáltatásnál a hozzárendelések csak a Nuvióban működnek. Válaszd ki az Android kisegítő beállításainak megnyitásához, hogy mindenhol működjenek."</string>
     <string name="button_mapper_global_status_inactive_value">"Beállítás"</string>
     <string name="layout_hero_landing">"Teljes képernyős kiemelt körhinta"</string>
-    <string name="layout_hero_landing_sub">"A Kezdőlap teljes képernyős kiemelt körhintával nyílik, alatta épp látszanak a soraid. A sorokból a Fel visz vissza hozzá."</string>
+    <string name="layout_hero_landing_sub">"A Kezdőlap teljes képernyős kiemelt körhintával nyílik, alatta épp látszanak a soraid."</string>
     <string name="launcher_settings_section_apps_desc">"A Kezdőlap alkalmazássora és az Alkalmazások oldal: csempestílus, méret, háttér és ikoncsomag."</string>
     <string name="launcher_settings_section_now_playing_desc">"Mit mutat a Kezdőlap, amíg valami szól."</string>
     <string name="now_playing_next">"Következő"</string>
@@ -412,7 +412,7 @@
     <string name="home_top_bar_weather">Időjárás</string>
     <string name="launcher_settings_size_small">Kicsi</string>
     <string name="layout_hero_landing_centred_row">"Az első sor középre a körhinta alatt"</string>
-    <string name="layout_hero_landing_centred_row_sub">"Az első sort a képernyő közepére teszi, amíg a körhinta látszik, de csak ha az egész sor elfér: ha több kártya van benne, mint amennyi elfér, balra marad. Visszacsúszik balra, amikor lelépsz rá."</string>
+    <string name="layout_hero_landing_centred_row_sub">"Az első sort a képernyő közepére teszi, amíg a körhinta látszik."</string>
     <string name="performance_mode">Teljesítmény mód</string>
     <string name="performance_mode_desc">Könnyebbé teszi a Nuviót a lassabb eszközökön: nincs elmosás, táguló plakát, előzetes a kezdőlapon vagy mozgó kép, kisebbek a hátterek, a frissítések pedig megvárják, amíg böngészel. Kikapcsolva visszaállnak a saját beállításaid.</string>
     <string name="layout_turned_off_by_performance_mode">A Teljesítmény mód kikapcsolta. Kapcsold be itt, ha mégis használni szeretnéd.</string>

@@ -1,5 +1,13 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.components.PageCardChoices
+import com.nuvio.tv.ui.components.OwnCards
+import com.nuvio.tv.ui.components.CardPage
+import com.nuvio.tv.data.local.LayoutPreferenceDataStore
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -49,9 +57,29 @@ internal class LookViewModel @Inject constructor(
     private val stored: LookReset,
     private val apps: InstalledAppsRepository,
     player: PlayerSettingsDataStore,
+    private val cards: LayoutPreferenceDataStore,
 ) : ViewModel() {
     val liveSettings: StateFlow<LiveTvSettings> = live.settings.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), LiveTvSettings())
     val playerSettings: StateFlow<PlayerSettings> = player.playerSettings.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), PlayerSettings())
+
+    /** The pages with cards of their own ([PageCardChoices]). */
+    val pageCards: StateFlow<String?> = cards.pageCards.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    /** The page whose cards are being chosen. */
+    var cardPage by mutableStateOf(CardPage.DISCOVER)
+
+    /** nuTube's own card width; 0 follows Home. */
+    var nuTubeCard by mutableIntStateOf(YouTubeSettings.cardSizeDp(context))
+        private set
+
+    fun setOwnCards(page: CardPage, own: OwnCards) {
+        viewModelScope.launch { cards.editPageCards { PageCardChoices.with(it, page, own) } }
+    }
+
+    fun chooseNuTubeCard(width: Int) {
+        nuTubeCard = width
+        YouTubeSettings.setCardSizeDp(context, width)
+    }
 
     fun updateLive(change: (LiveTvSettings) -> LiveTvSettings) {
         viewModelScope.launch { live.updateSettings(change) }
@@ -102,7 +130,7 @@ internal class LookViewModel @Inject constructor(
                     themes.setFont(AppFont.INTER)
                     HomeSize.set(context, HomeSize())
                 }
-                LookPiece.POSTERS -> YouTubeSettings.setCardSizeDp(context, 0)
+                LookPiece.POSTERS -> chooseNuTubeCard(0)
                 LookPiece.PHONE, LookPiece.HOME, LookPiece.TITLE_PAGES, LookPiece.PLAYER, LookPiece.APP_ICON, LookPiece.SCREENSAVER -> Unit
             }
         }

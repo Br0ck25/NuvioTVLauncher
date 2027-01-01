@@ -275,7 +275,7 @@
     <string name="iptv_settings_quality_badges">"Značke kakovosti"</string>
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"4K, FHD, HD ali SD ob kanalih, ki ste jih gledali"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Hitrost sličic v informacijski vrstici"</string>
-    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Pokaže, kako gladek je kanal (25, 30, 50 ali 60 FPS), ob velikosti slike med gledanjem čez cel zaslon. Priročno za šport v živo."</string>
+    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Pokaže, kako gladek je kanal (25, 30, 50 ali 60 FPS), ob velikosti slike med gledanjem čez cel zaslon."</string>
     <string name="iptv_settings_guide_sports_background">"Ozadje sporeda in športa"</string>
     <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">Za TV-vodnikom in Športom</string>
     <string name="iptv_settings_highlight_style">"Slog označevanja"</string>
@@ -378,7 +378,7 @@
     <string name="iptv_settings_home_screen_nuvio">"Začetni zaslon in Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Vrstica Live TV znotraj začetne strani Nuvio in meni"</string>
     <string name="iptv_settings_card_shape">"Oblika kartice"</string>
-    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Prilagodite se vrstici zaganjalnika: Široka za Google TV in večino zaganjalnikov, Visoka za vrstice s plakati, Kvadratna za kvadratne vrstice. Vsaka kartica prikazuje kanal, kaj je na sporedu in do kdaj."</string>
+    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Prilagodite se vrstici zaganjalnika: Široka za Google TV in večino zaganjalnikov, Visoka za vrstice s plakati, Kvadratna za kvadratne vrstice."</string>
     <string name="iptv_settings_tall">"Visoka"</string>
     <string name="iptv_settings_square">"Kvadratna"</string>
     <string name="iptv_settings_wide">"Široka"</string>
@@ -747,7 +747,7 @@
     <string name="phone_menu_bar">"Menijska vrstica"</string>
     <string name="phone_sync_menu_bar">"Sinhroniziraj menijsko vrstico s TV"</string>
     <string name="phone_app_bar">"Kontekstna menijska vrstica"</string>
-    <string name="phone_app_bar_sub">"V nuTube in Glasbi ima vrstica Domov, Iskanje in Knjižnico te aplikacije. Vse strani Nuvia so pod Meni. Pridržite Domov ali Iskanje, da odprete Nuviove."</string>
+    <string name="phone_app_bar_sub">"V nuTube in Glasbi ima vrstica Domov, Iskanje in Knjižnico te aplikacije."</string>
     <string name="phone_nuvio_search">"Iskanje v Nuviu"</string>
     <string name="phone_nuvio_home">"Domov v Nuviu"</string>
     <string name="phone_nuvio_library">"Knjižnica v Nuviu"</string>
@@ -1005,7 +1005,7 @@
     <string name="iptv_settings_modern_motion_light">Lahko</string>
     <string name="iptv_settings_modern_motion_off">Izklopljeno</string>
     <string name="iptv_settings_modern_full_bar">Informacijska vrstica čez cel zaslon</string>
-    <string name="iptv_settings_modern_full_bar_summary">Zbledi: pojavi se in izgine čez sliko. Plošča: zaobljena plošča. Polna širina: vrstica čez cel zaslon.</string>
+    <string name="iptv_settings_modern_full_bar_summary">Zbledi: pojavi se in izgine čez sliko. Plošča: zaobljena plošča.</string>
     <string name="iptv_settings_modern_bar_fade">Zbledi</string>
     <string name="iptv_settings_modern_bar_panel">Plošča</string>
     <string name="iptv_settings_modern_bar_full">Polna širina</string>
@@ -1021,6 +1021,9 @@
     <string name="phone_bar_expanded">"Vedno razširjeno"</string>
     <string name="phone_bar_compact">"Vedno kompaktno"</string>
     <string name="phone_bar_classic">"Klasično"</string>
-    <string name="phone_bar_try">"Tapnite vrstico, da jo preizkusite."</string>
-    <string name="phone_bar_try_adaptive">"Tapnite vrstico, da jo preizkusite. Pomikajte predogled za preizkus prilagodljive velikosti."</string>
+    <string name="phone_bar_standard_about">"Polna širina, z imeni"</string>
+    <string name="phone_bar_adaptive_about">"Lebdi, imena pa ob drsenju navzdol zbledijo"</string>
+    <string name="phone_bar_expanded_about">"Lebdi, vedno z imeni"</string>
+    <string name="phone_bar_compact_about">"Lebdi, samo ikone"</string>
+    <string name="phone_bar_classic_about">"Polna širina, samo ikone"</string>
 </resources>

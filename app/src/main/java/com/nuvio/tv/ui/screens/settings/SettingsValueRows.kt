@@ -171,6 +171,7 @@ private fun SliderSettingsItemLayout(
     Card( // theme-check: ok: a Settings row, drawn in the chosen Settings style
         onClick = { },
         modifier = modifier
+            .settingsSearchTarget(title, enabled)
             .fillMaxWidth()
             .onFocusChanged { state ->
                 val nowFocused = state.isFocused

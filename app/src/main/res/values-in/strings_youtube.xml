@@ -60,7 +60,6 @@
     <string name="nutube_voice_search">"Pencarian Suara"</string>
     <string name="nutube_card_size">"Ukuran Kartu"</string>
     <string name="nutube_card_size_desc">"Besar kartu video di halaman nuTube"</string>
-    <string name="nutube_card_size_home">"Sama dengan Beranda"</string>
     <string name="nutube_error_unavailable">"Ini tidak dapat dimuat dari YouTube saat ini. Coba lagi sebentar lagi."</string>
     <string name="nutube_shown_again">"%1$s ditampilkan lagi."</string>
     <string name="nutube_remove_from_this_playlist">"Hapus dari playlist ini"</string>

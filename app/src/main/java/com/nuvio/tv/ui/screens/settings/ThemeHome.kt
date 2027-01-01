@@ -41,7 +41,6 @@ import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextOverflow
@@ -54,15 +53,11 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.mobile.touchSizeAt
 import com.nuvio.tv.ui.components.NuvioButtonLook
-import com.nuvio.tv.ui.components.NuvioSectionHeading
 import com.nuvio.tv.ui.components.SkinPanelKind
-import com.nuvio.tv.ui.components.nuvioRowLook
-import com.nuvio.tv.ui.components.nuvioTileLook
 import com.nuvio.tv.ui.components.skinNavContent
 import com.nuvio.tv.ui.components.skinNavFill
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
-import com.nuvio.tv.domain.model.HomeLayout
 import com.nuvio.tv.domain.model.SidebarGlass
 import com.nuvio.tv.domain.model.SkinPiece
 import com.nuvio.tv.domain.model.ThemeChoice
@@ -71,9 +66,7 @@ import com.nuvio.tv.ui.theme.DarkGlass
 import com.nuvio.tv.ui.theme.SkinPreview
 import com.nuvio.tv.mobile.BarStyle
 import androidx.compose.ui.graphics.RectangleShape
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.unit.Dp
 import com.nuvio.tv.ui.theme.ThemeColorPalette
 import com.nuvio.tv.ui.theme.ThemeColors
 
@@ -125,19 +118,18 @@ internal fun InOwnTheme(ownSkins: Map<SkinPiece, ThemeChoice>, piece: SkinPiece,
 
 /** The bar at the bottom of a phone, in its style. */
 @Composable
-internal fun BottomBar(bar: BarStyle, modifier: Modifier, pages: List<Pair<ImageVector, Int>>? = null, change: LastChange? = null) {
+internal fun BottomBar(bar: BarStyle, modifier: Modifier) {
     val floats = bar.floats
     val named = bar != BarStyle.CLASSIC && bar != BarStyle.COMPACT
     val shape = if (floats) CircleShape else RectangleShape
     Row(
         modifier.then(if (floats) Modifier.padding(NuvioTheme.spacing.md) else Modifier)
             .then(if (bar == BarStyle.COMPACT) Modifier else Modifier.fillMaxWidth())
-            .pointsTo(change, "style", "theme", "pages", shape = shape)
             .skinPanel(shape, kind = SkinPanelKind.RESTING).padding(horizontal = NuvioTheme.spacing.sm, vertical = NuvioTheme.spacing.xs)
             .padding(bottom = if (floats) 0.dp else NuvioTheme.spacing.md), // The names stay clear of the screen's round corners
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
-        (pages ?: MENU_ICONS.zip(MENU_NAMES)).forEachIndexed { i, (icon, name) ->
+        MENU_ICONS.zip(MENU_NAMES).forEachIndexed { i, (icon, name) ->
             Column(Modifier.width(56.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 MenuIcon(icon, here = i == 0)
                 if (named) Text(stringResource(name), style = MaterialTheme.typography.labelSmall, color = NuvioTheme.colors.TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)

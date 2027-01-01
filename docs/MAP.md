@@ -812,7 +812,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileAppBar.kt`: AppPage, AppPages, MobileAppBar, rememberAppBarOn(), AppBarPages(), MobileAppPagesBar(), AppBarRow()
 - `MobileBackRow.kt`: LocalPhoneNav, MobileInnerPages, LocalMobileInnerPages, MobileInnerPage(), backInTitle(), MobileTitleBack(), LocalBackInTopLine, BACK_IN_LINE, MobileFillsPage(), MobileOwnBack(), +6
 - `MobileBarRoom.kt`: MOBILE_BACK_ROW, baseOf(), hasBottomBar(), MobileBarRoom, LocalMobileBarRoom, mobilePage()
-- `MobileBarStyle.kt`: BarStyle, BarLook, LocalBarLook, BAR_HEIGHT, MobileBarRow(), MobileBarButton(), BarStyleRow(), BarStyles()
+- `MobileBarStyle.kt`: BarStyle, BarLook, LocalBarLook, BAR_HEIGHT, MobileBarRow(), MobileBarButton(), BarStyleRows()
 - `MobileCameras.kt`: MobileCameras, MobileCamerasHost(), MobileCamerasDialog(), mobileSwipeAcross()
 - `MobileDetailHero.kt`: MobileAction, MobileDetailHero(), mobileActions()
 - `MobileDetailPicture.kt`: MOBILE_DETAIL_NAME_ROOM, mobileDetailPictureHeight(), MobileDetailPicture(), MobileDetailShade()
@@ -1365,7 +1365,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LookLiveTv.kt`: nextGuideDarkness(), guideDarknessLabel(), LookLiveTv(), withStockLook()
 - `LookPhone.kt`: PhoneLookRows(), SameAsTvRow(), PhonePreview()
 - `LookPiece.kt`: LookPiece
-- `LookPieceScreen.kt`: LookPieceScreen()
+- `LookPieceScreen.kt`: LookPieceScreen(), LookSection()
 - `LookPieceTheme.kt`: nameOrSame(), PieceThemeRow(), SidebarThemeRow(), LightGlass, sidebarTheme()
 - `LookPreview.kt`: LookPreview()
 - `LookSummaries.kt`: lookSummaries()
@@ -1376,12 +1376,12 @@ shared helpers: `docs/HELPERS.md`.
 - `NowPlayingControlsDialog.kt`: NowPlayingControlsDialog()
 - `OnDemandFirstRow.kt`: OnDemandFirstRow()
 - `OrderEditor.kt`
-- `PageCardSettings.kt`: PageCardSettings()
+- `PageCardSettings.kt`: PageCardSettings(), pageName()
 - `PageSettingsPanels.kt`: LocalAllSettings, SettingsPanelPage, pageSettingsButton(), settingsPanel(), AllSettingsRow(), PageSettingsPanel(), PanelSwitch(), NuTubePanel(), RecordEarlyPicker(), RecordLatePicker(), +2
 - `PerformanceModeRow.kt`: PerformanceModeRow()
 - `PictureBrowserDialog.kt`: imagePermission(), hasImagePermission(), PictureBrowserDialog()
 - `PreviewGuide.kt`: GuidePreview(), Badge(), Progress()
-- `PreviewHome.kt`: HomePreview(), CardsPreview(), SCORES
+- `PreviewHome.kt`: HomePreview(), PageCardsLook, CardsPreview(), SCORES
 - `PreviewKit.kt`: LastChange, rememberLastChange(), pointsTo(), Part(), PreviewWindow(), PreviewText(), PreviewScore(), PreviewRow(), FilmCard(), PREVIEW_ROOM
 - `PreviewMenus.kt`: SidebarPreview(), MenuBarPreview(), QuickSettingsPreview(), SettingsPreview(), MiniRow(), AppsPreview()
 - `PreviewPages.kt`: TitlePreview(), PlayerPreview(), previewTime(), TextPreview(), IconPreview(), ScreensaverPreview(), ADDON
@@ -1407,7 +1407,7 @@ shared helpers: `docs/HELPERS.md`.
 - `VpnPhoneDialog.kt`: VpnPhoneDialog()
 - `WakeHomeRecoveryToggle.kt`: WakeHomeRecoveryToggle()
 - `WeTrakrTracking.kt`: WeTrakrSettingsViewModel, WeTrakrRow(), WeTrakrAccountDialog()
-- `YouTubeSettingsContent.kt`: YouTubeSettingsContent(), NuTubeCardSizeRow(), NuTubeAccountMenu()
+- `YouTubeSettingsContent.kt`: YouTubeSettingsContent(), NuTubeAccountMenu()
 
 ## tv/ui/screens/setup
 
@@ -4867,7 +4867,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ExperienceModeConfirmationDialog.kt`: ExperienceModeConfirmationDialog()
 - `ExperienceModeSettingsViewModel.kt`: ExperienceModeSettingsViewModel
 - `HexColorDialog.kt`: HexColorDialog(), HexColorEditor(), ShortButtonPadding
-- `LayoutCardSettings.kt`: LayoutContinueWatchingCardSection(), LayoutContinueWatchingSection(), focusedPosterHasOptions(), LayoutExpandPosterSection(), LayoutFocusedPosterSection(), LayoutPosterCardSection(), LayoutCardDepthSection(), LayoutCustomPosterSection(), OptionRow(), PresetOption, +2
+- `LayoutCardSettings.kt`: LayoutContinueWatchingCardSection(), LayoutContinueWatchingSection(), focusedPosterHasOptions(), LayoutExpandPosterSection(), LayoutFocusedPosterSection(), LayoutPosterCardSection(), LayoutCardDepthSection(), LayoutCustomPosterSection(), PresetSlider(), PresetOption, +2
 - `LayoutDetailSettings.kt`: LayoutDetailLookSection(), LayoutDetailPageSection(), LayoutStreamsSection(), playerBadgesLabel()
 - `LayoutHomeSettings.kt`: LayoutHomeLayoutSection(), LayoutHomeRatingsSection(), LayoutPosterLabelsSection(), LayoutRowNamesSection(), HomeSizeRows(), CollectionItemPreviewSetting(), LayoutHomeContentSection()
 - `LayoutSettingsModel.kt`: LayoutSection, visibleLayoutSections(), LayoutSettingsTestTags

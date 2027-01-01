@@ -191,7 +191,6 @@
     <string name="nutube_voice_search">"Recherche vocale"</string>
     <string name="nutube_card_size">"Taille des cartes"</string>
     <string name="nutube_card_size_desc">"La taille des cartes vidéo sur les pages nuTube"</string>
-    <string name="nutube_card_size_home">"Comme sur l\'accueil"</string>
     <string name="nutube_error_unavailable">"Impossible de charger ceci depuis YouTube pour le moment. Réessayez dans un instant."</string>
     <string name="nutube_shown_again">"%1$s s\'affiche de nouveau."</string>
     <string name="nutube_remove_from_this_playlist">"Retirer de cette playlist"</string>

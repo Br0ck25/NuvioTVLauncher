@@ -41,6 +41,7 @@ internal fun LookLiveTv(s: LiveTvSettings, update: ((LiveTvSettings) -> LiveTvSe
         { update { it.copy(guideInfoHidden = BarPart.toggled(it.guideInfoHidden, key)) } }
     )
 
+    LookSection {
     SettingsActionRow(
         title = stringResource(R.string.iptv_settings_guide_sports_background),
         subtitle = stringResource(R.string.iptv_settings_the_backdrop_behind_the_tv_guide_and_the),
@@ -81,7 +82,8 @@ internal fun LookLiveTv(s: LiveTvSettings, update: ((LiveTvSettings) -> LiveTvSe
             com.nuvio.tv.livetv.home.LiveTvLauncherRows.refresh(context, afterMs = 1_500)
         }
     }
-    SubHeading(stringResource(R.string.iptv_settings_top_of_the_guide))
+    }
+    LookSection(stringResource(R.string.iptv_settings_top_of_the_guide)) {
     if (!upright) {
         SettingsToggleRow(
             stringResource(R.string.iptv_settings_show_info_panel),
@@ -117,7 +119,9 @@ internal fun LookLiveTv(s: LiveTvSettings, update: ((LiveTvSettings) -> LiveTvSe
             s.showPlaylistInInfo,
             { update { it.copy(showPlaylistInInfo = !it.showPlaylistInInfo) } }
         )
-        SubHeading(stringResource(R.string.iptv_settings_info_panel_parts))
+    }
+    }
+    if (!upright) LookSection(stringResource(R.string.iptv_settings_info_panel_parts)) {
         part(R.string.iptv_settings_show_channel_name_logo, R.string.iptv_settings_the_channel_line_at_the_top_of_the, GuideInfoPart.CHANNEL)
         part(R.string.iptv_settings_show_live_catch_up_tags, R.string.iptv_settings_the_small_tags_beside_the_channel_name, GuideInfoPart.TAGS)
         part(R.string.iptv_settings_show_title, R.string.iptv_settings_the_big_show_title, GuideInfoPart.TITLE)
@@ -128,7 +132,7 @@ internal fun LookLiveTv(s: LiveTvSettings, update: ((LiveTvSettings) -> LiveTvSe
         part(R.string.iptv_settings_show_description, R.string.iptv_settings_the_text_about_the_show, GuideInfoPart.DESCRIPTION)
         part(R.string.mui_disp_artwork, R.string.mui_disp_artwork_note, BarPart.POSTER)
     }
-    SubHeading(stringResource(R.string.iptv_settings_channel_rows))
+    LookSection(stringResource(R.string.iptv_settings_channel_rows)) {
     if (!upright) {
         SettingsToggleRow(
             stringResource(R.string.iptv_settings_show_channel_names),
@@ -207,6 +211,7 @@ internal fun LookLiveTv(s: LiveTvSettings, update: ((LiveTvSettings) -> LiveTvSe
         s.use24HourClock,
         { update { it.copy(use24HourClock = !it.use24HourClock) } }
     )
+    }
 }
 
 private val SIZES = listOf("compact", "default", "large", "xlarge")

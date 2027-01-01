@@ -141,9 +141,9 @@ private fun Film(modifier: Modifier, blurred: Boolean = false) = Scenery(ThemeCo
 @Composable
 private fun BoxScope.EpisodeOptions(layout: LayoutSettingsUiState, change: LastChange) {
     if (layout.episodeOptionsOverlayStyle != EpisodeOptionsOverlayStyle.NONE) Film(Modifier.fillMaxSize(), blurred = layout.episodeOptionsOverlayStyle == EpisodeOptionsOverlayStyle.BLUR)
-    Box(Modifier.fillMaxSize().alpha(0.45f).background(NuvioTheme.colors.Page))
+    Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(0f to NuvioTheme.colors.Background.copy(alpha = 0.9f), 0.75f to Color.Transparent)))
     Box(Modifier.fillMaxSize().padding(NuvioTheme.spacing.sm).pointsTo(change, "options"))
-    Column(Modifier.align(Alignment.CenterStart).padding(NuvioTheme.spacing.xl).width(240.dp), Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+    Column(Modifier.align(Alignment.CenterStart).padding(NuvioTheme.spacing.xl).width(180.dp), Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
         PreviewText(stringResource(R.string.iptv_ondemand_episode_number, 1), MaterialTheme.typography.titleLarge)
         listOf(R.string.hero_play, R.string.nav_library, R.string.tmdb_details_title).forEachIndexed { i, name -> MiniRow(stringResource(name), i == 0, card = true) }
     }

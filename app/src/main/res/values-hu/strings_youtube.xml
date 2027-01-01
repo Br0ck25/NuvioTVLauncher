@@ -61,7 +61,6 @@
     <string name="nutube_voice_search">"Hangalapú keresés"</string>
     <string name="nutube_card_size">"Kártyaméret"</string>
     <string name="nutube_card_size_desc">"Mekkorák a videókártyák a nuTube oldalain"</string>
-    <string name="nutube_card_size_home">"Mint a Kezdőlapon"</string>
     <string name="nutube_error_unavailable">"Ezt most nem sikerült betölteni a YouTube-ról. Próbáld újra kicsit később."</string>
     <string name="nutube_shown_again">"%1$s újra látszik."</string>
     <string name="nutube_remove_from_this_playlist">"Eltávolítás ebből a listából"</string>

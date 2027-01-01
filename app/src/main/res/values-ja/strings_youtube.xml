@@ -59,7 +59,6 @@
     <string name="nutube_voice_search">"音声検索"</string>
     <string name="nutube_card_size">"カードサイズ"</string>
     <string name="nutube_card_size_desc">"nuTubeのページでの動画カードの大きさ"</string>
-    <string name="nutube_card_size_home">"ホームと同じ"</string>
     <string name="nutube_error_unavailable">"YouTubeから読み込めませんでした。少し後でもう一度お試しください。"</string>
     <string name="nutube_shown_again">"%1$sを再び表示します。"</string>
     <string name="nutube_remove_from_this_playlist">"このプレイリストから削除"</string>

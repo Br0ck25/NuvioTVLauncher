@@ -367,7 +367,7 @@
     <string name="button_mapper_global_status_inactive_hint">"Con el servicio de accesibilidad desactivado, las asignaciones funcionan dentro de Nuvio. Selecciona para abrir los ajustes de accesibilidad de Android y usarlas en todo el sistema."</string>
     <string name="button_mapper_global_status_inactive_value">"Configurar"</string>
     <string name="layout_hero_landing">"Carrusel destacado completo"</string>
-    <string name="layout_hero_landing_sub">"Inicio se abre con un carrusel destacado a pantalla completa y tus filas asomando debajo. Arriba desde tus filas vuelve a él."</string>
+    <string name="layout_hero_landing_sub">"Inicio se abre con un carrusel destacado a pantalla completa y tus filas asomando debajo."</string>
     <string name="launcher_settings_section_apps_desc">"La fila de apps de Inicio y la página de apps: estilo, tamaño, fondo y paquete de iconos."</string>
     <string name="launcher_settings_section_now_playing_desc">"Qué muestra Inicio mientras se reproduce algo."</string>
     <plurals name="apps_hidden_note">
@@ -415,7 +415,7 @@
     <string name="home_top_bar_weather">El tiempo</string>
     <string name="launcher_settings_size_small">Pequeño</string>
     <string name="layout_hero_landing_centred_row">"Centrar la primera fila bajo el carrusel"</string>
-    <string name="layout_hero_landing_centred_row_sub">"Coloca la primera fila en el centro de la pantalla mientras se muestra el carrusel, solo cuando cabe entera: una fila con más tarjetas de las que caben se queda a la izquierda. Vuelve a la izquierda cuando bajas a ella."</string>
+    <string name="layout_hero_landing_centred_row_sub">"Coloca la primera fila en el centro de la pantalla mientras se muestra el carrusel."</string>
     <string name="performance_mode">Modo de rendimiento</string>
     <string name="performance_mode_desc">Aligera Nuvio en equipos lentos: sin desenfoque, pósteres que se amplían, tráileres en el inicio ni imágenes en movimiento, fondos más pequeños, y las actualizaciones esperan mientras navegas. Tus ajustes vuelven al desactivarlo.</string>
     <string name="layout_turned_off_by_performance_mode">Desactivado por el Modo de rendimiento. Actívalo aquí para usarlo de todos modos.</string>

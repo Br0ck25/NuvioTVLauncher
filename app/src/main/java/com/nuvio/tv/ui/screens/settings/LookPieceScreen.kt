@@ -1,5 +1,10 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.util.spokenHeading
+import com.nuvio.tv.ui.components.CardPage
+import androidx.tv.material3.Text
+import androidx.tv.material3.MaterialTheme
+import androidx.compose.foundation.layout.ColumnScope
 import android.os.Process
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
@@ -45,7 +50,7 @@ import com.nuvio.tv.launcher.LauncherMenuLogo
 import com.nuvio.tv.launcher.rememberMenuLogoShown
 import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.mobile.AppBarRow
-import com.nuvio.tv.mobile.BarStyleRow
+import com.nuvio.tv.mobile.BarStyleRows
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.ui.components.NuvioMenuDialog
@@ -93,6 +98,8 @@ private fun LookPieceContent(piece: LookPiece) {
     val styleFocus = remember { SettingsUiStyle.entries.associateWith { FocusRequester() } }
     val appliedStyle = NuvioTheme.settingsUiStyle
     val jump = LocalSettingsSearchJump.current
+    val nuTubeCards = stringResource(R.string.nutube_card_size)
+    LaunchedEffect(Unit) { if (piece == LookPiece.POSTERS && jump?.title == nuTubeCards) lookModel.cardPage = CardPage.NUTUBE }
     LaunchedEffect(Unit) { // Picking a settings style draws the page anew: focus stays on the style
         if (themeModel.consumeStyleFocusRestore()) styleFocus[appliedStyle]?.requestFocusAfterFrames()
         else {
@@ -103,36 +110,37 @@ private fun LookPieceContent(piece: LookPiece) {
 
     val rows: @Composable () -> Unit = {
         when (piece) {
-            LookPiece.PHONE -> PhoneLookRows(theme, themeModel::onEvent)
-            LookPiece.SIDEBAR -> SidebarRows(layout, theme, layoutModel::onEvent, themeModel::onEvent, live, lookModel::updateLive)
+            LookPiece.PHONE -> LookSection { PhoneLookRows(theme, themeModel::onEvent) }
+            LookPiece.SIDEBAR -> LookSection { SidebarRows(layout, theme, layoutModel::onEvent, themeModel::onEvent, live, lookModel::updateLive) }
             LookPiece.MENU_BAR -> {
-                BarStyleRow()
-                PieceThemeRow(SkinPiece.MENU_BAR, theme, themeModel::onEvent)
-                AppBarRow()
+                LookSection(stringResource(R.string.phone_bar_style)) { BarStyleRows() }
+                LookSection {
+                    PieceThemeRow(SkinPiece.MENU_BAR, theme, themeModel::onEvent)
+                    AppBarRow()
+                }
             }
-            LookPiece.QUICK_SETTINGS -> {
+            LookPiece.QUICK_SETTINGS -> LookSection {
                 PieceThemeRow(SkinPiece.QUICK_SETTINGS, theme, themeModel::onEvent)
                 LauncherClockWeatherSettings()
             }
-            LookPiece.HOME -> {
+            LookPiece.HOME -> LookSection {
                 LayoutHomeLayoutSection(layout, layoutModel::onEvent)
                 LayoutRowNamesSection(layout, layoutModel::onEvent)
                 LayoutHomeRatingsSection(layout, layoutModel::onEvent)
             }
             LookPiece.POSTERS -> {
-                LayoutPosterCardSection(layout, layoutModel::onEvent)
-                LayoutPosterLabelsSection(layout, layoutModel::onEvent)
-                LayoutExpandPosterSection(layout, layoutModel::onEvent)
-                LayoutContinueWatchingCardSection(layout, layoutModel::onEvent)
-                NuTubeCardSizeRow()
-                SettingsSectionLabel(stringResource(R.string.settings_card_depth_title))
-                LayoutCardDepthSection(layout, layoutModel::onEvent)
-                SettingsSectionLabel(stringResource(R.string.layout_custom_poster_title))
-                LayoutCustomPosterSection(layout, layoutModel::onEvent, layoutModel::startCustomPosterQrMode, posterQrFocus)
+                LookSection(stringResource(R.string.settings_card_depth_surface_posters)) {
+                    LayoutPosterCardSection(layout, layoutModel::onEvent)
+                    LayoutPosterLabelsSection(layout, layoutModel::onEvent)
+                    LayoutExpandPosterSection(layout, layoutModel::onEvent)
+                }
+                if (layout.continueWatchingEnabled) LookSection(stringResource(R.string.layout_section_continue_watching)) { LayoutContinueWatchingCardSection(layout, layoutModel::onEvent) }
+                LookSection(stringResource(R.string.page_cards_title)) { PageCardSettings(lookModel) }
+                LookSection(stringResource(R.string.settings_card_depth_title)) { LayoutCardDepthSection(layout, layoutModel::onEvent) }
+                LookSection(stringResource(R.string.layout_custom_poster_title)) { LayoutCustomPosterSection(layout, layoutModel::onEvent, layoutModel::startCustomPosterQrMode, posterQrFocus) }
             }
             LookPiece.TITLE_PAGES -> {
                 LayoutDetailLookSection(layout, layoutModel::onEvent)
-                SettingsSectionLabel(stringResource(R.string.layout_section_streams))
                 LayoutStreamsSection(
                     streamBadgeUiState = badges,
                     onShowFileSizeBadgesChange = layoutModel::setShowFileSizeBadges,
@@ -144,16 +152,16 @@ private fun LookPieceContent(piece: LookPiece) {
                     configureBadgesFocusRequester = badgeQrFocus
                 )
             }
-            LookPiece.APPS -> LookApps()
+            LookPiece.APPS -> LookSection { LookApps() }
             LookPiece.SETTINGS -> SettingsLookRows(theme, themeModel::onEvent, styleFocus)
             LookPiece.LIVE_TV -> LookLiveTv(live, lookModel::updateLive)
             LookPiece.PLAYER -> PlayerRows()
-            LookPiece.TEXT -> {
+            LookPiece.TEXT -> LookSection {
                 FontRow(theme, themeModel::onEvent)
                 if (!upright) HomeSizeRows() // An upright phone has its own sizes
             }
-            LookPiece.APP_ICON -> AppIconRows(themeModel)
-            LookPiece.SCREENSAVER -> AmbientModeRows()
+            LookPiece.APP_ICON -> LookSection { AppIconRows(themeModel) }
+            LookPiece.SCREENSAVER -> LookSection { AmbientModeRows() }
         }
     }
 
@@ -193,7 +201,17 @@ private fun LookPieceContent(piece: LookPiece) {
     }
 }
 
-/** The [rows] in a card, and under it the row that puts them back to how they came. */
+/** Choices of a piece that change the same thing, in a card of their own under its [title]. */
+@Composable
+internal fun LookSection(title: String? = null, content: @Composable ColumnScope.() -> Unit) = SettingsGroupCard(Modifier.fillMaxWidth()) {
+    if (title != null) Text(
+        title, Modifier.spokenHeading().padding(horizontal = SettingsRowContentInset).padding(top = NuvioTheme.spacing.md, bottom = NuvioTheme.spacing.xs),
+        style = MaterialTheme.typography.titleLarge, color = NuvioTheme.colors.TextPrimary
+    )
+    content()
+}
+
+/** The [rows] in their cards, and under them the row that puts them back to how they came. */
 @Composable
 private fun Choices(piece: LookPiece, first: FocusRequester, onReset: (LookPiece) -> Unit, modifier: Modifier, rows: @Composable () -> Unit) {
     val scroll = rememberScrollState()
@@ -201,7 +219,7 @@ private fun Choices(piece: LookPiece, first: FocusRequester, onReset: (LookPiece
     val resetTitle = stringResource(R.string.look_reset, stringResource(piece.title))
     Box(modifier) {
         Column(Modifier.fillMaxSize().settingsArrowRoom(scroll).verticalScroll(scroll), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            SettingsGroupCard(Modifier.fillMaxWidth().focusRequester(first).focusGroup()) { rows() }
+            Column(Modifier.fillMaxWidth().focusRequester(first).focusGroup(), verticalArrangement = Arrangement.spacedBy(14.dp)) { rows() }
             if (piece.resets) SettingsGroupCard(Modifier.fillMaxWidth()) {
                 SettingsActionRow(title = resetTitle, subtitle = null, onClick = { asking = true }, trailingIcon = Icons.Default.Restore)
             }
@@ -275,9 +293,8 @@ private fun SidebarRows(
 
 @Composable
 private fun SettingsLookRows(theme: ThemeSettingsUiState, onEvent: (ThemeSettingsEvent) -> Unit, styleFocus: Map<SettingsUiStyle, FocusRequester>) {
-    PieceThemeRow(SkinPiece.SETTINGS, theme, onEvent, stringResource(R.string.appearance_settings_theme), stringResource(R.string.appearance_settings_theme_subtitle))
-    if (!rememberIsMobileView()) { // A phone has one settings style
-        SettingsSectionLabel(stringResource(R.string.appearance_settings_style), description = stringResource(R.string.appearance_settings_style_subtitle))
+    LookSection { PieceThemeRow(SkinPiece.SETTINGS, theme, onEvent, stringResource(R.string.appearance_settings_theme), stringResource(R.string.appearance_settings_theme_subtitle)) }
+    if (!rememberIsMobileView()) LookSection(stringResource(R.string.appearance_settings_style)) { // A phone has one settings style
         Row(
             Modifier.fillMaxWidth().height(IntrinsicSize.Min).padding(vertical = NuvioTheme.spacing.xs)
                 .settingsSearchTarget(stringResource(R.string.appearance_settings_style), enabled = true)
@@ -305,9 +322,8 @@ private fun PlayerRows() {
     val scope = rememberCoroutineScope()
     var dialog by remember { mutableStateOf<PlaybackDialog?>(null) }
     val onUpdate: PlaybackSettingsUpdate = remember(viewModel, scope) { { block -> scope.launch { viewModel.block() } } }
-    PlaybackSubtitleLookSection(settings, onUpdate) { dialog = it }
-    SettingsSectionLabel(stringResource(R.string.playback_section_player_title))
-    PlaybackOverlaySection(settings, onUpdate)
+    LookSection(stringResource(R.string.playback_section_subtitles)) { PlaybackSubtitleLookSection(settings, onUpdate) { dialog = it } }
+    LookSection(stringResource(R.string.playback_section_player_title)) { PlaybackOverlaySection(settings, onUpdate) }
     SubtitleSettingsDialogs(dialog, settings, onUpdate) { dialog = null }
 }
 

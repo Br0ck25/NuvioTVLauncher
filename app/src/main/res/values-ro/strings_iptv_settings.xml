@@ -275,7 +275,7 @@
     <string name="iptv_settings_quality_badges">"Insigne de calitate"</string>
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"4K, FHD, HD sau SD lângă canalele vizionate de tine"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Rata de cadre pe bara de informații"</string>
-    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Arată cât de fluent este canalul (25, 30, 50 sau 60 FPS) lângă dimensiunea imaginii, în timp ce vizionezi pe tot ecranul. Util pentru sport în direct."</string>
+    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Arată cât de fluent este canalul (25, 30, 50 sau 60 FPS) lângă dimensiunea imaginii, în timp ce vizionezi pe tot ecranul."</string>
     <string name="iptv_settings_guide_sports_background">"Fundal ghid și Sport"</string>
     <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">În spatele ghidului TV și al secțiunii Sport</string>
     <string name="iptv_settings_highlight_style">"Stil de evidențiere"</string>
@@ -378,7 +378,7 @@
     <string name="iptv_settings_home_screen_nuvio">"Ecranul Acasă și Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Rândul Live TV din pagina Acasă a Nuvio și meniul"</string>
     <string name="iptv_settings_card_shape">"Forma cardului"</string>
-    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Potrivește rândul launcherului tău: Lat pentru Google TV și majoritatea launcherelor, Înalt pentru rânduri de postere, Pătrat pentru rânduri pătrate. Fiecare card arată canalul, ce este în curs și până când."</string>
+    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Potrivește rândul launcherului tău: Lat pentru Google TV și majoritatea launcherelor, Înalt pentru rânduri de postere, Pătrat pentru rânduri pătrate."</string>
     <string name="iptv_settings_tall">"Înalt"</string>
     <string name="iptv_settings_square">"Pătrat"</string>
     <string name="iptv_settings_wide">"Lat"</string>
@@ -746,7 +746,7 @@
     <string name="phone_menu_bar">"Bară de meniu"</string>
     <string name="phone_sync_menu_bar">"Sincronizează bara de meniu cu televizorul"</string>
     <string name="phone_app_bar">"Bară de meniu contextuală"</string>
-    <string name="phone_app_bar_sub">"În nuTube și Muzică, bara are Acasă, Căutare și Bibliotecă din acea aplicație. Toate paginile Nuvio sunt la Meniu. Ține apăsat pe Acasă sau Căutare pentru a le deschide pe cele din Nuvio."</string>
+    <string name="phone_app_bar_sub">"În nuTube și Muzică, bara are Acasă, Căutare și Bibliotecă din acea aplicație."</string>
     <string name="phone_nuvio_search">"Căutare în Nuvio"</string>
     <string name="phone_nuvio_home">"Acasă în Nuvio"</string>
     <string name="phone_nuvio_library">"Bibliotecă în Nuvio"</string>
@@ -1004,7 +1004,7 @@
     <string name="iptv_settings_modern_motion_light">Ușor</string>
     <string name="iptv_settings_modern_motion_off">Dezactivat</string>
     <string name="iptv_settings_modern_full_bar">Bară de informații pe tot ecranul</string>
-    <string name="iptv_settings_modern_full_bar_summary">Estompare: apare și dispare peste imagine. Panou: un panou rotunjit. Lățime completă: o bară pe tot ecranul.</string>
+    <string name="iptv_settings_modern_full_bar_summary">Estompare: apare și dispare peste imagine. Panou: un panou rotunjit.</string>
     <string name="iptv_settings_modern_bar_fade">Estompare</string>
     <string name="iptv_settings_modern_bar_panel">Panou</string>
     <string name="iptv_settings_modern_bar_full">Lățime completă</string>
@@ -1020,6 +1020,9 @@
     <string name="phone_bar_expanded">"Mereu extinsă"</string>
     <string name="phone_bar_compact">"Mereu compactă"</string>
     <string name="phone_bar_classic">"Clasică"</string>
-    <string name="phone_bar_try">"Atinge bara pentru a o încerca."</string>
-    <string name="phone_bar_try_adaptive">"Atinge bara pentru a o încerca. Derulează previzualizarea pentru a vedea cum se adaptează dimensiunea."</string>
+    <string name="phone_bar_standard_about">"Pe toată lățimea, cu nume"</string>
+    <string name="phone_bar_adaptive_about">"Plutește, iar numele dispar când derulezi în jos"</string>
+    <string name="phone_bar_expanded_about">"Plutește, mereu cu nume"</string>
+    <string name="phone_bar_compact_about">"Plutește, doar pictograme"</string>
+    <string name="phone_bar_classic_about">"Pe toată lățimea, doar pictograme"</string>
 </resources>

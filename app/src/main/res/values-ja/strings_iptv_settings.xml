@@ -247,7 +247,7 @@
     <string name="iptv_settings_quality_badges">"画質バッジ"</string>
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"視聴したチャンネルの横に 4K、FHD、HD、SD"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"情報バーにフレームレート"</string>
-    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"全画面視聴中、画面サイズの横にチャンネルの滑らかさ（25、30、50、60 FPS）を表示します。スポーツ中継に便利です。"</string>
+    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"全画面視聴中、画面サイズの横にチャンネルの滑らかさ（25、30、50、60 FPS）を表示します。"</string>
     <string name="iptv_settings_guide_sports_background">"番組表とスポーツの背景"</string>
     <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">番組表とスポーツの背景</string>
     <string name="iptv_settings_highlight_style">"ハイライトのスタイル"</string>
@@ -353,7 +353,7 @@
     <string name="iptv_settings_home_screen_nuvio">"ホーム画面と Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Nuvio のホームの Live TV 行とメニュー"</string>
     <string name="iptv_settings_card_shape">"カードの形"</string>
-    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"ランチャーの行に合わせます: Google TV やほとんどのランチャーは横長、ポスターの行は縦長、正方形の行は正方形。各カードにチャンネル、放送中の番組、終了時刻を表示します。"</string>
+    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"ランチャーの行に合わせます: Google TV やほとんどのランチャーは横長、ポスターの行は縦長、正方形の行は正方形。"</string>
     <string name="iptv_settings_tall">"縦長"</string>
     <string name="iptv_settings_square">"正方形"</string>
     <string name="iptv_settings_wide">"横長"</string>
@@ -747,7 +747,7 @@
     <string name="phone_menu_bar">"メニューバー"</string>
     <string name="phone_sync_menu_bar">"メニューバーをテレビと同期"</string>
     <string name="phone_app_bar">"アプリ別メニューバー"</string>
-    <string name="phone_app_bar_sub">"nuTube とミュージックでは、バーにそのアプリのホーム、検索、ライブラリが表示されます。Nuvio のページはすべて「メニュー」にあります。ホームまたは検索を長押しすると Nuvio のものが開きます。"</string>
+    <string name="phone_app_bar_sub">"nuTube とミュージックでは、バーにそのアプリのホーム、検索、ライブラリが表示されます。"</string>
     <string name="phone_nuvio_search">"Nuvio の検索"</string>
     <string name="phone_nuvio_home">"Nuvio のホーム"</string>
     <string name="phone_nuvio_library">"Nuvio のライブラリ"</string>
@@ -1005,7 +1005,7 @@
     <string name="iptv_settings_modern_motion_light">軽量</string>
     <string name="iptv_settings_modern_motion_off">オフ</string>
     <string name="iptv_settings_modern_full_bar">全画面の情報バー</string>
-    <string name="iptv_settings_modern_full_bar_summary">フェード: 映像の上でふわっと表示・非表示。パネル: 角丸のパネル。全幅: 画面いっぱいのバー。</string>
+    <string name="iptv_settings_modern_full_bar_summary">フェード: 映像の上でふわっと表示・非表示。パネル: 角丸のパネル。</string>
     <string name="iptv_settings_modern_bar_fade">フェード</string>
     <string name="iptv_settings_modern_bar_panel">パネル</string>
     <string name="iptv_settings_modern_bar_full">全幅</string>
@@ -1021,6 +1021,9 @@
     <string name="phone_bar_expanded">"常に展開"</string>
     <string name="phone_bar_compact">"常にコンパクト"</string>
     <string name="phone_bar_classic">"クラシック"</string>
-    <string name="phone_bar_try">"バーをタップして試せます。"</string>
-    <string name="phone_bar_try_adaptive">"バーをタップして試せます。プレビューをスクロールすると自動調整サイズを確認できます。"</string>
+    <string name="phone_bar_standard_about">"全幅、名前あり"</string>
+    <string name="phone_bar_adaptive_about">"浮いた表示で、下へスクロールすると名前が消えます"</string>
+    <string name="phone_bar_expanded_about">"浮いた表示、常に名前あり"</string>
+    <string name="phone_bar_compact_about">"浮いた表示、アイコンのみ"</string>
+    <string name="phone_bar_classic_about">"全幅、アイコンのみ"</string>
 </resources>

@@ -247,7 +247,7 @@
     <string name="iptv_settings_quality_badges">"Qualitätsangaben"</string>
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"4K, FHD, HD oder SD neben Sendern, die du gesehen hast"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Bildrate in der Infoleiste"</string>
-    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Zeigt im Vollbild neben der Bildgröße, wie flüssig der Sender läuft (25, 30, 50 oder 60 FPS). Praktisch bei Live-Sport."</string>
+    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Zeigt im Vollbild neben der Bildgröße, wie flüssig der Sender läuft (25, 30, 50 oder 60 FPS)."</string>
     <string name="iptv_settings_guide_sports_background">"Hintergrund von Programmführer &amp; Sport"</string>
     <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">Hinter dem TV-Guide und Sport</string>
     <string name="iptv_settings_highlight_style">"Markierungsstil"</string>
@@ -353,7 +353,7 @@
     <string name="iptv_settings_home_screen_nuvio">"Startbildschirm &amp; Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Die Live-TV-Reihe auf Nuvios Startseite und das Menü"</string>
     <string name="iptv_settings_card_shape">"Kartenform"</string>
-    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Passend zur Reihe deines Launchers: Breit für Google TV und die meisten Launcher, Hoch für Poster-Reihen, Quadratisch für quadratische Reihen. Jede Karte zeigt den Sender, was läuft und bis wann."</string>
+    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Passend zur Reihe deines Launchers: Breit für Google TV und die meisten Launcher, Hoch für Poster-Reihen, Quadratisch für quadratische Reihen."</string>
     <string name="iptv_settings_tall">"Hoch"</string>
     <string name="iptv_settings_square">"Quadratisch"</string>
     <string name="iptv_settings_wide">"Breit"</string>
@@ -748,7 +748,7 @@
     <string name="phone_menu_bar">"Menüleiste"</string>
     <string name="phone_sync_menu_bar">"Menüleiste mit TV synchronisieren"</string>
     <string name="phone_app_bar">"Kontextabhängige Menüleiste"</string>
-    <string name="phone_app_bar_sub">"In nuTube und Musik hat die Leiste Startseite, Suche und Bibliothek dieser App. Alle Seiten von Nuvio stehen unter Menü. Halte Startseite oder Suche gedrückt, um die von Nuvio zu öffnen."</string>
+    <string name="phone_app_bar_sub">"In nuTube und Musik hat die Leiste Startseite, Suche und Bibliothek dieser App."</string>
     <string name="phone_nuvio_search">"Nuvio-Suche"</string>
     <string name="phone_nuvio_home">"Nuvio-Startseite"</string>
     <string name="phone_nuvio_library">"Nuvio-Bibliothek"</string>
@@ -1006,7 +1006,7 @@
     <string name="iptv_settings_modern_motion_light">Leicht</string>
     <string name="iptv_settings_modern_motion_off">Aus</string>
     <string name="iptv_settings_modern_full_bar">Vollbild-Infoleiste</string>
-    <string name="iptv_settings_modern_full_bar_summary">Überblenden: blendet über dem Bild ein und aus. Panel: ein abgerundetes Feld. Volle Breite: eine Leiste über den ganzen Bildschirm.</string>
+    <string name="iptv_settings_modern_full_bar_summary">Überblenden: blendet über dem Bild ein und aus. Panel: ein abgerundetes Feld.</string>
     <string name="iptv_settings_modern_bar_fade">Überblenden</string>
     <string name="iptv_settings_modern_bar_panel">Panel</string>
     <string name="iptv_settings_modern_bar_full">Volle Breite</string>
@@ -1022,6 +1022,9 @@
     <string name="phone_bar_expanded">"Immer groß"</string>
     <string name="phone_bar_compact">"Immer kompakt"</string>
     <string name="phone_bar_classic">"Klassisch"</string>
-    <string name="phone_bar_try">"Tippe auf die Leiste, um sie auszuprobieren."</string>
-    <string name="phone_bar_try_adaptive">"Tippe auf die Leiste, um sie auszuprobieren. Scrolle in der Vorschau, um zu sehen, wie sich die Größe anpasst."</string>
+    <string name="phone_bar_standard_about">"Volle Breite, mit Namen"</string>
+    <string name="phone_bar_adaptive_about">"Schwebt, die Namen verblassen beim Herunterscrollen"</string>
+    <string name="phone_bar_expanded_about">"Schwebt, immer mit Namen"</string>
+    <string name="phone_bar_compact_about">"Schwebt, nur Symbole"</string>
+    <string name="phone_bar_classic_about">"Volle Breite, nur Symbole"</string>
 </resources>

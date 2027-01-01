@@ -359,7 +359,7 @@
     <string name="button_mapper_global_status_inactive_hint">"Con el servicio de accesibilidad desactivado, las asignaciones funcionan dentro de Nuvio. Selecciona para abrir la configuración de accesibilidad de Android y usarlas en todo el sistema."</string>
     <string name="button_mapper_global_status_inactive_value">"Configurar"</string>
     <string name="layout_hero_landing">"Carrusel destacado completo"</string>
-    <string name="layout_hero_landing_sub">"Inicio se abre con un carrusel destacado a pantalla completa y tus filas asomando debajo. Arriba desde tus filas vuelve a él."</string>
+    <string name="layout_hero_landing_sub">"Inicio se abre con un carrusel destacado a pantalla completa y tus filas asomando debajo."</string>
     <string name="launcher_settings_section_apps_desc">"La fila de apps de Inicio y la página de apps: estilo, tamaño, fondo y paquete de íconos."</string>
     <string name="launcher_settings_section_now_playing_desc">"Qué muestra Inicio mientras se reproduce algo."</string>
     <string name="app_action_rename">"Renombrar"</string>
@@ -407,7 +407,7 @@
     <string name="search_start_subtitle_nutube">Escribe un video, canal o lista</string>
     <string name="launcher_settings_top_bar_order">"Organizar tu barra de información"</string>
     <string name="layout_hero_landing_centred_row">"Centrar la primera fila bajo el carrusel"</string>
-    <string name="layout_hero_landing_centred_row_sub">"Coloca la primera fila en el centro de la pantalla mientras se muestra el carrusel, solo cuando cabe entera: una fila con más tarjetas de las que caben se queda a la izquierda. Vuelve a la izquierda cuando bajas a ella."</string>
+    <string name="layout_hero_landing_centred_row_sub">"Coloca la primera fila en el centro de la pantalla mientras se muestra el carrusel."</string>
     <string name="top_bar_editor_hint">"Izquierda y Derecha eligen un elemento. OK lo levanta para moverlo y OK otra vez lo suelta. Presiona Abajo para ocultarlo o mostrarlo."</string>
     <string name="top_bar_editor_hint_touch">"Toca un elemento para elegirlo y luego toca el lugar donde debe ir."</string>
     <string name="top_bar_editor_hide">"Ocultar"</string>

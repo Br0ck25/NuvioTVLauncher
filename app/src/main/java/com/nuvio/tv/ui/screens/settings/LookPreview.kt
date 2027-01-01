@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.components.PageCardChoices
+import com.nuvio.tv.ui.components.OwnCards
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -22,7 +24,11 @@ internal fun LookPreview(piece: LookPiece, layout: LayoutSettingsUiState, theme:
             LookPiece.MENU_BAR -> MenuBarPreview(theme, modifier)
             LookPiece.QUICK_SETTINGS -> QuickSettingsPreview(theme, modifier)
             LookPiece.HOME -> HomePreview(layout, phone, modifier)
-            LookPiece.POSTERS -> CardsPreview(layout, phone, modifier)
+            LookPiece.POSTERS -> {
+                val look = hiltViewModel<LookViewModel>()
+                val own by look.pageCards.collectAsStateWithLifecycle()
+                CardsPreview(layout, phone, modifier, PageCardsLook(look.cardPage, PageCardChoices.decode(own)[look.cardPage] ?: OwnCards(), look.nuTubeCard))
+            }
             LookPiece.TITLE_PAGES -> {
                 val badges by hiltViewModel<LayoutSettingsViewModel>().streamBadgeUiState.collectAsStateWithLifecycle()
                 TitlePreview(layout, badges, phone, modifier)

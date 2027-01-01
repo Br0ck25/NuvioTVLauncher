@@ -365,7 +365,7 @@
     <string name="button_mapper_global_status_inactive_hint">"無障礙服務關閉時，按鈕對應僅在 Nuvio 內有效。選取即可開啟 Android 無障礙設定以獲得全域支援。"</string>
     <string name="button_mapper_global_status_inactive_value">"設定"</string>
     <string name="layout_hero_landing">"全螢幕主打輪播"</string>
-    <string name="layout_hero_landing_sub">"首頁以全螢幕主打輪播開啟，你的各列在下方露出。從各列按上鍵可返回輪播。"</string>
+    <string name="layout_hero_landing_sub">"首頁以全螢幕主打輪播開啟，你的各列在下方露出。"</string>
     <string name="launcher_settings_section_apps_desc">"首頁的應用程式列和應用程式頁面：圖塊樣式、大小、背景和圖示包。"</string>
     <string name="launcher_settings_section_now_playing_desc">"播放內容時首頁顯示什麼。"</string>
     <string name="now_playing_next">"下一個"</string>
@@ -409,7 +409,7 @@
     <string name="home_top_bar_weather">天氣</string>
     <string name="launcher_settings_size_small">小</string>
     <string name="layout_hero_landing_centred_row">"將輪播下方的第一列置中"</string>
-    <string name="layout_hero_landing_centred_row_sub">"顯示輪播時，把第一列放在螢幕中間，僅在整列放得下時生效：卡片多於螢幕空間的列仍靠左。向下移到該列時，它會滑回左側。"</string>
+    <string name="layout_hero_landing_centred_row_sub">"顯示輪播時，把第一列放在螢幕中間。"</string>
     <string name="performance_mode">效能模式</string>
     <string name="performance_mode_desc">讓 Nuvio 在較慢的裝置上更輕快：關閉模糊、海報展開、首頁預告片和動態畫面，背景圖較小，瀏覽時暫緩更新。關閉後恢復你的設定。</string>
     <string name="layout_turned_off_by_performance_mode">已被效能模式關閉。在此開啟即可照常使用。</string>

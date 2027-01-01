@@ -49,7 +49,6 @@
     <string name="nutube_voice_search">"आवाज़ से खोज"</string>
     <string name="nutube_card_size">"कार्ड का आकार"</string>
     <string name="nutube_card_size_desc">"nuTube पेजों पर वीडियो कार्ड कितने बड़े हैं"</string>
-    <string name="nutube_card_size_home">"होम जैसा"</string>
     <string name="nutube_error_unavailable">"इसे अभी YouTube से लोड नहीं किया जा सका। थोड़ी देर में फिर कोशिश करें।"</string>
     <string name="nutube_shown_again">"%1$s फिर दिखाया जा रहा है।"</string>
     <string name="nutube_remove_from_this_playlist">"इस प्लेलिस्ट से हटाएँ"</string>

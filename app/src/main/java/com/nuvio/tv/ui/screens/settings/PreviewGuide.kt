@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -97,6 +98,7 @@ internal fun GuidePreview(live: LiveTvSettings, phone: Boolean, modifier: Modifi
                 val drawn = Density(base.density * scale, base.fontScale)
                 CompositionLocalProvider(LocalDensity provides drawn, touchSizeAt(drawn)) {
                     when {
+                        look.bare -> Background(look)
                         !phone -> TvGuide(look)
                         change.key in setOf("times", "episodes", "now", "playing", "quality") -> Timeline(look)
                         else -> PhoneList(look)
@@ -111,9 +113,21 @@ internal fun GuidePreview(live: LiveTvSettings, phone: Boolean, modifier: Modifi
 @Composable
 private fun BoxScope.Page(look: GuideLook, content: @Composable () -> Unit) {
     val picked = GuideBackdrops.normalize(look.live.guideBackdrop)
-    if (picked != "auto") Box(Modifier.fillMaxSize().then(backdropPaint(modernBackdropTint(picked))))
+    val tint = modernBackdropTint(picked)
+    if (picked != "auto") Box(Modifier.fillMaxSize().then(backdropPaint(tint)))
+    if (tint != null) Box(Modifier.fillMaxSize().background(Brush.linearGradient(0f to tint.copy(alpha = 0.75f), 0.55f to tint.copy(alpha = 0.15f), 1f to tint.copy(alpha = 0.6f)))) // Stronger than on the page: in a window this small the real one is hard to tell apart
     content()
     Box(Modifier.fillMaxSize().padding(NuvioTheme.spacing.sm).pointsTo(look.change, "background", "size"))
+}
+
+/** The background just picked, by name, with little of the guide over it. */
+@Composable
+private fun Background(look: GuideLook) = Column(Modifier.fillMaxSize()) {
+    PreviewText(
+        guideBackdropLabel(LocalContext.current, look.live.guideBackdrop), MaterialTheme.typography.headlineMedium,
+        Modifier.padding(horizontal = NuvioTheme.spacing.lg).padding(top = if (look.phone) NuvioTheme.spacing.xl else NuvioTheme.spacing.xxxl, bottom = NuvioTheme.spacing.lg)
+    )
+    if (look.phone) PhoneList(look) else Box(Modifier.padding(NuvioTheme.spacing.lg)) { Timeline(look) }
 }
 
 @Composable
@@ -123,7 +137,7 @@ private fun TvGuide(look: GuideLook) = Column(Modifier.fillMaxWidth().wrapConten
         Modifier.fillMaxWidth().height(if (live.smallHeader) 104.dp else 176.dp).pointsTo(look.change, "small"), Arrangement.spacedBy(NuvioTheme.spacing.lg)
     ) {
         Part(look.change, "info", live.showProgramDetails, Modifier.weight(1.6f)) { InfoPanel(look) }
-        if (!look.bare) Part(look.change, "video", live.showPreview, Modifier.weight(if (live.smallHeader) 0.6f else 1f)) { SmallVideo(Modifier.fillMaxSize()) }
+        Part(look.change, "video", live.showPreview, Modifier.weight(if (live.smallHeader) 0.6f else 1f)) { SmallVideo(Modifier.fillMaxSize()) }
     }
     Timeline(look)
 }
@@ -139,7 +153,7 @@ private fun InfoPanel(look: GuideLook) = Row(Modifier.fillMaxSize(), Arrangement
     val small = live.smallHeader
     val type = MaterialTheme.typography
     val quiet = NuvioTheme.colors.TextSecondary
-    if (look.bare) Unit else if (live.showPosters) Part(change, "posters", true) {
+    if (live.showPosters) Part(change, "posters", true) {
         Part(change, BarPart.POSTER, look.has(BarPart.POSTER)) { FilmCard(0, if (small) 64.dp else 108.dp, if (small) 96.dp else 162.dp) }
     } else Part(change, "posters", false) { FilmCard(0, if (small) 64.dp else 108.dp, if (small) 96.dp else 162.dp) }
     Column(Modifier.weight(1f), Arrangement.spacedBy(NuvioTheme.spacing.xs)) {

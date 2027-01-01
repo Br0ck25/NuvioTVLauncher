@@ -247,7 +247,7 @@
     <string name="iptv_settings_quality_badges">"Lencana Kualitas"</string>
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"4K, FHD, HD, atau SD di samping saluran yang pernah Anda tonton"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Frame Rate di Bilah Info"</string>
-    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Menunjukkan seberapa halus saluran (25, 30, 50, atau 60 FPS) di samping ukuran gambar saat menonton layar penuh. Berguna untuk olahraga langsung."</string>
+    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Menunjukkan seberapa halus saluran (25, 30, 50, atau 60 FPS) di samping ukuran gambar saat menonton layar penuh."</string>
     <string name="iptv_settings_guide_sports_background">"Latar Panduan &amp; Olahraga"</string>
     <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">Di belakang panduan TV dan Olahraga</string>
     <string name="iptv_settings_highlight_style">"Gaya Sorotan"</string>
@@ -353,7 +353,7 @@
     <string name="iptv_settings_home_screen_nuvio">"Layar Utama &amp; Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Baris Live TV di beranda Nuvio, dan menunya"</string>
     <string name="iptv_settings_card_shape">"Bentuk Kartu"</string>
-    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Sesuaikan dengan baris launcher: Lebar untuk Google TV dan sebagian besar launcher, Tinggi untuk baris poster, Persegi untuk baris persegi. Setiap kartu menampilkan saluran, acara yang tayang, dan sampai kapan."</string>
+    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Sesuaikan dengan baris launcher: Lebar untuk Google TV dan sebagian besar launcher, Tinggi untuk baris poster, Persegi untuk baris persegi."</string>
     <string name="iptv_settings_tall">"Tinggi"</string>
     <string name="iptv_settings_square">"Persegi"</string>
     <string name="iptv_settings_wide">"Lebar"</string>
@@ -747,7 +747,7 @@
     <string name="phone_menu_bar">"Bilah Menu"</string>
     <string name="phone_sync_menu_bar">"Sinkronkan Bilah Menu dengan TV"</string>
     <string name="phone_app_bar">"Bilah Menu Kontekstual"</string>
-    <string name="phone_app_bar_sub">"Di nuTube dan Musik, bilah berisi Beranda, Cari, dan Pustaka aplikasi itu. Semua halaman Nuvio ada di Menu. Tahan Beranda atau Cari untuk membuka milik Nuvio."</string>
+    <string name="phone_app_bar_sub">"Di nuTube dan Musik, bilah berisi Beranda, Cari, dan Pustaka aplikasi itu."</string>
     <string name="phone_nuvio_search">"Pencarian Nuvio"</string>
     <string name="phone_nuvio_home">"Beranda Nuvio"</string>
     <string name="phone_nuvio_library">"Pustaka Nuvio"</string>
@@ -1005,7 +1005,7 @@
     <string name="iptv_settings_modern_motion_light">Ringan</string>
     <string name="iptv_settings_modern_motion_off">Nonaktif</string>
     <string name="iptv_settings_modern_full_bar">Bar info layar penuh</string>
-    <string name="iptv_settings_modern_full_bar_summary">Pudar: muncul dan hilang di atas gambar. Panel: panel membulat. Lebar penuh: bar selebar layar.</string>
+    <string name="iptv_settings_modern_full_bar_summary">Pudar: muncul dan hilang di atas gambar. Panel: panel membulat.</string>
     <string name="iptv_settings_modern_bar_fade">Pudar</string>
     <string name="iptv_settings_modern_bar_panel">Panel</string>
     <string name="iptv_settings_modern_bar_full">Lebar penuh</string>
@@ -1021,6 +1021,9 @@
     <string name="phone_bar_expanded">"Selalu Diperluas"</string>
     <string name="phone_bar_compact">"Selalu Ringkas"</string>
     <string name="phone_bar_classic">"Klasik"</string>
-    <string name="phone_bar_try">"Ketuk bilah untuk mencobanya."</string>
-    <string name="phone_bar_try_adaptive">"Ketuk bilah untuk mencobanya. Gulir pratinjau untuk mencoba ukuran adaptif."</string>
+    <string name="phone_bar_standard_about">"Selebar layar, dengan nama"</string>
+    <string name="phone_bar_adaptive_about">"Mengambang, dan namanya memudar saat digulir ke bawah"</string>
+    <string name="phone_bar_expanded_about">"Mengambang, selalu dengan nama"</string>
+    <string name="phone_bar_compact_about">"Mengambang, hanya ikon"</string>
+    <string name="phone_bar_classic_about">"Selebar layar, hanya ikon"</string>
 </resources>

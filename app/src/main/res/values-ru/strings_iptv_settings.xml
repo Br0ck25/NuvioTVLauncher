@@ -247,7 +247,7 @@
     <string name="iptv_settings_quality_badges">"Значки качества"</string>
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"4K, FHD, HD или SD рядом с каналами, которые вы смотрели"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Частота кадров на информационной панели"</string>
-    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Показывает плавность канала (25, 30, 50 или 60 FPS) рядом с разрешением в полноэкранном режиме. Удобно для спортивных трансляций."</string>
+    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Показывает плавность канала (25, 30, 50 или 60 FPS) рядом с разрешением в полноэкранном режиме."</string>
     <string name="iptv_settings_guide_sports_background">"Фон телегида и спорта"</string>
     <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">За телепрограммой и разделом «Спорт»</string>
     <string name="iptv_settings_highlight_style">"Стиль выделения"</string>
@@ -353,7 +353,7 @@
     <string name="iptv_settings_home_screen_nuvio">"Главный экран и Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Ряд прямого эфира на главной странице Nuvio и меню"</string>
     <string name="iptv_settings_card_shape">"Форма карточек"</string>
-    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Подберите под ряд вашего лаунчера: Широкие для Google TV и большинства лаунчеров, Высокие для рядов постеров, Квадратные для квадратных рядов. На каждой карточке — канал, что идёт и до какого времени."</string>
+    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Подберите под ряд вашего лаунчера: Широкие для Google TV и большинства лаунчеров, Высокие для рядов постеров, Квадратные для квадратных рядов."</string>
     <string name="iptv_settings_tall">"Высокие"</string>
     <string name="iptv_settings_square">"Квадратные"</string>
     <string name="iptv_settings_wide">"Широкие"</string>
@@ -750,7 +750,7 @@
     <string name="phone_menu_bar">"Панель меню"</string>
     <string name="phone_sync_menu_bar">"Синхронизировать панель меню с телевизором"</string>
     <string name="phone_app_bar">"Контекстная панель меню"</string>
-    <string name="phone_app_bar_sub">"В nuTube и Музыке на панели есть главная, поиск и библиотека этого приложения. Все страницы Nuvio находятся в разделе «Меню». Удерживайте главную или поиск, чтобы открыть их в Nuvio."</string>
+    <string name="phone_app_bar_sub">"В nuTube и Музыке на панели есть главная, поиск и библиотека этого приложения."</string>
     <string name="phone_nuvio_search">"Поиск Nuvio"</string>
     <string name="phone_nuvio_home">"Главная Nuvio"</string>
     <string name="phone_nuvio_library">"Библиотека Nuvio"</string>
@@ -1008,7 +1008,7 @@
     <string name="iptv_settings_modern_motion_light">Легко</string>
     <string name="iptv_settings_modern_motion_off">Выкл.</string>
     <string name="iptv_settings_modern_full_bar">Инфопанель на весь экран</string>
-    <string name="iptv_settings_modern_full_bar_summary">Плавно: появляется и исчезает поверх картинки. Панель: скруглённый блок. Во всю ширину: полоса на весь экран.</string>
+    <string name="iptv_settings_modern_full_bar_summary">Плавно: появляется и исчезает поверх картинки. Панель: скруглённый блок.</string>
     <string name="iptv_settings_modern_bar_fade">Плавно</string>
     <string name="iptv_settings_modern_bar_panel">Панель</string>
     <string name="iptv_settings_modern_bar_full">Во всю ширину</string>
@@ -1024,6 +1024,9 @@
     <string name="phone_bar_expanded">"Всегда развёрнутый"</string>
     <string name="phone_bar_compact">"Всегда компактный"</string>
     <string name="phone_bar_classic">"Классический"</string>
-    <string name="phone_bar_try">"Нажмите на панель, чтобы попробовать."</string>
-    <string name="phone_bar_try_adaptive">"Нажмите на панель, чтобы попробовать. Прокрутите предпросмотр, чтобы проверить адаптивный размер."</string>
+    <string name="phone_bar_standard_about">"Во всю ширину, с названиями"</string>
+    <string name="phone_bar_adaptive_about">"Парит, а названия исчезают при прокрутке вниз"</string>
+    <string name="phone_bar_expanded_about">"Парит, всегда с названиями"</string>
+    <string name="phone_bar_compact_about">"Парит, только значки"</string>
+    <string name="phone_bar_classic_about">"Во всю ширину, только значки"</string>
 </resources>
