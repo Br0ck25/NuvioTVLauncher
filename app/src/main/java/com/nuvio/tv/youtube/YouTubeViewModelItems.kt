@@ -96,7 +96,10 @@ internal fun YouTubeViewModel.resolveBlocking(
 ): YtPlayable = LOOKUPS.take(turn) {
     val withoutTv = startsWithoutTv(plain, wantsTvSound(), service.isWarmedUp(), farIn = turn.wanted && resumesFarIn(videoId))
     resolveLocked(videoId, title, thumbnail, plain || withoutTv || NuTubeSabr.isOff(), turn)
-        .copy(stopgap = withoutTv).also { if (withoutTv) warmUpLater() }
+        .copy(stopgap = withoutTv).also {
+            // Looked up ahead, and it will need the TV client when opened: made ready now, not once the remote has been still
+            if (withoutTv) { if (!turn.wanted && resumesFarIn(videoId)) warmUpTv() else warmUpLater() }
+        }
 }
 
 /** 5.1 or Dolby sound is preferred: only the TV clients have it. */
