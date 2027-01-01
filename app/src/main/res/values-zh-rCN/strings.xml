@@ -3246,6 +3246,7 @@
     <string name="player_stream_fallback_exhausted">"没有其他可用的流了。请选择其他来源或重试。"</string>
     <string name="usenet_builtin_addon_title">"内置 Usenet"</string>
     <string name="usenet_builtin_addon_desc">"来自你自己的 NNTP 提供商和 Newznab 索引器的结果。移动它可选择显示位置。"</string>
+    <string name="addon_server_desc">您 %1$s 服务器上的电影和剧集。排在此列表最上方时，会优先播放。</string>
     <string name="usenet_fallback">"Usenet 自动回退"</string>
     <string name="usenet_fallback_description">"如果某个 Usenet 流失败，按你设置的尝试次数上限尝试后续 Usenet 来源。种子和其他流不会自动切换。"</string>
     <string name="random_episode_title">"随机播放"</string>

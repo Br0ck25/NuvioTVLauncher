@@ -2,9 +2,11 @@ package com.nuvio.tv.ui.screens.addon
 
 import android.graphics.Bitmap
 import com.nuvio.tv.core.usenet.BuiltInUsenetOrder
+import com.nuvio.tv.data.mediaserver.ServerConnection
+import com.nuvio.tv.data.mediaserver.SourceRows
 import com.nuvio.tv.domain.model.Addon
 
-internal const val BUILT_IN_USENET_KEY = "built-in-usenet"
+internal const val BUILT_IN_USENET_KEY = SourceRows.USENET
 
 data class AddonManagerUiState(
     val isLoading: Boolean = false,
@@ -23,15 +25,22 @@ data class AddonManagerUiState(
     val pendingChange: PendingChangeInfo? = null,
     /** Null when built-in Usenet has no provider or indexer yet. */
     val builtInUsenet: BuiltInUsenetRow? = null,
-    internal val draftUsenetIndex: Int? = null
+    val servers: List<ServerRow> = emptyList(),
+    /** The rows as they stand while one is being moved. */
+    internal val draftOrder: List<String>? = null
 ) {
     internal val addonOrderKeys: List<String>
-        get() = installedAddons.mapTo(mutableListOf()) { it.baseUrl }.apply {
-            builtInUsenet?.let { row ->
-                val index = draftUsenetIndex ?: BuiltInUsenetOrder.index(this, row.addonsAbove)
-                add(index, BUILT_IN_USENET_KEY)
-            }
-        }
+        get() = draftOrder ?: SourceRows.place(
+            installedAddons.mapTo(mutableListOf()) { it.baseUrl }.apply {
+                builtInUsenet?.let { row -> add(BuiltInUsenetOrder.index(this, row.addonsAbove), BUILT_IN_USENET_KEY) }
+            },
+            servers.map { it.connection }
+        )
+}
+
+/** A Plex, Jellyfin, Emby or Silo server, listed among the add-ons. [service]: which of them it is. */
+data class ServerRow(val connection: ServerConnection, val service: String) {
+    val key: String = SourceRows.key(connection)
 }
 
 data class BuiltInUsenetRow(

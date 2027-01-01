@@ -3246,6 +3246,7 @@
     <string name="player_stream_fallback_exhausted">"沒有其他可用的串流。請選擇其他來源或重試。"</string>
     <string name="usenet_builtin_addon_title">"內建 Usenet"</string>
     <string name="usenet_builtin_addon_desc">"來自你自己的 NNTP 供應商和 Newznab 索引器的結果。移動它即可選擇顯示位置。"</string>
+    <string name="addon_server_desc">您 %1$s 伺服器上的電影和影集。排在此清單最上方時，會優先播放。</string>
     <string name="usenet_fallback">"Usenet 自動備援"</string>
     <string name="usenet_fallback_description">"如果某個 Usenet 串流失敗，依你設定的嘗試次數上限嘗試後續 Usenet 來源。Torrent 和其他串流不會自動切換。"</string>
     <string name="random_episode_title">"隨機播放"</string>

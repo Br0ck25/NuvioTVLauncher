@@ -3161,6 +3161,7 @@
     <string name="player_stream_fallback_exhausted">No more working streams. Choose another source or retry.</string>
     <string name="usenet_builtin_addon_title">Built-in Usenet</string>
     <string name="usenet_builtin_addon_desc">Results from your own NNTP providers and Newznab indexers. Move it to choose where they are listed.</string>
+    <string name="addon_server_desc">Movies and shows on your %1$s server. At the top of this list, it is played first.</string>
     <string name="usenet_fallback">Automatic Usenet Fallback</string>
     <string name="usenet_fallback_description">If a Usenet stream fails, try following Usenet sources up to your configured attempt limit. Torrent and other streams never switch automatically.</string>
     <string name="random_episode_title">Shuffle</string>

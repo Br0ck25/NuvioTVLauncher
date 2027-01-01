@@ -5,8 +5,11 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.encodeToJsonElement
+import kotlinx.serialization.json.jsonObject
 
 @Serializable
 data class SyncedServer(
@@ -21,7 +24,9 @@ data class SyncedServer(
     val libraries: List<SyncedLibrary> = emptyList(),
     val enabled: Boolean = true,
     @SerialName("use_catalog_metadata") val useCatalogMetadata: Boolean = false,
-    @SerialName("import_watch_state") val importWatchState: Boolean? = null
+    @SerialName("import_watch_state") val importWatchState: Boolean? = null,
+    /** For Setup Sync only ([toSyncPayload] leaves it out); null from a version without it. */
+    @SerialName("addons_above") val addonsAbove: List<String>? = null
 ) {
     val key: String
         get() = serverKey(providerId, remoteServerId, remoteUserId)
@@ -100,7 +105,9 @@ internal class RefusedServerTypes(private val now: () -> Long) {
 
 private val syncJson = Json { encodeDefaults = true }
 
-fun List<SyncedServer>.toSyncPayload(): JsonElement = syncJson.encodeToJsonElement(this)
+/** What the account's own server list takes: it refuses a whole upload over something it doesn't know. */
+fun List<SyncedServer>.toSyncPayload(): JsonElement =
+    JsonArray(map { JsonObject(syncJson.encodeToJsonElement(it).jsonObject - "addons_above") })
 
 fun serverKey(providerId: String, remoteServerId: String, remoteUserId: String): String =
     "$providerId|$remoteServerId|$remoteUserId"
@@ -114,7 +121,10 @@ internal fun mergeSyncedServers(
     val remoteKeys = remote.mapTo(mutableSetOf()) { it.key }
     val kept = remote.map { server ->
         localByKey[server.key]?.let { local ->
-            server.copy(id = local.id, importWatchState = server.importWatchState ?: local.importWatchState)
+            server.copy(
+                id = local.id, importWatchState = server.importWatchState ?: local.importWatchState,
+                addonsAbove = server.addonsAbove ?: local.addonsAbove
+            )
         } ?: server
     }
     val added = local.filter { it.key !in remoteKeys && (syncedKeys == null || it.key !in syncedKeys) }
@@ -133,7 +143,8 @@ internal fun ServerConnection.toSynced(token: String) = SyncedServer(
     libraries = libraries.map { SyncedLibrary(it.id, it.name, it.kind.contentType, it.selected) },
     enabled = enabled,
     useCatalogMetadata = useCatalogMetadata,
-    importWatchState = importWatchState
+    importWatchState = importWatchState,
+    addonsAbove = addonsAbove
 )
 
 internal fun SyncedServer.toConnection(id: String, credentialRef: String) = ServerConnection(
@@ -152,5 +163,6 @@ internal fun SyncedServer.toConnection(id: String, credentialRef: String) = Serv
     },
     enabled = enabled,
     useCatalogMetadata = useCatalogMetadata,
-    importWatchState = importWatchState ?: false
+    importWatchState = importWatchState ?: false,
+    addonsAbove = addonsAbove
 )

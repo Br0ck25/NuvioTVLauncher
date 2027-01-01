@@ -229,6 +229,7 @@ class ServerRepository(
             libraries = existing?.libraries.orEmpty(),
             enabled = true,
             useCatalogMetadata = existing?.useCatalogMetadata ?: false,
+            addonsAbove = existing?.addonsAbove,
             importWatchState = existing?.importWatchState ?: false
         )
         val libraries = provider.libraries(ServerSession(draft, signIn.token))
@@ -277,6 +278,17 @@ class ServerRepository(
 
     fun setEnabled(connectionId: String, enabled: Boolean) {
         updateConnection(connectionId) { it.copy(enabled = enabled) }
+    }
+
+    /** Places in the Add-ons list, by [SourceRows.key]. */
+    fun setAddonsAbove(places: Map<String, List<String>?>) {
+        if (places.isEmpty()) return
+        ensureLoaded()
+        val connections = mutableState.value.connections.map { server ->
+            val key = SourceRows.key(server)
+            if (key in places) server.copy(addonsAbove = places[key]) else server
+        }
+        if (connections != mutableState.value.connections) save(connections, synchronized(lock) { tokens })
     }
 
     fun remove(connectionId: String) {
@@ -353,7 +365,8 @@ class ServerRepository(
             val localToken = local?.let { currentTokens[credentialRef] }
             val token = localToken?.takeIf { provider(local)?.keepsLocalToken(it, server.token) == true } ?: server.token
             updatedTokens[credentialRef] = token
-            server.toConnection(id, credentialRef)
+            // A device with an older version doesn't know its place: it keeps the one it has here.
+            server.toConnection(id, credentialRef).let { it.copy(addonsAbove = it.addonsAbove ?: local?.addonsAbove) }
         }
         val offeredKeys = offered.mapTo(mutableSetOf()) { it.key }
         val deviceOnly = current.filter {
@@ -450,6 +463,7 @@ class ServerRepository(
         setupOrigin = ""
         setupIds = emptyMap()
         runCatching { persistence.clear() }.onFailure { Log.w(TAG, "Unable to clear server storage", it) }
+        ServerFirst.follow(emptyList())
         mutableState.value = ServersUiState(revision = mutableState.value.revision + 1)
     }
 
@@ -462,6 +476,7 @@ class ServerRepository(
         setupOrigin = stored.setupOrigin
         setupIds = stored.setupIds
         loadedProfileId = profileId
+        ServerFirst.follow(stored.connections)
         // The connections and the profile they belong to change in one assignment.
         mutableState.value = ServersUiState(
             connections = stored.connections,
@@ -486,6 +501,7 @@ class ServerRepository(
         persist(connections, retained)
         synchronized(lock) { tokens = retained }
         generation++
+        ServerFirst.follow(connections)
         mutableState.update { it.copy(connections = connections, revision = it.revision + 1) }
         if (local) mutableLocalChanges.tryEmit(profileId)
     }

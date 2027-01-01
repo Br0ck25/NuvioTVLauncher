@@ -428,6 +428,8 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/data/mediaserver
 
 - `ServerExternalPlayback.kt`: ServerExternalPlayback
+- `ServerFirst.kt`: ServerFirst, PlayFirst
+- `SourceRows.kt`: SourceRows
 
 ## tv/data/remote/api
 
@@ -992,7 +994,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/addon
 
-- `AddonManagerCards.kt`: AddonCard(), BuiltInUsenetCard()
+- `AddonManagerCards.kt`: AddonCard(), BuiltInSourceCard()
 - `AddonManagerDialogs.kt`: QrCodeOverlay(), ConfirmAddonChangesDialog()
 - `AddonManagerEntryCards.kt`: AddonMessageOverlay(), ManageFromPhoneCard(), RefreshAddonsEntryCard()
 
@@ -1808,6 +1810,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/data/mediaserver
 
 - `ServerExternalPlaybackTest.kt`: ServerExternalPlaybackTest
+- `ServerOrderTest.kt`: ServerOrderTest
 
 ## app/src/test/java/com/nuvio/tv/data/repository
 
@@ -4453,7 +4456,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AddonManagementAccess.kt`: AddonManagementAccess
 - `AddonManagerScreen.kt`: resolvePostDeleteTargetAddonUrl(), resolveSurvivingPostDeleteAddonUrl(), AddonManagerScreen()
-- `AddonManagerUiState.kt`: BUILT_IN_USENET_KEY, AddonManagerUiState, BuiltInUsenetRow, PendingChangeInfo
+- `AddonManagerUiState.kt`: BUILT_IN_USENET_KEY, AddonManagerUiState, ServerRow, BuiltInUsenetRow, PendingChangeInfo
 - `AddonManagerViewModel.kt`: AddonManagerViewModel
 - `CatalogOrderScreen.kt`: CatalogOrderScreen()
 - `CatalogOrderViewModel.kt`: CatalogOrderViewModel, CatalogOrderUiState, CatalogOrderItem

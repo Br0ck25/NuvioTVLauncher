@@ -3252,6 +3252,7 @@
     <string name="player_stream_fallback_exhausted">"Keine funktionierenden Streams mehr. Wähle eine andere Quelle oder versuch es erneut."</string>
     <string name="usenet_builtin_addon_title">"Integriertes Usenet"</string>
     <string name="usenet_builtin_addon_desc">"Ergebnisse deiner NNTP-Anbieter und Newznab-Indexer. Verschiebe es, um die Position in den Listen zu wählen."</string>
+    <string name="addon_server_desc">Filme und Serien auf deinem %1$s-Server. Ganz oben in dieser Liste wird er zuerst abgespielt.</string>
     <string name="usenet_fallback">"Automatischer Usenet-Ersatz"</string>
     <string name="usenet_fallback_description">"Schlägt ein Usenet-Stream fehl, werden weitere Usenet-Quellen bis zu deinem Versuchslimit probiert. Torrent- und andere Streams wechseln nie automatisch."</string>
     <string name="random_episode_title">"Zufall"</string>

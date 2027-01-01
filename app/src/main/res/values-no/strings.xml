@@ -3141,6 +3141,7 @@
     <string name="player_stream_fallback_exhausted">"Ingen flere strømmer som virker. Velg en annen kilde eller prøv igjen."</string>
     <string name="usenet_builtin_addon_title">"Innebygd Usenet"</string>
     <string name="usenet_builtin_addon_desc">"Resultater fra egne NNTP-leverandører og Newznab-indekserere. Flytt den for å velge hvor de vises."</string>
+    <string name="addon_server_desc">Filmer og serier på %1$s-serveren din. Øverst på denne listen spilles den først.</string>
     <string name="usenet_fallback">"Automatisk Usenet-reserve"</string>
     <string name="usenet_fallback_description">"Hvis en Usenet-strøm feiler, prøves de neste Usenet-kildene opp til grensen du har satt. Torrent- og andre strømmer byttes aldri automatisk."</string>
     <string name="random_episode_title">"Tilfeldig"</string>

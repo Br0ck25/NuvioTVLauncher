@@ -4,6 +4,8 @@ import com.nuvio.tv.core.debrid.DirectDebridStreamFilter
 import com.nuvio.tv.data.local.BadStreamLinks
 import com.nuvio.tv.data.local.PlayerSettings
 import com.nuvio.tv.data.local.StreamAutoPlayMode
+import com.nuvio.tv.data.mediaserver.PlayFirst
+import com.nuvio.tv.data.mediaserver.ServerFirst
 import com.nuvio.tv.domain.model.AddonStreams
 import com.nuvio.tv.domain.model.DebridStreamPreferences
 import com.nuvio.tv.domain.model.DebridStreamQuality
@@ -40,8 +42,9 @@ object EarlyAutoPlay {
             delay(step)
             waited += step
             val groups = found()?.takeIf { it.isNotEmpty() } ?: continue
-            if (OnDemandFirst.pick(groups, settings) != null) return
+            if (PlayFirst.pick(groups, settings) != null) return
             if (firstAt < 0) firstAt = waited
+            if (ServerFirst.isAwaited(groups, waited, settings.streamAutoPlayMode)) continue
             if (waited - firstAt < HEAD_START_MS || groups === looked) continue
             looked = groups
             val names = order()

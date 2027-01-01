@@ -111,6 +111,10 @@ private sealed interface AddonRow {
     data class BuiltInUsenet(val usenet: BuiltInUsenetRow) : AddonRow {
         override val key: String get() = BUILT_IN_USENET_KEY
     }
+
+    data class Server(val server: ServerRow) : AddonRow {
+        override val key: String get() = server.key
+    }
 }
 
 private sealed interface AddonDeleteFocusRestore {
@@ -404,7 +408,7 @@ fun AddonManagerScreen(
         if (key == BUILT_IN_USENET_KEY) {
             uiState.builtInUsenet?.let(AddonRow::BuiltInUsenet)
         } else {
-            addonsByUrl[key]?.let(AddonRow::Installed)
+            addonsByUrl[key]?.let(AddonRow::Installed) ?: uiState.servers.firstOrNull { it.key == key }?.let(AddonRow::Server)
         }
     }
     val addonOrderMovingIndex = uiState.movingAddonKey?.let(addonOrderKeys::indexOf) ?: -1
@@ -645,9 +649,24 @@ fun AddonManagerScreen(
             val actionsEnabled = uiState.movingAddonKey == null || isMoving
             val toggleFocusRequester = if (viewModel.isReadOnly) null else toggleFocusRequesterFor(key)
             when (row) {
-                is AddonRow.BuiltInUsenet -> BuiltInUsenetCard(
+                is AddonRow.Server -> BuiltInSourceCard(
+                    title = row.server.connection.name,
+                    description = stringResource(R.string.addon_server_desc, row.server.service),
+                    enabled = row.server.connection.enabled,
+                    isMoving = isMoving,
+                    canMove = canReorderAddons,
+                    actionsEnabled = actionsEnabled,
+                    onStartMove = onStartMove,
+                    onConfirmMove = onConfirmMove,
+                    onEnabledChange = { enabled -> viewModel.setServerEnabled(row.server.connection.id, enabled) },
+                    isReadOnly = viewModel.isReadOnly,
+                    showReorder = !isEssential,
+                    toggleFocusRequester = toggleFocusRequester
+                )
+                is AddonRow.BuiltInUsenet -> BuiltInSourceCard(
+                    title = row.usenet.customName.ifBlank { stringResource(R.string.usenet_builtin_addon_title) },
+                    description = stringResource(R.string.usenet_builtin_addon_desc),
                     enabled = row.usenet.enabled,
-                    customName = row.usenet.customName,
                     isMoving = isMoving,
                     canMove = canReorderAddons,
                     actionsEnabled = actionsEnabled,

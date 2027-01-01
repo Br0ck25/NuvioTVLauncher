@@ -1914,6 +1914,7 @@
     <string name="player_stream_fallback_exhausted">Det finns inga fler fungerande strömmar. Välj en annan källa eller försök igen.</string>
     <string name="usenet_builtin_addon_title">Inbyggt Usenet-stöd</string>
     <string name="usenet_builtin_addon_desc">Resultat från dina egna NNTP-leverantörer och Newznab-indexeringstjänster. Flytta tillägget för att välja var resultaten visas.</string>
+    <string name="addon_server_desc">Filmer och serier på din %1$s-server. Överst i listan spelas den först.</string>
     <string name="usenet_fallback">Byt Usenet-källa automatiskt</string>
     <string name="usenet_fallback_description">Om en Usenet-ström inte fungerar provas andra Usenet-källor i tur och ordning upp till det valda antalet försök. Detta gäller bara Usenet.</string>
     <string name="random_episode_title">Slumpa avsnitt</string>

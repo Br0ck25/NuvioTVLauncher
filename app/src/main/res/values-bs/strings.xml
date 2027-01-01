@@ -3191,6 +3191,7 @@
     <string name="player_stream_fallback_exhausted">"Nema više ispravnih streamova. Odaberi drugi izvor ili pokušaj ponovo."</string>
     <string name="usenet_builtin_addon_title">"Ugrađeni Usenet"</string>
     <string name="usenet_builtin_addon_desc">"Rezultati tvojih NNTP provajdera i Newznab indeksera. Premjesti da odabereš gdje se prikazuju."</string>
+    <string name="addon_server_desc">Filmovi i serije na tvom %1$s serveru. Na vrhu ove liste pušta se prvi.</string>
     <string name="usenet_fallback">"Automatska Usenet rezerva"</string>
     <string name="usenet_fallback_description">"Ako Usenet stream zakaže, pokušaj sljedeće Usenet izvore do podešenog broja pokušaja. Torrenti i drugi streamovi se nikad ne mijenjaju automatski."</string>
     <string name="random_episode_title">"Nasumično"</string>

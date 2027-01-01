@@ -3077,6 +3077,7 @@
     <string name="player_stream_fallback_exhausted">"और कोई काम करने वाली स्ट्रीम नहीं। दूसरा सोर्स चुनें या फिर कोशिश करें।"</string>
     <string name="usenet_builtin_addon_title">"बिल्ट-इन Usenet"</string>
     <string name="usenet_builtin_addon_desc">"आपके अपने NNTP प्रदाताओं और Newznab इंडेक्सर के नतीजे। कहाँ दिखें यह चुनने के लिए इसे खिसकाएँ।"</string>
+    <string name="addon_server_desc">आपके %1$s सर्वर की फ़िल्में और शो। इस सूची में सबसे ऊपर होने पर यह पहले चलता है।</string>
     <string name="usenet_fallback">"अपने-आप Usenet विकल्प"</string>
     <string name="usenet_fallback_description">"अगर कोई Usenet स्ट्रीम विफल हो, तो तय प्रयास सीमा तक अगले Usenet सोर्स आज़माएँ। टोरेंट और दूसरी स्ट्रीम कभी अपने-आप नहीं बदलतीं।"</string>
     <string name="random_episode_title">"शफ़ल"</string>

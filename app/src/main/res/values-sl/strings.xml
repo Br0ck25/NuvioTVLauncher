@@ -3188,6 +3188,7 @@
     <string name="player_stream_fallback_exhausted">"Ni več delujočih virov. Izberite drug vir ali poskusite znova."</string>
     <string name="usenet_builtin_addon_title">"Vgrajeni Usenet"</string>
     <string name="usenet_builtin_addon_desc">"Rezultati vaših ponudnikov NNTP in indekserjev Newznab. Premaknite, da izberete, kje so navedeni."</string>
+    <string name="addon_server_desc">Filmi in serije na vašem strežniku %1$s. Na vrhu tega seznama se predvaja prvi.</string>
     <string name="usenet_fallback">"Samodejna rezerva Usenet"</string>
     <string name="usenet_fallback_description">"Če vir Usenet odpove, poskusi naslednje vire Usenet do nastavljene omejitve. Torrenti in drugi viri se nikoli ne preklopijo samodejno."</string>
     <string name="random_episode_title">"Naključno"</string>

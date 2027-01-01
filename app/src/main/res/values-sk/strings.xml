@@ -3217,6 +3217,7 @@
     <string name="player_stream_fallback_exhausted">Žiadne ďalšie funkčné streamy. Vyberte iný zdroj alebo to skúste znova.</string>
     <string name="usenet_builtin_addon_title">Vstavaný Usenet</string>
     <string name="usenet_builtin_addon_desc">Výsledky z vašich vlastných poskytovateľov NNTP a indexerov Newznab. Presunutím určíte, kde sa budú zobrazovať.</string>
+    <string name="addon_server_desc">Filmy a seriály na vašom serveri %1$s. Na začiatku tohto zoznamu sa prehráva ako prvý.</string>
     <string name="usenet_fallback">Automatický záložný zdroj Usenet</string>
     <string name="usenet_fallback_description">Ak stream Usenet zlyhá, vyskúšajú sa ďalšie zdroje Usenet až do nastaveného limitu pokusov. Torrenty a ostatné streamy sa nikdy neprepínajú automaticky.</string>
     <string name="autosync_status_title">Stav automatickej synchronizácie</string>

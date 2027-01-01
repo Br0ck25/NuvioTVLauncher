@@ -61,6 +61,7 @@ class AddonManagerViewModelReorderTest {
         addonsFlow: MutableStateFlow<List<Addon>>,
         addonRepository: AddonRepository = mockk(relaxed = true),
         usenetSettings: UsenetSourceSettings = mockUsenetSettings(),
+        servers: com.nuvio.tv.data.mediaserver.ServerRepository = com.nuvio.tv.data.mediaserver.fakeServerRepository().first.apply { remove("cfake") },
         layoutPrefs: LayoutPreferenceDataStore = mockk(relaxed = true) {
             every { homeCatalogOrderKeys } returns flowOf(emptyList())
             every { disabledHomeCatalogKeys } returns flowOf(emptyList())
@@ -89,6 +90,7 @@ class AddonManagerViewModelReorderTest {
             tmdbCollectionSourceResolver = mockk<TmdbCollectionSourceResolver>(relaxed = true),
             traktPublicListSourceResolver = mockk<TraktPublicListSourceResolver>(relaxed = true),
             usenetSourceSettings = usenetSettings,
+            serverRepository = servers,
             trackingAddonConsentController = mockk<TrackingAddonConsentController>(relaxed = true),
             context = mockk<Context>(relaxed = true),
             homeLiveRows = mockk(relaxed = true) {
@@ -117,6 +119,30 @@ class AddonManagerViewModelReorderTest {
         indexers = listOf(UsenetIndexer(name = "Indexer", apiUrl = "https://indexer.example")),
         addonsAbove = listOf("a")
     )
+
+    @Test
+    fun `a server is a row among the add-ons and stays where it is put`() = runTest {
+        val (repository, server) = com.nuvio.tv.data.mediaserver.fakeServerRepository()
+        val key = com.nuvio.tv.data.mediaserver.SourceRows.key(server)
+        val (vm, _) = createViewModel(MutableStateFlow(listOf(testAddon("a"), testAddon("b"))), servers = repository)
+        vm.uiState.first { it.addonOrderKeys == listOf("a", "b", key) }
+
+        vm.enterAddonMoveMode(key)
+        assertEquals(1, vm.moveAddonDuringDrag(key, -1))
+        assertEquals(listOf("a", key, "b"), vm.uiState.value.addonOrderKeys)
+        vm.cancelAddonMove()
+        assertEquals(listOf("a", "b", key), vm.uiState.value.addonOrderKeys)
+        assertEquals(null, repository.connection(server.id)?.addonsAbove)
+
+        vm.enterAddonMoveMode(key)
+        vm.moveAddonDuringDrag(key, -1)
+        vm.moveAddonDuringDrag(key, -1)
+        vm.confirmAddonMove()
+        runCurrent()
+        assertEquals(listOf(key, "a", "b"), vm.uiState.value.addonOrderKeys)
+        assertEquals(emptyList<String>(), repository.connection(server.id)?.addonsAbove)
+        repository.clearAllProfiles()
+    }
 
     @Test
     fun `a change from the phone page leaves the rows it doesn't list turned off and in place`() = runTest {

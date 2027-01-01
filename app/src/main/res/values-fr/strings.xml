@@ -3112,6 +3112,7 @@
     <string name="player_stream_fallback_exhausted">Aucun autre flux fonctionnel. Choisissez une autre source ou réessayez.</string>
     <string name="usenet_builtin_addon_title">Usenet intégré</string>
     <string name="usenet_builtin_addon_desc">Résultats de vos propres fournisseurs NNTP et indexeurs Newznab. Déplacez-le pour choisir où ils sont listés.</string>
+    <string name="addon_server_desc">Films et séries de votre serveur %1$s. En haut de cette liste, il est lu en premier.</string>
     <string name="usenet_fallback">Repli automatique Usenet</string>
     <string name="usenet_fallback_description">Si un flux Usenet échoue, essaie les sources Usenet suivantes jusqu’à la limite de tentatives configurée. Les flux torrent et les autres flux ne basculent jamais automatiquement.</string>
     <string name="random_episode_title">Lecture aléatoire</string>

@@ -3190,6 +3190,7 @@
     <string name="player_stream_fallback_exhausted">Brak kolejnych działających strumieni. Wybierz inne źródło albo spróbuj ponownie.</string>
     <string name="usenet_builtin_addon_title">Wbudowany Usenet</string>
     <string name="usenet_builtin_addon_desc">Wyniki z własnych dostawców NNTP i indekserów Newznab. Przesuń, aby wybrać, gdzie są wyświetlane.</string>
+    <string name="addon_server_desc">Filmy i seriale na Twoim serwerze %1$s. Na górze tej listy jest odtwarzany jako pierwszy.</string>
     <string name="usenet_fallback">Automatyczny zapas Usenet</string>
     <string name="usenet_fallback_description">Gdy strumień Usenet zawiedzie, próbuj kolejnych źródeł Usenet aż do ustawionego limitu prób. Torrenty i inne strumienie nigdy nie przełączają się automatycznie.</string>
     <string name="player_disc_titles">Tytuły płyty</string>

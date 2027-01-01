@@ -81,10 +81,10 @@ internal fun PlayerRuntimeController.serverImdbId(contentId: String): String? =
 internal suspend fun PlayerRuntimeController.streamAddonsFor(videoId: String): List<Addon> =
     if (serverStreams.isNativeRequest(videoId)) emptyList() else addonRepository.getInstalledAddons().first().enabledAddons()
 
-/** [addons]' names in stream-source order, with built-in Usenet where the user placed it. */
+/** [addons]' names in stream-source order, with built-in Usenet and the servers where the user placed them. */
 internal suspend fun PlayerRuntimeController.streamSourceOrder(addons: List<Addon>): List<String> {
     val above = withContext(Dispatchers.IO) { runCatching { usenetSourceSettings.read(profileId).addonsAbove }.getOrNull() }
-    return com.nuvio.tv.core.usenet.BuiltInUsenetOrder.sourceOrder(addons, above)
+    return serverStreams.sourceOrder(addons, above)
 }
 
 internal fun PlayerRuntimeController.serverSourceNames(type: String, videoId: String): List<String> =

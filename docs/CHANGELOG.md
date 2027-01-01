@@ -34,6 +34,7 @@ Everything since 1.3.0-beta.3.
 - Settings: after you delete a playlist or a TV guide, the highlight is on the next one instead of the list of pages on the left.
 - Phones: the small video window can be put anywhere on the screen. It stays where you let it go, instead of sliding to a corner or an edge. Pull it off a side or the bottom to close it.
 - TV Guide: hold OK on a playlist's name to update it. Update Now is there for M3U and Xtream playlists too, not only for add-on ones, and refreshes their movies and series as well.
+- Plex, Jellyfin, Emby and Silo servers are in the Add-ons list, and can be moved up and down like an add-on: their results are listed in that order. At the very top, your server's copy is played first, and the add-ons are used when it doesn't have the title.
 - Button Mapper: a remote button can open Android's power menu, to restart or turn off the TV, or the sleep timer.
 - Phones: Notifications' nuTube Channels lists the channels you are subscribed to again. It was empty when YouTube left out the channels' ids.
 - Phones: long names are no longer cut off in pop-ups' titles, in the buttons of Settings' pop-ups and in the guide's display panel. They go on to a second line.

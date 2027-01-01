@@ -3119,6 +3119,7 @@
     <string name="player_stream_fallback_exhausted">No hay más transmisiones que funcionen. Elige otra fuente o vuelve a intentarlo.</string>
     <string name="usenet_builtin_addon_title">Usenet integrado</string>
     <string name="usenet_builtin_addon_desc">Resultados de tus propios proveedores NNTP e indexadores Newznab. Muévelo para elegir dónde se muestran.</string>
+    <string name="addon_server_desc">Películas y series de tu servidor %1$s. Si está arriba de esta lista, se reproduce primero.</string>
     <string name="usenet_fallback">Alternativa automática de Usenet</string>
     <string name="usenet_fallback_description">Si una transmisión de Usenet falla, prueba las siguientes fuentes de Usenet hasta el límite de intentos configurado. Las transmisiones de torrent y otras nunca cambian automáticamente.</string>
     <string name="random_episode_title">Aleatorio</string>

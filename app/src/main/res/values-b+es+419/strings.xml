@@ -3049,6 +3049,7 @@
     <string name="player_stream_fallback_exhausted">No quedan fuentes disponibles. Elige otra fuente o vuelve a intentarlo.</string>
     <string name="usenet_builtin_addon_title">Usenet integrado</string>
     <string name="usenet_builtin_addon_desc">Resultados de tus proveedores NNTP e indexadores Newznab. Muévelo para elegir dónde aparecen en la lista.</string>
+    <string name="addon_server_desc">Películas y series de tu servidor %1$s. Si está arriba de esta lista, se reproduce primero.</string>
     <string name="usenet_fallback">Cambio automático a Usenet</string>
     <string name="usenet_fallback_description">Si falla una fuente de Usenet, prueba las siguientes fuentes de Usenet hasta alcanzar el límite de intentos configurado. Las fuentes Torrent y de otros tipos no cambian automáticamente.</string>
     <string name="random_episode_title">Aleatorio</string>

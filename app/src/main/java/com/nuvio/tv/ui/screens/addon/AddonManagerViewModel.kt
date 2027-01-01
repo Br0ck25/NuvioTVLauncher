@@ -49,6 +49,8 @@ import com.nuvio.tv.core.tmdb.TmdbCollectionSourceResolver
 import com.nuvio.tv.core.trakt.TraktPublicListSourceResolver
 import com.nuvio.tv.core.usenet.UsenetSourceConfiguration
 import com.nuvio.tv.core.usenet.UsenetSourceSettings
+import com.nuvio.tv.data.mediaserver.ServerRepository
+import com.nuvio.tv.data.mediaserver.SourceRows
 import com.nuvio.tv.core.util.readAppLogoBytes
 import com.nuvio.tv.data.local.CollectionsDataStore
 import com.nuvio.tv.data.repository.TrackingAddonConsentController
@@ -103,6 +105,7 @@ class AddonManagerViewModel @Inject constructor(
     private val tmdbCollectionSourceResolver: TmdbCollectionSourceResolver,
     private val traktPublicListSourceResolver: TraktPublicListSourceResolver,
     private val usenetSourceSettings: UsenetSourceSettings,
+    private val serverRepository: ServerRepository,
     private val trackingAddonConsentController: TrackingAddonConsentController,
     private val homeLiveRows: HomeLiveRows,
     private val homeRowChoices: HomeRowChoices,
@@ -145,6 +148,7 @@ class AddonManagerViewModel @Inject constructor(
     init {
         observeInstalledAddons()
         observeBuiltInUsenet()
+        observeServers()
         observeCatalogPreferences()
         observeCollections()
         observeLiveRows()
@@ -309,7 +313,7 @@ class AddonManagerViewModel @Inject constructor(
         _uiState.update { state ->
             state.copy(
                 installedAddons = orderAddonsByKeys(state.installedAddons, reordered),
-                draftUsenetIndex = reordered.indexOf(BUILT_IN_USENET_KEY).takeIf { it >= 0 }
+                draftOrder = reordered
             )
         }
         return toIndex
@@ -319,8 +323,8 @@ class AddonManagerViewModel @Inject constructor(
         val draft = addonDraftOrder ?: return
         val baseline = addonMoveBaseline ?: return
         val draftUsenetIndex = draft.indexOf(BUILT_IN_USENET_KEY)
-        val addonsAbove = draft.take(draftUsenetIndex.coerceAtLeast(0))
-        val baselineAbove = baseline.take(baseline.indexOf(BUILT_IN_USENET_KEY).coerceAtLeast(0))
+        val addonsAbove = draft.take(draftUsenetIndex.coerceAtLeast(0)).filter(SourceRows::isAddon)
+        val baselineAbove = baseline.take(baseline.indexOf(BUILT_IN_USENET_KEY).coerceAtLeast(0)).filter(SourceRows::isAddon)
         val usenetMoved = draftUsenetIndex >= 0 && addonsAbove.toSet() != baselineAbove.toSet()
         val originalAddonsAbove = _uiState.value.builtInUsenet?.addonsAbove
         val usenetProfileId = if (usenetMoved) profileManager.activeProfileId.value else null
@@ -328,10 +332,14 @@ class AddonManagerViewModel @Inject constructor(
             cancelAddonMove()
             return
         }
+        // Each server with other rows above it than before, and where it stood.
+        val movedServers = _uiState.value.servers.filter { draft.above(it.key).toSet() != baseline.above(it.key).toSet() }
+        val placedServers = movedServers.associate { it.key to it.connection.addonsAbove }
+        placeServers(movedServers.associate { it.key to draft.above(it.key) })
         clearAddonMove()
 
-        val addonUrls = draft.filterNot { it == BUILT_IN_USENET_KEY }
-        if (addonUrls == baseline.filterNot { it == BUILT_IN_USENET_KEY }) return
+        val addonUrls = draft.filter(SourceRows::isAddon)
+        if (addonUrls == baseline.filter(SourceRows::isAddon)) return
 
         val generation = ++addonPersistGeneration
         pendingAddonOrder = addonUrls
@@ -357,6 +365,7 @@ class AddonManagerViewModel @Inject constructor(
                             if (it.addonsAbove == addonsAbove) it.copy(addonsAbove = originalAddonsAbove) else it
                         }
                     }
+                    placeServers(placedServers)
                     _uiState.update { it.copy(installedAddons = orderAddonsByKeys(it.installedAddons, baseline)) }
                 }
             }
@@ -368,6 +377,19 @@ class AddonManagerViewModel @Inject constructor(
             }
         }
     }
+
+    private fun List<String>.above(row: String): List<String> = take(indexOf(row).coerceAtLeast(0))
+
+    private fun placeServers(places: Map<String, List<String>?>) {
+        serverRepository.setAddonsAbove(places)
+        _uiState.update { state ->
+            state.copy(servers = state.servers.map { row ->
+                if (row.key in places) row.copy(connection = row.connection.copy(addonsAbove = places[row.key])) else row
+            })
+        }
+    }
+
+    fun setServerEnabled(connectionId: String, enabled: Boolean) = serverRepository.setEnabled(connectionId, enabled)
 
     fun cancelAddonMove() {
         val baseline = addonMoveBaseline ?: return
@@ -381,7 +403,7 @@ class AddonManagerViewModel @Inject constructor(
         _uiState.update { state ->
             state.copy(
                 movingAddonKey = null,
-                draftUsenetIndex = null,
+                draftOrder = null,
                 installedAddons = restoreOrder?.let { orderAddonsByKeys(state.installedAddons, it) } ?: state.installedAddons
             )
         }
@@ -1100,7 +1122,7 @@ class AddonManagerViewModel @Inject constructor(
                     _uiState.update { it.copy(isLoading = false, error = plainMessage(context, error.message)) }
                 }
                 .collect { addons ->
-                    val draftAddonUrls = addonDraftOrder?.filterNot { it == BUILT_IN_USENET_KEY }
+                    val draftAddonUrls = addonDraftOrder?.filter(SourceRows::isAddon)
                     if (draftAddonUrls != null && draftAddonUrls.toSet() != addons.mapTo(mutableSetOf()) { it.baseUrl }) {
                         cancelAddonMove()
                     }
@@ -1136,6 +1158,17 @@ class AddonManagerViewModel @Inject constructor(
                 val row = result.getOrNull()?.toBuiltInUsenetRow()
                 if ((row == null) != (_uiState.value.builtInUsenet == null)) cancelAddonMove()
                 _uiState.update { it.copy(builtInUsenet = row) }
+            }
+        }
+    }
+
+    private fun observeServers() {
+        viewModelScope.launch(Dispatchers.IO) { serverRepository.ensureLoaded() }
+        viewModelScope.launch {
+            serverRepository.uiState.collect { found ->
+                val rows = found.connections.map { ServerRow(it, serverRepository.provider(it)?.displayName ?: it.providerId) }
+                if (rows.map { it.key } != _uiState.value.servers.map { it.key }) cancelAddonMove()
+                _uiState.update { it.copy(servers = rows) }
             }
         }
     }

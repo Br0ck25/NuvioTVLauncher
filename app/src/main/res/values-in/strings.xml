@@ -3283,6 +3283,7 @@
     <string name="player_stream_fallback_exhausted">"Tidak ada lagi stream yang berfungsi. Pilih sumber lain atau coba lagi."</string>
     <string name="usenet_builtin_addon_title">"Usenet Bawaan"</string>
     <string name="usenet_builtin_addon_desc">"Hasil dari penyedia NNTP dan pengindeks Newznab Anda sendiri. Pindahkan untuk memilih tempat tampilnya."</string>
+    <string name="addon_server_desc">Film dan acara di server %1$s Anda. Di urutan teratas daftar ini, server ini diputar lebih dulu.</string>
     <string name="usenet_fallback">"Cadangan Usenet Otomatis"</string>
     <string name="usenet_fallback_description">"Jika stream Usenet gagal, coba sumber Usenet berikutnya hingga batas percobaan yang Anda atur. Torrent dan stream lain tidak pernah beralih otomatis."</string>
     <string name="autosync_status_title">"Status Sinkron Otomatis"</string>

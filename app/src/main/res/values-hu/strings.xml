@@ -3099,6 +3099,7 @@
     <string name="player_stream_fallback_exhausted">Nincs több működő stream. Válassz másik forrást, vagy próbáld újra.</string>
     <string name="usenet_builtin_addon_title">Beépített Usenet</string>
     <string name="usenet_builtin_addon_desc">Találatok a saját NNTP-szolgáltatóidtól és Newznab-indexelőidtől. Áthelyezéssel megadhatod, hol jelenjenek meg a listában.</string>
+    <string name="addon_server_desc">Filmek és sorozatok a(z) %1$s szervereden. A lista tetején ez indul el először.</string>
     <string name="usenet_fallback">Automatikus Usenet-tartalék</string>
     <string name="usenet_fallback_description">Ha egy Usenet-stream hibát ad, a következő Usenet-források kipróbálása a beállított próbálkozási korlátig. A torrent- és egyéb streamek soha nem váltanak automatikusan.</string>
     <string name="random_episode_title">Véletlen lejátszás</string>

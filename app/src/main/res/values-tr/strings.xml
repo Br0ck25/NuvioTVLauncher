@@ -3211,6 +3211,7 @@
     <string name="player_stream_fallback_exhausted">Başka çalışan yayın kalmadı. Başka bir kaynak seçin veya yeniden deneyin.</string>
     <string name="usenet_builtin_addon_title">Yerleşik Usenet</string>
     <string name="usenet_builtin_addon_desc">Kendi NNTP sağlayıcılarınızdan ve Newznab indeksleyicilerinizden gelen sonuçlar. Listede nerede görüneceklerini seçmek için taşıyın.</string>
+    <string name="addon_server_desc">%1$s sunucundaki filmler ve diziler. Bu listenin en üstündeyken önce o oynatılır.</string>
     <string name="usenet_fallback">Otomatik Usenet yedeği</string>
     <string name="usenet_fallback_description">Bir Usenet yayını başarısız olursa, ayarladığınız deneme sınırına kadar sonraki Usenet kaynaklarını deneyin. Torrent ve diğer yayınlar asla otomatik geçmez.</string>
     <string name="autosync_status_title">Otomatik Eşitleme Durumu</string>

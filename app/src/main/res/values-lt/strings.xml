@@ -3114,6 +3114,7 @@
     <string name="player_stream_fallback_exhausted">"Veikiančių srautų nebėra. Pasirinkite kitą šaltinį arba bandykite dar kartą."</string>
     <string name="usenet_builtin_addon_title">"Įtaisytasis Usenet"</string>
     <string name="usenet_builtin_addon_desc">"Rezultatai iš jūsų NNTP teikėjų ir Newznab indeksuotojų. Perkelkite, kad pasirinktumėte, kur jie rodomi."</string>
+    <string name="addon_server_desc">Filmai ir serialai jūsų %1$s serveryje. Šio sąrašo viršuje jis leidžiamas pirmas.</string>
     <string name="usenet_fallback">"Automatinis atsarginis Usenet"</string>
     <string name="usenet_fallback_description">"Jei Usenet srautas neveikia, bandyti kitus Usenet šaltinius iki nustatytos bandymų ribos. Torrent ir kiti srautai niekada neperjungiami automatiškai."</string>
     <string name="autosync_status_title">"Autom. sinchronizavimo būsena"</string>

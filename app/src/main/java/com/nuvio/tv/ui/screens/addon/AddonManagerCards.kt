@@ -285,10 +285,11 @@ private fun AddonReorderButton(
 /** Built-in Usenet among the addons: its place sets where its results are listed. It has nothing to remove. */
 @OptIn(ExperimentalTvMaterial3Api::class, androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
-internal fun BuiltInUsenetCard(
+internal fun BuiltInSourceCard(
     modifier: Modifier = Modifier,
+    title: String,
+    description: String,
     enabled: Boolean,
-    customName: String,
     isMoving: Boolean,
     canMove: Boolean,
     actionsEnabled: Boolean,
@@ -299,11 +300,10 @@ internal fun BuiltInUsenetCard(
     showReorder: Boolean,
     toggleFocusRequester: FocusRequester?
 ) {
-    val title = customName.ifBlank { stringResource(R.string.usenet_builtin_addon_title) }
     val cardColor by animateColorAsState(
         targetValue = if (isMoving) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.BackgroundCard,
         animationSpec = com.nuvio.tv.ui.theme.NuvioMotion.focusTween(),
-        label = "builtInUsenetCardColor",
+        label = "builtInSourceCardColor",
     )
     val cardBorder = if (isMoving) BorderStroke(NuvioTheme.spacing.xxs, NuvioTheme.colors.FocusRing) else null
     val internalToggleFocusRequester = remember { FocusRequester() }
@@ -356,7 +356,7 @@ internal fun BuiltInUsenetCard(
             }
             Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
             Text(
-                text = stringResource(R.string.usenet_builtin_addon_desc),
+                text = description,
                 style = MaterialTheme.typography.bodyMedium,
                 color = NuvioTheme.colors.TextSecondary
             )

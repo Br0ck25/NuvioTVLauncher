@@ -3238,6 +3238,7 @@
     <string name="player_stream_fallback_exhausted">使用できるストリームがもうありません。別のソースを選ぶか、再試行してください。</string>
     <string name="usenet_builtin_addon_title">内蔵 Usenet</string>
     <string name="usenet_builtin_addon_desc">自分の NNTP プロバイダーと Newznab インデクサーからの結果です。移動すると表示される位置を選べます。</string>
+    <string name="addon_server_desc">%1$sサーバーの映画と番組です。このリストの一番上にあると、最初に再生されます。</string>
     <string name="usenet_fallback">Usenet の自動フォールバック</string>
     <string name="usenet_fallback_description">Usenet のストリームが失敗した場合、設定した試行回数の上限まで次の Usenet ソースを試します。トレントやその他のストリームには自動で切り替わりません。</string>
 

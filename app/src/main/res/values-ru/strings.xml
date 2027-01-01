@@ -3230,6 +3230,7 @@
     <string name="player_stream_fallback_exhausted">"Рабочих потоков больше нет. Выберите другой источник или повторите."</string>
     <string name="usenet_builtin_addon_title">"Встроенный Usenet"</string>
     <string name="usenet_builtin_addon_desc">"Результаты ваших NNTP-провайдеров и индексаторов Newznab. Переместите, чтобы выбрать их место в списке."</string>
+    <string name="addon_server_desc">Фильмы и сериалы на вашем сервере %1$s. Вверху этого списка он воспроизводится первым.</string>
     <string name="usenet_fallback">"Автозамена потока Usenet"</string>
     <string name="usenet_fallback_description">"Если поток Usenet не работает, пробовать следующие источники Usenet в пределах заданного числа попыток. Торренты и другие потоки не переключаются автоматически."</string>
     <string name="random_episode_title">"Вперемешку"</string>

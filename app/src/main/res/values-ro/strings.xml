@@ -3049,6 +3049,7 @@
     <string name="player_stream_fallback_exhausted">Nu mai există stream-uri funcționale. Alege altă sursă sau reîncearcă.</string>
     <string name="usenet_builtin_addon_title">Usenet integrat</string>
     <string name="usenet_builtin_addon_desc">Rezultate de la propriii tăi furnizori NNTP și indexere Newznab. Mută-l pentru a alege unde apar în listă.</string>
+    <string name="addon_server_desc">Filme și seriale de pe serverul tău %1$s. În capul acestei liste, este redat primul.</string>
     <string name="usenet_fallback">Fallback automat Usenet</string>
     <string name="usenet_fallback_description">Dacă un stream Usenet eșuează, încearcă următoarele surse Usenet până la limita de încercări configurată. Stream-urile Torrent și celelalte tipuri nu trec niciodată automat la altă sursă.</string>
     <string name="random_episode_title">Redare aleatorie</string>

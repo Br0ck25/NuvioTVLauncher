@@ -105,6 +105,7 @@ class StreamSourceRecoveryTest {
                     every { isNativeRequest(any()) } returns false
                     every { sources(any(), any(), any(), any(), any()) } returns emptyList()
                     every { preferredSourceNames(any(), any()) } returns emptySet()
+                    every { sourceOrder(any(), any()) } returns emptyList()
                 },
                 serverPlayback = mockk(relaxed = true),
                 party = party,

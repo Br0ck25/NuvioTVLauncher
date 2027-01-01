@@ -611,7 +611,7 @@ class StreamScreenViewModel @Inject constructor(
                     runCatching { usenetSourceSettings.read().addonsAbove }.getOrNull()
                 }
             }
-            val sourceOrder = com.nuvio.tv.core.usenet.BuiltInUsenetOrder.sourceOrder(installedAddons, usenetAddonsAbove)
+            val sourceOrder = serverStreams.sourceOrder(installedAddons, usenetAddonsAbove)
             autoPlayInstalledAddonNames = installedAddonOrder.toSet()
             val directDebridSourceNames = emptyList<String>()
             val directDebridAvailable = false
@@ -694,7 +694,7 @@ class StreamScreenViewModel @Inject constructor(
                 // match it immediately on every emission without waiting for all addons.
                 // When a persisted filename is available, prefer binge group + filename first.
                 val earlyBingeGroupMatch = if (!autoPlayHandledForSession && !resolvedAutoPlayTarget && persistedBingeGroup != null &&
-                    com.nuvio.tv.livetv.ondemand.OnDemandFirst.pick(allStreams, playerSettings.streamAutoPlayMode, playerSettings.streamQualityRules, playerSettings.streamLowQualityGroups) == null
+                    com.nuvio.tv.data.mediaserver.PlayFirst.pick(allStreams, playerSettings.streamAutoPlayMode, playerSettings.streamQualityRules, playerSettings.streamLowQualityGroups) == null
                 ) {
                     val nextFilename = if (persistedFilename != null) {
                         val extracted = com.nuvio.tv.core.player.FilenameEpisodeMatcher.extractSeasonEpisode(persistedFilename)
@@ -1072,7 +1072,7 @@ class StreamScreenViewModel @Inject constructor(
             val timeoutMs = playerSettings.streamAutoPlayTimeoutSeconds * 1_000L
             if (!downloadMode && PlayerSettings.isBoundedTimeout(playerSettings.streamAutoPlayTimeoutSeconds)) {
                 // Fork: not the whole time when a good source is there already (EarlyAutoPlay.kt).
-                if (directFlowActive) com.nuvio.tv.core.player.EarlyAutoPlay.awaitGoodSource(timeoutMs, playerSettings, { installedAddonOrder }) { lastSuccessData }
+                if (directFlowActive) com.nuvio.tv.core.player.EarlyAutoPlay.awaitGoodSource(timeoutMs, playerSettings, { sourceOrder - com.nuvio.tv.core.usenet.BuiltInUsenetService.GROUP_NAME }) { lastSuccessData }
                 else delay(timeoutMs)
             }
             timeoutElapsed = true

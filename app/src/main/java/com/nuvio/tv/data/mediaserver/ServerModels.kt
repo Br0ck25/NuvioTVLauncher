@@ -54,7 +54,9 @@ data class ServerConnection(
     val libraries: List<ServerLibrary> = emptyList(),
     val enabled: Boolean = true,
     val useCatalogMetadata: Boolean = false,
-    val importWatchState: Boolean = false
+    val importWatchState: Boolean = false,
+    /** What stands above it in the Add-ons list ([SourceRows]); null until it is moved. */
+    val addonsAbove: List<String>? = null
 ) {
     val selectedLibraries: List<ServerLibrary>
         get() = libraries.filter { it.selected }

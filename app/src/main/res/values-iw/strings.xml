@@ -3223,6 +3223,7 @@
     <string name="player_stream_fallback_exhausted">אין עוד זרמים תקינים. יש לבחור מקור אחר או לנסות שוב.</string>
     <string name="usenet_builtin_addon_title">Usenet מובנה</string>
     <string name="usenet_builtin_addon_desc">תוצאות מספקי ה-NNTP ומאינדקסרי ה-Newznab שלך. אפשר להזיז אותו כדי לבחור היכן הם מופיעים ברשימה.</string>
+    <string name="addon_server_desc">סרטים וסדרות בשרת %1$s שלך. בראש הרשימה הזו, הוא מופעל ראשון.</string>
     <string name="usenet_fallback">חלופה אוטומטית ב-Usenet</string>
     <string name="usenet_fallback_description">אם זרם Usenet נכשל, ינוסו מקורות Usenet הבאים עד מגבלת הניסיונות שהוגדרה. זרמי טורנט וזרמים אחרים אינם מתחלפים אוטומטית.</string>
 

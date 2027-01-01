@@ -3155,6 +3155,7 @@
     <string name="player_stream_fallback_exhausted">لا توجد بثوث أخرى تعمل. اختر مصدرًا آخر أو أعد المحاولة.</string>
     <string name="usenet_builtin_addon_title">Usenet المدمج</string>
     <string name="usenet_builtin_addon_desc">نتائج من مزوّدي NNTP ومفهرسي Newznab الخاصين بك. انقله لتحديد موضع عرضه في القائمة.</string>
+    <string name="addon_server_desc">الأفلام والمسلسلات على خادم %1$s لديك. في أعلى هذه القائمة، يُشغَّل أولًا.</string>
     <string name="usenet_fallback">الرجوع التلقائي إلى Usenet</string>
     <string name="usenet_fallback_description">إذا فشل بث Usenet، جرّب مصادر Usenet التالية حتى حد المحاولات الذي ضبطته. بثوث التورنت وغيرها لا تتبدل تلقائيًا أبدًا.</string>
     <string name="random_episode_title">تشغيل عشوائي</string>

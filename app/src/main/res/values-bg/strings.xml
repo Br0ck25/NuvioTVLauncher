@@ -3142,6 +3142,7 @@
     <string name="player_stream_fallback_exhausted">"Няма повече работещи потоци. Изберете друг източник или опитайте отново."</string>
     <string name="usenet_builtin_addon_title">"Вграден Usenet"</string>
     <string name="usenet_builtin_addon_desc">"Резултати от вашите NNTP доставчици и Newznab индексатори. Преместете го, за да изберете къде да се показват."</string>
+    <string name="addon_server_desc">Филми и сериали от твоя сървър %1$s. Най-горе в този списък се пуска първи.</string>
     <string name="usenet_fallback">"Автоматичен резервен Usenet"</string>
     <string name="usenet_fallback_description">"Ако Usenet поток не успее, се опитват следващите Usenet източници до зададения лимит. Торентите и другите потоци никога не се сменят автоматично."</string>
     <string name="autosync_status_title">"Състояние на Auto Sync"</string>

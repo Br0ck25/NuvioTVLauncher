@@ -3111,6 +3111,7 @@
     <string name="player_stream_fallback_exhausted">Không còn luồng hoạt động. Vui lòng chọn nguồn khác hoặc thử lại.</string>
     <string name="usenet_builtin_addon_title">Usenet tích hợp sẵn</string>
     <string name="usenet_builtin_addon_desc">Kết quả từ các nhà cung cấp NNTP và trình chỉ mục Newznab của riêng bạn. Di chuyển mục này để chọn vị trí hiển thị trong danh sách.</string>
+    <string name="addon_server_desc">Phim và chương trình trên máy chủ %1$s của bạn. Ở đầu danh sách này, máy chủ được phát trước.</string>
     <string name="usenet_fallback">Tự động dự phòng Usenet</string>
     <string name="usenet_fallback_description">Nếu một luồng Usenet gặp lỗi, tự động thử các nguồn Usenet tiếp theo trong giới hạn số lần đã thiết lập. Các luồng Torrent và nguồn khác sẽ không bao giờ tự động chuyển.</string>
     <string name="random_episode_title">Phát ngẫu nhiên</string>

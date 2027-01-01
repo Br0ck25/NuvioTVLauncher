@@ -3124,6 +3124,7 @@
     <string name="player_stream_fallback_exhausted">Nessuno stream funzionante. Scegli un\'altra sorgente o riprova.</string>
     <string name="usenet_builtin_addon_title">Usenet integrato</string>
     <string name="usenet_builtin_addon_desc">Risultati dai tuoi provider NNTP e indexer Newznab. Spostalo per scegliere dove vengono elencati.</string>
+    <string name="addon_server_desc">Film e serie sul tuo server %1$s. In cima a questo elenco viene riprodotto per primo.</string>
     <string name="usenet_fallback">Fallback Usenet automatico</string>
     <string name="usenet_fallback_description">Se uno stream Usenet non funziona, prova le sorgenti Usenet successive fino al limite di tentativi configurato. Gli stream torrent e gli altri non cambiano mai automaticamente.</string>
     <string name="autosync_status_title">Stato sincronizzazione automatica</string>

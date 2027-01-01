@@ -1,6 +1,9 @@
 package com.nuvio.tv.data.mediaserver
 
 import com.nuvio.tv.core.debrid.DebridStreamFormatter
+import com.nuvio.tv.core.usenet.BuiltInUsenetOrder
+import com.nuvio.tv.core.usenet.BuiltInUsenetService
+import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.domain.model.DebridSettings
 import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.domain.model.StreamBehaviorHints
@@ -53,10 +56,20 @@ class ServerStreams @Inject constructor(
         return connections
             .filter { matcher.supports(it, request.kind) }
             .map { connection ->
-                source(connection, preferred = connection.useCatalogMetadata) {
+                source(connection, preferred = connection.addonsAbove?.isEmpty() ?: connection.useCatalogMetadata) {
                     matcher.match(connection, request, forceRefresh).flatMap { candidates(it, templates) }
                 }
             }
+    }
+
+    /** The sources' names in the order of the Add-ons list. A server that was never moved isn't in it: its results stay last, or first ([preferredSourceNames]). */
+    internal fun sourceOrder(addons: List<Addon>, usenetAddonsAbove: List<String>?): List<String> {
+        val urls = addons.map { it.baseUrl }
+        val rows = urls.toMutableList().apply { add(BuiltInUsenetOrder.index(urls, usenetAddonsAbove), SourceRows.USENET) }
+        val servers = repository.enabledConnections()
+        val names = addons.associate { it.baseUrl to it.displayName } + (SourceRows.USENET to BuiltInUsenetService.GROUP_NAME) +
+            servers.filter { it.addonsAbove != null }.associate { SourceRows.key(it) to repository.sourceLabel(it) }
+        return SourceRows.place(rows, servers).mapNotNull(names::get)
     }
 
     fun preferredSourceNames(type: String, videoId: String): Set<String> =

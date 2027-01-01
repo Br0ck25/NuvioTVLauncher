@@ -3247,6 +3247,7 @@
     <string name="player_stream_fallback_exhausted">"வேலை செய்யும் ஸ்ட்ரீம்கள் இனி இல்லை. வேறு மூலத்தைத் தேர்ந்தெடுக்கவும் அல்லது மீண்டும் முயலவும்."</string>
     <string name="usenet_builtin_addon_title">"உள்ளமைந்த Usenet"</string>
     <string name="usenet_builtin_addon_desc">"உங்கள் NNTP வழங்குநர்கள், Newznab இண்டெக்சர்களின் முடிவுகள். அவை பட்டியலில் எங்கு வர வேண்டும் என்பதற்கு இதை நகர்த்தவும்."</string>
+    <string name="addon_server_desc">உங்கள் %1$s சர்வரில் உள்ள படங்களும் தொடர்களும். இந்தப் பட்டியலின் மேலே இருந்தால், இது முதலில் இயங்கும்.</string>
     <string name="usenet_fallback">"தானியங்கி Usenet மாற்றுவழி"</string>
     <string name="usenet_fallback_description">"Usenet ஸ்ட்ரீம் தோல்வியடைந்தால், அமைத்த முயற்சி வரம்பு வரை அடுத்த Usenet மூலங்களை முயல். Torrent, பிற ஸ்ட்ரீம்கள் ஒருபோதும் தானாக மாறாது."</string>
     <string name="random_episode_title">"கலக்கி இயக்கு"</string>
