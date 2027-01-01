@@ -10,17 +10,23 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performSemanticsAction
 import com.nuvio.tv.core.qr.QrCodeGenerator
 import com.nuvio.tv.domain.model.AppSkin
+import com.nuvio.tv.mobile.MobileMode
+import com.nuvio.tv.ui.components.picture
+import com.nuvio.tv.ui.testing.Screens
 import com.nuvio.tv.ui.testing.asTelevision
 import com.nuvio.tv.ui.testing.assertNothingCutOff
+import com.nuvio.tv.ui.testing.assertTapsFit
 import com.nuvio.tv.ui.theme.MyTheme
 import com.nuvio.tv.ui.theme.NuvioSkins
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.theme.ThemeFile
 import com.nuvio.tv.ui.theme.UserTheme
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule
@@ -38,6 +44,8 @@ class ThemeUploadPageTest {
     private val mine = MyTheme("a", UserTheme("Midnight", "Sam", NuvioSkins.spec(AppSkin.GLASS)))
 
     @Before fun tv() { asTelevision() }
+
+    @After fun after() { MobileMode.touchscreen = null; MobileMode.phoneDevice = false }
 
     /** OK on a row; a TV has no finger. */
     private fun press(row: String) = compose.onAllNodes(hasText(row) and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
@@ -77,6 +85,21 @@ class ThemeUploadPageTest {
     fun `a TV can open the page too`() {
         compose.setContent { NuvioTheme { ThemeUploadPage(ThemeUpload(address = "http://192.168.1.20:8114"), onClose = {}) } }
         compose.onNodeWithText("Open").assertIsDisplayed()
+    }
+
+    /** A phone can't scan its own screen. */
+    @Test
+    @Config(qualifiers = Screens.PHONE)
+    fun `a phone opens the page from its address`() {
+        MobileMode.touchscreen = true
+        MobileMode.phoneDevice = true
+        compose.setContent { NuvioTheme { ThemeUploadPage(ThemeUpload(QrCodeGenerator.generate("x"), "http://192.168.100.200:8114/uhbq9q7c"), onClose = {}) } }
+        compose.waitForIdle()
+        compose.picture("theme address phone")
+        compose.assertTapsFit()
+        compose.onNodeWithContentDescription("Back").assertDoesNotExist()
+        press("192.168.100.200:8114/uhbq9q7c")
+        compose.onNodeWithContentDescription("Back").assertExists()
     }
 
     @Test

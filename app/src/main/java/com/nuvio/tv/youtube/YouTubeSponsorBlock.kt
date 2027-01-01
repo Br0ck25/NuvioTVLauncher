@@ -9,6 +9,9 @@ import android.widget.Toast
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.Icons
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.tv.material3.Text
 import androidx.compose.runtime.Composable
@@ -120,7 +123,7 @@ class SponsorBlockSession(context: Context, private val videoId: String) {
         if (highlight != null && !highlightDone) {
             if (highlightOfferUntilMs < 0) highlightOfferUntilMs = positionMs + HIGHLIGHT_OFFER_MS
             if (positionMs < highlightOfferUntilMs && positionMs < highlight - HIGHLIGHT_MIN_MS) {
-                SponsorBlockUi.show(SponsorBlockUi.Prompt(labelOf(NuTubeSponsorChoices.HIGHLIGHT), highlight = true)) {
+                SponsorBlockUi.show(SponsorBlockUi.Prompt(labelOf(NuTubeSponsorChoices.HIGHLIGHT), highlight = true), onDismiss = { highlightDone = true }) {
                     highlightDone = true
                     SponsorBlockUi.clear()
                     seek(highlight)
@@ -146,15 +149,25 @@ object SponsorBlockUi {
 
     @Volatile private var accept: (() -> Unit)? = null
 
-    fun show(prompt: Prompt, onAccept: () -> Unit) {
+    @Volatile private var dismiss: (() -> Unit)? = null
+
+    fun show(prompt: Prompt, onDismiss: (() -> Unit)? = null, onAccept: () -> Unit) {
         accept = onAccept
+        dismiss = onDismiss
         if (_label.value != prompt) _label.value = prompt
     }
 
     fun clear() {
         if (accept == null && _label.value == null) return
         accept = null
+        dismiss = null
         _label.value = null
+    }
+
+    /** The card's X: it doesn't come back for this video. */
+    fun dismiss() {
+        dismiss?.invoke()
+        clear()
     }
 
     val isShowing: Boolean get() = _label.value != null
@@ -172,15 +185,19 @@ object SponsorBlockUi {
 fun BoxScope.SponsorSkipCard() {
     val label by SponsorBlockUi.label.collectAsState()
     val prompt = label ?: return
-    Column(
+    val closes = prompt.highlight && com.nuvio.tv.mobile.rememberIsPhoneDevice()
+    Row(
         Modifier
             .align(Alignment.BottomStart)
             .padding(start = 32.dp, bottom = 110.dp)
             .skinPanel(RoundedCornerShape(NuvioTheme.radii.md), border = null, kind = SkinPanelKind.OVER_VIDEO)
             .mobileTap(onClick = { SponsorBlockUi.accept() })
-            .padding(horizontal = 16.dp, vertical = 10.dp)
-    ) {
+            .padding(start = 16.dp, end = if (closes) 0.dp else 16.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) { Column(Modifier.padding(vertical = 10.dp)) {
         Text(if (prompt.highlight) stringResource(R.string.nutube_sb_jump_prompt) else stringResource(R.string.nutube_skip_prompt, prompt.label), color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary, style = androidx.tv.material3.MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
         if (com.nuvio.tv.mobile.keyHintsShown) Text(stringResource(R.string.nutube_press_ok), color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextSecondary, style = androidx.tv.material3.MaterialTheme.typography.labelMedium)
+        }
+        if (closes) com.nuvio.tv.mobile.MobilePlayerButton(Icons.Default.Close, stringResource(R.string.action_close), { SponsorBlockUi.dismiss() }, Modifier, size = NuvioTheme.spacing.xxxl)
     }
 }

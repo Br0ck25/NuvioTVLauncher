@@ -30,25 +30,12 @@ class NuTubePhoneExtrasTest {
     }
 
     @Test
-    fun `a like shows at once, waits for its answer, and goes back when it fails`() {
-        val likes = QuickLikes()
-        assertEquals(true, likes.flip("v"))
-        assertNull(likes.flip("v"))
-        likes.sent("v", on = true, ok = true)
-        assertTrue(likes.of("v"))
-        assertEquals(false, likes.flip("v"))
-        likes.sent("v", on = false, ok = false)
-        assertTrue(likes.of("v"))
-    }
-
-    @Test
-    fun `another account starts without the likes`() {
-        val likes = QuickLikes()
-        likes.use("one"); likes.flip("v"); likes.sent("v", on = true, ok = true)
-        likes.use(null); likes.use("one")
-        assertTrue(likes.of("v"))
-        likes.use("two")
-        assertFalse(likes.of("v"))
+    fun `Jump to Highlight goes away with its X`() {
+        var gone = false
+        SponsorBlockUi.show(SponsorBlockUi.Prompt("Highlight", highlight = true), onDismiss = { gone = true }) { }
+        SponsorBlockUi.dismiss()
+        assertTrue(gone)
+        assertFalse(SponsorBlockUi.isShowing)
     }
 
     @Test

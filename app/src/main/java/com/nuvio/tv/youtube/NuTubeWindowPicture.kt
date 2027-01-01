@@ -170,7 +170,12 @@ internal fun NuTubeWindowPicture(videoId: String) {
     // The video's still until its picture is there, instead of an empty window: the last one the player showed, when the
     // video came from there (NuTubeHandoff).
     LaunchedEffect(together) { if (together) NuTubeHandoff.frameDone(videoId) }
-    if (together) return
+    if (!together) NuTubeStill(videoId)
+}
+
+/** [videoId]'s last picture in the player, or its thumbnail, while the window has none of its own. */
+@Composable
+internal fun NuTubeStill(videoId: String) {
     val last = NuTubeHandoff.frameFor(videoId)
     if (last != null) Image(last, contentDescription = null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize().background(Color.Black)) // theme-check: ok: behind a video
     else AsyncImage("https://i.ytimg.com/vi/$videoId/hqdefault.jpg", contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())

@@ -162,6 +162,55 @@ class MuiCalendarPageTest {
         }
     }
 
+    private fun entry(title: String, day: Long, hour: Int, kind: CalendarKind = CalendarKind.EPISODE): CalendarEntry {
+        val on = java.time.LocalDate.now().plusDays(day)
+        return CalendarEntry(
+            key = title, kind = kind, contentId = title, type = "series", title = title, poster = null, background = null, day = on,
+            airMs = on.atTime(hour, 0).atZone(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli(),
+        )
+    }
+
+    private fun box(title: String) = compose.onNode(hasText(title) and androidx.compose.ui.test.hasClickAction()).fetchSemanticsNode().boundsInRoot
+
+    @Composable
+    private fun Agenda(entries: List<CalendarEntry>) = NuvioTheme { MuiTheme { MuiScale {
+        val first = androidx.compose.runtime.remember { androidx.compose.ui.focus.FocusRequester() }
+        MuiAgenda(entries, emptyList(), false, false, first, 0, null, { CalendarLiveStatus() }, {}) {}
+    } } }
+
+    private val upNext get() = compose.onAllNodes(hasText(text(R.string.mpb_up_next).uppercase(), substring = true)).fetchSemanticsNodes().size
+
+    @Test
+    @Config(qualifiers = PHONE)
+    fun `an upright phone has the TV's rows and card size, without the banner`() {
+        compose.setContent { Agenda(listOf(entry("Second", 1, 20), entry("First", 1, 9), entry("Far off", 9, 9))) }
+        settle()
+        val (first, second, later) = listOf("First", "Second", "Far off").map(::box)
+        assertEquals("side by side", first.top, second.top, 1f)
+        assertTrue("in order", second.left >= first.right)
+        assertTrue("the later ones are a row below", later.top >= first.bottom && later.left == first.left)
+        assertEquals("as wide as the other pages' cards", com.nuvio.tv.livetv.ui.homeWideCardSize(126).width.value * compose.density.density, first.width, 2f)
+        assertEquals(0, upNext)
+        compose.assertTapsFit()
+    }
+
+    @Test
+    fun `the TV keeps its banner`() {
+        compose.setContent { Agenda(listOf(entry("First", 1, 9), entry("Second", 1, 20))) }
+        settle()
+        assertEquals(1, upNext)
+    }
+
+    @Test
+    @Config(qualifiers = PHONE)
+    fun `a phone's month lists a day's games last, as the TV does`() {
+        compose.setContent { NuvioTheme { MuiTheme { MuiScale {
+            MuiMonthPhone(listOf(entry("The game", 0, 9, CalendarKind.GAME), entry("The show", 0, 20)), false, { CalendarLiveStatus() }, {}) {}
+        } } } }
+        settle()
+        assertTrue(box("The show").right <= box("The game").left)
+    }
+
     private fun schedule(id: String, day: Int) = RecordingSchedule(
         id = id, channel = ChannelSnapshot("k", "s", "FX", null, "http://x", emptyMap(), null), title = id, episode = null, description = null,
         startMs = System.currentTimeMillis() + day * 86_400_000L, stopMs = System.currentTimeMillis() + day * 86_400_000L + 1_800_000L, useCatchup = false,

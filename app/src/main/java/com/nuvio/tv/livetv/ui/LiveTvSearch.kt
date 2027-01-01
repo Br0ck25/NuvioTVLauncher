@@ -295,6 +295,8 @@ fun LiveTvSearchRow(
     posterCardStyle: com.nuvio.tv.ui.components.PosterCardStyle = com.nuvio.tv.ui.components.PosterCardDefaults.Style
 ) {
     if (results.hits.isEmpty()) return
+    // As far in as the page's other rows.
+    val edge = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, NuvioTheme.spacing.lg)
     var menuFor by remember { mutableStateOf<LiveSearchHit?>(null) }
     menuFor?.let { hit ->
         results.viewModel?.let { vm -> ChannelQuickMenu(hit.channel, vm, program = hit.program, onDismiss = { menuFor = null }) }
@@ -334,7 +336,7 @@ fun LiveTvSearchRow(
     }
     Column(modifier = modifier.fillMaxWidth()) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(start = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xxxl, bottom = NuvioTheme.spacing.md),
+            modifier = Modifier.fillMaxWidth().padding(start = edge, end = edge, bottom = NuvioTheme.spacing.md),
             verticalAlignment = Alignment.CenterVertically
         ) {
             androidx.tv.material3.Text(
@@ -358,15 +360,15 @@ fun LiveTvSearchRow(
             LazyRow(
                 modifier = Modifier.pageRowFade(row),
                 state = row,
-                contentPadding = PaddingValues(start = NuvioTheme.spacing.xxxl, end = 200.dp),
+                contentPadding = PaddingValues(start = edge, end = 200.dp),
                 horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
             ) {
                 itemsIndexed(results.hits, key = { _, h -> h.channel.key }) { index, _ -> cardFor(index, "posters", index < 1)() }
             }
         } else {
-            val cols = if (view == "list") 1 else WIDE_COLUMNS
+            val cols = if (view == "list" || com.nuvio.tv.mobile.rememberUprightLayout()) 1 else WIDE_COLUMNS // Three across an upright phone leave two letters of a title
             Column(
-                modifier = Modifier.fillMaxWidth().padding(start = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xxxl),
+                modifier = Modifier.fillMaxWidth().padding(start = edge, end = edge),
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
             ) {
                 (0 until count).chunked(cols).forEach { rowIdx ->

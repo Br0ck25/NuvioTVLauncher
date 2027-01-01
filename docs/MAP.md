@@ -494,7 +494,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NowPlayingControls.kt`: NowPlayingControl, NowPlayingControls
 - `NuTubeAutoSignIn.kt`: NuTubeAutoSignIn(), NuTubeAutoSignInState
 - `PipWindow.kt`: PipSpot, PipSize, PipControl, PipWindow
-- `PipWindowHost.kt`: PipWindowHost(), PipFrame(), PipSizeSettingRow()
+- `PipWindowHost.kt`: PipWindowHost(), PipFrame(), GROW_MS, PipSizeSettingRow()
 - `PlayerWindow.kt`: PlayerWindow, PlayerWindowPicture()
 - `SettingsCategoryLaunch.kt`: SettingsCategoryLaunch
 - `SherpaRuntime.kt`: SherpaRuntime
@@ -516,7 +516,7 @@ shared helpers: `docs/HELPERS.md`.
 - `CalendarRepositoryRecording.kt`: isRecording(), record(), channelOf(), channelFor(), episodeKey(), channelsOf(), bestHit(), recordingOf(), recordingById(), recordingUrl(), +7
 - `CalendarType.kt`: CalendarType
 - `MuiCalGamePicture.kt`: muiGameTitle(), MuiCalGameArt()
-- `MuiCalendarPhone.kt`: MuiCalGroup, MuiCalPhoneCards(), MuiWeekPhone(), MuiMonthPhone()
+- `MuiCalendarPhone.kt`: MuiWeekPhone(), MuiMonthPhone()
 
 ## tv/livetv/crash
 
@@ -604,6 +604,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiCrestEdge.kt`: drawCrest(), CrestEdge(), MovingCrests()
 - `MuiFullScreenExit.kt`: MuiFullScreenExit
 - `MuiGamePageInfo.kt`: infoTab(), playersTab(), chanceTab()
+- `MuiGamePreTeam.kt`: PreTeam()
 - `MuiGlass.kt`: MuiStage, GuideStageArt(), GuideBackdropArt(), teamLight(), guidePanel(), guideGroupsGap
 - `MuiGuideInfoPanel.kt`: MuiShowInfo, rememberMuiShowInfo(), GuideInfoPanel()
 - `MuiGuideNameColumn.kt`: GuideNameMarks, guideNameWidth(), GuideNameCell()
@@ -828,7 +829,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileHold.kt`: mobileHold(), HoldMoved, stopsAMovingList(), HOLD_MS
 - `MobileHomeHero.kt`: MobileHeroRatings, MobileHomeHero()
 - `MobileHomeRows.kt`: LocalMobileSeeAll, MobileRowArrow(), LocalMobileNoHero
-- `MobileHomeTop.kt`: MobileHomeTop(), underHomeTop()
 - `MobileLinkSignIn.kt`: MobileLinkSignIn()
 - `MobileMenuPill.kt`: rememberMenuPillAlways(), LocalPageHasPill, LocalBackBesidePill, backBesidePill(), PILL_GAP_DISCOVER, PILL_GAP_NUTUBE, besideMenuPill(), underMenuPill(), menuLook(), besideSystemButtons(), +1
 - `MobileMode.kt`: MobileMode, rememberIsMobileView(), rememberIsCompact(), rememberMultiviewOffered(), TABLET_DP, rememberIsPhoneDevice(), rememberMenuBlurs()
@@ -838,7 +838,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileNuTubeControls.kt`: MobilePlayerMenuItem, MobileNuTubeActions, MobileNuTubeControls(), nuTubeMenu(), MobileThinProgress(), MobilePipControls(), MobilePipProgress()
 - `MobileNuTubeFeed.kt`: MobileNuTubePages(), NUTUBE_EDGE
 - `MobileNuTubePreviews.kt`: NuTubePhonePreviews, NuTubePhonePreviewsRow(), NuTubePhonePreviewsSwitch(), PreviewSpot, previewPick(), rememberPreviewKey()
-- `MobileNuTubeYours.kt`: NuTubeDownloadsRow(), LibraryHeading(), LibraryCards(), NuTubePictureButton(), QuickLike()
+- `MobileNuTubeYours.kt`: NuTubeDownloadsRow(), LibraryHeading(), LibraryCards(), NuTubePictureButton()
 - `MobileOverlayList.kt`: OverlayTouch, MobileOverlayTouch(), overlayTap(), mobileTapBeside(), mobileTapWithin(), MobileMenuBackdrop()
 - `MobilePip.kt`: mobilePipFraction(), mobilePipDrag()
 - `MobilePipPinch.kt`: pipShare(), mobilePipPinch()
@@ -859,7 +859,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileSignIn.kt`: MobileSignIn()
 - `MobileSourcesLayout.kt`: MobileSourcesLayout(), mobileSourcesPadding()
 - `MobileStatusBar.kt`: rememberStatusBarShown(), KeepStatusBar()
-- `MobileStatusBarRoom.kt`: LocalStatusBarRoom, behindStatusBar(), pageBackground()
+- `MobileStatusBarRoom.kt`: LocalStatusBarRoom, behindStatusBar(), pageBackground(), homeTopRoom()
 - `MobileSynopsisPage.kt`: MobileSynopsisPage()
 - `MobileTabSwipe.kt`: tabStep(), TabPull, TabsComing, mobileTabSwipe()
 - `MobileThemeMaker.kt`: MobileThemeMaker()
@@ -881,6 +881,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTvWatchParty.kt`: TvWatchPartyPage(), PartyOption(), PartyNote()
 - `MobileUnderBar.kt`: runsUnderBar(), PageLift, LocalPageLift, EndsAboveBar(), barEndRoom(), StartsClearOfBar(), standsOnBar(), MobileFootedPage(), liftsOverBar()
 - `MobileWelcome.kt`: MobileWelcome(), MobilePromoPage(), WideTouchButton()
+- `NuTubeSoundFoot.kt`: NuTubeSoundFoot()
 - `PhoneBoxLink.kt`: BoxControl, PhoneBoxLink
 - `PhoneEdge.kt`: PHONE_EDGE, phoneEdge(), unscaled()
 - `PhoneLeave.kt`: backKeepsPhoneOpen()
@@ -1219,7 +1220,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerVideoZoom.kt`: changeVideoZoom(), loadRememberedVideoZoom()
 - `PlayerRuntimeControllerWatchProgress.kt`: startWatchProgressSaving(), stopWatchProgressSaving(), saveWatchProgressIfNeeded(), saveWatchProgress(), getEffectiveDuration(), isShortPlaceholderStream(), currentWatchProgress(), saveWatchProgressInternal(), saveCloudLibraryProgress(), currentPlaybackProgressPercent()
 - `PlayerSecondSubtitles.kt`: selectSecondAddonSubtitle(), stopSecondAddonSubtitle(), renderSecondCuesAtCurrentPosition(), attachSecondSubtitleView(), showSecondSubtitle(), relayoutSecondSubtitle(), secondLineBottomFraction(), SecondSubtitleEvent, onSecondSubtitleEvent()
-- `PlayerSourceListView.kt`: PlayerSourceListView, prepareSourceList(), orderedSources(), viewSources(), chooseSourceList(), rememberSourceControls()
+- `PlayerSourceListView.kt`: PlayerSourceListView, prepareSourceList(), orderedSources(), viewSources(), showSourceView(), chooseSourceList(), rememberSourceControls()
 - `PlayerSubtitleLift.kt`: SubtitleLiftEffect(), StyledSubtitleOverlayHost()
 - `PlayerSubtitleMemory.kt`: SubtitleMemory, loadRememberedSubtitles(), subtitleMemory(), rememberSubtitlesOff(), rememberSubtitlesOn(), startSubtitleLanguage(), startSubtitleTargets(), subtitlesOffInSettings()
 - `PlayerSubtitleRtlStats.kt`: PlayerSubtitleRtlStats
@@ -1425,7 +1426,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/stream
 
-- `LastUsedStreamBadge.kt`: rememberLastUsedStreamIndex(), findLastUsedStreamIndex(), LastUsedStreamBadge(), StreamBadge(), rememberLastUsedStream()
+- `LastUsedStreamBadge.kt`: rememberLastUsedStreamIndex(), findLastUsedStreamIndex(), LastUsedStreamBadge(), StreamHistoryBadge(), StreamBadge(), rememberLastUsedStream()
 - `StreamBestPick.kt`: StreamBestPickViewModel, StreamBestPickCard()
 - `StreamListFilterMenu.kt`: StreamListWordsViewModel, StreamListControls, StreamListFilterButton(), SourceChipsRow(), StreamListFilterDialog(), NoStreamMatches(), label
 - `StreamMixPick.kt`: forMixPick()
@@ -1494,7 +1495,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubePlayerRow.kt`: NuTubePlayerRowSource, LocalNuTubePlayerRow, playerRowVideos(), playerRowFor(), NuTubePlayerRow()
 - `NuTubePullRefresh.kt`: pullRefresh(), samePage()
 - `NuTubeQueue.kt`: NuTubeQueue, rememberNuTubeQueue(), withQueue(), rememberWithQueue(), NuTubeQueueTitle(), KeepQueueFocus(), ShowNewQueue(), NuTubeQueueRows(), NuTubeQueueMenu(), nuTubeHoldOk()
-- `NuTubeQuickActions.kt`: QuickLikes, quickLike(), NuTubeFeedComments()
+- `NuTubeQuickActions.kt`: NuTubeFeedComments()
 - `NuTubeRelatedPage.kt`: NuTubeRelatedPage(), RelatedGrid(), relatedPageRows(), withMore(), onDownKey()
 - `NuTubeRepeat.kt`: NuTubeRepeat
 - `NuTubeRisingSheet.kt`: RisingSheet, NuTubeRisingSheet(), SheetTitle(), nuTubeSideRoom()
@@ -1520,7 +1521,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeUpright.kt`: NuTubeUpright, NuTubeUprightSettingRow(), LocalNuTubeUpright, NuTubeUprightFrame(), NuTubeUprightOver(), NuTubePanelPlayButton(), NuTubeUprightPanelRoom()
 - `NuTubeUprightPage.kt`: NuTubeUprightActions, NuTubeUprightPage(), shareLink(), SubscribeButton(), IconAction(), ChapterLine()
 - `NuTubeWatchSettingRows.kt`: NuTubeSponsorChoiceRows(), NuTubeStillWatchingSettingRow(), NuTubeHiddenRowsSettingRow()
-- `NuTubeWindowPicture.kt`: PictureStep, FIRST_LEAD_MS, MOST_LEAD_MS, nextLead(), pictureStep(), NuTubeWindowPicture()
+- `NuTubeWindowPicture.kt`: PictureStep, FIRST_LEAD_MS, MOST_LEAD_MS, nextLead(), pictureStep(), NuTubeWindowPicture(), NuTubeStill()
 - `NuTubeYours.kt`: YtYours, isLibrary, isFiltered, openYours(), libraryRows(), checkBell(), bellHasNew()
 - `RefusedLinksPolicy.kt`: RefusedLinksPolicy
 - `ShortsMore.kt`: SHORTS_BUTTONS_ROOM, SHORTS_PROGRESS_UP, ShortsSubscribe(), ShortsButtons(), ShortsMoreMenu(), ShortsChannel(), ShortsProgress(), ShortsButton()
@@ -1788,6 +1789,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/data/local
 
+- `BadStreamLinksTest.kt`: BadStreamLinksTest
 - `DiscoverMixStoreTest.kt`: DiscoverMixStoreTest
 - `DiscoverStoreGenreRowsTest.kt`: DiscoverStoreGenreRowsTest
 - `DiscoverStoreSyncTest.kt`: DiscoverStoreSyncTest
@@ -2060,7 +2062,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileGuidePanelTest.kt`: MobileGuidePanelTest
 - `MobileHoldTest.kt`: MobileHoldTest
 - `MobileHomeHeroTest.kt`: MobileHomeHeroTest
-- `MobileHomeTopTest.kt`: MobileHomeTopTest
 - `MobileNoHighlightTest.kt`: MobileNoHighlightTest
 - `MobileNuTubeLiveTest.kt`: MobileNuTubeLiveTest
 - `MobileNuTubeTest.kt`: MobileNuTubeTest
@@ -2080,6 +2081,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTvRemoteTest.kt`: MobileTvRemoteTest
 - `MobileTvWatchPartyTest.kt`: MobileTvWatchPartyTest
 - `MobileUnderBarTest.kt`: UnderBar(), MobileUnderBarTest
+- `MobileUprightArrowTest.kt`: MobileUprightArrowTest
 - `MobileWelcomeTest.kt`: MobileWelcomeTest
 - `OpensRemoteTest.kt`: OpensRemoteTest
 - `PhoneCleanUpsTest.kt`: PhoneCleanUpsTest
@@ -2679,6 +2681,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicTiles.kt`: MusicTabTitle(), MusicTallCard(), MusicTallCardRow(), MusicCompactGrid(), MusicTileGrid(), MusicMixTile(), MusicLayoutShelf()
 - `MusicType.kt`: MusicType
 - `MusicVideoSession.kt`: hasMusicVideo(), musicVideoTarget(), musicVideoPlace(), MusicVideoSession
+- `PlainSoundSelector.kt`: PlainSoundSelector, changedSounds()
 - `SpotifyLoginActivity.kt`: SpotifyLoginActivity, isGoogleSignIn()
 
 ## music-tv/kotlin/com/nuvio/tv/music/spotifyweb
@@ -2749,6 +2752,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicTypingTest.kt`: MusicTypingTest
 - `MusicUprightTest.kt`: MusicUprightTest, MusicUprightSmallTest, MusicUprightTabletTest
 - `MusicVideoSessionTest.kt`: MusicVideoSessionTest
+- `PlainSoundSelectorTest.kt`: PlainSoundSelectorTest
 - `SpotifyLibraryTest.kt`: SpotifyLibraryTest
 
 ## opening-sound
@@ -3805,7 +3809,7 @@ shared helpers: `docs/HELPERS.md`.
 - `CalendarScreen.kt`: focusRing(), homeMark(), cardFocus(), keepFocusIn(), CalendarScreen()
 - `CalendarSources.kt`: CalendarSources
 - `CalendarViewModel.kt`: CalendarViewModel
-- `MuiCalendar.kt`: MuiCalFilter, MuiCalTabItem, MuiCalRow, MuiCalSection, MuiCalendarChrome(), MuiCalEmpty(), muiAirTime(), muiTag(), muiSubtitle(), muiRow(), +14
+- `MuiCalendar.kt`: MuiCalFilter, MuiCalTabItem, MuiCalRow, MuiCalSection, MuiCalendarChrome(), MuiCalEmpty(), muiAirTime(), muiTag(), muiSubtitle(), muiRow(), +16
 
 ## tv/livetv/crash
 

@@ -459,7 +459,7 @@ internal fun NavGraphBuilder.playerDestination(
         // Background audio or picture-in-picture: the player closes and the video carries on (once it has started).
         val carryOn: ((com.nuvio.tv.youtube.NuTubeBackground.CarryOn) -> Unit)? = if (upNextVideoId != null) ({ mode ->
             val sound = mode == com.nuvio.tv.youtube.NuTubeBackground.CarryOn.AUDIO
-            // A TV's window: the same player goes on, only its picture moves.
+            // The window: the same player goes on, only its picture moves.
             if (!sound && com.nuvio.tv.launcher.PlayerWindow.shrink(playerContext, upNextPlayerVm)) {
                 MusicVideoSession.end()
             } else if (upNextPlayerVm.playbackTimeline.value.duration > 0) {
@@ -579,7 +579,7 @@ internal fun NavGraphBuilder.playerDestination(
                     // A page picked in the phone's bar: the video goes on in the small window, as with Back.
                     val leave by androidx.compose.runtime.rememberUpdatedState {
                         if (carryOn != null && com.nuvio.tv.mobile.PhonePip.onLeaving(playerContext) && upNextPlayerVm.playbackTimeline.value.duration > 0) {
-                            com.nuvio.tv.youtube.NuTubeBackground.shrunk(playerContext, playerUi.isPlaying)
+                            com.nuvio.tv.youtube.NuTubeBackground.shrunk(playerContext, upNextPlayerVm)
                             carryOn(com.nuvio.tv.youtube.NuTubeBackground.CarryOn.WINDOW)
                         } else navController.popBackStack()
                     }

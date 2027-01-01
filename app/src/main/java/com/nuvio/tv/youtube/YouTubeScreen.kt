@@ -311,7 +311,8 @@ fun YouTubeScreen(
 
     // Back goes up from a channel, playlist or search before it leaves the page.
     BackHandler(enabled = state.subTitle == null && !search.suggestionsOpen && !search.expanded && !sidebarExpanded) { openNuvioSidebar() }
-    com.nuvio.tv.mobile.MobileInnerPage(state.subTitle != null, beside = upright)
+    // The Library's lists are its tabs on a phone: another one is a tap away.
+    com.nuvio.tv.mobile.MobileInnerPage(state.subTitle != null && !(inBar && state.openList() != null), beside = upright)
     com.nuvio.tv.mobile.StartsClearOfBar(listOf(state.tab, state.subTitle, state.channel?.id, state.channel?.tab))
     val lineStart = if (com.nuvio.tv.mobile.LocalBackInTopLine.current) com.nuvio.tv.mobile.BACK_IN_LINE else CARD_EDGE - CHIP_FOCUS_GAP
     BackHandler(enabled = state.subTitle != null) {
@@ -437,7 +438,6 @@ fun YouTubeScreen(
                 if (upright) searchBox()
                 // Your YouTube profile picture shows who is signed in; the quick settings open round it.
                 val profilePicture = atTop.picture
-                LaunchedEffect(account.accountName) { viewModel.likes.use(account.accountName) }
                 var settingsOpen by remember { mutableStateOf(false) }
                 var profileBounds by remember { mutableStateOf(Rect.Zero) }
                 val ringRoom = with(contentDensity) { CHIP_FOCUS_GAP.toPx() }
@@ -495,7 +495,7 @@ fun YouTubeScreen(
         val swipe = if (state.subTitle == null) Modifier.mobileTabSwipe(swipeTabs.indexOf(state.tab), swipeTabs.size) { collapseSearch(); viewModel.selectTab(swipeTabs[it]) }
             else Modifier.mobileTabSwipe(channelTabs.indexOf(state.channel?.tab), channelTabs.size) { viewModel.selectChannelTab(channelTabs[it]) }
         val refreshing by viewModel.refreshing.collectAsState()
-        MobilePullRefresh(refreshing, viewModel::pullRefresh, Modifier.fillMaxSize().then(swipe)) { Content(
+        com.nuvio.tv.mobile.NuTubeSoundFoot { MobilePullRefresh(refreshing, viewModel::pullRefresh, Modifier.fillMaxSize().then(swipe)) { Content(
             page = state,
             account = account,
             viewModel = viewModel,
@@ -535,7 +535,7 @@ fun YouTubeScreen(
                     }
                 }
             }
-        ) }
+        ) } }
     }
     } // Box (channel backdrop)
     }

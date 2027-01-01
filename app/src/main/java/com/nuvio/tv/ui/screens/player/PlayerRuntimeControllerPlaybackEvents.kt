@@ -1159,12 +1159,7 @@ fun PlayerRuntimeController.onEvent(
             val keys = (com.nuvio.tv.core.player.PlaybackLinkCheck.lastArmedKeys() + listOfNotNull(playingUrlKey)).distinct()
             if (keys.isNotEmpty()) {
                 com.nuvio.tv.data.local.BadStreamLinks.markKeys(keys)
-                _uiState.update { s ->
-                    s.copy(
-                        sourceAllStreams = s.sourceAllStreams.filterNot { com.nuvio.tv.data.local.BadStreamLinks.isBad(it) },
-                        sourceFilteredStreams = s.sourceFilteredStreams.filterNot { com.nuvio.tv.data.local.BadStreamLinks.isBad(it) }
-                    )
-                }
+                showSourceView()
             }
         }
         PlayerEvent.OnDeadLinkPlayNextBest -> playNextBestMatchAfterDeadLink()

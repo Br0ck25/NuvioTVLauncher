@@ -21,6 +21,7 @@ LAYOUT = re.compile(r"\b(assertNothingCutOff|assertTapsFit|assertSameStart|asser
 # Pages whose tests draw the inside of the page, without its view model: what they call there.
 INSIDE = {
     "Home": ["ModernHomeContent"], "Discover": ["DiscoverScreen"], "Music": ["MusicHomeScreen"], "Settings": ["SettingsScreenHarness"],
+    "DiscoverCatalogs": ["ClassicDiscoverContent"],
     "Calendar": ["MuiCalendarChrome"], "OnDemand": ["MuiTidyBody"], "DiscoverMix": ["DiscoverMixScreen"],
 }
 

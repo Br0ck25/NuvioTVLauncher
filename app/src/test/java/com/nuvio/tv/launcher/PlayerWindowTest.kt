@@ -23,6 +23,7 @@ import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.ui.screens.player.PlaybackTimelineState
 import com.nuvio.tv.ui.screens.player.PlayerUiState
 import com.nuvio.tv.ui.screens.player.PlayerViewModel
+import com.nuvio.tv.youtube.NuTubeScreenOff
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
@@ -73,7 +74,11 @@ class PlayerWindowTest {
         openPlayer()
     }
 
-    @After fun end() { compose.runOnIdle { PlayerWindow.session?.close() } }
+    @After fun end() {
+        compose.runOnIdle { PlayerWindow.session?.close() }
+        NuTubeScreenOff.page = null
+        MobileMode.phoneDevice = false
+    }
 
     private fun openPlayer() {
         compose.runOnIdle { nav.navigate(Screen.Player.createRoute(streamUrl = "https://example.com/v", title = "A video")) }
@@ -84,6 +89,24 @@ class PlayerWindowTest {
         assertFalse(MobileMode.phoneDevice)
         assertTrue(PlayerWindow.canShrink(player()))
         assertFalse(PlayerWindow.canShrink(player(nuTube = false)))
+    }
+
+    @Test fun `a phone's window is for both`() {
+        MobileMode.phoneDevice = true
+        assertTrue(PlayerWindow.canShrink(player()))
+        assertTrue(PlayerWindow.canShrink(player(nuTube = false)))
+    }
+
+    @Test fun `on a phone nuTube's window keeps its player, and the sound still goes on behind a turned-off screen`() {
+        MobileMode.phoneDevice = true
+        val player = player()
+        NuTubeScreenOff.page = NuTubeScreenOff.Page(player, musicVideo = true, next = null) { null }
+        compose.runOnIdle { assertTrue(PlayerWindow.shrink(context, player)) }
+        NuTubeScreenOff.closed(player)
+        assertFalse("the window's sound is the video's, not its song", NuTubeScreenOff.page!!.musicVideo)
+        verify(exactly = 0) { player.stopAndRelease() }
+        compose.runOnIdle { PlayerWindow.session!!.close() }
+        assertNull(NuTubeScreenOff.page)
     }
 
     @Test fun `a live video without a length can go too, one that hasn't started can't`() {

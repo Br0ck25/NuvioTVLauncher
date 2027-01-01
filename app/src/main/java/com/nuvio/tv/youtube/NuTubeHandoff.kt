@@ -9,6 +9,7 @@ import android.os.Looper
 import android.util.Log
 import android.view.PixelCopy
 import android.view.SurfaceView
+import android.view.TextureView
 import android.view.View
 import android.view.ViewGroup
 import androidx.compose.animation.core.Animatable
@@ -33,9 +34,14 @@ import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
+import androidx.media3.common.Player
+import com.nuvio.tv.launcher.GROW_MS
+import com.nuvio.tv.launcher.PlayerWindow
 import com.nuvio.tv.mobile.MobileMode
 import com.nuvio.tv.music.InAppMusic
 import com.nuvio.tv.ui.components.findActivity
+import com.nuvio.tv.ui.screens.player.PlayerViewModel
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -48,8 +54,8 @@ import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.coroutines.resume
 
 /**
- * Phone: what makes an upright nuTube video and the small window look like one picture that moves, though the player's
- * page and the window are two players. Pulled down, the video passes over a copy of the page it was opened from, and the
+ * Phone: what makes an upright nuTube video and the small window look like one picture that moves. The same player goes
+ * on ([PlayerWindow]); one that can't (MPV, tunneled) is a second player's, with the sound in [NuTubeBackground]. Pulled down, the video passes over a copy of the page it was opened from, and the
  * window starts with the video's last picture ([frame]) in the place it was let go. Opened again, the window itself grows
  * to the video's place at the top and stays there until the player's own picture plays.
  *
@@ -106,9 +112,9 @@ object NuTubeHandoff {
     private fun forgetPage() { page = null; pageRoute = null }
 
     /** The upright video was pulled down to the small window: it carries on there. */
-    fun toWindow(context: Context, activity: Activity?, videoId: String?, playing: Boolean, carryOn: ((NuTubeBackground.CarryOn) -> Unit)?) {
-        NuTubeBackground.shrunk(context, playing)
-        shrink(activity, videoId) { carryOn?.invoke(NuTubeBackground.CarryOn.WINDOW) }
+    fun toWindow(context: Context, activity: Activity?, player: PlayerViewModel, carryOn: ((NuTubeBackground.CarryOn) -> Unit)?) {
+        NuTubeBackground.shrunk(context, player)
+        shrink(activity, player.youtubeVideoId()) { carryOn?.invoke(NuTubeBackground.CarryOn.WINDOW) }
     }
 
     /** The upright video has arrived where the window sits: the window takes over from it, then [leave] closes the player. */
@@ -124,11 +130,11 @@ object NuTubeHandoff {
             giveUp?.cancel()
             giveUp = scope.launch {
                 // Nothing to carry on after all (the video's very end).
-                withTimeoutOrNull(CARRY_MS) { NuTubeBackground.videoId.first { it == videoId } }
+                if (PlayerWindow.session == null) withTimeoutOrNull(CARRY_MS) { NuTubeBackground.videoId.first { it == videoId } }
                 delay(PAGE_MS)
                 shrinking = null
                 // Kept while the window is there: the video can go back into the player over the same page.
-                if (NuTubeBackground.videoId.value == null && !NuTubeBackground.currentRoute.isPlayer()) forgetPage()
+                if (PlayerWindow.session == null && NuTubeBackground.videoId.value == null && !NuTubeBackground.currentRoute.isPlayer()) forgetPage()
             }
         }
     }
@@ -142,10 +148,48 @@ object NuTubeHandoff {
         return true
     }
 
-    /** The player plays: the window is no longer needed. */
+    /** [growing] has the video's own player, which its page takes back once the window has grown. */
+    private var sameOne = false
+
+    /** The video [expand] gives back to its page: until that draws it, the window shows its last picture. */
+    internal val givenBack: String? get() = growing?.takeIf { sameOne && PlayerWindow.session == null }
+
+    /** The full-screen button of a window with the player itself: it grows to the video's place, playing on, and the page opens under it. */
+    internal fun expand(context: Context, window: PlayerWindow.Session) {
+        if (growing != null) return
+        val videoId = window.player.youtubeVideoId()
+        if (videoId == null || !works(context)) { window.expand(); return }
+        giveUp?.cancel()
+        shrinking = null
+        sameOne = true
+        growing = videoId
+        scope.launch {
+            delay(GROW_MS.toLong())
+            val exo = window.player.exoPlayer
+            if (!window.on || exo == null) { grown(); window.expand(); return@launch }
+            frame = context.findActivity()?.let { windowPicture(it) }
+            frameOf = videoId
+            val drawn = CompletableDeferred<Unit>()
+            val listener = object : Player.Listener {
+                override fun onRenderedFirstFrame() { drawn.complete(Unit) }
+            }
+            exo.addListener(listener)
+            window.expand()
+            withTimeoutOrNull(GIVEN_BACK_MS) { drawn.await() }
+            exo.removeListener(listener)
+            frameDone(videoId)
+            grown()
+        }
+    }
+
+    /** The player plays. With the window's own player that says nothing yet: it never stopped. */
+    fun plays() { if (!sameOne) grown() }
+
+    /** The player's page shows the video: the window is no longer needed. */
     fun grown() {
         if (growing == null) return
         growing = null
+        sameOne = false
         InAppMusic.playAlongside(false)
     }
 
@@ -156,6 +200,8 @@ object NuTubeHandoff {
     private fun String?.isPlayer() = this?.startsWith("player") == true
 
     private const val LOADING_MS = 1_500L
+    /** A paused video may have nothing new to draw. */
+    private const val GIVEN_BACK_MS = 1_500L
     private const val DRAWN_MS = 40L
     private const val CARRY_MS = 1_500L
     /** The copy of the page stays this long, until the page itself is drawn. */
@@ -215,6 +261,10 @@ private suspend fun videoPicture(activity: Activity): ImageBitmap? {
     return copied { PixelCopy.request(surface, copy, it, Handler(Looper.getMainLooper())) }?.let { copy.asImageBitmap() }
 }
 
+/** What the small window shows now. */
+private fun windowPicture(activity: Activity): ImageBitmap? =
+    activity.window.decorView.textures().maxByOrNull { it.width * it.height }?.let { runCatching { it.bitmap }.getOrNull() }?.asImageBitmap()
+
 /** Runs one PixelCopy; null when it failed or took too long. It throws while there is no surface to copy. */
 private suspend fun copied(start: (PixelCopy.OnPixelCopyFinishedListener) -> Unit): Unit? = withTimeoutOrNull(COPY_MS) {
     suspendCancellableCoroutine { done ->
@@ -232,6 +282,13 @@ private suspend fun copied(start: (PixelCopy.OnPixelCopyFinishedListener) -> Uni
 
 private const val TAG = "NuTubeHandoff"
 private const val COPY_MS = 600L
+
+private fun View.textures(): List<TextureView> = when {
+    !isShown -> emptyList()
+    this is TextureView -> listOf(this)
+    this is ViewGroup -> (0 until childCount).flatMap { getChildAt(it).textures() }
+    else -> emptyList()
+}
 
 private fun View.surfaces(): List<SurfaceView> = when {
     !isShown -> emptyList()

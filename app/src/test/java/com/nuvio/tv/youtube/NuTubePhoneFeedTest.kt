@@ -86,7 +86,7 @@ class NuTubePhoneFeedTest {
     fun `Subscriptions has its channels first, and History small videos`() {
         val subs = YtSubsPage(relevant = row("rel", 1).items, shorts = shorts.items, channels = channels.items)
         assertEquals(
-            listOf("channels 5", "# Most relevant", "rel0", "# Shorts", "short s0", "short s1", "gap", "# Latest", "n0"),
+            listOf("channels 5", "# Most relevant", "cards 1", "# Shorts", "short s0", "short s1", "gap", "# Latest", "n0"),
             feed(YtUiState(tab = YtTab.SUBSCRIPTIONS, subs = subs, grid = row("n", 1).items)).names()
         )
         assertEquals(listOf("small h0"), feed(YtUiState(subTitle = "History", yours = YtYours.HISTORY, grid = row("h", 1).items)).names())

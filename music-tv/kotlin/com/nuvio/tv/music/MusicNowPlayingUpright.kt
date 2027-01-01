@@ -133,10 +133,11 @@ internal fun NowPlayingUpright(
                 }
                 Spacer(Modifier.height(20.dp))
                 SongLine(state, liked, onLike, onOpenArtist)
-                Spacer(Modifier.height(12.dp)) // The artist and the lyric each take a tap
+                // The artist and the lyric each take a tap; a station has Live there, right under its name.
+                if (station == null) Spacer(Modifier.height(12.dp))
                 if (state.error != null) Text(knownText(state.error), color = MusicPalette.error, fontSize = MusicType.Small, lineHeight = MusicType.HeadingLine, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.fillMaxWidth())
                 else if (station == null) SungNow(lyrics.takeIf { shown != NowPlayingTab.LYRICS }, state.positionMs) { toggle(NowPlayingTab.LYRICS) }
-                Spacer(Modifier.height(4.dp))
+                if (station == null) Spacer(Modifier.height(4.dp))
                 NowPlayingProgress(state, live = station != null)
                 Spacer(Modifier.height(8.dp))
                 Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {

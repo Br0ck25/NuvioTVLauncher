@@ -3,17 +3,22 @@ package com.nuvio.tv.ui.screens.settings
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertContentDescriptionContains
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.isRoot
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
@@ -26,10 +31,13 @@ import com.nuvio.tv.ui.testing.asTelevision
 import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.ui.testing.assertTapsFit
 import com.nuvio.tv.ui.testing.Screens
+import com.nuvio.tv.mobile.LocalMobileInnerPages
+import com.nuvio.tv.mobile.MobileInnerPages
 import com.nuvio.tv.mobile.MobileMode
 import com.nuvio.tv.ui.theme.NuvioTheme
 import org.junit.Assert.assertEquals
 import org.junit.Test
+import kotlin.math.abs
 import org.robolectric.annotation.Config
 
 /** Settings > Themes & Look on every screen. */
@@ -86,6 +94,22 @@ class LookPiecePageTest : EveryScreen("look piece home") {
     @Test @Config(qualifiers = Screens.PHONE) fun `every piece can be tapped on a phone`() {
         MobileMode.touchscreen = true
         each("phone", upright = true) { compose.assertTapsFit() }
+    }
+
+    /** As the app opens them on a phone, each with a Back button. */
+    @Test @Config(qualifiers = Screens.PHONE) fun `on a phone Back stands beside the title`() {
+        MobileMode.touchscreen = true
+        val pages = MobileInnerPages().apply { wanted = true }
+        compose.setContent { NuvioTheme { CompositionLocalProvider(LocalMobileInnerPages provides pages) { Page() } } }
+        val wrong = LookPiece.shown(true, essential = false).mapNotNull {
+            piece = it
+            settle()
+            compose.picture("phone back ${it.name}")
+            val back = compose.onNodeWithContentDescription("Back").fetchSemanticsNode().boundsInRoot
+            val title = compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading)).onFirst().fetchSemanticsNode().boundsInRoot
+            "${it.name}: $back $title".takeIf { _ -> abs(back.center.y - title.center.y) > 2f || title.left < back.right || pages.titles != 1 }
+        }
+        assertEquals(emptyList<String>(), wrong)
     }
 
     private fun ownThemes() {

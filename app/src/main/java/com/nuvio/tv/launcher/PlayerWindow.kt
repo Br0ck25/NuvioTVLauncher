@@ -11,10 +11,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.ui.PlayerView
 import androidx.navigation.NavHostController
@@ -29,12 +31,15 @@ import com.nuvio.tv.ui.screens.player.PlayerEvent
 import com.nuvio.tv.ui.screens.player.PlayerViewModel
 import com.nuvio.tv.ui.screens.player.TvLinkPlayerHook
 import com.nuvio.tv.youtube.NuTubeBackground
+import com.nuvio.tv.youtube.NuTubeHandoff
+import com.nuvio.tv.youtube.NuTubeScreenOff
+import com.nuvio.tv.youtube.NuTubeStill
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
 /**
  * What Nuvio's player shows, carried on in the small window ([PipWindowHost]): a film, show, On Demand title or
- * recording on a phone, a nuTube video on a TV. The player isn't closed for it: its page is put aside with everything
+ * recording on a phone, a nuTube video on both. The player isn't closed for it: its page is put aside with everything
  * it has (Navigation keeps a page's view model while its state is saved), only its picture moves, and full screen brings
  * the same page back. So nothing loads again, the place is kept, and a torrent or a debrid link goes on over the one
  * connection it has.
@@ -74,6 +79,7 @@ internal object PlayerWindow {
         override fun close() {
             if (session !== this) return
             session = null
+            NuTubeScreenOff.closed(player)
             player.stopAndRelease()
             runCatching { nav.clearBackStack(destination) } // The pages themselves may be gone
         }
@@ -87,11 +93,8 @@ internal object PlayerWindow {
     /** [player] is in the window, so nothing else has to carry its video on. */
     fun shows(player: PlayerViewModel): Boolean = session?.let { it.player === player && it.picture } == true
 
-    /**
-     * Whether this player can go on in the window: films on a phone, nuTube on a TV. A phone's nuTube has its own way
-     * there, pulled down over the page it came from ([com.nuvio.tv.youtube.NuTubeHandoff]).
-     */
-    fun canShrink(player: PlayerViewModel): Boolean = MobileMode.phoneDevice != player.isYouTubePlayback() && canGoOn(player)
+    /** Whether this player can go on in the window: anything on a phone, nuTube on a TV. */
+    fun canShrink(player: PlayerViewModel): Boolean = (MobileMode.phoneDevice || player.isYouTubePlayback()) && canGoOn(player)
 
     /** Started, not on MPV (its picture can't move) and not tunneled (that needs the player's own surface). */
     private fun canGoOn(player: PlayerViewModel): Boolean {
@@ -145,7 +148,7 @@ internal object PlayerWindow {
         // A song picked in Music takes over from a nuTube video, as it does from one carried on as audio.
         LaunchedEffect(Unit) {
             InAppMusic.state.map { it.isPlaying }.distinctUntilChanged().collect { plays ->
-                if (plays) session?.takeIf { it.picture && it.player.isYouTubePlayback() }?.close()
+                if (plays) session?.takeIf { it.picture && it.player.isYouTubePlayback() && !NuTubeScreenOff.waits(it.player) }?.close()
             }
         }
         LaunchedEffect(Unit) { com.nuvio.tv.livetv.ui.LiveTvFullscreen.active.collect { if (it) session?.close() } }
@@ -160,6 +163,7 @@ internal fun PlayerWindowPicture(session: PlayerWindow.Session) {
     KeepScreenAwake(state.isPlaying || state.isBuffering)
     LaunchedEffect(session, state.playbackEnded, state.error) { if (state.playbackEnded || state.error != null) session.close() }
     TvLinkPlayerHook(session.player)
+    val context = LocalContext.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     DisposableEffect(lifecycle, session) {
         var stopped = false
@@ -167,17 +171,29 @@ internal fun PlayerWindowPicture(session: PlayerWindow.Session) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_STOP) {
                 stopped = true
-                session.player.pauseForLifecycle()
-                session.player.releaseForBackground()
+                // A nuTube video's sound goes on behind a phone's turned-off screen.
+                if (!NuTubeScreenOff.goOn(context, session.player)) {
+                    session.player.pauseForLifecycle()
+                    session.player.releaseForBackground()
+                }
             } else if (event == Lifecycle.Event.ON_START && stopped) {
                 stopped = false
                 session.player.resumeForLifecycle()
+                NuTubeScreenOff.back(context, session.player)
             }
         }
         lifecycle.addObserver(observer)
         onDispose { lifecycle.removeObserver(observer) }
     }
     val exo = session.player.exoPlayer
+    val videoId = session.player.youtubeVideoId()
+    DisposableEffect(exo, videoId) {
+        val drawn = object : Player.Listener {
+            override fun onRenderedFirstFrame() { videoId?.let(NuTubeHandoff::frameDone) }
+        }
+        exo?.addListener(drawn)
+        onDispose { exo?.removeListener(drawn) }
+    }
     AndroidView(
         // A texture, not a surface: it sits over other pages and has round corners.
         factory = { LayoutInflater.from(it).inflate(R.layout.live_tv_texture_player_view, null) as PlayerView },
@@ -185,4 +201,6 @@ internal fun PlayerWindowPicture(session: PlayerWindow.Session) {
         update = { it.player = exo },
         onRelease = { it.player = null }
     )
+    // The video's last picture, until the window draws its own.
+    if (videoId != null && NuTubeHandoff.frameFor(videoId) != null) NuTubeStill(videoId)
 }

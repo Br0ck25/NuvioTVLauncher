@@ -177,10 +177,8 @@ internal fun ModernHomeRowsList(
     rowHeightsPx: StableRef<MutableMap<String, Float>>? = null,
     modifier: Modifier = Modifier
 ) {
-    // The Live TV row is a drawer over the row it belongs to: Continue Watching, or the first row without it.
+    // The Live TV row is a drawer over the page's first row, whichever that is.
     val liveTvRowOn = rememberLiveTvHomeRowOn()
-    val liveTvAnchorIndex = carouselRows.list.indexOfFirst { it.key == MODERN_CONTINUE_WATCHING_ROW_KEY }.coerceAtLeast(0)
-    val liveTvAnchorKey = carouselRows.list.getOrNull(liveTvAnchorIndex)?.key
     // Unwrap StableRef wrappers for internal use (not passed to child composables)
     val focusedItemByRowMap = focusedItemByRow.value
     val rowListStatesMap = rowListStates.value
@@ -323,7 +321,7 @@ internal fun ModernHomeRowsList(
     val lastRapidNavRowKeyRef = remember { arrayOfNulls<String>(1) }
     val heroPeek = LocalHeroPeek.current
     if (heroPeek != null) androidx.compose.runtime.SideEffect {
-        heroPeek.heroOverDrawer = liveTvAnchorIndex == 0 && homePreview?.active != true
+        heroPeek.heroOverDrawer = homePreview?.active != true
     }
     if (heroPeek?.touchScroll != null) {
         val scope = androidx.compose.runtime.rememberCoroutineScope()
@@ -346,9 +344,9 @@ internal fun ModernHomeRowsList(
             enabled = liveTvRowOn,
             anchorTop = {
                 val info = verticalRowListState.layoutInfo
-                info.visibleItemsInfo.firstOrNull { it.index == liveTvAnchorIndex }?.let { it.offset - info.viewportStartOffset }
+                info.visibleItemsInfo.firstOrNull { it.index == 0 }?.let { it.offset - info.viewportStartOffset }
             },
-            rowAbove = { liveTvAnchorIndex > 0 },
+            rowAbove = { false },
             focusRows = { contentFocusRequester.tryRequestFocus() },
             modifier = modifier
                 .fillMaxWidth()
@@ -380,7 +378,7 @@ internal fun ModernHomeRowsList(
                     val lastRowKey = carouselRows.list.lastOrNull()?.key
                     if (event.type == KeyEventType.KeyDown && event.key == Key.DirectionUp) {
                         // One way up: the Live TV row, then the channel playing on Home, the full-screen hero and the top bar.
-                        if (liveTvRowOn && activeRowKey.value == liveTvAnchorKey && LiveTvHomeDrawer.openFromBelow()) {
+                        if (liveTvRowOn && activeRowKey.value == firstRowKey && LiveTvHomeDrawer.openFromBelow()) {
                             return@onPreviewKeyEvent true
                         }
                         if (activeRowKey.value == firstRowKey) {
@@ -556,7 +554,7 @@ internal fun ModernHomeRowsList(
                             compositingStrategy = CompositingStrategy.ModulateAlpha
                         }
                 ) {
-                CompositionLocalProvider(LocalLiveTvHintHere provides (liveTvRowOn && rowIndex == liveTvAnchorIndex), LocalCentredRowPeek provides heroPeek?.takeIf { rowIndex == 0 && it.centresShortRow }) {
+                CompositionLocalProvider(LocalLiveTvHintHere provides (liveTvRowOn && rowIndex == 0), LocalCentredRowPeek provides heroPeek?.takeIf { rowIndex == 0 && it.centresShortRow }) {
                 // A Live TV or Sports row, sized like this layout's cards.
                 if (com.nuvio.tv.livetv.home.isLiveHomeRowKey(row.key)) {
                     com.nuvio.tv.livetv.home.HomeLiveRowSection(

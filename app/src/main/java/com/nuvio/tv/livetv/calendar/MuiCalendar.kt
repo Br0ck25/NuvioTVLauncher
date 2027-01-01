@@ -566,10 +566,51 @@ private fun MuiCalBanner(
 
 // -------------------------------------------------------------------- agenda
 
-private class MuiCalRail(val label: String, val entries: List<CalendarEntry>)
+/** Cards under a heading: a part of the agenda, or on a phone a day. */
+internal class MuiCalRail(val label: String, val entries: List<CalendarEntry>, val today: Boolean = false)
 
 /**
- * The Agenda: a banner for the highlighted show, then rows of picture cards. Upcoming: Coming up (the next 7 days),
+ * [rail]'s heading and its cards in a row, as wide as every page's wide cards ([CARD_W][com.nuvio.tv.livetv.mui.CARD_W]). [days]: each card says its day
+ * too, not only the time. [firstFocus]: for the page's first card.
+ */
+@Composable
+internal fun MuiCalRailRow(
+    rail: MuiCalRail, state: LazyListState, days: Boolean, use24h: Boolean, now: Long, firstFocus: FocusRequester?, firstLit: Boolean,
+    status: (CalendarEntry) -> CalendarLiveStatus, onFocused: (CalendarEntry) -> Unit, onOpen: (CalendarEntry) -> Unit, onOptions: (CalendarEntry) -> Unit,
+) {
+    val context = LocalContext.current
+    val today = LocalDate.now()
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        MuiText(rail.label, size = 16, strong = true, color = if (rail.today) Mui.accent else Mui.Text)
+        if (rail.entries.isEmpty()) MuiText(stringResource(R.string.calendar_day_empty), size = 13, color = Mui.Dim)
+        else MuiRowScroll(MuiGlowRoom) {
+            LazyRow(
+                Modifier.fillMaxWidth().muiGlowRoom().rowEdgeFade(state, MuiGlowRoom, end = false).keepFocusIn(right = true),
+                state = state,
+                contentPadding = muiGlowPadding(end = 40.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                itemsIndexed(rail.entries, key = { _, e -> e.key }) { i, e ->
+                    val first = firstFocus?.takeIf { i == 0 }
+                    val time = muiAirTime(e, use24h)
+                    MuiCalCard(
+                        e, status(e),
+                        pill = if (days) listOfNotNull(muiDayShort(context, e.day, today), time).joinToString(" · ").uppercase() else time,
+                        pillOn = firstLit && i == 0,
+                        now = now,
+                        modifier = (if (first != null) Modifier.focusRequester(first).homeMark() else Modifier).cardFocus(e.key).width(com.nuvio.tv.livetv.mui.CARD_W),
+                        logoWidth = 140.dp, titleSize = 14,
+                        onFocused = { onFocused(e) },
+                        onOpen = { onOpen(e) }, onLong = { onOptions(e) },
+                    )
+                }
+            }
+        }
+    }
+}
+
+/**
+ * The Agenda: a banner for the highlighted show (not upright on a phone, which highlights none), then rows of picture cards. Upcoming: Coming up (the next 7 days),
  * Later, and Recently aired. Recently aired: This week and Earlier.
  */
 @Composable
@@ -611,7 +652,6 @@ internal fun MuiAgenda(
             )
         }.filter { it.entries.isNotEmpty() }
     }
-    if (com.nuvio.tv.mobile.rememberIsMobileView()) return MuiCalPhoneCards(rails.map { MuiCalGroup(it.label, it.entries) }, days = true, use24h, status, onOpen, onOptions)
     val restoredAt = remember {
         rails.withIndex().firstNotNullOfOrNull { (r, rail) -> rail.entries.indexOfFirst { it.key == restore }.takeIf { it >= 0 }?.let { r to it } }
     }
@@ -627,8 +667,9 @@ internal fun MuiAgenda(
     }
     val first = rails.firstOrNull()?.entries?.firstOrNull()
     val shown = rails.firstNotNullOfOrNull { r -> r.entries.firstOrNull { it.key == shownKey } } ?: first
+    val upright = com.nuvio.tv.mobile.rememberIsMobileView()
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        if (shown != null) {
+        if (shown != null && !upright) {
             val day = dayWord(context, shown.day, today).uppercase()
             MuiCalBanner(
                 shown, status(shown),
@@ -645,31 +686,10 @@ internal fun MuiAgenda(
         ) {
             rails.forEachIndexed { r, rail ->
                 item(key = "rail|" + rail.label) {
-                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        MuiText(rail.label, size = 16, strong = true)
-                        MuiRowScroll(MuiGlowRoom) {
-                            LazyRow(
-                                Modifier.fillMaxWidth().muiGlowRoom().rowEdgeFade(rowStates[r], MuiGlowRoom, end = false).keepFocusIn(right = true),
-                                state = rowStates[r],
-                                contentPadding = muiGlowPadding(end = 40.dp),
-                                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                            ) {
-                                itemsIndexed(rail.entries, key = { _, e -> e.key }) { i, e ->
-                                    val home = r == 0 && i == 0
-                                    MuiCalCard(
-                                        e, status(e),
-                                        pill = listOfNotNull(muiDayShort(context, e.day, today), muiAirTime(e, use24h)).joinToString(" · ").uppercase(),
-                                        pillOn = !newestFirst && r == 0 && i == 0,
-                                        now = now,
-                                        modifier = (if (home) Modifier.focusRequester(firstFocus).homeMark() else Modifier).cardFocus(e.key).width(com.nuvio.tv.livetv.mui.CARD_W),
-                                        logoWidth = 140.dp, titleSize = 14,
-                                        onFocused = { shownKey = e.key },
-                                        onOpen = { onOpen(e) }, onLong = { onOptions(e) },
-                                    )
-                                }
-                            }
-                        }
-                    }
+                    MuiCalRailRow(
+                        rail, rowStates[r], days = true, use24h, now, firstFocus.takeIf { r == 0 }, firstLit = !newestFirst && r == 0,
+                        status, onFocused = { shownKey = it.key }, onOpen, onOptions,
+                    )
                 }
             }
         }

@@ -5,6 +5,7 @@ import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -100,16 +101,21 @@ internal fun MuiTables(
     BoxWithConstraints(Modifier.fillMaxSize()) {
     val page = maxWidth
     val rowTall = if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) maxOf(46.dp, com.nuvio.tv.mobile.unscaled(48.dp)) else 46.dp // A finger's 48
+    val heading = @Composable {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp)) {
+            Spacer(Modifier.width(120.dp)); Spacer(Modifier.weight(1f))
+            cols.forEach { MuiText(it.label, size = 12, color = Mui.Dim, modifier = Modifier.width(58.dp), weight = FontWeight.SemiBold) }
+        }
+    }
+    // On a phone what the columns are stays above the teams as they scroll.
+    val stays = com.nuvio.tv.mobile.rememberIsPhoneDevice()
     Box(Modifier.fillMaxSize().mobileScrollX()) {
-    LazyColumn((if (upright) Modifier.fillMaxHeight().width(uprightTableWidth(cols.size, page)) else Modifier.fillMaxSize()).padding(end = if (upright) UPRIGHT_EDGE else 48.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Column((if (upright) Modifier.fillMaxHeight().width(uprightTableWidth(cols.size, page)) else Modifier.fillMaxSize()).padding(end = if (upright) UPRIGHT_EDGE else 48.dp)) {
+    if (stays) Box(Modifier.padding(bottom = 4.dp)) { heading() }
+    LazyColumn(Modifier.fillMaxWidth().weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         table.groups.forEach { g ->
             if (table.groups.size > 1) item(key = "g:${g.name}") { MuiText(g.name, size = 15, color = Mui.Dim, weight = FontWeight.SemiBold, modifier = Modifier.padding(top = 10.dp, bottom = 2.dp)) }
-            item(key = "c:${g.name}") {
-                Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp)) {
-                    Spacer(Modifier.width(120.dp)); Spacer(Modifier.weight(1f))
-                    cols.forEach { MuiText(it.label, size = 12, color = Mui.Dim, modifier = Modifier.width(58.dp), weight = FontWeight.SemiBold) }
-                }
-            }
+            if (!stays) item(key = "c:${g.name}") { heading() }
             items(g.rows, key = { "r:${g.name}:${it.id}" }) { r ->
                 MuiFocusBox(Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp), row = true, onClick = { onTeam(current, r, table) }) { focused ->
                     Row(
@@ -133,6 +139,7 @@ internal fun MuiTables(
                 }
             }
         }
+    }
     }
     }
     }

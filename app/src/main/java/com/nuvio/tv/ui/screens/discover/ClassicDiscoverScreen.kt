@@ -87,10 +87,11 @@ internal class ClassicDiscoverActions(
     val onOptions: (MetaPreview) -> Unit = {}
 )
 
-/** Discover with Personalized Discover off: base Nuvio's page, one add-on catalog at a time. */
+/** Base Nuvio's Discover, one add-on catalog at a time: the page itself with Personalized Discover off, else its All Catalogs. */
 @Composable
 internal fun ClassicDiscoverScreen(
     onOpenTitle: (id: String, type: String, addonBaseUrl: String?) -> Unit,
+    title: Int = R.string.nav_discover,
     viewModel: ClassicDiscoverViewModel = hiltViewModel(),
     options: PosterOptionsViewModel = hiltViewModel()
 ) {
@@ -115,7 +116,8 @@ internal fun ClassicDiscoverScreen(
                 onOpenTitle(it.id, it.apiType, state.catalog?.addonBaseUrl)
             },
             onOptions = { options.controller.show(it, state.catalog?.addonBaseUrl.orEmpty()) }
-        )
+        ),
+        title = title
     )
     val optionsState by options.controller.state.collectAsStateWithLifecycle()
     PosterOptionsHost(
@@ -132,7 +134,8 @@ internal fun ClassicDiscoverContent(
     labels: Boolean,
     addonNames: Boolean,
     isWatched: (MetaPreview) -> Boolean,
-    actions: ClassicDiscoverActions
+    actions: ClassicDiscoverActions,
+    title: Int = R.string.nav_discover
 ) {
     val grid = rememberLazyGridState()
     val firstPicker = remember { FocusRequester() }
@@ -181,7 +184,7 @@ internal fun ClassicDiscoverContent(
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
         ) {
             wide("title") {
-                Box(Modifier.besideMenuPill(NuvioTheme.spacing.xl)) { DiscoverPageTitle(stringResource(R.string.nav_discover)) }
+                Box(Modifier.besideMenuPill(NuvioTheme.spacing.xl)) { DiscoverPageTitle(stringResource(title)) }
             }
             if (state.catalog != null) wide("pickers") {
                 Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {

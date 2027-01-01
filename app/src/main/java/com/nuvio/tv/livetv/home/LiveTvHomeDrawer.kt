@@ -142,7 +142,7 @@ fun LiveTvHomeHint(modifier: Modifier = Modifier) {
         val shape = RoundedCornerShape(50)
         Row(
             modifier = Modifier
-                .padding(start = 12.dp)
+                .padding(start = 12.dp, end = com.nuvio.tv.mobile.mobileDp(0.dp, NuvioTheme.spacing.lg)) // A phone's row title runs to the screen's edge
                 .mobileTap(onClick = { LiveTvHomeDrawer.openByTouch() }) // A phone has no Up key
                 .clip(shape)
                 .background(NuvioTheme.colors.TextPrimary.copy(alpha = 0.10f))

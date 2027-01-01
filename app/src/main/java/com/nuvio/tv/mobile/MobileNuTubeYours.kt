@@ -19,7 +19,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.ThumbUp
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -28,7 +27,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
@@ -46,7 +44,6 @@ import com.nuvio.tv.youtube.YtYours
 import com.nuvio.tv.youtube.checkBell
 import com.nuvio.tv.youtube.openMenu
 import com.nuvio.tv.youtube.openYours
-import com.nuvio.tv.youtube.quickLike
 import com.nuvio.tv.youtube.rememberNuTubeHomeCardWidth
 
 /** Your downloads, over the Library's lists. */
@@ -96,21 +93,4 @@ internal fun NuTubePictureButton(viewModel: YouTubeViewModel, /** Signed in, and
         IconChip(Icons.Default.Settings, stringResource(R.string.nutube_settings_title), downFocusRequester = downFocus, pictureUrl = picture, modifier = modifier, onClick = onClick)
         if (new && ready) NewDot()
     }
-}
-
-/** Like under a video in the list; Comments and Save are in its menu. */
-@Composable
-internal fun QuickLike(item: YtItem, viewModel: YouTubeViewModel) {
-    val liked = viewModel.likes.of(item.videoId)
-    QuickButton(Icons.Default.ThumbUp, stringResource(if (liked) R.string.nutube_label_unlike else R.string.nutube_label_like), on = liked) { viewModel.quickLike(item) }
-}
-
-@Composable
-private fun QuickButton(icon: ImageVector, label: String, on: Boolean = false, onClick: () -> Unit) = Row(
-    Modifier.clip(CircleShape).clickable(role = Role.Button, onClick = onClick).padding(vertical = NuvioTheme.spacing.md),
-    horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs), verticalAlignment = Alignment.CenterVertically
-) {
-    val color = if (on) NuvioTheme.colors.Secondary else NuvioTheme.colors.TextSecondary
-    Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(18.dp))
-    Text(label, style = MaterialTheme.typography.labelMedium, color = color, maxLines = 1)
 }

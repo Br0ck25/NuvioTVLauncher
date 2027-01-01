@@ -98,6 +98,7 @@ import com.nuvio.tv.youtube.NuTubeWindowPicture
 import com.nuvio.tv.youtube.NuTubeBackground
 import com.nuvio.tv.youtube.NuTubeHandoff
 import com.nuvio.tv.youtube.NuTubeLiveWindow
+import com.nuvio.tv.youtube.NuTubeStill
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 import androidx.compose.ui.util.lerp
@@ -120,7 +121,7 @@ fun BoxScope.PipWindowHost() {
     val arriving = NuTubeHandoff.shrinking
     val growing = NuTubeHandoff.growing != null && rememberIsMobileView()
     val film = PlayerWindow.session?.takeIf { live == null && it.picture }
-    val videoId = arriving ?: carried?.takeIf { NuTubeBackground.inWindow && live == null && film == null && (!overPlayer || growing) }
+    val videoId = arriving ?: NuTubeHandoff.givenBack ?: carried?.takeIf { NuTubeBackground.inWindow && live == null && film == null && (!overPlayer || growing) }
     val camera = rememberCameraPlayer(filmPlaying = overPlayer)
     val liveVideo = videoId != null && videoId == NuTubeLiveWindow.videoId
     val closeOther = {
@@ -153,7 +154,7 @@ fun BoxScope.PipWindowHost() {
             PipControl.PLAY_PAUSE -> if (camera != null) { if (playing) camera.pause() else camera.start() } else if (live != null) live.togglePause() else if (film != null) film.togglePause() else if (liveVideo) NuTubeLiveWindow.toggle() else InAppMusic.toggle()
             PipControl.EXPAND -> {
                 PipWindow.leave()
-                if (camera != null) CameraView.toFullScreen() else if (film != null) film.expand() else if (videoId != null) { NuTubeHandoff.grow(context, videoId); NuTubeBackground.requestReopen(videoId) } else CalendarNav.openLiveTv()
+                if (camera != null) CameraView.toFullScreen() else if (film != null) NuTubeHandoff.expand(context, film) else if (videoId != null) { NuTubeHandoff.grow(context, videoId); NuTubeBackground.requestReopen(videoId) } else CalendarNav.openLiveTv()
             }
             PipControl.CLOSE -> if (camera != null) CameraView.close() else closeOther()
             PipControl.MOVE -> Unit
@@ -176,7 +177,7 @@ fun BoxScope.PipWindowHost() {
     val outside = com.nuvio.tv.mobile.rememberSmallWindowOutside(playing && camera == null)
     LaunchedEffect(outside) { if (outside) PipWindow.leave() }
 
-    PipFrame(playing, com.nuvio.tv.classicSidebarRoom(), outside = outside, grown = growing && videoId != null, progress = { if (film != null) film.progress() else if (videoId == null || liveVideo || camera != null || live != null || sound.durationMs <= 0L) null else sound.positionMs.toFloat() / sound.durationMs }) {
+    PipFrame(playing, com.nuvio.tv.classicSidebarRoom(), outside = outside, grown = growing && (videoId != null || film != null), progress = { if (film != null) film.progress() else if (videoId == null || liveVideo || camera != null || live != null || sound.durationMs <= 0L) null else sound.positionMs.toFloat() / sound.durationMs }) {
         if (camera != null) {
             CameraPicture(camera)
         } else if (live != null) {
@@ -185,7 +186,8 @@ fun BoxScope.PipWindowHost() {
             PlayerWindowPicture(film)
         } else if (videoId != null) {
             KeepScreenAwake(playing)
-            NuTubeWindowPicture(videoId)
+            // On its way in or out, the video's own player draws it in a moment.
+            if (carried == videoId) NuTubeWindowPicture(videoId) else NuTubeStill(videoId)
         }
     }
 }
@@ -304,7 +306,7 @@ private const val SLIDE_STIFFNESS = 600f
 private val RING_WIDTH = 3.dp
 
 /** From the window to the upright video's place. */
-private const val GROW_MS = 260
+internal const val GROW_MS = 260
 
 /** How long the window says how to get to it. */
 private const val HINT_MS = 10_000L

@@ -72,7 +72,6 @@ fun GridContinueWatchingSection(
     cornerRadius: Dp = NuvioTheme.radii.md,
     posterCardWidth: Dp? = null,
     posterCardHeight: Dp? = null,
-    showLiveTvHint: Boolean = true,
     /** False for a row whose cards have no details page (YouTube videos). */
     showDetailsOption: Boolean = true
 ) {
@@ -115,7 +114,7 @@ fun GridContinueWatchingSection(
                         modifier = Modifier.spokenHeading()
                     )
                     // "Live TV ▲" hint when this is the top row.
-                    if (showLiveTvHint) com.nuvio.tv.livetv.home.LiveTvHomeHint()
+                    com.nuvio.tv.livetv.home.LiveTvHomeHint()
                 }
             }
         }

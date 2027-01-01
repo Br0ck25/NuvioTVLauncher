@@ -172,7 +172,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         MusicNavidromeSync.init(app)
         restoreQueue(app)
 
-        val selector = DefaultTrackSelector(app).apply {
+        val selector = PlainSoundSelector(app).apply {
             setParameters(
                 buildUponParameters()
                     .setTrackTypeDisabled(C.TRACK_TYPE_VIDEO, true)
@@ -334,6 +334,9 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         }
         appContext?.let { MusicPlaybackService.start(it) }
     }
+
+    /** Loading without playing yet, to take over from a video: refused links are asked for again, as while playing. */
+    private var gettingReady = false
 
     val isReady: Boolean get() = player?.playbackState == Player.STATE_READY
 
@@ -847,6 +850,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         val picked = _state.value.queue.getOrNull(_state.value.index) ?: return
         val p = player ?: return
         val paused = startPaused
+        gettingReady = paused
         if (!paused) appContext?.livePlayback()?.stop()
         startPaused = false
         resetListenTracking()
@@ -1179,13 +1183,20 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
             _state.update { s -> s.copy(song = s.song?.copy(artist = onAir)) }
         }
 
+        override fun onTracksChanged(tracks: androidx.media3.common.Tracks) {
+            val sound = tracks.groups.firstOrNull { it.type == C.TRACK_TYPE_AUDIO && it.isSelected } ?: return
+            (0 until sound.length).filter(sound::isTrackSelected).map(sound::getTrackFormat).forEach {
+                android.util.Log.i("MusicPlayer", "sound id=${it.id} codec=${it.codecs ?: it.sampleMimeType} bitrate=${it.bitrate}")
+            }
+        }
+
         override fun onPlayerError(error: PlaybackException) {
             val p = player ?: return
             val song = _state.value.song
             val stream = onlineTrack
             if (p.playWhenReady && retryRadio()) return
             if (song != null && stream != null && p.currentMediaItem?.mediaId == song.videoId &&
-                stream.videoId == song.videoId && p.playWhenReady
+                stream.videoId == song.videoId && (p.playWhenReady || gettingReady)
             ) {
                 if (recovery.attempt(
                     scope, error, p.currentPosition, eligible = true,

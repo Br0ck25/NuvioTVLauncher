@@ -46,10 +46,11 @@ internal fun LazyListScope.radioStationList(
     keyPrefix: String,
     title: @Composable () -> String,
     stations: List<RadioStation>,
-    onPlayed: () -> Unit
+    onPlayed: () -> Unit,
+    heading: Modifier = Modifier
 ) {
     if (stations.isEmpty()) return
-    item(key = "$keyPrefix-header") { MusicSectionHeader(title = title()) }
+    item(key = "$keyPrefix-header") { Box(heading) { MusicSectionHeader(title = title()) } }
     itemsIndexed(stations, key = { _, s -> "$keyPrefix-${s.id}" }) { index, station ->
         Box(Modifier.padding(horizontal = musicEdge())) { RadioStationRow(stations, index, onPlayed) }
     }

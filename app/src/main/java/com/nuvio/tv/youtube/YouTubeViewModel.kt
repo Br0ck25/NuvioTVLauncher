@@ -269,8 +269,7 @@ class YouTubeViewModel @Inject constructor(
     /** The Home row of the card whose menu is open, for its Hide this row (NuTubePins.kt); null elsewhere. */
     internal var menuRowTitle: String? = null
     internal val backStack = ArrayDeque<Page>()
-    /** The buttons under a phone's videos (NuTubeQuickActions.kt): what was liked, and whose comments are open. */
-    internal val likes = QuickLikes()
+    /** The video whose comments are open over a phone's list (NuTubeQuickActions.kt). */
     internal val commentsOf = MutableStateFlow<YtItem?>(null)
     /** The bell has something new (NuTubeYours.kt), and when it was last looked for. */
     internal val bellNew = MutableStateFlow(false)

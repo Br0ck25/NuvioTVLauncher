@@ -1,12 +1,17 @@
 package com.nuvio.tv.mobile
 
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.offset
+import com.nuvio.tv.ui.theme.NuvioTheme
 
 /**
  * The room, in pixels (some pages change the density), that [mobilePage] keeps above a page for the phone's clock.
@@ -46,3 +51,8 @@ internal fun Modifier.pageBackground(paint: Modifier): Modifier {
         layout(placeable.width, constraints.constrainHeight(placeable.height + top)) { placeable.place(0, top) }
     }
 }
+
+/** Where Home, which is drawn behind the status bar, starts without a hero: clear of the clock upright on a phone, and of the menu's pill ([underMenuPill]). */
+@Composable
+internal fun homeTopRoom(usual: Dp): Dp =
+    underMenuPill(usual) + if (rememberIsMobileView()) WindowInsets.statusBars.asPaddingValues().calculateTopPadding() else NuvioTheme.spacing.none
