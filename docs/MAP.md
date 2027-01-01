@@ -828,7 +828,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileHold.kt`: mobileHold(), HoldMoved, stopsAMovingList(), HOLD_MS
 - `MobileHomeHero.kt`: MobileHeroRatings, MobileHomeHero()
 - `MobileHomeRows.kt`: LocalMobileSeeAll, MobileRowArrow(), LocalMobileNoHero
-- `MobileHomeTop.kt`: MobileHomeTop(), underHomeTop()
 - `MobileLinkSignIn.kt`: MobileLinkSignIn()
 - `MobileMenuPill.kt`: rememberMenuPillAlways(), LocalPageHasPill, LocalBackBesidePill, backBesidePill(), PILL_GAP_DISCOVER, PILL_GAP_NUTUBE, besideMenuPill(), underMenuPill(), menuLook(), besideSystemButtons(), +1
 - `MobileMode.kt`: MobileMode, rememberIsMobileView(), rememberIsCompact(), rememberMultiviewOffered(), TABLET_DP, rememberIsPhoneDevice(), rememberMenuBlurs()
@@ -859,7 +858,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileSignIn.kt`: MobileSignIn()
 - `MobileSourcesLayout.kt`: MobileSourcesLayout(), mobileSourcesPadding()
 - `MobileStatusBar.kt`: rememberStatusBarShown(), KeepStatusBar()
-- `MobileStatusBarRoom.kt`: LocalStatusBarRoom, behindStatusBar(), pageBackground()
+- `MobileStatusBarRoom.kt`: LocalStatusBarRoom, behindStatusBar(), pageBackground(), homeTopRoom()
 - `MobileSynopsisPage.kt`: MobileSynopsisPage()
 - `MobileTabSwipe.kt`: tabStep(), TabPull, TabsComing, mobileTabSwipe()
 - `MobileThemeMaker.kt`: MobileThemeMaker()
@@ -2055,7 +2054,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileGuidePanelTest.kt`: MobileGuidePanelTest
 - `MobileHoldTest.kt`: MobileHoldTest
 - `MobileHomeHeroTest.kt`: MobileHomeHeroTest
-- `MobileHomeTopTest.kt`: MobileHomeTopTest
 - `MobileNoHighlightTest.kt`: MobileNoHighlightTest
 - `MobileNuTubeLiveTest.kt`: MobileNuTubeLiveTest
 - `MobileNuTubeTest.kt`: MobileNuTubeTest
@@ -2075,6 +2073,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTvRemoteTest.kt`: MobileTvRemoteTest
 - `MobileTvWatchPartyTest.kt`: MobileTvWatchPartyTest
 - `MobileUnderBarTest.kt`: UnderBar(), MobileUnderBarTest
+- `MobileUprightArrowTest.kt`: MobileUprightArrowTest
 - `MobileWelcomeTest.kt`: MobileWelcomeTest
 - `OpensRemoteTest.kt`: OpensRemoteTest
 - `PhoneCleanUpsTest.kt`: PhoneCleanUpsTest

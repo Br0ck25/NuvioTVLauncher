@@ -8,6 +8,7 @@ import androidx.activity.compose.BackHandler
 import androidx.annotation.RawRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -140,10 +141,18 @@ object MobileSettingsTitle {
 
 /**
  * The page's own title; in a section opened on a phone, or a page inside it, [title] goes to the bar above the page
- * ([MobileSettingsHeader]) instead, where it stays with the back arrow while the page scrolls.
+ * ([MobileSettingsHeader]) instead, where it stays with the back arrow while the page scrolls. A page opened from
+ * Settings that isn't inside a section (a piece of Themes & Look) has the arrow beside its title.
  */
 @Composable
 fun MobileSettingsBackTitle(title: String, content: @Composable () -> Unit) {
+    if (backInTitle()) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
+            MobileTitleBack()
+            content()
+        }
+        return
+    }
     if (MobileSettingsTitle.shown == null || MobileSettingsTitle.back == null) {
         content()
         return

@@ -10,7 +10,6 @@ Everything since 1.3.0-beta.3.
 - Picking a profile on a new device no longer leaves the remote's arrows dead on Home.
 - Phones: "Who's watching?" scrolls, so every profile can be reached.
 - Phones: the arrow on an upright nuTube video points down, and sends the video to the small window.
-- Phones: Home has the same kind of line at the top as nuTube and Music: the name, your picture and the settings.
 - Music: Library and your playlists are there at once when you open Music again, instead of being read anew from YouTube Music each time, which took up to a minute.
 - Sports: the Swedish Hockey League (SHL) is here, with its games, results and teams to follow.
 - Sports: European basketball is here: the EuroLeague, the EuroCup and the Polish Basketball League, with their games, results and teams to follow.
@@ -20,6 +19,7 @@ Everything since 1.3.0-beta.3.
 - Themes & Look: each part opens a page with its choices and a picture beside them that changes as you choose, and a Reset that puts only that part back.
 - Phones and tablets can have a theme of their own, with its own accent color and AMOLED Black: turn off Same as TV, on the phone or in the new Phone & Tablet tile on the TV. Both themes sync, so a new phone gets the phone's and a new TV the TV's.
 - Setup Sync: a device on an older version of the app no longer makes the others lose settings it doesn't know yet.
+- Themes & Look on phones: the back arrow stands beside the title on every part's page, and the address on Add or Make a Theme can be tapped.
 - Themes & Look on phones: a Menu Bar tile has the Navigation Bar style and the Contextual Menu Bar.
 - Themes & Look: Settings, the Sidebar, Quick Settings and a phone's Menu Bar can each follow your theme (Same as Main Theme) or have one of their own, and Use One Theme Everywhere sets them all back.
 - Settings, sidebar: Sidebar Glass is now part of the sidebar's Theme: pick Glass, Light Glass, or Classic for a solid one. Your sidebar looks as it did.

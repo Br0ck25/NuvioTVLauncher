@@ -2,17 +2,11 @@ package com.nuvio.tv.mobile
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onNodeWithContentDescription
-import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
-import com.nuvio.tv.ui.screens.home.HomeProfile
-import com.nuvio.tv.ui.screens.home.LocalHomeProfile
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.youtube.NuTubeRisingSheet
 import com.nuvio.tv.youtube.NuTubeShrink
@@ -25,24 +19,13 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** Home's top line, and an upright video's arrow and sheets. */
+/** An upright video's arrow and sheets. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], qualifiers = "w411dp-h924dp-port-xhdpi", application = android.app.Application::class)
-class MobileHomeTopTest {
+class MobileUprightArrowTest {
     @get:Rule val compose = createComposeRule()
 
     @After fun clear() { NuTubeShrink.onBack = null; NuTubeUpright.sideways = null }
-
-    @Test fun `Home's line has your picture and the settings`() {
-        val pressed = mutableListOf<String>()
-        compose.setContent { NuvioTheme { CompositionLocalProvider(LocalHomeProfile provides HomeProfile("Sam", "#1E88E5", null) { pressed += "profiles" }) {
-            MobileHomeTop({ pressed += "settings" })
-        } } }
-        compose.onNodeWithText("Nuvio Launcher", substring = true).assertExists()
-        compose.onNodeWithText("S").performClick()
-        compose.onNodeWithContentDescription("Settings").performClick()
-        assertEquals(listOf("profiles", "settings"), pressed)
-    }
 
     @Test fun `the arrow asks for the small window, Back only leaves`() {
         val asked = mutableListOf<Boolean>()

@@ -3,6 +3,7 @@ package com.nuvio.tv.ui.screens.settings
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -25,10 +26,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.MaterialTheme
@@ -86,15 +90,23 @@ private fun Code(state: ThemeUpload, onClose: () -> Unit, done: FocusRequester, 
             )
         }
         if (state.code != null) Image(state.code.asImageBitmap(), stringResource(R.string.cd_qr_code), Modifier.size(CODE_SIZE))
-        if (state.address != null) Text(
-            state.address.removePrefix("http://"),
-            Modifier.skinCard(CircleShape, NuvioTheme.colors.BackgroundCard).padding(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.sm),
-            style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextPrimary, maxLines = 1
-        )
+        // A phone or tablet can't scan its own screen: the page opens in the app, from the address or from Open.
+        val phone = rememberIsPhoneDevice()
+        var making by rememberSaveable { mutableStateOf(false) }
+        if (state.address != null) Box(
+            Modifier.skinCard(CircleShape, NuvioTheme.colors.BackgroundCard)
+                .then(if (phone) Modifier.clip(CircleShape).clickable(role = Role.Button) { making = true }.heightIn(min = TAP) else Modifier)
+                .padding(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.sm),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                state.address.removePrefix("http://"), style = MaterialTheme.typography.titleMedium, maxLines = 1,
+                color = if (phone) NuvioTheme.colors.Secondary else NuvioTheme.colors.TextPrimary,
+                textDecoration = if (phone) TextDecoration.Underline else null
+            )
+        }
         Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
-            // A phone or tablet can't scan its own screen: the page opens in the app.
-            if (state.address != null && rememberIsPhoneDevice()) {
-                var making by rememberSaveable { mutableStateOf(false) }
+            if (state.address != null && phone) {
                 NuvioActionButton(stringResource(R.string.layout_open), { making = true }, primary = true)
                 if (making) MobileThemeMaker("http://127.0.0.1:${state.address.substringAfterLast(':')}", onClose = { making = false })
             } else if (state.address != null) OpenLinkButton(state.address)
@@ -126,5 +138,7 @@ private fun Showing(state: ThemeUpload, modifier: Modifier) = Column(modifier, v
     }
 }
 
+/** As tall as a finger needs. */
+private val TAP = 48.dp
 private val CODE_WIDTH = 300.dp
 private val CODE_SIZE = 184.dp

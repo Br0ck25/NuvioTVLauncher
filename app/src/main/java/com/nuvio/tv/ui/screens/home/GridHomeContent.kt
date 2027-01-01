@@ -278,7 +278,7 @@ fun GridHomeContent(
     val hasHero = remember(gridItems) {
         gridItems.firstOrNull() is GridItem.Hero
     }
-    val topPadding = if (hasHero) NuvioTheme.spacing.none else com.nuvio.tv.mobile.underHomeTop(NuvioTheme.spacing.xl)
+    val topPadding = if (hasHero) NuvioTheme.spacing.none else com.nuvio.tv.mobile.homeTopRoom(NuvioTheme.spacing.xl)
 
     // Determine if hero is scrolled past
     val isScrolledPastHeroState = remember(hasHero, gridState, headingWhenScrolled) {
