@@ -184,7 +184,7 @@ class ProfileDataStoreFactory @Inject constructor(
         val store = PreferenceDataStoreFactory.create(
             corruptionHandler = androidx.datastore.core.handlers.ReplaceFileCorruptionHandler { ex ->
                 Log.e("ProfileDataStoreFactory", "DataStore corrupted ($fileName): ${ex.message} — attempting shadow copy recovery")
-                val recovered = recoverFromShadowCopy(fileName)
+                val recovered = readShadowCopy(context, fileName)
                 if (recovered != null) {
                     Log.i("ProfileDataStoreFactory", "DataStore recovered from shadow copy ($fileName)")
                     recovered
@@ -221,48 +221,48 @@ class ProfileDataStoreFactory @Inject constructor(
         // Wrap store to persist a shadow copy after each successful read.
         // The shadow copy is synced on first data emission (app start) if missing
         // or stale, ensuring a consistent backup exists before any corruption can occur.
-        val wrappedStore = ShadowCopyDataStore(store, fileName, scope, this)
+        val wrappedStore = ShadowCopyDataStore(store, scope) { writeShadowCopy(fileName, skipIfUpToDate = it) }
 
         val scoped = ScopedDataStore(wrappedStore, scope, job)
         cache[fileName] = scoped
         return scoped
     }
 
-    internal fun writeShadowCopy(
-        fileName: String,
-        skipIfUpToDate: Boolean
-    ): Boolean {
-        val dataStoreDir = File(context.filesDir, "datastore")
-        val sourceFile = File(dataStoreDir, "$fileName.preferences_pb")
-        val backupFile = File(dataStoreDir, "$fileName.preferences_pb.bak")
-        return try {
-            syncShadowCopy(sourceFile, backupFile, skipIfUpToDate = skipIfUpToDate)
-            true
-        } catch (e: Exception) {
-            Log.w("ProfileDataStoreFactory", "Failed to write shadow copy for $fileName: ${e.message}")
-            false
-        }
-    }
+    internal fun writeShadowCopy(fileName: String, skipIfUpToDate: Boolean): Boolean = writeShadowCopy(context, fileName, skipIfUpToDate)
+}
 
-    private fun recoverFromShadowCopy(fileName: String): Preferences? {
-        val backupFile = File(File(context.filesDir, "datastore"), "$fileName.preferences_pb.bak")
-        if (!backupFile.exists() || backupFile.length() == 0L) return null
-        return try {
-            val source = backupFile.inputStream().use { input ->
-                okio.Buffer().apply { readFrom(input) }
-            }
-            val preferences = kotlinx.coroutines.runBlocking {
-                androidx.datastore.preferences.core.PreferencesSerializer.readFrom(source)
-            }
-            Log.i("ProfileDataStoreFactory", "Parsed shadow copy for $fileName (${preferences.asMap().size} keys)")
-            preferences
-        } catch (e: Exception) {
-            Log.w("ProfileDataStoreFactory", "Shadow copy recovery failed for $fileName: ${e.message}")
-            null
-        }
+/** Copies the settings file [fileName] beside itself (.bak), for [readShadowCopy]. False: it couldn't. */
+internal fun writeShadowCopy(context: Context, fileName: String, skipIfUpToDate: Boolean): Boolean {
+    val dataStoreDir = File(context.filesDir, "datastore")
+    val sourceFile = File(dataStoreDir, "$fileName.preferences_pb")
+    val backupFile = File(dataStoreDir, "$fileName.preferences_pb.bak")
+    return try {
+        syncShadowCopy(sourceFile, backupFile, skipIfUpToDate = skipIfUpToDate)
+        true
+    } catch (e: Exception) {
+        Log.w("ProfileDataStoreFactory", "Failed to write shadow copy for $fileName: ${e.message}")
+        false
     }
 }
 
+/** What the copy of a damaged settings file [fileName] holds; null without one that can be read. */
+internal fun readShadowCopy(context: Context, fileName: String): Preferences? {
+    val backupFile = File(File(context.filesDir, "datastore"), "$fileName.preferences_pb.bak")
+    if (!backupFile.exists() || backupFile.length() == 0L) return null
+    return try {
+        val source = backupFile.inputStream().use { input ->
+            okio.Buffer().apply { readFrom(input) }
+        }
+        val preferences = kotlinx.coroutines.runBlocking {
+            androidx.datastore.preferences.core.PreferencesSerializer.readFrom(source)
+        }
+        Log.i("ProfileDataStoreFactory", "Parsed shadow copy for $fileName (${preferences.asMap().size} keys)")
+        preferences
+    } catch (e: Exception) {
+        Log.w("ProfileDataStoreFactory", "Shadow copy recovery failed for $fileName: ${e.message}")
+        null
+    }
+}
 
 internal fun syncShadowCopy(
     sourceFile: File,
@@ -327,9 +327,9 @@ private fun filesHaveSameBytes(first: File, second: File): Boolean {
  */
 internal class ShadowCopyDataStore(
     private val delegate: DataStore<Preferences>,
-    private val fileName: String,
     private val scope: CoroutineScope,
-    private val factory: ProfileDataStoreFactory
+    /** Writes the copy; true: not when it is up to date already. */
+    private val write: (Boolean) -> Boolean
 ) : DataStore<Preferences> {
 
     @Volatile
@@ -349,7 +349,7 @@ internal class ShadowCopyDataStore(
                         if (prefs != emptyPreferences()) {
                             synchronized(shadowWriteLock) {
                                 if (!shadowWritten) {
-                                    shadowWritten = factory.writeShadowCopy(fileName, skipIfUpToDate = true)
+                                    shadowWritten = write(true)
                                 }
                             }
                         }
@@ -371,7 +371,7 @@ internal class ShadowCopyDataStore(
         scope.launch {
             synchronized(shadowWriteLock) {
                 if (changed || !shadowWritten) {
-                    shadowWritten = factory.writeShadowCopy(fileName, skipIfUpToDate = !changed)
+                    shadowWritten = write(!changed)
                 }
             }
         }

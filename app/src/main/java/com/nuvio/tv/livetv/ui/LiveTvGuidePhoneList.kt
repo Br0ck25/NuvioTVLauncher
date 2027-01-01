@@ -139,21 +139,22 @@ internal fun GuidePhoneTop(
         val row = rememberLazyListState()
         val fade = with(androidx.compose.ui.platform.LocalDensity.current) { ROW_FADE.roundToPx() }
         LaunchedEffect(selectedId, shown.size) {
-            val at = groupButtonAt(shown.indexOfFirst { it.id == selectedId }) ?: return@LaunchedEffect
+            val at = shown.indexOfFirst { it.id == selectedId }.takeIf { it >= 0 } ?: return@LaunchedEffect
             // Only a group close by is glided to. As the guide opens, the one last watched can be hundreds along.
             if (abs(at - row.firstVisibleItemIndex) <= GROUP_GLIDE) row.animateScrollToItem(at, -fade) else row.scrollToItem(at, -fade)
         }
-        LazyRow(modifier = Modifier.rowEdgeFade(row), state = row, contentPadding = PaddingValues(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            item(key = "all_groups") {
-                Box(
-                    Modifier.size(width = 44.dp, height = 40.dp).clip(RoundedCornerShape(50)).background(guideSurface())
-                        .clickable(role = Role.Button) { allGroups = true },
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(Icons.AutoMirrored.Filled.List, stringResource(R.string.mobile_live_all_groups), tint = NuvioTheme.colors.TextPrimary, modifier = Modifier.size(20.dp))
-                }
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            // Stays put while the groups slide by, so it is always at hand.
+            Box(
+                Modifier.padding(start = 12.dp).size(width = 44.dp, height = 40.dp).clip(RoundedCornerShape(50)).background(guideSurface())
+                    .clickable(role = Role.Button) { allGroups = true },
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(Icons.AutoMirrored.Filled.List, stringResource(R.string.mobile_live_all_groups), tint = NuvioTheme.colors.TextPrimary, modifier = Modifier.size(20.dp))
             }
-            items(shown, key = { it.id }) { g -> GroupButton(g, g.id == selectedId, onClick = { onGroup(g) }, onHold = { onGroupMenu(g) }) }
+            LazyRow(Modifier.weight(1f).rowEdgeFade(row), state = row, contentPadding = PaddingValues(start = 8.dp, end = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(shown, key = { it.id }) { g -> GroupButton(g, g.id == selectedId, onClick = { onGroup(g) }, onHold = { onGroupMenu(g) }) }
+            }
         }
     }
     if (allGroups) AllGroups(
@@ -166,13 +167,6 @@ internal fun GuidePhoneTop(
 
 /** How many groups along the line still glides to the one chosen; further away it is there at once. */
 private const val GROUP_GLIDE = 8
-
-/** Where the group at [index] is in the line, which starts with the All Groups button; null for none. The first keeps that in view. */
-internal fun groupButtonAt(index: Int): Int? = when {
-    index < 0 -> null
-    index == 0 -> 0
-    else -> index + 1
-}
 
 /** The groups a sideways swipe goes through: the buttons' order, past the locked ones (they ask for the PIN when tapped). */
 internal fun swipeGroups(groups: List<ChannelGroup>): List<ChannelGroup> = groups.filter { it.id != ChannelGroup.SEARCH && !it.locked }
@@ -229,6 +223,7 @@ internal fun GuidePhoneRow(
     playing: Boolean,
     favorite: Boolean,
     recording: Boolean,
+    showName: Boolean = true,
 ) {
     val on = remember(programs, now) { programs.lastOrNull { it.startMs <= now && it.stopMs > now } }
     val next = remember(programs, now) { programs.filter { it.startMs > now }.minByOrNull { it.startMs } }
@@ -242,9 +237,11 @@ internal fun GuidePhoneRow(
     ) {
         Box(Modifier.width(GUIDE_PHONE_LOGO).fillMaxHeight().then(if (on != null) Modifier.spokenName(name) else Modifier), contentAlignment = Alignment.Center) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                ChannelLogo(channel.logo, backup = channel.logoBackup, size = 44.dp)
+                // Names switched off still show where there is no logo to know the channel by.
+                val named = showName || (channel.logo.isNullOrBlank() && channel.logoBackup.isNullOrBlank())
+                ChannelLogo(channel.logo, backup = channel.logoBackup, size = if (named) 44.dp else 54.dp)
                 // With a show on, its title has the first line, so the channel's name goes here. The box already speaks it.
-                if (on != null) LiveText(name, Modifier.padding(start = 4.dp, end = 8.dp).clearAndSetSemantics { }, NuvioTheme.colors.TextSecondary, LiveType.Small, align = TextAlign.Center)
+                if (on != null && named) LiveText(name, Modifier.padding(start = 4.dp, end = 8.dp).clearAndSetSemantics { }, NuvioTheme.colors.TextSecondary, LiveType.Small, align = TextAlign.Center)
             }
         }
         Column(Modifier.weight(1f).padding(end = 12.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {

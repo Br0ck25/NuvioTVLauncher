@@ -29,6 +29,9 @@ internal fun LiveTvPlaybackController.playerBufferPolicy() = LiveTvBufferPolicy.
     MemoryBudget.heapMb,
     com.nuvio.tv.ui.screens.player.NuvioExoPlayerPerformanceHelper.getDevicePhysicalRamBytes(context)
 )
+/** How long a player made by a channel, not by a page, waits for the page that shows it. */
+internal const val PAGE_COMES_MS = 10_000L
+
 /** How long a page that opens with nothing playing is left alone before its player is made. */
 private const val PLAYER_AFTER_PAGE_MS = 1_000L
 

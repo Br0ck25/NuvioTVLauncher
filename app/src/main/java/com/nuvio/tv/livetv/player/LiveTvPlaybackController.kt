@@ -674,13 +674,13 @@ class LiveTvPlaybackController @Inject constructor(
         if (com.nuvio.tv.BuildConfig.FAST_TS_REWIND && fastTsCandidate(channel, channel.url, mime))
             DirectTsHandoff(scope) else null
 
-    /** Releases the player shortly after the last screen detaches (lets route changes hand it over). */
-    fun detach() {
+    /** Releases the player [after] the last screen detaches (lets route changes hand it over). */
+    fun detach(after: Long = 600L) {
         attachCount = (attachCount - 1).coerceAtLeast(0)
         if (attachCount == 0) {
             releaseJob?.cancel()
             releaseJob = scope.launch {
-                delay(600)
+                delay(after)
                 if (attachCount == 0) release()
             }
         }
@@ -1387,7 +1387,7 @@ class LiveTvPlaybackController @Inject constructor(
         clearStarting()
         stopReplayCache()
         stopShift()
-        reconnectJob?.cancel()
+        reconnectJob?.cancel(); listJob?.cancel() // A list channel still being looked up mustn't start once the page is gone
         stallJob?.cancel()
         stallJob = null
         _player?.removeListener(listener)

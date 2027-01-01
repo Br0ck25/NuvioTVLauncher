@@ -106,9 +106,13 @@ jobs:
               "Bug description",
               "Describe the bug",
               "Detailed description",
+              "What happened?",
             ]);
             const steps = extractSection("Steps to reproduce");
-            const expected = extractSection("Expected behavior");
+            const expected = extractFirstSection([
+              "Expected behavior",
+              "What did you expect to happen?",
+            ]);
             const actual = extractSection("Actual behavior");
             const logs = extractFirstSection([
               "Logs (required for crash reports)",

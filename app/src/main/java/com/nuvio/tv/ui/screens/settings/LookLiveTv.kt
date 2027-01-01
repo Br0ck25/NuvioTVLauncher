@@ -133,13 +133,13 @@ internal fun LookLiveTv(s: LiveTvSettings, update: ((LiveTvSettings) -> LiveTvSe
         part(R.string.mui_disp_artwork, R.string.mui_disp_artwork_note, BarPart.POSTER)
     }
     LookSection(stringResource(R.string.iptv_settings_channel_rows)) {
+    SettingsToggleRow(
+        stringResource(R.string.iptv_settings_show_channel_names),
+        stringResource(if (upright) R.string.mobile_live_names_sub else R.string.iptv_settings_off_just_numbers_and_logos_which_leaves_more),
+        s.showChannelNames,
+        { update { it.copy(showChannelNames = !it.showChannelNames) } }
+    )
     if (!upright) {
-        SettingsToggleRow(
-            stringResource(R.string.iptv_settings_show_channel_names),
-            stringResource(R.string.iptv_settings_off_just_numbers_and_logos_which_leaves_more),
-            s.showChannelNames,
-            { update { it.copy(showChannelNames = !it.showChannelNames) } }
-        )
         if (s.showChannelNames) {
             SettingsToggleRow(
                 stringResource(R.string.iptv_settings_detailed_guide_rows),

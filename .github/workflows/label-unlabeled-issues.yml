@@ -1,0 +1,50 @@
+name: Label unlabeled issues
+
+# An issue written without a form has no label. It gets "needs-review" so it is seen; it is never closed for that.
+on:
+  issues:
+    types: [opened, reopened]
+  schedule:
+    - cron: "23 6 * * *" # daily
+  workflow_dispatch: {}
+
+permissions:
+  issues: write
+
+jobs:
+  label_unlabeled:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Label open issues with no labels
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const name = "needs-review";
+
+            const issues = await github.paginate(github.rest.issues.listForRepo, {
+              owner,
+              repo,
+              state: "open",
+              per_page: 100,
+            });
+            const unlabeled = issues.filter(issue => !issue.pull_request && issue.labels.length === 0);
+            core.info(`Found ${unlabeled.length} open unlabeled issues.`);
+            if (unlabeled.length === 0) return;
+
+            try {
+              await github.rest.issues.createLabel({
+                owner,
+                repo,
+                name,
+                color: "fbca04",
+                description: "Nobody has looked at this yet.",
+              });
+            } catch (error) {
+              if (error.status !== 422) throw error; // 422: it is there already
+            }
+
+            for (const issue of unlabeled) {
+              await github.rest.issues.addLabels({ owner, repo, issue_number: issue.number, labels: [name] });
+              core.info(`#${issue.number}: labeled ${name}.`);
+            }

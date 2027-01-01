@@ -95,10 +95,14 @@ class LiveTvPreferences @Inject internal constructor(
     /** Stops the stores and background jobs and waits for them. The app's instance lives as long as the app; tests call this before deleting its folder. */
     internal suspend fun close() = background.coroutineContext.job.cancelAndJoin()
 
-    internal val rawStore: DataStore<Preferences> = PreferenceDataStoreFactory.create(
-        scope = background + com.nuvio.tv.core.util.settingsThreads,
-        produceFile = { context.preferencesDataStoreFile("live_tv") }
-    )
+    /** A file damaged by a power cut comes back from its copy ([LiveTvStoreRecovery]); without that, every start crashed (#156). */
+    internal val rawStore: DataStore<Preferences> = com.nuvio.tv.data.local.ShadowCopyDataStore(
+        PreferenceDataStoreFactory.create(
+            corruptionHandler = LiveTvStoreRecovery.restored(context),
+            scope = background + com.nuvio.tv.core.util.settingsThreads,
+            produceFile = { context.preferencesDataStoreFile(LiveTvStoreRecovery.FILE) }
+        ), background
+    ) { com.nuvio.tv.data.local.writeShadowCopy(context, LiveTvStoreRecovery.FILE, skipIfUpToDate = it) }
 
     internal val store = com.nuvio.tv.settings.sharing.SharingLiveStore(rawStore,profileManager.activeProfileId)
 
@@ -107,6 +111,7 @@ class LiveTvPreferences @Inject internal constructor(
      * kept apart so saving it doesn't rewrite and re-read the main settings every time.
      */
     internal val deviceStore: DataStore<Preferences> = PreferenceDataStoreFactory.create(
+        corruptionHandler = LiveTvStoreRecovery.emptied(),
         scope = background + com.nuvio.tv.core.util.settingsThreads,
         produceFile = { context.preferencesDataStoreFile("live_tv_device") }
     )

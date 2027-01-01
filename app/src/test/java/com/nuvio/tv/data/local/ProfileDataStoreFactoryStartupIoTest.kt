@@ -34,7 +34,7 @@ class ProfileDataStoreFactoryStartupIoTest {
         val factory = mockk<ProfileDataStoreFactory>()
         every { factory.writeShadowCopy("settings", true) } returns true
         every { factory.writeShadowCopy("settings", false) } returns false
-        val store = ShadowCopyDataStore(delegate, "settings", this, factory)
+        val store = ShadowCopyDataStore(delegate, this) { factory.writeShadowCopy("settings", it) }
 
         assertEquals("light", store.data.first()[key])
         testScheduler.runCurrent()
@@ -55,7 +55,7 @@ class ProfileDataStoreFactoryStartupIoTest {
         val delegate = HookedPreferencesStore(preferencesOf(key to "1"))
         val factory = mockk<ProfileDataStoreFactory>()
         every { factory.writeShadowCopy("settings", any()) } returns true
-        val store = ShadowCopyDataStore(delegate, "settings", this, factory)
+        val store = ShadowCopyDataStore(delegate, this) { factory.writeShadowCopy("settings", it) }
 
         repeat(2) {
             store.edit { it[key] = "1" }

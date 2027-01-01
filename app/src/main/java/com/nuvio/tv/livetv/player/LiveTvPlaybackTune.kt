@@ -196,7 +196,8 @@ internal fun LiveTvPlaybackController.playResolved(
     fallbacks.forEach { if (it !in fallbackUrls) fallbackUrls += it }
     if (catchupTitle != null) com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Catch-up \"$catchupTitle\" on ${channel.name}: ${redact(url)}")
     startStallWatch()
-    val p = _player ?: attach().also { attachCount-- }
+    // Played before its page is there, or after it was left: without a page soon, it goes again instead of sounding on (#135).
+    val p = _player ?: attach().also { detach(after = PAGE_COMES_MS) }
     // Captions follow the setting until you change them yourself on this channel. Without
     // this the player switched on captions a stream marks as "default" (ARD, ZDF…) a couple
     // of seconds in, even with captions off in Settings.

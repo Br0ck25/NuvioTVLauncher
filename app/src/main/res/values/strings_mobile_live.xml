@@ -4,6 +4,7 @@
     <string name="mobile_live_on_now">On Now</string>
     <string name="mobile_live_timeline">Timeline</string>
     <string name="mobile_live_all_groups">Channel groups</string>
+    <string name="mobile_live_names_sub">Off: just the logos. A channel without a logo keeps its name.</string>
     <!-- What comes after the show on now: its start time, then its title. -->
     <string name="mobile_live_next" translatable="false">%1$s  %2$s</string>
 </resources>

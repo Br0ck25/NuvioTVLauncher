@@ -78,6 +78,34 @@ class LiveTvAwayPlaybackTest {
         unmockkAll()
     }
 
+    @Test fun `a channel that opens once its page is gone doesn't sound on`() = away {
+        controller.attach()
+        controller.detach(after = PAGE_COMES_MS)
+        advanceTimeBy(PAGE_COMES_MS - 100)
+        runCurrent()
+        verify(exactly = 0) { player.release() }
+        advanceTimeBy(200)
+        runCurrent()
+        verify(exactly = 1) { player.release() }
+    }
+
+    @Test fun `a channel played before its page is there is kept by it`() = away {
+        controller.attach()
+        controller.detach(after = PAGE_COMES_MS)
+        advanceTimeBy(3_000)
+        controller.attach()
+        advanceTimeBy(60_000)
+        runCurrent()
+        verify(exactly = 0) { player.release() }
+    }
+
+    @Test fun `leaving drops a list channel still being looked up`() = away {
+        val search = Job()
+        set("listJob", search)
+        controller.release()
+        assertTrue(search.isCancelled)
+    }
+
     @Test fun `an add-on link that arrives after leaving the app waits for the return`() = away {
         addon("https://example.invalid/first.m3u8")
         controller.play(channel("addon-ref:one"))

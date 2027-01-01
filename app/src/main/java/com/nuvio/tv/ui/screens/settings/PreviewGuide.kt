@@ -267,7 +267,10 @@ private fun PhoneList(look: GuideLook) = Column(Modifier.fillMaxWidth().wrapCont
     repeat(LINES) { line ->
         Row(Modifier.fillMaxWidth().height(60.dp).nuvioRowLook(false, RoundedCornerShape(NuvioTheme.radii.lg), NuvioTheme.colors.BackgroundCard).padding(horizontal = NuvioTheme.spacing.md), Arrangement.spacedBy(NuvioTheme.spacing.md), Alignment.CenterVertically) {
             Part(look.change, "posters", look.live.showPosters) { FilmCard(line, 32.dp, 48.dp, shape = RoundedCornerShape(NuvioTheme.radii.sm)) }
-            Logo(line)
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Logo(line)
+                Part(look.change, "names", look.live.showChannelNames) { PreviewText(channel(line), MaterialTheme.typography.labelSmall, color = NuvioTheme.colors.TextSecondary) }
+            }
             Column(Modifier.weight(1f)) {
                 PreviewText(stringResource(SHOWS[line % SHOWS.size].first), MaterialTheme.typography.titleSmall)
                 Row(Modifier, Arrangement.spacedBy(NuvioTheme.spacing.sm), Alignment.CenterVertically) {

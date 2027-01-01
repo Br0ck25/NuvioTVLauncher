@@ -98,7 +98,7 @@ class LiveTvCloudSync @Inject constructor(
     private fun text(@StringRes id: Int, vararg args: Any): String = context.withAppLocale().getString(id, *args)
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    private val store = context.applicationContext.getSharedPreferences("livetv_cloud_sync", Context.MODE_PRIVATE)
+    private val store = notes(context)
     private val parts = SyncParts(store)
     private val mutex = Mutex()
     private val available: Boolean = place.state.value.available
@@ -911,7 +911,7 @@ class LiveTvCloudSync @Inject constructor(
     private fun sha(text: String): String =
         MessageDigest.getInstance("SHA-256").digest(text.toByteArray()).joinToString("") { "%02x".format(it) }
 
-    private companion object {
+    internal companion object {
         private const val LOOK_MS = 20_000L
         private const val RETURN_CHECK_GAP_MS = 2 * 60_000L
         private const val KEY_ENABLED = "enabled_"
@@ -923,6 +923,11 @@ class LiveTvCloudSync @Inject constructor(
         /** What an earlier way of syncing left has been looked at ([bringOlderCopy]). */
         private const val KEY_BROUGHT = "brought_older"
         private const val KEY_BASE_USER = "base_user"
+
+        private fun notes(context: Context) = context.applicationContext.getSharedPreferences("livetv_cloud_sync", Context.MODE_PRIVATE)
+
+        /** The next sync goes as the first one on a new device does: nothing missing here counts as taken out. */
+        internal fun forgetLastSynced(context: Context) { notes(context).edit().remove(KEY_BASE_USER).commit() }
         private const val KEY_LAST_SYNC = "last_sync"
         private const val KEY_LOCAL_HASH = "local_hash"
         /** The app version the last automatic backup was made on (one is made after each update). */
