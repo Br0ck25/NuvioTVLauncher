@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_settings_modern_size">حجم الواجهة</string>
-    <string name="iptv_settings_modern_size_summary">يكبّر أو يصغّر كل ما في البث المباشر والرياضة بتصميمهما الجديد معًا، لأي شاشة أو نظر. لا يُقص أي شيء.</string>
+    <string name="iptv_settings_modern_size_summary">يجعل البث المباشر والرياضة أكبر أو أصغر</string>
     <string name="iptv_settings_modern_size_compact">مدمج</string>
     <string name="iptv_settings_modern_size_default">افتراضي</string>
     <string name="iptv_settings_modern_size_large">كبير</string>

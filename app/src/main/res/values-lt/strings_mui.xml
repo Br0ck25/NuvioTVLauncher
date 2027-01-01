@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_settings_modern_size">Sąsajos dydis</string>
-    <string name="iptv_settings_modern_size_summary">Padidina ar sumažina visą naują tiesioginės TV ir Sporto dizainą bet kokiam ekranui ar regėjimui. Niekas nenukerpama.</string>
+    <string name="iptv_settings_modern_size_summary">Padidina arba sumažina Tiesioginę TV ir Sportą</string>
     <string name="iptv_settings_modern_size_compact">Kompaktiškas</string>
     <string name="iptv_settings_modern_size_default">Numatytasis</string>
     <string name="iptv_settings_modern_size_large">Didelis</string>

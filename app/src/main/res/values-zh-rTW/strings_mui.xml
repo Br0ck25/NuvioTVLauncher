@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_settings_modern_size">介面大小</string>
-    <string name="iptv_settings_modern_size_summary">同時放大或縮小全新的電視直播與體育介面，適合任何螢幕和視力。不會裁切內容。</string>
+    <string name="iptv_settings_modern_size_summary">放大或縮小直播電視和體育</string>
     <string name="iptv_settings_modern_size_compact">緊湊</string>
     <string name="iptv_settings_modern_size_default">預設</string>
     <string name="iptv_settings_modern_size_large">大</string>

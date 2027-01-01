@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -66,7 +67,9 @@ internal fun LookPieceScreen(name: String?, jumpTo: String, onBackPress: () -> U
         jumpTo.takeIf { it.isNotEmpty() }?.let { SettingsSearchJump(SettingsSearchDestination(SettingsCategory.APPEARANCE, piece.name), it) }
     }
     CompositionLocalProvider(LocalSettingsSearchJump provides jump) {
-        SettingsStandaloneScaffold(title = stringResource(piece.title), subtitle = "") { LookPieceContent(piece) }
+        SettingsStandaloneScaffold(
+            title = stringResource(piece.title), subtitle = "", sides = if (rememberIsMobileView()) NuvioTheme.spacing.xs else NuvioTheme.spacing.xxl
+        ) { LookPieceContent(piece) }
     }
 }
 
@@ -158,7 +161,7 @@ private fun LookPieceContent(piece: LookPiece) {
         Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             SettingsDetailHeader(title = stringResource(piece.title), subtitle = "")
             if (upright) {
-                LookPreview(piece, layout, theme, live, Modifier.height(PHONE_PREVIEW).align(Alignment.CenterHorizontally))
+                LookPreview(piece, layout, theme, live, Modifier.widthIn(max = PREVIEW_WIDTH).fillMaxWidth().align(Alignment.CenterHorizontally))
                 Choices(piece, first, lookModel::reset, Modifier.fillMaxWidth().weight(1f), rows)
             } else Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xl)) {
                 Choices(piece, first, lookModel::reset, Modifier.fillMaxHeight().weight(1f), rows)
@@ -240,7 +243,7 @@ private fun SidebarRows(
                     frame = Modifier.weight(1f)
                 ) {
                     SkinPreview(theme.launcherSkin) {
-                        ThemeHome(stringResource(title), Modifier.fillMaxWidth(), HomeLook(modernMenu = style, marked = LookPiece.SIDEBAR, ownSkins = theme.ownSkins))
+                        ThemeHome(stringResource(title), Modifier.fillMaxWidth(), HomeLook(modernMenu = style, ownSkins = theme.ownSkins))
                     }
                 }
             }
@@ -394,4 +397,5 @@ private fun SettingsUiStyle.localizedDescription(): String = stringResource(
 /** Long enough for a search's row to be found. */
 private const val JUMP_MS = 600L
 
-private val PHONE_PREVIEW = 220.dp
+/** On a tablet held upright the choices keep most of the page. */
+private val PREVIEW_WIDTH = 440.dp

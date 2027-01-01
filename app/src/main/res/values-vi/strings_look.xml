@@ -25,4 +25,7 @@
     <string name="sharing_f_profile_theme_settings_sidebar_skin">Thanh bên: Chủ đề</string>
     <string name="sharing_f_profile_theme_settings_menu_bar_skin">Thanh menu: Chủ đề</string>
     <string name="sharing_f_profile_theme_settings_quick_settings_skin">Cài đặt nhanh: Chủ đề</string>
+    <string name="look_about_classic">Bảng tối, đặc</string>
+    <string name="look_about_glass">Bảng trong suốt với hiệu ứng mờ nhẹ</string>
+    <string name="look_about_material">Màu pastel dịu và hình dạng tròn hơn</string>
 </resources>

@@ -249,7 +249,7 @@
     <string name="iptv_settings_frame_rate_on_the_info_bar">"معدل الإطارات في شريط المعلومات"</string>
     <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"يعرض مدى سلاسة القناة (25 أو 30 أو 50 أو 60 إطارًا/ث) بجانب حجم الصورة أثناء المشاهدة بملء الشاشة. مفيد للرياضة المباشرة."</string>
     <string name="iptv_settings_guide_sports_background">"خلفية الدليل والرياضة"</string>
-    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"الخلفية خلف دليل التلفاز وقسم الرياضة. تتبع سمة الألوان، أو اختر أحد ألوان أيقونة التطبيق."</string>
+    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">خلف دليل القنوات والرياضة</string>
     <string name="iptv_settings_highlight_style">"نمط التحديد"</string>
     <string name="iptv_settings_how_the_selected_show_is_marked_an_outline">"كيف يُميَّز البرنامج المحدد: بإطار، أو بتعبئة بلون السمة"</string>
     <string name="iptv_settings_solid">"ممتلئ"</string>

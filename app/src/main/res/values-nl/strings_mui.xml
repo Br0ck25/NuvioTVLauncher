@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_settings_modern_size">Grootte van de interface</string>
-    <string name="iptv_settings_modern_size_summary">Maakt alles in het vernieuwde Live TV en Sport samen groter of kleiner, voor elk scherm of elk paar ogen. Niets wordt afgesneden.</string>
+    <string name="iptv_settings_modern_size_summary">Maakt Live-tv en Sport groter of kleiner</string>
     <string name="iptv_settings_modern_size_compact">Compact</string>
     <string name="iptv_settings_modern_size_default">Standaard</string>
     <string name="iptv_settings_modern_size_large">Groot</string>

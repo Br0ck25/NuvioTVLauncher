@@ -11,7 +11,8 @@ are independent: any accent colour works with any theme. So is Settings Style, w
 
 Every setting for how the app looks is on Settings › Themes & Look: the theme, the accent colour and Black Background on top,
 then a tile for each piece of the app (`LookPiece`), which opens a page of its own with a live preview (`LookPieceScreen.kt`,
-drawn in `LookPreview.kt` and `ThemeHome.kt`). A new setting about looks goes on its piece's page, not on the page of the
+drawn in `LookPreview.kt` and the `Preview*.kt` files beside it). The preview shows an example of whichever setting was changed last, close up, with a
+line round it for a moment (`rememberLastChange`, `pointsTo` and `Part` in `PreviewKit.kt`), so a new setting also gets its example there and a line in `LookPreviewTest`. A new setting about looks goes on its piece's page, not on the page of the
 feature; what a page holds and in what order stays on the feature's page. Add its stored name to `FORGOTTEN` in
 `LookViewModel.kt`, so Reset covers it, and its line to `SettingsSearchCatalogue.kt` (`look(...)`).
 

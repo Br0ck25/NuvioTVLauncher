@@ -249,7 +249,7 @@
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Beeldfrequentie in de infobalk"</string>
     <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Toont hoe vloeiend de zender is (25, 30, 50 of 60 FPS) naast de beeldgrootte bij volledig scherm. Handig bij live sport."</string>
     <string name="iptv_settings_guide_sports_background">"Achtergrond van gids en sport"</string>
-    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"De achtergrond achter de tv-gids en het Sport-gedeelte. Volgt je kleurthema, of kies een van de kleuren van het app-pictogram."</string>
+    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">Achter de tv-gids en Sport</string>
     <string name="iptv_settings_highlight_style">"Markeringsstijl"</string>
     <string name="iptv_settings_how_the_selected_show_is_marked_an_outline">"Hoe het gekozen programma wordt gemarkeerd: een rand, of gevuld met je themakleur"</string>
     <string name="iptv_settings_solid">"Gevuld"</string>

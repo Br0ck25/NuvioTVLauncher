@@ -277,7 +277,7 @@
     <string name="iptv_settings_frame_rate_on_the_info_bar">"जानकारी बार पर फ्रेम रेट"</string>
     <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"फ़ुलस्क्रीन देखते समय चित्र आकार के बगल में दिखाता है कि चैनल कितना स्मूथ है (25, 30, 50 या 60 FPS)। लाइव स्पोर्ट्स के लिए उपयोगी।"</string>
     <string name="iptv_settings_guide_sports_background">"गाइड और स्पोर्ट्स पृष्ठभूमि"</string>
-    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"TV Guide और स्पोर्ट्स हब के पीछे का बैकड्रॉप। आपके रंग थीम का अनुसरण करता है, या ऐप आइकन रंगों में से एक चुनें।"</string>
+    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">टीवी गाइड और खेल के पीछे</string>
     <string name="iptv_settings_highlight_style">"हाइलाइट स्टाइल"</string>
     <string name="iptv_settings_how_the_selected_show_is_marked_an_outline">"चुना गया शो कैसे चिह्नित होता है: एक आउटलाइन, या आपके थीम रंग से भरा हुआ"</string>
     <string name="iptv_settings_solid">"ठोस"</string>

@@ -25,4 +25,7 @@
     <string name="sharing_f_profile_theme_settings_sidebar_skin">Bară laterală: Temă</string>
     <string name="sharing_f_profile_theme_settings_menu_bar_skin">Bară de meniu: Temă</string>
     <string name="sharing_f_profile_theme_settings_quick_settings_skin">Setări rapide: Temă</string>
+    <string name="look_about_classic">Panouri închise, opace</string>
+    <string name="look_about_glass">Panouri transparente cu o estompare fină</string>
+    <string name="look_about_material">Culori pastel blânde și forme mai rotunjite</string>
 </resources>

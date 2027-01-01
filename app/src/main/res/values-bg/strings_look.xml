@@ -25,4 +25,7 @@
     <string name="sharing_f_profile_theme_settings_sidebar_skin">Странична лента: Тема</string>
     <string name="sharing_f_profile_theme_settings_menu_bar_skin">Лента с менюто: Тема</string>
     <string name="sharing_f_profile_theme_settings_quick_settings_skin">Бързи настройки: Тема</string>
+    <string name="look_about_classic">Плътни тъмни панели</string>
+    <string name="look_about_glass">Прозрачни панели с леко размазване</string>
+    <string name="look_about_material">Меки пастелни цветове и по-заоблени форми</string>
 </resources>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_settings_modern_size">Розмір інтерфейсу</string>
-    <string name="iptv_settings_modern_size_summary">Збільшує або зменшує весь новий дизайн прямого ТБ і спорту під будь-який екран і зір. Нічого не обрізається.</string>
+    <string name="iptv_settings_modern_size_summary">Робить ТБ наживо та Спорт більшими чи меншими</string>
     <string name="iptv_settings_modern_size_compact">Компактний</string>
     <string name="iptv_settings_modern_size_default">Типовий</string>
     <string name="iptv_settings_modern_size_large">Великий</string>

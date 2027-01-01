@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_settings_modern_size">Размер на интерфейса</string>
-    <string name="iptv_settings_modern_size_summary">Уголемява или смалява целия нов дизайн на ТВ на живо и Спорт за всеки екран и зрение. Нищо не се отрязва.</string>
+    <string name="iptv_settings_modern_size_summary">Прави ТВ на живо и Спорт по-големи или по-малки</string>
     <string name="iptv_settings_modern_size_compact">Компактен</string>
     <string name="iptv_settings_modern_size_default">По подразбиране</string>
     <string name="iptv_settings_modern_size_large">Голям</string>

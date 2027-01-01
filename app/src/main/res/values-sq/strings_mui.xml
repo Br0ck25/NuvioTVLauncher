@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_settings_modern_size">Madhësia e ndërfaqes</string>
-    <string name="iptv_settings_modern_size_summary">E zmadhon ose zvogëlon gjithë dizajnin e ri të TV direkt dhe Sportit njëherësh, për çdo ekran ose shikim. Asgjë nuk pritet.</string>
+    <string name="iptv_settings_modern_size_summary">I bën TV-në e drejtpërdrejtë dhe Sportin më të mëdha ose më të vogla</string>
     <string name="iptv_settings_modern_size_compact">Kompakte</string>
     <string name="iptv_settings_modern_size_default">E parazgjedhur</string>
     <string name="iptv_settings_modern_size_large">E madhe</string>

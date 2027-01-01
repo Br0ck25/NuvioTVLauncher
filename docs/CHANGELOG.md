@@ -22,6 +22,12 @@ Everything since 1.3.0-beta.3.
 - Setup Sync: a device on an older version of the app no longer makes the others lose settings it doesn't know yet.
 - Themes & Look on phones: a Menu Bar tile has the Navigation Bar style and the Contextual Menu Bar.
 - Themes & Look: Settings, the Sidebar, Quick Settings and a phone's Menu Bar can each follow your theme (Same as Main Theme) or have one of their own, and Use One Theme Everywhere sets them all back.
+- Themes & Look: on phone and TV, each page's preview now shows an example of the setting you just changed, close up, with a line around it.
+- Themes & Look on phones: the theme you pick shows in one big picture, with what sets it apart in a few words, and the other themes small under it.
+- App Icon & Banner: with "LAUNCHER Follows Icon Color" on, the preview and the logo in the menu show the color at once.
+- Live TV & Sports look, on phones: the background, darkness and size no longer jump to another place as you tap through them, and settings that do nothing on an upright phone are left out.
+- Live TV on phones: the guide shows the background you picked.
+- Subtitle Appearance on phones: the preview is at the top and the settings have the full width.
 - Settings, sidebar: Sidebar Glass is now part of the sidebar's Theme: pick Glass, Light Glass, or Classic for a solid one. Your sidebar looks as it did.
 - Settings: AMOLED Mode and Pure Black Surfaces are now one choice, AMOLED Black: Off, Pages or Everything.
 - Settings, sidebar: Hide Floating Pill and Collapse Sidebar are now Hide Sidebar, and the two line switches are now Divider Lines. The menu always shrinks to fit, so that switch is gone.

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_settings_modern_size">Kích thước giao diện</string>
-    <string name="iptv_settings_modern_size_summary">Phóng to hoặc thu nhỏ toàn bộ thiết kế mới của TV trực tiếp và Thể thao cho mọi màn hình hay thị lực. Không phần nào bị cắt.</string>
+    <string name="iptv_settings_modern_size_summary">Làm TV trực tiếp và Thể thao to hơn hoặc nhỏ hơn</string>
     <string name="iptv_settings_modern_size_compact">Gọn</string>
     <string name="iptv_settings_modern_size_default">Mặc định</string>
     <string name="iptv_settings_modern_size_large">Lớn</string>

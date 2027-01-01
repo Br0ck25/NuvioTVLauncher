@@ -277,7 +277,7 @@
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Shpejtësia e kuadrove në shiritin e informacionit"</string>
     <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Shfaq sa i qetë është kanali (25, 30, 50 ose 60 FPS) pranë madhësisë së figurës kur shikon në ekran të plotë. E dobishme për sportin live."</string>
     <string name="iptv_settings_guide_sports_background">"Sfondi i udhëzuesit dhe Sports"</string>
-    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"Sfondi pas udhëzuesit të programeve dhe qendrës Sports. Ndjek temën tënde të ngjyrave, ose zgjidh një nga ngjyrat e ikonës së aplikacionit."</string>
+    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">Pas guidës së TV-së dhe Sportit</string>
     <string name="iptv_settings_highlight_style">"Stili i theksimit"</string>
     <string name="iptv_settings_how_the_selected_show_is_marked_an_outline">"Si shënohet shfaqja e zgjedhur: me kontur, ose e mbushur me ngjyrën e temës tënde"</string>
     <string name="iptv_settings_solid">"E plotë"</string>

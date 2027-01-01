@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_settings_modern_size">Ukuran antarmuka</string>
-    <string name="iptv_settings_modern_size_summary">Memperbesar atau memperkecil seluruh desain baru TV Langsung dan Olahraga sekaligus, untuk layar atau penglihatan apa pun. Tidak ada yang terpotong.</string>
+    <string name="iptv_settings_modern_size_summary">Memperbesar atau memperkecil TV Langsung dan Olahraga</string>
     <string name="iptv_settings_modern_size_compact">Ringkas</string>
     <string name="iptv_settings_modern_size_default">Default</string>
     <string name="iptv_settings_modern_size_large">Besar</string>

@@ -1367,7 +1367,7 @@ private fun LiveTvGuideScreenBody(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .guideBackdrop(settings.guideBackdrop)
+            .guidePage(settings.guideBackdrop)
             .onGloballyPositioned { rootBounds = it.boundsInRoot() }
             .onFocusChanged {
                 if (it.hasFocus && !guideHasFocus) lastKeyAt = System.currentTimeMillis()
@@ -2210,7 +2210,7 @@ private fun LiveTvGuideScreenBody(
                     // Exactly what's behind the window: the page's own background.
                     translate(-left, -top) {
                         translate(0f, -above) { // It starts up behind a phone's status bar (pageBackground).
-                            if (backdropResolved == null) drawRect(ModernLook.Background, size = androidx.compose.ui.geometry.Size(rootW, rb.height + above))
+                            if (backdropResolved == null) drawGuidePage(androidx.compose.ui.geometry.Size(rootW, rb.height + above))
                             else drawGuideBackdrop(backdropResolved, rootW, rb.height + above)
                         }
                         // The preview sits on the header's glass panel; paint that too.

@@ -256,12 +256,14 @@ internal fun SettingsStandaloneScaffold(
     title: String,
     subtitle: String,
     classicContainer: Boolean = true,
+    /** The room left at the sides. */
+    sides: Dp = NuvioTheme.spacing.xxl,
     content: @Composable ColumnScope.() -> Unit
 ) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .padding(horizontal = NuvioTheme.spacing.xxl, vertical = NuvioTheme.spacing.xl)
+            .padding(horizontal = sides, vertical = NuvioTheme.spacing.xl)
     ) {
         SettingsWorkspaceSurface(
             modifier = Modifier
@@ -765,11 +767,13 @@ internal fun SettingsActionRow(
     leadingArtworkSize: Dp = NuvioTheme.spacing.xl,
     valueColor: Color = NuvioTheme.colors.TextSecondary,
     /** A logo that isn't an SVG. */
-    leadingPainter: androidx.compose.ui.graphics.painter.Painter? = null
+    leadingPainter: androidx.compose.ui.graphics.painter.Painter? = null,
+    /** Every value the row can have: with one too long to stand beside the text, each stands under it, so it stays put as it changes. */
+    values: List<String> = emptyList()
 ) {
     val contentAlpha = if (enabled) 1f else 0.4f
     // Beside the text on a narrow phone, a long value would squeeze it into a column of single words
-    val valueUnder = com.nuvio.tv.mobile.rememberIsMobileView() && !value.isNullOrBlank() && value.length > PHONE_VALUE_BESIDE
+    val valueUnder = com.nuvio.tv.mobile.rememberIsMobileView() && !value.isNullOrBlank() && (values + value).any { it.length > PHONE_VALUE_BESIDE }
     var tall by remember(subtitle) { mutableStateOf(false) } // Several lines: a pill's round ends would cut into them
     var isFocused by remember { mutableStateOf(false) }
 

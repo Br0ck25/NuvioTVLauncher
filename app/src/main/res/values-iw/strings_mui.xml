@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_settings_modern_size">גודל הממשק</string>
-    <string name="iptv_settings_modern_size_summary">מגדיל או מקטין את כל העיצוב החדש של הטלוויזיה החיה והספורט יחד, לכל מסך וראייה. שום דבר לא נחתך.</string>
+    <string name="iptv_settings_modern_size_summary">מגדיל או מקטין את השידור החי והספורט</string>
     <string name="iptv_settings_modern_size_compact">קומפקטי</string>
     <string name="iptv_settings_modern_size_default">ברירת מחדל</string>
     <string name="iptv_settings_modern_size_large">גדול</string>

@@ -249,7 +249,7 @@
     <string name="iptv_settings_frame_rate_on_the_info_bar">"情報バーにフレームレート"</string>
     <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"全画面視聴中、画面サイズの横にチャンネルの滑らかさ（25、30、50、60 FPS）を表示します。スポーツ中継に便利です。"</string>
     <string name="iptv_settings_guide_sports_background">"番組表とスポーツの背景"</string>
-    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"番組表とスポーツハブの背景。カラーテーマに従うか、アプリアイコンの色から選べます。"</string>
+    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">番組表とスポーツの背景</string>
     <string name="iptv_settings_highlight_style">"ハイライトのスタイル"</string>
     <string name="iptv_settings_how_the_selected_show_is_marked_an_outline">"選択中の番組の示し方: 枠、またはテーマカラーで塗りつぶし"</string>
     <string name="iptv_settings_solid">"塗りつぶし"</string>

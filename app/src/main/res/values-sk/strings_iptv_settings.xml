@@ -277,7 +277,7 @@
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Snímková frekvencia na informačnej lište"</string>
     <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Zobrazuje, aký plynulý je kanál (25, 30, 50 alebo 60 FPS) vedľa veľkosti obrazu pri sledovaní na celú obrazovku. Praktické pre živý šport."</string>
     <string name="iptv_settings_guide_sports_background">"Pozadie sprievodcu a športu"</string>
-    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"Pozadie za TV sprievodcom a centrom športu. Nasleduje vašu farebnú tému alebo si vyberte jednu z farieb ikony aplikácie."</string>
+    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">Za TV programom a Športom</string>
     <string name="iptv_settings_highlight_style">"Štýl zvýraznenia"</string>
     <string name="iptv_settings_how_the_selected_show_is_marked_an_outline">"Ako je vybraný program označený: obrysom alebo vyplnením farbou vašej témy"</string>
     <string name="iptv_settings_solid">"Plné"</string>

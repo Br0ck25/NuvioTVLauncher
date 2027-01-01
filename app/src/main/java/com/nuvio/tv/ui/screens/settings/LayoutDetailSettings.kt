@@ -271,7 +271,7 @@ private fun streamBadgePlacementLabel(placement: StreamBadgePlacement): String =
     }
 
 @Composable
-private fun playerBadgesLabel(uiState: StreamBadgeSettingsUiState): String =
+internal fun playerBadgesLabel(uiState: StreamBadgeSettingsUiState): String =
     uiState.rules.imports.firstOrNull { it.sourceUrl.equals(uiState.playerBadgeSource, ignoreCase = true) }?.sourceUrl
         ?: stringResource(R.string.settings_stream_player_badges_same)
 

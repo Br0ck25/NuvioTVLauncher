@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_settings_modern_size">इंटरफ़ेस आकार</string>
-    <string name="iptv_settings_modern_size_summary">नए लाइव टीवी और खेल के पूरे डिज़ाइन को किसी भी स्क्रीन या नज़र के लिए एक साथ बड़ा या छोटा करता है। कुछ नहीं कटता।</string>
+    <string name="iptv_settings_modern_size_summary">लाइव टीवी और खेल को बड़ा या छोटा करता है</string>
     <string name="iptv_settings_modern_size_compact">कॉम्पैक्ट</string>
     <string name="iptv_settings_modern_size_default">डिफ़ॉल्ट</string>
     <string name="iptv_settings_modern_size_large">बड़ा</string>

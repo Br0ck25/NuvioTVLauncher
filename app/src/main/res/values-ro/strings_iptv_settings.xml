@@ -277,7 +277,7 @@
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Rata de cadre pe bara de informații"</string>
     <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Arată cât de fluent este canalul (25, 30, 50 sau 60 FPS) lângă dimensiunea imaginii, în timp ce vizionezi pe tot ecranul. Util pentru sport în direct."</string>
     <string name="iptv_settings_guide_sports_background">"Fundal ghid și Sport"</string>
-    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"Fundalul din spatele Ghidului TV și al secțiunii Sport. Urmează tema ta de culori sau alege una dintre culorile pictogramei aplicației."</string>
+    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">În spatele ghidului TV și al secțiunii Sport</string>
     <string name="iptv_settings_highlight_style">"Stil de evidențiere"</string>
     <string name="iptv_settings_how_the_selected_show_is_marked_an_outline">"Cum este marcată emisiunea selectată: cu un contur sau umplută cu culoarea temei tale"</string>
     <string name="iptv_settings_solid">"Plin"</string>

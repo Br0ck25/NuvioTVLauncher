@@ -25,4 +25,7 @@
     <string name="sharing_f_profile_theme_settings_sidebar_skin">Sidefelt: Tema</string>
     <string name="sharing_f_profile_theme_settings_menu_bar_skin">Menylinje: Tema</string>
     <string name="sharing_f_profile_theme_settings_quick_settings_skin">Hurtiginnstillinger: Tema</string>
+    <string name="look_about_classic">Tette, mørke paneler</string>
+    <string name="look_about_glass">Gjennomsiktige paneler med myk uskarphet</string>
+    <string name="look_about_material">Myke pastellfarger og rundere former</string>
 </resources>

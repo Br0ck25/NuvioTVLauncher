@@ -277,7 +277,7 @@
     <string name="iptv_settings_frame_rate_on_the_info_bar">"தகவல் பட்டையில் ஃப்ரேம் வீதம்"</string>
     <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"முழுத் திரையில் பார்க்கும் போது பட அளவுக்கு அடுத்து சேனல் எவ்வளவு மென்மையானது (25, 30, 50 அல்லது 60 FPS) என்பதைக் காட்டுகிறது. நேரடி விளையாட்டுக்கு உதவும்."</string>
     <string name="iptv_settings_guide_sports_background">"வழிகாட்டி &amp; விளையாட்டு பின்னணி"</string>
-    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"டிவி வழிகாட்டி மற்றும் விளையாட்டு மையத்தின் பின்னால் உள்ள பின்னணி. உங்கள் நிற தீமைப் பின்பற்றுகிறது, அல்லது ஆப் ஐகான் நிறங்களில் ஒன்றைத் தேர்ந்தெடுக்கவும்."</string>
+    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">டிவி வழிகாட்டிக்கும் விளையாட்டுக்கும் பின்னால்</string>
     <string name="iptv_settings_highlight_style">"சிறப்பிப்பு பாணி"</string>
     <string name="iptv_settings_how_the_selected_show_is_marked_an_outline">"தேர்ந்தெடுக்கப்பட்ட நிகழ்ச்சி எப்படிக் குறிக்கப்படுகிறது: ஒரு வெளிவரை, அல்லது உங்கள் தீம் நிறத்தால் நிரப்பப்பட்டது"</string>
     <string name="iptv_settings_solid">"திடமானது"</string>

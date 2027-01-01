@@ -25,4 +25,7 @@
     <string name="sharing_f_profile_theme_settings_sidebar_skin">Pasek boczny: Motyw</string>
     <string name="sharing_f_profile_theme_settings_menu_bar_skin">Pasek menu: Motyw</string>
     <string name="sharing_f_profile_theme_settings_quick_settings_skin">Szybkie ustawienia: Motyw</string>
+    <string name="look_about_classic">Pełne, ciemne panele</string>
+    <string name="look_about_glass">Przezroczyste panele z lekkim rozmyciem</string>
+    <string name="look_about_material">Łagodne pastelowe kolory i okrąglejsze kształty</string>
 </resources>

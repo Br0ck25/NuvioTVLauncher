@@ -10,6 +10,7 @@ import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.livetv.modern.modernNext
+import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.livetv.modern.modernOptionLabel
 import com.nuvio.tv.livetv.ui.BarPart
 import com.nuvio.tv.livetv.ui.GuideBackdrops
@@ -31,6 +32,7 @@ internal fun guideDarknessLabel(level: String): String = stringResource(
 @Composable
 internal fun LookLiveTv(s: LiveTvSettings, update: ((LiveTvSettings) -> LiveTvSettings) -> Unit) {
     val context = LocalContext.current
+    val upright = rememberIsMobileView() // The guide of an upright phone has none of what is left out here
 
     /** A part of the info panel above the guide. */
     @Composable
@@ -43,112 +45,126 @@ internal fun LookLiveTv(s: LiveTvSettings, update: ((LiveTvSettings) -> LiveTvSe
         title = stringResource(R.string.iptv_settings_guide_sports_background),
         subtitle = stringResource(R.string.iptv_settings_the_backdrop_behind_the_tv_guide_and_the),
         value = guideBackdropLabel(context, s.guideBackdrop),
+        values = GuideBackdrops.all.map { stringResource(it.second) },
         onClick = { update { it.copy(guideBackdrop = GuideBackdrops.next(it.guideBackdrop)) } }
     )
     SettingsActionRow(
         title = stringResource(R.string.mui_disp_darkness),
         subtitle = stringResource(R.string.look_darkness_sub),
         value = guideDarknessLabel(s.guideInfoBackground),
+        values = listOf("lighter", "darker", "solid").map { guideDarknessLabel(it) },
         onClick = { update { it.copy(guideInfoBackground = nextGuideDarkness(it.guideInfoBackground)) } }
     )
     SettingsActionRow(
         title = stringResource(R.string.iptv_settings_modern_size),
         subtitle = stringResource(R.string.iptv_settings_modern_size_summary),
         value = modernOptionLabel(context, s.modernSize),
-        onClick = { update { it.copy(modernSize = modernNext(it.modernSize, listOf("compact", "default", "large", "xlarge"))) } }
+        values = SIZES.map { modernOptionLabel(context, it) },
+        onClick = { update { it.copy(modernSize = modernNext(it.modernSize, SIZES)) } }
     )
     SettingsActionRow(
         title = stringResource(R.string.iptv_settings_modern_full_bar),
         subtitle = stringResource(R.string.iptv_settings_modern_full_bar_summary),
         value = modernOptionLabel(context, if (s.modernFullBar == "full") "fade" else s.modernFullBar),
+        values = listOf("fade", "panel").map { modernOptionLabel(context, it) },
         onClick = { update { it.copy(modernFullBar = modernNext(if (it.modernFullBar == "full") "fade" else it.modernFullBar, listOf("fade", "panel"))) } }
     )
-    SettingsToggleRow(
-        stringResource(R.string.iptv_settings_modern_flags),
-        stringResource(R.string.iptv_settings_modern_flags_summary),
-        s.modernFlags,
-        { update { it.copy(modernFlags = !it.modernFlags) } }
-    )
-    CardShapeRow(s.launcherCardShape) { shape ->
-        update { it.copy(launcherCardShape = shape) }
-        com.nuvio.tv.livetv.home.LiveTvLauncherRows.refresh(context, afterMs = 1_500)
+    if (!upright) {
+        SettingsToggleRow(
+            stringResource(R.string.iptv_settings_modern_flags),
+            stringResource(R.string.iptv_settings_modern_flags_summary),
+            s.modernFlags,
+            { update { it.copy(modernFlags = !it.modernFlags) } }
+        )
+        CardShapeRow(s.launcherCardShape) { shape ->
+            update { it.copy(launcherCardShape = shape) }
+            com.nuvio.tv.livetv.home.LiveTvLauncherRows.refresh(context, afterMs = 1_500)
+        }
     }
     SubHeading(stringResource(R.string.iptv_settings_top_of_the_guide))
-    SettingsToggleRow(
-        stringResource(R.string.iptv_settings_show_info_panel),
-        stringResource(R.string.iptv_settings_the_panel_with_the_highlighted_show_s_poster),
-        s.showProgramDetails,
-        { update { it.copy(showProgramDetails = !it.showProgramDetails) } }
-    )
+    if (!upright) {
+        SettingsToggleRow(
+            stringResource(R.string.iptv_settings_show_info_panel),
+            stringResource(R.string.iptv_settings_the_panel_with_the_highlighted_show_s_poster),
+            s.showProgramDetails,
+            { update { it.copy(showProgramDetails = !it.showProgramDetails) } }
+        )
+    }
     SettingsToggleRow(
         stringResource(R.string.iptv_settings_show_preview_window),
         stringResource(R.string.iptv_settings_the_small_video_of_the_highlighted_channel_in),
         s.showPreview,
         { update { it.copy(showPreview = !it.showPreview) } }
     )
-    SettingsToggleRow(
-        stringResource(R.string.iptv_settings_smaller_info_panel_preview),
-        stringResource(R.string.iptv_settings_shrinks_the_top_of_the_guide_to_about),
-        s.smallHeader,
-        { update { it.copy(smallHeader = !it.smallHeader) } }
-    )
+    if (!upright) {
+        SettingsToggleRow(
+            stringResource(R.string.iptv_settings_smaller_info_panel_preview),
+            stringResource(R.string.iptv_settings_shrinks_the_top_of_the_guide_to_about),
+            s.smallHeader,
+            { update { it.copy(smallHeader = !it.smallHeader) } }
+        )
+    }
     SettingsToggleRow(
         stringResource(R.string.iptv_settings_show_posters),
         stringResource(R.string.iptv_settings_posters_for_what_s_on_from_your_addons),
         s.showPosters,
         { update { it.copy(showPosters = !it.showPosters) } }
     )
-    SettingsToggleRow(
-        stringResource(R.string.iptv_settings_show_playlist_name_in_info_panel),
-        stringResource(R.string.iptv_settings_which_playlist_the_highlighted_channel_comes_from),
-        s.showPlaylistInInfo,
-        { update { it.copy(showPlaylistInInfo = !it.showPlaylistInInfo) } }
-    )
-    SubHeading(stringResource(R.string.iptv_settings_info_panel_parts))
-    part(R.string.iptv_settings_show_channel_name_logo, R.string.iptv_settings_the_channel_line_at_the_top_of_the, GuideInfoPart.CHANNEL)
-    part(R.string.iptv_settings_show_live_catch_up_tags, R.string.iptv_settings_the_small_tags_beside_the_channel_name, GuideInfoPart.TAGS)
-    part(R.string.iptv_settings_show_title, R.string.iptv_settings_the_big_show_title, GuideInfoPart.TITLE)
-    part(R.string.iptv_settings_show_start_end_time, R.string.iptv_settings_like_8_00_pm_9_00_pm, GuideInfoPart.TIME)
-    part(R.string.iptv_settings_show_time_left, R.string.iptv_settings_like_25_min_left, GuideInfoPart.LEFT)
-    part(R.string.iptv_settings_show_category, R.string.iptv_settings_like_drama_or_sports, GuideInfoPart.CATEGORY)
-    part(R.string.iptv_settings_show_progress_bar, R.string.iptv_settings_how_far_into_the_show_you_are, GuideInfoPart.PROGRESS)
-    part(R.string.iptv_settings_show_description, R.string.iptv_settings_the_text_about_the_show, GuideInfoPart.DESCRIPTION)
-    part(R.string.mui_disp_artwork, R.string.mui_disp_artwork_note, BarPart.POSTER)
-    SubHeading(stringResource(R.string.iptv_settings_channel_rows))
-    SettingsToggleRow(
-        stringResource(R.string.iptv_settings_show_channel_names),
-        stringResource(R.string.iptv_settings_off_just_numbers_and_logos_which_leaves_more),
-        s.showChannelNames,
-        { update { it.copy(showChannelNames = !it.showChannelNames) } }
-    )
-    if (s.showChannelNames) {
+    if (!upright) {
         SettingsToggleRow(
-            stringResource(R.string.iptv_settings_detailed_guide_rows),
-            stringResource(R.string.iptv_settings_detailed_guide_rows_desc),
-            s.detailedGuideRows,
-            { update { it.copy(detailedGuideRows = !it.detailedGuideRows) } }
+            stringResource(R.string.iptv_settings_show_playlist_name_in_info_panel),
+            stringResource(R.string.iptv_settings_which_playlist_the_highlighted_channel_comes_from),
+            s.showPlaylistInInfo,
+            { update { it.copy(showPlaylistInInfo = !it.showPlaylistInInfo) } }
         )
-        if (!s.detailedGuideRows) {
-            SettingsToggleRow(
-                stringResource(R.string.iptv_settings_two_line_channel_names),
-                stringResource(R.string.iptv_settings_two_line_channel_names_desc),
-                s.twoLineChannelNames,
-                { update { it.copy(twoLineChannelNames = !it.twoLineChannelNames) } }
-            )
-        }
+        SubHeading(stringResource(R.string.iptv_settings_info_panel_parts))
+        part(R.string.iptv_settings_show_channel_name_logo, R.string.iptv_settings_the_channel_line_at_the_top_of_the, GuideInfoPart.CHANNEL)
+        part(R.string.iptv_settings_show_live_catch_up_tags, R.string.iptv_settings_the_small_tags_beside_the_channel_name, GuideInfoPart.TAGS)
+        part(R.string.iptv_settings_show_title, R.string.iptv_settings_the_big_show_title, GuideInfoPart.TITLE)
+        part(R.string.iptv_settings_show_start_end_time, R.string.iptv_settings_like_8_00_pm_9_00_pm, GuideInfoPart.TIME)
+        part(R.string.iptv_settings_show_time_left, R.string.iptv_settings_like_25_min_left, GuideInfoPart.LEFT)
+        part(R.string.iptv_settings_show_category, R.string.iptv_settings_like_drama_or_sports, GuideInfoPart.CATEGORY)
+        part(R.string.iptv_settings_show_progress_bar, R.string.iptv_settings_how_far_into_the_show_you_are, GuideInfoPart.PROGRESS)
+        part(R.string.iptv_settings_show_description, R.string.iptv_settings_the_text_about_the_show, GuideInfoPart.DESCRIPTION)
+        part(R.string.mui_disp_artwork, R.string.mui_disp_artwork_note, BarPart.POSTER)
     }
-    SettingsToggleRow(
-        stringResource(R.string.iptv_settings_show_channel_numbers),
-        stringResource(R.string.iptv_settings_the_number_in_front_of_each_channel),
-        s.showChannelNumbers,
-        { update { it.copy(showChannelNumbers = !it.showChannelNumbers) } }
-    )
-    SettingsToggleRow(
-        stringResource(R.string.iptv_settings_show_channel_logos),
-        stringResource(R.string.iptv_settings_the_logo_in_front_of_each_channel_name),
-        s.showChannelLogos,
-        { update { it.copy(showChannelLogos = !it.showChannelLogos) } }
-    )
+    SubHeading(stringResource(R.string.iptv_settings_channel_rows))
+    if (!upright) {
+        SettingsToggleRow(
+            stringResource(R.string.iptv_settings_show_channel_names),
+            stringResource(R.string.iptv_settings_off_just_numbers_and_logos_which_leaves_more),
+            s.showChannelNames,
+            { update { it.copy(showChannelNames = !it.showChannelNames) } }
+        )
+        if (s.showChannelNames) {
+            SettingsToggleRow(
+                stringResource(R.string.iptv_settings_detailed_guide_rows),
+                stringResource(R.string.iptv_settings_detailed_guide_rows_desc),
+                s.detailedGuideRows,
+                { update { it.copy(detailedGuideRows = !it.detailedGuideRows) } }
+            )
+            if (!s.detailedGuideRows) {
+                SettingsToggleRow(
+                    stringResource(R.string.iptv_settings_two_line_channel_names),
+                    stringResource(R.string.iptv_settings_two_line_channel_names_desc),
+                    s.twoLineChannelNames,
+                    { update { it.copy(twoLineChannelNames = !it.twoLineChannelNames) } }
+                )
+            }
+        }
+        SettingsToggleRow(
+            stringResource(R.string.iptv_settings_show_channel_numbers),
+            stringResource(R.string.iptv_settings_the_number_in_front_of_each_channel),
+            s.showChannelNumbers,
+            { update { it.copy(showChannelNumbers = !it.showChannelNumbers) } }
+        )
+        SettingsToggleRow(
+            stringResource(R.string.iptv_settings_show_channel_logos),
+            stringResource(R.string.iptv_settings_the_logo_in_front_of_each_channel_name),
+            s.showChannelLogos,
+            { update { it.copy(showChannelLogos = !it.showChannelLogos) } }
+        )
+    }
     SettingsToggleRow(
         stringResource(R.string.iptv_settings_outline_the_playing_channel),
         stringResource(R.string.iptv_settings_a_red_outline_around_the_channel_you_re),
@@ -192,6 +208,8 @@ internal fun LookLiveTv(s: LiveTvSettings, update: ((LiveTvSettings) -> LiveTvSe
         { update { it.copy(use24HourClock = !it.use24HourClock) } }
     )
 }
+
+private val SIZES = listOf("compact", "default", "large", "xlarge")
 
 /** What [LookLiveTv] shows, as it came. */
 internal fun LiveTvSettings.withStockLook(): LiveTvSettings {

@@ -25,4 +25,7 @@
     <string name="sharing_f_profile_theme_settings_sidebar_skin">साइडबार: थीम</string>
     <string name="sharing_f_profile_theme_settings_menu_bar_skin">मेनू बार: थीम</string>
     <string name="sharing_f_profile_theme_settings_quick_settings_skin">क्विक सेटिंग्स: थीम</string>
+    <string name="look_about_classic">ठोस, गहरे पैनल</string>
+    <string name="look_about_glass">हल्के धुंधलेपन वाले पारदर्शी पैनल</string>
+    <string name="look_about_material">हल्के पेस्टल रंग और ज़्यादा गोल आकार</string>
 </resources>

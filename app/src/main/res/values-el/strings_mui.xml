@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_settings_modern_size">Μέγεθος περιβάλλοντος</string>
-    <string name="iptv_settings_modern_size_summary">Μεγαλώνει ή μικραίνει ολόκληρη τη νέα σχεδίαση της ζωντανής τηλεόρασης και των Σπορ για κάθε οθόνη ή όραση. Τίποτα δεν κόβεται.</string>
+    <string name="iptv_settings_modern_size_summary">Μεγαλώνει ή μικραίνει τη Ζωντανή TV και τα Αθλητικά</string>
     <string name="iptv_settings_modern_size_compact">Συμπαγές</string>
     <string name="iptv_settings_modern_size_default">Προεπιλογή</string>
     <string name="iptv_settings_modern_size_large">Μεγάλο</string>

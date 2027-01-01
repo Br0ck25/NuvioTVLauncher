@@ -277,7 +277,7 @@
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Kadrų dažnis informacijos juostoje"</string>
     <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Žiūrint per visą ekraną, šalia vaizdo dydžio rodo, kiek sklandus kanalas (25, 30, 50 arba 60 FPS). Praverčia tiesioginiam sportui."</string>
     <string name="iptv_settings_guide_sports_background">"Gido ir Sporto fonas"</string>
-    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"Fonas už TV gido ir Sporto centro. Atitinka jūsų spalvų temą arba pasirinkite vieną iš programos piktogramos spalvų."</string>
+    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">Už TV programos ir Sporto</string>
     <string name="iptv_settings_highlight_style">"Pažymėjimo stilius"</string>
     <string name="iptv_settings_how_the_selected_show_is_marked_an_outline">"Kaip pažymima pasirinkta laida: apvadu arba užpildant jūsų temos spalva"</string>
     <string name="iptv_settings_solid">"Ištisinis"</string>

@@ -7,7 +7,7 @@ Beside these, every screen's plain colours (`NuvioTheme.colors`, `Mui`) follow t
 
 ## Panels
 
-The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 91 in 62 files.
+The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 92 in 63 files.
 
 - `./`
   - `MainSidebarLegacy.kt`
@@ -76,10 +76,11 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `ProfileSelectionEditor.kt` ×2
 - `ui/screens/settings/`
   - `LicensesAttributionsScreen.kt`
+  - `PreviewMenus.kt` ×2
   - `SettingsDesignSystem.kt`
   - `SupportersContributorsScreen.kt`
   - `ThemeCloseUp.kt`
-  - `ThemeHome.kt` ×3
+  - `ThemeHome.kt` ×2
   - `ThemeSamplePage.kt`
 - `ui/screens/stream/`
   - `StreamScreenCard.kt`
@@ -700,7 +701,7 @@ Rows, rail and chips of the settings screens. 23 in 8 files.
 
 ## Page paint
 
-What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackground`). 22 in 22 files.
+What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackground`). 23 in 23 files.
 
 - `livetv/calendar/`
   - `MuiCalendar.kt`
@@ -713,12 +714,14 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
   - `OnDemandHomeScreen.kt`
 - `livetv/record/`
   - `RecordingsScreen.kt`
+- `livetv/ui/`
+  - `LiveTvGuidePhoneList.kt`
 - `mobile/`
   - `MobileFolderPage.kt`
 - `ui/screens/home/`
   - `AppsRowBackdrop.kt`
 - `ui/screens/settings/`
-  - `LookPreview.kt`
+  - `PreviewPages.kt`
   - `ThemeHome.kt`
 - `ui/theme/`
   - `Color.kt`
@@ -737,7 +740,7 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 180 in 83 files.
+Other values of the theme (`NuvioTheme.skin`). 179 in 84 files.
 
 - `./`
   - `MainSidebarLegacy.kt`
@@ -824,12 +827,13 @@ Other values of the theme (`NuvioTheme.skin`). 180 in 83 files.
   - `PictureBrowserDialog.kt`
   - `PlaybackAutoPlaySettings.kt` ×3
   - `PlaybackBufferNetworkSettings.kt` ×2
+  - `PreviewMenus.kt`
   - `ProfileIdleSettingsSection.kt`
   - `SettingsDesignSystem.kt` ×7
   - `SubtitleFontPicker.kt` ×2
-  - `ThemeCloseUp.kt` ×3
+  - `ThemeCloseUp.kt` ×4
   - `ThemeColorPicker.kt`
-  - `ThemeHome.kt` ×5
+  - `ThemeHome.kt` ×2
   - `ThemePickerSettings.kt`
   - `ThemeSamplePage.kt`
   - `TopBarEditor.kt` ×6

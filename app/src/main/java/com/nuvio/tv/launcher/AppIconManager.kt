@@ -63,6 +63,7 @@ class AppIconManager @Inject constructor(
     /** The word LAUNCHER in the start-up animation: white (off) or in the icon's colours (on). */
     fun setLauncherFollowsColour(enabled: Boolean) {
         brandingPrefs.edit().putBoolean(AppIconSplash.KEY_LAUNCHER_FOLLOWS_COLOUR, enabled).apply()
+        AppIconSplash.changes++
         _state.value = _state.value.copy(launcherFollowsColour = enabled)
     }
 

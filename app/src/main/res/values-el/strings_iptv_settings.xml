@@ -277,7 +277,7 @@
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Ρυθμός καρέ στη μπάρα πληροφοριών"</string>
     <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Δείχνει πόσο ομαλό είναι το κανάλι (25, 30, 50 ή 60 FPS) δίπλα στο μέγεθος εικόνας κατά την παρακολούθηση σε πλήρη οθόνη. Χρήσιμο για ζωντανά αθλητικά."</string>
     <string name="iptv_settings_guide_sports_background">"Φόντο οδηγού &amp; αθλητικών"</string>
-    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"Το φόντο πίσω από τον Οδηγό TV και το αθλητικό κέντρο. Ακολουθεί το θέμα χρωμάτων σας ή επιλέξτε ένα από τα χρώματα εικονιδίου εφαρμογής."</string>
+    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">Πίσω από τον οδηγό TV και τα Αθλητικά</string>
     <string name="iptv_settings_highlight_style">"Στυλ επισήμανσης"</string>
     <string name="iptv_settings_how_the_selected_show_is_marked_an_outline">"Πώς επισημαίνεται η επιλεγμένη εκπομπή: με περίγραμμα ή γεμισμένη με το χρώμα του θέματός σας"</string>
     <string name="iptv_settings_solid">"Συμπαγές"</string>

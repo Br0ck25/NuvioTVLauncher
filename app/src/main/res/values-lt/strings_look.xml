@@ -25,4 +25,7 @@
     <string name="sharing_f_profile_theme_settings_sidebar_skin">Šoninė juosta: Tema</string>
     <string name="sharing_f_profile_theme_settings_menu_bar_skin">Meniu juosta: Tema</string>
     <string name="sharing_f_profile_theme_settings_quick_settings_skin">Spartieji nustatymai: Tema</string>
+    <string name="look_about_classic">Vientisi, tamsūs skydeliai</string>
+    <string name="look_about_glass">Permatomi skydeliai su švelniu suliejimu</string>
+    <string name="look_about_material">Švelnios pastelinės spalvos ir apvalesnės formos</string>
 </resources>

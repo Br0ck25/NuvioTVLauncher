@@ -2,6 +2,9 @@ package com.nuvio.tv.launcher
 
 import android.content.Context
 import android.graphics.Color
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
 import com.airbnb.lottie.LottieAnimationView
 import com.airbnb.lottie.LottieDrawable
 import com.airbnb.lottie.LottieProperty
@@ -22,6 +25,10 @@ import org.json.JSONObject
 object AppIconSplash {
     const val PREFS = "livetv_app_icon"
     const val KEY_LAUNCHER_FOLLOWS_COLOUR = "launcher_follows_icon_color"
+
+    /** Goes up when a colour setting here changes, so a logo already on screen follows. */
+    var changes by mutableIntStateOf(0)
+        internal set
 
     fun launcherFollowsColour(context: Context): Boolean =
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_LAUNCHER_FOLLOWS_COLOUR, true)

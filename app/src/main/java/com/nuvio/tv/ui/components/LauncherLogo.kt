@@ -43,7 +43,7 @@ fun LauncherLogo(
     colouredLauncher: Boolean? = null
 ) {
     val context = LocalContext.current
-    val coloured = colouredLauncher ?: remember(context) { AppIconSplash.launcherFollowsColour(context) }
+    val coloured = colouredLauncher ?: remember(context, AppIconSplash.changes) { AppIconSplash.launcherFollowsColour(context) }
     val composition by produceState<LottieComposition?>(null) {
         value = withContext(Dispatchers.IO) {
             runCatching { LottieCompositionFactory.fromRawResSync(context.applicationContext, R.raw.splash).value }

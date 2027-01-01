@@ -25,4 +25,7 @@
     <string name="sharing_f_profile_theme_settings_sidebar_skin">Πλευρική μπάρα: Θέμα</string>
     <string name="sharing_f_profile_theme_settings_menu_bar_skin">Γραμμή μενού: Θέμα</string>
     <string name="sharing_f_profile_theme_settings_quick_settings_skin">Γρήγορες ρυθμίσεις: Θέμα</string>
+    <string name="look_about_classic">Συμπαγή, σκούρα πλαίσια</string>
+    <string name="look_about_glass">Διάφανα πλαίσια με απαλό θόλωμα</string>
+    <string name="look_about_material">Απαλά παστέλ χρώματα και πιο στρογγυλά σχήματα</string>
 </resources>

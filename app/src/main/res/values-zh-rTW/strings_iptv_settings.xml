@@ -249,7 +249,7 @@
     <string name="iptv_settings_frame_rate_on_the_info_bar">"資訊欄顯示幀率"</string>
     <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"全屏觀看時在畫面尺寸旁顯示頻道的流暢度（25、30、50 或 60 FPS）。適合看體育直播。"</string>
     <string name="iptv_settings_guide_sports_background">"節目指南和體育背景"</string>
-    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"電視節目指南和體育中心後面的背景。跟隨你的顏色主題，或選擇一種應用圖示顏色。"</string>
+    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">電視指南和體育的背景</string>
     <string name="iptv_settings_highlight_style">"高亮樣式"</string>
     <string name="iptv_settings_how_the_selected_show_is_marked_an_outline">"所選節目的標示方式：邊框，或用主題色填充"</string>
     <string name="iptv_settings_solid">"填充"</string>

@@ -249,7 +249,7 @@
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Bilgi çubuğunda kare hızı"</string>
     <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Tam ekranda görüntü boyutunun yanında kanalın ne kadar akıcı olduğunu (25, 30, 50 veya 60 FPS) gösterir. Canlı spor için kullanışlı."</string>
     <string name="iptv_settings_guide_sports_background">"Rehber ve spor arka planı"</string>
-    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"TV rehberinin ve Spor bölümünün arkasındaki arka plan. Renk temanı izler ya da uygulama simgesi renklerinden birini seç."</string>
+    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">TV rehberi ve Spor\'un arkasında</string>
     <string name="iptv_settings_highlight_style">"Vurgu stili"</string>
     <string name="iptv_settings_how_the_selected_show_is_marked_an_outline">"Seçili programın nasıl işaretlendiği: bir çerçeve ya da tema renginle dolgu"</string>
     <string name="iptv_settings_solid">"Dolgu"</string>

@@ -25,4 +25,7 @@
     <string name="sharing_f_profile_theme_settings_sidebar_skin">Barre latérale: Thème</string>
     <string name="sharing_f_profile_theme_settings_menu_bar_skin">Barre de menu: Thème</string>
     <string name="sharing_f_profile_theme_settings_quick_settings_skin">Réglages rapides: Thème</string>
+    <string name="look_about_classic">Panneaux sombres et opaques</string>
+    <string name="look_about_glass">Panneaux transparents au flou doux</string>
+    <string name="look_about_material">Couleurs pastel douces et formes plus rondes</string>
 </resources>

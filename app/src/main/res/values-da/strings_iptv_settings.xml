@@ -277,7 +277,7 @@
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Billedhastighed på infobjælken"</string>
     <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Viser, hvor jævn kanalen er (25, 30, 50 eller 60 FPS) ved siden af billedstørrelsen i fuld skærm. Praktisk til livesport."</string>
     <string name="iptv_settings_guide_sports_background">"Baggrund for guide og Sport"</string>
-    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"Baggrunden bag TV-guiden og Sport-hubben. Følger dit farvetema, eller vælg en af appikonets farver."</string>
+    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">Bag tv-guiden og Sport</string>
     <string name="iptv_settings_highlight_style">"Markeringstype"</string>
     <string name="iptv_settings_how_the_selected_show_is_marked_an_outline">"Hvordan det valgte program markeres: med omrids eller fyldt med din temafarve"</string>
     <string name="iptv_settings_solid">"Udfyldt"</string>

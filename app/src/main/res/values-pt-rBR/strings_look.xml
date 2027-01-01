@@ -25,4 +25,7 @@
     <string name="sharing_f_profile_theme_settings_sidebar_skin">Barra lateral: Tema</string>
     <string name="sharing_f_profile_theme_settings_menu_bar_skin">Barra de menu: Tema</string>
     <string name="sharing_f_profile_theme_settings_quick_settings_skin">Configurações rápidas: Tema</string>
+    <string name="look_about_classic">Painéis escuros e sólidos</string>
+    <string name="look_about_glass">Painéis transparentes com desfoque suave</string>
+    <string name="look_about_material">Cores pastel suaves e formas mais arredondadas</string>
 </resources>

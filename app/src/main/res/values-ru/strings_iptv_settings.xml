@@ -249,7 +249,7 @@
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Частота кадров на информационной панели"</string>
     <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Показывает плавность канала (25, 30, 50 или 60 FPS) рядом с разрешением в полноэкранном режиме. Удобно для спортивных трансляций."</string>
     <string name="iptv_settings_guide_sports_background">"Фон телегида и спорта"</string>
-    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"Фон за телегидом и разделом «Спорт». Следует цветовой теме, или выберите один из цветов значка приложения."</string>
+    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">За телепрограммой и разделом «Спорт»</string>
     <string name="iptv_settings_highlight_style">"Стиль выделения"</string>
     <string name="iptv_settings_how_the_selected_show_is_marked_an_outline">"Как отмечается выбранная передача: рамкой или заливкой цветом темы"</string>
     <string name="iptv_settings_solid">"Заливка"</string>

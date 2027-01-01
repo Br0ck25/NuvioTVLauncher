@@ -610,7 +610,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiLeagueCountry.kt`: dataLeagueCountry()
 - `MuiNuvioMenus.kt`: LocalInNuvioDialog, NuvioSize(), MuiItem, MuiMenu(), MuiDialogFrame(), MuiSidePanel(), NuvioDialogButton(), MuiNameDialog(), MuiTextPrompt(), MuiConfirmDialog(), +2
 - `MuiOwnBackups.kt`: MuiOwnBackups()
-- `MuiPageBackground.kt`: muiScreenBackground()
+- `MuiPageBackground.kt`: muiScreenBackground(), backdropPaint(), drawBackdrop()
 - `MuiPickFavorites.kt`: canPickFavorites(), MuiPickFavorites()
 - `MuiPreviewInfo.kt`: PreviewInfo()
 - `MuiReorder.kt`: ReorderRow, MuiReorderPanel()
@@ -778,7 +778,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvGuideGroups.kt`: GroupColumn(), groupListIndex()
 - `LiveTvGuideLogoPanel.kt`: LogoSidePanel(), LogoSourcesDialog(), LogoFromPhoneDialog()
 - `LiveTvGuidePhone.kt`: guidePhoneSwipe(), GuidePhoneGroupsButton()
-- `LiveTvGuidePhoneList.kt`: GUIDE_PHONE_ROW, GUIDE_PHONE_LOGO, GuidePhoneView, rememberGuidePhoneView(), GuidePhoneTop(), groupButtonAt(), swipeGroups(), guidePhoneGroupSwipe(), GuidePhoneRow(), guidePhoneTouch()
+- `LiveTvGuidePhoneList.kt`: GUIDE_PHONE_ROW, GUIDE_PHONE_LOGO, GuidePhoneView, rememberGuidePhoneView(), GuidePhoneTop(), groupButtonAt(), swipeGroups(), guidePhoneGroupSwipe(), GuidePhoneRow(), guidePhoneTouch(), +2
 - `LiveTvGuideScale.kt`: guideRowHeight(), guideScale(), LocalGuideScale, gsp(), gdp(), guideWindowMs(), BoxPart(), ColumnPart(), RowPart()
 - `LiveTvOverlayDetails.kt`: ModernDetailsCard()
 - `LiveTvPip.kt`: LiveTvPip, LiveTvPipEntryPoint, LiveTvPipSession, rememberLiveTvPip(), LiveTvPipPicture()
@@ -1379,6 +1379,11 @@ shared helpers: `docs/HELPERS.md`.
 - `PageSettingsPanels.kt`: LocalAllSettings, SettingsPanelPage, pageSettingsButton(), settingsPanel(), AllSettingsRow(), PageSettingsPanel(), PanelSwitch(), NuTubePanel(), RecordEarlyPicker(), RecordLatePicker(), +2
 - `PerformanceModeRow.kt`: PerformanceModeRow()
 - `PictureBrowserDialog.kt`: imagePermission(), hasImagePermission(), PictureBrowserDialog()
+- `PreviewGuide.kt`: GuidePreview(), Badge(), Progress()
+- `PreviewHome.kt`: HomePreview(), CardsPreview(), SCORES
+- `PreviewKit.kt`: LastChange, rememberLastChange(), pointsTo(), Part(), PreviewWindow(), PreviewText(), PreviewScore(), PreviewRow(), FilmCard(), PREVIEW_ROOM
+- `PreviewMenus.kt`: SidebarPreview(), MenuBarPreview(), QuickSettingsPreview(), SettingsPreview(), MiniRow(), AppsPreview()
+- `PreviewPages.kt`: TitlePreview(), PlayerPreview(), previewTime(), TextPreview(), IconPreview(), ScreensaverPreview(), ADDON
 - `ProfileIdleSettingsSection.kt`: ProfilePickerStandbyRow(), ProfilePickerAfterRow()
 - `RecordingsSettingsSection.kt`: RecordingsSettingsSection()
 - `SecondSubtitleSettingsItems.kt`: SecondSubtitleSettingsItems()
@@ -1390,8 +1395,8 @@ shared helpers: `docs/HELPERS.md`.
 - `SettingsScrollPastFocus.kt`: scrollPastLastFocus()
 - `SettingsSearchField.kt`: SettingsSearchTabWidth, SettingsSearchField()
 - `ThemeChoices.kt`: ThemeChoices(), AddThemeRow(), BlackBackgroundDialog(), label
-- `ThemeCloseUp.kt`: ThemeCloseUp()
-- `ThemeHome.kt`: HomeLook, MiniScreen(), marked(), ThemeHome(), InOwnTheme(), BottomBar(), Hero(), Scenery(), fadeIntoPage(), fadeDown(), +6
+- `ThemeCloseUp.kt`: ThemeCloseUp(), ThemeWindow(), ThemeThumb()
+- `ThemeHome.kt`: HomeLook, MiniScreen(), ThemeHome(), InOwnTheme(), BottomBar(), Hero(), Scenery(), fadeIntoPage(), fadeDown(), TV_WIDTH, +5
 - `ThemePickerSettings.kt`: shownName(), SettingsOptionCard()
 - `ThemeSamplePage.kt`: ThemeSamplePage()
 - `ThemeUploadPage.kt`: ThemeUploadPage()
@@ -2312,6 +2317,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LatestSourceTest.kt`: LatestSourceTest
 - `LayoutHeldBackTest.kt`: LayoutHeldBackTest
 - `LongButtonNamesTest.kt`: LongButtonNamesTest
+- `LookPreviewTest.kt`: LookPreviewTest
 - `RecordingsSettingsSectionTest.kt`: RecordingsSettingsSectionTest
 - `SettingsPartsBuiltTest.kt`: SettingsPartsBuiltTest
 - `SettingsScreenHarness.kt`: SettingsTestApp, SettingsScreenHarness
@@ -4858,7 +4864,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ExperienceModeSettingsViewModel.kt`: ExperienceModeSettingsViewModel
 - `HexColorDialog.kt`: HexColorDialog(), HexColorEditor(), ShortButtonPadding
 - `LayoutCardSettings.kt`: LayoutContinueWatchingCardSection(), LayoutContinueWatchingSection(), focusedPosterHasOptions(), LayoutExpandPosterSection(), LayoutFocusedPosterSection(), LayoutPosterCardSection(), LayoutCardDepthSection(), LayoutCustomPosterSection(), OptionRow(), PresetOption, +2
-- `LayoutDetailSettings.kt`: LayoutDetailLookSection(), LayoutDetailPageSection(), LayoutStreamsSection()
+- `LayoutDetailSettings.kt`: LayoutDetailLookSection(), LayoutDetailPageSection(), LayoutStreamsSection(), playerBadgesLabel()
 - `LayoutHomeSettings.kt`: LayoutHomeLayoutSection(), LayoutHomeRatingsSection(), LayoutPosterLabelsSection(), LayoutRowNamesSection(), HomeSizeRows(), CollectionItemPreviewSetting(), LayoutHomeContentSection()
 - `LayoutSettingsModel.kt`: LayoutSection, visibleLayoutSections(), LayoutSettingsTestTags
 - `LayoutSettingsScreen.kt`: LayoutSettingsScreen(), LayoutSettingsContent()

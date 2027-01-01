@@ -25,4 +25,7 @@
     <string name="sharing_f_profile_theme_settings_sidebar_skin">Boční panel: Motiv</string>
     <string name="sharing_f_profile_theme_settings_menu_bar_skin">Lišta nabídky: Motiv</string>
     <string name="sharing_f_profile_theme_settings_quick_settings_skin">Rychlé nastavení: Motiv</string>
+    <string name="look_about_classic">Plné tmavé panely</string>
+    <string name="look_about_glass">Průhledné panely s jemným rozostřením</string>
+    <string name="look_about_material">Jemné pastelové barvy a oblejší tvary</string>
 </resources>

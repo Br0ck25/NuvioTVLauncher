@@ -249,7 +249,7 @@
     <string name="iptv_settings_frame_rate_on_the_info_bar">"קצב פריימים בסרגל המידע"</string>
     <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"מציג כמה חלק הערוץ (25, 30, 50 או 60 FPS) ליד גודל התמונה בצפייה במסך מלא. שימושי לספורט חי."</string>
     <string name="iptv_settings_guide_sports_background">"רקע המדריך והספורט"</string>
-    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"הרקע מאחורי מדריך השידורים ומרכז הספורט. לפי ערכת הצבעים, או בחרו אחד מצבעי סמל האפליקציה."</string>
+    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">מאחורי מדריך השידורים והספורט</string>
     <string name="iptv_settings_highlight_style">"סגנון הסימון"</string>
     <string name="iptv_settings_how_the_selected_show_is_marked_an_outline">"איך התוכנית הנבחרת מסומנת: מסגרת, או מילוי בצבע ערכת הנושא"</string>
     <string name="iptv_settings_solid">"מלא"</string>

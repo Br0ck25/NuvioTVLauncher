@@ -249,7 +249,7 @@
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Taxa de quadros na barra de informações"</string>
     <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Mostra a fluidez do canal (25, 30, 50 ou 60 FPS) ao lado do tamanho da imagem em tela cheia. Útil para esportes ao vivo."</string>
     <string name="iptv_settings_guide_sports_background">"Fundo do guia e dos esportes"</string>
-    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"O fundo atrás do guia de TV e da área de Esportes. Segue o seu tema de cores, ou escolha uma das cores do ícone do app."</string>
+    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">Atrás do guia de TV e do Desporto</string>
     <string name="iptv_settings_highlight_style">"Estilo de destaque"</string>
     <string name="iptv_settings_how_the_selected_show_is_marked_an_outline">"Como o programa selecionado é marcado: um contorno, ou preenchido com a cor do seu tema"</string>
     <string name="iptv_settings_solid">"Preenchido"</string>

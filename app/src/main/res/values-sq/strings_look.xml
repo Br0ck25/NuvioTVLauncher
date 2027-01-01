@@ -25,4 +25,7 @@
     <string name="sharing_f_profile_theme_settings_sidebar_skin">Shiriti anësor: Tema</string>
     <string name="sharing_f_profile_theme_settings_menu_bar_skin">Shiriti i menysë: Tema</string>
     <string name="sharing_f_profile_theme_settings_quick_settings_skin">Cilësimet e shpejta: Tema</string>
+    <string name="look_about_classic">Panele të errëta, të plota</string>
+    <string name="look_about_glass">Panele të tejdukshme me turbullim të lehtë</string>
+    <string name="look_about_material">Ngjyra pastel të buta dhe forma më të rrumbullakëta</string>
 </resources>

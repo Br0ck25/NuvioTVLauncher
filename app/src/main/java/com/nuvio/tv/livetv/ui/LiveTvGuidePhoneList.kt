@@ -72,6 +72,11 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenChosen
 import com.nuvio.tv.ui.util.spokenHeading
 import kotlin.math.abs
+import com.nuvio.tv.livetv.mui.Mui
+import com.nuvio.tv.livetv.mui.drawBackdrop
+import com.nuvio.tv.livetv.mui.muiScreenBackground
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.drawscope.DrawScope
 
 /*
  * Live TV on an upright phone. A TV guide squeezed into a phone's width showed two or three letters of each show, so
@@ -287,4 +292,13 @@ internal fun Modifier.guidePhoneTouch(list: LazyListState, side: Dp, onTap: (Int
         }
         detectTapGestures(onLongPress = { at(it, hold) }, onTap = { at(it, tap) })
     }
+}
+
+/** What the guide lies on: the background picked for Live TV ([styleKey]), or the theme's page. */
+@Composable
+internal fun Modifier.guidePage(styleKey: String): Modifier = if (ModernLook.on && Mui.backdropOn) muiScreenBackground() else guideBackdrop(styleKey)
+
+/** [guidePage] again over an [area] as big as the page, behind the preview window's round corners. */
+internal fun DrawScope.drawGuidePage(area: Size) {
+    Mui.tint?.let { drawBackdrop(it, area) } ?: drawRect(if (Mui.backdropOn) LiveLook.Shade else ModernLook.Background, size = area)
 }

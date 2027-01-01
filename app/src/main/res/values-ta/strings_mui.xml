@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_settings_modern_size">இடைமுக அளவு</string>
-    <string name="iptv_settings_modern_size_summary">எந்தத் திரைக்கும் பார்வைக்கும் ஏற்ப புதிய நேரலை டிவி, விளையாட்டு வடிவமைப்பு முழுவதையும் பெரிதாக்கும் அல்லது சிறிதாக்கும். எதுவும் வெட்டுப்படாது.</string>
+    <string name="iptv_settings_modern_size_summary">நேரலை டிவியையும் விளையாட்டையும் பெரிதாக்கும் அல்லது சிறிதாக்கும்</string>
     <string name="iptv_settings_modern_size_compact">கச்சிதம்</string>
     <string name="iptv_settings_modern_size_default">இயல்புநிலை</string>
     <string name="iptv_settings_modern_size_large">பெரியது</string>

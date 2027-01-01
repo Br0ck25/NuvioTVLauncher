@@ -249,7 +249,7 @@
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Frame Rate di Bilah Info"</string>
     <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Menunjukkan seberapa halus saluran (25, 30, 50, atau 60 FPS) di samping ukuran gambar saat menonton layar penuh. Berguna untuk olahraga langsung."</string>
     <string name="iptv_settings_guide_sports_background">"Latar Panduan &amp; Olahraga"</string>
-    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"Latar belakang di balik Panduan TV dan pusat Olahraga. Mengikuti tema warna Anda, atau pilih salah satu warna ikon aplikasi."</string>
+    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">Di belakang panduan TV dan Olahraga</string>
     <string name="iptv_settings_highlight_style">"Gaya Sorotan"</string>
     <string name="iptv_settings_how_the_selected_show_is_marked_an_outline">"Cara acara terpilih ditandai: garis tepi, atau diisi warna tema Anda"</string>
     <string name="iptv_settings_solid">"Penuh"</string>

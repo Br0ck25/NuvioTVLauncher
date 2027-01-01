@@ -25,4 +25,7 @@
     <string name="sharing_f_profile_theme_settings_sidebar_skin">Боковая панель: Тема</string>
     <string name="sharing_f_profile_theme_settings_menu_bar_skin">Панель меню: Тема</string>
     <string name="sharing_f_profile_theme_settings_quick_settings_skin">Быстрые настройки: Тема</string>
+    <string name="look_about_classic">Сплошные тёмные панели</string>
+    <string name="look_about_glass">Прозрачные панели с мягким размытием</string>
+    <string name="look_about_material">Мягкие пастельные цвета и более округлые формы</string>
 </resources>

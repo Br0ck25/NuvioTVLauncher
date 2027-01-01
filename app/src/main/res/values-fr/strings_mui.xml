@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_settings_modern_size">Taille de l\'interface</string>
-    <string name="iptv_settings_modern_size_summary">Agrandit ou réduit tout le contenu de la TV en direct et des Sports redessinés, pour tout écran et toute vue. Rien n\'est coupé.</string>
+    <string name="iptv_settings_modern_size_summary">Agrandit ou réduit la TV en direct et le Sport</string>
     <string name="iptv_settings_modern_size_compact">Compacte</string>
     <string name="iptv_settings_modern_size_default">Par défaut</string>
     <string name="iptv_settings_modern_size_large">Grande</string>
