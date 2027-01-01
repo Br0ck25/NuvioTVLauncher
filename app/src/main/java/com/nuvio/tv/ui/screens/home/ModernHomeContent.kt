@@ -1338,7 +1338,7 @@ fun ModernHomeContent(
             val heroSpace = when {
                 !touchHome || phoneNoHero -> 0.dp
                 touchHero -> screenHeight - rowsViewportHeight
-                else -> with(localDensity) { screenHeight - heroPeek!!.heightPx(screenHeight.toPx(), PEEK_BOTTOM_MARGIN.toPx()).toDp() }
+                else -> with(localDensity) { (heroPeek!!.pagePx.toFloat().takeIf { it > 0f } ?: screenHeight.toPx()).let { page -> (page - heroPeek.heightPx(page, PEEK_BOTTOM_MARGIN.toPx())).toDp() } } // Of the hero's own height, as its text is
             }
             touchHeroHeightPx = with(localDensity) { heroSpace.toPx() }
             ModernHomeRowsList(

@@ -190,6 +190,7 @@ internal fun LiveTvSettingsContent(
     val profiles by viewModel.profiles.collectAsStateWithLifecycle()
     val hiddenPlaylistsByProfile by viewModel.hiddenPlaylistsByProfile.collectAsStateWithLifecycle()
     var dialog by remember { mutableStateOf<LiveDialog?>(null) }
+    val nextRow = rememberRowAfterDeleted(dialog.let { (it as? LiveDialog.ConfirmDeletePlaylist)?.source?.id ?: (it as? LiveDialog.ConfirmDeleteEpg)?.source?.id })
     /** The backup file section's last result ("Saved to …", "Restored"), shown as its summary. */
     var backupMessage by remember { mutableStateOf<String?>(null) }
     var dnsChoice by remember { mutableStateOf(com.nuvio.tv.livetv.data.ForkDns.choice) }
@@ -296,7 +297,7 @@ internal fun LiveTvSettingsContent(
                         onClick = { dialog = LiveDialog.AddFromPhone }
                     )
                     if (status.loading) LoadingLine(status.message ?: context.getString(R.string.iptv_settings_updating))
-                    playlists.forEach { pl ->
+                    playlists.forEachIndexed { i, pl -> androidx.compose.runtime.key(pl.id) {
                         val account = accounts[pl.id]
                         val expiring = pl.enabled && account?.expiringSoon() == true
                         SettingsActionRow(
@@ -315,15 +316,15 @@ internal fun LiveTvSettingsContent(
                                 else -> context.getString(R.string.iptv_settings_on)
                             },
                             valueColor = if (expiring) NuvioTheme.colors.Error else NuvioTheme.colors.TextSecondary,
-                            leadingIcon = Icons.Default.LiveTv,
-                            onClick = { dialog = LiveDialog.PlaylistActions(pl) }
+                            leadingIcon = Icons.Default.LiveTv, onClick = { dialog = LiveDialog.PlaylistActions(pl) },
+                            modifier = with(nextRow) { Modifier.follows(playlists.getOrNull(i - 1)?.id) }
                         )
-                    }
+                    } }
                     SettingsActionRow(
                         title = context.getString(R.string.iptv_settings_add_m3u_playlist),
                         subtitle = context.getString(R.string.iptv_settings_a_channel_list_from_the_m3u_link_your),
-                        leadingIcon = Icons.Default.Add,
-                        onClick = { dialog = LiveDialog.AddM3u }
+                        leadingIcon = Icons.Default.Add, onClick = { dialog = LiveDialog.AddM3u },
+                        modifier = with(nextRow) { Modifier.follows(playlists.lastOrNull()?.id) }
                     )
                     SettingsActionRow(
                         title = context.getString(R.string.iptv_settings_add_xtream_codes_login),
@@ -344,20 +345,20 @@ internal fun LiveTvSettingsContent(
                         onClick = { dialog = LiveDialog.AddFromAddon }
                     )
                     SubHeading(context.getString(R.string.iptv_settings_tv_guides_epg))
-                    epgs.forEach { e ->
+                    epgs.forEachIndexed { i, e -> androidx.compose.runtime.key(e.id) {
                         SettingsActionRow(
                             title = e.name,
                             subtitle = sourceStatus(context, e.enabled, e.lastUpdatedMs, e.lastError, context.resources.getQuantityString(R.plurals.iptv_settings_program_count, e.programCount, e.programCount)),
                             value = if (e.enabled) context.getString(R.string.iptv_settings_on) else context.getString(R.string.playback_afr_off),
-                            leadingIcon = Icons.Default.Link,
-                            onClick = { dialog = LiveDialog.EpgActions(e) }
+                            leadingIcon = Icons.Default.Link, onClick = { dialog = LiveDialog.EpgActions(e) },
+                            modifier = with(nextRow) { Modifier.follows(epgs.getOrNull(i - 1)?.id) }
                         )
-                    }
+                    } }
                     SettingsActionRow(
                         title = context.getString(R.string.iptv_settings_add_epg_source),
                         subtitle = context.getString(R.string.iptv_settings_extra_tv_listings_from_an_xmltv_link_ending),
-                        leadingIcon = Icons.Default.Add,
-                        onClick = { dialog = LiveDialog.AddEpg }
+                        leadingIcon = Icons.Default.Add, onClick = { dialog = LiveDialog.AddEpg },
+                        modifier = with(nextRow) { Modifier.follows(epgs.lastOrNull()?.id) }
                     )
                     SubHeading(context.getString(R.string.iptv_settings_updates))
                     SettingsActionRow(
@@ -1699,13 +1700,12 @@ internal fun LiveTvSettingsContent(
             title = context.getString(R.string.iptv_settings_delete_1_s, d.source.name),
             message = context.getString(R.string.iptv_settings_its_1_s_channels_leave_the_guide_favorites, d.source.channelCount),
             onDismiss = close,
-            onConfirm = { viewModel.removePlaylist(d.source.id); close() }
+            onConfirm = { nextRow.takeHighlight(); viewModel.removePlaylist(d.source.id); close() }
         )
         is LiveDialog.ConfirmDeleteEpg -> ConfirmDeleteDialog(
             title = context.getString(R.string.iptv_settings_delete_1_s, d.source.name),
             message = context.getString(R.string.iptv_settings_channels_using_this_guide_go_back_to_other),
-            onDismiss = close,
-            onConfirm = { viewModel.removeEpg(d.source.id); close() }
+            onDismiss = close, onConfirm = { nextRow.takeHighlight(); viewModel.removeEpg(d.source.id); close() }
         )
         is LiveDialog.EditEpg -> SourceFormDialog(
             title = context.getString(R.string.iptv_settings_edit_epg_source),
