@@ -164,7 +164,8 @@ fun LiveTvHomeHint(modifier: Modifier = Modifier) {
 
 /**
  * A Home page's list with the Live TV drawer over it. Opening slides the row under the drawer ([anchorTop]) and
- * everything below it down by the drawer's height; what is above that row stays put. The slide is drawing only:
+ * everything below it down by the drawer's height; what is above that row stays put. A row scrolled partly past the
+ * page's top edge goes on right under the drawer. The slide is drawing only:
  * the list is never scrolled, measured or recomposed for it.
  *
  * @param enabled the drawer belongs on this page ([rememberLiveTvHomeRowOn]).
@@ -201,7 +202,7 @@ fun LiveTvHomeDrawerHost(
         rows(
             Modifier
                 .onFocusChanged { if (it.hasFocus) drawer.close() }
-                .slidDownFrom({ latestAnchorTop() ?: 0 }) { progress.value * drawerPush(drawer.heightPx, latestAnchorTop()) }
+                .slidDownFrom({ latestAnchorTop() ?: 0 }) { progress.value * drawer.heightPx }
         )
         if (enabled) {
             Box(
@@ -246,9 +247,6 @@ private fun leaveUpward(rowAbove: Boolean, focusRows: () -> Boolean, focusManage
     }
     return true
 }
-
-/** How far the rows move for a drawer of [height] px: more when the row under it starts above the page's top edge. */
-internal fun drawerPush(height: Int, anchorTop: Int?): Int = height - (anchorTop ?: 0).coerceAtMost(0)
 
 /**
  * Draws everything from [top] down [by] px lower and leaves what is above [top] where it is. The whole list is

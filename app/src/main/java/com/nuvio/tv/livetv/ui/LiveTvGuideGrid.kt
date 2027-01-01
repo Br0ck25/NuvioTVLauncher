@@ -883,7 +883,7 @@ internal fun PreviewHint(text: String, modifier: Modifier = Modifier) {
 }
 
 @Composable
-internal fun EmptyGuideMessage(title: String, body: String?, action: String?) {
+internal fun EmptyGuideMessage(title: String, body: String?, action: String?, onAction: (() -> Unit)? = null) {
     Column(
         modifier = Modifier.fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -896,7 +896,9 @@ internal fun EmptyGuideMessage(title: String, body: String?, action: String?) {
         }
         if (action != null) {
             Spacer(Modifier.height(18.dp))
-            LiveText(action, color = NuvioTheme.colors.Secondary, weight = FontWeight.SemiBold)
+            // The line names the remote's OK; a phone has a button for it.
+            if (onAction != null && com.nuvio.tv.mobile.rememberIsPhoneDevice()) com.nuvio.tv.ui.components.NuvioActionButton(stringResource(R.string.mui_live_tv_settings), onAction, primary = true)
+            else LiveText(action, color = NuvioTheme.colors.Secondary, weight = FontWeight.SemiBold)
         }
     }
 }

@@ -57,6 +57,7 @@ internal fun MobileSheet(onDismiss: () -> Unit, fills: Boolean = false, content:
         contentWindowInsets = { WindowInsets(0) }, // The panel itself goes down behind the phone's own bar
     ) {
         KeepStatusBar(barShown)
+        ClosesInSmallWindow(onDismiss)
         Column(
             Modifier
                 .fillMaxWidth()

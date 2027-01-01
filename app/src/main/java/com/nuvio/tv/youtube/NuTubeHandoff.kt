@@ -35,6 +35,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
 import androidx.media3.common.Player
+import com.nuvio.tv.core.image.PlaybackImageCache
 import com.nuvio.tv.launcher.GROW_MS
 import com.nuvio.tv.launcher.PlayerWindow
 import com.nuvio.tv.mobile.MobileMode
@@ -97,6 +98,8 @@ object NuTubeHandoff {
             return
         }
         if (wasPlayer) return
+        // Before the picture memory is cut for the player: a TV's page comes back with its pictures.
+        if (nuTubeVideo && !MobileMode.isPhoneDevice(context)) PlaybackImageCache.keepPagePictures()
         // Opened from the window, a copy would have the window in it: the one from before does, of the same page.
         if (growing != null && pageRoute == from) return
         forgetPage()
@@ -254,11 +257,16 @@ private suspend fun copyWindow(activity: Activity): ImageBitmap? {
 }
 
 /** What the player's own surface shows now. */
-private suspend fun videoPicture(activity: Activity): ImageBitmap? {
+private suspend fun videoPicture(activity: Activity): ImageBitmap? = videoStill(activity)?.picture
+
+/** The same, with where that surface is in the window. */
+internal suspend fun videoStill(activity: Activity): NuTubeLastPicture.Still? {
     val surface = activity.window.decorView.surfaces().maxByOrNull { it.width * it.height } ?: return null
     if (surface.width <= 0 || surface.height <= 0) return null
     val copy = Bitmap.createBitmap(surface.width, surface.height, Bitmap.Config.ARGB_8888)
-    return copied { PixelCopy.request(surface, copy, it, Handler(Looper.getMainLooper())) }?.let { copy.asImageBitmap() }
+    val at = IntArray(2).also(surface::getLocationInWindow)
+    return copied { PixelCopy.request(surface, copy, it, Handler(Looper.getMainLooper())) }
+        ?.let { NuTubeLastPicture.Still(copy.asImageBitmap(), Offset(at[0].toFloat(), at[1].toFloat())) }
 }
 
 /** What the small window shows now. */

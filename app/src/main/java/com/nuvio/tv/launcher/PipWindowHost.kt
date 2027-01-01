@@ -220,7 +220,9 @@ internal fun BoxScope.PipFrame(playing: Boolean, startRoom: Dp = 0.dp, outside: 
     val margin = if (com.nuvio.tv.mobile.rememberSidewaysPhone()) NuvioTheme.spacing.md else NuvioTheme.spacing.xl
     val barRoom = com.nuvio.tv.mobile.LocalMobileBarRoom.current?.height ?: 0.dp
     val statusBar = WindowInsets.statusBars
-    val below = remember { intArrayOf(0) } // From its place down to the lowest one
+    val place = remember { com.nuvio.tv.mobile.PipPlace() }
+    val context = LocalContext.current
+    val near = NuvioTheme.spacing.sm // A finger can leave it this close to the edges
     // How to get to the window, for its first seconds, or until it's been done.
     var hint by remember { mutableStateOf(keyHintsShown) }
     LaunchedEffect(focused) {
@@ -244,15 +246,15 @@ internal fun BoxScope.PipFrame(playing: Boolean, startRoom: Dp = 0.dp, outside: 
                     val window = measurable.measure(Constraints.fixed(width.roundToInt(), (width * 9f / 16f).roundToInt()))
                     layout(constraints.maxWidth, constraints.maxHeight) {
                         val room = constraints.maxHeight - window.height
-                        below[0] = (room * (1f - down.value)).roundToInt()
-                        window.place(
-                            lerp((constraints.maxWidth - window.width) * across.value, -start.toFloat(), g).roundToInt(),
-                            lerp(room * down.value, top, g).roundToInt()
-                        )
+                        val out = margin.toPx() - near.toPx()
+                        place.limits(left = -out, right = constraints.maxWidth - window.width + out, top = top + near.toPx(), bottom = room + out)
+                        val left = PipWindow.leftAt
+                        if (left != null) place.at(left) else place.at((constraints.maxWidth - window.width) * across.value, room * down.value)
+                        window.place(lerp(place.x, -start.toFloat(), g).roundToInt(), lerp(place.y, top, g).roundToInt())
                     }
                 }
                 .mobilePipPinch(enabled = !grown && !outside)
-                .mobilePipDrag(PipWindow.spot.column, PipWindow.spot.row, below = { below[0] }, enabled = !grown && !outside, close = { PipWindow.press(PipControl.CLOSE) }, move = PipWindow::move)
+                .mobilePipDrag(place, enabled = !grown && !outside, close = { PipWindow.press(PipControl.CLOSE) }, leave = { PipWindow.leaveAt(context, it) })
                 .clip(shape)
                 .background(NuvioTheme.colors.Background)
                 .then(if (grown) Modifier else Modifier.mobileTap(onClick = { if (PipWindow.focused) PipWindow.leave() else PipWindow.focus() }))

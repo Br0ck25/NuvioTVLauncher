@@ -570,7 +570,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeRowDesc.kt`: homeRowDesc()
 - `HomeSportsCard.kt`: HomeSportsCard()
 - `HomeWithoutAddons.kt`: showingContinueWatching(), rememberHomeShowingContinueWatching(), rememberHomeMessageFocus()
-- `LiveTvHomeDrawer.kt`: LiveTvHomeDrawer, upOpensLiveTvDrawer(), LocalLiveTvHintHere, LiveTvHomeHint(), LiveTvHomeDrawerHost(), drawerPush()
+- `LiveTvHomeDrawer.kt`: LiveTvHomeDrawer, upOpensLiveTvDrawer(), LocalLiveTvHintHere, LiveTvHomeHint(), LiveTvHomeDrawerHost()
 - `LogoContrast.kt`: LogoContrast
 - `SportsRowMix.kt`: SportsRowSource, SportsRowMixDialog()
 
@@ -840,7 +840,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileNuTubePreviews.kt`: NuTubePhonePreviews, NuTubePhonePreviewsRow(), NuTubePhonePreviewsSwitch(), PreviewSpot, previewPick(), rememberPreviewKey()
 - `MobileNuTubeYours.kt`: NuTubeDownloadsRow(), LibraryHeading(), LibraryCards(), NuTubePictureButton()
 - `MobileOverlayList.kt`: OverlayTouch, MobileOverlayTouch(), overlayTap(), mobileTapBeside(), mobileTapWithin(), MobileMenuBackdrop()
-- `MobilePip.kt`: mobilePipFraction(), mobilePipDrag()
+- `MobilePip.kt`: mobilePipFraction(), PipPlace, mobilePipDrag()
 - `MobilePipPinch.kt`: pipShare(), mobilePipPinch()
 - `MobilePlayBar.kt`: PlayBarTouch, MobilePressable()
 - `MobilePlayer.kt`: rememberMobilePictureInPicture(), MobilePlayerButtons(), MobilePlayerButton()
@@ -890,7 +890,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PhonePicture.kt`: isPhoneStore(), withoutTvPicture(), rememberLivePictureInPicture(), goneWhile()
 - `PhonePip.kt`: PhonePip, PhonePipSettingRow()
 - `PhonePosterCells.kt`: PhonePosterCells, phonePosterGaps()
-- `PhoneSmallWindow.kt`: PhoneSmallWindow, activity(), rememberSmallWindowOutside(), PagesUnderSmallWindow()
+- `PhoneSmallWindow.kt`: PhoneSmallWindow, activity(), ClosesInSmallWindow(), rememberSmallWindowOutside(), PagesUnderSmallWindow()
 - `PhoneTurn.kt`: heldSideways(), autoRotates(), PhoneHeldEffect(), PhoneSideRelease(), PhoneLiveTurn, rememberPhoneLiveTurn()
 - `PhoneTvLink.kt`: NearbyTv, PhoneTvState, PhoneTvLink
 - `PlayOnTv.kt`: PlayOnTv, playsOnTv()
@@ -1382,6 +1382,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PictureBrowserDialog.kt`: imagePermission(), hasImagePermission(), PictureBrowserDialog()
 - `ProfileIdleSettingsSection.kt`: ProfilePickerStandbyRow(), ProfilePickerAfterRow()
 - `RecordingsSettingsSection.kt`: RecordingsSettingsSection()
+- `RowAfterDeleted.kt`: RowAfterDeleted, rememberRowAfterDeleted()
 - `SecondSubtitleSettingsItems.kt`: SecondSubtitleSettingsItems()
 - `SettingsDetailHeader.kt`: SettingsDetailHeader()
 - `SettingsDetailPane.kt`: SettingsDetailPane()
@@ -1475,10 +1476,11 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeDescriptionSheet.kt`: NuTubeDescriptionSheet()
 - `NuTubeDownloadLinks.kt`: NuTubeDownloadLinks
 - `NuTubeFullScreenDrag.kt`: NuTubeShrink, nuTubeBackdrop(), nuTubeFullScreenDrag()
-- `NuTubeHandoff.kt`: NuTubeHandoff, nuTubePageUnder(), NuTubePageCopy()
+- `NuTubeHandoff.kt`: NuTubeHandoff, nuTubePageUnder(), NuTubePageCopy(), videoStill()
 - `NuTubeHistoryMenu.kt`: isHistory, isInHistoryRow(), menuRemoveFromHistory()
 - `NuTubeHomeFeed.kt`: NuTubeHomeVideo, NuTubeHomeFeed
 - `NuTubeLastAccount.kt`: HeaderAccount, NuTubeLastAccount, headerAccount(), rememberHeaderAccount()
+- `NuTubeLastPicture.kt`: NuTubeLastPicture, NuTubeLastPictureHost()
 - `NuTubeLibrary.kt`: LIBRARY_LISTS, NuTubeLibraryLine(), refreshLibrary(), libraryRefreshed()
 - `NuTubeLinks.kt`: NuTubeLinks, openLink()
 - `NuTubeLiveWindow.kt`: NuTubeLiveWindow, NuTubeLivePicture()
@@ -2315,6 +2317,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LayoutHeldBackTest.kt`: LayoutHeldBackTest
 - `LongButtonNamesTest.kt`: LongButtonNamesTest
 - `RecordingsSettingsSectionTest.kt`: RecordingsSettingsSectionTest
+- `RowAfterDeletedTest.kt`: RowAfterDeletedTest
 - `SettingsPartsBuiltTest.kt`: SettingsPartsBuiltTest
 - `SettingsScreenHarness.kt`: SettingsTestApp, SettingsScreenHarness
 - `SettingsScreenTest.kt`: SettingsScreenTest
