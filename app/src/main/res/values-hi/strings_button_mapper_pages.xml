@@ -23,4 +23,6 @@
     <string name="button_mapper_open_recent_apps">"हाल के ऐप्स खोलें"</string>
     <string name="button_mapper_open_recent_apps_subtitle">"Android की हाल के ऐप्स वाली स्क्रीन खोलें (होम बटन ओवरराइड ज़रूरी; हर टीवी में यह नहीं होती)"</string>
     <string name="button_mapper_page_music">"संगीत"</string>
+    <string name="button_mapper_open_power_menu">"पावर मेन्यू खोलें"</string>
+    <string name="button_mapper_open_power_menu_subtitle">"Android के मेन्यू से टीवी रीस्टार्ट या बंद करें (होम बटन ओवरराइड ज़रूरी)"</string>
 </resources>

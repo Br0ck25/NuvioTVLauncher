@@ -241,6 +241,16 @@ sealed interface ButtonAction {
         override val category: ButtonActionCategory = ButtonActionCategory.ANDROID
     }
 
+    data object OpenPowerMenu : ButtonAction {
+        override val storageKey: String = "OPEN_POWER_MENU"
+        override val category: ButtonActionCategory = ButtonActionCategory.ANDROID
+    }
+
+    data object OpenSleepTimer : ButtonAction {
+        override val storageKey: String = "OPEN_SLEEP_TIMER"
+        override val category: ButtonActionCategory = ButtonActionCategory.LAUNCHER
+    }
+
     companion object {
         private const val LAUNCH_APP_PREFIX = "LAUNCH_APP:"
 

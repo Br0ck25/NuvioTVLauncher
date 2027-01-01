@@ -23,4 +23,6 @@
     <string name="button_mapper_background_audio_play_pause_subtitle">"ホームの再生中カードに表示されているものを、動画の裏でも一時停止・再開します"</string>
     <string name="button_mapper_open_recent_apps">"最近のアプリを開く"</string>
     <string name="button_mapper_open_recent_apps_subtitle">"Androidの最近のアプリ画面を開きます(Homeボタンの引き継ぎが必要。ない機種もあります)"</string>
+    <string name="button_mapper_open_power_menu">"電源メニューを開く"</string>
+    <string name="button_mapper_open_power_menu_subtitle">"Androidのメニューからテレビを再起動または電源オフにします(Homeボタンの引き継ぎが必要)"</string>
 </resources>

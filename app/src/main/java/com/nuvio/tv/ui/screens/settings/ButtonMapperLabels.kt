@@ -52,7 +52,9 @@ internal fun formatButtonActionLabel(
     ButtonAction.ToggleCamera,
     ButtonAction.OpenNowPlaying,
     ButtonAction.BackgroundAudioPlayPause,
-    ButtonAction.OpenRecentApps -> extraButtonActionLabel(action).orEmpty()
+    ButtonAction.OpenRecentApps,
+    ButtonAction.OpenPowerMenu,
+    ButtonAction.OpenSleepTimer -> extraButtonActionLabel(action).orEmpty()
 }
 
 @Composable

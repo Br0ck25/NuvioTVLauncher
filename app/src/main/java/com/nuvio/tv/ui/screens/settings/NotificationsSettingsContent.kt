@@ -38,6 +38,7 @@ import com.nuvio.tv.alerts.PhoneAlerts
 import com.nuvio.tv.livetv.ui.formatClock
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.youtube.NuTubeAlertFeed
+import com.nuvio.tv.youtube.channelsToPick
 import java.util.Calendar
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -124,24 +125,25 @@ private fun ChannelsDialog(settings: AlertSettings, onPicked: (Map<String, Strin
     val context = LocalContext.current
     var loaded by remember { mutableStateOf(false) }
     var problem by remember { mutableStateOf<Int?>(null) }
-    var channels by remember { mutableStateOf(settings.channels.toList()) }
+    var found by remember { mutableStateOf(emptyList<Pair<String, String>>()) }
+    val (channels, picked) = remember(found, settings.channels) { channelsToPick(found, settings.channels) }
     LaunchedEffect(Unit) {
         val (list, why) = withContext(Dispatchers.IO) {
-            val found = NuTubeAlertFeed.channels(context)
-            found.orEmpty() to when {
-                found != null -> null
+            val answer = NuTubeAlertFeed.channels(context)
+            answer.orEmpty() to when {
+                answer != null -> null
                 NuTubeAlertFeed.signedOut(context) -> R.string.alerts_channels_sign_in
                 else -> R.string.nutube_load_failed
             }
         }
         problem = why
-        channels = (list + settings.channels.toList()).distinctBy { it.first }
+        found = list
         loaded = true
     }
     SettingsMultiChoiceDialog(
         title = stringResource(R.string.alerts_channels),
         options = channels.map { (id, name) -> SettingsPickerOption(id, name) },
-        selectedValues = settings.channels.keys.toList(),
+        selectedValues = picked,
         onValuesSelected = { ids ->
             onPicked(channels.filter { it.first in ids }.toMap())
             onDismiss()

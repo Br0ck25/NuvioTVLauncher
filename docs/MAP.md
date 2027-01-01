@@ -634,6 +634,7 @@ shared helpers: `docs/HELPERS.md`.
 - `OnDemandDatabaseQueries.kt`: count(), hasProviderTitles(), hasAny(), categories(), inOrder(), moviesWithTmdb(), search(), versions(), tagAdultTitles(), adultMark(), +4
 - `OnDemandFirst.kt`: OnDemandFirst, offersOnDemand, onDemandTab
 - `OnDemandImportState.kt`: explains(), OnDemandImportState()
+- `OnDemandPlaylistUpdate.kt`: followPlaylistUpdate()
 - `OnDemandRepositoryLookup.kt`: VodTitleIds, tmdbIdFor(), FoundCopies, findCopies(), rememberCopy(), copiesOf(), forgetCopy(), notePlayed(), resumeItem()
 - `OnDemandResume.kt`: OnDemandResume, rememberOnDemandResume()
 - `OnDemandTopBar.kt`: OnDemandTopLineHeight, OnDemandTopBar(), OnDemandUnderTopBar(), TidySwitch(), PlaylistButton(), KindTab()
@@ -867,7 +868,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTouchDialog.kt`: MobileTouchDialog(), MobileTouchArea(), mobileDialogScroll(), mobileDialogMargin()
 - `MobileTouchHints.kt`: touchHint(), keyHintsShown, touchDescription(), firstSentence(), afterFirstSentence(), menuSettingsName(), menuSettingsPath()
 - `MobileTouchSize.kt`: touchSizeAt(), fingerGap()
-- `MobileTuning.kt`: mobileHomeRowPadding(), homeRowGap(), mobileHeroLogoHeight(), mobileHomeRowsFraction(), mobileTap(), mobileScrollX(), mobileRowScroll(), mobileSeek(), mobileTitleLineHeight(), MobileWrapRow(), +11
+- `MobileTuning.kt`: mobileHomeRowPadding(), homeRowGap(), mobileHeroLogoHeight(), mobileHomeRowsFraction(), mobileTap(), mobileScrollX(), mobileRowScroll(), mobileSeek(), mobileTitleLineHeight(), MobileWrapRow(), +12
 - `MobileTurnText.kt`: TurnSafeTextBoxes()
 - `MobileTvChannel.kt`: ShownChannel, TvChannelPage(), channelVideos()
 - `MobileTvCompanion.kt`: AboutTv, about(), TvTab, TvCompanion(), TvName(), TvChip(), TvPageParts(), TvTransport(), rememberTvPosition(), TvSeekBar(), +3
@@ -1341,7 +1342,7 @@ shared helpers: `docs/HELPERS.md`.
 - `BackgroundModeRow.kt`: BackgroundModeRow()
 - `ButtonCaptureDialog.kt`: ButtonCaptureDialog(), KnownRemoteButtonPickerDialog(), ButtonActionPickerDialog(), InstalledAppSelectorDialog(), ConfirmButtonMapperActionDialog(), CategorySectionLabel(), DialogOptionCard()
 - `ButtonMapperLabels.kt`: formatButtonActionLabel(), formatCapabilityBadge(), formatCategoryName()
-- `ButtonMapperPageOptions.kt`: mappablePageName(), extraButtonActionLabel(), pageActionOptions(), gearMenuActionOptions(), recentAppsActionOption(), nowPlayingActionOptions()
+- `ButtonMapperPageOptions.kt`: mappablePageName(), extraButtonActionLabel(), pageActionOptions(), gearMenuActionOptions(), androidScreenActionOptions(), nowPlayingActionOptions()
 - `ButtonMapperScreen.kt`: ButtonMapperSettingsContent()
 - `ButtonMapperViewModel.kt`: ButtonMapperViewModel
 - `DebridSettingsAuth.kt`: DebridDeviceAuthDialog(), DebridApiKeyDialog(), providerCredentialStatus()
@@ -1357,7 +1358,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherClockWeatherSettings.kt`: LauncherClockWeatherSettings()
 - `LauncherDeviceTools.kt`: LauncherDeviceTools(), runDeviceTool()
 - `ListChannelsDialog.kt`: ListChannelsDialog()
-- `LiveTvPrivatePlaylistsSettings.kt`: PrivatePlaylistsRow()
+- `LiveTvPrivatePlaylistsSettings.kt`: PrivatePlaylistsRow(), PrivatePlaylistsDialog()
 - `LiveTvSettingsDialogs.kt`: GuideRow, guideRows(), guidesValue(), PlaylistProfilesDialog(), PlaylistGuidesDialog(), StalkerSourceDialog(), FormField, SourceFormDialog(), ActionListDialog(), ConfirmDeleteDialog(), +2
 - `LiveTvSettingsParts.kt`: LiveTvPage, LiveTabRow(), LocalLiveFlat, frameRateModes(), clockModes(), clockPositions(), padLabel(), clockSizes(), EPG_OFFSETS, dnsLabel(), +20
 - `LiveTvSettingsSync.kt`: LoadingLine(), DriveSignInDialog(), BackupPhoneDialog(), BackupsOnTvDialog(), AddFromAddonDialog(), AddFromPhoneDialog()
@@ -1462,7 +1463,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/youtube
 
 - `NuTubeAccountSwitched.kt`: NuTubeAccountSwitched(), accountSwitched()
-- `NuTubeAlertFeed.kt`: channelsWithIds(), NuTubeAlertFeed
+- `NuTubeAlertFeed.kt`: channelsWithIds(), channelsToPick(), NuTubeAlertFeed
 - `NuTubeBackground.kt`: NuTubeBackground, NuTubeBackgroundPlayerHooks()
 - `NuTubeBarPages.kt`: NuTubeBarPages(), openList(), NuTubeChips(), label()
 - `NuTubeCardSize.kt`: CARD_PADDING, FOCUS_ROOM, ROW_TOP_INSET, CARD_GAP, CARD_LINE_GAP, CARD_EDGE, rememberNuTubeCardWidth(), rememberNuTubeHomeCardWidth(), nuTubeGridColumns(), nuTubeGridCells()
@@ -2027,6 +2028,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ChannelNumberPrefixTest.kt`: ChannelNumberPrefixTest
 - `ClockInOrderTest.kt`: ClockInOrderTest
 - `EpgGuideFilterTest.kt`: EpgGuideFilterTest
+- `GuideGearPanelTest.kt`: GuideGearPanelTest
 - `GuidePhoneDragTest.kt`: GuidePhoneDragTest
 - `GuidePhoneGroupSwipeTest.kt`: GuidePhoneGroupSwipeTest
 - `HomeCardSizeTest.kt`: HomeCardSizeTest
@@ -2316,6 +2318,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LatestSourceTest.kt`: LatestSourceTest
 - `LayoutHeldBackTest.kt`: LayoutHeldBackTest
 - `LongButtonNamesTest.kt`: LongButtonNamesTest
+- `PrivatePlaylistsDialogTest.kt`: PrivatePlaylistsDialogTest
 - `RecordingsSettingsSectionTest.kt`: RecordingsSettingsSectionTest
 - `RowAfterDeletedTest.kt`: RowAfterDeletedTest
 - `SettingsPartsBuiltTest.kt`: SettingsPartsBuiltTest
@@ -2350,7 +2353,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AlignmentTest.kt`: AlignmentTest
 - `EveryScreen.kt`: LONG_NAME, EveryScreen
 - `MenuPage.kt`: MenuPage
-- `NothingCutOff.kt`: asTelevision(), phoneClock(), assertNothingCutOff(), assertTapsFit(), family(), name()
+- `NothingCutOff.kt`: asTelevision(), phoneClock(), assertNothingCutOff(), assertTapsFit(), family(), name(), assertNoTextCut()
 - `NothingCutOffTest.kt`: NothingCutOffTest
 - `RemoteWalk.kt`: assertRemoteReachesAll()
 - `SavedPicture.kt`: assertLooksAsSaved()

@@ -862,7 +862,7 @@ internal fun MuiLiveTvScreen(
                 },
             )
         }
-        // Hold OK on a playlist heading: rename it, and for add-on lists the guide matching and an update.
+        // Hold OK on a playlist heading: rename it, update it, and for add-on lists the guide matching.
         playlistMenu?.let { id ->
             val names by vm.playlistNames.collectAsStateWithLifecycle()
             val addon by vm.addonPlaylists.collectAsStateWithLifecycle()
@@ -886,10 +886,10 @@ internal fun MuiLiveTvScreen(
                             add(MuiItem(stringResource(if (matching) R.string.iptv_addon_guide_matching_on else R.string.iptv_addon_guide_matching_off)) {
                                 vm.setGuideNameMatch(id, !matching); playlistMenu = null
                             })
-                            add(MuiItem(stringResource(R.string.iptv_settings_update_now), icon = Icons.Filled.Sync) {
-                                vm.updatePlaylistNow(id); playlistMenu = null
-                            })
                         }
+                        add(MuiItem(stringResource(R.string.iptv_settings_update_now), icon = Icons.Filled.Sync) {
+                            vm.updatePlaylistNow(id); playlistMenu = null
+                        })
                     },
                 )
             }

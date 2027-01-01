@@ -23,4 +23,6 @@
     <string name="button_mapper_open_recent_apps">"Odpri nedavne aplikacije"</string>
     <string name="button_mapper_open_recent_apps_subtitle">"Odpre Androidov zaslon nedavnih aplikacij (potreben je prevzem gumba Domov; nima ga vsak televizor)"</string>
     <string name="button_mapper_page_music">"Glasba"</string>
+    <string name="button_mapper_open_power_menu">"Odpri meni za vklop/izklop"</string>
+    <string name="button_mapper_open_power_menu_subtitle">"Znova zaženi ali izklopi televizor iz Androidovega menija (potreben je prevzem gumba Domov)"</string>
 </resources>

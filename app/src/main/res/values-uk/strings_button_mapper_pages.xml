@@ -23,4 +23,6 @@
     <string name="button_mapper_background_audio_play_pause_subtitle">"Призупинити або продовжити те, що показує картка «Зараз відтворюється» на Головній, навіть під відео"</string>
     <string name="button_mapper_open_recent_apps">"Відкрити останні застосунки"</string>
     <string name="button_mapper_open_recent_apps_subtitle">"Відкрити екран останніх застосунків Android (потрібне перехоплення кнопки «Додому»; є не на кожному телевізорі)"</string>
+    <string name="button_mapper_open_power_menu">"Відкрити меню живлення"</string>
+    <string name="button_mapper_open_power_menu_subtitle">"Перезапустити або вимкнути телевізор із меню Android (потрібне перехоплення кнопки «Додому»)"</string>
 </resources>

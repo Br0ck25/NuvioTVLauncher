@@ -390,6 +390,11 @@ class LauncherAccessibilityService : AccessibilityService() {
             activeServiceRef?.get()?.performGlobalAction(GLOBAL_ACTION_RECENTS) == true
         }.getOrDefault(false)
 
+        /** Android's power menu (Button Mapper's Power Menu); false where the TV has none or the override is off. */
+        fun performGlobalPowerMenu(): Boolean = runCatching {
+            activeServiceRef?.get()?.performGlobalAction(GLOBAL_ACTION_POWER_DIALOG) == true
+        }.getOrDefault(false)
+
         /** Re-reads "Leave to the TV" ([VolumeButtons]) into the running service. */
         fun applyKeyFilter() {
             val service = activeServiceRef?.get() ?: return

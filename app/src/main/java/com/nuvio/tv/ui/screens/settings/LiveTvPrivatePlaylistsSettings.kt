@@ -54,7 +54,7 @@ internal fun PrivatePlaylistsRow(viewModel: LiveTvSettingsViewModel) {
 }
 
 @Composable
-private fun PrivatePlaylistsDialog(
+internal fun PrivatePlaylistsDialog(
     own: Boolean,
     onChoose: (own: Boolean, copyShared: Boolean) -> Unit,
     onDismiss: () -> Unit

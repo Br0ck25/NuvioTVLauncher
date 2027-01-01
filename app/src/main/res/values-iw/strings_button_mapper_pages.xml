@@ -23,4 +23,6 @@
     <string name="button_mapper_background_audio_play_pause_subtitle">"השהיה או המשך של מה שמוצג בכרטיס \"מתנגן כעת\" במסך הבית, גם מתחת לסרטון"</string>
     <string name="button_mapper_open_recent_apps">"פתיחת האפליקציות האחרונות"</string>
     <string name="button_mapper_open_recent_apps_subtitle">"פתיחת מסך האפליקציות האחרונות של Android (דורש עקיפה של לחצן Home; לא קיים בכל טלוויזיה)"</string>
+    <string name="button_mapper_open_power_menu">"פתיחת תפריט ההפעלה"</string>
+    <string name="button_mapper_open_power_menu_subtitle">"הפעלה מחדש או כיבוי של הטלוויזיה מהתפריט של Android (דורש עקיפה של לחצן Home)"</string>
 </resources>

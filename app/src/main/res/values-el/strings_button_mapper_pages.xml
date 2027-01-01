@@ -23,4 +23,6 @@
     <string name="button_mapper_background_audio_play_pause_subtitle">"Παύση ή συνέχιση όσων δείχνει η κάρτα Παίζει τώρα της Αρχικής, ακόμα και κάτω από βίντεο"</string>
     <string name="button_mapper_open_recent_apps">"Άνοιγμα πρόσφατων εφαρμογών"</string>
     <string name="button_mapper_open_recent_apps_subtitle">"Ανοίγει την οθόνη πρόσφατων εφαρμογών του Android (χρειάζεται την παράκαμψη του κουμπιού Home, δεν υπάρχει σε κάθε τηλεόραση)"</string>
+    <string name="button_mapper_open_power_menu">"Άνοιγμα μενού λειτουργίας"</string>
+    <string name="button_mapper_open_power_menu_subtitle">"Επανεκκίνηση ή απενεργοποίηση της τηλεόρασης από το μενού του Android (χρειάζεται την παράκαμψη του κουμπιού Home)"</string>
 </resources>

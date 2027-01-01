@@ -23,4 +23,6 @@
     <string name="button_mapper_background_audio_play_pause_subtitle">"Pauziraj ili nastavi ono što prikazuje kartica Sada svira na Početnoj, čak i ispod videa"</string>
     <string name="button_mapper_open_recent_apps">"Otvori nedavne aplikacije"</string>
     <string name="button_mapper_open_recent_apps_subtitle">"Otvori Androidov ekran nedavnih aplikacija (potrebno je preuzimanje tipke Početna; nema ga svaki TV)"</string>
+    <string name="button_mapper_open_power_menu">"Otvori meni za napajanje"</string>
+    <string name="button_mapper_open_power_menu_subtitle">"Ponovo pokreni ili isključi TV iz Androidovog menija (potrebno je preuzimanje tipke Početna)"</string>
 </resources>

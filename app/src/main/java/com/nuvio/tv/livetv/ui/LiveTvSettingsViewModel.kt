@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.livetv.ondemand.followPlaylistUpdate
 import com.nuvio.tv.livetv.data.setSportsOnly
 import com.nuvio.tv.livetv.data.setXtreamLineup
 import com.nuvio.tv.livetv.data.setKeepOwnPlaylists
@@ -260,14 +261,7 @@ class LiveTvSettingsViewModel @Inject constructor(
     /** "Update now" on a playlist: its channels, and its movies and series when they're on. */
     fun updatePlaylistNow(source: PlaylistSource) = viewModelScope.launch {
         repository.updatePlaylist(source)
-        if (!source.enabled || !source.hasVod || !source.importVod) { onDemand.refreshSoon(); return@launch }
-        // Movies listed in the playlist itself are read from its saved file, so the new one has to be there first.
-        if (!source.hasCatalog && source.vodInPlaylist) kotlinx.coroutines.withTimeoutOrNull(120_000) {
-            prefs.playlists.first { list ->
-                list.firstOrNull { it.id == source.id }.let { it == null || it.lastUpdatedMs != source.lastUpdatedMs || it.lastError != source.lastError }
-            }
-        }
-        onDemand.refreshNow(source.id)
+        onDemand.followPlaylistUpdate(source)
     }
     fun removePlaylist(id: String) = viewModelScope.launch {
         repository.removePlaylist(id)

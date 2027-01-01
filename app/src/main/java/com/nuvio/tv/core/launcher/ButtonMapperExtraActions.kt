@@ -46,6 +46,8 @@ internal object ButtonMapperExtraActions {
             ButtonAction.OpenNowPlaying.storageKey -> ButtonAction.OpenNowPlaying
             ButtonAction.BackgroundAudioPlayPause.storageKey -> ButtonAction.BackgroundAudioPlayPause
             ButtonAction.OpenRecentApps.storageKey -> ButtonAction.OpenRecentApps
+            ButtonAction.OpenPowerMenu.storageKey -> ButtonAction.OpenPowerMenu
+            ButtonAction.OpenSleepTimer.storageKey -> ButtonAction.OpenSleepTimer
             else -> null
         }
     }

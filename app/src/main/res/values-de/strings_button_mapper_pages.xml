@@ -23,4 +23,6 @@
     <string name="button_mapper_open_recent_apps">"Letzte Apps öffnen"</string>
     <string name="button_mapper_open_recent_apps_subtitle">"Androids Bildschirm der letzten Apps öffnen (braucht die Übernahme der Home-Taste; nicht jeder Fernseher hat ihn)"</string>
     <string name="button_mapper_page_downloads">"Downloads"</string>
+    <string name="button_mapper_open_power_menu">"Ein/Aus-Menü öffnen"</string>
+    <string name="button_mapper_open_power_menu_subtitle">"Den Fernseher über Androids eigenes Menü neu starten oder ausschalten (braucht die Übernahme der Home-Taste)"</string>
 </resources>

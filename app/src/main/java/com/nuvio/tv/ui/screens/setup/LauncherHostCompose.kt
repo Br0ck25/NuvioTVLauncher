@@ -193,6 +193,7 @@ fun LauncherNavigationEffects(
         com.nuvio.tv.core.launcher.GearPanelRequest.openMenu()
     }
     LauncherGearPanel(host, navController, layoutChosen, actualRoute, homeRequestNonce)
+    LauncherSleepTimer(host, layoutChosen, actualRoute, homeRequestNonce)
     val mappedRoute by host.pendingMappedRouteRequest.collectAsStateWithLifecycle()
     val mappedRouteNonce by host.pendingMappedRouteNonce.collectAsStateWithLifecycle()
     LaunchedEffect(mappedRoute, mappedRouteNonce, layoutChosen) {
@@ -267,6 +268,19 @@ private fun LauncherGearPanel(
         },
         onOpenWatchParty = navController::openParty
     )
+}
+
+/** The gear panel's sleep timer menu on its own, over whatever screen is showing (Button Mapper's Sleep Timer). */
+@Composable
+private fun LauncherSleepTimer(host: LauncherHost, layoutChosen: Boolean?, actualRoute: String?, homeRequestNonce: Int) {
+    val requested by host.pendingSleepTimer.collectAsStateWithLifecycle()
+    var showing by remember(actualRoute, homeRequestNonce) { mutableStateOf(false) }
+    LaunchedEffect(requested, layoutChosen) {
+        if (!requested || layoutChosen != true) return@LaunchedEffect
+        host.pendingSleepTimer.value = false
+        showing = true
+    }
+    if (showing) com.nuvio.tv.ui.screens.home.GearSleepTimerMenu(onDismiss = { showing = false }, onHome = { showing = false })
 }
 
 /**

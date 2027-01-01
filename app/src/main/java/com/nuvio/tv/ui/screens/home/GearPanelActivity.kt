@@ -41,6 +41,7 @@ import kotlinx.coroutines.launch
 /**
  * The gear panel over another app: a see-through screen of its own, in its own task, so the app stays visible behind
  * it and is back in front once the panel closes. Tiles that belong to Nuvio bring Nuvio to the front.
+ * With [EXTRA_SLEEP_TIMER] only the sleep timer's menu shows.
  */
 @AndroidEntryPoint
 class GearPanelActivity : ComponentActivity() {
@@ -49,6 +50,7 @@ class GearPanelActivity : ComponentActivity() {
     @Inject lateinit var ambientModeDataStore: AmbientModeDataStore
 
     private var showing by mutableStateOf(true)
+    private var sleepTimerOnly by mutableStateOf(false)
     private var openedPage = false
     private var closing: Job? = null
 
@@ -56,6 +58,7 @@ class GearPanelActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        sleepTimerOnly = intent.getBooleanExtra(EXTRA_SLEEP_TIMER, false)
         // Nuvio's own screen, which does this too, may not have been opened yet since the TV started.
         LauncherMenuActions.attach(this)
         val themeFlow = combine(
@@ -89,7 +92,8 @@ class GearPanelActivity : ComponentActivity() {
                 ownSkins = theme.skins.own
             ) {
                 CompositionLocalProvider(LocalAmbientIdleController provides ambient) {
-                    if (showing) HomeSettingsDrawer(
+                    if (showing && sleepTimerOnly) GearSleepTimerMenu(onDismiss = ::close, onHome = ::close)
+                    else if (showing) HomeSettingsDrawer(
                         onDismiss = ::close,
                         onOpenNuvioSettings = { openNuvio(GearPanelTarget.SETTINGS) },
                         onOpenLibrary = { openNuvio(GearPanelTarget.LIBRARY) },
@@ -104,6 +108,7 @@ class GearPanelActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         closing?.cancel()
+        sleepTimerOnly = intent.getBooleanExtra(EXTRA_SLEEP_TIMER, false)
         openedPage = false
         showing = true
     }
@@ -154,11 +159,13 @@ class GearPanelActivity : ComponentActivity() {
     companion object {
         /** Longer than startFirstThatStays needs to see a page open (1 s) and stay (1 s). */
         private const val PAGE_CHECK_MS = 2_500L
+        private const val EXTRA_SLEEP_TIMER = "sleep_timer"
 
-        /** Opens the panel over whatever app is in front. True when Android took the request. */
-        fun open(context: Context): Boolean = runCatching {
+        /** Opens the panel, or only its sleep timer, over whatever app is in front. True when Android took the request. */
+        fun open(context: Context, sleepTimer: Boolean = false): Boolean = runCatching {
             context.startActivity(
                 Intent(context, GearPanelActivity::class.java)
+                    .putExtra(EXTRA_SLEEP_TIMER, sleepTimer)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)
             )
         }.onFailure { Log.e("GearPanelActivity", "Failed to open the gear panel", it) }.isSuccess

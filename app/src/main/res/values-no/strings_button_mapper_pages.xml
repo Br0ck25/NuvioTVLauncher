@@ -23,4 +23,6 @@
     <string name="button_mapper_open_recent_apps">"Åpne nylige apper"</string>
     <string name="button_mapper_open_recent_apps_subtitle">"Åpne Androids skjerm med nylige apper (krever overtakelse av Hjem-knappen; ikke alle TV-er har en)"</string>
     <string name="button_mapper_page_music">"Musikk"</string>
+    <string name="button_mapper_open_power_menu">"Åpne av/på-menyen"</string>
+    <string name="button_mapper_open_power_menu_subtitle">"Start TV-en på nytt eller slå den av fra Androids egen meny (krever overtakelse av Hjem-knappen)"</string>
 </resources>

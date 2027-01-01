@@ -50,6 +50,7 @@ interface ButtonActionPlatformBridge {
     fun openExternalNowPlaying(): Boolean = false
     fun toggleBackgroundAudio(): Boolean = false
     fun openRecentApps(): Boolean = false
+    fun openPowerMenu(): Boolean = false
 }
 
 /**
@@ -150,9 +151,12 @@ class AndroidButtonActionPlatformBridge(
     override fun toggleBackgroundAudio(): Boolean = ButtonMapperExtraActions.toggleBackgroundAudio()
     override fun openRecentApps(): Boolean = LauncherAccessibilityService.performGlobalRecents()
 
+    override fun openPowerMenu(): Boolean = LauncherAccessibilityService.performGlobalPowerMenu()
+
     override fun startNuvioWithAction(action: ButtonAction): Boolean = runCatching {
         // The gear panel opens over the app in front instead of bringing Nuvio up.
         if (action == ButtonAction.OpenQuickSettings) return com.nuvio.tv.ui.screens.home.GearPanelActivity.open(context)
+        if (action == ButtonAction.OpenSleepTimer) return com.nuvio.tv.ui.screens.home.GearPanelActivity.open(context, sleepTimer = true)
         // A camera left open can't be seen from another app: this press shows it again instead of closing it.
         if (action == ButtonAction.ToggleCamera) com.nuvio.tv.cameras.CameraView.close()
         val intent = Intent(context, MainActivity::class.java).apply {
@@ -269,6 +273,7 @@ class ButtonActionExecutor(
             ButtonAction.PreviousChannel,
             is ButtonAction.OpenPage,
             ButtonAction.ToggleCamera,
+            ButtonAction.OpenSleepTimer,
             ButtonAction.OpenQuickSettings -> executeNuvioDestinationAction(action, fromLaunchIntent)
 
             ButtonAction.OpenGoogleHome -> {
@@ -300,6 +305,14 @@ class ButtonActionExecutor(
                     ActionExecutionResult.ExecutedViaLauncherIntent(action)
                 } else {
                     ActionExecutionResult.Failed(action, "This TV has no recent apps screen, or the Home button override is off")
+                }
+
+            // An app can't restart the TV itself; Android's own menu can. Also through the Home button override.
+            ButtonAction.OpenPowerMenu ->
+                if (platformBridge.openPowerMenu()) {
+                    ActionExecutionResult.ExecutedViaLauncherIntent(action)
+                } else {
+                    ActionExecutionResult.Failed(action, "This TV has no power menu, or the Home button override is off")
                 }
 
             ButtonAction.MediaPlayPause -> dispatchMedia(action, KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE)

@@ -54,6 +54,8 @@ import androidx.compose.ui.unit.dp
 import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.mobile.mobileDp
 import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.mobile.nameLines
+import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
@@ -73,6 +75,8 @@ internal fun GuideGearPanel(
 ) {
     val first = remember { FocusRequester() }
     val focusManager = LocalFocusManager.current
+    val names = nameLines()
+    val upright = rememberIsMobileView()
     BackHandler { onDismiss() }
     LaunchedEffect(Unit) { delay(60); runCatching { first.requestFocus() } }
 
@@ -80,8 +84,8 @@ internal fun GuideGearPanel(
     fun toggle(modifier: Modifier, title: String, note: String?, on: Boolean, action: () -> Unit) {
         GearRow(modifier, onClick = action) { focused ->
             Column(Modifier.weight(1f)) {
-                LiveText(title, size = LiveType.Body, weight = if (focused) FontWeight.Bold else FontWeight.Medium, color = gearText(focused))
-                note?.let { LiveText(it, size = LiveType.Tiny, color = gearText(focused, dim = true), maxLines = 1) }
+                LiveText(title, size = LiveType.Body, weight = if (focused) FontWeight.Bold else FontWeight.Medium, color = gearText(focused), maxLines = names)
+                note?.let { LiveText(it, size = LiveType.Tiny, color = gearText(focused, dim = true), maxLines = names) }
             }
             Switch(on, focused)
         }
@@ -115,7 +119,10 @@ internal fun GuideGearPanel(
                 .glass(glassColor("darker"), RoundedCornerShape(20.dp))
                 .padding(12.dp)
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)) {
+            if (upright) Column(Modifier.padding(horizontal = 6.dp, vertical = 2.dp)) {
+                LiveText(stringResource(R.string.iptv_guide_gear_guide_display), size = LiveType.Body, weight = FontWeight.Bold, modifier = Modifier.spokenHeading())
+                LiveText(stringResource(R.string.iptv_guide_gear_the_guide_changes_as_you_go), size = LiveType.Small, color = LiveLook.OnImage.copy(alpha = 0.55f))
+            } else Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)) {
                 LiveText(stringResource(R.string.iptv_guide_gear_guide_display), size = LiveType.Body, weight = FontWeight.Bold, modifier = Modifier.spokenHeading().weight(1f))
                 LiveText(stringResource(R.string.iptv_guide_gear_the_guide_changes_as_you_go), size = LiveType.Small, color = LiveLook.OnImage.copy(alpha = 0.55f))
             }
@@ -133,6 +140,11 @@ internal fun GuideGearPanel(
                 text.uppercase(), size = LiveType.Tiny, weight = FontWeight.Bold, color = LiveLook.OnImage.copy(alpha = 0.5f),
                 modifier = Modifier.spokenHeading().padding(start = 10.dp, top = 8.dp, bottom = 2.dp)
             )
+            // Side by side, or one under the other on an upright phone, where half the width breaks the names.
+            @Composable
+            fun pair(content: @Composable (Modifier) -> Unit) =
+                if (upright) Column { content(Modifier.fillMaxWidth()) }
+                else Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { content(Modifier.weight(1f)) }
             // The options scroll inside 360dp; a row cut at the bottom edge looked misaligned (Dec 13), so the
             // content fades out there while more of it is below.
             val optionsScroll = rememberScrollState()
@@ -152,56 +164,56 @@ internal fun GuideGearPanel(
                     .verticalScroll(optionsScroll)
             ) {
                 heading(stringResource(R.string.iptv_guide_gear_info_panel))
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    toggle(Modifier.weight(1f).focusRequester(first), stringResource(R.string.iptv_guide_gear_show_info_panel), stringResource(R.string.iptv_guide_gear_show_info_panel_hint), settings.showProgramDetails) {
+                pair { half ->
+                    toggle(half.focusRequester(first), stringResource(R.string.iptv_guide_gear_show_info_panel), stringResource(R.string.iptv_guide_gear_show_info_panel_hint), settings.showProgramDetails) {
                         onChange { it.copy(showProgramDetails = !it.showProgramDetails) }
                     }
-                    toggle(Modifier.weight(1f), stringResource(R.string.iptv_guide_gear_poster), stringResource(R.string.iptv_guide_gear_poster_hint), settings.showPosters) {
+                    toggle(half, stringResource(R.string.iptv_guide_gear_poster), stringResource(R.string.iptv_guide_gear_poster_hint), settings.showPosters) {
                         onChange { it.copy(showPosters = !it.showPosters) }
                     }
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    part(Modifier.weight(1f), GuideInfoPart.CHANNEL, stringResource(R.string.iptv_guide_gear_channel_name_logo))
-                    part(Modifier.weight(1f), GuideInfoPart.TAGS, stringResource(R.string.iptv_guide_gear_tags), stringResource(R.string.iptv_guide_gear_tags_hint))
+                pair { half ->
+                    part(half, GuideInfoPart.CHANNEL, stringResource(R.string.iptv_guide_gear_channel_name_logo))
+                    part(half, GuideInfoPart.TAGS, stringResource(R.string.iptv_guide_gear_tags), stringResource(R.string.iptv_guide_gear_tags_hint))
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    part(Modifier.weight(1f), GuideInfoPart.TITLE, stringResource(R.string.iptv_guide_gear_show_title))
-                    part(Modifier.weight(1f), GuideInfoPart.TIME, stringResource(R.string.iptv_guide_gear_start_end_time))
+                pair { half ->
+                    part(half, GuideInfoPart.TITLE, stringResource(R.string.iptv_guide_gear_show_title))
+                    part(half, GuideInfoPart.TIME, stringResource(R.string.iptv_guide_gear_start_end_time))
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    part(Modifier.weight(1f), GuideInfoPart.LEFT, stringResource(R.string.iptv_guide_gear_time_left))
-                    toggle(Modifier.weight(1f), stringResource(R.string.iptv_guide_gear_episode_number), null, settings.showEpisodeNumbers) {
+                pair { half ->
+                    part(half, GuideInfoPart.LEFT, stringResource(R.string.iptv_guide_gear_time_left))
+                    toggle(half, stringResource(R.string.iptv_guide_gear_episode_number), null, settings.showEpisodeNumbers) {
                         onChange { it.copy(showEpisodeNumbers = !it.showEpisodeNumbers) }
                     }
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    part(Modifier.weight(1f), GuideInfoPart.CATEGORY, stringResource(R.string.iptv_guide_gear_category))
-                    toggle(Modifier.weight(1f), stringResource(R.string.iptv_guide_gear_playlist_name), null, settings.showPlaylistInInfo) {
+                pair { half ->
+                    part(half, GuideInfoPart.CATEGORY, stringResource(R.string.iptv_guide_gear_category))
+                    toggle(half, stringResource(R.string.iptv_guide_gear_playlist_name), null, settings.showPlaylistInInfo) {
                         onChange { it.copy(showPlaylistInInfo = !it.showPlaylistInInfo) }
                     }
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    part(Modifier.weight(1f), GuideInfoPart.PROGRESS, stringResource(R.string.iptv_guide_gear_progress_bar))
-                    part(Modifier.weight(1f), GuideInfoPart.DESCRIPTION, stringResource(R.string.iptv_guide_gear_description))
+                pair { half ->
+                    part(half, GuideInfoPart.PROGRESS, stringResource(R.string.iptv_guide_gear_progress_bar))
+                    part(half, GuideInfoPart.DESCRIPTION, stringResource(R.string.iptv_guide_gear_description))
                 }
                 heading(stringResource(R.string.iptv_guide_gear_layout))
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    toggle(Modifier.weight(1f), stringResource(R.string.iptv_guide_gear_preview_window), stringResource(R.string.iptv_guide_gear_preview_window_hint), settings.showPreview) {
+                pair { half ->
+                    toggle(half, stringResource(R.string.iptv_guide_gear_preview_window), stringResource(R.string.iptv_guide_gear_preview_window_hint), settings.showPreview) {
                         onChange { it.copy(showPreview = !it.showPreview) }
                     }
-                    toggle(Modifier.weight(1f), stringResource(R.string.iptv_guide_gear_smaller_top), stringResource(R.string.iptv_guide_gear_smaller_top_hint), settings.smallHeader) {
+                    toggle(half, stringResource(R.string.iptv_guide_gear_smaller_top), stringResource(R.string.iptv_guide_gear_smaller_top_hint), settings.smallHeader) {
                         onChange { it.copy(smallHeader = !it.smallHeader) }
                     }
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    toggle(Modifier.weight(1f), stringResource(R.string.iptv_guide_gear_clock_24h), null, settings.use24HourClock) {
+                pair { half ->
+                    toggle(half, stringResource(R.string.iptv_guide_gear_clock_24h), null, settings.use24HourClock) {
                         onChange { it.copy(use24HourClock = !it.use24HourClock) }
                     }
-                    GearRow(Modifier.weight(1f), onClick = {
+                    GearRow(half, onClick = {
                         onChange { it.copy(guideInfoBackground = when (it.guideInfoBackground) { "standard" -> "darker"; "darker" -> "solid"; else -> "standard" }) }
                     }) { focused ->
                         Column(Modifier.weight(1f)) {
-                            LiveText(stringResource(R.string.iptv_guide_gear_guide_darkness), size = LiveType.Body, weight = if (focused) FontWeight.Bold else FontWeight.Medium, color = gearText(focused))
+                            LiveText(stringResource(R.string.iptv_guide_gear_guide_darkness), size = LiveType.Body, weight = if (focused) FontWeight.Bold else FontWeight.Medium, color = gearText(focused), maxLines = names)
                         }
                         LiveText(
                             when (settings.guideInfoBackground) { "darker" -> androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_settings_standard); "solid" -> androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_settings_darkest); else -> androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_settings_lightest) },
@@ -213,8 +225,8 @@ internal fun GuideGearPanel(
                     onChange { it.copy(guideBackdrop = GuideBackdrops.next(it.guideBackdrop)) }
                 }) { focused ->
                     Column(Modifier.weight(1f)) {
-                        LiveText(stringResource(R.string.iptv_guide_gear_background_color), size = LiveType.Body, weight = if (focused) FontWeight.Bold else FontWeight.Medium, color = gearText(focused))
-                        LiveText(stringResource(R.string.iptv_guide_gear_behind_the_guide_and_sports), size = LiveType.Tiny, color = gearText(focused, dim = true))
+                        LiveText(stringResource(R.string.iptv_guide_gear_background_color), size = LiveType.Body, weight = if (focused) FontWeight.Bold else FontWeight.Medium, color = gearText(focused), maxLines = names)
+                        LiveText(stringResource(R.string.iptv_guide_gear_behind_the_guide_and_sports), size = LiveType.Tiny, color = gearText(focused, dim = true), maxLines = names)
                     }
                     LiveText(
                         androidx.compose.ui.res.stringResource(GuideBackdrops.label(settings.guideBackdrop)),

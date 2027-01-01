@@ -23,4 +23,6 @@
     <string name="button_mapper_open_recent_apps">"Abrir apps recentes"</string>
     <string name="button_mapper_open_recent_apps_subtitle">"Abrir o ecrã de apps recentes do Android (precisa da substituição do botão Início; nem todas as TVs o têm)"</string>
     <string name="button_mapper_page_downloads">"Downloads"</string>
+    <string name="button_mapper_open_power_menu">"Abrir menu de energia"</string>
+    <string name="button_mapper_open_power_menu_subtitle">"Reiniciar ou desligar a TV a partir do menu do Android (precisa da substituição do botão Início)"</string>
 </resources>

@@ -74,7 +74,9 @@ fun NuvioActionButton(
     textModifier: Modifier = Modifier,
     danger: Boolean = false,
     /** 2 where two buttons share a narrow pop-up, so a long translation wraps instead of being cut. */
-    maxLines: Int = 1
+    maxLines: Int = 1,
+    /** How the lines of a name on two line up. */
+    textAlign: TextAlign = TextAlign.Center
 ) = NuvioButtonSurface(
     onClick, modifier, selected, primary, enabled, lift, onLongClick, danger = danger,
     contentPadding = when {
@@ -93,7 +95,7 @@ fun NuvioActionButton(
     }
     Text(
         text, textModifier, maxLines = maxLines, overflow = TextOverflow.Ellipsis,
-        textAlign = if (maxLines > 1) TextAlign.Center else null
+        textAlign = if (maxLines > 1) textAlign else null
     )
     if (trailing != null) {
         Spacer(Modifier.width(NuvioTheme.spacing.sm))

@@ -23,4 +23,6 @@
     <string name="button_mapper_background_audio_play_pause_subtitle">"Wstrzymuje lub wznawia to, co pokazuje karta Teraz odtwarzane na ekranie głównym, nawet pod filmem"</string>
     <string name="button_mapper_open_recent_apps">"Otwórz ostatnie aplikacje"</string>
     <string name="button_mapper_open_recent_apps_subtitle">"Otwórz ekran ostatnich aplikacji Androida (wymaga przejęcia przycisku Home; nie każdy telewizor go ma)"</string>
+    <string name="button_mapper_open_power_menu">"Otwórz menu zasilania"</string>
+    <string name="button_mapper_open_power_menu_subtitle">"Uruchom ponownie lub wyłącz telewizor z menu Androida (wymaga przejęcia przycisku Home)"</string>
 </resources>

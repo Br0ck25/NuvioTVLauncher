@@ -23,4 +23,6 @@
     <string name="button_mapper_background_audio_play_pause_subtitle">"முகப்பின் \"இப்போது இயங்குகிறது\" அட்டையில் உள்ளதை இடைநிறுத்தும் அல்லது தொடரும், வீடியோவின் பின்னால் இருந்தாலும்"</string>
     <string name="button_mapper_open_recent_apps">"சமீபத்திய ஆப்ஸைத் திற"</string>
     <string name="button_mapper_open_recent_apps_subtitle">"Android-இன் சமீபத்திய ஆப்ஸ் திரையைத் திறக்கும் (முகப்பு பொத்தான் மேலாணை தேவை; எல்லா டிவிகளிலும் இல்லை)"</string>
+    <string name="button_mapper_open_power_menu">"பவர் மெனுவைத் திற"</string>
+    <string name="button_mapper_open_power_menu_subtitle">"Android மெனுவிலிருந்து டிவியை மறுதொடக்கம் செய்யும் அல்லது அணைக்கும் (முகப்பு பொத்தான் மேலாணை தேவை)"</string>
 </resources>

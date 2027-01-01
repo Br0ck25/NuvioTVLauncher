@@ -24,4 +24,6 @@
     <string name="button_mapper_background_audio_play_pause_subtitle">Pause or resume what Home\'s Now Playing card shows, even under a video</string>
     <string name="button_mapper_open_recent_apps">Open Recent Apps</string>
     <string name="button_mapper_open_recent_apps_subtitle">Open Android\'s recent apps screen (needs the Home button override; not every TV has one)</string>
+    <string name="button_mapper_open_power_menu">Open Power Menu</string>
+    <string name="button_mapper_open_power_menu_subtitle">Restart or turn off the TV from Android\'s own menu (needs the Home button override)</string>
 </resources>

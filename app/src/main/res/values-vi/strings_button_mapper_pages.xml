@@ -23,4 +23,6 @@
     <string name="button_mapper_background_audio_play_pause_subtitle">"Tạm dừng hoặc phát tiếp nội dung trên thẻ Đang phát của Trang chủ, kể cả khi đang xem video"</string>
     <string name="button_mapper_open_recent_apps">"Mở ứng dụng gần đây"</string>
     <string name="button_mapper_open_recent_apps_subtitle">"Mở màn hình ứng dụng gần đây của Android (cần bật ghi đè nút Home; không phải TV nào cũng có)"</string>
+    <string name="button_mapper_open_power_menu">"Mở menu nguồn"</string>
+    <string name="button_mapper_open_power_menu_subtitle">"Khởi động lại hoặc tắt TV từ menu của Android (cần bật ghi đè nút Home)"</string>
 </resources>

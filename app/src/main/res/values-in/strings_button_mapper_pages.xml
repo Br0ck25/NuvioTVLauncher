@@ -23,4 +23,6 @@
     <string name="button_mapper_background_audio_play_pause_subtitle">"Jeda atau lanjutkan yang ditampilkan kartu Sedang Diputar di Beranda, bahkan di balik video"</string>
     <string name="button_mapper_open_recent_apps">"Buka Aplikasi Terbaru"</string>
     <string name="button_mapper_open_recent_apps_subtitle">"Buka layar aplikasi terbaru Android (memerlukan pengambilalihan tombol Beranda; tidak semua TV memilikinya)"</string>
+    <string name="button_mapper_open_power_menu">"Buka Menu Daya"</string>
+    <string name="button_mapper_open_power_menu_subtitle">"Mulai ulang atau matikan TV dari menu Android (memerlukan pengambilalihan tombol Beranda)"</string>
 </resources>

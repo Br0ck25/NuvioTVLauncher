@@ -23,4 +23,6 @@
     <string name="button_mapper_background_audio_play_pause_subtitle">"Ndalo ose vazhdo atë që tregon karta Po luhet tani në Faqen kryesore, edhe nën një video"</string>
     <string name="button_mapper_open_recent_apps">"Hap aplikacionet e fundit"</string>
     <string name="button_mapper_open_recent_apps_subtitle">"Hap ekranin e aplikacioneve të fundit të Android (kërkon marrjen e butonit Home; jo çdo televizor e ka)"</string>
+    <string name="button_mapper_open_power_menu">"Hap menynë e energjisë"</string>
+    <string name="button_mapper_open_power_menu_subtitle">"Rinis ose fik televizorin nga menyja e Android (kërkon marrjen e butonit Home)"</string>
 </resources>

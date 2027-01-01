@@ -46,7 +46,7 @@ another TV's remote. A deliberate file or Drive backup includes the layout for a
 | **Long-press OK** | Channel menu: favorites, **Remind me**, **Add to Multiview**, **Choose stream** (a station with several copies, when **Group duplicate channels** is on), **Record**, **Watch from the beginning**, find & stream, **Fix match** (wrong poster or title: pick the right show or movie), hide, **Manage visibility**, **Reorder**, **Copy**, rename, renumber, **Assign EPG** |
 | **Hold Back** or **Play/Pause** | Back to full screen on what's playing |
 | **Stop** | Stop the preview |
-| **Long-press OK** on a playlist heading (in the groups) | **Rename playlist…** · add-on lists also **Guide matching** on/off · **Update now** |
+| **Long-press OK** on a playlist heading (in the groups) | **Rename playlist…** · **Update now** · add-on lists also **Guide matching** on/off |
 | **◀** at the left edge of a long list | Back up to the top first · again opens the menu |
 | **Back** | Back to "now" → the group list → the side menu · from a search, back to your group |
 | **Manage visibility** (channels or groups) | **OK** shows or hides · **◀** hide all and **▶** show all (each asks first; **Cancel** is highlighted) · **Back** saves and keeps the highlight where you were |
@@ -101,7 +101,7 @@ Live TV opens on the **Guide** (Settings › Live TV › Opening Live TV › **S
 | **Last channel** | Plays the channel before |
 | **Menu** or **Info** | The options of the channel the highlight is on |
 | **Search** (remote button) | Opens the full search |
-| Hold **OK** on a playlist heading (both group lists) | **Rename playlist…** · add-on lists also **Guide matching** on/off · **Update now** |
+| Hold **OK** on a playlist heading (both group lists) | **Rename playlist…** · **Update now** · add-on lists also **Guide matching** on/off |
 
 With more than one playlist (and Group by playlist on), the group lists of both tabs have a heading per playlist: **OK** on a heading folds or unfolds that playlist's groups, and it stays folded until you open it again.
 

@@ -23,4 +23,6 @@
     <string name="button_mapper_open_recent_apps_subtitle">"Ouvrir l\'écran des applis récentes d\'Android (nécessite le remplacement du bouton Accueil ; toutes les TV n\'en ont pas)"</string>
     <string name="button_mapper_page_sports">"Sports"</string>
     <string name="button_mapper_page_collections">"Collections"</string>
+    <string name="button_mapper_open_power_menu">"Ouvrir le menu Marche/Arrêt"</string>
+    <string name="button_mapper_open_power_menu_subtitle">"Redémarrer ou éteindre la TV depuis le menu d\'Android (nécessite le remplacement du bouton Accueil)"</string>
 </resources>

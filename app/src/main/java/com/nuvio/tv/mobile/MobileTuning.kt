@@ -193,6 +193,10 @@ fun MobileActionRow(
 @Composable
 fun mobileDp(tv: Dp, mobile: Dp): Dp = if (rememberIsMobileView()) mobile else tv
 
+/** Lines for a name that fits on one on a TV: two on a phone, where a long one would be cut. */
+@Composable
+fun nameLines(): Int = if (rememberIsPhoneDevice()) 2 else 1
+
 /** A back arrow at the top-left of a page, in the mobile view only (a TV has the Back key). */
 @Composable
 fun MobileBackArrow(onBack: () -> Unit, modifier: Modifier = Modifier) {

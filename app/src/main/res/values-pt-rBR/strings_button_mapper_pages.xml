@@ -23,4 +23,6 @@
     <string name="button_mapper_page_on_demand">"On Demand"</string>
     <string name="button_mapper_page_recordings">"Gravações"</string>
     <string name="button_mapper_page_downloads">"Downloads"</string>
+    <string name="button_mapper_open_power_menu">"Abrir menu de energia"</string>
+    <string name="button_mapper_open_power_menu_subtitle">"Reiniciar ou desligar a TV pelo menu do Android (precisa da substituição do botão Home)"</string>
 </resources>

@@ -23,4 +23,6 @@
     <string name="button_mapper_open_recent_apps">"Otvori nedavne aplikacije"</string>
     <string name="button_mapper_open_recent_apps_subtitle">"Otvori Androidov zaslon nedavnih aplikacija (treba preuzimanje tipke Home; nema ga svaki TV)"</string>
     <string name="button_mapper_page_music">"Glazba"</string>
+    <string name="button_mapper_open_power_menu">"Otvori izbornik napajanja"</string>
+    <string name="button_mapper_open_power_menu_subtitle">"Ponovno pokreni ili isključi TV iz Androidova izbornika (treba preuzimanje tipke Home)"</string>
 </resources>

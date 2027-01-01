@@ -84,6 +84,7 @@ import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -1136,7 +1137,7 @@ internal fun SettingsDialogActionButton(
     primary: Boolean = false,
     enabled: Boolean = true,
     modifier: Modifier = Modifier
-) = NuvioActionButton(text, onClick, modifier, selected = primary, enabled = enabled)
+) = NuvioActionButton(text, onClick, modifier, selected = primary, enabled = enabled, maxLines = com.nuvio.tv.mobile.nameLines(), textAlign = TextAlign.Start)
 
 @Composable
 internal fun SettingsChoiceChip(

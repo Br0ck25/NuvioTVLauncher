@@ -23,4 +23,6 @@
     <string name="button_mapper_background_audio_play_pause_subtitle">"A Kezdőlap Most játszott kártyáján lévő tartalom szüneteltetése vagy folytatása, akár videó alatt is"</string>
     <string name="button_mapper_open_recent_apps">"Legutóbbi alkalmazások megnyitása"</string>
     <string name="button_mapper_open_recent_apps_subtitle">"Az Android legutóbbi alkalmazások képernyője (kell hozzá a Home gomb felülbírálása; nem minden TV-n van)"</string>
+    <string name="button_mapper_open_power_menu">"Bekapcsológomb-menü megnyitása"</string>
+    <string name="button_mapper_open_power_menu_subtitle">"A TV újraindítása vagy kikapcsolása az Android menüjéből (kell hozzá a Home gomb felülbírálása)"</string>
 </resources>

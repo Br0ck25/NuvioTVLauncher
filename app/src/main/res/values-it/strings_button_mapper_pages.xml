@@ -23,4 +23,6 @@
     <string name="button_mapper_background_audio_play_pause_subtitle">"Mette in pausa o riprende ciò che mostra la scheda In riproduzione della Home, anche sotto un video"</string>
     <string name="button_mapper_open_recent_apps">"Apri le app recenti"</string>
     <string name="button_mapper_open_recent_apps_subtitle">"Apri la schermata delle app recenti di Android (richiede il controllo del tasto Home; non tutte le TV ce l\'hanno)"</string>
+    <string name="button_mapper_open_power_menu">"Apri il menu di spegnimento"</string>
+    <string name="button_mapper_open_power_menu_subtitle">"Riavvia o spegni la TV dal menu di Android (richiede il controllo del tasto Home)"</string>
 </resources>

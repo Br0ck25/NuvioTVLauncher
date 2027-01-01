@@ -23,4 +23,6 @@
     <string name="button_mapper_background_audio_play_pause_subtitle">"Поставя на пауза или продължава това, което показва картата „Сега се възпроизвежда“ в Начало, дори под видео"</string>
     <string name="button_mapper_open_recent_apps">"Отваряне на последните приложения"</string>
     <string name="button_mapper_open_recent_apps_subtitle">"Отваря екрана с последните приложения на Android (изисква поемане на бутона „Начало“; не всеки телевизор го има)"</string>
+    <string name="button_mapper_open_power_menu">"Отваряне на менюто за захранване"</string>
+    <string name="button_mapper_open_power_menu_subtitle">"Рестартира или изключва телевизора от менюто на Android (изисква поемане на бутона „Начало“)"</string>
 </resources>

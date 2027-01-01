@@ -23,4 +23,6 @@
     <string name="button_mapper_open_recent_apps">"Otvoriť nedávne aplikácie"</string>
     <string name="button_mapper_open_recent_apps_subtitle">"Otvoriť obrazovku nedávnych aplikácií Androidu (vyžaduje prevzatie tlačidla Home; nemá ju každý televízor)"</string>
     <string name="button_mapper_page_music">"Hudba"</string>
+    <string name="button_mapper_open_power_menu">"Otvoriť ponuku napájania"</string>
+    <string name="button_mapper_open_power_menu_subtitle">"Reštartovať alebo vypnúť televízor z ponuky Androidu (vyžaduje prevzatie tlačidla Home)"</string>
 </resources>

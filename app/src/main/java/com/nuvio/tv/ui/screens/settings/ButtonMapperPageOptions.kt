@@ -34,6 +34,8 @@ internal fun extraButtonActionLabel(action: ButtonAction): String? = when (actio
     ButtonAction.OpenNowPlaying -> stringResource(R.string.button_mapper_open_now_playing)
     ButtonAction.BackgroundAudioPlayPause -> stringResource(R.string.button_mapper_background_audio_play_pause)
     ButtonAction.OpenRecentApps -> stringResource(R.string.button_mapper_open_recent_apps)
+    ButtonAction.OpenPowerMenu -> stringResource(R.string.button_mapper_open_power_menu)
+    ButtonAction.OpenSleepTimer -> stringResource(R.string.music_settings_sleep_timer)
     else -> null
 }
 
@@ -88,10 +90,18 @@ internal fun LazyListScope.gearMenuActionOptions(
             onClick = { onSelectAction(ButtonAction.ToggleCamera) }
         )
     }
+    item(key = "act_sleep_timer") {
+        DialogOptionCard(
+            title = stringResource(R.string.music_settings_sleep_timer),
+            subtitle = stringResource(R.string.sleep_timer_desc),
+            selected = currentAction == ButtonAction.OpenSleepTimer,
+            onClick = { onSelectAction(ButtonAction.OpenSleepTimer) }
+        )
+    }
 }
 
-/** Android's recent apps screen, for the Android section. */
-internal fun LazyListScope.recentAppsActionOption(
+/** Android's recent apps screen and power menu, for the Android section. */
+internal fun LazyListScope.androidScreenActionOptions(
     currentAction: ButtonAction,
     onSelectAction: (ButtonAction) -> Unit,
 ) {
@@ -101,6 +111,14 @@ internal fun LazyListScope.recentAppsActionOption(
             subtitle = stringResource(R.string.button_mapper_open_recent_apps_subtitle),
             selected = currentAction == ButtonAction.OpenRecentApps,
             onClick = { onSelectAction(ButtonAction.OpenRecentApps) }
+        )
+    }
+    item(key = "act_power_menu") {
+        DialogOptionCard(
+            title = stringResource(R.string.button_mapper_open_power_menu),
+            subtitle = stringResource(R.string.button_mapper_open_power_menu_subtitle),
+            selected = currentAction == ButtonAction.OpenPowerMenu,
+            onClick = { onSelectAction(ButtonAction.OpenPowerMenu) }
         )
     }
 }

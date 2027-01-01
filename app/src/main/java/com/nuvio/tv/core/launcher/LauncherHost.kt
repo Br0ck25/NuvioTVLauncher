@@ -75,6 +75,7 @@ class LauncherHost(
 
     /** Set when a mapped button (holding Home, unless changed) asks for the gear panel over the screen showing. */
     internal val pendingGearPanel = MutableStateFlow(false)
+    internal val pendingSleepTimer = MutableStateFlow(false)
 
     /** The party to watch with, asked for by the gear panel over another app. */
     internal val pendingParty = MutableStateFlow<ActiveParty?>(null)
@@ -311,6 +312,10 @@ class LauncherHost(
             }
             ButtonAction.OpenQuickSettings -> {
                 pendingGearPanel.value = true
+                true
+            }
+            ButtonAction.OpenSleepTimer -> {
+                pendingSleepTimer.value = true
                 true
             }
             ButtonAction.ToggleCamera -> {

@@ -160,7 +160,8 @@ class LiveTvViewModel @Inject constructor(
     internal val guideProbeProvider: javax.inject.Provider<com.nuvio.tv.livetv.sports.SportsProbeHost>,
     sportsRepository: com.nuvio.tv.livetv.sports.SportsRepository,
     internal val hooks: com.nuvio.tv.livetv.player.LiveTvPlayerHooks,
-    internal val titleFixes: com.nuvio.tv.livetv.data.TitleMatchFixes
+    internal val titleFixes: com.nuvio.tv.livetv.data.TitleMatchFixes,
+    internal val onDemandProvider: javax.inject.Provider<com.nuvio.tv.livetv.ondemand.OnDemandRepository>
 ) : ViewModel(), com.nuvio.tv.livetv.player.LiveTvPlayerHooks.Owner {
 
     /** A user-facing text in the app's language (notices and recording messages). */

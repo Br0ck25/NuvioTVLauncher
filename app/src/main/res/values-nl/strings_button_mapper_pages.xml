@@ -23,4 +23,6 @@
     <string name="button_mapper_open_recent_apps">"Recente apps openen"</string>
     <string name="button_mapper_open_recent_apps_subtitle">"Het scherm met recente apps van Android openen (vereist overname van de Home-knop; niet elke tv heeft het)"</string>
     <string name="button_mapper_page_downloads">"Downloads"</string>
+    <string name="button_mapper_open_power_menu">"Aan/uit-menu openen"</string>
+    <string name="button_mapper_open_power_menu_subtitle">"De tv opnieuw starten of uitzetten via het menu van Android (vereist overname van de Home-knop)"</string>
 </resources>

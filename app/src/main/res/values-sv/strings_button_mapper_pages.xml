@@ -23,4 +23,6 @@
     <string name="button_mapper_background_audio_play_pause_subtitle">"Pausa eller fortsätt det som kortet Spelas nu på Hem visar, även under en video"</string>
     <string name="button_mapper_open_recent_apps">"Öppna senaste appar"</string>
     <string name="button_mapper_open_recent_apps_subtitle">"Öppna Androids skärm för senaste appar (kräver att Home-knappen tas över; alla TV-apparater har den inte)"</string>
+    <string name="button_mapper_open_power_menu">"Öppna strömmenyn"</string>
+    <string name="button_mapper_open_power_menu_subtitle">"Starta om eller stäng av TV:n från Androids egen meny (kräver att Home-knappen tas över)"</string>
 </resources>

@@ -23,4 +23,6 @@
     <string name="button_mapper_x_sec_pages">"Páginas"</string>
     <string name="button_mapper_page_on_demand">"On Demand"</string>
     <string name="button_mapper_page_recordings">"Grabaciones"</string>
+    <string name="button_mapper_open_power_menu">"Abrir menú de apagado"</string>
+    <string name="button_mapper_open_power_menu_subtitle">"Reinicia o apaga la TV desde el menú de Android (necesita el control del botón Inicio)"</string>
 </resources>

@@ -23,4 +23,6 @@
     <string name="button_mapper_open_recent_apps">"Otevřít nedávné aplikace"</string>
     <string name="button_mapper_open_recent_apps_subtitle">"Otevřít obrazovku nedávných aplikací Androidu (vyžaduje převzetí tlačítka Domů; ne každá TV ji má)"</string>
     <string name="button_mapper_page_music">"Hudba"</string>
+    <string name="button_mapper_open_power_menu">"Otevřít nabídku napájení"</string>
+    <string name="button_mapper_open_power_menu_subtitle">"Restartovat nebo vypnout TV z nabídky Androidu (vyžaduje převzetí tlačítka Domů)"</string>
 </resources>

@@ -23,4 +23,6 @@
     <string name="button_mapper_background_audio_play_pause_subtitle">"Приостановить или продолжить то, что показывает карточка «Сейчас играет» на главной, даже под видео"</string>
     <string name="button_mapper_open_recent_apps">"Открыть недавние приложения"</string>
     <string name="button_mapper_open_recent_apps_subtitle">"Открыть экран недавних приложений Android (нужен перехват кнопки «Домой»; есть не на каждом телевизоре)"</string>
+    <string name="button_mapper_open_power_menu">"Открыть меню питания"</string>
+    <string name="button_mapper_open_power_menu_subtitle">"Перезагрузить или выключить телевизор из меню Android (нужен перехват кнопки «Домой»)"</string>
 </resources>

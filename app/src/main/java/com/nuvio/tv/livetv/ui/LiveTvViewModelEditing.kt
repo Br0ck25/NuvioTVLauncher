@@ -14,6 +14,7 @@ import kotlinx.coroutines.launch
 import com.nuvio.tv.livetv.data.renamePlaylist
 import com.nuvio.tv.livetv.data.setGuideNameMatch
 import com.nuvio.tv.livetv.data.updatePlaylistNow
+import com.nuvio.tv.livetv.ondemand.followPlaylistUpdate
 import com.nuvio.tv.livetv.data.addManyToCustomGroup
 import com.nuvio.tv.livetv.data.addToCustomGroup
 import com.nuvio.tv.livetv.data.copyChannel
@@ -93,7 +94,12 @@ fun LiveTvViewModel.renameGroup(groupId: String, name: String?) = viewModelScope
     prefs.setGroupName(groupId, name)
 }
 fun LiveTvViewModel.setGuideNameMatch(playlistId: String, on: Boolean) = viewModelScope.launch { repository.setGuideNameMatch(playlistId, on) }
-fun LiveTvViewModel.updatePlaylistNow(playlistId: String) = repository.updatePlaylistNow(playlistId)
+/** "Update Now" in a playlist heading's menu: its channels, and its movies and series when they're on. */
+fun LiveTvViewModel.updatePlaylistNow(playlistId: String) = viewModelScope.launch {
+    val source = prefs.playlists.first().firstOrNull { it.id == playlistId } ?: return@launch
+    repository.updatePlaylistNow(playlistId)
+    onDemandProvider.get().followPlaylistUpdate(source)
+}
 fun LiveTvViewModel.renamePlaylist(playlistId: String, name: String) = viewModelScope.launch { repository.renamePlaylist(playlistId, name) }
 fun LiveTvViewModel.togglePlaylistCollapsed(id: String) {
     val cur = session.collapsedPlaylists.value

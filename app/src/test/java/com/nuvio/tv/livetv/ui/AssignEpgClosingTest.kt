@@ -131,7 +131,7 @@ class AssignEpgClosingTest {
                 every { matches } returns MutableStateFlow(emptyMap())
             }
             viewModel = LiveTvViewModel(repository, prefs, playback, LiveTvSession(repository, prefs), channels, mockk(relaxed = true),
-                mockk(relaxed = true), layout, recorder, scheduler, mockk(relaxed = true), sports, mockk(relaxed = true), mockk(relaxed = true))
+                mockk(relaxed = true), layout, recorder, scheduler, mockk(relaxed = true), sports, mockk(relaxed = true), mockk(relaxed = true), mockk(relaxed = true))
             store.put("recording", viewModel)
         }
     }

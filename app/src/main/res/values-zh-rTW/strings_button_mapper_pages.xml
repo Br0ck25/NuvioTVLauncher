@@ -23,4 +23,6 @@
     <string name="button_mapper_background_audio_play_pause_subtitle">"暫停或繼續首頁「正在播放」卡片中的內容，即使上方有影片"</string>
     <string name="button_mapper_open_recent_apps">"開啟最近使用的應用程式"</string>
     <string name="button_mapper_open_recent_apps_subtitle">"開啟 Android 的最近應用程式畫面（需要主畫面鍵接管；並非每台電視都有）"</string>
+    <string name="button_mapper_open_power_menu">"開啟電源選單"</string>
+    <string name="button_mapper_open_power_menu_subtitle">"從 Android 的選單重新啟動或關閉電視（需要主畫面鍵接管）"</string>
 </resources>

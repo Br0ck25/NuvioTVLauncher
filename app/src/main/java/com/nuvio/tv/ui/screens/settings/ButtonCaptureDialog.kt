@@ -797,7 +797,7 @@ internal fun ButtonActionPickerDialog(
                     onClick = { onSelectAction(ButtonAction.OpenDisplaySettings) }
                 )
             }
-            recentAppsActionOption(currentAction, onSelectAction)
+            androidScreenActionOptions(currentAction, onSelectAction)
         }
     }
 }

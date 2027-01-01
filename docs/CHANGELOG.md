@@ -33,6 +33,10 @@ Everything since 1.3.0-beta.3.
 - Home: with Live TV open above the first row, scrolling down no longer leaves a gap between the two.
 - Settings: after you delete a playlist or a TV guide, the highlight is on the next one instead of the list of pages on the left.
 - Phones: the small video window can be put anywhere on the screen. It stays where you let it go, instead of sliding to a corner or an edge. Pull it off a side or the bottom to close it.
+- TV Guide: hold OK on a playlist's name to update it. Update Now is there for M3U and Xtream playlists too, not only for add-on ones, and refreshes their movies and series as well.
+- Button Mapper: a remote button can open Android's power menu, to restart or turn off the TV, or the sleep timer.
+- Phones: Notifications' nuTube Channels lists the channels you are subscribed to again. It was empty when YouTube left out the channels' ids.
+- Phones: long names are no longer cut off in pop-ups' titles, in the buttons of Settings' pop-ups and in the guide's display panel. They go on to a second line.
 - Phones: leaving Nuvio with a menu open over a small video shows the video in the floating window, not the menu.
 - nuTube on phones: with the screen off, a video's sound is no longer softer, and it no longer stops for a moment or jumps back.
 - Search on phones: the Live TV results line up with the other rows, and their titles can be read.

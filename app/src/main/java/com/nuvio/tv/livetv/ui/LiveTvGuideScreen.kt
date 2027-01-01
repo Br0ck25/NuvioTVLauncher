@@ -2807,7 +2807,7 @@ private fun LiveTvGuideScreenBody(
             if (name == null) {
                 playlistMenu = null
             } else {
-                // Add-on lists also get their guide matching switch and Update now.
+                // Add-on lists also get their guide matching switch.
                 val matching = addonPlaylists[id]
                 val onText = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_addon_guide_matching_on)
                 val offText = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_addon_guide_matching_off)
@@ -2832,8 +2832,8 @@ private fun LiveTvGuideScreenBody(
                             add((if (matching) onText else offText) to {
                                 viewModel.setGuideNameMatch(id, !matching); playlistMenu = null
                             })
-                            add(updateText to { viewModel.updatePlaylistNow(id); playlistMenu = null })
                         }
+                        add(updateText to { viewModel.updatePlaylistNow(id); playlistMenu = null })
                     },
                     onDismiss = { playlistMenu = null }
                 )

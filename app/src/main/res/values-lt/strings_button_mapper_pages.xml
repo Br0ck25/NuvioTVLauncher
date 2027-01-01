@@ -23,4 +23,6 @@
     <string name="button_mapper_background_audio_play_pause_subtitle">"Pristabdyti arba tęsti tai, ką rodo Pagrindinio kortelė „Dabar leidžiama“, net po vaizdo įrašu"</string>
     <string name="button_mapper_open_recent_apps">"Atidaryti paskiausias programas"</string>
     <string name="button_mapper_open_recent_apps_subtitle">"Atidaryti Android paskiausių programų ekraną (reikia pradžios mygtuko perėmimo; ne kiekvienas TV jį turi)"</string>
+    <string name="button_mapper_open_power_menu">"Atidaryti maitinimo meniu"</string>
+    <string name="button_mapper_open_power_menu_subtitle">"Paleisti TV iš naujo arba išjungti iš Android meniu (reikia pradžios mygtuko perėmimo)"</string>
 </resources>

@@ -4,11 +4,22 @@ import android.content.Context
 import android.util.Log
 import com.liskovsoft.mediaserviceinterfaces.data.MediaItem
 
-/** One line for each channel in [page] and [listed] whose id is known, from either, by name. */
+/**
+ * One line for each channel in [page] and [listed], by name, with the id either has for it. One without an id (YouTube often
+ * gives none) goes by its name: a video is also known by its channel's name (AlertSettings.wantsChannel).
+ */
 internal fun channelsWithIds(page: List<Pair<String?, String>>, listed: List<Pair<String?, String>>): List<Pair<String, String>> {
     val ids = page.mapNotNull { (id, name) -> id?.let { name.trim().lowercase() to it } }.toMap()
-    return (page + listed).mapNotNull { (id, name) -> (id ?: ids[name.trim().lowercase()])?.takeIf(String::isNotBlank)?.let { it to name.trim() } }
+    return (page + listed).map { (id, name) -> name.trim().let { n -> (id?.takeIf(String::isNotBlank) ?: ids[n.lowercase()] ?: "name:${n.lowercase()}") to n } }
         .filter { it.second.isNotBlank() }.distinctBy { it.first }.sortedBy { it.second.lowercase() }
+}
+
+/** [list] with the [picked] ones it lacks, and the ids in it that are picked. One picked by name stays picked once its id is known. */
+internal fun channelsToPick(list: List<Pair<String, String>>, picked: Map<String, String>): Pair<List<Pair<String, String>>, List<String>> {
+    val names = list.mapTo(HashSet()) { it.second.lowercase() }
+    val all = (list + picked.toList().filter { it.second.lowercase() !in names }).distinctBy { it.first }
+    val pickedNames = picked.values.mapTo(HashSet()) { it.lowercase() }
+    return all to all.filter { it.first in picked || it.second.lowercase() in pickedNames }.map { it.first }
 }
 
 /** What phone notifications (alerts/) read from nuTube. Blocking (network): call off the main thread. */
@@ -38,8 +49,8 @@ object NuTubeAlertFeed {
     fun signedOut(context: Context): Boolean = runCatching { YouTubeAccountScopes.accounts(context, AccountScope.NUTUBE).isEmpty() }.getOrDefault(false)
 
     /**
-     * The channels subscribed to, id to name, by name; null when signed out or YouTube didn't answer. YouTube's own page has the
-     * ids; the engine's list has every channel, mostly without its id, so those take the page's by name.
+     * The channels subscribed to, id to name, by name; null when signed out or YouTube didn't answer. YouTube's own page may have
+     * the ids; the engine's list has every channel, mostly without its id, so those take the page's by name.
      */
     fun channels(context: Context): List<Pair<String, String>>? = runCatching {
         if (signedOut(context)) return null

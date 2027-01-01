@@ -5,6 +5,7 @@ import com.nuvio.tv.mobile.mobileDialogScroll
 import com.nuvio.tv.ui.theme.AppColors
 import com.nuvio.tv.mobile.KeepStatusBar
 import com.nuvio.tv.mobile.mobileSemanticTapFork
+import com.nuvio.tv.mobile.nameLines
 import com.nuvio.tv.mobile.rememberStatusBarShown
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.contentTextDirection
@@ -131,7 +132,7 @@ fun NuvioDialog(
                         color = NuvioTheme.colors.TextPrimary,
                         modifier = Modifier.spokenHeading().fillMaxWidth(),
                         textAlign = titleTextAlign,
-                        maxLines = 1,
+                        maxLines = nameLines(),
                         overflow = TextOverflow.Ellipsis
                     )
                 }

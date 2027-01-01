@@ -11,6 +11,7 @@ class ButtonMapperExtraActionsTest {
         var external: Boolean = false,
         var audio: Boolean = true,
         var recents: Boolean = true,
+        var power: Boolean = true,
     ) : ButtonActionPlatformBridge {
         val nuvioIntentActions = mutableListOf<ButtonAction>()
         override fun dispatchMediaKey(keyCode: Int) = true
@@ -22,6 +23,7 @@ class ButtonMapperExtraActionsTest {
         override fun openExternalNowPlaying() = external
         override fun toggleBackgroundAudio() = audio
         override fun openRecentApps() = recents
+        override fun openPowerMenu() = power
     }
 
     @Test
@@ -32,6 +34,8 @@ class ButtonMapperExtraActionsTest {
             ButtonAction.OpenNowPlaying,
             ButtonAction.BackgroundAudioPlayPause,
             ButtonAction.OpenRecentApps,
+            ButtonAction.OpenPowerMenu,
+            ButtonAction.OpenSleepTimer,
             ButtonAction.PreviousChannel,
         )
         actions.forEach { assertEquals(it, ButtonAction.fromStorageKey(it.storageKey)) }
@@ -111,5 +115,31 @@ class ButtonMapperExtraActionsTest {
         bridge.recents = false
         assert(executor.execute(ButtonAction.OpenRecentApps) is ActionExecutionResult.Failed)
         assert(bridge.nuvioIntentActions.isEmpty())
+    }
+
+    @Test
+    fun `the power menu opens through the override and fails where the TV has none`() {
+        val bridge = Bridge()
+        val executor = ButtonActionExecutor(bridge)
+        assertEquals(
+            ActionExecutionResult.ExecutedViaLauncherIntent(ButtonAction.OpenPowerMenu),
+            executor.execute(ButtonAction.OpenPowerMenu),
+        )
+        bridge.power = false
+        assert(executor.execute(ButtonAction.OpenPowerMenu) is ActionExecutionResult.Failed)
+        assert(bridge.nuvioIntentActions.isEmpty())
+    }
+
+    @Test
+    fun `the sleep timer opens inside Nuvio, or over the app in front`() {
+        val bridge = Bridge()
+        val executor = ButtonActionExecutor(bridge)
+        executor.execute(ButtonAction.OpenSleepTimer)
+        assertEquals(listOf<ButtonAction>(ButtonAction.OpenSleepTimer), bridge.nuvioIntentActions)
+        val seen = mutableListOf<ButtonAction>()
+        val owner = Any()
+        executor.attachForegroundHandler(owner) { seen += it; true }
+        assertEquals(ActionExecutionResult.ExecutedInForeground(ButtonAction.OpenSleepTimer), executor.execute(ButtonAction.OpenSleepTimer))
+        assertEquals(listOf<ButtonAction>(ButtonAction.OpenSleepTimer), seen)
     }
 }

@@ -35,6 +35,7 @@ import com.nuvio.tv.ui.screens.collection.FolderDetailUiState
 import com.nuvio.tv.ui.screens.collection.FolderTab
 import com.nuvio.tv.ui.screens.collection.TabbedGridContent
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.youtube.channelsToPick
 import com.nuvio.tv.youtube.channelsWithIds
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.tv.material3.Text
@@ -171,8 +172,20 @@ class PhoneCleanUpsTest {
     }
 
     @Test
-    fun `subscribed channels take the id the page has for their name`() = assertEquals(
-        listOf("1" to "Alpha", "2" to "beta"),
+    fun `subscribed channels take the id the page has for their name, or go by the name`() = assertEquals(
+        listOf("1" to "Alpha", "2" to "beta", "name:unknown" to "Unknown"),
         channelsWithIds(page = listOf("2" to "beta", "1" to "Alpha"), listed = listOf(null to "Beta ", null to "Unknown", "1" to "Alpha"))
+    )
+
+    @Test
+    fun `all subscribed channels are there when YouTube gives no ids`() = assertEquals(
+        listOf("name:alpha" to "Alpha", "name:beta" to "Beta"),
+        channelsWithIds(page = listOf(null to "Beta", null to "Alpha"), listed = listOf(null to "Alpha", null to "Beta"))
+    )
+
+    @Test
+    fun `a channel picked by its name stays picked when its id comes`() = assertEquals(
+        listOf("1" to "Alpha", "2" to "Beta", "3" to "Gone") to listOf("1", "3"),
+        channelsToPick(listOf("1" to "Alpha", "2" to "Beta"), mapOf("name:alpha" to "Alpha", "3" to "Gone"))
     )
 }

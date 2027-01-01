@@ -23,4 +23,6 @@
     <string name="button_mapper_background_audio_play_pause_subtitle">"Pausa o reanuda lo que muestra la tarjeta Reproduciendo ahora de Inicio, incluso debajo de un vídeo"</string>
     <string name="button_mapper_open_recent_apps">"Abrir apps recientes"</string>
     <string name="button_mapper_open_recent_apps_subtitle">"Abre la pantalla de apps recientes de Android (necesita el control del botón Inicio; no todas las TV la tienen)"</string>
+    <string name="button_mapper_open_power_menu">"Abrir menú de apagado"</string>
+    <string name="button_mapper_open_power_menu_subtitle">"Reinicia o apaga la TV desde el menú de Android (necesita el control del botón Inicio)"</string>
 </resources>

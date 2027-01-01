@@ -23,4 +23,6 @@
     <string name="button_mapper_background_audio_play_pause_subtitle">"Ana sayfadaki Şimdi Çalıyor kartının gösterdiğini, bir videonun altında bile duraklatır veya sürdürür"</string>
     <string name="button_mapper_open_recent_apps">"Son Uygulamaları Aç"</string>
     <string name="button_mapper_open_recent_apps_subtitle">"Android\'in son uygulamalar ekranını aç (Home tuşunu devralma gerekir; her TV\'de yoktur)"</string>
+    <string name="button_mapper_open_power_menu">"Güç Menüsünü Aç"</string>
+    <string name="button_mapper_open_power_menu_subtitle">"Televizyonu Android\'in menüsünden yeniden başlat veya kapat (Home tuşunu devralma gerekir)"</string>
 </resources>

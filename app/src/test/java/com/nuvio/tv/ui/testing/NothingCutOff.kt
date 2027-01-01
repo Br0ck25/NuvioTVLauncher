@@ -175,3 +175,13 @@ private fun SemanticsNode.shownWhole(): Boolean {
     val seen = drawn()
     return seen.width >= whole.width - SLACK && seen.height >= whole.height - SLACK
 }
+
+/** Fails when a text on the screen ends in dots because it has too little room. */
+fun ComposeContentTestRule.assertNoTextCut() {
+    val texts = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult), useUnmergedTree = true).fetchSemanticsNodes()
+    val cut = texts.flatMap { text ->
+        mutableListOf<androidx.compose.ui.text.TextLayoutResult>().also { text.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.invoke(it) }
+    }.filter { it.isLineEllipsized(it.lineCount - 1) }.map { it.layoutInput.text.text }
+    assertTrue("There was no text to check", texts.isNotEmpty())
+    assertTrue("Texts cut off: $cut", cut.isEmpty())
+}

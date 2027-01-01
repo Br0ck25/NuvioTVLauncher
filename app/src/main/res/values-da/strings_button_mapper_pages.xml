@@ -23,4 +23,6 @@
     <string name="button_mapper_open_recent_apps">"Åbn seneste apps"</string>
     <string name="button_mapper_open_recent_apps_subtitle">"Åbn Androids skærm med seneste apps (kræver overtagelse af Hjem-knappen; ikke alle tv har en)"</string>
     <string name="button_mapper_page_downloads">"Downloads"</string>
+    <string name="button_mapper_open_power_menu">"Åbn tænd/sluk-menuen"</string>
+    <string name="button_mapper_open_power_menu_subtitle">"Genstart eller sluk tv\'et fra Androids egen menu (kræver overtagelse af Hjem-knappen)"</string>
 </resources>
