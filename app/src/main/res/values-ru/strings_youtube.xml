@@ -192,7 +192,6 @@
     <string name="nutube_voice_search">"Голосовой поиск"</string>
     <string name="nutube_card_size">"Размер карточек"</string>
     <string name="nutube_card_size_desc">"Размер карточек видео на страницах nuTube"</string>
-    <string name="nutube_card_size_home">"Как на главной"</string>
     <string name="nutube_error_unavailable">"Сейчас не удалось загрузить это с YouTube. Попробуйте через минуту."</string>
     <string name="nutube_shown_again">"%1$s снова показывается."</string>
     <string name="nutube_remove_from_this_playlist">"Убрать из этого плейлиста"</string>

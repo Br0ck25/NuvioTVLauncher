@@ -105,6 +105,8 @@ internal class SettingsScreenHarness(
         put(mockk<LookViewModel>(relaxed = true) {
             every { liveSettings } returns MutableStateFlow(LiveTvSettings())
             every { this@mockk.playerSettings } returns MutableStateFlow(PlayerSettings())
+            every { pageCards } returns MutableStateFlow(null)
+            every { cardPage } returns com.nuvio.tv.ui.components.CardPage.DISCOVER
         })
         put(mockk<IconPackSettingsViewModel>(relaxed = true) {
             every { uiState } returns MutableStateFlow(IconPackSettingsUiState())

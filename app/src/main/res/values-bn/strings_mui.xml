@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_settings_modern_size">ইন্টারফেসের আকার</string>
-    <string name="iptv_settings_modern_size_summary">যেকোনো স্ক্রিন বা দৃষ্টিশক্তির জন্য নতুন লাইভ টিভি ও খেলার পুরো ডিজাইন একসাথে বড় বা ছোট করে। কিছু কাটা পড়ে না।</string>
+    <string name="iptv_settings_modern_size_summary">লাইভ টিভি ও খেলাধুলা বড় বা ছোট করে</string>
     <string name="iptv_settings_modern_size_compact">কমপ্যাক্ট</string>
     <string name="iptv_settings_modern_size_default">ডিফল্ট</string>
     <string name="iptv_settings_modern_size_large">বড়</string>

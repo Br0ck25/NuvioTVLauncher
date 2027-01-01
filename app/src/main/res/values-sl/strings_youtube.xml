@@ -56,7 +56,6 @@
     <string name="nutube_voice_search">"Glasovno iskanje"</string>
     <string name="nutube_card_size">"Velikost kartic"</string>
     <string name="nutube_card_size_desc">"Velikost kartic z videi na straneh nuTube"</string>
-    <string name="nutube_card_size_home">"Enako kot na strani Domov"</string>
     <string name="nutube_error_unavailable">"Tega trenutno ni bilo mogoče naložiti z YouTuba. Poskusite znova čez trenutek."</string>
     <string name="nutube_shown_again">"%1$s je znova prikazano."</string>
     <string name="nutube_remove_from_this_playlist">"Odstrani s tega seznama predvajanja"</string>

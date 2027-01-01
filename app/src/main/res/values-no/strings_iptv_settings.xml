@@ -275,9 +275,9 @@
     <string name="iptv_settings_quality_badges">"Kvalitetsmerker"</string>
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"4K, FHD, HD eller SD ved siden av kanaler du har sett"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Bildefrekvens på infolinjen"</string>
-    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Viser hvor jevn kanalen er (25, 30, 50 eller 60 FPS) ved siden av bildestørrelsen mens du ser i fullskjerm. Nyttig for direktesport."</string>
+    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Viser hvor jevn kanalen er (25, 30, 50 eller 60 FPS) ved siden av bildestørrelsen mens du ser i fullskjerm."</string>
     <string name="iptv_settings_guide_sports_background">"Bakgrunn for guide og Sport"</string>
-    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"Bakgrunnen bak TV-guiden og Sport-huben. Følger fargetemaet ditt, eller velg en av appikonets farger."</string>
+    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">Bak TV-guiden og Sport</string>
     <string name="iptv_settings_highlight_style">"Markeringsstil"</string>
     <string name="iptv_settings_how_the_selected_show_is_marked_an_outline">"Hvordan det valgte programmet markeres: med en kontur, eller fylt med temafargen din"</string>
     <string name="iptv_settings_solid">"Fylt"</string>
@@ -378,7 +378,7 @@
     <string name="iptv_settings_home_screen_nuvio">"Startskjerm &amp; Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Live TV-raden på Nuvios startside og menyen"</string>
     <string name="iptv_settings_card_shape">"Kortform"</string>
-    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Tilpass til raden i launcheren din: Bred for Google TV og de fleste launchere, Høy for plakatrader, Firkantet for firkantede rader. Hvert kort viser kanalen, hva som går og til når."</string>
+    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Tilpass til raden i launcheren din: Bred for Google TV og de fleste launchere, Høy for plakatrader, Firkantet for firkantede rader."</string>
     <string name="iptv_settings_tall">"Høy"</string>
     <string name="iptv_settings_square">"Firkantet"</string>
     <string name="iptv_settings_wide">"Bred"</string>
@@ -745,7 +745,7 @@
     <string name="phone_menu_bar">"Menylinje"</string>
     <string name="phone_sync_menu_bar">"Synkroniser menylinjen med TV-en"</string>
     <string name="phone_app_bar">"Kontekstavhengig menylinje"</string>
-    <string name="phone_app_bar_sub">"I nuTube og Musikk har linjen appens egen startside, søk og bibliotek. Alle Nuvios sider ligger under Meny. Hold på startsiden eller søket for å åpne Nuvios eget."</string>
+    <string name="phone_app_bar_sub">"I nuTube og Musikk har linjen appens egen startside, søk og bibliotek."</string>
     <string name="phone_nuvio_search">"Nuvios søk"</string>
     <string name="phone_nuvio_home">"Nuvios startside"</string>
     <string name="phone_nuvio_library">"Nuvios bibliotek"</string>
@@ -1003,7 +1003,7 @@
     <string name="iptv_settings_modern_motion_light">Lett</string>
     <string name="iptv_settings_modern_motion_off">Av</string>
     <string name="iptv_settings_modern_full_bar">Infolinje i fullskjerm</string>
-    <string name="iptv_settings_modern_full_bar_summary">Ton: tones inn og ut over bildet. Panel: et avrundet felt. Full bredde: en linje over hele skjermen.</string>
+    <string name="iptv_settings_modern_full_bar_summary">Ton: tones inn og ut over bildet. Panel: et avrundet felt.</string>
     <string name="iptv_settings_modern_bar_fade">Ton</string>
     <string name="iptv_settings_modern_bar_panel">Panel</string>
     <string name="iptv_settings_modern_bar_full">Full bredde</string>
@@ -1019,6 +1019,9 @@
     <string name="phone_bar_expanded">"Alltid utvidet"</string>
     <string name="phone_bar_compact">"Alltid kompakt"</string>
     <string name="phone_bar_classic">"Klassisk"</string>
-    <string name="phone_bar_try">"Trykk på linjen for å prøve."</string>
-    <string name="phone_bar_try_adaptive">"Trykk på linjen for å prøve. Rull forhåndsvisningen for å prøve adaptiv størrelse."</string>
+    <string name="phone_bar_standard_about">"Full bredde, med navn"</string>
+    <string name="phone_bar_adaptive_about">"Svever, og navnene tones ut når du ruller ned"</string>
+    <string name="phone_bar_expanded_about">"Svever, alltid med navn"</string>
+    <string name="phone_bar_compact_about">"Svever, bare ikoner"</string>
+    <string name="phone_bar_classic_about">"Full bredde, bare ikoner"</string>
 </resources>

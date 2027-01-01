@@ -573,47 +573,6 @@ internal fun YouTubeSettingsContent(
     }
 }
 
-/** Themes & Look > Posters & Cards: how wide nuTube's cards are. */
-@Composable
-internal fun NuTubeCardSizeRow() {
-    val context = LocalContext.current
-    var cardSize by remember { mutableStateOf(YouTubeSettings.cardSizeDp(context)) }
-    var pickingCardSize by remember { mutableStateOf(false) }
-        SettingsActionRow(
-            title = stringResource(R.string.nutube_card_size),
-            subtitle = stringResource(R.string.nutube_card_size_desc),
-            value = cardSizeChoices().first { it.value == cardSize }.title,
-            onClick = { pickingCardSize = true }
-        )
-
-    if (pickingCardSize) {
-        SettingsSingleChoiceDialog(
-            title = stringResource(R.string.nutube_card_size),
-            subtitle = stringResource(R.string.nutube_card_size_desc),
-            options = cardSizeChoices(),
-            selectedValue = cardSize,
-            onOptionSelected = { width ->
-                cardSize = width
-                YouTubeSettings.setCardSizeDp(context, width)
-                pickingCardSize = false
-            },
-            onDismiss = { pickingCardSize = false }
-        )
-    }
-}
-
-/** Nuvio's six poster widths (Posters & Cards), plus "Same as Home" to follow the Continue Watching row. */
-@Composable
-private fun cardSizeChoices(): List<SettingsPickerOption<Int>> = listOf(
-    SettingsPickerOption(0, stringResource(R.string.nutube_card_size_home)),
-    SettingsPickerOption(104, stringResource(R.string.layout_preset_compact)),
-    SettingsPickerOption(112, stringResource(R.string.layout_preset_dense)),
-    SettingsPickerOption(120, stringResource(R.string.layout_preset_standard)),
-    SettingsPickerOption(126, stringResource(R.string.layout_preset_balanced)),
-    SettingsPickerOption(134, stringResource(R.string.layout_preset_comfort)),
-    SettingsPickerOption(140, stringResource(R.string.layout_preset_large))
-)
-
 private fun contentRegionChoices(): List<SettingsPickerOption<String>> =
     (listOf(SettingsPickerOption("", "Automatic (device)")) +
         Locale.getISOCountries()

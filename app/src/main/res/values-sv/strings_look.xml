@@ -25,4 +25,7 @@
     <string name="sharing_f_profile_theme_settings_sidebar_skin">Sidofält: Tema</string>
     <string name="sharing_f_profile_theme_settings_menu_bar_skin">Menyrad: Tema</string>
     <string name="sharing_f_profile_theme_settings_quick_settings_skin">Snabbinställningar: Tema</string>
+    <string name="look_about_classic">Täta, mörka paneler</string>
+    <string name="look_about_glass">Genomskinliga paneler med mjuk oskärpa</string>
+    <string name="look_about_material">Mjuka pastellfärger och rundare former</string>
 </resources>

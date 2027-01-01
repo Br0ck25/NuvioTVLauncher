@@ -1,5 +1,8 @@
 package com.nuvio.tv.ui.screens.settings
 
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.Spacer
+import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.mobile.mobileScrub
 import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.ui.semantics.Role
@@ -81,34 +84,21 @@ internal fun ThemeColorPicker(
     }
 
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(
+        val swatch = @Composable { index: Int ->
+            ColorSwatch(colorSwatches[index], color == colorSwatches[index], onColorChanged, if (index == 0) Modifier.focusRequester(firstSwatchFocusRequester) else Modifier)
+        }
+        if (rememberIsMobileView()) Column { // Two lines there: in one they would touch and run out of the page
+            val half = (colorSwatches.size + 1) / 2
+            listOf(0 until half, half until colorSwatches.size).forEach { line ->
+                Row(Modifier.fillMaxWidth()) {
+                    line.forEach { Box(Modifier.weight(1f).height(48.dp), Alignment.Center) { swatch(it) } }
+                    repeat(half - line.count()) { Spacer(Modifier.weight(1f)) }
+                }
+            }
+        } else Row(
             modifier = Modifier.fillMaxWidth().settingsOptionRow(firstSwatchFocusRequester),
             horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            colorSwatches.forEachIndexed { index, swatch ->
-                val swatchDescription = stringResource(R.string.cd_color_swatch, formatHexColor(swatch))
-                Card( // theme-check: ok: white ring: the colour being made is no highlight
-                    onClick = { onColorChanged(swatch) },
-                    modifier = Modifier.mobileTap(onClick = { onColorChanged(swatch) }) // A finger tap in the mobile view
-                        .size(30.dp)
-                        .then(if (index == 0) Modifier.focusRequester(firstSwatchFocusRequester) else Modifier)
-                        .semantics {
-                            role = Role.RadioButton
-                            this.selected = color == swatch
-                            contentDescription = swatchDescription
-                        },
-                    shape = CardDefaults.shape(CircleShape),
-                    colors = CardDefaults.colors(
-                        containerColor = Color(swatch or 0xFF000000.toInt()),
-                        focusedContainerColor = Color(swatch or 0xFF000000.toInt())
-                    ),
-                    border = CardDefaults.border(
-                        focusedBorder = Border(BorderStroke(2.dp, Color.White), shape = CircleShape)
-                    ),
-                    scale = CardDefaults.scale(focusedScale = 1.15f, pressedScale = 1f)
-                ) { Box(Modifier.fillMaxSize()) }
-            }
-        }
+        ) { colorSwatches.indices.forEach { swatch(it) } }
 
         ColorChannelSlider(
             title = stringResource(R.string.custom_theme_hue),
@@ -138,6 +128,32 @@ internal fun ThemeColorPicker(
             onValueChange = { updateChannel(2, it / 100f) }
         )
     }
+}
+
+@Composable
+private fun ColorSwatch(swatch: Int, chosen: Boolean, onPick: (Int) -> Unit, modifier: Modifier) {
+    val name = stringResource(R.string.cd_color_swatch, formatHexColor(swatch))
+    val phone = rememberIsMobileView()
+    Card( // theme-check: ok: white ring: the colour being made is no highlight
+        onClick = { onPick(swatch) },
+        modifier = Modifier.mobileTap(onClick = { onPick(swatch) }) // A finger tap in the mobile view
+            .size(if (phone) 40.dp else 30.dp)
+            .then(modifier)
+            .semantics {
+                role = Role.RadioButton
+                this.selected = chosen
+                contentDescription = name
+            },
+        shape = CardDefaults.shape(CircleShape),
+        colors = CardDefaults.colors(
+            containerColor = Color(swatch or 0xFF000000.toInt()),
+            focusedContainerColor = Color(swatch or 0xFF000000.toInt())
+        ),
+        border = CardDefaults.border(
+            focusedBorder = Border(BorderStroke(2.dp, Color.White), shape = CircleShape)
+        ),
+        scale = CardDefaults.scale(focusedScale = 1.15f, pressedScale = 1f)
+    ) { Box(Modifier.fillMaxSize()) }
 }
 
 @Composable

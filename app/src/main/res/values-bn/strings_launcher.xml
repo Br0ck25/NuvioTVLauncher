@@ -364,7 +364,7 @@
     <string name="button_mapper_global_status_inactive_hint">"অ্যাক্সেসিবিলিটি সেবা বন্ধ থাকলে বোতাম ম্যাপিং শুধু Nuvio-তে কাজ করে। সবখানে চালু করতে Android অ্যাক্সেসিবিলিটি সেটিংস খুলতে নির্বাচন করুন।"</string>
     <string name="button_mapper_global_status_inactive_value">"কনফিগার করুন"</string>
     <string name="layout_hero_landing">"পূর্ণ হিরো ক্যারোসেল"</string>
-    <string name="layout_hero_landing_sub">"হোম পূর্ণ স্ক্রিনের হিরো ক্যারোসেল দিয়ে খোলে, নিচে আপনার সারিগুলো একটু দেখা যায়। সারি থেকে উপরে গেলে এতে ফেরে।"</string>
+    <string name="layout_hero_landing_sub">"হোম পূর্ণ স্ক্রিনের হিরো ক্যারোসেল দিয়ে খোলে, নিচে আপনার সারিগুলো একটু দেখা যায়।"</string>
     <string name="launcher_settings_section_apps_desc">"হোমের অ্যাপ সারি ও অ্যাপ পেজ: টাইলের স্টাইল, আকার, ব্যাকগ্রাউন্ড ও আইকন প্যাক।"</string>
     <string name="launcher_settings_section_now_playing_desc">"কিছু চলার সময় হোম কী দেখায়।"</string>
     <string name="now_playing_next">"পরবর্তী"</string>
@@ -412,7 +412,7 @@
     <string name="home_top_bar_weather">আবহাওয়া</string>
     <string name="launcher_settings_size_small">ছোট</string>
     <string name="layout_hero_landing_centred_row">"ক্যারোসেলের নিচে প্রথম সারি মাঝখানে রাখুন"</string>
-    <string name="layout_hero_landing_centred_row_sub">"ক্যারোসেল দেখানোর সময় প্রথম সারিটি পর্দার মাঝখানে রাখে, শুধু পুরো সারি আঁটলে: জায়গার চেয়ে বেশি কার্ডের সারি বাঁ দিকেই থাকে। নিচে নামলে এটি আবার বাঁ দিকে সরে যায়।"</string>
+    <string name="layout_hero_landing_centred_row_sub">"ক্যারোসেল দেখানোর সময় প্রথম সারিটি পর্দার মাঝখানে রাখে।"</string>
     <string name="performance_mode">পারফরম্যান্স মোড</string>
     <string name="performance_mode_desc">ধীর ডিভাইসে Nuvio হালকা করে: ঝাপসা ভাব, বড় হওয়া পোস্টার, হোমে ট্রেলার বা চলমান শিল্পকর্ম বন্ধ, ছোট ব্যাকড্রপ, আর ব্রাউজ করার সময় আপডেট অপেক্ষা করে। বন্ধ করলে আপনার সেটিংস ফিরে আসে।</string>
     <string name="layout_turned_off_by_performance_mode">পারফরম্যান্স মোড এটি বন্ধ রেখেছে। তবুও ব্যবহার করতে এখানে চালু করুন।</string>

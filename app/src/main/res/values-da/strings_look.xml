@@ -25,4 +25,7 @@
     <string name="sharing_f_profile_theme_settings_sidebar_skin">Sidebjælke: Tema</string>
     <string name="sharing_f_profile_theme_settings_menu_bar_skin">Menulinje: Tema</string>
     <string name="sharing_f_profile_theme_settings_quick_settings_skin">Hurtige indstillinger: Tema</string>
+    <string name="look_about_classic">Massive, mørke paneler</string>
+    <string name="look_about_glass">Gennemsigtige paneler med blød sløring</string>
+    <string name="look_about_material">Bløde pastelfarver og rundere former</string>
 </resources>

@@ -25,4 +25,7 @@
     <string name="sharing_f_profile_theme_settings_sidebar_skin">側邊欄: 主題</string>
     <string name="sharing_f_profile_theme_settings_menu_bar_skin">選單列: 主題</string>
     <string name="sharing_f_profile_theme_settings_quick_settings_skin">快速設定: 主題</string>
+    <string name="look_about_classic">不透明的深色面板</string>
+    <string name="look_about_glass">帶柔和模糊的透明面板</string>
+    <string name="look_about_material">柔和的粉彩色和更圓潤的形狀</string>
 </resources>

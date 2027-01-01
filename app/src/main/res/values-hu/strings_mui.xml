@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_settings_modern_size">Felület mérete</string>
-    <string name="iptv_settings_modern_size_summary">Az újratervezett Élő TV és Sport teljes egészét nagyítja vagy kicsinyíti bármilyen képernyőhöz és látáshoz. Semmi sem vágódik le.</string>
+    <string name="iptv_settings_modern_size_summary">Nagyobbá vagy kisebbé teszi az Élő TV-t és a Sportot</string>
     <string name="iptv_settings_modern_size_compact">Tömör</string>
     <string name="iptv_settings_modern_size_default">Alapértelmezett</string>
     <string name="iptv_settings_modern_size_large">Nagy</string>

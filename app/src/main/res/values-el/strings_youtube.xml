@@ -61,7 +61,6 @@
     <string name="nutube_voice_search">"Φωνητική αναζήτηση"</string>
     <string name="nutube_card_size">"Μέγεθος καρτών"</string>
     <string name="nutube_card_size_desc">"Πόσο μεγάλες είναι οι κάρτες βίντεο στις σελίδες του nuTube"</string>
-    <string name="nutube_card_size_home">"Όπως στην Αρχική"</string>
     <string name="nutube_error_unavailable">"Δεν ήταν δυνατή η φόρτωση από το YouTube αυτή τη στιγμή. Δοκιμάστε ξανά σε λίγο."</string>
     <string name="nutube_shown_again">"Το %1$s εμφανίζεται ξανά."</string>
     <string name="nutube_remove_from_this_playlist">"Αφαίρεση από αυτή τη λίστα"</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_settings_modern_size">Velikost vmesnika</string>
-    <string name="iptv_settings_modern_size_summary">Poveča ali pomanjša celotno prenovljeno TV v živo in Šport za kateri koli zaslon in vid. Nič ni odrezano.</string>
+    <string name="iptv_settings_modern_size_summary">Poveča ali pomanjša TV v živo in Šport</string>
     <string name="iptv_settings_modern_size_compact">Strnjeno</string>
     <string name="iptv_settings_modern_size_default">Privzeto</string>
     <string name="iptv_settings_modern_size_large">Veliko</string>

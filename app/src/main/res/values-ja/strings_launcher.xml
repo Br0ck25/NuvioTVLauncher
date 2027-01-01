@@ -364,7 +364,7 @@
     <string name="button_mapper_global_status_inactive_hint">"ユーザー補助サービスがオフの間、割り当てはNuvio内でのみ動作します。選択するとAndroidのユーザー補助設定が開き、どこでも使えるようにできます。"</string>
     <string name="button_mapper_global_status_inactive_value">"設定する"</string>
     <string name="layout_hero_landing">"全画面カルーセル"</string>
-    <string name="layout_hero_landing_sub">"ホームを全画面カルーセルで開き、下に行を少し見せます。行から上を押すとカルーセルに戻ります。"</string>
+    <string name="layout_hero_landing_sub">"ホームを全画面カルーセルで開き、下に行を少し見せます。"</string>
     <string name="launcher_settings_section_apps_desc">"ホームのアプリ行とアプリページ：タイルのスタイル、サイズ、背景、アイコンパック。"</string>
     <string name="launcher_settings_section_now_playing_desc">"再生中にホームに表示するもの。"</string>
     <string name="now_playing_next">"次へ"</string>
@@ -409,7 +409,7 @@
     <string name="home_top_bar_weather">天気</string>
     <string name="launcher_settings_size_small">小</string>
     <string name="layout_hero_landing_centred_row">"カルーセルの下の最初の行を中央に"</string>
-    <string name="layout_hero_landing_centred_row_sub">"カルーセルの表示中、最初の行を画面の中央に置きます。行全体が収まる場合だけで、画面に入りきらない行は左のままです。その行へ下りると左に戻ります。"</string>
+    <string name="layout_hero_landing_centred_row_sub">"カルーセルの表示中、最初の行を画面の中央に置きます。"</string>
     <string name="performance_mode">パフォーマンスモード</string>
     <string name="performance_mode_desc">性能の低い端末でNuvioを軽くします: ぼかし、ポスターの拡大、ホームの予告編や動くアートを無効にし、背景を小さくして、閲覧中は更新を待ちます。オフにすると元の設定に戻ります。</string>
     <string name="layout_turned_off_by_performance_mode">パフォーマンスモードによりオフになっています。それでも使うには、ここでオンにしてください。</string>

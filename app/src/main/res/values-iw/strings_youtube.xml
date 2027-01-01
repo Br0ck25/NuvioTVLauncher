@@ -63,7 +63,6 @@
     <string name="nutube_voice_search">"חיפוש קולי"</string>
     <string name="nutube_card_size">"גודל הכרטיסים"</string>
     <string name="nutube_card_size_desc">"כמה גדולים כרטיסי הסרטונים בעמודי nuTube"</string>
-    <string name="nutube_card_size_home">"כמו במסך הבית"</string>
     <string name="nutube_error_unavailable">"לא ניתן לטעון את זה מ-YouTube כרגע. נסו שוב עוד רגע."</string>
     <string name="nutube_shown_again">"%1$s מוצג שוב."</string>
     <string name="nutube_remove_from_this_playlist">"הסרה מרשימת ההשמעה הזו"</string>

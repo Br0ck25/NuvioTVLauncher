@@ -247,9 +247,9 @@
     <string name="iptv_settings_quality_badges">"Kwaliteitslabels"</string>
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"4K, FHD, HD of SD naast zenders die je hebt bekeken"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Beeldfrequentie in de infobalk"</string>
-    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Toont hoe vloeiend de zender is (25, 30, 50 of 60 FPS) naast de beeldgrootte bij volledig scherm. Handig bij live sport."</string>
+    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Toont hoe vloeiend de zender is (25, 30, 50 of 60 FPS) naast de beeldgrootte bij volledig scherm."</string>
     <string name="iptv_settings_guide_sports_background">"Achtergrond van gids en sport"</string>
-    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"De achtergrond achter de tv-gids en het Sport-gedeelte. Volgt je kleurthema, of kies een van de kleuren van het app-pictogram."</string>
+    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">Achter de tv-gids en Sport</string>
     <string name="iptv_settings_highlight_style">"Markeringsstijl"</string>
     <string name="iptv_settings_how_the_selected_show_is_marked_an_outline">"Hoe het gekozen programma wordt gemarkeerd: een rand, of gevuld met je themakleur"</string>
     <string name="iptv_settings_solid">"Gevuld"</string>
@@ -353,7 +353,7 @@
     <string name="iptv_settings_home_screen_nuvio">"Startscherm en Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"De live-tv-rij op de startpagina van Nuvio, en het menu"</string>
     <string name="iptv_settings_card_shape">"Kaartvorm"</string>
-    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Pas aan op de rij van je launcher: Breed voor Google TV en de meeste launchers, Hoog voor posterrijen, Vierkant voor vierkante rijen. Elke kaart toont de zender, wat er op is en tot wanneer."</string>
+    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Pas aan op de rij van je launcher: Breed voor Google TV en de meeste launchers, Hoog voor posterrijen, Vierkant voor vierkante rijen."</string>
     <string name="iptv_settings_tall">"Hoog"</string>
     <string name="iptv_settings_square">"Vierkant"</string>
     <string name="iptv_settings_wide">"Breed"</string>
@@ -748,7 +748,7 @@
     <string name="phone_menu_bar">"Menubalk"</string>
     <string name="phone_sync_menu_bar">"Menubalk synchroniseren met tv"</string>
     <string name="phone_app_bar">"Contextuele menubalk"</string>
-    <string name="phone_app_bar_sub">"In nuTube en Muziek heeft de balk de startpagina, het zoeken en de bibliotheek van die app. Alle pagina’s van Nuvio staan onder Menu. Houd de startpagina of zoeken ingedrukt om die van Nuvio te openen."</string>
+    <string name="phone_app_bar_sub">"In nuTube en Muziek heeft de balk de startpagina, het zoeken en de bibliotheek van die app."</string>
     <string name="phone_nuvio_search">"Zoeken van Nuvio"</string>
     <string name="phone_nuvio_home">"Startpagina van Nuvio"</string>
     <string name="phone_nuvio_library">"Bibliotheek van Nuvio"</string>
@@ -1006,7 +1006,7 @@
     <string name="iptv_settings_modern_motion_light">Licht</string>
     <string name="iptv_settings_modern_motion_off">Uit</string>
     <string name="iptv_settings_modern_full_bar">Infobalk op volledig scherm</string>
-    <string name="iptv_settings_modern_full_bar_summary">Vervagen: verschijnt en verdwijnt over het beeld. Paneel: een afgerond vlak. Volle breedte: een balk over het hele scherm.</string>
+    <string name="iptv_settings_modern_full_bar_summary">Vervagen: verschijnt en verdwijnt over het beeld. Paneel: een afgerond vlak.</string>
     <string name="iptv_settings_modern_bar_fade">Vervagen</string>
     <string name="iptv_settings_modern_bar_panel">Paneel</string>
     <string name="iptv_settings_modern_bar_full">Volle breedte</string>
@@ -1022,6 +1022,9 @@
     <string name="phone_bar_expanded">"Altijd uitgevouwen"</string>
     <string name="phone_bar_compact">"Altijd compact"</string>
     <string name="phone_bar_classic">"Klassiek"</string>
-    <string name="phone_bar_try">"Tik op de balk om hem uit te proberen."</string>
-    <string name="phone_bar_try_adaptive">"Tik op de balk om hem uit te proberen. Scrol in het voorbeeld om te zien hoe het formaat zich aanpast."</string>
+    <string name="phone_bar_standard_about">"Volle breedte, met namen"</string>
+    <string name="phone_bar_adaptive_about">"Zweeft, en de namen vervagen als je omlaag scrolt"</string>
+    <string name="phone_bar_expanded_about">"Zweeft, altijd met namen"</string>
+    <string name="phone_bar_compact_about">"Zweeft, alleen pictogrammen"</string>
+    <string name="phone_bar_classic_about">"Volle breedte, alleen pictogrammen"</string>
 </resources>

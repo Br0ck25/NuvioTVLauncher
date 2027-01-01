@@ -365,7 +365,7 @@
     <string name="button_mapper_global_status_inactive_hint">"Коли служба спеціальних можливостей вимкнена, призначення працюють лише в Nuvio. Виберіть, щоб відкрити спеціальні можливості Android і ввімкнути їх усюди."</string>
     <string name="button_mapper_global_status_inactive_value">"Налаштувати"</string>
     <string name="layout_hero_landing">"Повноекранна головна карусель"</string>
-    <string name="layout_hero_landing_sub">"Головна відкривається повноекранною каруселлю, а ваші рядки визирають унизу. Вгору з рядків повертає до неї."</string>
+    <string name="layout_hero_landing_sub">"Головна відкривається повноекранною каруселлю, а ваші рядки визирають унизу."</string>
     <string name="launcher_settings_section_apps_desc">"Рядок застосунків на Головній і сторінка застосунків: стиль плиток, розмір, фон і набір значків."</string>
     <string name="launcher_settings_section_now_playing_desc">"Що показує Головна, коли щось відтворюється."</string>
     <plurals name="apps_hidden_note">
@@ -418,7 +418,7 @@
     <string name="home_top_bar_weather">Погода</string>
     <string name="launcher_settings_size_small">Малий</string>
     <string name="layout_hero_landing_centred_row">"Перший рядок по центру під каруселлю"</string>
-    <string name="layout_hero_landing_centred_row_sub">"Ставить перший рядок посередині екрана, поки видно карусель, лише якщо він уміщується повністю: рядок, у якому карток більше, ніж уміщується, лишається ліворуч. Коли ви спускаєтеся до нього, він повертається ліворуч."</string>
+    <string name="layout_hero_landing_centred_row_sub">"Ставить перший рядок посередині екрана, поки видно карусель."</string>
     <string name="performance_mode">Режим продуктивності</string>
     <string name="performance_mode_desc">Полегшує Nuvio на слабких приставках: без розмиття, розширюваних постерів, трейлерів на головному та рухомих зображень, фони менші, оновлення чекають, поки ви переглядаєте меню. Після вимкнення ваші налаштування повернуться.</string>
     <string name="layout_turned_off_by_performance_mode">Вимкнено режимом продуктивності. Увімкніть тут, щоб усе одно використовувати.</string>

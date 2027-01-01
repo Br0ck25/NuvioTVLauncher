@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_settings_modern_size">Arayüz boyutu</string>
-    <string name="iptv_settings_modern_size_summary">Yeni tasarımlı Canlı TV ve Spor\'daki her şeyi her ekrana ve göze göre birlikte büyütür veya küçültür. Hiçbir şey kesilmez.</string>
+    <string name="iptv_settings_modern_size_summary">Canlı TV ve Spor\'u büyütür veya küçültür</string>
     <string name="iptv_settings_modern_size_compact">Sıkı</string>
     <string name="iptv_settings_modern_size_default">Varsayılan</string>
     <string name="iptv_settings_modern_size_large">Büyük</string>

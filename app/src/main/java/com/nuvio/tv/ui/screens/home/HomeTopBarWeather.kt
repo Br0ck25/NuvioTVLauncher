@@ -15,6 +15,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -94,21 +96,32 @@ internal object HomeWeather {
         }
     }
 
+    /** Whether the temperature is in °F, as far as is known without asking where the TV is. */
+    fun inFahrenheit(context: Context): Boolean = when (units(context)) {
+        "c" -> false
+        "f" -> true
+        else -> (prefs(context).getString("country", null).orEmpty().ifBlank { Locale.getDefault().country }).uppercase() in FAHRENHEIT_COUNTRIES
+    }
+
+    /** Read by [units] and [city], so what shows them follows a change. */
+    private var changes by mutableIntStateOf(0)
+
     private const val KEY_UNITS = "units"
     private const val KEY_CITY = "city"
 
     private fun prefs(context: Context) = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
     /** "auto", "c" or "f" (Settings → Launcher → Weather Units). */
-    fun units(context: Context): String = prefs(context).getString(KEY_UNITS, null) ?: "auto"
+    fun units(context: Context): String = changes.let { prefs(context) }.getString(KEY_UNITS, null) ?: "auto"
 
     fun setUnits(context: Context, units: String) {
         prefs(context).edit().putString(KEY_UNITS, units).apply()
+        changes++
         fetchedAt = 0L
     }
 
     /** The city typed in Settings, or null when the location is found automatically. */
-    fun city(context: Context): String? = prefs(context).getString(KEY_CITY, null)?.takeIf { it.isNotBlank() }
+    fun city(context: Context): String? = changes.let { prefs(context) }.getString(KEY_CITY, null)?.takeIf { it.isNotBlank() }
 
     /**
      * Sets the weather to [name] (looked up with Open-Meteo's free place search), or, with a blank [name], goes back to
@@ -132,6 +145,7 @@ internal object HomeWeather {
                 .apply()
         }
         fetchedAt = 0L
+        changes++
         refresh(context)
         true
     }

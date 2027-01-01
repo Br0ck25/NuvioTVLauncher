@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_settings_modern_size">Oberflächengröße</string>
-    <string name="iptv_settings_modern_size_summary">Macht alles im neu gestalteten Live TV und Sport gemeinsam größer oder kleiner, passend zu Bildschirm und Sehkraft. Nichts wird abgeschnitten.</string>
+    <string name="iptv_settings_modern_size_summary">Macht Live-TV und Sport größer oder kleiner</string>
     <string name="iptv_settings_modern_size_compact">Kompakt</string>
     <string name="iptv_settings_modern_size_default">Standard</string>
     <string name="iptv_settings_modern_size_large">Groß</string>

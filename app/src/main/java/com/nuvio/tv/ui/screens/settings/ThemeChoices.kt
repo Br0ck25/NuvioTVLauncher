@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
@@ -22,6 +23,8 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.tv.material3.MaterialTheme
+import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.AppSkin
 import com.nuvio.tv.domain.model.AppTheme
@@ -75,11 +78,14 @@ internal fun ThemeChoices(
         onShown()
     }
 
+    val window = phone && !forPhone // On the phone itself: one picture big enough to see what differs, and the themes small under it
+    if (window) SkinPreview(look.skin) { ThemeWindow(Modifier.widthIn(max = 440.dp).fillMaxWidth()) }
     ChoiceRow(skinRow, Modifier.settingsSearchTarget(stringResource(R.string.appearance_launcher_theme), enabled = true), firstOf(skins.size)) { first ->
         itemsIndexed(skins, key = { _, skin -> skin.key }) { i, skin ->
             ThemePicture(
                 skin = skin,
                 phone = phone,
+                small = window,
                 isSelected = skin.key == look.skin.key,
                 onClick = { onEvent(ThemeSettingsEvent.SelectLauncherSkin(skin, forPhone)) },
                 modifier = Modifier
@@ -88,6 +94,7 @@ internal fun ThemeChoices(
             )
         }
     }
+    look.skin.about?.let { Text(stringResource(it), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary) }
     SettingsSectionLabel(stringResource(R.string.appearance_color_theme))
     ChoiceRow(colorRow, Modifier.settingsSearchTarget(stringResource(R.string.appearance_color_theme), enabled = true), firstColor) { first ->
         itemsIndexed(items = state.availableThemes, key = { _, theme -> theme.name }) { i, theme ->
@@ -179,11 +186,20 @@ private val BlackBackground.about: Int?
         BlackBackground.EVERYTHING -> R.string.appearance_amoled_surfaces_mode_subtitle
     }
 
+/** What sets a theme of ours apart, in a few words. */
+private val ThemeChoice.about: Int?
+    get() = when (this) {
+        AppSkin.CLASSIC -> R.string.look_about_classic
+        AppSkin.GLASS -> R.string.look_about_glass
+        AppSkin.MATERIAL -> R.string.look_about_material
+        else -> null
+    }
+
 /** A theme to pick: what it changes, drawn in it, its name and a tick on the one in use. */
 @Composable
-private fun ThemePicture(skin: ThemeChoice, phone: Boolean, isSelected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun ThemePicture(skin: ThemeChoice, phone: Boolean, small: Boolean, isSelected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val name = skin.shownName()
-    PictureChoice(name, isSelected, onClick, modifier, Modifier.width(if (phone) 112.dp else 168.dp)) {
-        SkinPreview(skin) { ThemeCloseUp(Modifier.fillMaxWidth(), HomeLook(phone = phone)) }
+    PictureChoice(name, isSelected, onClick, modifier, Modifier.width(if (small) 88.dp else if (phone) 112.dp else 168.dp)) {
+        SkinPreview(skin) { if (small) ThemeThumb(Modifier.fillMaxWidth()) else ThemeCloseUp(Modifier.fillMaxWidth(), HomeLook(phone = phone)) }
     }
 }

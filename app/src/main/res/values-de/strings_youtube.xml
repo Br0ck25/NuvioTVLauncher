@@ -190,7 +190,6 @@
     <string name="nutube_voice_search">"Sprachsuche"</string>
     <string name="nutube_card_size">"Kartengröße"</string>
     <string name="nutube_card_size_desc">"Wie groß die Videokarten auf den nuTube-Seiten sind"</string>
-    <string name="nutube_card_size_home">"Wie auf der Startseite"</string>
     <string name="nutube_error_unavailable">"Das konnte gerade nicht von YouTube geladen werden. Versuche es gleich noch einmal."</string>
     <string name="nutube_shown_again">"%1$s wird wieder angezeigt."</string>
     <string name="nutube_remove_from_this_playlist">"Aus dieser Playlist entfernen"</string>

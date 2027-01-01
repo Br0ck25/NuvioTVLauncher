@@ -370,7 +370,7 @@
     <string name="button_mapper_global_status_inactive_hint">"عند إيقاف خدمة إمكانية الوصول، تعمل تعيينات الأزرار داخل Nuvio. اختر هذا لفتح إعدادات إمكانية الوصول في Android لتعمل في كل مكان."</string>
     <string name="button_mapper_global_status_inactive_value">"إعداد"</string>
     <string name="layout_hero_landing">"عرض رئيسي بملء الشاشة"</string>
-    <string name="layout_hero_landing_sub">"تفتح الرئيسية على عرض دوّار بملء الشاشة وتظهر أطراف صفوفك أسفله. اضغط أعلى من صفوفك للعودة إليه."</string>
+    <string name="layout_hero_landing_sub">"تفتح الرئيسية على عرض دوّار بملء الشاشة وتظهر أطراف صفوفك أسفله."</string>
     <string name="launcher_settings_section_apps_desc">"صف التطبيقات في الرئيسية وصفحة التطبيقات: النمط والحجم والخلفية وحزمة الأيقونات."</string>
     <string name="launcher_settings_section_now_playing_desc">"ما تعرضه الرئيسية أثناء تشغيل شيء ما."</string>
     <plurals name="apps_hidden_note">
@@ -424,7 +424,7 @@
     <string name="home_top_bar_weather">الطقس</string>
     <string name="launcher_settings_size_small">صغير</string>
     <string name="layout_hero_landing_centred_row">"توسيط الصف الأول تحت العرض الدوّار"</string>
-    <string name="layout_hero_landing_centred_row_sub">"يضع الصف الأول في وسط الشاشة أثناء ظهور العرض الدوّار، فقط عندما يتسع الصف كله: الصف الذي فيه بطاقات أكثر مما تتسع له الشاشة يبقى في مكانه. ويعود إلى البداية عندما تنزل إليه."</string>
+    <string name="layout_hero_landing_centred_row_sub">"يضع الصف الأول في وسط الشاشة أثناء ظهور العرض الدوّار."</string>
     <string name="performance_mode">وضع الأداء</string>
     <string name="performance_mode_desc">يجعل Nuvio أخف على الأجهزة الأبطأ: دون تمويه أو ملصقات متوسعة أو إعلانات تشويقية في الرئيسية أو صور متحركة، وخلفيات أصغر، وتنتظر التحديثات أثناء تصفحك. تعود إعداداتك عند إيقافه.</string>
     <string name="layout_turned_off_by_performance_mode">أوقفه وضع الأداء. شغّله هنا لاستخدامه رغم ذلك.</string>

@@ -359,7 +359,7 @@
     <string name="button_mapper_global_status_inactive_hint">"Mens tilgjengelighetstjenesten er av, virker knappetilordninger bare i Nuvio. Velg for å åpne Androids tilgjengelighetsinnstillinger og bruke dem overalt."</string>
     <string name="button_mapper_global_status_inactive_value">"Konfigurer"</string>
     <string name="layout_hero_landing">"Stor karusell i fullskjerm"</string>
-    <string name="layout_hero_landing_sub">"Hjem åpnes med en karusell i fullskjerm, med radene dine så vidt synlige nedenfor. Opp fra radene går tilbake til den."</string>
+    <string name="layout_hero_landing_sub">"Hjem åpnes med en karusell i fullskjerm, med radene dine så vidt synlige nedenfor."</string>
     <string name="launcher_settings_section_apps_desc">"Appraden på Hjem og Apper-siden: flisstil, størrelse, bakgrunn og ikonpakke."</string>
     <string name="launcher_settings_section_now_playing_desc">"Hva Hjem viser mens noe spilles."</string>
     <string name="launcher_settings_show">"Vis"</string>
@@ -412,7 +412,7 @@
     <string name="home_top_bar_weather">Vær</string>
     <string name="launcher_settings_size_small">Liten</string>
     <string name="layout_hero_landing_centred_row">"Midtstill første rad under karusellen"</string>
-    <string name="layout_hero_landing_centred_row_sub">"Plasserer første rad midt på skjermen mens karusellen vises, bare når hele raden får plass: En rad med flere kort enn det er plass til, blir stående til venstre. Den glir tilbake til venstre når du går ned til den."</string>
+    <string name="layout_hero_landing_centred_row_sub">"Plasserer første rad midt på skjermen mens karusellen vises."</string>
     <string name="performance_mode">Ytelsesmodus</string>
     <string name="performance_mode_desc">Gjør Nuvio lettere på tregere bokser: ingen uskarphet, utvidende plakater, trailere på startskjermen eller bevegelige bilder, mindre bakgrunner, og oppdateringer venter mens du blar. Dine egne innstillinger kommer tilbake når den er av.</string>
     <string name="layout_turned_off_by_performance_mode">Slått av av Ytelsesmodus. Slå det på her for å bruke det likevel.</string>

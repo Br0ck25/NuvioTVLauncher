@@ -53,7 +53,6 @@
     <string name="nutube_voice_search">"Glasovna pretraga"</string>
     <string name="nutube_card_size">"Veličina kartica"</string>
     <string name="nutube_card_size_desc">"Veličina video kartica na nuTube stranicama"</string>
-    <string name="nutube_card_size_home">"Isto kao na Početnoj"</string>
     <string name="nutube_error_unavailable">"Ovo se trenutno nije moglo učitati s YouTubea. Pokušaj ponovo za koji trenutak."</string>
     <string name="nutube_shown_again">"%1$s je ponovo prikazano."</string>
     <string name="nutube_remove_from_this_playlist">"Ukloni s ove plejliste"</string>

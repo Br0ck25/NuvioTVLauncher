@@ -366,7 +366,7 @@
     <string name="button_mapper_global_status_inactive_hint">"Když je služba usnadnění vypnutá, fungují mapování jen v Nuvio. Výběrem otevřete nastavení usnadnění Androidu a povolíte je všude."</string>
     <string name="button_mapper_global_status_inactive_value">"Nastavit"</string>
     <string name="layout_hero_landing">"Velký karusel přes celou obrazovku"</string>
-    <string name="layout_hero_landing_sub">"Domovská stránka se otevře karuselem přes celou obrazovku a vaše řádky vykukují dole. Nahoru z řádků se k němu vrátíte."</string>
+    <string name="layout_hero_landing_sub">"Domovská stránka se otevře karuselem přes celou obrazovku a vaše řádky vykukují dole."</string>
     <string name="launcher_settings_section_apps_desc">"Řádek aplikací na domovské stránce a stránka aplikací: styl dlaždic, velikost, pozadí a balíček ikon."</string>
     <string name="launcher_settings_section_now_playing_desc">"Co ukazuje domovská stránka, když něco hraje."</string>
     <plurals name="apps_hidden_note">
@@ -418,7 +418,7 @@
     <string name="home_top_bar_weather">Počasí</string>
     <string name="launcher_settings_size_small">Malé</string>
     <string name="layout_hero_landing_centred_row">"Vycentrovat první řádek pod karuselem"</string>
-    <string name="layout_hero_landing_centred_row_sub">"Umístí první řádek doprostřed obrazovky, když je zobrazen karusel, jen když se vejde celý: řádek s více kartami, než se vejde, zůstane vlevo. Když na něj sjedete, vrátí se doleva."</string>
+    <string name="layout_hero_landing_centred_row_sub">"Umístí první řádek doprostřed obrazovky, když je zobrazen karusel."</string>
     <string name="performance_mode">Režim výkonu</string>
     <string name="performance_mode_desc">Odlehčí Nuvio na pomalejších zařízeních: bez rozostření, rozšiřujících se plakátů, trailerů na domovské obrazovce a pohyblivé grafiky, menší pozadí a aktualizace počkají, než přestanete procházet. Po vypnutí se vrátí vaše nastavení.</string>
     <string name="layout_turned_off_by_performance_mode">Vypnuto Režimem výkonu. Zapněte to zde, chcete-li to přesto používat.</string>

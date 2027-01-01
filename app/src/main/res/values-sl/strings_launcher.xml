@@ -364,7 +364,7 @@
     <string name="button_mapper_global_status_inactive_hint">"Ko je storitev za dostopnost izklopljena, dejanja gumbov delujejo samo v Nuvio. Izberite za odpiranje Androidovih nastavitev dostopnosti, da bodo delovala povsod."</string>
     <string name="button_mapper_global_status_inactive_value">"Nastavi"</string>
     <string name="layout_hero_landing">"Celozaslonski vrtiljak"</string>
-    <string name="layout_hero_landing_sub">"Stran Domov se odpre s celozaslonskim vrtiljakom, vaše vrstice pa pokukajo spodaj. Gor iz vrstic vas vrne nanj."</string>
+    <string name="layout_hero_landing_sub">"Stran Domov se odpre s celozaslonskim vrtiljakom, vaše vrstice pa pokukajo spodaj."</string>
     <string name="launcher_settings_section_apps_desc">"Vrstica aplikacij na strani Domov in stran Aplikacije: slog ploščic, velikost, ozadje in paket ikon."</string>
     <string name="launcher_settings_section_now_playing_desc">"Kaj prikazuje stran Domov, ko se kaj predvaja."</string>
     <plurals name="profile_idle_minutes">
@@ -418,7 +418,7 @@
     <string name="home_top_bar_weather">Vreme</string>
     <string name="launcher_settings_size_small">Majhno</string>
     <string name="layout_hero_landing_centred_row">"Prva vrsta na sredini pod vrtiljakom"</string>
-    <string name="layout_hero_landing_centred_row_sub">"Prvo vrsto postavi na sredino zaslona, dokler je prikazan vrtiljak, le če se prilega cela: vrsta z več karticami, kot jih gre na zaslon, ostane levo. Ko se spustite nanjo, zdrsne nazaj v levo."</string>
+    <string name="layout_hero_landing_centred_row_sub">"Prvo vrsto postavi na sredino zaslona, dokler je prikazan vrtiljak."</string>
     <string name="performance_mode">Način zmogljivosti</string>
     <string name="performance_mode_desc">Razbremeni Nuvio na počasnejših napravah: brez zameglitve, širjenja plakatov, napovednikov na domačem zaslonu in premikajočih se slik, manjša ozadja, posodobitve pa počakajo med brskanjem. Ob izklopu se vrnejo vaše nastavitve.</string>
     <string name="layout_turned_off_by_performance_mode">Izklopil ga je Način zmogljivosti. Vklopite ga tukaj, če ga želite vseeno uporabljati.</string>

@@ -25,4 +25,7 @@
     <string name="sharing_f_profile_theme_settings_sidebar_skin">সাইডবার: থিম</string>
     <string name="sharing_f_profile_theme_settings_menu_bar_skin">মেনু বার: থিম</string>
     <string name="sharing_f_profile_theme_settings_quick_settings_skin">কুইক সেটিংস: থিম</string>
+    <string name="look_about_classic">গাঢ়, অস্বচ্ছ প্যানেল</string>
+    <string name="look_about_glass">হালকা ঝাপসা স্বচ্ছ প্যানেল</string>
+    <string name="look_about_material">নরম প্যাস্টেল রং ও গোলাকার আকার</string>
 </resources>

@@ -54,6 +54,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -257,12 +258,14 @@ internal fun SettingsStandaloneScaffold(
     title: String,
     subtitle: String,
     classicContainer: Boolean = true,
+    /** The room left at the sides. */
+    sides: Dp = NuvioTheme.spacing.xxl,
     content: @Composable ColumnScope.() -> Unit
 ) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .padding(horizontal = NuvioTheme.spacing.xxl, vertical = NuvioTheme.spacing.xl)
+            .padding(horizontal = sides, vertical = NuvioTheme.spacing.xl)
     ) {
         SettingsWorkspaceSurface(
             modifier = Modifier
@@ -664,7 +667,9 @@ internal fun SettingsToggleRow(
     expandSubtitleOnFocus: Boolean = false
 ) {
     val contentAlpha = if (enabled) 1f else 0.4f
-    var tall by remember(subtitle) { mutableStateOf(false) } // Several lines: a pill's round ends would cut into them
+    var titleLines by remember(title) { mutableIntStateOf(1) }
+    var subtitleLines by remember(subtitle) { mutableIntStateOf(0) }
+    val tall = titleLines + subtitleLines > 3 // A pill's round ends would cut into them
     var isFocused by remember { mutableStateOf(false) }
 
     Card( // theme-check: ok: a Settings row, drawn in the chosen Settings style
@@ -711,6 +716,7 @@ internal fun SettingsToggleRow(
                         color = NuvioTheme.colors.TextPrimary.copy(alpha = contentAlpha),
                         maxLines = 3, // Beside the preview in Themes & Look they are narrow
                         overflow = TextOverflow.Ellipsis,
+                        onTextLayout = { titleLines = it.lineCount },
                         modifier = Modifier.weight(1f, fill = false)
                     )
                     if (titleTrailingIcon != null) {
@@ -731,7 +737,7 @@ internal fun SettingsToggleRow(
                         color = NuvioTheme.colors.TextSecondary.copy(alpha = contentAlpha),
                         maxLines = SETTINGS_SUBTITLE_LINES,
                         overflow = TextOverflow.Ellipsis,
-                        onTextLayout = { tall = it.lineCount > 2 }
+                        onTextLayout = { subtitleLines = it.lineCount }
                     )
                 }
             }
@@ -766,12 +772,16 @@ internal fun SettingsActionRow(
     leadingArtworkSize: Dp = NuvioTheme.spacing.xl,
     valueColor: Color = NuvioTheme.colors.TextSecondary,
     /** A logo that isn't an SVG. */
-    leadingPainter: androidx.compose.ui.graphics.painter.Painter? = null
+    leadingPainter: androidx.compose.ui.graphics.painter.Painter? = null,
+    /** Every value the row can have: with one too long to stand beside the text, each stands under it, so it stays put as it changes. */
+    values: List<String> = emptyList()
 ) {
     val contentAlpha = if (enabled) 1f else 0.4f
     // Beside the text on a narrow phone, a long value would squeeze it into a column of single words
-    val valueUnder = com.nuvio.tv.mobile.rememberIsMobileView() && !value.isNullOrBlank() && value.length > PHONE_VALUE_BESIDE
-    var tall by remember(subtitle) { mutableStateOf(false) } // Several lines: a pill's round ends would cut into them
+    val valueUnder = com.nuvio.tv.mobile.rememberIsMobileView() && !value.isNullOrBlank() && (values + value).any { it.length > PHONE_VALUE_BESIDE }
+    var titleLines by remember(title) { mutableIntStateOf(1) }
+    var subtitleLines by remember(subtitle) { mutableIntStateOf(0) }
+    val tall = titleLines + subtitleLines > 3 // A pill's round ends would cut into them
     var isFocused by remember { mutableStateOf(false) }
 
     Card( // theme-check: ok: a Settings row, drawn in the chosen Settings style
@@ -828,6 +838,7 @@ internal fun SettingsActionRow(
                         color = NuvioTheme.colors.TextPrimary.copy(alpha = contentAlpha),
                         maxLines = 3, // Beside the preview in Themes & Look they are narrow
                         overflow = TextOverflow.Ellipsis,
+                        onTextLayout = { titleLines = it.lineCount },
                         modifier = Modifier.weight(1f, fill = false)
                     )
                     if (titleTrailingIcon != null) {
@@ -848,7 +859,7 @@ internal fun SettingsActionRow(
                         color = NuvioTheme.colors.TextSecondary.copy(alpha = contentAlpha),
                         maxLines = SETTINGS_SUBTITLE_LINES,
                         overflow = TextOverflow.Ellipsis,
-                        onTextLayout = { tall = it.lineCount > 2 }
+                        onTextLayout = { subtitleLines = it.lineCount }
                     )
                 }
                 if (valueUnder) {

@@ -247,9 +247,9 @@
     <string name="iptv_settings_quality_badges">"画质标记"</string>
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"在你看过的频道旁显示 4K、FHD、HD 或 SD"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"信息栏显示帧率"</string>
-    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"全屏观看时在画面尺寸旁显示频道的流畅度（25、30、50 或 60 FPS）。适合看体育直播。"</string>
+    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"全屏观看时在画面尺寸旁显示频道的流畅度（25、30、50 或 60 FPS）。"</string>
     <string name="iptv_settings_guide_sports_background">"节目指南和体育背景"</string>
-    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"电视节目指南和体育中心后面的背景。跟随你的颜色主题，或选择一种应用图标颜色。"</string>
+    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">电视指南和体育的背景</string>
     <string name="iptv_settings_highlight_style">"高亮样式"</string>
     <string name="iptv_settings_how_the_selected_show_is_marked_an_outline">"所选节目的标示方式：边框，或用主题色填充"</string>
     <string name="iptv_settings_solid">"填充"</string>
@@ -353,7 +353,7 @@
     <string name="iptv_settings_home_screen_nuvio">"主屏幕和 Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Nuvio 主页中的 Live TV 行，以及菜单"</string>
     <string name="iptv_settings_card_shape">"卡片形状"</string>
-    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"与启动器的行一致：Google TV 和大多数启动器用宽，海报行用高，方形行用方形。每张卡片显示频道、正在播出的节目和结束时间。"</string>
+    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"与启动器的行一致：Google TV 和大多数启动器用宽，海报行用高，方形行用方形。"</string>
     <string name="iptv_settings_tall">"高"</string>
     <string name="iptv_settings_square">"方形"</string>
     <string name="iptv_settings_wide">"宽"</string>
@@ -747,7 +747,7 @@
     <string name="phone_menu_bar">"菜单栏"</string>
     <string name="phone_sync_menu_bar">"与电视同步菜单栏"</string>
     <string name="phone_app_bar">"情境菜单栏"</string>
-    <string name="phone_app_bar_sub">"在 nuTube 和音乐中，菜单栏显示该应用自己的主页、搜索和媒体库。Nuvio 的所有页面都在“菜单”中。按住主页或搜索可打开 Nuvio 的页面。"</string>
+    <string name="phone_app_bar_sub">"在 nuTube 和音乐中，菜单栏显示该应用自己的主页、搜索和媒体库。"</string>
     <string name="phone_nuvio_search">"Nuvio 搜索"</string>
     <string name="phone_nuvio_home">"Nuvio 主页"</string>
     <string name="phone_nuvio_library">"Nuvio 媒体库"</string>
@@ -1005,7 +1005,7 @@
     <string name="iptv_settings_modern_motion_light">轻量</string>
     <string name="iptv_settings_modern_motion_off">关</string>
     <string name="iptv_settings_modern_full_bar">全屏信息栏</string>
-    <string name="iptv_settings_modern_full_bar_summary">淡入淡出：在画面上渐显渐隐。面板：圆角面板。全宽：横跨整个屏幕的栏。</string>
+    <string name="iptv_settings_modern_full_bar_summary">淡入淡出：在画面上渐显渐隐。面板：圆角面板。</string>
     <string name="iptv_settings_modern_bar_fade">淡入淡出</string>
     <string name="iptv_settings_modern_bar_panel">面板</string>
     <string name="iptv_settings_modern_bar_full">全宽</string>
@@ -1021,6 +1021,9 @@
     <string name="phone_bar_expanded">"始终展开"</string>
     <string name="phone_bar_compact">"始终紧凑"</string>
     <string name="phone_bar_classic">"经典"</string>
-    <string name="phone_bar_try">"点击导航栏即可试用。"</string>
-    <string name="phone_bar_try_adaptive">"点击导航栏即可试用。滚动预览可体验自适应尺寸。"</string>
+    <string name="phone_bar_standard_about">"全宽，带名称"</string>
+    <string name="phone_bar_adaptive_about">"悬浮，向下滚动时名称会淡出"</string>
+    <string name="phone_bar_expanded_about">"悬浮，始终带名称"</string>
+    <string name="phone_bar_compact_about">"悬浮，仅图标"</string>
+    <string name="phone_bar_classic_about">"全宽，仅图标"</string>
 </resources>

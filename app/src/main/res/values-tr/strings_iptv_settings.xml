@@ -247,9 +247,9 @@
     <string name="iptv_settings_quality_badges">"Kalite rozetleri"</string>
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"İzlediğin kanalların yanında 4K, FHD, HD veya SD"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Bilgi çubuğunda kare hızı"</string>
-    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Tam ekranda görüntü boyutunun yanında kanalın ne kadar akıcı olduğunu (25, 30, 50 veya 60 FPS) gösterir. Canlı spor için kullanışlı."</string>
+    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Tam ekranda görüntü boyutunun yanında kanalın ne kadar akıcı olduğunu (25, 30, 50 veya 60 FPS) gösterir."</string>
     <string name="iptv_settings_guide_sports_background">"Rehber ve spor arka planı"</string>
-    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"TV rehberinin ve Spor bölümünün arkasındaki arka plan. Renk temanı izler ya da uygulama simgesi renklerinden birini seç."</string>
+    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">TV rehberi ve Spor\'un arkasında</string>
     <string name="iptv_settings_highlight_style">"Vurgu stili"</string>
     <string name="iptv_settings_how_the_selected_show_is_marked_an_outline">"Seçili programın nasıl işaretlendiği: bir çerçeve ya da tema renginle dolgu"</string>
     <string name="iptv_settings_solid">"Dolgu"</string>
@@ -353,7 +353,7 @@
     <string name="iptv_settings_home_screen_nuvio">"Ana ekran ve Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Nuvio ana sayfasındaki Canlı TV satırı ve menü"</string>
     <string name="iptv_settings_card_shape">"Kart şekli"</string>
-    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Başlatıcının satırına uydur: Google TV ve çoğu başlatıcı için Geniş, afiş satırları için Uzun, kare satırlar için Kare. Her kart kanalı, yayındakini ve ne zamana kadar olduğunu gösterir."</string>
+    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Başlatıcının satırına uydur: Google TV ve çoğu başlatıcı için Geniş, afiş satırları için Uzun, kare satırlar için Kare."</string>
     <string name="iptv_settings_tall">"Uzun"</string>
     <string name="iptv_settings_square">"Kare"</string>
     <string name="iptv_settings_wide">"Geniş"</string>
@@ -748,7 +748,7 @@
     <string name="phone_menu_bar">"Menü Çubuğu"</string>
     <string name="phone_sync_menu_bar">"Menü Çubuğunu TV ile Eşitle"</string>
     <string name="phone_app_bar">"Bağlamsal Menü Çubuğu"</string>
-    <string name="phone_app_bar_sub">"nuTube ve Müzik’te çubukta o uygulamanın ana sayfası, araması ve kitaplığı bulunur. Nuvio’nun tüm sayfaları Menü altındadır. Nuvio’nunkini açmak için ana sayfayı veya aramayı basılı tutun."</string>
+    <string name="phone_app_bar_sub">"nuTube ve Müzik’te çubukta o uygulamanın ana sayfası, araması ve kitaplığı bulunur."</string>
     <string name="phone_nuvio_search">"Nuvio Arama"</string>
     <string name="phone_nuvio_home">"Nuvio Ana Sayfası"</string>
     <string name="phone_nuvio_library">"Nuvio Kütüphanesi"</string>
@@ -1006,7 +1006,7 @@
     <string name="iptv_settings_modern_motion_light">Hafif</string>
     <string name="iptv_settings_modern_motion_off">Kapalı</string>
     <string name="iptv_settings_modern_full_bar">Tam ekran bilgi çubuğu</string>
-    <string name="iptv_settings_modern_full_bar_summary">Solma: görüntünün üzerinde belirip kaybolur. Panel: yuvarlak köşeli bir panel. Tam genişlik: ekran boyunca bir çubuk.</string>
+    <string name="iptv_settings_modern_full_bar_summary">Solma: görüntünün üzerinde belirip kaybolur. Panel: yuvarlak köşeli bir panel.</string>
     <string name="iptv_settings_modern_bar_fade">Solma</string>
     <string name="iptv_settings_modern_bar_panel">Panel</string>
     <string name="iptv_settings_modern_bar_full">Tam genişlik</string>
@@ -1022,6 +1022,9 @@
     <string name="phone_bar_expanded">"Her Zaman Genişletilmiş"</string>
     <string name="phone_bar_compact">"Her Zaman Sıkıştırılmış"</string>
     <string name="phone_bar_classic">"Klasik"</string>
-    <string name="phone_bar_try">"Denemek için çubuğa dokunun."</string>
-    <string name="phone_bar_try_adaptive">"Denemek için çubuğa dokunun. Uyarlanabilir boyutlandırmayı denemek için önizlemeyi kaydırın."</string>
+    <string name="phone_bar_standard_about">"Tam genişlik, adlarla"</string>
+    <string name="phone_bar_adaptive_about">"Yüzer, aşağı kaydırdıkça adları kaybolur"</string>
+    <string name="phone_bar_expanded_about">"Yüzer, her zaman adlarla"</string>
+    <string name="phone_bar_compact_about">"Yüzer, yalnızca simgeler"</string>
+    <string name="phone_bar_classic_about">"Tam genişlik, yalnızca simgeler"</string>
 </resources>

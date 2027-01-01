@@ -368,7 +368,7 @@
     <string name="button_mapper_global_status_inactive_hint">"Gdy usługa ułatwień dostępu jest wyłączona, przypisania działają w Nuvio. Wybierz, aby otworzyć ułatwienia dostępu Androida i używać ich wszędzie."</string>
     <string name="button_mapper_global_status_inactive_value">"Skonfiguruj"</string>
     <string name="layout_hero_landing">"Pełna karuzela wyróżnionych"</string>
-    <string name="layout_hero_landing_sub">"Ekran główny otwiera się pełnoekranową karuzelą, a rzędy wystają pod nią. Góra z rzędów wraca do niej."</string>
+    <string name="layout_hero_landing_sub">"Ekran główny otwiera się pełnoekranową karuzelą, a rzędy wystają pod nią."</string>
     <string name="launcher_settings_section_apps_desc">"Rząd aplikacji na ekranie głównym i strona Aplikacje: styl, rozmiar, tło i pakiet ikon."</string>
     <string name="launcher_settings_section_now_playing_desc">"Co pokazuje ekran główny, gdy coś gra."</string>
     <plurals name="apps_hidden_note">
@@ -418,7 +418,7 @@
     <string name="home_top_bar_weather">Pogoda</string>
     <string name="launcher_settings_size_small">Mały</string>
     <string name="layout_hero_landing_centred_row">"Wyśrodkuj pierwszy rząd pod karuzelą"</string>
-    <string name="layout_hero_landing_centred_row_sub">"Umieszcza pierwszy rząd na środku ekranu, gdy widać karuzelę, tylko jeśli mieści się cały: rząd z większą liczbą kart niż się mieści zostaje po lewej. Wraca na lewo, gdy do niego zejdziesz."</string>
+    <string name="layout_hero_landing_centred_row_sub">"Umieszcza pierwszy rząd na środku ekranu, gdy widać karuzelę."</string>
     <string name="performance_mode">Tryb wydajności</string>
     <string name="performance_mode_desc">Odciąża Nuvio na wolniejszych urządzeniach: bez rozmycia, rozszerzających się plakatów, zwiastunów na ekranie głównym i ruchomej grafiki, mniejsze tła, a aktualizacje czekają, gdy przeglądasz. Po wyłączeniu wracają twoje ustawienia.</string>
     <string name="layout_turned_off_by_performance_mode">Wyłączone przez Tryb wydajności. Włącz tutaj, aby mimo to używać.</string>

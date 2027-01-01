@@ -39,8 +39,6 @@ internal val SubtitleSettingsOutlineColors = listOf(
 internal fun PlaybackSubtitleLookSection(settings: PlayerSettings, onUpdate: PlaybackSettingsUpdate, onOpenDialog: (PlaybackDialog) -> Unit) {
     val style = settings.subtitleStyle
     val enabled = settings.playerPreference != PlayerPreference.EXTERNAL
-
-    SettingsSectionLabel(text = stringResource(R.string.playback_section_subtitles))
     SettingsActionRow(
         title = stringResource(R.string.sub_appearance),
         subtitle = stringResource(R.string.sub_appearance_desc),

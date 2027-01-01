@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_settings_modern_size">Dimensiunea interfeței</string>
-    <string name="iptv_settings_modern_size_summary">Mărește sau micșorează împreună tot noul design TV în direct și Sport, pentru orice ecran sau vedere. Nimic nu e tăiat.</string>
+    <string name="iptv_settings_modern_size_summary">Mărește sau micșorează TV în direct și Sport</string>
     <string name="iptv_settings_modern_size_compact">Compact</string>
     <string name="iptv_settings_modern_size_default">Implicit</string>
     <string name="iptv_settings_modern_size_large">Mare</string>

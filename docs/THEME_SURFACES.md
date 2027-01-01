@@ -7,7 +7,7 @@ Beside these, every screen's plain colours (`NuvioTheme.colors`, `Mui`) follow t
 
 ## Panels
 
-The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 91 in 62 files.
+The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 92 in 63 files.
 
 - `./`
   - `MainSidebarLegacy.kt`
@@ -76,10 +76,11 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `ProfileSelectionEditor.kt` ×2
 - `ui/screens/settings/`
   - `LicensesAttributionsScreen.kt`
+  - `PreviewMenus.kt` ×2
   - `SettingsDesignSystem.kt`
   - `SupportersContributorsScreen.kt`
   - `ThemeCloseUp.kt`
-  - `ThemeHome.kt` ×3
+  - `ThemeHome.kt` ×2
   - `ThemeSamplePage.kt`
 - `ui/screens/stream/`
   - `StreamScreenCard.kt`
@@ -94,7 +95,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 330 in 198 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 329 in 197 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -250,7 +251,6 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `IconPackPickerDialog.kt`
   - `LauncherClockWeatherSettings.kt`
   - `LauncherDeviceTools.kt` ×2
-  - `LayoutCardSettings.kt`
   - `ListChannelsDialog.kt`
   - `LiveTvPrivatePlaylistsSettings.kt`
   - `LiveTvSettingsContent.kt`
@@ -467,7 +467,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Highlight
 
-Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 94 in 62 files.
+Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 93 in 62 files.
 
 - `livetv/mui/`
   - `MuiKit.kt`
@@ -528,7 +528,7 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
   - `DebridSettingsAuth.kt`
   - `DebridSettingsDialogs.kt`
   - `DiagnosticsCard.kt`
-  - `LayoutCardSettings.kt` ×2
+  - `LayoutCardSettings.kt`
   - `LayoutHomeSettings.kt`
   - `LicensesAttributionsScreen.kt`
   - `MDBListSettingsScreen.kt` ×2
@@ -713,12 +713,13 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
   - `OnDemandHomeScreen.kt`
 - `livetv/record/`
   - `RecordingsScreen.kt`
+- `livetv/ui/`
+  - `LiveTvGuidePhoneList.kt`
 - `mobile/`
   - `MobileFolderPage.kt`
 - `ui/screens/home/`
   - `AppsRowBackdrop.kt`
 - `ui/screens/settings/`
-  - `LookPreview.kt`
   - `ThemeHome.kt`
 - `ui/theme/`
   - `Color.kt`
@@ -737,7 +738,7 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 180 in 83 files.
+Other values of the theme (`NuvioTheme.skin`). 179 in 84 files.
 
 - `./`
   - `MainSidebarLegacy.kt`
@@ -824,12 +825,13 @@ Other values of the theme (`NuvioTheme.skin`). 180 in 83 files.
   - `PictureBrowserDialog.kt`
   - `PlaybackAutoPlaySettings.kt` ×3
   - `PlaybackBufferNetworkSettings.kt` ×2
+  - `PreviewMenus.kt`
   - `ProfileIdleSettingsSection.kt`
   - `SettingsDesignSystem.kt` ×7
   - `SubtitleFontPicker.kt` ×2
-  - `ThemeCloseUp.kt` ×3
+  - `ThemeCloseUp.kt` ×4
   - `ThemeColorPicker.kt`
-  - `ThemeHome.kt` ×5
+  - `ThemeHome.kt` ×2
   - `ThemePickerSettings.kt`
   - `ThemeSamplePage.kt`
   - `TopBarEditor.kt` ×6

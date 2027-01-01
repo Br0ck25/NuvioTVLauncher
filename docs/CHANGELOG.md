@@ -46,6 +46,17 @@ Everything since 1.3.0-beta.3.
 - Themes & Look on phones: the back arrow stands beside the title on every part's page, and the address on Add or Make a Theme can be tapped.
 - Themes & Look on phones: a Menu Bar tile has the Navigation Bar style and the Contextual Menu Bar.
 - Themes & Look: Settings, the Sidebar, Quick Settings and a phone's Menu Bar can each follow your theme (Same as Main Theme) or have one of their own, and Use One Theme Everywhere sets them all back.
+- Themes & Look: on phone and TV, each page's preview now shows an example of the setting you just changed, close up, with a line around it.
+- Themes & Look: every group of settings has its own titled card, so you can tell which settings are about Continue Watching, posters or other pages, and the long descriptions are short now.
+- Themes & Look: poster width, corners and the depth effect are sliders on the page itself, the preview follows each step, and the page you set card sizes for is the one it shows.
+- Themes & Look on phones: the menu bar styles are on the Menu Bar page with a line on what each does, and the preview acts out Adaptive: the page scrolls, the names fade and the bar shrinks.
+- Themes & Look: the preview shows a Guide & Sports Background in stronger colors with its name, and Episode Options Overlay is now Episode Menu Background, with a clearer preview.
+- Your Custom Color and Your Custom Gradient are laid out for a phone.
+- Themes & Look on phones: the theme you pick shows in one big picture, with what sets it apart in a few words, and the other themes small under it.
+- App Icon & Banner: with "LAUNCHER Follows Icon Color" on, the preview and the logo in the menu show the color at once.
+- Live TV & Sports look, on phones: the background, darkness and size no longer jump to another place as you tap through them, and settings that do nothing on an upright phone are left out.
+- Live TV on phones: the guide shows the background you picked.
+- Subtitle Appearance on phones: the preview is at the top and the settings have the full width.
 - Settings, sidebar: Sidebar Glass is now part of the sidebar's Theme: pick Glass, Light Glass, or Classic for a solid one. Your sidebar looks as it did.
 - Settings: AMOLED Mode and Pure Black Surfaces are now one choice, AMOLED Black: Off, Pages or Everything.
 - Settings, sidebar: Hide Floating Pill and Collapse Sidebar are now Hide Sidebar, and the two line switches are now Divider Lines. The menu always shrinks to fit, so that switch is gone.

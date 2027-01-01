@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_settings_modern_size">Veľkosť rozhrania</string>
-    <string name="iptv_settings_modern_size_summary">Zväčší alebo zmenší celý nový dizajn živej TV a Športu pre akúkoľvek obrazovku aj zrak. Nič sa neoreže.</string>
+    <string name="iptv_settings_modern_size_summary">Zväčší alebo zmenší Živú TV a Šport</string>
     <string name="iptv_settings_modern_size_compact">Kompaktné</string>
     <string name="iptv_settings_modern_size_default">Predvolené</string>
     <string name="iptv_settings_modern_size_large">Veľké</string>

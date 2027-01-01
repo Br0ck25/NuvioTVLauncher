@@ -60,7 +60,6 @@
     <string name="nutube_voice_search">"Hlasové vyhľadávanie"</string>
     <string name="nutube_card_size">"Veľkosť kariet"</string>
     <string name="nutube_card_size_desc">"Aké veľké sú karty videí na stránkach nuTube"</string>
-    <string name="nutube_card_size_home">"Rovnako ako na Domov"</string>
     <string name="nutube_error_unavailable">"Toto sa teraz nepodarilo načítať z YouTube. Skúste to o chvíľu znova."</string>
     <string name="nutube_shown_again">"%1$s sa znova zobrazuje."</string>
     <string name="nutube_remove_from_this_playlist">"Odstrániť z tohto playlistu"</string>

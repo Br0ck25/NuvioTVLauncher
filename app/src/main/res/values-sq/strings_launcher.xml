@@ -363,7 +363,7 @@
     <string name="button_mapper_global_status_inactive_hint">"Kur shërbimi i qasshmërisë është joaktiv, veprimet e butonave punojnë brenda Nuvio. Zgjidh për të hapur cilësimet e qasshmërisë të Android që të punojnë kudo."</string>
     <string name="button_mapper_global_status_inactive_value">"Konfiguro"</string>
     <string name="layout_hero_landing">"Karusel në ekran të plotë"</string>
-    <string name="layout_hero_landing_sub">"Faqja kryesore hapet me një karusel në ekran të plotë dhe rreshtat e tu duken poshtë. Lart nga rreshtat të kthen te ai."</string>
+    <string name="layout_hero_landing_sub">"Faqja kryesore hapet me një karusel në ekran të plotë dhe rreshtat e tu duken poshtë."</string>
     <string name="launcher_settings_section_apps_desc">"Rreshti i aplikacioneve te Faqja kryesore dhe faqja e aplikacioneve: stili, madhësia, sfondi dhe paketa e ikonave."</string>
     <string name="launcher_settings_section_now_playing_desc">"Çfarë shfaq Faqja kryesore kur diçka po luhet."</string>
     <string name="now_playing_next">"Tjetra"</string>
@@ -412,7 +412,7 @@
     <string name="home_top_bar_weather">Moti</string>
     <string name="launcher_settings_size_small">E vogël</string>
     <string name="layout_hero_landing_centred_row">"Qendro rreshtin e parë nën karusel"</string>
-    <string name="layout_hero_landing_centred_row_sub">"E vendos rreshtin e parë në mes të ekranit kur shfaqet karuseli, vetëm kur e gjithë rreshti zë vend: një rresht me më shumë karta sesa ka vend mbetet majtas. Kthehet majtas kur zbret tek ai."</string>
+    <string name="layout_hero_landing_centred_row_sub">"E vendos rreshtin e parë në mes të ekranit kur shfaqet karuseli."</string>
     <string name="performance_mode">Modaliteti i performancës</string>
     <string name="performance_mode_desc">E lehtëson Nuvio-n në pajisje të ngadalta: pa turbullim, postera që zgjerohen, trailerë në faqen kryesore apo pamje lëvizëse, sfonde më të vogla dhe përditësimet presin ndërsa shfleton. Cilësimet e tua kthehen kur fiket.</string>
     <string name="layout_turned_off_by_performance_mode">Çaktivizuar nga Modaliteti i performancës. Aktivizojeni këtu për ta përdorur gjithsesi.</string>

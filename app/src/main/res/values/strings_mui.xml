@@ -7,7 +7,7 @@
     <string name="mui_shorter_recording">Shorter recording</string>
     <string name="mui_longer_recording">Longer recording</string>
     <string name="iptv_settings_modern_size">Interface Size</string>
-    <string name="iptv_settings_modern_size_summary">Makes everything in the redesigned Live TV and Sports bigger or smaller together, for any screen or eyesight. Nothing is cut off.</string>
+    <string name="iptv_settings_modern_size_summary">Makes Live TV and Sports bigger or smaller</string>
     <string name="iptv_settings_modern_size_compact">Compact</string>
     <string name="iptv_settings_modern_size_default">Default</string>
     <string name="iptv_settings_modern_size_large">Large</string>

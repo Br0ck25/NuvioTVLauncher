@@ -65,7 +65,7 @@ internal fun ThemeCloseUp(modifier: Modifier = Modifier, look: HomeLook = HomeLo
             Choices(Modifier.fillMaxWidth(), DpOffset(NuvioTheme.spacing.lg, PHONE_MENU_TOP), DpSize(PHONE_WIDTH.dp / PHONE_CLOSER, PHONE_FILM))
             Strip(2)
         }
-        InOwnTheme(look, SkinPiece.MENU_BAR) { BottomBar(look, Modifier.align(Alignment.BottomCenter)) }
+        InOwnTheme(look.ownSkins, SkinPiece.MENU_BAR) { BottomBar(look.bar, Modifier.align(Alignment.BottomCenter)) }
         return@MiniScreen
     }
     Row(Modifier.fillMaxSize().padding(NuvioTheme.spacing.lg), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)) {
@@ -74,6 +74,29 @@ internal fun ThemeCloseUp(modifier: Modifier = Modifier, look: HomeLook = HomeLo
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xl)) {
             Choices(Modifier.fillMaxWidth(), DpOffset(SIDEBAR_WIDTH + NuvioTheme.spacing.lg * 2, NuvioTheme.spacing.lg), film)
             Strip(3)
+        }
+    }
+}
+
+/** The theme picked, on a phone: a wide window that is read at its own size. */
+@Composable
+internal fun ThemeWindow(modifier: Modifier) = MiniScreen(modifier, phone = true, tall = WINDOW_TALL) {
+    val film = DpSize(PHONE_WIDTH.dp, WINDOW_TALL.dp)
+    Scenery(ThemeColors.Violet, ThemeColors.Rose, ThemeColors.Amber, Modifier.fillMaxSize(), sunAt = SUN_AT)
+    Choices(Modifier.padding(NuvioTheme.spacing.lg).fillMaxWidth(), DpOffset(NuvioTheme.spacing.lg, NuvioTheme.spacing.lg), film)
+}
+
+/** A theme small enough to stand beside the others: one panel over a picture, with a highlighted row and one at rest. */
+@Composable
+internal fun ThemeThumb(modifier: Modifier) = MiniScreen(modifier, phone = true, closer = THUMB_CLOSER, tall = THUMB_TALL) {
+    Scenery(ThemeColors.Violet, ThemeColors.Rose, ThemeColors.Amber, Modifier.fillMaxSize(), sunAt = SUN_AT)
+    Column(
+        Modifier.padding(NuvioTheme.spacing.md).fillMaxWidth()
+            .overFilm(RoundedCornerShape(NuvioTheme.skin.parts.dialogCorner), DpOffset(NuvioTheme.spacing.md, NuvioTheme.spacing.md), DpSize(PHONE_WIDTH.dp / THUMB_CLOSER, THUMB_TALL.dp)).padding(NuvioTheme.spacing.md),
+        Arrangement.spacedBy(NuvioTheme.spacing.sm)
+    ) {
+        repeat(2) { i ->
+            Row(Modifier.fillMaxWidth().nuvioRowLook(i == 0, rest = NuvioTheme.colors.BackgroundCard).padding(NuvioTheme.spacing.sm), Arrangement.End) { NuvioSwitch(i == 0) }
         }
     }
 }
@@ -158,6 +181,9 @@ private fun Modifier.overFilm(shape: Shape, at: DpOffset, film: DpSize): Modifie
 
 private const val TV_CLOSER = 1.5f
 private const val PHONE_CLOSER = 1.1f
+private const val WINDOW_TALL = 240f
+private const val THUMB_CLOSER = 2.1f
+private const val THUMB_TALL = 132f
 private const val SUN_AT = 0.32f
 private val SIDEBAR_WIDTH = 148.dp
 private val PHONE_FILM = 420.dp

@@ -366,7 +366,7 @@
     <string name="button_mapper_global_status_inactive_hint">"Khi dịch vụ Trợ năng đang tắt, gán nút chỉ hoạt động trong Nuvio. Chọn để mở cài đặt Trợ năng của Android và dùng ở mọi nơi."</string>
     <string name="button_mapper_global_status_inactive_value">"Cấu hình"</string>
     <string name="layout_hero_landing">"Băng chuyền nổi bật toàn màn hình"</string>
-    <string name="layout_hero_landing_sub">"Trang chủ mở bằng băng chuyền nổi bật toàn màn hình, các hàng của bạn ló ra bên dưới. Nhấn Lên từ các hàng để quay lại."</string>
+    <string name="layout_hero_landing_sub">"Trang chủ mở bằng băng chuyền nổi bật toàn màn hình, các hàng của bạn ló ra bên dưới."</string>
     <string name="launcher_settings_section_apps_desc">"Hàng ứng dụng trên Trang chủ và trang ứng dụng: kiểu ô, kích cỡ, nền và gói biểu tượng."</string>
     <string name="launcher_settings_section_now_playing_desc">"Trang chủ hiện gì khi đang phát nội dung."</string>
     <string name="now_playing_next">"Tiếp theo"</string>
@@ -409,7 +409,7 @@
     <string name="home_top_bar_weather">Thời tiết</string>
     <string name="launcher_settings_size_small">Nhỏ</string>
     <string name="layout_hero_landing_centred_row">"Căn giữa hàng đầu tiên dưới băng chuyền"</string>
-    <string name="layout_hero_landing_centred_row_sub">"Đặt hàng đầu tiên ở giữa màn hình khi băng chuyền đang hiện, chỉ khi cả hàng vừa màn hình: hàng có nhiều thẻ hơn chỗ trống vẫn nằm bên trái. Hàng trượt về bên trái khi bạn đi xuống đó."</string>
+    <string name="layout_hero_landing_centred_row_sub">"Đặt hàng đầu tiên ở giữa màn hình khi băng chuyền đang hiện."</string>
     <string name="performance_mode">Chế độ hiệu năng</string>
     <string name="performance_mode_desc">Giúp Nuvio nhẹ hơn trên thiết bị chậm: không làm mờ, không phóng to áp phích, không phát trailer trên Trang chủ hay hình động, nền nhỏ hơn và cập nhật đợi khi bạn đang duyệt. Cài đặt của bạn trở lại khi tắt.</string>
     <string name="layout_turned_off_by_performance_mode">Bị tắt bởi Chế độ hiệu năng. Bật tại đây để vẫn sử dụng.</string>

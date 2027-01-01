@@ -193,7 +193,6 @@
     <string name="nutube_voice_search">"Wyszukiwanie głosowe"</string>
     <string name="nutube_card_size">"Rozmiar kart"</string>
     <string name="nutube_card_size_desc">"Wielkość kart filmów na stronach nuTube"</string>
-    <string name="nutube_card_size_home">"Jak na ekranie głównym"</string>
     <string name="nutube_error_unavailable">"Nie udało się teraz wczytać tego z YouTube. Spróbuj ponownie za chwilę."</string>
     <string name="nutube_shown_again">"Znów pokazywane: %1$s."</string>
     <string name="nutube_remove_from_this_playlist">"Usuń z tej playlisty"</string>

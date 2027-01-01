@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_settings_modern_size">Veličina sučelja</string>
-    <string name="iptv_settings_modern_size_summary">Povećava ili smanjuje cijeli novi dizajn TV-a uživo i Sporta za svaki zaslon i vid. Ništa se ne odrezuje.</string>
+    <string name="iptv_settings_modern_size_summary">Povećava ili smanjuje TV uživo i Sport</string>
     <string name="iptv_settings_modern_size_compact">Zbijeno</string>
     <string name="iptv_settings_modern_size_default">Zadano</string>
     <string name="iptv_settings_modern_size_large">Veliko</string>

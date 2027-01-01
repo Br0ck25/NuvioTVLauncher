@@ -25,4 +25,7 @@
     <string name="sharing_f_profile_theme_settings_sidebar_skin">סרגל צד: ערכת נושא</string>
     <string name="sharing_f_profile_theme_settings_menu_bar_skin">סרגל תפריט: ערכת נושא</string>
     <string name="sharing_f_profile_theme_settings_quick_settings_skin">הגדרות מהירות: ערכת נושא</string>
+    <string name="look_about_classic">לוחות כהים ואטומים</string>
+    <string name="look_about_glass">לוחות שקופים עם טשטוש עדין</string>
+    <string name="look_about_material">צבעי פסטל רכים וצורות עגולות יותר</string>
 </resources>

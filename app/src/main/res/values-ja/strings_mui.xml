@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_settings_modern_size">画面表示のサイズ</string>
-    <string name="iptv_settings_modern_size_summary">新しいライブTVとスポーツ画面全体を、画面や視力に合わせて一括で拡大・縮小します。何も切れません。</string>
+    <string name="iptv_settings_modern_size_summary">ライブTVとスポーツを大きく、または小さくします</string>
     <string name="iptv_settings_modern_size_compact">コンパクト</string>
     <string name="iptv_settings_modern_size_default">標準</string>
     <string name="iptv_settings_modern_size_large">大</string>

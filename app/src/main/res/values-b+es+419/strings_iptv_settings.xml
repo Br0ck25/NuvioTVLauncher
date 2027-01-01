@@ -322,9 +322,9 @@
     <string name="iptv_settings_quality_badges">"Insignias de calidad"</string>
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"4K, FHD, HD o SD junto a los canales que viste"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Frecuencia de fotogramas en la barra de información"</string>
-    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Muestra la fluidez del canal (25, 30, 50 o 60 FPS) junto al tamaño de imagen al ver en pantalla completa. Útil para deportes en vivo."</string>
+    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Muestra la fluidez del canal (25, 30, 50 o 60 FPS) junto al tamaño de imagen al ver en pantalla completa."</string>
     <string name="iptv_settings_guide_sports_background">"Fondo de la guía y Deportes"</string>
-    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"El fondo detrás de la guía de TV y el centro de Deportes. Sigue tu tema de color, o elige uno de los colores del ícono de la app."</string>
+    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">Detrás de la guía de TV y Deportes</string>
     <string name="iptv_settings_highlight_style">"Estilo de resaltado"</string>
     <string name="iptv_settings_how_the_selected_show_is_marked_an_outline">"Cómo se marca el programa seleccionado: con contorno o relleno con el color de tu tema"</string>
     <string name="iptv_settings_24_hour_clock">"Reloj de 24 horas"</string>
@@ -421,7 +421,7 @@
     <string name="iptv_settings_home_screen_nuvio">"Pantalla de inicio y Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"La fila de Live TV en el inicio de Nuvio y el menú"</string>
     <string name="iptv_settings_card_shape">"Forma de tarjeta"</string>
-    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Iguala la fila de tu launcher: Ancha para Google TV y la mayoría, Alta para filas de pósteres, Cuadrada para filas cuadradas. Cada tarjeta muestra el canal, lo que dan y hasta cuándo."</string>
+    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Iguala la fila de tu launcher: Ancha para Google TV y la mayoría, Alta para filas de pósteres, Cuadrada para filas cuadradas."</string>
     <string name="iptv_settings_tall">"Alta"</string>
     <string name="iptv_settings_row_inside_nuvio_s_home_page">"Fila en el inicio de Nuvio"</string>
     <string name="iptv_settings_live_tv_row_on_the_home_screen">"Fila de Live TV en Inicio"</string>
@@ -780,7 +780,7 @@
     <string name="phone_menu_bar">"Barra de menú"</string>
     <string name="phone_sync_menu_bar">"Sincronizar barra de menú con la TV"</string>
     <string name="phone_app_bar">"Barra de menú contextual"</string>
-    <string name="phone_app_bar_sub">"En nuTube y Música, la barra tiene Inicio, Buscar y Biblioteca de esa app. Todas las páginas de Nuvio están en Menú. Mantén presionado Inicio o Buscar para abrir los de Nuvio."</string>
+    <string name="phone_app_bar_sub">"En nuTube y Música, la barra tiene Inicio, Buscar y Biblioteca de esa app."</string>
     <string name="phone_nuvio_search">"Búsqueda de Nuvio"</string>
     <string name="phone_nuvio_home">"Inicio de Nuvio"</string>
     <string name="phone_nuvio_library">"Biblioteca de Nuvio"</string>
@@ -830,6 +830,9 @@
     <string name="phone_bar_expanded">"Siempre expandida"</string>
     <string name="phone_bar_compact">"Siempre compacta"</string>
     <string name="phone_bar_classic">"Clásica"</string>
-    <string name="phone_bar_try">"Toca la barra para probarla."</string>
-    <string name="phone_bar_try_adaptive">"Toca la barra para probarla. Desplaza la vista previa para probar el tamaño adaptativo."</string>
+    <string name="phone_bar_standard_about">"A todo lo ancho, con nombres"</string>
+    <string name="phone_bar_adaptive_about">"Flota, y sus nombres se desvanecen al bajar"</string>
+    <string name="phone_bar_expanded_about">"Flota, siempre con nombres"</string>
+    <string name="phone_bar_compact_about">"Flota, solo iconos"</string>
+    <string name="phone_bar_classic_about">"A todo lo ancho, solo iconos"</string>
 </resources>

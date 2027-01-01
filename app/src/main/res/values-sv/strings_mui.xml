@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_settings_modern_size">Gränssnittets storlek</string>
-    <string name="iptv_settings_modern_size_summary">Gör allt i nya Live-tv och Sport större eller mindre på en gång, för alla skärmar och ögon. Inget klipps bort.</string>
+    <string name="iptv_settings_modern_size_summary">Gör Live-TV och Sport större eller mindre</string>
     <string name="iptv_settings_modern_size_compact">Kompakt</string>
     <string name="iptv_settings_modern_size_default">Standard</string>
     <string name="iptv_settings_modern_size_large">Stor</string>

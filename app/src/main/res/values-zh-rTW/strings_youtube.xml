@@ -62,7 +62,6 @@
     <string name="nutube_voice_search">"語音搜尋"</string>
     <string name="nutube_card_size">"卡片大小"</string>
     <string name="nutube_card_size_desc">"nuTube 頁面上影片卡片的大小"</string>
-    <string name="nutube_card_size_home">"與首頁相同"</string>
     <string name="nutube_error_unavailable">"目前無法從 YouTube 載入此內容。請稍後再試。"</string>
     <string name="nutube_shown_again">"已重新顯示 %1$s。"</string>
     <string name="nutube_remove_from_this_playlist">"從此播放清單中移除"</string>

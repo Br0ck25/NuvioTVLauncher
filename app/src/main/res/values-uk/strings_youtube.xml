@@ -60,7 +60,6 @@
     <string name="nutube_voice_search">"Голосовий пошук"</string>
     <string name="nutube_card_size">"Розмір карток"</string>
     <string name="nutube_card_size_desc">"Розмір карток відео на сторінках nuTube"</string>
-    <string name="nutube_card_size_home">"Як на Головній"</string>
     <string name="nutube_error_unavailable">"Зараз не вдалося завантажити це з YouTube. Спробуйте за мить."</string>
     <string name="nutube_shown_again">"%1$s знову показується."</string>
     <string name="nutube_remove_from_this_playlist">"Вилучити з цього плейлиста"</string>

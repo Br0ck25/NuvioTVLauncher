@@ -365,7 +365,7 @@
     <string name="button_mapper_global_status_inactive_hint">"Kým je služba dostupnosti vypnutá, mapovania fungujú len v Nuviu. Výberom otvoríte dostupnosť Androidu a zapnete ich všade."</string>
     <string name="button_mapper_global_status_inactive_value">"Nastaviť"</string>
     <string name="layout_hero_landing">"Karusel na celú obrazovku"</string>
-    <string name="layout_hero_landing_sub">"Domov sa otvorí karuselom na celú obrazovku a vaše riadky vykúkajú zospodu. Hore z riadkov sa k nemu vrátite."</string>
+    <string name="layout_hero_landing_sub">"Domov sa otvorí karuselom na celú obrazovku a vaše riadky vykúkajú zospodu."</string>
     <string name="launcher_settings_section_apps_desc">"Riadok aplikácií na Domov a stránka aplikácií: štýl dlaždíc, veľkosť, pozadie a balík ikon."</string>
     <string name="launcher_settings_section_now_playing_desc">"Čo ukazuje Domov, kým niečo hrá."</string>
     <string name="now_playing_next">"Ďalej"</string>
@@ -418,7 +418,7 @@
     <string name="home_top_bar_weather">Počasie</string>
     <string name="launcher_settings_size_small">Malé</string>
     <string name="layout_hero_landing_centred_row">"Vycentrovať prvý riadok pod karuselom"</string>
-    <string name="layout_hero_landing_centred_row_sub">"Umiestni prvý riadok do stredu obrazovky, kým je zobrazený karusel, iba ak sa zmestí celý: riadok s viacerými kartami, než sa zmestí, zostane vľavo. Keď naň zídete, vráti sa doľava."</string>
+    <string name="layout_hero_landing_centred_row_sub">"Umiestni prvý riadok do stredu obrazovky, kým je zobrazený karusel."</string>
     <string name="performance_mode">Režim výkonu</string>
     <string name="performance_mode_desc">Odľahčí Nuvio na pomalších zariadeniach: bez rozostrenia, rozširujúcich sa plagátov, trailerov na domovskej obrazovke a pohyblivej grafiky, menšie pozadia a aktualizácie počkajú, kým neprestanete prechádzať. Po vypnutí sa vrátia vaše nastavenia.</string>
     <string name="layout_turned_off_by_performance_mode">Vypnuté Režimom výkonu. Zapnite to tu, ak to chcete napriek tomu používať.</string>

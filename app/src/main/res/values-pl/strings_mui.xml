@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_settings_modern_size">Rozmiar interfejsu</string>
-    <string name="iptv_settings_modern_size_summary">Powiększa lub zmniejsza cały nowy wygląd TV na żywo i Sportu, pod każdy ekran i wzrok. Nic nie jest ucinane.</string>
+    <string name="iptv_settings_modern_size_summary">Powiększa lub zmniejsza TV na żywo i Sport</string>
     <string name="iptv_settings_modern_size_compact">Kompaktowy</string>
     <string name="iptv_settings_modern_size_default">Domyślny</string>
     <string name="iptv_settings_modern_size_large">Duży</string>

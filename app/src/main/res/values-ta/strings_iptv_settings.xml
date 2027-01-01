@@ -275,9 +275,9 @@
     <string name="iptv_settings_quality_badges">"தர பேட்ஜ்கள்"</string>
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"நீங்கள் பார்த்த சேனல்களுக்கு அடுத்து 4K, FHD, HD அல்லது SD"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"தகவல் பட்டையில் ஃப்ரேம் வீதம்"</string>
-    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"முழுத் திரையில் பார்க்கும் போது பட அளவுக்கு அடுத்து சேனல் எவ்வளவு மென்மையானது (25, 30, 50 அல்லது 60 FPS) என்பதைக் காட்டுகிறது. நேரடி விளையாட்டுக்கு உதவும்."</string>
+    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"முழுத் திரையில் பார்க்கும் போது பட அளவுக்கு அடுத்து சேனல் எவ்வளவு மென்மையானது (25, 30, 50 அல்லது 60 FPS) என்பதைக் காட்டுகிறது."</string>
     <string name="iptv_settings_guide_sports_background">"வழிகாட்டி &amp; விளையாட்டு பின்னணி"</string>
-    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"டிவி வழிகாட்டி மற்றும் விளையாட்டு மையத்தின் பின்னால் உள்ள பின்னணி. உங்கள் நிற தீமைப் பின்பற்றுகிறது, அல்லது ஆப் ஐகான் நிறங்களில் ஒன்றைத் தேர்ந்தெடுக்கவும்."</string>
+    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">டிவி வழிகாட்டிக்கும் விளையாட்டுக்கும் பின்னால்</string>
     <string name="iptv_settings_highlight_style">"சிறப்பிப்பு பாணி"</string>
     <string name="iptv_settings_how_the_selected_show_is_marked_an_outline">"தேர்ந்தெடுக்கப்பட்ட நிகழ்ச்சி எப்படிக் குறிக்கப்படுகிறது: ஒரு வெளிவரை, அல்லது உங்கள் தீம் நிறத்தால் நிரப்பப்பட்டது"</string>
     <string name="iptv_settings_solid">"திடமானது"</string>
@@ -378,7 +378,7 @@
     <string name="iptv_settings_home_screen_nuvio">"முகப்புத் திரை &amp; Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Nuvio-இன் முகப்புப் பக்கத்திற்குள் உள்ள Live TV வரிசையும் மெனுவும்"</string>
     <string name="iptv_settings_card_shape">"அட்டை வடிவம்"</string>
-    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"உங்கள் லாஞ்சரின் வரிசையுடன் பொருத்தவும்: Google TV மற்றும் பெரும்பாலான லாஞ்சர்களுக்கு அகலம், போஸ்டர் வரிசைகளுக்கு உயரம், சதுர வரிசைகளுக்கு சதுரம். ஒவ்வொரு அட்டையும் சேனல், தற்போது என்ன ஒளிபரப்பாகிறது மற்றும் எது வரை என்பதைக் காட்டுகிறது."</string>
+    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"உங்கள் லாஞ்சரின் வரிசையுடன் பொருத்தவும்: Google TV மற்றும் பெரும்பாலான லாஞ்சர்களுக்கு அகலம், போஸ்டர் வரிசைகளுக்கு உயரம், சதுர வரிசைகளுக்கு சதுரம்."</string>
     <string name="iptv_settings_tall">"உயரம்"</string>
     <string name="iptv_settings_square">"சதுரம்"</string>
     <string name="iptv_settings_wide">"அகலம்"</string>
@@ -745,7 +745,7 @@
     <string name="phone_menu_bar">"மெனு பட்டி"</string>
     <string name="phone_sync_menu_bar">"மெனு பட்டியை டிவியுடன் ஒத்திசை"</string>
     <string name="phone_app_bar">"சூழல் மெனு பட்டி"</string>
-    <string name="phone_app_bar_sub">"nuTube மற்றும் இசையில், பட்டியில் அந்தப் பயன்பாட்டின் முகப்பு, தேடல், நூலகம் இருக்கும். Nuvio பக்கங்கள் அனைத்தும் பட்டியலில் இருக்கும். Nuvio-வின் பக்கத்தைத் திறக்க முகப்பு அல்லது தேடலை அழுத்திப் பிடிக்கவும்."</string>
+    <string name="phone_app_bar_sub">"nuTube மற்றும் இசையில், பட்டியில் அந்தப் பயன்பாட்டின் முகப்பு, தேடல், நூலகம் இருக்கும்."</string>
     <string name="phone_nuvio_search">"Nuvio தேடல்"</string>
     <string name="phone_nuvio_home">"Nuvio முகப்பு"</string>
     <string name="phone_nuvio_library">"Nuvio நூலகம்"</string>
@@ -1003,7 +1003,7 @@
     <string name="iptv_settings_modern_motion_light">இலகுவானது</string>
     <string name="iptv_settings_modern_motion_off">முடக்கம்</string>
     <string name="iptv_settings_modern_full_bar">முழுத்திரைத் தகவல் பட்டை</string>
-    <string name="iptv_settings_modern_full_bar_summary">மங்குதல்: படத்தின் மேல் மெல்ல தோன்றி மறையும். பலகை: வட்ட மூலைப் பலகை. முழு அகலம்: திரை முழுவதும் பட்டை.</string>
+    <string name="iptv_settings_modern_full_bar_summary">மங்குதல்: படத்தின் மேல் மெல்ல தோன்றி மறையும். பலகை: வட்ட மூலைப் பலகை.</string>
     <string name="iptv_settings_modern_bar_fade">மங்குதல்</string>
     <string name="iptv_settings_modern_bar_panel">பலகை</string>
     <string name="iptv_settings_modern_bar_full">முழு அகலம்</string>
@@ -1019,6 +1019,9 @@
     <string name="phone_bar_expanded">"எப்போதும் விரிவாக"</string>
     <string name="phone_bar_compact">"எப்போதும் சுருக்கமாக"</string>
     <string name="phone_bar_classic">"பாரம்பரியம்"</string>
-    <string name="phone_bar_try">"பட்டியைத் தட்டி முயற்சிக்கவும்."</string>
-    <string name="phone_bar_try_adaptive">"பட்டியைத் தட்டி முயற்சிக்கவும். மாற்றத்திற்கேற்ப அளவைச் சோதிக்க முன்னோட்டத்தை உருட்டவும்."</string>
+    <string name="phone_bar_standard_about">"முழு அகலம், பெயர்களுடன்"</string>
+    <string name="phone_bar_adaptive_about">"மிதக்கும்; கீழே உருட்டும்போது பெயர்கள் மறையும்"</string>
+    <string name="phone_bar_expanded_about">"மிதக்கும், எப்போதும் பெயர்களுடன்"</string>
+    <string name="phone_bar_compact_about">"மிதக்கும், ஐகான்கள் மட்டும்"</string>
+    <string name="phone_bar_classic_about">"முழு அகலம், ஐகான்கள் மட்டும்"</string>
 </resources>

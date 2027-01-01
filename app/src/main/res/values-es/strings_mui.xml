@@ -17,7 +17,7 @@
     <string name="mui_shorter_recording">Grabación más corta</string>
     <string name="mui_longer_recording">Grabación más larga</string>
     <string name="iptv_settings_modern_size">Tamaño de la interfaz</string>
-    <string name="iptv_settings_modern_size_summary">Agranda o reduce a la vez todo el nuevo diseño de TV en directo y Deportes, para cualquier pantalla o vista. No se corta nada.</string>
+    <string name="iptv_settings_modern_size_summary">Hace más grandes o más pequeños TV en directo y Deportes</string>
     <string name="iptv_settings_modern_size_compact">Compacto</string>
     <string name="iptv_settings_modern_size_default">Predeterminado</string>
     <string name="iptv_settings_modern_size_large">Grande</string>

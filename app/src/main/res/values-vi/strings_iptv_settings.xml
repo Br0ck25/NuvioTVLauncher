@@ -247,9 +247,9 @@
     <string name="iptv_settings_quality_badges">"Huy hiệu chất lượng"</string>
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"4K, FHD, HD hoặc SD cạnh các kênh bạn đã xem"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Tốc độ khung hình trên thanh thông tin"</string>
-    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Cho biết kênh mượt đến đâu (25, 30, 50 hoặc 60 FPS) cạnh kích thước hình khi xem toàn màn hình. Tiện cho thể thao trực tiếp."</string>
+    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Cho biết kênh mượt đến đâu (25, 30, 50 hoặc 60 FPS) cạnh kích thước hình khi xem toàn màn hình."</string>
     <string name="iptv_settings_guide_sports_background">"Nền lịch và Thể thao"</string>
-    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"Phông nền phía sau Lịch TV và trung tâm Thể thao. Theo chủ đề màu của bạn, hoặc chọn một trong các màu biểu tượng ứng dụng."</string>
+    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">Phía sau lịch phát sóng và Thể thao</string>
     <string name="iptv_settings_highlight_style">"Kiểu đánh dấu"</string>
     <string name="iptv_settings_how_the_selected_show_is_marked_an_outline">"Cách đánh dấu chương trình đang chọn: viền, hoặc tô bằng màu chủ đề"</string>
     <string name="iptv_settings_solid">"Tô kín"</string>
@@ -353,7 +353,7 @@
     <string name="iptv_settings_home_screen_nuvio">"Màn hình chính và Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Hàng Live TV trong trang chủ Nuvio, và menu"</string>
     <string name="iptv_settings_card_shape">"Hình dạng thẻ"</string>
-    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Khớp với hàng của trình khởi chạy: Rộng cho Google TV và hầu hết trình khởi chạy, Cao cho hàng ảnh bìa, Vuông cho hàng vuông. Mỗi thẻ hiện kênh, chương trình đang phát và đến khi nào."</string>
+    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Khớp với hàng của trình khởi chạy: Rộng cho Google TV và hầu hết trình khởi chạy, Cao cho hàng ảnh bìa, Vuông cho hàng vuông."</string>
     <string name="iptv_settings_tall">"Cao"</string>
     <string name="iptv_settings_square">"Vuông"</string>
     <string name="iptv_settings_wide">"Rộng"</string>
@@ -747,7 +747,7 @@
     <string name="phone_menu_bar">"Thanh menu"</string>
     <string name="phone_sync_menu_bar">"Đồng bộ thanh menu với TV"</string>
     <string name="phone_app_bar">"Thanh menu theo ứng dụng"</string>
-    <string name="phone_app_bar_sub">"Trong nuTube và Nhạc, thanh có Trang chủ, Tìm kiếm và Thư viện của ứng dụng đó. Mọi trang của Nuvio nằm trong Menu. Giữ Trang chủ hoặc Tìm kiếm để mở trang của Nuvio."</string>
+    <string name="phone_app_bar_sub">"Trong nuTube và Nhạc, thanh có Trang chủ, Tìm kiếm và Thư viện của ứng dụng đó."</string>
     <string name="phone_nuvio_search">"Tìm kiếm Nuvio"</string>
     <string name="phone_nuvio_home">"Trang chủ Nuvio"</string>
     <string name="phone_nuvio_library">"Thư viện Nuvio"</string>
@@ -1005,7 +1005,7 @@
     <string name="iptv_settings_modern_motion_light">Nhẹ</string>
     <string name="iptv_settings_modern_motion_off">Tắt</string>
     <string name="iptv_settings_modern_full_bar">Thanh thông tin toàn màn hình</string>
-    <string name="iptv_settings_modern_full_bar_summary">Mờ dần: hiện và ẩn dần trên hình. Bảng: bảng bo góc. Toàn chiều rộng: thanh ngang hết màn hình.</string>
+    <string name="iptv_settings_modern_full_bar_summary">Mờ dần: hiện và ẩn dần trên hình. Bảng: bảng bo góc.</string>
     <string name="iptv_settings_modern_bar_fade">Mờ dần</string>
     <string name="iptv_settings_modern_bar_panel">Bảng</string>
     <string name="iptv_settings_modern_bar_full">Toàn chiều rộng</string>
@@ -1021,6 +1021,9 @@
     <string name="phone_bar_expanded">"Luôn mở rộng"</string>
     <string name="phone_bar_compact">"Luôn thu gọn"</string>
     <string name="phone_bar_classic">"Cổ điển"</string>
-    <string name="phone_bar_try">"Chạm vào thanh điều hướng để dùng thử."</string>
-    <string name="phone_bar_try_adaptive">"Chạm vào thanh điều hướng để dùng thử. Cuộn phần xem trước để thử tự động thay đổi kích thước"</string>
+    <string name="phone_bar_standard_about">"Toàn chiều rộng, có tên"</string>
+    <string name="phone_bar_adaptive_about">"Nổi, tên mờ dần khi bạn cuộn xuống"</string>
+    <string name="phone_bar_expanded_about">"Nổi, luôn có tên"</string>
+    <string name="phone_bar_compact_about">"Nổi, chỉ biểu tượng"</string>
+    <string name="phone_bar_classic_about">"Toàn chiều rộng, chỉ biểu tượng"</string>
 </resources>

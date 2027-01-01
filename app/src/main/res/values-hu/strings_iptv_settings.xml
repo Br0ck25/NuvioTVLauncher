@@ -275,9 +275,9 @@
     <string name="iptv_settings_quality_badges">"Minőségi jelvények"</string>
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"4K, FHD, HD vagy SD a nézett csatornák mellett"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Képkockasebesség az infosávon"</string>
-    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Megmutatja, milyen folyamatos a csatorna (25, 30, 50 vagy 60 FPS) a képméret mellett teljes képernyős nézés közben. Hasznos élő sporthoz."</string>
+    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Megmutatja, milyen folyamatos a csatorna (25, 30, 50 vagy 60 FPS) a képméret mellett teljes képernyős nézés közben."</string>
     <string name="iptv_settings_guide_sports_background">"Műsorújság és Sport háttér"</string>
-    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"A háttérkép a műsorújság és a Sport központ mögött. Követi a színtémádat, vagy válassz egyet az app ikon színei közül."</string>
+    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">A tévéműsor és a Sport mögött</string>
     <string name="iptv_settings_highlight_style">"Kijelölési stílus"</string>
     <string name="iptv_settings_how_the_selected_show_is_marked_an_outline">"Hogyan van jelölve a kiválasztott műsor: körvonallal, vagy a témaszíneddel kitöltve"</string>
     <string name="iptv_settings_solid">"Teli"</string>
@@ -378,7 +378,7 @@
     <string name="iptv_settings_home_screen_nuvio">"Kezdőképernyő és Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"A Live TV sor a Nuvio kezdőlapján belül, és a menü"</string>
     <string name="iptv_settings_card_shape">"Kártya alakja"</string>
-    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Illeszd a launchered sorához: Széles Google TV-hez és a legtöbb launcherhez, Magas borítóképsorokhoz, Négyzet négyzetes sorokhoz. Minden kártya mutatja a csatornát, mi megy és meddig."</string>
+    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Illeszd a launchered sorához: Széles Google TV-hez és a legtöbb launcherhez, Magas borítóképsorokhoz, Négyzet négyzetes sorokhoz."</string>
     <string name="iptv_settings_tall">"Magas"</string>
     <string name="iptv_settings_square">"Négyzet"</string>
     <string name="iptv_settings_wide">"Széles"</string>
@@ -745,7 +745,7 @@
     <string name="phone_menu_bar">"Menüsor"</string>
     <string name="phone_sync_menu_bar">"Menüsor szinkronizálása a tévével"</string>
     <string name="phone_app_bar">"Alkalmazásfüggő menüsor"</string>
-    <string name="phone_app_bar_sub">"A nuTube-ban és a Zenében a sávon az adott alkalmazás kezdőlapja, keresője és könyvtára van. A Nuvio összes oldala a Menü alatt van. Tartsd nyomva a kezdőlapot vagy a keresést a Nuvio sajátjához."</string>
+    <string name="phone_app_bar_sub">"A nuTube-ban és a Zenében a sávon az adott alkalmazás kezdőlapja, keresője és könyvtára van."</string>
     <string name="phone_nuvio_search">"Nuvio kereső"</string>
     <string name="phone_nuvio_home">"Nuvio kezdőlap"</string>
     <string name="phone_nuvio_library">"Nuvio könyvtár"</string>
@@ -1003,7 +1003,7 @@
     <string name="iptv_settings_modern_motion_light">Könnyű</string>
     <string name="iptv_settings_modern_motion_off">Ki</string>
     <string name="iptv_settings_modern_full_bar">Teljes képernyős információs sáv</string>
-    <string name="iptv_settings_modern_full_bar_summary">Áttűnés: a kép fölött tűnik elő és el. Panel: lekerekített panel. Teljes szélesség: a teljes képernyőn átnyúló sáv.</string>
+    <string name="iptv_settings_modern_full_bar_summary">Áttűnés: a kép fölött tűnik elő és el. Panel: lekerekített panel.</string>
     <string name="iptv_settings_modern_bar_fade">Áttűnés</string>
     <string name="iptv_settings_modern_bar_panel">Panel</string>
     <string name="iptv_settings_modern_bar_full">Teljes szélesség</string>
@@ -1019,6 +1019,9 @@
     <string name="phone_bar_expanded">"Mindig teljes méretű"</string>
     <string name="phone_bar_compact">"Mindig kompakt"</string>
     <string name="phone_bar_classic">"Klasszikus"</string>
-    <string name="phone_bar_try">"Koppints a sávra, és próbáld ki."</string>
-    <string name="phone_bar_try_adaptive">"Koppints a sávra, és próbáld ki. Görgesd az előnézetet, hogy lásd az automatikus méretezést."</string>
+    <string name="phone_bar_standard_about">"Teljes szélesség, nevekkel"</string>
+    <string name="phone_bar_adaptive_about">"Lebeg, a nevek lefelé görgetéskor elhalványulnak"</string>
+    <string name="phone_bar_expanded_about">"Lebeg, mindig nevekkel"</string>
+    <string name="phone_bar_compact_about">"Lebeg, csak ikonok"</string>
+    <string name="phone_bar_classic_about">"Teljes szélesség, csak ikonok"</string>
 </resources>

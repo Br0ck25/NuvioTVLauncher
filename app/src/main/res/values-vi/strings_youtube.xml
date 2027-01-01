@@ -60,7 +60,6 @@
     <string name="nutube_voice_search">"Tìm kiếm bằng giọng nói"</string>
     <string name="nutube_card_size">"Cỡ thẻ"</string>
     <string name="nutube_card_size_desc">"Kích cỡ thẻ video trên các trang nuTube"</string>
-    <string name="nutube_card_size_home">"Giống Trang chủ"</string>
     <string name="nutube_error_unavailable">"Hiện không tải được từ YouTube. Hãy thử lại sau giây lát."</string>
     <string name="nutube_shown_again">"Đang hiện lại %1$s."</string>
     <string name="nutube_remove_from_this_playlist">"Xóa khỏi danh sách phát này"</string>

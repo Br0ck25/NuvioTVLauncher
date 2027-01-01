@@ -31,7 +31,6 @@
     <string name="nutube_settings_header">Home and Page</string>
     <string name="nutube_card_size">Card Size</string>
     <string name="nutube_card_size_desc">How big the video cards are on nuTube pages</string>
-    <string name="nutube_card_size_home">Same as Home</string>
     <string name="nutube_settings_playback">Playback</string>
     <string name="nutube_settings_feeds">What Shows Up</string>
     <string name="nutube_settings_tabs">Page Tabs</string>

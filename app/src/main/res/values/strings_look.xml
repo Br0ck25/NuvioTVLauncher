@@ -26,4 +26,7 @@
     <string name="sharing_f_profile_theme_settings_sidebar_skin">Sidebar: Theme</string>
     <string name="sharing_f_profile_theme_settings_menu_bar_skin">Menu Bar: Theme</string>
     <string name="sharing_f_profile_theme_settings_quick_settings_skin">Quick Settings: Theme</string>
+    <string name="look_about_classic">Solid, dark panels</string>
+    <string name="look_about_glass">See-through panels with a soft blur</string>
+    <string name="look_about_material">Soft pastel colors and rounder shapes</string>
 </resources>

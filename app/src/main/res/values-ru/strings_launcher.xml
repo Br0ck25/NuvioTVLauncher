@@ -366,7 +366,7 @@
     <string name="button_mapper_global_status_inactive_hint">"Пока служба спец. возможностей выключена, назначения работают только в Nuvio. Выберите, чтобы открыть спец. возможности Android и включить их везде."</string>
     <string name="button_mapper_global_status_inactive_value">"Настроить"</string>
     <string name="layout_hero_landing">"Карусель на весь экран"</string>
-    <string name="layout_hero_landing_sub">"Главная открывается каруселью на весь экран, а снизу виднеются ваши ряды. Вверх из рядов возвращает к ней."</string>
+    <string name="layout_hero_landing_sub">"Главная открывается каруселью на весь экран, а снизу виднеются ваши ряды."</string>
     <string name="launcher_settings_section_apps_desc">"Ряд приложений на главной и страница приложений: вид плиток, размер, фон и набор значков."</string>
     <string name="launcher_settings_section_now_playing_desc">"Что показывает главная, пока что-то играет."</string>
     <plurals name="apps_hidden_note">
@@ -418,7 +418,7 @@
     <string name="home_top_bar_weather">Погода</string>
     <string name="launcher_settings_size_small">Маленький</string>
     <string name="layout_hero_landing_centred_row">"Первый ряд по центру под каруселью"</string>
-    <string name="layout_hero_landing_centred_row_sub">"Ставит первый ряд в середину экрана, пока видна карусель, только если он помещается целиком: ряд, где карточек больше, чем помещается, остаётся слева. Когда вы спускаетесь к нему, он возвращается влево."</string>
+    <string name="layout_hero_landing_centred_row_sub">"Ставит первый ряд в середину экрана, пока видна карусель."</string>
     <string name="performance_mode">Режим производительности</string>
     <string name="performance_mode_desc">Облегчает Nuvio на слабых приставках: без размытия, увеличивающихся постеров, трейлеров на главной и движущихся изображений, фоны меньше, обновления ждут, пока вы смотрите меню. При выключении ваши настройки вернутся.</string>
     <string name="layout_turned_off_by_performance_mode">Отключено режимом производительности. Включите здесь, чтобы всё равно использовать.</string>

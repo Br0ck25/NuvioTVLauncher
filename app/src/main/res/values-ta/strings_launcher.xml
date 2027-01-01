@@ -364,7 +364,7 @@
     <string name="button_mapper_global_status_inactive_hint">"அணுகல்தன்மைச் சேவை முடங்கியிருக்கும்போது பொத்தான் செயல்கள் Nuvio-க்குள் மட்டும் இயங்கும். எங்கும் இயங்க, Android அணுகல்தன்மை அமைப்புகளைத் திறக்கத் தேர்ந்தெடுக்கவும்."</string>
     <string name="button_mapper_global_status_inactive_value">"அமை"</string>
     <string name="layout_hero_landing">"முழு ஹீரோ கேரோசல்"</string>
-    <string name="layout_hero_landing_sub">"முகப்பு முழுத்திரை ஹீரோ கேரோசலுடன் திறக்கும்; உங்கள் வரிசைகள் கீழே சற்றுத் தெரியும். வரிசைகளிலிருந்து மேலே சென்றால் அதற்குத் திரும்பும்."</string>
+    <string name="layout_hero_landing_sub">"முகப்பு முழுத்திரை ஹீரோ கேரோசலுடன் திறக்கும்; உங்கள் வரிசைகள் கீழே சற்றுத் தெரியும்."</string>
     <string name="launcher_settings_section_apps_desc">"முகப்பின் ஆப்ஸ் வரிசையும் ஆப்ஸ் பக்கமும்: டைல் பாணி, அளவு, பின்னணி, ஐகான் பேக்."</string>
     <string name="launcher_settings_section_now_playing_desc">"ஏதேனும் இயங்கும்போது முகப்பு எதைக் காட்டும்."</string>
     <plurals name="profile_idle_minutes">
@@ -412,7 +412,7 @@
     <string name="home_top_bar_weather">வானிலை</string>
     <string name="launcher_settings_size_small">சிறியது</string>
     <string name="layout_hero_landing_centred_row">"கரோசலின் கீழ் முதல் வரிசையை நடுவில் வை"</string>
-    <string name="layout_hero_landing_centred_row_sub">"கரோசல் தெரியும்போது முதல் வரிசையைத் திரையின் நடுவில் வைக்கும், முழு வரிசையும் பொருந்தினால் மட்டும்: இடத்தைவிட அதிக கார்டுகள் உள்ள வரிசை இடப்புறமே இருக்கும். அதற்குக் கீழே செல்லும்போது மீண்டும் இடப்புறம் நகரும்."</string>
+    <string name="layout_hero_landing_centred_row_sub">"கரோசல் தெரியும்போது முதல் வரிசையைத் திரையின் நடுவில் வைக்கும்."</string>
     <string name="performance_mode">செயல்திறன் பயன்முறை</string>
     <string name="performance_mode_desc">மெதுவான சாதனங்களில் Nuvio-ஐ இலகுவாக்கும்: மங்கல், விரியும் போஸ்டர்கள், முகப்பு ட்ரெய்லர்கள், நகரும் படங்கள் இல்லை; சிறிய பின்னணிகள்; உலாவும்போது புதுப்பிப்புகள் காத்திருக்கும். முடக்கினால் உங்கள் அமைப்புகள் திரும்பும்.</string>
     <string name="layout_turned_off_by_performance_mode">செயல்திறன் பயன்முறை இதை நிறுத்தி வைத்துள்ளது. இருந்தும் பயன்படுத்த இங்கே இயக்கவும்.</string>

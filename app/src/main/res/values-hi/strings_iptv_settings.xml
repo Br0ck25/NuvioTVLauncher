@@ -275,9 +275,9 @@
     <string name="iptv_settings_quality_badges">"क्वालिटी बैज"</string>
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"आपके देखे चैनलों के बगल में 4K, FHD, HD या SD"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"जानकारी बार पर फ्रेम रेट"</string>
-    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"फ़ुलस्क्रीन देखते समय चित्र आकार के बगल में दिखाता है कि चैनल कितना स्मूथ है (25, 30, 50 या 60 FPS)। लाइव स्पोर्ट्स के लिए उपयोगी।"</string>
+    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"फ़ुलस्क्रीन देखते समय चित्र आकार के बगल में दिखाता है कि चैनल कितना स्मूथ है (25, 30, 50 या 60 FPS)।"</string>
     <string name="iptv_settings_guide_sports_background">"गाइड और स्पोर्ट्स पृष्ठभूमि"</string>
-    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"TV Guide और स्पोर्ट्स हब के पीछे का बैकड्रॉप। आपके रंग थीम का अनुसरण करता है, या ऐप आइकन रंगों में से एक चुनें।"</string>
+    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">टीवी गाइड और खेल के पीछे</string>
     <string name="iptv_settings_highlight_style">"हाइलाइट स्टाइल"</string>
     <string name="iptv_settings_how_the_selected_show_is_marked_an_outline">"चुना गया शो कैसे चिह्नित होता है: एक आउटलाइन, या आपके थीम रंग से भरा हुआ"</string>
     <string name="iptv_settings_solid">"ठोस"</string>
@@ -378,7 +378,7 @@
     <string name="iptv_settings_home_screen_nuvio">"होम स्क्रीन और Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Nuvio के होम पेज के अंदर Live TV रो, और मेनू"</string>
     <string name="iptv_settings_card_shape">"कार्ड आकार"</string>
-    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"अपने लॉन्चर की रो से मिलाएँ: Google TV और ज़्यादातर लॉन्चरों के लिए Wide, पोस्टर रो के लिए Tall, स्क्वायर रो के लिए Square। हर कार्ड चैनल, क्या चल रहा है और कब तक, दिखाता है।"</string>
+    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"अपने लॉन्चर की रो से मिलाएँ: Google TV और ज़्यादातर लॉन्चरों के लिए Wide, पोस्टर रो के लिए Tall, स्क्वायर रो के लिए Square।"</string>
     <string name="iptv_settings_tall">"लंबा"</string>
     <string name="iptv_settings_square">"वर्ग"</string>
     <string name="iptv_settings_wide">"चौड़ा"</string>
@@ -745,7 +745,7 @@
     <string name="phone_menu_bar">"मेनू बार"</string>
     <string name="phone_sync_menu_bar">"मेनू बार को टीवी से सिंक करें"</string>
     <string name="phone_app_bar">"संदर्भ मेनू बार"</string>
-    <string name="phone_app_bar_sub">"nuTube और संगीत में बार में उसी ऐप के होम, खोज और लाइब्रेरी होते हैं। Nuvio के सभी पेज मेन्यू में मिलते हैं। Nuvio का अपना पेज खोलने के लिए होम या खोज को दबाकर रखें।"</string>
+    <string name="phone_app_bar_sub">"nuTube और संगीत में बार में उसी ऐप के होम, खोज और लाइब्रेरी होते हैं।"</string>
     <string name="phone_nuvio_search">"Nuvio खोज"</string>
     <string name="phone_nuvio_home">"Nuvio होम"</string>
     <string name="phone_nuvio_library">"Nuvio लाइब्रेरी"</string>
@@ -1003,7 +1003,7 @@
     <string name="iptv_settings_modern_motion_light">हल्का</string>
     <string name="iptv_settings_modern_motion_off">बंद</string>
     <string name="iptv_settings_modern_full_bar">पूरी स्क्रीन की जानकारी पट्टी</string>
-    <string name="iptv_settings_modern_full_bar_summary">फ़ेड: तस्वीर के ऊपर धीरे से आता और जाता है। पैनल: गोल कोनों वाला पैनल। पूरी चौड़ाई: पूरी स्क्रीन पर पट्टी।</string>
+    <string name="iptv_settings_modern_full_bar_summary">फ़ेड: तस्वीर के ऊपर धीरे से आता और जाता है। पैनल: गोल कोनों वाला पैनल।</string>
     <string name="iptv_settings_modern_bar_fade">फ़ेड</string>
     <string name="iptv_settings_modern_bar_panel">पैनल</string>
     <string name="iptv_settings_modern_bar_full">पूरी चौड़ाई</string>
@@ -1019,6 +1019,9 @@
     <string name="phone_bar_expanded">"हमेशा बड़ा"</string>
     <string name="phone_bar_compact">"हमेशा छोटा"</string>
     <string name="phone_bar_classic">"क्लासिक"</string>
-    <string name="phone_bar_try">"आज़माने के लिए बार पर टैप करें।"</string>
-    <string name="phone_bar_try_adaptive">"आज़माने के लिए बार पर टैप करें। आकार बदलता देखने के लिए प्रीव्यू को स्क्रॉल करें।"</string>
+    <string name="phone_bar_standard_about">"पूरी चौड़ाई, नामों के साथ"</string>
+    <string name="phone_bar_adaptive_about">"तैरता है, नीचे स्क्रॉल करने पर नाम गायब हो जाते हैं"</string>
+    <string name="phone_bar_expanded_about">"तैरता है, हमेशा नामों के साथ"</string>
+    <string name="phone_bar_compact_about">"तैरता है, सिर्फ़ आइकन"</string>
+    <string name="phone_bar_classic_about">"पूरी चौड़ाई, सिर्फ़ आइकन"</string>
 </resources>

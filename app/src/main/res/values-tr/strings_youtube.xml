@@ -193,7 +193,6 @@
     <string name="nutube_voice_search">"Sesli Arama"</string>
     <string name="nutube_card_size">"Kart Boyutu"</string>
     <string name="nutube_card_size_desc">"nuTube sayfalarındaki video kartlarının büyüklüğü"</string>
-    <string name="nutube_card_size_home">"Ana Sayfayla Aynı"</string>
     <string name="nutube_error_unavailable">"Bu şu anda YouTube\'dan yüklenemedi. Birazdan yeniden dene."</string>
     <string name="nutube_shown_again">"%1$s yeniden gösteriliyor."</string>
     <string name="nutube_remove_from_this_playlist">"Bu çalma listesinden kaldır"</string>

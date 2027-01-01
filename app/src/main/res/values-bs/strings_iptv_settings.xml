@@ -275,9 +275,9 @@
     <string name="iptv_settings_quality_badges">"Oznake kvaliteta"</string>
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"4K, FHD, HD ili SD pored kanala koje ste gledali"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Brzina kadrova na info traci"</string>
-    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Prikazuje koliko glatko kanal radi (25, 30, 50 ili 60 FPS) pored veličine slike dok gledate preko cijelog ekrana. Korisno za sport uživo."</string>
+    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Prikazuje koliko glatko kanal radi (25, 30, 50 ili 60 FPS) pored veličine slike dok gledate preko cijelog ekrana."</string>
     <string name="iptv_settings_guide_sports_background">"Pozadina vodiča i sporta"</string>
-    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"Pozadina iza TV vodiča i Sportskog centra. Prati Vašu temu boja ili izaberite jednu od boja ikonice aplikacije."</string>
+    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">Iza TV vodiča i Sporta</string>
     <string name="iptv_settings_highlight_style">"Stil isticanja"</string>
     <string name="iptv_settings_how_the_selected_show_is_marked_an_outline">"Kako se označava izabrana emisija: obrubom ili ispunjeno Vašom bojom teme"</string>
     <string name="iptv_settings_solid">"Ispunjeno"</string>
@@ -378,7 +378,7 @@
     <string name="iptv_settings_home_screen_nuvio">"Početni ekran i Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Red Live TV unutar početne stranice Nuvio-a i meni"</string>
     <string name="iptv_settings_card_shape">"Oblik kartice"</string>
-    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Uskladite s redom Vašeg pokretača: Široko za Google TV i većinu pokretača, Visoko za redove s posterima, Kvadratno za kvadratne redove. Svaka kartica prikazuje kanal, šta se emituje i do kada."</string>
+    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Uskladite s redom Vašeg pokretača: Široko za Google TV i većinu pokretača, Visoko za redove s posterima, Kvadratno za kvadratne redove."</string>
     <string name="iptv_settings_tall">"Visoko"</string>
     <string name="iptv_settings_square">"Kvadratno"</string>
     <string name="iptv_settings_wide">"Široko"</string>
@@ -746,7 +746,7 @@
     <string name="phone_menu_bar">"Traka menija"</string>
     <string name="phone_sync_menu_bar">"Sinhroniziraj traku menija s TV-om"</string>
     <string name="phone_app_bar">"Kontekstualna traka menija"</string>
-    <string name="phone_app_bar_sub">"U nuTubeu i Muzici traka ima Početnu, Pretragu i Biblioteku te aplikacije. Sve Nuvio stranice su pod Meni. Zadržite Početnu ili Pretragu da otvorite Nuviove."</string>
+    <string name="phone_app_bar_sub">"U nuTubeu i Muzici traka ima Početnu, Pretragu i Biblioteku te aplikacije."</string>
     <string name="phone_nuvio_search">"Nuvio pretraga"</string>
     <string name="phone_nuvio_home">"Nuvio početna"</string>
     <string name="phone_nuvio_library">"Nuvio biblioteka"</string>
@@ -1004,7 +1004,7 @@
     <string name="iptv_settings_modern_motion_light">Lagano</string>
     <string name="iptv_settings_modern_motion_off">Isključeno</string>
     <string name="iptv_settings_modern_full_bar">Informacijska traka na cijelom ekranu</string>
-    <string name="iptv_settings_modern_full_bar_summary">Izblijedi: pojavljuje se i nestaje preko slike. Ploča: zaobljena ploča. Puna širina: traka preko cijelog ekrana.</string>
+    <string name="iptv_settings_modern_full_bar_summary">Izblijedi: pojavljuje se i nestaje preko slike. Ploča: zaobljena ploča.</string>
     <string name="iptv_settings_modern_bar_fade">Izblijedi</string>
     <string name="iptv_settings_modern_bar_panel">Ploča</string>
     <string name="iptv_settings_modern_bar_full">Puna širina</string>
@@ -1020,6 +1020,9 @@
     <string name="phone_bar_expanded">"Uvijek prošireno"</string>
     <string name="phone_bar_compact">"Uvijek kompaktno"</string>
     <string name="phone_bar_classic">"Klasično"</string>
-    <string name="phone_bar_try">"Dodirnite traku da je isprobate."</string>
-    <string name="phone_bar_try_adaptive">"Dodirnite traku da je isprobate. Pomičite pregled da vidite kako se veličina prilagođava."</string>
+    <string name="phone_bar_standard_about">"Puna širina, s nazivima"</string>
+    <string name="phone_bar_adaptive_about">"Lebdi, a nazivi blijede dok skrolate nadolje"</string>
+    <string name="phone_bar_expanded_about">"Lebdi, uvijek s nazivima"</string>
+    <string name="phone_bar_compact_about">"Lebdi, samo ikone"</string>
+    <string name="phone_bar_classic_about">"Puna širina, samo ikone"</string>
 </resources>

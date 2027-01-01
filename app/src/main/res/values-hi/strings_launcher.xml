@@ -360,7 +360,7 @@
     <string name="button_mapper_global_status_inactive_hint">"सुलभता सेवा बंद होने पर बटन मैपिंग सिर्फ़ Nuvio के अंदर काम करती है। हर जगह के लिए Android सुलभता सेटिंग्स खोलने को चुनें।"</string>
     <string name="button_mapper_global_status_inactive_value">"कॉन्फ़िगर करें"</string>
     <string name="layout_hero_landing">"फ़ुल हीरो कैरोसेल"</string>
-    <string name="layout_hero_landing_sub">"होम फ़ुल-स्क्रीन हीरो कैरोसेल पर खुलता है और नीचे आपकी रो झलकती हैं। अपनी रो से ऊपर दबाने पर वहीं लौटते हैं।"</string>
+    <string name="layout_hero_landing_sub">"होम फ़ुल-स्क्रीन हीरो कैरोसेल पर खुलता है और नीचे आपकी रो झलकती हैं।"</string>
     <string name="launcher_settings_section_apps_desc">"होम की ऐप्स रो और ऐप्स पेज: टाइल स्टाइल, आकार, बैकग्राउंड और आइकन पैक।"</string>
     <string name="launcher_settings_section_now_playing_desc">"कुछ चलते समय होम क्या दिखाता है।"</string>
     <string name="launcher_settings_show">"दिखाएँ"</string>
@@ -412,7 +412,7 @@
     <string name="home_top_bar_weather">मौसम</string>
     <string name="launcher_settings_size_small">छोटा</string>
     <string name="layout_hero_landing_centred_row">"कैरोसेल के नीचे पहली रो को बीच में रखें"</string>
-    <string name="layout_hero_landing_centred_row_sub">"कैरोसेल दिखने के दौरान पहली रो को स्क्रीन के बीच में रखता है, सिर्फ़ तब जब पूरी रो आ जाए: जगह से ज़्यादा कार्ड वाली रो बाईं ओर ही रहती है। नीचे जाने पर यह वापस बाईं ओर खिसक जाती है।"</string>
+    <string name="layout_hero_landing_centred_row_sub">"कैरोसेल दिखने के दौरान पहली रो को स्क्रीन के बीच में रखता है।"</string>
     <string name="performance_mode">प्रदर्शन मोड</string>
     <string name="performance_mode_desc">धीमे डिवाइस पर Nuvio को हल्का बनाता है: न धुंधलापन, न फैलते पोस्टर, न होम पर ट्रेलर या चलती कलाकृति, छोटे बैकड्रॉप, और ब्राउज़ करते समय अपडेट रुकते हैं। बंद करने पर आपकी सेटिंग्स लौट आती हैं।</string>
     <string name="layout_turned_off_by_performance_mode">प्रदर्शन मोड ने इसे बंद रखा है। फिर भी इस्तेमाल करने के लिए इसे यहाँ चालू करें।</string>

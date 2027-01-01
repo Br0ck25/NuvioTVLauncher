@@ -369,7 +369,7 @@
     <string name="button_mapper_global_status_inactive_hint">"Erişilebilirlik Hizmeti kapalıyken eşlemeler Nuvio içinde çalışır. Her yerde kullanmak üzere Android Erişilebilirlik Ayarlarını açmak için seç."</string>
     <string name="button_mapper_global_status_inactive_value">"Yapılandır"</string>
     <string name="layout_hero_landing">"Tam Ekran Öne Çıkanlar"</string>
-    <string name="layout_hero_landing_sub">"Ana sayfa, altından satırların göründüğü tam ekran bir öne çıkanlar şeridiyle açılır. Satırlardan Yukarı ona döner."</string>
+    <string name="layout_hero_landing_sub">"Ana sayfa, altından satırların göründüğü tam ekran bir öne çıkanlar şeridiyle açılır."</string>
     <string name="launcher_settings_section_apps_desc">"Ana sayfadaki uygulama satırı ve Uygulamalar sayfası: kutucuk stili, boyut, arka plan ve simge paketi."</string>
     <string name="launcher_settings_section_now_playing_desc">"Bir şey çalarken Ana sayfanın gösterdikleri."</string>
     <plurals name="apps_hidden_note">
@@ -412,7 +412,7 @@
     <string name="home_top_bar_weather">Hava durumu</string>
     <string name="launcher_settings_size_small">Küçük</string>
     <string name="layout_hero_landing_centred_row">"Karuselin Altındaki İlk Satırı Ortala"</string>
-    <string name="layout_hero_landing_centred_row_sub">"Karusel görünürken ilk satırı ekranın ortasına koyar, yalnızca satırın tamamı sığıyorsa: ekrana sığandan fazla kartı olan satır solda kalır. Satıra indiğinde yeniden sola kayar."</string>
+    <string name="layout_hero_landing_centred_row_sub">"Karusel görünürken ilk satırı ekranın ortasına koyar."</string>
     <string name="performance_mode">Performans modu</string>
     <string name="performance_mode_desc">Yavaş cihazlarda Nuvio\'yu hafifletir: bulanıklık, genişleyen posterler, Ana Sayfa\'da fragmanlar ve hareketli görseller yok, arka planlar küçük, siz gezinirken güncellemeler bekler. Kapatınca ayarlarınız geri gelir.</string>
     <string name="layout_turned_off_by_performance_mode">Performans modu bunu kapattı. Yine de kullanmak için buradan açın.</string>

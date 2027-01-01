@@ -60,7 +60,6 @@
     <string name="nutube_voice_search">"Kërkimi me zë"</string>
     <string name="nutube_card_size">"Madhësia e kartave"</string>
     <string name="nutube_card_size_desc">"Sa të mëdha janë kartat e videove në faqet e nuTube"</string>
-    <string name="nutube_card_size_home">"Si te Faqja kryesore"</string>
     <string name="nutube_error_unavailable">"Kjo nuk u ngarkua dot nga YouTube tani. Provo sërish pas pak."</string>
     <string name="nutube_shown_again">"%1$s shfaqet sërish."</string>
     <string name="nutube_remove_from_this_playlist">"Hiq nga kjo listë"</string>

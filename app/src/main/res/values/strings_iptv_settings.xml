@@ -249,9 +249,9 @@
     <string name="iptv_settings_quality_badges">"Quality Badges"</string>
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"4K, FHD, HD or SD next to channels you\'ve watched"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Frame Rate on the Info Bar"</string>
-    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Shows how smooth the channel is (25, 30, 50 or 60 FPS) next to the picture size while watching full screen. Handy for live sports."</string>
+    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Shows how smooth the channel is (25, 30, 50 or 60 FPS) next to the picture size while watching full screen."</string>
     <string name="iptv_settings_guide_sports_background">"Guide &amp; Sports Background"</string>
-    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"The backdrop behind the TV Guide and the Sports hub. Follows your color theme, or pick one of the app icon colors."</string>
+    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">Behind the TV guide and Sports</string>
     <string name="iptv_settings_highlight_style">"Highlight Style"</string>
     <string name="iptv_settings_how_the_selected_show_is_marked_an_outline">"How the selected show is marked: an outline, or filled with your theme color"</string>
     <string name="iptv_settings_solid">"Solid"</string>
@@ -352,7 +352,7 @@
     <string name="iptv_settings_home_screen_nuvio">"Home Screen &amp; Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"The Live TV row inside Nuvio\'s home page, and the menu"</string>
     <string name="iptv_settings_card_shape">"Card Shape"</string>
-    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Match your launcher\'s row: Wide for Google TV and most launchers, Tall for poster rows, Square for square rows. Each card shows the channel, what\'s on and until when."</string>
+    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Match your launcher\'s row: Wide for Google TV and most launchers, Tall for poster rows, Square for square rows."</string>
     <string name="iptv_settings_tall">"Tall"</string>
     <string name="iptv_settings_square">"Square"</string>
     <string name="iptv_settings_wide">"Wide"</string>
@@ -752,7 +752,7 @@
     <string name="phone_menu_bar">"Menu Bar"</string>
     <string name="phone_sync_menu_bar">"Sync Menu Bar With TV"</string>
     <string name="phone_app_bar">"Contextual Menu Bar"</string>
-    <string name="phone_app_bar_sub">"In nuTube and Music, the bar has that app's Home, Search and Library. Nuvio's pages are all under Menu. Hold Home or Search to open Nuvio's own."</string>
+    <string name="phone_app_bar_sub">"In nuTube and Music, the bar has that app's Home, Search and Library."</string>
     <string name="phone_nuvio_search">"Nuvio Search"</string>
     <string name="phone_nuvio_home">"Nuvio Home"</string>
     <string name="phone_nuvio_library">"Nuvio Library"</string>
@@ -833,7 +833,7 @@
     <string name="iptv_settings_modern_card_gradient">"Team color glow on game cards"</string>
     <string name="iptv_settings_modern_card_gradient_summary">"Each game card glows in the colors of its two teams. Turn off for flat cards."</string>
     <string name="iptv_settings_modern_full_bar">"Full Screen Info Bar"</string>
-    <string name="iptv_settings_modern_full_bar_summary">"Fade: fades in and out over the picture. Panel: a rounded panel. Full width: a bar across the whole screen."</string>
+    <string name="iptv_settings_modern_full_bar_summary">"Fade: fades in and out over the picture. Panel: a rounded panel."</string>
     <string name="iptv_settings_modern_bar_fade">"Fade"</string>
     <string name="iptv_settings_modern_bar_panel">"Panel"</string>
     <string name="iptv_settings_modern_bar_full">"Full Width"</string>
@@ -1025,6 +1025,9 @@
     <string name="phone_bar_expanded">"Always Expanded"</string>
     <string name="phone_bar_compact">"Always Compact"</string>
     <string name="phone_bar_classic">"Classic"</string>
-    <string name="phone_bar_try">"Tap the bar to try it."</string>
-    <string name="phone_bar_try_adaptive">"Tap the bar to try it. Scroll the preview to try adaptive sizing."</string>
+    <string name="phone_bar_standard_about">"Full width, with names"</string>
+    <string name="phone_bar_adaptive_about">"Floats, and its names fade away as you scroll down"</string>
+    <string name="phone_bar_expanded_about">"Floats, always with names"</string>
+    <string name="phone_bar_compact_about">"Floats, icons only"</string>
+    <string name="phone_bar_classic_about">"Full width, icons only"</string>
 </resources>

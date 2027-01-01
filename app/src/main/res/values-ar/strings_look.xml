@@ -25,4 +25,7 @@
     <string name="sharing_f_profile_theme_settings_sidebar_skin">الشريط الجانبي: السمة</string>
     <string name="sharing_f_profile_theme_settings_menu_bar_skin">شريط القائمة: السمة</string>
     <string name="sharing_f_profile_theme_settings_quick_settings_skin">الإعدادات السريعة: السمة</string>
+    <string name="look_about_classic">لوحات داكنة غير شفافة</string>
+    <string name="look_about_glass">لوحات شفافة بضبابية ناعمة</string>
+    <string name="look_about_material">ألوان باستيل هادئة وأشكال أكثر استدارة</string>
 </resources>

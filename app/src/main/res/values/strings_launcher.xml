@@ -595,9 +595,9 @@
     <string name="button_mapper_global_status_active_value">"Active"</string>
     <string name="button_mapper_global_status_inactive_value">"Configure"</string>
     <string name="layout_hero_landing">Full Hero Carousel</string>
-    <string name="layout_hero_landing_sub">Home opens on a full-screen hero carousel with your rows peeking in below. Up from your rows returns to it.</string>
+    <string name="layout_hero_landing_sub">Home opens on a full-screen hero carousel with your rows peeking in below.</string>
     <string name="layout_hero_landing_centred_row">Center the First Row Under the Carousel</string>
-    <string name="layout_hero_landing_centred_row_sub">Puts the first row in the middle of the screen while the hero carousel shows. Only when the whole row fits: a row with more cards than the screen has room for stays at the left. It slides back to the left when you move down to it.</string>
+    <string name="layout_hero_landing_centred_row_sub">Puts the first row in the middle of the screen while the hero carousel shows.</string>
     <string name="hero_landing_page_indicator">%1$d of %2$d</string>
     <string name="launcher_settings_section_apps_desc">The apps row on Home and the Apps page: tile style, size, background and icon pack.</string>
     <string name="launcher_settings_section_now_playing_desc">What Home shows while something is playing.</string>

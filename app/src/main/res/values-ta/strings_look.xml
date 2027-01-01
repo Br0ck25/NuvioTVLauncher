@@ -25,4 +25,7 @@
     <string name="sharing_f_profile_theme_settings_sidebar_skin">பக்கப்பட்டி: தீம்</string>
     <string name="sharing_f_profile_theme_settings_menu_bar_skin">மெனு பட்டி: தீம்</string>
     <string name="sharing_f_profile_theme_settings_quick_settings_skin">விரைவு அமைப்புகள்: தீம்</string>
+    <string name="look_about_classic">அடர்ந்த, இருண்ட பலகைகள்</string>
+    <string name="look_about_glass">மென்மையான மங்கலுடன் ஊடுருவும் பலகைகள்</string>
+    <string name="look_about_material">மென்மையான பேஸ்டல் நிறங்களும் வட்டமான வடிவங்களும்</string>
 </resources>

@@ -25,4 +25,7 @@
     <string name="sharing_f_profile_theme_settings_sidebar_skin">Bilah Samping: Tema</string>
     <string name="sharing_f_profile_theme_settings_menu_bar_skin">Bilah Menu: Tema</string>
     <string name="sharing_f_profile_theme_settings_quick_settings_skin">Setelan Cepat: Tema</string>
+    <string name="look_about_classic">Panel gelap yang solid</string>
+    <string name="look_about_glass">Panel tembus pandang dengan buram lembut</string>
+    <string name="look_about_material">Warna pastel lembut dan bentuk lebih bulat</string>
 </resources>

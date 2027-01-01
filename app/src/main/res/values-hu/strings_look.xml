@@ -25,4 +25,7 @@
     <string name="sharing_f_profile_theme_settings_sidebar_skin">Oldalsáv: Téma</string>
     <string name="sharing_f_profile_theme_settings_menu_bar_skin">Menüsor: Téma</string>
     <string name="sharing_f_profile_theme_settings_quick_settings_skin">Gyorsbeállítások: Téma</string>
+    <string name="look_about_classic">Tömör, sötét panelek</string>
+    <string name="look_about_glass">Áttetsző panelek lágy elmosással</string>
+    <string name="look_about_material">Lágy pasztellszínek és kerekebb formák</string>
 </resources>

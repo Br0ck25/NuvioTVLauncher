@@ -275,9 +275,9 @@
     <string name="iptv_settings_quality_badges">"Odznaky kvality"</string>
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"4K, FHD, HD alebo SD vedľa kanálov, ktoré ste sledovali"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"Snímková frekvencia na informačnej lište"</string>
-    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Zobrazuje, aký plynulý je kanál (25, 30, 50 alebo 60 FPS) vedľa veľkosti obrazu pri sledovaní na celú obrazovku. Praktické pre živý šport."</string>
+    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"Zobrazuje, aký plynulý je kanál (25, 30, 50 alebo 60 FPS) vedľa veľkosti obrazu pri sledovaní na celú obrazovku."</string>
     <string name="iptv_settings_guide_sports_background">"Pozadie sprievodcu a športu"</string>
-    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"Pozadie za TV sprievodcom a centrom športu. Nasleduje vašu farebnú tému alebo si vyberte jednu z farieb ikony aplikácie."</string>
+    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">Za TV programom a Športom</string>
     <string name="iptv_settings_highlight_style">"Štýl zvýraznenia"</string>
     <string name="iptv_settings_how_the_selected_show_is_marked_an_outline">"Ako je vybraný program označený: obrysom alebo vyplnením farbou vašej témy"</string>
     <string name="iptv_settings_solid">"Plné"</string>
@@ -378,7 +378,7 @@
     <string name="iptv_settings_home_screen_nuvio">"Domovská obrazovka a Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Riadok Live TV na domovskej stránke Nuvia a ponuka"</string>
     <string name="iptv_settings_card_shape">"Tvar karty"</string>
-    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Prispôsobte riadku vášho spúšťača: Široký pre Google TV a väčšinu spúšťačov, Vysoký pre riadky s plagátmi, Štvorcový pre štvorcové riadky. Každá karta zobrazuje kanál, čo práve beží a dokedy."</string>
+    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Prispôsobte riadku vášho spúšťača: Široký pre Google TV a väčšinu spúšťačov, Vysoký pre riadky s plagátmi, Štvorcový pre štvorcové riadky."</string>
     <string name="iptv_settings_tall">"Vysoký"</string>
     <string name="iptv_settings_square">"Štvorcový"</string>
     <string name="iptv_settings_wide">"Široký"</string>
@@ -747,7 +747,7 @@
     <string name="phone_menu_bar">"Lišta ponuky"</string>
     <string name="phone_sync_menu_bar">"Synchronizovať lištu ponuky s televízorom"</string>
     <string name="phone_app_bar">"Kontextová lišta ponuky"</string>
-    <string name="phone_app_bar_sub">"V nuTube a Hudbe má lišta Domov, Hľadať a Knižnicu danej aplikácie. Všetky stránky Nuvia sú pod Ponuka. Podržaním Domov alebo Hľadať otvoríte tie z Nuvia."</string>
+    <string name="phone_app_bar_sub">"V nuTube a Hudbe má lišta Domov, Hľadať a Knižnicu danej aplikácie."</string>
     <string name="phone_nuvio_search">"Hľadanie v Nuviu"</string>
     <string name="phone_nuvio_home">"Domov v Nuviu"</string>
     <string name="phone_nuvio_library">"Knižnica v Nuviu"</string>
@@ -1005,7 +1005,7 @@
     <string name="iptv_settings_modern_motion_light">Ľahké</string>
     <string name="iptv_settings_modern_motion_off">Vypnuté</string>
     <string name="iptv_settings_modern_full_bar">Informačná lišta na celej obrazovke</string>
-    <string name="iptv_settings_modern_full_bar_summary">Prelínanie: objaví sa a zmizne cez obraz. Panel: zaoblený panel. Celá šírka: pruh cez celú obrazovku.</string>
+    <string name="iptv_settings_modern_full_bar_summary">Prelínanie: objaví sa a zmizne cez obraz. Panel: zaoblený panel.</string>
     <string name="iptv_settings_modern_bar_fade">Prelínanie</string>
     <string name="iptv_settings_modern_bar_panel">Panel</string>
     <string name="iptv_settings_modern_bar_full">Celá šírka</string>
@@ -1021,6 +1021,9 @@
     <string name="phone_bar_expanded">"Vždy rozbalený"</string>
     <string name="phone_bar_compact">"Vždy kompaktný"</string>
     <string name="phone_bar_classic">"Klasický"</string>
-    <string name="phone_bar_try">"Ťuknutím na lištu si ju vyskúšate."</string>
-    <string name="phone_bar_try_adaptive">"Ťuknutím na lištu si ju vyskúšate. Posúvaním náhľadu si vyskúšate adaptívnu veľkosť."</string>
+    <string name="phone_bar_standard_about">"Na celú šírku, s názvami"</string>
+    <string name="phone_bar_adaptive_about">"Pláva a názvy pri posúvaní nadol zmiznú"</string>
+    <string name="phone_bar_expanded_about">"Pláva, vždy s názvami"</string>
+    <string name="phone_bar_compact_about">"Pláva, len ikony"</string>
+    <string name="phone_bar_classic_about">"Na celú šírku, len ikony"</string>
 </resources>

@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -18,21 +17,15 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Menu
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.VideoLibrary
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -40,15 +33,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
@@ -67,7 +57,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.ui.components.AutoResizeText
 import com.nuvio.tv.ui.components.SkinPanelKind
 import com.nuvio.tv.ui.components.skinPanel
-import com.nuvio.tv.ui.screens.settings.SettingsActionRow
+import com.nuvio.tv.ui.screens.settings.SettingsRowContentInset
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlin.math.roundToInt
@@ -76,15 +66,15 @@ import kotlin.math.roundToInt
  * Settings › Themes & Look › Menu Bar › "Navigation Bar": how the phone's bar looks. [STANDARD] is ours; the other four are the
  * official Nuvio phone app's (NuvioMobile's NavBarStyle), and look and behave as there.
  */
-internal enum class BarStyle(val key: String, @StringRes val label: Int) {
+internal enum class BarStyle(val key: String, @StringRes val label: Int, @StringRes val about: Int) {
     /** Across the whole width, each button with its name. */
-    STANDARD("standard", R.string.layout_preset_standard),
+    STANDARD("standard", R.string.layout_preset_standard, R.string.phone_bar_standard_about),
     /** Floats over the page; shrinks to its icons while you scroll down. */
-    ADAPTIVE("adaptive", R.string.phone_bar_adaptive),
-    EXPANDED("expanded", R.string.phone_bar_expanded),
-    COMPACT("compact", R.string.phone_bar_compact),
+    ADAPTIVE("adaptive", R.string.phone_bar_adaptive, R.string.phone_bar_adaptive_about),
+    EXPANDED("expanded", R.string.phone_bar_expanded, R.string.phone_bar_expanded_about),
+    COMPACT("compact", R.string.phone_bar_compact, R.string.phone_bar_compact_about),
     /** Across the whole width, icons only. */
-    CLASSIC("classic", R.string.phone_bar_classic);
+    CLASSIC("classic", R.string.phone_bar_classic, R.string.phone_bar_classic_about);
 
     /** The bar is a pill the page runs on under. */
     val floats get() = this != STANDARD && this != CLASSIC
@@ -104,6 +94,9 @@ internal class BarLook(val style: BarStyle) {
     var lifted by mutableStateOf(false)
 
     fun grow() { small = style == BarStyle.COMPACT }
+
+    /** As if the page was scrolled down. */
+    fun shrink() { small = true }
 
     /** Adaptive: down the page the bar shrinks, up the page its names are back. */
     val follows = object : NestedScrollConnection {
@@ -130,13 +123,13 @@ private val CLASSIC_HEIGHT = 48.dp
 private val PILL_HEIGHT = 60.dp
 private val PILL_SMALL = 48.dp
 
-/** What holds the bar's buttons at the bottom of a phone: a panel across it, or a pill that floats ([BarStyle.floats]). */
+/** What holds the bar's buttons at the bottom of a phone: a panel across it, or a pill that floats ([BarStyle.floats]); [panel] is for just that. */
 @Composable
-internal fun MobileBarRow(modifier: Modifier = Modifier, buttons: @Composable RowScope.() -> Unit) {
+internal fun MobileBarRow(modifier: Modifier = Modifier, panel: Modifier = Modifier, buttons: @Composable RowScope.() -> Unit) {
     val look = LocalBarLook.current
     if (!look.style.floats) {
         Row(
-            modifier.fillMaxWidth().skinPanel(RectangleShape, border = null, kind = SkinPanelKind.IN_PAGE).navigationBarsPadding(),
+            modifier.fillMaxWidth().then(panel).skinPanel(RectangleShape, border = null, kind = SkinPanelKind.IN_PAGE).navigationBarsPadding(),
             content = buttons,
         )
         return
@@ -157,6 +150,7 @@ internal fun MobileBarRow(modifier: Modifier = Modifier, buttons: @Composable Ro
                 .padding(horizontal = lerp(NuvioTheme.spacing.xxxl, NuvioTheme.spacing.lg, names))
                 .widthIn(max = PILL_WIDTH)
                 .fillMaxWidth()
+                .then(panel)
                 .skinPanel(RoundedCornerShape(NuvioTheme.radii.full), kind = SkinPanelKind.RESTING)
                 .pointerInput(Unit) { detectTapGestures { } } // Between its buttons a tap isn't for the page under it
                 .padding(NuvioTheme.spacing.xs),
@@ -221,73 +215,23 @@ internal fun RowScope.MobileBarButton(icon: Painter?, label: String, selected: B
 
 private val SMALLEST_NAME = 8.sp // theme-check: ok: the least a long name shrinks to, under the smallest text style
 
-/** The setting's row on Settings › Themes & Look › Menu Bar; it opens the styles with a bar to try them on. */
+/** Settings › Themes & Look › Menu Bar: the styles to pick from, each with what it does. */
 @Composable
-internal fun BarStyleRow() {
+internal fun BarStyleRows() {
     val context = LocalContext.current
     val style = MobileAppBar.style(context)
-    var open by remember { mutableStateOf(false) }
-    SettingsActionRow(title = stringResource(R.string.phone_bar_style), subtitle = null, value = stringResource(style.label), onClick = { open = true })
-    if (open) MobileSheet({ open = false }) { BarStyles(style) { MobileAppBar.setStyle(context, it) } }
-}
-
-@Composable
-internal fun BarStyles(style: BarStyle, onStyle: (BarStyle) -> Unit) {
-    Column(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(horizontal = NuvioTheme.spacing.xl), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
-            Text(stringResource(R.string.phone_bar_style), style = MaterialTheme.typography.titleLarge, color = NuvioTheme.colors.TextPrimary)
-            BarPreview(style)
-            Text(
-                stringResource(if (style == BarStyle.ADAPTIVE) R.string.phone_bar_try_adaptive else R.string.phone_bar_try),
-                style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary
-            )
-        }
-        Spacer(Modifier.height(NuvioTheme.spacing.sm))
-        BarStyle.entries.forEach { each ->
-            val chosen = each == style
-            Row(
-                Modifier.fillMaxWidth().selectable(chosen, role = Role.RadioButton) { onStyle(each) }.heightIn(min = 52.dp).padding(horizontal = NuvioTheme.spacing.xl),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(stringResource(each.label), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, color = if (chosen) NuvioTheme.colors.Secondary else NuvioTheme.colors.TextPrimary)
-                if (chosen) Icon(Icons.Default.Check, contentDescription = null, tint = NuvioTheme.colors.Secondary)
-            }
-        }
-    }
-}
-
-/** A small page with the bar in [style]; its buttons light up and, for Adaptive, scrolling it shrinks the bar. */
-@Composable
-private fun BarPreview(style: BarStyle) {
-    val look = remember(style) { BarLook(style) }
-    var open by remember { mutableIntStateOf(0) }
-    val buttons = listOf(
-        R.string.nav_home to com.nuvio.tv.ui.components.MenuHomeIcon, R.string.nav_search to Icons.Default.Search,
-        R.string.nav_library to Icons.Default.VideoLibrary, R.string.mobile_more to Icons.Default.Menu,
-    )
-    Box(Modifier.fillMaxWidth().height(180.dp).clip(RoundedCornerShape(NuvioTheme.radii.lg)).background(NuvioTheme.colors.Background)) {
-        Column(
-            Modifier.fillMaxWidth().then(if (style == BarStyle.ADAPTIVE) Modifier.nestedScroll(look.follows) else Modifier)
-                .verticalScroll(rememberScrollState()).padding(NuvioTheme.spacing.md),
-            verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
+    BarStyle.entries.forEach { each ->
+        val chosen = each == style
+        Row(
+            Modifier.fillMaxWidth().selectable(chosen, role = Role.RadioButton) { MobileAppBar.setStyle(context, each) }.heightIn(min = 56.dp)
+                .padding(horizontal = SettingsRowContentInset, vertical = NuvioTheme.spacing.sm),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            repeat(4) { row ->
-                Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
-                    repeat(3) { place ->
-                        Box(
-                            Modifier.weight(1f).height(84.dp).clip(RoundedCornerShape(NuvioTheme.radii.md))
-                                .background(Brush.linearGradient(listOf(NuvioTheme.colors.Secondary.copy(alpha = 0.15f + (row + place) * 0.1f), NuvioTheme.colors.SurfaceVariant)))
-                        )
-                    }
-                }
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(each.label), style = MaterialTheme.typography.bodyLarge, color = if (chosen) NuvioTheme.colors.Secondary else NuvioTheme.colors.TextPrimary)
+                Text(stringResource(each.about), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)
             }
-        }
-        CompositionLocalProvider(LocalBarLook provides look) {
-            MobileBarRow(Modifier.align(Alignment.BottomCenter)) {
-                buttons.forEachIndexed { place, (name, icon) ->
-                    MobileBarButton(rememberVectorPainter(icon), stringResource(name), open == place, Modifier.selectable(open == place, role = Role.Tab) { open = place })
-                }
-            }
+            if (chosen) Icon(Icons.Default.Check, contentDescription = null, tint = NuvioTheme.colors.Secondary)
         }
     }
 }

@@ -247,9 +247,9 @@
     <string name="iptv_settings_quality_badges">"شارات الجودة"</string>
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"4K أو FHD أو HD أو SD بجانب القنوات التي شاهدتها"</string>
     <string name="iptv_settings_frame_rate_on_the_info_bar">"معدل الإطارات في شريط المعلومات"</string>
-    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"يعرض مدى سلاسة القناة (25 أو 30 أو 50 أو 60 إطارًا/ث) بجانب حجم الصورة أثناء المشاهدة بملء الشاشة. مفيد للرياضة المباشرة."</string>
+    <string name="iptv_settings_shows_how_smooth_the_channel_is_25_30">"يعرض مدى سلاسة القناة (25 أو 30 أو 50 أو 60 إطارًا/ث) بجانب حجم الصورة أثناء المشاهدة بملء الشاشة."</string>
     <string name="iptv_settings_guide_sports_background">"خلفية الدليل والرياضة"</string>
-    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">"الخلفية خلف دليل التلفاز وقسم الرياضة. تتبع سمة الألوان، أو اختر أحد ألوان أيقونة التطبيق."</string>
+    <string name="iptv_settings_the_backdrop_behind_the_tv_guide_and_the">خلف دليل القنوات والرياضة</string>
     <string name="iptv_settings_highlight_style">"نمط التحديد"</string>
     <string name="iptv_settings_how_the_selected_show_is_marked_an_outline">"كيف يُميَّز البرنامج المحدد: بإطار، أو بتعبئة بلون السمة"</string>
     <string name="iptv_settings_solid">"ممتلئ"</string>
@@ -353,7 +353,7 @@
     <string name="iptv_settings_home_screen_nuvio">"الشاشة الرئيسية وNuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"صف Live TV داخل صفحة Nuvio الرئيسية، والقائمة"</string>
     <string name="iptv_settings_card_shape">"شكل البطاقة"</string>
-    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"طابِق صف المشغّل: عريض لـ Google TV ومعظم المشغّلات، وطويل لصفوف الملصقات، ومربع للصفوف المربعة. كل بطاقة تعرض القناة وما يُبث وحتى متى."</string>
+    <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"طابِق صف المشغّل: عريض لـ Google TV ومعظم المشغّلات، وطويل لصفوف الملصقات، ومربع للصفوف المربعة."</string>
     <string name="iptv_settings_tall">"طويل"</string>
     <string name="iptv_settings_square">"مربع"</string>
     <string name="iptv_settings_wide">"عريض"</string>
@@ -752,7 +752,7 @@
     <string name="phone_menu_bar">"شريط القائمة"</string>
     <string name="phone_sync_menu_bar">"مزامنة شريط القائمة مع التلفاز"</string>
     <string name="phone_app_bar">"شريط قائمة حسب التطبيق"</string>
-    <string name="phone_app_bar_sub">"في nuTube والموسيقى، يعرض الشريط الرئيسية والبحث والمكتبة لذلك التطبيق. وتكون كل صفحات Nuvio ضمن القائمة. اضغط مطولًا على الرئيسية أو البحث لفتح صفحة Nuvio."</string>
+    <string name="phone_app_bar_sub">"في nuTube والموسيقى، يعرض الشريط الرئيسية والبحث والمكتبة لذلك التطبيق."</string>
     <string name="phone_nuvio_search">"بحث Nuvio"</string>
     <string name="phone_nuvio_home">"رئيسية Nuvio"</string>
     <string name="phone_nuvio_library">"مكتبة Nuvio"</string>
@@ -1010,7 +1010,7 @@
     <string name="iptv_settings_modern_motion_light">خفيف</string>
     <string name="iptv_settings_modern_motion_off">إيقاف</string>
     <string name="iptv_settings_modern_full_bar">شريط معلومات بملء الشاشة</string>
-    <string name="iptv_settings_modern_full_bar_summary">تلاشٍ: يظهر ويختفي فوق الصورة. لوحة: لوحة مستديرة الحواف. العرض الكامل: شريط بعرض الشاشة.</string>
+    <string name="iptv_settings_modern_full_bar_summary">تلاشٍ: يظهر ويختفي فوق الصورة. لوحة: لوحة مستديرة الحواف.</string>
     <string name="iptv_settings_modern_bar_fade">تلاشٍ</string>
     <string name="iptv_settings_modern_bar_panel">لوحة</string>
     <string name="iptv_settings_modern_bar_full">العرض الكامل</string>
@@ -1026,6 +1026,9 @@
     <string name="phone_bar_expanded">"موسّع دائمًا"</string>
     <string name="phone_bar_compact">"مدمج دائمًا"</string>
     <string name="phone_bar_classic">"كلاسيكي"</string>
-    <string name="phone_bar_try">"المس الشريط لتجربته."</string>
-    <string name="phone_bar_try_adaptive">"انقر على الشريط لتجربته. مرّر المعاينة لتجربة الحجم التكيفي."</string>
+    <string name="phone_bar_standard_about">"بعرض الشاشة، مع الأسماء"</string>
+    <string name="phone_bar_adaptive_about">"عائم، وتتلاشى أسماؤه عند التمرير للأسفل"</string>
+    <string name="phone_bar_expanded_about">"عائم، مع الأسماء دائمًا"</string>
+    <string name="phone_bar_compact_about">"عائم، أيقونات فقط"</string>
+    <string name="phone_bar_classic_about">"بعرض الشاشة، أيقونات فقط"</string>
 </resources>
