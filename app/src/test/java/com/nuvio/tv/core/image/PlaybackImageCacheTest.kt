@@ -31,6 +31,49 @@ class PlaybackImageCacheTest {
         assertEquals(2 * MIB, replacement.maxSize)
     }
 
+    private fun MemoryCache.fill(name: String, count: Int) = repeat(count) { index ->
+        this[MemoryCache.Key("$name-$index")] = MemoryCache.Value(Bitmap.createBitmap(512, 512, Bitmap.Config.ARGB_8888).asImage())
+    }
+
+    @Test fun `a page kept under the player has its newest pictures back`() {
+        val cache = cache(64)
+        val budget = PlaybackImageCacheBudget()
+        budget.attach(cache)
+        cache.fill("card", 32)
+        budget.keepPagePictures()
+        budget.setOnDemandPlaying(true)
+        cache.fill("seek", 20)
+        budget.trimForPlayback()
+        assertNull(cache[MemoryCache.Key("card-31")])
+
+        budget.setOnDemandPlaying(false)
+
+        assertEquals(64 * MIB, cache.maxSize)
+        // 12 MB of them: the last twelve of these.
+        assertNull(cache[MemoryCache.Key("card-19")])
+        assertNotNull(cache[MemoryCache.Key("card-20")])
+        assertNotNull(cache[MemoryCache.Key("card-31")])
+        assertNotNull(cache[MemoryCache.Key("seek-19")])
+    }
+
+    @Test fun `a page's pictures go when memory runs low, and are kept for one player only`() {
+        val cache = cache(64)
+        val budget = PlaybackImageCacheBudget()
+        budget.attach(cache)
+        cache.fill("card", 8)
+        budget.keepPagePictures()
+        budget.setOnDemandPlaying(true)
+        budget.letGoOfPage()
+        cache.fill("seek", 20)
+        budget.setOnDemandPlaying(false)
+        assertNull(cache[MemoryCache.Key("card-7")])
+
+        budget.setOnDemandPlaying(true)
+        cache.fill("film", 20)
+        budget.setOnDemandPlaying(false)
+        assertNull(cache[MemoryCache.Key("seek-19")])
+    }
+
     private fun cache(mebibytes: Long) = MemoryCache.Builder()
         .maxSizeBytes(mebibytes * MIB)
         .weakReferencesEnabled(false)

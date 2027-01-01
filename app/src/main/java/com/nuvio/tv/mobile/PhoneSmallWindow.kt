@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.ContextWrapper
 import android.os.Build
 import android.util.Rational
+import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -13,6 +14,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.layout
@@ -21,6 +23,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.constrainWidth
+import androidx.core.app.PictureInPictureModeChangedInfo
+import androidx.core.util.Consumer
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -53,6 +57,19 @@ object PhoneSmallWindow {
 
 internal fun Context.activity(): Activity? =
     generateSequence(this) { (it as? ContextWrapper)?.baseContext }.filterIsInstance<Activity>().firstOrNull()
+
+/** In a menu or dialog, which is drawn over the page: it closes as a phone's video goes into Android's small window, or that shows the menu. */
+@Composable
+internal fun ClosesInSmallWindow(onDismiss: () -> Unit) {
+    if (!rememberIsPhoneDevice()) return
+    val host = LocalContext.current.activity() as? ComponentActivity ?: return
+    val dismiss by rememberUpdatedState(onDismiss)
+    DisposableEffect(host) {
+        val listener = Consumer<PictureInPictureModeChangedInfo> { if (it.isInPictureInPictureMode) dismiss() }
+        host.addOnPictureInPictureModeChangedListener(listener)
+        onDispose { host.removeOnPictureInPictureModeChangedListener(listener) }
+    }
+}
 
 /** While Nuvio's small window is up. True while it is Android's; never on a TV. */
 @Composable

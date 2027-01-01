@@ -3,6 +3,7 @@ package com.nuvio.tv.livetv.data
 import android.content.ComponentCallbacks2
 import android.content.Context
 import android.content.res.Configuration
+import com.nuvio.tv.core.image.PlaybackImageCache
 import com.nuvio.tv.livetv.model.LiveTvLoadReport
 import com.nuvio.tv.ui.screens.settings.MemoryBudget
 import kotlinx.coroutines.CoroutineScope
@@ -39,6 +40,7 @@ object MemoryPressure {
         app.registerComponentCallbacks(object : ComponentCallbacks2 {
             @Suppress("DEPRECATION")
             override fun onTrimMemory(level: Int) {
+                if (level >= ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW) PlaybackImageCache.letGoOfPage()
                 when {
                     // In the background (and possibly next to be closed), or every screen hidden.
                     level >= ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN -> _events.tryEmit(Reason.LEFT_SCREEN)
@@ -46,7 +48,7 @@ object MemoryPressure {
                     level >= ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW -> _events.tryEmit(Reason.SYSTEM_LOW)
                 }
             }
-            override fun onLowMemory() { _events.tryEmit(Reason.SYSTEM_LOW) }
+            override fun onLowMemory() { PlaybackImageCache.letGoOfPage(); _events.tryEmit(Reason.SYSTEM_LOW) }
             override fun onConfigurationChanged(newConfig: Configuration) = Unit
         })
         CoroutineScope(SupervisorJob() + Dispatchers.Default).launch {
@@ -80,6 +82,7 @@ object MemoryPressure {
      * warnings, never when the app's own limit fills up: halve it here (it refills as you browse).
      */
     private fun trimPictures(context: Context) {
+        PlaybackImageCache.letGoOfPage()
         runCatching {
             coil3.SingletonImageLoader.get(context).memoryCache?.let { cache -> cache.trimToSize(cache.size / 2) }
         }

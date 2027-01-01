@@ -26,6 +26,7 @@ fun MobileTouchDialog(
     val barShown = rememberStatusBarShown()
     Dialog(onDismissRequest = onDismissRequest, properties = properties) {
         KeepStatusBar(barShown)
+        ClosesInSmallWindow(onDismissRequest)
         MobileTouchArea(content)
     }
 }

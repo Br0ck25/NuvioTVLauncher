@@ -2018,7 +2018,7 @@ private fun LiveTvGuideScreenBody(
                             !ui.hasSources -> EmptyGuideMessage(
                                 title = stringResource(R.string.iptv_guide_no_playlists_yet),
                                 body = noticeContext.getString(R.string.iptv_gx_empty_no_sources),
-                                action = noticeContext.getString(R.string.iptv_gx_empty_open_settings)
+                                action = noticeContext.getString(R.string.iptv_gx_empty_open_settings), onAction = onOpenSettings
                             )
                             channels.isEmpty() && status.loading -> EmptyGuideMessage(
                                 title = status.message ?: noticeContext.getString(R.string.iptv_gx_loading),

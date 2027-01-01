@@ -237,21 +237,21 @@ fun PlayerScreen(
     val exitPlayer: () -> Unit = exitPlayer@{
         if (exitDispatched) return@exitPlayer
         exitDispatched = true
-        val timeline = viewModel.playbackTimeline.value
-        viewModel.stopAndRelease()
-        val completed = postPlayRecommendationState.isVisible || uiState.playbackEnded ||
-            (!timeline.isLive &&
-                timeline.duration > 0L &&
-                (timeline.currentPosition.toFloat() / timeline.duration.toFloat()) >= WatchProgress.COMPLETED_THRESHOLD)
-        offerDiscoverAsk(completed, false)
-        val (focusSeason, focusEpisode) = uiState.returnFocusSeasonEpisode(completed)
-        onBackPress(
-            uiState.currentVideoId,
-            focusSeason,
-            focusEpisode,
-            autoPlayEnabledForBack,
-            completed
-        )
+        com.nuvio.tv.youtube.NuTubeLastPicture.leave(context, viewModel) {
+            val timeline = viewModel.playbackTimeline.value
+            viewModel.stopAndRelease()
+            val completed = postPlayRecommendationState.isVisible || uiState.playbackEnded ||
+                (!timeline.isLive &&
+                    timeline.duration > 0L &&
+                    (timeline.currentPosition.toFloat() / timeline.duration.toFloat()) >= WatchProgress.COMPLETED_THRESHOLD)
+            offerDiscoverAsk(completed, false)
+            val (focusSeason, focusEpisode) = uiState.returnFocusSeasonEpisode(completed)
+            onBackPress(
+                uiState.currentVideoId,
+                focusSeason, focusEpisode,
+                autoPlayEnabledForBack, completed
+            )
+        }
     }
     val exitPlayerFromError: () -> Unit = exitPlayerFromError@{
         if (exitDispatched) return@exitPlayerFromError

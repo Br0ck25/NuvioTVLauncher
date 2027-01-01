@@ -257,4 +257,17 @@ class LiveTvHomeDrawerTest {
     private object RowAtTop : BringIntoViewSpec {
         override fun calculateScrollDistance(offset: Float, size: Float, containerSize: Float): Float = offset
     }
+
+    @Test
+    fun `a row scrolled partly away goes on right under the drawer`() {
+        compose.setContent { Home() }
+        compose.runOnIdle { listState.requestScrollToItem(0, 60) }
+        compose.waitForIdle()
+        val before = compose.onNodeWithTag("row1").getUnclippedBoundsInRoot().top
+        compose.runOnIdle { LiveTvHomeDrawer.openByTouch() }
+        compose.waitForIdle()
+        val moved = compose.onNodeWithTag("row1").getUnclippedBoundsInRoot().top - before
+        // By the drawer's own height (120 dp) and no more: more would leave a gap under it.
+        assertEquals(120f, moved.value, 1f)
+    }
 }

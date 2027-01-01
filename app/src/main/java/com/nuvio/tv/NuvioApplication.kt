@@ -282,7 +282,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
                 add(
                     PictureRescue(
                         online = { imageConnectivityChecker(this@NuvioApplication).isOnline() },
-                        letGoOfPictures = { imageLoaderRef().memoryCache?.clear() },
+                        letGoOfPictures = { PlaybackImageCache.letGoOfPage(); imageLoaderRef().memoryCache?.clear() },
                         report = com.nuvio.tv.livetv.model.LiveTvLoadReport::add,
                     )
                 )

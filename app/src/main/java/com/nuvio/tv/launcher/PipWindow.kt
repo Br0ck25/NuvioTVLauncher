@@ -9,6 +9,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.Offset
 import com.nuvio.tv.R
 
 /** Where the picture-in-picture window sits: anywhere along the screen's edge ([column] and [row] 0 to 2), never the middle. */
@@ -43,12 +44,18 @@ enum class PipControl { PLAY_PAUSE, EXPAND, MOVE, CLOSE }
 object PipWindow {
     private const val PREFS = "launcher_pip"
     private const val KEY_SPOT = "spot"
+    private const val KEY_LEFT_X = "leftX"
+    private const val KEY_LEFT_Y = "leftY"
     private const val KEY_SIZE = "size"
     private const val KEY_PINCHED = "pinched"
     /** Back held this long goes to the window. */
     private const val HOLD_MS = 500L
 
     var spot by mutableStateOf(PipSpot.BOTTOM_RIGHT)
+        private set
+
+    /** Where a finger left a phone's window, 0 to 1 across the room it has each way. Null: at its [spot]. */
+    var leftAt by mutableStateOf<Offset?>(null)
         private set
     var size by mutableStateOf(PipSize.MEDIUM)
         private set
@@ -86,6 +93,7 @@ object PipWindow {
     fun load(context: Context) {
         val p = prefs(context)
         spot = PipSpot.entries.firstOrNull { it.name == p.getString(KEY_SPOT, null) } ?: PipSpot.BOTTOM_RIGHT
+        leftAt = if (p.contains(KEY_LEFT_X)) Offset(p.getFloat(KEY_LEFT_X, 1f), p.getFloat(KEY_LEFT_Y, 1f)) else null
         size = PipSize.entries.firstOrNull { it.name == p.getString(KEY_SIZE, null) } ?: PipSize.MEDIUM
         pinched = p.getFloat(KEY_PINCHED, 0f)
     }
@@ -105,10 +113,18 @@ object PipWindow {
         prefs(context).edit().putString(KEY_SPOT, spot.name).apply()
     }
 
+    /** A finger let go of the window at [at]: it stays there. */
+    fun leaveAt(context: Context, at: Offset) {
+        leftAt = at
+        prefs(context).edit().putFloat(KEY_LEFT_X, at.x).putFloat(KEY_LEFT_Y, at.y).apply()
+    }
+
     /** To the bottom right: where a video pulled down on a phone goes. */
     fun toCorner(context: Context) {
         load(context)
         spot = PipSpot.BOTTOM_RIGHT
+        leftAt = null
+        prefs(context).edit().remove(KEY_LEFT_X).remove(KEY_LEFT_Y).apply()
         saveSpot(context)
     }
 
@@ -143,7 +159,7 @@ object PipWindow {
     }
 
     /** Slides the window one spot over. */
-    fun move(dx: Int, dy: Int) { spot = spot.moved(dx, dy) }
+    fun move(dx: Int, dy: Int) { leftAt = null; spot = spot.moved(dx, dy) }
 
     /**
      * First look at the remote's keys while the window shows (LauncherHost). Returns true when the key was the
