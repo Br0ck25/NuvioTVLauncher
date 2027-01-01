@@ -6,6 +6,8 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.test.junit4.createComposeRule
+import coil3.SingletonImageLoader
+import coil3.annotation.DelicateCoilApi
 import com.nuvio.tv.domain.model.AppSkin
 import com.nuvio.tv.domain.model.AppTheme
 import com.nuvio.tv.domain.model.SkinPiece
@@ -14,6 +16,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
@@ -32,6 +35,10 @@ class ArtworkAccentTest {
 
     private val fire = Color(0xFFD8661C)
     private val grass = Color(0xFF5F8F3A)
+
+    /** Another test's loader, with pictures of its own, can still be there. */
+    @OptIn(DelicateCoilApi::class)
+    @Before fun setUp() = SingletonImageLoader.reset()
 
     @After fun tearDown() = ArtworkAccent.leave(PAGE)
 
