@@ -14,6 +14,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.unit.IntSize
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.sign
@@ -32,62 +33,92 @@ internal fun mobilePipFraction(tv: Float): Float = when {
     else -> tv
 }
 
+/** Where the window is and how far it can go, in pixels; its layout sets it ([com.nuvio.tv.launcher.PipFrame]). */
+internal class PipPlace {
+    var x = 0f
+        private set
+    var y = 0f
+        private set
+    private var left = 0f
+    private var right = 0f
+    private var top = 0f
+    private var bottom = 0f
+
+    fun limits(left: Float, right: Float, top: Float, bottom: Float) {
+        this.left = left
+        this.right = right.coerceAtLeast(left)
+        this.top = top
+        this.bottom = bottom.coerceAtLeast(top)
+    }
+
+    fun at(x: Float, y: Float) { this.x = x; this.y = y }
+
+    /** At [share], 0 to 1 of the way between the limits. */
+    fun at(share: Offset) = at(left + (right - left) * share.x, top + (bottom - top) * share.y)
+
+    /** The nearest place to one [by] away. */
+    fun within(by: Offset) = Offset((x + by.x).coerceIn(left, right), (y + by.y).coerceIn(top, bottom))
+
+    fun share(at: Offset) = Offset(if (right > left) (at.x - left) / (right - left) else 0f, if (bottom > top) (at.y - top) / (bottom - top) else 0f)
+
+    /** How much of its [size] is past the sides or the bottom when it is [by] away, 0 to 1. Up it only stops. */
+    fun off(by: Offset, size: IntSize): Float {
+        if (size.width == 0 || size.height == 0) return 0f
+        return maxOf((left - x - by.x) / size.width, (x + by.x - right) / size.width, (y + by.y - bottom) / size.height).coerceIn(0f, 1f)
+    }
+
+    /** How far down it goes before it is past the bottom. */
+    val below: Float get() = bottom - y
+}
+
 /**
- * A finger drags the window: it follows, and goes to the nearest of its places when let go. Pulled or thrown off the
- * bottom from anywhere, or off the side it already sits at ([column] and [row] 0 to 2), it closes, as in the YouTube app.
- * [below]: how far under the window its lowest place is, in pixels. Off while not [enabled].
+ * A finger drags the window, and it stays where it is let go, anywhere on the screen. Pulled or thrown off a side or
+ * the bottom it closes, as in the YouTube app. Off while not [enabled].
  */
 @Composable
-internal fun Modifier.mobilePipDrag(column: Int, row: Int, below: () -> Int = { 0 }, enabled: Boolean = true, close: () -> Unit, move: (dx: Int, dy: Int) -> Unit): Modifier {
+internal fun Modifier.mobilePipDrag(place: PipPlace, enabled: Boolean = true, close: () -> Unit, leave: (share: Offset) -> Unit): Modifier {
     if (!rememberIsPhoneDevice() || !enabled) return this
-    val lower = rememberUpdatedState(below)
-    val latest = rememberUpdatedState(move)
+    val leaving = rememberUpdatedState(leave)
     val closing = rememberUpdatedState(close)
-    val place = rememberUpdatedState(column to row)
     val scope = rememberCoroutineScope()
     val pulled = remember { Animatable(Offset.Zero, Offset.VectorConverter) }
-    // How far off the screen it is being thrown, 0 to 1.
-    fun off(at: Offset, size: IntSize): Float {
-        if (size.width == 0) return 0f
-        val c = place.value.first
-        val side = if (c == 0) -at.x else if (c == 2) at.x else 0f
-        return maxOf(side / size.width, (at.y - lower.value()) / size.height).coerceIn(0f, 1f)
-    }
-    return pointerInput(Unit) {
-        fun steps(far: Float, window: Int): Int = if (abs(far) < window * 0.2f) 0 else sign(far).toInt() * if (abs(far) > window * 0.8f) 2 else 1
+    // At once, in the same frame as the window's new place.
+    fun now(work: suspend () -> Unit) { scope.launch(start = CoroutineStart.UNDISPATCHED) { work() } }
+    return pointerInput(place) {
         var total = Offset.Zero
         val speed = VelocityTracker()
+        fun letGo() {
+            val to = place.within(total)
+            val rest = Offset(place.x, place.y) + total - to
+            leaving.value(place.share(to))
+            now { pulled.snapTo(rest); pulled.animateTo(Offset.Zero) }
+        }
         detectDragGestures(
             onDragStart = { total = Offset.Zero; speed.resetTracking() },
-            onDragCancel = { scope.launch { pulled.animateTo(Offset.Zero) } },
+            onDragCancel = { letGo() },
             onDragEnd = {
                 // Where a throw would carry it, not just where the finger let go.
                 val thrown = speed.calculateVelocity().let { total + Offset(it.x, it.y) * THROW }
-                if (off(total, size) > CLOSES || (off(thrown, size) > CLOSES && off(total, size) > 0f)) {
-                    val down = total.y - lower.value() > 0f && total.y >= abs(total.x)
-                    scope.launch {
+                if (place.off(total, size) > CLOSES || (place.off(thrown, size) > CLOSES && place.off(total, size) > 0f)) {
+                    val down = total.y > place.below && total.y >= abs(total.x)
+                    now {
                         // Out of sight first, the way it was going.
-                        val gone = if (down) Offset(pulled.value.x, lower.value() + size.height * 1.5f) else Offset(sign(total.x) * size.width * 1.5f, pulled.value.y)
+                        val gone = if (down) Offset(pulled.value.x, place.below + size.height * 1.5f) else Offset(total.x + sign(total.x) * size.width * 1.5f, pulled.value.y)
                         pulled.animateTo(gone, tween(CLOSE_MS))
                         closing.value()
                         pulled.snapTo(Offset.Zero)
                     }
-                } else {
-                    val dx = steps(total.x, size.width)
-                    val dy = steps(total.y, size.height)
-                    repeat(maxOf(abs(dx), abs(dy))) { latest.value(if (it < abs(dx)) dx.sign else 0, if (it < abs(dy)) dy.sign else 0) }
-                    scope.launch { pulled.animateTo(Offset.Zero) }
-                }
+                } else letGo()
             },
         ) { change, amount ->
             change.consume()
             total += amount
             speed.addPosition(change.uptimeMillis, total)
-            scope.launch { pulled.snapTo(total) }
+            now { pulled.snapTo(total) }
         }
     }.graphicsLayer {
         translationX = pulled.value.x
         translationY = pulled.value.y
-        alpha = 1f - off(pulled.value, IntSize(size.width.toInt(), size.height.toInt())) * 0.8f
+        alpha = 1f - place.off(pulled.value, IntSize(size.width.toInt(), size.height.toInt())) * 0.8f
     }
 }

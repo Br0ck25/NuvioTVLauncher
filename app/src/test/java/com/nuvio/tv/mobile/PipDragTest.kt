@@ -15,6 +15,7 @@ import com.nuvio.tv.launcher.PipFrame
 import com.nuvio.tv.launcher.PipSpot
 import com.nuvio.tv.launcher.PipWindow
 import com.nuvio.tv.ui.theme.NuvioTheme
+import androidx.compose.ui.unit.dp
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -104,11 +105,44 @@ class PipDragTest {
         assertEquals(PipSpot.BOTTOM_RIGHT, PipWindow.spot)
     }
 
-    @Test fun `a small pull springs back`() {
-        val before = window()
-        pull(0.2f)
+    @Test fun `a small pull off the edge leaves it on the screen`() {
+        pull(0.35f)
         assertEquals(0, closed)
-        assertEquals(before.top.value, window().top.value, 1f)
+        assertEquals("Close to the edge", 8f, compose.onRoot().getUnclippedBoundsInRoot().bottom.value - window().bottom.value, 1f)
+    }
+
+    /** Drags the window by [x] and [y] dp, slowly, and lets go. */
+    private fun drag(x: Float, y: Float) {
+        val window = window()
+        compose.onRoot().performTouchInput {
+            down(Offset((window.left + window.right).toPx() / 2, (window.top + window.bottom).toPx() / 2))
+            repeat(20) { moveBy(Offset(x.dp.toPx() / 20, y.dp.toPx() / 20), 50) }
+            advanceEventTime(300)
+            move(1)
+            up()
+        }
+        compose.waitForIdle()
+    }
+
+    @Test fun `it stays wherever it is let go`() {
+        val from = window()
+        drag(-60f, -250f)
+        val first = window()
+        // The first few dp only tell a drag from a tap.
+        assertEquals(from.left.value - 60f, first.left.value, 20f)
+        assertEquals(from.top.value - 250f, first.top.value, 20f)
+        drag(30f, -123f)
+        assertEquals(first.top.value - 123f, window().top.value, 20f)
+        assertEquals(0, closed)
+        val last = window()
+        compose.mainClock.advanceTimeBy(2_000)
+        assertEquals("It doesn't slide on to a corner", last.top.value, window().top.value, 0.5f)
+    }
+
+    @Test fun `it can't be left off the top`() {
+        drag(0f, -900f)
+        assertEquals(8f, window().top.value, 1f)
+        assertEquals(0, closed)
     }
 
     @Test fun `from the top it can go down a place without closing, and off the bottom in one go`() {
@@ -118,7 +152,7 @@ class PipDragTest {
         assertEquals(PipSpot.TOP_RIGHT, PipWindow.spot)
         pull(0.6f)
         assertEquals(0, closed)
-        assertTrue(PipWindow.spot != PipSpot.TOP_RIGHT)
+        assertTrue(PipWindow.leftAt != null)
         compose.runOnIdle { repeat(2) { PipWindow.move(0, -1) } }
         compose.waitForIdle()
         val top = window()
