@@ -158,6 +158,11 @@ to change a line, change the KDoc.
 - `LightweightCard.kt`
   - `LightweightCard()`: Drop-in replacement for tv-material `Card` as the home rows configure it: one [shape] and [containerColor] for every state, [focusedBorder] while focused or...
   - `LightweightBoxCard()`
+- `LiveGlass.kt`
+  - `PageBehind`: The page that scrolls under glass bars ([SkinPanelKind.BAR]), which blur it as it moves.
+  - `LocalPageBehind`: The page behind the bars drawn here; null where nothing can be blurred as it moves.
+  - `pageBehind()`: Marks the page that [behind]'s bars blur.
+  - `liveGlass()`: [fill] over the moving page, blurred; null before Android 12, in Performance Mode, or with no [LocalPageBehind].
 - `LoadingIndicator.kt`
   - `LoadingIndicator()`
 - `LongListJumps.kt`

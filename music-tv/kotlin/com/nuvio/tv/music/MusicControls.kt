@@ -283,8 +283,8 @@ internal fun musicInk(focused: Boolean): Color = if (focused) NuvioButtonColors.
 
 /** A panel that is part of a page. */
 @Composable
-internal fun Modifier.musicPanel(corner: Dp = NuvioTheme.radii.xl): Modifier =
-    skinPanel(RoundedCornerShape(corner), kind = SkinPanelKind.IN_PAGE)
+internal fun Modifier.musicPanel(corner: Dp = NuvioTheme.radii.xl, kind: SkinPanelKind = SkinPanelKind.IN_PAGE): Modifier =
+    skinPanel(RoundedCornerShape(corner), kind = kind)
 
 /** The top of a page: Back, its name with a line under it, and its buttons (on an upright phone under the name). */
 @Composable

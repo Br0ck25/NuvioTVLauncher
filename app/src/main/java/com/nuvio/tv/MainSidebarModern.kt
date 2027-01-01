@@ -237,6 +237,7 @@ internal fun ModernSidebarScaffold(
 
     val sidebarVisible = showSidebar && (isSidebarExpanded || !sidebarCollapsed)
     val sidebarHazeState = remember { HazeState() }
+    val pageBehind = remember { com.nuvio.tv.ui.components.PageBehind(sidebarHazeState) }
     // Panel is always laid out at full expanded width; open/close is
     // purely a graphicsLayer transform (scale + alpha) so Compose never
     // re-layouts and haze doesn't re-render blur every frame.
@@ -615,7 +616,7 @@ internal fun ModernSidebarScaffold(
             ) {
                 // On a sideways phone the picture touched the title: closer to the edge there
                 val pillStart = if (com.nuvio.tv.mobile.rememberIsCompact()) NuvioTheme.spacing.sm else NuvioTheme.spacing.lg - NuvioTheme.spacing.xxs
-                PieceTheme(SkinPiece.SIDEBAR) {
+                androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.ui.components.LocalPageBehind provides pageBehind) { PieceTheme(SkinPiece.SIDEBAR) {
                     CollapsedSidebarPill(
                         label = selectedDrawerItem.pillLabel ?: selectedDrawerItem.label,
                         iconRes = selectedDrawerItem.iconRes,
@@ -650,7 +651,7 @@ internal fun ModernSidebarScaffold(
                             pendingSidebarFocusRequest = true
                         }
                     )
-                }
+                } }
             }
         }
     }
@@ -715,7 +716,7 @@ private fun CollapsedSidebarPill(
             modifier = Modifier
                 .height(com.nuvio.tv.ui.components.NUVIO_TAB_ROUND) // As tall as the tabs in line with it, on every device
                 .then(
-                    if (NuvioTheme.skin.panel != null) Modifier.skinPanel(pillShape, kind = SkinPanelKind.RESTING)
+                    if (NuvioTheme.skin.panel != null) Modifier.skinPanel(pillShape, kind = if (blurEnabled) SkinPanelKind.BAR else SkinPanelKind.RESTING)
                     else Modifier
                         .clip(pillShape)
                         .then(
