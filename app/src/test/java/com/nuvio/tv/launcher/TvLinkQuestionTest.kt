@@ -66,6 +66,7 @@ import org.robolectric.annotation.GraphicsMode
 class TvLinkQuestionApp : android.app.Application(), GeneratedComponentManager<Any> {
     private val party = mockk<PartyRepository>(relaxed = true) {
         every { state } returns MutableStateFlow(PartyUiState())
+        every { available } returns MutableStateFlow(true)
         every { canUse } returns MutableStateFlow(false)
         every { guests } returns MutableStateFlow(emptyList())
         every { chat.messages } returns MutableStateFlow(emptyList())
