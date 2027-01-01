@@ -438,13 +438,9 @@ internal fun PlayerRuntimeController.replacePreparedFlatStreams(
     ).firstOrNull()?.streams ?: streams
 }
 
-// Links marked dead on this TV leave the sources panel too.
+// Sources that didn't play last time come last, as in the source list.
 internal fun List<Stream>.filterByAddon(addonName: String?): List<Stream> =
-    (if (addonName == null) {
-        this
-    } else {
-        filter { it.addonGroupName == addonName }
-    }).filterNot { com.nuvio.tv.data.local.BadStreamLinks.isBad(it) }
+    com.nuvio.tv.data.local.BadStreamLinks.failedLast(if (addonName == null) this else filter { it.addonGroupName == addonName })
 
 internal fun PlayerRuntimeController.reloadEpisodeStreams() {
     val state = _uiState.value

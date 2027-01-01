@@ -183,7 +183,7 @@ internal fun StreamCard(
                             maxLines = 1
                         )
                     }
-                    if (lastUsed) LastUsedStreamBadge()
+                    StreamHistoryBadge(stream, lastUsed)
                 }
 
                 streamDescription?.let { description ->

@@ -46,7 +46,7 @@ internal fun PlayerRuntimeController.orderedSources(all: List<Stream>, addonName
     if (sourceList.choice.sort != StreamListSort.BEST_QUALITY_FIRST || all.isEmpty()) return chosen
     val order = sourceList.order
     if (order == null || !order.covers(all)) scheduleSourceOrder(all)
-    return order?.takeIf { it.covers(chosen) }?.apply(chosen) ?: chosen
+    return order?.takeIf { it.covers(chosen) }?.apply(chosen)?.let(com.nuvio.tv.data.local.BadStreamLinks::failedLast) ?: chosen
 }
 
 internal fun PlayerRuntimeController.viewSources(all: List<Stream>, addonName: String?): List<Stream> =
@@ -63,8 +63,8 @@ private fun PlayerRuntimeController.scheduleSourceOrder(all: List<Stream>) = syn
     }
 }
 
-/** The list again, after its order or filters changed. */
-private fun PlayerRuntimeController.showSourceView() = _uiState.update { state ->
+/** The list again, after its order or filters changed, or a source was marked as not working. */
+internal fun PlayerRuntimeController.showSourceView() = _uiState.update { state ->
     val full = viewSources(state.sourceAllStreams, state.sourceSelectedAddonFilter)
     sourceFilterFullList = full
     val end = state.sourceFilteredStreams.size.coerceAtLeast(SOURCE_FILTER_PAGE_SIZE).coerceAtMost(full.size)

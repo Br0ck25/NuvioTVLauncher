@@ -45,7 +45,7 @@ internal class StreamFallbackSession(
 
     private fun eligible(stream: Stream) = stream.canAutoFallback() &&
         stream.fallbackKey() !in attempted && stream.servers.orEmpty().sorted() !in failedProviders &&
-        !isUnplayable(stream)
+        !isUnplayable(stream) && !com.nuvio.tv.data.local.BadStreamLinks.isBad(stream)
 
     init {
         val key = selected.fallbackKey()

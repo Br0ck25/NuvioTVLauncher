@@ -163,7 +163,7 @@ internal fun StreamItem(
                         if (isCurrentStream) {
                             com.nuvio.tv.ui.screens.stream.StreamBadge(stringResource(R.string.sources_playing))
                         }
-                        if (lastUsed && !isCurrentStream) com.nuvio.tv.ui.screens.stream.LastUsedStreamBadge()
+                        if (!isCurrentStream) com.nuvio.tv.ui.screens.stream.StreamHistoryBadge(stream, lastUsed)
                     }
                 }
 

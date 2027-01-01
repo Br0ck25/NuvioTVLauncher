@@ -14,6 +14,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.data.local.BadStreamLinks
 import com.nuvio.tv.data.local.LastUsedStream
 import com.nuvio.tv.data.local.LastUsedStreamStore
 import com.nuvio.tv.data.local.lastUsedStreamKey
@@ -64,6 +65,14 @@ internal fun findLastUsedStreamIndex(streams: List<Stream>, used: LastUsedStream
 /** The "Last Used" pill beside a source's name: solid, so it reads on a highlighted card too. */
 @Composable
 internal fun LastUsedStreamBadge() = StreamBadge(stringResource(R.string.stream_last_used))
+
+/** The pill beside a source's name: that it didn't play last time, or else that it is the one [lastUsed]. */
+@Composable
+internal fun StreamHistoryBadge(stream: Stream, lastUsed: Boolean) {
+    val marks = BadStreamLinks.version
+    val failed = remember(stream, marks) { BadStreamLinks.isBad(stream) }
+    if (failed) StreamBadge(stringResource(R.string.stream_did_not_play)) else if (lastUsed) LastUsedStreamBadge()
+}
 
 /** A pill beside a source's name ("Last Used", "Playing"). */
 @Composable

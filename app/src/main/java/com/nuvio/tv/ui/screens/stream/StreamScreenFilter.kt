@@ -62,10 +62,12 @@ internal fun StreamScreenViewModel.chooseList(choice: com.nuvio.tv.core.player.S
     }
 }
 
-/** [viewOf] before the filters. */
-internal fun StreamScreenViewModel.orderedView(all: List<Stream>, addonName: String?): List<Stream> {
-    val chosen = (if (addonName == null) all else all.filter { it.addonGroupName == addonName })
-        .filterNot { com.nuvio.tv.data.local.BadStreamLinks.isBad(it) }
+/** [viewOf] before the filters. Sources that didn't play last time come last. */
+internal fun StreamScreenViewModel.orderedView(all: List<Stream>, addonName: String?): List<Stream> =
+    com.nuvio.tv.data.local.BadStreamLinks.failedLast(sortedView(all, addonName))
+
+private fun StreamScreenViewModel.sortedView(all: List<Stream>, addonName: String?): List<Stream> {
+    val chosen = if (addonName == null) all else all.filter { it.addonGroupName == addonName }
     if (listChoice.sort != com.nuvio.tv.data.local.StreamListSort.BEST_QUALITY_FIRST || all.isEmpty()) return groupStreamsByProvider(chosen)
     val order = listOrder
     if (order == null || !order.covers(all)) scheduleListOrder(all)

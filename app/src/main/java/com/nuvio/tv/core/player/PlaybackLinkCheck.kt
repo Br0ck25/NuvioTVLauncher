@@ -49,6 +49,8 @@ object PlaybackLinkCheck {
                 durationMs < runtime * 60_000L * SHORT_FRACTION)
         android.util.Log.d("BadStreamLinks", "first length=${durationMs}ms runtime=${runtime}m placeholder=$placeholder")
         if (placeholder) BadStreamLinks.markKeys(keys)
+        // Without the title's runtime a clip of some minutes proves nothing, so an earlier mark stays.
+        else if (runtime != null || durationMs >= MIN_RUNTIME_MINUTES * 60_000L) BadStreamLinks.unmarkKeys(keys)
         return placeholder
     }
 }
