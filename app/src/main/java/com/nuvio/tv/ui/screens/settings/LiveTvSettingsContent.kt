@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.underTop
 import androidx.compose.runtime.collectAsState
 import android.content.Context
 import androidx.compose.ui.platform.LocalContext
@@ -258,7 +259,7 @@ internal fun LiveTvSettingsContent(
                     }
                     false
                 },
-            contentPadding = PaddingValues(bottom = 18.dp),
+            contentPadding = underTop(listState, PaddingValues(bottom = 18.dp)),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
             // ------------------------------------------------------------ Sync & backups
@@ -1146,7 +1147,6 @@ internal fun LiveTvSettingsContent(
 
             // ------------------------------------------------------------ Search & Streams
             if (show(LiveTvPage.INTEGRATION)) item(key = "search_streams") {
-                var pickingStreamsPosition by remember { mutableStateOf(false) }
                 LiveSection(
                     title = context.getString(R.string.iptv_settings_search_streams),
                     summary = context.getString(R.string.iptv_settings_search_order_on_demand_in_streams),
@@ -1166,34 +1166,7 @@ internal fun LiveTvSettingsContent(
                         { update { it.copy(searchPreview = !it.searchPreview) } }
                     )
                     SubHeading(context.getString(R.string.iptv_settings_streams_list))
-                    OnDemandFirstRow(s.onDemandFirst) { on -> update { it.copy(onDemandFirst = on) } }
-                    if (!s.onDemandFirst) { // It stands for these three
-                        SettingsToggleRow(
-                            context.getString(R.string.iptv_settings_on_demand_in_streams),
-                            context.getString(R.string.iptv_settings_your_provider_s_copy_offered_with_your_addon),
-                            s.onDemandInStreams,
-                            { update { it.copy(onDemandInStreams = !it.onDemandInStreams) } }
-                        )
-                        SettingsActionRow(
-                            title = context.getString(R.string.iptv_settings_on_demand_tab_position),
-                            subtitle = context.getString(R.string.iptv_settings_where_its_tab_goes_in_the_stream_list),
-                            value = streamsPositionLabel(context, s.onDemandStreamsPosition),
-                            onClick = { pickingStreamsPosition = true }
-                        )
-                        SettingsToggleRow(
-                            context.getString(R.string.iptv_settings_let_auto_play_pick_on_demand),
-                            context.getString(R.string.iptv_settings_only_when_its_tab_is_first_and_auto),
-                            s.onDemandAutoPlay,
-                            { update { it.copy(onDemandAutoPlay = !it.onDemandAutoPlay) } }
-                        )
-                    }
-                    if (pickingStreamsPosition) SettingsSingleChoiceDialog(
-                        title = context.getString(R.string.iptv_settings_on_demand_tab_position_2),
-                        options = listOf("FIRST", "AFTER_FIRST", "LAST").map { SettingsPickerOption(it, streamsPositionLabel(context, it)) },
-                        selectedValue = s.onDemandStreamsPosition,
-                        onOptionSelected = { v -> update { it.copy(onDemandStreamsPosition = v) }; pickingStreamsPosition = false },
-                        onDismiss = { pickingStreamsPosition = false }
-                    )
+                    OnDemandSourceRows(s, ::update)
                 }
             }
 

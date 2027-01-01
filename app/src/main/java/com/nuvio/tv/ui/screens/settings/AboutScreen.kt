@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import androidx.compose.foundation.layout.padding
+import com.nuvio.tv.mobile.underTop
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import android.content.Intent
@@ -111,7 +113,7 @@ fun AboutSettingsContent(
                     Column(
                         modifier = Modifier
                             .fillMaxSize()
-                            .settingsArrowRoom(aboutScrollState).verticalScroll(aboutScrollState),
+                            .settingsArrowRoom(aboutScrollState).verticalScroll(aboutScrollState).padding(underTop(aboutScrollState)),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
@@ -160,6 +162,15 @@ fun AboutSettingsContent(
                                     context.startActivity(intent)
                                 }
                             )
+
+                            var reporting by remember { mutableStateOf(false) }
+                            SettingsActionRow(
+                                title = stringResource(R.string.send_report_title),
+                                subtitle = stringResource(R.string.send_report_subtitle),
+                                trailingIcon = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                onClick = { reporting = true }
+                            )
+                            if (reporting) com.nuvio.tv.livetv.ui.LoadReportDialog(onDismiss = { reporting = false })
 
                             if (AppFeaturePolicy.supportNuvioEnabled) {
                                 SettingsActionRow(

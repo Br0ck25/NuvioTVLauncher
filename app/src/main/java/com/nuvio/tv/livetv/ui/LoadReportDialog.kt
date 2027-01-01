@@ -70,7 +70,7 @@ fun LoadReportDialog(onDismiss: () -> Unit) {
     androidx.compose.runtime.DisposableEffect(reportTitle) {
         val h = com.nuvio.tv.livetv.crash.ReportServer.start(
             reportTitle, short = { LiveTvLoadReport.shortText() },
-            text = { LiveTvLoadReport.fullText() }, context = reportContext
+            text = { reportWithLastCrash(reportContext) }, context = reportContext
         )
         handle = h
         noNetwork = h == null
@@ -166,7 +166,10 @@ fun LoadReportDialog(onDismiss: () -> Unit) {
                 modifier = Modifier.weight(3f),
                 onClick = { if (capturing) FrameCapture.stop() else FrameCapture.start() }
             )
-            handle?.url?.let { link -> MenuItem(openLinkLabel(), modifier = Modifier.weight(1f)) { reportContext.openLink(link) } }
+            // A phone hands the report straight to the app it is sent with
+            if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) MenuItem(stringResource(R.string.send_report_share), modifier = Modifier.weight(1f)) {
+                reportContext.shareReport(reportTitle)
+            } else handle?.url?.let { link -> MenuItem(openLinkLabel(), modifier = Modifier.weight(1f)) { reportContext.openLink(link) } }
             MenuItem(stringResource(R.string.action_close), modifier = Modifier.weight(1f), onClick = onDismiss)
         }
         LiveText(
@@ -174,4 +177,18 @@ fun LoadReportDialog(onDismiss: () -> Unit) {
             color = NuvioTheme.colors.TextSecondary, size = LiveType.Small, maxLines = 2
         )
     }
+}
+
+/** Live TV's report and the last crash, so one report holds both. */
+private fun reportWithLastCrash(context: android.content.Context): String = listOfNotNull(
+    LiveTvLoadReport.fullText(),
+    com.nuvio.tv.livetv.crash.CrashCatcher.lastReport(context)?.takeIf(String::isNotBlank)?.let { "Last crash\n$it" }
+).joinToString("\n\n")
+
+/** The phone's own share sheet with the report; cut to what the sheet can carry, newest lines kept. */
+private fun android.content.Context.shareReport(title: String) {
+    val send = android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain")
+        .putExtra(android.content.Intent.EXTRA_SUBJECT, title)
+        .putExtra(android.content.Intent.EXTRA_TEXT, reportWithLastCrash(this).takeLast(60_000))
+    runCatching { startActivity(android.content.Intent.createChooser(send, null)) }
 }

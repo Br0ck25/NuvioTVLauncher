@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The guide with no channels because every playlist failed to load (GuideTrouble.kt). -->
+    <string name="guide_trouble_title">Your Channels Couldn\'t Be Loaded</string>
+    <string name="guide_trouble_reason">%1$s: %2$s</string>
+    <string name="guide_trouble_vpn">Your VPN is on, and some providers block VPNs. Try another VPN server, or turn it off.</string>
+    <string name="guide_trouble_press_ok">Press OK to try again or send a report</string>
+    <string name="guide_trouble_options">Options</string>
+    <!-- Live TV's report with the last crash, sent from a phone (LoadReportDialog.kt). -->
+    <string name="send_report_title">Send a Report</string>
+    <string name="send_report_subtitle">What Nuvio did since it started and its last crash, to share when something goes wrong.</string>
+    <string name="send_report_share">Share</string>
+    <!-- Settings > Content &amp; Add-ons: the IPTV provider's movies and shows as a source (OnDemandFirstRow.kt). -->
+    <string name="on_demand_source_title">On Demand</string>
+    <string name="on_demand_source_subtitle">Your IPTV provider\'s movies and shows as a source, and whether Play starts them first.</string>
+</resources>

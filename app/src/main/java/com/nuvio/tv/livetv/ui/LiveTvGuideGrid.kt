@@ -883,7 +883,7 @@ internal fun PreviewHint(text: String, modifier: Modifier = Modifier) {
 }
 
 @Composable
-internal fun EmptyGuideMessage(title: String, body: String?, action: String?, onAction: (() -> Unit)? = null) {
+internal fun EmptyGuideMessage(title: String, body: String?, action: String?, button: String = stringResource(R.string.mui_live_tv_settings), onAction: (() -> Unit)? = null) {
     Column(
         modifier = Modifier.fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -892,12 +892,12 @@ internal fun EmptyGuideMessage(title: String, body: String?, action: String?, on
         LiveText(title, size = LiveType.Large, weight = FontWeight.SemiBold, maxLines = 2, align = TextAlign.Center)
         body?.let {
             Spacer(Modifier.height(8.dp))
-            LiveText(it, color = NuvioTheme.colors.TextSecondary, maxLines = 3, align = TextAlign.Center)
+            LiveText(it, color = NuvioTheme.colors.TextSecondary, maxLines = 8, align = TextAlign.Center)
         }
         if (action != null) {
             Spacer(Modifier.height(18.dp))
             // The line names the remote's OK; a phone has a button for it.
-            if (onAction != null && com.nuvio.tv.mobile.rememberIsPhoneDevice()) com.nuvio.tv.ui.components.NuvioActionButton(stringResource(R.string.mui_live_tv_settings), onAction, primary = true)
+            if (onAction != null && com.nuvio.tv.mobile.rememberIsPhoneDevice()) com.nuvio.tv.ui.components.NuvioActionButton(button, onAction, primary = true)
             else LiveText(action, color = NuvioTheme.colors.Secondary, weight = FontWeight.SemiBold)
         }
     }

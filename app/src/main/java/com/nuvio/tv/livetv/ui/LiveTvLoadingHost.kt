@@ -225,7 +225,7 @@ fun LiveTvLoadingHost(navController: NavController) {
         AnimatedVisibility(visible = busy && !playing, enter = fadeIn(), exit = fadeOut()) {
             Row(
                 modifier = Modifier
-                    .padding(end = 28.dp, bottom = 22.dp)
+                    .padding(end = mobileDp(28.dp, 16.dp), bottom = if (phone) aboveBars else 22.dp)
                     .background(Color(0xFF1B2230), RoundedCornerShape(50))
                     .border(0.dp, NuvioTheme.colors.Border, RoundedCornerShape(50))
                     .padding(horizontal = 14.dp, vertical = 8.dp),

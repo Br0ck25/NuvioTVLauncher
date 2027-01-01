@@ -1,6 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
-import com.nuvio.tv.mobile.standsOnBar
+import com.nuvio.tv.mobile.*
 import com.nuvio.tv.livetv.data.LiveTvRepository
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.util.tryRequestFocus
@@ -365,6 +365,7 @@ private fun LiveTvGuideScreenBody(
         else ch.name
     }
     val status by viewModel.status.collectAsStateWithLifecycle()
+    val trouble = rememberGuideTrouble(viewModel, onOpenSettings) // Fork: why no channels loaded
     val playback by viewModel.playbackState.collectAsStateWithLifecycle()
     // A channel playing in the preview window: keep the TV awake (no screen saver), like full
     // screen does (full screen keeps it awake too; see KeepScreenAwake).
@@ -808,8 +809,8 @@ private fun LiveTvGuideScreenBody(
                 if (groupsFocus.tryRequestFocus() || (onResults && groupSearchFocus.tryRequestFocus())) { taken = true; break }
                 runCatching { groupsListState.scrollToItem((idx - 3).coerceAtLeast(0)) }
             }
-            // Nothing in the list could take the highlight: it isn't left open behind the channels.
-            if (!taken && !groupSearchFocus.tryRequestFocus()) groupsOpen = false
+            // Nothing in the list could take the highlight: it isn't left open behind the channels. After a tap nothing takes it, and it stays.
+            if (!taken && !com.nuvio.tv.mobile.MobileMode.phoneDevice && !groupSearchFocus.tryRequestFocus()) groupsOpen = false
         }
     }
     /**
@@ -1169,6 +1170,7 @@ private fun LiveTvGuideScreenBody(
     var tapNonce by remember { mutableIntStateOf(0) } // A touch on the guide
     fun activate() {
         if (!ui.hasSources) { onOpenSettings(); return }
+        if (ui.channels.isEmpty() && !status.loading && !channelFilters.active && ui.selectedGroupId != ChannelGroup.SEARCH && trouble.open()) return
         val ch = focusedChannel ?: return
         if (column == GuideColumn.CHANNEL) { playChannel(ch); return }
         val block = focusedBlock ?: return
@@ -1439,8 +1441,8 @@ private fun LiveTvGuideScreenBody(
         ) {
             // ---------------------------------------------------------------- header
             if (phonePreview) GuidePhonePreviewRoom { previewBounds = it }
-            if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) GuidePhoneTop(phoneView, ui.groups, ui.selectedGroupId, onNow = ::resetToNow, onGroup = pickGroup,
-                onGroupMenu = { g -> if (!g.special || g.id == ChannelGroup.RECENT) groupMenu = g }, onRecordings = onOpenRecordings, onGear = { guideGearOpen = true })
+            if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) Box(Modifier.overList()) { GuidePhoneTop(phoneView, ui.groups, ui.selectedGroupId, onNow = ::resetToNow, onGroup = pickGroup,
+                onGroupMenu = { g -> if (!g.special || g.id == ChannelGroup.RECENT) groupMenu = g }, onRecordings = onOpenRecordings, onGear = { guideGearOpen = true }) }
             if (!com.nuvio.tv.mobile.MobileMode.scaffoldShown) GuideHeader(
                 channel = headerChannel,
                 channelName = headerChannel?.let(::guideChannelName).orEmpty(),
@@ -2037,11 +2039,7 @@ private fun LiveTvGuideScreenBody(
                                 body = noticeContext.getString(com.nuvio.tv.mobile.touchHint(R.string.iptv_gx_empty_search, R.string.iptv_gx_empty_search_touch)),
                                 action = null
                             )
-                            channels.isEmpty() -> EmptyGuideMessage(
-                                title = stringResource(R.string.iptv_guide_no_channels_in_this_group),
-                                body = noticeContext.getString(R.string.iptv_gx_empty_group),
-                                action = null
-                            )
+                            channels.isEmpty() -> trouble.NothingHere()
                             else -> {
                                 val numberDigits = remember(channels) { channels.maxOfOrNull { it.number.toString().length }?.coerceAtLeast(1) ?: 1 }
                                 val programTextMeasurer = androidx.compose.ui.text.rememberTextMeasurer(cacheSize = 128)
@@ -2065,8 +2063,8 @@ private fun LiveTvGuideScreenBody(
                                     .then(if (phoneList) Modifier else Modifier.guidePhoneSwipe(windowStart, now, settings) { at -> windowStart = at; cursorMs = if (now in at until at + guideWindowMs(settings)) now else at; column = if (at == floorSlot(now)) GuideColumn.CHANNEL else GuideColumn.PROGRAM }).onSizeChanged {
                                         if (it.width != gridWidthPx) gridWidthPx = it.width
                                         if (it.height != gridHeightPx) gridHeightPx = it.height
-                                    },
-                                    contentPadding = PaddingValues(bottom = endPadding + com.nuvio.tv.mobile.barEndRoom()),
+                                    }.then(if (phoneList) Modifier.runsUnderTop(listState) else Modifier),
+                                    contentPadding = PaddingValues(bottom = endPadding + com.nuvio.tv.mobile.barEndRoom()).let { if (phoneList) underTop(listState, it) else it },
                                     userScrollEnabled = com.nuvio.tv.mobile.MobileMode.phoneDevice // Swipe the list on a phone
                                 ) {
                                     itemsIndexed(channels, key = { _, c -> c.key }) { index, ch ->
@@ -2074,7 +2072,7 @@ private fun LiveTvGuideScreenBody(
                                         androidx.compose.runtime.CompositionLocalProvider(LocalGuideScale provides guideScale(settings)) { if (phoneList) GuidePhoneRow(
                                             ch, guideChannelName(ch), rememberGuidePrograms(ch, (displayPrograms[ch.key] ?: programs[ch.key]).orEmpty(), now, settings.epgPastHours), now, settings.use24HourClock,
                                             playing = ch.key == ui.rowKey(playback.channelKey ?: user.lastChannelKey), favorite = ch.key in user.favorites,
-                                            recording = (recordingUntil[ch.key] ?: recordingUntil[com.nuvio.tv.livetv.model.ChannelPlacement.baseKeyOf(ch.key)]) != null
+                                            recording = (recordingUntil[ch.key] ?: recordingUntil[com.nuvio.tv.livetv.model.ChannelPlacement.baseKeyOf(ch.key)]) != null, showName = settings.showChannelNames
                                         ) else GuideRow(
                                             channel = ch,
                                             channelName = guideChannelName(ch),
@@ -2273,8 +2271,8 @@ private fun LiveTvGuideScreenBody(
             }
         }
         }
-        BoxPart { // Its own part of the guide screen (see [BoxPart]).
-        if (settings.showImportProgress && !fullscreen && (settings.showProgramDetails || settings.showPreview) && status.loading && !status.silent) {
+        BoxPart { // Its own part of the guide screen (see [BoxPart]). Not on a phone: there LiveTvLoadingHost's card says it.
+        if (settings.showImportProgress && !com.nuvio.tv.mobile.MobileMode.phoneDevice && !fullscreen && (settings.showProgramDetails || settings.showPreview) && status.loading && !status.silent) {
             status.message?.let {
                 LiveText(
                     it,

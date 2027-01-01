@@ -22,7 +22,7 @@ internal fun plainError(context: Context, error: Throwable?, fallback: String): 
     PlainErrorKind.OFFLINE -> context.withAppLocale().getString(R.string.iptv_calendar_ui_check_your_connection_and_try_again)
     PlainErrorKind.TIMEOUT -> context.withAppLocale().getString(R.string.account_error_connection_timeout)
     PlainErrorKind.REFUSED -> context.withAppLocale().getString(R.string.account_error_connection_refused)
-    PlainErrorKind.UNKNOWN -> fallback
+    PlainErrorKind.UNKNOWN -> providerAnswer(context, error?.message) ?: fallback
 }
 
 internal fun plainErrorKind(error: Throwable?): PlainErrorKind {
@@ -48,6 +48,7 @@ internal fun plainErrorKind(error: Throwable?): PlainErrorKind {
  */
 internal fun plainProblem(context: Context, problem: String?): String? {
     if (problem.isNullOrBlank()) return null
+    providerAnswer(context, problem)?.let { return it }
     val shown = KnownText.of(context, problem)
     if (KnownText.match(problem) != null) {
         // "The connection dropped (…)" with exception text between the brackets: without the brackets.
@@ -64,6 +65,22 @@ internal fun plainProblem(context: Context, problem: String?): String? {
     return context.withAppLocale().getString(id)
 }
 
+/** Why the provider turned a download down (LiveTvRepository.httpError), in the app's language and without its code. */
+private fun providerAnswer(context: Context, problem: String?): String? {
+    val code = PROVIDER_ANSWER.find(problem.orEmpty())?.groupValues?.get(1)?.toInt() ?: return null
+    val id = when (code) {
+        401, 403 -> R.string.iptv_repository_http_refused
+        404 -> R.string.iptv_repository_http_not_found
+        429 -> R.string.iptv_repository_http_too_many
+        456, 458, 461 -> R.string.iptv_repository_http_login_refused
+        884 -> R.string.iptv_repository_http_blocked
+        else -> R.string.iptv_repository_http_server_error
+    }
+    return context.withAppLocale().getString(id, code).replace(CODE, "").replaceFirstChar(Char::titlecase)
+}
+
+private val PROVIDER_ANSWER = Regex("""HTTP (\d{3}): (?:the provider|nothing at that address|too many requests)""")
+private val CODE = Regex("""^HTTP \d{3}\s*[:：]\s*""")
 private val IN_BRACKETS = Regex("""\s*[(（].*[)）]""", RegexOption.DOT_MATCHES_ALL)
 private val OFFLINE_WORDS = listOf("unable to resolve host", "unknownhost", "no address associated", "network is unreachable", "noroutetohost")
 private val TIMEOUT_WORDS = listOf("timeout", "timed out")

@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import androidx.compose.foundation.layout.padding
+import com.nuvio.tv.mobile.underTop
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,6 +15,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Dns
 import androidx.compose.material.icons.filled.Extension
+import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.Power
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -41,20 +44,27 @@ internal fun ContentDiscoverySettingsContent(
     val hubServersRequester = remember { FocusRequester() }
     val serversRequester = remember { FocusRequester() }
     val serverRequester = remember { FocusRequester() }
-    var returningToHub by remember { mutableStateOf(false) }
+    val hubOnDemandRequester = remember { FocusRequester() }
+    val onDemandRequester = remember { FocusRequester() }
+    var returningToHub by remember { mutableStateOf<FocusRequester?>(null) }
 
     BackHandler(enabled = serverPage != null) {
-        serverPage = if (serverPage == SERVERS_PAGE) null else SERVERS_PAGE
-        if (serverPage == null) returningToHub = true
+        returningToHub = when (serverPage) {
+            SERVERS_PAGE -> hubServersRequester
+            ON_DEMAND_PAGE -> hubOnDemandRequester
+            else -> null
+        }
+        serverPage = if (returningToHub != null) null else SERVERS_PAGE
     }
 
     LaunchedEffect(serverPage) {
         val requester = when (serverPage) {
-            null -> hubServersRequester.takeIf { returningToHub }
+            null -> returningToHub
+            ON_DEMAND_PAGE -> onDemandRequester
             SERVERS_PAGE -> serversRequester
             else -> serverRequester
         } ?: return@LaunchedEffect
-        returningToHub = false
+        returningToHub = null
         runCatching { requester.requestFocus() }
     }
 
@@ -69,11 +79,14 @@ internal fun ContentDiscoverySettingsContent(
                 onNavigateToPlugins()
             },
             onNavigateToServers = { serverPage = SERVERS_PAGE },
+            onNavigateToOnDemand = { serverPage = ON_DEMAND_PAGE },
             showPlugins = showPlugins,
             initialFocusRequester = initialFocusRequester,
             returnFocusRow = if (returnFocusRow == PLUGINS_ROW && showPlugins) PLUGINS_ROW else ADDONS_ROW,
-            serversFocusRequester = hubServersRequester
+            serversFocusRequester = hubServersRequester,
+            onDemandFocusRequester = hubOnDemandRequester
         )
+        ON_DEMAND_PAGE -> OnDemandSourceSettingsContent(initialFocusRequester = onDemandRequester)
         SERVERS_PAGE -> MediaServersSettingsContent(
             initialFocusRequester = serversRequester,
             onOpenServer = { serverPage = it }
@@ -92,10 +105,12 @@ private fun ContentDiscoveryHub(
     onNavigateToAddons: () -> Unit,
     onNavigateToPlugins: () -> Unit,
     onNavigateToServers: () -> Unit,
+    onNavigateToOnDemand: () -> Unit,
     showPlugins: Boolean,
     initialFocusRequester: FocusRequester?,
     returnFocusRow: String,
-    serversFocusRequester: FocusRequester
+    serversFocusRequester: FocusRequester,
+    onDemandFocusRequester: FocusRequester
 ) {
     fun rowModifier(row: String): Modifier =
         if (initialFocusRequester != null && returnFocusRow == row) {
@@ -109,7 +124,7 @@ private fun ContentDiscoveryHub(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .settingsArrowRoom(hubScrollState).verticalScroll(hubScrollState),
+                .settingsArrowRoom(hubScrollState).verticalScroll(hubScrollState).padding(underTop(hubScrollState)),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             SettingsDetailHeader(
@@ -134,6 +149,13 @@ private fun ContentDiscoveryHub(
                     leadingIcon = Icons.Default.Dns,
                     modifier = Modifier.focusRequester(serversFocusRequester)
                 )
+                SettingsActionRow(
+                    title = stringResource(R.string.on_demand_source_title),
+                    subtitle = stringResource(R.string.on_demand_source_subtitle),
+                    onClick = onNavigateToOnDemand,
+                    leadingIcon = Icons.Default.Movie,
+                    modifier = Modifier.focusRequester(onDemandFocusRequester)
+                )
                 if (showPlugins) {
                     SettingsActionRow(
                         title = stringResource(R.string.plugin_title),
@@ -150,5 +172,6 @@ private fun ContentDiscoveryHub(
 }
 
 private const val SERVERS_PAGE = "servers"
+private const val ON_DEMAND_PAGE = "on_demand"
 private const val ADDONS_ROW = "addons"
 private const val PLUGINS_ROW = "plugins"

@@ -102,6 +102,12 @@ fun CalendarRepository.start() {
         nuvioCalendar.series.map { list -> list.map { it.contentId to it.fetchedAt } }
             .distinctUntilChanged().drop(1).debounce(5_000).collect { build(fetch = false) }
     }
+    // Another tracker picked (Nuvio's own history, Trakt, Simkl), or its history has just come in: other shows are
+    // yours, which Home's Upcoming row would otherwise only show after the next look, hours later.
+    scope.launch {
+        progress.watchedItems.map { items -> items.mapTo(HashSet()) { it.contentId } }
+            .distinctUntilChanged().drop(1).debounce(5_000).collect { build(fetch = false); refresh(force = false) }
+    }
     // A plan made or dropped: carry it out now if its episode is already in the guide.
     scope.launch {
         plans.drop(1).debounce(800).collect { applyPlans() }
