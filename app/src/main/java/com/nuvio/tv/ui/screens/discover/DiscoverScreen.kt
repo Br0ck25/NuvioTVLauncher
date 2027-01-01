@@ -27,6 +27,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Explore
+import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Insights
 import androidx.compose.material.icons.filled.Mic
@@ -126,6 +127,7 @@ private const val CHOOSING_WHO = "who"
 private const val CHOOSING_COUNTRY = "country"
 private const val FOCUS_TRIES = 8
 private const val WORD_MIXES = "word_mixes"
+private const val WORD_CATALOGS = "word_catalogs"
 private const val WORD_KIND = "word_kind_"
 private val COMPACT_PAGE = 680.dp
 private const val PHONE_POSTER_SHARE = .2f
@@ -159,6 +161,7 @@ fun DiscoverScreen(
     onOpenPerson: (id: Int, name: String, crew: Boolean) -> Unit,
     onOpenSlice: (sliceId: String) -> Unit,
     onAsk: (() -> Unit)?,
+    onCatalogs: () -> Unit = {},
     startOnTaste: Boolean = false,
     startOnMixes: Boolean = false,
     onPlayMix: (id: String) -> Unit = {},
@@ -357,6 +360,7 @@ fun DiscoverScreen(
                         viewModel.openAsk()
                     }
                 },
+                onCatalogs = onCatalogs.takeIf { !state.kids }, // A child's Discover keeps to what suits children
                 asking = state.asking && !mixesOpen && !countryOpen,
                 onLength = { choosing = CHOOSING_LENGTH },
                 lengthOpen = choosing == CHOOSING_LENGTH,
@@ -603,6 +607,7 @@ internal fun DiscoverTopRow(
     down: FocusRequester?,
     onWatch: (DiscoverWatch) -> Unit,
     onAsk: (() -> Unit)?,
+    onCatalogs: (() -> Unit)?,
     asking: Boolean,
     onLength: () -> Unit,
     lengthOpen: Boolean,
@@ -631,6 +636,8 @@ internal fun DiscoverTopRow(
         if (com.nuvio.tv.domain.model.DiscoverMixes.available) {
             DiscoverWord(stringResource(R.string.discover_premix_word), onMixes, focus(WORD_MIXES), on = mixesOn)
         }
+        // Upright the round buttons would leave the tabs no room.
+        if (upright && onCatalogs != null) DiscoverWord(stringResource(R.string.discover_all_catalogs), onCatalogs, focus(WORD_CATALOGS))
     }
     val icons: @Composable () -> Unit = {
         Row(Modifier.padding(end = DiscoverEndRoom), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
@@ -641,6 +648,7 @@ internal fun DiscoverTopRow(
                 NuvioRoundButton(Icons.Default.Schedule, stringResource(answers.time.labelRes), open, place.then(focus("word_length")), selected = answers.time != DiscoverTime.ANY)
             }
             if (lengthOpen) DiscoverLengthMenu(answers, onChoose = onTime, onDismiss = { onTime(null) })
+            if (!upright && onCatalogs != null) NuvioRoundButton(Icons.Default.GridView, stringResource(R.string.discover_all_catalogs), onCatalogs, focus(WORD_CATALOGS))
             NuvioRoundButton(Icons.Default.Insights, stringResource(R.string.discover_your_taste), onOpenTaste, focus(TAB_TASTE), selected = onTaste)
             val joined = profiles.filter { it.id in others }
             val active = profiles.firstOrNull { it.id == activeId }

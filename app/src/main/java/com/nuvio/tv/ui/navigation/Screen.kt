@@ -264,6 +264,7 @@ sealed class Screen(val route: String) {
         fun createRoute(question: String): String =
             "discover_ask_question/" + URLEncoder.encode(question, "UTF-8").replace("+", "%20")
     }
+    data object DiscoverCatalogs : Screen("discover_catalogs")
     data object DiscoverPicker : Screen("discover_picker")
     data object DiscoverTaste : Screen("discover_taste")
     data object DiscoverQuickStart : Screen("discover_quick_start")

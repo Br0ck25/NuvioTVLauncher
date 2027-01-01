@@ -111,6 +111,7 @@ import java.time.LocalDate
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34], qualifiers = "w960dp-h540dp-land-television-xhdpi", application = android.app.Application::class)
 class DiscoverPagesTest {
+    private var catalogsOpened = 0
     @get:Rule(order = 1) val compose = createComposeRule()
     @get:Rule(order = 0) val tablet = TabletPill()
     private var onTablet = false
@@ -261,13 +262,14 @@ class DiscoverPagesTest {
                         onOpenPerson = { _, _, _ -> },
                         onOpenSlice = {},
                         onAsk = {},
+                        onCatalogs = { catalogsOpened++ },
                         startOnMixes = onMixes,
                         viewModel = picksModel,
                         posterOptions = posters,
                         ratings = ratings
                     )
                     }
-                    if (floatingBar) com.nuvio.tv.mobile.UnderBar("discover", androidx.compose.runtime.remember { com.nuvio.tv.mobile.BarLook(com.nuvio.tv.mobile.BarStyle.EXPANDED) }, page)
+                    if (floatingBar) com.nuvio.tv.mobile.UnderBar("discover", androidx.compose.runtime.remember { com.nuvio.tv.mobile.BarLook(com.nuvio.tv.mobile.BarStyle.EXPANDED) }) { CompositionLocalProvider(LocalViewModelStoreOwner provides owner, content = page) } // Its pages bring an owner of their own
                     else if (fromSearch) FromSearch(page) else if (onTablet) tablet.Page(page) else page()
                 }
             }
@@ -715,6 +717,18 @@ class DiscoverPagesTest {
         compose.onNodeWithText("Lighter").assertExists()
         press(List(10) { Key.DirectionRight })
         compose.picture("surprise last")
+    }
+
+    @Test
+    fun `All Catalogs is a button at the top, but not for a child`() {
+        show()
+        named("All Catalogs").performSemanticsAction(SemanticsActions.RequestFocus)
+        press(Key.DirectionCenter)
+        settle()
+        assertEquals(1, catalogsOpened)
+        state.update { it.copy(kids = true) }
+        settle()
+        compose.onNodeWithContentDescription("All Catalogs").assertDoesNotExist()
     }
 
     @Test

@@ -94,6 +94,8 @@ internal fun NavGraphBuilder.discoverPages(navController: NavHostController) {
 
     composable(Screen.DiscoverWords.route) { DiscoverWordsScreen() }
 
+    composable(Screen.DiscoverCatalogs.route) { CatalogsPage(navController, com.nuvio.tv.R.string.discover_all_catalogs) }
+
     composable(Screen.DiscoverTaste.route) { DiscoverPage(navController, startOnTaste = true) }
 
     composable(Screen.DiscoverPicker.route) {
@@ -111,12 +113,19 @@ internal fun NavGraphBuilder.discoverPages(navController: NavHostController) {
 internal fun DiscoverMenuPage(navController: NavHostController, inMenu: Boolean) {
     if (!inMenu) BackToOpener(navController)
     if (!rememberDiscoverPersonalized()) {
-        ClassicDiscoverScreen(onOpenTitle = { id, type, addon -> navController.navigate(Screen.Detail.createRoute(id, type, addon)) })
+        CatalogsPage(navController, com.nuvio.tv.R.string.nav_discover)
         return
     }
     DiscoverQuickStartGate(onOffer = { navController.navigate(Screen.DiscoverQuickStart.route) })
     DiscoverPage(navController)
 }
+
+/** Every add-on catalog, one at a time: Discover itself with Personalized Discover off, else behind its All Catalogs button. */
+@Composable
+private fun CatalogsPage(navController: NavHostController, title: Int) = ClassicDiscoverScreen(
+    onOpenTitle = { id, type, addon -> navController.navigate(Screen.Detail.createRoute(id, type, addon)) },
+    title = title
+)
 
 /** Discover opened on its Channels, from their row on Home. */
 @Composable
@@ -143,6 +152,7 @@ private fun DiscoverPage(navController: NavHostController, startOnTaste: Boolean
             navController.navigate(Screen.FolderDetail.createRoute(DiscoverCatalogProvider.TILES_COLLECTION_ID, sliceId))
         },
         onAsk = if (askHasKey) { { navController.navigate(Screen.DiscoverAsk.route) } } else null,
+        onCatalogs = { navController.navigate(Screen.DiscoverCatalogs.route) },
         startOnTaste = startOnTaste,
         startOnMixes = startOnMixes,
         onPlayMix = { id -> navController.navigate(Screen.DiscoverMix.createRoute(id, play = true)) },
