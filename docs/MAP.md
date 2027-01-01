@@ -949,7 +949,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PageCards.kt`: CardPage, OwnCards, PageCardChoices, PageCardStyle, LocalPageCards, WithPageCards(), pageCardWidth(), pageCorner(), pageCardShape(), pageCardScale()
 - `PaintedOnce.kt`: paintedOnce()
 - `PromoTile.kt`: PromoTile(), PromoChoice(), PROMO_PANEL, PROMO_EDGE, PROMO_TEXT
-- `ScrollEdgeFade.kt`: ROW_FADE, rowEdgeFade(), pageRowFade(), textEndFade(), listTopFade(), listEdgeFade(), scrollArrowRoom(), scrollArrowRoomDown(), clearOfFades(), underTopFade(), +2
+- `ScrollEdgeFade.kt`: ROW_FADE, rowEdgeFade(), runsOver(), pageRowFade(), textEndFade(), listTopFade(), listEdgeFade(), scrollArrowRoom(), scrollArrowRoomDown(), clearOfFades(), +3
 - `SelectedTabFocus.kt`: LocalSelectedTab, TabLine(), selectedTabFocus()
 - `SidebarAppIcon.kt`: SidebarAppIcon(), SidebarFade, SidebarPlayingDot(), sidebarAppFade()
 - `SkinFrost.kt`: Frost, rememberFrost(), blurredArt()
@@ -2443,6 +2443,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeTvPagesTest.kt`: NuTubeTvPagesTest
 - `NuTubeUprightPageTest.kt`: NuTubeUprightPageTest
 - `NuTubeVideoScreenTest.kt`: NuTubeVideoScreenTest
+- `NuTubeWatchedMarkTest.kt`: NuTubeWatchedMarkTest
 - `NuTubeWindowPictureTest.kt`: NuTubeWindowPictureTest
 - `ShortsMoreMenuTest.kt`: ShortsMoreMenuTest
 - `ShortsProgressPlaceTest.kt`: ShortsProgressPlaceTest

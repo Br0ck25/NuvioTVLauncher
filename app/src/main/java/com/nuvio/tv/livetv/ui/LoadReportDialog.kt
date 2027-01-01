@@ -81,19 +81,20 @@ fun LoadReportDialog(onDismiss: () -> Unit) {
     val qr = remember(handle?.url) {
         handle?.url?.let { runCatching { com.nuvio.tv.core.qr.QrCodeGenerator.generate(it, 360) }.getOrNull() }
     }
-    LiveDialog(onDismiss = onDismiss, width = 860.dp) {
+    LiveDialog(onDismiss = onDismiss, width = 860.dp) { Column {
         LiveText(reportTitle, size = LiveType.Large, weight = FontWeight.Bold, modifier = Modifier.spokenHeading())
         LiveText(
             stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_settings_support_report_subtitle, R.string.iptv_settings_support_report_subtitle_touch)),
             color = NuvioTheme.colors.TextSecondary, size = LiveType.Body
         )
-        LiveText(LiveTvLoadReport.buildLine, color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
+        LiveText(LiveTvLoadReport.buildLine, color = NuvioTheme.colors.TextSecondary, size = LiveType.Body, maxLines = if (phone) 2 else 1)
         val settingsLines by androidx.compose.runtime.produceState(emptyList<String>()) {
             value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { LiveTvLoadReport.settingsLines() }
         }
-        settingsLines.forEach { LiveText(it, color = NuvioTheme.colors.TextSecondary, size = LiveType.Body) }
+        settingsLines.forEach { LiveText(it, color = NuvioTheme.colors.TextSecondary, size = LiveType.Body, maxLines = if (phone) 2 else 1) }
         Spacer(Modifier.height(10.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        // Gets the room the buttons under it leave, never theirs.
+        Row(Modifier.weight(1f, fill = false), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             // Scrolls with the remote (it couldn't be scrolled at all): opens at the newest lines,
             // ▲ goes back; ▼ at the end moves on to Close.
             val listState = rememberLazyListState()
@@ -136,7 +137,7 @@ fun LoadReportDialog(onDismiss: () -> Unit) {
                 if (lines.isEmpty()) item { LiveText(stringResource(R.string.iptv_settings_support_report_empty), size = LiveType.Body) }
                 items(lines) { line ->
                     androidx.tv.material3.Text(
-                        text = line, fontSize = LiveType.Small, fontFamily = FontFamily.Monospace,
+                        text = line, fontSize = LiveType.Small, lineHeight = LiveType.Small * 1.35f, fontFamily = FontFamily.Monospace,
                         color = NuvioTheme.colors.TextPrimary
                     )
                 }
@@ -181,9 +182,9 @@ fun LoadReportDialog(onDismiss: () -> Unit) {
         }
         LiveText(
             stringResource(R.string.iptv_settings_support_capture_hint),
-            color = NuvioTheme.colors.TextSecondary, size = LiveType.Small, maxLines = 2
+            color = NuvioTheme.colors.TextSecondary, size = LiveType.Small, maxLines = if (phone) 4 else 2
         )
-    }
+    } }
 }
 
 /** Live TV's report and the last crash, so one report holds both. */

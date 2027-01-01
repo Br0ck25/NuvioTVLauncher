@@ -339,6 +339,7 @@ to change a line, change the KDoc.
 - `ScrollEdgeFade.kt`
   - `ROW_FADE`: How long a row's fade is at most: a card to be read whole stays this far from an edge with more behind it.
   - `rowEdgeFade()`: The same for a row that is not lazy: put it before the row's `horizontalScroll`.
+  - `runsOver()`: A row inside a page's side room runs [by] further on both sides, so the ring of its first and last card isn't cut off; give the row as much more content padd...
   - `pageRowFade()`: [rowEdgeFade] for a page's cards, which run to the edge of the screen: none on an upright phone, whose rows run off it, as phone apps' do.
   - `textEndFade()`: A single line of text that runs past its room fades out at its end, while [runsOn].
   - `listTopFade()`: The same fade for a grid.

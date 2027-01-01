@@ -4,6 +4,7 @@ package com.nuvio.tv.livetv.home
 
 import androidx.compose.foundation.BorderStroke
 import com.nuvio.tv.ui.components.nuvioTileLook
+import com.nuvio.tv.ui.components.runsOver
 import com.nuvio.tv.livetv.ui.LiveLook
 import com.nuvio.tv.livetv.ui.LiveType
 import com.nuvio.tv.livetv.calendar.keepFocusIn
@@ -85,11 +86,16 @@ data class HomeLiveRowStyle(
     val cornerRadius: Dp = 12.dp,
     val cardSpacing: Dp = 12.dp,
     val titleStyle: TextStyle? = null,
-    val titleBottom: Dp = 10.dp
+    val titleBottom: Dp = 10.dp,
+    /** Room the page leaves beside the row: its cards' highlight may reach into it (runsOver). */
+    val sideRoom: Dp = 0.dp
 ) {
+    /** Where the cards start and end inside the row. */
+    internal val inside: Dp get() = startPadding + sideRoom
+
     companion object {
         /** Classic and Grid: their poster size; wide cards worked out from it the way Nuvio does. */
-        fun fromPoster(posterWidth: Dp, posterHeight: Dp, startPadding: Dp, cornerRadius: Dp, titleStyle: TextStyle?, cardSpacing: Dp = 12.dp) =
+        fun fromPoster(posterWidth: Dp, posterHeight: Dp, startPadding: Dp, cornerRadius: Dp, titleStyle: TextStyle?, cardSpacing: Dp = 12.dp, sideRoom: Dp = 0.dp) =
             HomeLiveRowStyle(
                 landscape = false,
                 portraitWidth = posterWidth,
@@ -100,7 +106,8 @@ data class HomeLiveRowStyle(
                 startPadding = startPadding,
                 cornerRadius = cornerRadius,
                 cardSpacing = cardSpacing,
-                titleStyle = titleStyle
+                titleStyle = titleStyle,
+                sideRoom = sideRoom
             )
     }
 }
@@ -211,11 +218,11 @@ private fun ChannelsRow(
         val listState = androidx.compose.foundation.lazy.rememberLazyListState()
         HomeGuideWindow(listState, entries, now, viewModel::requestCards)
         val scope = androidx.compose.runtime.rememberCoroutineScope()
-        HomeRowScroll(style.startPadding) {
+        HomeRowScroll(style.inside) {
         LazyRow(
-            modifier = Modifier.centredUnderHero(listState).rowEdgeFade(listState, style.startPadding).keepFocusIn(right = true),
+            modifier = Modifier.runsOver(style.sideRoom).centredUnderHero(listState).rowEdgeFade(listState, style.inside).keepFocusIn(right = true),
             state = listState,
-            contentPadding = PaddingValues(start = style.startPadding, end = maxOf(style.startPadding, 24.dp), top = 4.dp, bottom = 4.dp),
+            contentPadding = PaddingValues(start = style.inside, end = maxOf(style.inside, 24.dp), top = 4.dp, bottom = 4.dp),
             horizontalArrangement = Arrangement.spacedBy(style.cardSpacing)
         ) {
             itemsIndexed(entries, key = { _, it -> it.channel.key }) { index, e ->
@@ -469,11 +476,11 @@ private fun SportsRow(
         RowTitle(title, style)
         val listState = androidx.compose.foundation.lazy.rememberLazyListState()
         val scope = androidx.compose.runtime.rememberCoroutineScope()
-        HomeRowScroll(style.startPadding) {
+        HomeRowScroll(style.inside) {
         LazyRow(
-            modifier = Modifier.centredUnderHero(listState).rowEdgeFade(listState, style.startPadding).keepFocusIn(right = true),
+            modifier = Modifier.runsOver(style.sideRoom).centredUnderHero(listState).rowEdgeFade(listState, style.inside).keepFocusIn(right = true),
             state = listState,
-            contentPadding = PaddingValues(start = style.startPadding, end = maxOf(style.startPadding, 24.dp), top = 4.dp, bottom = 4.dp),
+            contentPadding = PaddingValues(start = style.inside, end = maxOf(style.inside, 24.dp), top = 4.dp, bottom = 4.dp),
             horizontalArrangement = Arrangement.spacedBy(style.cardSpacing)
         ) {
             itemsIndexed(games, key = { _, it -> it.event.id }) { index, game ->

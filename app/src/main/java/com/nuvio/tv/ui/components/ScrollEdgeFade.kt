@@ -14,6 +14,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
@@ -59,6 +60,16 @@ fun Modifier.rowEdgeFade(state: LazyListState, startPadding: Dp = ROW_FADE + HIG
     afterRoom = { state.layoutInfo.afterContentPadding.toFloat() },
     over = ROW_FADE_IN
 )
+
+/**
+ * A row inside a page's side room runs [by] further on both sides, so the ring of its first and last card isn't cut off;
+ * give the row as much more content padding, and the cards stay where they are.
+ */
+internal fun Modifier.runsOver(by: Dp): Modifier = if (by == 0.dp) this else layout { row, room ->
+    val more = by.roundToPx()
+    val wide = row.measure(room.copy(minWidth = room.minWidth + 2 * more, maxWidth = room.maxWidth + 2 * more))
+    layout(wide.width - 2 * more, wide.height) { wide.place(-more, 0) }
+}
 
 /** The same for a row that is not lazy: put it before the row's `horizontalScroll`. [room]: the padding inside the scroll, at each end. */
 fun Modifier.rowEdgeFade(state: ScrollState, room: Dp = 0.dp): Modifier = edgeFade(

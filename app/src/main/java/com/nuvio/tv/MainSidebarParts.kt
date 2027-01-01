@@ -132,7 +132,9 @@ internal fun navigateToDrawerRoute(
                 saveState = true
             }
             launchSingleTop = true
-            restoreState = true
+            // Home is always Home itself: a page first opened over it by a link (Live TV) is saved as part of Home,
+            // and restoring that brought the page straight back, so Home couldn't be reached at all.
+            restoreState = targetRoute != home
         }
         // Coming back from another page: not to a menu page that was left open over this one.
         if (targetRoute != home && navController.currentDestination?.route in MENU_PAGES_OPENED_OVER_OTHERS - targetRoute) {

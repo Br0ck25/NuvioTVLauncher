@@ -29,6 +29,7 @@ import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isRoot
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.unit.dp
@@ -48,6 +49,7 @@ import com.nuvio.tv.ui.screens.home.ModernAppsRowTile
 import com.nuvio.tv.ui.screens.home.ModernCarouselItem
 import com.nuvio.tv.ui.screens.home.ModernPayload
 import com.nuvio.tv.ui.testing.asTelevision
+import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.asStable
 import com.nuvio.tv.ui.util.dpadVerticalFastScroll
@@ -169,6 +171,19 @@ class AppMoveHoldTest {
         assertEquals(29, place("App number 1"))
         hold(KeyEvent.KEYCODE_DPAD_LEFT, 14_000, "App number 1", sideways = true)
         assertEquals(0, place("App number 1"))
+    }
+
+    @Test
+    fun `in Grid's side room the ring of no app is cut off`() {
+        apps.value = apps.value.take(4)
+        show {
+            CompositionLocalProvider(LocalLiveTvHomeActions provides LiveTvHomeActions(onHome = true)) {
+                Column(Modifier.fillMaxSize().padding(start = 48.dp, end = 24.dp, top = 40.dp)) { InstalledAppsHomeRow(0.dp, sideRoom = 24.dp, viewModel = model) }
+            }
+        }
+        pass(600)
+        assertEquals("lined up with the rows around it", 48f, compose.onAllNodes(hasClickAction()).fetchSemanticsNodes().minOf { it.boundsInRoot.left } / compose.density.density, 0.5f)
+        compose.assertNothingCutOff { pass(300) }
     }
 
     /** What Home does with a held arrow above its rows: it moves the highlight by itself, unless something is carried. */

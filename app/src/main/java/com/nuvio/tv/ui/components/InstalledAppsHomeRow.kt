@@ -47,6 +47,8 @@ fun InstalledAppsHomeRow(
     widthScale: Float = 1f,
     /** Width over height of this layout's posters (portrait mode), so banner tiles are as tall as the posters. Null: 16:9. */
     tileAspect: Float? = null,
+    /** Room the page leaves beside the row ([startPadding] then is 0): its cards' highlight may reach into it. */
+    sideRoom: Dp = 0.dp,
     viewModel: InstalledAppsViewModel = hiltViewModel()
 ) {
     // Folder pages and other screens reuse the home rows' layout; the Apps row is only for Home itself.
@@ -109,9 +111,9 @@ fun InstalledAppsHomeRow(
         ) {
             LazyRow(
                 state = listState,
-                contentPadding = PaddingValues(horizontal = startPadding, vertical = 6.dp),
+                contentPadding = PaddingValues(horizontal = startPadding + sideRoom, vertical = 6.dp),
                 horizontalArrangement = Arrangement.spacedBy(14.dp),
-                modifier = Modifier.rowEdgeFade(listState, startPadding).appMoveKeys(move) { delta ->
+                modifier = Modifier.runsOver(sideRoom).rowEdgeFade(listState, startPadding + sideRoom).appMoveKeys(move) { delta ->
                     val carried = apps.firstOrNull { it.packageName == move.carrying } ?: return@appMoveKeys
                     val step = clampedStep(apps.indexOf(carried), delta, apps.lastIndex)
                     if (step != 0) viewModel.move(carried, step)

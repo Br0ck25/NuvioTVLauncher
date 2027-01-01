@@ -1011,6 +1011,7 @@ fun GridHomeContent(
                         val appsLandscape = com.nuvio.tv.core.apps.rememberAppsRowLandscape(home = true)
                         com.nuvio.tv.ui.components.InstalledAppsHomeRow(
                             startPadding = 0.dp,
+                            sideRoom = NuvioTheme.spacing.xl,
                             titleStyle = MaterialTheme.typography.headlineMedium,
                             // The grid draws a portrait poster at the setting's width, a landscape one at the portrait height.
                             widthScale = if (appsLandscape) posterCardStyle.height / posterCardStyle.width else 1f,
@@ -1025,6 +1026,7 @@ fun GridHomeContent(
                                 posterWidth = posterCardStyle.width,
                                 posterHeight = posterCardStyle.height,
                                 startPadding = 0.dp,
+                                sideRoom = NuvioTheme.spacing.xl,
                                 cornerRadius = posterCardStyle.cornerRadius,
                                 titleStyle = MaterialTheme.typography.headlineMedium,
                                 cardSpacing = NuvioTheme.spacing.md
