@@ -65,6 +65,8 @@ class GuideRowCellsTest {
     private var back: OnBackPressedDispatcher? = null
     private var group by mutableStateOf("g")
     private var jump by mutableStateOf<String?>(null)
+    private var playing by mutableStateOf<String?>(null)
+    private var watched: String? = null
 
     /** Six channels: a ten-hour show on now, then hourly ones, or [shows]. */
     private fun guide(shows: (now: Long) -> List<EpgProgram> = { now ->
@@ -94,7 +96,7 @@ class GuideRowCellsTest {
                 MuiScale {
                     MuiGuide(
                         vm = vm, channels = if (group == "g") channels else channels.drop(3), programs = programs, loadingChannels = false, now = now, use24h = false,
-                        playingKey = null, groupTitle = "News", groupId = group, onWatch = {}, onWatchArchive = {},
+                        playingKey = playing, groupTitle = "News", groupId = group, onWatch = { watched = it.key }, onWatchArchive = {},
                         onChannelMenu = {}, pickedDate = null, previewWidth = 300.dp,
                         jumpKey = jump, onJumpUsed = { jump = null },
                         groups = listOf(ChannelGroup("g", "News", 6), ChannelGroup("h", "Kids", 0)),
@@ -174,5 +176,22 @@ class GuideRowCellsTest {
         jump = "c5"
         settle()
         assertOn("Show 0.")
+    }
+
+    @Test fun `the last channel starting just after the guide opened takes the highlight along`() {
+        guide()
+        playing = "c4"
+        settle()
+        press(Key.DirectionCenter)
+        assertEquals("c4", watched)
+    }
+
+    @Test fun `a highlight moved before the last channel started stays where it is`() {
+        guide()
+        press(Key.DirectionDown)
+        playing = "c4"
+        settle()
+        press(Key.DirectionCenter)
+        assertEquals("c2", watched)
     }
 }

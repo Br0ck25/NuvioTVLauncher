@@ -400,6 +400,7 @@ internal fun MuiGuide(
     // Back to what's on now from another day: the row the highlight goes to once that day is showing.
     var pendingNowRow by remember { mutableStateOf<Int?>(null) }
     var guideOpened by remember { mutableStateOf(false) }
+    var openedWithout by remember { mutableStateOf<String?>(null) } // The channel it opened on with nothing playing yet
     var seenDay by remember { mutableStateOf(day to pickedDate) }
     var seenGroup by remember { mutableStateOf(groupId) }
     // The first layout can be empty. Wait for a real, placed row, not a timer that
@@ -414,6 +415,7 @@ internal fun MuiGuide(
         // Selecting a date keeps the highlight on its toolbar control.
         // Back to now and a new group each pick the row themselves.
         if (guideOpened && (pickedDate != null || pendingNowRow != null || groupId != seenGroup)) return@LaunchedEffect
+        if (!guideOpened && playingKey == null) openedWithout = startKey
         guideOpened = true
         seenGroup = groupId
         if (groupsOpen || jumpKey != null) return@LaunchedEffect
@@ -642,6 +644,14 @@ internal fun MuiGuide(
 
     // ---- the group list, as in the classic guide: hidden off the left edge, it slides in and pushes the guide over.
     var rowsFocused by remember { mutableStateOf(false) }
+    // The last channel starts by itself, now and then just after the guide opened: the highlight goes to it, unless it was moved.
+    LaunchedEffect(playingKey, openedWithout) {
+        val from = openedWithout?.takeIf { playingKey != null } ?: return@LaunchedEffect
+        snapshotFlow { selected != null && rowsFocused }.first { it }
+        val untouched = selected?.let { it.first.key == from && it.second?.isLive(now) != false } == true && !groupsOpen && jumpKey == null
+        channels.indexOfFirst { it.key == playingKey }.takeIf { untouched && it >= 0 }?.let { focusNow(it) }
+        openedWithout = null // Last: it is this effect's key
+    }
 
     // Both media keys and D-pad repeats can arrive just before a newly read
     // cell is attached. Never let a delayed focus request follow a new selection.
