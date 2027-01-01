@@ -27,6 +27,7 @@ Everything since 1.3.0-beta.3.
 - nuTube on phones: Most Relevant on Subscriptions is a row that slides sideways, the Library's lists have no back arrow (another list is a tap away), and Jump to Highlight has an X.
 - Music: Back from Downloaded goes to the Library when you opened it there.
 - Music on phones: the Library's covers fill the width, Radio has even gaps, and a station's Live stands right under its name.
+- nuTube: videos you've watched to the end have a tick on their picture again, the same one as movies and series.
 - nuTube on a TV: leaving a video no longer shows a black screen and a page whose pictures pop in. The video's last picture stays until the page is ready, and the page keeps its pictures while you watch.
 - Phones: with no playlists yet, Live TV has a button that opens its settings. The line there named a remote's button and did nothing when tapped.
 - Phones held sideways: Home's first row no longer covers the big picture's Play button.

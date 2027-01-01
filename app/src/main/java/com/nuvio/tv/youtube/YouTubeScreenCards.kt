@@ -241,7 +241,7 @@ internal fun ItemCard(
     }
 }
 
-/** On a card's picture: how far you got, and its length (or LIVE, or that it's a playlist) in the corner. */
+/** On a card's picture: how far you got (a tick once watched), and its length (or LIVE, or that it's a playlist) in the corner. */
 @Composable
 internal fun BoxScope.CardMarks(item: YtItem) {
     val context = LocalContext.current
@@ -268,6 +268,9 @@ internal fun BoxScope.CardMarks(item: YtItem) {
                     .background(NuvioTheme.colors.Secondary)
             )
         }
+    }
+    if (watched >= 95 && item.kind == YtKind.VIDEO && !item.isLive) {
+        com.nuvio.tv.ui.components.WatchedMarker(Modifier.align(Alignment.TopEnd).padding(NuvioTheme.spacing.sm))
     }
     val badge = when {
         item.isLive -> stringResource(R.string.nutube_live_badge)
