@@ -180,6 +180,8 @@ fun MusicScreen(
     var showAccount by remember { mutableStateOf(false) }
     var lastAccountKey by rememberSaveable { mutableStateOf<String?>(null) }
     var openPlaylistId by rememberSaveable { mutableStateOf<String?>(null) }
+    // Downloaded was opened from the Library: Back goes there.
+    var fromLibrary by rememberSaveable { mutableStateOf(false) }
     var cardPage by rememberSaveable { mutableStateOf<MusicCardPage?>(null) }
     val places = rememberMusicPagePlaces()
     val hero = remember { MusicHeroState() }
@@ -319,6 +321,7 @@ fun MusicScreen(
 
     fun selectTab(tab: MusicTab) {
         openPlaylistId = null
+        fromLibrary = false
         cardPage = null
         showIntegrations = false
         showWebDav = false
@@ -444,7 +447,9 @@ fun MusicScreen(
     val rowBack = com.nuvio.tv.livetv.mui.rememberMuiRowBack()
     BackHandler(enabled = !musicOverlayOpen && !sidebarExpanded) {
         if (rowBack()) return@BackHandler
-        if (state.tab == MusicTab.SEARCH) viewModel.leaveSearch() else openNuvioSidebar()
+        if (state.tab == MusicTab.SEARCH) viewModel.leaveSearch()
+        else if (fromLibrary && state.tab == MusicTab.LOCAL) selectTab(MusicTab.LIBRARY)
+        else openNuvioSidebar()
     }
 
     val likedSongs = remember(liked) { liked.map { it.toSong() } }
@@ -479,7 +484,11 @@ fun MusicScreen(
         MusicPageBackdrop(pageArt)
         com.nuvio.tv.mobile.StartsClearOfBar(pages + state.search.query)
         val player: (@Composable () -> Unit)? = if (playback.song != null && upright) { {
-            MusicMiniPlayer(playback, onOpen = { showSettings = false; showNowPlaying = true }, onStopAndClear = { MusicPlaybackService.stopAndClear(context) })
+            MusicMiniPlayer(playback, onOpen = {
+                // A nuTube video's sound goes back to its video.
+                val video = playback.song?.takeIf { com.nuvio.tv.youtube.NuTubeBackground.owns(it) }
+                if (video != null) com.nuvio.tv.youtube.NuTubeBackground.requestReopen(video.videoId) else { showSettings = false; showNowPlaying = true }
+            }, onStopAndClear = { MusicPlaybackService.stopAndClear(context) })
         } } else null
         com.nuvio.tv.mobile.MobileFootedPage(player) { Column(Modifier.fillMaxSize()) {
             // Upright, these pages have only their own name and Back at the top.
@@ -760,7 +769,7 @@ fun MusicScreen(
                             viewModel.openDetail(group.pageId, group.name, if (group.type == BrowseType.ALBUM) group.artist else "", group.picture, group.type)
                         },
                         onOpenArtist = { song -> viewModel.openArtist(song) },
-                        onOpenLocal = { selectTab(MusicTab.LOCAL) },
+                        onOpenLocal = { selectTab(MusicTab.LOCAL); fromLibrary = true },
                         onPlay = { songs, index -> play(songs, index) },
                         onOpenLiked = { cardPage = MusicCardPage.LIKED },
                         onOpenHistory = { cardPage = MusicCardPage.HISTORY },

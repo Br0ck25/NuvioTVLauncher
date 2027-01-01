@@ -119,9 +119,10 @@ object NuTubeBackground {
     }
 
     /** A phone's video was pulled down to the small window: it sits at the bottom right, and a paused one stays paused. */
-    fun shrunk(context: Context, playing: Boolean) {
+    fun shrunk(context: Context, player: com.nuvio.tv.ui.screens.player.PlayerViewModel) {
+        if (PlayerWindow.canShrink(player)) return // The same player goes on, as it is
         com.nuvio.tv.launcher.PipWindow.toCorner(context)
-        stayPaused = !playing
+        stayPaused = !player.uiState.value.isPlaying
     }
     private var stayPaused = false
 
@@ -215,8 +216,9 @@ object NuTubeBackground {
     private var reached: Pair<String, Long>? = null
 
     /** A phone's video is being pulled down: its sound is looked up meanwhile, so it carries on sooner. */
-    fun getReady(context: Context, videoId: String?) {
-        videoId ?: return
+    fun getReady(context: Context, player: com.nuvio.tv.ui.screens.player.PlayerViewModel) {
+        val videoId = player.youtubeVideoId() ?: return
+        if (PlayerWindow.canShrink(player)) return
         scope.launch { runCatching { InAppMusic.getReady(context, videoId) } }
     }
 
@@ -337,7 +339,10 @@ object NuTubeBackground {
                 }
             }
             if (!mayStart(CarryOn.AUDIO)) return
-            if (!InAppMusic.isPlayingNow) InAppMusic.toggle()
+            if (!InAppMusic.isPlayingNow) {
+                // Not ready in all that time: from where the video is now, not from where it was.
+                if (InAppMusic.isReady) InAppMusic.toggle() else InAppMusic.playFrom(context, song, video.positionMs())
+            }
             kotlinx.coroutines.withTimeoutOrNull(STARTS_MS) { InAppMusic.state.first { it.isPlaying } }
         } finally {
             video.close()
@@ -554,7 +559,7 @@ fun NuTubeBackgroundPlayerHooks(
                 }
             }
             NuTubeBackground.onVideoPlaying()
-            NuTubeHandoff.grown()
+            NuTubeHandoff.plays()
         }
     }
     androidx.compose.runtime.LaunchedEffect(Unit) {

@@ -153,7 +153,7 @@ private fun phoneGrid(page: YtUiState, shortsTitle: String, relevantTitle: Strin
             addAll(subsChannels(subs))
             if (subs.relevant.isNotEmpty()) {
                 add(PhoneEntry.Heading("relevant title", subs.relevantTitle ?: relevantTitle)) // theme-check: ok: a list key
-                subs.relevant.forEach { add(PhoneEntry.Video("relevant ${it.uniqueKey()}", it, subs.relevant)) }
+                add(PhoneEntry.Cards("relevant", subs.relevant)) // theme-check: ok: a list key
             }
             if (subs.shorts.isNotEmpty()) {
                 add(PhoneEntry.Heading("shorts title", shortsTitle)) // theme-check: ok: a list key

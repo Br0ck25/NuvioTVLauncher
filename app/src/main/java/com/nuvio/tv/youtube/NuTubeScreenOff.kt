@@ -1,6 +1,7 @@
 package com.nuvio.tv.youtube
 
 import android.content.Context
+import com.nuvio.tv.launcher.PlayerWindow
 import com.nuvio.tv.mobile.MobileMode
 import com.nuvio.tv.music.MusicVideoSession
 import com.nuvio.tv.ui.screens.player.PlayerEvent
@@ -25,9 +26,10 @@ internal object NuTubeScreenOff {
     /** [player]'s page is behind the turned-off screen, so what plays now is its own sound. */
     fun waits(player: PlayerViewModel): Boolean = waiting?.player === player
 
-    /** The page of [player] is gone. */
+    /** The page of [player] is gone, or its small window is. */
     fun closed(player: PlayerViewModel) {
-        if (page?.player === player) page = null
+        // In the small window it goes on as it is; what follows is the page's business.
+        if (page?.player === player) page = page?.takeIf { PlayerWindow.shows(player) }?.let { Page(player, musicVideo = false, next = null, it.last) }
         if (waits(player)) waiting = null
     }
 

@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -319,7 +320,7 @@ internal fun MusicLibraryScreen(
                 val click: () -> Unit = if (song != null) ({
                     if (!MusicLaunch.openIfOn(song.videoId)) onPlay(shownSongs, shownSongs.indexOfFirst { it.videoId == song.videoId }.coerceAtLeast(0))
                 }) else item.open
-                if (grid && chip != LibChip.SONGS) LibCard(item, cover, onLong = long, onClick = click) else LibRow(item, onLong = long, onClick = click)
+                if (grid && chip != LibChip.SONGS) LibCard(item, cover, fills = upright, onLong = long, onClick = click) else LibRow(item, onLong = long, onClick = click)
             }
         }
     }
@@ -379,15 +380,16 @@ private fun Badge(youtube: Boolean?, spotify: Boolean = false) {
     }
 }
 
+/** [fills]: as wide as its place in the grid, where a phone had half a cover's room left over. */
 @Composable
-private fun LibCard(item: LibItem, cover: Dp, onLong: (() -> Unit)?, onClick: () -> Unit) {
-    val corner = if (item.kind == LibKind.ARTIST) cover / 2 else com.nuvio.tv.ui.components.pageCorner(NuvioTheme.radii.md)
-    MuiFocusBox(Modifier.width(cover), scale = 1f, onLong = onLong, onClick = onClick, ring = false) { focused ->
+private fun LibCard(item: LibItem, cover: Dp, fills: Boolean, onLong: (() -> Unit)?, onClick: () -> Unit) {
+    val corner = if (item.kind == LibKind.ARTIST) (if (fills) cover * 2 else cover / 2) else com.nuvio.tv.ui.components.pageCorner(NuvioTheme.radii.md)
+    MuiFocusBox(if (fills) Modifier.fillMaxWidth() else Modifier.width(cover), scale = 1f, onLong = onLong, onClick = onClick, ring = false) { focused ->
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             MusicArtwork(
                 url = item.art,
                 name = item.title,
-                modifier = Modifier.size(cover).nuvioTileLook(focused, RoundedCornerShape(corner)),
+                modifier = (if (fills) Modifier.fillMaxWidth().aspectRatio(1f) else Modifier.size(cover)).nuvioTileLook(focused, RoundedCornerShape(corner)),
                 cornerRadius = corner, artworkPx = 480
             )
             MuiText(item.title, size = 15, strong = true)

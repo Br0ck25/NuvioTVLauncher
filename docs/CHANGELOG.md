@@ -22,6 +22,16 @@ Everything since 1.3.0-beta.3.
 - Home: the Live TV row opens above your first row, whichever that is, and not between two rows when one was moved over Continue Watching.
 - Discover on phones: with a floating menu bar the page stays still and everything on it stands above the bar. Before, it slid up and down with nothing more to show.
 - Calendar on phones: the cards are in rows that slide sideways, as on the TV, and as big as on the other pages.
+- nuTube on phones: a video goes to the small window and back without stopping. The same player goes on, as with movies, where it used to load the video again each way.
+- nuTube on phones: with a video's sound playing in the background, a small player stands at the bottom of nuTube. Tap it to have the video back; Music's small player does the same for a nuTube video.
+- nuTube on phones: Most Relevant on Subscriptions is a row that slides sideways, the Library's lists have no back arrow (another list is a tap away), and Jump to Highlight has an X.
+- Music: Back from Downloaded goes to the Library when you opened it there.
+- Music on phones: the Library's covers fill the width, Radio has even gaps, and a station's Live stands right under its name.
+- nuTube on phones: with the screen off, a video's sound is no longer softer, and it no longer stops for a moment or jumps back.
+- Search on phones: the Live TV results line up with the other rows, and their titles can be read.
+- Sources: one that didn't play is no longer hidden from the list. It stands at the end as "Didn't Play Last Time" until it plays, and no longer takes others of the same name with it.
+- Discover: All Catalogs, a button at the top, opens every catalog of your add-ons.
+- Sports on phones: the top of a game's page has room for both teams before the game, and a league table's headings stay in view as you scroll.
 - Themes & Look on phones: the back arrow stands beside the title on every part's page, and the address on Add or Make a Theme can be tapped.
 - Themes & Look on phones: a Menu Bar tile has the Navigation Bar style and the Contextual Menu Bar.
 - Themes & Look: Settings, the Sidebar, Quick Settings and a phone's Menu Bar can each follow your theme (Same as Main Theme) or have one of their own, and Use One Theme Everywhere sets them all back.
@@ -147,7 +157,7 @@ Everything since 1.3.0-beta.3.
 - Music: a song waiting in Up Next can move up or down, from its menu.
 - Music settings: Send Radio Songs to Last.fm shows only while you're signed in to Last.fm or ListenBrainz, and switching a setting on or off no longer moves its text. In Integrations each service's text lines up with its icon.
 - Phones: a nuTube video has a Headphones button that plays its sound in the background. Hide This Channel is in the "…" menu under the video.
-- Phones: under a nuTube video, Chapters is one line until you tap it, and the views and likes stand apart from the description. In lists only Like stays under a video; Comments and Add to Playlist are in its larger "⋮" menu.
+- Phones: under a nuTube video, Chapters is one line until you tap it, and the views and likes stand apart from the description. In lists nothing stands under a video; Comments and Add to Playlist are in its larger "⋮" menu.
 - Phones: Settings > nuTube > Picture-in-Picture chooses when a playing video goes into the small window: Automatic when you leave the video or Nuvio, Button Only, or Off.
 - Phones: search results start in line with the search box and its filters.
 - Phones: Home's rows stand a little closer together. Held sideways, the buttons at the top right are smaller and the big picture's Play is lower.

@@ -3,6 +3,7 @@ package com.nuvio.tv.radio
 import com.nuvio.tv.music.musicEdge
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -36,6 +37,7 @@ import com.nuvio.tv.music.MusicShelfRow
 import com.nuvio.tv.music.MusicSubTab
 import com.nuvio.tv.ui.components.listTopFade
 import com.nuvio.tv.ui.components.rowEdgeFade
+import com.nuvio.tv.ui.theme.NuvioTheme
 import java.util.Locale
 
 /** One row of stations on the Radio tab. */
@@ -107,12 +109,15 @@ internal fun RadioTab(modifier: Modifier = Modifier, onPlayed: () -> Unit = {}) 
 
     if (pickingCountry) RadioCountryPicker(countries, countryCode, onPick = RadioLibrary::setCountry, onClose = { pickingCountry = false })
 
+    val upright = com.nuvio.tv.mobile.rememberIsMobileView()
+    val above = Modifier.padding(top = if (upright) NuvioTheme.spacing.lg else 0.dp)
     val listState = rememberLazyListState()
     LazyColumn(
         state = listState,
         modifier = modifier.fillMaxSize().listTopFade(listState),
         contentPadding = PaddingValues(top = 22.dp, bottom = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(22.dp)
+        // Upright the gaps are above each part, so the stations of the last one stand together.
+        verticalArrangement = Arrangement.spacedBy(if (upright) 0.dp else 22.dp)
     ) {
         item(key = "radio-actions") {
             RadioActionBar(
@@ -122,7 +127,7 @@ internal fun RadioTab(modifier: Modifier = Modifier, onPlayed: () -> Unit = {}) 
             )
         }
         if (genres.isNotEmpty()) item(key = "radio-genres") {
-            Column {
+            Column(above) {
                 MusicSectionHeader(title = stringResource(R.string.radio_genres))
                 val genreRow = rememberLazyListState()
                 LazyRow(
@@ -140,13 +145,14 @@ internal fun RadioTab(modifier: Modifier = Modifier, onPlayed: () -> Unit = {}) 
         }
         items(rows, key = { it.key }) { row ->
             LaunchedEffect(row.stations) { RadioLogos.prefetch(row.stations) }
-            RadioShelf(row.title, row.stations, logos, onPlayed)
+            Box(above) { RadioShelf(row.title, row.stations, logos, onPlayed) }
         }
         radioStationList(
             keyPrefix = "radio-a-z",
             title = { stringResource(R.string.radio_row_a_to_z, RadioLibrary.countryName(countryCode)) },
             stations = aToZ,
-            onPlayed = onPlayed
+            onPlayed = onPlayed,
+            heading = above
         )
         if (rows.isEmpty()) item(key = "radio-state") {
             if (loading) MusicLoading(Modifier.fillMaxWidth().padding(top = 60.dp))
