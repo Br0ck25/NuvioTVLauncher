@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.underTop
 import com.nuvio.tv.ui.components.NuvioRoundButton
 import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.layout.Arrangement
@@ -218,7 +219,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
             LazyColumn(
                 state = list,
                 modifier = Modifier.settingsArrowRoom(list).fillMaxSize(),
-                contentPadding = PaddingValues(bottom = 18.dp),
+                contentPadding = underTop(list, PaddingValues(bottom = 18.dp)),
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
             ) {
                 if (phone) startup()
@@ -390,7 +391,7 @@ fun CalendarSettingsContent(initialFocusRequester: FocusRequester? = null) {
             LazyColumn(
                 state = list,
                 modifier = Modifier.settingsArrowRoom(list).fillMaxSize(),
-                contentPadding = PaddingValues(bottom = 18.dp),
+                contentPadding = underTop(list, PaddingValues(bottom = 18.dp)),
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
             ) {
                 item(key = "home") {

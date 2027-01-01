@@ -52,7 +52,7 @@ fun MobileFolderSeeAll(
     }
     val style = PosterCardStyle(width = 112.dp, height = 168.dp, cornerRadius = 8.dp, focusedBorderWidth = 0.dp, focusedScale = 1f)
     Column(Modifier.fillMaxSize().pageBackground().statusBarsPadding()) {
-        Row(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.overList().padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(44.dp).clip(CircleShape).clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onBack), contentAlignment = Alignment.Center) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.action_back), tint = Color.White)
             }
@@ -61,8 +61,8 @@ fun MobileFolderSeeAll(
         LazyVerticalGrid(
             state = state,
             columns = com.nuvio.tv.ui.components.LocalLandscapePosterMode.current.let { wide -> PhonePosterCells(phonePosterCell(wide), if (wide) style.landscapeWidth else style.width) },
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(16.dp),
+            modifier = Modifier.fillMaxSize().runsUnderTop(state),
+            contentPadding = underTop(state, PaddingValues(16.dp)),
             horizontalArrangement = phonePosterGaps(12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {

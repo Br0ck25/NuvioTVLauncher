@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.record
 
+import com.nuvio.tv.mobile.underTopLine
 import com.nuvio.tv.mobile.standsOnBar
 import com.nuvio.tv.ui.components.menuReturn
 import com.nuvio.tv.core.util.KnownText
@@ -316,7 +317,7 @@ fun RecordingsScreen(
             val leaveUp = if (now.isNotEmpty()) Modifier.focusProperties {
                 exit = { d -> if (d == androidx.compose.ui.focus.FocusDirection.Up) nowWatchReq else FocusRequester.Default }
             }.focusGroup() else Modifier
-            Box(Modifier.fillMaxWidth().weight(1f).then(leaveUp)) {
+            Box(Modifier.underTopLine().fillMaxWidth().weight(1f).then(leaveUp)) {
                 when (tab) {
                     TAB_RECORDED -> {
                         if (done.isEmpty()) EmptyNote(androidx.compose.ui.res.stringResource(R.string.iptv_rec_empty_recorded))

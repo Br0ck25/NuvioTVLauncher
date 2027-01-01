@@ -2,6 +2,9 @@
 
 package com.nuvio.tv.livetv.calendar
 
+import com.nuvio.tv.mobile.underTopLine
+import com.nuvio.tv.mobile.runsUnderTop
+import com.nuvio.tv.mobile.underTop
 import com.nuvio.tv.ui.components.MenuButton
 import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.util.dateRange
@@ -178,7 +181,7 @@ internal fun MuiCalendarChrome(
         }
         if (upright && note != null) MuiText(note, Modifier.padding(top = 8.dp, start = 2.dp), size = 13, color = Mui.Dim)
         Spacer(Modifier.height(14.dp))
-        Box(Modifier.weight(1f).fillMaxWidth()) { body() }
+        Box(Modifier.underTopLine().weight(1f).fillMaxWidth()) { body() }
     }
 }
 
@@ -291,9 +294,9 @@ internal fun MuiCalList(
     }
     var firstSeen = false
     LazyColumn(
-        modifier.fillMaxSize().muiGlowRoom(),
+        modifier.fillMaxSize().muiGlowRoom().runsUnderTop(listState),
         state = listState,
-        contentPadding = muiGlowPadding(bottom = 40.dp),
+        contentPadding = underTop(listState, muiGlowPadding(bottom = 40.dp)),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         sections.forEach { s ->
@@ -679,9 +682,9 @@ internal fun MuiAgenda(
             )
         }
         LazyColumn(
-            Modifier.weight(1f).fillMaxWidth().muiGlowRoom().rightEdgeFade(),
+            Modifier.weight(1f).fillMaxWidth().muiGlowRoom().runsUnderTop(listState).rightEdgeFade(),
             state = listState,
-            contentPadding = muiGlowPadding(bottom = 40.dp),
+            contentPadding = underTop(listState, muiGlowPadding(bottom = 40.dp)),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             rails.forEachIndexed { r, rail ->

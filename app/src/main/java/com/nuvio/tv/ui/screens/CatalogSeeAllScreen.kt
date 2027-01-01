@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens
 
+import com.nuvio.tv.mobile.runsUnderTop
+import com.nuvio.tv.mobile.underTop
 import com.nuvio.tv.domain.model.catalogRowLegacyKey
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -264,13 +266,13 @@ fun CatalogSeeAllScreen(
                         if (com.nuvio.tv.mobile.rememberIsMobileView()) com.nuvio.tv.mobile.PhonePosterCells(com.nuvio.tv.mobile.phonePosterCell(landscapeCards), card)
                         else GridCells.Adaptive(minSize = card)
                     },
-                    modifier = Modifier.dpadRepeatThrottle(),
-                    contentPadding = PaddingValues(
+                    modifier = Modifier.runsUnderTop(gridState).dpadRepeatThrottle(),
+                    contentPadding = underTop(gridState, PaddingValues(
                         start = gridStart,
                         end = gridEnd,
                         top = NuvioTheme.spacing.md,
                         bottom = NuvioTheme.spacing.xxl
-                    ),
+                    )),
                     horizontalArrangement = com.nuvio.tv.mobile.phonePosterGaps(NuvioTheme.spacing.md),
                     verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
                 ) {

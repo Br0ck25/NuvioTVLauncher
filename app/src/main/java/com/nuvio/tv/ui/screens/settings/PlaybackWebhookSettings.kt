@@ -8,9 +8,9 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.underTop
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -51,9 +51,9 @@ internal fun PlaybackWebhookSettings(focus: FocusRequester) {
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         SettingsDetailHeader(stringResource(R.string.webhook_title), stringResource(R.string.webhook_local))
         SettingsGroupCard(modifier = Modifier.fillMaxWidth().weight(1f)) {
-            val state = rememberLazyListState()
+            val state = rememberSettingsSearchListState()
             Box(Modifier.fillMaxSize()) {
-                LazyColumn(state = state, modifier = Modifier.settingsArrowRoom(state), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                LazyColumn(state = state, modifier = Modifier.settingsArrowRoom(state), verticalArrangement = Arrangement.spacedBy(8.dp), contentPadding = underTop(state)) {
                     item {
                         SettingsActionRow(
                             title = stringResource(R.string.webhook_url),

@@ -1,5 +1,6 @@
 package com.nuvio.tv.mobile
 
+import androidx.compose.ui.layout.onGloballyPositioned
 import com.nuvio.tv.ui.components.pageBackground
 import androidx.compose.animation.AnimatedContentScope
 import androidx.compose.animation.core.animateFloatAsState
@@ -101,6 +102,7 @@ internal fun NavGraphBuilder.mobilePage(
     val leave: () -> Unit = if (opened && nav != null) { { nav.popBackStack() } } else menu
     val topPx = rememberUpdatedState(with(LocalDensity.current) { top.roundToPx() })
     val statusBarRoom = remember { { topPx.value } }
+    val statusPx = rememberUpdatedState(with(LocalDensity.current) { status.roundToPx() })
     // One Box either way: with the page in an if and an else, turning the phone (no bar sideways) made it again
     // from nothing, on its first tab. Without the bar it changes nothing about the page's size.
     Box(
@@ -111,7 +113,7 @@ internal fun NavGraphBuilder.mobilePage(
             .then(if (under != null && room != null) Modifier.liftsOverBar(under, if (lift.ownEnds > 0) 0f else roomPx, lift) else Modifier),
         propagateMinConstraints = room == null
     ) {
-        Box(Modifier.padding(top = top - status), propagateMinConstraints = room == null) {
+        Box(Modifier.onGloballyPositioned { lift.page = it; lift.status = statusPx.value }.padding(top = top - status), propagateMinConstraints = room == null) {
             CompositionLocalProvider(
                 LocalStatusBarRoom provides statusBarRoom, LocalMobileInnerPages provides inner, LocalPageLift provides lift, LocalOpenSidebar provides leave,
                 LocalBackBesidePill provides backEnd, LocalBackInTopLine provides inLine,

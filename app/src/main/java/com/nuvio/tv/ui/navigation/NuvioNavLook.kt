@@ -18,11 +18,12 @@ internal fun NavGraphBuilder.lookPages(navController: NavHostController) {
 
     settingsComposable(
         Screen.LookPiece.route,
-        listOf(navArgument("piece") { type = NavType.StringType }, navArgument("title") { type = NavType.StringType; defaultValue = "" })
+        listOf(navArgument("piece") { type = NavType.StringType }) + listOf("title", "fallback").map { navArgument(it) { type = NavType.StringType; defaultValue = "" } }
     ) { entry ->
         LookPieceScreen(
             name = entry.arguments?.getString("piece"),
             jumpTo = entry.arguments?.getString("title").orEmpty(),
+            fallback = entry.arguments?.getString("fallback").orEmpty(),
             onBackPress = { navController.popBackStack() }
         )
     }

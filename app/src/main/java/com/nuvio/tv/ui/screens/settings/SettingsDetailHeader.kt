@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.overList
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -25,7 +26,7 @@ internal fun SettingsDetailHeader(
 ) {
     when (NuvioTheme.settingsUiStyle) {
         SettingsUiStyle.ZEN -> Column(
-            modifier = modifier
+            modifier = modifier.overList()
                 .fillMaxWidth()
                 .padding(start = settingsHeaderInset(), bottom = NuvioTheme.spacing.sm),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
@@ -48,7 +49,7 @@ internal fun SettingsDetailHeader(
             )
         }
         SettingsUiStyle.HORIZON -> Column(
-            modifier = modifier
+            modifier = modifier.overList()
                 .fillMaxWidth()
                 .padding(start = settingsHeaderInset(), bottom = NuvioTheme.spacing.sm),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)

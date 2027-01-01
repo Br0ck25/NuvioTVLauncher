@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.underTop
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import android.widget.Toast
@@ -15,7 +16,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -105,12 +105,12 @@ fun DebridSettingsContent(
                 .weight(1f)
         ) {
             SettingsGroupCard(modifier = Modifier.fillMaxSize()) {
-                val state = rememberLazyListState()
+                val state = rememberSettingsSearchListState()
                 Box(modifier = Modifier.fillMaxSize()) {
                     LazyColumn(
                         state = state,
                         modifier = Modifier.settingsArrowRoom(state).fillMaxSize().scrollToTopOnUp(state),
-                        contentPadding = PaddingValues(bottom = NuvioTheme.spacing.sm),
+                        contentPadding = underTop(state, PaddingValues(bottom = NuvioTheme.spacing.sm)),
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         item(key = "debrid_notice") {

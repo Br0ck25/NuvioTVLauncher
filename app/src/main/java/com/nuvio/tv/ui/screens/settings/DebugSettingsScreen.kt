@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.underTop
 import com.nuvio.tv.ui.components.NuvioSwitch
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -18,7 +19,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -57,7 +57,7 @@ fun DebugSettingsContent(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     var showErrorDialog by remember { mutableStateOf(false) }
 
-    val debugListState = rememberLazyListState()
+    val debugListState = rememberSettingsSearchListState()
     var samples by rememberSaveable { mutableStateOf(false) }
     if (samples) {
         ThemeSamplePage(onBack = { samples = false })
@@ -86,7 +86,7 @@ fun DebugSettingsContent(
         LazyColumn(
             state = debugListState,
             modifier = Modifier.settingsArrowRoom(debugListState).fillMaxSize(),
-            contentPadding = PaddingValues(top = NuvioTheme.spacing.md, bottom = NuvioTheme.spacing.xxl),
+            contentPadding = underTop(debugListState, PaddingValues(top = NuvioTheme.spacing.md, bottom = NuvioTheme.spacing.xxl)),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
             // ── Popup / Dialog Testing ──

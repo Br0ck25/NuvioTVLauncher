@@ -557,6 +557,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvRepositoryProviders.kt`: ensureCurrentStalker(), decodeStalkerEntry(), downloadStalker(), downloadStalkerGuide(), downloadXtream(), readXtreamCategories(), xtreamExtension(), downloadAddonGuide(), addonListMoved(), downloadAddonList(), +13
 - `LiveTvRepositoryRefresh.kt`: refreshInternal(), waitForUpdateWindow(), sweepLeftoverFiles(), sweepStrayTempFiles(), refreshBody(), guideWindowStamp(), laterDaysDue(), finishGuideRefresh(), rebuildLocked(), awaitMovieForStartupRead(), +13
 - `LiveTvRepositorySources.kt`: addPlaylist(), addGuideForNewPlaylist(), setPlaylistGuide(), addAddonList(), updatePlaylistNow(), setGuideNameMatch(), addXtream(), addStalker(), setXtreamLineup(), updatePlaylist(), +19
+- `LiveTvStoreRecovery.kt`: LiveTvStoreRecovery
 - `PagesInUse.kt`: sportsOn, chosen, sportsStillNeeded, sportsInUse, staysOnHome(), neededForWhatIsSet(), inUse(), followPageSwitch()
 - `RepeatedText.kt`: RepeatedText
 - `XmltvQuickReader.kt`: XmltvQuickReader
@@ -660,7 +661,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ChannelAhead.kt`: ChannelAhead, aheadLink(), aheadHttp()
 - `ListChannelPlayback.kt`: ListChannelWatch, playListChannel(), playListSource(), listChannelEnded(), stopListChannel(), switchListLink(), retryListChannel(), isDeadLink(), openSource(), reopenSource()
 - `LivePlaybackState.kt`: LivePlaybackState, LiveTrackOption
-- `LiveTvPlaybackEngine.kt`: playerBufferPolicy(), attachLater(), buildPanePlayer(), buildPlayer(), bindLivePlayer(), restartOnNewScreen(), checkPictureKeepsMoving(), stuck()
+- `LiveTvPlaybackEngine.kt`: playerBufferPolicy(), PAGE_COMES_MS, attachLater(), buildPanePlayer(), buildPlayer(), bindLivePlayer(), restartOnNewScreen(), checkPictureKeepsMoving(), stuck()
 - `LiveTvPlaybackListener.kt`: playerListener()
 - `LiveTvPlaybackPane.kt`: continueFromPane()
 - `LiveTvPlaybackQuality.kt`: audioTracks(), videoTracks(), isVideoQualityAuto(), pickVideoQuality(), videoQualityOptions(), switchVideoQuality()
@@ -774,6 +775,7 @@ shared helpers: `docs/HELPERS.md`.
 - `GuidePhonePickers.kt`: GuidePick, GuidePhonePicker()
 - `GuidePhonePreview.kt`: GuidePhonePreviewRoom(), GuidePhonePreviewButtons()
 - `GuideRowFocus.kt`: GuideRowFocus, guideRowFocus(), rememberGuideRowFocus()
+- `GuideTrouble.kt`: guideTroubleReasons(), GuideTrouble, rememberGuideTrouble()
 - `HomeCardSize.kt`: HomeCardSizeEntryPoint, rememberHomePosterSetting(), rememberHomeWideCardSize(), homeWideCardSize(), homePosterWidth(), homePosterCardStyle(), rememberHomePosterCardStyle(), HOME_POSTER_SCALE, HOME_WIDE_SCALE
 - `LiveTvBackupFlyout.kt`: LiveTvBackupFlyout(), BackupFlyoutContent(), FlyoutSection(), FlyoutRow()
 - `LiveTvGuideDialogs.kt`: ChannelContextMenu(), TextPrompt, GroupPickerDialog(), ActionMenuDialog(), GuideInfoPart, MenuHeader(), MenuItem(), ProgramInfoDialog(), SearchDialog(), GuideShowResults(), +2
@@ -782,7 +784,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvGuideGroups.kt`: GroupColumn(), groupListIndex()
 - `LiveTvGuideLogoPanel.kt`: LogoSidePanel(), LogoSourcesDialog(), LogoFromPhoneDialog()
 - `LiveTvGuidePhone.kt`: guidePhoneSwipe(), GuidePhoneGroupsButton()
-- `LiveTvGuidePhoneList.kt`: GUIDE_PHONE_ROW, GUIDE_PHONE_LOGO, GuidePhoneView, rememberGuidePhoneView(), GuidePhoneTop(), groupButtonAt(), swipeGroups(), guidePhoneGroupSwipe(), GuidePhoneRow(), guidePhoneTouch(), +2
+- `LiveTvGuidePhoneList.kt`: GUIDE_PHONE_ROW, GUIDE_PHONE_LOGO, GuidePhoneView, rememberGuidePhoneView(), GuidePhoneTop(), swipeGroups(), guidePhoneGroupSwipe(), GuidePhoneRow(), guidePhoneTouch(), guidePage(), +1
 - `LiveTvGuideScale.kt`: guideRowHeight(), guideScale(), LocalGuideScale, gsp(), gdp(), guideWindowMs(), BoxPart(), ColumnPart(), RowPart()
 - `LiveTvOverlayDetails.kt`: ModernDetailsCard()
 - `LiveTvPip.kt`: LiveTvPip, LiveTvPipEntryPoint, LiveTvPipSession, rememberLiveTvPip(), LiveTvPipPicture()
@@ -883,6 +885,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTvTyping.kt`: TvTypingPage(), TvTextBox()
 - `MobileTvWatchParty.kt`: TvWatchPartyPage(), PartyOption(), PartyNote()
 - `MobileUnderBar.kt`: runsUnderBar(), PageLift, LocalPageLift, EndsAboveBar(), barEndRoom(), StartsClearOfBar(), standsOnBar(), MobileFootedPage(), liftsOverBar()
+- `MobileUnderTop.kt`: UnderTop, underTop(), runsUnderTop(), overList(), underTopLine()
 - `MobileWelcome.kt`: MobileWelcome(), MobilePromoPage(), WideTouchButton()
 - `NuTubeSoundFoot.kt`: NuTubeSoundFoot()
 - `PhoneBoxLink.kt`: BoxControl, PhoneBoxLink
@@ -942,7 +945,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PageCards.kt`: CardPage, OwnCards, PageCardChoices, PageCardStyle, LocalPageCards, WithPageCards(), pageCardWidth(), pageCorner(), pageCardShape(), pageCardScale()
 - `PaintedOnce.kt`: paintedOnce()
 - `PromoTile.kt`: PromoTile(), PromoChoice(), PROMO_PANEL, PROMO_EDGE, PROMO_TEXT
-- `ScrollEdgeFade.kt`: ROW_FADE, rowEdgeFade(), pageRowFade(), textEndFade(), listTopFade(), listEdgeFade(), scrollArrowRoom(), scrollArrowRoomDown(), clearOfFades(), distanceToStart(), +1
+- `ScrollEdgeFade.kt`: ROW_FADE, rowEdgeFade(), pageRowFade(), textEndFade(), listTopFade(), listEdgeFade(), scrollArrowRoom(), scrollArrowRoomDown(), clearOfFades(), underTopFade(), +2
 - `SelectedTabFocus.kt`: LocalSelectedTab, TabLine(), selectedTabFocus()
 - `SidebarAppIcon.kt`: SidebarAppIcon(), SidebarFade, SidebarPlayingDot(), sidebarAppFade()
 - `SkinFrost.kt`: Frost, rememberFrost(), blurredArt()
@@ -1377,7 +1380,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MyThemesViewModel.kt`: ThemeUpload, MyThemesViewModel
 - `NotificationsSettingsContent.kt`: NotificationsSettingsContent()
 - `NowPlayingControlsDialog.kt`: NowPlayingControlsDialog()
-- `OnDemandFirstRow.kt`: OnDemandFirstRow()
+- `OnDemandFirstRow.kt`: OnDemandSourceRows(), OnDemandSourceSettingsContent()
 - `OrderEditor.kt`
 - `PageCardSettings.kt`: PageCardSettings(), pageName()
 - `PageSettingsPanels.kt`: LocalAllSettings, SettingsPanelPage, pageSettingsButton(), settingsPanel(), AllSettingsRow(), PageSettingsPanel(), PanelSwitch(), NuTubePanel(), RecordEarlyPicker(), RecordLatePicker(), +2
@@ -1399,6 +1402,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SettingsPartsBuilt.kt`: rememberPartsBuilt()
 - `SettingsScrollPastFocus.kt`: scrollPastLastFocus()
 - `SettingsSearchField.kt`: SettingsSearchTabWidth, SettingsSearchField()
+- `SettingsSearchPages.kt`: SettingsSearchPages, SettingsSearchGroup
 - `ThemeChoices.kt`: ThemeChoices(), AddThemeRow(), BlackBackgroundDialog(), label
 - `ThemeCloseUp.kt`: ThemeCloseUp(), ThemeWindow(), ThemeThumb()
 - `ThemeHome.kt`: HomeLook, MiniScreen(), ThemeHome(), InOwnTheme(), BottomBar(), Hero(), Scenery(), fadeIntoPage(), fadeDown(), TV_WIDTH, +5
@@ -1470,7 +1474,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/youtube
 
 - `NuTubeAccountSwitched.kt`: NuTubeAccountSwitched(), accountSwitched()
-- `NuTubeAlertFeed.kt`: channelsWithIds(), channelsToPick(), NuTubeAlertFeed
+- `NuTubeAlertFeed.kt`: channelsWithIds(), channelsToPick(), isListHeading(), NuTubeAlertFeed
 - `NuTubeBackground.kt`: NuTubeBackground, NuTubeBackgroundPlayerHooks()
 - `NuTubeBarPages.kt`: NuTubeBarPages(), openList(), NuTubeChips(), label()
 - `NuTubeCardSize.kt`: CARD_PADDING, FOCUS_ROOM, ROW_TOP_INSET, CARD_GAP, CARD_LINE_GAP, CARD_EDGE, rememberNuTubeCardWidth(), rememberNuTubeHomeCardWidth(), nuTubeGridColumns(), nuTubeGridCells()
@@ -1869,6 +1873,7 @@ shared helpers: `docs/HELPERS.md`.
 - `GuideAheadTest.kt`: GuideAheadTest
 - `GuideOverlapTest.kt`: GuideOverlapTest
 - `GuideQuickNameMatchTest.kt`: GuideQuickNameMatchTest
+- `LiveTvDamagedSettingsTest.kt`: LiveTvDamagedSettingsTest
 - `LiveTvGuideSourceEditsTest.kt`: LiveTvGuideSourceEditsTest
 - `LiveTvPrivatePlaylistsTest.kt`: LiveTvPrivatePlaylistsTest
 - `LiveTvRemovedProfileTest.kt`: LiveTvRemovedProfileTest
@@ -2039,6 +2044,7 @@ shared helpers: `docs/HELPERS.md`.
 - `GuideGearPanelTest.kt`: GuideGearPanelTest
 - `GuidePhoneDragTest.kt`: GuidePhoneDragTest
 - `GuidePhoneGroupSwipeTest.kt`: GuidePhoneGroupSwipeTest
+- `GuideTroubleTest.kt`: GuideTroubleTest
 - `HomeCardSizeTest.kt`: HomeCardSizeTest
 - `HomeRowListInputsTest.kt`: HomeRowListInputsTest
 - `LiveTvLockedGroupTest.kt`: LiveTvLockedGroupTest
@@ -2088,6 +2094,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTvRemoteTest.kt`: MobileTvRemoteTest
 - `MobileTvWatchPartyTest.kt`: MobileTvWatchPartyTest
 - `MobileUnderBarTest.kt`: UnderBar(), MobileUnderBarTest
+- `MobileUnderTopTest.kt`: MobileUnderTopTest, UnderTopOnTvTest
 - `MobileUprightArrowTest.kt`: MobileUprightArrowTest
 - `MobileWelcomeTest.kt`: MobileWelcomeTest
 - `OpensRemoteTest.kt`: OpensRemoteTest
@@ -2333,6 +2340,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SettingsPartsBuiltTest.kt`: SettingsPartsBuiltTest
 - `SettingsScreenHarness.kt`: SettingsTestApp, SettingsScreenHarness
 - `SettingsScreenTest.kt`: SettingsScreenTest
+- `SettingsSearchLandingTest.kt`: SettingsSearchLandingTest
 - `SetupSyncRowsTest.kt`: SetupSyncRowsTest
 - `StreamSelectionRowsTest.kt`: StreamSelectionRowsTest
 - `ThemePicturesTest.kt`: ThemePicturesTest
@@ -3421,7 +3429,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PluginDataStore.kt`: PluginDataStore
 - `PluginSyncProfile.kt`: PluginSyncProfile, effectivePluginProfileId()
 - `ProfileDataStore.kt`: profileDataStore, ProfileDataStore, ProfileJson
-- `ProfileDataStoreFactory.kt`: discoverLocationMigration, ProfileDataStoreFactory, syncShadowCopy(), ShadowCopyDataStore
+- `ProfileDataStoreFactory.kt`: discoverLocationMigration, ProfileDataStoreFactory, writeShadowCopy(), readShadowCopy(), syncShadowCopy(), ShadowCopyDataStore
 - `ProfileLockStateDataStore.kt`: ProfileLockStateDataStore
 - `SearchHistoryDataStore.kt`: SearchHistoryDataStore
 - `SentrySettingsDataStore.kt`: sentrySettingsDataStore, SentrySettingsDataStore
@@ -4884,7 +4892,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LayoutSettingsViewModel.kt`: LayoutSettingsUiState, CatalogInfo, LayoutSettingsEvent, LayoutSettingsViewModel, StreamBadgeSettingsUiState, CustomPosterQrState
 - `LicensesAttributionsScreen.kt`: LicensesAttributionsScreen()
 - `LiveTvSettingsContent.kt`: settingsLocale, RecordingSettingsScreen(), LiveTvSettingsContent()
-- `MDBListSettingsScreen.kt`: MDBListSettingsContent(), MDBListSettingsBody(), maskApiKey()
+- `MDBListSettingsScreen.kt`: MDBListSettingsContent(), MDBListSettingsBody(), maskApiKey(), ratingProviderLabel()
 - `MDBListSettingsViewModel.kt`: MDBListSettingsViewModel, MDBListSettingsUiState, MDBListSettingsEvent
 - `MainSettingsSearch.kt`: SettingsSearchDestination, SettingsSearchResult, SettingsSearchJump, LocalSettingsSearchJump, rememberSettingsSearchListState(), settingsSearchTarget(), MainSettingsSearch(), findSettings()
 - `MdbListAccountDialog.kt`: MdbListAccountDialog()

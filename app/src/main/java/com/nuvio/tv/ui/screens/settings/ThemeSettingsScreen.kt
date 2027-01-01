@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.underTop
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -99,7 +100,7 @@ fun ThemeSettingsContent(
 
     Box(modifier = Modifier.fillMaxSize()) {
         Column(
-            modifier = Modifier.fillMaxSize().settingsArrowRoom(scroll).verticalScroll(scroll),
+            modifier = Modifier.fillMaxSize().settingsArrowRoom(scroll).verticalScroll(scroll).padding(underTop(scroll)),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             SettingsDetailHeader(title = stringResource(R.string.appearance_title), subtitle = stringResource(R.string.appearance_subtitle))

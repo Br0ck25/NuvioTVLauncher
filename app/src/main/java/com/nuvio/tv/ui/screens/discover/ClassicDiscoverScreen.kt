@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.discover
 
+import com.nuvio.tv.mobile.runsUnderTop
+import com.nuvio.tv.mobile.underTop
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -176,10 +178,10 @@ internal fun ClassicDiscoverContent(
             state = grid,
             modifier = Modifier
                 .then(if (phone) Modifier.statusBarsPadding() else Modifier)
-                .fillMaxSize()
+                .fillMaxSize().runsUnderTop(grid)
                 .restoreGridFocus { posters[lastPoster] ?: firstPicker }
                 .dpadRepeatThrottle(),
-            contentPadding = PaddingValues(start = edge, end = edge, top = NuvioTheme.spacing.xl, bottom = NuvioTheme.spacing.xxl),
+            contentPadding = underTop(grid, PaddingValues(start = edge, end = edge, top = NuvioTheme.spacing.xl, bottom = NuvioTheme.spacing.xxl)),
             horizontalArrangement = phonePosterGaps(NuvioTheme.spacing.md),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
         ) {

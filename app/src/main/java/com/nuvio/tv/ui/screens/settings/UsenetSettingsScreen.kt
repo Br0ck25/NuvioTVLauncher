@@ -1,12 +1,12 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.underTop
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Dns
@@ -59,10 +59,12 @@ internal fun UsenetSettingsContent(
     val stats by sourcesViewModel.stats.collectAsStateWithLifecycle()
     val phoneSetup by sourcesViewModel.phoneSetup.collectAsStateWithLifecycle()
     val providerTune by sourcesViewModel.providerTune.collectAsStateWithLifecycle()
-    val listState = rememberLazyListState()
+    val listState = rememberSettingsSearchListState()
+    val jump = LocalSettingsSearchJump.current
     // Opens what still has to be set up; everything else starts closed.
-    var expandedNames by rememberSaveable(sources.profileId, sources.loaded) {
+    var expandedNames by rememberSaveable(sources.profileId, sources.loaded, jump?.destination?.card) {
         mutableStateOf(buildList {
+            jump?.destination?.card?.let(::add)
             if (sources.loaded && sources.configuration.providers.isEmpty()) add(UsenetSettingsSection.PROVIDERS.name)
             if (sources.loaded && sources.configuration.indexers.isEmpty()) add(UsenetSettingsSection.INDEXERS.name)
         })
@@ -80,7 +82,8 @@ internal fun UsenetSettingsContent(
         LazyColumn(
             state = listState,
             modifier = Modifier.settingsArrowRoom(listState).fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+            contentPadding = underTop(listState)
         ) {
             item(key = "header") {
                 SettingsDetailHeader(

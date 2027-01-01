@@ -68,6 +68,7 @@ internal fun LayoutContinueWatchingCardSection(uiState: LayoutSettingsUiState, o
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .settingsSearchTarget(stringResource(R.string.sharing_f_profile_layout_settings_continue_watching_card_style), enabled = true)
             .settingsOptionRow(firstStyleFocusRequester),
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
     ) {
@@ -581,7 +582,7 @@ private fun ModernTrailerPlaybackTargetRow(
     val firstTrailerTargetFocusRequester = remember { FocusRequester() }
     val targetRow = rememberLazyListState()
     LazyRow(
-        modifier = Modifier.rowEdgeFade(targetRow).settingsOptionRow(firstTrailerTargetFocusRequester),
+        modifier = Modifier.rowEdgeFade(targetRow).settingsSearchTarget(stringResource(R.string.layout_trailer_location), enabled = true).settingsOptionRow(firstTrailerTargetFocusRequester),
         state = targetRow,
         contentPadding = PaddingValues(end = NuvioTheme.spacing.sm),
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)

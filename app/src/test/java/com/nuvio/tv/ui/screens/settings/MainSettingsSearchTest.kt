@@ -73,4 +73,43 @@ class MainSettingsSearchTest {
             result.destination
         )
     }
+
+    private val everyPage = SettingsCategory.entries.filter { it != SettingsCategory.SEARCH }.associateWith { it.name }
+
+    @Test
+    fun `every settings page has settings in the search list`() {
+        for (essential in listOf(true, false)) {
+            val found = settingsSearchCatalogue(everyPage, essential) { "resource $it" }.filter { it.destination != null }.map { it.category }.toSet()
+            val without = everyPage.keys - found - if (essential) setOf(SettingsCategory.LAYOUT) else emptySet() // Not in Essential
+            assertEquals(emptySet<SettingsCategory>(), without)
+        }
+    }
+
+    @Test
+    fun `a setting in a pop-up says which row opens it, and lands there`() {
+        val result = settingsSearchCatalogue(mapOf(SettingsCategory.LAYOUT to "Home Content"), false) { "resource $it" }
+            .first { it.title == "resource ${R.string.settings_home_row_names}" }
+        val rows = "resource ${R.string.settings_home_screen_rows}"
+        assertEquals(rows, result.fallback)
+        assertTrue(result.breadcrumb.endsWith(" › $rows"))
+    }
+
+    @Test
+    fun `a service's own settings open its page and card`() {
+        val catalogue = settingsSearchCatalogue(mapOf(SettingsCategory.INTEGRATION to "Integrations", SettingsCategory.DEFAULT_LAUNCHER to "Launcher"), false) { "resource $it" }
+        fun to(title: Int) = catalogue.first { it.title == "resource $title" }.destination
+        assertEquals(SettingsSearchDestination(SettingsCategory.INTEGRATION, IntegrationSettingsSection.Tmdb.name), to(R.string.tmdb_artwork_title))
+        assertEquals(
+            SettingsSearchDestination(SettingsCategory.INTEGRATION, IntegrationSettingsSection.Usenet.name, card = UsenetSettingsSection.PLAYBACK.name),
+            to(R.string.usenet_fast_mkv)
+        )
+        assertEquals(SettingsSearchDestination(SettingsCategory.DEFAULT_LAUNCHER, card = "apps"), to(R.string.hidden_apps_title))
+    }
+
+    @Test
+    fun `Leagues From is found by its name and by the one it had`() {
+        val catalogue = settingsSearchCatalogue(mapOf(SettingsCategory.SPORTS to "Sports"), false) { if (it == R.string.iptv_sports_your_region) "Leagues From" else "resource $it" }
+        assertEquals("Leagues From", findSettings(catalogue, "Your Region").single().title)
+        assertEquals("Leagues From", findSettings(catalogue, "Leagues From").first().title)
+    }
 }

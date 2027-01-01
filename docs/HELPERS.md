@@ -337,6 +337,7 @@ to change a line, change the KDoc.
   - `scrollArrowRoom()`: Keeps the strip where a scroll arrow sits empty: what runs past an edge with more behind it has faded out before it gets there, so the arrow never lies on text.
   - `scrollArrowRoomDown()`
   - `clearOfFades()`: The items in full view and out of the fades ([fade], in pixels) at the edges with more behind them: where a highlight that the code moves may rest.
+  - `underTopFade()`: For a phone's list that goes on up behind what is fixed above it (mobile/MobileUnderTop.kt): in that [room] (px) it is faint enough to read the chips and the...
   - `distanceToStart()`: How far the list has scrolled from its start, in pixels, while its first item is in sight; without end after that.
   - `distanceToEnd()`: How far the list can still scroll, in pixels, once its last item is in sight; without end before that.
 - `SelectedTabFocus.kt`

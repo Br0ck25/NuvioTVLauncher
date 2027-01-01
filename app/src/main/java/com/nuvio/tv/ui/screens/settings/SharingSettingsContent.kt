@@ -1,5 +1,6 @@
 @file:OptIn(androidx.tv.material3.ExperimentalTvMaterial3Api::class)
 package com.nuvio.tv.ui.screens.settings
+import com.nuvio.tv.mobile.underTop
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -190,7 +191,7 @@ internal fun SharingSettingsContent(
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
         SettingsDetailHeader(title = title, subtitle = stringResource(if (view == SharingView.MAIN) R.string.sharing_page_subtitle else R.string.sharing_copy_subtitle))
         val listState = rememberSettingsSearchListState()
-        SettingsGroupCard(Modifier.weight(1f)) { LazyColumn(Modifier.settingsScrollArrows(listState), state = listState, contentPadding = PaddingValues(bottom = 18.dp), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
+        SettingsGroupCard(Modifier.weight(1f)) { LazyColumn(Modifier.settingsScrollArrows(listState), state = listState, contentPadding = underTop(listState, PaddingValues(bottom = 18.dp)), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
             message?.let { m -> item(key = "message") {
                 SettingsActionRow(context.getString(SharingMessages.of(m)), context.getString(R.string.sharing_dismiss), onClick = vm::clearMessage)
             } }

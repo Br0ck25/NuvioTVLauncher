@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.underTop
 import androidx.annotation.RawRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -63,7 +64,7 @@ internal fun MediaServersSettingsContent(
                 LazyColumn(
                     state = listState,
                     modifier = Modifier.settingsArrowRoom(listState).fillMaxSize(),
-                    contentPadding = PaddingValues(bottom = NuvioTheme.spacing.sm),
+                    contentPadding = underTop(listState, PaddingValues(bottom = NuvioTheme.spacing.sm)),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     item(key = "servers_label") { ServerSectionLabel(stringResource(R.string.servers_section_connected)) }

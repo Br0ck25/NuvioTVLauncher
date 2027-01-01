@@ -204,10 +204,11 @@ sealed class Screen(val route: String) {
     data object TmdbSettings : Screen("tmdb_settings")
     data object ThemeSettings : Screen("theme_settings")
     /** A piece of Themes & Look, opened on its setting of that title when a search found one. */
-    data object LookPiece : Screen("look_piece/{piece}?title={title}") {
-        fun createRoute(piece: String, title: String = ""): String {
-            val setting = URLEncoder.encode(title, "UTF-8").replace("+", "%20")
-            return "look_piece/$piece?title=$setting"
+    data object LookPiece : Screen("look_piece/{piece}?title={title}&fallback={fallback}") {
+        /** [fallback]: the setting to open on while the page has none called [title]. */
+        fun createRoute(piece: String, title: String = "", fallback: String = ""): String {
+            fun encoded(text: String) = URLEncoder.encode(text, "UTF-8").replace("+", "%20")
+            return "look_piece/$piece?title=${encoded(title)}&fallback=${encoded(fallback)}"
         }
     }
     data object PlaybackSettings : Screen("playback_settings")

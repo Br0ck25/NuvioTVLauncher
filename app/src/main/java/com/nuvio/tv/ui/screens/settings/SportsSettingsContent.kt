@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.underTop
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -140,7 +141,7 @@ fun SportsSettingsContent(
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxWidth().weight(1f).settingsScrollArrows(listState),
-            contentPadding = PaddingValues(bottom = 18.dp),
+            contentPadding = underTop(listState, PaddingValues(bottom = 18.dp)),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
             if (!s.showInSidebar) item(key = "off") {

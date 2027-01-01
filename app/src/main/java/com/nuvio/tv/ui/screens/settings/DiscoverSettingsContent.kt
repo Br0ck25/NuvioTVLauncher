@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.underTop
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
@@ -139,7 +140,8 @@ internal fun DiscoverSettingsContent(
     LazyColumn(
         state = listState,
         modifier = Modifier.fillMaxSize().settingsScrollArrows(listState),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+        contentPadding = underTop(listState)
     ) {
         item(key = "header") {
             SettingsDetailHeader(

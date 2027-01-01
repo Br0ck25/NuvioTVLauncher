@@ -142,6 +142,36 @@ internal fun LazyListState.clearOfFades(fade: Int): List<Int> {
     return info.visibleItemsInfo.filter { it.offset >= from && it.offset + it.size <= to }.map { it.index }
 }
 
+/** How much still shows of a list behind the chips above it, and at the very top, behind the clock. */
+private const val BEHIND_CHIPS = 0.12f
+private const val BEHIND_CLOCK = 0.06f
+/** Short: it ends in the gap under the chips, and a longer one left titles readable through the lowest row of them. */
+private val UNDER_TOP_FADE = 18.dp
+
+/**
+ * For a phone's list that goes on up behind what is fixed above it (mobile/MobileUnderTop.kt): in that [room] (px) it is faint
+ * enough to read the chips and the clock over it, and it gets there without a line across the page.
+ */
+internal fun Modifier.underTopFade(room: () -> Int, scrolled: () -> Boolean): Modifier = drawWithContent {
+    val strip = room().toFloat()
+    if (strip <= 0f || !scrolled()) return@drawWithContent drawContent()
+    clipRect(-CROSS_ROOM.toPx(), strip, size.width + CROSS_ROOM.toPx(), size.height + CROSS_ROOM.toPx()) { this@drawWithContent.drawContent() }
+    val area = area(0f, strip, vertical = true)
+    drawContext.canvas.saveLayer(area, Paint())
+    clipRect(area.left, area.top, area.right, area.bottom) {
+        this@drawWithContent.drawContent()
+        val faint = 1f - (UNDER_TOP_FADE.toPx() / strip).coerceAtMost(0.7f)
+        drawRect(
+            Brush.verticalGradient(
+                0f to NuvioPrimitives.black.copy(alpha = BEHIND_CLOCK), faint to NuvioPrimitives.black.copy(alpha = BEHIND_CHIPS),
+                1f to NuvioPrimitives.black, startY = 0f, endY = strip
+            ),
+            topLeft = area.topLeft, size = area.size, blendMode = BlendMode.DstIn
+        )
+    }
+    drawContext.canvas.restore()
+}
+
 /** How far the list has scrolled from its start, in pixels, while its first item is in sight; without end after that. */
 internal fun LazyListState.distanceToStart(): Float =
     if (firstVisibleItemIndex > 0) Float.POSITIVE_INFINITY else firstVisibleItemScrollOffset.toFloat()

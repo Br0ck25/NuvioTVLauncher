@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.mobile.runsUnderTop
+import com.nuvio.tv.mobile.underTop
 import com.nuvio.tv.ui.components.underSideMenu
 import com.nuvio.tv.livetv.home.LiveTvHomeDrawerHost
 import com.nuvio.tv.livetv.home.LiveTvHomeRow
@@ -828,7 +830,7 @@ fun ClassicHomeContent(
     LazyColumn(
         state = columnListState,
         modifier = drawerModifier
-            .fillMaxSize()
+            .fillMaxSize().runsUnderTop(columnListState, behind = false)
             .focusRequester(contentFocusRequester)
             .focusRestorer()
             .dpadVerticalFastScroll(
@@ -889,7 +891,7 @@ fun ClassicHomeContent(
                     null // Classic uses imperative requestFocus
                 },
             ),
-        contentPadding = PaddingValues(top = if (heroVisible) NuvioTheme.spacing.none else com.nuvio.tv.mobile.homeTopRoom(NuvioTheme.spacing.xl), bottom = NuvioTheme.spacing.xl),
+        contentPadding = underTop(columnListState, PaddingValues(top = if (heroVisible) NuvioTheme.spacing.none else com.nuvio.tv.mobile.homeTopRoom(NuvioTheme.spacing.xl), bottom = NuvioTheme.spacing.xl)),
         verticalArrangement = Arrangement.spacedBy(com.nuvio.tv.mobile.homeRowGap(NuvioTheme.spacing.xxl))
     ) {
         if (heroVisible) {

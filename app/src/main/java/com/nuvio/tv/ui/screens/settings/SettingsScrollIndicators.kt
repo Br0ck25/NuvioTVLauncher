@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.runsUnderTop
 import androidx.compose.foundation.ScrollState
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Size
@@ -48,12 +49,12 @@ internal fun Modifier.settingsRowArrowRoom(state: LazyListState): Modifier =
 /** For the list under [SettingsVerticalScrollIndicators]: it fades out before its arrows, so they never lie on text. A touchscreen has none: the list just fades out. */
 @Composable
 internal fun Modifier.settingsArrowRoom(state: LazyListState): Modifier =
-    if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) listEdgeFade(state)
+    if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) runsUnderTop(state).listEdgeFade(state)
     else scrollArrowRoomDown(state, IndicatorIconSize + IndicatorEdgeInset)
 
 @Composable
 internal fun Modifier.settingsArrowRoom(state: ScrollState): Modifier =
-    if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) listEdgeFade(state)
+    if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) runsUnderTop(state).listEdgeFade(state)
     else scrollArrowRoomDown(state, IndicatorIconSize + IndicatorEdgeInset)
 
 /** The arrows and their room in one, for a list that is not in a Box of its own. */

@@ -1,5 +1,6 @@
 package com.nuvio.tv.mobile
 
+import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.rememberScrollableState
 import androidx.compose.foundation.gestures.scrollable
@@ -50,6 +51,13 @@ internal class PageLift {
     /** How many parts of the page end above the bar ([EndsAboveBar]), or have room at their own end ([barEndRoom]). */
     var above by mutableIntStateOf(0)
     var ownEnds by mutableIntStateOf(0)
+    /** Where the page itself is, and the room kept above it for the clock, in pixels: what a list runs on up into ([runsUnderTop]). */
+    var page: LayoutCoordinates? = null
+    var status = 0
+    private val tops = HashMap<Any, UnderTop>()
+
+    /** The room above the list with [state]. */
+    fun topOf(state: Any): UnderTop = tops.getOrPut(state) { UnderTop() }
 }
 
 /** Set by [mobilePage]; null outside the app's pages. */

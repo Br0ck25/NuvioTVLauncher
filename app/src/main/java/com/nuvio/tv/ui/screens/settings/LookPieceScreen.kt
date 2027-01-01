@@ -65,11 +65,11 @@ import kotlinx.coroutines.launch
 
 /** A piece of Themes & Look: its choices on the left, and beside them the piece as they make it. */
 @Composable
-internal fun LookPieceScreen(name: String?, jumpTo: String, onBackPress: () -> Unit) {
+internal fun LookPieceScreen(name: String?, jumpTo: String, fallback: String = "", onBackPress: () -> Unit) {
     BackHandler { onBackPress() }
     val piece = LookPiece.of(name) ?: return
-    val jump = remember(piece, jumpTo) {
-        jumpTo.takeIf { it.isNotEmpty() }?.let { SettingsSearchJump(SettingsSearchDestination(SettingsCategory.APPEARANCE, piece.name), it) }
+    val jump = remember(piece, jumpTo, fallback) {
+        jumpTo.takeIf { it.isNotEmpty() }?.let { SettingsSearchJump(SettingsSearchDestination(SettingsCategory.APPEARANCE, piece.name), it, fallback.ifEmpty { null }) }
     }
     CompositionLocalProvider(LocalSettingsSearchJump provides jump) {
         SettingsStandaloneScaffold(

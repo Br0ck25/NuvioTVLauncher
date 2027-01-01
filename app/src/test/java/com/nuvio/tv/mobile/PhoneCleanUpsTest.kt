@@ -37,6 +37,8 @@ import com.nuvio.tv.ui.screens.collection.TabbedGridContent
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.youtube.channelsToPick
 import com.nuvio.tv.youtube.channelsWithIds
+import com.nuvio.tv.youtube.isListHeading
+import com.liskovsoft.mediaserviceinterfaces.data.MediaItem
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.tv.material3.Text
 import io.mockk.every
@@ -182,6 +184,13 @@ class PhoneCleanUpsTest {
         listOf("name:alpha" to "Alpha", "name:beta" to "Beta"),
         channelsWithIds(page = listOf(null to "Beta", null to "Alpha"), listed = listOf(null to "Alpha", null to "Beta"))
     )
+
+    @Test
+    fun `a heading in YouTube's list is no channel`() {
+        fun item(id: String?, picture: String?) = mockk<MediaItem> { every { channelId } returns id; every { cardImageUrl } returns picture }
+        assertTrue(item(null, null).isListHeading())
+        assertEquals(listOf(false, false), listOf(item("UC1", null), item(null, "https://a/b.jpg")).map { it.isListHeading() })
+    }
 
     @Test
     fun `a channel picked by its name stays picked when its id comes`() = assertEquals(

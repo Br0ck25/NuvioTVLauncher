@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.settings
 
+import androidx.compose.foundation.layout.padding
+import com.nuvio.tv.mobile.underTop
 import android.Manifest
 import android.content.Context
 import android.content.Intent
@@ -62,8 +64,9 @@ internal fun NotificationsSettingsContent(initialFocusRequester: FocusRequester?
     // Back from Android's own page.
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { allowed = allowedByAndroid(context) }
 
+    val scroll = rememberScrollState()
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+        Modifier.fillMaxSize().settingsArrowRoom(scroll).verticalScroll(scroll).padding(underTop(scroll)),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
     ) {
         SettingsDetailHeader(stringResource(R.string.notifications_title), stringResource(R.string.alerts_page_sub))

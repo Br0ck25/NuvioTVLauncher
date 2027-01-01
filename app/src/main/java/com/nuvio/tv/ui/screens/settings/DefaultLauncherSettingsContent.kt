@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.underTop
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -69,8 +70,9 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
     val selfSetup = remember { LocalAdbSetupFactory.create(context) }
     val secureGranted = remember { AccessibilityWatchdog.canWriteSecureSettings(context) }
     var keepOverride by remember { mutableStateOf(AccessibilityWatchdog.isOptedIn(context)) }
-    // Folding sections, as in Layout: all closed when the page opens. A list so it survives a dialog or rotation.
-    var openSections by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(listOf<String>()) }
+    // Folding sections, as in Layout: all closed when the page opens, but for the one a search leads to. A list so it survives a dialog or rotation.
+    val card = LocalSettingsSearchJump.current?.destination?.card
+    var openSections by androidx.compose.runtime.saveable.rememberSaveable(card) { mutableStateOf(listOfNotNull(card)) }
 
     var appsRowShown by remember { mutableStateOf(AppsRowVisibility.shown(context)) }
     val navigationSounds by remember { com.nuvio.tv.core.launcher.NavigationSounds.enabled(context) }.collectAsState()
@@ -100,7 +102,7 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
         val scroll = rememberScrollState()
         Box(Modifier.fillMaxSize()) {
         Column(
-            modifier = Modifier.fillMaxSize().settingsArrowRoom(scroll).verticalScroll(scroll).padding(bottom = 24.dp),
+            modifier = Modifier.fillMaxSize().settingsArrowRoom(scroll).verticalScroll(scroll).padding(underTop(scroll)).padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
         @Composable

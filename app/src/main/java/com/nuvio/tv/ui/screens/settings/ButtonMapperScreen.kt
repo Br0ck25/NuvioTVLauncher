@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import androidx.compose.foundation.layout.padding
+import com.nuvio.tv.mobile.underTop
 import android.view.KeyEvent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -90,7 +92,7 @@ internal fun ButtonMapperSettingsContent(
         modifier = Modifier
             .fillMaxSize()
             .settingsScrollArrows(scroll)
-            .verticalScroll(scroll),
+            .verticalScroll(scroll).padding(underTop(scroll)),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
     ) {
         SettingsDetailHeader(

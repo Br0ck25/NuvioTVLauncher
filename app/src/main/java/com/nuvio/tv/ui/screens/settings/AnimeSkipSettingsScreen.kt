@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.underTop
 import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -18,7 +19,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -72,12 +72,12 @@ fun AnimeSkipSettingsContent(
         SettingsGroupCard(
             modifier = Modifier.fillMaxWidth().weight(1f)
         ) {
-            val animeSkipListState = rememberLazyListState()
+            val animeSkipListState = rememberSettingsSearchListState()
             Box(modifier = Modifier.fillMaxSize()) {
             LazyColumn(
                 state = animeSkipListState,
                 modifier = Modifier.settingsArrowRoom(animeSkipListState).fillMaxSize(),
-                contentPadding = PaddingValues(bottom = NuvioTheme.spacing.sm),
+                contentPadding = underTop(animeSkipListState, PaddingValues(bottom = NuvioTheme.spacing.sm)),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 item(key = "animeskip_enabled") {

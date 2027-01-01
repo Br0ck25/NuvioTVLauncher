@@ -61,8 +61,8 @@ fun MobileSettingsList(entries: List<MobileSettingsEntry>, state: LazyListState 
         modifier = Modifier
             .fillMaxSize()
             .pageBackground()
-            .statusBarsPadding(),
-        contentPadding = PaddingValues(top = 24.dp, bottom = 24.dp), // The sides are the page's own,
+            .statusBarsPadding().runsUnderTop(state),
+        contentPadding = underTop(state, PaddingValues(top = 24.dp, bottom = 24.dp)), // The sides are the page's own,
     ) {
         item {
             Text(androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.nav_settings), color = NuvioTheme.colors.TextPrimary, fontSize = 38.sp, fontWeight = FontWeight.Bold, modifier = Modifier.spokenHeading())
@@ -181,7 +181,7 @@ fun MobileSettingsHeader(title: String, onBack: () -> Unit) {
     val name = MobileSettingsTitle.names.lastOrNull()?.second ?: MobileSettingsTitle.last ?: title
     // The arrow itself, not the round space a finger has for it, starts where the page does.
     Row(
-        Modifier.fillMaxWidth().padding(vertical = 4.dp).offset(x = (-12).dp),
+        Modifier.overList().fillMaxWidth().padding(vertical = 4.dp).offset(x = (-12).dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(48.dp).clip(RoundedCornerShape(24.dp)).clickable(role = Role.Button, onClick = goBack), contentAlignment = Alignment.Center) {

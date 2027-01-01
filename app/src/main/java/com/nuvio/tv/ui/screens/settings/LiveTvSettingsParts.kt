@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.overList
 import android.content.Context
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.ui.platform.LocalContext
@@ -72,7 +73,7 @@ internal fun LiveTabRow(selected: LiveTvPage, first: FocusRequester?, onSelect: 
     var rowHasFocus by remember { mutableStateOf(false) }
     val scroll = rememberScrollState()
     androidx.compose.foundation.layout.Row(
-        Modifier.fillMaxWidth()
+        Modifier.overList().fillMaxWidth()
             .rowEdgeFade(scroll, com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM / 2)
             .horizontalScroll(scroll)
             .onFocusChanged { rowHasFocus = it.hasFocus }

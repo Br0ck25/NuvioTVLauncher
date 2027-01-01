@@ -72,6 +72,7 @@ internal fun LayoutHomeLayoutSection(
         modifier = Modifier
             .fillMaxWidth()
             .height(IntrinsicSize.Max)
+            .settingsSearchTarget(stringResource(R.string.layout_section_home), enabled = true)
             .settingsOptionRow(firstHomeLayoutFocusRequester),
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
     ) {
@@ -261,7 +262,7 @@ internal fun LayoutHomeContentSection(
         val firstHeroCatalogFocusRequester = remember { FocusRequester() }
         val catalogRow = rememberLazyListState()
         LazyRow(
-            modifier = Modifier.rowEdgeFade(catalogRow).settingsOptionRow(firstHeroCatalogFocusRequester),
+            modifier = Modifier.rowEdgeFade(catalogRow).settingsSearchTarget(stringResource(R.string.layout_hero_catalogs), enabled = true).settingsOptionRow(firstHeroCatalogFocusRequester),
             state = catalogRow,
             contentPadding = PaddingValues(end = NuvioTheme.spacing.sm),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)

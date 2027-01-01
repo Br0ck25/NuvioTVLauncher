@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.underTop
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -634,7 +635,7 @@ internal fun TrackingSettingsOverview(
                 modifier = Modifier.settingsArrowRoom(listState)
                     .fillMaxSize()
                     .testTag(TrackingSettingsTestTags.OVERVIEW_LIST),
-                contentPadding = PaddingValues(bottom = NuvioTheme.spacing.md),
+                contentPadding = underTop(listState, PaddingValues(bottom = NuvioTheme.spacing.md)),
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 item(key = "tracking_accounts") {

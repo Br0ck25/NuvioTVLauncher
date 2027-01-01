@@ -133,14 +133,14 @@ class SettingsScreenTest {
         SettingsCategoryLaunch.pendingPiece = LookPiece.SCREENSAVER
         val harness = SettingsScreenHarness()
         open(SettingsCategory.APPEARANCE, harness)
-        assertEquals(listOf("look_piece/SCREENSAVER?title="), harness.opened)
+        assertEquals(listOf("look_piece/SCREENSAVER?title=&fallback="), harness.opened)
     }
 
     @Test fun `a search result of a piece opens its page on that setting`() {
         val harness = SettingsScreenHarness()
         openOnSearch(harness)
         press(Key.DirectionCenter)
-        compose.onNode(hasSetTextAction()).performTextInput("season posters")
+        compose.onNode(hasSetTextAction()).performTextInput("blur unwatched")
         compose.waitForIdle()
         compose.onNode(hasSetTextAction()).performImeAction()
         compose.waitForIdle()

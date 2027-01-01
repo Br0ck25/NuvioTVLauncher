@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.apps
 
+import com.nuvio.tv.mobile.runsUnderTop
+import com.nuvio.tv.mobile.underTop
 import com.nuvio.tv.ui.components.menuReturn
 import androidx.compose.foundation.layout.Arrangement
 import com.nuvio.tv.ui.util.tryRequestFocus
@@ -143,12 +145,12 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
             LazyVerticalGrid(
                 // Fixed-size cells: Adaptive stretches its columns to fill the row, so the tiles never came out the Home size.
                 columns = GridCells.FixedSize(cellWidth),
-                contentPadding = PaddingValues(top = if (hiddenCount > 0) 18.dp else com.nuvio.tv.mobile.appsPageTop(underMenuPill(46.dp) - 28.dp), bottom = 40.dp),
+                contentPadding = underTop(gridState, PaddingValues(top = if (hiddenCount > 0) 18.dp else com.nuvio.tv.mobile.appsPageTop(underMenuPill(46.dp) - 28.dp), bottom = 40.dp)),
                 horizontalArrangement = Arrangement.spacedBy(TILE_GAP),
                 verticalArrangement = Arrangement.spacedBy(com.nuvio.tv.mobile.appsLineGap(14.dp)),
                 state = gridState,
                 modifier = Modifier
-                    .fillMaxSize()
+                    .fillMaxSize().runsUnderTop(gridState)
                     .appMoveKeys(
                         state = move,
                         // Apps per row on screen right now, for the up/down steps.

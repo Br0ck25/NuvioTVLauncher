@@ -6,6 +6,8 @@
  */
 package com.nuvio.tv.music
 
+import com.nuvio.tv.mobile.runsUnderTop
+import com.nuvio.tv.mobile.underTop
 import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.input.key.Key
@@ -177,8 +179,8 @@ internal fun MusicSearchScreen(
                     }
                     LazyColumn(
                         state = listState,
-                        modifier = Modifier.weight(1f).listTopFade(listState),
-                        contentPadding = PaddingValues(horizontal = musicEdge(), vertical = 4.dp),
+                        modifier = Modifier.weight(1f).runsUnderTop(listState).listTopFade(listState),
+                        contentPadding = underTop(listState, PaddingValues(horizontal = musicEdge(), vertical = 4.dp)),
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         if (state.filter == SearchFilter.ALL) {

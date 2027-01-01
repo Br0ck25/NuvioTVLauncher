@@ -1,5 +1,7 @@
 package com.nuvio.tv.music
 
+import com.nuvio.tv.mobile.runsUnderTop
+import com.nuvio.tv.mobile.underTop
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -51,8 +53,8 @@ internal fun MusicNewScreen(
             )
             else -> LazyColumn(
                 state = listState,
-                modifier = page.listTopFade(listState),
-                contentPadding = PaddingValues(top = 14.dp, bottom = 24.dp),
+                modifier = page.runsUnderTop(listState).listTopFade(listState),
+                contentPadding = underTop(listState, PaddingValues(top = 14.dp, bottom = 24.dp)),
                 verticalArrangement = Arrangement.spacedBy(22.dp)
             ) {
                 itemsIndexed(shelves, key = { index, shelf -> "${shelf.title}#$index" }) { _, shelf ->

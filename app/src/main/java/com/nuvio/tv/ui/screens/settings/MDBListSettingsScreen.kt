@@ -418,7 +418,7 @@ private fun RatingOrderRow(
     }
 
     Material3Card(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().settingsSearchTarget(title, enabled = canToggle || moveButtonEnabled),
         colors = Material3CardDefaults.cardColors(containerColor = containerColor),
         elevation = Material3CardDefaults.cardElevation(defaultElevation = 0.dp),
         shape = rowShape,
@@ -511,7 +511,7 @@ private fun RatingOrderRow(
     }
 }
 
-private fun ratingProviderLabel(provider: String): String = when (provider) {
+internal fun ratingProviderLabel(provider: String): String = when (provider) {
     "trakt" -> "Trakt"
     "imdb" -> "IMDb"
     "tmdb" -> "TMDB"

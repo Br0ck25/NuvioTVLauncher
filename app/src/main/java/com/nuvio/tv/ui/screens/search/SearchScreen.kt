@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.search
 
+import com.nuvio.tv.mobile.runsUnderTop
+import com.nuvio.tv.mobile.underTop
 import com.nuvio.tv.ui.components.menuReturn
 import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.util.tryRequestFocus
@@ -690,14 +692,14 @@ fun SearchScreen(
 
         androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.mobile.LocalRowStart provides com.nuvio.tv.mobile.mobileDp(SEARCH_EDGE, NuvioTheme.spacing.lg)) { LazyColumn(
             modifier = Modifier
-                .fillMaxSize()
+                .fillMaxSize().runsUnderTop(listState, behind = false)
                 .recompositionHighlighter()
                 .dpadRepeatThrottle(),
             state = listState,
-            contentPadding = PaddingValues(
+            contentPadding = underTop(listState, PaddingValues(
                 top = NuvioTheme.spacing.lg,
                 bottom = NuvioTheme.spacing.lg
-            ),
+            )),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
         ) {
             item(key = "search_input") {

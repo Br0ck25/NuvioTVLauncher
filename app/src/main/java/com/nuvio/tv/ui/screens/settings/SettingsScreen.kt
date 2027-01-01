@@ -310,19 +310,35 @@ fun SettingsScreen(
     var returnToSearch by remember { mutableStateOf(false) }
     val openSearchResult: (SettingsSearchResult) -> Unit = open@{ result ->
         LookPiece.of(result.destination?.section)?.takeIf { result.category == SettingsCategory.APPEARANCE }?.let { piece ->
-            onNavigateToDiscoverRoute(Screen.LookPiece.createRoute(piece.name, result.title)) // A page of its own, over this one
+            onNavigateToDiscoverRoute(Screen.LookPiece.createRoute(piece.name, result.title, result.fallback.orEmpty())) // A page of its own, over this one
             return@open
         }
-        searchJump = result.destination?.let { SettingsSearchJump(it, result.title) }
+        searchJump = result.destination?.let { SettingsSearchJump(it, result.title, result.fallback) }
         returnToSearch = true
         allowDetailAutofocus = true
         if (result.category == SettingsCategory.INTEGRATION) {
-            integrationSection = IntegrationSettingsSection.Hub
+            integrationSection = IntegrationSettingsSection.entries.firstOrNull { it.name == result.destination?.section } ?: IntegrationSettingsSection.Hub
             integrationHubReturnSection = IntegrationSettingsSection.Hub
         }
         selectedCategory = result.category
         pendingContentFocusCategory = result.category.takeIf { searchJump == null }
         pendingContentFocusRequestId += 1L
+    }
+    val backToSearch = {
+        searchJump = null
+        returnToSearch = false
+        selectedCategory = SettingsCategory.SEARCH
+        pendingContentFocusCategory = SettingsCategory.SEARCH
+        pendingContentFocusRequestId += 1L
+    }
+    val selectIntegrationSection: (IntegrationSettingsSection) -> Unit = { section ->
+        // Back from a page a result opened goes to the results, not to the page it is on.
+        if (section == IntegrationSettingsSection.Hub && returnToSearch && searchJump?.destination?.section == integrationSection.name) {
+            backToSearch()
+        } else {
+            if (section != IntegrationSettingsSection.Hub) integrationHubReturnSection = section
+            integrationSection = section
+        }
     }
     val searchCategories = visibleSections.filter { it.category != SettingsCategory.SEARCH }.associate { it.category to it.title }
     val context = LocalContext.current
@@ -473,11 +489,7 @@ fun SettingsScreen(
         // press was the step back, and with the flag already cleared the next one carries on out.
         detailHasFocus = false
         if (returnToSearch) {
-            searchJump = null
-            returnToSearch = false
-            selectedCategory = SettingsCategory.SEARCH
-            pendingContentFocusCategory = SettingsCategory.SEARCH
-            pendingContentFocusRequestId += 1L
+            backToSearch()
         } else {
             focusRailCategory(railFocusCategory)
         }
@@ -886,12 +898,7 @@ fun SettingsScreen(
                                 contentFocusRequesters = contentFocusRequesters,
                                 experienceModeViewModel = experienceModeViewModel,
                                 integrationSection = integrationSection,
-                                onSelectIntegrationSection = { section ->
-                                    if (section != IntegrationSettingsSection.Hub) {
-                                        integrationHubReturnSection = section
-                                    }
-                                    integrationSection = section
-                                },
+                                onSelectIntegrationSection = selectIntegrationSection,
                                 integrationHubReturnSection = integrationHubReturnSection,
                                 integrationHubFocusRequester = integrationHubFocusRequester,
                                 integrationDebridFocusRequester = integrationDebridFocusRequester,
@@ -1071,12 +1078,7 @@ fun SettingsScreen(
                         contentFocusRequesters = contentFocusRequesters,
                         experienceModeViewModel = experienceModeViewModel,
                         integrationSection = integrationSection,
-                        onSelectIntegrationSection = { section ->
-                            if (section != IntegrationSettingsSection.Hub) {
-                                integrationHubReturnSection = section
-                            }
-                            integrationSection = section
-                        },
+                        onSelectIntegrationSection = selectIntegrationSection,
                         integrationHubReturnSection = integrationHubReturnSection,
                         integrationHubFocusRequester = integrationHubFocusRequester,
                         integrationDebridFocusRequester = integrationDebridFocusRequester,

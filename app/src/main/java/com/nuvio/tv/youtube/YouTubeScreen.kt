@@ -1,5 +1,6 @@
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.mobile.overList
 import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.mobile.MobileNuTubeChannel
 import com.nuvio.tv.mobile.besideMenuPill
@@ -359,7 +360,7 @@ fun YouTubeScreen(
     // Fork: a channel's picture, behind the whole top of its page (NuTubeChannelPage.kt).
     if (state.channel != null && !upright) NuTubeChannelBackdrop(state, shown = !scrolledDown, height = CHANNEL_BACKDROP_HEIGHT)
     Column(Modifier.fillMaxSize().stopHeldLeft().padding(start = pageStartInset, end = pageEndInset, top = if (upright) CHIP_FOCUS_GAP else HEADER_TOP)) {
-        Column(Modifier.padding(bottom = HEADER_GAP).onFocusChanged { if (it.hasFocus) scrolledDown = false }) {
+        Column(Modifier.overList().padding(bottom = HEADER_GAP).onFocusChanged { if (it.hasFocus) scrolledDown = false }) {
             // One line: Search, the tabs (only they scroll), then your YouTube profile on the far right.
             Row(
                 Modifier.fillMaxWidth().besideMenuPill(HEADER_TOP, com.nuvio.tv.mobile.PILL_GAP_NUTUBE).height(HEADER_LINE).padding(start = lineStart, end = CARD_EDGE - CHIP_FOCUS_GAP),

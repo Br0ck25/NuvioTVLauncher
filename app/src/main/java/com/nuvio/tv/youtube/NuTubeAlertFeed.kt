@@ -22,6 +22,9 @@ internal fun channelsToPick(list: List<Pair<String, String>>, picked: Map<String
     return all to all.filter { it.first in picked || it.second.lowercase() in pickedNames }.map { it.first }
 }
 
+/** A heading in YouTube's list of channels ("A-Z"), not a channel: it has neither an id nor a picture. */
+internal fun MediaItem.isListHeading(): Boolean = channelId.isNullOrBlank() && cardImageUrl.isNullOrBlank()
+
 /** What phone notifications (alerts/) read from nuTube. Blocking (network): call off the main thread. */
 object NuTubeAlertFeed {
     data class Video(val id: String, val title: String, val channelId: String?, val channel: String?)
@@ -61,7 +64,7 @@ object NuTubeAlertFeed {
         if (page == null && listed == null) return null
         channelsWithIds(
             page?.let { it.allChannels + it.topChannels }.orEmpty().map { it.channelId to it.item.title.orEmpty() },
-            listed.orEmpty().filterNotNull().map { it.channelId to it.title.orEmpty() }
+            listed.orEmpty().filterNotNull().filterNot { it.isListHeading() }.map { it.channelId to it.title.orEmpty() }
         )
     }.onFailure { Log.w("NuTubeAlertFeed", "no channels", it) }.getOrNull()
 }

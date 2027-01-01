@@ -2,6 +2,9 @@
 
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.mobile.overList
+import com.nuvio.tv.mobile.runsUnderTop
+import com.nuvio.tv.mobile.underTop
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.snapshots.Snapshot
@@ -478,7 +481,7 @@ internal fun MuiSportsScreen(
                 matching -> stringResource(R.string.iptv_sports_finding_channels)
                 else -> null
             }
-            MuiSportsTopBar(
+            Box(Modifier.overList()) { MuiSportsTopBar(
                 tab, topTab, reserveNavPill, formatClock(now, use24h),
                 note = note?.let { { MuiText(it, size = 14, color = if (stale) Mui.Live else Mui.Dim) } },
                 onTab = { t ->
@@ -494,18 +497,18 @@ internal fun MuiSportsScreen(
                 onMultiview = if (com.nuvio.tv.mobile.rememberMultiviewOffered()) ({ onOpenMultiview(vm.prepareMultiview()) }) else null,
                 onFollow = { followTab = MuiFollowTab.TEAMS; followOpen = true },
                 onSettings = onOpenSettings,
-            )
+            ) }
             fun pickSport(sp: Sport?) { chipSaved = CHIP_ALL; view = "home"; sportPick = sp?.name; leaguePick = null; ufcEvent = null }
             if (tab == SportsTab.EVENTS) {
                 Spacer(Modifier.height(if (upright) 4.dp else 12.dp))
-                MuiSportsRow(
+                Box(Modifier.overList()) { MuiSportsRow(
                     sportsInBar, picked = sportsInBar.firstOrNull { it.name == sportPick }, showUfc = sportsRow.showUfc,
                     ufcPicked = view == "ufc" || leaguePick == UFC_LEAGUE_ID, selectedTab = sportTab,
                     day = if (view == "home" && leaguePick != UFC_LEAGUE_ID) dayName(vm.repo, day) else null, onDay = { sportsRow.pickingDay = true },
                     onAll = { pickSport(null) }, onSport = { pickSport(it) },
                     onUfc = { pickSport(null); view = "ufc" },
                     onArrange = { sportsRow.arranging = true }, onHoldSport = { sportsRow.held = it }, onHoldUfc = { sportsRow.heldUfc = true },
-                )
+                ) }
                 Spacer(Modifier.height(4.dp))
             } else Spacer(Modifier.height(if (upright) 10.dp else 24.dp))
 
@@ -1091,12 +1094,12 @@ private fun Sections(
     Row(Modifier.weight(1f).fillMaxWidth()) {
     Box(Modifier.weight(1f).fillMaxHeight()) {
     SportsColumn(
-        Modifier.fillMaxSize().onFocusChanged { listFocused = it.hasFocus }.glowRoom().gameListFade(right = panel != null, bottom = listState.canScrollForward),
+        Modifier.fillMaxSize().onFocusChanged { listFocused = it.hasFocus }.glowRoom().runsUnderTop(listState).gameListFade(right = panel != null, bottom = listState.canScrollForward),
         state = listState,
         verticalAnimation = verticalAnimation,
         gamesOnly = true,
         verticalArrangement = Arrangement.spacedBy(if (rememberIsMobileView()) 4.dp else 18.dp),
-        contentPadding = PaddingValues(start = GLOW_ROOM, bottom = 60.dp),
+        contentPadding = underTop(listState, PaddingValues(start = GLOW_ROOM, bottom = 60.dp)),
     ) {
         if (leagueObj != null) item(key = "league-head") {
             Box(if (hasTable) Modifier.landingGroup("league-head") else Modifier) {
@@ -1624,10 +1627,10 @@ private fun MyRows(
         return height.padding(bottom = if (upright) 0.dp else 4.dp).focusGroup()
     }
     SportsColumn(
-        Modifier.fillMaxSize().glowRoom().gameListFade(right = true),
+        Modifier.fillMaxSize().glowRoom().runsUnderTop(listState).gameListFade(right = true),
         state = listState,
         verticalAnimation = verticalAnimation,
-        contentPadding = PaddingValues(start = GLOW_ROOM),
+        contentPadding = underTop(listState, PaddingValues(start = GLOW_ROOM)),
     ) {
         if (page == null || (page.heroes.isEmpty() && page.rows.isEmpty())) {
             item(key = "empty") {

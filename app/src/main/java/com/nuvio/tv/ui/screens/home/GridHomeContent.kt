@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.mobile.runsUnderTop
+import com.nuvio.tv.mobile.underTop
 import com.nuvio.tv.ui.components.rememberArtworkBackedFocusGlow
 import com.nuvio.tv.ui.components.NuvioTile
 import androidx.compose.ui.graphics.SolidColor
@@ -721,7 +723,7 @@ fun GridHomeContent(
             state = gridState,
             columns = GridCells.Adaptive(minSize = gridColumnMinSize),
             modifier = drawerModifier
-                .fillMaxSize()
+                .fillMaxSize().runsUnderTop(gridState, behind = false)
                 // Up from a card in the first poster row (the full-width rows above have their own).
                 .upOpensLiveTvDrawer {
                     liveTvRowOn && !topSectionShown && firstCardKey != null && activeCwRowKey.value == null && run {
@@ -744,12 +746,12 @@ fun GridHomeContent(
                     fromCwRow ?: fromGrid ?: fromHero ?: FocusRequester.Default
                 }
                 .dpadRepeatThrottle(),
-            contentPadding = PaddingValues(
+            contentPadding = underTop(gridState, PaddingValues(
                 start = NuvioTheme.spacing.xxxl,
                 end = NuvioTheme.spacing.xl,
                 top = topPadding,
                 bottom = NuvioTheme.spacing.xxl
-            ),
+            )),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
         ) {

@@ -1,5 +1,8 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.runsUnderTop
+import com.nuvio.tv.mobile.underTop
+import com.nuvio.tv.mobile.overList
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -32,12 +35,15 @@ import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.screens.account.InputField
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.theme.NuvioTheme
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 
 internal data class SettingsSearchDestination(
     val category: SettingsCategory,
     val section: String? = null,
     val livePage: LiveTvPage? = null,
+    /** A folded card of the page, opened on the way in. */
+    val card: String? = null,
 )
 
 internal data class SettingsSearchResult(
@@ -46,9 +52,15 @@ internal data class SettingsSearchResult(
     val breadcrumb: String,
     val description: String = "",
     val destination: SettingsSearchDestination? = null,
+    /** The title of the row to land on while this setting has none on the page: the one that opens it or turns it on. */
+    val fallback: String? = null,
 )
 
-internal class SettingsSearchJump(val destination: SettingsSearchDestination, val title: String) {
+internal class SettingsSearchJump(val destination: SettingsSearchDestination, val title: String, val fallback: String? = null) {
+    /** The setting's own row isn't on the page: its [fallback] is. */
+    var useFallback by mutableStateOf(false)
+    /** A list looks through its rows for the setting, and decides when to settle for the [fallback]. */
+    var listLooks = false
     var placed by mutableStateOf(false)
     var landed by mutableStateOf(false)
 }
@@ -61,18 +73,31 @@ internal fun rememberSettingsSearchListState(initialIndex: Int = 0): LazyListSta
     val state = rememberLazyListState(initialIndex)
     val jump = LocalSettingsSearchJump.current
     if (jump != null) {
+        remember(jump) { jump.listLooks = true }
         LaunchedEffect(jump, state) {
-            val count = snapshotFlow { state.layoutInfo.totalItemsCount }.first { it > 0 }
+            snapshotFlow { state.layoutInfo.totalItemsCount }.first { it > 0 }
             val originalIndex = state.firstVisibleItemIndex
             val originalOffset = state.firstVisibleItemScrollOffset
-            if (originalIndex != 0 && !jump.placed) state.scrollToItem(0)
-            var next = 0
-            while (!jump.placed && next < count) {
-                withFrameNanos { }
-                if (jump.placed) break
-                val last = state.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: next
-                next = maxOf(next, last) + 1
-                if (next < count) state.scrollToItem(next)
+            suspend fun lookThrough() {
+                if (state.firstVisibleItemIndex != 0 && !jump.placed) state.scrollToItem(0)
+                val count = state.layoutInfo.totalItemsCount
+                var next = 0
+                while (!jump.placed && next < count) {
+                    withFrameNanos { }
+                    if (jump.placed) break
+                    val last = state.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: next
+                    next = maxOf(next, last) + 1
+                    if (next < count) state.scrollToItem(next)
+                }
+            }
+            lookThrough()
+            if (!jump.placed) {
+                delay(FALLBACK_AFTER_MS) // What the page reads from storage can bring the row
+                lookThrough()
+            }
+            if (!jump.placed && jump.fallback != null) {
+                jump.useFallback = true
+                lookThrough()
             }
             if (!jump.placed) state.scrollToItem(originalIndex, originalOffset)
         }
@@ -83,12 +108,18 @@ internal fun rememberSettingsSearchListState(initialIndex: Int = 0): LazyListSta
 @Composable
 internal fun Modifier.settingsSearchTarget(title: String, enabled: Boolean): Modifier {
     val jump = LocalSettingsSearchJump.current
-    if (jump == null || jump.title != title) return this
+    if (jump == null || (jump.title != title && jump.fallback != title)) return this
+    val wanted = jump.title == title || jump.useFallback
     val focus = remember { FocusRequester() }
     val scroll = remember { BringIntoViewRequester() }
     var placed by remember(jump) { mutableStateOf(false) }
-    LaunchedEffect(jump, placed) {
-        if (placed && !jump.landed) {
+    LaunchedEffect(jump, placed, wanted) {
+        if (!placed || jump.landed) return@LaunchedEffect
+        if (!wanted) {
+            // A page without a list has all its rows there by now.
+            delay(FALLBACK_AFTER_MS)
+            if (!jump.placed && !jump.listLooks) jump.useFallback = true
+        } else {
             scroll.bringIntoView()
             if (enabled) focus.requestFocusAfterFrames()
             jump.landed = true
@@ -96,9 +127,12 @@ internal fun Modifier.settingsSearchTarget(title: String, enabled: Boolean): Mod
     }
     return this.focusRequester(focus).bringIntoViewRequester(scroll).onGloballyPositioned {
         placed = true
-        jump.placed = true
+        if (wanted) jump.placed = true
     }
 }
+
+/** How long the setting's own row has to show on a page, before the one it falls back on is used. */
+private const val FALLBACK_AFTER_MS = 300L
 
 /**
  * The settings found for what is typed in the rail's [SettingsSearchField]. A phone has no rail, so there the box is on
@@ -124,13 +158,13 @@ internal fun MainSettingsSearch(
             onValueChange = onQueryChange,
             placeholder = title,
             imeAction = ImeAction.Done,
-            modifier = Modifier.fillMaxWidth().focusRequester(initialFocusRequester)
+            modifier = Modifier.overList().fillMaxWidth().focusRequester(initialFocusRequester)
         )
         if (query.isNotBlank() && results.isEmpty()) SettingsNote(stringResource(R.string.main_settings_search_empty))
         LazyColumn(
-            modifier = Modifier.weight(1f).fillMaxWidth(),
+            modifier = Modifier.weight(1f).fillMaxWidth().runsUnderTop(list),
             state = list,
-            contentPadding = PaddingValues(bottom = 18.dp),
+            contentPadding = underTop(list, PaddingValues(bottom = 18.dp)),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
         ) {
             itemsIndexed(results) { index, result ->

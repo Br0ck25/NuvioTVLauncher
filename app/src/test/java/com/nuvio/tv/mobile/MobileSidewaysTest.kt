@@ -17,7 +17,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.height
 import com.nuvio.tv.livetv.ui.SideMenuSize
-import com.nuvio.tv.livetv.ui.groupButtonAt
 import com.nuvio.tv.livetv.ui.shrinkToFit
 import com.nuvio.tv.livetv.ui.sizedAsPages
 import com.nuvio.tv.ui.screens.discover.DiscoverHeroFit
@@ -28,7 +27,6 @@ import com.nuvio.tv.youtube.YouTubeAccountState
 import com.nuvio.tv.youtube.YtAccount
 import com.nuvio.tv.youtube.headerAccount
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -59,13 +57,6 @@ class MobileSidewaysTest {
         assertEquals(86.dp, sidewaysLogoHeight(411.dp, 130.dp, 86.dp))
         assertEquals(58.dp, sidewaysLogoHeight(411.dp, 201.dp, 86.dp))
         assertEquals(32.dp, sidewaysLogoHeight(360.dp, 230.dp, 86.dp))
-    }
-
-    @Test
-    fun `the groups' line starts with All Groups`() {
-        assertNull(groupButtonAt(-1))
-        assertEquals(0, groupButtonAt(0))
-        assertEquals(6, groupButtonAt(5))
     }
 
     @Test

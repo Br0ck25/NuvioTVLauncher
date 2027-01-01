@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.underTop
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.foundation.layout.Arrangement
@@ -46,7 +47,7 @@ internal fun PlaybackSettingsSections(
         LazyColumn(
             state = listState,
             modifier = Modifier.settingsArrowRoom(listState).fillMaxSize(),
-            contentPadding = PaddingValues(top = NuvioTheme.spacing.xs, bottom = NuvioTheme.spacing.xxl),
+            contentPadding = underTop(listState, PaddingValues(top = NuvioTheme.spacing.xs, bottom = NuvioTheme.spacing.xxl)),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
             items(items = sections, key = { it.name }) { section ->

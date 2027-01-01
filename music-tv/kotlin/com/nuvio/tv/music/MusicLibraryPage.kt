@@ -7,6 +7,8 @@
  */
 package com.nuvio.tv.music
 
+import com.nuvio.tv.mobile.runsUnderTop
+import com.nuvio.tv.mobile.underTop
 import androidx.compose.runtime.MutableState
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.material.icons.filled.MoreVert
@@ -287,10 +289,10 @@ internal fun MusicLibraryScreen(
         LazyVerticalGrid(
             state = gridState,
             columns = if (grid && chip != LibChip.SONGS) GridCells.Adaptive(cover) else GridCells.Fixed(1),
-            modifier = Modifier.fillMaxWidth().weight(1f).muiGlowRoom().listTopFade(gridState),
+            modifier = Modifier.fillMaxWidth().weight(1f).muiGlowRoom().runsUnderTop(gridState).listTopFade(gridState),
             horizontalArrangement = Arrangement.spacedBy(22.dp),
             verticalArrangement = Arrangement.spacedBy(if (grid) 20.dp else 6.dp),
-            contentPadding = muiGlowPadding(bottom = 32.dp),
+            contentPadding = underTop(gridState, muiGlowPadding(bottom = 32.dp)),
         ) {
             if (chip == null || chip == LibChip.PLAYLISTS) item(key = "pins", span = { GridItemSpan(maxLineSpan) }) {
                 val pins: @Composable (Modifier) -> Unit = { width ->
@@ -576,10 +578,10 @@ private fun SongListPage(
     }
     val page = Modifier.padding(horizontal = musicEdge())
     MusicHeaderScroll(listState, pageArt) { LazyColumn(
-        modifier.fillMaxSize().listTopFade(listState),
+        modifier.fillMaxSize().runsUnderTop(listState).listTopFade(listState),
         state = listState,
         verticalArrangement = Arrangement.spacedBy(6.dp),
-        contentPadding = PaddingValues(top = 8.dp, bottom = 24.dp),
+        contentPadding = underTop(listState, PaddingValues(top = 8.dp, bottom = 24.dp)),
     ) {
         item(key = "header") {
             MusicCollectionHeader(

@@ -7,6 +7,8 @@
 package com.nuvio.tv.music
 
 
+import com.nuvio.tv.mobile.runsUnderTop
+import com.nuvio.tv.mobile.underTop
 import com.nuvio.tv.livetv.mui.MuiMenu
 import com.nuvio.tv.livetv.mui.MuiItem
 import com.nuvio.tv.ui.components.MenuButton
@@ -138,8 +140,8 @@ internal fun MusicLocalScreen(
     val listState = rememberLazyListState()
     LazyColumn(
         state = listState,
-        modifier = modifier.fillMaxSize().listTopFade(listState),
-        contentPadding = PaddingValues(top = 22.dp, bottom = 24.dp),
+        modifier = modifier.fillMaxSize().runsUnderTop(listState).listTopFade(listState),
+        contentPadding = underTop(listState, PaddingValues(top = 22.dp, bottom = 24.dp)),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         item(key = "local-header") {

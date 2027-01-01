@@ -170,6 +170,7 @@
     <string name="iptv_settings_movies_and_series_from_xtream_logins_with_movies">"Movies and series from Xtream logins with movies &amp; series switched on below."</string>
     <string name="iptv_settings_providers">"Providers"</string>
     <string name="iptv_settings_update_movies_series_now">"Update Movies &amp; Series Now"</string>
+    <string name="settings_search_vod_playlists">Movies &amp; Series from Your Playlists</string>
     <string name="iptv_settings_imported_updates_once_a_day_by_itself">"Imported. Updates once a day by itself."</string>
     <string name="iptv_settings_movies_series_from_1_s">"Movies &amp; Series from %1$s"</string>
     <string name="iptv_settings_included">"Included"</string>

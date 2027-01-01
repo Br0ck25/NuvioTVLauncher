@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.underTop
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.activity.compose.BackHandler
@@ -103,7 +104,7 @@ fun LayoutSettingsContent(
                     LazyColumn(
                         state = listState,
                         modifier = Modifier.settingsArrowRoom(listState).fillMaxSize(),
-                        contentPadding = PaddingValues(bottom = 18.dp),
+                        contentPadding = underTop(listState, PaddingValues(bottom = 18.dp)),
                         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
                     ) {
                         items(items = sections, key = { it.name }) { section ->

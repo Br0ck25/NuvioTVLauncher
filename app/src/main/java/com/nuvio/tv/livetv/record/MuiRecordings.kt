@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.livetv.record
 
+import com.nuvio.tv.mobile.runsUnderTop
+import com.nuvio.tv.mobile.underTop
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.livetv.ui.LiveClock
 import com.nuvio.tv.ui.theme.faded
@@ -250,12 +252,14 @@ internal fun MuiRecordedTab(
     val upright = com.nuvio.tv.mobile.rememberIsMobileView() // Phone: the list alone; a title opens its page or its options
     Row(Modifier.fillMaxSize().padding(bottom = 18.dp), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
         // ---- The shows.
+        val showList = rememberLazyListState()
         LazyColumn(
-            (if (upright) Modifier.weight(1f) else Modifier.width(360.dp)).fillMaxHeight().muiGlowRoom()
+            state = showList,
+            modifier = (if (upright) Modifier.weight(1f) else Modifier.width(360.dp)).fillMaxHeight().muiGlowRoom().runsUnderTop(showList)
                 .focusProperties { enter = { rowReqs[shown.key] ?: FocusRequester.Default } }
                 .focusGroup(),
             verticalArrangement = Arrangement.spacedBy(8.dp),
-            contentPadding = muiGlowPadding(bottom = 24.dp),
+            contentPadding = underTop(showList, muiGlowPadding(bottom = 24.dp)),
         ) {
             items(entries, key = { it.key }) { entry ->
                 val req = remember { FocusRequester() }

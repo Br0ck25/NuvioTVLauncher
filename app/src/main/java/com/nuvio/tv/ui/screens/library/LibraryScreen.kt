@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.library
 
+import com.nuvio.tv.mobile.runsUnderTop
+import com.nuvio.tv.mobile.underTop
 import androidx.compose.runtime.mutableLongStateOf
 import com.nuvio.tv.ui.components.skinShape
 import com.nuvio.tv.ui.components.menuReturn
@@ -358,7 +360,7 @@ fun LibraryScreen(
         state = gridState,
         modifier = Modifier
             .then(if (rememberIsMobileView()) Modifier.statusBarsPadding() else Modifier) // Clear of the status bar in the mobile view
-            .fillMaxSize()
+            .fillMaxSize().runsUnderTop(gridState)
             .restoreGridFocus {
                 val key = lastFocusedPosterKey?.takeIf { it in visibleItemIndexByKey } ?: firstVisibleCardKey
                 key?.let { posterFocusRequesters[it] }
@@ -374,7 +376,7 @@ fun LibraryScreen(
                 }
                 false
             },
-        contentPadding = PaddingValues(start = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp), end = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp), top = if (withPreview) NuvioTheme.spacing.md else NuvioTheme.spacing.xl, bottom = NuvioTheme.spacing.xxl),
+        contentPadding = underTop(gridState, PaddingValues(start = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp), end = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp), top = if (withPreview) NuvioTheme.spacing.md else NuvioTheme.spacing.xl, bottom = NuvioTheme.spacing.xxl)),
         horizontalArrangement = com.nuvio.tv.mobile.phonePosterGaps(NuvioTheme.spacing.md),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
     ) {

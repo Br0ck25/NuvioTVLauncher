@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.underTop
 import com.nuvio.tv.youtube.label
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
@@ -94,7 +95,7 @@ internal fun YouTubeSettingsContent(
     val scrollState = rememberScrollState()
     val scrollScope = androidx.compose.runtime.rememberCoroutineScope()
     Column(
-        modifier = Modifier.fillMaxSize().settingsScrollArrows(scrollState).verticalScroll(scrollState),
+        modifier = Modifier.fillMaxSize().settingsScrollArrows(scrollState).verticalScroll(scrollState).padding(underTop(scrollState)),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
     ) {
         SettingsDetailHeader(

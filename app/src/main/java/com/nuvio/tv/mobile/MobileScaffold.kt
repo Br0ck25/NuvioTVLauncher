@@ -103,6 +103,9 @@ fun MobileScaffold(
         // no navigation bar (seen on a first start after an install).
         window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_FULLSCREEN)
         androidx.core.view.WindowCompat.setDecorFitsSystemWindows(window, false)
+        // Before Android 15 the bar is a grey strip over the page unless told otherwise.
+        @Suppress("DEPRECATION")
+        window.statusBarColor = android.graphics.Color.TRANSPARENT
         androidx.core.view.WindowCompat.getInsetsController(window, window.decorView)
             .show(androidx.core.view.WindowInsetsCompat.Type.statusBars())
     }

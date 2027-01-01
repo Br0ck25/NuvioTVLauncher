@@ -6,6 +6,8 @@
  */
 package com.nuvio.tv.music
 
+import com.nuvio.tv.mobile.runsUnderTop
+import com.nuvio.tv.mobile.underTop
 import androidx.compose.ui.focus.focusRequester
 import com.nuvio.tv.youtube.focusSoon
 import androidx.compose.foundation.layout.Arrangement
@@ -60,8 +62,8 @@ internal fun MusicLocalPlaylistScreen(
 
     MusicHeaderScroll(listState, pageArt) { LazyColumn(
         state = listState,
-        modifier = modifier.fillMaxSize().listTopFade(listState),
-        contentPadding = PaddingValues(top = 8.dp, bottom = 24.dp),
+        modifier = modifier.fillMaxSize().runsUnderTop(listState).listTopFade(listState),
+        contentPadding = underTop(listState, PaddingValues(top = 8.dp, bottom = 24.dp)),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         item(key = "local-playlist-header") {

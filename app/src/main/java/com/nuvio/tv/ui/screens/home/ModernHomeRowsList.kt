@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.mobile.runsUnderTop
+import com.nuvio.tv.mobile.underTop
 import com.nuvio.tv.core.performance.PerformanceMode
 import com.nuvio.tv.domain.model.catalogRowLegacyKey
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -364,7 +366,7 @@ internal fun ModernHomeRowsList(
         LazyColumn(
             state = verticalRowListState,
             modifier = drawerModifier
-                .fillMaxSize()
+                .fillMaxSize().runsUnderTop(verticalRowListState, behind = false)
                 .recompositionHighlighter()
                 .padding(bottom = catalogBottomPadding)
                 .focusRequester(contentFocusRequester)
@@ -460,7 +462,7 @@ internal fun ModernHomeRowsList(
                         }
                     },
                 ),
-            contentPadding = PaddingValues(top = mobileHeroSpace, bottom = if (byTouch) 40.dp else rowsViewportHeight), // No blank scroll past the last row on a phone
+            contentPadding = underTop(verticalRowListState, PaddingValues(top = mobileHeroSpace, bottom = if (byTouch) 40.dp else rowsViewportHeight)), // No blank scroll past the last row on a phone
             verticalArrangement = Arrangement.spacedBy(com.nuvio.tv.mobile.homeRowGap(NuvioTheme.spacing.xl))
         ) {
             itemsIndexed(

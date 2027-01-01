@@ -6,6 +6,8 @@
  */
 package com.nuvio.tv.music
 
+import com.nuvio.tv.mobile.runsUnderTop
+import com.nuvio.tv.mobile.underTop
 import com.nuvio.tv.ui.components.nuvioTileLook
 import com.nuvio.tv.ui.components.pageCardShape
 import com.nuvio.tv.ui.components.listTopFade
@@ -77,8 +79,8 @@ internal fun MusicMoodBrowser(sections: List<MoodGenreSection>, onMoodClick: (Mo
     val listState = rememberLazyListState()
     LazyColumn(
         state = listState,
-        modifier = modifier.fillMaxSize().listTopFade(listState),
-        contentPadding = PaddingValues(top = 6.dp, bottom = 24.dp),
+        modifier = modifier.fillMaxSize().runsUnderTop(listState).listTopFade(listState),
+        contentPadding = underTop(listState, PaddingValues(top = 6.dp, bottom = 24.dp)),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         sections.forEachIndexed { at, section ->
@@ -212,8 +214,8 @@ internal fun MusicMoodScreen(
     val listState = rememberLazyListState()
     LazyColumn(
         state = listState,
-        modifier = modifier.fillMaxSize().listTopFade(listState),
-        contentPadding = PaddingValues(top = 22.dp, bottom = 24.dp),
+        modifier = modifier.fillMaxSize().runsUnderTop(listState).listTopFade(listState),
+        contentPadding = underTop(listState, PaddingValues(top = 22.dp, bottom = 24.dp)),
         verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
         item(key = "mood-header") {

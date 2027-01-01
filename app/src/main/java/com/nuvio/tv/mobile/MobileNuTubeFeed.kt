@@ -169,8 +169,8 @@ private fun MobileNuTubeFeed(
     LazyVerticalGrid(
         columns = GridCells.Fixed(across * SHORTS_ACROSS),
         state = grid,
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = if (wide) 0.dp else NUTUBE_EDGE, end = if (wide) 0.dp else NUTUBE_EDGE, bottom = NuvioTheme.spacing.xl),
+        modifier = Modifier.fillMaxSize().runsUnderTop(grid),
+        contentPadding = underTop(grid, PaddingValues(start = if (wide) 0.dp else NUTUBE_EDGE, end = if (wide) 0.dp else NUTUBE_EDGE, bottom = NuvioTheme.spacing.xl)),
         horizontalArrangement = Arrangement.spacedBy(if (wide) 0.dp else NUTUBE_EDGE),
     ) {
         if (header != null) item("header", { GridItemSpan(maxLineSpan) }) { header() }

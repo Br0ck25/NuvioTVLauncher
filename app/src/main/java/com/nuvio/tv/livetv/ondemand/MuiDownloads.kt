@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.livetv.ondemand
 
+import com.nuvio.tv.mobile.runsUnderTop
+import com.nuvio.tv.mobile.underTop
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.background
@@ -270,12 +272,12 @@ internal fun MuiDownloadsTab(
         // ---- The titles.
         val upright = com.nuvio.tv.mobile.rememberIsMobileView() // Phone: the list alone; a show opens its own page
         LazyColumn(
-            (if (upright) Modifier.weight(1f) else Modifier.width(360.dp)).fillMaxHeight().muiGlowRoom()
+            (if (upright) Modifier.weight(1f) else Modifier.width(360.dp)).fillMaxHeight().muiGlowRoom().runsUnderTop(titleList)
                 .focusProperties { enter = { rowReqs[shown.key] ?: FocusRequester.Default } }
                 .focusGroup(),
             verticalArrangement = Arrangement.spacedBy(8.dp),
             state = titleList,
-            contentPadding = muiGlowPadding(bottom = 24.dp),
+            contentPadding = underTop(titleList, muiGlowPadding(bottom = 24.dp)),
         ) {
             items(titles, key = { it.key }) { item ->
                 val req = remember { FocusRequester() }

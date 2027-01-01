@@ -1,5 +1,7 @@
 package com.nuvio.tv.music
 
+import com.nuvio.tv.mobile.runsUnderTop
+import com.nuvio.tv.mobile.underTop
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -40,8 +42,8 @@ internal fun MusicDiscoverScreen(
     val columns = if (rememberIsMobileView()) 1 else 3
     LazyColumn(
         state = listState,
-        modifier = modifier.fillMaxSize().listTopFade(listState),
-        contentPadding = PaddingValues(top = 22.dp, bottom = 24.dp),
+        modifier = modifier.fillMaxSize().runsUnderTop(listState).listTopFade(listState),
+        contentPadding = underTop(listState, PaddingValues(top = 22.dp, bottom = 24.dp)),
         verticalArrangement = Arrangement.spacedBy(22.dp)
     ) {
         item(key = "discover-title") { MusicTabTitle(stringResource(R.string.music_tab_discover), stringResource(R.string.music_discover_subtitle)) }

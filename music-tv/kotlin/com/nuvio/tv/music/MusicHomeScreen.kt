@@ -7,6 +7,8 @@
 package com.nuvio.tv.music
 
 
+import com.nuvio.tv.mobile.runsUnderTop
+import com.nuvio.tv.mobile.underTop
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -243,8 +245,8 @@ private fun MusicHomeFeed(
         }
         LazyColumn(
             state = listState,
-            modifier = Modifier.fillMaxSize().listTopFade(listState).onPreviewKeyEvent { feedUsed = true; false },
-            contentPadding = PaddingValues(top = FEED_TOP, bottom = FEED_BOTTOM),
+            modifier = Modifier.fillMaxSize().runsUnderTop(listState).listTopFade(listState).onPreviewKeyEvent { feedUsed = true; false },
+            contentPadding = underTop(listState, PaddingValues(top = FEED_TOP, bottom = FEED_BOTTOM)),
             verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
             if (heroPicks.isNotEmpty()) {

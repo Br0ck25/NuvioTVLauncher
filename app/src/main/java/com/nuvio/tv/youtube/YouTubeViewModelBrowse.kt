@@ -219,7 +219,7 @@ private fun YouTubeViewModel.subscriptionsFeed(): Feed {
     // where both have one: they carry the new-video dot.
     val everyone = runCatching { content.subscribedChannelsByNameObserve.blockingFirst() }
         .onFailure { Log.w(TAG, "subscribed channels read failed", it) }
-        .getOrNull()?.mediaItems.orEmpty().mapNotNull { i -> toItem(i)?.copy(hasNew = i.hasNewContent()) }
+        .getOrNull()?.mediaItems.orEmpty().filterNot { it.isListHeading() }.mapNotNull { i -> toItem(i)?.copy(hasNew = i.hasNewContent()) }
     everyone.forEach { NuTubeChannelPictures.put(context, it.title, it.channelId, it.thumbnail) }
     fun merged(fromPage: List<YtItem>): List<YtItem> {
         val byKey = LinkedHashMap<String, YtItem>()

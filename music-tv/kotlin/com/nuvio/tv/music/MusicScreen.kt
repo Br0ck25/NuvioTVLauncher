@@ -6,6 +6,7 @@
  */
 package com.nuvio.tv.music
 
+import com.nuvio.tv.mobile.underTopLine
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.key
 import androidx.compose.material.icons.filled.ExpandMore
@@ -534,7 +535,7 @@ fun MusicScreen(
                     )
                 }
             }
-            Box(Modifier.weight(1f).fillMaxWidth().musicPageEdges { (state.tab != MusicTab.SEARCH && topNavFocus.tryRequestFocus()) || search.iconFocus.tryRequestFocus() }) {
+            Box(Modifier.underTopLine().weight(1f).fillMaxWidth().musicPageEdges { (state.tab != MusicTab.SEARCH && topNavFocus.tryRequestFocus()) || search.iconFocus.tryRequestFocus() }) {
                 if (servicePage) when {
                     showWebDav -> MusicWebDavScreen(
                         onClose = {

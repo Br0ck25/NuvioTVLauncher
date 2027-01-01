@@ -34,6 +34,19 @@ Everything since 1.3.0-beta.3.
 - Settings: after you delete a playlist or a TV guide, the highlight is on the next one instead of the list of pages on the left.
 - Phones: the small video window can be put anywhere on the screen. It stays where you let it go, instead of sliding to a corner or an edge. Pull it off a side or the bottom to close it.
 - TV Guide: hold OK on a playlist's name to update it. Update Now is there for M3U and Xtream playlists too, not only for add-on ones, and refreshes their movies and series as well.
+- Phones: pages scroll on up behind the buttons at the top and the clock, and fade out there, as they already do under the floating menu bar. They used to be cut off in a straight line.
+- Phones: the guide's Groups button works again with the phone held sideways, and "Matching guide data" shows once, above the bottom bar, instead of over the buttons.
+- Live TV: when your channels don't load, the guide says why (wrong login, too many connections, the provider not answering, or your VPN being in the way) and lets you try again or send a report.
+- Live TV: a playlist that fails to update says what the provider answered, instead of "Could not connect to server".
+- Send a Report: in Settings › About, and right where Live TV fails. It now holds the last crash too, and a phone shares it straight away.
+- VPN: Live TV Only. Your IPTV provider uses the VPN, and movies, shows and everything else play at full speed without it.
+- On Demand as a source is easier to find: it is in Settings › Content & Add-ons, beside Add-ons and Media Servers.
+- Home: the Upcoming row follows Simkl, Trakt or Nuvio's own history as soon as you switch between them, instead of hours later.
+- Settings search finds every setting: nuTube, Advanced, Launcher, Remote & Buttons, Integrations (Usenet, TMDB, MDBList and the rest), About and hundreds more were missing. A result for a setting that is in a pop-up, or that only shows once something is on, opens on the row that leads to it.
+- Live TV: a settings file damaged by a power cut no longer makes the app crash at every start. Your playlists and favorites come back from a copy kept beside it.
+- Live TV: a channel that only gets going after you left the page no longer plays on in the background.
+- Live TV on phones: the Channel Groups button stays where it is while the groups slide by.
+- Live TV on phones: Show Channel Names in Themes & Look is on phones too. Off, the channel list shows only the logos, a little bigger.
 - Plex, Jellyfin, Emby and Silo servers are in the Add-ons list, and can be moved up and down like an add-on: their results are listed in that order. At the very top, your server's copy is played first, and the add-ons are used when it doesn't have the title.
 - Button Mapper: a remote button can open Android's power menu, to restart or turn off the TV, or the sleep timer.
 - Phones: Notifications' nuTube Channels lists the channels you are subscribed to again. It was empty when YouTube left out the channels' ids.
