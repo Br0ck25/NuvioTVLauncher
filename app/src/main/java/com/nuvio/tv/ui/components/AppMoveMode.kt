@@ -2,6 +2,7 @@ package com.nuvio.tv.ui.components
 
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -27,11 +28,13 @@ class AppMoveState {
 
     fun pickUp(packageName: String) {
         carrying = packageName
+        carriers += this
         armed = false
     }
 
     fun drop() {
         carrying = null
+        carriers -= this
         armed = false
         steppedAt = 0L
     }
@@ -69,11 +72,21 @@ class AppMoveState {
     internal fun arm() { armed = true }
     internal fun isArmed() = armed
 
-    private companion object { const val STEP_WAIT_MS = 600L }
+    companion object {
+        private const val STEP_WAIT_MS = 600L
+        private val carriers = mutableSetOf<AppMoveState>()
+
+        /** Something is being carried: a held arrow is its, not the page's to speed through the tiles with. */
+        internal val anyCarried: Boolean get() = carriers.isNotEmpty()
+    }
 }
 
 @Composable
-fun rememberAppMoveState(): AppMoveState = remember { AppMoveState() }
+fun rememberAppMoveState(): AppMoveState {
+    val move = remember { AppMoveState() }
+    DisposableEffect(move) { onDispose { move.drop() } }
+    return move
+}
 
 /**
  * Put on the list or grid that holds the apps. While an app is being carried it takes the D-pad:

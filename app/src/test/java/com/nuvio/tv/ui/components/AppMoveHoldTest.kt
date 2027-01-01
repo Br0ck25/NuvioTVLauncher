@@ -2,12 +2,25 @@ package com.nuvio.tv.ui.components
 
 import android.graphics.Bitmap
 import android.view.KeyEvent
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.platform.ViewRootForTest
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -25,10 +38,19 @@ import com.nuvio.tv.core.apps.InstalledAppsViewModel
 import com.nuvio.tv.livetv.home.LiveTvHomeActions
 import com.nuvio.tv.livetv.home.LocalLiveTvHomeActions
 import com.nuvio.tv.ui.screens.apps.AppsScreen
+import com.nuvio.tv.ui.screens.home.AppMoveHolder
+import com.nuvio.tv.ui.screens.home.HeroCarouselRow
 import com.nuvio.tv.ui.screens.home.HomeSettingsDrawer
 import com.nuvio.tv.ui.screens.home.LayoutTestApp
+import com.nuvio.tv.ui.screens.home.ModernAppsRowEffects
+import com.nuvio.tv.ui.screens.home.ModernAppsRowState
+import com.nuvio.tv.ui.screens.home.ModernAppsRowTile
+import com.nuvio.tv.ui.screens.home.ModernCarouselItem
+import com.nuvio.tv.ui.screens.home.ModernPayload
 import com.nuvio.tv.ui.testing.asTelevision
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.asStable
+import com.nuvio.tv.ui.util.dpadVerticalFastScroll
 import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
@@ -139,7 +161,7 @@ class AppMoveHoldTest {
     fun `along the row on Home, to its end and back`() {
         show {
             CompositionLocalProvider(LocalLiveTvHomeActions provides LiveTvHomeActions(onHome = true)) {
-                Column(Modifier.fillMaxSize().padding(top = 40.dp)) { InstalledAppsHomeRow(48.dp, viewModel = model) }
+                Column(Modifier.fillMaxSize().homeKeys().padding(top = 40.dp)) { InstalledAppsHomeRow(48.dp, viewModel = model) }
             }
         }
         pickUp("App number 1")
@@ -147,6 +169,42 @@ class AppMoveHoldTest {
         assertEquals(29, place("App number 1"))
         hold(KeyEvent.KEYCODE_DPAD_LEFT, 14_000, "App number 1", sideways = true)
         assertEquals(0, place("App number 1"))
+    }
+
+    /** What Home does with a held arrow above its rows: it moves the highlight by itself, unless something is carried. */
+    @Composable
+    private fun Modifier.homeKeys() = dpadVerticalFastScroll(rememberScrollState(), resolveVerticalLanding = { null })
+
+    @Test
+    fun `along the row on Modern Home, to its end and back`() {
+        val move = AppMoveState()
+        show {
+            val shown by apps.collectAsState()
+            var target by remember { mutableIntStateOf(0) }
+            val list = rememberLazyListState()
+            val holder = remember { AppMoveHolder() }
+            val menu = remember { mutableStateOf<InstalledApp?>(null) }
+            val requesters = remember { mutableMapOf<Int, FocusRequester>() }
+            val items = shown.map { ModernCarouselItem(it.packageName, it.label, null, null, mockk(relaxed = true), ModernPayload.InstalledApp(it)) }
+            val row = ModernAppsRowState(HeroCarouselRow("apps", "Apps", 0, items.asStable()), model, move, menu, holder)
+            ModernAppsRowEffects(row, list) { _, index, _ -> target = index }
+            Column(Modifier.fillMaxSize().homeKeys().padding(top = 40.dp)) {
+                LazyRow(row.moveKeysModifier(list), list, PaddingValues(horizontal = 52.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    itemsIndexed(items, key = { _, item -> item.key }) { index, item ->
+                        ModernAppsRowTile(row, item.payload as ModernPayload.InstalledApp, target == index, requesters.getOrPut(index) { FocusRequester() }, { target = index }, 12.dp, 130.dp)
+                    }
+                }
+            }
+        }
+        tile("App number 1")[0].performSemanticsAction(SemanticsActions.RequestFocus)
+        pass(300)
+        compose.runOnUiThread { move.pickUp("app1") }
+        pass(300)
+        hold(KeyEvent.KEYCODE_DPAD_RIGHT, 14_000, "App number 1", sideways = true)
+        assertEquals(29, place("App number 1"))
+        hold(KeyEvent.KEYCODE_DPAD_LEFT, 14_000, "App number 1", sideways = true)
+        assertEquals(0, place("App number 1"))
+        compose.runOnUiThread { move.drop() }
     }
 
     @Test

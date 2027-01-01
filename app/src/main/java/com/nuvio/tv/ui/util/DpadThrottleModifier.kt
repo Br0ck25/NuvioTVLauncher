@@ -9,6 +9,7 @@ import androidx.compose.ui.composed
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.LocalFocusManager
+import com.nuvio.tv.ui.components.AppMoveState
 
 val LocalFastHorizontalNavigationEnabled = compositionLocalOf { false }
 
@@ -29,6 +30,7 @@ fun Modifier.dpadRepeatThrottle(
     val lastRepeatTime = remember { longArrayOf(0L) }
 
     onPreviewKeyEvent { event ->
+        if (AppMoveState.anyCarried) return@onPreviewKeyEvent false
         val native = event.nativeKeyEvent
         if (native.action == KeyEvent.ACTION_DOWN &&
             native.repeatCount > 0 &&

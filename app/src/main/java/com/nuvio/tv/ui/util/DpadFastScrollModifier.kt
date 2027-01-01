@@ -11,6 +11,7 @@ import androidx.compose.ui.composed
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
+import com.nuvio.tv.ui.components.AppMoveState
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicReference
 import kotlinx.coroutines.CancellationException
@@ -121,6 +122,7 @@ fun Modifier.dpadVerticalFastScroll(
     }
 
     onPreviewKeyEvent { event ->
+        if (AppMoveState.anyCarried) return@onPreviewKeyEvent false
         val native = event.nativeKeyEvent
         val kc = native.keyCode
         val isHoriz = kc == KeyEvent.KEYCODE_DPAD_LEFT ||
