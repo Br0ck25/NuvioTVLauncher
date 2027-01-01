@@ -86,6 +86,7 @@ import com.nuvio.tv.ui.screens.tmdb.TmdbEntityBrowseScreen
 import com.nuvio.tv.ui.screens.home.HeroBackdropState
 import androidx.compose.foundation.layout.size
 import com.nuvio.tv.ui.components.pageBackground
+import com.nuvio.tv.youtube.NuTubeLastPictureHost
 import com.nuvio.tv.youtube.NuTubePageCopy
 import com.nuvio.tv.youtube.playById
 import com.nuvio.tv.youtube.prefetchFirstContinueWatching
@@ -149,6 +150,7 @@ fun NuvioNavHost(
                 } }
                 DiscoverAskOverlay(navController)
                 NuTubePageCopy() // A phone's page while a video goes to that window
+                NuTubeLastPictureHost(navController) // A TV's nuTube video while its player closes
                 PipWindowHost() // The picture-in-picture window (nuTube, Live TV, cameras) over every page
                 TvLinkQuestionHost(navController) // A new phone asks to play here, over any video too
             }

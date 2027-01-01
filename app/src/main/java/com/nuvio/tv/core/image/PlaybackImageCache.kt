@@ -9,6 +9,12 @@ object PlaybackImageCache {
     /** Only native on-demand playback owns this temporary limit; browsing keeps its normal cache. */
     fun setOnDemandPlaying(playing: Boolean) = budget.setOnDemandPlaying(playing)
 
+    /** The next player keeps the pictures of the page it opens over, so that page comes back with them (nuTube on a TV). */
+    fun keepPagePictures() = budget.keepPagePictures()
+
+    /** Memory runs low: what was kept for the page under the player goes. */
+    fun letGoOfPage() = budget.letGoOfPage()
+
     internal fun trimForPlayback() = budget.trimForPlayback()
 
     // Attaching lazily avoids creating an ImageLoader merely to reduce its cache.
@@ -23,6 +29,8 @@ internal class PlaybackImageCacheBudget(
     private var compact = false
     private var previousMaxBytes: Long? = null
     private var appliedMaxBytes: Long? = null
+    private var keepPage = false
+    private var page: List<Pair<MemoryCache.Key, MemoryCache.Value>> = emptyList()
 
     init { require(playbackMaxBytes >= 0) }
 
@@ -39,8 +47,33 @@ internal class PlaybackImageCacheBudget(
         if (this.playing == playing) return
         this.playing = playing
         compact = false
-        if (playing) reduce() else restore()
+        if (playing) {
+            reduce()
+            if (keepPage) page = newest()
+        } else {
+            restore()
+            // Back among the others: the page under the player is being drawn.
+            cache?.let { cache -> page.forEach { (key, picture) -> if (cache[key] == null) cache[key] = picture } }
+            page = emptyList()
+        }
+        keepPage = false
     }
+
+    /** The pictures used last, up to [PAGE_BYTES]. The cache names its own first, oldest first, then ones it only still knows of. */
+    private fun newest(): List<Pair<MemoryCache.Key, MemoryCache.Value>> {
+        val cache = cache ?: return emptyList()
+        val size = cache.size
+        var seen = 0L
+        val own = cache.keys.asSequence().takeWhile { seen < size }.mapNotNull { key -> cache[key]?.let { seen += it.image.size; key to it } }.toList()
+        var left = PAGE_BYTES
+        return own.takeLastWhile { (_, picture) -> left -= picture.image.size; left >= 0 }
+    }
+
+    @Synchronized
+    fun keepPagePictures() { keepPage = true }
+
+    @Synchronized
+    fun letGoOfPage() { page = emptyList() }
 
     @Synchronized
     fun trimForPlayback() {
@@ -53,7 +86,11 @@ internal class PlaybackImageCacheBudget(
         cache.maxSize = limit
     }
 
-    private companion object { const val COMPACT_BYTES = 8L * 1024 * 1024 }
+    private companion object {
+        const val COMPACT_BYTES = 8L * 1024 * 1024
+        /** About two screens of nuTube's cards. */
+        const val PAGE_BYTES = 12L * 1024 * 1024
+    }
 
     private fun reduce() {
         val cache = cache ?: return
