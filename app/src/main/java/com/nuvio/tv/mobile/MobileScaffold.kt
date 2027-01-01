@@ -35,6 +35,7 @@ import androidx.navigation.NavHostController
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.DrawerItem
+import com.nuvio.tv.ui.components.pageBehind
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.theme.PieceTheme
 import com.nuvio.tv.domain.model.SkinPiece
@@ -154,11 +155,12 @@ fun MobileScaffold(
     val barStyle = MobileAppBar.style(androidx.compose.ui.platform.LocalContext.current)
     val look = androidx.compose.runtime.remember(barStyle) { BarLook(barStyle) }
     androidx.compose.runtime.LaunchedEffect(currentRoute, look) { look.grow(); look.lifted = false }
+    val behind = androidx.compose.runtime.remember { com.nuvio.tv.ui.components.PageBehind() }
     Box(Modifier.fillMaxSize()) {
         val baseRoute = currentRoute?.substringBefore('?')
         val liveFullNow by com.nuvio.tv.livetv.ui.LiveTvFullscreen.active.collectAsState()
         val topInset = androidx.compose.foundation.layout.WindowInsets.Companion.statusBars.asPaddingValues().calculateTopPadding()
-        Box(Modifier.fillMaxSize().then(if (barStyle == BarStyle.ADAPTIVE) Modifier.nestedScroll(look.follows) else Modifier)) {
+        Box(Modifier.fillMaxSize().then(if (barStyle == BarStyle.ADAPTIVE) Modifier.nestedScroll(look.follows) else Modifier).pageBehind(behind)) {
             // Each page keeps clear of the bar and the clock itself (mobilePage), so it doesn't change size as the bar goes.
             androidx.compose.runtime.CompositionLocalProvider(
                 LocalMobileBarRoom provides MobileBarRoom(if (liveFullNow) 0.dp else barHeight, topInset, liveFullNow, look.takeIf { barStyle.floats })
@@ -184,7 +186,7 @@ fun MobileScaffold(
             enter = androidx.compose.animation.fadeIn(com.nuvio.tv.ui.theme.NuvioMotion.mediumTween()),
             exit = androidx.compose.animation.fadeOut(com.nuvio.tv.ui.theme.NuvioMotion.mediumTween()), // With the page it belongs to
         ) {
-            androidx.compose.runtime.CompositionLocalProvider(LocalBarLook provides look) { Column(Modifier.onSizeChanged { barHeight = with(density) { it.height.toDp() } }) {
+            androidx.compose.runtime.CompositionLocalProvider(LocalBarLook provides look, com.nuvio.tv.ui.components.LocalPageBehind provides behind) { Column(Modifier.onSizeChanged { barHeight = with(density) { it.height.toDp() } }) {
                 val newTv = if (baseRoute == "home") rememberNewTv() else null
                 if (newTv != null) MobileTvFoundCard(newTv)
                 MobileOnTvBar(baseRoute, introduced = newTv != null)

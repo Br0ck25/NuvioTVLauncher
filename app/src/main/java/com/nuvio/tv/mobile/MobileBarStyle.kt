@@ -151,7 +151,7 @@ internal fun MobileBarRow(modifier: Modifier = Modifier, panel: Modifier = Modif
                 .widthIn(max = PILL_WIDTH)
                 .fillMaxWidth()
                 .then(panel)
-                .skinPanel(RoundedCornerShape(NuvioTheme.radii.full), kind = SkinPanelKind.RESTING)
+                .skinPanel(RoundedCornerShape(NuvioTheme.radii.full), kind = SkinPanelKind.BAR)
                 .pointerInput(Unit) { detectTapGestures { } } // Between its buttons a tap isn't for the page under it
                 .padding(NuvioTheme.spacing.xs),
             content = buttons,

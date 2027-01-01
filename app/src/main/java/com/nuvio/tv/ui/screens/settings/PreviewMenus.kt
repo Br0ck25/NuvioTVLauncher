@@ -72,6 +72,9 @@ import com.nuvio.tv.mobile.rememberMenuBlurs
 import com.nuvio.tv.ui.components.SkinPanelKind
 import com.nuvio.tv.ui.components.nuvioRowLook
 import com.nuvio.tv.ui.components.nuvioTileLook
+import com.nuvio.tv.ui.components.LocalPageBehind
+import com.nuvio.tv.ui.components.PageBehind
+import com.nuvio.tv.ui.components.pageBehind
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.screens.home.HomeQuickTile
 import com.nuvio.tv.ui.screens.home.HomeTopBarItem
@@ -122,8 +125,9 @@ internal fun MenuBarPreview(theme: ThemeSettingsUiState, modifier: Modifier) {
             page.animateScrollTo(0, tween(BAR_SCROLL_MS))
         }
     }
+    val behind = remember { PageBehind() }
     PreviewWindow(modifier, phone = true) {
-        Column(Modifier.fillMaxSize().verticalScroll(page, enabled = false).padding(start = NuvioTheme.spacing.lg, top = NuvioTheme.spacing.md), Arrangement.spacedBy(NuvioTheme.spacing.md)) {
+        Column(Modifier.fillMaxSize().pageBehind(behind).verticalScroll(page, enabled = false).padding(start = NuvioTheme.spacing.lg, top = NuvioTheme.spacing.md), Arrangement.spacedBy(NuvioTheme.spacing.md)) {
             PreviewText(stringResource(if (nuTube) R.string.button_mapper_page_nutube else R.string.continue_watching), MaterialTheme.typography.titleMedium)
             repeat(4) { line -> PreviewRow { repeat(4) { FilmCard(it + line, if (nuTube) 200.dp else 150.dp, if (nuTube) 112.dp else 86.dp) } } }
         }
@@ -131,7 +135,7 @@ internal fun MenuBarPreview(theme: ThemeSettingsUiState, modifier: Modifier) {
             val pages = (if (nuTube && own) listOf(0, 1, 3) else listOf(0, 1, 2, 3)).map { MENU_ICONS[it] to MENU_NAMES[it] } +
                 (Icons.Filled.Menu to if (nuTube && own) R.string.phone_app_menu else R.string.mobile_more)
             val shape = if (style.floats) CircleShape else RectangleShape
-            CompositionLocalProvider(LocalBarLook provides look) {
+            CompositionLocalProvider(LocalBarLook provides look, LocalPageBehind provides behind) {
                 MobileBarRow(Modifier.align(Alignment.BottomCenter).consumeWindowInsets(WindowInsets.navigationBars), Modifier.pointsTo(change, "style", "theme", "pages", shape = shape)) {
                     pages.forEachIndexed { i, (icon, name) -> MobileBarButton(rememberVectorPainter(icon), stringResource(name), i == 0, Modifier) }
                 }

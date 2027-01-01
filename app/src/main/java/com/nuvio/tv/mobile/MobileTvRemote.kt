@@ -277,7 +277,7 @@ internal fun MobileTvFoundCard(tv: NearbyTv) {
 @Composable
 internal fun TvFoundCard(name: String, onConnect: () -> Unit, onNotNow: () -> Unit) {
     Column(
-        Modifier.fillMaxWidth().padding(NuvioTheme.spacing.md).skinPanel(RoundedCornerShape(NuvioTheme.radii.lg), kind = SkinPanelKind.IN_PAGE).padding(NuvioTheme.spacing.lg),
+        Modifier.fillMaxWidth().padding(NuvioTheme.spacing.md).skinPanel(RoundedCornerShape(NuvioTheme.radii.lg), kind = SkinPanelKind.BAR).padding(NuvioTheme.spacing.lg),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md), verticalAlignment = Alignment.CenterVertically) {
@@ -321,7 +321,7 @@ internal fun OnTvBar(state: PhoneTvState, onHide: () -> Unit, onOpen: () -> Unit
     val floats = LocalBarLook.current.style.floats
     Row(
         (if (floats) Modifier.padding(start = NuvioTheme.spacing.lg, end = NuvioTheme.spacing.lg, bottom = NuvioTheme.spacing.sm).fillMaxWidth()
-            .skinPanel(androidx.compose.foundation.shape.RoundedCornerShape(NuvioTheme.radii.xl), kind = SkinPanelKind.RESTING)
+            .skinPanel(androidx.compose.foundation.shape.RoundedCornerShape(NuvioTheme.radii.xl), kind = SkinPanelKind.BAR)
         else Modifier.fillMaxWidth().skinPanel(RectangleShape, border = null, kind = SkinPanelKind.IN_PAGE)).clickable(role = Role.Button, onClick = onOpen)
             .heightIn(min = TV_BAR_HEIGHT).padding(start = NuvioTheme.spacing.lg, end = NuvioTheme.spacing.sm),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),

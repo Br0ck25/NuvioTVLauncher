@@ -69,7 +69,7 @@ Every surface in that list changes with it. If the new theme needs something no 
 | Drawing | Use |
 |---|---|
 | A dialog or a menu | `NuvioDialog`, `NuvioMenuDialog` (`docs/THEME.md`) |
-| The body of any other panel | `Modifier.skinPanel(shape, …)` with its `kind`: `FLOATING` over a page, `OVER_VIDEO` beside a picture that plays, `RESTING` for what stays on screen, `IN_PAGE` for part of a page |
+| The body of any other panel | `Modifier.skinPanel(shape, …)` with its `kind`: `FLOATING` over a page, `OVER_VIDEO` beside a picture that plays, `RESTING` for what stays on screen, `BAR` for a bar that a page scrolls under (it blurs the page live: give the page `pageBehind` and the bar `LocalPageBehind`, `LiveGlass.kt`), `IN_PAGE` for part of a page |
 | A card or tile in a page | `Modifier.skinCard(shape, fill)`, never `clip` and `background` by hand |
 | A highlighted button, row or tile | `skinFocusFill(…)` for its fill and `skinControlRing(…)` for its edge. Posters and other artwork keep `NuvioTheme.focusRing` |
 | Rows and tiles set into a card | `NuvioTheme.colors.Inset` |

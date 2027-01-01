@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
@@ -27,6 +28,9 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import com.nuvio.tv.ui.components.LocalPageBehind
+import com.nuvio.tv.ui.components.PageBehind
+import com.nuvio.tv.ui.components.pageBehind
 import kotlin.math.roundToInt
 
 /*
@@ -107,9 +111,10 @@ fun MobileFootedPage(foot: (@Composable () -> Unit)?, modifier: Modifier = Modif
             onDispose { lift.foot = 0 }
         }
     }
+    val behind = remember { PageBehind() }
     Box(modifier.fillMaxSize()) {
-        Box(Modifier.fillMaxSize().padding(bottom = if (under) 0.dp else with(LocalDensity.current) { height.toDp() })) { content() }
-        if (foot != null) Box(Modifier.align(Alignment.BottomCenter).standsOnBar().onSizeChanged { height = it.height }) { foot() }
+        Box(Modifier.fillMaxSize().pageBehind(behind).padding(bottom = if (under) 0.dp else with(LocalDensity.current) { height.toDp() })) { content() }
+        if (foot != null) Box(Modifier.align(Alignment.BottomCenter).standsOnBar().onSizeChanged { height = it.height }) { CompositionLocalProvider(LocalPageBehind provides behind, content = foot) }
     }
 }
 

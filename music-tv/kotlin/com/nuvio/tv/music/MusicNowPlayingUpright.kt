@@ -62,6 +62,7 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.components.SkinPanelKind
 import com.nuvio.tv.core.util.knownText
 import com.nuvio.tv.mobile.MobileSheet
 import com.nuvio.tv.mobile.MobileSheetRow
@@ -251,7 +252,7 @@ private fun SungNow(lyrics: MusicLyricsViewModel.State?, positionMs: Long, onCli
 internal fun MusicMiniPlayer(playback: MusicPlayerStore.State, onOpen: () -> Unit, onStopAndClear: () -> Unit) {
     val song = playback.song ?: return
     Row(
-        Modifier.padding(horizontal = 12.dp, vertical = 6.dp).fillMaxWidth().musicPanel()
+        Modifier.padding(horizontal = 12.dp, vertical = 6.dp).fillMaxWidth().musicPanel(kind = SkinPanelKind.BAR)
             .combinedClickable(role = Role.Button, onClickLabel = stringResource(R.string.music_p2_open), onLongClick = onStopAndClear, onClick = onOpen)
             .padding(start = 8.dp, top = 6.dp, bottom = 6.dp, end = 6.dp),
         Arrangement.spacedBy(12.dp), Alignment.CenterVertically

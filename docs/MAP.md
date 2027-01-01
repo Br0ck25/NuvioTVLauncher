@@ -920,6 +920,7 @@ shared helpers: `docs/HELPERS.md`.
 - `InstalledAppsHomeRow.kt`: InstalledAppsHomeRow()
 - `LauncherLogo.kt`: LAUNCHER_LOGO_WIDTH_FRACTION, LauncherLogo(), launcherLogoPng()
 - `LauncherSetupState.kt`: LauncherSetupState, rememberLauncherSetupState()
+- `LiveGlass.kt`: PageBehind, LocalPageBehind, pageBehind(), liveGlass()
 - `LongListJumps.kt`: LongListJumps, rememberLongListJumps()
 - `MenuButton.kt`: MenuButton(), MenuButtonSpot, LocalShowsName
 - `MenuHomeIcon.kt`: MenuHomeIcon
@@ -2054,6 +2055,7 @@ shared helpers: `docs/HELPERS.md`.
 - `BackdropFacesTest.kt`: BackdropFacesTest
 - `BackdropFocusTest.kt`: BackdropFocusTest
 - `BoxRemoteTest.kt`: BoxRemoteTest
+- `GlassBarBlurTest.kt`: GlassBarBlurTest
 - `MenuBlursTest.kt`: MenuBlursTest
 - `MenuPillRoomTest.kt`: MenuPillRoomTest
 - `MobileAppBarTest.kt`: MobileAppBarTest

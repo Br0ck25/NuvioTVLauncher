@@ -48,6 +48,7 @@ Everything since 1.3.0-beta.3.
 - Themes & Look on phones: the menu bar styles are on the Menu Bar page with a line on what each does, and the preview acts out Adaptive: the page scrolls, the names fade and the bar shrinks.
 - Themes & Look: the preview shows a Guide & Sports Background in stronger colors with its name, and Episode Options Overlay is now Episode Menu Background, with a clearer preview.
 - Your Custom Color and Your Custom Gradient are laid out for a phone.
+- Glass theme: the phone's floating menu bar, the bar that connects to your TV and the small music player blur what scrolls under them, like the other glass panels, and so does the closed side menu on a TV. Before Android 12 they are nearly solid instead.
 - Themes & Look on phones: the theme you pick shows in one big picture, with what sets it apart in a few words, and the other themes small under it.
 - App Icon & Banner: with "LAUNCHER Follows Icon Color" on, the preview and the logo in the menu show the color at once.
 - Live TV & Sports look, on phones: the background, darkness and size no longer jump to another place as you tap through them, and settings that do nothing on an upright phone are left out.
