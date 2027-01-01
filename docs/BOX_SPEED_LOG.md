@@ -206,8 +206,9 @@ Seconds: the middle one, with the lowest and highest in brackets. nuTube videos 
 
 - Over 5 s or never: 2 of the unchanged code's starts (one never came, one had its decoder at 5.30 s), 1 of this branch's (decoder at
   1.06 s, but no picture before 5.43 s, see "Still open").
-- Another channel after 1 s: 2 of the 8 unchanged starts gave no time, so its numbers are of 6. Pictures kept coming in both, but the
-  log has no decoder reset after the key, which the script counts from: whether they were slow isn't known.
+- Another channel after 1 s: 2 of the 8 unchanged starts gave no time, so its numbers are of 6. Neither was a slow channel: the test
+  server saw only the channel already starting asked for. The guide had opened with the highlight on its first channel instead of the
+  one playing, or OK came before Down had moved it: see 1bbaea7585 under "Decisions". The script now waits 0.6 s between the two.
 - These are for the build of 811a33c95c. The guide fix came after it; on the final build one start each gave 0.92, 1.65 and 2.36 s
   (measured the old way, so to a blank or a picture).
 - **The lookup of over 13 s, explained.** Each lookup waited for YouTube's player script, and a version the app hasn't seen takes the
@@ -219,6 +220,52 @@ Seconds: the middle one, with the lowest and highest in brackets. nuTube videos 
 - S-08 and S-09 stay.
 - "Opens the guide and waits for its own channel" gave no usable times: the test closes the app while a channel starts, and the app
   then rightly doesn't start that channel by itself.
+
+### With Performance Mode off, and series
+
+Same day, TiVo, both compiled the same way, in turns. Seconds from OK to the first real picture: the middle one, lowest and highest in
+brackets. "Before the fix" is the build of a526c4c19d, "now" the one of 39d7556832 (six starts, not in turns with the others).
+
+| Start, Performance Mode off | Starts each | Unchanged | Before the fix | Now |
+|---|---|---|---|---|
+| nuTube, fresh start, first card at once | 8 | 7.59 [6.69-none] | 8.23 [4.90-10.12] | 4.05 [1.20-19.60] |
+| after 3 s | 8 | 4.66 [4.06-none] | 6.25 [3.51-7.40] | 3.64 [2.73-5.71] |
+| after 8 s | 8 | 3.70 [3.18-none] | 3.58 [3.35-3.88] | |
+| after 15 s | 8 | 4.29 [3.20-4.62] | 3.34 [3.13-4.85] | |
+| 3 s on the card, then OK | 8 | 1.24 [0.90-1.50] | 1.00 [0.93-1.33] | |
+| the next video right after the first | 8 | 1.80 [1.04-2.74] | 1.71 [0.98-3.48] | |
+| a resumed video | 8 | 1.48 [1.14-2.01] | 1.10 [0.95-1.23] | |
+| film, Play on its title page | 6 | 4.00 [3.28-5.39] | 3.60 [2.53-5.09] | |
+| series, Play on its title page | 6 | 4.07 [3.77-4.35] | 2.88 [2.74-3.02] | |
+| another channel, 1 s / 6 s after the guide opened | 6 | 0.47 / 0.46 | 0.46 / 0.45 | |
+
+- "none": four unchanged starts had no picture when the script stopped looking, after about 12 s. The app was still waiting before its
+  question to YouTube; why isn't known.
+- **After 3 s was slower, through 59167bba40, and is fixed (39d7556832).** The token wasn't ready yet, so a video resumed past its first
+  minute started on links YouTube refuses: 5 of 8 starts, none of the unchanged code's. Such a video now waits for the token. None of
+  the 26 starts timed since was refused.
+- Two of the "now" starts took 18.7 and 19.6 s: YouTube's player script was a version the box hadn't seen (see above). The second
+  question after a refusal needs that script as well.
+- **Next Episode:** nine unchanged 6.45 [6.08-8.14], eleven of this branch 7.05 [6.13-7.98], both settings together. The player is made
+  after about 4.5 s in both; what differs is how fast the stream's server answers, quick or slow on either build.
+- **The same two starts with Performance Mode on.** The token waited until the remote had been still for 5 s, so that fix alone gave 6.58
+  [1.38-6.90] at once and 4.58 [2.06-6.30] after 3 s (three each). Now it is made as soon as the highlight rests on a video that will
+  need it: 4.08 [1.42-7.34] and 3.68 [3.11-5.09] (four each). Unchanged code, earlier that day: at once, playing for good after 5.2 to
+  7.8 s (four); after 3 s, decoder made at 3.63 (eight), against 3.39 now.
+- **Series with Performance Mode on**, three each: Play 3.98 [3.78-4.06] / 2.88 [2.76-2.89].
+
+| Buttons and pages, Performance Mode off | Unchanged | This branch |
+|---|---|---|
+| Press to picture, middle: Home / Settings / Sports / nuTube, ms | 72 / 105 / 142 / 66 | 72 / 70 / 108 / 64 |
+| Press to picture, guide (two rounds), ms | 83, 96 | 91, 91 |
+| Longest freeze, arrow held on Home / Down held in the guide, ms | 68 / 69 | 76 / 28 |
+| Guide opened from Home (two rounds), ms | 361, 382 | 392, 345 |
+| Cold start, TotalTime, ms | 1467 | 1508 |
+| OK on the profile to a full Home, ms | 2153 | 1795 |
+
+- One round of three runs each (the guide two), fewer than with Performance Mode on: James asked for a shorter run.
+- Longest freeze opening a page from the side menu: nuTube's web engine 383 / 390 ms; it now comes after the first cards, not among them.
+- Looks, side by side: Home, expanding posters, panels, guide and title page the same. No trailer played in the pictures of either build.
 
 ### Looks and layouts
 
@@ -248,16 +295,16 @@ Seconds: the middle one, with the lowest and highest in brackets. nuTube videos 
 
 ### Still open (in the unchanged code too, left alone)
 
-- **A nuTube video resumed past its first minute, picked first after a fresh start, stops for 3 to 4 s.** YouTube refuses the links of
-  the quick client (VISIONOS, no token) beyond about a minute, and the app fetches new ones. Seen in 4 of 4 tries on either build;
-  playing for good after 5.2, 6.7, 7.2 and 7.8 s on the unchanged code, 4.9, 4.9, 6.3 and 6.5 on this one. The start with no
-  picture before 5.43 s is this. The table's times don't show it: the decoder starts first.
+- A nuTube video resumed past its first minute, picked first after a fresh start, stopped for 3 to 4 s in the unchanged code: fixed in
+  39d7556832. On a player script the box hasn't seen it still takes up to 20 s.
 - After Back from hours ahead the guide's left edge can sit an hour or more before now, with the highlight in its place.
 - On the phone, "Press OK to open Live TV settings" on an empty guide does nothing when tapped.
 
 ## Decisions
 
 - Guide: Back from hours ahead, and a new group picked from there, keep the highlight (a526c4c19d). Not a speed change, and noticeable.
+- Guide: when the last channel starts by itself just after the guide opened, the highlight goes to it, unless it was moved (1bbaea7585).
+  It stayed on the first channel now and then, in the unchanged code too; making the player later (170c72eb0d) may have made it more common.
 
 ## Not tested
 

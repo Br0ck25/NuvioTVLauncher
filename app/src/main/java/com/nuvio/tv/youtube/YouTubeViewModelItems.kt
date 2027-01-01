@@ -94,9 +94,12 @@ internal fun YouTubeViewModel.resolveBlocking(
     plain: Boolean = false,
     turn: LookupTurn = LookupTurn(wanted = true)
 ): YtPlayable = LOOKUPS.take(turn) {
-    val withoutTv = startsWithoutTv(plain, wantsTvSound(), service.isWarmedUp())
+    val withoutTv = startsWithoutTv(plain, wantsTvSound(), service.isWarmedUp(), farIn = turn.wanted && resumesFarIn(videoId))
     resolveLocked(videoId, title, thumbnail, plain || withoutTv || NuTubeSabr.isOff(), turn)
-        .copy(stopgap = withoutTv).also { if (withoutTv) warmUpLater() }
+        .copy(stopgap = withoutTv).also {
+            // Looked up ahead, and it will need the TV client when opened: made ready now, not once the remote has been still
+            if (withoutTv) { if (!turn.wanted && resumesFarIn(videoId)) warmUpTv() else warmUpLater() }
+        }
 }
 
 /** 5.1 or Dolby sound is preferred: only the TV clients have it. */
@@ -105,8 +108,15 @@ internal fun YouTubeViewModel.wantsTvSound() = YouTubeSettings.audioPreference(c
 /**
  * Whether a lookup that could ask the TV client asks for plain streams instead, as it isn't [warmedUp]: VISIONOS answers those without
  * a token, so the first video doesn't wait for one. Not when 5.1 or Dolby sound is preferred ([tvSound]): only the TV clients have it.
+ * Nor for a video that goes on [farIn]: YouTube refuses those links there, and asking twice takes longer than the token.
  */
-internal fun startsWithoutTv(plain: Boolean, tvSound: Boolean, warmedUp: Boolean): Boolean = !plain && !tvSound && !warmedUp
+internal fun startsWithoutTv(plain: Boolean, tvSound: Boolean, warmedUp: Boolean, farIn: Boolean = false): Boolean =
+    !plain && !tvSound && !warmedUp && !farIn
+
+/** Whether [videoId] goes on from a place beyond what YouTube gives out to a client without a token, about its first minute. */
+private fun YouTubeViewModel.resumesFarIn(videoId: String): Boolean =
+    (com.nuvio.tv.livetv.record.RecordingResume.load(context, YouTubeProgress.ID_PREFIX + videoId)?.first ?: 0L) > WITHOUT_TOKEN_MS
+private const val WITHOUT_TOKEN_MS = 50_000L
 
 /** Gets the TV client ready for the next video, once this one has had time to start: BotGuard, which makes the token, needs the main thread. */
 private fun YouTubeViewModel.warmUpLater() {
@@ -282,7 +292,7 @@ internal fun YouTubeViewModel.lookupById(id: String, title: String, thumbnail: S
         resolvedAudioPrefVersion = prefVersion
     }
     val key = lookupKey(id, plain)
-    resolved[key]?.takeIf { if (wanted) it.isFresh else hasLinks(key) }?.let { return CompletableDeferred(Result.success(it)) }
+    resolved[key]?.takeIf { if (wanted) it.isFresh && !(it.stopgap && resumesFarIn(id)) else hasLinks(key) }?.let { return CompletableDeferred(Result.success(it)) }
     // A cancelled one still ending isn't shared: whoever asks now would get its cancellation
     val lookup = checkNotNull(inflight.compute(key) { _, running ->
         running?.takeUnless { it.result.isCancelled } ?: newLookup(key, id, title, thumbnail, plain)
