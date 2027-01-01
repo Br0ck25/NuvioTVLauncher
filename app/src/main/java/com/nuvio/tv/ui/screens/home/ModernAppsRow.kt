@@ -2,7 +2,6 @@ package com.nuvio.tv.ui.screens.home
 
 import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -19,9 +18,11 @@ import com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY
 import com.nuvio.tv.core.apps.InstalledApp
 import com.nuvio.tv.core.apps.InstalledAppsViewModel
 import com.nuvio.tv.ui.components.AppMoveState
+import com.nuvio.tv.ui.components.FollowCarried
 import com.nuvio.tv.ui.components.InstalledAppActionsDialog
 import com.nuvio.tv.ui.components.InstalledAppCard
 import com.nuvio.tv.ui.components.appMoveKeys
+import com.nuvio.tv.ui.components.bringWhole
 import com.nuvio.tv.ui.components.clampedStep
 import com.nuvio.tv.ui.components.rememberAppMoveState
 
@@ -150,16 +151,8 @@ internal fun ModernAppsRowEffects(
         if (appMove.carrying == null || carriedAppIndex < 0) return@LaunchedEffect
         // The row's focus index follows the app (it is where the carried tile is now).
         onRowItemFocused(row.key, carriedAppIndex, false)
-        // Keep it on screen with one smooth scroll by however much of it sticks out.
-        val info = rowListState.layoutInfo
-        val item = info.visibleItemsInfo.firstOrNull { it.index == carriedAppIndex }
-        val end = info.viewportEndOffset - info.afterContentPadding
-        when {
-            item == null -> rowListState.scrollToItem(carriedAppIndex)
-            item.offset + item.size > end -> rowListState.animateScrollBy((item.offset + item.size - end).toFloat())
-            item.offset < info.viewportStartOffset -> rowListState.animateScrollBy((item.offset - info.viewportStartOffset).toFloat())
-        }
     }
+    FollowCarried(appMove, carriedAppIndex, bring = { rowListState.bringWhole(it) })
 }
 
 /** One app in the Apps row. */

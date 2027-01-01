@@ -60,27 +60,9 @@ fun InstalledAppsHomeRow(
     // composed (off the row's edge) the highlight was lost and the D-pad did nothing, so moving seemed to freeze.
     val requesters = remember { mutableMapOf<String, androidx.compose.ui.focus.FocusRequester>() }
     val carriedIndex = apps.indexOfFirst { it.packageName == move.carrying }
-    androidx.compose.runtime.LaunchedEffect(move.carrying, carriedIndex) {
-        val pkg = move.carrying ?: return@LaunchedEffect
-        if (carriedIndex < 0) return@LaunchedEffect
-        val info = listState.layoutInfo
-        val visible = info.visibleItemsInfo
-        val shown = visible.firstOrNull { it.index == carriedIndex }
-        val fullyVisible = shown != null && shown.offset >= info.viewportStartOffset &&
-            shown.offset + shown.size <= info.viewportEndOffset - info.afterContentPadding
-        if (!fullyVisible) {
-            when {
-                visible.isEmpty() || carriedIndex < visible.first().index -> listState.animateScrollToItem(carriedIndex)
-                else -> listState.animateScrollToItem((carriedIndex - (visible.size - 1)).coerceAtLeast(0))
-            }
-        }
-        repeat(6) {
-            if ((requesters.getOrPut(pkg) { androidx.compose.ui.focus.FocusRequester() }).tryRequestFocus()) {
-                return@LaunchedEffect
-            }
-            kotlinx.coroutines.delay(40)
-        }
-    }
+    FollowCarried(move, carriedIndex, bring = { listState.bringWhole(it) }, focus = {
+        move.carrying?.let { pkg -> requesters.getOrPut(pkg) { androidx.compose.ui.focus.FocusRequester() }.focusSoon() }
+    })
     // "Go to Apps Row" button action: the first app takes the focus once the row is on screen.
     val jumpNonce by com.nuvio.tv.ui.screens.home.AppsRowJump.nonce.collectAsStateWithLifecycle()
     val firstPackage = apps.firstOrNull()?.packageName

@@ -11,6 +11,10 @@ to change a line, change the KDoc.
 - `AppIconChoiceDialog.kt`
   - `AppIconChoiceDialog()`: "Change icon" for one app: pick from Nuvio Launcher Icons, follow the icon pack, use the app's own icon, pick an image from the in-app picture browser, or pi...
   - `ownPackDownloadText()`: What the button of Nuvio Launcher Icons says while the pack isn't installed: Download, how far it is, or that it failed.
+- `AppMoveFollow.kt`
+  - `FollowCarried()`: Keeps what [move] carries whole on screen after each step, [index] being its place in the list, then lets a held button take the next step.
+  - `focusSoon()`: Asks for the focus until the tile is there to take it (one that was off screen needs a moment).
+  - `bringWhole()`: The same for a grid that scrolls up and down.
 - `AppMoveMode.kt`
   - `AppMoveState`: Moving an app the way Projectivy does: "Move" in the app's menu picks it up, the D-pad carries it along the row (or grid), and OK or Back puts it down where...
   - `rememberAppMoveState()`

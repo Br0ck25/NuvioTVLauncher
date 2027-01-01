@@ -45,15 +45,18 @@ import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -288,19 +291,40 @@ private fun TeamsPane(vm: SportsViewModel, sport: Sport, leagues: List<League>, 
         }
         Spacer(Modifier.height(12.dp))
         // ---- its teams
-        val teams by produceState<List<TeamInfo>?>(null, league.id) {
+        var tries by remember(league.id) { mutableIntStateOf(0) }
+        var failed by remember(league.id) { mutableStateOf(false) }
+        val teams by produceState<List<TeamInfo>?>(null, league.id, tries) {
             value = null
             // A short wait, so moving along the leagues doesn't fetch every one passed.
             delay(300)
-            value = runCatching { vm.teams(league) }.getOrDefault(emptyList()).sortedBy { it.name.lowercase() }
+            value = try {
+                vm.teams(league).sortedBy { it.name.lowercase() }.also { failed = false }
+            } catch (e: java.io.IOException) {
+                failed = true
+                emptyList()
+            }
         }
         val list = teams
         val columns = teamColumns()
+        val grid = remember { FocusRequester() }
+        LaunchedEffect(list) {
+            // Try Again worked: its button is gone, so the first team takes the highlight.
+            if (tries > 0 && !failed && !list.isNullOrEmpty()) {
+                withFrameNanos { }
+                runCatching { grid.requestFocus() }
+            }
+        }
         when {
-            list == null -> MuiText(stringResource(R.string.mfo_loading_teams), size = 16, color = Mui.Dim, modifier = Modifier.padding(4.dp))
-            list.isEmpty() -> MuiText(stringResource(R.string.mfo_no_teams), size = 16, color = Mui.Dim, maxLines = 2, modifier = Modifier.padding(4.dp))
+            list == null && !failed -> MuiText(stringResource(R.string.mfo_loading_teams), size = 16, color = Mui.Dim, modifier = Modifier.padding(4.dp))
+            failed -> Column(Modifier.padding(4.dp)) {
+                // Stays while it tries again, so the remote's highlight isn't lost.
+                MuiText(stringResource(if (list == null) R.string.mfo_loading_teams else R.string.sportsui_teams_failed), size = 16, color = Mui.Dim, maxLines = 2)
+                Spacer(Modifier.height(12.dp))
+                MuiPill(stringResource(R.string.launcher_safe_mode_try_again), false, small = true, onClick = { tries++ })
+            }
+            list.isNullOrEmpty() -> MuiText(stringResource(R.string.mfo_no_teams), size = 16, color = Mui.Dim, maxLines = 2, modifier = Modifier.padding(4.dp))
             else -> LazyColumn(
-                Modifier.fillMaxSize().focusGroup(),
+                Modifier.fillMaxSize().focusRequester(grid).focusGroup(),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
                 contentPadding = PaddingValues(start = 4.dp, end = 4.dp, top = 4.dp, bottom = 60.dp),
             ) {

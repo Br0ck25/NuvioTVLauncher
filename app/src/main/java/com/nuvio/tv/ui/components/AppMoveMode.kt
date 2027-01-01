@@ -33,6 +33,23 @@ class AppMoveState {
     fun drop() {
         carrying = null
         armed = false
+        steppedAt = 0L
+    }
+
+    /** Whether the list says when a step has landed ([landed]); only then does a held button wait for it. */
+    internal var followed = false
+
+    // When the last step was taken, 0 once the list shows it.
+    private var steppedAt = 0L
+
+    /** The list shows the last step, scrolled to where the app is now. */
+    internal fun landed() { steppedAt = 0L }
+
+    /** A fresh press always steps. A held one waits until the last step is on screen (never longer than [STEP_WAIT_MS]). */
+    internal fun takeStep(held: Boolean, now: Long): Boolean {
+        if (held && followed && steppedAt != 0L && now - steppedAt < STEP_WAIT_MS) return false
+        steppedAt = now
+        return true
     }
 
     internal var step: ((Int) -> Unit)? = null
@@ -51,6 +68,8 @@ class AppMoveState {
 
     internal fun arm() { armed = true }
     internal fun isArmed() = armed
+
+    private companion object { const val STEP_WAIT_MS = 600L }
 }
 
 @Composable
@@ -71,11 +90,12 @@ fun Modifier.appMoveKeys(
     if (state.carrying == null) return@onPreviewKeyEvent false
     val native = event.nativeKeyEvent
     val down = native.action == AndroidKeyEvent.ACTION_DOWN
+    fun step(by: Int) { if (state.takeStep(native.repeatCount > 0, native.eventTime)) onStep(by) }
     when (native.keyCode) {
-        AndroidKeyEvent.KEYCODE_DPAD_LEFT -> { if (down) onStep(-1); true }
-        AndroidKeyEvent.KEYCODE_DPAD_RIGHT -> { if (down) onStep(1); true }
-        AndroidKeyEvent.KEYCODE_DPAD_UP -> { if (down && rowSize() > 1) onStep(-rowSize()); true }
-        AndroidKeyEvent.KEYCODE_DPAD_DOWN -> { if (down && rowSize() > 1) onStep(rowSize()); true }
+        AndroidKeyEvent.KEYCODE_DPAD_LEFT -> { if (down) step(-1); true }
+        AndroidKeyEvent.KEYCODE_DPAD_RIGHT -> { if (down) step(1); true }
+        AndroidKeyEvent.KEYCODE_DPAD_UP -> { if (down && rowSize() > 1) step(-rowSize()); true }
+        AndroidKeyEvent.KEYCODE_DPAD_DOWN -> { if (down && rowSize() > 1) step(rowSize()); true }
         AndroidKeyEvent.KEYCODE_DPAD_CENTER,
         AndroidKeyEvent.KEYCODE_ENTER,
         AndroidKeyEvent.KEYCODE_NUMPAD_ENTER,

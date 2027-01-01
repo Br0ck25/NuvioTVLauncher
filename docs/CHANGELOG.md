@@ -664,6 +664,9 @@ Everything since 1.3.0-beta.3.
 - Time Limits is translated into all of the app's languages.
 - Phones, and tablets held upright: the pictures behind Discover, Your Taste, Your Stats and a title's page are sharp. They were enlarged from small copies. Your Taste's is sharper on the TV too.
 - Phones: the button from Your Stats back to Your Taste is beside the page's name, instead of past the end of the row.
+- Moving an app with the button held down keeps it on screen and takes it as far as you hold. It used to vanish from the row and come back only a place or two away.
+- Sports: when a league's teams can't be loaded, the follow page says so and has Try Again. It used to say the league had no teams, for up to a week.
+- Google TV: Gemini's answers stay on screen. With the Home button override on, Nuvio opened over them.
 
 ## 1.3.0-beta.3
 

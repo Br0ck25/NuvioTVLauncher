@@ -342,10 +342,11 @@ class InstalledAppsRepository @Inject constructor(
     /**
      * Moves [app] one place earlier (-1) or later (+1) in the list as it is shown now. With [skipHidden] (the Home
      * row) the app swaps places with the next app that is shown there, not with a hidden one in between.
+     * Counted from the saved order: the list on screen is a moment behind, so with the button held most steps were lost.
      */
     fun move(shown: List<InstalledApp>, app: InstalledApp, delta: Int, skipHidden: Boolean = false, skipHiddenOnPage: Boolean = false) {
         val hidden = shown.filter { (skipHidden && it.hidden) || (skipHiddenOnPage && it.hiddenOnPage) }.map { it.packageName }.toSet()
-        val updated = AppOrder.move(shown.map { it.packageName }, app.packageName, delta, hidden) ?: return
+        val updated = AppOrder.move(AppOrder.apply(shown, savedOrder.value).map { it.packageName }, app.packageName, delta, hidden) ?: return
         prefs.edit().putString(KEY_ORDER, AppOrder.encode(updated)).apply()
         savedOrder.value = updated
     }

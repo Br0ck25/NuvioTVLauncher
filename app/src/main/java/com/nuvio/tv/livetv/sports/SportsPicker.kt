@@ -152,7 +152,7 @@ fun SportsPicker(viewModel: SportsViewModel, onClose: () -> Unit) {
 
     val teams by produceState<List<TeamInfo>?>(null, league?.id) {
         value = null
-        value = league?.let { if (it.espnPath != null || it.id.startsWith("tsdb/")) viewModel.teams(it) else emptyList() }.orEmpty()
+        value = league?.let { if (it.espnPath != null || it.id.startsWith("tsdb/")) runCatching { viewModel.teams(it) }.getOrDefault(emptyList()) else emptyList() }.orEmpty()
     }
     // Search: every team in every league (loaded as needed, then saved for a week).
     val searchResults by produceState<List<TeamInfo>?>(null, query) {

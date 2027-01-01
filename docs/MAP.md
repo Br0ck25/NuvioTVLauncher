@@ -214,6 +214,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AdbServiceWatcher.kt`: AdbServiceWatcher
 - `AppForceStop.kt`: AppForceStop
 - `AppsKeyStore.kt`: AppsKeyStore
+- `AssistantScreen.kt`: AssistantScreen
 - `ButtonActionExecutor.kt`: ActionExecutionResult, ForegroundButtonActionHandler, ButtonActionPlatformBridge, AndroidButtonActionPlatformBridge, ButtonActionExecutor
 - `ButtonCaptureController.kt`: CapturedButtonInfo, ButtonCaptureState, ButtonCaptureController
 - `ButtonKeyEventHandler.kt`: ButtonMapperEntryPoint, ButtonKeyEventHandler
@@ -741,6 +742,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SportsSpreads.kt`: SportsSpreads
 - `SportsStrings.kt`: SportsStrings, sportsText()
 - `SportsSwitches.kt`: SportsSwitches
+- `SportsTeamLists.kt`: loadTeamList()
 - `SportsType.kt`: SportsType
 
 ## tv/livetv/sync
@@ -912,6 +914,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AppBackgroundDialog.kt`: AppBackgroundDialog()
 - `AppIconChoiceDialog.kt`: AppIconChoiceDialog(), ownPackDownloadText()
+- `AppMoveFollow.kt`: FollowCarried(), focusSoon(), bringWhole()
 - `AppMoveMode.kt`: AppMoveState, rememberAppMoveState(), appMoveKeys(), clampedStep()
 - `BrandGradientBackground.kt`: brandGradientBackground(), promoGlowBackground()
 - `ButtonNames.kt`: ButtonName(), ButtonNames, LocalButtonNames, showsName(), ButtonNameLine()
@@ -1686,6 +1689,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AccessibilityTreeGateTest.kt`: AccessibilityTreeGateTest
 - `AccessibilityWatchdogBackoffTest.kt`: AccessibilityWatchdogBackoffTest
+- `AssistantScreenTest.kt`: AssistantScreenTest
 - `ButtonActionExecutorTest.kt`: ButtonActionExecutorTest
 - `ButtonMapperExtraActionsTest.kt`: ButtonMapperExtraActionsTest
 - `ButtonMappingEngineTest.kt`: FakeButtonGestureScheduler, ButtonMappingEngineTest
@@ -2010,6 +2014,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SportsSpreadsTest.kt`: SportsSpreadsTest
 - `SportsSwitchesTest.kt`: SportsSwitchesTest
 - `SportsTableMovesTest.kt`: SportsTableMovesTest
+- `SportsTeamListsTest.kt`: SportsTeamListsTest
 
 ## app/src/test/java/com/nuvio/tv/livetv/startup
 
@@ -2135,6 +2140,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/components
 
+- `AppMoveHoldTest.kt`: AppMoveHoldTest
 - `CardFitTest.kt`: CardFitTest
 - `DarkLogosTest.kt`: DarkLogosTest
 - `DropDownMenusTest.kt`: DropDownMenusTest, picture()

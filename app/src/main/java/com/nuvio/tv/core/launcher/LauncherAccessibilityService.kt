@@ -231,6 +231,7 @@ class LauncherAccessibilityService : AccessibilityService() {
         val pkg = event.packageName?.toString() ?: return
         val className = event.className?.toString() ?: return
         wake?.onWindow(pkg, className)
+        val answering = assistant.covers(pkg, className)
         if (pkg == packageName) {
             delivery.onOtherApplicationWindow()
             return
@@ -252,6 +253,13 @@ class LauncherAccessibilityService : AccessibilityService() {
         // package-manager scans, so the takeover is not delayed by anything else.
         // Google's setup recovery screen is not a launcher to take over from: it closes itself at once.
         if (pkg in DeviceCommands.SETUP_FALLBACKS) return
+        if (answering) {
+            // Gemini's answer: leave it, and be ready to take over when the launcher's home follows it.
+            mainHandler.removeCallbacks(recheckHome)
+            recheckPending = false
+            delivery.onOtherApplicationWindow()
+            return
+        }
         if (pkg in KNOWN_STOCK_LAUNCHERS) {
             val now = SystemClock.uptimeMillis()
             if (delivery.acceptLauncherWindow(now)) {
@@ -321,6 +329,8 @@ class LauncherAccessibilityService : AccessibilityService() {
         }
         super.onDestroy()
     }
+
+    private val assistant = AssistantScreen()
 
     /** When the service last started the launcher, to spot a loop (see [launchHome]). */
     private val recentLaunches = ArrayDeque<Long>()

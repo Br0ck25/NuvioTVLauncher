@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -49,10 +50,13 @@ import com.nuvio.tv.ui.screens.party.PartyViewModel
 import com.nuvio.tv.cameras.CamerasPanel
 import com.nuvio.tv.core.apps.InstalledApp
 import com.nuvio.tv.core.apps.InstalledAppsViewModel
+import com.nuvio.tv.ui.components.FollowCarried
 import com.nuvio.tv.ui.components.InstalledAppActionsDialog
 import com.nuvio.tv.ui.components.InstalledAppCard
 import com.nuvio.tv.ui.components.appMoveKeys
+import com.nuvio.tv.ui.components.bringWhole
 import com.nuvio.tv.ui.components.clampedStep
+import com.nuvio.tv.ui.components.focusSoon
 import com.nuvio.tv.ui.components.rememberAppMoveState
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -153,8 +157,16 @@ fun HomeSettingsDrawer(
                             Text(stringResource(R.string.apps_empty), color = NuvioTheme.colors.TextSecondary)
                         } else {
                             val recent = rememberRecentApps()
+                            val gridState = rememberLazyGridState()
+                            val carriedFocus = remember { FocusRequester() }
+                            val carriedAt = apps.indexOfFirst { it.packageName == move.carrying }
+                            FollowCarried(
+                                move, if (carriedAt < 0 || recent.isEmpty()) carriedAt else carriedAt + 1,
+                                bring = { gridState.bringWhole(it) }, focus = { carriedFocus.focusSoon() }
+                            )
                             LazyVerticalGrid(
                                 columns = GridCells.Fixed(2),
+                                state = gridState,
                                 contentPadding = PaddingValues(vertical = 8.dp),
                                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                                 verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -184,7 +196,8 @@ fun HomeSettingsDrawer(
                                         loadImage = appsViewModel::image,
                                         onClick = { if (!move.placeAt(app.packageName, apps.map { it.packageName }) && appsViewModel.launch(app)) onDismiss() },
                                         onLongClick = { actionsFor = app },
-                                        modifier = if (recent.isEmpty() && app == apps.first()) Modifier.focusRequester(first) else Modifier,
+                                        modifier = (if (recent.isEmpty() && app == apps.first()) Modifier.focusRequester(first) else Modifier)
+                                            .then(if (move.carrying == app.packageName) Modifier.focusRequester(carriedFocus) else Modifier),
                                         moving = move.carrying == app.packageName,
                                         width = 158.dp,
                                         menu = true

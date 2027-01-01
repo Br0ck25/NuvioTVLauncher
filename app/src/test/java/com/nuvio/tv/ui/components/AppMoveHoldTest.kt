@@ -1,0 +1,180 @@
+package com.nuvio.tv.ui.components
+
+import android.graphics.Bitmap
+import android.view.KeyEvent
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.ViewRootForTest
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isRoot
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.unit.dp
+import com.nuvio.tv.core.apps.AppOrder
+import com.nuvio.tv.core.apps.InstalledApp
+import com.nuvio.tv.core.apps.InstalledAppsViewModel
+import com.nuvio.tv.livetv.home.LiveTvHomeActions
+import com.nuvio.tv.livetv.home.LocalLiveTvHomeActions
+import com.nuvio.tv.ui.screens.apps.AppsScreen
+import com.nuvio.tv.ui.screens.home.HomeSettingsDrawer
+import com.nuvio.tv.ui.screens.home.LayoutTestApp
+import com.nuvio.tv.ui.testing.asTelevision
+import com.nuvio.tv.ui.theme.NuvioTheme
+import io.mockk.coEvery
+import io.mockk.every
+import io.mockk.mockk
+import kotlinx.coroutines.flow.MutableStateFlow
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowLooper
+
+/** "Move" with the button held: the app stays whole on screen with the highlight, and goes all the way. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], qualifiers = "w960dp-h540dp-land-television-xhdpi", application = LayoutTestApp::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class AppMoveHoldTest {
+    @get:Rule val compose = createComposeRule()
+
+    private val start = (0 until 30).map { InstalledApp("app$it", "App number $it", false) }
+    private val apps = MutableStateFlow(start)
+    private var saved = start.map { it.packageName }
+
+    /** The order is saved at once and shown [LATE] ms later, as on a TV. */
+    private val late = ArrayDeque<Pair<Long, List<InstalledApp>>>()
+    private var clock = 0L
+
+    private val model by lazy {
+        val icon = Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888)
+        fun moved(app: InstalledApp, by: Int) {
+            saved = AppOrder.move(saved, app.packageName, by) ?: return
+            late.addLast(clock + LATE to AppOrder.apply(start, saved))
+        }
+        mockk<InstalledAppsViewModel>(relaxed = true) {
+            every { this@mockk.apps } returns this@AppMoveHoldTest.apps
+            every { pageApps } returns this@AppMoveHoldTest.apps
+            every { homeApps } returns this@AppMoveHoldTest.apps
+            every { move(any(), any()) } answers { moved(firstArg(), secondArg()) }
+            every { moveOnPage(any(), any()) } answers { moved(firstArg(), secondArg()) }
+            every { moveAmongAll(any(), any()) } answers { moved(firstArg(), secondArg()) }
+            coEvery { image(any(), any()) } returns icon
+        }
+    }
+
+    private fun pass(ms: Long) = repeat((ms / 10).toInt()) {
+        clock += 10
+        while (late.isNotEmpty() && late.first().first <= clock) apps.value = late.removeFirst().second
+        compose.mainClock.advanceTimeBy(10)
+        ShadowLooper.idleMainLooper()
+    }
+
+    private fun show(content: @Composable () -> Unit) {
+        asTelevision()
+        compose.mainClock.autoAdvance = false
+        compose.setContent { NuvioTheme { content() } }
+        pass(1_000)
+    }
+
+    private val top get() = compose.onAllNodes(isRoot()).fetchSemanticsNodes().last().root as ViewRootForTest
+
+    private fun key(code: Int, action: Int, repeat: Int = 0) {
+        compose.runOnUiThread { top.view.rootView.dispatchKeyEvent(KeyEvent(clock, clock, action, code, repeat)) }
+    }
+
+    private fun tile(name: String) = compose.onAllNodes(
+        SemanticsMatcher.keyIsDefined(SemanticsActions.OnLongClick) and (hasText(name) or hasContentDescription(name) or hasAnyDescendant(hasText(name) or hasContentDescription(name))),
+        useUnmergedTree = true
+    )
+
+    private fun pickUp(name: String) {
+        tile(name)[0].performSemanticsAction(SemanticsActions.RequestFocus)
+        pass(300)
+        tile(name)[0].performSemanticsAction(SemanticsActions.OnLongClick)
+        pass(600)
+        compose.onNode(hasText("Move")).performSemanticsAction(SemanticsActions.OnClick)
+        pass(600)
+    }
+
+    /** Holds [code] for [ms], looking after every repeat whether [name] is there, whole and highlighted. */
+    private fun hold(code: Int, ms: Long, name: String, sideways: Boolean) {
+        key(code, KeyEvent.ACTION_DOWN)
+        pass(400)
+        var repeat = 1
+        var seen = 0
+        var away = 0
+        while (repeat * 50L < ms) {
+            key(code, KeyEvent.ACTION_DOWN, repeat++)
+            pass(50)
+            val node = tile(name).fetchSemanticsNodes().firstOrNull()
+            val shown = node?.boundsInRoot
+            val part = if (shown == null) 0f else if (sideways) shown.width / node.size.width else shown.height / node.size.height
+            // A step to the next line can be half off for the blink the list needs to scroll, never longer.
+            away = if (part < 0.4f) away + 1 else 0
+            assertTrue("$name shows ${(part * 100).toInt()}% for ${away * 50} ms, after $repeat repeats", away <= 2)
+            if (part > 0.99f) seen++
+        }
+        key(code, KeyEvent.ACTION_UP)
+        pass(1_000)
+        assertTrue("whole on screen only $seen times of $repeat", seen > repeat / 2)
+        assertEquals("the highlight", true, tile(name).fetchSemanticsNodes().first().config.getOrElse(SemanticsProperties.Focused) { false })
+    }
+
+    private fun place(name: String) = apps.value.indexOfFirst { it.label == name }
+
+    @Test
+    fun `along the row on Home, to its end and back`() {
+        show {
+            CompositionLocalProvider(LocalLiveTvHomeActions provides LiveTvHomeActions(onHome = true)) {
+                Column(Modifier.fillMaxSize().padding(top = 40.dp)) { InstalledAppsHomeRow(48.dp, viewModel = model) }
+            }
+        }
+        pickUp("App number 1")
+        hold(KeyEvent.KEYCODE_DPAD_RIGHT, 14_000, "App number 1", sideways = true)
+        assertEquals(29, place("App number 1"))
+        hold(KeyEvent.KEYCODE_DPAD_LEFT, 14_000, "App number 1", sideways = true)
+        assertEquals(0, place("App number 1"))
+    }
+
+    @Test
+    fun `down the Apps page`() {
+        show { AppsScreen(model) }
+        pickUp("App number 1")
+        hold(KeyEvent.KEYCODE_DPAD_DOWN, 4_000, "App number 1", sideways = false)
+        assertTrue("${place("App number 1")}", place("App number 1") > 20)
+    }
+
+    @Test
+    fun `down the apps in Quick Settings`() {
+        show { HomeSettingsDrawer({}, {}, startInApps = true, appsViewModel = model, partyViewModel = mockk(relaxed = true) { every { party.available } returns MutableStateFlow(false) }) }
+        pickUp("App number 1")
+        hold(KeyEvent.KEYCODE_DPAD_DOWN, 8_000, "App number 1", sideways = false)
+        assertTrue("${place("App number 1")}", place("App number 1") > 25)
+    }
+
+    @Test
+    fun `quick presses all count`() {
+        val move = AppMoveState().apply { followed = true; pickUp("a") }
+        assertTrue(move.takeStep(held = false, now = 100))
+        assertTrue(move.takeStep(held = false, now = 120))
+        assertEquals(false, move.takeStep(held = true, now = 170))
+        move.landed()
+        assertTrue(move.takeStep(held = true, now = 220))
+        assertTrue("never stuck", move.takeStep(held = true, now = 900))
+    }
+
+    private companion object { const val LATE = 120L }
+}

@@ -67,8 +67,10 @@ fun LoadReportDialog(onDismiss: () -> Unit) {
     var handle by remember { mutableStateOf<com.nuvio.tv.livetv.crash.ReportServer.Handle?>(null) }
     var noNetwork by remember { mutableStateOf(false) }
     val reportContext = androidx.compose.ui.platform.LocalContext.current
-    androidx.compose.runtime.DisposableEffect(reportTitle) {
-        val h = com.nuvio.tv.livetv.crash.ReportServer.start(
+    // The phone itself shares the report, so it needs no page to open and no code to scan.
+    val phone = com.nuvio.tv.mobile.rememberIsPhoneDevice()
+    androidx.compose.runtime.DisposableEffect(reportTitle, phone) {
+        val h = if (phone) null else com.nuvio.tv.livetv.crash.ReportServer.start(
             reportTitle, short = { LiveTvLoadReport.shortText() },
             text = { reportWithLastCrash(reportContext) }, context = reportContext
         )
@@ -139,7 +141,7 @@ fun LoadReportDialog(onDismiss: () -> Unit) {
                     )
                 }
             }
-            Column(Modifier.width(210.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            if (!phone) Column(Modifier.width(210.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 LiveText(stringResource(R.string.iptv_settings_support_report_send), size = LiveType.Body, weight = FontWeight.Bold)
                 if (noNetwork) {
                     LiveText(stringResource(R.string.iptv_settings_support_report_no_network), size = LiveType.Small, color = NuvioTheme.colors.TextSecondary)
@@ -160,16 +162,21 @@ fun LoadReportDialog(onDismiss: () -> Unit) {
             }
         }
         Spacer(Modifier.height(10.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        if (phone) Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            // One under the other: side by side the words broke in the middle.
+            MenuItem(stringResource(R.string.send_report_share)) { reportContext.shareReport(reportTitle) }
+            MenuItem(
+                stringResource(if (capturing) R.string.iptv_settings_support_capture_stop else R.string.iptv_settings_support_capture_start),
+                onClick = { if (capturing) FrameCapture.stop() else FrameCapture.start() }
+            )
+            MenuItem(stringResource(R.string.action_close), onClick = onDismiss)
+        } else Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             MenuItem(
                 stringResource(if (capturing) R.string.iptv_settings_support_capture_stop else R.string.iptv_settings_support_capture_start),
                 modifier = Modifier.weight(3f),
                 onClick = { if (capturing) FrameCapture.stop() else FrameCapture.start() }
             )
-            // A phone hands the report straight to the app it is sent with
-            if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) MenuItem(stringResource(R.string.send_report_share), modifier = Modifier.weight(1f)) {
-                reportContext.shareReport(reportTitle)
-            } else handle?.url?.let { link -> MenuItem(openLinkLabel(), modifier = Modifier.weight(1f)) { reportContext.openLink(link) } }
+            handle?.url?.let { link -> MenuItem(openLinkLabel(), modifier = Modifier.weight(1f)) { reportContext.openLink(link) } }
             MenuItem(stringResource(R.string.action_close), modifier = Modifier.weight(1f), onClick = onDismiss)
         }
         LiveText(

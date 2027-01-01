@@ -252,6 +252,7 @@ suspend fun SportsRepository.teamGames(team: TeamInfo): List<SportsEvent> = with
     }
     known.value.filter(::mine).distinctBy { dedupeKey(it) }.sortedBy { it.startMs }
 }
+/** The teams of [league]; empty when it has none, an IOException when they couldn't be loaded. */
 suspend fun SportsRepository.teams(league: League): List<TeamInfo> = withContext(Dispatchers.IO) {
     if (league.id.startsWith("tsdb/")) {
         if (tsdbTeams[league.id] == null) runCatching { feeds.footballIndexRaw() }.getOrNull()?.let { raw ->
@@ -266,9 +267,12 @@ suspend fun SportsRepository.teams(league: League): List<TeamInfo> = withContext
     // ESPN lists in any of them), so England is there even between tournaments.
     if (league.national) {
         val all = LinkedHashMap<String, TeamInfo>()
+        var failed: java.io.IOException? = null
         for (l in SportsCatalog.leagues.filter { it.national && it.nationalGroup == league.nationalGroup }) {
-            leagueTeams(l).forEach { t -> all.putIfAbsent(t.id, if (l.id == league.id) t else t.copy(leagueId = league.id)) }
+            val some = try { leagueTeams(l) } catch (e: java.io.IOException) { failed = e; continue }
+            some.forEach { t -> all.putIfAbsent(t.id, if (l.id == league.id) t else t.copy(leagueId = league.id)) }
         }
+        failed?.let { if (all.isEmpty()) throw it }
         return@withContext all.values.sortedBy { it.fullName.lowercase(Locale.ROOT) }
     }
     leagueTeams(league)
@@ -277,12 +281,7 @@ internal fun SportsRepository.leagueTeams(league: League): List<TeamInfo> {
     synchronized(teamCache) { teamCache[league.id] }?.let { return it }
     if (league.espnPath == null) return emptyList()
     val file = File(dir, "teams_${safe(league.id)}.json")
-    val fresh = file.exists() && System.currentTimeMillis() - file.lastModified() < 7 * DAY
-    val raw = (if (fresh) runCatching { file.readText() }.getOrNull() else null)
-        ?: runCatching { feeds.teamsRaw(league).also { runCatching { file.writeText(it) } } }.getOrNull()
-        ?: runCatching { file.readText() }.getOrNull()
-        ?: return emptyList()
-    val list = runCatching { SportsFeeds.parseTeams(league, raw) }.getOrDefault(emptyList())
+    val list = loadTeamList(file, 7 * DAY, System.currentTimeMillis(), { feeds.teamsRaw(league) }, { SportsFeeds.parseTeams(league, it) })
         .sortedBy { (it.location ?: it.fullName).lowercase(Locale.ROOT) }
     if (list.isNotEmpty()) synchronized(teamCache) { teamCache[league.id] = list }
     return list

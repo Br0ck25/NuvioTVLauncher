@@ -17,7 +17,10 @@ import android.widget.Toast
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.ui.platform.LocalContext
 import com.nuvio.tv.ui.components.appMoveKeys
+import com.nuvio.tv.ui.components.FollowCarried
+import com.nuvio.tv.ui.components.bringWhole
 import com.nuvio.tv.ui.components.clampedStep
+import com.nuvio.tv.ui.components.focusSoon
 import com.nuvio.tv.ui.components.rememberAppMoveState
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.runtime.Composable
@@ -95,25 +98,7 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
     fun requesterFor(pkg: String): FocusRequester =
         if (apps.firstOrNull()?.packageName == pkg) first else requesters.getOrPut(pkg) { FocusRequester() }
     val carriedIndex = apps.indexOfFirst { it.packageName == move.carrying }
-    LaunchedEffect(move.carrying, carriedIndex) {
-        val pkg = move.carrying ?: return@LaunchedEffect
-        if (carriedIndex < 0) return@LaunchedEffect
-        val info = gridState.layoutInfo
-        val visible = info.visibleItemsInfo
-        val shown = visible.firstOrNull { it.index == carriedIndex }
-        val fullyVisible = shown != null && shown.offset.y >= info.viewportStartOffset &&
-            shown.offset.y + shown.size.height <= info.viewportEndOffset
-        if (!fullyVisible) {
-            when {
-                visible.isEmpty() || carriedIndex < visible.first().index -> gridState.animateScrollToItem(carriedIndex)
-                else -> gridState.animateScrollToItem((carriedIndex - (visible.size - 1)).coerceAtLeast(0))
-            }
-        }
-        repeat(6) {
-            if (requesterFor(pkg).tryRequestFocus()) return@LaunchedEffect
-            kotlinx.coroutines.delay(40)
-        }
-    }
+    FollowCarried(move, carriedIndex, bring = { gridState.bringWhole(it) }, focus = { move.carrying?.let { requesterFor(it).focusSoon() } })
     Column(
         Modifier
             .fillMaxSize()
