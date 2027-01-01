@@ -632,7 +632,7 @@ fun ClassicHomeContent(
     // Continue Watching, nuTube's and Upcoming: drawn at the top until placed in Home Screen Rows, then where
     // they were put (a HomeRow.Placed in the row list; HomePlacedRows.kt).
     val cwSection: @Composable () -> Unit = {
-            androidx.compose.runtime.CompositionLocalProvider(LocalLiveTvHintHere provides (liveTvRowOn && !cwPlaced)) {
+            androidx.compose.runtime.CompositionLocalProvider(LocalLiveTvHintHere provides (cwUnderLiveTv || LocalLiveTvHintHere.current)) {
                 LaunchedEffect(cwPendingScrollToStart.intValue) {
                     if (cwPendingScrollToStart.intValue > 0) {
                         cwListState.scrollToItem(0, 0)
@@ -711,7 +711,6 @@ fun ClassicHomeContent(
                 ContinueWatchingSection(
                     items = uiState.youtubeContinueWatchingItems,
                     title = stringResource(R.string.youtube_continue_watching),
-                    showLiveTvHint = false,
                     // Hold OK: start from the beginning, or take the video off this row.
                     showDetailsOption = false,
                     onItemClick = { item -> onContinueWatchingClick(item) },
@@ -1006,7 +1005,7 @@ fun ClassicHomeContent(
                     }
                     val rowFocusRequester = rowFocusRequesters.getOrPut(catalogKey) { FocusRequester() }
 
-                    androidx.compose.runtime.CompositionLocalProvider(LocalLiveTvHintHere provides (liveTvRowOn && index == 0 && !(uiState.continueWatchingEnabled && uiState.continueWatchingItems.isNotEmpty()))) {
+                    androidx.compose.runtime.CompositionLocalProvider(LocalLiveTvHintHere provides (firstRowUnderLiveTv && index == 0)) {
                     CatalogRowSection(
                         catalogRow = catalogRow,
                         posterCardStyle = classicCatalogPosterCardStyle,
@@ -1112,11 +1111,13 @@ fun ClassicHomeContent(
 
                 is HomeRow.PlaceholderCatalog -> { }
 
-                is HomeRow.Placed -> when (homeRow.key) {
-                    MODERN_CONTINUE_WATCHING_ROW_KEY -> cwSection()
-                    MODERN_YOUTUBE_ROW_KEY -> youTubeSection()
-                    MODERN_UPCOMING_ROW_KEY -> upcomingSection()
-                    else -> Unit
+                is HomeRow.Placed -> androidx.compose.runtime.CompositionLocalProvider(LocalLiveTvHintHere provides (firstRowUnderLiveTv && index == 0)) {
+                    when (homeRow.key) {
+                        MODERN_CONTINUE_WATCHING_ROW_KEY -> cwSection()
+                        MODERN_YOUTUBE_ROW_KEY -> youTubeSection()
+                        MODERN_UPCOMING_ROW_KEY -> upcomingSection()
+                        else -> Unit
+                    }
                 }
 
                 // A Live TV or Sports row, sized like this layout's posters.

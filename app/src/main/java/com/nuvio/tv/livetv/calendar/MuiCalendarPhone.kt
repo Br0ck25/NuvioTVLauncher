@@ -8,17 +8,15 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.GridItemSpan
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -39,6 +37,9 @@ import com.nuvio.tv.R
 import com.nuvio.tv.livetv.mui.Mui
 import com.nuvio.tv.livetv.mui.MuiPill
 import com.nuvio.tv.livetv.mui.MuiText
+import com.nuvio.tv.livetv.mui.muiGlowPadding
+import com.nuvio.tv.livetv.mui.muiGlowRoom
+import com.nuvio.tv.livetv.mui.rightEdgeFade
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.ui.util.datePattern
 import java.time.LocalDate
@@ -49,42 +50,21 @@ import java.time.temporal.WeekFields
 import java.util.Locale
 
 /*
- * The Calendar (MuiCalendar.kt) on an upright phone: the same cards, two across and one page to scroll. Week and Month
- * are a strip (or a small month) of days to tap with those cards under it, as seven columns don't fit.
+ * The Calendar (MuiCalendar.kt) on an upright phone: the same rows of cards, without the banner. Week and Month are a strip (or a
+ * small month) of days to tap with a row for each day under it, as seven columns don't fit.
  */
 
-/** Cards under a heading: a part of the agenda, or a day. */
-internal class MuiCalGroup(val label: String, val entries: List<CalendarEntry>, val today: Boolean = false)
-
-/** [groups] of cards, two across. [days]: each card says its day too, not only the time. */
+/** The days' rows, one under the other. */
 @Composable
-internal fun MuiCalPhoneCards(
-    groups: List<MuiCalGroup>, days: Boolean, use24h: Boolean,
+private fun DayRows(
+    days: List<MuiCalRail>, use24h: Boolean,
     status: (CalendarEntry) -> CalendarLiveStatus, onOpen: (CalendarEntry) -> Unit, onOptions: (CalendarEntry) -> Unit,
 ) {
-    val context = LocalContext.current
-    val today = LocalDate.now()
     val now = System.currentTimeMillis()
-    LazyVerticalGrid(
-        GridCells.Fixed(2), Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp),
+    LazyColumn(
+        Modifier.fillMaxSize().muiGlowRoom().rightEdgeFade(), contentPadding = muiGlowPadding(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        groups.forEach { group ->
-            item(key = "head|" + group.label, span = { GridItemSpan(maxLineSpan) }) {
-                Column(Modifier.padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    MuiText(group.label, size = 16, strong = true, color = if (group.today) Mui.accent else Mui.Text)
-                    if (group.entries.isEmpty()) MuiText(stringResource(R.string.calendar_day_empty), size = 13, color = Mui.Dim)
-                }
-            }
-            items(group.entries, key = { group.label + "|" + it.key }) { e ->
-                val time = muiAirTime(e, use24h)
-                MuiCalCard(
-                    e, status(e), pill = if (days) listOfNotNull(muiDayShort(context, e.day, today), time).joinToString(" · ").uppercase() else time,
-                    pillOn = false, now = now, modifier = Modifier.fillMaxWidth(), logoWidth = 110.dp, titleSize = 14,
-                    onFocused = {}, onOpen = { onOpen(e) }, onLong = { onOptions(e) },
-                )
-            }
-        }
+        items(days, key = { it.label }) { MuiCalRailRow(it, rememberLazyListState(), days = false, use24h, now, null, firstLit = false, status, {}, onOpen, onOptions) }
     }
 }
 
@@ -114,7 +94,7 @@ internal fun MuiWeekPhone(
             }
         }
         val days = (0L until 7L).map { start.plusDays(it) }.filter { picked?.equals(it) ?: byDay[it].orEmpty().isNotEmpty() }
-        MuiCalPhoneCards(days.map { dayGroup(it, byDay, today) }, days = false, use24h, status, onOpen, onOptions)
+        DayRows(days.map { dayRow(it, byDay, today) }, use24h, status, onOpen, onOptions)
     }
 }
 
@@ -128,7 +108,7 @@ internal fun MuiMonthPhone(
     val firstDow = remember { WeekFields.of(Locale.getDefault()).firstDayOfWeek }
     var month by rememberSaveable { mutableStateOf(YearMonth.now()) }
     var picked by rememberSaveable { mutableStateOf(today) }
-    val byDay = remember(entries) { entries.distinctBy { it.key }.groupBy { it.day }.mapValues { (_, l) -> l.sortedBy { whenOf(it) } } }
+    val byDay = remember(entries) { entries.distinctBy { it.key }.groupBy { it.day }.mapValues { (_, l) -> l.sortedWith(compareBy<CalendarEntry> { it.kind == CalendarKind.GAME }.thenBy { whenOf(it) }) } }
     fun show(m: YearMonth) { month = m; picked = if (m == YearMonth.from(today)) today else m.atDay(1) }
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(5.dp)) {
         Turner(
@@ -149,14 +129,14 @@ internal fun MuiMonthPhone(
                 }
             }
         }
-        MuiCalPhoneCards(listOf(dayGroup(picked, byDay, today)), days = false, use24h, status, onOpen, onOptions)
+        DayRows(listOf(dayRow(picked, byDay, today)), use24h, status, onOpen, onOptions)
     }
 }
 
 @Composable
-private fun dayGroup(day: LocalDate, byDay: Map<LocalDate, List<CalendarEntry>>, today: LocalDate): MuiCalGroup {
+private fun dayRow(day: LocalDate, byDay: Map<LocalDate, List<CalendarEntry>>, today: LocalDate): MuiCalRail {
     val name = if (day == today) stringResource(R.string.calendar_today) else day.format(remember { DateTimeFormatter.ofPattern("EEEE") }).replaceFirstChar { it.titlecase() }
-    return MuiCalGroup(name + " · " + day.format(remember { DateTimeFormatter.ofPattern(datePattern("dMMMM")) }), byDay[day].orEmpty(), day == today)
+    return MuiCalRail(name + " · " + day.format(remember { DateTimeFormatter.ofPattern(datePattern("dMMMM")) }), byDay[day].orEmpty(), day == today)
 }
 
 /** "December 2026  ‹ ›", with [home] (Today, This week) when you're somewhere else. */

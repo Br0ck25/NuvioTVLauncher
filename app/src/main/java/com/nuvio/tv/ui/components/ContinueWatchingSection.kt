@@ -156,7 +156,6 @@ fun ContinueWatchingSection(
     cardStyle: ContinueWatchingCardStyle = ContinueWatchingCardStyle.CARD,
     cornerRadius: Dp = NuvioTheme.radii.md,
     posterTitleOverride: TextStyle? = null,
-    showLiveTvHint: Boolean = true,
     /** False for a row whose cards have no details page (YouTube videos). */
     showDetailsOption: Boolean = true
 ) {
@@ -204,7 +203,7 @@ fun ContinueWatchingSection(
                     modifier = Modifier.spokenHeading()
                 )
                 // "Live TV ▲" hint when this is the top row.
-                if (showLiveTvHint) com.nuvio.tv.livetv.home.LiveTvHomeHint()
+                com.nuvio.tv.livetv.home.LiveTvHomeHint()
             }
         }
 

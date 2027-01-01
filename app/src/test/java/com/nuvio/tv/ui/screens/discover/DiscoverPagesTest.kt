@@ -50,6 +50,8 @@ import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.swipe
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.unit.dp
@@ -240,6 +242,8 @@ class DiscoverPagesTest {
     /** The window's own Back: a key sent to the page alone doesn't reach it. */
     private lateinit var back: androidx.activity.OnBackPressedDispatcher
 
+    private var floatingBar = false
+
     private fun show(onMixes: Boolean = false) {
         val posters = mockk<PosterOptionsViewModel>(relaxed = true)
         every { posters.controller.state } returns MutableStateFlow(PosterOptionsState())
@@ -263,7 +267,8 @@ class DiscoverPagesTest {
                         ratings = ratings
                     )
                     }
-                    if (fromSearch) FromSearch(page) else if (onTablet) tablet.Page(page) else page()
+                    if (floatingBar) com.nuvio.tv.mobile.UnderBar("discover", androidx.compose.runtime.remember { com.nuvio.tv.mobile.BarLook(com.nuvio.tv.mobile.BarStyle.EXPANDED) }, page)
+                    else if (fromSearch) FromSearch(page) else if (onTablet) tablet.Page(page) else page()
                 }
             }
         }
@@ -729,6 +734,23 @@ class DiscoverPagesTest {
     fun `nor with the saved titles on`() {
         showSurprise(fromLibrary = true)
         compose.assertNothingCutOff { settle() }
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h891dp-port-xhdpi")
+    fun `on a phone with a floating bar the page stands above it and stays still`() {
+        tablet.touch()
+        onPhone = true
+        floatingBar = true
+        show()
+        fun places() = compose.onAllNodes(androidx.compose.ui.test.hasClickAction() and androidx.compose.ui.test.hasAnyAncestor(androidx.compose.ui.test.hasTestTag("page")))
+            .fetchSemanticsNodes().map { it.boundsInRoot }
+        val before = places()
+        val bar = compose.onNode(androidx.compose.ui.test.hasTestTag("bar")).fetchSemanticsNode().boundsInRoot.top
+        assertTrue("everything stands above the bar at $bar: $before", before.isNotEmpty() && before.all { it.bottom <= bar + 1f })
+        compose.onNode(androidx.compose.ui.test.hasTestTag("page")).performTouchInput { swipe(center, center.copy(y = center.y - 400f), 250) }
+        settle()
+        assertEquals("nothing moved", before, places())
     }
 
     @Test

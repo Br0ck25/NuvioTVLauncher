@@ -288,6 +288,7 @@ fun DiscoverScreen(
     fun openPick(pick: DiscoverPick) = onOpenTitle("tmdb:${pick.tmdbId}", if (pick.tv) "series" else "movie")
     val onTaste = !mixesOpen && !countryOpen && state.tab == DiscoverTab.Taste && !state.surprise && state.moreLike == null
     if (state.pinFor == null) BoxWithConstraints(Modifier.fillMaxSize().pageBackground().menuReturn()) page@{
+        com.nuvio.tv.mobile.EndsAboveBar() // It all fits on the screen: pulled up, it only slid
         val compact = maxHeight < COMPACT_PAGE
         // Mixes covers the whole page, so the picks backdrop under it is not drawn while it is open.
         if (!mixesOpen && !countryOpen) DiscoverBackdrop(
@@ -579,7 +580,6 @@ private fun discoverTabItems(state: DiscoverScreenState): List<DiscoverTabItem> 
         }
     }
     val tab = state.tab
-    com.nuvio.tv.mobile.StartsClearOfBar(tab)
     return buildList {
         add(DiscoverTabItem(DISCOVER_FOCUS_FOR_YOU, stringResource(R.string.discover_for_you), tab == DiscoverTab.ForYou))
         state.moods().forEach { mood ->

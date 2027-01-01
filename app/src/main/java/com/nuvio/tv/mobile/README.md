@@ -166,7 +166,7 @@ One app, three layouts. Only `MobileMode.kt` decides which, so no screen works i
 | `livetv/ui/LiveTvPlayerPanel.kt` | Phone: tap or drag the timeline to seek (`mobileSeek`) |
 | `youtube/YouTubePlayerPanel.kt` | Phone: comments, replies and playlists take taps and press-and-hold, and load more as they scroll |
 | `livetv/ui/LiveTvGuidePhoneList.kt`, `LiveTvGuideScreen.kt` | Upright: a list of what's on now (`GuidePhoneRow`) or the timeline, groups as buttons along the top (`GuidePhoneTop`); sideways: the guide with the small info panel. Taps and holds go through `guidePhoneTouch` |
-| `livetv/calendar/MuiCalendarPhone.kt` | Upright: the launcher's Calendar with its cards two across; Week and Month are a strip or a small month of days over them |
+| `livetv/calendar/MuiCalendarPhone.kt` | Upright: the TV's rows of cards, without its banner; Week and Month are a strip or a small month of days over them |
 | `livetv/record/MuiRecordings.kt` | Upright: the list of titles alone; a show opens its own page (`RecordedShowPage`, stacked there) |
 | `livetv/sports/SportsMyTeams.kt`, `SportsHub.kt` | Upright: the big card or the player, never both, and no table beside them; team names under their logos |
 | `music/MusicPhoneLayout.kt` | Now Playing upright; the mini player on its own line |

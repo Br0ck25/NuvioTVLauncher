@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -560,7 +561,7 @@ fun GridHomeContent(
                             cwPendingScrollToStart.intValue = 0
                         }
                     }
-                    androidx.compose.runtime.CompositionLocalProvider(LocalLiveTvHintHere provides (liveTvRowOn && !cwPlaced)) {
+                    androidx.compose.runtime.CompositionLocalProvider(LocalLiveTvHintHere provides (liveTvRowOn && !cwPlaced || LocalLiveTvHintHere.current)) {
                     GridContinueWatchingSection(
                         modifier = Modifier.fillMaxWidth(),
                         fullWidth = gridWidth,
@@ -609,7 +610,6 @@ fun GridHomeContent(
                         fullWidth = gridWidth,
                         items = uiState.youtubeContinueWatchingItems,
                         title = stringResource(R.string.youtube_continue_watching),
-                        showLiveTvHint = false,
                         // Hold OK: start from the beginning, or take the video off this row.
                         showDetailsOption = false,
                         focusedItemIndex = if (
@@ -866,9 +866,9 @@ fun GridHomeContent(
                     }
                 ) { (gridItem, itemKey) ->
                 // A full-width row that is the page's first: Up from it opens the Live TV drawer.
-                val topRowModifier = Modifier.upOpensLiveTvDrawer {
-                    liveTvRowOn && !topSectionShown && itemKey == trimmedPostItems.first().second
-                }
+                val underLiveTv = liveTvRowOn && !topSectionShown && itemKey == trimmedPostItems.first().second
+                val topRowModifier = Modifier.upOpensLiveTvDrawer { underLiveTv }
+                androidx.compose.runtime.CompositionLocalProvider(LocalLiveTvHintHere provides underLiveTv) {
                 when (gridItem) {
                         is GridItem.Hero -> {
                             HeroCarousel(
@@ -1049,6 +1049,7 @@ fun GridHomeContent(
                         )
                     }
                 }
+                } // LocalLiveTvHintHere
             }
             }
 
@@ -1110,10 +1111,11 @@ private fun SectionDivider(
     catalogName: String,
     modifier: Modifier = Modifier
 ) {
-    Box(
+    Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(top = NuvioTheme.spacing.xl, bottom = NuvioTheme.spacing.md)
+            .padding(top = NuvioTheme.spacing.xl, bottom = NuvioTheme.spacing.md),
+        verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
             text = catalogName,
@@ -1121,8 +1123,9 @@ private fun SectionDivider(
                 textDirection = catalogName.contentTextDirection()
             ),
             color = NuvioTheme.colors.TextPrimary,
-            modifier = Modifier.spokenHeading()
+            modifier = Modifier.weight(1f, fill = false).spokenHeading()
         )
+        com.nuvio.tv.livetv.home.LiveTvHomeHint()
     }
 }
 

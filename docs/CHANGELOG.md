@@ -19,6 +19,9 @@ Everything since 1.3.0-beta.3.
 - Themes & Look: each part opens a page with its choices and a picture beside them that changes as you choose, and a Reset that puts only that part back.
 - Phones and tablets can have a theme of their own, with its own accent color and AMOLED Black: turn off Same as TV, on the phone or in the new Phone & Tablet tile on the TV. Both themes sync, so a new phone gets the phone's and a new TV the TV's.
 - Setup Sync: a device on an older version of the app no longer makes the others lose settings it doesn't know yet.
+- Home: the Live TV row opens above your first row, whichever that is, and not between two rows when one was moved over Continue Watching.
+- Discover on phones: with a floating menu bar the page stays still and everything on it stands above the bar. Before, it slid up and down with nothing more to show.
+- Calendar on phones: the cards are in rows that slide sideways, as on the TV, and as big as on the other pages.
 - Themes & Look on phones: the back arrow stands beside the title on every part's page, and the address on Add or Make a Theme can be tapped.
 - Themes & Look on phones: a Menu Bar tile has the Navigation Bar style and the Contextual Menu Bar.
 - Themes & Look: Settings, the Sidebar, Quick Settings and a phone's Menu Bar can each follow your theme (Same as Main Theme) or have one of their own, and Use One Theme Everywhere sets them all back.
