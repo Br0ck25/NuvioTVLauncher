@@ -47,6 +47,7 @@ import com.nuvio.tv.livetv.ui.GuideInfoPart
 import com.nuvio.tv.livetv.ui.formatClock
 import com.nuvio.tv.livetv.ui.guideInfoGlass
 import com.nuvio.tv.livetv.ui.modernBackdropTint
+import com.nuvio.tv.mobile.touchSizeAt
 import com.nuvio.tv.ui.components.nuvioRowLook
 import com.nuvio.tv.ui.components.nuvioTileLook
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -93,7 +94,8 @@ internal fun GuidePreview(live: LiveTvSettings, phone: Boolean, modifier: Modifi
             else -> Page(look) {
                 val base = LocalDensity.current
                 val scale = when (live.modernSize) { "compact" -> 0.85f; "large" -> 1.15f; "xlarge" -> 1.3f; else -> 1f }
-                CompositionLocalProvider(LocalDensity provides Density(base.density * scale, base.fontScale)) {
+                val drawn = Density(base.density * scale, base.fontScale)
+                CompositionLocalProvider(LocalDensity provides drawn, touchSizeAt(drawn)) {
                     when {
                         !phone -> TvGuide(look)
                         change.key in setOf("times", "episodes", "now", "playing", "quality") -> Timeline(look)

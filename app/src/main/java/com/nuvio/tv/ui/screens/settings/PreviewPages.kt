@@ -57,6 +57,7 @@ import com.nuvio.tv.domain.model.BackgroundMode
 import com.nuvio.tv.domain.model.DetailImdbRatingsVisibility
 import com.nuvio.tv.domain.model.EpisodeOptionsOverlayStyle
 import com.nuvio.tv.launcher.AppIconSettingsState
+import com.nuvio.tv.mobile.touchSizeAt
 import com.nuvio.tv.ui.components.LauncherLogo
 import com.nuvio.tv.ui.components.NuvioButtonLook
 import com.nuvio.tv.ui.components.nuvioRowLook
@@ -262,7 +263,7 @@ internal fun TextPreview(font: String, phone: Boolean, modifier: Modifier) {
         Scenery(ThemeColors.Violet, ThemeColors.Rose, ThemeColors.Amber, Modifier.align(Alignment.TopEnd).size(430.dp, 240.dp).fadeIntoPage())
         val base = LocalDensity.current
         val drawn = if (phone) base else Density(base.density * size.interfacePercent / 100f, size.textPercent / 100f)
-        CompositionLocalProvider(LocalDensity provides drawn) {
+        CompositionLocalProvider(LocalDensity provides drawn, touchSizeAt(drawn)) {
             Column(Modifier.padding(NuvioTheme.spacing.xl).pointsTo(change, "font", "interface", "text"), Arrangement.spacedBy(NuvioTheme.spacing.md)) {
                 PreviewText(stringResource(SHOWS[0].first), MaterialTheme.typography.headlineLarge)
                 Text(stringResource(R.string.sub_preview_text), Modifier.width(280.dp), style = MaterialTheme.typography.bodyLarge, color = NuvioTheme.colors.TextSecondary)
