@@ -543,7 +543,10 @@
     <string name="audio_skip_silence">Preskoči tišino</string>
     <string name="audio_skip_silence_sub">Preskoči tihe dele zvoka med predvajanjem</string>
 	<string name="audio_remember_delay_per_device">Zapomni si zamik zvoka za vsako napravo</string>
-    <string name="audio_remember_delay_per_device_sub">Shrani in obnovi zamik zvoka v predvajalniku za trenutni zvočni izhod</string>																					   
+    <string name="audio_delay_for_decoded">Za dekodiran zvok v tej napravi</string>
+    <string name="audio_delay_for_dolby_digital">Za Dolby Digital v tej napravi</string>
+    <string name="audio_delay_for_lossless">Za TrueHD in DTS v tej napravi</string>
+    <string name="audio_remember_delay_per_device_sub">Shrani in obnovi zamik zvoka v predvajalniku za trenutni zvočni izhod. Ločeno za Dolby Digital, za TrueHD in DTS ter za dekodiran zvok</string>																					   
 	<string name="audio_advanced_section">Napredni zvok</string>
     <string name="audio_advanced_warning">Te nastavitve lahko povzročijo težave na nekaterih napravah. Spremenite samo, če veste, kaj počnete.</string>
     <string name="audio_decoder_device_only">Samo dekoderji naprave</string>

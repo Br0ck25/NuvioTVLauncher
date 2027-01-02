@@ -468,7 +468,10 @@
     <string name="audio_night_mode_strong">Kraftig</string>
     <string name="audio_night_mode_strong_desc">Upp till +15 dB för låg lyssningsvolym sent på kvällen</string>
     <string name="audio_remember_delay_per_device">Kom ihåg ljudfördröjningen per enhet</string>
-    <string name="audio_remember_delay_per_device_sub">Spara och återställ spelarens ljudfördröjning för den aktuella ljudutgången</string>
+    <string name="audio_delay_for_decoded">För avkodat ljud på den här enheten</string>
+    <string name="audio_delay_for_dolby_digital">För Dolby Digital på den här enheten</string>
+    <string name="audio_delay_for_lossless">För TrueHD och DTS på den här enheten</string>
+    <string name="audio_remember_delay_per_device_sub">Spara och återställ spelarens ljudfördröjning för den aktuella ljudutgången. Var för sig för Dolby Digital, för TrueHD och DTS och för avkodat ljud</string>
     <string name="audio_advanced_section">Avancerat ljud</string>
     <string name="audio_advanced_warning">Dessa inställningar kan orsaka problem på vissa enheter. Ändra bara om du vet vad du gör.</string>
     <string name="audio_number_of_channels">Antal kanaler</string>

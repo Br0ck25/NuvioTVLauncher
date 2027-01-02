@@ -139,6 +139,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/core/diagnostics
 
 - `AppHealthWatch.kt`: AppHealthWatch, SharedThreads
+- `CrashReportContents.kt`: keepOnlyPromised()
 
 ## tv/core/discover
 
@@ -1465,6 +1466,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SkinReadable.kt`: contrast(), asSurface(), readable(), ReadableOn
 - `SkinTone.kt`: SkinTone, SkinHue, SkinPaint, SkinPageLight, SkinToneMixer, readable(), hue(), seenHue(), pastelOf(), isGrey()
 - `ThemeFile.kt`: UserTheme, ReadTheme, ThemeFile, ToneWords
+- `TvWindowMetrics.kt`: tvLayoutDensity(), TvWindowMetrics, rememberTvWindowMetrics(), tvTextScale()
 
 ## tv/ui/util
 
@@ -1637,6 +1639,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AreaLinkTest.kt`: AreaLinkTest
 - `YouTubeWebLinkTest.kt`: YouTubeWebLinkTest
+
+## app/src/test/java/com/nuvio/tv/core/diagnostics
+
+- `CrashReportContentsTest.kt`: CrashReportContentsTest
 
 ## app/src/test/java/com/nuvio/tv/core/discover
 
@@ -2353,6 +2359,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PrivatePlaylistsDialogTest.kt`: PrivatePlaylistsDialogTest
 - `RecordingsSettingsSectionTest.kt`: RecordingsSettingsSectionTest
 - `RowAfterDeletedTest.kt`: RowAfterDeletedTest
+- `SentrySettingsDialogTest.kt`: SentrySettingsDialogTest
 - `SettingsPartsBuiltTest.kt`: SettingsPartsBuiltTest
 - `SettingsScreenHarness.kt`: SettingsTestApp, SettingsScreenHarness
 - `SettingsScreenTest.kt`: SettingsScreenTest
@@ -2400,6 +2407,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuvioSkinTest.kt`: NuvioSkinTest
 - `SeeThroughTest.kt`: SeeThroughTest
 - `ThemeFileTest.kt`: ThemeFileTest
+- `TvWindowMetricsTest.kt`: TvWindowMetricsTest
 
 ## app/src/test/java/com/nuvio/tv/ui/util
 

@@ -844,7 +844,10 @@
     <string name="audio_night_mode_strong">חזק</string>
     <string name="audio_night_mode_strong_desc">עד &#x200E;+15 dB, לצפייה בשעות הלילה המאוחרות בעוצמת קול נמוכה</string>
     <string name="audio_remember_delay_per_device">זכירת עיכוב שמע לפי מכשיר</string>
-    <string name="audio_remember_delay_per_device_sub">שמירה ושחזור של עיכוב השמע בנגן עבור נתיב פלט השמע הנוכחי</string>
+    <string name="audio_delay_for_decoded">עבור צליל מפוענח במכשיר זה</string>
+    <string name="audio_delay_for_dolby_digital">עבור Dolby Digital במכשיר זה</string>
+    <string name="audio_delay_for_lossless">עבור TrueHD ו-DTS במכשיר זה</string>
+    <string name="audio_remember_delay_per_device_sub">שמירה ושחזור של עיכוב השמע בנגן עבור נתיב פלט השמע הנוכחי. בנפרד עבור Dolby Digital, עבור TrueHD ו-DTS ועבור צליל מפוענח</string>
     <string name="audio_advanced_section">שמע מתקדם</string>
     <string name="audio_advanced_warning">הגדרות אלה עלולות לגרום לבעיות בחלק מהמכשירים. מומלץ לשנות רק אם יודעים בדיוק מה משנים.</string>
     <string name="audio_number_of_channels">מספר ערוצים</string>

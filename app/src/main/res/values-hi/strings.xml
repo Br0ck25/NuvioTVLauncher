@@ -1417,7 +1417,10 @@
     <string name="audio_night_mode_strong">"तेज़"</string>
     <string name="audio_night_mode_strong_desc">"+15 dB तक, देर रात कम वॉल्यूम पर देखने के लिए"</string>
     <string name="audio_remember_delay_per_device">"हर डिवाइस का ऑडियो डिले याद रखें"</string>
-    <string name="audio_remember_delay_per_device_sub">"मौजूदा ऑडियो आउटपुट के लिए प्लेयर का ऑडियो डिले सेव करें और लौटाएँ"</string>
+    <string name="audio_delay_for_decoded">इस डिवाइस पर डिकोड की गई ध्वनि के लिए</string>
+    <string name="audio_delay_for_dolby_digital">इस डिवाइस पर Dolby Digital के लिए</string>
+    <string name="audio_delay_for_lossless">इस डिवाइस पर TrueHD और DTS के लिए</string>
+    <string name="audio_remember_delay_per_device_sub">"मौजूदा ऑडियो आउटपुट के लिए प्लेयर का ऑडियो डिले सेव करें और लौटाएँ"। Dolby Digital, TrueHD और DTS, और डिकोड की गई ध्वनि के लिए अलग-अलग</string>
     <string name="audio_number_of_channels">"चैनलों की संख्या"</string>
     <string name="audio_number_of_channels_desc">"FFmpeg डाउनमिक्स के लिए स्पीकर लेआउट तय करता है।"</string>
     <string name="audio_enable_downmix_title">"डाउनमिक्स चालू करें"</string>

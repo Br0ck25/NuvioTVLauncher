@@ -2696,7 +2696,10 @@
     <string name="audio_night_mode_sub">"Realça diálogos e sons baixos, para poder manter o volume baixo"</string>
     <string name="audio_night_mode_desc">"Realça diálogos e sons baixos; as cenas altas ficam como foram misturadas. Funciona no áudio descodificado pela aplicação. Dolby e DTS enviados em passthrough para um recetor ou barra de som ficam como estão."</string>
     <string name="audio_night_mode_strong_desc">"Até +15 dB, para ver à noite com o volume baixo"</string>
-    <string name="audio_remember_delay_per_device_sub">"Guardar e repor o atraso de áudio do leitor para a saída de áudio atual"</string>
+    <string name="audio_delay_for_decoded">Para som decodificado neste dispositivo</string>
+    <string name="audio_delay_for_dolby_digital">Para Dolby Digital neste dispositivo</string>
+    <string name="audio_delay_for_lossless">Para TrueHD e DTS neste dispositivo</string>
+    <string name="audio_remember_delay_per_device_sub">"Guardar e repor o atraso de áudio do leitor para a saída de áudio atual". Separadamente para Dolby Digital, TrueHD e DTS, e som decodificado</string>
     <string name="audio_advanced_warning">"Estas definições podem causar problemas em alguns dispositivos. Altere apenas se souber o que está a fazer."</string>
     <string name="audio_number_of_channels_desc">"Define a disposição de colunas usada no downmix do FFmpeg."</string>
     <string name="audio_enable_downmix_subtitle">"Usa o downmix do FFmpeg. Requer Preferir descodificadores da aplicação (FFmpeg). Quando desativado, o áudio segue o percurso anterior do Android/dispositivo."</string>

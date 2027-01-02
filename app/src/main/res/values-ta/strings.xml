@@ -561,7 +561,10 @@
     <string name="audio_skip_silence">அமைதியைத் தாண்டு</string>
     <string name="audio_skip_silence_sub">இயக்கத்தின் போது ஒலியில்லா பகுதிகளைத் தாண்டவும்</string>
     <string name="audio_remember_delay_per_device">ஒலி தாமதத்தை சாதனத்திற்கேற்ப நினைவில் வை</string>
-    <string name="audio_remember_delay_per_device_sub">தற்போதைய ஒலி வெளியீட்டு வழிக்கான இயக்கியிலுள்ள ஒலி தாமதத்தை சேமித்து மீட்டமைக்கவும்</string>
+    <string name="audio_delay_for_decoded">இந்தச் சாதனத்தில் டிகோட் செய்யப்பட்ட ஒலிக்கு</string>
+    <string name="audio_delay_for_dolby_digital">இந்தச் சாதனத்தில் Dolby Digital ஒலிக்கு</string>
+    <string name="audio_delay_for_lossless">இந்தச் சாதனத்தில் TrueHD, DTS ஒலிக்கு</string>
+    <string name="audio_remember_delay_per_device_sub">தற்போதைய ஒலி வெளியீட்டு வழிக்கான இயக்கியிலுள்ள ஒலி தாமதத்தை சேமித்து மீட்டமைக்கவும். Dolby Digital, TrueHD மற்றும் DTS, டிகோட் செய்யப்பட்ட ஒலி ஆகியவற்றுக்குத் தனித்தனியாக</string>
     <string name="audio_advanced_section">மேம்பட்ட ஒலி</string>
     <string name="audio_advanced_warning">இந்த அமைப்புகள் சில சாதனங்களில் சிக்கலை ஏற்படுத்தலாம். என்ன செய்கிறீர்கள் என்பது தெரிந்தால் மட்டும் மாற்றவும்.</string>
     <string name="audio_decoder_device_only">சாதன டிகோடர்கள் மட்டும்</string>

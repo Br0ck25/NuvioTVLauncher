@@ -680,7 +680,10 @@
     <string name="audio_skip_silence">Salta silenzio</string>
     <string name="audio_skip_silence_sub">Salta le porzioni di audio silenziose durante la riproduzione</string>
     <string name="audio_remember_delay_per_device">Ricorda ritardo audio per dispositivo</string>
-    <string name="audio_remember_delay_per_device_sub">Salva e ripristina il ritardo audio nel player per l\'attuale uscita audio</string>
+    <string name="audio_delay_for_decoded">Per l\'audio decodificato su questo dispositivo</string>
+    <string name="audio_delay_for_dolby_digital">Per Dolby Digital su questo dispositivo</string>
+    <string name="audio_delay_for_lossless">Per TrueHD e DTS su questo dispositivo</string>
+    <string name="audio_remember_delay_per_device_sub">Salva e ripristina il ritardo audio nel player per l\'attuale uscita audio. Separatamente per Dolby Digital, per TrueHD e DTS e per l\'audio decodificato</string>
     <string name="audio_advanced_section">Audio avanzato</string>
     <string name="audio_advanced_warning">Queste impostazioni potrebbero causare problemi su alcuni dispositivi. Modificale solo se sai cosa stai facendo.</string>
     <string name="audio_number_of_channels">Numero di canali</string>

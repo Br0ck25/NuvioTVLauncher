@@ -1807,7 +1807,10 @@
     <string name="audio_night_mode_strong">"Jako"</string>
     <string name="audio_night_mode_strong_desc">"Do +15 dB, za kasno noćno gledanje pri niskoj glasnoći"</string>
     <string name="audio_remember_delay_per_device">"Zapamti kašnjenje zvuka po uređaju"</string>
-    <string name="audio_remember_delay_per_device_sub">"Sačuvaj i vrati kašnjenje zvuka podešeno u playeru za trenutni audio izlaz"</string>
+    <string name="audio_delay_for_decoded">Za dekodirani zvuk na ovom uređaju</string>
+    <string name="audio_delay_for_dolby_digital">Za Dolby Digital na ovom uređaju</string>
+    <string name="audio_delay_for_lossless">Za TrueHD i DTS na ovom uređaju</string>
+    <string name="audio_remember_delay_per_device_sub">"Sačuvaj i vrati kašnjenje zvuka podešeno u playeru za trenutni audio izlaz". Posebno za Dolby Digital, za TrueHD i DTS, i za dekodirani zvuk</string>
     <string name="audio_number_of_channels">"Broj kanala"</string>
     <string name="audio_number_of_channels_desc">"Određuje raspored zvučnika za FFmpeg downmix."</string>
     <string name="audio_enable_downmix_title">"Omogući downmix"</string>

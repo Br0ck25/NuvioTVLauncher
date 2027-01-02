@@ -785,7 +785,10 @@
     <string name="audio_night_mode_strong">Forte</string>
     <string name="audio_night_mode_strong_desc">Até +15 dB, para ver à noite com volume baixo</string>
     <string name="audio_remember_delay_per_device">Memorizar atraso de áudio por dispositivo</string>
-    <string name="audio_remember_delay_per_device_sub">Guardar e repor o atraso de áudio do leitor para a saída de áudio atual</string>
+    <string name="audio_delay_for_decoded">Para som descodificado neste dispositivo</string>
+    <string name="audio_delay_for_dolby_digital">Para Dolby Digital neste dispositivo</string>
+    <string name="audio_delay_for_lossless">Para TrueHD e DTS neste dispositivo</string>
+    <string name="audio_remember_delay_per_device_sub">Guardar e repor o atraso de áudio do leitor para a saída de áudio atual. Em separado para Dolby Digital, TrueHD e DTS, e som descodificado</string>
     <string name="audio_advanced_section">Áudio avançado</string>
     <string name="audio_advanced_warning">Estas definições podem causar problemas nalguns dispositivos. Altere-as apenas se souber o que está a fazer.</string>
     <string name="audio_number_of_channels">Número de canais</string>

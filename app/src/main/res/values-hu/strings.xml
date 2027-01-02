@@ -826,7 +826,10 @@
     <string name="audio_night_mode_strong">Erős</string>
     <string name="audio_night_mode_strong_desc">Legfeljebb +15 dB, késő esti nézéshez alacsony hangerőn</string>
     <string name="audio_remember_delay_per_device">Hangkésleltetés megjegyzése eszközönként</string>
-    <string name="audio_remember_delay_per_device_sub">Menti és visszaállítja a lejátszón belüli hangkésleltetést az aktuális hangkimenethez</string>
+    <string name="audio_delay_for_decoded">Dekódolt hang esetén ezen az eszközön</string>
+    <string name="audio_delay_for_dolby_digital">Dolby Digital esetén ezen az eszközön</string>
+    <string name="audio_delay_for_lossless">TrueHD és DTS esetén ezen az eszközön</string>
+    <string name="audio_remember_delay_per_device_sub">Menti és visszaállítja a lejátszón belüli hangkésleltetést az aktuális hangkimenethez. Külön a Dolby Digital, a TrueHD és DTS, valamint a dekódolt hang esetén</string>
     <string name="audio_advanced_section">Speciális hangbeállítások</string>
     <string name="audio_advanced_warning">Ezek a beállítások problémákat okozhatnak bizonyos eszközökön. Csak akkor módosítsd, ha tudod, mit csinálsz.</string>
     <string name="audio_number_of_channels">Csatornák száma</string>

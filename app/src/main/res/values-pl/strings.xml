@@ -1681,7 +1681,10 @@
     <string name="audio_delay_label">Opóźnienie dźwięku</string>
     <string name="audio_delay_range">Zakres: %1$.2fs do %2$.2fs</string>
     <string name="audio_remember_delay_per_device">Zapamiętaj opóźnienie dźwięku per urządzenie</string>
-    <string name="audio_remember_delay_per_device_sub">Zapisz i przywróć opóźnienie dźwięku w odtwarzaczu dla bieżącego wyjścia audio</string>
+    <string name="audio_delay_for_decoded">Dla dekodowanego dźwięku na tym urządzeniu</string>
+    <string name="audio_delay_for_dolby_digital">Dla Dolby Digital na tym urządzeniu</string>
+    <string name="audio_delay_for_lossless">Dla TrueHD i DTS na tym urządzeniu</string>
+    <string name="audio_remember_delay_per_device_sub">Zapisz i przywróć opóźnienie dźwięku w odtwarzaczu dla bieżącego wyjścia audio. Osobno dla Dolby Digital, dla TrueHD i DTS oraz dla dekodowanego dźwięku</string>
     <string name="auto_skip_intro">Intro / Opening</string>
     <string name="auto_skip_intro_sub">Automatycznie pomijaj intra i openingi anime.</string>
     <string name="auto_skip_outro">Outro / Ending</string>

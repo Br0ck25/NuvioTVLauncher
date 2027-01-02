@@ -817,7 +817,10 @@
     <string name="audio_night_mode_strong">Puternic</string>
     <string name="audio_night_mode_strong_desc">Până la +15 dB, pentru vizionare târzie la volum mic</string>
     <string name="audio_remember_delay_per_device">Ține minte întârzierea audio pentru fiecare dispozitiv</string>
-    <string name="audio_remember_delay_per_device_sub">Salvează și aplică automat întârzierea audio pentru ieșirea audio folosită acum</string>
+    <string name="audio_delay_for_decoded">Pentru sunet decodat pe acest dispozitiv</string>
+    <string name="audio_delay_for_dolby_digital">Pentru Dolby Digital pe acest dispozitiv</string>
+    <string name="audio_delay_for_lossless">Pentru TrueHD și DTS pe acest dispozitiv</string>
+    <string name="audio_remember_delay_per_device_sub">Salvează și aplică automat întârzierea audio pentru ieșirea audio folosită acum. Separat pentru Dolby Digital, pentru TrueHD și DTS și pentru sunet decodat</string>
     <string name="audio_advanced_section">Audio avansat</string>
     <string name="audio_advanced_warning">Aceste setări pot cauza probleme pe unele dispozitive. Modifică-le doar dacă știi ce faci.</string>
     <string name="audio_number_of_channels">Număr de canale</string>

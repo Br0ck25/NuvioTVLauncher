@@ -731,6 +731,11 @@ to change a line, change the KDoc.
   - `ReadTheme`: What reading a file gave: the [theme], and the settings in it that were left out or pulled into range.
   - `ThemeFile`
   - `ToneWords`: Colours as words: `#RRGGBB`, `#AARRGGBB`, `accent`, `ring`, `hue(90, 82)`, `pastel(36, 80)`, `mix(#000000, accent, 60)`, `clear(accent, 30)`.
+- `TvWindowMetrics.kt`
+  - `tvLayoutDensity()`: The density that keeps a TV page at least 960 x 540 dp: a switch to 720p can leave the larger picture's density in place.
+  - `TvWindowMetrics`
+  - `rememberTvWindowMetrics()`: The density and sizes the app is drawn with, kept in scale when the TV's resolution changes.
+  - `tvTextScale()`: How much smaller than Android's own size a plain view's text is drawn, to match [rememberTvWindowMetrics].
 - `Type.kt`
   - `DMSansFamily`
   - `InterFamily`

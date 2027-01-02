@@ -845,7 +845,10 @@
     <string name="audio_night_mode_strong">強</string>
     <string name="audio_night_mode_strong_desc">最大+15 dB、深夜の低音量視聴向け</string>
     <string name="audio_remember_delay_per_device">音声遅延をデバイスごとに記憶</string>
-    <string name="audio_remember_delay_per_device_sub">現在の音声出力ルートに対するプレーヤー内の音声遅延を保存・復元</string>
+    <string name="audio_delay_for_decoded">このデバイスのデコード済み音声用</string>
+    <string name="audio_delay_for_dolby_digital">このデバイスのDolby Digital用</string>
+    <string name="audio_delay_for_lossless">このデバイスのTrueHDとDTS用</string>
+    <string name="audio_remember_delay_per_device_sub">現在の音声出力ルートに対するプレーヤー内の音声遅延を保存・復元。Dolby Digital、TrueHDとDTS、デコード済み音声で別々に保存します</string>
     <string name="audio_advanced_section">高度な音声設定</string>
     <string name="audio_advanced_warning">これらの設定は一部のデバイスで問題が発生する可能性があります。内容を理解した上で変更してください</string>
     <string name="audio_number_of_channels">チャンネル数</string>

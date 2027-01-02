@@ -577,7 +577,10 @@
     <string name="audio_skip_silence">Stille überspringen</string>
     <string name="audio_skip_silence_sub">Stille Passagen während der Wiedergabe überspringen</string>
     <string name="audio_remember_delay_per_device">Audio-Verzögerung pro Gerät merken</string>
-    <string name="audio_remember_delay_per_device_sub">Die im Player eingestellte Audioverzögerung für den aktuellen Audioausgang speichern und wiederherstellen</string>
+    <string name="audio_delay_for_decoded">Für dekodierten Ton auf diesem Gerät</string>
+    <string name="audio_delay_for_dolby_digital">Für Dolby Digital auf diesem Gerät</string>
+    <string name="audio_delay_for_lossless">Für TrueHD und DTS auf diesem Gerät</string>
+    <string name="audio_remember_delay_per_device_sub">Die im Player eingestellte Audioverzögerung für den aktuellen Audioausgang speichern und wiederherstellen. Getrennt für Dolby Digital, für TrueHD und DTS und für dekodierten Ton</string>
     <string name="audio_advanced_section">Erweiterte Audioeinstellungen</string>
     <string name="audio_advanced_warning">Diese Einstellungen können auf einigen Geräten zu Problemen führen. Ändern Sie sie nur, wenn Sie wissen, was Sie tun.</string>
     <string name="audio_decoder_device_only">Nur Gerätedecoder</string>

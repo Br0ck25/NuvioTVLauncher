@@ -827,7 +827,10 @@
     <string name="audio_night_mode_strong">Mạnh</string>
     <string name="audio_night_mode_strong_desc">Tối đa +15 dB, phù hợp để xem vào ban đêm với âm lượng thấp</string>
     <string name="audio_remember_delay_per_device">Ghi nhớ độ trễ âm thanh cho từng thiết bị</string>
-    <string name="audio_remember_delay_per_device_sub">Lưu và khôi phục độ trễ âm thanh trong trình phát cho đường xuất âm thanh hiện tại</string>
+    <string name="audio_delay_for_decoded">Cho âm thanh đã giải mã trên thiết bị này</string>
+    <string name="audio_delay_for_dolby_digital">Cho Dolby Digital trên thiết bị này</string>
+    <string name="audio_delay_for_lossless">Cho TrueHD và DTS trên thiết bị này</string>
+    <string name="audio_remember_delay_per_device_sub">Lưu và khôi phục độ trễ âm thanh trong trình phát cho đường xuất âm thanh hiện tại. Riêng cho Dolby Digital, cho TrueHD và DTS, và cho âm thanh đã giải mã</string>
     <string name="audio_advanced_section">Âm thanh nâng cao</string>
     <string name="audio_advanced_warning">Các cài đặt này có thể gây sự cố trên một số thiết bị. Chỉ thay đổi nếu bạn hiểu rõ bạn đang làm gì.</string>
     <string name="audio_number_of_channels">Số lượng kênh</string>

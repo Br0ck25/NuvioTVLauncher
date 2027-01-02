@@ -590,7 +590,10 @@
     <string name="audio_skip_silence">Preskočiť ticho</string>
     <string name="audio_skip_silence_sub">Preskočiť tiché časti audia počas prehrávania</string>
     <string name="audio_remember_delay_per_device">Zapamätať oneskorenie audia pre zariadenie</string>
-    <string name="audio_remember_delay_per_device_sub">Uložiť a obnoviť oneskorenie audia v prehrávači pre aktuálnu výstupnú audio trasu</string>
+    <string name="audio_delay_for_decoded">Pre dekódovaný zvuk na tomto zariadení</string>
+    <string name="audio_delay_for_dolby_digital">Pre Dolby Digital na tomto zariadení</string>
+    <string name="audio_delay_for_lossless">Pre TrueHD a DTS na tomto zariadení</string>
+    <string name="audio_remember_delay_per_device_sub">Uložiť a obnoviť oneskorenie audia v prehrávači pre aktuálnu výstupnú audio trasu. Zvlášť pre Dolby Digital, pre TrueHD a DTS a pre dekódovaný zvuk</string>
     <string name="audio_advanced_section">Pokročilé audio</string>
     <string name="audio_advanced_warning">Tieto nastavenia môžu na niektorých zariadeniach spôsobiť problémy. Meňte ich len vtedy, ak viete, čo robíte.</string>
     <string name="audio_number_of_channels">Počet kanálov</string>

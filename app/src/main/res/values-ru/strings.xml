@@ -1769,7 +1769,10 @@
     <string name="playback_afr_capability_disable_both_button">Отключить оба</string>
     <string name="video_section">Видео</string>
     <string name="audio_remember_delay_per_device">Запоминать задержку аудио для каждого устройства</string>
-    <string name="audio_remember_delay_per_device_sub">Сохранять и восстанавливать задержку аудио для текущего маршрута вывода</string>
+    <string name="audio_delay_for_decoded">Для декодированного звука на этом устройстве</string>
+    <string name="audio_delay_for_dolby_digital">Для Dolby Digital на этом устройстве</string>
+    <string name="audio_delay_for_lossless">Для TrueHD и DTS на этом устройстве</string>
+    <string name="audio_remember_delay_per_device_sub">Сохранять и восстанавливать задержку аудио для текущего маршрута вывода. Отдельно для Dolby Digital, для TrueHD и DTS и для декодированного звука</string>
     <string name="audio_number_of_channels">Количество каналов</string>
     <string name="audio_number_of_channels_desc">Задаёт раскладку динамиков для подмешивания FFmpeg.</string>
     <string name="audio_enable_downmix_title">Включить подмешивание</string>

@@ -719,7 +719,10 @@
     <string name="audio_night_mode_strong">قوي</string>
     <string name="audio_night_mode_strong_desc">حتى +15 ديسيبل، للمشاهدة في وقت متأخر بصوت منخفض</string>
     <string name="audio_remember_delay_per_device">تذكر تأخير الصوت لكل جهاز</string>
-    <string name="audio_remember_delay_per_device_sub">حفظ واستعادة قيمة تأخير الصوت داخل المشغل لمخرج الصوت الحالي</string>
+    <string name="audio_delay_for_decoded">لـ الصوت المفكوك على هذا الجهاز</string>
+    <string name="audio_delay_for_dolby_digital">لـ Dolby Digital على هذا الجهاز</string>
+    <string name="audio_delay_for_lossless">لـ TrueHDوDTS على هذا الجهاز</string>
+    <string name="audio_remember_delay_per_device_sub">حفظ واستعادة قيمة تأخير الصوت داخل المشغل لمخرج الصوت الحالي. بشكل منفصل لـ Dolby Digital، ولـ TrueHD وDTS، وللصوت المفكوك</string>
     <string name="audio_advanced_section">إعدادات صوتية متقدمة</string>
     <string name="audio_advanced_warning">هذه الإعدادات قد تسبب مشاكل في بعض الأجهزة. غيرها فقط إذا كنت تعرف ما تفعله.</string>
     <string name="audio_number_of_channels">عدد قنوات الصوت</string>

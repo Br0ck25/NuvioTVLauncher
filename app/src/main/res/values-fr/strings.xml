@@ -827,7 +827,10 @@
     <string name="audio_night_mode_strong">Fort</string>
     <string name="audio_night_mode_strong_desc">Jusqu’à +15 dB, pour regarder tard le soir à faible volume</string>
     <string name="audio_remember_delay_per_device">Mémoriser le délai audio par appareil</string>
-    <string name="audio_remember_delay_per_device_sub">Enregistrer et rétablir le délai audio du lecteur pour la sortie audio actuelle.</string>
+    <string name="audio_delay_for_decoded">Pour le son décodé sur cet appareil</string>
+    <string name="audio_delay_for_dolby_digital">Pour Dolby Digital sur cet appareil</string>
+    <string name="audio_delay_for_lossless">Pour TrueHD et DTS sur cet appareil</string>
+    <string name="audio_remember_delay_per_device_sub">Enregistrer et rétablir le délai audio du lecteur pour la sortie audio actuelle. Séparément pour Dolby Digital, pour TrueHD et DTS, et pour le son décodé</string>
     <string name="audio_advanced_section">Audio avancé</string>
     <string name="audio_advanced_warning">Ces paramètres peuvent causer des problèmes sur certains appareils. Ne les modifiez que si vous savez ce que vous faites.</string>
     <string name="audio_number_of_channels">Nombre de canaux</string>

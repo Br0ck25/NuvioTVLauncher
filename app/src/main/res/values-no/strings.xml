@@ -1533,7 +1533,10 @@
     <string name="audio_night_mode_strong">"Sterk"</string>
     <string name="audio_night_mode_strong_desc">"Opptil +15 dB, for sene kvelder med lavt volum"</string>
     <string name="audio_remember_delay_per_device">"Husk lydforsinkelse per enhet"</string>
-    <string name="audio_remember_delay_per_device_sub">"Lagre og gjenopprett lydforsinkelsen i spilleren for gjeldende lydutgang"</string>
+    <string name="audio_delay_for_decoded">For dekodet lyd på denne enheten</string>
+    <string name="audio_delay_for_dolby_digital">For Dolby Digital på denne enheten</string>
+    <string name="audio_delay_for_lossless">For TrueHD og DTS på denne enheten</string>
+    <string name="audio_remember_delay_per_device_sub">"Lagre og gjenopprett lydforsinkelsen i spilleren for gjeldende lydutgang". Hver for seg for Dolby Digital, for TrueHD og DTS og for dekodet lyd</string>
     <string name="audio_number_of_channels">"Antall kanaler"</string>
     <string name="audio_number_of_channels_desc">"Angir høyttaleroppsettet for FFmpeg-nedmiksing."</string>
     <string name="audio_enable_downmix_title">"Slå på nedmiksing"</string>

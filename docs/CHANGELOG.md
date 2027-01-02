@@ -20,6 +20,15 @@ Everything since 1.3.0-beta.4.
 - Switching the TV to 720p no longer makes menus, the player's buttons and subtitles too big.
 - Home: a folder's animated cover plays over its picture without the still one showing through.
 - Watch parties: a source's own sound delay is used on everyone's TV.
+- VPN: with Full App on, torrents wait for the VPN before they start, and stop if it drops.
+- TV Guide: groups you opened stay open when you come back from full screen right away.
+- Sports: with Score Delay on, the current score shows at once after the app starts.
+- Downloads: one on a drive that is no longer connected can be removed from the list.
+- Live TV: when the TV's video decoder stops in the middle of a channel, it is started again on its own.
+- nuTube: a video shows its thumbnail while it loads, in place of a black screen.
+- nuTube: opening a video whose preview is playing goes on from where the preview was.
+- nuTube: a video starts as soon as one second of it has loaded.
+- Licenses & Attribution names every project whose code is part of the app, and says what Music and nuTube are built on.
 
 ## 1.3.0-beta.4
 

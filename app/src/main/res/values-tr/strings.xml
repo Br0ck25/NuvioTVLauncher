@@ -811,7 +811,10 @@
     <string name="audio_night_mode_strong">Güçlü</string>
     <string name="audio_night_mode_strong_desc">+15 dB\'ye kadar, gece geç saatlerde düşük sesle izlemek için</string>
     <string name="audio_remember_delay_per_device">Her Cihaz İçin Ses Gecikmesini Hatırla</string>
-    <string name="audio_remember_delay_per_device_sub">Mevcut ses çıkış cihazı için oynatıcıdaki ses gecikmesini kaydet ve geri yükle</string>
+    <string name="audio_delay_for_decoded">Bu cihazda çözülmüş ses için</string>
+    <string name="audio_delay_for_dolby_digital">Bu cihazda Dolby Digital için</string>
+    <string name="audio_delay_for_lossless">Bu cihazda TrueHD ve DTS için</string>
+    <string name="audio_remember_delay_per_device_sub">Mevcut ses çıkış cihazı için oynatıcıdaki ses gecikmesini kaydet ve geri yükle. Dolby Digital, TrueHD ve DTS ile çözülmüş ses için ayrı ayrı</string>
     <string name="audio_advanced_section">Gelişmiş Ses</string>
     <string name="audio_advanced_warning">Bu ayarlar bazı cihazlarda sorunlara neden olabilir. Yalnızca ne yaptığınızı biliyorsanız değiştirin.</string>
     <string name="audio_number_of_channels">Kanal sayısı</string>

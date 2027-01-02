@@ -1301,7 +1301,10 @@
     <string name="audio_night_mode_strong">Stiprus</string>
     <string name="audio_night_mode_strong_desc">Iki +15 dB, žiūrint vėlai vakare mažu garsumu</string>
     <string name="audio_remember_delay_per_device">Prisiminti garso delsą kiekvienam įrenginiui</string>
-    <string name="audio_remember_delay_per_device_sub">Išsaugoti ir atkurti grotuvo garso delsą dabartinei garso išvesčiai</string>
+    <string name="audio_delay_for_decoded">Dekoduotam garsui šiame įrenginyje</string>
+    <string name="audio_delay_for_dolby_digital">Dolby Digital šiame įrenginyje</string>
+    <string name="audio_delay_for_lossless">TrueHD ir DTS šiame įrenginyje</string>
+    <string name="audio_remember_delay_per_device_sub">Išsaugoti ir atkurti grotuvo garso delsą dabartinei garso išvesčiai. Atskirai „Dolby Digital“, „TrueHD“ ir DTS bei dekoduotam garsui</string>
     <string name="audio_number_of_channels">Kanalų skaičius</string>
     <string name="audio_number_of_channels_desc">Nustato garsiakalbių išdėstymą, naudojamą FFmpeg kanalų sujungimui.</string>
     <string name="audio_enable_downmix_title">Įjungti kanalų sujungimą</string>

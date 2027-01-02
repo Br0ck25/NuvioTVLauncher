@@ -826,7 +826,10 @@
     <string name="audio_night_mode_strong">Sterk</string>
     <string name="audio_night_mode_strong_desc">Tot +15 dB, om \'s avonds laat op laag volume te kijken</string>
     <string name="audio_remember_delay_per_device">Audiovertraging per apparaat onthouden</string>
-    <string name="audio_remember_delay_per_device_sub">Bewaar en herstel de audiovertraging in de speler voor de huidige audio-uitgang</string>
+    <string name="audio_delay_for_decoded">Voor gedecodeerd geluid op dit apparaat</string>
+    <string name="audio_delay_for_dolby_digital">Voor Dolby Digital op dit apparaat</string>
+    <string name="audio_delay_for_lossless">Voor TrueHD en DTS op dit apparaat</string>
+    <string name="audio_remember_delay_per_device_sub">Bewaar en herstel de audiovertraging in de speler voor de huidige audio-uitgang. Apart voor Dolby Digital, voor TrueHD en DTS en voor gedecodeerd geluid</string>
     <string name="audio_advanced_section">Geavanceerde audio</string>
     <string name="audio_advanced_warning">Deze instellingen kunnen op sommige apparaten problemen veroorzaken. Wijzig ze alleen als je weet wat je doet.</string>
     <string name="audio_number_of_channels">Aantal kanalen</string>

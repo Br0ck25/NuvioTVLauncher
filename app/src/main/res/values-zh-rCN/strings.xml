@@ -718,7 +718,10 @@
     <string name="audio_skip_silence">跳过静音</string>
     <string name="audio_skip_silence_sub">播放时跳过音频中的静音部分</string>
     <string name="audio_remember_delay_per_device">为每个设备记住音频延迟</string>
-    <string name="audio_remember_delay_per_device_sub">为当前音频输出路线保存并还原播放器内的音频延迟</string>
+    <string name="audio_delay_for_decoded">此设备上的 解码后的声音</string>
+    <string name="audio_delay_for_dolby_digital">此设备上的 Dolby Digital</string>
+    <string name="audio_delay_for_lossless">此设备上的 TrueHD 和 DTS</string>
+    <string name="audio_remember_delay_per_device_sub">为当前音频输出路线保存并还原播放器内的音频延迟。Dolby Digital、TrueHD 和 DTS 以及解码后的声音分别保存</string>
     <string name="audio_advanced_section">高级音频</string>
     <string name="audio_advanced_warning">这些设置可能会在某些设备上造成问题。只有在您了解作用时才进行更改。</string>
     <string name="audio_number_of_channels">声道数量</string>

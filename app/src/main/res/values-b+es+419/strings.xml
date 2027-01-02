@@ -810,7 +810,10 @@
     <string name="audio_night_mode_strong">Intenso</string>
     <string name="audio_night_mode_strong_desc">Hasta +15 dB, para ver contenido de noche con el volumen bajo</string>
     <string name="audio_remember_delay_per_device">Recordar retraso de audio por dispositivo</string>
-    <string name="audio_remember_delay_per_device_sub">Guardar y restaurar el retraso de audio del reproductor para la salida de audio actual</string>
+    <string name="audio_delay_for_decoded">Para sonido decodificado en este dispositivo</string>
+    <string name="audio_delay_for_dolby_digital">Para Dolby Digital en este dispositivo</string>
+    <string name="audio_delay_for_lossless">Para TrueHD y DTS en este dispositivo</string>
+    <string name="audio_remember_delay_per_device_sub">Guardar y restaurar el retraso de audio del reproductor para la salida de audio actual. Por separado para Dolby Digital, TrueHD y DTS, y sonido decodificado</string>
     <string name="audio_advanced_section">Audio Avanzado</string>
     <string name="audio_advanced_warning">Estos ajustes pueden causar problemas en algunos dispositivos. Cámbialos solo si sabes lo que haces.</string>
     <string name="audio_number_of_channels">Número de canales</string>
