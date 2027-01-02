@@ -17,9 +17,11 @@ Everything since 1.3.0-beta.4.
 - Themes & Look: picking Modern or Classic keeps the highlight on it, and the preview shows that sidebar even when it is set to hide.
 - Arrange Your Info Bar: the preview behind the window stands still, and shows your own bar once you are done, with the profile and settings as one button or two.
 - The Classic sidebar is only as wide as its longest name when it opens, as the Modern one is.
+- Themes & Look: Text & Size is now called Interface Size & Font, with the sizes first. On a phone, which has only the font there, it is App Font.
 - Themes & Look: the line round what changed in a preview moves with it, and goes as fast as the rest.
 - Material theme: each page picks one colour from the pictures it opens with and keeps it. It no longer changes with every video or title you highlight.
 - Cameras: a camera or recorder that the search doesn't find can be added by its address. Reolink hubs and recorders (Home Hub, NVR) list their cameras by name, and you pick which ones to add.
+- Search on a TV: the keyboard opens when you press OK on the search box, not just by moving over it, so the filter beside it can be reached. Back closes the keyboard and stays on the box.
 
 ## 1.3.0-beta.4
 

@@ -87,7 +87,7 @@ internal fun MuiTheme(content: @Composable () -> Unit) {
     MuiSyncColors()
     // Match Theme is Nuvio's own page; a background picked in Live TV's display settings still shows.
     remember { Mui.themeBackdrop = "auto" }
-    // The app's own font (Settings > Themes & Look > Text & Size): every Text in the redesigned screens and their
+    // The app's own font (Settings > Themes & Look > Interface Size & Font): every Text in the redesigned screens and their
     // menus inherits it, instead of the platform default.
     val family = androidx.tv.material3.MaterialTheme.typography.bodyMedium.fontFamily
     androidx.compose.material3.ProvideTextStyle(

@@ -183,7 +183,6 @@ class CameraAddressTest {
         compose.assertNothingCutOff({ it.startsWith("unnamed") }) { settle() }
     }
 
-
     private companion object {
         const val LONG = "Back Garden Over the Old Shed, Facing the Neighbour's Gate"
     }
