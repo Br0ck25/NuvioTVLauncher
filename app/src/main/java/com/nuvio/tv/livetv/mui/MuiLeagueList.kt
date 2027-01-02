@@ -203,7 +203,7 @@ internal fun MuiLeagueList(
 ) {
     val columns = if (rememberIsMobileView()) 1 else COLUMNS
     var showAll by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
-    LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(2.dp), contentPadding = PaddingValues(bottom = 60.dp)) {
+    LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(2.dp), contentPadding = com.nuvio.tv.mobile.overBar(PaddingValues(bottom = 60.dp))) {
         bySport.forEachIndexed { si, (sport, all) ->
             item(key = "s:${sport.name}") {
                 val sportName = androidx.compose.ui.res.stringResource(sport.labelRes)

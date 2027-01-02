@@ -52,14 +52,14 @@ internal class UnderTop {
     }
 }
 
-private class RoomAbove(private val top: UnderTop, private val usual: PaddingValues, private val density: Density) : PaddingValues {
+private class RoomAbove(private val top: UnderTop, private val lift: PageLift, private val usual: PaddingValues, private val density: Density) : PaddingValues {
     override fun calculateLeftPadding(layoutDirection: LayoutDirection): Dp = usual.calculateLeftPadding(layoutDirection)
     override fun calculateRightPadding(layoutDirection: LayoutDirection): Dp = usual.calculateRightPadding(layoutDirection)
-    override fun calculateBottomPadding(): Dp = usual.calculateBottomPadding()
+    override fun calculateBottomPadding(): Dp = usual.calculateBottomPadding() + with(density) { lift.endRoom.toDp() }
     override fun calculateTopPadding(): Dp = usual.calculateTopPadding() + with(density) { top.room.toDp() }
 }
 
-/** The padding of the list with [state]: its [usual] one and, on an upright phone, the room [runsUnderTop] adds above it. */
+/** The padding of the list with [state]: its [usual] one and, on an upright phone, the room [runsUnderTop] adds above it and the floating bar's at its end. */
 @Composable
 internal fun underTop(state: ScrollableState, usual: PaddingValues = PaddingValues()): PaddingValues {
     val lift = LocalPageLift.current
@@ -69,8 +69,9 @@ internal fun underTop(state: ScrollableState, usual: PaddingValues = PaddingValu
         top.padded = true
         onDispose { top.padded = false }
     }
+    HasOwnEnd(lift)
     val density = LocalDensity.current
-    return remember(top, usual, density) { RoomAbove(top, usual, density) }
+    return remember(top, usual, density) { RoomAbove(top, lift, usual, density) }
 }
 
 /**

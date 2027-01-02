@@ -2,6 +2,21 @@
 
 One plain line per change, added in the commit that makes it. This is the source for each beta's "Everything new" page.
 
+## 1.3.0-beta.5
+
+Everything since 1.3.0-beta.4.
+
+- Live TV settings: Manage Visibility, under Groups, lists every category with a switch to show or hide it. Settings search finds it too.
+- Playing a source automatically: a server that turns you away for too many requests is skipped for a while, and a source from another server plays instead.
+- Player: with Remember Audio Delay per Device on, the delay is kept apart for Dolby Digital, for TrueHD and DTS, and for decoded sound, as a receiver takes its own time for each. Audio in the player says which one you are changing.
+- Choosing a source: going from Refresh to All no longer makes the page flicker.
+- Phones: at the end of a page the tabs and buttons at the top stay where they are, with the page scrolling behind them. They used to be pushed up.
+- TV Guide: the Guide Display panel has an X to close it.
+- Calendar: the tiles look like nuTube's, with the title and episode under the picture and no box around them.
+- Remote & Buttons: deleting a button leaves the highlight on the next one in the list. It used to jump to the top.
+- Setup Sync: deleting your only playlist or guide deletes it on your other devices too. It used to come back after a few seconds. (GitHub issue 157.)
+- About: Privacy Policy opens the launcher's own page, which now says everything the app sends and where. It used to open Nuvio's.
+
 ## 1.3.0-beta.4
 
 Everything since 1.3.0-beta.3.

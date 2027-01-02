@@ -156,7 +156,7 @@ internal fun MusicEmbyScreen(onClose: () -> Unit, onPlay: (List<Song>, Int) -> U
                 else -> LazyColumn(
                     Modifier.fillMaxWidth().weight(1f).listTopFade(albumList),
                     state = albumList,
-                    contentPadding = PaddingValues(bottom = 24.dp),
+                    contentPadding = com.nuvio.tv.mobile.overBar(PaddingValues(bottom = 24.dp)),
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     items(albums, key = { it.id }) { item ->

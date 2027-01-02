@@ -179,7 +179,7 @@ internal fun MuiTidyBody(
                 .focusGroup(),
             state = pageState,
             verticalArrangement = Arrangement.spacedBy(22.dp),
-            contentPadding = muiGlowPadding(top = 4.dp, bottom = 40.dp),
+            contentPadding = com.nuvio.tv.mobile.overBar(muiGlowPadding(top = 4.dp, bottom = 40.dp)),
         ) {
             items(rows, key = { "row:" + it.catalogId }) { row ->
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {

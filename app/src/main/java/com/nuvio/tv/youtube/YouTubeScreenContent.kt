@@ -288,7 +288,7 @@ internal fun Content(
           LazyColumn(
               Modifier.fillMaxSize().feedRowsKeys(nav, rowsState, feedRowKeys),
               state = rowsState,
-              contentPadding = PaddingValues(bottom = 36.dp),
+              contentPadding = com.nuvio.tv.mobile.overBar(PaddingValues(bottom = 36.dp)),
               verticalArrangement = Arrangement.spacedBy(10.dp)
           ) {
             itemsIndexed(state.rows, key = { i, _ -> feedRowKeys[i] }) { rowIndex, row ->
@@ -387,7 +387,7 @@ internal fun Content(
                 state = gridState,
                 columns = nuTubeGridCells(gridColumnCount, cardWidth),
                 modifier = Modifier.fillMaxSize().onFocusChanged { gridNav.hasFocus = it.hasFocus },
-                contentPadding = PaddingValues(start = FOCUS_ROOM, end = FOCUS_ROOM, top = FOCUS_ROOM, bottom = 36.dp),
+                contentPadding = com.nuvio.tv.mobile.overBar(PaddingValues(start = FOCUS_ROOM, end = FOCUS_ROOM, top = FOCUS_ROOM, bottom = 36.dp)),
                 horizontalArrangement = Arrangement.spacedBy(CARD_GAP),
                 verticalArrangement = Arrangement.spacedBy(CARD_LINE_GAP)
             ) {

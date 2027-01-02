@@ -115,7 +115,7 @@ internal fun RadioTab(modifier: Modifier = Modifier, onPlayed: () -> Unit = {}) 
     LazyColumn(
         state = listState,
         modifier = modifier.fillMaxSize().listTopFade(listState),
-        contentPadding = PaddingValues(top = 22.dp, bottom = 24.dp),
+        contentPadding = com.nuvio.tv.mobile.overBar(PaddingValues(top = 22.dp, bottom = 24.dp)),
         // Upright the gaps are above each part, so the stations of the last one stand together.
         verticalArrangement = Arrangement.spacedBy(if (upright) 0.dp else 22.dp)
     ) {

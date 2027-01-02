@@ -62,7 +62,7 @@ private fun DayRows(
 ) {
     val now = System.currentTimeMillis()
     LazyColumn(
-        Modifier.fillMaxSize().muiGlowRoom().rightEdgeFade(), contentPadding = muiGlowPadding(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp),
+        Modifier.fillMaxSize().muiGlowRoom().rightEdgeFade(), contentPadding = com.nuvio.tv.mobile.overBar(muiGlowPadding(bottom = 24.dp)), verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         items(days, key = { it.label }) { MuiCalRailRow(it, rememberLazyListState(), days = false, use24h, now, null, firstLit = false, status, {}, onOpen, onOptions) }
     }

@@ -309,7 +309,7 @@ private fun SubsVideos(
             state = gridState,
             columns = nuTubeGridCells(columns, cardWidth, toEdge = true),
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = FOCUS_ROOM, end = FOCUS_ROOM, top = FOCUS_ROOM, bottom = NuvioTheme.spacing.xl),
+            contentPadding = com.nuvio.tv.mobile.overBar(PaddingValues(start = FOCUS_ROOM, end = FOCUS_ROOM, top = FOCUS_ROOM, bottom = NuvioTheme.spacing.xl)),
             horizontalArrangement = Arrangement.spacedBy(CARD_GAP),
             verticalArrangement = Arrangement.spacedBy(CARD_LINE_GAP)
         ) {

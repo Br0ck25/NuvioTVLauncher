@@ -677,12 +677,12 @@ internal fun TabbedGridContent(
                         lastFocusedItemKey?.let { itemFocusRequesters[it] } ?: FocusRequester.Default
                     }
                     .dpadRepeatThrottle(),
-                contentPadding = PaddingValues(
+                contentPadding = com.nuvio.tv.mobile.overBar(PaddingValues(
                     start = edge,
                     end = edge,
                     top = NuvioTheme.spacing.lg,
                     bottom = NuvioTheme.spacing.xxxl
-                ),
+                )),
                 horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg),
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
             ) {

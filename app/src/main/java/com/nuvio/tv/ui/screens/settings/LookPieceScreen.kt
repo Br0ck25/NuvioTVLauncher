@@ -218,7 +218,7 @@ private fun Choices(piece: LookPiece, first: FocusRequester, onReset: (LookPiece
     var asking by remember { mutableStateOf(false) }
     val resetTitle = stringResource(R.string.look_reset, stringResource(piece.title))
     Box(modifier) {
-        Column(Modifier.fillMaxSize().settingsArrowRoom(scroll).verticalScroll(scroll), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Column(Modifier.fillMaxSize().settingsArrowRoom(scroll).verticalScroll(scroll).padding(com.nuvio.tv.mobile.overBar()), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Column(Modifier.fillMaxWidth().focusRequester(first).focusGroup(), verticalArrangement = Arrangement.spacedBy(14.dp)) { rows() }
             if (piece.resets) SettingsGroupCard(Modifier.fillMaxWidth()) {
                 SettingsActionRow(title = resetTitle, subtitle = null, onClick = { asking = true }, trailingIcon = Icons.Default.Restore)

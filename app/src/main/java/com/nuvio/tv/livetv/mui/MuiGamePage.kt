@@ -618,7 +618,7 @@ internal fun GamePageColumn(
         MuiStillScroll { LazyColumn(
             modifier = Modifier.fillMaxWidth().weight(1f),
             state = state,
-            contentPadding = PaddingValues(start = edge, top = if (showPreview) 12.dp else 24.dp, end = edge, bottom = 24.dp),
+            contentPadding = com.nuvio.tv.mobile.overBar(PaddingValues(start = edge, top = if (showPreview) 12.dp else 24.dp, end = edge, bottom = 24.dp)),
             verticalArrangement = Arrangement.spacedBy(12.dp),
             content = content,
         ) }

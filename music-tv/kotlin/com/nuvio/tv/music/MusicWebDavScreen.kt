@@ -400,7 +400,7 @@ private fun WebDavBrowser(
         else -> LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxWidth().weight(1f).listTopFade(listState),
-            contentPadding = PaddingValues(bottom = 24.dp),
+            contentPadding = com.nuvio.tv.mobile.overBar(PaddingValues(bottom = 24.dp)),
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             itemsIndexed(

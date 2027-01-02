@@ -5,9 +5,11 @@ import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.rememberScrollableState
 import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.plus
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -54,6 +56,8 @@ internal class PageLift {
     var foot by mutableIntStateOf(0)
     /** How many parts of the page end above the bar ([EndsAboveBar]), or have room at their own end ([barEndRoom]). */
     var above by mutableIntStateOf(0)
+    /** The room a list leaves at its own end, in pixels: the bar's and that of what stands on it. */
+    val endRoom: Float get() = if (bar > 0f) bar + foot else 0f
     var ownEnds by mutableIntStateOf(0)
     /** Where the page itself is, and the room kept above it for the clock, in pixels: what a list runs on up into ([runsUnderTop]). */
     var page: LayoutCoordinates? = null
@@ -77,15 +81,27 @@ internal fun EndsAboveBar() {
     }
 }
 
-/** For a list under a video, which must not move with it: the room to leave at the list's end instead of moving the page. */
+/** For a list under something that must not move with it (tabs, a video): the room to leave at the list's end instead of moving the page. */
 @Composable
 internal fun barEndRoom(): Dp {
     val lift = LocalPageLift.current ?: return 0.dp
-    DisposableEffect(lift) {
-        lift.ownEnds++
-        onDispose { lift.ownEnds-- }
-    }
-    return with(LocalDensity.current) { lift.bar.toDp() }
+    HasOwnEnd(lift)
+    return with(LocalDensity.current) { lift.endRoom.toDp() }
+}
+
+/** The page stays where it is while this is in it: its list leaves the bar's room at its own end. */
+@Composable
+internal fun HasOwnEnd(lift: PageLift) = DisposableEffect(lift) {
+    lift.ownEnds++
+    lift.up = 0f
+    onDispose { lift.ownEnds-- }
+}
+
+/** The padding of a list that ends clear of the phone's floating bar by itself: its [usual] one and the bar's room ([underTop] has it too). */
+@Composable
+fun overBar(usual: PaddingValues = PaddingValues()): PaddingValues {
+    val room = barEndRoom()
+    return if (room > 0.dp) usual + PaddingValues(bottom = room) else usual
 }
 
 /** Another [page] in the same place (a tab, a channel) starts where it should, not moved up as the last one was left. */
@@ -128,14 +144,15 @@ fun MobileFootedPage(foot: (@Composable () -> Unit)?, modifier: Modifier = Modif
 
 /**
  * A page that runs on under the floating bar: when it can't be scrolled further, it moves up by [room] (px), so that its
- * last rows stand clear of the bar. Done here and not as room at the end of each list, of which there are dozens.
+ * last rows stand clear of the bar. Only for a page without a list that leaves the room itself ([underTop], [overBar]): what is
+ * fixed at the top (tabs, a title) went up with it.
  * A page that doesn't scroll can be pulled up the same way.
  */
 @Composable
 internal fun Modifier.liftsOverBar(look: BarLook, room: Float, lift: PageLift = remember { PageLift() }): Modifier {
     fun move(by: Float): Float {
         val before = lift.up
-        lift.up = (before - by).coerceIn(0f, room + lift.foot)
+        lift.up = (before - by).coerceIn(0f, if (lift.ownEnds > 0) 0f else room + lift.foot)
         look.lifted = lift.up > 0f
         return before - lift.up
     }

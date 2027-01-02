@@ -110,7 +110,7 @@ internal fun NavGraphBuilder.mobilePage(
             // Pages that keep clear by themselves (statusBarsPadding) don't do it twice.
             .then(if (clear && bar?.fullScreen == false) Modifier.consumeWindowInsets(WindowInsets.statusBars) else Modifier)
             .then(if (room != null) Modifier.consumeWindowInsets(PaddingValues(bottom = room.height)) else Modifier)
-            .then(if (under != null && room != null) Modifier.liftsOverBar(under, if (lift.ownEnds > 0) 0f else roomPx, lift) else Modifier),
+            .then(if (under != null && room != null) Modifier.liftsOverBar(under, roomPx, lift) else Modifier),
         propagateMinConstraints = room == null
     ) {
         Box(Modifier.onGloballyPositioned { lift.page = it; lift.status = statusPx.value }.padding(top = top - status), propagateMinConstraints = room == null) {

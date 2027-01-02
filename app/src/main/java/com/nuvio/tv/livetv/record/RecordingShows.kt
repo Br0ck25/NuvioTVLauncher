@@ -300,7 +300,7 @@ internal fun RecordedShowPage(
                 LazyColumn(
                     state = listState,
                     verticalArrangement = Arrangement.spacedBy(10.dp),
-                    contentPadding = PaddingValues(bottom = 40.dp)
+                    contentPadding = com.nuvio.tv.mobile.overBar(PaddingValues(bottom = 40.dp))
                 ) {
                     if (upright) item(key = "show") { side() }
                     items(show.episodes, key = { it.id }) { rec ->

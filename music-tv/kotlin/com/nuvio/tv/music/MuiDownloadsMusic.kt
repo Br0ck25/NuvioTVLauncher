@@ -161,7 +161,7 @@ internal fun MuiDownloadsMusic(
                 .focusProperties { enter = { rowReqs[shown.key] ?: FocusRequester.Default } }
                 .focusGroup(),
             verticalArrangement = Arrangement.spacedBy(8.dp),
-            contentPadding = muiGlowPadding(bottom = 24.dp),
+            contentPadding = com.nuvio.tv.mobile.overBar(muiGlowPadding(bottom = 24.dp)),
         ) {
             if (active.isNotEmpty()) item(key = "active") {
                 val now = active.firstOrNull { it.status == VodDownloadStatus.DOWNLOADING } ?: active.first()

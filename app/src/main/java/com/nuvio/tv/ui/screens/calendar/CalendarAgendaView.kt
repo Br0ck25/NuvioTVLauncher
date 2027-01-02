@@ -96,7 +96,7 @@ internal fun CalendarAgendaView(
             .dpadRepeatThrottle()
             .restoreFocus(focusMemory) { focusRequester }
             .onFocusChanged { if (it.hasFocus) contentHasFocus = true },
-        contentPadding = PaddingValues(top = NuvioTheme.spacing.xs, bottom = NuvioTheme.spacing.xxl),
+        contentPadding = com.nuvio.tv.mobile.overBar(PaddingValues(top = NuvioTheme.spacing.xs, bottom = NuvioTheme.spacing.xxl)),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xl)
     ) {
         when {

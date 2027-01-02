@@ -163,7 +163,7 @@ internal fun MuiUfcPage(
         MuiText(stringResource(R.string.mui_no_ufc_events), size = 18, color = Mui.Dim, modifier = Modifier.padding(top = 24.dp))
         return
     }
-    LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(16.dp), contentPadding = PaddingValues(top = 6.dp, bottom = 60.dp)) {
+    LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(16.dp), contentPadding = com.nuvio.tv.mobile.overBar(PaddingValues(top = 6.dp, bottom = 60.dp))) {
         if (next != null) item(key = "hero") {
             val art = arts[next.id]
             val watchable = matches[next.id].orEmpty().sortedByDescending { it.score }.firstOrNull()
@@ -348,7 +348,7 @@ internal fun MuiUfcEventPage(
         Box(Modifier.width(if (upright) 110.dp else 210.dp).aspectRatio(2f / 3f).clip(RoundedCornerShape(18.dp))) {
             UfcPoster(art, ev, Modifier.fillMaxSize())
         }
-        LazyColumn(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(bottom = 60.dp)) {
+        LazyColumn(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(12.dp), contentPadding = com.nuvio.tv.mobile.overBar(PaddingValues(bottom = 60.dp))) {
             item {
                 Column {
                     Row(verticalAlignment = Alignment.CenterVertically) {

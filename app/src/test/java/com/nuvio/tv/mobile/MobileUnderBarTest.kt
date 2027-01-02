@@ -145,6 +145,30 @@ class MobileUnderBarTest {
     }
 
     @Test
+    fun `tabs above a list stay where they are at its end`() {
+        var above by mutableStateOf(true)
+        show("youtube") {
+            Column(Modifier.fillMaxSize()) {
+                Text("Tabs", Modifier.overList().fillMaxWidth().height(48.dp))
+                val list = androidx.compose.foundation.lazy.rememberLazyListState()
+                LazyColumn(
+                    if (above) Modifier.fillMaxSize().runsUnderTop(list).testTag("list") else Modifier.fillMaxSize().testTag("list"), list,
+                    contentPadding = if (above) underTop(list, PaddingValues(bottom = 10.dp)) else overBar(PaddingValues(bottom = 10.dp))
+                ) { items(40) { Text("Row $it", Modifier.fillMaxWidth().height(60.dp)) } }
+            }
+        }
+        for (way in listOf(true, false)) {
+            compose.runOnUiThread { above = way }
+            compose.waitForIdle()
+            val tabs = row("Tabs").top
+            pull(-420f, 12)
+            assertEquals(bounds("bar").top.value - 10f, row("Row 39").bottom.value, 1f)
+            assertEquals("the tabs went up", tabs.value, row("Tabs").top.value, 0.5f)
+            pull(420f, 12)
+        }
+    }
+
+    @Test
     fun `what is fixed at the foot stands on the bar and the last row clears both`() {
         var player by mutableStateOf(true)
         show("music") {

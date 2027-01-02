@@ -79,7 +79,7 @@ class PhoneSettingsPagesTest {
         val rest = edge("page")
         repeat(12) { compose.onNode(hasTestTag("page")).performTouchInput { swipe(center, center.copy(y = center.y - 700f), 250) }; settle() }
         compose.picture("under-settings-end")
-        assertTrue("moved up to clear the bar", edge("page") < rest)
+        assertEquals("the page, with what is fixed at its top, stays where it is", rest, edge("page"), 0.5f)
         assertTrue("the last one is above the bar", shown("Cameras").maxOf { it.bottom } <= edge("bar"))
     }
 

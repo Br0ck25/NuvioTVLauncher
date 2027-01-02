@@ -326,7 +326,7 @@ private fun TeamsPane(vm: SportsViewModel, sport: Sport, leagues: List<League>, 
             else -> LazyColumn(
                 Modifier.fillMaxSize().focusRequester(grid).focusGroup(),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
-                contentPadding = PaddingValues(start = 4.dp, end = 4.dp, top = 4.dp, bottom = 60.dp),
+                contentPadding = com.nuvio.tv.mobile.overBar(PaddingValues(start = 4.dp, end = 4.dp, top = 4.dp, bottom = 60.dp)),
             ) {
                 teamGrid(columns, "t:${league.id}", list, follows) { vm.repo.toggleTeam(it) }
             }
@@ -428,7 +428,7 @@ private fun FollowingPane(vm: SportsViewModel, follows: SportsFollows, teamLeagu
     LazyColumn(
         Modifier.fillMaxSize().focusGroup(),
         verticalArrangement = Arrangement.spacedBy(10.dp),
-        contentPadding = PaddingValues(start = 4.dp, end = 4.dp, top = 4.dp, bottom = 60.dp),
+        contentPadding = com.nuvio.tv.mobile.overBar(PaddingValues(start = 4.dp, end = 4.dp, top = 4.dp, bottom = 60.dp)),
     ) {
         if (teams.isNotEmpty()) {
             item(key = "h:teams") { PaneHeading(stringResource(R.string.mfo_teams_n, teams.size), stringResource(com.nuvio.tv.mobile.touchHint(R.string.mfo_ok_unfollows, R.string.sportsui_ok_stop_following_touch))) }
@@ -531,7 +531,7 @@ private fun LeagueListPane(vm: SportsViewModel, sport: Sport, leagues: List<Leag
         LazyColumn(
             Modifier.fillMaxSize().focusGroup(),
             verticalArrangement = Arrangement.spacedBy(4.dp),
-            contentPadding = PaddingValues(start = 4.dp, end = 4.dp, top = 4.dp, bottom = 60.dp),
+            contentPadding = com.nuvio.tv.mobile.overBar(PaddingValues(start = 4.dp, end = 4.dp, top = 4.dp, bottom = 60.dp)),
         ) {
             itemsIndexed(leagues, key = { _, l -> l.id }) { _, l ->
                 val following = l.id in mine

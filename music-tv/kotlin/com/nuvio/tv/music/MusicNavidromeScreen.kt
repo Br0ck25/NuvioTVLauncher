@@ -551,7 +551,7 @@ private fun MusicLibraryContent(
         section == NavidromeSection.ALBUMS -> LazyColumn(
             Modifier.fillMaxWidth().weight(1f).listTopFade(albumList),
             state = albumList,
-            contentPadding = PaddingValues(bottom = 24.dp),
+            contentPadding = com.nuvio.tv.mobile.overBar(PaddingValues(bottom = 24.dp)),
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             itemsIndexed(albums, key = { _, album -> album.id }) { _, album ->
@@ -570,7 +570,7 @@ private fun MusicLibraryContent(
         else -> LazyColumn(
             Modifier.fillMaxWidth().weight(1f).listTopFade(playlistList),
             state = playlistList,
-            contentPadding = PaddingValues(bottom = 24.dp),
+            contentPadding = com.nuvio.tv.mobile.overBar(PaddingValues(bottom = 24.dp)),
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             itemsIndexed(playlists, key = { _, playlist -> playlist.id }) { _, playlist ->
@@ -772,7 +772,7 @@ internal fun NavidromeSongList(
         else -> LazyColumn(
             modifier.listTopFade(listState),
             state = listState,
-            contentPadding = PaddingValues(bottom = 24.dp),
+            contentPadding = com.nuvio.tv.mobile.overBar(PaddingValues(bottom = 24.dp)),
             verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
             itemsIndexed(songs, key = { index, song -> "${song.videoId}#$index" }) { index, song ->

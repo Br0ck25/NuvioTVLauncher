@@ -3,6 +3,7 @@ package com.nuvio.tv.mediaextras
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
@@ -29,7 +30,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 fun MusicSettingsCategoryContent(initialFocusRequester: FocusRequester? = null) {
     val scroll = rememberScrollState()
     Column(
-        modifier = Modifier.fillMaxSize().settingsScrollArrows(scroll).verticalScroll(scroll),
+        modifier = Modifier.fillMaxSize().settingsScrollArrows(scroll).verticalScroll(scroll).padding(com.nuvio.tv.mobile.overBar()),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
     ) {
         SettingsDetailHeader(

@@ -389,7 +389,7 @@ private fun SupportersTabContent(
                         .padding(14.dp)
                         .focusRestorer(firstRequester),
                     verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
-                    contentPadding = PaddingValues(top = 6.dp, bottom = NuvioTheme.spacing.sm)
+                    contentPadding = com.nuvio.tv.mobile.overBar(PaddingValues(top = 6.dp, bottom = NuvioTheme.spacing.sm))
                 ) {
                     items(uiState.supporters, key = { it.key }) { supporter ->
                         val requester = remember(supporter.key) {
@@ -460,7 +460,7 @@ private fun SponsorsTabContent(
                         .padding(14.dp)
                         .focusRestorer(firstRequester),
                     verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
-                    contentPadding = PaddingValues(top = 6.dp, bottom = NuvioTheme.spacing.sm)
+                    contentPadding = com.nuvio.tv.mobile.overBar(PaddingValues(top = 6.dp, bottom = NuvioTheme.spacing.sm))
                 ) {
                     items(uiState.sponsors, key = { it.id }) { sponsor ->
                         val requester = remember(sponsor.id) {
@@ -531,7 +531,7 @@ private fun ContributorsTabContent(
                         .padding(14.dp)
                         .focusRestorer(firstRequester),
                     verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
-                    contentPadding = PaddingValues(top = 6.dp, bottom = NuvioTheme.spacing.sm)
+                    contentPadding = com.nuvio.tv.mobile.overBar(PaddingValues(top = 6.dp, bottom = NuvioTheme.spacing.sm))
                 ) {
                     items(uiState.contributors, key = { it.id }) { contributor ->
                         val requester = remember(contributor.id) {

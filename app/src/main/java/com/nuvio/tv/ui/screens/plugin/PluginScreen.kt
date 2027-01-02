@@ -141,7 +141,7 @@ fun PluginScreenContent(
         ) {
             LazyColumn(
                 state = listState,
-                contentPadding = PaddingValues(bottom = NuvioTheme.spacing.xxl),
+                contentPadding = com.nuvio.tv.mobile.overBar(PaddingValues(bottom = NuvioTheme.spacing.xxl)),
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg),
                 modifier = Modifier
                     .fillMaxSize()

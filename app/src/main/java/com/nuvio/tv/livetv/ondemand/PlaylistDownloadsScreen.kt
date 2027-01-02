@@ -669,7 +669,7 @@ internal fun DownloadShowPage(
         LazyColumn(
             width,
             verticalArrangement = Arrangement.spacedBy(10.dp),
-            contentPadding = PaddingValues(bottom = 40.dp)
+            contentPadding = com.nuvio.tv.mobile.overBar(PaddingValues(bottom = 40.dp))
         ) {
             if (upright) item(key = "show") { side() }
             bySeason.forEach { (season, eps) ->

@@ -92,7 +92,7 @@ internal fun ScheduledByDay(
         Modifier.fillMaxSize().muiGlowRoom(),
         state = listState,
         verticalArrangement = Arrangement.spacedBy(8.dp),
-        contentPadding = muiGlowPadding(bottom = 40.dp)
+        contentPadding = com.nuvio.tv.mobile.overBar(muiGlowPadding(bottom = 40.dp))
     ) {
         days.forEachIndexed { d, (dayStart, list) ->
             item(key = "day:$dayStart") {

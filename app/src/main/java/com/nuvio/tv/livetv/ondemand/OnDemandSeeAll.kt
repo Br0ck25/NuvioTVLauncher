@@ -162,12 +162,12 @@ internal fun OnDemandSeeAll(
         LazyVerticalGrid(
             state = gridState,
             columns = if (upright) PhonePosterCells(phonePosterCell(landscape), card) else GridCells.Adaptive(minSize = card),
-            contentPadding = PaddingValues(
+            contentPadding = com.nuvio.tv.mobile.overBar(PaddingValues(
                 start = side,
                 end = end,
                 top = NuvioTheme.spacing.md,
                 bottom = NuvioTheme.spacing.xxl
-            ),
+            )),
             horizontalArrangement = phonePosterGaps(NuvioTheme.spacing.md),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
         ) {

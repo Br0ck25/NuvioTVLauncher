@@ -133,7 +133,7 @@ internal fun MusicSearchScreen(
             // Stations come from Radio's own search, so they show whatever YouTube Music says.
             stations.isNotEmpty() && (stationsOnly || (state.rows.isEmpty() && !state.loading)) -> LazyColumn(
                 modifier = Modifier.weight(1f),
-                contentPadding = PaddingValues(horizontal = musicEdge(), vertical = 4.dp),
+                contentPadding = com.nuvio.tv.mobile.overBar(PaddingValues(horizontal = musicEdge(), vertical = 4.dp)),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 itemsIndexed(stations, key = { _, station -> "r:${station.id}" }) { index, _ -> RadioStationRow(stations, index, onStationPlayed) }

@@ -739,7 +739,7 @@ internal fun MuiSeriesTab(
                 .focusProperties { enter = { rowReqs[shown.id] ?: FocusRequester.Default } }
                 .focusGroup(),
             verticalArrangement = Arrangement.spacedBy(8.dp),
-            contentPadding = muiGlowPadding(bottom = 24.dp),
+            contentPadding = com.nuvio.tv.mobile.overBar(muiGlowPadding(bottom = 24.dp)),
         ) {
             items(entries, key = { it.id }) { e ->
                 val req = remember { FocusRequester() }

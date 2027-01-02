@@ -274,7 +274,7 @@ private fun TmdbEntityBrowseContent(
                         modifier = Modifier
                             .fillMaxWidth()
                             .weight(1f),
-                        contentPadding = PaddingValues(top = NuvioTheme.spacing.sm, bottom = railsTailPadding),
+                        contentPadding = com.nuvio.tv.mobile.overBar(PaddingValues(top = NuvioTheme.spacing.sm, bottom = railsTailPadding)),
                         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xl)
                     ) {
                         itemsIndexed(

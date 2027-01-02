@@ -112,7 +112,7 @@ internal fun MuiTables(
     Box(Modifier.fillMaxSize().mobileScrollX()) {
     Column((if (upright) Modifier.fillMaxHeight().width(uprightTableWidth(cols.size, page)) else Modifier.fillMaxSize()).padding(end = if (upright) UPRIGHT_EDGE else 48.dp)) {
     if (stays) Box(Modifier.padding(bottom = 4.dp)) { heading() }
-    LazyColumn(Modifier.fillMaxWidth().weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    LazyColumn(Modifier.fillMaxWidth().weight(1f), contentPadding = com.nuvio.tv.mobile.overBar(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         table.groups.forEach { g ->
             if (table.groups.size > 1) item(key = "g:${g.name}") { MuiText(g.name, size = 15, color = Mui.Dim, weight = FontWeight.SemiBold, modifier = Modifier.padding(top = 10.dp, bottom = 2.dp)) }
             if (!stays) item(key = "c:${g.name}") { heading() }
