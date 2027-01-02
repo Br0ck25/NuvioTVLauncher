@@ -927,6 +927,7 @@ shared helpers: `docs/HELPERS.md`.
 - `InstalledAppActionsDialog.kt`: InstalledAppActionsDialog(), appMenuButtonColors()
 - `InstalledAppCard.kt`: InstalledAppCard()
 - `InstalledAppsHomeRow.kt`: InstalledAppsHomeRow()
+- `LaunchMotion.kt`: LaunchMotion, arrivesAfterLaunch(), LaunchBackdrop
 - `LauncherLogo.kt`: LAUNCHER_LOGO_WIDTH_FRACTION, LauncherLogo(), launcherLogoPng()
 - `LauncherSetupState.kt`: LauncherSetupState, rememberLauncherSetupState()
 - `LiveGlass.kt`: PageBehind, LocalPageBehind, pageBehind(), liveGlass()
@@ -2165,6 +2166,7 @@ shared helpers: `docs/HELPERS.md`.
 - `OwnIconPackMenusTest.kt`: OwnIconPackMenusTest
 - `PageCardChoicesTest.kt`: PageCardChoicesTest
 - `ScrollEdgeFadeTest.kt`: ScrollEdgeFadeTest
+- `UltraLaunchTest.kt`: UltraLaunchTest
 - `WatchQueuePagesTest.kt`: WatchQueuePagesTest
 
 ## app/src/test/java/com/nuvio/tv/ui/components/artwork
