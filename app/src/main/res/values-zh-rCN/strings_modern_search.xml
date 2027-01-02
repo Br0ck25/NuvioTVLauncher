@@ -6,4 +6,8 @@
     <string name="muisearch_opens_on_demand">从点播搜索时打开的标签页</string>
     <string name="muisearch_include_catalog">包含电影和剧集</string>
     <string name="muisearch_results_look">直播电视结果外观</string>
+    <string name="search_results_page_desc">搜索显示哪些内容以及顺序</string>
+    <string name="search_results_off">不包含在“全部”中</string>
+    <string name="search_results_from_addons">来自你的插件</string>
+    <string name="search_results_from_provider">来自你的提供商</string>
 </resources>

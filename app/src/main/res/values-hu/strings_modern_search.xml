@@ -6,4 +6,8 @@
     <string name="muisearch_opens_on_demand">Az Igény szerint részből indított keresés ezen nyílik meg</string>
     <string name="muisearch_include_catalog">Filmek és sorozatok belefoglalása</string>
     <string name="muisearch_results_look">Élő TV találatok megjelenése</string>
+    <string name="search_results_page_desc">Mit mutat a keresés, és milyen sorrendben</string>
+    <string name="search_results_off">Kimarad a Mindenből</string>
+    <string name="search_results_from_addons">A kiegészítőidből</string>
+    <string name="search_results_from_provider">A szolgáltatódtól</string>
 </resources>

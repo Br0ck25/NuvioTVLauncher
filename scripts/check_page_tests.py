@@ -23,6 +23,7 @@ INSIDE = {
     "Home": ["ModernHomeContent"], "Discover": ["DiscoverScreen"], "Music": ["MusicHomeScreen"], "Settings": ["SettingsScreenHarness"],
     "DiscoverCatalogs": ["ClassicDiscoverContent"], "MusicIntegrations": ["MusicIntegrationsInSettings"],
     "Calendar": ["MuiCalendarChrome"], "OnDemand": ["MuiTidyBody"], "DiscoverMix": ["DiscoverMixScreen"],
+    "SearchResultsSettings": ["SearchResultsSettings"],
 }
 
 

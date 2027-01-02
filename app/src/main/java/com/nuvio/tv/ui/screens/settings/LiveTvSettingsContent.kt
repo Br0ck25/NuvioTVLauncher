@@ -43,7 +43,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.key
@@ -1145,29 +1144,15 @@ internal fun LiveTvSettingsContent(
                 }
             }
 
-            // ------------------------------------------------------------ Search & Streams
-            if (show(LiveTvPage.INTEGRATION)) item(key = "search_streams") {
+            // ------------------------------------------------------------ Streams List
+            if (show(LiveTvPage.INTEGRATION)) item(key = "streams") {
                 LiveSection(
-                    title = context.getString(R.string.iptv_settings_search_streams),
-                    summary = context.getString(R.string.iptv_settings_search_order_on_demand_in_streams),
-                    icon = Icons.Default.Search,
-                    open = "search_streams" in open,
-                    onToggle = { toggle("search_streams") }
-                ) {
-                    SubHeading(context.getString(R.string.iptv_settings_search_results_order))
-                    SearchOrderList(
-                        order = com.nuvio.tv.livetv.ui.parseSearchOrder(s.searchOrder),
-                        onChange = { newOrder -> update { it.copy(searchOrder = newOrder.joinToString(",")) } }
-                    )
-                    SettingsToggleRow(
-                        context.getString(R.string.iptv_settings_preview_channels_behind_search),
-                        context.getString(R.string.iptv_settings_ok_on_a_channel_plays_it_behind_the),
-                        s.searchPreview,
-                        { update { it.copy(searchPreview = !it.searchPreview) } }
-                    )
-                    SubHeading(context.getString(R.string.iptv_settings_streams_list))
-                    OnDemandSourceRows(s, ::update)
-                }
+                    title = context.getString(R.string.iptv_settings_streams_list),
+                    summary = context.getString(R.string.iptv_settings_on_demand_in_streams),
+                    icon = Icons.Default.Movie,
+                    open = "streams" in open,
+                    onToggle = { toggle("streams") }
+                ) { OnDemandSourceRows(s, ::update) }
             }
 
             // ------------------------------------------------------------ Parental Controls

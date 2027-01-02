@@ -71,6 +71,8 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.sidebarLabelInline
+import com.nuvio.tv.sidebarLabelText
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.components.TvReorderList
 import com.nuvio.tv.ui.components.tvReorderDisabledFocusBorder
@@ -250,7 +252,7 @@ internal fun MDBListSettingsBody(
                     }
                 ) { item, isMoving, onItemStartMove, onItemConfirmMove ->
                     val toggleEvent = toggleEventForProvider(item.provider, !item.checked)
-                    RatingOrderRow(
+                    SettingsOrderRow(
                         title = ratingProviderLabel(item.provider),
                         checked = item.checked,
                         enabled = item.enabled,
@@ -376,8 +378,9 @@ internal fun maskApiKey(key: String, notSetLabel: String): String {
     return if (trimmed.length <= 4) "••••" else "••••••${trimmed.takeLast(4)}"
 }
 
+/** A row that is switched on and off and moved by its handle, in a [TvReorderList]. */
 @Composable
-private fun RatingOrderRow(
+internal fun SettingsOrderRow(
     title: String,
     checked: Boolean,
     enabled: Boolean,
@@ -387,7 +390,9 @@ private fun RatingOrderRow(
     moveFocusRequester: FocusRequester,
     onToggle: () -> Unit,
     onStartMove: () -> Unit,
-    onConfirmMove: () -> Unit
+    onConfirmMove: () -> Unit,
+    subtitle: String? = null,
+    canSwitch: Boolean = true
 ) {
     LaunchedEffect(isMoving) {
         if (isMoving) {
@@ -399,7 +404,7 @@ private fun RatingOrderRow(
     val contentAlpha = if (enabled) 1f else 0.4f
     val rowShape = settingsRowShape()
     val moveButtonShape = RoundedCornerShape(NuvioTheme.radii.md)
-    val canToggle = enabled && actionsEnabled && !isMoving
+    val canToggle = enabled && canSwitch && actionsEnabled && !isMoving
     val moveButtonEnabled = isMoving || (canMove && actionsEnabled)
 
     val containerColor by animateColorAsState(
@@ -432,14 +437,17 @@ private fun RatingOrderRow(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.bodyLarge,
-                color = NuvioTheme.colors.TextPrimary.copy(alpha = contentAlpha),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f)
-            )
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = sidebarLabelText(title),
+                    inlineContent = sidebarLabelInline(NuvioTheme.colors.TextPrimary),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = NuvioTheme.colors.TextPrimary.copy(alpha = contentAlpha),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)
+            }
 
             Spacer(modifier = Modifier.width(NuvioTheme.spacing.md))
 

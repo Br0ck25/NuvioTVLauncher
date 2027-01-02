@@ -43,6 +43,7 @@ import com.nuvio.tv.livetv.ui.LiveTvSearchBridge
 import com.nuvio.tv.livetv.ui.SearchScope
 import com.nuvio.tv.livetv.ui.onMenu
 import com.nuvio.tv.livetv.ui.parseSearchOrder
+import com.nuvio.tv.livetv.ui.searchSectionsOff
 import kotlinx.coroutines.launch
 
 /** The Modern Interface search: its tabs, what each one searches, and the settings that shape them. */
@@ -132,8 +133,13 @@ internal fun rememberMuiSearch(): MuiSearchModel? {
         MuiSearchTab.NUTUBE -> SearchScope(live = false, catalog = false, onDemand = false, nuTube = true)
         MuiSearchTab.MUSIC -> SearchScope(live = false, catalog = false, onDemand = false, music = true)
         // Everything is everything, wherever search was opened: Live TV, On Demand, your add-ons' movies & series,
-        // nuTube and Music.
-        else -> SearchScope(live = live, catalog = true, onDemand = onDemand, nuTube = true, music = true).onMenu(s)
+        // nuTube and Music, without the ones off in Settings (Search Results).
+        else -> searchSectionsOff(s.searchOrder).let { off ->
+            SearchScope(
+                live = live && MuiSearchTab.LIVE !in off, catalog = MuiSearchTab.CATALOG !in off, onDemand = onDemand && MuiSearchTab.ON_DEMAND !in off,
+                nuTube = MuiSearchTab.NUTUBE !in off, music = MuiSearchTab.MUSIC !in off, everything = true
+            ).onMenu(s)
+        }
     }.copy(order = parseSearchOrder(s.searchOrder))
     return MuiSearchModel(
         origin = origin, settings = s, tab = tab, tabs = tabs, scope = search,
@@ -143,7 +149,7 @@ internal fun rememberMuiSearch(): MuiSearchModel? {
 }
 
 @Composable
-private fun tabName(tab: String): String = when (tab) {
+internal fun tabName(tab: String): String = when (tab) {
     MuiSearchTab.LIVE -> stringResource(R.string.iptv_settings_live_tv)
     MuiSearchTab.ON_DEMAND -> stringResource(R.string.iptv_settings_on_demand)
     MuiSearchTab.CATALOG -> stringResource(R.string.iptv_settings_movies_series_2)
@@ -157,7 +163,7 @@ private fun tabName(tab: String): String = when (tab) {
  * search settings. Upright on a phone it is only an icon, lit while it isn't Everything (the box says what is searched).
  */
 @Composable
-internal fun MuiSearchFilter(model: MuiSearchModel, focus: FocusRequester, modifier: Modifier = Modifier) {
+internal fun MuiSearchFilter(model: MuiSearchModel, focus: FocusRequester, modifier: Modifier = Modifier, onOpenResults: () -> Unit = {}) {
     var open by remember { mutableStateOf(false) }
     var settingsOpen by remember { mutableStateOf(false) }
     val settings = rememberSettingsButton { settingsOpen = true }
@@ -182,7 +188,7 @@ internal fun MuiSearchFilter(model: MuiSearchModel, focus: FocusRequester, modif
         more = { NuvioMenuRow(stringResource(R.string.muisearch_settings_title), onClick = { open = false; settings.onClick() }) },
     )
     if (settingsOpen) MuiTheme {
-        MuiSearchSettingsPanel(model) {
+        MuiSearchSettingsPanel(model, { settingsOpen = false; onOpenResults() }) {
             settingsOpen = false
             back()
         }
@@ -191,21 +197,22 @@ internal fun MuiSearchFilter(model: MuiSearchModel, focus: FocusRequester, modif
 
 /**
  * The search settings, dropping down from the filter button: which tab a search from the guide / from On Demand
- * opens on, how the Live TV results look and the channel preview. The order of the results is in Settings.
+ * opens on, how the Live TV results look and the channel preview. What is shown and in what order has a page in Settings, which the first row opens.
  */
 @Composable
-internal fun MuiSearchSettingsPanel(model: MuiSearchModel, onClose: () -> Unit) {
+internal fun MuiSearchSettingsPanel(model: MuiSearchModel, onOpenResults: () -> Unit, onClose: () -> Unit) {
     val s = model.settings
     val allSettings = LocalAllSettings.current
     val guideStart = muiSearchStartTab(LiveTvSearchBridge.GUIDE, s)
     val onDemandStart = muiSearchStartTab(LiveTvSearchBridge.ON_DEMAND, s)
-    val view = s.searchResultsView.takeIf { it in RESULT_VIEWS } ?: "cards"
+    val view = s.resultsView()
     PageSettingsPanel(stringResource(R.string.muisearch_settings_title), onClose, { onClose(); allSettings(null) }) { first ->
         // On a phone the tab stands under the name: beside it a long one made the row taller, a short one didn't.
         val under = com.nuvio.tv.mobile.rememberIsMobileView()
+        NuvioMenuRow(stringResource(R.string.usenet_section_search), modifier = Modifier.focusRequester(first), onClick = onOpenResults)
         NuvioMenuRow(
             stringResource(R.string.muisearch_opens_guide), value = tabName(guideStart).takeUnless { under },
-            description = tabName(guideStart).takeIf { under }, modifier = Modifier.focusRequester(first),
+            description = tabName(guideStart).takeIf { under },
             onClick = { model.update { it.copy(searchStartGuide = model.tabs.after(guideStart)) } },
         )
         NuvioMenuRow(
@@ -215,11 +222,7 @@ internal fun MuiSearchSettingsPanel(model: MuiSearchModel, onClose: () -> Unit) 
         )
         NuvioMenuRow(
             stringResource(R.string.muisearch_results_look),
-            value = stringResource(when (view) {
-                "posters" -> R.string.iptv_search_view_posters
-                "list" -> R.string.iptv_search_view_list
-                else -> R.string.iptv_search_view_cards
-            }),
+            value = resultsViewName(view),
             onClick = { model.update { it.copy(searchResultsView = RESULT_VIEWS.after(view)) } },
         )
         PanelSwitch(stringResource(R.string.iptv_settings_preview_channels_behind_search), s.searchPreview) {
@@ -228,7 +231,17 @@ internal fun MuiSearchSettingsPanel(model: MuiSearchModel, onClose: () -> Unit) 
     }
 }
 
-private val RESULT_VIEWS = listOf("posters", "cards", "list")
+internal val RESULT_VIEWS = listOf("posters", "cards", "list")
+
+/** How the Live TV results look: one of [RESULT_VIEWS]. */
+internal fun LiveTvSettings.resultsView(): String = searchResultsView.takeIf { it in RESULT_VIEWS } ?: "cards"
+
+@Composable
+internal fun resultsViewName(view: String): String = stringResource(when (view) {
+    "posters" -> R.string.iptv_search_view_posters
+    "list" -> R.string.iptv_search_view_list
+    else -> R.string.iptv_search_view_cards
+})
 
 /** The choice after [current], round to the first again. */
 internal fun List<String>.after(current: String): String = this[(indexOf(current) + 1) % size]

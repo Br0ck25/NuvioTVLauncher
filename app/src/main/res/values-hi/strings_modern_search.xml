@@ -6,4 +6,8 @@
     <string name="muisearch_opens_on_demand">ऑन डिमांड से खोज इस टैब पर खुलती है</string>
     <string name="muisearch_include_catalog">फ़िल्में और शो शामिल करें</string>
     <string name="muisearch_results_look">लाइव टीवी परिणामों का रूप</string>
+    <string name="search_results_page_desc">सर्च क्या दिखाए और किस क्रम में</string>
+    <string name="search_results_off">सब कुछ से बाहर</string>
+    <string name="search_results_from_addons">आपके ऐड-ऑन से</string>
+    <string name="search_results_from_provider">आपके प्रोवाइडर से</string>
 </resources>

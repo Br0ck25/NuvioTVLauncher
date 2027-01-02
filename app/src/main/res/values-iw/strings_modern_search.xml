@@ -6,4 +6,8 @@
     <string name="muisearch_opens_on_demand">חיפוש מלפי דרישה נפתח ב</string>
     <string name="muisearch_include_catalog">כלול סרטים וסדרות</string>
     <string name="muisearch_results_look">מראה תוצאות טלוויזיה חיה</string>
+    <string name="search_results_page_desc">מה החיפוש מציג ובאיזה סדר</string>
+    <string name="search_results_off">לא נכלל ב״הכול״</string>
+    <string name="search_results_from_addons">מהתוספים שלך</string>
+    <string name="search_results_from_provider">מהספק שלך</string>
 </resources>

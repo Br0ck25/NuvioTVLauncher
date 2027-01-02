@@ -402,8 +402,6 @@
     <string name="iptv_settings_a_next_9_00_the_news_line_on">"Riadok \"Ďalej: 9:00 Správy\" na každej karte"</string>
     <string name="iptv_settings_compact_cards">"Kompaktné karty"</string>
     <string name="iptv_settings_just_the_logo_and_the_show_name">"Len logo a názov relácie"</string>
-    <string name="iptv_settings_search_streams">"Hľadanie a streamy"</string>
-    <string name="iptv_settings_search_order_on_demand_in_streams">"Poradie hľadania · On Demand v streamoch"</string>
     <string name="iptv_settings_search_results_order">"Poradie výsledkov hľadania"</string>
     <string name="iptv_settings_preview_channels_behind_search">"Náhľad kanálov za hľadaním"</string>
     <string name="iptv_settings_ok_on_a_channel_plays_it_behind_the">"OK na kanáli ho prehrá za výsledkami hľadania, aby ste skontrolovali, či sa načíta a ako vyzerá. Opätovné OK ho otvorí na celú obrazovku."</string>
@@ -618,9 +616,6 @@
     <string name="iptv_settings_first">"Prvá"</string>
     <string name="iptv_settings_after_the_first_addon">"Za prvým doplnkom"</string>
     <string name="iptv_settings_last">"Posledná"</string>
-    <string name="iptv_settings_live_tv_channels">"Kanály Live TV"</string>
-    <string name="iptv_settings_on_demand_your_provider">"On Demand (váš poskytovateľ)"</string>
-    <string name="iptv_settings_nuvio_catalogs_addons">"Katalógy Nuvia (doplnky)"</string>
     <string name="iptv_settings_up_down_to_move_it_ok_to_put">"Hore / Dole na presun, OK na umiestnenie sem"</string>
     <string name="iptv_settings_moving">"Presúvanie"</string>
     <string name="iptv_settings_source_counts">"%1$s · %2$s"</string>

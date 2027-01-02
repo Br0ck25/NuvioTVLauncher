@@ -6,4 +6,8 @@
     <string name="muisearch_opens_on_demand">Zoeken vanuit On Demand opent op</string>
     <string name="muisearch_include_catalog">Films en series opnemen</string>
     <string name="muisearch_results_look">Weergave van live-tv-resultaten</string>
+    <string name="search_results_page_desc">Wat een zoekopdracht toont, en in welke volgorde</string>
+    <string name="search_results_off">Niet in Alles</string>
+    <string name="search_results_from_addons">Uit je add-ons</string>
+    <string name="search_results_from_provider">Van je aanbieder</string>
 </resources>

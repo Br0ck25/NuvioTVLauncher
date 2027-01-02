@@ -6,4 +6,8 @@
     <string name="muisearch_opens_on_demand">Vyhľadávanie z Na požiadanie sa otvorí na</string>
     <string name="muisearch_include_catalog">Zahrnúť filmy a seriály</string>
     <string name="muisearch_results_look">Vzhľad výsledkov živej TV</string>
+    <string name="search_results_page_desc">Čo vyhľadávanie zobrazí a v akom poradí</string>
+    <string name="search_results_off">Vynechané z možnosti Všetko</string>
+    <string name="search_results_from_addons">Z tvojich doplnkov</string>
+    <string name="search_results_from_provider">Od tvojho poskytovateľa</string>
 </resources>

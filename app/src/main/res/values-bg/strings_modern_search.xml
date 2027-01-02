@@ -6,4 +6,8 @@
     <string name="muisearch_opens_on_demand">Търсенето от По поискване се отваря на</string>
     <string name="muisearch_include_catalog">Включване на филми и сериали</string>
     <string name="muisearch_results_look">Вид на резултатите от ТВ на живо</string>
+    <string name="search_results_page_desc">Какво показва търсенето и в какъв ред</string>
+    <string name="search_results_off">Не влиза във „Всичко“</string>
+    <string name="search_results_from_addons">От твоите добавки</string>
+    <string name="search_results_from_provider">От твоя доставчик</string>
 </resources>

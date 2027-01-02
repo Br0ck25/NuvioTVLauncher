@@ -742,7 +742,8 @@ private fun PlaybackNavHost(
                         Screen.CatalogSeeAll.createRoute(catalogId, addonId, type, fromSearch = true)
                     )
                 },
-                onOpenDiscover = { navController.navigate(Screen.Discover.route) }
+                onOpenDiscover = { navController.navigate(Screen.Discover.route) },
+                onOpenResultsSettings = { navController.navigate(Screen.SearchResultsSettings.route) }
             )
         }
 
@@ -1220,6 +1221,7 @@ private fun PlaybackNavHost(
                 onNavigateToAddons = { navController.navigate(Screen.AddonManager.route) },
                 onNavigateToPlugins = { navController.navigate(Screen.Plugins.route) },
                 onNavigateToCatalogOrder = { navController.navigate(Screen.CatalogOrder.route) },
+                onNavigateToSearchResults = { navController.navigate(Screen.SearchResultsSettings.route) },
                 onNavigateToCollections = { navController.navigate(Screen.Collections.route) },
                 onNavigateToAuthQrSignIn = { navController.navigate(Screen.AuthQrSignIn.route) },
                 onNavigateToManageProfiles = { navController.navigate(Screen.ManageProfiles.route) },
@@ -1322,6 +1324,8 @@ private fun PlaybackNavHost(
                 onNavigateToCollections = { navController.navigate(Screen.Collections.route) }
             )
         }
+
+        settingsComposable(Screen.SearchResultsSettings.route) { com.nuvio.tv.ui.screens.settings.SearchResultsSettingsScreen() }
 
         settingsComposable(Screen.Collections.route) {
             Box(Modifier.fillMaxSize().pageBackground()) {

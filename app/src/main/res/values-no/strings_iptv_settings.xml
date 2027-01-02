@@ -402,8 +402,6 @@
     <string name="iptv_settings_a_next_9_00_the_news_line_on">"En \"Neste: 9:00 The News\"-linje på hvert kort"</string>
     <string name="iptv_settings_compact_cards">"Kompakte kort"</string>
     <string name="iptv_settings_just_the_logo_and_the_show_name">"Bare logoen og programnavnet"</string>
-    <string name="iptv_settings_search_streams">"Søk &amp; strømmer"</string>
-    <string name="iptv_settings_search_order_on_demand_in_streams">"Søkerekkefølge · On Demand i strømmer"</string>
     <string name="iptv_settings_search_results_order">"Rekkefølge for søkeresultater"</string>
     <string name="iptv_settings_preview_channels_behind_search">"Forhåndsvis kanaler bak søket"</string>
     <string name="iptv_settings_ok_on_a_channel_plays_it_behind_the">"OK på en kanal spiller den bak søkeresultatene, så du kan sjekke at den laster og hvordan den ser ut. OK igjen åpner den i fullskjerm."</string>
@@ -618,9 +616,6 @@
     <string name="iptv_settings_first">"Først"</string>
     <string name="iptv_settings_after_the_first_addon">"Etter det første tillegget"</string>
     <string name="iptv_settings_last">"Sist"</string>
-    <string name="iptv_settings_live_tv_channels">"Live TV-kanaler"</string>
-    <string name="iptv_settings_on_demand_your_provider">"On Demand (leverandøren din)"</string>
-    <string name="iptv_settings_nuvio_catalogs_addons">"Nuvio-kataloger (tillegg)"</string>
     <string name="iptv_settings_up_down_to_move_it_ok_to_put">"Opp / Ned for å flytte den, OK for å sette den her"</string>
     <string name="iptv_settings_moving">"Flytter"</string>
     <string name="iptv_settings_source_counts">"%1$s · %2$s"</string>

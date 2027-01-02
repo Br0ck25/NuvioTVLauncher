@@ -104,6 +104,8 @@ fun SearchScreen(
     onNavigateToDetail: (String, String, String) -> Unit,
     onNavigateToSeeAll: (catalogId: String, addonId: String, type: String) -> Unit = { _, _, _ -> },
     onOpenDiscover: () -> Unit = {},
+    /** Settings' page of what a search shows and in what order. */
+    onOpenResultsSettings: () -> Unit = {},
     onOpenLiveTv: () -> Unit = {},
     // nuTube's and Music's rows: a video plays; channels, playlists, songs and albums open on their own page.
     onPlayNuTube: (com.nuvio.tv.youtube.YtItem) -> Unit = {},
@@ -336,6 +338,7 @@ fun SearchScreen(
     // wording, no Discover, no recent movie searches, and the addons aren't searched at all.
     LaunchedEffect(searchScope.catalog) { viewModel.setAddonSearchEnabled(searchScope.catalog) }
     val searchPlaceholder = when {
+        searchScope.everything && com.nuvio.tv.livetv.ui.searchSectionsOff(muiSearch?.settings?.searchOrder).isNotEmpty() -> stringResource(R.string.nav_search)
         searchScope.catalog && (searchScope.nuTube || searchScope.music) -> stringResource(R.string.search_placeholder_everything)
         searchScope.catalog -> stringResource(R.string.search_placeholder)
         searchScope.nuTube -> stringResource(R.string.search_placeholder_nutube)
@@ -345,14 +348,14 @@ fun SearchScreen(
         else -> stringResource(R.string.search_placeholder_on_demand)
     }
     val searchStartSubtitle = when {
-        searchScope.catalog -> null
+        searchScope.catalog || searchScope.everything -> null
         searchScope.nuTube -> stringResource(R.string.search_start_subtitle_nutube)
         searchScope.music -> stringResource(R.string.search_start_subtitle_music)
         searchScope.live -> stringResource(R.string.search_start_subtitle_live)
         else -> stringResource(R.string.search_start_subtitle_on_demand)
     }
     val noResultsTitle = when {
-        searchScope.catalog || searchScope.nuTube || searchScope.music -> stringResource(R.string.search_no_results_title)
+        searchScope.catalog || searchScope.nuTube || searchScope.music || searchScope.everything -> stringResource(R.string.search_no_results_title)
         searchScope.live && searchScope.onDemand -> stringResource(R.string.search_no_results_live_on_demand)
         searchScope.live -> stringResource(R.string.search_no_results_live)
         else -> stringResource(R.string.search_no_results_on_demand)
@@ -407,10 +410,9 @@ fun SearchScreen(
     val visibleCatalogRows = remember(uiState.catalogRows, searchScope.catalog) {
         if (!searchScope.catalog) emptyList() else uiState.catalogRows.filter { it.items.isNotEmpty() }
     }
-    // The sections in the order set in Live TV settings (Search & Streams), only
+    // The sections in the order set in Settings (Search Results), only
     // the ones with results. Down from the field goes to the first; Up from each to the one above.
-    // nuTube and Music come after them.
-    val sectionOrder = searchScope.order + listOf("nutube", "music")
+    val sectionOrder = searchScope.order
     val presentSections = sectionOrder.filter { kind ->
         when (kind) {
             "live" -> hasLiveTvResults
@@ -451,9 +453,9 @@ fun SearchScreen(
     val showRecentSearches = remember(
         trimmedQuery,
         uiState.recentSearches,
-        searchScope.catalog
+        searchScope.catalog || searchScope.everything
     ) {
-        searchScope.catalog &&
+        (searchScope.catalog || searchScope.everything) &&
             trimmedQuery.isEmpty() &&
             uiState.recentSearches.isNotEmpty()
     }
@@ -743,11 +745,11 @@ fun SearchScreen(
                         onOpenDiscover()
                     },
                     discoverFocusRequester = discoverButtonFocusRequester,
-                    showDiscoverButton = searchScope.catalog && uiState.discoverLocation == DiscoverLocation.IN_SEARCH,
+                    showDiscoverButton = (searchScope.catalog || searchScope.everything) && uiState.discoverLocation == DiscoverLocation.IN_SEARCH,
                     placeholder = searchPlaceholder,
                     keyboardController = keyboardController,
                     isScreenActive = isScreenActive,
-                    filter = muiSearch?.let { { com.nuvio.tv.livetv.mui.MuiSearchFilter(it, filterFocus) } }
+                    filter = muiSearch?.let { { com.nuvio.tv.livetv.mui.MuiSearchFilter(it, filterFocus, onOpenResults = onOpenResultsSettings) } }
                 )
             }
 
@@ -765,8 +767,7 @@ fun SearchScreen(
             // instruction is wrong, and it was re-appearing on every keystroke. Neither the
             // mobile nor the desktop client shows an equivalent message.
 
-            // The Live TV and On Demand rows, above or below the addon rows as
-            // set in Live TV settings (Search & Streams).
+            // The other rows, above or below the addon rows as set in Settings (Search Results).
             fun androidx.compose.foundation.lazy.LazyListScope.forkSection(kind: String) {
                 when (kind) {
                     "live" -> if (hasLiveTvResults) {

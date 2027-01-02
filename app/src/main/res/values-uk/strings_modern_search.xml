@@ -6,4 +6,8 @@
     <string name="muisearch_opens_on_demand">Пошук із «На замовлення» відкривається на вкладці</string>
     <string name="muisearch_include_catalog">Включати фільми та серіали</string>
     <string name="muisearch_results_look">Вигляд результатів прямого ТБ</string>
+    <string name="search_results_page_desc">Що показує пошук і в якому порядку</string>
+    <string name="search_results_off">Не входить до «Усе»</string>
+    <string name="search_results_from_addons">З ваших доповнень</string>
+    <string name="search_results_from_provider">Від вашого провайдера</string>
 </resources>

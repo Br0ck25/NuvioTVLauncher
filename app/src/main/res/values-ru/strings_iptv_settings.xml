@@ -377,8 +377,6 @@
     <string name="iptv_settings_a_next_9_00_the_news_line_on">"Строка «Далее: 21:00 Новости» на каждой карточке"</string>
     <string name="iptv_settings_compact_cards">"Компактные карточки"</string>
     <string name="iptv_settings_just_the_logo_and_the_show_name">"Только логотип и название передачи"</string>
-    <string name="iptv_settings_search_streams">"Поиск и потоки"</string>
-    <string name="iptv_settings_search_order_on_demand_in_streams">"Порядок поиска · On Demand в потоках"</string>
     <string name="iptv_settings_search_results_order">"Порядок результатов поиска"</string>
     <string name="iptv_settings_preview_channels_behind_search">"Предпросмотр каналов за результатами поиска"</string>
     <string name="iptv_settings_ok_on_a_channel_plays_it_behind_the">"OK на канале запускает его за результатами поиска, чтобы проверить, грузится ли он и как выглядит. Повторное OK открывает его на весь экран."</string>
@@ -593,9 +591,6 @@
     <string name="iptv_settings_first">"Первой"</string>
     <string name="iptv_settings_after_the_first_addon">"После первого аддона"</string>
     <string name="iptv_settings_last">"Последней"</string>
-    <string name="iptv_settings_live_tv_channels">"Каналы прямого эфира"</string>
-    <string name="iptv_settings_on_demand_your_provider">"On Demand (ваш провайдер)"</string>
-    <string name="iptv_settings_nuvio_catalogs_addons">"Каталоги Nuvio (аддоны)"</string>
     <string name="iptv_settings_up_down_to_move_it_ok_to_put">"«Вверх» / «Вниз» — переместить, OK — поставить сюда"</string>
     <string name="iptv_settings_moving">"Перемещение"</string>
     <string name="iptv_settings_source_counts">"%1$s · %2$s"</string>

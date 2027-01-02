@@ -713,9 +713,10 @@ data class SearchScope(
     val onDemand: Boolean,
     /** The order the result sections appear in: "live", "ondemand" and "catalog". */
     val order: List<String> = SEARCH_SECTIONS,
-    /** nuTube and Music, whose rows come after those. */
     val nuTube: Boolean = false,
-    val music: Boolean = false
+    val music: Boolean = false,
+    /** The Everything search, also without the kinds of result that are off in Settings. */
+    val everything: Boolean = false
 )
 
 /** This search shows [section] ("nutube" or "music") and nothing else. */
@@ -730,13 +731,23 @@ internal fun SearchScope.onMenu(s: com.nuvio.tv.livetv.model.LiveTvSettings): Se
 }
 
 /** Nuvio's search sections, in their default order. */
-val SEARCH_SECTIONS = listOf("live", "ondemand", "catalog")
+val SEARCH_SECTIONS = listOf("live", "ondemand", "catalog", "nutube", "music")
+
+/** In a saved search order, before a kind of result that is off. */
+private const val SECTION_OFF = "!"
 
 /** A saved search order, with anything missing put back at the end (in the default order). */
 fun parseSearchOrder(raw: String?): List<String> {
-    val saved = raw.orEmpty().split(',').map { it.trim() }.filter { it in SEARCH_SECTIONS }.distinct()
+    val saved = raw.orEmpty().split(',').map { it.trim().removePrefix(SECTION_OFF) }.filter { it in SEARCH_SECTIONS }.distinct()
     return saved + SEARCH_SECTIONS.filter { it !in saved }
 }
+
+/** The kinds of result a saved search order leaves out of Everything. */
+fun searchSectionsOff(raw: String?): Set<String> =
+    raw.orEmpty().split(',').map { it.trim() }.filter { it.startsWith(SECTION_OFF) }.map { it.removePrefix(SECTION_OFF) }.filter { it in SEARCH_SECTIONS }.toSet()
+
+/** A search order as it is saved: [off] in its place, marked. One value, so that order and choice sync together. */
+fun searchOrderText(order: List<String>, off: Set<String>): String = order.joinToString(",") { if (it in off) SECTION_OFF + it else it }
 
 /**
  * What this search shows, by where it was opened from: from the guide or On Demand, what's set

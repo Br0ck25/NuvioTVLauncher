@@ -177,10 +177,12 @@ class SettingsScreenTest {
         compose.mainClock.advanceTimeBy(5_000) // Past every wait that could still move it
         compose.waitForIdle()
         compose.onNode(isFocused()).assert(hasText(title))
+        compose.picture("tv settings back on $title")
     }
 
     @Test fun `back from a piece of Themes and Look lands on its card`() = comesBackTo(SettingsCategory.APPEARANCE, "Title Pages")
     @Test fun `back from a page of Home Content lands on its row`() = comesBackTo(SettingsCategory.LAYOUT, "Collections", unfold = "Home Screen Rows")
+    @Test fun `back from Search Results lands on its row`() = comesBackTo(SettingsCategory.LAYOUT, "Search Results")
     @Test fun `back from Plugins lands on its row`() = comesBackTo(SettingsCategory.CONTENT_DISCOVERY, "Plugins")
 
     @Test fun `a piece asked for from elsewhere opens its page`() {
@@ -201,6 +203,18 @@ class SettingsScreenTest {
         press(Key.DirectionCenter)
         assertEquals(1, harness.opened.size)
         assertTrue(harness.opened.single().startsWith("look_piece/TITLE_PAGES?title="))
+    }
+
+    @Test fun `a setting of Search found in Settings opens the Search Results page`() {
+        val harness = SettingsScreenHarness()
+        openOnSearch(harness)
+        press(Key.DirectionCenter)
+        compose.onNode(hasSetTextAction()).performTextInput("search results order")
+        compose.waitForIdle()
+        compose.onNode(hasSetTextAction()).performImeAction()
+        compose.waitForIdle()
+        press(Key.DirectionCenter)
+        assertEquals(listOf("search results"), harness.opened)
     }
 
     @Test fun `Music's Integrations opens over Settings, not in the Music page`() {

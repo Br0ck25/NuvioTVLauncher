@@ -402,8 +402,6 @@
     <string name="iptv_settings_a_next_9_00_the_news_line_on">"Redak \"Sljedeće: 9:00 Vijesti\" na svakoj kartici"</string>
     <string name="iptv_settings_compact_cards">"Kompaktne kartice"</string>
     <string name="iptv_settings_just_the_logo_and_the_show_name">"Samo logo i naziv emisije"</string>
-    <string name="iptv_settings_search_streams">"Pretraživanje i streamovi"</string>
-    <string name="iptv_settings_search_order_on_demand_in_streams">"Redoslijed pretraživanja · On Demand u streamovima"</string>
     <string name="iptv_settings_search_results_order">"Redoslijed rezultata pretraživanja"</string>
     <string name="iptv_settings_preview_channels_behind_search">"Pregledaj kanale iza pretraživanja"</string>
     <string name="iptv_settings_ok_on_a_channel_plays_it_behind_the">"OK na kanalu reproducira ga iza rezultata pretraživanja, da provjeriš učitava li se i kako izgleda. OK ponovno otvara ga preko cijelog zaslona."</string>
@@ -618,9 +616,6 @@
     <string name="iptv_settings_first">"Prvi"</string>
     <string name="iptv_settings_after_the_first_addon">"Nakon prvog dodatka"</string>
     <string name="iptv_settings_last">"Zadnji"</string>
-    <string name="iptv_settings_live_tv_channels">"Live TV kanali"</string>
-    <string name="iptv_settings_on_demand_your_provider">"On Demand (tvoj davatelj)"</string>
-    <string name="iptv_settings_nuvio_catalogs_addons">"Nuvio katalozi (dodaci)"</string>
     <string name="iptv_settings_up_down_to_move_it_ok_to_put">"Gore / dolje za pomicanje, OK za postavljanje ovdje"</string>
     <string name="iptv_settings_moving">"Pomicanje"</string>
     <string name="iptv_settings_source_counts">"%1$s · %2$s"</string>

@@ -20,6 +20,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.Reorder
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -51,6 +52,7 @@ fun LayoutSettingsContent(
     viewModel: LayoutSettingsViewModel = hiltViewModel(),
     initialFocusRequester: FocusRequester? = null,
     onNavigateToCatalogOrder: (() -> Unit)? = null,
+    onNavigateToSearchResults: (() -> Unit)? = null,
     onNavigateToCollections: (() -> Unit)? = null
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -118,6 +120,16 @@ fun LayoutSettingsContent(
                             ) {
                                 if (section == LayoutSection.HOME_CONTENT) homeRows()
                                 LayoutSectionContent(section, uiState, viewModel::onEvent)
+                            }
+                        }
+                        onNavigateToSearchResults?.let { open ->
+                            item(key = "search_results") {
+                                SettingsActionRow(
+                                    title = stringResource(R.string.usenet_section_search),
+                                    subtitle = stringResource(R.string.search_results_page_desc),
+                                    onClick = open,
+                                    leadingIcon = Icons.Default.Search
+                                )
                             }
                         }
                     }

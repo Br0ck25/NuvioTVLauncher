@@ -51,6 +51,7 @@ internal fun SettingsDetailPane(
     onNavigateToAddons: () -> Unit,
     onNavigateToPlugins: () -> Unit,
     onNavigateToCatalogOrder: () -> Unit,
+    onNavigateToSearchResults: () -> Unit,
     onNavigateToCollections: () -> Unit,
     onNavigateToDiscoverTaste: () -> Unit,
     onNavigateToDiscoverRoute: (String) -> Unit,
@@ -126,6 +127,7 @@ internal fun SettingsDetailPane(
                 null
             },
             onNavigateToCatalogOrder = onNavigateToCatalogOrder.takeIf { !isAddonManagementReadOnly },
+            onNavigateToSearchResults = onNavigateToSearchResults,
             onNavigateToCollections = onNavigateToCollections
         )
         SettingsCategory.NOTIFICATIONS -> NotificationsSettingsContent(if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.NOTIFICATIONS] else null)

@@ -377,8 +377,6 @@
     <string name="iptv_settings_a_next_9_00_the_news_line_on">"每张卡片上显示“下一个：9:00 新闻”这样的一行"</string>
     <string name="iptv_settings_compact_cards">"紧凑卡片"</string>
     <string name="iptv_settings_just_the_logo_and_the_show_name">"仅显示台标和节目名称"</string>
-    <string name="iptv_settings_search_streams">"搜索和来源"</string>
-    <string name="iptv_settings_search_order_on_demand_in_streams">"搜索顺序 · 来源中的 On Demand"</string>
     <string name="iptv_settings_search_results_order">"搜索结果顺序"</string>
     <string name="iptv_settings_preview_channels_behind_search">"在搜索结果后预览频道"</string>
     <string name="iptv_settings_ok_on_a_channel_plays_it_behind_the">"在频道上按 OK 会在搜索结果后播放，以确认能否加载及画面效果。再按 OK 全屏打开。"</string>
@@ -593,9 +591,6 @@
     <string name="iptv_settings_first">"第一"</string>
     <string name="iptv_settings_after_the_first_addon">"在第一个插件之后"</string>
     <string name="iptv_settings_last">"最后"</string>
-    <string name="iptv_settings_live_tv_channels">"Live TV 频道"</string>
-    <string name="iptv_settings_on_demand_your_provider">"On Demand（你的提供商）"</string>
-    <string name="iptv_settings_nuvio_catalogs_addons">"Nuvio 目录（插件）"</string>
     <string name="iptv_settings_up_down_to_move_it_ok_to_put">"上 / 下移动，OK 放到这里"</string>
     <string name="iptv_settings_moving">"正在移动"</string>
     <string name="iptv_settings_source_counts">"%1$s · %2$s"</string>

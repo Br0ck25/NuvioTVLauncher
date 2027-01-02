@@ -6,4 +6,8 @@
     <string name="muisearch_opens_on_demand">Søk fra On Demand åpner på</string>
     <string name="muisearch_include_catalog">Ta med filmer og serier</string>
     <string name="muisearch_results_look">Utseende på direkte-TV-resultater</string>
+    <string name="search_results_page_desc">Hva et søk viser, og i hvilken rekkefølge</string>
+    <string name="search_results_off">Utelatt fra Alt</string>
+    <string name="search_results_from_addons">Fra tilleggene dine</string>
+    <string name="search_results_from_provider">Fra leverandøren din</string>
 </resources>

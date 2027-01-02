@@ -6,4 +6,8 @@
     <string name="muisearch_opens_on_demand">La ricerca da On Demand si apre su</string>
     <string name="muisearch_include_catalog">Includi film e serie</string>
     <string name="muisearch_results_look">Aspetto dei risultati della TV in diretta</string>
+    <string name="search_results_page_desc">Cosa mostra una ricerca e in quale ordine</string>
+    <string name="search_results_off">Escluso da Tutto</string>
+    <string name="search_results_from_addons">Dai tuoi componenti aggiuntivi</string>
+    <string name="search_results_from_provider">Dal tuo fornitore</string>
 </resources>

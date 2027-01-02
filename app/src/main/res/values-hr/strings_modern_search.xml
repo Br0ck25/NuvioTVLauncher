@@ -6,4 +6,8 @@
     <string name="muisearch_opens_on_demand">Pretraživanje iz Na zahtjev otvara se na</string>
     <string name="muisearch_include_catalog">Uključi filmove i serije</string>
     <string name="muisearch_results_look">Izgled rezultata TV-a uživo</string>
+    <string name="search_results_page_desc">Što pretraga prikazuje i kojim redom</string>
+    <string name="search_results_off">Izostavljeno iz opcije Sve</string>
+    <string name="search_results_from_addons">Iz tvojih dodataka</string>
+    <string name="search_results_from_provider">Od tvog pružatelja</string>
 </resources>

@@ -6,4 +6,8 @@
     <string name="muisearch_opens_on_demand">Tìm kiếm từ Theo yêu cầu mở ở tab</string>
     <string name="muisearch_include_catalog">Bao gồm phim và chương trình</string>
     <string name="muisearch_results_look">Giao diện kết quả TV trực tiếp</string>
+    <string name="search_results_page_desc">Kết quả tìm kiếm hiển thị gì và theo thứ tự nào</string>
+    <string name="search_results_off">Không có trong Tất cả</string>
+    <string name="search_results_from_addons">Từ tiện ích của bạn</string>
+    <string name="search_results_from_provider">Từ nhà cung cấp của bạn</string>
 </resources>

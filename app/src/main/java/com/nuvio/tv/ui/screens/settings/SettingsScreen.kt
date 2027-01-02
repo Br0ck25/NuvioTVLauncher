@@ -192,6 +192,7 @@ fun SettingsScreen(
     onNavigateToAddons: () -> Unit = {},
     onNavigateToPlugins: () -> Unit = {},
     onNavigateToCatalogOrder: () -> Unit = {},
+    onNavigateToSearchResults: () -> Unit = {},
     onNavigateToCollections: () -> Unit = {},
     onNavigateToDiscoverTaste: () -> Unit = {},
     onNavigateToDiscoverRoute: (String) -> Unit = {},
@@ -325,6 +326,7 @@ fun SettingsScreen(
             onNavigateToDiscoverRoute(Screen.LookPiece.createRoute(piece.name, result.title, result.fallback.orEmpty())) // A page of its own, over this one
             return@open
         }
+        if (result.destination?.section == SEARCH_RESULTS_PAGE) return@open onNavigateToSearchResults() // So is this one
         searchJump = result.destination?.let { SettingsSearchJump(it, result.title, result.fallback) }
         returnToSearch = true
         allowDetailAutofocus = true
@@ -924,6 +926,7 @@ fun SettingsScreen(
                                 onNavigateToAddons = onNavigateToAddons,
                                 onNavigateToPlugins = onNavigateToPlugins,
                                 onNavigateToCatalogOrder = onNavigateToCatalogOrder,
+                                onNavigateToSearchResults = onNavigateToSearchResults,
                                 onNavigateToCollections = onNavigateToCollections,
                                 onNavigateToDiscoverTaste = onNavigateToDiscoverTaste,
                                 onNavigateToDiscoverRoute = onNavigateToDiscoverRoute,
@@ -1105,6 +1108,7 @@ fun SettingsScreen(
                         onNavigateToAddons = onNavigateToAddons,
                         onNavigateToPlugins = onNavigateToPlugins,
                         onNavigateToCatalogOrder = onNavigateToCatalogOrder,
+                        onNavigateToSearchResults = onNavigateToSearchResults,
                         onNavigateToCollections = onNavigateToCollections,
                         onNavigateToDiscoverTaste = onNavigateToDiscoverTaste,
                         onNavigateToDiscoverRoute = onNavigateToDiscoverRoute,

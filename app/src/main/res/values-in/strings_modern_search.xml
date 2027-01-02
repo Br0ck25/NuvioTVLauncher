@@ -6,4 +6,8 @@
     <string name="muisearch_opens_on_demand">Pencarian dari On Demand terbuka di</string>
     <string name="muisearch_include_catalog">Sertakan film &amp; serial</string>
     <string name="muisearch_results_look">Tampilan hasil TV Langsung</string>
+    <string name="search_results_page_desc">Apa yang ditampilkan pencarian, dan urutannya</string>
+    <string name="search_results_off">Tidak termasuk di Semua</string>
+    <string name="search_results_from_addons">Dari add-on Anda</string>
+    <string name="search_results_from_provider">Dari penyedia Anda</string>
 </resources>

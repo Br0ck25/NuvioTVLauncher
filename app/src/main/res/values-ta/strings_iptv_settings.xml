@@ -402,8 +402,6 @@
     <string name="iptv_settings_a_next_9_00_the_news_line_on">"ஒவ்வொரு அட்டையிலும் \"அடுத்து: 9:00 செய்திகள்\" என்ற வரி"</string>
     <string name="iptv_settings_compact_cards">"சிறிய அட்டைகள்"</string>
     <string name="iptv_settings_just_the_logo_and_the_show_name">"லோகோவும் நிகழ்ச்சியின் பெயரும் மட்டும்"</string>
-    <string name="iptv_settings_search_streams">"தேடல் &amp; ஸ்ட்ரீம்கள்"</string>
-    <string name="iptv_settings_search_order_on_demand_in_streams">"தேடல் வரிசை · ஸ்ட்ரீம்களில் On Demand"</string>
     <string name="iptv_settings_search_results_order">"தேடல் முடிவுகள் வரிசை"</string>
     <string name="iptv_settings_preview_channels_behind_search">"தேடலுக்குப் பின்னால் சேனல்களை முன்னோட்டமிடவும்"</string>
     <string name="iptv_settings_ok_on_a_channel_plays_it_behind_the">"ஒரு சேனலில் OK அழுத்தினால் அது தேடல் முடிவுகளுக்குப் பின்னால் இயங்கும், அது ஏற்றப்படுகிறதா மற்றும் எப்படி இருக்கிறது என்பதைச் சரிபார்க்க. மீண்டும் OK அழுத்தினால் அது முழுத் திரையில் திறக்கும்."</string>
@@ -618,9 +616,6 @@
     <string name="iptv_settings_first">"முதலில்"</string>
     <string name="iptv_settings_after_the_first_addon">"முதல் ஆட்ஆனுக்குப் பிறகு"</string>
     <string name="iptv_settings_last">"கடைசி"</string>
-    <string name="iptv_settings_live_tv_channels">"Live TV சேனல்கள்"</string>
-    <string name="iptv_settings_on_demand_your_provider">"On Demand (உங்கள் வழங்குநர்)"</string>
-    <string name="iptv_settings_nuvio_catalogs_addons">"Nuvio பட்டியல்கள் (ஆட்ஆன்கள்)"</string>
     <string name="iptv_settings_up_down_to_move_it_ok_to_put">"அதை நகர்த்த மேல் / கீழ், இங்கே வைக்க OK"</string>
     <string name="iptv_settings_moving">"நகர்த்துகிறது"</string>
     <string name="iptv_settings_source_counts">"%1$s · %2$s"</string>

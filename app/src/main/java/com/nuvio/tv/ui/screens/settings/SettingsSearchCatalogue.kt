@@ -4,6 +4,9 @@ import androidx.annotation.StringRes
 import com.nuvio.tv.R
 import com.nuvio.vpn.android.R as VpnR
 
+/** Its results open the Search Results page ([SearchResultsSettingsScreen]), over Settings. */
+internal const val SEARCH_RESULTS_PAGE = "search_results"
+
 /** Entries point to existing settings rows and reuse their labels and descriptions. */
 internal fun settingsSearchCatalogue(
     categories: Map<SettingsCategory, String>,
@@ -207,9 +210,7 @@ internal fun settingsSearchCatalogue(
             row(R.string.iptv_settings_hide_channels_with_no_listings, R.string.iptv_settings_leaves_out_channels_showing_only_programming_or_no)
         }
     }
-    live(SettingsCategory.LIVE_TV, LiveTvPage.INTEGRATION, "search_streams") {
-        row(R.string.iptv_settings_search_results_order, or = R.string.iptv_settings_preview_channels_behind_search)
-        row(R.string.iptv_settings_preview_channels_behind_search, R.string.iptv_settings_ok_on_a_channel_plays_it_behind_the)
+    live(SettingsCategory.LIVE_TV, LiveTvPage.INTEGRATION, "streams") {
         row(R.string.on_demand_first, R.string.on_demand_first_sub)
         row(R.string.iptv_settings_on_demand_in_streams, R.string.iptv_settings_your_provider_s_copy_offered_with_your_addon)
         row(R.string.iptv_settings_on_demand_tab_position, R.string.iptv_settings_where_its_tab_goes_in_the_stream_list)
@@ -736,6 +737,14 @@ internal fun settingsSearchCatalogue(
             row(R.string.tv_setup_undo_title, R.string.tv_setup_undo_subtitle, or = R.string.tv_setup_recheck_title)
             row(R.string.tv_setup_recheck_title, R.string.tv_setup_recheck_subtitle)
         }
+    }
+    group(SettingsCategory.LAYOUT) { row(R.string.usenet_section_search, R.string.search_results_page_desc) }
+    group(SettingsCategory.LAYOUT, SEARCH_RESULTS_PAGE, string(R.string.usenet_section_search)) {
+        row(R.string.iptv_settings_search_results_order)
+        row(R.string.muisearch_opens_guide)
+        row(R.string.muisearch_opens_on_demand)
+        row(R.string.muisearch_results_look)
+        row(R.string.iptv_settings_preview_channels_behind_search, R.string.iptv_settings_ok_on_a_channel_plays_it_behind_the)
     }
     if (!essentialMode) layout(LayoutSection.HOME_CONTENT) {
             row(R.string.settings_home_screen_rows, R.string.settings_home_screen_rows_subtitle)

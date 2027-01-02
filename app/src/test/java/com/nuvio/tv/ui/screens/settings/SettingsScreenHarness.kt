@@ -183,6 +183,7 @@ internal class SettingsScreenHarness(
                     showBuiltInHeader = true,
                     onNavigateToDiscoverRoute = { opened += it },
                     onNavigateToCatalogOrder = { opened += "catalog order" },
+                    onNavigateToSearchResults = { opened += "search results" },
                     onNavigateToCollections = { opened += "collections" },
                     onNavigateToPlugins = { opened += "plugins" },
                     onNavigateToSupportersContributors = { opened += "supporters" }

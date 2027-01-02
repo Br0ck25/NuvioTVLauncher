@@ -402,8 +402,6 @@
     <string name="iptv_settings_a_next_9_00_the_news_line_on">"প্রতিটি কার্ডে একটি \"Next: 9:00 The News\" লাইন"</string>
     <string name="iptv_settings_compact_cards">"কমপ্যাক্ট কার্ড"</string>
     <string name="iptv_settings_just_the_logo_and_the_show_name">"শুধু লোগো ও শো-এর নাম"</string>
-    <string name="iptv_settings_search_streams">"সার্চ ও স্ট্রিম"</string>
-    <string name="iptv_settings_search_order_on_demand_in_streams">"সার্চ ক্রম · স্ট্রিমে On Demand"</string>
     <string name="iptv_settings_search_results_order">"সার্চ ফলাফলের ক্রম"</string>
     <string name="iptv_settings_preview_channels_behind_search">"সার্চের পিছনে চ্যানেল প্রিভিউ করুন"</string>
     <string name="iptv_settings_ok_on_a_channel_plays_it_behind_the">"চ্যানেলে OK চাপলে সার্চ ফলাফলের পিছনে প্লে হয়, লোড হয় কিনা ও কেমন দেখায় দেখতে। আবার OK চাপলে ফুলস্ক্রিনে খোলে।"</string>
@@ -618,9 +616,6 @@
     <string name="iptv_settings_first">"প্রথম"</string>
     <string name="iptv_settings_after_the_first_addon">"প্রথম অ্যাডনের পর"</string>
     <string name="iptv_settings_last">"শেষ"</string>
-    <string name="iptv_settings_live_tv_channels">"Live TV চ্যানেল"</string>
-    <string name="iptv_settings_on_demand_your_provider">"On Demand (আপনার প্রোভাইডার)"</string>
-    <string name="iptv_settings_nuvio_catalogs_addons">"Nuvio ক্যাটালগ (অ্যাডন)"</string>
     <string name="iptv_settings_up_down_to_move_it_ok_to_put">"সরাতে আপ / ডাউন, এখানে রাখতে OK"</string>
     <string name="iptv_settings_moving">"সরানো হচ্ছে"</string>
     <string name="iptv_settings_source_counts">"%1$s · %2$s"</string>

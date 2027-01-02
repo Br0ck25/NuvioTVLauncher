@@ -80,7 +80,7 @@ internal fun OnDemandSourceRows(s: LiveTvSettings, update: ((LiveTvSettings) -> 
     )
 }
 
-/** Settings > Content & Add-ons > On Demand: the same settings as Live TV's Search & Streams, beside the other sources. */
+/** Settings > Content & Add-ons > On Demand: the same settings as Live TV's Streams List, beside the other sources. */
 @Composable
 internal fun OnDemandSourceSettingsContent(initialFocusRequester: FocusRequester, viewModel: LiveTvSettingsViewModel = hiltViewModel()) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()

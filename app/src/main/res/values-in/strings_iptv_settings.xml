@@ -377,8 +377,6 @@
     <string name="iptv_settings_a_next_9_00_the_news_line_on">"Baris \"Berikutnya: 9:00 Berita\" di setiap kartu"</string>
     <string name="iptv_settings_compact_cards">"Kartu Ringkas"</string>
     <string name="iptv_settings_just_the_logo_and_the_show_name">"Hanya logo dan nama acara"</string>
-    <string name="iptv_settings_search_streams">"Pencarian &amp; Stream"</string>
-    <string name="iptv_settings_search_order_on_demand_in_streams">"Urutan pencarian · On Demand di stream"</string>
     <string name="iptv_settings_search_results_order">"Urutan Hasil Pencarian"</string>
     <string name="iptv_settings_preview_channels_behind_search">"Pratinjau Saluran di Balik Pencarian"</string>
     <string name="iptv_settings_ok_on_a_channel_plays_it_behind_the">"OK pada saluran memutarnya di balik hasil pencarian, untuk memeriksa apakah termuat dan tampilannya. OK lagi membukanya layar penuh."</string>
@@ -593,9 +591,6 @@
     <string name="iptv_settings_first">"Pertama"</string>
     <string name="iptv_settings_after_the_first_addon">"Setelah addon pertama"</string>
     <string name="iptv_settings_last">"Terakhir"</string>
-    <string name="iptv_settings_live_tv_channels">"Saluran Live TV"</string>
-    <string name="iptv_settings_on_demand_your_provider">"On Demand (penyedia Anda)"</string>
-    <string name="iptv_settings_nuvio_catalogs_addons">"Katalog Nuvio (addon)"</string>
     <string name="iptv_settings_up_down_to_move_it_ok_to_put">"Atas / Bawah untuk memindahkan, OK untuk menaruhnya di sini"</string>
     <string name="iptv_settings_moving">"Memindahkan"</string>
     <string name="iptv_settings_source_counts">"%1$s · %2$s"</string>

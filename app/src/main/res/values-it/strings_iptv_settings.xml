@@ -377,8 +377,6 @@
     <string name="iptv_settings_a_next_9_00_the_news_line_on">"Una riga \"Dopo: 21:00 Telegiornale\" su ogni scheda"</string>
     <string name="iptv_settings_compact_cards">"Schede compatte"</string>
     <string name="iptv_settings_just_the_logo_and_the_show_name">"Solo il logo e il nome del programma"</string>
-    <string name="iptv_settings_search_streams">"Ricerca e stream"</string>
-    <string name="iptv_settings_search_order_on_demand_in_streams">"Ordine di ricerca · On Demand negli stream"</string>
     <string name="iptv_settings_search_results_order">"Ordine dei risultati di ricerca"</string>
     <string name="iptv_settings_preview_channels_behind_search">"Anteprima dei canali dietro la ricerca"</string>
     <string name="iptv_settings_ok_on_a_channel_plays_it_behind_the">"OK su un canale lo riproduce dietro i risultati, per controllare che si carichi e come appare. Di nuovo OK lo apre a schermo intero."</string>
@@ -593,9 +591,6 @@
     <string name="iptv_settings_first">"Primo"</string>
     <string name="iptv_settings_after_the_first_addon">"Dopo il primo addon"</string>
     <string name="iptv_settings_last">"Ultimo"</string>
-    <string name="iptv_settings_live_tv_channels">"Canali della TV in diretta"</string>
-    <string name="iptv_settings_on_demand_your_provider">"On Demand (il tuo provider)"</string>
-    <string name="iptv_settings_nuvio_catalogs_addons">"Cataloghi di Nuvio (addon)"</string>
     <string name="iptv_settings_up_down_to_move_it_ok_to_put">"Su / Giù per spostarlo, OK per metterlo qui"</string>
     <string name="iptv_settings_moving">"Spostamento"</string>
     <string name="iptv_settings_source_counts">"%1$s · %2$s"</string>

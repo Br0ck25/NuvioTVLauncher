@@ -265,58 +265,6 @@ internal fun streamsPositionLabel(context: Context, v: String): String = when (v
     else -> context.getString(R.string.iptv_settings_last)
 }
 
-private fun searchSectionLabel(context: Context, kind: String): String = when (kind) {
-    "live" -> context.getString(R.string.iptv_settings_live_tv_channels)
-    "ondemand" -> context.getString(R.string.iptv_settings_on_demand_your_provider)
-    else -> context.getString(R.string.iptv_settings_nuvio_catalogs_addons)
-}
-
-/**
- * The search sections in order. OK picks one up (it's marked), Up and Down move it, OK again
- * puts it down: the same way Reorder groups works in the guide.
- */
-@Composable
-internal fun SearchOrderList(order: List<String>, onChange: (List<String>) -> Unit) {
-    val context = LocalContext.current
-    var moving by remember { mutableStateOf<String?>(null) }
-    val requesters = remember { order.associateWith { FocusRequester() } }
-    order.forEachIndexed { i, kind -> androidx.compose.runtime.key(kind) {
-        val isMoving = moving == kind
-        SettingsActionRow(
-            title = "${i + 1}   ${searchSectionLabel(context, kind)}",
-            subtitle = if (isMoving) context.getString(com.nuvio.tv.mobile.touchHint(R.string.iptv_settings_up_down_to_move_it_ok_to_put, R.string.mobile_move_hint_touch)) else null,
-            value = if (isMoving) context.getString(R.string.iptv_settings_moving) else null,
-            onClick = {
-                val from = order.indexOf(moving)
-                // A finger can reach another row while one is being moved: it goes there.
-                if (from >= 0 && from != i) onChange(order.toMutableList().apply { add(i, removeAt(from)) })
-                moving = if (moving != null) null else kind
-            },
-            modifier = Modifier
-                .focusRequester(requesters.getValue(kind))
-                .onPreviewKeyEvent { e ->
-                    if (!isMoving || e.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
-                    val step = when (e.key) {
-                        Key.DirectionUp -> -1
-                        Key.DirectionDown -> 1
-                        else -> return@onPreviewKeyEvent false
-                    }
-                    val to = i + step
-                    if (to in order.indices) {
-                        onChange(order.toMutableList().apply { add(to, removeAt(i)) })
-                    }
-                    true // stays on the row being moved
-                }
-        )
-    } }
-    // The moved row keeps the highlight in its new place.
-    LaunchedEffect(order, moving) {
-        moving?.let { runCatching { requesters.getValue(it).requestFocus() } }
-    }
-}
-
-
-
 /** Translate display labels without changing stored theme or sync identifiers. */
 internal fun guideBackdropLabel(context: Context, id: String): String = context.getString(
     when (com.nuvio.tv.livetv.ui.GuideBackdrops.normalize(id)) {

@@ -6,4 +6,8 @@
     <string name="muisearch_opens_on_demand">オンデマンドからの検索で最初に開くタブ</string>
     <string name="muisearch_include_catalog">映画とシリーズを含める</string>
     <string name="muisearch_results_look">ライブTV結果の表示</string>
+    <string name="search_results_page_desc">検索に表示する内容とその順番</string>
+    <string name="search_results_off">「すべて」から除外</string>
+    <string name="search_results_from_addons">アドオンから</string>
+    <string name="search_results_from_provider">プロバイダーから</string>
 </resources>

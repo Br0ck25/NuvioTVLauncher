@@ -6,4 +6,8 @@
     <string name="muisearch_opens_on_demand">Kërkimi nga Sipas kërkesës hapet te</string>
     <string name="muisearch_include_catalog">Përfshi filmat dhe serialet</string>
     <string name="muisearch_results_look">Pamja e rezultateve të TV live</string>
+    <string name="search_results_page_desc">Çfarë shfaq kërkimi dhe në çfarë radhe</string>
+    <string name="search_results_off">Jashtë Gjithçkasë</string>
+    <string name="search_results_from_addons">Nga shtesat e tua</string>
+    <string name="search_results_from_provider">Nga ofruesi yt</string>
 </resources>

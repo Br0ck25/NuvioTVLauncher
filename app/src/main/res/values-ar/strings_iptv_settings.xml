@@ -377,8 +377,6 @@
     <string name="iptv_settings_a_next_9_00_the_news_line_on">"سطر \"التالي: 9:00 الأخبار\" على كل بطاقة"</string>
     <string name="iptv_settings_compact_cards">"بطاقات مضغوطة"</string>
     <string name="iptv_settings_just_the_logo_and_the_show_name">"الشعار واسم البرنامج فقط"</string>
-    <string name="iptv_settings_search_streams">"البحث والمصادر"</string>
-    <string name="iptv_settings_search_order_on_demand_in_streams">"ترتيب البحث · On Demand في المصادر"</string>
     <string name="iptv_settings_search_results_order">"ترتيب نتائج البحث"</string>
     <string name="iptv_settings_preview_channels_behind_search">"معاينة القنوات خلف البحث"</string>
     <string name="iptv_settings_ok_on_a_channel_plays_it_behind_the">"OK على قناة يشغّلها خلف نتائج البحث لتتأكد أنها تعمل وكيف تبدو. OK مرة أخرى يفتحها بملء الشاشة."</string>
@@ -593,9 +591,6 @@
     <string name="iptv_settings_first">"الأول"</string>
     <string name="iptv_settings_after_the_first_addon">"بعد أول إضافة"</string>
     <string name="iptv_settings_last">"الأخير"</string>
-    <string name="iptv_settings_live_tv_channels">"قنوات Live TV"</string>
-    <string name="iptv_settings_on_demand_your_provider">"On Demand (مزوّدك)"</string>
-    <string name="iptv_settings_nuvio_catalogs_addons">"كتالوجات Nuvio (الإضافات)"</string>
     <string name="iptv_settings_up_down_to_move_it_ok_to_put">"أعلى / أسفل لنقله، وOK لوضعه هنا"</string>
     <string name="iptv_settings_moving">"جارٍ النقل"</string>
     <string name="iptv_settings_source_counts">"%1$s · %2$s"</string>

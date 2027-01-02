@@ -6,4 +6,8 @@
     <string name="muisearch_opens_on_demand">La búsqueda desde A la carta se abre en</string>
     <string name="muisearch_include_catalog">Incluir películas y series</string>
     <string name="muisearch_results_look">Aspecto de los resultados de TV en directo</string>
+    <string name="search_results_page_desc">Qué muestra una búsqueda y en qué orden</string>
+    <string name="search_results_off">Fuera de Todo</string>
+    <string name="search_results_from_addons">De tus complementos</string>
+    <string name="search_results_from_provider">De tu proveedor</string>
 </resources>
