@@ -23,6 +23,7 @@ import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import com.nuvio.tv.ui.screens.profile.risesIntoHome
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -1279,7 +1280,7 @@ fun ModernHomeContent(
                         mdbListShowOnHero = uiState.mdbListShowOnHero,
                         mdbListRatingOrder = uiState.mdbListRatingOrder,
                         descriptionAutoScrollEnabled = uiState.heroDescriptionAutoScrollEnabled,
-                        modifier = heroMetadataModifier
+                        modifier = heroMetadataModifier.risesIntoHome(0)
                     )
                 }
             }

@@ -3,6 +3,7 @@ package com.nuvio.tv.ui.components
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.graphics.PointF
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.runtime.Composable
@@ -20,10 +21,15 @@ import androidx.compose.ui.semantics.semantics
 import com.airbnb.lottie.LottieComposition
 import com.airbnb.lottie.LottieCompositionFactory
 import com.airbnb.lottie.LottieDrawable
+import com.airbnb.lottie.LottieProperty
+import com.airbnb.lottie.model.KeyPath
+import com.airbnb.lottie.value.LottieRelativePointValueCallback
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.AppIconOption
 import com.nuvio.tv.launcher.AppIconSplash
 import java.io.ByteArrayOutputStream
+import kotlin.math.PI
+import kotlin.math.sin
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -40,7 +46,11 @@ const val LAUNCHER_LOGO_WIDTH_FRACTION = LOGO_W / CANVAS
 fun LauncherLogo(
     modifier: Modifier = Modifier,
     option: AppIconOption = AppIconOption.ORIGINAL,
-    colouredLauncher: Boolean? = null
+    colouredLauncher: Boolean? = null,
+    /** With the version label under it, as the start-up animation ends. */
+    tagged: Boolean = false,
+    /** Read while drawing: how far the light has passed over the logo, 0 to 1. Null or 0: none. */
+    light: (() -> Float)? = null
 ) {
     val context = LocalContext.current
     val coloured = colouredLauncher ?: remember(context, AppIconSplash.changes) { AppIconSplash.launcherFollowsColour(context) }
@@ -59,6 +69,10 @@ fun LauncherLogo(
             }
         }
     }
+    val tag by produceState<VersionTag?>(null, tagged) {
+        value = if (tagged) withContext(Dispatchers.IO) { VersionTag(context.applicationContext, VersionTag.Place.Profiles) } else null
+    }
+    val edge = remember(drawable) { drawable?.let(::LogoEdge) }
     val description = stringResource(R.string.cd_nuvio_logo)
     Spacer(
         modifier
@@ -68,14 +82,36 @@ fun LauncherLogo(
                 val logo = drawable ?: return@drawBehind
                 val side = CANVAS * size.width / LOGO_W
                 logo.setBounds(0, 0, side.toInt(), side.toInt())
+                // The animation's own last moments are the light passing; the logo still grows a little in them, which is taken out.
+                val passed = light?.invoke() ?: 0f
+                val frame = if (passed > 0f) LIGHT_FROM + (LaunchMotion.FRAMES - LIGHT_FROM) * passed else LaunchMotion.FRAMES
+                if (light != null) {
+                    logo.progress = frame / LaunchMotion.FRAMES
+                    edge?.pull(passed)
+                }
                 drawIntoCanvas { canvas ->
                     canvas.save()
                     canvas.translate((size.width - side) / 2f, (size.height - side) / 2f)
+                    tag?.draw(canvas.nativeCanvas, side)
+                    (LaunchMotion.logoScale(LaunchMotion.FRAMES) / LaunchMotion.logoScale(frame)).let { canvas.nativeCanvas.scale(it, it, side / 2f, side / 2f) }
                     logo.draw(canvas.nativeCanvas)
                     canvas.restore()
                 }
             }
     )
+}
+
+private const val LIGHT_FROM = 103f // The frame of the animation the light comes in at
+
+/** The logo's outer edge, which draws in a little as the light meets it. */
+private class LogoEdge(logo: LottieDrawable) {
+    private val offset = LottieRelativePointValueCallback(PointF())
+
+    init {
+        for (piece in arrayOf("Wing upper", "Wing fold", "Wing lower")) logo.addValueCallback(KeyPath(piece), LottieProperty.TRANSFORM_POSITION, offset)
+    }
+
+    fun pull(passed: Float) = offset.setValue(PointF(-20f * sin(PI.toFloat() * (passed / 0.48f).coerceIn(0f, 1f)), 0f))
 }
 
 /** [LauncherLogo] in the chosen icon colour as a PNG, for the pages a phone opens. Null if it can't be drawn; call off the main thread. */

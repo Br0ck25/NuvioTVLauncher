@@ -927,7 +927,7 @@ shared helpers: `docs/HELPERS.md`.
 - `InstalledAppActionsDialog.kt`: InstalledAppActionsDialog(), appMenuButtonColors()
 - `InstalledAppCard.kt`: InstalledAppCard()
 - `InstalledAppsHomeRow.kt`: InstalledAppsHomeRow()
-- `LaunchMotion.kt`: LaunchMotion, arrivesAfterLaunch(), LaunchBackdrop
+- `LaunchMotion.kt`: LaunchMotion, arrivesAfterLaunch(), launchBackground(), LaunchBackdrop
 - `LauncherLogo.kt`: LAUNCHER_LOGO_WIDTH_FRACTION, LauncherLogo(), launcherLogoPng()
 - `LauncherSetupState.kt`: LauncherSetupState, rememberLauncherSetupState()
 - `LiveGlass.kt`: PageBehind, LocalPageBehind, pageBehind(), liveGlass()
@@ -957,6 +957,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SkinSurfaces.kt`: SkinPanelKind, skinPanel(), darkGlassPanel(), skinCard(), skinPanelAround(), drawFocusGlow(), skinControlBorder(), skinRestFill(), skinFocusFill(), skinControlRing(), +7
 - `StartScrim.kt`: startScrim(), fadeSide()
 - `ThemeGlow.kt`: dimGlow(), ProfileGlowBackground()
+- `VersionTag.kt`: VersionTag
 - `VisibleFocusIndices.kt`: rememberVisibleFocusIndices()
 - `WatchQueueLine.kt`: rememberWatchQueue(), rememberQueueAction(), WatchQueueLine()
 
@@ -1328,6 +1329,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AdminPinPage.kt`: AdminPinPage()
 - `PrivatePin.kt`: PrivatePin, rememberPrivatePin(), PrivatePinKeys, PrivatePinPad(), PrivatePinDialog(), PrivatePinRow(), PinInputDialog(), NewPinDialog()
+- `ProfileArrival.kt`: ProfileArrival, LocalProfileArrival, arrivesFromPicker(), profileLandsHere(), risesIntoHome(), ProfileArrivalStage(), staysBehindHome(), leavesForHome(), PickedPicture()
 - `ProfileEditorLayout.kt`: profileEditorPanel(), profileEditorGap(), profileEditorPictureSize(), profileAvatarsRoom(), ProfileEditorSides()
 - `ProfileIdleReturn.kt`: ProfileIdle, ProfileIdleStore, ProfileIdleReturn()
 - `ProfileSelectionEditor.kt`: KeyboardVisibilityState, CreateProfileOverlay(), rememberKeyboardVisibilityState(), EditProfileOverlay(), EditorSectionDivider(), OverlayButton()
@@ -1597,7 +1599,6 @@ shared helpers: `docs/HELPERS.md`.
 - `SideMenuHomeTest.kt`: SideMenuHomeTest
 - `SideMenuLayoutTest.kt`: SideMenuLayoutTest
 - `SidebarFocusRecoveryTest.kt`: SidebarFocusRecoveryTest
-- `StartupSplashOverlayTest.kt`: StartupSplashOverlayTest
 - `StillBlurTest.kt`: StillBlurTest
 - `TestTexts.kt`: applicationWithTexts()
 
@@ -2334,6 +2335,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/ui/screens/profile
 
 - `PrivatePinTest.kt`: PrivatePinTest
+- `ProfileArrivalTest.kt`: ProfileArrivalTest
 - `ProfileEditorPagesTest.kt`: ProfileEditorPagesTest
 - `TimeLimitHostTest.kt`: TimeLimitHostTest
 - `TimeLimitLanguagesTest.kt`: TimeLimitLanguagesTest
@@ -4401,7 +4403,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HeroCarousel.kt`: HERO_ADVANCE_MS, resolveHeroActiveIndex(), resolveHeroNextIndex(), HeroCarousel(), HeroDots(), HeroCarouselBackdrop()
 - `HeroMetaBadges.kt`: heroAgeRatingBadgeText(), rememberHeroStatusBadgeText(), HeroAgeRatingStatusBadges(), HeroCombinedMetaBadge(), HeroMetaBadge()
 - `ImdbRatingSourceLabel.kt`: ImdbRatingSourceLabel()
-- `LaunchAnimation.kt`: LaunchAnimationState, LaunchAnimation()
+- `LaunchAnimation.kt`: IconSize, OpeningSize, LaunchAnimationState, LaunchAnimation()
 - `LaunchAnimationGpu.kt`: LaunchAnimationGpu
 - `LaunchAnimationPlayer.kt`: LaunchAnimationPlayer
 - `LayoutPreviewAnimation.kt`: ClassicLayoutPreview(), GridLayoutPreview(), ModernLayoutPreview(), CardCwStylePreview(), WideCwStylePreview(), PosterCwStylePreview()

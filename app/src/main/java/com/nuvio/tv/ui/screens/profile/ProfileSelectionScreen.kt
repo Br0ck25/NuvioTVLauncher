@@ -59,6 +59,7 @@ import com.nuvio.tv.data.remote.supabase.ProfileBackgroundCatalogItem
 import com.nuvio.tv.domain.model.UserProfile
 import com.nuvio.tv.ui.components.arrivesAfterLaunch
 import com.nuvio.tv.ui.components.NuvioDialog
+import com.nuvio.tv.ui.components.ProfileAvatarCircle
 import com.nuvio.tv.ui.membership.Membership
 import com.nuvio.tv.domain.model.ProfileBackgroundSelection
 import com.nuvio.tv.domain.model.resolveProfileBackgroundSelection
@@ -67,7 +68,7 @@ import kotlinx.coroutines.delay
 internal object ProfileSelectionSpacing {
     val ScreenPaddingHorizontal = NuvioTheme.spacing.huge
     val ScreenPaddingVertical = NuvioTheme.spacing.xxxl
-    val LogoHeight = 72.dp // The logo has two lines (NUVIO, ULTRA)
+    val LogoHeight = 75.dp // The logo has two lines (NUVIO, ULTRA)
     val LogoToHeading = 28.dp
     val HeadingToSubheading = NuvioTheme.spacing.md
     val GridItemGap = 28.dp
@@ -138,7 +139,7 @@ internal enum class ProfilePinEntryStage {
 @Composable
 fun ProfileSelectionScreen(
     onProfileSelected: () -> Unit,
-    onProfileClicked: () -> Unit = {},
+    onProfileClicked: (Int) -> Unit = {},
     onProfileSelectionFailed: () -> Unit = {},
     onProfileFocusChanged: ((colorHex: String?, backgroundUrl: String?, memoryCacheKey: String?) -> Unit)? = null,
     screenMode: ProfileSelectionMode = ProfileSelectionMode.Selection,
@@ -208,7 +209,7 @@ fun ProfileSelectionScreen(
     val profileThemes by viewModel.profileThemes.collectAsState()
     val selectProfile: (Int) -> Unit = { profileId ->
         if (!viewModel.isSelectingProfile) {
-            onProfileClicked()
+            onProfileClicked(profileId)
             viewModel.selectProfile(
                 id = profileId,
                 onComplete = onProfileSelected,
@@ -237,7 +238,8 @@ fun ProfileSelectionScreen(
     }
 
     // Nothing is behind the start-up picker (Nuvio is Home): Back there left for the TV's own launcher for a moment.
-    BackHandler { onBackPress?.invoke() }
+    val arrival = LocalProfileArrival.current
+    BackHandler(enabled = arrival?.active != true) { onBackPress?.invoke() }
 
     LaunchedEffect(profiles, activeProfileId) {
         val targetProfile = profiles.firstOrNull { it.id == focusedProfileId }
@@ -303,10 +305,13 @@ fun ProfileSelectionScreen(
             )
         }
 
-        ProfileSelectionBackground(
-            focusedAvatarColor = overlayProfileColor ?: focusedAvatarColor,
-            profileBackground = profileBackground
-        )
+        Box(Modifier.fillMaxSize().staysBehindHome()) {
+            ProfileSelectionBackground(
+                focusedAvatarColor = overlayProfileColor ?: focusedAvatarColor,
+                profileBackground = profileBackground,
+                likeLaunch = !isManagementMode
+            )
+        }
 
         val slideRtl = isRtlLayout()
         AnimatedContent(
@@ -326,7 +331,7 @@ fun ProfileSelectionScreen(
                 )
                 entering togetherWith exiting
             },
-            modifier = Modifier.fillMaxSize().arrivesAfterLaunch(covered),
+            modifier = Modifier.fillMaxSize().arrivesAfterLaunch(covered).leavesForHome(),
             label = "profilePinTransition"
         ) { activePinOverlay ->
             if (activePinOverlay == null) {
@@ -336,7 +341,7 @@ fun ProfileSelectionScreen(
                     screenHint = screenHint,
                     isManagementMode = isManagementMode,
                     enabled = !createOverlayVisibility.currentState &&
-                        !createOverlayVisibility.targetState && profileToEdit == null,
+                        !createOverlayVisibility.targetState && profileToEdit == null && arrival?.active != true,
                     profiles = profiles,
                     activeProfileId = activeProfileId,
                     canAddProfile = viewModel.canAddProfile,
@@ -512,6 +517,16 @@ fun ProfileSelectionScreen(
                             }
                         }
                     }
+                )
+            }
+        }
+
+        profiles.firstOrNull { it.id == arrival?.pickedId }?.let { profile ->
+            PickedPicture { modifier ->
+                ProfileAvatarCircle(
+                    name = profile.name, colorHex = profile.avatarColorHex, modifier = modifier, size = 102.dp,
+                    avatarImageUrl = profile.avatarUrl?.takeIf { it.isNotBlank() } ?: profile.avatarId?.let(avatarImageUrlsById::get),
+                    imageCrossfade = false
                 )
             }
         }

@@ -71,6 +71,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.notification.LauncherNotificationListenerService
 import com.nuvio.tv.livetv.home.LiveTvHomeDrawer
 import com.nuvio.tv.ui.components.ProfileAvatarCircle
+import com.nuvio.tv.ui.screens.profile.profileLandsHere
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.datePattern
 import com.nuvio.tv.ui.util.tryRequestFocus
@@ -251,7 +252,7 @@ fun HomeTopBarHeader(
                         // The profile, apart from the settings button: goes to the profile picker.
                         HomeTopBarItem.PROFILE -> LocalHomeProfile.current?.let { profile ->
                             BarRoundButton(profile.name, CircleShape, profile.onSwitch) {
-                                ProfileAvatarCircle(profile.name, profile.colorHex, size = 36.dp, avatarImageUrl = profile.avatarImageUrl, imageCrossfade = false)
+                                ProfileAvatarCircle(profile.name, profile.colorHex, Modifier.profileLandsHere(), size = 36.dp, avatarImageUrl = profile.avatarImageUrl, imageCrossfade = false)
                             }
                         }
                         HomeTopBarItem.SETTINGS -> { // Settings Button: the profile's picture, or a gear with only one profile or the two apart. Opens the gear panel.
@@ -268,6 +269,7 @@ fun HomeTopBarHeader(
                                             ProfileAvatarCircle(
                                                 name = profile.name,
                                                 colorHex = profile.colorHex,
+                                                modifier = Modifier.profileLandsHere(),
                                                 size = 36.dp,
                                                 avatarImageUrl = profile.avatarImageUrl,
                                                 imageCrossfade = false

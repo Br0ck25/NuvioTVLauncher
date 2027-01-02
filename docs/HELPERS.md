@@ -132,6 +132,8 @@ to change a line, change the KDoc.
 - `InstalledAppsHomeRow.kt`
   - `InstalledAppsHomeRow()`: The Apps row on Home (Classic and Grid layouts; the Modern layout draws its own tiles): the installed apps, like a TV launcher's app row.
 - `LaunchAnimation.kt`
+  - `IconSize`
+  - `OpeningSize`
   - `LaunchAnimationState`
   - `LaunchAnimation()`: The launch splash.
 - `LaunchAnimationGpu.kt`
@@ -139,9 +141,10 @@ to change a line, change the KDoc.
 - `LaunchAnimationPlayer.kt`
   - `LaunchAnimationPlayer`: Draws the whole launch splash (background, Lottie wordmark, loading spinner and the zoom out) on its own thread and surface, so it stays smooth while the mai...
 - `LaunchMotion.kt`
-  - `LaunchMotion`: What both ways of drawing the launch animation share around the logo: the glow behind it and the zoom it leaves with.
+  - `LaunchMotion`: What both ways of drawing the launch animation share around the logo: where the logo stands, the glow behind it and the zoom it leaves with.
   - `arrivesAfterLaunch()`: For a page's content while the launch animation is over it ([covered]): it waits out of sight, then floats in as the logo zooms away.
-  - `LaunchBackdrop`: The violet and teal glows behind the launch animation, fading in over the plain splash colour.
+  - `launchBackground()`: The launch animation's own background, for the page it leads to: nothing changes behind the logo as it goes.
+  - `LaunchBackdrop`: The launch animation's background: a violet and a teal glow, fading in over the plain splash colour.
 - `LauncherLogo.kt`
   - `LAUNCHER_LOGO_WIDTH_FRACTION`: Width of the logo as a share of the start-up animation's width (for a box cropped like the animation).
   - `LauncherLogo()`: The Nuvio Ultra logo: the start-up animation's last frame, in [option]'s colours, sized by its height or width.
@@ -437,6 +440,8 @@ to change a line, change the KDoc.
   - `computeSlotTops()`
   - `visibleSlotRangeFromTops()`
   - `tvReorderDisabledFocusBorder()`
+- `VersionTag.kt`
+  - `VersionTag`: The small glass label under the A of ULTRA: how the app runs here and its version ("Launcher 1.3.0", "TV 1.3.0", "Mobile 1.3.0").
 - `VisibleFocusIndices.kt`
   - `rememberVisibleFocusIndices()`: Which items are on screen, for a row's focus restorer.
 - `WatchQueueLine.kt`

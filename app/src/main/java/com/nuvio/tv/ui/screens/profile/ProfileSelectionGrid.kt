@@ -55,6 +55,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -74,6 +75,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.UserProfile
 import com.nuvio.tv.ui.components.CustomProfileBackgroundImage
 import com.nuvio.tv.ui.components.LauncherLogo
+import com.nuvio.tv.ui.components.launchBackground
 import com.nuvio.tv.ui.components.ProfileGlowBackground
 import com.nuvio.tv.ui.components.ProfileBackgroundImage
 import com.nuvio.tv.ui.components.ProfileAvatarCircle
@@ -83,7 +85,9 @@ import com.nuvio.tv.ui.util.spokenMore
 @Composable
 internal fun ProfileSelectionBackground(
     focusedAvatarColor: Color,
-    profileBackground: ProfileBackgroundArtwork?
+    profileBackground: ProfileBackgroundArtwork?,
+    /** The start-up animation's own background where the profile has none, so nothing changes behind the logo as it leaves. */
+    likeLaunch: Boolean = false
 ) {
     AnimatedContent(
         targetState = profileBackground,
@@ -112,7 +116,7 @@ internal fun ProfileSelectionBackground(
                 modifier = Modifier.fillMaxSize()
             )
             // Home's Apps-row glow in the profile's colour.
-            null -> ProfileGlowBackground(focusedAvatarColor, Modifier.fillMaxSize())
+            null -> if (likeLaunch) Box(Modifier.fillMaxSize().launchBackground()) else ProfileGlowBackground(focusedAvatarColor, Modifier.fillMaxSize())
         }
     }
 }
@@ -137,6 +141,7 @@ internal fun ProfileSelectionMainContent(
 ) {
     val phoneLook = com.nuvio.tv.mobile.rememberIsPhoneDevice() || com.nuvio.tv.mobile.rememberIsMobileView() // Nuvio's phone look: logo, one centred title, the profiles
     val low = com.nuvio.tv.mobile.rememberIsCompact() && !com.nuvio.tv.mobile.rememberIsMobileView() // Held sideways there's little height: the names must still fit
+    val arrival = LocalProfileArrival.current
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -150,7 +155,7 @@ internal fun ProfileSelectionMainContent(
         // An upright phone is tall: the profiles stay under the title, and all of it a little above the middle.
         val together = phoneLook && !low
         if (together) Spacer(modifier = Modifier.weight(0.6f, fill = true))
-        LauncherLogo(modifier = Modifier.height(if (low) 48.dp else ProfileSelectionSpacing.LogoHeight))
+        LauncherLogo(modifier = Modifier.height(if (low) 48.dp else ProfileSelectionSpacing.LogoHeight), tagged = true, light = { arrival?.light ?: 0f })
 
         Spacer(modifier = Modifier.height(if (low) 8.dp else ProfileSelectionSpacing.LogoToHeading))
 
@@ -200,7 +205,8 @@ internal fun ProfileSelectionMainContent(
             text = screenHint,
             color = NuvioTheme.colors.TextTertiary,
             fontSize = 14.sp,
-            fontWeight = FontWeight.Medium
+            fontWeight = FontWeight.Medium,
+            modifier = Modifier.graphicsLayer { alpha = arrival?.hintAlpha ?: 1f }
         )
     }
 }
@@ -332,8 +338,10 @@ private fun ProfileCard(
     var longPressTriggered by remember { mutableStateOf(false) }
     val longPressKeyTracker = rememberLongPressKeyTracker()
     val interactionSource = remember { MutableInteractionSource() }
+    val arrival = LocalProfileArrival.current
+    val picked = arrival?.pickedId == profile.id // Its picture waits with the ring around it, and then flies to Home
     val focusProgress by animateFloatAsState(
-        targetValue = if (isFocused) 1f else 0f,
+        targetValue = if (isFocused || picked) 1f else 0f,
         animationSpec = tween(durationMillis = 210, easing = ProfileCardFocusEasing),
         label = "profileFocusProgress"
     )
@@ -359,7 +367,7 @@ private fun ProfileCard(
         NuvioTheme.colors.TextPrimary,
         focusProgress
     )
-    val nameWeight = if (isFocused) FontWeight.SemiBold else FontWeight.Medium
+    val nameWeight = if (isFocused || picked) FontWeight.SemiBold else FontWeight.Medium
 
     Column(
         modifier = Modifier
@@ -368,8 +376,9 @@ private fun ProfileCard(
                 else ProfileSelectionSpacing.CardWidth
             )
             .graphicsLayer {
-                scaleX = itemScale
-                scaleY = itemScale
+                scaleX = itemScale * if (picked) arrival?.press ?: 1f else 1f
+                scaleY = scaleX
+                if (!picked) alpha = arrival?.othersAlpha ?: 1f
             }
             .focusRequester(focusRequester)
             .focusProperties { canFocus = enabled }
@@ -439,20 +448,17 @@ private fun ProfileCard(
                 modifier = Modifier
                     .size(outerAvatarSize)
                     .clip(CircleShape)
-                    .border(
-                        width = NuvioTheme.spacing.hairline,
-                        color = NuvioTheme.colors.Border.faded(0.75f),
-                        shape = CircleShape
-                    )
-                    .border(
-                        border = (profileFocusRing ?: NuvioTheme.focusRing).border(ringWidth, focusProgress),
-                        shape = CircleShape
+                    .then(
+                        if (picked) Modifier else Modifier // The loading ring takes their place
+                            .border(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border.faded(0.75f), CircleShape)
+                            .border((profileFocusRing ?: NuvioTheme.focusRing).border(ringWidth, focusProgress), CircleShape)
                     ),
                 contentAlignment = Alignment.Center
             ) {
                 ProfileAvatarCircle(
                     name = profile.name,
                     colorHex = profile.avatarColorHex,
+                    modifier = if (picked) Modifier.onPlaced { arrival?.onPicture(it) }.graphicsLayer { alpha = if (arrival?.flying == true) 0f else 1f } else Modifier,
                     size = avatarSize,
                     avatarImageUrl = avatarImageUrl
                 )
@@ -464,6 +470,7 @@ private fun ProfileCard(
                         .align(Alignment.BottomEnd)
                         .offset(x = NuvioTheme.spacing.xxs, y = NuvioTheme.spacing.hairline)
                         .size(if (compact) 22.dp else 26.dp)
+                        .graphicsLayer { if (picked) alpha = arrival?.hintAlpha ?: 1f }
                         .clip(CircleShape)
                         .background(Color(0xFFFFB300), CircleShape)
                         .border(
@@ -543,6 +550,7 @@ private fun AddProfileCard(
         animationSpec = tween(durationMillis = 210, easing = ProfileCardFocusEasing),
         label = "addFocusProgress"
     )
+    val arrival = LocalProfileArrival.current
     val itemScale = 1f + (0.04f * focusProgress)
     val outerAvatarSize = androidx.compose.ui.unit.lerp(
         if (compact) ProfileSelectionSpacing.CompactOuterAvatarSize else 114.dp,
@@ -575,6 +583,7 @@ private fun AddProfileCard(
             .graphicsLayer {
                 scaleX = itemScale
                 scaleY = itemScale
+                alpha = arrival?.othersAlpha ?: 1f
             }
             .focusRequester(focusRequester)
             .focusProperties { canFocus = enabled }

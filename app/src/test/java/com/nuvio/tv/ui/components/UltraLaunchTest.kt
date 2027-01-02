@@ -29,6 +29,7 @@ import com.nuvio.tv.domain.model.AppIconOption
 import com.nuvio.tv.domain.model.UserProfile
 import com.nuvio.tv.launcher.AppIconSettingsState
 import com.nuvio.tv.launcher.AppIconSplash
+import com.nuvio.tv.ui.screens.profile.ProfileSelectionBackground
 import com.nuvio.tv.ui.screens.profile.ProfileSelectionMainContent
 import com.nuvio.tv.ui.screens.settings.AppIconPickerDialog
 import com.nuvio.tv.ui.testing.Screens
@@ -106,11 +107,27 @@ class UltraLaunchTest {
         assertEquals("$drawn", side / 2f, drawn.exactCenterY(), 2f)
     }
 
-    @Test fun `it glows once and ends plain`() {
-        fun around(at: Float) = Color.alpha(frame(at).getPixel(480, 320)) // Just over the word
-        save("ultra frames", listOf(0f, 9f, 25f, 45f, 60f, 64f, 68f, 74f, 80f, 90f, 113f, 129f).map { frame(it) }, 4)
-        assertTrue("${around(113f)}", around(113f) > 20)
-        assertEquals(0, around(129f))
+    @Test fun `it begins exactly on the start-up icon`() {
+        fun drawn(size: Float, draw: (Canvas, Int) -> Unit): Rect {
+            val px = size.toInt()
+            val shot = Bitmap.createBitmap(px, px, Bitmap.Config.ARGB_8888).also { draw(Canvas(it), px) }
+            val found = Rect(px, px, 0, 0)
+            for (y in 0 until px) for (x in 0 until px) if (Color.alpha(shot.getPixel(x, y)) > 128) found.union(x, y)
+            return found.apply { offset(-px / 2, -px / 2) }
+        }
+        val icon = drawn(IconSize.value * 2) { canvas, px -> context.getDrawable(R.drawable.ic_splash_logo)!!.apply { setBounds(0, 0, px, px) }.draw(canvas) }
+        val first = drawn(OpeningSize.value * 2) { canvas, px ->
+            LottieDrawable().apply { setComposition(LottieCompositionFactory.fromRawResSync(context, R.raw.splash).value!!); progress = 0f; setBounds(0, 0, px, px) }.draw(canvas)
+        }
+        val apart = listOf(icon.left - first.left, icon.top - first.top, icon.right - first.right, icon.bottom - first.bottom).maxOf { kotlin.math.abs(it) }
+        assertTrue("$icon $first", apart <= 3)
+    }
+
+    @Test fun `it moves from the bare symbol to the whole name`() {
+        val shots = listOf(0f, 9f, 20f, 30f, 40f, 50f, 60f, 66f, 72f, 80f, 100f, 129f).map { frame(it) }
+        save("ultra frames", shots, 4)
+        fun width(shot: Bitmap) = (0 until side).filter { x -> (0 until side step 2).any { y -> Color.alpha(shot.getPixel(x, y)) > 200 } }.let { it.last() - it.first() }
+        assertTrue("the symbol alone first, then the name", width(shots[3]) * 2 < width(shots.last()))
     }
 
     @Test fun `the logo zooms away and the profiles float in`() {
@@ -124,7 +141,7 @@ class UltraLaunchTest {
         compose.setContent {
             NuvioTheme {
                 Box {
-                    ProfileGlowBackground(ComposeColor(0xFF1E88E5))
+                    ProfileSelectionBackground(ComposeColor(0xFF1E88E5), null, likeLaunch = true)
                     Box(Modifier.arrivesAfterLaunch(covering)) {
                         ProfileSelectionMainContent(
                             screenTitle = "Who's watching?", screenSubtitle = "Select a profile to continue", screenHint = "Hold to manage profile",

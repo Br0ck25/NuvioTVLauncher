@@ -51,6 +51,9 @@ come from the same Nuvio One revision. The four [Schibsted Grotesk](https://gith
 font files by the Schibsted-Grotesk Project Authors retain their
 [SIL Open Font License](music-tv/assets/licenses/schibsted_grotesk_OFL.txt).
 
+The version label under the logo uses a few letters of [Montserrat](https://github.com/JulietaUla/Montserrat) by the
+Montserrat Project Authors, under the [SIL Open Font License](app/src/main/assets/licenses/montserrat_OFL.txt).
+
 The Spotify sign-in, account reading and song matching (`spotifyweb/` and `MusicSpotify*.kt` under `music-tv`) are
 adapted from [BitChord Desktop Revived at 8b56ddd](https://github.com/Bntagaaa/BitChord-Desktop-Revived/tree/8b56ddd06490cbd67e2c6fb2ca84705a8254a2d7)
 by Bntagaaa and contributors, under the GNU GPL v3. The queries that search Spotify and change its Liked Songs are

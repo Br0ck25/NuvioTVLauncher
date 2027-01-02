@@ -809,4 +809,8 @@
     <string name="radio_stations">Radio Stations</string>
     <string name="button_mapper_previous_channel">"Previous Channel"</string>
     <string name="button_mapper_previous_channel_sub">"Switch back to the channel you watched before. Outside Live TV, open the last channel you watched"</string>
+    <!-- The label under the start-up logo, before the version number; its font only has these letters -->
+    <string name="version_tag_launcher" translatable="false">Launcher</string>
+    <string name="version_tag_tv" translatable="false">TV</string>
+    <string name="version_tag_mobile" translatable="false">Mobile</string>
 </resources>

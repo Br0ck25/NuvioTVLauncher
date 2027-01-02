@@ -1,15 +1,10 @@
 package com.nuvio.tv.launcher
 
 import android.content.Context
-import android.graphics.BitmapFactory
 import android.graphics.Color
-import android.graphics.ColorFilter
-import android.graphics.PorterDuff
-import android.graphics.PorterDuffColorFilter
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
-import android.util.Base64
 import com.airbnb.lottie.LottieAnimationView
 import com.airbnb.lottie.LottieDrawable
 import com.airbnb.lottie.LottieProperty
@@ -55,27 +50,17 @@ object AppIconSplash {
 
     /** Recolours the loaded splash for [option], with ULTRA white or in the icon's colours. */
     fun apply(context: Context, lottie: LottieDrawable, option: AppIconOption, colouredLauncher: Boolean) {
-        // Lottie only reads a picture inside the file itself when it draws in a LottieAnimationView.
-        lottie.composition?.images?.values?.filter { it.bitmap == null }?.forEach { glow ->
-            val data = Base64.decode(glow.fileName.substringAfter("base64,"), Base64.DEFAULT)
-            glow.bitmap = BitmapFactory.decodeByteArray(data, 0, data.size)
-        }
-        recolour(context, option, colouredLauncher,
-            { k, v -> lottie.addValueCallback(k, LottieProperty.COLOR_FILTER, LottieValueCallback(v)) },
-            { k, v -> lottie.addValueCallback(k, LottieProperty.GRADIENT_COLOR, LottieValueCallback(v)) })
+        recolour(context, option, colouredLauncher) { k, v -> lottie.addValueCallback(k, LottieProperty.GRADIENT_COLOR, LottieValueCallback(v)) }
     }
 
     /** As above, for a preview view. */
     fun apply(context: Context, view: LottieAnimationView, option: AppIconOption, colouredLauncher: Boolean) =
-        recolour(context, option, colouredLauncher,
-            { k, v -> view.addValueCallback(k, LottieProperty.COLOR_FILTER, LottieValueCallback(v)) },
-            { k, v -> view.addValueCallback(k, LottieProperty.GRADIENT_COLOR, LottieValueCallback(v)) })
+        recolour(context, option, colouredLauncher) { k, v -> view.addValueCallback(k, LottieProperty.GRADIENT_COLOR, LottieValueCallback(v)) }
 
     private inline fun recolour(
         context: Context,
         option: AppIconOption,
         colouredLauncher: Boolean,
-        tint: (KeyPath, ColorFilter) -> Unit,
         gradient: (KeyPath, Array<Int>) -> Unit
     ) {
         val ultra = KeyPath("ULTRA", "**")
@@ -85,7 +70,6 @@ object AppIconSplash {
         val logo = palette.getJSONObject("logo")
         logo.keys().forEach { layer -> gradient(KeyPath(layer, "**"), colours(logo.getJSONArray(layer))) }
         if (colouredLauncher) gradient(ultra, colours(palette.getJSONArray("ultra")))
-        tint(KeyPath("Glow"), PorterDuffColorFilter(Color.parseColor(palette.getString("glow")), PorterDuff.Mode.SRC_IN))
     }
 
     private fun colours(array: JSONArray): Array<Int> = Array(array.length()) { Color.parseColor(array.getString(it)) }

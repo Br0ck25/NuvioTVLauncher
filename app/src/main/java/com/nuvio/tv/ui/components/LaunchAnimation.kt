@@ -14,10 +14,10 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.runtime.Composable
@@ -25,10 +25,12 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -45,7 +47,6 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
@@ -69,12 +70,11 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
-private val IconSize = 288.dp
-private val OpeningSize = 290.dp // The animation at this size starts exactly on the icon
+internal val IconSize = 288.dp
+internal val OpeningSize = 300.dp // The animation at this size starts exactly on the icon
 private val WordmarkSize = 480.dp
-private const val WORDMARK_MAX_WIDTH = 0.88f // Of the screen, for phones
+private const val WORDMARK_MAX_WIDTH = 1.165f // Of the screen, for phones: the logo itself fills three quarters of it
 private val SpinnerOffset = 96.dp
-private const val OPENING_HOLD_MS = 350L
 // The system's start-up icon is smaller than the logo the animation starts on: it grows into it in the first 9 of 129 frames.
 private const val WORDMARK_REVEAL = 9f / 129f
 
@@ -91,7 +91,26 @@ internal class LaunchAnimationState(
 ) {
     val windowEntered = CompletableDeferred<Unit>()
     var playing by mutableStateOf(true)
+
+    /** When the glow behind the logo began to come up, in frame time; 0 before. */
+    var glowNanos by mutableLongStateOf(0L)
 }
+
+/** The splash colour with the launch glow coming up over it, before the animation draws its own. */
+@Composable
+private fun Modifier.launchGlow(state: LaunchAnimationState): Modifier {
+    val context = LocalContext.current
+    val backdrop = remember(context) { LaunchBackdrop(context) }
+    val now = remember(state) { mutableLongStateOf(0L) }
+    LaunchedEffect(state) {
+        do withFrameNanos { now.longValue = it } while (LaunchMotion.backdropAlpha(state.glowMs(now.longValue)) < 1f)
+    }
+    return drawBehind {
+        drawIntoCanvas { backdrop.draw(it.nativeCanvas, size.width.toInt(), size.height.toInt(), LaunchMotion.backdropAlpha(state.glowMs(now.longValue))) }
+    }
+}
+
+private fun LaunchAnimationState.glowMs(now: Long): Float = if (glowNanos == 0L) 0f else (now - glowNanos) / 1_000_000f
 
 /**
  * The launch splash. Once its surface shows the first frame, [LaunchAnimationPlayer] draws everything,
@@ -112,7 +131,7 @@ internal fun LaunchAnimation(state: LaunchAnimationState, fadingOut: Boolean, mo
         }
         false -> WindowLaunchAnimation(state, fadingOut, modifier)
         null -> Box(
-            modifier = modifier.fillMaxSize().background(colorResource(R.color.splash_background)),
+            modifier = modifier.fillMaxSize().launchGlow(state),
             contentAlignment = Alignment.Center
         ) {
             Image(
@@ -128,7 +147,6 @@ internal fun LaunchAnimation(state: LaunchAnimationState, fadingOut: Boolean, mo
 @Composable
 private fun SurfaceLaunchAnimation(state: LaunchAnimationState, fadingOut: Boolean, modifier: Modifier) {
     val context = LocalContext.current
-    val background = colorResource(R.color.splash_background)
     val density = LocalDensity.current
     val spinnerSize = NuvioTheme.spacing.xxxl
     val spinnerBrush = NuvioTheme.palette.accentBrush()
@@ -142,7 +160,6 @@ private fun SurfaceLaunchAnimation(state: LaunchAnimationState, fadingOut: Boole
             resource = state.resource,
             option = state.option,
             colouredLauncher = state.colouredLauncher,
-            background = background.toArgb(),
             sizePx = with(density) { wordmark.roundToPx() },
             openingScale = OpeningSize / wordmark,
             revealFraction = WORDMARK_REVEAL,
@@ -165,15 +182,15 @@ private fun SurfaceLaunchAnimation(state: LaunchAnimationState, fadingOut: Boole
     LaunchedEffect(state, lifecycle) {
         lifecycle.currentStateFlow.first { it == Lifecycle.State.RESUMED }
         val opening = launch {
-            withFrameNanos { }
-            delay(OPENING_HOLD_MS)
+            withFrameNanos { state.glowNanos = it }
+            delay(LaunchMotion.HOLD_MS)
         }
         withTimeoutOrNull(500) { state.windowEntered.await() }
         val duration = player.prepared.await()
         opening.join()
         if (duration != null) {
             val finished = CompletableDeferred<Unit>()
-            player.play(duration) { finished.complete(Unit) }
+            player.play(duration, state.glowNanos) { finished.complete(Unit) }
             finished.await()
         } else {
             surfaceFailed = true
@@ -190,7 +207,7 @@ private fun SurfaceLaunchAnimation(state: LaunchAnimationState, fadingOut: Boole
     Box(
         modifier = modifier
             .fillMaxSize()
-            .then(if (composeSplash) Modifier.background(background) else Modifier),
+            .then(if (composeSplash) Modifier.launchGlow(state) else Modifier),
         contentAlignment = Alignment.Center
     ) {
         if (composeSplash) {
@@ -249,7 +266,7 @@ private fun WindowLaunchAnimation(state: LaunchAnimationState, fadingOut: Boolea
     }
     val progress = remember(state) { Animatable(0f) }
     val started by remember(state) { derivedStateOf { progress.value > 0f } }
-    val backdrop = remember { LaunchBackdrop() }
+    val tag by produceState<VersionTag?>(null) { value = withContext(Dispatchers.IO) { VersionTag(context.applicationContext, VersionTag.Place.Launch) } }
     val exit by animateFloatAsState(
         targetValue = if (fadingOut) 1f else 0f,
         animationSpec = tween(LaunchMotion.EXIT_MS, easing = LinearEasing),
@@ -259,23 +276,23 @@ private fun WindowLaunchAnimation(state: LaunchAnimationState, fadingOut: Boolea
     LaunchedEffect(state, lifecycle) {
         lifecycle.currentStateFlow.first { it == Lifecycle.State.RESUMED }
         val opening = launch {
-            withFrameNanos { }
-            delay(OPENING_HOLD_MS)
+            withFrameNanos { state.glowNanos = it }
+            delay(LaunchMotion.HOLD_MS)
         }
         withTimeoutOrNull(500) { state.windowEntered.await() }
         val loadedComposition = loaded.await()
         opening.join()
         if (loadedComposition != null) {
+            // The logo may leave before the light has quite passed over it: that goes on meanwhile.
+            val leave = launch { snapshotFlow { progress.value }.first { it >= LaunchMotion.EXIT_FRAME / LaunchMotion.FRAMES }; state.playing = false }
             progress.animateTo(1f, tween(loadedComposition.duration.roundToInt(), easing = LinearEasing))
+            leave.join()
         }
         state.playing = false
     }
 
     Box(
-        modifier = modifier.fillMaxSize().background(colorResource(R.color.splash_background)).drawBehind {
-            val elapsed = progress.value * (composition?.duration ?: 0f)
-            drawIntoCanvas { backdrop.draw(it.nativeCanvas, size.width.toInt(), size.height.toInt(), LaunchMotion.backdropAlpha(elapsed)) }
-        },
+        modifier = modifier.fillMaxSize().launchGlow(state),
         contentAlignment = Alignment.Center
     ) {
         val lottie = drawable
@@ -291,7 +308,7 @@ private fun WindowLaunchAnimation(state: LaunchAnimationState, fadingOut: Boolea
                     .fillMaxSize()
                     .graphicsLayer { alpha = LaunchMotion.exitLogoAlpha(exit) } // The whole screen's: the logo's own would cut it off as it grows
                     .wrapContentSize()
-                    .size(wordmark)
+                    .requiredSize(wordmark) // Wider than a phone; the logo in it isn't
                     .graphicsLayer {
                         val reveal = (progress.value / WORDMARK_REVEAL).coerceIn(0f, 1f)
                         val scale = lerp(OpeningSize / wordmark, 1f, EaseInOut.transform(reveal)) * LaunchMotion.exitScale(exit)
@@ -302,6 +319,7 @@ private fun WindowLaunchAnimation(state: LaunchAnimationState, fadingOut: Boolea
                         drawIntoCanvas { canvas ->
                             lottie.progress = progress.value
                             lottie.draw(canvas.nativeCanvas)
+                            tag?.draw(canvas.nativeCanvas, size.width, progress.value * LaunchMotion.FRAMES)
                         }
                     }
             )

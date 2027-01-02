@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import com.nuvio.tv.ui.screens.profile.risesIntoHome
 import androidx.compose.foundation.lazy.LazyListItemInfo
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -544,6 +545,7 @@ internal fun ModernHomeRowsList(
                 val rowHeightPx = remember { mutableFloatStateOf(Float.MAX_VALUE) }
                 Box(
                     modifier = Modifier
+                        .risesIntoHome(rowIndex + 1)
                         .onPlaced {
                             rowBottomPx.floatValue = it.positionInParent().y + it.size.height
                             rowHeightPx.floatValue = it.size.height.toFloat()

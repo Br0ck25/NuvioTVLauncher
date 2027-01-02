@@ -135,7 +135,11 @@ import com.nuvio.tv.ui.screens.party.PartyEffects
 import com.nuvio.tv.ui.membership.LocalMemberAccess
 import com.nuvio.tv.ui.screens.account.AuthQrSignInScreen
 import com.nuvio.tv.ui.screens.addon.EssentialAddonSetupScreen
+import com.nuvio.tv.ui.screens.profile.LocalProfileArrival
+import com.nuvio.tv.ui.screens.profile.ProfileArrival
+import com.nuvio.tv.ui.screens.profile.ProfileArrivalStage
 import com.nuvio.tv.ui.screens.profile.ProfileSelectionScreen
+import com.nuvio.tv.ui.screens.profile.arrivesFromPicker
 import com.nuvio.tv.core.launcher.LauncherHost
 import com.nuvio.tv.livetv.lists.attachListChannelsToProfile
 import com.nuvio.tv.ui.screens.setup.LauncherNavigationEffects
@@ -436,12 +440,14 @@ open class MainActivity : ComponentActivity() {
             var startupSession by remember { mutableIntStateOf(0) }
             // Triggered immediately on profile click (before system confirms selection).
             var splashTriggered by remember { mutableStateOf(false) }
+            val arrival = remember { ProfileArrival() } // From the profile picker into Home
             // Overrides splash background with the currently focused profile
             // so the splash matches the profile selection background.
             var splashCovering by remember { mutableStateOf(false) } // The remote's keys must not reach Home under it
             var focusedSplashColor by remember { mutableStateOf<String?>(null) }
             var focusedSplashBgUrl by remember { mutableStateOf<String?>(null) }
             var focusedSplashCacheKey by remember { mutableStateOf<String?>(null) }
+            fun focusSplash(color: String?, url: String?, key: String?) { focusedSplashColor = color; focusedSplashBgUrl = url; focusedSplashCacheKey = key }
             var onboardingCompletedThisSession by remember { mutableStateOf(false) }
             val hasSeenAuthQrFlow = remember(appOnboardingDataStore) {
                 appOnboardingDataStore.hasSeenAuthQrOnFirstLaunch.map<Boolean, Boolean?> { it }
@@ -788,7 +794,7 @@ open class MainActivity : ComponentActivity() {
                     com.nuvio.tv.core.player.LocalBackgroundTrailerController provides backgroundTrailerController,
                     LocalSplashBackground provides splashBackground,
                     LocalStartupLoadingState provides startupLoadingState,
-                    LocalStartupSplashEnabled provides startupSplashEnabled
+                    LocalStartupSplashEnabled provides startupSplashEnabled, LocalProfileArrival provides arrival
                 ) {
                 val transparentPlayerBackdrop = PlayerWindowBackdrop.isTransparentRequested
                 Surface(
@@ -806,7 +812,7 @@ open class MainActivity : ComponentActivity() {
                     // Wrap everything in a Box. This prevents any black flash between
                     // profile selection and the home content
                     Box(modifier = com.nuvio.tv.core.launcher.WakeFocusRescue.trackWakeFocus(Modifier.fillMaxSize()).onPreviewKeyEvent {
-                        (splashCovering && hasSelectedProfileThisSession && !startupLoadingState.guideReady && it.key != Key.Back) || (intro?.playing == true && !startupLoadingState.guideReady && it.key != Key.Back) ||
+                        ((splashCovering && hasSelectedProfileThisSession || arrival.active && !arrival.leaving) && !startupLoadingState.guideReady && it.key != Key.Back) || (intro?.playing == true && !startupLoadingState.guideReady && it.key != Key.Back) ||
                             com.nuvio.tv.launcher.SidebarPageMenuRequest.handleKey(it.nativeKeyEvent) // Side-menu Move
                     }) {
 
@@ -841,27 +847,7 @@ open class MainActivity : ComponentActivity() {
 
                     if (shouldShowProfileSelection) {
                         startupDestination = if (splashTriggered) StartupDestination.Loading else StartupDestination.ProfileSelection
-                        ProfileSelectionScreen(
-                            covered = splashCovering,
-                            onProfileClicked = { splashTriggered = true },
-                            onProfileSelectionFailed = {
-                                splashTriggered = false
-                            },
-                            onProfileFocusChanged = { colorHex, bgUrl, cacheKey ->
-                                if (!splashTriggered) {
-                                    focusedSplashColor = colorHex
-                                    focusedSplashBgUrl = bgUrl
-                                    focusedSplashCacheKey = cacheKey
-                                }
-                            },
-                            onProfileSelected = {
-                                hasSelectedProfileThisSession = true
-                                if (authManager.authState.value is AuthState.FullAccount) {
-                                    startupSyncService.get().requestSyncNow()
-                                }
-                            }
-                        )
-                    } else {
+                    } else { Box(Modifier.fillMaxSize().arrivesFromPicker(arrival)) { // Waits behind the picker
 
                     val layoutChosen = mainUiPrefs.hasChosenLayout
                     val prefsLoading = layoutChosen == null || !mainUiPrefs.experienceModeLoaded || installedAddons == null
@@ -1394,11 +1380,9 @@ open class MainActivity : ComponentActivity() {
                     ) {
                         val handleSwitchProfile = {
                             startupSession++
-                            splashTriggered = false
+                            splashTriggered = false; arrival.reset()
                             profileSwitchedManually = true
-                            focusedSplashColor = null
-                            focusedSplashBgUrl = null
-                            focusedSplashCacheKey = null
+                            focusSplash(null, null, null)
                             hasSelectedProfileThisSession = false
                         }
 
@@ -1536,7 +1520,26 @@ open class MainActivity : ComponentActivity() {
                     }
                 } 
             } 
-        } 
+        } }
+
+                    // In front of Home while that loads behind it, then out of its way (ProfileArrival.kt).
+                    if (shouldShowProfileSelection || arrival.active) {
+                        val loaded = hasSelectedProfileThisSession && !shouldShowStartupSplash(true, startupLoadingState.complete, startupDestination)
+                        ProfileArrivalStage(arrival, loaded, mainUiPrefs) {
+                            ProfileSelectionScreen(
+                                covered = splashCovering,
+                                onProfileClicked = { splashTriggered = true; if (startupSplashEnabled) arrival.pick(it) },
+                                onProfileSelectionFailed = { splashTriggered = false; arrival.reset() },
+                                onProfileFocusChanged = { colorHex, bgUrl, cacheKey -> if (!splashTriggered) focusSplash(colorHex, bgUrl, cacheKey) },
+                                onProfileSelected = {
+                                    hasSelectedProfileThisSession = true
+                                    if (authManager.authState.value is AuthState.FullAccount) {
+                                        startupSyncService.get().requestSyncNow()
+                                    }
+                                }
+                            )
+                        }
+                    }
     }
 
                     LaunchedEffect(startupDestination, startupLoadingState) {
@@ -1556,15 +1559,12 @@ open class MainActivity : ComponentActivity() {
                         androidx.compose.runtime.SideEffect { intro.playing = false }
                     }
                     StartupSplashOverlay(
-                        showSplash = showSplash || (!guideReady && intro?.playing == true),
+                        showSplash = showSplash && !arrival.active || (!guideReady && intro?.playing == true),
                         intro = intro, onCovering = { splashCovering = it },
-                        replay = { com.nuvio.tv.launcher.AppIconSplash.launchAnimation(context) }.takeIf { motionScale?.scaleFactor != 0f },
                         startupDestination = startupDestination,
                         splashBackground = splashBackground,
                         onSplashHidden = {
-                            focusedSplashColor = null
-                            focusedSplashBgUrl = null
-                            focusedSplashCacheKey = null
+                            focusSplash(null, null, null)
                         }
                     )
                     }

@@ -37,7 +37,6 @@ internal class LaunchAnimationPlayer(
     @param:RawRes private val resource: Int,
     private val option: com.nuvio.tv.domain.model.AppIconOption,
     private val colouredLauncher: Boolean,
-    @param:ColorInt private val background: Int,
     private val sizePx: Int,
     private val openingScale: Float,
     private val revealFraction: Float,
@@ -65,12 +64,14 @@ internal class LaunchAnimationPlayer(
 
     // Everything below is only touched on the render thread.
     private val renderNode = RenderNode(TAG)
-    private val backdrop = LaunchBackdrop()
+    private val backdrop = LaunchBackdrop(context)
+    private var tag: VersionTag? = null
     private var drawable: LottieDrawable? = null
     private var durationNanos = 0L
     private var onFinished: (() -> Unit)? = null
     private var started = false
     private var startNanos = -1L
+    private var glowNanos = 0L
     private var finishedAtNanos = -1L
     private var fadeRequested = false
     private var fadeStartNanos = -1L
@@ -107,6 +108,7 @@ internal class LaunchAnimationPlayer(
             }
             com.nuvio.tv.launcher.AppIconSplash.apply(appContext, lottie, option, colouredLauncher)
             drawable = lottie
+            tag = VersionTag(appContext, VersionTag.Place.Launch)
             // One off-screen draw warms the path and gradient caches before the first real frame.
             Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888).also {
                 lottie.progress = 1f
@@ -120,8 +122,8 @@ internal class LaunchAnimationPlayer(
         }
     }
 
-    /** Starts playback; [onFinished] runs on the main thread once the Lottie reaches its last frame. */
-    fun play(durationMs: Long, onFinished: () -> Unit) {
+    /** Starts playback; [onFinished] runs on the main thread once the logo is ready to leave. The glow behind it began at [glowNanos]. */
+    fun play(durationMs: Long, glowNanos: Long, onFinished: () -> Unit) {
         handler.post {
             if (drawable == null) {
                 mainHandler.post(onFinished)
@@ -129,6 +131,7 @@ internal class LaunchAnimationPlayer(
             }
             durationNanos = durationMs * 1_000_000
             this.onFinished = onFinished
+            this.glowNanos = glowNanos
             started = true
             scheduleFrame()
         }
@@ -164,7 +167,7 @@ internal class LaunchAnimationPlayer(
         val lottie = drawable ?: return
         if (startNanos < 0) startNanos = frameTimeNanos
         val progress = ((frameTimeNanos - startNanos).toFloat() / durationNanos).coerceIn(0f, 1f)
-        if (progress >= 1f && finishedAtNanos < 0) {
+        if (progress >= LaunchMotion.EXIT_FRAME / LaunchMotion.FRAMES && finishedAtNanos < 0) {
             finishedAtNanos = frameTimeNanos
             onFinished?.let { callback -> mainHandler.post { callback() } }
         }
@@ -195,8 +198,7 @@ internal class LaunchAnimationPlayer(
                 if (alpha <= 0) {
                     canvas.drawColor(0, PorterDuff.Mode.CLEAR)
                 } else {
-                    canvas.drawColor(background)
-                    backdrop.draw(canvas, width, height, LaunchMotion.backdropAlpha((frameTimeNanos - startNanos) / 1_000_000f))
+                    backdrop.draw(canvas, width, height, LaunchMotion.backdropAlpha((frameTimeNanos - glowNanos) / 1_000_000f))
                     drawWordmark(canvas, lottie, progress, exit)
                     if (finishedAtNanos >= 0) drawSpinner(canvas, (frameTimeNanos - finishedAtNanos) / 1_000_000f, LaunchMotion.exitLogoAlpha(exit))
                     // Scales every finished pixel by the fade, like a layer alpha but without an offscreen buffer.
@@ -222,6 +224,7 @@ internal class LaunchAnimationPlayer(
         canvas.scale(scale, scale, center, center)
         lottie.progress = progress
         lottie.draw(canvas)
+        tag?.draw(canvas, sizePx.toFloat(), progress * LaunchMotion.FRAMES)
         canvas.restore()
     }
 
