@@ -527,9 +527,9 @@ class LiveTvCloudSync @Inject constructor(
             text(R.string.iptv_status_sync_using_saved)
         } else {
             val local = localView()
-            val remoteView = initialUpload(parts.strip(remote.data))
+            val remoteView = savedView(parts.strip(remote.data))
             val merged = withEnabledValues(mergeSetups(null, local, remoteView, removedHere), local, remoteView, removedHere)
-            if (merged.toString() != local.toString()) {
+            if (changes(merged, local)) {
                 if (!safetyBackup("combining with the saved setup")) return text(R.string.iptv_status_drive_no_local_backup)
                 applyShared(uid, merged)
             }
@@ -665,16 +665,18 @@ class LiveTvCloudSync @Inject constructor(
             if (switches != SharingPolicy.current.switches) return@repeat
             when {
                 remote != null && usable(remote.data) -> {
-                    val remoteView = initialUpload(parts.strip(remote.data))
+                    val remoteView = savedView(parts.strip(remote.data))
                     val base = readBase(uid)
                     val merged = VpnListGuard.keep(
                         withEnabledValues(mergeSetups(base, parts.freshen(local, remoteView), remoteView, removedHere), local, remoteView, removedHere),
                         base, local, remoteView, AccountSwitches.turningOn(SharingPolicy.current, SyncPart.VPN.name)
                     )
-                    val changedHere = merged.toString() != local.toString()
+                    val changedHere = changes(merged, local)
+                    val lastOneGone = prefs.syncHasSources(local) && !prefs.syncHasSources(merged)
                     if (changedHere) {
                         when {
                             losesItems(local, merged) -> safetyBackup("a sync that takes out groups or favorites")
+                            lastOneGone -> safetyBackup("a sync that takes out the last playlist or guide")
                             store.getString(KEY_BACKUP_VERSION, null) != com.nuvio.tv.BuildConfig.VERSION_NAME ->
                                 safetyBackup("the first sync after an update")
                         }
@@ -682,7 +684,7 @@ class LiveTvCloudSync @Inject constructor(
                         // Something was changed here meanwhile (the backup takes a moment): look
                         // again, or applying this would undo it.
                         if (prefs.exportForSync().toString() != localFull.toString()) return@repeat
-                        applyShared(uid, merged, localFull)
+                        applyShared(uid, merged, localFull, emptied = lastOneGone)
                     }
                     val news = if (changedHere) updatedText else null
                     val mergedFull = parts.cloudUploadIfChanged(merged, remoteView, remote.data)
@@ -779,6 +781,17 @@ class LiveTvCloudSync @Inject constructor(
     private fun initialUpload(local: JSONObject): JSONObject =
         if (prefs.syncHasSources(local)) local else CloudPreferencePatch.onlyChoices(local)
 
+    /** [initialUpload] of the saved copy, which also keeps that someone deleted the last playlist or guide. */
+    private fun savedView(saved: JSONObject): JSONObject =
+        initialUpload(saved).let { if (it === saved) it else CloudPreferencePatch.withLists(it, CloudPreferencePatch.emptied(saved)) }
+
+    /** Whether [merged] differs from [local], other than in empty lists of playlists and guides this device leaves out. */
+    private fun changes(merged: JSONObject, local: JSONObject): Boolean {
+        val seen = JSONObject(merged.toString())
+        CloudPreferencePatch.emptied(merged).keys().forEach { if (!local.has(it)) seen.remove(it) }
+        return seen.toString() != JSONObject(local.toString()).toString()
+    }
+
     private fun mergeSetups(base: JSONObject?, local: JSONObject, remote: JSONObject, removed: Set<String>): JSONObject {
         val localHasSources = prefs.syncHasSources(local)
         val remoteHasSources = prefs.syncHasSources(remote)
@@ -787,11 +800,12 @@ class LiveTvCloudSync @Inject constructor(
         // cannot replace the configured side's sources, even on the first merge without a base.
         val withSources = when {
             localHasSources -> local
-            remoteHasSources -> remote
+            // Less what was deleted here: this device has none left, so nothing else says so.
+            remoteHasSources -> CloudPreferencePatch.withoutSources(remote, removed)
             else -> JSONObject()
         }
         val left = if (localHasSources) local else CloudPreferencePatch.overlay(withSources, local)
-        val right = if (remoteHasSources) remote else CloudPreferencePatch.overlay(withSources, remote)
+        val right = if (remoteHasSources) remote else CloudPreferencePatch.withLists(CloudPreferencePatch.overlay(withSources, remote), CloudPreferencePatch.emptied(remote))
         return drive.merge(base, left, right, false, removed)
     }
 
@@ -803,14 +817,16 @@ class LiveTvCloudSync @Inject constructor(
      * any saved setup counts: another device's copy may be the only one that has them.
      */
     private fun usable(data: JSONObject): Boolean =
-        prefs.syncHasSources(data) || CloudPreferencePatch.hasChoices(data) ||
+        prefs.syncHasSources(data) || CloudPreferencePatch.hasChoices(data) || CloudPreferencePatch.emptied(data).length() > 0 ||
             (parts.isOff(SyncPart.LOGINS) && data.length() > 0)
 
     /** Writes a saved setup into this TV, leaving the parts switched off as they are here. */
     private suspend fun applyShared(uid: String?, data: JSONObject) = applyShared(uid, data, prefs.exportForSync())
 
-    private suspend fun applyShared(uid: String?, data: JSONObject, current: JSONObject) {
+    /** [emptied]: the last playlist or guide was deleted on another device, so this one's list empties too. */
+    private suspend fun applyShared(uid: String?, data: JSONObject, current: JSONObject, emptied: Boolean = false) {
         val incoming = if (prefs.syncHasSources(data)) data else CloudPreferencePatch.overlay(current, data)
+        if (emptied) CloudPreferencePatch.withLists(incoming, CloudPreferencePatch.emptied(data))
         apply(uid, parts.keep(parts.strip(incoming), current))
     }
 

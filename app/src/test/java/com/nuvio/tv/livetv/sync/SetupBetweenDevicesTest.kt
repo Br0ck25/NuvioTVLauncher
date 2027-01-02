@@ -148,6 +148,7 @@ class SetupBetweenDevicesTest {
             }
         }
         fun playlist(id: String) = here { runBlocking { prefs.updatePlaylists { it + PlaylistSource(id = id, name = "Mine", url = "http://tv.example/list.m3u") } } }
+        fun delete(id: String) = here { runBlocking { prefs.updatePlaylists { list -> list.filterNot { it.id == id } } } }
         fun group(name: String, vararg keys: String) = here { runBlocking { prefs.addManyToCustomGroup(prefs.createCustomGroup(name), keys.toList()) } }
         fun groups() = here { runBlocking { prefs.userState.first().customGroups.associate { g -> g.name to g.channelKeys.map { com.nuvio.tv.livetv.model.ChannelPlacement.baseKeyOf(it) } } } }
         fun signIn(server: String, token: String = "token-$server", provider: String = "jellyfin") {
@@ -229,6 +230,48 @@ class SetupBetweenDevicesTest {
         bothHave(a, b, "G" to "p|1|x")
         b.drop(); b.sync(); a.sync()
         bothHave(a, b)
+    }
+
+    @Test fun `deleting the last playlist deletes it everywhere, and it stays deleted`() {
+        val (a, b) = devices()
+        a.playlist("p"); a.connect(); b.connect()
+        assertEquals(listOf("p"), b.playlists())
+        a.delete("p"); a.sync()
+        assertEquals("it came back", emptyList<String>(), a.playlists())
+        b.sync()
+        assertEquals("the other device", emptyList<String>(), b.playlists())
+        val before = version
+        repeat(2) { a.sync(); b.sync() }
+        assertEquals(emptyList<String>(), a.playlists() + b.playlists())
+        assertEquals("nothing left to save", before, version)
+        // A new one goes round as before.
+        b.playlist("q"); b.sync(); a.sync()
+        assertEquals(listOf("q"), a.playlists())
+    }
+
+    @Test fun `a device that joins or changes something meanwhile doesn't bring the last playlist back`() {
+        val (a, b) = devices()
+        a.playlist("p"); a.connect(); b.connect(); a.delete("p"); a.sync()
+        Device("new", 1).apply { connect(); sync() }
+        a.signIn("one"); a.sync(); b.sync(); a.sync()
+        assertEquals(emptyList<String>(), a.playlists() + b.playlists())
+        assertEquals(setOf("one"), b.signIns().keys)
+    }
+
+    @Test fun `deleting the last playlist leaves what another device added`() {
+        val (a, b) = devices()
+        a.playlist("p"); a.connect(); b.connect()
+        a.delete("p"); a.sync(); b.playlist("q"); b.sync(); a.sync()
+        assertEquals(listOf("q"), b.playlists())
+        assertEquals(listOf("q"), a.playlists())
+    }
+
+    @Test fun `a device without playlists takes none from the others`() {
+        val (a, b) = devices()
+        b.signIn("one"); b.connect()
+        a.playlist("p"); a.connect(); b.sync(); a.sync()
+        assertEquals(listOf("p"), a.playlists())
+        assertEquals(listOf("p"), b.playlists())
     }
 
     // ------------------------------------------------------------------ media servers

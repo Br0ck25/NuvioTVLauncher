@@ -62,6 +62,35 @@ internal object CloudPreferencePatch {
             }
         }
 
+    private val sourceLists = listOf("playlists", "epg_sources")
+
+    /**
+     * The saved copy's lists of playlists and guides that are there but empty: someone deleted the last one. A device that
+     * never had any leaves the list out ([onlyChoices]), so that is never taken for a deletion.
+     */
+    fun emptied(saved: JSONObject): JSONObject = JSONObject().apply {
+        sourceLists.forEach { key ->
+            val entry = saved.optJSONObject(key) ?: return@forEach
+            if (runCatching { JSONArray(entry.optString("v")).length() == 0 }.getOrDefault(false)) put(key, entry)
+        }
+    }
+
+    /** [data] without the playlists and guides whose ids are in [removed]. */
+    fun withoutSources(data: JSONObject, removed: Set<String>): JSONObject {
+        if (removed.isEmpty()) return data
+        val out = JSONObject(data.toString())
+        sourceLists.forEach { key ->
+            val entry = out.optJSONObject(key) ?: return@forEach
+            val list = runCatching { JSONArray(entry.optString("v")) }.getOrNull() ?: return@forEach
+            val kept = (0 until list.length()).mapNotNull(list::optJSONObject).filter { it.optString("id") !in removed }
+            if (kept.size < list.length()) entry.put("v", JSONArray(kept).toString())
+        }
+        return out
+    }
+
+    /** [onto] with [lists] put in. */
+    fun withLists(onto: JSONObject, lists: JSONObject): JSONObject = onto.apply { lists.keys().forEach { put(it, lists.get(it)) } }
+
     /** Preserve everything outside a partial restore, including this device's playlists and VPN. */
     fun overlay(current: JSONObject, patch: JSONObject): JSONObject = JSONObject().apply {
         current.keys().forEach { if (!DeviceSettingsBackup.isRecordingOptimization(it)) put(it, current.get(it)) }
