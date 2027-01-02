@@ -24,6 +24,9 @@ object SentryInitializer {
     @Volatile private var started = false
     @Volatile private var active = false
 
+    /** Whether this build has somewhere to send crash reports; without it the setting and the question stay away. */
+    val available: Boolean get() = BuildConfig.SENTRY_DSN.isNotBlank()
+
     fun start(application: Application, settings: SentrySettingsDataStore) {
         if (started) return
         started = true
@@ -59,7 +62,10 @@ object SentryInitializer {
             options.isAttachScreenshot = false
             options.isAttachViewHierarchy = false
             options.tracesSampleRate = 0.0
-            options.setMaxBreadcrumbs(50)
+            options.setMaxBreadcrumbs(0)
+            options.enableAllAutoBreadcrumbs(false)
+            options.isEnableAutoSessionTracking = false
+            options.isSendClientReports = false
             options.setIgnoredErrors(droppedIssueText)
             options.setIgnoredTransactions(droppedIssueText)
             options.setTraceOptionsRequests(false)
@@ -67,13 +73,10 @@ object SentryInitializer {
             options.setEnableTimeToFullDisplayTracing(false)
             options.setEnableFramesTracking(false)
             options.setEnablePerformanceV2(false)
-            options.setEnableNetworkEventBreadcrumbs(false)
             options.setReportHistoricalAnrs(false)
             options.setAttachAnrThreadDump(false)
-            options.beforeSend = SentryOptions.BeforeSendCallback { event, _ ->
-                event.request = null
-                event.user = null
-                if (shouldDrop(event)) null else event
+            options.beforeSend = SentryOptions.BeforeSendCallback { event, hint ->
+                if (shouldDrop(event)) null else event.also { keepOnlyPromised(it, hint) }
             }
         }
 

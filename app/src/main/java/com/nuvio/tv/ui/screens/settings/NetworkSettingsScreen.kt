@@ -558,11 +558,13 @@ fun AdvancedSettingsContent(
                 modifier = Modifier.fillMaxWidth(),
                 title = stringResource(R.string.advanced_section_diagnostics)
             ) {
-                SettingsToggleRow(
-                    title = stringResource(R.string.advanced_sentry_reports),
+                if (com.nuvio.tv.core.diagnostics.SentryInitializer.available) SettingsToggleRow(
+                    title = stringResource(R.string.sharing_f_global_sentry_enabled),
                     subtitle = stringResource(R.string.advanced_sentry_reports_subtitle),
                     checked = uiState.sentryEnabled,
-                    onToggle = { showSentryDialog = true }
+                    onToggle = {
+                        if (uiState.sentryEnabled) viewModel.onEvent(AdvancedSettingsEvent.SetSentryEnabled(false)) else showSentryDialog = true
+                    }
                 )
                 if (com.nuvio.tv.data.repository.playbackReportsAvailable) SettingsToggleRow(
                     title = stringResource(R.string.advanced_playback_issue_reports),
@@ -868,13 +870,11 @@ fun AdvancedSettingsContent(
 
     if (showSentryDialog) {
         SentrySettingsDialog(
-            enabled = uiState.sentryEnabled,
-            onConfirm = {
-                viewModel.onEvent(
-                    AdvancedSettingsEvent.SetSentryEnabled(!uiState.sentryEnabled)
-                )
-            },
-            onDismiss = { showSentryDialog = false }
+            afterCrash = false,
+            onAnswer = { on ->
+                showSentryDialog = false
+                if (on) viewModel.onEvent(AdvancedSettingsEvent.SetSentryEnabled(true))
+            }
         )
     }
 }

@@ -95,7 +95,9 @@ All of these are optional, and can be taken away in Android's settings.
 
 ## Reports
 
-The app doesn't send crash or usage reports by itself. If something goes wrong you can share a report yourself; usernames and passwords are hidden in it. What you post on GitHub or Discord is public there.
+Crash reports are off until you turn them on, in Settings or when the app asks after a crash. When they are on, a crash sends the kind of error, where in the app it happened, the app version, your device model and your Android version. It never includes your playlists, server addresses, logins, what you watch, your name or your account. Sentry (sentry.io) receives and keeps these reports for us. You can turn them off again at any time.
+
+The app sends no usage reports. If something goes wrong you can share a report yourself; usernames and passwords are hidden in it. What you post on GitHub or Discord is public there.
 
 ## Deleting your data
 

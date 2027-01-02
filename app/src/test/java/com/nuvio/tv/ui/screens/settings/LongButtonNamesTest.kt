@@ -48,9 +48,9 @@ class LongButtonNamesTest(private val language: String) {
 
     @Test fun `switching to Advanced`() = check { ExperienceModeConfirmationDialog(ExperienceMode.ADVANCED, {}, {}) }
 
-    @Test fun `turning error reports off`() = check { SentrySettingsDialog(enabled = true, {}, {}) }
+    @Test fun `asking for crash reports after a crash`() = check { SentrySettingsDialog(afterCrash = true) {} }
 
-    @Test fun `turning error reports on`() = check { SentrySettingsDialog(enabled = false, {}, {}) }
+    @Test fun `turning crash reports on`() = check { SentrySettingsDialog(afterCrash = false) {} }
 
     companion object {
         @JvmStatic

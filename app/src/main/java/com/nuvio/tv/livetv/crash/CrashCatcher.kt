@@ -41,6 +41,7 @@ object CrashCatcher {
     private const val TAG = "LiveTvCrashCatcher"
     private const val FILE_NAME = "last_crash.txt"
     private const val FREEZE_FILE = "pending_freeze.txt"
+    private const val CRASHED_FILE = "crashed_since_asked"
     private const val BUSY_FILE = "busy_report.txt"
     private const val SLOW_START_FILE = "slow_movie_startup.txt"
     private const val RECOVERED_FILE = "recovered_movie_freeze.txt"
@@ -101,6 +102,7 @@ object CrashCatcher {
         val previous = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, error ->
             try {
+                markCrashed(app)
                 val file = File(app.filesDir, FILE_NAME)
                 // Saved for Settings › Live TV › Help › Crash report (no screen pops up).
                 val saved = runCatching { buildReport(thread, error).also { file.writeText(it) } }
@@ -165,6 +167,11 @@ object CrashCatcher {
             )
         }
     }
+
+    private fun markCrashed(app: Context) { runCatching { File(app.filesDir, CRASHED_FILE).createNewFile() } }
+
+    /** Whether the app crashed since this was last asked. */
+    fun takeCrashed(context: Context): Boolean = File(context.filesDir, CRASHED_FILE).delete()
 
     fun lastReport(context: Context): String? {
         val crashFile = File(context.filesDir, FILE_NAME)
@@ -395,6 +402,7 @@ object CrashCatcher {
             ApplicationExitInfo.REASON_DEPENDENCY_DIED -> "CLOSED WITH ANOTHER APP IT WAS USING"
             else -> return null
         }
+        if (last.reason in setOf(ApplicationExitInfo.REASON_ANR, ApplicationExitInfo.REASON_CRASH_NATIVE, ApplicationExitInfo.REASON_CRASH)) markCrashed(app)
         return buildString {
             appendLine("Nuvio Launcher ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · kit ${com.nuvio.tv.livetv.model.LiveTvLoadReport.KIT_STAMP}")
             appendLine("Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}) · ${Build.MANUFACTURER} ${Build.MODEL}")
@@ -457,6 +465,7 @@ object CrashCatcher {
         val prefs = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         if (prefs.getString(KEY_NATIVE_SEEN, null) == crashLine) return null
         prefs.edit().putString(KEY_NATIVE_SEEN, crashLine).apply()
+        markCrashed(app)
         return buildString {
             appendLine("Nuvio Launcher ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · kit ${com.nuvio.tv.livetv.model.LiveTvLoadReport.KIT_STAMP}")
             appendLine("Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}) · ${Build.MANUFACTURER} ${Build.MODEL}")

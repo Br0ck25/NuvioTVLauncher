@@ -28,8 +28,11 @@ class SentrySettingsDataStore @Inject constructor(
     private val enabledKey = booleanPreferencesKey("enabled")
 
     val enabled: Flow<Boolean> = dataStore.data.map { prefs ->
-        prefs[enabledKey] ?: true
+        prefs[enabledKey] ?: false
     }
+
+    /** Whether the person has chosen on or off, here or on another of their devices. */
+    suspend fun isAnswered(): Boolean = enabledKey in dataStore.data.first()
 
     suspend fun isEnabled(): Boolean {
         return enabled.first()

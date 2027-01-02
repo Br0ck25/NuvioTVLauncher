@@ -114,6 +114,11 @@ jobs:
           IMDB_TAPFRAME_API_BASE_URL: ${{ secrets.IMDB_TAPFRAME_API_BASE_URL }}
           INTRODB_API_URL: ${{ secrets.INTRODB_API_URL }}
           DEBUG_REPORT_DISCORD_WEBHOOK: ${{ secrets.DEBUG_REPORT_DISCORD_WEBHOOK }}
+          # Crash reports (sentry.io), sent only by people who turn them on. The last three make the lines of code in them readable.
+          SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          SENTRY_ORG: ${{ secrets.SENTRY_ORG }}
+          SENTRY_PROJECT: ${{ secrets.SENTRY_PROJECT }}
         run: |
           : > local.properties
           if [ -n "$LOCAL_PROPERTIES_BASE64" ]; then printf '%s' "$LOCAL_PROPERTIES_BASE64" | base64 --decode > local.properties; fi
@@ -164,6 +169,10 @@ jobs:
           set_prop IMDB_RATINGS_API_BASE_URL "$IMDB_RATINGS_API_BASE_URL"
           set_prop IMDB_TAPFRAME_API_BASE_URL "$IMDB_TAPFRAME_API_BASE_URL"
           set_prop DEBUG_REPORT_DISCORD_WEBHOOK "$DEBUG_REPORT_DISCORD_WEBHOOK"
+          set_prop SENTRY_DSN "$SENTRY_DSN"
+          set_prop SENTRY_AUTH_TOKEN "$SENTRY_AUTH_TOKEN"
+          set_prop SENTRY_ORG "$SENTRY_ORG"
+          set_prop SENTRY_PROJECT "$SENTRY_PROJECT"
           set_prop INTRODB_API_URL "${INTRODB_API_URL:-https://api.introdb.app/}"
           # Not secrets: these build the Dolby Vision Profile 7 to 8.1 converter (libdovi_bridge.so) into the app.
           # Without them the build leaves it out silently; scripts/check-apk-size.sh checks it is there.

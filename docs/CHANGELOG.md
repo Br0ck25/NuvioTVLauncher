@@ -16,6 +16,10 @@ Everything since 1.3.0-beta.4.
 - Remote & Buttons: deleting a button leaves the highlight on the next one in the list. It used to jump to the top.
 - Setup Sync: deleting your only playlist or guide deletes it on your other devices too. It used to come back after a few seconds. (GitHub issue 157.)
 - About: Privacy Policy opens the launcher's own page, which now says everything the app sends and where. It used to open Nuvio's.
+- Crash reports: you can let the app send us what went wrong when it crashes. It is off until you turn it on, and the app asks once after a crash. Playlists, addresses, logins and what you watch are never in a report. It is under Advanced in Settings.
+- Switching the TV to 720p no longer makes menus, the player's buttons and subtitles too big.
+- Home: a folder's animated cover plays over its picture without the still one showing through.
+- Watch parties: a source's own sound delay is used on everyone's TV.
 
 ## 1.3.0-beta.4
 

@@ -160,6 +160,7 @@ fun NuvioNavHost(
     com.nuvio.tv.livetv.reminders.LiveTvReminderHost(navController)
     // Nuvio account sync: starts when the app opens, and asks its one-time questions.
     com.nuvio.tv.livetv.sync.CloudSyncHost()
+    com.nuvio.tv.ui.screens.settings.CrashReportsQuestion(navController)
     // "Loading channels… / Importing movies…" pill while things download.
     com.nuvio.tv.livetv.ui.LiveTvLoadingHost(navController)
     // Sports reminders and scoring alerts, on top of whatever screen you're on.

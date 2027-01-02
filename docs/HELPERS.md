@@ -61,6 +61,7 @@ to change a line, change the KDoc.
 - `CollectionFolderCardMedia.kt`
   - `collectionFolderCardImageUrl()`
   - `rememberCollectionFolderCover()`
+  - `CollectionFolderMedia()`: A folder card's [cover], with the folder's moving picture in its place while [focusGifModel] is set; the cover fades out once that has loaded.
   - `TextFolderCardFace()`: A folder card that is just its name on a soft colour (Tidy View's genres): the colour fades into the theme's card colour, so it follows the theme like every...
 - `CollectionRowSection.kt`
   - `CollectionRowSection()`

@@ -294,6 +294,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AudioTranscodingPolicy.kt`: AudioTranscodingPlan, AudioTranscodingPolicy
 - `BorrowedSound.kt`: PreviewAudioAttributes, rememberBorrowedSound()
+- `BusyHosts.kt`: BusyHosts
 - `DeviceMatchScore.kt`: DeviceMatchScore
 - `DiscoverMixSession.kt`: DiscoverMixReturn, DiscoverMixUpNext, DiscoverMixSession
 - `EarlyAutoPlay.kt`: EarlyAutoPlay
@@ -1170,6 +1171,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/player
 
 - `AmlogicVc1Fallback.kt`: withAmlogicVc1Fallback()
+- `AudioDelaySound.kt`: AudioDelaySound, savedAudioDelayMs(), currentAudioDelaySound(), useAudioSink(), onAudioOutputSoundChanged()
 - `BluetoothAudioTrackBufferSizing.kt`: BluetoothAudioTrackBufferSizing
 - `ConnectionStats.kt`: ConnectionStats
 - `DeadLinkOverlay.kt`: DeadLinkOverlay()
@@ -1737,6 +1739,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/core/player
 
 - `AudioTranscodingPolicyTest.kt`: AudioTranscodingPolicyTest
+- `BusyHostsTest.kt`: BusyHostsTest
 - `DiscoverMixSessionTest.kt`: DiscoverMixSessionTest
 - `EarlyAutoPlayTest.kt`: EarlyAutoPlayTest
 - `EarlyHlsTest.kt`: EarlyHlsTest
@@ -2274,7 +2277,9 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/player
 
+- `AddonFilterChipsTest.kt`: AddonFilterChipsTest
 - `AmlogicVc1FallbackTest.kt`: AmlogicVc1FallbackTest
+- `AudioDelaySoundTest.kt`: AudioDelaySoundTest
 - `BluetoothAudioTrackBufferSizingTest.kt`: BluetoothAudioTrackBufferSizingTest
 - `ChapterMarksTest.kt`: ChapterMarksTest
 - `ConnectionStatsTest.kt`: ConnectionStatsTest
@@ -2339,6 +2344,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/settings
 
+- `GroupVisibilityDialogTest.kt`: GroupVisibilityDialogTest
 - `HomeRowDialogsLayoutTest.kt`: HomeRowDialogsLayoutTest
 - `LatestSourceTest.kt`: LatestSourceTest
 - `LayoutHeldBackTest.kt`: LayoutHeldBackTest
@@ -3099,7 +3105,6 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/core/diagnostics
 
 - `SentryInitializer.kt`: SentryInitializer
-- `SentryNetworkBreadcrumbInterceptor.kt`: SentryNetworkBreadcrumbInterceptor
 
 ## tv/core/image
 
@@ -4378,7 +4383,7 @@ shared helpers: `docs/HELPERS.md`.
 - `CardDepthEffect.kt`: LocalCardDepthStyle, nuvioCardDepth(), cardDepthVisual()
 - `CatalogRowSection.kt`: CatalogRowSection()
 - `CollectionCardGlow.kt`: rememberArtworkBackedFocusGlow(), artworkColor()
-- `CollectionFolderCardMedia.kt`: collectionFolderCardImageUrl(), rememberCollectionFolderCover(), TextFolderCardFace()
+- `CollectionFolderCardMedia.kt`: collectionFolderCardImageUrl(), rememberCollectionFolderCover(), CollectionFolderMedia(), TextFolderCardFace()
 - `CollectionRowSection.kt`: CollectionRowSection()
 - `ContentCard.kt`: ContentCard()
 - `ContinueWatchingProgressLabel.kt`: formatContinueWatchingProgressLabel()
@@ -4765,7 +4770,7 @@ shared helpers: `docs/HELPERS.md`.
 - `StreamRedirectReporting.kt`: RedirectReportingDataSource, findRedirectTargetStream()
 - `StreamSidecarSubtitles.kt`: StreamSidecarSubtitles
 - `StreamSourcesSidePanel.kt`: StreamSourcesSidePanel(), findCurrentStreamIndex()
-- `StyledSubtitle.kt`: SUBTITLE_BASE_TEXT_SP, usesStyledRenderer, styledSubtitlePaddingXPx(), rememberSubtitleTypeface(), rememberSubtitleFontFamily(), rememberSubtitleLineHeightEm(), StyledSubtitleText(), subtitleFileColor()
+- `StyledSubtitle.kt`: SUBTITLE_BASE_TEXT_SP, subtitleTextSizePx(), usesStyledRenderer, styledSubtitlePaddingXPx(), rememberSubtitleTypeface(), rememberSubtitleFontFamily(), rememberSubtitleLineHeightEm(), StyledSubtitleText(), subtitleFileColor()
 - `StyledSubtitleOverlay.kt`: SubtitleBottomPlacement, subtitleBottomPlacement(), StyledSubtitleOverlay()
 - `StyledSubtitlePresenter.kt`: SubtitleVerticalPosition, SubtitleHorizontalPosition, StyledSubtitleBlock, StyledSubtitleCues, styledSubtitleCues(), joinLines(), StyledSubtitlePresenter, StyledCueTextOutput
 - `SubtitleColorPresets.kt`: SubtitleTextColorPresets, SubtitleOutlineColorPresets, SubtitleBackgroundColorPresets, SUBTITLE_BACKGROUND_DEFAULT_OPACITY, subtitleBackgroundColorFor(), selectedSubtitleBackgroundPreset()
@@ -4933,7 +4938,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ProfileSettingsViewModel.kt`: ProfileSettingsViewModel
 - `QualityRulesSettings.kt`: QualityRulesRows()
 - `RecordingPlaceDialogs.kt`: SaveRecordingsToDialog(), DrivePlaceDialog(), NetworkPlaceDialog()
-- `SentrySettingsDialog.kt`: SentrySettingsDialog()
+- `SentrySettingsDialog.kt`: SentrySettingsDialog(), CrashReportsQuestion()
 - `ServerSignInDialog.kt`: ServerSignInRequest, ServerSignInDialog()
 - `ServerSignInSteps.kt`: ServerSignInCode(), ServerSignInPicker(), ServerSignInPin(), ServerSignInStatus()
 - `SettingsCatalog.kt`: SettingsRailGroup, SettingsCategory, visibleSettingsCategories(), startsNewGroup()

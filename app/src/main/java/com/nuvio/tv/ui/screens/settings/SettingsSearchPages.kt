@@ -333,7 +333,7 @@ internal class SettingsSearchPages(
         row(R.string.advanced_hardware_bitmaps, R.string.advanced_hardware_bitmaps_subtitle)
         row(R.string.appearance_startup_splash, R.string.appearance_startup_splash_subtitle)
         row(R.string.advanced_remember_last_profile, if (phone) R.string.phone_last_profile_sub else R.string.advanced_remember_last_profile_subtitle)
-        row(R.string.advanced_sentry_reports, R.string.advanced_sentry_reports_subtitle)
+        if (com.nuvio.tv.core.diagnostics.SentryInitializer.available) row(R.string.sharing_f_global_sentry_enabled, R.string.advanced_sentry_reports_subtitle)
         if (com.nuvio.tv.data.repository.playbackReportsAvailable) row(R.string.advanced_playback_issue_reports, R.string.advanced_playback_issue_reports_subtitle)
         row(R.string.advanced_player_stats_hud, R.string.advanced_player_stats_hud_subtitle)
         row(R.string.network_speed_test_run, R.string.network_speed_test_subtitle)
