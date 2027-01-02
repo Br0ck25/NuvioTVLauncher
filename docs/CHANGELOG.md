@@ -6,6 +6,7 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.4.
 
+- Discover set to Off takes away only its page: its rows on Home stay, as they did before beta 4. To hide the rows too, turn them off in Settings › Discover.
 - Setup Sync: a Live TV setting changed just as sync starts is no longer left behind until your next change.
 
 ## 1.3.0-beta.4

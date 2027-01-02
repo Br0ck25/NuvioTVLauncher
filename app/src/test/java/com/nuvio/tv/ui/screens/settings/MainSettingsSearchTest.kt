@@ -46,6 +46,13 @@ class MainSettingsSearchTest {
     }
 
     @Test
+    fun `with only Discover's page off its rows on Home are still found`() {
+        val titles = settingsSearchCatalogue(mapOf(SettingsCategory.DISCOVER to "Discover"), false, discoverOn = false, discoverRows = true) { "resource $it" }.map { it.title }
+        assertTrue("resource ${R.string.discover_row_picked}" in titles)
+        assertTrue("resource ${R.string.discover_your_taste}" !in titles)
+    }
+
+    @Test
     fun `sidebar settings are found by the names they had before`() {
         val catalogue = settingsSearchCatalogue(mapOf(SettingsCategory.SIDE_MENU to "Sidebar", SettingsCategory.APPEARANCE to "Themes & Look"), false) { "resource $it" }
         fun found(query: String) = findSettings(catalogue, query).map { it.title }
