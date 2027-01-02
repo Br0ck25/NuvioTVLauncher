@@ -14,7 +14,6 @@
     <string name="iptv_multiview_channel">"Canal"</string>
     <string name="iptv_multiview_fetching_today_s_games_and_finding_their_channels">"Buscando os jogos de hoje e os canais deles. A primeira vez pode demorar um pouco."</string>
     <string name="iptv_multiview_view_in_sports_hub_hint">"Abrir a página do jogo; Voltar retorna aqui"</string>
-    <string name="iptv_multiview_add_a_channel">"Adicionar um canal"</string>
     <string name="iptv_multiview_replace_or_retry">"OK para trocar ou tentar de novo este painel"</string>
     <string name="iptv_multiview_hint_game">"OK: escolher · Voltar: jogos"</string>
     <string name="iptv_multiview_hint_sports">"OK: reproduzir em P%1$d · Segure OK: mais opções · Voltar: fechar"</string>
@@ -74,6 +73,5 @@
     <string name="iptv_multiview_pane_short">"P%1$d"</string>
     <string name="iptv_multiview_hint_stream">"OK: tocar este stream em P%1$d · Voltar: jogos"</string>
     <string name="iptv_multiview_hint_channels">"OK: abrir ou tocar em P%1$d · Esquerda: recolher · Voltar: fechar"</string>
-    <string name="iptv_multiview_queue_full">"A Multivisão já tem %1$d canais. Abra a Multivisão para trocá-los."</string>
     <string name="iptv_multiview_queue_added">"Adicionado à Multivisão (%1$d de %2$d). Abra a Multivisão pela linha superior do guia."</string>
 </resources>

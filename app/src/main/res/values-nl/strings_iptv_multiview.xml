@@ -53,12 +53,10 @@
     <string name="iptv_multiview_hint_channels">OK: openen of afspelen in P%1$d · Links: inklappen · Terug: sluiten</string>
     <string name="iptv_multiview_paused">Gepauzeerd</string>
     <string name="iptv_multiview_sound_pane">Geluid: P%1$d</string>
-    <string name="iptv_multiview_queue_full">Multiview heeft al %1$d zenders. Open Multiview om ze te wijzigen.</string>
     <string name="iptv_multiview_queue_already">Al in Multiview (%1$d van %2$d).</string>
     <string name="iptv_multiview_queue_added">Toegevoegd aan Multiview (%1$d van %2$d). Open Multiview vanuit de bovenste rij van de gids.</string>
     <string name="iptv_multiview_fetching_today_s_games_and_finding_their_channels">"De wedstrijden van vandaag en hun zenders worden gezocht. De eerste keer kan even duren."</string>
     <string name="iptv_multiview_view_in_sports_hub_hint">"De pagina van de wedstrijd openen; Terug keert hier terug"</string>
-    <string name="iptv_multiview_add_a_channel">"Zender toevoegen"</string>
     <string name="iptv_multiview_replace_or_retry">"OK om dit vak te vervangen of opnieuw te proberen"</string>
     <string name="iptv_multiview_hint_game">"OK: kiezen · Terug: wedstrijden"</string>
     <string name="iptv_multiview_hint_sports">"OK: afspelen in P%1$d · OK ingedrukt houden: meer opties · Terug: sluiten"</string>

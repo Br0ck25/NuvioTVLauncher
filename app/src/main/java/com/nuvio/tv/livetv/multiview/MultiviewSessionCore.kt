@@ -31,6 +31,12 @@ internal data class MultiviewPanePlayback(
     val isReconnecting: Boolean = false,
     /** The stream carries HDR; false until its format is known, and for normal streams. */
     val isHdr: Boolean = false,
+    /** The viewer paused it (a film or video; a channel can't be). */
+    val isPaused: Boolean = false,
+    /** A film or video that played to its end. */
+    val isEnded: Boolean = false,
+    /** It can be paused and moved back and forward. */
+    val isSteerable: Boolean = false,
 )
 
 /** Ports let lifecycle and sound arbitration be tested without codecs or an Android device. */
@@ -278,7 +284,7 @@ internal class MultiviewSessionCore(
     fun restartStoppedPanes() {
         if (released || !isForeground) return
         val stopped = (0 until layout.paneCount).filter { id ->
-            channels[id] != null && playbackAt(id).let { it.error != null || it.isReconnecting || (hasAudioFocus && !it.isPlaying) }
+            channels[id] != null && playbackAt(id).let { it.error != null || it.isReconnecting || (hasAudioFocus && !it.isPlaying && !it.isPaused && !it.isEnded) }
         }
         if (stopped.isEmpty()) return
         muteAll()

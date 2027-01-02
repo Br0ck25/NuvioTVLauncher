@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="multiview_add_something">チャンネルまたは動画を追加</string>
+    <string name="multiview_pick_video">OKで映画、番組、動画を選ぶ</string>
+    <string name="multiview_search_videos">映画、番組、動画を検索</string>
+    <string name="multiview_search_videos_hint">名前を入力すると、アドオン、On Demand、nuTubeを検索します。</string>
+    <string name="multiview_no_videos_found">見つかりませんでした。</string>
+    <string name="multiview_no_videos_yet">視聴中の作品、ライブラリ、nuTubeの動画、録画がここに表示されます。その他は検索で見つかります。</string>
+    <string name="multiview_video_ended">再生終了</string>
+    <string name="multiview_video_ended_hint">OK：別のものを選ぶ・再生：最初から</string>
+    <string name="multiview_torrent_only">この作品はトレントでしか提供されていないため、マルチビューでは再生できません</string>
+    <string name="multiview_open_with">マルチビューを開く（%1$d）</string>
+    <string name="multiview_video_added">マルチビューに追加しました（%1$d／%2$d）。開くには、作品の上でOKを長押しします。</string>
+    <string name="multiview_queue_full">マルチビューはいっぱいです。開いて再生内容を変更してください。</string>
+</resources>

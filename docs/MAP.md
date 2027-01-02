@@ -633,6 +633,20 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiSpreads.kt`: SpreadText, spreadText(), rememberSpreadLine(), rememberSpread(), spreadRows()
 - `MuiTopLine.kt`: MuiTopLine(), muiStartMargin()
 
+## tv/livetv/multiview
+
+- `AddToMultiviewLines.kt`: rememberMultiviewActions(), MultiviewLines()
+- `MultiviewLayoutPicker.kt`: MultiviewLayoutChoice, MULTIVIEW_LAYOUT_CHOICES, multiviewLayoutTitle(), MultiviewLayoutPicker()
+- `MultiviewMemory.kt`: MultiviewLayoutMemory, MultiviewHdrWindowMemory, MultiviewCollapseMemory
+- `MultiviewPanePlayer.kt`: VideoPane, LivePane, AndroidMultiviewPanePlayer, multiviewStartWait(), setUpAsPane(), setPaneAudible()
+- `MultiviewPickerRows.kt`: PickerHeadRow(), PickerOptionRow(), PickerStreamRow(), PickerChannelRow(), PickerGroupRow(), PickerGameRow()
+- `MultiviewVideosTab.kt`: MultiviewVideos, rememberMultiviewVideos(), KeepNuTubeReady(), multiviewSteerKey(), MultiviewSteerButtons()
+- `MultiviewVideosViewModel.kt`: PaneVideoGroup, MultiviewVideosViewModel, of()
+- `PaneVideo.kt`: PaneVideo, isPaneVideo, providerUid, PaneVideos, PaneEpisode, nextPaneEpisode()
+- `PaneVideoLinks.kt`: PaneVideoEntryPoint, paneVideoEntryPoint(), PaneVideoUnavailable, PaneLink, PaneVideoLinks
+- `PaneVideoPlaces.kt`: PaneVideoPlaces
+- `VideoPanePlayer.kt`: SteerablePane, VideoPanePlayer
+
 ## tv/livetv/ondemand
 
 - `MissingDrive.kt`: MissingDrive, rememberMissingDrive(), MuiRemoveDownloadDialog()
@@ -1967,6 +1981,11 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayTimeColumnTest.kt`: PlayTimeColumnTest
 - `RecordingStartTest.kt`: RecordingStartTest
 - `ShowRecordingTest.kt`: ShowRecordingTest
+
+## app/src/test/java/com/nuvio/tv/livetv/multiview
+
+- `MultiviewVideosPickerTest.kt`: MultiviewVideosPickerTest
+- `PaneVideoTest.kt`: PaneVideoTest
 
 ## app/src/test/java/com/nuvio/tv/livetv/ondemand
 
@@ -4042,7 +4061,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MultiviewDecoderReport.kt`: MultiviewDecoderReport
 - `MultiviewDesign.kt`: MultiviewPanelShape, MultiviewNeutralTag, multiviewPanel(), MultiviewChip(), multiviewShowTimes(), MultiviewProgress(), MultiviewPane(), MultiviewLayoutIcon(), MultiviewLayoutButton()
 - `MultiviewInitialChannels.kt`: MultiviewInitialChannels
-- `MultiviewPicker.kt`: MultiviewChannelPicker(), MultiviewLayoutChoice, MULTIVIEW_LAYOUT_CHOICES, multiviewLayoutTitle(), MultiviewLayoutPicker(), MultiviewLayoutMemory, MultiviewHdrWindowMemory, MultiviewCollapseMemory
+- `MultiviewPicker.kt`: PickerWidth, RowShape, isPickerKey(), isPickerOk(), keepRowVisible(), MultiviewTab, MultiviewChannelPicker()
 - `MultiviewPlaybackDiagnostics.kt`: MultiviewPlaybackDiagnostics
 - `MultiviewPlaybackSession.kt`: MultiviewPaneState, MultiviewState, MultiviewPlaybackSession, StalkerPlayerEntryPoint, MultiviewPlaybackErrors
 - `MultiviewQueue.kt`: MultiviewQueue

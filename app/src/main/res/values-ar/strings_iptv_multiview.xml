@@ -55,12 +55,10 @@
     <string name="iptv_multiview_hint_channels">OK: فتح أو تشغيل في الجزء %1$d · يسار: طيّ · رجوع: إغلاق</string>
     <string name="iptv_multiview_paused">متوقف مؤقتًا</string>
     <string name="iptv_multiview_sound_pane">الصوت: جزء %1$d</string>
-    <string name="iptv_multiview_queue_full">يحتوي العرض المتعدد مسبقًا على %1$d قنوات. افتح العرض المتعدد لتغييرها.</string>
     <string name="iptv_multiview_queue_already">موجود مسبقًا في العرض المتعدد (%1$d من %2$d).</string>
     <string name="iptv_multiview_queue_added">تمت الإضافة إلى العرض المتعدد (%1$d من %2$d). افتح العرض المتعدد من الصف العلوي للدليل.</string>
     <string name="iptv_multiview_fetching_today_s_games_and_finding_their_channels">"جارٍ جلب مباريات اليوم والبحث عن قنواتها. قد تستغرق المرة الأولى بعض الوقت."</string>
     <string name="iptv_multiview_view_in_sports_hub_hint">"فتح صفحة المباراة، وزر الرجوع يعيدك إلى هنا"</string>
-    <string name="iptv_multiview_add_a_channel">"إضافة قناة"</string>
     <string name="iptv_multiview_replace_or_retry">"OK لاستبدال هذه النافذة أو إعادة المحاولة"</string>
     <string name="iptv_multiview_hint_game">"OK: اختيار · رجوع: المباريات"</string>
     <string name="iptv_multiview_hint_sports">"OK: تشغيل في P%1$d · ضغط مطوّل على OK: خيارات أكثر · رجوع: إغلاق"</string>

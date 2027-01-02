@@ -336,6 +336,8 @@ fun EpisodesRow(
                 queuedEpisode(selectedEpisode)?.let { episode ->
                     val (label, act) = com.nuvio.tv.ui.components.rememberQueueAction(episode)
                     add(label to { optionsEpisode = null; act() })
+                    com.nuvio.tv.livetv.multiview.rememberMultiviewActions(com.nuvio.tv.livetv.multiview.PaneVideo.of(episode))
+                        .forEach { (name, open) -> add(name to { optionsEpisode = null; open() }) }
                 }
                 liveTvLines.forEach { (label, action) -> add(label to { optionsEpisode = null; action() }) }
             },

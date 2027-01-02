@@ -53,12 +53,10 @@
     <string name="iptv_multiview_hint_channels">OK: hap ose luaj te P%1$d · Majtas: palos · Prapa: mbyll</string>
     <string name="iptv_multiview_paused">Në pauzë</string>
     <string name="iptv_multiview_sound_pane">Zëri: P%1$d</string>
-    <string name="iptv_multiview_queue_full">Multiview ka tashmë %1$d kanale. Hapni Multiview për t\'i ndryshuar.</string>
     <string name="iptv_multiview_queue_already">Është tashmë në Multiview (%1$d nga %2$d).</string>
     <string name="iptv_multiview_queue_added">U shtua te Multiview (%1$d nga %2$d). Hapni Multiview nga rreshti i sipërm i udhëzuesit.</string>
     <string name="iptv_multiview_fetching_today_s_games_and_finding_their_channels">"Po merren ndeshjet e sotme dhe po gjenden kanalet e tyre. Hera e parë mund të zgjasë pak."</string>
     <string name="iptv_multiview_view_in_sports_hub_hint">"Hap faqen e ndeshjes; Kthehu të sjell këtu"</string>
-    <string name="iptv_multiview_add_a_channel">"Shto një kanal"</string>
     <string name="iptv_multiview_replace_or_retry">"OK për ta zëvendësuar ose riprovuar këtë panel"</string>
     <string name="iptv_multiview_hint_game">"OK: zgjidh · Kthehu: ndeshjet"</string>
     <string name="iptv_multiview_hint_sports">"OK: luaj në P%1$d · Mbaj OK: më shumë opsione · Kthehu: mbyll"</string>

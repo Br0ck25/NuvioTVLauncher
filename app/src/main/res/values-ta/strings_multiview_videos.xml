@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="multiview_add_something">சேனல் அல்லது வீடியோவைச் சேர்</string>
+    <string name="multiview_pick_video">படம், தொடர் அல்லது வீடியோவைத் தேர்ந்தெடுக்க OK</string>
+    <string name="multiview_search_videos">படங்கள், தொடர்கள், வீடியோக்களைத் தேடு</string>
+    <string name="multiview_search_videos_hint">உங்கள் துணை நிரல்கள், On Demand மற்றும் nuTube-இல் தேட ஒரு பெயரை உள்ளிடவும்.</string>
+    <string name="multiview_no_videos_found">எதுவும் கிடைக்கவில்லை.</string>
+    <string name="multiview_no_videos_yet">நீங்கள் பார்ப்பவை, உங்கள் நூலகம், nuTube வீடியோக்கள், பதிவுகள் இங்கே தோன்றும். மற்ற அனைத்தையும் தேடல் கண்டறியும்.</string>
+    <string name="multiview_video_ended">முடிந்தது</string>
+    <string name="multiview_video_ended_hint">OK: வேறொன்றைத் தேர்ந்தெடு · இயக்கு: மீண்டும் தொடங்கு</string>
+    <string name="multiview_torrent_only">இந்தத் தலைப்பு டொரண்டாக மட்டுமே உள்ளது; மல்டிவியூவால் அதை இயக்க முடியாது</string>
+    <string name="multiview_open_with">மல்டிவியூவைத் திற (%1$d)</string>
+    <string name="multiview_video_added">மல்டிவியூவில் சேர்க்கப்பட்டது (%1$d / %2$d). திறக்க, ஏதேனும் தலைப்பில் OK-ஐ அழுத்திப் பிடிக்கவும்.</string>
+    <string name="multiview_queue_full">மல்டிவியூ நிரம்பியுள்ளது. இயங்குவதை மாற்ற அதைத் திறக்கவும்.</string>
+</resources>

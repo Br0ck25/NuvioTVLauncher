@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="multiview_add_something">Přidat kanál nebo video</string>
+    <string name="multiview_pick_video">OK pro výběr filmu, seriálu nebo videa</string>
+    <string name="multiview_search_videos">Hledat filmy, seriály a videa</string>
+    <string name="multiview_search_videos_hint">Zadejte název a prohledejte doplňky, On Demand a nuTube.</string>
+    <string name="multiview_no_videos_found">Nic nenalezeno.</string>
+    <string name="multiview_no_videos_yet">Tady se zobrazuje, co sledujete, vaše knihovna, videa z nuTube a nahrávky. Vše ostatní najde hledání.</string>
+    <string name="multiview_video_ended">Konec</string>
+    <string name="multiview_video_ended_hint">OK: vybrat něco jiného · Přehrát: začít znovu</string>
+    <string name="multiview_torrent_only">Tento titul je dostupný jen jako torrent, který Multiview neumí přehrát</string>
+    <string name="multiview_open_with">Otevřít Multiview (%1$d)</string>
+    <string name="multiview_video_added">Přidáno do Multiview (%1$d z %2$d). Otevřete ho podržením OK na libovolném titulu.</string>
+    <string name="multiview_queue_full">Multiview je plné. Otevřete ho a změňte, co se přehrává.</string>
+</resources>

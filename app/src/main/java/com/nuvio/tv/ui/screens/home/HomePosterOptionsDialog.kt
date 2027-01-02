@@ -52,6 +52,7 @@ internal fun HomePosterOptionsDialog(
             onClick = onToggleLibrary
         )
         WatchQueueLine(remember(discoverItem) { discoverItem?.let(QueuedTitle::of) }, onDone = onDismiss)
+        com.nuvio.tv.livetv.multiview.MultiviewLines(remember(discoverItem) { discoverItem?.let(com.nuvio.tv.livetv.multiview.PaneVideo::of) }, onDone = onDismiss)
         NuvioMenuRow(stringResource(R.string.library_manage_lists), onClick = onManageLists)
         NuvioMenuRow(
             stringResource(if (isWatched) R.string.hero_mark_unwatched else R.string.hero_mark_watched),

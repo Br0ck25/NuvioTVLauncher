@@ -51,6 +51,9 @@ import androidx.compose.ui.window.DialogProperties
 import coil3.compose.AsyncImage
 import com.nuvio.tv.R
 import com.nuvio.tv.mobile.mobileRowScroll
+import com.nuvio.tv.livetv.multiview.PaneVideo
+import com.nuvio.tv.livetv.multiview.of
+import com.nuvio.tv.livetv.multiview.rememberMultiviewActions
 import com.nuvio.tv.livetv.mui.Mui
 import com.nuvio.tv.livetv.mui.MuiFocusBox
 import com.nuvio.tv.livetv.mui.MuiItem
@@ -84,6 +87,7 @@ internal fun MuiProviderTitle(
         value = runCatching { vodDownloads(context).canSave(item) }.getOrDefault(false)
     }
     val download = rememberPlaylistDownloadAction()
+    val multiview = rememberMultiviewActions(remember(item) { PaneVideo.of(item) })
     // Asked and answered, so a provider that gave nothing doesn't read "Loading details…" for good.
     var asked by remember(item.uid) { mutableStateOf(false) }
     val info by produceState<VodInfo?>(initialValue = null, item.uid) { value = viewModel.info(item); asked = true }
@@ -148,6 +152,7 @@ internal fun MuiProviderTitle(
                             }
                             onFixMatch?.let { fix -> MuiPill(text = stringResource(R.string.iptv_od_fix_match), selected = false, onClick = fix) }
                             onRemoveFromHome?.let { remove -> MuiPill(text = removeLabel, selected = false, onClick = remove) }
+                            multiview.forEach { (label, act) -> MuiPill(text = label, selected = false, onClick = { onDismiss(); act() }) }
                         }
                         if (isMovie && versions.size > 1) {
                             val v = versions[picked.coerceIn(0, versions.lastIndex)]

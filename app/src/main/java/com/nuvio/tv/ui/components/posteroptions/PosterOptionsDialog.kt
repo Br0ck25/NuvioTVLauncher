@@ -70,6 +70,7 @@ fun PosterOptionsDialog(
             onClick = onToggleLibrary
         )
         com.nuvio.tv.ui.components.WatchQueueLine(remember(mixItem) { mixItem?.let(com.nuvio.tv.core.player.QueuedTitle::of) }, onDone = onDismiss)
+        com.nuvio.tv.livetv.multiview.MultiviewLines(remember(mixItem) { mixItem?.let(com.nuvio.tv.livetv.multiview.PaneVideo::of) }, onDone = onDismiss)
         NuvioMenuRow(stringResource(R.string.library_manage_lists), onClick = onManageLists)
         if (bellLabel != null) NuvioMenuRow(bellLabel, onClick = onBell)
         if (extraLabel != null) NuvioMenuRow(extraLabel, onClick = onExtra)

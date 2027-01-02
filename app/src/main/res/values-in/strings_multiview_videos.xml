@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="multiview_add_something">Tambah Saluran atau Video</string>
+    <string name="multiview_pick_video">OK untuk memilih film, acara, atau video</string>
+    <string name="multiview_search_videos">Cari Film, Acara, dan Video</string>
+    <string name="multiview_search_videos_hint">Ketik nama untuk mencari di add-on, On Demand, dan nuTube.</string>
+    <string name="multiview_no_videos_found">Tidak ada yang ditemukan.</string>
+    <string name="multiview_no_videos_yet">Yang sedang Anda tonton, Pustaka, video nuTube, dan rekaman tampil di sini. Pencarian menemukan yang lainnya.</string>
+    <string name="multiview_video_ended">Selesai</string>
+    <string name="multiview_video_ended_hint">OK: pilih yang lain · Putar: mulai lagi</string>
+    <string name="multiview_torrent_only">Judul ini hanya tersedia sebagai torrent, yang tidak bisa diputar Multiview</string>
+    <string name="multiview_open_with">Buka Multiview (%1$d)</string>
+    <string name="multiview_video_added">Ditambahkan ke Multiview (%1$d dari %2$d). Untuk membukanya, tahan OK pada judul mana pun.</string>
+    <string name="multiview_queue_full">Multiview penuh. Buka untuk mengubah yang diputar.</string>
+</resources>

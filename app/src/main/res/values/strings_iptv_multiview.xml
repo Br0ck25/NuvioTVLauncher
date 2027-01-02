@@ -51,7 +51,6 @@
     <string name="iptv_multiview_layout_four_wide_top_hint">"1 wide on top, 3 below"</string>
     <string name="iptv_multiview_stream_unavailable">"Stream unavailable"</string>
     <string name="iptv_multiview_loading">"Loading…"</string>
-    <string name="iptv_multiview_add_a_channel">"Add a Channel"</string>
     <string name="iptv_multiview_replace_or_retry">"OK to replace or retry this pane"</string>
     <string name="iptv_multiview_channel">"Channel"</string>
     <string name="iptv_multiview_pane_short">"P%1$d"</string>
@@ -73,7 +72,6 @@
     <string name="iptv_multiview_error_failed">"This stream couldn\'t play. Retry or choose another channel."</string>
     <string name="iptv_multiview_error_lost">"Lost the connection to this stream. Retry or choose another channel."</string>
     <string name="iptv_multiview_error_start">"This device couldn\'t start this stream. Try another channel."</string>
-    <string name="iptv_multiview_queue_full">"Multiview already has %1$d channels. Open Multiview to change them."</string>
     <string name="iptv_multiview_queue_already">"Already in Multiview (%1$d of %2$d)."</string>
     <string name="iptv_multiview_queue_added">"Added to Multiview (%1$d of %2$d). Open Multiview from the guide\'s top row."</string>
 </resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="multiview_add_something">Kanal veya Video Ekle</string>
+    <string name="multiview_pick_video">Film, dizi veya video seçmek için OK</string>
+    <string name="multiview_search_videos">Film, Dizi ve Video Ara</string>
+    <string name="multiview_search_videos_hint">Eklentilerinde, On Demand içinde ve nuTube\'da aramak için bir ad yaz.</string>
+    <string name="multiview_no_videos_found">Hiçbir şey bulunamadı.</string>
+    <string name="multiview_no_videos_yet">İzlediklerin, kitaplığın, nuTube videoları ve kayıtlar burada görünür. Diğer her şeyi arama bulur.</string>
+    <string name="multiview_video_ended">Bitti</string>
+    <string name="multiview_video_ended_hint">OK: başka bir şey seç · Oynat: baştan başla</string>
+    <string name="multiview_torrent_only">Bu yapım yalnızca torrent olarak var ve Çoklu Görünüm bunu oynatamaz</string>
+    <string name="multiview_open_with">Çoklu Görünüm\'ü Aç (%1$d)</string>
+    <string name="multiview_video_added">Çoklu Görünüm\'e eklendi (%1$d / %2$d). Açmak için herhangi bir yapımda OK\'ye basılı tut.</string>
+    <string name="multiview_queue_full">Çoklu Görünüm dolu. Oynatılanı değiştirmek için aç.</string>
+</resources>

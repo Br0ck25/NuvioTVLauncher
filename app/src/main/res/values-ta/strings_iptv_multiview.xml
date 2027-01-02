@@ -54,12 +54,10 @@
     <string name="iptv_multiview_hint_channels">OK: திறக்கவும் அல்லது P%1$d-இல் இயக்கவும் · இடது: மடிக்கவும் · Back: மூடவும்</string>
     <string name="iptv_multiview_paused">இடைநிறுத்தப்பட்டது</string>
     <string name="iptv_multiview_sound_pane">ஒலி: P%1$d</string>
-    <string name="iptv_multiview_queue_full">மல்டிவியூவில் ஏற்கனவே %1$d சேனல்கள் உள்ளன. அவற்றை மாற்ற மல்டிவியூவைத் திறக்கவும்.</string>
     <string name="iptv_multiview_queue_already">ஏற்கனவே மல்டிவியூவில் உள்ளது (%1$d / %2$d).</string>
     <string name="iptv_multiview_queue_added">மல்டிவியூவில் சேர்க்கப்பட்டது (%1$d / %2$d). வழிகாட்டியின் மேல் வரிசையிலிருந்து மல்டிவியூவைத் திறக்கவும்.</string>
     <string name="iptv_multiview_fetching_today_s_games_and_finding_their_channels">"இன்றைய போட்டிகளைப் பெற்று அவற்றின் சேனல்களைத் தேடுகிறது. முதல் முறை சிறிது நேரம் ஆகலாம்."</string>
     <string name="iptv_multiview_view_in_sports_hub_hint">"போட்டியின் பக்கத்தைத் திறக்கும்; பின்செல் இங்கே திரும்பும்"</string>
-    <string name="iptv_multiview_add_a_channel">"சேனலைச் சேர்"</string>
     <string name="iptv_multiview_replace_or_retry">"இந்தப் பலகத்தை மாற்ற அல்லது மீண்டும் முயல OK"</string>
     <string name="iptv_multiview_hint_game">"OK: தேர்வு · பின்செல்: போட்டிகள்"</string>
     <string name="iptv_multiview_hint_sports">"OK: P%1$d-இல் இயக்கு · OK அழுத்திப் பிடி: மேலும் விருப்பங்கள் · பின்செல்: மூடு"</string>

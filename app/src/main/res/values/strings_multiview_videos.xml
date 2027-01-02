@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="multiview_add_something">Add a Channel or Video</string>
+    <string name="multiview_pick_video">OK to pick a film, show or video</string>
+    <string name="multiview_search_videos">Search Movies, Shows and Videos</string>
+    <string name="multiview_search_videos_hint">Type a name to search your add-ons, On Demand and nuTube.</string>
+    <string name="multiview_no_videos_found">Nothing found.</string>
+    <string name="multiview_no_videos_yet">What you\'re watching, your Library, nuTube videos and recordings show here. Search finds everything else.</string>
+    <string name="multiview_video_ended">It\'s Over</string>
+    <string name="multiview_video_ended_hint">OK: pick something else · Play: start again</string>
+    <string name="multiview_torrent_only">This title is only available as a torrent, which Multiview can\'t play</string>
+    <string name="multiview_open_with">Open Multiview (%1$d)</string>
+    <string name="multiview_video_added">Added to Multiview (%1$d of %2$d). To open it, hold OK on any title.</string>
+    <string name="multiview_queue_full">Multiview is full. Open it to change what plays.</string>
+</resources>

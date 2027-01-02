@@ -52,12 +52,10 @@
     <string name="iptv_multiview_hint_channels">OK: buka atau putar di P%1$d · Kiri: lipat · Kembali: tutup</string>
     <string name="iptv_multiview_paused">Dijeda</string>
     <string name="iptv_multiview_sound_pane">Suara: P%1$d</string>
-    <string name="iptv_multiview_queue_full">Multiview sudah punya %1$d channel. Buka Multiview untuk mengubahnya.</string>
     <string name="iptv_multiview_queue_already">Sudah ada di Multiview (%1$d dari %2$d).</string>
     <string name="iptv_multiview_queue_added">Ditambahkan ke Multiview (%1$d dari %2$d). Buka Multiview dari baris atas panduan.</string>
     <string name="iptv_multiview_fetching_today_s_games_and_finding_their_channels">"Mengambil pertandingan hari ini dan mencari salurannya. Pertama kali bisa agak lama."</string>
     <string name="iptv_multiview_view_in_sports_hub_hint">"Buka halaman pertandingan; Kembali membawa ke sini"</string>
-    <string name="iptv_multiview_add_a_channel">"Tambah saluran"</string>
     <string name="iptv_multiview_replace_or_retry">"OK untuk mengganti atau mencoba lagi panel ini"</string>
     <string name="iptv_multiview_hint_game">"OK: pilih · Kembali: pertandingan"</string>
     <string name="iptv_multiview_hint_sports">"OK: putar di P%1$d · Tahan OK: opsi lain · Kembali: tutup"</string>

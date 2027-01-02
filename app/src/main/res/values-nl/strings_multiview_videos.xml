@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="multiview_add_something">Zender of video toevoegen</string>
+    <string name="multiview_pick_video">OK om een film, serie of video te kiezen</string>
+    <string name="multiview_search_videos">Films, series en video\'s zoeken</string>
+    <string name="multiview_search_videos_hint">Typ een naam om te zoeken in je add-ons, On Demand en nuTube.</string>
+    <string name="multiview_no_videos_found">Niets gevonden.</string>
+    <string name="multiview_no_videos_yet">Hier staan wat je kijkt, je bibliotheek, nuTube-video\'s en opnames. Zoeken vindt al het andere.</string>
+    <string name="multiview_video_ended">Afgelopen</string>
+    <string name="multiview_video_ended_hint">OK: iets anders kiezen · Afspelen: opnieuw beginnen</string>
+    <string name="multiview_torrent_only">Deze titel is alleen als torrent beschikbaar, en die kan Multiview niet afspelen</string>
+    <string name="multiview_open_with">Multiview openen (%1$d)</string>
+    <string name="multiview_video_added">Toegevoegd aan Multiview (%1$d van %2$d). Houd OK ingedrukt op een titel om het te openen.</string>
+    <string name="multiview_queue_full">Multiview is vol. Open het om te wijzigen wat er speelt.</string>
+</resources>

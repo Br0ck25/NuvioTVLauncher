@@ -106,6 +106,11 @@ fun LauncherNavEffects(navController: NavHostController) {
         com.nuvio.tv.livetv.ui.LiveTvPip.leaveRequests.collect { navController.openMenuPage(Screen.Home.route) }
     }
 
+    // "Open Multiview" in a title's hold-OK menu.
+    LaunchedEffect(navController) {
+        com.nuvio.tv.livetv.multiview.MultiviewQueue.openRequests.collect { navController.navigate(Screen.LiveTvMultiview.route) { launchSingleTop = true } }
+    }
+
     // OK on the card for Nuvio's own Music: its page.
     LaunchedEffect(navController) {
         NowPlaying.navRequests.collect { route -> navController.openMenuPage(route) }

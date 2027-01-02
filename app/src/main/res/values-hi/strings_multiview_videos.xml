@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="multiview_add_something">चैनल या वीडियो जोड़ें</string>
+    <string name="multiview_pick_video">फ़िल्म, शो या वीडियो चुनने के लिए OK</string>
+    <string name="multiview_search_videos">फ़िल्में, शो और वीडियो खोजें</string>
+    <string name="multiview_search_videos_hint">अपने ऐड-ऑन, On Demand और nuTube में खोजने के लिए नाम लिखें।</string>
+    <string name="multiview_no_videos_found">कुछ नहीं मिला।</string>
+    <string name="multiview_no_videos_yet">आप जो देख रहे हैं, आपकी लाइब्रेरी, nuTube वीडियो और रिकॉर्डिंग यहाँ दिखते हैं। बाकी सब खोज से मिलता है।</string>
+    <string name="multiview_video_ended">समाप्त</string>
+    <string name="multiview_video_ended_hint">OK: कुछ और चुनें · चलाएँ: फिर से शुरू करें</string>
+    <string name="multiview_torrent_only">यह शीर्षक केवल टोरेंट के रूप में उपलब्ध है, जिसे मल्टीव्यू नहीं चला सकता</string>
+    <string name="multiview_open_with">मल्टीव्यू खोलें (%1$d)</string>
+    <string name="multiview_video_added">मल्टीव्यू में जोड़ा गया (%1$d / %2$d)। इसे खोलने के लिए किसी भी शीर्षक पर OK दबाए रखें।</string>
+    <string name="multiview_queue_full">मल्टीव्यू भर गया है। जो चल रहा है उसे बदलने के लिए इसे खोलें।</string>
+</resources>

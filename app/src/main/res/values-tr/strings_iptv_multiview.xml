@@ -55,12 +55,10 @@
     <string name="iptv_multiview_hint_channels">OK: aç veya B%1$d içinde oynat · Sol: katla · Geri: kapat</string>
     <string name="iptv_multiview_paused">Duraklatıldı</string>
     <string name="iptv_multiview_sound_pane">Ses: B%1$d</string>
-    <string name="iptv_multiview_queue_full">Çoklu Görünüm\'de zaten %1$d kanal var. Değiştirmek için Çoklu Görünüm\'ü aç.</string>
     <string name="iptv_multiview_queue_already">Zaten Çoklu Görünüm\'de (%1$d / %2$d).</string>
     <string name="iptv_multiview_queue_added">Çoklu Görünüm\'e eklendi (%1$d / %2$d). Çoklu Görünüm\'ü rehberin üst satırından aç.</string>
     <string name="iptv_multiview_fetching_today_s_games_and_finding_their_channels">"Bugünün maçları ve kanalları aranıyor. İlk seferinde biraz sürebilir."</string>
     <string name="iptv_multiview_view_in_sports_hub_hint">"Maçın sayfasını aç; Geri buraya döner"</string>
-    <string name="iptv_multiview_add_a_channel">"Kanal ekle"</string>
     <string name="iptv_multiview_replace_or_retry">"Bu bölmeyi değiştirmek veya yeniden denemek için OK"</string>
     <string name="iptv_multiview_hint_game">"OK: seç · Geri: maçlar"</string>
     <string name="iptv_multiview_hint_sports">"OK: P%1$d içinde oynat · OK basılı: diğer seçenekler · Geri: kapat"</string>

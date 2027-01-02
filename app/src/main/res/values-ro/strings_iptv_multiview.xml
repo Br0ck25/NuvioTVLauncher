@@ -54,12 +54,10 @@
     <string name="iptv_multiview_hint_channels">OK: deschide sau redă în P%1$d · Stânga: pliază · Înapoi: închide</string>
     <string name="iptv_multiview_paused">Întrerupt</string>
     <string name="iptv_multiview_sound_pane">Sunet: P%1$d</string>
-    <string name="iptv_multiview_queue_full">Multivizualizarea are deja %1$d canale. Deschide Multivizualizarea pentru a le schimba.</string>
     <string name="iptv_multiview_queue_already">Deja în Multivizualizare (%1$d din %2$d).</string>
     <string name="iptv_multiview_queue_added">Adăugat în Multivizualizare (%1$d din %2$d). Deschide Multivizualizarea din rândul de sus al ghidului.</string>
     <string name="iptv_multiview_fetching_today_s_games_and_finding_their_channels">"Se preiau meciurile de azi și se caută canalele lor. Prima dată poate dura puțin."</string>
     <string name="iptv_multiview_view_in_sports_hub_hint">"Deschide pagina meciului; Înapoi revine aici"</string>
-    <string name="iptv_multiview_add_a_channel">"Adaugă un canal"</string>
     <string name="iptv_multiview_replace_or_retry">"OK pentru a înlocui sau a reîncerca acest panou"</string>
     <string name="iptv_multiview_hint_game">"OK: alege · Înapoi: meciuri"</string>
     <string name="iptv_multiview_hint_sports">"OK: redă în P%1$d · Ține apăsat OK: mai multe opțiuni · Înapoi: închide"</string>

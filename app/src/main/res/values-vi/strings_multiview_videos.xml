@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="multiview_add_something">Thêm kênh hoặc video</string>
+    <string name="multiview_pick_video">OK để chọn phim, chương trình hoặc video</string>
+    <string name="multiview_search_videos">Tìm phim, chương trình và video</string>
+    <string name="multiview_search_videos_hint">Nhập tên để tìm trong tiện ích bổ sung, On Demand và nuTube.</string>
+    <string name="multiview_no_videos_found">Không tìm thấy gì.</string>
+    <string name="multiview_no_videos_yet">Nội dung bạn đang xem, Thư viện, video nuTube và bản ghi hiện ở đây. Tìm kiếm sẽ tìm mọi thứ khác.</string>
+    <string name="multiview_video_ended">Đã hết</string>
+    <string name="multiview_video_ended_hint">OK: chọn nội dung khác · Phát: xem lại từ đầu</string>
+    <string name="multiview_torrent_only">Nội dung này chỉ có dạng torrent, Đa màn hình không phát được</string>
+    <string name="multiview_open_with">Mở Đa màn hình (%1$d)</string>
+    <string name="multiview_video_added">Đã thêm vào Đa màn hình (%1$d trên %2$d). Để mở, giữ OK trên bất kỳ nội dung nào.</string>
+    <string name="multiview_queue_full">Đa màn hình đã đầy. Mở ra để đổi nội dung đang phát.</string>
+</resources>

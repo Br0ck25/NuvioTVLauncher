@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="multiview_add_something">Csatorna vagy videó hozzáadása</string>
+    <string name="multiview_pick_video">OK: film, sorozat vagy videó választása</string>
+    <string name="multiview_search_videos">Filmek, sorozatok és videók keresése</string>
+    <string name="multiview_search_videos_hint">Írj be egy nevet a kiegészítők, az On Demand és a nuTube kereséséhez.</string>
+    <string name="multiview_no_videos_found">Nincs találat.</string>
+    <string name="multiview_no_videos_yet">Itt látható, amit éppen nézel, a könyvtárad, a nuTube-videók és a felvételek. Minden mást a keresés talál meg.</string>
+    <string name="multiview_video_ended">Vége</string>
+    <string name="multiview_video_ended_hint">OK: válassz mást · Lejátszás: elölről</string>
+    <string name="multiview_torrent_only">Ez a cím csak torrentként érhető el, amelyet a Többnézet nem tud lejátszani</string>
+    <string name="multiview_open_with">Többnézet megnyitása (%1$d)</string>
+    <string name="multiview_video_added">Hozzáadva a Többnézethez (%1$d / %2$d). Megnyitáshoz tartsd lenyomva az OK gombot bármelyik címen.</string>
+    <string name="multiview_queue_full">A Többnézet megtelt. Nyisd meg, hogy megváltoztasd, mi menjen.</string>
+</resources>

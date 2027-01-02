@@ -54,12 +54,10 @@
     <string name="iptv_multiview_hint_channels">OK: atidaryti arba leisti L%1$d · Kairė: sulankstyti · Atgal: uždaryti</string>
     <string name="iptv_multiview_paused">Pristabdyta</string>
     <string name="iptv_multiview_sound_pane">Garsas: L%1$d</string>
-    <string name="iptv_multiview_queue_full">Multiview jau turi %1$d kanalus. Atidarykite Multiview, kad juos pakeistumėte.</string>
     <string name="iptv_multiview_queue_already">Jau Multiview (%1$d iš %2$d).</string>
     <string name="iptv_multiview_queue_added">Pridėta į Multiview (%1$d iš %2$d). Atidarykite Multiview iš programos viršutinės eilutės.</string>
     <string name="iptv_multiview_fetching_today_s_games_and_finding_their_channels">"Gaunamos šios dienos rungtynės ir ieškoma jų kanalų. Pirmą kartą tai gali šiek tiek užtrukti."</string>
     <string name="iptv_multiview_view_in_sports_hub_hint">"Atidaro rungtynių puslapį; Atgal grąžina čia"</string>
-    <string name="iptv_multiview_add_a_channel">"Pridėti kanalą"</string>
     <string name="iptv_multiview_replace_or_retry">"OK – pakeisti šį langą arba bandyti dar kartą"</string>
     <string name="iptv_multiview_hint_game">"OK: pasirinkti · Atgal: rungtynės"</string>
     <string name="iptv_multiview_hint_sports">"OK: leisti P%1$d · Laikyti OK: daugiau parinkčių · Atgal: uždaryti"</string>

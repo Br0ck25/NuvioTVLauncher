@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="multiview_add_something">Dodaj kanal ili video</string>
+    <string name="multiview_pick_video">OK za odabir filma, serije ili videa</string>
+    <string name="multiview_search_videos">Pretraži filmove, serije i videe</string>
+    <string name="multiview_search_videos_hint">Upiši naziv za pretragu dodataka, On Demand i nuTubea.</string>
+    <string name="multiview_no_videos_found">Ništa nije pronađeno.</string>
+    <string name="multiview_no_videos_yet">Ovdje su ono što gledaš, tvoja biblioteka, nuTube videi i snimke. Pretraga pronalazi sve ostalo.</string>
+    <string name="multiview_video_ended">Kraj</string>
+    <string name="multiview_video_ended_hint">OK: odaberi nešto drugo · Reproduciraj: kreni ispočetka</string>
+    <string name="multiview_torrent_only">Ovaj naslov postoji samo kao torrent, koji Višestruki prikaz ne može reproducirati</string>
+    <string name="multiview_open_with">Otvori Višestruki prikaz (%1$d)</string>
+    <string name="multiview_video_added">Dodano u Višestruki prikaz (%1$d od %2$d). Za otvaranje drži OK na bilo kojem naslovu.</string>
+    <string name="multiview_queue_full">Višestruki prikaz je pun. Otvori ga da promijeniš što se prikazuje.</string>
+</resources>

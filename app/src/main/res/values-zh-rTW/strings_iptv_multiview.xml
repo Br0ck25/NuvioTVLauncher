@@ -55,12 +55,10 @@
     <string name="iptv_multiview_hint_channels">OK：在視窗 %1$d 中開啟或播放 · 左鍵：收起 · 返回：關閉</string>
     <string name="iptv_multiview_paused">已暫停</string>
     <string name="iptv_multiview_sound_pane">聲音：視窗 %1$d</string>
-    <string name="iptv_multiview_queue_full">多畫面中已有 %1$d 個頻道。請開啟多畫面進行更改。</string>
     <string name="iptv_multiview_queue_already">已在多畫面中（%1$d / %2$d）。</string>
     <string name="iptv_multiview_queue_added">已新增到多畫面（%1$d / %2$d）。請從節目單頂行開啟多畫面。</string>
     <string name="iptv_multiview_fetching_today_s_games_and_finding_their_channels">"正在取得今天的比賽並尋找其頻道。第一次可能需要一點時間。"</string>
     <string name="iptv_multiview_view_in_sports_hub_hint">"開啟比賽頁面；按返回回到這裡"</string>
-    <string name="iptv_multiview_add_a_channel">"新增頻道"</string>
     <string name="iptv_multiview_replace_or_retry">"按 OK 替換或重試此窗格"</string>
     <string name="iptv_multiview_hint_game">"OK：選擇 · 返回：比賽"</string>
     <string name="iptv_multiview_hint_sports">"OK：在 P%1$d 播放 · 按住 OK：更多選項 · 返回：關閉"</string>

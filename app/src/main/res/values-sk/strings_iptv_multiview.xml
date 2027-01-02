@@ -54,12 +54,10 @@
     <string name="iptv_multiview_hint_channels">OK: otvoriť alebo prehrať v O%1$d · Vľavo: zbaliť · Späť: zatvoriť</string>
     <string name="iptv_multiview_paused">Pozastavené</string>
     <string name="iptv_multiview_sound_pane">Zvuk: O%1$d</string>
-    <string name="iptv_multiview_queue_full">Multiview už má %1$d kanálov. Otvorte Multiview a zmeňte ich.</string>
     <string name="iptv_multiview_queue_already">Už v Multiview (%1$d z %2$d).</string>
     <string name="iptv_multiview_queue_added">Pridané do Multiview (%1$d z %2$d). Otvorte Multiview z horného riadku sprievodcu.</string>
     <string name="iptv_multiview_fetching_today_s_games_and_finding_their_channels">"Načítavajú sa dnešné zápasy a hľadajú sa ich kanály. Prvýkrát to môže chvíľu trvať."</string>
     <string name="iptv_multiview_view_in_sports_hub_hint">"Otvoriť stránku zápasu; Späť vás vráti sem"</string>
-    <string name="iptv_multiview_add_a_channel">"Pridať kanál"</string>
     <string name="iptv_multiview_replace_or_retry">"OK vymení toto okno alebo to skúsi znova"</string>
     <string name="iptv_multiview_hint_game">"OK: vybrať · Späť: zápasy"</string>
     <string name="iptv_multiview_hint_sports">"OK: prehrať v P%1$d · Podržte OK: ďalšie možnosti · Späť: zavrieť"</string>
