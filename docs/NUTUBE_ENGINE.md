@@ -60,6 +60,8 @@ what it has and the server sends the next piece. `sabr-source/` plays them (Smar
 - Lookups go one at a time through `LOOKUPS` (`NuTubeLookupLine.kt`). The one the viewer waits for (`wanted`) is next; one made ahead (a
   highlighted card, the next video) steps aside for it and starts over after it. A lookup nobody waits for any more ends its request
   (`ServiceManager.stopLookup`): the engine's threads don't stop when their caller does, and it kept the engine's lock.
+- The TV client gives a video's HDR formats too, with the codec "vp9.2", which Media3 can't read and then takes for plain VP9: a box without
+  HDR (NVIDIA Shield) was given them and failed. Both manifests write it out (`YouTubeMPDBuilder.playerCodecs`).
 - The lookup's log line (`YouTubeVM`) names the client and the HDR formats it gave (`hdr=`).
 
 ## Moving the pin

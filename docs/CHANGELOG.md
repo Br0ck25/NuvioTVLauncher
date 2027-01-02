@@ -6,6 +6,7 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.4.
 
+- nuTube: on a box that can't play YouTube's HDR, such as the NVIDIA Shield, a video that also comes in HDR plays in its normal version. The HDR one could be picked, and the video stopped every few seconds, looped or ended in "This device couldn't play this video".
 - Discover set to Off takes away only its page: its rows on Home stay, as they did before beta 4. To hide the rows too, turn them off in Settings › Discover.
 - Search: hold OK on a nuTube or Music result for its menu, as on the nuTube and Music pages.
 - Addons: Auto Refresh Addons refreshes them every 1, 3, 6, 12 or 24 hours, without restarting the TV. It is off until you pick a time.

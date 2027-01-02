@@ -2428,6 +2428,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeCommentThreadsTest.kt`: NuTubeCommentThreadsTest
 - `NuTubeCommentsTest.kt`: NuTubeCommentsTest
 - `NuTubeDownloadLinksTest.kt`: NuTubeDownloadLinksTest
+- `NuTubeHdrDecoderTest.kt`: NuTubeHdrDecoderTest
 - `NuTubeHeaderRowsTest.kt`: NuTubeHeaderRowsTest
 - `NuTubeLiveChatTest.kt`: NuTubeLiveChatTest
 - `NuTubeLiveWindowTest.kt`: NuTubeLiveWindowTest

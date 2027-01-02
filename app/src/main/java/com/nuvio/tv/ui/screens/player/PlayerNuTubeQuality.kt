@@ -83,14 +83,15 @@ internal object NuTubeQualityChoice {
 
     /**
      * Plays [quality], or lets the player choose (Auto) when null. A fixed height that the video doesn't have takes
-     * the nearest one below it (or the lowest), and prefers the format already playing (VP9, AV1 or H.264).
+     * the nearest one below it (or the lowest), and prefers the format already playing (VP9, AV1 or H.264; HDR only where the
+     * player chose it: on a box without HDR it may be there, but only Android's slow software decoder plays it).
      */
     fun apply(context: Context, player: Player, quality: NuTubeQuality?) {
         val params = player.trackSelectionParameters.buildUpon().clearOverridesOfType(C.TRACK_TYPE_VIDEO)
         if (quality == null) auto(context, params) else {
             val candidates = player.currentTracks.groups.filter { it.type == C.TRACK_TYPE_VIDEO }
                 .sortedByDescending { it.isSelected }
-                .flatMap { group -> (0 until group.length).filter { group.isTrackSupported(it) }.map { group to it } }
+                .flatMap { group -> (0 until group.length).filter { group.isTrackSupported(it) }.sortedByDescending { group.isTrackSelected(it) }.map { group to it } }
             fun fpsOf(pair: Pair<Tracks.Group, Int>) = pair.first.getTrackFormat(pair.second).frameRate.roundToInt()
             fun heightOf(pair: Pair<Tracks.Group, Int>) = pair.first.getTrackFormat(pair.second).height
             val pick = candidates.firstOrNull { heightOf(it) == quality.height && (quality.fps <= 30 || fpsOf(it) == quality.fps) }
