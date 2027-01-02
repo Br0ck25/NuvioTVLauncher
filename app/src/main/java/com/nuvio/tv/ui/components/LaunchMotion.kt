@@ -12,11 +12,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.nativeCanvas
-import androidx.compose.ui.platform.LocalContext
 import com.nuvio.tv.R
 import kotlin.math.pow
 import kotlin.math.roundToInt
@@ -84,16 +80,6 @@ internal fun Modifier.arrivesAfterLaunch(covered: Boolean): Modifier {
         alpha = arrival
         scaleX = 0.86f + 0.14f * arrival
         scaleY = scaleX
-    }
-}
-
-/** The launch animation's own background, for the page it leads to: nothing changes behind the logo as it goes. */
-@Composable
-internal fun Modifier.launchBackground(): Modifier {
-    val context = LocalContext.current
-    return drawWithCache {
-        val backdrop = LaunchBackdrop(context)
-        onDrawBehind { drawIntoCanvas { backdrop.draw(it.nativeCanvas, size.width.toInt(), size.height.toInt(), 1f) } }
     }
 }
 

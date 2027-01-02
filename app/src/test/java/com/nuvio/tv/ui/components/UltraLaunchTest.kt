@@ -141,7 +141,7 @@ class UltraLaunchTest {
         compose.setContent {
             NuvioTheme {
                 Box {
-                    ProfileSelectionBackground(ComposeColor(0xFF1E88E5), null, likeLaunch = true)
+                    ProfileSelectionBackground(ComposeColor(0xFF1E88E5), null)
                     Box(Modifier.arrivesAfterLaunch(covering)) {
                         ProfileSelectionMainContent(
                             screenTitle = "Who's watching?", screenSubtitle = "Select a profile to continue", screenHint = "Hold to manage profile",

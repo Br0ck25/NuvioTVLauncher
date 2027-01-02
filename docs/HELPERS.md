@@ -143,7 +143,6 @@ to change a line, change the KDoc.
 - `LaunchMotion.kt`
   - `LaunchMotion`: What both ways of drawing the launch animation share around the logo: where the logo stands, the glow behind it and the zoom it leaves with.
   - `arrivesAfterLaunch()`: For a page's content while the launch animation is over it ([covered]): it waits out of sight, then floats in as the logo zooms away.
-  - `launchBackground()`: The launch animation's own background, for the page it leads to: nothing changes behind the logo as it goes.
   - `LaunchBackdrop`: The launch animation's background: a violet and a teal glow, fading in over the plain splash colour.
 - `LauncherLogo.kt`
   - `LAUNCHER_LOGO_WIDTH_FRACTION`: Width of the logo as a share of the start-up animation's width (for a box cropped like the animation).

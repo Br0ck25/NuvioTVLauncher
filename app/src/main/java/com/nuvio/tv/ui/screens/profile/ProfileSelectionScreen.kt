@@ -308,8 +308,7 @@ fun ProfileSelectionScreen(
         Box(Modifier.fillMaxSize().staysBehindHome()) {
             ProfileSelectionBackground(
                 focusedAvatarColor = overlayProfileColor ?: focusedAvatarColor,
-                profileBackground = profileBackground,
-                likeLaunch = !isManagementMode
+                profileBackground = profileBackground
             )
         }
 

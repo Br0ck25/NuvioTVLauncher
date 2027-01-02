@@ -927,7 +927,7 @@ shared helpers: `docs/HELPERS.md`.
 - `InstalledAppActionsDialog.kt`: InstalledAppActionsDialog(), appMenuButtonColors()
 - `InstalledAppCard.kt`: InstalledAppCard()
 - `InstalledAppsHomeRow.kt`: InstalledAppsHomeRow()
-- `LaunchMotion.kt`: LaunchMotion, arrivesAfterLaunch(), launchBackground(), LaunchBackdrop
+- `LaunchMotion.kt`: LaunchMotion, arrivesAfterLaunch(), LaunchBackdrop
 - `LauncherLogo.kt`: LAUNCHER_LOGO_WIDTH_FRACTION, LauncherLogo(), launcherLogoPng()
 - `LauncherSetupState.kt`: LauncherSetupState, rememberLauncherSetupState()
 - `LiveGlass.kt`: PageBehind, LocalPageBehind, pageBehind(), liveGlass()

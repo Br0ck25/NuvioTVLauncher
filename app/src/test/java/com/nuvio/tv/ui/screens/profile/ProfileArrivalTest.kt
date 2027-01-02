@@ -82,7 +82,7 @@ class ProfileArrivalTest {
     }
 
     @Composable private fun Picker() = Box {
-        Box(Modifier.fillMaxSize().staysBehindHome()) { ProfileSelectionBackground(Color(0xFF1E88E5), null, likeLaunch = true) }
+        Box(Modifier.fillMaxSize().staysBehindHome()) { ProfileSelectionBackground(Color(0xFF1E88E5), null) }
         Box(Modifier.leavesForHome()) {
             ProfileSelectionMainContent(
                 screenTitle = "Who's watching?", screenSubtitle = "Select a profile to continue", screenHint = "Hold to manage profile",

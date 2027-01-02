@@ -75,7 +75,6 @@ import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.UserProfile
 import com.nuvio.tv.ui.components.CustomProfileBackgroundImage
 import com.nuvio.tv.ui.components.LauncherLogo
-import com.nuvio.tv.ui.components.launchBackground
 import com.nuvio.tv.ui.components.ProfileGlowBackground
 import com.nuvio.tv.ui.components.ProfileBackgroundImage
 import com.nuvio.tv.ui.components.ProfileAvatarCircle
@@ -85,9 +84,7 @@ import com.nuvio.tv.ui.util.spokenMore
 @Composable
 internal fun ProfileSelectionBackground(
     focusedAvatarColor: Color,
-    profileBackground: ProfileBackgroundArtwork?,
-    /** The start-up animation's own background where the profile has none, so nothing changes behind the logo as it leaves. */
-    likeLaunch: Boolean = false
+    profileBackground: ProfileBackgroundArtwork?
 ) {
     AnimatedContent(
         targetState = profileBackground,
@@ -116,7 +113,7 @@ internal fun ProfileSelectionBackground(
                 modifier = Modifier.fillMaxSize()
             )
             // Home's Apps-row glow in the profile's colour.
-            null -> if (likeLaunch) Box(Modifier.fillMaxSize().launchBackground()) else ProfileGlowBackground(focusedAvatarColor, Modifier.fillMaxSize())
+            null -> ProfileGlowBackground(focusedAvatarColor, Modifier.fillMaxSize())
         }
     }
 }
