@@ -29,7 +29,8 @@ class PartyLeaveTest {
     private val movie = PartyMedia("movie", "tt1", "movie", title = "The Lantern Keeper")
     private val api = mockk<PartyApi>(relaxed = true)
     private val repository = PartyRepository(
-        api, mockk(relaxed = true), mockk<AuthManager> { every { authState } returns MutableStateFlow(AuthState.FullAccount("u", "sam@example.com")) }, mockk(relaxed = true), mockk(relaxed = true),
+        // No connection: a relaxed one's endless flows end at once, and the next test in the same run was blamed for it.
+        api, mockk(), mockk<AuthManager> { every { authState } returns MutableStateFlow(AuthState.FullAccount("u", "sam@example.com")) }, mockk(relaxed = true), mockk(relaxed = true),
         mockk(relaxed = true) { every { currentClientId() } returns "device" }, ServerConfiguration("https://example.com", "key", ServerCapabilities(true, true, watchParty = true), isCustom = true)
     )
 
