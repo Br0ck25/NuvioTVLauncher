@@ -19,6 +19,7 @@ Everything since 1.3.0-beta.4.
 - The Classic sidebar is only as wide as its longest name when it opens, as the Modern one is.
 - Themes & Look: the line round what changed in a preview moves with it, and goes as fast as the rest.
 - Material theme: each page picks one colour from the pictures it opens with and keeps it. It no longer changes with every video or title you highlight.
+- Search on a TV: the keyboard opens when you press OK on the search box, not just by moving over it, so the filter beside it can be reached. Back closes the keyboard and stays on the box.
 
 ## 1.3.0-beta.4
 

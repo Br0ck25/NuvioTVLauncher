@@ -541,6 +541,10 @@ to change a line, change the KDoc.
 - `ImeTeardownKeyBypass.kt`
   - `ImeTeardownKeyBypass`: Keeps D-pad keys away from a keyboard (IME) that the system is tearing down.
   - `imeTeardownKeyBypass()`: Applies [bypass] to D-pad keys while focus is anywhere inside this modifier.
+- `KeyboardOnOk.kt`
+  - `BoxKeyboard`: Whether the keyboard of a text box in [KeyboardOnOk] is open.
+  - `KeyboardOnOk()`: Round a text box with a button beside it: a remote can pass over the box, and the keyboard opens on OK.
+  - `keyboardOnOk()`: For the text box in [KeyboardOnOk]: Back closes the keyboard and leaves the highlight on the box.
 - `LanguageUtils.kt`
   - `localizeEpisodeTitle()`
   - `LANGUAGE_DISPLAY_OVERRIDES`

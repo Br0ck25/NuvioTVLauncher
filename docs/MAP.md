@@ -1472,6 +1472,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AccessibilitySemantics.kt`: spokenHeading(), spokenButton(), quietTap(), tapBehind(), spokenChosen(), spokenActions(), spokenMore(), spokenMoving(), spokenSlider(), spokenSliderTarget(), +1
 - `HeldLeftModifier.kt`: stopHeldLeft()
 - `IgnoreHeldSelect.kt`: ignoreHeldSelect()
+- `KeyboardOnOk.kt`: BoxKeyboard, KeyboardOnOk(), keyboardOnOk()
 - `PageStartTextAlign.kt`: pageStartTextAlign()
 - `RegionalDate.kt`: datePattern(), dateRange()
 - `SafePinning.kt`: SafePinnableContainer, SafePinning()
@@ -2191,6 +2192,7 @@ shared helpers: `docs/HELPERS.md`.
 - `OnDemandTopBarTest.kt`: OnDemandTopBarOnEveryScreenTest
 - `PageEdgesTest.kt`: PageEdgesTest
 - `RecentSearchesTest.kt`: RecentSearchesTest
+- `SearchBoxKeyboardTest.kt`: SearchBoxKeyboardTest
 - `TimeUpEveryScreenTest.kt`: TimeUpEveryScreenTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/account
