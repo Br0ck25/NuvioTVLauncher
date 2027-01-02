@@ -1,6 +1,7 @@
 package com.nuvio.tv.youtube
 
 import android.view.LayoutInflater
+import android.view.TextureView
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -92,6 +93,7 @@ internal fun YouTubeThumbnailPreview(item: YtItem, viewModel: YouTubeViewModel, 
         delay(PREVIEW_LIMIT_MS)
         playable = null
     }
+    var shown by remember(player) { mutableStateOf<PlayerView?>(null) }
     DisposableEffect(player) {
         val listener = object : Player.Listener {
             private var selectedOriginalAudio = false
@@ -119,9 +121,15 @@ internal fun YouTubeThumbnailPreview(item: YtItem, viewModel: YouTubeViewModel, 
                 if (NuTubeSabr.videoIdOf(video.url) != null) NuTubeSabr.turnOffForAWhile()
             }
         }
+        // A live video has no spot to go on from
+        val handoff = NuTubePreviewHandoff.Live(
+            video.videoId, { if (video.isLive) 0L to 0L else player.currentPosition to player.duration.coerceAtLeast(0L) }, { shown?.videoSurfaceView as? TextureView }
+        )
+        NuTubePreviewHandoff.showing(handoff)
         player.addListener(listener)
         listener.onTracksChanged(player.currentTracks)
         onDispose {
+            NuTubePreviewHandoff.gone(handoff)
             player.removeListener(listener)
             runCatching { player.stop() }
             // release() waits on the playback thread; done now it stalls the frame that opens the video.
@@ -137,6 +145,7 @@ internal fun YouTubeThumbnailPreview(item: YtItem, viewModel: YouTubeViewModel, 
                 isFocusableInTouchMode = false
                 descendantFocusability = android.view.ViewGroup.FOCUS_BLOCK_DESCENDANTS
                 this.player = player
+                shown = this
             }
         },
         update = { it.player = player },

@@ -270,8 +270,10 @@ object NuvioExoPlayerPerformanceHelper {
      */
     internal fun buildLoadControl(
         chunkOverheadMb: Int = 0,
-        adaptiveBufferLimit: AdaptiveVodBufferLimit? = null
+        adaptiveBufferLimit: AdaptiveVodBufferLimit? = null,
+        nuTube: Boolean = false
     ): DefaultLoadControl {
+        val startMs = com.nuvio.tv.youtube.NuTubeStartupBufferPolicy.startMs(nuTube, bufferForPlaybackMs)
         return if (enabled) {
             val effectiveTargetBufferMb = (targetBufferSizeMb - chunkOverheadMb)
                 .coerceAtLeast(MemoryBudget.MIN_BUFFER_MB)
@@ -297,7 +299,7 @@ object NuvioExoPlayerPerformanceHelper {
                 return BitrateAwareLoadControl(
                     minBufferMs = minBufferMs,
                     maxBufferMs = maxBufferMs,
-                    bufferForPlaybackMs = bufferForPlaybackMs,
+                    bufferForPlaybackMs = startMs,
                     bufferForPlaybackAfterRebufferMs = bufferForPlaybackAfterRebufferMs,
                     backBufferDurationMs = resolvedBackBufferMs,
                     retainBackBufferFromKeyframe = true,
@@ -312,7 +314,7 @@ object NuvioExoPlayerPerformanceHelper {
                 .setBufferDurationsMs(
                     minBufferMs,
                     maxBufferMs,
-                    bufferForPlaybackMs,
+                    startMs,
                     bufferForPlaybackAfterRebufferMs
                 )
                 // The byte target has to gate everything the allocator holds, or the back buffer

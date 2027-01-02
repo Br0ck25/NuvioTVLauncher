@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -53,6 +54,10 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.components.DarkLogos
+import kotlinx.coroutines.delay
+
+/** Most nuTube videos are there sooner than this, and a spinner that only flashes by looks like a fault. */
+private const val STILL_ALONE_MS = 1_200L
 
 @Composable
 fun LoadingOverlay(
@@ -62,7 +67,9 @@ fun LoadingOverlay(
     title: String? = null,
     message: String? = null,
     progress: Float? = null,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    /** Drawn in place of the backdrop, undimmed: a nuTube video's own picture. The spinner then only comes when it takes long. */
+    still: (@Composable () -> Unit)? = null
 ) {
     var logoLoadFailed by remember(logoUrl) { mutableStateOf(DarkLogos.known(logoUrl)) }
     val showLogo = !logoUrl.isNullOrBlank() && !logoLoadFailed
@@ -121,7 +128,9 @@ fun LoadingOverlay(
                 .fillMaxSize()
                 .background(Color.Black)
         ) {
-            if (backdropRequest != null) {
+            if (still != null) {
+                still()
+            } else if (backdropRequest != null) {
                 AsyncImage(
                     model = backdropRequest,
                     contentDescription = stringResource(R.string.cd_loading_backdrop),
@@ -131,7 +140,7 @@ fun LoadingOverlay(
                 )
             }
 
-            Box(
+            if (still == null || !message.isNullOrBlank()) Box(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(overlayBrush)
@@ -221,7 +230,9 @@ fun LoadingOverlay(
                             modifier = Modifier.size(180.dp),
                             contentAlignment = Alignment.Center
                         ) {
-                            LoadingIndicator()
+                            var slow by remember { mutableStateOf(still == null) }
+                            LaunchedEffect(Unit) { delay(STILL_ALONE_MS); slow = true }
+                            if (slow) LoadingIndicator()
                         }
                     }
 

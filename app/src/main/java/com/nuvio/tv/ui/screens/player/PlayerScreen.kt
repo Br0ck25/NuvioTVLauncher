@@ -1324,9 +1324,9 @@ fun PlayerScreen(
         LoadingOverlay(
             visible = (uiState.showLoadingOverlay || uiState.showEpisodeAutoPlayLoadingOverlay) &&
                 uiState.error == null && !postPlayRecommendationState.isVisible,
-            backdropUrl = uiState.backdrop.takeUnless { viewModel.isYouTubePlayback() }, // nuTube: the spinner only
-            logoUrl = uiState.logo.takeUnless { viewModel.isYouTubePlayback() },
+            backdropUrl = uiState.backdrop, logoUrl = uiState.logo.takeUnless { viewModel.isYouTubePlayback() },
             title = uiState.title.takeUnless { viewModel.isYouTubePlayback() },
+            still = viewModel.youtubeVideoId()?.let { id -> { com.nuvio.tv.youtube.NuTubeLoadingStill(id, viewModel.poster) } },
             message = if (uiState.isEpisodeAutoPlaySearching) {
                 stringResource(R.string.stream_finding_source).takeIf { uiState.showPlayerLoadingStatus }
             } else {
