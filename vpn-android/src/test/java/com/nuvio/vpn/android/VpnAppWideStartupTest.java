@@ -94,6 +94,20 @@ public final class VpnAppWideStartupTest {
         assertNull(app.getNextStartedService());
     }
 
+    @Test public void torrentsWaitOnlyForFullApp() throws Exception {
+        saveWireGuard(true);
+        settings(ProtectionMode.APP_WIDE);
+        assertEquals(VpnTorrentGate.Tunnel.UNKNOWN, VpnTorrentGate.tunnel()); // No Nuvio profile yet
+        assertFalse(VpnTorrentGate.isOpen());
+        VpnPlaybackProtection.setActiveUserProfile(1);
+        assertEquals(VpnTorrentGate.Tunnel.DOWN, VpnTorrentGate.tunnel());
+        assertFalse(VpnTorrentGate.isOpen());
+        for (ProtectionMode mode : new ProtectionMode[] {ProtectionMode.OFF, ProtectionMode.HTTP_ONLY, ProtectionMode.HTTP_HTTPS}) {
+            settings(mode);
+            assertTrue(VpnTorrentGate.isOpen());
+        }
+    }
+
     @Test public void offAndPlaybackScopesStayOnDemandForForegroundAndExplicitSettingsChanges() throws Exception {
         saveWireGuard(true);
         VpnPlaybackProtection.setActiveUserProfile(1);

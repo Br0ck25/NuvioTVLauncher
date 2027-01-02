@@ -20,6 +20,31 @@ class SportsScoreDelayTest {
 
     private fun team(id: String) = TeamInfo("nfl", id, id, id, id, null, null, null, null)
 
+    @Test
+    fun `a saved score shows at once and the first one read replaces it without a wait`() {
+        val d = SportsScoreDelay()
+        val saved = game("0", "0").copy(restoredScore = true)
+        assertEquals("0", d.apply(listOf(saved), 30_000, 0).single().away?.score)
+        val fresh = game("7", "0", status = "1st 8:00")
+        assertEquals(fresh, d.apply(listOf(fresh), 30_000, 6_000).single())
+        assertNull(d.nextChangeAt.value)
+        assertEquals(false, SportsScoreDelay.alertChanged(saved, fresh))
+        // Only what changes after that is held back, and is news.
+        val next = game("14", "0")
+        assertEquals(fresh, d.apply(listOf(next), 30_000, 10_000).single())
+        assertEquals(next, d.apply(listOf(next), 30_000, 40_000).single())
+        assertEquals(true, SportsScoreDelay.alertChanged(fresh, next))
+    }
+
+    @Test
+    fun `a saved score found unchanged counts as read`() {
+        val d = SportsScoreDelay()
+        val saved = game("0", "0").copy(restoredScore = true)
+        d.apply(listOf(saved), 30_000, 0)
+        assertEquals(game("0", "0"), d.apply(SportsScoreDelay.confirmed(listOf(saved)), 30_000, 5_000).single())
+        assertEquals("0", d.apply(listOf(game("7", "0")), 30_000, 10_000).single().away?.score)
+    }
+
     private fun game(away: String, home: String, state: GameState = GameState.LIVE, status: String = "1st 10:00", start: Long = 0L) =
         SportsEvent(
             id = "g1", leagueId = "nfl", startMs = start, hasTime = true, state = state,

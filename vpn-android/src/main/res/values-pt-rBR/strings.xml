@@ -28,7 +28,8 @@
     <string name="vpn_allow_lan_failed">Não foi possível salvar a configuração de acesso à rede local. Tente novamente.</string>
     <string name="vpn_scope_off_detail">Manter a proteção VPN desativada</string>
     <string name="vpn_scope_http_detail">Proteger reprodução HTTP, atualizações de playlists e atualizações do guia. HTTPS usa a conexão normal.</string>
-    <string name="vpn_scope_app_detail">Proteger o tráfego de internet deste app, incluindo HTTPS</string>
+    <string name="vpn_scope_app_detail">Proteger o tráfego de internet deste app, incluindo HTTPS. Os torrents esperam pela VPN e param se ela cair.</string>
+    <string name="vpn_torrents_blocked">A VPN não está conectada, então o torrent foi interrompido.</string>
     <string name="vpn_profiles_storage_notice">As configurações são criptografadas neste dispositivo e incluídas quando a Sincronização de configuração estiver ativada. Cada dispositivo precisa do próprio arquivo WireGuard; por isso, desative \"Perfis e proteção VPN\" na Sincronização de configuração se usar WireGuard em mais de uma TV. O backup do sistema Android continua excluído. Seu arquivo original importado não é alterado.</string>
     <string name="vpn_profiles_importing">Importando configuração…</string>
     <string name="vpn_profiles_imported">Configuração importada.</string>

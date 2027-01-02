@@ -59,7 +59,7 @@ import com.music.bitchord.data.model.Song
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.mui.Mui
 import com.nuvio.tv.livetv.mui.MuiActionRound
-import com.nuvio.tv.livetv.mui.MuiConfirmDialog
+import com.nuvio.tv.livetv.ondemand.MuiRemoveDownloadDialog
 import com.nuvio.tv.livetv.mui.MuiFocusBox
 import com.nuvio.tv.livetv.mui.MuiProgress
 import com.nuvio.tv.livetv.mui.MuiText
@@ -383,10 +383,9 @@ private fun MusicGroupCard(
             onClose = { menuFor = null },
         )
     }
-    if (confirmRemove) MuiConfirmDialog(
-        title = stringResource(R.string.iptv_od_remove_download),
+    if (confirmRemove) MuiRemoveDownloadDialog(
+        profile, group.songs.map { it.id },
         message = if (group.songs.size > 1) stringResource(R.string.music_dl_remove_album, group.songs.size, groupName) else groupName,
-        confirmLabel = stringResource(R.string.iptv_od_remove_download),
         onConfirm = {
             confirmRemove = false
             val ids = group.songs.map { it.id }

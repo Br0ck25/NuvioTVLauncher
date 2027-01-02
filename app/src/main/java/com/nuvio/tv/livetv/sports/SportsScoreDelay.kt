@@ -36,7 +36,8 @@ internal class SportsScoreDelay {
 
     /**
      * Records [raw] (the newest data) and returns what to show with [delayMs]. Off (0): [raw]
-     * unchanged, and the history is dropped. A game seen for the first time shows as it is.
+     * unchanged, and the history is dropped. The first version read of a game shows as it is,
+     * also when a saved score was shown before it.
      */
     @Synchronized
     fun apply(raw: List<SportsEvent>, delayMs: Long, now: Long): List<SportsEvent> {
@@ -54,6 +55,12 @@ internal class SportsScoreDelay {
             // Games far from now never change: nothing to hold back.
             if (!tracked(ev, now)) { out += ev; continue }
             seen += ev.id
+            // The saved score shows while the new one is read, but isn't what the delay starts from.
+            if (ev.restoredScore && ev.id !in history) {
+                out += ev
+                shownNow[ev.id] = ev
+                continue
+            }
             val list = history.getOrPut(ev.id) { ArrayDeque() }
             val last = list.lastOrNull()
             if (last == null || live(last.ev) != live(ev)) list.addLast(Snap(now, ev))
@@ -87,6 +94,15 @@ internal class SportsScoreDelay {
     companion object {
         /** Choices in Sports settings, in seconds. */
         val CHOICES = listOf(0, 15, 30, 45, 60, 120, 180, 300)
+
+        /** Whether the score or state went from [before] to [after]; a game's first read after a start isn't news. */
+        fun alertChanged(before: SportsEvent?, after: SportsEvent): Boolean =
+            before != null && !before.restoredScore && !after.restoredScore && before !== after &&
+                (before.sides != after.sides || before.state != after.state)
+
+        /** Saved games that were checked and hadn't changed: as good as read. */
+        fun confirmed(events: List<SportsEvent>): List<SportsEvent> =
+            events.map { if (it.restoredScore) it.copy(restoredScore = false) else it }
 
         fun label(seconds: Int): String = when {
             seconds <= 0 -> sportsText(R.string.sportsui_delay_off)

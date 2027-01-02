@@ -247,6 +247,7 @@ internal fun MuiGuide(
     var selected by remember { mutableStateOf<Pair<LiveChannel, EpgProgram?>?>(null) }
     // The group list on the left is showing (see openGroups below).
     var groupsOpen by remember { mutableStateOf(false) }
+    val groupsOpening = remember { MuiGroupsOpening() }
     val startKey = remember(playingKey, channels) {
         playingKey?.takeIf { k -> channels.any { it.key == k } } ?: channels.firstOrNull()?.key
     }
@@ -686,6 +687,7 @@ internal fun MuiGuide(
     // Opening the list can unfold a playlist first: look the group up in the rows as they are by then.
     val latestGroupRows by androidx.compose.runtime.rememberUpdatedState(lazyGroupRows)
     fun openGroups() {
+        if (groupsOpen && groupsOpening.busy) return // Left again while the list is still on its way in
         // Already showing (the highlight was taken away by a menu or panel): just bring the highlight back into it.
         if (!groupsOpen) {
             openedOn = groupId
@@ -694,29 +696,23 @@ internal fun MuiGuide(
             groupsOpen = true
         }
         scope.launch {
-            repeat(2) { withFrameNanos { } }
-            // Search sits above the group list. While filtering, no list row owns groupReq.
-            val selectedIndex = muiSelectedIndex(latestGroupRows.value, groupId, groups)
-            val target = if (selectedIndex < 0) groupSearchReq else groupReq
-            val at = selectedIndex.coerceAtLeast(0)
-            if (groupListState.layoutInfo.visibleItemsInfo.none { it.index == at }) runCatching { groupListState.scrollToItem((at - 3).coerceAtLeast(0)) }
-            repeat(8) {
-                withFrameNanos { }
-                if (runCatching { target.requestFocus() }.getOrDefault(false)) return@launch
-                delay(30)
+            val landed = groupsOpening.land(groupListState, { groupsOpen }) {
+                // Search sits above the group list. While filtering, no list row owns groupReq.
+                val at = muiSelectedIndex(latestGroupRows.value, groupId, groups)
+                at.coerceAtLeast(0) to if (at < 0) groupSearchReq else groupReq
             }
             // The list never got the highlight: put it away rather than leave it showing with no way into it.
-            groupsOpen = false
+            if (!landed) groupsOpen = false
         }
     }
     // The list showing while the highlight is on the shows (after a menu or panel, or a settings change moved it):
-    // put the list away, so it never stays stuck open beside the guide.
-    LaunchedEffect(groupsOpen, rowsFocused) {
+    // put the list away, so it never stays stuck open beside the guide. Not while it is still opening.
+    LaunchedEffect(groupsOpen, rowsFocused, groupsOpening.busy) {
         if (!rowsFocused || groupsOpen) {
             steps.cancel()
             titlePace.reset()
         }
-        if (!groupsOpen || !rowsFocused) return@LaunchedEffect
+        if (!groupsOpen || !rowsFocused || groupsOpening.busy) return@LaunchedEffect
         delay(400)
         groupsOpen = false
     }

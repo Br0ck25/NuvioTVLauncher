@@ -215,4 +215,5 @@
     <string name="iptv_od_err_link">A forrás HTTP %1$d választ adott. Válaszd ki újra a forrást az új hivatkozáshoz.</string>
     <string name="iptv_od_err_transfer">Megszakadt a kapcsolat. Próbáld újra a letöltést, vagy válassz másik forrást.</string>
     <string name="iptv_od_err_write">A letöltés nem menthető. Ellenőrizd a szabad helyet, és csatlakoztasd újra a meghajtót vagy a hálózati mappát.</string>
+    <string name="iptv_od_remove_not_connected">Ez a meghajtó nincs csatlakoztatva. A cím lekerül a listádról. Ha a fájl még a meghajtón van, ott marad.</string>
 </resources>

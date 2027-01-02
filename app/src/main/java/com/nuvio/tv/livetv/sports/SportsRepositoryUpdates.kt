@@ -291,7 +291,8 @@ internal suspend fun SportsRepository.updateOnce(now: Long, only: String? = null
                         }
                         if (direct && askDays.size == days.size) fullAt[l.id] = now
                         // Same answer as last time (or the shared file hasn't changed): nothing to read or save.
-                        if (raws == null || sameAsLast("sb|" + l.id, raws) && leagueData.value[l.id] != null) null
+                        // Saved games still need their first read, unless the whole shared copy is unchanged.
+                        if (raws == null || sameAsLast("sb|" + l.id, raws) && leagueData.value[l.id]?.events?.none { it.restoredScore } == true) null
                         else withContext(if (direct) Dispatchers.IO else com.nuvio.tv.livetv.data.BackgroundWork.quiet) {
                             raws.flatMap { raw -> sportsCatching { SportsFeeds.parseScoreboard(l, raw) }.getOrElse { emptyList() } }
                                 .distinctBy { it.id }
@@ -303,8 +304,13 @@ internal suspend fun SportsRepository.updateOnce(now: Long, only: String? = null
                 r.onSuccess { parsed ->
                     lastScoreFailureAt.remove(l.id)
                     if (parsed == null) {
-                        checkedAt[l.id] = System.currentTimeMillis()
-                        scoresReadAt[l.id] = System.currentTimeMillis()
+                        val at = System.currentTimeMillis()
+                        leagueData.update { m ->
+                            val old = m[l.id]?.takeIf { d -> d.events.any { it.restoredScore } } ?: return@update m
+                            m + (l.id to LeagueData(SportsScoreDelay.confirmed(old.events), at, null))
+                        }
+                        checkedAt[l.id] = at
+                        scoresReadAt[l.id] = at
                         touch(File(dir, "sb_${safe(l.id)}.json"))
                         same.incrementAndGet()
                         return@onSuccess

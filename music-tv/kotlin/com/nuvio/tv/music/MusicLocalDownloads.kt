@@ -51,7 +51,7 @@ import com.nuvio.tv.R
 import androidx.compose.ui.semantics.Role
 import com.nuvio.tv.mobile.mobileHold
 import com.nuvio.tv.mobile.rememberIsMobileView
-import com.nuvio.tv.livetv.mui.MuiConfirmDialog
+import com.nuvio.tv.livetv.ondemand.MuiRemoveDownloadDialog
 import com.nuvio.tv.livetv.ondemand.PlaylistDownloadFolderPicker
 import com.nuvio.tv.livetv.ondemand.activeDownloadProfile
 import com.nuvio.tv.livetv.ondemand.vodDownloads
@@ -286,11 +286,10 @@ private fun DownloadedCard(shown: Downloaded, onPlay: (List<Song>, Int) -> Unit,
             }
         },
     )
-    if (confirmRemove) MuiConfirmDialog(
-        title = stringResource(R.string.iptv_od_remove_download),
+    if (confirmRemove) MuiRemoveDownloadDialog(
+        profile, songs.mapNotNull { it.file?.id },
         message = if (shown is DownloadedAlbum) stringResource(R.string.music_dl_remove_album, songs.size, title) else title,
-        confirmLabel = stringResource(R.string.iptv_od_remove_download),
-        onConfirm = { confirmRemove = false; songs.forEach { MusicDownloads.remove(it.videoId) } },
+        onConfirm = { confirmRemove = false; songs.forEach { MusicDownloads.remove(it.videoId, asked = true) } },
         onClose = { confirmRemove = false },
     )
 }

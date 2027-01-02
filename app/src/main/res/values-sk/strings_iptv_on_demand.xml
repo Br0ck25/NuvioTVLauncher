@@ -215,4 +215,5 @@
     <string name="iptv_od_err_link">Zdroj vrátil HTTP %1$d. Vyberte zdroj znova, aby ste získali nový odkaz.</string>
     <string name="iptv_od_err_transfer">Spojenie sa prerušilo. Zopakujte sťahovanie alebo vyberte iný zdroj.</string>
     <string name="iptv_od_err_write">Stiahnutý súbor sa nepodarilo uložiť. Skontrolujte voľné miesto a znova pripojte disk alebo sieťový priečinok.</string>
+    <string name="iptv_od_remove_not_connected">Tento disk nie je pripojený. Titul sa odstráni z vášho zoznamu. Ak je súbor stále na disku, zostane tam.</string>
 </resources>

@@ -390,7 +390,7 @@ internal fun SportsRepository.readSavedLeague(l: League, now: Long): LeagueData?
         val at = maxOf(savedAt, file.lastModified())
         if (now - at > 2 * DAY) return@runCatching null
         // Saved a while ago: counts as old, so it's checked again when wanted.
-        LeagueData(games, at, null)
+        LeagueData(games.map { it.copy(restoredScore = true) }, at, null)
     }.getOrNull()
 }
 /** TheSportsDB's TV listings as last saved: on their own, so the rest needn't wait for them (1.4 s on a Shield). */

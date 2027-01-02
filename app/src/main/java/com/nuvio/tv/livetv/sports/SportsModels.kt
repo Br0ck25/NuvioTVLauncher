@@ -174,6 +174,8 @@ data class SportsEvent(
     val round: Int? = null,
     /** The week number when the subtitle contains "Week N" (ESPN games). */
     val week: Int? = null,
+    /** From the saved scoreboard, not read since the app started. Never saved itself. */
+    val restoredScore: Boolean = false,
 ) {
     val sides: List<Side> get() = listOfNotNull(away, home)
     val hasScore: Boolean get() = (state == GameState.LIVE || state == GameState.POST) && sides.size == 2 && sides.all { !it.score.isNullOrBlank() }

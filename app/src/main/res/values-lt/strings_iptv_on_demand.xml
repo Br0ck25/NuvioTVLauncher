@@ -215,4 +215,5 @@
     <string name="iptv_od_err_link">Šaltinis grąžino HTTP %1$d. Pasirinkite šaltinį dar kartą, kad gautumėte naują nuorodą.</string>
     <string name="iptv_od_err_transfer">Ryšys nutrūko. Bandykite atsisiųsti iš naujo arba pasirinkite kitą šaltinį.</string>
     <string name="iptv_od_err_write">Atsisiuntimo išsaugoti nepavyko. Patikrinkite laisvą vietą ir iš naujo prijunkite diską ar tinklo aplanką.</string>
+    <string name="iptv_od_remove_not_connected">Šis diskas neprijungtas. Pavadinimas bus pašalintas iš jūsų sąrašo. Jei failas vis dar yra diske, jis ten ir liks.</string>
 </resources>

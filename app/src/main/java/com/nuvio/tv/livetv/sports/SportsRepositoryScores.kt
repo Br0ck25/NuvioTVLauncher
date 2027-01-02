@@ -125,7 +125,7 @@ internal fun SportsRepository.watchDelayedScores() {
             val now = list.associateBy { it.id }
             if (scoreDelayMs.value > 0 && before.isNotEmpty()) {
                 runCatching { rebuildLiveScores() }
-                list.filter { ev -> before[ev.id].let { it != null && it !== ev && (it.sides != ev.sides || it.state != ev.state) } }
+                list.filter { ev -> SportsScoreDelay.alertChanged(before[ev.id], ev) }
                     .groupBy { it.leagueId }
                     .forEach { (leagueId, changed) ->
                         val league = SportsCatalog.league(leagueId) ?: return@forEach

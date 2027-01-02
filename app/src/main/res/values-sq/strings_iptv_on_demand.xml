@@ -215,4 +215,5 @@
     <string name="iptv_od_err_link">Burimi ktheu HTTP %1$d. Zgjidh burimin përsëri për një lidhje të re.</string>
     <string name="iptv_od_err_transfer">Lidhja u ndërpre. Provo shkarkimin sërish ose zgjidh një burim tjetër.</string>
     <string name="iptv_od_err_write">Shkarkimi nuk u ruajt dot. Kontrollo hapësirën e lirë dhe rilidh diskun ose dosjen e rrjetit.</string>
+    <string name="iptv_od_remove_not_connected">Ky disk nuk është i lidhur. Titulli do të hiqet nga lista jote. Nëse skedari është ende në disk, ai mbetet aty.</string>
 </resources>

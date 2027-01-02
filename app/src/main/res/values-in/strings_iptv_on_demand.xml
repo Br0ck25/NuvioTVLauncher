@@ -215,4 +215,5 @@
     <string name="iptv_od_err_link">Sumber mengembalikan HTTP %1$d. Pilih sumber lagi untuk mendapat tautan baru.</string>
     <string name="iptv_od_err_transfer">Koneksi terputus. Coba unduh ulang atau pilih sumber lain.</string>
     <string name="iptv_od_err_write">Unduhan tidak dapat disimpan. Periksa ruang kosong dan sambungkan ulang drive atau folder jaringan.</string>
+    <string name="iptv_od_remove_not_connected">Drive ini tidak tersambung. Judul akan dihapus dari daftar Anda. Jika file masih ada di drive, file tetap di sana.</string>
 </resources>

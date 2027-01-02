@@ -215,4 +215,5 @@
     <string name="iptv_od_err_link">Izvor je vratio HTTP %1$d. Ponovo odaberi izvor za novu link.</string>
     <string name="iptv_od_err_transfer">Veza je prekinuta. Ponovi preuzimanje ili odaberi drugi izvor.</string>
     <string name="iptv_od_err_write">Preuzimanje nije sačuvano. Proveri slobodni prostor i ponovo spoji disk ili mrežnu mapu.</string>
+    <string name="iptv_od_remove_not_connected">Ovaj disk nije povezan. Naslov će biti uklonjen sa vaše liste. Ako je fajl i dalje na disku, ostaće tamo.</string>
 </resources>
