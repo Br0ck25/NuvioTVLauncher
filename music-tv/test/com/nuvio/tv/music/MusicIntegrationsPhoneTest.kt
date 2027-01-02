@@ -18,8 +18,6 @@ import com.nuvio.tv.ui.testing.TabletPill
 import com.nuvio.tv.ui.testing.assertTapsFit
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.youtube.AccountScope
-import com.nuvio.tv.youtube.YouTubeAccountState
-import com.nuvio.tv.youtube.YouTubeAccountViewModel
 import dagger.hilt.internal.GeneratedComponent
 import dagger.hilt.internal.GeneratedComponentManager
 import io.mockk.every
@@ -56,7 +54,7 @@ class MusicScreenTestApp : Application(), GeneratedComponentManager<Any> {
     override fun generatedComponent(): Any = component
 }
 
-/** Integrations inside the Music page on an upright phone: it starts at the top, with Spotify first. */
+/** Settings › Music › Integrations on an upright phone: it starts at the top, with Spotify first. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34], qualifiers = "w411dp-h924dp-port-xhdpi", application = MusicScreenTestApp::class)
@@ -86,11 +84,8 @@ class MusicIntegrationsPhoneTest {
     private fun settle() = repeat(8) { compose.mainClock.advanceTimeBy(100); Thread.sleep(10); compose.waitForIdle() }
 
     @Test fun `the page starts at the top, with Spotify first`() {
-        val music = mockk<MusicViewModel>(relaxed = true) { every { state } returns MutableStateFlow(MusicUiState()) }
-        val account = mockk<YouTubeAccountViewModel>(relaxed = true) { every { state } returns MutableStateFlow(YouTubeAccountState()) }
-        MusicLaunch.openIntegrations()
         compose.mainClock.autoAdvance = false
-        compose.setContent { NuvioTheme { if (shown) MusicScreen(music, account) {} } }
+        compose.setContent { NuvioTheme { if (shown) MusicIntegrationsInSettings({}, {}) } }
         settle()
         touch.picture(compose, "phone integrations")
         fun top(text: String) = compose.onAllNodesWithText(text, ignoreCase = true).onFirst().getUnclippedBoundsInRoot().top

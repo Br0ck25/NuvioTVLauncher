@@ -149,7 +149,7 @@ internal class SettingsScreenHarness(
     @Composable
     fun Content() {
         val context = LocalContext.current
-        val access = remember { MediaAccess(1, MusicSession(context, 1), openVideos = {}) }
+        val access = remember { MediaAccess(1, MusicSession(context, 1), openVideos = {}, openMusic = { opened += "music" }, openMusicIntegrations = { opened += "music_integrations" }) }
         NuvioTheme(appTheme = AppTheme.OCEAN, settingsUiStyle = style, launcherSkin = skin) {
             CompositionLocalProvider(
                 LocalViewModelStoreOwner provides owner,

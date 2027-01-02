@@ -671,6 +671,7 @@ Everything since 1.3.0-beta.3.
 - Moving an app with the button held down keeps it on screen and takes it as far as you hold. It used to vanish from the row and come back only a place or two away.
 - Sports: when a league's teams can't be loaded, the follow page says so and has Try Again. It used to say the league had no teams, for up to a week.
 - Google TV: Gemini's answers stay on screen. With the Home button override on, Nuvio opened over them.
+- Settings: Integrations under Music opens on a page of its own in Settings, and Back returns to Settings. It used to take you to the Music page.
 
 ## 1.3.0-beta.3
 

@@ -22,6 +22,7 @@ import com.nuvio.tv.domain.model.SettingsUiStyle
 import androidx.test.core.app.ApplicationProvider
 import com.nuvio.tv.launcher.SettingsCategoryLaunch
 import com.nuvio.tv.livetv.thumbs.SeekThumbSettings
+import com.nuvio.tv.ui.components.picture
 import com.nuvio.tv.ui.testing.assertNothingCutOff
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -147,6 +148,17 @@ class SettingsScreenTest {
         press(Key.DirectionCenter)
         assertEquals(1, harness.opened.size)
         assertTrue(harness.opened.single().startsWith("look_piece/TITLE_PAGES?title="))
+    }
+
+    @Test fun `Music's Integrations opens over Settings, not in the Music page`() {
+        val harness = SettingsScreenHarness()
+        open(SettingsCategory.MUSIC, harness)
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.waitForIdle()
+        compose.picture("tv settings music")
+        compose.onNode(isFocused()).assert(hasText("Integrations"))
+        press(Key.DirectionCenter)
+        assertEquals(listOf("music_integrations"), harness.opened)
     }
 
     @Test fun `Integrations opens on tracking and comes back to the service that was opened`() {

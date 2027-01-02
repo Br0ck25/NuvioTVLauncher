@@ -174,6 +174,8 @@ sealed class Screen(val route: String) {
     data object YouTube : Screen("youtube")
     /** YouTube Music browsing and the audio-first player. */
     data object Music : Screen("music")
+    /** Music's Integrations, over Settings. */
+    data object MusicIntegrations : Screen("music_integrations")
     /** Installed apps. */
     data object Apps : Screen("apps")
     data object PlaylistDownloads : Screen("playlist_downloads") {

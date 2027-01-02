@@ -170,14 +170,11 @@ fun MusicScreen(
     val partyPage = com.nuvio.tv.mobile.rememberIsMobileView()
     fun openParty() { if (partyPage || !MusicPartyManager.state.value.running) { showNowPlaying = false; showParty = true } else { showParty = false; showNowPlaying = true } }
     LaunchedEffect(party.running) { if (party.running && showParty) openParty() }
-    var showWebDav by remember { mutableStateOf(false) }
-    var showIntegrations by remember { mutableStateOf(MusicLaunch.takeIntegrations()) }
-    var showSources by remember { mutableStateOf(false) }
+    /** Integrations, or the page of it that is open. */
+    var servicePage by remember { mutableStateOf<MusicServicePage?>(null) }
     val gemini by MusicGemini.state.collectAsState()
     val geminiOn by MusicGeminiSettings.state.collectAsState()
     LaunchedEffect(Unit) { MusicGemini.init(context) }
-    var showNavidrome by remember { mutableStateOf(false) }
-    var showEmby by remember { mutableStateOf(false) }
     var showAccount by remember { mutableStateOf(false) }
     var lastAccountKey by rememberSaveable { mutableStateOf<String?>(null) }
     var openPlaylistId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -254,7 +251,7 @@ fun MusicScreen(
         if (account.signedIn || recents.isNotEmpty() || playlists.isNotEmpty() || liked.isNotEmpty()) MusicFirstRun.markSeen(context)
         else showWelcome = true
     }
-    val connectSpotify = rememberSpotifySignIn { showIntegrations = true }
+    val connectSpotify = rememberSpotifySignIn { servicePage = MusicServicePage.INTEGRATIONS }
     val spotify by MusicSpotify.state.collectAsState()
     LaunchedEffect(Unit) { MusicSpotify.refresh(context) }
     LaunchedEffect(state.tab) { if (state.tab == MusicTab.LIBRARY) MusicSpotify.refresh(context, olderThanMs = MusicSpotifyStore.LIBRARY_FRESH_MS) }
@@ -324,11 +321,7 @@ fun MusicScreen(
         openPlaylistId = null
         fromLibrary = false
         cardPage = null
-        showIntegrations = false
-        showWebDav = false
-        showSources = false
-        showNavidrome = false
-        showEmby = false
+        servicePage = null
         // Leave a mood/genre detail instead of keeping it as a hidden overlay that would
         // swallow the first Back press on the new tab.
         if (state.explore.selected != null) viewModel.closeMood()
@@ -391,7 +384,7 @@ fun MusicScreen(
     if (inBar) {
         MusicBarPages(state.tab, searching = search.expanded || state.tab == MusicTab.SEARCH) { tab ->
             if (tab != MusicTab.SEARCH) { search.collapse(); selectTab(tab) } else {
-                if (showIntegrations || showSources || showWebDav || showNavidrome || showEmby) selectTab(state.tab) // These have no line for the box
+                if (servicePage != null) selectTab(state.tab) // These have no line for the box
                 search.open()
             }
         }
@@ -399,8 +392,7 @@ fun MusicScreen(
 
     val musicOverlayOpen = showNowPlaying || state.detail.open ||
         state.explore.selected != null || openPlaylistId != null || cardPage != null ||
-        showSettings || showParty || showWebDav ||
-        showIntegrations || showSources || showNavidrome || showEmby || showAccount
+        showSettings || showParty || servicePage != null || showAccount
 
     // Re-anchor focus to the selected top tab whenever the tab changes or an overlay closes.
     // Without this, tapping a tab (which does not move focus) or closing Integrations leaves
@@ -464,10 +456,7 @@ fun MusicScreen(
             // Integrations (Last.fm, music sources, your own server) live in ⚙ now, not in the tab row.
             onOpenIntegrations = {
                 showSettings = false
-                showIntegrations = true
-                showWebDav = false
-                showNavidrome = false
-                showEmby = false
+                servicePage = MusicServicePage.INTEGRATIONS
             },
             first = { focus ->
                 val openAccount = { showSettings = false; showNowPlaying = false; showAccount = true }
@@ -493,8 +482,7 @@ fun MusicScreen(
         } } else null
         com.nuvio.tv.mobile.MobileFootedPage(player) { Column(Modifier.fillMaxSize()) {
             // Upright, these pages have only their own name and Back at the top.
-            val servicePage = showIntegrations || showSources || showWebDav || showNavidrome || showEmby
-            if (!(servicePage && rememberIsMobileView())) MusicTopNavigation(
+            if (!(servicePage != null && rememberIsMobileView())) MusicTopNavigation(
                 selectedTab = state.tab,
                 onTabSelected = ::selectTab,
                 playback = playback,
@@ -536,68 +524,12 @@ fun MusicScreen(
                 }
             }
             Box(Modifier.underTopLine().weight(1f).fillMaxWidth().musicPageEdges { (state.tab != MusicTab.SEARCH && topNavFocus.tryRequestFocus()) || search.iconFocus.tryRequestFocus() }) {
-                if (servicePage) when {
-                    showWebDav -> MusicWebDavScreen(
-                        onClose = {
-                            showWebDav = false
-                            showIntegrations = true
-                        },
-                        onPlay = { songs, index ->
-                            showWebDav = false
-                            showIntegrations = false
-                            MusicPlayer.playQueue(songs, index)
-                            played()
-                        }
-                    )
-                    showNavidrome -> MusicNavidromeScreen(
-                        onClose = {
-                            showNavidrome = false
-                            showIntegrations = true
-                        },
-                        onPlay = { songs, index ->
-                            showNavidrome = false
-                            showIntegrations = false
-                            MusicPlayer.playQueue(songs, index)
-                            played()
-                        }
-                    )
-                    showEmby -> MusicEmbyScreen(
-                        onClose = {
-                            showEmby = false
-                            showIntegrations = true
-                        },
-                        onPlay = { songs, index ->
-                            showEmby = false
-                            showIntegrations = false
-                            MusicPlayer.playQueue(songs, index)
-                            played()
-                        }
-                    )
-                    showSources -> MusicSourcesScreen(
-                        onClose = {
-                            showSources = false
-                            showIntegrations = true
-                        }
-                    )
-                    else -> MusicIntegrationsScreen(
-                        onClose = { showIntegrations = false },
-                        onOpenWebDav = {
-                            showIntegrations = false
-                            showWebDav = true
-                        },
-                        onOpenNavidrome = {
-                            showIntegrations = false
-                            showNavidrome = true
-                        },
-                        onOpenEmby = {
-                            showIntegrations = false
-                            showEmby = true
-                        },
-                        onOpenSources = {
-                            showIntegrations = false
-                            showSources = true
-                        }
-                    )
+                val service = servicePage
+                if (service != null) {
+                    MusicIntegrationsPages(service, onPage = { servicePage = it }) { songs, index ->
+                        MusicPlayer.playQueue(songs, index)
+                        played()
+                    }
                 } else places.Show(pages.last()) { when {
                     state.detail.open -> MusicDetailScreen(
                         state = state.detail,
