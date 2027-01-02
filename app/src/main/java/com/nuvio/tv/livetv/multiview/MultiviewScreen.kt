@@ -99,7 +99,7 @@ fun MultiviewScreen(
     val profileExitRequested = remember { booleanArrayOf(false) }
     val latestOnBack by rememberUpdatedState(onBack)
     // Channels set aside with "Add to Multiview" (or the play bar's Multiview button).
-    val queued = remember { MultiviewQueue.take() }
+    val queued = remember { if (restore == null) PaneVideos.newVisit(); MultiviewQueue.take() }
     val openingChannel = remember { MultiviewQueue.takePrimary(openingProfile) }
     val request = remember { if (startOnSports) SportsWatchLaunch.take() else null }
     val originalKey = remember {
@@ -164,8 +164,10 @@ fun MultiviewScreen(
             ),
             mayPlayChannel = { channel ->
                 viewModel.activeProfileId.value == openingProfile &&
-                    (viewModel.allowedChannels.value.any { it == channel } || sportsRef[0]?.mayPlay(channel) == true)
+                    (viewModel.allowedChannels.value.any { it == channel } || sportsRef[0]?.mayPlay(channel) == true ||
+                        (channel.isPaneVideo && PaneVideos.find(openingProfile, channel.key) != null))
             },
+            profileId = openingProfile,
             autoReconnect = { viewModel.autoReconnect.value },
             findBackup = { paneId, failed, tried -> backupRef[0]?.invoke(paneId, failed, tried) })
     }
@@ -173,17 +175,26 @@ fun MultiviewScreen(
     val soundPaused = state.isForeground && state.panes.any { it.channelKey != null } && !state.hasAudioFocus
     val allowedChannels by viewModel.allowedChannels.collectAsStateWithLifecycle()
     // Playlist channels plus what Sports adds (its own sources), for validating and showing the panes.
-    val validChannels = remember(allowedChannels, sportsAllowed) {
-        if (sportsAllowed.isEmpty()) allowedChannels else (allowedChannels + sportsAllowed).distinctBy { it.key }
+    // The films and videos picked so far, which panes show too.
+    val knownVideos by PaneVideos.all.collectAsStateWithLifecycle()
+    val paneVideos = remember(knownVideos) { knownVideos[openingProfile].orEmpty().values.map(PaneVideo::asChannel) }
+    val validChannels = remember(allowedChannels, sportsAllowed, paneVideos) {
+        val channels = if (sportsAllowed.isEmpty()) allowedChannels else (allowedChannels + sportsAllowed).distinctBy { it.key }
+        channels + paneVideos
     }
     fun validNow(): List<LiveChannel> {
         val extra = sportsRef[0]?.allowedChannels?.value.orEmpty()
         val live = viewModel.allowedChannels.value
-        return if (extra.isEmpty()) live else (live + extra).distinctBy { it.key }
+        val videos = PaneVideos.all.value[openingProfile].orEmpty().values.map(PaneVideo::asChannel)
+        return (if (extra.isEmpty()) live else (live + extra).distinctBy { it.key }) + videos
     }
     val pickerGroups by viewModel.pickerGroups.collectAsStateWithLifecycle()
     var pickerGroup by remember { mutableStateOf(restore?.group) }
-    var sportsMode by remember { mutableStateOf(startOnSports || restore?.sportsMode == true) }
+    var tab by remember { mutableStateOf(if (startOnSports || restore?.sportsMode == true) MultiviewTab.SPORTS else MultiviewTab.CHANNELS) }
+    val sportsMode = tab == MultiviewTab.SPORTS
+    var videosUsed by remember { mutableStateOf(false) }
+    val videos = rememberMultiviewVideos(videosUsed)
+    KeepNuTubeReady(paneVideos.any { PaneVideo.isNuTube(it.key) })
     val paneEvents = remember {
         mutableStateMapOf<Int, String>().apply {
             restore?.events?.let { putAll(it) }
@@ -273,7 +284,8 @@ fun MultiviewScreen(
             leaveChangedProfile()
             return
         }
-        val selected = session.returnPane()
+        // Live TV's full screen plays channels: from a film or video, leaving goes back to where Multiview was opened.
+        val selected = session.returnPane()?.takeUnless { PaneVideo.isKey(session.state.value.panes[it].channelKey) }
         val channelKey = selected?.let { session.state.value.panes[it].channelKey } ?: originalKey
         val eventId = (if (selected != null) paneEvents[selected] else originalEvent)
             ?: games.firstOrNull { game -> game.channels.any { it.channel.key == channelKey } }?.event?.id
@@ -333,7 +345,7 @@ fun MultiviewScreen(
             leaveChangedProfile()
         }
     }
-    LaunchedEffect(allowedChannels, sportsAllowed) {
+    LaunchedEffect(allowedChannels, sportsAllowed, paneVideos) {
         if (profileExitRequested[0] || viewModel.activeProfileId.value != openingProfile) return@LaunchedEffect
         // Includes parental and visibility filtering; refreshes changed source details by key.
         session.validateAllowedChannels(validChannels)
@@ -349,6 +361,7 @@ fun MultiviewScreen(
         val assigned = initialChannels.assignReady { pane, key ->
             val channel = allowedChannels.firstOrNull { it.key == key }
                 ?: sportsAllowed.firstOrNull { it.key == key }?.takeIf { sports?.mayPlay(it) == true }
+                ?: paneVideos.firstOrNull { it.key == key }
                 ?: return@assignReady false
             session.assignChannel(pane, channel)
             val accepted = session.state.value.panes.getOrNull(pane)?.channelKey == key
@@ -515,6 +528,14 @@ fun MultiviewScreen(
                 if (event.type == KeyEventType.KeyUp) wakeKey = null
                 if (swallow) return@onPreviewKeyEvent true
             }
+            val steer = multiviewSteerKey(event.key)
+            if (steer != null && state.panes.getOrNull(state.focusedPane)?.isSteerable == true) {
+                if (event.type == KeyEventType.KeyDown) when (steer) {
+                    0L -> if (event.nativeKeyEvent.repeatCount == 0) session.togglePause(state.focusedPane)
+                    else -> session.seekBy(state.focusedPane, steer)
+                }
+                return@onPreviewKeyEvent true
+            }
             if (event.key == Key.Menu) {
                 if (event.type == KeyEventType.KeyDown) {
                     editedPane = state.focusedPane
@@ -553,6 +574,9 @@ fun MultiviewScreen(
                         },
                         audible = pane.id == state.focusedPane && state.hasAudioFocus,
                         logo = logo,
+                        line = pane.channelKey?.takeIf(PaneVideo::isKey)?.let { key ->
+                            (PaneVideos.episode(openingProfile, key) ?: knownVideos[openingProfile]?.get(key))?.line?.takeIf(String::isNotBlank)
+                        },
                         show = pane.channelKey?.let { paneShows[it] },
                         now = clock,
                         use24h = use24h,
@@ -563,7 +587,13 @@ fun MultiviewScreen(
                                 else -> stringResource(R.string.iptv_bar_mv_try_next_more, it.first().channel.name, it.size - 1)
                             }
                         },
-                        emptyHint = if (sportsMode) stringResource(R.string.iptv_bar_mv_pick_game) else stringResource(R.string.iptv_bar_mv_pick_channel),
+                        emptyHint = stringResource(
+                            when (tab) {
+                                MultiviewTab.SPORTS -> R.string.iptv_bar_mv_pick_game
+                                MultiviewTab.VIDEOS -> R.string.multiview_pick_video
+                                MultiviewTab.CHANNELS -> R.string.iptv_bar_mv_pick_channel
+                            }
+                        ),
                         modifier = Modifier.offset(availableWidth * rect.left, availableHeight * rect.top)
                             .width(availableWidth * (rect.right - rect.left))
                             .height(availableHeight * (rect.bottom - rect.top)).padding(if (isFull) 0.dp else 4.dp)
@@ -656,10 +686,11 @@ fun MultiviewScreen(
                 enabled = canToggleFullScreen) {
                 showFullScreen(if (fullPane != null) null else state.focusedPane)
             }
+            MultiviewSteerButtons(state.panes.getOrNull(state.focusedPane), { session.togglePause(state.focusedPane) }, { session.seekBy(state.focusedPane, it) })
             MultiviewChip(
                 stringResource(R.string.iptv_multiview_exit),
                 Modifier.focusRequester(exitFocus)
-                    .focusProperties { if (!canToggleFullScreen) left = editFocus },
+                    .focusProperties { if (!canToggleFullScreen && state.panes.getOrNull(state.focusedPane)?.isSteerable != true) left = editFocus },
                 onClick = ::exitMultiview,
             )
             MultiviewBarDivider()
@@ -706,15 +737,17 @@ fun MultiviewScreen(
             dockRight = multiviewPaneBounds(state.layout).firstOrNull { it.id == pane }
                 ?.let { (it.left + it.right) / 2f <= 0.5f } ?: true,
             optionsSource = allowedChannels,
-            groups = pickerGroups,
+            channelGroups = pickerGroups,
             channelsIn = viewModel::channelsIn,
             group = pickerGroup,
             onGroup = { pickerGroup = it },
-            sportsMode = sportsMode,
-            onSportsMode = { on ->
-                if (on) sportsUsed = true
-                sportsMode = on
+            tab = tab,
+            onTab = {
+                if (it == MultiviewTab.SPORTS) sportsUsed = true
+                if (it == MultiviewTab.VIDEOS) videosUsed = true
+                tab = it
             },
+            videos = videos,
             rows = sportsRows,
             filters = sportsFilters,
             filterKey = sportsFilterKey,
@@ -750,8 +783,11 @@ fun MultiviewScreen(
                 // Recheck against current permissions when OK is pressed, even during a search.
                 if (viewModel.activeProfileId.value != openingProfile) { leaveChangedProfile(); editorOpen = false }
                 else {
-                    viewModel.allowedChannels.value.firstOrNull { it.key == option.key }
-                        ?.let {
+                    val picked = if (PaneVideo.isKey(option.key)) videos?.video(option.key)?.let { video ->
+                        PaneVideos.playAgain(openingProfile, video.key)
+                        PaneVideos.remember(openingProfile, video)
+                    } else viewModel.allowedChannels.value.firstOrNull { it.key == option.key }
+                    picked?.let {
                             initialChannels.cancel(editedPane)
                             paneEvents.remove(editedPane)
                             session.assignChannel(editedPane, it)
@@ -764,7 +800,10 @@ fun MultiviewScreen(
                 paneEvents.remove(editedPane)
                 session.clearPane(editedPane)
             },
-            onRetry = { session.retryPane(editedPane) },
+            onRetry = {
+                state.panes.getOrNull(editedPane)?.channelKey?.let { PaneVideos.playAgain(openingProfile, it) }
+                session.retryPane(editedPane)
+            },
             onMakePrimary = if (state.layout.hasLargePrimary && pane != 0 &&
                 state.panes.getOrNull(pane)?.channelKey != null) {
                 { makePrimary(pane) }

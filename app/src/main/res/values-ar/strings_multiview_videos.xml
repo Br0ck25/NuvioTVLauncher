@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="multiview_add_something">إضافة قناة أو فيديو</string>
+    <string name="multiview_pick_video">OK لاختيار فيلم أو مسلسل أو فيديو</string>
+    <string name="multiview_search_videos">البحث عن أفلام ومسلسلات وفيديوهات</string>
+    <string name="multiview_search_videos_hint">اكتب اسمًا للبحث في إضافاتك وOn Demand وnuTube.</string>
+    <string name="multiview_no_videos_found">لم يتم العثور على شيء.</string>
+    <string name="multiview_no_videos_yet">يظهر هنا ما تشاهده ومكتبتك وفيديوهات nuTube والتسجيلات. ويجد البحث كل ما عدا ذلك.</string>
+    <string name="multiview_video_ended">انتهى</string>
+    <string name="multiview_video_ended_hint">OK: اختيار شيء آخر · تشغيل: البدء من جديد</string>
+    <string name="multiview_torrent_only">هذا العنوان متاح كتورنت فقط، ولا يستطيع العرض المتعدد تشغيله</string>
+    <string name="multiview_open_with">فتح العرض المتعدد (%1$d)</string>
+    <string name="multiview_video_added">تمت الإضافة إلى العرض المتعدد (%1$d من %2$d). لفتحه، اضغط مطولًا على OK فوق أي عنوان.</string>
+    <string name="multiview_queue_full">العرض المتعدد ممتلئ. افتحه لتغيير ما يُعرض.</string>
+</resources>

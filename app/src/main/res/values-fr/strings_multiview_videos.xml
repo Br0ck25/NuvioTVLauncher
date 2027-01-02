@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="multiview_add_something">Ajouter une chaîne ou une vidéo</string>
+    <string name="multiview_pick_video">OK pour choisir un film, une série ou une vidéo</string>
+    <string name="multiview_search_videos">Rechercher des films, séries et vidéos</string>
+    <string name="multiview_search_videos_hint">Saisissez un nom pour chercher dans vos extensions, À la demande et nuTube.</string>
+    <string name="multiview_no_videos_found">Aucun résultat.</string>
+    <string name="multiview_no_videos_yet">Ici s\'affichent ce que vous regardez, votre bibliothèque, les vidéos nuTube et les enregistrements. La recherche trouve tout le reste.</string>
+    <string name="multiview_video_ended">Terminé</string>
+    <string name="multiview_video_ended_hint">OK : choisir autre chose · Lecture : recommencer</string>
+    <string name="multiview_torrent_only">Ce titre n\'existe qu\'en torrent, que Multivue ne peut pas lire</string>
+    <string name="multiview_open_with">Ouvrir Multivue (%1$d)</string>
+    <string name="multiview_video_added">Ajouté à Multivue (%1$d sur %2$d). Pour l\'ouvrir, maintenez OK sur un titre.</string>
+    <string name="multiview_queue_full">Multivue est plein. Ouvrez-le pour changer ce qui est lu.</string>
+</resources>

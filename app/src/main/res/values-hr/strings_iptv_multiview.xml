@@ -55,12 +55,10 @@
     <string name="iptv_multiview_hint_channels">OK: otvori ili reproduciraj u O%1$d · Lijevo: sklopi · Natrag: zatvori</string>
     <string name="iptv_multiview_paused">Pauzirano</string>
     <string name="iptv_multiview_sound_pane">Zvuk: O%1$d</string>
-    <string name="iptv_multiview_queue_full">Višestruki prikaz već ima %1$d kanala. Otvori Višestruki prikaz da ih promijeniš.</string>
     <string name="iptv_multiview_queue_already">Već u Višestrukom prikazu (%1$d od %2$d).</string>
     <string name="iptv_multiview_queue_added">Dodano u Višestruki prikaz (%1$d od %2$d). Otvori Višestruki prikaz iz gornjeg retka vodiča.</string>
     <string name="iptv_multiview_fetching_today_s_games_and_finding_their_channels">"Dohvaćam današnje utakmice i tražim njihove kanale. Prvi put može potrajati."</string>
     <string name="iptv_multiview_view_in_sports_hub_hint">"Otvori stranicu utakmice; Natrag vraća ovamo"</string>
-    <string name="iptv_multiview_add_a_channel">"Dodaj kanal"</string>
     <string name="iptv_multiview_replace_or_retry">"OK za zamjenu ili ponovni pokušaj u ovom prozoru"</string>
     <string name="iptv_multiview_hint_game">"OK: odaberi · Natrag: utakmice"</string>
     <string name="iptv_multiview_hint_sports">"OK: reproduciraj u P%1$d · Drži OK: više opcija · Natrag: zatvori"</string>

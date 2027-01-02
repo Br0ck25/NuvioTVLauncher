@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="multiview_add_something">Adaugă un canal sau un videoclip</string>
+    <string name="multiview_pick_video">OK pentru a alege un film, un serial sau un videoclip</string>
+    <string name="multiview_search_videos">Caută filme, seriale și videoclipuri</string>
+    <string name="multiview_search_videos_hint">Scrie un nume pentru a căuta în suplimente, în On Demand și pe nuTube.</string>
+    <string name="multiview_no_videos_found">Nu s-a găsit nimic.</string>
+    <string name="multiview_no_videos_yet">Aici apar ce urmărești, biblioteca ta, videoclipurile nuTube și înregistrările. Căutarea găsește tot restul.</string>
+    <string name="multiview_video_ended">S-a terminat</string>
+    <string name="multiview_video_ended_hint">OK: alege altceva · Redare: de la început</string>
+    <string name="multiview_torrent_only">Acest titlu este disponibil doar ca torrent, pe care Multivizualizarea nu îl poate reda</string>
+    <string name="multiview_open_with">Deschide Multivizualizarea (%1$d)</string>
+    <string name="multiview_video_added">Adăugat în Multivizualizare (%1$d din %2$d). Pentru a o deschide, ține apăsat OK pe orice titlu.</string>
+    <string name="multiview_queue_full">Multivizualizarea este plină. Deschide-o pentru a schimba ce se redă.</string>
+</resources>

@@ -55,12 +55,10 @@
     <string name="iptv_multiview_hint_channels">OK: P%1$d-এ খুলুন বা চালান · বামে: ভাঁজ করুন · Back: বন্ধ করুন</string>
     <string name="iptv_multiview_paused">বিরতি দেওয়া</string>
     <string name="iptv_multiview_sound_pane">সাউন্ড: P%1$d</string>
-    <string name="iptv_multiview_queue_full">মাল্টিভিউতে ইতিমধ্যে %1$dটি চ্যানেল আছে। বদলাতে মাল্টিভিউ খুলুন।</string>
     <string name="iptv_multiview_queue_already">ইতিমধ্যে মাল্টিভিউতে আছে (%2$d-এর মধ্যে %1$d)।</string>
     <string name="iptv_multiview_queue_added">মাল্টিভিউতে যোগ করা হয়েছে (%2$d-এর মধ্যে %1$d)। গাইডের উপরের সারি থেকে মাল্টিভিউ খুলুন।</string>
     <string name="iptv_multiview_fetching_today_s_games_and_finding_their_channels">"আজকের ম্যাচ আনা হচ্ছে ও চ্যানেল খোঁজা হচ্ছে। প্রথমবার একটু সময় লাগতে পারে।"</string>
     <string name="iptv_multiview_view_in_sports_hub_hint">"ম্যাচের পেজ খোলে; পিছনে চাপলে এখানে ফেরে"</string>
-    <string name="iptv_multiview_add_a_channel">"চ্যানেল যোগ করুন"</string>
     <string name="iptv_multiview_replace_or_retry">"এই প্যান বদলাতে বা আবার চেষ্টা করতে OK"</string>
     <string name="iptv_multiview_hint_game">"OK: বাছুন · পিছনে: ম্যাচ"</string>
     <string name="iptv_multiview_hint_sports">"OK: P%1$d-এ চালান · OK ধরে রাখুন: আরও অপশন · পিছনে: বন্ধ করুন"</string>

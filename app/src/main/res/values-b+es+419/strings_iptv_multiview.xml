@@ -15,7 +15,6 @@
     <string name="iptv_multiview_channel">"Canal"</string>
     <string name="iptv_multiview_fetching_today_s_games_and_finding_their_channels">"Buscando los partidos de hoy y sus canales. La primera vez puede tardar un momento."</string>
     <string name="iptv_multiview_view_in_sports_hub_hint">"Abre la página del partido; Atrás vuelve aquí"</string>
-    <string name="iptv_multiview_add_a_channel">"Agregar un canal"</string>
     <string name="iptv_multiview_replace_or_retry">"OK para cambiar o reintentar este panel"</string>
     <string name="iptv_multiview_hint_game">"OK: elegir · Atrás: partidos"</string>
     <string name="iptv_multiview_hint_sports">"OK: reproducir en P%1$d · Mantener OK: más opciones · Atrás: cerrar"</string>
@@ -74,6 +73,5 @@
     <string name="iptv_multiview_no_available_stream">"No hay una señal disponible para este partido ahora. Elige otro partido o revisa sus transmisiones en la página de Deportes."</string>
     <string name="iptv_multiview_hint_stream">"OK: ver esta señal en P%1$d · Atrás: partidos"</string>
     <string name="iptv_multiview_hint_channels">"OK: abrir o ver en P%1$d · Izquierda: plegar · Atrás: cerrar"</string>
-    <string name="iptv_multiview_queue_full">"Multivista ya tiene %1$d canales. Abre Multivista para cambiarlos."</string>
     <string name="iptv_multiview_queue_added">"Agregado a Multivista (%1$d de %2$d). Abre Multivista desde la fila superior de la guía."</string>
 </resources>

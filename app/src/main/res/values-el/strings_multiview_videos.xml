@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="multiview_add_something">Προσθήκη καναλιού ή βίντεο</string>
+    <string name="multiview_pick_video">OK για επιλογή ταινίας, σειράς ή βίντεο</string>
+    <string name="multiview_search_videos">Αναζήτηση ταινιών, σειρών και βίντεο</string>
+    <string name="multiview_search_videos_hint">Πληκτρολογήστε ένα όνομα για αναζήτηση στα πρόσθετά σας, στο On Demand και στο nuTube.</string>
+    <string name="multiview_no_videos_found">Δεν βρέθηκε τίποτα.</string>
+    <string name="multiview_no_videos_yet">Εδώ εμφανίζονται όσα βλέπετε, η βιβλιοθήκη σας, βίντεο του nuTube και εγγραφές. Η αναζήτηση βρίσκει όλα τα υπόλοιπα.</string>
+    <string name="multiview_video_ended">Τέλος</string>
+    <string name="multiview_video_ended_hint">OK: επιλογή άλλου · Αναπαραγωγή: από την αρχή</string>
+    <string name="multiview_torrent_only">Αυτός ο τίτλος διατίθεται μόνο ως torrent, που το Multiview δεν μπορεί να αναπαράγει</string>
+    <string name="multiview_open_with">Άνοιγμα Multiview (%1$d)</string>
+    <string name="multiview_video_added">Προστέθηκε στο Multiview (%1$d από %2$d). Για να το ανοίξετε, κρατήστε πατημένο το OK σε έναν τίτλο.</string>
+    <string name="multiview_queue_full">Το Multiview είναι γεμάτο. Ανοίξτε το για να αλλάξετε τι παίζει.</string>
+</resources>

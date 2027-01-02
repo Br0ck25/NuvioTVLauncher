@@ -682,6 +682,8 @@ fun RecordingsScreen(
             if (rec.status != RecordingStatus.FAILED) {
                 val resumeAt = viewModel.resume(rec)
                 add(recContext.getString(if (resumeAt != null) R.string.iptv_recui_resume else R.string.iptv_recui_play) to { menuFor = null; onPlay(viewModel.playUrl(rec), rec.title, posters[rec.id], rec.id, false) })
+                com.nuvio.tv.livetv.multiview.rememberMultiviewActions(com.nuvio.tv.livetv.multiview.PaneVideo.of(rec))
+                    .forEach { (name, act) -> add(name to { menuFor = null; act() }) }
                 if (resumeAt != null) add(recContext.getString(R.string.iptv_recui_play_from_beginning) to { menuFor = null; onPlay(viewModel.playUrl(rec), rec.title, posters[rec.id], rec.id, true) })
             }
             // Another TV's recording is stopped on that TV.

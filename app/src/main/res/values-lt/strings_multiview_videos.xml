@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="multiview_add_something">Pridėti kanalą arba vaizdo įrašą</string>
+    <string name="multiview_pick_video">OK – pasirinkti filmą, serialą ar vaizdo įrašą</string>
+    <string name="multiview_search_videos">Ieškoti filmų, serialų ir vaizdo įrašų</string>
+    <string name="multiview_search_videos_hint">Įveskite pavadinimą, kad ieškotumėte prieduose, On Demand ir „nuTube“.</string>
+    <string name="multiview_no_videos_found">Nieko nerasta.</string>
+    <string name="multiview_no_videos_yet">Čia rodoma tai, ką žiūrite, jūsų biblioteka, „nuTube“ vaizdo įrašai ir įrašytos laidos. Visa kita randa paieška.</string>
+    <string name="multiview_video_ended">Pabaiga</string>
+    <string name="multiview_video_ended_hint">OK: pasirinkti ką nors kita · Leisti: pradėti iš naujo</string>
+    <string name="multiview_torrent_only">Šis kūrinys yra tik kaip torentas, kurio Multiview negali paleisti</string>
+    <string name="multiview_open_with">Atidaryti Multiview (%1$d)</string>
+    <string name="multiview_video_added">Pridėta į Multiview (%1$d iš %2$d). Kad atidarytumėte, palaikykite OK ant bet kurio pavadinimo.</string>
+    <string name="multiview_queue_full">Multiview pilnas. Atidarykite jį, kad pakeistumėte, kas rodoma.</string>
+</resources>

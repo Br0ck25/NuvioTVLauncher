@@ -55,12 +55,10 @@
     <string name="iptv_multiview_hint_channels">OK: відкрити або відтворити в П%1$d · «Вліво»: згорнути · «Назад»: закрити</string>
     <string name="iptv_multiview_paused">Призупинено</string>
     <string name="iptv_multiview_sound_pane">Звук: П%1$d</string>
-    <string name="iptv_multiview_queue_full">У мультіперегляді вже каналів: %1$d. Відкрийте мультіперегляд, щоб змінити їх.</string>
     <string name="iptv_multiview_queue_already">Уже в мультіперегляді (%1$d з %2$d).</string>
     <string name="iptv_multiview_queue_added">Додано до мультіперегляду (%1$d з %2$d). Відкрийте мультіперегляд із верхнього рядка гіда.</string>
     <string name="iptv_multiview_fetching_today_s_games_and_finding_their_channels">"Отримання сьогоднішніх матчів і пошук їхніх каналів. Перший раз може тривати трохи довше."</string>
     <string name="iptv_multiview_view_in_sports_hub_hint">"Відкрити сторінку матчу; Назад повертає сюди"</string>
-    <string name="iptv_multiview_add_a_channel">"Додати канал"</string>
     <string name="iptv_multiview_replace_or_retry">"OK — замінити цю панель або повторити спробу"</string>
     <string name="iptv_multiview_hint_game">"OK: вибрати · Назад: матчі"</string>
     <string name="iptv_multiview_hint_sports">"OK: відтворити в P%1$d · Утримувати OK: інші параметри · Назад: закрити"</string>

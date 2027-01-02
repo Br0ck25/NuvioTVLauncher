@@ -55,12 +55,10 @@
     <string name="iptv_multiview_hint_channels">OK: megnyitás vagy lejátszás a(z) %1$d. ablakban · Balra: összecsukás · Vissza: bezárás</string>
     <string name="iptv_multiview_paused">Szüneteltetve</string>
     <string name="iptv_multiview_sound_pane">Hang: %1$d. ablak</string>
-    <string name="iptv_multiview_queue_full">A Többnézetben már %1$d csatorna van. Nyisd meg a Többnézetet a módosításhoz.</string>
     <string name="iptv_multiview_queue_already">Már a Többnézetben van (%1$d / %2$d).</string>
     <string name="iptv_multiview_queue_added">Hozzáadva a Többnézethez (%1$d / %2$d). Nyisd meg a Többnézetet a műsorújság felső sorából.</string>
     <string name="iptv_multiview_fetching_today_s_games_and_finding_their_channels">"A mai meccsek lekérése és csatornáik keresése. Elsőre eltarthat egy darabig."</string>
     <string name="iptv_multiview_view_in_sports_hub_hint">"A meccs oldalának megnyitása; a Vissza ide hoz vissza"</string>
-    <string name="iptv_multiview_add_a_channel">"Csatorna hozzáadása"</string>
     <string name="iptv_multiview_replace_or_retry">"OK: ablak cseréje vagy újrapróbálása"</string>
     <string name="iptv_multiview_hint_game">"OK: választás · Vissza: meccsek"</string>
     <string name="iptv_multiview_hint_sports">"OK: lejátszás itt: P%1$d · OK lenyomva: továbbiak · Vissza: bezárás"</string>

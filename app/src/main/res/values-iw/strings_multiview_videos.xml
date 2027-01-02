@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="multiview_add_something">הוספת ערוץ או סרטון</string>
+    <string name="multiview_pick_video">OK לבחירת סרט, סדרה או סרטון</string>
+    <string name="multiview_search_videos">חיפוש סרטים, סדרות וסרטונים</string>
+    <string name="multiview_search_videos_hint">הקלידו שם כדי לחפש בתוספים שלכם, ב-On Demand וב-nuTube.</string>
+    <string name="multiview_no_videos_found">לא נמצא דבר.</string>
+    <string name="multiview_no_videos_yet">כאן מופיעים מה שאתם צופים בו, הספרייה שלכם, סרטוני nuTube והקלטות. החיפוש מוצא את כל השאר.</string>
+    <string name="multiview_video_ended">הסתיים</string>
+    <string name="multiview_video_ended_hint">OK: בחירת משהו אחר · הפעלה: התחלה מחדש</string>
+    <string name="multiview_torrent_only">הכותר הזה זמין רק כטורנט, ש-Multiview לא יכול להפעיל</string>
+    <string name="multiview_open_with">פתיחת Multiview (%1$d)</string>
+    <string name="multiview_video_added">נוסף ל-Multiview (%1$d מתוך %2$d). כדי לפתוח, לחצו לחיצה ארוכה על OK בכותר כלשהו.</string>
+    <string name="multiview_queue_full">Multiview מלא. פתחו אותו כדי לשנות מה מוצג.</string>
+</resources>

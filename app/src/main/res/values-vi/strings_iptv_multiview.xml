@@ -55,12 +55,10 @@
     <string name="iptv_multiview_hint_channels">OK: mở hoặc phát trong Ô %1$d · Trái: thu gọn · Quay lại: đóng</string>
     <string name="iptv_multiview_paused">Đã tạm dừng</string>
     <string name="iptv_multiview_sound_pane">Âm thanh: Ô %1$d</string>
-    <string name="iptv_multiview_queue_full">Đa màn hình đã có %1$d kênh. Mở Đa màn hình để thay đổi.</string>
     <string name="iptv_multiview_queue_already">Đã ở trong Đa màn hình (%1$d trên %2$d).</string>
     <string name="iptv_multiview_queue_added">Đã thêm vào Đa màn hình (%1$d trên %2$d). Mở Đa màn hình từ hàng trên cùng của hướng dẫn.</string>
     <string name="iptv_multiview_fetching_today_s_games_and_finding_their_channels">"Đang lấy các trận hôm nay và tìm kênh chiếu. Lần đầu có thể mất một lúc."</string>
     <string name="iptv_multiview_view_in_sports_hub_hint">"Mở trang trận đấu; Quay lại sẽ về đây"</string>
-    <string name="iptv_multiview_add_a_channel">"Thêm kênh"</string>
     <string name="iptv_multiview_replace_or_retry">"OK để thay hoặc thử lại ô này"</string>
     <string name="iptv_multiview_hint_game">"OK: chọn · Quay lại: trận đấu"</string>
     <string name="iptv_multiview_hint_sports">"OK: phát ở P%1$d · Giữ OK: thêm tùy chọn · Quay lại: đóng"</string>

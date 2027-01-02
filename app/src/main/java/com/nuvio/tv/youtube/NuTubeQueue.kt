@@ -35,6 +35,9 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.tvlink.PhoneSays
 import com.nuvio.tv.core.tvlink.QueuePlace
 import com.nuvio.tv.mobile.PhoneTvLink
+import com.nuvio.tv.livetv.multiview.MultiviewLines
+import com.nuvio.tv.livetv.multiview.PaneVideo
+import com.nuvio.tv.livetv.multiview.of
 import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.components.NuvioMenuRow
@@ -168,6 +171,7 @@ internal fun ShowNewQueue(queued: Boolean, page: LazyGridState) {
 /** The queue's rows in a video's menu. */
 @Composable
 internal fun NuTubeQueueRows(item: YtItem, onDone: () -> Unit) {
+    MultiviewLines(remember(item) { PaneVideo.of(item) }, onDone)
     if (!NuTubeQueue.canHold(item)) return
     val context = LocalContext.current
     val added = stringResource(R.string.nutube_queue_added)

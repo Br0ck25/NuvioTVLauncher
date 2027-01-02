@@ -318,7 +318,6 @@ app/src/main/java/com/nuvio/tv/livetv/home/LiveTvLauncherRows.kt PREFS
 app/src/main/java/com/nuvio/tv/livetv/lists/ListChannelModels.kt "live_tv_list_channels_$profileId"
 app/src/main/java/com/nuvio/tv/livetv/mui/MuiLiveTv.kt "mui_live_tv"
 app/src/main/java/com/nuvio/tv/livetv/mui/MuiSportsBar.kt "mui_order"
-app/src/main/java/com/nuvio/tv/livetv/multiview/MultiviewPicker.kt FILE
 app/src/main/java/com/nuvio/tv/livetv/ondemand/OnDemandDatabaseQueries.kt "vod_adult_marks"
 app/src/main/java/com/nuvio/tv/livetv/ondemand/OnDemandHomeScreen.kt "mui_on_demand"
 app/src/main/java/com/nuvio/tv/livetv/player/ChannelAudioSync.kt PREFS

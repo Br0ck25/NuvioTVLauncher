@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="multiview_add_something">Shto një kanal ose video</string>
+    <string name="multiview_pick_video">OK për të zgjedhur një film, serial ose video</string>
+    <string name="multiview_search_videos">Kërko filma, seriale dhe video</string>
+    <string name="multiview_search_videos_hint">Shkruani një emër për të kërkuar te shtojcat, On Demand dhe nuTube.</string>
+    <string name="multiview_no_videos_found">Nuk u gjet asgjë.</string>
+    <string name="multiview_no_videos_yet">Këtu shfaqen ato që po shihni, biblioteka juaj, videot e nuTube dhe regjistrimet. Kërkimi gjen gjithçka tjetër.</string>
+    <string name="multiview_video_ended">Mbaroi</string>
+    <string name="multiview_video_ended_hint">OK: zgjidh diçka tjetër · Luaj: nis nga fillimi</string>
+    <string name="multiview_torrent_only">Ky titull gjendet vetëm si torrent, të cilin Multiview nuk e luan dot</string>
+    <string name="multiview_open_with">Hap Multiview (%1$d)</string>
+    <string name="multiview_video_added">U shtua te Multiview (%1$d nga %2$d). Për ta hapur, mbani shtypur OK mbi një titull.</string>
+    <string name="multiview_queue_full">Multiview është plot. Hapeni për të ndryshuar çfarë luhet.</string>
+</resources>

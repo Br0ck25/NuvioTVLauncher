@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="multiview_add_something">Добавяне на канал или видео</string>
+    <string name="multiview_pick_video">OK, за да изберете филм, сериал или видео</string>
+    <string name="multiview_search_videos">Търсене на филми, сериали и видеа</string>
+    <string name="multiview_search_videos_hint">Въведете име, за да търсите в добавките си, On Demand и nuTube.</string>
+    <string name="multiview_no_videos_found">Нищо не е намерено.</string>
+    <string name="multiview_no_videos_yet">Тук се показват това, което гледате, библиотеката ви, видеа от nuTube и записи. Търсенето намира всичко останало.</string>
+    <string name="multiview_video_ended">Край</string>
+    <string name="multiview_video_ended_hint">OK: изберете друго · Пускане: отначало</string>
+    <string name="multiview_torrent_only">Това заглавие е налично само като торент, който Мултиизглед не може да пусне</string>
+    <string name="multiview_open_with">Отваряне на Мултиизглед (%1$d)</string>
+    <string name="multiview_video_added">Добавено в Мултиизглед (%1$d от %2$d). За да го отворите, задръжте OK върху някое заглавие.</string>
+    <string name="multiview_queue_full">Мултиизгледът е пълен. Отворете го, за да промените какво се показва.</string>
+</resources>

@@ -46,6 +46,9 @@ object NuTubeStreamRefresh {
     /** Clients whose links YouTube refused in this session. Finished videos skip them. */
     private val refusedClients: MutableSet<String> = ConcurrentHashMap.newKeySet()
 
+    /** Whether something is there to look videos up. */
+    val isReady: Boolean get() = sources.isNotEmpty()
+
     fun register(source: Source) {
         sources.remove(source)
         sources.add(source)

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="multiview_add_something">添加频道或视频</string>
+    <string name="multiview_pick_video">按 OK 选择电影、剧集或视频</string>
+    <string name="multiview_search_videos">搜索电影、剧集和视频</string>
+    <string name="multiview_search_videos_hint">输入名称，在插件、On Demand和 nuTube 中搜索。</string>
+    <string name="multiview_no_videos_found">未找到任何内容。</string>
+    <string name="multiview_no_videos_yet">这里显示您正在观看的内容、片库、nuTube 视频和录像。其他内容可通过搜索找到。</string>
+    <string name="multiview_video_ended">已播完</string>
+    <string name="multiview_video_ended_hint">OK：选择其他内容 · 播放：重新开始</string>
+    <string name="multiview_torrent_only">此内容仅有种子资源，多画面无法播放</string>
+    <string name="multiview_open_with">打开多画面（%1$d）</string>
+    <string name="multiview_video_added">已添加到多画面（%1$d / %2$d）。要打开，请在任意内容上长按 OK。</string>
+    <string name="multiview_queue_full">多画面已满。请打开它来更改播放内容。</string>
+</resources>

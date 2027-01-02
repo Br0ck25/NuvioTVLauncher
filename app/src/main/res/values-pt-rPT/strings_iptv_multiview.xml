@@ -53,12 +53,10 @@
     <string name="iptv_multiview_hint_channels">OK: abrir ou reproduzir em P%1$d · Esquerda: recolher · Voltar: fechar</string>
     <string name="iptv_multiview_paused">Em pausa</string>
     <string name="iptv_multiview_sound_pane">Som: P%1$d</string>
-    <string name="iptv_multiview_queue_full">O Multiview já tem %1$d canais. Abra o Multiview para os alterar.</string>
     <string name="iptv_multiview_queue_already">Já está no Multiview (%1$d de %2$d).</string>
     <string name="iptv_multiview_queue_added">Adicionado ao Multiview (%1$d de %2$d). Abra o Multiview a partir da fila superior do guia.</string>
     <string name="iptv_multiview_fetching_today_s_games_and_finding_their_channels">"A obter os jogos de hoje e a procurar os canais. A primeira vez pode demorar um pouco."</string>
     <string name="iptv_multiview_view_in_sports_hub_hint">"Abrir a página do jogo; Voltar regressa aqui"</string>
-    <string name="iptv_multiview_add_a_channel">"Adicionar um canal"</string>
     <string name="iptv_multiview_replace_or_retry">"OK para substituir ou tentar de novo este painel"</string>
     <string name="iptv_multiview_hint_game">"OK: escolher · Voltar: jogos"</string>
     <string name="iptv_multiview_hint_sports">"OK: reproduzir em P%1$d · Manter OK: mais opções · Voltar: fechar"</string>

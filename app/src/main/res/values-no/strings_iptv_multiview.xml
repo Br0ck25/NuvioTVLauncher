@@ -55,12 +55,10 @@
     <string name="iptv_multiview_hint_channels">OK: åpne eller spill i R%1$d · Venstre: brett sammen · Tilbake: lukk</string>
     <string name="iptv_multiview_paused">Pauset</string>
     <string name="iptv_multiview_sound_pane">Lyd: R%1$d</string>
-    <string name="iptv_multiview_queue_full">Multivisning har allerede %1$d kanaler. Åpne Multivisning for å endre dem.</string>
     <string name="iptv_multiview_queue_already">Allerede i Multivisning (%1$d av %2$d).</string>
     <string name="iptv_multiview_queue_added">Lagt til i Multivisning (%1$d av %2$d). Åpne Multivisning fra guidens øverste rad.</string>
     <string name="iptv_multiview_fetching_today_s_games_and_finding_their_channels">"Henter dagens kamper og finner kanalene deres. Første gang kan ta litt tid."</string>
     <string name="iptv_multiview_view_in_sports_hub_hint">"Åpne kampens side; Tilbake går hit igjen"</string>
-    <string name="iptv_multiview_add_a_channel">"Legg til en kanal"</string>
     <string name="iptv_multiview_replace_or_retry">"OK for å bytte ut eller prøve denne ruten på nytt"</string>
     <string name="iptv_multiview_hint_game">"OK: velg · Tilbake: kamper"</string>
     <string name="iptv_multiview_hint_sports">"OK: spill i P%1$d · Hold OK: flere valg · Tilbake: lukk"</string>

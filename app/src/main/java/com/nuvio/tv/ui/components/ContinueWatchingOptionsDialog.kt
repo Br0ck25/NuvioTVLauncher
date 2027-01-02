@@ -82,6 +82,7 @@ fun ContinueWatchingOptionsDialog(
             stringResource(R.string.cw_action_remove), onClick = onRemove,
             modifier = if (!showDetails && !startVisible) Modifier.focusRequester(first) else Modifier
         )
+        com.nuvio.tv.livetv.multiview.MultiviewLines(remember(item) { com.nuvio.tv.livetv.multiview.PaneVideo.of(item) }, onDone = onDismiss)
         if (showDetails) remember(item) { discoverMixPreview(item) }?.let {
             WatchQueueLine(remember(it) { QueuedTitle.of(it) }, onDone = onDismiss)
             DiscoverAddToMixLine(it, onDone = onDismiss)

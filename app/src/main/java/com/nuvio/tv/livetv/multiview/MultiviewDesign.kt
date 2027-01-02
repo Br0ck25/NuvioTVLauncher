@@ -142,6 +142,8 @@ internal fun MultiviewPane(
     fullScreen: Boolean = false,
     hint: String? = null,
     hideVideo: Boolean = false,
+    /** Under the name of a film or video: the episode, or who it is from. */
+    line: String? = null,
 ) {
     var focused by remember { mutableStateOf(false) }
     val ring = NuvioTheme.focusRing.brush()
@@ -213,7 +215,7 @@ internal fun MultiviewPane(
                 .background(LiveLook.Tint.copy(alpha = 0.08f)).padding(horizontal = 6.dp, vertical = 2.dp),
                 color = NuvioTheme.colors.TextSecondary, size = LiveType.Tiny, weight = FontWeight.ExtraBold)
         }
-        if (empty || pane.isBuffering || pane.error != null) {
+        if (empty || pane.isBuffering || pane.error != null || pane.isEnded) {
             Column(
                 Modifier.align(Alignment.Center).padding(20.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -227,9 +229,12 @@ internal fun MultiviewPane(
                 }
                 LiveText(when {
                     pane.error != null -> stringResource(R.string.iptv_multiview_stream_unavailable)
+                    pane.isEnded -> stringResource(R.string.multiview_video_ended)
                     pane.isBuffering -> stringResource(R.string.iptv_multiview_loading)
-                    else -> stringResource(R.string.iptv_multiview_add_a_channel)
+                    else -> stringResource(R.string.multiview_add_something)
                 }, size = LiveType.Body, weight = FontWeight.Bold)
+                if (pane.isEnded && keyHintsShown) LiveText(stringResource(R.string.multiview_video_ended_hint), color = NuvioTheme.colors.TextSecondary,
+                    size = LiveType.Small, maxLines = 2)
                 if (empty && keyHintsShown) LiveText(emptyHint, color = NuvioTheme.colors.TextSecondary, size = LiveType.Small)
                 pane.error?.let { reason ->
                     LiveText(reason, color = NuvioTheme.colors.TextSecondary, size = LiveType.Small, maxLines = 3)
@@ -238,6 +243,11 @@ internal fun MultiviewPane(
                 }
             }
         }
+        if (pane.isPaused && pane.error == null) LiveText(
+            stringResource(R.string.iptv_multiview_paused),
+            Modifier.align(Alignment.Center).clip(NuvioTheme.shapes.badge).background(LabelChip).padding(horizontal = 9.dp, vertical = 4.dp),
+            size = LiveType.Small, weight = FontWeight.SemiBold
+        )
         // Reconnecting: nothing for the first few seconds (most drops are back by then), then a quiet mark.
         var showReconnecting by remember { mutableStateOf(false) }
         LaunchedEffect(pane.isReconnecting) {
@@ -291,6 +301,7 @@ internal fun MultiviewPane(
                         LiveText(it.title + " · " + multiviewShowTimes(it, use24h), size = LiveType.Tiny, color = NuvioTheme.colors.TextSecondary)
                         if (now > 0L) MultiviewProgress(it.progress(now), Modifier.padding(top = 3.dp))
                     }
+                    line?.let { LiveText(it, size = LiveType.Tiny, color = NuvioTheme.colors.TextSecondary) }
                     if (focused && hint != null && keyHintsShown) LiveText(hint, size = LiveType.Tiny, color = NuvioTheme.colors.TextSecondary)
                 }
             }

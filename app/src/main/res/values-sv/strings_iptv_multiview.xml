@@ -53,12 +53,10 @@
     <string name="iptv_multiview_hint_channels">OK: öppna eller spela i R%1$d · Vänster: fäll ihop · Tillbaka: stäng</string>
     <string name="iptv_multiview_paused">Pausad</string>
     <string name="iptv_multiview_sound_pane">Ljud: R%1$d</string>
-    <string name="iptv_multiview_queue_full">Multiview har redan %1$d kanaler. Öppna Multiview för att ändra dem.</string>
     <string name="iptv_multiview_queue_already">Redan i Multiview (%1$d av %2$d).</string>
     <string name="iptv_multiview_queue_added">Tillagd i Multiview (%1$d av %2$d). Öppna Multiview från guidens översta rad.</string>
     <string name="iptv_multiview_fetching_today_s_games_and_finding_their_channels">"Hämtar dagens matcher och letar upp kanalerna. Första gången kan det ta en stund."</string>
     <string name="iptv_multiview_view_in_sports_hub_hint">"Öppna matchens sida; Bakåt tar dig hit igen"</string>
-    <string name="iptv_multiview_add_a_channel">"Lägg till en kanal"</string>
     <string name="iptv_multiview_replace_or_retry">"OK för att byta eller försöka igen i rutan"</string>
     <string name="iptv_multiview_hint_game">"OK: välj · Bakåt: matcher"</string>
     <string name="iptv_multiview_hint_sports">"OK: spela i P%1$d · Håll in OK: fler alternativ · Bakåt: stäng"</string>

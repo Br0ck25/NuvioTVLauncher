@@ -53,12 +53,10 @@
     <string name="iptv_multiview_hint_channels">OK: otevřít nebo přehrát v O%1$d · Vlevo: sbalit · Zpět: zavřít</string>
     <string name="iptv_multiview_paused">Pozastaveno</string>
     <string name="iptv_multiview_sound_pane">Zvuk: O%1$d</string>
-    <string name="iptv_multiview_queue_full">Multiview už má %1$d kanálů. Otevřete Multiview a změňte je.</string>
     <string name="iptv_multiview_queue_already">Už v Multiview (%1$d z %2$d).</string>
     <string name="iptv_multiview_queue_added">Přidáno do Multiview (%1$d z %2$d). Otevřete Multiview z horního řádku průvodce.</string>
     <string name="iptv_multiview_fetching_today_s_games_and_finding_their_channels">"Načítání dnešních zápasů a hledání jejich kanálů. Poprvé to může chvíli trvat."</string>
     <string name="iptv_multiview_view_in_sports_hub_hint">"Otevřít stránku zápasu; Zpět se vrátí sem"</string>
-    <string name="iptv_multiview_add_a_channel">"Přidat kanál"</string>
     <string name="iptv_multiview_replace_or_retry">"OK nahradí tento panel nebo to zkusí znovu"</string>
     <string name="iptv_multiview_hint_game">"OK: vybrat · Zpět: zápasy"</string>
     <string name="iptv_multiview_hint_sports">"OK: přehrát v P%1$d · Podržet OK: další možnosti · Zpět: zavřít"</string>

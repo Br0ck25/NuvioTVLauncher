@@ -55,12 +55,10 @@
     <string name="iptv_multiview_hint_channels">OK: отвори или пусни в П%1$d · Наляво: свий · Назад: затвори</string>
     <string name="iptv_multiview_paused">На пауза</string>
     <string name="iptv_multiview_sound_pane">Звук: П%1$d</string>
-    <string name="iptv_multiview_queue_full">Мултиизгледът вече има %1$d канала. Отворете Мултиизглед, за да ги промените.</string>
     <string name="iptv_multiview_queue_already">Вече сте в Мултиизглед (%1$d от %2$d).</string>
     <string name="iptv_multiview_queue_added">Добавено в Мултиизглед (%1$d от %2$d). Отворете Мултиизглед от горния ред на програмата.</string>
     <string name="iptv_multiview_fetching_today_s_games_and_finding_their_channels">"Зареждат се днешните мачове и се търсят каналите им. Първия път може да отнеме малко време."</string>
     <string name="iptv_multiview_view_in_sports_hub_hint">"Отваря страницата на мача; Назад връща тук"</string>
-    <string name="iptv_multiview_add_a_channel">"Добавяне на канал"</string>
     <string name="iptv_multiview_replace_or_retry">"OK за смяна или повторен опит на този панел"</string>
     <string name="iptv_multiview_hint_game">"OK: избор · Назад: мачове"</string>
     <string name="iptv_multiview_hint_sports">"OK: пускане в P%1$d · Задръжте OK: още опции · Назад: затваряне"</string>

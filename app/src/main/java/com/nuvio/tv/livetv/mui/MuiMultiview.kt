@@ -168,7 +168,8 @@ internal fun MuiPickerGroup(title: String, count: Int, open: Boolean, on: Boolea
  */
 @Composable
 internal fun MuiPickerChannel(
-    number: String,
+    /** Null for a video, which has none. */
+    number: String?,
     logo: String?,
     title: String,
     line: String,
@@ -181,11 +182,11 @@ internal fun MuiPickerChannel(
     onClick: () -> Unit,
 ) {
     PickerRow(on, tint, 58.dp, indent, onClick, null) {
-        MuiText(number, size = 14, color = Mui.Dim, align = androidx.compose.ui.text.style.TextAlign.End, modifier = Modifier.width(30.dp))
+        if (number != null) MuiText(number, size = 14, color = Mui.Dim, align = androidx.compose.ui.text.style.TextAlign.End, modifier = Modifier.width(30.dp))
         MuiLogo(logo, 36.dp, name = title)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             MuiText(title, size = 15, strong = on || playingHere)
-            MuiText(line, size = 12, color = if (lineAccent) Mui.accent else Mui.Dim)
+            if (line.isNotEmpty()) MuiText(line, size = 12, color = if (lineAccent) Mui.accent else Mui.Dim)
             if (progress != null) MuiProgress(progress, Modifier.padding(top = 2.dp), height = 3.dp)
         }
         if (playingHere) Icon(Icons.Default.PlayArrow, null, tint = Mui.accent, modifier = Modifier.size(20.dp))

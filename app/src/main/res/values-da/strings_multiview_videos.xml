@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="multiview_add_something">Tilføj en kanal eller video</string>
+    <string name="multiview_pick_video">OK for at vælge en film, serie eller video</string>
+    <string name="multiview_search_videos">Søg efter film, serier og videoer</string>
+    <string name="multiview_search_videos_hint">Skriv et navn for at søge i dine tilføjelser, On Demand og nuTube.</string>
+    <string name="multiview_no_videos_found">Intet fundet.</string>
+    <string name="multiview_no_videos_yet">Her vises det, du ser, dit bibliotek, nuTube-videoer og optagelser. Søgning finder alt andet.</string>
+    <string name="multiview_video_ended">Slut</string>
+    <string name="multiview_video_ended_hint">OK: vælg noget andet · Afspil: start forfra</string>
+    <string name="multiview_torrent_only">Denne titel findes kun som torrent, som Multiview ikke kan afspille</string>
+    <string name="multiview_open_with">Åbn Multiview (%1$d)</string>
+    <string name="multiview_video_added">Tilføjet til Multiview (%1$d af %2$d). Hold OK nede på en titel for at åbne det.</string>
+    <string name="multiview_queue_full">Multiview er fuldt. Åbn det for at ændre, hvad der afspilles.</string>
+</resources>

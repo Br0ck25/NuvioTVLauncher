@@ -54,12 +54,10 @@
     <string name="iptv_multiview_hint_channels">OK：開くかP%1$dで再生・左：折りたたむ・戻る：閉じる</string>
     <string name="iptv_multiview_paused">一時停止中</string>
     <string name="iptv_multiview_sound_pane">音声：P%1$d</string>
-    <string name="iptv_multiview_queue_full">マルチビューにはすでに%1$dチャンネルがあります。マルチビューを開いて変更してください。</string>
     <string name="iptv_multiview_queue_already">すでにマルチビューにあります（%1$d／%2$d）。</string>
     <string name="iptv_multiview_queue_added">マルチビューに追加しました（%1$d／%2$d）。番組表の一番上の行からマルチビューを開いてください。</string>
     <string name="iptv_multiview_fetching_today_s_games_and_finding_their_channels">"今日の試合を取得し、チャンネルを探しています。初回は少し時間がかかります。"</string>
     <string name="iptv_multiview_view_in_sports_hub_hint">"試合ページを開きます。戻るでここに戻ります"</string>
-    <string name="iptv_multiview_add_a_channel">"チャンネルを追加"</string>
     <string name="iptv_multiview_replace_or_retry">"OKでこの画面を入れ替え・再試行"</string>
     <string name="iptv_multiview_hint_game">"OK：選択 · 戻る：試合一覧"</string>
     <string name="iptv_multiview_hint_sports">"OK：P%1$dで再生 · OK長押し：その他のオプション · 戻る：閉じる"</string>

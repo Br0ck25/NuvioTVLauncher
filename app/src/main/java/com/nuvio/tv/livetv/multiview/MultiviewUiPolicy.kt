@@ -219,7 +219,10 @@ data class MultiviewChannelOption(
     val key: String,
     val title: String,
     val number: Int,
-    val group: String
+    val group: String,
+    /** A video of the Videos tab: its picture, and the line under its name. Null for a channel. */
+    val picture: String? = null,
+    val line: String? = null,
 )
 
 /**

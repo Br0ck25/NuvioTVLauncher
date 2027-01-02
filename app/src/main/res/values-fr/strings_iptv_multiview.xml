@@ -54,12 +54,10 @@
     <string name="iptv_multiview_hint_channels">OK : ouvrir ou lire dans V%1$d · Gauche : replier · Retour : fermer</string>
     <string name="iptv_multiview_paused">En pause</string>
     <string name="iptv_multiview_sound_pane">Son : V%1$d</string>
-    <string name="iptv_multiview_queue_full">Multivue a déjà %1$d chaînes. Ouvrez Multivue pour les changer.</string>
     <string name="iptv_multiview_queue_already">Déjà dans Multivue (%1$d sur %2$d).</string>
     <string name="iptv_multiview_queue_added">Ajouté à Multivue (%1$d sur %2$d). Ouvrez Multivue depuis la rangée supérieure du guide.</string>
     <string name="iptv_multiview_fetching_today_s_games_and_finding_their_channels">"Recherche des matchs du jour et de leurs chaînes. La première fois peut prendre un moment."</string>
     <string name="iptv_multiview_view_in_sports_hub_hint">"Ouvrir la page du match ; Retour revient ici"</string>
-    <string name="iptv_multiview_add_a_channel">"Ajouter une chaîne"</string>
     <string name="iptv_multiview_replace_or_retry">"OK pour remplacer ou relancer ce volet"</string>
     <string name="iptv_multiview_hint_game">"OK : choisir · Retour : matchs"</string>
     <string name="iptv_multiview_hint_sports">"OK : lire dans P%1$d · Maintenir OK : plus d\'options · Retour : fermer"</string>

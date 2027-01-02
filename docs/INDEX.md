@@ -153,7 +153,7 @@ A big file's parts sit next to it as `<Name><Part>.kt` in the same package. A cl
 | `data/repository/`, `data/remote/`, `data/mapper/` | Addon/catalog/meta/stream repositories, APIs, DTO mapping |
 | `data/mediaserver/` | Plex, Jellyfin, Emby, Silo |
 | `domain/` | Models and repository interfaces |
-| `livetv/` | IPTV: `data` (playlists, EPG), `player`, `ui` (guide), `home` (Home live rows), `multiview`, `record`, `sports`, `calendar`, `ondemand` (VOD), `stalker`, `sync`; smaller: `model`, `thumbs` (channel previews), `crash` (crash reports), `lists`, `branding` (logos), `parental`, `profile`, `reminders`, `startup`, `guide` |
+| `livetv/` | IPTV: `data` (playlists, EPG), `player`, `ui` (guide), `home` (Home live rows), `multiview` (channels and, through `PaneVideo*`, films, shows, nuTube and recordings), `record`, `sports`, `calendar`, `ondemand` (VOD), `stalker`, `sync`; smaller: `model`, `thumbs` (channel previews), `crash` (crash reports), `lists`, `branding` (logos), `parental`, `profile`, `reminders`, `startup`, `guide` |
 | `alerts/` | Phone and tablet notifications (Settings › Notifications): `PhoneAlerts` (start here), `AlertSources` what to tell, `AlertPlan` when, `AlertScores`, `AlertWakeups` the alarm and the regular check |
 | `mobile/` | Phone layout: scaffold, bottom bar, hero, settings list, touch hints (`MobileMode`) |
 | `music-tv/` (its own source folder) | Music: first from Nuvio One, in NuvioPlusIPTV's module since the 1.2.0 port, its pages drawn as Nuvio's, plus our Emby, Spotify and Gemini (`docs/MUSIC.md`); `mediaextras/` links it to the app (session, Downloads page, own files, WebDAV, Navidrome) |
