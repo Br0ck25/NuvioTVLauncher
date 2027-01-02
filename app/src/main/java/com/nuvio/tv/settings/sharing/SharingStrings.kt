@@ -294,6 +294,7 @@ internal object SharingStrings {
         "profile:layout_settings/discover_location" to R.string.sharing_f_profile_layout_settings_discover_location,
         "profile:layout_settings/episode_options_overlay_style" to R.string.sharing_f_profile_layout_settings_episode_options_overlay_style,
         "profile:layout_settings/fast_horizontal_navigation_enabled" to R.string.sharing_f_profile_layout_settings_fast_horizontal_navigation_enabled,
+        "profile:layout_settings/addon_auto_refresh_hours" to R.string.addon_auto_refresh,
         "profile:layout_settings/follow_addons_order" to R.string.sharing_f_profile_layout_settings_follow_addons_order,
         "profile:layout_settings/hero_catalog_key" to R.string.sharing_f_profile_layout_settings_hero_catalog_key,
         "profile:layout_settings/hero_catalog_keys" to R.string.sharing_f_profile_layout_settings_hero_catalog_keys,

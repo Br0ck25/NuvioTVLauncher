@@ -91,7 +91,8 @@ class StartupSyncService @Inject constructor(
     private val watchProgressPreferences: WatchProgressPreferences,
     private val profileManager: ProfileManager,
     private val startupSyncPreferences: StartupSyncPreferences,
-    private val cwEnrichmentCache: com.nuvio.tv.data.local.ContinueWatchingEnrichmentCache
+    private val cwEnrichmentCache: com.nuvio.tv.data.local.ContinueWatchingEnrichmentCache,
+    private val layoutPreferences: com.nuvio.tv.data.local.LayoutPreferenceDataStore
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private var startupPullJob: Job? = null
@@ -127,6 +128,14 @@ class StartupSyncService @Inject constructor(
     private var pendingResyncIncludesProfileSettings: Boolean = false
 
     init {
+        scope.launch {
+            autoRefreshAddons(layoutPreferences.addonAutoRefreshHours) {
+                // Manifests first: the sync ends by telling open pages to ask for their catalogs again.
+                runCatching { addonRepository.refreshManifests() }
+                    .onFailure { Log.w(TAG, "Auto refresh of add-on manifests failed", it) }
+                requestAddonSyncNow()
+            }
+        }
         scope.launch {
             profileManager.activeProfileReady.first { ready -> ready }
             if (authManager.authState.first { it !is AuthState.Loading } !is AuthState.FullAccount) {

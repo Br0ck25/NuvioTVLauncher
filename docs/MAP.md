@@ -359,6 +359,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/core/sync
 
 - `AccountNote.kt`: AccountNote
+- `AddonAutoRefresh.kt`: autoRefreshAddons()
 - `TrackingSourceSync.kt`: TrackingSourceSync
 
 ## tv/core/timelimit
@@ -1001,6 +1002,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/addon
 
+- `AddonAutoRefreshCard.kt`: AutoRefreshAddonsCard()
 - `AddonManagerCards.kt`: AddonCard(), BuiltInSourceCard()
 - `AddonManagerDialogs.kt`: QrCodeOverlay(), ConfirmAddonChangesDialog()
 - `AddonManagerEntryCards.kt`: AddonMessageOverlay(), ManageFromPhoneCard(), RefreshAddonsEntryCard()
@@ -1565,7 +1567,7 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeScreenChips.kt`: CHIP_FOCUS_GAP, TAB_FADE_WIDTH, TabChip(), IconChip()
 - `YouTubeScreenContent.kt`: rowKeys(), uniqueKeys(), Content()
 - `YouTubeScreenMenu.kt`: YouTubeItemMenuDialog()
-- `YouTubeScreenOverlays.kt`: YouTubePageOverlays(), SearchFilterChips()
+- `YouTubeScreenOverlays.kt`: YouTubePageOverlays(), YouTubeCardMenu(), SearchFilterChips()
 - `YouTubeScreenPanels.kt`: SignInPanel(), SuggestionRow(), Message()
 - `YouTubeSettings.kt`: normalizeYouTubeContentRegion(), YouTubeSettings
 - `YouTubeSponsorBlock.kt`: SponsorBlockSession, SponsorBlockUi, SponsorSkipCard()
@@ -1770,6 +1772,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/core/sync
 
+- `AddonAutoRefreshTest.kt`: AddonAutoRefreshTest
 - `AddonsNewToAccountTest.kt`: AddonsNewToAccountTest
 - `LauncherHomeCatalogSyncTest.kt`: LauncherHomeCatalogSyncTest
 - `TrackingSourceSyncTest.kt`: TrackingSourceSyncTest

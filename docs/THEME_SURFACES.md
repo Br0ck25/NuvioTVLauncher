@@ -95,7 +95,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 331 in 198 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 332 in 199 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -188,6 +188,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `ServerConnectionDialogs.kt` ×4
   - `WatchStatsDialog.kt`
 - `ui/screens/addon/`
+  - `AddonAutoRefreshCard.kt`
   - `AddonManagerScreen.kt`
 - `ui/screens/collection/`
   - `CollectionEditorControls.kt`
@@ -332,7 +333,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 265 in 67 files.
+`NuvioMenuRow`. 266 in 68 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
@@ -372,6 +373,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `DiscoverAskHost.kt`
 - `ui/screens/account/`
   - `ServerConnectionDialogs.kt` ×2
+- `ui/screens/addon/`
+  - `AddonAutoRefreshCard.kt`
 - `ui/screens/detail/`
   - `SeasonOptionsDialog.kt` ×2
 - `ui/screens/discover/`

@@ -13,6 +13,8 @@ interface AddonRepository {
     suspend fun fetchAddon(baseUrl: String): NetworkResult<Addon>
     suspend fun addAddon(url: String)
     suspend fun removeAddon(url: String)
+    /** Fetches every enabled add-on's manifest again, however recent the saved one is. */
+    suspend fun refreshManifests() {}
     suspend fun setAddonOrder(urls: List<String>)
     suspend fun setAddonEnabled(url: String, enabled: Boolean)
 }
