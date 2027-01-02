@@ -89,17 +89,17 @@ object AppTileShapeStore {
 }
 
 /**
- * How wide the Home Apps row's tiles are: the same six widths, and names, as Layout's poster card widths
- * (LayoutPosterCardSection), and Small, half of Compact, for a row of little icons.
+ * How wide the Home Apps row's tiles are, in even steps from a row of little icons. Balanced is as wide as a poster
+ * card of that name.
  */
 enum class AppsRowSize(val key: String, val widthDp: Int) {
     SMALL("small", 52),
-    COMPACT("compact", 104),
-    DENSE("dense", 112),
-    STANDARD("standard", 120),
+    COMPACT("compact", 70),
+    DENSE("dense", 89),
+    STANDARD("standard", 107),
     BALANCED("balanced", 126),
-    COMFORT("comfort", 134),
-    LARGE("large", 140);
+    COMFORT("comfort", 145),
+    LARGE("large", 163);
 
     companion object {
         private const val PREFS = "launcher_app_tile_shape"

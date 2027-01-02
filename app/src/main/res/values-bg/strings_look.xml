@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="look_black_background">AMOLED черно</string>
-    <string name="look_fine_tune">Фина настройка</string>
+    <string name="look_piece_by_piece">Персонализиране част по част</string>
     <string name="look_one_theme">Една тема навсякъде</string>
     <string name="look_same_as_theme">Като основната тема</string>
     <string name="look_posters">Постери и карти</string>

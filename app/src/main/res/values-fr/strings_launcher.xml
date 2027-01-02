@@ -160,13 +160,15 @@
     <string name="setup_computer_intro">"Sur un ordinateur du même Wi-Fi avec ADB installé, connectez-vous à cette TV, puis lancez la commande ci-dessous."</string>
     <string name="launcher_tool_check_home">"Vérifier le bouton Accueil"</string>
     <string name="launcher_tool_check_home_desc">"Affiche le launcher qui s\'ouvre quand vous appuyez sur Accueil."</string>
+    <string name="launcher_tool_stock">"Le launcher d\'origine de la TV"</string>
+    <string name="launcher_tool_stock_desc">"Y revenir, le désactiver ou le supprimer."</string>
     <string name="launcher_tool_restore">"Revenir au launcher d\'origine de la TV"</string>
     <string name="launcher_tool_restore_desc">"Accueil ouvre de nouveau le launcher fourni avec votre TV. À faire avant de désinstaller Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Désactiver le launcher d\'origine de la TV"</string>
     <string name="launcher_tool_uninstall_stock">"Supprimer le launcher d\'origine de la TV"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Comme la désactivation, mais il reste désactivé après un redémarrage (un Chromecast le réactive)."</string>
     <string name="launcher_tool_enable_stock">"Réactiver le launcher d\'origine de la TV"</string>
-    <string name="launcher_tool_enable_stock_desc">"Annule les deux options ci-dessus. À utiliser si Accueil affiche un écran noir."</string>
+    <string name="launcher_tool_enable_stock_desc">"À utiliser si Accueil affiche un écran noir."</string>
     <string name="launcher_tool_needs_pairing">"Ces outils nécessitent que la configuration par téléphone ait été faite une fois sur cette TV. Sélectionnez Bouton Accueil ci-dessus, configurez avec votre téléphone, puis réessayez."</string>
     <string name="launcher_tool_confirm">"Oui, continuer"</string>
     <string name="wizard_later">"Vous pourrez faire tout cela plus tard dans Paramètres → Launcher."</string>
@@ -239,7 +241,7 @@
     <string name="launcher_settings_row_size">"Taille des cartes d\'applis"</string>
     <string name="launcher_settings_row_orientation">"Orientation de la rangée d\'applis"</string>
     <string name="launcher_settings_row_orientation_desc">"Tuiles d\'applis en paysage ou en portrait dans la rangée de l\'accueil et sur la page Applis, quel que soit le format des affiches."</string>
-    <string name="launcher_settings_row_size_desc">"La taille des applis dans la rangée de l\'accueil, selon les tailles des affiches."</string>
+    <string name="launcher_settings_row_size_desc">"La taille des applis dans la rangée de l\'accueil."</string>
     <string name="launcher_settings_background_glow_desc">"Derrière l\'accueil quand une appli est sélectionnée : une lueur discrète aux couleurs de votre thème."</string>
     <string name="launcher_settings_background_artwork_desc">"Derrière l\'accueil quand une appli est sélectionnée : l\'illustration de cette appli, floutée."</string>
     <string name="launcher_settings_background_custom_desc">"Derrière l\'accueil quand une appli est sélectionnée : une image à vous."</string>
@@ -638,7 +640,7 @@
     <string name="radio_favorite">Favori</string>
     <string name="radio_favorited">En favori</string>
     <string name="radio_stations">Stations de radio</string>
-    <string name="launcher_tool_stock_off_desc">"Accueil ne peut alors ouvrir que Nuvio. L\'application de configuration de Google est désactivée en même temps, car elle prendrait sa place. Si Accueil n\'ouvre finalement pas Nuvio, tout est réactivé."</string>
+    <string name="launcher_tool_stock_off_desc">"Accueil ne peut alors ouvrir que Nuvio."</string>
     <string name="launcher_tool_stock_off_confirm">"Désactiver le launcher d\'origine de la TV et l\'application de configuration de Google ? La diffusion et Google Home peuvent cesser de fonctionner jusqu\'à ce que vous les réactiviez dans Paramètres → Launcher → Outils du bouton Accueil."</string>
     <string name="launcher_tool_stock_remove_confirm">"Supprimer le launcher d\'origine de la TV et l\'application de configuration de Google pour cet utilisateur ? La diffusion et Google Home peuvent cesser de fonctionner jusqu\'à ce que vous les réactiviez dans Paramètres → Launcher → Outils du bouton Accueil."</string>
     <string name="launcher_tool_stock_off">"C\'est fait. Accueil ouvre Nuvio et le launcher d\'origine de la TV est désactivé. Redémarrez la TV une fois pour vérifier que Nuvio s\'affiche."</string>

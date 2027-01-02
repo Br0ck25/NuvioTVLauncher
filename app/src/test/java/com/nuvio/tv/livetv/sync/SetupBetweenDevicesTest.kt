@@ -334,13 +334,13 @@ class SetupBetweenDevicesTest {
         assertEquals(couch, tv2.wears())
         assertEquals(hand, phone2.wears())
 
-        // Picked on the couch, for the phones; then back to the TV's.
-        tv.looks { setLauncherSkin(AppSkin.CLASSIC, forPhone = true) }
-        tv.sync(); phone.sync()
+        // Picked on one phone, for all of them; then back to the TV's.
+        phone2.looks { setLauncherSkin(AppSkin.CLASSIC) }
+        phone2.sync(); phone.sync(); tv.sync()
         assertEquals(hand.copy(first = "CLASSIC"), phone.wears())
         assertEquals(couch, tv.wears())
-        tv.looks { setPhoneSameAsTv(true) }
-        tv.sync(); phone.sync(); phone2.sync()
+        phone.looks { setPhoneSameAsTv(true) }
+        phone.sync(); tv.sync(); phone2.sync()
         assertEquals(listOf(couch, couch, couch), listOf(tv, phone, phone2).map { it.wears() })
     }
 
@@ -358,7 +358,6 @@ class SetupBetweenDevicesTest {
         phone.sync(); tv.sync()
         assertEquals(couch, tv.own())
         assertEquals(couch - SkinPiece.SIDEBAR + (SkinPiece.MENU_BAR to AppSkin.GLASS), phone.own())
-        assertEquals(AppSkin.GLASS, tv.here { runBlocking { tv.look.phoneLook.first().menuBar } })
         tv.looks { setOwnSkin(null, *SkinPiece.entries.toTypedArray()) }
         tv.sync(); phone.sync()
         assertEquals(emptyMap<SkinPiece, ThemeChoice>(), tv.own())

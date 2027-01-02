@@ -254,7 +254,7 @@ internal fun ColorChipRow(
         items(colors) { color ->
             val focusKey = "$focusKeyPrefix:${color.toArgb()}"
             ColorChip(
-                color = if (enabled) color else color.copy(alpha = 0.35f),
+                color = if (enabled || color.alpha == 0f) color else color.copy(alpha = 0.35f),
                 isSelected = color.toArgb() == selectedColor,
                 enabled = enabled,
                 onMoveLeft = if (color == colors.firstOrNull()) onMoveLeft else null,

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="look_black_background">שחור AMOLED</string>
-    <string name="look_fine_tune">כיוונון עדין</string>
+    <string name="look_piece_by_piece">התאמה אישית חלק אחר חלק</string>
     <string name="look_one_theme">ערכת נושא אחת בכל מקום</string>
     <string name="look_same_as_theme">כמו ערכת הנושא הראשית</string>
     <string name="look_posters">פוסטרים וכרטיסים</string>

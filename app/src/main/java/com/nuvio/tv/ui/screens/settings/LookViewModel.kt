@@ -131,7 +131,7 @@ internal class LookViewModel @Inject constructor(
                     HomeSize.set(context, HomeSize())
                 }
                 LookPiece.POSTERS -> chooseNuTubeCard(0)
-                LookPiece.PHONE, LookPiece.HOME, LookPiece.TITLE_PAGES, LookPiece.PLAYER, LookPiece.APP_ICON, LookPiece.SCREENSAVER -> Unit
+                LookPiece.HOME, LookPiece.TITLE_PAGES, LookPiece.PLAYER, LookPiece.APP_ICON, LookPiece.SCREENSAVER -> Unit
             }
         }
     }

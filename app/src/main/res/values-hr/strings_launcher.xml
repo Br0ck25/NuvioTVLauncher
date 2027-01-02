@@ -157,13 +157,15 @@
     <string name="setup_computer_intro">"Na računalu s ADB-om na istom Wi-Fiju poveži se s ovim TV-om, pa pokreni naredbu u nastavku."</string>
     <string name="launcher_tool_check_home">"Provjeri tipku Home"</string>
     <string name="launcher_tool_check_home_desc">"Pokazuje koji se pokretač otvara kad pritisneš Home."</string>
+    <string name="launcher_tool_stock">"Pokretač TV-a"</string>
+    <string name="launcher_tool_stock_desc">"Vrati se na njega, isključi ga ili ukloni."</string>
     <string name="launcher_tool_restore">"Vrati se na pokretač TV-a"</string>
     <string name="launcher_tool_restore_desc">"Home će opet otvarati pokretač s kojim je TV došao. Napravi to prije deinstalacije Nuvija."</string>
     <string name="launcher_tool_disable_stock">"Isključi pokretač TV-a"</string>
     <string name="launcher_tool_uninstall_stock">"Ukloni pokretač TV-a"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Kao isključivanje, ali ostaje isključen i nakon ponovnog pokretanja (Chromecast ga ponovno uključuje)."</string>
     <string name="launcher_tool_enable_stock">"Ponovno uključi pokretač TV-a"</string>
-    <string name="launcher_tool_enable_stock_desc">"Poništava oba gornja postupka. Koristi ako Home prikazuje crni zaslon."</string>
+    <string name="launcher_tool_enable_stock_desc">"Koristi ako Home prikazuje crni zaslon."</string>
     <string name="launcher_tool_needs_pairing">"Ovi alati traže da je postavljanje mobitelom jednom obavljeno na ovom TV-u. Odaberi Tipka Home iznad, postavi mobitelom i pokušaj ponovno."</string>
     <string name="launcher_tool_confirm">"Da, napravi to"</string>
     <string name="wizard_later">"Sve to možeš napraviti kasnije u Postavke → Pokretač."</string>
@@ -236,7 +238,7 @@
     <string name="launcher_settings_row_size">"Veličina kartica u retku aplikacija"</string>
     <string name="launcher_settings_row_orientation">"Orijentacija retka aplikacija"</string>
     <string name="launcher_settings_row_orientation_desc">"Vodoravne ili okomite pločice u retku aplikacija na Početnoj i na stranici aplikacija, bez obzira na kartice postera."</string>
-    <string name="launcher_settings_row_size_desc">"Kolike su aplikacije u retku na Početnoj, u veličinama kartica postera."</string>
+    <string name="launcher_settings_row_size_desc">"Kolike su aplikacije u retku na Početnoj."</string>
     <string name="launcher_settings_background_glow_desc">"Iza Početne dok je aplikacija označena: blagi sjaj u bojama tvoje teme."</string>
     <string name="launcher_settings_background_artwork_desc">"Iza Početne dok je aplikacija označena: grafika te aplikacije, zamućena."</string>
     <string name="launcher_settings_background_custom_desc">"Iza Početne dok je aplikacija označena: tvoja vlastita slika."</string>
@@ -638,7 +640,7 @@
     <string name="radio_favorite">Omiljeno</string>
     <string name="radio_favorited">U omiljenima</string>
     <string name="radio_stations">Radijske postaje</string>
-    <string name="launcher_tool_stock_off_desc">"Home tada može otvoriti samo Nuvio. Uz to se isključuje i Googleova aplikacija za postavljanje jer bi preuzela tipku Home. Ako Home na kraju ne otvara Nuvio, sve se ponovno uključuje."</string>
+    <string name="launcher_tool_stock_off_desc">"Home tada može otvoriti samo Nuvio."</string>
     <string name="launcher_tool_stock_off_confirm">"Isključiti pokretač TV-a i Googleovu aplikaciju za postavljanje? Emitiranje i Google Home možda neće raditi dok ih ponovno ne uključiš u Postavke → Pokretač → Alati za tipku Home."</string>
     <string name="launcher_tool_stock_remove_confirm">"Ukloniti pokretač TV-a i Googleovu aplikaciju za postavljanje za ovog korisnika? Emitiranje i Google Home možda neće raditi dok ih ponovno ne uključiš u Postavke → Pokretač → Alati za tipku Home."</string>
     <string name="launcher_tool_stock_off">"Gotovo. Home otvara Nuvio, a pokretač TV-a je isključen. Jednom ponovno pokreni TV da provjeriš pojavljuje li se Nuvio."</string>

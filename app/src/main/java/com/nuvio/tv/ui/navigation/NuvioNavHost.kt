@@ -1212,10 +1212,7 @@ private fun PlaybackNavHost(
                 showBuiltInHeader = !hideBuiltInHeaders,
                 onNavigateToSportsTeams = {
                     com.nuvio.tv.livetv.sports.SportsLaunch.openPicker()
-                    navController.navigate(Screen.Sports.route) {
-                        popUpTo(navController.graph.startDestinationId) { saveState = true }
-                        launchSingleTop = true
-                    }
+                    navController.navigate(Screen.Sports.route) { launchSingleTop = true } // Back returns to Settings
                 },
                 onNavigateToDiscoverTaste = { navController.navigate(Screen.DiscoverTaste.route) },
                 onNavigateToDiscoverRoute = { route -> navController.navigate(route) },

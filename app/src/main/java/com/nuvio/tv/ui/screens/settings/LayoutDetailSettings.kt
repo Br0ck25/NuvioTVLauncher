@@ -23,22 +23,18 @@ internal fun LayoutDetailLookSection(
     uiState: LayoutSettingsUiState,
     onEvent: (LayoutSettingsEvent) -> Unit
 ) {
-    var showRatingsDialog by rememberSaveable { mutableStateOf(false) }
-
     if (!com.nuvio.tv.mobile.rememberIsMobileView()) LookSection { // Upright the picture is a block of its own
         BackgroundModeRow(mode = uiState.detailBackgroundMode, onModeSelected = { onEvent(LayoutSettingsEvent.SetDetailBackgroundMode(it)) })
     }
 
     LookSection(stringResource(R.string.layout_detail_group_episodes)) {
-    SettingsActionRow(
-        title = stringResource(R.string.layout_episode_options_overlay),
-        subtitle = stringResource(R.string.layout_episode_options_overlay_sub),
-        value = episodeOptionsOverlayStyleLabel(uiState.episodeOptionsOverlayStyle),
-        values = EpisodeOptionsOverlayStyle.entries.map { episodeOptionsOverlayStyleLabel(it) },
-        onClick = { // On to the next, so the preview beside or above it shows each
-            val styles = EpisodeOptionsOverlayStyle.entries
-            onEvent(LayoutSettingsEvent.SetEpisodeOptionsOverlayStyle(styles[(uiState.episodeOptionsOverlayStyle.ordinal + 1) % styles.size]))
-        }
+    PageChoice(
+        label = stringResource(R.string.layout_episode_options_overlay),
+        description = stringResource(R.string.layout_episode_options_overlay_sub),
+        options = EpisodeOptionsOverlayStyle.entries,
+        selected = uiState.episodeOptionsOverlayStyle,
+        optionLabel = { episodeOptionsOverlayStyleLabel(it) },
+        onSelect = { onEvent(LayoutSettingsEvent.SetEpisodeOptionsOverlayStyle(it)) }
     )
     SettingsToggleRow(
         title = stringResource(R.string.layout_season_posters),
@@ -52,23 +48,14 @@ internal fun LayoutDetailLookSection(
         checked = uiState.blurUnwatchedEpisodes,
         onToggle = { onEvent(LayoutSettingsEvent.SetBlurUnwatchedEpisodes(!uiState.blurUnwatchedEpisodes)) }
     )
-    SettingsActionRow(
-        title = stringResource(R.string.layout_episode_ratings),
-        subtitle = stringResource(R.string.layout_episode_ratings_sub),
-        value = episodeRatingsVisibilityLabel(uiState.detailImdbRatingsVisibility),
-        onClick = { showRatingsDialog = true }
+    PageChoice(
+        label = stringResource(R.string.layout_episode_ratings),
+        description = stringResource(R.string.layout_episode_ratings_sub),
+        options = listOf(DetailImdbRatingsVisibility.SHOW_ALL, DetailImdbRatingsVisibility.HIDE_EPISODES, DetailImdbRatingsVisibility.HIDE_UNWATCHED_EPISODES),
+        selected = uiState.detailImdbRatingsVisibility.takeIf { it != DetailImdbRatingsVisibility.HIDE_ALL } ?: DetailImdbRatingsVisibility.HIDE_EPISODES,
+        optionLabel = { episodeRatingsVisibilityLabel(it) },
+        onSelect = { onEvent(LayoutSettingsEvent.SetDetailImdbRatingsVisibility(it)) }
     )
-    }
-
-    if (showRatingsDialog) {
-        EpisodeRatingsDialog(
-            currentVisibility = uiState.detailImdbRatingsVisibility,
-            onVisibilitySelected = { visibility ->
-                onEvent(LayoutSettingsEvent.SetDetailImdbRatingsVisibility(visibility))
-                showRatingsDialog = false
-            },
-            onDismiss = { showRatingsDialog = false }
-        )
     }
 }
 
@@ -171,7 +158,6 @@ internal fun LayoutStreamsSection(
     onPlayerBadgeSourceSelected: (String) -> Unit,
     configureBadgesFocusRequester: FocusRequester
 ) {
-    var showPositionDialog by rememberSaveable { mutableStateOf(false) }
     var showPlayerBadgesDialog by rememberSaveable { mutableStateOf(false) }
 
     LookSection(stringResource(R.string.settings_stream_badges_section)) {
@@ -181,11 +167,12 @@ internal fun LayoutStreamsSection(
         checked = streamBadgeUiState.showFileSizeBadges,
         onToggle = { onShowFileSizeBadgesChange(!streamBadgeUiState.showFileSizeBadges) }
     )
-    SettingsActionRow(
-        title = stringResource(R.string.settings_stream_badge_position_title),
-        subtitle = null,
-        value = streamBadgePlacementLabel(streamBadgeUiState.badgePlacement),
-        onClick = { showPositionDialog = true }
+    PageChoice(
+        label = stringResource(R.string.settings_stream_badge_position_title),
+        options = listOf(StreamBadgePlacement.BOTTOM, StreamBadgePlacement.TOP),
+        selected = streamBadgeUiState.badgePlacement,
+        optionLabel = { streamBadgePlacementLabel(it) },
+        onSelect = onBadgePlacementSelected
     )
     SettingsActionRow(
         title = stringResource(R.string.settings_stream_badge_urls_title),
@@ -226,17 +213,6 @@ internal fun LayoutStreamsSection(
                 showPlayerBadgesDialog = false
             },
             onDismiss = { showPlayerBadgesDialog = false }
-        )
-    }
-
-    if (showPositionDialog) {
-        StreamBadgePositionDialog(
-            currentPlacement = streamBadgeUiState.badgePlacement,
-            onPlacementSelected = { placement ->
-                onBadgePlacementSelected(placement)
-                showPositionDialog = false
-            },
-            onDismiss = { showPositionDialog = false }
         )
     }
 }
@@ -308,64 +284,4 @@ private fun streamBadgeRulesPreview(uiState: StreamBadgeSettingsUiState): String
     } else {
         stringResource(R.string.settings_fusion_badges_empty)
     }
-}
-
-@Composable
-private fun StreamBadgePositionDialog(
-    currentPlacement: StreamBadgePlacement,
-    onPlacementSelected: (StreamBadgePlacement) -> Unit,
-    onDismiss: () -> Unit
-) {
-    val options = listOf(
-        SettingsPickerOption(
-            StreamBadgePlacement.BOTTOM,
-            stringResource(R.string.settings_stream_badge_position_bottom)
-        ),
-        SettingsPickerOption(
-            StreamBadgePlacement.TOP,
-            stringResource(R.string.settings_stream_badge_position_top)
-        )
-    )
-
-    SettingsSingleChoiceDialog(
-        title = stringResource(R.string.settings_stream_badge_position_dialog_title),
-        subtitle = stringResource(R.string.settings_stream_badge_position_dialog_description),
-        options = options,
-        selectedValue = currentPlacement,
-        onOptionSelected = onPlacementSelected,
-        onDismiss = onDismiss,
-        maxHeight = 260.dp
-    )
-}
-
-@Composable
-private fun EpisodeRatingsDialog(
-    currentVisibility: DetailImdbRatingsVisibility,
-    onVisibilitySelected: (DetailImdbRatingsVisibility) -> Unit,
-    onDismiss: () -> Unit
-) {
-    val options = listOf(
-        SettingsPickerOption(
-            DetailImdbRatingsVisibility.SHOW_ALL,
-            stringResource(R.string.layout_ratings_show)
-        ),
-        SettingsPickerOption(
-            DetailImdbRatingsVisibility.HIDE_EPISODES,
-            stringResource(R.string.layout_ratings_hide)
-        ),
-        SettingsPickerOption(
-            DetailImdbRatingsVisibility.HIDE_UNWATCHED_EPISODES,
-            stringResource(R.string.layout_ratings_hide_unwatched)
-        )
-    )
-
-    SettingsSingleChoiceDialog(
-        title = stringResource(R.string.layout_episode_ratings),
-        subtitle = stringResource(R.string.layout_episode_ratings_sub),
-        options = options,
-        selectedValue = currentVisibility,
-        onOptionSelected = onVisibilitySelected,
-        onDismiss = onDismiss,
-        maxHeight = 340.dp
-    )
 }

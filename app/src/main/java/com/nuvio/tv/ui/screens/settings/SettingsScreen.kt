@@ -312,7 +312,13 @@ fun SettingsScreen(
     // every return from those screens land on the rail rather than where the user had been.
     var allowDetailAutofocus by rememberSaveable { mutableStateOf(false) }
     var settingsQuery by rememberSaveable { mutableStateOf("") }
-    var searchJump by remember { mutableStateOf<SettingsSearchJump?>(null) }
+    val place = rememberSaveable(saver = SettingsPlace.Saver) { SettingsPlace() }
+    var searchJump by remember { // Back from a page that a row opened: to that row
+        mutableStateOf(
+            place.takeIf { allowDetailAutofocus && it.category == selectedCategory && it.category != SettingsCategory.SEARCH }
+                ?.let { SettingsSearchJump(SettingsSearchDestination(selectedCategory), it.title) }
+        )
+    }
     var returnToSearch by remember { mutableStateOf(false) }
     val openSearchResult: (SettingsSearchResult) -> Unit = open@{ result ->
         LookPiece.of(result.destination?.section)?.takeIf { result.category == SettingsCategory.APPEARANCE }?.let { piece ->
@@ -895,6 +901,7 @@ fun SettingsScreen(
                         ) { animatedCategory ->
                             SettingsDetailPane(
                                 selectedCategory = animatedCategory,
+                                place = place,
                                 searchPane = searchPane,
                                 searchJump = searchJump?.takeIf { it.destination.category == animatedCategory },
                                 isEssentialMode = isEssentialMode,
@@ -1075,6 +1082,7 @@ fun SettingsScreen(
                 ) {
                     SettingsDetailPane(
                         selectedCategory = selectedCategory,
+                        place = place,
                         searchPane = searchPane,
                         searchJump = searchJump?.takeIf { it.destination.category == selectedCategory },
                         isEssentialMode = isEssentialMode,

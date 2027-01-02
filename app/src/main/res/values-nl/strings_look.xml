@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="look_black_background">AMOLED-zwart</string>
-    <string name="look_fine_tune">Fijn afstemmen</string>
+    <string name="look_piece_by_piece">Stuk voor stuk aanpassen</string>
     <string name="look_one_theme">Overal één thema gebruiken</string>
     <string name="look_same_as_theme">Zelfde als hoofdthema</string>
     <string name="look_posters">Posters en kaarten</string>

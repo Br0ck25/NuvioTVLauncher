@@ -35,8 +35,8 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.theme.SkinPreview
 
 /**
- * The themes as pictures (of a [phone] where that is held) and the accent colors, with [look]'s ticked. [forPhone]: a pick is
- * for phones and tablets, not this device. [inUse] lands on the theme in use, and [onShown] runs once the rows stand on it.
+ * The themes as pictures (of a [phone] where that is held) and the accent colors, with [look]'s ticked.
+ * [inUse] lands on the theme in use, and [onShown] runs once the rows stand on it.
  */
 @Composable
 internal fun ThemeChoices(
@@ -44,7 +44,6 @@ internal fun ThemeChoices(
     look: LookChoice,
     phone: Boolean,
     onEvent: (ThemeSettingsEvent) -> Unit,
-    forPhone: Boolean = false,
     inUse: FocusRequester? = null,
     onShown: suspend () -> Unit = {}
 ) {
@@ -78,16 +77,16 @@ internal fun ThemeChoices(
         onShown()
     }
 
-    val window = phone && !forPhone // On the phone itself: one picture big enough to see what differs, and the themes small under it
-    if (window) SkinPreview(look.skin) { ThemeWindow(Modifier.widthIn(max = 440.dp).fillMaxWidth()) }
+    // On a phone: one picture big enough to see what differs, and the themes small under it
+    if (phone) SkinPreview(look.skin) { ThemeWindow(Modifier.widthIn(max = 440.dp).fillMaxWidth()) }
     ChoiceRow(skinRow, Modifier.settingsSearchTarget(stringResource(R.string.appearance_launcher_theme), enabled = true), firstOf(skins.size)) { first ->
         itemsIndexed(skins, key = { _, skin -> skin.key }) { i, skin ->
             ThemePicture(
                 skin = skin,
-                phone = phone,
-                small = window,
+                frame = if (phone) Modifier.width(88.dp) else Modifier.fillParentMaxWidth(THIRD_OF_ROW).widthIn(min = 192.dp),
+                small = phone,
                 isSelected = skin.key == look.skin.key,
-                onClick = { onEvent(ThemeSettingsEvent.SelectLauncherSkin(skin, forPhone)) },
+                onClick = { onEvent(ThemeSettingsEvent.SelectLauncherSkin(skin)) },
                 modifier = Modifier
                     .then(if (i == 0) Modifier.focusRequester(first) else Modifier)
                     .then(if (skin.key == initialSkin && inUse != null) Modifier.focusRequester(inUse) else Modifier)
@@ -107,7 +106,7 @@ internal fun ThemeChoices(
                         restoreCustom = true
                         showCustom = true
                     } else {
-                        onEvent(ThemeSettingsEvent.SelectTheme(theme, forPhone))
+                        onEvent(ThemeSettingsEvent.SelectTheme(theme))
                     }
                 },
                 modifier = Modifier
@@ -121,7 +120,7 @@ internal fun ThemeChoices(
         initialColors = look.customColors,
         allowGradient = state.customThemeGradientEnabled,
         onSave = { colors ->
-            onEvent(ThemeSettingsEvent.SaveCustomTheme(colors, forPhone))
+            onEvent(ThemeSettingsEvent.SaveCustomTheme(colors))
             showCustom = false
         },
         onDismiss = { showCustom = false }
@@ -197,9 +196,12 @@ private val ThemeChoice.about: Int?
 
 /** A theme to pick: what it changes, drawn in it, its name and a tick on the one in use. */
 @Composable
-private fun ThemePicture(skin: ThemeChoice, phone: Boolean, small: Boolean, isSelected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun ThemePicture(skin: ThemeChoice, frame: Modifier, small: Boolean, isSelected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val name = skin.shownName()
-    PictureChoice(name, isSelected, onClick, modifier, Modifier.width(if (small) 88.dp else if (phone) 112.dp else 168.dp)) {
-        SkinPreview(skin) { if (small) ThemeThumb(Modifier.fillMaxWidth()) else ThemeCloseUp(Modifier.fillMaxWidth(), HomeLook(phone = phone)) }
+    PictureChoice(name, isSelected, onClick, modifier, frame) {
+        SkinPreview(skin) { if (small) ThemeThumb(Modifier.fillMaxWidth()) else ThemeCloseUp(Modifier.fillMaxWidth()) }
     }
 }
+
+/** Three themes side by side, with the room between them. */
+private const val THIRD_OF_ROW = 0.315f

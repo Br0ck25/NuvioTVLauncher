@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -26,6 +27,8 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.VideoLibrary
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -72,8 +75,6 @@ import com.nuvio.tv.ui.theme.ThemeColors
 
 /** What [ThemeHome] and [ThemeCloseUp] show apart from their theme. */
 internal data class HomeLook(
-    /** A phone held upright, with the bar at the bottom. */
-    val phone: Boolean = false,
     /** The floating menu, or the one down the side. */
     val modernMenu: Boolean = true,
     val menuShown: Boolean = true,
@@ -82,9 +83,7 @@ internal data class HomeLook(
     /** The glass Classic's floating menu is drawn as. */
     val menuGlass: SidebarGlass = SidebarGlass.NONE,
     /** The pieces drawn in a theme of their own. */
-    val ownSkins: Map<SkinPiece, ThemeChoice> = emptyMap(),
-    /** The bar at the bottom of a phone. */
-    val bar: BarStyle = BarStyle.STANDARD
+    val ownSkins: Map<SkinPiece, ThemeChoice> = emptyMap()
 )
 
 /** A small screen, drawn at a TV's own sizes ([phone]: a phone's) and made smaller together, less so with [closer]. [tall]: how high a window on a phone is. */
@@ -93,9 +92,13 @@ internal fun MiniScreen(modifier: Modifier = Modifier, phone: Boolean = false, c
     val frame = RoundedCornerShape(NuvioTheme.radii.xl)
     val width = (if (phone) PHONE_WIDTH else TV_WIDTH) / closer
     val height = tall ?: ((if (phone) PHONE_HEIGHT else TV_HEIGHT) / closer)
-    BoxWithConstraints(modifier.clearAndSetSemantics { }.aspectRatio(width / height).clip(frame).background(NuvioTheme.colors.Page).border(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border, frame)) {
+    val marks = remember { PreviewMarks() }
+    Box(modifier.clearAndSetSemantics { }.aspectRatio(width / height)) {
+    BoxWithConstraints(Modifier.fillMaxSize().clip(frame).background(NuvioTheme.colors.Page).border(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border, frame)) {
         val small = Density(LocalDensity.current.density * (maxWidth.value / width), fontScale = 1f)
-        CompositionLocalProvider(LocalDensity provides small, touchSizeAt(small)) { Box(Modifier.fillMaxSize(), content = content) }
+        CompositionLocalProvider(LocalDensity provides small, touchSizeAt(small), LocalPreviewMarks provides marks) { Box(Modifier.fillMaxSize(), content = content) }
+    }
+    Box(Modifier.fillMaxSize().drawsMarks(marks, frame))
     }
 }
 
@@ -104,7 +107,9 @@ internal fun MiniScreen(modifier: Modifier = Modifier, phone: Boolean = false, c
 internal fun ThemeHome(name: String, modifier: Modifier, look: HomeLook, change: LastChange = rememberLastChange()) = MiniScreen(modifier, closer = SIDEBAR_CLOSER) {
     Scenery(ThemeColors.Violet, ThemeColors.Rose, ThemeColors.Amber, Modifier.fillMaxSize().fadeDown(), sunAt = 0.4f)
     Part(change, "hide", look.menuShown, Modifier.fillMaxHeight()) { InOwnTheme(look.ownSkins, SkinPiece.SIDEBAR) { SideMenu(look, Modifier, change) } }
-    Column(Modifier.align(Alignment.CenterStart).padding(start = if (look.menuShown) CONTENT_START else NuvioTheme.spacing.xxl), Arrangement.spacedBy(NuvioTheme.spacing.xl)) {
+    // Home moves over once the sidebar is gone, not under it while it fades
+    val start by animateDpAsState(if (look.menuShown || change.fading("hide")) CONTENT_START else NuvioTheme.spacing.xxl)
+    Column(Modifier.align(Alignment.CenterStart).padding(start = start), Arrangement.spacedBy(NuvioTheme.spacing.xl)) {
         Hero(name, Modifier.width(400.dp))
         PreviewRow { repeat(5) { FilmCard(it, 160.dp, 90.dp, lit = it == 0) } }
     }

@@ -30,6 +30,7 @@ import androidx.compose.material.icons.filled.OndemandVideo
 @Composable
 internal fun SettingsDetailPane(
     selectedCategory: SettingsCategory,
+    place: SettingsPlace,
     searchPane: @Composable () -> Unit,
     searchJump: SettingsSearchJump?,
     isEssentialMode: Boolean,
@@ -61,7 +62,13 @@ internal fun SettingsDetailPane(
     onNavigateToWatchParty: () -> Unit,
     onNavigateToSportsTeams: () -> Unit = {}
 ) {
-    CompositionLocalProvider(LocalSettingsSearchJump provides searchJump) {
+    val atRow: (String) -> Unit = remember(selectedCategory, place) {
+        {
+            place.category = selectedCategory
+            place.title = it
+        }
+    }
+    CompositionLocalProvider(LocalSettingsSearchJump provides searchJump, LocalSettingsPlace provides atRow) {
     when (selectedCategory) {
         SettingsCategory.SEARCH -> searchPane()
         SettingsCategory.VPN -> VpnSettingsContent(

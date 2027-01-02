@@ -316,6 +316,7 @@ internal fun <T> PageChoice(
         title = label,
         subtitle = description,
         value = "‹  ${optionLabel(selected)}  ›",
+        values = options.map { "‹  ${optionLabel(it)}  ›" },
         onClick = { step(1) },
         leadingIcon = icon,
         // The ‹ › around the value are the arrows; the row's own › would be a third.

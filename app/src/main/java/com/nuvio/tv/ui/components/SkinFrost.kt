@@ -1,5 +1,9 @@
 package com.nuvio.tv.ui.components
 
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameMillis
 import coil3.toBitmap
 import coil3.request.allowHardware
 import coil3.request.SuccessResult
@@ -15,7 +19,6 @@ import android.os.Looper
 import android.view.PixelCopy
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -37,23 +40,42 @@ internal class Frost(val image: ImageBitmap, val origin: IntOffset, val size: In
  *
  * It is captured from the window at an eighth of its size, blurred in software on a background thread,
  * and then only drawn. Nothing is blurred per frame, so scrolling and focus moves stay cheap.
- * The copy is held only while the panel is composed. Null until it is ready, and always while [enabled] is
- * false or where Android has no PixelCopy (before 8.0): the panel then keeps its plain fill.
+ * The copy is held only while the panel is composed. There is none where Android has no PixelCopy (before 8.0):
+ * the panel then keeps its plain fill.
  */
 @Composable
-internal fun rememberFrost(enabled: Boolean): State<Frost?> {
+internal fun rememberFrost(): FrostOnItsWay {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val frost = remember(context, enabled) { mutableStateOf<Frost?>(null) }
+    val frost = remember(context) { FrostOnItsWay() }
     // Asked for as the panel is added, before it is first drawn: a panel in the page's own window would
     // otherwise be in its own copy. A LaunchedEffect runs too late for that.
-    DisposableEffect(context, enabled) {
-        val copy = if (enabled) context.findActivity()?.let { copyWindow(it) } else null
-        val job = copy?.let { scope.launch { frost.value = it.frosted() } }
+    DisposableEffect(context) {
+        val copy = context.findActivity()?.let { copyWindow(it) }
+        if (copy == null) frost.waits = false
+        val job = copy?.let {
+            scope.launch {
+                frost.copy = it.frosted()
+                frost.waits = false
+            }
+        }
         onDispose { job?.cancel() }
+    }
+    LaunchedEffect(frost) { // A busy box: open without it rather than late
+        val asked = withFrameMillis { it }
+        while (frost.waits && withFrameMillis { it } - asked < MAX_WAIT_MS) Unit
+        frost.waits = false
     }
     return frost
 }
+
+/** The [copy] once it is there. While the panel [waits] for it, it isn't shown yet: shown at once, its glass would pop in after it. */
+internal class FrostOnItsWay {
+    var copy by mutableStateOf<Frost?>(null)
+    var waits by mutableStateOf(true)
+}
+
+private const val MAX_WAIT_MS = 250L
 
 /** An eighth of the size: the blur hides the lost detail, and the copy of a 1080p screen is about 130 KB. */
 private const val CAPTURE_DIVISOR = 8

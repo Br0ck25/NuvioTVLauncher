@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="look_black_background">AMOLED črna</string>
-    <string name="look_fine_tune">"Natančna nastavitev"</string>
+    <string name="look_piece_by_piece">Prilagodi del za delom</string>
     <string name="look_one_theme">Povsod uporabi eno temo</string>
     <string name="look_same_as_theme">Enako kot glavna tema</string>
     <string name="look_posters">Plakati in kartice</string>

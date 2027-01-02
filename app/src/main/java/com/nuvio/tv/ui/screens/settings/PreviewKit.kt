@@ -14,24 +14,32 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.toRect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
@@ -40,13 +48,19 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.ui.components.nuvioTileLook
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
-/** The setting that was changed last on a page of Themes & Look, and how strongly the line round it shows. */
+/** The setting that was changed last on a page of Themes & Look, how strongly the line round it shows, and how much is left of what it switched off. */
 internal class LastChange {
     var key by mutableStateOf<String?>(null)
     val line = Animatable(0f)
+    val ghost = Animatable(0f)
     internal var seen: Map<String, Any?>? = null
     internal var armed = false
+
+    /** What [setting] switched off is still fading out. */
+    @Composable
+    fun fading(setting: String): Boolean = remember(this, setting) { derivedStateOf { key == setting && ghost.value > 0f } }.value
 }
 
 /** Watches a page's [settings] by name: the preview shows the part the last change is about and draws a line round it ([pointsTo]). */
@@ -63,34 +77,75 @@ internal fun rememberLastChange(vararg settings: Pair<String, Any?>): LastChange
         change.seen = now
         val moved = now.keys.filter { before != null && now[it] != before[it] }
         if (!change.armed || moved.size != 1) return@LaunchedEffect // Several at once: a reset
-        change.key = moved.first()
+        change.ghost.snapTo(1f)
         change.line.snapTo(1f)
-        delay(HOLD_MS)
-        change.line.animateTo(0f, tween(FADE_MS))
+        change.key = moved.first()
+        launch { change.ghost.animateTo(0f, tween(FADE_MS, GHOST_MS)) }
+        change.line.animateTo(0f, tween(FADE_MS, HOLD_MS))
     }
     return change
 }
 
+/** The parts of a [MiniScreen] with a line round them. It draws the lines itself, over its edge where need be, so nothing in it cuts them off. */
+internal class PreviewMarks {
+    var window: LayoutCoordinates? = null
+    val marks = mutableStateListOf<PreviewMark>()
+}
+
+internal class PreviewMark {
+    var place: LayoutCoordinates? = null
+    var change: LastChange? = null
+    var keys: Array<out String> = emptyArray()
+    var shape: Shape = RectangleShape
+    var density: Density = Density(1f)
+}
+
+internal val LocalPreviewMarks = staticCompositionLocalOf<PreviewMarks?> { null }
+
 /** A line round this part of a preview for a moment after one of the settings [keys] changed. */
 @Composable
 internal fun Modifier.pointsTo(change: LastChange?, vararg keys: String, shape: Shape = RoundedCornerShape(NuvioTheme.radii.md)): Modifier {
+    val marks = LocalPreviewMarks.current ?: return this
     if (change == null) return this
+    val mark = remember { PreviewMark() }
+    mark.change = change
+    mark.keys = keys
+    mark.shape = shape
+    mark.density = LocalDensity.current
+    DisposableEffect(marks, mark) {
+        marks.marks += mark
+        onDispose { marks.marks -= mark }
+    }
+    return onGloballyPositioned { mark.place = it }
+}
+
+/** Draws the lines of [marks] over the whole window, whose own corners are those of [frame]. */
+@Composable
+internal fun Modifier.drawsMarks(marks: PreviewMarks, frame: Shape): Modifier {
     val brush = NuvioTheme.focusRing.brush() // theme-check: ok: points at a part of a drawing, not a highlight
     val room = NuvioTheme.spacing.xs
-    return drawWithContent {
-        drawContent()
-        if (change.line.value <= 0f || change.key !in keys) return@drawWithContent
-        val out = room.toPx()
-        val around = shape.createOutline(Size(size.width + out * 2, size.height + out * 2), layoutDirection, this)
-        translate(-out, -out) { drawOutline(around, brush, alpha = change.line.value, style = Stroke(out * 0.7f)) }
+    return onGloballyPositioned { marks.window = it }.drawBehind {
+        val window = marks.window?.takeIf { it.isAttached } ?: return@drawBehind
+        marks.marks.forEach { mark ->
+            val change = mark.change ?: return@forEach
+            val strength = change.line.value
+            if (strength <= 0f || change.key !in mark.keys) return@forEach
+            val place = mark.place?.takeIf { it.isAttached } ?: return@forEach
+            val seen = window.localBoundingBoxOf(place, clipBounds = false).intersect(size.toRect())
+            if (seen.width <= 1f || seen.height <= 1f) return@forEach
+            val all = seen.width > size.width - 1f && seen.height > size.height - 1f
+            val out = room.toPx() * 0.6f
+            val line = seen.inflate(out)
+            val outline = (if (all) frame else mark.shape).createOutline(line.size, layoutDirection, if (all) this else mark.density)
+            translate(line.left, line.top) { drawOutline(outline, brush, alpha = strength, style = Stroke(out * 0.8f)) }
+        }
     }
 }
 
 /** Something the setting [key] shows or hides: it is there while [on], and switched off it stays as a fading ghost for a moment, so you see what went. */
 @Composable
 internal fun Part(change: LastChange, key: String, on: Boolean, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    val going by remember(change, key) { derivedStateOf { change.key == key && change.line.value > 0f } }
-    if (on || going) Box(modifier.pointsTo(change, key).graphicsLayer { alpha = if (on) 1f else GHOST * change.line.value }, Alignment.CenterStart) { content() }
+    if (on || change.fading(key)) Box(modifier.pointsTo(change, key).graphicsLayer { alpha = if (on) 1f else GHOST * change.ghost.value }, Alignment.CenterStart) { content() }
 }
 
 /** A [MiniScreen] close up: on a phone as wide as the page and low, so its texts are as big as the phone's own. */
@@ -128,8 +183,9 @@ internal fun FilmCard(
 
 private const val GHOST = 0.4f
 private const val SETTLE_MS = 700L
-private const val HOLD_MS = 2_200L
-private const val FADE_MS = 600
+private const val HOLD_MS = 1_400
+private const val GHOST_MS = 250
+private const val FADE_MS = 350
 private const val PHONE_WINDOW = 232f
 private const val TV_CLOSE = 1.4f
 internal val PREVIEW_ROOM = 20.dp

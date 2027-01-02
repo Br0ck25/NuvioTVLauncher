@@ -2,7 +2,7 @@
 <!-- Settings › Themes & Look -->
 <resources>
     <string name="look_black_background">AMOLED Black</string>
-    <string name="look_fine_tune">Fine-Tune</string>
+    <string name="look_piece_by_piece">Customize Piece by Piece</string>
     <string name="look_one_theme">Use One Theme Everywhere</string>
     <string name="look_same_as_theme">Same as Main Theme</string>
     <string name="look_posters">Posters &amp; Cards</string>

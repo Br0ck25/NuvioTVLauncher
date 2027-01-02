@@ -64,6 +64,22 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.test.requestFocus
+import androidx.compose.ui.test.onNodeWithContentDescription
+import io.mockk.mockk
+import io.mockk.coEvery
+import kotlinx.coroutines.runBlocking
+import androidx.compose.ui.test.isFocused
+import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.assertIsSelected
+import com.nuvio.tv.ui.screens.player.ColorChipRow
+import com.nuvio.tv.ui.screens.player.SubtitleBackgroundColorPresets
 
 /** The previews of Themes & Look: each setting of a page changes what its preview shows, beyond the line drawn round it for a moment. */
 @RunWith(RobolectricTestRunner::class)
@@ -276,6 +292,63 @@ class LookPreviewTest {
         "zen" to { it.copy(settingsUiStyle = SettingsUiStyle.ZEN) }, "horizon" to { it.copy(settingsUiStyle = SettingsUiStyle.HORIZON) }
     )) { s, m -> SettingsPreview(s, false, m) }
 
+    /** With the sidebar hidden, a change to anything else about it brings it back to show that. */
+    @Test fun `a hidden sidebar comes back for its other settings`() = eachChanges(
+        "hidden sidebar", false, Triple(layout.copy(sidebarCollapsedByDefault = true), ThemeSettingsUiState(), LiveTvSettings()), sidebar - "hide"
+    ) { (l, t, s), m -> SidebarPreview("Classic", l, t, s, m) }
+
+    @Test fun `the apps are the person's own`() {
+        asTelevision()
+        compose.setContent { NuvioTheme { SettingsScreenHarness().Provide { LookPreview(LookPiece.APPS, layout, ThemeSettingsUiState(), LiveTvSettings(), Modifier.width(430.dp)) } } }
+        settle(1_000)
+        compose.picture("preview tv apps")
+        compose.onNodeWithText("Netflix", useUnmergedTree = true).assertExists()
+    }
+
+    /** Right turns a switch on and Left off, on a page where they lead nowhere else. */
+    @OptIn(androidx.compose.ui.test.ExperimentalTestApi::class)
+    @Test fun `left and right turn a switch off and on`() {
+        asTelevision()
+        var on by mutableStateOf(false)
+        compose.setContent { NuvioTheme { CompositionLocalProvider(LocalArrowsTurnSwitches provides true) { SettingsToggleRow("Clock", null, on, { on = !on }) } } }
+        val row = compose.onNodeWithText("Clock")
+        row.requestFocus()
+        fun press(key: Key) = row.performKeyInput { pressKey(key) }.let { compose.waitForIdle(); on }
+        assertEquals(listOf(true, true, false, false), listOf(press(Key.DirectionRight), press(Key.DirectionRight), press(Key.DirectionLeft), press(Key.DirectionLeft)))
+    }
+
+    /** The text moves with Vertical Offset, and a background color can be taken away again. */
+    @Test fun `subtitle appearance on a TV`() {
+        asTelevision()
+        var style by mutableStateOf(PlayerSettings().subtitleStyle.copy(backgroundColor = 0xFF000000.toInt()))
+        val model = mockk<PlaybackSettingsViewModel>(relaxed = true) {
+            coEvery { setSubtitleBackgroundColor(any()) } answers { style = style.copy(backgroundColor = firstArg()) }
+        }
+        compose.setContent { NuvioTheme { SubtitleAppearanceDialog(style, { change -> runBlocking { model.change() } }, {}) } }
+        settle(1_500)
+        compose.picture("subtitle appearance tv")
+        fun text() = compose.onNodeWithText("Every story begins with a little curiosity.", useUnmergedTree = true).fetchSemanticsNode().positionInRoot.y
+        val low = text()
+        style = style.copy(verticalOffset = 30)
+        settle(500)
+        compose.picture("subtitle appearance tv raised")
+        assertTrue(text() < low)
+        val none = compose.onAllNodesWithContentDescription("None")
+        repeat(8) { if (none.fetchSemanticsNodes().isEmpty()) { compose.onNode(isFocused()).performKeyInput { pressKey(Key.DirectionDown) }; settle(300) } }
+        compose.onNodeWithContentDescription("None").performSemanticsAction(SemanticsActions.OnClick)
+        settle(300)
+        compose.picture("subtitle appearance tv none")
+        assertEquals(0, style.backgroundColor)
+    }
+
+    @Test fun `the player's background colors start with None`() {
+        asTelevision()
+        compose.setContent { NuvioTheme { ColorChipRow(SubtitleBackgroundColorPresets, 0, focusRequesters = emptyMap(), focusKeyPrefix = "background") {} } }
+        settle(500)
+        compose.picture("player background colors")
+        compose.onNodeWithContentDescription("None").assertIsSelected()
+    }
+
     @Test fun `quick settings on a TV`() = eachChanges("quick settings", false, ThemeSettingsUiState(), mapOf(
         "theme" to { it.copy(ownSkins = mapOf(SkinPiece.QUICK_SETTINGS to AppSkin.MATERIAL)) }
     )) { s, m -> QuickSettingsPreview(s, m) }
@@ -288,7 +361,7 @@ class LookPreviewTest {
         val places = GuideBackdrops.all.map { (key, name) ->
             compose.runOnUiThread { live = live.copy(guideBackdrop = key) }
             settle(300)
-            compose.onNodeWithText(compose.activity.getString(name), useUnmergedTree = true).fetchSemanticsNode().positionInRoot.y
+            compose.onNodeWithText(compose.activity.getString(name), substring = true, useUnmergedTree = true).fetchSemanticsNode().positionInRoot.y
         }
         assertEquals(1, places.distinct().size)
     }

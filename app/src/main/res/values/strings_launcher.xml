@@ -279,14 +279,16 @@
 <string name="setup_computer_intro">On a computer on the same Wi-Fi with ADB installed, connect to this TV, then run the command below.</string>
 <string name="launcher_tool_check_home">Check the Home Button</string>
 <string name="launcher_tool_check_home_desc">Shows which launcher opens when you press Home.</string>
+<string name="launcher_tool_stock">The TV\'s Own Launcher</string>
+<string name="launcher_tool_stock_desc">Go back to it, turn it off or remove it.</string>
 <string name="launcher_tool_restore">Go Back to the TV\'s Own Launcher</string>
 <string name="launcher_tool_restore_desc">Home opens the launcher your TV came with again. Do this before uninstalling Nuvio.</string>
 <string name="launcher_tool_disable_stock">Turn Off the TV\'s Own Launcher</string>
 <string name="launcher_tool_uninstall_stock">Remove the TV\'s Own Launcher</string>
 <string name="launcher_tool_uninstall_stock_desc">Like turning it off, but it stays off after a restart (a Chromecast turns it back on).</string>
 <string name="launcher_tool_enable_stock">Turn the TV\'s Own Launcher Back On</string>
-<string name="launcher_tool_enable_stock_desc">Undoes both of the above. Use this if Home shows a black screen.</string>
-<string name="launcher_tool_stock_off_desc">Home then has only Nuvio to open. Google\'s setup app is turned off with it, because it would take Home over. If Home doesn\'t end up on Nuvio, everything is turned back on.</string>
+<string name="launcher_tool_enable_stock_desc">Use this if Home shows a black screen.</string>
+<string name="launcher_tool_stock_off_desc">Home then has only Nuvio to open.</string>
 <string name="launcher_tool_stock_off_confirm">Turn off the TV\'s own launcher and Google\'s setup app? Casting and Google Home may stop working until you turn them back on in Settings → Launcher → Advanced Launcher Options.</string>
 <string name="launcher_tool_stock_remove_confirm">Remove the TV\'s own launcher and Google\'s setup app for this user? Casting and Google Home may stop working until you turn them back on in Settings → Launcher → Advanced Launcher Options.</string>
 <string name="launcher_tool_stock_off">Done. Home opens Nuvio, and the TV\'s own launcher is off. Restart the TV once to check that Nuvio comes up.</string>
@@ -447,7 +449,7 @@
 <string name="launcher_settings_row_orientation_desc">Landscape or portrait app tiles on Home\'s Apps row and the Apps page, whatever the poster cards use.</string>
 <string name="launcher_settings_row_orientation_landscape">Landscape</string>
 <string name="launcher_settings_row_orientation_portrait">Portrait</string>
-<string name="launcher_settings_row_size_desc">How big the apps on Home\'s Apps row are: the poster cards\' sizes, and a smaller one.</string>
+<string name="launcher_settings_row_size_desc">How big the apps on Home\'s Apps row are.</string>
 <string name="launcher_settings_size_small">Small</string>
 <string name="launcher_settings_background_custom">Custom</string>
 <string name="launcher_settings_background_glow_desc">Behind Home while an app is highlighted: a dim glow in your theme\'s colors.</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="look_black_background">أسود AMOLED</string>
-    <string name="look_fine_tune">ضبط دقيق</string>
+    <string name="look_piece_by_piece">تخصيص جزءًا جزءًا</string>
     <string name="look_one_theme">استخدام سمة واحدة في كل مكان</string>
     <string name="look_same_as_theme">مثل السمة الرئيسية</string>
     <string name="look_posters">الملصقات والبطاقات</string>

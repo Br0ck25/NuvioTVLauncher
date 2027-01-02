@@ -373,6 +373,7 @@ to change a line, change the KDoc.
 - `SkinFrost.kt`
   - `Frost`: A blurred copy of the page: [image] stands for the area [size] at [origin] on the screen.
   - `rememberFrost()`: A frosted copy of the page behind a floating panel, made once when the panel opens.
+  - `FrostOnItsWay`: The [copy] once it is there.
   - `blurredArt()`: A small blurred copy of a picture, to light a page with it: loaded at [ART_WIDTH] pixels, blurred once on a background thread, then only drawn.
 - `SkinSurfaces.kt`
   - `SkinPanelKind`: Where a panel sits, which decides what a see-through one shows.

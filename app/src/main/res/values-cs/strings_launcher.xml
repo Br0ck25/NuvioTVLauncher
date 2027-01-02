@@ -159,13 +159,15 @@
     <string name="setup_computer_intro">"Na počítači na stejné Wi-Fi s nainstalovaným ADB se připojte k této TV a spusťte příkaz níže."</string>
     <string name="launcher_tool_check_home">"Zkontrolovat tlačítko Domů"</string>
     <string name="launcher_tool_check_home_desc">"Ukáže, který launcher se otevře po stisku Domů."</string>
+    <string name="launcher_tool_stock">"Vlastní launcher TV"</string>
+    <string name="launcher_tool_stock_desc">"Vraťte se k němu, vypněte ho nebo ho odeberte."</string>
     <string name="launcher_tool_restore">"Vrátit se k vlastnímu launcheru TV"</string>
     <string name="launcher_tool_restore_desc">"Tlačítko Domů znovu otevře launcher, se kterým se TV prodává. Udělejte to před odinstalací Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Vypnout vlastní launcher TV"</string>
     <string name="launcher_tool_uninstall_stock">"Odebrat vlastní launcher TV"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Jako vypnutí, ale zůstane vypnutý i po restartu (Chromecast ho znovu zapne)."</string>
     <string name="launcher_tool_enable_stock">"Znovu zapnout vlastní launcher TV"</string>
-    <string name="launcher_tool_enable_stock_desc">"Vrátí obojí výše. Použijte to, pokud tlačítko Domů ukáže černou obrazovku."</string>
+    <string name="launcher_tool_enable_stock_desc">"Použijte to, pokud tlačítko Domů ukáže černou obrazovku."</string>
     <string name="launcher_tool_needs_pairing">"Tyto nástroje potřebují, aby na této TV jednou proběhlo nastavení telefonem. Vyberte výše Tlačítko Domů, nastavte ho telefonem a zkuste to znovu."</string>
     <string name="launcher_tool_confirm">"Ano, udělat to"</string>
     <string name="wizard_later">"Vše můžete udělat později v Nastavení → Launcher."</string>
@@ -238,7 +240,7 @@
     <string name="launcher_settings_row_size">"Velikost karet v řádku aplikací"</string>
     <string name="launcher_settings_row_orientation">"Orientace řádku aplikací"</string>
     <string name="launcher_settings_row_orientation_desc">"Dlaždice aplikací na šířku nebo na výšku v řádku na domovské stránce a na stránce aplikací, bez ohledu na karty plakátů."</string>
-    <string name="launcher_settings_row_size_desc">"Jak velké jsou aplikace v řádku na domovské stránce, ve velikostech karet plakátů."</string>
+    <string name="launcher_settings_row_size_desc">"Jak velké jsou aplikace v řádku na domovské stránce."</string>
     <string name="launcher_settings_background_glow_desc">"Za domovskou stránkou, když je aplikace zvýrazněná: tlumená záře v barvách motivu."</string>
     <string name="launcher_settings_background_artwork_desc">"Za domovskou stránkou, když je aplikace zvýrazněná: rozostřená grafika té aplikace."</string>
     <string name="launcher_settings_background_custom_desc">"Za domovskou stránkou, když je aplikace zvýrazněná: váš vlastní obrázek."</string>
@@ -641,7 +643,7 @@
     <string name="radio_favorite">Oblíbit</string>
     <string name="radio_favorited">V oblíbených</string>
     <string name="radio_stations">Rádiové stanice</string>
-    <string name="launcher_tool_stock_off_desc">"Tlačítko Domů pak může otevřít jen Nuvio. Spolu s launcherem se vypne i aplikace Google pro nastavení, protože by tlačítko převzala. Pokud Domů nakonec neotevře Nuvio, všechno se zase zapne."</string>
+    <string name="launcher_tool_stock_off_desc">"Tlačítko Domů pak může otevřít jen Nuvio."</string>
     <string name="launcher_tool_stock_off_confirm">"Vypnout vlastní launcher TV a aplikaci Google pro nastavení? Odesílání obsahu a Google Home nemusí fungovat, dokud je znovu nezapnete v Nastavení → Launcher → Nástroje tlačítka Domů."</string>
     <string name="launcher_tool_stock_remove_confirm">"Odebrat vlastní launcher TV a aplikaci Google pro nastavení pro tohoto uživatele? Odesílání obsahu a Google Home nemusí fungovat, dokud je znovu nezapnete v Nastavení → Launcher → Nástroje tlačítka Domů."</string>
     <string name="launcher_tool_stock_off">"Hotovo. Domů otevírá Nuvio a vlastní launcher TV je vypnutý. Jednou TV restartujte a ověřte, že se Nuvio objeví."</string>

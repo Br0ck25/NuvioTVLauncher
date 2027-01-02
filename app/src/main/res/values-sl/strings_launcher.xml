@@ -157,13 +157,15 @@
     <string name="setup_computer_intro">"V računalniku z nameščenim ADB v istem omrežju Wi-Fi se povežite s tem televizorjem in zaženite spodnji ukaz."</string>
     <string name="launcher_tool_check_home">"Preveri gumb Domov"</string>
     <string name="launcher_tool_check_home_desc">"Pokaže, kateri zaganjalnik se odpre, ko pritisnete Domov."</string>
+    <string name="launcher_tool_stock">"Zaganjalnik televizorja"</string>
+    <string name="launcher_tool_stock_desc">"Vrnite se nanj, izklopite ga ali odstranite."</string>
     <string name="launcher_tool_restore">"Vrni se na zaganjalnik televizorja"</string>
     <string name="launcher_tool_restore_desc">"Domov spet odpre zaganjalnik, s katerim je prišel televizor. To naredite, preden odstranite Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Izklopi zaganjalnik televizorja"</string>
     <string name="launcher_tool_uninstall_stock">"Odstrani zaganjalnik televizorja"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Kot izklop, vendar ostane izklopljen tudi po vnovičnem zagonu (Chromecast ga znova vklopi)."</string>
     <string name="launcher_tool_enable_stock">"Znova vklopi zaganjalnik televizorja"</string>
-    <string name="launcher_tool_enable_stock_desc">"Razveljavi obe dejanji zgoraj. Uporabite, če Domov pokaže črn zaslon."</string>
+    <string name="launcher_tool_enable_stock_desc">"Uporabite, če Domov pokaže črn zaslon."</string>
     <string name="launcher_tool_needs_pairing">"Za ta orodja mora biti na tem televizorju enkrat opravljena nastavitev s telefonom. Zgoraj izberite Gumb Domov, nastavite s telefonom in poskusite znova."</string>
     <string name="launcher_tool_confirm">"Da, naredi to"</string>
     <string name="wizard_later">"Vse to lahko uredite pozneje v Nastavitve → Zaganjalnik."</string>
@@ -236,7 +238,7 @@
     <string name="launcher_settings_row_size">"Velikost kartic v vrstici aplikacij"</string>
     <string name="launcher_settings_row_orientation">"Usmerjenost vrstice aplikacij"</string>
     <string name="launcher_settings_row_orientation_desc">"Ležeče ali pokončne ploščice aplikacij v vrstici na strani Domov in na strani Aplikacije, ne glede na kartice s plakati."</string>
-    <string name="launcher_settings_row_size_desc">"Velikost aplikacij v vrstici na strani Domov, v velikostih kartic s plakati."</string>
+    <string name="launcher_settings_row_size_desc">"Velikost aplikacij v vrstici na strani Domov."</string>
     <string name="launcher_settings_background_glow_desc">"Za stranjo Domov, ko je aplikacija označena: nežen sij v barvah vaše teme."</string>
     <string name="launcher_settings_background_artwork_desc">"Za stranjo Domov, ko je aplikacija označena: njena lastna slika, zamegljena."</string>
     <string name="launcher_settings_background_custom_desc">"Za stranjo Domov, ko je aplikacija označena: vaša slika."</string>
@@ -641,7 +643,7 @@
     <string name="radio_favorite">Priljubljeno</string>
     <string name="radio_favorited">Med priljubljenimi</string>
     <string name="radio_stations">Radijske postaje</string>
-    <string name="launcher_tool_stock_off_desc">"Domov lahko potem odpre samo Nuvio. Hkrati se izklopi tudi Googlova aplikacija za nastavitev, ker bi prevzela ta gumb. Če Domov na koncu ne odpre Nuvia, se vse znova vklopi."</string>
+    <string name="launcher_tool_stock_off_desc">"Domov lahko potem odpre samo Nuvio."</string>
     <string name="launcher_tool_stock_off_confirm">"Izklopiti zaganjalnik televizorja in Googlovo aplikacijo za nastavitev? Predvajanje na televizor in Google Home morda ne bosta delovala, dokler ju znova ne vklopite v Nastavitve → Zaganjalnik → Orodja za gumb Domov."</string>
     <string name="launcher_tool_stock_remove_confirm">"Odstraniti zaganjalnik televizorja in Googlovo aplikacijo za nastavitev za tega uporabnika? Predvajanje na televizor in Google Home morda ne bosta delovala, dokler ju znova ne vklopite v Nastavitve → Zaganjalnik → Orodja za gumb Domov."</string>
     <string name="launcher_tool_stock_off">"Končano. Domov odpre Nuvio, zaganjalnik televizorja pa je izklopljen. Televizor enkrat znova zaženite in preverite, ali se prikaže Nuvio."</string>

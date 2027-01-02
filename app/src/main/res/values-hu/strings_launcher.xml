@@ -158,13 +158,15 @@
     <string name="setup_computer_intro">"Ugyanazon a Wi-Fi-n lévő, ADB-vel ellátott számítógépről csatlakozz ehhez a TV-hez, majd futtasd a lenti parancsot."</string>
     <string name="launcher_tool_check_home">"A Home gomb ellenőrzése"</string>
     <string name="launcher_tool_check_home_desc">"Megmutatja, melyik indító nyílik meg a Home gombra."</string>
+    <string name="launcher_tool_stock">"A TV saját indítója"</string>
+    <string name="launcher_tool_stock_desc">"Térj vissza hozzá, kapcsold ki vagy távolítsd el."</string>
     <string name="launcher_tool_restore">"Vissza a TV saját indítójához"</string>
     <string name="launcher_tool_restore_desc">"A Home újra a TV eredeti indítóját nyitja meg. Ezt a Nuvio eltávolítása előtt tedd meg."</string>
     <string name="launcher_tool_disable_stock">"A TV saját indítójának kikapcsolása"</string>
     <string name="launcher_tool_uninstall_stock">"A TV saját indítójának eltávolítása"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Olyan, mint a kikapcsolás, de újraindítás után is kikapcsolva marad (a Chromecast visszakapcsolja)."</string>
     <string name="launcher_tool_enable_stock">"A TV saját indítójának visszakapcsolása"</string>
-    <string name="launcher_tool_enable_stock_desc">"Mindkét fentit visszavonja. Akkor használd, ha a Home fekete képernyőt mutat."</string>
+    <string name="launcher_tool_enable_stock_desc">"Akkor használd, ha a Home fekete képernyőt mutat."</string>
     <string name="launcher_tool_needs_pairing">"Ezekhez egyszer végig kell menni a telefonos beállításon ezen a TV-n. Válaszd fent a Home gomb lehetőséget, állítsd be a telefonoddal, majd próbáld újra."</string>
     <string name="launcher_tool_confirm">"Igen, mehet"</string>
     <string name="wizard_later">"Ezt később is megteheted: Beállítások → Indító."</string>
@@ -237,7 +239,7 @@
     <string name="launcher_settings_row_size">"Alkalmazássor kártyamérete"</string>
     <string name="launcher_settings_row_orientation">"Alkalmazássor tájolása"</string>
     <string name="launcher_settings_row_orientation_desc">"Fekvő vagy álló csempék a Kezdőlap alkalmazássorában és az Alkalmazások oldalon, a poszterkártyáktól függetlenül."</string>
-    <string name="launcher_settings_row_size_desc">"Mekkorák az alkalmazások a Kezdőlap sorában, a poszterkártyák méreteiben."</string>
+    <string name="launcher_settings_row_size_desc">"Mekkorák az alkalmazások a Kezdőlap sorában."</string>
     <string name="launcher_settings_background_glow_desc">"A Kezdőlap mögött, ha egy alkalmazás ki van jelölve: halvány ragyogás a témád színeiben."</string>
     <string name="launcher_settings_background_artwork_desc">"A Kezdőlap mögött, ha egy alkalmazás ki van jelölve: az alkalmazás saját képe, elmosva."</string>
     <string name="launcher_settings_background_custom_desc">"A Kezdőlap mögött, ha egy alkalmazás ki van jelölve: egy saját kép."</string>
@@ -635,7 +637,7 @@
     <string name="radio_favorite">Kedvenc</string>
     <string name="radio_favorited">Kedvencekben</string>
     <string name="radio_stations">Rádióállomások</string>
-    <string name="launcher_tool_stock_off_desc">"A Home ekkor csak a Nuviót tudja megnyitni. Vele együtt a Google beállítóalkalmazása is kikapcsol, mert az átvenné a Home gombot. Ha a Home végül nem a Nuviót nyitja meg, minden visszakapcsol."</string>
+    <string name="launcher_tool_stock_off_desc">"A Home ekkor csak a Nuviót tudja megnyitni."</string>
     <string name="launcher_tool_stock_off_confirm">"Kikapcsolod a TV saját indítóját és a Google beállítóalkalmazását? Az átküldés és a Google Home lehet, hogy nem működik, amíg vissza nem kapcsolod őket itt: Beállítások → Indító → Home gomb eszközei."</string>
     <string name="launcher_tool_stock_remove_confirm">"Eltávolítod a TV saját indítóját és a Google beállítóalkalmazását ennél a felhasználónál? Az átküldés és a Google Home lehet, hogy nem működik, amíg vissza nem kapcsolod őket itt: Beállítások → Indító → Home gomb eszközei."</string>
     <string name="launcher_tool_stock_off">"Kész. A Home a Nuviót nyitja meg, a TV saját indítója ki van kapcsolva. Indítsd újra egyszer a TV-t, és nézd meg, hogy megjelenik-e a Nuvio."</string>

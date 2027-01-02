@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="look_black_background">AMOLED கருப்பு</string>
-    <string name="look_fine_tune">"நுணுக்கச் சீரமைப்பு"</string>
+    <string name="look_piece_by_piece">பகுதி பகுதியாகத் தனிப்பயனாக்கு</string>
     <string name="look_one_theme">எங்கும் ஒரே தீம்</string>
     <string name="look_same_as_theme">முதன்மை தீம் போலவே</string>
     <string name="look_posters">போஸ்டர்கள் &amp; அட்டைகள்</string>

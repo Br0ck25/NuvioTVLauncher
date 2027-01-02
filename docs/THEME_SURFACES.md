@@ -95,7 +95,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 330 in 198 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 331 in 198 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -251,7 +251,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `HomeRowDialogsMore.kt` ×2
   - `IconPackPickerDialog.kt`
   - `LauncherClockWeatherSettings.kt`
-  - `LauncherDeviceTools.kt` ×2
+  - `LauncherDeviceTools.kt` ×3
   - `ListChannelsDialog.kt`
   - `LiveTvPrivatePlaylistsSettings.kt`
   - `LiveTvSettingsContent.kt`
@@ -332,7 +332,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 264 in 67 files.
+`NuvioMenuRow`. 265 in 67 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
@@ -399,7 +399,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `ui/screens/settings/`
   - `HiddenAppsSettings.kt` ×5
   - `LauncherClockWeatherSettings.kt`
-  - `LauncherDeviceTools.kt` ×2
+  - `LauncherDeviceTools.kt` ×3
   - `LookPieceScreen.kt` ×2
   - `MyThemesDialog.kt` ×4
   - `PageSettingsPanels.kt` ×12
@@ -657,7 +657,7 @@ Light edge of a small control at rest (`skinControlBorder`). 5 in 5 files.
 
 ## Side menu
 
-Highlighted entry (`skinNavFill`, `skinNavContent`). 42 in 16 files.
+Highlighted entry (`skinNavFill`, `skinNavContent`). 41 in 16 files.
 
 - `./`
   - `MainSidebarLegacy.kt` ×3
@@ -679,7 +679,7 @@ Highlighted entry (`skinNavFill`, `skinNavContent`). 42 in 16 files.
   - `HexColorDialog.kt` ×4
   - `SettingsDesignSystem.kt` ×2
   - `SettingsSearchField.kt` ×2
-  - `ThemeCloseUp.kt` ×3
+  - `ThemeCloseUp.kt` ×2
   - `ThemeHome.kt` ×2
 - `youtube/`
   - `NuTubeDescriptionSheet.kt` ×2

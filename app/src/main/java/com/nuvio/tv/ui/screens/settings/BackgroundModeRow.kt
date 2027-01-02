@@ -2,11 +2,8 @@ package com.nuvio.tv.ui.screens.settings
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.BackgroundMode
 
@@ -16,7 +13,6 @@ internal fun BackgroundModeRow(
     mode: BackgroundMode,
     onModeSelected: (BackgroundMode) -> Unit
 ) {
-    var showDialog by rememberSaveable { mutableStateOf(false) }
     val options = listOf(
         SettingsPickerOption(
             BackgroundMode.NORMAL,
@@ -35,26 +31,12 @@ internal fun BackgroundModeRow(
         )
     )
 
-    SettingsActionRow(
-        title = stringResource(R.string.layout_background_mode),
-        subtitle = stringResource(R.string.layout_background_mode_sub),
-        value = options.first { it.value == mode }.title,
-        onClick = { showDialog = true }
+    PageChoice(
+        label = stringResource(R.string.layout_background_mode),
+        description = options.first { it.value == mode }.description,
+        options = options,
+        selected = options.first { it.value == mode },
+        optionLabel = { it.title },
+        onSelect = { onModeSelected(it.value) }
     )
-
-    if (showDialog) {
-        SettingsSingleChoiceDialog(
-            title = stringResource(R.string.layout_background_mode),
-            subtitle = stringResource(R.string.layout_background_mode_sub),
-            options = options,
-            selectedValue = mode,
-            onOptionSelected = { selected ->
-                onModeSelected(selected)
-                showDialog = false
-            },
-            onDismiss = { showDialog = false },
-            width = 460.dp,
-            maxHeight = 380.dp
-        )
-    }
 }

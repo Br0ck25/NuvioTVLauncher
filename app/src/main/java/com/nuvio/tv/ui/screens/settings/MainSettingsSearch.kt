@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.settings
 
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.ui.focus.onFocusChanged
 import com.nuvio.tv.mobile.runsUnderTop
 import com.nuvio.tv.mobile.underTop
 import com.nuvio.tv.mobile.overList
@@ -67,6 +69,19 @@ internal class SettingsSearchJump(val destination: SettingsSearchDestination, va
 
 internal val LocalSettingsSearchJump = staticCompositionLocalOf<SettingsSearchJump?> { null }
 
+/** The row last highlighted on the open page of Settings: back from a page that it opened, focus returns to it. */
+internal class SettingsPlace(var category: SettingsCategory? = null, var title: String = "") {
+    companion object {
+        val Saver = listSaver<SettingsPlace, String>(
+            save = { listOf(it.category?.name.orEmpty(), it.title) },
+            restore = { (category, title) -> SettingsPlace(SettingsCategory.entries.firstOrNull { it.name == category }, title) }
+        )
+    }
+}
+
+/** Told the title of each row that gets the highlight. */
+internal val LocalSettingsPlace = staticCompositionLocalOf<((String) -> Unit)?> { null }
+
 /** Some settings screens compose options by card. Visit each card at most once, stopping at the row. */
 @Composable
 internal fun rememberSettingsSearchListState(initialIndex: Int = 0): LazyListState {
@@ -105,10 +120,13 @@ internal fun rememberSettingsSearchListState(initialIndex: Int = 0): LazyListSta
     return state
 }
 
+/** Lets Search, and the way back from a page the row opened, land on the row by its [title]. */
 @Composable
 internal fun Modifier.settingsSearchTarget(title: String, enabled: Boolean): Modifier {
+    val atRow = LocalSettingsPlace.current
+    val row = if (atRow == null) this else this.onFocusChanged { if (it.hasFocus) atRow(title) }
     val jump = LocalSettingsSearchJump.current
-    if (jump == null || (jump.title != title && jump.fallback != title)) return this
+    if (jump == null || (jump.title != title && jump.fallback != title)) return row
     val wanted = jump.title == title || jump.useFallback
     val focus = remember { FocusRequester() }
     val scroll = remember { BringIntoViewRequester() }
@@ -125,7 +143,7 @@ internal fun Modifier.settingsSearchTarget(title: String, enabled: Boolean): Mod
             jump.landed = true
         }
     }
-    return this.focusRequester(focus).bringIntoViewRequester(scroll).onGloballyPositioned {
+    return row.focusRequester(focus).bringIntoViewRequester(scroll).onGloballyPositioned {
         placed = true
         if (wanted) jump.placed = true
     }

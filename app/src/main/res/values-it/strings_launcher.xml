@@ -159,13 +159,15 @@
     <string name="setup_computer_intro">"Su un computer nello stesso Wi-Fi con ADB installato, collegati a questa TV, poi esegui il comando qui sotto."</string>
     <string name="launcher_tool_check_home">"Controlla il tasto Home"</string>
     <string name="launcher_tool_check_home_desc">"Mostra quale launcher si apre quando premi Home."</string>
+    <string name="launcher_tool_stock">"Il launcher originale della TV"</string>
+    <string name="launcher_tool_stock_desc">"Torna a usarlo, disattivalo o rimuovilo."</string>
     <string name="launcher_tool_restore">"Torna al launcher originale della TV"</string>
     <string name="launcher_tool_restore_desc">"Home apre di nuovo il launcher fornito con la TV. Fallo prima di disinstallare Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Disattiva il launcher originale della TV"</string>
     <string name="launcher_tool_uninstall_stock">"Rimuovi il launcher originale della TV"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Come disattivarlo, ma resta disattivato anche dopo un riavvio (un Chromecast lo riattiva)."</string>
     <string name="launcher_tool_enable_stock">"Riattiva il launcher originale della TV"</string>
-    <string name="launcher_tool_enable_stock_desc">"Annulla entrambe le opzioni sopra. Usalo se Home mostra una schermata nera."</string>
+    <string name="launcher_tool_enable_stock_desc">"Usalo se Home mostra una schermata nera."</string>
     <string name="launcher_tool_needs_pairing">"Questi strumenti richiedono che la configurazione dal telefono sia stata eseguita una volta su questa TV. Seleziona Tasto Home qui sopra, configura con il telefono e riprova."</string>
     <string name="launcher_tool_confirm">"Sì, procedi"</string>
     <string name="wizard_later">"Puoi fare tutto questo più tardi in Impostazioni → Launcher."</string>
@@ -238,7 +240,7 @@
     <string name="launcher_settings_row_size">"Dimensioni delle schede App"</string>
     <string name="launcher_settings_row_orientation">"Orientamento della riga App"</string>
     <string name="launcher_settings_row_orientation_desc">"Riquadri delle app orizzontali o verticali nella riga App e nella pagina App, qualunque sia il formato delle locandine."</string>
-    <string name="launcher_settings_row_size_desc">"Quanto sono grandi le app nella riga App, con le dimensioni delle locandine."</string>
+    <string name="launcher_settings_row_size_desc">"Quanto sono grandi le app nella riga App."</string>
     <string name="launcher_settings_background_glow_desc">"Dietro la Home mentre un\'app è evidenziata: un bagliore tenue nei colori del tuo tema."</string>
     <string name="launcher_settings_background_artwork_desc">"Dietro la Home mentre un\'app è evidenziata: la grafica di quell\'app, sfocata."</string>
     <string name="launcher_settings_background_custom_desc">"Dietro la Home mentre un\'app è evidenziata: un\'immagine tua."</string>
@@ -638,7 +640,7 @@
     <string name="radio_favorite">Preferito</string>
     <string name="radio_favorited">Nei preferiti</string>
     <string name="radio_stations">Stazioni radio</string>
-    <string name="launcher_tool_stock_off_desc">"Home può così aprire solo Nuvio. Viene disattivata anche l\'app di configurazione di Google, perché prenderebbe il suo posto. Se alla fine Home non apre Nuvio, tutto viene riattivato."</string>
+    <string name="launcher_tool_stock_off_desc">"Home può così aprire solo Nuvio."</string>
     <string name="launcher_tool_stock_off_confirm">"Disattivare il launcher originale della TV e l\'app di configurazione di Google? La trasmissione e Google Home potrebbero non funzionare finché non li riattivi in Impostazioni → Launcher → Strumenti del tasto Home."</string>
     <string name="launcher_tool_stock_remove_confirm">"Rimuovere il launcher originale della TV e l\'app di configurazione di Google per questo utente? La trasmissione e Google Home potrebbero non funzionare finché non li riattivi in Impostazioni → Launcher → Strumenti del tasto Home."</string>
     <string name="launcher_tool_stock_off">"Fatto. Home apre Nuvio e il launcher originale della TV è disattivato. Riavvia la TV una volta per controllare che compaia Nuvio."</string>

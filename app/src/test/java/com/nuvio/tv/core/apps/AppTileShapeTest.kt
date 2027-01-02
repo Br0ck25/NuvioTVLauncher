@@ -38,10 +38,9 @@ class AppTileShapeTest {
     }
 
     @Test
-    fun `sizes go up in order, from Small at half of Compact`() {
+    fun `sizes go up in even steps from Small`() {
         val widths = AppsRowSize.values().map { it.widthDp }
-        assertEquals(widths.sorted(), widths)
-        assertEquals(AppsRowSize.SMALL, AppsRowSize.values().first())
-        assertEquals(AppsRowSize.COMPACT.widthDp, AppsRowSize.SMALL.widthDp * 2)
+        assertEquals(52, widths.first())
+        assertEquals(emptyList<Int>(), widths.zipWithNext { a, b -> b - a }.filter { it !in 18..19 })
     }
 }

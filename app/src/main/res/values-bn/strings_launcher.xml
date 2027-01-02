@@ -157,13 +157,15 @@
     <string name="setup_computer_intro">"একই Wi-Fi-এ ADB ইনস্টল করা কম্পিউটার থেকে এই টিভিতে সংযোগ করুন, তারপর নিচের কমান্ড চালান।"</string>
     <string name="launcher_tool_check_home">"হোম বোতাম পরীক্ষা করুন"</string>
     <string name="launcher_tool_check_home_desc">"হোম চাপলে কোন লঞ্চার খোলে তা দেখায়।"</string>
+    <string name="launcher_tool_stock">"টিভির নিজের লঞ্চার"</string>
+    <string name="launcher_tool_stock_desc">"এতে ফিরুন, এটি বন্ধ করুন বা সরিয়ে ফেলুন।"</string>
     <string name="launcher_tool_restore">"টিভির নিজের লঞ্চারে ফিরুন"</string>
     <string name="launcher_tool_restore_desc">"হোম আবার টিভির সঙ্গে আসা লঞ্চার খুলবে। Nuvio আনইনস্টল করার আগে এটি করুন।"</string>
     <string name="launcher_tool_disable_stock">"টিভির নিজের লঞ্চার বন্ধ করুন"</string>
     <string name="launcher_tool_uninstall_stock">"টিভির নিজের লঞ্চার সরান"</string>
     <string name="launcher_tool_uninstall_stock_desc">"বন্ধ করার মতোই, তবে রিস্টার্টের পরেও বন্ধ থাকে (Chromecast এটি আবার চালু করে দেয়)।"</string>
     <string name="launcher_tool_enable_stock">"টিভির নিজের লঞ্চার আবার চালু করুন"</string>
-    <string name="launcher_tool_enable_stock_desc">"উপরের দুটিই ফিরিয়ে নেয়। হোমে কালো স্ক্রিন দেখালে এটি ব্যবহার করুন।"</string>
+    <string name="launcher_tool_enable_stock_desc">"হোমে কালো স্ক্রিন দেখালে এটি ব্যবহার করুন।"</string>
     <string name="launcher_tool_needs_pairing">"এই টুলগুলোর জন্য এই টিভিতে একবার ফোন দিয়ে সেটআপ করা থাকতে হবে। উপরে হোম বোতাম বাছুন, ফোন দিয়ে সেট আপ করুন, তারপর আবার চেষ্টা করুন।"</string>
     <string name="launcher_tool_confirm">"হ্যাঁ, করুন"</string>
     <string name="wizard_later">"এসব পরে সেটিংস → লঞ্চার থেকে করতে পারেন।"</string>
@@ -236,7 +238,7 @@
     <string name="launcher_settings_row_size">"অ্যাপ সারির কার্ডের আকার"</string>
     <string name="launcher_settings_row_orientation">"অ্যাপ সারির দিক"</string>
     <string name="launcher_settings_row_orientation_desc">"হোমের অ্যাপ সারি ও অ্যাপ পেজে আড়াআড়ি বা খাড়া টাইল, পোস্টার কার্ড যেমনই হোক।"</string>
-    <string name="launcher_settings_row_size_desc">"হোমের অ্যাপ সারিতে অ্যাপ কত বড়, পোস্টার কার্ডের আকার অনুযায়ী।"</string>
+    <string name="launcher_settings_row_size_desc">"হোমের অ্যাপ সারিতে অ্যাপ কত বড়।"</string>
     <string name="launcher_settings_background_glow_desc">"অ্যাপ হাইলাইট থাকলে হোমের পিছনে: আপনার থিমের রঙে মৃদু আভা।"</string>
     <string name="launcher_settings_background_artwork_desc">"অ্যাপ হাইলাইট থাকলে হোমের পিছনে: সেই অ্যাপের নিজের ছবি, ঝাপসা করা।"</string>
     <string name="launcher_settings_background_custom_desc">"অ্যাপ হাইলাইট থাকলে হোমের পিছনে: আপনার নিজের ছবি।"</string>
@@ -635,7 +637,7 @@
     <string name="radio_favorite">পছন্দে রাখুন</string>
     <string name="radio_favorited">পছন্দে আছে</string>
     <string name="radio_stations">রেডিও স্টেশন</string>
-    <string name="launcher_tool_stock_off_desc">"তখন হোম শুধু Nuvio খুলতে পারবে। এর সঙ্গে Google-এর সেটআপ অ্যাপও বন্ধ হয়, কারণ সেটি হোম দখল করে নিত। শেষে হোমে Nuvio না খুললে সবকিছু আবার চালু করে দেওয়া হয়।"</string>
+    <string name="launcher_tool_stock_off_desc">"তখন হোম শুধু Nuvio খুলতে পারবে।"</string>
     <string name="launcher_tool_stock_off_confirm">"টিভির নিজের লঞ্চার ও Google-এর সেটআপ অ্যাপ বন্ধ করবেন? সেটিংস → লঞ্চার → হোম বোতামের টুল-এ আবার চালু না করা পর্যন্ত কাস্টিং ও Google Home কাজ নাও করতে পারে।"</string>
     <string name="launcher_tool_stock_remove_confirm">"এই ব্যবহারকারীর জন্য টিভির নিজের লঞ্চার ও Google-এর সেটআপ অ্যাপ সরাবেন? সেটিংস → লঞ্চার → হোম বোতামের টুল-এ আবার চালু না করা পর্যন্ত কাস্টিং ও Google Home কাজ নাও করতে পারে।"</string>
     <string name="launcher_tool_stock_off">"হয়ে গেছে। হোমে Nuvio খোলে এবং টিভির নিজের লঞ্চার বন্ধ আছে। Nuvio আসছে কি না দেখতে টিভি একবার রিস্টার্ট করুন।"</string>

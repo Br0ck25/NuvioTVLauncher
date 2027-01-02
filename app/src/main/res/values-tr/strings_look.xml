@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="look_black_background">AMOLED Siyahı</string>
-    <string name="look_fine_tune">İnce ayar</string>
+    <string name="look_piece_by_piece">Parça Parça Özelleştir</string>
     <string name="look_one_theme">Her Yerde Tek Tema Kullan</string>
     <string name="look_same_as_theme">Ana Temayla Aynı</string>
     <string name="look_posters">Afişler ve Kartlar</string>

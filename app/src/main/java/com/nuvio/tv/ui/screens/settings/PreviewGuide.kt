@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -117,7 +118,7 @@ private fun BoxScope.Page(look: GuideLook, content: @Composable () -> Unit) {
     if (picked != "auto") Box(Modifier.fillMaxSize().then(backdropPaint(tint)))
     if (tint != null) Box(Modifier.fillMaxSize().background(Brush.linearGradient(0f to tint.copy(alpha = 0.75f), 0.55f to tint.copy(alpha = 0.15f), 1f to tint.copy(alpha = 0.6f)))) // Stronger than on the page: in a window this small the real one is hard to tell apart
     content()
-    Box(Modifier.fillMaxSize().padding(NuvioTheme.spacing.sm).pointsTo(look.change, "background", "size"))
+    Box(Modifier.fillMaxSize().pointsTo(look.change, "background", "size"))
 }
 
 /** The background just picked, by name, with little of the guide over it. */
@@ -168,7 +169,7 @@ private fun InfoPanel(look: GuideLook) = Row(Modifier.fillMaxSize(), Arrangement
             Part(change, "playlist", live.showPlaylistInInfo) { PreviewText(stringResource(R.string.iptv_gx_playlist), type.labelMedium, color = quiet) }
         }
         Part(change, GuideInfoPart.TITLE, look.has(GuideInfoPart.TITLE)) { PreviewText(stringResource(SHOWS[0].first), if (small) type.titleMedium else type.titleLarge) }
-        Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
             Part(change, GuideInfoPart.TIME, look.has(GuideInfoPart.TIME)) { PreviewText(look.time(20, 0) + " – " + look.time(21, 0), type.labelMedium, Modifier.pointsTo(change, "clock"), quiet) }
             Part(change, GuideInfoPart.LEFT, look.has(GuideInfoPart.LEFT)) { PreviewText(stringResource(R.string.mpb_min_left, 25), type.labelMedium, color = quiet) }
             Part(change, GuideInfoPart.CATEGORY, look.has(GuideInfoPart.CATEGORY)) { PreviewText(stringResource(R.string.genre_drama), type.labelMedium, color = quiet) }
@@ -186,7 +187,8 @@ private fun Timeline(look: GuideLook) {
     val live = look.live
     val change = look.change
     val wide = look.phone
-    val side = when { wide -> 96.dp; live.showChannelNames -> 196.dp; else -> 92.dp }
+    val badge = live.showQualityBadges || change.fading("quality")
+    val side = when { wide -> 96.dp; live.showChannelNames -> if (badge) 220.dp else 196.dp; else -> if (badge) 124.dp else 92.dp }
     Column(Modifier.fillMaxWidth().wrapContentHeight(Alignment.Top, unbounded = true).padding(if (wide) NuvioTheme.spacing.md else 0.dp), Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
         Row(Modifier.padding(start = side).pointsTo(change, "clock")) {
             listOf(0 to 0, 0 to 30, 1 to 0).forEach { (hour, minute) ->
@@ -196,7 +198,7 @@ private fun Timeline(look: GuideLook) {
         Box {
             Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
                 repeat(LINES) { line ->
-                    Row(Modifier.fillMaxWidth().height(if (live.detailedGuideRows && live.showChannelNames && !wide) 58.dp else if (live.showProgramTimes) 50.dp else 40.dp), Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
+                    Row(Modifier.fillMaxWidth().height(if (live.showChannelNames && !wide && (live.detailedGuideRows || look.change.key == "lines")) 58.dp else if (live.showProgramTimes) 50.dp else 40.dp), Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
                         ChannelSide(look, line, Modifier.width(side).fillMaxHeight())
                         Shows(look, line)
                     }
@@ -234,7 +236,7 @@ private fun ChannelSide(look: GuideLook, line: Int, modifier: Modifier) {
             Column(Modifier.pointsTo(change, "detailed", "lines")) {
                 // Long enough to show what a second line is for
                 Text(
-                    channel(line) + " " + stringResource(R.string.home_rows_type_live), style = MaterialTheme.typography.labelLarge, color = NuvioTheme.colors.TextPrimary,
+                    (if (change.key == "lines") channel(line) + " + " + channel(line + 1) else channel(line)) + " " + stringResource(R.string.home_rows_type_live), style = MaterialTheme.typography.labelLarge, color = NuvioTheme.colors.TextPrimary,
                     maxLines = if (live.twoLineChannelNames && !live.detailedGuideRows) 2 else 1, overflow = TextOverflow.Ellipsis
                 )
                 if (live.detailedGuideRows) PreviewText(stringResource(SHOWS[line % SHOWS.size].first), MaterialTheme.typography.labelSmall, color = NuvioTheme.colors.TextSecondary)
@@ -248,9 +250,10 @@ private fun ChannelSide(look: GuideLook, line: Int, modifier: Modifier) {
 private fun RowScope.Shows(look: GuideLook, line: Int) {
     val live = look.live
     (if (look.phone) PHONE_WIDTHS else WIDTHS)[line % WIDTHS.size].forEachIndexed { i, wide ->
-        Column(Modifier.weight(wide).fillMaxHeight().nuvioRowLook(line == 0 && i == 0, rest = NuvioTheme.colors.BackgroundCard).padding(horizontal = NuvioTheme.spacing.md), Arrangement.Center) {
+        Column(Modifier.weight(wide).fillMaxHeight().nuvioRowLook(line == 0 && i == 0, rest = NuvioTheme.colors.BackgroundCard).padding(horizontal = NuvioTheme.spacing.md), Arrangement.spacedBy(if (look.change.key == "times") NuvioTheme.spacing.xs else 0.dp, Alignment.CenterVertically)) {
             Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
-                PreviewText(stringResource(SHOWS[(line + i) % SHOWS.size].first), MaterialTheme.typography.labelLarge, Modifier.weight(1f, fill = false))
+                // Adventure, the longest, only where there is room for it
+                PreviewText(stringResource(SHOWS[if (i == 0) line % SHOWS.size else 1 + (line + i) % (SHOWS.size - 1)].first), MaterialTheme.typography.labelLarge, Modifier.weight(1f, fill = false))
                 if (i == 0) Part(look.change, "episodes", live.showEpisodeNumbers) { PreviewText("S2 E${line + 3}", MaterialTheme.typography.labelLarge, color = NuvioTheme.colors.TextSecondary) }
             }
             Part(look.change, "times", live.showProgramTimes) {

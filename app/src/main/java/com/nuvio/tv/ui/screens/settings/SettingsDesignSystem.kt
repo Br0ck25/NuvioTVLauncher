@@ -116,6 +116,14 @@ import com.nuvio.tv.ui.util.spokenHeading
 import com.nuvio.tv.ui.components.NuvioMenuWidth
 import com.nuvio.tv.ui.components.NuvioRowCard
 import com.nuvio.tv.ui.components.skinShape
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.staticCompositionLocalOf
+import com.nuvio.tv.ui.util.isRtlLayout
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.key.KeyEventType
 
 internal val SettingsContainerRadius = NuvioComponents.tokens.settings.containerRadius
 internal val SettingsPillRadius = NuvioRadii.tokens.full
@@ -276,7 +284,7 @@ internal fun SettingsStandaloneScaffold(
                 modifier = Modifier.fillMaxSize(),
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
             ) {
-                content()
+                CompositionLocalProvider(LocalArrowsTurnSwitches provides true) { content() }
             }
         }
     }
@@ -650,6 +658,24 @@ internal fun SettingsGroupCard(
 /** Where a row's text starts inside it. */
 private val ROW_TEXT_START = 18.dp
 
+/** On a page where Left and Right lead nowhere: Right turns a switch on and Left turns it off, as they step through a choice. */
+internal val LocalArrowsTurnSwitches = staticCompositionLocalOf { false }
+
+@Composable
+private fun Modifier.turnedByArrows(checked: Boolean, enabled: Boolean, onToggle: () -> Unit): Modifier {
+    if (!LocalArrowsTurnSwitches.current || !enabled) return this
+    val rtl = isRtlLayout()
+    return onKeyEvent { event ->
+        val on = when (event.key) {
+            Key.DirectionRight -> !rtl
+            Key.DirectionLeft -> rtl
+            else -> return@onKeyEvent false
+        }
+        if (event.type == KeyEventType.KeyDown && event.nativeKeyEvent.repeatCount == 0 && on != checked) onToggle()
+        true
+    }
+}
+
 /** Room for the longest descriptions, which run longer still in other languages; three lines cut some off. */
 private const val SETTINGS_SUBTITLE_LINES = 8
 
@@ -679,6 +705,7 @@ internal fun SettingsToggleRow(
         modifier = modifier
             .settingsSearchTarget(title, enabled)
             .mobileTap(onClick = { if (enabled) onToggle() })
+            .turnedByArrows(checked, enabled, onToggle)
             .fillMaxWidth()
             .focusProperties { canFocus = enabled }
             .semantics {

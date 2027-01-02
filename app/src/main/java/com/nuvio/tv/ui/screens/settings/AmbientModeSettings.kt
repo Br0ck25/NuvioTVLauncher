@@ -25,10 +25,8 @@ internal fun AmbientModeRows(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val settings = uiState.settings
-    var showTimeoutDialog by remember { mutableStateOf(false) }
     var showArtworkDialog by remember { mutableStateOf(false) }
     var showCatalogsDialog by remember { mutableStateOf(false) }
-    var showSourceDialog by remember { mutableStateOf(false) }
     var showAlbumDialog by remember { mutableStateOf(false) }
     val context = LocalContext.current
     var granted by remember { mutableStateOf(hasImagePermission(context)) }
@@ -54,11 +52,13 @@ internal fun AmbientModeRows(
             checked = settings.showDuringMusic,
             onToggle = { viewModel.setShowDuringMusic(!settings.showDuringMusic) }
         )
-        SettingsActionRow(
-            title = stringResource(R.string.ambient_mode_timeout),
-            subtitle = stringResource(R.string.ambient_mode_timeout_subtitle),
-            value = timeoutLabel(settings.timeoutMinutes),
-            onClick = { showTimeoutDialog = true }
+        PageChoice(
+            label = stringResource(R.string.ambient_mode_timeout),
+            description = stringResource(R.string.ambient_mode_timeout_subtitle),
+            options = AmbientModeSettings.TIMEOUT_OPTIONS_MINUTES,
+            selected = settings.timeoutMinutes,
+            optionLabel = { timeoutLabel(it) },
+            onSelect = viewModel::setTimeoutMinutes
         )
         SettingsToggleRow(
             title = stringResource(R.string.ambient_allow_tv_sleep),
@@ -66,21 +66,25 @@ internal fun AmbientModeRows(
             checked = settings.allowTvSleep,
             onToggle = { viewModel.setAllowTvSleep(!settings.allowTvSleep) }
         )
-        AmbientChoiceRow(
-            title = stringResource(R.string.ambient_slide_duration),
-            subtitle = stringResource(R.string.ambient_slide_duration_subtitle),
-            values = AmbientModeSettings.SLIDE_HOLD_OPTIONS_SECONDS,
+        PageChoice(
+            label = stringResource(R.string.ambient_slide_duration),
+            description = stringResource(R.string.ambient_slide_duration_subtitle),
+            options = AmbientModeSettings.SLIDE_HOLD_OPTIONS_SECONDS,
             selected = settings.slideHoldSeconds,
-            label = { stringResource(R.string.ambient_slide_seconds, it) },
-            onSelected = viewModel::setSlideHoldSeconds
+            optionLabel = { stringResource(R.string.ambient_slide_seconds, it) },
+            onSelect = viewModel::setSlideHoldSeconds
         )
-        SettingsActionRow(
-            title = stringResource(R.string.ambient_mode_source),
-            subtitle = stringResource(
-                if (denied) R.string.picture_browser_denied else R.string.ambient_mode_source_subtitle
-            ),
-            value = sourceLabel(settings.usePhotos),
-            onClick = { showSourceDialog = true }
+        PageChoice(
+            label = stringResource(R.string.ambient_mode_source),
+            description = stringResource(if (denied) R.string.picture_browser_denied else R.string.ambient_mode_source_subtitle),
+            options = listOf(false, true),
+            selected = settings.usePhotos,
+            optionLabel = { sourceLabel(it) },
+            onSelect = { usePhotos ->
+                denied = false
+                if (usePhotos && !granted) permissionLauncher.launch(imagePermission())
+                else viewModel.setUsePhotos(usePhotos)
+            }
         )
         if (!settings.usePhotos) {
             SettingsActionRow(
@@ -133,39 +137,6 @@ internal fun AmbientModeRows(
         }
     }
 
-
-    if (showTimeoutDialog) {
-        SettingsSingleChoiceDialog(
-            title = stringResource(R.string.ambient_mode_timeout),
-            subtitle = stringResource(R.string.ambient_mode_timeout_subtitle),
-            options = AmbientModeSettings.TIMEOUT_OPTIONS_MINUTES.map { minutes ->
-                SettingsPickerOption(minutes, timeoutLabel(minutes))
-            },
-            selectedValue = settings.timeoutMinutes,
-            onOptionSelected = { minutes ->
-                viewModel.setTimeoutMinutes(minutes)
-                showTimeoutDialog = false
-            },
-            onDismiss = { showTimeoutDialog = false },
-            maxHeight = 360.dp
-        )
-    }
-
-    if (showSourceDialog) {
-        SettingsSingleChoiceDialog(
-            title = stringResource(R.string.ambient_mode_source),
-            subtitle = stringResource(R.string.ambient_mode_source_subtitle),
-            options = listOf(false, true).map { SettingsPickerOption(it, sourceLabel(it)) },
-            selectedValue = settings.usePhotos,
-            onOptionSelected = { usePhotos ->
-                showSourceDialog = false
-                denied = false
-                if (usePhotos && !granted) permissionLauncher.launch(imagePermission())
-                else viewModel.setUsePhotos(usePhotos)
-            },
-            onDismiss = { showSourceDialog = false }
-        )
-    }
 
     if (showAlbumDialog) {
         SettingsSingleChoiceDialog<String?>(
@@ -236,35 +207,3 @@ private val AmbientArtworkSource.title: Int
         AmbientArtworkSource.TRENDING_MOVIES -> R.string.ambient_tmdb_movies
         AmbientArtworkSource.TRENDING_SHOWS -> R.string.ambient_tmdb_tv
     }
-
-@Composable
-private fun <T> AmbientChoiceRow(
-    title: String,
-    subtitle: String,
-    values: List<T>,
-    selected: T,
-    label: @Composable (T) -> String,
-    onSelected: (T) -> Unit
-) {
-    var showDialog by remember { mutableStateOf(false) }
-    SettingsActionRow(
-        title = title,
-        subtitle = subtitle,
-        value = label(selected),
-        onClick = { showDialog = true }
-    )
-    if (showDialog) {
-        SettingsSingleChoiceDialog(
-            title = title,
-            subtitle = subtitle,
-            options = values.map { SettingsPickerOption(it, label(it)) },
-            selectedValue = selected,
-            onOptionSelected = {
-                onSelected(it)
-                showDialog = false
-            },
-            onDismiss = { showDialog = false },
-            maxHeight = 360.dp
-        )
-    }
-}

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="look_black_background">AMOLED juoda</string>
-    <string name="look_fine_tune">Tiksliai reguliuoti</string>
+    <string name="look_piece_by_piece">Pritaikyti dalį po dalies</string>
     <string name="look_one_theme">Visur naudoti vieną temą</string>
     <string name="look_same_as_theme">Kaip pagrindinė tema</string>
     <string name="look_posters">Plakatai ir kortelės</string>

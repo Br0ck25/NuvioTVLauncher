@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="look_black_background">Μαύρο AMOLED</string>
-    <string name="look_fine_tune">Λεπτομερής ρύθμιση</string>
+    <string name="look_piece_by_piece">Προσαρμογή κομμάτι κομμάτι</string>
     <string name="look_one_theme">Ένα θέμα παντού</string>
     <string name="look_same_as_theme">Ίδιο με το κύριο θέμα</string>
     <string name="look_posters">Αφίσες και κάρτες</string>

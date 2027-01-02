@@ -58,6 +58,9 @@ class StyledSubtitlePlacementTest {
             subtitleBackgroundColorFor(Color.White, Color.Transparent.toArgb())
         )
         assertEquals(Color.Black.toArgb(), selectedSubtitleBackgroundPreset(translucentBlack))
+        val none = SubtitleBackgroundColorPresets.first()
+        assertEquals("None takes it away again", 0, subtitleBackgroundColorFor(none, translucentBlack))
+        assertEquals(none.toArgb(), selectedSubtitleBackgroundPreset(0))
         assertEquals(0, selectedSubtitleBackgroundPreset(Color.Transparent.toArgb()))
     }
 }

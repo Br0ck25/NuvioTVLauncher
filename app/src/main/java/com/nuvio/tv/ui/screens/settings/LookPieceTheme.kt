@@ -2,8 +2,6 @@ package com.nuvio.tv.ui.screens.settings
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
@@ -88,17 +86,14 @@ private class ThemeOption(val skin: ThemeChoice?, val about: Int? = null)
 
 @Composable
 private fun ThemeRow(title: String, subtitle: String?, selected: ThemeChoice?, options: List<ThemeOption>, onPicked: (ThemeChoice?) -> Unit) {
-    var picking by remember { mutableStateOf(false) }
     val name: @Composable (ThemeChoice?) -> String = { if (it == LightGlass) stringResource(R.string.layout_modern_sidebar_glass_light) else it.nameOrSame() }
-    SettingsActionRow(title = title, subtitle = subtitle, value = name(selected), onClick = { picking = true })
-    if (picking) SettingsSingleChoiceDialog<ThemeChoice?>(
-        title = title,
-        options = options.map { SettingsPickerOption<ThemeChoice?>(it.skin, name(it.skin), it.about?.let { about -> stringResource(about) }) },
-        selectedValue = selected,
-        onOptionSelected = {
-            picking = false
-            onPicked(it)
-        },
-        onDismiss = { picking = false }
+    val shown = options.firstOrNull { it.skin == selected } ?: options.first()
+    PageChoice(
+        label = title,
+        description = shown.about?.let { stringResource(it) } ?: subtitle,
+        options = options,
+        selected = shown,
+        optionLabel = { name(it.skin) },
+        onSelect = { onPicked(it.skin) }
     )
 }

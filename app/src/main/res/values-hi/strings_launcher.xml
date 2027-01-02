@@ -153,13 +153,15 @@
     <string name="setup_computer_intro">"इसी Wi-Fi पर ADB वाले कंप्यूटर से इस टीवी से कनेक्ट करें, फिर नीचे की कमांड चलाएँ।"</string>
     <string name="launcher_tool_check_home">"होम बटन जाँचें"</string>
     <string name="launcher_tool_check_home_desc">"दिखाता है कि होम दबाने पर कौन-सा लॉन्चर खुलता है।"</string>
+    <string name="launcher_tool_stock">"टीवी का अपना लॉन्चर"</string>
+    <string name="launcher_tool_stock_desc">"उस पर वापस जाएँ, उसे बंद करें या हटाएँ।"</string>
     <string name="launcher_tool_restore">"टीवी के अपने लॉन्चर पर वापस जाएँ"</string>
     <string name="launcher_tool_restore_desc">"होम फिर से वही लॉन्चर खोलेगा जो टीवी के साथ आया था। Nuvio अनइंस्टॉल करने से पहले यह करें।"</string>
     <string name="launcher_tool_disable_stock">"टीवी का अपना लॉन्चर बंद करें"</string>
     <string name="launcher_tool_uninstall_stock">"टीवी का अपना लॉन्चर हटाएँ"</string>
     <string name="launcher_tool_uninstall_stock_desc">"बंद करने जैसा ही, लेकिन रीस्टार्ट के बाद भी बंद रहता है (Chromecast इसे फिर से चालू कर देता है)।"</string>
     <string name="launcher_tool_enable_stock">"टीवी का अपना लॉन्चर फिर चालू करें"</string>
-    <string name="launcher_tool_enable_stock_desc">"ऊपर की दोनों चीज़ें पलट देता है। होम पर काली स्क्रीन दिखे तो इसे इस्तेमाल करें।"</string>
+    <string name="launcher_tool_enable_stock_desc">"होम पर काली स्क्रीन दिखे तो इसे इस्तेमाल करें।"</string>
     <string name="launcher_tool_needs_pairing">"इन टूल के लिए इस टीवी पर फ़ोन वाला सेटअप एक बार चला होना चाहिए। ऊपर होम बटन चुनें, फ़ोन से सेटअप करें, फिर कोशिश करें।"</string>
     <string name="launcher_tool_confirm">"हाँ, करें"</string>
     <string name="wizard_later">"यह सब आप बाद में सेटिंग्स → लॉन्चर में कर सकते हैं।"</string>
@@ -232,7 +234,7 @@
     <string name="launcher_settings_row_size">"ऐप्स रो के कार्ड का आकार"</string>
     <string name="launcher_settings_row_orientation">"ऐप्स रो की दिशा"</string>
     <string name="launcher_settings_row_orientation_desc">"होम की ऐप्स रो और ऐप्स पेज पर आड़ी या खड़ी ऐप टाइलें, पोस्टर कार्ड चाहे जैसे हों।"</string>
-    <string name="launcher_settings_row_size_desc">"होम की ऐप्स रो में ऐप्स कितने बड़े हैं, पोस्टर कार्ड के आकारों में।"</string>
+    <string name="launcher_settings_row_size_desc">"होम की ऐप्स रो में ऐप्स कितने बड़े हैं।"</string>
     <string name="launcher_settings_background_glow_desc">"ऐप हाइलाइट होने पर होम के पीछे: आपकी थीम के रंगों में हल्की चमक।"</string>
     <string name="launcher_settings_background_artwork_desc">"ऐप हाइलाइट होने पर होम के पीछे: उस ऐप की अपनी तस्वीर, धुंधली।"</string>
     <string name="launcher_settings_background_custom_desc">"ऐप हाइलाइट होने पर होम के पीछे: आपकी अपनी तस्वीर।"</string>
@@ -635,7 +637,7 @@
     <string name="radio_favorite">पसंद करें</string>
     <string name="radio_favorited">पसंद किया</string>
     <string name="radio_stations">रेडियो स्टेशन</string>
-    <string name="launcher_tool_stock_off_desc">"तब होम सिर्फ़ Nuvio खोल सकता है। इसके साथ Google का सेटअप ऐप भी बंद होता है, क्योंकि वह होम पर कब्ज़ा कर लेता। अगर आखिर में होम से Nuvio नहीं खुलता, तो सब कुछ फिर से चालू कर दिया जाता है।"</string>
+    <string name="launcher_tool_stock_off_desc">"तब होम सिर्फ़ Nuvio खोल सकता है।"</string>
     <string name="launcher_tool_stock_off_confirm">"टीवी का अपना लॉन्चर और Google का सेटअप ऐप बंद करें? जब तक आप इन्हें सेटिंग्स → लॉन्चर → होम बटन टूल में फिर से चालू नहीं करते, कास्टिंग और Google Home काम करना बंद कर सकते हैं।"</string>
     <string name="launcher_tool_stock_remove_confirm">"इस उपयोगकर्ता के लिए टीवी का अपना लॉन्चर और Google का सेटअप ऐप हटाएँ? जब तक आप इन्हें सेटिंग्स → लॉन्चर → होम बटन टूल में फिर से चालू नहीं करते, कास्टिंग और Google Home काम करना बंद कर सकते हैं।"</string>
     <string name="launcher_tool_stock_off">"हो गया। होम से Nuvio खुलता है और टीवी का अपना लॉन्चर बंद है। Nuvio आता है या नहीं, यह देखने के लिए टीवी को एक बार रीस्टार्ट करें।"</string>

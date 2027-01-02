@@ -1,7 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
 import com.nuvio.tv.MainDispatcherRule
-import com.nuvio.tv.data.local.PhoneLook
 import com.nuvio.tv.data.local.ThemeDataStore
 import com.nuvio.tv.data.repository.MemberAccessRepository
 import com.nuvio.tv.domain.model.AppFont
@@ -45,11 +44,11 @@ class ThemeSettingsViewModelTest {
         every { themeSelection } returns selection
         every { selectedFont } returns flowOf(AppFont.INTER)
         every { blackBackground } returns flowOf(BlackBackground.OFF)
-        every { phoneLook } returns flowOf(PhoneLook(sameAsTv = false, AppSkin.MATERIAL, ThemeSelection(AppTheme.CUSTOM, gradient), BlackBackground.PAGES))
+        every { phoneSameAsTv } returns flowOf(true)
         every { skins } returns flowOf(SkinSet(AppSkin.CLASSIC, mapOf(SkinPiece.SIDEBAR to AppSkin.GLASS)))
         every { myThemes } returns flowOf(emptyList())
         every { settingsUiStyle } returns flowOf(SettingsUiStyle.CLASSIC)
-        coEvery { setBlackBackground(any(), any()) } returns Unit
+        coEvery { setBlackBackground(any()) } returns Unit
         coEvery { setCustomTheme(any()) } coAnswers {
             selection.value = ThemeSelection(AppTheme.CUSTOM, firstArg())
         }
@@ -166,22 +165,6 @@ class ThemeSettingsViewModelTest {
         assertTrue(viewModel.uiState.value.customThemeGradientEnabled)
         assertEquals(availableThemes, viewModel.uiState.value.availableThemes)
         assertEquals(solid, viewModel.uiState.value.customThemeColors)
-    }
-
-    @Test
-    fun thePhonesLookIsShownApartAndChangedOnlyByItsOwnPicks() = runTest {
-        access.value = MemberAccess.None
-        val viewModel = createViewModel()
-        runCurrent()
-
-        val state = viewModel.uiState.value
-        assertFalse(state.phoneSameAsTv)
-        assertEquals(LookChoice(AppSkin.MATERIAL, state.phoneLook.accent, solid, BlackBackground.PAGES), state.phoneLook)
-        assertEquals(AppSkin.CLASSIC, state.look.skin)
-
-        viewModel.onEvent(ThemeSettingsEvent.SelectBlackBackground(BlackBackground.OFF, forPhone = true))
-        runCurrent()
-        coVerify(exactly = 1) { store.setBlackBackground(BlackBackground.OFF, forPhone = true) }
     }
 
     private fun createViewModel(): ThemeSettingsViewModel {
