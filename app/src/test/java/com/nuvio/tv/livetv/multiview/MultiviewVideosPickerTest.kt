@@ -6,14 +6,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.pressKey
 import com.nuvio.tv.ui.testing.LONG_NAME
 import com.nuvio.tv.ui.testing.Screens
@@ -89,8 +90,8 @@ class MultiviewVideosPickerTest {
         var moved = 0L
         var paused = 0
         compose.setContent { NuvioTheme { Row { MultiviewSteerButtons(pane, { paused++ }, { moved += it }) } } }
-        compose.onNodeWithContentDescription("Fast Forward").performClick()
-        compose.onNodeWithContentDescription("Pause").performClick()
+        compose.onNodeWithContentDescription("Fast Forward").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithContentDescription("Pause").performSemanticsAction(SemanticsActions.OnClick)
         assertEquals(10_000L to 1, moved to paused)
         pane = pane.copy(isPaused = true)
         compose.onNodeWithContentDescription("Play").assertIsDisplayed()

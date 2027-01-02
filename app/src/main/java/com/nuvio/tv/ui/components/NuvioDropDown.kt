@@ -217,17 +217,22 @@ internal fun ColumnScope.DropDownRows(modifier: Modifier = Modifier, content: @C
     }
 }
 
-/** Scrolls a menu a little further than the highlighted row, which grows: the list's edge would cut it. */
+/** Scrolls a menu as the page around it does, and a little further where the highlighted row, which grows, would be cut by the list's edge. */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun MenuScrollRoom(content: @Composable () -> Unit) {
     val room = with(LocalDensity.current) { NuvioTheme.spacing.sm.toPx() }
-    val spec = remember(room) {
+    val around = LocalBringIntoViewSpec.current
+    val spec = remember(room, around) {
         object : BringIntoViewSpec {
-            override fun calculateScrollDistance(offset: Float, size: Float, containerSize: Float): Float = when {
-                offset < room -> offset - room
-                offset + size > containerSize - room -> offset + size - (containerSize - room)
-                else -> 0f
+            override fun calculateScrollDistance(offset: Float, size: Float, containerSize: Float): Float {
+                val scroll = around.calculateScrollDistance(offset, size, containerSize)
+                val top = offset - scroll
+                return when {
+                    top < room -> offset - room
+                    top + size > containerSize - room -> offset + size - (containerSize - room)
+                    else -> scroll
+                }
             }
         }
     }

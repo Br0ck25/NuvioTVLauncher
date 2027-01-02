@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -133,7 +134,10 @@ internal fun MuiProviderTitle(
                             info?.plot ?: if (info == null && !asked) stringResource(R.string.iptv_od_loading_details) else "",
                             size = 15, color = Mui.Dim, maxLines = 4,
                         )
-                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(top = 6.dp).mobileRowScroll()) {
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp),
+                            modifier = Modifier.padding(top = 6.dp).mobileRowScroll(),
+                        ) {
                             if (isMovie) {
                                 MuiPill(
                                     text = stringResource(R.string.iptv_od_play), selected = true, requester = first,
