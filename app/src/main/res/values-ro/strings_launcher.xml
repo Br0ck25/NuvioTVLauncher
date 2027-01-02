@@ -478,6 +478,10 @@
     <string name="home_assistant_no_answer">Home Assistant nu a răspuns. Verifică adresa și că dispozitivul e în aceeași rețea.</string>
     <string name="home_assistant_no_cameras">Home Assistant nu are încă nicio cameră.</string>
     <string name="cameras_done">Gata</string>
+    <string name="camera_enter_address">Introdu o adresă</string>
+    <string name="camera_enter_address_sub">Adresa camerei, sau a hubului ori a recorderului la care este conectată, cu numele și parola din aplicația proprie.</string>
+    <string name="camera_no_answer">Nicio cameră nu a răspuns la acea adresă. Verific-o, și că ONVIF sau HTTPS este activat în aplicația camerei sau a hubului.</string>
+    <string name="camera_choose">Alege camerele</string>
     <string name="camera_phone_title">Adaugă camere de pe telefon</string>
     <string name="camera_phone_sub">Scanează cu un telefon din același Wi-Fi.</string>
     <string name="camera_phone_link_heading">Linkul camerei</string>

@@ -472,6 +472,10 @@
     <string name="home_assistant_no_answer">Home Assistant tidak menjawab. Periksa alamat dan pastikan perangkat di jaringan yang sama.</string>
     <string name="home_assistant_no_cameras">Home Assistant belum punya kamera.</string>
     <string name="cameras_done">Selesai</string>
+    <string name="camera_enter_address">Masukkan Alamat</string>
+    <string name="camera_enter_address_sub">Alamat kamera, atau hub atau perekam tempat kamera terhubung, dengan nama dan sandi dari aplikasinya sendiri.</string>
+    <string name="camera_no_answer">Tidak ada kamera yang menjawab di alamat itu. Periksa alamatnya, dan pastikan ONVIF atau HTTPS aktif di aplikasi kamera atau hub.</string>
+    <string name="camera_choose">Pilih Kamera</string>
     <string name="camera_phone_title">Tambah Kamera dari Ponsel</string>
     <string name="camera_phone_sub">Pindai dengan ponsel di Wi-Fi yang sama.</string>
     <string name="camera_phone_link_heading">Tautan Kamera</string>

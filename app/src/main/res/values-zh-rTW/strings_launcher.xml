@@ -472,6 +472,10 @@
     <string name="home_assistant_no_answer">Home Assistant 沒有回應。請檢查位址以及裝置是否在同一網路。</string>
     <string name="home_assistant_no_cameras">Home Assistant 中還沒有攝影機。</string>
     <string name="cameras_done">完成</string>
+    <string name="camera_enter_address">輸入位址</string>
+    <string name="camera_enter_address_sub">攝影機的位址，或它所連接的主機或錄影機的位址，以及在其應用程式中設定的名稱和密碼。</string>
+    <string name="camera_no_answer">該位址沒有攝影機回應。請檢查位址，並確認攝影機或主機的應用程式中已開啟 ONVIF 或 HTTPS。</string>
+    <string name="camera_choose">選擇攝影機</string>
     <string name="camera_phone_title">用手機新增攝影機</string>
     <string name="camera_phone_sub">用同一 Wi-Fi 的手機掃描。</string>
     <string name="camera_phone_link_heading">攝影機連結</string>

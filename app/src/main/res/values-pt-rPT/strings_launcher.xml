@@ -478,6 +478,10 @@
     <string name="home_assistant_no_answer">O Home Assistant não respondeu. Verifique o endereço e se o dispositivo está na mesma rede.</string>
     <string name="home_assistant_no_cameras">O Home Assistant ainda não tem câmaras.</string>
     <string name="cameras_done">Concluído</string>
+    <string name="camera_enter_address">Introduzir um endereço</string>
+    <string name="camera_enter_address_sub">O endereço da câmara, ou da central ou do gravador a que está ligada, com o nome e a palavra-passe da própria app.</string>
+    <string name="camera_no_answer">Nenhuma câmara respondeu nesse endereço. Verifique-o, e se o ONVIF ou o HTTPS está ativado na app da câmara ou da central.</string>
+    <string name="camera_choose">Escolher câmaras</string>
     <string name="camera_phone_title">Adicionar câmaras a partir do telemóvel</string>
     <string name="camera_phone_sub">Leia o código com um telemóvel na mesma rede Wi-Fi.</string>
     <string name="camera_phone_link_heading">Ligação da câmara</string>

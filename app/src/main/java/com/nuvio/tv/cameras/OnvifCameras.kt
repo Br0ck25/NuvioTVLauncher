@@ -4,10 +4,15 @@ import android.util.Base64
 import android.util.Log
 import com.nuvio.tv.core.network.SharedHttp
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withContext
+import okhttp3.HttpUrl
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
+import okhttp3.Response
 import java.net.DatagramPacket
 import java.net.DatagramSocket
 import java.net.InetAddress
@@ -58,6 +63,20 @@ internal object OnvifCameras {
             }
         }.onFailure { Log.w(TAG, "camera search", it) }
         found.values.toList()
+    }
+
+    /** The camera or recorder at [address], for one that doesn't answer a search; at its port when [ownPort], else at the usual ones. */
+    suspend fun at(address: HttpUrl, ownPort: Boolean): Found? = withContext(Dispatchers.IO) {
+        val question = envelope("""<GetSystemDateAndTime xmlns="$DEVICE"/>""") // The one question that needs no login.
+        coroutineScope {
+            (if (ownPort) listOf(address.port) else USUAL_PORTS).map { port ->
+                async {
+                    val service = "http://${address.host}:$port/onvif/device_service"
+                    val answers = runCatching { post(service, question) { "Envelope" in it.body.string() } }.getOrDefault(false)
+                    if (answers) Found(address.host, service, address.host) else null
+                }
+            }.awaitAll()
+        }.firstNotNullOfOrNull { it }
     }
 
     internal fun readAnswer(address: String, xml: String): Found? {
@@ -119,15 +138,20 @@ internal object OnvifCameras {
     }
 
     private fun ask(url: String, body: String, user: String, password: String): String {
-        val message = """<?xml version="1.0" encoding="UTF-8"?><s:Envelope xmlns:s="http://www.w3.org/2003/05/soap-envelope">${login(user, password)}<s:Body>$body</s:Body></s:Envelope>"""
-        val request = Request.Builder().url(url).post(message.toRequestBody("application/soap+xml; charset=utf-8".toMediaType())).build()
-        return client.newCall(request).execute().use { answer ->
+        return post(url, envelope(body, login(user, password))) { answer ->
             val text = answer.body?.string().orEmpty()
             if (answer.code == 401 || "NotAuthorized" in text) throw WrongLogin()
             check(answer.isSuccessful) { "camera answered HTTP ${answer.code}" }
             text
         }
     }
+
+    private fun envelope(body: String, login: String = "") =
+        """<?xml version="1.0" encoding="UTF-8"?><s:Envelope xmlns:s="http://www.w3.org/2003/05/soap-envelope">$login<s:Body>$body</s:Body></s:Envelope>"""
+
+    private fun <T> post(url: String, message: String, read: (Response) -> T): T = client.newCall(
+        Request.Builder().url(url).post(message.toRequestBody("application/soap+xml; charset=utf-8".toMediaType())).build()
+    ).execute().use(read)
 
     /** ONVIF's login: the password goes as a digest, never as it is. */
     private fun login(user: String, password: String): String {
@@ -144,6 +168,7 @@ internal object OnvifCameras {
     private fun searchMessage() =
         """<?xml version="1.0" encoding="UTF-8"?><e:Envelope xmlns:e="http://www.w3.org/2003/05/soap-envelope" xmlns:w="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:d="http://schemas.xmlsoap.org/ws/2005/04/discovery" xmlns:dn="http://www.onvif.org/ver10/network/wsdl"><e:Header><w:MessageID>uuid:${UUID.randomUUID()}</w:MessageID><w:To e:mustUnderstand="true">urn:schemas-xmlsoap-org:ws:2005:04:discovery</w:To><w:Action e:mustUnderstand="true">http://schemas.xmlsoap.org/ws/2005/04/discovery/Probe</w:Action></e:Header><e:Body><d:Probe><d:Types>dn:NetworkVideoTransmitter</d:Types></d:Probe></e:Body></e:Envelope>"""
 
+    private val USUAL_PORTS = listOf(80, 8000, 2020) // Most brands, Reolink, Tapo
     private const val DEVICE = "http://www.onvif.org/ver10/device/wsdl"
     private const val MEDIA = "http://www.onvif.org/ver10/media/wsdl"
     private const val SCHEMA = "http://www.onvif.org/ver10/schema"

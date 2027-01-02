@@ -77,7 +77,7 @@ shared helpers: `docs/HELPERS.md`.
 - `CameraPhoneServer.kt`: CameraPhoneServer, checkHomeAssistant()
 - `CameraPlayer.kt`: CameraPlayer
 - `CameraView.kt`: CameraView, rememberCameraPlayer(), CameraPicture(), CameraFullScreen()
-- `Cameras.kt`: Camera, HomeAssistantLogin, Cameras, cameraFrom(), lightLink()
+- `Cameras.kt`: Camera, HomeAssistantLogin, Cameras, cameraFrom(), NoCameraThere, camerasAt(), lightLink()
 - `CamerasPanel.kt`: CamerasPanel()
 - `HomeAssistantCameras.kt`: HomeAssistantCameras
 - `OnvifCameras.kt`: OnvifCameras

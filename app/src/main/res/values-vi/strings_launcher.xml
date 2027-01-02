@@ -472,6 +472,10 @@
     <string name="home_assistant_no_answer">Home Assistant không phản hồi. Kiểm tra địa chỉ và thiết bị có cùng mạng không.</string>
     <string name="home_assistant_no_cameras">Home Assistant chưa có camera nào.</string>
     <string name="cameras_done">Xong</string>
+    <string name="camera_enter_address">Nhập địa chỉ</string>
+    <string name="camera_enter_address_sub">Địa chỉ của camera, hoặc của hub hay đầu ghi mà camera kết nối, cùng tên và mật khẩu đặt trong ứng dụng riêng của thiết bị.</string>
+    <string name="camera_no_answer">Không có camera nào trả lời ở địa chỉ đó. Hãy kiểm tra địa chỉ, và ONVIF hoặc HTTPS đã bật trong ứng dụng của camera hoặc hub.</string>
+    <string name="camera_choose">Chọn camera</string>
     <string name="camera_phone_title">Thêm camera từ điện thoại</string>
     <string name="camera_phone_sub">Quét bằng điện thoại dùng cùng Wi-Fi.</string>
     <string name="camera_phone_link_heading">Liên kết camera</string>

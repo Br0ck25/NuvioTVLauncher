@@ -475,6 +475,10 @@
     <string name="home_assistant_no_answer">Home Assistant பதிலளிக்கவில்லை. முகவரியையும், சாதனம் அதே நெட்வொர்க்கில் உள்ளதா என்பதையும் சரிபார்க்கவும்.</string>
     <string name="home_assistant_no_cameras">Home Assistant-இல் இன்னும் கேமராக்கள் இல்லை.</string>
     <string name="cameras_done">முடிந்தது</string>
+    <string name="camera_enter_address">முகவரியை உள்ளிடு</string>
+    <string name="camera_enter_address_sub">உங்கள் கேமராவின், அல்லது அது இணைந்துள்ள ஹப் அல்லது ரெக்கார்டரின் முகவரி, அதன் சொந்த ஆப்பில் அமைத்த பெயர் மற்றும் கடவுச்சொல்லுடன்.</string>
+    <string name="camera_no_answer">அந்த முகவரியில் எந்தக் கேமராவும் பதிலளிக்கவில்லை. முகவரியையும், கேமரா அல்லது ஹப்பின் சொந்த ஆப்பில் ONVIF அல்லது HTTPS இயக்கத்தில் உள்ளதா என்பதையும் சரிபார்க்கவும்.</string>
+    <string name="camera_choose">கேமராக்களைத் தேர்வுசெய்</string>
     <string name="camera_phone_title">ஃபோனிலிருந்து கேமராக்களைச் சேர்</string>
     <string name="camera_phone_sub">அதே Wi-Fi-இல் உள்ள ஃபோனால் ஸ்கேன் செய்யவும்.</string>
     <string name="camera_phone_link_heading">கேமரா இணைப்பு</string>

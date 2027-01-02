@@ -19,6 +19,7 @@ Everything since 1.3.0-beta.4.
 - The Classic sidebar is only as wide as its longest name when it opens, as the Modern one is.
 - Themes & Look: the line round what changed in a preview moves with it, and goes as fast as the rest.
 - Material theme: each page picks one colour from the pictures it opens with and keeps it. It no longer changes with every video or title you highlight.
+- Cameras: a camera or recorder that the search doesn't find can be added by its address. Reolink hubs and recorders (Home Hub, NVR) list their cameras by name, and you pick which ones to add.
 
 ## 1.3.0-beta.4
 

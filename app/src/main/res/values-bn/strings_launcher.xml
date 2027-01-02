@@ -475,6 +475,10 @@
     <string name="home_assistant_no_answer">Home Assistant সাড়া দেয়নি। ঠিকানা ও ডিভাইস একই নেটওয়ার্কে আছে কি না দেখুন।</string>
     <string name="home_assistant_no_cameras">Home Assistant-এ এখনো কোনো ক্যামেরা নেই।</string>
     <string name="cameras_done">সম্পন্ন</string>
+    <string name="camera_enter_address">ঠিকানা লিখুন</string>
+    <string name="camera_enter_address_sub">আপনার ক্যামেরার, অথবা সেটি যে হাব বা রেকর্ডারে যুক্ত তার ঠিকানা, সঙ্গে তার নিজের অ্যাপে দেওয়া নাম ও পাসওয়ার্ড।</string>
+    <string name="camera_no_answer">ওই ঠিকানায় কোনো ক্যামেরা সাড়া দেয়নি। ঠিকানাটি দেখুন, আর ক্যামেরা বা হাবের নিজের অ্যাপে ONVIF বা HTTPS চালু আছে কি না দেখুন।</string>
+    <string name="camera_choose">ক্যামেরা বেছে নিন</string>
     <string name="camera_phone_title">ফোন থেকে ক্যামেরা যোগ করুন</string>
     <string name="camera_phone_sub">একই Wi-Fi-তে থাকা ফোন দিয়ে স্ক্যান করুন।</string>
     <string name="camera_phone_link_heading">ক্যামেরার লিঙ্ক</string>

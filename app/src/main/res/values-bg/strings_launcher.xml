@@ -475,6 +475,10 @@
     <string name="home_assistant_no_answer">Home Assistant не отговори. Проверете адреса и дали устройството е в същата мрежа.</string>
     <string name="home_assistant_no_cameras">В Home Assistant още няма камери.</string>
     <string name="cameras_done">Готово</string>
+    <string name="camera_enter_address">Въвеждане на адрес</string>
+    <string name="camera_enter_address_sub">Адресът на камерата или на хъба или рекордера, към който е свързана, с името и паролата от приложението му.</string>
+    <string name="camera_no_answer">Никоя камера не отговори на този адрес. Проверете го и дали ONVIF или HTTPS е включен в приложението на камерата или хъба.</string>
+    <string name="camera_choose">Избор на камери</string>
     <string name="camera_phone_title">Добавяне на камери от телефона</string>
     <string name="camera_phone_sub">Сканирайте с телефон в същата Wi-Fi мрежа.</string>
     <string name="camera_phone_link_heading">Линк към камерата</string>

@@ -481,6 +481,10 @@
     <string name="home_assistant_no_answer">Home Assistant neodpověděl. Zkontrolujte adresu a že je toto zařízení ve stejné síti.</string>
     <string name="home_assistant_no_cameras">Home Assistant zatím nemá žádné kamery.</string>
     <string name="cameras_done">Hotovo</string>
+    <string name="camera_enter_address">Zadat adresu</string>
+    <string name="camera_enter_address_sub">Adresa kamery nebo centrály či rekordéru, ke kterému je připojená, se jménem a heslem z jeho aplikace.</string>
+    <string name="camera_no_answer">Na této adrese neodpověděla žádná kamera. Zkontrolujte ji a také to, zda je v aplikaci kamery nebo centrály zapnuté ONVIF nebo HTTPS.</string>
+    <string name="camera_choose">Vybrat kamery</string>
     <string name="camera_phone_title">Přidat kamery z telefonu</string>
     <string name="camera_phone_sub">Naskenujte telefonem ve stejné Wi-Fi.</string>
     <string name="camera_phone_link_heading">Odkaz na kameru</string>

@@ -475,6 +475,10 @@
     <string name="home_assistant_no_answer">Home Assistant yanıt vermedi. Adresi ve cihazın aynı ağda olduğunu kontrol edin.</string>
     <string name="home_assistant_no_cameras">Home Assistant\'ta henüz kamera yok.</string>
     <string name="cameras_done">Bitti</string>
+    <string name="camera_enter_address">Adres gir</string>
+    <string name="camera_enter_address_sub">Kameranın ya da bağlı olduğu merkezin veya kayıt cihazının adresi, kendi uygulamasındaki ad ve parolayla.</string>
+    <string name="camera_no_answer">Bu adreste yanıt veren kamera yok. Adresi ve kameranın ya da merkezin uygulamasında ONVIF veya HTTPS\'nin açık olduğunu kontrol edin.</string>
+    <string name="camera_choose">Kameraları seç</string>
     <string name="camera_phone_title">Telefonunuzdan kamera ekleyin</string>
     <string name="camera_phone_sub">Aynı Wi-Fi\'deki bir telefonla tarayın.</string>
     <string name="camera_phone_link_heading">Kamera bağlantısı</string>

@@ -475,6 +475,10 @@
     <string name="home_assistant_no_answer">Home Assistant svarade inte. Kontrollera adressen och att enheten är i samma nätverk.</string>
     <string name="home_assistant_no_cameras">Home Assistant har inga kameror än.</string>
     <string name="cameras_done">Klar</string>
+    <string name="camera_enter_address">Ange en adress</string>
+    <string name="camera_enter_address_sub">Adressen till kameran, eller till hubben eller inspelaren den är ansluten till, med namnet och lösenordet från dess egen app.</string>
+    <string name="camera_no_answer">Ingen kamera svarade på den adressen. Kontrollera den, och att ONVIF eller HTTPS är på i kamerans eller hubbens egen app.</string>
+    <string name="camera_choose">Välj kameror</string>
     <string name="camera_phone_title">Lägg till kameror från telefonen</string>
     <string name="camera_phone_sub">Skanna med en telefon på samma wifi.</string>
     <string name="camera_phone_link_heading">Kameralänk</string>

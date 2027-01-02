@@ -666,6 +666,10 @@
     <string name="home_assistant_no_answer">Home Assistant didn\'t answer. Check the address, and that this device is on the same network.</string>
     <string name="home_assistant_no_cameras">Home Assistant has no cameras yet.</string>
     <string name="cameras_done">Done</string>
+    <string name="camera_enter_address">Enter an Address</string>
+    <string name="camera_enter_address_sub">The address of your camera, or of the hub or recorder it\'s on, with the name and password set in its own app.</string>
+    <string name="camera_no_answer">No camera answered at that address. Check it, and that ONVIF or HTTPS is switched on in the camera\'s or hub\'s own app.</string>
+    <string name="camera_choose">Choose Cameras</string>
     <string name="camera_phone_title">Add Cameras from Your Phone</string>
     <string name="camera_phone_sub">Scan this with a phone on the same Wi-Fi.</string>
     <string name="camera_phone_link_heading">Camera Link</string>

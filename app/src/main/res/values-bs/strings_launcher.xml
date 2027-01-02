@@ -478,6 +478,10 @@
     <string name="home_assistant_no_answer">Home Assistant nije odgovorio. Provjeri adresu i da je uređaj na istoj mreži.</string>
     <string name="home_assistant_no_cameras">Home Assistant još nema kamera.</string>
     <string name="cameras_done">Gotovo</string>
+    <string name="camera_enter_address">Unesi adresu</string>
+    <string name="camera_enter_address_sub">Adresa kamere, ili centrale ili snimača na koji je povezana, s imenom i lozinkom iz njegove aplikacije.</string>
+    <string name="camera_no_answer">Nijedna kamera nije odgovorila na toj adresi. Provjeri adresu i da li je ONVIF ili HTTPS uključen u aplikaciji kamere ili centrale.</string>
+    <string name="camera_choose">Odaberi kamere</string>
     <string name="camera_phone_title">Dodaj kamere s telefona</string>
     <string name="camera_phone_sub">Skeniraj telefonom na istom Wi-Fiju.</string>
     <string name="camera_phone_link_heading">Poveznica kamere</string>
