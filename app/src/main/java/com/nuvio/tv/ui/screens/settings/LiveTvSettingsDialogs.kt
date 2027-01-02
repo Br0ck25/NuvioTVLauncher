@@ -33,6 +33,7 @@ import com.nuvio.tv.livetv.model.completePlaylistAddress
 import com.nuvio.tv.livetv.model.playlistAddressHttps
 import com.nuvio.tv.livetv.model.playlistAddressPrefix
 import com.nuvio.tv.livetv.model.withoutPlaylistAddressScheme
+import com.nuvio.tv.livetv.ui.RowGroupOption
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.screens.collection.NuvioTextField
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -121,6 +122,47 @@ internal fun PlaylistProfilesDialog(
         }
         SettingsDialogActionRow {
             SettingsDialogActionButton(text = context.getString(R.string.iptv_settings_done), onClick = onDismiss, primary = true, modifier = jumps.actions().then(jumps.leftmostAction()))
+        }
+    }
+}
+
+/** Which categories show in Live TV: [groups] with a switch each, saved as you flip them. */
+@Composable
+internal fun GroupVisibilityDialog(groups: List<RowGroupOption>, hidden: Set<String>, onShow: (String, Boolean) -> Unit, onDismiss: () -> Unit) {
+    val first = remember { FocusRequester() }
+    LaunchedEffect(Unit) {
+        delay(80)
+        runCatching { first.requestFocus() }
+    }
+    NuvioDialog(
+        onDismiss = onDismiss,
+        title = stringResource(R.string.mui7_manage_visibility),
+        subtitle = stringResource(if (groups.isEmpty()) R.string.iptv_backup_order_no_sources else R.string.mui7_manage_visibility_hint),
+        width = 560.dp
+    ) {
+        val jumps = com.nuvio.tv.ui.components.rememberLongListJumps() // ▶ to Done, ◀ to the top
+        val several = remember(groups) { groups.distinctBy { it.playlist }.size > 1 }
+        LazyColumn(
+            state = jumps.state,
+            modifier = Modifier.heightIn(max = 360.dp),
+            verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xxs)
+        ) {
+            itemsIndexed(groups, key = { _, g -> g.id }) { i, g ->
+                val shown = g.id !in hidden
+                SettingsToggleRow(
+                    title = g.name,
+                    subtitle = g.playlist.takeIf { several },
+                    checked = shown,
+                    onToggle = { onShow(g.id, !shown) },
+                    modifier = (if (i == 0) Modifier.focusRequester(first) else Modifier).then(jumps.item(first = i == 0))
+                )
+            }
+        }
+        SettingsDialogActionRow {
+            SettingsDialogActionButton(
+                text = stringResource(R.string.iptv_settings_done), onClick = onDismiss, primary = true,
+                modifier = (if (groups.isEmpty()) Modifier.focusRequester(first) else Modifier).then(jumps.actions()).then(jumps.leftmostAction())
+            )
         }
     }
 }

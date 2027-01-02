@@ -115,6 +115,7 @@ internal fun settingsSearchCatalogue(
         row(R.string.iptv_settings_show_favorites, R.string.iptv_settings_the_group_of_channels_you_ve_marked_as)
         row(R.string.iptv_settings_show_recently_watched, R.string.iptv_settings_the_group_of_channels_you_watched_last)
         row(R.string.iptv_settings_show_all_channels, R.string.iptv_settings_the_group_with_every_channel_in_it)
+        row(R.string.mui7_manage_visibility, R.string.mui7_manage_visibility_hint)
         row(R.string.iptv_settings_group_by_playlist, R.string.iptv_settings_with_more_than_one_playlist_each_playlist_s)
         row(R.string.iptv_settings_show_channel_counts, R.string.iptv_settings_the_number_of_channels_next_to_each_group)
         row(R.string.mui_set_group_icons, R.string.mui_set_group_icons_summary)

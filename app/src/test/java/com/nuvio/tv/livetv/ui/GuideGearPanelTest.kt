@@ -1,5 +1,11 @@
 package com.nuvio.tv.livetv.ui
 
+import org.junit.Assert.assertTrue
+import org.junit.Assert.assertEquals
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.ui.components.picture
@@ -27,6 +33,17 @@ class GuideGearPanelTest {
         compose.waitForIdle()
         compose.picture("guide gear $name")
         compose.assertNoTextCut()
+    }
+
+    @Test @Config(qualifiers = PHONE) fun `its X closes it, beside the heading`() {
+        var closed = 0
+        compose.setContent { NuvioTheme { GuideGearPanel(LiveTvSettings(), onChange = {}, filtersActive = false, onFilters = {}, onSettings = {}, onDismiss = { closed++ }) } }
+        val x = compose.onNodeWithContentDescription("Close")
+        val heading = compose.onNodeWithText("Guide Display").getUnclippedBoundsInRoot()
+        val at = x.getUnclippedBoundsInRoot()
+        assertTrue("$at beside $heading", at.left >= heading.right && at.top < heading.bottom && at.bottom > heading.top)
+        x.performClick()
+        assertEquals(1, closed)
     }
 
     @Test @Config(qualifiers = PHONE) fun `on a phone`() = check("phone")

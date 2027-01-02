@@ -31,6 +31,7 @@ import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.material.icons.filled.LiveTv
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -108,6 +109,7 @@ private sealed interface LiveDialog {
     data class EditEpg(val source: EpgSource) : LiveDialog
     data object HiddenChannels : LiveDialog
     data object HiddenGroups : LiveDialog
+    data object GroupVisibility : LiveDialog
     data class PlaylistGuideShift(val source: PlaylistSource) : LiveDialog
     data class PlaylistGuides(val playlistId: String) : LiveDialog
     data class XtreamLineup(val source: PlaylistSource) : LiveDialog
@@ -518,6 +520,7 @@ internal fun LiveTvSettingsContent(
                         { update { it.copy(showAllChannelsGroup = !it.showAllChannelsGroup) } }
                     )
                     SubHeading(context.getString(R.string.iptv_settings_the_list))
+                    SettingsActionRow(stringResource(R.string.mui7_manage_visibility), stringResource(R.string.mui7_manage_visibility_hint), leadingIcon = Icons.Default.Visibility, onClick = { dialog = LiveDialog.GroupVisibility })
                     SettingsToggleRow(
                         context.getString(R.string.iptv_settings_group_by_playlist),
                         context.getString(R.string.iptv_settings_with_more_than_one_playlist_each_playlist_s),
@@ -1697,6 +1700,7 @@ internal fun LiveTvSettingsContent(
             onUnhideAll = { viewModel.unhideAllChannels(); close() },
             onDismiss = close
         )
+        LiveDialog.GroupVisibility -> GroupVisibilityDialog(remember { viewModel.rowGroupOptions().filter { it.playlist != null } }, user.hiddenGroups, viewModel::setGroupShown, close)
         LiveDialog.HiddenGroups -> UnhideDialog(
             title = context.getString(R.string.iptv_settings_hidden_groups_2),
             entries = user.hiddenGroups.sorted().map { it to viewModel.groupLabel(it) },

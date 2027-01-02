@@ -788,7 +788,7 @@
     <string name="iptv_side_menu_for_airing_today_and_movie_release_dates">"For Airing Today and movie release dates"</string>
     <string name="iptv_side_menu_your_shows">"Your Shows"</string>
     <string name="iptv_side_menu_look_up_all_shows_again">"Look Up All Shows Again"</string>
-    <string name="iptv_guide_gear_guide_display">"Guide display"</string>
+    <string name="iptv_guide_gear_guide_display">"Guide Display"</string>
     <string name="iptv_guide_gear_the_guide_changes_as_you_go">"The guide changes as you go"</string>
     <string name="iptv_guide_gear_guide_darkness">"Guide darkness"</string>
     <string name="iptv_guide_gear_background_color">"Background color"</string>
@@ -816,7 +816,7 @@
     <string name="iptv_guide_gear_smaller_top">"Smaller Top"</string>
     <string name="iptv_guide_gear_smaller_top_hint">"More channels fit"</string>
     <string name="iptv_guide_gear_clock_24h">"24-hour clock"</string>
-    <string name="iptv_guide_gear_cd_guide_display">"Guide display"</string>
+    <string name="iptv_guide_gear_cd_guide_display">"Guide Display"</string>
     <string name="iptv_guide_gear_cd_multiview">"Multiview"</string>
     <string name="iptv_guide_gear_cd_recordings">"Recordings"</string>
     <string name="iptv_side_menu_notice_pick_other_start">"Pick another page in Open the App On first"</string>

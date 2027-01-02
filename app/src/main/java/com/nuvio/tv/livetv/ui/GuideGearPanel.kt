@@ -11,6 +11,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.RadioButtonChecked
 import androidx.compose.runtime.collectAsState
@@ -119,12 +120,12 @@ internal fun GuideGearPanel(
                 .glass(glassColor("darker"), RoundedCornerShape(20.dp))
                 .padding(12.dp)
         ) {
-            if (upright) Column(Modifier.padding(horizontal = 6.dp, vertical = 2.dp)) {
-                LiveText(stringResource(R.string.iptv_guide_gear_guide_display), size = LiveType.Body, weight = FontWeight.Bold, modifier = Modifier.spokenHeading())
-                LiveText(stringResource(R.string.iptv_guide_gear_the_guide_changes_as_you_go), size = LiveType.Small, color = LiveLook.OnImage.copy(alpha = 0.55f))
-            } else Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)) {
-                LiveText(stringResource(R.string.iptv_guide_gear_guide_display), size = LiveType.Body, weight = FontWeight.Bold, modifier = Modifier.spokenHeading().weight(1f))
-                LiveText(stringResource(R.string.iptv_guide_gear_the_guide_changes_as_you_go), size = LiveType.Small, color = LiveLook.OnImage.copy(alpha = 0.55f))
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 6.dp, top = 2.dp, bottom = 2.dp)) {
+                Column(Modifier.weight(1f)) {
+                    LiveText(stringResource(R.string.iptv_guide_gear_guide_display), size = LiveType.Body, weight = FontWeight.Bold, modifier = Modifier.spokenHeading())
+                    LiveText(stringResource(R.string.iptv_guide_gear_the_guide_changes_as_you_go), size = LiveType.Small, color = LiveLook.OnImage.copy(alpha = 0.55f))
+                }
+                NuvioRoundButton(androidx.compose.material.icons.Icons.Default.Close, stringResource(R.string.action_close), onDismiss)
             }
             Spacer(Modifier.height(6.dp))
             val hidden = BarPart.parse(settings.guideInfoHidden)
