@@ -433,7 +433,7 @@
     <string name="about_update_auto_install_notice_title">הודעה לאחר עדכונים אוטומטיים</string>
     <string name="about_update_auto_install_notice_subtitle">הצגת באנר בהפעלה הבאה לאחר שהאפליקציה מתעדכנת בעצמה</string>
     <string name="about_update_optimize_install_title">אופטימיזציית עדכונים בזמן ההתקנה</string>
-    <string name="about_update_optimize_install_subtitle">הפעלה ראשונה מהירה יותר לאחר עדכון, אך האפליקציה נסגרת למשך כדקה בזמן ההתקנה. יש לכבות כדי להשתמש במקום זאת במסך ההתקנה של Android.</string>
+    <string name="about_update_optimize_install_subtitle">הפעלה ראשונה מהירה יותר לאחר עדכון, אך האפליקציה נסגרת למשך כדקה בזמן ההתקנה. ייתכן ש-Android עדיין יבקש לאשר את העדכון.</string>
     <string name="about_update_channel_title">ערוץ עדכון</string>
     <string name="about_update_channel_subtitle">בחירת ערוץ העדכונים המועדף</string>
     <string name="about_check_updates">בדיקת עדכונים</string>

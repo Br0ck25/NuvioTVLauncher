@@ -2516,7 +2516,7 @@
     <string name="about_update_auto_install_notice_title">"Сповіщати після автооновлень"</string>
     <string name="about_update_auto_install_notice_subtitle">"Показувати банер під час наступного запуску після самооновлення"</string>
     <string name="about_update_optimize_install_title">"Оптимізувати оновлення під час встановлення"</string>
-    <string name="about_update_optimize_install_subtitle">"Швидший перший запуск після оновлення, але на час встановлення застосунок закривається приблизно на хвилину. Вимкніть, щоб використовувати встановлювач Android"</string>
+    <string name="about_update_optimize_install_subtitle">"Швидший перший запуск після оновлення, але на час встановлення застосунок закривається приблизно на хвилину. Android усе одно може попросити підтвердити оновлення"</string>
     <string name="about_update_channel_title">"Канал оновлень"</string>
     <string name="about_update_channel_subtitle">"Виберіть тип оновлень застосунку"</string>
     <string name="update_channel_stable">"Стабільний"</string>

@@ -2927,7 +2927,7 @@
     <string name="about_update_auto_install_notice_title">Avvisa dopo gli aggiornamenti automatici</string>
     <string name="about_update_auto_install_notice_subtitle">Mostra un avviso al successivo avvio dopo che l\'app si è aggiornata da sola</string>
     <string name="about_update_optimize_install_title">Ottimizza gli aggiornamenti durante l\'installazione</string>
-    <string name="about_update_optimize_install_subtitle">Primo avvio più veloce dopo un aggiornamento, ma l\'app si chiude per circa un minuto durante l\'installazione. Disattiva per usare la schermata di installazione di Android</string>
+    <string name="about_update_optimize_install_subtitle">Primo avvio più veloce dopo un aggiornamento, ma l\'app si chiude per circa un minuto durante l\'installazione. Android potrebbe comunque chiederti di confermare l\'aggiornamento</string>
     <string name="settings_tracking_completion_title">Soglia di visione</string>
     <string name="settings_tracking_completion_subtitle">Percentuale di riproduzione necessaria per segnare un titolo come visto. I marcatori dei titoli di coda hanno la precedenza, quando disponibili.</string>
     <string name="settings_tracking_completion_value">%1$s%%</string>

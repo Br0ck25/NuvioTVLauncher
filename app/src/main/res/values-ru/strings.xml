@@ -2751,7 +2751,7 @@
     <string name="settings_home_screen_rows_subtitle">Выберите порядок рядов на главном экране</string>
     <string name="music_downloads_channel_name">"Загрузка музыки"</string>
     <string name="music_party_channel_name">"Музыкальная вечеринка"</string>
-    <string name="about_update_optimize_install_subtitle">"Более быстрый первый запуск после обновления, но приложение закрывается примерно на минуту во время установки. Выключите, чтобы вместо этого использовать экран установщика Android."</string>
+    <string name="about_update_optimize_install_subtitle">"Более быстрый первый запуск после обновления, но приложение закрывается примерно на минуту во время установки. Android всё равно может попросить подтвердить обновление."</string>
     <string name="about_update_optimize_install_title">"Оптимизация обновлений во время установки"</string>
     <string name="addon_tracking_consent_body">"%1$s — это аддон для отслеживания. Nuvio будет отправлять на него ваши действия: что вы воспроизводите, приостанавливаете и останавливаете с указанием позиции воспроизведения, что вы добавляете в свою библиотеку или удаляете из нее, а также что вы отмечаете как просмотренное или непросмотренное. Эти данные покидают Nuvio и обрабатываются разработчиком аддона и службой, к которой он подключается."</string>
     <string name="addon_tracking_consent_cancel">"Отмена"</string>

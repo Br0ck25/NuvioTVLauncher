@@ -2587,7 +2587,7 @@
     <string name="about_update_auto_install_notice_title">"Upozornit po automatické aktualizaci"</string>
     <string name="about_update_auto_install_notice_subtitle">"Po aktualizaci aplikace zobrazit při dalším spuštění banner"</string>
     <string name="about_update_optimize_install_title">"Optimalizovat aktualizace při instalaci"</string>
-    <string name="about_update_optimize_install_subtitle">"Rychlejší první spuštění po aktualizaci, ale aplikace se na asi minutu instalace zavře. Vypnutím použijete instalační obrazovku Androidu"</string>
+    <string name="about_update_optimize_install_subtitle">"Rychlejší první spuštění po aktualizaci, ale aplikace se na asi minutu instalace zavře. Android vás i tak může požádat o potvrzení aktualizace"</string>
     <string name="about_update_channel_title">"Kanál aktualizací"</string>
     <string name="about_update_channel_subtitle">"Vyberte typ aktualizací aplikace, které chcete dostávat"</string>
     <string name="update_channel_stable">"Stabilní"</string>

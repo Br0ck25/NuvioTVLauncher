@@ -2912,7 +2912,7 @@
     <string name="about_update_auto_install_notice_title">"自動更新後通知"</string>
     <string name="about_update_auto_install_notice_subtitle">"應用程式自行更新後，下次啟動時顯示橫幅"</string>
     <string name="about_update_optimize_install_title">"安裝時最佳化更新"</string>
-    <string name="about_update_optimize_install_subtitle">"更新後首次啟動較快，但安裝期間應用程式會關閉約一分鐘。關閉此項則改用 Android 的安裝畫面"</string>
+    <string name="about_update_optimize_install_subtitle">"更新後首次啟動較快，但安裝期間應用程式會關閉約一分鐘。Android 仍可能要求你確認更新"</string>
     <string name="settings_content_discovery_addons_list_subtitle">"安裝、移除和排序你的擴充套件"</string>
     <string name="settings_content_discovery_section_sources">"來源"</string>
     <string name="settings_tracking_completion_title">"看完門檻"</string>

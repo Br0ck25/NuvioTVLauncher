@@ -38,8 +38,9 @@ object ApkInstaller {
 
     /**
      * Installs [apkFile] as an update of this app through a PackageInstaller session, adding the APK's own dex
-     * metadata so the new version is compiled at install time. A [background] install asks the system to skip the
-     * confirmation screen, which Android 12+ allows for an app updating itself; elsewhere the system still asks.
+     * metadata so the new version is compiled at install time. A [background] install, and one [withDexMetadata] (the person has just asked
+     * for it, and was told that the app closes), asks the system to skip the confirmation screen, which Android 12+
+     * allows for an app updating itself; elsewhere the system still asks.
      * The outcome arrives in [UpdateInstallResultReceiver].
      */
     fun install(
@@ -59,7 +60,7 @@ object ApkInstaller {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 setPackageSource(PackageInstaller.PACKAGE_SOURCE_STORE)
             }
-            if (background && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            if ((background || withDexMetadata) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
             }
         }

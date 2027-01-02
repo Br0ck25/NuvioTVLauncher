@@ -2037,7 +2037,7 @@
     <string name="settings_home_screen_rows_subtitle">Lege die Reihenfolge der Reihen auf deinem Startbildschirm fest</string>
     <string name="music_downloads_channel_name">"Musik-Downloads"</string>
     <string name="music_party_channel_name">"Musikparty"</string>
-    <string name="about_update_optimize_install_subtitle">"Schnellerer erster Start nach einem Update, aber die App wird während der Installation etwa eine Minute lang geschlossen. Deaktivieren Sie diese Option, um stattdessen den Installationsbildschirm von Android zu verwenden"</string>
+    <string name="about_update_optimize_install_subtitle">"Schnellerer erster Start nach einem Update, aber die App wird während der Installation etwa eine Minute lang geschlossen. Android fragt möglicherweise trotzdem nach einer Bestätigung des Updates"</string>
     <string name="about_update_optimize_install_title">"Optimieren Sie Updates während der Installation"</string>
     <string name="addon_tracking_consent_body">"%1$s ist ein Tracking-Addon. Nuvio sendet ihm Ihre Aktivität: was Sie mit der Wiedergabeposition abspielen, pausieren und stoppen, was Sie zu Ihrer Bibliothek hinzufügen oder daraus entfernen und was Sie als angesehen oder nicht angesehen markieren. Diese Daten verlassen Nuvio und werden vom Entwickler des Add-ons und dem Dienst, mit dem es eine Verbindung herstellt, verarbeitet."</string>
     <string name="addon_tracking_consent_cancel">"Stornieren"</string>

@@ -1193,7 +1193,7 @@
     <string name="about_update_auto_install_notice_title">"Varsle etter automatiske oppdateringer"</string>
     <string name="about_update_auto_install_notice_subtitle">"Vis et banner ved neste oppstart etter at appen har oppdatert seg selv"</string>
     <string name="about_update_optimize_install_title">"Optimaliser oppdateringer under installasjon"</string>
-    <string name="about_update_optimize_install_subtitle">"Raskere første oppstart etter en oppdatering, men appen lukkes i omtrent ett minutt mens den installeres. Slå av for å bruke Androids installasjonsskjerm i stedet"</string>
+    <string name="about_update_optimize_install_subtitle">"Raskere første oppstart etter en oppdatering, men appen lukkes i omtrent ett minutt mens den installeres. Android kan fortsatt be deg om å bekrefte oppdateringen"</string>
     <string name="about_update_channel_title">"Oppdateringskanal"</string>
     <string name="about_update_channel_subtitle">"Velg hvilken type appoppdateringer du vil få"</string>
     <string name="update_channel_stable">"Stabil"</string>

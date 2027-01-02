@@ -2050,7 +2050,7 @@
     <string name="about_update_auto_install_notice_title">"Obvesti po samodejni posodobitvi"</string>
     <string name="about_update_auto_install_notice_subtitle">"Po samodejni posodobitvi ob naslednjem zagonu prikaže pasico"</string>
     <string name="about_update_optimize_install_title">"Optimiziraj posodobitve med namestitvijo"</string>
-    <string name="about_update_optimize_install_subtitle">"Hitrejši prvi zagon po posodobitvi, vendar se aplikacija med namestitvijo zapre za približno minuto. Izklopite za uporabo namestitvenega zaslona Androida"</string>
+    <string name="about_update_optimize_install_subtitle">"Hitrejši prvi zagon po posodobitvi, vendar se aplikacija med namestitvijo zapre za približno minuto. Android bo morda še vedno zahteval potrditev posodobitve"</string>
     <string name="about_update_channel_title">"Kanal posodobitev"</string>
     <string name="about_update_channel_subtitle">"Izberite vrsto posodobitev aplikacije"</string>
     <string name="update_channel_stable">"Stabilni"</string>

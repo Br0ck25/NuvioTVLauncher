@@ -3084,7 +3084,7 @@
     <string name="about_update_auto_install_notice_title">Powiadom po automatycznej aktualizacji</string>
     <string name="about_update_auto_install_notice_subtitle">Pokaż baner przy następnym uruchomieniu po automatycznej aktualizacji</string>
     <string name="about_update_optimize_install_title">Optymalizuj aktualizacje podczas instalacji</string>
-    <string name="about_update_optimize_install_subtitle">Szybsze pierwsze uruchomienie po aktualizacji, ale aplikacja zamyka się na około minutę podczas instalacji. Wyłącz, aby zamiast tego użyć ekranu instalatora Androida</string>
+    <string name="about_update_optimize_install_subtitle">Szybsze pierwsze uruchomienie po aktualizacji, ale aplikacja zamyka się na około minutę podczas instalacji. Android nadal może poprosić o potwierdzenie aktualizacji</string>
     <string name="update_installed_automatically">Zaktualizowano automatycznie, gdy urządzenie było bezczynne</string>
     <string name="layout_custom_poster_screen_tv_recommendations">Rekomendacje TV</string>
     <string name="playback_exo_chapters_title">Pokaż rozdziały</string>

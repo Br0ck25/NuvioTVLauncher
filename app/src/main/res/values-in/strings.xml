@@ -3123,7 +3123,7 @@
     <string name="appearance_app_icon_launcher_colour_on">"Aktif: kata LAUNCHER pada animasi pembuka memakai warna ikon"</string>
     <string name="appearance_app_icon_launcher_colour_off">"Nonaktif: kata LAUNCHER pada animasi pembuka berwarna putih"</string>
     <string name="about_update_optimize_install_title">"Optimalkan Pembaruan saat Instalasi"</string>
-    <string name="about_update_optimize_install_subtitle">"Peluncuran pertama setelah pembaruan lebih cepat, tetapi aplikasi tertutup sekitar satu menit selama instalasi. Nonaktifkan untuk memakai layar penginstal Android"</string>
+    <string name="about_update_optimize_install_subtitle">"Peluncuran pertama setelah pembaruan lebih cepat, tetapi aplikasi tertutup sekitar satu menit selama instalasi. Android mungkin tetap meminta Anda mengonfirmasi pembaruan"</string>
     <string name="settings_content_discovery_addons_list_subtitle">"Instal, hapus, dan urutkan addon Anda"</string>
     <string name="settings_content_discovery_section_sources">"Sumber"</string>
     <string name="settings_tracking_completion_title">"Batas Sudah Ditonton"</string>

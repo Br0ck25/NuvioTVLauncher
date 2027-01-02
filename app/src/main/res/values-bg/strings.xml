@@ -2919,7 +2919,7 @@
     <string name="appearance_app_icon_launcher_colour_on">"Вкл.: думата LAUNCHER в анимацията при стартиране приема цветовете на иконата"</string>
     <string name="appearance_app_icon_launcher_colour_off">"Изкл.: думата LAUNCHER в анимацията при стартиране е бяла"</string>
     <string name="about_update_optimize_install_title">"Оптимизиране на актуализациите при инсталиране"</string>
-    <string name="about_update_optimize_install_subtitle">"По-бързо първо стартиране след актуализация, но приложението се затваря за около минута, докато се инсталира. Изключете, за да използвате инсталатора на Android"</string>
+    <string name="about_update_optimize_install_subtitle">"По-бързо първо стартиране след актуализация, но приложението се затваря за около минута, докато се инсталира. Android все пак може да поиска да потвърдите актуализацията"</string>
     <string name="settings_content_discovery_addons_list_subtitle">"Инсталиране, премахване и подреждане на добавките"</string>
     <string name="settings_content_discovery_section_sources">"Източници"</string>
     <string name="settings_tracking_completion_title">"Праг за гледано"</string>

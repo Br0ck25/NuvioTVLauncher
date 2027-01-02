@@ -1063,7 +1063,7 @@
     <string name="about_update_auto_install_notice_title">"ऑटोमैटिक अपडेट के बाद सूचित करें"</string>
     <string name="about_update_auto_install_notice_subtitle">"ऐप के ख़ुद अपडेट होने के बाद अगली बार खुलने पर बैनर दिखाएँ"</string>
     <string name="about_update_optimize_install_title">"इंस्टॉल के दौरान अपडेट ऑप्टिमाइज़ करें"</string>
-    <string name="about_update_optimize_install_subtitle">"अपडेट के बाद पहली बार तेज़ खुलता है, पर इंस्टॉल के दौरान ऐप लगभग एक मिनट बंद रहता है। इसके बजाय Android की इंस्टॉलर स्क्रीन के लिए बंद करें"</string>
+    <string name="about_update_optimize_install_subtitle">"अपडेट के बाद पहली बार तेज़ खुलता है, पर इंस्टॉल के दौरान ऐप लगभग एक मिनट बंद रहता है। Android फिर भी आपसे अपडेट की पुष्टि करने को कह सकता है"</string>
     <string name="about_update_channel_title">"अपडेट चैनल"</string>
     <string name="about_update_channel_subtitle">"चुनें कि आपको किस तरह के ऐप अपडेट मिलें"</string>
     <string name="update_channel_stable">"स्थिर"</string>

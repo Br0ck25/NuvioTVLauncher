@@ -431,7 +431,7 @@
     <string name="about_update_auto_install_notice_title">自動アップデート後に通知</string>
     <string name="about_update_auto_install_notice_subtitle">アプリが自己アップデートした後の次回起動時にバナーを表示</string>
     <string name="about_update_optimize_install_title">インストール時にアップデートを最適化</string>
-    <string name="about_update_optimize_install_subtitle">アップデート後の初回起動が速くなりますが、インストール中は約1分間アプリが終了します。オフにすると Android のインストーラー画面を使用します</string>
+    <string name="about_update_optimize_install_subtitle">アップデート後の初回起動が速くなりますが、インストール中は約1分間アプリが終了します。それでも Android から更新の確認を求められることがあります</string>
     <string name="about_update_channel_title">アップデートチャンネル</string>
     <string name="about_update_channel_subtitle">受け取るアプリアップデートの種類を選択</string>
     <string name="about_check_updates">アップデートを確認</string>

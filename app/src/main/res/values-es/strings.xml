@@ -422,7 +422,7 @@
     <string name="about_update_auto_install_notice_title">Notificar tras actualizaciones automáticas</string>
     <string name="about_update_auto_install_notice_subtitle">Muestra un aviso en el siguiente inicio después de que la aplicación se actualice</string>
     <string name="about_update_optimize_install_title">Optimizar actualizaciones durante la instalación</string>
-    <string name="about_update_optimize_install_subtitle">Primer inicio más rápido tras una actualización, pero la aplicación se cierra durante aproximadamente un minuto mientras se instala. Desactívalo para usar la pantalla del instalador de Android</string>
+    <string name="about_update_optimize_install_subtitle">Primer inicio más rápido tras una actualización, pero la aplicación se cierra durante aproximadamente un minuto mientras se instala. Es posible que Android te siga pidiendo que confirmes la actualización</string>
     <string name="about_update_channel_title">Canal de actualización</string>
     <string name="about_update_channel_subtitle">Elige el tipo de actualizaciones de la aplicación que quieres recibir</string>
     <string name="about_check_updates">Buscar actualizaciones</string>

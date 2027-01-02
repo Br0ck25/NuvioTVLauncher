@@ -208,7 +208,7 @@
     <string name="about_update_auto_install_notice_title">Meddela efter automatiska uppdateringar</string>
     <string name="about_update_auto_install_notice_subtitle">Visa en banner vid nästa start när appen har uppdaterats automatiskt</string>
     <string name="about_update_optimize_install_title">Optimera vid installation av uppdateringar</string>
-    <string name="about_update_optimize_install_subtitle">Appen startar snabbare första gången efter en uppdatering, men stängs i ungefär en minut medan uppdateringen installeras. Stäng av för att använda Androids installationsskärm i stället.</string>
+    <string name="about_update_optimize_install_subtitle">Appen startar snabbare första gången efter en uppdatering, men stängs i ungefär en minut medan uppdateringen installeras. Android kan fortfarande be dig bekräfta uppdateringen.</string>
     <string name="about_update_channel_title">Uppdateringskanal</string>
     <string name="about_update_channel_subtitle">Välj vilken typ av uppdateringar du vill få</string>
     <string name="about_check_updates">Sök efter uppdateringar</string>

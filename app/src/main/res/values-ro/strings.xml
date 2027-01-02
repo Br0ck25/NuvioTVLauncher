@@ -412,7 +412,7 @@
     <string name="about_update_auto_install_notice_title">Notifică după actualizările automate</string>
     <string name="about_update_auto_install_notice_subtitle">Afișează un banner la următoarea pornire după ce aplicația se actualizează automat</string>
     <string name="about_update_optimize_install_title">Optimizează actualizările la instalare</string>
-    <string name="about_update_optimize_install_subtitle">Prima pornire după actualizare este mai rapidă, dar aplicația se închide aproximativ un minut în timpul instalării. Dezactivează pentru a folosi ecranul de instalare Android</string>
+    <string name="about_update_optimize_install_subtitle">Prima pornire după actualizare este mai rapidă, dar aplicația se închide aproximativ un minut în timpul instalării. Android îți poate cere în continuare să confirmi actualizarea</string>
     <string name="about_update_channel_title">Canal de actualizări</string>
     <string name="about_update_channel_subtitle">Alege tipul de actualizări pe care vrei să le primești</string>
     <string name="about_check_updates">Caută actualizări</string>

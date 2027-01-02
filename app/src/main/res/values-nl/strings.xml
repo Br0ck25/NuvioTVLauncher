@@ -418,7 +418,7 @@
     <string name="about_update_auto_install_notice_title">Melding na automatische updates</string>
     <string name="about_update_auto_install_notice_subtitle">Toon een banner bij de volgende start nadat de app zichzelf heeft bijgewerkt</string>
     <string name="about_update_optimize_install_title">Updates optimaliseren tijdens installatie</string>
-    <string name="about_update_optimize_install_subtitle">Snellere eerste start na een update, maar de app sluit ongeveer een minuut terwijl de update wordt geïnstalleerd. Schakel dit uit om in plaats daarvan het installatiescherm van Android te gebruiken</string>
+    <string name="about_update_optimize_install_subtitle">Snellere eerste start na een update, maar de app sluit ongeveer een minuut terwijl de update wordt geïnstalleerd. Android kan je nog steeds vragen de update te bevestigen</string>
     <string name="about_update_channel_title">Updatekanaal</string>
     <string name="about_update_channel_subtitle">Kies welk type app-updates je wilt ontvangen</string>
     <string name="about_check_updates">Controleren op updates</string>

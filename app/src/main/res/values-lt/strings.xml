@@ -2920,7 +2920,7 @@
     <string name="appearance_app_icon_launcher_colour_on">"Įjungta: paleidimo animacijoje žodis LAUNCHER perima piktogramos spalvas"</string>
     <string name="appearance_app_icon_launcher_colour_off">"Išjungta: paleidimo animacijoje žodis LAUNCHER yra baltas"</string>
     <string name="about_update_optimize_install_title">"Optimizuoti naujinius diegiant"</string>
-    <string name="about_update_optimize_install_subtitle">"Greitesnis pirmas paleidimas po naujinimo, bet diegiant programa maždaug minutei užsidaro. Išjunkite, kad būtų rodomas „Android“ diegimo ekranas"</string>
+    <string name="about_update_optimize_install_subtitle">"Greitesnis pirmas paleidimas po naujinimo, bet diegiant programa maždaug minutei užsidaro. „Android“ vis tiek gali paprašyti patvirtinti naujinimą"</string>
     <string name="settings_content_discovery_addons_list_subtitle">"Diekite, šalinkite ir rikiuokite priedus"</string>
     <string name="settings_content_discovery_section_sources">"Šaltiniai"</string>
     <string name="settings_tracking_completion_title">"Peržiūrėjimo riba"</string>

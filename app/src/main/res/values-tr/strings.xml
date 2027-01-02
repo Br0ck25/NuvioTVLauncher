@@ -418,7 +418,7 @@
     <string name="about_update_auto_install_notice_subtitle">Uygulama kendini güncelledikten sonra bir sonraki açılışta bildirim göster</string>
     <string name="about_update_channel_title">Güncelleme kanalı</string>
     <string name="about_update_optimize_install_title">Kurulum sırasında güncellemeleri optimize et</string>
-    <string name="about_update_optimize_install_subtitle">Güncelleme sonrası ilk açılış daha hızlı olur, ancak uygulama yükleme sırasında yaklaşık bir dakika kapanır. Android\'in yükleyici ekranını kullanmak için bunu kapatın</string>
+    <string name="about_update_optimize_install_subtitle">Güncelleme sonrası ilk açılış daha hızlı olur, ancak uygulama yükleme sırasında yaklaşık bir dakika kapanır. Android yine de güncellemeyi onaylamanızı isteyebilir</string>
     <string name="about_update_channel_subtitle">Almak istediğiniz uygulama güncellemesi türünü seçin</string>
     <string name="about_check_updates">Güncellemeleri kontrol et</string>
     <string name="about_check_updates_subtitle">En son sürümü indir</string>

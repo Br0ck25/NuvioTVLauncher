@@ -2620,7 +2620,7 @@
     <string name="about_update_auto_install_notice_title">"Njofto pas përditësimeve automatike"</string>
     <string name="about_update_auto_install_notice_subtitle">"Shfaq një banderolë në nisjen tjetër pasi aplikacioni përditësohet vetë"</string>
     <string name="about_update_optimize_install_title">"Optimizo përditësimet gjatë instalimit"</string>
-    <string name="about_update_optimize_install_subtitle">"Nisje e parë më e shpejtë pas përditësimit, por aplikacioni mbyllet për rreth një minutë gjatë instalimit. Çaktivizoje për të përdorur instaluesin e Android"</string>
+    <string name="about_update_optimize_install_subtitle">"Nisje e parë më e shpejtë pas përditësimit, por aplikacioni mbyllet për rreth një minutë gjatë instalimit. Android mund të të kërkojë sërish ta konfirmosh përditësimin"</string>
     <string name="about_update_channel_title">"Kanali i përditësimeve"</string>
     <string name="about_update_channel_subtitle">"Zgjidh llojin e përditësimeve që do të marrësh"</string>
     <string name="update_channel_stable">"E qëndrueshme"</string>

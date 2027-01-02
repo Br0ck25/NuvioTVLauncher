@@ -2124,7 +2124,7 @@
     <string name="about_update_auto_install_notice_title">"தானியங்கி புதுப்பிப்புக்குப் பின் தெரிவி"</string>
     <string name="about_update_auto_install_notice_subtitle">"செயலி தானாகப் புதுப்பித்த பின் அடுத்த தொடக்கத்தில் பேனர் காட்டு"</string>
     <string name="about_update_optimize_install_title">"நிறுவும்போது புதுப்பிப்புகளை உகந்ததாக்கு"</string>
-    <string name="about_update_optimize_install_subtitle">"புதுப்பித்த பின் முதல் தொடக்கம் வேகமாகும், ஆனால் நிறுவும்போது செயலி சுமார் ஒரு நிமிடம் மூடப்படும். Android இன் நிறுவல் திரையைப் பயன்படுத்த அணைக்கவும்"</string>
+    <string name="about_update_optimize_install_subtitle">"புதுப்பித்த பின் முதல் தொடக்கம் வேகமாகும், ஆனால் நிறுவும்போது செயலி சுமார் ஒரு நிமிடம் மூடப்படும். இருப்பினும் புதுப்பிப்பை உறுதிப்படுத்துமாறு Android கேட்கலாம்"</string>
     <string name="about_update_channel_title">"புதுப்பிப்பு சேனல்"</string>
     <string name="about_update_channel_subtitle">"எந்த வகைச் செயலிப் புதுப்பிப்புகளைப் பெற வேண்டும் எனத் தேர்ந்தெடுக்கவும்"</string>
     <string name="update_channel_stable">"நிலையானது"</string>

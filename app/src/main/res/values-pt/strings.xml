@@ -2601,7 +2601,7 @@
     <string name="about_update_banner_subtitle">"Mostrar um aviso quando houver uma nova versão"</string>
     <string name="about_update_auto_install_subtitle">"Transferir novas versões em segundo plano e instalá-las enquanto o dispositivo está inativo"</string>
     <string name="about_update_auto_install_notice_subtitle">"Mostrar um aviso no arranque seguinte depois de a aplicação se atualizar"</string>
-    <string name="about_update_optimize_install_subtitle">"Primeiro arranque mais rápido após uma atualização, mas a aplicação fecha durante cerca de um minuto enquanto instala. Desative para usar o ecrã de instalação do Android"</string>
+    <string name="about_update_optimize_install_subtitle">"Primeiro arranque mais rápido após uma atualização, mas a aplicação fecha durante cerca de um minuto enquanto instala. O Android pode ainda pedir-lhe que confirme a atualização"</string>
     <string name="update_channel_dialog_subtitle">"Escolha o tipo de atualizações que quer receber"</string>
     <string name="update_channel_beta_description">"Atualizações antecipadas que podem conter erros, avariar funcionalidades ou comportar-se de forma inesperada."</string>
     <string name="about_supporters_contributors_subtitle">"Apoie o projeto e veja os créditos da comunidade"</string>

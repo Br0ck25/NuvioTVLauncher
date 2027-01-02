@@ -394,7 +394,7 @@
   <string name="about_update_auto_install_notice_title">Ειδοποίηση μετά από αυτόματες ενημερώσεις</string>
   <string name="about_update_auto_install_notice_subtitle">Εμφάνιση banner στην επόμενη εκκίνηση αφού η εφαρμογή ενημερωθεί αυτόματα</string>
   <string name="about_update_optimize_install_title">Βελτιστοποίηση ενημερώσεων κατά την εγκατάσταση</string>
-  <string name="about_update_optimize_install_subtitle">Ταχύτερη πρώτη εκκίνηση μετά από ενημέρωση, αλλά η εφαρμογή κλείνει για περίπου ένα λεπτό κατά την εγκατάσταση. Απενεργοποιήστε το για να χρησιμοποιείται η οθόνη εγκατάστασης του Android</string>
+  <string name="about_update_optimize_install_subtitle">Ταχύτερη πρώτη εκκίνηση μετά από ενημέρωση, αλλά η εφαρμογή κλείνει για περίπου ένα λεπτό κατά την εγκατάσταση. Το Android μπορεί και πάλι να σας ζητήσει να επιβεβαιώσετε την ενημέρωση</string>
   <string name="about_update_channel_title">Κανάλι ενημερώσεων</string>
   <string name="about_update_channel_subtitle">Επιλέξτε τον τύπο ενημερώσεων εφαρμογής που θέλετε να λαμβάνετε</string>
   <string name="update_channel_stable">Σταθερό</string>

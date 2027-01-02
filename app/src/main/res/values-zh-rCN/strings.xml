@@ -2912,7 +2912,7 @@
     <string name="about_update_auto_install_notice_title">"自动更新后通知"</string>
     <string name="about_update_auto_install_notice_subtitle">"应用自行更新后，下次启动时显示横幅"</string>
     <string name="about_update_optimize_install_title">"安装时优化更新"</string>
-    <string name="about_update_optimize_install_subtitle">"更新后首次启动更快，但安装期间应用会关闭约一分钟。关闭此项则改用 Android 的安装界面"</string>
+    <string name="about_update_optimize_install_subtitle">"更新后首次启动更快，但安装期间应用会关闭约一分钟。Android 仍可能要求你确认更新"</string>
     <string name="settings_content_discovery_addons_list_subtitle">"安装、移除和排序你的扩展"</string>
     <string name="settings_content_discovery_section_sources">"来源"</string>
     <string name="settings_tracking_completion_title">"看完阈值"</string>

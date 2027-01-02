@@ -426,7 +426,7 @@
     <string name="about_update_auto_install_notice_title">Notify After Automatic Updates</string>
     <string name="about_update_auto_install_notice_subtitle">Show a banner on the next launch after the app updates itself</string>
     <string name="about_update_optimize_install_title">Optimize Updates During Install</string>
-    <string name="about_update_optimize_install_subtitle">Faster first launch after an update, but the app closes for about a minute while it installs. Turn off to use Android\'s installer screen instead</string>
+    <string name="about_update_optimize_install_subtitle">Faster first launch after an update, but the app closes for about a minute while it installs. Android may still ask you to confirm the update</string>
     <string name="about_update_channel_title">Update Channel</string>
     <string name="about_update_channel_subtitle">Choose the type of app updates to receive</string>
     <string name="about_check_updates">Check for Updates</string>

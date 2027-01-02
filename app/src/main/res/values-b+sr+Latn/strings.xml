@@ -434,7 +434,7 @@
     <string name="about_update_auto_install_notice_title">Obavesti nakon automatskih ažuriranja</string>
     <string name="about_update_auto_install_notice_subtitle">Prikaži obaveštenje pri sledećem pokretanju nakon što se aplikacija sama ažurira</string>
     <string name="about_update_optimize_install_title">Optimizuj ažuriranja tokom instalacije</string>
-    <string name="about_update_optimize_install_subtitle">Brže prvo pokretanje nakon ažuriranja, ali se aplikacija zatvara na oko minut tokom instalacije. Isključite da biste umesto toga koristili Android ekran za instalaciju</string>
+    <string name="about_update_optimize_install_subtitle">Brže prvo pokretanje nakon ažuriranja, ali se aplikacija zatvara na oko minut tokom instalacije. Android može i dalje da zatraži da potvrdite ažuriranje</string>
     <string name="about_update_channel_title">Kanal ažuriranja</string>
     <string name="about_update_channel_subtitle">Izaberite vrstu ažuriranja aplikacije koje želite da primate</string>
     <string name="about_check_updates">Proveri ažuriranja</string>
