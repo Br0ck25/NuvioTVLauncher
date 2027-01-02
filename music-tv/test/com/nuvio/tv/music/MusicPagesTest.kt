@@ -25,7 +25,9 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -102,10 +104,10 @@ class MusicPagesTest {
 
     @After fun closeMusic() { MusicRuntime.current?.close(ApplicationProvider.getApplicationContext()) }
 
-    private fun check(content: @Composable () -> Unit) {
+    private fun check(top: Int = 60, content: @Composable () -> Unit) {
         asTelevision()
         compose.setContent {
-            NuvioTheme { MusicTextTheme { CompositionLocalProvider(LocalInputModeManager provides remote) { Box(Modifier.padding(top = 60.dp)) { content() } } } }
+            NuvioTheme { MusicTextTheme { CompositionLocalProvider(LocalInputModeManager provides remote) { Box(Modifier.padding(top = top.dp)) { content() } } } }
         }
         settle()
         compose.assertNothingCutOff { settle() }
@@ -278,6 +280,26 @@ class MusicPagesTest {
         compose.onAllNodes(hasClickAction() and hasText("Sign In to Spotify", ignoreCase = true))[0].performSemanticsAction(SemanticsActions.RequestFocus)
         settle()
         compose.picture("tv integrations")
+        unmockkAll()
+    }
+
+    @Config(application = MusicScreenTestApp::class)
+    @Test fun `Integrations in Settings opens its pages and comes back`() {
+        withoutKeyStore()
+        var closed = 0
+        check(top = 0) { MusicIntegrationsInSettings({ closed++ }, {}) }
+        compose.picture("tv settings integrations")
+        fun press(name: String) { compose.onAllNodes(hasClickAction() and hasText(name, ignoreCase = true))[0].performSemanticsAction(SemanticsActions.OnClick); settle() }
+        fun back() { compose.onAllNodes(hasClickAction() and hasContentDescription("Back"))[0].performSemanticsAction(SemanticsActions.OnClick); settle() }
+        press("Add a Source")
+        compose.onAllNodes(hasText("Add a Source", ignoreCase = true)).assertCountEquals(0)
+        compose.picture("tv settings integrations sources")
+        back()
+        compose.onAllNodes(hasText("Sign In to Spotify", ignoreCase = true))[0].assertExists()
+        compose.picture("tv settings integrations top")
+        assertEquals(0, closed)
+        back()
+        assertEquals(1, closed)
         unmockkAll()
     }
 

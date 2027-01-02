@@ -1026,4 +1026,6 @@
     <string name="phone_bar_expanded_about">"Mengambang, selalu dengan nama"</string>
     <string name="phone_bar_compact_about">"Mengambang, hanya ikon"</string>
     <string name="phone_bar_classic_about">"Selebar layar, hanya ikon"</string>
+    <string name="iptv_settings_play_bar_background">"Latar Bilah Putar"</string>
+    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"Seberapa gelap bilah putar. Standar atau Gelap membuat teks lebih mudah dibaca di atas gambar yang terang dan ramai."</string>
 </resources>

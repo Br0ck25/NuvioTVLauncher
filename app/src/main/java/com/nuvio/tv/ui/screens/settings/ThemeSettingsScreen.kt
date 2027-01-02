@@ -25,13 +25,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -60,6 +58,8 @@ import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.theme.ThemeColors
 import com.nuvio.tv.ui.theme.accentBrush
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.focus.focusRequester
 
 @Composable
 fun ThemeSettingsScreen(viewModel: ThemeSettingsViewModel = hiltViewModel(), onBackPress: () -> Unit, onOpenRoute: (String) -> Unit = {}) {
@@ -81,15 +81,8 @@ fun ThemeSettingsContent(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val upright = rememberIsMobileView()
     var showBlackDialog by remember { mutableStateOf(false) }
-    // The piece whose page was opened: focus goes back to its tile, not to the themes.
-    var returnPiece by rememberSaveable { mutableStateOf<String?>(null) }
-    var leaving by remember { mutableStateOf(false) } // Not kept, so it is false again on the way back
-
-    fun open(piece: LookPiece) {
-        returnPiece = piece.name
-        leaving = true
-        onOpenRoute(Screen.LookPiece.createRoute(piece.name))
-    }
+    val landing = LocalSettingsSearchJump.current != null // On a row of its own, not on the theme in use
+    fun open(piece: LookPiece) = onOpenRoute(Screen.LookPiece.createRoute(piece.name))
     LaunchedEffect(Unit) {
         val asked = SettingsCategoryLaunch.pendingPiece ?: return@LaunchedEffect
         SettingsCategoryLaunch.pendingPiece = null
@@ -113,39 +106,27 @@ fun ThemeSettingsContent(
                     look = uiState.look,
                     phone = upright,
                     onEvent = viewModel::onEvent,
-                    inUse = initialFocusRequester.takeIf { returnPiece == null },
-                    onShown = { initialFocusRequester?.requestFocusAfterFrames() }
+                    inUse = initialFocusRequester,
+                    onShown = { if (!landing) initialFocusRequester?.requestFocusAfterFrames() }
                 )
                 AddThemeRow(uiState.myThemes.size)
             }
 
             val summaries = lookSummaries(uiState)
             val pieceTile: @Composable (LookPiece, Modifier) -> Unit = { piece, room ->
-                LookTile(
-                    title = stringResource(piece.title),
-                    value = summaries(piece),
-                    onClick = { open(piece) },
-                    modifier = room
-                        .then(if (returnPiece == piece.name && initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier)
-                        .onFocusChanged { if (it.isFocused && !leaving && returnPiece == piece.name) returnPiece = null }
-                )
+                val title = stringResource(piece.title)
+                LookTile(title, summaries(piece), { open(piece) }, room.settingsSearchTarget(title, enabled = true))
             }
-            val blackTile: @Composable (Modifier) -> Unit = {
-                val blackTitle = stringResource(R.string.look_black_background)
-                LookTile(blackTitle, stringResource(uiState.blackBackground.label), { showBlackDialog = true }, it.settingsSearchTarget(blackTitle, enabled = true))
-            }
-            if (rememberIsPhoneDevice()) blackTile(Modifier.fillMaxWidth())
-            else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
-                pieceTile(LookPiece.PHONE, Modifier.weight(1f))
-                blackTile(Modifier.weight(1f))
-            }
+            val blackTitle = stringResource(R.string.look_black_background)
+            val firstPiece = remember { FocusRequester() }
+            LookTile(blackTitle, stringResource(uiState.blackBackground.label), { showBlackDialog = true }, Modifier.fillMaxWidth().focusProperties { down = firstPiece }.settingsSearchTarget(blackTitle, enabled = true))
 
-            SettingsSectionLabel(stringResource(R.string.look_fine_tune))
+            SettingsSectionLabel(stringResource(R.string.look_piece_by_piece))
             val lines = LookPiece.shown(upright, essentialMode).chunked(if (upright) 2 else 3)
-            val built = rememberPartsBuilt(first = 1, total = lines.size, whole = remember { scroll.value > 0 || returnPiece != null })
+            val built = rememberPartsBuilt(first = 1, total = lines.size, whole = remember { scroll.value > 0 })
             lines.take(built).forEach { line ->
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
-                    line.forEach { pieceTile(it, Modifier.weight(1f)) }
+                    line.forEach { pieceTile(it, Modifier.weight(1f).then(if (it == lines[0][0]) Modifier.focusRequester(firstPiece) else Modifier)) } // Down from the wide row above went to the middle
                     repeat((if (upright) 2 else 3) - line.size) { Spacer(Modifier.weight(1f)) }
                 }
             }

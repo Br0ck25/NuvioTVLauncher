@@ -624,6 +624,10 @@ fun ClassicHomeContent(
                 }
             }
     )
+    com.nuvio.tv.ui.theme.FollowArtwork(remember(heroVisible, uiState.heroItems, visibleHomeRows) {
+        if (heroVisible) listOfNotNull(uiState.heroItems.first().run { backdropUrl ?: poster })
+        else visibleHomeRows.mapNotNull { (it as? HomeRow.Catalog)?.row }.firstPictures()
+    })
     ClassicFocusGradientBackdrop(
         artworkProvider = { focusedArtwork },
         enabled = uiState.classicFocusGradientEnabled,
@@ -1167,6 +1171,10 @@ private fun ClassicImmersiveHeroBackdrop(
         )
     }
 }
+
+/** The posters a page of these rows starts with, which set the theme's colour (FollowArtwork). */
+internal fun List<com.nuvio.tv.domain.model.CatalogRow>.firstPictures(): List<String> =
+    filterNot { it.isLoading }.take(2).flatMap { it.items.take(4) }.mapNotNull { it.poster }
 
 internal fun MetaPreview.toClassicFocusArtwork(useBackdrop: Boolean, useLandscape: Boolean = false): ClassicFocusArtwork {
     return ClassicFocusArtwork(

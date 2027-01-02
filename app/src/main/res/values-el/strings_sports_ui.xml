@@ -394,7 +394,7 @@
     <string name="sportsui_region_australia_short">"Αυστραλία"</string>
     <string name="sportsui_region_ca">"Καναδάς"</string>
     <string name="sportsui_region_english_long">Αγγλικά (ΗΒ, ΗΠΑ, Ιρλανδία, Καναδάς, Αυστραλία)</string>
-    <string name="sportsui_region_explainer">Εμφανίζει μόνο τα κανάλια αυτής της περιοχής για κάθε αγώνα (βολικό για σχολιασμό στη γλώσσα σας). Οι υπενθυμίσεις και η Παρακολούθηση τώρα τα χρησιμοποιούν πρώτα. Τα υπόλοιπα είναι ένα κλικ μακριά.</string>
+    <string name="sportsui_region_explainer">Εμφανίζει μόνο τα κανάλια αυτής της περιοχής για κάθε αγώνα (βολικό για σχολιασμό στη γλώσσα σας).</string>
     <string name="sportsui_region_ie">"Ιρλανδία"</string>
     <string name="sportsui_region_usa_short">ΗΠΑ</string>
     <string name="sportsui_remind_me">Υπενθύμισέ μου</string>

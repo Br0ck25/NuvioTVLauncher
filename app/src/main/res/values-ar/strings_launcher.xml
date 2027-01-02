@@ -163,13 +163,15 @@
     <string name="setup_computer_intro">"على كمبيوتر متصل بشبكة Wi-Fi نفسها ومثبّت عليه ADB، اتصل بهذا التلفزيون ثم نفّذ الأمر أدناه."</string>
     <string name="launcher_tool_check_home">"فحص زر Home"</string>
     <string name="launcher_tool_check_home_desc">"يعرض اللانشر الذي يُفتح عند الضغط على Home."</string>
+    <string name="launcher_tool_stock">"لانشر التلفزيون الأصلي"</string>
+    <string name="launcher_tool_stock_desc">"العودة إليه أو إيقافه أو إزالته."</string>
     <string name="launcher_tool_restore">"العودة إلى لانشر التلفزيون الأصلي"</string>
     <string name="launcher_tool_restore_desc">"يعود زر Home إلى فتح اللانشر الذي جاء مع تلفزيونك. افعل ذلك قبل إلغاء تثبيت Nuvio."</string>
     <string name="launcher_tool_disable_stock">"إيقاف لانشر التلفزيون الأصلي"</string>
     <string name="launcher_tool_uninstall_stock">"إزالة لانشر التلفزيون الأصلي"</string>
     <string name="launcher_tool_uninstall_stock_desc">"مثل إيقافه، لكنه يبقى متوقفًا بعد إعادة التشغيل (أجهزة Chromecast تعيد تشغيله)."</string>
     <string name="launcher_tool_enable_stock">"إعادة تشغيل لانشر التلفزيون الأصلي"</string>
-    <string name="launcher_tool_enable_stock_desc">"يلغي كلا الخيارين أعلاه. استخدمه إذا ظهرت شاشة سوداء عند الضغط على Home."</string>
+    <string name="launcher_tool_enable_stock_desc">"استخدمه إذا ظهرت شاشة سوداء عند الضغط على Home."</string>
     <string name="launcher_tool_needs_pairing">"تحتاج هذه الأدوات إلى إجراء الإعداد بالهاتف مرة واحدة على هذا التلفزيون. اختر زر Home أعلاه، وأكمل الإعداد بهاتفك، ثم أعد المحاولة."</string>
     <string name="launcher_tool_confirm">"نعم، نفّذ"</string>
     <string name="wizard_later">"يمكنك إجراء أي من هذا لاحقًا من الإعدادات ← اللانشر."</string>
@@ -242,7 +244,7 @@
     <string name="launcher_settings_row_size">"حجم بطاقات صف التطبيقات"</string>
     <string name="launcher_settings_row_orientation">"اتجاه صف التطبيقات"</string>
     <string name="launcher_settings_row_orientation_desc">"مربعات تطبيقات أفقية أو عمودية في صف التطبيقات في الرئيسية وصفحة التطبيقات، أيًا كان شكل بطاقات الملصقات."</string>
-    <string name="launcher_settings_row_size_desc">"حجم التطبيقات في صف التطبيقات في الرئيسية، بأحجام بطاقات الملصقات نفسها."</string>
+    <string name="launcher_settings_row_size_desc">"حجم التطبيقات في صف التطبيقات في الرئيسية."</string>
     <string name="launcher_settings_background_glow_desc">"خلف الرئيسية أثناء تحديد تطبيق: توهّج خافت بألوان السمة."</string>
     <string name="launcher_settings_background_artwork_desc">"خلف الرئيسية أثناء تحديد تطبيق: صورة ذلك التطبيق مموّهة."</string>
     <string name="launcher_settings_background_custom_desc">"خلف الرئيسية أثناء تحديد تطبيق: صورة من اختيارك."</string>
@@ -647,7 +649,7 @@
     <string name="radio_favorite">المفضلة</string>
     <string name="radio_favorited">في المفضلة</string>
     <string name="radio_stations">محطات الراديو</string>
-    <string name="launcher_tool_stock_off_desc">"عندها لا يبقى لزر Home ما يفتحه سوى Nuvio. يتم إيقاف تطبيق الإعداد من Google معه، لأنه سيستولي على زر Home. وإذا لم يفتح زر Home تطبيق Nuvio في النهاية، يُعاد تشغيل كل شيء."</string>
+    <string name="launcher_tool_stock_off_desc">"عندها لا يبقى لزر Home ما يفتحه سوى Nuvio."</string>
     <string name="launcher_tool_stock_off_confirm">"إيقاف لانشر التلفزيون الأصلي وتطبيق الإعداد من Google؟ قد يتوقف البث وGoogle Home عن العمل إلى أن تعيد تشغيلهما من الإعدادات → اللانشر → أدوات زر Home."</string>
     <string name="launcher_tool_stock_remove_confirm">"إزالة لانشر التلفزيون الأصلي وتطبيق الإعداد من Google لهذا المستخدم؟ قد يتوقف البث وGoogle Home عن العمل إلى أن تعيد تشغيلهما من الإعدادات → اللانشر → أدوات زر Home."</string>
     <string name="launcher_tool_stock_off">"تم. زر Home يفتح Nuvio، ولانشر التلفزيون الأصلي متوقف. أعد تشغيل التلفزيون مرة واحدة للتأكد من ظهور Nuvio."</string>

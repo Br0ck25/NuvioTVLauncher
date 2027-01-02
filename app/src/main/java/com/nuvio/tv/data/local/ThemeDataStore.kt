@@ -46,17 +46,6 @@ private class LookKeys(
     val quickSettingsSkin: Preferences.Key<String>
 )
 
-/** What phones and tablets wear when they have a look of their own ([ThemeDataStore.phoneLook]). */
-data class PhoneLook(
-    /** They have the TV's: the rest is then the TV's. */
-    val sameAsTv: Boolean,
-    val skin: ThemeChoice,
-    val selection: ThemeSelection,
-    val black: BlackBackground,
-    /** The menu bar's own theme; null: [skin]. */
-    val menuBar: ThemeChoice? = null
-)
-
 /**
  * The look of a profile: theme, accent color, black background and the pieces' own themes. Phones and tablets have the TV's until
  * they get one of their own ([setPhoneSameAsTv]), which is saved next to it, so every device knows both.
@@ -115,16 +104,8 @@ class ThemeDataStore @Inject constructor(
 
     private fun Preferences.black(keys: LookKeys) = BlackBackground.of(this[keys.amoled] ?: false, this[keys.amoledSurfaces] ?: false)
 
-    /** The look of phones and tablets, as every device can see and change it. */
-    val phoneLook: Flow<PhoneLook> = profileManager.activeProfileId.flatMapLatest { pid ->
-        factory.get(pid, FEATURE).data.map { prefs ->
-            val keys = if (prefs[phoneOwnKey] == true) phone else tv
-            val mine = MyThemes.decode(prefs[myThemesKey])
-            PhoneLook(
-                prefs[phoneOwnKey] != true, MyThemes.choice(prefs[keys.launcherSkin], mine), prefs.selection(keys), prefs.black(keys),
-                prefs[menuBarSkinKey]?.let { MyThemes.choice(it, mine) }
-            )
-        }.distinctUntilChanged()
+    val phoneSameAsTv: Flow<Boolean> = profileManager.activeProfileId.flatMapLatest { pid ->
+        factory.get(pid, FEATURE).data.map { it[phoneOwnKey] != true }.distinctUntilChanged()
     }
 
     /** Phones and tablets get the TV's look, or one of their own: what they had before, or at first the TV's. */
@@ -198,13 +179,13 @@ class ThemeDataStore @Inject constructor(
         }
     }
 
-    /** Changes this device's look, or with [forPhone] the one phones and tablets have of their own. */
-    private suspend fun edit(forPhone: Boolean = false, change: (MutablePreferences, LookKeys) -> Unit) {
-        store().edit { prefs -> change(prefs, if (forPhone) phone else prefs.mine()) }
+    /** Changes this device's look: on a phone with a look of its own, that one. */
+    private suspend fun edit(change: (MutablePreferences, LookKeys) -> Unit) {
+        store().edit { prefs -> change(prefs, prefs.mine()) }
     }
 
     /** The launcher's theme, and that of the pieces that follow it. */
-    suspend fun setLauncherSkin(skin: ThemeChoice, forPhone: Boolean = false) = edit(forPhone) { prefs, keys ->
+    suspend fun setLauncherSkin(skin: ThemeChoice) = edit { prefs, keys ->
         val follows = prefs.settingsFollows(keys)
         prefs[keys.settingsFollows] = follows
         prefs[keys.launcherSkin] = skin.key
@@ -256,9 +237,9 @@ class ThemeDataStore @Inject constructor(
         }
     }
 
-    suspend fun setTheme(theme: AppTheme, forPhone: Boolean = false) = edit(forPhone) { prefs, keys -> prefs[keys.theme] = theme.name }
+    suspend fun setTheme(theme: AppTheme) = edit { prefs, keys -> prefs[keys.theme] = theme.name }
 
-    suspend fun setCustomTheme(colors: CustomThemeColors, forPhone: Boolean = false) = edit(forPhone) { prefs, keys ->
+    suspend fun setCustomTheme(colors: CustomThemeColors) = edit { prefs, keys ->
         prefs[keys.customColors] = colors.encode()
         prefs[keys.theme] = AppTheme.CUSTOM.name
     }
@@ -273,7 +254,7 @@ class ThemeDataStore @Inject constructor(
         factory.get(pid, FEATURE).data.map { prefs -> prefs.black(prefs.mine()) }
     }
 
-    suspend fun setBlackBackground(black: BlackBackground, forPhone: Boolean = false) = edit(forPhone) { prefs, keys ->
+    suspend fun setBlackBackground(black: BlackBackground) = edit { prefs, keys ->
         prefs[keys.amoled] = black != BlackBackground.OFF
         prefs[keys.amoledSurfaces] = black == BlackBackground.EVERYTHING
     }

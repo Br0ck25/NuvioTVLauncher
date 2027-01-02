@@ -374,6 +374,7 @@ to change a line, change the KDoc.
 - `SkinFrost.kt`
   - `Frost`: A blurred copy of the page: [image] stands for the area [size] at [origin] on the screen.
   - `rememberFrost()`: A frosted copy of the page behind a floating panel, made once when the panel opens.
+  - `FrostOnItsWay`: The [copy] once it is there.
   - `blurredArt()`: A small blurred copy of a picture, to light a page with it: loaded at [ART_WIDTH] pixels, blurred once on a background thread, then only drawn.
 - `SkinSurfaces.kt`
   - `SkinPanelKind`: Where a panel sits, which decides what a see-through one shows.
@@ -595,8 +596,8 @@ to change a line, change the KDoc.
 ## ui/theme
 
 - `ArtworkAccent.kt`
-  - `ArtworkAccent`: The picture that is highlighted, for a theme whose shared parts take their colours from it (docs/THEMES.md, "Colours from the picture").
-  - `FollowArtwork()`: While this is on screen, the picture at [url] is the highlighted one ([ArtworkAccent]); null: this has none to show.
+  - `ArtworkAccent`: One colour for each page, from the pictures it opens with, for a theme whose shared parts take their colours from it (docs/THEMES.md, "Colours from the page").
+  - `FollowArtwork()`: While this is on screen, it is the page the theme takes its colour from ([ArtworkAccent]), by its [pictures]: what there is most of when it opens.
 - `Color.kt`
   - `NuvioSurfaceColors`
   - `NuvioTextColors`

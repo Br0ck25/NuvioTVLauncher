@@ -1026,4 +1026,6 @@
     <string name="phone_bar_expanded_about">"Nổi, luôn có tên"</string>
     <string name="phone_bar_compact_about">"Nổi, chỉ biểu tượng"</string>
     <string name="phone_bar_classic_about">"Toàn chiều rộng, chỉ biểu tượng"</string>
+    <string name="iptv_settings_play_bar_background">"Nền thanh phát"</string>
+    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"Độ tối của thanh phát. Tiêu chuẩn hoặc Tối giúp chữ dễ đọc hơn trên hình sáng, nhiều chi tiết."</string>
 </resources>

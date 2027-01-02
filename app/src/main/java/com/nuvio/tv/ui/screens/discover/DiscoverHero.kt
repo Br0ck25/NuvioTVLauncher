@@ -136,7 +136,7 @@ internal fun DiscoverHeroBlock(
             }
             // A channel plays episodes, so a film has nothing to add to one.
             if (DiscoverMixes.available && DiscoverMixes.canHold(preview.apiType)) {
-                MenuButton({ choosingChannel = true }) { place, open ->
+                MenuButton({ choosingChannel = true }, named = true) { place, open ->
                     DiscoverCircle(stringResource(R.string.discover_mixes_add), open, focus("hero_channel"), place = place) { DiscoverCircleIcon(Icons.Default.Shuffle) }
                 }
                 if (choosingChannel) DiscoverAddToMixDialog(preview, onDismiss = { choosingChannel = false }, onDone = { choosingChannel = false })
@@ -149,7 +149,7 @@ internal fun DiscoverHeroBlock(
 @Composable
 private fun DiscoverHeroRateMenu(rating: DiscoverRating?, onRate: (DiscoverRating?) -> Unit, button: Modifier) {
     var open by remember { mutableStateOf(false) }
-    MenuButton({ open = true }) { place, press ->
+    MenuButton({ open = true }, named = true) { place, press ->
         DiscoverCircle(stringResource(R.string.discover_rate), press, button, place = place) { DiscoverRatingIcon(rating, ICON) }
     }
     if (open) NuvioMenuDialog(title = stringResource(R.string.discover_rate), onDismiss = { open = false }) {

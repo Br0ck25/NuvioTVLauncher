@@ -387,7 +387,7 @@
     <string name="sportsui_region_australia_short">"Australia"</string>
     <string name="sportsui_region_ca">"Canadá"</string>
     <string name="sportsui_region_english_long">Inglés (Reino Unido, EE. UU., Irlanda, Canadá, Australia)</string>
-    <string name="sportsui_region_explainer">Muestra solo los canales de esa región para cada partido (útil para comentarios en tu idioma). Los recordatorios y Ver ahora también los usan primero. Los demás están a un clic.</string>
+    <string name="sportsui_region_explainer">Muestra solo los canales de esa región para cada partido (útil para comentarios en tu idioma).</string>
     <string name="sportsui_region_ie">"Irlanda"</string>
     <string name="sportsui_region_usa_short">EE. UU.</string>
     <string name="sportsui_remind_me">Recuérdame</string>

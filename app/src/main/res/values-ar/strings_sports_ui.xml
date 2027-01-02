@@ -395,7 +395,7 @@
     <string name="sportsui_region_australia_short">"أستراليا"</string>
     <string name="sportsui_region_ca">"كندا"</string>
     <string name="sportsui_region_english_long">الإنجليزية (المملكة المتحدة، الولايات المتحدة، أيرلندا، كندا، أستراليا)</string>
-    <string name="sportsui_region_explainer">يعرض قنوات تلك المنطقة فقط لكل مباراة (مفيد للتعليق بلغتك). وتستخدمها التذكيرات و«شاهد الآن» أولًا أيضًا. والباقي على بُعد نقرة.</string>
+    <string name="sportsui_region_explainer">يعرض قنوات تلك المنطقة فقط لكل مباراة (مفيد للتعليق بلغتك).</string>
     <string name="sportsui_region_ie">"أيرلندا"</string>
     <string name="sportsui_region_usa_short">الولايات المتحدة</string>
     <string name="sportsui_remind_me">ذكّرني</string>

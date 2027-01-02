@@ -361,6 +361,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/core/sync
 
 - `AccountNote.kt`: AccountNote
+- `AddonAutoRefresh.kt`: autoRefreshAddons()
 - `TrackingSourceSync.kt`: TrackingSourceSync
 
 ## tv/core/timelimit
@@ -561,7 +562,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvRepositoryRefresh.kt`: refreshInternal(), waitForUpdateWindow(), sweepLeftoverFiles(), sweepStrayTempFiles(), refreshBody(), guideWindowStamp(), laterDaysDue(), finishGuideRefresh(), rebuildLocked(), awaitMovieForStartupRead(), +13
 - `LiveTvRepositorySources.kt`: addPlaylist(), addGuideForNewPlaylist(), setPlaylistGuide(), addAddonList(), updatePlaylistNow(), setGuideNameMatch(), addXtream(), addStalker(), setXtreamLineup(), updatePlaylist(), +19
 - `LiveTvStoreRecovery.kt`: LiveTvStoreRecovery
-- `PagesInUse.kt`: sportsOn, chosen, sportsStillNeeded, sportsInUse, staysOnHome(), neededForWhatIsSet(), inUse(), followPageSwitch()
+- `PagesInUse.kt`: sportsOn, chosen, sportsStillNeeded, sportsInUse, staysOnHome(), neededForWhatIsSet(), inUse(), followPageSwitch(), pagesWithNothingToSet()
 - `RepeatedText.kt`: RepeatedText
 - `XmltvQuickReader.kt`: XmltvQuickReader
 - `XtreamLoginProblem.kt`: xtreamLoginProblem()
@@ -956,7 +957,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ScrollEdgeFade.kt`: ROW_FADE, rowEdgeFade(), runsOver(), pageRowFade(), textEndFade(), listTopFade(), listEdgeFade(), scrollArrowRoom(), scrollArrowRoomDown(), clearOfFades(), +3
 - `SelectedTabFocus.kt`: LocalSelectedTab, TabLine(), selectedTabFocus()
 - `SidebarAppIcon.kt`: SidebarAppIcon(), SidebarFade, SidebarPlayingDot(), sidebarAppFade()
-- `SkinFrost.kt`: Frost, rememberFrost(), blurredArt()
+- `SkinFrost.kt`: Frost, rememberFrost(), FrostOnItsWay, blurredArt()
 - `SkinSurfaces.kt`: SkinPanelKind, skinPanel(), darkGlassPanel(), skinCard(), skinPanelAround(), drawFocusGlow(), skinControlBorder(), skinRestFill(), skinFocusFill(), skinControlRing(), +7
 - `StartScrim.kt`: startScrim(), fadeSide()
 - `ThemeGlow.kt`: dimGlow(), ProfileGlowBackground()
@@ -1005,6 +1006,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/addon
 
+- `AddonAutoRefreshCard.kt`: AutoRefreshAddonsCard()
 - `AddonManagerCards.kt`: AddonCard(), BuiltInSourceCard()
 - `AddonManagerDialogs.kt`: QrCodeOverlay(), ConfirmAddonChangesDialog()
 - `AddonManagerEntryCards.kt`: AddonMessageOverlay(), ManageFromPhoneCard(), RefreshAddonsEntryCard()
@@ -1347,12 +1349,13 @@ shared helpers: `docs/HELPERS.md`.
 - `SearchAppRows.kt`: AppSearchResults, MusicSearchRow, rememberNuTubeSearch(), rememberMusicSearch(), musicRows(), NuTubeSearchRows(), MusicSearchRows(), searchRowFocus()
 - `SearchInputField.kt`: SearchInputField(), SEARCH_EDGE
 - `SearchRecent.kt`: RecentSearchesSection()
+- `SearchSportsRow.kt`: searchGames(), rememberSportsSearch(), SportsSearchRow(), SportsSearchCards()
 
 ## tv/ui/screens/settings
 
 - `AppIconSplashPreview.kt`: AppIconSplashPreview(), LauncherColourToggle()
 - `AppLanguageRow.kt`: AppLanguageRow()
-- `AppTileStyleDialog.kt`: AppTileStyleDialog()
+- `AppTileStyleDialog.kt`: AppTileStyleDialog(), AppTilePicture()
 - `BackgroundModeRow.kt`: BackgroundModeRow()
 - `ButtonCaptureDialog.kt`: ButtonCaptureDialog(), KnownRemoteButtonPickerDialog(), ButtonActionPickerDialog(), InstalledAppSelectorDialog(), ConfirmButtonMapperActionDialog(), CategorySectionLabel(), DialogOptionCard()
 - `ButtonMapperLabels.kt`: formatButtonActionLabel(), formatCapabilityBadge(), formatCategoryName()
@@ -1369,7 +1372,7 @@ shared helpers: `docs/HELPERS.md`.
 - `IconPackPickerDialog.kt`: IconPackPickerDialog()
 - `IconPackSettingsSection.kt`: IconPackSettingsUiState, IconPackSettingsViewModel
 - `LatestSource.kt`: latest()
-- `LauncherClockWeatherSettings.kt`: LauncherClockWeatherSettings()
+- `LauncherClockWeatherSettings.kt`: QuickSettingsRows(), ScreensaverInfoRow(), LauncherClockWeatherSettings()
 - `LauncherDeviceTools.kt`: LauncherDeviceTools(), runDeviceTool()
 - `ListChannelsDialog.kt`: ListChannelsDialog()
 - `LiveTvPrivatePlaylistsSettings.kt`: PrivatePlaylistsRow(), PrivatePlaylistsDialog()
@@ -1377,8 +1380,8 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvSettingsParts.kt`: LiveTvPage, LiveTabRow(), LocalLiveFlat, frameRateModes(), clockModes(), clockPositions(), padLabel(), clockSizes(), EPG_OFFSETS, dnsLabel(), +20
 - `LiveTvSettingsSync.kt`: LoadingLine(), DriveSignInDialog(), BackupPhoneDialog(), BackupsOnTvDialog(), AddFromAddonDialog(), AddFromPhoneDialog()
 - `LookApps.kt`: LookApps(), label()
-- `LookLiveTv.kt`: nextGuideDarkness(), guideDarknessLabel(), LookLiveTv(), withStockLook()
-- `LookPhone.kt`: PhoneLookRows(), SameAsTvRow(), PhonePreview()
+- `LookLiveTv.kt`: guideDarknessLabel(), LookLiveTv(), withStockLook()
+- `LookPhone.kt`: SameAsTvRow()
 - `LookPiece.kt`: LookPiece
 - `LookPieceScreen.kt`: LookPieceScreen(), LookSection()
 - `LookPieceTheme.kt`: nameOrSame(), PieceThemeRow(), SidebarThemeRow(), LightGlass, sidebarTheme()
@@ -1396,9 +1399,9 @@ shared helpers: `docs/HELPERS.md`.
 - `PerformanceModeRow.kt`: PerformanceModeRow()
 - `PictureBrowserDialog.kt`: imagePermission(), hasImagePermission(), PictureBrowserDialog()
 - `PreviewGuide.kt`: GuidePreview(), Badge(), Progress()
-- `PreviewHome.kt`: HomePreview(), PageCardsLook, CardsPreview(), SCORES
-- `PreviewKit.kt`: LastChange, rememberLastChange(), pointsTo(), Part(), PreviewWindow(), PreviewText(), PreviewScore(), PreviewRow(), FilmCard(), PREVIEW_ROOM
-- `PreviewMenus.kt`: SidebarPreview(), MenuBarPreview(), QuickSettingsPreview(), SettingsPreview(), MiniRow(), AppsPreview()
+- `PreviewHome.kt`: HomePreview(), PageTint(), PageCardsLook, CardsPreview(), SCORES
+- `PreviewKit.kt`: LastChange, rememberLastChange(), PreviewMarks, PreviewMark, LocalPreviewMarks, pointsTo(), drawsMarks(), Part(), PreviewWindow(), PreviewText(), +4
+- `PreviewMenus.kt`: SidebarPreview(), MenuBarPreview(), QuickSettingsPreview(), Weather(), SettingsPreview(), MiniRow(), AppsPreview()
 - `PreviewPages.kt`: TitlePreview(), PlayerPreview(), previewTime(), TextPreview(), IconPreview(), ScreensaverPreview(), ADDON
 - `ProfileIdleSettingsSection.kt`: ProfilePickerStandbyRow(), ProfilePickerAfterRow()
 - `RecordingsSettingsSection.kt`: RecordingsSettingsSection()
@@ -1408,6 +1411,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SettingsDetailPane.kt`: SettingsDetailPane()
 - `SettingsIntegrations.kt`: IntegrationSettingsSection, IntegrationSettingsContent()
 - `SettingsLockGate.kt`: SettingsLockGate()
+- `SettingsPagesOff.kt`: SettingsPagesOffEntryPoint, lastOff, rememberSettingsPagesOff()
 - `SettingsPartsBuilt.kt`: rememberPartsBuilt()
 - `SettingsScrollPastFocus.kt`: scrollPastLastFocus()
 - `SettingsSearchField.kt`: SettingsSearchTabWidth, SettingsSearchField()
@@ -1418,7 +1422,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ThemePickerSettings.kt`: shownName(), SettingsOptionCard()
 - `ThemeSamplePage.kt`: ThemeSamplePage()
 - `ThemeUploadPage.kt`: ThemeUploadPage()
-- `TopBarEditor.kt`: TopBarEditor(), movedTo()
+- `TopBarEditor.kt`: TopBarEditor(), rememberInfoBarPieces(), movedTo(), InfoBarPiece()
 - `VolumeButtonsRow.kt`: VolumeButtonsRow()
 - `VpnIptvOutsideRow.kt`: VpnIptvOutsideRow()
 - `VpnPhoneDialog.kt`: VpnPhoneDialog()
@@ -1567,11 +1571,11 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeProfileData.kt`: YouTubeProfileData, YouTubeProfileDataModule
 - `YouTubeProgress.kt`: YouTubeHistoryItem, YouTubeProgress
 - `YouTubeScreen.kt`: YtRed, CardBg, HEADER_LINE, HEADER_TOP, HEADER_GAP, HEADER_LINE_SLACK, YouTubeScreen()
-- `YouTubeScreenCards.kt`: NUTUBE_PAGE, ItemCard(), CardMarks(), shortPostTime(), cardInfoLines()
+- `YouTubeScreenCards.kt`: firstPictures(), ItemCard(), CardMarks(), shortPostTime(), cardInfoLines()
 - `YouTubeScreenChips.kt`: CHIP_FOCUS_GAP, TAB_FADE_WIDTH, TabChip(), IconChip()
 - `YouTubeScreenContent.kt`: rowKeys(), uniqueKeys(), Content()
 - `YouTubeScreenMenu.kt`: YouTubeItemMenuDialog()
-- `YouTubeScreenOverlays.kt`: YouTubePageOverlays(), SearchFilterChips()
+- `YouTubeScreenOverlays.kt`: YouTubePageOverlays(), YouTubeCardMenu(), SearchFilterChips()
 - `YouTubeScreenPanels.kt`: SignInPanel(), SuggestionRow(), Message()
 - `YouTubeSettings.kt`: normalizeYouTubeContentRegion(), YouTubeSettings
 - `YouTubeSponsorBlock.kt`: SponsorBlockSession, SponsorBlockUi, SponsorSkipCard()
@@ -1781,6 +1785,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/core/sync
 
+- `AddonAutoRefreshTest.kt`: AddonAutoRefreshTest
 - `AddonsNewToAccountTest.kt`: AddonsNewToAccountTest
 - `LauncherHomeCatalogSyncTest.kt`: LauncherHomeCatalogSyncTest
 - `TrackingSourceSyncTest.kt`: TrackingSourceSyncTest
@@ -2143,6 +2148,10 @@ shared helpers: `docs/HELPERS.md`.
 - `TouchDescriptionTest.kt`: TouchDescriptionTest
 - `VideoMovesTest.kt`: VideoMovesTest
 
+## app/src/test/java/com/nuvio/tv/music
+
+- `LastFmSignInTest.kt`: LastFmSignInTest
+
 ## app/src/test/java/com/nuvio/tv/radio
 
 - `RadioLayoutTest.kt`: RadioLayoutTest
@@ -2157,12 +2166,14 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/components
 
+- `AppBannerTileTest.kt`: AppBannerTileTest
 - `AppMoveHoldTest.kt`: AppMoveHoldTest
 - `CardFitTest.kt`: CardFitTest
 - `DarkLogosTest.kt`: DarkLogosTest
 - `DropDownMenusTest.kt`: DropDownMenusTest, picture()
 - `FocusFromStartTest.kt`: FocusFromStartTest
 - `FocusScrollingTextLinesTest.kt`: FocusScrollingTextLinesTest
+- `FrostedPanelTest.kt`: FrostedPanelTest
 - `InstalledAppMenuTest.kt`: InstalledAppMenuTest
 - `LaunchAnimationGpuTest.kt`: LaunchAnimationGpuTest
 - `NuvioButtonsTest.kt`: NuvioButtonsTest
@@ -2198,6 +2209,7 @@ shared helpers: `docs/HELPERS.md`.
 - `OnDemandTopBarTest.kt`: OnDemandTopBarOnEveryScreenTest
 - `PageEdgesTest.kt`: PageEdgesTest
 - `RecentSearchesTest.kt`: RecentSearchesTest
+- `SportsSearchRowTest.kt`: SportsSearchRowTest
 - `TimeUpEveryScreenTest.kt`: TimeUpEveryScreenTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/account
@@ -2272,6 +2284,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeTopBarOrderTest.kt`: HomeTopBarTestApp, HomeTopBarOrderTest
 - `HomeTopBarPlayingSlotTest.kt`: HomeTopBarPlayingSlotTest
 - `HomeTopBarShadeTest.kt`: HomeTopBarShadeTest
+- `HomeTrailerBesideMenuTest.kt`: HomeTrailerBesideMenuTest
 - `ModernHeroArtworkBackgroundTest.kt`: ModernHeroArtworkBackgroundTest
 - `NotificationsDrawerTest.kt`: NotificationsDrawerTest
 - `PhoneHeroRowTest.kt`: PhoneHeroRowTest
@@ -2350,6 +2363,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/search
 
+- `SearchGamesTest.kt`: SearchGamesTest
 - `SearchNuTubeNameTest.kt`: SearchNuTubeNameTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/settings
@@ -2365,7 +2379,7 @@ shared helpers: `docs/HELPERS.md`.
 - `RowAfterDeletedTest.kt`: RowAfterDeletedTest
 - `SentrySettingsDialogTest.kt`: SentrySettingsDialogTest
 - `SettingsPartsBuiltTest.kt`: SettingsPartsBuiltTest
-- `SettingsScreenHarness.kt`: SettingsTestApp, SettingsScreenHarness
+- `SettingsScreenHarness.kt`: SettingsTestApp, SettingsScreenHarness, ownApps
 - `SettingsScreenTest.kt`: SettingsScreenTest
 - `SettingsSearchLandingTest.kt`: SettingsSearchLandingTest
 - `SetupSyncRowsTest.kt`: SetupSyncRowsTest
@@ -2688,7 +2702,9 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicHomeRowSettings.kt`: MusicHomeRowSettings()
 - `MusicHomeRows.kt`: MusicHomeRow, MusicHomeRowConfig, MusicHomeRows
 - `MusicImport.kt`: MusicImport
+- `MusicIntegrationsPages.kt`: MusicServicePage, MusicIntegrationsPages(), MusicIntegrationsInSettings()
 - `MusicItemMenu.kt`: MusicItemMenu, MusicItemMenuHost(), MusicPinRow(), MusicPlaylistPicker()
+- `MusicLastFmSignIn.kt`: MusicLastFmSignIn()
 - `MusicLibraryGroups.kt`: isLibraryPage(), MusicGroup, yourSongs(), byArtist(), byAlbum(), libraryPage()
 - `MusicLibrarySync.kt`: MusicLibrarySync, inOrder()
 - `MusicLikes.kt`: rememberLiked(), MusicLikes
@@ -2771,6 +2787,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicFixMatchTest.kt`: MusicFixMatchTest, MusicFixMatchGermanTest
 - `MusicGeminiClientTest.kt`: MusicGeminiClientTest
 - `MusicHomeRowConfigTest.kt`: MusicHomeRowConfigTest
+- `MusicIntegrationsOnEveryScreenTest.kt`: MusicIntegrationsOnEveryScreenTest
 - `MusicIntegrationsPhoneTest.kt`: MusicScreenTestApp, MusicIntegrationsPhoneTest
 - `MusicLibraryGroupsTest.kt`: MusicLibraryGroupsTest
 - `MusicLibrarySyncTest.kt`: MusicLibrarySyncTest
@@ -3038,9 +3055,9 @@ shared helpers: `docs/HELPERS.md`.
 
 - `LaunchIntentReplay.kt`: isFreshLaunchIntent()
 - `MainActivity.kt`: LocalSidebarExpanded, LocalRootContentInset, LocalForkPageInset, LocalOpenSidebar, LocalContentFocusRequester, SplashBackground, LocalSplashBackground, SIDEBAR_AUTO_COLLAPSE_DELAY_MS, SIDEBAR_FOCUS_RECOVERY_ATTEMPTS, MAX_SUPPORTED_FONT_SCALE, +4
-- `ModernSidebarBlurPanel.kt`: SidebarPanelStart, SidebarPanelEnd, modernSidebarOpenWidth(), ModernSidebarBlurPanel()
+- `ModernSidebarBlurPanel.kt`: SidebarPanelStart, SidebarPanelEnd, longestMenuLabel(), modernSidebarOpenWidth(), ModernSidebarBlurPanel()
 - `NuvioApplication.kt`: NuvioApplication
-- `SidebarLabels.kt`: SidebarLabelSizes, SidebarLabel()
+- `SidebarLabels.kt`: SidebarLabelSizes, ARROW, SidebarLabel()
 
 ## tv/core/auth
 
@@ -3467,7 +3484,7 @@ shared helpers: `docs/HELPERS.md`.
 - `StartupSyncPreferences.kt`: StartupSyncState, StartupSyncPreferences
 - `StreamBadgeSettingsDataStore.kt`: StreamBadgeSettingsDataStore
 - `StreamLinkCacheDataStore.kt`: CachedStreamLink, StreamLinkCacheDataStore
-- `ThemeDataStore.kt`: PhoneLook, ThemeDataStore
+- `ThemeDataStore.kt`: ThemeDataStore
 - `TmdbSettingsDataStore.kt`: TmdbSettingsDataStore
 - `TrackPreferenceDataStore.kt`: TrackPreferenceDataStore, PersistedTrackPreference, toTrackPreference()
 - `TrailerSettingsDataStore.kt`: TrailerSettingsDataStore, TrailerSettings
@@ -4360,8 +4377,8 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/mediaextras
 
-- `FullMusicScreen.kt`: FullMusicScreen(), MusicPages
-- `MediaAccess.kt`: LocalMediaAccess, MediaAccess, rememberMediaAccess(), musicPlaysOn(), livePlayback(), MusicDestination()
+- `FullMusicScreen.kt`: FullMusicScreen(), WithMusicOpen(), MusicPages
+- `MediaAccess.kt`: LocalMediaAccess, MediaAccess, rememberMediaAccess(), musicPlaysOn(), livePlayback(), MusicDestination(), MusicIntegrationsDestination()
 - `MediaSettingsPages.kt`: MusicSettingsCategoryContent()
 - `MusicSession.kt`: MusicSession
 
@@ -4579,7 +4596,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/home
 
 - `ClassicFocusGradientBackdrop.kt`: ClassicFocusArtwork, ClassicFocusGradientBackdrop()
-- `ClassicHomeContent.kt`: ClassicHomeContent(), toClassicFocusArtwork()
+- `ClassicHomeContent.kt`: ClassicHomeContent(), firstPictures(), toClassicFocusArtwork()
 - `ContinueWatchingAiringRules.kt`: FullyWatchedNextUpAction, fullyWatchedNextUpAction(), shouldDropFullyWatchedNextUpFromContinueWatching(), legacyShouldDropFullyWatchedNextUp(), mergeAiredNextEpisodeIntoBadgeCache(), isFullyWatchedAgainstAiredList()
 - `ContinueWatchingCachePolicy.kt`: shouldRestoreCachedInProgress()
 - `ContinueWatchingNextUpReconciliation.kt`: reconcileConclusiveNextUpItems(), continueWatchingCardsAwaitingNextUp(), mergeConcurrentContinueWatchingEnrichment(), applyConclusiveOlderNextUpResults(), toCachedNextUpSnapshot()
@@ -4924,7 +4941,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvSettingsContent.kt`: settingsLocale, RecordingSettingsScreen(), LiveTvSettingsContent()
 - `MDBListSettingsScreen.kt`: MDBListSettingsContent(), MDBListSettingsBody(), maskApiKey(), ratingProviderLabel()
 - `MDBListSettingsViewModel.kt`: MDBListSettingsViewModel, MDBListSettingsUiState, MDBListSettingsEvent
-- `MainSettingsSearch.kt`: SettingsSearchDestination, SettingsSearchResult, SettingsSearchJump, LocalSettingsSearchJump, rememberSettingsSearchListState(), settingsSearchTarget(), MainSettingsSearch(), findSettings()
+- `MainSettingsSearch.kt`: SettingsSearchDestination, SettingsSearchResult, SettingsSearchJump, LocalSettingsSearchJump, SettingsPlace, LocalSettingsPlace, rememberSettingsSearchListState(), settingsSearchTarget(), MainSettingsSearch(), findSettings()
 - `MdbListAccountDialog.kt`: MdbListAccountDialog()
 - `MdbListLibraryListsDialog.kt`: MdbListLibraryListsDialog()
 - `MdbListTrackerViewModel.kt`: MdbListTrackerUiState, MdbListLibraryListsUiState, MdbListTrackerViewModel
@@ -4933,7 +4950,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MediaServersViewModel.kt`: ServerSignInState, MediaServersViewModel
 - `MemoryBudget.kt`: MemoryBudget, MemoryUsageStatus
 - `NetworkFolderDialog.kt`: NetworkFolderDialog()
-- `NetworkSettingsScreen.kt`: AdvancedSettingsContent()
+- `NetworkSettingsScreen.kt`: ProfileManagerEntryPoint, AdvancedSettingsContent()
 - `PlaybackAudioSettings.kt`: PlaybackAudioSection(), audioLanguageLabel(), decoderPriorityLabel(), AudioSettingsDialogs(), DecoderPriorityDialog()
 - `PlaybackAutoPlaySettings.kt`: PlaybackStreamSelectionSection(), PlaybackUpNextSection(), AutoPlaySettingsDialogs()
 - `PlaybackBufferNetworkSettings.kt`: PlaybackBufferNetworkSection(), PlaybackMemoryUsageCard()
@@ -4956,7 +4973,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ServerSignInDialog.kt`: ServerSignInRequest, ServerSignInDialog()
 - `ServerSignInSteps.kt`: ServerSignInCode(), ServerSignInPicker(), ServerSignInPin(), ServerSignInStatus()
 - `SettingsCatalog.kt`: SettingsRailGroup, SettingsCategory, visibleSettingsCategories(), startsNewGroup()
-- `SettingsDesignSystem.kt`: SettingsContainerRadius, SettingsPillRadius, SettingsSecondaryCardRadius, SettingsRailItemHeight, SettingsZenRowShape, SettingsHorizonRowShape, SettingsHorizonGroupShape, settingsGroupShape(), settingsOptionRow(), isFlatSettingsStyle(), +23
+- `SettingsDesignSystem.kt`: SettingsContainerRadius, SettingsPillRadius, SettingsSecondaryCardRadius, SettingsRailItemHeight, SettingsZenRowShape, SettingsHorizonRowShape, SettingsHorizonGroupShape, settingsGroupShape(), settingsOptionRow(), isFlatSettingsStyle(), +24
 - `SettingsPickerDialogs.kt`: LanguageSelectionDialog(), ColorSelectionDialog(), ColorOption()
 - `SettingsScreen.kt`: SettingsSectionSpec, SettingsScreen(), SettingsOpenAt
 - `SettingsScrollIndicators.kt`: settingsRowArrowRoom(), settingsArrowRoom(), settingsScrollArrows(), SettingsVerticalScrollIndicators(), SettingsHorizontalScrollIndicators()

@@ -156,13 +156,15 @@
     <string name="setup_computer_intro">"Në një kompjuter me ADB në të njëjtin Wi-Fi, lidhu me këtë televizor, pastaj ekzekuto komandën më poshtë."</string>
     <string name="launcher_tool_check_home">"Kontrollo butonin Home"</string>
     <string name="launcher_tool_check_home_desc">"Tregon cili launcher hapet kur shtyp Home."</string>
+    <string name="launcher_tool_stock">"Launcher-i i televizorit"</string>
+    <string name="launcher_tool_stock_desc">"Kthehu te ai, çaktivizoje ose hiqe."</string>
     <string name="launcher_tool_restore">"Kthehu te launcher-i i televizorit"</string>
     <string name="launcher_tool_restore_desc">"Home hap sërish launcher-in me të cilin erdhi televizori. Bëje para se të çinstalosh Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Çaktivizo launcher-in e televizorit"</string>
     <string name="launcher_tool_uninstall_stock">"Hiq launcher-in e televizorit"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Si çaktivizimi, por mbetet i çaktivizuar edhe pas rinisjes (një Chromecast e aktivizon sërish)."</string>
     <string name="launcher_tool_enable_stock">"Riaktivizo launcher-in e televizorit"</string>
-    <string name="launcher_tool_enable_stock_desc">"I zhbën të dyja më sipër. Përdore nëse Home tregon ekran të zi."</string>
+    <string name="launcher_tool_enable_stock_desc">"Përdore nëse Home tregon ekran të zi."</string>
     <string name="launcher_tool_needs_pairing">"Këto mjete kërkojnë që konfigurimi me telefon të jetë kryer një herë në këtë televizor. Zgjidh Butoni Home më sipër, konfiguro me telefon, pastaj provo sërish."</string>
     <string name="launcher_tool_confirm">"Po, bëje"</string>
     <string name="wizard_later">"Mund t\'i bësh këto më vonë te Cilësimet → Launcher-i."</string>
@@ -235,7 +237,7 @@
     <string name="launcher_settings_row_size">"Madhësia e kartave të aplikacioneve"</string>
     <string name="launcher_settings_row_orientation">"Orientimi i rreshtit të aplikacioneve"</string>
     <string name="launcher_settings_row_orientation_desc">"Pllaka horizontale ose vertikale në rreshtin e Faqes kryesore dhe në faqen e aplikacioneve, pavarësisht nga kartat e posterave."</string>
-    <string name="launcher_settings_row_size_desc">"Sa të mëdha janë aplikacionet në rreshtin e Faqes kryesore, me madhësitë e kartave të posterave."</string>
+    <string name="launcher_settings_row_size_desc">"Sa të mëdha janë aplikacionet në rreshtin e Faqes kryesore."</string>
     <string name="launcher_settings_background_glow_desc">"Pas Faqes kryesore kur një aplikacion theksohet: një shkëlqim i zbehtë me ngjyrat e temës."</string>
     <string name="launcher_settings_background_artwork_desc">"Pas Faqes kryesore kur një aplikacion theksohet: grafika e tij, e turbulluar."</string>
     <string name="launcher_settings_background_custom_desc">"Pas Faqes kryesore kur një aplikacion theksohet: një foto jotja."</string>
@@ -635,7 +637,7 @@
     <string name="radio_favorite">Preferoje</string>
     <string name="radio_favorited">I preferuar</string>
     <string name="radio_stations">Stacione radioje</string>
-    <string name="launcher_tool_stock_off_desc">"Atëherë Home mund të hapë vetëm Nuvio. Bashkë me të çaktivizohet edhe aplikacioni i konfigurimit i Google, sepse do ta merrte butonin Home. Nëse në fund Home nuk hap Nuvio, gjithçka aktivizohet sërish."</string>
+    <string name="launcher_tool_stock_off_desc">"Atëherë Home mund të hapë vetëm Nuvio."</string>
     <string name="launcher_tool_stock_off_confirm">"Të çaktivizohen launcher-i i televizorit dhe aplikacioni i konfigurimit i Google? Transmetimi dhe Google Home mund të mos punojnë derisa t\'i aktivizosh sërish te Cilësimet → Launcher-i → Mjetet e butonit Home."</string>
     <string name="launcher_tool_stock_remove_confirm">"Të hiqen launcher-i i televizorit dhe aplikacioni i konfigurimit i Google për këtë përdorues? Transmetimi dhe Google Home mund të mos punojnë derisa t\'i aktivizosh sërish te Cilësimet → Launcher-i → Mjetet e butonit Home."</string>
     <string name="launcher_tool_stock_off">"U krye. Home hap Nuvio dhe launcher-i i televizorit është i çaktivizuar. Rinise televizorin një herë për të parë nëse shfaqet Nuvio."</string>

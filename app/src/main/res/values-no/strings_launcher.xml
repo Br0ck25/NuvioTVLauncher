@@ -152,13 +152,15 @@
     <string name="setup_computer_intro">"Koble til denne TV-en fra en datamaskin på samme Wi-Fi med ADB installert, og kjør kommandoen nedenfor."</string>
     <string name="launcher_tool_check_home">"Sjekk Hjem-knappen"</string>
     <string name="launcher_tool_check_home_desc">"Viser hvilken launcher som åpnes når du trykker Hjem."</string>
+    <string name="launcher_tool_stock">"TV-ens egen launcher"</string>
+    <string name="launcher_tool_stock_desc">"Gå tilbake til den, slå den av eller fjern den."</string>
     <string name="launcher_tool_restore">"Gå tilbake til TV-ens egen launcher"</string>
     <string name="launcher_tool_restore_desc">"Hjem åpner igjen launcheren TV-en kom med. Gjør dette før du avinstallerer Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Slå av TV-ens egen launcher"</string>
     <string name="launcher_tool_uninstall_stock">"Fjern TV-ens egen launcher"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Som å slå den av, men den forblir av etter en omstart (en Chromecast slår den på igjen)."</string>
     <string name="launcher_tool_enable_stock">"Slå på TV-ens egen launcher igjen"</string>
-    <string name="launcher_tool_enable_stock_desc">"Angrer begge delene ovenfor. Bruk dette hvis Hjem viser en svart skjerm."</string>
+    <string name="launcher_tool_enable_stock_desc">"Bruk dette hvis Hjem viser en svart skjerm."</string>
     <string name="launcher_tool_needs_pairing">"Disse verktøyene krever at telefonoppsettet har kjørt én gang på denne TV-en. Velg Hjem-knapp ovenfor, sett opp med telefonen og prøv igjen."</string>
     <string name="launcher_tool_confirm">"Ja, gjør det"</string>
     <string name="wizard_later">"Du kan gjøre alt dette senere i Innstillinger → Launcher."</string>
@@ -231,7 +233,7 @@
     <string name="launcher_settings_row_size">"Kortstørrelse i appraden"</string>
     <string name="launcher_settings_row_orientation">"Retning for appraden"</string>
     <string name="launcher_settings_row_orientation_desc">"Liggende eller stående appfliser i appraden på Hjem og på Apper-siden, uansett hva plakatkortene bruker."</string>
-    <string name="launcher_settings_row_size_desc">"Hvor store appene i appraden på Hjem er, i plakatkortenes størrelser."</string>
+    <string name="launcher_settings_row_size_desc">"Hvor store appene i appraden på Hjem er."</string>
     <string name="launcher_settings_background_glow_desc">"Bak Hjem mens en app er uthevet: en dempet glød i temaets farger."</string>
     <string name="launcher_settings_background_artwork_desc">"Bak Hjem mens en app er uthevet: appens egen illustrasjon, uskarp."</string>
     <string name="launcher_settings_background_custom_desc">"Bak Hjem mens en app er uthevet: ditt eget bilde."</string>
@@ -635,7 +637,7 @@
     <string name="radio_favorite">Favoritt</string>
     <string name="radio_favorited">I favoritter</string>
     <string name="radio_stations">Radiostasjoner</string>
-    <string name="launcher_tool_stock_off_desc">"Da kan Hjem bare åpne Nuvio. Googles oppsettsapp slås av samtidig, fordi den ellers ville tatt over Hjem. Hvis Hjem ikke ender på Nuvio, slås alt på igjen."</string>
+    <string name="launcher_tool_stock_off_desc">"Da kan Hjem bare åpne Nuvio."</string>
     <string name="launcher_tool_stock_off_confirm">"Vil du slå av TV-ens egen launcher og Googles oppsettsapp? Casting og Google Home kan slutte å virke til du slår dem på igjen i Innstillinger → Launcher → Verktøy for Hjem-knappen."</string>
     <string name="launcher_tool_stock_remove_confirm">"Vil du fjerne TV-ens egen launcher og Googles oppsettsapp for denne brukeren? Casting og Google Home kan slutte å virke til du slår dem på igjen i Innstillinger → Launcher → Verktøy for Hjem-knappen."</string>
     <string name="launcher_tool_stock_off">"Ferdig. Hjem åpner Nuvio, og TV-ens egen launcher er av. Start TV-en på nytt én gang for å sjekke at Nuvio kommer opp."</string>

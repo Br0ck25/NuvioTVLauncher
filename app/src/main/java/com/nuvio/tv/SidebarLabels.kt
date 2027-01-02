@@ -34,12 +34,20 @@ internal object SidebarLabelSizes {
         if (fits[key] != sp) fits[key] = sp
     }
 
+    /** Pages gone from the menu don't keep its names small. */
+    fun keepOnly(labels: List<String>) {
+        fits.keys.filter { it.removeSuffix(ARROW) !in labels }.forEach(fits::remove)
+    }
+
     /** The size every label uses: no bigger than [max], and small enough for all of them. */
     fun shared(max: TextUnit): TextUnit {
         val smallest = fits.values.minOrNull() ?: return max
         return minOf(smallest, max.value).sp
     }
 }
+
+/** Ends the key of a label with an arrow beside it. */
+internal const val ARROW = "|arrow"
 
 private const val MIN_LABEL_SP = 11f
 

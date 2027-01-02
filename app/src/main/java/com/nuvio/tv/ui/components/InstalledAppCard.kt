@@ -96,7 +96,7 @@ fun InstalledAppCard(
     cornerRadius: Dp = PosterCardDefaults.Style.cornerRadius,
     /** The Apps page and gear panel: their own tile shape (Settings → Launcher), not the Home row's. */
     menu: Boolean = false,
-    /** Width over height for a banner tile, when the row should be as tall as the poster cards (null: 16:9). */
+    /** Width over height for a banner tile, when the row should be as tall as the poster cards (null: 16:9). An upright one shows the app's icon. */
     bannerAspect: Float? = null,
     /** A pill this tall, however wide (the Apps page sizes pills to the longest name); null: the pill's own shape. */
     pillHeight: Dp? = null,
@@ -109,8 +109,12 @@ fun InstalledAppCard(
     val tileShape = com.nuvio.tv.core.apps.rememberAppTileShape(menu)
     val nameMode = com.nuvio.tv.core.apps.rememberAppNameMode()
     val look = NuvioTheme.skin.appTiles
-    val image by produceState(com.nuvio.tv.core.apps.AppTileImages.peek(app, tileShape, look), app.packageName, app.iconKey, tileShape, look) {
-        value = loadImage(app, tileShape, look)
+    // A banner has no room in an upright tile: that shows the app's icon, as the circle and the square do.
+    val upright = tileShape == com.nuvio.tv.core.apps.AppTileShape.BANNER && bannerAspect != null && bannerAspect < 1f
+    val showsIcon = tileShape.usesIcon || upright
+    val artShape = if (upright) com.nuvio.tv.core.apps.AppTileShape.SQUARE else tileShape
+    val image by produceState(com.nuvio.tv.core.apps.AppTileImages.peek(app, artShape, look), app.packageName, app.iconKey, artShape, look) {
+        value = loadImage(app, artShape, look)
     }
     var focused by remember { mutableStateOf(false) }
     val isPill = tileShape == com.nuvio.tv.core.apps.AppTileShape.PILL
@@ -128,14 +132,14 @@ fun InstalledAppCard(
     val bannerArt = !tileShape.usesIcon && (app.isTvApp || image?.let { AppTileArt.isWide(it) } == true)
     // The name under the tile: always on other screens; on Home only for the icon shapes, as the App names setting says
     // (a banner carries its own name, a pill shows it inside). Its room is kept while hidden, so the row doesn't jump.
-    val nameUnder = !isPill && (showLabel || (tileShape.usesIcon && nameMode != com.nuvio.tv.core.apps.AppNameMode.OFF))
+    val nameUnder = !isPill && (showLabel || (showsIcon && nameMode != com.nuvio.tv.core.apps.AppNameMode.OFF))
     val nameShown = showLabel || nameMode == com.nuvio.tv.core.apps.AppNameMode.ALWAYS || focused
     Column(
         modifier = rootModifier
             // The highlighted or carried tile is drawn over its neighbours: grown, its ring went under the next tile.
             .zIndex(if (moving) 2f else if (focused) 1f else 0f)
             .width(com.nuvio.tv.core.apps.AppTileShapeStore.widthFor(width, tileShape)),
-        horizontalAlignment = if (tileShape.usesIcon) Alignment.CenterHorizontally else Alignment.Start
+        horizontalAlignment = if (showsIcon) Alignment.CenterHorizontally else Alignment.Start
     ) {
         Box(Modifier.fillMaxWidth()) {
         Card(
@@ -201,11 +205,11 @@ fun InstalledAppCard(
                 } else {
                     image?.let {
                         Image(
-                            bitmap = it.asImageBitmap(),
+                            bitmap = remember(it, upright) { (if (upright) AppTileArt.upright(it) else it).asImageBitmap() },
                             contentDescription = app.label,
                             // A banner fills the card; a square icon is shown whole.
-                            contentScale = if (bannerArt || tileShape.usesIcon) ContentScale.Crop else ContentScale.Fit,
-                            modifier = if (bannerArt || tileShape.usesIcon) Modifier.fillMaxSize() else Modifier.padding(10.dp).fillMaxSize()
+                            contentScale = if (bannerArt || showsIcon) ContentScale.Crop else ContentScale.Fit,
+                            modifier = if (bannerArt || showsIcon) Modifier.fillMaxSize() else Modifier.padding(10.dp).fillMaxSize()
                         )
                     }
                 }
@@ -219,14 +223,14 @@ fun InstalledAppCard(
         }
         // On Home, a name shown only for the highlighted icon tile may be wider than the tile (only one shows
         // at a time), so it isn't cut down to a few letters; names always shown stay within their tile, on two lines.
-        val nameOverflows = !showLabel && tileShape.usesIcon && nameMode != com.nuvio.tv.core.apps.AppNameMode.ALWAYS
+        val nameOverflows = !showLabel && showsIcon && nameMode != com.nuvio.tv.core.apps.AppNameMode.ALWAYS
         if (nameUnder) Text(
             text = app.label,
             style = MaterialTheme.typography.labelMedium,
             color = if (focused) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary,
-            maxLines = if (nameOverflows) 1 else if (!showLabel && tileShape.usesIcon) 2 else 1,
+            maxLines = if (nameOverflows) 1 else if (!showLabel && showsIcon) 2 else 1,
             overflow = TextOverflow.Ellipsis,
-            textAlign = if (tileShape.usesIcon) TextAlign.Center else TextAlign.Start,
+            textAlign = if (showsIcon) TextAlign.Center else TextAlign.Start,
             modifier = Modifier
                 .then(if (image != null) Modifier.clearAndSetSemantics {} else Modifier) // The tile's picture says it; this is still here when it is not shown
                 .then(if (nameOverflows) Modifier.wrapContentWidth(unbounded = true).widthIn(max = 260.dp) else Modifier)

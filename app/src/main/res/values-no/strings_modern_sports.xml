@@ -12,7 +12,6 @@
     <string name="msp_follow_team" formatted="true">Følg %1$s</string>
     <string name="msp_following_team" formatted="true">Du følger %1$s</string>
     <string name="msp_sort_title">Kanaler for kampen</string>
-    <string name="msp_sort_hint">Sett dem i din rekkefølge, eller sjekk på nytt</string>
     <string name="msp_channel_order">Kanalrekkefølge</string>
     <string name="msp_channel_order_hint">Hvilke spillelister, tillegg og kvaliteter kommer først</string>
     <string name="msp_recheck_hint">Sjekker på nytt at hver kanal virker</string>

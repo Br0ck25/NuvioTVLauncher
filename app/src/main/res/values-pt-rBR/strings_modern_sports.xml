@@ -12,7 +12,6 @@
     <string name="msp_follow_team" formatted="true">Seguir %1$s</string>
     <string name="msp_following_team" formatted="true">Seguindo %1$s</string>
     <string name="msp_sort_title">Canais deste jogo</string>
-    <string name="msp_sort_hint">Coloque na sua ordem ou verifique de novo</string>
     <string name="msp_channel_order">Ordem dos canais</string>
     <string name="msp_channel_order_hint">Quais listas, complementos e qualidades vêm primeiro</string>
     <string name="msp_recheck_hint">Verifica de novo se cada canal funciona</string>

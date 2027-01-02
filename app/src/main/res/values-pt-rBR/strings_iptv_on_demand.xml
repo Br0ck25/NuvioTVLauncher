@@ -209,6 +209,5 @@
     <string name="iptv_ondemand_quality_standard">Padrão</string>
     <string name="iptv_ondemand_episode_number">Episódio %1$d</string>
     <string name="iptv_ondemand_duration_minutes">%1$d min</string>
-    <string name="iptv_od_provider_more_than_once">Seu provedor tem este título mais de uma vez.</string>
     <string name="iptv_od_remove_not_connected">Esta unidade não está conectada. O título será removido da sua lista. Se o arquivo ainda estiver na unidade, ele continuará lá.</string>
 </resources>

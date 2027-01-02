@@ -96,7 +96,9 @@ fun ComposeContentTestRule.assertTapsFit(floating: String? = null, behindTop: Bo
             val seen = node.drawn()
             val runsOn = generateSequence(node.parent) { it.parent }.any { it.config.getOrNull(SemanticsProperties.HorizontalScrollAxisRange) != null }
             if (!runsOn && (seen.left - whole.left > SLACK || whole.right - seen.right > SLACK)) problems += "\"${node.name()}\" does not fit across: $seen of $whole"
-            if (whole.width < MIN_TAP * density.density || whole.height < MIN_TAP * density.density) problems += "\"${node.name()}\" is too small to tap: $whole"
+            // A text box is its line of text; the frame round it is its parent's. What a finger hits is measured below.
+            val textBox = node.config.contains(SemanticsActions.SetText) || node.config.contains(SemanticsProperties.EditableText)
+            if (!textBox && (whole.width < MIN_TAP * density.density || whole.height < MIN_TAP * density.density)) problems += "\"${node.name()}\" is too small to tap: $whole"
             // What a finger hits: Compose gives a small control 48 dp by itself, unless its page is drawn smaller or its row cuts it.
             val touch = node.touchBoundsInRoot
             val shownWhole = node.shownWhole()

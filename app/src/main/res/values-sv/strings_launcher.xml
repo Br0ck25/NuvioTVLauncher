@@ -155,13 +155,15 @@
     <string name="setup_computer_intro">"På en dator med ADB på samma Wi-Fi ansluter du till TV:n och kör sedan kommandot nedan."</string>
     <string name="launcher_tool_check_home">"Testa Home-knappen"</string>
     <string name="launcher_tool_check_home_desc">"Visar vilken startapp som öppnas när du trycker på Home."</string>
+    <string name="launcher_tool_stock">"TV:ns egen startapp"</string>
+    <string name="launcher_tool_stock_desc">"Gå tillbaka till den, stäng av den eller ta bort den."</string>
     <string name="launcher_tool_restore">"Gå tillbaka till TV:ns egen startapp"</string>
     <string name="launcher_tool_restore_desc">"Home öppnar startappen som följde med TV:n igen. Gör det innan du avinstallerar Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Stäng av TV:ns egen startapp"</string>
     <string name="launcher_tool_uninstall_stock">"Ta bort TV:ns egen startapp"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Som att stänga av den, men den förblir avstängd efter en omstart (en Chromecast slår på den igen)."</string>
     <string name="launcher_tool_enable_stock">"Slå på TV:ns egen startapp igen"</string>
-    <string name="launcher_tool_enable_stock_desc">"Ångrar båda ovan. Använd det om Home visar en svart skärm."</string>
+    <string name="launcher_tool_enable_stock_desc">"Använd det om Home visar en svart skärm."</string>
     <string name="launcher_tool_needs_pairing">"Verktygen kräver att telefoninställningen har körts en gång på TV:n. Välj Home-knappen ovan, ställ in med telefonen och försök igen."</string>
     <string name="launcher_tool_confirm">"Ja, gör det"</string>
     <string name="wizard_later">"Du kan göra allt det här senare i Inställningar → Startapp."</string>
@@ -234,7 +236,7 @@
     <string name="launcher_settings_row_size">"Kortstorlek i appraden"</string>
     <string name="launcher_settings_row_orientation">"Appradens riktning"</string>
     <string name="launcher_settings_row_orientation_desc">"Liggande eller stående apprutor på Hems apprad och appsidan, oavsett vad omslagskorten använder."</string>
-    <string name="launcher_settings_row_size_desc">"Hur stora apparna är på Hems apprad, i omslagskortens storlekar."</string>
+    <string name="launcher_settings_row_size_desc">"Hur stora apparna är på Hems apprad."</string>
     <string name="launcher_settings_background_glow_desc">"Bakom Hem när en app är markerad: ett svagt sken i temats färger."</string>
     <string name="launcher_settings_background_artwork_desc">"Bakom Hem när en app är markerad: appens egen bild, suddig."</string>
     <string name="launcher_settings_background_custom_desc">"Bakom Hem när en app är markerad: en egen bild."</string>
@@ -635,7 +637,7 @@
     <string name="radio_favorite">Favorit</string>
     <string name="radio_favorited">Favoritmarkerad</string>
     <string name="radio_stations">Radiostationer</string>
-    <string name="launcher_tool_stock_off_desc">"Då kan Home bara öppna Nuvio. Googles konfigurationsapp stängs av samtidigt, eftersom den annars skulle ta över Home. Om Home inte öppnar Nuvio till slut slås allt på igen."</string>
+    <string name="launcher_tool_stock_off_desc">"Då kan Home bara öppna Nuvio."</string>
     <string name="launcher_tool_stock_off_confirm">"Vill du stänga av TV:ns egen startapp och Googles konfigurationsapp? Castning och Google Home kan sluta fungera tills du slår på dem igen i Inställningar → Startapp → Verktyg för Home-knappen."</string>
     <string name="launcher_tool_stock_remove_confirm">"Vill du ta bort TV:ns egen startapp och Googles konfigurationsapp för den här användaren? Castning och Google Home kan sluta fungera tills du slår på dem igen i Inställningar → Startapp → Verktyg för Home-knappen."</string>
     <string name="launcher_tool_stock_off">"Klart. Home öppnar Nuvio och TV:ns egen startapp är avstängd. Starta om TV:n en gång för att kontrollera att Nuvio visas."</string>

@@ -205,7 +205,7 @@ jobs:
       - name: Give the build headroom
         run: |
           free -h
-          sudo fallocate -l 8G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile
+          sudo fallocate -l 8G /more.swap && sudo chmod 600 /more.swap && sudo mkswap /more.swap && sudo swapon /more.swap
           free -h
 
       - name: Build the release APKs

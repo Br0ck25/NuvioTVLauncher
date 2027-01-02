@@ -1026,4 +1026,6 @@
     <string name="phone_bar_expanded_about">"浮いた表示、常に名前あり"</string>
     <string name="phone_bar_compact_about">"浮いた表示、アイコンのみ"</string>
     <string name="phone_bar_classic_about">"全幅、アイコンのみ"</string>
+    <string name="iptv_settings_play_bar_background">"再生バーの背景"</string>
+    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"再生バーの暗さ。標準や暗いを選ぶと、明るくにぎやかな映像の上でも文字が読みやすくなります。"</string>
 </resources>

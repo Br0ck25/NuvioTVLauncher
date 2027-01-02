@@ -897,7 +897,7 @@ internal fun MuiLiveTvScreen(
         if (toolsOpen) {
             val offered = com.nuvio.tv.mobile.rememberMultiviewOffered()
             MuiMenu(
-                title = stringResource(R.string.mui_live_tv), subtitle = stringResource(R.string.mui_tools), onClose = {
+                title = stringResource(R.string.mui_guide_tools), onClose = {
                     toolsOpen = false
                     restoreFocus(toolsFocus)
                 },

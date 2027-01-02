@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
+import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.drawable.AdaptiveIconDrawable
 import android.graphics.drawable.Drawable
@@ -21,6 +22,7 @@ import android.os.Build
  */
 object AppTileArt {
     private const val SIZE = 192
+    private const val EDGE_PARTS = 8
 
     /**
      * [source] as tile art: a square bitmap. A square icon whose corners are solid already fills the shape and is used as
@@ -55,6 +57,38 @@ object AppTileArt {
 
     /** True for a picture shaped like a TV banner, not like an icon. */
     fun isWide(b: Bitmap): Boolean = b.width > b.height * 1.3f
+
+    /**
+     * A square [icon] made as tall as a poster, for an upright tile: whole, with the colours of its top and bottom edge
+     * carried on above and below. One picture, as separate pieces showed a line between them on glass.
+     */
+    fun upright(icon: Bitmap): Bitmap {
+        val extra = icon.height / 4
+        val out = Bitmap.createBitmap(icon.width, icon.height + 2 * extra, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(out)
+        val smooth = Paint(Paint.FILTER_BITMAP_FLAG)
+        canvas.drawBitmap(edge(icon, 0), null, Rect(0, 0, out.width, extra), smooth)
+        canvas.drawBitmap(icon, 0f, extra.toFloat(), null)
+        canvas.drawBitmap(edge(icon, icon.height - 1), null, Rect(0, extra + icon.height, out.width, out.height), smooth)
+        return out
+    }
+
+    /** The colours along row [y] of [b], each the average of its part, so a busy icon gives soft colours, not streaks. */
+    private fun edge(b: Bitmap, y: Int): Bitmap {
+        val parts = minOf(EDGE_PARTS, b.width)
+        val colours = IntArray(parts) { part ->
+            val from = part * b.width / parts
+            val until = (part + 1) * b.width / parts
+            var a = 0; var r = 0; var g = 0; var bl = 0
+            for (x in from until until) {
+                val p = b.getPixel(x, y)
+                val alpha = Color.alpha(p)
+                a += alpha; r += Color.red(p) * alpha; g += Color.green(p) * alpha; bl += Color.blue(p) * alpha
+            }
+            if (a == 0) Color.TRANSPARENT else Color.argb(a / (until - from), r / a, g / a, bl / a)
+        }
+        return Bitmap.createBitmap(colours, parts, 1, Bitmap.Config.ARGB_8888)
+    }
 
     /** An adaptive icon drawn full-bleed, or null for any other kind of icon. */
     fun fullBleed(drawable: Drawable): Bitmap? {

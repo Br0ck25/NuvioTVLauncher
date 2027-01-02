@@ -386,7 +386,7 @@
     <string name="sportsui_referee">Arbitru: %1$s</string>
     <string name="sportsui_region_au">Australia și Noua Zeelandă</string>
     <string name="sportsui_region_english_long">Engleză (Regatul Unit, SUA, Irlanda, Canada, Australia)</string>
-    <string name="sportsui_region_explainer">Afișează doar canalele acelei regiuni pentru fiecare meci (util pentru comentarii în limba ta). Mementourile și Urmărește acum le folosesc primele. Celelalte sunt la un clic distanță.</string>
+    <string name="sportsui_region_explainer">Afișează doar canalele acelei regiuni pentru fiecare meci (util pentru comentarii în limba ta).</string>
     <string name="sportsui_region_ie">Irlanda</string>
     <string name="sportsui_region_usa_short">SUA</string>
     <string name="sportsui_remind_me">Amintește-mi</string>

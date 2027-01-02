@@ -683,6 +683,7 @@ private fun PlaybackNavHost(
                         navController.navigate(Screen.YouTube.route) { launchSingleTop = true }
                     }
                 },
+                onOpenNuTubePage = { navController.navigate(Screen.YouTube.route) { launchSingleTop = true } },
                 onOpenMusic = { navController.navigate(Screen.Music.route) { launchSingleTop = true } },
                 onOpenGame = { id, play ->
                     com.nuvio.tv.livetv.sports.openSportsGame(navController, id, com.nuvio.tv.livetv.sports.SportsLaunch.Origin(Screen.Search.route, "Search"), play)
@@ -1188,10 +1189,7 @@ private fun PlaybackNavHost(
                 showBuiltInHeader = !hideBuiltInHeaders,
                 onNavigateToSportsTeams = {
                     com.nuvio.tv.livetv.sports.SportsLaunch.openPicker()
-                    navController.navigate(Screen.Sports.route) {
-                        popUpTo(navController.graph.startDestinationId) { saveState = true }
-                        launchSingleTop = true
-                    }
+                    navController.navigate(Screen.Sports.route) { launchSingleTop = true } // Back returns to Settings
                 },
                 onNavigateToDiscoverTaste = { navController.navigate(Screen.DiscoverTaste.route) },
                 onNavigateToDiscoverRoute = { route -> navController.navigate(route) },
@@ -1249,6 +1247,10 @@ private fun PlaybackNavHost(
         }
 
         lookPages(navController)
+
+        settingsComposable(Screen.MusicIntegrations.route) {
+            com.nuvio.tv.mediaextras.MusicIntegrationsDestination(onBack = { navController.popBackStack() })
+        }
 
         settingsComposable(Screen.PlaybackSettings.route) {
             PlaybackSettingsScreen(

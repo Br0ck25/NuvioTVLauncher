@@ -162,13 +162,15 @@
     <string name="setup_computer_intro">"Verbind op een computer op dezelfde wifi met ADB geïnstalleerd met deze tv en voer dan de opdracht hieronder uit."</string>
     <string name="launcher_tool_check_home">"Home-knop controleren"</string>
     <string name="launcher_tool_check_home_desc">"Toont welke launcher opent als je op Home drukt."</string>
+    <string name="launcher_tool_stock">"De eigen launcher van de tv"</string>
+    <string name="launcher_tool_stock_desc">"Ga ernaar terug, zet hem uit of verwijder hem."</string>
     <string name="launcher_tool_restore">"Terug naar de eigen launcher van de tv"</string>
     <string name="launcher_tool_restore_desc">"Home opent weer de launcher die bij je tv hoorde. Doe dit voordat je Nuvio verwijdert."</string>
     <string name="launcher_tool_disable_stock">"De eigen launcher van de tv uitzetten"</string>
     <string name="launcher_tool_uninstall_stock">"De eigen launcher van de tv verwijderen"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Zoals uitzetten, maar hij blijft ook na opnieuw opstarten uit (een Chromecast zet hem weer aan)."</string>
     <string name="launcher_tool_enable_stock">"De eigen launcher van de tv weer aanzetten"</string>
-    <string name="launcher_tool_enable_stock_desc">"Maakt beide bovenstaande opties ongedaan. Gebruik dit als Home een zwart scherm toont."</string>
+    <string name="launcher_tool_enable_stock_desc">"Gebruik dit als Home een zwart scherm toont."</string>
     <string name="launcher_tool_needs_pairing">"Voor deze hulpmiddelen moet het instellen met de telefoon één keer op deze tv zijn gedaan. Selecteer hierboven Home-knop, stel in met je telefoon en probeer het opnieuw."</string>
     <string name="launcher_tool_confirm">"Ja, doen"</string>
     <string name="wizard_later">"Je kunt dit allemaal later doen in Instellingen → Launcher."</string>
@@ -241,7 +243,7 @@
     <string name="launcher_settings_row_size">"Kaartgrootte van de Apps-rij"</string>
     <string name="launcher_settings_row_orientation">"Richting van de Apps-rij"</string>
     <string name="launcher_settings_row_orientation_desc">"Liggende of staande app-tegels in de Apps-rij en op de Apps-pagina, wat de posterkaarten ook gebruiken."</string>
-    <string name="launcher_settings_row_size_desc">"Hoe groot de apps in de Apps-rij zijn, in de maten van de posterkaarten."</string>
+    <string name="launcher_settings_row_size_desc">"Hoe groot de apps in de Apps-rij zijn."</string>
     <string name="launcher_settings_background_glow_desc">"Achter Home als een app is gemarkeerd: een zachte gloed in de kleuren van je thema."</string>
     <string name="launcher_settings_background_artwork_desc">"Achter Home als een app is gemarkeerd: de illustratie van die app, vervaagd."</string>
     <string name="launcher_settings_background_custom_desc">"Achter Home als een app is gemarkeerd: een eigen afbeelding."</string>
@@ -635,7 +637,7 @@
     <string name="radio_favorite">Favoriet</string>
     <string name="radio_favorited">In favorieten</string>
     <string name="radio_stations">Radiozenders</string>
-    <string name="launcher_tool_stock_off_desc">"Home kan dan alleen nog Nuvio openen. De installatie-app van Google gaat ook uit, omdat die Home anders zou overnemen. Als Home uiteindelijk niet Nuvio opent, wordt alles weer aangezet."</string>
+    <string name="launcher_tool_stock_off_desc">"Home kan dan alleen nog Nuvio openen."</string>
     <string name="launcher_tool_stock_off_confirm">"De eigen launcher van de tv en de installatie-app van Google uitzetten? Casten en Google Home werken misschien niet meer tot je ze weer aanzet via Instellingen → Launcher → Hulpmiddelen voor de Home-knop."</string>
     <string name="launcher_tool_stock_remove_confirm">"De eigen launcher van de tv en de installatie-app van Google verwijderen voor deze gebruiker? Casten en Google Home werken misschien niet meer tot je ze weer aanzet via Instellingen → Launcher → Hulpmiddelen voor de Home-knop."</string>
     <string name="launcher_tool_stock_off">"Klaar. Home opent Nuvio en de eigen launcher van de tv staat uit. Start de tv één keer opnieuw op om te controleren of Nuvio verschijnt."</string>

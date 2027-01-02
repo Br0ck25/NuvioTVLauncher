@@ -392,7 +392,7 @@
     <string name="sportsui_region_australia_short">"Australija"</string>
     <string name="sportsui_region_ca">"Kanada"</string>
     <string name="sportsui_region_english_long">Anglų (JK, JAV, Airija, Kanada, Australija)</string>
-    <string name="sportsui_region_explainer">Rodo tik to regiono kanalus kiekvienoms rungtynėms (patogu komentarams jūsų kalba). Priminimai ir „Žiūrėti dabar“ taip pat pirmiausia naudoja juos. Kiti – vienu paspaudimu.</string>
+    <string name="sportsui_region_explainer">Rodo tik to regiono kanalus kiekvienoms rungtynėms (patogu komentarams jūsų kalba).</string>
     <string name="sportsui_region_ie">"Airija"</string>
     <string name="sportsui_region_usa_short">JAV</string>
     <string name="sportsui_remind_me">Priminti man</string>

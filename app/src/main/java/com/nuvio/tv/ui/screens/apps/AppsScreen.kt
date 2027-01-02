@@ -62,10 +62,10 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
     val move = rememberAppMoveState()
     val gridState = rememberLazyGridState()
     // The Home Apps row's size and orientation (Settings → Launcher): as wide as a poster and, when portrait, as tall
-    // as one, so the tiles here match Home's rather than being small banners. Home's Small stops at Compact here: every
+    // as one, so the tiles here match Home's rather than being small banners. Home's smallest sizes stop at [SMALLEST_TILE]: every
     // tile on this page has its name under it.
     val landscape = com.nuvio.tv.core.apps.rememberAppsRowLandscape()
-    val tileWidth = com.nuvio.tv.core.apps.rememberAppsRowSize().widthDp.coerceAtLeast(com.nuvio.tv.core.apps.AppsRowSize.COMPACT.widthDp).dp * (if (landscape) 1.5f else 1f)
+    val tileWidth = com.nuvio.tv.core.apps.rememberAppsRowSize().widthDp.coerceAtLeast(SMALLEST_TILE).dp * (if (landscape) 1.5f else 1f)
     val tileAspect = if (landscape) null else 2f / 3f
     val menuShape = com.nuvio.tv.core.apps.rememberAppTileShape(menu = true)
     // Pills show every name in full: one height, and as wide as the longest name needs (fewer to a row).
@@ -195,3 +195,6 @@ private val PILL_HEIGHT = 52.dp
 
 /** Between two tiles in a line. */
 private val TILE_GAP = 16.dp
+
+/** Narrower, a tile has no room for its name. */
+private const val SMALLEST_TILE = 104

@@ -161,13 +161,15 @@
     <string name="setup_computer_intro">"Na komputerze w tej samej sieci Wi-Fi z zainstalowanym ADB połącz się z tym telewizorem i uruchom polecenie poniżej."</string>
     <string name="launcher_tool_check_home">"Sprawdź przycisk Home"</string>
     <string name="launcher_tool_check_home_desc">"Pokazuje, który launcher otwiera się po naciśnięciu Home."</string>
+    <string name="launcher_tool_stock">"Własny launcher telewizora"</string>
+    <string name="launcher_tool_stock_desc">"Wróć do niego, wyłącz go lub usuń."</string>
     <string name="launcher_tool_restore">"Wróć do własnego launchera telewizora"</string>
     <string name="launcher_tool_restore_desc">"Home znów otworzy launcher dostarczony z telewizorem. Zrób to przed odinstalowaniem Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Wyłącz własny launcher telewizora"</string>
     <string name="launcher_tool_uninstall_stock">"Usuń własny launcher telewizora"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Jak wyłączenie, ale pozostaje wyłączony także po ponownym uruchomieniu (Chromecast włącza go z powrotem)."</string>
     <string name="launcher_tool_enable_stock">"Włącz ponownie własny launcher telewizora"</string>
-    <string name="launcher_tool_enable_stock_desc">"Cofa obie powyższe opcje. Użyj, jeśli Home pokazuje czarny ekran."</string>
+    <string name="launcher_tool_enable_stock_desc">"Użyj, jeśli Home pokazuje czarny ekran."</string>
     <string name="launcher_tool_needs_pairing">"Te narzędzia wymagają, by konfiguracja telefonem była raz przeprowadzona na tym telewizorze. Wybierz powyżej Przycisk Home, skonfiguruj telefonem i spróbuj ponownie."</string>
     <string name="launcher_tool_confirm">"Tak, zrób to"</string>
     <string name="wizard_later">"Wszystko to można zrobić później w Ustawienia → Launcher."</string>
@@ -240,7 +242,7 @@
     <string name="launcher_settings_row_size">"Rozmiar kart w rzędzie aplikacji"</string>
     <string name="launcher_settings_row_orientation">"Orientacja rzędu aplikacji"</string>
     <string name="launcher_settings_row_orientation_desc">"Poziome lub pionowe kafelki w rzędzie aplikacji i na stronie Aplikacje, niezależnie od kart plakatów."</string>
-    <string name="launcher_settings_row_size_desc">"Wielkość aplikacji w rzędzie, w rozmiarach kart plakatów."</string>
+    <string name="launcher_settings_row_size_desc">"Wielkość aplikacji w rzędzie."</string>
     <string name="launcher_settings_background_glow_desc">"Za ekranem głównym, gdy aplikacja jest podświetlona: delikatna poświata w kolorach motywu."</string>
     <string name="launcher_settings_background_artwork_desc">"Za ekranem głównym, gdy aplikacja jest podświetlona: rozmyta grafika tej aplikacji."</string>
     <string name="launcher_settings_background_custom_desc">"Za ekranem głównym, gdy aplikacja jest podświetlona: twój własny obraz."</string>
@@ -641,7 +643,7 @@
     <string name="radio_favorite">Ulubione</string>
     <string name="radio_favorited">W ulubionych</string>
     <string name="radio_stations">Stacje radiowe</string>
-    <string name="launcher_tool_stock_off_desc">"Home może wtedy otworzyć tylko Nuvio. Razem z launcherem wyłączana jest aplikacja konfiguracyjna Google, bo przejęłaby ten przycisk. Jeśli Home ostatecznie nie otwiera Nuvio, wszystko zostaje włączone z powrotem."</string>
+    <string name="launcher_tool_stock_off_desc">"Home może wtedy otworzyć tylko Nuvio."</string>
     <string name="launcher_tool_stock_off_confirm">"Wyłączyć własny launcher telewizora i aplikację konfiguracyjną Google? Przesyłanie i Google Home mogą nie działać, dopóki nie włączysz ich ponownie w: Ustawienia → Launcher → Narzędzia przycisku Home."</string>
     <string name="launcher_tool_stock_remove_confirm">"Usunąć własny launcher telewizora i aplikację konfiguracyjną Google dla tego użytkownika? Przesyłanie i Google Home mogą nie działać, dopóki nie włączysz ich ponownie w: Ustawienia → Launcher → Narzędzia przycisku Home."</string>
     <string name="launcher_tool_stock_off">"Gotowe. Home otwiera Nuvio, a własny launcher telewizora jest wyłączony. Uruchom telewizor raz ponownie, aby sprawdzić, czy pojawia się Nuvio."</string>

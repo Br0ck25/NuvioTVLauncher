@@ -42,16 +42,13 @@ fun MusicSettingsCategoryContent(initialFocusRequester: FocusRequester? = null) 
         val session = access?.music
         val initialFocus = if (initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier
         if (session != null) {
-            // Last.fm, music sources and your own server, like the Music page's ⚙. They open on the Music page.
+            // Last.fm, music sources and your own server, like the Music page's ⚙.
             SettingsGroupCard {
                 SettingsActionRow(
                     title = stringResource(R.string.music_integrations_title),
                     subtitle = stringResource(R.string.music_integrations_subtitle),
                     modifier = initialFocus,
-                    onClick = {
-                        com.nuvio.tv.music.MusicLaunch.openIntegrations()
-                        access?.openMusic?.invoke()
-                    }
+                    onClick = access.openMusicIntegrations
                 )
             }
         }

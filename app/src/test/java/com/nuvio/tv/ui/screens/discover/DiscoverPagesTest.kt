@@ -29,6 +29,8 @@ import android.graphics.Bitmap
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsFocused
@@ -515,15 +517,15 @@ class DiscoverPagesTest {
     fun `the length opens below its button and Back returns to it`() {
         show()
         press(Key.DirectionUp)
-        named("Any length").performSemanticsAction(SemanticsActions.RequestFocus)
+        named("Any Length").performSemanticsAction(SemanticsActions.RequestFocus)
         press(Key.DirectionCenter)
-        compose.onNodeWithText("Any length").assertIsFocused()
+        compose.onNodeWithText("Any Length").assertIsFocused()
         compose.picture("discover length")
         press(Key.DirectionDown)
         compose.onNodeWithText("Short").assertIsFocused()
         press(Key.DirectionCenter)
         verify { picksModel.pressTime(DiscoverTime.SHORT) }
-        named("Any length").assertIsFocused()
+        named("Any Length").assertIsFocused()
     }
 
     private fun wholeText(vararg names: String) = names.forEach { name ->
@@ -861,11 +863,12 @@ class DiscoverPagesTest {
         compose.phoneClock(100)
         settle(10)
         tablet.picture(compose, "$name-country")
-        assertTrue(compose.onNodeWithText("Choose a Country").fetchSemanticsNode().boundsInRoot.top > 100f)
+        val countries = SemanticsMatcher.expectValue(SemanticsProperties.PaneTitle, "Choose a Country") // Its button says it
+        assertTrue(compose.onNode(countries).fetchSemanticsNode().boundsInRoot.top > 100f)
         compose.assertTapsFit()
         compose.onNodeWithText("Argentina").performClick()
         settle(10)
-        compose.onNodeWithText("Choose a Country").assertDoesNotExist()
+        compose.onNode(countries).assertDoesNotExist()
         openChannels()
         tablet.picture(compose, "$name-channels")
         // The kinds of channel are a menu there, over its button.

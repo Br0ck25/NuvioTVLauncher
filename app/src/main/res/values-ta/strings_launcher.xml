@@ -158,13 +158,15 @@
     <string name="setup_computer_intro">"அதே Wi-Fi-இல் ADB நிறுவிய கணினியிலிருந்து இந்த டிவியுடன் இணைத்து, கீழுள்ள கட்டளையை இயக்கவும்."</string>
     <string name="launcher_tool_check_home">"முகப்பு பொத்தானைச் சரிபார்"</string>
     <string name="launcher_tool_check_home_desc">"முகப்பு அழுத்தும்போது எந்த லாஞ்சர் திறக்கும் என்பதைக் காட்டும்."</string>
+    <string name="launcher_tool_stock">"டிவியின் சொந்த லாஞ்சர்"</string>
+    <string name="launcher_tool_stock_desc">"அதற்குத் திரும்பவும், முடக்கவும் அல்லது அகற்றவும்."</string>
     <string name="launcher_tool_restore">"டிவியின் சொந்த லாஞ்சருக்குத் திரும்பு"</string>
     <string name="launcher_tool_restore_desc">"முகப்பு மீண்டும் டிவியுடன் வந்த லாஞ்சரைத் திறக்கும். Nuvio-ஐ நிறுவல் நீக்கும் முன் இதைச் செய்யவும்."</string>
     <string name="launcher_tool_disable_stock">"டிவியின் சொந்த லாஞ்சரை முடக்கு"</string>
     <string name="launcher_tool_uninstall_stock">"டிவியின் சொந்த லாஞ்சரை அகற்று"</string>
     <string name="launcher_tool_uninstall_stock_desc">"முடக்குவது போன்றதே, ஆனால் மறுதொடக்கத்திற்குப் பிறகும் முடக்கத்திலேயே இருக்கும் (Chromecast அதை மீண்டும் இயக்கிவிடும்)."</string>
     <string name="launcher_tool_enable_stock">"டிவியின் சொந்த லாஞ்சரை மீண்டும் இயக்கு"</string>
-    <string name="launcher_tool_enable_stock_desc">"மேலுள்ள இரண்டையும் திரும்பப் பெறும். முகப்பில் கருப்புத் திரை வந்தால் பயன்படுத்தவும்."</string>
+    <string name="launcher_tool_enable_stock_desc">"முகப்பில் கருப்புத் திரை வந்தால் பயன்படுத்தவும்."</string>
     <string name="launcher_tool_needs_pairing">"இந்தக் கருவிகளுக்கு, இந்த டிவியில் மொபைல் வழி அமைப்பு ஒருமுறை நடந்திருக்க வேண்டும். மேலே \"முகப்பு பொத்தான்\" தேர்ந்து, மொபைலால் அமைத்து, மீண்டும் முயலவும்."</string>
     <string name="launcher_tool_confirm">"ஆம், செய்யவும்"</string>
     <string name="wizard_later">"இவற்றைப் பிறகு அமைப்புகள் → லாஞ்சர் பகுதியில் செய்யலாம்."</string>
@@ -237,7 +239,7 @@
     <string name="launcher_settings_row_size">"ஆப்ஸ் வரிசை அட்டை அளவு"</string>
     <string name="launcher_settings_row_orientation">"ஆப்ஸ் வரிசையின் திசை"</string>
     <string name="launcher_settings_row_orientation_desc">"முகப்பின் ஆப்ஸ் வரிசையிலும் ஆப்ஸ் பக்கத்திலும் கிடைமட்ட அல்லது செங்குத்து டைல்கள், போஸ்டர் அட்டைகள் எப்படி இருந்தாலும்."</string>
-    <string name="launcher_settings_row_size_desc">"முகப்பின் ஆப்ஸ் வரிசையில் ஆப்ஸ் எவ்வளவு பெரியவை, போஸ்டர் அட்டைகளின் அளவுகளில்."</string>
+    <string name="launcher_settings_row_size_desc">"முகப்பின் ஆப்ஸ் வரிசையில் ஆப்ஸ் எவ்வளவு பெரியவை."</string>
     <string name="launcher_settings_background_glow_desc">"ஆப் தேர்வில் இருக்கும்போது முகப்பின் பின்னால்: உங்கள் தீம் நிறங்களில் மங்கலான ஒளிர்வு."</string>
     <string name="launcher_settings_background_artwork_desc">"ஆப் தேர்வில் இருக்கும்போது முகப்பின் பின்னால்: அந்த ஆப்பின் சொந்தப் படம், மங்கலாக."</string>
     <string name="launcher_settings_background_custom_desc">"ஆப் தேர்வில் இருக்கும்போது முகப்பின் பின்னால்: உங்கள் சொந்தப் படம்."</string>
@@ -635,7 +637,7 @@
     <string name="radio_favorite">பிடித்ததாக்கு</string>
     <string name="radio_favorited">பிடித்தது</string>
     <string name="radio_stations">ரேடியோ நிலையங்கள்</string>
-    <string name="launcher_tool_stock_off_desc">"பிறகு முகப்பு Nuvio-ஐ மட்டுமே திறக்க முடியும். Google-இன் அமைவு ஆப்ஸும் இதனுடன் முடக்கப்படும், ஏனெனில் அது முகப்பைக் கைப்பற்றிவிடும். இறுதியில் முகப்பு Nuvio-ஐத் திறக்காவிட்டால், அனைத்தும் மீண்டும் இயக்கப்படும்."</string>
+    <string name="launcher_tool_stock_off_desc">"பிறகு முகப்பு Nuvio-ஐ மட்டுமே திறக்க முடியும்."</string>
     <string name="launcher_tool_stock_off_confirm">"டிவியின் சொந்த லாஞ்சரையும் Google-இன் அமைவு ஆப்ஸையும் முடக்கவா? அமைப்புகள் → லாஞ்சர் → முகப்பு பொத்தான் கருவிகள் என்பதில் மீண்டும் இயக்கும் வரை, அனுப்புதலும் Google Home-உம் வேலை செய்யாமல் போகலாம்."</string>
     <string name="launcher_tool_stock_remove_confirm">"இந்தப் பயனருக்கு டிவியின் சொந்த லாஞ்சரையும் Google-இன் அமைவு ஆப்ஸையும் அகற்றவா? அமைப்புகள் → லாஞ்சர் → முகப்பு பொத்தான் கருவிகள் என்பதில் மீண்டும் இயக்கும் வரை, அனுப்புதலும் Google Home-உம் வேலை செய்யாமல் போகலாம்."</string>
     <string name="launcher_tool_stock_off">"முடிந்தது. முகப்பு Nuvio-ஐத் திறக்கிறது, டிவியின் சொந்த லாஞ்சர் முடக்கப்பட்டுள்ளது. Nuvio வருகிறதா எனப் பார்க்க டிவியை ஒருமுறை மறுதொடக்கம் செய்யவும்."</string>

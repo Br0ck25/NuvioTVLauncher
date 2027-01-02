@@ -708,4 +708,5 @@
     <string name="sharing_f_live_search_start_ondemand">ஆன் டிமாண்டிலிருந்து தேடல் தாவல்</string>
     <string name="sharing_f_live_search_everything_catalog">அனைத்தும் என்பதில் திரைப்படங்கள் மற்றும் நிகழ்ச்சிகள் சேரும்</string>
     <string name="sharing_f_live_side_menu_nutube_line">nuTube-க்கு மேலே கோடு</string>
+    <string name="sharing_f_live_panel_background">பேனல் பின்னணி</string>
 </resources>

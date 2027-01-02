@@ -12,7 +12,6 @@
     <string name="msp_follow_team" formatted="true">%1$s ফলো করুন</string>
     <string name="msp_following_team" formatted="true">%1$s ফলো করছেন</string>
     <string name="msp_sort_title">এই ম্যাচের চ্যানেল</string>
-    <string name="msp_sort_hint">নিজের ক্রমে সাজান বা আবার যাচাই করুন</string>
     <string name="msp_channel_order">চ্যানেলের ক্রম</string>
     <string name="msp_channel_order_hint">কোন প্লেলিস্ট, অ্যাড-অন ও মান আগে আসবে</string>
     <string name="msp_recheck_hint">প্রতিটি চ্যানেল চলছে কিনা আবার যাচাই করে</string>

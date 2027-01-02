@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.core.apps.InstalledAppsViewModel
 import com.nuvio.tv.ui.components.PageCardChoices
 import com.nuvio.tv.ui.components.OwnCards
 import androidx.compose.runtime.Composable
@@ -14,15 +15,13 @@ import com.nuvio.tv.ui.theme.SkinPreview
 
 /** The [piece] as its settings make it, in the theme it wears: close up, and turned to what the setting changed last is about ([rememberLastChange]). */
 @Composable
-internal fun LookPreview(piece: LookPiece, layout: LayoutSettingsUiState, theme: ThemeSettingsUiState, live: LiveTvSettings, modifier: Modifier = Modifier) {
-    if (piece == LookPiece.PHONE) return PhonePreview(theme, modifier)
+internal fun LookPreview(piece: LookPiece, layout: LayoutSettingsUiState, theme: ThemeSettingsUiState, live: LiveTvSettings, modifier: Modifier = Modifier, restyled: Boolean = false, arranging: Boolean = false) {
     val phone = rememberIsMobileView()
     SkinPreview(if (piece == LookPiece.SETTINGS) theme.skinOf(SkinPiece.SETTINGS) else theme.launcherSkin) {
         when (piece) {
-            LookPiece.PHONE -> Unit
-            LookPiece.SIDEBAR -> SidebarPreview(theme.launcherSkin.shownName(), layout, theme, live, modifier)
+            LookPiece.SIDEBAR -> SidebarPreview(theme.launcherSkin.shownName(), layout, theme, live, modifier, restyled)
             LookPiece.MENU_BAR -> MenuBarPreview(theme, modifier)
-            LookPiece.QUICK_SETTINGS -> QuickSettingsPreview(theme, modifier)
+            LookPiece.QUICK_SETTINGS -> QuickSettingsPreview(theme, modifier, arranging)
             LookPiece.HOME -> HomePreview(layout, phone, modifier)
             LookPiece.POSTERS -> {
                 val look = hiltViewModel<LookViewModel>()
@@ -33,7 +32,11 @@ internal fun LookPreview(piece: LookPiece, layout: LayoutSettingsUiState, theme:
                 val badges by hiltViewModel<LayoutSettingsViewModel>().streamBadgeUiState.collectAsStateWithLifecycle()
                 TitlePreview(layout, badges, phone, modifier)
             }
-            LookPiece.APPS -> AppsPreview(modifier)
+            LookPiece.APPS -> {
+                val installed = hiltViewModel<InstalledAppsViewModel>()
+                val apps by installed.homeApps.collectAsStateWithLifecycle()
+                AppsPreview(apps, installed::image, modifier)
+            }
             LookPiece.SETTINGS -> SettingsPreview(theme, phone, modifier)
             LookPiece.LIVE_TV -> GuidePreview(live, phone, modifier)
             LookPiece.PLAYER -> {

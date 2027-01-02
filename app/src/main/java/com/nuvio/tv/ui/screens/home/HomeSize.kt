@@ -11,8 +11,12 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
+import com.nuvio.tv.LocalForkPageInset
+import com.nuvio.tv.LocalRootContentInset
 import com.nuvio.tv.MAX_SUPPORTED_FONT_SCALE
 import com.nuvio.tv.mobile.rememberIsMobileView
+import com.nuvio.tv.ui.components.LocalPageUnderMenu
 import kotlin.math.abs
 import kotlin.math.ceil
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -31,6 +35,9 @@ internal data class HomeSize(val interfacePercent: Int = 100, val textPercent: I
 
     /** A screen side in Home's dp. Rounded up, so a full-screen picture never stops short of the edge. */
     fun screenDp(dp: Int): Int = ceil(dp * 100.0 / interfacePercent).toInt()
+
+    /** A width from outside Home, which isn't scaled, in Home's dp. */
+    fun beside(width: Dp): Dp = width * (100f / interfacePercent)
 
     companion object {
         /** The steps of both sliders. */
@@ -87,5 +94,15 @@ internal fun HomeSizeScope(content: @Composable () -> Unit) {
             screenHeightDp = size.screenDp(baseConfiguration.screenHeightDp)
         }
     }
-    CompositionLocalProvider(LocalDensity provides density, com.nuvio.tv.mobile.touchSizeAt(density), LocalConfiguration provides configuration, content = content)
+    CompositionLocalProvider(
+        LocalDensity provides density,
+        com.nuvio.tv.mobile.touchSizeAt(density),
+        LocalConfiguration provides configuration,
+        // The side menu keeps its own size, so the room it takes is as wide on the screen in Home's dp. Left as it was, the
+        // hero's shade stopped short of the screen's edge and the trailer behind the page showed there.
+        LocalPageUnderMenu provides size.beside(LocalPageUnderMenu.current),
+        LocalRootContentInset provides size.beside(LocalRootContentInset.current),
+        LocalForkPageInset provides size.beside(LocalForkPageInset.current),
+        content = content
+    )
 }

@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.screens.home.LauncherClockVisibility
+import com.nuvio.tv.ui.screens.home.rememberHiddenClockSpots
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -53,7 +55,6 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.streams.StreamBadgePlacement
 import com.nuvio.tv.data.local.PlayerSettings
 import com.nuvio.tv.domain.model.AmbientModeSettings
-import com.nuvio.tv.domain.model.BackgroundMode
 import com.nuvio.tv.domain.model.DetailImdbRatingsVisibility
 import com.nuvio.tv.domain.model.EpisodeOptionsOverlayStyle
 import com.nuvio.tv.launcher.AppIconSettingsState
@@ -92,12 +93,9 @@ internal fun TitlePreview(layout: LayoutSettingsUiState, badges: StreamBadgeSett
 @Composable
 private fun BoxScope.ShowPage(layout: LayoutSettingsUiState, phone: Boolean, change: LastChange) {
     if (!phone) {
-        when (layout.detailBackgroundMode) {
-            BackgroundMode.NORMAL -> Film(Modifier.align(Alignment.TopEnd).size(430.dp, 240.dp).fadeIntoPage())
-            BackgroundMode.CINEMATIC -> Film(Modifier.fillMaxSize().fadeDown())
-            BackgroundMode.DOMINANT_COLOR -> Box(Modifier.fillMaxSize().alpha(0.5f).background(ThemeColors.Ocean.secondaryVariant))
-        }
-        Box(Modifier.fillMaxSize().padding(NuvioTheme.spacing.sm).pointsTo(change, "background"))
+        PageTint(layout.detailBackgroundMode, ThemeColors.Ocean, ThemeColors.Rose, ThemeColors.Amber)
+        Film(Modifier.align(Alignment.TopEnd).size(430.dp, 240.dp).fadeIntoPage())
+        Box(Modifier.fillMaxSize().pointsTo(change, "background"))
     }
     val type = MaterialTheme.typography
     Column(Modifier.fillMaxSize().padding(start = PREVIEW_ROOM, top = NuvioTheme.spacing.lg), Arrangement.spacedBy(NuvioTheme.spacing.md)) {
@@ -142,7 +140,7 @@ private fun Film(modifier: Modifier, blurred: Boolean = false) = Scenery(ThemeCo
 private fun BoxScope.EpisodeOptions(layout: LayoutSettingsUiState, change: LastChange) {
     if (layout.episodeOptionsOverlayStyle != EpisodeOptionsOverlayStyle.NONE) Film(Modifier.fillMaxSize(), blurred = layout.episodeOptionsOverlayStyle == EpisodeOptionsOverlayStyle.BLUR)
     Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(0f to NuvioTheme.colors.Background.copy(alpha = 0.9f), 0.75f to Color.Transparent)))
-    Box(Modifier.fillMaxSize().padding(NuvioTheme.spacing.sm).pointsTo(change, "options"))
+    Box(Modifier.fillMaxSize().pointsTo(change, "options"))
     Column(Modifier.align(Alignment.CenterStart).padding(NuvioTheme.spacing.xl).width(180.dp), Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
         PreviewText(stringResource(R.string.iptv_ondemand_episode_number, 1), MaterialTheme.typography.titleLarge)
         listOf(R.string.hero_play, R.string.nav_library, R.string.tmdb_details_title).forEachIndexed { i, name -> MiniRow(stringResource(name), i == 0, card = true) }
@@ -294,8 +292,9 @@ internal fun IconPreview(icon: AppIconSettingsState, phone: Boolean, modifier: M
 /** Themes & Look > Screensaver: what shows when nothing is playing, at the pace and from the place picked. */
 @Composable
 internal fun ScreensaverPreview(settings: AmbientModeSettings, phone: Boolean, modifier: Modifier) {
+    val info = LauncherClockVisibility.AMBIENT - rememberHiddenClockSpots()
     val change = rememberLastChange(
-        "on" to settings.enabled, "music" to settings.showDuringMusic, "after" to settings.timeoutMinutes, "sleep" to settings.allowTvSleep,
+        "info" to info, "on" to settings.enabled, "music" to settings.showDuringMusic, "after" to settings.timeoutMinutes, "sleep" to settings.allowTvSleep,
         "pace" to settings.slideHoldSeconds, "photos" to settings.usePhotos, "from" to settings.artworkFrom, "rows" to settings.catalogKeys, "album" to settings.photoAlbumId
     )
     var slide by remember { mutableIntStateOf(0) }
@@ -316,12 +315,12 @@ internal fun ScreensaverPreview(settings: AmbientModeSettings, phone: Boolean, m
                 PreviewRow { repeat(6) { FilmCard(it, 140.dp, 80.dp) } }
                 if (!phone) PreviewRow { repeat(8) { FilmCard(it + 1, 100.dp, 146.dp) } }
             }
-            Box(Modifier.fillMaxSize().padding(NuvioTheme.spacing.sm).pointsTo(change, "on"))
+            Box(Modifier.fillMaxSize().pointsTo(change, "on"))
             return@PreviewWindow
         }
         val (name, colors) = SHOWS[(slide + settings.artworkFrom.size + settings.catalogKeys.size) % SHOWS.size]
         Scenery(colors[0], colors[1], colors[2], Modifier.fillMaxSize(), sunAt = 0.6f)
-        Box(Modifier.fillMaxSize().padding(NuvioTheme.spacing.sm).pointsTo(change, "on", "photos", "from", "rows", "album"))
+        Box(Modifier.fillMaxSize().pointsTo(change, "on", "photos", "from", "rows", "album"))
         when (change.key) {
             "after" -> Note(pluralStringResource(R.plurals.ambient_mode_timeout_minutes, settings.timeoutMinutes, settings.timeoutMinutes), corner.pointsTo(change, "after"))
             "pace" -> Note(stringResource(R.string.ambient_slide_seconds, settings.slideHoldSeconds), corner.pointsTo(change, "pace"))
@@ -330,6 +329,10 @@ internal fun ScreensaverPreview(settings: AmbientModeSettings, phone: Boolean, m
             }
         }
         if (change.key == "sleep" && settings.allowTvSleep) return@PreviewWindow
+        if (!phone) Row(Modifier.align(Alignment.TopEnd).then(corner).pointsTo(change, "info"), Arrangement.spacedBy(NuvioTheme.spacing.lg), Alignment.CenterVertically) {
+            if (LauncherClockVisibility.Spot.AMBIENT_WEATHER in info) Weather()
+            if (LauncherClockVisibility.Spot.AMBIENT_CLOCK in info) PreviewText(previewTime(), type.headlineLarge, color = white)
+        }
         Column(Modifier.align(Alignment.BottomStart).then(corner), Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
             when {
                 change.key == "music" -> Song(change)

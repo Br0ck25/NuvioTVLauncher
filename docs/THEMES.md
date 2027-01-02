@@ -2,7 +2,7 @@
 
 A theme decides how menus, buttons, panels and highlights are drawn. It never moves, renames or removes anything.
 There are three: **Classic** (the look the app always had), **Glass** (the modern side menu's dark, see-through glass with a faint
-edge, on every panel) and **Material** (nearly black, with pastels that follow the highlighted picture, bolder headings, after a Pixel). Settings › Themes & Look picks one for the launcher, and Settings, the Sidebar, Quick Settings and a phone's Menu Bar can each have one of their own (`SkinPiece`; Same as Main Theme unless picked). All are kept per profile in `ThemeDataStore`.
+edge, on every panel) and **Material** (nearly black, with pastels from the pictures a page opens with, bolder headings, after a Pixel). Settings › Themes & Look picks one for the launcher, and Settings, the Sidebar, Quick Settings and a phone's Menu Bar can each have one of their own (`SkinPiece`; Same as Main Theme unless picked). All are kept per profile in `ThemeDataStore`.
 
 In the code a theme is a **skin** (`AppSkin`, `NuvioSkin`), because `AppTheme` is already the accent colour. The two
 are independent: any accent colour works with any theme. So is Settings Style, which only changes the layout.
@@ -142,13 +142,18 @@ chroma (how colourful) and a tone (how light), equally strong to the eye for eve
 A white or grey accent gives a soft violet, as [m3-home](https://github.com/saranshma/m3-home) (MIT) does; the filled
 highlight and the heading font (Roboto Flex, OFL 1.1) are from there too. Material has nothing see-through and nothing blurred.
 
-## Colours from the picture
+## Colours from the page
 
-With `followsArtwork` (Material) the shared parts take their hue from the highlighted picture instead of the accent:
-`ui/theme/ArtworkAccent.kt`. Home, a title's page and nuTube say which picture that is (`FollowArtwork`, or `show` and
-`leave`); other pages, Settings, a picture with hardly any colour, and Performance Mode keep the accent.
+With `followsArtwork` (Material) the shared parts take their hue from what a page opens with instead of the accent:
+`ui/theme/ArtworkAccent.kt`. A page names the pictures there is most of on it (`FollowArtwork`): Home its backdrop, or its
+first posters in the Classic layout, a title's page its backdrop, a collection's rows their first posters, and nuTube the
+first thumbnails of each tab, channel or list. Other pages, Settings, pictures with hardly any colour, and Performance Mode
+keep the accent.
 
-- The colours change once the highlight has rested on a picture for 0.9 s, and only to a clearly different hue.
+- **One colour per page** (John, 2027-01-02: one per highlighted video jumps around too much). It is taken once, when the
+  page's pictures have stood still for 0.6 s, and stays until another page opens, however the highlight moves.
+- It costs up to nine small copies (48 dots wide) of pictures already loaded, read off the main thread. Nothing is read after that,
+  and a page seen shortly before has its colour at once.
 - Shared parts read `NuvioTheme.partSkin`, not `skin`: panels, tabs, highlights and rings. It is not static, so a change
   redraws those alone; `ArtworkAccentTest` checks that the page round them isn't. Everything else, the page and its cards
   included, keeps the accent's colours.

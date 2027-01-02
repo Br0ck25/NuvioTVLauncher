@@ -157,13 +157,15 @@
     <string name="setup_computer_intro">"Pe un calculator cu ADB instalat, de pe același Wi-Fi, conectează-te la acest TV, apoi rulează comanda de mai jos."</string>
     <string name="launcher_tool_check_home">"Verifică butonul Home"</string>
     <string name="launcher_tool_check_home_desc">"Arată ce lansator se deschide când apeși Home."</string>
+    <string name="launcher_tool_stock">"Lansatorul TV-ului"</string>
+    <string name="launcher_tool_stock_desc">"Revino la el, oprește-l sau elimină-l."</string>
     <string name="launcher_tool_restore">"Revino la lansatorul TV-ului"</string>
     <string name="launcher_tool_restore_desc">"Home va deschide din nou lansatorul cu care a venit TV-ul. Fă asta înainte de a dezinstala Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Oprește lansatorul TV-ului"</string>
     <string name="launcher_tool_uninstall_stock">"Elimină lansatorul TV-ului"</string>
     <string name="launcher_tool_uninstall_stock_desc">"La fel ca oprirea, dar rămâne oprit și după repornire (un Chromecast îl pornește din nou)."</string>
     <string name="launcher_tool_enable_stock">"Repornește lansatorul TV-ului"</string>
-    <string name="launcher_tool_enable_stock_desc">"Anulează ambele opțiuni de mai sus. Folosește dacă Home arată un ecran negru."</string>
+    <string name="launcher_tool_enable_stock_desc">"Folosește dacă Home arată un ecran negru."</string>
     <string name="launcher_tool_needs_pairing">"Pentru aceste unelte, configurarea cu telefonul trebuie făcută o dată pe acest TV. Selectează Butonul Home mai sus, configurează cu telefonul, apoi încearcă din nou."</string>
     <string name="launcher_tool_confirm">"Da, fă asta"</string>
     <string name="wizard_later">"Poți face oricare dintre acestea mai târziu din Setări → Lansator."</string>
@@ -236,7 +238,7 @@
     <string name="launcher_settings_row_size">"Mărimea cardurilor din rândul de aplicații"</string>
     <string name="launcher_settings_row_orientation">"Orientarea rândului de aplicații"</string>
     <string name="launcher_settings_row_orientation_desc">"Dale late sau înalte în rândul de aplicații din Acasă și în pagina Aplicații, indiferent de cardurile cu postere."</string>
-    <string name="launcher_settings_row_size_desc">"Cât de mari sunt aplicațiile din rândul din Acasă, la mărimile cardurilor cu postere."</string>
+    <string name="launcher_settings_row_size_desc">"Cât de mari sunt aplicațiile din rândul din Acasă."</string>
     <string name="launcher_settings_background_glow_desc">"În spatele paginii Acasă când o aplicație este selectată: o strălucire discretă în culorile temei."</string>
     <string name="launcher_settings_background_artwork_desc">"În spatele paginii Acasă când o aplicație este selectată: grafica aplicației, estompată."</string>
     <string name="launcher_settings_background_custom_desc">"În spatele paginii Acasă când o aplicație este selectată: o imagine de-a ta."</string>
@@ -638,7 +640,7 @@
     <string name="radio_favorite">Favorit</string>
     <string name="radio_favorited">La favorite</string>
     <string name="radio_stations">Posturi de radio</string>
-    <string name="launcher_tool_stock_off_desc">"Home poate deschide atunci doar Nuvio. Odată cu el se oprește și aplicația de configurare Google, pentru că ar prelua butonul Home. Dacă la final Home nu deschide Nuvio, totul este repornit."</string>
+    <string name="launcher_tool_stock_off_desc">"Home poate deschide atunci doar Nuvio."</string>
     <string name="launcher_tool_stock_off_confirm">"Oprești lansatorul TV-ului și aplicația de configurare Google? Proiectarea și Google Home pot să nu mai funcționeze până le repornești din Setări → Lansator → Unelte pentru butonul Home."</string>
     <string name="launcher_tool_stock_remove_confirm">"Elimini lansatorul TV-ului și aplicația de configurare Google pentru acest utilizator? Proiectarea și Google Home pot să nu mai funcționeze până le repornești din Setări → Lansator → Unelte pentru butonul Home."</string>
     <string name="launcher_tool_stock_off">"Gata. Home deschide Nuvio, iar lansatorul TV-ului este oprit. Repornește TV-ul o dată ca să verifici că apare Nuvio."</string>

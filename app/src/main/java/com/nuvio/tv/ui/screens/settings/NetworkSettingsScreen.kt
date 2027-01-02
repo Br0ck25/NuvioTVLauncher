@@ -90,7 +90,7 @@ private interface ClearCwCacheEntryPoint {
 
 @dagger.hilt.EntryPoint
 @dagger.hilt.InstallIn(dagger.hilt.components.SingletonComponent::class)
-private interface ProfileManagerEntryPoint {
+internal interface ProfileManagerEntryPoint {
     fun profileManager(): com.nuvio.tv.core.profile.ProfileManager
 }
 
@@ -452,6 +452,12 @@ fun AdvancedSettingsContent(
                     } else {
                         Modifier
                     }
+                )
+                SettingsToggleRow(
+                    title = stringResource(R.string.advanced_hide_unused_settings),
+                    subtitle = stringResource(R.string.advanced_hide_unused_settings_subtitle),
+                    checked = uiState.hideUnusedSettings,
+                    onToggle = { viewModel.onEvent(AdvancedSettingsEvent.SetHideUnusedSettings(!uiState.hideUnusedSettings)) }
                 )
             }
         }

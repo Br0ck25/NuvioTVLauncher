@@ -229,13 +229,19 @@ fun SettingsScreen(
 
     val mobileSettingsView = com.nuvio.tv.mobile.rememberIsMobileView()
     val phoneDevice = com.nuvio.tv.mobile.rememberIsPhoneDevice()
-    val visibleCategories = remember(isEssentialMode, isWatchPartyAvailable, mobileSettingsView, phoneDevice) {
+    // A page that is off can still be open (a remote button, a link): its All Settings shows its settings on this visit.
+    val askedFor by com.nuvio.tv.launcher.SettingsCategoryLaunch.pending.collectAsStateWithLifecycle()
+    var shownAnyway by rememberSaveable { mutableStateOf(askedFor) }
+    remember(askedFor) { askedFor?.let { shownAnyway = it } }
+    val pagesOff = rememberSettingsPagesOff()
+    val visibleCategories = remember(isEssentialMode, isWatchPartyAvailable, mobileSettingsView, phoneDevice, pagesOff, shownAnyway) {
         visibleSettingsCategories(
             isEssentialMode = isEssentialMode,
             isDebugBuild = BuildConfig.IS_DEBUG_BUILD,
             // On a TV it is in the gear panel, which the phone view does not have.
             isWatchPartyAvailable = isWatchPartyAvailable && mobileSettingsView,
-            isPhone = phoneDevice
+            isPhone = phoneDevice,
+            off = pagesOff - setOfNotNull(shownAnyway)
         ).filter { !mobileSettingsView || it != SettingsCategory.DEFAULT_LAUNCHER && it != SettingsCategory.LAUNCHER_BUTTONS } // A phone has no launcher role or remote buttons
     }
     val visibleSections = visibleCategories.map { category -> settingsSectionSpec(category) }
@@ -306,7 +312,13 @@ fun SettingsScreen(
     // every return from those screens land on the rail rather than where the user had been.
     var allowDetailAutofocus by rememberSaveable { mutableStateOf(false) }
     var settingsQuery by rememberSaveable { mutableStateOf("") }
-    var searchJump by remember { mutableStateOf<SettingsSearchJump?>(null) }
+    val place = rememberSaveable(saver = SettingsPlace.Saver) { SettingsPlace() }
+    var searchJump by remember { // Back from a page that a row opened: to that row
+        mutableStateOf(
+            place.takeIf { allowDetailAutofocus && it.category == selectedCategory && it.category != SettingsCategory.SEARCH }
+                ?.let { SettingsSearchJump(SettingsSearchDestination(selectedCategory), it.title) }
+        )
+    }
     var returnToSearch by remember { mutableStateOf(false) }
     val openSearchResult: (SettingsSearchResult) -> Unit = open@{ result ->
         LookPiece.of(result.destination?.section)?.takeIf { result.category == SettingsCategory.APPEARANCE }?.let { piece ->
@@ -344,8 +356,9 @@ fun SettingsScreen(
     val context = LocalContext.current
     val onPhone = com.nuvio.tv.mobile.rememberIsPhoneDevice()
     val discoverOn = com.nuvio.tv.ui.screens.discover.rememberDiscoverOn()
-    val searchCatalogue = remember(context, searchCategories, isEssentialMode, onPhone, discoverOn) {
-        lazy { settingsSearchCatalogue(searchCategories, isEssentialMode, onPhone, discoverOn, context::getString) }
+    val discoverRows = com.nuvio.tv.ui.screens.discover.rememberDiscoverPersonalized()
+    val searchCatalogue = remember(context, searchCategories, isEssentialMode, onPhone, discoverOn, discoverRows) {
+        lazy { settingsSearchCatalogue(searchCategories, isEssentialMode, onPhone, discoverOn, discoverRows, context::getString) }
     }
     val searchResults = remember(searchCatalogue, settingsQuery) {
         if (settingsQuery.isBlank()) emptyList() else findSettings(searchCatalogue.value, settingsQuery)
@@ -525,9 +538,8 @@ fun SettingsScreen(
     }
 
     // A page that sent the user here for one section (nuTube's gear): open on it.
-    val requestedCategory by com.nuvio.tv.launcher.SettingsCategoryLaunch.pending.collectAsStateWithLifecycle()
-    LaunchedEffect(requestedCategory, visibleSections) {
-        val wanted = requestedCategory ?: return@LaunchedEffect
+    LaunchedEffect(askedFor, visibleSections) {
+        val wanted = askedFor ?: return@LaunchedEffect
         val section = com.nuvio.tv.launcher.SettingsCategoryLaunch.pendingSection
         com.nuvio.tv.launcher.SettingsCategoryLaunch.pendingSection = null
         if (visibleSections.any { it.category == wanted }) {
@@ -890,6 +902,7 @@ fun SettingsScreen(
                         ) { animatedCategory ->
                             SettingsDetailPane(
                                 selectedCategory = animatedCategory,
+                                place = place,
                                 searchPane = searchPane,
                                 searchJump = searchJump?.takeIf { it.destination.category == animatedCategory },
                                 isEssentialMode = isEssentialMode,
@@ -1070,6 +1083,7 @@ fun SettingsScreen(
                 ) {
                     SettingsDetailPane(
                         selectedCategory = selectedCategory,
+                        place = place,
                         searchPane = searchPane,
                         searchJump = searchJump?.takeIf { it.destination.category == selectedCategory },
                         isEssentialMode = isEssentialMode,

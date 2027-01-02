@@ -157,13 +157,15 @@
     <string name="setup_computer_intro">"同じWi-FiにあるADB入りのパソコンからこのテレビに接続し、下のコマンドを実行してください。"</string>
     <string name="launcher_tool_check_home">"Homeボタンを確認"</string>
     <string name="launcher_tool_check_home_desc">"Homeを押したときに開くランチャーを表示します。"</string>
+    <string name="launcher_tool_stock">"テレビ標準のランチャー"</string>
+    <string name="launcher_tool_stock_desc">"元に戻す、オフにする、または削除します。"</string>
     <string name="launcher_tool_restore">"テレビ標準のランチャーに戻す"</string>
     <string name="launcher_tool_restore_desc">"Homeで、テレビに元からあったランチャーが開くようになります。Nuvioをアンインストールする前に行ってください。"</string>
     <string name="launcher_tool_disable_stock">"テレビ標準のランチャーをオフにする"</string>
     <string name="launcher_tool_uninstall_stock">"テレビ標準のランチャーを削除"</string>
     <string name="launcher_tool_uninstall_stock_desc">"オフにするのと同じですが、再起動後もオフのままです（Chromecastでは再びオンになります）。"</string>
     <string name="launcher_tool_enable_stock">"テレビ標準のランチャーをオンに戻す"</string>
-    <string name="launcher_tool_enable_stock_desc">"上の2つを元に戻します。Homeで黒い画面になるときに使ってください。"</string>
+    <string name="launcher_tool_enable_stock_desc">"Homeで黒い画面になるときに使ってください。"</string>
     <string name="launcher_tool_needs_pairing">"これらのツールには、このテレビで一度スマホでの設定を済ませる必要があります。上の「Homeボタン」を選んでスマホで設定し、もう一度お試しください。"</string>
     <string name="launcher_tool_confirm">"はい、実行する"</string>
     <string name="wizard_later">"どれも後で設定 → ランチャーからできます。"</string>
@@ -236,7 +238,7 @@
     <string name="launcher_settings_row_size">"アプリ行のカードサイズ"</string>
     <string name="launcher_settings_row_orientation">"アプリ行の向き"</string>
     <string name="launcher_settings_row_orientation_desc">"ホームのアプリ行とアプリページのタイルを横長か縦長にします。ポスターカードの設定には影響されません。"</string>
-    <string name="launcher_settings_row_size_desc">"ホームのアプリ行でのアプリの大きさ。ポスターカードのサイズで選びます。"</string>
+    <string name="launcher_settings_row_size_desc">"ホームのアプリ行でのアプリの大きさ。"</string>
     <string name="launcher_settings_background_glow_desc">"アプリを選択中のホームの背後：テーマカラーの柔らかなグロー。"</string>
     <string name="launcher_settings_background_artwork_desc">"アプリを選択中のホームの背後：そのアプリのアートワークをぼかしたもの。"</string>
     <string name="launcher_settings_background_custom_desc">"アプリを選択中のホームの背後：自分の画像。"</string>
@@ -632,7 +634,7 @@
     <string name="radio_favorite">お気に入り</string>
     <string name="radio_favorited">登録済み</string>
     <string name="radio_stations">ラジオ局</string>
-    <string name="launcher_tool_stock_off_desc">"Homeで開けるのはNuvioだけになります。Googleのセットアップアプリも、Homeを奪ってしまうため一緒にオフになります。最終的にHomeでNuvioが開かない場合は、すべて元に戻ります。"</string>
+    <string name="launcher_tool_stock_off_desc">"Homeで開けるのはNuvioだけになります。"</string>
     <string name="launcher_tool_stock_off_confirm">"テレビ標準のランチャーとGoogleのセットアップアプリをオフにしますか？設定 → ランチャー → Homeボタンのツールで再びオンにするまで、キャストとGoogle Homeが使えなくなることがあります。"</string>
     <string name="launcher_tool_stock_remove_confirm">"このユーザーからテレビ標準のランチャーとGoogleのセットアップアプリを削除しますか？設定 → ランチャー → Homeボタンのツールで再びオンにするまで、キャストとGoogle Homeが使えなくなることがあります。"</string>
     <string name="launcher_tool_stock_off">"完了しました。HomeでNuvioが開き、テレビ標準のランチャーはオフです。テレビを一度再起動して、Nuvioが表示されるか確認してください。"</string>

@@ -12,7 +12,6 @@
     <string name="msp_follow_team" formatted="true">Sekti %1$s</string>
     <string name="msp_following_team" formatted="true">Sekate %1$s</string>
     <string name="msp_sort_title">Šių rungtynių kanalai</string>
-    <string name="msp_sort_hint">Surikiuokite savaip arba patikrinkite iš naujo</string>
     <string name="msp_channel_order">Kanalų tvarka</string>
     <string name="msp_channel_order_hint">Kurie sąrašai, priedai ir kokybės eina pirmi</string>
     <string name="msp_recheck_hint">Iš naujo patikrina, ar veikia kiekvienas kanalas</string>

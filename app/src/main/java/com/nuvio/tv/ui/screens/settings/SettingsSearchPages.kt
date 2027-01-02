@@ -49,6 +49,11 @@ internal class SettingsSearchPages(
             row(R.string.launcher_settings_playing_dots, R.string.launcher_settings_playing_dots_desc)
             row(R.string.launcher_settings_playing_in_menu, R.string.launcher_settings_playing_in_menu_desc)
         }
+        launcher("clock", R.string.launcher_settings_section_clock) {
+            row(R.string.launcher_settings_clock_format, R.string.launcher_settings_clock_format_desc)
+            row(R.string.launcher_settings_weather_units, R.string.launcher_settings_weather_units_desc)
+            row(R.string.launcher_settings_weather_location)
+        }
         // Some of these only some TVs have.
         launcher("troubleshooting", R.string.launcher_settings_troubleshooting) {
             row(R.string.launcher_settings_navigation_sounds, R.string.launcher_settings_navigation_sounds_desc)
@@ -324,6 +329,7 @@ internal class SettingsSearchPages(
 
     private fun SettingsSearchGroup.advancedRows() {
         row(R.string.experience_mode_switch_to_essential, R.string.experience_mode_switch_to_essential_subtitle)
+        row(R.string.advanced_hide_unused_settings, R.string.advanced_hide_unused_settings_subtitle)
         row(R.string.performance_mode, R.string.performance_mode_desc)
         if (!phone) { // Both are about moving with a remote
             row(R.string.advanced_fast_horizontal_navigation, R.string.advanced_fast_horizontal_navigation_subtitle)

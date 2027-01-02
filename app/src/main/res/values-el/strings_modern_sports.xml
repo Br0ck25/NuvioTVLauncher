@@ -12,7 +12,6 @@
     <string name="msp_follow_team" formatted="true">Ακολούθησε %1$s</string>
     <string name="msp_following_team" formatted="true">Ακολουθείς %1$s</string>
     <string name="msp_sort_title">Κανάλια για τον αγώνα</string>
-    <string name="msp_sort_hint">Βάλε τα στη σειρά σου ή έλεγξέ τα ξανά</string>
     <string name="msp_channel_order">Σειρά καναλιών</string>
     <string name="msp_channel_order_hint">Ποιες λίστες, πρόσθετα και ποιότητες έρχονται πρώτα</string>
     <string name="msp_recheck_hint">Ελέγχει ξανά ότι κάθε κανάλι δουλεύει</string>

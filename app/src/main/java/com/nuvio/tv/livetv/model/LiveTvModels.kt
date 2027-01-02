@@ -838,7 +838,9 @@ data class LiveTvSettings(
     val clockOpacity: Int = 70,
     /** A soft dark pill behind the always-on clock. */
     val clockBackground: Boolean = true,
-    /** How dark the guide's info panel and bars, and the play bar, are: "standard", "darker" or "solid". */
+    /** How dark the play bar is: "standard", "darker" or "solid". */
+    val panelBackground: String = "darker",
+    /** How dark the info panel above the guide and the guide's bars are (the play bar has its own, [panelBackground]). */
     val guideInfoBackground: String = "darker",
     /** The backdrop behind the guide, Sports hub and On Demand: "auto" (match the theme, the default), "onyx", or an app icon color: "original", "arctic", "emerald", "rose", "copper", "graphite". */
     val guideBackdrop: String = "auto",

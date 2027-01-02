@@ -393,7 +393,7 @@
     <string name="sportsui_region_australia_short">澳大利亞</string>
     <string name="sportsui_region_ca">加拿大</string>
     <string name="sportsui_region_english_long">英語（英國、美國、愛爾蘭、加拿大、澳大利亞）</string>
-    <string name="sportsui_region_explainer">每場比賽只顯示該地區的頻道（方便收聽你語言的解說）。提醒和“立即觀看”也會優先使用它們。其他頻道一鍵可達。</string>
+    <string name="sportsui_region_explainer">每場比賽只顯示該地區的頻道（方便收聽你語言的解說）。</string>
     <string name="sportsui_region_ie">愛爾蘭</string>
     <string name="sportsui_region_usa_short">美國</string>
     <string name="sportsui_remind_me">提醒我</string>

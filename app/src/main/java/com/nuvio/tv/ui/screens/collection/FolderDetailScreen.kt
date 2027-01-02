@@ -96,6 +96,7 @@ import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.domain.model.CardDepthSurface
 import com.nuvio.tv.ui.screens.home.ClassicFocusArtwork
 import com.nuvio.tv.ui.screens.home.ClassicFocusGradientBackdrop
+import com.nuvio.tv.ui.screens.home.firstPictures
 import com.nuvio.tv.ui.screens.home.toClassicFocusArtwork
 import com.nuvio.tv.ui.screens.home.ContinueWatchingItem
 import com.nuvio.tv.ui.screens.home.HeroBackdropState
@@ -1188,6 +1189,7 @@ private fun FollowLayoutContent(
             }
 
             com.nuvio.tv.mobile.MobileFolderPage(folderTitle, folderPicture) { Box(modifier = Modifier.fillMaxSize()) {
+                com.nuvio.tv.ui.theme.FollowArtwork(remember(uiState.tabs) { uiState.tabs.mapNotNull { it.catalogRow }.firstPictures() })
                 ClassicFocusGradientBackdrop(
                     artworkProvider = { focusedArtwork },
                     enabled = classicFocusGradientEnabled,

@@ -634,6 +634,8 @@
     <string name="advanced_section_dv_diagnostics" translatable="false">DV Diagnostics</string>
     <string name="advanced_fast_horizontal_navigation">Fast Horizontal Navigation</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Increase D-pad repeat speed in rows while keeping repeat throttling enabled.</string>
+    <string name="advanced_hide_unused_settings">Hide Unused Settings</string>
+    <string name="advanced_hide_unused_settings_subtitle">Hides the settings of pages you\'ve turned off, unless something still uses them.</string>
     <string name="advanced_nuvio_focus_scroll">Nuvio Focus Scrolling</string>
     <string name="advanced_nuvio_focus_scroll_subtitle">Use Nuvio\'s custom global focus scroll animation and positioning.</string>
     <string name="advanced_rgb565">RGB565 Image Decoding</string>
@@ -1691,6 +1693,13 @@
     <string name="addon_refresh_action">Refresh Addons</string>
     <string name="addon_refresh_default_subtitle">Pull latest addon changes for current profile</string>
     <string name="addon_refresh_done_subtitle">Addons refreshed just now</string>
+    <string name="addon_auto_refresh">Auto Refresh Addons</string>
+    <string name="addon_auto_refresh_subtitle">Refresh addons on their own, without restarting the app.</string>
+    <string name="addon_auto_refresh_off">Off</string>
+    <plurals name="addon_auto_refresh_hours">
+        <item quantity="one">Every hour</item>
+        <item quantity="other">Every %1$d hours</item>
+    </plurals>
     <string name="addon_pending_collections_updated">Collections updated</string>
     <string name="addon_pending_collections_replace">%1$d collection(s) will replace current collections</string>
     <string name="addon_confirm_total_addons">Total addons: %1$d</string>
@@ -2102,7 +2111,7 @@
     <string name="cloud_library_play_file">Play file</string>
     <string name="cloud_library_playable_file_count">%1$d playable files</string>
     <string name="cloud_library_provider_all">All</string>
-    <string name="cloud_library_refresh">Refresh cloud library</string>
+    <string name="cloud_library_refresh">Refresh Cloud Library</string>
     <string name="cloud_library_search_clear">Clear Search</string>
     <string name="cloud_library_search_label">Search Cloud Library</string>
     <string name="cloud_library_select_provider">Select Provider</string>
@@ -2137,7 +2146,7 @@
     <string name="auth_password_placeholder">Password</string>
     <string name="auth_email_sign_in">Sign In</string>
     <string name="auth_email_signing_in">Signing in\u2026</string>
-    <string name="server_options_content_description">Server options</string>
+    <string name="server_options_content_description">Server Options</string>
     <string name="server_options_connect_custom">Connect to Custom Server</string>
     <string name="server_options_change_custom">Connect to Another Server</string>
     <string name="server_options_use_official">Use Official Server</string>

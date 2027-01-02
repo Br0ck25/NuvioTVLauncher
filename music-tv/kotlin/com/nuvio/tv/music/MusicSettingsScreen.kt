@@ -126,11 +126,8 @@ private fun ChoiceRow(title: String, options: List<String>, selected: Int, onSel
     )
 }
 
-/** Set by Settings › Music's Integrations row; the Music page opens on Integrations once. */
+/** What the Music page opens on, asked for from elsewhere in the app. */
 internal object MusicLaunch {
-    @Volatile private var integrations = false
-    fun openIntegrations() { integrations = true }
-    fun takeIntegrations(): Boolean = integrations.also { integrations = false }
     /** Show Now Playing: the pill on Home, a song a link started. The Music page takes it back to false. */
     val nowPlaying = MutableStateFlow(false)
     fun openNowPlaying() { nowPlaying.value = true }

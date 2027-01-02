@@ -1,5 +1,10 @@
 package com.nuvio.tv.ui.screens.settings
 
+import android.graphics.Bitmap
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.unit.Dp
+import com.nuvio.tv.core.apps.AppTileLook
+import com.nuvio.tv.core.apps.InstalledApp
 import kotlinx.coroutines.delay
 import com.nuvio.tv.mobile.MobileBarRow
 import com.nuvio.tv.mobile.MobileBarButton
@@ -29,10 +34,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Input
-import androidx.compose.material.icons.filled.Notifications
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.runtime.Composable
@@ -71,7 +72,6 @@ import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.mobile.rememberMenuBlurs
 import com.nuvio.tv.ui.components.SkinPanelKind
 import com.nuvio.tv.ui.components.nuvioRowLook
-import com.nuvio.tv.ui.components.nuvioTileLook
 import com.nuvio.tv.ui.components.LocalPageBehind
 import com.nuvio.tv.ui.components.PageBehind
 import com.nuvio.tv.ui.components.pageBehind
@@ -79,7 +79,6 @@ import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.screens.home.HomeQuickTile
 import com.nuvio.tv.ui.screens.home.HomeTopBarItem
 import com.nuvio.tv.ui.screens.home.HomeWeather
-import com.nuvio.tv.ui.screens.home.LauncherClockFormat
 import com.nuvio.tv.ui.screens.home.LauncherClockVisibility
 import com.nuvio.tv.ui.screens.home.rememberHiddenClockSpots
 import com.nuvio.tv.ui.screens.home.rememberHomeQuickTiles
@@ -87,18 +86,20 @@ import com.nuvio.tv.ui.screens.home.rememberHomeTopBarOrder
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.theme.ThemeColors
 
-/** Themes & Look > Sidebar: the sidebar over Home, as its settings make it. */
+/** Themes & Look > Sidebar: the sidebar over Home, as its settings make it. [restyled]: Modern or Classic was just picked, which drew the page anew. */
 @Composable
-internal fun SidebarPreview(name: String, layout: LayoutSettingsUiState, theme: ThemeSettingsUiState, live: LiveTvSettings, modifier: Modifier) {
+internal fun SidebarPreview(name: String, layout: LayoutSettingsUiState, theme: ThemeSettingsUiState, live: LiveTvSettings, modifier: Modifier, restyled: Boolean = false) {
     val touch = rememberIsPhoneDevice()
     val modern = layout.modernSidebarEnabled || touch
     val logo by rememberMenuLogoShown()
     val glass = layout.shownSidebarGlass
     val change = rememberLastChange(
-        "style" to modern, "theme" to (theme.ownSkins[SkinPiece.SIDEBAR] to glass), "hide" to layout.sidebarCollapsedByDefault, "logo" to logo, "lines" to live.sideMenuLine
+        "style" to modern, "theme" to (theme.ownSkins[SkinPiece.SIDEBAR] to glass), "hide" to (layout.pillHidden to layout.sidebarCollapsedByDefault), "logo" to logo, "lines" to live.sideMenuLine,
+        just = "style".takeIf { restyled }
     )
     val look = HomeLook(
-        modernMenu = modern, menuShown = touch || !layout.sidebarCollapsedByDefault, menuLines = live.sideMenuLine, menuLogo = logo && !touch,
+        modernMenu = modern, menuShown = touch || !(if (modern) layout.pillHidden else layout.sidebarCollapsedByDefault) || change.key != null && change.key != "hide", menuLines = live.sideMenuLine, menuLogo = logo && !touch,
+        closed = modern && change.key == "hide",
         menuGlass = glass.takeIf { modern && rememberMenuBlurs() } ?: SidebarGlass.NONE, ownSkins = theme.ownSkins
     )
     ThemeHome(name, modifier, look, change)
@@ -144,35 +145,22 @@ internal fun MenuBarPreview(theme: ThemeSettingsUiState, modifier: Modifier) {
     }
 }
 
-/** Themes & Look > Quick Settings: the open panel, Home's info bar or the screensaver, whichever the last change is about. */
+/** Themes & Look > Quick Settings: the open panel or Home's info bar, whichever the last change is about. [arranging]: the info bar is being arranged in a window over this, so a plain bar stands still here until that is done. */
 @Composable
-internal fun QuickSettingsPreview(theme: ThemeSettingsUiState, modifier: Modifier) {
+internal fun QuickSettingsPreview(theme: ThemeSettingsUiState, modifier: Modifier, arranging: Boolean = false) {
     val context = LocalContext.current
-    val clock by LauncherClockFormat.mode.collectAsState()
     val tiles = rememberHomeQuickTiles()
-    val order = rememberHomeTopBarOrder()
     val spots = rememberHiddenClockSpots()
-    val ambient = setOf(LauncherClockVisibility.Spot.AMBIENT_CLOCK, LauncherClockVisibility.Spot.AMBIENT_WEATHER)
-    val change = rememberLastChange(
-        "theme" to theme.ownSkins[SkinPiece.QUICK_SETTINGS], "bar" to (order to spots - ambient), "tiles" to tiles, "ambient" to spots.intersect(ambient),
-        "clock" to (clock ?: LauncherClockFormat.get(context)), "units" to HomeWeather.units(context), "city" to HomeWeather.city(context)
-    )
+    val together = LauncherClockVisibility.Spot.PROFILE_AS_SETTINGS !in spots
+    val own = rememberInfoBarPieces(rememberHomeTopBarOrder(), together).filter { it.hiddenBy !in spots }
+    val change = rememberLastChange("theme" to theme.ownSkins[SkinPiece.QUICK_SETTINGS], "bar" to (own to together).takeUnless { arranging }, "tiles" to tiles, held = arranging)
     val type = MaterialTheme.typography
-    PreviewWindow(modifier, phone = false, closer = QUICK_CLOSER) {
-        Scenery(ThemeColors.Violet, ThemeColors.Rose, ThemeColors.Amber, Modifier.fillMaxSize().then(if (change.key == "ambient") Modifier else Modifier.fadeDown()), sunAt = 0.3f)
+    val bar = if (arranging) PLAIN_BAR else own
+    PreviewWindow(modifier, phone = false, closer = if (change.key == "bar" && bar.size > BAR_CLOSE_UP) 1f else QUICK_CLOSER) {
+        Scenery(ThemeColors.Violet, ThemeColors.Rose, ThemeColors.Amber, Modifier.fillMaxSize().fadeDown(), sunAt = 0.3f)
         when (change.key) {
-            "ambient" -> Row(Modifier.align(Alignment.BottomEnd).padding(NuvioTheme.spacing.xl).pointsTo(change, "ambient"), Arrangement.spacedBy(NuvioTheme.spacing.lg), Alignment.CenterVertically) {
-                if (LauncherClockVisibility.Spot.AMBIENT_WEATHER !in spots) Weather()
-                if (LauncherClockVisibility.Spot.AMBIENT_CLOCK !in spots) PreviewText(previewTime(), type.displaySmall)
-            }
-            "bar" -> Row(Modifier.align(Alignment.TopEnd).padding(NuvioTheme.spacing.lg).pointsTo(change, "bar"), Arrangement.spacedBy(NuvioTheme.spacing.sm), Alignment.CenterVertically) {
-                order.filter { (it.hiddenBy == null || it.hiddenBy !in spots) && it != HomeTopBarItem.VPN && it != HomeTopBarItem.NOW_PLAYING }.forEach { item ->
-                    when (item) {
-                        HomeTopBarItem.CLOCK -> PreviewText(previewTime(), type.titleLarge)
-                        HomeTopBarItem.WEATHER -> Weather()
-                        else -> Box(Modifier.size(40.dp).nuvioRowLook(false, CircleShape, NuvioTheme.colors.BackgroundCard), Alignment.Center) { Icon(item.picture, null, Modifier.size(20.dp), tint = NuvioTheme.colors.TextPrimary) }
-                    }
-                }
+            "bar" -> Row(Modifier.align(Alignment.TopEnd).padding(NuvioTheme.spacing.lg).pointsTo(change, "bar"), Arrangement.spacedBy(NuvioTheme.spacing.md), Alignment.CenterVertically) {
+                bar.forEach { InfoBarPiece(it, together && !arranging) }
             }
             else -> InOwnTheme(theme.ownSkins, SkinPiece.QUICK_SETTINGS) {
                 val shape = RoundedCornerShape(NuvioTheme.skin.parts.dialogCorner)
@@ -181,8 +169,8 @@ internal fun QuickSettingsPreview(theme: ThemeSettingsUiState, modifier: Modifie
                     Arrangement.spacedBy(NuvioTheme.spacing.md)
                 ) {
                     Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md), verticalAlignment = Alignment.CenterVertically) {
-                        PreviewText(previewTime(), type.headlineMedium, Modifier.pointsTo(change, "clock"))
-                        Box(Modifier.pointsTo(change, "units", "city")) { Weather() }
+                        PreviewText(previewTime(), type.headlineMedium)
+                        Weather()
                         HomeWeather.city(context)?.let { PreviewText(it, type.bodyMedium, Modifier.weight(1f), NuvioTheme.colors.TextSecondary) }
                     }
                     Column(Modifier.pointsTo(change, "tiles"), Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
@@ -203,17 +191,15 @@ internal fun QuickSettingsPreview(theme: ThemeSettingsUiState, modifier: Modifie
     }
 }
 
-private val HomeTopBarItem.picture
-    get() = when (this) {
-        HomeTopBarItem.SETTINGS -> Icons.Filled.Settings
-        HomeTopBarItem.PROFILE -> Icons.Filled.Person
-        HomeTopBarItem.NOTIFICATIONS -> Icons.Filled.Notifications
-        else -> Icons.Filled.Input
-    }
+/** More pieces than this need the whole width of the screen. */
+private const val BAR_CLOSE_UP = 5
+
+/** An info bar of nobody in particular. */
+private val PLAIN_BAR = listOf(HomeTopBarItem.WEATHER, HomeTopBarItem.NOTIFICATIONS, HomeTopBarItem.SETTINGS, HomeTopBarItem.CLOCK)
 
 /** The temperature, in the unit picked. */
 @Composable
-private fun Weather() = Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs), verticalAlignment = Alignment.CenterVertically) {
+internal fun Weather() = Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs), verticalAlignment = Alignment.CenterVertically) {
     Icon(Icons.Filled.WbSunny, null, Modifier.size(NuvioTheme.spacing.xl), tint = NuvioTheme.colors.Rating)
     PreviewText(if (HomeWeather.inFahrenheit(LocalContext.current)) "70°F" else "21°C", MaterialTheme.typography.titleLarge)
 }
@@ -226,7 +212,7 @@ internal fun SettingsPreview(theme: ThemeSettingsUiState, phone: Boolean, modifi
     val pages = listOf(R.string.appearance_title, R.string.layout_section_content, R.string.settings_playback, R.string.settings_advanced)
     val rows = listOf(R.string.look_black_background, R.string.appearance_font, R.string.look_posters, R.string.look_title_pages)
     PreviewWindow(modifier, phone) {
-        Box(Modifier.fillMaxSize().padding(NuvioTheme.spacing.sm).pointsTo(change, "theme", "style"))
+        Box(Modifier.fillMaxSize().pointsTo(change, "theme", "style"))
         val page = @Composable { mod: Modifier ->
             Column(mod, Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
                 PreviewText(stringResource(pages[0]), MaterialTheme.typography.headlineSmall)
@@ -264,7 +250,7 @@ internal fun MiniRow(title: String, lit: Boolean, card: Boolean = false, switch:
 
 /** Themes & Look > Apps: Home's row of apps, or the Apps page when its own tile style was picked last. */
 @Composable
-internal fun AppsPreview(modifier: Modifier) {
+internal fun AppsPreview(apps: List<InstalledApp>, load: suspend (InstalledApp, AppTileShape, AppTileLook) -> Bitmap?, modifier: Modifier) {
     val context = LocalContext.current
     val home = rememberAppTileShape()
     val menu = rememberAppTileShape(menu = true)
@@ -277,20 +263,20 @@ internal fun AppsPreview(modifier: Modifier) {
     val page = change.key == "menu"
     PreviewWindow(modifier, phone = false) {
         if (!page) when (background) {
-            AppsBackdropMode.GLOW -> Box(Modifier.fillMaxSize().background(Brush.radialGradient(listOf(APP_COLORS[0].secondary.copy(alpha = 0.5f), Color.Transparent))))
+            AppsBackdropMode.GLOW -> Box(Modifier.fillMaxSize().background(Brush.radialGradient(listOf(ThemeColors.Ocean.secondary.copy(alpha = 0.5f), Color.Transparent))))
             AppsBackdropMode.ARTWORK -> Scenery(ThemeColors.Violet, ThemeColors.Rose, ThemeColors.Amber, Modifier.fillMaxSize().fadeDown())
             AppsBackdropMode.CUSTOM -> Scenery(ThemeColors.Ocean, ThemeColors.Emerald, ThemeColors.Ocean, Modifier.fillMaxSize())
             AppsBackdropMode.NONE -> Unit
         }
-        Box(Modifier.fillMaxSize().padding(NuvioTheme.spacing.sm).pointsTo(change, "background"))
+        Box(Modifier.fillMaxSize().pointsTo(change, "background"))
         Column(Modifier.align(if (page) Alignment.TopStart else Alignment.CenterStart).padding(NuvioTheme.spacing.xl), Arrangement.spacedBy(NuvioTheme.spacing.lg)) {
             PreviewText(stringResource(R.string.apps_title), MaterialTheme.typography.titleLarge)
             repeat(if (page) 2 else 1) { line ->
                 PreviewRow(Modifier.pointsTo(change, "home", "menu", "names", "size", "orientation"), gap = NuvioTheme.spacing.lg) {
-                    repeat(8) { i ->
+                    apps.drop(line * APPS_SHOWN).take(APPS_SHOWN).forEachIndexed { i, app ->
                         AppTile(
-                            i + line * 3, if (page) menu else home, if (page) AppNameMode.ALWAYS else names, lit = i == 0 && line == 0,
-                            width = if (page) 104 else size.widthDp, upright = !page && !orientation.landscape
+                            app, load, if (page) menu else home, if (page) AppNameMode.ALWAYS else if (home == AppTileShape.BANNER && orientation.landscape) AppNameMode.OFF else names, lit = i == 0 && line == 0,
+                            width = (if (page) 104 else size.widthDp).dp * (if (orientation.landscape) 1.5f else 1f), upright = !orientation.landscape
                         )
                     }
                 }
@@ -299,31 +285,23 @@ internal fun AppsPreview(modifier: Modifier) {
     }
 }
 
+/** One of the person's own [app]s, with its name under it unless [names] is off; a pill has it inside. */
 @Composable
-private fun AppTile(i: Int, shape: AppTileShape, names: AppNameMode, lit: Boolean, width: Int, upright: Boolean) {
-    val name = stringResource(APP_NAMES[i % APP_NAMES.size])
-    val outline = when (shape) {
-        AppTileShape.CIRCLE, AppTileShape.PILL -> CircleShape
-        AppTileShape.SQUARE -> RectangleShape
-        else -> RoundedCornerShape(NuvioTheme.radii.lg)
-    }
-    val (wide, tall) = when (shape) {
-        AppTileShape.BANNER -> if (upright) width.dp to (width * 1.5f).dp else (width * 1.6f).dp to (width * 0.9f).dp
-        AppTileShape.PILL -> 150.dp to 52.dp
-        else -> (width * 0.8f).dp to (width * 0.8f).dp
-    }
-    val inside = shape == AppTileShape.BANNER || shape == AppTileShape.PILL
-    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
-        Box(Modifier.size(wide, tall).nuvioTileLook(lit, outline, APP_COLORS[i % APP_COLORS.size].focusBackground), Alignment.Center) { // theme-check: ok: a drawing
-            if (inside) PreviewText(name, MaterialTheme.typography.titleSmall, Modifier.padding(horizontal = NuvioTheme.spacing.sm))
-            else Icon(Icons.Filled.PlayArrow, null, Modifier.size(tall * 0.5f), tint = NuvioTheme.colors.TextPrimary)
+private fun AppTile(app: InstalledApp, load: suspend (InstalledApp, AppTileShape, AppTileLook) -> Bitmap?, shape: AppTileShape, names: AppNameMode, lit: Boolean, width: Dp, upright: Boolean) =
+    Column(horizontalAlignment = if (shape == AppTileShape.BANNER && !upright) Alignment.Start else Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+        val height = when {
+            shape == AppTileShape.PILL -> width / 2.6f
+            shape == AppTileShape.BANNER && upright -> width * 1.5f
+            else -> width * (9f / 16f)
         }
-        if (!inside) PreviewText(name, MaterialTheme.typography.labelLarge, Modifier.alpha(if (names == AppNameMode.ALWAYS || names == AppNameMode.FOCUSED && lit) 1f else 0f))
+        AppTilePicture(app, shape, load, height, bannerWidth = width, lit = lit)
+        if (shape != AppTileShape.PILL && names != AppNameMode.OFF) PreviewText(
+            app.label, MaterialTheme.typography.labelLarge,
+            Modifier.widthIn(max = width).alpha(if (names == AppNameMode.ALWAYS || lit) 1f else 0f)
+        )
     }
-}
 
-private val APP_NAMES = listOf(R.string.home_rows_type_live, R.string.music_nav_label, R.string.button_mapper_page_nutube, R.string.nav_library, R.string.genre_news)
-private val APP_COLORS = listOf(ThemeColors.Ocean, ThemeColors.Rose, ThemeColors.Crimson, ThemeColors.Emerald, ThemeColors.Amber)
 private const val QUICK_CLOSER = 1.7f
 private const val BAR_REST_MS = 1_200L
 private const val BAR_SCROLL_MS = 900
+private const val APPS_SHOWN = 6

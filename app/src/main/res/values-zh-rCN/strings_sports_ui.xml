@@ -393,7 +393,7 @@
     <string name="sportsui_region_australia_short">澳大利亚</string>
     <string name="sportsui_region_ca">加拿大</string>
     <string name="sportsui_region_english_long">英语（英国、美国、爱尔兰、加拿大、澳大利亚）</string>
-    <string name="sportsui_region_explainer">每场比赛只显示该地区的频道（方便收听你语言的解说）。提醒和“立即观看”也会优先使用它们。其他频道一键可达。</string>
+    <string name="sportsui_region_explainer">每场比赛只显示该地区的频道（方便收听你语言的解说）。</string>
     <string name="sportsui_region_ie">爱尔兰</string>
     <string name="sportsui_region_usa_short">美国</string>
     <string name="sportsui_remind_me">提醒我</string>

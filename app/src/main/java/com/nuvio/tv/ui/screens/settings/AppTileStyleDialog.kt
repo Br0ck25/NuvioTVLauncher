@@ -48,12 +48,14 @@ import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import com.nuvio.tv.core.apps.AppTileArt
+import com.nuvio.tv.core.apps.AppTileImages
 import com.nuvio.tv.core.apps.AppTileLook
 import com.nuvio.tv.R
 import com.nuvio.tv.core.apps.AppTileShape
 import com.nuvio.tv.core.apps.InstalledApp
 import com.nuvio.tv.core.apps.InstalledAppsViewModel
 import com.nuvio.tv.ui.components.NuvioDialog
+import com.nuvio.tv.ui.components.nuvioTileLook
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.components.NuvioRowCard
@@ -104,7 +106,7 @@ internal fun AppTileStyleDialog(
                             horizontalArrangement = Arrangement.spacedBy(10.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            samples.forEach { app -> PreviewTile(app, shape, apps::image) }
+                            samples.forEach { app -> AppTilePicture(app, shape, apps::image) }
                         }
                         if (isSelected) Icon(Icons.Default.Check, stringResource(R.string.cd_selected), tint = ring, modifier = Modifier.size(20.dp))
                     }
@@ -114,33 +116,34 @@ internal fun AppTileStyleDialog(
     }
 }
 
-/** One small, non-focusable tile in [shape], drawn from the same art the real tile uses. */
+/** One small, non-focusable tile in [shape], [height] high, drawn from the same art the real tile uses. [lit]: with the highlight on it. */
 @Composable
-private fun PreviewTile(app: InstalledApp, shape: AppTileShape, load: suspend (InstalledApp, AppTileShape, AppTileLook) -> Bitmap?) {
+internal fun AppTilePicture(
+    app: InstalledApp, shape: AppTileShape, load: suspend (InstalledApp, AppTileShape, AppTileLook) -> Bitmap?,
+    height: Dp = 40.dp, bannerWidth: Dp = height * (16f / 9f), lit: Boolean = false
+) {
     val look = NuvioTheme.skin.appTiles
-    val bitmap by produceState<Bitmap?>(null, app.packageName, app.iconKey, shape, look) { value = load(app, shape, look) }
-    val height: Dp = 40.dp
+    // An upright banner tile shows the icon, as the real one does (InstalledAppCard).
+    val upright = shape == AppTileShape.BANNER && bannerWidth < height
+    val artShape = if (upright) AppTileShape.SQUARE else shape
+    val bitmap by produceState(AppTileImages.peek(app, artShape, look), app.packageName, app.iconKey, artShape, look) { value = load(app, artShape, look) }
     val (width, clip: Shape) = when (shape) {
-        AppTileShape.BANNER -> height * (16f / 9f) to RoundedCornerShape(8.dp) // theme-check: ok: the tile's own shape
-        AppTileShape.PILL -> 104.dp to RoundedCornerShape(50)
+        AppTileShape.BANNER -> bannerWidth to RoundedCornerShape(if (upright) bannerWidth / 10 else height / 5) // theme-check: ok: the tile's own shape
+        AppTileShape.PILL -> height * 2.6f to RoundedCornerShape(50)
         AppTileShape.CIRCLE -> height to CircleShape
-        AppTileShape.ROUNDED_SQUARE -> height to RoundedCornerShape(11.dp) // theme-check: ok: the tile's own shape
+        AppTileShape.ROUNDED_SQUARE -> height to RoundedCornerShape(height * 0.27f) // theme-check: ok: the tile's own shape
         AppTileShape.SQUARE -> height to RectangleShape
     }
-    Box(
-        Modifier
-            .width(width)
-            .height(height)
-            .clip(clip)
-            .background(if (shape == AppTileShape.PILL || shape == AppTileShape.BANNER) Color.White.copy(alpha = 0.08f) else Color.Transparent)
-    ) {
+    val fill = if (shape == AppTileShape.PILL || shape == AppTileShape.BANNER) Color.White.copy(alpha = 0.08f) else Color.Transparent
+    Box(Modifier.width(width).height(height).then(if (lit) Modifier.nuvioTileLook(true, clip, fill) else Modifier.clip(clip).background(fill))) {
         if (shape == AppTileShape.PILL) {
-            Row(Modifier.fillMaxHeight().padding(4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Box(Modifier.size(height - 8.dp).clip(CircleShape)) { Art(bitmap, ContentScale.Crop) }
-                Text(app.label, color = Color.White, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(end = 6.dp))
+            Row(Modifier.fillMaxHeight().padding(height / 10), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(height * 0.15f)) {
+                Box(Modifier.size(height * 0.8f).clip(CircleShape)) { Art(bitmap, ContentScale.Crop) }
+                Text(app.label, color = Color.White, fontSize = (height.value * 0.275f).sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(end = height * 0.15f))
             }
         } else {
-            Art(bitmap, if (shape == AppTileShape.BANNER && !app.isTvApp && bitmap?.let { AppTileArt.isWide(it) } != true) ContentScale.Fit else ContentScale.Crop)
+            val art = remember(bitmap, upright) { if (upright) bitmap?.let(AppTileArt::upright) else bitmap }
+            Art(art, if (shape == AppTileShape.BANNER && !upright && !app.isTvApp && art?.let { AppTileArt.isWide(it) } != true) ContentScale.Fit else ContentScale.Crop)
         }
     }
 }

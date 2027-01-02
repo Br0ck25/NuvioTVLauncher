@@ -23,7 +23,9 @@ internal val SubtitleOutlineColorPresets = listOf(
     Color(0xFFFF5C5C)
 )
 
+/** The first is none at all. */
 internal val SubtitleBackgroundColorPresets = listOf(
+    Color.Transparent,
     Color.Black,
     Color(0xFF3A3A3A),
     Color.White,
@@ -34,6 +36,7 @@ internal val SubtitleBackgroundColorPresets = listOf(
 internal const val SUBTITLE_BACKGROUND_DEFAULT_OPACITY = 0.75f
 
 internal fun subtitleBackgroundColorFor(color: Color, currentBackground: Int): Int {
+    if (color.alpha == 0f) return color.toArgb()
     val currentAlpha = Color(currentBackground).alpha
     return color.copy(alpha = if (currentAlpha > 0f) currentAlpha else SUBTITLE_BACKGROUND_DEFAULT_OPACITY).toArgb()
 }

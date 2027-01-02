@@ -1024,4 +1024,6 @@
     <string name="phone_bar_expanded_about">"Svever, alltid med navn"</string>
     <string name="phone_bar_compact_about">"Svever, bare ikoner"</string>
     <string name="phone_bar_classic_about">"Full bredde, bare ikoner"</string>
+    <string name="iptv_settings_play_bar_background">"Bakgrunn for avspillingslinje"</string>
+    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"Hvor mørk avspillingslinjen er. Standard eller Mørk gjør teksten lettere å lese over lyse, travle bilder."</string>
 </resources>

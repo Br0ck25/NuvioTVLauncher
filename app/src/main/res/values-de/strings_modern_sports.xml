@@ -12,7 +12,6 @@
     <string name="msp_follow_team" formatted="true">%1$s folgen</string>
     <string name="msp_following_team" formatted="true">Du folgst %1$s</string>
     <string name="msp_sort_title">Sender für dieses Spiel</string>
-    <string name="msp_sort_hint">In deine Reihenfolge bringen oder neu prüfen</string>
     <string name="msp_channel_order">Senderreihenfolge</string>
     <string name="msp_channel_order_hint">Welche Playlists, Add-ons und Qualitäten zuerst kommen</string>
     <string name="msp_recheck_hint">Prüft erneut, ob jeder Sender funktioniert</string>

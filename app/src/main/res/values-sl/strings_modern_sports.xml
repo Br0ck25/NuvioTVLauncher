@@ -12,7 +12,6 @@
     <string name="msp_follow_team" formatted="true">Spremljaj %1$s</string>
     <string name="msp_following_team" formatted="true">Spremljaš %1$s</string>
     <string name="msp_sort_title">Kanali za to tekmo</string>
-    <string name="msp_sort_hint">Razvrsti jih po svoje ali jih znova preveri</string>
     <string name="msp_channel_order">Vrstni red kanalov</string>
     <string name="msp_channel_order_hint">Kateri seznami, dodatki in kakovosti so prvi</string>
     <string name="msp_recheck_hint">Znova preveri, ali vsak kanal deluje</string>

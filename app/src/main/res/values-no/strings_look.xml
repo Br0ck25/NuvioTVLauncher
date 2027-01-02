@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="look_black_background">AMOLED-svart</string>
-    <string name="look_fine_tune">"Finjuster"</string>
+    <string name="look_piece_by_piece">Tilpass del for del</string>
     <string name="look_one_theme">Bruk ett tema overalt</string>
     <string name="look_same_as_theme">Samme som hovedtemaet</string>
     <string name="look_posters">Plakater og kort</string>
@@ -12,11 +12,12 @@
     <string name="look_modern">Moderne</string>
     <string name="look_hide_until_opened">Skjul sidefeltet</string>
     <string name="look_hide_until_opened_sub">Trykk Venstre for å åpne det</string>
+    <string name="look_hide_pill">Skjul flytende knapp</string>
+    <string name="look_hide_pill_sub">Trykk Venstre for å åpne sidefeltet</string>
     <string name="look_divider_lines">Skillelinjer</string>
     <string name="look_divider_lines_sub">Tynne linjer mellom gruppene av sider</string>
     <string name="look_reset">Tilbakestill %1$s</string>
     <string name="look_reset_sub">Setter disse innstillingene tilbake slik de var</string>
-    <string name="look_darkness_sub">Hvor mørke guiden og avspillingslinjen er</string>
     <string name="look_phone_tablet">Telefon og nettbrett</string>
     <string name="look_same_as_tv">Samme som TV</string>
     <string name="look_same_as_tv_sub">Slå av for å gi telefoner og nettbrett sitt eget tema</string>
@@ -28,4 +29,6 @@
     <string name="look_about_classic">Tette, mørke paneler</string>
     <string name="look_about_glass">Gjennomsiktige paneler med myk uskarphet</string>
     <string name="look_about_material">Myke pastellfarger og rundere former</string>
+    <string name="launcher_settings_section_clock">Klokke og vær</string>
+    <string name="launcher_settings_section_clock_desc">Hvordan tid og vær vises</string>
 </resources>

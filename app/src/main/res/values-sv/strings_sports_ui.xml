@@ -391,7 +391,7 @@
     <string name="sportsui_region_australia_short">Australien</string>
     <string name="sportsui_region_ca">Kanada</string>
     <string name="sportsui_region_english_long">Engelska (Storbritannien, USA, Irland, Kanada, Australien)</string>
-    <string name="sportsui_region_explainer">Visar bara den regionens kanaler för varje match (bra för kommentarer på ditt språk). Påminnelser och Titta nu använder dem först också. De andra är ett klick bort.</string>
+    <string name="sportsui_region_explainer">Visar bara den regionens kanaler för varje match (bra för kommentarer på ditt språk).</string>
     <string name="sportsui_region_ie">Irland</string>
     <string name="sportsui_remind_me">Påminn mig</string>
     <string name="sportsui_reminder_cancelled">Påminnelse avbruten</string>

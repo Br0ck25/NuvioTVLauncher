@@ -2,22 +2,16 @@ package com.nuvio.tv.ui.screens.settings
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.model.LiveTvSettings
-import com.nuvio.tv.livetv.modern.modernNext
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.livetv.modern.modernOptionLabel
 import com.nuvio.tv.livetv.ui.BarPart
 import com.nuvio.tv.livetv.ui.GuideBackdrops
 import com.nuvio.tv.livetv.ui.GuideInfoPart
-
-/** How dark the guide and the play bar are, one step on: lightest, standard, darkest. */
-internal fun nextGuideDarkness(now: String): String = when (now) { "standard" -> "darker"; "darker" -> "solid"; else -> "standard" }
 
 @Composable
 internal fun guideDarknessLabel(level: String): String = stringResource(
@@ -42,33 +36,44 @@ internal fun LookLiveTv(s: LiveTvSettings, update: ((LiveTvSettings) -> LiveTvSe
     )
 
     LookSection {
-    SettingsActionRow(
-        title = stringResource(R.string.iptv_settings_guide_sports_background),
-        subtitle = stringResource(R.string.iptv_settings_the_backdrop_behind_the_tv_guide_and_the),
-        value = guideBackdropLabel(context, s.guideBackdrop),
-        values = GuideBackdrops.all.map { stringResource(it.second) },
-        onClick = { update { it.copy(guideBackdrop = GuideBackdrops.next(it.guideBackdrop)) } }
+    PageChoice(
+        label = stringResource(R.string.iptv_settings_guide_sports_background),
+        description = stringResource(R.string.iptv_settings_the_backdrop_behind_the_tv_guide_and_the),
+        options = GuideBackdrops.all.map { it.first },
+        selected = GuideBackdrops.normalize(s.guideBackdrop),
+        optionLabel = { guideBackdropLabel(context, it) },
+        onSelect = { picked -> update { it.copy(guideBackdrop = picked) } }
     )
-    SettingsActionRow(
-        title = stringResource(R.string.mui_disp_darkness),
-        subtitle = stringResource(R.string.look_darkness_sub),
-        value = guideDarknessLabel(s.guideInfoBackground),
-        values = listOf("lighter", "darker", "solid").map { guideDarknessLabel(it) },
-        onClick = { update { it.copy(guideInfoBackground = nextGuideDarkness(it.guideInfoBackground)) } }
+    PageChoice(
+        label = stringResource(R.string.iptv_guide_gear_guide_darkness),
+        options = DARKNESS,
+        selected = s.guideInfoBackground.takeIf { it in DARKNESS } ?: DARKNESS.first(),
+        optionLabel = { guideDarknessLabel(it) },
+        onSelect = { picked -> update { it.copy(guideInfoBackground = picked) } }
     )
-    SettingsActionRow(
-        title = stringResource(R.string.iptv_settings_modern_size),
-        subtitle = stringResource(R.string.iptv_settings_modern_size_summary),
-        value = modernOptionLabel(context, s.modernSize),
-        values = SIZES.map { modernOptionLabel(context, it) },
-        onClick = { update { it.copy(modernSize = modernNext(it.modernSize, SIZES)) } }
+    PageChoice(
+        label = stringResource(R.string.iptv_settings_modern_size),
+        description = stringResource(R.string.iptv_settings_modern_size_summary),
+        options = SIZES,
+        selected = s.modernSize,
+        optionLabel = { modernOptionLabel(context, it) },
+        onSelect = { picked -> update { it.copy(modernSize = picked) } }
     )
-    SettingsActionRow(
-        title = stringResource(R.string.iptv_settings_modern_full_bar),
-        subtitle = stringResource(R.string.iptv_settings_modern_full_bar_summary),
-        value = modernOptionLabel(context, if (s.modernFullBar == "full") "fade" else s.modernFullBar),
-        values = listOf("fade", "panel").map { modernOptionLabel(context, it) },
-        onClick = { update { it.copy(modernFullBar = modernNext(if (it.modernFullBar == "full") "fade" else it.modernFullBar, listOf("fade", "panel"))) } }
+    PageChoice(
+        label = stringResource(R.string.iptv_settings_modern_full_bar),
+        description = stringResource(R.string.iptv_settings_modern_full_bar_summary),
+        options = BARS,
+        selected = if (s.modernFullBar == "full") "fade" else s.modernFullBar,
+        optionLabel = { modernOptionLabel(context, it) },
+        onSelect = { picked -> update { it.copy(modernFullBar = picked) } }
+    )
+    PageChoice(
+        label = stringResource(R.string.iptv_settings_play_bar_background),
+        description = stringResource(R.string.iptv_settings_how_dark_the_play_bar_is_standard_or),
+        options = DARKNESS,
+        selected = s.panelBackground.takeIf { it in DARKNESS } ?: DARKNESS.first(),
+        optionLabel = { guideDarknessLabel(it) },
+        onSelect = { picked -> update { it.copy(panelBackground = picked) } }
     )
     if (!upright) {
         SettingsToggleRow(
@@ -77,10 +82,17 @@ internal fun LookLiveTv(s: LiveTvSettings, update: ((LiveTvSettings) -> LiveTvSe
             s.modernFlags,
             { update { it.copy(modernFlags = !it.modernFlags) } }
         )
-        CardShapeRow(s.launcherCardShape) { shape ->
-            update { it.copy(launcherCardShape = shape) }
-            com.nuvio.tv.livetv.home.LiveTvLauncherRows.refresh(context, afterMs = 1_500)
-        }
+        PageChoice( // The cards of Live TV's row on the TV's own home screen
+            label = stringResource(R.string.iptv_settings_card_shape),
+            description = stringResource(R.string.iptv_settings_match_your_launcher_s_row_wide_for_google),
+            options = CARD_SHAPES.keys.toList(),
+            selected = s.launcherCardShape.ifBlank { "WIDE" },
+            optionLabel = { stringResource(CARD_SHAPES[it] ?: R.string.iptv_settings_wide) },
+            onSelect = { shape ->
+                update { it.copy(launcherCardShape = shape) }
+                com.nuvio.tv.livetv.home.LiveTvLauncherRows.refresh(context, afterMs = 1_500)
+            }
+        )
     }
     }
     LookSection(stringResource(R.string.iptv_settings_top_of_the_guide)) {
@@ -215,6 +227,9 @@ internal fun LookLiveTv(s: LiveTvSettings, update: ((LiveTvSettings) -> LiveTvSe
 }
 
 private val SIZES = listOf("compact", "default", "large", "xlarge")
+private val DARKNESS = listOf("standard", "darker", "solid")
+private val BARS = listOf("fade", "panel")
+private val CARD_SHAPES = mapOf("WIDE" to R.string.iptv_settings_wide, "TALL" to R.string.iptv_settings_tall, "SQUARE" to R.string.iptv_settings_square)
 
 /** What [LookLiveTv] shows, as it came. */
 internal fun LiveTvSettings.withStockLook(): LiveTvSettings {
@@ -223,6 +238,7 @@ internal fun LiveTvSettings.withStockLook(): LiveTvSettings {
         guideInfoHidden = stock.guideInfoHidden,
         guideBackdrop = stock.guideBackdrop,
         guideInfoBackground = stock.guideInfoBackground,
+        panelBackground = stock.panelBackground,
         modernSize = stock.modernSize,
         modernFullBar = stock.modernFullBar,
         modernFlags = stock.modernFlags,
@@ -244,30 +260,5 @@ internal fun LiveTvSettings.withStockLook(): LiveTvSettings {
         showQualityBadges = stock.showQualityBadges,
         showFrameRate = stock.showFrameRate,
         use24HourClock = stock.use24HourClock
-    )
-}
-
-/** The cards of Live TV's row on the TV's own home screen. */
-@Composable
-private fun CardShapeRow(shape: String, onPick: (String) -> Unit) {
-    var picking by remember { mutableStateOf(false) }
-    val shapes = listOf(
-        SettingsPickerOption("WIDE", stringResource(R.string.iptv_settings_wide)),
-        SettingsPickerOption("TALL", stringResource(R.string.iptv_settings_tall)),
-        SettingsPickerOption("SQUARE", stringResource(R.string.iptv_settings_square))
-    )
-    val current = shape.ifBlank { "WIDE" }
-    SettingsActionRow(
-        title = stringResource(R.string.iptv_settings_card_shape),
-        subtitle = stringResource(R.string.iptv_settings_match_your_launcher_s_row_wide_for_google),
-        value = (shapes.firstOrNull { it.value == current } ?: shapes.first()).title,
-        onClick = { picking = true }
-    )
-    if (picking) SettingsSingleChoiceDialog(
-        title = stringResource(R.string.iptv_settings_card_shape),
-        options = shapes,
-        selectedValue = current,
-        onOptionSelected = { picking = false; onPick(it) },
-        onDismiss = { picking = false }
     )
 }

@@ -419,6 +419,7 @@ internal fun LiveTvPreferences.buildSettings(p: Preferences): LiveTvSettings {
         clockOpacity = p[Keys.clockOpacity] ?: d.clockOpacity,
         clockBackground = p[Keys.clockBackground] ?: d.clockBackground,
         guideInfoBackground = p[Keys.guideInfoBackground] ?: d.guideInfoBackground,
+        panelBackground = p[Keys.panelBackground] ?: p[Keys.guideInfoBackground] ?: d.panelBackground, // One setting with the guide's in beta 4
         guideBackdrop = p[Keys.guideBackdrop] ?: d.guideBackdrop,
         recentInPanel = p[Keys.recentInPanel] ?: d.recentInPanel,
         // Before the choice existed it was an on / off switch for Recent.

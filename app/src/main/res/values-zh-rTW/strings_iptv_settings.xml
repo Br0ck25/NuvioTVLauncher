@@ -1026,4 +1026,6 @@
     <string name="phone_bar_expanded_about">"懸浮，一律帶名稱"</string>
     <string name="phone_bar_compact_about">"懸浮，僅圖示"</string>
     <string name="phone_bar_classic_about">"全寬，僅圖示"</string>
+    <string name="iptv_settings_play_bar_background">"播放欄背景"</string>
+    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"播放欄的暗度。標準或深色讓文字在明亮、複雜的畫面上更易閱讀。"</string>
 </resources>

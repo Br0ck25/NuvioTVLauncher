@@ -388,7 +388,7 @@
     <string name="sportsui_region_australia_short">"Australië"</string>
     <string name="sportsui_region_ca">"Canada"</string>
     <string name="sportsui_region_english_long">Engels (VK, VS, Ierland, Canada, Australië)</string>
-    <string name="sportsui_region_explainer">Toont alleen de zenders van die regio voor elke wedstrijd (handig voor commentaar in je taal). Herinneringen en Nu kijken gebruiken ze ook eerst. De andere zijn één klik verder.</string>
+    <string name="sportsui_region_explainer">Toont alleen de zenders van die regio voor elke wedstrijd (handig voor commentaar in je taal).</string>
     <string name="sportsui_region_ie">"Ierland"</string>
     <string name="sportsui_region_usa_short">VS</string>
     <string name="sportsui_remind_me">Herinner mij</string>

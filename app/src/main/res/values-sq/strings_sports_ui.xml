@@ -392,7 +392,7 @@
     <string name="sportsui_region_australia_short">"Australia"</string>
     <string name="sportsui_region_ca">"Kanadaja"</string>
     <string name="sportsui_region_english_long">Anglisht (MB, SHBA, Irlandë, Kanada, Australi)</string>
-    <string name="sportsui_region_explainer">Tregon vetëm kanalet e atij rajoni për çdo ndeshje (e dobishme për komentin në gjuhën tuaj). Kujtesat dhe Shiko tani i përdorin edhe ato të parat. Të tjerat janë një klik larg.</string>
+    <string name="sportsui_region_explainer">Tregon vetëm kanalet e atij rajoni për çdo ndeshje (e dobishme për komentin në gjuhën tuaj).</string>
     <string name="sportsui_region_ie">"Irlanda"</string>
     <string name="sportsui_region_usa_short">SHBA</string>
     <string name="sportsui_remind_me">Më kujto</string>

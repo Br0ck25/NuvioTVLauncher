@@ -154,6 +154,12 @@ class AddonManagerViewModel @Inject constructor(
         observeLiveRows()
     }
 
+    val autoRefreshHours = layoutPreferenceDataStore.addonAutoRefreshHours
+
+    fun setAutoRefreshHours(hours: Int) {
+        viewModelScope.launch { layoutPreferenceDataStore.setAddonAutoRefreshHours(hours) }
+    }
+
     fun requestAddonSyncNow() {
         startupSyncService.requestAddonSyncNow()
     }

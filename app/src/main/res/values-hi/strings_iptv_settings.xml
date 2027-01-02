@@ -1024,4 +1024,6 @@
     <string name="phone_bar_expanded_about">"तैरता है, हमेशा नामों के साथ"</string>
     <string name="phone_bar_compact_about">"तैरता है, सिर्फ़ आइकन"</string>
     <string name="phone_bar_classic_about">"पूरी चौड़ाई, सिर्फ़ आइकन"</string>
+    <string name="iptv_settings_play_bar_background">"प्ले बार बैकग्राउंड"</string>
+    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"प्ले बार कितना गहरा है। स्टैंडर्ड या डार्क से चमकीले, भरे हुए चित्रों पर टेक्स्ट पढ़ना आसान हो जाता है।"</string>
 </resources>

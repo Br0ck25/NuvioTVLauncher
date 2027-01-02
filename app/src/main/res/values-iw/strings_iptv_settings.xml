@@ -1028,4 +1028,6 @@
     <string name="phone_bar_expanded_about">"צף, תמיד עם שמות"</string>
     <string name="phone_bar_compact_about">"צף, סמלים בלבד"</string>
     <string name="phone_bar_classic_about">"לכל הרוחב, סמלים בלבד"</string>
+    <string name="iptv_settings_play_bar_background">"רקע סרגל הניגון"</string>
+    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"כמה כהה סרגל הניגון. רגיל או כהה מקלים על קריאת הטקסט מעל תמונות בהירות ועמוסות."</string>
 </resources>

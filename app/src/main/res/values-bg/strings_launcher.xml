@@ -156,13 +156,15 @@
     <string name="setup_computer_intro">"На компютър в същата Wi-Fi мрежа с инсталиран ADB се свържете с този телевизор и изпълнете командата по-долу."</string>
     <string name="launcher_tool_check_home">"Проверка на бутона „Начало“"</string>
     <string name="launcher_tool_check_home_desc">"Показва кой стартер се отваря, когато натиснете „Начало“."</string>
+    <string name="launcher_tool_stock">"Стартерът на телевизора"</string>
+    <string name="launcher_tool_stock_desc">"Върнете се към него, изключете го или го премахнете."</string>
     <string name="launcher_tool_restore">"Връщане към стартера на телевизора"</string>
     <string name="launcher_tool_restore_desc">"„Начало“ отново ще отваря стартера, с който е дошъл телевизорът. Направете го, преди да деинсталирате Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Изключване на стартера на телевизора"</string>
     <string name="launcher_tool_uninstall_stock">"Премахване на стартера на телевизора"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Като изключването, но остава изключен и след рестарт (Chromecast го включва отново)."</string>
     <string name="launcher_tool_enable_stock">"Повторно включване на стартера на телевизора"</string>
-    <string name="launcher_tool_enable_stock_desc">"Отменя и двете действия по-горе. Използвайте го, ако „Начало“ показва черен екран."</string>
+    <string name="launcher_tool_enable_stock_desc">"Използвайте го, ако „Начало“ показва черен екран."</string>
     <string name="launcher_tool_needs_pairing">"За тези инструменти настройването от телефон трябва да е минало веднъж на този телевизор. Изберете бутона „Начало“ по-горе, настройте с телефона си и опитайте отново."</string>
     <string name="launcher_tool_confirm">"Да, направи го"</string>
     <string name="wizard_later">"Можете да направите всичко това по-късно от Настройки → Стартер."</string>
@@ -235,7 +237,7 @@
     <string name="launcher_settings_row_size">"Размер на картите с приложения"</string>
     <string name="launcher_settings_row_orientation">"Ориентация на реда с приложения"</string>
     <string name="launcher_settings_row_orientation_desc">"Хоризонтални или вертикални плочки в реда в Начало и на страницата с приложения, независимо от картите с плакати."</string>
-    <string name="launcher_settings_row_size_desc">"Колко големи са приложенията в реда в Начало, с размерите на картите с плакати."</string>
+    <string name="launcher_settings_row_size_desc">"Колко големи са приложенията в реда в Начало."</string>
     <string name="launcher_settings_background_glow_desc">"Зад Начало, докато приложение е откроено: приглушено сияние в цветовете на темата ви."</string>
     <string name="launcher_settings_background_artwork_desc">"Зад Начало, докато приложение е откроено: неговото изображение, размазано."</string>
     <string name="launcher_settings_background_custom_desc">"Зад Начало, докато приложение е откроено: ваша картина."</string>
@@ -635,7 +637,7 @@
     <string name="radio_favorite">Любима</string>
     <string name="radio_favorited">В любими</string>
     <string name="radio_stations">Радиостанции</string>
-    <string name="launcher_tool_stock_off_desc">"Тогава „Начало“ може да отвори само Nuvio. Заедно с него се изключва и приложението за настройка на Google, защото то би поело бутона. Ако накрая „Начало“ не отваря Nuvio, всичко се включва отново."</string>
+    <string name="launcher_tool_stock_off_desc">"Тогава „Начало“ може да отвори само Nuvio."</string>
     <string name="launcher_tool_stock_off_confirm">"Да се изключат ли стартерът на телевизора и приложението за настройка на Google? Предаването и Google Home може да спрат да работят, докато не ги включите отново в Настройки → Стартер → Инструменти за бутона „Начало“."</string>
     <string name="launcher_tool_stock_remove_confirm">"Да се премахнат ли стартерът на телевизора и приложението за настройка на Google за този потребител? Предаването и Google Home може да спрат да работят, докато не ги включите отново в Настройки → Стартер → Инструменти за бутона „Начало“."</string>
     <string name="launcher_tool_stock_off">"Готово. „Начало“ отваря Nuvio, а стартерът на телевизора е изключен. Рестартирайте телевизора веднъж, за да проверите дали се появява Nuvio."</string>

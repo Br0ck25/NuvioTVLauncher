@@ -156,13 +156,15 @@
     <string name="setup_computer_intro">"Di komputer pada Wi-Fi yang sama dengan ADB terpasang, hubungkan ke TV ini, lalu jalankan perintah di bawah."</string>
     <string name="launcher_tool_check_home">"Periksa Tombol Beranda"</string>
     <string name="launcher_tool_check_home_desc">"Menunjukkan launcher yang terbuka saat Anda menekan Beranda."</string>
+    <string name="launcher_tool_stock">"Launcher Bawaan TV"</string>
+    <string name="launcher_tool_stock_desc">"Kembali ke sana, matikan, atau hapus."</string>
     <string name="launcher_tool_restore">"Kembali ke Launcher Bawaan TV"</string>
     <string name="launcher_tool_restore_desc">"Beranda membuka lagi launcher bawaan TV Anda. Lakukan ini sebelum mencopot Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Matikan Launcher Bawaan TV"</string>
     <string name="launcher_tool_uninstall_stock">"Hapus Launcher Bawaan TV"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Seperti mematikannya, tetapi tetap mati setelah dimulai ulang (Chromecast menyalakannya lagi)."</string>
     <string name="launcher_tool_enable_stock">"Nyalakan Kembali Launcher Bawaan TV"</string>
-    <string name="launcher_tool_enable_stock_desc">"Membatalkan kedua hal di atas. Gunakan jika Beranda menampilkan layar hitam."</string>
+    <string name="launcher_tool_enable_stock_desc">"Gunakan jika Beranda menampilkan layar hitam."</string>
     <string name="launcher_tool_needs_pairing">"Alat ini memerlukan penyiapan ponsel yang pernah dijalankan di TV ini. Pilih Tombol Beranda di atas, siapkan dengan ponsel, lalu coba lagi."</string>
     <string name="launcher_tool_confirm">"Ya, Lakukan"</string>
     <string name="wizard_later">"Semua ini bisa dilakukan nanti di Pengaturan → Launcher."</string>
@@ -235,7 +237,7 @@
     <string name="launcher_settings_row_size">"Ukuran Kartu Baris Aplikasi"</string>
     <string name="launcher_settings_row_orientation">"Orientasi Baris Aplikasi"</string>
     <string name="launcher_settings_row_orientation_desc">"Ubin aplikasi mendatar atau tegak di baris Aplikasi Beranda dan halaman Aplikasi, apa pun yang dipakai kartu poster."</string>
-    <string name="launcher_settings_row_size_desc">"Besar aplikasi di baris Aplikasi Beranda, sesuai ukuran kartu poster."</string>
+    <string name="launcher_settings_row_size_desc">"Besar aplikasi di baris Aplikasi Beranda."</string>
     <string name="launcher_settings_background_glow_desc">"Di belakang Beranda saat aplikasi disorot: cahaya redup dalam warna tema Anda."</string>
     <string name="launcher_settings_background_artwork_desc">"Di belakang Beranda saat aplikasi disorot: gambar aplikasi itu sendiri, diburamkan."</string>
     <string name="launcher_settings_background_custom_desc">"Di belakang Beranda saat aplikasi disorot: gambar milik Anda."</string>
@@ -632,7 +634,7 @@
     <string name="radio_favorite">Favorit</string>
     <string name="radio_favorited">Difavoritkan</string>
     <string name="radio_stations">Stasiun Radio</string>
-    <string name="launcher_tool_stock_off_desc">"Beranda lalu hanya bisa membuka Nuvio. Aplikasi penyiapan Google ikut dimatikan, karena akan mengambil alih Beranda. Jika Beranda akhirnya tidak membuka Nuvio, semuanya dinyalakan lagi."</string>
+    <string name="launcher_tool_stock_off_desc">"Beranda lalu hanya bisa membuka Nuvio."</string>
     <string name="launcher_tool_stock_off_confirm">"Matikan launcher bawaan TV dan aplikasi penyiapan Google? Transmisi dan Google Home mungkin berhenti berfungsi sampai Anda menyalakannya lagi di Pengaturan → Launcher → Alat Tombol Beranda."</string>
     <string name="launcher_tool_stock_remove_confirm">"Hapus launcher bawaan TV dan aplikasi penyiapan Google untuk pengguna ini? Transmisi dan Google Home mungkin berhenti berfungsi sampai Anda menyalakannya lagi di Pengaturan → Launcher → Alat Tombol Beranda."</string>
     <string name="launcher_tool_stock_off">"Selesai. Beranda membuka Nuvio, dan launcher bawaan TV sudah mati. Mulai ulang TV sekali untuk memastikan Nuvio muncul."</string>

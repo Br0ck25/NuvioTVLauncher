@@ -194,6 +194,9 @@ private fun YouTubeViewModel.searchAll(query: String, withShorts: Boolean = true
 /** The app-wide search's nuTube part: a row of videos for [query], or a row for every kind. Empty when YouTube doesn't answer. */
 internal suspend fun YouTubeViewModel.searchRows(query: String, everyKind: Boolean): List<YtRow> = withContext(Dispatchers.IO) {
     refreshHidden()
+    // A search loads no feed, and the card menu offers Subscribe and your playlists only when signed in.
+    val signed = runCatching { service.signInService.isSigned }.getOrDefault(false)
+    _state.update { it.copy(signedIn = signed) }
     runCatching {
         if (everyKind) (searchAll(query, withShorts = !YouTubeSettings.hideShorts(context)) as? Feed.Rows)?.rows.orEmpty()
         else rowOf(YtSearchFilter.VIDEOS, content.getSearchObserve(query, SearchOptions.TYPE_VIDEO).blockingFirst())

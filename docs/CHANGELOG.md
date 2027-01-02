@@ -35,6 +35,19 @@ Everything since 1.3.0-beta.4.
 - Phones: List Channels in Live TV settings shows how many lists a channel has under its name, so a long name is no longer split in the middle of a word.
 - Updates: with Optimize Updates During Install on, Android 12 and newer no longer ask again after you press Install, where Android allows that. The setting now says that Android may still ask you to confirm.
 - Music: signing in to Last.fm works again. Scan a code with your phone and allow it on Last.fm's page; the phone app opens the page itself.
+- Discover set to Off takes away only its page: its rows on Home stay, as they did before beta 4. To hide the rows too, turn them off in Settings › Discover.
+- Search: hold OK on a nuTube or Music result for its menu, as on the nuTube and Music pages.
+- Addons: Auto Refresh Addons refreshes them every 1, 3, 6, 12 or 24 hours, without restarting the TV. It is off until you pick a time.
+- Setup Sync: a Live TV setting changed just as sync starts is no longer left behind until your next change.
+- Themes & Look: Hide Pill is back for the Modern sidebar, apart from Classic's Hide Sidebar. Each keeps its own choice, and the preview shows the pill.
+- Settings: the clock, the weather's units and its location are in Launcher, under Clock & Weather. What the screensaver shows of them is with the screensaver.
+- Live TV: the play bar has its own darkness again (Play Bar Background), apart from the guide's.
+- Themes & Look: Down lands on the accent color and the theme in use, and then on the first tile, Sidebar.
+- Themes & Look: picking Modern or Classic keeps the highlight on it, and the preview shows that sidebar even when it is set to hide.
+- Arrange Your Info Bar: the preview behind the window stands still, and shows your own bar once you are done, with the profile and settings as one button or two.
+- The Classic sidebar is only as wide as its longest name when it opens, as the Modern one is.
+- Themes & Look: the line round what changed in a preview moves with it, and goes as fast as the rest.
+- Material theme: each page picks one colour from the pictures it opens with and keeps it. It no longer changes with every video or title you highlight.
 
 ## 1.3.0-beta.4
 
@@ -51,7 +64,7 @@ Everything since 1.3.0-beta.3.
 - nuTube and Music use SmartTube's newest engine (Dec 30): going back in a live video works on more of them, YouTube's answers are read faster, and a video no longer waits for its seek pictures before it starts.
 - Settings: Appearance is now Themes & Look. Themes are picked by a picture of what they change (the sidebar, buttons, menus and highlights), with the accent color under them, and every setting for how the app looks is on this one page, a tile for each part of the app: Sidebar, Quick Settings, Home, Posters & Cards, Title Pages, Apps, Settings, Live TV & Sports, Player & Subtitles, Text & Size, App Icon and Screensaver. What you had chosen stays.
 - Themes & Look: each part opens a page with its choices and a picture beside them that changes as you choose, and a Reset that puts only that part back.
-- Phones and tablets can have a theme of their own, with its own accent color and AMOLED Black: turn off Same as TV, on the phone or in the new Phone & Tablet tile on the TV. Both themes sync, so a new phone gets the phone's and a new TV the TV's.
+- Phones and tablets can have a theme of their own, with its own accent color and AMOLED Black: turn off Same as TV on the phone. Both themes sync, so a new phone gets the phone's and a new TV the TV's.
 - Setup Sync: a device on an older version of the app no longer makes the others lose settings it doesn't know yet.
 - Home: the Live TV row opens above your first row, whichever that is, and not between two rows when one was moved over Continue Watching.
 - Discover on phones: with a floating menu bar the page stays still and everything on it stands above the bar. Before, it slid up and down with nothing more to show.
@@ -104,6 +117,17 @@ Everything since 1.3.0-beta.3.
 - Themes & Look: the preview shows a Guide & Sports Background in stronger colors with its name, and Episode Options Overlay is now Episode Menu Background, with a clearer preview.
 - Your Custom Color and Your Custom Gradient are laid out for a phone.
 - Glass theme: the phone's floating menu bar, the bar that connects to your TV and the small music player blur what scrolls under them, like the other glass panels, and so does the closed side menu on a TV. Before Android 12 they are nearly solid instead.
+- Settings: Back returns to the card or setting you opened, on every page, instead of to the first one.
+- Settings: on a page of its own, Right turns a switch on and Left turns it off.
+- Themes & Look: a part you switch off fades from the preview in about half a second, the line around what changed is never cut off, and the preview lines up with the settings beside it.
+- Themes & Look: the previews follow Background Mode, show the sidebar when you change it while it is hidden, show your own apps, and no longer shorten badges to "...".
+- Themes & Look: short lists, such as Card Shape, change on the row itself instead of in a pop-up.
+- Themes & Look: the heading over the tiles is now Customize Piece by Piece.
+- Themes & Look: the theme pictures are bigger and show fewer, clearer parts.
+- Home Apps row: the sizes go up in even steps from Small.
+- Subtitles: Background Color has a None, and the preview in Subtitle Appearance moves with Vertical Offset.
+- Glass: Quick Settings and pop-ups open with their glass already there, instead of solid first.
+- Launcher settings: the TV's own launcher is one row that says if it is on or off, where you go back to it, turn it off or remove it.
 - Themes & Look on phones: the theme you pick shows in one big picture, with what sets it apart in a few words, and the other themes small under it.
 - App Icon & Banner: with "LAUNCHER Follows Icon Color" on, the preview and the logo in the menu show the color at once.
 - Live TV & Sports look, on phones: the background, darkness and size no longer jump to another place as you tap through them, and settings that do nothing on an upright phone are left out.
@@ -705,6 +729,17 @@ Everything since 1.3.0-beta.3.
 - Moving an app with the button held down keeps it on screen and takes it as far as you hold. It used to vanish from the row and come back only a place or two away.
 - Sports: when a league's teams can't be loaded, the follow page says so and has Try Again. It used to say the league had no teams, for up to a week.
 - Google TV: Gemini's answers stay on screen. With the Home button override on, Nuvio opened over them.
+- Drop-down menus no longer repeat what you can already see: when the button you pressed shows its name, the menu has no title beside it. A button with only an icon still gets one.
+- TV Guide: Guide Tools opens straight onto its choices, without "Live TV" and "Tools" above them.
+- Sports and On Demand: the menus for sorting a game's channels, picking a region and picking a movie's copy have less explaining above their choices.
+- Menus: the last names still in sentence case are in Title Case, such as Rename Channel, Change Logo, Family Night and the lengths in Discover.
+- Settings: Integrations under Music opens on a page of its own in Settings, and Back returns to Settings. It used to take you to the Music page.
+- nuTube: Honest Titles and Real Thumbnails (DeArrow) are off until you turn them on, so videos show their own titles and pictures. If you switched either one yourself, your choice stays.
+- Settings: a page you turn off in Sidebar takes its settings out of the Settings menu too, unless something still on uses them. They come back when you turn the page on again.
+- Settings: Hide Unused Settings, in Advanced, decides that. Turn it off to always see the settings of every page.
+- Home: with Interface Size under 100% and the Material or Glass sidebar, a playing trailer no longer shows as a bright strip at the screen's left edge. (Thanks to Arti.)
+- Apps page and Home's Apps row: tall Banner tiles show each app's icon, whole, as the circle and square styles do. Before, they showed the middle of a wide banner with its name cut off. (Thanks to Arti.)
+- Themes & Look: the picture of the Apps page shows tall or wide tiles as you chose, with the names under them.
 
 ## 1.3.0-beta.3
 

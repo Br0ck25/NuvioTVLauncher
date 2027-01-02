@@ -394,7 +394,7 @@
     <string name="sportsui_region_australia_short">"Ausztrália"</string>
     <string name="sportsui_region_ca">"Kanada"</string>
     <string name="sportsui_region_english_long">Angol (Egyesült Királyság, USA, Írország, Kanada, Ausztrália)</string>
-    <string name="sportsui_region_explainer">Minden meccshez csak az adott régió csatornáit mutatja (hasznos a saját nyelveden szóló kommentárhoz). Az emlékeztetők és a Nézés most is először ezeket használják. A többi egy kattintásra van.</string>
+    <string name="sportsui_region_explainer">Minden meccshez csak az adott régió csatornáit mutatja (hasznos a saját nyelveden szóló kommentárhoz).</string>
     <string name="sportsui_region_ie">"Írország"</string>
     <string name="sportsui_remind_me">Emlékeztess</string>
     <string name="sportsui_reminder_cancelled">Emlékeztető törölve</string>

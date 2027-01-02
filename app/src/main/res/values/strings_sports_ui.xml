@@ -18,7 +18,7 @@
     <string name="sportsui_all">All</string>
     <string name="sportsui_all_day">All day</string>
     <string name="sportsui_all_events">All Events</string>
-    <string name="sportsui_all_regions">All regions</string>
+    <string name="sportsui_all_regions">All Regions</string>
     <string name="sportsui_all_their_games">All Their Games</string>
     <string name="sportsui_also_on">Also on %1$s</string>
     <string name="sportsui_also_stood_out">ALSO STOOD OUT</string>
@@ -351,7 +351,7 @@
     <string name="sportsui_origin_home">Home</string>
     <string name="sportsui_origin_live_tv">Live TV</string>
     <string name="sportsui_origin_on_demand">On Demand</string>
-    <string name="sportsui_other_copies">Other copies…</string>
+    <string name="sportsui_other_copies">Other Copies…</string>
     <string name="sportsui_other_copies_of">Other copies of %1$s</string>
     <string name="sportsui_other_streams">Other Streams</string>
     <string name="sportsui_overview">Overview</string>
@@ -360,7 +360,7 @@
     <string name="sportsui_pct_win">%1$d%% win</string>
     <string name="sportsui_penalties">Penalties</string>
     <string name="sportsui_pick_channel_for">Pick the channel for %1$s</string>
-    <string name="sportsui_pick_different_channel">Pick a different channel…</string>
+    <string name="sportsui_pick_different_channel">Pick a Different Channel…</string>
     <string name="sportsui_pick_game">Pick a game to see it here</string>
     <string name="sportsui_pick_game_here">Pick a game to watch here</string>
     <string name="sportsui_pick_network_team">Pick a network or a team, and their games from now on use %1$s too (a team\'s own channel, say).</string>
@@ -409,7 +409,7 @@
     <string name="sportsui_region_ca">Canada</string>
     <string name="sportsui_region_english">English</string>
     <string name="sportsui_region_english_long">English (UK, US, Ireland, Canada, Australia)</string>
-    <string name="sportsui_region_explainer">Shows only that region\'s channels for every game (handy for commentary in your language). Reminders and Watch now use them first too. The others are one click away.</string>
+    <string name="sportsui_region_explainer">Shows only that region\'s channels for every game (handy for commentary in your language).</string>
     <string name="sportsui_region_ie">Ireland</string>
     <string name="sportsui_region_uk">United Kingdom</string>
     <string name="sportsui_region_us">United States</string>
@@ -425,7 +425,7 @@
     <string name="sportsui_replays_highlights">REPLAYS &amp; HIGHLIGHTS</string>
     <string name="sportsui_replays_need_addon">Replays and highlights come from sports add-ons that offer them (HighFly Premium, StremVerse…). None of your add-ons do yet: install one in Add-ons and they\'ll show here.</string>
     <string name="sportsui_reported">Reported</string>
-    <string name="sportsui_reset_automatic">Reset to automatic</string>
+    <string name="sportsui_reset_automatic">Reset to Automatic</string>
     <string name="sportsui_results">RESULTS</string>
     <string name="sportsui_running_order">RUNNING ORDER</string>
     <string name="sportsui_save">Save</string>

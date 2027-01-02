@@ -154,13 +154,15 @@
     <string name="setup_computer_intro">"Verbinde dich an einem Computer im selben WLAN mit installiertem ADB mit diesem Fernseher und führe dann den Befehl unten aus."</string>
     <string name="launcher_tool_check_home">"Home-Taste prüfen"</string>
     <string name="launcher_tool_check_home_desc">"Zeigt, welcher Launcher sich beim Drücken von Home öffnet."</string>
+    <string name="launcher_tool_stock">"Eigener Launcher des Fernsehers"</string>
+    <string name="launcher_tool_stock_desc">"Zu ihm zurückkehren, ihn ausschalten oder entfernen."</string>
     <string name="launcher_tool_restore">"Zurück zum eigenen Launcher des Fernsehers"</string>
     <string name="launcher_tool_restore_desc">"Home öffnet wieder den mitgelieferten Launcher. Mach das, bevor du Nuvio deinstallierst."</string>
     <string name="launcher_tool_disable_stock">"Eigenen Launcher des Fernsehers ausschalten"</string>
     <string name="launcher_tool_uninstall_stock">"Eigenen Launcher des Fernsehers entfernen"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Wie Ausschalten, aber er bleibt auch nach einem Neustart aus (ein Chromecast schaltet ihn wieder ein)."</string>
     <string name="launcher_tool_enable_stock">"Eigenen Launcher des Fernsehers wieder einschalten"</string>
-    <string name="launcher_tool_enable_stock_desc">"Macht beides rückgängig. Verwende das, wenn Home einen schwarzen Bildschirm zeigt."</string>
+    <string name="launcher_tool_enable_stock_desc">"Verwende das, wenn Home einen schwarzen Bildschirm zeigt."</string>
     <string name="launcher_tool_needs_pairing">"Für diese Werkzeuge muss die Einrichtung per Handy an diesem Fernseher einmal gelaufen sein. Wähle oben Home-Taste, richte sie mit dem Handy ein und versuche es erneut."</string>
     <string name="launcher_tool_confirm">"Ja, machen"</string>
     <string name="wizard_later">"Das alles kannst du auch später unter Einstellungen → Launcher erledigen."</string>
@@ -233,7 +235,7 @@
     <string name="launcher_settings_row_size">"Kartengröße der Apps-Reihe"</string>
     <string name="launcher_settings_row_orientation">"Ausrichtung der Apps-Reihe"</string>
     <string name="launcher_settings_row_orientation_desc">"App-Kacheln im Quer- oder Hochformat in der Apps-Reihe und auf der Apps-Seite, unabhängig von den Posterkarten."</string>
-    <string name="launcher_settings_row_size_desc">"Wie groß die Apps in der Apps-Reihe sind, in den Größen der Posterkarten."</string>
+    <string name="launcher_settings_row_size_desc">"Wie groß die Apps in der Apps-Reihe sind."</string>
     <string name="launcher_settings_background_glow_desc">"Hinter der Startseite, während eine App markiert ist: ein sanftes Leuchten in den Farben deines Designs."</string>
     <string name="launcher_settings_background_artwork_desc">"Hinter der Startseite, während eine App markiert ist: das unscharfe Bild dieser App."</string>
     <string name="launcher_settings_background_custom_desc">"Hinter der Startseite, während eine App markiert ist: ein eigenes Bild."</string>
@@ -635,7 +637,7 @@
     <string name="radio_favorite">Favorit</string>
     <string name="radio_favorited">Favorisiert</string>
     <string name="radio_stations">Radiosender</string>
-    <string name="launcher_tool_stock_off_desc">"Home kann dann nur noch Nuvio öffnen. Googles Einrichtungs-App wird mit ausgeschaltet, weil sie Home sonst übernehmen würde. Wenn Home am Ende nicht Nuvio öffnet, wird alles wieder eingeschaltet."</string>
+    <string name="launcher_tool_stock_off_desc">"Home kann dann nur noch Nuvio öffnen."</string>
     <string name="launcher_tool_stock_off_confirm">"Den eigenen Launcher des Fernsehers und Googles Einrichtungs-App ausschalten? Streamen auf den Fernseher und Google Home funktionieren möglicherweise nicht mehr, bis du sie unter Optionen → Launcher → Werkzeuge für die Home-Taste wieder einschaltest."</string>
     <string name="launcher_tool_stock_remove_confirm">"Den eigenen Launcher des Fernsehers und Googles Einrichtungs-App für diesen Nutzer entfernen? Streamen auf den Fernseher und Google Home funktionieren möglicherweise nicht mehr, bis du sie unter Optionen → Launcher → Werkzeuge für die Home-Taste wieder einschaltest."</string>
     <string name="launcher_tool_stock_off">"Fertig. Home öffnet Nuvio, und der eigene Launcher des Fernsehers ist aus. Starte den Fernseher einmal neu, um zu prüfen, ob Nuvio erscheint."</string>

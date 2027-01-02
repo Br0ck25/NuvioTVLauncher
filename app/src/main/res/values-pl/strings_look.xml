@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="look_black_background">Czerń AMOLED</string>
-    <string name="look_fine_tune">Dostrojenie</string>
+    <string name="look_piece_by_piece">Dostosuj element po elemencie</string>
     <string name="look_one_theme">Jeden motyw wszędzie</string>
     <string name="look_same_as_theme">Jak motyw główny</string>
     <string name="look_posters">Plakaty i karty</string>
@@ -12,11 +12,12 @@
     <string name="look_modern">Nowoczesny</string>
     <string name="look_hide_until_opened">Ukryj pasek boczny</string>
     <string name="look_hide_until_opened_sub">Naciśnij W lewo, aby go otworzyć</string>
+    <string name="look_hide_pill">Ukryj pływający wskaźnik</string>
+    <string name="look_hide_pill_sub">Naciśnij W lewo, aby otworzyć pasek boczny</string>
     <string name="look_divider_lines">Linie oddzielające</string>
     <string name="look_divider_lines_sub">Cienkie linie między grupami stron</string>
     <string name="look_reset">Resetuj: %1$s</string>
     <string name="look_reset_sub">Przywraca te ustawienia do stanu początkowego</string>
-    <string name="look_darkness_sub">Jak ciemne są przewodnik i pasek odtwarzania</string>
     <string name="look_phone_tablet">Telefon i tablet</string>
     <string name="look_same_as_tv">Jak na telewizorze</string>
     <string name="look_same_as_tv_sub">Wyłącz, aby telefony i tablety miały własny motyw</string>
@@ -28,4 +29,6 @@
     <string name="look_about_classic">Pełne, ciemne panele</string>
     <string name="look_about_glass">Przezroczyste panele z lekkim rozmyciem</string>
     <string name="look_about_material">Łagodne pastelowe kolory i okrąglejsze kształty</string>
+    <string name="launcher_settings_section_clock">Zegar i pogoda</string>
+    <string name="launcher_settings_section_clock_desc">Jak wyświetlane są czas i pogoda</string>
 </resources>

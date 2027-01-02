@@ -155,10 +155,10 @@ private fun LibraryFilterButton(filters: List<LibraryFilter>, inUse: Int, modifi
         MenuButton({ open = true }) { place, press ->
             NuvioActionButton(if (inUse > 0) "$name ($inUse)" else name, press, modifier.then(place), selected = inUse > 0)
         }
-        // The button says what the menu is; the title is for the filter whose choices are shown.
+        // The button says what the menu is; the line under it is for the filter whose choices are shown.
         var shown by remember(open) { mutableStateOf<String?>(null) }
         val filter = filters.firstOrNull { it.key == shown }
-        if (open) NuvioMenuDialog(filter?.title.orEmpty(), { open = false }) {
+        if (open) NuvioMenuDialog(name, { open = false }, subtitle = filter?.title) {
             var last by remember { mutableStateOf<String?>(null) } // Back lands on the filter it came from
             val first = remember(shown) { FocusRequester() }
             LaunchedEffect(shown) { repeat(FOCUS_TRIES) { if (first.requestFocusAfterFrames()) return@LaunchedEffect } }
@@ -189,7 +189,7 @@ private fun LibrarySortButton(sort: LibraryFilter) {
     Box {
         MenuButton({ open = true }) { place, press -> NuvioActionButton(sort.title, press, place) }
         if (open) NuvioChoiceMenu(
-            title = "", choices = sort.options.map { NuvioChoice(it.value, it.label) }, selected = sort.selected,
+            title = sort.title, choices = sort.options.map { NuvioChoice(it.value, it.label) }, selected = sort.selected,
             onPick = { open = false; sort.onSelect(it) }, onDismiss = { open = false }
         )
     }

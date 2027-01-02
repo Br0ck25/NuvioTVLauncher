@@ -12,7 +12,6 @@
     <string name="msp_follow_team" formatted="true">%1$s takip et</string>
     <string name="msp_following_team" formatted="true">%1$s takip ediliyor</string>
     <string name="msp_sort_title">Bu maçın kanalları</string>
-    <string name="msp_sort_hint">Kendi sıranıza koyun ya da yeniden kontrol edin</string>
     <string name="msp_channel_order">Kanal sırası</string>
     <string name="msp_channel_order_hint">Hangi listeler, eklentiler ve kaliteler önce gelir</string>
     <string name="msp_recheck_hint">Her kanalın çalıştığını yeniden kontrol eder</string>

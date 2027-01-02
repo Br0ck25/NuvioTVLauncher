@@ -36,8 +36,6 @@ import com.nuvio.tv.ui.screens.home.HomeQuickTiles
 import com.nuvio.tv.ui.screens.home.HomeSize
 import com.nuvio.tv.ui.screens.home.HomeTopBarItem
 import com.nuvio.tv.ui.screens.home.HomeTopBarOrder
-import com.nuvio.tv.ui.screens.home.HomeWeather
-import com.nuvio.tv.ui.screens.home.LauncherClockFormat
 import com.nuvio.tv.ui.screens.home.LauncherClockVisibility
 import com.nuvio.tv.youtube.YouTubeSettings
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -85,6 +83,14 @@ internal class LookViewModel @Inject constructor(
         viewModelScope.launch { live.updateSettings(change) }
     }
 
+    private var pickedSidebar: Boolean? = null
+
+    /** The app draws its pages anew in the other sidebar: the new page carries on from the one picked here. */
+    fun pickSidebar(modern: Boolean) { pickedSidebar = modern }
+
+    /** The sidebar picked just before this page was drawn anew (true: Modern), once. */
+    fun consumePickedSidebar(): Boolean? = pickedSidebar.also { pickedSidebar = null }
+
     /** Puts [piece]'s settings back to how they came. What was typed or added (a city, a poster address, badge rules, a wallpaper) stays. */
     fun reset(piece: LookPiece) {
         viewModelScope.launch {
@@ -104,10 +110,7 @@ internal class LookViewModel @Inject constructor(
                     themes.setOwnSkin(null, SkinPiece.QUICK_SETTINGS)
                     HomeTopBarOrder.set(context, HomeTopBarItem.entries)
                     HomeQuickTiles.get(context).hidden.forEach { HomeQuickTiles.setHidden(context, it, false) }
-                    LauncherClockVisibility.Spot.entries.forEach { LauncherClockVisibility.setShown(context, it, !it.hiddenByStock) }
-                    LauncherClockFormat.set(context, LauncherClockFormat.Mode.AUTO)
-                    HomeWeather.setUnits(context, "auto")
-                    HomeWeather.refresh(context)
+                    (LauncherClockVisibility.Spot.entries - LauncherClockVisibility.AMBIENT).forEach { LauncherClockVisibility.setShown(context, it, !it.hiddenByStock) }
                 }
                 LookPiece.APPS -> {
                     AppTileShapeStore.set(context, AppTileShape.CIRCLE)
@@ -131,7 +134,7 @@ internal class LookViewModel @Inject constructor(
                     HomeSize.set(context, HomeSize())
                 }
                 LookPiece.POSTERS -> chooseNuTubeCard(0)
-                LookPiece.PHONE, LookPiece.HOME, LookPiece.TITLE_PAGES, LookPiece.PLAYER, LookPiece.APP_ICON, LookPiece.SCREENSAVER -> Unit
+                LookPiece.HOME, LookPiece.TITLE_PAGES, LookPiece.PLAYER, LookPiece.APP_ICON, LookPiece.SCREENSAVER -> Unit
             }
         }
     }
@@ -141,7 +144,7 @@ internal class LookViewModel @Inject constructor(
 private val FORGOTTEN: Map<LookPiece, Map<String, Set<String>>> = mapOf(
     LookPiece.SIDEBAR to mapOf(
         "layout_settings" to setOf(
-            "modern_sidebar_enabled", "glass_sidepanel_enabled", "modern_sidebar_blur_enabled", "modern_sidebar_glass", "sidebar_collapsed_by_default"
+            "modern_sidebar_enabled", "glass_sidepanel_enabled", "modern_sidebar_blur_enabled", "modern_sidebar_glass", "sidebar_collapsed_by_default", "sidebar_pill_hidden"
         )
     ),
     LookPiece.HOME to mapOf(

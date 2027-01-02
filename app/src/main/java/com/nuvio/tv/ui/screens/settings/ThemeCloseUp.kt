@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
@@ -38,43 +39,25 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
-import com.nuvio.tv.domain.model.SkinPiece
 import com.nuvio.tv.ui.components.NuvioButtonLook
 import com.nuvio.tv.ui.components.NuvioSwitch
 import com.nuvio.tv.ui.components.SkinPanelKind
 import com.nuvio.tv.ui.components.nuvioRowLook
-import com.nuvio.tv.ui.components.nuvioTileLook
 import com.nuvio.tv.ui.components.skinNavContent
 import com.nuvio.tv.ui.components.skinNavFill
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.theme.ThemeColors
 
-/** The parts a theme changes, close up: the menu, its buttons, rows and switches, and a highlighted card. */
+/** The parts a theme changes, close up: the menu, and a panel with its buttons, rows and switches. */
 @Composable
-internal fun ThemeCloseUp(modifier: Modifier = Modifier, look: HomeLook = HomeLook()) = MiniScreen(modifier, look.phone, closer = if (look.phone) PHONE_CLOSER else TV_CLOSER) {
-    val phone = look.phone
-    Scenery(
-        ThemeColors.Violet, ThemeColors.Rose, ThemeColors.Amber,
-        (if (phone) Modifier.fillMaxWidth().height(PHONE_FILM) else Modifier.fillMaxSize()).fadeDown(), sunAt = SUN_AT
-    )
-    if (phone) {
-        Column(
-            Modifier.fillMaxSize().padding(horizontal = NuvioTheme.spacing.lg).padding(top = PHONE_MENU_TOP), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xl)
-        ) {
-            Choices(Modifier.fillMaxWidth(), DpOffset(NuvioTheme.spacing.lg, PHONE_MENU_TOP), DpSize(PHONE_WIDTH.dp / PHONE_CLOSER, PHONE_FILM))
-            Strip(2)
-        }
-        InOwnTheme(look.ownSkins, SkinPiece.MENU_BAR) { BottomBar(look.bar, Modifier.align(Alignment.BottomCenter)) }
-        return@MiniScreen
-    }
-    Row(Modifier.fillMaxSize().padding(NuvioTheme.spacing.lg), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)) {
-        val film = DpSize(TV_WIDTH.dp / TV_CLOSER, TV_HEIGHT.dp / TV_CLOSER)
-        OpenSidebar(Modifier.width(SIDEBAR_WIDTH).fillMaxHeight(), DpOffset(NuvioTheme.spacing.lg, NuvioTheme.spacing.lg), film)
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xl)) {
-            Choices(Modifier.fillMaxWidth(), DpOffset(SIDEBAR_WIDTH + NuvioTheme.spacing.lg * 2, NuvioTheme.spacing.lg), film)
-            Strip(3)
-        }
+internal fun ThemeCloseUp(modifier: Modifier = Modifier) = MiniScreen(modifier, phone = false, closer = TV_CLOSER) {
+    Scenery(ThemeColors.Violet, ThemeColors.Rose, ThemeColors.Amber, Modifier.fillMaxSize().fadeDown(), sunAt = SUN_AT)
+    val film = DpSize(TV_WIDTH.dp / TV_CLOSER, TV_HEIGHT.dp / TV_CLOSER)
+    val edge = NuvioTheme.spacing.md
+    Row(Modifier.fillMaxSize().padding(edge), horizontalArrangement = Arrangement.spacedBy(edge), verticalAlignment = Alignment.CenterVertically) {
+        IconRail(Modifier.width(RAIL_WIDTH).fillMaxHeight(), DpOffset(edge, edge), film)
+        Choices(Modifier.weight(1f).fillMaxHeight(), DpOffset(RAIL_WIDTH + edge * 2, edge), film, tight = true)
     }
 }
 
@@ -102,34 +85,26 @@ internal fun ThemeThumb(modifier: Modifier) = MiniScreen(modifier, phone = true,
 }
 
 @Composable
-private fun OpenSidebar(modifier: Modifier, at: DpOffset, film: DpSize) = Column(
-    modifier.overFilm(RoundedCornerShape(NuvioTheme.radii.xl), at, film).padding(NuvioTheme.spacing.sm),
-    verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs, Alignment.CenterVertically)
+private fun IconRail(modifier: Modifier, at: DpOffset, film: DpSize) = Column(
+    modifier.overFilm(RoundedCornerShape(NuvioTheme.radii.xl), at, film).padding(vertical = NuvioTheme.spacing.sm),
+    verticalArrangement = Arrangement.SpaceEvenly, horizontalAlignment = Alignment.CenterHorizontally
 ) {
-    MENU_ICONS.forEachIndexed { i, icon ->
+    MENU_ICONS.take(RAIL_ICONS).forEachIndexed { i, icon ->
         val here = i == 0
-        val shape = RoundedCornerShape(NuvioTheme.radii.full)
-        val tint = if (here) skinNavContent(true, NuvioTheme.colors.TextPrimary) else NuvioTheme.skin.navIcon ?: NuvioTheme.colors.TextSecondary
-        Row(
-            Modifier.fillMaxWidth().height(48.dp).background(if (here) skinNavFill(true, NuvioTheme.colors.FocusBackground) else Color.Transparent, shape).padding(horizontal = NuvioTheme.spacing.md),
-            horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md), verticalAlignment = Alignment.CenterVertically
-        ) {
-            Icon(icon, null, Modifier.size(NuvioTheme.spacing.xl), tint = tint)
-            Text(
-                stringResource(MENU_NAMES[i]), style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                color = if (here) skinNavContent(true, NuvioTheme.colors.TextPrimary) else NuvioTheme.colors.TextSecondary
-            )
+        Box(Modifier.size(44.dp).background(if (here) skinNavFill(true, NuvioTheme.colors.FocusBackground) else Color.Transparent, CircleShape), Alignment.Center) {
+            Icon(icon, null, Modifier.size(NuvioTheme.spacing.xl), tint = if (here) skinNavContent(true, NuvioTheme.colors.TextPrimary) else NuvioTheme.skin.navIcon ?: NuvioTheme.colors.TextSecondary)
         }
     }
 }
 
-/** An open menu: a pressed and a resting button, and a highlighted row above one at rest. */
+/** An open menu: a pressed and a resting button, and a highlighted row above one at rest. [tight]: in a small picture. */
 @Composable
-private fun Choices(modifier: Modifier, at: DpOffset, film: DpSize) = Column(
-    modifier.overFilm(RoundedCornerShape(NuvioTheme.skin.parts.dialogCorner), at, film).padding(NuvioTheme.spacing.lg),
-    verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
+private fun Choices(modifier: Modifier, at: DpOffset, film: DpSize, tight: Boolean = false) = Column(
+    modifier.overFilm(RoundedCornerShape(NuvioTheme.skin.parts.dialogCorner), at, film).padding(if (tight) NuvioTheme.spacing.md else NuvioTheme.spacing.lg),
+    verticalArrangement = if (tight) Arrangement.SpaceEvenly else Arrangement.spacedBy(NuvioTheme.spacing.sm)
 ) {
-    Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
+    // The pressed one is a little bigger
+    Row(Modifier.padding(horizontal = NuvioTheme.spacing.xs), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
         NuvioButtonLook(stringResource(R.string.hero_play), true, icon = Icons.Filled.PlayArrow, primary = true)
         NuvioButtonLook(stringResource(R.string.nav_library), false)
     }
@@ -140,17 +115,6 @@ private fun Choices(modifier: Modifier, at: DpOffset, film: DpSize) = Column(
         ) {
             Text(stringResource(title), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             NuvioSwitch(i == 0)
-        }
-    }
-}
-
-/** A few cards, the first highlighted. */
-@Composable
-private fun Strip(count: Int) = Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
-    repeat(count) { i ->
-        val colors = SHOWS[i].second
-        Box(Modifier.weight(1f).height(96.dp).nuvioTileLook(i == 0, RoundedCornerShape(NuvioTheme.radii.lg), NuvioTheme.colors.BackgroundCard)) { // theme-check: ok: a drawing
-            Scenery(colors[0], colors[1], colors[2], Modifier.fillMaxSize(), flipped = i % 2 == 1)
         }
     }
 }
@@ -179,12 +143,10 @@ private fun Modifier.overFilm(shape: Shape, at: DpOffset, film: DpSize): Modifie
     }.border(NuvioTheme.spacing.hairline, panel.rim, shape)
 }
 
-private const val TV_CLOSER = 1.5f
-private const val PHONE_CLOSER = 1.1f
+private const val TV_CLOSER = 2.6f
+private const val RAIL_ICONS = 3
 private const val WINDOW_TALL = 240f
 private const val THUMB_CLOSER = 2.1f
 private const val THUMB_TALL = 132f
 private const val SUN_AT = 0.32f
-private val SIDEBAR_WIDTH = 148.dp
-private val PHONE_FILM = 420.dp
-private val PHONE_MENU_TOP = 150.dp
+private val RAIL_WIDTH = 60.dp

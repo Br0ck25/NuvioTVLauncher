@@ -224,7 +224,7 @@ fun DiscoverMixScreen(
                             if (counting) returnTo = OPTIONS
                             viewModel.stop()
                             choosing = true
-                        }) { place, press ->
+                        }, named = true) { place, press ->
                             MixCircle(
                                 label = stringResource(R.string.mui_options),
                                 icon = Icons.Default.Tune,

@@ -1,5 +1,7 @@
 @file:OptIn(androidx.tv.material3.ExperimentalTvMaterial3Api::class)
 package com.nuvio.tv.ui.screens.settings
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.rememberSaveable
 import com.nuvio.tv.mobile.underTop
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
@@ -82,7 +84,7 @@ internal fun SharingSettingsContent(
     val jump = LocalSettingsSearchJump.current
 
     var view by remember { mutableStateOf(SharingView.MAIN) }
-    var open by remember(jump) { mutableStateOf(setOfNotNull(jump?.destination?.section)) }
+    var open by rememberSaveable(jump?.destination?.section, stateSaver = listSaver({ it.toList() }, { it.toSet() })) { mutableStateOf(setOfNotNull(jump?.destination?.section)) }
     var openCategories by remember { mutableStateOf(setOf<SharingCategory>()) }
     var copyCategories by remember { mutableStateOf(setOf<SharingCategory>()) }
     var field by remember { mutableStateOf<SharingField?>(null) }

@@ -395,7 +395,7 @@
     <string name="sportsui_region_australia_short">אוסטרליה</string>
     <string name="sportsui_region_ca">קנדה</string>
     <string name="sportsui_region_english_long">אנגלית (בריטניה, ארה״ב, אירלנד, קנדה, אוסטרליה)</string>
-    <string name="sportsui_region_explainer">מציג רק את הערוצים של האזור הזה לכל משחק (נוח לפרשנות בשפה שלכם). תזכורות וצפייה עכשיו משתמשים בהם קודם. האחרים בלחיצה אחת.</string>
+    <string name="sportsui_region_explainer">מציג רק את הערוצים של האזור הזה לכל משחק (נוח לפרשנות בשפה שלכם).</string>
     <string name="sportsui_region_ie">אירלנד</string>
     <string name="sportsui_region_usa_short">ארה״ב</string>
     <string name="sportsui_remind_me">הזכירו לי</string>

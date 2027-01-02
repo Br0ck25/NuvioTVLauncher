@@ -42,6 +42,7 @@ import com.nuvio.tv.ui.components.NuvioButtonLook
 import com.nuvio.tv.ui.components.nuvioCardDepth
 import com.nuvio.tv.ui.components.nuvioTileLook
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.theme.ThemeColorPalette
 import com.nuvio.tv.ui.theme.ThemeColors
 
 /** Themes & Look > Home: the top of Home, as its layout and its names and ratings make it. */
@@ -59,11 +60,11 @@ internal fun HomePreview(layout: LayoutSettingsUiState, phone: Boolean, modifier
     val hero = modern || layout.heroSectionEnabled
     PreviewWindow(modifier, phone) {
         val edge = if (phone) NuvioTheme.spacing.lg else NuvioTheme.spacing.xl
-        if (hero) HomeFilm(landing || modern && layout.modernHeroFullScreenBackdropEnabled, phone, layout.homeBackgroundMode.takeIf { modern && !landing } ?: BackgroundMode.NORMAL)
+        if (hero) HomeFilm(landing || modern && layout.modernHeroFullScreenBackdropEnabled, phone, layout.homeBackgroundMode.takeIf { modern } ?: BackgroundMode.NORMAL)
         if (layout.selectedLayout == HomeLayout.CLASSIC && layout.classicFocusGradientEnabled) Box(
             Modifier.fillMaxSize().background(Brush.horizontalGradient(0.35f to Color.Transparent, 1f to ThemeColors.Rose.secondary.copy(alpha = 0.55f)))
         )
-        if (change.line.value > 0f) Box(Modifier.fillMaxSize().padding(NuvioTheme.spacing.sm).pointsTo(change, "layout", "landing", "wide", "background", "glow"))
+        Box(Modifier.fillMaxSize().pointsTo(change, "layout", "landing", "wide", "background", "glow"))
         Column(Modifier.fillMaxSize().padding(start = edge, top = edge), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
             val grid = layout.selectedLayout == HomeLayout.GRID
             if (hero && (!phone || !grid || change.key == "hero")) Column( // Low as it is, a phone's shows the grid itself
@@ -92,14 +93,22 @@ internal fun HomePreview(layout: LayoutSettingsUiState, phone: Boolean, modifier
     }
 }
 
-/** The film behind Home's top. */
+/** The film behind Home's top, on a page in its colors. */
 @Composable
-private fun BoxScope.HomeFilm(wide: Boolean, phone: Boolean, background: BackgroundMode) = when {
-    background == BackgroundMode.DOMINANT_COLOR -> Box(Modifier.fillMaxSize().alpha(0.5f).background(ThemeColors.Rose.secondaryVariant))
-    else -> Scenery(
+private fun BoxScope.HomeFilm(wide: Boolean, phone: Boolean, background: BackgroundMode) {
+    PageTint(background, ThemeColors.Violet, ThemeColors.Rose, ThemeColors.Amber)
+    Scenery(
         ThemeColors.Violet, ThemeColors.Rose, ThemeColors.Amber,
-        if (wide || phone || background == BackgroundMode.CINEMATIC) Modifier.fillMaxSize().fadeDown() else Modifier.align(Alignment.TopEnd).size(430.dp, 240.dp).fadeIntoPage(), sunAt = 0.6f
+        if (wide || phone) Modifier.fillMaxSize().fadeDown() else Modifier.align(Alignment.TopEnd).size(430.dp, 240.dp).fadeIntoPage(), sunAt = 0.6f
     )
+}
+
+/** The page behind a film's picture in the background [mode] picked: plain, its colors run together, or its main color. */
+@Composable
+internal fun PageTint(mode: BackgroundMode, sky: ThemeColorPalette, glow: ThemeColorPalette, sun: ThemeColorPalette) = when (mode) {
+    BackgroundMode.NORMAL -> Unit
+    BackgroundMode.CINEMATIC -> Scenery(sky, glow, sun, Modifier.fillMaxSize().alpha(0.55f), blurred = true)
+    BackgroundMode.DOMINANT_COLOR -> Box(Modifier.fillMaxSize().alpha(0.6f).background(glow.secondaryVariant))
 }
 
 /** A row's name, with its add-on and its type where those are shown. */

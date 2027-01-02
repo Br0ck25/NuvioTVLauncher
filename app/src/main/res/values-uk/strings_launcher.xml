@@ -158,13 +158,15 @@
     <string name="setup_computer_intro">"На комп\'ютері в тій самій мережі Wi-Fi з установленим ADB підключіться до телевізора й виконайте команду нижче."</string>
     <string name="launcher_tool_check_home">"Перевірити кнопку «Додому»"</string>
     <string name="launcher_tool_check_home_desc">"Показує, який лаунчер відкриває кнопка «Додому»."</string>
+    <string name="launcher_tool_stock">"Лаунчер телевізора"</string>
+    <string name="launcher_tool_stock_desc">"Повернутися до нього, вимкнути або видалити."</string>
     <string name="launcher_tool_restore">"Повернутися до лаунчера телевізора"</string>
     <string name="launcher_tool_restore_desc">"«Додому» знову відкриватиме лаунчер, з яким постачався телевізор. Зробіть це перед видаленням Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Вимкнути лаунчер телевізора"</string>
     <string name="launcher_tool_uninstall_stock">"Вилучити лаунчер телевізора"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Те саме, що вимкнення, але він лишається вимкненим і після перезапуску (Chromecast вмикає його знову)."</string>
     <string name="launcher_tool_enable_stock">"Знову ввімкнути лаунчер телевізора"</string>
-    <string name="launcher_tool_enable_stock_desc">"Скасовує обидві дії вище. Скористайтеся, якщо «Додому» показує чорний екран."</string>
+    <string name="launcher_tool_enable_stock_desc">"Скористайтеся, якщо «Додому» показує чорний екран."</string>
     <string name="launcher_tool_needs_pairing">"Для цих інструментів потрібно хоча б раз виконати налаштування з телефона на цьому телевізорі. Виберіть вище кнопку «Додому», налаштуйте з телефона та спробуйте знову."</string>
     <string name="launcher_tool_confirm">"Так, зробити"</string>
     <string name="wizard_later">"Усе це можна зробити пізніше: Налаштування → Лаунчер."</string>
@@ -237,7 +239,7 @@
     <string name="launcher_settings_row_size">"Розмір карток рядка застосунків"</string>
     <string name="launcher_settings_row_orientation">"Орієнтація рядка застосунків"</string>
     <string name="launcher_settings_row_orientation_desc">"Горизонтальні або вертикальні плитки в рядку застосунків на Головній і на сторінці застосунків, незалежно від карток постерів."</string>
-    <string name="launcher_settings_row_size_desc">"Розмір застосунків у рядку на Головній, як у карток постерів."</string>
+    <string name="launcher_settings_row_size_desc">"Розмір застосунків у рядку на Головній."</string>
     <string name="launcher_settings_background_glow_desc">"За Головною, коли застосунок виділено: м\'яке сяйво в кольорах вашої теми."</string>
     <string name="launcher_settings_background_artwork_desc">"За Головною, коли застосунок виділено: розмита ілюстрація цього застосунку."</string>
     <string name="launcher_settings_background_custom_desc">"За Головною, коли застосунок виділено: ваше власне зображення."</string>
@@ -641,7 +643,7 @@
     <string name="radio_favorite">В обране</string>
     <string name="radio_favorited">В обраному</string>
     <string name="radio_stations">Радіостанції</string>
-    <string name="launcher_tool_stock_off_desc">"Тоді «Додому» зможе відкрити лише Nuvio. Разом із лаунчером вимикається програма налаштування Google, бо вона зайняла б цю кнопку. Якщо зрештою «Додому» не відкриває Nuvio, усе вмикається знову."</string>
+    <string name="launcher_tool_stock_off_desc">"Тоді «Додому» зможе відкрити лише Nuvio."</string>
     <string name="launcher_tool_stock_off_confirm">"Вимкнути лаунчер телевізора та програму налаштування Google? Трансляція та Google Home можуть не працювати, доки ви не ввімкнете їх знову: Налаштування → Лаунчер → Інструменти кнопки «Додому»."</string>
     <string name="launcher_tool_stock_remove_confirm">"Видалити лаунчер телевізора та програму налаштування Google для цього користувача? Трансляція та Google Home можуть не працювати, доки ви не ввімкнете їх знову: Налаштування → Лаунчер → Інструменти кнопки «Додому»."</string>
     <string name="launcher_tool_stock_off">"Готово. «Додому» відкриває Nuvio, лаунчер телевізора вимкнено. Один раз перезапустіть телевізор і перевірте, чи з\'являється Nuvio."</string>

@@ -130,6 +130,19 @@ class SideMenuLayoutTest(private val modern: Boolean, private val logo: Boolean,
         assertEquals("$item, $longest", 21f, (item.right - longest).value, 2f) // The room at the item's edge, and what an icon leaves of its own
     }
 
+    /** On a TV with few pages, none of them drawn smaller. */
+    @Test
+    fun `a short menu on a TV is no wider than its names need`() {
+        assumeTrue(!logo)
+        pages = MenuIconSamples.pages.filter { it.label in setOf("Search", "Home", "Live TV", "Sports", "nuTube", "Music", "Spotify", "Settings") }
+        here = "Home"
+        open()
+        TabletPill().picture(compose, "tv-short-$modern-$skin")
+        val item = compose.onNodeWithContentDescription("Music").getUnclippedBoundsInRoot()
+        val longest = pages.maxOf { compose.onNodeWithText(it.label, useUnmergedTree = true).getUnclippedBoundsInRoot().right }
+        assertEquals("$item, $longest", if (modern) 21f else 16f, (item.right - longest).value, 2f)
+    }
+
     /** The pages' real icons beside pinned apps, on nuTube, then down to the apps. */
     @Test
     fun `pinned apps look like the pages around them`() {

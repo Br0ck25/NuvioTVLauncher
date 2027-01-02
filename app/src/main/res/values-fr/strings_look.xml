@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="look_black_background">Noir AMOLED</string>
-    <string name="look_fine_tune">Réglage fin</string>
+    <string name="look_piece_by_piece">Personnaliser élément par élément</string>
     <string name="look_one_theme">Utiliser un seul thème partout</string>
     <string name="look_same_as_theme">Identique au thème principal</string>
     <string name="look_posters">Affiches et cartes</string>
@@ -12,11 +12,12 @@
     <string name="look_modern">Moderne</string>
     <string name="look_hide_until_opened">Masquer la barre latérale</string>
     <string name="look_hide_until_opened_sub">Appuyez sur Gauche pour l’ouvrir</string>
+    <string name="look_hide_pill">Masquer la pastille flottante</string>
+    <string name="look_hide_pill_sub">Appuyez sur Gauche pour ouvrir la barre latérale</string>
     <string name="look_divider_lines">Lignes de séparation</string>
     <string name="look_divider_lines_sub">De fines lignes entre les groupes de pages</string>
     <string name="look_reset">Réinitialiser %1$s</string>
     <string name="look_reset_sub">Remet ces réglages comme au départ</string>
-    <string name="look_darkness_sub">L’assombrissement du guide et de la barre de lecture</string>
     <string name="look_phone_tablet">Téléphone et tablette</string>
     <string name="look_same_as_tv">Identique à la TV</string>
     <string name="look_same_as_tv_sub">Désactivez pour donner aux téléphones et tablettes leur propre thème</string>
@@ -28,4 +29,6 @@
     <string name="look_about_classic">Panneaux sombres et opaques</string>
     <string name="look_about_glass">Panneaux transparents au flou doux</string>
     <string name="look_about_material">Couleurs pastel douces et formes plus rondes</string>
+    <string name="launcher_settings_section_clock">Horloge et météo</string>
+    <string name="launcher_settings_section_clock_desc">Comment l’heure et la météo s’affichent</string>
 </resources>

@@ -81,8 +81,12 @@ Menu rules:
 ### Drop-downs
 
 A menu that opens from a button looks like nuTube's settings menu (John, Dec 24): one shape that closes round the
-button and extends from it, with the title beside the button. This is the default for sort orders, filters, choosers
-and "⋯" menus.
+button and extends from it. This is the default for sort orders, filters, choosers and "⋯" menus.
+
+Nothing in it repeats what is already on screen (John, Jan 1). A button that shows its name is the menu's title; only
+round an icon alone does the title stand beside it. `MenuButton` sees to that by itself, so give every menu its real
+title: a screen reader says it either way. No line under it that only names the page or the menu again, and a heading
+only where a menu has more than one group.
 
 Wrap the button in `MenuButton`; the menu it opens drops down from it by itself:
 
@@ -95,6 +99,7 @@ if (sorting) NuvioChoiceMenu(title, choices, selected, onPick = { ... }, onDismi
   in use. For actions: `NuvioMenuDialog`, or `MuiMenu` on the redesigned pages. All three drop down the same way.
 - `place` goes on the whole button, its name under it included, or the panel cuts the name in half.
 - `field = true` for a wide box that already shows its own name and value (Library's filters).
+- `named = true` for a round button with its name under it (Discover's).
 - The panel finds its own room: to the side with the most of it, and up from a button low on the screen. A tap on the
   button or beside the panel closes it.
 - Not drop-downs: confirmations, text entry, forms, full-page lists and hold-OK menus.

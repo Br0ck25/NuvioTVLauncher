@@ -158,13 +158,15 @@
     <string name="setup_computer_intro">"Na počítači s ADB na rovnakej Wi-Fi sa pripojte k tomuto televízoru a spustite príkaz nižšie."</string>
     <string name="launcher_tool_check_home">"Skontrolovať tlačidlo Home"</string>
     <string name="launcher_tool_check_home_desc">"Ukáže, ktorý spúšťač sa otvorí po stlačení Home."</string>
+    <string name="launcher_tool_stock">"Spúšťač televízora"</string>
+    <string name="launcher_tool_stock_desc">"Vráťte sa k nemu, vypnite ho alebo odstráňte."</string>
     <string name="launcher_tool_restore">"Vrátiť sa k spúšťaču televízora"</string>
     <string name="launcher_tool_restore_desc">"Home bude znova otvárať spúšťač, s ktorým televízor prišiel. Urobte to pred odinštalovaním Nuvia."</string>
     <string name="launcher_tool_disable_stock">"Vypnúť spúšťač televízora"</string>
     <string name="launcher_tool_uninstall_stock">"Odstrániť spúšťač televízora"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Ako vypnutie, ale zostane vypnutý aj po reštarte (Chromecast ho znova zapne)."</string>
     <string name="launcher_tool_enable_stock">"Znova zapnúť spúšťač televízora"</string>
-    <string name="launcher_tool_enable_stock_desc">"Vráti späť obe možnosti vyššie. Použite, ak Home ukazuje čiernu obrazovku."</string>
+    <string name="launcher_tool_enable_stock_desc">"Použite, ak Home ukazuje čiernu obrazovku."</string>
     <string name="launcher_tool_needs_pairing">"Tieto nástroje vyžadujú, aby na tomto televízore raz prebehlo nastavenie telefónom. Vyberte Tlačidlo Home vyššie, nastavte telefónom a skúste to znova."</string>
     <string name="launcher_tool_confirm">"Áno, urobiť to"</string>
     <string name="wizard_later">"Všetko môžete urobiť neskôr v Nastavenia → Spúšťač."</string>
@@ -237,7 +239,7 @@
     <string name="launcher_settings_row_size">"Veľkosť kariet v riadku aplikácií"</string>
     <string name="launcher_settings_row_orientation">"Orientácia riadka aplikácií"</string>
     <string name="launcher_settings_row_orientation_desc">"Dlaždice na šírku alebo na výšku v riadku aplikácií na Domov a na stránke aplikácií, bez ohľadu na karty s plagátmi."</string>
-    <string name="launcher_settings_row_size_desc">"Aké veľké sú aplikácie v riadku na Domov, vo veľkostiach kariet s plagátmi."</string>
+    <string name="launcher_settings_row_size_desc">"Aké veľké sú aplikácie v riadku na Domov."</string>
     <string name="launcher_settings_background_glow_desc">"Za Domov, kým je aplikácia zvýraznená: jemná žiara vo farbách témy."</string>
     <string name="launcher_settings_background_artwork_desc">"Za Domov, kým je aplikácia zvýraznená: jej vlastná grafika, rozmazaná."</string>
     <string name="launcher_settings_background_custom_desc">"Za Domov, kým je aplikácia zvýraznená: váš vlastný obrázok."</string>
@@ -641,7 +643,7 @@
     <string name="radio_favorite">Obľúbiť</string>
     <string name="radio_favorited">Obľúbené</string>
     <string name="radio_stations">Rádiové stanice</string>
-    <string name="launcher_tool_stock_off_desc">"Home potom môže otvoriť iba Nuvio. Spolu so spúšťačom sa vypne aj aplikácia Google na nastavenie, pretože by tlačidlo prevzala. Ak Home nakoniec neotvorí Nuvio, všetko sa znova zapne."</string>
+    <string name="launcher_tool_stock_off_desc">"Home potom môže otvoriť iba Nuvio."</string>
     <string name="launcher_tool_stock_off_confirm">"Vypnúť spúšťač televízora a aplikáciu Google na nastavenie? Prenášanie a Google Home nemusia fungovať, kým ich znova nezapnete v Nastavenia → Spúšťač → Nástroje tlačidla Home."</string>
     <string name="launcher_tool_stock_remove_confirm">"Odstrániť spúšťač televízora a aplikáciu Google na nastavenie pre tohto používateľa? Prenášanie a Google Home nemusia fungovať, kým ich znova nezapnete v Nastavenia → Spúšťač → Nástroje tlačidla Home."</string>
     <string name="launcher_tool_stock_off">"Hotovo. Home otvára Nuvio a spúšťač televízora je vypnutý. Raz reštartujte televízor a overte, že sa Nuvio zobrazí."</string>

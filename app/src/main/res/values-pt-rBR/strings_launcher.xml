@@ -151,13 +151,15 @@
     <string name="setup_computer_intro">"Em um computador no mesmo Wi-Fi e com ADB instalado, conecte-se a esta TV e execute o comando abaixo."</string>
     <string name="launcher_tool_check_home">"Testar o botão Home"</string>
     <string name="launcher_tool_check_home_desc">"Mostra qual launcher abre quando você pressiona Home."</string>
+    <string name="launcher_tool_stock">"O launcher da TV"</string>
+    <string name="launcher_tool_stock_desc">"Volte a ele, desative-o ou remova-o."</string>
     <string name="launcher_tool_restore">"Voltar ao launcher da TV"</string>
     <string name="launcher_tool_restore_desc">"Home volta a abrir o launcher que veio com a TV. Faça isso antes de desinstalar o Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Desativar o launcher da TV"</string>
     <string name="launcher_tool_uninstall_stock">"Remover o launcher da TV"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Como desativar, mas continua desativado depois de reiniciar (um Chromecast o ativa de novo)."</string>
     <string name="launcher_tool_enable_stock">"Reativar o launcher da TV"</string>
-    <string name="launcher_tool_enable_stock_desc">"Desfaz as duas opções acima. Use se Home mostrar uma tela preta."</string>
+    <string name="launcher_tool_enable_stock_desc">"Use se Home mostrar uma tela preta."</string>
     <string name="launcher_tool_needs_pairing">"Estas ferramentas precisam que a configuração pelo celular tenha sido feita uma vez nesta TV. Selecione Botão Home acima, configure com o celular e tente de novo."</string>
     <string name="launcher_tool_confirm">"Sim, fazer isso"</string>
     <string name="wizard_later">"Você pode fazer isso depois em Configurações → Launcher."</string>
@@ -230,7 +232,7 @@
     <string name="launcher_settings_row_size">"Tamanho dos cartões da fileira de apps"</string>
     <string name="launcher_settings_row_orientation">"Orientação da fileira de apps"</string>
     <string name="launcher_settings_row_orientation_desc">"Blocos de apps na horizontal ou na vertical na fileira do Início e na página de apps, seja qual for o formato dos pôsteres."</string>
-    <string name="launcher_settings_row_size_desc">"O tamanho dos apps na fileira do Início, nos mesmos tamanhos dos cartões de pôster."</string>
+    <string name="launcher_settings_row_size_desc">"O tamanho dos apps na fileira do Início."</string>
     <string name="launcher_settings_background_glow_desc">"Atrás do Início enquanto um app está destacado: um brilho suave nas cores do seu tema."</string>
     <string name="launcher_settings_background_artwork_desc">"Atrás do Início enquanto um app está destacado: a arte do próprio app, desfocada."</string>
     <string name="launcher_settings_background_custom_desc">"Atrás do Início enquanto um app está destacado: uma imagem sua."</string>
@@ -638,7 +640,7 @@
     <string name="radio_favorite">Favorito</string>
     <string name="radio_favorited">Favoritado</string>
     <string name="radio_stations">Emissoras de rádio</string>
-    <string name="launcher_tool_stock_off_desc">"O Home então só pode abrir o Nuvio. O app de configuração do Google é desativado junto, porque ele assumiria o Home. Se no fim o Home não abrir o Nuvio, tudo é ativado de novo."</string>
+    <string name="launcher_tool_stock_off_desc">"O Home então só pode abrir o Nuvio."</string>
     <string name="launcher_tool_stock_off_confirm">"Desativar o launcher da TV e o app de configuração do Google? A transmissão e o Google Home podem parar de funcionar até você ativá-los de novo em Ajustes → Launcher → Ferramentas do botão Home."</string>
     <string name="launcher_tool_stock_remove_confirm">"Remover o launcher da TV e o app de configuração do Google para este usuário? A transmissão e o Google Home podem parar de funcionar até você ativá-los de novo em Ajustes → Launcher → Ferramentas do botão Home."</string>
     <string name="launcher_tool_stock_off">"Pronto. O Home abre o Nuvio, e o launcher da TV está desativado. Reinicie a TV uma vez para conferir se o Nuvio aparece."</string>

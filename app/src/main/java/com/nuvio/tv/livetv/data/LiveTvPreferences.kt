@@ -312,6 +312,7 @@ class LiveTvPreferences @Inject internal constructor(
         val clockOpacity = intPreferencesKey("clock_opacity")
         val clockBackground = booleanPreferencesKey("clock_background")
         val guideInfoBackground = stringPreferencesKey("guide_info_background")
+        val panelBackground = stringPreferencesKey("panel_background")
         val guideBackdrop = stringPreferencesKey("guide_backdrop")
         val recentInPanel = booleanPreferencesKey("recent_in_panel")
         val panelRow = stringPreferencesKey("panel_row")
@@ -1011,16 +1012,16 @@ class LiveTvPreferences @Inject internal constructor(
             }
             val projection = SetupSyncProjection({ DeviceSettingsBackup.isRecordingOptimization(it) ||
                 (it in SYNC_EXCLUDED && DeviceSettingsBackup.wireName(it) == null) }, ::syncString)
-            var previous = projection.values(store.data.first())
-            preferenceSnapshotReady.await()
-            send(Unit)
-            launch { for (change in externalChanges) send(Unit) }
+            // One collector from the start: a change made between two of them could be missed until the next one.
+            var previous: Map<String, Any>? = null
             store.data.collect { stored ->
                 val current = projection.values(stored)
-                if (current != previous) {
-                    previous = current
+                if (previous == null) {
+                    preferenceSnapshotReady.await()
                     send(Unit)
-                }
+                    launch { for (change in externalChanges) send(Unit) }
+                } else if (current != previous) send(Unit)
+                previous = current
             }
         } finally {
             observers.asReversed().forEach { it.close() }

@@ -12,7 +12,6 @@
     <string name="msp_follow_team" formatted="true">Стежити за %1$s</string>
     <string name="msp_following_team" formatted="true">Ви стежите за %1$s</string>
     <string name="msp_sort_title">Канали цього матчу</string>
-    <string name="msp_sort_hint">Розставте їх по-своєму або перевірте знову</string>
     <string name="msp_channel_order">Порядок каналів</string>
     <string name="msp_channel_order_hint">Які плейлисти, доповнення та якість ідуть першими</string>
     <string name="msp_recheck_hint">Знову перевіряє, що кожен канал працює</string>

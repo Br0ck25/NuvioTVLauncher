@@ -391,7 +391,7 @@
     <string name="sportsui_region_australia_short">ஆஸ்திரேலியா</string>
     <string name="sportsui_region_ca">கனடா</string>
     <string name="sportsui_region_english_long">ஆங்கிலம் (UK, US, அயர்லாந்து, கனடா, ஆஸ்திரேலியா)</string>
-    <string name="sportsui_region_explainer">ஒவ்வொரு விளையாட்டிற்கும் அந்தப் பகுதியின் சேனல்களை மட்டும் காட்டும் (உங்கள் மொழியில் வர்ணனைக்கு வசதி). நினைவூட்டல்களும் இப்போது பார்க்கவும் அவற்றை முதலில் பயன்படுத்தும். மற்றவை ஒரு கிளிக் தூரத்தில்.</string>
+    <string name="sportsui_region_explainer">ஒவ்வொரு விளையாட்டிற்கும் அந்தப் பகுதியின் சேனல்களை மட்டும் காட்டும் (உங்கள் மொழியில் வர்ணனைக்கு வசதி).</string>
     <string name="sportsui_region_ie">அயர்லாந்து</string>
     <string name="sportsui_remind_me">எனக்கு நினைவூட்டவும்</string>
     <string name="sportsui_reminder_cancelled">நினைவூட்டல் ரத்து செய்யப்பட்டது</string>

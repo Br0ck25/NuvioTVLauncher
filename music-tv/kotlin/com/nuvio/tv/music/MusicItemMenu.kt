@@ -7,6 +7,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import com.music.bitchord.data.model.BrowseItem
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.R
 import com.nuvio.tv.core.media.NowPlaying
@@ -32,6 +33,7 @@ internal object MusicItemMenu {
         class ForSong(val song: Song, val play: () -> Unit) : Target
         class ForStation(val station: RadioStation, val play: () -> Unit) : Target
         class ForPin(val pin: MusicHomePin, val play: () -> Unit) : Target
+        class ForPage(val page: BrowseItem, val open: () -> Unit) : Target
     }
 
     internal val target = MutableStateFlow<Target?>(null)
@@ -40,6 +42,11 @@ internal object MusicItemMenu {
         private set
 
     fun openSong(song: Song, fromHome: Boolean, play: () -> Unit) = show(Target.ForSong(song, play), fromHome)
+
+    /** An album, artist or playlist: Open, Pin to Your Music and, for one with songs, Download all. */
+    fun openPage(page: BrowseItem, open: () -> Unit) {
+        if (MusicHomePin.of(page.browseId, page.title, page.subtitle, page.thumbnailUrl) != null) show(Target.ForPage(page, open), false)
+    }
 
     fun openStation(station: RadioStation, fromHome: Boolean = false, play: () -> Unit) = show(Target.ForStation(station, play), fromHome)
 
@@ -92,6 +99,18 @@ internal fun MusicItemMenuHost() {
     when (current) {
         is MusicItemMenu.Target.ForSong -> MusicSongMenu(current.song, current.play, MusicItemMenu::close, onOpenMusic = if (fromHome) ({ MusicItemMenu.openInMusic(current.song, current.play) }) else null)
         is MusicItemMenu.Target.ForStation -> RadioStationMenu(current.station, current.play, MusicItemMenu::close, fromHome)
+        is MusicItemMenu.Target.ForPage -> {
+            val page = current.page
+            MusicCollectionMenu(
+                title = page.title,
+                subtitle = page.subtitle.takeIf { it.isNotBlank() },
+                onOpen = current.open,
+                onPlay = null,
+                loadSongs = if (isCollectionId(page.browseId)) ({ musicBrowseSongs(page.browseId) }) else null,
+                onClose = MusicItemMenu::close,
+                pin = MusicHomePin.of(page.browseId, page.title, page.subtitle, page.thumbnailUrl)
+            )
+        }
         is MusicItemMenu.Target.ForPin -> MusicCollectionMenu(
             title = current.pin.title,
             subtitle = current.pin.subtitle.ifBlank { null },

@@ -1024,4 +1024,6 @@
     <string name="phone_bar_expanded_about">"Svæver, altid med navne"</string>
     <string name="phone_bar_compact_about">"Svæver, kun ikoner"</string>
     <string name="phone_bar_classic_about">"Fuld bredde, kun ikoner"</string>
+    <string name="iptv_settings_play_bar_background">"Baggrund for afspilningsbjælke"</string>
+    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"Hvor mørk afspilningsbjælken er. Standard eller Mørk gør teksten lettere at læse over lyse, travle billeder."</string>
 </resources>

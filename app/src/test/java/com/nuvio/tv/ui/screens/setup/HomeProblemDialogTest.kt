@@ -1,6 +1,8 @@
 package com.nuvio.tv.ui.screens.setup
 
 import android.content.Context
+import android.content.pm.ApplicationInfo
+import android.content.pm.PackageInfo
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -17,10 +19,12 @@ import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.pressKey
 import com.nuvio.tv.core.launcher.DeviceAction
+import com.nuvio.tv.core.launcher.DeviceCommands
 import com.nuvio.tv.core.launcher.HomeKeeper
 import com.nuvio.tv.core.launcher.LauncherSetup
 import com.nuvio.tv.core.launcher.LocalAdbSetup
 import com.nuvio.tv.core.launcher.SetupStep
+import com.nuvio.tv.ui.components.picture
 import com.nuvio.tv.ui.screens.settings.LauncherDeviceTools
 import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -29,6 +33,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
@@ -97,18 +102,39 @@ class HomeProblemDialogTest {
         assertEquals(listOf(DeviceAction.FIX_HOME), ran)
     }
 
-    @Test fun `the launcher tools fit and ask before turning anything off`() {
-        val context = androidx.test.core.app.ApplicationProvider.getApplicationContext<Context>()
-        LauncherSetup.setStockTurnedOff(context, true) // a removed launcher leaves nothing else to know the TV by
+    private val context = androidx.test.core.app.ApplicationProvider.getApplicationContext<Context>()
+
+    private fun tools() {
         compose.setContent {
             NuvioTheme { Column(Modifier.verticalScroll(rememberScrollState())) { LauncherDeviceTools(setup) } }
         }
         settle()
+        compose.picture("launcher tools")
         compose.assertNothingCutOff { settle() }
-        press("Turn Off the TV's Own Launcher")
+        press("The TV's Own Launcher")
+        compose.picture("launcher tools open")
+        compose.assertNothingCutOff { settle() }
+    }
+
+    @Test fun `the tv's own launcher is one row, and asks before it is turned off`() {
+        shadowOf(context.packageManager).installPackage(PackageInfo().apply {
+            packageName = DeviceCommands.STOCK_LAUNCHERS.first()
+            applicationInfo = ApplicationInfo().apply { packageName = DeviceCommands.STOCK_LAUNCHERS.first(); enabled = true }
+        })
+        tools()
+        walkDown("Go Back to the TV's Own Launcher", "Turn Off", "Remove")
+        press("Turn Off")
         walkDown("Yes, Do It", "Cancel")
         assertEquals(emptyList<DeviceAction>(), ran)
         press("Yes, Do It")
         assertEquals(listOf(DeviceAction.DISABLE_STOCK), ran)
+    }
+
+    @Test fun `one that was removed can only be turned on or gone back to`() {
+        LauncherSetup.setStockTurnedOff(context, true) // a removed launcher leaves nothing else to know the TV by
+        tools()
+        walkDown("Turn On", "Go Back to the TV's Own Launcher")
+        press("Turn On")
+        assertEquals(listOf(DeviceAction.ENABLE_STOCK), ran)
     }
 }

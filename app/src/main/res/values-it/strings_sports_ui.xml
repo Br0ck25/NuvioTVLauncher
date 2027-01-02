@@ -391,7 +391,7 @@
     <string name="sportsui_region_australia_short">"Australia"</string>
     <string name="sportsui_region_ca">"Canada"</string>
     <string name="sportsui_region_english_long">Inglese (Regno Unito, USA, Irlanda, Canada, Australia)</string>
-    <string name="sportsui_region_explainer">Mostra solo i canali di quella regione per ogni partita (comodo per la telecronaca nella tua lingua). Anche Promemoria e Guarda ora li usano per primi. Gli altri sono a un clic.</string>
+    <string name="sportsui_region_explainer">Mostra solo i canali di quella regione per ogni partita (comodo per la telecronaca nella tua lingua).</string>
     <string name="sportsui_region_ie">"Irlanda"</string>
     <string name="sportsui_remind_me">Ricordamelo</string>
     <string name="sportsui_reminder_cancelled">Promemoria annullato</string>

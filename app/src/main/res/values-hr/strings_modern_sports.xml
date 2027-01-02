@@ -12,7 +12,6 @@
     <string name="msp_follow_team" formatted="true">Prati %1$s</string>
     <string name="msp_following_team" formatted="true">Pratiš %1$s</string>
     <string name="msp_sort_title">Kanali za ovu utakmicu</string>
-    <string name="msp_sort_hint">Poredaj ih po svome ili ih ponovno provjeri</string>
     <string name="msp_channel_order">Redoslijed kanala</string>
     <string name="msp_channel_order_hint">Koje liste, dodaci i kvalitete idu prvi</string>
     <string name="msp_recheck_hint">Ponovno provjerava radi li svaki kanal</string>

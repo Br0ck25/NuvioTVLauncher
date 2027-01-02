@@ -1027,4 +1027,6 @@
     <string name="phone_bar_expanded_about">"Schwebt, immer mit Namen"</string>
     <string name="phone_bar_compact_about">"Schwebt, nur Symbole"</string>
     <string name="phone_bar_classic_about">"Volle Breite, nur Symbole"</string>
+    <string name="iptv_settings_play_bar_background">"Hintergrund der Wiedergabeleiste"</string>
+    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"Wie dunkel die Wiedergabeleiste ist. „Standard“ oder „Dunkel“ machen den Text über hellen, unruhigen Bildern besser lesbar."</string>
 </resources>

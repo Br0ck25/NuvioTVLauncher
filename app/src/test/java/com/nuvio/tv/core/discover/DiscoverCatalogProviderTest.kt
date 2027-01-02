@@ -48,7 +48,7 @@ class DiscoverCatalogProviderTest {
         val engine = mockk<DiscoverEngine> { every { this@mockk.pool } returns MutableStateFlow(pool) }
         val store = mockk<DiscoverStore> {
             every { this@mockk.profile } returns flowOf(profile)
-            every { on } returns discoverOn
+            every { personalized } returns discoverOn
         }
         val folders = mockk<DiscoverFolderSupport> {
             every { changes } returns kotlinx.coroutines.flow.emptyFlow()
@@ -68,7 +68,7 @@ class DiscoverCatalogProviderTest {
         }
         val store = mockk<DiscoverStore> {
             every { this@mockk.profile } returns flowOf(DiscoverProfile())
-            every { on } returns discoverOn
+            every { personalized } returns discoverOn
         }
         val folders = mockk<DiscoverFolderSupport> { every { changes } returns kotlinx.coroutines.flow.emptyFlow() }
         val sync = mockk<com.nuvio.tv.core.discover.sync.DiscoverRatingSync>(relaxed = true)

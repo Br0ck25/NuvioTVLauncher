@@ -40,7 +40,6 @@ internal fun ContentDiscoverySettingsContent(
     initialFocusRequester: FocusRequester?
 ) {
     var serverPage by rememberSaveable { mutableStateOf<String?>(null) }
-    var returnFocusRow by rememberSaveable { mutableStateOf(ADDONS_ROW) }
     val hubServersRequester = remember { FocusRequester() }
     val serversRequester = remember { FocusRequester() }
     val serverRequester = remember { FocusRequester() }
@@ -70,19 +69,12 @@ internal fun ContentDiscoverySettingsContent(
 
     when (val page = serverPage) {
         null -> ContentDiscoveryHub(
-            onNavigateToAddons = {
-                returnFocusRow = ADDONS_ROW
-                onNavigateToAddons()
-            },
-            onNavigateToPlugins = {
-                returnFocusRow = PLUGINS_ROW
-                onNavigateToPlugins()
-            },
+            onNavigateToAddons = onNavigateToAddons,
+            onNavigateToPlugins = onNavigateToPlugins,
             onNavigateToServers = { serverPage = SERVERS_PAGE },
             onNavigateToOnDemand = { serverPage = ON_DEMAND_PAGE },
             showPlugins = showPlugins,
             initialFocusRequester = initialFocusRequester,
-            returnFocusRow = if (returnFocusRow == PLUGINS_ROW && showPlugins) PLUGINS_ROW else ADDONS_ROW,
             serversFocusRequester = hubServersRequester,
             onDemandFocusRequester = hubOnDemandRequester
         )
@@ -108,17 +100,9 @@ private fun ContentDiscoveryHub(
     onNavigateToOnDemand: () -> Unit,
     showPlugins: Boolean,
     initialFocusRequester: FocusRequester?,
-    returnFocusRow: String,
     serversFocusRequester: FocusRequester,
     onDemandFocusRequester: FocusRequester
 ) {
-    fun rowModifier(row: String): Modifier =
-        if (initialFocusRequester != null && returnFocusRow == row) {
-            Modifier.focusRequester(initialFocusRequester)
-        } else {
-            Modifier
-        }
-
     val hubScrollState = rememberScrollState()
     Box(modifier = Modifier.fillMaxSize()) {
         Column(
@@ -140,7 +124,7 @@ private fun ContentDiscoveryHub(
                     subtitle = stringResource(R.string.settings_content_discovery_addons_list_subtitle),
                     onClick = onNavigateToAddons,
                     leadingIcon = Icons.Default.Extension,
-                    modifier = rowModifier(ADDONS_ROW)
+                    modifier = if (initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier
                 )
                 SettingsActionRow(
                     title = stringResource(R.string.settings_media_servers),
@@ -161,8 +145,7 @@ private fun ContentDiscoveryHub(
                         title = stringResource(R.string.plugin_title),
                         subtitle = stringResource(R.string.settings_content_discovery_plugins_subtitle),
                         onClick = onNavigateToPlugins,
-                        leadingIcon = Icons.Default.Power,
-                        modifier = rowModifier(PLUGINS_ROW)
+                        leadingIcon = Icons.Default.Power
                     )
                 }
             }
@@ -173,5 +156,3 @@ private fun ContentDiscoveryHub(
 
 private const val SERVERS_PAGE = "servers"
 private const val ON_DEMAND_PAGE = "on_demand"
-private const val ADDONS_ROW = "addons"
-private const val PLUGINS_ROW = "plugins"

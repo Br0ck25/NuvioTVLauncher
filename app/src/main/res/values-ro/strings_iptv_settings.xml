@@ -1025,4 +1025,6 @@
     <string name="phone_bar_expanded_about">"Plutește, mereu cu nume"</string>
     <string name="phone_bar_compact_about">"Plutește, doar pictograme"</string>
     <string name="phone_bar_classic_about">"Pe toată lățimea, doar pictograme"</string>
+    <string name="iptv_settings_play_bar_background">"Fundalul barei de redare"</string>
+    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"Cât de întunecată este bara de redare. Standard sau Întunecat face textul mai ușor de citit peste imagini luminoase, încărcate."</string>
 </resources>

@@ -104,19 +104,9 @@ internal fun TopBarEditor(onDone: () -> Unit) {
     val context = LocalContext.current
     val order = rememberHomeTopBarOrder()
     val hidden = rememberHiddenClockSpots()
-    val hasInputs = remember { loadPassthroughInputs(context).isNotEmpty() }
-    val vpnOn = rememberVpnActive()
-    val hasVpn = rememberVpnConfigured() || vpnOn
     val hasProfile = LocalHomeProfile.current != null
     val together = LauncherClockVisibility.Spot.PROFILE_AS_SETTINGS !in hidden
-    val pieces = order.filter {
-        when (it) {
-            HomeTopBarItem.TV_INPUTS -> hasInputs
-            HomeTopBarItem.VPN -> hasVpn
-            HomeTopBarItem.PROFILE -> hasProfile && !together
-            else -> true
-        }
-    }
+    val pieces = rememberInfoBarPieces(order, together)
 
     var chosen by remember { mutableStateOf(HomeTopBarItem.SETTINGS) }
     var grabbed by remember { mutableStateOf(false) }
@@ -194,7 +184,7 @@ internal fun TopBarEditor(onDone: () -> Unit) {
                     modifier = Modifier.animateItem().mobileTap(onClick = { // Phone: tap a piece, then the place it goes
                         if (grabbed && index != at) { moveTo(index); grabbed = false } else { chosen = piece; grabbed = true }
                     })
-                ) { Piece(piece, vpnOn, together) }
+                ) { InfoBarPiece(piece, together) }
             }
         }
         Row(
@@ -228,6 +218,24 @@ internal fun TopBarEditor(onDone: () -> Unit) {
                 enabled = spot != null || splits
             )
             NuvioActionButton(text = stringResource(R.string.cameras_done), onClick = onDone)
+        }
+    }
+}
+
+/** The pieces of Home's top bar this TV can have, in [order], hidden ones too. [together]: the profile's picture is the settings button. */
+@Composable
+internal fun rememberInfoBarPieces(order: List<HomeTopBarItem>, together: Boolean): List<HomeTopBarItem> {
+    val context = LocalContext.current
+    val hasInputs = remember { loadPassthroughInputs(context).isNotEmpty() }
+    val vpnOn = rememberVpnActive()
+    val hasVpn = rememberVpnConfigured() || vpnOn
+    val hasProfile = LocalHomeProfile.current != null
+    return order.filter {
+        when (it) {
+            HomeTopBarItem.TV_INPUTS -> hasInputs
+            HomeTopBarItem.VPN -> hasVpn
+            HomeTopBarItem.PROFILE -> hasProfile && !together
+            else -> true
         }
     }
 }
@@ -280,7 +288,7 @@ private fun PieceSlot(chosen: Boolean, focused: Boolean, grabbed: Boolean, hidde
 
 /** A piece of the bar as it looks on Home, with nothing in it to press. */
 @Composable
-private fun Piece(piece: HomeTopBarItem, vpnOn: Boolean, together: Boolean) {
+internal fun InfoBarPiece(piece: HomeTopBarItem, together: Boolean) {
     when (piece) {
         HomeTopBarItem.NOW_PLAYING -> PieceButton {
             Icon(Icons.Default.MusicNote, contentDescription = null, tint = NuvioTheme.skin.overlayInk, modifier = Modifier.size(16.dp))
@@ -288,7 +296,7 @@ private fun Piece(piece: HomeTopBarItem, vpnOn: Boolean, together: Boolean) {
             Icon(Icons.Default.Pause, contentDescription = null, tint = NuvioTheme.skin.overlayInk, modifier = Modifier.size(16.dp))
             Icon(Icons.Default.SkipNext, contentDescription = null, tint = NuvioTheme.skin.overlayInk, modifier = Modifier.size(16.dp))
         }
-        HomeTopBarItem.VPN -> HomeVpnBadge(vpnOn)
+        HomeTopBarItem.VPN -> HomeVpnBadge(rememberVpnActive())
         HomeTopBarItem.TV_INPUTS -> PieceIcon(Icons.Default.Tv)
         HomeTopBarItem.NOTIFICATIONS -> PieceIcon(Icons.Default.Notifications)
         HomeTopBarItem.PROFILE -> LocalHomeProfile.current?.let { PiecePicture(it) }

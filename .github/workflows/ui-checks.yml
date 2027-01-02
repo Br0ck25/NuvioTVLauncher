@@ -75,6 +75,12 @@ jobs:
       - name: Set up the Android build
         uses: ./.github/actions/android-setup
 
+      # Gradle, the compiler and three test JVMs may use 23 GB together, and GitHub's machine has 16: it lost contact again and again.
+      - name: Give the tests headroom
+        run: |
+          sudo fallocate -l 8G /more.swap && sudo chmod 600 /more.swap && sudo mkswap /more.swap && sudo swapon /more.swap || echo "::warning::No extra swap"
+          free -h
+
       # The build reads these; empty files and a throwaway key are enough for tests.
       - name: Empty settings and a throwaway signing key
         run: |
