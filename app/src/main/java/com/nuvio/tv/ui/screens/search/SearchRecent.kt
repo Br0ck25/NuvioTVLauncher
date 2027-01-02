@@ -24,6 +24,7 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.res.stringResource
@@ -83,6 +84,8 @@ internal fun RecentSearchesSection(
         )
         recentSearches.forEachIndexed { index, search ->
             key(search) {
+                // To the box, not to Discover or voice, which are nearer the line's start.
+                val up = if (index == 0) Modifier.focusProperties { up = emptyHistoryFocusRequester } else Modifier
                 var lit by remember { mutableStateOf(false) }
                 Row(
                     modifier = Modifier.widthIn(max = RECENT_WIDTH).onFocusChanged { lit = it.hasFocus },
@@ -90,7 +93,7 @@ internal fun RecentSearchesSection(
                 ) {
                     NuvioButtonSurface(
                         onClick = { onSearchSelected(search) },
-                        modifier = line.weight(1f)
+                        modifier = line.weight(1f).then(up)
                             .then(if (search == afterRemoval) Modifier.focusRequester(afterRemovalFocus) else Modifier),
                         lift = false,
                         bare = true,
@@ -112,7 +115,7 @@ internal fun RecentSearchesSection(
                                 if (afterRemoval == null && !touch) runCatching { emptyHistoryFocusRequester.requestFocus() }
                                 onRemoveSearch(search)
                             },
-                            modifier = Modifier.size(tall),
+                            modifier = Modifier.size(tall).then(up),
                             lift = false,
                             bare = true,
                             contentPadding = PaddingValues(horizontal = (tall - RECENT_ICON) / 2)

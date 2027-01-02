@@ -9,9 +9,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.input.InputMode
+import androidx.compose.ui.input.InputModeManager
+import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsFocused
@@ -30,11 +35,14 @@ import com.nuvio.tv.livetv.mui.MuiSearchTab
 import com.nuvio.tv.livetv.mui.tabsFor
 import com.nuvio.tv.livetv.ui.SearchScope
 import com.nuvio.tv.ui.components.picture
+import com.nuvio.tv.ui.screens.search.RecentSearchesSection
 import com.nuvio.tv.ui.screens.search.SearchInputField
+import com.nuvio.tv.ui.screens.search.SearchOpening
 import com.nuvio.tv.ui.testing.Screens
 import com.nuvio.tv.ui.testing.asTelevision
 import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.BoxKeyboard
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -59,10 +67,14 @@ class SearchBoxKeyboardTest {
     private val box get() = compose.onNode(hasSetTextAction())
     private val filter get() = compose.onNode(hasText("Everything") and hasClickAction())
 
+    private fun model(): MuiSearchModel {
+        val settings = LiveTvSettings(showInSidebar = true, onDemandEnabled = true)
+        return MuiSearchModel("", settings, MuiSearchTab.EVERYTHING, tabsFor(settings), SearchScope(true, true, true), {}, {})
+    }
+
     private fun open(television: Boolean = true) {
         if (television) asTelevision()
-        val settings = LiveTvSettings(showInSidebar = true, onDemandEnabled = true)
-        val model = MuiSearchModel("", settings, MuiSearchTab.EVERYTHING, tabsFor(settings), SearchScope(true, true, true), {}, {})
+        val model = model()
         compose.setContent {
             view = LocalView.current
             NuvioTheme {
@@ -153,6 +165,87 @@ class SearchBoxKeyboardTest {
         assertFalse(keyboardUp())
         press(KeyEvent.KEYCODE_DPAD_CENTER)
         assertTrue(keyboardUp())
+    }
+
+    /** Search opened from the menu, in an entry of the back stack that [away] leaves and comes back to. */
+    private fun opened(television: Boolean = true) {
+        if (television) asTelevision()
+        compose.setContent {
+            view = LocalView.current
+            val first = remember { FocusRequester() }
+            val keyboard = remember { BoxKeyboard() }
+            val pages = rememberSaveableStateHolder()
+            val keys = object : InputModeManager { // As after a remote's first key: in touch mode a plain button takes no highlight
+                override val inputMode = if (television) InputMode.Keyboard else InputMode.Touch
+                override fun requestInputMode(inputMode: InputMode) = true
+            }
+            NuvioTheme { CompositionLocalProvider(LocalInputModeManager provides keys) {
+                if (!away) pages.SaveableStateProvider("search") {
+                    SearchOpening(first, keyboard, onTv = television, skip = { false }, blank = { query.isBlank() })
+                    Column(Modifier.fillMaxSize()) {
+                        SearchInputField(
+                            query = query, canMoveToResults = false, voiceFocusRequester = null, searchFocusRequester = first, boxKeyboard = keyboard,
+                            onSearchFieldFocusChanged = {}, onVoiceFocusChanged = {}, onQueryChanged = { words, _ -> query = words }, onSubmit = { submitted++ },
+                            showVoiceSearch = true, isVoiceListening = false, voiceRmsLevel = 0f, onVoiceSearch = {}, onMoveToResults = {}, onOpenDiscover = {},
+                            showDiscoverButton = true, placeholder = "Search", keyboardController = null,
+                            filter = { MuiSearchFilter(model(), remember { FocusRequester() }) }
+                        )
+                        RecentSearchesSection(listOf("waitin", "dune"), {}, {}, {}, {}, first)
+                    }
+                }
+            } }
+        }
+        settle()
+    }
+
+    private var away by mutableStateOf(false)
+    private val voice get() = compose.onNodeWithContentDescription("voice", substring = true, ignoreCase = true)
+    private val discover get() = compose.onNodeWithContentDescription("Discover", substring = true)
+
+    private fun startsInTheMiddle(passedOn: Boolean) {
+        opened()
+        box.assertIsFocused()
+        assertTrue(keyboardUp())
+        press(KeyEvent.KEYCODE_BACK, passedOn)
+        assertFalse(keyboardUp())
+        box.assertIsFocused()
+        press(KeyEvent.KEYCODE_DPAD_RIGHT)
+        filter.assertIsFocused()
+        press(KeyEvent.KEYCODE_DPAD_LEFT)
+        press(KeyEvent.KEYCODE_DPAD_LEFT)
+        voice.assertIsFocused()
+        press(KeyEvent.KEYCODE_DPAD_LEFT)
+        discover.assertIsFocused()
+        press(KeyEvent.KEYCODE_DPAD_RIGHT)
+        press(KeyEvent.KEYCODE_DPAD_RIGHT)
+        box.assertIsFocused()
+        press(KeyEvent.KEYCODE_DPAD_DOWN)
+        compose.onNode(hasText("waitin") and hasClickAction()).assertIsFocused()
+        press(KeyEvent.KEYCODE_DPAD_UP)
+        box.assertIsFocused()
+        assertFalse(keyboardUp())
+    }
+
+    @Test fun `Search opens in the box with the keyboard, and Back leaves everything one press away`() = startsInTheMiddle(passedOn = false)
+    @Test fun `so it does where the keyboard passes Back on`() = startsInTheMiddle(passedOn = true)
+
+    private fun comeBack() {
+        away = true
+        settle()
+        away = false
+        settle()
+        box.assertIsFocused()
+        assertFalse(keyboardUp())
+    }
+
+    @Test fun `coming back to Search leaves the keyboard closed`() { opened(); comeBack() }
+    @Test fun `so it does with words in the box`() { opened(); query = "dune"; comeBack() }
+
+    @Test fun `opened with something to search for, no keyboard covers the results`() {
+        query = "dune"
+        opened()
+        box.assertIsFocused()
+        assertFalse(keyboardUp())
     }
 
     @Test fun `clearing the words goes on typing`() {

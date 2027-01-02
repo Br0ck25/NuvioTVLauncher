@@ -174,11 +174,11 @@ fun SearchScreen(
         }
     }
     val isVoiceSearchAvailable = remember(context) { SpeechRecognizer.isRecognitionAvailable(context) }
-    val topInputFocusRequester = remember(isVoiceSearchAvailable) {
-        if (isVoiceSearchAvailable) voiceFocusRequester else searchFocusRequester
-    }
+    val onTv = !com.nuvio.tv.mobile.rememberIsPhoneDevice()
+    val boxKeyboard = remember { com.nuvio.tv.ui.util.BoxKeyboard() }
+    val initialFocusRequester = if (isVoiceSearchAvailable && !onTv) voiceFocusRequester else searchFocusRequester
     // Whichever of voice/text field was focused last is where Up or Back from results returns to.
-    var lastInputWasVoice by remember { mutableStateOf(isVoiceSearchAvailable) }
+    var lastInputWasVoice by remember { mutableStateOf(isVoiceSearchAvailable && !onTv) }
     val lastInputFocusRequester =
         if (isVoiceSearchAvailable && lastInputWasVoice) voiceFocusRequester else searchFocusRequester
     val speechRecognizer = remember(context, isVoiceSearchAvailable) {
@@ -560,14 +560,11 @@ fun SearchScreen(
         pendingFocusMoveHadExistingSearchRows = false
     }
 
-    val initialFocusRequester = topInputFocusRequester
-
-    LaunchedEffect(Unit) {
-        if (viewModel.hasSavedSearchFocus) return@LaunchedEffect
-        if (pendingDiscoverRestoreOnResume || restoreDiscoverFocus) return@LaunchedEffect
-        repeat(2) { withFrameNanos { } }
-        runCatching { initialFocusRequester.requestFocus() }
-    }
+    SearchOpening(
+        first = initialFocusRequester, keyboard = boxKeyboard, onTv = onTv,
+        skip = { viewModel.hasSavedSearchFocus || pendingDiscoverRestoreOnResume || restoreDiscoverFocus },
+        blank = { viewModel.uiState.value.query.isBlank() }
+    )
 
     // Restore the Discover button after returning.
     LaunchedEffect(restoreDiscoverFocus) {
@@ -615,6 +612,7 @@ fun SearchScreen(
                 }
             } else if (event == Lifecycle.Event.ON_PAUSE) {
                 isScreenActive = false
+                if (onTv) boxKeyboard.open = false // Or it would be open again on the way back
                 keyboardController?.hide()
             }
         }
@@ -710,6 +708,7 @@ fun SearchScreen(
                     canMoveToResults = (canMoveToResults && searchScope.catalog) || hasForkResults,
                     voiceFocusRequester = if (isVoiceSearchAvailable) voiceFocusRequester else null,
                     searchFocusRequester = searchFocusRequester,
+                    boxKeyboard = boxKeyboard,
                     onSearchFieldFocusChanged = { focused ->
                         isSearchFieldFocused = focused
                         imeTeardownKeyBypass.onTextFieldFocusChanged(focused)

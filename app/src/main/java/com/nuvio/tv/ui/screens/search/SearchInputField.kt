@@ -39,6 +39,9 @@ import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -73,6 +76,7 @@ internal fun SearchInputField(
     canMoveToResults: Boolean,
     voiceFocusRequester: FocusRequester?,
     searchFocusRequester: FocusRequester,
+    boxKeyboard: BoxKeyboard = remember { BoxKeyboard() },
     onSearchFieldFocusChanged: (Boolean) -> Unit,
     onVoiceFocusChanged: (Boolean) -> Unit,
     onQueryChanged: (String, cleared: Boolean) -> Unit,
@@ -253,7 +257,6 @@ internal fun SearchInputField(
 
         // The frame is drawn round the box and the filter together; the box itself ends where the filter starts.
         var isFieldFocused by remember { mutableStateOf(false) }
-        val boxKeyboard = remember { BoxKeyboard() }
         Row(
             modifier = Modifier
                 .weight(1f)
@@ -407,6 +410,24 @@ internal fun SearchInputField(
                 )
             }
         }
+    }
+}
+
+/**
+ * Opening Search puts the highlight on [first]. On a TV that is the box, with its keyboard open when there is nothing
+ * searched yet ([blank]): voice and Discover are to the left, the filter to the right. Only once for each time Search is
+ * opened: coming back to it from another page leaves the keyboard closed. [skip]: something else takes the highlight.
+ */
+@Composable
+internal fun SearchOpening(first: FocusRequester, keyboard: BoxKeyboard, onTv: Boolean, skip: () -> Boolean, blank: () -> Boolean) {
+    var opened by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        val type = onTv && !opened
+        opened = true
+        if (skip()) return@LaunchedEffect
+        repeat(2) { withFrameNanos { } }
+        runCatching { first.requestFocus() }
+        if (type && blank()) keyboard.open = true
     }
 }
 

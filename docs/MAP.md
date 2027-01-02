@@ -1350,7 +1350,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/search
 
 - `SearchAppRows.kt`: AppSearchResults, MusicSearchRow, rememberNuTubeSearch(), rememberMusicSearch(), musicRows(), NuTubeSearchRows(), MusicSearchRows()
-- `SearchInputField.kt`: SearchInputField(), SEARCH_EDGE
+- `SearchInputField.kt`: SearchInputField(), SearchOpening(), SEARCH_EDGE
 - `SearchRecent.kt`: RecentSearchesSection()
 
 ## tv/ui/screens/settings
