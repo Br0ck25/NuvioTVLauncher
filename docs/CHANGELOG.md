@@ -2,6 +2,12 @@
 
 One plain line per change, added in the commit that makes it. This is the source for each beta's "Everything new" page.
 
+## 1.3.0-beta.5
+
+Everything since 1.3.0-beta.4.
+
+- Home: with Interface Size under 100% and the Material or Glass sidebar, a playing trailer no longer shows as a bright strip at the screen's left edge. (Thanks to Arti.)
+
 ## 1.3.0-beta.4
 
 Everything since 1.3.0-beta.3.
@@ -690,7 +696,6 @@ Everything since 1.3.0-beta.3.
 - nuTube: Honest Titles and Real Thumbnails (DeArrow) are off until you turn them on, so videos show their own titles and pictures. If you switched either one yourself, your choice stays.
 - Settings: a page you turn off in Sidebar takes its settings out of the Settings menu too, unless something still on uses them. They come back when you turn the page on again.
 - Settings: Hide Unused Settings, in Advanced, decides that. Turn it off to always see the settings of every page.
-- Home: with Interface Size under 100% and the Material or Glass sidebar, a playing trailer no longer shows as a bright strip at the screen's left edge. (Thanks to Arti.)
 
 ## 1.3.0-beta.3
 
