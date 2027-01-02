@@ -324,7 +324,6 @@ internal fun AddonFilterChips(
             return
         }
 
-        refreshHasFocus = false
         val selectedFilter = if (hasRefresh) {
             if (targetIndex == 1) null else orderedNames.getOrNull(targetIndex - 2)
         } else {
@@ -421,7 +420,9 @@ internal fun AddonFilterChips(
                     },
                     modifier = Modifier
                         .focusRequester(focusRequesters[0])
-                        .focusProperties { canFocus = focusedChipIndex == 0 }
+                        // Never while it has the highlight: taken away before the next chip had it, the highlight
+                        // was nowhere for a moment and the page flickered as if it loaded again.
+                        .focusProperties { canFocus = focusedChipIndex == 0 || refreshHasFocus }
                 )
             }
         }
