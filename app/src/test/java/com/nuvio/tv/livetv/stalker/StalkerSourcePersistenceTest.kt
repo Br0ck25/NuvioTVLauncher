@@ -128,7 +128,9 @@ class StalkerSourcePersistenceTest {
         }
         preferences.updatePlaylists { emptyList() }
         preferences.importFromSync(backup)
-        assertEquals(originals, preferences.currentPlaylists())
+        val restored = preferences.currentPlaylists()
+        assertTrue("when each login was typed in is kept", restored.all { it.loginChangedMs > 0 })
+        assertEquals(originals, restored.map { it.copy(loginChangedMs = 0) })
     }
 
     @Test fun `null optional portal fields preserve ordinary source types and explicit invalid portals`() = runTest {
