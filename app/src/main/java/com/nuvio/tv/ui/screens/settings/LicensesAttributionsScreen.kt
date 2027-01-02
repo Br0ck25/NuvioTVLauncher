@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.mobile.underTop
 import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.ui.components.skinFocusFill
@@ -51,6 +52,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.Dp
 import androidx.tv.material3.Border
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
@@ -110,6 +112,17 @@ fun LicensesAttributionsScreen(
         runCatching { firstFocusRequester.requestFocus() }
     }
 
+    if (rememberIsMobileView()) { // An upright phone has no room for two columns
+        Column(
+            modifier = Modifier.fillMaxSize().padding(horizontal = NuvioTheme.spacing.lg),
+            verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
+        ) {
+            LicensesAttributionsBrandPanel()
+            LicensesAttributionsDetailsPanel(firstFocusRequester = firstFocusRequester, modifier = Modifier.weight(1f), edge = NuvioTheme.spacing.md)
+        }
+        return
+    }
+
     Row(
         modifier = Modifier
             .fillMaxSize()
@@ -159,14 +172,15 @@ private fun LicensesAttributionsBrandPanel(
 @Composable
 private fun LicensesAttributionsDetailsPanel(
     firstFocusRequester: FocusRequester,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    edge: Dp = 20.dp
 ) {
     val scrollState = rememberScrollState()
 
     Column(
         modifier = modifier
             .skinPanel(RoundedCornerShape(SettingsSecondaryCardRadius), NuvioTheme.colors.BackgroundElevated.copy(alpha = 0.35f), NuvioTheme.colors.Border.faded(0.5f), kind = SkinPanelKind.IN_PAGE)
-            .padding(20.dp)
+            .padding(edge)
     ) {
         Box(
             modifier = Modifier

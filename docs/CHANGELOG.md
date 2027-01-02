@@ -28,6 +28,7 @@ Everything since 1.3.0-beta.4.
 - nuTube: a video shows its thumbnail while it loads, in place of a black screen.
 - nuTube: opening a video whose preview is playing goes on from where the preview was.
 - nuTube: a video starts as soon as one second of it has loaded.
+- Phones: Licenses & Attribution and the supporters page under About fill the width of the screen. They were squeezed into two narrow columns.
 - Licenses & Attribution names every project whose code is part of the app, and says what Music and nuTube are built on.
 
 ## 1.3.0-beta.4

@@ -42,6 +42,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.tv.material3.Button
 import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
@@ -81,7 +82,8 @@ internal fun SupporterMembershipPanel(
     onShowQr: () -> Unit,
     onHideQr: () -> Unit,
     onRefresh: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    upright: Boolean = false
 ) {
     val manageMembership = state.overview?.subscriptionActive == true
     val actionUrl = if (manageMembership) PatreonMembershipUrl else supportUrl
@@ -102,6 +104,26 @@ internal fun SupporterMembershipPanel(
         } else if (hasShownQr.value) {
             actionFocusRequester.requestFocusAfterFrames()
         }
+    }
+
+    if (upright) { // A phone: as tall as its text, and the button opens the page instead of a code to scan
+        val links = LocalUriHandler.current
+        MembershipPanelFront(
+            state = state,
+            actionFocusRequester = actionFocusRequester,
+            manageMembership = manageMembership,
+            isVisible = true,
+            onShowQr = { runCatching { links.openUri(actionUrl) } },
+            onRefresh = onRefresh,
+            upright = true,
+            modifier = modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(NuvioTheme.radii.panel))
+                .background(MembershipCardColor)
+                .border(NuvioTheme.spacing.hairline, Color.White.copy(alpha = 0.1f), RoundedCornerShape(NuvioTheme.radii.panel))
+                .padding(NuvioTheme.spacing.lg)
+        )
+        return
     }
 
     Box(
@@ -154,7 +176,8 @@ private fun MembershipPanelFront(
     isVisible: Boolean,
     onShowQr: () -> Unit,
     onRefresh: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    upright: Boolean = false
 ) {
     val overview = state.overview
     val showPrimaryAction = !state.isLoading && overview != null
@@ -169,7 +192,7 @@ private fun MembershipPanelFront(
 
     Column(modifier = modifier) {
         Column(
-            modifier = Modifier.weight(1f),
+            modifier = if (upright) Modifier.padding(bottom = NuvioTheme.spacing.lg) else Modifier.weight(1f),
             verticalArrangement = Arrangement.Center
         ) {
             when {

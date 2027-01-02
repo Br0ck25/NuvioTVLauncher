@@ -612,6 +612,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiGamePageInfo.kt`: infoTab(), playersTab(), chanceTab()
 - `MuiGamePreTeam.kt`: PreTeam()
 - `MuiGlass.kt`: MuiStage, GuideStageArt(), GuideBackdropArt(), teamLight(), guidePanel(), guideGroupsGap
+- `MuiGroupsOpening.kt`: MuiGroupsOpening
 - `MuiGuideInfoPanel.kt`: MuiShowInfo, rememberMuiShowInfo(), GuideInfoPanel()
 - `MuiGuideNameColumn.kt`: GuideNameMarks, guideNameWidth(), GuideNameCell()
 - `MuiLeagueCountry.kt`: dataLeagueCountry()
@@ -630,6 +631,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/livetv/ondemand
 
+- `MissingDrive.kt`: MissingDrive, rememberMissingDrive(), MuiRemoveDownloadDialog()
 - `OnDemandAfterPlay.kt`: leaveProviderTitle()
 - `OnDemandDatabaseEpisodes.kt`: createM3uEpisodeTable(), replaceM3uEpisodes(), clearM3uEpisodes(), m3uEpisodes()
 - `OnDemandDatabaseGenres.kt`: needingGenres(), countNeedingGenres(), setGenre(), fillGenre(), genres(), replaceGenreFile(), hasGenreFile(), needsTidyGenres(), hasMatchGenresToUse(), tagTidyGenres(), +2
@@ -1510,6 +1512,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubePinnedLine.kt`: NuTubePinnedLine()
 - `NuTubePins.kt`: NuTubePinnedChannels, NuTubeHiddenRows, menuHideRow()
 - `NuTubePlayerRow.kt`: NuTubePlayerRowSource, LocalNuTubePlayerRow, playerRowVideos(), playerRowFor(), NuTubePlayerRow()
+- `NuTubePreviewHandoff.kt`: NuTubePreviewHandoff, NuTubeLoadingStill()
 - `NuTubePullRefresh.kt`: pullRefresh(), samePage()
 - `NuTubeQueue.kt`: NuTubeQueue, rememberNuTubeQueue(), withQueue(), rememberWithQueue(), NuTubeQueueTitle(), KeepQueueFocus(), ShowNewQueue(), NuTubeQueueRows(), NuTubeQueueMenu(), nuTubeHoldOk()
 - `NuTubeQuickActions.kt`: NuTubeFeedComments()
@@ -2441,6 +2444,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubePhoneFeedTest.kt`: NuTubePhoneFeedTest
 - `NuTubePlayerRowTest.kt`: NuTubePlayerRowTest
 - `NuTubePlaylistTest.kt`: NuTubePlaylistTest
+- `NuTubePreviewHandoffTest.kt`: NuTubePreviewHandoffTest
 - `NuTubeQueueRowTest.kt`: NuTubeQueueRowTest
 - `NuTubeQueueTest.kt`: NuTubeQueueTest
 - `NuTubeRefusedLinksTest.kt`: NuTubeRefusedLinksTest
@@ -2933,6 +2937,7 @@ shared helpers: `docs/HELPERS.md`.
 ## vpn-android/src/main/java/com/nuvio/vpn/android
 
 - `VpnIptvBypass.java`
+- `VpnTorrentGate.java`
 
 ## vpn-android/src/test/java/com/nuvio/vpn/android
 

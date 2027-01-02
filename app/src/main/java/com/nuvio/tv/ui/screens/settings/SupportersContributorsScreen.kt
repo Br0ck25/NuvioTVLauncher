@@ -56,6 +56,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.Dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.collectAsState
@@ -90,6 +91,7 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 import com.nuvio.tv.core.util.firstGraphemeOrNull
+import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.util.spokenHeading
 import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.NuvioRowButton
@@ -178,27 +180,27 @@ fun SupportersContributorsScreen(
         pendingContributorRestoreKey = null
     }
 
+    val upright = rememberIsMobileView() // An upright phone has no room for two columns
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .padding(horizontal = 36.dp, vertical = 28.dp)
+            .then(if (upright) Modifier.padding(horizontal = NuvioTheme.spacing.lg) else Modifier.padding(horizontal = 36.dp, vertical = 28.dp))
     ) {
-        Row(
-            modifier = Modifier.fillMaxSize(),
-            horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xl)
-        ) {
+        val membership = @Composable { modifier: Modifier ->
             SupporterMembershipPanel(
                 state = uiState.membership,
                 supportUrl = SUPPORT_URL,
-                modifier = Modifier.weight(0.35f),
+                modifier = modifier,
                 actionFocusRequester = membershipActionFocusRequester,
                 backFocusRequester = membershipBackFocusRequester,
                 showQr = showMembershipQr,
                 onShowQr = { showMembershipQr = true },
                 onHideQr = { showMembershipQr = false },
-                onRefresh = viewModel::refreshMembership
+                onRefresh = viewModel::refreshMembership,
+                upright = upright
             )
-
+        }
+        val people = @Composable { modifier: Modifier ->
             SupportersContentPanel(
                 uiState = uiState,
                 leftFocusRequester = if (showMembershipQr) {
@@ -217,8 +219,23 @@ fun SupportersContributorsScreen(
                 onSupporterClick = viewModel::onSupporterSelected,
                 onSponsorClick = viewModel::onSponsorSelected,
                 onContributorClick = viewModel::onContributorSelected,
-                modifier = Modifier.weight(0.65f)
+                modifier = modifier,
+                edge = if (upright) NuvioTheme.spacing.md else NuvioTheme.spacing.xl
             )
+        }
+        if (upright) {
+            Column(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)) {
+                membership(Modifier)
+                people(Modifier.weight(1f))
+            }
+        } else {
+            Row(
+                modifier = Modifier.fillMaxSize(),
+                horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xl)
+            ) {
+                membership(Modifier.weight(0.35f))
+                people(Modifier.weight(0.65f))
+            }
         }
     }
 
@@ -268,7 +285,8 @@ private fun SupportersContentPanel(
     onSupporterClick: (SupporterMember) -> Unit,
     onSponsorClick: (DevelopmentSponsor) -> Unit,
     onContributorClick: (GitHubContributor) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    edge: Dp = NuvioTheme.spacing.xl
 ) {
     val selectedTabRequester = tabFocusRequesters.getValue(uiState.selectedTab)
 
@@ -276,14 +294,14 @@ private fun SupportersContentPanel(
         modifier = modifier
             .fillMaxSize()
             .skinPanel(RoundedCornerShape(NuvioTheme.radii.panel), kind = SkinPanelKind.IN_PAGE)
-            .padding(NuvioTheme.spacing.xl),
+            .padding(edge),
         verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .focusRestorer(selectedTabRequester),
-            horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
+            horizontalArrangement = Arrangement.spacedBy(if (edge < NuvioTheme.spacing.xl) NuvioTheme.spacing.xs else NuvioTheme.spacing.md)
         ) {
             SupportersTabButton(
                 label = stringResource(R.string.supporters_tab),
@@ -912,6 +930,7 @@ private fun RowScope.SupportersTabButton(
     onClick: () -> Unit
 ) {
     var isFocused by remember { mutableStateOf(false) }
+    val upright = rememberIsMobileView()
 
     NuvioRowCard(
         onClick = onClick,
@@ -943,12 +962,12 @@ private fun RowScope.SupportersTabButton(
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = 54.dp)
-                .padding(horizontal = 18.dp),
+                .padding(horizontal = if (upright) NuvioTheme.spacing.xs else 18.dp),
             contentAlignment = Alignment.Center
         ) {
             Text(
                 text = label,
-                style = MaterialTheme.typography.bodyLarge,
+                style = if (upright) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.bodyLarge,
                 color = when {
                     isFocused -> NuvioTheme.colors.TextPrimary
                     selected -> NuvioTheme.colors.TextPrimary

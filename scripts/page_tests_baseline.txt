@@ -18,7 +18,6 @@ ThemeSettings
 PlaybackSettings
 About
 SupportersContributors
-LicensesAttributions
 AddonManager
 Plugins
 ExperienceModeSelection
