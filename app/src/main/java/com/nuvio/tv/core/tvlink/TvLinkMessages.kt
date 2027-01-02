@@ -187,11 +187,13 @@ internal data class OnTvField(val number: Long, val words: String = "", val kind
     @Serializable enum class Kind { TEXT, NUMBER, PIN, PASSWORD }
 }
 
-/** The party in the TV's Music: guests on the Wi-Fi open [url] and add songs to the queue. [guests]: who added some, the latest first; [added]: how many songs. */
+/** The party in the TV's Music: guests on the Wi-Fi open [url] and add songs to the queue. [guests]: who is there, the latest first, a few of the [joined]; [added]: how many songs;
+ * [queued]: how many wait in all; [missing]: a song from Spotify that can't be played; [spotifyFails]: none of those come through. */
 @Serializable
 @Immutable
 internal data class OnTvParty(
     val running: Boolean = false, val url: String? = null, val locked: Boolean = false, val guests: List<String> = emptyList(), val added: Int = 0, val error: String? = null,
+    val joined: Int = 0, val queued: Int = 0, val missing: String? = null, val spotifyFails: Boolean = false,
 )
 
 

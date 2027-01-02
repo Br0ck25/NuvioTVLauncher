@@ -552,7 +552,19 @@
     <string name="music_about_artist">"Über den Künstler"</string>
     <string name="music_more_from">"Mehr von %1$s"</string>
     <string name="music_more_info">"Mehr Infos"</string>
-    <string name="music_party_starts_with">Beginnt mit %1$s und deiner Warteschlange.</string>
+    <string name="music_party_start_short">Freunde scannen einen Code und fügen Songs vom eigenen Handy hinzu. Keine App und kein Konto nötig.</string>
+    <string name="music_party_starts_label">Beginnt mit</string>
+    <string name="music_party_invite">Freunde einladen</string>
+    <string name="music_party_share_link">Link teilen</string>
+    <string name="music_party_nobody_yet">Noch niemand dabei</string>
+    <string name="music_party_joined_count">%1$d dabei</string>
+    <string name="music_party_code_larger">Größeren Code zeigen</string>
+    <string name="music_party_code_smaller">Kleineren Code zeigen</string>
+    <string name="music_party_spotify_fails">Spotify antwortet nicht, daher kommen dort hinzugefügte Songs gerade nicht am Fernseher an.</string>
+    <plurals name="music_party_more_queued">
+        <item quantity="one">und %1$d weiterer in deiner Warteschlange</item>
+        <item quantity="other">und %1$d weitere in deiner Warteschlange</item>
+    </plurals>
     <string name="music_party_options">Optionen der Hörparty</string>
     <string name="music_party_join">Mitmachen</string>
     <string name="music_party_my_playlist">Meine Playlist</string>

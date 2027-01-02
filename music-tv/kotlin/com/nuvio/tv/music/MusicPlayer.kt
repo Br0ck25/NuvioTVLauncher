@@ -595,21 +595,21 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         return QueueAddResult.ADDED
     }
 
-    /** Puts [song] right after the one on, also when it waits further on already. With nothing on it plays. */
-    fun enqueueNext(song: Song) {
+    /** Puts [song] right after the one on and those behind it that go [before] it, also when it waits further on already. With nothing on it plays. */
+    fun enqueueNext(song: Song, before: (Song) -> Boolean = { false }) {
         val current = _state.value
         val on = current.queue.getOrNull(current.index)
         if (on == null) { enqueue(song); return }
         if (song.videoId.isBlank() || on.videoId == song.videoId) return
-        fun List<Song>.withNext() = filter { it.videoId != song.videoId }.let { rest ->
-            val at = rest.indexOfFirst { it.videoId == on.videoId } + 1
-            rest.take(at) + song + rest.drop(at)
-        }
-        val before = current.queue.take(current.index).count { it.videoId == song.videoId }
-        val index = current.index - before
+        val index = current.index - current.queue.take(current.index).count { it.videoId == song.videoId }
         val rest = current.queue.filter { it.videoId != song.videoId }
-        _state.update { it.copy(queue = rest.take(index + 1) + song + rest.drop(index + 1), index = index) }
-        originalQueue = originalQueue.ifEmpty { current.queue }.withNext()
+        val at = index + 1 + rest.drop(index + 1).takeWhile(before).size
+        _state.update { it.copy(queue = rest.take(at) + song + rest.drop(at), index = index) }
+        // Without shuffle it stands behind the same song.
+        originalQueue = originalQueue.ifEmpty { current.queue }.filter { it.videoId != song.videoId }.let { all ->
+            val to = all.indexOfFirst { it.videoId == rest[at - 1].videoId } + 1
+            all.take(to) + song + all.drop(to)
+        }
         prefetchNext()
         persistQueue()
     }

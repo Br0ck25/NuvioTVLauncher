@@ -553,7 +553,20 @@
     <string name="music_about_artist">"Acerca del artista"</string>
     <string name="music_more_from">"Más de %1$s"</string>
     <string name="music_more_info">"Más información"</string>
-    <string name="music_party_starts_with">Empieza con %1$s y tu cola.</string>
+    <string name="music_party_start_short">Tus amigos escanean un código y añaden canciones desde su móvil. Sin app ni cuenta.</string>
+    <string name="music_party_starts_label">Empieza con</string>
+    <string name="music_party_invite">Invitar a amigos</string>
+    <string name="music_party_share_link">Compartir enlace</string>
+    <string name="music_party_nobody_yet">Aún no se ha unido nadie</string>
+    <string name="music_party_joined_count">Se han unido: %1$d</string>
+    <string name="music_party_code_larger">Mostrar código más grande</string>
+    <string name="music_party_code_smaller">Mostrar código más pequeño</string>
+    <string name="music_party_spotify_fails">Spotify no responde, así que las canciones añadidas allí no llegan a la TV ahora mismo.</string>
+    <plurals name="music_party_more_queued">
+        <item quantity="one">y %1$d más en tu cola</item>
+        <item quantity="many">y %1$d más en tu cola</item>
+        <item quantity="other">y %1$d más en tu cola</item>
+    </plurals>
     <string name="music_party_options">Opciones de la fiesta de escucha</string>
     <string name="music_party_join">Unirse a la fiesta</string>
     <string name="music_party_my_playlist">Mi lista</string>

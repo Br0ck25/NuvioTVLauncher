@@ -552,7 +552,19 @@
     <string name="music_about_artist">"Sanatçı Hakkında"</string>
     <string name="music_more_from">"%1$s: Daha Fazlası"</string>
     <string name="music_more_info">"Daha Fazla Bilgi"</string>
-    <string name="music_party_starts_with">%1$s ve sıranla başlar.</string>
+    <string name="music_party_start_short">Arkadaşların bir kod tarar ve kendi telefonlarından şarkı ekler. Uygulama veya hesap gerekmez.</string>
+    <string name="music_party_starts_label">Şununla başlar</string>
+    <string name="music_party_invite">Arkadaşlarını davet et</string>
+    <string name="music_party_share_link">Bağlantıyı paylaş</string>
+    <string name="music_party_nobody_yet">Henüz kimse katılmadı</string>
+    <string name="music_party_joined_count">%1$d kişi katıldı</string>
+    <string name="music_party_code_larger">Daha büyük kod göster</string>
+    <string name="music_party_code_smaller">Daha küçük kod göster</string>
+    <string name="music_party_spotify_fails">Spotify yanıt vermiyor, bu yüzden orada eklenen şarkılar şu anda TV\'ye ulaşmıyor.</string>
+    <plurals name="music_party_more_queued">
+        <item quantity="one">ve sıranda %1$d şarkı daha</item>
+        <item quantity="other">ve sıranda %1$d şarkı daha</item>
+    </plurals>
     <string name="music_party_options">Dinleme Partisi Seçenekleri</string>
     <string name="music_party_join">Partiye Katıl</string>
     <string name="music_party_my_playlist">Çalma Listem</string>

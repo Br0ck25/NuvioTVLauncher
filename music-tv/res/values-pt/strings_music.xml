@@ -560,7 +560,20 @@
     <string name="music_about_artist">"Sobre o artista"</string>
     <string name="music_more_from">"Mais de %1$s"</string>
     <string name="music_more_info">"Mais informações"</string>
-    <string name="music_party_starts_with">Começa com %1$s e a sua fila.</string>
+    <string name="music_party_start_short">Os amigos digitalizam um código e adicionam músicas a partir do telemóvel. Sem app nem conta.</string>
+    <string name="music_party_starts_label">Começa com</string>
+    <string name="music_party_invite">Convidar amigos</string>
+    <string name="music_party_share_link">Partilhar link</string>
+    <string name="music_party_nobody_yet">Ainda ninguém entrou</string>
+    <string name="music_party_joined_count">Participantes: %1$d</string>
+    <string name="music_party_code_larger">Mostrar código maior</string>
+    <string name="music_party_code_smaller">Mostrar código mais pequeno</string>
+    <string name="music_party_spotify_fails">O Spotify não responde, por isso as músicas adicionadas lá não chegam à TV neste momento.</string>
+    <plurals name="music_party_more_queued">
+        <item quantity="one">e mais %1$d na sua fila</item>
+        <item quantity="many">e mais %1$d na sua fila</item>
+        <item quantity="other">e mais %1$d na sua fila</item>
+    </plurals>
     <string name="music_party_options">Opções da festa de audição</string>
     <string name="music_party_join">Entrar na festa</string>
     <string name="music_party_my_playlist">A minha playlist</string>

@@ -126,14 +126,18 @@ internal fun ColumnScope.TvMusicPage(tv: PhoneTvState, send: (PhoneSays) -> Unit
     ) { TvSongQueue(now, send) { part = MusicPart.ADD_SONGS } }
 }
 
-/** The songs that play next on the TV, and who added each in a party, over the box that opens [TvAddSongsPage]. */
+/** The songs that play next on the TV, and who added each in a party, over the box that opens [TvAddSongsPage]. [above] scrolls with them. */
 @Composable
-internal fun ColumnScope.TvSongQueue(now: TvState, send: (PhoneSays) -> Unit, onAddSongs: () -> Unit) {
-    NuvioSectionHeading(stringResource(R.string.iptv_od_queue), Modifier.padding(horizontal = NuvioTheme.spacing.lg), small = true)
-    if (now.songs.isEmpty() && now.title.isNotEmpty()) Text(
-        stringResource(if (now.party?.running == true) R.string.music_party_nothing_queued else R.string.music_p2_this_is_the_last_track), Modifier.padding(NuvioTheme.spacing.lg), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary
-    )
+internal fun ColumnScope.TvSongQueue(now: TvState, send: (PhoneSays) -> Unit, above: (@Composable ColumnScope.() -> Unit)? = null, onAddSongs: () -> Unit) {
+    val heading = @Composable {
+        if (now.title.isNotEmpty()) NuvioSectionHeading(stringResource(R.string.iptv_od_queue), Modifier.padding(horizontal = NuvioTheme.spacing.lg), small = true)
+        if (now.songs.isEmpty() && now.title.isNotEmpty()) Text(
+            stringResource(if (now.party?.running == true) R.string.music_party_nothing_queued else R.string.music_p2_this_is_the_last_track), Modifier.padding(NuvioTheme.spacing.lg), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary
+        )
+    }
+    if (above == null) heading()
     LazyColumn(Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(vertical = NuvioTheme.spacing.xs)) {
+        if (above != null) item { Column { above(); heading() } }
         itemsIndexed(now.songs) { at, song ->
             SongLine(song.title, song.artist, song.picture, onClick = { send(PhoneSays.PickSong(song.id, at, remove = false)) }, by = song.by) { TapButton(Icons.Default.Close, stringResource(R.string.nutube_queue_remove)) { send(PhoneSays.PickSong(song.id, at, remove = true)) } }
         }

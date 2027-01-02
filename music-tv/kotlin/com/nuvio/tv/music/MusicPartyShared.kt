@@ -6,11 +6,13 @@ import com.nuvio.tv.music.spotifyweb.SharedTrack
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
@@ -42,6 +44,16 @@ internal class MusicPartyShared(
     private val _link = MutableStateFlow<String?>(null)
     /** Where guests join the playlist, once it is there. */
     val link: StateFlow<String?> = _link.asStateFlow()
+
+    private val _missing = MutableSharedFlow<String>(extraBufferCapacity = 20)
+    /** The names of guests' songs that can't be played here, as they turn up. */
+    val missing: SharedFlow<String> = _missing.asSharedFlow()
+    private val _isRead = MutableStateFlow(true)
+    /** Whether guests' songs come through; not once Spotify failed to give the playlist [TRIES] times in a row. */
+    val isRead: StateFlow<Boolean> = _isRead.asStateFlow()
+    private var unread = 0
+    /** How often a guest's song couldn't be looked for, by its id in Spotify. */
+    private val failures = HashMap<String, Int>()
 
     /** Songs in the playlist, by their id in Music and by Spotify's. */
     private val songs = HashSet<String>()
@@ -76,34 +88,49 @@ internal class MusicPartyShared(
                 return@launch
             }
             while (true) {
-                try { exchange(playlist) } catch (e: CancellationException) { throw e } catch (e: Exception) { Log.w(TAG, "The shared playlist wasn't read", e) }
+                exchange(playlist)
                 delay(EVERY_MS)
             }
         }
     }
 
-    suspend fun exchange(playlist: String) = coroutineScope {
-        for (song in waiting.values.toList()) {
+    /** One song that fails keeps none of the others back: it is tried again the next time. */
+    private suspend fun exchange(playlist: String) {
+        for (song in waiting.values.toList()) attempt("${song.title} didn't go into the shared playlist") {
             val track = spotify.find(song)
             if (track != null && track !in tracks) spotify.add(playlist, track)
-            // Known only once it is there: a failure is tried again the next time.
             track?.let(tracks::add)
             songs += song.videoId
             waiting -= song.videoId
         }
-        for (shared in spotify.tracks(playlist)) {
-            if (shared.track.id in tracks) continue
-            val song = spotify.match(shared)
+        val there = attempt("The shared playlist wasn't read") { spotify.tracks(playlist) }
+        unread = if (there == null) unread + 1 else 0
+        _isRead.value = unread < TRIES
+        for (shared in there.orEmpty()) {
+            val track = shared.track
+            if (track.id in tracks) continue
+            val answer = attempt("${track.title} wasn't looked for") { Result.success(spotify.match(shared)) }
+            if (answer == null && failures.merge(track.id, 1, Int::plus)!! < TRIES) continue
+            val song = answer?.getOrNull()
             if (song != null) {
                 songs += song.videoId // Before the queue has it, or it would come back here.
                 if (!addToQueue(song, shared.addedBy.orEmpty())) { songs -= song.videoId; continue }
+            } else {
+                Log.w(TAG, "No song here for ${track.title} by ${track.artist}")
+                _missing.emit(track.title)
             }
-            tracks += shared.track.id
+            tracks += track.id
         }
+    }
+
+    private suspend fun <T : Any> attempt(problem: String, work: suspend () -> T): T? = try { work() } catch (e: CancellationException) { throw e } catch (e: Exception) {
+        Log.w(TAG, problem, e)
+        null
     }
 
     private companion object {
         const val TAG = "MusicParty"
         const val EVERY_MS = 10_000L
+        const val TRIES = 3
     }
 }

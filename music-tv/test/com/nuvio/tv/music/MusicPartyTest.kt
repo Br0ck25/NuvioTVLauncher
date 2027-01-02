@@ -102,6 +102,30 @@ class MusicPartyTest {
         assertEquals(1, MusicPlayer.state.value.queue.size)
     }
 
+    @Test fun `guests' songs play next in the order they came, before the rest of a station`() {
+        fun song(id: String) = Song(id, id, "Raffi", null)
+        MusicPlayer.playQueue((1..30).map { song("station$it") }, 0)
+        fun next() = MusicPlayer.state.value.run { queue.drop(index + 1).map { it.videoId } }
+        assertEquals(QueueAddResult.ADDED, MusicPartyManager.addForGuest(song("looby"), "John", ""))
+        MusicPartyManager.addForGuest(song("bubbles"), "Mia", "")
+        MusicPartyManager.addForGuest(song("station20"), "Theo", "")
+        assertEquals(listOf("looby", "bubbles", "station20", "station2"), next().take(4))
+        assertEquals(32, MusicPlayer.state.value.queue.size)
+        assertEquals("not moved back", QueueAddResult.ALREADY_QUEUED, MusicPartyManager.addForGuest(song("looby"), "Theo", ""))
+        assertEquals("John", MusicPartyManager.addedBy("looby"))
+    }
+
+    @Test fun `who opens the page has joined, once and under their newest name`() {
+        ask("state?guestId=g1&name=")
+        assertEquals(0, InAppMusic.party().joined)
+        ask("state?guestId=g1&name=Larry")
+        ask("state?guestId=g2&name=Mia")
+        ask("state?guestId=g1&name=Lars")
+        ask("state?guestId=g1&name=Lars")
+        assertEquals(2, InAppMusic.party().joined)
+        assertEquals(listOf("Lars", "Mia"), InAppMusic.party().guests)
+    }
+
     @Test fun `a guest's own playlist opens, and its songs are found in Music`() {
         assertFalse(ask("playlist", "link" to "nothing").getBoolean("ok"))
         val list = ask("playlist", "link" to "mine")
@@ -119,7 +143,8 @@ class MusicPartyTest {
         MusicPartyManager.setLocked(false)
         assertTrue(ask("add", "videoId" to "yt-lanterns", "guestId" to "g1", "name" to "Alex").getBoolean("ok"))
         InAppMusic.changeParty(com.nuvio.tv.core.tvlink.PartyChange.CLEAR)
-        assertEquals(emptyList<String>(), InAppMusic.party().guests)
+        assertEquals(0, InAppMusic.party().added)
+        assertEquals("still there", listOf("Alex"), InAppMusic.party().guests)
     }
 
     @Test fun `a playlist's page is read from its link`() {

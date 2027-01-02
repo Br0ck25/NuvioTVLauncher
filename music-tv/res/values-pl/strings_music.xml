@@ -556,7 +556,21 @@
     <string name="music_about_artist">"O wykonawcy"</string>
     <string name="music_more_from">"Więcej od: %1$s"</string>
     <string name="music_more_info">"Więcej informacji"</string>
-    <string name="music_party_starts_with">Zaczyna się od %1$s i twojej kolejki.</string>
+    <string name="music_party_start_short">Znajomi skanują kod i dodają utwory ze swojego telefonu. Bez aplikacji i konta.</string>
+    <string name="music_party_starts_label">Zaczyna się od</string>
+    <string name="music_party_invite">Zaproś znajomych</string>
+    <string name="music_party_share_link">Udostępnij link</string>
+    <string name="music_party_nobody_yet">Nikt jeszcze nie dołączył</string>
+    <string name="music_party_joined_count">Uczestnicy: %1$d</string>
+    <string name="music_party_code_larger">Pokaż większy kod</string>
+    <string name="music_party_code_smaller">Pokaż mniejszy kod</string>
+    <string name="music_party_spotify_fails">Spotify nie odpowiada, więc dodane tam utwory nie trafiają teraz na telewizor.</string>
+    <plurals name="music_party_more_queued">
+        <item quantity="one">i jeszcze %1$d w twojej kolejce</item>
+        <item quantity="few">i jeszcze %1$d w twojej kolejce</item>
+        <item quantity="many">i jeszcze %1$d w twojej kolejce</item>
+        <item quantity="other">i jeszcze %1$d w twojej kolejce</item>
+    </plurals>
     <string name="music_party_options">Opcje wspólnego słuchania</string>
     <string name="music_party_join">Dołącz do imprezy</string>
     <string name="music_party_my_playlist">Moja playlista</string>

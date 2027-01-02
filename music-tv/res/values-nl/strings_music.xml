@@ -552,7 +552,19 @@
     <string name="music_about_artist">"Over de artiest"</string>
     <string name="music_more_from">"Meer van %1$s"</string>
     <string name="music_more_info">"Meer info"</string>
-    <string name="music_party_starts_with">Begint met %1$s en je wachtrij.</string>
+    <string name="music_party_start_short">Vrienden scannen een code en voegen nummers toe vanaf hun eigen telefoon. Geen app of account nodig.</string>
+    <string name="music_party_starts_label">Begint met</string>
+    <string name="music_party_invite">Vrienden uitnodigen</string>
+    <string name="music_party_share_link">Link delen</string>
+    <string name="music_party_nobody_yet">Er doet nog niemand mee</string>
+    <string name="music_party_joined_count">%1$d doen mee</string>
+    <string name="music_party_code_larger">Grotere code tonen</string>
+    <string name="music_party_code_smaller">Kleinere code tonen</string>
+    <string name="music_party_spotify_fails">Spotify reageert niet, dus nummers die daar worden toegevoegd komen nu niet op de tv.</string>
+    <plurals name="music_party_more_queued">
+        <item quantity="one">en nog %1$d in je wachtrij</item>
+        <item quantity="other">en nog %1$d in je wachtrij</item>
+    </plurals>
     <string name="music_party_options">Opties voor het luisterfeest</string>
     <string name="music_party_join">Meedoen</string>
     <string name="music_party_my_playlist">Mijn playlist</string>

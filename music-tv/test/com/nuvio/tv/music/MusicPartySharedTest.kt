@@ -6,6 +6,7 @@ import com.nuvio.tv.music.spotifyweb.SpotifyTrack
 import com.nuvio.tv.music.spotifyweb.parseShared
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
@@ -23,12 +24,14 @@ class MusicPartySharedTest {
         val list = mutableListOf<SharedTrack>()
         var made = 0
         var down = false
+        var unreadable = false
+        val refused = mutableSetOf<String>()
         override suspend fun create(): String { check(!down); made++; return "list" }
         override suspend fun invitation(playlist: String) = "https://open.spotify.com/playlist/$playlist?pt=x"
         override suspend fun add(playlist: String, track: String) { check(!down); list += SharedTrack(SpotifyTrack(track, track, ""), "John") }
-        override suspend fun tracks(playlist: String) = list.toList()
-        override suspend fun find(song: Song) = if (song.videoId == "nowhere") null else "t-" + song.videoId
-        override suspend fun match(track: SharedTrack) = if (track.track.id == "t-none") null else Song(track.track.id.removePrefix("t-"), "", "", null)
+        override suspend fun tracks(playlist: String): List<SharedTrack> { check(!unreadable); return list.toList() }
+        override suspend fun find(song: Song) = if (song.videoId in refused) error("") else if (song.videoId == "nowhere") null else "t-" + song.videoId
+        override suspend fun match(track: SharedTrack) = if (track.track.id in refused) error("") else if (track.track.id == "t-none") null else Song(track.track.id.removePrefix("t-"), "", "", null)
     }
 
     private val spotify = Spotify()
@@ -76,6 +79,33 @@ class MusicPartySharedTest {
         advanceTimeBy(30_001)
         assertEquals(listOf("c" to "Alex"), fromGuests)
         assertEquals(listOf("t-a", "t-c", "t-none"), inSpotify)
+    }
+
+    @Test fun `a song that fails keeps no others back, and one that can't be played is named`() = runTest {
+        val missing = mutableListOf<String>()
+        backgroundScope.launch { party.missing.collect { missing += it } }
+        spotify.refused += listOf("a", "t-stuck")
+        party.start(backgroundScope)
+        party.open(backgroundScope)
+        spotify.list += listOf("t-stuck" to "Stuck", "t-none" to "None", "t-c" to "C").map { (id, title) -> SharedTrack(SpotifyTrack(id, title, ""), "Alex") }
+        advanceTimeBy(1)
+        assertEquals(listOf("c" to "Alex"), fromGuests)
+        assertEquals(listOf("None"), missing)
+        advanceTimeBy(40_001)
+        assertEquals("given up after three tries, and named once", listOf("None", "Stuck"), missing)
+    }
+
+    @Test fun `the party knows when Spotify doesn't give the playlist`() = runTest {
+        party.start(backgroundScope)
+        party.open(backgroundScope)
+        spotify.unreadable = true
+        advanceTimeBy(15_001)
+        assertEquals("once is no reason", true, party.isRead.value)
+        advanceTimeBy(20_001)
+        assertEquals(false, party.isRead.value)
+        spotify.unreadable = false
+        advanceTimeBy(10_001)
+        assertEquals(true, party.isRead.value)
     }
 
     @Test fun `the party goes on without a playlist when Spotify makes none, and a song it refused goes in later`() = runTest {

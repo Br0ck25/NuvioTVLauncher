@@ -148,7 +148,8 @@ internal object InAppMusic {
     /** The party guests add songs to, for a phone linked to this TV. */
     fun party(): OnTvParty = MusicRuntime.current?.musicPartyManager?.state?.value?.let { party ->
         OnTvParty(
-            party.running, party.url, party.locked, party.guests.takeLast(MOST_FACES).reversed(), party.additions, party.error
+            party.running, party.url, party.locked, party.guests.takeLast(MOST_FACES).reversed(), party.additions, party.error,
+            joined = party.guests.size, queued = player?.state?.value?.let { it.queue.size - it.index - 1 }?.coerceAtLeast(0) ?: 0, missing = party.missing.lastOrNull(), spotifyFails = party.spotifyFails
         )
     } ?: OnTvParty()
 

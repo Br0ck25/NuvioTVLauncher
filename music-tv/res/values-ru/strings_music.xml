@@ -556,7 +556,21 @@
     <string name="music_about_artist">"Об исполнителе"</string>
     <string name="music_more_from">"Ещё от %1$s"</string>
     <string name="music_more_info">"Подробнее"</string>
-    <string name="music_party_starts_with">Начнётся с %1$s и вашей очереди.</string>
+    <string name="music_party_start_short">Друзья сканируют код и добавляют песни со своего телефона. Приложение и аккаунт не нужны.</string>
+    <string name="music_party_starts_label">Начнётся с</string>
+    <string name="music_party_invite">Пригласить друзей</string>
+    <string name="music_party_share_link">Поделиться ссылкой</string>
+    <string name="music_party_nobody_yet">Пока никто не присоединился</string>
+    <string name="music_party_joined_count">Участников: %1$d</string>
+    <string name="music_party_code_larger">Показать код крупнее</string>
+    <string name="music_party_code_smaller">Показать код мельче</string>
+    <string name="music_party_spotify_fails">Spotify не отвечает, поэтому добавленные там песни сейчас не попадают на телевизор.</string>
+    <plurals name="music_party_more_queued">
+        <item quantity="one">и ещё %1$d в вашей очереди</item>
+        <item quantity="few">и ещё %1$d в вашей очереди</item>
+        <item quantity="many">и ещё %1$d в вашей очереди</item>
+        <item quantity="other">и ещё %1$d в вашей очереди</item>
+    </plurals>
     <string name="music_party_options">Параметры совместного прослушивания</string>
     <string name="music_party_join">Присоединиться</string>
     <string name="music_party_my_playlist">Мой плейлист</string>

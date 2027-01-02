@@ -552,7 +552,20 @@
     <string name="music_about_artist">"Informazioni sull’artista"</string>
     <string name="music_more_from">"Altro di %1$s"</string>
     <string name="music_more_info">"Altre informazioni"</string>
-    <string name="music_party_starts_with">Inizia con %1$s e la tua coda.</string>
+    <string name="music_party_start_short">Gli amici scansionano un codice e aggiungono brani dal proprio telefono. Senza app né account.</string>
+    <string name="music_party_starts_label">Inizia con</string>
+    <string name="music_party_invite">Invita amici</string>
+    <string name="music_party_share_link">Condividi link</string>
+    <string name="music_party_nobody_yet">Nessuno si è ancora unito</string>
+    <string name="music_party_joined_count">Partecipanti: %1$d</string>
+    <string name="music_party_code_larger">Mostra codice più grande</string>
+    <string name="music_party_code_smaller">Mostra codice più piccolo</string>
+    <string name="music_party_spotify_fails">Spotify non risponde, quindi i brani aggiunti lì al momento non arrivano alla TV.</string>
+    <plurals name="music_party_more_queued">
+        <item quantity="one">e un altro nella tua coda</item>
+        <item quantity="many">e altri %1$d nella tua coda</item>
+        <item quantity="other">e altri %1$d nella tua coda</item>
+    </plurals>
     <string name="music_party_options">Opzioni dell’ascolto di gruppo</string>
     <string name="music_party_join">Partecipa</string>
     <string name="music_party_my_playlist">La mia playlist</string>

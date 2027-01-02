@@ -552,7 +552,23 @@
     <string name="music_about_artist">"نبذة عن الفنان"</string>
     <string name="music_more_from">"المزيد من %1$s"</string>
     <string name="music_more_info">"مزيد من المعلومات"</string>
-    <string name="music_party_starts_with">تبدأ بأغنية %1$s وقائمة الانتظار لديك.</string>
+    <string name="music_party_start_short">يمسح الأصدقاء رمزًا ويضيفون أغاني من هواتفهم. لا حاجة لتطبيق أو حساب.</string>
+    <string name="music_party_starts_label">تبدأ بـ</string>
+    <string name="music_party_invite">دعوة الأصدقاء</string>
+    <string name="music_party_share_link">مشاركة الرابط</string>
+    <string name="music_party_nobody_yet">لم ينضم أحد بعد</string>
+    <string name="music_party_joined_count">المنضمون: %1$d</string>
+    <string name="music_party_code_larger">عرض رمز أكبر</string>
+    <string name="music_party_code_smaller">عرض رمز أصغر</string>
+    <string name="music_party_spotify_fails">لا يستجيب Spotify، لذا لا تصل الأغاني المضافة فيه إلى التلفاز الآن.</string>
+    <plurals name="music_party_more_queued">
+        <item quantity="zero">وقائمة الانتظار لديك</item>
+        <item quantity="one">وأغنية أخرى في قائمتك</item>
+        <item quantity="two">وأغنيتان أخريان في قائمتك</item>
+        <item quantity="few">و%1$d أغانٍ أخرى في قائمتك</item>
+        <item quantity="many">و%1$d أغنية أخرى في قائمتك</item>
+        <item quantity="other">و%1$d أغنية أخرى في قائمتك</item>
+    </plurals>
     <string name="music_party_options">خيارات حفلة الاستماع</string>
     <string name="music_party_join">انضم إلى الحفلة</string>
     <string name="music_party_my_playlist">قائمتي</string>

@@ -22,6 +22,8 @@ header img{display:block;height:46px}
 .face{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:14px;font-weight:600}
 .face.small{width:18px;height:18px;font-size:10px}
 #notice{margin:0 16px 10px;padding:10px 14px;border-radius:12px;background:#3a2020;font-size:14px}
+#missing{margin:4px 16px 0;padding:10px 14px;border-radius:12px;background:#3a2020;font-size:14px}
+#missing p{margin:0}
 #now{margin:0 16px 10px;padding:10px 12px;border-radius:16px;background:#1a1a1a}
 .song{display:flex;align-items:center;gap:12px;padding:5px 0}
 .cover{flex:none;width:48px;height:48px;border-radius:8px;background:#2b2b2b;overflow:hidden;display:grid;place-items:center;color:#8a8a8a}
@@ -85,7 +87,7 @@ form .wrong{color:#ff9c9c}
       <form id="bring"><h2 id="bring-title"></h2><p id="bring-help"></p><input id="link" autocomplete="off" inputmode="url" enterkeyhint="go"><p class="wrong" id="bring-wrong" role="alert" hidden></p><button class="main" id="bring-go"></button></form>
       <div class="top" id="mine-top" hidden><b id="mine-name" dir="auto"></b><button id="other"></button></div><div class="list" id="songs" hidden></div>
     </section>
-    <section id="next" hidden><div class="list" id="queue"></div></section>
+    <section id="next" hidden><div id="missing" role="status" hidden></div><div class="list" id="queue"></div></section>
   </div>
   <div id="toast" role="status" hidden></div>
 </main>
@@ -167,6 +169,7 @@ function draw() {
   list("found", results, adder, results ? T.none : T.searchHelp);
   $("bring").hidden = !!playlist; $("mine-top").hidden = $("songs").hidden = !playlist;
   if (playlist) { $("mine-name").textContent = playlist.name; list("songs", playlist.songs, adder, T.none) }
+  $("missing").replaceChildren(...state.missing.slice(-2).map(t => el("p", "", T.failed.replace("%1$s", t)))); $("missing").hidden = !state.missing.length;
   list("queue", state.queue, s => s.mine ? round(CROSS, T.remove + ": " + s.title, "", async () => { await ask("api/remove", { videoId: s.videoId }); for (const [k, v] of added) if (v === s.videoId) added.delete(k); look() }) : "", T.empty);
 }
 
@@ -177,7 +180,7 @@ async function ask(what, body) {
   } catch { return null }
 }
 async function look() {
-  const next = await ask("api/state?guestId=" + encodeURIComponent(id));
+  const next = await ask("api/state?guestId=" + encodeURIComponent(id) + "&name=" + encodeURIComponent(name));
   if (next) { state = next; if (misses) { misses = 0; notice(""); drawn.now = null } } else if (++misses > 1) notice(T.lost);
   draw();
 }

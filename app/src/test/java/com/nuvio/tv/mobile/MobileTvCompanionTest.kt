@@ -12,6 +12,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
@@ -254,16 +256,20 @@ class MobileTvCompanionTest {
     /** Not performScrollTo, which waits for a clock that stands still here. */
     private fun toEnd() { compose.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.ScrollBy)).performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, 5_000f) }; settle() }
 
-    private val party = OnTvParty(running = true, url = "http://192.168.68.66:43009/party/3968addfdd/", guests = listOf("Maximilian", "Mia", "Theo"), added = 6)
+    private val party = OnTvParty(running = true, url = "http://192.168.68.66:43009/party/3968addfdd/", guests = listOf("Maximilian", "Mia", "Theo"), added = 6, joined = 5)
     private val partySong = song.copy(party = party, songs = song.songs.mapIndexed { at, one -> one.copy(by = if (at % 2 == 0) "Maximilian Alexander" else "Mia") })
 
     private fun partyPage(name: String) {
-        show("party-$name-off", song.copy(party = OnTvParty()))
+        show("party-$name-off", song.copy(party = OnTvParty(queued = 7)))
         half(R.string.music_sidebar_party)
         picture("party-$name-start")
-        compose.onNodeWithText(text(R.string.tv_link_party_open)).performClick()
         tap(text(R.string.music_party_start_title))
-        assertEquals(listOf<PhoneSays>(PhoneSays.Party(PartyChange.LOCK), PhoneSays.Party(PartyChange.START)), sent)
+        assertEquals(listOf<PhoneSays>(PhoneSays.Party(PartyChange.START)), sent)
+        // All it takes to invite people is there at once, and nothing of it behind the three dots.
+        now = partySong.copy(party = party.copy(guests = emptyList(), joined = 0, added = 0))
+        picture("party-$name-invite")
+        compose.onNodeWithContentDescription(text(R.string.music_party_qr)).assertIsDisplayed()
+        compose.onNode(hasText(text(R.string.music_party_share_link)) or hasContentDescription(text(R.string.music_party_share_link))).assertExists()
         now = partySong
         picture("party-$name")
         compose.onAllNodesWithText("Mia").onFirst().assertIsDisplayed()
@@ -273,15 +279,18 @@ class MobileTvCompanionTest {
         picture("party-$name-options", fits = false) // The sheet's own "tap beside it to close" lies under all of it
         tap(text(R.string.tv_link_party_open))
         assertEquals(PhoneSays.Party(PartyChange.LOCK), sent.last())
-        tap(text(R.string.party_open_seat))
-        picture("party-$name-invite")
-        compose.onNodeWithContentDescription(text(R.string.music_party_qr)).assertIsDisplayed()
-        half(R.string.action_back)
-        half(R.string.music_party_options)
         tap(text(R.string.music_party_end))
         assertEquals(PhoneSays.Party(PartyChange.END), sent.last())
+        // Somebody is there: the code is small, and a tap makes it large and small again.
+        compose.onNodeWithContentDescription(text(R.string.music_party_qr)).performClick()
+        now = partySong.copy(party = party.copy(missing = "Looby Loo"))
+        picture("party-$name-large")
+        compose.onNodeWithText(text(R.string.music_party_invite)).assertExists()
+        compose.onNodeWithContentDescription(text(R.string.music_party_qr)).performClick()
+        picture("party-$name-missing")
+        compose.onNodeWithText(text(R.string.music_party_invite)).assertDoesNotExist()
         // Waiting for its first song: the code is what guests need.
-        now = TvState(party = party.copy(guests = emptyList(), added = 0))
+        now = TvState(party = party.copy(guests = emptyList(), joined = 0, added = 0))
         picture("party-$name-waiting")
         compose.onNodeWithText(text(R.string.music_party_waiting_first)).assertIsDisplayed()
         compose.onNodeWithContentDescription(text(R.string.music_party_qr)).assertExists()

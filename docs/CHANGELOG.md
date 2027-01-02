@@ -26,6 +26,9 @@ Everything since 1.3.0-beta.4.
 - Music: a song that can't be played is skipped and the next one plays, with a short note naming it. After five in a row Music stops and says so, and without internet it stays on the song you were at.
 - Music: songs that YouTube only sends to its TV app, children's songs among them, can now play instead of ending in "didn't return an audio stream".
 - Music: a song that YouTube refuses right at its start now gets new links before Music gives up on it.
+- Listening Party: a song a guest adds now plays next, after the other guests' songs, instead of at the very end of a long station where nobody would hear it. This goes for songs added in the shared Spotify playlist too.
+- Listening Party: a song added in Spotify that can't be found is now named on the TV, the remote and the guests' page instead of disappearing, and one song that fails no longer holds up the others. If Spotify itself stops answering, the remote says so.
+- Listening Party in the phone remote: as soon as the party starts you see the code, Share Link and who has joined. The code shrinks once somebody is there, and a tap makes it large again. The start page is tidier too.
 
 ## 1.3.0-beta.5
 

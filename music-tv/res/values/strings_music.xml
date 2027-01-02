@@ -532,7 +532,19 @@
     <string name="music_about_artist">About the Artist</string>
     <string name="music_more_from">More From %1$s</string>
     <string name="music_more_info">More Info</string>
-    <string name="music_party_starts_with">Starts with %1$s and your queue.</string>
+    <string name="music_party_start_short">Friends scan a code and add songs from their own phone. No app or account needed.</string>
+    <string name="music_party_starts_label">Starts with</string>
+    <string name="music_party_invite">Invite Friends</string>
+    <string name="music_party_share_link">Share Link</string>
+    <string name="music_party_nobody_yet">Nobody has joined yet</string>
+    <string name="music_party_joined_count">%1$d joined</string>
+    <string name="music_party_code_larger">Show Larger Code</string>
+    <string name="music_party_code_smaller">Show Smaller Code</string>
+    <string name="music_party_spotify_fails">Spotify isn\'t answering, so songs added there don\'t reach the TV right now.</string>
+    <plurals name="music_party_more_queued">
+        <item quantity="one">and %1$d more in your queue</item>
+        <item quantity="other">and %1$d more in your queue</item>
+    </plurals>
     <string name="music_party_options">Listening Party Options</string>
     <string name="music_party_join">Join the Party</string>
     <string name="music_party_my_playlist">My Playlist</string>
