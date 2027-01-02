@@ -671,6 +671,7 @@ Everything since 1.3.0-beta.3.
 - Moving an app with the button held down keeps it on screen and takes it as far as you hold. It used to vanish from the row and come back only a place or two away.
 - Sports: when a league's teams can't be loaded, the follow page says so and has Try Again. It used to say the league had no teams, for up to a week.
 - Google TV: Gemini's answers stay on screen. With the Home button override on, Nuvio opened over them.
+- nuTube: Honest Titles and Real Thumbnails (DeArrow) are off until you turn them on, so videos show their own titles and pictures. If you switched either one yourself, your choice stays.
 
 ## 1.3.0-beta.3
 
