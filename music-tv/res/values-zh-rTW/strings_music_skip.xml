@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_skipped">已略過，無法播放：%1$s</string>
+    <string name="music_skip_stopped">連續多首歌曲無法播放，音樂已停止。</string>
+</resources>

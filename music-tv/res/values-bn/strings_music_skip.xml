@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_skipped">চালানো যায়নি, বাদ দেওয়া হয়েছে: %1$s</string>
+    <string name="music_skip_stopped">পরপর কয়েকটি গান চালানো যায়নি, তাই মিউজিক থেমে গেছে।</string>
+</resources>

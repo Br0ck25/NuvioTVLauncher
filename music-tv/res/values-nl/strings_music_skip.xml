@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_skipped">Overgeslagen, kon niet worden afgespeeld: %1$s</string>
+    <string name="music_skip_stopped">Meerdere nummers achter elkaar konden niet worden afgespeeld, dus de muziek is gestopt.</string>
+</resources>

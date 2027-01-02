@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_skipped">דילוג, לא ניתן היה להשמיע: %1$s</string>
+    <string name="music_skip_stopped">לא ניתן היה להשמיע כמה שירים ברצף, ולכן המוזיקה נעצרה.</string>
+</resources>

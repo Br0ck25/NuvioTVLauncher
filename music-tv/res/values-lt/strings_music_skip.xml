@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_skipped">Praleista, nepavyko paleisti: %1$s</string>
+    <string name="music_skip_stopped">Nepavyko paleisti kelių dainų iš eilės, todėl muzika sustojo.</string>
+</resources>

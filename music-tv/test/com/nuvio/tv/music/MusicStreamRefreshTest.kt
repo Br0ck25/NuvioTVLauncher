@@ -6,6 +6,7 @@ import com.liskovsoft.mediaserviceinterfaces.MediaItemService
 import com.liskovsoft.mediaserviceinterfaces.ServiceManager
 import com.liskovsoft.mediaserviceinterfaces.data.MediaItemFormatInfo
 import com.nuvio.tv.youtube.AccountScope
+import com.nuvio.tv.youtube.NuTubeSabr
 import com.nuvio.tv.youtube.NuTubeStreamRefresh
 import com.nuvio.tv.youtube.YouTubeAccountScopes
 import io.mockk.every
@@ -79,6 +80,16 @@ class MusicStreamRefreshTest {
         assertEquals("TV_OTHER", fresh.client())
         assertNotEquals("the song cache would answer with the refused links", first.url, fresh.url)
         assertEquals("TV_OTHER", resolver.resolve("next song").client())
+    }
+
+    @Test fun `a song only YouTube's TV app gets, by SABR, plays by that`() {
+        working = emptySet()
+        mockkObject(NuTubeSabr)
+        every { NuTubeSabr.supports(any()) } answers { firstArg<MediaItemFormatInfo>().clientInfo?.clientName == "SABR_ONLY" }
+        every { NuTubeSabr.publishSound("kids", any(), any()) } returns "http://127.0.0.1:1/yt/kids~sound.sabr.mpd"
+        val stream = resolver().resolve("kids")
+        assertEquals("SABR_ONLY", stream.client())
+        assertEquals("http://127.0.0.1:1/yt/kids~sound.sabr.mpd", stream.url.substringBefore("?"))
     }
 
     @Test fun `with no other client that works, the refused one is asked again`() {

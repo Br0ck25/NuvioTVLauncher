@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_skipped">Omisă, nu a putut fi redată: %1$s</string>
+    <string name="music_skip_stopped">Mai multe melodii la rând nu au putut fi redate, așa că muzica s-a oprit.</string>
+</resources>

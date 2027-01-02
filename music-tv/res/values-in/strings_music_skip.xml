@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_skipped">Dilewati, tidak dapat diputar: %1$s</string>
+    <string name="music_skip_stopped">Beberapa lagu berturut-turut tidak dapat diputar, jadi musik berhenti.</string>
+</resources>

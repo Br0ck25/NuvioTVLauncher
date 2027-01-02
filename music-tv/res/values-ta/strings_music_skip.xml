@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_skipped">இயக்க முடியாததால் தவிர்க்கப்பட்டது: %1$s</string>
+    <string name="music_skip_stopped">தொடர்ந்து பல பாடல்களை இயக்க முடியவில்லை, எனவே இசை நின்றது.</string>
+</resources>

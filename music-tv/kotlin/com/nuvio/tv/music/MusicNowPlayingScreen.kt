@@ -349,9 +349,9 @@ internal fun MusicNowPlayingScreen(
             )
                 if (partyOn) PartyByLine(null, song?.let { MusicPartyManager.addedBy(it.videoId) }, MusicPalette.textSecondary, MusicType.Title)
             }
-            state.error?.let { error ->
+            (state.error ?: state.skipped)?.let { note ->
                 Text(
-                    text = knownText(error), color = MusicPalette.error, fontSize = MusicType.Small,
+                    text = knownText(note), color = if (state.error != null) MusicPalette.error else MusicPalette.textSecondary, fontSize = MusicType.Small,
                     maxLines = 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 8.dp)
                 )
             }

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_skipped">تم تخطي ما تعذّر تشغيله: %1$s</string>
+    <string name="music_skip_stopped">تعذّر تشغيل عدة أغانٍ متتالية، لذا توقفت الموسيقى.</string>
+</resources>

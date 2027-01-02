@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_skipped">Пропущено, не вдалося відтворити: %1$s</string>
+    <string name="music_skip_stopped">Кілька пісень поспіль не вдалося відтворити, тому музику зупинено.</string>
+</resources>

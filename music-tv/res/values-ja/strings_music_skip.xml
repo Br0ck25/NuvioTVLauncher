@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_skipped">再生できずスキップ: %1$s</string>
+    <string name="music_skip_stopped">続けて何曲も再生できなかったため、音楽を停止しました。</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_skipped">छोड़ दिया गया, चलाया नहीं जा सका: %1$s</string>
+    <string name="music_skip_stopped">लगातार कई गाने नहीं चल सके, इसलिए संगीत रुक गया।</string>
+</resources>

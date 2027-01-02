@@ -280,6 +280,12 @@ open class MusicUprightTest {
         look("error")
     }
 
+    @Test fun `the songs just skipped are named for a moment`() {
+        playing(song(1)) { copy(skipped = "Skipped, couldn't be played: Bubble Pop, The Kooky Little Coconut, Little Green Frog") }
+        nowPlaying()
+        look("skipped")
+    }
+
     @Test fun `lyrics, the queue and Info take the artwork's place`() {
         playing(song(1))
         nowPlaying()

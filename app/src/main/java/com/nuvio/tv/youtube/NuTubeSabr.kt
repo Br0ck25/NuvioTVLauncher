@@ -34,8 +34,10 @@ object NuTubeSabr {
     /** After a SABR stream failed, videos are asked for as plain streams for this long. */
     internal const val OFF_MS = 30 * 60 * 1000L
     private const val MAX_KEPT = 64
+    /** Added to a video's id for the stream of its sound alone. */
+    private const val SOUND = "~sound"
 
-    private class Stream(val info: MediaItemFormatInfo, val hasCaptions: Boolean, val engine: () -> ServiceManager)
+    private class Stream(val videoId: String, val info: MediaItemFormatInfo, val hasCaptions: Boolean, val engine: () -> ServiceManager)
 
     private val streams = ConcurrentHashMap<String, Stream>()
     private val refreshes = Executors.newSingleThreadExecutor { Thread(it, "nutube-sabr").apply { isDaemon = true } }
@@ -56,8 +58,15 @@ object NuTubeSabr {
         val captions = runCatching { YouTubeMPDBuilder.buildCaptions(info)?.use { it.readBytes() } }
             .onFailure { Log.w(TAG, "no captions for $videoId", it) }.getOrNull()
         if (streams.size >= MAX_KEPT) streams.clear()
-        streams[videoId] = Stream(info, captions != null && !info.subtitles.isNullOrEmpty(), engine)
+        streams[videoId] = Stream(videoId, info, captions != null && !info.subtitles.isNullOrEmpty(), engine)
         return YouTubeMpdServer.publishCaptions(videoId, captions ?: ByteArray(0), info.visitorCookie, keepCaptionLanguages)
+    }
+
+    /** [publish] for Music, which plays the sound alone. Apart from nuTube's own, so that neither changes the other's stream. */
+    fun publishSound(videoId: String, info: MediaItemFormatInfo, engine: () -> ServiceManager): String {
+        if (streams.size >= MAX_KEPT) streams.clear()
+        streams[videoId + SOUND] = Stream(videoId, info, hasCaptions = false, engine)
+        return YouTubeMpdServer.publishCaptions(videoId + SOUND, ByteArray(0), info.visitorCookie, emptySet())
     }
 
     /** The video behind a SABR stream's address, or null for any other address. */
@@ -68,11 +77,11 @@ object NuTubeSabr {
      * subtitles) beside them. [others] alone for any other address, and for a stream no longer kept: that fails, and is looked up again.
      */
     fun source(url: String, item: MediaItem, http: DataSource.Factory, addedSubtitles: Boolean = false, others: () -> MediaSource): MediaSource {
-        val videoId = videoIdOf(url) ?: return others()
-        val stream = streams[videoId] ?: return others()
+        val key = videoIdOf(url) ?: return others()
+        val stream = streams[key] ?: return others()
         val manifest = SabrManifestParser.parse(stream.info)?.let(YouTubeAudioTracks::tidy) ?: return others()
-        manifest.setSessionRefresher { token, callback -> refreshes.execute { callback.onSession(newSession(videoId, stream, token)) } }
-        val media = SabrMediaSource(item, manifest, http, SabrErrorPolicy(videoId))
+        manifest.setSessionRefresher { token, callback -> refreshes.execute { callback.onSession(newSession(stream, token)) } }
+        val media = SabrMediaSource(item, manifest, http, SabrErrorPolicy(stream.videoId, leaves = !key.endsWith(SOUND)))
         return if (stream.hasCaptions || addedSubtitles) MergingMediaSource(media, others()) else media
     }
 
@@ -85,7 +94,8 @@ object NuTubeSabr {
     }
 
     /** YouTube ends a stream's session after some hours, or when it wants the video looked up again. */
-    private fun newSession(videoId: String, stream: Stream, token: String?) = runCatching {
+    private fun newSession(stream: Stream, token: String?) = runCatching {
+        val videoId = stream.videoId
         Log.i(TAG, "new session for $videoId")
         val engine = stream.engine()
         LOOKUPS.take(LookupTurn(wanted = true)) {
@@ -93,7 +103,7 @@ object NuTubeSabr {
             engine.reloadPlayerResponse(videoId, token)
             SabrManifestParser.parseSession(engine.mediaItemService.getFormatInfoObserve(videoId).blockingFirst())
         }
-    }.onFailure { Log.w(TAG, "no new session for $videoId", it) }.getOrNull()
+    }.onFailure { Log.w(TAG, "no new session for ${stream.videoId}", it) }.getOrNull()
 
     /** The HDR formats of [info] (VP9 profile 2, 10-bit AV1), to tell in the log which of YouTube's clients get them. */
     internal fun hdrFormats(info: MediaItemFormatInfo): String = info.adaptiveFormats.orEmpty()
@@ -110,13 +120,13 @@ object NuTubeSabr {
 
 /**
  * A refused SABR stream stays refused: it isn't asked again, and the player goes on with plain streams once it has played what it had.
- * Those are looked up at once, as they are when a request has failed twice.
+ * Those are looked up at once, as they are when a request has failed twice; not for a player that has none to go on with (not [leaves]).
  */
 @OptIn(UnstableApi::class)
-internal class SabrErrorPolicy(private val videoId: String) : DefaultLoadErrorHandlingPolicy() {
+internal class SabrErrorPolicy(private val videoId: String, private val leaves: Boolean = true) : DefaultLoadErrorHandlingPolicy() {
     override fun getRetryDelayMsFor(loadErrorInfo: LoadErrorHandlingPolicy.LoadErrorInfo): Long {
         val refused = SabrErrors.isFatal(loadErrorInfo.exception) || loadErrorInfo.exception.mediaHttpStatus() == 403
-        if (refused || loadErrorInfo.errorCount == 2) NuTubeStreamRefresh.prepareToLeaveSabr(videoId)
+        if (leaves && (refused || loadErrorInfo.errorCount == 2)) NuTubeStreamRefresh.prepareToLeaveSabr(videoId)
         return if (refused) C.TIME_UNSET else super.getRetryDelayMsFor(loadErrorInfo)
     }
 
