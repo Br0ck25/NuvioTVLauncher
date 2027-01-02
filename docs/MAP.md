@@ -559,7 +559,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvRepositoryRefresh.kt`: refreshInternal(), waitForUpdateWindow(), sweepLeftoverFiles(), sweepStrayTempFiles(), refreshBody(), guideWindowStamp(), laterDaysDue(), finishGuideRefresh(), rebuildLocked(), awaitMovieForStartupRead(), +13
 - `LiveTvRepositorySources.kt`: addPlaylist(), addGuideForNewPlaylist(), setPlaylistGuide(), addAddonList(), updatePlaylistNow(), setGuideNameMatch(), addXtream(), addStalker(), setXtreamLineup(), updatePlaylist(), +19
 - `LiveTvStoreRecovery.kt`: LiveTvStoreRecovery
-- `PagesInUse.kt`: sportsOn, chosen, sportsStillNeeded, sportsInUse, staysOnHome(), neededForWhatIsSet(), inUse(), followPageSwitch()
+- `PagesInUse.kt`: sportsOn, chosen, sportsStillNeeded, sportsInUse, staysOnHome(), neededForWhatIsSet(), inUse(), followPageSwitch(), pagesWithNothingToSet()
 - `RepeatedText.kt`: RepeatedText
 - `XmltvQuickReader.kt`: XmltvQuickReader
 - `XtreamLoginProblem.kt`: xtreamLoginProblem()
@@ -1403,6 +1403,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SettingsDetailPane.kt`: SettingsDetailPane()
 - `SettingsIntegrations.kt`: IntegrationSettingsSection, IntegrationSettingsContent()
 - `SettingsLockGate.kt`: SettingsLockGate()
+- `SettingsPagesOff.kt`: SettingsPagesOffEntryPoint, lastOff, rememberSettingsPagesOff()
 - `SettingsPartsBuilt.kt`: rememberPartsBuilt()
 - `SettingsScrollPastFocus.kt`: scrollPastLastFocus()
 - `SettingsSearchField.kt`: SettingsSearchTabWidth, SettingsSearchField()
@@ -4914,7 +4915,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MediaServersViewModel.kt`: ServerSignInState, MediaServersViewModel
 - `MemoryBudget.kt`: MemoryBudget, MemoryUsageStatus
 - `NetworkFolderDialog.kt`: NetworkFolderDialog()
-- `NetworkSettingsScreen.kt`: AdvancedSettingsContent()
+- `NetworkSettingsScreen.kt`: ProfileManagerEntryPoint, AdvancedSettingsContent()
 - `PlaybackAudioSettings.kt`: PlaybackAudioSection(), audioLanguageLabel(), decoderPriorityLabel(), AudioSettingsDialogs(), DecoderPriorityDialog()
 - `PlaybackAutoPlaySettings.kt`: PlaybackStreamSelectionSection(), PlaybackUpNextSection(), AutoPlaySettingsDialogs()
 - `PlaybackBufferNetworkSettings.kt`: PlaybackBufferNetworkSection(), PlaybackMemoryUsageCard()

@@ -24,6 +24,7 @@ import com.nuvio.tv.data.local.setPlaybackIssueReportsEnabled
 data class AdvancedSettingsUiState(
     val fastHorizontalNavigationEnabled: Boolean = false,
     val smoothBringIntoViewEnabled: Boolean = true,
+    val hideUnusedSettings: Boolean = true,
     val composeHighlighterEnabled: Boolean = false,
     val playbackIssueReportsEnabled: Boolean = false,
     val playerStatsHudEnabled: Boolean = false,
@@ -37,6 +38,7 @@ sealed class AdvancedSettingsEvent {
     data class SetUsenet(val configuration: com.nuvio.tv.core.usenet.UsenetConfiguration) : AdvancedSettingsEvent()
     data class SetFastHorizontalNavigationEnabled(val enabled: Boolean) : AdvancedSettingsEvent()
     data class SetSmoothBringIntoViewEnabled(val enabled: Boolean) : AdvancedSettingsEvent()
+    data class SetHideUnusedSettings(val enabled: Boolean) : AdvancedSettingsEvent()
     data class SetComposeHighlighterEnabled(val enabled: Boolean) : AdvancedSettingsEvent()
     data class SetPlaybackIssueReportsEnabled(val enabled: Boolean) : AdvancedSettingsEvent()
     data class SetPlayerStatsHudEnabled(val enabled: Boolean) : AdvancedSettingsEvent()
@@ -80,6 +82,11 @@ class AdvancedSettingsViewModel @Inject constructor(
             }
         }
         viewModelScope.launch {
+            layoutPreferenceDataStore.hideUnusedSettings.collectLatest { enabled ->
+                _uiState.update { it.copy(hideUnusedSettings = enabled) }
+            }
+        }
+        viewModelScope.launch {
             layoutPreferenceDataStore.composeHighlighterEnabled.collectLatest { enabled ->
                 _uiState.update { it.copy(composeHighlighterEnabled = enabled) }
             }
@@ -112,6 +119,11 @@ class AdvancedSettingsViewModel @Inject constructor(
             is AdvancedSettingsEvent.SetSmoothBringIntoViewEnabled -> {
                 viewModelScope.launch {
                     layoutPreferenceDataStore.setSmoothBringIntoViewEnabled(event.enabled)
+                }
+            }
+            is AdvancedSettingsEvent.SetHideUnusedSettings -> {
+                viewModelScope.launch {
+                    layoutPreferenceDataStore.setHideUnusedSettings(event.enabled)
                 }
             }
             is AdvancedSettingsEvent.SetComposeHighlighterEnabled -> {

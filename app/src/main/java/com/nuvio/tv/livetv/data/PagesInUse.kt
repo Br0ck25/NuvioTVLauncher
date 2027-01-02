@@ -1,6 +1,7 @@
 package com.nuvio.tv.livetv.data
 
 import com.nuvio.tv.livetv.calendar.CalendarPlan
+import com.nuvio.tv.livetv.calendar.SideMenuPages
 import com.nuvio.tv.livetv.home.HomeLiveRow
 import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.livetv.sports.SportsFollows
@@ -55,4 +56,28 @@ internal suspend fun LiveTvRepository.followPageSwitch() {
         .distinctUntilChanged().drop(1).collect { on ->
             if (on) refreshIfStale() else if (!inUse()) releaseOffScreenGuide()
         }
+}
+
+/**
+ * The pages ([SideMenuPages]) that are off and that nothing still on uses: their own page in Settings goes too. Live TV's is
+ * where Sports and On Demand get their playlists, so it stays for them. [nuTubeOnHome]: Home's row of nuTube videos is on.
+ */
+internal fun LiveTvRepository.pagesWithNothingToSet(nuTubeOnHome: Flow<Boolean>): Flow<Set<String>> {
+    val alreadySet = combine(prefs.sportsMineJson, prefs.userState, prefs.calendarPlans) { _, _, _ -> }.map { neededForWhatIsSet() }.distinctUntilChanged()
+    val liveTv = combine(prefs.settings, prefs.sportsOn, prefs.playlists, alreadySet) { s, sports, playlists, set ->
+        s.showInSidebar || set || (playlists.isNotEmpty() && (sports || s.onDemandEnabled))
+    }.distinctUntilChanged()
+    val rows = prefs.homeRowsJson.map { json -> HomeLiveRow.decode(json).map { it.kind }.toSet() }.distinctUntilChanged()
+    return combine(prefs.settings, liveTv, prefs.sportsInUse, rows, nuTubeOnHome) { s, live, sports, onHome, videos ->
+        val off = SideMenuPages.hidden(s.sideMenuHidden)
+        buildSet {
+            if (!live) add(SideMenuPages.LIVE_TV)
+            if (!sports) add(SideMenuPages.SPORTS)
+            if (!s.onDemandEnabled) add(SideMenuPages.ON_DEMAND)
+            if (SideMenuPages.CALENDAR in off) add(SideMenuPages.CALENDAR)
+            if (SideMenuPages.YOUTUBE in off && !videos && HomeLiveRow.KIND_NUTUBE !in onHome) add(SideMenuPages.YOUTUBE)
+            // Radio is Music's own tab, with its settings among Music's.
+            if (SideMenuPages.MUSIC in off && SideMenuPages.RADIO in off && HomeLiveRow.KIND_MUSIC !in onHome) add(SideMenuPages.MUSIC)
+        }
+    }.distinctUntilChanged()
 }

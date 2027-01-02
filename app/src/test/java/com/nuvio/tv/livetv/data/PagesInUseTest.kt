@@ -161,6 +161,43 @@ class PagesInUseTest {
         assertTrue(repository.inUse())
     }
 
+    @Test fun `a page that is off leaves Settings only when nothing still on uses it`() = runBlocking {
+        val repository = mockk<LiveTvRepository>()
+        every { repository.prefs } returns prefs
+        every { repository.recordingsSet } returns { false }
+        val videosOnHome = MutableStateFlow(false)
+        suspend fun gone() = repository.pagesWithNothingToSet(videosOnHome).first()
+        fun hide(vararg ids: String) = ids.fold("") { saved, id -> SideMenuPages.withHidden(saved, id, true) }
+        val none = emptySet<String>()
+        assertEquals(none, gone())
+
+        settings.value = LiveTvSettings(showInSidebar = false)
+        assertEquals("Sports and On Demand get their playlists there", none, gone())
+        sportsPage.value = false
+        assertEquals("On Demand still does", setOf(SideMenuPages.SPORTS), gone())
+        settings.value = LiveTvSettings(showInSidebar = false, onDemandEnabled = false)
+        assertEquals(setOf(SideMenuPages.LIVE_TV, SideMenuPages.SPORTS, SideMenuPages.ON_DEMAND), gone())
+        mine.value = team.toJson()
+        assertEquals("a followed team needs both", setOf(SideMenuPages.ON_DEMAND), gone())
+        mine.value = null
+        sportsPage.value = true
+        lists.value = emptyList()
+        settings.value = LiveTvSettings(showInSidebar = false)
+        assertEquals("no playlists for anything to use", setOf(SideMenuPages.LIVE_TV), gone())
+
+        settings.value = LiveTvSettings(sideMenuHidden = hide(SideMenuPages.CALENDAR, SideMenuPages.YOUTUBE, SideMenuPages.MUSIC))
+        assertEquals(setOf(SideMenuPages.CALENDAR, SideMenuPages.YOUTUBE, SideMenuPages.MUSIC), gone())
+        homeRows.value = HomeLiveRow.encode(listOf(HomeLiveRow.nuTube("n"), HomeLiveRow.music()))
+        assertEquals("their rows on Home stay", setOf(SideMenuPages.CALENDAR), gone())
+        homeRows.value = null
+        videosOnHome.value = true
+        assertEquals(setOf(SideMenuPages.CALENDAR, SideMenuPages.MUSIC), gone())
+        settings.value = LiveTvSettings(sideMenuHidden = SideMenuPages.withHidden(hide(SideMenuPages.MUSIC), SideMenuPages.RADIO, false))
+        assertEquals("Radio is on, and its settings are Music's", none, gone())
+        settings.value = LiveTvSettings()
+        assertEquals("all on again", none, gone())
+    }
+
     @Test fun `Live TV and Sports switched on again catch up without a restart`() = runBlocking {
         sportsPage.value = false
         settings.value = LiveTvSettings(showInSidebar = false)

@@ -324,6 +324,7 @@ internal class SettingsSearchPages(
 
     private fun SettingsSearchGroup.advancedRows() {
         row(R.string.experience_mode_switch_to_essential, R.string.experience_mode_switch_to_essential_subtitle)
+        row(R.string.advanced_hide_unused_settings, R.string.advanced_hide_unused_settings_subtitle)
         row(R.string.performance_mode, R.string.performance_mode_desc)
         if (!phone) { // Both are about moving with a remote
             row(R.string.advanced_fast_horizontal_navigation, R.string.advanced_fast_horizontal_navigation_subtitle)

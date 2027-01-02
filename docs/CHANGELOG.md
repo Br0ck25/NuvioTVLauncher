@@ -672,6 +672,8 @@ Everything since 1.3.0-beta.3.
 - Sports: when a league's teams can't be loaded, the follow page says so and has Try Again. It used to say the league had no teams, for up to a week.
 - Google TV: Gemini's answers stay on screen. With the Home button override on, Nuvio opened over them.
 - nuTube: Honest Titles and Real Thumbnails (DeArrow) are off until you turn them on, so videos show their own titles and pictures. If you switched either one yourself, your choice stays.
+- Settings: a page you turn off in Sidebar takes its settings out of the Settings menu too, unless something still on uses them. They come back when you turn the page on again.
+- Settings: Hide Unused Settings, in Advanced, decides that. Turn it off to always see the settings of every page.
 
 ## 1.3.0-beta.3
 
