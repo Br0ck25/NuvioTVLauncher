@@ -20,9 +20,7 @@ import com.nuvio.tv.livetv.sports.findChannelsNow
 import com.nuvio.tv.livetv.sports.focusLeague
 import com.nuvio.tv.livetv.sports.leagueSettled
 import com.nuvio.tv.livetv.sports.markSetUp
-import com.nuvio.tv.livetv.sports.mayHaveTable
 import com.nuvio.tv.livetv.sports.setViewing
-import com.nuvio.tv.livetv.sports.tableLeagues
 import com.nuvio.tv.livetv.sports.teamFor
 import com.nuvio.tv.livetv.sports.toggleLeague
 import com.nuvio.tv.livetv.sports.updateFollows
@@ -150,7 +148,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
-import kotlin.math.roundToInt
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle

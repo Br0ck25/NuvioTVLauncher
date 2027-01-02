@@ -41,6 +41,13 @@ internal fun protectHttpFactory(
     return com.nuvio.vpn.android.VpnDataSources.routeIptv(upstream, protected)
 }
 
+/** Waits for the VPN and gives the player's way through it. [ofProvider]: the IPTV provider's own copy, also when a saved link starts it, so Live TV's VPN choices count for it. */
+internal suspend fun vpnProxyForPlayback(context: Context, url: String, ofProvider: Boolean): VpnPlaybackProtection.NativeProxy? {
+    if (ofProvider) com.nuvio.vpn.android.VpnIptvBypass.register(url)
+    awaitVpnForPlayback(context, url)
+    return awaitNativeVpnProxy(context, url)
+}
+
 internal suspend fun awaitNativeVpnProxy(context: Context, source: String): VpnPlaybackProtection.NativeProxy? =
     suspendCancellableCoroutine { continuation ->
         val request = VpnPlaybackProtection.proxyForNativePlayer(context, source)

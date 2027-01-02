@@ -1592,6 +1592,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `MenuIconSamples.kt`: MenuIconSamples
 - `NuTubeLabelTest.kt`: NuTubeLabelTest
+- `SideMenuHomeTest.kt`: SideMenuHomeTest
 - `SideMenuLayoutTest.kt`: SideMenuLayoutTest
 - `SidebarFocusRecoveryTest.kt`: SidebarFocusRecoveryTest
 - `StartupSplashOverlayTest.kt`: StartupSplashOverlayTest
@@ -2054,6 +2055,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeCardSizeTest.kt`: HomeCardSizeTest
 - `HomeRowListInputsTest.kt`: HomeRowListInputsTest
 - `LiveTvLockedGroupTest.kt`: LiveTvLockedGroupTest
+- `LoadReportDialogTest.kt`: LoadReportDialogTest
 - `LockAgainPlaybackTest.kt`: LockAgainPlaybackTest
 - `LockedPlaybackTest.kt`: LockedPlaybackTest
 - `OpeningRowsAllowedTest.kt`: OpeningRowsAllowedTest
@@ -3404,7 +3406,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/core/vpn
 
-- `PlaybackVpn.kt`: awaitVpnForPlayback(), protectHttpFactory(), awaitNativeVpnProxy()
+- `PlaybackVpn.kt`: awaitVpnForPlayback(), protectHttpFactory(), vpnProxyForPlayback(), awaitNativeVpnProxy()
 
 ## tv/core/webhook
 
