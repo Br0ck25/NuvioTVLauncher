@@ -298,7 +298,7 @@ internal fun MusicNowPlayingScreen(
         ) {
             // With a big Interface size the artwork shrinks to fit the height instead of
             // being cut off; at normal sizes it stays as it is.
-            val art = (if (constraints.hasBoundedHeight) minOf(sizes.art, maxHeight - 12.dp, maxWidth / 1.07f) else sizes.art).coerceAtLeast(140.dp)
+            val art = (if (constraints.hasBoundedHeight) minOf(sizes.art, maxHeight - ARTWORK_ROOM, maxWidth / 1.07f) else sizes.art).coerceAtLeast(ARTWORK_LEAST)
             val f = art / 300.dp
             Box(
                 Modifier.size(art).testTag(NOW_PLAYING_COVER).onGloballyPositioned { artEnds = it.boundsInRoot().bottom; artHeight = it.size.height },
@@ -517,8 +517,8 @@ internal fun MusicNowPlayingScreen(
                         Box(Modifier.fillMaxWidth().weight(1f).padding(top = 14.dp).onGloballyPositioned { panelAt = it.boundsInRoot() }.focusRequester(panelFocus).focusProperties {
                             onExit = { if (requestedFocusDirection == FocusDirection.Down) seekFocus.tryRequestFocus() || playFocus.tryRequestFocus() }
                         }.focusGroup()) {
-                            // The queue's songs end with the cover.
-                            val songsHeight = if (sizes.scrolls || artEnds <= panelAt.top) null else with(LocalDensity.current) { (artEnds - panelAt.top).toDp() }
+                            // Add Songs ends with the cover or, where the name is right under the cover, the songs do.
+                            val songsHeight = if (sizes.scrolls || artEnds <= panelAt.top) null else with(LocalDensity.current) { (artEnds - panelAt.top).toDp() } - if (nameAlong) ADD_SONGS_ROOM else 0.dp
                             when (nowTab) {
                                 NowPlayingTab.LYRICS -> LyricsPanel(
                                     state = lyricsState,
@@ -556,7 +556,7 @@ internal fun MusicNowPlayingScreen(
                                         state, party, below = seekFocus, addFocus = addFocus,
                                         songsHeight = songsHeight
                                     ) { pickedTab = NowPlayingTab.PARTY; adding = true }
-                                    else QueuePanel(state, below = seekFocus, addFocus = addFocus, songsHeight = songsHeight, most = songsHeight?.let { maxOf(PARTY_SONGS, (it / QUEUE_ROW_ROOM).toInt()) }, onAdd = { pickedTab = NowPlayingTab.QUEUE; adding = true })
+                                    else QueuePanel(state, below = seekFocus, addFocus = addFocus, songsHeight = songsHeight, most = songsHeight?.let(::queueSongs), onAdd = { pickedTab = NowPlayingTab.QUEUE; adding = true })
                                 NowPlayingTab.INFO -> NowInfoPanel(
                                     song, albumId, albumName, onOpenArtist = if (canOpenArtist) ({ song?.let(onOpenArtist) }) else null, onOpenAlbum = onOpenAlbum
                                 )

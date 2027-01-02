@@ -32,6 +32,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -50,7 +51,7 @@ import com.nuvio.tv.ui.screens.party.PartyAvatar
 import com.nuvio.tv.ui.screens.party.partyColorOf
 import com.nuvio.tv.ui.theme.NuvioTheme
 
-/** Songs of the queue in view at once while a party is on, so that it isn't crowded (John). */
+/** Songs of the queue in view at once at most while a party is on, so that it isn't crowded (John). */
 internal const val PARTY_SONGS = 4
 
 /** How wide the code beside the songs is at most, and at least. */
@@ -79,27 +80,30 @@ internal fun PartyPanel(
     val line = partyLine(party)
     val joinStyle = LocalTextStyle.current.copy(fontSize = MusicType.Body, lineHeight = MusicType.HeadingLine, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
     val lineStyle = joinStyle.copy(fontSize = MusicType.Small, fontWeight = FontWeight.Normal)
-    // The code is as large as its words, which take two rows or more in some languages, leave it.
+    // The code is as large as its words, which take two rows or more in some languages, leave it. Without room for both
+    // lines there is one: how to join or, when nobody can, why.
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
-    val room = if (songsHeight == null) CODE_ROOM_SMALL else remember(songsHeight, join, line, density, lineStyle) {
-        with(density) {
-            generateSequence(minOf(songsHeight, CODE_ROOM_MOST)) { it - 2.dp }.takeWhile { it > CODE_ROOM_SMALL }.firstOrNull { wide ->
-                val width = Constraints(maxWidth = wide.roundToPx())
-                wide + 8.dp + (measurer.measure(join, joinStyle, constraints = width).size.height + measurer.measure(line, lineStyle, constraints = width).size.height).toDp() <= songsHeight
-            } ?: CODE_ROOM_SMALL
+    val closed = party.locked || party.url == null
+    val (room, words) = remember(songsHeight, join, line, closed, density, lineStyle) {
+        val both = listOf(join to joinStyle, line to lineStyle)
+        val one = listOf(if (closed) line to lineStyle else join to joinStyle)
+        fun fit(words: List<Pair<String, TextStyle>>) = with(density) {
+            generateSequence(minOf(songsHeight!!, CODE_ROOM_MOST)) { it - 2.dp }.takeWhile { it > CODE_ROOM_SMALL }.firstOrNull { wide ->
+                wide + 8.dp + words.sumOf { (text, style) -> measurer.measure(text, style, constraints = Constraints(maxWidth = wide.roundToPx())).size.height }.toDp() <= songsHeight
+            }
         }
+        if (songsHeight == null) CODE_ROOM_SMALL to listOf(join to joinStyle) else fit(both)?.let { it to both } ?: ((fit(one) ?: CODE_ROOM_SMALL) to one)
     }
     QueuePanel(
-        state, below, addFocus, onAdd, most = PARTY_SONGS, songsHeight = songsHeight, by = by,
+        state, below, addFocus, onAdd, most = songsHeight?.let { queueSongs(it).coerceAtMost(PARTY_SONGS) } ?: PARTY_SONGS, songsHeight = songsHeight, by = by,
         empty = if (state.song == null) stringResource(R.string.music_party_queue_starts) else stringResource(R.string.music_party_nothing_queued),
         emptyTitle = if (state.song == null) stringResource(R.string.music_party_waiting_first) else null,
         beside = if (!code) null else ({
             Column(Modifier.width(room).fillMaxHeight(), if (songsHeight == null) Arrangement.spacedBy(8.dp) else Arrangement.SpaceBetween, Alignment.CenterHorizontally) {
                 PartyCode(party.url, room)
                 Column {
-                    Text(join, Modifier.fillMaxWidth(), color = MusicPalette.text, style = joinStyle)
-                    if (songsHeight != null) Text(line, Modifier.fillMaxWidth(), color = MusicPalette.textSecondary, style = lineStyle)
+                    words.forEach { (text, style) -> Text(text, Modifier.fillMaxWidth(), color = if (style == joinStyle) MusicPalette.text else MusicPalette.textSecondary, style = style) }
                 }
             }
         }),

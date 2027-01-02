@@ -33,6 +33,7 @@ Everything since 1.3.0-beta.4.
 - Music: Home now starts with Quick Picks, and shows a different set each time you open it. Liked Songs and your playlists moved below Jump Back In; if you arranged Music's rows yourself, your order stays.
 - Music on phones: the first row on Home is now fully visible above the Now Playing bar and the menu bar, and the big picture scrolls with the page instead of vanishing.
 - Music: See All on an artist's popular songs now opens the rest in the same list, right after the fifth song. On phones Latest Release comes below the whole list, and on a TV it stays beside it.
+- Music: on TVs and sideways tablets, Now Playing's album cover now sits in the middle of its space instead of up in the corner, and the tabs, queue and lyrics line up with it. The queue and Listening Party show three songs at a time on a TV.
 
 ## 1.3.0-beta.5
 

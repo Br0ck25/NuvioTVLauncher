@@ -63,7 +63,6 @@ import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.ui.components.listEdgeFade
 import com.nuvio.tv.ui.util.tryRequestFocus
-import kotlin.math.floor
 
 /**
  * What plays after this song. OK jumps to one. On a TV, holding OK takes it out of the queue, and Add Songs stays under
@@ -139,7 +138,7 @@ internal fun QueuePanel(
                 }
             ) {
             // The remote sees whole songs only: as many as fit, and it scrolls by one.
-            val rowHeight = if (most == null) QUEUE_ROW else ((maxHeight + QUEUE_GAP) / most - QUEUE_GAP).coerceAtLeast(QUEUE_ROW_LEAST).let { with(LocalDensity.current) { floor(it.toPx()).toDp() } } // Rounded up, the last would not fit.
+            val rowHeight = if (most == null) QUEUE_ROW else with(LocalDensity.current) { QUEUE_GAP.roundToPx().let { (constraints.maxHeight + it) / most - it }.toDp() }.coerceAtLeast(QUEUE_ROW_LEAST) // In whole pixels: rounded up, the last would not fit.
             val row = with(LocalDensity.current) { rowHeight.roundToPx() + QUEUE_GAP.roundToPx() }
             val gap = with(LocalDensity.current) { QUEUE_GAP.roundToPx() }
             val whole = with(LocalDensity.current) { (((constraints.maxHeight + gap) / row).coerceIn(1, most ?: Int.MAX_VALUE) * row - gap).toDp() }
@@ -187,9 +186,14 @@ internal fun QueuePanel(
 /** A queue's row, and the room between two. */
 private val QUEUE_ROW = 58.dp
 private val QUEUE_GAP = 2.dp
-/** A queue's row at its usual height, to see how many fit. */
-internal val QUEUE_ROW_ROOM = QUEUE_ROW + QUEUE_GAP
 private val QUEUE_ROW_LEAST = 44.dp
+
+/** Add Songs under the queue, with the room over it. */
+internal val ADD_SONGS_ROOM = 60.dp
+
+/** How many songs show in [height]: four where they fit a little closer together, and more where there is room. */
+internal fun queueSongs(height: Dp): Int =
+    maxOf(((height + QUEUE_GAP) / 50.dp).toInt().coerceIn(1, PARTY_SONGS), (height / (QUEUE_ROW + QUEUE_GAP)).toInt())
 
 /** Keeps the highlighted song second from the top, so the ones before and after it show. [row]: a row and the room under it. */
 @OptIn(ExperimentalFoundationApi::class)
