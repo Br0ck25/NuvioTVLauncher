@@ -2,6 +2,12 @@
 
 One plain line per change, added in the commit that makes it. This is the source for each beta's "Everything new" page.
 
+## 1.3.0-beta.5
+
+Everything since 1.3.0-beta.4.
+
+- Setup Sync: a Live TV setting changed just as sync starts is no longer left behind until your next change.
+
 ## 1.3.0-beta.4
 
 Everything since 1.3.0-beta.3.

@@ -181,6 +181,13 @@ class LiveTvSetupChangesTest {
         }
     }
 
+    @Test fun `a change made right as listening starts is not missed`() = runBlocking {
+        repeat(40) { n ->
+            preferences.setRecentGroup("one", "group-$n")
+            observe { snapshots -> preferences.clearRecent(); assertEquals("{}", snapshots.next().getJSONObject("recent_groups").getString("v")) }
+        }
+    }
+
     @Test fun `source download status is normalized before triggering exports`() = runBlocking {
         preferences.updatePlaylists { listOf(PlaylistSource("source", "Source", "https://fixture.invalid/list.m3u")) }
         preferences.updateEpgSources { listOf(EpgSource("guide", "Guide", "https://fixture.invalid/guide.xml")) }

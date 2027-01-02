@@ -99,6 +99,9 @@ class ConnectionStatsTest {
             source.close()
             assertEquals(size, read)
             assertTrue(meter.connections().sumOf { it.bytes } >= size)
+            // The reading threads close their connections themselves, a moment after the source
+            val end = System.nanoTime() + 10_000_000_000L
+            while (meter.connections().any { it.open } && System.nanoTime() < end) Thread.sleep(10)
             assertTrue(meter.connections().none { it.open })
         } finally {
             ParallelRangeDataSource.releaseRetainedSession()
