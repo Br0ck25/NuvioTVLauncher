@@ -36,11 +36,8 @@ import com.nuvio.tv.mobile.rememberIsPhoneDevice
 internal class NowPlayingSizes(val art: Dp, val sidePadding: Dp, val panel: Dp, val scrolls: Boolean, val low: Boolean = false)
 
 /** A phone on its side is never this tall, so there is room for the lyrics over the song. */
-/** The least room over the artwork, and under it, where it stands in the middle of its space. */
-private val AROUND_ARTWORK = 26.dp
-
-/** How far the panel goes on under the artwork's end at most, for the lyrics' source and the last of Info. */
-private val UNDER_ARTWORK = 54.dp
+/** The panel beside the artwork is at least this wide. */
+private val PANEL_LEAST = 500.dp
 
 /** What the artwork keeps free of the height it is given. */
 internal val ARTWORK_ROOM = 12.dp
@@ -53,16 +50,16 @@ private const val TABLET_HEIGHT_DP = 600
 @Composable
 internal fun rememberNowPlayingSizes(): NowPlayingSizes = when {
     rememberIsPhoneDevice() && !rememberIsCompact() && LocalConfiguration.current.screenHeightDp >= TABLET_HEIGHT_DP ->
-        NowPlayingSizes(art = 440.dp, sidePadding = 40.dp, panel = 0.dp, scrolls = false)
+        NowPlayingSizes(art = 680.dp, sidePadding = 40.dp, panel = 0.dp, scrolls = false)
     rememberIsCompact() -> NowPlayingSizes(art = 220.dp, sidePadding = 32.dp, panel = 280.dp, scrolls = true)
-    else -> NowPlayingSizes(art = 300.dp, sidePadding = 40.dp, panel = 0.dp, scrolls = false, low = true)
+    else -> NowPlayingSizes(art = 340.dp, sidePadding = 40.dp, panel = 0.dp, scrolls = false, low = true)
 }
 
 /**
  * Now Playing's two halves. On a TV and a tablet on its side the [artwork] and the [panel] (lyrics, Up Next, Info)
  * are side by side, with the song's [name], the seek bar and the buttons ([details]) along the bottom, as wide as both. The
- * artwork stands in the middle of its space, and the panel starts level with it and goes on a little under its end
- * ([UNDER_ARTWORK]). Not [nameAlong]: the name is under the artwork. An upright phone has a layout of its own ([NowPlayingUpright]); a sideways one is too short for that, so only the
+ * artwork, the name, the seek bar and the first button start on one line, and the panel is exactly as tall as the artwork.
+ * Not [nameAlong]: the name is under the artwork. An upright phone has a layout of its own ([NowPlayingUpright]); a sideways one is too short for that, so only the
  * artwork stays at the left there. [centered] (the clean view): the artwork and the name
  * stand in the middle of the height, the [panel] starts and ends with the artwork, and [besideName] is at the name's right.
  */
@@ -104,12 +101,12 @@ internal fun NowPlayingHalves(
     } else if (nameAlong) Column(modifier, verticalArrangement = Arrangement.spacedBy(if (sizes.low) 8.dp else 20.dp)) {
         Column(Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
-                val side = (maxWidth - 48.dp) * 0.4f
-                val art = minOf(sizes.art, maxHeight - AROUND_ARTWORK * 2, side / 1.07f).coerceAtLeast(ARTWORK_LEAST)
-                val around = ((maxHeight - art) / 2).coerceAtLeast(0.dp)
-                Row(Modifier.fillMaxSize().padding(top = around), horizontalArrangement = Arrangement.spacedBy(48.dp)) {
-                    Box(Modifier.width(side).padding(start = (side - art) / 2)) { artwork(Modifier.size(art * 1.07f, art + ARTWORK_ROOM)) }
-                    panel(Modifier.weight(1f).height(art + minOf(around, UNDER_ARTWORK)))
+                // A tablet is tall enough for a larger artwork, as long as the panel beside it keeps its room.
+                val side = maxOf((maxWidth - 48.dp) * 0.4f, minOf(minOf(sizes.art, maxHeight) * 1.07f, maxWidth - 48.dp - PANEL_LEAST))
+                val art = minOf(sizes.art, maxHeight, side / 1.07f).coerceAtLeast(ARTWORK_LEAST)
+                Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(48.dp)) {
+                    artwork(Modifier.size(side, art + ARTWORK_ROOM))
+                    panel(Modifier.weight(1f).height(art))
                 }
             }
             name(Modifier.fillMaxWidth())

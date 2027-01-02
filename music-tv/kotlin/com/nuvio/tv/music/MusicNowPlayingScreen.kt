@@ -340,7 +340,7 @@ internal fun MusicNowPlayingScreen(
             val opens = canOpenArtist && !clean
             // A station's cards say what is on.
             if (waiting) Text(partyLine(party), color = MusicPalette.textSecondary, fontSize = MusicType.Body)
-            else if (station == null) Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) { NowPlayingLink(
+            else if (station == null) Row(verticalAlignment = Alignment.CenterVertically) { Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) { NowPlayingLink(
                 song?.artist.orEmpty(), stringResource(R.string.music_p2_open_artist),
                 // A link has room round it for its highlight; its name still starts right under the title's.
                 Modifier.weight(1f, fill = false).offset(x = if (opens) -LINK_ROOM else 0.dp).focusRequester(artistFocus)
@@ -348,6 +348,9 @@ internal fun MusicNowPlayingScreen(
                 onClick = if (opens) ({ song?.let(onOpenArtist) }) else null, room = if (touch) 8.dp else 2.dp
             )
                 if (partyOn) PartyByLine(null, song?.let { MusicPartyManager.addedBy(it.videoId) }, MusicPalette.textSecondary, MusicType.Title)
+            }
+                // Beside the seek bar they would keep it from starting under the name.
+                if (nameAlong) NowPlayingTimes(state, Modifier.padding(start = 20.dp))
             }
             (state.error ?: state.skipped)?.let { note ->
                 Text(
@@ -393,7 +396,7 @@ internal fun MusicNowPlayingScreen(
             details = { width ->
                 Box(width) {
                     NowPlayingProgress(
-                        state, live = false, beside = true,
+                        state, live = false, beside = true, times = !nameAlong,
                         bar = Modifier.focusRequester(cleanFocus).remoteStep(Key.DirectionUp) { cleanLyrics.tryRequestFocus() }.onPreviewKeyEvent { event ->
                             val ok = event.key == Key.DirectionCenter || event.key == Key.Enter || event.key == Key.NumPadEnter
                             if (ok && event.type == KeyEventType.KeyUp) MusicPlayer.toggle()
@@ -463,7 +466,7 @@ internal fun MusicNowPlayingScreen(
                     val up = { stationFocus.tryRequestFocus() || addFocus.tryRequestFocus() || sourceFocus.tryRequestFocus() || lyricsFocus.tryRequestFocus() || (nowTab != NowPlayingTab.LYRICS && panelFocus.tryRequestFocus()) || tabFocus.tryRequestFocus() }
                     Column(width.stayInRow()) {
                         NowPlayingProgress(
-                            state, live = station != null, beside = true,
+                            state, live = station != null, beside = true, times = !nameAlong,
                             bar = Modifier.focusRequester(seekFocus).focusProperties { down = playFocus }.remoteStep(Key.DirectionUp, up)
                         )
                         Spacer(Modifier.height(4.dp))
@@ -476,7 +479,8 @@ internal fun MusicNowPlayingScreen(
                                 if (state.isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
                                 if (state.isPlaying) stringResource(R.string.music_p2_pause) else stringResource(R.string.music_action_play),
                                 onClick = { MusicPlayer.toggle() },
-                                focusRequester = playFocus
+                                focusRequester = playFocus,
+                                disc = true
                             )
                             MusicPlayerButton(Icons.Default.SkipPrevious, stringResource(R.string.music_p2_previous), onClick = { MusicPlayer.previous() })
                             MusicPlayerButton(Icons.Default.SkipNext, stringResource(R.string.music_p2_next), onClick = { MusicPlayer.next() })
@@ -533,7 +537,7 @@ internal fun MusicNowPlayingScreen(
                                         lyricsFocus, up = { tabFocus.tryRequestFocus() },
                                         down = { sourceFocus.tryRequestFocus() || seekFocus.tryRequestFocus() || playFocus.tryRequestFocus() }, onFocus = { onLyrics = it }
                                     ),
-                                    // The last line ends with the cover, and only the source is lower, unless the cover is too small for them.
+                                    // The source ends with the cover or, where the name is right under the cover, the last line does, unless the cover is too small for them.
                                     captionRoom = with(LocalDensity.current) {
                                         val least = if (touch) 40.dp else 28.dp
                                         if (!sizes.scrolls && (artEnds - panelAt.top).toDp() >= LYRICS_LEAST) (panelAt.bottom - artEnds).toDp().coerceAtLeast(least) else least

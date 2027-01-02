@@ -176,8 +176,7 @@ class MusicNowPlayingWideTest {
         assertTrue("The seek bar runs under the lyrics too", bar.right > place("Info").right)
         val name = place("Let It Happen 1")
         assertTrue("The song is over the seek bar, as wide as the page", name.right > place("Lyrics").right && name.bottom < bar.top)
-        inTheMiddle("Let It Happen 1")
-        compose.assertSameEdge(Edge.TOP, NOW_PLAYING_COVER, "Lyrics")
+        onOneGrid("Let It Happen 1")
         fiveLines()
         light("Like")
         screen.picture(compose, "tv player like")
@@ -188,6 +187,7 @@ class MusicNowPlayingWideTest {
         asTelevision()
         open(song(3)) { copy(isPlaying = false, error = "This track can't be played right now. Check your connection and try again.") }
         screen.picture(compose, "tv long name")
+        onOneGrid(long, "Play")
         fiveLines()
         compose.assertNothingCutOff { settle() }
     }
@@ -200,15 +200,13 @@ class MusicNowPlayingWideTest {
         compose.assertNothingCutOff { settle() }
     }
 
-    /** The cover has as much room over it as under it, and as much at its left as up to the lyrics' side of the page. */
-    private fun inTheMiddle(name: String) {
-        val close = compose.onNodeWithContentDescription("Close").fetchSemanticsNode().boundsInRoot
-        val over = cover().top - close.bottom
+    /** One line at the left for all that starts there, one at the right for all that ends there, and the cover as tall as what is beside it. */
+    private fun onOneGrid(name: String, play: String = "Pause") {
+        compose.assertSameEdge(Edge.START, "Close", NOW_PLAYING_COVER, name, "Seek bar", play)
+        compose.assertSameEdge(Edge.END, text(R.string.music_settings_screen_title), "Seek bar", "0:22 / 3:45")
+        compose.assertSameEdge(Edge.TOP, NOW_PLAYING_COVER, "Lyrics")
         val under = compose.onNodeWithText(name).fetchSemanticsNode().boundsInRoot.top - cover().bottom
-        assertEquals("over $over, under $under", over, under, 12f)
-        val left = cover().left - close.left
-        val right = compose.onNodeWithText("Lyrics").fetchSemanticsNode().boundsInRoot.left - cover().right
-        assertTrue("left $left, right $right", left > 20 && right > left)
+        assertTrue("The name is $under px under the cover", under in 8f..60f)
     }
 
     /** All five lines around the one being sung (the sixth) have room between the tabs and the seek bar. */
@@ -237,9 +235,13 @@ class MusicNowPlayingWideTest {
         @Suppress("UNCHECKED_CAST") val playing = field.get(MusicPlayer) as MutableStateFlow<MusicPlayerStore.State>
         fun at(line: Int) { playing.value = playing.value.copy(positionMs = line * 4000L + 2000); settle() }
         val source = place("Lyrics: LRCLIB")
-        // The lyrics end with the cover, whichever lines show.
+        fun sourcePx() = compose.onNodeWithText("Lyrics: LRCLIB").fetchSemanticsNode().boundsInRoot
+        // The source ends with the cover, and the lyrics right over it, whichever lines show.
         fun endsWithCover(line: String) = compose.onAllNodesWithText(line, substring = true).fetchSemanticsNodes().maxOf { it.positionInRoot.y + it.size.height }
-            .let { assertEquals("$line ends with the cover", cover().bottom, it, 4f) }
+            .let {
+                assertEquals("$line ends over the source", sourcePx().top, it, 16f)
+                assertTrue("The source ends with the cover", cover().bottom - sourcePx().center.y in 4f..16f)
+            }
         endsWithCover("noise 7")
         at(7)
         screen.picture(compose, "tv source long line")
@@ -441,8 +443,7 @@ class MusicNowPlayingWideTest {
         compose.onNodeWithText(text(R.string.iptv_od_queue)).assertDoesNotExist()
         compose.onNodeWithContentDescription(text(R.string.music_party_qr)).assertIsDisplayed()
         listOf("John", "Theo").forEach { compose.onNodeWithText(it).assertIsDisplayed() }
-        val songs = if (touch) 4 else 3 // A TV has less height beside the cover
-        assertEquals("whole songs", (1..songs).toList(), (1..12).filter { n -> compose.onAllNodesWithText("$n").fetchSemanticsNodes().any { it.boundsInRoot.height > 0f } })
+        assertEquals("four songs", (1..4).toList(), (1..12).filter { n -> compose.onAllNodesWithText("$n").fetchSemanticsNodes().any { it.boundsInRoot.height > 0f } })
         val code = text(R.string.music_party_qr)
         compose.assertSameEdge(Edge.TOP, NOW_PLAYING_COVER, party)
         compose.assertSameEdge(Edge.TOP, "Let It Happen 4", code)
@@ -565,6 +566,7 @@ class MusicNowPlayingWideTest {
         screen.touch()
         knowArtist("Tame Impala")
         open(song(1))
+        onOneGrid("Let It Happen 1")
         info("tablet info")
         compose.assertTapsFit()
         panels.lyricsExpanded = true
@@ -654,8 +656,10 @@ class MusicNowPlayingWideTest {
         go(Key.DirectionUp, "Seek bar")
         go(Key.DirectionUp, "Add Songs")
         screen.picture(compose, "tv queue")
-        go(Key.DirectionUp, "7:46") // The lowest song in view
-        go(Key.DirectionUp, "7:45")
+        go(Key.DirectionUp, "7:47") // The lowest song in view
+        compose.assertSameEdge(Edge.END, "Seek bar", "Add Songs")
+        compose.assertSameEdge(Edge.BOTTOM, NOW_PLAYING_COVER, "Add Songs")
+        go(Key.DirectionUp, "7:46")
         compose.assertNothingCutOff { settle() }
         compose.onNodeWithText("Info").performSemanticsAction(SemanticsActions.OnClick)
         settle()

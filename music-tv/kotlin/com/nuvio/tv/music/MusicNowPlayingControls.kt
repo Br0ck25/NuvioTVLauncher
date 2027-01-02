@@ -121,9 +121,9 @@ internal fun RepeatButton(state: MusicPlayerStore.State, quiet: Boolean = false)
     quiet = quiet
 )
 
-/** How far the song is, to seek in, with its times under it, or at its ends ([beside]). [live]: a radio station, which has neither. [bar]: the remote's way to the seek bar (goes on it). */
+/** How far the song is, to seek in, with its times under it, or at its ends ([beside]), or without them, from one edge to the other ([times] off: [NowPlayingTimes]). [live]: a radio station, which has neither. [bar]: the remote's way to the seek bar (goes on it). */
 @Composable
-internal fun NowPlayingProgress(state: MusicPlayerStore.State, live: Boolean, bar: Modifier = Modifier, beside: Boolean = false) {
+internal fun NowPlayingProgress(state: MusicPlayerStore.State, live: Boolean, bar: Modifier = Modifier, beside: Boolean = false, times: Boolean = true) {
     if (live) {
         RadioLiveBar()
         Spacer(Modifier.height(4.dp))
@@ -137,8 +137,13 @@ internal fun NowPlayingProgress(state: MusicPlayerStore.State, live: Boolean, ba
     val seekBar: @Composable (Modifier) -> Unit = { shape -> NowSeekBar(
         progress = (state.positionMs.toFloat() / duration).coerceIn(0f, 1f),
         onSeekFraction = { fraction -> MusicPlayer.seekTo((fraction * duration).toLong()) },
+        ends = if (times) 0.dp else BAR_END,
         modifier = shape.then(bar).spokenSeekBar(state.positionMs, state.durationMs) { MusicPlayer.seekTo(it) }
     ) }
+    if (!times) {
+        seekBar(Modifier.fillMaxWidth())
+        return
+    }
     if (beside) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
             time(state.positionMs)
@@ -154,6 +159,14 @@ internal fun NowPlayingProgress(state: MusicPlayerStore.State, live: Boolean, ba
         time(state.durationMs)
     }
 }
+
+/** How far the song is and how long it takes, for a seek bar without its times. */
+@Composable
+internal fun NowPlayingTimes(state: MusicPlayerStore.State, modifier: Modifier = Modifier) =
+    Text("${formatMusicTime(state.positionMs)} / ${formatMusicTime(state.durationMs)}", modifier, color = MusicLook.OnImage.copy(alpha = 0.6f), fontSize = MusicType.Small, maxLines = 1)
+
+/** The seek bar's round ends, which are drawn past where its line starts and stops. */
+private val BAR_END = 2.dp
 
 /** The width of the widest time up to [durationMs], so the bar beside it stays in place as the time counts up. */
 @Composable
@@ -175,6 +188,8 @@ private const val TEN_MINUTES_MS = 600_000L
 private fun NowSeekBar(
     progress: Float,
     onSeekFraction: (Float) -> Unit,
+    /** Kept free at each side. */
+    ends: Dp,
     modifier: Modifier = Modifier
 ) {
     val seek by rememberUpdatedState(onSeekFraction)
@@ -214,14 +229,14 @@ private fun NowSeekBar(
         val knobX = (size.width * clamped).coerceIn(7.dp.toPx(), size.width - 7.dp.toPx())
         drawLine(
             color = MusicLook.OnImage.copy(alpha = 0.16f),
-            start = Offset(0f, centerY),
-            end = Offset(size.width, centerY),
+            start = Offset(ends.toPx(), centerY),
+            end = Offset(size.width - ends.toPx(), centerY),
             strokeWidth = 4.dp.toPx(),
             cap = StrokeCap.Round
         )
         drawLine(
             color = MusicLook.OnImage.copy(alpha = if (focused) 1f else 0.92f),
-            start = Offset(0f, centerY),
+            start = Offset(ends.toPx(), centerY),
             end = Offset(knobX, centerY),
             strokeWidth = 4.dp.toPx(),
             cap = StrokeCap.Round
