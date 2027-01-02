@@ -44,7 +44,7 @@
     
 <string name="app_menu_icon_packs">Icon Packs</string>
     
-<string name="app_menu_icon_system">System icon (ignore the icon pack)</string>
+<string name="app_menu_icon_system">System Icon (Ignore the Icon Pack)</string>
 <string name="app_menu_icon_custom">Custom Image</string>
 <string name="app_menu_icon_custom_failed">That file could not be used as an icon. Pick a PNG, JPG or WebP image.</string>
     
@@ -706,7 +706,7 @@
     <string name="settings_home_row_names_desc">Whether titles also say the playlist, add-on or type</string>
     <string name="sleep_timer_desc">Pauses whatever is playing, in other apps too.</string>
     <string name="sleep_timer_left">%1$d min left</string>
-    <string name="sleep_timer_minutes">%1$d minutes</string>
+    <string name="sleep_timer_minutes">%1$d Minutes</string>
     <string name="launcher_settings_now_playing_controls">Now Playing Controls</string>
     <string name="launcher_settings_now_playing_controls_desc">The buttons beside the song, on Home and in Quick Settings.</string>
     <string name="now_playing_control_play">Play and Pause</string>

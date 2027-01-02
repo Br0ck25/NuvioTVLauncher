@@ -387,7 +387,7 @@
     <string name="sportsui_region_australia_short">"Australia"</string>
     <string name="sportsui_region_ca">"Kanada"</string>
     <string name="sportsui_region_english_long">Inggris (UK, AS, Irlandia, Kanada, Australia)</string>
-    <string name="sportsui_region_explainer">Hanya menampilkan channel wilayah itu untuk setiap pertandingan (berguna untuk komentar dalam bahasamu). Pengingat dan Tonton sekarang juga memakai channel itu dulu. Yang lainnya sekali klik.</string>
+    <string name="sportsui_region_explainer">Hanya menampilkan channel wilayah itu untuk setiap pertandingan (berguna untuk komentar dalam bahasamu).</string>
     <string name="sportsui_region_ie">"Irlandia"</string>
     <string name="sportsui_region_usa_short">AS</string>
     <string name="sportsui_remind_me">Ingatkan saya</string>

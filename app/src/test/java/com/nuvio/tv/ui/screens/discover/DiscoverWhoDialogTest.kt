@@ -62,9 +62,9 @@ class DiscoverWhoDialogTest {
     @Test
     fun `one profile picks Family night or Just me, and OK closes`() {
         show(1)
-        focused("Just me")
+        focused("Just Me")
         press(Key.DirectionDown)
-        focused("Family night")
+        focused("Family Night")
         press(Key.DirectionCenter)
         assertTrue(family && closed)
     }
@@ -73,7 +73,7 @@ class DiscoverWhoDialogTest {
     fun `one profile on Family night goes back to Just me`() {
         family = true
         show(1)
-        focused("Family night")
+        focused("Family Night")
         press(Key.DirectionUp)
         press(Key.DirectionCenter)
         assertTrue(!family && closed)
@@ -95,7 +95,7 @@ class DiscoverWhoDialogTest {
         press(Key.DirectionCenter)
         assertEquals(setOf(2), others)
         repeat(2) { press(Key.DirectionDown) }
-        focused("Family night")
+        focused("Family Night")
         press(Key.DirectionCenter)
         assertTrue(family)
         assertFalse(closed)
@@ -108,9 +108,9 @@ class DiscoverWhoDialogTest {
     @Test
     fun `a kids profile on its own has only Family night`() {
         show(1, kids = true)
-        focused("Family night")
+        focused("Family Night")
         press(Key.DirectionUp)
-        focused("Family night")
+        focused("Family Night")
     }
 
     @Test fun `nothing is cut off with one profile`() { show(1); compose.assertNothingCutOff { compose.waitForIdle() } }

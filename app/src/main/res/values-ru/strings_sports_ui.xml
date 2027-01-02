@@ -393,7 +393,7 @@
     <string name="sportsui_region_australia_short">"Австралия"</string>
     <string name="sportsui_region_ca">"Канада"</string>
     <string name="sportsui_region_english_long">Английский (Великобритания, США, Ирландия, Канада, Австралия)</string>
-    <string name="sportsui_region_explainer">Показывает только каналы этого региона для каждой игры (удобно для комментариев на вашем языке). Напоминания и «Смотреть сейчас» тоже используют их первыми. Остальные — в один клик.</string>
+    <string name="sportsui_region_explainer">Показывает только каналы этого региона для каждой игры (удобно для комментариев на вашем языке).</string>
     <string name="sportsui_region_ie">"Ирландия"</string>
     <string name="sportsui_region_usa_short">США</string>
     <string name="sportsui_remind_me">Напомнить</string>

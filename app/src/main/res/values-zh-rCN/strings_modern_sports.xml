@@ -12,7 +12,6 @@
     <string name="msp_follow_team" formatted="true">关注%1$s</string>
     <string name="msp_following_team" formatted="true">已关注%1$s</string>
     <string name="msp_sort_title">本场比赛的频道</string>
-    <string name="msp_sort_hint">按你的顺序排列，或重新检查</string>
     <string name="msp_channel_order">频道顺序</string>
     <string name="msp_channel_order_hint">哪些播放列表、插件和画质排在前面</string>
     <string name="msp_recheck_hint">重新检查每个频道能否播放</string>

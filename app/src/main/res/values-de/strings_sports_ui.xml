@@ -386,7 +386,7 @@
     <string name="sportsui_region_australia_short">"Australien"</string>
     <string name="sportsui_region_ca">"Kanada"</string>
     <string name="sportsui_region_english_long">Englisch (UK, USA, Irland, Kanada, Australien)</string>
-    <string name="sportsui_region_explainer">Zeigt nur die Sender dieser Region für jedes Spiel (praktisch für Kommentare in deiner Sprache). Erinnerungen und „Jetzt ansehen“ nutzen sie auch zuerst. Die anderen sind einen Klick entfernt.</string>
+    <string name="sportsui_region_explainer">Zeigt nur die Sender dieser Region für jedes Spiel (praktisch für Kommentare in deiner Sprache).</string>
     <string name="sportsui_region_ie">"Irland"</string>
     <string name="sportsui_remind_me">Erinnere mich</string>
     <string name="sportsui_reminder_cancelled">Erinnerung abgebrochen</string>

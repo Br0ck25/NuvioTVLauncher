@@ -15,7 +15,7 @@
     <string name="iptv_od_nothing_yet_hint">Turn on On Demand for a playlist in Settings → Live TV, or show some groups with the settings button.</string>
     <string name="iptv_od_folder_empty">Nothing here from your playlists</string>
     <string name="iptv_od_sort_title">Sort %1$s</string>
-    <string name="iptv_od_sort_this_group">Sort this group</string>
+    <string name="iptv_od_sort_this_group">Sort This Group</string>
     <string name="iptv_od_sort_default">Default (%1$s)</string>
     <string name="iptv_od_sort_button">Sort: %1$s</string>
     <string name="iptv_od_default">Default</string>
@@ -210,7 +210,6 @@
     <string name="iptv_ondemand_quality_standard">Standard</string>
     <string name="iptv_ondemand_episode_number">Episode %1$d</string>
     <string name="iptv_ondemand_duration_minutes">%1$d min</string>
-    <string name="iptv_od_provider_more_than_once">Your provider has this title more than once.</string>
     <string name="iptv_od_on_demand">On Demand</string>
     <string name="iptv_od_header">On Demand</string>
     <string name="iptv_od_header_playlist">On Demand - %1$s</string>

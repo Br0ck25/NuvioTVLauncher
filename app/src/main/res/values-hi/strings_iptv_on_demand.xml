@@ -207,7 +207,6 @@
     <string name="iptv_ondemand_quality_standard">स्टैंडर्ड</string>
     <string name="iptv_ondemand_episode_number">एपिसोड %1$d</string>
     <string name="iptv_ondemand_duration_minutes">%1$d मिनट</string>
-    <string name="iptv_od_provider_more_than_once">आपके प्रोवाइडर के पास यह शीर्षक एक से ज़्यादा बार है।</string>
     <string name="iptv_od_on_demand">On Demand</string>
     <string name="iptv_od_header">On Demand</string>
     <string name="iptv_od_header_playlist">On Demand - %1$s</string>

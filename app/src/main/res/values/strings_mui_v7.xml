@@ -27,7 +27,7 @@
     <string name="mui7_find_nuvio">Find and Stream in Nuvio</string>
     <string name="mui7_group_dupes">Group Duplicate Channels</string>
     <string name="mui7_hidden">Hidden</string>
-    <string name="mui7_hide_group">Hide group “%1$s”</string>
+    <string name="mui7_hide_group">Hide Group “%1$s”</string>
     <string name="mui7_live_settings">Live TV Settings</string>
     <string name="mui7_lock_removed">Lock removed</string>
     <string name="mui7_manage_visibility">Manage Visibility</string>

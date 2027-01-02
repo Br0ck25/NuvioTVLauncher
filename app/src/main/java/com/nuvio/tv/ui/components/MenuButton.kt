@@ -29,11 +29,12 @@ import androidx.compose.ui.unit.toSize
  * A button that opens a menu. Every menu the press opens ([NuvioMenuDialog], [NuvioChoiceMenu], MuiMenu) drops down from
  * it, in one shape with the button, as nuTube's settings do from the profile picture. The menu may be drawn anywhere; it
  * is opened as before, by [open]. Draw the button with the modifier and the press it is given.
- * [field]: a wide box that shows its own name and value, so the menu leaves its title out.
+ * A button that shows its name says what the menu is, so the menu leaves its title out; round an icon alone it has one.
+ * [field]: a wide box that shows its own name and value. [named]: a round button with its name under it.
  */
 @Composable
-internal fun MenuButton(open: () -> Unit, field: Boolean = false, button: @Composable (place: Modifier, open: () -> Unit) -> Unit) {
-    val spot = remember { MenuButtonSpot(field) }
+internal fun MenuButton(open: () -> Unit, field: Boolean = false, named: Boolean = false, button: @Composable (place: Modifier, open: () -> Unit) -> Unit) {
+    val spot = remember { MenuButtonSpot(field, named) }
     val around = currentCompositionLocalContext
     SideEffect {
         spot.button = button
@@ -44,7 +45,7 @@ internal fun MenuButton(open: () -> Unit, field: Boolean = false, button: @Compo
 }
 
 /** Where a [MenuButton] is, and how to draw it again in the top of its menu. */
-internal class MenuButtonSpot(val field: Boolean = false) {
+internal class MenuButtonSpot(val field: Boolean = false, private val named: Boolean = false) {
     /** Its place on the screen, in pixels. */
     var bounds by mutableStateOf(Rect.Zero)
         private set
@@ -58,11 +59,16 @@ internal class MenuButtonSpot(val field: Boolean = false) {
         open()
     }
 
+    /** The button showed its name when it was this size: always, or a round one that the highlight had widened. */
+    fun saysName(was: Rect): Boolean = field || named || isWide(was)
+
+    private fun isWide(was: Rect) = was.width > was.height * NAMED_FROM
+
     /** The button as it was on the page, over the one there: a tap on it closes the menu, the remote passes it by. */
     @Composable
     fun Again(was: Rect, onTap: () -> Unit) {
         val density = LocalDensity.current
-        val wide = was.width > was.height * NAMED_FROM
+        val wide = isWide(was)
         Box(
             Modifier
                 .clearAndSetSemantics { }

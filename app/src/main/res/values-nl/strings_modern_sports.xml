@@ -12,7 +12,6 @@
     <string name="msp_follow_team" formatted="true">%1$s volgen</string>
     <string name="msp_following_team" formatted="true">Je volgt %1$s</string>
     <string name="msp_sort_title">Zenders voor deze wedstrijd</string>
-    <string name="msp_sort_hint">Zet ze in jouw volgorde of controleer ze opnieuw</string>
     <string name="msp_channel_order">Zendervolgorde</string>
     <string name="msp_channel_order_hint">Welke playlists, add-ons en kwaliteiten eerst komen</string>
     <string name="msp_recheck_hint">Controleert opnieuw of elke zender werkt</string>

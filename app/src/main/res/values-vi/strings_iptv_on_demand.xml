@@ -207,7 +207,6 @@
     <string name="iptv_ondemand_quality_standard">Tiêu chuẩn</string>
     <string name="iptv_ondemand_episode_number">Tập %1$d</string>
     <string name="iptv_ondemand_duration_minutes">%1$d phút</string>
-    <string name="iptv_od_provider_more_than_once">Nhà cung cấp của bạn có tiêu đề này nhiều lần.</string>
     <string name="iptv_od_on_demand">"On Demand"</string>
     <string name="iptv_od_header">"On Demand"</string>
     <string name="iptv_od_header_playlist">On Demand - %1$s</string>

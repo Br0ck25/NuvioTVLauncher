@@ -29,7 +29,7 @@
     <string name="touch_profile_idle_sub">Go back to the profile picker when Nuvio hasn\'t been used for a while.</string>
     <string name="mui_remove_from_top_bar">Remove from the Top Bar</string>
     <string name="mui_unpin_league">Unpin %1$s</string>
-    <string name="mui_stop_following_league">Stop following %1$s</string>
+    <string name="mui_stop_following_league">Stop Following %1$s</string>
     <string name="mui_pin_league">Pin %1$s</string>
     <string name="mui_league_off_hint">Takes it out of My Sports and Tables</string>
     <string name="mui_league_on_hint">Shows it in My Sports and Tables</string>

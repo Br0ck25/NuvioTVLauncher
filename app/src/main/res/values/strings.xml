@@ -2105,7 +2105,7 @@
     <string name="cloud_library_play_file">Play file</string>
     <string name="cloud_library_playable_file_count">%1$d playable files</string>
     <string name="cloud_library_provider_all">All</string>
-    <string name="cloud_library_refresh">Refresh cloud library</string>
+    <string name="cloud_library_refresh">Refresh Cloud Library</string>
     <string name="cloud_library_search_clear">Clear Search</string>
     <string name="cloud_library_search_label">Search Cloud Library</string>
     <string name="cloud_library_select_provider">Select Provider</string>
@@ -2140,7 +2140,7 @@
     <string name="auth_password_placeholder">Password</string>
     <string name="auth_email_sign_in">Sign In</string>
     <string name="auth_email_signing_in">Signing in\u2026</string>
-    <string name="server_options_content_description">Server options</string>
+    <string name="server_options_content_description">Server Options</string>
     <string name="server_options_connect_custom">Connect to Custom Server</string>
     <string name="server_options_change_custom">Connect to Another Server</string>
     <string name="server_options_use_official">Use Official Server</string>

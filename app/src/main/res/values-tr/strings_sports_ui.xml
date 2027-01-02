@@ -391,7 +391,7 @@
     <string name="sportsui_region_australia_short">"Avustralya"</string>
     <string name="sportsui_region_ca">"Kanada"</string>
     <string name="sportsui_region_english_long">İngilizce (İngiltere, ABD, İrlanda, Kanada, Avustralya)</string>
-    <string name="sportsui_region_explainer">Her maç için yalnızca o bölgenin kanallarını gösterir (kendi dilinde anlatım için kullanışlı). Hatırlatmalar ve Şimdi İzle de önce bunları kullanır. Diğerleri bir tık uzakta.</string>
+    <string name="sportsui_region_explainer">Her maç için yalnızca o bölgenin kanallarını gösterir (kendi dilinde anlatım için kullanışlı).</string>
     <string name="sportsui_region_ie">"İrlanda"</string>
     <string name="sportsui_region_usa_short">ABD</string>
     <string name="sportsui_remind_me">Bana hatırlat</string>

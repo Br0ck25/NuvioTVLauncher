@@ -393,7 +393,7 @@
     <string name="sportsui_region_australia_short">Австралия</string>
     <string name="sportsui_region_ca">Канада</string>
     <string name="sportsui_region_english_long">Английски (Великобритания, САЩ, Ирландия, Канада, Австралия)</string>
-    <string name="sportsui_region_explainer">Показва само каналите от този регион за всеки мач (удобно за коментар на вашия език). Напомнянията и Гледай сега също първо използват тях. Останалите са на едно натискане.</string>
+    <string name="sportsui_region_explainer">Показва само каналите от този регион за всеки мач (удобно за коментар на вашия език).</string>
     <string name="sportsui_region_ie">Ирландия</string>
     <string name="sportsui_region_usa_short">САЩ</string>
     <string name="sportsui_remind_me">Напомни ми</string>

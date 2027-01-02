@@ -392,7 +392,7 @@
     <string name="sportsui_region_australia_short">"Australija"</string>
     <string name="sportsui_region_ca">"Kanada"</string>
     <string name="sportsui_region_english_long">Engleski (UK, SAD, Irska, Kanada, Australija)</string>
-    <string name="sportsui_region_explainer">Prikazuje samo kanale te regije za svaku utakmicu (praktično za komentar na tvom jeziku). Podsjetnici i Gledaj sada također ih koriste prve. Ostali su jedan klik dalje.</string>
+    <string name="sportsui_region_explainer">Prikazuje samo kanale te regije za svaku utakmicu (praktično za komentar na tvom jeziku).</string>
     <string name="sportsui_region_ie">"Irska"</string>
     <string name="sportsui_region_usa_short">SAD</string>
     <string name="sportsui_remind_me">Podsjetite me</string>

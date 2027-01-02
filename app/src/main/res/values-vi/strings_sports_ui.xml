@@ -395,7 +395,7 @@
     <string name="sportsui_region_australia_short">"Úc"</string>
     <string name="sportsui_region_ca">"Canada"</string>
     <string name="sportsui_region_english_long">Tiếng Anh (Anh, Mỹ, Ireland, Canada, Úc)</string>
-    <string name="sportsui_region_explainer">Chỉ hiển thị kênh của khu vực đó cho mọi trận (tiện khi nghe bình luận bằng ngôn ngữ của bạn). Nhắc nhở và Xem ngay cũng ưu tiên dùng các kênh đó. Các kênh khác chỉ cách một lần nhấn.</string>
+    <string name="sportsui_region_explainer">Chỉ hiển thị kênh của khu vực đó cho mọi trận (tiện khi nghe bình luận bằng ngôn ngữ của bạn).</string>
     <string name="sportsui_region_ie">"Ireland"</string>
     <string name="sportsui_region_usa_short">Mỹ</string>
     <string name="sportsui_remind_me">Nhắc tôi</string>

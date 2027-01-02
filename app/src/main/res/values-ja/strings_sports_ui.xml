@@ -393,7 +393,7 @@
     <string name="sportsui_region_australia_short">"オーストラリア"</string>
     <string name="sportsui_region_ca">"カナダ"</string>
     <string name="sportsui_region_english_long">英語（英国、米国、アイルランド、カナダ、オーストラリア）</string>
-    <string name="sportsui_region_explainer">すべての試合でその地域のチャンネルのみを表示します（あなたの言語での実況に便利です）。リマインダーと「今すぐ観る」もそれらを優先します。他はワンクリックで見られます。</string>
+    <string name="sportsui_region_explainer">すべての試合でその地域のチャンネルのみを表示します（あなたの言語での実況に便利です）。</string>
     <string name="sportsui_region_ie">"アイルランド"</string>
     <string name="sportsui_region_usa_short">米国</string>
     <string name="sportsui_remind_me">リマインド</string>

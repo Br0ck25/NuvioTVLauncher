@@ -12,7 +12,6 @@
     <string name="msp_follow_team" formatted="true">%1$s követése</string>
     <string name="msp_following_team" formatted="true">Követed: %1$s</string>
     <string name="msp_sort_title">A meccs csatornái</string>
-    <string name="msp_sort_hint">Tedd őket a saját sorrendedbe, vagy ellenőrizd újra</string>
     <string name="msp_channel_order">Csatornasorrend</string>
     <string name="msp_channel_order_hint">Mely listák, kiegészítők és minőségek legyenek elöl</string>
     <string name="msp_recheck_hint">Újra ellenőrzi, hogy minden csatorna működik</string>

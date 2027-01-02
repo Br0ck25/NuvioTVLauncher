@@ -408,7 +408,7 @@
     <string name="sportsui_region_ca">Kanada</string>
     <string name="sportsui_region_english">angielski</string>
     <string name="sportsui_region_english_long">angielski (Wielka Brytania, USA, Irlandia, Kanada, Australia)</string>
-    <string name="sportsui_region_explainer">Pokazuje tylko kanały z tego regionu dla każdego meczu (przydatne dla komentarza w Twoim języku). Przypomnienia i Oglądaj teraz też używają ich w pierwszej kolejności. Pozostałe są o jedno kliknięcie dalej.</string>
+    <string name="sportsui_region_explainer">Pokazuje tylko kanały z tego regionu dla każdego meczu (przydatne dla komentarza w Twoim języku).</string>
     <string name="sportsui_region_ie">Irlandia</string>
     <string name="sportsui_region_uk">Wielka Brytania</string>
     <string name="sportsui_region_us">Stany Zjednoczone</string>

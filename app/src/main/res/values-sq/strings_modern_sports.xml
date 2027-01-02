@@ -12,7 +12,6 @@
     <string name="msp_follow_team" formatted="true">Ndiq %1$s</string>
     <string name="msp_following_team" formatted="true">Po ndjek %1$s</string>
     <string name="msp_sort_title">Kanalet për këtë ndeshje</string>
-    <string name="msp_sort_hint">Vendosi në rendin tënd ose kontrolloji sërish</string>
     <string name="msp_channel_order">Rendi i kanaleve</string>
     <string name="msp_channel_order_hint">Cilat lista, shtesa dhe cilësi vijnë të parat</string>
     <string name="msp_recheck_hint">Kontrollon sërish që çdo kanal punon</string>

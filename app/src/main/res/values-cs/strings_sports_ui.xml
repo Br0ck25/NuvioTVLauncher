@@ -392,7 +392,7 @@
     <string name="sportsui_region_australia_short">"Austrálie"</string>
     <string name="sportsui_region_ca">"Kanada"</string>
     <string name="sportsui_region_english_long">Angličtina (UK, USA, Irsko, Kanada, Austrálie)</string>
-    <string name="sportsui_region_explainer">Zobrazuje jen kanály daného regionu pro každý zápas (hodí se pro komentář ve vašem jazyce). Připomenutí a Sledovat teď je používají první. Ostatní jsou na jedno kliknutí.</string>
+    <string name="sportsui_region_explainer">Zobrazuje jen kanály daného regionu pro každý zápas (hodí se pro komentář ve vašem jazyce).</string>
     <string name="sportsui_region_ie">"Irsko"</string>
     <string name="sportsui_remind_me">Připomenout mi</string>
     <string name="sportsui_reminder_cancelled">Připomenutí zrušeno</string>

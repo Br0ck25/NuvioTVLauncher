@@ -390,7 +390,7 @@
     <string name="sportsui_region_ca">"कनाडा"</string>
     <string name="sportsui_region_english">अंग्रेज़ी</string>
     <string name="sportsui_region_english_long">अंग्रेज़ी (UK, US, आयरलैंड, कनाडा, ऑस्ट्रेलिया)</string>
-    <string name="sportsui_region_explainer">हर गेम के लिए सिर्फ़ उस क्षेत्र के चैनल दिखाता है (आपकी भाषा में कमेंट्री के लिए अच्छा)। रिमाइंडर और अभी देखें भी उन्हें पहले इस्तेमाल करते हैं। बाकी एक क्लिक दूर हैं।</string>
+    <string name="sportsui_region_explainer">हर गेम के लिए सिर्फ़ उस क्षेत्र के चैनल दिखाता है (आपकी भाषा में कमेंट्री के लिए अच्छा)।</string>
     <string name="sportsui_region_ie">"आयरलैंड"</string>
     <string name="sportsui_region_uk">यूनाइटेड किंगडम</string>
     <string name="sportsui_region_us">संयुक्त राज्य अमेरिका</string>

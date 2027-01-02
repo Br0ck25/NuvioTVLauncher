@@ -579,7 +579,7 @@
     <string name="sportsui_postponed_caps">"ADIADO"</string>
     <string name="sportsui_premium_event">"EVENTO PREMIUM AO VIVO"</string>
     <string name="sportsui_rec">"REC"</string>
-    <string name="sportsui_region_explainer">"Mostra só os canais dessa região em todos os jogos (útil para narração no seu idioma). Lembretes e Assistir agora também os usam primeiro. Os outros ficam a um clique."</string>
+    <string name="sportsui_region_explainer">"Mostra só os canais dessa região em todos os jogos (útil para narração no seu idioma)."</string>
     <string name="sportsui_replays_added_later">"Eles costumam ser adicionados algumas horas depois do fim do jogo."</string>
     <string name="sportsui_replays_need_addon">"Replays e melhores momentos vêm de addons de esportes que os oferecem (HighFly Premium, StremVerse…). Nenhum dos seus addons faz isso ainda: instale um em Addons e eles aparecerão aqui."</string>
     <string name="sportsui_reported">"Informado"</string>

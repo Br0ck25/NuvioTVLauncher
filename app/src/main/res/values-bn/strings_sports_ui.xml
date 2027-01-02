@@ -393,7 +393,7 @@
     <string name="sportsui_region_australia_short">"অস্ট্রেলিয়া"</string>
     <string name="sportsui_region_ca">"কানাডা"</string>
     <string name="sportsui_region_english_long">ইংরেজি (UK, US, আয়ারল্যান্ড, কানাডা, অস্ট্রেলিয়া)</string>
-    <string name="sportsui_region_explainer">প্রতিটি খেলার জন্য শুধু সেই অঞ্চলের চ্যানেল দেখায় (আপনার ভাষায় ধারাভাষ্যের জন্য সুবিধাজনক)। রিমাইন্ডার ও এখনই দেখুন-ও প্রথমে সেগুলোই ব্যবহার করে। অন্যগুলো এক ক্লিকে।</string>
+    <string name="sportsui_region_explainer">প্রতিটি খেলার জন্য শুধু সেই অঞ্চলের চ্যানেল দেখায় (আপনার ভাষায় ধারাভাষ্যের জন্য সুবিধাজনক)।</string>
     <string name="sportsui_region_ie">"আয়ারল্যান্ড"</string>
     <string name="sportsui_remind_me">মনে করিয়ে দিন</string>
     <string name="sportsui_reminder_cancelled">রিমাইন্ডার বাতিল হয়েছে</string>

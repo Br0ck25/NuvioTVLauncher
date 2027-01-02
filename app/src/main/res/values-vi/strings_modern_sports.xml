@@ -12,7 +12,6 @@
     <string name="msp_follow_team" formatted="true">Theo dõi %1$s</string>
     <string name="msp_following_team" formatted="true">Đang theo dõi %1$s</string>
     <string name="msp_sort_title">Kênh cho trận này</string>
-    <string name="msp_sort_hint">Sắp theo thứ tự của bạn hoặc kiểm tra lại</string>
     <string name="msp_channel_order">Thứ tự kênh</string>
     <string name="msp_channel_order_hint">Danh sách, tiện ích và chất lượng nào đứng trước</string>
     <string name="msp_recheck_hint">Kiểm tra lại từng kênh có hoạt động không</string>

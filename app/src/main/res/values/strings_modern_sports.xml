@@ -12,7 +12,6 @@
     <string name="msp_follow_team" formatted="true">Follow %1$s</string>
     <string name="msp_following_team" formatted="true">Following %1$s</string>
     <string name="msp_sort_title">Channels for This Game</string>
-    <string name="msp_sort_hint">Put them in your order, or check them again</string>
     <string name="msp_channel_order">Channel Order</string>
     <string name="msp_channel_order_hint">Which playlists, add-ons and qualities come first</string>
     <string name="msp_recheck_hint">Checks again that each channel works</string>

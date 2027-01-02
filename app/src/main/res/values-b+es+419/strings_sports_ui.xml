@@ -588,7 +588,7 @@
     <string name="sportsui_not_in_leagues">"\"%1$s\" aún no está en las ligas que listamos. Puedes seguirlo como nombre: cualquier programa de tu guía de TV con \"%1$s\" en el título aparecerá en Mis deportes."</string>
     <string name="sportsui_nuvio_sports_tip">" Consejo: %1$s (%2$s) tiene repeticiones de la mayoría de los partidos: agrégalo en Addons."</string>
     <string name="sportsui_pick_network_team">"Elige una cadena o un equipo, y desde ahora sus partidos también usarán %1$s (el canal propio de un equipo, por ejemplo)."</string>
-    <string name="sportsui_region_explainer">"Muestra solo los canales de esa región en cada partido (útil para narración en tu idioma). Recordatorios y Ver ahora los usan primero también. Los demás están a un clic."</string>
+    <string name="sportsui_region_explainer">"Muestra solo los canales de esa región en cada partido (útil para narración en tu idioma)."</string>
     <string name="sportsui_replays_added_later">"Suelen agregarse unas horas después de que termina el partido."</string>
     <string name="sportsui_replays_need_addon">"Las repeticiones y momentos destacados vienen de addons deportivos que los ofrecen (HighFly Premium, StremVerse…). Ninguno de tus addons lo hace aún: instala uno en Addons y aparecerán aquí."</string>
     <string name="sportsui_scores_unreachable">"No se pudo conectar con el servicio de marcadores (%1$s). Se muestra lo guardado."</string>

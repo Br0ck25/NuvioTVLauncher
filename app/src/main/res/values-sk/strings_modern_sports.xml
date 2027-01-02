@@ -12,7 +12,6 @@
     <string name="msp_follow_team" formatted="true">Sledovať %1$s</string>
     <string name="msp_following_team" formatted="true">Sledujete %1$s</string>
     <string name="msp_sort_title">Kanály pre tento zápas</string>
-    <string name="msp_sort_hint">Zoraďte ich po svojom alebo ich znova skontrolujte</string>
     <string name="msp_channel_order">Poradie kanálov</string>
     <string name="msp_channel_order_hint">Ktoré playlisty, doplnky a kvality sú prvé</string>
     <string name="msp_recheck_hint">Znova overí, že každý kanál funguje</string>

@@ -216,7 +216,6 @@ internal fun MuiProviderTitle(
                     if (copiesOpen) {
                         MuiMenu(
                             title = stringResource(R.string.iptv_od_choose_version),
-                            subtitle = stringResource(R.string.iptv_od_provider_more_than_once),
                             items = versions.mapIndexed { i, v ->
                                 MuiItem(v.label, hint = v.detail.takeIf { it.isNotBlank() }, selected = i == picked) { picked = i; copiesOpen = false }
                             },

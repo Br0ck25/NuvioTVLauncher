@@ -57,6 +57,7 @@ import androidx.compose.ui.layout.positionOnScreen
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
@@ -189,7 +190,7 @@ internal fun DropDownFrom(
 ) {
     val was = remember { from.bounds }
     DropDownPanel(
-        title = title.takeUnless { from.field }.orEmpty(), subtitle = subtitle, anchor = was, onDismiss = onDismiss, width = width,
+        title = title, titleShown = !from.saysName(was), subtitle = subtitle, anchor = was, onDismiss = onDismiss, width = width,
         corner = if (from.field) NuvioTheme.skin.parts.rowCorner else null, button = { close -> from.Again(was, close) }, content = content,
     )
 }
@@ -213,7 +214,7 @@ internal fun ColumnScope.DropDownRows(modifier: Modifier = Modifier, content: @C
 /**
  * The one shape: a panel round [button], which stays at its place on the screen ([anchor], in pixels). It extends to the
  * side with the most room, and down, or up from a button in the lower part of the screen. The [title] goes beside the
- * button, or under it when there is no room or [titleUnder].
+ * button, or under it when there is no room or [titleUnder]; without [titleShown] a screen reader still says it.
  */
 @Composable
 internal fun DropDownPanel(
@@ -223,11 +224,13 @@ internal fun DropDownPanel(
     button: @Composable (close: () -> Unit) -> Unit,
     subtitle: String? = null,
     titleUnder: Boolean = false,
+    titleShown: Boolean = true,
     width: Dp? = null,
     /** The corner of the button, when it isn't round. */
     corner: Dp? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) = AppColors {
+    val named = titleShown && title.isNotBlank()
     val page = LocalView.current
     val barHidden = remember(page) { ViewCompat.getRootWindowInsets(page)?.isVisible(WindowInsetsCompat.Type.statusBars()) == false }
     val barShown = rememberStatusBarShown()
@@ -284,9 +287,10 @@ internal fun DropDownPanel(
                     .onSizeChanged { widest = maxOf(widest, it.width) }
                     .skinPanel(shape, fill = NuvioTheme.colors.BackgroundElevated, borderWidth = NuvioTheme.spacing.hairline)
                     .pointerInput(Unit) { detectTapGestures { } } // Between its rows
+                    .then(if (!named && title.isNotBlank()) Modifier.semantics { paneTitle = title } else Modifier)
             ) {
                 val name: @Composable () -> Unit = {
-                    if (title.isNotBlank()) Text(
+                    if (named) Text(
                         sidebarLabelText(title),
                         inlineContent = sidebarLabelInline(NuvioTheme.colors.TextPrimary),
                         style = MaterialTheme.typography.titleLarge,
@@ -304,7 +308,7 @@ internal fun DropDownPanel(
                     )
                 }
                 if (place.up) {
-                    Box(Modifier.padding(horizontal = NuvioTheme.skin.parts.panelRoom).padding(top = NuvioTheme.spacing.lg, bottom = if (phone && title.isNotBlank()) NuvioTheme.spacing.md else NuvioTheme.spacing.none)) { name() }
+                    Box(Modifier.padding(horizontal = NuvioTheme.skin.parts.panelRoom).padding(top = NuvioTheme.spacing.lg, bottom = if (phone && named) NuvioTheme.spacing.md else NuvioTheme.spacing.none)) { name() }
                     more()
                     content()
                     DropDownHead(place, false, { button(close) }, {})

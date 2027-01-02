@@ -571,7 +571,7 @@ internal fun MuiGamePage(
     if (sortMenu) {
         val sortOk = liveSettings != null && playlists != null
         MuiMenu(
-            title = stringResource(R.string.msp_sort_title), subtitle = stringResource(R.string.msp_sort_hint), onClose = { sortMenu = false },
+            title = stringResource(R.string.msp_sort_title), onClose = { sortMenu = false },
             items = buildList {
                 if (sortOk) add(MuiItem(stringResource(R.string.msp_channel_order), hint = stringResource(R.string.msp_channel_order_hint), icon = Icons.Filled.SwapVert) { sortMenu = false; orderOpen = true })
                 add(MuiItem(stringResource(R.string.iptv_sports_recheck), hint = if (canRecheck) stringResource(R.string.msp_recheck_hint) else stringResource(R.string.iptv_sports_recheck_unavailable), icon = Icons.Filled.Refresh) {

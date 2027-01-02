@@ -12,7 +12,6 @@
     <string name="msp_follow_team" formatted="true">%1$s ஐப் பின்தொடர்</string>
     <string name="msp_following_team" formatted="true">%1$s ஐப் பின்தொடர்கிறீர்கள்</string>
     <string name="msp_sort_title">இந்த ஆட்டத்தின் சேனல்கள்</string>
-    <string name="msp_sort_hint">உங்கள் வரிசையில் வையுங்கள் அல்லது மீண்டும் சரிபாருங்கள்</string>
     <string name="msp_channel_order">சேனல் வரிசை</string>
     <string name="msp_channel_order_hint">எந்த பட்டியல்கள், ஆட்-ஆன்கள், தரங்கள் முதலில் வரும்</string>
     <string name="msp_recheck_hint">ஒவ்வொரு சேனலும் இயங்குகிறதா என மீண்டும் சரிபார்க்கும்</string>

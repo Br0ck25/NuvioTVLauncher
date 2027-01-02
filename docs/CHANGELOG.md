@@ -671,6 +671,10 @@ Everything since 1.3.0-beta.3.
 - Moving an app with the button held down keeps it on screen and takes it as far as you hold. It used to vanish from the row and come back only a place or two away.
 - Sports: when a league's teams can't be loaded, the follow page says so and has Try Again. It used to say the league had no teams, for up to a week.
 - Google TV: Gemini's answers stay on screen. With the Home button override on, Nuvio opened over them.
+- Drop-down menus no longer repeat what you can already see: when the button you pressed shows its name, the menu has no title beside it. A button with only an icon still gets one.
+- TV Guide: Guide Tools opens straight onto its choices, without "Live TV" and "Tools" above them.
+- Sports and On Demand: the menus for sorting a game's channels, picking a region and picking a movie's copy have less explaining above their choices.
+- Menus: the last names still in sentence case are in Title Case, such as Rename Channel, Change Logo, Family Night and the lengths in Discover.
 
 ## 1.3.0-beta.3
 

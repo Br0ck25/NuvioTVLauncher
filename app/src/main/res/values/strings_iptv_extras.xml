@@ -310,8 +310,8 @@
 <string name="iptv_sports_replays_added_later">They\'re often added a few hours after the game ends.</string>
 <string name="iptv_sports_your_channels">YOUR CHANNELS</string>
 <string name="iptv_sports_none_in_region">None of your %1$s channels list this game, so here are all of them.</string>
-<string name="iptv_sports_only_region_channels">Only %1$s channels</string>
-<string name="iptv_sports_more_other_regions">+ %1$d from other regions</string>
+<string name="iptv_sports_only_region_channels">Only %1$s Channels</string>
+<string name="iptv_sports_more_other_regions">+ %1$d from Other Regions</string>
 <string name="iptv_sports_looking_through_channels">Looking through your channels…</string>
 <string name="iptv_sports_no_playlist_add_one">No playlist yet. Add one in Settings › Live TV › Playlists &amp; Guides.</string>
 <string name="iptv_sports_channels_checked_from">Your channels are checked for this game from %1$s. To search now, open Fix channel and choose Find Channels.</string>
@@ -875,7 +875,7 @@
 <string name="iptv_sports_network_other_copies_of">Other copies of %1$s</string>
 <string name="iptv_sports_network_ok_uses_copy">OK uses that copy.</string>
 <string name="iptv_sports_network_other_copies">Other copies…</string>
-<string name="iptv_sports_network_pick_different_channel">Pick a different channel…</string>
+<string name="iptv_sports_network_pick_different_channel">Pick a Different Channel…</string>
 <string name="iptv_sports_network_reset_automatic">Reset to automatic</string>
 <string name="iptv_sports_network_automatic_again">%1$s is automatic again</string>
 <string name="iptv_sports_scores_unreachable">Couldn\'t reach the scores service (%1$s). Showing what was saved.</string>

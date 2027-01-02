@@ -12,7 +12,6 @@
     <string name="msp_follow_team" formatted="true">متابعة %1$s</string>
     <string name="msp_following_team" formatted="true">تتابع %1$s</string>
     <string name="msp_sort_title">قنوات هذه المباراة</string>
-    <string name="msp_sort_hint">رتّبها بطريقتك أو افحصها مجددًا</string>
     <string name="msp_channel_order">ترتيب القنوات</string>
     <string name="msp_channel_order_hint">أي القوائم والإضافات والجودات تأتي أولًا</string>
     <string name="msp_recheck_hint">يفحص مجددًا أن كل قناة تعمل</string>

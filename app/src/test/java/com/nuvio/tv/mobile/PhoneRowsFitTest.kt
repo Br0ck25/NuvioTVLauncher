@@ -53,7 +53,7 @@ class PhoneRowsFitTest {
                 )
             }
         }
-        compose.onNodeWithContentDescription("Refresh cloud library").assertExists()
+        compose.onNodeWithContentDescription("Refresh Cloud Library").assertExists()
         val layouts = mutableListOf<TextLayoutResult>()
         compose.onNodeWithText("Downloads", useUnmergedTree = true).fetchSemanticsNode().config
             .getOrNull(SemanticsActions.GetTextLayoutResult)!!.action!!(layouts)

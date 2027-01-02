@@ -387,7 +387,7 @@
     <string name="sportsui_region_ca">"Canada"</string>
     <string name="sportsui_region_english">Engelsk</string>
     <string name="sportsui_region_english_long">Engelsk (Storbritannia, USA, Irland, Canada, Australia)</string>
-    <string name="sportsui_region_explainer">Viser bare den regionens kanaler for hver kamp (praktisk for kommentarer på ditt språk). Påminnelser og Se nå bruker dem først også. De andre er ett klikk unna.</string>
+    <string name="sportsui_region_explainer">Viser bare den regionens kanaler for hver kamp (praktisk for kommentarer på ditt språk).</string>
     <string name="sportsui_region_ie">"Irland"</string>
     <string name="sportsui_region_uk">Storbritannia</string>
     <string name="sportsui_region_us">USA</string>

@@ -12,7 +12,6 @@
     <string name="msp_follow_team" formatted="true">%1$sをフォロー</string>
     <string name="msp_following_team" formatted="true">%1$sをフォロー中</string>
     <string name="msp_sort_title">この試合のチャンネル</string>
-    <string name="msp_sort_hint">好きな順に並べるか、もう一度確認</string>
     <string name="msp_channel_order">チャンネルの順番</string>
     <string name="msp_channel_order_hint">どのプレイリスト・アドオン・画質を先にするか</string>
     <string name="msp_recheck_hint">各チャンネルが映るかもう一度確認</string>

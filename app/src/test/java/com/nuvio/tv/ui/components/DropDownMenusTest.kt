@@ -26,6 +26,8 @@ import androidx.compose.ui.input.InputModeManager
 import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.platform.ViewRootForTest
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.click
@@ -34,6 +36,7 @@ import androidx.compose.ui.test.junit4.ComposeTestRule
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performKeyInput
@@ -165,8 +168,9 @@ class DropDownMenusTest {
     fun `a long list that drops up on a phone stays under the clock, with its rows clear of the name`() {
         MobileMode.touchscreen = true
         MobileMode.phoneDevice = true
-        show { Box(Modifier.fillMaxSize().padding(16.dp), contentAlignment = Alignment.BottomEnd) { Sort(60) } }
-        press("Open")
+        show { Box(Modifier.fillMaxSize().padding(16.dp), contentAlignment = Alignment.BottomEnd) { Sort(60, named = true) } }
+        compose.onNodeWithContentDescription("Open").performSemanticsAction(SemanticsActions.OnClick)
+        settle()
         val clock = 90
         compose.phoneClock(clock)
         settle()
@@ -189,6 +193,23 @@ class DropDownMenusTest {
         }
         compose.picture("long list scrolled")
         compose.onNodeWithText("Choice 15").assertIsFocused()
+        compose.assertNothingCutOff { settle() }
+    }
+
+    @Test fun `a button that says its name leaves the title out, and a screen reader still hears it`() {
+        show { Box(Modifier.fillMaxSize().padding(12.dp)) { Sort(4) } }
+        press("Open")
+        compose.onNodeWithText("Choice 1").assertIsFocused()
+        assertEquals(0, compose.onAllNodesWithText("Sort").fetchSemanticsNodes().size)
+        compose.onNode(SemanticsMatcher.expectValue(SemanticsProperties.PaneTitle, "Sort")).assertExists()
+    }
+
+    @Test fun `an icon alone has the title beside it`() {
+        show { Box(Modifier.fillMaxSize().padding(12.dp)) { Sort(4, named = true) } }
+        compose.onNodeWithContentDescription("Open").performSemanticsAction(SemanticsActions.OnClick)
+        settle()
+        compose.picture("icon alone")
+        compose.onNodeWithText("Sort").assertIsDisplayed()
         compose.assertNothingCutOff { settle() }
     }
 

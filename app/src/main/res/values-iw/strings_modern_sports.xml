@@ -12,7 +12,6 @@
     <string name="msp_follow_team" formatted="true">לעקוב אחר %1$s</string>
     <string name="msp_following_team" formatted="true">עוקב אחר %1$s</string>
     <string name="msp_sort_title">ערוצים למשחק הזה</string>
-    <string name="msp_sort_hint">סדר אותם לפי בחירתך או בדוק שוב</string>
     <string name="msp_channel_order">סדר הערוצים</string>
     <string name="msp_channel_order_hint">אילו רשימות, תוספים ואיכויות קודמים</string>
     <string name="msp_recheck_hint">בודק שוב שכל ערוץ עובד</string>
