@@ -78,6 +78,7 @@ internal fun ButtonMapperSettingsContent(
     var editingButtonKeyCode by remember { mutableStateOf<Int?>(null) }
     var pendingDeleteMapping by remember { mutableStateOf<ButtonMapping?>(null) }
     var showResetAllConfirmation by remember { mutableStateOf(false) }
+    val nextRow = rememberRowAfterDeleted(pendingDeleteMapping?.keyCode?.toString())
 
     val homeMapping = remember(persistedState.mappings, persistedState.homeCustomizationEnabled) {
         if (!persistedState.homeCustomizationEnabled) {
@@ -180,7 +181,7 @@ internal fun ButtonMapperSettingsContent(
                 )
             }
 
-            persistedState.mappings.forEach { mapping ->
+            persistedState.mappings.forEachIndexed { i, mapping ->
                 val effectiveMapping = if (mapping.isHomeButton() && !persistedState.homeCustomizationEnabled) {
                     ButtonMapping.defaultHomeMapping()
                 } else {
@@ -216,6 +217,7 @@ internal fun ButtonMapperSettingsContent(
                     value = statusLabel,
                     leadingIcon = iconForRemoteButton(effectiveMapping.keyCode),
                     enabled = persistedState.masterEnabled,
+                    modifier = with(nextRow) { Modifier.follows(persistedState.mappings.getOrNull(i - 1)?.keyCode?.toString()) },
                     onClick = {
                         viewModel.refreshInstalledApps()
                         editingButtonKeyCode = effectiveMapping.keyCode
@@ -229,11 +231,14 @@ internal fun ButtonMapperSettingsContent(
             title = stringResource(R.string.button_mapper_maintenance),
             modifier = Modifier.fillMaxWidth()
         ) {
-            if (homeMapping == null || !homeMapping.matchesFactoryHomeDefaults() || !persistedState.homeCustomizationEnabled) {
+            val afterButtons = with(nextRow) { Modifier.follows(persistedState.mappings.lastOrNull()?.keyCode?.toString()) }
+            val canRestoreHome = homeMapping == null || !homeMapping.matchesFactoryHomeDefaults() || !persistedState.homeCustomizationEnabled
+            if (canRestoreHome) {
                 SettingsActionRow(
                     title = stringResource(R.string.button_mapper_restore_home_defaults),
                     subtitle = stringResource(R.string.button_mapper_reset_home_to_single_go_to_top_of),
                     leadingIcon = Icons.Default.Restore,
+                    modifier = afterButtons,
                     onClick = { viewModel.restoreHomeDefaults() }
                 )
             }
@@ -242,6 +247,7 @@ internal fun ButtonMapperSettingsContent(
                 title = stringResource(R.string.button_mapper_reset_defaults),
                 subtitle = stringResource(R.string.button_mapper_reset_defaults_subtitle),
                 leadingIcon = Icons.Default.Restore,
+                modifier = if (canRestoreHome) Modifier else afterButtons,
                 onClick = { showResetAllConfirmation = true }
             )
         }
@@ -351,6 +357,7 @@ internal fun ButtonMapperSettingsContent(
             message = stringResource(R.string.button_mapper_delete_confirm_message, deleteTarget.displayName),
             confirmText = stringResource(R.string.button_mapper_delete_mapping),
             onConfirm = {
+                nextRow.takeHighlight()
                 viewModel.deleteMapping(deleteTarget.keyCode)
                 pendingDeleteMapping = null
             },
