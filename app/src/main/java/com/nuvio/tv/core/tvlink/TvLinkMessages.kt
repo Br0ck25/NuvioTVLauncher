@@ -107,10 +107,10 @@ internal data class WaitingVideo(
     val id: String, val title: String, val channel: String? = null, val facts: String? = null, val length: String? = null, val channelId: String? = null, val queued: Boolean = true,
 )
 
-/** A song that plays after this one. [by]: who added it, in a party. */
+/** A song that plays after this one. [by]: who added it, in a party. [picked]: put in the queue by somebody, not the rest of a station or an album. */
 @Serializable
 @Immutable
-internal data class WaitingSong(val id: String, val title: String, val artist: String, val picture: String? = null, val by: String? = null)
+internal data class WaitingSong(val id: String, val title: String, val artist: String, val picture: String? = null, val by: String? = null, val picked: Boolean = true)
 
 /** A playlist of Music on the TV. [has]: the song that is on is in it. */
 @Serializable

@@ -2720,6 +2720,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicPhoneLayout.kt`: NowPlayingSizes, ARTWORK_ROOM, ARTWORK_LEAST, rememberNowPlayingSizes(), NowPlayingHalves()
 - `MusicPhonePage.kt`: musicPhonePage()
 - `MusicProfilePrefs.kt`: MusicProfilePrefs
+- `MusicQueuePicks.kt`: picksWaiting, withPick(), withPickAsIn()
 - `MusicQueueRows.kt`: MusicQueueRows()
 - `MusicSaver.kt`: MusicSaver
 - `MusicSessionPlayer.kt`: MusicSessionPlayer
@@ -2794,6 +2795,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicPartySharedTest.kt`: MusicPartySharedTest
 - `MusicPartyTest.kt`: MusicPartyTest
 - `MusicPhoneSetupTest.kt`: MusicPhoneSetupTest
+- `MusicQueuePicksTest.kt`: MusicQueuePicksTest
 - `MusicQuickDealTest.kt`: MusicQuickDealTest
 - `MusicRadioHeartTest.kt`: MusicRadioHeartTest
 - `MusicRemoteTest.kt`: MusicRemoteTest

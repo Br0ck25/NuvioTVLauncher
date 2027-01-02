@@ -16,8 +16,9 @@ import com.nuvio.tv.radio.RadioStation
 import com.nuvio.tv.youtube.NuTubeSheetRow
 
 /**
- * Play Next and Add to Queue in a song's menu, or Move Up, Move Down and Remove from Queue while it waits there. With nothing on, Add to Queue
- * starts the queue with it. Neither shows during radio, which never ends, nor over a video or channel on a connected TV.
+ * Play Next and Add to Queue in a song's menu, or Move Up, Move Down and Remove from Queue while it waits there;
+ * one that nobody picked has both. With nothing on, Add to Queue starts the queue with it. Neither shows during radio,
+ * which never ends, nor over a video or channel on a connected TV.
  * On a phone connected to a TV the queue is the TV's.
  */
 @Composable
@@ -39,10 +40,13 @@ internal fun MusicQueueRows(song: Song, onDone: () -> Unit) {
     val at = if (tv.connected) -1 else here.queue.withIndex().indexOfFirst { (index, queued) -> index > here.index && queued.videoId == song.videoId }
     if (at > here.index + 1) NuTubeSheetRow(stringResource(R.string.cd_move_up), onClick = { MusicPlayer.moveUpcoming(at, -1) })
     if (at in here.index + 1 until here.queue.lastIndex) NuTubeSheetRow(stringResource(R.string.cd_move_down), onClick = { MusicPlayer.moveUpcoming(at, 1) })
+    // One that only waits because its station or album goes on can still be picked.
+    val isPicked = if (tv.connected) tv.now.songs.any { it.id == song.videoId && it.picked } else here.picksWaiting.any { it.videoId == song.videoId }
     val waits = if (tv.connected) tv.now.songs.any { it.id == song.videoId } else here.upNext.any { it.videoId == song.videoId }
     if (!nothingOn) NuTubeSheetRow(stringResource(R.string.nutube_queue_next), onClick = { put(next = true) })
+    if (!isPicked) NuTubeSheetRow(stringResource(R.string.nutube_queue_add), onClick = { put(next = false) })
     if (waits) NuTubeSheetRow(stringResource(R.string.nutube_queue_remove), onClick = {
         if (!PhoneTvLink.send(PhoneSays.PickSong(song.videoId, 0, remove = true))) MusicPlayer.removeUpcoming(song.videoId)
         onDone()
-    }) else NuTubeSheetRow(stringResource(R.string.nutube_queue_add), onClick = { put(next = false) })
+    })
 }

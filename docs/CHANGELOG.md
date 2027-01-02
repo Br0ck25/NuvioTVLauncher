@@ -34,6 +34,7 @@ Everything since 1.3.0-beta.4.
 - Music on phones: the first row on Home is now fully visible above the Now Playing bar and the menu bar, and the big picture scrolls with the page instead of vanishing.
 - Music: See All on an artist's popular songs now opens the rest in the same list, right after the fifth song. On phones Latest Release comes below the whole list, and on a TV it stays beside it.
 - Music: on TVs and sideways tablets, Now Playing's album cover now sits in the middle of its space instead of up in the corner, and the tabs, queue and lyrics line up with it. The queue and Listening Party show three songs at a time on a TV.
+- Music: a song you add to the queue now plays right after the current one, and the next one you add follows it, instead of going to the end. The rest of a station, album or playlist comes after the songs you picked, also with shuffle on. This works the same on the TV, a phone, the remote and in a Listening Party.
 
 ## 1.3.0-beta.5
 

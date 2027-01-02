@@ -202,7 +202,7 @@ private fun ColumnScope.TvPlaylistsPage(now: TvState, send: (PhoneSays) -> Unit,
     }
 }
 
-/** Searches songs on this phone and puts them at the end of the TV's queue; the remote stays open. */
+/** Searches songs on this phone and puts them in the TV's queue; the remote stays open. */
 @Composable
 internal fun ColumnScope.TvAddSongsPage(now: TvState, send: (PhoneSays) -> Unit, find: suspend (Context, String) -> List<Song> = ::findSongs, onClose: () -> Unit) {
     BackHandler(onBack = onClose)
@@ -239,7 +239,7 @@ internal fun ColumnScope.TvAddSongsPage(now: TvState, send: (PhoneSays) -> Unit,
             Text(stringResource(R.string.music_p2_no_results), Modifier.padding(NuvioTheme.spacing.lg), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary)
         }
         items(songs.orEmpty(), key = { it.videoId }) { song ->
-            val waits = now.songs.any { it.id == song.videoId }
+            val waits = now.songs.any { it.id == song.videoId && it.picked }
             val done = !waits && song.videoId in added // Sent, but not in the part of the queue the TV tells about
             val tap = {
                 if (waits) { added -= song.videoId; send(PhoneSays.PickSong(song.videoId, 0, remove = true)) }

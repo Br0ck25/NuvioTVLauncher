@@ -551,7 +551,7 @@ internal fun MusicNowPlayingScreen(
                                         )
                                     }
                                 )
-                                NowPlayingTab.QUEUE, NowPlayingTab.PARTY -> if (adding) MusicAddSongs(song, state.upNext) { adding = false; toAdd = true }
+                                NowPlayingTab.QUEUE, NowPlayingTab.PARTY -> if (adding) MusicAddSongs(song, state.picksWaiting) { adding = false; toAdd = true }
                                     else if (partyOn) PartyPanel(
                                         state, party, below = seekFocus, addFocus = addFocus,
                                         songsHeight = songsHeight

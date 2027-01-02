@@ -360,7 +360,7 @@ internal object TvLinkHost : TvLinkOwner {
                 song = own.song?.videoId.orEmpty(),
                 songFacts = own.song?.toStored()?.copy(localUri = null, localPath = null), liked = own.song?.let { InAppMusic.isLiked(it.videoId) },
                 playlists = InAppMusic.playlistsWith(own.song?.videoId.orEmpty()),
-                songs = own.upNext.take(MOST_SONGS).map { WaitingSong(it.videoId, it.title, it.artist, it.thumbnailUrl, InAppMusic.addedBy(it.videoId)) }
+                songs = own.upNext.take(MOST_SONGS).map { WaitingSong(it.videoId, it.title, it.artist, it.thumbnailUrl, InAppMusic.addedBy(it.videoId), it.videoId in own.picked) }
             )
             else -> state // A radio station has no end and no queue
         }

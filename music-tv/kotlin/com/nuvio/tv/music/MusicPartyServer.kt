@@ -174,18 +174,9 @@ class MusicPartyManagerStore internal constructor(private val library: MusicRunt
         _state.update { it.copy(missing = it.missing - title) }
     }
 
-    /**
-     * Puts a guest's [song] behind the one on and the other guests' songs: a station has dozens more waiting, and at the
-     * end of those nobody would hear it. Main thread.
-     */
-    internal fun addForGuest(song: Song, name: String, guestId: String): QueueAddResult {
-        if (song.videoId.isBlank()) return QueueAddResult.INVALID
-        val now = MusicPlayer.state.value
-        val isWaiting = song.videoId in partySongs && now.queue.drop(now.index + 1).any { it.videoId == song.videoId }
-        if (isWaiting || now.queue.getOrNull(now.index)?.videoId == song.videoId) return QueueAddResult.ALREADY_QUEUED
-        recordAddition(song.videoId, name, guestId)
-        MusicPlayer.enqueueNext(song) { it.videoId in partySongs }
-        return QueueAddResult.ADDED
+    /** Puts a guest's [song] in the queue, under their [name]. Main thread. */
+    internal fun addForGuest(song: Song, name: String, guestId: String): QueueAddResult = MusicPlayer.enqueue(song).also {
+        if (it == QueueAddResult.ADDED || it == QueueAddResult.STARTED) recordAddition(song.videoId, name, guestId)
     }
 
     /** The guest page of [id] is open, by [name] once they gave it: from now on the party has its playlist in Spotify. */

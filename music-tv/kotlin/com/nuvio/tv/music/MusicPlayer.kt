@@ -66,6 +66,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -102,7 +103,9 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         val skipped: String? = null,
         val videoAvailable: Boolean = false,
         val videoLoading: Boolean = false,
-        val videoSong: Song? = null
+        val videoSong: Song? = null,
+        /** The ids of the waiting songs somebody put in the queue, which play before the rest. */
+        val picked: Set<String> = emptySet()
     ) {
         val upNext: List<Song>
             get() = if (queue.isEmpty() || index < 0) emptyList()
@@ -306,6 +309,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
             it.copy(
                 queue = queue,
                 index = if (shuffled) 0 else safeStart,
+                picked = emptySet(),
                 error = null
             )
         }
@@ -321,7 +325,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         if (song.videoId.isBlank()) return
         skips.reset()
         originalQueue = listOf(song)
-        _state.update { it.copy(queue = listOf(song), index = 0, error = null) }
+        _state.update { it.copy(queue = listOf(song), index = 0, error = null, picked = emptySet()) }
         resumeVideoId = song.videoId
         resumePositionMs = positionMs.coerceAtLeast(0L)
         startPaused = !start
@@ -340,7 +344,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         originalQueue = listOf(song)
         _state.update {
             it.copy(
-                song = song, queue = listOf(song), index = 0, isBuffering = true, positionMs = 0L, durationMs = song.durationMillis(),
+                song = song, queue = listOf(song), index = 0, picked = emptySet(), isBuffering = true, positionMs = 0L, durationMs = song.durationMillis(),
                 error = null, videoAvailable = false, videoLoading = false, videoSong = null
             )
         }
@@ -573,45 +577,27 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         return map.map(videoPositionMs.coerceAtLeast(0L))
     }
 
-    /**
-     * Appends a song to the shared queue, starting playback when nothing is queued yet.
-     * Used by Party Mode, where additions arrive from phones rather than the TV screen.
-     */
-    fun enqueue(song: Song): QueueAddResult {
+    /** Add to Queue: [song] plays after the one on and the songs picked before it ([withPick]), ahead of the rest. With nothing on it plays. */
+    fun enqueue(song: Song): QueueAddResult = pick(song, first = false)
+
+    /** Play Next: [song] goes right after the one on, before other picked songs too. With nothing on it plays. */
+    fun enqueueNext(song: Song) { pick(song, first = true) }
+
+    private fun pick(song: Song, first: Boolean): QueueAddResult {
         if (song.videoId.isBlank()) return QueueAddResult.INVALID
         if (player == null) appContext?.let { init(it) }
         val current = _state.value
-        if (current.queue.any { it.videoId == song.videoId }) {
-            return QueueAddResult.ALREADY_QUEUED
-        }
-        if (current.queue.isEmpty() || current.index !in current.queue.indices) {
+        val on = current.queue.getOrNull(current.index)
+        if (on == null) {
             playQueue(listOf(song))
             return QueueAddResult.STARTED
         }
-        val queue = current.queue + song
-        _state.update { it.copy(queue = queue) }
-        originalQueue = if (originalQueue.isEmpty()) queue else originalQueue + song
-        persistQueue()
-        return QueueAddResult.ADDED
-    }
-
-    /** Puts [song] right after the one on and those behind it that go [before] it, also when it waits further on already. With nothing on it plays. */
-    fun enqueueNext(song: Song, before: (Song) -> Boolean = { false }) {
-        val current = _state.value
-        val on = current.queue.getOrNull(current.index)
-        if (on == null) { enqueue(song); return }
-        if (song.videoId.isBlank() || on.videoId == song.videoId) return
-        val index = current.index - current.queue.take(current.index).count { it.videoId == song.videoId }
-        val rest = current.queue.filter { it.videoId != song.videoId }
-        val at = index + 1 + rest.drop(index + 1).takeWhile(before).size
-        _state.update { it.copy(queue = rest.take(at) + song + rest.drop(at), index = index) }
-        // Without shuffle it stands behind the same song.
-        originalQueue = originalQueue.ifEmpty { current.queue }.filter { it.videoId != song.videoId }.let { all ->
-            val to = all.indexOfFirst { it.videoId == rest[at - 1].videoId } + 1
-            all.take(to) + song + all.drop(to)
-        }
+        if (on.videoId == song.videoId || !first && current.picksWaiting.any { it.videoId == song.videoId }) return QueueAddResult.ALREADY_QUEUED
+        val now = _state.updateAndGet { it.withPick(song, first) }
+        originalQueue = originalQueue.ifEmpty { current.queue }.withPickAsIn(now.queue, song)
         prefetchNext()
         persistQueue()
+        return QueueAddResult.ADDED
     }
 
     /** Adds those of [songs] that aren't queued yet after the last one, without starting anything. */
@@ -630,7 +616,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         if (_state.value.queue.none { it.videoId == pendingId }) return
         originalQueue = originalQueue.changed()
         if (resumeVideoId == pendingId) resumeVideoId = song.videoId
-        _state.update { it.copy(queue = it.queue.changed(), song = if (it.song?.videoId == pendingId) song else it.song) }
+        _state.update { it.copy(queue = it.queue.changed(), song = if (it.song?.videoId == pendingId) song else it.song, picked = if (pendingId in it.picked) it.picked - pendingId + song.videoId else it.picked) }
         persistQueue()
     }
 
@@ -658,7 +644,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         val videoId = current.queue[at].videoId
         val queue = current.queue.toMutableList().apply { removeAt(at) }
         val newIndex = if (at < current.index) current.index - 1 else current.index
-        _state.update { it.copy(queue = queue, index = newIndex) }
+        _state.update { it.copy(queue = queue, index = newIndex, picked = it.picked - videoId) }
         originalQueue = originalQueue.toMutableList().apply { indexOfLast { it.videoId == videoId }.let { if (it >= 0) removeAt(it) } } // One in it twice stays once
         persistQueue()
         return true
@@ -670,7 +656,8 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         val to = at + step
         if (at !in current.index + 1..current.queue.lastIndex || to !in current.index + 1..current.queue.lastIndex) return false
         val queue = current.queue.toMutableList().apply { add(to, removeAt(at)) }
-        _state.update { it.copy(queue = queue) }
+        // Moved up by hand, it is picked too.
+        _state.update { it.copy(queue = queue, picked = if (step < 0) it.picked + queue[to].videoId else it.picked) }
         // Shuffled, the order it goes back to stays as it was.
         if (!current.shuffle) originalQueue = queue
         prefetchNext()
@@ -682,7 +669,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
     fun clearUpcoming() {
         val current = _state.value
         val song = current.queue.getOrNull(current.index) ?: return
-        _state.update { it.copy(queue = listOf(song), index = 0) }
+        _state.update { it.copy(queue = listOf(song), index = 0, picked = emptySet()) }
         originalQueue = listOf(song)
         persistQueue()
     }
@@ -723,7 +710,8 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         if (enabled == current.shuffle) return
         if (enabled) {
             val source = originalQueue.ifEmpty { current.queue }
-            val rest = source.filterNot { it.videoId == song.videoId }.shuffled()
+            val first = current.picksWaiting
+            val rest = first + source.filterNot { it.videoId == song.videoId || first.any { pick -> pick.videoId == it.videoId } }.shuffled()
             _state.update {
                 it.copy(shuffle = true, queue = listOf(song) + rest, index = 0)
             }
@@ -935,6 +923,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
             _state.update {
                 it.copy(
                     song = picked,
+                    picked = it.picked - picked.videoId,
                     isBuffering = true,
                     isPlaying = false,
                     playbackSource = sourceLabel(picked),
@@ -1343,7 +1332,8 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
             positionMs = resumeAt,
             durationMs = duration,
             repeatMode = restored.repeatMode,
-            shuffle = restored.shuffle
+            shuffle = restored.shuffle,
+            picked = restored.picked
         )
         originalQueue = restored.songs
         resumeVideoId = song.videoId

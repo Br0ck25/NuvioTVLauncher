@@ -71,6 +71,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -626,11 +627,11 @@ class MusicNowPlayingWideTest {
         go(Key.DirectionDown, "Let It Happen 20")
         compose.onNode(isFocused()).performSemanticsAction(SemanticsActions.OnClick)
         settle()
-        assertEquals("v20", waiting().last())
+        assertEquals("v20", waiting().first())
         screen.picture(compose, "tv add songs added")
         compose.onNode(isFocused()).performSemanticsAction(SemanticsActions.OnClick)
         settle()
-        assertEquals("v14", waiting().last())
+        assertFalse("v20" in waiting())
         compose.assertNothingCutOff { settle() }
     }
 

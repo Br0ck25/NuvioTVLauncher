@@ -42,7 +42,7 @@ import kotlinx.coroutines.withContext
 
 /**
  * Add Songs, in the queue's place beside the cover: a search box over songs like the one that plays ([playing]), or what
- * was searched for. OK puts a song at the end of the queue ([waiting]) and OK again takes it out. Back returns to the queue.
+ * was searched for. OK puts a song in the queue and OK again takes it out; [waiting] are those picked so far. Back returns to the queue.
  */
 @Composable
 internal fun MusicAddSongs(playing: Song?, waiting: List<Song>, onClose: () -> Unit) {

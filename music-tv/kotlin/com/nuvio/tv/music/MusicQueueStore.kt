@@ -18,7 +18,8 @@ data class RestoredMusicQueue(
     val positionMs: Long,
     val durationMs: Long,
     val repeatMode: RepeatMode,
-    val shuffle: Boolean
+    val shuffle: Boolean,
+    val picked: Set<String>
 )
 
 /**
@@ -55,6 +56,7 @@ internal class MusicQueueStorage internal constructor(private val library: Music
                 put("durationMs", state.durationMs.coerceAtLeast(0L))
                 put("repeat", state.repeatMode.name)
                 put("shuffle", state.shuffle)
+                put("picked", JSONArray(state.picked))
             })
         }
     }
@@ -89,7 +91,8 @@ internal class MusicQueueStorage internal constructor(private val library: Music
             positionMs = json.optLong("positionMs", 0L).coerceAtLeast(0L),
             durationMs = json.optLong("durationMs", 0L).coerceAtLeast(0L),
             repeatMode = repeat,
-            shuffle = json.optBoolean("shuffle", false)
+            shuffle = json.optBoolean("shuffle", false),
+            picked = json.optJSONArray("picked")?.let { ids -> (0 until ids.length()).mapTo(HashSet()) { ids.getString(it) } }.orEmpty()
         )
     }.getOrNull()
 
