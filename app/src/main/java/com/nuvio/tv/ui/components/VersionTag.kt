@@ -108,8 +108,8 @@ internal class VersionTag(context: Context, place: Place) {
         private const val LETTER_GAP = 5f
         private const val RIGHT = 1306.4f // The glass ends where the A ends
         private const val TOP = 987f // Further from ULTRA than ULTRA is from NUVIO, or it reads as the logo's third line
-        private val KIND_INK = Color.rgb(150, 150, 176) // theme-check: ok: the brand's launch animation
-        private val VERSION_INK = Color.rgb(226, 224, 240) // theme-check: ok: the brand's launch animation
+        private val KIND_INK = Color.rgb(226, 224, 240) // theme-check: ok: the brand's launch animation
+        private val VERSION_INK = Color.rgb(150, 150, 176) // theme-check: ok: the brand's launch animation
 
         internal fun text(context: Context): String {
             val kind = when {
