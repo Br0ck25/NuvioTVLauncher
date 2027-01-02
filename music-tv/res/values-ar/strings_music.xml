@@ -321,7 +321,7 @@
     <string name="music_error_explore">"تعذر تحميل الاستكشاف."</string>
     <string name="music_error_category">"تعذر فتح هذه الفئة."</string>
     <string name="music_home_quick_picks">"اختيارات سريعة"</string>
-    <string name="music_home_quick_picks_sub">"اكتشافات جديدة ممزوجة بالأغاني التي تحبها - جديدة كل يوم"</string>
+    <string name="music_home_quick_picks_sub">"اكتشافات جديدة ممزوجة بالأغاني التي تحبها"</string>
     <string name="music_home_jump_back">"القفز مرة أخرى"</string>
     <string name="music_home_on_repeat">"على التكرار"</string>
     <string name="music_home_on_repeat_sub">"الأغاني التي لعبتها أكثر من غيرها هذا الشهر"</string>

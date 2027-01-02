@@ -366,7 +366,7 @@
     <string name="music_error_explore">"Strani Razišči ni bilo mogoče naložiti."</string>
     <string name="music_error_category">"Te kategorije ni bilo mogoče odpreti."</string>
     <string name="music_home_quick_picks">"Hitri izbor"</string>
-    <string name="music_home_quick_picks_sub">"Nova odkritja in pesmi, ki jih imate radi – sveže vsak dan"</string>
+    <string name="music_home_quick_picks_sub">"Nova odkritja in pesmi, ki jih imate radi"</string>
     <string name="music_home_jump_back">"Vrnite se k"</string>
     <string name="music_home_on_repeat">"Na ponavljanju"</string>
     <string name="music_home_on_repeat_sub">"Pesmi, ki ste jih ta mesec največ predvajali"</string>

@@ -213,7 +213,7 @@ fun MusicScreen(
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_STOP) {
                 MusicPlayer.persistNow()
-            }
+            } else if (event == Lifecycle.Event.ON_START) viewModel.returned()
         }
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }

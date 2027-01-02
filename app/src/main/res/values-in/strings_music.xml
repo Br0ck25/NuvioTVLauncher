@@ -363,7 +363,7 @@
     <string name="music_error_explore">"Tidak dapat memuat Jelajahi."</string>
     <string name="music_error_category">"Tidak dapat membuka kategori ini."</string>
     <string name="music_home_quick_picks">"Pilihan cepat"</string>
-    <string name="music_home_quick_picks_sub">"Temuan baru dicampur lagu favorit Anda — segar setiap hari"</string>
+    <string name="music_home_quick_picks_sub">"Temuan baru dicampur lagu favorit Anda"</string>
     <string name="music_home_jump_back">"Lanjutkan lagi"</string>
     <string name="music_home_on_repeat">"Diputar terus"</string>
     <string name="music_home_on_repeat_sub">"Lagu yang paling sering Anda putar bulan ini"</string>

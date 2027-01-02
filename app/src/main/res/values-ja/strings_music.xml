@@ -364,7 +364,7 @@
     <string name="music_error_explore">"「見つける」を読み込めませんでした。"</string>
     <string name="music_error_category">"このカテゴリを開けませんでした。"</string>
     <string name="music_home_quick_picks">"おすすめの曲"</string>
-    <string name="music_home_quick_picks_sub">"好きな曲と新しい発見をミックス。毎日更新"</string>
+    <string name="music_home_quick_picks_sub">"好きな曲と新しい発見をミックス"</string>
     <string name="music_home_jump_back">"続きから聴く"</string>
     <string name="music_home_on_repeat">"リピート中"</string>
     <string name="music_home_on_repeat_sub">"今月よく再生した曲"</string>

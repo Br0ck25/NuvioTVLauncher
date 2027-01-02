@@ -11,7 +11,8 @@ NuvioPlusIPTV's Music, taken whole in the 1.2.0 port (`UPSTREAM_BASE`). It is a 
   text sizes from `MusicType`. Menus and pop-ups are `MuiMenu` / `NuvioDialog`. No page draws its own button.
 - Larger tiles are in `MusicTiles.kt`: tall cards and mix tiles in their cover's own colour (`MusicArtColors.kt`), the
   two-column song list (`MusicLayoutShelf` picks it for songs) and the tab's name (`MusicTabTitle`).
-- Home's hero (`MusicHero.kt`) shows picks from the first shelves; its picture is drawn behind the tabs by `MusicScreen`.
+- Home's hero (`MusicHero.kt`) shows picks from the first shelves; its picture is drawn behind the tabs by `MusicScreen`. It leaves the
+  first row whole, above a phone's floating bar and mini player too. That row is Quick Picks, another set each time Home opens (`MusicQuickDeal`).
 - A mix, album or playlist always opens its song list; only a song or Play starts anything. New (`MusicNewScreen`) and Liked Songs open
   from a card on Discover and Home (`MusicCardPage`), not from tabs.
 - Search is nuTube's box (`youtube/NuTubeSearchBox.kt`) at the start of the top bar; `MusicSearchScreen.kt` is only the results. Before a search, `MusicTab.SEARCH` shows the moods.

@@ -364,7 +364,7 @@
     <string name="music_error_explore">"Não foi possível carregar Explorar."</string>
     <string name="music_error_category">"Não foi possível abrir esta categoria."</string>
     <string name="music_home_quick_picks">"Escolhas rápidas"</string>
-    <string name="music_home_quick_picks_sub">"Novidades misturadas com músicas de que gosta, frescas todos os dias"</string>
+    <string name="music_home_quick_picks_sub">"Novidades e músicas de que gosta"</string>
     <string name="music_home_jump_back">"Retomar"</string>
     <string name="music_home_on_repeat">"Em repetição"</string>
     <string name="music_home_on_repeat_sub">"As músicas que mais ouviu este mês"</string>

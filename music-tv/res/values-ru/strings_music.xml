@@ -327,7 +327,7 @@
         <item quantity="other">"%1$d трека"</item>
     </plurals>
     <string name="music_home_quick_picks">"Быстрый выбор"</string>
-    <string name="music_home_quick_picks_sub">"Новые находки, смешанные с любимыми песнями — свежие каждый день"</string>
+    <string name="music_home_quick_picks_sub">"Новые находки и любимые песни"</string>
     <string name="music_home_jump_back">"Перейти обратно"</string>
     <string name="music_home_on_repeat">"При повторе"</string>
     <string name="music_home_on_repeat_sub">"Песни, которые вы играли больше всего в этом месяце"</string>

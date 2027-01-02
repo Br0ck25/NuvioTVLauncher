@@ -78,6 +78,9 @@ data class MusicRelatedArtist(
  */
 data class MusicCuration(
     val quickPicks: List<Song> = emptyList(),
+    /** More like [quickPicks], new to the listener and their own, for Home to deal others from ([MusicQuickDeal]). */
+    val quickFresh: List<Song> = emptyList(),
+    val quickFamiliar: List<Song> = emptyList(),
     val dailyMixes: List<MusicCuratedMix> = emptyList(),
     val onRepeat: List<Song> = emptyList(),
     val forgotten: List<Song> = emptyList(),
@@ -94,6 +97,41 @@ data class MusicCuration(
         get() = quickPicks.isEmpty() && dailyMixes.isEmpty() && onRepeat.isEmpty() &&
             forgotten.isEmpty() && because.isEmpty() && discoverWeekly == null &&
             releaseRadar.isEmpty() && fansAlsoLike.isEmpty()
+}
+
+/**
+ * Quick Picks on Music's Home: another set from [MusicCuration.quickFresh] and [MusicCuration.quickFamiliar] each time
+ * Home opens, which stays as it is until the next time, also when newer picks arrive meanwhile.
+ */
+internal class MusicQuickDeal(private val random: Random = Random.Default) {
+    private var dealt: List<Song> = emptyList()
+    private val seen = HashSet<String>()
+
+    /** Home opened: the next [deal] is another set. */
+    fun next() { dealt = emptyList() }
+
+    /** [curation] with the set for this time in place of the day's. */
+    fun deal(curation: MusicCuration): MusicCuration {
+        if (dealt.isEmpty()) {
+            val fresh = draw(curation.quickFresh, FRESH)
+            val own = draw(curation.quickFamiliar, OWN)
+            // Picks saved before there was more to deal from: those, in another order.
+            dealt = if (fresh.isEmpty() && own.isEmpty()) curation.quickPicks.shuffled(random)
+            else (0 until FRESH).flatMap { listOfNotNull(fresh.getOrNull(it), own.getOrNull(it)) }
+        }
+        return if (dealt.isEmpty()) curation else curation.copy(quickPicks = dealt)
+    }
+
+    /** Songs not dealt before come first; once all were, they start over. */
+    private fun draw(from: List<Song>, count: Int): List<Song> {
+        val (old, new) = from.partition { it.videoId in seen }
+        val drawn = (new.shuffled(random) + old.shuffled(random)).take(count)
+        if (new.size <= count) seen -= from.map { it.videoId }.toSet()
+        seen += drawn.map { it.videoId }
+        return drawn
+    }
+
+    private companion object { const val FRESH = 9; const val OWN = 6 }
 }
 
 /**
@@ -479,6 +517,17 @@ internal object MusicCurator {
             }
         }
 
+        // ---- Home: what Quick Picks are dealt from. Last of Home's rows, so it takes nothing from the others.
+        val taken = HashSet(used)
+        val quickFresh = freshQuick + pick(
+            interleave(*radioSeeds.map { radioOf(it) }.toTypedArray()).shuffled(dayRandom),
+            limit = 48, perArtist = 4, used = taken
+        ) { taste.knows(it) }
+        val quickFamiliar = familiarQuick + pick(
+            taste.artists.take(24).flatMap { taste.ownByArtist[it.key].orEmpty().take(6) }.shuffled(dayRandom),
+            limit = 30, perArtist = 3, used = taken
+        )
+
         // ---- Discover: Discover Weekly. Songs never played, by artists the
         // listener does not already play, ranked by how many radios agree.
         val allRadio = radios.values.flatten()
@@ -525,6 +574,8 @@ internal object MusicCurator {
 
         MusicCuration(
             quickPicks = quickPicks,
+            quickFresh = quickFresh,
+            quickFamiliar = quickFamiliar,
             dailyMixes = dailyMixes,
             onRepeat = onRepeat,
             forgotten = forgotten,
@@ -574,6 +625,8 @@ internal object MusicCurator {
     private data class CachedCuration(
         val version: Int = 1,
         val quickPicks: List<StoredSong> = emptyList(),
+        val quickFresh: List<StoredSong> = emptyList(),
+        val quickFamiliar: List<StoredSong> = emptyList(),
         val dailyMixes: List<CachedMix> = emptyList(),
         val onRepeat: List<StoredSong> = emptyList(),
         val forgotten: List<StoredSong> = emptyList(),
@@ -627,6 +680,8 @@ internal object MusicCurator {
         if (cached.version != 1) return null
         MusicCuration(
             quickPicks = cached.quickPicks.map { it.toSong() },
+            quickFresh = cached.quickFresh.map { it.toSong() },
+            quickFamiliar = cached.quickFamiliar.map { it.toSong() },
             dailyMixes = cached.dailyMixes.map { it.toMix() },
             onRepeat = cached.onRepeat.map { it.toSong() },
             forgotten = cached.forgotten.map { it.toSong() },
@@ -650,6 +705,8 @@ internal object MusicCurator {
     fun save(context: Context, curation: MusicCuration) = runCatching {
         val cached = CachedCuration(
             quickPicks = curation.quickPicks.map { it.toCache() },
+            quickFresh = curation.quickFresh.map { it.toCache() },
+            quickFamiliar = curation.quickFamiliar.map { it.toCache() },
             dailyMixes = curation.dailyMixes.map { it.toCache() },
             onRepeat = curation.onRepeat.map { it.toCache() },
             forgotten = curation.forgotten.map { it.toCache() },

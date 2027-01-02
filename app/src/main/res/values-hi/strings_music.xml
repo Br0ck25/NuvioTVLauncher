@@ -364,7 +364,7 @@
     <string name="music_error_explore">"एक्सप्लोर लोड नहीं हो सका।"</string>
     <string name="music_error_category">"यह श्रेणी नहीं खुल सकी।"</string>
     <string name="music_home_quick_picks">"त्वरित चयन"</string>
-    <string name="music_home_quick_picks_sub">"नई खोजें और आपके पसंदीदा गाने — हर दिन ताज़ा"</string>
+    <string name="music_home_quick_picks_sub">"नई खोजें और आपके पसंदीदा गाने"</string>
     <string name="music_home_jump_back">"फिर से सुनें"</string>
     <string name="music_home_on_repeat">"बार-बार"</string>
     <string name="music_home_on_repeat_sub">"इस महीने सबसे ज़्यादा चले गाने"</string>

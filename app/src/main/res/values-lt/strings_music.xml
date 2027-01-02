@@ -364,7 +364,7 @@
     <string name="music_error_explore">"Nepavyko įkelti naršymo."</string>
     <string name="music_error_category">"Nepavyko atidaryti šios kategorijos."</string>
     <string name="music_home_quick_picks">"Greiti pasiūlymai"</string>
-    <string name="music_home_quick_picks_sub">"Nauji atradimai su mėgstamomis dainomis – kasdien švieži"</string>
+    <string name="music_home_quick_picks_sub">"Nauji atradimai su mėgstamomis dainomis"</string>
     <string name="music_home_jump_back">"Grįžkite prie"</string>
     <string name="music_home_on_repeat">"Klausoma nuolat"</string>
     <string name="music_home_on_repeat_sub">"Šį mėnesį dažniausiai grotos dainos"</string>

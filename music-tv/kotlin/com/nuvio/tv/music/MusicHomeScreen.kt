@@ -140,6 +140,8 @@ private const val HERO_LEAVES_AT_PX = 80
 
 private val FEED_TOP = 6.dp
 private val FEED_BOTTOM = 18.dp
+/** Between the first row and what stands over a phone's page: less than between two rows, so the next one's name doesn't peek out. */
+private val COVERED_GAP = 12.dp
 
 /** The feed's lines of text, which aren't rows. */
 private val LABEL_KEYS = setOf("gemini-building", "curated-building", "yt-header")
@@ -185,6 +187,9 @@ private fun MusicHomeFeed(
     val heroPicks = remember(state.shelves) { musicHeroPicks(state.shelves) }
     val atTop by remember { derivedStateOf { listState.firstVisibleItemIndex == 0 && listState.firstVisibleItemScrollOffset < HERO_LEAVES_AT_PX } }
     LaunchedEffect(atTop) { hero.inView = atTop }
+    LaunchedEffect(listState) {
+        snapshotFlow { if (listState.firstVisibleItemIndex == 0) listState.firstVisibleItemScrollOffset else Int.MAX_VALUE }.collect { hero.scrolled = it }
+    }
     DisposableEffect(hero) { onDispose { hero.pick = null } }
     val curatedIds = remember(state.curation) {
         buildSet {
@@ -239,9 +244,11 @@ private fun MusicHomeFeed(
     val feedTopPx = with(density) { FEED_TOP.toPx() }
     BoxWithConstraints(modifier.fillMaxSize().onGloballyPositioned { hero.feedTop = it.positionInRoot().y + feedTopPx }) {
         val tablet = com.nuvio.tv.mobile.rememberIsMobileView() && androidx.compose.ui.platform.LocalConfiguration.current.smallestScreenWidthDp >= 600
+        // On a phone the page runs on under the floating bar and what plays: the first row ends above both.
+        val covered = com.nuvio.tv.mobile.LocalPageLift.current?.let { it.bar.toInt() + it.foot } ?: 0
         val heroPx = with(density) {
-            val left = maxOf(constraints.maxHeight - firstRowPx - FEED_TOP.roundToPx() - FEED_BOTTOM.roundToPx(), HERO_MIN_HEIGHT.roundToPx())
-            if (tablet) minOf(left, (constraints.maxHeight * TABLET_HERO).toInt()) else left // More than one row under it
+            val left = maxOf(constraints.maxHeight - covered - firstRowPx - FEED_TOP.roundToPx() - (if (covered > 0) COVERED_GAP else FEED_BOTTOM).roundToPx(), HERO_MIN_HEIGHT.roundToPx())
+            if (tablet) minOf(left, ((constraints.maxHeight - covered) * TABLET_HERO).toInt()) else left // More than one row under it
         }
         LazyColumn(
             state = listState,

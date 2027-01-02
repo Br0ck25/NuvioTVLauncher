@@ -364,7 +364,7 @@
     <string name="music_error_explore">"無法載入「探索」。"</string>
     <string name="music_error_category">"無法開啟此類別。"</string>
     <string name="music_home_quick_picks">"快速精選"</string>
-    <string name="music_home_quick_picks_sub">"新發現搭配你喜愛的歌曲，每天更新"</string>
+    <string name="music_home_quick_picks_sub">"新發現搭配你喜愛的歌曲"</string>
     <string name="music_home_jump_back">"繼續收聽"</string>
     <string name="music_home_on_repeat">"重複播放中"</string>
     <string name="music_home_on_repeat_sub">"本月你播放最多的歌曲"</string>

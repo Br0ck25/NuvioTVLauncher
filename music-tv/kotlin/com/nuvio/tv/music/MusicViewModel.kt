@@ -193,6 +193,8 @@ class MusicViewModel @Inject constructor(
         const val TAG = "MusicVM"
         /** The longest Discover says it's loading, whatever holds it up. */
         const val CURATION_MS = 45_000L
+        /** Away this long, coming back to Home counts as opening it ([returned]). */
+        const val AWAY_MS = 30 * 60_000L
     }
 
     private fun text(@StringRes id: Int, vararg args: Any): String =
@@ -286,6 +288,7 @@ class MusicViewModel @Inject constructor(
         _state.update {
             if (tab == MusicTab.SEARCH) it.copy(tab = tab, tabBeforeSearch = it.tab, search = MusicSearchState()) else it.copy(tab = tab)
         }
+        if (tab == MusicTab.HOME) dealQuickPicks()
         when (tab) {
             MusicTab.HOME -> if (_state.value.home.shelves.isEmpty() && _state.value.home.error == null) {
                 loadHome()
@@ -310,6 +313,23 @@ class MusicViewModel @Inject constructor(
 
     // ---- home ----
 
+    private val quickDeal = MusicQuickDeal()
+    private var dealtAtMs = System.currentTimeMillis()
+
+    /** Home shows other Quick Picks each time it opens. */
+    @Synchronized
+    private fun shownOnHome(curation: MusicCuration): MusicCuration = quickDeal.deal(curation)
+
+    @Synchronized
+    private fun dealQuickPicks() { quickDeal.next(); dealtAtMs = System.currentTimeMillis() }
+
+    /** The app came back to the front with Home open. Only after a while: a quick look at another app leaves the picks alone. */
+    fun returned() {
+        if (_state.value.tab != MusicTab.HOME || System.currentTimeMillis() - dealtAtMs < AWAY_MS) return
+        dealQuickPicks()
+        loadCuration()
+    }
+
     /**
      * The personal Home/Discover shelves. The cached copy is shown immediately; the
      * network build runs behind it and never blanks the screen on failure.
@@ -319,7 +339,7 @@ class MusicViewModel @Inject constructor(
         if (!again && curationJob?.isActive == true) return
         MusicPlayer.init(context)
         MusicCurator.loadCached(context)?.let { cached ->
-            _state.update { it.copy(home = it.home.copy(curation = cached)) }
+            _state.update { it.copy(home = it.home.copy(curation = shownOnHome(cached))) }
         }
         // Nothing to show yet: say it's loading from the start, not "still learning" for a moment first.
         if (_state.value.home.curation.isEmpty) {
@@ -342,7 +362,7 @@ class MusicViewModel @Inject constructor(
             if (cached != null && !MusicCurator.isStale(cached, fingerprint)) {
                 slow.cancel()
                 _state.update {
-                    it.copy(home = it.home.copy(curation = cached, curationLoading = false, curationFailed = false))
+                    it.copy(home = it.home.copy(curation = shownOnHome(cached), curationLoading = false, curationFailed = false))
                 }
                 return@launch
             }
@@ -357,7 +377,7 @@ class MusicViewModel @Inject constructor(
             val shown = built?.takeIf { cached == null || !it.isEmpty && !it.unanswered }
             if (shown != null && !failed) withContext(Dispatchers.IO) { MusicCurator.save(context, shown) }
             _state.update {
-                it.copy(home = it.home.copy(curation = shown ?: it.home.curation, curationLoading = false, curationFailed = failed))
+                it.copy(home = it.home.copy(curation = shown?.let(::shownOnHome) ?: it.home.curation, curationLoading = false, curationFailed = failed))
             }
         }
     }

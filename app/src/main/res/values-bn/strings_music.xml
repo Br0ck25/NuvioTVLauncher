@@ -364,7 +364,7 @@
     <string name="music_error_explore">"এক্সপ্লোর লোড করা যায়নি।"</string>
     <string name="music_error_category">"এই বিভাগ খোলা যায়নি।"</string>
     <string name="music_home_quick_picks">"দ্রুত বাছাই"</string>
-    <string name="music_home_quick_picks_sub">"আপনার পছন্দের গানের সাথে নতুন আবিষ্কার, প্রতিদিন তাজা"</string>
+    <string name="music_home_quick_picks_sub">"আপনার পছন্দের গানের সাথে নতুন আবিষ্কার"</string>
     <string name="music_home_jump_back">"আবার শুরু করুন"</string>
     <string name="music_home_on_repeat">"বারবার শোনা"</string>
     <string name="music_home_on_repeat_sub">"এই মাসে সবচেয়ে বেশি শোনা গান"</string>

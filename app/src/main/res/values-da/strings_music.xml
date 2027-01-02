@@ -364,7 +364,7 @@
     <string name="music_error_explore">"Udforsk kunne ikke indlæses."</string>
     <string name="music_error_category">"Kategorien kunne ikke åbnes."</string>
     <string name="music_home_quick_picks">"Hurtige valg"</string>
-    <string name="music_home_quick_picks_sub">"Nye fund blandet med sange, du elsker — friske hver dag"</string>
+    <string name="music_home_quick_picks_sub">"Nye fund blandet med sange, du elsker"</string>
     <string name="music_home_jump_back">"Fortsæt hvor du slap"</string>
     <string name="music_home_on_repeat">"På gentagelse"</string>
     <string name="music_home_on_repeat_sub">"Sange, du har spillet mest denne måned"</string>

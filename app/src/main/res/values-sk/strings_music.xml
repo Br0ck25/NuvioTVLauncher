@@ -364,7 +364,7 @@
     <string name="music_error_explore">"Sekciu Objavovať sa nepodarilo načítať."</string>
     <string name="music_error_category">"Túto kategóriu sa nepodarilo otvoriť."</string>
     <string name="music_home_quick_picks">"Rýchly výber"</string>
-    <string name="music_home_quick_picks_sub">"Nové objavy a obľúbené skladby — každý deň iné"</string>
+    <string name="music_home_quick_picks_sub">"Nové objavy a obľúbené skladby"</string>
     <string name="music_home_jump_back">"Vráťte sa k počúvaniu"</string>
     <string name="music_home_on_repeat">"Dookola"</string>
     <string name="music_home_on_repeat_sub">"Skladby, ktoré ste tento mesiac hrali najčastejšie"</string>

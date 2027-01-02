@@ -325,7 +325,7 @@
         <item quantity="other">"%1$d parça"</item>
     </plurals>
     <string name="music_home_quick_picks">"Hızlı seçimler"</string>
-    <string name="music_home_quick_picks_sub">"Sevdiğiniz şarkılarla harmanlanan yeni buluntular — her gün taze"</string>
+    <string name="music_home_quick_picks_sub">"Yeni buluntular ve sevdiğiniz şarkılar"</string>
     <string name="music_home_jump_back">"Geri atla"</string>
     <string name="music_home_on_repeat">"Tekrarda"</string>
     <string name="music_home_on_repeat_sub">"Bu ay en çok çaldığınız şarkılar"</string>

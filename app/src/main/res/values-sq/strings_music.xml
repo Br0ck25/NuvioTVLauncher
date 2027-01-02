@@ -364,7 +364,7 @@
     <string name="music_error_explore">"Eksploro nuk u ngarkua dot."</string>
     <string name="music_error_category">"Kjo kategori nuk u hap dot."</string>
     <string name="music_home_quick_picks">"Zgjedhje të shpejta"</string>
-    <string name="music_home_quick_picks_sub">"Zbulime të reja përzier me këngët që do — të freskëta çdo ditë"</string>
+    <string name="music_home_quick_picks_sub">"Zbulime të reja përzier me këngët që do"</string>
     <string name="music_home_jump_back">"Kthehu aty ku ishe"</string>
     <string name="music_home_on_repeat">"Në përsëritje"</string>
     <string name="music_home_on_repeat_sub">"Këngët që ke dëgjuar më shumë këtë muaj"</string>

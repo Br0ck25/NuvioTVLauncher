@@ -366,7 +366,7 @@
     <string name="music_error_explore">"ஆராய் பகுதியை ஏற்ற முடியவில்லை."</string>
     <string name="music_error_category">"இந்த வகையைத் திறக்க முடியவில்லை."</string>
     <string name="music_home_quick_picks">"விரைவுத் தேர்வுகள்"</string>
-    <string name="music_home_quick_picks_sub">"நீங்கள் விரும்பும் பாடல்களுடன் புதிய கண்டுபிடிப்புகள் — தினமும் புதிது"</string>
+    <string name="music_home_quick_picks_sub">"நீங்கள் விரும்பும் பாடல்களுடன் புதிய கண்டுபிடிப்புகள்"</string>
     <string name="music_home_jump_back">"விட்ட இடத்தில் தொடர்"</string>
     <string name="music_home_on_repeat">"திரும்பத் திரும்ப"</string>
     <string name="music_home_on_repeat_sub">"இம்மாதம் நீங்கள் அதிகம் கேட்ட பாடல்கள்"</string>

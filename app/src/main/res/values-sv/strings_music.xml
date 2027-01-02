@@ -362,7 +362,7 @@
     <string name="music_error_explore">"Det gick inte att läsa in Utforska."</string>
     <string name="music_error_category">"Det gick inte att öppna kategorin."</string>
     <string name="music_home_quick_picks">"Snabbval"</string>
-    <string name="music_home_quick_picks_sub">"Nya fynd blandat med låtar du älskar, nytt varje dag"</string>
+    <string name="music_home_quick_picks_sub">"Nya fynd blandat med låtar du älskar"</string>
     <string name="music_home_jump_back">"Fortsätt där du var"</string>
     <string name="music_home_on_repeat">"På repeat"</string>
     <string name="music_home_on_repeat_sub">"Låtarna du spelat mest den här månaden"</string>

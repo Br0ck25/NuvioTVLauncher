@@ -364,7 +364,7 @@
     <string name="music_error_explore">"A Felfedezést nem sikerült betölteni."</string>
     <string name="music_error_category">"Ezt a kategóriát nem sikerült megnyitni."</string>
     <string name="music_home_quick_picks">"Gyors válogatás"</string>
-    <string name="music_home_quick_picks_sub">"Új felfedezések a kedvenceiddel vegyítve — naponta frissül"</string>
+    <string name="music_home_quick_picks_sub">"Új felfedezések a kedvenceiddel vegyítve"</string>
     <string name="music_home_jump_back">"Folytasd a hallgatást"</string>
     <string name="music_home_on_repeat">"Ismétlésen"</string>
     <string name="music_home_on_repeat_sub">"A hónapban legtöbbet hallgatott számaid"</string>

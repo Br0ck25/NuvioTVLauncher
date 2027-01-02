@@ -364,7 +364,7 @@
     <string name="music_error_explore">"Prozkoumat se nepodařilo načíst."</string>
     <string name="music_error_category">"Kategorii se nepodařilo otevřít."</string>
     <string name="music_home_quick_picks">"Rychlé volby"</string>
-    <string name="music_home_quick_picks_sub">"Novinky smíchané s oblíbenými skladbami — každý den čerstvé"</string>
+    <string name="music_home_quick_picks_sub">"Novinky smíchané s oblíbenými skladbami"</string>
     <string name="music_home_jump_back">"Vraťte se k poslechu"</string>
     <string name="music_home_on_repeat">"Pořád dokola"</string>
     <string name="music_home_on_repeat_sub">"Skladby, které tento měsíc hrajete nejčastěji"</string>

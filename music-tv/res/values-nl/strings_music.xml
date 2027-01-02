@@ -325,7 +325,7 @@
         <item quantity="other">"%1$d nummers"</item>
     </plurals>
     <string name="music_home_quick_picks">"Snelle keuzes"</string>
-    <string name="music_home_quick_picks_sub">"Nieuwe vondsten gemixt met nummers waar je van houdt - elke dag vers"</string>
+    <string name="music_home_quick_picks_sub">"Nieuwe vondsten en nummers die je leuk vindt"</string>
     <string name="music_home_jump_back">"Spring er weer in"</string>
     <string name="music_home_on_repeat">"Op herhaling"</string>
     <string name="music_home_on_repeat_sub">"Nummers die je deze maand het meest hebt gespeeld"</string>

@@ -30,6 +30,8 @@ Everything since 1.3.0-beta.4.
 - Listening Party: a song added in Spotify that can't be found is now named on the TV, the remote and the guests' page instead of disappearing, and one song that fails no longer holds up the others. If Spotify itself stops answering, the remote says so.
 - Listening Party in the phone remote: as soon as the party starts you see the code, Share Link and who has joined. The code shrinks once somebody is there, and a tap makes it large again. The start page is tidier too.
 - Listening Party: Bring Your Playlist now takes playlist and album links from Apple Music, YouTube Music, Tidal and Deezer as well as Spotify. A link that can't be read says which apps work.
+- Music: Home now starts with Quick Picks, and shows a different set each time you open it. Liked Songs and your playlists moved below Jump Back In; if you arranged Music's rows yourself, your order stays.
+- Music on phones: the first row on Home is now fully visible above the Now Playing bar and the menu bar, and the big picture scrolls with the page instead of vanishing.
 
 ## 1.3.0-beta.5
 

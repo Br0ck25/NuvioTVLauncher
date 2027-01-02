@@ -337,7 +337,7 @@
     <string name="music_error_explore">"Couldn't load Explore."</string>
     <string name="music_error_category">"Couldn't open this category."</string>
     <string name="music_home_quick_picks">"Quick Picks"</string>
-    <string name="music_home_quick_picks_sub">"New finds mixed with songs you love — fresh every day"</string>
+    <string name="music_home_quick_picks_sub">"New finds mixed with songs you love"</string>
     <string name="music_home_jump_back">"Jump Back In"</string>
     <string name="music_home_on_repeat">"On Repeat"</string>
     <string name="music_home_on_repeat_sub">"Songs you've played most this month"</string>

@@ -361,7 +361,7 @@
     <string name="music_error_explore">"„Открийте“ не можа да се зареди."</string>
     <string name="music_error_category">"Категорията не можа да се отвори."</string>
     <string name="music_home_quick_picks">"Бърз избор"</string>
-    <string name="music_home_quick_picks_sub">"Нови открития, смесени с любими песни — свежи всеки ден"</string>
+    <string name="music_home_quick_picks_sub">"Нови открития, смесени с любими песни"</string>
     <string name="music_home_jump_back">"Върнете се към"</string>
     <string name="music_home_on_repeat">"На повторение"</string>
     <string name="music_home_on_repeat_sub">"Най-слушаните ви песни този месец"</string>

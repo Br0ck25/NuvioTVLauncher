@@ -365,7 +365,7 @@
     <string name="music_error_explore">"Не вдалося завантажити «Огляд»."</string>
     <string name="music_error_category">"Не вдалося відкрити цю категорію."</string>
     <string name="music_home_quick_picks">"Швидкий вибір"</string>
-    <string name="music_home_quick_picks_sub">"Новинки упереміш з улюбленими піснями — щодня свіжі"</string>
+    <string name="music_home_quick_picks_sub">"Новинки упереміш з улюбленими піснями"</string>
     <string name="music_home_jump_back">"Продовжити слухати"</string>
     <string name="music_home_on_repeat">"На повторі"</string>
     <string name="music_home_on_repeat_sub">"Пісні, які ви найчастіше слухали цього місяця"</string>

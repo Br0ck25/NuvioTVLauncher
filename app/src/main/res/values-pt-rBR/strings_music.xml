@@ -449,7 +449,7 @@
     <string name="music_phone_wifi_help">"Acessível só no mesmo Wi-Fi. Este link expira em cinco minutos."</string>
     <string name="music_phone_scan_help">"Escaneie o código e preencha o formulário no celular. A TV também mantém o formulário digitado."</string>
     <string name="music_error_limiting">"O YouTube Music está limitando as solicitações temporariamente. Espere alguns minutos e tente de novo."</string>
-    <string name="music_home_quick_picks_sub">"Novidades misturadas com músicas que você ama, atualizadas todo dia"</string>
+    <string name="music_home_quick_picks_sub">"Novidades e músicas que você ama"</string>
     <string name="music_home_forgotten_sub">"Músicas que você curtiu mas não ouve há algum tempo"</string>
     <string name="music_home_daily_mixes_sub">"Seus artistas favoritos, misturados com músicas parecidas"</string>
     <string name="music_discover_radar_sub">"Os álbuns e singles mais recentes dos artistas que você ouve"</string>

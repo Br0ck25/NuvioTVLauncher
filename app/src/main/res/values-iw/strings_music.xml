@@ -364,7 +364,7 @@
     <string name="music_error_explore">"לא ניתן היה לטעון את גילוי."</string>
     <string name="music_error_category">"לא ניתן היה לפתוח את הקטגוריה."</string>
     <string name="music_home_quick_picks">"בחירות מהירות"</string>
-    <string name="music_home_quick_picks_sub">"תגליות חדשות לצד שירים שאתם אוהבים, רענן בכל יום"</string>
+    <string name="music_home_quick_picks_sub">"תגליות חדשות לצד שירים שאתם אוהבים"</string>
     <string name="music_home_jump_back">"חזרה למה שהפסקתם"</string>
     <string name="music_home_on_repeat">"בלופ"</string>
     <string name="music_home_on_repeat_sub">"השירים שהושמעו הכי הרבה החודש"</string>

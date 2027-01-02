@@ -319,7 +319,7 @@
         <item quantity="other">"%1$d faixas"</item>
     </plurals>
     <string name="music_home_quick_picks">"Escolhas rápidas"</string>
-    <string name="music_home_quick_picks_sub">"Novidades misturadas com músicas de que gosta, frescas todos os dias"</string>
+    <string name="music_home_quick_picks_sub">"Novidades e músicas de que gosta"</string>
     <string name="music_home_jump_back">"Retomar"</string>
     <string name="music_home_on_repeat">"Em repetição"</string>
     <string name="music_home_on_repeat_sub">"As músicas que mais ouviu este mês"</string>

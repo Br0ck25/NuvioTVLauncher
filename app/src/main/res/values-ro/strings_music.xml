@@ -364,7 +364,7 @@
     <string name="music_error_explore">"Explorează nu a putut fi încărcată."</string>
     <string name="music_error_category">"Categoria nu a putut fi deschisă."</string>
     <string name="music_home_quick_picks">"Alegeri rapide"</string>
-    <string name="music_home_quick_picks_sub">"Descoperiri noi amestecate cu melodii pe care le adori, proaspete zilnic"</string>
+    <string name="music_home_quick_picks_sub">"Descoperiri noi și melodii pe care le adori"</string>
     <string name="music_home_jump_back">"Reia de unde ai rămas"</string>
     <string name="music_home_on_repeat">"Pe repeat"</string>
     <string name="music_home_on_repeat_sub">"Melodiile redate cel mai mult luna aceasta"</string>

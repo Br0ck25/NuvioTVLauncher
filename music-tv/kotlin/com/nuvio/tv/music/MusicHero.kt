@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredHeight
 import androidx.compose.material.icons.Icons
@@ -57,6 +58,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
@@ -104,6 +106,8 @@ internal class MusicHeroState {
     /** Where Home's feed starts on the screen, and how far under that the hero's text ends: an upright phone's picture goes down to there. */
     var feedTop by mutableFloatStateOf(0f)
     var textEnd by mutableFloatStateOf(0f)
+    /** How far Home has scrolled, in pixels: an upright phone's picture goes up with the page. */
+    var scrolled by mutableIntStateOf(0)
 }
 
 /** The least the hero takes, where the first row leaves it little room. */
@@ -114,9 +118,10 @@ private val BACKDROP_HEIGHT = 420.dp
 /** The hero's picture, behind the whole of Home's first screen as on Nuvio's Home. */
 @Composable
 internal fun MusicHeroBackdrop(state: MusicHeroState) {
-    val alpha by animateFloatAsState(if (state.inView && state.pick != null) 1f else 0f, tween(220))
+    val upright = rememberIsMobileView()
+    val alpha by animateFloatAsState(if ((state.inView || upright) && state.pick != null) 1f else 0f, tween(220))
     val shown = Modifier.graphicsLayer { this.alpha = alpha }
-    if (rememberIsMobileView()) MusicUprightHeroPicture(state, shown)
+    if (upright) MusicUprightHeroPicture(state, shown)
     else MusicPhotoBackdrop(state.pick?.item?.thumbnailUrl, shown, whole = true)
 }
 
@@ -129,7 +134,7 @@ private fun MusicUprightHeroPicture(state: MusicHeroState, modifier: Modifier) {
     Box(Modifier.fillMaxSize().behindStatusBar().onGloballyPositioned { top = it.positionInRoot().y }.then(modifier)) {
         Crossfade(
             state.pick?.item?.thumbnailUrl,
-            Modifier.fillMaxWidth().height(tall).clipToBounds()
+            Modifier.fillMaxWidth().height(tall).offset { IntOffset(0, -state.scrolled.coerceAtMost(tall.roundToPx())) }.clipToBounds()
                 .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
                 .drawWithContent {
                     drawContent()

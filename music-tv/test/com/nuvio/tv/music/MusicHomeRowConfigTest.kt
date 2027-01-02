@@ -13,6 +13,13 @@ class MusicHomeRowConfigTest {
     }
 
     @Test
+    fun `quick picks come first, and your playlists after the mixes`() {
+        val rows = MusicHomeRowConfig().visibleRows()
+        assertEquals(MusicHomeRow.QUICK_PICKS, rows.first())
+        assertEquals(MusicHomeRow.PLAYLISTS, rows[rows.indexOf(MusicHomeRow.JUMP_BACK) + 1])
+    }
+
+    @Test
     fun `hidden rows are left out`() {
         val config = MusicHomeRowConfig(hidden = setOf(MusicHomeRow.QUICK_PICKS, MusicHomeRow.BECAUSE))
         val visible = config.visibleRows()

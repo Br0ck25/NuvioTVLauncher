@@ -364,7 +364,7 @@
     <string name="music_error_explore">"Δεν ήταν δυνατή η φόρτωση της Εξερεύνησης."</string>
     <string name="music_error_category">"Δεν ήταν δυνατό το άνοιγμα της κατηγορίας."</string>
     <string name="music_home_quick_picks">"Γρήγορες επιλογές"</string>
-    <string name="music_home_quick_picks_sub">"Νέα ευρήματα μαζί με αγαπημένα σας — ανανεώνονται κάθε μέρα"</string>
+    <string name="music_home_quick_picks_sub">"Νέα ευρήματα μαζί με αγαπημένα σας"</string>
     <string name="music_home_jump_back">"Συνεχίστε την ακρόαση"</string>
     <string name="music_home_on_repeat">"Σε επανάληψη"</string>
     <string name="music_home_on_repeat_sub">"Τα τραγούδια που ακούσατε περισσότερο αυτόν τον μήνα"</string>

@@ -363,7 +363,7 @@
     <string name="music_error_explore">"Không tải được trang Khám phá."</string>
     <string name="music_error_category">"Không mở được danh mục này."</string>
     <string name="music_home_quick_picks">"Chọn nhanh"</string>
-    <string name="music_home_quick_picks_sub">"Bài mới xen với bài bạn yêu thích — làm mới mỗi ngày"</string>
+    <string name="music_home_quick_picks_sub">"Bài mới xen với bài bạn yêu thích"</string>
     <string name="music_home_jump_back">"Nghe tiếp"</string>
     <string name="music_home_on_repeat">"Nghe lặp lại"</string>
     <string name="music_home_on_repeat_sub">"Những bài bạn nghe nhiều nhất tháng này"</string>

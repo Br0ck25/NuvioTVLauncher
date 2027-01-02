@@ -366,7 +366,7 @@
     <string name="music_error_explore">"Istraži nije bilo moguće učitati."</string>
     <string name="music_error_category">"Ovu kategoriju nije bilo moguće otvoriti."</string>
     <string name="music_home_quick_picks">"Brzi izbor"</string>
-    <string name="music_home_quick_picks_sub">"Nova otkrića uz pjesme koje voliš — svaki dan svježe"</string>
+    <string name="music_home_quick_picks_sub">"Nova otkrića uz pjesme koje voliš"</string>
     <string name="music_home_jump_back">"Vrati se slušanju"</string>
     <string name="music_home_on_repeat">"Stalno na repertoaru"</string>
     <string name="music_home_on_repeat_sub">"Pjesme koje si najviše slušao ovaj mjesec"</string>

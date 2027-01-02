@@ -365,7 +365,7 @@
     <string name="music_error_explore">"Kunne ikke laste inn Utforsk."</string>
     <string name="music_error_category">"Kunne ikke åpne kategorien."</string>
     <string name="music_home_quick_picks">"Hurtigvalg"</string>
-    <string name="music_home_quick_picks_sub">"Nye funn blandet med sanger du elsker – ferskt hver dag"</string>
+    <string name="music_home_quick_picks_sub">"Nye funn blandet med sanger du elsker"</string>
     <string name="music_home_jump_back">"Fortsett der du var"</string>
     <string name="music_home_on_repeat">"På repeat"</string>
     <string name="music_home_on_repeat_sub">"Sangene du har spilt mest denne måneden"</string>
