@@ -11,7 +11,12 @@
     <string name="live_tv_list_channel_no_lists">"Keine Listen gefunden. Installiere ein Add-on mit Katalogen oder erstelle eine Sammlung."</string>
     <string name="live_tv_list_channel_delete">"Sender löschen"</string>
     <string name="live_tv_list_channel_none">"Noch keine Listen-Sender"</string>
-    <string name="live_tv_list_channel_summary">"%1$d Listen"</string>
+    <plurals name="live_tv_list_channel_summary">
+        <item quantity="one">%1$d Liste</item>
+        <item quantity="other">%1$d Listen</item>
+    </plurals>
+    <string name="live_tv_list_channel_show">In Live TV anzeigen</string>
+    <string name="live_tv_list_channel_hidden">Nicht in Live TV</string>
     <string name="live_tv_list_finding">"Stream für %1$s wird gesucht…"</string>
     <string name="live_tv_list_torbox_wait">"Torbox lädt %1$s herunter…"</string>
     <string name="live_tv_list_unavailable_reason">"Dieser Sender konnte nicht abgespielt werden: %1$s"</string>

@@ -11,7 +11,12 @@
     <string name="live_tv_list_channel_no_lists">"பட்டியல்கள் இல்லை. கேட்டலாக் உள்ள ஆடானை நிறுவவும் அல்லது தொகுப்பை உருவாக்கவும்."</string>
     <string name="live_tv_list_channel_delete">"சேனலை நீக்கு"</string>
     <string name="live_tv_list_channel_none">"பட்டியல் சேனல்கள் இன்னும் இல்லை"</string>
-    <string name="live_tv_list_channel_summary">"%1$d பட்டியல்கள்"</string>
+    <plurals name="live_tv_list_channel_summary">
+        <item quantity="one">%1$d பட்டியல்</item>
+        <item quantity="other">%1$d பட்டியல்கள்</item>
+    </plurals>
+    <string name="live_tv_list_channel_show">நேரலை டிவியில் காட்டு</string>
+    <string name="live_tv_list_channel_hidden">நேரலை டிவியில் இல்லை</string>
     <string name="live_tv_list_finding">"%1$s-க்கான ஸ்ட்ரீமைத் தேடுகிறது…"</string>
     <string name="live_tv_list_torbox_wait">"Torbox %1$s-ஐப் பதிவிறக்குகிறது…"</string>
     <string name="live_tv_list_unavailable_reason">"இந்த சேனலை இயக்க முடியவில்லை: %1$s"</string>

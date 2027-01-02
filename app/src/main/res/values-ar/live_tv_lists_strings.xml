@@ -11,7 +11,16 @@
     <string name="live_tv_list_channel_no_lists">"لم يتم العثور على قوائم. ثبّت إضافة تحتوي على كتالوجات أو أنشئ مجموعة."</string>
     <string name="live_tv_list_channel_delete">"حذف القناة"</string>
     <string name="live_tv_list_channel_none">"لا توجد قنوات قوائم بعد"</string>
-    <string name="live_tv_list_channel_summary">"%1$d قوائم"</string>
+    <plurals name="live_tv_list_channel_summary">
+        <item quantity="zero">%1$d قوائم</item>
+        <item quantity="one">قائمة واحدة (%1$d)</item>
+        <item quantity="two">قائمتان (%1$d)</item>
+        <item quantity="few">%1$d قوائم</item>
+        <item quantity="many">%1$d قائمة</item>
+        <item quantity="other">%1$d قائمة</item>
+    </plurals>
+    <string name="live_tv_list_channel_show">إظهار في البث المباشر</string>
+    <string name="live_tv_list_channel_hidden">ليست في البث المباشر</string>
     <string name="live_tv_list_finding">"جارٍ البحث عن بث لـ %1$s…"</string>
     <string name="live_tv_list_torbox_wait">"يقوم Torbox بتنزيل %1$s…"</string>
     <string name="live_tv_list_unavailable_reason">"تعذّر تشغيل هذه القناة: %1$s"</string>

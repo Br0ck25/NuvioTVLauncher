@@ -3,6 +3,7 @@
     <string name="discover_premix_word">Kanalet</string>
     <string name="discover_premix_kind">Kanal i gatshëm</string>
     <string name="discover_premix_own">Krijo kanalin tënd</string>
+    <string name="discover_premix_from_lists">Nga listat e tua</string>
     <string name="discover_premix_saved">U ruajt</string>
     <string name="discover_premix_adjust">Rregullo</string>
     <string name="discover_premix_and_more">%1$s dhe më shumë</string>

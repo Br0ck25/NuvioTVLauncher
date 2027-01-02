@@ -11,7 +11,14 @@
     <string name="live_tv_list_channel_no_lists">"Sąrašų nerasta. Įdiekite priedą su katalogais arba sukurkite kolekciją."</string>
     <string name="live_tv_list_channel_delete">"Ištrinti kanalą"</string>
     <string name="live_tv_list_channel_none">"Sąrašų kanalų dar nėra"</string>
-    <string name="live_tv_list_channel_summary">"Sąrašų: %1$d"</string>
+    <plurals name="live_tv_list_channel_summary">
+        <item quantity="one">%1$d sąrašas</item>
+        <item quantity="few">%1$d sąrašai</item>
+        <item quantity="many">%1$d sąrašo</item>
+        <item quantity="other">%1$d sąrašų</item>
+    </plurals>
+    <string name="live_tv_list_channel_show">Rodyti tiesioginėje TV</string>
+    <string name="live_tv_list_channel_hidden">Nerodomas tiesioginėje TV</string>
     <string name="live_tv_list_finding">"Ieškoma srauto: %1$s…"</string>
     <string name="live_tv_list_torbox_wait">"Torbox atsisiunčia %1$s…"</string>
     <string name="live_tv_list_unavailable_reason">"Nepavyko paleisti šio kanalo: %1$s"</string>

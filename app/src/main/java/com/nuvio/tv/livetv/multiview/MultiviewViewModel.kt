@@ -9,6 +9,7 @@ import com.nuvio.tv.livetv.data.LiveTvPreferences
 import com.nuvio.tv.livetv.data.LiveTvRepository
 import com.nuvio.tv.livetv.model.ChannelGroup
 import com.nuvio.tv.livetv.model.EpgProgram
+import com.nuvio.tv.livetv.lists.isListChannelUrl
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.livetv.model.LiveUserState
@@ -81,7 +82,8 @@ class MultiviewViewModel @Inject constructor(
         ParentalControls.unlocked,
     ) { channels, user, settings, _ ->
         // Favorites, Recently Watched and All channels are always offered here, even if hidden in the guide.
-        PickerInput(channels, user, settings.copy(showFavoritesGroup = true, showRecentGroup = true, showAllChannelsGroup = true))
+        // A channel made from lists or in Discover has no link of its own, so a pane can't play it.
+        PickerInput(channels.filterNot { it.url.isListChannelUrl() }, user, settings.copy(showFavoritesGroup = true, showRecentGroup = true, showAllChannelsGroup = true))
     }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     /**

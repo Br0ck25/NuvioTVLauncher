@@ -22,6 +22,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -96,7 +97,10 @@ internal fun ListChannelsDialog(onDismiss: () -> Unit) {
             items(channels, key = { it.id }) { channel ->
                 SettingsActionRow(
                     title = channel.name,
-                    subtitle = stringResource(R.string.live_tv_list_channel_summary, channel.refs.size), // Under the name: beside it, a phone broke the name mid-word
+                    subtitle = listOfNotNull(
+                        pluralStringResource(R.plurals.live_tv_list_channel_summary, channel.refs.size, channel.refs.size),
+                        if (channel.shown) null else stringResource(R.string.live_tv_list_channel_hidden)
+                    ).joinToString(" • "), // Under the name: beside it, a phone broke the name mid-word
                     onClick = { editing = channel },
                     modifier = jumps.item(first = false)
                 )
@@ -113,6 +117,7 @@ private fun ColumnScope.ListChannelEditor(initial: ListChannel, onDone: () -> Un
     val context = LocalContext.current
     var name by remember { mutableStateOf(initial.name) }
     var picked by remember { mutableStateOf(initial.refs) }
+    var shown by remember { mutableStateOf(initial.shown) }
     // null while they are found: addon catalogs, collection folders and library lists.
     val available by produceState<List<ListRef>?>(null) { value = runCatching { ListChannels.availableLists() }.getOrDefault(emptyList()) }
     val saveFocus = remember { FocusRequester() }
@@ -126,7 +131,7 @@ private fun ColumnScope.ListChannelEditor(initial: ListChannel, onDone: () -> Un
     // Typing is optional: with no name, the channel takes the name of its first list.
     val save: () -> Unit = {
         val finalName = name.trim().ifBlank { picked.firstOrNull()?.title?.substringBefore(" · ")?.trim().orEmpty() }
-        if (initial.id.isEmpty()) ListChannels.create(finalName, picked) else ListChannels.save(initial.copy(name = finalName, refs = picked))
+        if (initial.id.isEmpty()) ListChannels.create(finalName, picked, shown) else ListChannels.save(initial.copy(name = finalName, refs = picked, shown = shown))
         onDone()
     }
     val canSave = picked.isNotEmpty()
@@ -137,6 +142,7 @@ private fun ColumnScope.ListChannelEditor(initial: ListChannel, onDone: () -> Un
         placeholder = stringResource(R.string.live_tv_list_channel_name_hint),
         focusRequester = field
     )
+    SettingsToggleRow(title = stringResource(R.string.live_tv_list_channel_show), subtitle = null, checked = shown, onToggle = { shown = !shown })
     Text(
         text = stringResource(R.string.live_tv_list_channel_lists_heading),
         style = MaterialTheme.typography.bodySmall,

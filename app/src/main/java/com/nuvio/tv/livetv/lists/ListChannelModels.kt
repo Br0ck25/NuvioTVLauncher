@@ -49,6 +49,12 @@ sealed interface ListRef {
     data class Library(val listKey: String, override val title: String) : ListRef {
         override val key: String get() = "l|$listKey"
     }
+
+    /** A channel made in Discover. [source] stands for its shows and how it picks: a change of those is another schedule. */
+    @Immutable
+    data class Mix(val mixId: String, val source: String, override val title: String) : ListRef {
+        override val key: String get() = "m|$mixId|$source"
+    }
 }
 
 /**
@@ -60,6 +66,8 @@ data class ListChannel(
     val name: String,
     val refs: List<ListRef>,
     val seed: Long,
+    /** In Live TV, with a schedule; off, it is only kept. */
+    val shown: Boolean = true,
 )
 
 /** One scheduled programme of a list channel: what plays between [startMs] and [endMs]. */
@@ -95,10 +103,14 @@ data class ListChannelState(
 internal class ListChannelStore(context: Context, profileId: Int) {
     private val prefs = context.applicationContext.getSharedPreferences("live_tv_list_channels_$profileId", Context.MODE_PRIVATE)
 
-    fun channels(): List<ListChannel> = runCatching {
-        val array = JSONArray(prefs.getString(KEY_CHANNELS, "[]"))
-        (0 until array.length()).mapNotNull { array.optJSONObject(it)?.toChannel() }
-    }.getOrDefault(emptyList())
+    fun channels(): List<ListChannel> = parseDefinitions(prefs.getString(KEY_CHANNELS, "[]").orEmpty()).orEmpty()
+
+    /** The channels from Discover as they were last in Live TV, so they are there at once and a change since is seen. */
+    fun mixChannels(): List<ListChannel> = parseDefinitions(prefs.getString(KEY_MIX_CHANNELS, "[]").orEmpty()).orEmpty()
+
+    fun saveMixChannels(channels: List<ListChannel>) {
+        prefs.edit().putString(KEY_MIX_CHANNELS, definitionsJson(channels)).apply()
+    }
 
     /** The channels the viewer made, as the JSON Drive and cloud sync carry. */
     fun definitionsJson(channels: List<ListChannel>): String {
@@ -114,9 +126,7 @@ internal class ListChannelStore(context: Context, profileId: Int) {
     }.getOrNull()
 
     fun saveChannels(channels: List<ListChannel>) {
-        val array = JSONArray()
-        channels.forEach { array.put(it.toJson()) }
-        prefs.edit().putString(KEY_CHANNELS, array.toString()).apply()
+        prefs.edit().putString(KEY_CHANNELS, definitionsJson(channels)).apply()
     }
 
     fun slots(channelId: String): List<ListSlot> = runCatching {
@@ -170,11 +180,12 @@ internal class ListChannelStore(context: Context, profileId: Int) {
     private fun ListChannel.toJson() = JSONObject()
         .put("id", id).put("name", name).put("seed", seed)
         .put("refs", JSONArray().also { array -> refs.forEach { array.put(it.toJson()) } })
+        .apply { if (!shown) put("shown", false) }
 
     private fun JSONObject.toChannel(): ListChannel? {
         val id = optString("id").ifBlank { return null }
         val refs = optJSONArray("refs")?.let { array -> (0 until array.length()).mapNotNull { array.optJSONObject(it)?.toRef() } }.orEmpty()
-        return ListChannel(id, optString("name"), refs, optLong("seed"))
+        return ListChannel(id, optString("name"), refs, optLong("seed"), optBoolean("shown", true))
     }
 
     private fun ListRef.toJson(): JSONObject = when (this) {
@@ -182,17 +193,20 @@ internal class ListChannelStore(context: Context, profileId: Int) {
             .put("catalog", catalogId).apply { genre?.let { put("genre", it) } }
         is ListRef.Folder -> JSONObject().put("k", "f").put("title", title).put("collection", collectionId).put("folder", folderId)
         is ListRef.Library -> JSONObject().put("k", "l").put("title", title).put("list", listKey)
+        is ListRef.Mix -> JSONObject().put("k", "m").put("title", title).put("mix", mixId).put("source", source)
     }
 
     private fun JSONObject.toRef(): ListRef? = when (optString("k")) {
         "c" -> ListRef.Catalog(optString("addon"), optString("type"), optString("catalog"), optString("title"), optString("genre").ifBlank { null })
         "f" -> ListRef.Folder(optString("collection"), optString("folder"), optString("title"))
         "l" -> ListRef.Library(optString("list"), optString("title"))
+        "m" -> ListRef.Mix(optString("mix"), optString("source"), optString("title"))
         else -> null
     }
 
     private companion object {
         const val KEY_CHANNELS = "channels"
+        const val KEY_MIX_CHANNELS = "mix_channels"
         const val KEY_SLOTS = "slots_"
         const val KEY_STATE = "state_"
         const val KEY_DEVICE = "device"

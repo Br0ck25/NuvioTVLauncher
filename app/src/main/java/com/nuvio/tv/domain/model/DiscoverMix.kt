@@ -54,7 +54,9 @@ data class DiscoverMix(
     /** The ready-made mix this one was saved from, so Discover can show it as saved. */
     val savedFrom: String? = null,
     /** Which version of the rules filled this mix; a kept one from older rules is filled again. */
-    val rules: Int = 0
+    val rules: Int = 0,
+    /** Also a channel in Live TV (livetv/lists). */
+    val liveTv: Boolean = false
 ) {
     val readyMade: Boolean get() = id.startsWith(DiscoverMixes.READY_PREFIX)
 

@@ -11,7 +11,12 @@
     <string name="live_tv_list_channel_no_lists">"कोई लिस्ट नहीं मिली। कैटलॉग वाला ऐड-ऑन इंस्टॉल करें या कोई कलेक्शन बनाएँ।"</string>
     <string name="live_tv_list_channel_delete">"चैनल हटाएँ"</string>
     <string name="live_tv_list_channel_none">"अभी कोई लिस्ट चैनल नहीं है"</string>
-    <string name="live_tv_list_channel_summary">"%1$d लिस्ट"</string>
+    <plurals name="live_tv_list_channel_summary">
+        <item quantity="one">%1$d लिस्ट</item>
+        <item quantity="other">%1$d लिस्ट</item>
+    </plurals>
+    <string name="live_tv_list_channel_show">लाइव टीवी में दिखाएँ</string>
+    <string name="live_tv_list_channel_hidden">लाइव टीवी में नहीं</string>
     <string name="live_tv_list_finding">"%1$s के लिए स्ट्रीम ढूँढी जा रही है…"</string>
     <string name="live_tv_list_torbox_wait">"Torbox %1$s डाउनलोड कर रहा है…"</string>
     <string name="live_tv_list_unavailable_reason">"यह चैनल नहीं चल सका: %1$s"</string>

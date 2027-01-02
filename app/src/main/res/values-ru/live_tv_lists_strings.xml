@@ -11,7 +11,14 @@
     <string name="live_tv_list_channel_no_lists">"Списки не найдены. Установите аддон с каталогами или создайте коллекцию."</string>
     <string name="live_tv_list_channel_delete">"Удалить канал"</string>
     <string name="live_tv_list_channel_none">"Каналов из списков пока нет"</string>
-    <string name="live_tv_list_channel_summary">"Списков: %1$d"</string>
+    <plurals name="live_tv_list_channel_summary">
+        <item quantity="one">%1$d список</item>
+        <item quantity="few">%1$d списка</item>
+        <item quantity="many">%1$d списков</item>
+        <item quantity="other">%1$d списка</item>
+    </plurals>
+    <string name="live_tv_list_channel_show">Показывать в прямом эфире</string>
+    <string name="live_tv_list_channel_hidden">Нет в прямом эфире</string>
     <string name="live_tv_list_finding">"Ищем поток для %1$s…"</string>
     <string name="live_tv_list_torbox_wait">"Torbox скачивает %1$s…"</string>
     <string name="live_tv_list_unavailable_reason">"Не удалось включить этот канал: %1$s"</string>

@@ -112,6 +112,7 @@ fun DiscoverMixScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     val gone by viewModel.gone.collectAsStateWithLifecycle()
     val pickSources by viewModel.pickSources.collectAsStateWithLifecycle()
+    val liveTv by viewModel.liveTv.collectAsStateWithLifecycle()
     val savedAs by viewModel.savedAs.collectAsStateWithLifecycle()
     var choosing by remember { mutableStateOf(false) }
     var editing by remember { mutableStateOf(false) }
@@ -236,6 +237,7 @@ fun DiscoverMixScreen(
                         if (choosing) MixOptionsMenu(
                             mix = current,
                             pickSources = pickSources,
+                            liveTv = liveTv,
                             viewModel = viewModel,
                             onAdjust = { recipe -> open(OPTIONS) { onAdjust(recipe) } },
                             onEdit = { editing = true },
@@ -603,6 +605,7 @@ private fun MixCircle(
 private fun MixOptionsMenu(
     mix: DiscoverMix,
     pickSources: Boolean,
+    liveTv: Boolean,
     viewModel: DiscoverMixViewModel,
     onAdjust: (recipe: String) -> Unit,
     onEdit: () -> Unit,
@@ -620,6 +623,7 @@ private fun MixOptionsMenu(
         )
         NuvioMenuRow(label = stringResource(R.string.discover_mixes_keep_playing), value = value(mix.keepPlaying), onClick = { viewModel.setKeepPlaying(!mix.keepPlaying) })
         NuvioMenuRow(label = stringResource(R.string.discover_mixes_pick_sources), value = value(pickSources), onClick = { viewModel.setPickSources(!pickSources) })
+        NuvioMenuRow(label = stringResource(R.string.live_tv_list_channel_show), value = value(liveTv), onClick = { viewModel.setLiveTv(!liveTv) })
         if (!mix.readyMade) {
             NuvioMenuRow(label = stringResource(R.string.discover_mixes_edit), onClick = { onDismiss(); onEdit() })
         } else mix.recipe?.takeIf { DiscoverMixRecipe.decode(it) != null }?.let { recipe ->

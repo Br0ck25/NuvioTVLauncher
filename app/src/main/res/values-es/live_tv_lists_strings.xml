@@ -11,7 +11,13 @@
     <string name="live_tv_list_channel_no_lists">"No se encontraron listas. Instala un complemento con catálogos o crea una colección."</string>
     <string name="live_tv_list_channel_delete">"Eliminar canal"</string>
     <string name="live_tv_list_channel_none">"Aún no hay canales de listas"</string>
-    <string name="live_tv_list_channel_summary">"%1$d listas"</string>
+    <plurals name="live_tv_list_channel_summary">
+        <item quantity="one">%1$d lista</item>
+        <item quantity="many">%1$d listas</item>
+        <item quantity="other">%1$d listas</item>
+    </plurals>
+    <string name="live_tv_list_channel_show">Mostrar en TV en directo</string>
+    <string name="live_tv_list_channel_hidden">No está en TV en directo</string>
     <string name="live_tv_list_finding">"Buscando una fuente para %1$s…"</string>
     <string name="live_tv_list_torbox_wait">"Torbox está descargando %1$s…"</string>
     <string name="live_tv_list_unavailable_reason">"No se pudo reproducir este canal: %1$s"</string>

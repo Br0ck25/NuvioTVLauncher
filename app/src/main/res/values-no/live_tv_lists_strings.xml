@@ -11,7 +11,12 @@
     <string name="live_tv_list_channel_no_lists">"Fant ingen lister. Installer et tillegg med kataloger, eller lag en samling."</string>
     <string name="live_tv_list_channel_delete">"Slett kanal"</string>
     <string name="live_tv_list_channel_none">"Ingen listekanaler ennå"</string>
-    <string name="live_tv_list_channel_summary">"%1$d lister"</string>
+    <plurals name="live_tv_list_channel_summary">
+        <item quantity="one">%1$d liste</item>
+        <item quantity="other">%1$d lister</item>
+    </plurals>
+    <string name="live_tv_list_channel_show">Vis i direkte-TV</string>
+    <string name="live_tv_list_channel_hidden">Ikke i direkte-TV</string>
     <string name="live_tv_list_finding">"Finner en strøm for %1$s…"</string>
     <string name="live_tv_list_torbox_wait">"Torbox laster ned %1$s…"</string>
     <string name="live_tv_list_unavailable_reason">"Kunne ikke spille denne kanalen: %1$s"</string>

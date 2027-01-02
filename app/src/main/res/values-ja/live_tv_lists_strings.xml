@@ -11,7 +11,11 @@
     <string name="live_tv_list_channel_no_lists">"リストが見つかりません。カタログのあるアドオンをインストールするか、コレクションを作成してください。"</string>
     <string name="live_tv_list_channel_delete">"チャンネルを削除"</string>
     <string name="live_tv_list_channel_none">"リストチャンネルはまだありません"</string>
-    <string name="live_tv_list_channel_summary">"%1$d件のリスト"</string>
+    <plurals name="live_tv_list_channel_summary">
+        <item quantity="other">%1$d件のリスト</item>
+    </plurals>
+    <string name="live_tv_list_channel_show">ライブTVに表示</string>
+    <string name="live_tv_list_channel_hidden">ライブTVに非表示</string>
     <string name="live_tv_list_finding">"%1$sのストリームを探しています…"</string>
     <string name="live_tv_list_torbox_wait">"Torboxが%1$sをダウンロード中…"</string>
     <string name="live_tv_list_unavailable_reason">"このチャンネルを再生できませんでした：%1$s"</string>

@@ -11,7 +11,11 @@
     <string name="live_tv_list_channel_no_lists">"Không tìm thấy danh sách nào. Hãy cài một tiện ích có danh mục hoặc tạo bộ sưu tập."</string>
     <string name="live_tv_list_channel_delete">"Xóa kênh"</string>
     <string name="live_tv_list_channel_none">"Chưa có kênh danh sách nào"</string>
-    <string name="live_tv_list_channel_summary">"%1$d danh sách"</string>
+    <plurals name="live_tv_list_channel_summary">
+        <item quantity="other">%1$d danh sách</item>
+    </plurals>
+    <string name="live_tv_list_channel_show">Hiện trong TV trực tiếp</string>
+    <string name="live_tv_list_channel_hidden">Không có trong TV trực tiếp</string>
     <string name="live_tv_list_finding">"Đang tìm luồng phát cho %1$s…"</string>
     <string name="live_tv_list_torbox_wait">"Torbox đang tải %1$s…"</string>
     <string name="live_tv_list_unavailable_reason">"Không phát được kênh này: %1$s"</string>

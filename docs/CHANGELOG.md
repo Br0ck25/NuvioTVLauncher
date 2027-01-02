@@ -59,6 +59,10 @@ Everything since 1.3.0-beta.4.
 - The Classic sidebar is only as wide as its longest name when it opens, as the Modern one is.
 - Themes & Look: the line round what changed in a preview moves with it, and goes as fast as the rest.
 - Material theme: each page picks one colour from the pictures it opens with and keeps it. It no longer changes with every video or title you highlight.
+- Discover, Channels: From Your Lists makes a channel from your Home rows, collection folders and library lists, as List Channels in Live TV settings does. Both open the same channels.
+- Channels you make in Discover can be in Live TV too: turn on Show in Live TV in the channel's Options, or hold OK on it in Home's Channels row. They play their episodes in a random order, one after another, and have a schedule in the TV Guide. Channels made from lists have the same switch, and it syncs to your other devices. (Asked for by goodfella333.)
+- Live TV settings: the number beside List Channels is right as soon as you make or delete one, one list reads "1 list", and Movie and Series in the names of your lists have a capital.
+- Multiview: channels made from lists are no longer offered, as they can't play there.
 
 ## 1.3.0-beta.4
 

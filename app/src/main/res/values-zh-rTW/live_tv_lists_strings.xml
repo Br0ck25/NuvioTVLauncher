@@ -11,7 +11,11 @@
     <string name="live_tv_list_channel_no_lists">"找不到清單。請安裝含目錄的擴充套件，或建立一個收藏。"</string>
     <string name="live_tv_list_channel_delete">"刪除頻道"</string>
     <string name="live_tv_list_channel_none">"尚無清單頻道"</string>
-    <string name="live_tv_list_channel_summary">"%1$d 個清單"</string>
+    <plurals name="live_tv_list_channel_summary">
+        <item quantity="other">%1$d 個清單</item>
+    </plurals>
+    <string name="live_tv_list_channel_show">在電視直播中顯示</string>
+    <string name="live_tv_list_channel_hidden">不在電視直播中</string>
     <string name="live_tv_list_finding">"正在為 %1$s 尋找串流…"</string>
     <string name="live_tv_list_torbox_wait">"Torbox 正在下載 %1$s…"</string>
     <string name="live_tv_list_unavailable_reason">"無法播放此頻道：%1$s"</string>

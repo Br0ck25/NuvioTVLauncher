@@ -423,6 +423,25 @@ class DiscoverPagesTest {
         compose.onNodeWithText("Create Your Own Channel").assertIsFocused()
         val own = compose.onNodeWithText("Create Your Own Channel").getUnclippedBoundsInRoot()
         assertTrue("$own", own.right <= 960.dp && own.top > named("Play").getUnclippedBoundsInRoot().bottom)
+        press(Key.DirectionRight)
+        val lists = compose.onNodeWithText("From Your Lists")
+        lists.assertIsFocused()
+        settle(10)
+        assertTrue("${lists.getUnclippedBoundsInRoot()}", lists.getUnclippedBoundsInRoot().right <= 960.dp)
+        press(Key.DirectionCenter)
+        settle(10)
+        compose.onNodeWithText("New List Channel").assertIsFocused()
+        tablet.picture(compose, "tv-channels-lists")
+        compose.mainClock.autoAdvance = false // The name box has the cursor, which never stops blinking
+        press(Key.DirectionCenter)
+        settle(10)
+        compose.onNodeWithText("Show in Live TV").assertExists()
+        tablet.picture(compose, "tv-channels-lists-new")
+        compose.assertNothingCutOff { settle() }
+        press(Key.Back); settle(10)
+        compose.mainClock.autoAdvance = true
+        press(Key.Back); settle(10)
+        lists.assertIsFocused()
         press(Key.DirectionUp)
         named("Play").assertIsFocused()
     }

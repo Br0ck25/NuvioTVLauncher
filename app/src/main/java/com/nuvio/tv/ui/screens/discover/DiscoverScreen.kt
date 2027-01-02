@@ -185,6 +185,7 @@ fun DiscoverScreen(
     var confirmFresh by rememberSaveable { mutableStateOf(false) }
     var mixesOpen by rememberSaveable { mutableStateOf(startOnMixes) }
     var mixesOpened by remember { mutableStateOf(false) }
+    var listChannelsOpen by remember { mutableStateOf(false) }
     if (mixesOpen) mixesOpened = true
     val readyModel = if (mixesOpened) hiltViewModel<DiscoverReadyMixesViewModel>() else null
     val readyState = readyModel?.state?.collectAsStateWithLifecycle()?.value
@@ -399,8 +400,10 @@ fun DiscoverScreen(
                     focus = ::focus,
                     entry = entry,
                     onTab = readyModel::focusTab,
-                    onOwn = { onMixOwn(if (state.kids) com.nuvio.tv.core.discover.DiscoverMixRecipe(family = true).encode() else null) }
+                    onOwn = { onMixOwn(if (state.kids) com.nuvio.tv.core.discover.DiscoverMixRecipe(family = true).encode() else null) },
+                    onLists = if (state.kids) null else { { listChannelsOpen = true } } // Lists know no age limit
                 )
+                if (listChannelsOpen) com.nuvio.tv.ui.screens.settings.ListChannelsDialog(onDismiss = { listChannelsOpen = false })
                 DiscoverReadyTiles(readyState, stripHeight, ::focus, entry, onFocusMix = readyModel::focusMix, onOpen = open)
                 DiscoverReadyFirstFocus(readyState, viewModel.focusKey, entry)
                 DiscoverReadyAfterRetry(readyState, viewModel.focusKey, entry)

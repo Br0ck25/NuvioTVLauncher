@@ -11,7 +11,12 @@
     <string name="live_tv_list_channel_no_lists">"Geen lijsten gevonden. Installeer een add-on met catalogi of maak een collectie."</string>
     <string name="live_tv_list_channel_delete">"Zender verwijderen"</string>
     <string name="live_tv_list_channel_none">"Nog geen lijstzenders"</string>
-    <string name="live_tv_list_channel_summary">"%1$d lijsten"</string>
+    <plurals name="live_tv_list_channel_summary">
+        <item quantity="one">%1$d lijst</item>
+        <item quantity="other">%1$d lijsten</item>
+    </plurals>
+    <string name="live_tv_list_channel_show">Tonen in Live TV</string>
+    <string name="live_tv_list_channel_hidden">Niet in Live TV</string>
     <string name="live_tv_list_finding">"Stream zoeken voor %1$s…"</string>
     <string name="live_tv_list_torbox_wait">"Torbox downloadt %1$s…"</string>
     <string name="live_tv_list_unavailable_reason">"Kan deze zender niet afspelen: %1$s"</string>

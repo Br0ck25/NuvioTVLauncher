@@ -107,6 +107,10 @@ class DiscoverMixViewModel @Inject constructor(
     val mix: StateFlow<DiscoverMix?> = store.observeAny(profileId).map { mixes -> mixes.firstOrNull { it.id == mixId }?.let { ready.fittingLimit(it) } }
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
+    /** Whether this channel is in Live TV too; for a premade one, whether the viewer's own copy of it is. */
+    val liveTv: StateFlow<Boolean> = allMixes.map { mixes -> mixes.any { it.liveTv && (it.id == mixId || it.savedFrom == mixId) } }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
     private val _state = MutableStateFlow(DiscoverMixUiState())
     val state: StateFlow<DiscoverMixUiState> = _state.asStateFlow()
 
@@ -142,6 +146,18 @@ class DiscoverMixViewModel @Inject constructor(
         val current = mix.value ?: return
         if (!current.readyMade || _savedAs.value != null) return
         viewModelScope.launch { _savedAs.value = store.saveCopy(current).id }
+    }
+
+    /** A premade channel changes each week and stays on this device, so the one in Live TV is the viewer's own copy. */
+    fun setLiveTv(on: Boolean) {
+        val current = mix.value ?: return
+        viewModelScope.launch {
+            val own = allMixes.value.filter { if (current.readyMade) it.savedFrom == mixId else it.id == mixId }
+            when {
+                own.isNotEmpty() -> (if (on) own.take(1) else own).forEach { mine -> store.update(mine.id) { it.copy(liveTv = on) } }
+                on -> _savedAs.value = store.saveCopy(current.copy(liveTv = true)).id
+            }
+        }
     }
 
     /** Only the chosen episodes of each show, for a mix that keeps to a list. */

@@ -90,12 +90,15 @@ class DiscoverMixScreenTest {
     private val state = MutableStateFlow(DiscoverMixUiState(loading = false, pick = episode(0), coming = (1..6).map(::episode)))
     private val sources = MutableStateFlow(true)
     private val saved = MutableStateFlow<String?>(null)
+    private val liveTv = MutableStateFlow(false)
     private val model = mockk<DiscoverMixViewModel>(relaxed = true).also { model ->
         every { model.mix } returns mix
         every { model.state } returns state
         every { model.gone } returns MutableStateFlow(false)
         every { model.pickSources } returns sources
         every { model.savedAs } returns saved
+        every { model.liveTv } returns liveTv
+        every { model.setLiveTv(any()) } answers { liveTv.value = firstArg() }
         every { model.start } returns emptyFlow()
         every { model.stop() } answers { state.update { it.copy(countdown = null) } }
         every { model.setKeepPlaying(any()) } answers { mix.update { it?.copy(keepPlaying = firstArg()) } }
@@ -174,7 +177,9 @@ class DiscoverMixScreenTest {
         compose.onNodeWithText("Unwatched Only").assertIsFocused()
         press(Key.DirectionDown); press(Key.DirectionCenter)
         verify { model.setKeepPlaying(false) }
-        compose.onNodeWithText("Off").assertExists()
+        compose.onNode(androidx.compose.ui.test.hasText("Keep Playing") and androidx.compose.ui.test.hasText("Off")).assertExists()
+        press(Key.DirectionDown, 2); compose.onNodeWithText("Show in Live TV").assertIsFocused()
+        press(Key.DirectionCenter); assertTrue(liveTv.value)
         compose.assertNothingCutOff { settle() }
         press(Key.DirectionDown, 4); compose.onNodeWithText("Adjust Channel").assertIsFocused()
         press(Key.DirectionCenter); settle()

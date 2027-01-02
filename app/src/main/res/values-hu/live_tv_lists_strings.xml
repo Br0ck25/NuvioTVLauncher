@@ -11,7 +11,12 @@
     <string name="live_tv_list_channel_no_lists">"Nincsenek listák. Telepíts egy katalógusos kiegészítőt, vagy készíts gyűjteményt."</string>
     <string name="live_tv_list_channel_delete">"Csatorna törlése"</string>
     <string name="live_tv_list_channel_none">"Még nincsenek listacsatornák"</string>
-    <string name="live_tv_list_channel_summary">"%1$d lista"</string>
+    <plurals name="live_tv_list_channel_summary">
+        <item quantity="one">%1$d lista</item>
+        <item quantity="other">%1$d lista</item>
+    </plurals>
+    <string name="live_tv_list_channel_show">Megjelenítés az Élő TV-ben</string>
+    <string name="live_tv_list_channel_hidden">Nincs az Élő TV-ben</string>
     <string name="live_tv_list_finding">"Stream keresése: %1$s…"</string>
     <string name="live_tv_list_torbox_wait">"A Torbox letölti: %1$s…"</string>
     <string name="live_tv_list_unavailable_reason">"Nem sikerült lejátszani ezt a csatornát: %1$s"</string>

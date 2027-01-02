@@ -80,11 +80,12 @@ class DiscoverMixViewModelTest {
         keepPlaying: Boolean = true,
         seenEverything: Boolean = false,
         shows: List<DiscoverMixShow> = listOf(show),
-        fits: (String) -> Boolean = { true }
+        fits: (String) -> Boolean = { true },
+        id: String = "m",
+        mixes: List<DiscoverMix> = listOf(DiscoverMix("m", "Mix", shows, keepPlaying = keepPlaying))
     ): DiscoverMixViewModel {
         val store = mockk<DiscoverMixStore>(relaxed = true)
-        val mixes = listOf(DiscoverMix("m", "Mix", shows, keepPlaying = keepPlaying))
-        every { store.observe(profile) } returns flowOf(mixes)
+        every { store.observe(profile) } returns flowOf(mixes.filterNot { it.readyMade })
         every { store.observeAny(profile) } returns flowOf(mixes)
         every { store.observeNoSources(profile) } returns flowOf(emptySet())
         lastStore = store
@@ -108,10 +109,40 @@ class DiscoverMixViewModelTest {
             val mix = firstArg<DiscoverMix>()
             mix.copy(shows = mix.shows.filter { fits(it.id) })
         }
-        return DiscoverMixViewModel(SavedStateHandle(mapOf("mixId" to "m")), store, library, suggestions, session, profiles, settings, ready, layout)
+        return DiscoverMixViewModel(SavedStateHandle(mapOf("mixId" to id)), store, library, suggestions, session, profiles, settings, ready, layout)
     }
 
     private lateinit var lastStore: DiscoverMixStore
+
+    @Test
+    fun `a channel of the viewer's own goes in Live TV itself`() = runTest(mainDispatcherRule.dispatcher) {
+        val out = viewModel()
+        runCurrent()
+        assertEquals(false, out.liveTv.value)
+        out.setLiveTv(true)
+        runCurrent()
+        coVerify { lastStore.update("m", match { it(DiscoverMix("m", "Mix")).liveTv }) }
+        coVerify(exactly = 0) { lastStore.saveCopy(any()) }
+    }
+
+    @Test
+    fun `a premade channel goes in Live TV as one saved copy`() = runTest(mainDispatcherRule.dispatcher) {
+        val premade = DiscoverMix("ready_x", "Sitcoms", listOf(show), recipe = "r")
+        val first = viewModel(id = "ready_x", mixes = listOf(premade))
+        coEvery { lastStore.saveCopy(any()) } answers { firstArg<DiscoverMix>().copy(id = "copy") }
+        runCurrent()
+        first.setLiveTv(true)
+        runCurrent()
+        coVerify(exactly = 1) { lastStore.saveCopy(match { it.liveTv }) }
+
+        val again = viewModel(id = "ready_x", mixes = listOf(premade, DiscoverMix("copy", "Sitcoms", listOf(show), savedFrom = "ready_x", liveTv = true)))
+        runCurrent()
+        assertTrue(again.liveTv.value)
+        again.setLiveTv(false)
+        runCurrent()
+        coVerify { lastStore.update("copy", match { !it(DiscoverMix("copy", "S", liveTv = true)).liveTv }) }
+        coVerify(exactly = 0) { lastStore.saveCopy(any()) }
+    }
 
     @Test
     fun `a mix with nothing left offers shows, and only then`() = runTest(mainDispatcherRule.dispatcher) {

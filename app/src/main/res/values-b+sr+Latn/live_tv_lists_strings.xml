@@ -11,7 +11,13 @@
     <string name="live_tv_list_channel_no_lists">"Nema pronađenih lista. Instaliraj dodatak sa katalozima ili napravi kolekciju."</string>
     <string name="live_tv_list_channel_delete">"Izbriši kanal"</string>
     <string name="live_tv_list_channel_none">"Još nema kanala sa lista"</string>
-    <string name="live_tv_list_channel_summary">"Broj lista: %1$d"</string>
+    <plurals name="live_tv_list_channel_summary">
+        <item quantity="one">%1$d lista</item>
+        <item quantity="few">%1$d liste</item>
+        <item quantity="other">%1$d lista</item>
+    </plurals>
+    <string name="live_tv_list_channel_show">Prikaži u TV uživo</string>
+    <string name="live_tv_list_channel_hidden">Nije u TV uživo</string>
     <string name="live_tv_list_finding">"Traženje strima za %1$s…"</string>
     <string name="live_tv_list_torbox_wait">"Torbox preuzima %1$s…"</string>
     <string name="live_tv_list_unavailable_reason">"Ovaj kanal ne može da se pusti: %1$s"</string>

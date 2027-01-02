@@ -68,6 +68,7 @@ internal const val READY_FOCUS_PLAY = "ready_play"
 private const val READY_FOCUS_SAVE = "ready_save"
 private const val READY_FOCUS_ADJUST = "ready_adjust"
 internal const val READY_FOCUS_OWN = "ready_own"
+private const val READY_FOCUS_LISTS = "ready_lists"
 
 /** What a tile shows before its mix is made: the first shows Discover would put in, and their artwork. */
 data class DiscoverReadyTileState(
@@ -321,29 +322,38 @@ internal fun DiscoverReadyAfterRetry(state: DiscoverReadyState, last: String?, e
 /** The tab focus lands on coming down from the top row. */
 internal fun discoverReadyTabKey(state: DiscoverReadyState): String = READY_TAB_PREFIX + state.tab.name
 
-/** The kinds of channel, with making your own at the end. */
+/** The kinds of channel, with the two ways to make your own at the end. [onLists]: null where they aren't offered. */
 @Composable
 internal fun DiscoverReadyTabs(
     state: DiscoverReadyState,
     focus: (String) -> Modifier,
     entry: (String) -> FocusRequester,
     onTab: (DiscoverReadyTab) -> Unit,
-    onOwn: () -> Unit
+    onOwn: () -> Unit,
+    onLists: (() -> Unit)?
 ) {
     val upright = rememberIsMobileView()
     var choosing by remember { mutableStateOf(false) }
     // An upright phone has the kinds in a menu: a row of six was one more to slide.
     val kinds = if (upright) listOf(DiscoverTabItem(READY_TAB_PREFIX + state.tab.name, stringResource(state.tab.labelRes), true, Icons.Default.ExpandMore, menu = true))
         else DiscoverReadyTab.entries.map { DiscoverTabItem(READY_TAB_PREFIX + it.name, stringResource(it.labelRes), it == state.tab) }
-    val tabs = kinds +
-        DiscoverTabItem(READY_FOCUS_OWN, stringResource(R.string.discover_premix_own), false, Icons.Default.Add)
+    val tabs = kinds + listOfNotNull(
+        DiscoverTabItem(READY_FOCUS_OWN, stringResource(R.string.discover_premix_own), false, Icons.Default.Add),
+        onLists?.let { DiscoverTabItem(READY_FOCUS_LISTS, stringResource(R.string.discover_premix_from_lists), false, Icons.Default.Add) }
+    )
     DiscoverTabs(
         items = tabs,
         selected = entry(READY_TAB_PREFIX + state.tab.name),
         entry = { entry(it.key) },
         focus = focus,
         onFocused = { item -> DiscoverReadyTab.entries.firstOrNull { READY_TAB_PREFIX + it.name == item.key }?.let(onTab) },
-        onClick = { if (it.key == READY_FOCUS_OWN) onOwn() else if (upright) choosing = true },
+        onClick = {
+            when (it.key) {
+                READY_FOCUS_OWN -> onOwn()
+                READY_FOCUS_LISTS -> onLists?.invoke()
+                else -> if (upright) choosing = true
+            }
+        },
         up = entry(READY_FOCUS_PLAY)
     )
     if (choosing) NuvioChoiceMenu(

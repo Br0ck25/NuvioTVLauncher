@@ -86,13 +86,18 @@ interface ListChannelsEntryPoint {
     fun torrentSettings(): TorrentSettings
     fun okHttpClient(): OkHttpClient
     fun liveTvPreferences(): com.nuvio.tv.livetv.data.LiveTvPreferences
+    fun discoverMixStore(): com.nuvio.tv.data.local.DiscoverMixStore
 }
 
 /** No stream could be found for what is on a list channel right now. */
 class ListChannelUnavailableException(message: String) : Exception(message)
 
 /** An entry of a list, as far as scheduling needs it. */
-internal data class ListItem(val id: String, val type: String, val name: String, val poster: String?, val description: String?)
+internal data class ListItem(
+    val id: String, val type: String, val name: String, val poster: String?, val description: String?,
+    /** Set for a show that plays its episodes in a random order; else it plays them one after the other. */
+    val random: RandomEpisodes? = null,
+)
 
 /**
  * Channels made from the viewer's lists, played as if they were live. Each channel has a
@@ -100,7 +105,8 @@ internal data class ListItem(val id: String, val type: String, val name: String,
  * other, each lasting as long as it runs. A show plays its next episode that neither the viewer
  * nor this channel has played. The schedule is kept on the device and carried on as time
  * passes; tuning in joins the programme on now part-way through, and the next one starts when
- * it ends. Streams come from the viewer's addons, the way a film's do.
+ * it ends. Streams come from the viewer's addons, the way a film's do. Channels made in Discover
+ * are scheduled the same way, with their episodes shuffled ([ListChannelMixes]).
  */
 internal object ListChannels {
     private const val TAG = "ListChannels"
@@ -129,7 +135,16 @@ internal object ListChannels {
     private val mutex = Mutex()
     private val channelLocks = ConcurrentHashMap<String, Mutex>()
     private val _channels = MutableStateFlow<List<ListChannel>>(emptyList())
+    /** The channels made from lists, also those not shown in Live TV. */
     val channels: StateFlow<List<ListChannel>> = _channels.asStateFlow()
+    /** The ones from Discover that are in Live TV. Discover keeps and syncs them; here they only get a schedule. */
+    @Volatile private var mixChannels: List<ListChannel> = emptyList()
+    /** Whether Discover's channels have been read since [attach]. */
+    @Volatile private var mixesRead = false
+    private var mixJob: Job? = null
+
+    /** Every channel Live TV shows. */
+    private fun scheduled(): List<ListChannel> = _channels.value.filter { it.shown } + mixChannels
 
     @Volatile private var slotsById: Map<String, List<ListSlot>> = emptyMap()
     @Volatile private var store: ListChannelStore? = null
@@ -171,7 +186,8 @@ internal object ListChannels {
     }
 
     private fun onProgrammesChanged() {
-        _programmes.value = slotsById.entries.associate { (id, slots) -> listChannelGuideKey(id) to slots.map { it.toProgramme() } }
+        val shown = scheduled().mapTo(HashSet()) { it.id }
+        _programmes.value = slotsById.filterKeys { it in shown }.entries.associate { (id, slots) -> listChannelGuideKey(id) to slots.map { it.toProgramme() } }
         programmesListener()
     }
 
@@ -188,10 +204,12 @@ internal object ListChannels {
         this.profileId = profileId
         val saved = ListChannelStore(app, profileId)
         val list = saved.channels()
+        val fromDiscover = saved.mixChannels()
         val initialSlots = HashMap<String, List<ListSlot>>()
-        list.forEach { initialSlots[it.id] = saved.slots(it.id) }
+        (list + fromDiscover).forEach { initialSlots[it.id] = saved.slots(it.id) }
         slotsById = initialSlots
         store = saved
+        mixChannels = fromDiscover
         _channels.value = list
         onChannelsChanged()
         onProgrammesChanged()
@@ -202,11 +220,18 @@ internal object ListChannels {
             }
         }
         followSyncedDefinitions()
+        mixJob = scope.launch {
+            ListChannelMixes.observe(app, deps().discoverMixStore(), profileId).collect { mixes -> applyMixes(mixes.map(ListChannelMixes::channelOf), saved) }
+        }
     }
 
     fun detach() {
         tickJob?.cancel()
         tickJob = null
+        mixJob?.cancel()
+        mixJob = null
+        mixChannels = emptyList()
+        mixesRead = false
         defsJob?.cancel()
         defsJob = null
         defsWrites.set(0)
@@ -229,12 +254,13 @@ internal object ListChannels {
 
     // region Channels
 
-    fun create(name: String, refs: List<ListRef>): ListChannel =
+    fun create(name: String, refs: List<ListRef>, shown: Boolean = true): ListChannel =
         ListChannel(
             id = "${System.currentTimeMillis()}-${(0..9999).random()}",
             name = name.trim(),
             refs = refs,
             seed = java.util.Random().nextLong(),
+            shown = shown,
         ).also(::save)
 
     /** Adds [channel] or replaces the one with its id. Other lists mean a new schedule. */
@@ -247,7 +273,7 @@ internal object ListChannels {
         _channels.value = list
         onChannelsChanged()
         mirrorDefinitions()
-        scope.launch { runCatching { extend(channel, System.currentTimeMillis()) }; onProgrammesChanged() }
+        scope.launch { if (channel.shown) runCatching { extend(channel, System.currentTimeMillis()) }; onProgrammesChanged() }
     }
 
     fun remove(id: String) {
@@ -303,7 +329,7 @@ internal object ListChannels {
     private suspend fun followSharedSchedules(json: String) {
         val shared = ListChannelSharing.parse(json).orEmpty()
         sharedSchedules = shared
-        _channels.value.forEach { follow(it) }
+        scheduled().forEach { follow(it) }
         onProgrammesChanged()
     }
 
@@ -331,7 +357,8 @@ internal object ListChannels {
     private suspend fun shareSchedules(now: Long) {
         val saved = store ?: return
         val shared = sharedSchedules ?: return
-        val mine = _channels.value.mapNotNull { channel ->
+        if (!mixesRead) return // What another device shared for a channel not read yet would be taken for a deleted one's
+        val mine = scheduled().mapNotNull { channel ->
             val slots = slotsById[channel.id]?.takeIf { it.isNotEmpty() } ?: return@mapNotNull null
             // From before schedules were shared: it counts from its first programme.
             val state = saved.state(channel.id).let { old ->
@@ -341,7 +368,7 @@ internal object ListChannels {
             scheduleOf(channel, slots, state, now).takeIf { ListChannelSharing.worthSharing(it, shared[channel.id], now) }?.let { channel.id to it }
         }.toMap()
         if (mine.isEmpty()) return
-        val channels = _channels.value.mapTo(HashSet()) { it.id }
+        val channels = scheduled().mapTo(HashSet()) { it.id }
         deps().liveTvPreferences().editListChannelSchedules(profileId) { json ->
             val before = ListChannelSharing.parse(json).orEmpty().filterKeys { it in channels }
             ListChannelSharing.write(ListChannelSharing.combined(mine, before, now))
@@ -357,18 +384,39 @@ internal object ListChannels {
         val remote = saved.parseDefinitions(json) ?: return
         val mine = _channels.value
         if (mine == remote) return
-        val remoteIds = remote.map { it.id }.toSet()
-        mine.filter { it.id !in remoteIds }.forEach { resetSchedule(it.id, saved) }
-        val changed = remote.filter { r -> mine.firstOrNull { it.id == r.id }?.let { it.refs.map(ListRef::key) != r.refs.map(ListRef::key) } == true }
-        changed.forEach { resetSchedule(it.id, saved) }
-        val added = remote.filter { r -> mine.none { it.id == r.id } } + changed
-        val list = remote
-        saved.saveChannels(list)
-        _channels.value = list
+        val begin = dropOutdated(mine, remote, saved)
+        saved.saveChannels(remote)
+        _channels.value = remote
         onChannelsChanged()
+        beginSchedules(begin)
+    }
+
+    /** Discover's channels changed: made, deleted, switched on or off for Live TV, or other shows in one. */
+    private fun applyMixes(found: List<ListChannel>, saved: ListChannelStore) {
+        if (store !== saved) return
+        val before = mixChannels
+        mixesRead = true
+        if (found == before) return
+        val begin = dropOutdated(before, found, saved)
+        saved.saveMixChannels(found)
+        mixChannels = found
+        onChannelsChanged()
+        beginSchedules(begin)
+    }
+
+    /** Ends the schedules of channels that are gone or play from something else now; returns those of [now] that need one. */
+    private fun dropOutdated(before: List<ListChannel>, now: List<ListChannel>, saved: ListChannelStore): List<ListChannel> {
+        val sources = now.associate { it.id to it.refs.map(ListRef::key) }
+        val kept = before.filter { sources[it.id] == it.refs.map(ListRef::key) }
+        (before - kept.toSet()).forEach { resetSchedule(it.id, saved) }
+        val running = kept.filter { it.shown }.mapTo(HashSet()) { it.id }
+        return now.filter { it.shown && it.id !in running }
+    }
+
+    private fun beginSchedules(channels: List<ListChannel>) {
         scope.launch {
             // The other device's schedule first, where it sent one along: only without it does this one begin its own.
-            added.forEach { runCatching { follow(it); extend(it, System.currentTimeMillis()) } }
+            channels.forEach { runCatching { follow(it); extend(it, System.currentTimeMillis()) } }
             onProgrammesChanged()
         }
     }
@@ -387,7 +435,11 @@ internal object ListChannels {
     }
 
     /** The channels as Live TV shows them: one per list channel, in their own category. */
-    fun liveChannels(): List<LiveChannel> = _channels.value.mapIndexed { index, channel ->
+    fun liveChannels(): List<LiveChannel> =
+        _channels.value.mapIndexedNotNull { index, channel -> channel.takeIf { it.shown }?.let { live(it, LIST_CHANNEL_NUMBER_BASE + index) } } +
+            mixChannels.mapIndexed { index, channel -> live(channel, ListChannelMixes.NUMBER_BASE + index) }
+
+    private fun live(channel: ListChannel, number: Int) =
         LiveChannel(
             key = listChannelGuideKey(channel.id),
             sourceId = LIST_CHANNELS_SOURCE_ID,
@@ -398,10 +450,9 @@ internal object ListChannels {
             logo = null,
             groupId = LIST_CHANNELS_GROUP,
             group = LIST_CHANNELS_GROUP,
-            number = LIST_CHANNEL_NUMBER_BASE + index,
+            number = number,
             url = listChannelUrl(channel.id)
         )
-    }
 
     // endregion
 
@@ -466,7 +517,7 @@ internal object ListChannels {
 
     private suspend fun keepSchedulesCurrent() {
         val now = System.currentTimeMillis()
-        _channels.value.forEach { channel ->
+        scheduled().forEach { channel ->
             follow(channel)
             val last = slotsById[channel.id]?.lastOrNull()?.endMs ?: 0L
             // One device carries a shared schedule on; the others only when that one hasn't for hours.
@@ -538,13 +589,13 @@ internal object ListChannels {
         while ((slots.lastOrNull()?.endMs ?: 0L) < now + HORIZON_MS && failures < MAX_BUILD_FAILURES && slots.size < MAX_SLOTS) {
             val item = items[state.cursor % items.size]
             state = state.copy(cursor = state.cursor + 1)
-            val built = buildSlot(item, state.played)
+            val built = buildSlot(item, state.played, kotlin.random.Random(channel.seed * 31 + state.cursor))
             if (built == null) {
                 failures++
                 continue
             }
             val (slot, playedId) = built
-            if (playedId != null) state = state.copy(played = state.played + playedId)
+            if (playedId != null) state = state.copy(played = state.played - playedId + playedId) // Last on, last in the list
             // A new schedule joins its first programme part-way, the way a channel left on would be.
             val start = slots.lastOrNull()?.endMs
                 ?: (now - (slot.durationMs * (((channel.seed and Long.MAX_VALUE) + state.cursor) % 55) / 100))
@@ -556,12 +607,15 @@ internal object ListChannels {
         slots
     }
 
-    private suspend fun buildSlot(item: ListItem, played: Set<String>): Pair<ListSlot, String?>? {
+    private suspend fun buildSlot(item: ListItem, played: Set<String>, random: kotlin.random.Random): Pair<ListSlot, String?>? {
         val d = deps()
         val meta: Meta = fetch { d.metaRepository().getMetaFromAllAddons(item.type, item.id) } ?: return null
         val episodes = meta.videos
             .filter { it.season != null && it.episode != null && isReleased(it) }
-            .let { all -> all.filter { (it.season ?: 0) > 0 }.ifEmpty { all } }
+            .let { all ->
+                val only = item.random?.only
+                if (only != null) all.filter { (it.season to it.episode) in only } else all.filter { (it.season ?: 0) > 0 }.ifEmpty { all }
+            }
             .sortedWith(compareBy<Video>({ it.season }, { it.episode }))
         if (episodes.isEmpty()) {
             if (meta.videos.isNotEmpty()) return null // a show with nothing out yet
@@ -574,11 +628,12 @@ internal object ListChannels {
             ) to null
         }
         val watched = runCatching { d.watchedItems().getWatchedEpisodesForContent(item.id).first() }.getOrDefault(emptySet())
-        val fresh = episodes.filter { video ->
-            video.id !in played && (video.season to video.episode) !in watched
+        val inOrder = {
+            // Everything seen: the show starts over from its first episode not played on this channel.
+            val unplayed = episodes.filter { it.id !in played }
+            unplayed.firstOrNull { (it.season to it.episode) !in watched } ?: unplayed.firstOrNull() ?: episodes.first()
         }
-        // Everything seen: the show starts over from its first episode not played on this channel.
-        val pick = fresh.firstOrNull() ?: episodes.firstOrNull { it.id !in played } ?: episodes.first()
+        val pick = item.random?.let { ListChannelMixes.pick(episodes, played, watched, it.unwatchedOnly, random) } ?: inOrder()
         val minutes = (runtimeOrTmdb(pick.runtime ?: parseRuntimeMinutes(meta.runtime), item.id, "series") ?: DEFAULT_EPISODE_MIN).coerceIn(5, 240)
         val label = "S${pick.season}E${pick.episode}" // theme-check: ok (an episode number)
         return ListSlot(
@@ -663,6 +718,8 @@ internal object ListChannels {
             is ListRef.Library -> d.libraryRepository().libraryItems.first()
                 .filter { ref.listKey in it.listKeys }
                 .map { ListItem(it.id, it.type, it.name, it.poster, it.description) }
+            is ListRef.Mix -> ListChannelMixes.observe(appContext ?: return emptyList(), d.discoverMixStore(), profileId).first()
+                .firstOrNull { it.id == ref.mixId }?.let(ListChannelMixes::itemsOf).orEmpty()
             is ListRef.Folder -> {
                 val folder = d.collectionsDataStore().getCurrentCollections()
                     .firstOrNull { it.id == ref.collectionId }?.folders?.firstOrNull { it.id == ref.folderId }
@@ -719,11 +776,17 @@ internal object ListChannels {
     suspend fun availableLists(): List<ListRef> {
         val d = deps()
         val result = ArrayList<ListRef>()
+        val words = appContext?.withAppLocale()
+        fun kind(type: String): String = when (type) {
+            "movie" -> words?.getString(R.string.type_movie)
+            "series" -> words?.getString(R.string.type_series)
+            else -> null
+        } ?: type.replaceFirstChar(Char::titlecase)
         d.addonRepository().getInstalledAddons().first().enabledAddons().forEach { addon ->
             addon.catalogs
                 .filter { it.extraRequired.isEmpty() && it.apiType != "channel" && it.apiType != "tv" }
                 .forEach { catalog ->
-                    result += ListRef.Catalog(addon.id, catalog.apiType, catalog.id, "${catalog.name} · ${catalog.apiType} · ${addon.displayName}")
+                    result += ListRef.Catalog(addon.id, catalog.apiType, catalog.id, "${catalog.name} · ${kind(catalog.apiType)} · ${addon.displayName}")
                 }
         }
         d.collectionsDataStore().getCurrentCollections().forEach { collection ->
@@ -792,7 +855,7 @@ internal object ListChannels {
     private suspend fun resolveNow(channel: LiveChannel): LiveChannel {
         val id = listChannelIdOf(channel.url)
         val now = System.currentTimeMillis()
-        val definition = _channels.value.firstOrNull { it.id == id }
+        val definition = scheduled().firstOrNull { it.id == id }
             ?: throw ListChannelUnavailableException("The channel no longer exists")
         val slots = extend(definition, now)
         if (slots.isEmpty()) throw ListChannelUnavailableException("No titles could be loaded from its lists")

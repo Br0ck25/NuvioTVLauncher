@@ -11,7 +11,14 @@
     <string name="live_tv_list_channel_no_lists">"Nenašli sa žiadne zoznamy. Nainštalujte doplnok s katalógmi alebo vytvorte kolekciu."</string>
     <string name="live_tv_list_channel_delete">"Odstrániť kanál"</string>
     <string name="live_tv_list_channel_none">"Zatiaľ žiadne kanály zo zoznamov"</string>
-    <string name="live_tv_list_channel_summary">"Zoznamy: %1$d"</string>
+    <plurals name="live_tv_list_channel_summary">
+        <item quantity="one">%1$d zoznam</item>
+        <item quantity="few">%1$d zoznamy</item>
+        <item quantity="many">%1$d zoznamu</item>
+        <item quantity="other">%1$d zoznamov</item>
+    </plurals>
+    <string name="live_tv_list_channel_show">Zobraziť v živej TV</string>
+    <string name="live_tv_list_channel_hidden">Nie je v živej TV</string>
     <string name="live_tv_list_finding">"Hľadá sa stream pre %1$s…"</string>
     <string name="live_tv_list_torbox_wait">"Torbox sťahuje %1$s…"</string>
     <string name="live_tv_list_unavailable_reason">"Tento kanál sa nepodarilo prehrať: %1$s"</string>

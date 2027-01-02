@@ -11,7 +11,12 @@
     <string name="live_tv_list_channel_no_lists">"Nuk u gjet asnjë listë. Instalo një shtesë me katalogë ose krijo një koleksion."</string>
     <string name="live_tv_list_channel_delete">"Fshi kanalin"</string>
     <string name="live_tv_list_channel_none">"Ende nuk ka kanale nga listat"</string>
-    <string name="live_tv_list_channel_summary">"%1$d lista"</string>
+    <plurals name="live_tv_list_channel_summary">
+        <item quantity="one">%1$d listë</item>
+        <item quantity="other">%1$d lista</item>
+    </plurals>
+    <string name="live_tv_list_channel_show">Shfaqe te TV direkt</string>
+    <string name="live_tv_list_channel_hidden">Nuk është te TV direkt</string>
     <string name="live_tv_list_finding">"Po kërkohet një transmetim për %1$s…"</string>
     <string name="live_tv_list_torbox_wait">"Torbox po shkarkon %1$s…"</string>
     <string name="live_tv_list_unavailable_reason">"Ky kanal nuk mund të luhej: %1$s"</string>

@@ -137,6 +137,7 @@ internal fun encodeDiscoverMix(mix: DiscoverMix): String = JSONObject()
     .putOpt("recipe", mix.recipe)
     .putOpt("savedFrom", mix.savedFrom)
     .apply { if (mix.rules > 0) put("rules", mix.rules) }
+    .apply { if (mix.liveTv) put("liveTv", true) }
     .apply { if (mix.builtAt > 0L) put("builtAt", mix.builtAt) }
     .apply {
         if (mix.only.isNotEmpty()) put("only", JSONObject().apply {
@@ -174,6 +175,7 @@ internal fun decodeDiscoverMix(raw: String): DiscoverMix? = runCatching {
         recipe = json.textOrNull("recipe"),
         savedFrom = json.textOrNull("savedFrom"),
         rules = json.optInt("rules", 0),
+        liveTv = json.optBoolean("liveTv", false),
         builtAt = json.optLong("builtAt", 0L),
         only = json.optJSONObject("only")?.let { only ->
             only.keys().asSequence().associateWith { show ->

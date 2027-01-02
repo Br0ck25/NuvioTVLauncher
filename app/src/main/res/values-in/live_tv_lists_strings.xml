@@ -11,7 +11,11 @@
     <string name="live_tv_list_channel_no_lists">"Tidak ada daftar. Pasang addon dengan katalog, atau buat koleksi."</string>
     <string name="live_tv_list_channel_delete">"Hapus saluran"</string>
     <string name="live_tv_list_channel_none">"Belum ada saluran daftar"</string>
-    <string name="live_tv_list_channel_summary">"%1$d daftar"</string>
+    <plurals name="live_tv_list_channel_summary">
+        <item quantity="other">%1$d daftar</item>
+    </plurals>
+    <string name="live_tv_list_channel_show">Tampilkan di TV Langsung</string>
+    <string name="live_tv_list_channel_hidden">Tidak ada di TV Langsung</string>
     <string name="live_tv_list_finding">"Mencari stream untuk %1$s…"</string>
     <string name="live_tv_list_torbox_wait">"Torbox sedang mengunduh %1$s…"</string>
     <string name="live_tv_list_unavailable_reason">"Tidak dapat memutar saluran ini: %1$s"</string>

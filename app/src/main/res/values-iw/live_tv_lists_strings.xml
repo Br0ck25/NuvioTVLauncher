@@ -11,7 +11,14 @@
     <string name="live_tv_list_channel_no_lists">"לא נמצאו רשימות. התקינו תוסף עם קטלוגים או צרו אוסף."</string>
     <string name="live_tv_list_channel_delete">"מחיקת הערוץ"</string>
     <string name="live_tv_list_channel_none">"אין עדיין ערוצי רשימות"</string>
-    <string name="live_tv_list_channel_summary">"%1$d רשימות"</string>
+    <plurals name="live_tv_list_channel_summary">
+        <item quantity="one">רשימה אחת (%1$d)</item>
+        <item quantity="two">%1$d רשימות</item>
+        <item quantity="many">%1$d רשימות</item>
+        <item quantity="other">%1$d רשימות</item>
+    </plurals>
+    <string name="live_tv_list_channel_show">הצגה בטלוויזיה חיה</string>
+    <string name="live_tv_list_channel_hidden">לא בטלוויזיה חיה</string>
     <string name="live_tv_list_finding">"מחפשים סטרים עבור %1$s…"</string>
     <string name="live_tv_list_torbox_wait">"Torbox מוריד את %1$s…"</string>
     <string name="live_tv_list_unavailable_reason">"לא ניתן לנגן את הערוץ הזה: %1$s"</string>

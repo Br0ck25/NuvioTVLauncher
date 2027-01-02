@@ -11,7 +11,14 @@
     <string name="live_tv_list_channel_no_lists">"Žádné seznamy nenalezeny. Nainstalujte doplněk s katalogy nebo vytvořte kolekci."</string>
     <string name="live_tv_list_channel_delete">"Smazat kanál"</string>
     <string name="live_tv_list_channel_none">"Zatím žádné kanály ze seznamů"</string>
-    <string name="live_tv_list_channel_summary">"Počet seznamů: %1$d"</string>
+    <plurals name="live_tv_list_channel_summary">
+        <item quantity="one">%1$d seznam</item>
+        <item quantity="few">%1$d seznamy</item>
+        <item quantity="many">%1$d seznamu</item>
+        <item quantity="other">%1$d seznamů</item>
+    </plurals>
+    <string name="live_tv_list_channel_show">Zobrazit v živé TV</string>
+    <string name="live_tv_list_channel_hidden">Není v živé TV</string>
     <string name="live_tv_list_finding">"Hledání streamu pro %1$s…"</string>
     <string name="live_tv_list_torbox_wait">"Torbox stahuje %1$s…"</string>
     <string name="live_tv_list_unavailable_reason">"Tento kanál nelze přehrát: %1$s"</string>

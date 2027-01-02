@@ -24,6 +24,7 @@ class DiscoverMixStoreTest {
             autoName = false
         )
         assertEquals(mix, decodeDiscoverMix(encodeDiscoverMix(mix)))
+        assertEquals(mix.copy(liveTv = true), decodeDiscoverMix(encodeDiscoverMix(mix.copy(liveTv = true))))
     }
 
     @Test

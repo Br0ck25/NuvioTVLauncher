@@ -32,7 +32,7 @@ import javax.inject.Inject
 sealed interface HomeMixTarget {
     val folderId: String
 
-    data class Saved(override val folderId: String, val name: String) : HomeMixTarget
+    data class Saved(override val folderId: String, val name: String, val liveTv: Boolean = false) : HomeMixTarget
     data class Season(override val folderId: String, val occasion: DiscoverOccasion) : HomeMixTarget
 }
 
@@ -42,12 +42,16 @@ class HomeMixMenuViewModel @Inject constructor(private val store: DiscoverMixSto
     /** More mixes and anything outside the Mixes row get no menu. */
     suspend fun target(collectionId: String, folderId: String): HomeMixTarget? {
         if (collectionId != DiscoverMixCatalogProvider.COLLECTION_ID || folderId == DiscoverMixCatalogProvider.FOLDER_MORE) return null
-        store.mix(folderId)?.let { return HomeMixTarget.Saved(folderId, it.name) }
+        store.mix(folderId)?.let { return HomeMixTarget.Saved(folderId, it.name, it.liveTv) }
         return DiscoverReadyMixes.byId(folderId)?.occasion?.let { HomeMixTarget.Season(folderId, it) }
     }
 
     fun remove(target: HomeMixTarget.Saved) {
         viewModelScope.launch { store.delete(target.folderId) }
+    }
+
+    fun setLiveTv(target: HomeMixTarget.Saved, on: Boolean) {
+        viewModelScope.launch { store.update(target.folderId) { it.copy(liveTv = on) } }
     }
 
     fun hide(target: HomeMixTarget.Season) {
@@ -60,6 +64,7 @@ internal fun HomeMixMenu(
     target: HomeMixTarget,
     onDismiss: () -> Unit,
     onOpen: () -> Unit,
+    onLiveTv: (HomeMixTarget.Saved, Boolean) -> Unit,
     onRemove: (HomeMixTarget.Saved) -> Unit,
     onHide: (HomeMixTarget.Season) -> Unit
 ) {
@@ -86,7 +91,14 @@ internal fun HomeMixMenu(
     NuvioMenuDialog(onDismiss = onDismiss, title = name, subtitle = stringResource(R.string.discover_mixes_menu_subtitle)) {
         NuvioMenuRow(label = stringResource(R.string.discover_mixes_menu_open), onClick = onOpen, modifier = Modifier.focusRequester(openFocus))
         when (target) {
-            is HomeMixTarget.Saved -> NuvioMenuRow(label = stringResource(R.string.discover_mixes_menu_remove), onClick = { confirming = true })
+            is HomeMixTarget.Saved -> {
+                NuvioMenuRow(
+                    label = stringResource(R.string.live_tv_list_channel_show),
+                    value = stringResource(if (target.liveTv) R.string.discover_picks_on else R.string.discover_picks_off),
+                    onClick = { onLiveTv(target, !target.liveTv) }
+                )
+                NuvioMenuRow(label = stringResource(R.string.discover_mixes_menu_remove), onClick = { confirming = true })
+            }
             is HomeMixTarget.Season -> NuvioMenuRow(label = stringResource(R.string.discover_mixes_menu_hide), onClick = { onHide(target) })
         }
     }
@@ -105,6 +117,10 @@ internal fun homeMixMenu(onOpen: (String, String) -> Unit): (String, String) -> 
             onOpen = {
                 target = null
                 onOpen(DiscoverMixCatalogProvider.COLLECTION_ID, held.folderId)
+            },
+            onLiveTv = { saved, on ->
+                viewModel.setLiveTv(saved, on)
+                target = saved.copy(liveTv = on)
             },
             onRemove = {
                 target = null

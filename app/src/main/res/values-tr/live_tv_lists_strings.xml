@@ -11,7 +11,12 @@
     <string name="live_tv_list_channel_no_lists">"Liste bulunamadı. Kataloglu bir eklenti yükle veya bir koleksiyon oluştur."</string>
     <string name="live_tv_list_channel_delete">"Kanalı sil"</string>
     <string name="live_tv_list_channel_none">"Henüz liste kanalı yok"</string>
-    <string name="live_tv_list_channel_summary">"%1$d liste"</string>
+    <plurals name="live_tv_list_channel_summary">
+        <item quantity="one">%1$d liste</item>
+        <item quantity="other">%1$d liste</item>
+    </plurals>
+    <string name="live_tv_list_channel_show">Canlı TV\'de göster</string>
+    <string name="live_tv_list_channel_hidden">Canlı TV\'de değil</string>
     <string name="live_tv_list_finding">"%1$s için yayın aranıyor…"</string>
     <string name="live_tv_list_torbox_wait">"Torbox indiriyor: %1$s…"</string>
     <string name="live_tv_list_unavailable_reason">"Bu kanal oynatılamadı: %1$s"</string>

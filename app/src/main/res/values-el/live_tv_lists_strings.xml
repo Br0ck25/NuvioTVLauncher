@@ -11,7 +11,12 @@
     <string name="live_tv_list_channel_no_lists">"Δεν βρέθηκαν λίστες. Εγκαταστήστε ένα πρόσθετο με καταλόγους ή φτιάξτε μια συλλογή."</string>
     <string name="live_tv_list_channel_delete">"Διαγραφή καναλιού"</string>
     <string name="live_tv_list_channel_none">"Δεν υπάρχουν ακόμα κανάλια λίστας"</string>
-    <string name="live_tv_list_channel_summary">"%1$d λίστες"</string>
+    <plurals name="live_tv_list_channel_summary">
+        <item quantity="one">%1$d λίστα</item>
+        <item quantity="other">%1$d λίστες</item>
+    </plurals>
+    <string name="live_tv_list_channel_show">Εμφάνιση στη ζωντανή τηλεόραση</string>
+    <string name="live_tv_list_channel_hidden">Όχι στη ζωντανή τηλεόραση</string>
     <string name="live_tv_list_finding">"Αναζήτηση ροής για %1$s…"</string>
     <string name="live_tv_list_torbox_wait">"Το Torbox κατεβάζει το %1$s…"</string>
     <string name="live_tv_list_unavailable_reason">"Δεν ήταν δυνατή η αναπαραγωγή του καναλιού: %1$s"</string>
