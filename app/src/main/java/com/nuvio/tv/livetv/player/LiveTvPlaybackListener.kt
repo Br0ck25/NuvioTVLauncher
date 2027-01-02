@@ -45,6 +45,7 @@ internal fun LiveTvPlaybackController.playerListener(): Player.Listener = object
         // Just moved to a new screen: make sure the picture keeps going, not just this frame.
         if (awaitingFrame) _player?.let { checkPictureKeepsMoving(it) }
         awaitingFrame = false
+        decoderFallback.pictureShown(android.os.SystemClock.elapsedRealtime())
         if (_state.value.channelKey != null) _state.value = _state.value.copy(hasRenderedVideoFrame = true)
         // Playing fine for a while: no longer counts as "the app closed while this was starting".
         currentChannel?.key?.let { key ->
@@ -203,6 +204,7 @@ internal fun LiveTvPlaybackController.playerListener(): Player.Listener = object
             // Handle this from the generation-tagged analytics callback.
             return
         }
+        val pictureMs = decoderFallback.pictureEnded(android.os.SystemClock.elapsedRealtime())
         // A recording that failed: back to live rather than reconnecting to nowhere.
         if (_shiftStartedAt.value != null && timeshift.isRecording && shiftReloads < 5) {
             // A hiccup reading the buffer (it's still recording): pick up where it was.
@@ -323,8 +325,8 @@ internal fun LiveTvPlaybackController.playerListener(): Player.Listener = object
             p.playWhenReady = true
             return
         }
-        // The TV's hardware video decoder failed on this channel: play it once more on
-        // Android's software decoder before showing an error (a decoder taken away for a
+        // The TV's hardware video decoder failed on this channel: start it again, and when it
+        // keeps failing play the channel on Android's software decoder before showing an error (a decoder taken away for a
         // moment just reconnects as usual).
         val failedMime = (error as? androidx.media3.exoplayer.ExoPlaybackException)?.rendererFormat?.sampleMimeType
             ?: p?.videoFormat?.sampleMimeType
@@ -332,6 +334,16 @@ internal fun LiveTvPlaybackController.playerListener(): Player.Listener = object
             generateSequence(error.cause) { it.cause }.take(8).any {
                 it is android.media.MediaCodec.CodecException && (it.isTransient || it.isRecoverable)
             }
+        if (ch != null && p != null && error.errorCode == PlaybackException.ERROR_CODE_DECODING_FAILED &&
+            androidx.media3.common.MimeTypes.isVideo(failedMime) &&
+            decoderFallback.restartHardware(ch.key, failedMime, pictureMs, android.os.SystemClock.elapsedRealtime())
+        ) {
+            com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Channel ${ch.name}: video decoder stopped after ${pictureMs / 1000} s; starting it again")
+            reopenSource(p, buildMediaSource(currentUrl ?: ch.url, ch.headers, isLive = _state.value.catchupTitle == null))
+            p.prepare()
+            p.playWhenReady = true
+            return
+        }
         if (ch != null && p != null && error.errorCode in VIDEO_DECODER_ERRORS &&
             decoderFallback.fallBack(ch.key, failedMime, transientDecoderFailure)
         ) {
