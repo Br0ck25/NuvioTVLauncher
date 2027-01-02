@@ -498,7 +498,7 @@ internal fun ModernHeroMediaLayer(
             artworkSource.slots = slotController
         }
     }
-    com.nuvio.tv.ui.theme.FollowArtwork(displayedBackdrop)
+    com.nuvio.tv.ui.theme.FollowArtwork(listOfNotNull(displayedBackdrop))
     // Keep HeroBackdropState in sync for navigation transitions.
     LaunchedEffect(displayedBackdrop) {
         displayedBackdrop?.let { HeroBackdropState.update(it) }

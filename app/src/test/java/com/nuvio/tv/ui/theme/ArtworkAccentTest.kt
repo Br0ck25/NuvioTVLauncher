@@ -25,7 +25,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** The theme's colours following the highlighted picture (docs/THEMES.md). */
+/** The theme's colours following the page's pictures (docs/THEMES.md). */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = android.app.Application::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -45,21 +45,51 @@ class ArtworkAccentTest {
     @Test
     fun `the strongest colour of a picture is taken, and none from a grey one`() {
         val pixels = IntArray(1000) { if (it % 3 == 0) fire.toArgb() else 0xFF202020.toInt() }
-        assertTrue(ArtworkAccent.sameHue(fire, ArtworkAccent.pick(pixels)!!))
-        assertNull(ArtworkAccent.pick(IntArray(1000) { 0xFF808080.toInt() }))
-        assertNull(ArtworkAccent.pick(IntArray(1000) { if (it % 50 == 0) fire.toArgb() else 0xFF808080.toInt() }))
+        assertTrue(ArtworkAccent.sameHue(fire, ArtworkAccent.pick(listOf(pixels))!!))
+        assertNull(ArtworkAccent.pick(listOf(IntArray(1000) { 0xFF808080.toInt() })))
+        assertNull(ArtworkAccent.pick(listOf(IntArray(1000) { if (it % 50 == 0) fire.toArgb() else 0xFF808080.toInt() })))
         assertFalse(ArtworkAccent.sameHue(fire, grass))
+    }
+
+    @Test
+    fun `several pictures count together`() {
+        fun full(color: Color) = IntArray(1000) { color.toArgb() }
+        assertTrue(ArtworkAccent.sameHue(grass, ArtworkAccent.pick(listOf(full(fire), full(grass), full(grass), full(grass)))!!))
+    }
+
+    /** John, 2027-01-02: a colour per highlighted video is too much; one per page. */
+    @Test
+    fun `a page keeps its colour as the highlight moves, and the next page picks its own`() {
+        compose.setContent { NuvioTheme(appTheme = AppTheme.OCEAN, launcherSkin = AppSkin.MATERIAL) { Part() } }
+        val own = compose.runOnIdle { highlight }
+        ArtworkAccent.show(PAGE, listOf(picture(fire)))
+        compose.waitUntil(10_000) { compose.runOnIdle { highlight } != own }
+        val first = highlight
+
+        ArtworkAccent.show(PAGE, listOf(picture(grass)))
+        Thread.sleep(3 * ArtworkAccent.REST_MS)
+        assertEquals("the same page", first, compose.runOnIdle { highlight })
+
+        val next = listOf(picture(grass))
+        ArtworkAccent.show("next", emptyList())
+        ArtworkAccent.leave(PAGE)
+        Thread.sleep(2 * ArtworkAccent.REST_MS)
+        assertEquals("the next page, before its pictures are there", first, compose.runOnIdle { highlight })
+        ArtworkAccent.show("next", next)
+        compose.waitUntil(10_000) { compose.runOnIdle { highlight } != first }
+        assertTrue(ArtworkAccent.sameHue(grass, highlight))
+        ArtworkAccent.leave("next")
     }
 
     /** A change of colours must stay cheap on a TV: only what reads them is drawn again. */
     @Test
-    fun `resting on a picture recolours the shared parts and leaves the page alone`() {
+    fun `a page's pictures recolour the shared parts and leaves the page alone`() {
         page = 0
         compose.setContent { NuvioTheme(appTheme = AppTheme.OCEAN, launcherSkin = AppSkin.MATERIAL) { Page(); Part() } }
         val own = compose.runOnIdle { highlight }
         val drawn = page
 
-        ArtworkAccent.show(PAGE, picture(fire))
+        ArtworkAccent.show(PAGE, listOf(picture(fire)))
         compose.waitUntil(10_000) { compose.runOnIdle { highlight } != own }
         assertTrue(ArtworkAccent.sameHue(fire, highlight))
         assertEquals(drawn, page)
@@ -89,7 +119,7 @@ class ArtworkAccentTest {
         val drawn = page
         assertEquals(listOf(AppSkin.CLASSIC, AppSkin.MATERIAL, AppSkin.CLASSIC, AppSkin.MATERIAL), seen)
 
-        ArtworkAccent.show(PAGE, picture(fire))
+        ArtworkAccent.show(PAGE, listOf(picture(fire)))
         compose.waitUntil(10_000) { compose.runOnIdle { highlight } != own }
         assertTrue(ArtworkAccent.sameHue(fire, highlight))
         assertEquals(drawn, page)
@@ -99,7 +129,7 @@ class ArtworkAccentTest {
     fun `other themes keep their colours`() {
         compose.setContent { NuvioTheme(appTheme = AppTheme.OCEAN, launcherSkin = AppSkin.GLASS) { Part() } }
         val own = compose.runOnIdle { highlight }
-        ArtworkAccent.show(PAGE, picture(fire))
+        ArtworkAccent.show(PAGE, listOf(picture(fire)))
         compose.mainClock.advanceTimeBy(3 * ArtworkAccent.REST_MS)
         Thread.sleep(300)
         assertEquals(own, compose.runOnIdle { highlight })
