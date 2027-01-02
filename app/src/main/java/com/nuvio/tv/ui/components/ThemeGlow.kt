@@ -25,13 +25,13 @@ private const val GLOW_DIM = 0.5f
 private const val GLOW_SHARE = 8
 
 /**
- * Home's Apps-row glow: a dim version of the Live TV guide's glow in colours [a] and [b]. Painted once into a
+ * Home's Apps-row glow: the Live TV guide's glow in colours [a] and [b], darkened by [dim] (0 to 1). Painted once into a
  * small picture (as the guide does), then only copied: drawn straight from its full-screen gradients every
  * frame, it took about 100 ms a frame on the Onn (gfxinfo).
  */
 @Composable
-fun Modifier.dimGlow(a: Color, b: Color): Modifier = then(
-    remember(a, b) {
+fun Modifier.dimGlow(a: Color, b: Color, dim: Float = GLOW_DIM): Modifier = then(
+    remember(a, b, dim) {
         val style = glowStyle(a, b)
         Modifier.drawWithCache {
             val w = size.width.toInt().coerceAtLeast(1)
@@ -41,18 +41,18 @@ fun Modifier.dimGlow(a: Color, b: Color): Modifier = then(
             val glow = ImageBitmap(bw, bh)
             CanvasDrawScope().draw(this, layoutDirection, Canvas(glow), Size(bw.toFloat(), bh.toFloat())) {
                 drawGuideBackdrop(style, bw.toFloat(), bh.toFloat())
-                drawRect(Color.Black.copy(alpha = GLOW_DIM)) // theme-check: ok: dims the glow toward black, as Home does
+                drawRect(Color.Black.copy(alpha = dim)) // theme-check: ok: dims the glow toward black, as Home does
             }
             onDrawBehind { drawImage(glow, dstSize = IntSize(w, h)) }
         }
     }
 )
 
-/** The profile picker's background: the Apps-row glow in [color] (a profile's colour), fading between colours. */
+/** The profile picker's background: the Apps-row glow in [color] (a profile's colour), as bright as the guide's, fading between colours. */
 @Composable
 fun ProfileGlowBackground(color: Color, modifier: Modifier = Modifier) {
     Crossfade(targetState = color, animationSpec = tween(520), modifier = modifier, label = "profileGlow") { c -> // theme-check: ok: animation debug label
-        Box(Modifier.fillMaxSize().dimGlow(c, lerp(c, Color.Black, 0.4f))) // theme-check: ok: darker shade of the profile colour
+        Box(Modifier.fillMaxSize().dimGlow(c, lerp(c, Color.Black, 0.2f), dim = 0f)) // theme-check: ok: darker shade of the profile colour
     }
 }
 

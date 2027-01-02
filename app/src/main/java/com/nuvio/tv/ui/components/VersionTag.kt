@@ -20,10 +20,10 @@ import kotlin.math.roundToInt
  * "Mobile 1.3.0"). Drawn over the launch animation, in its units. Make it off the main thread: it asks Android for the Home app.
  */
 internal class VersionTag(context: Context, place: Place) {
-    /** Where the logo is; a phone's label is larger, and larger again over the profiles, where the logo is small. */
-    enum class Place(val phoneSize: Float) { Launch(1.2f), Profiles(1.6f) }
+    /** Where the logo is, and the label's size there on a phone and on a TV, which is read from the couch. Over the profiles the logo is small. */
+    enum class Place(val phoneSize: Float, val tvSize: Float) { Launch(1.2f, 1.5f), Profiles(1.6f, 2f) }
 
-    private val size = if (MobileMode.isPhoneDevice(context)) place.phoneSize else 1f
+    private val size = if (MobileMode.isPhoneDevice(context)) place.phoneSize else place.tvSize
     private val height = 42f * size
     private val top = 967.5f
     private val letters: List<Path>

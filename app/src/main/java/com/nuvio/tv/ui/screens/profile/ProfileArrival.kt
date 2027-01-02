@@ -16,18 +16,15 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.layout
@@ -41,10 +38,12 @@ import kotlin.math.PI
 import kotlin.math.pow
 import kotlin.math.roundToInt
 import kotlin.math.sin
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * The way from the profile picker into Home. The picked profile's picture gets a loading ring and the page stays up while
@@ -75,12 +74,14 @@ internal class ProfileArrival {
     private var home: LayoutCoordinates? = null
     private var picture: LayoutCoordinates? = null
     private var landing: LayoutCoordinates? = null
+    private var logo: LayoutCoordinates? = null
 
     fun pick(id: Int) {
         reset()
         waited = Animatable(0f)
         closing = Animatable(0f)
         left = Animatable(0f)
+        pickedNanos = System.nanoTime()
         pickedId = id
     }
 
@@ -88,15 +89,59 @@ internal class ProfileArrival {
         pickedId = null
         leaving = false
         flies = false
+        onSurface = false
+        homeReady = false
     }
+
+    /** The ring and the logo's light on a surface of their own, which stay smooth while Home is built; null where that can't be. */
+    var surface: ArrivalSurface? = null
+
+    /** The [surface] shows them now, so the page doesn't. */
+    var onSurface by mutableStateOf(false)
+        private set
+    private var homeReady = false
+
+    /** The [surface] has drawn for the first time. Once Home is ready it is too late for it. */
+    fun onSurfaceShown() {
+        if (active && !homeReady) onSurface = true else surface?.letGo()
+    }
+
+    /** The [surface] is gone. */
+    fun onSurfaceGone() {
+        surface = null
+        onSurface = false
+    }
+
+    /** When the profile was picked, in frame time. */
+    var pickedNanos = 0L
+        private set
 
     /** Runs the ring for as long as Home loads; [ready] tells when that is done. */
     suspend fun load(ready: suspend () -> Unit) {
         coroutineScope {
-            val ring = launch { waited.animateTo(WAIT_MS, tween(WAIT_MS.toInt(), easing = LinearEasing)) }
+            var ring = launch { waited.animateTo(WAIT_MS, tween(WAIT_MS.toInt(), easing = LinearEasing)) }
+            // Nothing else on the page moves once the ring has formed: no need to redraw it all.
+            val rest = launch { snapshotFlow { onSurface && waited.value >= FORMED_MS }.first { it }; ring.cancel() }
             delay(RING_FORMS_MS)
             ready()
-            closing.animateTo(1f, tween(RING_CLOSES_MS, easing = LinearEasing))
+            homeReady = true
+            rest.cancel()
+            val drawing = surface.takeIf { onSurface }
+            val closedAt = drawing?.let { withTimeoutOrNull(RING_CLOSES_MS * 4L) { it.close() } }
+            if (closedAt != null) {
+                ring.cancelAndJoin()
+                waited.snapTo(closedAt)
+                closing.snapTo(1f)
+                ring = launch { waited.animateTo(WAIT_MS, tween((WAIT_MS - closedAt).toInt(), easing = LinearEasing)) }
+            } else {
+                closing.animateTo(1f, tween(RING_CLOSES_MS, easing = LinearEasing))
+            }
+            if (drawing != null) {
+                // The page draws them again, in the same place, before the surface lets go.
+                onSurface = false
+                repeat(2) { withFrameNanos { } }
+                drawing.letGo()
+            }
             flies = landing?.isAttached == true && home?.isAttached == true && picture?.isAttached == true
             leaving = true
             left.animateTo(LEAVE_MS, tween(LEAVE_MS.toInt(), easing = LinearEasing))
@@ -106,7 +151,7 @@ internal class ProfileArrival {
     }
 
     // ---- The picker while it waits
-    private val started: Float get() = LaunchMotion.part(waited.value, RING_AT_MS, RING_AT_MS + 267f)
+    private val started: Float get() = ringFormed(waited.value)
 
     /** How visible what wasn't picked is. */
     val othersAlpha: Float get() = if (active) lerp(1f, 0.22f, LaunchMotion.easeInOutSoft(started)) else 1f
@@ -118,11 +163,7 @@ internal class ProfileArrival {
     val press: Float get() = if (active) 1f - 0.067f * sin(PI.toFloat() * LaunchMotion.part(waited.value, 0f, 233f)) else 1f
 
     /** The light over the logo, passing again and again until Home is ready. */
-    val light: Float
-        get() {
-            val since = waited.value - RING_AT_MS - 100f
-            return if (!active || since < 0f || closing.value >= 1f || waited.value >= WAIT_MS) 0f else (since % LIGHT_EVERY_MS / (LIGHT_EVERY_MS * 0.62f)).coerceAtMost(1f) % 1f
-        }
+    val light: Float get() = if (active && closing.value < 1f && waited.value < WAIT_MS) lightAt(waited.value) else 0f
 
     // ---- The way out, in shares of it
     private val length: Float get() = if (flies) FLY_MS else FADE_MS
@@ -184,10 +225,12 @@ internal class ProfileArrival {
         if (space?.isAttached == true && of?.isAttached == true) space.localBoundingBoxOf(of, clipBounds = false) else null
 
     val pictureAt: Rect get() = flight()
+    val logoAt: Rect? get() = bounds(page, logo)
     val flying: Boolean get() = leaving && flies && gone < 1f
 
     fun onPage(at: LayoutCoordinates) { page = at }
     fun onHome(at: LayoutCoordinates) { home = at }
+    fun onLogo(at: LayoutCoordinates) { logo = at }
     fun onPicture(at: LayoutCoordinates) { picture = at }
     fun onLanding(at: LayoutCoordinates?) { landing = at }
 
@@ -195,34 +238,29 @@ internal class ProfileArrival {
     fun DrawScope.ring(at: Rect) {
         val away = LaunchMotion.part(left.value, 67f, 367f).takeIf { leaving && flies } ?: 0f
         val alpha = if (flies) 1f - away else pickerAlpha
-        if (alpha <= 0f) return
-        val unit = at.width / 192f * lerp(1f, 1.25f, LaunchMotion.easeOut(away))
-        val radius = 115f * unit
-        val topLeft = at.center - Offset(radius, radius)
-        val box = Size(radius * 2f, radius * 2f)
-        drawCircle(Color.White, radius, at.center, alpha = 0.12f * alpha, style = Stroke(5f * unit)) // theme-check: ok: the launch animation's ring
-        val open = LaunchMotion.easeInOutSoft(started)
-        val sweep = lerp(lerp(1f, 0.28f, open) + 0.06f * sin(waited.value * 0.06f / 13f) * started, 1f, LaunchMotion.easeInOutSoft(LaunchMotion.part(closing.value, 0f, 0.91f))).coerceIn(0f, 1f)
-        val brush = Brush.linearGradient(RING, start = topLeft, end = topLeft + Offset(box.width, box.height))
-        rotate((waited.value - RING_AT_MS) * 0.276f, at.center) {
-            fun arc(width: Float, seen: Float) =
-                drawArc(brush, 0f, 360f * sweep, false, topLeft, box, alpha = seen * alpha, style = Stroke(width * unit, cap = StrokeCap.Round))
-            for (glow in GLOW) arc(glow, 0.1f)
-            arc(6f, 1f)
-        }
+        drawIntoCanvas { painted.draw(it.nativeCanvas, at, waited.value, closing.value, alpha, away) }
     }
+    private val painted = LoadingRing()
 
-    private companion object {
-        const val WAIT_MS = 600_000f
+    companion object {
+        private const val WAIT_MS = 600_000f
         const val RING_AT_MS = 167f
-        const val RING_FORMS_MS = 433L
+        private const val RING_FORMS_MS = 433L
+        private const val FORMED_MS = RING_AT_MS + 267f
         const val RING_CLOSES_MS = 366
-        const val LIGHT_EVERY_MS = 1300f
-        const val FLY_MS = 767f
-        const val FADE_MS = 667f
-        const val LEAVE_MS = 983f // The last row is in place
-        val RING = listOf(Color(0xFF55F0F7), Color(0xFF7C6CF5), Color(0xFFD966EC)) // theme-check: ok: the launch animation's ring
-        val GLOW = floatArrayOf(30f, 25f, 20f, 15f, 10f)
+        private const val LIGHT_EVERY_MS = 1300f
+        private const val FLY_MS = 767f
+        private const val FADE_MS = 667f
+        private const val LEAVE_MS = 983f // The last row is in place
+
+        /** How far the ring has formed, [waited] milliseconds after the pick. */
+        fun ringFormed(waited: Float): Float = LaunchMotion.part(waited, RING_AT_MS, FORMED_MS)
+
+        /** How far the light has passed over the logo then. */
+        fun lightAt(waited: Float): Float {
+            val since = waited - RING_AT_MS - 100f
+            return if (since < 0f) 0f else (since % LIGHT_EVERY_MS / (LIGHT_EVERY_MS * 0.62f)).coerceAtMost(1f) % 1f
+        }
     }
 }
 
@@ -278,6 +316,7 @@ internal fun ProfileArrivalStage(arrival: ProfileArrival, ready: Boolean, prefs:
             look.theme, look.font, look.amoledMode, look.amoledSurfacesMode, look.settingsUiStyle, look.customThemeColors,
             look.skins.launcher, look.skins.own, content
         )
+        ArrivalOnSurface(arrival)
     }
 }
 
@@ -321,6 +360,6 @@ internal fun PickedPicture(picture: @Composable (Modifier) -> Unit) {
                 translationY = at.top
             }
         )
-        Canvas(Modifier.fillMaxSize()) { with(arrival) { ring(pictureAt) } }
+        Canvas(Modifier.fillMaxSize()) { if (!arrival.onSurface) with(arrival) { ring(pictureAt) } }
     }
 }

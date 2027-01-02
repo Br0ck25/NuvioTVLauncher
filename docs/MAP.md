@@ -930,7 +930,7 @@ shared helpers: `docs/HELPERS.md`.
 - `InstalledAppCard.kt`: InstalledAppCard()
 - `InstalledAppsHomeRow.kt`: InstalledAppsHomeRow()
 - `LaunchMotion.kt`: LaunchMotion, arrivesAfterLaunch(), LaunchBackdrop
-- `LauncherLogo.kt`: LAUNCHER_LOGO_WIDTH_FRACTION, LauncherLogo(), launcherLogoPng()
+- `LauncherLogo.kt`: LAUNCHER_LOGO_WIDTH_FRACTION, LauncherLogo(), LogoPainter, launcherLogoPng()
 - `LauncherSetupState.kt`: LauncherSetupState, rememberLauncherSetupState()
 - `LiveGlass.kt`: PageBehind, LocalPageBehind, pageBehind(), liveGlass()
 - `LongListJumps.kt`: LongListJumps, rememberLongListJumps()
@@ -958,6 +958,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SkinFrost.kt`: Frost, rememberFrost(), FrostOnItsWay, blurredArt()
 - `SkinSurfaces.kt`: SkinPanelKind, skinPanel(), darkGlassPanel(), skinCard(), skinPanelAround(), drawFocusGlow(), skinControlBorder(), skinRestFill(), skinFocusFill(), skinControlRing(), +7
 - `StartScrim.kt`: startScrim(), fadeSide()
+- `SurfaceAnimation.kt`: SurfaceAnimation, SurfaceAnimationView(), SmoothClock
 - `ThemeGlow.kt`: dimGlow(), ProfileGlowBackground()
 - `VersionTag.kt`: VersionTag
 - `VisibleFocusIndices.kt`: rememberVisibleFocusIndices()
@@ -1331,6 +1332,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/profile
 
 - `AdminPinPage.kt`: AdminPinPage()
+- `ArrivalSurface.kt`: LoadingRing, ArrivalSurface, ArrivalOnSurface()
 - `PrivatePin.kt`: PrivatePin, rememberPrivatePin(), PrivatePinKeys, PrivatePinPad(), PrivatePinDialog(), PrivatePinRow(), PinInputDialog(), NewPinDialog()
 - `ProfileArrival.kt`: ProfileArrival, LocalProfileArrival, arrivesFromPicker(), profileLandsHere(), risesIntoHome(), ProfileArrivalStage(), staysBehindHome(), leavesForHome(), PickedPicture()
 - `ProfileEditorLayout.kt`: profileEditorPanel(), profileEditorGap(), profileEditorPictureSize(), profileAvatarsRoom(), ProfileEditorSides()
@@ -2174,6 +2176,7 @@ shared helpers: `docs/HELPERS.md`.
 - `OwnIconPackMenusTest.kt`: OwnIconPackMenusTest
 - `PageCardChoicesTest.kt`: PageCardChoicesTest
 - `ScrollEdgeFadeTest.kt`: ScrollEdgeFadeTest
+- `SmoothClockTest.kt`: SmoothClockTest
 - `UltraLaunchTest.kt`: UltraLaunchTest
 - `WatchQueuePagesTest.kt`: WatchQueuePagesTest
 

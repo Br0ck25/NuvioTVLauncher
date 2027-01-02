@@ -147,6 +147,7 @@ to change a line, change the KDoc.
 - `LauncherLogo.kt`
   - `LAUNCHER_LOGO_WIDTH_FRACTION`: Width of the logo as a share of the start-up animation's width (for a box cropped like the animation).
   - `LauncherLogo()`: The Nuvio Ultra logo: the start-up animation's last frame, in [option]'s colours, sized by its height or width.
+  - `LogoPainter`: Draws the finished [logo] with its label into a [LauncherLogo]'s box; [lit]: light may pass over it.
   - `launcherLogoPng()`: [LauncherLogo] in the chosen icon colour as a PNG, for the pages a phone opens.
 - `LauncherSetupState.kt`
   - `LauncherSetupState`
@@ -420,12 +421,16 @@ to change a line, change the KDoc.
 - `StreamBadgeChips.kt`
   - `StreamBadgeChips()`
   - `StreamImportedBadgeChip()`
+- `SurfaceAnimation.kt`
+  - `SurfaceAnimation`: An animation drawn on its own thread and its own see-through surface above the window, so that it keeps moving while the main thread is busy building a page.
+  - `SurfaceAnimationView()`: The surface [animation] draws on, over the whole page.
+  - `SmoothClock`: An animation's time.
 - `Synopsis.kt`
   - `SynopsisDescription()`
   - `SynopsisOverlay()`: The whole of a description, over the page.
 - `ThemeGlow.kt`
-  - `dimGlow()`: Home's Apps-row glow: a dim version of the Live TV guide's glow in colours [a] and [b].
-  - `ProfileGlowBackground()`: The profile picker's background: the Apps-row glow in [color] (a profile's colour), fading between colours.
+  - `dimGlow()`: Home's Apps-row glow: the Live TV guide's glow in colours [a] and [b], darkened by [dim] (0 to 1).
+  - `ProfileGlowBackground()`: The profile picker's background: the Apps-row glow in [color] (a profile's colour), as bright as the guide's, fading between colours.
 - `TrackingAddonConsentDialog.kt`
   - `TrackingAddonConsentDialog()`
 - `TrailerPlayer.kt`

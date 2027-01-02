@@ -69,7 +69,7 @@ internal object ProfileSelectionSpacing {
     val ScreenPaddingHorizontal = NuvioTheme.spacing.huge
     val ScreenPaddingVertical = NuvioTheme.spacing.xxxl
     val LogoHeight = 75.dp // The logo has two lines (NUVIO, ULTRA)
-    val LogoToHeading = 28.dp
+    val LogoToHeading = 36.dp // The version label reaches into it
     val HeadingToSubheading = NuvioTheme.spacing.md
     val GridItemGap = 28.dp
     val CompactGridItemGap = NuvioTheme.spacing.md

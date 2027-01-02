@@ -152,7 +152,11 @@ internal fun ProfileSelectionMainContent(
         // An upright phone is tall: the profiles stay under the title, and all of it a little above the middle.
         val together = phoneLook && !low
         if (together) Spacer(modifier = Modifier.weight(0.6f, fill = true))
-        LauncherLogo(modifier = Modifier.height(if (low) 48.dp else ProfileSelectionSpacing.LogoHeight), tagged = true, light = { arrival?.light ?: 0f })
+        LauncherLogo(
+            modifier = Modifier.height(if (low) 48.dp else ProfileSelectionSpacing.LogoHeight)
+                .onPlaced { arrival?.onLogo(it) }.graphicsLayer { alpha = if (arrival?.onSurface == true) 0f else 1f },
+            tagged = true, light = { arrival?.light ?: 0f }
+        )
 
         Spacer(modifier = Modifier.height(if (low) 8.dp else ProfileSelectionSpacing.LogoToHeading))
 

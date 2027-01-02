@@ -1,13 +1,10 @@
 package com.nuvio.tv.ui.components
 
-import android.graphics.PixelFormat
 import android.os.Build
-import android.view.SurfaceView
 import androidx.annotation.DrawableRes
 import androidx.annotation.RawRes
 import androidx.annotation.RequiresApi
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.EaseInOut
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
@@ -25,12 +22,12 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -52,7 +49,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
-import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.airbnb.lottie.LottieComposition
@@ -218,16 +214,7 @@ private fun SurfaceLaunchAnimation(state: LaunchAnimationState, fadingOut: Boole
             )
         }
         if (!surfaceFailed) {
-            AndroidView(
-                factory = { viewContext ->
-                    SurfaceView(viewContext).apply {
-                        setZOrderOnTop(true)
-                        holder.setFormat(PixelFormat.TRANSLUCENT)
-                        holder.addCallback(player)
-                    }
-                },
-                modifier = Modifier.fillMaxSize()
-            )
+            SurfaceAnimationView(player)
         }
         AnimatedVisibility(
             visible = surfaceFailed && !state.playing,
@@ -264,8 +251,8 @@ private fun WindowLaunchAnimation(state: LaunchAnimationState, fadingOut: Boolea
             }
         }
     }
-    val progress = remember(state) { Animatable(0f) }
-    val started by remember(state) { derivedStateOf { progress.value > 0f } }
+    val progress = remember(state) { mutableFloatStateOf(0f) }
+    val started by remember(state) { derivedStateOf { progress.floatValue > 0f } }
     val tag by produceState<VersionTag?>(null) { value = withContext(Dispatchers.IO) { VersionTag(context.applicationContext, VersionTag.Place.Launch) } }
     val exit by animateFloatAsState(
         targetValue = if (fadingOut) 1f else 0f,
@@ -283,10 +270,12 @@ private fun WindowLaunchAnimation(state: LaunchAnimationState, fadingOut: Boolea
         val loadedComposition = loaded.await()
         opening.join()
         if (loadedComposition != null) {
-            // The logo may leave before the light has quite passed over it: that goes on meanwhile.
-            val leave = launch { snapshotFlow { progress.value }.first { it >= LaunchMotion.EXIT_FRAME / LaunchMotion.FRAMES }; state.playing = false }
-            progress.animateTo(1f, tween(loadedComposition.duration.roundToInt(), easing = LinearEasing))
-            leave.join()
+            val clock = SmoothClock()
+            while (progress.floatValue < 1f) {
+                progress.floatValue = (withFrameNanos(clock::at) / loadedComposition.duration).coerceAtMost(1f)
+                // The logo may leave before the light has quite passed over it: that goes on meanwhile.
+                if (progress.floatValue >= LaunchMotion.EXIT_FRAME / LaunchMotion.FRAMES) state.playing = false
+            }
         }
         state.playing = false
     }
@@ -310,16 +299,16 @@ private fun WindowLaunchAnimation(state: LaunchAnimationState, fadingOut: Boolea
                     .wrapContentSize()
                     .requiredSize(wordmark) // Wider than a phone; the logo in it isn't
                     .graphicsLayer {
-                        val reveal = (progress.value / WORDMARK_REVEAL).coerceIn(0f, 1f)
+                        val reveal = (progress.floatValue / WORDMARK_REVEAL).coerceIn(0f, 1f)
                         val scale = lerp(OpeningSize / wordmark, 1f, EaseInOut.transform(reveal)) * LaunchMotion.exitScale(exit)
                         scaleX = scale
                         scaleY = scale
                     }
                     .drawBehind {
                         drawIntoCanvas { canvas ->
-                            lottie.progress = progress.value
+                            lottie.progress = progress.floatValue
                             lottie.draw(canvas.nativeCanvas)
-                            tag?.draw(canvas.nativeCanvas, size.width, progress.value * LaunchMotion.FRAMES)
+                            tag?.draw(canvas.nativeCanvas, size.width, progress.floatValue * LaunchMotion.FRAMES)
                         }
                     }
             )

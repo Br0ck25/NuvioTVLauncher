@@ -13,6 +13,9 @@ Everything since 1.3.0-beta.4.
 - Notifications for recordings and for playing in another app now show the Nuvio Ultra symbol.
 - After you pick a profile, the start-up animation no longer plays again: a loading ring runs around your picture while light passes over the logo.
 - On a TV, the profile page then zooms into Home while your picture flies to its place in the top bar. On a phone, it fades through to Home.
+- The start-up animation and the loading ring are built to keep moving smoothly while the app loads, instead of skipping or freezing.
+- The profile colors behind "Who's watching?" are about twice as bright.
+- The version label under the logo is larger on TVs, so you can read it from the couch.
 - App Icon: the word ULTRA in the start-up animation takes the icon's colors, or stays white if you turn that off.
 - App Icon: on a TV, the names of the bottom three icon colors are no longer cut off.
 - On devices that can't play the start-up animation the fast way, it now uses your icon color too.

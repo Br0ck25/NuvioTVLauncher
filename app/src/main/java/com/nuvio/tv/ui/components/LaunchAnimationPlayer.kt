@@ -3,20 +3,12 @@ package com.nuvio.tv.ui.components
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
-import android.graphics.HardwareRenderer
 import android.graphics.Paint
 import android.graphics.PorterDuff
 import android.graphics.RectF
-import android.graphics.RenderNode
 import android.graphics.Shader
 import android.os.Build
-import android.os.Handler
-import android.os.HandlerThread
-import android.os.Looper
-import android.os.Process
 import android.util.Log
-import android.view.Choreographer
-import android.view.SurfaceHolder
 import android.view.animation.PathInterpolator
 import androidx.annotation.ColorInt
 import androidx.annotation.RawRes
@@ -42,7 +34,7 @@ internal class LaunchAnimationPlayer(
     private val revealFraction: Float,
     private val spinner: Spinner,
     private val onFirstFrame: () -> Unit
-) : SurfaceHolder.Callback {
+) : SurfaceAnimation("LaunchAnimation") {
 
     /** Mirrors [LoadingIndicator]: [sizePx] square, centred [offsetYPx] below the screen centre. */
     class Spinner(val sizePx: Float, val offsetYPx: Float)
@@ -51,34 +43,20 @@ internal class LaunchAnimationPlayer(
     val prepared = CompletableDeferred<Long?>()
 
     private val appContext = context.applicationContext
-    private val thread = HandlerThread("LaunchAnimation", Process.THREAD_PRIORITY_DISPLAY).apply { start() }
-    private val handler = Handler(thread.looper)
-    private val mainHandler = Handler(Looper.getMainLooper())
-    private val surfaceLock = Any()
-
-    // Guarded by surfaceLock.
-    private var renderer: HardwareRenderer? = null
-    private var width = 0
-    private var height = 0
-    private var released = false
-
     // Everything below is only touched on the render thread.
-    private val renderNode = RenderNode(TAG)
     private val backdrop = LaunchBackdrop(context)
     private var tag: VersionTag? = null
     private var drawable: LottieDrawable? = null
     private var durationNanos = 0L
     private var onFinished: (() -> Unit)? = null
     private var started = false
-    private var startNanos = -1L
+    private val clock = SmoothClock()
+    private var warmed = 0
     private var glowNanos = 0L
     private var finishedAtNanos = -1L
     private var fadeRequested = false
     private var fadeStartNanos = -1L
-    private var done = false
-    private var frameScheduled = false
     private var firstFramePosted = false
-    private val frameCallback = Choreographer.FrameCallback(::onFrame)
     private val spinnerPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeCap = Paint.Cap.ROUND
@@ -116,6 +94,7 @@ internal class LaunchAnimationPlayer(
                 it.recycle()
             }
             prepared.complete(composition.duration.toLong())
+            scheduleFrame()
         } catch (e: Exception) {
             Log.w(TAG, "Launch animation failed to load", e)
             prepared.complete(null)
@@ -156,60 +135,53 @@ internal class LaunchAnimationPlayer(
         }
     }
 
-    private fun scheduleFrame() {
-        if (!started || done || frameScheduled) return
-        frameScheduled = true
-        Choreographer.getInstance().postFrameCallback(frameCallback)
-    }
-
-    private fun onFrame(frameTimeNanos: Long) {
-        frameScheduled = false
-        val lottie = drawable ?: return
-        if (startNanos < 0) startNanos = frameTimeNanos
-        val progress = ((frameTimeNanos - startNanos).toFloat() / durationNanos).coerceIn(0f, 1f)
+    override fun onFrame(frameTimeNanos: Long): Boolean {
+        val lottie = drawable ?: return false
+        if (!started) return warmUp(lottie, frameTimeNanos)
+        val progress = (clock.at(frameTimeNanos) * 1_000_000f / durationNanos).coerceIn(0f, 1f)
         if (progress >= LaunchMotion.EXIT_FRAME / LaunchMotion.FRAMES && finishedAtNanos < 0) {
             finishedAtNanos = frameTimeNanos
             onFinished?.let { callback -> mainHandler.post { callback() } }
         }
         if (fadeRequested && fadeStartNanos < 0) fadeStartNanos = frameTimeNanos
         val exit = if (fadeStartNanos < 0) 0f else ((frameTimeNanos - fadeStartNanos) / 1_000_000f / LaunchMotion.EXIT_MS).coerceIn(0f, 1f)
-        val drawn = drawFrame(lottie, progress, frameTimeNanos, exit)
+        val drawn = draw(frameTimeNanos) { drawSplash(it, lottie, progress, frameTimeNanos, exit) }
         if (drawn && !firstFramePosted) {
             firstFramePosted = true
             mainHandler.post(onFirstFrame)
         }
-        if (exit >= 1f) {
-            done = true
-            return
-        }
         // Keep ticking until the Lottie finishes even without a surface, so the splash never waits on it.
         // After that, pause while there is no surface; surfaceCreated resumes the loop.
-        if (drawn || finishedAtNanos < 0) scheduleFrame()
+        return exit < 1f && (drawn || finishedAtNanos < 0)
     }
 
-    private fun drawFrame(lottie: LottieDrawable, progress: Float, frameTimeNanos: Long, exit: Float): Boolean {
-        synchronized(surfaceLock) {
-            val target = renderer ?: return false
-            if (width <= 0 || height <= 0) return false
-            renderNode.setPosition(0, 0, width, height)
-            val canvas = renderNode.beginRecording()
-            try {
-                val alpha = (LaunchMotion.exitAlpha(exit) * 255).roundToInt()
-                if (alpha <= 0) {
-                    canvas.drawColor(0, PorterDuff.Mode.CLEAR)
-                } else {
-                    backdrop.draw(canvas, width, height, LaunchMotion.backdropAlpha((frameTimeNanos - glowNanos) / 1_000_000f))
-                    drawWordmark(canvas, lottie, progress, exit)
-                    if (finishedAtNanos >= 0) drawSpinner(canvas, (frameTimeNanos - finishedAtNanos) / 1_000_000f, LaunchMotion.exitLogoAlpha(exit))
-                    // Scales every finished pixel by the fade, like a layer alpha but without an offscreen buffer.
-                    if (alpha < 255) canvas.drawColor(android.graphics.Color.argb(alpha, 0, 0, 0), PorterDuff.Mode.DST_IN)
-                }
-            } finally {
-                renderNode.endRecording()
-            }
-            val result = target.createRenderRequest().setVsyncTime(frameTimeNanos).syncAndDraw()
-            return result and (HardwareRenderer.SYNC_LOST_SURFACE_REWARD_IF_FOUND or HardwareRenderer.SYNC_CONTEXT_IS_STOPPED) == 0
+    /**
+     * While the start-up icon stands still: draws the coming frames too faintly to be seen. The graphics chip prepares each
+     * kind of drawing the first time it meets it, which would otherwise stop the animation halfway.
+     */
+    private fun warmUp(lottie: LottieDrawable, frameTimeNanos: Long): Boolean {
+        val frame = WARM_FRAMES.getOrNull(warmed) ?: return false
+        return draw(frameTimeNanos) { canvas ->
+            canvas.drawColor(0, PorterDuff.Mode.CLEAR)
+            canvas.saveLayerAlpha(null, 1)
+            backdrop.draw(canvas, canvas.width, canvas.height, 0.5f)
+            drawWordmark(canvas, lottie, frame / LaunchMotion.FRAMES, if (frame >= LaunchMotion.FRAMES) 0.5f else 0f)
+            canvas.restore()
+            warmed++
         }
+    }
+
+    private fun drawSplash(canvas: Canvas, lottie: LottieDrawable, progress: Float, frameTimeNanos: Long, exit: Float) {
+        val alpha = (LaunchMotion.exitAlpha(exit) * 255).roundToInt()
+        if (alpha <= 0) {
+            canvas.drawColor(0, PorterDuff.Mode.CLEAR)
+            return
+        }
+        backdrop.draw(canvas, canvas.width, canvas.height, LaunchMotion.backdropAlpha((frameTimeNanos - glowNanos) / 1_000_000f))
+        drawWordmark(canvas, lottie, progress, exit)
+        if (finishedAtNanos >= 0) drawSpinner(canvas, (frameTimeNanos - finishedAtNanos) / 1_000_000f, LaunchMotion.exitLogoAlpha(exit))
+        // Scales every finished pixel by the fade, like a layer alpha but without an offscreen buffer.
+        if (alpha < 255) canvas.drawColor(android.graphics.Color.argb(alpha, 0, 0, 0), PorterDuff.Mode.DST_IN)
     }
 
     private fun drawWordmark(canvas: Canvas, lottie: LottieDrawable, progress: Float, exit: Float) {
@@ -249,51 +221,14 @@ internal class LaunchAnimationPlayer(
         canvas.restore()
     }
 
-    fun release() {
-        synchronized(surfaceLock) { released = true }
-        destroyRenderer()
-        handler.post {
-            done = true
-            drawable = null
-        }
-        thread.quitSafely()
-    }
-
-    override fun surfaceCreated(holder: SurfaceHolder) {
-        synchronized(surfaceLock) {
-            if (released) return
-            val frame = holder.surfaceFrame
-            width = frame.width()
-            height = frame.height()
-            renderer = HardwareRenderer().apply {
-                setOpaque(false)
-                setContentRoot(renderNode)
-                setSurface(holder.surface)
-            }
-        }
-        handler.post(::scheduleFrame)
-    }
-
-    override fun surfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) {
-        synchronized(surfaceLock) {
-            this.width = width
-            this.height = height
-        }
-    }
-
-    override fun surfaceDestroyed(holder: SurfaceHolder) = destroyRenderer()
-
-    // HardwareRenderer.destroy waits for RenderThread to finish the last frame and closes its EGL surface.
-    // SurfaceView disconnects the surface right after surfaceDestroyed, and a frame still in flight then aborts the app.
-    private fun destroyRenderer() {
-        synchronized(surfaceLock) {
-            renderer?.destroy()
-            renderer = null
-        }
+    override fun release() {
+        handler.post { drawable = null }
+        super.release()
     }
 
     private companion object {
         const val TAG = "LaunchAnimation"
+        val WARM_FRAMES = floatArrayOf(0f, 20f, 40f, 50f, 60f, 70f, 80f, 90f, 105f, 115f, 129f)
         const val SPINNER_DELAY_MS = 400f
         const val SPINNER_FADE_IN_MS = 300f
         const val SPINNER_LOOP_MS = 2000f

@@ -24,6 +24,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.MainUiPrefs
 import com.nuvio.tv.domain.model.UserProfile
+import com.nuvio.tv.ui.components.LaunchAnimationGpu
 import com.nuvio.tv.ui.components.ProfileAvatarCircle
 import com.nuvio.tv.ui.screens.home.HomeProfile
 import com.nuvio.tv.ui.screens.home.HomeTopBarHeader
@@ -32,10 +33,18 @@ import com.nuvio.tv.ui.screens.home.LocalHomeProfile
 import com.nuvio.tv.ui.testing.Screens
 import com.nuvio.tv.ui.testing.asTelevision
 import com.nuvio.tv.ui.theme.NuvioTheme
+import io.mockk.every
+import io.mockk.mockkObject
+import io.mockk.unmockkAll
 import java.io.File
+import kotlin.math.cos
+import kotlin.math.sin
+import kotlinx.coroutines.delay
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -50,6 +59,13 @@ import org.robolectric.shadows.ShadowLooper
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class ProfileArrivalTest {
     @get:Rule val compose = createComposeRule()
+
+    @Before fun noGraphicsChip() {
+        mockkObject(LaunchAnimationGpu)
+        every { LaunchAnimationGpu.surfaceSupported(any()) } returns false
+    }
+
+    @After fun after() = unmockkAll()
 
     private val arrival = ProfileArrival()
     private var ready by mutableStateOf(false)
@@ -148,6 +164,34 @@ class ProfileArrivalTest {
         assertTrue("$from $to", to.top < from.top && to.width < from.width / 2)
         finish()
         save("arrival tv", 3)
+    }
+
+    @Test fun `the ring is handed to its own surface and back before Home shows`() {
+        asTelevision()
+        open(topBar = true)
+        val calls = mutableListOf<String>()
+        arrival.surface = object : ArrivalSurface {
+            override suspend fun close(): Float { calls += "close"; delay(366); return 2_500f }
+            override fun letGo() { calls += "letGo ${arrival.onSurface} ${arrival.leaving}" }
+        }
+        fun ring(shot: Bitmap): Int { // Coloured pixels just outside the picture
+            val at = arrival.pictureAt
+            val out = at.width / 2f * 115f / 96f
+            return (0 until 360 step 5).count { val a = Math.toRadians(it.toDouble()); val p = shot.getPixel((at.center.x + out * cos(a)).toInt(), (at.center.y + out * sin(a)).toInt()); android.graphics.Color.blue(p) > 200 }
+        }
+        compose.runOnUiThread { arrival.pick(2) }
+        step(700)
+        assertTrue("the page draws the ring until the surface does", ring(shot()) > 10)
+        compose.runOnUiThread { arrival.onSurfaceShown() }
+        step(100)
+        assertEquals("the page leaves the ring to the surface", 0, ring(shot()))
+        ready = true
+        var waited = 0
+        while (!arrival.leaving && waited++ < 60) step(16)
+        assertEquals(listOf("close", "letGo false false"), calls)
+        assertTrue("the page has the closed ring again", ring(shot()) > 60)
+        step(700)
+        finish()
     }
 
     @Test @Config(qualifiers = Screens.PHONE) fun `on a phone the page fades through to Home`() {
