@@ -32,6 +32,9 @@ Kushagra Singh, Aaditya Srinivasan, Abhi, Galaxyyss, Kaaaaii, Kabir Singh Bhatia
 
 ## Music port
 
+Music has been reworked since this port: most of its pages and player are our own now. Its engine
+(`music-tv/kotlin/com/music/bitchord`) is still BitChord's, and parts of the pages and player are Nuvio One's.
+
 On 2026-12-16 ghbarker adapted the
 [Music TV sources](https://github.com/zoga2o3-ops/Nuvio-One/tree/54951ad0aca957299fea1d38f13b76e08097ff60/app/src/main/java/com/nuvio/tv/music)
 and the [BitChord sources carried by Nuvio One](https://github.com/zoga2o3-ops/Nuvio-One/tree/54951ad0aca957299fea1d38f13b76e08097ff60/app/src/main/java/com/music/bitchord)
@@ -58,8 +61,9 @@ from [Spotifly](https://github.com/ralph/Spotifly), under the MIT license. The p
 
 ## NuTube and shared playback engine
 
-The NuTube screen, search, feeds, account controls, playback panels, caption
-tools, preview, preferences, translations and associated tests come from
+nuTube is our own, built on parts of OneTube. The parts of its screen, search, feeds, account
+controls, playback panels, caption tools, preview, preferences, translations and associated tests
+that we use come from
 [Nuvio One at 54951ad](https://github.com/zoga2o3-ops/Nuvio-One/tree/54951ad0aca957299fea1d38f13b76e08097ff60/app/src/main/java/com/nuvio/tv/youtube).
 The storyboard decoder is adapted from [Nuvio One’s seek preview](https://github.com/zoga2o3-ops/Nuvio-One/blob/54951ad0aca957299fea1d38f13b76e08097ff60/app/src/main/java/com/nuvio/tv/ui/screens/player/seekpreview/YouTubeStoryboardFrameSource.kt). The ported code identifies its original paths. The Gradle source selection,
 Nuvio profile lifecycle, per-profile local storage, dedicated Media3 player

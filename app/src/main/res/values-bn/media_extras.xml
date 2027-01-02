@@ -4,7 +4,8 @@
     <string name="media_music_hint">গান, অ্যালবাম ও প্লেলিস্ট ব্রাউজ করুন, অথবা USB ও নিজের সার্ভার থেকে মিউজিক চালান।</string>
     <string name="media_keep_video_playing">ব্যাক চাপলেও ভিডিও চলতে থাকবে</string>
     <string name="media_keep_video_playing_hint">YouTube ভিডিও থেকে বেরিয়ে এলেও ব্রাউজ করার সময় শব্দ চলতে থাকে। বন্ধ থাকলে প্লেয়ারের ব্যাকগ্রাউন্ড বোতাম ব্যবহার না করলে ভিডিও থেমে যায়।</string>
-    <string name="media_one_credit">NuTube ও মিউজিক তৈরি হয়েছে zoga2o3-ops, samde ও Nuvio One-এর অবদানকারীদের মূল টিভি ভিডিও ও মিউজিক ফিচার থেকে। তাদের মূল কোড GPLv3 লাইসেন্সের অধীন। YouTube হলো Google LLC-এর ট্রেডমার্ক। এই অ্যাপটি স্বাধীন এবং Google দ্বারা অনুমোদিত নয়।</string>
+    <string name="licenses_attributions_uses_code">এই অ্যাপের কিছু অংশ এই প্রকল্প থেকে এসেছে (%1$s)। কোনগুলি, তা আমাদের GitHub-এর ক্রেডিট পাতায় লেখা আছে।</string>
+    <string name="media_one_credit">মিউজিকের কিছু অংশ এবং nuTube-এ ব্যবহৃত OneTube-এর অংশগুলি zoga2o3-ops, samde ও Nuvio One-এর অবদানকারীদের তৈরি। তাদের মূল কোড GPLv3 লাইসেন্সের অধীন। YouTube হলো Google LLC-এর ট্রেডমার্ক। এই অ্যাপটি স্বাধীন এবং Google দ্বারা অনুমোদিত নয়।</string>
     <string name="media_bitchord_credit">মিউজিক লাইব্রেরি, গানের কথা, ট্র্যাক মেলানো ও প্লেব্যাক ডিজাইন Kushagra Singh ও অবদানকারীদের BitChord থেকে, Nuvio One-এর মাধ্যমে অভিযোজিত (GPLv3)। গানের কথার উৎসের মধ্যে আছে LRCLIB, Better Lyrics, Bini Lyrics ও YouTube Music।</string>
     <string name="media_smarttube_credit">শেয়ার করা মিডিয়া ইঞ্জিনটি Nuvio One-এর মাধ্যমে Yurii Liskov ও অবদানকারীদের SmartTube থেকে এসেছে। MediaServiceCore ও SharedModules MIT লাইসেন্স ব্যবহার করে। ইঞ্জিনে Apache Commons IO, EclipseSource J2V8 ও V8 JavaScript ইঞ্জিন রয়েছে।</string>
     <string name="media_sponsorblock_credit">সেগমেন্ট ডেটা Ajay Ramachandran ও কমিউনিটি অবদানকারীদের SponsorBlock থেকে (CC BY-NC-SA 4.0)।</string>

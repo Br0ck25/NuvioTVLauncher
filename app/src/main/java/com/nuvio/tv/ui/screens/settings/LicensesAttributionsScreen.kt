@@ -189,6 +189,7 @@ private fun LicensesAttributionsDetailsPanel(
                     AttributionDetailRow(item = nuvioLicenseItem())
                     AttributionDetailRow(item = glassioLicenseItem())
                     AttributionDetailRow(item = m3HomeLicenseItem())
+                    usedProjects().forEach { AttributionDetailRow(item = it) }
                 }
 
                 AttributionSection(
@@ -439,17 +440,35 @@ private fun dataAttributionItems() = listOf(
     )
 )
 
+/** The projects whose code is part of this app; guide/credits.md says which parts. */
+@Composable
+private fun usedProjects() = listOf(
+    Triple("Nuvio Arc", "GPL-3.0", "ysosrs123/NuvioTV-Fork"),
+    Triple("Vesper Home", "GPL-3.0", "KC900/vesper-home"),
+    Triple("Veil", "GPL-3.0", "trbrnt/Veil"),
+    Triple("TuvoraTV", "GPL-3.0", "paradox-kush/TuvoraTV"),
+    Triple("Homestead", "GPL-3.0", "Sarg338/Homestead"),
+    Triple("NuvioMobile", "GPL-3.0", "NuvioMedia/NuvioMobile"),
+    Triple("Nuvio ReSeq", "GPL-3.0", "abbaskip/Nuvio-ReSeq"),
+    Triple("marco-leons", "GPL-3.0", "marco-leons/NuvioTVLauncher"),
+    Triple("Kodi", "GPL-2.0-or-later", "xbmc/xbmc"),
+    Triple("LAV Filters", "GPL-2.0", "Nevcairiel/LAVFilters"),
+    Triple("TRaSH Guides", "MIT", "TRaSH-Guides/Guides")
+).map { (name, licence, repository) ->
+    LicenseAttributionItem(name, stringResource(R.string.licenses_attributions_uses_code, licence), "https://github.com/$repository")
+}
+
 @Composable
 private fun playbackLicenseItems() = listOf(
-    LicenseAttributionItem(
-        title = "Nuvio One",  // theme-check: ok: a name
-        body = stringResource(R.string.media_one_credit),
-        url = "https://github.com/zoga2o3-ops/Nuvio-One"
-    ),
     LicenseAttributionItem(
         title = "BitChord",  // theme-check: ok: a name
         body = stringResource(R.string.media_bitchord_credit),
         url = "https://github.com/kushagrasinghx/BitChord"
+    ),
+    LicenseAttributionItem(
+        title = "Nuvio One",  // theme-check: ok: a name
+        body = stringResource(R.string.media_one_credit),
+        url = "https://github.com/zoga2o3-ops/Nuvio-One"
     ),
     LicenseAttributionItem(
         title = "SmartTube / MediaServiceCore",  // theme-check: ok: a name
