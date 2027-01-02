@@ -924,6 +924,7 @@ shared helpers: `docs/HELPERS.md`.
 - `CardFit.kt`: fittedCardWidth(), fittedTo()
 - `ContinueWatchingOptionsDialog.kt`: ContinueWatchingOptionsDialog()
 - `DarkLogos.kt`: DarkLogos
+- `EvenRingTransformation.kt`: EvenRingTransformation
 - `FadeIntoPage.kt`: fadeIntoPage()
 - `FocusFromStart.kt`: FocusFromStart, rememberFocusFromStart()
 - `InstalledAppActionsDialog.kt`: InstalledAppActionsDialog(), appMenuButtonColors()
@@ -2161,6 +2162,7 @@ shared helpers: `docs/HELPERS.md`.
 - `CardFitTest.kt`: CardFitTest
 - `DarkLogosTest.kt`: DarkLogosTest
 - `DropDownMenusTest.kt`: DropDownMenusTest, picture()
+- `EvenRingTransformationTest.kt`: EvenRingTransformationTest
 - `FocusFromStartTest.kt`: FocusFromStartTest
 - `FocusScrollingTextLinesTest.kt`: FocusScrollingTextLinesTest
 - `FrostedPanelTest.kt`: FrostedPanelTest

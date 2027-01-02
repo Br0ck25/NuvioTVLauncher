@@ -92,6 +92,8 @@ to change a line, change the KDoc.
   - `ErrorState()`
   - `formatErrorStateMessage()`
   - `buildErrorStateAnnotatedMessage()`
+- `EvenRingTransformation.kt`
+  - `EvenRingTransformation`: Many profile pictures have a white ring drawn into them, often not quite centred, so cut out round it is thicker on one side.
 - `FadeIntoPage.kt`
   - `fadeIntoPage()`: A picture runs out into whatever is behind it where [away] is opaque; its colour doesn't matter.
 - `FocusFromStart.kt`
@@ -323,7 +325,7 @@ to change a line, change the KDoc.
   - `PosterCardStyle`
   - `PosterCardDefaults`
 - `ProfileAvatarCircle.kt`
-  - `ProfileAvatarCircle()`
+  - `ProfileAvatarCircle()`: A profile's round picture, or its initial on its colour.
 - `ProfileBackgroundPicker.kt`
   - `ProfileBackgroundPicker()`
   - `ProfileBackgroundImage()`

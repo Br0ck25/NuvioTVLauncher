@@ -13,6 +13,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -21,9 +22,11 @@ import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
+import coil3.request.transformations
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.core.util.firstGraphemeOrNull
 
+/** A profile's round picture, or its initial on its colour. */
 @Composable
 fun ProfileAvatarCircle(
     name: String,
@@ -39,10 +42,14 @@ fun ProfileAvatarCircle(
     val initial = name.firstGraphemeOrNull()?.uppercase() ?: "?"
     val fontSize = (size.value * 0.4f).sp
     val context = LocalContext.current
-    val imageRequest = remember(context, avatarImageUrl, imageCrossfade) {
+    // Twice as sharp as it is shown: scaled down by the graphics chip, its round lines are smooth.
+    val imagePx = with(LocalDensity.current) { size.roundToPx() * 2 }
+    val imageRequest = remember(context, avatarImageUrl, imageCrossfade, imagePx) {
         avatarImageUrl?.let {
             ImageRequest.Builder(context)
                 .data(it)
+                .size(imagePx)
+                .transformations(EvenRingTransformation)
                 .crossfade(imageCrossfade)
                 .build()
         }
@@ -66,9 +73,7 @@ fun ProfileAvatarCircle(
             AsyncImage(
                 model = imageRequest,
                 contentDescription = name,
-                modifier = Modifier
-                    .size(size)
-                    .clip(CircleShape),
+                modifier = Modifier.size(size), // Cut out round once, by the box: every further cut makes the edge rougher
                 contentScale = ContentScale.Crop
             )
         } else {
