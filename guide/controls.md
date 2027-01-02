@@ -4,7 +4,7 @@ How to get around Nuvio + IPTV with your TV remote. [Back to the README](../READ
 
 ### Remote buttons
 
-Open **Settings → Remote buttons** to see and change what each button does. The tabs along
+Open **Settings → Remote & Buttons** to see and change what each button does. The tabs along
 the top pick the screen (Watching Live TV, TV Guide, Sports, Multi-view, Watching a movie);
 the list shows every button with its **Press once** and **Press and hold** action side by side.
 Changed ones are marked **Changed**, and ones that can't be changed here (like Back) are marked **Fixed**.

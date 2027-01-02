@@ -34,7 +34,7 @@ Requires **Android 7.0 or newer** (Fire OS 6 or later). It has its own app ID (`
 
 ## Getting started
 
-1. On first run, follow the short **launcher setup** (Home app, Home button, notifications), then sign in with your Nuvio account. You can redo it later in **Settings → Default launcher**.
+1. On first run, follow the short **launcher setup** (Home app, Home button, notifications), then sign in with your Nuvio account. You can redo it later in **Settings → Launcher → Home Button**.
 2. Open **Settings → Live TV**.
 3. Choose **Add M3U Playlist** or **Add Xtream Codes Login**. For Xtream, pick **Include TV channels** and/or **Include movies & series**.
 4. Optionally **Add EPG Source** for an extra TV guide.
@@ -52,7 +52,7 @@ Requires **Android 7.0 or newer** (Fire OS 6 or later). It has its own app ID (`
 
 ## Use it as your Home screen
 
-Nuvio Launcher is a real Android Home app, the same way FLauncher and ArcLauncher are. It is not set as your Home app automatically: the first-run setup (and **Settings → Default launcher**) does it. Once it is your Home app:
+Nuvio Launcher is a real Android Home app, the same way FLauncher and ArcLauncher are. It is not set as your Home app automatically: the first-run setup (and **Settings → Launcher → Home Button**) does it. Once it is your Home app:
 
 - **Home** goes to the launcher's home page, scrolled to the top, from anywhere (another app, a detail page, the player). Any open panel closes.
 - **Double-tap Home** opens the profile switcher.
@@ -65,7 +65,7 @@ Nuvio Launcher is a real Android Home app, the same way FLauncher and ArcLaunche
 
 ### Simple setup: from the TV and your phone, no computer
 
-The first-run setup shows the steps, and everything is also in **Settings → Default launcher → Set up without a computer**. The TV shows a phone address; open it on a phone on the same Wi-Fi. On the TV turn on **Developer options → Wireless debugging** and open **Pair device with pairing code**, then type the port and code into the phone page and tap **Pair and set up**. The TV runs the commands itself (a phone can't run ADB), so there is nothing to copy:
+The first-run setup shows the steps, and you can run it again from **Settings → Launcher → Home Button**. The TV shows a phone address; open it on a phone on the same Wi-Fi. On the TV turn on **Developer options → Wireless debugging** and open **Pair device with pairing code**, then type the port and code into the phone page and tap **Pair and set up**. The TV runs the commands itself (a phone can't run ADB), so there is nothing to copy:
 
 | Button on the phone page | What it does on the TV |
 |---|---|
@@ -82,11 +82,11 @@ On **Google TV**, Android usually keeps Google's own launcher as Home even after
 
 ### Install with Tellyscope (no computer needed)
 
-[Tellyscope](https://github.com/man15h/tellyscope) is an ADB-based installer that runs on its own. After installing the release APK with it, open Nuvio Launcher, go to **Settings → Default launcher** and choose **Make this launcher the Home app**, then confirm the system dialog. Installing does not select Nuvio Launcher as Home by itself. Some TV firmware blocks third-party Home apps however they are installed; if the native Home setting works, the accessibility service is optional.
+[Tellyscope](https://github.com/man15h/tellyscope) is an ADB-based installer that runs on its own. After installing the release APK with it, open Nuvio Launcher, go to **Settings → Launcher** and choose Nuvio under **Android's Home App**, then confirm the system dialog. Installing does not select Nuvio Launcher as Home by itself. Some TV firmware blocks third-party Home apps however they are installed; if the native Home setting works, the accessibility service is optional.
 
 ### Fallback: manual ADB from a computer
 
-Use this only if your TV has no Wireless debugging option or the phone setup did not work. You can also try **Settings → Default launcher → Make this launcher the Home app** first.
+Use this only if your TV has no Wireless debugging option or the phone setup did not work. You can also try **Settings → Launcher → Android's Home App** first.
 
 Before you start:
 
@@ -155,7 +155,7 @@ Some Fire TV and vendor firmware blocks replacement Home apps. A successful inst
 **Accessibility override and final checks**
 
 - The accessibility service is `com.nuvio.tv.launcher/com.nuvio.tv.core.launcher.LauncherAccessibilityService`.
-- Prefer turning it on in the TV's UI (**Settings → System → Accessibility**, or **Settings → Default launcher → Home button override**). Don't run `settings put secure enabled_accessibility_services ...` by hand: it replaces the whole enabled list and can switch off TalkBack. The phone setup page merges it safely for you.
+- Prefer turning it on in the TV's UI (**Settings → System → Accessibility**, or **Settings → Launcher → Home Button Override**). Don't run `settings put secure enabled_accessibility_services ...` by hand: it replaces the whole enabled list and can switch off TalkBack. The phone setup page merges it safely for you.
 - Test Home from another app and from inside Nuvio Launcher, and double-Home for the profile switcher (some firmware reserves double-Home).
 - To go back, choose the original launcher in the TV's Default apps / Home app settings, or use **Switch back to the original launcher** on the phone setup page, and turn off the override.
 - When finished, disconnect ADB and turn off wireless debugging. Never expose ADB ports to the internet.

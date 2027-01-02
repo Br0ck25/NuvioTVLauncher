@@ -1,31 +1,22 @@
-# Nuvio With Live TV Issue Guidelines
+# Nuvio Launcher Issue Guidelines
 
-Nuvio With Live TV is a fork of Nuvio focused on adding and improving
-Live TV functionality.
+Nuvio Launcher is a home screen for Google TV, Android TV and Fire TV, and an app for phones.
 
 ## What belongs here?
 
-Issues should be specifically related to:
+Problems with the launcher and everything in it, and ideas for it:
 
-- Live TV
-- IPTV
-- M3U playlists
-- Xtream Codes
-- XMLTV / EPG
-- Channel management
-- Channel groups
-- Favorites
-- Recently watched channels
-- Catch-up TV
-- Live TV playback
-- Live TV search
-- Live TV UI / UX
-- Live TV integration with the Nuvio experience
+- Home, the side menu, apps, Quick Settings and remote buttons
+- Live TV, recordings and On Demand
+- Sports and the Calendar
+- nuTube and Music
+- Setup Sync, profiles and backups
+- The phone app
 
 ## What does NOT belong here?
 
-Please do not submit requests or bugs for functionality unrelated
-to Live TV, including the original Nuvio movie and TV experience.
+Problems with Nuvio's movies, shows, add-ons or accounts that also happen in the official app belong with
+[Nuvio](https://github.com/NuvioMedia/NuvioTV/issues).
 
 ## Before submitting
 
@@ -33,4 +24,4 @@ Please search existing issues first. Duplicate requests make it
 harder to track development.
 
 Feature requests are suggestions and are not guarantees of future
-implementation.
+implementation. Issues are public: leave out logins and playlist addresses.

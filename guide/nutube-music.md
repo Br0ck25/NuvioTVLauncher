@@ -7,7 +7,7 @@
 YouTube has its own page in the side menu. **Nothing from YouTube shows up on Nuvio's Home or in Continue Watching.** Your YouTube watching stays on the YouTube page.
 
 ### Browsing
-- **Tabs:** Home, Subscriptions, History, Playlists, Live, Music, Gaming, News, Sports, Shorts and Channels. Turn any tab on or off and put them in any order under **Settings → YouTube**.
+- **Tabs:** Home, Subscriptions, History, Playlists, Live, Music, Gaming, News, Sports, Shorts and Channels. Turn any tab on or off and put them in any order under **Settings → nuTube**.
 - **Remember the last tab:** open on the tab you were on, or always start on Home.
 - **Search** with suggestions as you type, plus your search history.
 - **Channel pages and playlists,** with endless scrolling in the feeds.
@@ -40,7 +40,7 @@ Open the YouTube button in the player for:
 - **Hide this channel.**
 
 ### Skipping and cleaning up
-- **SponsorBlock:** skip sponsors, intros, outros, self-promotion and more automatically, or have the app **ask first** with a skip card. Choose what to skip under **Settings → YouTube**.
+- **SponsorBlock:** skip sponsors, intros, outros, self-promotion and more automatically, or have the app **ask first** with a skip card. Choose what to skip under **Settings → nuTube**.
 - **DeArrow:** community-written titles and real thumbnails in place of clickbait. Each part can be turned on or off.
 - **No ads** in playback.
 - **Feed filters:** hide Shorts, watched videos and upcoming premieres.

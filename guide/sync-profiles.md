@@ -9,7 +9,7 @@
 - **Encrypted:** the saved setup, including your IPTV logins, is encrypted on your device before it is sent. Only your Nuvio account can open it: the key is kept there and on your own devices, never on our server.
 - **First device out of reach?** A new device that can't open your saved setup yet can start from your Google Drive backup. It joins by itself later and asks which setup to keep.
 - **Lost a device?** Remove it under **Your Devices**. It can no longer open your saved setup, but it keeps what is already on it, so change any logins you worry about.
-- **In your control:** **Launcher settings → Account & Profiles → Sync to your other devices** has Sync Now, Restore Earlier Copy, Disconnect and Delete Saved Setup.
+- **In your control:** **Settings → Account & Profiles → Sync to Your Other Devices** has Sync Now, Restore Earlier Copy, Disconnect and Delete Saved Setup.
 
 ---
 

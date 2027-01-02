@@ -7,7 +7,7 @@
 <details>
 <summary><b>Where do sports scores come from?</b></summary>
 
-ESPN's public feed, FotMob's league data through Nuvio + IPTV's sports data service, TheSportsDB, WWE/AEW/TNA and boxing schedules, and sporting-events.org. Sports they don't cover are found in your own TV guide.
+Most scores, schedules, tables, team logos and colors come from ESPN's free public feed, and league data from FotMob through Nuvio + IPTV's sports data service. Minor-league and junior hockey come from HockeyTech and Minor League Baseball from MLB's stats service. Non-league football, rugby league, UK ice hockey, Gaelic games, netball, and the wrestling and boxing schedules come from TheSportsDB, and some event dates from sporting-events.org. Sports they don't cover are found in your own TV guide.
 </details>
 
 <details>
@@ -65,12 +65,6 @@ Choose the channel from the episode's Live TV options. It's remembered for that 
 </details>
 
 <details>
-<summary><b>Where do the scores come from?</b></summary>
-
-Scores, schedules, tables, team logos and colors come from ESPN's free public feed. Minor-league and junior hockey come from HockeyTech and Minor League Baseball from MLB's stats service. Non-league football, rugby league, UK ice hockey, Gaelic games, netball, and the wrestling and boxing schedules come from TheSportsDB, and some event dates from sporting-events.org. Sports they don't cover are found in your own TV guide.
-</details>
-
-<details>
 <summary><b>Some channels show "Programming" or the wrong listings.</b></summary>
 
 Long-press the channel and choose **Assign EPG**. Press Left to search, or pick a TV guide from the buttons at the top. If every channel is off by the same amount, use **Guide time shift**.
@@ -109,13 +103,13 @@ Turn off **Audio passthrough** under **Settings → Live TV → Watching**.
 <details>
 <summary><b>My setup didn't come over to my other TV or phone.</b></summary>
 
-Make sure both are connected to the same Google account in **Launcher settings → Account & Profiles → Sync to your other devices**, then press **Sync Now** on each.
+Make sure both are signed in to the same Nuvio account and that Setup Sync is on in **Settings → Account & Profiles → Sync to Your Other Devices**, then press **Sync Now** on each.
 </details>
 
 <details>
 <summary><b>What does Setup Sync store, and where?</b></summary>
 
-Your setup (playlists, guides, logins, favorites and settings), on our own server. It is encrypted on your device before it is sent, and only your Nuvio account can open it: the key is kept there and on your own devices, never on our server. Signing in to Nuvio is enough on a new device. Turn off **Playlists and logins** under **What to sync** to keep logins out of it. **Delete Saved Setup** removes it at any time. See the [privacy policy](../PRIVACY.md).
+Your setup (playlists, guides, logins, favorites and settings), on our own server. It is encrypted on your device before it is sent, and only your Nuvio account can open it: the key is kept there and on your own devices, never on our server. Signing in to Nuvio is enough on a new device. Turn off **Playlists and Logins** under **What to Sync** to keep logins out of it. **Delete Saved Setup** removes it at any time. See the [privacy policy](../PRIVACY.md).
 </details>
 
 ---
