@@ -2261,6 +2261,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeTopBarOrderTest.kt`: HomeTopBarTestApp, HomeTopBarOrderTest
 - `HomeTopBarPlayingSlotTest.kt`: HomeTopBarPlayingSlotTest
 - `HomeTopBarShadeTest.kt`: HomeTopBarShadeTest
+- `HomeTrailerBesideMenuTest.kt`: HomeTrailerBesideMenuTest
 - `ModernHeroArtworkBackgroundTest.kt`: ModernHeroArtworkBackgroundTest
 - `NotificationsDrawerTest.kt`: NotificationsDrawerTest
 - `PhoneHeroRowTest.kt`: PhoneHeroRowTest
