@@ -112,6 +112,13 @@ internal object PlayerPlaybackNetworking {
             .retryOnConnectionFailure(true)
             .addInterceptor(userAgentFallbackInterceptor)
             .addInterceptor { chain ->
+                chain.proceed(chain.request()).also {
+                    // The add-on's server often sends on to another one: a refusal there counts for the source's own address too.
+                    val waitMs = ParallelRangeRetryAfter.parseHeaderMs(it.header("Retry-After")?.trim())
+                    setOf(chain.request().url.host, it.request.url.host).forEach { host -> com.nuvio.tv.core.player.BusyHosts.onAnswer(host, it.code, waitMs) }
+                }
+            }
+            .addInterceptor { chain ->
                 val request = chain.request()
                 try {
                     chain.proceed(request)

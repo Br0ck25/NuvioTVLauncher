@@ -82,6 +82,7 @@ internal fun PlayerRuntimeController.showErrorUnlessSourceFallback(errorMessage:
  */
 internal fun PlayerRuntimeController.tryFallbackToNextSourceAfterError(errorMessage: String): Boolean {
     if (sourceFallbackJob?.isActive == true) return true
+    com.nuvio.tv.core.player.BusyHosts.onSourceLeft()
     if (!streamAutoPlayFallbackActive || autoSwitchInternalPlayerOnErrorEnabled) return false
     if (hasRenderedFirstFrame && !tunneledFirstFrameAssumed) return false
     val failedUrl = currentStreamUrl

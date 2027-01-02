@@ -182,9 +182,9 @@ object StreamAutoPlaySelector {
                 emptyList()
             }
             val bingeGroupMatch = if (sameGroup.size > 1) {
-                StreamQualityRank.rank(sameGroup, qualityRules, lowQualityGroups).firstOrNull()
+                BusyHosts.freeFirst(sameGroup) { StreamQualityRank.rank(it, qualityRules, lowQualityGroups).firstOrNull() }
             } else {
-                selectBingeGroupMatch(streams, targetBingeGroup)
+                BusyHosts.freeFirst(streams) { selectBingeGroupMatch(it, targetBingeGroup) }
             }
             if (bingeGroupMatch != null) return bingeGroupMatch
             // When bingeGroupOnly is set (MANUAL mode with only binge-group
@@ -199,11 +199,22 @@ object StreamAutoPlaySelector {
 
         if (mode == StreamAutoPlayMode.MANUAL) return null
 
+        return BusyHosts.freeFirst(candidateStreams) { pickFrom(it, mode, regexPattern, qualityRules, lowQualityGroups) }
+    }
+
+    /** What [mode] picks from [streams], which may all be picked. */
+    private fun pickFrom(
+        streams: List<Stream>,
+        mode: StreamAutoPlayMode,
+        regexPattern: String,
+        qualityRules: com.nuvio.tv.domain.model.DebridStreamPreferences?,
+        lowQualityGroups: LowQualityGroups
+    ): Stream? {
         return when (mode) {
             StreamAutoPlayMode.MANUAL -> null
-            StreamAutoPlayMode.FIRST_STREAM -> candidateStreams.firstOrNull { isPlayable(it) }
+            StreamAutoPlayMode.FIRST_STREAM -> streams.firstOrNull { isPlayable(it) }
             StreamAutoPlayMode.QUALITY_RANK ->
-                StreamQualityRank.rank(candidateStreams.filter { isPlayable(it) }, qualityRules, lowQualityGroups).firstOrNull()
+                StreamQualityRank.rank(streams.filter { isPlayable(it) }, qualityRules, lowQualityGroups).firstOrNull()
             StreamAutoPlayMode.REGEX_MATCH -> {
                 val pattern = regexPattern.trim()
 
@@ -227,7 +238,7 @@ object StreamAutoPlaySelector {
                 } else null
 
                 // 1. Build list of ALL regex‑matching streams
-                val matchingStreams = candidateStreams.filter { stream ->
+                val matchingStreams = streams.filter { stream ->
                     if (!isPlayable(stream)) return@filter false
 
                     val searchableText = buildString {

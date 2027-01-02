@@ -89,6 +89,6 @@ internal object LinkSweep {
         val single = if (mode == StreamAutoPlayMode.QUALITY_RANK) StreamAutoPlayMode.FIRST_STREAM else mode
         val ordered = if (mode == StreamAutoPlayMode.QUALITY_RANK)
             StreamQualityRank.rank(pool, settings.streamQualityRules, settings.streamLowQualityGroups) else pool
-        return listOf(first) + ordered.filter { it !== first && pick(listOf(it), single) != null }
+        return listOf(first) + ordered.filter { it !== first && pick(listOf(it), single) != null }.sortedBy(BusyHosts::isBusy)
     }
 }
