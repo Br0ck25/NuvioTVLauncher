@@ -123,9 +123,12 @@ internal fun AppTilePicture(
     height: Dp = 40.dp, bannerWidth: Dp = height * (16f / 9f), lit: Boolean = false
 ) {
     val look = NuvioTheme.skin.appTiles
-    val bitmap by produceState(AppTileImages.peek(app, shape, look), app.packageName, app.iconKey, shape, look) { value = load(app, shape, look) }
+    // An upright banner tile shows the icon, as the real one does (InstalledAppCard).
+    val upright = shape == AppTileShape.BANNER && bannerWidth < height
+    val artShape = if (upright) AppTileShape.SQUARE else shape
+    val bitmap by produceState(AppTileImages.peek(app, artShape, look), app.packageName, app.iconKey, artShape, look) { value = load(app, artShape, look) }
     val (width, clip: Shape) = when (shape) {
-        AppTileShape.BANNER -> bannerWidth to RoundedCornerShape(height / 5) // theme-check: ok: the tile's own shape
+        AppTileShape.BANNER -> bannerWidth to RoundedCornerShape(if (upright) bannerWidth / 10 else height / 5) // theme-check: ok: the tile's own shape
         AppTileShape.PILL -> height * 2.6f to RoundedCornerShape(50)
         AppTileShape.CIRCLE -> height to CircleShape
         AppTileShape.ROUNDED_SQUARE -> height to RoundedCornerShape(height * 0.27f) // theme-check: ok: the tile's own shape
@@ -139,7 +142,8 @@ internal fun AppTilePicture(
                 Text(app.label, color = Color.White, fontSize = (height.value * 0.275f).sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(end = height * 0.15f))
             }
         } else {
-            Art(bitmap, if (shape == AppTileShape.BANNER && !app.isTvApp && bitmap?.let { AppTileArt.isWide(it) } != true) ContentScale.Fit else ContentScale.Crop)
+            val art = remember(bitmap, upright) { if (upright) bitmap?.let(AppTileArt::upright) else bitmap }
+            Art(art, if (shape == AppTileShape.BANNER && !upright && !app.isTvApp && art?.let { AppTileArt.isWide(it) } != true) ContentScale.Fit else ContentScale.Crop)
         }
     }
 }

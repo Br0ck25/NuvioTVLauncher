@@ -292,8 +292,8 @@ internal fun AppsPreview(apps: List<InstalledApp>, load: suspend (InstalledApp, 
                 PreviewRow(Modifier.pointsTo(change, "home", "menu", "names", "size", "orientation"), gap = NuvioTheme.spacing.lg) {
                     apps.drop(line * APPS_SHOWN).take(APPS_SHOWN).forEachIndexed { i, app ->
                         AppTile(
-                            app, load, if (page) menu else home, if (page) AppNameMode.ALWAYS else names, lit = i == 0 && line == 0,
-                            width = (if (page) 104 else size.widthDp).dp * (if (page || orientation.landscape) 1.5f else 1f), upright = !page && !orientation.landscape
+                            app, load, if (page) menu else home, if (page) AppNameMode.ALWAYS else if (home == AppTileShape.BANNER && orientation.landscape) AppNameMode.OFF else names, lit = i == 0 && line == 0,
+                            width = (if (page) 104 else size.widthDp).dp * (if (orientation.landscape) 1.5f else 1f), upright = !orientation.landscape
                         )
                     }
                 }
@@ -302,17 +302,17 @@ internal fun AppsPreview(apps: List<InstalledApp>, load: suspend (InstalledApp, 
     }
 }
 
-/** One of the person's own [app]s, with its name under it where the style shows one. */
+/** One of the person's own [app]s, with its name under it unless [names] is off; a pill has it inside. */
 @Composable
 private fun AppTile(app: InstalledApp, load: suspend (InstalledApp, AppTileShape, AppTileLook) -> Bitmap?, shape: AppTileShape, names: AppNameMode, lit: Boolean, width: Dp, upright: Boolean) =
-    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+    Column(horizontalAlignment = if (shape == AppTileShape.BANNER && !upright) Alignment.Start else Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
         val height = when {
             shape == AppTileShape.PILL -> width / 2.6f
             shape == AppTileShape.BANNER && upright -> width * 1.5f
             else -> width * (9f / 16f)
         }
         AppTilePicture(app, shape, load, height, bannerWidth = width, lit = lit)
-        if (shape.usesIcon && shape != AppTileShape.PILL && names != AppNameMode.OFF) PreviewText(
+        if (shape != AppTileShape.PILL && names != AppNameMode.OFF) PreviewText(
             app.label, MaterialTheme.typography.labelLarge,
             Modifier.widthIn(max = width).alpha(if (names == AppNameMode.ALWAYS || lit) 1f else 0f)
         )

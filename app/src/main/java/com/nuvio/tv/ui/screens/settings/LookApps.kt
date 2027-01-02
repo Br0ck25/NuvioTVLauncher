@@ -72,7 +72,8 @@ internal fun LookApps() {
         chevron = true,
         onClick = { pickingStyleFor = true }
     )
-    if (tileShape.usesIcon && tileShape != AppTileShape.PILL) {
+    // Upright banner tiles show the icon too, so their names are the setting's as well.
+    if (tileShape != AppTileShape.PILL && (tileShape.usesIcon || !rowOrientation.landscape)) {
         PageChoice(
             label = stringResource(R.string.launcher_settings_app_names),
             icon = Icons.Default.Title,

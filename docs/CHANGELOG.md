@@ -2,6 +2,13 @@
 
 One plain line per change, added in the commit that makes it. This is the source for each beta's "Everything new" page.
 
+## 1.3.0-beta.5
+
+Everything since 1.3.0-beta.4.
+
+- Apps page and Home's Apps row: tall Banner tiles show each app's icon, whole, as the circle and square styles do. Before, they showed the middle of a wide banner with its name cut off.
+- Themes & Look: the picture of the Apps page shows tall or wide tiles as you chose, with the names under them.
+
 ## 1.3.0-beta.4
 
 Everything since 1.3.0-beta.3.

@@ -2145,6 +2145,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/components
 
+- `AppBannerTileTest.kt`: AppBannerTileTest
 - `AppMoveHoldTest.kt`: AppMoveHoldTest
 - `CardFitTest.kt`: CardFitTest
 - `DarkLogosTest.kt`: DarkLogosTest
