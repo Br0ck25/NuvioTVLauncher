@@ -95,7 +95,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 332 in 199 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 334 in 200 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -256,7 +256,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `ListChannelsDialog.kt`
   - `LiveTvPrivatePlaylistsSettings.kt`
   - `LiveTvSettingsContent.kt`
-  - `LiveTvSettingsDialogs.kt` ×6
+  - `LiveTvSettingsDialogs.kt` ×7
   - `LiveTvSettingsSync.kt` ×4
   - `LookPieceScreen.kt`
   - `MDBListSettingsScreen.kt`
@@ -323,6 +323,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `MusicEmbyScreen.kt`
   - `MusicFirstRun.kt`
   - `MusicItemMenu.kt`
+  - `MusicLastFmSignIn.kt`
   - `MusicLibraryPage.kt` ×4
   - `MusicLocalScreen.kt`
   - `MusicNowPlayingScreen.kt`
@@ -558,12 +559,12 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
 
 ## Cards
 
-A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 118 in 63 files.
+A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 117 in 63 files.
 
 - `launcher/`
   - `LauncherMenuNames.kt`
 - `livetv/calendar/`
-  - `MuiCalendar.kt` ×7
+  - `MuiCalendar.kt` ×6
   - `MuiCalendarPhone.kt`
 - `livetv/home/`
   - `LiveTvHomeRow.kt`
@@ -855,6 +856,7 @@ Windows that keep one look in every theme.
 | File | Why |
 |---|---|
 | `cameras/CameraView.kt` | A full-screen video. |
+| `launcher/ScreenOff.kt` | A full black page: the screen is off. |
 | `livetv/ui/RemoteButtonTester.kt` | A full black page to read key codes on. |
 | `mobile/MobileTouchDialog.kt` | Only adds touch to a dialog; the screens that use it draw the themed body. |
 | `music/MusicScreen.kt` | Whole pages of Music (Now Playing, Party, a video), painted like the page itself. |

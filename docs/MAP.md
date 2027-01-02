@@ -1863,6 +1863,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/launcher
 
+- `FrontCopyTest.kt`: FrontCopyTest
 - `ManifestComponentNamesTest.kt`: ManifestComponentNamesTest
 - `NowPlayingControlsTest.kt`: NowPlayingControlsTest
 - `OnePlayerTest.kt`: OnePlayerTest
