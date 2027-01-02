@@ -2151,6 +2151,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DropDownMenusTest.kt`: DropDownMenusTest, picture()
 - `FocusFromStartTest.kt`: FocusFromStartTest
 - `FocusScrollingTextLinesTest.kt`: FocusScrollingTextLinesTest
+- `FrostedPanelTest.kt`: FrostedPanelTest
 - `InstalledAppMenuTest.kt`: InstalledAppMenuTest
 - `LaunchAnimationGpuTest.kt`: LaunchAnimationGpuTest
 - `NuvioButtonsTest.kt`: NuvioButtonsTest
