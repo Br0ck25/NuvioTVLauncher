@@ -56,7 +56,7 @@ internal fun lookSummaries(theme: ThemeSettingsUiState): @Composable (LookPiece)
             LookPiece.PLAYER -> stringResource(if (player.subtitleStyle.looksStock()) R.string.settings_style_classic else R.string.theme_color_custom)
             LookPiece.TEXT ->
                 if (rememberIsMobileView()) theme.selectedFont.displayName
-                else theme.selectedFont.displayName + " · " + stringResource(R.string.launcher_settings_percent, HomeSize.remembered().interfacePercent)
+                else stringResource(R.string.launcher_settings_percent, HomeSize.remembered().interfacePercent) + " · " + theme.selectedFont.displayName
             LookPiece.APP_ICON -> icon.selected.localizedName()
             LookPiece.SCREENSAVER -> stringResource(if (screensaver.settings.enabled) R.string.mui7_on else R.string.mui7_off)
         }
